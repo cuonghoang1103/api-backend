@@ -44,8 +44,7 @@ export default {
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Secrets leak (or state changes)</span><span class="lz-d">In basic SSRF, the server returns the fetched body in the preview response. Even if the server hides the body (Blind SSRF), internal state changes or port timing still leak.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-1-ssrf-a1.webp" alt="How SSRF bypasses network firewalls: the attacker outside the perimeter cannot reach the cloud metadata vault or internal database directly, so they send a crafted URL to the web server inside the firewall, which fetches the internal secrets and returns them to the attacker."></p>
-<p><em>Above:</em> the core mental model of SSRF. Notice the red direct path bouncing off the perimeter wall, while the crafted request slips through the public web doorway so the trusted server inside does the dirty work for the attacker.</p>
+<p><em>In short:</em> the core mental model of SSRF. A direct request from the attacker bounces off the perimeter firewall, while the crafted request slips through the public web doorway so the trusted server inside does the dirty work for the attacker.</p>
 
 <p><strong>Do not confuse SSRF with CSRF (<a href="/courses/web-security/learn?lessonSlug=sec-5-1-csrf">Lesson 5.1</a>) or CORS (<a href="/courses/web-security/learn?lessonSlug=sec-5-2-cors">Lesson 5.2</a>).</strong> Their acronyms look almost identical, so interviewers love asking you to contrast them:</p>
 <table>
@@ -347,8 +346,7 @@ Step 2 (Use)   : fetch() resolves DNS again -&gt; 169.254.169.254 -&gt; connects
   <div class="lz-layer"><span class="lz-k">Layer 5 · Network Egress Firewall</span><span class="lz-v">Route untrusted outbound fetches (link previews, webhooks, PDF renderers) through an isolated egress proxy or dedicated subnet whose firewall drops all outbound traffic to RFC 1918, <code>127.0.0.0/8</code>, and <code>169.254.0.0/16</code>.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-1-ssrf-a2.webp" alt="Comparison between fragile SSRF denylists (bypassed by IP encodings, HTTP redirects, and DNS rebinding) versus defense-in-depth SSRF protection (strict allowlist, DNS resolution with IP pinning, blocked redirects, IMDSv2 session tokens, and egress firewall isolation)."></p>
-<p><em>Above:</em> fragile denylists (left) vs. defense-in-depth SSRF protection (right). Notice how application-level allowlisting + IP pinning works together with cloud IMDSv2 and network egress firewalls so no single mistake opens the vault.</p>
+<p><em>In short:</em> fragile denylists versus defense-in-depth SSRF protection. Notice how application-level allowlisting + IP pinning works together with cloud IMDSv2 and network egress firewalls so no single mistake opens the vault.</p>
 
 <p><strong>Two cases you must distinguish in architecture reviews:</strong></p>
 <ul>
@@ -833,8 +831,7 @@ test('7. Pins validated IP against DNS rebinding and rejects mixed public+privat
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Bí mật lộ ra ngoài (hoặc đổi trạng thái)</span><span class="lz-d">Với SSRF cơ bản, server trả thẳng nội dung vừa lấy trong phản hồi preview. Kể cả khi server giấu nội dung (<strong>Blind SSRF</strong> — SSRF mù), hành động đổi trạng thái nội bộ hay thời gian phản hồi cổng vẫn lộ thông tin.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-1-ssrf-a1.webp" alt="Cơ chế SSRF vượt qua tường lửa mạng: kẻ tấn công bên ngoài không thể chạm trực tiếp vào kho Cloud Metadata hay cơ sở dữ liệu nội bộ, nên gửi URL giăng bẫy tới web server nằm bên trong tường lửa để server đi lấy bí mật nội bộ hộ rồi trả ra ngoài."></p>
-<p><em>Hình trên:</em> mô hình cốt lõi của SSRF. Chú ý mũi tên đứt nét màu đỏ bắn thẳng từ kẻ tấn công bị tường lửa chặn dội ngược lại, trong khi mũi tên đi qua cánh cửa web công khai nhờ server tin cậy đứng bên trong đi mở khoá hộ rồi mang bí mật ra ngoài.</p>
+<p><em>Nói gọn:</em> mô hình cốt lõi của SSRF. Kẻ tấn công gọi thẳng vào trong thì bị tường lửa chặn lại, nhưng yêu cầu đi qua cửa web công khai lại nhờ được server tin cậy ở bên trong gọi hộ rồi mang bí mật ra ngoài.</p>
 
 <p><strong>Đừng nhầm SSRF với CSRF (<a href="/courses/web-security/learn?lessonSlug=sec-5-1-csrf">Bài 5.1</a>) hay CORS (<a href="/courses/web-security/learn?lessonSlug=sec-5-2-cors">Bài 5.2</a>).</strong> Ba chữ viết tắt nhìn na ná nhau nên nhà tuyển dụng rất thích hỏi phân biệt:</p>
 <table>
@@ -1136,8 +1133,7 @@ Step 2 (Use)   : fetch() resolves DNS again -&gt; 169.254.169.254 -&gt; connects
   <div class="lz-layer"><span class="lz-k">Lớp 5 · Tường lửa chiều đi (Egress Firewall)</span><span class="lz-v">Đưa các tác vụ gọi URL không tin cậy (link preview, webhook, render PDF) ra một container/subnet tách biệt đi qua <strong>egress proxy</strong> (<em>máy chủ trung gian kiểm soát lưu lượng chiều đi</em>) hoặc tường lửa chặn cứng mọi gói tin đi ra dải RFC 1918, <code>127.0.0.0/8</code> và <code>169.254.0.0/16</code>.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-1-ssrf-a2.webp" alt="So sánh giữa phòng thủ SSRF bằng danh sách đen mong manh (bị vượt qua bởi IP biến thể, chuyển hướng HTTP 302 và DNS rebinding) với phòng thủ nhiều lớp chuẩn production (danh sách trắng nghiêm ngặt, phân giải DNS kèm ghim IP, chặn redirect, bắt buộc IMDSv2 và tường lửa chiều đi egress)."></p>
-<p><em>Hình trên:</em> đối chiếu trực quan giữa danh sách đen mong manh (bên trái) và phòng thủ nhiều lớp chuẩn production (bên phải). Chú ý cách tầng ứng dụng (danh sách trắng + ghim IP + chặn redirect) đứng chắn chung với IMDSv2 và tường lửa chiều đi để không một sơ sót đơn lẻ nào làm vỡ trận.</p>
+<p><em>Nói gọn:</em> danh sách đen mong manh so với phòng thủ nhiều lớp chuẩn production. Chú ý cách tầng ứng dụng (danh sách trắng + ghim IP + chặn redirect) đứng chắn chung với IMDSv2 và tường lửa chiều đi để không một sơ sót đơn lẻ nào làm vỡ trận.</p>
 
 <p><strong>Hai trường hợp bắt buộc phải phân biệt khi thiết kế kiến trúc:</strong></p>
 <ul>
@@ -1634,8 +1630,7 @@ test('7. Pins validated IP against DNS rebinding and rejects mixed public+privat
   <div class="lz-step"><span class="lz-k">Stage 4</span><span class="lz-t">Execution or outage</span><span class="lz-d">Server executes a web shell (RCE), victim's browser executes uploaded HTML/SVG (Stored XSS), or memory/disk fills up (DoS).</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-2-upload-a1.webp" alt="Comparison between unsafe upload checks that only inspect the outer filename or MIME header versus a secure X-ray magic-byte validator and image re-encoder storing verified files in an isolated cloud vault."></p>
-<p><em>Above:</em> the difference between trusting a file's outer tag versus inspecting its real inner structure, re-encoding images, and storing every upload in an isolated cloud vault away from your app server.</p>
+<p><em>In short:</em> the difference between trusting a file's outer tag versus inspecting its real inner structure, re-encoding images, and storing every upload in an isolated cloud vault away from your app server.</p>
 
 <p>Here are the four major damage classes caused by unsafe file uploads and how they map to <strong>OWASP Top 10:2025</strong> (with 2021 mappings noted for interviews):</p>
 <table>
@@ -1928,8 +1923,7 @@ Tep: pixel-bomb.png (client khai: image/png, kich thuoc: 33 B)
   <li><strong>Sign exactly ONE server-generated key:</strong> Your presign endpoint must mint a fresh key such as <code>uploads/{userId}/{uuid}.{safeExt}</code> itself and bind the signature strictly to that one key — never accept a target <code>key</code> from the client when issuing a ticket, or an attacker could request write access to overwrite another user's or system file.</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-2-upload-a2.webp" alt="Production-grade Presigned URL upload architecture: backend issues a signed time-limited upload ticket, client uploads directly to isolated R2/S3 object storage under size limits, backend verifies ownership and downgrades active types, and files are served from a separate sandboxed island domain."></p>
-<p><em>Above:</em> end-to-end production flow for direct-to-R2/S3 uploads. Notice how the backend stays in full control of security decisions (ticket signing, ownership check, active-content downgrade) without having to proxy gigabytes of video traffic through Node.js RAM.</p>
+<p><em>In short:</em> end-to-end production flow for direct-to-R2/S3 uploads. Notice how the backend stays in full control of security decisions (ticket signing, ownership check, active-content downgrade) without having to proxy gigabytes of video traffic through Node.js RAM.</p>
 
 <p><strong>The golden rule — NEVER execute uploaded files (on the server OR in the browser!):</strong></p>
 <ol>
@@ -2381,8 +2375,7 @@ test('6. Chan IDOR tren /complete khi nguoi goi truyen key R2 cua nguoi khac (40
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Thực thi mã hoặc sập hệ thống</span><span class="lz-d">Server chạy nhầm web shell (RCE), trình duyệt nạn nhân chạy HTML/SVG (Stored XSS), hoặc RAM/ổ đĩa bị bơm đầy gây sập (DoS).</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-2-upload-a1.webp" alt="So sánh giữa cách kiểm tra tải file lỏng lẻo chỉ nhìn tên vỏ hay header MIME bên ngoài với máy quét X-quang kiểm tra magic bytes thật, tái mã hoá ảnh và lưu tệp đã xác thực vào kho lưu trữ đám mây cô lập."></p>
-<p><em>Hình trên:</em> khác biệt cốt lõi giữa việc chỉ nhìn cái nhãn treo ngoài vỏ kiện hàng so với việc soi X-quang phần ruột thật (magic bytes), tái mã hoá ảnh sạch và cất tệp vào kho lưu trữ đám mây tách biệt hoàn toàn với máy chủ ứng dụng.</p>
+<p><em>Nói gọn:</em> khác biệt cốt lõi giữa việc chỉ nhìn cái nhãn treo ngoài vỏ kiện hàng so với việc soi X-quang phần ruột thật (magic bytes), tái mã hoá ảnh sạch và cất tệp vào kho lưu trữ đám mây tách biệt hoàn toàn với máy chủ ứng dụng.</p>
 
 <p>Dưới đây là 4 nhóm hậu quả lớn nhất do tải file không an toàn và ánh xạ sang <strong>OWASP Top 10:2025</strong> (kèm mã năm 2021 để bạn dễ đối chiếu khi đi phỏng vấn):</p>
 <table>
@@ -2675,8 +2668,7 @@ Tep: pixel-bomb.png (client khai: image/png, kich thuoc: 33 B)
   <li><strong>Chỉ ký đúng MỘT key do server tự sinh:</strong> Tuyến xin vé <code>/presign</code> phải tự tạo khoá mới dạng <code>uploads/{userId}/{uuid}.{safeExt}</code> và khoá chữ ký vào đúng một key đó — tuyệt đối không nhận <code>key</code> từ client lúc xin vé, kẻo kẻ tấn công xin vé ghi đè thẳng lên tệp của người khác hoặc tệp hệ thống.</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-2-upload-a2.webp" alt="Kiến trúc tải file chuẩn production bằng Presigned URL: backend cấp vé tải lên có chữ ký và giới hạn thời gian, client tải thẳng lên kho lưu trữ đối tượng R2/S3 cô lập có kiểm soát kích thước, backend xác minh quyền sở hữu và hạ cấp nội dung chủ động, rồi phân phát tệp tải về từ một tên miền cát cô lập hoàn toàn tách biệt với ứng dụng chính."></p>
-<p><em>Hình trên:</em> toàn cảnh luồng tải file trực tiếp lên R2/S3 chuẩn production. Chú ý cách backend vẫn nắm chặt mọi quyết định bảo mật (ký vé, hạ cấp kiểu tệp, kiểm chủ sở hữu) mà không cần gánh hàng gigabyte video chạy qua RAM của Node.js.</p>
+<p><em>Nói gọn:</em> toàn cảnh luồng tải file trực tiếp lên R2/S3 chuẩn production. Chú ý cách backend vẫn nắm chặt mọi quyết định bảo mật (ký vé, hạ cấp kiểu tệp, kiểm chủ sở hữu) mà không cần gánh hàng gigabyte video chạy qua RAM của Node.js.</p>
 
 <p><strong>Quy tắc vàng — TUYỆT ĐỐI KHÔNG CHẠY FILE TẢI LÊN (trên cả máy chủ LẪN trình duyệt!):</strong></p>
 <ol>
@@ -3189,8 +3181,7 @@ test('6. Chan IDOR tren /complete khi nguoi goi truyen key R2 cua nguoi khac (40
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Secrets leak out</span><span class="lz-d">The app saves or echoes back the parsed <code>owner</code> field in the HTTP response (or error message), handing server secrets straight to the attacker.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-3-xml-deser-a1.webp" alt="How XXE turns an XML parser into a local file reader and SSRF proxy: a crafted external entity instruction hidden inside an uploaded XML document tricks the parser into reading private server files and fetching internal cloud metadata, returning both in the parsed output."></p>
-<p><em>Above:</em> how XXE hijacks your XML parser from the inside. Notice that your application code never called <code>fs.readFile()</code> or <code>fetch()</code> — the XML parser performed both automatically while obeying the hidden <code>&lt;!ENTITY ... SYSTEM ...&gt;</code> instruction.</p>
+<p><em>In short:</em> how XXE hijacks your XML parser from the inside. Notice that your application code never called <code>fs.readFile()</code> or <code>fetch()</code> — the XML parser performed both automatically while obeying the hidden <code>&lt;!ENTITY ... SYSTEM ...&gt;</code> instruction.</p>
 
 <p><strong>What if external entities are blocked, or the server has no secret files to read — is DTD still dangerous?</strong> Yes! Even with <em>internal</em> entities alone (no <code>file://</code> or <code>http://</code> at all), an attacker can launch a <strong>Billion Laughs attack</strong> (also called an <strong>XML Bomb</strong>, <strong>CWE-776</strong>). Entity <code>e1</code> repeats <code>e0</code> eight times; <code>e2</code> repeats <code>e1</code> eight times; <code>e3</code> repeats <code>e2</code> eight times... In our demo below, just <strong>five nested levels</strong> (<code>e0</code>→<code>e5</code>, each ×8) already multiply <code>e0</code> by 8^5 = <strong>32,768 times</strong>; in the classic Billion Laughs payload (<strong>9–10 nested levels</strong>, each ×10 — still under 1 KB of XML text), an unhardened parser tries to expand billions of characters into RAM and crashes your entire backend process with an Out-Of-Memory error! (We will dive deeper into denial-of-service payloads in <a href="/courses/web-security/learn?lessonSlug=sec-6-4-redos">Lesson 6.4</a>.)</p>
 
@@ -3342,8 +3333,7 @@ export function deserializeSafeUserPreference(jsonText) {
   <li>By itself, <code>JSON.parse()</code> did <em>not</em> pollute anything yet. The explosion happens one line later when your backend passes <code>parsed</code> into a careless recursive <code>deepMerge(target, source)</code>, object clone, or dot-path setter like <code>set(obj, "__proto__.isAdmin", true)</code>! When the merge executes <code>target["__proto__"]</code>, JavaScript resolves that accessor straight to <strong><code>Object.prototype</code></strong>, and the recursive step writes <code>Object.prototype["isAdmin"] = true</code>!</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-3-xml-deser-a2.webp" alt="How JavaScript Prototype Pollution poisons every object in memory versus safe merging: on the left, an unguarded deep merge lets a malicious key climb upward and mutate the shared Object.prototype blueprint so every separate user object inherits a privileged flag; on the right, blocking dangerous keys and using null-prototype objects keeps the shared blueprint spotless."></p>
-<p><em>Above:</em> why Prototype Pollution is a process-wide catastrophe. Poisoning the single shared <code>Object.prototype</code> blueprint (top left) instantly changes property lookups across every separate user object below it; blocking dangerous keys and using <code>Object.create(null)</code> (right) stops the payload before it can ever climb upward.</p>
+<p><em>In short:</em> why Prototype Pollution is a process-wide catastrophe. Poisoning the single shared <code>Object.prototype</code> blueprint instantly changes property lookups across every separate user object that inherits from it; blocking dangerous keys and using <code>Object.create(null)</code> stops the payload before it can ever climb upward.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1. Source</span><span class="lz-t">Untrusted JSON or query string</span><span class="lz-d">Attacker sends <code>{"__proto__":{"isAdmin":true}}</code> or <code>{"constructor":{"prototype":{"role":"admin"}}}</code> (or query string <code>?__proto__[isAdmin]=true</code>).</span></div>
@@ -3883,8 +3873,7 @@ test('8. safeDeepMerge blocks constructor.prototype bypass (CVE-2019-10744 patte
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Bí mật chảy ra ngoài</span><span class="lz-d">Ứng dụng lưu hoặc trả lại trường <code>owner</code> vừa phân tích trong phản hồi HTTP (hoặc trong thông báo lỗi), trao thẳng bí mật của server cho kẻ xấu.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-3-xml-deser-a1.webp" alt="Cơ chế XXE biến bộ phân tích XML thành công cụ đọc tệp nội bộ và gọi SSRF: chỉ thị thực thể ngoài giấu trong tài liệu XML đánh lừa trình phân tích đọc tệp bí mật trên ổ cứng máy chủ và gọi vào kho metadata nội bộ, rồi trả cả hai ra trong kết quả phân tích."></p>
-<p><em>Hình trên:</em> cách XXE chiếm quyền bộ phân tích XML từ bên trong. Để ý rằng code ứng dụng của bạn không hề gọi <code>fs.readFile()</code> hay <code>fetch()</code> — chính bộ phân tích XML đã tự làm cả hai việc đó khi ngoan ngoãn nghe theo thẻ <code>&lt;!ENTITY ... SYSTEM ...&gt;</code> giấu trong tệp.</p>
+<p><em>Nói gọn:</em> cách XXE chiếm quyền bộ phân tích XML từ bên trong. Để ý rằng code ứng dụng của bạn không hề gọi <code>fs.readFile()</code> hay <code>fetch()</code> — chính bộ phân tích XML đã tự làm cả hai việc đó khi ngoan ngoãn nghe theo thẻ <code>&lt;!ENTITY ... SYSTEM ...&gt;</code> giấu trong tệp.</p>
 
 <p><strong>Nếu thực thể ngoài đã bị chặn, hoặc trên đĩa chẳng có tệp bí mật nào — thì DTD có còn nguy hiểm không?</strong> CÓ! Ngay cả khi chỉ dùng <em>thực thể nội bộ</em> (không hề đụng <code>file://</code> hay <code>http://</code>), kẻ tấn công vẫn có thể tung ra đòn <strong>Billion Laughs</strong> (còn gọi là <strong>XML Bomb — bom XML, CWE-776</strong>). Thực thể <code>e1</code> lặp lại <code>e0</code> tám lần; <code>e2</code> lặp <code>e1</code> tám lần; <code>e3</code> lặp <code>e2</code> tám lần… Trong bản demo ngay bên dưới, chỉ <strong>năm tầng lồng</strong> (<code>e0</code>→<code>e5</code>, mỗi tầng ×8) đã nhân <code>e0</code> lên 8^5 = <strong>32.768 lần</strong>; còn bản gốc (<strong>9–10 tầng lồng</strong>, mỗi tầng ×10 — vẫn chưa tới 1 KB chữ XML) mới nở ra hàng tỷ ký tự trong RAM và đánh sập tiến trình backend vì tràn bộ nhớ (Out-Of-Memory)! (Ta sẽ đào sâu thêm về nhóm tấn công từ chối dịch vụ do payload ở <a href="/courses/web-security/learn?lessonSlug=sec-6-4-redos">Bài 6.4</a>.)</p>
 
@@ -4036,8 +4025,7 @@ export function deserializeSafeUserPreference(jsonText) {
   <li>Bản thân <code>JSON.parse()</code> lúc này <em>chưa</em> làm ô nhiễm gì cả. Vụ nổ xảy ra ngay dòng code kế tiếp khi backend đưa biến <code>parsed</code> vào một hàm gộp sâu viết ẩu <code>deepMerge(target, source)</code>, hàm clone đệ quy, hoặc hàm gán theo đường dẫn dấu chấm kiểu <code>set(obj, "__proto__.isAdmin", true)</code>! Khi vòng lặp chạy tới bước truy cập <code>target["__proto__"]</code>, JavaScript trỏ thẳng về <strong><code>Object.prototype</code></strong>, và lệnh gán đệ quy bên trong viết thẳng <code>Object.prototype["isAdmin"] = true</code>!</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-3-xml-deser-a2.webp" alt="Cơ chế Prototype Pollution trong JavaScript so với gộp đối tượng an toàn: bên trái, hàm gộp sâu thiếu chốt chặn để khoá độc leo ngược lên sửa bản mẫu chung Object.prototype khiến mọi đối tượng người dùng tách biệt đều tự động kế thừa cờ quyền quản trị; bên phải, chốt chặn khoá nguy hiểm và đối tượng nguyên mẫu null giữ bản mẫu chung hoàn toàn sạch sẽ."></p>
-<p><em>Hình trên:</em> vì sao Prototype Pollution là thảm hoạ ở quy mô cả tiến trình. Làm bẩn duy nhất bản mẫu gốc <code>Object.prototype</code> (phía trên bên trái) lập tức làm sai lệch kết quả đọc thuộc tính trên mọi object người dùng tách biệt bên dưới; chặn các khoá nguy hiểm và dùng <code>Object.create(null)</code> (bên phải) chặn đứng payload trước khi nó kịp leo ngược lên.</p>
+<p><em>Nói gọn:</em> vì sao Prototype Pollution là thảm hoạ ở quy mô cả tiến trình. Làm bẩn duy nhất bản mẫu gốc <code>Object.prototype</code> lập tức làm sai lệch kết quả đọc thuộc tính trên mọi object người dùng kế thừa từ nó; chặn các khoá nguy hiểm và dùng <code>Object.create(null)</code> chặn đứng payload trước khi nó kịp leo ngược lên.</p>
 
 <div class="lz-flow">
   <div class="lz-step"><span class="lz-k">1. Nguồn vào (Source)</span><span class="lz-t">JSON hoặc query string lạ</span><span class="lz-d">Kẻ tấn công gửi <code>{"__proto__":{"isAdmin":true}}</code> hoặc <code>{"constructor":{"prototype":{"role":"admin"}}}</code> (hoặc chuỗi query <code>?__proto__[isAdmin]=true</code>).</span></div>
@@ -4616,8 +4604,7 @@ test('8. safeDeepMerge blocks constructor.prototype bypass (CVE-2019-10744 patte
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Event Loop freezes</span><span class="lz-d">Because JavaScript runs on one thread, every other user's HTTP requests, WebSockets, and timers stall until the regex finishes.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-4-redos-a1.webp" alt="Comparison of ReDoS catastrophic backtracking blocking a single-threaded Event Loop versus linear-time validation: on the left, one tiny malicious payload traps the single worker in an exponentially branching maze and freezes every waiting user behind it; on the right, a length cap and linear pattern reject the bad input instantly so legitimate traffic keeps moving."></p>
-<p><em>Above:</em> why ReDoS is uniquely lethal in Node.js (see <a href="/courses/nodejs">Node.js</a>). Because every request shares one Event Loop thread, one 30-byte backtracking regex locks the door on the entire queue of innocent users behind it.</p>
+<p><em>In short:</em> why ReDoS is uniquely lethal in Node.js (see <a href="/courses/nodejs">Node.js</a>). Because every request shares one Event Loop thread, one 30-byte backtracking regex locks the door on the entire queue of innocent users behind it.</p>
 
 <p><strong>Watch V8 freeze your Event Loop live.</strong> Before running Demo 1, note two small JavaScript APIs used in the script:</p>
 <ul>
@@ -4722,8 +4709,7 @@ Pattern: /^([a-zA-Z0-9]+)+$/  |  Evil input: "a".repeat(n) + "!"
   <li><strong>Deeply Nested JSON (CWE-400):</strong> A JSON document like <code>{"a":{"a":{"a":...}}}</code> nested 12,000 levels deep is only <strong>~72 KB</strong> — small enough to slip right past a <code>100kb</code> body limit! Yet if any middleware, DTO mapper, sanitizer, or validation helper traverses that object using naive recursion, JavaScript immediately blows its Call Stack with <code>RangeError: Maximum call stack size exceeded</code>.</li>
 </ol>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-4-redos-a2.webp" alt="Decompression bomb and oversized payload exhaustion versus layered size enforcement: on the left, a tiny compressed request expands unchecked inside RAM and crashes the server; on the right, layered checkpoints (proxy limit, streaming byte counter, decompression cap, and JSON depth guard) abort expansion early and keep server memory stable."></p>
-<p><em>Above:</em> why you must cap bytes at <strong>every</strong> transformation step. A tiny 5 KB capsule looks harmless at the front door until you let it decompress unchecked in memory.</p>
+<p><em>In short:</em> why you must cap bytes at <strong>every</strong> transformation step. A tiny 5 KB capsule looks harmless at the front door until you let it decompress unchecked in memory.</p>
 
 <p><strong>See all three payload attacks — and how streaming early-abort defenses stop them cold — in Demo 2</strong> (using Node.js built-in <code>node:zlib</code> and <code>node:stream</code>, zero packages installed):</p>
 
@@ -5388,8 +5374,7 @@ grep -rn "new RegExp&#92;|express.json(&#92;|take: Number(req.query" src/</code>
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Event Loop đóng băng</span><span class="lz-d">Vì JavaScript chạy đơn luồng, toàn bộ HTTP request, WebSocket và timer của mọi người dùng khác bị treo cứng cho tới khi regex chạy xong.</span></div>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-4-redos-a1.webp" alt="So sánh ReDoS quay lui bùng nổ làm đóng băng Event Loop đơn luồng với kiểm tra tuyến tính an toàn: bên trái, một gói tin độc nhỏ xíu nhốt nhân viên xử lý duy nhất vào mê cung rẽ nhánh theo cấp số nhân khiến toàn bộ hàng chờ người dùng phía sau bị đóng băng; bên phải, giới hạn độ dài và mẫu tuyến tính từ chối chuỗi độc ngay lập tức để dòng người dùng hợp lệ tiếp tục lưu thông."></p>
-<p><em>Hình trên:</em> vì sao ReDoS đặc biệt chí mạng trên Node.js (xem thêm khoá <a href="/courses/nodejs">Node.js</a>). Vì mọi người dùng đi chung một luồng Event Loop, một regex quay lui dài 30 byte khoá cứng cửa đối với cả hàng dài khách vô tội đứng phía sau.</p>
+<p><em>Nói gọn:</em> vì sao ReDoS đặc biệt chí mạng trên Node.js (xem thêm khoá <a href="/courses/nodejs">Node.js</a>). Vì mọi người dùng đi chung một luồng Event Loop, một regex quay lui dài 30 byte khoá cứng cửa đối với cả hàng dài khách vô tội đứng phía sau.</p>
 
 <p><strong>Tận mắt xem V8 đóng băng Event Loop của máy bạn.</strong> Trước khi chạy Demo 1, nhớ nhanh 2 hàm JS nhỏ dùng trong script:</p>
 <ul>
@@ -5494,8 +5479,7 @@ Pattern: /^([a-zA-Z0-9]+)+$/  |  Evil input: "a".repeat(n) + "!"
   <li><strong>JSON lồng nhau quá sâu (Deeply Nested JSON — CWE-400):</strong> một chuỗi JSON dạng <code>{"a":{"a":{"a":...}}}</code> lồng 12.000 tầng chỉ nặng khoảng <strong>~72 KB</strong> — lọt gọn qua giới hạn body <code>100kb</code>! Thế nhưng hễ bất kỳ middleware, hàm map dữ liệu hay hàm làm sạch nào của bạn duyệt qua object đó bằng đệ quy ngây thơ, JavaScript lập tức nổ ngăn xếp với <code>RangeError: Maximum call stack size exceeded</code>.</li>
 </ol>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-4-redos-a2.webp" alt="Bom giải nén và payload khổng lồ làm nổ bộ nhớ so với phòng thủ giới hạn kích thước đa tầng: bên trái, một gói nén nhỏ xíu đi qua cửa không chốt chặn rồi bung phồng khổng lồ làm vỡ thanh RAM máy chủ; bên phải, bốn chốt kiểm liên tiếp (cổng proxy, bộ đếm byte luồng, van chặn giải nén và thước đo độ sâu) ngắt kết nối sớm để RAM máy chủ luôn xanh ổn định."></p>
-<p><em>Hình trên:</em> vì sao phải giới hạn kích thước ở <strong>mọi</strong> công đoạn biến đổi dữ liệu. Một viên nén 5 KB trông vô hại ở cửa trước cho tới khi bạn để nó bung tự do trong bộ nhớ.</p>
+<p><em>Nói gọn:</em> vì sao phải giới hạn kích thước ở <strong>mọi</strong> công đoạn biến đổi dữ liệu. Một viên nén 5 KB trông vô hại ở cửa trước cho tới khi bạn để nó bung tự do trong bộ nhớ.</p>
 
 <p><strong>Tận mắt xem cả ba kiểu tấn công payload — và cách đếm byte trên luồng (stream) cắt sớm dứt điểm chúng — trong Demo 2</strong> (dùng sẵn <code>node:zlib</code> và <code>node:stream</code> của Node.js, không cài gói ngoài):</p>
 
@@ -6065,8 +6049,7 @@ grep -rn "new RegExp&#92;|express.json(&#92;|take: Number(req.query" src/</code>
   <p><strong>Ethics &amp; safety rule:</strong> Every attack demonstration in this lab runs strictly inside your local Node.js process or against your own loopback server on <code>127.0.0.1</code>. Never send SSRF probes, malicious uploads, XXE payloads, prototype pollution payloads, ReDoS strings, or gzip bombs to any website, API, or cloud host you do not own or have written permission to test.</p>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-5-lab-a1.webp" alt="Illustration of the four-pillar Chapter 6 Server-Side Ingestion Gateway: an outbound SSRF allowlist and IP-pinning gate blocking boomerang arrows toward internal metadata, an X-ray file-upload scanner checking real binary signatures before isolated object storage, a safe parser blocking external entities and prototype blueprint tampering, and a resource pressure valve stopping backtracking mazes and decompression bombs."></p>
-<p>The illustration above maps how all four checkpoints interlock: outbound requests pass through a strict allowlist with IP pinning, uploaded bytes are X-rayed and isolated in object storage with ownership checks, parsers refuse external entities and prototype keys, and strict CPU/RAM/query caps protect availability.</p>
+<p>All four checkpoints interlock: outbound requests pass through a strict allowlist with IP pinning, uploaded bytes are X-rayed and isolated in object storage with ownership checks, parsers refuse external entities and prototype keys, and strict CPU/RAM/query caps protect availability.</p>
 
 <div class="lz-map">
   <div class="lz-node">
@@ -6522,8 +6505,7 @@ DoS: redosOk=false (0.04ms) | gzipBomb=413/ERR_DECOMPRESSED_TOO_LARGE</div>
   <p><strong>Luật đạo đức &amp; an toàn:</strong> Mọi mô phỏng tấn công trong bài lab này đều chạy hoàn toàn trong tiến trình Node.js cục bộ hoặc trên máy chủ vòng lặp (loopback) của chính bạn tại <code>127.0.0.1</code>. Tuyệt đối không gửi payload SSRF, tệp tải lên độc hại, XXE, prototype pollution, chuỗi ReDoS hay bom gzip tới bất kỳ trang web, API hay máy chủ cloud nào bạn không sở hữu hoặc không có văn bản cho phép.</p>
 </div>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-6-5-lab-a1.webp" alt="Minh hoạ cổng phòng thủ nhập liệu phía máy chủ bốn trụ cột của Chương 6: cổng danh sách trắng và ghim IP chống SSRF chặn mũi tên quay ngược vào kho metadata nội bộ, máy soi X-quang kiểm tra chữ ký nhị phân thật trước khi đưa tệp vào kho lưu trữ tách biệt, bộ phân tích an toàn chặn thực thể ngoài và bảo vệ bản thiết kế gốc nguyên mẫu, cùng van áp suất chặn mê cung quay lui ReDoS và bom giải nén làm nghẽn băng chuyền máy chủ."></p>
-<p>Hình minh hoạ trên cho thấy 4 trạm gác khớp chặt với nhau: yêu cầu gọi ra ngoài đi qua cổng danh sách trắng kèm ghim IP, byte tệp tải lên được soi X-quang và cách ly vào kho lưu trữ đối tượng có kiểm chủ sở hữu, bộ phân tích từ chối thực thể ngoài và khoá nguyên mẫu, còn các trần CPU/RAM/phân trang giữ dịch vụ luôn sống khoẻ.</p>
+<p>Bốn trạm gác khớp chặt với nhau: yêu cầu gọi ra ngoài đi qua cổng danh sách trắng kèm ghim IP, byte tệp tải lên được soi X-quang và cách ly vào kho lưu trữ đối tượng có kiểm chủ sở hữu, bộ phân tích từ chối thực thể ngoài và khoá nguyên mẫu, còn các trần CPU/RAM/phân trang giữ dịch vụ luôn sống khoẻ.</p>
 
 <div class="lz-map">
   <div class="lz-node">

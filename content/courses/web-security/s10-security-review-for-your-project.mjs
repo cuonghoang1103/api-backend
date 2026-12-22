@@ -2219,7 +2219,6 @@ class PreReleaseSecurityChecklistTest {
 <li><strong>ZAP (DAST — Dynamic Application Security Testing):</strong> Originally founded under OWASP in 2010 and now maintained by the ZAP project at <code>zaproxy.org</code> (still widely known as OWASP ZAP), ZAP is the inspector standing <em>outside</em> the powered-on building, pushing doors, rattling locks, and checking exit signs. It never reads your source code — it sends real HTTP requests to your running app (including <code>nginx</code>, middleware, cookies, and database responses) and catches runtime/deployment bugs that static scanners cannot see.</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-10-2-cong-cu-a1.webp" alt="Three engineers inspecting one building from different angles: blueprint pattern check (Semgrep), cross-floor pipe tracing through a filter (CodeQL), and outside lock and door testing (ZAP)"></p>
 <p><em>Left:</em> Semgrep inspects code structure directly from source files. <em>Middle:</em> CodeQL traces untrusted data across files and checks whether a filter/sanitiser neutralises it before a dangerous sink. <em>Right:</em> ZAP probes the live HTTP surface from outside, catching headers, cookies, CORS, XSS, and SQLi in the deployed stack.</p>
 
 <div class="lz-stack">
@@ -3379,7 +3378,6 @@ rules:
 <li><strong>ZAP (DAST — <em>Dynamic Application Security Testing</em>, kiểm thử bảo mật động):</strong> Khởi nguồn dưới mái nhà OWASP từ năm 2010 và hiện do cộng đồng ZAP duy trì tại <code>zaproxy.org</code> (vẫn rất quen thuộc với tên gọi OWASP ZAP). ZAP là thanh tra đứng <em>bên ngoài</em> toà nhà đã đóng điện, đi xoay từng ổ khoá, đẩy từng cánh cửa và kiểm biển thoát hiểm. Nó không đọc một dòng mã nguồn nào — nó gửi request HTTP thật tới ứng dụng đang chạy (qua cả <code>nginx</code>, middleware, cookie, phản hồi từ CSDL) nên bắt được các lỗi lúc chạy thật mà công cụ đọc code tĩnh không bao giờ thấy.</li>
 </ul>
 
-<p><img src="https://media.cuongthai.com/images/courses/web-security/sec-10-2-cong-cu-a1.webp" alt="Ba kỹ sư kiểm tra cùng một toà nhà từ ba góc nhìn: soi mẫu bản vẽ (Semgrep), lần theo đường ống nước qua nhiều tầng và bộ lọc (CodeQL), và thử khoá cửa từ bên ngoài (ZAP)"></p>
 <p><em>Bên trái:</em> Semgrep soi mẫu cấu trúc trực tiếp trên mã nguồn. <em>Ở giữa:</em> CodeQL lần theo đường đi dữ liệu qua nhiều tệp và kiểm xem có bộ lọc chặn vết bẩn trước điểm rơi nguy hiểm hay không. <em>Bên phải:</em> ZAP thăm dò bề mặt HTTP đang chạy từ bên ngoài, bắt lỗi header, cookie, CORS, XSS và SQLi trên toàn bộ hệ thống đã triển khai.</p>
 
 <div class="lz-stack">

@@ -170,8 +170,6 @@ Sau khi doi dung don vi N*s -&gt; ha do cao (km): 22.24</div>
 <h3>3. Software process models: five ways to arrange the 6 SDLC phases</h3>
 <p>Hold onto this crystal-clear distinction: <strong>SDLC</strong> tells you <em>what phases exist</em>; a <strong>Process Model (Software Process Model)</strong> tells you <em>in what order and rhythm you walk through those phases</em>. You still do requirements, design, coding, testing, deployment, and maintenance in every serious model — what changes is whether you do them once in a straight line, in paired verification tiers, in chunks, around risk spirals, or in short feedback sprints.</p>
 
-<p><img src="https://media.cuongthai.com/images/academy/SWE202c/swe202c-d1-3-sdlc-tu-so-0-a1.webp" alt="Four-panel flat vector diagram showing geometric metaphors for Waterfall cascading steps, V-Model symmetric bridge, Spiral expanding loops, and Agile repeating sprint circles"></p>
-
 <h4>3.1. Waterfall Model</h4>
 <p><strong>How it works:</strong> You finish Phase 1 completely and sign it off before starting Phase 2, finish Phase 2 before Phase 3, and so on down the staircase until deployment. Each phase has a formal gate (milestone review) and heavy written documentation.</p>
 <p><strong>Historical fact to remember for exams:</strong> <strong>Winston Royce (1970)</strong> published <em>"Managing the Development of Large Software Systems"</em> with a cascading diagram that later got nicknamed Waterfall — yet in the <em>very same paper</em>, Royce warned that running it strictly in one downward pass without feedback loops is risky and invites failure. Still, the pure linear version became the classic textbook baseline.</p>
@@ -761,8 +759,6 @@ Sau khi doi dung don vi N*s -&gt; ha do cao (km): 22.24</div>
 
 <h3>3. Các mô hình quy trình (Process Models): 5 cách sắp xếp 6 pha SDLC</h3>
 <p>Hãy giữ thật chắc cặp phân biệt này để không bao giờ lẫn khi đi thi: <strong>SDLC</strong> là <em>những việc phải làm</em> (6 pha); còn <strong>Process Model (Mô hình quy trình)</strong> là <em>thứ tự và nhịp lặp lại của 6 pha đó</em>. Mô hình nghiêm túc nào cũng vẫn có yêu cầu, thiết kế, code, test, triển khai, bảo trì — cái khác nhau là bạn đi một mạch từ trên xuống, đi chữ V đối xứng, chia lát tăng trưởng, xoay theo rủi ro, hay chạy từng vòng sprint ngắn.</p>
-
-<p><img src="https://media.cuongthai.com/images/academy/SWE202c/swe202c-d1-3-sdlc-tu-so-0-a1.webp" alt="Minh hoạ bốn khung hình học trực quan so sánh hình dáng quy trình của Waterfall bậc thang đi xuống, V-Model chữ V đối xứng, Spiral vòng xoắn mở rộng và Agile các vòng lặp liên tục"></p>
 
 <h4>3.1. Mô hình Thác nước (Waterfall Model)</h4>
 <p><strong>Cách chạy:</strong> Làm xong trọn vẹn Pha 1 và ký duyệt rồi mới sang Pha 2, xong Pha 2 mới sang Pha 3, chảy một chiều xuống như dòng thác cho tới khi bàn giao. Mỗi pha có cổng kiểm duyệt (milestone gate) và tài liệu chi tiết.</p>

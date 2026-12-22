@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
+- **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
+- **Nguyên nhân:** test nạp `ielts/data.ts` ở tiến trình con; Node 22 (CI) qua tsx coi `.ts` là CommonJS nên `DAYS` nằm trong `default`, Node 26 trên Mac cho thẳng.
+- **Cách sửa:** `vo.test.ts › before` lấy `n.DAYS ? n : n.default`; chạy lại bằng Node 22.23 và Node 26 đều 14/14.
+- **Ảnh hưởng:** chỉ bộ kiểm trên GitHub, web không bị gì.
+- **Bài học:** kiểm trước khi đẩy phải chạy `npm test` bằng đúng Node 22 của dự án, không phải bản Node mặc định của máy.
+
 ### 22/12/2026 — Web (ngoại ngữ, điện thoại) — thanh nhanh của trang bài bị thanh điều hướng web che (WEB-54)
 - **Triệu chứng:** dưới 640px, lúc mới mở và mỗi khi cuộn lên, thanh Mục lục / tốc độ / Hỏi nằm dưới thanh Trang chủ / Khoá học / Học tiếp; chỉ thấy khi cuộn xuống. Cuối trang còn dải trống khoảng 130px ngoài nền gỗ.
 - **Nguyên nhân:** `.duoi` trong `components/sach-hoc/vo/vo.module.css` là `sticky; bottom: 0`, không tính `--app-bottom-nav-h`; khoảng chừa cho thanh web nằm ở `.app-main`, ngoài nền của trang. Lúc soát dựng tĩnh, không có thanh web nên không thấy.

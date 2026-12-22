@@ -3,8 +3,8 @@
  * kiem-link-tai.mjs — mọi link tải và tài nguyên CỦA MÌNH trong bài có tệp thật không. Chạy trước mỗi lượt deploy.
  * Sinh ra 23/12/2026 (sổ lỗi GOITAI2312): hai gói lab bấm tải là 404 suốt một tháng mà không gì báo.
  *
- *   node --env-file=.env scripts/kiem-link-tai.mjs                 # đối chiếu danh sách kho R2 (nhanh, khoảng 2–4 phút)
- *   node --env-file=.env scripts/kiem-link-tai.mjs --nhanh         # chỉ quét chữ, không nạp mô-đun khoá (khoảng 1 phút)
+ *   node --env-file=.env scripts/kiem-link-tai.mjs                 # đối chiếu danh sách kho R2 (khoảng 5 phút, liệt kê kho chiếm phần lớn)
+ *   node --env-file=.env scripts/kiem-link-tai.mjs --nhanh         # chỉ quét chữ, không nạp mô-đun khoá (khoảng 3 phút)
  *   node scripts/kiem-link-tai.mjs                                 # không có khoá R2: hỏi CDN bằng HEAD, bỏ qua ảnh
  *   … --md ra.md   --json ra.json   --khong-head
  *

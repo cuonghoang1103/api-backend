@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — API (trang học) — một bài có nghìn thẻ `<code>` không đóng làm cả máy chủ đứng (TOMAU2312)
+- **Triệu chứng:** người soát chỉ ra; đo bản cũ với 8.000 thẻ `<code>` không đóng: 1,26 giây CPU liền một mạch, gấp đôi số thẻ là gấp bốn thời gian. Bản mới 13 ms.
+- **Nguyên nhân:** `toMau/index.ts` gặp mỗi thẻ mở lại dò tới cuối bài để tìm thẻ đóng; hai regex `([\s\S]*?)</div>` cũng vậy; thẻ `<code>` trong câu không bao giờ nhường luồng.
+- **Cách sửa:** ghép cặp thẻ một lượt cho cả bài, bỏ hai regex đó, nhường luồng ở mọi thẻ; bài quá 2 triệu ký tự, khối quá 60.000 hoặc dòng quá 2.000 thì để chữ không màu. Bộ đệm bài đã tô tính theo byte, trần 32 MB (trước là 48 triệu ký tự, tức tới 96 MB).
+- **Ảnh hưởng:** chỉ admin soạn được bài nên chưa ai gặp.
+- **Bài học:** `[\s\S]*?</x>` trên chữ không tin được là bình phương khi thiếu thẻ đóng. Trần bộ đệm phải tính bằng byte, vì một ký tự Việt là hai byte.
+
 ### 23/12/2026 — API (podcast của Không gian) — mỗi lượt gửi tiếng giữ 60 MB trong RAM, người gửi ngắt giữa chừng thì không nhả (KGTAITIENG2312)
 - **Triệu chứng:** người soát chỉ ra; vài người mạng chậm cùng gửi tệp to là đủ làm đầy RAM của backend.
 - **Nguyên nhân:** `multer.memoryStorage()` ôm cả tệp suốt lúc nhận; hạn 1 GB chỉ kiểm SAU khi nhận xong. Multer 1.4.5 không gọi `next` khi kết nối đứt, nên mọi thứ gắn với lượt đó nằm lại.

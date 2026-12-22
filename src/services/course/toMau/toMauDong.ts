@@ -8,6 +8,8 @@ import { laLenh, laLog, toMau, type Manh, type Mau } from './toMauLenh.js';
 const DAU_NHAC = /^((?:[\w.-]+@[\w.-]+(?::[^\s$#]*)?[$#]|(?:[\w./~-]+ ?)?(?:\([^)\n]{1,60}\))?\$) )(?=\S)/;
 /** Dấu nhắc của chương trình khác (psql, mongosh, PowerShell, python): không tô vì không phải shell. */
 const NHAC_KHAC = /^(?:PS[^>\n]{0,60}> |[\w-]{1,30}(?:=[#>]|>) |>>> |\.\.\. |mysql> )/;
+/** Dòng dài hơn thế này là dữ liệu dán vào (base64, JSON một dòng): các luật tô dò lại từ mỗi từ nên chậm theo bình phương. */
+const TRAN_DONG = 2000;
 const HINH_VE = /[│├└┌┐┘─━┃▼▲◄►⇒→←↓↑═║╔╗╚╝█▓░]/;
 const CHU_VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 const TU_HONG = /\b(?:Permission denied|Connection refused|Segmentation fault|Out of memory|out of memory|authentication failure|Authentication failure|command not found|No such file or directory|FATAL|CRITICAL|I\/O error|ERROR|FAILED)\b|^(?:error|Error|fatal|ERROR)(?=:| )|^\w*(?:Error|Exception)(?=:)/;
@@ -66,6 +68,7 @@ export function toMauDong(chu: string, bietLenh?: ReadonlySet<string>): KetQuaDo
   for (let i = 0; i < dong.length; i += 1) {
     if (i) them([{ v: '', t: '\n' }]);
     const d = dong[i]!;
+    if (d.length > TRAN_DONG) { them([{ v: '', t: d }]); continue; }
     const nhac = DAU_NHAC.exec(d);
     const lenhTran = !phien && !nhac && laLenh(d) && !HINH_VE.test(d) && !vanXuoi(d);
     if (nhac || lenhTran) {
@@ -80,6 +83,7 @@ export function toMauDong(chu: string, bietLenh?: ReadonlySet<string>): KetQuaDo
         let dong2 = false;
         while (j + 1 < dong.length && j - i < 60) {
           j += 1;
+          if (dong[j]!.length > TRAN_DONG) break;
           gom += `\n${dong[j]}`;
           if (keo === 'dong' ? !noiDai(gom) : dong[j]!.trim() === keo) { dong2 = true; break; }
         }

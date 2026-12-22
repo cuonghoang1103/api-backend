@@ -76,7 +76,7 @@
     {"chu":"分钟","doc":"fēnzhōng","nghia":"phút","loai":"mw","cap":"HSK2","nhom":"Đơn vị đo","viDu":"等我五分钟。","viDuNghia":"đợi tôi năm phút","anh":"ai-tu-phut-e5d9"},
     {"chu":"秒","doc":"miǎo","nghia":"giây","loai":"mw","cap":"HSK5","nhom":"Đơn vị đo","viDu":"等一下，只要三十秒。","viDuNghia":"Đợi một chút, chỉ cần ba mươi giây thôi.","anh":"ai-tu-giay-1415"},
     {"chu":"摄氏度","doc":"shèshìdù","nghia":"độ C","loai":"mw","cap":"HSK6","nhom":"Đơn vị đo","anh":"thermometer"},
-    {"chu":"度","doc":"dù","nghia":"độ; đo nhiệt độ, góc","loai":"mw","cap":"HSK2","nhom":"Đơn vị đo","viDu":"今天三十八度，太热了。","viDuNghia":"Hôm nay 38 độ, nóng quá."},
+    {"chu":"度","doc":"dù","nghia":"độ; đo nhiệt độ, góc","loai":"mw","cap":"HSK2","nhom":"Đơn vị đo","viDu":"今天三十八度，太热了。","viDuNghia":"Hôm nay 38 độ, nóng quá.","anh":"ai-tu-do-5bca"},
     {"chu":"元","doc":"yuán","nghia":"tệ; đơn vị tiền Trung Quốc","loai":"mw","cap":"HSK1","nhom":"Đơn vị đo","viDu":"这本书十元。","viDuNghia":"quyển sách này mười tệ"},
     {"chu":"个","doc":"gè","nghia":"cái, người; lượng từ chung","loai":"mw","cap":"HSK1","nhom":"Cách đếm & lượng từ","viDu":"我有三个朋友。","viDuNghia":"Tôi có ba người bạn.","anh":"ai-tu-cai-nguoi-ece0"},
     {"chu":"些","doc":"xiē","nghia":"một vài, một ít","loai":"mw","cap":"HSK4","nhom":"Cách đếm & lượng từ","viDu":"我买了一些水果。","viDuNghia":"Tôi đã mua một ít hoa quả.","anh":"ai-tu-mot-vai-mot-it-f03d"},

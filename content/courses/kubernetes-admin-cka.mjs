@@ -9,6 +9,7 @@
  * Ảnh bìa: người điều phối dựng (logo simple-icons kubernetes).
  */
 import { khung } from './_chung/khung.mjs';
+import { daSoan } from './kubernetes-admin-cka/_da-soan.mjs';
 
 export default {
   category: { slug: 'devops', name: 'DevOps & Vận hành', icon: 'Server', sortOrder: 4 },
@@ -27,7 +28,7 @@ export default {
     requirements: 'Đã học khoá Kubernetes trên trang này (ít nhất Chương 1–6 và Chương 8) hoặc làm được việc tương đương với kubectl; Linux dòng lệnh vững (khoá Linux & Bash: systemd, journalctl, quyền tệp); mạng cơ bản (IP, CIDR, DNS — khoá Networking for Developers). Máy có ≥ 16 GB RAM để chạy 3 máy ảo (Multipass/Vagrant/UTM) hoặc tài khoản cloud có giới hạn ngân sách; kind/minikube cho phần làm nhanh.',
     documentsNote: 'Tài liệu chính: kubernetes.io/docs (Administer a Cluster, kubeadm, Upgrading kubeadm clusters, Operating etcd clusters, PKI certificates and requirements, Certificate Management with kubeadm, Debug cluster, Version Skew Policy, Scheduling, Resource Quotas, Limit Ranges, Storage Classes) • etcd.io/docs (Disaster recovery, Maintenance) • github.com/cncf/curriculum (đề cương CKA chính thức) • training.linuxfoundation.org (trang kỳ thi CKA) • docs.tigera.io (Calico), docs.cilium.io • coredns.io/manual • Khoá Kubernetes, Linux & Bash, Networking for Developers trên trang này.',
   },
-  sections: khung('cka', [
+  sections: daSoan(khung('cka', [
     ['Section 0 — Why administer the cluster itself', 'Mục 0 — Vì sao phải quản trị chính cái cụm', 'Từ người dùng cụm thành người chịu trách nhiệm cho cụm.', [
       ['bat-dau-tai-day', 'Start here (1/2) — Cluster administration: what it is, where CKA came from, and who does this job', 'Bắt đầu tại đây (1/2) — Quản trị cụm là gì, CKA ra đời thế nào, và ai làm việc này', 'Người dùng cụm vs quản trị viên cụm · CNCF, Linux Foundation và kỳ thi CKA (thi trên terminal, có giờ) — mốc có nguồn · Cụm tự host vs managed (EKS/GKE/AKS): việc nào biến mất, việc nào còn · Vị trí DevOps/SRE/Platform và câu hỏi phỏng vấn hay gặp'],
       ['bat-dau-khi-khong-co', 'Start here (2/2) — The day the control plane died, and how to study this course', 'Bắt đầu tại đây (2/2) — Ngày control plane chết, và cách học khoá này', 'Chứng chỉ cụm hết hạn sau một năm — cả cụm "tự nhiên" từ chối kubectl · etcd mất mà không có bản sao lưu · Nâng cấp nhảy cóc phiên bản · Lộ trình: bên trong → dựng → vận hành → cứu · Dự án xuyên suốt: cụm LabFlow ba node'],
@@ -116,5 +117,5 @@ export default {
       ['dien-tap-su-co', 'Game day: break the control plane, the network and a node — then fix them against the clock', 'Ngày diễn tập: phá control plane, mạng và một node — rồi sửa trong giới hạn thời gian', 'Người phá và người sửa · Khôi phục etcd từ snapshot · Sửa manifest static pod · Viết postmortem không đổ lỗi'],
       ['ban-giao', 'Hand-over: the runbook, the upgrade calendar and presenting the project in an interview', 'Bàn giao: runbook, lịch nâng cấp và trình bày dự án khi phỏng vấn', 'Runbook đủ để người khác trực thay · Lịch gia hạn chứng chỉ và nâng cấp · Kể dự án theo STAR · Học tiếp: CKS, service mesh, nền tảng nội bộ'],
     ]],
-  ]),
+  ])),
 };

@@ -44,7 +44,7 @@
     {"chu":"右转","doc":"yòu zhuǎn","nghia":"rẽ phải","loai":"phr","cap":"HSK3","capUoc":true,"nhom":"Chỉ đường","viDu":"请在路口右转。","viDuNghia":"Xin hãy rẽ phải ở ngã đường.","anh":"right-arrow"},
     {"chu":"转弯","doc":"zhuǎnwān","nghia":"rẽ, quẹo","loai":"v","cap":"HSK4","nhom":"Chỉ đường","viDu":"到了前面的路口，请向左转弯。","viDuNghia":"Đến ngã tư phía trước, xin hãy rẽ trái."},
     {"chu":"进","doc":"jìn","nghia":"đi vào","loai":"v","cap":"HSK1","nhom":"Chỉ đường","viDu":"请从这个门进。","viDuNghia":"Mời vào từ cửa này.","anh":"ai-tu-di-vao-7edb"},
-    {"chu":"出","doc":"chū","nghia":"đi ra","loai":"v","cap":"HSK1","nhom":"Chỉ đường","viDu":"请从这里出去。","viDuNghia":"Mời đi ra từ đây."},
+    {"chu":"出","doc":"chū","nghia":"đi ra","loai":"v","cap":"HSK1","nhom":"Chỉ đường","viDu":"请从这里出去。","viDuNghia":"Mời đi ra từ đây.","anh":"ai-tu-di-ra-4a3e"},
     {"chu":"过","doc":"guò","nghia":"đi qua","loai":"v","cap":"HSK1","nhom":"Chỉ đường","viDu":"请等一下，车要过桥了。","viDuNghia":"Xin đợi một chút, xe sắp qua cầu rồi."},
     {"chu":"过马路","doc":"guò mǎlù","nghia":"qua đường","loai":"phr","cap":"HSK3","capUoc":true,"nhom":"Chỉ đường","viDu":"过马路的时候要看红绿灯。","viDuNghia":"Khi qua đường phải nhìn đèn giao thông."},
     {"chu":"沿着","doc":"yánzhe","nghia":"dọc theo","loai":"prep","cap":"HSK6","nhom":"Chỉ đường","viDu":"沿着这条路走。","viDuNghia":"Đi dọc theo con đường này.","anh":"ai-tu-doc-theo-04cc"},

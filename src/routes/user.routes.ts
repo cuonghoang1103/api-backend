@@ -424,6 +424,7 @@ router.get('/:id/posts', authenticate, async (req: any, res: Response<ApiRespons
     const legacySongById = new Map(legacySongs.map((s) => [s.id, s]));
 
     const { serializePost, loadReactionData, boDemCamXucRong } = await import('../services/social.service.js');
+    const { moKhoaNhac } = await import('../services/nhac/nhacBaiViet.js');
 
     // Hydrate the SAME reaction + poll-vote data getFeed produces, so
     // like/reaction counts, the viewer's own reaction, and poll state
@@ -444,6 +445,7 @@ router.get('/:id/posts', authenticate, async (req: any, res: Response<ApiRespons
         myReactionType: (post.likes as Array<{ type: string }> | undefined)?.[0]?.type ?? null,
       });
     });
+    await moKhoaNhac(data, req.user.userId);
 
     res.json({ success: true, data: { items: data, nextCursor, hasMore, limit } });
   } catch (err) {
@@ -615,6 +617,7 @@ router.get('/:id/liked', authenticate, async (req: any, res: Response<ApiRespons
     const legacySongByIdLiked = new Map(legacySongsLiked.map((s) => [s.id, s]));
 
     const { serializePost, boDemCamXucRong } = await import('../services/social.service.js');
+    const { moKhoaNhac } = await import('../services/nhac/nhacBaiViet.js');
     const data = orderedPosts.map((post: any) => {
       if (post.musicTrackId && !post.postMusic?.song && legacySongByIdLiked.has(post.musicTrackId)) {
         post._song = legacySongByIdLiked.get(post.musicTrackId);
@@ -641,6 +644,7 @@ router.get('/:id/liked', authenticate, async (req: any, res: Response<ApiRespons
         myReactionType,
       });
     });
+    await moKhoaNhac(data, req.user?.userId ?? null);
 
     const hasMore = likes.length > limit;
     // nextCursor = the LAST seen SocialLike.id so the next page

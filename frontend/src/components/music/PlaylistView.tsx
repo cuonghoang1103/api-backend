@@ -9,6 +9,7 @@ import { toast } from 'sonner';
 import type { Playlist, Track } from '@/types';
 import { formatDuration } from '@/hooks/useMusicQueries';
 import { SafeImage } from '@/components/ui/SafeImage';
+import { getMediaUrl } from '@/lib/utils';
 
 const DEFAULT_COVER = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=400&q=80';
 
@@ -18,9 +19,7 @@ interface PlaylistViewProps {
 }
 
 function buildAudioUrl(raw: { audioUrl?: string | null; localPath?: string | null; id: number }): string {
-  if (raw.audioUrl?.trim()) return raw.audioUrl;
-  if (raw.localPath?.trim()) return `/uploads/${raw.localPath.replace(/^\/+/, '')}`;
-  return `/api/v1/music/stream/${raw.id}`;
+  return getMediaUrl(raw.localPath, raw.audioUrl, raw.id);
 }
 
 interface PlaylistTrack {

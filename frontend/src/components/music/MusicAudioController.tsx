@@ -1,10 +1,12 @@
 'use client';
 
 import { useEffect, useRef, useCallback } from 'react';
+import { toast } from 'sonner';
 import { useMusicStore } from '@/store/musicStore';
 import { setAudioAnalyser } from '@/hooks/useAudioAnalyser';
 import { loadYouTubeAPI, isYouTubeUrl } from '@/lib/youtube-player';
 import { getMediaUrl } from '@/lib/utils';
+import { boVe, giuVeTuoi, laLinkPhat, linkCoVe, veConHan, xinVe } from '@/lib/veNhac';
 
 // Declare the YouTube IFrame API global
 declare global {
@@ -240,6 +242,7 @@ export default function MusicAudioController() {
   } = useMusicStore();
 
   const prevTrackIdRef = useRef<string | null>(null);
+  const phucHoiRef = useRef<(() => Promise<void>) | null>(null);
   const ytPollingRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // ── Media Session: lock-screen / control-center transport ─────────────
@@ -655,7 +658,13 @@ export default function MusicAudioController() {
     // `triggered` guards against the same near-end condition being reported
     // on multiple timeupdate ticks; it resets when the user seeks back.
     let triggered = false;
+    // Đang nạp lại link (vé hết hạn / rớt mạng): bỏ qua timeupdate giây 0 của lần nạp mới, không thì mất chỗ đang nghe.
+    let dangPhucHoi = false;
+    let soLanPhucHoi = 0;
+    let mocPhucHoi = 0;
     const handleTimeUpdate = () => {
+      if (dangPhucHoi) return;
+      giuVeTuoi();
       const t = audio.currentTime;
       const d = audio.duration;
       setCurrentTime(t);
@@ -683,49 +692,55 @@ export default function MusicAudioController() {
     const handleError = () => {
       console.warn('[MusicAudioController] Audio error:', audio.src, audio.error?.message);
 
-      // Recovery: a single broken <audio> element stays broken
-      // for the rest of its lifetime (subsequent audio.play()
-      // calls reject with NotSupportedError, the one-shot canplay
-      // retry in tryPlay() never fires because the element can't
-      // progress). Previously this left the user stuck — pressing
-      // play did nothing, the spinning disc kept spinning, and
-      // the only fix was a hard reload. Now we rebuild the source:
-      //  - clear src, then re-set the same URL and reload()
-      //  - when canplay fires (only on a real recoverable failure),
-      //    re-attempt audio.play() if the store still says we
-      //    should be playing
-      //  - guard against an infinite loop: only retry once per
-      //    audio-element lifetime. A persistent 4xx/5xx on the
-      //    source URL will still surface, but the user's manual
-      //    next-track click will replace the src and try again.
-      const currentSrc = audio.src;
-      // Pull latest store state — handleError is bound to the
-      // initial-load useEffect closure so isPlaying/currentTrack
-      // may be stale; the store getters below always read fresh.
       const s = useMusicStore.getState();
-      if (!currentSrc || !s.currentTrack || !s.isPlaying) return;
-      if (audio.dataset.recovered === '1') return; // already retried
-      audio.dataset.recovered = '1';
-      try {
-        audio.removeAttribute('src');
-        audio.load();
-        audio.src = currentSrc;
-        audio.load();
-      } catch {
-        /* load() can throw synchronously on detached nodes; ignore */
-      }
-      const onCanPlay = () => {
-        audio.removeEventListener('canplay', onCanPlay);
-        // Re-check the store at canplay time — the user may have
-        // paused or switched tracks during the recovery window.
-        const s2 = useMusicStore.getState();
-        if (!s2.isPlaying || !s2.currentTrack) return;
-        audio.play().catch(() => {
-          /* still blocked; the next user click will retry */
-        });
-      };
-      audio.addEventListener('canplay', onCanPlay);
+      if (!s.currentTrack || !audio.getAttribute('src') || dangPhucHoi) return;
+      // Bài đang phát là YouTube ⇒ thẻ <audio> chỉ vừa bị tháo nguồn, không có gì để phục hồi.
+      if (isYouTubeUrl(getMediaUrl(s.currentTrack.localPath, s.currentTrack.audioUrl, s.currentTrack.id)).isYT) return;
+      // Đang dừng mà link hết hạn: chưa làm gì, lần bấm phát kế tiếp gọi `phucHoiPhat`.
+      if (s.isPlaying) void phucHoi();
     };
+
+    /**
+     * Nạp lại đúng bài, đúng giây đang nghe bằng vé MỚI. Chạy khi link hết hạn sau khi dừng lâu, máy chủ vừa khởi động lại,
+     * hoặc rớt mạng. Tối đa 4 lần trong 2 phút, giãn 0 · 1 · 3 · 6 giây.
+     */
+    const phucHoi = async () => {
+      if (dangPhucHoi) return;
+      const s = useMusicStore.getState();
+      const bai = s.currentTrack;
+      if (!bai) return;
+      if (Date.now() - mocPhucHoi > 120_000) { soLanPhucHoi = 0; mocPhucHoi = Date.now(); }
+      if (soLanPhucHoi >= 4) { s.pause(); toast.error(`Chưa phát được “${bai.title}”. Thử lại sau ít phút.`); return; }
+      const cho = [0, 1000, 3000, 6000][soLanPhucHoi++] ?? 6000;
+      dangPhucHoi = true;
+      const giay = audio.currentTime > 0.5 ? audio.currentTime : s.currentTime;
+      const link = boVe(audio.src);
+      try {
+        if (cho) await new Promise((r) => setTimeout(r, cho));
+        if (laLinkPhat(link) && !(await xinVe())) {
+          if (useMusicStore.getState().currentTrack?.id === bai.id) {
+            useMusicStore.getState().pause();
+            toast.error('Trang nhạc chưa mở cho tài khoản này, hoặc mất kết nối.');
+          }
+          return;
+        }
+        if (useMusicStore.getState().currentTrack?.id !== bai.id) return;
+        await new Promise<void>((xong) => {
+          const het = () => { audio.removeEventListener('loadedmetadata', het); audio.removeEventListener('error', het); clearTimeout(hen); xong(); };
+          const hen = setTimeout(het, 15_000);
+          audio.addEventListener('loadedmetadata', het);
+          audio.addEventListener('error', het);
+          audio.src = linkCoVe(link);
+          audio.load();
+        });
+        if (audio.error) { setTimeout(() => { if (useMusicStore.getState().isPlaying) void phucHoi(); }, 0); return; }
+        if (giay > 0.5) audio.currentTime = giay;
+        if (useMusicStore.getState().isPlaying) audio.play().catch(() => { /* bị chặn tự phát ⇒ cú bấm kế tiếp */ });
+      } finally {
+        dangPhucHoi = false;
+      }
+    };
+    phucHoiRef.current = phucHoi;
 
     audio.addEventListener('timeupdate', handleTimeUpdate);
     audio.addEventListener('loadedmetadata', handleLoadedMetadata);
@@ -877,7 +892,8 @@ export default function MusicAudioController() {
     if (isYT) {
       if (audio) {
         audio.pause();
-        audio.src = '';
+        audio.removeAttribute('src');
+        audio.load();
       }
       // Chưa bấm phát (bài khôi phục từ lần trước) ⇒ chưa đụng tới YouTube;
       // hiệu ứng play/pause bên dưới tạo player ở lần bấm phát đầu tiên.
@@ -901,14 +917,19 @@ export default function MusicAudioController() {
     const trackChanged = prevTrackIdRef.current !== trackId;
     if (trackChanged) prevTrackIdRef.current = trackId;
 
-    if (audio.src === rawUrl && !trackChanged) {
+    if (boVe(audio.src) === rawUrl && !trackChanged) {
       // Same track already loaded — no reload needed. The play/pause
       // effect below will start/stop playback as needed.
       return;
     }
 
-    audio.src = rawUrl;
-    audio.load();
+    let daDoi = false;
+    const nap = () => { audio.src = linkCoVe(rawUrl); audio.load(); };
+    // Thường đã có vé sẵn ⇒ gắn link ngay trong cử chỉ bấm. Chưa có (lần đầu, tab ngủ lâu) ⇒ xin rồi nạp.
+    if (laLinkPhat(rawUrl) && !veConHan()) {
+      audio.removeAttribute('src');
+      void xinVe().then(() => { if (!daDoi) nap(); });
+    } else nap();
 
     // After metadata loads, restore the persisted playback position for
     // freshly-loaded tracks (e.g. after a page reload). Only seek if the
@@ -987,6 +1008,7 @@ export default function MusicAudioController() {
     } else {
       audio.addEventListener('loadedmetadata', onLoadedMetadataForRestore, { once: true });
     }
+    return () => { daDoi = true; audio.removeEventListener('loadedmetadata', onLoadedMetadataForRestore); };
   }, [
     currentTrack?.id,
     currentTrack?.audioUrl,
@@ -1042,6 +1064,8 @@ export default function MusicAudioController() {
       if (audioContextRef.current?.state === 'suspended') {
         audioContextRef.current.resume().catch(() => {});
       }
+      if (audio.error) { void phucHoiRef.current?.(); return; }
+      if (!audio.getAttribute('src')) return; // đang xin vé — nạp xong thì loadedmetadata tự phát
       audio.play().catch((err) => {
         console.warn('[MusicAudioController] play() rejected (toggle):', err?.message);
         // Retry on canplay in case the audio isn't ready yet

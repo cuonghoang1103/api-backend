@@ -12,6 +12,8 @@
  *   - Nhập câu hỏi: bảng (CSV/xlsx theo mẫu), Aiken, GIFT (tập con thông dụng) — trả lỗi theo từng dòng/khối để xem trước.
  */
 
+import { nhacChuPhuongAn } from '../../utils/nhacChuPhuongAn.js';
+
 export const QUESTION_TYPES = ['SINGLE', 'MULTI', 'TRUE_FALSE', 'SHORT', 'MATCH'] as const;
 export type QuestionType = (typeof QUESTION_TYPES)[number];
 export const SHOW_ANSWERS = ['IMMEDIATE', 'AFTER_DUE', 'NEVER'] as const;
@@ -231,7 +233,9 @@ export function buildPaper(items: readonly QuizItem[], bank: readonly BankQuesti
     };
     if (q.type === 'SINGLE' || q.type === 'MULTI') {
       const opts = q.options as QOption[];
-      const order = cfg.shuffleOptions ? shuffled(opts, rand) : opts.slice();
+      // Đề / lời giải gọi phương án bằng chữ cái ("B is right", "cả A và B") ⇒ giữ thứ tự soạn, xáo là chữ chỉ sai câu (QUIZNHAN2212)
+      const giuThuTu = nhacChuPhuongAn({ question: q.prompt, options: opts.map((o) => o.text), explanation: q.explanation });
+      const order = cfg.shuffleOptions && !giuThuTu ? shuffled(opts, rand) : opts.slice();
       base.options = order.map((o, j) => ({ id: `o${j}`, text: o.text, src: o.id }));
     } else if (q.type === 'MATCH') {
       const pairs = q.options as QPair[];

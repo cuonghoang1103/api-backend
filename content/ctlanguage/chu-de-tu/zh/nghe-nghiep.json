@@ -48,7 +48,7 @@
     {"chu":"建筑工人","doc":"jiànzhù gōngrén","nghia":"công nhân xây dựng","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"建筑工人正在盖新楼。","viDuNghia":"Công nhân xây dựng đang xây tòa nhà mới.","anh":"construction-worker"},
     {"chu":"建筑师","doc":"jiànzhùshī","nghia":"kiến trúc sư","loai":"n","cap":"HSK6","nhom":"Kỹ thuật & sản xuất","viDu":"这位建筑师设计的大楼成为了城市的新地标。","viDuNghia":"Tòa nhà do kiến trúc sư này thiết kế đã trở thành địa danh mới của thành phố.","anh":"ai-tu-kien-truc-su-d58d"},
     {"chu":"机械师","doc":"jīxièshī","nghia":"thợ cơ khí","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất","anh":"mechanic"},
-    {"chu":"焊工","doc":"hàngōng","nghia":"thợ hàn","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"焊工正在焊接零件。","viDuNghia":"Thợ hàn đang hàn các bộ phận."},
+    {"chu":"焊工","doc":"hàngōng","nghia":"thợ hàn","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỹ thuật & sản xuất","viDu":"焊工正在焊接零件。","viDuNghia":"Thợ hàn đang hàn các bộ phận.","anh":"ai-tu-tho-han-e2ac"},
     {"chu":"师傅","doc":"shīfu","nghia":"thợ lành nghề","loai":"n","cap":"HSK5","nhom":"Kỹ thuật & sản xuất","viDu":"师傅正在修理我的电脑。","viDuNghia":"Người thợ đang sửa máy tính của tôi."},
     {"chu":"厂长","doc":"chǎng zhǎng","nghia":"giám đốc nhà máy","loai":"n","cap":"HSK5","nhom":"Kỹ thuật & sản xuất","viDu":"厂长明天要检查生产情况。","viDuNghia":"Giám đốc nhà máy sẽ kiểm tra tình hình sản xuất vào ngày mai."},
     {"chu":"演员","doc":"yǎnyuán","nghia":"diễn viên","loai":"n","cap":"HSK3","nhom":"Nghệ thuật & truyền thông","viDu":"她是演员。","viDuNghia":"Cô ấy là diễn viên.","anh":"performing-arts"},

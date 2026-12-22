@@ -1,0 +1,14 @@
+.bia {
+  position: relative; display: block; aspect-ratio: 1; container-type: inline-size; border-radius: 2px; overflow: visible; text-align: left;
+  font-family: var(--phong-dia, 'Arial Narrow', Arial, sans-serif);
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.4), 1px 1px 0 #d8cfc8, 2px 2px 0 #9a8f88, 4px 6px 5px rgba(12, 5, 2, 0.5), 10px 16px 20px rgba(12, 5, 2, 0.5);
+}
+.bia > i { position: absolute; inset: 0; border-radius: 2px; }
+.cu { background: url(./anh/bia_cu.webp) 0 0/100% 100%; mix-blend-mode: hard-light; }
+.tenBia { position: absolute; left: 6cqw; right: 5cqw; top: 6.5cqw; line-height: 0.92; font-weight: 900; letter-spacing: -0.035em; overflow-wrap: break-word; }
+.tem {
+  position: absolute; right: 5cqw; bottom: 5cqw; width: 30cqw; height: 30cqw; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  font-size: max(13px, 7cqw); font-weight: 900; line-height: 1; color: #3a2200; transform: rotate(-14deg);
+  background: conic-gradient(#f7dd8a, #dcab4c, #fbe9ab, #d6a445, #f3d47a, #dcab4c, #f7dd8a);
+  box-shadow: 0 0 0 1px rgba(90, 50, 0, 0.35) inset, 1px 2px 3px rgba(0, 0, 0, 0.45);
+}

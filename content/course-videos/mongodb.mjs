@@ -73,5 +73,6 @@ export default {
     'mgo-11-3-phong-van': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-03-phong-van-8a30c74d.mp4' }, defaultVideoTrack: 'VI'},
     'mgo-4-5-covered-chi-phi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-05-covered-chi-phi-e5afca93.mp4' }, defaultVideoTrack: 'VI'},
     'mgo-6-4-read-concern': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-04-read-concern-a112297e.mp4' }, defaultVideoTrack: 'VI'},
+    'mgo-11-4-thi-cuoi-khoa': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-04-thi-cuoi-khoa-5f7fdcc9.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

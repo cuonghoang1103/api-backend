@@ -962,7 +962,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                               )}
                               <span className="text-xs text-text-muted">
                                 {lesson.lessonType === 'QUIZ' ? '📝 Trắc nghiệm'
-                                  : lesson.lessonType === 'EXERCISE' ? '📄 Bài tập'
+                                  : lesson.lessonType === 'EXERCISE' ? `📄 Bài tập${lessonDuration(lesson) > 0 ? ` · ${formatDuration(lessonDuration(lesson))}` : ''}`
                                   : lesson.lessonType === 'SOLUTION' ? '✅ Đáp án'
                                   : lesson.chiThamKhao ? (locale === 'en' ? 'Reference video' : 'Video tham khảo')
                                   : lessonDuration(lesson) > 0 ? formatDuration(lessonDuration(lesson)) : ''}
@@ -1081,6 +1081,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                     || /\.pdf(\?|$)/i.test(d.fileUrl || '')
                     || /\.pdf(\?|$)/i.test(d.title || ''),
                 );
+                // Lab của khoá Courses là bài viết + video, không có PDF ⇒ chỉ báo thiếu khi bài thật sự trống.
+                if (!pdf && (videoTracks.length > 0 || currentLesson.content || currentLesson.content === undefined)) return null;
                 if (!pdf) return (
                   <div className="mb-6 rounded-2xl border border-darkborder bg-darkcard p-6 text-sm text-text-muted">
                     Chưa có file PDF cho bài này.

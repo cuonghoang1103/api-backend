@@ -1,5 +1,5 @@
 {"ma":"thoi-tiet","nn":"zh","tu":[
-    {"chu":"四季","doc":"sìjì","nghia":"bốn mùa","loai":"n","cap":"HSK6","nhom":"Bốn mùa","viDu":"云南的四季气候变化不大，全年都适合旅游。","viDuNghia":"Vân Nam có khí hậu bốn mùa thay đổi không lớn, quanh năm đều thích hợp du lịch."},
+    {"chu":"四季","doc":"sìjì","nghia":"bốn mùa","loai":"n","cap":"HSK6","nhom":"Bốn mùa","viDu":"云南的四季气候变化不大，全年都适合旅游。","viDuNghia":"Vân Nam có khí hậu bốn mùa thay đổi không lớn, quanh năm đều thích hợp du lịch.","anh":"ai-tu-bon-mua-6301"},
     {"chu":"春天","doc":"chūntiān","nghia":"mùa xuân","loai":"n","cap":"HSK2","nhom":"Bốn mùa","viDu":"春天来了，花都开了。","viDuNghia":"Mùa xuân đến rồi, hoa nở hết cả.","anh":"blossom"},
     {"chu":"夏天","doc":"xiàtiān","nghia":"mùa hè","loai":"n","cap":"HSK2","nhom":"Bốn mùa","viDu":"夏天我喜欢去游泳。","viDuNghia":"Mùa hè tôi thích đi bơi.","anh":"sun"},
     {"chu":"秋天","doc":"qiūtiān","nghia":"mùa thu","loai":"n","cap":"HSK2","nhom":"Bốn mùa","viDu":"北京的秋天最漂亮。","viDuNghia":"Mùa thu Bắc Kinh đẹp nhất.","anh":"maple-leaf"},
@@ -38,7 +38,7 @@
     {"chu":"热","doc":"rè","nghia":"nóng","loai":"adj","cap":"HSK1","nhom":"Nhiệt độ & cảm giác","viDu":"今天太热了！","viDuNghia":"Hôm nay nóng quá!","anh":"hot-face"},
     {"chu":"冷","doc":"lěng","nghia":"lạnh","loai":"adj","cap":"HSK1","nhom":"Nhiệt độ & cảm giác","viDu":"北京的冬天很冷。","viDuNghia":"Mùa đông Bắc Kinh rất lạnh.","anh":"cold-face"},
     {"chu":"温度","doc":"wēndù","nghia":"nhiệt độ","loai":"n","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"今天的温度很低。","viDuNghia":"Nhiệt độ hôm nay rất thấp.","anh":"thermometer"},
-    {"chu":"度","doc":"dù","nghia":"độ","loai":"mw","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"今天三十八度，太热了。","viDuNghia":"Hôm nay 38 độ, nóng quá."},
+    {"chu":"度","doc":"dù","nghia":"độ","loai":"mw","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"今天三十八度，太热了。","viDuNghia":"Hôm nay 38 độ, nóng quá.","anh":"ai-tu-do-5bca"},
     {"chu":"暖和","doc":"nuǎnhuo","nghia":"ấm áp","loai":"adj","cap":"HSK3","nhom":"Nhiệt độ & cảm giác","viDu":"春天天气很暖和。","viDuNghia":"Mùa xuân thời tiết rất ấm áp.","anh":"ai-tu-am-ap-5be5"},
     {"chu":"凉快","doc":"liángkuai","nghia":"mát mẻ","loai":"adj","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"秋天很凉快，很舒服。","viDuNghia":"Mùa thu mát mẻ, rất dễ chịu."},
     {"chu":"闷","doc":"mèn","nghia":"oi bức","loai":"adj","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"今天天气很闷","viDuNghia":"Hôm nay thời tiết oi bức"},
@@ -51,7 +51,7 @@
     {"chu":"零下","doc":"língxià","nghia":"dưới không độ","loai":"adv","cap":"HSK2","nhom":"Nhiệt độ & cảm giác","viDu":"晚上温度会降到零下五度。","viDuNghia":"Buổi tối nhiệt độ sẽ giảm xuống âm 5 độ."},
     {"chu":"零度","doc":"língdù","nghia":"không độ","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Nhiệt độ & cảm giác","viDu":"今晚温度会降到零度以下。","viDuNghia":"Tối nay nhiệt độ sẽ giảm xuống dưới độ không."},
     {"chu":"高温","doc":"gāo wēn","nghia":"nhiệt độ cao","loai":"n","cap":"HSK5","nhom":"Nhiệt độ & cảm giác","viDu":"高温天气要注意防暑降温。","viDuNghia":"Trời nóng bức cần chú ý phòng chống say nắng và hạ nhiệt.","anh":"thermometer"},
-    {"chu":"低温","doc":"dī wēn","nghia":"nhiệt độ thấp","loai":"n","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"北方地区冬季经常出现零下低温。","viDuNghia":"Vùng phía bắc mùa đông thường xuất hiện nhiệt độ dưới không độ."},
+    {"chu":"低温","doc":"dī wēn","nghia":"nhiệt độ thấp","loai":"n","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"北方地区冬季经常出现零下低温。","viDuNghia":"Vùng phía bắc mùa đông thường xuất hiện nhiệt độ dưới không độ.","anh":"ai-tu-nhiet-do-thap-185c"},
     {"chu":"升温","doc":"shēngwēn","nghia":"nhiệt độ tăng","loai":"v","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"明天会升温。","viDuNghia":"Ngày mai nhiệt độ sẽ tăng."},
     {"chu":"降温","doc":"jiàngwēn","nghia":"nhiệt độ giảm","loai":"v","cap":"HSK4","nhom":"Nhiệt độ & cảm giác","viDu":"今晚开始降温。","viDuNghia":"Tối nay bắt đầu trở lạnh."},
     {"chu":"摄氏度","doc":"shèshìdù","nghia":"độ C","loai":"n","cap":"HSK6","nhom":"Nhiệt độ & cảm giác","viDu":"今天三十摄氏度。","viDuNghia":"Hôm nay ba mươi độ C.","anh":"thermometer"},
@@ -85,5 +85,5 @@
     {"chu":"寒潮","doc":"háncháo","nghia":"đợt rét đậm","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"气象部门提醒市民，星期三将有一股寒潮来袭。","viDuNghia":"Cơ quan khí tượng nhắc nhở người dân, thứ Tư sẽ có một đợt không khí lạnh tràn về.","anh":"cold-face"},
     {"chu":"雷阵雨","doc":"léizhènyǔ","nghia":"mưa rào có sấm","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"下午突然下起了雷阵雨，我们只好在咖啡馆躲雨。","viDuNghia":"Chiều nay bỗng nhiên mưa rào kèm sấm, chúng tôi đành phải trú mưa trong quán cà phê.","anh":"cloud-with-lightning-and-rain"},
     {"chu":"暴风雪","doc":"bàofēngxuě","nghia":"bão tuyết","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"暴风雪导致所有航班被迫取消。","viDuNghia":"Cơn bão tuyết khiến tất cả các chuyến bay bị buộc phải hủy bỏ.","anh":"cloud-with-snow"},
-    {"chu":"极端天气","doc":"jíduān tiānqì","nghia":"thời tiết cực đoan","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"近年来，极端天气出现的频率越来越高。","viDuNghia":"Những năm gần đây, thời tiết cực đoan xuất hiện ngày càng thường xuyên."}
+    {"chu":"极端天气","doc":"jíduān tiānqì","nghia":"thời tiết cực đoan","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Hiện tượng đặc biệt","viDu":"近年来，极端天气出现的频率越来越高。","viDuNghia":"Những năm gần đây, thời tiết cực đoan xuất hiện ngày càng thường xuyên.","anh":"ai-tu-thoi-tiet-cuc-doan-7254"}
   ]}

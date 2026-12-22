@@ -3,6 +3,7 @@ import { prisma } from '../config/database.js';
 import { authenticate, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { renderProjectMarkdown } from '../services/projectMarkdown.service.js';
+import { quenQuyenNhacSocket } from '../socket/listen-together.js';
 import { getMusicAccessMode, setMusicAccessMode, setUserMusicAccess, type MusicAccessMode } from '../services/musicAccess.service.js';
 import { getIO } from '../socket/messaging.socket.js';
 import { getSystemStats } from '../services/systemStats.service.js';
@@ -651,6 +652,7 @@ router.put('/music-access', authenticate, requireAdmin('ROLE_ADMIN'), async (req
   try {
     const mode = await setMusicAccessMode(req.body?.mode as MusicAccessMode);
     // Realtime: every connected client re-checks its music access.
+    quenQuyenNhacSocket(getIO());
     getIO()?.emit('music:access-changed', { scope: 'global', mode });
     res.json({ success: true, data: { mode } });
   } catch (error) { next(error); }
@@ -666,6 +668,7 @@ router.patch('/users/:id/toggle-music-access', authenticate, requireAdmin('ROLE_
     const allowed = typeof req.body?.allowed === 'boolean' ? req.body.allowed : !current.musicAccess;
     const updated = await setUserMusicAccess(id, allowed);
     // Realtime: nudge just that user to re-check.
+    quenQuyenNhacSocket(getIO());
     getIO()?.to(`user:${id}`).emit('music:access-changed', { scope: 'user', userId: id, musicAccess: allowed });
     res.json({ success: true, data: updated });
   } catch (error) { next(error); }

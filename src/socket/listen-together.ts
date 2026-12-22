@@ -33,6 +33,9 @@
 
 import type { Server as IOServer, Socket } from 'socket.io';
 import { logger } from '../utils/logger.js';
+import { quyenNhac } from '../services/musicAccess.service.js';
+import { boVe } from '../services/nhac/veNghe.js';
+import { maYouTube } from '../services/nhac/nguonPhat.js';
 
 interface TrackMeta {
   id: string;
@@ -126,6 +129,16 @@ function effectiveState(room: Room): RoomState {
   };
 }
 
+/**
+ * Link phát qua phòng chung. Chỉ giữ link YouTube và link phát `/music/stream/<id>` ĐÃ BỎ VÉ — vé gắn với người gửi, chuyền
+ * cho cả phòng là cho mượn quyền; mỗi máy tự gắn vé của mình. Khoá R2 trần, link kho, `javascript:`… đều bị bỏ.
+ */
+export function linkChoPhong(raw: unknown): string | null {
+  const s = raw == null ? '' : String(raw).trim().slice(0, 700);
+  if (maYouTube(s)) return s;
+  return /^(https?:\/\/[^/]+)?\/api\/v1\/music\/stream\/\d+(\?[^\s]*)?$/.test(s) ? boVe(s) : null;
+}
+
 function sanitizeTrack(raw: unknown): TrackMeta | null {
   if (!raw || typeof raw !== 'object') return null;
   const t = raw as Record<string, unknown>;
@@ -134,14 +147,49 @@ function sanitizeTrack(raw: unknown): TrackMeta | null {
     id: String(t.id),
     title: String(t.title ?? 'Unknown'),
     artist: String(t.artist ?? ''),
-    // Chặn lược đồ nguy hiểm (`javascript:`/`file:`/`data:`) — key R2 trần và link http vẫn qua như cũ.
-    audioUrl: t.audioUrl != null && !/^\s*(javascript|data|file|vbscript):/i.test(String(t.audioUrl)) ? String(t.audioUrl).slice(0, 700) : null,
+    audioUrl: linkChoPhong(t.audioUrl),
     coverImage: t.coverImage != null ? String(t.coverImage) : null,
     durationSeconds: Number.isFinite(Number(t.durationSeconds)) ? Number(t.durationSeconds) : null,
   };
 }
 
-export function registerListenTogether(io: IOServer, socket: Socket, user: ConnUser): void {
+/** Phòng socket của những người ĐANG được dùng trang nhạc — "đang nghe bài gì" chỉ phát trong phòng này. */
+const PHONG_DUOC_NGHE = 'nhac:duoc-nghe';
+const NHO_QUYEN_MS = 30_000;
+
+/** Đổi mức trang nhạc / cấp-thu quyền ⇒ mọi kết nối phải hỏi lại quyền ngay, không chờ hết 30 giây nhớ. */
+export function quenQuyenNhacSocket(io: IOServer | null | undefined): void {
+  for (const s of io?.sockets.sockets.values() ?? []) {
+    s.data.quyenNhacDen = 0;
+    void s.leave(PHONG_DUOC_NGHE);
+    // Người đang ngồi trong phòng nghe chung chỉ NHẬN, không gửi gì ⇒ phải tự hỏi lại để mời ra khi mất quyền.
+    if ([...s.rooms].some((r) => r.startsWith('listen:'))) void (s.data.hoiLaiQuyenNhac as (() => Promise<boolean>) | undefined)?.();
+  }
+}
+
+export function registerListenTogether(
+  io: IOServer, socket: Socket, user: ConnUser,
+  hoiQuyen: (userId: number) => Promise<{ duoc: boolean }> = quyenNhac,
+): void {
+  // MUS-14: cùng một cổng quyền với API nhạc. Nhớ 30 giây vì chủ phòng gửi nhịp 3 giây/lần.
+  const duocNghe = async (): Promise<boolean> => {
+    if (Number(socket.data.quyenNhacDen ?? 0) > Date.now()) return socket.data.quyenNhac === true;
+    const duoc = (await hoiQuyen(user.id).catch(() => null))?.duoc ?? false;
+    socket.data.quyenNhac = duoc;
+    socket.data.quyenNhacDen = Date.now() + NHO_QUYEN_MS;
+    if (duoc) await socket.join(PHONG_DUOC_NGHE);
+    else for (const r of [...(socket.rooms ?? [])]) if (r === PHONG_DUOC_NGHE || r.startsWith('listen:')) await socket.leave(r);
+    return duoc;
+  };
+  socket.data.hoiLaiQuyenNhac = duocNghe;
+  /** Bọc một sự kiện nhạc: chưa được nghe ⇒ ack `khong_co_quyen`, không làm gì. */
+  const nghe = (ten: string, viec: (payload: any, cb?: (res: unknown) => void) => void) =>
+    socket.on(ten, (payload: any, cb?: (res: unknown) => void) => {
+      void duocNghe().then((duoc) => {
+        if (duoc) viec(payload, cb);
+        else if (typeof cb === 'function') cb({ ok: false, error: 'khong_co_quyen' });
+      });
+    });
   // Add this socket as a member of `room` (multi-tab safe).
   const addMember = (room: Room) => {
     let m = room.members.get(user.id);
@@ -183,7 +231,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     }
   };
 
-  socket.on('listen:create', (payload: any, cb?: (res: unknown) => void) => {
+  nghe('listen:create', (payload: any, cb?: (res: unknown) => void) => {
     try {
       const id = genRoomId();
       const room: Room = {
@@ -214,7 +262,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     }
   });
 
-  socket.on('listen:join', (payload: any, cb?: (res: unknown) => void) => {
+  nghe('listen:join', (payload: any, cb?: (res: unknown) => void) => {
     const id = String(payload?.roomId ?? '').toUpperCase();
     const room = rooms.get(id);
     if (!room) {
@@ -236,7 +284,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     if (fullyLeft) finalizeLeave(room);
   });
 
-  socket.on('listen:control', (payload: any) => {
+  nghe('listen:control', (payload: any) => {
     const id = String(payload?.roomId ?? '').toUpperCase();
     const room = rooms.get(id);
     // Only the host may drive playback.
@@ -253,7 +301,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     socket.to(roomKey(id)).emit('listen:state', { roomId: id, ...room.state });
   });
 
-  socket.on('listen:sync-request', (payload: any, cb?: (res: unknown) => void) => {
+  nghe('listen:sync-request', (payload: any, cb?: (res: unknown) => void) => {
     const id = String(payload?.roomId ?? '').toUpperCase();
     const room = rooms.get(id);
     if (!room) {
@@ -268,8 +316,8 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
   /* ── Phòng nghe chung mở rộng (05/10/2026) ───────────────────────────── */
   const laThanhVien = (room: Room) => room.members.has(user.id);
   // Đồng bộ đồng hồ (kiểu NTP): client đo khứ hồi, lấy mẫu RTT nhỏ nhất ⇒ lệch đồng hồ vài ms.
-  socket.on('listen:time', (_p: any, cb?: (res: unknown) => void) => { if (typeof cb === 'function') cb({ serverNow: Date.now() }); });
-  socket.on('listen:list', (_p: any, cb?: (res: unknown) => void) => {
+  nghe('listen:time', (_p: any, cb?: (res: unknown) => void) => { if (typeof cb === 'function') cb({ serverNow: Date.now() }); });
+  nghe('listen:list', (_p: any, cb?: (res: unknown) => void) => {
     if (typeof cb !== 'function') return;
     cb({ ok: true, rooms: Array.from(rooms.values()).filter((r) => r.isPublic).slice(0, 50).map((r) => ({
       roomId: r.id, name: r.name, hostId: r.hostId, hostName: r.hostName, members: r.members.size,
@@ -277,7 +325,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     })) });
   });
   let chatGanNhat = 0;
-  socket.on('listen:chat', (payload: any) => {
+  nghe('listen:chat', (payload: any) => {
     const room = rooms.get(String(payload?.roomId ?? '').toUpperCase());
     const text = String(payload?.text ?? '').trim().slice(0, 300);
     if (!room || !laThanhVien(room) || !text || Date.now() - chatGanNhat < 400) return;
@@ -288,7 +336,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     io.to(roomKey(room.id)).emit('listen:chat', { roomId: room.id, ...msg });
   });
   let camXucGanNhat = 0;
-  socket.on('listen:react', (payload: any) => {
+  nghe('listen:react', (payload: any) => {
     const room = rooms.get(String(payload?.roomId ?? '').toUpperCase());
     const emoji = String(payload?.emoji ?? '').slice(0, 8);
     if (!room || !laThanhVien(room) || !emoji || Date.now() - camXucGanNhat < 250) return;
@@ -296,7 +344,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     io.to(roomKey(room.id)).emit('listen:react', { roomId: room.id, userId: user.id, username: user.username, emoji });
   });
   // Hàng chờ chung: thành viên nào cũng đề xuất được; chủ phòng gỡ/phát.
-  socket.on('listen:queue-add', (payload: any) => {
+  nghe('listen:queue-add', (payload: any) => {
     const room = rooms.get(String(payload?.roomId ?? '').toUpperCase());
     const t = sanitizeTrack(payload?.track);
     if (!room || !laThanhVien(room) || !t || (!t.audioUrl && !/^\d+$/.test(t.id)) || room.queue.length >= 50) return;
@@ -304,7 +352,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
     room.queue.push(t);
     io.to(roomKey(room.id)).emit('listen:queue', { roomId: room.id, queue: room.queue, by: user.username, added: t.title });
   });
-  socket.on('listen:queue-remove', (payload: any) => {
+  nghe('listen:queue-remove', (payload: any) => {
     const room = rooms.get(String(payload?.roomId ?? '').toUpperCase());
     if (!room || room.hostId !== user.id) return;
     const id = String(payload?.trackId ?? '');
@@ -313,7 +361,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
   });
 
   // ── Now-listening presence handlers ──
-  socket.on('nowplaying:set', (payload: any) => {
+  nghe('nowplaying:set', (payload: any) => {
     const track = sanitizeTrack(payload?.track);
     if (track) {
       nowListening.set(user.id, { username: user.username, track, at: Date.now() });
@@ -321,14 +369,14 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
       nowListening.delete(user.id);
     }
     // Broadcast to everyone else (the sender already knows their own).
-    socket.broadcast.emit('nowplaying:update', {
+    socket.to(PHONG_DUOC_NGHE).emit('nowplaying:update', {
       userId: user.id,
       username: user.username,
       track: track ?? null,
     });
   });
 
-  socket.on('nowplaying:list', (_payload: any, cb?: (res: unknown) => void) => {
+  nghe('nowplaying:list', (_payload: any, cb?: (res: unknown) => void) => {
     if (typeof cb === 'function') cb({ ok: true, items: nowPlayingList() });
   });
 
@@ -352,7 +400,7 @@ export function registerListenTogether(io: IOServer, socket: Socket, user: ConnU
       );
       if (!stillConnected) {
         nowListening.delete(user.id);
-        socket.broadcast.emit('nowplaying:update', { userId: user.id, username: user.username, track: null });
+        io.to(PHONG_DUOC_NGHE).emit('nowplaying:update', { userId: user.id, username: user.username, track: null });
       }
     }
   });

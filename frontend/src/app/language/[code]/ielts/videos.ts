@@ -29,7 +29,6 @@ export const VIDEO_BAI: Record<string, LessonVideo[]> = {
   ],
   'd2-doc': [
     {"id":"m9x9fZCBIMY","credit":"TakeIELTS Official — IELTS Academic Reading: Question types, strategies and tips  | TakeIELTS Preparation","dur":"11:24","lang":"en","note":"Video chính thức: bài Reading có 3 đoạn văn, 40 câu, 60 phút và các dạng câu hỏi; xem hết để nhận ra các dạng câu hỏi trong bảng 14 dạng của bài học."},
-    {"id":"pSkjHMs9GjY","credit":"IELTS Simon — IELTS Reading: keyword technique","dur":"4:10","lang":"en","note":"Thầy Simon chỉ cách gạch từ khoá trong câu hỏi rồi dò tìm chúng trong bài đọc; đây đúng là cách làm 2 bước của bài học."},
   ],
   'd2-viet': [
     {"id":"yvt8RzGNhBc","credit":"IELTS Advantage — Understand IELTS Writing Task 2 in 5 Minutes","dur":"5:54","lang":"en","note":"Tóm tắt Writing Task 2: đề bài trông thế nào, 40 phút, tối thiểu 250 từ, và khung bài luận mở bài – thân bài – kết bài."},

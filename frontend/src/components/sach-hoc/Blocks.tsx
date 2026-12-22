@@ -1,14 +1,15 @@
 'use client';
 
-import { Fragment, useState } from 'react';
+import { Fragment, useContext, useState } from 'react';
 import { Volume2, Check, X, RotateCcw, Sparkles, Lightbulb } from 'lucide-react';
 import type { Block } from './types';
-import { useTutor, useCourse } from './tutorContext';
+import { useTutor, useCourse, VoMoiCtx } from './tutorContext';
 import { play } from './audio';
 import { useBanNho } from './nhoBaiLam';
 import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
+import { cauDocDuoc, coSoRieng, tachBoSung } from './vo/chuBoSung';
 import s from './course.module.css';
 
 /* ── Đọc to: xem audio.ts (mp3 giọng Anh từ máy chủ, lùi về giọng trình duyệt). ── */
@@ -37,7 +38,10 @@ function SpeakBtn({ text, label }: { text: string; label?: string }) {
  * là mở thẻ chữ đó; trang khác (IELTS) không có chữ Hán nên trả nguyên chuỗi.
  */
 const KJ_RUN = /([\u4e00-\u9fff\u3400-\u4dbf])/;
+/** Cụm không có dấu cách mà chứa ký hiệu phiên âm ("/ɪz/", "[ˈkɒment]") — bọc riêng để cả cụm dùng MỘT phông (phông tiêu đề của vỏ bài mới thiếu các ký hiệu này). */
+const IPA_RUN = /([^\s,;()“”"]*[ɪʊʌɒɔɑɜɛθʃʒɡŋðəˈˌː][^\s,;()“”"]*)/;
 export function Kj({ text }: { text: string }) {
+  if (IPA_RUN.test(text)) return <>{text.split(IPA_RUN).map((p, i) => (i % 2 ? <span key={i} data-ipa>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
   if (!KJ_RUN.test(text)) return <>{text}</>;
   return <>{text.split(KJ_RUN).map((p, i) => (i % 2 ? <span key={i} data-kj={p}>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
 }
@@ -67,6 +71,20 @@ export function Inline({ text }: { text: string }) {
       )}
     </>
   );
+}
+
+/** Tiêu đề (hoặc đoạn) có câu "phần này sách chưa có": vỏ mới thay bằng nhãn nhỏ "Bổ sung"; bản cũ giữ nguyên văn. `tho` = in chữ thô, không hiểu markup (như bản cũ). */
+export function ChuBoSung({ text, tho }: { text: string; tho?: boolean }) {
+  const voMoi = useContext(VoMoiCtx);
+  const x = voMoi ? tachBoSung(text) : { chu: text, co: false };
+  return <>{x.co && <span className={s.boSung}>Bổ sung</span>}{tho ? x.chu : <Inline text={x.chu} />}</>;
+}
+/** Ô bảng ở vỏ mới: câu tiếng Anh trọn vẹn thì có loa. */
+function OBang({ c }: { c: string }) {
+  const voMoi = useContext(VoMoiCtx);
+  const tiengAnh = !/^(ja|zh)/.test(useCourse()?.voice ?? '');
+  const cau = voMoi && tiengAnh ? cauDocDuoc(c) : null;
+  return cau ? <span className={s.cauLoa}><SpeakBtn text={cau} /><span><Inline text={c} /></span></span> : <Inline text={c} />;
 }
 
 /**
@@ -235,7 +253,8 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
   const v0 = useCourse()?.voice ?? '';
   const ja = v0.startsWith('ja');
   const zh = v0.startsWith('zh');
-  const { cu, nho } = useBanNho<{ vals: string[]; checked: boolean; xacNhan: Record<number, string> }>(b.id, b.items);
+  const voMoi = useContext(VoMoiCtx);
+  const { cu, nho } = useBanNho<{ vals: string[]; checked: boolean; xacNhan: Record<number, string>; tung?: Record<number, boolean> }>(b.id, b.items);
   const [vals, setVals] = useState<string[]>(() => cu.vals ?? b.items.map(() => ''));
   const [checked, setChecked] = useState(cu.checked ?? false);
   const [shown, setShown] = useState<Record<number, boolean>>({});
@@ -246,7 +265,10 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
    * lưu là nội dung đã xác nhận, sửa câu là mất xác nhận. `daHoi`: câu đã gửi gia sư chấm (chống gửi trùng).
    */
   const [xacNhan, setXacNhan] = useState<Record<number, string>>(cu.xacNhan ?? {});
-  nho({ vals, checked, xacNhan }, vals.every((v) => !v.trim()));
+  /** Vỏ mới: câu đã bấm kiểm tra riêng. Cùng cách chấm; chỉ "Kiểm tra cả bài" mới ghi điểm. Sửa chữ là phải bấm lại. */
+  const [tung, setTung] = useState<Record<number, boolean>>((voMoi && cu.tung) || {});
+  const xem = (i: number) => checked || !!tung[i];
+  nho(voMoi ? { vals, checked, xacNhan, tung } : { vals, checked, xacNhan }, vals.every((v) => !v.trim()));
   const [daHoi, setDaHoi] = useState<Record<number, string>>({});
   const khopMau = b.items.map((it, i) => isRight(vals[i], it.answers));
   const results = b.items.map((_, i) => khopMau[i] || (!!vals[i].trim() && xacNhan[i] === vals[i].trim()));
@@ -256,18 +278,18 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
 
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>{b.title}</div>
+      <div className={s.quizTitle}><ChuBoSung text={b.title} tho /></div>
       <div className={s.quizSub}>
         {b.kind === 'translate'
           ? `Gõ câu tiếng ${ja ? 'Nhật (kana hoặc kanji đều được)' : zh ? 'Trung (gõ chữ Hán)' : 'Anh'}. Máy chỉ so với đáp án mẫu — dịch khác mà vẫn đúng thì bấm "Nhờ gia sư chấm" hoặc tự xác nhận để tính điểm.`
-          : 'Gõ đáp án vào ô trống rồi bấm Kiểm tra.'}
+          : voMoi ? 'Gõ đáp án rồi bấm Kiểm tra ở từng câu, hoặc làm hết rồi bấm Kiểm tra cả bài để lưu điểm.' : 'Gõ đáp án vào ô trống rồi bấm Kiểm tra.'}
       </div>
       {b.items.map((it, i) => {
-        const state = !checked || !vals[i].trim() ? '' : results[i] ? s.inputGood : s.inputBad;
+        const state = !xem(i) || !vals[i].trim() ? '' : results[i] ? s.inputGood : s.inputBad;
         return (
           <div key={i} className={s.qItem}>
             <div className={s.qText}>
-              <span className={s.qNum}>{i + 1}</span>
+              {!(voMoi && coSoRieng(it.q)) && <span className={s.qNum}>{i + 1}</span>}
               <Inline text={it.q} />
               {b.kind === 'fill' && it.hint && <span className={s.qHint}> ({it.hint})</span>}
               {(b.kind === 'translate' || b.grammar) && (it.hint || b.grammar) && (
@@ -285,14 +307,18 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                   const v = [...vals];
                   v[i] = e.target.value;
                   setVals(v);
+                  if (tung[i]) setTung({ ...tung, [i]: false });
                 }}
+                onKeyDown={voMoi ? (e) => { if (e.key === 'Enter' && vals[i].trim()) setTung({ ...tung, [i]: true }); } : undefined}
+                aria-label={voMoi ? `Câu ${i + 1}` : undefined}
                 placeholder={b.kind === 'translate' ? `Câu tiếng ${ja ? 'Nhật' : zh ? 'Trung' : 'Anh'} của bạn…` : 'Đáp án…'}
                 autoCapitalize="off"
                 autoCorrect="off"
                 spellCheck={false}
               />
+              {voMoi && <button type="button" className={s.btnGhost} aria-label={`Kiểm tra câu ${i + 1}`} disabled={!vals[i].trim() || xem(i)} onClick={() => setTung({ ...tung, [i]: true })}>Kiểm tra</button>}
             </div>
-            {checked && vals[i].trim() && (
+            {xem(i) && vals[i].trim() && (
               <div className={s.feedback}>
                 {khopMau[i] ? (
                   <span>
@@ -371,8 +397,8 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
           </span>
         ) : <span />}
         <div className="flex gap-2">
-          {checked && (
-            <button type="button" className={s.btnGhost} onClick={() => { setVals(b.items.map(() => '')); setChecked(false); setShown({}); setXacNhan({}); setDaHoi({}); }}>
+          {(checked || Object.values(tung).some(Boolean)) && (
+            <button type="button" className={s.btnGhost} onClick={() => { setVals(b.items.map(() => '')); setChecked(false); setShown({}); setXacNhan({}); setDaHoi({}); setTung({}); }}>
               <RotateCcw size={14} /> Làm lại
             </button>
           )}
@@ -384,7 +410,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
               tutor.report(b.id, Math.round((score / b.items.length) * 100));
             }}
           >
-            Kiểm tra
+            {voMoi ? 'Kiểm tra cả bài' : 'Kiểm tra'}
           </button>
         </div>
       </div>
@@ -400,16 +426,17 @@ function Mcq({ b }: { b: KhoiMcq }) {
 }
 
 function McqDanhSach({ b }: { b: KhoiMcq }) {
+  const voMoi = useContext(VoMoiCtx);
   const { pick, choose, done, score, lamLai } = useTracNghiem(b);
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>{b.title}</div>
+      <div className={s.quizTitle}><ChuBoSung text={b.title} tho /></div>
       <div className={s.quizSub}>Chọn một đáp án. Chọn xong sẽ thấy ngay đúng sai và lý do.</div>
       {b.items.map((it, i) => {
         const chosen = pick[i];
         return (
           <div key={i} className={s.qItem}>
-            <div className={s.qText}><span className={s.qNum}>{i + 1}</span><Inline text={it.q} /></div>
+            <div className={s.qText}>{!(voMoi && coSoRieng(it.q)) && <span className={s.qNum}>{i + 1}</span>}<Inline text={it.q} /></div>
             {it.options.map((o, j) => {
               const cls = chosen === undefined ? '' : j === it.correct ? s.optGood : j === chosen ? s.optBad : '';
               return (
@@ -469,7 +496,7 @@ function Dictation({ b }: { b: Extract<Block, { t: 'dictation' }> }) {
   };
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>{b.title ?? 'Nghe và chép lại'}</div>
+      <div className={s.quizTitle}><ChuBoSung text={b.title ?? 'Nghe và chép lại'} tho /></div>
       <div className={s.quizSub}>Trong phòng thi bạn chỉ được nghe một lần. Hãy cố nghe ít lần nhất.</div>
       {b.items.map((it, i) => {
         const ok = checked[i] ? same(vals[i], it) : null;
@@ -608,7 +635,7 @@ function renderBlock(b: Block, i: number) {
           case 'h':
             return <h2 key={i} className={s.h2}><span className={s.pill}>{b.text}</span></h2>;
           case 'p':
-            return <p key={i} className={s.p}><Inline text={b.text} /></p>;
+            return <p key={i} className={s.p}><ChuBoSung text={b.text} /></p>;
           case 'patterns':
             // Bảng hai cột "Công thức | Ví dụ" như sách — mắt đi theo hàng ngang,
             // công thức bên trái luôn nằm cạnh đúng ví dụ của nó.
@@ -650,7 +677,7 @@ function renderBlock(b: Block, i: number) {
             const stack = b.head.length >= 3 && avg > 22;
             return (
               <div key={i} className={s.tableWrap}>
-                {b.caption && <div className={s.caption}><Inline text={b.caption} /></div>}
+                {b.caption && <div className={s.caption}><ChuBoSung text={b.caption} /></div>}
                 <table className={`${s.table} ${stack ? s.cardTable : ''}`}>
                   <thead><tr>{b.head.map((h, j) => <th key={j}><Inline text={h} /></th>)}</tr></thead>
                   <tbody>
@@ -658,7 +685,7 @@ function renderBlock(b: Block, i: number) {
                       <tr key={ri}>
                         {r.map((c, ci) => (
                           <td key={ci} className={`${s.cell} ${ci === 0 ? s.cellFirst : ''}`} data-label={stack && ci > 0 ? b.head[ci].replace(/\*\*|==|~~/g, '') : undefined}>
-                            {looksLikeFormula(c) ? <span className={s.formula}><Formula text={c} /></span> : <Inline text={c} />}
+                            {looksLikeFormula(c) ? <span className={s.formula}><Formula text={c} /></span> : <OBang c={c} />}
                           </td>
                         ))}
                       </tr>
@@ -693,7 +720,7 @@ function renderBlock(b: Block, i: number) {
                   <span className={s.noteIcon} aria-hidden>{noteTone(b.title) === 'tip' ? '💡' : '📌'}</span>
                 )}
                 <div className="min-w-0">
-                <div className={s.noteTitle}>{b.title}</div>
+                <div className={s.noteTitle}><ChuBoSung text={b.title} tho /></div>
                 <ul className={s.noteList}>
                   {b.items.map((it, j) => <li key={j} className={s.noteItem}><Inline text={it} /></li>)}
                 </ul>

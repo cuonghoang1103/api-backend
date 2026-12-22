@@ -19,6 +19,10 @@ import { stopAudio } from './audio';
 
 export type TrangThaiMicro = 'nghi' | 'mo' | 'ghi';
 
+/** Có micro nào đang mở trên trang không — âm nền của khung cảnh học phải im để không lọt vào bản ghi. */
+let soDangGhi = 0;
+export const dangGhiAm = () => soDangGhi > 0;
+
 export function useMicro(o: {
   /** `coTieng` = false khi suốt lượt ghi không có tiếng nói (bấm nhầm, im lặng) — bên gọi
    *  nên báo "chưa nghe thấy" thay vì gửi đi chấm: Azure chấm câu im lặng thành "đọc thiếu"
@@ -33,6 +37,11 @@ export function useMicro(o: {
   onMuc?: (m: number) => void;
 }) {
   const [trangThai, setTrangThai] = useState<TrangThaiMicro>('nghi');
+  useEffect(() => {
+    if (trangThai === 'nghi') return;
+    soDangGhi += 1;
+    return () => { soDangGhi -= 1; };
+  }, [trangThai]);
   const [muc, setMuc] = useState(0);
   const [loi, setLoi] = useState('');
   const r = useRef<{ mr?: MediaRecorder; stream?: MediaStream; ac?: AudioContext; raf?: number; hen?: ReturnType<typeof setTimeout>; huy?: boolean }>({});

@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Code Lab OSG202 — ba đề để lọt bài sai, có một lỗi bảo mật (LOTOSG2312)
+- **Triệu chứng:** bộ lọc gói tin không so địa chỉ đích vẫn đạt; bài chia việc xoay vòng cho pool vẫn đạt; tra tên dừng ở 7 hoặc 9 liên kết vẫn đạt.
+- **Nguyên nhân:** ca kiểm trong `osg202-slide-osg9-2`, `osg202-cs3-on`, `osg202-slide-osg11-1` không ca nào để riêng điều kiện đó quyết định kết quả; người viết chỉ thử các bài sai tự nghĩ ra.
+- **Cách sửa:** thêm 4 ca kiểm, đưa các bài sai này vào `sai` để bộ dựng báo đỏ nếu lọt lại.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** mỗi điều kiện và mỗi con số trong đề cần một ca mà chỉ riêng nó làm đổi kết quả; thử bỏ từng điều kiện khỏi lời giải.
+
 ### 23/12/2026 — Khoá Đọc code cũ — hai gói lab `legacy-express`, `legacy-spring-api` bấm tải là 404 (GOITAI2312)
 - **Triệu chứng:** link tải ở bài 3.1, 4.x, 7.2 và 9.1 trả 404. Phát hiện lúc rà mọi gói tải về trên R2.
 - **Nguyên nhân:** tháng 11 soạn bài xong nhưng chưa đẩy gói; việc chỉ ghi trong `_KE-HOACH.md`, không có bước nào thử link.

@@ -431,8 +431,19 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 4",
-              "vi": "Ca ẩn 4"
+              "en": "The rule is for another server",
+              "vi": "Luật dành cho máy chủ khác"
+            },
+            "goi": "filter([{ action: 'allow', from: '*', to: '207.68.160.190', port: 80 }], { from: '1.2.3.4', to: '207.68.160.191', port: 80 })",
+            "mongDoi": {
+              "action": "deny",
+              "rule": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
             },
             "goi": "filter([{ action: 'allow', from: '10.1.*', to: '*', port: '*' }], { from: '10.10.0.7', to: '10.0.0.1', port: 443 })",
             "mongDoi": {
@@ -443,8 +454,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 5",
-              "vi": "Ca ẩn 5"
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
             },
             "goi": "filter([{ action: 'allow', from: '10.*', to: '10.0.0.*', port: 5432 }, { action: 'deny', from: '*', to: '*', port: '*' }], { from: '10.10.0.7', to: '10.0.0.1', port: 5432 })",
             "mongDoi": {
@@ -455,8 +466,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 6",
-              "vi": "Ca ẩn 6"
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
             },
             "goi": "filter([{ action: 'deny', from: '203.0.113.9', to: '*', port: '*' }, { action: 'allow', from: '*', to: '*', port: 80 }], { from: '203.0.113.90', to: '207.68.160.190', port: 80 })",
             "mongDoi": {
@@ -467,8 +478,8 @@
           },
           {
             "moTa": {
-              "en": "Hidden case 7",
-              "vi": "Ca ẩn 7"
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
             },
             "goi": "filter([], { from: '1.1.1.1', to: '2.2.2.2', port: 1 })",
             "mongDoi": {

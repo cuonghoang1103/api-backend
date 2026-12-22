@@ -68,14 +68,15 @@ export async function ghiPhien(userId: number, tho: unknown, bayGio = new Date()
 
 const khuonTap = z.object({ ten: z.string().trim().min(1).max(160), loi: z.string().trim().min(1).max(60_000), kieu: z.enum(['CHU', 'THU', 'CT']).default('CHU') });
 type Tap = Prisma.TapPodcastGetPayload<object>;
-const raTap = async ({ tiengKhoa, userId: _u, tiengByte: _b, ...t }: Tap) => ({ ...t, tieng: tiengKhoa ? await getSignedReadUrl(tiengKhoa) : null });
+const raTap = async <T extends Omit<Tap, 'loi' | 'moc'>>({ tiengKhoa, userId: _u, tiengByte: _b, ...t }: T) => ({ ...t, tieng: tiengKhoa ? await getSignedReadUrl(tiengKhoa) : null });
 
 export async function lietKePodcast(userId: number) {
   const [tap, kenh] = await Promise.all([
-    prisma.tapPodcast.findMany({ where: { userId }, orderBy: { updatedAt: 'desc' }, take: HAN.tap }),
+    // Không kèm lời và mốc câu: 200 tập × 60.000 chữ cái là 12 MB cho một danh sách chỉ hiện tên. Mở tập nào thì `docTapDu` lấy tập đó.
+    prisma.tapPodcast.findMany({ where: { userId }, select: { id: true, userId: true, ten: true, kieu: true, tiengKhoa: true, tiengByte: true, giay: true, createdAt: true, updatedAt: true }, orderBy: { updatedAt: 'desc' }, take: HAN.tap }),
     prisma.kenhPodcast.findMany({ where: { userId }, orderBy: { createdAt: 'desc' }, take: HAN.kenh, select: { id: true, ten: true, url: true } }),
   ]);
-  return { tap: await Promise.all(tap.map(raTap)), kenh };
+  return { tap: await Promise.all(tap.map((t) => raTap(t))), kenh };
 }
 
 function docTap(tho: unknown) {
@@ -88,6 +89,7 @@ async function tapCua(userId: number, id: number): Promise<Tap> {
   if (!t) throw new AppError('Không tìm thấy tập này', 404, 'KG_TAP_KHONG_CO');
   return t;
 }
+export const docTapDu = async (userId: number, id: number) => raTap(await tapCua(userId, id));
 export async function taoTap(userId: number, tho: unknown) {
   const d = docTap(tho);
   if ((await prisma.tapPodcast.count({ where: { userId } })) >= HAN.tap) throw new AppError(`Mỗi tài khoản giữ tối đa ${HAN.tap} tập. Xoá bớt tập cũ rồi thêm nhé.`, 409, 'KG_TAP_DAY');

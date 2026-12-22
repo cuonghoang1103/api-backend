@@ -38,6 +38,7 @@ const nhanTieng = taoNhanTieng({ tranByte: kg.HAN.tiengMotTap, kiemTruoc: (req, 
 
 router.get('/podcast', chay((_req, uid) => kg.lietKePodcast(uid)));
 router.post('/podcast/tap', chay((req, uid) => kg.taoTap(uid, req.body)));
+router.get('/podcast/tap/:id', chay((req, uid) => kg.docTapDu(uid, Number(req.params.id))));
 router.put('/podcast/tap/:id', chay((req, uid) => kg.suaTap(uid, Number(req.params.id), req.body)));
 router.delete('/podcast/tap/:id', chay((req, uid) => kg.xoaTap(uid, Number(req.params.id))));
 router.post('/podcast/tap/:id/tieng', theoNguoi(30, 10), nhanTieng((req, tep) => {

@@ -1,6 +1,8 @@
 import api from '@/lib/api';
 
 export interface TapPodcast { id: number; ten: string; loi: string; kieu: 'CHU' | 'THU' | 'CT'; giay: number | null; moc: number[] | null; tieng: string | null; createdAt: string; updatedAt: string }
+/** Dòng trong danh sách: chưa có lời và mốc câu, mở tập mới lấy (`docTap`). */
+export type TapGon = Omit<TapPodcast, 'loi' | 'moc'>;
 export interface KenhPodcast { id: number; ten: string; url: string }
 export interface TapRss { id: string; ten: string; url: string; ngay: string | null; giay: number | null; moTa: string }
 export interface HomNay { phien: number; phut: number }
@@ -12,7 +14,8 @@ export const khongGianApi = {
   doc: (tu: Date) => lay(api.get(`${G}/`, { params: { tu: tu.toISOString() } }) as Promise<Kq<{ duLieu: unknown; homNay: HomNay }>>),
   luu: (duLieu: unknown) => lay(api.put(`${G}/`, { duLieu }) as Promise<Kq<null>>),
   phien: (p: { batDau: string; phut: number; viec?: string }) => lay(api.post(`${G}/phien`, p) as Promise<Kq<null>>),
-  podcast: () => lay(api.get(`${G}/podcast`) as Promise<Kq<{ tap: TapPodcast[]; kenh: KenhPodcast[] }>>),
+  podcast: () => lay(api.get(`${G}/podcast`) as Promise<Kq<{ tap: TapGon[]; kenh: KenhPodcast[] }>>),
+  docTap: (id: number) => lay(api.get(`${G}/podcast/tap/${id}`) as Promise<Kq<TapPodcast>>),
   taoTap: (t: { ten: string; loi: string; kieu: TapPodcast['kieu'] }) => lay(api.post(`${G}/podcast/tap`, t) as Promise<Kq<TapPodcast>>),
   suaTap: (id: number, t: { ten: string; loi: string; kieu: TapPodcast['kieu'] }) => lay(api.put(`${G}/podcast/tap/${id}`, t) as Promise<Kq<TapPodcast>>),
   xoaTap: (id: number) => lay(api.delete(`${G}/podcast/tap/${id}`) as Promise<Kq<null>>),

@@ -82,6 +82,8 @@ describe('Không gian', { skip: process.env.WORK_DB_TEST !== '1' }, () => {
     assert.equal(co.status, 200);
     assert.deepEqual([co.data.kieu, co.data.giay, co.data.moc, typeof co.data.tieng, 'tiengKhoa' in co.data], ['THU', 4, [0, 2], 'string', false]);
     assert.equal((await goi('PUT', `/podcast/tap/${t.data.id}`, 'pro', { ten: 'Tập đầu', loi: 'Lời khác.', kieu: 'THU' })).data.moc, null);
+    const ds = (await goi('GET', '/podcast', 'pro')).data.tap[0]; assert.equal(ds.ten, 'Tập đầu'); assert.ok(!('loi' in ds) && !('moc' in ds), 'danh sách không kèm lời');
+    assert.equal((await goi('GET', `/podcast/tap/${t.data.id}`, 'pro')).data.loi, 'Lời khác.'); assert.equal((await goi('GET', `/podcast/tap/${t.data.id}`, 'pro2')).status, 404);
     assert.equal((await goi('DELETE', `/podcast/tap/${t.data.id}`, 'pro2')).status, 404);
     assert.deepEqual((await goi('GET', '/podcast', 'pro2')).data, { tap: [], kenh: [] });
     assert.equal((await goi('DELETE', `/podcast/tap/${t.data.id}`, 'pro')).status, 200);

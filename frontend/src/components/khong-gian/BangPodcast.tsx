@@ -2,15 +2,15 @@
 /** Podcast: nghe tập của mình và kênh RSS (lời chạy theo), viết tập, tự thu ngay trong trình duyệt. */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronLeft, Mic, Pause, Play, Square } from 'lucide-react';
-import { cauLoi, khongGianApi, type KenhPodcast, type TapPodcast, type TapRss } from '@/lib/khongGian/api';
+import { cauLoi, khongGianApi, type KenhPodcast, type TapGon, type TapPodcast, type TapRss } from '@/lib/khongGian/api';
 import type { BoChu } from '@/lib/khongGian/chu';
 import { chuGio } from '@/lib/khongGian/dongHo';
 import { cauDangDoc, demChu, mocCau, tachCau, uocGiay } from '@/lib/khongGian/loiTap';
 import { phanTram } from '@/components/tieng-nen/BangTiengNen';
-import { useMayPodcast, type TapPhat } from './mayPodcast';
+import { chuanBiPodcast, useMayPodcast, type TapPhat } from './mayPodcast';
 import s from './kg.module.css';
 
-const cua = (t: TapPodcast, chu: BoChu): TapPhat => ({ khoa: `t${t.id}`, ten: t.ten, nguon: chu.tapMinh, url: t.tieng, giay: t.tieng ? t.giay : uocGiay(tachCau(t.loi)), loi: t.loi, moc: t.moc });
+const cua = (t: TapGon & Partial<TapPodcast>, chu: BoChu): TapPhat => ({ khoa: `t${t.id}`, ten: t.ten, nguon: chu.tapMinh, url: t.tieng, giay: t.tieng ? t.giay : uocGiay(tachCau(t.loi ?? '')), loi: t.loi ?? null, moc: t.moc ?? null });
 
 function DangNghe({ t }: { t: BoChu }) {
   const m = useMayPodcast(), dong = useRef<HTMLDivElement>(null), tap = m.tap;
@@ -104,10 +104,17 @@ function doDai(f: Blob): Promise<number | undefined> {
 }
 
 export default function BangPodcast({ t, lang, bao }: { t: BoChu; lang: 'vi' | 'en'; bao: (s: string) => void }) {
-  const [xem, setXem] = useState<'nghe' | 'viet'>('nghe'), [ds, setDs] = useState<{ tap: TapPodcast[]; kenh: KenhPodcast[] } | null>(null), [hong, setHong] = useState(false), [sua, setSua] = useState<TapPodcast | null>(null), [xoa, setXoa] = useState(''), [link, setLink] = useState(''), [ban, setBan] = useState(false), [kenh, setKenh] = useState<{ k: KenhPodcast; tap: TapRss[] | null } | null>(null);
+  const [xem, setXem] = useState<'nghe' | 'viet'>('nghe'), [ds, setDs] = useState<{ tap: TapGon[]; kenh: KenhPodcast[] } | null>(null), [hong, setHong] = useState(false), [sua, setSua] = useState<TapPodcast | null>(null), [xoa, setXoa] = useState(''), [link, setLink] = useState(''), [ban, setBan] = useState(false), [kenh, setKenh] = useState<{ k: KenhPodcast; tap: TapRss[] | null } | null>(null);
   const choi = useMayPodcast((x) => x.choi), dangKhoa = useMayPodcast((x) => x.tap?.khoa);
   const nap = useCallback(async () => { setHong(false); try { setDs(await khongGianApi.podcast()); } catch { setHong(true); } }, []);
-  useEffect(() => { void nap(); }, [nap]);
+  useEffect(() => { void nap(); chuanBiPodcast(); }, [nap]);
+  const cuoi = useRef(0);
+  /** Có tiếng thì phát NGAY trong cú bấm (iPhone đòi vậy), lời tới sau. Tập chỉ có chữ thì chờ lời, vì độ dài tính theo lời. */
+  const moTap = async (x: TapGon) => {
+    const lan = ++cuoi.current; if (x.tieng) void choi(cua(x, t));
+    try { const d = await khongGianApi.docTap(x.id); if (lan !== cuoi.current) return; if (x.tieng) useMayPodcast.getState().ghepLoi(`t${x.id}`, d.loi, d.moc); else void choi(cua(d, t)); } catch (e) { if (lan === cuoi.current) bao(cauLoi(e) ?? t.loi); }
+  };
+  const suaTap = async (x: TapGon) => { const lan = ++cuoi.current; try { const d = await khongGianApi.docTap(x.id); if (lan === cuoi.current) { setSua(d); setXem('viet'); } } catch (e) { bao(cauLoi(e) ?? t.loi); } };
   const moKenh = async (k: KenhPodcast) => { setKenh({ k, tap: null }); try { const tap = await khongGianApi.tapKenh(k.id); setKenh((c) => (c?.k.id === k.id ? { k, tap } : c)); } catch (e) { setKenh(null); bao(cauLoi(e) ?? t.loi); } };
   const themKenh = async (e: React.FormEvent) => { e.preventDefault(); if (!link.trim() || ban) return; setBan(true); try { const r = await khongGianApi.themKenh(link.trim()); setLink(''); setKenh({ k: r.kenh, tap: r.tap }); void nap(); } catch (x) { bao(cauLoi(x) ?? t.loi); } finally { setBan(false); } };
   const haiLan = (k: string, f: () => Promise<unknown>) => { if (xoa !== k) { setXoa(k); return; } setXoa(''); void f().then(() => { setKenh(null); void nap(); }).catch((e: unknown) => bao(cauLoi(e) ?? t.loi)); };
@@ -123,8 +130,8 @@ export default function BangPodcast({ t, lang, bao }: { t: BoChu; lang: 'vi' | '
           {!ds.tap.length && !ds.kenh.length && <p>{t.podTrong}</p>}
           {ds.tap.length > 0 && <h3>{t.tapMinh}</h3>}
           <ul className={s.ds}>{ds.tap.map((x) => <li key={x.id} data-bat={dangKhoa === `t${x.id}` || undefined}>
-            <button type="button" className={s.h} onClick={() => void choi(cua(x, t))}><b>{x.ten}</b><small>{x.tieng ? `${t.coTieng}${x.giay ? `, ${chuGio(x.giay * 1000, false)}` : ''}` : x.kieu === 'CT' ? t.choGiong : t.chiChu}</small></button>
-            <button type="button" className={s.nho} onClick={() => { setSua(x); setXem('viet'); }}>{t.sua}</button>
+            <button type="button" className={s.h} onClick={() => void moTap(x)}><b>{x.ten}</b><small>{x.tieng ? `${t.coTieng}${x.giay ? `, ${chuGio(x.giay * 1000, false)}` : ''}` : x.kieu === 'CT' ? t.choGiong : t.chiChu}</small></button>
+            <button type="button" className={s.nho} onClick={() => void suaTap(x)}>{t.sua}</button>
             <button type="button" className={s.nho} aria-label={`${t.xoaTap}: ${x.ten}`} onClick={() => haiLan(`t${x.id}`, () => khongGianApi.xoaTap(x.id))}>{xoa === `t${x.id}` ? t.chacXoa : t.xoa}</button></li>)}</ul>
           {ds.kenh.length > 0 && <h3>{t.kenh}</h3>}
           <ul className={s.ds}>{ds.kenh.map((k) => <li key={k.id}><button type="button" className={s.h} onClick={() => void moKenh(k)}><b>{k.ten}</b><small>{k.url.replace(/^https?:\/\/(www\.)?/, '').split('/')[0]}</small></button></li>)}</ul>
@@ -133,7 +140,7 @@ export default function BangPodcast({ t, lang, bao }: { t: BoChu; lang: 'vi' | '
         </>}
         {kenh && <>
           <div className={s.podDau}><button type="button" className={s.tron} aria-label={t.quayLai} onClick={() => setKenh(null)}><ChevronLeft size={22} aria-hidden /></button><div><b>{kenh.k.ten}</b></div><button type="button" className={s.nho} onClick={() => haiLan(`k${kenh.k.id}`, () => khongGianApi.xoaKenh(kenh.k.id))}>{xoa === `k${kenh.k.id}` ? t.chacXoa : t.boTheoDoi}</button></div>
-          {!kenh.tap ? <p role="status">{t.dangTai}</p> : <ul className={s.ds}>{kenh.tap.map((x) => <li key={x.id} data-bat={dangKhoa === x.id || undefined}><button type="button" className={s.h} onClick={() => void choi({ khoa: x.id, ten: x.ten, nguon: kenh.k.ten, url: x.url, giay: x.giay, loi: null, moc: null })}><b>{x.ten}</b><small>{[ngay(x.ngay), x.giay ? chuGio(x.giay * 1000, false) : ''].filter(Boolean).join(', ')}</small></button></li>)}</ul>}
+          {!kenh.tap ? <p role="status">{t.dangTai}</p> : <ul className={s.ds}>{kenh.tap.map((x) => <li key={x.id} data-bat={dangKhoa === x.id || undefined}><button type="button" className={s.h} onClick={() => { cuoi.current++; void choi({ khoa: x.id, ten: x.ten, nguon: kenh.k.ten, url: x.url, giay: x.giay, loi: null, moc: null }); }}><b>{x.ten}</b><small>{[ngay(x.ngay), x.giay ? chuGio(x.giay * 1000, false) : ''].filter(Boolean).join(', ')}</small></button></li>)}</ul>}
         </>}
       </>}
     </>

@@ -122,8 +122,11 @@ export const TEN_CHUONG: Readonly<Record<string, Readonly<Record<number, string>
     7: 'Linux & shell',
     8: 'Hệ thống nhiều bộ xử lý',
     9: 'Bảo mật',
+    10: 'UNIX, Linux & Android',
+    11: 'Windows 8',
+    12: 'Thiết kế hệ điều hành',
     13: 'Luyện FE — đề thi thử có đồng hồ',
-    14: 'Chuyên sâu cho backend: luồng, bộ nhớ trên máy chủ',
+    14: 'Chuyên sâu cho backend: hệ điều hành trên máy chủ thật',
   },
   // CEA201 (30/10/2026) — số chương theo khoá computer-organization-and-architecture (content/academy/CEA201.mjs); 16–18 = các bài nâng cao N1–N3.
   'cea201-practice': {

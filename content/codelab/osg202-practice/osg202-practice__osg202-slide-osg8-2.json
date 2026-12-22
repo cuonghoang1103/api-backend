@@ -1,0 +1,443 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg8-2",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg8-2"
+  },
+  "exercises": [
+    {
+      "title": "No shared memory any more: what goes wrong, and why?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "RPC",
+        "DSM",
+        "load balancing",
+        "publish/subscribe"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The parts of a shop system run on several machines and talk over the network.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các phần của một hệ thống bán hàng chạy trên nhiều máy và nói chuyện qua mạng.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask which unit is moved: a variable, a page, a file, a message.|||Hỏi đơn vị được chuyển là gì: biến, trang, tệp hay tin nhắn.",
+        "Look at who starts the conversation.|||Nhìn xem ai bắt đầu cuộc trò chuyện."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# No shared memory any more: what goes wrong, and why?\n\nAnswer in the answer panel (no code needed).\n\n1. A colleague passes a pointer as a parameter of a remote procedure call. What does the server receive?Đồng nghiệp truyền con trỏ làm tham số của một lời gọi thủ tục từ xa. Máy chủ nhận được gì?\n2. With distributed shared memory two machines use variables A and B that never belong together. The program is still slow, and the network is busy. Why?Với bộ nhớ chia sẻ phân tán, hai máy dùng hai biến A và B chẳng liên quan gì nhau. Chương trình vẫn chậm và mạng vẫn bận. Vì sao?\n3. All nodes are heavily loaded. Which balancing scheme adds the least extra traffic?Mọi nút đều quá tải. Cách cân bằng nào thêm ít lưu lượng thừa nhất?\n4. You edit a file on a network drive with the upload/download model. A colleague opens it before you close. What does she see?Bạn sửa tệp trên ổ mạng theo mô hình tải xuống/tải lên. Đồng nghiệp mở nó trước khi bạn đóng. Cô ấy thấy gì?\n5. The warehouse, the mail service and the statistics all need \"order paid\", and more services will come. Which style of middleware fits?Kho, dịch vụ mail và thống kê đều cần \"đơn đã trả tiền\", và sẽ còn thêm dịch vụ. Kiểu middleware nào hợp?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# No shared memory any more: what goes wrong, and why? — answer key\n\n1. A colleague passes a pointer as a parameter of a remote procedure call. What does the server receive?Đồng nghiệp truyền con trỏ làm tham số của một lời gọi thủ tục từ xa. Máy chủ nhận được gì?\n   Answer: c) An address that means nothing in its own memoryMột địa chỉ vô nghĩa trong bộ nhớ của chính nó\n   RPC hides the syntax of the network, not the separate address spaces. Send the data itself.VI: RPC che đi cú pháp của mạng, không che được việc hai không gian địa chỉ tách rời. Hãy gửi chính dữ liệu.\n\n2. With distributed shared memory two machines use variables A and B that never belong together. The program is still slow, and the network is busy. Why?Với bộ nhớ chia sẻ phân tán, hai máy dùng hai biến A và B chẳng liên quan gì nhau. Chương trình vẫn chậm và mạng vẫn bận. Vì sao?\n   Answer: d) A and B lie on the same page, which travels back and forthA và B nằm trên cùng một trang, trang đó chạy qua chạy lại\n   False sharing: the unit of transfer is the page, not the variable. Put the two on different pages.VI: False sharing: đơn vị chuyển là trang, không phải biến. Hãy đặt hai biến ở hai trang khác nhau.\n\n3. All nodes are heavily loaded. Which balancing scheme adds the least extra traffic?Mọi nút đều quá tải. Cách cân bằng nào thêm ít lưu lượng thừa nhất?\n   Answer: b) Receiver-initiated: a node asks for work only when it is idleBên nhận khởi xướng: nút chỉ xin việc khi rảnh\n   When everybody is busy, senders ask in vain and make it worse. Idle nodes ask rarely, because there are hardly any.VI: Khi ai cũng bận, bên gửi hỏi vô ích và làm tình hình tệ thêm. Nút rảnh thì ít hỏi, vì hầu như không có nút nào rảnh.\n\n4. You edit a file on a network drive with the upload/download model. A colleague opens it before you close. What does she see?Bạn sửa tệp trên ổ mạng theo mô hình tải xuống/tải lên. Đồng nghiệp mở nó trước khi bạn đóng. Cô ấy thấy gì?\n   Answer: b) The old versionBản cũ\n   Your copy goes back only when you close it. In the remote access model each read and write would reach the server.VI: Bản của bạn chỉ được gửi lại khi đóng. Ở mô hình truy cập từ xa thì mỗi lần đọc, ghi đều tới máy chủ.\n\n5. The warehouse, the mail service and the statistics all need \"order paid\", and more services will come. Which style of middleware fits?Kho, dịch vụ mail và thống kê đều cần \"đơn đã trả tiền\", và sẽ còn thêm dịch vụ. Kiểu middleware nào hợp?\n   Answer: d) Publish/subscribe: the shop does not need to know the readersPublish/subscribe: cửa hàng không cần biết ai đọc\n   The producer publishes once under a subject. New consumers subscribe; the shop is not changed.VI: Bên phát chỉ phát một lần theo chủ đề. Bên nhận mới tự đăng ký; cửa hàng không phải sửa.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> An address that means nothing in its own memory<br><i style=\"opacity:.75\">Một địa chỉ vô nghĩa trong bộ nhớ của chính nó</i></p><p>RPC hides the syntax of the network, not the separate address spaces. Send the data itself.</p><p><i>VI: RPC che đi cú pháp của mạng, không che được việc hai không gian địa chỉ tách rời. Hãy gửi chính dữ liệu.</i></p></li><li><p><b>d)</b> A and B lie on the same page, which travels back and forth<br><i style=\"opacity:.75\">A và B nằm trên cùng một trang, trang đó chạy qua chạy lại</i></p><p>False sharing: the unit of transfer is the page, not the variable. Put the two on different pages.</p><p><i>VI: False sharing: đơn vị chuyển là trang, không phải biến. Hãy đặt hai biến ở hai trang khác nhau.</i></p></li><li><p><b>b)</b> Receiver-initiated: a node asks for work only when it is idle<br><i style=\"opacity:.75\">Bên nhận khởi xướng: nút chỉ xin việc khi rảnh</i></p><p>When everybody is busy, senders ask in vain and make it worse. Idle nodes ask rarely, because there are hardly any.</p><p><i>VI: Khi ai cũng bận, bên gửi hỏi vô ích và làm tình hình tệ thêm. Nút rảnh thì ít hỏi, vì hầu như không có nút nào rảnh.</i></p></li><li><p><b>b)</b> The old version<br><i style=\"opacity:.75\">Bản cũ</i></p><p>Your copy goes back only when you close it. In the remote access model each read and write would reach the server.</p><p><i>VI: Bản của bạn chỉ được gửi lại khi đóng. Ở mô hình truy cập từ xa thì mỗi lần đọc, ghi đều tới máy chủ.</i></p></li><li><p><b>d)</b> Publish/subscribe: the shop does not need to know the readers<br><i style=\"opacity:.75\">Publish/subscribe: cửa hàng không cần biết ai đọc</i></p><p>The producer publishes once under a subject. New consumers subscribe; the shop is not changed.</p><p><i>VI: Bên phát chỉ phát một lần theo chủ đề. Bên nhận mới tự đăng ký; cửa hàng không phải sửa.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A colleague passes a pointer as a parameter of a remote procedure call. What does the server receive?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đồng nghiệp truyền con trỏ làm tham số của một lời gọi thủ tục từ xa. Máy chủ nhận được gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Nothing, because the compiler removes pointers<br><i style=\"opacity:.75\">Không gì cả, vì trình biên dịch bỏ con trỏ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The data, but only when both machines run the same version of Linux<br><i style=\"opacity:.75\">Dữ liệu, nhưng chỉ khi cả hai máy chạy cùng phiên bản Linux</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "An address that means nothing in its own memory<br><i style=\"opacity:.75\">Một địa chỉ vô nghĩa trong bộ nhớ của chính nó</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The data, because the stub follows every pointer<br><i style=\"opacity:.75\">Dữ liệu, vì stub lần theo mọi con trỏ</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>RPC hides the syntax of the network, not the separate address spaces. Send the data itself.</p><p><i>VI: RPC che đi cú pháp của mạng, không che được việc hai không gian địa chỉ tách rời. Hãy gửi chính dữ liệu.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>With distributed shared memory two machines use variables A and B that never belong together. The program is still slow, and the network is busy. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Với bộ nhớ chia sẻ phân tán, hai máy dùng hai biến A và B chẳng liên quan gì nhau. Chương trình vẫn chậm và mạng vẫn bận. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The two machines have different clocks<br><i style=\"opacity:.75\">Hai máy có đồng hồ khác nhau</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Each write of a variable is sent to all machines of the company at once<br><i style=\"opacity:.75\">Mỗi lần ghi biến được gửi ngay tới mọi máy trong công ty</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Variables are always stored on the server<br><i style=\"opacity:.75\">Biến luôn được lưu trên máy chủ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A and B lie on the same page, which travels back and forth<br><i style=\"opacity:.75\">A và B nằm trên cùng một trang, trang đó chạy qua chạy lại</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>False sharing: the unit of transfer is the page, not the variable. Put the two on different pages.</p><p><i>VI: False sharing: đơn vị chuyển là trang, không phải biến. Hãy đặt hai biến ở hai trang khác nhau.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>All nodes are heavily loaded. Which balancing scheme adds the least extra traffic?</p><p style=\"opacity:.75;font-size:.92em\"><i>Mọi nút đều quá tải. Cách cân bằng nào thêm ít lưu lượng thừa nhất?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Moving every process once per minute<br><i style=\"opacity:.75\">Mỗi phút dời mọi tiến trình một lần</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Receiver-initiated: a node asks for work only when it is idle<br><i style=\"opacity:.75\">Bên nhận khởi xướng: nút chỉ xin việc khi rảnh</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Both together, twice per second<br><i style=\"opacity:.75\">Cả hai cùng lúc, mỗi giây hai lần</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Sender-initiated: each busy node asks others to take work<br><i style=\"opacity:.75\">Bên gửi khởi xướng: nút bận đi hỏi nút khác nhận việc</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>When everybody is busy, senders ask in vain and make it worse. Idle nodes ask rarely, because there are hardly any.</p><p><i>VI: Khi ai cũng bận, bên gửi hỏi vô ích và làm tình hình tệ thêm. Nút rảnh thì ít hỏi, vì hầu như không có nút nào rảnh.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>You edit a file on a network drive with the upload/download model. A colleague opens it before you close. What does she see?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bạn sửa tệp trên ổ mạng theo mô hình tải xuống/tải lên. Đồng nghiệp mở nó trước khi bạn đóng. Cô ấy thấy gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Both versions mixed<br><i style=\"opacity:.75\">Hai bản trộn lẫn</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The old version<br><i style=\"opacity:.75\">Bản cũ</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "An empty file<br><i style=\"opacity:.75\">Tệp rỗng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Your changes up to the last key<br><i style=\"opacity:.75\">Thay đổi của bạn tới phím gõ cuối cùng</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Your copy goes back only when you close it. In the remote access model each read and write would reach the server.</p><p><i>VI: Bản của bạn chỉ được gửi lại khi đóng. Ở mô hình truy cập từ xa thì mỗi lần đọc, ghi đều tới máy chủ.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>The warehouse, the mail service and the statistics all need \"order paid\", and more services will come. Which style of middleware fits?</p><p style=\"opacity:.75;font-size:.92em\"><i>Kho, dịch vụ mail và thống kê đều cần \"đơn đã trả tiền\", và sẽ còn thêm dịch vụ. Kiểu middleware nào hợp?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A shared file that all services lock<br><i style=\"opacity:.75\">Một tệp chung mà mọi dịch vụ cùng khoá</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "RPC from the shop to each service in turn, waiting for every answer<br><i style=\"opacity:.75\">RPC từ cửa hàng tới từng dịch vụ, chờ từng câu trả lời</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Distributed shared memory for the order table<br><i style=\"opacity:.75\">Bộ nhớ chia sẻ phân tán cho bảng đơn hàng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Publish/subscribe: the shop does not need to know the readers<br><i style=\"opacity:.75\">Publish/subscribe: cửa hàng không cần biết ai đọc</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The producer publishes once under a subject. New consumers subscribe; the shop is not changed.</p><p><i>VI: Bên phát chỉ phát một lần theo chủ đề. Bên nhận mới tự đăng ký; cửa hàng không phải sửa.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating a remote call like a local one: it can fail halfway and takes thousands of times longer.|||Coi lời gọi từ xa như lời gọi tại chỗ: nó có thể hỏng giữa chừng và lâu hơn hàng nghìn lần."
+        },
+        {
+          "loi": "Thinking that DSM removes the network. It hides it.|||Tưởng DSM bỏ được mạng. Nó chỉ giấu mạng đi."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which tuple does the template take?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "Linda",
+        "tuple space"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>In Linda a process asks the tuple space with a template. It matches when the number of fields is equal, the types agree, and every constant equals its field. The template is <code>(\"order\", ?int, ?string)</code>: a constant, any integer, any string.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trong Linda, tiến trình hỏi không gian tuple bằng một mẫu. Khớp khi số trường bằng nhau, kiểu trùng nhau, và mọi hằng bằng đúng trường của nó. Mẫu là <code>(\"order\", ?int, ?string)</code>: một hằng, một số nguyên bất kỳ, một chuỗi bất kỳ.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Count the fields first.|||Đếm số trường trước.",
+        "\"seven\" is a string, 7 is an integer.|||\"seven\" là chuỗi, 7 là số nguyên."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which tuple does the template take?\n\nAnswer in the answer panel (no code needed).\n\n1. Does the template match?Mẫu có khớp không?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which tuple does the template take? — answer key\n\n1. Does the template match?Mẫu có khớp không?\n   - r1.k: yes\n   - r2.k: no\n   - r3.k: no\n   - r4.k: no\n   Only the first tuple passes all three tests. The second has two fields, the third a string where an integer is wanted, the fourth another constant.VI: Chỉ tuple đầu qua cả ba phép thử. Tuple hai có hai trường, tuple ba có chuỗi ở chỗ cần số nguyên, tuple bốn khác hằng.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Only the first tuple passes all three tests. The second has two fields, the third a string where an integer is wanted, the fourth another constant.</p><p><i>VI: Chỉ tuple đầu qua cả ba phép thử. Tuple hai có hai trường, tuple ba có chuỗi ở chỗ cần số nguyên, tuple bốn khác hằng.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Does the template match?</p><p style=\"opacity:.75;font-size:.92em\"><i>Mẫu có khớp không?</i></p>",
+            "cot": [
+              {
+                "ma": "t",
+                "ten": "tuple"
+              },
+              {
+                "ma": "k",
+                "ten": "match?",
+                "luaChon": [
+                  "yes",
+                  "no"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "t": "(\"order\", 7, \"lab_1\")"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "t": "(\"order\", 7)"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "t": "(\"order\", \"seven\", \"lab_1\")"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "t": "(\"paid\", 7, \"lab_1\")"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.k": "yes",
+              "r2.k": "no",
+              "r3.k": "no",
+              "r4.k": "no"
+            },
+            "giaiThich": "<p>Only the first tuple passes all three tests. The second has two fields, the third a string where an integer is wanted, the fourth another constant.</p><p><i>VI: Chỉ tuple đầu qua cả ba phép thử. Tuple hai có hai trường, tuple ba có chuỗi ở chỗ cần số nguyên, tuple bốn khác hằng.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Ignoring the type because the meaning is the same.|||Bỏ qua kiểu vì ý nghĩa giống nhau."
+        },
+        {
+          "loi": "Treating the constant as a name of the tuple instead of as its first field.|||Coi hằng là tên của tuple thay vì là trường đầu tiên."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "How much traffic crosses the network? Compare two placements",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "process placement",
+        "graph cut"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The processes are the vertices of a graph, an edge <code>[p, q, w]</code> says that they exchange <code>w</code> units per second. Only traffic between different nodes uses the network. Write <code>better(edges, first, second)</code>; a placement is an object <code>{ process: node }</code>. Return <code>{ first, second, choose }</code>: the network traffic of both placements and <code>\"first\"</code>, <code>\"second\"</code> or <code>\"equal\"</code>, the one with less traffic.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tiến trình là đỉnh của đồ thị, cạnh <code>[p, q, w]</code> nói rằng chúng trao đổi <code>w</code> đơn vị mỗi giây. Chỉ lưu lượng giữa hai nút khác nhau mới dùng mạng. Viết <code>better(edges, first, second)</code>; mỗi cách đặt là object <code>{ tiến trình: nút }</code>. Trả <code>{ first, second, choose }</code>: lưu lượng mạng của hai cách và <code>\"first\"</code>, <code>\"second\"</code> hoặc <code>\"equal\"</code>, cách nào ít hơn.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "better([['A', 'B', 3], ['B', 'C', 5], ['A', 'C', 2]], { A: 1, B: 1, C: 2 }, { A: 1, B: 2, C: 2 })",
+          "output": "{\"first\":7,\"second\":5,\"choose\":\"second\"}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Write one helper that computes the cut of a placement and call it twice.|||Viết một hàm phụ tính phần cắt của một cách đặt rồi gọi hai lần.",
+        "An edge counts only when its two ends live on different nodes.|||Cạnh chỉ được tính khi hai đầu nằm ở hai nút khác nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function better(edges, first, second) {\n  // TODO: this counts all traffic, also inside one node\n  const all = edges.reduce((sum, [p, q, w]) => sum + w, 0);\n  return { first: all, second: all, choose: 'equal' };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function better(edges, first, second) {\n  const cut = (place) => edges.reduce((sum, [p, q, w]) => sum + (place[p] === place[q] ? 0 : w), 0);\n  const a = cut(first);\n  const b = cut(second);\n  return { first: a, second: b, choose: a < b ? 'first' : b < a ? 'second' : 'equal' };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The sum over the cut edges is what the graph-theoretic algorithm of the chapter minimises. It needs to know the traffic in advance, which is its weak point.</p>",
+      "solutionExplanationHtmlVi": "<p>Tổng trên các cạnh bị cắt chính là thứ thuật toán đồ thị trong chương muốn làm nhỏ nhất. Nó cần biết trước lưu lượng, và đó là điểm yếu.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: better([['A', 'B', 3], ['B', 'C', 5], ['A', 'C', 2]], { A: 1, B: 1, C: 2 }, { A: 1, B: ...",
+              "vi": "Ca 1"
+            },
+            "goi": "better([['A', 'B', 3], ['B', 'C', 5], ['A', 'C', 2]], { A: 1, B: 1, C: 2 }, { A: 1, B: 2, C: 2 })",
+            "mongDoi": {
+              "first": 7,
+              "second": 5,
+              "choose": "second"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Both on one node: no network traffic",
+              "vi": "Cùng một nút: không có lưu lượng mạng"
+            },
+            "goi": "better([['A', 'B', 4]], { A: 1, B: 1 }, { A: 7, B: 7 })",
+            "mongDoi": {
+              "first": 0,
+              "second": 0,
+              "choose": "equal"
+            }
+          },
+          {
+            "moTa": {
+              "en": "A node with number 0, three nodes against two",
+              "vi": "Nút số 0, ba nút so với hai nút"
+            },
+            "goi": "better([['A', 'B', 1], ['C', 'D', 9], ['B', 'C', 2]], { A: 0, B: 1, C: 1, D: 2 }, { A: 0, B: 0, C: 1, D: 1 })",
+            "mongDoi": {
+              "first": 10,
+              "second": 2,
+              "choose": "second"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "better([], {}, {})",
+            "mongDoi": {
+              "first": 0,
+              "second": 0,
+              "choose": "equal"
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting edges instead of adding their weights.|||Đếm số cạnh thay vì cộng trọng số."
+        },
+        {
+          "loi": "Putting everything on one node: no traffic, but one machine does all the work. Real placement also limits the load per node.|||Dồn hết vào một nút: không có lưu lượng, nhưng một máy làm mọi việc. Cách đặt thật còn giới hạn tải mỗi nút."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

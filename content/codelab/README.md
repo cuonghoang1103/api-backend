@@ -254,7 +254,8 @@ tests: {
   biến, sendRequest, iterationData, lỗi script được tính như Newman); `_postman/api.js` = API LabFlow Lite trong bộ nhớ. Đề dựng bằng `dePm()` (`nguon/_pm.mjs`).
 - Sửa một trong hai tệp đó ⇒ chạy `node content/codelab/testing-practice/nguon/_postman/_doi-chieu.mjs`: chạy collection THẬT của khoá rồi so với số đo bằng
   Newman 6.2.3 trong bài (42/42 · Lab 4/8, 6/8, 8/8 · DDT 15/15, 12 đỏ, 7 đỏ · token 2 giây · bảng tám test).
-- `_chung/saiMauJs.mjs › soatSaiMau(de, sai)`: đề `js` kèm bài làm SAI mẫu, máy chấm không bắt được thì bộ dựng ném lỗi.
+- `_chung/saiMauJs.mjs › soatSaiMau(de, sai, dung)`: đề `js` kèm bài làm SAI mẫu, máy chấm không bắt được thì bộ dựng ném lỗi; `dung` = bài ĐÚNG viết
+  kiểu khác, bị chấm oan cũng ném lỗi. PRO192 có cùng cặp `sai`/`dung` cho đề Java, đề thi API Design có trong `api-design-exam-kit.mjs`. Đề mới viết cả hai.
 - `codelab-kiem-noi-dung.mjs --chi <tiền tố>`: soát thêm chữ của đề mới (HTML lọt vào cột chữ thường, `<` chưa escape trong Lỗi hay gặp, gạch ngang dài).
 
 ## 3e. Máy chấm TypeScript (`loai: 'ts'`, 01/11/2026) — khoá TypeScript

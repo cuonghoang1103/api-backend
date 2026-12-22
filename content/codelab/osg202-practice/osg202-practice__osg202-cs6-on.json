@@ -1,0 +1,494 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs6-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs6-on"
+  },
+  "exercises": [
+    {
+      "title": "What a container is, and what it is not",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "namespace",
+        "cgroup",
+        "overlayfs",
+        "pids.max"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Say whether the picture in the head of your colleague is right.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy cho biết hình dung của đồng nghiệp có đúng không.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "See, use, files: three questions, three kernel features.|||Nhìn thấy, được dùng, tệp: ba câu hỏi, ba tính năng của kernel.",
+        "Layers are only added, never changed.|||Layer chỉ được thêm, không bao giờ bị sửa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What a container is, and what it is not\n\nAnswer in the answer panel (no code needed).\n\n1. Two containers, one from debian and one from alpine, run on the same Linux server. What do they have in common?Hai container, một từ debian, một từ alpine, chạy trên cùng máy chủ Linux. Chúng có gì chung?\n2. In a container with --memory 128m, free -m shows 7,934 MB. What is the reason?Trong container có --memory 128m, free -m hiện 7.934 MB. Lý do là gì?\n3. A Dockerfile downloads 300 MB in one RUN and deletes it in the next one. How large is the effect on the image?Dockerfile tải 300 MB trong một RUN rồi xoá ở RUN kế tiếp. Image bị ảnh hưởng thế nào?\n4. Java reports \"unable to create native thread\" in a container that uses 30% of its memory. Which file do you read first?Java báo \"unable to create native thread\" trong container mới dùng 30% bộ nhớ. Bạn đọc tệp nào trước?\n5. Which kernel feature gives a container its own IP address and its own port 80?Tính năng nào của kernel cho container địa chỉ IP riêng và cổng 80 riêng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# What a container is, and what it is not — answer key\n\n1. Two containers, one from debian and one from alpine, run on the same Linux server. What do they have in common?Hai container, một từ debian, một từ alpine, chạy trên cùng máy chủ Linux. Chúng có gì chung?\n   Answer: c) The kernel of the serverKernel của máy chủ\n   uname -r shows the same version in both. The C library and the package manager come from the image, the process list is separated by the pid namespace.VI: uname -r hiện cùng phiên bản ở cả hai. Thư viện C và trình quản lý gói nằm trong image, còn danh sách tiến trình được tách bằng pid namespace.\n\n2. In a container with --memory 128m, free -m shows 7,934 MB. What is the reason?Trong container có --memory 128m, free -m hiện 7.934 MB. Lý do là gì?\n   Answer: d) free reads /proc/meminfo, which describes the hostfree đọc /proc/meminfo, tệp này mô tả máy chủ\n   The limit stands in /sys/fs/cgroup/memory.max and works. Programs that size themselves by free or os.totalmem() plan with memory they will never get.VI: Giới hạn nằm trong /sys/fs/cgroup/memory.max và có tác dụng. Chương trình tự định cỡ theo free hay os.totalmem() là tính trên bộ nhớ sẽ không bao giờ có.\n\n3. A Dockerfile downloads 300 MB in one RUN and deletes it in the next one. How large is the effect on the image?Dockerfile tải 300 MB trong một RUN rồi xoá ở RUN kế tiếp. Image bị ảnh hưởng thế nào?\n   Answer: c) It stays 300 MB largerNó vẫn lớn thêm 300 MB\n   The lower layer still contains the file; the upper one only hides it with a whiteout. Download, use and delete in the same RUN, or use a multi-stage build.VI: Layer dưới vẫn chứa tệp; layer trên chỉ che nó bằng một whiteout. Hãy tải, dùng và xoá trong cùng một RUN, hoặc dùng multi-stage build.\n\n4. Java reports \"unable to create native thread\" in a container that uses 30% of its memory. Which file do you read first?Java báo \"unable to create native thread\" trong container mới dùng 30% bộ nhớ. Bạn đọc tệp nào trước?\n   Answer: b) pids.max\n   The pids controller counts threads as well as processes. At the limit clone fails with EAGAIN, and the JVM reports it as a kind of OutOfMemoryError.VI: Bộ điều khiển pids đếm cả luồng lẫn tiến trình. Chạm giới hạn thì clone lỗi EAGAIN, và JVM báo nó dưới dạng một kiểu OutOfMemoryError.\n\n5. Which kernel feature gives a container its own IP address and its own port 80?Tính năng nào của kernel cho container địa chỉ IP riêng và cổng 80 riêng?\n   Answer: c) The net namespacenet namespace\n   Namespaces decide what a process sees, cgroups how much it may use, overlayfs which files it finds.VI: Namespace quyết định tiến trình nhìn thấy gì, cgroup quyết định được dùng bao nhiêu, overlayfs quyết định thấy những tệp nào.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> The kernel of the server<br><i style=\"opacity:.75\">Kernel của máy chủ</i></p><p>uname -r shows the same version in both. The C library and the package manager come from the image, the process list is separated by the pid namespace.</p><p><i>VI: uname -r hiện cùng phiên bản ở cả hai. Thư viện C và trình quản lý gói nằm trong image, còn danh sách tiến trình được tách bằng pid namespace.</i></p></li><li><p><b>d)</b> free reads /proc/meminfo, which describes the host<br><i style=\"opacity:.75\">free đọc /proc/meminfo, tệp này mô tả máy chủ</i></p><p>The limit stands in /sys/fs/cgroup/memory.max and works. Programs that size themselves by free or os.totalmem() plan with memory they will never get.</p><p><i>VI: Giới hạn nằm trong /sys/fs/cgroup/memory.max và có tác dụng. Chương trình tự định cỡ theo free hay os.totalmem() là tính trên bộ nhớ sẽ không bao giờ có.</i></p></li><li><p><b>c)</b> It stays 300 MB larger<br><i style=\"opacity:.75\">Nó vẫn lớn thêm 300 MB</i></p><p>The lower layer still contains the file; the upper one only hides it with a whiteout. Download, use and delete in the same RUN, or use a multi-stage build.</p><p><i>VI: Layer dưới vẫn chứa tệp; layer trên chỉ che nó bằng một whiteout. Hãy tải, dùng và xoá trong cùng một RUN, hoặc dùng multi-stage build.</i></p></li><li><p><b>b)</b> pids.max</p><p>The pids controller counts threads as well as processes. At the limit clone fails with EAGAIN, and the JVM reports it as a kind of OutOfMemoryError.</p><p><i>VI: Bộ điều khiển pids đếm cả luồng lẫn tiến trình. Chạm giới hạn thì clone lỗi EAGAIN, và JVM báo nó dưới dạng một kiểu OutOfMemoryError.</i></p></li><li><p><b>c)</b> The net namespace<br><i style=\"opacity:.75\">net namespace</i></p><p>Namespaces decide what a process sees, cgroups how much it may use, overlayfs which files it finds.</p><p><i>VI: Namespace quyết định tiến trình nhìn thấy gì, cgroup quyết định được dùng bao nhiêu, overlayfs quyết định thấy những tệp nào.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Two containers, one from debian and one from alpine, run on the same Linux server. What do they have in common?</p><p style=\"opacity:.75;font-size:.92em\"><i>Hai container, một từ debian, một từ alpine, chạy trên cùng máy chủ Linux. Chúng có gì chung?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The C library<br><i style=\"opacity:.75\">Thư viện C</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The list of processes<br><i style=\"opacity:.75\">Danh sách tiến trình</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The kernel of the server<br><i style=\"opacity:.75\">Kernel của máy chủ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The package manager<br><i style=\"opacity:.75\">Trình quản lý gói</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>uname -r shows the same version in both. The C library and the package manager come from the image, the process list is separated by the pid namespace.</p><p><i>VI: uname -r hiện cùng phiên bản ở cả hai. Thư viện C và trình quản lý gói nằm trong image, còn danh sách tiến trình được tách bằng pid namespace.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>In a container with <code>--memory 128m</code>, <code>free -m</code> shows 7,934 MB. What is the reason?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong container có <code>--memory 128m</code>, <code>free -m</code> hiện 7.934 MB. Lý do là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Swap is added to the limit<br><i style=\"opacity:.75\">Swap được cộng vào giới hạn</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The option was ignored, the container has no limit<br><i style=\"opacity:.75\">Tuỳ chọn bị bỏ qua, container không có giới hạn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The limit begins only after a restart<br><i style=\"opacity:.75\">Giới hạn chỉ có tác dụng sau khi khởi động lại</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "free reads /proc/meminfo, which describes the host<br><i style=\"opacity:.75\">free đọc /proc/meminfo, tệp này mô tả máy chủ</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The limit stands in /sys/fs/cgroup/memory.max and works. Programs that size themselves by free or os.totalmem() plan with memory they will never get.</p><p><i>VI: Giới hạn nằm trong /sys/fs/cgroup/memory.max và có tác dụng. Chương trình tự định cỡ theo free hay os.totalmem() là tính trên bộ nhớ sẽ không bao giờ có.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A Dockerfile downloads 300 MB in one <code>RUN</code> and deletes it in the next one. How large is the effect on the image?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dockerfile tải 300 MB trong một <code>RUN</code> rồi xoá ở <code>RUN</code> kế tiếp. Image bị ảnh hưởng thế nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It is 600 MB larger<br><i style=\"opacity:.75\">Nó lớn thêm 600 MB</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It is larger until the container starts<br><i style=\"opacity:.75\">Nó lớn hơn cho tới khi container khởi động</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It stays 300 MB larger<br><i style=\"opacity:.75\">Nó vẫn lớn thêm 300 MB</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "No effect, the file is gone<br><i style=\"opacity:.75\">Không ảnh hưởng, tệp đã mất</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The lower layer still contains the file; the upper one only hides it with a whiteout. Download, use and delete in the same RUN, or use a multi-stage build.</p><p><i>VI: Layer dưới vẫn chứa tệp; layer trên chỉ che nó bằng một whiteout. Hãy tải, dùng và xoá trong cùng một RUN, hoặc dùng multi-stage build.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Java reports \"unable to create native thread\" in a container that uses 30% of its memory. Which file do you read first?</p><p style=\"opacity:.75;font-size:.92em\"><i>Java báo \"unable to create native thread\" trong container mới dùng 30% bộ nhớ. Bạn đọc tệp nào trước?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "memory.max"
+              },
+              {
+                "ma": "b",
+                "noiDung": "pids.max"
+              },
+              {
+                "ma": "c",
+                "noiDung": "cpu.max"
+              },
+              {
+                "ma": "d",
+                "noiDung": "/etc/hosts"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The pids controller counts threads as well as processes. At the limit clone fails with EAGAIN, and the JVM reports it as a kind of OutOfMemoryError.</p><p><i>VI: Bộ điều khiển pids đếm cả luồng lẫn tiến trình. Chạm giới hạn thì clone lỗi EAGAIN, và JVM báo nó dưới dạng một kiểu OutOfMemoryError.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Which kernel feature gives a container its own IP address and its own port 80?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tính năng nào của kernel cho container địa chỉ IP riêng và cổng 80 riêng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The memory cgroup<br><i style=\"opacity:.75\">cgroup bộ nhớ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The overlay file system<br><i style=\"opacity:.75\">Hệ thống tệp overlay</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The net namespace<br><i style=\"opacity:.75\">net namespace</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The mnt namespace<br><i style=\"opacity:.75\">mnt namespace</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Namespaces decide what a process sees, cgroups how much it may use, overlayfs which files it finds.</p><p><i>VI: Namespace quyết định tiến trình nhìn thấy gì, cgroup quyết định được dùng bao nhiêu, overlayfs quyết định thấy những tệp nào.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling a container a small virtual machine.|||Gọi container là máy ảo nhỏ."
+        },
+        {
+          "loi": "Deleting secrets in a later layer: they can still be read.|||Xoá bí mật ở layer sau: vẫn đọc lại được."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "From docker run to the files of the cgroup",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "cgroup v2",
+        "cpu.max",
+        "memory.max"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Docker writes the limits into files under <code>/sys/fs/cgroup</code>. <code>m</code> and <code>g</code> mean 1024² and 1024³ bytes. <code>cpu.max</code> holds two numbers: microseconds of CPU time allowed per period, and the period, here 100000. <code>--memory-swap</code> is memory and swap together.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Docker ghi các giới hạn vào những tệp dưới <code>/sys/fs/cgroup</code>. <code>m</code> và <code>g</code> là 1024² và 1024³ byte. <code>cpu.max</code> giữ hai số: số micro giây CPU được dùng mỗi chu kỳ, và chu kỳ, ở đây là 100000. <code>--memory-swap</code> là bộ nhớ cộng swap.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "512 × 1024 × 1024.",
+        "Half a CPU means half of the period.|||Nửa CPU nghĩa là nửa chu kỳ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# From docker run to the files of the cgroup\n\nAnswer in the answer panel (no code needed).\n\n1. What stands in the file?Trong tệp ghi gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# From docker run to the files of the cgroup — answer key\n\n1. What stands in the file?Trong tệp ghi gì?\n   - r1.v: 536870912\n   - r2.v: 536870912\n   - r3.v: 50000 100000\n   - r4.v: 200000 100000\n   - r5.v: 200\n   Containers are configured with plain text files. Because memory-swap includes the memory, 1g − 512m leaves 512 MiB of swap. For --cpus 2 the allowance is larger than the period: two threads can run all the time.VI: Container được cấu hình bằng tệp văn bản thường. Vì memory-swap đã gồm bộ nhớ nên 1g − 512m còn 512 MiB swap. Với --cpus 2, phần được dùng lớn hơn chu kỳ: hai luồng chạy được liên tục.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Containers are configured with plain text files. Because memory-swap includes the memory, 1g − 512m leaves 512 MiB of swap. For --cpus 2 the allowance is larger than the period: two threads can run all the time.</p><p><i>VI: Container được cấu hình bằng tệp văn bản thường. Vì memory-swap đã gồm bộ nhớ nên 1g − 512m còn 512 MiB swap. Với --cpus 2, phần được dùng lớn hơn chu kỳ: hai luồng chạy được liên tục.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>What stands in the file?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong tệp ghi gì?</i></p>",
+            "cot": [
+              {
+                "ma": "o",
+                "ten": "options"
+              },
+              {
+                "ma": "f",
+                "ten": "file"
+              },
+              {
+                "ma": "v",
+                "ten": "content"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "o": "--memory 512m",
+                  "f": "memory.max"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "o": "--memory 512m --memory-swap 1g",
+                  "f": "memory.swap.max"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "o": "--cpus 0.5",
+                  "f": "cpu.max"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "o": "--cpus 2",
+                  "f": "cpu.max"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "o": "--pids-limit 200",
+                  "f": "pids.max"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.v": "536870912",
+              "r2.v": "536870912",
+              "r3.v": "50000 100000",
+              "r4.v": "200000 100000",
+              "r5.v": "200"
+            },
+            "giaiThich": "<p>Containers are configured with plain text files. Because memory-swap includes the memory, 1g − 512m leaves 512 MiB of swap. For --cpus 2 the allowance is larger than the period: two threads can run all the time.</p><p><i>VI: Container được cấu hình bằng tệp văn bản thường. Vì memory-swap đã gồm bộ nhớ nên 1g − 512m còn 512 MiB swap. Với --cpus 2, phần được dùng lớn hơn chu kỳ: hai luồng chạy được liên tục.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calculating with 1,000 instead of 1,024.|||Tính với 1.000 thay vì 1.024."
+        },
+        {
+          "loi": "Taking --memory-swap for the size of the swap alone.|||Tưởng --memory-swap chỉ là phần swap."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Why a 30 ms request takes 110 ms",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "cpu.max",
+        "throttling",
+        "tail latency"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A single-threaded service has a CPU limit: in every period of <code>period</code> ms it may compute for at most <code>quota</code> ms; then it is stopped until the next period begins. Periods start at 0, period, 2 × period and so on. The requests come back to back from time 0; <code>needs</code> holds the CPU time of each one.</p><p>Write <code>wallTimes(needs, quota, period)</code>: the real time from the beginning to the end of each request. A request begins when the one before has ended. If the quota is used up at this moment, the waiting belongs to the new request. <code>quota</code> is greater than 0 and may be larger than <code>period</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Một dịch vụ một luồng có giới hạn CPU: trong mỗi chu kỳ <code>period</code> ms nó được tính tối đa <code>quota</code> ms, sau đó bị dừng tới khi chu kỳ kế tiếp bắt đầu. Các chu kỳ bắt đầu ở 0, period, 2 × period… Các request nối đuôi nhau từ thời điểm 0; <code>needs</code> giữ thời gian CPU của từng cái.</p><p>Viết <code>wallTimes(needs, quota, period)</code>: thời gian thật từ lúc bắt đầu tới lúc xong của mỗi request. Request bắt đầu khi cái trước đã xong. Nếu đúng lúc đó hết quota thì thời gian chờ tính cho request mới. <code>quota</code> lớn hơn 0 và có thể lớn hơn <code>period</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "wallTimes([30, 30, 30, 30, 30], 20, 100)",
+          "output": "[110,110,190,110,190]",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Remember two things between the requests: the time and what has been used in this period.|||Giữa các request cần nhớ hai thứ: thời điểm và phần đã dùng trong chu kỳ này.",
+        "Run until one of three things happens: finished, quota used up, period over.|||Chạy tới khi gặp một trong ba điều: xong việc, hết quota, hết chu kỳ."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function wallTimes(needs, quota, period) {\n  // TODO: this is a machine without a limit\n  return needs;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function wallTimes(needs, quota, period) {\n  let time = 0;\n  let used = 0;                                            // CPU time in the present period\n  return needs.map((need) => {\n    const begin = time;\n    while (need > 0) {\n      const end = (Math.floor(time / period) + 1) * period;  // when the next period begins\n      const run = Math.min(need, Math.max(0, quota - used), end - time);\n      time += run;\n      used += run;\n      need -= run;\n      if (time === end) used = 0;                          // a new period, a new quota\n      else if (need > 0) { time = end; used = 0; }         // throttled: sleep until then\n    }\n    return time - begin;\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The counter nr_throttled in cpu.stat proves the cause. The cure is a higher limit or less work per request; a second replica does not shorten the single request.</p>",
+      "solutionExplanationHtmlVi": "<p>Bộ đếm nr_throttled trong cpu.stat chứng minh nguyên nhân. Cách chữa là nâng giới hạn hoặc bớt việc cho mỗi request; thêm một bản sao thì từng request vẫn không ngắn đi.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The numbers of the lesson: 200m CPU",
+              "vi": "Số của bài học: 200m CPU"
+            },
+            "goi": "wallTimes([30, 30, 30, 30, 30], 20, 100)",
+            "mongDoi": [
+              110,
+              110,
+              190,
+              110,
+              190
+            ]
+          },
+          {
+            "moTa": {
+              "en": "A whole CPU: no waiting",
+              "vi": "Trọn một CPU: không phải chờ"
+            },
+            "goi": "wallTimes([30, 30, 30], 100, 100)",
+            "mongDoi": [
+              30,
+              30,
+              30
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Short requests hide the problem at first",
+              "vi": "Request ngắn che được vấn đề lúc đầu"
+            },
+            "goi": "wallTimes([5, 5, 5, 5], 10, 100)",
+            "mongDoi": [
+              5,
+              5,
+              95,
+              5
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "wallTimes([250], 50, 100)",
+            "mongDoi": [
+              450
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "wallTimes([150, 70], 200, 100)",
+            "mongDoi": [
+              150,
+              70
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "wallTimes([20, 1], 20, 100)",
+            "mongDoi": [
+              20,
+              81
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "wallTimes([50, 50, 30], 100, 100)",
+            "mongDoi": [
+              50,
+              50,
+              30
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing: 30 ÷ 0.2 = 150 ms is only right on average, and users feel the single request.|||Lấy phép chia: 30 ÷ 0,2 = 150 ms chỉ đúng tính trung bình, còn người dùng cảm nhận từng request."
+        },
+        {
+          "loi": "Looking at the CPU usage only: 20% looks relaxed while every request is throttled.|||Chỉ nhìn mức dùng CPU: 20% trông nhàn nhã trong khi request nào cũng bị chặn."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

@@ -1,0 +1,443 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg11-1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg11-1"
+  },
+  "exercises": [
+    {
+      "title": "Windows from the inside, for somebody who knows Linux",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "Win32 API",
+        "HAL",
+        "handle",
+        "registry",
+        "IRP"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Five questions of a developer who has worked with Linux so far.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Năm câu hỏi của một lập trình viên từ trước tới nay làm với Linux.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Look for the UNIX counterpart first: descriptor, /etc, system call.|||Tìm thứ tương ứng bên UNIX trước: descriptor, /etc, lời gọi hệ thống.",
+        "Which layer do the documentation and the compilers promise?|||Tài liệu và trình biên dịch hứa hẹn ở lớp nào?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Windows from the inside, for somebody who knows Linux\n\nAnswer in the answer panel (no code needed).\n\n1. A program written for Win32 in the nineties still runs. Which layer has stayed stable all these years?Chương trình viết cho Win32 từ thập niên 90 vẫn chạy. Lớp nào giữ ổn định suốt ngần ấy năm?\n2. What does the hardware abstraction layer (HAL) hide?Lớp trừu tượng phần cứng (HAL) che đi điều gì?\n3. Process A opened a file and got the handle 0x40. Process B, not related to A, uses 0x40. What does B reach?Tiến trình A mở tệp và nhận handle 0x40. Tiến trình B, không liên quan tới A, dùng 0x40. B chạm tới gì?\n4. What stands in the registry?Trong registry có gì?\n5. A driver passes a request on to the driver below it. In which form does the request travel?Trình điều khiển chuyển yêu cầu xuống trình điều khiển bên dưới. Yêu cầu đi dưới dạng gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Windows from the inside, for somebody who knows Linux — answer key\n\n1. A program written for Win32 in the nineties still runs. Which layer has stayed stable all these years?Chương trình viết cho Win32 từ thập niên 90 vẫn chạy. Lớp nào giữ ổn định suốt ngần ấy năm?\n   Answer: b) The documented Win32 APIWin32 API có tài liệu\n   CreateFile stays the same, while NtCreateFile below it is free to change. The documented layer is the contract.VI: CreateFile giữ nguyên, còn NtCreateFile bên dưới được phép đổi. Lớp có tài liệu mới là hợp đồng.\n\n2. What does the hardware abstraction layer (HAL) hide?Lớp trừu tượng phần cứng (HAL) che đi điều gì?\n   Answer: b) Differences between mainboards, such as interrupt controllersKhác biệt giữa các bo mạch chủ, như bộ điều khiển ngắt\n   Kernel and drivers above it ask the HAL instead of touching the chips of one particular board.VI: Kernel và trình điều khiển phía trên hỏi HAL thay vì đụng vào chip của một bo mạch cụ thể.\n\n3. Process A opened a file and got the handle 0x40. Process B, not related to A, uses 0x40. What does B reach?Tiến trình A mở tệp và nhận handle 0x40. Tiến trình B, không liên quan tới A, dùng 0x40. B chạm tới gì?\n   Answer: b) An object of B itself, or nothingMột đối tượng của chính B, hoặc không gì cả\n   A handle is an index into the table of one process, like a file descriptor. DuplicateHandle can pass an object on.VI: Handle là chỉ số trong bảng của một tiến trình, giống file descriptor. DuplicateHandle mới chuyển được đối tượng sang.\n\n4. What stands in the registry?Trong registry có gì?\n   Answer: a) Configuration: keys with typed valuesCấu hình: các khoá với giá trị có kiểu\n   It plays the role of /etc on Linux, as one database in hive files instead of many text files.VI: Nó đóng vai /etc bên Linux, là một cơ sở dữ liệu nằm trong các tệp hive thay vì nhiều tệp văn bản.\n\n5. A driver passes a request on to the driver below it. In which form does the request travel?Trình điều khiển chuyển yêu cầu xuống trình điều khiển bên dưới. Yêu cầu đi dưới dạng gì?\n   Answer: c) As an I/O request packet (IRP)Gói yêu cầu I/O (IRP)\n   The IRP goes down the device stack and comes back completed. A filter such as a virus scanner can look at it on the way.VI: IRP đi xuống chồng thiết bị rồi quay lên khi hoàn tất. Bộ lọc như trình quét virus xem được nó trên đường đi.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> The documented Win32 API<br><i style=\"opacity:.75\">Win32 API có tài liệu</i></p><p>CreateFile stays the same, while NtCreateFile below it is free to change. The documented layer is the contract.</p><p><i>VI: CreateFile giữ nguyên, còn NtCreateFile bên dưới được phép đổi. Lớp có tài liệu mới là hợp đồng.</i></p></li><li><p><b>b)</b> Differences between mainboards, such as interrupt controllers<br><i style=\"opacity:.75\">Khác biệt giữa các bo mạch chủ, như bộ điều khiển ngắt</i></p><p>Kernel and drivers above it ask the HAL instead of touching the chips of one particular board.</p><p><i>VI: Kernel và trình điều khiển phía trên hỏi HAL thay vì đụng vào chip của một bo mạch cụ thể.</i></p></li><li><p><b>b)</b> An object of B itself, or nothing<br><i style=\"opacity:.75\">Một đối tượng của chính B, hoặc không gì cả</i></p><p>A handle is an index into the table of one process, like a file descriptor. DuplicateHandle can pass an object on.</p><p><i>VI: Handle là chỉ số trong bảng của một tiến trình, giống file descriptor. DuplicateHandle mới chuyển được đối tượng sang.</i></p></li><li><p><b>a)</b> Configuration: keys with typed values<br><i style=\"opacity:.75\">Cấu hình: các khoá với giá trị có kiểu</i></p><p>It plays the role of /etc on Linux, as one database in hive files instead of many text files.</p><p><i>VI: Nó đóng vai /etc bên Linux, là một cơ sở dữ liệu nằm trong các tệp hive thay vì nhiều tệp văn bản.</i></p></li><li><p><b>c)</b> As an I/O request packet (IRP)<br><i style=\"opacity:.75\">Gói yêu cầu I/O (IRP)</i></p><p>The IRP goes down the device stack and comes back completed. A filter such as a virus scanner can look at it on the way.</p><p><i>VI: IRP đi xuống chồng thiết bị rồi quay lên khi hoàn tất. Bộ lọc như trình quét virus xem được nó trên đường đi.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A program written for Win32 in the nineties still runs. Which layer has stayed stable all these years?</p><p style=\"opacity:.75;font-size:.92em\"><i>Chương trình viết cho Win32 từ thập niên 90 vẫn chạy. Lớp nào giữ ổn định suốt ngần ấy năm?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The memory layout of the kernel objects<br><i style=\"opacity:.75\">Bố cục bộ nhớ của các đối tượng kernel</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The documented Win32 API<br><i style=\"opacity:.75\">Win32 API có tài liệu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The interface between drivers and kernel<br><i style=\"opacity:.75\">Giao diện giữa trình điều khiển và kernel</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The numbers of the native NT system calls<br><i style=\"opacity:.75\">Số hiệu các lời gọi hệ thống NT gốc</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>CreateFile stays the same, while NtCreateFile below it is free to change. The documented layer is the contract.</p><p><i>VI: CreateFile giữ nguyên, còn NtCreateFile bên dưới được phép đổi. Lớp có tài liệu mới là hợp đồng.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>What does the hardware abstraction layer (HAL) hide?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lớp trừu tượng phần cứng (HAL) che đi điều gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Differences between file systems, such as the ones of NTFS and FAT32<br><i style=\"opacity:.75\">Khác biệt giữa các hệ thống tệp, chẳng hạn NTFS và FAT32</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Differences between mainboards, such as interrupt controllers<br><i style=\"opacity:.75\">Khác biệt giữa các bo mạch chủ, như bộ điều khiển ngắt</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Differences between the Win32 API and the POSIX API<br><i style=\"opacity:.75\">Khác biệt giữa Win32 API và POSIX API</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Differences between the user interfaces of the editions<br><i style=\"opacity:.75\">Khác biệt giữa giao diện của các phiên bản</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Kernel and drivers above it ask the HAL instead of touching the chips of one particular board.</p><p><i>VI: Kernel và trình điều khiển phía trên hỏi HAL thay vì đụng vào chip của một bo mạch cụ thể.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Process A opened a file and got the handle 0x40. Process B, not related to A, uses 0x40. What does B reach?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tiến trình A mở tệp và nhận handle 0x40. Tiến trình B, không liên quan tới A, dùng 0x40. B chạm tới gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The object with number 0x40 in the whole system<br><i style=\"opacity:.75\">Đối tượng số 0x40 của cả hệ thống</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "An object of B itself, or nothing<br><i style=\"opacity:.75\">Một đối tượng của chính B, hoặc không gì cả</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A copy of the file, made for B<br><i style=\"opacity:.75\">Bản sao của tệp, tạo riêng cho B</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The file that A opened<br><i style=\"opacity:.75\">Tệp mà A đã mở</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A handle is an index into the table of one process, like a file descriptor. DuplicateHandle can pass an object on.</p><p><i>VI: Handle là chỉ số trong bảng của một tiến trình, giống file descriptor. DuplicateHandle mới chuyển được đối tượng sang.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>What stands in the registry?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trong registry có gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Configuration: keys with typed values<br><i style=\"opacity:.75\">Cấu hình: các khoá với giá trị có kiểu</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The machine code of the drivers<br><i style=\"opacity:.75\">Mã máy của các trình điều khiển</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The documents of the users<br><i style=\"opacity:.75\">Tài liệu của người dùng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The list of all processes that run at the moment<br><i style=\"opacity:.75\">Danh sách mọi tiến trình đang chạy lúc này</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>It plays the role of /etc on Linux, as one database in hive files instead of many text files.</p><p><i>VI: Nó đóng vai /etc bên Linux, là một cơ sở dữ liệu nằm trong các tệp hive thay vì nhiều tệp văn bản.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>A driver passes a request on to the driver below it. In which form does the request travel?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trình điều khiển chuyển yêu cầu xuống trình điều khiển bên dưới. Yêu cầu đi dưới dạng gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "As a registry key<br><i style=\"opacity:.75\">Khoá registry</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "As a signal<br><i style=\"opacity:.75\">Tín hiệu (signal)</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "As an I/O request packet (IRP)<br><i style=\"opacity:.75\">Gói yêu cầu I/O (IRP)</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "As a new thread of the caller<br><i style=\"opacity:.75\">Luồng mới của nơi gọi</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The IRP goes down the device stack and comes back completed. A filter such as a virus scanner can look at it on the way.</p><p><i>VI: IRP đi xuống chồng thiết bị rồi quay lên khi hoàn tất. Bộ lọc như trình quét virus xem được nó trên đường đi.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Calling undocumented Nt functions in a product.|||Gọi hàm Nt không có tài liệu trong sản phẩm."
+        },
+        {
+          "loi": "Sending the number of a handle to another process.|||Gửi số handle sang tiến trình khác."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Follow a CreateFile call down and back up",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "CreateFile",
+        "object manager",
+        "Parse"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A program calls <code>CreateFile(\"C:\\\\foo\\\\bar\", …)</code> for a file that already exists.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chương trình gọi <code>CreateFile(\"C:\\\\foo\\\\bar\", …)</code> cho một tệp đã có sẵn.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "The handle can exist only when the object exists.|||Có đối tượng rồi mới có handle.",
+        "The drive letter is resolved before the path below it.|||Ký tự ổ đĩa được giải trước phần đường dẫn bên dưới."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Follow a CreateFile call down and back up\n\nAnswer in the answer panel (no code needed).\n\n1. Order the steps.Xếp thứ tự các bước.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Follow a CreateFile call down and back up — answer key\n\n1. Order the steps.Xếp thứ tự các bước.\n   Answer: m3) The Win32 library calls NtCreateFile with the name \\??\\C:\\foo\\barThư viện Win32 gọi NtCreateFile với tên \\??\\C:\\foo\\bar  →  m4) The object manager follows \\??\\C: to the object \\Device\\HarddiskVolume1Object manager theo \\??\\C: tới đối tượng \\Device\\HarddiskVolume1  →  m1) The Parse procedure of this device object gets the rest of the name, \\foo\\barThủ tục Parse của đối tượng thiết bị này nhận phần tên còn lại, \\foo\\bar  →  m5) The I/O manager sends an IRP down the device stack to NTFSI/O manager gửi một IRP xuống chồng thiết bị tới NTFS  →  m6) NTFS finds the file and completes the IRPNTFS tìm thấy tệp và hoàn tất IRP  →  m2) The object manager puts the file object into the handle table and returns the handleObject manager đặt file object vào bảng handle và trả handle\n   The object manager knows names of objects, NTFS knows names of files. The Parse procedure is the border between the two.VI: Object manager biết tên đối tượng, NTFS biết tên tệp. Thủ tục Parse là đường biên giữa hai bên.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The object manager knows names of objects, NTFS knows names of files. The Parse procedure is the border between the two.</p><p><i>VI: Object manager biết tên đối tượng, NTFS biết tên tệp. Thủ tục Parse là đường biên giữa hai bên.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>Order the steps.</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp thứ tự các bước.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "The Parse procedure of this device object gets the rest of the name, \\foo\\bar<br><i style=\"opacity:.75\">Thủ tục Parse của đối tượng thiết bị này nhận phần tên còn lại, \\foo\\bar</i>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "The object manager puts the file object into the handle table and returns the handle<br><i style=\"opacity:.75\">Object manager đặt file object vào bảng handle và trả handle</i>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "The Win32 library calls NtCreateFile with the name \\??\\C:\\foo\\bar<br><i style=\"opacity:.75\">Thư viện Win32 gọi NtCreateFile với tên \\??\\C:\\foo\\bar</i>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "The object manager follows \\??\\C: to the object \\Device\\HarddiskVolume1<br><i style=\"opacity:.75\">Object manager theo \\??\\C: tới đối tượng \\Device\\HarddiskVolume1</i>"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "The I/O manager sends an IRP down the device stack to NTFS<br><i style=\"opacity:.75\">I/O manager gửi một IRP xuống chồng thiết bị tới NTFS</i>"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "NTFS finds the file and completes the IRP<br><i style=\"opacity:.75\">NTFS tìm thấy tệp và hoàn tất IRP</i>"
+              }
+            ],
+            "dapAn": [
+              "m3",
+              "m4",
+              "m1",
+              "m5",
+              "m6",
+              "m2"
+            ],
+            "giaiThich": "<p>The object manager knows names of objects, NTFS knows names of files. The Parse procedure is the border between the two.</p><p><i>VI: Object manager biết tên đối tượng, NTFS biết tên tệp. Thủ tục Parse là đường biên giữa hai bên.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Letting NTFS resolve C:.|||Cho rằng NTFS giải C:."
+        },
+        {
+          "loi": "Returning the handle before the file was found.|||Trả handle trước khi tìm thấy tệp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Resolve a name: C: is only a symbolic link",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "object name space",
+        "symbolic link"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>To keep the text readable this exercise writes <code>/</code> instead of the backslash. Write <code>resolve(space, name)</code>. <code>space</code> maps full object names to <code>{ link: \"&lt;new start&gt;\" }</code> or <code>{ type: \"device\" }</code>; plain directories of the name space are not listed. Go through the name part by part. When the part read so far is a link, put its target in its place and start again from the beginning. When it is a device, stop: return <code>{ device, rest }</code>, the rest beginning with <code>/</code> (or <code>\"\"</code>). If the name ends before a device was found, or more than 8 links would have to be followed, return <code>null</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Để dễ đọc, bài này viết <code>/</code> thay cho dấu gạch chéo ngược. Viết <code>resolve(space, name)</code>. <code>space</code> ánh xạ tên đầy đủ của đối tượng tới <code>{ link: \"&lt;điểm đầu mới&gt;\" }</code> hoặc <code>{ type: \"device\" }</code>; các thư mục thường của không gian tên không được liệt kê. Đi qua tên theo từng phần. Khi đoạn đã đọc là một liên kết, thay nó bằng đích rồi bắt đầu lại từ đầu. Khi là thiết bị thì dừng: trả <code>{ device, rest }</code>, phần còn lại bắt đầu bằng <code>/</code> (hoặc <code>\"\"</code>). Nếu hết tên mà chưa gặp thiết bị, hoặc phải theo quá 8 liên kết, thì trả <code>null</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "resolve({ '/??/C:': { link: '/Device/HarddiskVolume1' }, '/Device/HarddiskVolume1': { type: 'device' } }, '/??/C:/foo/bar')",
+          "output": "{\"device\":\"/Device/HarddiskVolume1\",\"rest\":\"/foo/bar\"}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Build the prefix part by part and look it up after each part.|||Dựng tiền tố theo từng phần và tra sau mỗi phần.",
+        "A counter is enough to escape from a circle.|||Chỉ cần một bộ đếm là thoát được vòng luẩn quẩn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function resolve(space, name) {\n  // TODO: only finds a device that is written directly at the beginning\n  const parts = name.split('/').slice(1);\n  const first = '/' + parts[0];\n  return space[first] && space[first].type === 'device' ? { device: first, rest: name.slice(first.length) } : null;\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function resolve(space, name) {\n  let current = name;\n  for (let followed = 0; followed <= 8; followed++) {\n    let prefix = '';\n    let next = null;\n    for (const part of current.split('/').slice(1)) {\n      prefix += '/' + part;\n      const object = space[prefix];\n      if (!object) continue;                                   // a plain directory of the name space\n      const rest = current.slice(prefix.length);\n      if (object.type === 'device') return { device: prefix, rest };\n      next = object.link + rest;                               // replace the link, start again\n      break;\n    }\n    if (next === null) return null;\n    current = next;\n  }\n  return null;                                                 // a circle of links\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The object manager stops at the device and hands the rest to its Parse procedure. That is how one name can lead to NTFS, to a network share or to a serial port.</p>",
+      "solutionExplanationHtmlVi": "<p>Object manager dừng ở thiết bị và giao phần còn lại cho thủ tục Parse của nó. Nhờ vậy một cái tên có thể dẫn tới NTFS, tới thư mục mạng hay tới cổng nối tiếp.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: resolve({ '/??/C:': { link: '/Device/HarddiskVolume1' }, '/Device/HarddiskVolume1': { t...",
+              "vi": "Ca 1"
+            },
+            "goi": "resolve({ '/??/C:': { link: '/Device/HarddiskVolume1' }, '/Device/HarddiskVolume1': { type: 'device' } }, '/??/C:/foo/bar')",
+            "mongDoi": {
+              "device": "/Device/HarddiskVolume1",
+              "rest": "/foo/bar"
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two links, nothing behind the device",
+              "vi": "Hai liên kết, sau thiết bị không còn gì"
+            },
+            "goi": "resolve({ '/DosDevices': { link: '/??' }, '/??/C:': { link: '/Device/HarddiskVolume1' }, '/Device/HarddiskVolume1': { type: 'device' } }, '/DosDevices/C:')",
+            "mongDoi": {
+              "device": "/Device/HarddiskVolume1",
+              "rest": ""
+            }
+          },
+          {
+            "moTa": {
+              "en": "No such drive",
+              "vi": "Không có ổ này"
+            },
+            "goi": "resolve({ '/??/C:': { link: '/Device/HarddiskVolume1' } }, '/??/D:/x')",
+            "mongDoi": null
+          },
+          {
+            "moTa": {
+              "en": "A circle",
+              "vi": "Vòng luẩn quẩn"
+            },
+            "goi": "resolve({ '/a': { link: '/b' }, '/b': { link: '/a' } }, '/a/x')",
+            "mongDoi": null,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "resolve({ '/Device/Disk1': { type: 'device' }, '/Device/Disk10': { type: 'device' } }, '/Device/Disk10/f')",
+            "mongDoi": {
+              "device": "/Device/Disk10",
+              "rest": "/f"
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "resolve({ '/Device/HarddiskVolume1': { type: 'device' } }, '/Device')",
+            "mongDoi": null,
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Comparing only the beginning of the text: Disk1 is not Disk10.|||Chỉ so phần đầu chuỗi: Disk1 không phải Disk10."
+        },
+        {
+          "loi": "Continuing after the link instead of starting again: the target may contain links, too.|||Đi tiếp sau liên kết thay vì bắt đầu lại: đích cũng có thể chứa liên kết."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

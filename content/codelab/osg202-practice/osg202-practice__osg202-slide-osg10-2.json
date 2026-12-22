@@ -1,0 +1,460 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg10-2",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg10-2"
+  },
+  "exercises": [
+    {
+      "title": "Files, names and devices: five puzzles from the shell",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "hard link",
+        "major/minor",
+        "mmap",
+        "open file description",
+        "NFS"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Nearly everything here can be tried on a Linux machine in a minute.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Gần như mọi thứ ở đây đều thử được trên máy Linux trong một phút.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Separate three things: the name, the i-node, the open file.|||Tách ba thứ: cái tên, i-node, và tệp đang mở.",
+        "Promised memory is not used memory.|||Bộ nhớ được hứa chưa phải bộ nhớ đã dùng."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Files, names and devices: five puzzles from the shell\n\nAnswer in the answer panel (no code needed).\n\n1. ln report.txt copy.txt, then rm report.txt. What does cat copy.txt show?ln report.txt copy.txt, rồi rm report.txt. cat copy.txt hiện gì?\n2. ls -l /dev/sda1 shows brw-rw---- 1 root disk 8, 1. What does the 8 tell the kernel?ls -l /dev/sda1 hiện brw-rw---- 1 root disk 8, 1. Số 8 cho kernel biết gì?\n3. A process asks for 1 GB of private memory with mmap, but its resident memory grows by almost nothing. Why?Tiến trình xin 1 GB bộ nhớ riêng bằng mmap nhưng bộ nhớ thường trú gần như không tăng. Vì sao?\n4. Parent and child share a file that was opened before the fork. The parent reads 100 bytes with read(). From where does the child read next?Cha và con dùng chung một tệp đã mở trước khi fork. Cha đọc 100 byte bằng read(). Con đọc tiếp từ đâu?\n5. An NFS version 3 server restarts while a client is reading. What must the client do?Máy chủ NFS phiên bản 3 khởi động lại trong lúc client đang đọc. Client phải làm gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Files, names and devices: five puzzles from the shell — answer key\n\n1. ln report.txt copy.txt, then rm report.txt. What does cat copy.txt show?ln report.txt copy.txt, rồi rm report.txt. cat copy.txt hiện gì?\n   Answer: d) The full contentToàn bộ nội dung\n   Both names lead to the same i-node. rm removes one name and lowers the link count; the data go when the count is 0 and nobody has the file open.VI: Hai tên cùng dẫn tới một i-node. rm bỏ một tên và giảm số liên kết; dữ liệu chỉ mất khi số đó bằng 0 và không ai đang mở tệp.\n\n2. ls -l /dev/sda1 shows brw-rw---- 1 root disk 8, 1. What does the 8 tell the kernel?ls -l /dev/sda1 hiện brw-rw---- 1 root disk 8, 1. Số 8 cho kernel biết gì?\n   Answer: a) Which driver is responsibleTrình điều khiển nào phụ trách\n   8 is the major number (the driver), 1 the minor number (which device or partition of that driver).VI: 8 là số major (trình điều khiển), 1 là số minor (thiết bị hay phân vùng nào của trình điều khiển đó).\n\n3. A process asks for 1 GB of private memory with mmap, but its resident memory grows by almost nothing. Why?Tiến trình xin 1 GB bộ nhớ riêng bằng mmap nhưng bộ nhớ thường trú gần như không tăng. Vì sao?\n   Answer: a) Pages get a frame only when they are touchedTrang chỉ được cấp khung khi bị chạm tới\n   mmap hands out addresses. The first access causes a page fault, and only then a frame is taken.VI: mmap phát địa chỉ. Lần truy cập đầu gây lỗi trang, lúc đó mới lấy một khung.\n\n4. Parent and child share a file that was opened before the fork. The parent reads 100 bytes with read(). From where does the child read next?Cha và con dùng chung một tệp đã mở trước khi fork. Cha đọc 100 byte bằng read(). Con đọc tiếp từ đâu?\n   Answer: d) From byte 100, because they share the file positionTừ byte 100, vì chúng dùng chung vị trí trong tệp\n   The descriptor tables are separate, but both entries point to the same open file description, and the position lives there.VI: Bảng descriptor thì riêng, nhưng hai mục cùng trỏ tới một open file description, và vị trí nằm ở đó.\n\n5. An NFS version 3 server restarts while a client is reading. What must the client do?Máy chủ NFS phiên bản 3 khởi động lại trong lúc client đang đọc. Client phải làm gì?\n   Answer: a) Only repeat its requestChỉ cần gửi lại yêu cầu\n   Each request carries everything: file handle, position, length. The server had remembered nothing, so nothing was lost.VI: Mỗi yêu cầu mang đủ mọi thứ: file handle, vị trí, độ dài. Máy chủ vốn không nhớ gì nên cũng không mất gì.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> The full content<br><i style=\"opacity:.75\">Toàn bộ nội dung</i></p><p>Both names lead to the same i-node. rm removes one name and lowers the link count; the data go when the count is 0 and nobody has the file open.</p><p><i>VI: Hai tên cùng dẫn tới một i-node. rm bỏ một tên và giảm số liên kết; dữ liệu chỉ mất khi số đó bằng 0 và không ai đang mở tệp.</i></p></li><li><p><b>a)</b> Which driver is responsible<br><i style=\"opacity:.75\">Trình điều khiển nào phụ trách</i></p><p>8 is the major number (the driver), 1 the minor number (which device or partition of that driver).</p><p><i>VI: 8 là số major (trình điều khiển), 1 là số minor (thiết bị hay phân vùng nào của trình điều khiển đó).</i></p></li><li><p><b>a)</b> Pages get a frame only when they are touched<br><i style=\"opacity:.75\">Trang chỉ được cấp khung khi bị chạm tới</i></p><p>mmap hands out addresses. The first access causes a page fault, and only then a frame is taken.</p><p><i>VI: mmap phát địa chỉ. Lần truy cập đầu gây lỗi trang, lúc đó mới lấy một khung.</i></p></li><li><p><b>d)</b> From byte 100, because they share the file position<br><i style=\"opacity:.75\">Từ byte 100, vì chúng dùng chung vị trí trong tệp</i></p><p>The descriptor tables are separate, but both entries point to the same open file description, and the position lives there.</p><p><i>VI: Bảng descriptor thì riêng, nhưng hai mục cùng trỏ tới một open file description, và vị trí nằm ở đó.</i></p></li><li><p><b>a)</b> Only repeat its request<br><i style=\"opacity:.75\">Chỉ cần gửi lại yêu cầu</i></p><p>Each request carries everything: file handle, position, length. The server had remembered nothing, so nothing was lost.</p><p><i>VI: Mỗi yêu cầu mang đủ mọi thứ: file handle, vị trí, độ dài. Máy chủ vốn không nhớ gì nên cũng không mất gì.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p><code>ln report.txt copy.txt</code>, then <code>rm report.txt</code>. What does <code>cat copy.txt</code> show?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>ln report.txt copy.txt</code>, rồi <code>rm report.txt</code>. <code>cat copy.txt</code> hiện gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Only the changes made after ln<br><i style=\"opacity:.75\">Chỉ các thay đổi sau khi ln</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "An error: no such file or directory<br><i style=\"opacity:.75\">Lỗi: không có tệp này</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "An empty file with the old name<br><i style=\"opacity:.75\">Tệp rỗng mang tên cũ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The full content<br><i style=\"opacity:.75\">Toàn bộ nội dung</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Both names lead to the same i-node. rm removes one name and lowers the link count; the data go when the count is 0 and nobody has the file open.</p><p><i>VI: Hai tên cùng dẫn tới một i-node. rm bỏ một tên và giảm số liên kết; dữ liệu chỉ mất khi số đó bằng 0 và không ai đang mở tệp.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p><code>ls -l /dev/sda1</code> shows <code>brw-rw---- 1 root disk 8, 1</code>. What does the 8 tell the kernel?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>ls -l /dev/sda1</code> hiện <code>brw-rw---- 1 root disk 8, 1</code>. Số 8 cho kernel biết gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Which driver is responsible<br><i style=\"opacity:.75\">Trình điều khiển nào phụ trách</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "How many links point to it<br><i style=\"opacity:.75\">Có bao nhiêu liên kết trỏ tới nó</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "How fast the device can work<br><i style=\"opacity:.75\">Thiết bị chạy nhanh tới đâu</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "How many blocks the file has<br><i style=\"opacity:.75\">Tệp có bao nhiêu khối</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>8 is the major number (the driver), 1 the minor number (which device or partition of that driver).</p><p><i>VI: 8 là số major (trình điều khiển), 1 là số minor (thiết bị hay phân vùng nào của trình điều khiển đó).</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A process asks for 1 GB of private memory with <code>mmap</code>, but its resident memory grows by almost nothing. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tiến trình xin 1 GB bộ nhớ riêng bằng <code>mmap</code> nhưng bộ nhớ thường trú gần như không tăng. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Pages get a frame only when they are touched<br><i style=\"opacity:.75\">Trang chỉ được cấp khung khi bị chạm tới</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The kernel compressed the memory in advance<br><i style=\"opacity:.75\">Kernel đã nén sẵn vùng nhớ đó</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The request failed and the program did not notice<br><i style=\"opacity:.75\">Yêu cầu thất bại mà chương trình không để ý</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "mmap reserves space on the disk instead of RAM<br><i style=\"opacity:.75\">mmap giữ chỗ trên đĩa thay cho RAM</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>mmap hands out addresses. The first access causes a page fault, and only then a frame is taken.</p><p><i>VI: mmap phát địa chỉ. Lần truy cập đầu gây lỗi trang, lúc đó mới lấy một khung.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Parent and child share a file that was opened before the fork. The parent reads 100 bytes with read(). From where does the child read next?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cha và con dùng chung một tệp đã mở trước khi fork. Cha đọc 100 byte bằng read(). Con đọc tiếp từ đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It cannot read: fork closes the descriptor in the child<br><i style=\"opacity:.75\">Không đọc được: fork đóng descriptor ở con</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "From byte 200, because both have to read the first part<br><i style=\"opacity:.75\">Từ byte 200, vì cả hai đều phải đọc phần đầu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "From byte 0, because each process has its own descriptor table<br><i style=\"opacity:.75\">Từ byte 0, vì mỗi tiến trình có bảng descriptor riêng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "From byte 100, because they share the file position<br><i style=\"opacity:.75\">Từ byte 100, vì chúng dùng chung vị trí trong tệp</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The descriptor tables are separate, but both entries point to the same open file description, and the position lives there.</p><p><i>VI: Bảng descriptor thì riêng, nhưng hai mục cùng trỏ tới một open file description, và vị trí nằm ở đó.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>An NFS version 3 server restarts while a client is reading. What must the client do?</p><p style=\"opacity:.75;font-size:.92em\"><i>Máy chủ NFS phiên bản 3 khởi động lại trong lúc client đang đọc. Client phải làm gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Only repeat its request<br><i style=\"opacity:.75\">Chỉ cần gửi lại yêu cầu</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Mount the remote directory again<br><i style=\"opacity:.75\">Mount lại thư mục ở xa</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Restart, because its cache is no longer valid<br><i style=\"opacity:.75\">Khởi động lại, vì cache không còn đúng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Open all its files again<br><i style=\"opacity:.75\">Mở lại mọi tệp của mình</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Each request carries everything: file handle, position, length. The server had remembered nothing, so nothing was lost.</p><p><i>VI: Mỗi yêu cầu mang đủ mọi thứ: file handle, vị trí, độ dài. Máy chủ vốn không nhớ gì nên cũng không mất gì.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Treating a hard link like a copy: a change through one name is visible through the other.|||Coi hard link như bản sao: sửa qua tên này thì tên kia cũng thấy."
+        },
+        {
+          "loi": "Confusing the descriptor table with the open file description.|||Lẫn bảng descriptor với open file description."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Where in the i-node is the address of this byte?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "ext2 i-node",
+        "indirect block"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>An ext2 file system has blocks of 1 KB and block addresses of 4 bytes. The i-node holds 12 direct addresses, then one single, one double and one triple indirect block.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hệ tệp ext2 có khối 1 KB và địa chỉ khối 4 byte. I-node giữ 12 địa chỉ trực tiếp, rồi một khối gián tiếp đơn, một kép, một bậc ba.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Divide the offset by 1,024 to get the block number.|||Chia vị trí cho 1.024 để ra số khối.",
+        "Blocks are counted from 0: which number has the first block without a direct address?|||Khối đếm từ 0: khối đầu tiên không có địa chỉ trực tiếp mang số mấy?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Where in the i-node is the address of this byte?\n\nAnswer in the answer panel (no code needed).\n\n1. Which kind of address leads to the byte, and how many extra blocks are read before the data block? The i-node is in memory, nothing else is cached.Loại địa chỉ nào dẫn tới byte đó, và phải đọc thêm bao nhiêu khối trước khối dữ liệu? I-node đã ở trong bộ nhớ, ngoài ra không có gì trong cache.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Where in the i-node is the address of this byte? — answer key\n\n1. Which kind of address leads to the byte, and how many extra blocks are read before the data block? The i-node is in memory, nothing else is cached.Loại địa chỉ nào dẫn tới byte đó, và phải đọc thêm bao nhiêu khối trước khối dữ liệu? I-node đã ở trong bộ nhớ, ngoài ra không có gì trong cache.\n   - r1.l: direct\n   - r1.n: 0\n   - r2.l: single indirect\n   - r2.n: 1\n   - r3.l: single indirect\n   - r3.n: 1\n   - r4.l: double indirect\n   - r4.n: 2\n   - r5.l: triple indirect\n   - r5.n: 3\n   Direct addresses cover 12 KB, that is bytes 0 to 12,287. One indirect block holds 1,024 ÷ 4 = 256 addresses, so the single one reaches to byte 274,431. The double one adds 256 × 256 KB = 64 MB, up to byte 67,383,295. 70,000,000 is beyond that.VI: Địa chỉ trực tiếp phủ 12 KB, tức byte 0 tới 12.287. Một khối gián tiếp giữ 1.024 ÷ 4 = 256 địa chỉ, nên khối đơn tới byte 274.431. Khối kép thêm 256 × 256 KB = 64 MB, tới byte 67.383.295. 70.000.000 nằm ngoài khoảng đó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Direct addresses cover 12 KB, that is bytes 0 to 12,287. One indirect block holds 1,024 ÷ 4 = 256 addresses, so the single one reaches to byte 274,431. The double one adds 256 × 256 KB = 64 MB, up to byte 67,383,295. 70,000,000 is beyond that.</p><p><i>VI: Địa chỉ trực tiếp phủ 12 KB, tức byte 0 tới 12.287. Một khối gián tiếp giữ 1.024 ÷ 4 = 256 địa chỉ, nên khối đơn tới byte 274.431. Khối kép thêm 256 × 256 KB = 64 MB, tới byte 67.383.295. 70.000.000 nằm ngoài khoảng đó.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Which kind of address leads to the byte, and how many extra blocks are read before the data block? The i-node is in memory, nothing else is cached.</p><p style=\"opacity:.75;font-size:.92em\"><i>Loại địa chỉ nào dẫn tới byte đó, và phải đọc thêm bao nhiêu khối trước khối dữ liệu? I-node đã ở trong bộ nhớ, ngoài ra không có gì trong cache.</i></p>",
+            "cot": [
+              {
+                "ma": "off",
+                "ten": "byte offset (from 0)"
+              },
+              {
+                "ma": "l",
+                "ten": "address",
+                "luaChon": [
+                  "direct",
+                  "single indirect",
+                  "double indirect",
+                  "triple indirect"
+                ]
+              },
+              {
+                "ma": "n",
+                "ten": "extra blocks"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "off": "12287"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "off": "12288"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "off": "274431"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "off": "274432"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "off": "70000000"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.l": "direct",
+              "r1.n": "0",
+              "r2.l": "single indirect",
+              "r2.n": "1",
+              "r3.l": "single indirect",
+              "r3.n": "1",
+              "r4.l": "double indirect",
+              "r4.n": "2",
+              "r5.l": "triple indirect",
+              "r5.n": "3"
+            },
+            "giaiThich": "<p>Direct addresses cover 12 KB, that is bytes 0 to 12,287. One indirect block holds 1,024 ÷ 4 = 256 addresses, so the single one reaches to byte 274,431. The double one adds 256 × 256 KB = 64 MB, up to byte 67,383,295. 70,000,000 is beyond that.</p><p><i>VI: Địa chỉ trực tiếp phủ 12 KB, tức byte 0 tới 12.287. Một khối gián tiếp giữ 1.024 ÷ 4 = 256 địa chỉ, nên khối đơn tới byte 274.431. Khối kép thêm 256 × 256 KB = 64 MB, tới byte 67.383.295. 70.000.000 nằm ngoài khoảng đó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting blocks from 1.|||Đếm khối từ 1."
+        },
+        {
+          "loi": "Forgetting that the double indirect way reads two extra blocks.|||Quên rằng đường gián tiếp kép đọc thêm hai khối."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Byte-range locks: who stands in the way?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "file locking",
+        "shared / exclusive"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>blockers(locks, request)</code>. A lock is <code>{ pid, type, from, to }</code> with the type <code>\"shared\"</code> or <code>\"exclusive\"</code>; both ends belong to the range. Two locks are in conflict when their ranges have a byte in common and at least one of them is exclusive. A process is never in conflict with itself. Return the pids that block the request, each once, in ascending order; an empty list means that the lock is granted.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>blockers(locks, request)</code>. Khoá có dạng <code>{ pid, type, from, to }</code> với loại <code>\"shared\"</code> hoặc <code>\"exclusive\"</code>; cả hai đầu đều thuộc khoảng. Hai khoá xung đột khi có chung ít nhất một byte và ít nhất một khoá là exclusive. Tiến trình không bao giờ xung đột với chính mình. Trả các pid đang cản yêu cầu, mỗi pid một lần, tăng dần; danh sách rỗng nghĩa là được cấp khoá.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "blockers([{ pid: 10, type: 'shared', from: 4, to: 7 }, { pid: 11, type: 'shared', from: 6, to: 9 }], { pid: 12, type: 'shared', from: 2, to: 11 })",
+          "output": "[]",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Three questions per lock: another process? a common byte? one of the two exclusive?|||Ba câu hỏi cho mỗi khoá: tiến trình khác? có byte chung? một trong hai là exclusive?",
+        "Numbers need a compare function in sort.|||Sắp số thì sort cần hàm so sánh."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function blockers(locks, request) {\n  // TODO: every other lock blocks, even a shared one far away\n  return locks.map((l) => l.pid);\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function blockers(locks, request) {\n  const pids = locks\n    .filter((l) => l.pid !== request.pid)\n    .filter((l) => l.from <= request.to && request.from <= l.to)              // at least one common byte\n    .filter((l) => l.type === 'exclusive' || request.type === 'exclusive')    // shared + shared is fine\n    .map((l) => l.pid);\n  return [...new Set(pids)].sort((a, b) => a - b);\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>This is the readers-and-writers rule, applied to ranges: many may read the same bytes, a writer needs its bytes alone.</p>",
+      "solutionExplanationHtmlVi": "<p>Đây là luật người đọc và người ghi, áp cho từng khoảng: nhiều người cùng đọc các byte đó được, người ghi thì phải có riêng các byte của mình.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Three shared locks that overlap",
+              "vi": "Ba khoá shared chồng lên nhau"
+            },
+            "goi": "blockers([{ pid: 10, type: 'shared', from: 4, to: 7 }, { pid: 11, type: 'shared', from: 6, to: 9 }], { pid: 12, type: 'shared', from: 2, to: 11 })",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "One byte, exclusive",
+              "vi": "Một byte, exclusive"
+            },
+            "goi": "blockers([{ pid: 10, type: 'shared', from: 4, to: 7 }, { pid: 9, type: 'shared', from: 6, to: 9 }], { pid: 12, type: 'exclusive', from: 7, to: 7 })",
+            "mongDoi": [
+              9,
+              10
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Neighbours do not overlap",
+              "vi": "Cạnh nhau thì không trùng"
+            },
+            "goi": "blockers([{ pid: 10, type: 'exclusive', from: 0, to: 3 }], { pid: 12, type: 'shared', from: 4, to: 9 })",
+            "mongDoi": []
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "blockers([{ pid: 5, type: 'exclusive', from: 0, to: 9 }], { pid: 5, type: 'exclusive', from: 0, to: 9 })",
+            "mongDoi": [],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "blockers([{ pid: 100, type: 'exclusive', from: 0, to: 1 }, { pid: 20, type: 'exclusive', from: 5, to: 6 }, { pid: 100, type: 'exclusive', from: 8, to: 9 }], { pid: 1, type: 'shared', from: 0, to: 99 })",
+            "mongDoi": [
+              20,
+              100
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting pids as text: 100 comes before 20.|||Sắp pid theo chữ: 100 đứng trước 20."
+        },
+        {
+          "loi": "Locking the whole file when ten bytes are enough.|||Khoá cả tệp trong khi mười byte là đủ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

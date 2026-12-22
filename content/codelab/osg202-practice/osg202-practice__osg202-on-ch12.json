@@ -1,0 +1,499 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-on-ch12",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-on-ch12"
+  },
+  "exercises": [
+    {
+      "title": "Numbers that decide a design",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "channels",
+        "average access time",
+        "space/time trade-off",
+        "late binding"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Calculate before you choose.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy tính trước khi chọn.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Average = hits × fast + misses × slow, with the shares as decimals.|||Trung bình = tỉ lệ trúng × nhanh + tỉ lệ trượt × chậm.",
+        "Each pair of people is one channel.|||Mỗi cặp hai người là một kênh."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Numbers that decide a design\n\nAnswer in the answer panel (no code needed).\n\n1. How many communication channels does a team of 10 people have, and how many has it with 15?Nhóm 10 người có bao nhiêu kênh liên lạc, và nhóm 15 người có bao nhiêu?\n2. A cache answers in 1 ms, the database in 101 ms. The hit ratio rises from 90% to 95%. How does the average time change?Cache trả lời trong 1 ms, cơ sở dữ liệu trong 101 ms. Tỉ lệ trúng tăng từ 90% lên 95%. Thời gian trung bình đổi thế nào?\n3. A picture has 1,000 pixels. Raw it needs 3 bytes per pixel; with a palette 1 byte per pixel plus 256 colours of 3 bytes. How large is it with the palette?Ảnh có 1.000 điểm. Dạng thô tốn 3 byte mỗi điểm; dùng bảng màu thì 1 byte mỗi điểm cộng 256 màu, mỗi màu 3 byte. Với bảng màu, ảnh lớn bao nhiêu?\n4. The same program copies 100,000 bytes one at a time or in one block. Why is the second way so much faster?Cùng một chương trình chép 100.000 byte từng byte một hoặc trong một khối. Vì sao cách sau nhanh hơn nhiều?\n5. Which observation shows that a library function is bound when the program starts, and not when it is compiled?Quan sát nào cho thấy hàm thư viện được gắn lúc chương trình khởi động chứ không phải lúc biên dịch?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Numbers that decide a design — answer key\n\n1. How many communication channels does a team of 10 people have, and how many has it with 15?Nhóm 10 người có bao nhiêu kênh liên lạc, và nhóm 15 người có bao nhiêu?\n   Answer: a) 45 and 10545 và 105\n   n(n − 1) ÷ 2. The team grows by half, the channels more than double.VI: n(n − 1) ÷ 2. Nhóm đông thêm một nửa, số kênh tăng hơn gấp đôi.\n\n2. A cache answers in 1 ms, the database in 101 ms. The hit ratio rises from 90% to 95%. How does the average time change?Cache trả lời trong 1 ms, cơ sở dữ liệu trong 101 ms. Tỉ lệ trúng tăng từ 90% lên 95%. Thời gian trung bình đổi thế nào?\n   Answer: c) From 11 ms to 6 msTừ 11 ms xuống 6 ms\n   0.9 × 1 + 0.1 × 101 = 11 and 0.95 × 1 + 0.05 × 101 = 6. Nearly all the time comes from the misses, so halving them almost halves the average.VI: 0,9 × 1 + 0,1 × 101 = 11 và 0,95 × 1 + 0,05 × 101 = 6. Gần như toàn bộ thời gian đến từ các lần trượt, nên giảm nửa số lần trượt là gần giảm nửa thời gian trung bình.\n\n3. A picture has 1,000 pixels. Raw it needs 3 bytes per pixel; with a palette 1 byte per pixel plus 256 colours of 3 bytes. How large is it with the palette?Ảnh có 1.000 điểm. Dạng thô tốn 3 byte mỗi điểm; dùng bảng màu thì 1 byte mỗi điểm cộng 256 màu, mỗi màu 3 byte. Với bảng màu, ảnh lớn bao nhiêu?\n   Answer: b) 1,768 bytes1.768 byte\n   1,000 + 768. Raw it is 3,000, so the palette pays off here; for a picture of 300 pixels it would not (1,068 against 900).VI: 1.000 + 768. Dạng thô là 3.000 nên ở đây bảng màu có lợi; với ảnh 300 điểm thì không (1.068 so với 900).\n\n4. The same program copies 100,000 bytes one at a time or in one block. Why is the second way so much faster?Cùng một chương trình chép 100.000 byte từng byte một hoặc trong một khối. Vì sao cách sau nhanh hơn nhiều?\n   Answer: d) It enters the kernel a few times instead of 200,000 timesNó vào kernel vài lần thay vì 200.000 lần\n   Each byte costs a read and a write. The data are the same; the crossings are what you pay for.VI: Mỗi byte tốn một read và một write. Dữ liệu như nhau; thứ phải trả tiền là số lần băng qua ranh giới.\n\n5. Which observation shows that a library function is bound when the program starts, and not when it is compiled?Quan sát nào cho thấy hàm thư viện được gắn lúc chương trình khởi động chứ không phải lúc biên dịch?\n   Answer: a) LD_PRELOAD changes the behaviour of an unchanged binaryLD_PRELOAD làm đổi hành vi của tệp chạy không hề sửa\n   The binary only holds a name; the loader decides which code belongs to it. Late binding buys flexibility and costs a little time at the start.VI: Tệp chạy chỉ giữ một cái tên; trình nạp quyết định tên đó ứng với đoạn mã nào. Gắn muộn cho sự linh hoạt và tốn chút thời gian lúc khởi động.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> 45 and 105<br><i style=\"opacity:.75\">45 và 105</i></p><p>n(n − 1) ÷ 2. The team grows by half, the channels more than double.</p><p><i>VI: n(n − 1) ÷ 2. Nhóm đông thêm một nửa, số kênh tăng hơn gấp đôi.</i></p></li><li><p><b>c)</b> From 11 ms to 6 ms<br><i style=\"opacity:.75\">Từ 11 ms xuống 6 ms</i></p><p>0.9 × 1 + 0.1 × 101 = 11 and 0.95 × 1 + 0.05 × 101 = 6. Nearly all the time comes from the misses, so halving them almost halves the average.</p><p><i>VI: 0,9 × 1 + 0,1 × 101 = 11 và 0,95 × 1 + 0,05 × 101 = 6. Gần như toàn bộ thời gian đến từ các lần trượt, nên giảm nửa số lần trượt là gần giảm nửa thời gian trung bình.</i></p></li><li><p><b>b)</b> 1,768 bytes<br><i style=\"opacity:.75\">1.768 byte</i></p><p>1,000 + 768. Raw it is 3,000, so the palette pays off here; for a picture of 300 pixels it would not (1,068 against 900).</p><p><i>VI: 1.000 + 768. Dạng thô là 3.000 nên ở đây bảng màu có lợi; với ảnh 300 điểm thì không (1.068 so với 900).</i></p></li><li><p><b>d)</b> It enters the kernel a few times instead of 200,000 times<br><i style=\"opacity:.75\">Nó vào kernel vài lần thay vì 200.000 lần</i></p><p>Each byte costs a read and a write. The data are the same; the crossings are what you pay for.</p><p><i>VI: Mỗi byte tốn một read và một write. Dữ liệu như nhau; thứ phải trả tiền là số lần băng qua ranh giới.</i></p></li><li><p><b>a)</b> LD_PRELOAD changes the behaviour of an unchanged binary<br><i style=\"opacity:.75\">LD_PRELOAD làm đổi hành vi của tệp chạy không hề sửa</i></p><p>The binary only holds a name; the loader decides which code belongs to it. Late binding buys flexibility and costs a little time at the start.</p><p><i>VI: Tệp chạy chỉ giữ một cái tên; trình nạp quyết định tên đó ứng với đoạn mã nào. Gắn muộn cho sự linh hoạt và tốn chút thời gian lúc khởi động.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>How many communication channels does a team of 10 people have, and how many has it with 15?</p><p style=\"opacity:.75;font-size:.92em\"><i>Nhóm 10 người có bao nhiêu kênh liên lạc, và nhóm 15 người có bao nhiêu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "45 and 105<br><i style=\"opacity:.75\">45 và 105</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "20 and 30<br><i style=\"opacity:.75\">20 và 30</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "90 and 210<br><i style=\"opacity:.75\">90 và 210</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "10 and 15<br><i style=\"opacity:.75\">10 và 15</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>n(n − 1) ÷ 2. The team grows by half, the channels more than double.</p><p><i>VI: n(n − 1) ÷ 2. Nhóm đông thêm một nửa, số kênh tăng hơn gấp đôi.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A cache answers in 1 ms, the database in 101 ms. The hit ratio rises from 90% to 95%. How does the average time change?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cache trả lời trong 1 ms, cơ sở dữ liệu trong 101 ms. Tỉ lệ trúng tăng từ 90% lên 95%. Thời gian trung bình đổi thế nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "From 90 ms to 95 ms<br><i style=\"opacity:.75\">Từ 90 ms lên 95 ms</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "From 51 ms to 48 ms<br><i style=\"opacity:.75\">Từ 51 ms xuống 48 ms</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "From 11 ms to 6 ms<br><i style=\"opacity:.75\">Từ 11 ms xuống 6 ms</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "From 11 ms to 10.5 ms<br><i style=\"opacity:.75\">Từ 11 ms xuống 10,5 ms</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>0.9 × 1 + 0.1 × 101 = 11 and 0.95 × 1 + 0.05 × 101 = 6. Nearly all the time comes from the misses, so halving them almost halves the average.</p><p><i>VI: 0,9 × 1 + 0,1 × 101 = 11 và 0,95 × 1 + 0,05 × 101 = 6. Gần như toàn bộ thời gian đến từ các lần trượt, nên giảm nửa số lần trượt là gần giảm nửa thời gian trung bình.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A picture has 1,000 pixels. Raw it needs 3 bytes per pixel; with a palette 1 byte per pixel plus 256 colours of 3 bytes. How large is it with the palette?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ảnh có 1.000 điểm. Dạng thô tốn 3 byte mỗi điểm; dùng bảng màu thì 1 byte mỗi điểm cộng 256 màu, mỗi màu 3 byte. Với bảng màu, ảnh lớn bao nhiêu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "1,000 bytes<br><i style=\"opacity:.75\">1.000 byte</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "1,768 bytes<br><i style=\"opacity:.75\">1.768 byte</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "3,768 bytes<br><i style=\"opacity:.75\">3.768 byte</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "1,256 bytes<br><i style=\"opacity:.75\">1.256 byte</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>1,000 + 768. Raw it is 3,000, so the palette pays off here; for a picture of 300 pixels it would not (1,068 against 900).</p><p><i>VI: 1.000 + 768. Dạng thô là 3.000 nên ở đây bảng màu có lợi; với ảnh 300 điểm thì không (1.068 so với 900).</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The same program copies 100,000 bytes one at a time or in one block. Why is the second way so much faster?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cùng một chương trình chép 100.000 byte từng byte một hoặc trong một khối. Vì sao cách sau nhanh hơn nhiều?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The disk turns faster for large blocks<br><i style=\"opacity:.75\">Đĩa quay nhanh hơn với khối lớn</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The compiler removes the loop<br><i style=\"opacity:.75\">Trình biên dịch bỏ vòng lặp</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Large blocks are compressed on the way from one file to the other<br><i style=\"opacity:.75\">Khối lớn được nén trên đường đi từ tệp này sang tệp kia</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It enters the kernel a few times instead of 200,000 times<br><i style=\"opacity:.75\">Nó vào kernel vài lần thay vì 200.000 lần</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Each byte costs a read and a write. The data are the same; the crossings are what you pay for.</p><p><i>VI: Mỗi byte tốn một read và một write. Dữ liệu như nhau; thứ phải trả tiền là số lần băng qua ranh giới.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Which observation shows that a library function is bound when the program starts, and not when it is compiled?</p><p style=\"opacity:.75;font-size:.92em\"><i>Quan sát nào cho thấy hàm thư viện được gắn lúc chương trình khởi động chứ không phải lúc biên dịch?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "LD_PRELOAD changes the behaviour of an unchanged binary<br><i style=\"opacity:.75\">LD_PRELOAD làm đổi hành vi của tệp chạy không hề sửa</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The compiler prints a warning that the function is missing<br><i style=\"opacity:.75\">Trình biên dịch in cảnh báo rằng thiếu hàm đó</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The program runs faster the second time<br><i style=\"opacity:.75\">Chương trình chạy lần hai nhanh hơn</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The binary is smaller than its source code<br><i style=\"opacity:.75\">Tệp chạy nhỏ hơn mã nguồn</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The binary only holds a name; the loader decides which code belongs to it. Late binding buys flexibility and costs a little time at the start.</p><p><i>VI: Tệp chạy chỉ giữ một cái tên; trình nạp quyết định tên đó ứng với đoạn mã nào. Gắn muộn cho sự linh hoạt và tốn chút thời gian lúc khởi động.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Counting each channel twice.|||Đếm mỗi kênh hai lần."
+        },
+        {
+          "loi": "Forgetting the size of the palette itself.|||Quên kích thước của chính bảng màu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "FIFO, LRU, OPT: count the hits",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 20,
+      "points": 20,
+      "concepts": [
+        "FIFO",
+        "LRU",
+        "OPT"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A cache with 3 places starts empty. FIFO removes the oldest arrival, LRU the entry that has not been used for the longest time, OPT the one whose next use is farthest away.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cache 3 chỗ, lúc đầu rỗng. FIFO bỏ mục vào sớm nhất, LRU bỏ mục lâu không dùng nhất, OPT bỏ mục có lần dùng kế tiếp xa nhất.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Write the three places under each request.|||Viết ba chỗ của cache dưới mỗi yêu cầu.",
+        "A hit changes the order for LRU but not for FIFO.|||Lượt trúng làm đổi thứ tự của LRU nhưng không đổi thứ tự của FIFO."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# FIFO, LRU, OPT: count the hits\n\nAnswer in the answer panel (no code needed).\n\n1. How many of the requests are hits?Bao nhiêu yêu cầu là lượt trúng?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# FIFO, LRU, OPT: count the hits — answer key\n\n1. How many of the requests are hits?Bao nhiêu yêu cầu là lượt trúng?\n   - r1.f: 3\n   - r1.l: 4\n   - r1.o: 5\n   - r2.f: 3\n   - r2.l: 5\n   - r2.o: 5\n   - r3.f: 0\n   - r3.l: 0\n   - r3.o: 3\n   The last line is a loop that is one longer than the cache: FIFO and LRU remove exactly the entry that is needed next and never hit. OPT shows that hits were possible, but it needs to know the future.VI: Dòng cuối là vòng lặp dài hơn cache đúng một: FIFO và LRU bỏ đúng mục sắp cần nên không trúng lần nào. OPT cho thấy vẫn có thể trúng, nhưng nó phải biết trước tương lai.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The last line is a loop that is one longer than the cache: FIFO and LRU remove exactly the entry that is needed next and never hit. OPT shows that hits were possible, but it needs to know the future.</p><p><i>VI: Dòng cuối là vòng lặp dài hơn cache đúng một: FIFO và LRU bỏ đúng mục sắp cần nên không trúng lần nào. OPT cho thấy vẫn có thể trúng, nhưng nó phải biết trước tương lai.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>How many of the requests are hits?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bao nhiêu yêu cầu là lượt trúng?</i></p>",
+            "cot": [
+              {
+                "ma": "s",
+                "ten": "requests"
+              },
+              {
+                "ma": "f",
+                "ten": "FIFO"
+              },
+              {
+                "ma": "l",
+                "ten": "LRU"
+              },
+              {
+                "ma": "o",
+                "ten": "OPT"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "s": "1 2 3 1 4 1 2 5 1 2"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "s": "7 7 8 9 7 8 6 7 8 9"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "s": "1 2 3 4 1 2 3 4"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.f": "3",
+              "r1.l": "4",
+              "r1.o": "5",
+              "r2.f": "3",
+              "r2.l": "5",
+              "r2.o": "5",
+              "r3.f": "0",
+              "r3.l": "0",
+              "r3.o": "3"
+            },
+            "giaiThich": "<p>The last line is a loop that is one longer than the cache: FIFO and LRU remove exactly the entry that is needed next and never hit. OPT shows that hits were possible, but it needs to know the future.</p><p><i>VI: Dòng cuối là vòng lặp dài hơn cache đúng một: FIFO và LRU bỏ đúng mục sắp cần nên không trúng lần nào. OPT cho thấy vẫn có thể trúng, nhưng nó phải biết trước tương lai.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Moving an entry to the back at a FIFO hit.|||Dời mục về cuối khi FIFO trúng."
+        },
+        {
+          "loi": "Counting the first loads as hits.|||Tính các lần nạp đầu là trúng."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One mechanism, any policy",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "policy vs mechanism",
+        "average waiting time"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A queue runs jobs one after the other; all are present at time 0. The mechanism must not know how the next job is chosen. Write <code>runQueue(jobs, pickNext)</code>: a job is <code>{ name, cost, prio }</code>, and <code>pickNext(waiting)</code> returns the <b>index</b> of the job to run next. Return <code>{ order, averageWait }</code>: the names in running order, and the average time a job had to wait. Do not change the list <code>jobs</code>.</p><p>Also write the two policies <code>shortestFirst</code> and <code>byPriority</code> (a small <code>prio</code> is more important). At a tie the job that stands first in the list wins.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hàng đợi chạy các việc lần lượt; mọi việc đều có mặt từ thời điểm 0. Cơ chế không được biết việc kế tiếp được chọn ra sao. Viết <code>runQueue(jobs, pickNext)</code>: việc có dạng <code>{ name, cost, prio }</code>, còn <code>pickNext(waiting)</code> trả <b>chỉ số</b> của việc chạy kế tiếp. Trả <code>{ order, averageWait }</code>: tên theo thứ tự chạy, và thời gian chờ trung bình của một việc. Không sửa danh sách <code>jobs</code>.</p><p>Viết thêm hai chính sách <code>shortestFirst</code> và <code>byPriority</code> (<code>prio</code> nhỏ là quan trọng hơn). Bằng nhau thì việc đứng trước trong danh sách thắng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "runQueue([{ name: 'A', cost: 10, prio: 3 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C', cost: 6, prio: 2 }, { name: 'D', cost: 2, prio: 4 }], oldestFirst)",
+          "output": "{\"order\":[\"A\",\"B\",\"C\",\"D\"],\"averageWait\":10}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Copy the list, then take jobs out until it is empty.|||Chép danh sách, rồi lấy từng việc ra tới khi rỗng.",
+        "A job waits until all jobs before it are finished.|||Một việc chờ tới khi mọi việc trước nó xong."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "const oldestFirst = (waiting) => 0;\nconst shortestFirst = (waiting) => 0;   // TODO\nconst byPriority = (waiting) => 0;      // TODO\n\nfunction runQueue(jobs, pickNext) {\n  // TODO: ignores the policy\n  let t = 0, total = 0;\n  for (const j of jobs) { total += t; t += j.cost; }\n  return { order: jobs.map((j) => j.name), averageWait: total / jobs.length };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "const oldestFirst = (waiting) => 0;\nconst smallest = (key) => (waiting) => waiting.reduce((best, job, i) => (job[key] < waiting[best][key] ? i : best), 0);\nconst shortestFirst = smallest('cost');\nconst byPriority = smallest('prio');\n\nfunction runQueue(jobs, pickNext) {\n  const waiting = [...jobs];                              // our own list, the caller keeps his\n  const order = [];\n  let time = 0, total = 0;\n  while (waiting.length > 0) {\n    const [job] = waiting.splice(pickNext(waiting), 1);   // the only place where the policy is asked\n    order.push(job.name);\n    total += time;\n    time += job.cost;\n  }\n  return { order, averageWait: jobs.length === 0 ? 0 : total / jobs.length };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A new policy is one new function, and the mechanism was not opened for it. The same separation is found in schedulers, caches and web frameworks with middleware.</p>",
+      "solutionExplanationHtmlVi": "<p>Thêm chính sách mới là thêm một hàm, không phải mở cơ chế ra sửa. Cách tách này cũng có trong bộ lập lịch, trong cache và trong framework web có middleware.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The jobs of the lesson",
+              "vi": "Các việc trong bài"
+            },
+            "goi": "runQueue([{ name: 'A', cost: 10, prio: 3 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C', cost: 6, prio: 2 }, { name: 'D', cost: 2, prio: 4 }], oldestFirst)",
+            "mongDoi": {
+              "order": [
+                "A",
+                "B",
+                "C",
+                "D"
+              ],
+              "averageWait": 10
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 2: runQueue([{ name: 'A', cost: 10, prio: 3 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C...",
+              "vi": "Ca 2"
+            },
+            "goi": "runQueue([{ name: 'A', cost: 10, prio: 3 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C', cost: 6, prio: 2 }, { name: 'D', cost: 2, prio: 4 }], shortestFirst)",
+            "mongDoi": {
+              "order": [
+                "B",
+                "D",
+                "C",
+                "A"
+              ],
+              "averageWait": 4
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: runQueue([{ name: 'A', cost: 10, prio: 3 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C...",
+              "vi": "Ca 3"
+            },
+            "goi": "runQueue([{ name: 'A', cost: 10, prio: 3 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C', cost: 6, prio: 2 }, { name: 'D', cost: 2, prio: 4 }], byPriority)",
+            "mongDoi": {
+              "order": [
+                "B",
+                "C",
+                "A",
+                "D"
+              ],
+              "averageWait": 7
+            }
+          },
+          {
+            "moTa": {
+              "en": "A policy you have never seen: newest first",
+              "vi": "Chính sách bạn chưa từng thấy: mới nhất trước"
+            },
+            "goi": "runQueue([{ name: 'A', cost: 1, prio: 1 }, { name: 'B', cost: 2, prio: 1 }, { name: 'C', cost: 2, prio: 1 }], (waiting) => waiting.length - 1)",
+            "mongDoi": {
+              "order": [
+                "C",
+                "B",
+                "A"
+              ],
+              "averageWait": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "runQueue([{ name: 'A', cost: 4, prio: 2 }, { name: 'B', cost: 4, prio: 2 }], byPriority)",
+            "mongDoi": {
+              "order": [
+                "A",
+                "B"
+              ],
+              "averageWait": 2
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "(() => { const jobs = [{ name: 'A', cost: 5, prio: 2 }, { name: 'B', cost: 1, prio: 1 }]; runQueue(jobs, shortestFirst); return jobs.map((j) => j.name); })()",
+            "mongDoi": [
+              "A",
+              "B"
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "No jobs: average 0",
+              "vi": "Không có việc nào: trung bình 0"
+            },
+            "goi": "runQueue([], oldestFirst)",
+            "mongDoi": {
+              "order": [],
+              "averageWait": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Sorting inside runQueue: then the mechanism knows a policy.|||Sắp xếp ngay trong runQueue: thế là cơ chế biết chính sách."
+        },
+        {
+          "loi": "Taking the finishing time for the waiting time.|||Lấy thời điểm xong làm thời gian chờ."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

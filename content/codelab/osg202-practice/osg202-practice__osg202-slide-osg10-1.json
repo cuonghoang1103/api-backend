@@ -1,0 +1,456 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg10-1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg10-1"
+  },
+  "exercises": [
+    {
+      "title": "Read five lines of a Linux log",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "fork",
+        "signal",
+        "clone",
+        "init"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>You look after a small Linux server.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn trông một máy chủ Linux nhỏ.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "fork is the only call that returns in two processes.|||fork là lời gọi duy nhất trả về ở hai tiến trình.",
+        "Two signals can never be caught: SIGKILL and SIGSTOP.|||Có hai tín hiệu không bao giờ bắt được: SIGKILL và SIGSTOP."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Read five lines of a Linux log\n\nAnswer in the answer panel (no code needed).\n\n1. A program calls fork() and prints the result. It prints two lines, 0 and 4711. Which process printed 0?Chương trình gọi fork() rồi in kết quả. Nó in hai dòng, 0 và 4711. Tiến trình nào in số 0?\n2. A process ignores kill 812 but disappears with kill -9 812. Why?Tiến trình lờ kill 812 nhưng biến mất với kill -9 812. Vì sao?\n3. Linux makes threads and processes with the same call. What decides whether the new task shares memory with the old one?Linux tạo luồng và tiến trình bằng cùng một lời gọi. Điều gì quyết định tác vụ mới có dùng chung bộ nhớ với tác vụ cũ?\n4. A real-time FIFO thread contains an endless loop. What happens to normal threads on the same CPU?Một luồng thời gian thực FIFO bị lặp vô tận. Luồng thường trên cùng CPU ra sao?\n5. Which process is the ancestor of all your shells and services?Tiến trình nào là tổ tiên của mọi shell và dịch vụ?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Read five lines of a Linux log — answer key\n\n1. A program calls fork() and prints the result. It prints two lines, 0 and 4711. Which process printed 0?Chương trình gọi fork() rồi in kết quả. Nó in hai dòng, 0 và 4711. Tiến trình nào in số 0?\n   Answer: a) The childTiến trình con\n   fork returns twice: 0 in the child, the PID of the child in the parent. −1 would mean that it failed.VI: fork trả về hai lần: 0 ở tiến trình con, PID của con ở tiến trình cha. −1 nghĩa là thất bại.\n\n2. A process ignores kill 812 but disappears with kill -9 812. Why?Tiến trình lờ kill 812 nhưng biến mất với kill -9 812. Vì sao?\n   Answer: a) SIGTERM can be caught or ignored, SIGKILL cannotSIGTERM bắt hoặc bỏ qua được, SIGKILL thì không\n   With SIGKILL the program gets no chance to close files or finish a request, so it is the last resort.VI: Với SIGKILL, chương trình không kịp đóng tệp hay làm xong request, nên đó là cách cuối cùng.\n\n3. Linux makes threads and processes with the same call. What decides whether the new task shares memory with the old one?Linux tạo luồng và tiến trình bằng cùng một lời gọi. Điều gì quyết định tác vụ mới có dùng chung bộ nhớ với tác vụ cũ?\n   Answer: c) The flag CLONE_VM of clone()Cờ CLONE_VM của clone()\n   clone has one flag for each thing that can be shared: memory, open files, directories, signal handlers.VI: clone có mỗi cờ cho một thứ dùng chung được: bộ nhớ, tệp đang mở, thư mục, trình xử lý tín hiệu.\n\n4. A real-time FIFO thread contains an endless loop. What happens to normal threads on the same CPU?Một luồng thời gian thực FIFO bị lặp vô tận. Luồng thường trên cùng CPU ra sao?\n   Answer: c) They hardly run, because real-time threads go firstHầu như không chạy, vì luồng thời gian thực được ưu tiên trước\n   A FIFO thread runs until it blocks or gives up the CPU. That is why Linux reserves a small share for the rest by default.VI: Luồng FIFO chạy tới khi bị chặn hoặc tự nhường. Vì thế Linux mặc định để dành một phần nhỏ cho phần còn lại.\n\n5. Which process is the ancestor of all your shells and services?Tiến trình nào là tổ tiên của mọi shell và dịch vụ?\n   Answer: c) Process 1, init (today usually systemd)Tiến trình 1, init (nay thường là systemd)\n   The kernel starts it last during booting. It also adopts processes whose parent has died.VI: Kernel khởi động nó ở bước cuối lúc boot. Nó còn nhận nuôi các tiến trình có cha đã chết.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>a)</b> The child<br><i style=\"opacity:.75\">Tiến trình con</i></p><p>fork returns twice: 0 in the child, the PID of the child in the parent. −1 would mean that it failed.</p><p><i>VI: fork trả về hai lần: 0 ở tiến trình con, PID của con ở tiến trình cha. −1 nghĩa là thất bại.</i></p></li><li><p><b>a)</b> SIGTERM can be caught or ignored, SIGKILL cannot<br><i style=\"opacity:.75\">SIGTERM bắt hoặc bỏ qua được, SIGKILL thì không</i></p><p>With SIGKILL the program gets no chance to close files or finish a request, so it is the last resort.</p><p><i>VI: Với SIGKILL, chương trình không kịp đóng tệp hay làm xong request, nên đó là cách cuối cùng.</i></p></li><li><p><b>c)</b> The flag <code>CLONE_VM</code> of <code>clone()</code><br><i style=\"opacity:.75\">Cờ <code>CLONE_VM</code> của <code>clone()</code></i></p><p>clone has one flag for each thing that can be shared: memory, open files, directories, signal handlers.</p><p><i>VI: clone có mỗi cờ cho một thứ dùng chung được: bộ nhớ, tệp đang mở, thư mục, trình xử lý tín hiệu.</i></p></li><li><p><b>c)</b> They hardly run, because real-time threads go first<br><i style=\"opacity:.75\">Hầu như không chạy, vì luồng thời gian thực được ưu tiên trước</i></p><p>A FIFO thread runs until it blocks or gives up the CPU. That is why Linux reserves a small share for the rest by default.</p><p><i>VI: Luồng FIFO chạy tới khi bị chặn hoặc tự nhường. Vì thế Linux mặc định để dành một phần nhỏ cho phần còn lại.</i></p></li><li><p><b>c)</b> Process 1, init (today usually systemd)<br><i style=\"opacity:.75\">Tiến trình 1, init (nay thường là systemd)</i></p><p>The kernel starts it last during booting. It also adopts processes whose parent has died.</p><p><i>VI: Kernel khởi động nó ở bước cuối lúc boot. Nó còn nhận nuôi các tiến trình có cha đã chết.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>A program calls <code>fork()</code> and prints the result. It prints two lines, 0 and 4711. Which process printed 0?</p><p style=\"opacity:.75;font-size:.92em\"><i>Chương trình gọi <code>fork()</code> rồi in kết quả. Nó in hai dòng, 0 và 4711. Tiến trình nào in số 0?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The child<br><i style=\"opacity:.75\">Tiến trình con</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Process 0 of the kernel<br><i style=\"opacity:.75\">Tiến trình 0 của kernel</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The parent<br><i style=\"opacity:.75\">Tiến trình cha</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The shell<br><i style=\"opacity:.75\">Shell</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>fork returns twice: 0 in the child, the PID of the child in the parent. −1 would mean that it failed.</p><p><i>VI: fork trả về hai lần: 0 ở tiến trình con, PID của con ở tiến trình cha. −1 nghĩa là thất bại.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A process ignores <code>kill 812</code> but disappears with <code>kill -9 812</code>. Why?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tiến trình lờ <code>kill 812</code> nhưng biến mất với <code>kill -9 812</code>. Vì sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "SIGTERM can be caught or ignored, SIGKILL cannot<br><i style=\"opacity:.75\">SIGTERM bắt hoặc bỏ qua được, SIGKILL thì không</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Signals with one digit are faster<br><i style=\"opacity:.75\">Tín hiệu một chữ số thì nhanh hơn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Signal 9 is sent to the parent process, signal 15 to the child<br><i style=\"opacity:.75\">Tín hiệu 9 gửi tới tiến trình cha, tín hiệu 15 gửi tới con</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "kill without a number sends no signal<br><i style=\"opacity:.75\">kill không kèm số thì không gửi tín hiệu nào</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>With SIGKILL the program gets no chance to close files or finish a request, so it is the last resort.</p><p><i>VI: Với SIGKILL, chương trình không kịp đóng tệp hay làm xong request, nên đó là cách cuối cùng.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Linux makes threads and processes with the same call. What decides whether the new task shares memory with the old one?</p><p style=\"opacity:.75;font-size:.92em\"><i>Linux tạo luồng và tiến trình bằng cùng một lời gọi. Điều gì quyết định tác vụ mới có dùng chung bộ nhớ với tác vụ cũ?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The nice value of the parent<br><i style=\"opacity:.75\">Giá trị nice của tiến trình cha</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The size of the stack<br><i style=\"opacity:.75\">Kích thước stack</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The flag <code>CLONE_VM</code> of <code>clone()</code><br><i style=\"opacity:.75\">Cờ <code>CLONE_VM</code> của <code>clone()</code></i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The number of CPUs<br><i style=\"opacity:.75\">Số CPU</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>clone has one flag for each thing that can be shared: memory, open files, directories, signal handlers.</p><p><i>VI: clone có mỗi cờ cho một thứ dùng chung được: bộ nhớ, tệp đang mở, thư mục, trình xử lý tín hiệu.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>A real-time FIFO thread contains an endless loop. What happens to normal threads on the same CPU?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một luồng thời gian thực FIFO bị lặp vô tận. Luồng thường trên cùng CPU ra sao?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "They become real-time threads, too<br><i style=\"opacity:.75\">Chúng cũng trở thành luồng thời gian thực</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "They get at least half of the CPU, because the scheduler is fair<br><i style=\"opacity:.75\">Chúng nhận ít nhất nửa CPU, vì bộ lập lịch công bằng</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "They hardly run, because real-time threads go first<br><i style=\"opacity:.75\">Hầu như không chạy, vì luồng thời gian thực được ưu tiên trước</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "They are moved to swap<br><i style=\"opacity:.75\">Chúng bị chuyển vào swap</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>A FIFO thread runs until it blocks or gives up the CPU. That is why Linux reserves a small share for the rest by default.</p><p><i>VI: Luồng FIFO chạy tới khi bị chặn hoặc tự nhường. Vì thế Linux mặc định để dành một phần nhỏ cho phần còn lại.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Which process is the ancestor of all your shells and services?</p><p style=\"opacity:.75;font-size:.92em\"><i>Tiến trình nào là tổ tiên của mọi shell và dịch vụ?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The desktop environment<br><i style=\"opacity:.75\">Môi trường desktop</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The boot loader<br><i style=\"opacity:.75\">Trình nạp khởi động</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Process 1, init (today usually systemd)<br><i style=\"opacity:.75\">Tiến trình 1, init (nay thường là systemd)</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The first login shell<br><i style=\"opacity:.75\">Shell đăng nhập đầu tiên</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The kernel starts it last during booting. It also adopts processes whose parent has died.</p><p><i>VI: Kernel khởi động nó ở bước cuối lúc boot. Nó còn nhận nuôi các tiến trình có cha đã chết.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using kill -9 as the first attempt.|||Dùng kill -9 ngay từ đầu."
+        },
+        {
+          "loi": "Thinking that fork loads another program. That is exec.|||Tưởng fork nạp chương trình khác. Đó là exec."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "You type ls and press Enter",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 6,
+      "points": 10,
+      "concepts": [
+        "fork",
+        "exec",
+        "waitpid",
+        "zombie"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Put the steps in order, from the key press to the next prompt.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Xếp các bước theo thứ tự, từ lúc nhấn phím tới dấu nhắc kế tiếp.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "The program cannot run before it has been loaded.|||Chương trình chưa nạp thì chưa chạy được.",
+        "Who expands *.txt, the shell or ls?|||Ai mở rộng *.txt, shell hay ls?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# You type ls and press Enter\n\nAnswer in the answer panel (no code needed).\n\n1. Order the steps.Xếp thứ tự.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# You type ls and press Enter — answer key\n\n1. Order the steps.Xếp thứ tự.\n   Answer: m6) The shell reads the line and expands wildcardsShell đọc dòng lệnh và mở rộng ký tự đại diện  →  m3) The shell calls fork; a child with the same code appearsShell gọi fork; một tiến trình con cùng mã xuất hiện  →  m5) The child calls exec; its memory now holds the program lsCon gọi exec; bộ nhớ của nó giờ chứa chương trình ls  →  m4) ls writes the file names to descriptor 1ls ghi tên tệp ra descriptor 1  →  m2) ls calls exit; it is a zombie for a momentls gọi exit; nó thành zombie trong chốc lát  →  m1) waitpid returns in the shell, which prints the promptwaitpid trả về trong shell, shell in dấu nhắc\n   Between fork and exec the child is still the shell; this is the moment in which redirections are set up. The exit status waits in the zombie until the parent collects it.VI: Giữa fork và exec, tiến trình con vẫn là shell; đó là lúc thiết lập chuyển hướng. Mã thoát nằm chờ trong zombie tới khi cha lấy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Between fork and exec the child is still the shell; this is the moment in which redirections are set up. The exit status waits in the zombie until the parent collects it.</p><p><i>VI: Giữa fork và exec, tiến trình con vẫn là shell; đó là lúc thiết lập chuyển hướng. Mã thoát nằm chờ trong zombie tới khi cha lấy.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>Order the steps.</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp thứ tự.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "waitpid returns in the shell, which prints the prompt<br><i style=\"opacity:.75\">waitpid trả về trong shell, shell in dấu nhắc</i>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "ls calls exit; it is a zombie for a moment<br><i style=\"opacity:.75\">ls gọi exit; nó thành zombie trong chốc lát</i>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "The shell calls fork; a child with the same code appears<br><i style=\"opacity:.75\">Shell gọi fork; một tiến trình con cùng mã xuất hiện</i>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "ls writes the file names to descriptor 1<br><i style=\"opacity:.75\">ls ghi tên tệp ra descriptor 1</i>"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "The child calls exec; its memory now holds the program ls<br><i style=\"opacity:.75\">Con gọi exec; bộ nhớ của nó giờ chứa chương trình ls</i>"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "The shell reads the line and expands wildcards<br><i style=\"opacity:.75\">Shell đọc dòng lệnh và mở rộng ký tự đại diện</i>"
+              }
+            ],
+            "dapAn": [
+              "m6",
+              "m3",
+              "m5",
+              "m4",
+              "m2",
+              "m1"
+            ],
+            "giaiThich": "<p>Between fork and exec the child is still the shell; this is the moment in which redirections are set up. The exit status waits in the zombie until the parent collects it.</p><p><i>VI: Giữa fork và exec, tiến trình con vẫn là shell; đó là lúc thiết lập chuyển hướng. Mã thoát nằm chờ trong zombie tới khi cha lấy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Putting exec before fork: the shell itself would be gone.|||Đặt exec trước fork: chính shell sẽ biến mất."
+        },
+        {
+          "loi": "Letting ls expand the wildcard.|||Cho rằng ls mở rộng ký tự đại diện."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A fair scheduler in twenty lines",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "CFS",
+        "vruntime",
+        "weight"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The Completely Fair Scheduler always runs the task with the smallest virtual runtime. Write <code>cfs(tasks, slices)</code>. <code>tasks</code> is a list of <code>[name, weight]</code>, all start with vruntime 0. In each of the <code>slices</code> time slices: pick the smallest vruntime (at a tie the task that comes first in the list), let it run for 1 ms, and add <code>1024 / weight</code> to its vruntime. Return <code>{ order, ran }</code>: the names in running order as one text, and the milliseconds each task got.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Completely Fair Scheduler luôn chạy tác vụ có thời gian chạy ảo nhỏ nhất. Viết <code>cfs(tasks, slices)</code>. <code>tasks</code> là danh sách <code>[tên, trọng số]</code>, tất cả bắt đầu với vruntime 0. Trong mỗi lát của <code>slices</code> lát: chọn vruntime nhỏ nhất (bằng nhau thì lấy tác vụ đứng trước trong danh sách), cho chạy 1 ms, rồi cộng <code>1024 / weight</code> vào vruntime của nó. Trả <code>{ order, ran }</code>: tên theo thứ tự chạy nối thành một chuỗi, và số mili giây mỗi tác vụ nhận được.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "cfs([['A', 1024], ['B', 1024]], 6)",
+          "output": "{\"order\":\"ABABAB\",\"ran\":{\"A\":3,\"B\":3}}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep name, weight, vruntime and the time it ran together in one object.|||Giữ tên, trọng số, vruntime và thời gian đã chạy trong một object.",
+        "Check with the weights 2048 and 1024: the first must get two thirds of the time.|||Thử với 2048 và 1024: tác vụ đầu phải nhận hai phần ba thời gian."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function cfs(tasks, slices) {\n  // TODO: this is round robin, it ignores the weights\n  let order = '';\n  const ran = Object.fromEntries(tasks.map(([name]) => [name, 0]));\n  for (let i = 0; i < slices; i++) {\n    const [name] = tasks[i % tasks.length];\n    order += name;\n    ran[name] += 1;\n  }\n  return { order, ran };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function cfs(tasks, slices) {\n  const list = tasks.map(([name, weight]) => ({ name, weight, vruntime: 0, ran: 0 }));\n  let order = '';\n  for (let i = 0; i < slices; i++) {\n    let next = list[0];\n    for (const t of list) if (t.vruntime < next.vruntime) next = t;   // strict <: the first one wins a tie\n    order += next.name;\n    next.ran += 1;\n    next.vruntime += 1024 / next.weight;                              // a heavy task ages slowly\n  }\n  return { order, ran: Object.fromEntries(list.map((t) => [t.name, t.ran])) };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Nobody computes shares here; they follow from always helping the task that is furthest behind. The kernel keeps the tasks in a red-black tree, so finding the smallest vruntime stays cheap with thousands of tasks.</p>",
+      "solutionExplanationHtmlVi": "<p>Ở đây không ai tính phần chia; nó tự ra từ việc luôn giúp tác vụ bị tụt lại xa nhất. Kernel giữ tác vụ trong cây đỏ-đen nên tìm vruntime nhỏ nhất vẫn rẻ dù có hàng nghìn tác vụ.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Equal weights",
+              "vi": "Trọng số bằng nhau"
+            },
+            "goi": "cfs([['A', 1024], ['B', 1024]], 6)",
+            "mongDoi": {
+              "order": "ABABAB",
+              "ran": {
+                "A": 3,
+                "B": 3
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "A has double weight",
+              "vi": "A nặng gấp đôi"
+            },
+            "goi": "cfs([['A', 2048], ['B', 1024]], 9)",
+            "mongDoi": {
+              "order": "ABAABAABA",
+              "ran": {
+                "A": 6,
+                "B": 3
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: cfs([['A', 512], ['B', 1024], ['C', 2048]], 14)",
+              "vi": "Ca 3"
+            },
+            "goi": "cfs([['A', 512], ['B', 1024], ['C', 2048]], 14)",
+            "mongDoi": {
+              "order": "ABCCBCCABCCBCC",
+              "ran": {
+                "A": 2,
+                "B": 4,
+                "C": 8
+              }
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "cfs([['X', 4096]], 3)",
+            "mongDoi": {
+              "order": "XXX",
+              "ran": {
+                "X": 3
+              }
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "cfs([['A', 1024], ['B', 256]], 0)",
+            "mongDoi": {
+              "order": "",
+              "ran": {
+                "A": 0,
+                "B": 0
+              }
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Giving heavy tasks longer slices and the same vruntime.|||Cho tác vụ nặng lát dài hơn mà vruntime vẫn như nhau."
+        },
+        {
+          "loi": "Searching the maximum instead of the minimum.|||Tìm giá trị lớn nhất thay vì nhỏ nhất."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

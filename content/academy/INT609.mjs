@@ -311,7 +311,7 @@ SINH VIÊN hỏi "X là gì?" ──▶ embed câu hỏi ──▶ truy hồi to
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Fastest Postgres with vectors:</strong> don't install anything — run the pgvector image in Docker. <code>docker run --name study-db -e POSTGRES_PASSWORD=study -e POSTGRES_DB=study -p 5432:5432 -d pgvector/pgvector:pg16</code>, then <code>CREATE EXTENSION IF NOT EXISTS vector;</code>. One command, throwaway, identical to production.</div>
+<div class="callout ok"><strong>Fastest Postgres with vectors:</strong> don't install anything — run the pgvector image in Docker. <code>docker run --name study-db -e POSTGRES_PASSWORD=study -e POSTGRES_DB=study -p 127.0.0.1:5432:5432 -d pgvector/pgvector:pg16</code>, then <code>CREATE EXTENSION IF NOT EXISTS vector;</code>. One command, throwaway, identical to production.</div>
 
 <a class="link-card dl" href="/exp-hub/int609-cai-dat-moi-truong?ref=%2Fcourses%2Fai-study-assistant%2Flearn&reflabel=INT609" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
@@ -339,7 +339,7 @@ SINH VIÊN hỏi "X là gì?" ──▶ embed câu hỏi ──▶ truy hồi to
 </tbody>
 </table>
 
-<div class="callout ok"><strong>Postgres có vector nhanh nhất:</strong> đừng cài gì — chạy image pgvector trong Docker. <code>docker run --name study-db -e POSTGRES_PASSWORD=study -e POSTGRES_DB=study -p 5432:5432 -d pgvector/pgvector:pg16</code>, rồi <code>CREATE EXTENSION IF NOT EXISTS vector;</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
+<div class="callout ok"><strong>Postgres có vector nhanh nhất:</strong> đừng cài gì — chạy image pgvector trong Docker. <code>docker run --name study-db -e POSTGRES_PASSWORD=study -e POSTGRES_DB=study -p 127.0.0.1:5432:5432 -d pgvector/pgvector:pg16</code>, rồi <code>CREATE EXTENSION IF NOT EXISTS vector;</code>. Một lệnh, dùng xong xoá, giống hệt production.</div>
 
 <a class="link-card dl" href="/exp-hub/int609-cai-dat-moi-truong?ref=%2Fcourses%2Fai-study-assistant%2Flearn&reflabel=INT609" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>

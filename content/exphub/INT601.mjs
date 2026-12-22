@@ -38,7 +38,7 @@ git --version`,
 docker run --name clinic-db \\
   -e POSTGRES_PASSWORD=clinic \\
   -e POSTGRES_DB=clinic \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Kiem tra da chay
 docker ps

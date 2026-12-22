@@ -105,6 +105,7 @@ export AWS_DEFAULT_REGION=us-east-1 AWS_ENDPOINT_URL=http://localhost:9000
 aws s3 mb s3://anh-dai-dien
 aws s3 cp me.jpg s3://anh-dai-dien/users/42/avatars/me.jpg
 aws s3api head-object --bucket anh-dai-dien --key users/42/avatars/me.jpg</code></pre>
+<p>If the container stops with <code>FATAL Unable to initialize backend: file access denied</code>, the volume <code>minio-data</code> was filled by an older MinIO image that ran as root; this one runs as user 65532. Use a new volume name, for example <code>-v minio-new:/data</code>.</p>
 <p>For the two-server test: in a scratch folder <code>npm init -y && npm pkg set type=module && npm i @aws-sdk/client-s3@3.1071.0</code>, save this as <code>hai-may.mjs</code>, set <code>OBJ_ENDPOINT=http://localhost:9000</code> plus the AWS variables above, and run <code>node hai-may.mjs dia</code> then <code>node hai-may.mjs kho</code>.</p>
 <pre><code class="language-javascript"><span class="tok-comment">// Hai server app sau một bộ cân tải luân phiên. Kiểu A: lưu ảnh vào Ổ ĐĨA của chính server. Kiểu B: lưu vào object storage (MinIO).</span>
 import http from 'node:http';
@@ -265,6 +266,7 @@ export AWS_DEFAULT_REGION=us-east-1 AWS_ENDPOINT_URL=http://localhost:9000
 aws s3 mb s3://anh-dai-dien
 aws s3 cp me.jpg s3://anh-dai-dien/users/42/avatars/me.jpg
 aws s3api head-object --bucket anh-dai-dien --key users/42/avatars/me.jpg</code></pre>
+<p>Nếu container tự dừng với dòng <code>FATAL Unable to initialize backend: file access denied</code> thì volume <code>minio-data</code> do một ảnh MinIO cũ chạy bằng root ghi ra, còn ảnh này chạy bằng người dùng 65532. Hãy đặt tên volume mới, ví dụ <code>-v minio-new:/data</code>.</p>
 <p>Phép đo hai server: trong một thư mục nháp chạy <code>npm init -y && npm pkg set type=module && npm i @aws-sdk/client-s3@3.1071.0</code>, lưu đoạn dưới thành <code>hai-may.mjs</code>, đặt <code>OBJ_ENDPOINT=http://localhost:9000</code> cùng các biến AWS ở trên, rồi chạy <code>node hai-may.mjs dia</code> và <code>node hai-may.mjs kho</code>.</p>
 <pre><code class="language-javascript"><span class="tok-comment">// Hai server app sau một bộ cân tải luân phiên. Kiểu A: lưu ảnh vào Ổ ĐĨA của chính server. Kiểu B: lưu vào object storage (MinIO).</span>
 import http from 'node:http';

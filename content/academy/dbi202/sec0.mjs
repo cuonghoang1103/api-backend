@@ -498,32 +498,52 @@ const L_x_cai_dat_ket_noi = {
 </tbody>
 </table>`),
     bi(`<h2>4. Mac — SQL Server does not run natively; here is what actually works</h2>
-<p>macOS is not a supported host OS for SQL Server at all — Microsoft only ships SQL Server for Windows and Linux. On a Mac, you run it <strong>inside Docker</strong>, which packages a small Linux system with SQL Server pre-installed and runs it in an isolated container. This is exactly how this course's own practice database is set up (the ports you already have running — SQL Server on <code>localhost:14330</code>, PostgreSQL on <code>localhost:54330</code> — are Docker containers).</p>
+<p>macOS is not a supported host OS for SQL Server at all — Microsoft only ships SQL Server for Windows and Linux. On a Mac, you run it <strong>inside Docker</strong>, which packages a small Linux system with SQL Server pre-installed and runs it in an isolated container. The sample outputs of this course come from containers like that.</p>
 <p class="nhan">Which image, on which chip</p>
 <table>
 <thead><tr><th>Your Mac</th><th>What to run</th></tr></thead>
 <tbody>
-<tr><td>Apple Silicon (M1/M2/M3/M4 — arm64)</td><td>The same official image <code>mcr.microsoft.com/mssql/server:2022-latest</code>. It exists only for x86_64, so in Docker Desktop open Settings → General, turn on "Use Rosetta for x86_64/amd64 emulation on Apple Silicon", and add <code>--platform linux/amd64</code> to the command. Microsoft does not test or support SQL Server under emulation: fine for learning, but practise the PE on a Windows machine at school before the exam</td></tr>
+<tr><td>Apple Silicon (M1/M2/M3/M4 — arm64)</td><td>The same official image <code>mcr.microsoft.com/mssql/server:2022-latest</code>. It exists only for x86_64, so it runs through Rosetta emulation: do the six steps below first. Microsoft does not test or support SQL Server under emulation: fine for learning, but practise the PE on a Windows machine at school before the exam</td></tr>
 <tr><td>Intel Mac (x86_64)</td><td>The official <code>mcr.microsoft.com/mssql/server:2022-latest</code> image runs natively, no emulation needed</td></tr>
 </tbody>
 </table>
+<p class="nhan">Apple Silicon only — six steps</p>
+<ol>
+<li>Install Rosetta: in Terminal run <code>softwareupdate --install-rosetta --agree-to-license</code>. Run it again after a macOS upgrade; the upgrade to macOS 27 can remove Rosetta.</li>
+<li>Open Docker Desktop → Settings → General → <strong>Virtual Machine Manager</strong> and choose <strong>Apple Virtualization framework</strong>. With <strong>Docker VMM</strong> selected, Docker cannot use Rosetta.</li>
+<li>On the same page tick <strong>Use Rosetta for x86_64/amd64 emulation on Apple Silicon</strong> (it is off by default), then <strong>Apply &amp; restart</strong>. Labels can move between Docker Desktop versions: look for the word "Rosetta"; if it is nowhere to be seen, step 2 is not done.</li>
+<li>Settings → Resources: give Docker at least 4 GB of memory.</li>
+<li>Run the command below, then <code>docker logs -f sql-hoc</code> and wait for a line that contains <code>SQL Server is now ready for client connections</code>. Ctrl+C stops the log, not the server.</li>
+<li>Plan ahead: Apple offers Rosetta up to macOS 27. From macOS 28 on, use a Windows machine at school or a SQL Server on another computer.</li>
+</ol>
 <p>Either way, the pattern is the same: install Docker Desktop, then run one <code>docker run</code> command that publishes a port and sets the <code>MSSQL_SA_PASSWORD</code> environment variable (at least 8 characters, mixing upper case, lower case and digits). This one works on both chips; the container needs about 2 GB of RAM and one to two minutes on its first start:</p>
-<pre><code class="language-bash">docker run -d --name sql-hoc --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Hoc123456" -p 14330:1433 mcr.microsoft.com/mssql/server:2022-latest</code></pre>
-<p>Then connect to server <code>localhost,14330</code> (a comma before the port, not a colon), user <code>sa</code>, with "Trust server certificate" ticked. SSMS itself is Windows-only and has no Mac version — on Mac you connect to that same SQL Server with the <strong>"SQL Server (mssql)" extension for VS Code</strong> instead: install VS Code, install the extension from the Extensions panel, then "MS SQL: Connect" and give it server/port/user/password exactly like SSMS's dialog asks for.</p>
+<pre><code class="language-bash">docker run -d --name sql-hoc --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Hoc123456" -p 127.0.0.1:1433:1433 -v sql-hoc:/var/opt/mssql mcr.microsoft.com/mssql/server:2022-latest</code></pre>
+<p>Three parts of that command matter later. <code>127.0.0.1:</code> in front of the port means only your own machine can connect; without it, anyone on the same Wi-Fi could log in as <code>sa</code> with the password printed here. <code>-v sql-hoc:/var/opt/mssql</code> keeps your databases in a volume, so they survive when the container is deleted. <code>--name sql-hoc</code> is the one server for this whole course, Code Lab included: tomorrow start it with <code>docker start sql-hoc</code> instead of running the command again.</p>
+<p>Then connect to server <code>localhost,1433</code> (a comma before the port, not a colon), user <code>sa</code>, with "Trust server certificate" ticked. SSMS itself is Windows-only and has no Mac version — on Mac you connect to that same SQL Server with the <strong>"SQL Server (mssql)" extension for VS Code</strong> instead: install VS Code, install the extension from the Extensions panel, then "MS SQL: Connect" and give it server/port/user/password exactly like SSMS's dialog asks for.</p>
 <p class="pitfall">Two names in older tutorials are dead ends. <strong>Azure Data Studio</strong>, the other cross-platform client, was retired on 28 February 2026: do not install it, use the VS Code "SQL Server (mssql)" extension (or DBeaver). <strong>Azure SQL Edge</strong> (<code>mcr.microsoft.com/azure-sql-edge</code>), the ARM image Mac users used to run, lost support on 30 September 2025. The sample outputs of this course were measured on an Edge container before that, so some of them print version 15.0 (the 2019 engine); on your 2022 container the version line reads 16.0 and the queries of the course behave the same unless a lesson says otherwise.</p>`,
     `<h2>4. Mac — SQL Server không chạy trực tiếp; đây là cách thật sự dùng được</h2>
-<p>macOS hoàn toàn không phải hệ điều hành SQL Server hỗ trợ — Microsoft chỉ phát hành SQL Server cho Windows và Linux. Trên Mac, bạn chạy nó <strong>bên trong Docker</strong>, thứ đóng gói một hệ Linux nhỏ đã cài sẵn SQL Server rồi chạy trong một container cô lập. Đây đúng là cách CSDL luyện tập của môn này được dựng (hai cổng bạn đang chạy sẵn — SQL Server ở <code>localhost:14330</code>, PostgreSQL ở <code>localhost:54330</code> — là các container Docker).</p>
+<p>macOS hoàn toàn không phải hệ điều hành SQL Server hỗ trợ — Microsoft chỉ phát hành SQL Server cho Windows và Linux. Trên Mac, bạn chạy nó <strong>bên trong Docker</strong>, thứ đóng gói một hệ Linux nhỏ đã cài sẵn SQL Server rồi chạy trong một container cô lập. Các output mẫu của môn này lấy từ những container như vậy.</p>
 <p class="nhan">Dùng image nào, trên chip nào</p>
 <table>
 <thead><tr><th>Mac của bạn</th><th>Chạy gì</th></tr></thead>
 <tbody>
-<tr><td>Apple Silicon (M1/M2/M3/M4 — arm64)</td><td>Cùng image chính thức <code>mcr.microsoft.com/mssql/server:2022-latest</code>. Nó chỉ có bản x86_64, nên trong Docker Desktop mở Settings → General, bật "Use Rosetta for x86_64/amd64 emulation on Apple Silicon", và thêm <code>--platform linux/amd64</code> vào lệnh. Microsoft không kiểm thử và không hỗ trợ SQL Server chạy qua giả lập: đủ để học, nhưng trước ngày thi hãy luyện PE trên máy Windows của trường</td></tr>
+<tr><td>Apple Silicon (M1/M2/M3/M4 — arm64)</td><td>Cùng image chính thức <code>mcr.microsoft.com/mssql/server:2022-latest</code>. Nó chỉ có bản x86_64 nên phải chạy qua lớp giả lập Rosetta: làm sáu bước bên dưới trước. Microsoft không kiểm thử và không hỗ trợ SQL Server chạy qua giả lập: đủ để học, nhưng trước ngày thi hãy luyện PE trên máy Windows của trường</td></tr>
 <tr><td>Mac Intel (x86_64)</td><td>Image chính thức <code>mcr.microsoft.com/mssql/server:2022-latest</code> chạy trực tiếp, không cần giả lập</td></tr>
 </tbody>
 </table>
+<p class="nhan">Chỉ dành cho chip Apple — sáu bước</p>
+<ol>
+<li>Cài Rosetta: mở Terminal, chạy <code>softwareupdate --install-rosetta --agree-to-license</code>. Nâng cấp macOS xong thì chạy lại; lần nâng lên macOS 27 có thể gỡ mất Rosetta.</li>
+<li>Mở Docker Desktop → Settings → General → <strong>Virtual Machine Manager</strong>, chọn <strong>Apple Virtualization framework</strong>. Đang chọn <strong>Docker VMM</strong> thì Docker không dùng được Rosetta.</li>
+<li>Cũng trang đó, tick <strong>Use Rosetta for x86_64/amd64 emulation on Apple Silicon</strong> (mặc định đang tắt), rồi bấm <strong>Apply &amp; restart</strong>. Tên mục có thể đổi theo phiên bản Docker Desktop: hãy tìm chữ "Rosetta"; không thấy chữ đó ở đâu là bước 2 chưa xong.</li>
+<li>Settings → Resources: cho Docker ít nhất 4 GB bộ nhớ.</li>
+<li>Chạy lệnh bên dưới, rồi <code>docker logs -f sql-hoc</code> và đợi tới dòng có chữ <code>SQL Server is now ready for client connections</code>. Ctrl+C chỉ dừng xem log, máy chủ vẫn chạy.</li>
+<li>Tính trước: Apple chỉ cung cấp Rosetta tới macOS 27. Từ macOS 28, hãy dùng máy Windows của trường hoặc một SQL Server trên máy khác.</li>
+</ol>
 <p>Dù chip nào, cách làm giống nhau: cài Docker Desktop, rồi chạy một lệnh <code>docker run</code> mở một cổng và đặt biến môi trường <code>MSSQL_SA_PASSWORD</code> (ít nhất 8 ký tự, có chữ hoa, chữ thường và chữ số). Lệnh dưới đây dùng được cho cả hai loại chip; container cần khoảng 2 GB RAM và một tới hai phút ở lần khởi động đầu:</p>
-<pre><code class="language-bash">docker run -d --name sql-hoc --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Hoc123456" -p 14330:1433 mcr.microsoft.com/mssql/server:2022-latest</code></pre>
-<p>Rồi nối vào server <code>localhost,14330</code> (dấu phẩy trước số cổng, không phải dấu hai chấm), user <code>sa</code>, tick "Trust server certificate". Bản thân SSMS chỉ có cho Windows, không có bản Mac — trên Mac bạn nối vào đúng SQL Server đó bằng <strong>extension "SQL Server (mssql)" của VS Code</strong>: cài VS Code, cài extension từ bảng Extensions, rồi "MS SQL: Connect" và điền server/cổng/user/mật khẩu y hệt hộp thoại SSMS hỏi.</p>
+<pre><code class="language-bash">docker run -d --name sql-hoc --platform linux/amd64 -e "ACCEPT_EULA=Y" -e "MSSQL_SA_PASSWORD=Hoc123456" -p 127.0.0.1:1433:1433 -v sql-hoc:/var/opt/mssql mcr.microsoft.com/mssql/server:2022-latest</code></pre>
+<p>Ba phần của lệnh đó sẽ quan trọng về sau. <code>127.0.0.1:</code> đứng trước cổng nghĩa là chỉ chính máy bạn kết nối được; thiếu nó thì ai cùng Wi-Fi cũng đăng nhập được bằng <code>sa</code> với mật khẩu in ngay ở đây. <code>-v sql-hoc:/var/opt/mssql</code> cất CSDL của bạn trong một volume, nên xoá container vẫn còn dữ liệu. <code>--name sql-hoc</code> là máy chủ duy nhất cho cả khoá, kể cả Code Lab: hôm sau chỉ cần <code>docker start sql-hoc</code>, không chạy lại lệnh trên.</p>
+<p>Rồi nối vào server <code>localhost,1433</code> (dấu phẩy trước số cổng, không phải dấu hai chấm), user <code>sa</code>, tick "Trust server certificate". Bản thân SSMS chỉ có cho Windows, không có bản Mac — trên Mac bạn nối vào đúng SQL Server đó bằng <strong>extension "SQL Server (mssql)" của VS Code</strong>: cài VS Code, cài extension từ bảng Extensions, rồi "MS SQL: Connect" và điền server/cổng/user/mật khẩu y hệt hộp thoại SSMS hỏi.</p>
 <p class="pitfall">Hai cái tên trong các bài hướng dẫn cũ nay là ngõ cụt. <strong>Azure Data Studio</strong>, client đa nền tảng còn lại, đã ngừng từ 28/02/2026: đừng cài, hãy dùng tiện ích "SQL Server (mssql)" của VS Code (hoặc DBeaver). <strong>Azure SQL Edge</strong> (<code>mcr.microsoft.com/azure-sql-edge</code>), image ARM mà người dùng Mac từng chạy, hết hỗ trợ từ 30/09/2025. Các output mẫu của môn này được đo trên một container Edge trước đó, nên có chỗ in phiên bản 15.0 (lõi 2019); trên container 2022 của bạn, dòng phiên bản là 16.0 và các câu truy vấn trong khoá chạy như nhau, trừ chỗ bài học nói rõ là khác.</p>`),
     bi(`<h2>5. PostgreSQL — installing and connecting on both operating systems</h2>
 <table>
@@ -531,7 +551,7 @@ const L_x_cai_dat_ket_noi = {
 <tbody>
 <tr><td>Windows</td><td>Download the installer from postgresql.org (EDB's graphical installer bundles the server, pgAdmin and command-line tools) — next-next-finish, it asks you to set a password for the <code>postgres</code> superuser during install, remember it</td><td>Open "SQL Shell (psql)" from the Start menu, press Enter through Server/Database/Port/Username defaults, type the password you set</td></tr>
 <tr><td>Mac</td><td>Two easy options: Homebrew (<code>brew install postgresql@16</code>, then <code>brew services start postgresql@16</code>), or Postgres.app (a menu-bar app, drag-and-drop install, click Start)</td><td><code>psql postgres</code> in Terminal — on Mac, the default setup usually needs no password for your own Mac user</td></tr>
-<tr><td>Either, via Docker</td><td><code>docker run -p 54330:5432 -e POSTGRES_PASSWORD=... postgres:16</code> (exactly how this course's own PostgreSQL is set up)</td><td>Any client pointed at <code>localhost:54330</code></td></tr>
+<tr><td>Either, via Docker</td><td><code>docker run -p 127.0.0.1:54330:5432 -e POSTGRES_PASSWORD=... postgres:16</code> (exactly how this course's own PostgreSQL is set up)</td><td>Any client pointed at <code>localhost:54330</code></td></tr>
 </tbody>
 </table>
 <p class="nhan">The handful of <code>psql</code> commands you actually need</p>
@@ -552,7 +572,7 @@ const L_x_cai_dat_ket_noi = {
 <tbody>
 <tr><td>Windows</td><td>Tải trình cài từ postgresql.org (trình cài đồ hoạ của EDB gộp sẵn server, pgAdmin và công cụ dòng lệnh) — next-next-finish, nó hỏi đặt mật khẩu cho superuser <code>postgres</code> ngay lúc cài, nhớ lấy nó</td><td>Mở "SQL Shell (psql)" từ Start menu, Enter qua các giá trị mặc định Server/Database/Port/Username, gõ mật khẩu vừa đặt</td></tr>
 <tr><td>Mac</td><td>Hai cách dễ: Homebrew (<code>brew install postgresql@16</code>, rồi <code>brew services start postgresql@16</code>), hoặc Postgres.app (app thanh menu, cài kiểu kéo-thả, bấm Start)</td><td><code>psql postgres</code> trong Terminal — trên Mac, cài mặc định thường không cần mật khẩu cho chính user Mac của bạn</td></tr>
-<tr><td>Cả hai, qua Docker</td><td><code>docker run -p 54330:5432 -e POSTGRES_PASSWORD=... postgres:16</code> (đúng cách PostgreSQL của môn này được dựng)</td><td>Bất kỳ client nào trỏ vào <code>localhost:54330</code></td></tr>
+<tr><td>Cả hai, qua Docker</td><td><code>docker run -p 127.0.0.1:54330:5432 -e POSTGRES_PASSWORD=... postgres:16</code> (đúng cách PostgreSQL của môn này được dựng)</td><td>Bất kỳ client nào trỏ vào <code>localhost:54330</code></td></tr>
 </tbody>
 </table>
 <p class="nhan">Vài lệnh <code>psql</code> bạn thật sự cần</p>
@@ -603,7 +623,7 @@ const L_x_cai_dat_ket_noi = {
 <tr><td><strong>psql</strong></td><td>psql</td><td>PostgreSQL's official command-line client, installed together with the server.</td></tr>
 <tr><td><strong>pgAdmin</strong></td><td>pgAdmin</td><td>PostgreSQL's official graphical client — the closest equivalent to SSMS.</td></tr>
 <tr><td><strong>superuser (postgres)</strong></td><td>tài khoản superuser</td><td>PostgreSQL's built-in most-privileged account, similar in role to SQL Server's <code>sa</code>.</td></tr>
-<tr><td><strong>port</strong></td><td>cổng</td><td>The network number a service listens on — SQL Server defaults to 1433, PostgreSQL to 5432 (this course's Docker setup maps them to 14330/54330 instead).</td></tr>
+<tr><td><strong>port</strong></td><td>cổng</td><td>The network number a service listens on — SQL Server defaults to 1433, PostgreSQL to 5432 (a Docker command can map them to another port, such as 54330).</td></tr>
 <tr><td><strong>connection string</strong></td><td>chuỗi kết nối</td><td>The single line of text (server, port, database, user, password, options) a program uses to reach a database — what SSMS's dialog and psql's prompts are really filling in for you.</td></tr>
 </tbody>
 </table>`,
@@ -621,7 +641,7 @@ const L_x_cai_dat_ket_noi = {
 <tr><td><strong>psql</strong></td><td>psql</td><td>Client dòng lệnh chính thức của PostgreSQL, cài kèm luôn với server.</td></tr>
 <tr><td><strong>pgAdmin</strong></td><td>pgAdmin</td><td>Công cụ đồ hoạ chính thức của PostgreSQL — gần giống SSMS nhất.</td></tr>
 <tr><td><strong>superuser (postgres)</strong></td><td>tài khoản superuser</td><td>Tài khoản có quyền cao nhất có sẵn của PostgreSQL, vai trò tương tự <code>sa</code> của SQL Server.</td></tr>
-<tr><td><strong>port</strong></td><td>cổng</td><td>Số hiệu mạng một dịch vụ lắng nghe — SQL Server mặc định 1433, PostgreSQL mặc định 5432 (Docker của môn này ánh xạ sang 14330/54330).</td></tr>
+<tr><td><strong>port</strong></td><td>cổng</td><td>Số hiệu mạng một dịch vụ lắng nghe — SQL Server mặc định 1433, PostgreSQL mặc định 5432 (lệnh Docker có thể ánh xạ sang cổng khác, ví dụ 54330).</td></tr>
 <tr><td><strong>connection string</strong></td><td>chuỗi kết nối</td><td>Một dòng chữ (server, cổng, database, user, mật khẩu, tuỳ chọn) một chương trình dùng để nối vào database — chính là thứ hộp thoại SSMS và các câu hỏi của psql đang điền giúp bạn.</td></tr>
 </tbody>
 </table>`),

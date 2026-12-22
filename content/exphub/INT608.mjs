@@ -44,7 +44,7 @@ flutter run --dart-define=API_URL=http://10.0.2.2:3000`,
         language: 'bash',
         code: `docker run --name dining-db \\
   -e POSTGRES_PASSWORD=dining -e POSTGRES_DB=dining \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 # Trong thu muc backend:
 npm install express @prisma/client jsonwebtoken bcrypt zod

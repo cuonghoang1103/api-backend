@@ -482,7 +482,7 @@ ${thuatNgu(en, [
 <ul>
 <li>${en ? 'The lab is one repo: Java 8 Servlet/JSP + MySQL dump + 13 commits of history.' : 'Lab là một repo: Java 8 Servlet/JSP + dump MySQL + 13 commit lịch sử.'}</li>
 <li>${en ? 'Look before you run: the README is wrong by omission; the facts are scattered in pom, properties and dump.' : 'Nhìn trước khi chạy: README sai vì thiếu; thông tin nằm rải trong pom, properties và dump.'}</li>
-<li>${en ? 'Fast path: <code>docker compose up -d --build</code> → localhost:18080/thuvien.' : 'Đường nhanh: <code>docker compose up -d --build</code> → localhost:18080/thuvien.'}</li>
+<li>${en ? 'Fast path: <code>docker compose up -d --build</code> → localhost:18080/thuvien. On shared Wi-Fi, first change <code>"18306:3306"</code> to <code>"127.0.0.1:18306:3306"</code> in <code>docker-compose.yml</code>: the old project publishes MySQL to the whole network with the password 123456.' : 'Đường nhanh: <code>docker compose up -d --build</code> → localhost:18080/thuvien. Đang dùng Wi-Fi chung thì đổi trước <code>"18306:3306"</code> thành <code>"127.0.0.1:18306:3306"</code> trong <code>docker-compose.yml</code>: dự án cũ mở MySQL ra cả mạng với mật khẩu 123456.'}</li>
 <li>${en ? 'Company path: JDK 8 (Zulu/Corretto on Apple silicon) + Tomcat 9 + MySQL 8.0, <code>DB_URL</code> to point at your database.' : 'Đường công ty: JDK 8 (Zulu/Corretto trên chip Apple) + Tomcat 9 + MySQL 8.0, <code>DB_URL</code> trỏ tới CSDL của bạn.'}</li>
 <li>${en ? 'Write bugs down instead of fixing them on day one — the garbled menu is known issue #1.' : 'Ghi bug lại thay vì sửa ngay ngày đầu — menu lỗi font là lỗi đã biết #1.'}</li>
 </ul>

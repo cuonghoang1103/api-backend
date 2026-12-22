@@ -24,10 +24,10 @@ export default {
       title: '1. CÀI TRONG 1 DÒNG (DOCKER) 🐳',
       code: `docker run --name pg \\
   -e POSTGRES_PASSWORD=123456 \\
-  -p 5432:5432 -d postgres:15`,
+  -p 127.0.0.1:5432:5432 -d postgres:15`,
       notes: [
         { mark: 'ok', text: 'Không cài lằng nhằng — một container là có server chạy' },
-        { mark: 'dot', text: '`-p 5432:5432` mở cổng · mật khẩu đặt bằng biến môi trường' },
+        { mark: 'dot', text: '`-p 127.0.0.1:5432:5432` mở cổng cho riêng máy bạn · mật khẩu đặt bằng biến môi trường' },
       ],
     },
     {

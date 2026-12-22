@@ -66,7 +66,7 @@ export default {
 </div>
 
 <pre><code class="language-bash"># Option A — Disposable Debian Docker container for Tasks 1 &amp; 2 (redis:7 uses jemalloc; redis:7-alpine uses libc!)
-docker run -d --name lab9-redis -p 6391:6379 redis:7
+docker run -d --name lab9-redis -p 127.0.0.1:6391:6379 redis:7
 
 # Option B — Disposable native Redis (also required for Tasks 3–6 which spawn local temp redis-server + redis-check-*)
 # macOS: brew install redis   |   Ubuntu/WSL: sudo apt install redis-server redis-tools
@@ -1744,7 +1744,7 @@ AUDIT RESULT: 4/4 passed</div>
 </div>
 
 <pre><code class="language-bash"># Cách A — Container Docker Debian dùng một lần cho Nhiệm vụ 1 &amp; 2 (redis:7 dùng jemalloc; redis:7-alpine dùng libc!)
-docker run -d --name lab9-redis -p 6391:6379 redis:7
+docker run -d --name lab9-redis -p 127.0.0.1:6391:6379 redis:7
 
 # Cách B — Redis cài trực tiếp dùng một lần (cũng cần cho Nhiệm vụ 3–6 vì script tự bật redis-server tạm &amp; gọi redis-check-*)
 # macOS: brew install redis   |   Ubuntu/WSL: sudo apt install redis-server redis-tools

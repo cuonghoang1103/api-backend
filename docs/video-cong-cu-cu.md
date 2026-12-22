@@ -10,7 +10,7 @@ Lần tới dựng lại tập nào trong bảng thì sửa luôn câu này.
 | observability-monitoring | `obs-2-3-trinh-thu-log` | 2:53 | Promtail "đúng nếu bạn đã chạy Grafana" | Promtail hết vòng đời 02/03/2026, dùng Grafana Alloy |
 | observability-monitoring | `obs-2-4-logql` | 1:21 | pipeline Promtail của sổ tay, không nói đã ngừng | như trên; luật về nhãn vẫn đúng |
 | nodejs | `nodejs-15-3-chi-phi-va-tim-kiem` | 16:00 | bộ thu "như Vector, Promtail hay Fluent Bit" | thay Promtail bằng Grafana Alloy |
-| server-side-development-nodejs-express-mongodb | `sdn302-6-1-react-deploy` | 11:17 | BaaS "như Firebase, Supabase hay Atlas App Services" | Atlas App Services đóng 30/09/2025 |
+| server-side-development-nodejs-express-mongodb | `sdn302-6-1-react-deploy` | 11:17 | BaaS "như Firebase, Supabase hay Atlas App Services" | Atlas App Services không còn đăng nhập, Data API, Device Sync; chỉ còn trigger CSDL và hàm của trigger |
 
 ## Chỉ lệch tên, nghe vẫn hiểu và làm được
 

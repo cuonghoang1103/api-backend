@@ -38,7 +38,7 @@ const START_URL = 'https://media.cuongthai.com/files/academy/PG/labs/v1/lab3-sta
 const LOAD_SQL =
   '# 1. A PostgreSQL 17 server with a named volume (skip if your pgdemo from the labs exists)\n' +
   'docker run -d --name pgdemo -e POSTGRES_PASSWORD=123456 \\\n' +
-  '  -p 5432:5432 -v pgdata:/var/lib/postgresql/data postgres:17\n' +
+  '  -p 127.0.0.1:5432:5432 -v pgdata:/var/lib/postgresql/data postgres:17\n' +
   'docker exec pgdemo createdb -U postgres ctshop        # "already exists" is fine\n' +
   '\n' +
   '# 2. The standard CT Shop — drops and rebuilds schema shop (~2 s)\n' +

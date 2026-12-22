@@ -138,8 +138,8 @@ CREATE TABLE favorites (
         'python -m venv .venv && source .venv/bin/activate\n'
         + 'pip install "fastapi[standard]" httpx redis sqlalchemy asyncpg\n\n'
         + '# Redis + Postgres bằng Docker, giống môi trường production\n'
-        + 'docker run -d -p 6379:6379 redis:7-alpine\n'
-        + 'docker run -d -p 5432:5432 -e POSTGRES_PASSWORD=dev postgres:16',
+        + 'docker run -d -p 127.0.0.1:6379:6379 redis:7-alpine\n'
+        + 'docker run -d -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=dev postgres:16',
       codeLang: 'bash',
     },
     {

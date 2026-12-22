@@ -29,7 +29,7 @@ git --version`,
         code: `docker run --name elearning-db \\
   -e POSTGRES_PASSWORD=elearning \\
   -e POSTGRES_DB=elearning \\
-  -p 5432:5432 -d postgres:16
+  -p 127.0.0.1:5432:5432 -d postgres:16
 
 docker ps
 docker exec -it elearning-db psql -U postgres -d elearning -c "\\l"

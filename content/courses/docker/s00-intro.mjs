@@ -2025,7 +2025,7 @@ ${slide('dk-00', 36, 'Postgres một lệnh — nhưng dữ liệu nằm ở vol
 <pre><code class="language-bash">docker run -d --name db \\
   -e POSTGRES_PASSWORD=devpass \\
   -e POSTGRES_DB=app_dev \\
-  -p 5432:5432 \\
+  -p 127.0.0.1:5432:5432 \\
   postgres:16-alpine
 
 sleep 5
@@ -2099,7 +2099,7 @@ hello-world   latest       d2c94e258dcb   14 months ago 13.3kB</div>
 <div class="callout ok"><p><strong>Situation:</strong> your team needs a quick landing page for the SWP391 demo and a PostgreSQL to try the schema on — today, on your laptop, without installing anything, and your laptop must be clean afterwards because it also runs another course's database.</p><ol>
 <li><code>mkdir -p ~/thu-docker/0-3/site &amp;&amp; cd ~/thu-docker/0-3</code> and write <code>site/index.html</code> with your team name in an <code>&lt;h1&gt;</code>.</li>
 <li>Serve the <strong>folder</strong>: <code>docker run -d --name thu-web -p 8080:80 -v "\$PWD/site:/usr/share/nginx/html:ro" nginx:1.27-alpine</code>. Open <code>localhost:8080</code>, change the title in your editor, refresh.</li>
-<li>Start PostgreSQL on a host port that cannot clash with a local one: <code>docker run -d --name thu-db -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=app_dev -p 15432:5432 postgres:16-alpine</code>, then <code>docker exec thu-db psql -U postgres -d app_dev -c 'create table nhom(ten text); insert into nhom values (\$\$SWP391\$\$); select * from nhom;'</code>.</li>
+<li>Start PostgreSQL on a host port that cannot clash with a local one: <code>docker run -d --name thu-db -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=app_dev -p 127.0.0.1:15432:5432 postgres:16-alpine</code>, then <code>docker exec thu-db psql -U postgres -d app_dev -c 'create table nhom(ten text); insert into nhom values (\$\$SWP391\$\$); select * from nhom;'</code>.</li>
 <li>Find the anonymous volume: <code>docker inspect thu-db --format '{{range .Mounts}}{{.Name}}{{end}}'</code>.</li>
 <li>Clean up by name, volumes included: <code>docker rm -fv thu-web thu-db</code>, then <code>docker ps -a --filter name=thu-</code> and <code>docker volume ls</code> (the name from step 4 must be gone).</li>
 </ol>
@@ -2290,7 +2290,7 @@ ${slide('dk-00', 36, 'Postgres một lệnh — nhưng dữ liệu nằm ở vol
 <pre><code class="language-bash">docker run -d --name db \\
   -e POSTGRES_PASSWORD=devpass \\
   -e POSTGRES_DB=app_dev \\
-  -p 5432:5432 \\
+  -p 127.0.0.1:5432:5432 \\
   postgres:16-alpine
 
 sleep 5
@@ -2364,7 +2364,7 @@ hello-world   latest       d2c94e258dcb   14 months ago 13.3kB</div>
 <div class="callout ok"><p><strong>Tình huống:</strong> nhóm bạn cần gấp một trang giới thiệu cho buổi demo SWP391 và một PostgreSQL để thử lược đồ — ngay hôm nay, trên laptop của bạn, không cài gì, và laptop phải sạch sau đó vì nó còn chạy CSDL của một môn khác.</p><ol>
 <li><code>mkdir -p ~/thu-docker/0-3/site &amp;&amp; cd ~/thu-docker/0-3</code> rồi viết <code>site/index.html</code> có tên nhóm trong một thẻ <code>&lt;h1&gt;</code>.</li>
 <li>Phục vụ cả <strong>thư mục</strong>: <code>docker run -d --name thu-web -p 8080:80 -v "\$PWD/site:/usr/share/nginx/html:ro" nginx:1.27-alpine</code>. Mở <code>localhost:8080</code>, sửa tiêu đề trong trình soạn thảo, tải lại trang.</li>
-<li>Chạy PostgreSQL ở một cổng máy không thể đụng với bản cài sẵn: <code>docker run -d --name thu-db -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=app_dev -p 15432:5432 postgres:16-alpine</code>, rồi <code>docker exec thu-db psql -U postgres -d app_dev -c 'create table nhom(ten text); insert into nhom values (\$\$SWP391\$\$); select * from nhom;'</code>.</li>
+<li>Chạy PostgreSQL ở một cổng máy không thể đụng với bản cài sẵn: <code>docker run -d --name thu-db -e POSTGRES_PASSWORD=devpass -e POSTGRES_DB=app_dev -p 127.0.0.1:15432:5432 postgres:16-alpine</code>, rồi <code>docker exec thu-db psql -U postgres -d app_dev -c 'create table nhom(ten text); insert into nhom values (\$\$SWP391\$\$); select * from nhom;'</code>.</li>
 <li>Tìm volume vô danh: <code>docker inspect thu-db --format '{{range .Mounts}}{{.Name}}{{end}}'</code>.</li>
 <li>Dọn theo tên, kèm cả volume: <code>docker rm -fv thu-web thu-db</code>, rồi <code>docker ps -a --filter name=thu-</code> và <code>docker volume ls</code> (cái tên ở bước 4 phải biến mất).</li>
 </ol>

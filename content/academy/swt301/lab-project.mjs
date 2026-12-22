@@ -256,7 +256,7 @@ const L3 = {
 <h3>SonarQube in sixty seconds</h3>
 <div class="lz-flow"><span>Your code</span><span>SonarQube checks it against ~600 rules</span><span>A list of issues, each with a file, a line and a severity</span></div>
 <pre><code class="language-bash"># 1 · start the server (Docker)
-docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
+docker run -d --name sonarqube -p 127.0.0.1:9000:9000 sonarqube:lts-community
 #    open http://localhost:9000  ·  first login admin / admin
 
 # 2 · create a project in the web UI, copy the token it gives you
@@ -307,7 +307,7 @@ mvn test -Dtest=LoanServiceTest   # one class, when you are hunting
 <h3>SonarQube trong sáu mươi giây</h3>
 <div class="lz-flow"><span>Code của bạn</span><span>SonarQube đối chiếu với ~600 quy tắc</span><span>Danh sách issue, mỗi cái có file, số dòng và mức độ</span></div>
 <pre><code class="language-bash"># 1 · dựng server (Docker)
-docker run -d --name sonarqube -p 9000:9000 sonarqube:lts-community
+docker run -d --name sonarqube -p 127.0.0.1:9000:9000 sonarqube:lts-community
 #    mở http://localhost:9000  ·  đăng nhập lần đầu admin / admin
 
 # 2 · tạo project trên giao diện web, copy token nó cấp

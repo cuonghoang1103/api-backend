@@ -1979,7 +1979,7 @@ conname:   fk_note_subject_share_recipient, note_subject_shares_pkey, uk_note_su
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><p><strong>Scenario:</strong> you want to have seen P3018, P3009 and a drift diff with your own eyes before the day you meet them on a real deploy — and to practise stopping instead of resolving.</p><ol>
-<li>Start a throwaway Postgres (a <code>postgres:16</code> service in a workflow, or <code>docker run --rm -d --name thu-pg -e POSTGRES_PASSWORD=pg -p 55432:5432 postgres:16</code> locally) and create two databases, <code>prod</code> and <code>shadow</code>.</li>
+<li>Start a throwaway Postgres (a <code>postgres:16</code> service in a workflow, or <code>docker run --rm -d --name thu-pg -e POSTGRES_PASSWORD=pg -p 127.0.0.1:55432:5432 postgres:16</code> locally) and create two databases, <code>prod</code> and <code>shadow</code>.</li>
 <li>In a small Prisma project with one migration already applied, add a model, write its migration by hand, then run <code>prisma db push</code> against <code>prod</code> <em>before</em> <code>prisma migrate deploy</code>. Record the P3018 error code and message.</li>
 <li>Run <code>migrate deploy</code> again (P3009), then <code>SELECT migration_name, finished_at, rolled_back_at FROM _prisma_migrations</code>.</li>
 <li>Run <code>migrate diff --from-migrations prisma/migrations --to-url … --shadow-database-url … --script</code> and write one sentence: which state is the database in, and which flag (if any) would be correct?</li>
@@ -2247,7 +2247,7 @@ conname:   fk_note_subject_share_recipient, note_subject_shares_pkey, uk_note_su
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><p><strong>Tình huống:</strong> bạn muốn tận mắt thấy P3018, P3009 và một cái diff lệch schema trước ngày gặp chúng trong một lần deploy thật — và tập DỪNG thay vì resolve.</p><ol>
-<li>Dựng một Postgres dùng-xong-bỏ (một service <code>postgres:16</code> trong workflow, hoặc <code>docker run --rm -d --name thu-pg -e POSTGRES_PASSWORD=pg -p 55432:5432 postgres:16</code> ở máy) và tạo hai CSDL <code>prod</code>, <code>shadow</code>.</li>
+<li>Dựng một Postgres dùng-xong-bỏ (một service <code>postgres:16</code> trong workflow, hoặc <code>docker run --rm -d --name thu-pg -e POSTGRES_PASSWORD=pg -p 127.0.0.1:55432:5432 postgres:16</code> ở máy) và tạo hai CSDL <code>prod</code>, <code>shadow</code>.</li>
 <li>Trong một dự án Prisma nhỏ đã áp một migration, thêm một model, viết tay migration của nó, rồi chạy <code>prisma db push</code> vào <code>prod</code> TRƯỚC <code>prisma migrate deploy</code>. Ghi lại mã lỗi và thông báo P3018.</li>
 <li>Chạy <code>migrate deploy</code> lần nữa (P3009), rồi <code>SELECT migration_name, finished_at, rolled_back_at FROM _prisma_migrations</code>.</li>
 <li>Chạy <code>migrate diff --from-migrations prisma/migrations --to-url … --shadow-database-url … --script</code> và viết một câu: CSDL đang ở trạng thái nào, và cờ nào (nếu có) là đúng?</li>

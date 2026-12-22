@@ -787,7 +787,7 @@ cp .env.example .env
 node -e "const fs=require('node:fs'),c=require('node:crypto');let s=fs.readFileSync('.env','utf8').replace(/^JWT_SECRET=.*$/m,'JWT_SECRET='+c.randomBytes(24).toString('hex')).replace(/^SESSION_SECRET=.*$/m,'SESSION_SECRET='+c.randomBytes(24).toString('hex'));fs.writeFileSync('.env',s);console.log('Updated .env with random JWT_SECRET and SESSION_SECRET');"
 
 # If you use Docker for local MongoDB 7:
-docker run -d --name sdn-mongo -p 27017:27017 mongo:7</code></pre>
+docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7</code></pre>
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Task 1</span><span class="lz-t">Red-Team Audit</span><span class="lz-d">Seed the buggy starter, exploit all 5 API vulnerabilities live, see 0/12 on <code>verify.mjs</code>, log root causes in <code>NOTES.md</code>.</span></div>
@@ -2515,7 +2515,7 @@ cp .env.example .env
 node -e "const fs=require('node:fs'),c=require('node:crypto');let s=fs.readFileSync('.env','utf8').replace(/^JWT_SECRET=.*$/m,'JWT_SECRET='+c.randomBytes(24).toString('hex')).replace(/^SESSION_SECRET=.*$/m,'SESSION_SECRET='+c.randomBytes(24).toString('hex'));fs.writeFileSync('.env',s);console.log('Updated .env with random JWT_SECRET and SESSION_SECRET');"
 
 # Nếu dùng Docker để bật MongoDB 7 cục bộ:
-docker run -d --name sdn-mongo -p 27017:27017 mongo:7</code></pre>
+docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7</code></pre>
 
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Nhiệm vụ 1</span><span class="lz-t">Kiểm toán lỗ hổng</span><span class="lz-d">Seed bản khởi đầu lỗi, tự khai thác 5 lỗ hổng API thật, thấy 0/12 ở <code>verify.mjs</code>, ghi nguyên nhân vào <code>NOTES.md</code>.</span></div>

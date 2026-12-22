@@ -135,7 +135,7 @@ enum Priority { LOW MEDIUM HIGH }`,
         'Install Node 20 via nvm, run Postgres 16 in Docker, scaffold Next.js with TypeScript + Tailwind, add Prisma and NextAuth v5 beta. This step is done when `prisma migrate dev` runs and you can see real tables in the database — not when the default page renders.',
       codeBlock:
         'docker run --name todo-pg -e POSTGRES_PASSWORD=devpassword \\\n'
-        + '  -e POSTGRES_DB=todoapp -p 5432:5432 -d postgres:16\n\n'
+        + '  -e POSTGRES_DB=todoapp -p 127.0.0.1:5432:5432 -d postgres:16\n\n'
         + 'npx create-next-app@latest todo-app --typescript --tailwind --app\n'
         + 'cd todo-app\n'
         + 'npm install prisma @prisma/client next-auth@beta bcryptjs zod\n'

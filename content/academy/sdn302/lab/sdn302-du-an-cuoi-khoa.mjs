@@ -115,7 +115,7 @@ export default {
 </div>
 
 <h3>🧰 Starter kit</h3>
-<p><strong>Prerequisites:</strong> Node.js 22 LTS+ (authoring machine measured on macOS arm64, Node v26.8.1, MongoDB 7.0.48), a running MongoDB 7 instance (local MongoDB Community Server, <code>docker run -d --name sdn-mongo -p 27017:27017 mongo:7</code>, or MongoDB Atlas free tier), and Postman or <code>curl</code>. On Windows, run the bash setup block below inside <strong>Git Bash</strong> or <strong>WSL</strong> (Command Prompt and PowerShell do not support POSIX heredocs).</p>
+<p><strong>Prerequisites:</strong> Node.js 22 LTS+ (authoring machine measured on macOS arm64, Node v26.8.1, MongoDB 7.0.48), a running MongoDB 7 instance (local MongoDB Community Server, <code>docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7</code>, or MongoDB Atlas free tier), and Postman or <code>curl</code>. On Windows, run the bash setup block below inside <strong>Git Bash</strong> or <strong>WSL</strong> (Command Prompt and PowerShell do not support POSIX heredocs).</p>
 <p><em>Port note:</em> All learner commands below use port <code>9999</code> and MongoDB <code>27017</code>. On the authoring machine, verification ran against isolated temporary ports while keeping every route, payload, and test assertion identical.</p>
 <p>Run this single bash command in an empty workspace to create the complete starter project (14 files, including the 16-test acceptance suite):</p>
 <pre><code class="language-bash">mkdir -p labflow-capstone/{config,models,middlewares,views,uploads,test}
@@ -2326,7 +2326,7 @@ UnhandledPromiseRejectionWarning: CastError: Cast to ObjectId failed for value "
 </div>
 
 <h3>🧰 Bộ khởi đầu</h3>
-<p><strong>Yêu cầu máy cá nhân:</strong> Node.js 22 LTS trở lên (máy soạn đo trên macOS arm64, Node v26.8.1, MongoDB 7.0.48), một MongoDB 7 đang chạy (MongoDB Community Server cài máy, lệnh <code>docker run -d --name sdn-mongo -p 27017:27017 mongo:7</code>, hoặc MongoDB Atlas gói miễn phí), và Postman hoặc <code>curl</code>. Nếu dùng Windows, hãy chạy khối lệnh bash bên dưới trong <strong>Git Bash</strong> hoặc <strong>WSL</strong> (Command Prompt và PowerShell không hỗ trợ cú pháp heredoc).</p>
+<p><strong>Yêu cầu máy cá nhân:</strong> Node.js 22 LTS trở lên (máy soạn đo trên macOS arm64, Node v26.8.1, MongoDB 7.0.48), một MongoDB 7 đang chạy (MongoDB Community Server cài máy, lệnh <code>docker run -d --name sdn-mongo -p 127.0.0.1:27017:27017 mongo:7</code>, hoặc MongoDB Atlas gói miễn phí), và Postman hoặc <code>curl</code>. Nếu dùng Windows, hãy chạy khối lệnh bash bên dưới trong <strong>Git Bash</strong> hoặc <strong>WSL</strong> (Command Prompt và PowerShell không hỗ trợ cú pháp heredoc).</p>
 <p><em>Ghi chú cổng chạy:</em> Mọi lệnh trong bài viết theo cổng của bạn là <code>9999</code> và MongoDB <code>27017</code>; trên máy soạn, toàn bộ kết quả được chạy thật ở cổng tạm tách biệt nhưng giữ nguyên 100% route, dữ liệu và phép kiểm.</p>
 <p>Mở terminal ở một thư mục trống và chạy trọn khối lệnh bash dưới đây để tự dựng đầy đủ 14 tệp của bộ khởi đầu (bao gồm sẵn bộ 16 ca kiểm thử nghiệm thu):</p>
 <pre><code class="language-bash">mkdir -p labflow-capstone/{config,models,middlewares,views,uploads,test}

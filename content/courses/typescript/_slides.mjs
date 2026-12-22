@@ -19,7 +19,7 @@ export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/TS';
 const VER = {};
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!amp;)/g, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.toUpperCase().replace(/^TS-0?(\d+)-(\d+)$/, 'TS $1.$2').replace(/^TS-LAB-(\d+)$/, 'TS Lab $1');
 

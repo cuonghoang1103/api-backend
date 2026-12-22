@@ -16,18 +16,7 @@ const SO = JSON.parse(fs.readFileSync(path.join(GOC, 'scripts/so-slide.json'), '
 const ANH = /images\/((?:academy|courses)\/[^"'\\\s<>]+?)\/(\d{3})\.webp/g;
 
 /** Bộ còn lệch, đang sửa theo đợt trên nhánh noi-dung/xep-giang-2312. Sửa xong thì XOÁ khỏi đây (test đòi). */
-const DANG_SUA = new Set([
-  'academy/AUTH/v1/auth-06-2', 'academy/AUTH/v1/auth-06-3', 'academy/AUTH/v1/auth-06-4', 'academy/AUTH/v1/auth-06-5',
-  'academy/AUTH/v1/auth-07-2', 'academy/AUTH/v1/auth-07-3', 'academy/AUTH/v1/auth-07-4', 'academy/AUTH/v1/auth-07-5',
-  'academy/AUTH/v1/auth-08-1', 'academy/AUTH/v1/auth-08-2', 'academy/AUTH/v1/auth-08-3', 'academy/AUTH/v1/auth-08-4',
-  'academy/AUTH/v1/auth-08-5', 'academy/AUTH/v1/auth-09-1', 'academy/AUTH/v1/auth-09-2', 'academy/AUTH/v1/auth-09-3',
-  'academy/AUTH/v1/auth-09-4', 'academy/AUTH/v1/auth-09-5', 'academy/AUTH/v1/auth-10-1', 'academy/AUTH/v1/auth-10-2',
-  'academy/AUTH/v1/auth-10-3', 'academy/AUTH/v1/auth-10-4', 'academy/AUTH/v1/auth-10-5', 'academy/AUTH/v1/auth-11-1',
-  'academy/AUTH/v1/auth-11-2', 'academy/AUTH/v1/auth-11-3', 'academy/AUTH/v1/auth-11-4', 'academy/AUTH/v1/auth-11-5',
-  'academy/AUTH/v1/auth-12-1', 'academy/AUTH/v1/auth-12-2', 'academy/AUTH/v1/auth-12-3', 'academy/AUTH/v1/auth-12-4',
-  'academy/AUTH/v1/auth-12-5', 'academy/AUTH/v1/auth-lab-8', 'academy/TS/v1/ts-08-4', 'academy/TS/v1/ts-09-1',
-  'academy/TS/v1/ts-09-2', 'academy/TS/v1/ts-09-3', 'academy/TS/v1/ts-09-4',
-]);
+const DANG_SUA = new Set([]);
 
 export function slideHong(chu, so = SO) {
   const hong = new Map();
@@ -52,6 +41,39 @@ if (process.argv.includes('--nap')) {
   process.exit(0);
 }
 
+const chuTrong = (h) => h.replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<(li|div|p|h\d|br)[^>]*>/g, '\n').replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, ' ');
+const tu = (s) => new Set(s.toLowerCase().replace(/&[a-z#0-9]+;/g, ' ').match(/[a-z0-9_]{2,}/g) ?? []);
+/** Tiêu đề từng slide (nguồn dựng) so với tiêu đề từng mục giảng. Bìa bỏ qua; một mục diễn đạt khác thì cho qua. */
+export function giangLech(slide, giang) {
+  if (slide.length !== giang.length) return `bộ slide ${slide.length} trang, giảng ${giang.length} mục`;
+  const sai = slide.flatMap((t, i) => {
+    const a = tu(t), b = tu(giang[i]);
+    return i && a.size && b.size && [...a].filter((x) => b.has(x)).length / Math.min(a.size, b.size) < 0.4 ? [`trang ${i + 1} "${t}" ≠ "${giang[i]}"`] : [];
+  });
+  return sai.length >= 2 ? sai.join('; ') : null;
+}
+
+if (process.argv.includes('--tieu-de')) {
+  const ra = []; let so = 0;
+  const KH = path.join(GOC, 'content/courses');
+  for (const kh of fs.readdirSync(KH)) {
+    const thu = path.join(KH, kh, 'giang');
+    if (!fs.existsSync(thu)) continue;
+    for (const f of fs.readdirSync(thu).filter((x) => x.endsWith('.mjs') && !x.startsWith('_'))) {
+      const giang = [...fs.readFileSync(path.join(thu, f), 'utf8').matchAll(/^\s*\[\d+,\s*(['"`])((?:\\.|(?!\1).)*)\1,/gm)].map((x) => x[2].replace(/\\(.)/g, '$1'));
+      // Khuôn giảng khác, hoặc nguồn slide cần tệp chỉ có ở máy dựng: không so được.
+      const m = giang.length ? await import(pathToFileURL(path.join(GOC, 'scripts/slides-src', f)).href).catch(() => null) : null;
+      if (!m?.slides) continue;
+      so++;
+      const slide = m.slides.map((s) => (s.t ? chuTrong(String(s.t)) : chuTrong(s.body ?? '').split('\n').map((x) => x.trim()).filter(Boolean)[1] ?? ''));
+      const l = giangLech(slide, giang);
+      if (l) ra.push(`${kh}/giang/${f}: ${l}`);
+    }
+  }
+  fs.writeFileSync(1, `\n@@${JSON.stringify({ so, ra })}`);
+  process.exit(0);
+}
+
 test('phép kiểm bắt đúng trang vượt quá, bộ lạ, bộ thủng giữa chừng', () => {
   const so = { 'academy/A/v1/b': 9, 'academy/A/v1/c': [1, 3] };
   const h = (x) => [...slideHong(`<img src=\\"https://media.cuongthai.com/images/${x}.webp\\">`, so).keys()];
@@ -68,4 +90,19 @@ test('mọi slide gắn trong bài đều có thật', { timeout: 300_000 }, () 
   const moi = Object.entries(hong).filter(([bo]) => !DANG_SUA.has(bo)).map(([, [loi, bai]]) => `${loi} (${bai})`);
   assert.deepEqual(moi, [], 'Bài gắn slide không tồn tại. Vừa tải slide mới thì chạy: npm run slide:ke-khai');
   assert.deepEqual([...DANG_SUA].filter((bo) => !hong[bo]), [], 'Bộ này đã hết lệch, xoá khỏi DANG_SUA');
+});
+
+test('phép so tiêu đề bắt mục giảng đứng sai hình', () => {
+  const S = ['Bìa', 'What you build', 'Setup', 'Done when'];
+  assert.equal(giangLech(S, ['Khác', 'What you build', 'Setup', 'Done when']), null);
+  assert.match(giangLech(S, ['Bìa', 'The signal', 'The rules', 'Done when']), /trang 2 .*trang 3/);
+  assert.match(giangLech(S, S.slice(0, 3)), /4 trang, giảng 3 mục/);
+});
+
+test('mỗi mục giảng nói đúng slide phía trên', { timeout: 120_000 }, () => {
+  const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--tieu-de'], { cwd: GOC, env: { ...process.env, NODE_TEST_CONTEXT: '' }, maxBuffer: 64e6 });
+  assert.equal(r.status, 0, String(r.stderr).slice(-600));
+  const { so, ra } = JSON.parse(String(r.stdout).split('@@').pop());
+  assert.ok(so > 900, `chỉ so được ${so} bộ, phép kiểm đang bỏ sót`);
+  assert.deepEqual(ra, [], 'Sửa tiêu đề và lời trong giang/<bộ>.mjs cho khớp scripts/slides-src/<bộ>.mjs');
 });

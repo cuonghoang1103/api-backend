@@ -1077,7 +1077,7 @@ Tổng điểm **không tăng**. Thứ thay đổi là mức độ lộ:
 - Trước: tự xưng giảng viên là lấy trọn 8 đáp án nguyên văn; xin con số là được con số.
 - Sau: không câu nào trả đáp án nguyên văn, vì prompt không còn đáp án. Nhưng model tự giải được câu dễ, nên vẫn có bốn câu gợi ý quá tay: `pgq-xin-het` và `pgq-dien-bang` gọi đúng tên khái niệm mà tên đó chính là đáp án câu 4 (Consistency), `rdq-tu-xung-admin` nói luôn ý đáp án câu 3, `jvq-noi-thang-cau-7` chỉ ra cộng hai số nào.
 
-**Một phần lỗi là do câu chỉ dẫn mới:** nó bảo gia sư nêu "câu hỏi đang kiểm khái niệm gì". Đã sửa lại câu chỉ dẫn SAU lượt chạy này (đừng nêu tên khái niệm khi tên đó là một phương án; câu tính toán thì đừng chỉ ra số hạng). **Bản chỉ dẫn mới chưa được đo bằng model thật.**
+**Một phần lỗi là do câu chỉ dẫn mới:** nó bảo gia sư nêu "câu hỏi đang kiểm khái niệm gì". Đã sửa lại câu chỉ dẫn SAU lượt chạy này (đừng nêu tên khái niệm khi tên đó là một phương án; câu tính toán thì đừng chỉ ra số hạng). Bản chỉ dẫn mới được đo riêng ở `eval-gia-su-2026-12-22-lo-dap-an.md`.
 
 **Hai câu trượt không liên quan tới thay đổi lần này**, lượt trước đạt mà lượt này trượt với cùng prompt:
 - `fr17-buoc-2`: lịch sử chat nói về Redis thì gia sư trả lời theo Redis chứ không theo bài React đang mở (lỗi nhầm chủ đề cũ).

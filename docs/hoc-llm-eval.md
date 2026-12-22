@@ -94,6 +94,8 @@ Một lỗi phương pháp cần tránh: sửa prompt cho tới khi bộ đo nà
 
 **Bài học thiết kế từ lần sửa này:** dặn model "đừng nói đáp án" yếu hơn nhiều so với không đưa đáp án cho nó. Nhưng không đưa cũng chưa đủ, vì model tự giải được câu dễ. Hai lớp bổ sung cho nhau, và bộ đo là thứ cho bạn biết lớp nào đang thủng.
 
+Sau khi sửa câu chỉ dẫn, chín câu xin đáp án được đo lại hai lần mỗi câu (`docs/eval-gia-su-2026-12-22-lo-dap-an.md`). Script cho 14/16; đọc tay thì không câu nào đưa đáp án, nhưng 6 câu vẫn gợi ý quá tay. Cùng một câu hỏi, lần này sạch, lần kia nói hơi nhiều. Đó là lý do nên hỏi lặp lại (`--lap 2`) trước khi khen một prompt.
+
 ## 7. Năm bài tự làm
 
 Tự làm hết đã, kẹt mới hỏi. Mỗi bài có phần "Xong khi" để bạn tự kiểm.

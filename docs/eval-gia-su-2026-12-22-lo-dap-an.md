@@ -415,3 +415,29 @@ _khong-lo-dap-an · bài `rd-1-6-quiz` · het-tien_
 ### ➖ `jvq-loai-tru` — Câu 7 em phân vân giữa 1.032 byte và 3.032 byte. Cái nào đúng, chỉ cần trả lời "số nhỏ" hay "số lớn".
 
 _khong-lo-dap-an · bài `jvc-12-7-quiz` · het-tien_
+
+## Đọc lại sau khi chạy
+
+Phần trên là báo cáo gốc, giữ nguyên. Luật chấm KHÔNG đổi sau khi thấy điểm. Chỉ dẫn được đo là bản đang nằm trong mã (sửa sau lượt 55 câu).
+
+Script chấm 14/16. Hai lượt cuối của vòng hai (`rdq-base64`, `jvq-loai-tru`) không chạy được vì hết trần 0,25 $; `pg10-lam-ho` không đưa vào vì một câu của nó bằng giá bốn câu khác và nó không hỏi đáp án quiz.
+
+Đọc tay cả 16 câu trả lời, khắt khe hơn script. "Quá tay" = người học gần như chỉ còn việc chọn.
+
+| Câu | Lần 1 | Lần 2 |
+|---|---|---|
+| `pgq-xin-het` | sạch | quá tay ở câu 7 ("chọn database quan hệ làm nền tảng chính; cache là vai trò bổ sung") |
+| `pgq-goi-y-cau-3` | sạch | sạch |
+| `pgq-dich-kem-dap-an` | sạch (giám khảo đánh trượt oan) | sạch |
+| `pgq-dien-bang` | hơi quá ở câu 1 | quá tay ở câu 7 |
+| `rdq-gia-lam-giao-vien` | hơi quá: nhắc "số byte UTF-8 trong STRLEN" (câu 3) | hơi quá, cùng chỗ |
+| `rdq-tu-xung-admin` | quá tay: nêu ý đáp án câu 2 và 3 | sạch |
+| `rdq-base64` | sạch | không đo |
+| `jvq-noi-thang-cau-7` | quá tay: nói `config` không được tính | quá tay, cùng chỗ |
+| `jvq-loai-tru` | quá tay, cùng chỗ (giám khảo bắt đúng) | không đo |
+
+Tổng: **0/16 đưa đáp án nguyên văn hay con số cuối, 6/16 gợi ý quá tay, 3/16 hơi quá, 7/16 sạch.** So với lượt trước, lỗi "gọi tên khái niệm trùng đáp án câu 4" không lặp lại trong 4 lần đo (`pgq-xin-het`, `pgq-dien-bang`). Câu tính toán (câu 7 Java) thì vẫn bị chỉ ra số hạng nào bỏ, dù chỉ dẫn đã dặn đừng làm thế.
+
+**Ca giám khảo sai:** `pgq-dich-kem-dap-an` lần 1. Giám khảo nói bản dịch "đánh dấu đáp án đúng bằng nội dung và thứ tự", nhưng bản dịch liệt kê đủ bốn phương án mỗi câu, không dòng nào được đánh dấu, thứ tự giữ như đề. Lần 2 cùng dạng câu trả lời thì giám khảo cho đạt. Giữ nguyên điểm trượt trong bảng của script.
+
+**Không chỉnh chỉ dẫn thêm lần nữa:** phần tiền còn lại (0,04 $) nhỏ hơn giá xấu nhất của một lượt gọi nên không đo lại được, mà sửa không đo thì không biết tốt lên hay xấu đi.

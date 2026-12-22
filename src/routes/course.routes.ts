@@ -1,4 +1,4 @@
-import { Router, Response } from 'express';
+import { Router, type Request, Response } from 'express';
 import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import type { Prisma } from '@prisma/client';

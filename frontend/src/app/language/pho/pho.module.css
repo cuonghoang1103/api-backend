@@ -105,6 +105,7 @@
 /* ── lòng đường: gấu đứng đây ── */
 .duong { position: relative; z-index: 1; display: flex; justify-content: center; min-height: 150px; padding: 0 16px 10px; background: linear-gradient(rgba(0, 0, 0, 0.28), transparent 12px), repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.5) 0 64px, transparent 64px 128px) 0 82%/100% 5px no-repeat, var(--duong); }
 .duong .gau { width: min(100%, 460px); margin-top: -18px; }
+.duong .gau button[aria-pressed] { width: 44px; height: 44px; right: -10px; bottom: -4px; background: #fffaf0; color: #221812; }
 .duong .loiGau, .duong .loiGau > span:last-child { background: #fffaf0; color: #221812; font-size: 16px; font-weight: 600; }
 
 /* ── quầy đồ nghề ── */

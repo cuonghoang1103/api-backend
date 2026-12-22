@@ -2,7 +2,7 @@
   "courseSlug": "socket-io",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "io-0-0-start-here-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-01-realtime-la-gi-0fe890ba.mp4","durationSec":551.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-0-0-start-here-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-01-realtime-la-gi-0fe890ba.mp4","durationSec":551.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b0c3489d96aaf25a","etag":"e477b8c42b59a4a0fb000b829860715b","kichThuoc":88436604,"giay":556,"goc":1795625659056,"noiDung":"0c87990d3f540265"},
       "parts": [
         {"t":0,"den":107.01,"ten":"Chào bạn · khoá Socket.IO · Bài này mang về gì"},
         {"t":107.01,"den":185.2,"ten":"Hai kiểu hội thoại · Đo thật: polling vs đẩy"},
@@ -74,7 +74,7 @@
         {"t":539.75,"vi":"Bạn mở Code Lab Socket.IO, mô đun nền tảng WebSocket và realtime. Bài sau: sự cố thật và cách học khoá này."}
       ]
     },
-    "io-0-0-start-here-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-02-bon-tang-va-cach-hoc-78911394.mp4","durationSec":535.51,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-0-0-start-here-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-02-bon-tang-va-cach-hoc-78911394.mp4","durationSec":535.51,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bb66bb69423d5e3b","etag":"071d5446f03eed01102d2a08e59ce202","kichThuoc":85936990,"giay":541,"goc":1795624467552,"noiDung":"b5ba4a20006513be"},
       "parts": [
         {"t":0,"den":113.76,"ten":"Ôn nhanh · nối sang bài mới · Bài này mang về gì"},
         {"t":113.76,"den":205.15,"ten":"Bốn tầng của mọi kết nối · Chạy thật: một event, hai đầu"},
@@ -145,7 +145,7 @@
         {"t":520.67,"vi":"Bạn mở Code Lab Socket.IO, mô đun bắt đầu với Socket.IO. Bài sau, 0.1: Socket.IO là engine.io được bọc bởi namespace và room."}
       ]
     },
-    "io-0-1-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-03-socket-io-la-gi-4a41c08a.mp4","durationSec":555.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-0-1-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-03-socket-io-la-gi-4a41c08a.mp4","durationSec":555.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e2dd25421bc4ea13","etag":"11ed66ff401f53ac29de70be8300f1f8","kichThuoc":96148609,"giay":560,"goc":1795520388289,"noiDung":"24ff487be66cf857"},
       "parts": [
         {"t":0,"den":108.09,"ten":"Ôn nhanh · nối sang bài mới · Bài này mang về gì"},
         {"t":108.09,"den":213.72,"ten":"Bốn tầng, hai thư viện · Đo trên kho này"},
@@ -219,7 +219,7 @@
         {"t":542.9,"vi":"Bạn mở Code Lab Socket.IO, mô đun nền tảng WebSocket và realtime. Bài sau, 0.2: vì sao long-polling vẫn chưa chết."}
       ]
     },
-    "io-0-2-long-poll": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-04-long-polling-chua-chet-30dd3b7d.mp4","durationSec":484.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-0-2-long-poll": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-04-long-polling-chua-chet-30dd3b7d.mp4","durationSec":484.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6dea8037d5cc3d22","etag":"689f21f8ecd0fcef12a81a390bcdf5d3","kichThuoc":85797467,"giay":489,"goc":1795625497613,"noiDung":"b6d7ccec31a66595"},
       "parts": [
         {"t":0,"den":90.82,"ten":"Ôn nhanh · nối sang bài mới · Bài này mang về gì"},
         {"t":90.82,"den":210.34,"ten":"Danh sách transports không phải thứ tự thử"},
@@ -284,7 +284,7 @@
         {"t":472.14,"vi":"Bạn mở Code Lab Socket.IO, mô đun bắt đầu với Socket.IO. Bài sau, 0.3: thứ trên dây, ba packet thật."}
       ]
     },
-    "io-0-3-tren-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-05-thu-tren-day-091d290f.mp4","durationSec":515.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-0-3-tren-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/00-socket-io-la-gi/00-05-thu-tren-day-091d290f.mp4","durationSec":515.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0253ea5417dfba34","etag":"e72baf8549e086d2181dafbe6fd33fe2","kichThuoc":86388434,"giay":521,"goc":1795624108789,"noiDung":"e5cf4fbd67751e25"},
       "parts": [
         {"t":0,"den":83.27,"ten":"Ôn nhanh · nối sang bài mới · Bài này mang về gì"},
         {"t":83.27,"den":188.18,"ten":"Chạy thật: ba khung · Khung 1: engine.io OPEN"},
@@ -354,7 +354,7 @@
         {"t":503.95,"vi":"Bạn mở Code Lab Socket.IO, mô đun gửi và nhận event. Bài sau mở Chương 1: connect, năm event trong chín mili giây."}
       ]
     },
-    "io-1-1-connect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-01-connect-9006689c.mp4","durationSec":424.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-1-1-connect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-01-connect-9006689c.mp4","durationSec":424.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ae2cb3e5063dc17b","etag":"3c843fcab45c7f51ba21e5c11bc8d35d","kichThuoc":63795910,"giay":429,"goc":1795624370470,"noiDung":"b051ae290dbe7862"},
       "parts": [
         {"t":0,"den":117.88,"ten":"Ôn nhanh · mở Chương 1 · Bài này mang về gì"},
         {"t":117.88,"den":195.39,"ten":"Đo: lúc sinh của một kết nối"},
@@ -411,7 +411,7 @@
         {"t":413.45,"vi":"Bạn mở Code Lab Socket.IO, mô đun bắt đầu với Socket.IO. Bài sau: bốn lý do disconnect."}
       ]
     },
-    "io-1-2-disconnect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-02-disconnect-73d9a28b.mp4","durationSec":541.4,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-1-2-disconnect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-02-disconnect-73d9a28b.mp4","durationSec":541.4,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e7faba138f101638","etag":"a9b0601aba3e242d4ec9d1e9b756723b","kichThuoc":83110669,"giay":547,"goc":1795625906489,"noiDung":"d12922d81f6474ce"},
       "parts": [
         {"t":0,"den":107.04,"ten":"Ôn nhanh · bài 1.1 · Bài này mang về gì"},
         {"t":107.04,"den":184.29,"ten":"Chạy thật: chín cách chết, hai phía"},
@@ -483,7 +483,7 @@
         {"t":529.96,"vi":"Bạn mở Code Lab Socket.IO, mô đun bắt đầu với Socket.IO để luyện. Bài sau: reconnect thật sự làm gì."}
       ]
     },
-    "io-1-3-reconnect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-03-reconnect-3e5eb8c9.mp4","durationSec":505.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-1-3-reconnect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-03-reconnect-3e5eb8c9.mp4","durationSec":505.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3012b3b2ca4210b1","etag":"383522c98f16ecb559c8352cb08931d7","kichThuoc":78996290,"giay":510,"goc":1795625743805,"noiDung":"c0eb8d720f64a990"},
       "parts": [
         {"t":0,"den":110.95,"ten":"Ôn nhanh · bài 1.2 · Bài này mang về gì"},
         {"t":110.95,"den":187.95,"ten":"Đo: giết server, bật lại sau 1,2 giây"},
@@ -547,7 +547,7 @@
         {"t":492.74,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection và độ tin cậy để luyện. Bài sau: xác thực, middleware chạy trước connection."}
       ]
     },
-    "io-1-4-auth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-04-auth-0d04c1d4.mp4","durationSec":493.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-1-4-auth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-04-auth-0d04c1d4.mp4","durationSec":493.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2a622bfb13db1626","etag":"6539d7397e36c9dd47bfc973cda6f4e6","kichThuoc":82432669,"giay":499,"goc":1795625984748,"noiDung":"1e70b1443cd8c3e6"},
       "parts": [
         {"t":0,"den":107.92,"ten":"Ôn nhanh · bài 1.3 · Bài này mang về gì"},
         {"t":107.92,"den":197.53,"ten":"Một hàm, ba chỗ · Đo: năm client gõ cửa"},
@@ -609,7 +609,7 @@
         {"t":481.35,"vi":"Bạn mở Code Lab Socket.IO, mô đun xác thực và middleware để luyện. Bài sau: trạng thái sống sót qua reconnect."}
       ]
     },
-    "io-1-5-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-05-state-3def3731.mp4","durationSec":456.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-1-5-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/01-vong-doi-connection/01-05-state-3def3731.mp4","durationSec":456.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"48508818b0b607c1","etag":"e73aee331d774ace6ffbe8ee61594063","kichThuoc":80490967,"giay":461,"goc":1795630654607,"noiDung":"9436da60d020fb5b"},
       "parts": [
         {"t":0,"den":99.13,"ten":"Ôn nhanh · bài 1.4 · Bài này mang về gì"},
         {"t":99.13,"den":200.29,"ten":"Đo: nối lại xoá gì, gửi lại gì"},
@@ -671,7 +671,7 @@
         {"t":443.11,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection và độ tin cậy để luyện. Chương sau: transport và cú nâng cấp, bắt đầu từ overhead."}
       ]
     },
-    "io-10-1-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-01-cay-quyet-dinh-c0c6a332.mp4","durationSec":453.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-10-1-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-01-cay-quyet-dinh-c0c6a332.mp4","durationSec":453.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ad5cdf4e3bed587c","etag":"78aa3aabb29fe16f4076b6a7bdac7f9e","kichThuoc":70077657,"giay":459,"goc":1794883333467,"noiDung":"d57f02b92467cdb9"},
       "parts": [
         {"t":0,"den":102.02,"ten":"Ôn nhanh · bài 9.5 · Bài này mang về gì"},
         {"t":102.02,"den":186.13,"ten":"Bốn câu hỏi, một công cụ mỗi câu · Chạy thật: script đi cây"},
@@ -735,7 +735,7 @@
         {"t":441.84,"vi":"Bạn mở Code Lab Socket.IO, mô đun testing and debugging realtime để luyện. Bài sau: câu một, client có kết nối không."}
       ]
     },
-    "io-10-2-q1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-02-q1-connected-b76b0e06.mp4","durationSec":576.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-10-2-q1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-02-q1-connected-b76b0e06.mp4","durationSec":576.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"eb05c2fc717f8978","etag":"cc5dcb6f2c2959c191d08f1decae9b92","kichThuoc":93041568,"giay":582,"goc":1794884618114,"noiDung":"8b7468a710487e63"},
       "parts": [
         {"t":0,"den":111.83,"ten":"Ôn nhanh · bài 10.1 · Bài này mang về gì"},
         {"t":111.83,"den":186.91,"ten":"Bốn bước kiểm · Chạy thật: kho đặt gì"},
@@ -810,7 +810,7 @@
         {"t":564.95,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection and reliability để luyện. Bài sau: câu hai, sự kiện có trên dây không."}
       ]
     },
-    "io-10-3-q2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-03-q2-tren-day-ca2e7318.mp4","durationSec":503.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-10-3-q2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-03-q2-tren-day-ca2e7318.mp4","durationSec":503.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8156407ff0997c4a","etag":"2127172256eaeaf5855a2b86675a196a","kichThuoc":76965254,"giay":508,"goc":1794885836553,"noiDung":"65a54367c846015b"},
       "parts": [
         {"t":0,"den":98.8,"ten":"Ôn nhanh · bài 10.2 · Bài này mang về gì"},
         {"t":98.8,"den":186.81,"ten":"Đọc tab Messages · Ba kết quả của câu hai"},
@@ -879,7 +879,7 @@
         {"t":490.69,"vi":"Bạn mở Code Lab Socket.IO, mô đun emitting and receiving events để luyện. Bài sau: câu ba và câu bốn, handler và tác dụng."}
       ]
     },
-    "io-10-4-q34": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-04-q3-q4-handler-fd3dec67.mp4","durationSec":531.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-10-4-q34": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-04-q3-q4-handler-fd3dec67.mp4","durationSec":531.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1f9d6df7a9ba2964","etag":"1530b5fff7f01c7061fd4806850d9769","kichThuoc":88914826,"giay":537,"goc":1794885052550,"noiDung":"56eb35811b5bcba5"},
       "parts": [
         {"t":0,"den":94.99,"ten":"Ôn nhanh · bài 10.3 · Bài này mang về gì"},
         {"t":94.99,"den":182.47,"ten":"Câu ba: một dòng log · Chạy thật: gắn handler muộn"},
@@ -949,7 +949,7 @@
         {"t":520.72,"vi":"Bạn mở Code Lab Socket.IO, mô đun testing and debugging realtime để luyện. Bài sau: những lỗi chỉ cụm mới có."}
       ]
     },
-    "io-10-5-cluster-bugs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-05-bug-cum-3f8d6f72.mp4","durationSec":513.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-10-5-cluster-bugs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/10-chan-doan/10-05-bug-cum-3f8d6f72.mp4","durationSec":513.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bf414ac7d09663f2","etag":"eda1bd82f350212004f5952f1b3027f0","kichThuoc":78538238,"giay":519,"goc":1794885128584,"noiDung":"955565be70927fd0"},
       "parts": [
         {"t":0,"den":108.42,"ten":"Ôn nhanh · bài 10.4 · Bài này mang về gì"},
         {"t":108.42,"den":196.52,"ten":"Vì sao máy dev không thấy · Chạy thật: adapter chưa gắn"},
@@ -1015,7 +1015,7 @@
         {"t":501.38,"vi":"Bạn mở Code Lab Socket.IO, mô đun scaling with the Redis adapter để luyện. Bài sau mở Chương 11: cái gì sống sót qua đo lường."}
       ]
     },
-    "io-11-1-song-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/11-song-qua-do-luong/11-01-song-qua-do-luong-f5adac7d.mp4","durationSec":471.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-11-1-song-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/11-song-qua-do-luong/11-01-song-qua-do-luong-f5adac7d.mp4","durationSec":471.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7b706b346901e49d","etag":"5fee9ff3a95538a6fea7e082dba924e7","kichThuoc":76313834,"giay":477,"goc":1794885841800,"noiDung":"a09793b450f1d6c0"},
       "parts": [
         {"t":0,"den":104.21,"ten":"Ôn nhanh · Chương 10 · Bài này mang về gì"},
         {"t":104.21,"den":185.7,"ten":"Ba cột · Chạy thật: chạy lại ba cột"},
@@ -1077,7 +1077,7 @@
         {"t":459.39,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện. Bài sau là đề thi cuối khoá, chúc bạn làm tốt."}
       ]
     },
-    "io-2-1-overhead": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-01-overhead-f3d22308.mp4","durationSec":419,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-2-1-overhead": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-01-overhead-f3d22308.mp4","durationSec":419,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5214eec7978bfb84","etag":"fa61e8be01023b8072ac1f60501905fa","kichThuoc":65460794,"giay":424,"goc":1795628997000,"noiDung":"665968d763550eb7"},
       "parts": [
         {"t":0,"den":109.84,"ten":"Ôn nhanh · Chương 1 · Bài này mang về gì"},
         {"t":109.84,"den":193.99,"ten":"Đo: tầng Socket.IO giống hệt nhau"},
@@ -1132,7 +1132,7 @@
         {"t":407.2,"vi":"Bạn mở Code Lab Socket.IO, mô đun nền tảng WebSocket và realtime để luyện. Bài sau: pingInterval và pingTimeout."}
       ]
     },
-    "io-2-2-ping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-02-ping-a7fb478a.mp4","durationSec":376.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-2-2-ping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-02-ping-a7fb478a.mp4","durationSec":376.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8ad42ed9f9b5234b","etag":"af1bbea9dcf48bd063ac33fe34f1de7f","kichThuoc":58063617,"giay":382,"goc":1795630576557,"noiDung":"887879496c038fba"},
       "parts": [
         {"t":0,"den":87.29,"ten":"Ôn nhanh · bài 2.1 · Bài này mang về gì"},
         {"t":87.29,"den":169.79,"ten":"Mô phỏng: bốn đồng hồ chạy đua · Đo: bốn mode"},
@@ -1184,7 +1184,7 @@
         {"t":365.5,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection và độ tin cậy để luyện. Bài sau: sticky sessions."}
       ]
     },
-    "io-2-3-sticky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-03-sticky-dbc6f755.mp4","durationSec":384.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-2-3-sticky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-03-sticky-dbc6f755.mp4","durationSec":384.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ca092a6ffb781757","etag":"d25191e36a99d1cd435485a46b0e613c","kichThuoc":64093323,"giay":390,"goc":1795625813289,"noiDung":"b2d47c7a0d9ec388"},
       "parts": [
         {"t":0,"den":95.4,"ten":"Ôn nhanh · bài 2.2 · Bài này mang về gì"},
         {"t":95.4,"den":175.18,"ten":"Vấn đề: một phiên, nhiều request"},
@@ -1233,7 +1233,7 @@
         {"t":373.26,"vi":"Bạn mở Code Lab Socket.IO, mô đun scale với Redis adapter để luyện. Bài sau: chẩn đoán transport bằng curl."}
       ]
     },
-    "io-2-4-curl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-04-curl-14992748.mp4","durationSec":357.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-2-4-curl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-04-curl-14992748.mp4","durationSec":357.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e572c73e9cc70450","etag":"961bacd0ecad1edcf4632b9fab36edff","kichThuoc":59464860,"giay":362,"goc":1795625719076,"noiDung":"9b89721ce2677e18"},
       "parts": [
         {"t":0,"den":91.4,"ten":"Ôn nhanh · bài 2.3 · Bài này mang về gì"},
         {"t":91.4,"den":184.24,"ten":"Lệnh 1: bắt tay đọc cấu hình · Phép kiểm nâng cấp"},
@@ -1282,7 +1282,7 @@
         {"t":344.58,"vi":"Bạn mở Code Lab Socket.IO, mô đun test và debug realtime để luyện. Bài sau: binary payload, không phải base64."}
       ]
     },
-    "io-2-5-binary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-05-binary-3ee6f342.mp4","durationSec":355.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-2-5-binary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/02-transport-upgrade/02-05-binary-3ee6f342.mp4","durationSec":355.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aaba51d56b4101c0","etag":"5083cd20980e24fdf7fbf850b6a90286","kichThuoc":55397001,"giay":360,"goc":1795625767298,"noiDung":"558021a18ae9ff41"},
       "parts": [
         {"t":0,"den":94.85,"ten":"Ôn nhanh · bài 2.4 · Bài này mang về gì"},
         {"t":94.85,"den":197.35,"ten":"Chromium: hai khung, không phải một"},
@@ -1330,7 +1330,7 @@
         {"t":344.08,"vi":"Bạn mở Code Lab Socket.IO, mô đun emit và nhận event để luyện. Chương sau: room, thứ bạn thật sự cần."}
       ]
     },
-    "io-3-1-room": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-01-room-e975ede4.mp4","durationSec":496.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-3-1-room": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-01-room-e975ede4.mp4","durationSec":496.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"20704a4e248a364c","etag":"f29653628fe552d31d5e29ea1590c652","kichThuoc":77778474,"giay":502,"goc":1795627985520,"noiDung":"f2bccad70d758a67"},
       "parts": [
         {"t":0,"den":99.94,"ten":"Ôn nhanh · Chương 2 · Bài này mang về gì"},
         {"t":99.94,"den":175.78,"ten":"Room là một nhãn · Chạy thật: bốn socket"},
@@ -1397,7 +1397,7 @@
         {"t":484.61,"vi":"Bạn mở Code Lab Socket.IO, mô đun room và namespace để luyện. Bài sau: namespace, công cụ bạn có lẽ không cần."}
       ]
     },
-    "io-3-2-namespace": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-02-namespace-81cfa49c.mp4","durationSec":496.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-3-2-namespace": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-02-namespace-81cfa49c.mp4","durationSec":496.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aff61722be5078b2","etag":"4bf4b8b059b2b37543e028fd367cec96","kichThuoc":83048586,"giay":502,"goc":1795628055358,"noiDung":"0eb6734a72f59060"},
       "parts": [
         {"t":0,"den":93.27,"ten":"Ôn nhanh · bài 3.1 · Bài này mang về gì"},
         {"t":93.27,"den":185.25,"ten":"Namespace là gì · Chạy thật: hai namespace một server"},
@@ -1464,7 +1464,7 @@
         {"t":486.28,"vi":"Bạn mở Code Lab Socket.IO, mô đun room và namespace để luyện. Bài sau: vòng đời của một room."}
       ]
     },
-    "io-3-3-room-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-03-room-lifecycle-95869e20.mp4","durationSec":457.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-3-3-room-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-03-room-lifecycle-95869e20.mp4","durationSec":457.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ee72f687bdaad03","etag":"c1356972fb82ea25a957815b525e1938","kichThuoc":77690415,"giay":463,"goc":1795625829000,"noiDung":"11b7256defed385b"},
       "parts": [
         {"t":0,"den":96.48,"ten":"Ôn nhanh · bài 3.2 · Bài này mang về gì"},
         {"t":96.48,"den":179.86,"ten":"Vòng đời room X · Chạy thật: nghe adapter"},
@@ -1526,7 +1526,7 @@
         {"t":446.95,"vi":"Bạn mở Code Lab Socket.IO, mô đun room và namespace để luyện. Bài sau: ngữ nghĩa của broadcast."}
       ]
     },
-    "io-3-4-broadcast": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-04-broadcast-86d46021.mp4","durationSec":506,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-3-4-broadcast": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-04-broadcast-86d46021.mp4","durationSec":506,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da25dec9c7706cbb","etag":"b6b351f54841553ff98b420603464d41","kichThuoc":81236911,"giay":511,"goc":1795628266932,"noiDung":"60e88d8c174fd88c"},
       "parts": [
         {"t":0,"den":108.96,"ten":"Ôn nhanh · bài 3.3 · Bài này mang về gì"},
         {"t":108.96,"den":186.47,"ten":"Các biến thể · Chạy thật: tám kiểu emit"},
@@ -1592,7 +1592,7 @@
         {"t":494.21,"vi":"Bạn mở Code Lab Socket.IO, mô đun broadcast và acknowledgement để luyện. Bài sau: đặt tên event sao cho scale được."}
       ]
     },
-    "io-3-5-event-name": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-05-event-name-9ee84a38.mp4","durationSec":512.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-3-5-event-name": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/03-room-namespace/03-05-event-name-9ee84a38.mp4","durationSec":512.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f13ac86e6f995142","etag":"cd2f51f761385b67975a50113f40167b","kichThuoc":84576024,"giay":518,"goc":1795628303297,"noiDung":"01bf123c2c351c32"},
       "parts": [
         {"t":0,"den":96.63,"ten":"Ôn nhanh · bài 3.4 · Bài này mang về gì"},
         {"t":96.63,"den":193.71,"ten":"Quy ước: tính năng, dấu hai chấm, động từ"},
@@ -1658,7 +1658,7 @@
         {"t":500.48,"vi":"Bạn mở Code Lab Socket.IO, mô đun emit và nhận event để luyện. Chương sau: presence, và cái bẫy chi phí bình phương."}
       ]
     },
-    "io-4-1-presence-naive": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-01-presence-ngay-tho-e727cc11.mp4","durationSec":703.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-4-1-presence-naive": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-01-presence-ngay-tho-e727cc11.mp4","durationSec":703.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2e308fafeba14208","etag":"07b28b4438de02e873e94efa1a1f3b47","kichThuoc":116293520,"giay":709,"goc":1795628673176,"noiDung":"a782c32545744e7e"},
       "parts": [
         {"t":0,"den":111.93,"ten":"Ôn nhanh · bài 3.5 · Bài này mang về gì"},
         {"t":111.93,"den":227.85,"ten":"Bản ngây thơ · Đếm: lượt thứ k chạm k socket"},
@@ -1743,7 +1743,7 @@
         {"t":691.74,"vi":"Bạn mở Code Lab Socket.IO, mô đun presence, typing và online status để luyện. Bài sau: tính audience."}
       ]
     },
-    "io-4-2-audience": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-02-audience-fbab976e.mp4","durationSec":634.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-4-2-audience": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-02-audience-fbab976e.mp4","durationSec":634.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d7904eb423e6f716","etag":"09a6c22c60b7453aaaa9f441b92e4c58","kichThuoc":104171706,"giay":639,"goc":1795638423181,"noiDung":"7fd4f2727d7aa678"},
       "parts": [
         {"t":0,"den":108.5,"ten":"Ôn nhanh · bài 4.1 · Bài này mang về gì"},
         {"t":108.5,"den":186.94,"ten":"Định nghĩa: ai cần thấy chấm xanh"},
@@ -1823,7 +1823,7 @@
         {"t":622.05,"vi":"Bạn mở Code Lab Socket.IO, mô đun presence, typing và online status để luyện. Bài sau: một người, nhiều tab."}
       ]
     },
-    "io-4-3-multi-tab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-03-nhieu-tab-78ad77fc.mp4","durationSec":676.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-4-3-multi-tab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-03-nhieu-tab-78ad77fc.mp4","durationSec":676.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"51a499868e0a0bcf","etag":"3f752f9883ef08d6f067d2099220dfb4","kichThuoc":108636081,"giay":682,"goc":1795631133500,"noiDung":"b46fda5762b0ee9d"},
       "parts": [
         {"t":0,"den":117.47,"ten":"Ôn nhanh · bài 4.2 · Bài này mang về gì"},
         {"t":117.47,"den":205.63,"ten":"Một user, nhiều socket · Bản ngây thơ, đo thật"},
@@ -1903,7 +1903,7 @@
         {"t":663.04,"vi":"Bạn mở Code Lab Socket.IO, mô đun presence, typing và online status để luyện. Bài sau: typing indicator, mỗi phím gõ tốn bao nhiêu."}
       ]
     },
-    "io-4-4-typing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-04-typing-fc15c430.mp4","durationSec":589.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-4-4-typing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-04-typing-fc15c430.mp4","durationSec":589.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cd4f1e198b1da084","etag":"bc7f46e036905d0e3d49c46c1256cb86","kichThuoc":96349274,"giay":595,"goc":1795630824602,"noiDung":"1ec25ffa6d22e79a"},
       "parts": [
         {"t":0,"den":103.03,"ten":"Ôn nhanh · bài 4.3 · Bài này mang về gì"},
         {"t":103.03,"den":186,"ten":"Bản ngây thơ · Chạy thật: một tin 60 ký tự"},
@@ -1978,7 +1978,7 @@
         {"t":576.81,"vi":"Bạn mở Code Lab Socket.IO, mô đun presence, typing và online status để luyện. Bài sau: read receipt, ba mức đã xem."}
       ]
     },
-    "io-4-5-read-receipt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-05-read-receipt-750c167a.mp4","durationSec":572.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-4-5-read-receipt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/04-presence/04-05-read-receipt-750c167a.mp4","durationSec":572.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d430da385e63e9c5","etag":"2cb6b445c392919867595d69afc4fe37","kichThuoc":94487296,"giay":578,"goc":1795639123434,"noiDung":"df9733625363b07e"},
       "parts": [
         {"t":0,"den":109.91,"ten":"Ôn nhanh · bài 4.4 · Bài này mang về gì"},
         {"t":109.91,"den":192.5,"ten":"Ba mức, ba lời xác nhận · Chạy thật: ba mốc của một tin"},
@@ -2049,7 +2049,7 @@
         {"t":558.72,"vi":"Bạn mở Code Lab Socket.IO, mô đun presence, typing và online status để luyện. Chương sau: Redis adapter, khi một server không còn đủ."}
       ]
     },
-    "io-5-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-01-vi-sao-redis-adapter-306cc84c.mp4","durationSec":724.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-5-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-01-vi-sao-redis-adapter-306cc84c.mp4","durationSec":724.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"04f9132efefeb71d","etag":"d2cc70a2a6dbf6fb50716556a9e1da16","kichThuoc":124992461,"giay":729,"goc":1796465249289,"noiDung":"e36ae3042e5d7a00"},
       "parts": [
         {"t":0,"den":127.79,"ten":"Ôn nhanh · Chương 4 · Bài này mang về gì"},
         {"t":127.79,"den":204.12,"ten":"Một worker và bốn worker · Chạy thật: bốn tiến trình"},
@@ -2134,7 +2134,7 @@
         {"t":711.48,"vi":"Bạn mở Code Lab Socket.IO, mô đun scaling with the Redis adapter để luyện. Bài sau: bốn method của adapter đi xuyên worker."}
       ]
     },
-    "io-5-2-adapter-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-02-adapter-api-12067d4d.mp4","durationSec":746.4,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-5-2-adapter-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-02-adapter-api-12067d4d.mp4","durationSec":746.4,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"43cf2a383f7f1e37","etag":"bb4be85cc78e558e26b555f625dda2f2","kichThuoc":128489367,"giay":752,"goc":1795633161506,"noiDung":"96b9f2b1acc3d502"},
       "parts": [
         {"t":0,"den":131.58,"ten":"Ôn nhanh · bài 5.1 · Bài này mang về gì"},
         {"t":131.58,"den":209.65,"ten":"Từng cặp: cái nào nói dối · Chạy thật: đếm ở worker một"},
@@ -2222,7 +2222,7 @@
         {"t":734.46,"vi":"Bạn mở Code Lab Socket.IO, mô đun scaling with the Redis adapter để luyện. Bài sau: chuyện gì xảy ra khi Redis chết."}
       ]
     },
-    "io-5-3-redis-down": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-03-redis-chet-3354a4d6.mp4","durationSec":659.21,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-5-3-redis-down": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-03-redis-chet-3354a4d6.mp4","durationSec":659.21,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8533be6ba4d10d23","etag":"b5c5ff87fb35fd99fbb8efa8ae7d3db9","kichThuoc":118011261,"giay":664,"goc":1795633025591,"noiDung":"18c8ba8f7e8eb6ae"},
       "parts": [
         {"t":0,"den":122.28,"ten":"Ôn nhanh · bài 5.2 · Bài này mang về gì"},
         {"t":122.28,"den":202.5,"ten":"Ba kiểu hỏng, một bàn đo · Chạy thật: chet3.mjs"},
@@ -2300,7 +2300,7 @@
         {"t":646.56,"vi":"Bạn mở Code Lab Socket.IO, mô đun scaling with the Redis adapter để luyện. Bài sau: danh sách năm việc phải xong trước khi thêm worker."}
       ]
     },
-    "io-5-4-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-04-checklist-scale-7ab372ef.mp4","durationSec":529.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-5-4-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-04-checklist-scale-7ab372ef.mp4","durationSec":529.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1ad281cbcf143a07","etag":"ec0ed9cb3d61f02e7db11ea5dd11cfc8","kichThuoc":94380619,"giay":535,"goc":1795632412176,"noiDung":"a2ed64570c3f6aeb"},
       "parts": [
         {"t":0,"den":112.57,"ten":"Ôn nhanh · bài 5.3 · Bài này mang về gì"},
         {"t":112.57,"den":203.37,"ten":"Mô phỏng: quán đóng cửa cuối ngày"},
@@ -2364,7 +2364,7 @@
         {"t":517.39,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện. Bài sau: những lựa chọn thay cho Redis adapter."}
       ]
     },
-    "io-5-5-alt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-05-lua-chon-thay-redis-4f17e5db.mp4","durationSec":576.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-5-5-alt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/05-redis-adapter-cluster/05-05-lua-chon-thay-redis-4f17e5db.mp4","durationSec":576.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"54b22a582f81c9f6","etag":"0ec09361f2ffd7636537f0fe59ebf94e","kichThuoc":96710034,"giay":582,"goc":1795632219000,"noiDung":"19b3cf1b4c20f132"},
       "parts": [
         {"t":0,"den":121.97,"ten":"Ôn nhanh · bài 5.4 · Bài này mang về gì"},
         {"t":121.97,"den":210.68,"ten":"Các lựa chọn, và điều kiện chọn"},
@@ -2433,7 +2433,7 @@
         {"t":563.1,"vi":"Bạn mở Code Lab Socket.IO, mô đun scaling with the Redis adapter để luyện. Chương sau: mức bảo đảm giao tin, bắt đầu từ at most once."}
       ]
     },
-    "io-6-1-at-most-once": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-01-at-most-once-0ef1ea77.mp4","durationSec":599.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-6-1-at-most-once": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-01-at-most-once-0ef1ea77.mp4","durationSec":599.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"49a4c4f271173768","etag":"5ee77de924d9c284503d3d67fc882aea","kichThuoc":110218845,"giay":604,"goc":1795633583401,"noiDung":"cf2baf3d81c549c7"},
       "parts": [
         {"t":0,"den":127.23,"ten":"Ôn nhanh · Chương 5 · Bài này mang về gì"},
         {"t":127.23,"den":225.26,"ten":"emit hứa gì: không gì sau khi ghi · Chạy thật: đếm tin mất"},
@@ -2502,7 +2502,7 @@
         {"t":586.8,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection reliability để luyện. Bài sau: nâng lên at-least-once bằng ack và retry."}
       ]
     },
-    "io-6-2-ack-retry": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-02-ack-retry-ad054eae.mp4","durationSec":565.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-6-2-ack-retry": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-02-ack-retry-ad054eae.mp4","durationSec":565.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a2f8c5fed12b4345","etag":"5931ce5a662c0de8f757c81437e9012b","kichThuoc":99221509,"giay":570,"goc":1794854888697,"noiDung":"8d236a4d3b1f6709"},
       "parts": [
         {"t":0,"den":114.86,"ten":"Ôn nhanh · bài 6.1 · Bài này mang về gì"},
         {"t":114.86,"den":198.21,"ten":"Khuôn mẫu: ack, timeout, retry"},
@@ -2573,7 +2573,7 @@
         {"t":552.83,"vi":"Bạn mở Code Lab Socket.IO, mô đun broadcasting acknowledgements để luyện. Bài sau: exactly-once, chỉ có khi có lớp khử trùng."}
       ]
     },
-    "io-6-3-exactly-once": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-03-exactly-once-a67b5add.mp4","durationSec":586.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-6-3-exactly-once": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-03-exactly-once-a67b5add.mp4","durationSec":586.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7491f767577c4f07","etag":"f0d0364c0f7adcbf9b6ae63abd18b228","kichThuoc":106404544,"giay":592,"goc":1796285859080,"noiDung":"0242bb1dbadcf400"},
       "parts": [
         {"t":0,"den":117.78,"ten":"Ôn nhanh · bài 6.2 · Bài này mang về gì"},
         {"t":117.78,"den":213.97,"ten":"Exactly-once là thuộc tính của cả hệ thống"},
@@ -2643,7 +2643,7 @@
         {"t":573.94,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection reliability để luyện. Bài sau: thứ tự, socket.io hứa gì và không hứa gì."}
       ]
     },
-    "io-6-4-ordering": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-04-thu-tu-e9163650.mp4","durationSec":495.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-6-4-ordering": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-04-thu-tu-e9163650.mp4","durationSec":495.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bb2c15187f5629e8","etag":"ffcd4cfa88054eb82a88516e6babfdfd","kichThuoc":80824131,"giay":501,"goc":1794855665146,"noiDung":"8f70e8bebcca46c7"},
       "parts": [
         {"t":0,"den":103.03,"ten":"Ôn nhanh · bài 6.3 · Bài này mang về gì"},
         {"t":103.03,"den":180.14,"ten":"Lời hứa, từng dòng, đã đo"},
@@ -2706,7 +2706,7 @@
         {"t":482.27,"vi":"Bạn mở Code Lab Socket.IO, mô đun scaling with the Redis adapter để luyện. Bài sau: khi nào nên dùng HTTP thay cho socket.io."}
       ]
     },
-    "io-6-5-vs-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-05-http-hay-socket-e6e1df81.mp4","durationSec":563.21,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-6-5-vs-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/06-ack-giao-hang/06-05-http-hay-socket-e6e1df81.mp4","durationSec":563.21,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"24701b372fd7acd9","etag":"d2ebdb02ffd6886240141ceeedb4700c","kichThuoc":89510304,"giay":568,"goc":1794857430983,"noiDung":"13b7c63fa0e362b7"},
       "parts": [
         {"t":0,"den":122.02,"ten":"Ôn nhanh · bài 6.4 · Bài này mang về gì"},
         {"t":122.02,"den":228.71,"ten":"Ba câu hỏi · Chạy thật: HTTP có chậm hơn socket không"},
@@ -2771,7 +2771,7 @@
         {"t":547.51,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện. Hết Chương 6. Bài sau sang Chương 7: signalling, socket.io làm gì trong một cuộc gọi video."}
       ]
     },
-    "io-7-1-signalling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-01-signalling-f01be334.mp4","durationSec":553.06,"nguonCau":"srt","nguonPhan":"canh",
+    "io-7-1-signalling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-01-signalling-f01be334.mp4","durationSec":553.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c8bde0b5b49325e","etag":"fe31d860e199bcd13d8b0e34f1059d9b","kichThuoc":84763935,"giay":558,"goc":1794858765754,"noiDung":"8b2c4a2fcea1cdc1"},
       "parts": [
         {"t":0,"den":109.79,"ten":"Ôn nhanh · bài 6.5 · Bài này mang về gì"},
         {"t":109.79,"den":208.26,"ten":"Hai tầng: báo hiệu và media"},
@@ -2870,7 +2870,7 @@
         {"t":539.13,"vi":"Bạn mở Code Lab Socket.IO, mô đun emitting and receiving events để luyện chuyển tiếp event. Bài sau: SDP và ICE, cái nằm trong gói bạn chuyển tiếp."}
       ]
     },
-    "io-7-2-sdp-ice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-02-sdp-va-ice-1ebf8916.mp4","durationSec":559.47,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-7-2-sdp-ice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-02-sdp-va-ice-1ebf8916.mp4","durationSec":559.47,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"991d6d083cd96bda","etag":"9f4fa5bcf6944df93ecddf4ee895eb83","kichThuoc":80826789,"giay":565,"goc":1794860340684,"noiDung":"2c4c91ab47744269"},
       "parts": [
         {"t":0,"den":117.33,"ten":"Ôn nhanh · bài 7.1 · Bài này mang về gì"},
         {"t":117.33,"den":199.93,"ten":"Bên trong một SDP offer"},
@@ -2939,7 +2939,7 @@
         {"t":544.99,"vi":"Bạn mở Code Lab Socket.IO, mô đun testing and debugging realtime để luyện đọc payload trên dây. Bài sau: room cho cuộc gọi, incoming, ringing và busy."}
       ]
     },
-    "io-7-3-room-call": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-03-room-cuoc-goi-13f2cb3c.mp4","durationSec":506.85,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-7-3-room-call": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-03-room-cuoc-goi-13f2cb3c.mp4","durationSec":506.85,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cb4d73b2b6ba64f8","etag":"a64f7c3b6e89d154204505bd08d4776a","kichThuoc":73580799,"giay":512,"goc":1794860588976,"noiDung":"2e158ca2adffe250"},
       "parts": [
         {"t":0,"den":107.41,"ten":"Ôn nhanh · bài 7.2 · Bài này mang về gì"},
         {"t":107.41,"den":205.56,"ten":"Cuộc gọi tới một người: mọi tab reo"},
@@ -3003,7 +3003,7 @@
         {"t":493.43,"vi":"Bạn mở Code Lab Socket.IO, mô đun rooms and namespaces để luyện room theo người dùng. Bài sau: TURN và NAT, khi hai trình duyệt không nối thẳng được."}
       ]
     },
-    "io-7-4-turn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-04-turn-nat-6f14eacf.mp4","durationSec":651.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-7-4-turn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-04-turn-nat-6f14eacf.mp4","durationSec":651.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d2144f34cbfa1954","etag":"e576b915560e768e04c9d5c450d91dad","kichThuoc":99200005,"giay":656,"goc":1794865371035,"noiDung":"c3d92ab25cf22575"},
       "parts": [
         {"t":0,"den":106.32,"ten":"Ôn nhanh · bài 7.3 · Bài này mang về gì"},
         {"t":106.32,"den":188.54,"ten":"NAT: bốn kiểu · Chạy thật: một cuộc gọi, ba con đường"},
@@ -3081,7 +3081,7 @@
         {"t":636.67,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện cấu hình và bảo vệ dịch vụ. Bài sau: gọi nhóm, và vì sao SFU là con thú khác."}
       ]
     },
-    "io-7-5-sfu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-05-goi-nhom-sfu-8081f26e.mp4","durationSec":566.22,"nguonCau":"srt","nguonPhan":"canh",
+    "io-7-5-sfu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/07-webrtc-signalling/07-05-goi-nhom-sfu-8081f26e.mp4","durationSec":566.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4d895ce9cfccefa9","etag":"653912abb61603938df4b9263915e38a","kichThuoc":81370350,"giay":571,"goc":1794866338486,"noiDung":"65b1d4bbb624c70f"},
       "parts": [
         {"t":0,"den":105.49,"ten":"Ôn nhanh · bài 7.4 · Bài này mang về gì"},
         {"t":105.49,"den":181.47,"ten":"Ba kiến trúc · Chạy thật: mesh và SFU, hai tới năm người"},
@@ -3189,7 +3189,7 @@
         {"t":552.31,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện cấu hình dịch vụ. Chương sau: hai WebSocket server trong một kho, và vì sao."}
       ]
     },
-    "io-8-1-hai-ws": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-01-nhieu-websocket-server-4d5d7561.mp4","durationSec":668.74,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-8-1-hai-ws": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-01-nhieu-websocket-server-4d5d7561.mp4","durationSec":668.74,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9d7676b9b486ca48","etag":"5ad1fd0c002c3fb2ff811a47ae9bd186","kichThuoc":103606333,"giay":674,"goc":1794870144353,"noiDung":"2d40cad2e4f6c0b0"},
       "parts": [
         {"t":0,"den":106.28,"ten":"Ôn nhanh · Chương 7 · Bài này mang về gì"},
         {"t":106.28,"den":205.12,"ten":"Một server, bốn điểm cuối · Chạy thật: đếm trong kho"},
@@ -3272,7 +3272,7 @@
         {"t":655.22,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện. Bài sau: CRDT so với event, vì sao hợp nhất được tự động."}
       ]
     },
-    "io-8-2-crdt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-02-crdt-va-event-67babc4a.mp4","durationSec":585.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-8-2-crdt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-02-crdt-va-event-67babc4a.mp4","durationSec":585.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5297d0ed444d2675","etag":"b6ba2fc6ba1ccaae55ccc9f581a3ff5e","kichThuoc":95508286,"giay":590,"goc":1794872003129,"noiDung":"11001cc8418ca3ee"},
       "parts": [
         {"t":0,"den":109.57,"ten":"Ôn nhanh · bài 8.1 · Bài này mang về gì"},
         {"t":109.57,"den":187.48,"ten":"Event có vị trí: hai bản trôi xa"},
@@ -3350,7 +3350,7 @@
         {"t":572.56,"vi":"Bạn mở Code Lab Socket.IO, mô đun emitting and receiving events để luyện. Bài sau: giao thức đồng bộ nhị phân của Yjs, bóc từng byte."}
       ]
     },
-    "io-8-3-protocol": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-03-giao-thuc-dong-bo-yjs-f47444e0.mp4","durationSec":551.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-8-3-protocol": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-03-giao-thuc-dong-bo-yjs-f47444e0.mp4","durationSec":551.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23007a3f78a95f4a","etag":"cdc045fd7351456b5d2a8dc383d77a2f","kichThuoc":88909449,"giay":557,"goc":1794869951896,"noiDung":"7e41e300e5aa8a56"},
       "parts": [
         {"t":0,"den":97.25,"ten":"Ôn nhanh · bài 8.2 · Bài này mang về gì"},
         {"t":97.25,"den":181.73,"ten":"Giải phẫu một khung · Chạy thật: mở một tài liệu"},
@@ -3423,7 +3423,7 @@
         {"t":539.96,"vi":"Bạn mở Code Lab Socket.IO, mô đun testing and debugging realtime để luyện. Bài sau: lưu Y.Doc lúc nào cho đúng."}
       ]
     },
-    "io-8-4-persist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-04-luu-ydoc-dc02850c.mp4","durationSec":534.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-8-4-persist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-04-luu-ydoc-dc02850c.mp4","durationSec":534.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"69c5c254bddc4ac6","etag":"095a75856029e98297cbedc8907089a9","kichThuoc":93199760,"giay":540,"goc":1796285313583,"noiDung":"eed70c0fbada82f3"},
       "parts": [
         {"t":0,"den":102,"ten":"Ôn nhanh · bài 8.3 · Bài này mang về gì"},
         {"t":102,"den":197.19,"ten":"Debounce có trần · Chạy thật: ba kiểu gõ"},
@@ -3496,7 +3496,7 @@
         {"t":523.1,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection and reliability để luyện. Bài sau: xác thực và phân quyền theo từng tài liệu."}
       ]
     },
-    "io-8-5-auth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-05-quyen-theo-tai-lieu-3a45fba6.mp4","durationSec":523.79,"nguonCau":"srt","nguonPhan":"canh",
+    "io-8-5-auth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/08-soan-thao-cong-tac/08-05-quyen-theo-tai-lieu-3a45fba6.mp4","durationSec":523.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"784ddd96cfa3c1d1","etag":"86ddc7828c2514c4328ca3fad23dffe8","kichThuoc":86166932,"giay":529,"goc":1794877808415,"noiDung":"118854c1e64d54d3"},
       "parts": [
         {"t":0,"den":91.98,"ten":"Ôn nhanh · bài 8.4 · Bài này mang về gì"},
         {"t":91.98,"den":170.07,"ten":"Bốn lớp, đối chiếu mã kho"},
@@ -3590,7 +3590,7 @@
         {"t":510.89,"vi":"Bạn mở Code Lab Socket.IO, mô đun authentication and middleware để luyện. Chương sau: WebSocket thô, khi socket.io không có sẵn."}
       ]
     },
-    "io-9-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-01-vi-sao-device-gateway-dai-23dde081.mp4","durationSec":602.63,"nguonCau":"srt","nguonPhan":"canh",
+    "io-9-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-01-vi-sao-device-gateway-dai-23dde081.mp4","durationSec":602.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25c3708eff3d0e77","etag":"ded5d28391b26fed82501f9e255270a0","kichThuoc":92069421,"giay":608,"goc":1794883002982,"noiDung":"92a7c8c99655ba70"},
       "parts": [
         {"t":0,"den":99.06,"ten":"Ôn nhanh · Chương 8 · Bài này mang về gì"},
         {"t":99.06,"den":210.48,"ten":"Ba tệp socket, đo hôm nay · Chạy thật: đếm theo từng mục"},
@@ -3701,7 +3701,7 @@
         {"t":590.13,"vi":"Bạn mở Code Lab Socket.IO, mô đun production patterns and security để luyện. Bài sau: logic reconnect, và cơn bão kết nối lại."}
       ]
     },
-    "io-9-2-reconnect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-02-reconnect-thu-cong-e7877648.mp4","durationSec":520.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-9-2-reconnect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-02-reconnect-thu-cong-e7877648.mp4","durationSec":520.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"51e7c54278aed27f","etag":"9caf39a217e914cfd6c32bd4d0d67261","kichThuoc":88356198,"giay":526,"goc":1794879330102,"noiDung":"2ded080f7b1e854c"},
       "parts": [
         {"t":0,"den":104.24,"ten":"Ôn nhanh · bài 9.1 · Bài này mang về gì"},
         {"t":104.24,"den":209.96,"ten":"WebSocket trần: bo tự nối lại"},
@@ -3771,7 +3771,7 @@
         {"t":508.24,"vi":"Bạn mở Code Lab Socket.IO, mô đun reconnection and reliability để luyện. Bài sau: message framing, JSON không miễn phí."}
       ]
     },
-    "io-9-3-framing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-03-message-framing-d947a8d5.mp4","durationSec":529.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-9-3-framing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-03-message-framing-d947a8d5.mp4","durationSec":529.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a4cd03121164c2b6","etag":"43ae6df3a0f24629646c1a1206f0577e","kichThuoc":82191509,"giay":535,"goc":1794881236350,"noiDung":"6dcbb79efb52b09a"},
       "parts": [
         {"t":0,"den":102.44,"ten":"Ôn nhanh · bài 9.2 · Bài này mang về gì"},
         {"t":102.44,"den":179.87,"ten":"Kho thật sự gửi gì · Chạy thật: firmware gửi gì"},
@@ -3840,7 +3840,7 @@
         {"t":517.51,"vi":"Bạn mở Code Lab Socket.IO, mô đun testing and debugging realtime để luyện. Bài sau: cây cầu sang socket.io cho dashboard."}
       ]
     },
-    "io-9-4-bridge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-04-bridge-dashboard-01eedffa.mp4","durationSec":503.03,"nguonCau":"srt","nguonPhan":"canh",
+    "io-9-4-bridge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-04-bridge-dashboard-01eedffa.mp4","durationSec":503.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cca697bc4f054d25","etag":"89ecb899d60540e380572567d55a5335","kichThuoc":80482933,"giay":508,"goc":1794884604257,"noiDung":"5816bb09b2e4712b"},
       "parts": [
         {"t":0,"den":109.18,"ten":"Ôn nhanh · bài 9.3 · Bài này mang về gì"},
         {"t":109.18,"den":186.88,"ten":"Cây cầu kho viết thật · Chạy thật: đọc cây cầu trong kho"},
@@ -3936,7 +3936,7 @@
         {"t":491.12,"vi":"Bạn mở Code Lab Socket.IO, mô đun authentication and middleware để luyện. Bài sau: khi nào socket.io vẫn là đủ."}
       ]
     },
-    "io-9-5-lai-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-05-khi-socket-io-la-du-5d4a0dbe.mp4","durationSec":482.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "io-9-5-lai-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/socket-io/09-raw-websocket/09-05-khi-socket-io-la-du-5d4a0dbe.mp4","durationSec":482.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1f1ad257e3609ea2","etag":"94d8303a7bc79c06a85111bff40860d5","kichThuoc":79398070,"giay":488,"goc":1796285989068,"noiDung":"1509d10bdf80127a"},
       "parts": [
         {"t":0,"den":103.62,"ten":"Ôn nhanh · bài 9.4 · Bài này mang về gì"},
         {"t":103.62,"den":203.33,"ten":"Chạy thật: ai có client, hôm nay"},

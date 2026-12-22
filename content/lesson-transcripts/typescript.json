@@ -2,7 +2,7 @@
   "courseSlug": "typescript",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "typescript-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-labflow-56f807df.mp4","durationSec":241.75,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-labflow-56f807df.mp4","durationSec":241.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"04d08ad5967e4014","etag":"f3061c689b947c8b1b7e1e44b3f35782","kichThuoc":59235846,"giay":247,"goc":1796420264837,"noiDung":"1806ebd0ddc14aba"},
       "parts": [
         {"t":0,"den":61.44,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":61.44,"den":122.49,"ten":"Dự án LabFlow TS · Dự án trên đĩa"},
@@ -51,7 +51,7 @@
         {"t":237.44,"vi":"Chương 1 sẽ đưa nó lên mười."}
       ]
     },
-    "typescript-0-2-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-02-cach-hoc-doc-trinh-bien-dich-c4fac4e4.mp4","durationSec":280.06,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-0-2-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-02-cach-hoc-doc-trinh-bien-dich-c4fac4e4.mp4","durationSec":280.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"32e113ea14e67ca7","etag":"97651fcf41b3653043660bfb3b159a9c","kichThuoc":60898642,"giay":285,"goc":1796420422138,"noiDung":"b9eab054b1c8d43b"},
       "parts": [
         {"t":0,"den":65.85,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":65.85,"den":134.26,"ten":"Đọc một lỗi như địa chỉ · Chế độ pretty & mã thoát"},
@@ -107,7 +107,7 @@
         {"t":272.37,"vi":"Điều không bao giờ làm: dán any hay ts-ignore chỉ để cho hết đỏ."}
       ]
     },
-    "typescript-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-03-cai-dat-node-typescript-681a1df0.mp4","durationSec":235.09,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-03-cai-dat-node-typescript-681a1df0.mp4","durationSec":235.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6cd00f06d4d4b850","etag":"9305367519f94b7aff05aff8d3a86ef0","kichThuoc":55655205,"giay":240,"goc":1796420388372,"noiDung":"4167cdd9834d1067"},
       "parts": [
         {"t":0,"den":57.09,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":57.09,"den":110.86,"ten":"Cài TypeScript, ghim bản · Tệp tsconfig của khoá"},
@@ -152,7 +152,7 @@
         {"t":225.94,"vi":"TypeScript 7 chỉ mất sáu đến bảy giây, nhanh hơn khoảng tám đến chín lần, nhưng tốn nhiều bộ nhớ đỉnh hơn."}
       ]
     },
-    "typescript-0-4-mo-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-04-mo-hinh-bien-dich-chay-00f06c7a.mp4","durationSec":266.38,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-0-4-mo-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-04-mo-hinh-bien-dich-chay-00f06c7a.mp4","durationSec":266.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"38d9b1ffd4ff8802","etag":"be363ab6176baa2d817c07180350ea26","kichThuoc":66526552,"giay":272,"goc":1796421703320,"noiDung":"b6a5f740abb16611"},
       "parts": [
         {"t":0,"den":62.4,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":62.4,"den":127.44,"ten":"Xoá kiểu, nhìn tận mắt"},
@@ -206,7 +206,7 @@
         {"t":259.44,"vi":"Dòng tám qua tsc nhờ hai lần as, rồi sập trong Node."}
       ]
     },
-    "typescript-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-08-bat-dau-typescript-la-gi-b1690219.mp4","durationSec":367.99,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-08-bat-dau-typescript-la-gi-b1690219.mp4","durationSec":367.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"df0f82921527f117","etag":"225e2d10946d72f7c1ed68433e2f1a12","kichThuoc":68496898,"giay":373,"goc":1796421910498,"noiDung":"0fcdf9c3c352b90e"},
       "parts": [
         {"t":0,"den":91.3,"ten":"Chào bạn · khoá TypeScript · Bìa bài"},
         {"t":91.3,"den":189.87,"ten":"Slide: ba hình ảnh · Hàm LabFlow trong JavaScript"},
@@ -273,7 +273,7 @@
         {"t":362.76,"vi":"Bài sau nói vì sao TypeScript đáng học cho đi làm."}
       ]
     },
-    "typescript-0-9-bat-dau-tai-day-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-09-vi-sao-nen-hoc-typescript-49f7a57b.mp4","durationSec":294.3,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-0-9-bat-dau-tai-day-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/00-gioi-thieu-huong-dan-hoc/00-09-vi-sao-nen-hoc-typescript-49f7a57b.mp4","durationSec":294.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"80a36f8cf2deb580","etag":"f081f69f36ae1fb2fc665af741246d55","kichThuoc":67963017,"giay":300,"goc":1796421345945,"noiDung":"f75651062d69fd91"},
       "parts": [
         {"t":0,"den":65.26,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":65.26,"den":140.62,"ten":"Sự cố thật của trang này · Phiên bản thu nhỏ"},
@@ -330,7 +330,7 @@
         {"t":282.59,"vi":"Dù chọn đường nào, bài nào cũng cùng một nhịp: slide, bài đọc gõ lại và chạy, thực hành, Code Lab, rồi lab và quiz."}
       ]
     },
-    "typescript-1-1-ba-con-bug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-01-ba-con-bug-d00c5180.mp4","durationSec":277.4,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-1-1-ba-con-bug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-01-ba-con-bug-d00c5180.mp4","durationSec":277.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba188fa553e1035b","etag":"584039f9943eabdec29f89706955cc95","kichThuoc":63955899,"giay":283,"goc":1796422228508,"noiDung":"f96903b6e429c5d6"},
       "parts": [
         {"t":0,"den":61.68,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":61.68,"den":126.68,"ten":"Bug 1: lỗi gõ · Bug 1 trong TypeScript"},
@@ -379,7 +379,7 @@
         {"t":268.52,"vi":"Bài sau: những gì tsc không chứng minh được, khi dữ liệu đến từ bên ngoài code của bạn."}
       ]
     },
-    "typescript-1-2-chung-minh-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-02-chung-minh-gi-9dbc0cbb.mp4","durationSec":295.82,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-1-2-chung-minh-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-02-chung-minh-gi-9dbc0cbb.mp4","durationSec":295.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd51037b4f543799","etag":"98b933e9da3e109ba3031231b3d8e4fa","kichThuoc":67373154,"giay":301,"goc":1796421355863,"noiDung":"30a33010d239cae7"},
       "parts": [
         {"t":0,"den":68.49,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":68.49,"den":137.75,"ten":"Nó không thấy: dữ liệu từ ngoài · Bẫy: as là một lời hứa"},
@@ -432,7 +432,7 @@
         {"t":288.36,"vi":"Vậy hãy kiểm biên lúc chạy, thì phần bên trong chương trình mới thật sự được chứng minh."}
       ]
     },
-    "typescript-1-3-suy-luan-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-03-suy-luan-kieu-441d693d.mp4","durationSec":277.49,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-1-3-suy-luan-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-03-suy-luan-kieu-441d693d.mp4","durationSec":277.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d0758d3394697ca","etag":"e518141cd2bcd4400f241979a230d78b","kichThuoc":63140542,"giay":283,"goc":1796421455315,"noiDung":"86b6804e364ea48d"},
       "parts": [
         {"t":0,"den":69.51,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":69.51,"den":139.53,"ten":"let và const: nới rộng · Một kiểu trả về được suy ra"},
@@ -482,7 +482,7 @@
         {"t":267.27,"vi":"Khi phỏng vấn, câu bạn có ghi kiểu cho mọi thứ không có câu trả lời tốt: không, chỉ ghi ở mép module."}
       ]
     },
-    "typescript-1-4-any-unknown": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-04-any-unknown-408e9227.mp4","durationSec":277.24,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-1-4-any-unknown": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-04-any-unknown-408e9227.mp4","durationSec":277.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c7e97e667d546055","etag":"deb465c2f370f47125c81e0d2ff33813","kichThuoc":61656385,"giay":283,"goc":1796421610472,"noiDung":"5aebb2b912f3e116"},
       "parts": [
         {"t":0,"den":68.81,"ten":"Bìa bài · Bài này bạn mang về gì"},
         {"t":68.81,"den":133.21,"ten":"any lan ra từ JSON.parse · Bằng chứng: hỏi tsc kiểu đã suy"},
@@ -528,7 +528,7 @@
         {"t":269.55,"vi":"Và đo từng bước. Lab 1 cho bạn tập trọn thứ tự đó trên LabFlow."}
       ]
     },
-    "typescript-1-6-lab-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-06-lab-chuyen-doi-725d004b.mp4","durationSec":584.33,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-1-6-lab-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/01-vi-sao-typescript/01-06-lab-chuyen-doi-725d004b.mp4","durationSec":584.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ee9f3656ca1b5e37","etag":"953bf2deb0ef4289c0aabe4b4b932392","kichThuoc":82105945,"giay":590,"goc":1796423720285,"noiDung":"c619b84884b4f76f"},
       "parts": [
         {"t":0,"den":86.87,"ten":"Chào · Lab 1 · Bìa Lab 1"},
         {"t":86.87,"den":175.51,"ten":"Nhiệm vụ — bốn việc cùng lúc"},
@@ -633,7 +633,7 @@
         {"t":575.54,"vi":"Bài sau mở Chương 2: kiểu nguyên thuỷ, chú thích kiểu, và strict null checks."}
       ]
     },
-    "typescript-10-1-es-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-01-import-export-3e465508.mp4","durationSec":157.59,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-10-1-es-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-01-import-export-3e465508.mp4","durationSec":157.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c478b22c176f8d8b","etag":"3bdd015da13d12cb62f663ee90e4d927","kichThuoc":28875024,"giay":163,"goc":1796421814640,"noiDung":"dcc5ee8ab1fc0854"},
       "parts": [
         {"t":0,"den":56.97,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":56.97,"den":102.97,"ten":"Export: named, default, và kiểu"},
@@ -660,7 +660,7 @@
         {"t":146.13,"vi":"Tiếp, bài 10.2: tệp khai báo, cách bạn cho kiểu một package JavaScript không có kiểu, để một import không kiểu thôi là any."}
       ]
     },
-    "typescript-10-2-declaration-files": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-02-declaration-files-7d9a65f3.mp4","durationSec":158.15,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-10-2-declaration-files": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-02-declaration-files-7d9a65f3.mp4","durationSec":158.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6fc8dd5860c2c73","etag":"70cb8776f4f2664384290fa5a91f508c","kichThuoc":28654304,"giay":163,"goc":1796421986694,"noiDung":"d9e3c20fc4e0478a"},
       "parts": [
         {"t":0,"den":53.74,"ten":"Bìa bài · Một import không kiểu là unknown"},
         {"t":53.74,"den":102.58,"ten":"Sidecar .d.ts cho một tệp tương đối"},
@@ -687,7 +687,7 @@
         {"t":146.56,"vi":"Tiếp, bài 10.3: bổ sung, thêm một trường vào một kiểu bạn không sở hữu, như Request chấm user trên Express, mà không fork thư viện."}
       ]
     },
-    "typescript-10-3-augmentation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-03-augmentation-ef041b43.mp4","durationSec":160.38,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-10-3-augmentation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-03-augmentation-ef041b43.mp4","durationSec":160.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe6364bf91bccd27","etag":"a9c7ad97453e3300c46f854000e27d68","kichThuoc":28829632,"giay":166,"goc":1796422049522,"noiDung":"5353f6d3f59c1b3a"},
       "parts": [
         {"t":0,"den":51.59,"ten":"Bìa bài · Khai báo gộp: cơ chế"},
         {"t":51.59,"den":102.01,"ten":"declare global: mở rộng một kiểu toàn cục · Không có bổ sung"},
@@ -714,7 +714,7 @@
         {"t":148.4,"vi":"Tiếp, bài 10.4: một package giao kiểu của nó thế nào ngay từ đầu, đóng gói sẵn, từ at types, và TypeScript tìm chúng ra sao."}
       ]
     },
-    "typescript-10-4-types-from-packages": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-04-types-from-packages-44c84ee2.mp4","durationSec":158.57,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-10-4-types-from-packages": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-04-types-from-packages-44c84ee2.mp4","durationSec":158.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"46e47715bae2e12c","etag":"a4cf35670e9ba31b8de30a961a657634","kichThuoc":27826736,"giay":164,"goc":1796422152808,"noiDung":"aac1721641055648"},
       "parts": [
         {"t":0,"den":51.15,"ten":"Bìa bài · Kiểu đóng gói sẵn: node:path"},
         {"t":51.15,"den":100.28,"ten":"Kiểu là thật — một lời gọi sai bị bắt"},
@@ -741,7 +741,7 @@
         {"t":145.06,"vi":"Tiếp là Lab 10: một module JavaScript không kiểu thật, labflow-slug, giao mà không có kiểu; bạn viết labflow-slug chấm đê ti ét gõ kiểu cả bốn export."}
       ]
     },
-    "typescript-10-6-lab-viet-dts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-06-lab-viet-dts-bc9a130f.mp4","durationSec":496.09,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-10-6-lab-viet-dts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/10-module-tep-khai-bao/10-06-lab-viet-dts-bc9a130f.mp4","durationSec":496.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"93d63fa44e77afa8","etag":"8b24f80953dcc42201f24a1365632580","kichThuoc":56331907,"giay":501,"goc":1796423895757,"noiDung":"425821a20c347709"},
       "parts": [
         {"t":0,"den":81.11,"ten":"Chào · Lab 10 · Bìa Lab 10"},
         {"t":81.11,"den":162.4,"ten":"Nhiệm vụ · Module thật — và lỗi TS7016"},
@@ -819,7 +819,7 @@
         {"t":485.71,"vi":"Bài sau mở Chương 11: gõ kiểu một backend Node và Express, nơi các khai báo này gặp một framework thật."}
       ]
     },
-    "typescript-11-1-express-handlers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-01-express-request-response-90669d3f.mp4","durationSec":179.51,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-11-1-express-handlers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-01-express-request-response-90669d3f.mp4","durationSec":179.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8ae49aeb0c030466","etag":"737218dee2c3e22760ce5dd57b530da3","kichThuoc":31332665,"giay":185,"goc":1796422309538,"noiDung":"62219a5e1311fcc5"},
       "parts": [
         {"t":0,"den":61.37,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":61.37,"den":111.84,"ten":"Một handler với params có kiểu"},
@@ -847,7 +847,7 @@
         {"t":169.41,"vi":"Tiếp, bài 11.2: gõ kiểu response, để res chấm json được kiểm với dáng route hứa gửi."}
       ]
     },
-    "typescript-11-2-typed-responses": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-02-typed-responses-2fe7f639.mp4","durationSec":153.53,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-11-2-typed-responses": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-02-typed-responses-2fe7f639.mp4","durationSec":153.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"45f199ddb8c95dc7","etag":"2e3d0de31e170bdef05384b23076194c","kichThuoc":29385700,"giay":159,"goc":1796422776262,"noiDung":"859c8f590ec28386"},
       "parts": [
         {"t":0,"den":47.69,"ten":"Bìa bài · res.json kiểm dáng"},
         {"t":47.69,"den":94.08,"ten":"Một trường sai kiểu bị từ chối"},
@@ -874,7 +874,7 @@
         {"t":140.63,"vi":"Tiếp, bài 11.3: envelope API, một kiểu kết quả hoặc là thành công có data hoặc là thất bại có error, để client buộc phải xử lý cả hai."}
       ]
     },
-    "typescript-11-3-api-envelope-errors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-03-api-result-envelope-f1b55d7d.mp4","durationSec":162.14,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-11-3-api-envelope-errors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-03-api-result-envelope-f1b55d7d.mp4","durationSec":162.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a5d3fc7e98c65bac","etag":"bbd7b46cbc92dbb9e7108421299cf69f","kichThuoc":31079396,"giay":167,"goc":1796422585416,"noiDung":"8f4140807cc65a7d"},
       "parts": [
         {"t":0,"den":55.16,"ten":"Bìa bài · ApiResult: ok với data, hoặc một error"},
         {"t":55.16,"den":103.29,"ten":"Bạn không đọc được data mà không kiểm · Lỗi cũng có kiểu"},
@@ -901,7 +901,7 @@
         {"t":150.29,"vi":"Tiếp, bài 11.4: tầng service và config, một config chỉ đọc dựng một lần, và một service trả một envelope thay vì ném."}
       ]
     },
-    "typescript-11-4-services-and-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-04-services-config-102ac342.mp4","durationSec":166.42,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-11-4-services-and-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-04-services-config-102ac342.mp4","durationSec":166.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"751396aaa5587671","etag":"f5da1ea0256be0f16ed6f1c0d0f4998f","kichThuoc":30325069,"giay":172,"goc":1796422706811,"noiDung":"de48afa470c17a95"},
       "parts": [
         {"t":0,"den":55.34,"ten":"Bìa bài · Một config chỉ-đọc, dựng một lần"},
         {"t":55.34,"den":107.37,"ten":"Chỉ-đọc nghĩa là nó không trôi"},
@@ -928,7 +928,7 @@
         {"t":153.18,"vi":"Tiếp là Lab 11: một handler POST bookings có kiểu, một body CreateBooking đã kiểm, một response ApiResult của Booking, và một lỗi có kiểu."}
       ]
     },
-    "typescript-11-6-lab-handler-co-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-06-lab-handler-co-kieu-c7876a11.mp4","durationSec":481.26,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-11-6-lab-handler-co-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/11-go-kieu-node-express/11-06-lab-handler-co-kieu-c7876a11.mp4","durationSec":481.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7cf84d1986eb1b8e","etag":"602cf45c13dacb77f09c5464112a3d88","kichThuoc":59854869,"giay":487,"goc":1796424395069,"noiDung":"aa4eb27203fc4cc3"},
       "parts": [
         {"t":0,"den":88.87,"ten":"Chào · Lab 11 · Bìa Lab 11"},
         {"t":88.87,"den":171.52,"ten":"Nhiệm vụ · Bản stub — gọi thử thật"},
@@ -1008,7 +1008,7 @@
         {"t":472.45,"vi":"Bài sau mở Chương 12: gõ kiểu React, nơi cùng các model này đi sang phía giao diện."}
       ]
     },
-    "typescript-12-1-components-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-01-typing-props-b54d3b78.mp4","durationSec":172.34,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-12-1-components-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-01-typing-props-b54d3b78.mp4","durationSec":172.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"51d485018ce582c7","etag":"94b704afff366f1aab5e8da9aa4b5dfb","kichThuoc":31002044,"giay":178,"goc":1796422828512,"noiDung":"da67c5092a333a6f"},
       "parts": [
         {"t":0,"den":61.25,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":61.25,"den":109.77,"ten":"Một component là một hàm của props có kiểu"},
@@ -1036,7 +1036,7 @@
         {"t":160.57,"vi":"Tiếp, bài 12.2: hook, useState suy ra state và gõ kiểu setter, và một state nullable buộc bạn xử lý chưa tải xong."}
       ]
     },
-    "typescript-12-2-hooks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-02-typing-hooks-047ea5a6.mp4","durationSec":167.18,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-12-2-hooks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-02-typing-hooks-047ea5a6.mp4","durationSec":167.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"65e057c1d79faad9","etag":"d7639ed32ac85d9f2c7ae0c52ab03978","kichThuoc":30234997,"giay":172,"goc":1796423075446,"noiDung":"096128a791f96ac2"},
       "parts": [
         {"t":0,"den":46.29,"ten":"Bìa bài · Hook là hàm generic"},
         {"t":46.29,"den":103.17,"ten":"useState suy ra, và setter cũng được kiểm"},
@@ -1064,7 +1064,7 @@
         {"t":154.47,"vi":"Tiếp, bài 12.3: sự kiện, target chấm value là một string có kiểu, cùng bài học với params Express, giờ trên DOM."}
       ]
     },
-    "typescript-12-3-events": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-03-typing-events-bc29405f.mp4","durationSec":153.71,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-12-3-events": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-03-typing-events-bc29405f.mp4","durationSec":153.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"487f705314ce172f","etag":"c520d710d8df023076e0bbb5a6b14868","kichThuoc":30280377,"giay":159,"goc":1796423167460,"noiDung":"44c6ca59bf3dfd8a"},
       "parts": [
         {"t":0,"den":48.87,"ten":"Bìa bài · Một change handler: target.value là một string"},
         {"t":48.87,"den":83.38,"ten":"Sự kiện có kiểu từ chối một lần đọc sai"},
@@ -1092,7 +1092,7 @@
         {"t":142.57,"vi":"Tiếp, bài 12.4: một context có kiểu buộc phép kiểm không provider, và một component generic thích ứng với mọi dữ liệu."}
       ]
     },
-    "typescript-12-4-context-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-04-context-generics-2962d160.mp4","durationSec":172.75,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-12-4-context-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-04-context-generics-2962d160.mp4","durationSec":172.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a5b29acf27f45e6","etag":"8c32daa301bb53997413c2661ee32726","kichThuoc":32019663,"giay":178,"goc":1796422937793,"noiDung":"796d136b5be9b7b5"},
       "parts": [
         {"t":0,"den":55.44,"ten":"Bìa bài · Một context có kiểu buộc phép kiểm null"},
         {"t":55.44,"den":107.44,"ten":"Hook guard trả về một giá trị không null"},
@@ -1120,7 +1120,7 @@
         {"t":166.37,"vi":"Tiếp: Lab 12, một BookingForm có kiểu."}
       ]
     },
-    "typescript-12-6-lab-form-co-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-06-lab-form-co-kieu-a8740293.mp4","durationSec":480.15,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-12-6-lab-form-co-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/12-go-kieu-react/12-06-lab-form-co-kieu-a8740293.mp4","durationSec":480.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"049186ce56ed36da","etag":"fdd943c05bf624f09a843f36ec46c797","kichThuoc":56892997,"giay":485,"goc":1796423853750,"noiDung":"c4c0b29f011cb66c"},
       "parts": [
         {"t":0,"den":82.54,"ten":"Chào · Lab 12 · Bìa Lab 12"},
         {"t":82.54,"den":182.9,"ten":"Dữ liệu đi qua form — mỗi chặng một kiểu · Nhiệm vụ"},
@@ -1197,7 +1197,7 @@
         {"t":471.16,"vi":"Bài sau mở Chương 13: vì sao kiểu thôi chưa đủ, và phải kiểm dữ liệu lúc chạy bằng Zod."}
       ]
     },
-    "typescript-13-1-boundary-zod": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-01-why-runtime-validation-daf4b7aa.mp4","durationSec":172.57,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-13-1-boundary-zod": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-01-why-runtime-validation-daf4b7aa.mp4","durationSec":172.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b1f706ab8b304eb2","etag":"0121fdafb1bced25a6c839878986468b","kichThuoc":32318595,"giay":178,"goc":1796423345730,"noiDung":"144df613000c8b37"},
       "parts": [
         {"t":0,"den":64.34,"ten":"Bìa bài · Một schema validate và suy ra"},
         {"t":64.34,"den":110.76,"ten":"Kiểu suy ra có đúng các trường schema"},
@@ -1225,7 +1225,7 @@
         {"t":160.15,"vi":"Tiếp, bài 13.2: parse ném, nhưng safeParse trả một kết quả discriminated bạn thu hẹp, union của Chương 5, áp cho validate."}
       ]
     },
-    "typescript-13-2-parse-safeparse": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-02-parse-vs-safeparse-b62344c0.mp4","durationSec":156.84,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-13-2-parse-safeparse": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-02-parse-vs-safeparse-b62344c0.mp4","durationSec":156.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3270a672adbf0630","etag":"ad3b6e592bad687d4803c299f55d3fec","kichThuoc":29775436,"giay":162,"goc":1796423437704,"noiDung":"350f9838d2019e7b"},
       "parts": [
         {"t":0,"den":53.57,"ten":"Bìa bài · safeParse trả một kết quả discriminated"},
         {"t":53.57,"den":102.01,"ten":"Bạn không đọc được data mà không kiểm"},
@@ -1253,7 +1253,7 @@
         {"t":147.19,"vi":"Tiếp, bài 13.3: định nghĩa schema một lần và suy kiểu từ nó, để một bản chép tay không bao giờ trôi."}
       ]
     },
-    "typescript-13-3-schema-source-of-truth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-03-single-source-of-truth-87dd8ef2.mp4","durationSec":163.22,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-13-3-schema-source-of-truth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-03-single-source-of-truth-87dd8ef2.mp4","durationSec":163.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"239aa9bb88c39f8d","etag":"54bd2874ede3e3b1b7901caa63aeee74","kichThuoc":31467808,"giay":168,"goc":1796423736097,"noiDung":"273797b6e2b3791e"},
       "parts": [
         {"t":0,"den":54.27,"ten":"Bìa bài · Suy kiểu ra, đừng chép nó"},
         {"t":54.27,"den":105.5,"ten":"Một bản chép tay trôi dạt · Kiểu được tính không thể trôi"},
@@ -1282,7 +1282,7 @@
         {"t":152.37,"vi":"Tiếp, bài 13.4: Prisma sinh kiểu cho các model CSDL của bạn, người anh em phía máy chủ của Zod ở biên."}
       ]
     },
-    "typescript-13-4-types-from-prisma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-04-types-from-prisma-76a93cf0.mp4","durationSec":164.16,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-13-4-types-from-prisma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-04-types-from-prisma-76a93cf0.mp4","durationSec":164.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4f71649e9773c468","etag":"483754aaad9462317a3db718b2ac7aa6","kichThuoc":31565843,"giay":169,"goc":1796423502955,"noiDung":"b2ae3084eef04a90"},
       "parts": [
         {"t":0,"den":52.9,"ten":"Bìa bài · Kiểu sinh mô tả model"},
         {"t":52.9,"den":104.66,"ten":"Bạn không tạo được một trường server sở hữu"},
@@ -1311,7 +1311,7 @@
         {"t":157.16,"vi":"Tiếp: Lab 13, một schema là nguồn sự thật duy nhất."}
       ]
     },
-    "typescript-13-6-lab-schema-nguon-su-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-06-lab-schema-nguon-su-that-38476aae.mp4","durationSec":473.14,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-13-6-lab-schema-nguon-su-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/13-validate-runtime-zod-prisma/13-06-lab-schema-nguon-su-that-38476aae.mp4","durationSec":473.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a63cc573d8285a1","etag":"8e9f37c1a551c078334d1eaa8ec4486a","kichThuoc":55102722,"giay":478,"goc":1796425597813,"noiDung":"62d917d6ac03f214"},
       "parts": [
         {"t":0,"den":95.11,"ten":"Chào · Lab 13 · Bìa Lab 13"},
         {"t":95.11,"den":182.54,"ten":"Nhiệm vụ · Bản stub — một biên không phải biên"},
@@ -1392,7 +1392,7 @@
         {"t":463.57,"vi":"Bài sau mở Chương 14: class và decorator, và một BookingService đứng trên repository."}
       ]
     },
-    "typescript-14-1-classes-access": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-01-classes-fields-7539a567.mp4","durationSec":151.08,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-14-1-classes-access": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-01-classes-fields-7539a567.mp4","durationSec":151.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1050dc8922a95459","etag":"7986ad5f8f0e779065f7c6cf38402ce3","kichThuoc":27294978,"giay":156,"goc":1796424062027,"noiDung":"cca4753767b2b64d"},
       "parts": [
         {"t":0,"den":49.53,"ten":"Bìa bài · Một class gom dữ liệu và thao tác"},
         {"t":49.53,"den":96,"ten":"private giấu phần trong"},
@@ -1419,7 +1419,7 @@
         {"t":139.48,"vi":"Tiếp, bài 14.2: abstract class đặt tên một dáng mà lớp con phải điền, và implements kiểm một class với một interface."}
       ]
     },
-    "typescript-14-2-abstract-implements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-02-abstract-implements-1810dfc5.mp4","durationSec":156.18,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-14-2-abstract-implements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-02-abstract-implements-1810dfc5.mp4","durationSec":156.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b3bb4e6fb68244c2","etag":"2de4ae5788bcbd186aebff35e87c2192","kichThuoc":29299437,"giay":161,"goc":1796423972717,"noiDung":"32b60d6cf899f14b"},
       "parts": [
         {"t":0,"den":47.63,"ten":"Bìa bài · Một abstract class đặt tên dáng"},
         {"t":47.63,"den":99.39,"ten":"Một abstract class không dựng được"},
@@ -1446,7 +1446,7 @@
         {"t":146.37,"vi":"Tiếp, bài 14.3: dấu thăng private là một trường chính ngôn ngữ giấu lúc chạy, mạnh hơn private lúc biên dịch."}
       ]
     },
-    "typescript-14-3-hash-private-static": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-03-private-getters-static-7faceb65.mp4","durationSec":152.5,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-14-3-hash-private-static": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-03-private-getters-static-7faceb65.mp4","durationSec":152.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f654c0dfcb6ccc6e","etag":"51cf5a262c564a564b264b44f85bbb1a","kichThuoc":27685977,"giay":158,"goc":1796424001273,"noiDung":"ec3509600001dafd"},
       "parts": [
         {"t":0,"den":51.88,"ten":"Bìa bài · Dấu thăng private được ép lúc chạy"},
         {"t":51.88,"den":100.8,"ten":"Dấu thăng private không đọc được từ ngoài"},
@@ -1473,7 +1473,7 @@
         {"t":141,"vi":"Tiếp, bài 14.4: decorator, một hàm bọc một method hay class, tính năng class cuối và một chuẩn TC39."}
       ]
     },
-    "typescript-14-4-decorators": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-04-decorators-8fda14ec.mp4","durationSec":162.52,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-14-4-decorators": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-04-decorators-8fda14ec.mp4","durationSec":162.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ed127568842d3fb2","etag":"2afcbadf12a32693e502bd59c0097ed8","kichThuoc":27776495,"giay":168,"goc":1796424079753,"noiDung":"be4c352523b714e0"},
       "parts": [
         {"t":0,"den":56.69,"ten":"Bìa bài · Một method decorator bọc method"},
         {"t":56.69,"den":110.09,"ten":"Sai đích là một lỗi biên dịch · Context gõ kiểu cái đích"},
@@ -1500,7 +1500,7 @@
         {"t":155.66,"vi":"Tiếp: Lab 14, một service trên một repo abstract."}
       ]
     },
-    "typescript-14-6-lab-service-repo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-06-lab-service-repo-e6895cfa.mp4","durationSec":525.02,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-14-6-lab-service-repo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/14-class-decorator/14-06-lab-service-repo-e6895cfa.mp4","durationSec":525.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6fd0719ec8aaf0d4","etag":"e586f0fed9320354259d9d884909eac8","kichThuoc":59168463,"giay":530,"goc":1796425757582,"noiDung":"0c269883d11fc70c"},
       "parts": [
         {"t":0,"den":87.26,"ten":"Chào · Lab 14 · Bìa Lab 14"},
         {"t":87.26,"den":181.58,"ten":"Nhiệm vụ · Bản stub — một service không có ranh giới"},
@@ -1583,7 +1583,7 @@
         {"t":516.34,"vi":"Bài sau mở Chương 15: hiệu năng build, làm tsc chạy nhanh trên dự án lớn."}
       ]
     },
-    "typescript-15-1-where-time-goes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-01-build-pipeline-2da977b8.mp4","durationSec":159.39,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-15-1-where-time-goes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-01-build-pipeline-2da977b8.mp4","durationSec":159.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"04068820a38b60a8","etag":"0388129ea363a41c7c1a0859e677a9bf","kichThuoc":27149646,"giay":165,"goc":1796424631358,"noiDung":"09c4ee47b5fef852"},
       "parts": [
         {"t":0,"den":55.75,"ten":"Bìa bài · Tắt skipLibCheck: .d.ts của dependency lộ ra"},
         {"t":55.75,"den":103.05,"ten":"Bật skipLibCheck: .d.ts bị bỏ qua"},
@@ -1611,7 +1611,7 @@
         {"t":150.17,"vi":"Tiếp, bài 15.2: chỉ build thứ đã đổi với incremental build và project references."}
       ]
     },
-    "typescript-15-2-incremental-references": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-02-incremental-references-3d9fbfc4.mp4","durationSec":140,"nguonCau":"thoigian","nguonPhan":"canh",
+    "typescript-15-2-incremental-references": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-02-incremental-references-3d9fbfc4.mp4","durationSec":140,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"62f44785cacb929a","etag":"4bf981b10820660dffa0a686c12d72cf","kichThuoc":29792010,"giay":145,"goc":1795615293250,"noiDung":"2e28911db2f803a0"},
       "parts": [
         {"t":0,"den":48.68,"ten":"Bìa bài · Build đầu làm việc"},
         {"t":48.68,"den":92.91,"ten":"Build thứ hai gần như tức thời"},
@@ -1638,7 +1638,7 @@
         {"t":127.49,"vi":"Tiếp, bài 15.3: tách kiểm kiểu, chậm, toàn chương trình, khỏi transpile, nhanh, từng tệp, nên vòng dev của bạn không chờ bộ kiểm."}
       ]
     },
-    "typescript-15-3-isolated-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-03-isolated-modules-2b77dd0a.mp4","durationSec":167.45,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-15-3-isolated-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-03-isolated-modules-2b77dd0a.mp4","durationSec":167.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4e4e2ac2db6533a4","etag":"6f0fcbd06889289a4428f0691bcdec24","kichThuoc":28452626,"giay":173,"goc":1796424601641,"noiDung":"5fc8551bbc3abd08"},
       "parts": [
         {"t":0,"den":59.14,"ten":"Bìa bài · Một transpiler từng tệp mù qua các tệp"},
         {"t":59.14,"den":111.18,"ten":"export type làm ý định rõ ràng · Hai việc, tách ra"},
@@ -1665,7 +1665,7 @@
         {"t":157.61,"vi":"Tiếp, bài 15.4: cùng ý tưởng trên import; import type giữ một kiểu ra hẳn ngoài đồ thị module."}
       ]
     },
-    "typescript-15-4-import-type": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-04-trimming-the-graph-e2a9df51.mp4","durationSec":158.49,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-15-4-import-type": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-04-trimming-the-graph-e2a9df51.mp4","durationSec":158.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"81eb05eb5e9490a6","etag":"17cd3c98e7c543a11083eb840fc0018c","kichThuoc":27352137,"giay":164,"goc":1796424544730,"noiDung":"f24006b99d7145d6"},
       "parts": [
         {"t":0,"den":53.83,"ten":"Bìa bài · Một value import của một kiểu bị từ chối"},
         {"t":53.83,"den":100.73,"ten":"import type bị xoá · Đồ thị nhỏ hơn, mọi thứ nhanh hơn"},
@@ -1692,7 +1692,7 @@
         {"t":151.37,"vi":"Tiếp: Lab 15, một module biên sẵn sàng transpile."}
       ]
     },
-    "typescript-15-6-lab-bien-transpile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-06-lab-bien-transpile-53f69cde.mp4","durationSec":483.97,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-15-6-lab-bien-transpile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/15-hieu-nang-build/15-06-lab-bien-transpile-53f69cde.mp4","durationSec":483.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e62fc17d8047d24e","etag":"5dcd612fd33e334d4587f854d679cd9a","kichThuoc":54232385,"giay":489,"goc":1796425360040,"noiDung":"f8001af19f028d34"},
       "parts": [
         {"t":0,"den":97.02,"ten":"Chào · Lab 15 · Bìa Lab 15"},
         {"t":97.02,"den":187.67,"ten":"Nhiệm vụ · Bản stub — không build, cũng không chạy"},
@@ -1778,7 +1778,7 @@
         {"t":474.77,"vi":"Bài sau mở Chương 16: làm cho trạng thái sai không thể biểu diễn được, rồi tới dự án cuối khoá."}
       ]
     },
-    "typescript-16-1-illegal-states": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-01-make-illegal-states-unrepresentable-9261b44a.mp4","durationSec":163.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "typescript-16-1-illegal-states": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-01-make-illegal-states-unrepresentable-9261b44a.mp4","durationSec":163.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fff6965114dec5ac","etag":"263634c3454a299e2123005a19d211bf","kichThuoc":34574340,"giay":168,"goc":1795615796650,"noiDung":"de31e19cd26c7be9"},
       "parts": [
         {"t":0,"den":51.88,"ten":"Bìa bài · Một branded type: không phải mọi string"},
         {"t":51.88,"den":99.98,"ten":"Một string thường bị từ chối"},
@@ -1805,7 +1805,7 @@
         {"t":151.27,"vi":"Tiếp, bài 16.2: ba kiểu đặc biệt, any không an toàn, unknown an toàn, never bất khả, và khi nào mỗi cái thuộc về."}
       ]
     },
-    "typescript-16-2-any-unknown-never": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-02-any-unknown-never-fcb68d6f.mp4","durationSec":163.35,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-16-2-any-unknown-never": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-02-any-unknown-never-fcb68d6f.mp4","durationSec":163.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c737c054f64a6fc","etag":"da04ecac3bb603a243e1a9bbe96aa58c","kichThuoc":28895084,"giay":169,"goc":1796424655889,"noiDung":"cb01f282adaed5c5"},
       "parts": [
         {"t":0,"den":53.64,"ten":"Bìa bài · unknown: nhận gì cũng được, rồi thu hẹp"},
         {"t":53.64,"den":104.71,"ten":"never: phép kiểm vét cạn · any: công tắc bạn hiếm khi tắt"},
@@ -1833,7 +1833,7 @@
         {"t":151.4,"vi":"Tiếp, bài 16.3: kiểu sống ở đâu, type so với interface, barrel file, và cách tổ chức chúng trong một codebase lớn dần."}
       ]
     },
-    "typescript-16-3-organizing-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-03-organizing-types-92d7f11d.mp4","durationSec":160.44,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-16-3-organizing-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-03-organizing-types-92d7f11d.mp4","durationSec":160.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"34a79c4a9fa46745","etag":"89206a8930ffe6868b7ea0b6cf790f57","kichThuoc":27654829,"giay":166,"goc":1796424900835,"noiDung":"09a9b8f85b1824a4"},
       "parts": [
         {"t":0,"den":52.15,"ten":"Bìa bài · type so với interface: khai lại"},
         {"t":52.15,"den":103.55,"ten":"interface: khai báo gộp · Kiểu sống ở đâu"},
@@ -1860,7 +1860,7 @@
         {"t":148.96,"vi":"Tiếp, bài 16.4: bức tranh toàn cảnh, thói quen của mọi chương khớp vào một codebase type-driven ra sao, và đi đâu sau khoá này."}
       ]
     },
-    "typescript-16-4-whole-picture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-04-the-whole-picture-024534b9.mp4","durationSec":159.14,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-16-4-whole-picture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-04-the-whole-picture-024534b9.mp4","durationSec":159.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e8d09ebd113545a","etag":"c14fa3c800a575a48859ea18d9450c91","kichThuoc":29321467,"giay":164,"goc":1796425008759,"noiDung":"5a2cefe6ed0a40df"},
       "parts": [
         {"t":0,"den":47.04,"ten":"Bìa bài · Mọi thói quen, trong một lát"},
         {"t":47.04,"den":96.43,"ten":"discriminant vẫn làm việc"},
@@ -1888,7 +1888,7 @@
         {"t":148.49,"vi":"Tiếp: Dự án cuối khoá, lắp LabFlow TS full-stack và chấm nó trên thang 100, capstone và mảnh hồ sơ của bạn."}
       ]
     },
-    "typescript-16-6-du-an-cuoi-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-06-du-an-cuoi-khoa-b9e06b6f.mp4","durationSec":620.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "typescript-16-6-du-an-cuoi-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/16-kien-truc-type-driven/16-06-du-an-cuoi-khoa-b9e06b6f.mp4","durationSec":620.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e13dcfb286759c33","etag":"71122e54893e6baa8d9aa5f364379fe3","kichThuoc":68669383,"giay":626,"goc":1795617192508,"noiDung":"cdebe30948605185"},
       "parts": [
         {"t":0,"den":92.5,"ten":"Chào · Dự án cuối khoá · Bìa dự án"},
         {"t":92.5,"den":187.53,"ten":"Bên trong dự án · Chấm trên thang một trăm"},
@@ -1973,7 +1973,7 @@
         {"t":611.77,"vi":"Rồi làm quiz Chương 16 để khép lại khoá học. Cảm ơn bạn đã đi cùng mình tới tận đây."}
       ]
     },
-    "typescript-2-1-primitive": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-01-primitive-chu-thich-strict-null-b564ce66.mp4","durationSec":277.56,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-2-1-primitive": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-01-primitive-chu-thich-strict-null-b564ce66.mp4","durationSec":277.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b0f4bcfc3aaed1ec","etag":"c3b6ec0a10c65eb0d89cd474d65e21a2","kichThuoc":67784238,"giay":283,"goc":1796425384000,"noiDung":"dbcde0c8ea2c48de"},
       "parts": [
         {"t":0,"den":72.12,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":72.12,"den":134.37,"ten":"Chú thích & string viết thường · Ba sự thật về số"},
@@ -2022,7 +2022,7 @@
         {"t":270.74,"vi":"Bài sau: mảng, tuple và readonly cho lịch phòng."}
       ]
     },
-    "typescript-2-2-mang-tuple": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-02-mang-tuple-readonly-d43959ac.mp4","durationSec":259.19,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-2-2-mang-tuple": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-02-mang-tuple-readonly-d43959ac.mp4","durationSec":259.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"51c0d31bd979ac80","etag":"4d0b3912160c3e881e037b799d1d5e7c","kichThuoc":67038404,"giay":264,"goc":1796426073247,"noiDung":"72466dd3121e146a"},
       "parts": [
         {"t":0,"den":62.84,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":62.84,"den":124.81,"ten":"readonly: lời hứa vào kiểu · Trả về mảng mới"},
@@ -2068,7 +2068,7 @@
         {"t":252.95,"vi":"Bài sau: unknown, never và void."}
       ]
     },
-    "typescript-2-3-kieu-dac-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-03-any-unknown-never-void-69a0ce9c.mp4","durationSec":257.26,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-2-3-kieu-dac-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-03-any-unknown-never-void-69a0ce9c.mp4","durationSec":257.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3915babce4892948","etag":"d101264e1ea512fa783cc6e6c4ffed31","kichThuoc":59743826,"giay":263,"goc":1796425365385,"noiDung":"4fb45eea4bfd955a"},
       "parts": [
         {"t":0,"den":68.27,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":68.27,"den":132.77,"ten":"Ba lỗi nói điều gì · void: không có gì để dùng"},
@@ -2114,7 +2114,7 @@
         {"t":251.11,"vi":"Bài sau: literal types và as const."}
       ]
     },
-    "typescript-2-4-literal-as-const": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-04-literal-as-const-3d8fbd22.mp4","durationSec":259.75,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-2-4-literal-as-const": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-04-literal-as-const-3d8fbd22.mp4","durationSec":259.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dea7d2941d1158d4","etag":"51c6b11a15d92f87d86f2bc00b5afd96","kichThuoc":57989454,"giay":265,"goc":1796425504986,"noiDung":"4dfe9b1b8f2b99fc"},
       "parts": [
         {"t":0,"den":64.78,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":64.78,"den":127.65,"ten":"Bug: danh sách chép tay · Một nguồn sự thật"},
@@ -2160,7 +2160,7 @@
         {"t":254.95,"vi":"Lab 2 ráp các mảnh này lại với nhau."}
       ]
     },
-    "typescript-2-6-lab-lich-phong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-06-lab-lich-phong-cac240eb.mp4","durationSec":553.93,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-2-6-lab-lich-phong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/02-he-kieu-co-ban/02-06-lab-lich-phong-cac240eb.mp4","durationSec":553.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8e43556f8b90239b","etag":"de5e7a0c73ee4438d7294a6fa6a6497f","kichThuoc":81901330,"giay":559,"goc":1796426349769,"noiDung":"1613bd5959c77c74"},
       "parts": [
         {"t":0,"den":103.99,"ten":"Chào · Lab 2 · Bìa Lab 2"},
         {"t":103.99,"den":182.21,"ten":"Bật strict: mười lỗi, hai nhóm · Mảng thường và tuple"},
@@ -2256,7 +2256,7 @@
         {"t":546.33,"vi":"Bài sau mở Chương 3, Hàm: gõ kiểu tham số và giá trị trả về."}
       ]
     },
-    "typescript-3-1-tham-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-01-go-kieu-tham-so-0bbd2c23.mp4","durationSec":251,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-3-1-tham-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-01-go-kieu-tham-so-0bbd2c23.mp4","durationSec":251,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"606cebd1ac58b82f","etag":"889dc8a084057df5994c961bcbed2b08","kichThuoc":58181423,"giay":256,"goc":1796425921482,"noiDung":"9e90e73a1e4753e3"},
       "parts": [
         {"t":0,"den":61.24,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":61.24,"den":122.3,"ten":"TypeScript đếm: mặc định bắt buộc"},
@@ -2302,7 +2302,7 @@
         {"t":245.98,"vi":"Bài sau: hàm như một giá trị."}
       ]
     },
-    "typescript-3-2-callback": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-02-ham-la-gia-tri-3497106a.mp4","durationSec":251.85,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-3-2-callback": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-02-ham-la-gia-tri-3497106a.mp4","durationSec":251.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"46204ddf6ed0f593","etag":"6954322d1c2fe072c78229255e67eb01","kichThuoc":56919846,"giay":257,"goc":1796426216128,"noiDung":"6a7a62cee2a555d8"},
       "parts": [
         {"t":0,"den":67.66,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":67.66,"den":126.87,"ten":"Kiểu hàm: đặt tên cho hình dạng luật"},
@@ -2348,7 +2348,7 @@
         {"t":247.7,"vi":"Lab 3 ráp tất cả lại."}
       ]
     },
-    "typescript-3-3-overload-void": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-03-overload-void-7a9fff5a.mp4","durationSec":241.47,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-3-3-overload-void": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-03-overload-void-7a9fff5a.mp4","durationSec":241.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eddf50a3c13d69e7","etag":"b973914ee4dd2f6962fb8d7b1041a3e4","kichThuoc":59182439,"giay":247,"goc":1796426301595,"noiDung":"740e814a792c9779"},
       "parts": [
         {"t":0,"den":64.89,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":64.89,"den":125.65,"ten":"Overload: hai chữ ký, một cài đặt"},
@@ -2394,7 +2394,7 @@
         {"t":237.08,"vi":"Một luật lint bắt phần còn lại."}
       ]
     },
-    "typescript-3-4-this": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-04-this-tham-so-an-34bbecfd.mp4","durationSec":250.9,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-3-4-this": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-04-this-tham-so-an-34bbecfd.mp4","durationSec":250.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ea50584a0e4e4bbc","etag":"2ec359eb5882ed1ec08e364c55da8cb4","kichThuoc":58062065,"giay":256,"goc":1796426499000,"noiDung":"e0789eb49c8f5b31"},
       "parts": [
         {"t":0,"den":65.3,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":65.3,"den":126.6,"ten":"Tách method ra khỏi object · this do cách gọi quyết định"},
@@ -2440,7 +2440,7 @@
         {"t":241.88,"vi":"Và nếu từ Java sang: một method tham chiếu vẫn gắn object, còn validator chấm run thì không."}
       ]
     },
-    "typescript-3-6-lab-luat-dat-phong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-06-lab-luat-dat-phong-7a7e35cf.mp4","durationSec":500.9,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-3-6-lab-luat-dat-phong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/03-ham/03-06-lab-luat-dat-phong-7a7e35cf.mp4","durationSec":500.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f0f4851b2ab12dc3","etag":"879e86e92ba69b77c106ec0a97c4b496","kichThuoc":71698555,"giay":506,"goc":1796426868929,"noiDung":"beefe814b6d6643a"},
       "parts": [
         {"t":0,"den":107.05,"ten":"Chào · Lab 3 · Bìa Lab 3"},
         {"t":107.05,"den":191.19,"ten":"Function và Rule — hai cái ổ cắm"},
@@ -2524,7 +2524,7 @@
         {"t":492.25,"vi":"Bài sau mở Chương 4: dáng của object, trường bắt buộc, tuỳ chọn và chỉ đọc."}
       ]
     },
-    "typescript-4-1-dang-object": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-01-dang-object-2fc6d7e0.mp4","durationSec":267.57,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-4-1-dang-object": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-01-dang-object-2fc6d7e0.mp4","durationSec":267.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef3601dd2b93ea83","etag":"22fefa7c8f9e609dc275f4e5767e5edc","kichThuoc":62269375,"giay":273,"goc":1796426462227,"noiDung":"e95c64f3aa5113b6"},
       "parts": [
         {"t":0,"den":68.49,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":68.49,"den":139.58,"ten":"Mô tả dáng một lần, đặt tên"},
@@ -2570,7 +2570,7 @@
         {"t":262.17,"vi":"Bài sau: interface so với type."}
       ]
     },
-    "typescript-4-2-interface-vs-type": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-02-interface-vs-type-478b8ada.mp4","durationSec":249.93,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-4-2-interface-vs-type": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-02-interface-vs-type-478b8ada.mp4","durationSec":249.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"275f44a114ddc37f","etag":"29ef7b356e19275abe82abd048b4f147","kichThuoc":54012129,"giay":255,"goc":1796426484671,"noiDung":"1ca8661b03153fad"},
       "parts": [
         {"t":0,"den":64.41,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":64.41,"den":123.92,"ten":"Khác biệt 1 — interface cùng tên gộp"},
@@ -2616,7 +2616,7 @@
         {"t":242.57,"vi":"Bài sau: dựng dáng lớn từ dáng nhỏ bằng extends và intersection."}
       ]
     },
-    "typescript-4-3-extends-intersection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-03-extends-intersection-5ac1473a.mp4","durationSec":219.77,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-4-3-extends-intersection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-03-extends-intersection-5ac1473a.mp4","durationSec":219.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"347713667e5509c3","etag":"339e3e45888137e5b9c061d065f3b4bf","kichThuoc":52748326,"giay":225,"goc":1796427286313,"noiDung":"68f0107712ac7bb6"},
       "parts": [
         {"t":0,"den":62.79,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":62.79,"den":109.65,"ten":"extends mang theo những gì"},
@@ -2659,7 +2659,7 @@
         {"t":214.66,"vi":"Bài sau: từ điển và Record."}
       ]
     },
-    "typescript-4-4-index-record": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-04-index-record-6575bf29.mp4","durationSec":221.63,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-4-4-index-record": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-04-index-record-6575bf29.mp4","durationSec":221.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12155c790cd13ba6","etag":"562bab8dda2a16b9fa60abf1acd76eab","kichThuoc":50609676,"giay":227,"goc":1796426972326,"noiDung":"092fe53778b4082e"},
       "parts": [
         {"t":0,"den":61.46,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":61.46,"den":120.78,"ten":"Index signature: khoá chuỗi nào cũng được"},
@@ -2702,7 +2702,7 @@
         {"t":214.06,"vi":"Tiếp theo: Lab 4, nơi cả Chương 4 thành mô hình dữ liệu của LabFlow."}
       ]
     },
-    "typescript-4-6-lab-mo-hinh-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-06-lab-mo-hinh-du-lieu-8943c787.mp4","durationSec":501.57,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-4-6-lab-mo-hinh-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/04-object-interface-type-alias/04-06-lab-mo-hinh-du-lieu-8943c787.mp4","durationSec":501.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a71bd57fbe32de5","etag":"91ba894e838ae265a8f0d94ae08e0ec0","kichThuoc":75973205,"giay":507,"goc":1796427842561,"noiDung":"c788a9ad490eb1dd"},
       "parts": [
         {"t":0,"den":99.29,"ten":"Chào · Lab 4 · Bìa Lab 4"},
         {"t":99.29,"den":196.76,"ten":"Kiểu là cái rây · Hợp lệ không có nghĩa là chính xác"},
@@ -2784,7 +2784,7 @@
         {"t":495.54,"vi":"Bài sau mở Chương 5: union và thu hẹp kiểu."}
       ]
     },
-    "typescript-5-1-union-narrowing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-01-union-thu-hep-c093c77c.mp4","durationSec":229.85,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-5-1-union-narrowing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-01-union-thu-hep-c093c77c.mp4","durationSec":229.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eee5619e53cc0aa5","etag":"e68d774f4725aa07d0aa20bd2123bdcf","kichThuoc":45686164,"giay":235,"goc":1796427248641,"noiDung":"34d10ed92329f24c"},
       "parts": [
         {"t":0,"den":51.34,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":51.34,"den":119.92,"ten":"JavaScript: một hàm, hai dáng"},
@@ -2824,7 +2824,7 @@
         {"t":218.45,"vi":"Tiếp, bài 5.2: thu hẹp theo giá trị — SlotResult theo nhãn ok, một switch không cần default, in và instanceof."}
       ]
     },
-    "typescript-5-2-literal-union": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-02-thu-hep-gia-tri-060e9904.mp4","durationSec":236.06,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-5-2-literal-union": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-02-thu-hep-gia-tri-060e9904.mp4","durationSec":236.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"31e91e6c17aa556d","etag":"cb6736c02c348d0f78b72c83cae6f566","kichThuoc":46899500,"giay":241,"goc":1796427499637,"noiDung":"7d05d7a97a839b03"},
       "parts": [
         {"t":0,"den":76.13,"ten":"Bìa bài · Bài này mang về gì"},
         {"t":76.13,"den":143.38,"ten":"Thu hẹp union literal bằng switch"},
@@ -2864,7 +2864,7 @@
         {"t":229.41,"vi":"Cùng type predicate: phép thu hẹp có tên dùng lại được."}
       ]
     },
-    "typescript-5-3-discriminated-union": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-03-discriminated-union-7cf5a656.mp4","durationSec":238.36,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-5-3-discriminated-union": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-03-discriminated-union-7cf5a656.mp4","durationSec":238.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c9c21ac7b121dfa","etag":"8f5b640b45f203e1d863a595349ff2c8","kichThuoc":54391967,"giay":244,"goc":1796427404000,"noiDung":"dd91dc433cbf738c"},
       "parts": [
         {"t":0,"den":77.23,"ten":"Bìa bài · Khuôn mẫu: một nhãn chung"},
         {"t":77.23,"den":145.12,"ten":"Không nhãn, không thu hẹp"},
@@ -2904,7 +2904,7 @@
         {"t":228.62,"vi":"Tiếp, bài 5.4: never và assertNever biến thêm một trạng thái thành lỗi biên dịch, không phải bug âm thầm."}
       ]
     },
-    "typescript-5-4-exhaustiveness": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-04-exhaustiveness-never-e4464493.mp4","durationSec":244.4,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-5-4-exhaustiveness": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-04-exhaustiveness-never-e4464493.mp4","durationSec":244.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d38659fb0bd45074","etag":"f7f3b9db2bf5235760f16038053f2b53","kichThuoc":50548362,"giay":250,"goc":1796427710318,"noiDung":"ccead89df12921fe"},
       "parts": [
         {"t":0,"den":77.12,"ten":"Bìa bài · switch đầy đủ"},
         {"t":77.12,"den":147.47,"ten":"Vì sao chạy được: never là kiểu rỗng"},
@@ -2943,7 +2943,7 @@
         {"t":237.23,"vi":"Và cả describe với assertNever lẫn Record đóng của bạn phải hoá đỏ."}
       ]
     },
-    "typescript-5-6-lab-may-trang-thai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-06-lab-may-trang-thai-7cccf1ed.mp4","durationSec":488.96,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-5-6-lab-may-trang-thai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/05-union-literal-thu-hep/05-06-lab-may-trang-thai-7cccf1ed.mp4","durationSec":488.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e1d21ec5cbb6754","etag":"6b1e5e0d9b703f6e292434bed26fd245","kichThuoc":58661520,"giay":494,"goc":1796427799027,"noiDung":"76ce14280b83c961"},
       "parts": [
         {"t":0,"den":83.8,"ten":"Chào · Lab 5 · Bìa Lab 5"},
         {"t":83.8,"den":180.37,"ten":"Nhiệm vụ · Bản khởi đầu — một object rộng"},
@@ -3026,7 +3026,7 @@
         {"t":480.87,"vi":"Bài sau mở Chương 6: generics, Result và một repository có kiểu."}
       ]
     },
-    "typescript-6-1-why-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-01-why-generics-d516a76c.mp4","durationSec":222.32,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-6-1-why-generics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-01-why-generics-d516a76c.mp4","durationSec":222.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5247d0540fee2bef","etag":"2b00323f68cc882cd105b9caff3dd553","kichThuoc":41932461,"giay":228,"goc":1796427298483,"noiDung":"ae3946b444d073a3"},
       "parts": [
         {"t":0,"den":55.08,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":55.08,"den":106.55,"ten":"Cách cẩu thả: any vứt kiểu đi · Cách đúng: một tham số kiểu"},
@@ -3063,7 +3063,7 @@
         {"t":212.95,"vi":"Tiếp, bài 6.2 ràng buộc T bằng extends, và đọc kiểu một thuộc tính bằng keyof và T chỉ mục K."}
       ]
     },
-    "typescript-6-2-constraints-keyof": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-02-constraints-keyof-300a0038.mp4","durationSec":187.78,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-6-2-constraints-keyof": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-02-constraints-keyof-300a0038.mp4","durationSec":187.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8342f4e18d137b7c","etag":"35b6a22874e47572e9bb930101d56c41","kichThuoc":35933895,"giay":193,"goc":1796427238853,"noiDung":"ffba18fba8e620a7"},
       "parts": [
         {"t":0,"den":46.31,"ten":"Bìa bài · T trơn không đọc được thuộc tính"},
         {"t":46.31,"den":94.62,"ten":"Một ràng buộc: kiểu nào có một id"},
@@ -3098,7 +3098,7 @@
         {"t":176,"vi":"Tiếp, bài 6.3: type alias, interface và class đều nhận tham số kiểu, như Result và Repo, với tham số kiểu mặc định."}
       ]
     },
-    "typescript-6-3-generic-types-classes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-03-generic-interfaces-classes-33d8f101.mp4","durationSec":213.11,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-6-3-generic-types-classes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-03-generic-interfaces-classes-33d8f101.mp4","durationSec":213.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"835fa92514894ca5","etag":"9366e8f9c085d0f7b99f0c1d68ace0b8","kichThuoc":40586963,"giay":218,"goc":1796427739771,"noiDung":"bd4f11f2f0089d75"},
       "parts": [
         {"t":0,"den":50.61,"ten":"Bìa bài · type alias generic — và một mặc định"},
         {"t":50.61,"den":96.7,"ten":"Đè cái mặc định · Một interface generic"},
@@ -3136,7 +3136,7 @@
         {"t":202.46,"vi":"Nhớ: alias, interface và class đều nhận tham số kiểu; tiếp là bài 6.4 về suy kiểu và các bẫy generic."}
       ]
     },
-    "typescript-6-4-generics-in-practice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-04-generics-in-practice-8eae593d.mp4","durationSec":196.31,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-6-4-generics-in-practice": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-04-generics-in-practice-8eae593d.mp4","durationSec":196.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d41bbf84c08441b4","etag":"23399f5f4ea18d77ffeaa075b3c662f7","kichThuoc":36796889,"giay":202,"goc":1796428140897,"noiDung":"c9e6be6a7e27dae6"},
       "parts": [
         {"t":0,"den":49.69,"ten":"Bìa bài · Suy kiểu làm việc"},
         {"t":49.69,"den":97.03,"ten":"Bẫy 1: generic chỉ-trả-về không kiểm gì"},
@@ -3170,7 +3170,7 @@
         {"t":183.35,"vi":"Tiếp là Lab 6: dựng Result, Repo và groupBy; bản any được 4.5, ràng buộc bắt kiểu sai, bản tham khảo được 10."}
       ]
     },
-    "typescript-6-6-lab-repository-generic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-06-lab-repository-generic-37fb655a.mp4","durationSec":497.43,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-6-6-lab-repository-generic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/06-generics/06-06-lab-repository-generic-37fb655a.mp4","durationSec":497.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"da092bcb80c3dfe2","etag":"39f69f9d754f73c8d2f00262480f0c28","kichThuoc":59180818,"giay":503,"goc":1796429088623,"noiDung":"fae16e6d7477bf70"},
       "parts": [
         {"t":0,"den":103.82,"ten":"Chào · Lab 6 · Bìa Lab 6"},
         {"t":103.82,"den":199.59,"ten":"Bản khởi đầu — any ở khắp nơi · Chấm nguyên trạng: 4,5"},
@@ -3249,7 +3249,7 @@
         {"t":488.03,"vi":"Bài sau mở Chương 7: mapped types, conditional types và template literal types."}
       ]
     },
-    "typescript-7-1-mapped-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-01-mapped-types-a738d5cf.mp4","durationSec":203.06,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-7-1-mapped-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-01-mapped-types-a738d5cf.mp4","durationSec":203.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e45c4e325fd4cf25","etag":"51b4c9529c58fbebb03e3dbfde11bf92","kichThuoc":40259539,"giay":208,"goc":1796428015341,"noiDung":"12a8159153e2c3d5"},
       "parts": [
         {"t":0,"den":50.41,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":50.41,"den":95.94,"ten":"Vấn đề: hai kiểu phải khớp, bằng tay"},
@@ -3287,7 +3287,7 @@
         {"t":192.99,"vi":"Tiếp, bài 7.2: một mapped type thêm hoặc gỡ được hai modifier mà mọi trường mang, dấu hỏi và readonly."}
       ]
     },
-    "typescript-7-2-mapping-modifiers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-02-mapping-modifiers-cd9c9228.mp4","durationSec":170.26,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-7-2-mapping-modifiers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-02-mapping-modifiers-cd9c9228.mp4","durationSec":170.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1d04e860aa52d4a5","etag":"f694f8ce10348af9bd1a00b8378baaaa","kichThuoc":34002343,"giay":176,"goc":1796428347000,"noiDung":"ab03999a931f44ce"},
       "parts": [
         {"t":0,"den":54.15,"ten":"Bìa bài · Thêm optional: Partial — một PATCH body"},
         {"t":54.15,"den":96.28,"ten":"Gỡ optional: Required · Gỡ readonly: một bản sao sửa được"},
@@ -3318,7 +3318,7 @@
         {"t":160.32,"vi":"Tiếp, bài 7.3: một conditional type chọn một kiểu theo điều kiện, và infer rút một kiểu ra khỏi kiểu khác."}
       ]
     },
-    "typescript-7-3-conditional-infer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-03-conditional-types-infer-ca67beb2.mp4","durationSec":206.42,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-7-3-conditional-infer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-03-conditional-types-infer-ca67beb2.mp4","durationSec":206.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8671009c7dfb6399","etag":"834c7ad866238898ecf15b087faab914","kichThuoc":40089321,"giay":212,"goc":1796428063478,"noiDung":"8a2aeac266152c50"},
       "parts": [
         {"t":0,"den":58.63,"ten":"Bìa bài · Một điều kiện ở tầng kiểu"},
         {"t":58.63,"den":103.43,"ten":"infer: bắt một kiểu trong một mẫu"},
@@ -3352,7 +3352,7 @@
         {"t":196.39,"vi":"Tiếp, bài 7.4: template literal types dựng kiểu chuỗi từ kiểu khác, nên một lỗi gõ là lỗi biên dịch."}
       ]
     },
-    "typescript-7-4-template-literal-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-04-template-literal-types-7dd89e46.mp4","durationSec":189.96,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-7-4-template-literal-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-04-template-literal-types-7dd89e46.mp4","durationSec":189.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ec80af370881737","etag":"f62a8510532ffb361787f908a4f27b8b","kichThuoc":36056380,"giay":195,"goc":1796428377796,"noiDung":"ff4ed67bab6f7f37"},
       "parts": [
         {"t":0,"den":48.09,"ten":"Bìa bài · Một chuỗi cho mỗi thành viên union"},
         {"t":48.09,"den":90.27,"ten":"Hai union: mọi tổ hợp · Biến đổi chuỗi"},
@@ -3386,7 +3386,7 @@
         {"t":176.84,"vi":"Tiếp là Lab 7: gộp tên sự kiện template literal, một bản đồ payload, một PayloadOf conditional, và hai mapped type thành một hệ sự kiện có kiểu."}
       ]
     },
-    "typescript-7-6-lab-he-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-06-lab-he-su-kien-1b0e9ffc.mp4","durationSec":506.75,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-7-6-lab-he-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/07-kieu-nang-cao/07-06-lab-he-su-kien-1b0e9ffc.mp4","durationSec":506.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10968ddfff4420d1","etag":"6fe028c1c2a7f8cd5506b52e7407a4e8","kichThuoc":56415939,"giay":512,"goc":1796429982401,"noiDung":"4d8b61062e9ac119"},
       "parts": [
         {"t":0,"den":107.22,"ten":"Chào · Lab 7 · Bìa Lab 7"},
         {"t":107.22,"den":192.14,"ten":"Bản khởi đầu — string và any · Chấm nguyên trạng: năm điểm"},
@@ -3461,7 +3461,7 @@
         {"t":498.17,"vi":"Bài sau mở Chương 8: utility types, những mapped type đã được đặt tên sẵn."}
       ]
     },
-    "typescript-8-1-partial-required-readonly": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-01-partial-required-readonly-19d567aa.mp4","durationSec":215.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "typescript-8-1-partial-required-readonly": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-01-partial-required-readonly-19d567aa.mp4","durationSec":215.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"afe36c732e982bc0","etag":"a208646f18b96f3de330d4abfcc674fc","kichThuoc":42955384,"giay":220,"goc":1795616033861,"noiDung":"071517a1b3b7481d"},
       "parts": [
         {"t":0,"den":62.94,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":62.94,"den":111.92,"ten":"Partial: mọi trường tuỳ chọn · Required: mọi trường bắt buộc"},
@@ -3495,7 +3495,7 @@
         {"t":203.34,"vi":"Tiếp, bài 8.2: Pick và Omit nắn một kiểu thành kiểu khác, tạo DTO, bản công khai, trái tim của một tầng API có kiểu."}
       ]
     },
-    "typescript-8-2-pick-omit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-02-pick-omit-13d34aed.mp4","durationSec":195.12,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-8-2-pick-omit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-02-pick-omit-13d34aed.mp4","durationSec":195.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a84ef8c6f2366521","etag":"9c35603270893a2576136c1f1c443309","kichThuoc":38775231,"giay":200,"goc":1796429426722,"noiDung":"36ab8178c924f7b2"},
       "parts": [
         {"t":0,"den":48.2,"ten":"Bìa bài · Omit: một kiểu trừ vài khoá"},
         {"t":48.2,"den":97.87,"ten":"Omit từ chối các trường nó đã bỏ"},
@@ -3529,7 +3529,7 @@
         {"t":186.82,"vi":"Tiếp, bài 8.3: Record, utility cho một bảng phải có một mục cho mỗi khoá."}
       ]
     },
-    "typescript-8-3-record": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-03-record-688ad9e6.mp4","durationSec":178.8,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-8-3-record": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-03-record-688ad9e6.mp4","durationSec":178.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf2ac63a4410540d","etag":"e7170d1609665cfd5809421b33f797bf","kichThuoc":33940105,"giay":184,"goc":1796428356732,"noiDung":"cc80fb1d210f72a8"},
       "parts": [
         {"t":0,"den":51.91,"ten":"Bìa bài · Một bảng phải đầy đủ"},
         {"t":51.91,"den":99.79,"ten":"Bỏ sót một khoá là một lỗi · Chế độ mở: khoá string"},
@@ -3560,7 +3560,7 @@
         {"t":165.74,"vi":"Tiếp, bài 8.4: các utility lọc union, Exclude và NonNullable, và đọc kiểu ra từ hàm, ReturnType, Parameters và Awaited."}
       ]
     },
-    "typescript-8-4-exclude-returntype-awaited": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-04-exclude-returntype-awaited-e1f67824.mp4","durationSec":190.06,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-8-4-exclude-returntype-awaited": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-04-exclude-returntype-awaited-e1f67824.mp4","durationSec":190.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2258a7f363d35fb0","etag":"91fed1e1a192fb7b9c3da10e81a160e6","kichThuoc":35146684,"giay":195,"goc":1796428825006,"noiDung":"f4db1bdccfd22a7a"},
       "parts": [
         {"t":0,"den":61.52,"ten":"Bìa bài · Exclude: bỏ thành viên khỏi một union"},
         {"t":61.52,"den":110.85,"ten":"NonNullable: bỏ null và undefined"},
@@ -3592,7 +3592,7 @@
         {"t":178.5,"vi":"Tiếp là Lab 8: dựng lại Partial, Pick, Omit từ số 0, rồi dùng chúng dựng tầng DTO của API."}
       ]
     },
-    "typescript-8-6-lab-utility-dto": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-06-lab-utility-dto-9105408c.mp4","durationSec":515.96,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-8-6-lab-utility-dto": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/08-utility-types/08-06-lab-utility-dto-9105408c.mp4","durationSec":515.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ee293764ed18aa99","etag":"67e1b925eedcf17cbcf3ca0fe8fa7efb","kichThuoc":57409992,"giay":521,"goc":1796429350480,"noiDung":"ab24c655f002c01e"},
       "parts": [
         {"t":0,"den":82.75,"ten":"Chào · Lab 8 · Bìa Lab 8"},
         {"t":82.75,"den":186.85,"ten":"Nhiệm vụ · Bản khởi đầu — mọi thứ là any"},
@@ -3672,7 +3672,7 @@
         {"t":506.58,"vi":"Bài sau mở Chương 9: tsc và tsconfig, những cờ làm tất cả những điều này trở nên strict."}
       ]
     },
-    "typescript-9-1-tsc-and-tsconfig": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-01-tsconfig-tour-494f858e.mp4","durationSec":189.65,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-9-1-tsc-and-tsconfig": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-01-tsconfig-tour-494f858e.mp4","durationSec":189.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d3dddfa1ea522f58","etag":"cd3e1242c6f16575e9a19684b6b6deb1","kichThuoc":35094209,"giay":195,"goc":1796428720070,"noiDung":"8e9a5b245887439a"},
       "parts": [
         {"t":0,"den":54.01,"ten":"Bìa bài · Bạn sẽ học gì ở chương này"},
         {"t":54.01,"den":104.63,"ten":"Kiểu bị xoá — thấy tận mắt · Lỗ hổng: tsc chỉ kiểm dự án"},
@@ -3703,7 +3703,7 @@
         {"t":180.53,"vi":"Tiếp, bài 9.2: cờ strict, một công tắc bật các phép kiểm đã bắt phần lớn bug trong khoá này."}
       ]
     },
-    "typescript-9-2-strict-mode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-02-strict-mode-134f7549.mp4","durationSec":172.51,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-9-2-strict-mode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-02-strict-mode-134f7549.mp4","durationSec":172.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"59ffcb89f8ec86fe","etag":"afceb21fb07e2e6dd0a39c6ce021bc1c","kichThuoc":31910662,"giay":178,"goc":1796428745035,"noiDung":"09be1f5e96648ff2"},
       "parts": [
         {"t":0,"den":56.83,"ten":"Bìa bài · noImplicitAny: không any âm thầm"},
         {"t":56.83,"den":114.07,"ten":"strictNullChecks: null là kiểu riêng"},
@@ -3731,7 +3731,7 @@
         {"t":159.7,"vi":"Tiếp, bài 9.3: các cờ an toàn không nằm trong chiếc ô strict nhưng đáng thêm, noUncheckedIndexedAccess, noImplicitReturns, noUnusedLocals."}
       ]
     },
-    "typescript-9-3-extra-safety-flags": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-03-safety-flags-57b7bfbc.mp4","durationSec":162.45,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-9-3-extra-safety-flags": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-03-safety-flags-57b7bfbc.mp4","durationSec":162.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9fba058886ea61eb","etag":"271da6e07cdd2d23f74068b3a3ed765b","kichThuoc":32026004,"giay":168,"goc":1796429200000,"noiDung":"19d2b075c16b50dc"},
       "parts": [
         {"t":0,"den":54.6,"ten":"Bìa bài · noUncheckedIndexedAccess: một truy cập có thể hụt"},
         {"t":54.6,"den":108.03,"ten":"noImplicitReturns: mọi nhánh phải trả về"},
@@ -3758,7 +3758,7 @@
         {"t":149.4,"vi":"Tiếp, bài 9.4: các cờ tả thế giới code bạn chạy trong đó, target, lib và module, và noEmit, cái làm tsc thành một cổng CI."}
       ]
     },
-    "typescript-9-4-target-lib-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-04-target-lib-module-3f36fe4f.mp4","durationSec":182.41,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-9-4-target-lib-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-04-target-lib-module-3f36fe4f.mp4","durationSec":182.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"af22f920c133c825","etag":"7e45022404c27f73ba7f8e6028615c7d","kichThuoc":32401098,"giay":188,"goc":1796429132544,"noiDung":"b1d8027a8906c611"},
       "parts": [
         {"t":0,"den":62.65,"ten":"Bìa bài · lib: những API nào tồn tại"},
         {"t":62.65,"den":119.86,"ten":"target so với lib: cú pháp so với API"},
@@ -3786,7 +3786,7 @@
         {"t":173.47,"vi":"Bật strict và các cờ thêm, đóng lỗ hổng seed, và làm tsc noEmit qua như một cổng CI."}
       ]
     },
-    "typescript-9-6-lab-siet-strict": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-06-lab-siet-strict-98b1e92d.mp4","durationSec":513.17,"nguonCau":"srt","nguonPhan":"canh",
+    "typescript-9-6-lab-siet-strict": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/typescript/09-tsconfig-trinh-bien-dich/09-06-lab-siet-strict-98b1e92d.mp4","durationSec":513.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"594850e52dcbfa58","etag":"18cc34ffe0f1834da1087ed30493d44e","kichThuoc":55010225,"giay":518,"goc":1796429653165,"noiDung":"e27f6cbc844326c3"},
       "parts": [
         {"t":0,"den":103.99,"ten":"Chào · Lab 9 · Bìa Lab 9"},
         {"t":103.99,"den":204.06,"ten":"Bản lỏng — cổng CI vẫn xanh · Bật strict — ba lỗi hiện ra"},

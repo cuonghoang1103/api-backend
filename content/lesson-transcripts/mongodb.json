@@ -2,7 +2,7 @@
   "courseSlug": "mongodb",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "mgo-0-1-mongo-hay-postgres": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-01-mongo-hay-postgres-a1f430f0.mp4","durationSec":1026.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-0-1-mongo-hay-postgres": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-01-mongo-hay-postgres-a1f430f0.mp4","durationSec":1026.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3e1aafc4b2d3ea33","etag":"092d3b09e344b26447c94f253c728c6e","kichThuoc":103048361,"giay":1031,"goc":1795943119182,"noiDung":"07a5edf8136929ea"},
       "parts": [
         {"t":0,"den":133.52,"ten":"Ôn nhanh · hôm nay · Mở đầu: hai nửa câu đều sai"},
         {"t":133.52,"den":251.53,"ten":"Chỗ MongoDB tự nhiên (1/2): nhiều hình dạng"},
@@ -131,7 +131,7 @@
         {"t":1012.75,"vi":"Bài sau, 0.2: dựng môi trường lab MongoDB tám chấm không trong Docker, chạy mongosh và khám phá bộ dữ liệu CT Shop. Hẹn gặp bạn."}
       ]
     },
-    "mgo-0-2-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-02-moi-truong-lab-701ed410.mp4","durationSec":1177.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-0-2-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-02-moi-truong-lab-701ed410.mp4","durationSec":1177.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"74fc77521ef5a09b","etag":"9216f79a47e8fba84eac1644c8bd3a66","kichThuoc":127141927,"giay":1183,"goc":1795946829468,"noiDung":"35bfde4c05ed7db7"},
       "parts": [
         {"t":0,"den":86.92,"ten":"Ôn nhanh · hôm nay"},
         {"t":86.92,"den":210.27,"ten":"Bước 1 (1/2): ảnh, tên cố định và replica set"},
@@ -273,7 +273,7 @@
         {"t":1164.77,"vi":"Bài sau, 0.3: Kiểm tra Mục 0 để khoá nền tảng, rồi ta bước thẳng vào Chương 1 khám phá tài liệu, collection và trường id. Hẹn gặp bạn."}
       ]
     },
-    "mgo-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-08-bat-dau-tai-day-883cb8f9.mp4","durationSec":1157.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-08-bat-dau-tai-day-883cb8f9.mp4","durationSec":1157.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7f12a3176b1fe133","etag":"ea821c66d65835960fa48fd89cdcbc4b","kichThuoc":117017207,"giay":1163,"goc":1795942870757,"noiDung":"9d8f342f8b6b893f"},
       "parts": [
         {"t":0,"den":146.54,"ten":"Chào khoá học · hôm nay · Mở đầu: vượt qua mức find và save"},
         {"t":146.54,"den":334.45,"ten":"Mô phỏng 3D: MongoDB thật ra là gì"},
@@ -418,7 +418,7 @@
         {"t":1144.2,"vi":"Bài sau, Bắt đầu tại đây phần hai: cần biết gì trước, học xong làm được gì, và một thảm hoạ thật khi dùng sai MongoDB. Hẹn gặp bạn."}
       ]
     },
-    "mgo-0-9-bat-dau-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-09-bat-dau-hoc-the-nao-02d436d5.mp4","durationSec":1111.89,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-0-9-bat-dau-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/00-bat-dau/00-09-bat-dau-hoc-the-nao-02d436d5.mp4","durationSec":1111.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b8905a570147251a","etag":"b9a25150c27f0ebb5b07c576a9d8b35f","kichThuoc":113217023,"giay":1117,"goc":1796037483957,"noiDung":"aaced0f6ba040a39"},
       "parts": [
         {"t":0,"den":81.38,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.38,"den":229.06,"ten":"Cần biết gì trước và bảng tự kiểm 10 phút"},
@@ -576,7 +576,7 @@
         {"t":1100.7,"vi":"Bài sau, 0.1: MongoDB hay PostgreSQL — khi nào nên chọn MongoDB, và khi nào tuyệt đối không. Hẹn gặp bạn."}
       ]
     },
-    "mgo-1-1-tai-lieu-collection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-01-tai-lieu-collection-08fcf8b3.mp4","durationSec":1273.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-1-1-tai-lieu-collection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-01-tai-lieu-collection-08fcf8b3.mp4","durationSec":1273.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9b20dc2c98a4a3d6","etag":"270f8965fd442eed9242821df3be5070","kichThuoc":128394667,"giay":1278,"goc":1795944298169,"noiDung":"6b9d90113987ffb7"},
       "parts": [
         {"t":0,"den":83.53,"ten":"Ôn nhanh · hôm nay · Mở đầu: mở chiếc hộp MongoDB"},
         {"t":83.53,"den":197.01,"ten":"Đời thường: phòng lưu trữ hồ sơ và so với PostgreSQL"},
@@ -732,7 +732,7 @@
         {"t":1259.14,"vi":"Bài sau, 1.2: các kiểu dữ liệu BSON, Date, Decimal128, số nguyên với số thực và cái bẫy tính tiền làm lệch hoá đơn. Hẹn gặp bạn."}
       ]
     },
-    "mgo-1-2-bson-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-02-bson-kieu-du-lieu-d7ca84c0.mp4","durationSec":975.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-1-2-bson-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-02-bson-kieu-du-lieu-d7ca84c0.mp4","durationSec":975.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d982be50bfdb2529","etag":"4d57c8a53fdf889cd4bdaffa02cee9e6","kichThuoc":105509860,"giay":981,"goc":1795944299479,"noiDung":"c8336a9543ecef89"},
       "parts": [
         {"t":0,"den":125.6,"ten":"Ôn nhanh · hôm nay · Mở đầu: không có cột nhưng có kiểu"},
         {"t":125.6,"den":230.8,"ten":"Mô phỏng 3D: ai quyết định kiểu BSON?"},
@@ -859,7 +859,7 @@
         {"t":964.58,"vi":"Bài sau, 1.3: schema linh hoạt không phải không có schema, ta sẽ khoá chặt kiểu dữ liệu bằng jsonSchema. Hẹn gặp bạn."}
       ]
     },
-    "mgo-1-3-schema-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-03-schema-validation-f7fec809.mp4","durationSec":1113.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-1-3-schema-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-03-schema-validation-f7fec809.mp4","durationSec":1113.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"300b4705acf1f2c6","etag":"12a263c88db060f83f737a1bf8ce17da","kichThuoc":111627467,"giay":1119,"goc":1795946829888,"noiDung":"29a6ec7f7ecf8fe8"},
       "parts": [
         {"t":0,"den":129.14,"ten":"Ôn nhanh · hôm nay · Mở đầu: schema luôn tồn tại"},
         {"t":129.14,"den":243.86,"ten":"Bước 1: dữ liệu bẩn ban đầu"},
@@ -1009,7 +1009,7 @@
         {"t":1101.85,"vi":"Bài sau, 1.4: mở nắp máy chủ xem WiredTiger, bộ đệm, journal và cơ chế nén hoạt động ra sao. Hẹn gặp bạn."}
       ]
     },
-    "mgo-1-4-wiredtiger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-04-wiredtiger-aa9c0735.mp4","durationSec":1023.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-1-4-wiredtiger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-04-wiredtiger-aa9c0735.mp4","durationSec":1023.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b1730afc21ede519","etag":"9d7ae176667d6483f805340f29726f20","kichThuoc":103191736,"giay":1029,"goc":1795966710343,"noiDung":"58189d8c3b181334"},
       "parts": [
         {"t":0,"den":125.65,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn câu hỏi bên trong máy chủ"},
         {"t":125.64,"den":251.86,"ten":"Mô phỏng 3D: sáu tầng bên trong máy chủ"},
@@ -1138,7 +1138,7 @@
         {"t":1014.25,"vi":"Bài sau, 1.5 là bài lab thực hành mô hình hoá danh mục sản phẩm có bộ kiểm hợp lệ. Hẹn gặp lại bạn."}
       ]
     },
-    "mgo-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-05-lab-danh-muc-86d5735f.mp4","durationSec":874.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/01-mo-hinh-tai-lieu/01-05-lab-danh-muc-86d5735f.mp4","durationSec":874.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23eca3c81ae7b1bd","etag":"5a7ca1cd62f8609afaa5f8db63fe069a","kichThuoc":88155588,"giay":880,"goc":1795993240432,"noiDung":"b44956694ddfdb50"},
       "parts": [
         {"t":0,"den":130.83,"ten":"Ôn nhanh · hôm nay"},
         {"t":130.83,"den":238.2,"ten":"Đề bài: ba loại sản phẩm và luật chung"},
@@ -1250,7 +1250,7 @@
         {"t":862.1,"vi":"Bài sau là Mốc dự án 1: dựng ba collection, tài liệu mẫu và bộ kiểm hợp lệ cho chính đề tài của bạn. Hẹn gặp lại bạn."}
       ]
     },
-    "mgo-10-1-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-01-sao-luu-76c133c6.mp4","durationSec":1236.23,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-10-1-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-01-sao-luu-76c133c6.mp4","durationSec":1236.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25f4950c27e0cc41","etag":"d3a4824bf90ee936ed20be0d6abc8f97","kichThuoc":126163743,"giay":1241,"goc":1796611292528,"noiDung":"bbf95c0b25eba524"},
       "parts": [
         {"t":0,"den":116.84,"ten":"Ôn nhanh · hôm nay"},
         {"t":116.84,"den":219.42,"ten":"1. mongodump, metadata và bsondump"},
@@ -1423,7 +1423,7 @@
         {"t":1233.25,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-10-2-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-02-giam-sat-8d916393.mp4","durationSec":1091.7,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-10-2-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-02-giam-sat-8d916393.mp4","durationSec":1091.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"77fbecc6625a36e1","etag":"ca595946465e4856f43315a607267b08","kichThuoc":111533430,"giay":1097,"goc":1796037530306,"noiDung":"e89d22a087b596af"},
       "parts": [
         {"t":0,"den":82.58,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn câu hỏi thật"},
         {"t":82.58,"den":188.39,"ten":"Đời thường: bảng đồng hồ ô tô"},
@@ -1566,7 +1566,7 @@
         {"t":1088.64,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-10-3-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-03-hieu-nang-5c9db575.mp4","durationSec":1093.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-10-3-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-03-hieu-nang-5c9db575.mp4","durationSec":1093.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0b8f5e0b7ce2fddb","etag":"fdeef6c8e85f1ab302a5d433dd3430ee","kichThuoc":117591359,"giay":1098,"goc":1795993458436,"noiDung":"7a7028f9d1b88c1d"},
       "parts": [
         {"t":0,"den":115.11,"ten":"Ôn nhanh · hôm nay"},
         {"t":115.11,"den":220.41,"ten":"WiredTiger cache lớn cỡ nào và giới hạn container"},
@@ -1713,7 +1713,7 @@
         {"t":1080.97,"vi":"Bài sau, 10.4: Đo tải MongoDB, tự tay đo thông lượng cùng các mốc p50, p95 và p99. Hẹn gặp bạn."}
       ]
     },
-    "mgo-10-4-do-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-04-do-tai-96e0c690.mp4","durationSec":1088.33,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-10-4-do-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-04-do-tai-96e0c690.mp4","durationSec":1088.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e89848ef7999c332","etag":"cab7022190b0fc6076d4c98293e87e35","kichThuoc":112226146,"giay":1094,"goc":1796037379411,"noiDung":"4cf992988d86b185"},
       "parts": [
         {"t":0,"den":84.08,"ten":"Ôn nhanh · hôm nay · Mở đầu: câu hỏi trước ngày chạy thật"},
         {"t":84.08,"den":173.22,"ten":"Đời thường: quán phở, hàng đợi và p99"},
@@ -1866,7 +1866,7 @@
         {"t":1085.39,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-10-5-change-stream-time-series": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-05-change-stream-time-series-f1bc88cf.mp4","durationSec":1228.89,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-10-5-change-stream-time-series": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-05-change-stream-time-series-f1bc88cf.mp4","durationSec":1228.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12aa3f637431617d","etag":"86c1c48fa2ccf16e32fca13309fb1da0","kichThuoc":126725279,"giay":1234,"goc":1796597314410,"noiDung":"76ae8d035cb4440d"},
       "parts": [
         {"t":0,"den":86.51,"ten":"Ôn nhanh · hôm nay · Mở đầu: ba bài toán ngoài CRUD"},
         {"t":86.51,"den":193.32,"ten":"Đời thường: camera, sổ ghi và tấm áp phích"},
@@ -2031,7 +2031,7 @@
         {"t":1225.79,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-10-6-nang-cap-atlas": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-06-nang-cap-atlas-f7fb57c7.mp4","durationSec":1172.72,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-10-6-nang-cap-atlas": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-06-nang-cap-atlas-f7fb57c7.mp4","durationSec":1172.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe8edc265e7eb985","etag":"2aa79151a30c47f47877fc119f7afe06","kichThuoc":119632714,"giay":1178,"goc":1796024485797,"noiDung":"d5da0e8d03c0497d"},
       "parts": [
         {"t":0,"den":123.59,"ten":"Ôn nhanh · hôm nay · Mở đầu: nỗi sợ nâng cấp cơ sở dữ liệu"},
         {"t":123.59,"den":238.63,"ten":"Vì sao phải nâng cấp: lịch hết hỗ trợ"},
@@ -2198,7 +2198,7 @@
         {"t":1169.79,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-10-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-07-lab-xoa-nham-1403-a9f6d9f9.mp4","durationSec":1056.02,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-10-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/10-van-hanh/10-07-lab-xoa-nham-1403-a9f6d9f9.mp4","durationSec":1056.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d80abff897cdfbdb","etag":"c05c45189de937419911f6acc1970b70","kichThuoc":111043581,"giay":1061,"goc":1796604617709,"noiDung":"79468cd9ed7c6fbb"},
       "parts": [
         {"t":0,"den":89.43,"ten":"Ôn nhanh · hôm nay"},
         {"t":89.43,"den":197.9,"ten":"Chuẩn bị lab: ba kịch bản trong thư mục demo"},
@@ -2346,7 +2346,7 @@
         {"t":1052.73,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-11-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-01-de-du-an-va-rubric-7fec8994.mp4","durationSec":1185.58,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-11-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-01-de-du-an-va-rubric-7fec8994.mp4","durationSec":1185.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8f4d4b00e858b3e1","etag":"50f8dbda03714307c5e03e7b342a8e07","kichThuoc":126226875,"giay":1191,"goc":1796594339048,"noiDung":"686b5549eb1282d6"},
       "parts": [
         {"t":0,"den":124.05,"ten":"Ôn nhanh · hôm nay · Mở đầu: từ mười mốc tới một hồ sơ nộp"},
         {"t":124.05,"den":240.55,"ten":"Mô phỏng 3D: cấu trúc kho mã là một hợp đồng"},
@@ -2500,7 +2500,7 @@
         {"t":1175.73,"vi":"Bài sau, 11.2: đề thi thực hành có giờ kiểu PE để rèn tốc độ xử lý thật. Hẹn gặp bạn."}
       ]
     },
-    "mgo-11-2-thi-thuc-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-02-thi-thuc-hanh-4ca987f1.mp4","durationSec":1440.62,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-11-2-thi-thuc-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-02-thi-thuc-hanh-4ca987f1.mp4","durationSec":1440.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6a815e0ec89894f","etag":"a8075e28f6d37bf03a54224d4c664504","kichThuoc":154646876,"giay":1446,"goc":1796029801765,"noiDung":"80236e2adde0be2e"},
       "parts": [
         {"t":0,"den":88.23,"ten":"Ôn nhanh · hôm nay · Mở đầu: bài thi sa hình CT Cinema"},
         {"t":88.23,"den":227.88,"ten":"Quy chế thi và chia 180 phút"},
@@ -2700,7 +2700,7 @@
         {"t":1437.66,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-11-3-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-03-phong-van-8a30c74d.mp4","durationSec":1488.87,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-11-3-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/11-du-an-cuoi-khoa/11-03-phong-van-8a30c74d.mp4","durationSec":1488.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"89cf0f4b2fff8e43","etag":"ecf3bcaf66ed091c21192001514fa26b","kichThuoc":174669098,"giay":1494,"goc":1796607480201,"noiDung":"e33092624376a36f"},
       "parts": [
         {"t":0,"den":132.05,"ten":"Ôn nhanh · hôm nay"},
         {"t":132.05,"den":253.85,"ten":"Chứng minh 1 phút (1/2): ObjectId, Decimal128 và $all"},
@@ -2887,7 +2887,7 @@
         {"t":1485.84,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-2-1-insert": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-01-insert-0acfb7e5.mp4","durationSec":1169.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-2-1-insert": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-01-insert-0acfb7e5.mp4","durationSec":1169.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a9757f882d3c738","etag":"ad890e943bac2a5175ee00c3787117ce","kichThuoc":114665774,"giay":1175,"goc":1795948168080,"noiDung":"963929263b95eef8"},
       "parts": [
         {"t":0,"den":121.07,"ten":"Ôn nhanh · hôm nay"},
         {"t":121.06,"den":262.24,"ten":"Bước 1: đọc từng trường kết quả ghi"},
@@ -3050,7 +3050,7 @@
         {"t":1159.21,"vi":"Bài sau, 2.2: truy vấn tìm kiếm với toán tử so sánh, logic và projection. Hẹn gặp lại bạn."}
       ]
     },
-    "mgo-2-2-truy-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-02-truy-van-95aba378.mp4","durationSec":1106.3,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-2-2-truy-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-02-truy-van-95aba378.mp4","durationSec":1106.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1c0a75e90fd46b1f","etag":"0bede4c8acacfb8e5e591574544f7ab4","kichThuoc":111222677,"giay":1112,"goc":1796590841940,"noiDung":"ba97512d8ecf1954"},
       "parts": [
         {"t":0,"den":120.14,"ten":"Ôn nhanh · hôm nay · Mở đầu: một tài liệu đi tìm tài liệu"},
         {"t":120.14,"den":240.94,"ten":"Demo 1: so bằng, projection và toán tử in"},
@@ -3198,7 +3198,7 @@
         {"t":1102.39,"vi":"Hẹn gặp bạn ở bài kế tiếp."}
       ]
     },
-    "mgo-2-3-mang-long": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-03-mang-long-2ee49b6d.mp4","durationSec":983.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-2-3-mang-long": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-03-mang-long-2ee49b6d.mp4","durationSec":983.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"050f02e190d74b1d","etag":"a9b6ec15593989633f652e2ea1bdf4d0","kichThuoc":98921363,"giay":989,"goc":1795945460830,"noiDung":"c1550d01154c3b74"},
       "parts": [
         {"t":0,"den":114.58,"ten":"Ôn nhanh · hôm nay · Mở đầu: cái giá của thiết kế nhúng"},
         {"t":114.58,"den":211.97,"ten":"Dấu chấm đi vào mảng · Bẫy hai phần tử: 357 so với 204"},
@@ -3333,7 +3333,7 @@
         {"t":972.48,"vi":"Bài sau, 2.4: cập nhật với các toán tử, upsert, arrayFilters và cập nhật bằng pipeline. Hẹn gặp bạn."}
       ]
     },
-    "mgo-2-4-cap-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-04-cap-nhat-4e42aeaf.mp4","durationSec":1269.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-2-4-cap-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-04-cap-nhat-4e42aeaf.mp4","durationSec":1269.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"43a4ae9b698984a5","etag":"3035a9def8ce5df05dd4558158a8c865","kichThuoc":131189718,"giay":1275,"goc":1795993584773,"noiDung":"534b71ef168df683"},
       "parts": [
         {"t":0,"den":122.47,"ten":"Ôn nhanh · hôm nay · Mở đầu: vì sao đọc-sửa-ghi mất dữ liệu?"},
         {"t":122.47,"den":252.93,"ten":"Đọc kết quả: matchedCount và modifiedCount"},
@@ -3495,7 +3495,7 @@
         {"t":1258,"vi":"Bài sau, 2.5: Xoá, findOneAndUpdate và bulkWrite, để lấy luôn bản ghi sau khi sửa và ghi hàng loạt siêu nhanh. Hẹn gặp bạn."}
       ]
     },
-    "mgo-2-5-xoa-nguyen-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-05-xoa-nguyen-tu-740480ed.mp4","durationSec":1176.39,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-2-5-xoa-nguyen-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-05-xoa-nguyen-tu-740480ed.mp4","durationSec":1176.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e4ec653ad621988b","etag":"6d98c705e07783d5d5d30af337bab170","kichThuoc":118014820,"giay":1182,"goc":1796028008123,"noiDung":"bf044b37a7ea165b"},
       "parts": [
         {"t":0,"den":88.29,"ten":"Ôn nhanh · hôm nay"},
         {"t":88.29,"den":200.56,"ten":"Đời thường: năm vé ca nhạc cuối cùng"},
@@ -3653,7 +3653,7 @@
         {"t":1173.46,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-2-6-sap-xep-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-06-sap-xep-phan-trang-204ec642.mp4","durationSec":959.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-2-6-sap-xep-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-06-sap-xep-phan-trang-204ec642.mp4","durationSec":959.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ac199f34e871ac05","etag":"753145ccc123593a7a38f3e3e91f62b4","kichThuoc":95278377,"giay":965,"goc":1796455792058,"noiDung":"732a8c5026e04b03"},
       "parts": [
         {"t":0,"den":117.35,"ten":"Ôn nhanh · hôm nay · Mở đầu: hai lỗi danh sách hay gặp"},
         {"t":117.35,"den":212.07,"ten":"Demo: thứ tự byte so với collation tiếng Việt"},
@@ -3781,7 +3781,7 @@
         {"t":947.43,"vi":"Bài sau, 2.7: Lab tổng hợp bộ truy vấn API đơn hàng CT Shop, áp dụng toàn bộ Chương 2. Hẹn gặp bạn."}
       ]
     },
-    "mgo-2-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-07-lab-truy-van-don-hang-46bfb65a.mp4","durationSec":999.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-2-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/02-crud-truy-van/02-07-lab-truy-van-don-hang-46bfb65a.mp4","durationSec":999.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"29ff60c91248cc40","etag":"528825824d54815948ffad2ed9a340a5","kichThuoc":106450359,"giay":1005,"goc":1795995039192,"noiDung":"5b59cc2ca966ae3c"},
       "parts": [
         {"t":0,"den":124.04,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn hàm API đơn hàng CT Shop"},
         {"t":124.04,"den":227.12,"ten":"Đời thường: kẹp sách, giỏ hàng và phiếu bấm lỗ"},
@@ -3910,7 +3910,7 @@
         {"t":989.37,"vi":"Bài sau là Mốc dự án 2: áp dụng toàn bộ truy vấn thật này vào chính đề tài của bạn. Hẹn gặp bạn ở tập tới."}
       ]
     },
-    "mgo-3-1-nhung-hay-tham-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-01-nhung-hay-tham-chieu-c226960c.mp4","durationSec":1062.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-3-1-nhung-hay-tham-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-01-nhung-hay-tham-chieu-c226960c.mp4","durationSec":1062.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"859ac9a8e27bb2b8","etag":"dc31d2c04179db887f2a283998f7ac75","kichThuoc":106952196,"giay":1068,"goc":1795948065040,"noiDung":"8ee3286cf79bb15f"},
       "parts": [
         {"t":0,"den":80.53,"ten":"Ôn nhanh · hôm nay · Mở đầu: đảo ngược thứ tự thiết kế"},
         {"t":80.52,"den":170.85,"ten":"Đời thường: tờ hoá đơn và số bàn quán phở"},
@@ -4047,7 +4047,7 @@
         {"t":1050.68,"vi":"Bài sau, 3.2: phân tích đủ bốn kiểu quan hệ một vài, một nhiều, một vô số và nhiều nhiều trong MongoDB. Hẹn gặp bạn."}
       ]
     },
-    "mgo-3-2-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-02-quan-he-93d64d38.mp4","durationSec":1058.89,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-3-2-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-02-quan-he-93d64d38.mp4","durationSec":1058.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba8426f886ac6fa1","etag":"445e27fc8de5d5a767d1fb0020fbb465","kichThuoc":105480364,"giay":1064,"goc":1796585095483,"noiDung":"18edda625dbc6434"},
       "parts": [
         {"t":0,"den":126.85,"ten":"Ôn nhanh · hôm nay · Mở đầu: hình dạng tuỳ theo bao nhiêu"},
         {"t":126.85,"den":234.46,"ten":"Câu hỏi số lượng và sáu quy tắc năm 2014"},
@@ -4195,7 +4195,7 @@
         {"t":1055.91,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-3-3-pattern-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-03-pattern-1-6e368a1c.mp4","durationSec":1077.22,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-3-3-pattern-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-03-pattern-1-6e368a1c.mp4","durationSec":1077.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a04bdf0951722e6a","etag":"a65000c8f4fd90baeb82dae174604e42","kichThuoc":112822927,"giay":1082,"goc":1796045591901,"noiDung":"0aaa344cceb4efd6"},
       "parts": [
         {"t":0,"den":129.37,"ten":"Ôn nhanh · hôm nay · Mở đầu: từ hai nước đi tới bốn pattern"},
         {"t":129.37,"den":242.58,"ten":"Pattern 1 — Attribute: nhiều trường tuỳ chọn"},
@@ -4341,7 +4341,7 @@
         {"t":1074.23,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-3-4-pattern-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-04-pattern-2-5f444c2a.mp4","durationSec":1170.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-3-4-pattern-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-04-pattern-2-5f444c2a.mp4","durationSec":1170.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c3e95f34e9805f62","etag":"8bf21e49e0dd400da4797aa605625dbf","kichThuoc":122403881,"giay":1176,"goc":1796454548273,"noiDung":"8e2bf6a809dac33f"},
       "parts": [
         {"t":0,"den":80.98,"ten":"Ôn nhanh · hôm nay · Mở đầu: năm bài toán phá luật đơn giản"},
         {"t":80.98,"den":188.07,"ten":"Đời thường: năm hình ảnh dễ nhớ"},
@@ -4486,7 +4486,7 @@
         {"t":1159.87,"vi":"Bài sau, 3.5: những anti-pattern có thể làm sập production và cách nhận diện trước khi quá muộn. Hẹn gặp bạn."}
       ]
     },
-    "mgo-3-5-anti-pattern": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-05-anti-pattern-da1a7def.mp4","durationSec":1083.92,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-3-5-anti-pattern": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-05-anti-pattern-da1a7def.mp4","durationSec":1083.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c8d89c7f6a0510e5","etag":"8010ade5d1aa5f485075e5bec8106984","kichThuoc":118704755,"giay":1089,"goc":1796015094607,"noiDung":"854ee534620fa1cb"},
       "parts": [
         {"t":0,"den":120.02,"ten":"Ôn nhanh · hôm nay · Mở đầu: schema tồi không chết ngày đầu"},
         {"t":120.02,"den":221.51,"ten":"1 · Mảng không giới hạn (mô phỏng)"},
@@ -4632,7 +4632,7 @@
         {"t":1081,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-3-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-06-lab-thiet-ke-schema-1fd95d1f.mp4","durationSec":1013.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-3-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/03-thiet-ke-schema/03-06-lab-thiet-ke-schema-1fd95d1f.mp4","durationSec":1013.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7c625f8095662ea8","etag":"a44ae50ab6bc1f26546d9b8c2363eb3d","kichThuoc":112397111,"giay":1019,"goc":1795995084136,"noiDung":"e518e516be5bd03b"},
       "parts": [
         {"t":0,"den":83.6,"ten":"Ôn nhanh · hôm nay · Mở đầu: chẳng ai đưa sẵn collection"},
         {"t":83.6,"den":200.61,"ten":"Đời thường: bày kệ siêu thị và so với PostgreSQL"},
@@ -4761,7 +4761,7 @@
         {"t":1002.3,"vi":"Bài sau là Mốc dự án 3: lập tài liệu thiết kế schema cho đề tài riêng của bạn, rồi làm kiểm tra Chương 3. Hẹn gặp bạn."}
       ]
     },
-    "mgo-4-1-index-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-01-index-la-gi-1a21830e.mp4","durationSec":983.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-4-1-index-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-01-index-la-gi-1a21830e.mp4","durationSec":983.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"40765c333afbe943","etag":"5e0d12d3ad295313e3f57f08ac82847c","kichThuoc":99530959,"giay":989,"goc":1795948989478,"noiDung":"9806378f273f1978"},
       "parts": [
         {"t":0,"den":125.74,"ten":"Ôn nhanh · hôm nay"},
         {"t":125.74,"den":233.3,"ten":"Bộ dữ liệu đo thật: một triệu đơn hàng"},
@@ -4886,7 +4886,7 @@
         {"t":973.15,"vi":"Bài sau, 4.2: đọc chi tiết toàn bộ đầu ra explain executionStats và nhận diện từng tầng kế hoạch. Hẹn gặp bạn."}
       ]
     },
-    "mgo-4-2-explain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-02-doc-explain-571fcf01.mp4","durationSec":1079.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-4-2-explain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-02-doc-explain-571fcf01.mp4","durationSec":1079.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9a2dde4095ed5e49","etag":"8dda8618baf733f6cb90de4802df8c43","kichThuoc":112956916,"giay":1084,"goc":1795987103323,"noiDung":"c5b0fe560eed3d7b"},
       "parts": [
         {"t":0,"den":125.05,"ten":"Ôn nhanh · hôm nay"},
         {"t":125.05,"den":223.58,"ten":"Mức 1 · queryPlanner: kế hoạch chưa chạy"},
@@ -5029,7 +5029,7 @@
         {"t":1067.77,"vi":"Bài sau, 4.3: index phức hợp và luật ESR, cách chữa triệt để tầng SORT và filter trên FETCH. Hẹn gặp bạn."}
       ]
     },
-    "mgo-4-3-compound-esr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-03-compound-esr-5974fb37.mp4","durationSec":1154.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-4-3-compound-esr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-03-compound-esr-5974fb37.mp4","durationSec":1154.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"62ae5aa1c44ec2cd","etag":"11210e3c56e08acd60eaf000d7f81309","kichThuoc":114242594,"giay":1159,"goc":1795995051044,"noiDung":"5c41b124640a2daa"},
       "parts": [
         {"t":0,"den":114.66,"ten":"Ôn nhanh · hôm nay"},
         {"t":114.66,"den":240.99,"ten":"Đo thật: ba thứ tự trên 125.575 đơn PAID"},
@@ -5182,7 +5182,7 @@
         {"t":1139.84,"vi":"Bài sau, 4.4: các loại index đặc biệt gồm multikey, text, wildcard, partial, sparse, TTL, unique và hidden. Hẹn gặp bạn."}
       ]
     },
-    "mgo-4-4-index-dac-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-04-index-dac-biet-56cf4626.mp4","durationSec":1156.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-4-4-index-dac-biet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-04-index-dac-biet-56cf4626.mp4","durationSec":1156.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6333dc352f6ed685","etag":"165ec4eb54b9837c64fe275fc94e0a76","kichThuoc":114359474,"giay":1162,"goc":1795965616746,"noiDung":"956f48343a2e6e33"},
       "parts": [
         {"t":0,"den":118.04,"ten":"Ôn nhanh · hôm nay"},
         {"t":118.04,"den":228.68,"ten":"Mô phỏng 3D: Multikey bung khoá và bẫy mảng song song"},
@@ -5333,7 +5333,7 @@
         {"t":1146.32,"vi":"Bài sau, 4.5: truy vấn được phủ, cái giá của index và cách tìm index thừa. Hẹn gặp bạn."}
       ]
     },
-    "mgo-4-5-covered-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-05-covered-chi-phi-e5afca93.mp4","durationSec":1157.86,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-4-5-covered-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-05-covered-chi-phi-e5afca93.mp4","durationSec":1157.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f3110d2075442e36","etag":"947761537beb1f850202745dba5984d5","kichThuoc":120984380,"giay":1163,"goc":1797194248219,"noiDung":"c7b29a3801fc2f57"},
       "parts": [
         {"t":0,"den":123.68,"ten":"Ôn nhanh · hôm nay · Mở đầu: hai mặt của sổ sách index"},
         {"t":123.68,"den":226.85,"ten":"Mô phỏng 3D: FETCH hay PROJECTION_COVERED"},
@@ -5502,7 +5502,7 @@
         {"t":1154.21,"vi":"Hẹn gặp bạn ở bài sau."}
       ]
     },
-    "mgo-4-6-truy-van-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-06-truy-van-cham-b876096b.mp4","durationSec":1134.77,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-4-6-truy-van-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-06-truy-van-cham-b876096b.mp4","durationSec":1134.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55be0159aa8c4be3","etag":"9a21575b89cbb03b451d32ae6224b95c","kichThuoc":114296848,"giay":1140,"goc":1796578854169,"noiDung":"8d4e930ebccb2fc8"},
       "parts": [
         {"t":0,"den":103.46,"ten":"Ôn nhanh · hôm nay · Mở đầu: bộ đồ nghề điều tra"},
         {"t":103.46,"den":213.76,"ten":"Profiler: bắt thao tác chậm vào system.profile"},
@@ -5668,7 +5668,7 @@
         {"t":1131.8,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-4-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-07-lab-nam-truy-van-cham-20513a2c.mp4","durationSec":1084.09,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-4-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/04-index-explain/04-07-lab-nam-truy-van-cham-20513a2c.mp4","durationSec":1084.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d766fd334e6c9bcd","etag":"1de5556271d9f8360b5b67b4452103f5","kichThuoc":112998894,"giay":1089,"goc":1796035917060,"noiDung":"b368c045ee7353e3"},
       "parts": [
         {"t":0,"den":83.22,"ten":"Ôn nhanh · hôm nay · Mở đầu: phiếu việc năm màn hình chậm"},
         {"t":83.22,"den":207.8,"ten":"Chuẩn bị và công cụ đo lab4-do.js"},
@@ -5812,7 +5812,7 @@
         {"t":1071.57,"vi":"Bài sau là Mốc dự án 4: áp dụng trọn quy trình index có bằng chứng explain vào đề tài của riêng bạn, rồi kiểm tra Chương 4. Hẹn gặp bạn."}
       ]
     },
-    "mgo-5-1-pipeline-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-01-pipeline-co-ban-aa70c1e6.mp4","durationSec":1061.65,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-5-1-pipeline-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-01-pipeline-co-ban-aa70c1e6.mp4","durationSec":1061.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ab27e592295dcec2","etag":"b3829d7e856abad2830fa53e3fd2cf6b","kichThuoc":108102021,"giay":1067,"goc":1796008116431,"noiDung":"9ac860c5fd31decc"},
       "parts": [
         {"t":0,"den":82.68,"ten":"Ôn nhanh · hôm nay · Mở đầu: câu hỏi của người quản lý"},
         {"t":82.68,"den":169.63,"ten":"Đời thường: kiểm phiếu bầu tổ dân phố"},
@@ -5966,7 +5966,7 @@
         {"t":1058.67,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-5-2-unwind-lookup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-02-unwind-lookup-fdffc5b0.mp4","durationSec":1020.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-5-2-unwind-lookup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-02-unwind-lookup-fdffc5b0.mp4","durationSec":1020.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"57642a673bca7ddc","etag":"411779e5b1c09bcedc5051fcf79d56b2","kichThuoc":100016001,"giay":1026,"goc":1796188466672,"noiDung":"6a34112e709f76a3"},
       "parts": [
         {"t":0,"den":82.19,"ten":"Ôn nhanh · hôm nay · Mở đầu: nối dữ liệu và hai cái giá"},
         {"t":82.18,"den":174.2,"ten":"Đời thường: túi hàng và tủ hồ sơ"},
@@ -6098,7 +6098,7 @@
         {"t":1008.52,"vi":"Bài sau, 5.3: biểu thức với cond, ngày tháng, facet và bucket để làm báo cáo đa chiều ngay trong một lần chạy. Hẹn gặp bạn."}
       ]
     },
-    "mgo-5-3-bieu-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-03-bieu-thuc-63f6a676.mp4","durationSec":1112.41,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-5-3-bieu-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-03-bieu-thuc-63f6a676.mp4","durationSec":1112.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14db4c056eeb94ed","etag":"ee286b18b3fc206d79c43b147b419c13","kichThuoc":118526518,"giay":1118,"goc":1796037594730,"noiDung":"2a39c73912d277da"},
       "parts": [
         {"t":0,"den":120.44,"ten":"Ôn nhanh · hôm nay"},
         {"t":120.44,"den":241.51,"ten":"Bẫy múi giờ, đo thật: đếm đơn quanh giao thừa"},
@@ -6253,7 +6253,7 @@
         {"t":1109.39,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-5-4-window": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-04-ham-cua-so-d11e0f21.mp4","durationSec":1099.09,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-5-4-window": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-04-ham-cua-so-d11e0f21.mp4","durationSec":1099.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f99d7d6e930bb813","etag":"fc17188596d48d8d02769bac1cad6304","kichThuoc":116069468,"giay":1104,"goc":1796143709405,"noiDung":"1db539af39217805"},
       "parts": [
         {"t":0,"den":140.15,"ten":"Ôn nhanh · hôm nay · Mở đầu: khi group là chưa đủ"},
         {"t":140.15,"den":245.09,"ten":"Mô phỏng 3D: cửa sổ trượt trên dòng dữ liệu tháng"},
@@ -6406,7 +6406,7 @@
         {"t":1095.88,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-5-5-toi-uu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-05-toi-uu-pipeline-c4462675.mp4","durationSec":1240.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-5-5-toi-uu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-05-toi-uu-pipeline-c4462675.mp4","durationSec":1240.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"888c50393db5e630","etag":"27a9afdce73909684a3c2cb1c35e1560","kichThuoc":131253119,"giay":1246,"goc":1795967162150,"noiDung":"e1915ff074d01ad3"},
       "parts": [
         {"t":0,"den":128.67,"ten":"Ôn nhanh · hôm nay · Mở đầu: từ hai nghìn đơn lên production"},
         {"t":128.67,"den":235.43,"ten":"Công cụ đọc kế hoạch: ke-pipeline.js"},
@@ -6566,7 +6566,7 @@
         {"t":1227.87,"vi":"Bài sau, 5.6: Lab dựng bảng điều khiển doanh số CT Shop, và đo thật bẫy ngày bị huỷ hết đơn với merge. Hẹn gặp bạn."}
       ]
     },
-    "mgo-5-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-06-lab-bang-dieu-khien-b4d40792.mp4","durationSec":1120.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-5-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/05-aggregation/05-06-lab-bang-dieu-khien-b4d40792.mp4","durationSec":1120.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2c5f5e51861fcff1","etag":"e6154e6b09ed0f1cc0170d255df6e1c0","kichThuoc":132270585,"giay":1125,"goc":1795965570146,"noiDung":"bbef6d2827be4a3e"},
       "parts": [
         {"t":0,"den":87.86,"ten":"Ôn nhanh · hôm nay"},
         {"t":87.86,"den":206.01,"ten":"Chuẩn bị môi trường, quy ước và năm nhiệm vụ"},
@@ -6707,7 +6707,7 @@
         {"t":1109.23,"vi":"Bài sau là Mốc dự án 5: dựng ba báo cáo aggregation pipeline trên chính dự án riêng của bạn. Hẹn gặp bạn."}
       ]
     },
-    "mgo-6-1-nguyen-tu-mot-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-01-nguyen-tu-mot-tai-lieu-ff307bbc.mp4","durationSec":1150.24,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-6-1-nguyen-tu-mot-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-01-nguyen-tu-mot-tai-lieu-ff307bbc.mp4","durationSec":1150.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d48caa1ffd324895","etag":"3a07b13c148341567d9821c75b2c432a","kichThuoc":123631373,"giay":1156,"goc":1796009859140,"noiDung":"9b5a0369ff70b8a4"},
       "parts": [
         {"t":0,"den":139.93,"ten":"Ôn nhanh · hôm nay · Mở đầu: bảo đảm nguyên tử dừng ở đâu?"},
         {"t":139.93,"den":248.33,"ten":"Mọi thứ trong một tài liệu, trong một bước"},
@@ -6879,7 +6879,7 @@
         {"t":1140.37,"vi":"Bài sau, 6.2: Transaction nhiều tài liệu với session, thử lại và giới hạn. Hẹn gặp bạn."}
       ]
     },
-    "mgo-6-2-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-02-transaction-2d145f04.mp4","durationSec":1077.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-6-2-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-02-transaction-2d145f04.mp4","durationSec":1077.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"67cd5f1862487ce6","etag":"bac1d9547b35f33bd91033096f1204f0","kichThuoc":116717116,"giay":1083,"goc":1796188579708,"noiDung":"0d8c78efee0d587c"},
       "parts": [
         {"t":0,"den":142.98,"ten":"Ôn nhanh · hôm nay · Mở đầu: nhiều lệnh như một khối"},
         {"t":142.98,"den":249.32,"ten":"Chạy thật: chuyển tiền với withTransaction"},
@@ -7020,7 +7020,7 @@
         {"t":1065.34,"vi":"Bài sau, 6.3: Write concern, để hiểu chữ đã lưu thật sự có nghĩa là gì trên cụm nhiều máy. Hẹn gặp bạn."}
       ]
     },
-    "mgo-6-3-write-concern": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-03-write-concern-01c11844.mp4","durationSec":1117.23,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-6-3-write-concern": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-03-write-concern-01c11844.mp4","durationSec":1117.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c705316764d26b84","etag":"c4fecd62c3256fa9d46c6b4027ad3f9b","kichThuoc":115607076,"giay":1122,"goc":1796034330002,"noiDung":"b3027602352462fc"},
       "parts": [
         {"t":0,"den":85.79,"ten":"Ôn nhanh · hôm nay"},
         {"t":85.79,"den":213.76,"ten":"Đời thường: gửi hồ sơ ở bưu điện và năm mức write concern"},
@@ -7163,7 +7163,7 @@
         {"t":1114.2,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-6-4-read-concern": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-04-read-concern-a112297e.mp4","durationSec":1178.44,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-6-4-read-concern": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-04-read-concern-a112297e.mp4","durationSec":1178.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b36029337c2534f","etag":"9138a78c59f67ad716672475346142aa","kichThuoc":124333949,"giay":1184,"goc":1797196555434,"noiDung":"4cc37dc52e4adb9a"},
       "parts": [
         {"t":0,"den":83.26,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.26,"den":203.66,"ten":"Đời thường: bảng tỉ giá ở ngân hàng"},
@@ -7325,7 +7325,7 @@
         {"t":1175.51,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-05-lab-chuyen-tien-giu-hang-4025a06b.mp4","durationSec":1076.7,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/06-transaction/06-05-lab-chuyen-tien-giu-hang-4025a06b.mp4","durationSec":1076.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d69eef0c7e908178","etag":"efcda5343d2932023672297ffe7c932f","kichThuoc":115709164,"giay":1082,"goc":1796044457807,"noiDung":"9bb72d17dbf2941d"},
       "parts": [
         {"t":0,"den":123.3,"ten":"Ôn nhanh · hôm nay · Mở đầu: 354 yêu cầu bắn cùng một lúc"},
         {"t":123.3,"den":237.61,"ten":"Chuẩn bị môi trường và hợp đồng mô-đun"},
@@ -7479,7 +7479,7 @@
         {"t":1073.73,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-7-1-replica-set": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-01-replica-set-a1dec7fb.mp4","durationSec":1383.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-7-1-replica-set": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-01-replica-set-a1dec7fb.mp4","durationSec":1383.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ca40c59b8898958b","etag":"370b55aef4cf20045cc01b21b87adc2e","kichThuoc":142679218,"giay":1388,"goc":1795966051457,"noiDung":"2c87a47c4401be09"},
       "parts": [
         {"t":0,"den":82.94,"ten":"Ôn nhanh · hôm nay"},
         {"t":82.94,"den":206.76,"ten":"Đời thường: một sổ cái, hai thư ký và bốn bước chạy"},
@@ -7657,7 +7657,7 @@
         {"t":1369.42,"vi":"Bài sau, 7.2: chuyển dự phòng thật — ta tự tay giết primary đang chạy, xem rollback và kiểm chứng write concern majority. Hẹn gặp bạn."}
       ]
     },
-    "mgo-7-2-failover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-02-chuyen-du-phong-eb2c2f56.mp4","durationSec":1250.35,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-7-2-failover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-02-chuyen-du-phong-eb2c2f56.mp4","durationSec":1250.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"482f059da3308f11","etag":"c201f2e9b43da335161a026baf12c806","kichThuoc":131622787,"giay":1256,"goc":1796043188040,"noiDung":"c96799875fb5e94d"},
       "parts": [
         {"t":0,"den":133.97,"ten":"Ôn nhanh · hôm nay"},
         {"t":133.97,"den":264.66,"ten":"Ứng dụng được thử: ghi liên tục và hỗn loạn"},
@@ -7835,7 +7835,7 @@
         {"t":1246.49,"vi":"Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "mgo-7-3-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-03-thanh-vien-9a329453.mp4","durationSec":976.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-7-3-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-03-thanh-vien-9a329453.mp4","durationSec":976.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7903059b59133f10","etag":"f32065ae450298f6a01908d7a1b5a460","kichThuoc":101262080,"giay":981,"goc":1795967144792,"noiDung":"f3ff3005fcc0fed2"},
       "parts": [
         {"t":0,"den":130.37,"ten":"Ôn nhanh · hôm nay"},
         {"t":130.37,"den":245.6,"ten":"Thí nghiệm 1: cấu hình r3 thành bản sao trễ và ẩn"},
@@ -7967,7 +7967,7 @@
         {"t":962.53,"vi":"Bài sau, 7.4: Sharding với mongos, config server, chunk và balancer khi dữ liệu vượt sức một cụm. Hẹn gặp bạn."}
       ]
     },
-    "mgo-7-4-sharding": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-04-sharding-9d127da3.mp4","durationSec":1371.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-7-4-sharding": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-04-sharding-9d127da3.mp4","durationSec":1371.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dc10dbdff2fb0f89","etag":"036b75813235a7b892b3adacbaf7477b","kichThuoc":140125487,"giay":1377,"goc":1796188827548,"noiDung":"266e494a85817910"},
       "parts": [
         {"t":0,"den":82.26,"ten":"Ôn nhanh · hôm nay"},
         {"t":82.26,"den":202.92,"ten":"Đời thường: thư viện có nhiều chi nhánh"},
@@ -8144,7 +8144,7 @@
         {"t":1360.38,"vi":"Bài sau, 7.5: Chọn shard key với ba tiêu chí số giá trị, tần suất và bẫy khoá tăng dần. Hẹn gặp bạn."}
       ]
     },
-    "mgo-7-5-shard-key": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-05-shard-key-1784ec5d.mp4","durationSec":1166.74,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-7-5-shard-key": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-05-shard-key-1784ec5d.mp4","durationSec":1166.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a4054b7bb3ac3058","etag":"597ae604ccfb4255e76900f74b450040","kichThuoc":122448546,"giay":1172,"goc":1796009672018,"noiDung":"2eb1f4f6a8a5c52a"},
       "parts": [
         {"t":0,"den":123.47,"ten":"Ôn nhanh · hôm nay"},
         {"t":123.47,"den":236.72,"ten":"Đo trước khi chọn: lệnh analyzeShardKey"},
@@ -8316,7 +8316,7 @@
         {"t":1163.17,"vi":"Hẹn gặp bạn ở bài sau."}
       ]
     },
-    "mgo-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-06-lab-song-sot-mat-may-cd19ec94.mp4","durationSec":992.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/07-replica-sharding/07-06-lab-song-sot-mat-may-cd19ec94.mp4","durationSec":992.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"22d306f376536afd","etag":"fbc0280e268f5559fa90a27acebe424c","kichThuoc":103554806,"giay":997,"goc":1796188455645,"noiDung":"ef4406a736f90a52"},
       "parts": [
         {"t":0,"den":115.27,"ten":"Ôn nhanh · hôm nay · Mở đầu: câu hỏi của khách hàng"},
         {"t":115.27,"den":213.88,"ten":"Mô phỏng 3D: hai mạng và cái bẫy split-brain"},
@@ -8450,7 +8450,7 @@
         {"t":981.27,"vi":"Bài sau là Mốc dự án 7: dựng cụm ba máy và chạy buổi diễn tập chuyển dự phòng trên chính dự án của bạn. Hẹn gặp bạn."}
       ]
     },
-    "mgo-8-1-driver-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-01-driver-node-d13955a3.mp4","durationSec":1269.46,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-8-1-driver-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-01-driver-node-d13955a3.mp4","durationSec":1269.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c0d2085ca935c77d","etag":"6cc6fa0d3360cc16976d4b586d3c6f5b","kichThuoc":131411114,"giay":1275,"goc":1796600655170,"noiDung":"9d4e4bb0c3140ed7"},
       "parts": [
         {"t":0,"den":82.88,"ten":"Ôn nhanh · hôm nay"},
         {"t":82.88,"den":201.77,"ten":"Đời thường: công ty có đội xe riêng"},
@@ -8618,7 +8618,7 @@
         {"t":1256.56,"vi":"Bài sau, 8.2: Mongoose với schema, kiểm hợp lệ, middleware, lean và populate đứng ngay trên nền driver hôm nay. Hẹn gặp bạn."}
       ]
     },
-    "mgo-8-2-mongoose": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-02-mongoose-e805c7f8.mp4","durationSec":1344.81,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-8-2-mongoose": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-02-mongoose-e805c7f8.mp4","durationSec":1344.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bd387afde3519431","etag":"919ef68109931fe7c5790ba235e50b52","kichThuoc":137304785,"giay":1350,"goc":1796044690984,"noiDung":"41b178d06ecf87eb"},
       "parts": [
         {"t":0,"den":93.76,"ten":"Ôn nhanh · hôm nay"},
         {"t":93.76,"den":213.15,"ten":"Đời thường: lễ tân cầm danh sách kiểm"},
@@ -8799,7 +8799,7 @@
         {"t":1341.86,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-8-3-mongoose-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-03-mongoose-nang-cao-02a814c3.mp4","durationSec":1159.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-8-3-mongoose-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-03-mongoose-nang-cao-02a814c3.mp4","durationSec":1159.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a46594584a6f433","etag":"968e8931f95681dc203f52c690f04a02","kichThuoc":122439945,"giay":1165,"goc":1795967947585,"noiDung":"e864de93701bf4dd"},
       "parts": [
         {"t":0,"den":124.22,"ten":"Ôn nhanh · hôm nay · Mở đầu: năm sự cố chỉ lộ khi chạy thật"},
         {"t":124.22,"den":232.8,"ten":"Transaction: session bị quên trong mã nguồn"},
@@ -8945,7 +8945,7 @@
         {"t":1146.73,"vi":"Bài sau, 8.4: Spring Data MongoDB sau phần cơ bản với transaction, Decimal128, ghi lô và auditing. Hẹn gặp bạn."}
       ]
     },
-    "mgo-8-4-spring-data": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-04-spring-data-dd9fdab8.mp4","durationSec":1134.13,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-8-4-spring-data": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-04-spring-data-dd9fdab8.mp4","durationSec":1134.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5191d2e58d34ed81","etag":"579536db87bd33ef5bf1ec53471807cb","kichThuoc":127165194,"giay":1139,"goc":1796600853313,"noiDung":"007ea245758998b3"},
       "parts": [
         {"t":0,"den":90.78,"ten":"Ôn nhanh · hôm nay · Mở đầu: bốn trụ cột khi chịu tải"},
         {"t":90.78,"den":193.37,"ten":"Đời thường: con dấu của kiểm soát viên ngân hàng"},
@@ -9099,7 +9099,7 @@
         {"t":1131.21,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-05-lab-hai-nen-tang-3f3ee26d.mp4","durationSec":1151.53,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/08-tu-ung-dung/08-05-lab-hai-nen-tang-3f3ee26d.mp4","durationSec":1151.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"579e00b16396f145","etag":"cd0b2c87841769ddd3320299c54b1f76","kichThuoc":130653913,"giay":1157,"goc":1796009828164,"noiDung":"eea04ae67b50a5df"},
       "parts": [
         {"t":0,"den":83.54,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.54,"den":219.02,"ten":"Đời thường & chuẩn bị môi trường lab"},
@@ -9249,7 +9249,7 @@
         {"t":1148.56,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-9-1-su-co-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-01-su-co-that-54cc2340.mp4","durationSec":1225.05,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-9-1-su-co-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-01-su-co-that-54cc2340.mp4","durationSec":1225.05,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6ca2bb58226f9fa4","etag":"f124e09899f439aa52495acc554dd894","kichThuoc":122161769,"giay":1230,"goc":1795969332892,"noiDung":"4accb71994ba9435"},
       "parts": [
         {"t":0,"den":88.08,"ten":"Ôn nhanh · hôm nay · Mở đầu: hai câu hỏi bằng câu lệnh"},
         {"t":88.08,"den":207.23,"ten":"Đời thường: ngôi nhà và ba lớp cửa"},
@@ -9401,7 +9401,7 @@
         {"t":1212.43,"vi":"Bài sau, 9.2: Xác thực, người dùng, vai trò và quyền tối thiểu — lắp ổ khoá chuẩn cho ngôi nhà dữ liệu. Hẹn gặp bạn."}
       ]
     },
-    "mgo-9-2-xac-thuc-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-02-xac-thuc-phan-quyen-9b87780e.mp4","durationSec":1258.33,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-9-2-xac-thuc-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-02-xac-thuc-phan-quyen-9b87780e.mp4","durationSec":1258.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cb79bee43f7d1227","etag":"6c824d06899973efb36fd046b7e82035","kichThuoc":131290750,"giay":1264,"goc":1796601190598,"noiDung":"0064809b33f8887c"},
       "parts": [
         {"t":0,"den":87.46,"ten":"Ôn nhanh · hôm nay · Mở đầu: xác thực khác gì phân quyền?"},
         {"t":87.46,"den":205.56,"ten":"Đời thường: toà văn phòng dùng thẻ từ"},
@@ -9601,7 +9601,7 @@
         {"t":1255.37,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-9-3-nosql-injection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-03-nosql-injection-a5c1378c.mp4","durationSec":1132.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-9-3-nosql-injection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-03-nosql-injection-a5c1378c.mp4","durationSec":1132.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"92da758733b70979","etag":"cb4986b913e278bc6061b7ffa6284538","kichThuoc":138271968,"giay":1138,"goc":1795941974136,"noiDung":"e609a0475cffc357"},
       "parts": [
         {"t":0,"den":90.26,"ten":"Ôn nhanh · hôm nay"},
         {"t":90.26,"den":185.11,"ten":"Đời thường: tờ đơn ô trống và so với PostgreSQL"},
@@ -9749,7 +9749,7 @@
         {"t":1121.31,"vi":"Bài sau, 9.4: mã hoá, mã hoá theo trường và kiểm toán để giữ an toàn ngay cả khi ổ đĩa bị lấy cắp. Hẹn gặp bạn."}
       ]
     },
-    "mgo-9-4-ma-hoa-kiem-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-04-ma-hoa-kiem-toan-ac8c6791.mp4","durationSec":1251.49,"nguonCau":"srt","nguonPhan":"canh",
+    "mgo-9-4-ma-hoa-kiem-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-04-ma-hoa-kiem-toan-ac8c6791.mp4","durationSec":1251.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cc3f6773f79f0c73","etag":"251693634e5710bff090c68b7534d332","kichThuoc":136204827,"giay":1257,"goc":1796018715040,"noiDung":"df0ff964a691234d"},
       "parts": [
         {"t":0,"den":130.05,"ten":"Ôn nhanh · hôm nay · Mở đầu: xác thực không phải mã hoá"},
         {"t":130.05,"den":231.17,"ten":"Lúc lưu trữ: grep thẳng tệp WiredTiger"},
@@ -9926,7 +9926,7 @@
         {"t":1248.29,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "mgo-9-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-05-lab-dot-nhap-va-api-247804d8.mp4","durationSec":1114.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mgo-9-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/mongodb/09-bao-mat/09-05-lab-dot-nhap-va-api-247804d8.mp4","durationSec":1114.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c008ddac8969e39c","etag":"29f6f5b908cd807131c8db4a58fbaf28","kichThuoc":115235165,"giay":1119,"goc":1795968354893,"noiDung":"f0685bb15f1b7158"},
       "parts": [
         {"t":0,"den":85.72,"ten":"Ôn nhanh · hôm nay · Bối cảnh: buổi soát bảo mật CT Shop"},
         {"t":85.72,"den":193.49,"ten":"Đời thường: kho hàng không khoá và hai tầng bảo vệ"},

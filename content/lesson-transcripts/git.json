@@ -2,7 +2,7 @@
   "courseSlug": "git",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "git-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-00-slide-muc-0-59d03603.mp4","durationSec":639.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-00-slide-muc-0-59d03603.mp4","durationSec":639.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7d0450e731721b5e","etag":"82fb5dcf05202062b591002965715924","kichThuoc":136715769,"giay":645,"goc":1795266954011,"noiDung":"2d5c492016630eee"},
       "parts": [
         {"t":0,"den":82.82,"ten":"Chào bạn · Mục 0 trong 31 slide"},
         {"t":82.82,"den":167.48,"ten":"Lịch sử: từ email vá lỗi tới 180 triệu lập trình viên"},
@@ -83,7 +83,7 @@
         {"t":629.02,"vi":"Mỗi bài trong Mục 0 đều có phần Thực hành ngay dưới bài trên cuongthai.com. Bắt đầu bằng buổi này, rồi sang bài 0.1 nhé."}
       ]
     },
-    "git-0-1-gioi-thieu-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-01-gioi-thieu-lo-trinh-e7d597aa.mp4","durationSec":520.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-1-gioi-thieu-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-01-gioi-thieu-lo-trinh-e7d597aa.mp4","durationSec":520.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0eeb42ec0c85e2da","etag":"365e6bbc0f6f0a03c26cd11caeeb56a5","kichThuoc":47099099,"giay":525,"goc":1795217953105,"noiDung":"11900b9e8f4393f2"},
       "parts": [
         {"t":0,"den":131.14,"ten":"Chào bạn · ôn nhanh 0.0 · Năm lệnh và những lời đồn"},
         {"t":131.14,"den":248.05,"ten":"Khoá này viết cho ai · Học xong bạn làm được gì"},
@@ -153,7 +153,7 @@
         {"t":508.56,"vi":"Xem xong bản đồ rồi, bạn mở phần Thực hành ngay dưới video này, ghi ba khoảnh khắc Git của nhóm và gắn số chương, rồi hẵng sang bài 0.2 nhé."}
       ]
     },
-    "git-0-2-van-de-git-giai-quyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-02-van-de-git-giai-quyet-c6c4cb8c.mp4","durationSec":526.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-2-van-de-git-giai-quyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-02-van-de-git-giai-quyet-c6c4cb8c.mp4","durationSec":526.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2fe903b456679311","etag":"04e9c2e707e60ab2dc6bd748a9edcd6d","kichThuoc":40329559,"giay":531,"goc":1795216187122,"noiDung":"b2e6d83a62d0b415"},
       "parts": [
         {"t":0,"den":133.45,"ten":"Chào bạn · ôn nhanh 0.1 · Báo cáo final final v2"},
         {"t":133.45,"den":236.72,"ten":"Ba thế hệ quản lý phiên bản · Ba mục tiêu khi Git ra đời"},
@@ -223,7 +223,7 @@
         {"t":515.03,"vi":"Hiểu vấn đề rồi, bạn làm phần Thực hành ngay dưới video, dựng lại câu chuyện báo cáo bằng ba commit, rồi hẵng sang bài 0.3 nhé."}
       ]
     },
-    "git-0-3-cai-dat-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-03-cai-dat-cau-hinh-465686f7.mp4","durationSec":532.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-3-cai-dat-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-03-cai-dat-cau-hinh-465686f7.mp4","durationSec":532.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ce8fdd571aecabd","etag":"ea16b7893401e2248f3b779030da98fd","kichThuoc":43712020,"giay":538,"goc":1795216287523,"noiDung":"89332ea95fa7a059"},
       "parts": [
         {"t":0,"den":111.44,"ten":"Chào bạn · ôn nhanh 0.2 · Mười lăm phút đỡ một năm bực"},
         {"t":111.44,"den":191.13,"ten":"Danh tính: tên và email · Bốn thiết lập chặn lỗi"},
@@ -289,7 +289,7 @@
         {"t":522.3,"vi":"Cài xong rồi, bạn làm phần Thực hành ngay dưới video, đến khi GitHub chào đúng tên bạn, rồi hẵng sang bài 0.4 nhé."}
       ]
     },
-    "git-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-04-cach-hoc-68609235.mp4","durationSec":464.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-04-cach-hoc-68609235.mp4","durationSec":464.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f2acf26c013c7989","etag":"9f7e7c0a16021e8497b0a031b15204ca","kichThuoc":38210232,"giay":470,"goc":1795216881222,"noiDung":"e4b88a8ea5d0a568"},
       "parts": [
         {"t":0,"den":89.08,"ten":"Chào bạn · ôn nhanh 0.3 · Git là kỹ năng của đôi tay"},
         {"t":89.08,"den":182.24,"ten":"Sinh lịch sử để nghịch · Ba câu hỏi trước khi bấm Enter"},
@@ -353,7 +353,7 @@
         {"t":454.21,"vi":"Xong Mục 0 rồi, bạn làm phần Thực hành ngay dưới video, phá thu-git rồi cứu nó bằng reflog, trước khi sang chương mới nhé."}
       ]
     },
-    "git-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-05-bat-dau-tai-day-b529f6be.mp4","durationSec":618.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-05-bat-dau-tai-day-b529f6be.mp4","durationSec":618.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02956988e5cfed0c","etag":"a24ed4fb6b5febbc2d98f6c595826b7c","kichThuoc":49554483,"giay":624,"goc":1795218026809,"noiDung":"3ec0891c3ad9bb00"},
       "parts": [
         {"t":0,"den":127.13,"ten":"Chào bạn · Bắt đầu tại đây · Ba dòng lệnh chép của bạn"},
         {"t":127.13,"den":214.82,"ten":"Định nghĩa: hệ quản lý phiên bản phân tán · GitHub là gì"},
@@ -431,7 +431,7 @@
         {"t":609.79,"vi":"Làm phần Thực hành: tạo tài khoản GitHub, tìm commit đầu tiên của Git, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-0-6-bat-dau-khi-khong-co-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-06-khi-khong-co-git-e781b144.mp4","durationSec":551.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-0-6-bat-dau-khi-khong-co-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/00-gioi-thieu/00-06-khi-khong-co-git-e781b144.mp4","durationSec":551.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"66b1d27c17030a98","etag":"ff76883caff2405535a4f74fe41a9a32","kichThuoc":41947432,"giay":556,"goc":1795216249101,"noiDung":"6731a86ef3880e2c"},
       "parts": [
         {"t":0,"den":88.59,"ten":"Chào bạn · Bắt đầu tại đây (2/2)"},
         {"t":88.58,"den":185.62,"ten":"Toy Story 2 suýt bị xoá sạch (1998)"},
@@ -504,7 +504,7 @@
         {"t":540.15,"vi":"Bạn mở bài này trên cuongthai.com, ngay dưới video, làm phần Thực hành để có commit đầu tiên, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-00-slide-chuong-1-3c903825.mp4","durationSec":384.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-00-slide-chuong-1-3c903825.mp4","durationSec":384.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"993bc9f01ba9f7f2","etag":"0c4bd99def25a560250f873590c99a67","kichThuoc":69315211,"giay":390,"goc":1795614172743,"noiDung":"6c1c2d95b9da9c98"},
       "parts": [
         {"t":0,"den":88.78,"ten":"Chào bạn · Chương 1 trong 16 slide · Bản đồ chương"},
         {"t":88.78,"den":185.84,"ten":"git status là bản đồ ba cây"},
@@ -553,7 +553,7 @@
         {"t":372.67,"vi":"Mỗi bài 1.1 tới 1.5 đều có video riêng, phần Thực hành dưới bài, và bài luyện trên Code Lab Git. Bắt đầu từ bài 1.1 nhé."}
       ]
     },
-    "git-1-1-ba-cai-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-01-ba-cai-cay-e9ef2857.mp4","durationSec":630.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-1-1-ba-cai-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-01-ba-cai-cay-e9ef2857.mp4","durationSec":630.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"847d5e6f777af518","etag":"345cc86ab8e72fc8454e65346f2045c1","kichThuoc":54784150,"giay":635,"goc":1795614855380,"noiDung":"b72a1a0dd5463dce"},
       "parts": [
         {"t":0,"den":95.36,"ten":"Chào bạn · Chương 1 Bài 1.1 · Một file hiện hai lần"},
         {"t":95.36,"den":188.95,"ten":"Ba cái cây là gì · Slide: vòng tuần hoàn ba cây"},
@@ -634,7 +634,7 @@
         {"t":618.49,"vi":"Hiểu ba cây rồi, bạn làm phần Thực hành ngay dưới video, rồi vào Code Lab Git luyện đọc MM, M và hai dấu hỏi cho thật nhanh nhé."}
       ]
     },
-    "git-1-2-commit-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-02-commit-la-gi-662a05d1.mp4","durationSec":669.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-1-2-commit-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-02-commit-la-gi-662a05d1.mp4","durationSec":669.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"36254fd608b02d75","etag":"4cdda7c3749e055965b42bb56c10b119","kichThuoc":57252593,"giay":675,"goc":1795199460344,"noiDung":"a180e13cb1d5b739"},
       "parts": [
         {"t":0,"den":96.15,"ten":"Chào bạn · Bài 1.2 · Ảnh chụp, không phải biên lai"},
         {"t":96.15,"den":182.47,"ten":"Bốn phần của một commit · Chạy thật: mở commit bằng cat-file"},
@@ -718,7 +718,7 @@
         {"t":657.96,"vi":"Hiểu commit rồi, bạn làm phần Thực hành ngay dưới video, lần tay từ HEAD xuống blob, rồi vào Code Lab Git luyện thêm nhé."}
       ]
     },
-    "git-1-3-vong-lap-hang-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-03-vong-lap-hang-ngay-3b6700fa.mp4","durationSec":686.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-1-3-vong-lap-hang-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-03-vong-lap-hang-ngay-3b6700fa.mp4","durationSec":686.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a637636afc9f19cb","etag":"cfee22b040e949ff8cff376592d8f248","kichThuoc":58770002,"giay":692,"goc":1795199586420,"noiDung":"9ce51d622e4a5a7e"},
       "parts": [
         {"t":0,"den":84.98,"ten":"Chào bạn · Bài 1.3 · Bốn lệnh, chín mươi phần trăm"},
         {"t":84.98,"den":181.39,"ten":"Ba khuôn mặt của git diff · Đọc một diff thật"},
@@ -804,7 +804,7 @@
         {"t":675.52,"vi":"Quen tay rồi, bạn làm phần Thực hành dưới video, chẻ một file bừa bộn thành hai commit, rồi vào Code Lab Git luyện add -p nhé."}
       ]
     },
-    "git-1-4-loi-nhan-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-04-loi-nhan-commit-57cb02d2.mp4","durationSec":558.85,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-1-4-loi-nhan-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-04-loi-nhan-commit-57cb02d2.mp4","durationSec":558.85,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4cb09bf6013d3253","etag":"48b7888998761613b3309acd54e3f321","kichThuoc":46939519,"giay":564,"goc":1795199318697,"noiDung":"0f6d4fbb1e558896"},
       "parts": [
         {"t":0,"den":96.29,"ten":"Chào bạn · Bài 1.4 · Hai lịch sử, cùng một công gõ"},
         {"t":96.29,"den":177.13,"ten":"Chạy thật: một lời nhắn đầy đủ · Vì sao thể mệnh lệnh"},
@@ -877,7 +877,7 @@
         {"t":547.5,"vi":"Viết lời nhắn quen tay rồi, bạn làm phần Thực hành dưới video, sửa ba lời nhắn cũ của mình, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-1-5-gitignore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-05-gitignore-1657f914.mp4","durationSec":609.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-1-5-gitignore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/02-mo-hinh/02-05-gitignore-1657f914.mp4","durationSec":609.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cc054fe590d37454","etag":"16a3bd69089d895c962c8cb8dccef381","kichThuoc":45317878,"giay":615,"goc":1795199358560,"noiDung":"aba5cc405563e1dc"},
       "parts": [
         {"t":0,"den":80.74,"ten":"Chào bạn · Bài 1.5 · Vạch ranh giới cho kho mã"},
         {"t":80.74,"den":204.98,"ten":"Vì sao bốn nhóm đó · Bí mật đã commit: xoay trước, dọn sau"},
@@ -953,7 +953,7 @@
         {"t":598.23,"vi":"Xong Chương 1 rồi, bạn làm phần Thực hành dưới video, rồi làm bài kiểm tra Chương 1 và luyện Code Lab Git trước khi sang Chương 2 nhé."}
       ]
     },
-    "git-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-00-slide-chuong-10-f9ec155c.mp4","durationSec":450.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-00-slide-chuong-10-f9ec155c.mp4","durationSec":450.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dbbca9a50aa988b8","etag":"8377c0872a4cb8a4790bbd4a5a2477bf","kichThuoc":93228304,"giay":456,"goc":1795210151962,"noiDung":"a0c1bb70347e9f67"},
       "parts": [
         {"t":0,"den":81.64,"ten":"Chào bạn · Chương 10 trong 18 slide · Bản đồ chương"},
         {"t":81.64,"den":161.27,"ten":"Vá gấp không đụng nhánh dở · Luật của worktree"},
@@ -1008,7 +1008,7 @@
         {"t":438.61,"vi":"Bạn đạt khi chỉ ra được bằng output thật chỗ khác nhau giữa một trăm sáu mươi nghìn và một trăm nghìn sáu trăm bốn mươi bốn. Bài kế là 10.1. Hẹn gặp bạn."}
       ]
     },
-    "git-10-1-worktree": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-01-worktree-e61f507a.mp4","durationSec":597.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-10-1-worktree": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-01-worktree-e61f507a.mp4","durationSec":597.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d7fc9b3326afbf69","etag":"df180487ce9a4d293d861108dad62f8c","kichThuoc":53711558,"giay":603,"goc":1795210822721,"noiDung":"83a273410e759fe2"},
       "parts": [
         {"t":0,"den":83.7,"ten":"Chào bạn · Bài 10.1 · Lỗi production giữa lúc làm dở"},
         {"t":83.7,"den":171.4,"ten":"Chạy thật: mở worktree thứ hai"},
@@ -1083,7 +1083,7 @@
         {"t":589.7,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện vá gấp trong worktree nhé."}
       ]
     },
-    "git-10-2-submodule-subtree": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-02-submodule-subtree-87603a27.mp4","durationSec":709.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-10-2-submodule-subtree": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-02-submodule-subtree-87603a27.mp4","durationSec":709.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f1668f0411cd0193","etag":"cc505958d84341ab6c9f9d07d1fa3e78","kichThuoc":70333251,"giay":715,"goc":1795636804130,"noiDung":"09794cd40eb86285"},
       "parts": [
         {"t":0,"den":82.63,"ten":"Chào bạn · Bài 10.2 · Một thư viện, ba ứng dụng"},
         {"t":82.63,"den":185.2,"ten":"Chạy thật: thêm một submodule · Slide: gitlink mode 160000"},
@@ -1168,7 +1168,7 @@
         {"t":701.29,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện submodule và subtree nhé."}
       ]
     },
-    "git-10-3-monorepo-lfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-03-monorepo-lfs-e215704b.mp4","durationSec":719.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-10-3-monorepo-lfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/11-kho-lon/11-03-monorepo-lfs-e215704b.mp4","durationSec":719.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e8e8b5e2d7ef294d","etag":"a74529c6ce38e5fe5b7a0950e4ff05d0","kichThuoc":65252793,"giay":724,"goc":1795210210748,"noiDung":"e31844ad59274765"},
       "parts": [
         {"t":0,"den":80.83,"ten":"Chào bạn · Bài 10.3 · Khi kho lớn hơn phần việc"},
         {"t":80.83,"den":173.4,"ten":"Slide: partial clone + sparse bằng số đo"},
@@ -1250,7 +1250,7 @@
         {"t":711.12,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện sparse-checkout nhé."}
       ]
     },
-    "git-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-00-slide-chuong-11-26dd1dd9.mp4","durationSec":528.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-00-slide-chuong-11-26dd1dd9.mp4","durationSec":528.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"31c1ef6a7c754b38","etag":"19253ce6272e53ff632929357deeb336","kichThuoc":101453749,"giay":534,"goc":1795209863129,"noiDung":"582bcb4f22504daf"},
       "parts": [
         {"t":0,"den":101.8,"ten":"Chào bạn · Chương 11 trong 18 slide · Bản đồ chương"},
         {"t":101.8,"den":180.57,"ten":"Một issue làm được việc · Projects: bảng kanban tự chạy"},
@@ -1304,7 +1304,7 @@
         {"t":516.06,"vi":"Bạn đạt khi issue đóng bởi PR, thẻ nằm ở Done, tab Actions có một lượt đỏ rồi xanh. Bài kế là 11.1. Hẹn gặp bạn."}
       ]
     },
-    "git-11-1-issue-projects-gh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-01-issue-projects-gh-9af9b1ce.mp4","durationSec":735.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-11-1-issue-projects-gh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-01-issue-projects-gh-9af9b1ce.mp4","durationSec":735.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"639b36790f29c935","etag":"2341bf27ac89b12251bfab8bb3bc3124","kichThuoc":72942120,"giay":741,"goc":1795271441424,"noiDung":"a583cdec0efcedc8"},
       "parts": [
         {"t":0,"den":87.71,"ten":"Chào bạn · Bài 11.1 · Báo lỗi rơi trong nhóm chat"},
         {"t":87.71,"den":167.66,"ten":"Slide: một issue làm được việc · Chạy thật: issue #12"},
@@ -1387,7 +1387,7 @@
         {"t":726.1,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện viết một issue và một lời nhắn có Closes nhé."}
       ]
     },
-    "git-11-2-actions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-02-actions-a08f316c.mp4","durationSec":827.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-11-2-actions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-02-actions-a08f316c.mp4","durationSec":827.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e8d19047c629f73e","etag":"ca62b922cc432c34087e3dbffc7aba8b","kichThuoc":93053137,"giay":832,"goc":1795637289037,"noiDung":"330e3c67d0301c7d"},
       "parts": [
         {"t":0,"den":87.4,"ten":"Chào bạn · Bài 11.2 · \"Chạy được trên máy em\""},
         {"t":87.4,"den":166.34,"ten":"Slide: sự kiện → workflow → job → step"},
@@ -1476,7 +1476,7 @@
         {"t":818.77,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đọc một file workflow nhé."}
       ]
     },
-    "git-11-4-bao-mat-kho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-03-bao-mat-kho-tron-509a316b.mp4","durationSec":1434.09,"nguonCau":"srt","nguonPhan":"canh",
+    "git-11-4-bao-mat-kho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/12-nen-tang-github/12-03-bao-mat-kho-tron-509a316b.mp4","durationSec":1434.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9bbc643abf82cb49","etag":"4690491c502c47b4e5299efc2ff23921","kichThuoc":136969477,"giay":1434,"goc":1796139395505,"tron":true,"noiDung":"cf45e8829413f42c"},
       "parts": [
         {"t":5.1,"den":92.7,"ten":"Phần 1 · Chào bạn · Bài 11.3, phần 1 · Laptop của một bạn bị mất"},
         {"t":92.7,"den":184.29,"ten":"Phần 1 · Slide: sáu lớp · Lớp 1: xác thực hai lớp"},
@@ -1697,7 +1697,7 @@
         {"t":1422.07,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git nhé."}
       ]
     },
-    "git-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-00-slide-chuong-12-7188fbda.mp4","durationSec":500.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-00-slide-chuong-12-7188fbda.mp4","durationSec":500.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e20e5a42f0f0992b","etag":"bb9ddf291a384d69468bb4f87f0d931b","kichThuoc":105902426,"giay":506,"goc":1795208920482,"noiDung":"0c74630c93b1f24c"},
       "parts": [
         {"t":0,"den":113.48,"ten":"Chào bạn · Chương 12 trong 18 slide · Bản đồ chương"},
         {"t":113.47,"den":210.65,"ten":"Hook là một file · pre-commit chặn xung đột và file lớn"},
@@ -1750,7 +1750,7 @@
         {"t":486.34,"vi":"Bạn đạt khi máy chủ giả từ chối commit không ký dù bạn đã --no-verify, và %G? in đúng G hay N như bạn đoán. Bài kế là 12.1. Hẹn gặp bạn."}
       ]
     },
-    "git-12-1-hooks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-01-hooks-092d2d73.mp4","durationSec":737.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-12-1-hooks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-01-hooks-092d2d73.mp4","durationSec":737.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2a4c874192964528","etag":"bf1e3e233c04c41ec9cd2a889733ffcb","kichThuoc":68340010,"giay":743,"goc":1795210674335,"noiDung":"14fb45d087cde389"},
       "parts": [
         {"t":0,"den":115.9,"ten":"Chào bạn · Bài 12.1 · Ký hiệu xung đột lên main"},
         {"t":115.9,"den":213.86,"ten":"Chạy thật: hook là một file · Những hook đáng biết"},
@@ -1830,7 +1830,7 @@
         {"t":730.13,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện viết một hook nhé."}
       ]
     },
-    "git-12-2-ky-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-02-ky-commit-a42d9d6b.mp4","durationSec":753.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-12-2-ky-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-02-ky-commit-a42d9d6b.mp4","durationSec":753.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f37143607fc51bb3","etag":"90a258f44a886b68dcb6f7cdb2bcb7d2","kichThuoc":74159924,"giay":759,"goc":1795211555746,"noiDung":"37b8eb76f465d63a"},
       "parts": [
         {"t":0,"den":97.91,"ten":"Chào bạn · Bài 12.2 · Chạy thật: commit dưới tên Linus"},
         {"t":97.91,"den":203.1,"ten":"Slide: tác giả là chữ tự khai · Chạy thật: ký bằng khoá SSH"},
@@ -1908,7 +1908,7 @@
         {"t":745.35,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đọc %G? nhé."}
       ]
     },
-    "git-12-4-chinh-sach-may-chu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-03-chinh-sach-may-chu-tron-43263d68.mp4","durationSec":1189.06,"nguonCau":"srt","nguonPhan":"canh",
+    "git-12-4-chinh-sach-may-chu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/13-hook-ky/13-03-chinh-sach-may-chu-tron-43263d68.mp4","durationSec":1189.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5e2cd0b1ddd90935","etag":"051188558b7f9d1946fe69c0cbeec0fe","kichThuoc":110414005,"giay":1189,"goc":1796139780675,"tron":true,"noiDung":"5cb18f231d5b87c1"},
       "parts": [
         {"t":5.1,"den":89.44,"ten":"Phần 1 · Chào bạn · Bài 12.3, phần 1 · Ba đường vòng qua hook"},
         {"t":89.44,"den":193.6,"ten":"Phần 1 · Slide + chạy thật: ba chỗ một phép kiểm chạy"},
@@ -2088,7 +2088,7 @@
         {"t":1177.03,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git nhé."}
       ]
     },
-    "git-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-00-slide-chuong-13-f63ea938.mp4","durationSec":390.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-00-slide-chuong-13-f63ea938.mp4","durationSec":390.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2a783e688f7863b9","etag":"2fdf358976d5d5d1b49f11bc6c358015","kichThuoc":80645953,"giay":396,"goc":1795210307875,"noiDung":"67fb8dddce347cbd"},
       "parts": [
         {"t":0,"den":85.86,"ten":"Chào bạn · Chương 13 trong 18 slide · Bản đồ chương"},
         {"t":85.86,"den":174.95,"ten":"Sơ đồ chọn lệnh cứu · Công thức 1: nhầm nhánh"},
@@ -2139,7 +2139,7 @@
         {"t":380.75,"vi":"Bước bốn: bash tham-hoa.sh kiem, đủ sáu dấu tích xanh. Bài kế là 13.1. Hẹn gặp bạn."}
       ]
     },
-    "git-13-1-cuu-ho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-01-cuu-ho-tron-118cb509.mp4","durationSec":1415.62,"nguonCau":"srt","nguonPhan":"canh",
+    "git-13-1-cuu-ho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-01-cuu-ho-tron-118cb509.mp4","durationSec":1415.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a1eb6f2807533eaf","etag":"aafc3a1f34761bf2653a3ba76be4ad36","kichThuoc":141361014,"giay":1416,"goc":1796140090067,"tron":true,"noiDung":"c5fbf3a4141cafec"},
       "parts": [
         {"t":5.1,"den":92.21,"ten":"Phần 1 · Chào bạn · Bài 13.1 · Một giờ sáng, code vừa biến mất"},
         {"t":92.21,"den":169.98,"ten":"Phần 1 · Slide: luật sống sót · Chạy thật: thứ chưa commit mất thật"},
@@ -2371,7 +2371,7 @@
         {"t":1403.03,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện cứu kho nhé."}
       ]
     },
-    "git-13-2-quy-trinh-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-03-quy-trinh-that-1a7f821f.mp4","durationSec":662.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-13-2-quy-trinh-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/14-cuu-ho/14-03-quy-trinh-that-1a7f821f.mp4","durationSec":662.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5beb37c5d5d50167","etag":"529db466d1888831358910631d8a1230","kichThuoc":67531365,"giay":668,"goc":1795222920933,"noiDung":"bb99b6b2ec428c49"},
       "parts": [
         {"t":0,"den":107.15,"ten":"Chào bạn · Bài 13.2 · Push lên main thì web tự cập nhật?"},
         {"t":107.15,"den":226.72,"ten":"Slide: push không deploy · Chạy thật: push kích hoạt cái gì?"},
@@ -2455,7 +2455,7 @@
         {"t":655.26,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tự review nhé."}
       ]
     },
-    "git-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-00-slide-chuong-14-54300c76.mp4","durationSec":384.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-00-slide-chuong-14-54300c76.mp4","durationSec":384.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02af322b1f071f82","etag":"a39fb44fe2ccb00176b755817835a067","kichThuoc":81421849,"giay":390,"goc":1795209567674,"noiDung":"3a4c7eacf8d58386"},
       "parts": [
         {"t":0,"den":85.71,"ten":"Chào bạn · Chương 14 trong 18 slide · Bản đồ chương"},
         {"t":85.71,"den":170.62,"ten":"Mỗi nút là một lệnh · Merge editor ba khung"},
@@ -2507,7 +2507,7 @@
         {"t":372.47,"vi":"Bạn đạt khi hai thư mục in hai email khác nhau, và không còn dòng i crlf nào. Bài kế là 14.1. Hẹn gặp bạn."}
       ]
     },
-    "git-14-1-vs-code": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-01-vs-code-98234faf.mp4","durationSec":697.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-14-1-vs-code": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-01-vs-code-98234faf.mp4","durationSec":697.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ac48dd44f0b790ba","etag":"e978e549ef7c03db467cf4fbc5e1ed41","kichThuoc":62492814,"giay":703,"goc":1795211745423,"noiDung":"5b54897a05f773c8"},
       "parts": [
         {"t":0,"den":99.68,"ten":"Chào bạn · Bài 14.1 · Một giờ sáng, nút Commit"},
         {"t":99.67,"den":203.54,"ten":"Panel chính là ba cây"},
@@ -2596,7 +2596,7 @@
         {"t":689.65,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện stage từng dòng nhé."}
       ]
     },
-    "git-14-2-gitlens-desktop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-02-gitlens-desktop-44acdb52.mp4","durationSec":575.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-14-2-gitlens-desktop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-02-gitlens-desktop-44acdb52.mp4","durationSec":575.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3bba3e3b162232f8","etag":"52e4eb06de5507e7f1ab62291b68937e","kichThuoc":49730195,"giay":581,"goc":1795210313705,"noiDung":"362b922f5fbeb64d"},
       "parts": [
         {"t":0,"den":95.8,"ten":"Chào bạn · Bài 14.2 · Màn hình mình thấy, màn hình cậu không"},
         {"t":95.79,"den":178.87,"ten":"Git Graph: bản đồ cả kho"},
@@ -2669,7 +2669,7 @@
         {"t":567.88,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đọc đồ thị nhé."}
       ]
     },
-    "git-14-3-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-03-cau-hinh-0494a81e.mp4","durationSec":609.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-14-3-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-03-cau-hinh-0494a81e.mp4","durationSec":609.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a3b00f55a42efc2a","etag":"8286d1208f6464125e93113a73e9d467","kichThuoc":59324117,"giay":615,"goc":1795635858000,"noiDung":"543652c42093a4ed"},
       "parts": [
         {"t":0,"den":81.82,"ten":"Chào bạn · Bài 14.3 · Ba tuần commit dưới cái tên sai"},
         {"t":81.82,"den":167.78,"ten":"Chạy thật: hỏi Git mỗi giá trị từ đâu ra"},
@@ -2745,7 +2745,7 @@
         {"t":602.49,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện cấu hình nhé."}
       ]
     },
-    "git-14-4-windows-crlf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-04-windows-crlf-86e1e49d.mp4","durationSec":703.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-14-4-windows-crlf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/15-cong-cu-hang-ngay/15-04-windows-crlf-86e1e49d.mp4","durationSec":703.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e68736d014b4f683","etag":"17c8f35338296ebad4e71094de458b80","kichThuoc":62604157,"giay":708,"goc":1795222958992,"noiDung":"a12fb41917f8be6a"},
       "parts": [
         {"t":0,"den":87.79,"ten":"Chào bạn · Bài 14.4 · Mở file, lưu, không sửa chữ nào"},
         {"t":87.79,"den":194.9,"ten":"Slide: CRLF và LF · Chạy thật: thấy ký tự vô hình"},
@@ -2824,7 +2824,7 @@
         {"t":695.24,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện chuẩn hoá xuống dòng nhé."}
       ]
     },
-    "git-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-00-slide-chuong-15-8f9ca811.mp4","durationSec":502.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-00-slide-chuong-15-8f9ca811.mp4","durationSec":502.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a4dab9c1c49bb229","etag":"99509990b9dfa06ea10d3c0adddb127c","kichThuoc":103733669,"giay":508,"goc":1795210565707,"noiDung":"7fe203ee49fed5fa"},
       "parts": [
         {"t":0,"den":97.83,"ten":"Chào bạn · Chương 15 trong 18 slide · Bản đồ chương"},
         {"t":97.83,"den":195.75,"ten":"Profile README · README dự án tốt và tệ"},
@@ -2881,7 +2881,7 @@
         {"t":487.12,"vi":"Bạn đạt khi link portfolio mở ra có nội dung, không còn dòng 404 nào trong DevTools, và bạn có một PR mở trên dự án không phải của mình. Bài kế là 15.1. Hẹn gặp bạn."}
       ]
     },
-    "git-15-1-ho-so-github": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-01-ho-so-github-c6e81d4c.mp4","durationSec":767.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-15-1-ho-so-github": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-01-ho-so-github-c6e81d4c.mp4","durationSec":767.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aa5bce5a8f796760","etag":"42724b077862a32c38010772fecff6a8","kichThuoc":81856691,"giay":773,"goc":1795312656476,"noiDung":"3ba300c44c5dbdbf"},
       "parts": [
         {"t":0,"den":80.61,"ten":"Chào bạn · Bài 15.1 · Bốn mươi hồ sơ, ba mươi giây"},
         {"t":80.61,"den":157.04,"ten":"Slide: 30 giây đầu · Slide: profile README"},
@@ -2971,7 +2971,7 @@
         {"t":759.29,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện kiểm danh tính commit nhé."}
       ]
     },
-    "git-15-2-github-pages": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-02-github-pages-38032a00.mp4","durationSec":794.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-15-2-github-pages": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-02-github-pages-38032a00.mp4","durationSec":794.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9ecbacd6197af88d","etag":"25c4c9c2331de7a194107c3974f920cf","kichThuoc":80250272,"giay":800,"goc":1795313469357,"noiDung":"f5be27d8f1ee2c42"},
       "parts": [
         {"t":0,"den":88.02,"ten":"Chào bạn · Bài 15.2 · Một cú bấm, một trang trắng"},
         {"t":88.02,"den":178.43,"ten":"Slide: hai cách xuất bản"},
@@ -3061,7 +3061,7 @@
         {"t":787.8,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-15-3-student-pack-codespaces": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-03-student-pack-codespaces-1ace5bc1.mp4","durationSec":713.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-15-3-student-pack-codespaces": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-03-student-pack-codespaces-1ace5bc1.mp4","durationSec":713.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3a1b07256d891c9d","etag":"8cfee71d91c0d7a075a5848abb7d16dc","kichThuoc":68500193,"giay":719,"goc":1795314634782,"noiDung":"a069ba2292c794fd"},
       "parts": [
         {"t":0,"den":80.82,"ten":"Chào bạn · Bài 15.3 · Gói quà chưa ai mở"},
         {"t":80.82,"den":176.37,"ten":"Slide: Student Developer Pack"},
@@ -3145,7 +3145,7 @@
         {"t":706.74,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-15-4-dong-gop-ma-nguon-mo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-04-dong-gop-ma-nguon-mo-326b9f5d.mp4","durationSec":702.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-15-4-dong-gop-ma-nguon-mo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/16-github-sinh-vien/16-04-dong-gop-ma-nguon-mo-326b9f5d.mp4","durationSec":702.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"423fa8cb226bff9e","etag":"39817f7934a85715a4ffbe5b7da0f43c","kichThuoc":65196066,"giay":708,"goc":1795315344583,"noiDung":"9a27e18be3f1cd7f"},
       "parts": [
         {"t":0,"den":93.75,"ten":"Chào bạn · Bài 15.4 · Dòng mạnh nhất trên hồ sơ"},
         {"t":93.75,"den":171.95,"ten":"Chạy thật: tìm issue còn trống · Chạy thật: đọc trước khi gõ"},
@@ -3230,7 +3230,7 @@
         {"t":694.43,"vi":"Bạn làm phần Thực hành dưới video, rồi tìm một good first issue thật và hỏi nhận nhé."}
       ]
     },
-    "git-16-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-00-slide-chuong-16-1701df1a.mp4","durationSec":469.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-16-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-00-slide-chuong-16-1701df1a.mp4","durationSec":469.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2a0fb235f8561d92","etag":"e50eef05eaabd2a7270ca26a07bfd628","kichThuoc":100027367,"giay":475,"goc":1795211067257,"noiDung":"83a91c86eddafbc7"},
       "parts": [
         {"t":0,"den":95.92,"ten":"Chào bạn · Chương 16 trong 18 slide · Bản đồ chương"},
         {"t":95.92,"den":189.85,"ten":"Ngày 0: repo có gì · Chủ repo quyết định luật nào bật được"},
@@ -3281,7 +3281,7 @@
         {"t":456.12,"vi":"Bạn đạt khi main chỉ gồm commit squash có số pull request, issue tự đóng, và luật từng chặn ít nhất một lần push. Bài kế là 16.1. Hẹn gặp bạn."}
       ]
     },
-    "git-16-1-khoi-tao-repo-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-01-khoi-tao-repo-nhom-tron-3c48f9f9.mp4","durationSec":1493.85,"nguonCau":"srt","nguonPhan":"canh",
+    "git-16-1-khoi-tao-repo-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-01-khoi-tao-repo-nhom-tron-3c48f9f9.mp4","durationSec":1493.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8e0f0ad8ed7c9ea","etag":"1f3a7abebffbc1e806917e304ec667e0","kichThuoc":144269752,"giay":1494,"goc":1796140480001,"tron":true,"noiDung":"6b585c0518265861"},
       "parts": [
         {"t":5.1,"den":97.25,"ten":"Phần 1 · Chào bạn · Bài 16.1 · Một giờ quyết định ba tuần"},
         {"t":97.25,"den":175.17,"ten":"Phần 1 · Chương này chạy thế nào · Slide: ba tuần của nhóm 5"},
@@ -3538,7 +3538,7 @@
         {"t":1479.21,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện viết ci.yml và luật cho main nhé."}
       ]
     },
-    "git-16-2-sprint-mo-phong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-02-sprint-mo-phong-tron-4b60c4c8.mp4","durationSec":1315.41,"nguonCau":"srt","nguonPhan":"canh",
+    "git-16-2-sprint-mo-phong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-02-sprint-mo-phong-tron-4b60c4c8.mp4","durationSec":1315.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"800a48b43d74f673","etag":"87b447ac7ffdda5b88bad517c71c08a1","kichThuoc":115299086,"giay":1315,"goc":1795709899415,"tron":true,"noiDung":"f4e68e7dea671de4"},
       "parts": [
         {"t":5.1,"den":86.03,"ten":"Phần 1 · Chào bạn · Bài 16.2a · Sprint 1: bốn ngày"},
         {"t":86.03,"den":201.39,"ten":"Phần 1 · Kế hoạch: bốn issue · Chạy thật: mọi người lấy repo về"},
@@ -3750,7 +3750,7 @@
         {"t":1301.91,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện giải xung đột giữ cả hai phía nhé."}
       ]
     },
-    "git-16-3-phat-hanh-hotfix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-03-phat-hanh-hotfix-tron-4ee029ad.mp4","durationSec":1257.28,"nguonCau":"srt","nguonPhan":"canh",
+    "git-16-3-phat-hanh-hotfix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-03-phat-hanh-hotfix-tron-4ee029ad.mp4","durationSec":1257.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"22cac7800f1e5e7b","etag":"da8c99f7fe5e3b35026e48d6bb0cd979","kichThuoc":100042078,"giay":1257,"goc":1796140904977,"tron":true,"noiDung":"a855ed9573caed1e"},
       "parts": [
         {"t":5.1,"den":89.31,"ten":"Phần 1 · Chào bạn · Bài 16.3a · \"Thầy chấm bản nào?\""},
         {"t":89.31,"den":201.18,"ten":"Phần 1 · Chạy thật: main xanh, đọc lại lịch sử"},
@@ -3949,7 +3949,7 @@
         {"t":1243.96,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện hotfix từ tag nhé."}
       ]
     },
-    "git-16-4-su-co-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-04-su-co-nhom-tron-daedc7b0.mp4","durationSec":1281.22,"nguonCau":"srt","nguonPhan":"canh",
+    "git-16-4-su-co-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/17-du-an-nhom/17-04-su-co-nhom-tron-daedc7b0.mp4","durationSec":1281.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0fcfa44ebf105e72","etag":"4c14514b429611d0a35b11a74340516f","kichThuoc":103055705,"giay":1281,"goc":1796141236965,"tron":true,"noiDung":"60e410ff280442c2"},
       "parts": [
         {"t":5.1,"den":88.58,"ten":"Phần 1 · Chào bạn · Bài 16.4a · Hai câu hỏi trước mọi cách cứu"},
         {"t":88.58,"den":187.43,"ten":"Phần 1 · 1. Bị force-push đè: triệu chứng"},
@@ -4151,7 +4151,7 @@
         {"t":1268.14,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đủ tám sự cố nhé."}
       ]
     },
-    "git-18-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-00-slide-chuong-18-6dd48f83.mp4","durationSec":377.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-00-slide-chuong-18-6dd48f83.mp4","durationSec":377.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"49e4cc0822f0d52f","etag":"7f22c5164b749b4011c1c842c85bc934","kichThuoc":91799964,"giay":382,"goc":1795212410737,"noiDung":"65340fa45bdf182e"},
       "parts": [
         {"t":0,"den":89.7,"ten":"Chào bạn · Chương 18 trong 17 slide · Slide 1: bìa"},
         {"t":89.7,"den":166.86,"ten":"Slide 4: .gitignore vô tác dụng với tệp đã theo dõi"},
@@ -4200,7 +4200,7 @@
         {"t":365.65,"vi":"Bài sau, 18.1, đi chi tiết tai nạn đầu tiên. Bạn làm Thực hành dưới video, rồi vào Code Lab Git nhé."}
       ]
     },
-    "git-18-1-lo-commit-build": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-01-lo-commit-build-tron-a3e87b92.mp4","durationSec":1196.93,"nguonCau":"srt","nguonPhan":"canh",
+    "git-18-1-lo-commit-build": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-01-lo-commit-build-tron-a3e87b92.mp4","durationSec":1196.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19e5b1fba6003713","etag":"c0a07cc359c63ad481ba0be3c848fe15","kichThuoc":114475712,"giay":1197,"goc":1796141589049,"tron":true,"noiDung":"7846ee50db44aa00"},
       "parts": [
         {"t":5.1,"den":115.55,"ten":"Phần 1 · Chào bạn · Bài 18.1 · Hai ngày trước hạn nộp"},
         {"t":115.55,"den":196.5,"ten":"Phần 1 · Slide: ba loại tệp trong dự án NetBeans"},
@@ -4397,7 +4397,7 @@
         {"t":1184.56,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-18-2-xung-dot-web-xml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-02-xung-dot-web-xml-a359f042.mp4","durationSec":620.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-2-xung-dot-web-xml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-02-xung-dot-web-xml-a359f042.mp4","durationSec":620.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e7f6bd74870a85b8","etag":"efd6995f3db4e55d3cc46182079796fd","kichThuoc":57819648,"giay":626,"goc":1795213106157,"noiDung":"5803146d0506a5d3"},
       "parts": [
         {"t":0,"den":79.69,"ten":"Chào bạn · Bài 18.2 · Những tệp thuộc về tất cả"},
         {"t":79.69,"den":209.29,"ten":"Chạy thật: hai nhánh, hai servlet"},
@@ -4478,7 +4478,7 @@
         {"t":613.5,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-18-3-keo-main-va-push-tu-choi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-03-keo-main-va-push-tu-choi-953a1575.mp4","durationSec":642.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-3-keo-main-va-push-tu-choi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-03-keo-main-va-push-tu-choi-953a1575.mp4","durationSec":642.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"082482ee1d62f784","etag":"44e14e70c7311535eb51b75b91227669","kichThuoc":55797289,"giay":647,"goc":1795637575433,"noiDung":"087099699ad68348"},
       "parts": [
         {"t":0,"den":79.75,"ten":"Chào bạn · Bài 18.3 · Bốn thông báo đáng sợ"},
         {"t":79.75,"den":217.2,"ten":"Chạy thật: tai nạn A · Hai thông báo, hai lý do"},
@@ -4558,7 +4558,7 @@
         {"t":635.08,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-18-4-sua-nham-tren-main": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-04-sua-nham-tren-main-275523b1.mp4","durationSec":602.65,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-4-sua-nham-tren-main": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-04-sua-nham-tren-main-275523b1.mp4","durationSec":602.65,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"692b94f0e8904377","etag":"fa27329872adfdd92c95ae3577f5185e","kichThuoc":51068978,"giay":608,"goc":1795212017156,"noiDung":"f4d3abcdc51a15c3"},
       "parts": [
         {"t":0,"den":115.4,"ten":"Chào bạn · Bài 18.4 · Một câu hỏi trước mọi lệnh"},
         {"t":115.4,"den":212.27,"ten":"Chạy thật: trường hợp 1, chưa push"},
@@ -4638,7 +4638,7 @@
         {"t":595.57,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-18-5-tu-merge-khong-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-05-tu-merge-khong-review-92401785.mp4","durationSec":680.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-5-tu-merge-khong-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-05-tu-merge-khong-review-92401785.mp4","durationSec":680.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"86fc83b146bcf353","etag":"72bd311e08da7b5adffd3d341da3bbbe","kichThuoc":57186643,"giay":686,"goc":1795637860891,"noiDung":"5f52ce8541b7e7fb"},
       "parts": [
         {"t":0,"den":104.84,"ten":"Chào bạn · Bài 18.5 · Thay đổi bé tí"},
         {"t":104.84,"den":188.5,"ten":"Chạy thật: nhận ra sau đó"},
@@ -4725,7 +4725,7 @@
         {"t":673.65,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-18-6-hoan-tac-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-06-hoan-tac-merge-03c9f592.mp4","durationSec":605.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-6-hoan-tac-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-06-hoan-tac-merge-03c9f592.mp4","durationSec":605.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"15750a4a25d9c603","etag":"c06731da946f230ae5f0aabf2d5598c5","kichThuoc":48500211,"giay":611,"goc":1795213054425,"noiDung":"a7aaf06d54d6dae5"},
       "parts": [
         {"t":0,"den":84.32,"ten":"Chào bạn · Bài 18.6 · Rút lại được không?"},
         {"t":84.32,"den":173.51,"ten":"Chạy thật: tình huống 1, chưa push"},
@@ -4803,7 +4803,7 @@
         {"t":598.41,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-18-7-buoi-cuu-ho-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-07-buoi-cuu-ho-nhom-27940a77.mp4","durationSec":627.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-18-7-buoi-cuu-ho-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/18-tai-nan-nhom/18-07-buoi-cuu-ho-nhom-27940a77.mp4","durationSec":627.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a877169c77ed54f8","etag":"48eb251c4d5a68112ebf61b6ea548fa6","kichThuoc":57310248,"giay":632,"goc":1795217229006,"noiDung":"26a173e045a0f351"},
       "parts": [
         {"t":0,"den":115.5,"ten":"Chào bạn · Bài 18.7 · Đêm trước hạn nộp"},
         {"t":115.5,"den":202.43,"ten":"Chạy thật: bước 1, nhìn đừng gõ · Chẩn đoán trong một câu"},
@@ -4880,7 +4880,7 @@
         {"t":620.1,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-00-slide-chuong-2-a1aa6a74.mp4","durationSec":433.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-00-slide-chuong-2-a1aa6a74.mp4","durationSec":433.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e711fea5f064ed78","etag":"cb5d7681e4ec3d14acd7bca48591efdb","kichThuoc":90927470,"giay":439,"goc":1795635051727,"noiDung":"6a349858db8b6896"},
       "parts": [
         {"t":0,"den":88.33,"ten":"Chào bạn · Chương 2 trong 18 slide · Bản đồ chương"},
         {"t":88.33,"den":174.06,"ten":"Khoảng hai chấm · log --graph"},
@@ -4936,7 +4936,7 @@
         {"t":421.71,"vi":"Mỗi bài 2.1 tới 2.5 đều có video riêng, phần Thực hành dưới bài, và bài luyện trên Code Lab Git. Bắt đầu từ bài 2.1 nhé."}
       ]
     },
-    "git-2-1-git-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-01-git-log-f09037fe.mp4","durationSec":695.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-2-1-git-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-01-git-log-f09037fe.mp4","durationSec":695.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"511e334d3ef96ad4","etag":"956b31b43721b9e2976eb749223750d0","kichThuoc":71355015,"giay":701,"goc":1795199696640,"noiDung":"bf20d38350add88d"},
       "parts": [
         {"t":0,"den":89.03,"ten":"Chào bạn · Bài 2.1 · Bức tường chữ"},
         {"t":89.03,"den":202.97,"ten":"Nén lại: --oneline · Slide: năm bộ lọc"},
@@ -5026,7 +5026,7 @@
         {"t":685.55,"vi":"Bạn làm phần Thực hành dưới video, đoán trước hai chiều của khoảng hai chấm, rồi vào Code Lab Git luyện lọc lịch sử nhé."}
       ]
     },
-    "git-2-2-show-va-diff": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-02-show-va-diff-89bcee39.mp4","durationSec":624.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-2-2-show-va-diff": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-02-show-va-diff-89bcee39.mp4","durationSec":624.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"218d1a8e85ad9aae","etag":"eede00b7186622ee2ad18e06e09e3f33","kichThuoc":61731025,"giay":629,"goc":1795635995003,"noiDung":"d7ad876d488d1c73"},
       "parts": [
         {"t":0,"den":81.77,"ten":"Chào bạn · Bài 2.2 · Ba câu hỏi về quá khứ"},
         {"t":81.77,"den":170.63,"ten":"Chạy thật: git show · Năm biến thể của git show"},
@@ -5106,7 +5106,7 @@
         {"t":612.31,"vi":"Bạn làm phần Thực hành dưới video, giải thích được vì sao hai chấm hiện một file như bị xoá, rồi vào Code Lab Git luyện show và diff nhé."}
       ]
     },
-    "git-2-3-blame-va-pickaxe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-03-blame-va-cuoc-chim-2bf54306.mp4","durationSec":692.85,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-2-3-blame-va-pickaxe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-03-blame-va-cuoc-chim-2bf54306.mp4","durationSec":692.85,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ce3bd20c93b8e743","etag":"78aef9a138e3965d145befa94ae6d138","kichThuoc":71939514,"giay":698,"goc":1796282471679,"noiDung":"9b68ccb475e86cf7"},
       "parts": [
         {"t":0,"den":81.52,"ten":"Chào bạn · Bài 2.3 · Cái này ở đây làm gì thế?"},
         {"t":81.52,"den":195.14,"ten":"Chạy thật: blame trên refreshToken"},
@@ -5192,7 +5192,7 @@
         {"t":682.03,"vi":"Bạn làm phần Thực hành dưới video, cho blame -w tìm ra tác giả thật, rồi vào Code Lab Git luyện blame và cuốc chim nhé."}
       ]
     },
-    "git-2-4-bisect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-04-bisect-f783a224.mp4","durationSec":606.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-2-4-bisect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-04-bisect-f783a224.mp4","durationSec":606.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fa0aa0eda2aff586","etag":"34ce0986170e1b26ee982e242d467d77","kichThuoc":55830716,"giay":611,"goc":1795197788940,"noiDung":"320134514e47d5fa"},
       "parts": [
         {"t":0,"den":88.76,"ten":"Chào bạn · Bài 2.4 · Trò chơi đoán số"},
         {"t":88.76,"den":196.61,"ten":"Slide: mỗi câu trả lời vứt một nửa"},
@@ -5271,7 +5271,7 @@
         {"t":594.99,"vi":"Bạn làm phần Thực hành dưới video, cho bisect tìm ra commit mười ba bằng tay rồi bằng run, rồi vào Code Lab Git luyện bisect nhé."}
       ]
     },
-    "git-2-5-dieu-tra-thuc-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-05-dieu-tra-thuc-te-145406d5.mp4","durationSec":676.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-2-5-dieu-tra-thuc-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/03-doc-lich-su/03-05-dieu-tra-thuc-te-145406d5.mp4","durationSec":676.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3df2244072a79816","etag":"518650aaa3e8a82331bb116f4edfb337","kichThuoc":61124415,"giay":682,"goc":1795199479742,"noiDung":"8ad961f2c31808f4"},
       "parts": [
         {"t":0,"den":95.9,"ten":"Chào bạn · Bài 2.5 · Báo cáo lỗi"},
         {"t":95.89,"den":189.18,"ten":"Bước 2: ai viết dòng đó · Đọc lời nhắn: vì sao có cờ đó"},
@@ -5354,7 +5354,7 @@
         {"t":665.13,"vi":"Bạn làm phần Thực hành dưới video, tự điều tra con lỗi 2400 giờ, rồi vào Code Lab Git luyện trên một kho đã gieo sẵn lỗi nhé."}
       ]
     },
-    "git-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-00-slide-chuong-3-c9f137db.mp4","durationSec":426.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-00-slide-chuong-3-c9f137db.mp4","durationSec":426.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f246eb140199be7f","etag":"64865c9ce23a3ffd4ffe7ae84e1ca2f3","kichThuoc":73554051,"giay":432,"goc":1795197624738,"noiDung":"fc40b3aef841d04e"},
       "parts": [
         {"t":0,"den":84.75,"ten":"Chào bạn · Chương 3 trong 18 slide · Bản đồ chương"},
         {"t":84.74,"den":182.8,"ten":"Commit mới chỉ dời nhánh HEAD đang trỏ · Detached HEAD"},
@@ -5411,7 +5411,7 @@
         {"t":410.96,"vi":"Bạn đạt khi đồ thị có ít nhất một commit hai cha, không file nào còn ký hiệu xung đột, và log main hai chấm feature profile đúng hai dòng. Bài kế là 3.1: nhánh là gì. Hẹn gặp bạn."}
       ]
     },
-    "git-3-1-nhanh-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-01-nhanh-la-gi-5a3fea7d.mp4","durationSec":614.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-3-1-nhanh-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-01-nhanh-la-gi-5a3fea7d.mp4","durationSec":614.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"16bcedb969b00cf5","etag":"d1fe080300cc046888c2c4bb59707e0d","kichThuoc":51036637,"giay":620,"goc":1795197777421,"noiDung":"f21503d7e89ab707"},
       "parts": [
         {"t":0,"den":95.19,"ten":"Chào bạn · Bài 3.1 · Photocopy hay đánh dấu trang?"},
         {"t":95.19,"den":193.31,"ten":"Slide: một nhánh, một file · HEAD: con trỏ tới con trỏ"},
@@ -5485,7 +5485,7 @@
         {"t":604.17,"vi":"Bạn làm phần Thực hành dưới video, đếm đúng bốn mươi mốt byte và tự cứu một commit lìa cành, rồi vào Code Lab Git luyện nhánh nhé."}
       ]
     },
-    "git-3-2-hai-kieu-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-02-hai-kieu-merge-9a408177.mp4","durationSec":570.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-3-2-hai-kieu-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-02-hai-kieu-merge-9a408177.mp4","durationSec":570.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8729a5e217f1968d","etag":"bd84c88b4e2e98c2e41cf82bc57b52b3","kichThuoc":48712336,"giay":576,"goc":1795197786211,"noiDung":"04bd62c8aa1c9d9f"},
       "parts": [
         {"t":0,"den":80.38,"ten":"Chào bạn · Bài 3.2 · Một lệnh, hai việc"},
         {"t":80.38,"den":184.37,"ten":"Chạy thật: tua thẳng · Slide: hai cha"},
@@ -5557,7 +5557,7 @@
         {"t":560.14,"vi":"Bạn làm phần Thực hành dưới video, tự tạo một lần tua thẳng và một lần ba chiều, rồi vào Code Lab Git luyện merge nhé."}
       ]
     },
-    "git-3-3-xung-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-03-xung-dot-cd651880.mp4","durationSec":577.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-3-3-xung-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-03-xung-dot-cd651880.mp4","durationSec":577.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"421a40b0c425cdcd","etag":"cc662424352f0b471886fff08572dc81","kichThuoc":49735583,"giay":583,"goc":1795635646710,"noiDung":"e036dce87273d3d7"},
       "parts": [
         {"t":0,"den":97.7,"ten":"Chào bạn · Bài 3.3 · Một câu hỏi, không phải một lỗi"},
         {"t":97.7,"den":188.16,"ten":"Đọc các ký hiệu · Slide: zdiff3"},
@@ -5630,7 +5630,7 @@
         {"t":568.47,"vi":"Bạn làm phần Thực hành dưới video, tự tạo rồi giải một xung đột, rồi vào Code Lab Git luyện giải xung đột nhé."}
       ]
     },
-    "git-3-4-rebase-vs-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-04-rebase-vs-merge-c23fb196.mp4","durationSec":609.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-3-4-rebase-vs-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-04-rebase-vs-merge-c23fb196.mp4","durationSec":609.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"08663d9c7adfaae3","etag":"0f5070f6c31bbe3b04fff0170d116cd1","kichThuoc":49851919,"giay":615,"goc":1795199251417,"noiDung":"cb768b4bdcf2b3a2"},
       "parts": [
         {"t":0,"den":85.1,"ten":"Chào bạn · Bài 3.4 · Nút thắt hay nối dài"},
         {"t":85.1,"den":181.7,"ten":"Chạy thật: bốn bước của rebase · Slide: hai hình dạng"},
@@ -5705,7 +5705,7 @@
         {"t":598.93,"vi":"Bạn làm phần Thực hành dưới video, so hai danh sách mã băm trước và sau rebase, rồi vào Code Lab Git luyện rebase nhé."}
       ]
     },
-    "git-3-5-rebase-tuong-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-05-rebase-tuong-tac-c51fcab3.mp4","durationSec":565.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-3-5-rebase-tuong-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/04-nhanh-hop-nhat/04-05-rebase-tuong-tac-c51fcab3.mp4","durationSec":565.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da8437b4ba780e93","etag":"3cf5704800f29b12510115cdef89c845","kichThuoc":49164803,"giay":571,"goc":1795201145812,"noiDung":"51249fa111c6ba15"},
       "parts": [
         {"t":0,"den":93.68,"ten":"Chào bạn · Bài 3.5 · Bản nháp và bản nộp"},
         {"t":93.68,"den":184.88,"ten":"Slide: sáu lệnh chính · Chạy thật: 5 commit thành 2"},
@@ -5776,7 +5776,7 @@
         {"t":555.1,"vi":"Bạn làm phần Thực hành dưới video, gộp bốn commit thành hai rồi tự cứu, sau đó vào Code Lab Git luyện rebase tương tác nhé."}
       ]
     },
-    "git-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-00-slide-chuong-4-8e0e8a78.mp4","durationSec":400.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-00-slide-chuong-4-8e0e8a78.mp4","durationSec":400.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3bde24841ef1c4cd","etag":"a38ea4004325c6c227467ab74fac2680","kichThuoc":70652057,"giay":405,"goc":1795202065276,"noiDung":"2c770681e641083c"},
       "parts": [
         {"t":0,"den":82.71,"ten":"Chào bạn · Chương 4 trong 18 slide · Bản đồ chương"},
         {"t":82.71,"den":167.22,"ten":"Cả chương trong một bảng · Đã push chưa"},
@@ -5831,7 +5831,7 @@
         {"t":386.15,"vi":"Bạn đạt khi hai mã băm đã mất quay lại đúng như cũ, và bạn giải thích được vì sao dòng sửa README không quay lại. Bài kế là 4.1: bản đồ hoàn tác. Hẹn gặp bạn."}
       ]
     },
-    "git-4-1-ban-do-hoan-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-01-ban-do-hoan-tac-b0b1f52e.mp4","durationSec":510.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-4-1-ban-do-hoan-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-01-ban-do-hoan-tac-b0b1f52e.mp4","durationSec":510.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"50c330633c31b200","etag":"19d7528d9aa809479c5be5f043e5a153","kichThuoc":42062234,"giay":516,"goc":1795198864226,"noiDung":"317a1f45aba1612e"},
       "parts": [
         {"t":0,"den":106.87,"ten":"Chào bạn · Bài 4.1 · Một đống hỗn độn, hay một tấm bản đồ"},
         {"t":106.87,"den":211.63,"ten":"Chạy thật: bảng đo sáu lệnh"},
@@ -5901,7 +5901,7 @@
         {"t":499.93,"vi":"Bạn làm phần Thực hành dưới video, viết ra giấy năm đáp án rồi tự chấm, sau đó vào Code Lab Git luyện chọn đúng cách hoàn tác nhé."}
       ]
     },
-    "git-4-2-reset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-02-reset-e18dd9e0.mp4","durationSec":543.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-4-2-reset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-02-reset-e18dd9e0.mp4","durationSec":543.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a1ed581f4777c934","etag":"a19a43bf69aa42be1f83c4326f5129f0","kichThuoc":48231326,"giay":549,"goc":1795198306154,"noiDung":"2016a47bd88a8bc9"},
       "parts": [
         {"t":0,"den":100.03,"ten":"Chào bạn · Bài 4.2 · Một lệnh, ba độ sâu"},
         {"t":100.03,"den":193.94,"ten":"Slide: --mixed · Chạy thật: --mixed"},
@@ -5977,7 +5977,7 @@
         {"t":534.31,"vi":"Bạn làm phần Thực hành dưới video, gộp hai commit thành một, rồi vào Code Lab Git luyện reset nhé."}
       ]
     },
-    "git-4-3-revert": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-03-revert-c4264bc4.mp4","durationSec":572.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-4-3-revert": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-03-revert-c4264bc4.mp4","durationSec":572.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"39030b06d6b48b17","etag":"c9ccccec240cd0fb73ae1ce8750086bf","kichThuoc":48172817,"giay":577,"goc":1795198999008,"noiDung":"b14a5f2729896f6e"},
       "parts": [
         {"t":0,"den":107.42,"ten":"Chào bạn · Bài 4.3 · Hoàn tác bằng cách đi tới"},
         {"t":107.42,"den":202.84,"ten":"Slide: nhánh chung"},
@@ -6053,7 +6053,7 @@
         {"t":561.63,"vi":"Bạn làm phần Thực hành dưới video, revert rồi áp lại một commit đã push, sau đó vào Code Lab Git luyện revert nhé."}
       ]
     },
-    "git-4-4-reflog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-04-reflog-99a3f018.mp4","durationSec":529.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-4-4-reflog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-04-reflog-99a3f018.mp4","durationSec":529.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"050c8ef69d3ffb30","etag":"97c94f1576fe03137635140a1b59b53d","kichThuoc":45731949,"giay":535,"goc":1795202472940,"noiDung":"4a4be480db3eaf0e"},
       "parts": [
         {"t":0,"den":95.39,"ten":"Chào bạn · Bài 4.4 · Đọc reflog"},
         {"t":95.38,"den":205.25,"ten":"Cứu hộ 1: một lần reset --hard hỏng · Slide: nhánh đã xoá"},
@@ -6121,7 +6121,7 @@
         {"t":518.83,"vi":"Bạn làm phần Thực hành dưới video, làm mất hai commit rồi tự cứu, sau đó vào Code Lab Git luyện ba kiểu cứu hộ nhé."}
       ]
     },
-    "git-4-5-stash": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-05-stash-0c4eecce.mp4","durationSec":511.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-4-5-stash": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/05-hoan-tac/05-05-stash-0c4eecce.mp4","durationSec":511.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"71928867503c9042","etag":"fc7b1e25b233ce7f0287e17373967c0a","kichThuoc":40218583,"giay":517,"goc":1795201339439,"noiDung":"471300ea0b1b15aa"},
       "parts": [
         {"t":0,"den":93.22,"ten":"Chào bạn · Bài 4.5 · Đang dở thì lỗi gấp ập tới"},
         {"t":93.22,"den":183.6,"ten":"Pop trần làm mất phần chia staging"},
@@ -6193,7 +6193,7 @@
         {"t":501.4,"vi":"Bạn làm phần Thực hành dưới video, cất rồi lấy lại cái bàn bừa, sau đó vào Code Lab Git luyện stash nhé."}
       ]
     },
-    "git-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-00-slide-chuong-5-58d06b46.mp4","durationSec":436.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-00-slide-chuong-5-58d06b46.mp4","durationSec":436.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ede2ae16e9212820","etag":"ee4e7628c2bd24fc86cb06206a2682fe","kichThuoc":81705685,"giay":441,"goc":1795198753943,"noiDung":"7efb4a35105fe206"},
       "parts": [
         {"t":0,"den":88.79,"ten":"Chào bạn · Chương 5 trong 18 slide · Bản đồ chương"},
         {"t":88.79,"den":180.59,"ten":"Không phải bản trực tiếp · git fetch"},
@@ -6248,7 +6248,7 @@
         {"t":419.14,"vi":"Bạn đạt khi sau một lần pull ở ban-cung-nhom, hai kho có log giống hệt, và ls-remote --tags in ra v0.1. Bài kế là 5.1: remote, fetch, pull. Hẹn gặp bạn."}
       ]
     },
-    "git-5-1-remote-fetch-pull": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-01-remote-fetch-pull-feade100.mp4","durationSec":722.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-5-1-remote-fetch-pull": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-01-remote-fetch-pull-feade100.mp4","durationSec":722.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ec409c5ff45c42e","etag":"dad14b7833aa0738c9f9ef756b2e6ab9","kichThuoc":65030908,"giay":727,"goc":1795202835689,"noiDung":"62a1a772b6b9cbed"},
       "parts": [
         {"t":0,"den":121.02,"ten":"Chào bạn · Bài 5.1 · Up to date, mà không phải"},
         {"t":121.02,"den":213.04,"ten":"Slide: ba thứ mang tên main · Đo thật ba cái main"},
@@ -6338,7 +6338,7 @@
         {"t":712.88,"vi":"Bạn làm phần Thực hành dưới video với một máy chủ giả, rồi vào Code Lab Git luyện fetch và pull nhé."}
       ]
     },
-    "git-5-2-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-02-xac-thuc-c891600a.mp4","durationSec":792.51,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-5-2-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-02-xac-thuc-c891600a.mp4","durationSec":792.51,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"842ac59a770e4fdb","etag":"24144ac0df3d2a84fe2d80afe9587de0","kichThuoc":70934423,"giay":798,"goc":1795269517892,"noiDung":"fbad6fb4682feceb"},
       "parts": [
         {"t":0,"den":98.3,"ten":"Chào bạn · Bài 5.2 · Mật khẩu không dùng được"},
         {"t":98.3,"den":191.93,"ten":"Slide: SSH hay HTTPS + token · Kho đang dùng cái nào?"},
@@ -6429,7 +6429,7 @@
         {"t":783.78,"vi":"Bạn làm phần Thực hành dưới video với tài khoản GitHub của mình, rồi vào Code Lab Git luyện tiếp nhé."}
       ]
     },
-    "git-5-3-push": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-03-push-2e93a020.mp4","durationSec":693.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-5-3-push": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-03-push-2e93a020.mp4","durationSec":693.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"41a43ce9bde59e5b","etag":"b301e70bbbc5e06086ef717cc165d4db","kichThuoc":65316239,"giay":699,"goc":1795269431642,"noiDung":"dc7db2a1c878102b"},
       "parts": [
         {"t":0,"den":110.46,"ten":"Chào bạn · Bài 5.3 · Push là fetch đảo chiều"},
         {"t":110.46,"den":200.4,"ten":"Slide: push -u · Slide: ba lời từ chối"},
@@ -6514,7 +6514,7 @@
         {"t":685.38,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện xử lý ba lời từ chối nhé."}
       ]
     },
-    "git-5-4-fork-upstream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-04-fork-upstream-dc92dbba.mp4","durationSec":632.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-5-4-fork-upstream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/06-remote-github/06-04-fork-upstream-dc92dbba.mp4","durationSec":632.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ade9a530d8e19b6d","etag":"b924b9f394beed36827e3d34f6a5dfb8","kichThuoc":56687503,"giay":638,"goc":1795306266133,"noiDung":"f4068f2d65ab3e41"},
       "parts": [
         {"t":0,"den":92.08,"ten":"Chào bạn · Bài 5.4 · Push vào kho của người khác"},
         {"t":92.08,"den":199.24,"ten":"Slide: tam giác · Chạy thật: thiết lập hai remote"},
@@ -6592,7 +6592,7 @@
         {"t":623.42,"vi":"Bạn làm phần Thực hành dưới video với một fork giả, rồi vào Code Lab Git luyện đồng bộ fork nhé."}
       ]
     },
-    "git-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-00-slide-chuong-6-6f238782.mp4","durationSec":395.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-00-slide-chuong-6-6f238782.mp4","durationSec":395.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"98199746912df958","etag":"79f43c15461e12a3546a921eb9f60e18","kichThuoc":81585628,"giay":400,"goc":1795638058033,"noiDung":"0bd2f5f52903b2fa"},
       "parts": [
         {"t":0,"den":93.45,"ten":"Chào bạn · Chương 6 trong 17 slide · Bản đồ chương"},
         {"t":93.44,"den":182.81,"ten":"PR nhỏ vs PR to · Một trang PR có gì"},
@@ -6645,7 +6645,7 @@
         {"t":380.16,"vi":"Bạn đạt khi pull request vào main thành đúng một commit, issue tự đóng, và bạn giải thích được vì sao branch -d từ chối. Bài kế là 6.1. Hẹn gặp bạn."}
       ]
     },
-    "git-6-1-giai-phau-pr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-01-giai-phau-pr-2caa32c5.mp4","durationSec":718.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-6-1-giai-phau-pr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-01-giai-phau-pr-2caa32c5.mp4","durationSec":718.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7aed8fa679b3b312","etag":"14e60cbcfc526147c5b87ca58756e019","kichThuoc":67792121,"giay":724,"goc":1796490871000,"noiDung":"10070fe8177ff835"},
       "parts": [
         {"t":0,"den":102.12,"ten":"Chào bạn · Bài 6.1 · Một pull request tám trăm dòng"},
         {"t":102.11,"den":197.33,"ten":"Slide: PR nhỏ vs PR to · Chạy thật: chẻ thành ba"},
@@ -6730,7 +6730,7 @@
         {"t":708.5,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đo và dọn một nhánh trước khi mở pull request nhé."}
       ]
     },
-    "git-6-2-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-02-review-bbd5de94.mp4","durationSec":816.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-6-2-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-02-review-bbd5de94.mp4","durationSec":816.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1cc054512b69143a","etag":"bee8e0780916b33b6e78a2914c028360","kichThuoc":64709887,"giay":822,"goc":1795636641357,"noiDung":"a12e4c6a17f793e0"},
       "parts": [
         {"t":0,"den":92,"ten":"Chào bạn · Bài 6.2 · Test xanh, mà vẫn sai"},
         {"t":92,"den":170.03,"ten":"Slide: ba loại verdict · Chạy thật: tác giả không tự duyệt"},
@@ -6824,7 +6824,7 @@
         {"t":807.36,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện kéo pull request về máy và soát nó nhé."}
       ]
     },
-    "git-6-3-chien-luoc-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-03-chien-luoc-merge-888b2e65.mp4","durationSec":751.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-6-3-chien-luoc-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-03-chien-luoc-merge-888b2e65.mp4","durationSec":751.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f3574fae86de2c5d","etag":"c6008bfb47334f307a580c732697450a","kichThuoc":75429799,"giay":757,"goc":1795636555196,"noiDung":"39c1a56d3abce801"},
       "parts": [
         {"t":0,"den":91.46,"ten":"Chào bạn · Bài 6.3 · Cùng một pull request, ba nút"},
         {"t":91.46,"den":167.19,"ten":"Slide: nút 1, merge commit · Chạy thật: merge commit"},
@@ -6913,7 +6913,7 @@
         {"t":742.22,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện merge một nhánh ba cách và so đồ thị nhé."}
       ]
     },
-    "git-6-4-bao-ve-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-04-bao-ve-nhanh-8b93a950.mp4","durationSec":827.58,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-6-4-bao-ve-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/07-pull-request/07-04-bao-ve-nhanh-8b93a950.mp4","durationSec":827.58,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0494e7cfef980de2","etag":"41626e660f73a16520817c713a8c7145","kichThuoc":73304090,"giay":833,"goc":1795636695917,"noiDung":"cc9ffc97bb3f91aa"},
       "parts": [
         {"t":0,"den":81.03,"ten":"Chào bạn · Bài 6.4 · Tối thứ Sáu, sửa gấp trên main"},
         {"t":81.03,"den":166.27,"ten":"Slide: nhánh bảo vệ · Chạy thật: luật bảo vệ main"},
@@ -7007,7 +7007,7 @@
         {"t":819.12,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đọc lời từ chối của máy chủ nhé."}
       ]
     },
-    "git-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-00-slide-chuong-7-5e080c91.mp4","durationSec":421.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-00-slide-chuong-7-5e080c91.mp4","durationSec":421.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8c78d2f10e962dba","etag":"108559c005a02f064de11588b0645e5a","kichThuoc":79709232,"giay":427,"goc":1795206444784,"noiDung":"d8242b8b7b24af40"},
       "parts": [
         {"t":0,"den":89.75,"ten":"Chào bạn · Chương 7 trong 18 slide · Bản đồ chương"},
         {"t":89.75,"den":184.07,"ten":"Trunk-based · git-flow"},
@@ -7062,7 +7062,7 @@
         {"t":404.55,"vi":"Bạn đạt khi đồ thị có nhánh hotfix tách từ v1.0.0, tag v1.0.1 nằm trên hotfix, và commit mới nhất của main có dòng cherry picked from commit. Bài kế là 7.1. Hẹn gặp bạn."}
       ]
     },
-    "git-7-1-chien-luoc-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-01-chien-luoc-nhanh-1dd96e61.mp4","durationSec":613.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-7-1-chien-luoc-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-01-chien-luoc-nhanh-1dd96e61.mp4","durationSec":613.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d84662b5f640505b","etag":"12fd74eca3f99566285115eb67d0e8d7","kichThuoc":54420908,"giay":618,"goc":1795206792795,"noiDung":"b9bb63440db3fabc"},
       "parts": [
         {"t":0,"den":84.77,"ten":"Chào bạn · Bài 7.1 · Ba sơ đồ, cãi nhau mãi"},
         {"t":84.77,"den":164.61,"ten":"Slide: GitHub flow · Chạy thật: GitHub flow"},
@@ -7136,7 +7136,7 @@
         {"t":604.22,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện dựng đồ thị nhánh theo từng mô hình nhé."}
       ]
     },
-    "git-7-2-tag-semver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-02-tag-semver-8d02c415.mp4","durationSec":691.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-7-2-tag-semver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-02-tag-semver-8d02c415.mp4","durationSec":691.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"33084a3bcd4bea6a","etag":"2ffda0b6a11528afbd9b1c280b861c5b","kichThuoc":60522997,"giay":697,"goc":1795207350538,"noiDung":"0384952e8d1ac7ee"},
       "parts": [
         {"t":0,"den":82.71,"ten":"Chào bạn · Bài 7.2 · Sáu tháng nữa, v1.5.0 là gì?"},
         {"t":82.71,"den":158.09,"ten":"Slide: tag nhẹ vs annotated · Chạy thật: hai loại tag"},
@@ -7215,7 +7215,7 @@
         {"t":680.82,"vi":"Bạn làm phần Thực hành dưới video, giữ lại v1.0.0 cho bài 7.3, rồi vào Code Lab Git luyện gắn tag nhé."}
       ]
     },
-    "git-7-3-phat-hanh-changelog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-03-phat-hanh-changelog-f8c190bc.mp4","durationSec":629.65,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-7-3-phat-hanh-changelog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/08-quy-trinh-nhom/08-03-phat-hanh-changelog-f8c190bc.mp4","durationSec":629.65,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"45bd853bbc9ca623","etag":"4242cb14ac743310ac876eea26612b77","kichThuoc":60435266,"giay":635,"goc":1795636282836,"noiDung":"6165cec15b70b681"},
       "parts": [
         {"t":0,"den":113.77,"ten":"Chào bạn · Bài 7.3 · Hai sản phẩm của một bản phát hành"},
         {"t":113.77,"den":208.22,"ten":"Một changelog đáng công bố · GitHub Releases"},
@@ -7290,7 +7290,7 @@
         {"t":621.41,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện một vụ hotfix trọn vẹn nhé."}
       ]
     },
-    "git-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-00-slide-chuong-8-c81ab13c.mp4","durationSec":413.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-00-slide-chuong-8-c81ab13c.mp4","durationSec":413.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f03e6fe519b163ef","etag":"b17253e708ed46c8413f9dc0a02b464e","kichThuoc":88411680,"giay":419,"goc":1795636234474,"noiDung":"60522750a2c71594"},
       "parts": [
         {"t":0,"den":96.27,"ten":"Chào bạn · Chương 8 trong 18 slide · Bản đồ chương"},
         {"t":96.27,"den":173.27,"ten":"Amend commit đã push · Hai máy, một nhánh"},
@@ -7344,7 +7344,7 @@
         {"t":401.3,"vi":"Bạn đạt khi commit của bạn cùng nhóm vẫn còn trên máy chủ, và log -S trên bản đã dọn không in dòng nào. Bài kế là 8.1. Hẹn gặp bạn."}
       ]
     },
-    "git-8-1-amend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-01-amend-d434efaf.mp4","durationSec":585.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-8-1-amend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-01-amend-d434efaf.mp4","durationSec":585.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"767250140e87b365","etag":"57397834556ae1d916fc284ac1b459ca","kichThuoc":49049563,"giay":590,"goc":1795205942750,"noiDung":"bf727011e56eb349"},
       "parts": [
         {"t":0,"den":100.59,"ten":"Chào bạn · Bài 8.1 · Nửa giây sau mới thấy lỗi"},
         {"t":100.58,"den":192.11,"ten":"Chạy thật: sửa lời nhắn · Slide: amend --no-edit"},
@@ -7419,7 +7419,7 @@
         {"t":577.8,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện amend nhé."}
       ]
     },
-    "git-8-2-force-with-lease": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-02-force-with-lease-4a1cbe97.mp4","durationSec":719.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-8-2-force-with-lease": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-02-force-with-lease-4a1cbe97.mp4","durationSec":719.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3d53a265e7d8933c","etag":"1d5025a8b7d6f1ec2213153c06abbca6","kichThuoc":70549245,"giay":725,"goc":1795207669696,"noiDung":"74482d9d9649b139"},
       "parts": [
         {"t":0,"den":83.55,"ten":"Chào bạn · Bài 8.2 · Bảng thông báo chung"},
         {"t":83.55,"den":177.78,"ten":"Chạy thật: máy Cường · Slide: --force vs --force-with-lease"},
@@ -7507,7 +7507,7 @@
         {"t":711.2,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git tạo ra stale info và cứu hộ nhé."}
       ]
     },
-    "git-8-3-go-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-03-go-bi-mat-75164869.mp4","durationSec":732.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-8-3-go-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/09-viet-lai-lich-su/09-03-go-bi-mat-75164869.mp4","durationSec":732.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23357a66da16b16e","etag":"61ac67717a6edb34d53da4cd08048d83","kichThuoc":68310692,"giay":738,"goc":1795636535264,"noiDung":"ad83c00b6fcbfc22"},
       "parts": [
         {"t":0,"den":83.5,"ten":"Chào bạn · Bài 8.3 · Bước một không phải Git"},
         {"t":83.5,"den":182.27,"ten":"Slide: sáu bước theo thứ tự · Slide: xoá dòng rồi commit"},
@@ -7593,7 +7593,7 @@
         {"t":724.71,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện dọn một vụ lộ khoá nhé."}
       ]
     },
-    "git-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-00-slide-chuong-9-1e98388b.mp4","durationSec":417.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-00-slide-chuong-9-1e98388b.mp4","durationSec":417.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"221f39d8ea35447a","etag":"745d5e224b9bed559d8ba90c3b18d9b5","kichThuoc":85735167,"giay":423,"goc":1795209237912,"noiDung":"a53cd5753feb2230"},
       "parts": [
         {"t":0,"den":97.22,"ten":"Chào bạn · Chương 9 trong 18 slide · Bản đồ chương"},
         {"t":97.22,"den":175.1,"ten":"objects/ — mỗi đối tượng một file · Bốn loại đối tượng"},
@@ -7647,7 +7647,7 @@
         {"t":404.66,"vi":"Bạn đạt khi by-hand có commit tự dựng, và giải thích được vì sao gc lần một không xoá, lần hai thì xoá. Bài kế là 9.1. Hẹn gặp bạn."}
       ]
     },
-    "git-9-1-thu-muc-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-01-thu-muc-git-eeffc9fd.mp4","durationSec":693.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-9-1-thu-muc-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-01-thu-muc-git-eeffc9fd.mp4","durationSec":693.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f52f6b67ba9fd11","etag":"9e5e34e273183d4ed43e57aa8a888f3f","kichThuoc":62299507,"giay":699,"goc":1795208635772,"noiDung":"b930539fb04007bc"},
       "parts": [
         {"t":0,"den":89.67,"ten":"Chào bạn · Bài 9.1 · Một câu than thành câu hỏi kiểm được"},
         {"t":89.67,"den":191.42,"ten":"Chạy thật: ls -F .git · Slide: thứ gì nằm ở đâu"},
@@ -7728,7 +7728,7 @@
         {"t":685.94,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đọc thư mục chấm git nhé."}
       ]
     },
-    "git-9-2-bon-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-02-bon-doi-tuong-d6d97121.mp4","durationSec":734.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-9-2-bon-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-02-bon-doi-tuong-d6d97121.mp4","durationSec":734.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"282c303840e3f47e","etag":"88a558de8f1d9140c41666307da94fae","kichThuoc":62167359,"giay":740,"goc":1795208755384,"noiDung":"e5c91b58f61d5a8f"},
       "parts": [
         {"t":0,"den":91.57,"ten":"Chào bạn · Bài 9.2 · Bốn loại thứ, và chỉ bốn"},
         {"t":91.57,"den":217.51,"ten":"Bốn thẻ định nghĩa · Slide: một commit mở bung ra"},
@@ -7812,7 +7812,7 @@
         {"t":726.15,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện dựng commit bằng tay nhé."}
       ]
     },
-    "git-9-3-packfile-gc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-03-packfile-gc-a7773168.mp4","durationSec":719.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-9-3-packfile-gc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/10-ruot-gan/10-03-packfile-gc-a7773168.mp4","durationSec":719.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"61c5c32e9555d67e","etag":"01e362977777201db0d167b033395ed2","kichThuoc":62605682,"giay":725,"goc":1795210171398,"noiDung":"d9b8eb28b91e20cb"},
       "parts": [
         {"t":0,"den":80.71,"ten":"Chào bạn · Bài 9.3 · Mười năm lịch sử, bốn mươi megabyte"},
         {"t":80.71,"den":190.63,"ten":"Chạy thật: đối tượng rời · Slide: rời → packfile"},
@@ -7896,7 +7896,7 @@
         {"t":711.44,"vi":"Bạn làm phần Thực hành dưới video, rồi vào Code Lab Git luyện đo và dọn một kho nhé."}
       ]
     },
-    "git-kd-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-00-slide-khoi-dong-nhanh-287a358c.mp4","durationSec":951.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-00-slide-khoi-dong-nhanh-287a358c.mp4","durationSec":951.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"529a42449fb1ab6f","etag":"0e10029ae87842b613d483c9830584af","kichThuoc":201278454,"giay":957,"goc":1795846215855,"noiDung":"60ab9f0200d1f54f"},
       "parts": [
         {"t":0,"den":110.13,"ten":"Chào bạn · KĐ.0 trong 35 slide · Bản đồ chương"},
         {"t":110.13,"den":190.43,"ten":"Ba cửa sổ lệnh trên Windows"},
@@ -8020,7 +8020,7 @@
         {"t":942.55,"vi":"Mỗi bài KĐ.1 tới KĐ.10 đều có video riêng và phần Thực hành ngay dưới bài. Bắt đầu từ KĐ.1 nhé."}
       ]
     },
-    "git-kd-1-kiem-tra-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-01-cai-va-kiem-tra-git-a1e63b9d.mp4","durationSec":599.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-1-kiem-tra-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-01-cai-va-kiem-tra-git-a1e63b9d.mp4","durationSec":599.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dd7b3adf4af14cb3","etag":"901775374b9c40de50e2eb6b736cc667","kichThuoc":51243721,"giay":605,"goc":1795216328456,"noiDung":"b839bfb9dd94935e"},
       "parts": [
         {"t":0,"den":81.03,"ten":"Chào bạn · Khởi động nhanh · Một buổi tối, bảy cái bẫy"},
         {"t":81.03,"den":209.32,"ten":"Git, GitHub và gh khác nhau thế nào"},
@@ -8106,7 +8106,7 @@
         {"t":586.76,"vi":"Học xong phần cài đặt rồi, bạn mở bài KĐ.1 trên cuongthai.com, ngay dưới video này, làm phần Thực hành để kiểm máy của cả nhóm, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-kd-10-noi-ct-work": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-10-noi-ct-work-2f5aa55d.mp4","durationSec":498.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-10-noi-ct-work": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-10-noi-ct-work-2f5aa55d.mp4","durationSec":498.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"40f29954145be4c8","etag":"d5c2fa76ad86cd64450ca124c7ae2850","kichThuoc":41251372,"giay":504,"goc":1795217991214,"noiDung":"3bda1dee2ab0cf76"},
       "parts": [
         {"t":0,"den":107.12,"ten":"Mở bài · NT-34 xong thật chưa?"},
         {"t":107.12,"den":211.39,"ten":"Bước 1: admin CT Work lấy URL và Secret"},
@@ -8175,7 +8175,7 @@
         {"t":489.59,"vi":"Xong chương này, bạn sang Chương 1, Mô hình của Git, để hiểu sâu những lệnh đã dùng mỗi ngày."}
       ]
     },
-    "git-kd-2-danh-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-02-danh-tinh-git-44058983.mp4","durationSec":497.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-2-danh-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-02-danh-tinh-git-44058983.mp4","durationSec":497.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e06e8e857ee30508","etag":"78f7968fed47a9bc602eb89ddfe1159d","kichThuoc":42680886,"giay":503,"goc":1795216945623,"noiDung":"df27bf67fa975cef"},
       "parts": [
         {"t":0,"den":121.09,"ten":"Chào bạn · ôn nhanh KĐ.1 · Lệnh đầu tiên của nhóm trưởng"},
         {"t":121.09,"den":224.56,"ten":"Vì sao \"key does not contain a section\""},
@@ -8246,7 +8246,7 @@
         {"t":483.37,"vi":"Học xong phần danh tính rồi, bạn mở bài KĐ.2 trên cuongthai.com, ngay dưới video này, làm phần Thực hành và kiểm email của một bạn khác trong nhóm, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-kd-3-dang-nhap-github": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-03-dang-nhap-github-13556d50.mp4","durationSec":491.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-3-dang-nhap-github": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-03-dang-nhap-github-13556d50.mp4","durationSec":491.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7854a499e6192267","etag":"6c166c99b246d197b9d1e1f593d8a9d0","kichThuoc":40204550,"giay":497,"goc":1795216921892,"noiDung":"6ba64001f4cde4f8"},
       "parts": [
         {"t":0,"den":117.63,"ten":"Chào bạn · ôn nhanh KĐ.2 · Ba vấn đề, một gốc"},
         {"t":117.62,"den":234.95,"ten":"Windows: Git Credential Manager lo ở lần push đầu"},
@@ -8313,7 +8313,7 @@
         {"t":477.64,"vi":"Học xong phần đăng nhập rồi, bạn mở bài KĐ.3 trên cuongthai.com, ngay dưới video này, làm phần Thực hành để chắc máy mình đang nhớ đúng tài khoản, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-kd-4-truong-nhom-tao-repo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-04-truong-nhom-tao-repo-81e3a158.mp4","durationSec":577.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-4-truong-nhom-tao-repo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-04-truong-nhom-tao-repo-81e3a158.mp4","durationSec":577.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3de462f47f1d1daa","etag":"9ae0a159b19f46e8289750e88bef59be","kichThuoc":49839694,"giay":582,"goc":1795217120693,"noiDung":"87483e7df5521da8"},
       "parts": [
         {"t":0,"den":132.22,"ten":"Chào bạn · ôn nhanh KĐ.3 · Một người, một lần"},
         {"t":132.22,"den":260.56,"ten":"Cách 2: sáu bước từ terminal"},
@@ -8390,7 +8390,7 @@
         {"t":563.9,"vi":"Học xong phần tạo repo rồi, bạn mở bài KĐ.4 trên cuongthai.com, ngay dưới video này, làm phần Thực hành với GitHub giả trên máy, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-kd-5-moi-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-05-moi-thanh-vien-ba669862.mp4","durationSec":455.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-5-moi-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-05-moi-thanh-vien-ba669862.mp4","durationSec":455.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"350939ae852fce27","etag":"0b921437afe65f5c4e53952539c4c110","kichThuoc":38925531,"giay":460,"goc":1795216325748,"noiDung":"c749b45e07beefef"},
       "parts": [
         {"t":0,"den":100.95,"ten":"Chào bạn · ôn nhanh KĐ.4 · Mở link, ra trang 404"},
         {"t":100.94,"den":204.44,"ten":"Nhóm trưởng: Settings → Collaborators → Add people"},
@@ -8453,7 +8453,7 @@
         {"t":441.24,"vi":"Học xong phần mời thành viên rồi, cả nhóm mở bài KĐ.5 trên cuongthai.com, ngay dưới video này, làm phần Thực hành để ai cũng có quyền vào repo, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "git-kd-6-clone-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-06-clone-du-an-638bdc54.mp4","durationSec":554.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-6-clone-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-06-clone-du-an-638bdc54.mp4","durationSec":554.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c840de284493b9b4","etag":"700a2e1552ffc2353d69ec456a8b05ae","kichThuoc":46055298,"giay":560,"goc":1795217534705,"noiDung":"5b2a6e6a1d0c2604"},
       "parts": [
         {"t":0,"den":80.37,"ten":"Mở bài · Chuyện của Huy: pull rồi mà code vẫn cũ"},
         {"t":80.37,"den":235.79,"ten":"Clone khác tải ZIP ở đâu"},
@@ -8534,7 +8534,7 @@
         {"t":544.83,"vi":"Bài sau, KĐ.7, mình tách bạch việc làm một lần và việc làm mỗi ngày, rồi đi trọn một thẻ việc từ đầu tới cuối."}
       ]
     },
-    "git-kd-7-mot-lan-va-moi-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-07-mot-lan-va-moi-ngay-bbd5bdaf.mp4","durationSec":630.34,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-7-mot-lan-va-moi-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-07-mot-lan-va-moi-ngay-bbd5bdaf.mp4","durationSec":630.34,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"58755b02ef056b45","etag":"b3e8c3c5395ebe00237b2368a69cbff9","kichThuoc":52139570,"giay":636,"goc":1795217654113,"noiDung":"51b2bed7206d5e5c"},
       "parts": [
         {"t":0,"den":131.93,"ten":"Mở bài · Ba câu hỏi nhiều nhất"},
         {"t":131.93,"den":235.7,"ten":"Ba hình ảnh: sổ chung, tờ nháp, thư viện"},
@@ -8624,7 +8624,7 @@
         {"t":620.72,"vi":"Bài sau, KĐ.8: lấy code của bạn cùng nhóm về, merge main vào nhánh mình, và gỡ xung đột đầu tiên."}
       ]
     },
-    "git-kd-8-lay-code-cua-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-08-lay-code-cua-ban-7938eff7.mp4","durationSec":521.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-8-lay-code-cua-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-08-lay-code-cua-ban-7938eff7.mp4","durationSec":521.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a490c4b052fde442","etag":"39cad19f80f4586628552fa876e90e3c","kichThuoc":43735268,"giay":526,"goc":1795218000231,"noiDung":"08b8d1d23752bb27"},
       "parts": [
         {"t":0,"den":104.83,"ten":"Mở bài · Thứ Năm của Huy"},
         {"t":104.83,"den":197.82,"ten":"Thông báo đỏ 1: pull trên nhánh chưa từng push"},
@@ -8697,7 +8697,7 @@
         {"t":512.07,"vi":"Bài sau, KĐ.9, là phòng khám lỗi: những thông báo đỏ nhóm đã gặp thật, và cách sửa từng cái."}
       ]
     },
-    "git-kd-9-loi-thuong-gap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-09-loi-thuong-gap-429fc856.mp4","durationSec":617.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "git-kd-9-loi-thuong-gap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/git/01-khoi-dong-nhanh/01-09-loi-thuong-gap-429fc856.mp4","durationSec":617.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fb50467f734ffa85","etag":"f622b301873da2dfa81ce77bdf7af7e1","kichThuoc":53103845,"giay":623,"goc":1795217649763,"noiDung":"074685a653038a4e"},
       "parts": [
         {"t":0,"den":153.21,"ten":"Mở bài · Luật trước mọi cách sửa"},
         {"t":153.21,"den":269.01,"ten":"Đăng nhập và quyền truy cập"},

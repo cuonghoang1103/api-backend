@@ -2,7 +2,7 @@
   "courseSlug": "azure-devops",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "azd-0-1-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/00-bat-dau/00-03-lab-e02be853.mp4","durationSec":1822.09,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-0-1-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/00-bat-dau/00-03-lab-e02be853.mp4","durationSec":1822.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1063470cbcccf1c4","etag":"42534f48d31566035f4408e3c6833448","kichThuoc":173396505,"giay":1827,"goc":1797506760598,"noiDung":"9b9ed6db05caa8cf"},
       "parts": [
         {"t":0,"den":112.16,"ten":"Ôn bài 0.9 · hôm nay · Thứ tự sáu bước — đừng đảo"},
         {"t":112.16,"den":198.42,"ten":"Đối chiếu AWS, năm tầng và thư mục máy bạn"},
@@ -237,7 +237,7 @@
         {"t":1812.85,"vi":"Hẹn gặp bạn ở bài 0.2: lab tổng hợp chương 0 và hoàn thành mốc dự án số 0 của LabFlow."}
       ]
     },
-    "azd-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/00-bat-dau/00-01-bat-dau-tai-day-1c984f8e.mp4","durationSec":1345.14,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/00-bat-dau/00-01-bat-dau-tai-day-1c984f8e.mp4","durationSec":1345.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cd4cc4b70360e595","etag":"6256c6ae4d505ac7bfd5ad3a37cc25d3","kichThuoc":125241663,"giay":1350,"goc":1797449501681,"noiDung":"104bea03faeab780"},
       "parts": [
         {"t":0,"den":124.93,"ten":"Tuần đầu OJT · bản đồ bài học · Azure là gì · đối chiếu AWS"},
         {"t":124.93,"den":270.18,"ten":"Azure và Azure DevOps khác nhau"},
@@ -408,7 +408,7 @@
         {"t":1336.32,"vi":"Hẹn gặp bạn ở bài 0.9: bắt đầu học và thực hành Azure khi chưa có tài khoản đám mây."}
       ]
     },
-    "azd-1-2-phan-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-tai-nguyen/01-02-phan-cap-63da9351.mp4","durationSec":1647.51,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-1-2-phan-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-tai-nguyen/01-02-phan-cap-63da9351.mp4","durationSec":1647.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8fa7264a0d796d3","etag":"d3e3218493b683487ef431b641e73954","kichThuoc":171416887,"giay":1653,"goc":1797274413206,"noiDung":"2fcc827d3148b826"},
       "parts": [
         {"t":0,"den":107.5,"ten":"Ôn bài trước · hôm nay · Tin nhắn tuần đầu thực tập và RBAC"},
         {"t":107.5,"den":187.5,"ten":"Đối chiếu AWS Organizations và Azure"},
@@ -658,7 +658,7 @@
         {"t":1637.49,"vi":"Bài sau, bài 1.3: ta sẽ tìm hiểu về resource lock khoá chống xoá và cách quản lý tài nguyên an toàn hơn."}
       ]
     },
-    "azd-1-3-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-tai-nguyen/01-03-arm-841c5fac.mp4","durationSec":1994.28,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-1-3-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-tai-nguyen/01-03-arm-841c5fac.mp4","durationSec":1994.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e16c2db1379517e4","etag":"506ab67a6fd53bd3423e0cc819179dd4","kichThuoc":193997865,"giay":2000,"goc":1797442447700,"noiDung":"8d82199a540755f0"},
       "parts": [
         {"t":0,"den":118.27,"ten":"Ôn bài trước · hôm nay"},
         {"t":118.27,"den":242.4,"ten":"ARM là quầy một cửa và resource provider"},
@@ -923,7 +923,7 @@
         {"t":1983.42,"vi":"Bài sau, bài 1.4: ta sẽ học về chi phí Azure, cách theo dõi hoá đơn, đặt ngân sách và tránh cháy túi trên đám mây."}
       ]
     },
-    "azd-1-4-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-azure/01-04-chi-phi-26764b81.mp4","durationSec":1151.11,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-1-4-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-azure/01-04-chi-phi-26764b81.mp4","durationSec":1151.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"08e2a2b203f02702","etag":"dec5f6656fa7aa53deab014a720e1a20","kichThuoc":112225925,"giay":1156,"goc":1797442125484,"noiDung":"273bfd3ad10ccf69"},
       "parts": [
         {"t":0,"den":99.31,"ten":"Ôn bài trước · hôm nay · Tình huống thực tập & Đối chiếu AWS"},
         {"t":99.31,"den":194.79,"ten":"Nhiều công tơ, không phải một giá"},
@@ -1087,7 +1087,7 @@
         {"t":1141.49,"vi":"Bài sau 1.5, ta sẽ học quản trị, phân quyền RBAC và Azure Policy để khoá chặt rủi ro từ đầu."}
       ]
     },
-    "azd-1-5-quan-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-va-quan-tri-azure/01-05-quan-tri-e1fbcb77.mp4","durationSec":1563.47,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-1-5-quan-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/01-nen-tang-va-quan-tri-azure/01-05-quan-tri-e1fbcb77.mp4","durationSec":1563.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b97c3b86dceb8a33","etag":"e60bdd078b409c18b139377fe1412da3","kichThuoc":141208316,"giay":1569,"goc":1797282653055,"noiDung":"41a628ccf84a0720"},
       "parts": [
         {"t":0,"den":83.55,"ten":"Ôn bài trước · hôm nay · Tin nhắn tuần thực tập OJT"},
         {"t":83.55,"den":185.62,"ten":"So sánh với AWS"},
@@ -1314,7 +1314,7 @@
         {"t":1554.31,"vi":"Hẹn gặp bạn ở Chương hai: danh tính, phân quyền RBAC và managed identity chuyên sâu."}
       ]
     },
-    "azd-10-1-bicep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/10-ha-tang-bang-ma/10-01-bicep-5509cce3.mp4","durationSec":1207.47,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-10-1-bicep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/10-ha-tang-bang-ma/10-01-bicep-5509cce3.mp4","durationSec":1207.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d804423433d70e47","etag":"f6c8cb91491c8e445169b97ddc013df4","kichThuoc":119409293,"giay":1213,"goc":1797472363944,"noiDung":"a0a750aaff8287dd"},
       "parts": [
         {"t":0,"den":127.51,"ten":"Ôn bài trước · hôm nay"},
         {"t":127.51,"den":235.38,"ten":"Đọc được: Bicep và ARM JSON cổ điển"},
@@ -1469,7 +1469,7 @@
         {"t":1196.64,"vi":"Bài sau, bài 10.2: Terraform với nhà cung cấp azurerm, viết một ngôn ngữ cho nhiều đám mây và quản lý state từ xa."}
       ]
     },
-    "azd-10-2-terraform-azurerm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/10-ha-tang-bang-ma/10-02-terraform-azurerm-0936a102.mp4","durationSec":1256.77,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-10-2-terraform-azurerm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/10-ha-tang-bang-ma/10-02-terraform-azurerm-0936a102.mp4","durationSec":1256.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eef13c9787797f10","etag":"e90b2f9686bfd639f612a4b0247a065f","kichThuoc":124542293,"giay":1262,"goc":1797455202182,"noiDung":"7118d357676249d0"},
       "parts": [
         {"t":0,"den":89.41,"ten":"Ôn bài trước · hôm nay"},
         {"t":89.41,"den":171.22,"ten":"Bức tranh bốn bước và đối chiếu AWS"},
@@ -1625,7 +1625,7 @@
         {"t":1243.63,"vi":"Bài sau, bài 10.3: chạy Terraform và Bicep trong Azure Pipelines có bước duyệt; muốn đào sâu module và workspace hãy đón xem khoá Hạ tầng bằng mã."}
       ]
     },
-    "azd-10-3-pipeline-iac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/10-iac-tren-azure/10-03-pipeline-iac-1bce8ca6.mp4","durationSec":1534.24,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-10-3-pipeline-iac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/10-iac-tren-azure/10-03-pipeline-iac-1bce8ca6.mp4","durationSec":1534.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"16ea035482a75b9b","etag":"bb474154422f17b12fa9ac9366698544","kichThuoc":149762438,"giay":1540,"goc":1797529031188,"noiDung":"b744750e23caa198"},
       "parts": [
         {"t":0,"den":108.05,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT và ẩn dụ sửa toà nhà"},
         {"t":108.05,"den":201.36,"ten":"Bức tranh dây chuyền 5 bước và so sánh AWS"},
@@ -1842,7 +1842,7 @@
         {"t":1522.97,"vi":"Hẹn gặp ở bài 10.4, lab Chương 10 ghép Bicep và Terraform; sau này còn khoá hạ tầng dưới dạng mã và DevSecOps đang soạn."}
       ]
     },
-    "azd-11-1-chung-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-va-phong-van/11-01-chung-chi-09f0379e.mp4","durationSec":1347.35,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-11-1-chung-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-va-phong-van/11-01-chung-chi-09f0379e.mp4","durationSec":1347.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c14a7b8556d4208a","etag":"38f1997078ef60855252a09b50b181f3","kichThuoc":126825353,"giay":1353,"goc":1797533966678,"noiDung":"2a10f3eb4fc811a4"},
       "parts": [
         {"t":0,"den":91.3,"ten":"Ôn chương trước · hôm nay · Câu hỏi quen trước kỳ thực tập"},
         {"t":91.3,"den":226.25,"ten":"Có đáng không: ba thứ cần cân · Mỗi kỳ thi kiểm gì"},
@@ -2011,7 +2011,7 @@
         {"t":1338.02,"vi":"Hẹn gặp bạn ở bài 11.2: hệ thống câu hỏi phỏng vấn thực chiến về Azure và Azure DevOps."}
       ]
     },
-    "azd-11-2-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/11-on-tap-va-phong-van/11-02-cau-hoi-phong-van-79bb2674.mp4","durationSec":1309.21,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-11-2-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/11-on-tap-va-phong-van/11-02-cau-hoi-phong-van-79bb2674.mp4","durationSec":1309.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e69defb9658713d7","etag":"bfb8242adb45c98abc37ee407803d213","kichThuoc":119292098,"giay":1314,"goc":1797532280064,"noiDung":"a8e973130d01fadf"},
       "parts": [
         {"t":0,"den":82.07,"ten":"Ôn nền tảng · hôm nay · Buổi phỏng vấn thử"},
         {"t":82.07,"den":205.33,"ten":"Khung bốn bước và bản đồ sáu câu"},
@@ -2191,7 +2191,7 @@
         {"t":1300.05,"vi":"Hẹn gặp bạn ở phần tổng kết cuối khoá để ghép toàn bộ kiến thức Azure và Azure DevOps vào dự án hoàn chỉnh."}
       ]
     },
-    "azd-11-3-ho-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-phong-van-ho-so/11-03-ho-so-56f1aa0d.mp4","durationSec":1411.69,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-11-3-ho-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-phong-van-ho-so/11-03-ho-so-56f1aa0d.mp4","durationSec":1411.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa37e001b0db07be","etag":"4485bcbcac913d54d6e37172d3cf4137","kichThuoc":150024862,"giay":1417,"goc":1797538342571,"noiDung":"9c52a812897ccc9f"},
       "parts": [
         {"t":0,"den":149.23,"ten":"Ôn bài trước · hôm nay · Hai phút đầu của người tuyển dụng"},
         {"t":149.23,"den":276.45,"ten":"Bộ khung repo và bốn câu hỏi"},
@@ -2392,7 +2392,7 @@
         {"t":1402.79,"vi":"Chúc bạn hoàn thiện hồ sơ Azure thật sạch, trung thực và tự tin bước vào vòng phỏng vấn DevOps."}
       ]
     },
-    "azd-12-1-ha-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa/12-01-ha-tang-b4074377.mp4","durationSec":1109.42,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-12-1-ha-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa/12-01-ha-tang-b4074377.mp4","durationSec":1109.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5379b2e1e96d68fa","etag":"74dd208ec05a70b99aa4030dd23d6ee2","kichThuoc":108670485,"giay":1115,"goc":1797463449198,"noiDung":"546feeddd2737402"},
       "parts": [
         {"t":0,"den":138.12,"ten":"Ôn bài trước · hôm nay · Tình huống OJT · Ba hình nhớ"},
         {"t":138.12,"den":273.27,"ten":"Đối chiếu AWS · Hai quyết định đầu"},
@@ -2529,7 +2529,7 @@
         {"t":1097.26,"vi":"Bài sau, Bài 12.2, ta đưa mã LabFlow lên chính hạ tầng này bằng Azure Pipelines, rồi vận hành và bàn giao ở Bài 12.3."}
       ]
     },
-    "azd-12-3-van-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa-labflow/12-03-van-hanh-77ccc8c6.mp4","durationSec":1527.57,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-12-3-van-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/12-du-an-cuoi-khoa-labflow/12-03-van-hanh-77ccc8c6.mp4","durationSec":1527.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f8944158fe6a8c5","etag":"9df7f3e1d901400e5830600aabbbc63b","kichThuoc":145521424,"giay":1533,"goc":1797468754456,"noiDung":"a73b2c6d696c6492"},
       "parts": [
         {"t":0,"den":98.1,"ten":"Ôn bài trước · hôm nay · Tình huống OJT và liên tưởng"},
         {"t":98.1,"den":193.04,"ten":"Bản đồ sáu bước và AWS sang Azure"},
@@ -2741,7 +2741,7 @@
         {"t":1518.63,"vi":"Chúc mừng bạn đã đi hết dự án cuối khoá LabFlow trên Azure, hẹn gặp bạn ở các khoá tiếp theo!"}
       ]
     },
-    "azd-2-1-entra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-01-microsoft-entra-id-e54eeb22.mp4","durationSec":1562.75,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-2-1-entra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-01-microsoft-entra-id-e54eeb22.mp4","durationSec":1562.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"23375d22fb73c7ca","etag":"c5ee3906ac97357851d84b922ba4447c","kichThuoc":139891788,"giay":1568,"goc":1797276670460,"noiDung":"fbd2829de1f188bd"},
       "parts": [
         {"t":0,"den":86.23,"ten":"Ôn bài trước · hôm nay · Tin nhắn tuần thực tập OJT"},
         {"t":86.23,"den":221.88,"ten":"Đối chiếu AWS và Azure · Entra ID khác AD tại chỗ"},
@@ -2947,7 +2947,7 @@
         {"t":1553.17,"vi":"Hẹn gặp bạn ở Bài 2.2: Azure RBAC, nơi mình học cách gắn quyền chính xác cho từng danh tính này."}
       ]
     },
-    "azd-2-2-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-02-azure-rbac-9ca47e2a.mp4","durationSec":1468.78,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-2-2-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-02-azure-rbac-9ca47e2a.mp4","durationSec":1468.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"010365f0802bbd28","etag":"c4a409b6e01a64d9a8f7dce54e4b6f87","kichThuoc":137155427,"giay":1474,"goc":1797453365478,"noiDung":"7a62419ebff9e6c4"},
       "parts": [
         {"t":0,"den":156.83,"ten":"Ôn bài trước · hôm nay · Thứ Năm tuần thực tập OJT"},
         {"t":156.83,"den":298.39,"ten":"Thẻ từ toà nhà và ba mảnh ghép"},
@@ -3137,7 +3137,7 @@
         {"t":1457.83,"vi":"Hẹn gặp bạn ở Bài 2.3: Managed identity, cách để ứng dụng Azure gọi Key Vault mà không cần giữ một mật khẩu nào."}
       ]
     },
-    "azd-2-4-su-co-danh-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-04-su-co-danh-tinh-e50cb738.mp4","durationSec":1437.33,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-2-4-su-co-danh-tinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-04-su-co-danh-tinh-e50cb738.mp4","durationSec":1437.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6141fbd150771832","etag":"a240baf1a6bca0a25ef2bc6bdff24359","kichThuoc":148195267,"giay":1443,"goc":1797833399599,"noiDung":"f93d2eda95079645"},
       "parts": [
         {"t":0,"den":167.52,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: dọn tài khoản test"},
         {"t":167.52,"den":291.68,"ten":"Vụ 1: Storm-0558 — con dấu bị lấy"},
@@ -3325,7 +3325,7 @@
         {"t":1431.16,"vi":"Hẹn gặp lại bạn ở bài tiếp theo trong khoá Azure DevOps."}
       ]
     },
-    "azd-3-1-vnet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-01-vnet-subnet-nsg-39c1128a.mp4","durationSec":1407.27,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-3-1-vnet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-01-vnet-subnet-nsg-39c1128a.mp4","durationSec":1407.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"236c6bf0cced115d","etag":"19f8d9d2627497f7472497d6e58e3dd1","kichThuoc":143921866,"giay":1413,"goc":1797802281388,"noiDung":"1180e5c2be0ca51d"},
       "parts": [
         {"t":0,"den":86.94,"ten":"Ôn bài trước · hôm nay"},
         {"t":86.94,"den":172.34,"ten":"Bảng đối chiếu mạng AWS và Azure"},
@@ -3519,7 +3519,7 @@
         {"t":1393.16,"vi":"Bài sau, bài 3.2: Private endpoint và service endpoint, giữ cơ sở dữ liệu khỏi Internet, rồi tới 3.3, 3.4 và thực hành 3.5."}
       ]
     },
-    "azd-3-2-private": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-azure/03-02-private-va-service-endpoint-ad6c8df4.mp4","durationSec":1555.03,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-3-2-private": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-azure/03-02-private-va-service-endpoint-ad6c8df4.mp4","durationSec":1555.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"74c0acba7276168b","etag":"34b9c9322470516d683fced87195048f","kichThuoc":151105449,"giay":1560,"goc":1797541010594,"noiDung":"01a4675ab9b6fb55"},
       "parts": [
         {"t":0,"den":107.1,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: tạo xong vẫn lộ?"},
         {"t":107.1,"den":241.36,"ten":"Liên tưởng: cổng phố, lối riêng, danh bạ"},
@@ -3705,7 +3705,7 @@
         {"t":1551.56,"vi":"Hẹn gặp lại bạn!"}
       ]
     },
-    "azd-3-3-ra-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-03-ra-ngoai-34903f89.mp4","durationSec":1677.24,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-3-3-ra-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-03-ra-ngoai-34903f89.mp4","durationSec":1677.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ae15759d31ac105","etag":"230946591dffe075409ea5727c4cfea6","kichThuoc":162905160,"giay":1683,"goc":1797798645867,"noiDung":"bddb5a4caad9562c"},
       "parts": [
         {"t":0,"den":87.86,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: chọn cửa nào?"},
         {"t":87.86,"den":226.88,"ten":"Liên tưởng: số nhà, bưu tá, lễ tân, chi nhánh"},
@@ -3920,7 +3920,7 @@
         {"t":1665.38,"vi":"Bài sau, bài 3.4: Azure DNS, Bastion và kết nối lai, rồi bài 3.5 ghép trọn mạng chương ba thành mốc dự án."}
       ]
     },
-    "azd-3-4-dns-bastion-vpn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-04-dns-bastion-vpn-3206c88d.mp4","durationSec":1738.93,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-3-4-dns-bastion-vpn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/03-mang-tren-azure/03-04-dns-bastion-vpn-3206c88d.mp4","durationSec":1738.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1db5006c0c613cc9","etag":"c2f13856bae3d8cb4d6734aa744a2bf5","kichThuoc":156908576,"giay":1744,"goc":1797464876533,"noiDung":"893d1ba637eedc1b"},
       "parts": [
         {"t":0,"den":125.72,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT và bốn liên tưởng"},
         {"t":125.72,"den":211.9,"ten":"Đối chiếu AWS và Azure"},
@@ -4138,7 +4138,7 @@
         {"t":1727.58,"vi":"Bài sau là bài 3.5: Lab chương 3 và Mốc dự án 3, ghép VNet, private endpoint, cổng vào cùng bài hôm nay."}
       ]
     },
-    "azd-4-1-vm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-vm-vmss/04-01-virtual-machines-3117f1f3.mp4","durationSec":1527.81,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-4-1-vm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-vm-vmss/04-01-virtual-machines-3117f1f3.mp4","durationSec":1527.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c937612fabb2e5a6","etag":"3d947ddfee8a5e183e3a1f46db3a682a","kichThuoc":164824392,"giay":1533,"goc":1797458099014,"noiDung":"a7298456b837a85a"},
       "parts": [
         {"t":0,"den":100.88,"ten":"Ôn bài trước · hôm nay"},
         {"t":100.88,"den":195.38,"ten":"Đối chiếu AWS và Azure cho máy ảo"},
@@ -4330,7 +4330,7 @@
         {"t":1516.21,"vi":"Hẹn gặp bạn ở Bài 4.2: VM Scale Sets và Availability Zones, đưa hệ thống lên nhiều máy tự co giãn và chịu lỗi vùng."}
       ]
     },
-    "azd-4-2-vmss": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-scale/04-02-san-sang-va-mo-rong-3d431911.mp4","durationSec":1264.99,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-4-2-vmss": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-scale/04-02-san-sang-va-mo-rong-3d431911.mp4","durationSec":1264.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5468c0e2fadeb37b","etag":"f2d8a0a9599110dbdca6fc3eeb764d1a","kichThuoc":117678234,"giay":1270,"goc":1797453230290,"noiDung":"2a69c7958f3d5dd6"},
       "parts": [
         {"t":0,"den":91.95,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: một máy có đủ không?"},
         {"t":91.95,"den":171.44,"ten":"Đối chiếu AWS và Azure"},
@@ -4482,7 +4482,7 @@
         {"t":1254,"vi":"Bài sau, bài 4.3, mình sẽ sang dịch vụ nền tảng chạy ứng dụng web quản lý sẵn trên Azure với deploy cuốn chiếu dựng sẵn."}
       ]
     },
-    "azd-4-5-aci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-container/04-05-aci-0bb522d8.mp4","durationSec":1505.78,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-4-5-aci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/04-compute-va-container/04-05-aci-0bb522d8.mp4","durationSec":1505.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"35ef7201fe13ca5f","etag":"a03cc423063c5d66323545fe133809ee","kichThuoc":147766879,"giay":1511,"goc":1797455818043,"noiDung":"18fcd5a83c3b225a"},
       "parts": [
         {"t":0,"den":108.29,"ten":"Ôn bài trước · hôm nay"},
         {"t":108.29,"den":255.28,"ten":"Đối chiếu AWS và Azure cho container"},
@@ -4671,7 +4671,7 @@
         {"t":1495.49,"vi":"Hẹn gặp bạn ở bài 5.1 về Azure Container Registry, nơi mình tự đóng ảnh và đẩy lên kho ảnh riêng của Azure."}
       ]
     },
-    "azd-5-2-aks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-aks/05-02-aks-6df3eb1a.mp4","durationSec":1623.49,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-5-2-aks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-aks/05-02-aks-6df3eb1a.mp4","durationSec":1623.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d90b27c2352a54f6","etag":"24069a64791294a0213c81cf3270eea7","kichThuoc":164886575,"giay":1629,"goc":1797536344413,"noiDung":"e2b20e8b346dcc77"},
       "parts": [
         {"t":0,"den":134.97,"ten":"Ôn bài 5.1 · mở bài 5.2 AKS"},
         {"t":134.97,"den":301.34,"ten":"Đối chiếu AWS EKS và Azure AKS"},
@@ -4881,7 +4881,7 @@
         {"t":1612.04,"vi":"Hẹn gặp bạn ở bài 5.3, nơi mình đưa LabFlow lên AKS với ingress, bí mật từ Key Vault và workload identity."}
       ]
     },
-    "azd-5-3-aks-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-va-aks/05-03-aks-deploy-d74f38ab.mp4","durationSec":1824.2,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-5-3-aks-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/05-container-va-aks/05-03-aks-deploy-d74f38ab.mp4","durationSec":1824.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c6f64ffac2c6f14","etag":"105bb21738309b38eafd40fee2c8fce2","kichThuoc":185014332,"giay":1829,"goc":1797461715568,"noiDung":"2614bd6d15e0162b"},
       "parts": [
         {"t":0,"den":117.41,"ten":"Ôn bài trước · hôm nay"},
         {"t":117.41,"den":237.17,"ten":"Đối chiếu AWS và Azure"},
@@ -5108,7 +5108,7 @@
         {"t":1814.03,"vi":"Hẹn gặp lại bạn ở bài 6.4 về Azure Key Vault đầy đủ với soft delete, purge protection và chứng chỉ."}
       ]
     },
-    "azd-6-1-storage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-01-storage-da70e474.mp4","durationSec":1655.28,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-6-1-storage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-01-storage-da70e474.mp4","durationSec":1655.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"945eaa71a21b6048","etag":"c3ae81fad04d7b1fe0f6e66315ffd467","kichThuoc":164542294,"giay":1661,"goc":1797474562029,"noiDung":"def9b22c022db856"},
       "parts": [
         {"t":0,"den":97.4,"ten":"Ôn chương trước · hôm nay · Tuần đầu thực tập · bản đồ bài"},
         {"t":97.4,"den":174.34,"ten":"Bảng đối chiếu AWS và Azure"},
@@ -5327,7 +5327,7 @@
         {"t":1642.15,"vi":"Bài sau, bài 6.2: dự phòng dữ liệu LRS, ZRS, GRS, soft delete, versioning và dịch vụ chia sẻ tệp Azure."}
       ]
     },
-    "azd-6-2-du-phong-files": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-02-du-phong-files-3fe3f800.mp4","durationSec":1847.94,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-6-2-du-phong-files": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-02-du-phong-files-3fe3f800.mp4","durationSec":1847.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1e45cac5a37370ef","etag":"d90e529b24d82e533cd74f4e14a5b8e9","kichThuoc":194295005,"giay":1853,"goc":1797466276074,"noiDung":"3dba8ae94eeb0d39"},
       "parts": [
         {"t":0,"den":100.18,"ten":"Ôn bài trước · hôm nay · Tuần đầu thực tập · bản đồ bài"},
         {"t":100.18,"den":253.65,"ten":"Bảng đối chiếu AWS và Azure · Bốn rủi ro và bốn mức dự phòng"},
@@ -5574,7 +5574,7 @@
         {"t":1837.5,"vi":"Bài sau, bài 6.3: cơ sở dữ liệu trên Azure, chọn đúng dịch vụ dữ liệu quan hệ cho ứng dụng LabFlow."}
       ]
     },
-    "azd-6-3-database": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-03-database-f7ec15b3.mp4","durationSec":1841.78,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-6-3-database": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-03-database-f7ec15b3.mp4","durationSec":1841.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6761cf0aab9ca6cc","etag":"528fe83e5c64f5ec6d6f0f275df2f323","kichThuoc":193800065,"giay":1847,"goc":1797537032202,"noiDung":"0934abee57358754"},
       "parts": [
         {"t":0,"den":114.4,"ten":"Ôn bài trước · hôm nay · Tuần đầu thực tập · bản đồ bài"},
         {"t":114.4,"den":193.03,"ten":"Bảng đối chiếu AWS và Azure"},
@@ -5794,7 +5794,7 @@
         {"t":1830.34,"vi":"Bài sau, bài 6.4: Azure Key Vault, nơi cất giữ mật khẩu cơ sở dữ liệu và mọi bí mật an toàn thay cho biến môi trường."}
       ]
     },
-    "azd-6-4-key-vault": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-04-key-vault-7e0e8f61.mp4","durationSec":1887.32,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-6-4-key-vault": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/06-luu-tru-va-du-lieu/06-04-key-vault-7e0e8f61.mp4","durationSec":1887.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bfa114b4382b89c9","etag":"d0dc7db8b82dc646acc6571fdaa5feb3","kichThuoc":198480825,"giay":1893,"goc":1797467978519,"noiDung":"df4a81cf23354664"},
       "parts": [
         {"t":0,"den":109.19,"ten":"Ôn bài trước · hôm nay · Tuần đầu thực tập OJT · bản đồ bài"},
         {"t":109.19,"den":199.72,"ten":"Liên tưởng két sắt · 3 đối tượng · 4 tầng"},
@@ -6029,7 +6029,7 @@
         {"t":1875.2,"vi":"Bài sau, bài 6.5: Lab tổng hợp Chương 6, ghép lưu trữ, cơ sở dữ liệu managed và Key Vault vào hệ thống LabFlow hoàn chỉnh."}
       ]
     },
-    "azd-7-1-monitor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-van-hanh/07-01-azure-monitor-log-analytics-66fa0ed9.mp4","durationSec":1341.26,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-7-1-monitor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-van-hanh/07-01-azure-monitor-log-analytics-66fa0ed9.mp4","durationSec":1341.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"87026d27f0509f7a","etag":"17de4175b14af950b35f8487a8edbc7b","kichThuoc":125562480,"giay":1347,"goc":1797504200250,"noiDung":"a3155cc38a221907"},
       "parts": [
         {"t":0,"den":85.8,"ten":"Ôn chương trước · hôm nay · Tình huống thực tập · bản đồ bài"},
         {"t":85.8,"den":208.41,"ten":"Liên tưởng: trung tâm điều hành"},
@@ -6200,7 +6200,7 @@
         {"t":1330.28,"vi":"Bài sau, bài 7.2: Application Insights, đo sâu từ bên trong ứng dụng và lưu ngay vào chính workspace hôm nay."}
       ]
     },
-    "azd-7-2-app-insights": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-quan-sat/07-02-app-insights-a62a9338.mp4","durationSec":1339.92,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-7-2-app-insights": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-quan-sat/07-02-app-insights-a62a9338.mp4","durationSec":1339.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eda23bdea0cb0c9f","etag":"7e7b792588b40e4999d0878a1c0a6986","kichThuoc":132640741,"giay":1345,"goc":1797802755106,"noiDung":"8c95b367a4fa52bd"},
       "parts": [
         {"t":0,"den":83.09,"ten":"Ôn bài trước · hôm nay · Tình huống OJT và 5 chặng"},
         {"t":83.09,"den":189.41,"ten":"Liên tưởng: phiếu vận đơn qua nhiều quầy"},
@@ -6370,7 +6370,7 @@
         {"t":1329.4,"vi":"Bài sau, bài 7.3: dựng cảnh báo tự động trên Azure Monitor từ chính những truy vấn KQL bạn viết hôm nay."}
       ]
     },
-    "azd-7-4-backup-dr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-sao-luu/07-04-backup-dr-99d08ee8.mp4","durationSec":1381.3,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-7-4-backup-dr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-sao-luu/07-04-backup-dr-99d08ee8.mp4","durationSec":1381.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"faca567f72d2d174","etag":"9a33e69b0a65c3459d5e1249e8413028","kichThuoc":136367068,"giay":1387,"goc":1797819086876,"noiDung":"f96f85ebdea034a2"},
       "parts": [
         {"t":0,"den":134.34,"ten":"Ôn bài trước · hôm nay"},
         {"t":134.34,"den":222.24,"ten":"Đối chiếu AWS sang Azure và phép tính RPO, RTO"},
@@ -6581,7 +6581,7 @@
         {"t":1371.51,"vi":"Bài sau, bài 7.5: Lab chương bảy, ghép giám sát, cảnh báo và khôi phục thành một quy trình trọn vẹn."}
       ]
     },
-    "azd-8-1-boards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-devops-boards-repos-quy-trinh/08-01-azure-boards-d90db94f.mp4","durationSec":1378.87,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-8-1-boards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-devops-boards-repos-quy-trinh/08-01-azure-boards-d90db94f.mp4","durationSec":1378.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a0d7cde1519a10e4","etag":"95138d05eea4a33960a8ae52c373af22","kichThuoc":141253051,"giay":1384,"goc":1797815239864,"noiDung":"c3d027fef9b7cbfd"},
       "parts": [
         {"t":0,"den":99.75,"ten":"Ôn chương 7 · mở Chương 8"},
         {"t":99.75,"den":239.99,"ten":"Một kho dữ liệu, bốn màn hình"},
@@ -6762,7 +6762,7 @@
         {"t":1368.74,"vi":"Hẹn gặp ở bài 8.2: Azure Repos, nhánh, pull request và chính sách nhánh ép buộc gắn phiếu việc."}
       ]
     },
-    "azd-8-2-repos": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-02-azure-repos-chinh-sach-nhanh-7aad6a29.mp4","durationSec":1311.18,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-8-2-repos": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-02-azure-repos-chinh-sach-nhanh-7aad6a29.mp4","durationSec":1311.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a7f569f80a9a9be","etag":"5d94b86eac17d47363cc501bd385fb2d","kichThuoc":122472147,"giay":1316,"goc":1797470372951,"noiDung":"c528711191b8b4c2"},
       "parts": [
         {"t":0,"den":117.16,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: PR bị chặn"},
         {"t":117.16,"den":242.69,"ten":"Đường đi PR và auto-complete · Bảy loại branch policy"},
@@ -6953,7 +6953,7 @@
         {"t":1303.47,"vi":"Bạn làm phần thực hành ngay dưới bài học để chạy thử mô phỏng và hook Git cho chắc nhé."}
       ]
     },
-    "azd-8-3-quy-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-03-tu-work-item-toi-production-truy-vet-1ce25ce8.mp4","durationSec":1405.61,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-8-3-quy-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-va-repos/08-03-tu-work-item-toi-production-truy-vet-1ce25ce8.mp4","durationSec":1405.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dcb9d2ab98f14811","etag":"0164ecd162ebff9066896d178b2d8baf","kichThuoc":155878260,"giay":1411,"goc":1797815796107,"noiDung":"7dd8c3e82cf2963b"},
       "parts": [
         {"t":0,"den":93.75,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: câu hỏi lúc 16 giờ"},
         {"t":93.75,"den":185.17,"ten":"Liên tưởng: mã vận đơn chuyển phát"},
@@ -7143,7 +7143,7 @@
         {"t":1396.82,"vi":"Bạn làm phần thực hành ngay dưới bài học để tự chạy mô phỏng truy vết và lệnh Git tag cho chắc tay nhé."}
       ]
     },
-    "azd-8-4-wiki-dashboard": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-boards-repos-va-quy-trinh/08-04-wiki-dashboard-0eb3dbc7.mp4","durationSec":1377.34,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-8-4-wiki-dashboard": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/08-boards-repos-va-quy-trinh/08-04-wiki-dashboard-0eb3dbc7.mp4","durationSec":1377.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca4d6bd73b8302dc","etag":"553be668d8b8fa7efe2db9380aa00b56","kichThuoc":133318440,"giay":1383,"goc":1797800518452,"noiDung":"ef013f8eb502a339"},
       "parts": [
         {"t":0,"den":92.37,"ten":"Ôn bài trước · hôm nay · Tuần đầu thực tập OJT"},
         {"t":92.37,"den":215.48,"ten":"Sảnh, phòng họp và sổ tay · Wiki: hai kiểu trong kho Git"},
@@ -7320,7 +7320,7 @@
         {"t":1367.99,"vi":"Hẹn gặp bạn ở Chương chín về Azure Pipelines YAML để tự động hoá sâu hơn quy trình build và kiểm thử."}
       ]
     },
-    "azd-9-1-neu-da-hoc-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-01-neu-da-hoc-ci-7b51fff0.mp4","durationSec":1500.2,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-1-neu-da-hoc-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-01-neu-da-hoc-ci-7b51fff0.mp4","durationSec":1500.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"580b44124207cb24","etag":"71c4ab1e1a2bfff84edcc7512688f4d3","kichThuoc":146206583,"giay":1505,"goc":1797800835861,"noiDung":"402d069db0c98163"},
       "parts": [
         {"t":0,"den":95.97,"ten":"Ôn chương trước · hôm nay · Tình huống sáng thứ Hai OJT"},
         {"t":95.97,"den":287.94,"ten":"Liên tưởng: dây chuyền lắp ráp xe · Bản đồ bốn nền CI và CD"},
@@ -7538,7 +7538,7 @@
         {"t":1489.21,"vi":"Bài sau, bài 9.2: ba kiểu viết biến, tham số, bộ nhớ đệm giảm cài lại thư viện, và dùng lại bằng template."}
       ]
     },
-    "azd-9-2-yaml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-02-pipeline-yaml-cac5dbfd.mp4","durationSec":1306.22,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-2-yaml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-02-pipeline-yaml-cac5dbfd.mp4","durationSec":1306.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d7a485be43da857f","etag":"8e3c3acdba802acda5136883c952a078","kichThuoc":131458405,"giay":1311,"goc":1797804331793,"noiDung":"8eb1d71d8a13f98c"},
       "parts": [
         {"t":0,"den":87.84,"ten":"Ôn bài trước · hôm nay"},
         {"t":87.84,"den":217.04,"ten":"Bộ xương bốn tầng · Task, step và điều kiện chạy"},
@@ -7701,7 +7701,7 @@
         {"t":1296.31,"vi":"Bạn mở phần thực hành ngay dưới bài giảng để làm bốn bước từ dễ tới khó, rồi hẹn gặp ở bài 9.3 về agent nhé."}
       ]
     },
-    "azd-9-3-agent": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-03-agent-acc2ba41.mp4","durationSec":1421.05,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-3-agent": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-03-agent-acc2ba41.mp4","durationSec":1421.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8dfd2d45b7c6fef5","etag":"722baf977458adb91d5dd891f2530ef9","kichThuoc":135559159,"giay":1426,"goc":1797820355921,"noiDung":"a4baf3bf0a7e25c9"},
       "parts": [
         {"t":0,"den":127.99,"ten":"Ôn bài trước · hôm nay · Tuần đầu thực tập OJT"},
         {"t":127.99,"den":224.07,"ten":"So sánh hai loại agent"},
@@ -7922,7 +7922,7 @@
         {"t":1408.67,"vi":"Bài sau, bài 9.4: Service connection và workload identity federation, deploy lên Azure mà không giữ bí mật trên agent."}
       ]
     },
-    "azd-9-4-service-connection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines-va-service-connection/09-04-service-connection-a05d60f2.mp4","durationSec":1304.18,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-4-service-connection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines-va-service-connection/09-04-service-connection-a05d60f2.mp4","durationSec":1304.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b946205db2f1df9","etag":"c7ac91a3e0ad9f8b45337eb828efa5d4","kichThuoc":127823821,"giay":1309,"goc":1797812629277,"noiDung":"390b8f0d7fb04bc9"},
       "parts": [
         {"t":0,"den":96.36,"ten":"Ôn bài trước · hôm nay · Tổng quan bài 9.4"},
         {"t":96.36,"den":199.47,"ten":"Liên tưởng: giấy uỷ quyền thay chìa khoá"},
@@ -8094,7 +8094,7 @@
         {"t":1292.89,"vi":"Bài sau, bài 9.5: Environment và Approvals and checks, học cách đặt cổng duyệt tay trước khi đưa lên production."}
       ]
     },
-    "azd-9-5-environment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines-va-service-connection/09-05-environment-f0a6b475.mp4","durationSec":1548.57,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-5-environment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines-va-service-connection/09-05-environment-f0a6b475.mp4","durationSec":1548.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d7dd5fa33e4e98b","etag":"2c0395811aeac990bf2f65da8841877b","kichThuoc":170669684,"giay":1554,"goc":1797813068180,"noiDung":"6feae8859bc33f1e"},
       "parts": [
         {"t":0,"den":110.19,"ten":"Ôn bài trước · hôm nay · Tổng quan bài 9.5"},
         {"t":110.19,"den":215.33,"ten":"Liên tưởng: cổng bảo vệ và phòng chờ"},
@@ -8290,7 +8290,7 @@
         {"t":1537.17,"vi":"Bài sau, bài 9.6: Artifacts và quản lý gói, học cách quản lý bản dựng và gói phần mềm gọn gàng trong Azure DevOps."}
       ]
     },
-    "azd-9-6-artifacts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-06-azure-artifacts-cccbfdae.mp4","durationSec":1519.87,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-6-artifacts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-06-azure-artifacts-cccbfdae.mp4","durationSec":1519.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f8ba0571790e0c1","etag":"754e70637f7e830ad204b2f5e451f28d","kichThuoc":141310795,"giay":1525,"goc":1797539308794,"noiDung":"a4d5849f8ecbe8d2"},
       "parts": [
         {"t":0,"den":85.53,"ten":"Ôn bài trước · hôm nay · Tình huống OJT: lỗi 401 đỏ"},
         {"t":85.53,"den":221.7,"ten":"Liên tưởng: kho vật tư nội bộ · Đối chiếu ba kho gói"},
@@ -8492,7 +8492,7 @@
         {"t":1509.72,"vi":"Bài sau, bài 9.7: bảo mật pipeline, quản lý bí mật, biến ẩn và kiểm soát quyền chạy thật chặt chẽ."}
       ]
     },
-    "azd-9-7-bao-mat-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-07-bao-mat-pipeline-4862e0ff.mp4","durationSec":1505.82,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-7-bao-mat-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-07-bao-mat-pipeline-4862e0ff.mp4","durationSec":1505.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c59737f6bb11414","etag":"c3fe6e572481f26047082a3f264c70b1","kichThuoc":140486665,"giay":1511,"goc":1797828499210,"noiDung":"0402e575dec925d1"},
       "parts": [
         {"t":0,"den":99.86,"ten":"Ôn bài trước · hôm nay"},
         {"t":99.86,"den":204.59,"ten":"Đối chiếu AWS · Azure DevOps · GitHub Actions"},
@@ -8700,7 +8700,7 @@
         {"t":1495.19,"vi":"Bài sau, bài 9.8: GitHub Actions với Azure — so sánh và nối hai hệ sinh thái lại với nhau."}
       ]
     },
-    "azd-9-8-github-actions-azure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-08-github-actions-azure-c0446dc0.mp4","durationSec":1517.57,"nguonCau":"srt","nguonPhan":"canh",
+    "azd-9-8-github-actions-azure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/azure-devops/09-azure-pipelines/09-08-github-actions-azure-c0446dc0.mp4","durationSec":1517.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d925873bae6b879f","etag":"b27d56ea430760daf572bd7321be5022","kichThuoc":172349110,"giay":1523,"goc":1797828510154,"noiDung":"a14d23871b739737"},
       "parts": [
         {"t":0,"den":88.31,"ten":"Ôn bài trước · hôm nay · Tuần đầu OJT: khách dùng GitHub"},
         {"t":88.31,"den":213.36,"ten":"Liên tưởng: cùng giấy uỷ quyền, khác quầy nộp"},

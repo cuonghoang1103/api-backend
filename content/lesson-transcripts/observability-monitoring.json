@@ -2,7 +2,7 @@
   "courseSlug": "observability-monitoring",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "obs-0-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-01-vi-sao-54b7db38.mp4","durationSec":562.38,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-0-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-01-vi-sao-54b7db38.mp4","durationSec":562.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e506de7967b7047","etag":"eca49d1732e18c0da4bf9bf249cfbe82","kichThuoc":46472383,"giay":568,"goc":1796325877135,"noiDung":"4efacc4a7477ac34"},
       "parts": [
         {"t":0,"den":85.16,"ten":"Chào khoá · khoá này giúp gì · Căn phòng tối"},
         {"t":85.16,"den":205.45,"ten":"Bốn sự cố có thật · Không phải hoàn hảo"},
@@ -107,7 +107,7 @@
         {"t":554.25,"vi":"Bài sau, 0.2: ba trụ cột của quan sát, và cái thứ tư ai cũng quên."}
       ]
     },
-    "obs-0-2-ba-tru-cot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-02-ba-tru-cot-219d3b9e.mp4","durationSec":542.38,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-0-2-ba-tru-cot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-02-ba-tru-cot-219d3b9e.mp4","durationSec":542.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"150ef0b2f7580145","etag":"64bfef4799740a4e2e5188fa4a82759c","kichThuoc":43329889,"giay":548,"goc":1796326401151,"noiDung":"c46b855cc84f0536"},
       "parts": [
         {"t":0,"den":136.58,"ten":"Ôn nhanh · hôm nay · Một cú hỏng, bốn ô cửa"},
         {"t":136.58,"den":256.33,"ten":"Cái thứ tư: sự kiện thay đổi · Chọn trụ cột theo câu hỏi"},
@@ -208,7 +208,7 @@
         {"t":534.5,"vi":"Bài sau, 0.3: dựng bộ đồ nghề để đo, và kiểm nó trước khi tin."}
       ]
     },
-    "obs-0-3-dung-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-03-dung-moi-truong-e0f8515f.mp4","durationSec":478.52,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-0-3-dung-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-03-dung-moi-truong-e0f8515f.mp4","durationSec":478.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d8276d7fca1ebcd","etag":"31b7467fc9010c7adc2f6b16b3a9e0d4","kichThuoc":40606991,"giay":484,"goc":1796327133045,"noiDung":"2881b433acf3d90c"},
       "parts": [
         {"t":0,"den":120.12,"ten":"Ôn nhanh · hôm nay · Vì sao phải tự đo"},
         {"t":120.12,"den":248.13,"ten":"Một khung đo không nói dối · Chạy thật: kiểm đồ nghề"},
@@ -293,7 +293,7 @@
         {"t":469.99,"vi":"Bài sau, 0.4: cách học khoá này, và vì sao số của bạn sẽ khác số của khoá."}
       ]
     },
-    "obs-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-04-cach-hoc-7ed285a9.mp4","durationSec":437.83,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-0-4-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-04-cach-hoc-7ed285a9.mp4","durationSec":437.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d510a9b37c80b4ce","etag":"bf805b2c8f1595a1c5ce1675c8226a87","kichThuoc":34501247,"giay":443,"goc":1796328095105,"noiDung":"b4ab76d5cec24432"},
       "parts": [
         {"t":0,"den":122.53,"ten":"Ôn nhanh · hôm nay · Con số và lời đồn"},
         {"t":122.53,"den":226.97,"ten":"Số của bạn sẽ khác · Chạy thật: tỉ lệ mới là bài học"},
@@ -376,7 +376,7 @@
         {"t":429.97,"vi":"Bài sau, 1.1: từ console.log tới một dòng log mà máy đọc được."}
       ]
     },
-    "obs-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-06-bat-dau-tai-day-29c97d57.mp4","durationSec":1206.9,"nguonCau":"srt","nguonPhan":"cau",
+    "obs-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-06-bat-dau-tai-day-29c97d57.mp4","durationSec":1206.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ae9c7363b79e19c7","etag":"b1177e818fcd21cf4f8c5bd6825e709f","kichThuoc":98324672,"giay":1212,"goc":1795007046694,"noiDung":"b14efa928963075a"},
       "parts": [
         {"t":0,"den":127.49,"ten":"Mở đầu · bài này học gì"},
         {"t":127.49,"den":227.58,"ten":"Câu hỏi mới chỉ là một câu truy…"},
@@ -573,7 +573,7 @@
         {"t":1198.16,"vi":"Bài sau là phần hai: khi bay mù, những sự cố thật, và cách học để không bỏ cuộc."}
       ]
     },
-    "obs-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-07-bat-dau-khi-khong-co-ee3e7e47.mp4","durationSec":1190.23,"nguonCau":"srt","nguonPhan":"cau",
+    "obs-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/00-truoc-khi-do/00-07-bat-dau-khi-khong-co-ee3e7e47.mp4","durationSec":1190.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5247e138d946e270","etag":"4b74649a3915a35760112ee9f45b6d01","kichThuoc":96514933,"giay":1195,"goc":1795008220385,"noiDung":"e0fff0d924e4894d"},
       "parts": [
         {"t":0,"den":182.69,"ten":"Mở đầu · bài này học gì"},
         {"t":182.69,"den":259.08,"ten":"Đang chống đỡ một sự cố tải"},
@@ -786,7 +786,7 @@
         {"t":1180.69,"vi":"Bài sau là 0.1: cú sự cố bạn không nhìn thấy từ bên trong, đo ngay trên chính kho mã của website này."}
       ]
     },
-    "obs-1-1-tu-console-toi-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-01-tu-console-toi-json-8140d9a1.mp4","durationSec":471.67,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-1-1-tu-console-toi-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-01-tu-console-toi-json-8140d9a1.mp4","durationSec":471.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a788e16cdced2798","etag":"d306df49d471f8c521eef8e88b24302e","kichThuoc":39077888,"giay":477,"goc":1796327237932,"noiDung":"7ec31e234fe8ac91"},
       "parts": [
         {"t":0,"den":96.79,"ten":"Ôn nhanh · hôm nay · Hai độc giả của một dòng log"},
         {"t":96.79,"den":173.11,"ten":"Mỗi dạng trả lời được gì · Chạy thật: regex hỏng lặng lẽ"},
@@ -874,7 +874,7 @@
         {"t":463.5,"vi":"Bài sau, 1.2: cái gì thuộc về một dòng log, và cái gì tuyệt đối không."}
       ]
     },
-    "obs-1-2-cai-gi-thuoc-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-02-cai-gi-thuoc-ve-1f95fe23.mp4","durationSec":492.03,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-1-2-cai-gi-thuoc-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-02-cai-gi-thuoc-ve-1f95fe23.mp4","durationSec":492.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a4dfc34d4b6a2600","etag":"6e9945a4fac69b27dd53e2fd2413a657","kichThuoc":43554811,"giay":497,"goc":1796327989854,"noiDung":"44a2572370602da2"},
       "parts": [
         {"t":0,"den":131.29,"ten":"Ôn nhanh · hôm nay · Một bí mật lọt vào kho log"},
         {"t":131.29,"den":228.37,"ten":"Không bao giờ log · Chạy thật: tai nạn trông rất cẩn thận"},
@@ -969,7 +969,7 @@
         {"t":484.83,"vi":"Bài sau, 1.3: mức log, và vì sao ai cũng dùng sai."}
       ]
     },
-    "obs-1-3-muc-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-03-muc-log-89c60bd8.mp4","durationSec":471.24,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-1-3-muc-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-03-muc-log-89c60bd8.mp4","durationSec":471.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ec95bdc248678cf","etag":"12c0878daf679f6861e61aaf06ceb7f4","kichThuoc":37133593,"giay":477,"goc":1796328153146,"noiDung":"fe59f2c6af996fe8"},
       "parts": [
         {"t":0,"den":83.35,"ten":"Ôn nhanh · hôm nay · Bốn mức, bốn lời hứa"},
         {"t":83.35,"den":162.79,"ten":"Ba cách lời hứa bị phá · Mã thật: errorHandler của kho"},
@@ -1059,7 +1059,7 @@
         {"t":464.03,"vi":"Bài sau, 1.4: một dòng log thật sự tốn bao nhiêu, đo thật."}
       ]
     },
-    "obs-1-4-chi-phi-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-04-chi-phi-that-bf81dd37.mp4","durationSec":415.14,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-1-4-chi-phi-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-04-chi-phi-that-bf81dd37.mp4","durationSec":415.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"36ab8d9df09275b3","etag":"575d4cd904c3c455e86f4030e334d181","kichThuoc":33228670,"giay":420,"goc":1796328160559,"noiDung":"7b1516e380044f03"},
       "parts": [
         {"t":0,"den":111.85,"ten":"Ôn nhanh · hôm nay · Bóc một dòng log ra từng lớp"},
         {"t":111.85,"den":196.72,"ten":"Đọc bốn con số · Chạy thật: cách chữa fastTs"},
@@ -1135,7 +1135,7 @@
         {"t":407.23,"vi":"Bài sau, 1.5: stdout là một cái ống, và ống thì đầy được."}
       ]
     },
-    "obs-1-5-stdout-la-mot-cai-ong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-05-stdout-la-mot-cai-ong-ccff8b2a.mp4","durationSec":558.21,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-1-5-stdout-la-mot-cai-ong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/01-log-co-cau-truc/01-05-stdout-la-mot-cai-ong-ccff8b2a.mp4","durationSec":558.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"27b97663816d778c","etag":"622b75b45468b11700a7c0314ae2cd10","kichThuoc":47645841,"giay":563,"goc":1796327772753,"noiDung":"5e7ebf2a75977c52"},
       "parts": [
         {"t":0,"den":120.14,"ten":"Ôn nhanh · hôm nay · Cái ống và cái xô"},
         {"t":120.14,"den":231,"ten":"Chạy thật: cùng 20.000 dòng, ba đích"},
@@ -1234,7 +1234,7 @@
         {"t":550.94,"vi":"Chương 2 bắt đầu với bài 2.1: Docker làm gì với dòng log của bạn."}
       ]
     },
-    "obs-10-1-danh-cho-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/10-bang-theo-doi/10-01-danh-cho-ai-54fc1824.mp4","durationSec":397.5,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-10-1-danh-cho-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/10-bang-theo-doi/10-01-danh-cho-ai-54fc1824.mp4","durationSec":397.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a1d34462a89214a3","etag":"2f56e2ae65fc10fa8821049c4113f1b1","kichThuoc":31283614,"giay":403,"goc":1796327764591,"noiDung":"8cc457a4c8ad5fb6"},
       "parts": [
         {"t":0,"den":105.62,"ten":"Ôn nhanh · hôm nay · Cú hỏng: bảng tích tụ"},
         {"t":105.62,"den":203.78,"ten":"Chạy thật: bảng 3 giờ sáng trên Grafana"},
@@ -1310,7 +1310,7 @@
         {"t":391.49,"vi":"Bài sau, bài 10.2: những đồ thị nói dối."}
       ]
     },
-    "obs-10-2-do-thi-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/10-bang-theo-doi/10-02-do-thi-noi-doi-cc6392e7.mp4","durationSec":405.33,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-10-2-do-thi-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/10-bang-theo-doi/10-02-do-thi-noi-doi-cc6392e7.mp4","durationSec":405.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"76f837a7483e08d7","etag":"5d2f6e211f71dd968e593663fdcf5849","kichThuoc":29900728,"giay":411,"goc":1796328195396,"noiDung":"e96486ee8ede0f92"},
       "parts": [
         {"t":0,"den":108.28,"ten":"Ôn nhanh · hôm nay · Nói dối 1: trục y bị cắt cụt"},
         {"t":108.28,"den":204.08,"ten":"Nói dối 2: lấy trung bình các phân vị"},
@@ -1388,7 +1388,7 @@
         {"t":397.94,"vi":"Bài sau, bài 10.3: từ bảng theo dõi tới nguyên nhân trong ba cú bấm."}
       ]
     },
-    "obs-10-3-ba-cu-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/10-bang-theo-doi/10-03-ba-cu-bam-bfc97c0c.mp4","durationSec":358.96,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-10-3-ba-cu-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/10-bang-theo-doi/10-03-ba-cu-bam-bfc97c0c.mp4","durationSec":358.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"35693a90068b35b5","etag":"71937d62be438dd6438ef2436a64133e","kichThuoc":28989578,"giay":364,"goc":1796328281534,"noiDung":"45a88a4cec40f7ad"},
       "parts": [
         {"t":0,"den":95.76,"ten":"Ôn nhanh · hôm nay · Cái khoảng trống cả khoá đang bịt lại"},
         {"t":95.76,"den":172.21,"ten":"Bấm 1: chỉ số → trace (exemplar) · Bấm 2: trace → log"},
@@ -1457,7 +1457,7 @@
         {"t":351.69,"vi":"Chương sau, bài 11.1: chẩn đoán, từ cảnh báo tới nguyên nhân."}
       ]
     },
-    "obs-11-1-nam-phut-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-01-nam-phut-dau-bafd34b8.mp4","durationSec":458.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "obs-11-1-nam-phut-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-01-nam-phut-dau-bafd34b8.mp4","durationSec":458.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5803cff7cc2a7017","etag":"9643dbd20d670f81791485d1fe11bc06","kichThuoc":36299816,"giay":464,"goc":1795621062556,"noiDung":"6c983b94ec69b52f"},
       "parts": [
         {"t":0,"den":106.64,"ten":"Ôn nhanh · hôm nay · Chuyện xảy ra khi không có quy trình"},
         {"t":106.64,"den":191.28,"ten":"Chạy thật: bốn lệnh, lúc khoẻ"},
@@ -1527,7 +1527,7 @@
         {"t":451.83,"vi":"Bài sau, bài 11.2: bảy hình dạng của sự cố."}
       ]
     },
-    "obs-11-2-bay-hinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-02-bay-hinh-dang-6f5dac89.mp4","durationSec":398.05,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-11-2-bay-hinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-02-bay-hinh-dang-6f5dac89.mp4","durationSec":398.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"de295ee9abebce13","etag":"dee1133159ca45362889d33a22fa6a6e","kichThuoc":29915142,"giay":403,"goc":1796328704716,"noiDung":"5c7017f4d5482649"},
       "parts": [
         {"t":0,"den":82.98,"ten":"Ôn nhanh · hôm nay · Chạy thật: một ứng dụng, bảy kiểu hỏng"},
         {"t":82.98,"den":170.37,"ten":"Hình 2 — con dốc · Hình 3 — răng cưa"},
@@ -1601,7 +1601,7 @@
         {"t":392.14,"vi":"Bài sau, bài 11.3: bốn sự cố thật."}
       ]
     },
-    "obs-11-3-bon-su-co-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-03-bon-su-co-that-10b6e85e.mp4","durationSec":399.48,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-11-3-bon-su-co-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-03-bon-su-co-that-10b6e85e.mp4","durationSec":399.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"761bb8376bb4e569","etag":"693da74f4dfc64d3e6bc77af42630d9f","kichThuoc":31306116,"giay":405,"goc":1796329713602,"noiDung":"6013e23e90367239"},
       "parts": [
         {"t":0,"den":82,"ten":"Ôn nhanh · hôm nay · Sự cố 1 — bản dựng cũ (02/07)"},
         {"t":82,"den":186.52,"ten":"Sự cố 2 — sân chơi không tải xong (30/07)"},
@@ -1681,7 +1681,7 @@
         {"t":393.78,"vi":"Bài sau, bài 11.4: bản ghi lại."}
       ]
     },
-    "obs-11-4-ban-ghi-lai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-04-ban-ghi-lai-8040ed7d.mp4","durationSec":371.52,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-11-4-ban-ghi-lai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/11-chan-doan/11-04-ban-ghi-lai-8040ed7d.mp4","durationSec":371.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d1782705c30f08c7","etag":"a0b495dcbccb93e1bdb88c5ad953e6e8","kichThuoc":28275447,"giay":377,"goc":1796328730325,"noiDung":"64412ceb778f0461"},
       "parts": [
         {"t":0,"den":105.95,"ten":"Ôn nhanh · hôm nay · Đọc thật: bảng bài học của kho"},
         {"t":105.95,"den":203.05,"ten":"Dòng thời gian mới là phần trả công"},
@@ -1754,7 +1754,7 @@
         {"t":365.05,"vi":"Chương cuối, bài 12.1: mọi con số trong khoá."}
       ]
     },
-    "obs-12-1-moi-con-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/12-tong-ket/12-01-moi-con-so-5d581afa.mp4","durationSec":423.18,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-12-1-moi-con-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/12-tong-ket/12-01-moi-con-so-5d581afa.mp4","durationSec":423.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0d737015f0d69636","etag":"690ebde8373cd91eee114a443b6c4402","kichThuoc":30728972,"giay":428,"goc":1796330067078,"noiDung":"df38969758691b4c"},
       "parts": [
         {"t":0,"den":107.03,"ten":"Ôn nhanh · hôm nay · Log: dựng, ghi, phình, nén"},
         {"t":107.03,"den":208.05,"ten":"Chỉ số: trung bình, histogram, nhãn"},
@@ -1832,7 +1832,7 @@
         {"t":417.1,"vi":"Bài sau, bài 12.2: dựng cái gì trước."}
       ]
     },
-    "obs-12-2-dung-cai-gi-truoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/12-tong-ket/12-02-dung-cai-gi-truoc-f84bd214.mp4","durationSec":399.92,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-12-2-dung-cai-gi-truoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/12-tong-ket/12-02-dung-cai-gi-truoc-f84bd214.mp4","durationSec":399.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"331d07bfce4a7be9","etag":"c1ab1bc859c3433a33245b205d43a32a","kichThuoc":30207925,"giay":405,"goc":1796329842217,"noiDung":"240088451f7c9f00"},
       "parts": [
         {"t":0,"den":87.48,"ten":"Ôn nhanh · hôm nay"},
         {"t":87.48,"den":190.97,"ten":"Ngày 1: một request từ đầu tới cuối"},
@@ -1909,7 +1909,7 @@
         {"t":394.87,"vi":"Chúc bạn nhìn thấy backend của mình thật rõ."}
       ]
     },
-    "obs-2-1-docker-bat-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-01-docker-bat-log-e8a693e8.mp4","durationSec":473.67,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-2-1-docker-bat-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-01-docker-bat-log-e8a693e8.mp4","durationSec":473.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5b570243f281c245","etag":"3f03b93d00181309adbf16fb0e32b46b","kichThuoc":39564402,"giay":479,"goc":1796330275308,"noiDung":"b72551893e8dcd2a"},
       "parts": [
         {"t":0,"den":83.01,"ten":"Ôn nhanh · hôm nay · Trọn con đường của một dòng log"},
         {"t":83.01,"den":164.3,"ten":"Chạy thật: tệp json-file trên đĩa"},
@@ -1991,7 +1991,7 @@
         {"t":467.15,"vi":"Bài sau, 2.2: xoay vòng, hoặc là đĩa đầy."}
       ]
     },
-    "obs-2-2-xoay-vong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-02-xoay-vong-59e7d982.mp4","durationSec":545.65,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-2-2-xoay-vong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-02-xoay-vong-59e7d982.mp4","durationSec":545.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e7fe44d4976e98c","etag":"a886b30d42c74fed3ac35bb8a22bd76d","kichThuoc":41769282,"giay":551,"goc":1796329575294,"noiDung":"2f78afd3a12653c5"},
       "parts": [
         {"t":0,"den":100.27,"ten":"Ôn nhanh · hôm nay · Ổ đĩa đầy dần"},
         {"t":100.27,"den":185.67,"ten":"Ba điểm yếu của việc dọn hằng tuần"},
@@ -2099,7 +2099,7 @@
         {"t":538.55,"vi":"Bài sau, 2.3: trình thu log, đưa log rời khỏi cái máy."}
       ]
     },
-    "obs-2-3-trinh-thu-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-03-trinh-thu-log-f3511c47.mp4","durationSec":552.23,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-2-3-trinh-thu-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-03-trinh-thu-log-f3511c47.mp4","durationSec":552.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d962197e8a69ab2c","etag":"96f343447ac9e9d7863aac360660a448","kichThuoc":44078507,"giay":557,"goc":1796329858585,"noiDung":"04baff525501b0d2"},
       "parts": [
         {"t":0,"den":86.48,"ten":"Ôn nhanh · hôm nay · Bốn lý do, chỉ một là ổ đĩa"},
         {"t":86.48,"den":195.11,"ten":"Hai kiến trúc · Ba lựa chọn trong sổ tay của kho"},
@@ -2197,7 +2197,7 @@
         {"t":544.56,"vi":"Bài sau, 2.4: LogQL, hỏi một câu và nhận được câu trả lời."}
       ]
     },
-    "obs-2-4-logql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-04-logql-cc7563e4.mp4","durationSec":495.83,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-2-4-logql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-04-logql-cc7563e4.mp4","durationSec":495.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72222b10be2bda5e","etag":"7f687dc37881a3627853a89e360b4bf3","kichThuoc":38117351,"giay":501,"goc":1796330492622,"noiDung":"89ca684a93c9e77b"},
       "parts": [
         {"t":0,"den":81.75,"ten":"Ôn nhanh · hôm nay · Một luồng là một bộ nhãn"},
         {"t":81.75,"den":162.34,"ten":"Cái bẫy trong cấu hình của kho"},
@@ -2287,7 +2287,7 @@
         {"t":488.33,"vi":"Bài sau, 2.5: giữ log bao lâu, và cái đó tốn bao nhiêu."}
       ]
     },
-    "obs-2-5-luu-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-05-luu-tru-f0a79448.mp4","durationSec":478.52,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-2-5-luu-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/02-duong-ong-log/02-05-luu-tru-f0a79448.mp4","durationSec":478.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6121c5a1c0d9b39f","etag":"21151ddd3bdc07bfd88b06e15c2a1bc6","kichThuoc":37112984,"giay":484,"goc":1796330509501,"noiDung":"ab00d4b36b8f1361"},
       "parts": [
         {"t":0,"den":124.68,"ten":"Ôn nhanh · hôm nay · Đọc ở đâu, tốn ở đâu"},
         {"t":124.68,"den":214.9,"ten":"Hai con số, hai quyết định · Bốn bậc lưu trữ"},
@@ -2378,7 +2378,7 @@
         {"t":471.78,"vi":"Chương 3 bắt đầu với bài 3.1: cái id chẳng đi tới đâu."}
       ]
     },
-    "obs-3-1-id-di-den-hu-vo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-01-id-di-den-hu-vo-78f7e819.mp4","durationSec":485.12,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-3-1-id-di-den-hu-vo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-01-id-di-den-hu-vo-78f7e819.mp4","durationSec":485.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1fc49a017db18c24","etag":"9aa46ab58897345bccad87eb8c37f760","kichThuoc":44894895,"giay":490,"goc":1796329816093,"noiDung":"b579e329e0a2dfde"},
       "parts": [
         {"t":0,"den":102.94,"ten":"Ôn nhanh · hôm nay · Mò kim đáy bể"},
         {"t":102.94,"den":182.21,"ten":"Chạy thật: rồi chẳng có gì đọc nó"},
@@ -2467,7 +2467,7 @@
         {"t":477.18,"vi":"Bài sau, 3.2: AsyncLocalStorage, và nó thật sự tốn bao nhiêu."}
       ]
     },
-    "obs-3-2-asynclocalstorage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-02-asynclocalstorage-85d57924.mp4","durationSec":513.96,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-3-2-asynclocalstorage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-02-asynclocalstorage-85d57924.mp4","durationSec":513.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"545d509345b84575","etag":"d9d968b69397ff306ff184f0e942bfcb","kichThuoc":44510935,"giay":519,"goc":1796329939175,"noiDung":"4b2d0acc4c62adbf"},
       "parts": [
         {"t":0,"den":117.78,"ten":"Ôn nhanh · hôm nay · Chiếc ba lô đi theo request"},
         {"t":117.78,"den":206.63,"ten":"Chạy thật: nó tốn bao nhiêu · Ba phát hiện"},
@@ -2553,7 +2553,7 @@
         {"t":503.77,"vi":"Bài sau, 3.3: đưa id đi qua ranh giới, từ proxy tới cơ sở dữ liệu, hàng đợi và worker."}
       ]
     },
-    "obs-3-3-qua-ranh-gioi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-03-qua-ranh-gioi-2f38e1e5.mp4","durationSec":497.38,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-3-3-qua-ranh-gioi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-03-qua-ranh-gioi-2f38e1e5.mp4","durationSec":497.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e55b29d904fb996e","etag":"9ffd4ebb8fcbf409435fdd84cd12f9e9","kichThuoc":42618707,"giay":503,"goc":1796331479239,"noiDung":"7572cf0b095f7569"},
       "parts": [
         {"t":0,"den":122.05,"ten":"Ôn nhanh · hôm nay · Bốn ranh giới, mỗi cái đánh rơi gì"},
         {"t":122.05,"den":228.56,"ten":"Chạy thật: hai dòng cấu hình nối hai log"},
@@ -2642,7 +2642,7 @@
         {"t":487.88,"vi":"Bài sau, 3.4: W3C Trace Context, cái id mà người khác cũng hiểu."}
       ]
     },
-    "obs-3-4-trace-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-04-trace-context-8fcd2e63.mp4","durationSec":500.14,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-3-4-trace-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-04-trace-context-8fcd2e63.mp4","durationSec":500.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8088a9a78b232df3","etag":"629fbcd9b293c46fc95e0c4a7e2d65a6","kichThuoc":38737732,"giay":505,"goc":1796330843414,"noiDung":"1de816a122674a92"},
       "parts": [
         {"t":0,"den":87.84,"ten":"Ôn nhanh · hôm nay · Mổ cái header traceparent"},
         {"t":87.84,"den":184.54,"ten":"Vì sao không dùng header riêng · Sống chung với request id"},
@@ -2730,7 +2730,7 @@
         {"t":492.33,"vi":"Bài sau, 3.5: correlation mua được gì, một sự cố kể hai lần."}
       ]
     },
-    "obs-3-5-mot-su-co-ke-hai-lan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-05-mot-su-co-ke-hai-lan-cabc7e41.mp4","durationSec":528.32,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-3-5-mot-su-co-ke-hai-lan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/03-correlation/03-05-mot-su-co-ke-hai-lan-cabc7e41.mp4","durationSec":528.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe7302f11fd97314","etag":"dbcd8c4214c863dbb48fef76d493b319","kichThuoc":45392842,"giay":534,"goc":1796331634500,"noiDung":"a11cc3b5e5fd5d99"},
       "parts": [
         {"t":0,"den":130.43,"ten":"Ôn nhanh · hôm nay · Sự cố lúc 14:07"},
         {"t":130.43,"den":239.28,"ten":"Cùng sự cố, với ba thay đổi"},
@@ -2828,7 +2828,7 @@
         {"t":520.66,"vi":"Chương 4 bắt đầu với bài 4.1: chỉ số là gì, và bốn loại của nó."}
       ]
     },
-    "obs-4-1-bon-loai-chi-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-01-bon-loai-chi-so-3019d06c.mp4","durationSec":579.65,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-4-1-bon-loai-chi-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-01-bon-loai-chi-so-3019d06c.mp4","durationSec":579.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"711c5663dffbe627","etag":"1366819a2f31ca88201e701e06dca512","kichThuoc":48116373,"giay":585,"goc":1796331302621,"noiDung":"6573c5ed23d5b9ce"},
       "parts": [
         {"t":0,"den":120.44,"ten":"Ôn nhanh · hôm nay · Log và chỉ số: cái bạn đánh đổi"},
         {"t":120.44,"den":197.97,"ten":"Counter: đọc tốc độ, không đọc giá trị"},
@@ -2936,7 +2936,7 @@
         {"t":573.28,"vi":"Bài sau, bài 4.2: vì sao trung bình nói dối."}
       ]
     },
-    "obs-4-2-trung-binh-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-02-trung-binh-noi-doi-591aff26.mp4","durationSec":511.71,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-4-2-trung-binh-noi-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-02-trung-binh-noi-doi-591aff26.mp4","durationSec":511.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c530509ee7ba2cd3","etag":"87ffff368cdd4a0558a8ff7aaf37558d","kichThuoc":42579999,"giay":517,"goc":1796331225903,"noiDung":"07e3123b133246f2"},
       "parts": [
         {"t":0,"den":109.41,"ten":"Ôn nhanh · hôm nay · Hình dạng của lưu lượng thật"},
         {"t":109.41,"den":194.4,"ten":"Đọc các con số như những khẳng định"},
@@ -3029,7 +3029,7 @@
         {"t":503.64,"vi":"Bài sau, bài 4.3: histogram, các ô và cách phân vị được tính ra."}
       ]
     },
-    "obs-4-3-histogram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-03-histogram-4af45597.mp4","durationSec":464.47,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-4-3-histogram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-03-histogram-4af45597.mp4","durationSec":464.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9566d1a2d054b360","etag":"ea72ef0550d47c3b772aab7938c0f729","kichThuoc":39617138,"giay":470,"goc":1796331089642,"noiDung":"dadb0932f53b0e85"},
       "parts": [
         {"t":0,"den":100.68,"ten":"Ôn nhanh · hôm nay · Cơ chế: một hàng counter tích luỹ"},
         {"t":100.68,"den":179.49,"ten":"Chạy thật: phần chẳng ai nhắc"},
@@ -3118,7 +3118,7 @@
         {"t":457.44,"vi":"Bài sau, bài 4.4: lực lượng nhãn, thứ nhân số chuỗi lên."}
       ]
     },
-    "obs-4-4-luc-luong-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-04-luc-luong-nhan-81ce68ac.mp4","durationSec":500.72,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-4-4-luc-luong-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-04-luc-luong-nhan-81ce68ac.mp4","durationSec":500.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"58cc43b1cb034e94","etag":"dd7c2d20f109f9497bec4d1ce463b8ba","kichThuoc":41640136,"giay":506,"goc":1796332473986,"noiDung":"eeb63e440682aa8b"},
       "parts": [
         {"t":0,"den":107.8,"ten":"Ôn nhanh · hôm nay · Phép nhân"},
         {"t":107.8,"den":210.21,"ten":"Cái tai nạn: req.path"},
@@ -3205,7 +3205,7 @@
         {"t":493.46,"vi":"Bài sau, bài 4.5: thu thập cái gì, và bỏ qua cái gì."}
       ]
     },
-    "obs-4-5-thu-thap-cai-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-05-thu-thap-cai-gi-5eb1fc3c.mp4","durationSec":495.65,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-4-5-thu-thap-cai-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/04-chi-so/04-05-thu-thap-cai-gi-5eb1fc3c.mp4","durationSec":495.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6bd4b1acaae0b8e1","etag":"e973a2d07ecb61e5e450f7424c498fa7","kichThuoc":40072622,"giay":501,"goc":1796332467705,"noiDung":"5b5b2e142880778b"},
       "parts": [
         {"t":0,"den":114.04,"ten":"Ôn nhanh · hôm nay · Bốn tín hiệu vàng"},
         {"t":114.04,"den":210.8,"ten":"Mười hai chỉ số là đủ · Chạy thật: mọi chỉ số đều xanh"},
@@ -3301,7 +3301,7 @@
         {"t":486.93,"vi":"Chương 5 nói về những chỉ số chỉ Node.js mới nói được, bắt đầu từ độ trễ vòng lặp sự kiện."}
       ]
     },
-    "obs-5-1-tre-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-01-tre-vong-lap-a956a4b7.mp4","durationSec":467.33,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-5-1-tre-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-01-tre-vong-lap-a956a4b7.mp4","durationSec":467.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c80a177e660b5b4d","etag":"efe18c444ef1a71966e1ca31ba976283","kichThuoc":39769164,"giay":473,"goc":1796333004144,"noiDung":"0ecef091ddb9c7e4"},
       "parts": [
         {"t":0,"den":103.75,"ten":"Ôn nhanh · hôm nay · Một luồng, nhiều nhân"},
         {"t":103.75,"den":209.8,"ten":"Đọc ba dòng đó · Độ trễ là gì, cho chính xác"},
@@ -3386,7 +3386,7 @@
         {"t":460.15,"vi":"Bài sau, bài 5.2: bộ nhớ, và cách đọc nó cho đúng."}
       ]
     },
-    "obs-5-2-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-02-bo-nho-0ecd4384.mp4","durationSec":445.04,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-5-2-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-02-bo-nho-0ecd4384.mp4","durationSec":445.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b1e6983f27132c23","etag":"8370d638b6651402e1ec628766600e91","kichThuoc":37023695,"giay":450,"goc":1796332933361,"noiDung":"626089ba8e0bea30"},
       "parts": [
         {"t":0,"den":114.17,"ten":"Ôn nhanh · hôm nay · Năm con số"},
         {"t":114.17,"den":189.18,"ten":"Ba phát hiện trái trực giác · Đọc một đồ thị thật"},
@@ -3466,7 +3466,7 @@
         {"t":437.46,"vi":"Bài sau, bài 5.3: thu gom rác, cái răng cưa ấy tốn bao nhiêu."}
       ]
     },
-    "obs-5-3-thu-gom-rac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-03-thu-gom-rac-200b8746.mp4","durationSec":438.83,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-5-3-thu-gom-rac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-03-thu-gom-rac-200b8746.mp4","durationSec":438.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a274ebb410b8921","etag":"b78a0839f26cdcec23370ebb0b7d2b32","kichThuoc":36726534,"giay":444,"goc":1796332048230,"noiDung":"1afcbc652c6e9a4f"},
       "parts": [
         {"t":0,"den":120.28,"ten":"Ôn nhanh · hôm nay · Hai bộ thu gom"},
         {"t":120.28,"den":231.68,"ten":"Chạy thật: phần sống quyết định · Vì sao nó hiện ra ở p99"},
@@ -3550,7 +3550,7 @@
         {"t":432.53,"vi":"Bài sau, bài 5.4: bể kết nối và handle."}
       ]
     },
-    "obs-5-4-be-va-handle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-04-be-va-handle-cfdba622.mp4","durationSec":492.25,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-5-4-be-va-handle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-04-be-va-handle-cfdba622.mp4","durationSec":492.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b66f78c7b536e378","etag":"42e1eadce5ee8d5723c397f34f0b0209","kichThuoc":39231522,"giay":498,"goc":1796332265746,"noiDung":"b56a5e54c66f8f92"},
       "parts": [
         {"t":0,"den":104.97,"ten":"Ôn nhanh · hôm nay · Bể là một hàng đợi bạn không thấy"},
         {"t":104.97,"den":201.98,"ten":"Chạy thật: bể 9, 20, 40 · Cái chỉ số giải quyết chuyện đó"},
@@ -3640,7 +3640,7 @@
         {"t":484.44,"vi":"Bài sau, bài 5.5: bật hết lên, gom cả chương vào một bảng theo dõi."}
       ]
     },
-    "obs-5-5-bat-het-len": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-05-bat-het-len-d7093c2f.mp4","durationSec":449.12,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-5-5-bat-het-len": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/05-chi-so-nodejs/05-05-bat-het-len-d7093c2f.mp4","durationSec":449.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bebfdd85c1cbb40e","etag":"b343cac03fb7da114aeae8108cd250d9","kichThuoc":36064346,"giay":454,"goc":1796332453920,"noiDung":"ba8c3e8f35994c4f"},
       "parts": [
         {"t":0,"den":103.87,"ten":"Ôn nhanh · hôm nay · Chạy thật: cái một dòng"},
         {"t":103.87,"den":212.7,"ten":"Chạy thật: biến thể lag nào thấy cú chặn"},
@@ -3723,7 +3723,7 @@
         {"t":441.86,"vi":"Chương 6 bắt đầu với trace: thời gian đi đâu bên trong một request."}
       ]
     },
-    "obs-6-1-span-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-01-span-la-gi-2149be49.mp4","durationSec":446.71,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-6-1-span-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-01-span-la-gi-2149be49.mp4","durationSec":446.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3c0e8c64d48f2403","etag":"97985c5bdd8e77b314413e7d768169fc","kichThuoc":35741768,"giay":452,"goc":1796333095539,"noiDung":"44798500577500b4"},
       "parts": [
         {"t":0,"den":107.59,"ten":"Ôn nhanh · hôm nay · Log đã ghép là một danh sách"},
         {"t":107.59,"den":206.43,"ten":"Bốn trường làm cho nó chạy được"},
@@ -3805,7 +3805,7 @@
         {"t":438.51,"vi":"Bài sau, bài 6.2: OpenTelemetry trong Node, tự động và thủ công."}
       ]
     },
-    "obs-6-2-otel-trong-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-02-otel-trong-node-18614bb6.mp4","durationSec":451.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "obs-6-2-otel-trong-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-02-otel-trong-node-18614bb6.mp4","durationSec":451.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a284c72a5218c8f1","etag":"ec15bcfc43e49a6024450dfa0c070435","kichThuoc":40492026,"giay":457,"goc":1795621255252,"noiDung":"dfe00f88d915113e"},
       "parts": [
         {"t":0,"den":119.92,"ten":"Ôn nhanh · hôm nay · Cơ chế: viết lại module lúc nạp"},
         {"t":119.92,"den":196.89,"ten":"Chạy thật: được gì mà không viết span nào"},
@@ -3867,7 +3867,7 @@
         {"t":443.98,"vi":"Bài sau, bài 6.3: lấy mẫu, giữ trace nào và bỏ trace nào."}
       ]
     },
-    "obs-6-3-lay-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-03-lay-mau-b0cef125.mp4","durationSec":441.68,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-6-3-lay-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-03-lay-mau-b0cef125.mp4","durationSec":441.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3e82ed65d303a97e","etag":"3a75ea6f3c892fc6b28e9e443600d5a8","kichThuoc":35446238,"giay":447,"goc":1796332456844,"noiDung":"f0f45a66d6240306"},
       "parts": [
         {"t":0,"den":99.4,"ten":"Ôn nhanh · hôm nay · Hai chỗ bạn quyết định được"},
         {"t":99.4,"den":205.13,"ten":"Đọc những con số đó · Chạy thật: lấy mẫu đầu một phần trăm"},
@@ -3951,7 +3951,7 @@
         {"t":435.84,"vi":"Bài sau, bài 6.4: đọc biểu đồ thác."}
       ]
     },
-    "obs-6-4-doc-bieu-do-thac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-04-doc-bieu-do-thac-de29eb18.mp4","durationSec":412.73,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-6-4-doc-bieu-do-thac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-04-doc-bieu-do-thac-de29eb18.mp4","durationSec":412.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"41d169e8dfdf326b","etag":"0327c4a915dfa0164335f56061ed814a","kichThuoc":34522764,"giay":418,"goc":1796333258452,"noiDung":"eb2f7a1f22a5f06f"},
       "parts": [
         {"t":0,"den":108.23,"ten":"Ôn nhanh · hôm nay · Hình 1 — bậc thang (N+1)"},
         {"t":108.23,"den":218.79,"ten":"Hình 3 — khoảng trống · Hình 4 — cột dài"},
@@ -4034,7 +4034,7 @@
         {"t":406.15,"vi":"Bài sau, bài 6.5: khi nào trace không đáng công."}
       ]
     },
-    "obs-6-5-khi-nao-khong-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-05-khi-nao-khong-dang-d3408b24.mp4","durationSec":417.82,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-6-5-khi-nao-khong-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/06-trace/06-05-khi-nao-khong-dang-d3408b24.mp4","durationSec":417.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68b3df61e88809f3","etag":"aeffed3412f4aae88e146edb1961f327","kichThuoc":32810411,"giay":423,"goc":1796333161790,"noiDung":"78295c3d369cda22"},
       "parts": [
         {"t":0,"den":112.01,"ten":"Ôn nhanh · hôm nay · Hoá đơn, kê từng khoản"},
         {"t":112.01,"den":188.14,"ten":"Chạy thật: trace của người nghèo · Cái nó không làm được"},
@@ -4114,7 +4114,7 @@
         {"t":410.84,"vi":"Chương 7: theo dõi lỗi, khi stack trace và nhóm lỗi vào cuộc."}
       ]
     },
-    "obs-7-1-loi-khong-phai-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-01-loi-khong-phai-log-4a95b5e8.mp4","durationSec":434.57,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-7-1-loi-khong-phai-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-01-loi-khong-phai-log-4a95b5e8.mp4","durationSec":434.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"20394e063f977a34","etag":"695539eb059b020a405731909afca3da","kichThuoc":35854427,"giay":440,"goc":1796333319626,"noiDung":"566d59c845b7dd23"},
       "parts": [
         {"t":0,"den":114.79,"ten":"Ôn nhanh · hôm nay · Cùng một cú hỏng, bốn lăng kính"},
         {"t":114.79,"den":203.71,"ten":"Chạy thật: kho đã làm đúng điều gì"},
@@ -4195,7 +4195,7 @@
         {"t":426.85,"vi":"Bài sau, bài 7.2: gom nhóm, khi nó gom quá nhiều hay quá ít."}
       ]
     },
-    "obs-7-2-gom-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-02-gom-nhom-77d630bf.mp4","durationSec":358.46,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-7-2-gom-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-02-gom-nhom-77d630bf.mp4","durationSec":358.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f985bb1ae4c0e9d1","etag":"5cdd3d24fbfe6a67d41495b30bf9d44f","kichThuoc":28114892,"giay":364,"goc":1796333346393,"noiDung":"2415950f8b401677"},
       "parts": [
         {"t":0,"den":116.96,"ten":"Ôn nhanh · hôm nay · Dấu vân tay được tính thế nào"},
         {"t":116.96,"den":192.78,"ten":"Hỏng kiểu 2: gộp quá to"},
@@ -4270,7 +4270,7 @@
         {"t":351.77,"vi":"Bài sau, bài 7.3: dữ liệu cá nhân trong sự kiện lỗi."}
       ]
     },
-    "obs-7-3-pii": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-03-pii-785f30c4.mp4","durationSec":385.62,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-7-3-pii": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-03-pii-785f30c4.mp4","durationSec":385.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0bc4a3e4d1cfe8bd","etag":"c5b7904fef6c94c5ef8eb138b67f5c0a","kichThuoc":31193748,"giay":391,"goc":1796333546700,"noiDung":"0d0395331483892e"},
       "parts": [
         {"t":0,"den":107.63,"ten":"Ôn nhanh · hôm nay · Chạy thật: SDK cấu hình lỏng gửi gì"},
         {"t":107.63,"den":194.19,"ten":"Chạy thật: ba đường rò vẫn còn"},
@@ -4336,7 +4336,7 @@
         {"t":375.8,"vi":"Bài sau, bài 7.4: release, source map, và nối lỗi với log và trace."}
       ]
     },
-    "obs-7-4-release-va-noi-lai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-04-release-va-noi-lai-cd37e189.mp4","durationSec":383.07,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-7-4-release-va-noi-lai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-04-release-va-noi-lai-cd37e189.mp4","durationSec":383.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d3f398c1f5a92f28","etag":"5b3ff12da8b6c37ba77b9b39a40a01e7","kichThuoc":31365990,"giay":388,"goc":1796334484668,"noiDung":"8e3d01e579400a80"},
       "parts": [
         {"t":0,"den":92.58,"ten":"Ôn nhanh · hôm nay · Bản phát hành làm bốn việc"},
         {"t":92.58,"den":196.88,"ten":"Chạy thật: source map · Bốn dòng nối mọi thứ lại"},
@@ -4409,7 +4409,7 @@
         {"t":376.18,"vi":"Bài sau, bài 7.5: theo dõi lỗi mà không cần nhà cung cấp."}
       ]
     },
-    "obs-7-5-khong-can-nha-cung-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-05-khong-can-nha-cung-cap-3d6c94c9.mp4","durationSec":407.89,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-7-5-khong-can-nha-cung-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/07-loi-sentry/07-05-khong-can-nha-cung-cap-3d6c94c9.mp4","durationSec":407.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ac5febed41582d16","etag":"4f85578588b59601b951fc5e351fa838","kichThuoc":31334278,"giay":413,"goc":1796334372846,"noiDung":"1215b56fab927377"},
       "parts": [
         {"t":0,"den":117.03,"ten":"Ôn nhanh · hôm nay · Chạy thật: DSN chỉ là một URL"},
         {"t":117.03,"den":215.97,"ten":"Khi nào tự dựng · Chạy thật: một phép kiểm tắt có chủ ý"},
@@ -4481,7 +4481,7 @@
         {"t":400.64,"vi":"Chương 8: health check, khi một phép kiểm sức khoẻ nói dối."}
       ]
     },
-    "obs-8-1-bon-luot-tham-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-01-bon-luot-tham-do-998a98e1.mp4","durationSec":383.57,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-8-1-bon-luot-tham-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-01-bon-luot-tham-do-998a98e1.mp4","durationSec":383.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e41f7ac4e26bd1c6","etag":"a2aa23d3605c5738e0829603cfaba4fb","kichThuoc":31268416,"giay":389,"goc":1796334625688,"noiDung":"70d697b22cfc3121"},
       "parts": [
         {"t":0,"den":99.87,"ten":"Ôn nhanh · hôm nay · Chạy thật: kho có những gì"},
         {"t":99.87,"den":192.52,"ten":"Vì sao sự phân biệt này không câu nệ"},
@@ -4557,7 +4557,7 @@
         {"t":375.81,"vi":"Bài sau, bài 8.2: từ bàn vào chân, khi readiness phải biết thêm."}
       ]
     },
-    "obs-8-2-tu-ban-vao-chan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-02-tu-ban-vao-chan-6298fd83.mp4","durationSec":409.27,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-8-2-tu-ban-vao-chan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-02-tu-ban-vao-chan-6298fd83.mp4","durationSec":409.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e943fdecae99c5a4","etag":"f336915fdd7e7593e58f6353ece38d25","kichThuoc":33725152,"giay":415,"goc":1796334814446,"noiDung":"b6239e12e2524c51"},
       "parts": [
         {"t":0,"den":94.07,"ten":"Ôn nhanh · hôm nay · Chạy thật: ba dòng đáng quan tâm"},
         {"t":94.07,"den":182.23,"ten":"Chạy thật: Docker có khởi động lại không?"},
@@ -4630,7 +4630,7 @@
         {"t":403.48,"vi":"Bài sau, bài 8.3: cửa sổ deploy."}
       ]
     },
-    "obs-8-3-cua-so-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-03-cua-so-deploy-0831118d.mp4","durationSec":361.83,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-8-3-cua-so-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-03-cua-so-deploy-0831118d.mp4","durationSec":361.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"567c6dbc1bacfd6e","etag":"65202e63957de6180bdbd2006081b373","kichThuoc":28638779,"giay":367,"goc":1796334778257,"noiDung":"79692fc443dd8bc9"},
       "parts": [
         {"t":0,"den":103.44,"ten":"Ôn nhanh · hôm nay · Hai cửa sổ mà request chết"},
         {"t":103.44,"den":191.05,"ten":"Kho làm gì khi tắt máy"},
@@ -4700,7 +4700,7 @@
         {"t":354.41,"vi":"Bài sau, bài 8.4: một lượt kiểm sau deploy nên đi sâu tới đâu."}
       ]
     },
-    "obs-8-4-kiem-sau-toi-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-04-kiem-sau-toi-dau-24b4320e.mp4","durationSec":367,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-8-4-kiem-sau-toi-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-04-kiem-sau-toi-dau-24b4320e.mp4","durationSec":367,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"30981dd87c628bda","etag":"e4c77f177aa1b181f288498868a83471","kichThuoc":28322884,"giay":372,"goc":1796334157034,"noiDung":"3a078d48f115e65c"},
       "parts": [
         {"t":0,"den":108.51,"ten":"Ôn nhanh · hôm nay · Cái thang độ sâu"},
         {"t":108.51,"den":204.18,"ten":"Ba luật nó tuân theo · Chạy thật: bản dựng cũ"},
@@ -4772,7 +4772,7 @@
         {"t":361.15,"vi":"Bài sau, bài 8.5: kiểm từ bên ngoài."}
       ]
     },
-    "obs-8-5-kiem-tu-ben-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-05-kiem-tu-ben-ngoai-7d27d443.mp4","durationSec":357.63,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-8-5-kiem-tu-ben-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/08-suc-khoe/08-05-kiem-tu-ben-ngoai-7d27d443.mp4","durationSec":357.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a54d9d4a835eef41","etag":"792572b8eb44d410b762951d278f8917","kichThuoc":28628187,"giay":363,"goc":1796334765874,"noiDung":"ac4165cfd125dc2e"},
       "parts": [
         {"t":0,"den":102.07,"ten":"Ôn nhanh · hôm nay · Bảy tầng giữa người dùng và mã của bạn"},
         {"t":102.07,"den":187.2,"ten":"Chạy thật: uptime trên một nginx có TLS"},
@@ -4835,7 +4835,7 @@
         {"t":351.26,"vi":"Chương 9: cảnh báo, khi nào nên gọi người dậy."}
       ]
     },
-    "obs-9-1-loi-hua-danh-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-01-loi-hua-danh-thuc-f11e8224.mp4","durationSec":411.87,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-9-1-loi-hua-danh-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-01-loi-hua-danh-thuc-f11e8224.mp4","durationSec":411.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12fbde3e0d08b1bb","etag":"64455a70350bb10666685d27fe39b707","kichThuoc":32452716,"giay":417,"goc":1796334267157,"noiDung":"98108d25c6424275"},
       "parts": [
         {"t":0,"den":98.88,"ten":"Ôn nhanh · hôm nay · Cái định nghĩa"},
         {"t":98.88,"den":219.14,"ten":"Ba bậc, chỉ một bậc đánh thức"},
@@ -4916,7 +4916,7 @@
         {"t":405.63,"vi":"Bài sau, bài 9.2: ngưỡng suy ra từ dữ liệu."}
       ]
     },
-    "obs-9-2-nguong-suy-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-02-nguong-suy-ra-20187824.mp4","durationSec":420.62,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-9-2-nguong-suy-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-02-nguong-suy-ra-20187824.mp4","durationSec":420.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8e835e97164e35c4","etag":"36e6facb657c4f55cb1fac1c119afa69","kichThuoc":32104741,"giay":426,"goc":1796334310185,"noiDung":"2678022e498e58f5"},
       "parts": [
         {"t":0,"den":92.98,"ten":"Ôn nhanh · hôm nay"},
         {"t":92.98,"den":176.89,"ten":"Cách 2 — từ mức người dùng chịu được"},
@@ -4993,7 +4993,7 @@
         {"t":413.26,"vi":"Bài sau, bài 9.3: SLO và tốc độ đốt ngân sách lỗi."}
       ]
     },
-    "obs-9-3-slo-va-toc-do-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-03-slo-va-toc-do-dot-ba0e5687.mp4","durationSec":488.52,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-9-3-slo-va-toc-do-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-03-slo-va-toc-do-dot-ba0e5687.mp4","durationSec":488.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f14327711bad9c0","etag":"046f43c99095f1db746fbafdb7476737","kichThuoc":38813472,"giay":494,"goc":1796334819001,"noiDung":"b04f763b27b68abf"},
       "parts": [
         {"t":0,"den":101.72,"ten":"Ôn nhanh · hôm nay · Ba thuật ngữ: SLI, SLO, ngân sách lỗi"},
         {"t":101.72,"den":207.2,"ten":"Tốc độ đốt · Hai cảnh báo thay cho cả tá"},
@@ -5085,7 +5085,7 @@
         {"t":482.02,"vi":"Bài sau, bài 9.4: mệt mỏi cảnh báo và lịch trực."}
       ]
     },
-    "obs-9-4-met-moi-va-truc-ca": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-04-met-moi-va-truc-ca-ac096c76.mp4","durationSec":517.69,"nguonCau":"srt","nguonPhan":"canh",
+    "obs-9-4-met-moi-va-truc-ca": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/observability-monitoring/09-canh-bao/09-04-met-moi-va-truc-ca-ac096c76.mp4","durationSec":517.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9bbe03b34ad58dca","etag":"3ea8968bd13176aff04d552c0d9deef0","kichThuoc":41050729,"giay":523,"goc":1796335452424,"noiDung":"28ca69e89619a22d"},
       "parts": [
         {"t":0,"den":90.59,"ten":"Ôn nhanh · hôm nay · Sự suy tàn, trong năm bước"},
         {"t":90.59,"den":206.81,"ten":"Bốn nguyên nhân, mỗi cái cần gì"},

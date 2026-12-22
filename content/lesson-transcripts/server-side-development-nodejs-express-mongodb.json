@@ -2,7 +2,7 @@
   "courseSlug": "server-side-development-nodejs-express-mongodb",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "sdn302-1-1-node-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-01-nodejs-that-ra-la-gi-84fa6b14.mp4","durationSec":711.67,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-1-1-node-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-01-nodejs-that-ra-la-gi-84fa6b14.mp4","durationSec":711.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"324eb5fc31211b77","etag":"bc934b114adbf3d59502c47be0d535bc","kichThuoc":109201561,"giay":717,"goc":1796152192147,"noiDung":"7714b41f5bf39cc9"},
       "parts": [
         {"t":0,"den":92.78,"ten":"Chào bạn · Node.js Bài 2.1 · Đơn luồng mà có mười một luồng"},
         {"t":92.78,"den":220.04,"ten":"Ngôn ngữ, framework, runtime · Trình duyệt cấm, Node cho"},
@@ -123,7 +123,7 @@
         {"t":702.49,"vi":"Bài sau, ta xem luồng duy nhất đó làm việc thế nào: event loop, đi qua từng pha."}
       ]
     },
-    "sdn302-1-2-http-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-05-server-http-khong-framework-5db709bd.mp4","durationSec":589.2,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-1-2-http-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-05-server-http-khong-framework-5db709bd.mp4","durationSec":589.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3c5687b7eb8a0680","etag":"be612993807dcea6be46d182a02456a3","kichThuoc":94973780,"giay":594,"goc":1796150896092,"noiDung":"ed9674b406b8fbb4"},
       "parts": [
         {"t":0,"den":99.76,"ten":"Chào bạn · Node.js Bài 3.5 · Một API, không gói nào"},
         {"t":99.76,"den":185.9,"ten":"Toàn bộ server: phần GET · Toàn bộ server: POST và 404"},
@@ -221,7 +221,7 @@
         {"t":579.32,"vi":"Bài sau, ta sang chương 4: npm và cách giữ một dự án sạch sẽ, bắt đầu với package.json."}
       ]
     },
-    "sdn302-2-1-express-routing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/02-express-routing-middleware/02-01-express-routing-app-dau-tien-23be4c4a.mp4","durationSec":638.4,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-2-1-express-routing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/02-express-routing-middleware/02-01-express-routing-app-dau-tien-23be4c4a.mp4","durationSec":638.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0dfdcd0134cf9e5b","etag":"5e40a2d2c78f60acc78d3de05b186ea2","kichThuoc":112284673,"giay":644,"goc":1796155480339,"noiDung":"de83b413ad7d013d"},
       "parts": [
         {"t":0,"den":108.58,"ten":"Chào bạn · SDN302 Bài 2.1 · Một lệnh, cả dự án, mười lỗ hổng"},
         {"t":108.58,"den":212.44,"ten":"Vì sao cần Express · App Express đầu tiên"},
@@ -322,7 +322,7 @@
         {"t":633.93,"vi":"Rồi sang chương ba: MongoDB."}
       ]
     },
-    "sdn302-2-2-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-03-middleware-soi-day-chuyen-tron-0b0746b3.mp4","durationSec":1198.93,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-2-2-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-03-middleware-soi-day-chuyen-tron-0b0746b3.mp4","durationSec":1198.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c9b7ba90daea67bb","etag":"8b535e8086d1f53d6719f85e5307caf8","kichThuoc":181218746,"giay":1199,"goc":1796252816391,"tron":true,"noiDung":"f5c978da0afc0074"},
       "parts": [
         {"t":5.1,"den":96.48,"ten":"Phần 1 · Chào bạn · Node.js Bài 5.3"},
         {"t":96.48,"den":176.03,"ten":"Phần 1 · Ví dụ: cổng sân bay · Định nghĩa trong một dòng"},
@@ -508,7 +508,7 @@
         {"t":1184.96,"vi":"Bài sau: xử lý lỗi tập trung, để một bản ghi hỏng không bao giờ kéo sập server nữa."}
       ]
     },
-    "sdn302-3-1-mongodb-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/03-01-nosql-mongodb-crud-tron-8bcf9694.mp4","durationSec":1176.15,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-3-1-mongodb-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/03-01-nosql-mongodb-crud-tron-8bcf9694.mp4","durationSec":1176.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9d93e18c61fe127","etag":"12e201e2094c99e4d808eec70c6dbc0c","kichThuoc":200164703,"giay":1176,"goc":1796268226176,"tron":true,"noiDung":"093dd15a88c0556c"},
       "parts": [
         {"t":5.1,"den":106.77,"ten":"Phần 1 · Chào bạn · SDN302 Bài 3.1 · Một đơn hàng, hai cách cất"},
         {"t":106.77,"den":203.43,"ten":"Phần 1 · Ví dụ: tủ hồ sơ · Quan hệ đối chiếu MongoDB"},
@@ -698,7 +698,7 @@
         {"t":1162.51,"vi":"Bài sau: Mongoose, đặt một schema đứng trước MongoDB để chặn dữ liệu sai."}
       ]
     },
-    "sdn302-3-2-mongoose": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/03-02-mongoose-schema-model-tron-a1b4c410.mp4","durationSec":1145.28,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-3-2-mongoose": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/03-02-mongoose-schema-model-tron-a1b4c410.mp4","durationSec":1145.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4524bab03957d0f3","etag":"6a4d95c8e7956fea8352b0e0b19c3101","kichThuoc":191621900,"giay":1145,"goc":1796526097383,"tron":true,"noiDung":"d7c0a151b5d2a9b3"},
       "parts": [
         {"t":5.1,"den":108.53,"ten":"Phần 1 · Chào bạn · SDN302 Bài 3.2 · Người gác cửa trước MongoDB"},
         {"t":108.53,"den":198.19,"ten":"Phần 1 · ODM, schema, model · Driver và Mongoose, chạy thật"},
@@ -877,7 +877,7 @@
         {"t":1132.36,"vi":"Bài sau, mình ráp mọi thứ thành một REST API hoàn chỉnh theo MVC."}
       ]
     },
-    "sdn302-4-1-rest-mvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/04-01-rest-api-mvc-tron-5a5065c2.mp4","durationSec":1054.81,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-4-1-rest-mvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/04-01-rest-api-mvc-tron-5a5065c2.mp4","durationSec":1054.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db0f3b2e89d5fb55","etag":"c388ed7790855686fcd8dd48f061f44e","kichThuoc":186821162,"giay":1055,"goc":1796268646291,"tron":true,"noiDung":"7d94e71cfd712d2c"},
       "parts": [
         {"t":5.1,"den":99.31,"ten":"Phần 1 · Chào bạn · SDN302 Bài 4.1 · Một tệp route làm mọi thứ"},
         {"t":99.31,"den":178.14,"ten":"Phần 1 · Ví dụ: nhà hàng · Bốn tầng, một chiều"},
@@ -1045,7 +1045,7 @@
         {"t":1040.78,"vi":"Bài sau: EJS và Handlebars, khi server tự render HTML."}
       ]
     },
-    "sdn302-4-2-templating": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/04-02-template-ejs-handlebars-3a3b10e3.mp4","durationSec":536.1,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-4-2-templating": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/04-02-template-ejs-handlebars-3a3b10e3.mp4","durationSec":536.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"207b3b1acb816fb4","etag":"f78537634833fc9b6839f914db1843d4","kichThuoc":90923083,"giay":541,"goc":1796159320585,"noiDung":"0de591e5dd76cb92"},
       "parts": [
         {"t":0,"den":96.35,"ten":"Chào bạn · SDN302 Bài 4.2 · Cùng dữ liệu, hai kiểu trả lời"},
         {"t":96.35,"den":174.31,"ten":"Hai cách dựng trang · EJS: cài đặt và render"},
@@ -1144,7 +1144,7 @@
         {"t":529.92,"vi":"Bài sau, chương năm: mật khẩu và session."}
       ]
     },
-    "sdn302-5-1-passwords-sessions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/05-01-mat-khau-session-passport-a4a67bfd.mp4","durationSec":743.93,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-5-1-passwords-sessions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/05-01-mat-khau-session-passport-a4a67bfd.mp4","durationSec":743.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0af9a33e0a0aa89c","etag":"1459540ac59561945ebfa7177838f747","kichThuoc":137408585,"giay":749,"goc":1796159576617,"noiDung":"3c355db5ea3a761f"},
       "parts": [
         {"t":0,"den":103.93,"ten":"Chào bạn · SDN302 Bài 5.1 · Đăng nhập xong, cookie đổi số"},
         {"t":103.93,"den":209.41,"ten":"Hai luật không thoả hiệp · Model User"},
@@ -1263,7 +1263,7 @@
         {"t":734.14,"vi":"Bài 5.2: token thay cho session, CORS, upload và tải file, và HTTPS."}
       ]
     },
-    "sdn302-5-2-jwt-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/05-02-jwt-https-cors-upload-tron-79a2515b.mp4","durationSec":1201.15,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-5-2-jwt-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/05-02-jwt-https-cors-upload-tron-79a2515b.mp4","durationSec":1201.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e1e46f700702a10","etag":"347d7c6babefd6abc341b425b9842c90","kichThuoc":188636586,"giay":1201,"goc":1796269053654,"tron":true,"noiDung":"2dc546f84725bd5e"},
       "parts": [
         {"t":5.1,"den":104.05,"ten":"Phần 1 · Chào bạn · SDN302 Bài 5.2 · Đã có CORS, server vẫn chạy"},
         {"t":104.05,"den":206.05,"ten":"Phần 1 · Luồng token · Đăng nhập và requireAuth"},
@@ -1451,7 +1451,7 @@
         {"t":1190.29,"vi":"Chương sáu: tích hợp React và triển khai."}
       ]
     },
-    "sdn302-6-1-react-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/06-01-noi-react-trien-khai-cfd03c0f.mp4","durationSec":863.46,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-6-1-react-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/06-01-noi-react-trien-khai-cfd03c0f.mp4","durationSec":863.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"df6e59c40a068359","etag":"7842dfe7e41bdf5b80c42663b2a0d6a7","kichThuoc":151064331,"giay":869,"goc":1796267494117,"noiDung":"53df7a3c57163cea"},
       "parts": [
         {"t":0,"den":107.65,"ten":"Chào bạn · SDN302 Bài 6.1 · Failed to fetch"},
         {"t":107.65,"den":202.5,"ten":"Cả vòng · Gọi API từ React"},
@@ -1593,7 +1593,7 @@
         {"t":856.1,"vi":"Tiếp theo: checklist project, sáu cổng phải qua trước khi nộp."}
       ]
     },
-    "sdn302-7-1-exam-question-bank": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/07-on-thi-ngan-hang-cau-hoi/07-01-dinh-dang-thi-snippet-6bea487d.mp4","durationSec":829.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sdn302-7-1-exam-question-bank": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/07-on-thi-ngan-hang-cau-hoi/07-01-dinh-dang-thi-snippet-6bea487d.mp4","durationSec":829.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3b97945c41171b5c","etag":"cb4a21be0c1ced66b9ab4ffe9374bd80","kichThuoc":160604640,"giay":835,"goc":1795640854874,"noiDung":"11daeb230623d85a"},
       "parts": [
         {"t":0,"den":99.51,"ten":"Chào bạn · SDN302 Bài 7.1 · Hai trăm, mà lưu âm năm"},
         {"t":99.51,"den":210.68,"ten":"Năm thành phần, hai cổng"},
@@ -1684,7 +1684,7 @@
         {"t":822.34,"vi":"Chương tám: NestJS, Hono và aggregation pipeline."}
       ]
     },
-    "sdn302-8-1-nestjs-hono": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/08-01-nestjs-hono-aggregation-tron-72aa6139.mp4","durationSec":1363.97,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-8-1-nestjs-hono": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/08-01-nestjs-hono-aggregation-tron-72aa6139.mp4","durationSec":1363.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3dda7e11ea684b3","etag":"6b283129b09e4c875f4a936ac103d5bc","kichThuoc":244905522,"giay":1364,"goc":1796525220958,"tron":true,"noiDung":"eec8940bea40fd94"},
       "parts": [
         {"t":5.1,"den":114.9,"ten":"Phần 1 · Chào bạn · SDN302 Bài 8.1 · Khởi động xanh, request đầu 500"},
         {"t":114.9,"den":212.65,"ten":"Phần 1 · Vì sao cần thêm một framework · Một API, ba framework"},
@@ -1926,7 +1926,7 @@
         {"t":1351.74,"vi":"Bài sau: 8.2, gia cố API cho production."}
       ]
     },
-    "sdn302-8-2-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/08-02-gia-co-production-8109a676.mp4","durationSec":855.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sdn302-8-2-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/08-02-gia-co-production-8109a676.mp4","durationSec":855.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2dbf1c58241dc289","etag":"7959fd73f90dd9484913720ef3e45d9b","kichThuoc":165261940,"giay":860,"goc":1795640676068,"noiDung":"6023155e678699a8"},
       "parts": [
         {"t":0,"den":106.34,"ten":"Chào bạn · SDN302 Bài 8.2"},
         {"t":106.34,"den":209.17,"ten":"Bản trước: một project chạy được"},
@@ -2030,7 +2030,7 @@
         {"t":845.01,"vi":"Vậy là hết môn SDN302. Còn quiz chương tám, rồi bạn sẵn sàng cho project và kỳ thi."}
       ]
     },
-    "sdn302-chong-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-05-chon-de-tai-va-mat-diem-22d22d4c.mp4","durationSec":611.85,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-chong-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-05-chon-de-tai-va-mat-diem-22d22d4c.mp4","durationSec":611.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4aa2414d2ef77b13","etag":"02eee0977be352ffcb3852d863a88cb4","kichThuoc":101149790,"giay":617,"goc":1796155454700,"noiDung":"0e8753694a39ffae"},
       "parts": [
         {"t":0,"den":99.23,"ten":"Chào bạn · SDN302 Bài 0.5 · Chạy được mà vẫn mất điểm"},
         {"t":99.23,"den":177.85,"ten":"Project tốt trông thế nào · Rubric sáu phép thử"},
@@ -2133,7 +2133,7 @@
         {"t":601.76,"vi":"Bài sau, mình viết app Express đầu tiên, tách route bằng Router, và chạy thật Express Generator."}
       ]
     },
-    "sdn302-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-sdn302-2f2ef194.mp4","durationSec":736.89,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-sdn302-2f2ef194.mp4","durationSec":736.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bd0d2b530739bd63","etag":"a4a053db56cdb6c5e47c7c6adb3965b8","kichThuoc":113794235,"giay":742,"goc":1796155415834,"noiDung":"0989cbccc3ab2286"},
       "parts": [
         {"t":0,"den":114.99,"ten":"Chào bạn · môn SDN302 · Sau cú bấm, chuyện gì xảy ra"},
         {"t":114.99,"den":201.63,"ten":"Từ FER202 sang SDN302 · Một request đi qua server"},
@@ -2262,7 +2262,7 @@
         {"t":728.33,"vi":"Bài sau, mình chọn đề tài project cho đúng cỡ, và xem bảy kiểu mất điểm hay gặp nhất."}
       ]
     },
-    "sdn302-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-03-cai-dat-moi-truong-98d6367b.mp4","durationSec":566.74,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-03-cai-dat-moi-truong-98d6367b.mp4","durationSec":566.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"45087e854363d54c","etag":"1622cfbb253dfca32c83d720452fb810","kichThuoc":77737671,"giay":572,"goc":1796148519488,"noiDung":"182a99096bdad548"},
       "parts": [
         {"t":0,"den":102.91,"ten":"Chào bạn · Node.js Bài 0.3 · Ví dụ: hai dự án, hai bản Node"},
         {"t":102.91,"den":217.06,"ten":"Chọn bản nào: LTS · macOS và Linux: nvm"},
@@ -2363,7 +2363,7 @@
         {"t":559.66,"vi":"Bài sau, mình xem dự án Notes API sẽ theo bạn suốt khoá học."}
       ]
     },
-    "sdn302-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-sdn302-2f2ef194.mp4","durationSec":736.89,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-sdn302-2f2ef194.mp4","durationSec":736.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bd0d2b530739bd63","etag":"a4a053db56cdb6c5e47c7c6adb3965b8","kichThuoc":113794235,"giay":742,"goc":1796155415834,"noiDung":"0989cbccc3ab2286"},
       "parts": [
         {"t":0,"den":114.99,"ten":"Chào bạn · môn SDN302 · Sau cú bấm, chuyện gì xảy ra"},
         {"t":114.99,"den":201.63,"ten":"Từ FER202 sang SDN302 · Một request đi qua server"},
@@ -2492,7 +2492,7 @@
         {"t":728.33,"vi":"Bài sau, mình chọn đề tài project cho đúng cỡ, và xem bảy kiểu mất điểm hay gặp nhất."}
       ]
     },
-    "sdn302-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-02-final-exam-6e542aa7.mp4","durationSec":542.03,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-02-final-exam-6e542aa7.mp4","durationSec":542.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e6254172ee53f995","etag":"a9300adf43eeecb77eec5280f3758d40","kichThuoc":43343627,"giay":547,"goc":1797122282384,"noiDung":"686fc5550217c55f"},
       "parts": [
         {"t":0,"den":112.38,"ten":"Chào bạn · SDN302 · Final Exam · Thuộc định nghĩa vẫn bí"},
         {"t":112.38,"den":235.12,"ten":"8 CLO (1): Node, Express, Generator, MongoDB"},
@@ -2579,7 +2579,7 @@
         {"t":532.94,"vi":"Bài sau là dự án cuối khoá LabFlow API, nơi bạn ghép mọi thứ lại. Hẹn gặp bạn!"}
       ]
     },
-    "sdn302-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-01-practical-exam-8b6998cf.mp4","durationSec":546.43,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/09-cac-bai-thi/09-01-practical-exam-8b6998cf.mp4","durationSec":546.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"682eccc6a3828bea","etag":"9ffe1a95fbac9c12f59b7b0f47aee5ea","kichThuoc":56084235,"giay":552,"goc":1797120931518,"noiDung":"5438d6331242ac1b"},
       "parts": [
         {"t":0,"den":110.29,"ten":"Chào bạn · SDN302 · Practical Exam"},
         {"t":110.29,"den":208.58,"ten":"Hai cổng: một mình làm trượt · 85 phút thực tế đòi gì"},
@@ -2664,7 +2664,7 @@
         {"t":543.44,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "sdn302-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-sdn302-2f2ef194.mp4","durationSec":736.89,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-sdn302-2f2ef194.mp4","durationSec":736.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bd0d2b530739bd63","etag":"a4a053db56cdb6c5e47c7c6adb3965b8","kichThuoc":113794235,"giay":742,"goc":1796155415834,"noiDung":"0989cbccc3ab2286"},
       "parts": [
         {"t":0,"den":114.99,"ten":"Chào bạn · môn SDN302 · Sau cú bấm, chuyện gì xảy ra"},
         {"t":114.99,"den":201.63,"ten":"Từ FER202 sang SDN302 · Một request đi qua server"},
@@ -2793,7 +2793,7 @@
         {"t":728.33,"vi":"Bài sau, mình chọn đề tài project cho đúng cỡ, và xem bảy kiểu mất điểm hay gặp nhất."}
       ]
     },
-    "sdn302-goc-0-course-intro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/G00-01-course-introduction-14588455.mp4","durationSec":461.92,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-0-course-intro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/G00-01-course-introduction-14588455.mp4","durationSec":461.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10fd3eb94bf2f065","etag":"dce8c50ea97dc829498d2846da175c37","kichThuoc":54517896,"giay":467,"goc":1796267144202,"noiDung":"7c62181f445b7111"},
       "parts": [
         {"t":0,"den":103.62,"ten":"Chào bạn · SDN302 · Slide 1–2: tên môn, vì sao học"},
         {"t":103.62,"den":211.06,"ten":"Slide 5–7: mô tả môn · Slide 8–9: kế hoạch và tài liệu"},
@@ -2868,7 +2868,7 @@
         {"t":455.72,"vi":"Giờ hãy cài công cụ, rồi làm phần luyện tập của bài ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-1-1-back-end": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/G01-01-back-end-development-089eebb7.mp4","durationSec":399.44,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-1-1-back-end": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/G01-01-back-end-development-089eebb7.mp4","durationSec":399.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68f8d892687bbbae","etag":"6c0ab4261844497971475f2b271f051f","kichThuoc":56469499,"giay":405,"goc":1796271049802,"noiDung":"d4e2dfc211747e27"},
       "parts": [
         {"t":0,"den":87.58,"ten":"Chào bạn · Slot 1.1 · Slide 1–2: mục tiêu buổi học"},
         {"t":87.58,"den":193.62,"ten":"Slide 3–4: front-end và back-end"},
@@ -2930,7 +2930,7 @@
         {"t":394.79,"vi":"Giờ hãy làm phần luyện tập của bài ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-1-2-nodejs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/01-nen-tang-nodejs/G01-02-nodejs-tron-affadb92.mp4","durationSec":1760.75,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-1-2-nodejs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/01-nen-tang-nodejs/G01-02-nodejs-tron-affadb92.mp4","durationSec":1760.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"58ccb3c8ddb0b4c0","etag":"3b52fab30948f43662657d24a16bd735","kichThuoc":202510480,"giay":1761,"goc":1796522340795,"tron":true,"noiDung":"e6e31863d5f9af6a"},
       "parts": [
         {"t":5.1,"den":106.54,"ten":"Phần 1 · Chào bạn · Slot 1.2 · Slide 1–2: mục tiêu"},
         {"t":106.54,"den":212.32,"ten":"Phần 1 · Slide 4: năm đặc điểm"},
@@ -3197,7 +3197,7 @@
         {"t":1750.83,"vi":"Giờ hãy làm phần luyện tập của bài ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-11-https": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G11-https-tron-85c5bef8.mp4","durationSec":936.24,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-11-https": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G11-https-tron-85c5bef8.mp4","durationSec":936.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"49f98fa51dd3da66","etag":"eceeb5905a5fb420f772c283d4e72f95","kichThuoc":102262169,"giay":936,"goc":1796524603543,"tron":true,"noiDung":"8bd5dfa364381b3d"},
       "parts": [
         {"t":5.1,"den":85.67,"ten":"Phần 1 · Chào bạn · Slot 11 HTTPS (1/2) · Slide 1–3: HTTPS là gì"},
         {"t":85.67,"den":180.93,"ten":"Phần 1 · Slide 4: bắt tay HTTPS 4 giai đoạn"},
@@ -3319,7 +3319,7 @@
         {"t":928.82,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "sdn302-goc-12-upload-download": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G12-upload-tron-8f3de63b.mp4","durationSec":918.44,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-12-upload-download": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G12-upload-tron-8f3de63b.mp4","durationSec":918.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c9f3152ccceb3f5d","etag":"0c2bd73aa36a18e91a155c0f374b82d5","kichThuoc":93343488,"giay":918,"goc":1795709901976,"tron":true,"noiDung":"6dd3011d379d6ffa"},
       "parts": [
         {"t":5.1,"den":128.42,"ten":"Phần 1 · Chào bạn · Slot 12 Upload (1/2) · Slide 1–3: upload là gì"},
         {"t":128.42,"den":227.41,"ten":"Phần 1 · Mô phỏng: luồng upload một tệp · Slide 7–8: uploadRoutes.js"},
@@ -3430,7 +3430,7 @@
         {"t":910.96,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "sdn302-goc-13-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G13-cors-ba8c09f7.mp4","durationSec":481.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sdn302-goc-13-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G13-cors-ba8c09f7.mp4","durationSec":481.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bdad64d987a3112f","etag":"296d05ae396170220d895bc169a2eca4","kichThuoc":51361637,"giay":487,"goc":1795640319683,"noiDung":"ac864108b4df6bfe"},
       "parts": [
         {"t":0,"den":90.65,"ten":"Chào bạn · Slot 13 CORS · Slide 1–3: CORS là gì"},
         {"t":90.65,"den":188.28,"ten":"Slide 4: bốn header Access-Control"},
@@ -3481,7 +3481,7 @@
         {"t":469.65,"vi":"Vậy là hết chuỗi RESTful. Phần sau chuyển hướng: Backend as a Service, dựng backend mà không tự viết server. Hẹn gặp lại bạn."}
       ]
     },
-    "sdn302-goc-15-16-baas": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/G15-16-baas-tron-18cca740.mp4","durationSec":1339.61,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-15-16-baas": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/G15-16-baas-tron-18cca740.mp4","durationSec":1339.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a3a0aa7672f44512","etag":"b3cfdc95f79a89263e971ee6f78c9055","kichThuoc":151077589,"giay":1340,"goc":1796524871592,"tron":true,"noiDung":"847023c2bdbde0f9"},
       "parts": [
         {"t":5.1,"den":130.21,"ten":"Phần 1 · Chào bạn · Slot 15–16 BaaS (1/3)"},
         {"t":130.21,"den":219.41,"ten":"Phần 1 · Mô phỏng: tự dựng vs BaaS · Slide 6–7: vì sao dùng BaaS"},
@@ -3659,7 +3659,7 @@
         {"t":1332.17,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "sdn302-goc-17-19-nestjs-hono": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/G17-19-nest-tron-c72ff875.mp4","durationSec":1371.93,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-17-19-nestjs-hono": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/08-nestjs-hono-production/G17-19-nest-tron-c72ff875.mp4","durationSec":1371.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8ef092ef9aa63ef9","etag":"4391d1496ae40d681377354e3e325d18","kichThuoc":148781080,"giay":1372,"goc":1797099606247,"tron":true,"noiDung":"991db0e9b01c0273"},
       "parts": [
         {"t":5.1,"den":133.33,"ten":"Phần 1 · Chào bạn · Slot 17–19 (1/3) NestJS · Slide 1–3: NestJS là gì"},
         {"t":133.33,"den":229.26,"ten":"Phần 1 · Mô phỏng: kiến trúc NestJS · Slide 6–8: CLI & NestFactory"},
@@ -3831,7 +3831,7 @@
         {"t":1364.68,"vi":"Hẹn gặp lại."}
       ]
     },
-    "sdn302-goc-2-1-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/01-nen-tang-nodejs/G01-03-using-api-tron-ae0e2dab.mp4","durationSec":1098.62,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-2-1-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/01-nen-tang-nodejs/G01-03-using-api-tron-ae0e2dab.mp4","durationSec":1098.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f270538372f8a84e","etag":"8b85f77c5729cc7e2a2fcbb96b3a6e1a","kichThuoc":135624983,"giay":1099,"goc":1796522744426,"tron":true,"noiDung":"c809995d94dd49c1"},
       "parts": [
         {"t":5.1,"den":97.35,"ten":"Phần 1 · Chào bạn · Slot 2.1 · Slide 1–2: mục tiêu"},
         {"t":97.35,"den":189.79,"ten":"Phần 1 · Slide 5: API là gì · Minh hoạ: thực đơn nhà hàng"},
@@ -4006,7 +4006,7 @@
         {"t":1088.71,"vi":"Giờ hãy làm phần luyện tập của bài ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-2-2-node-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/01-nen-tang-nodejs/G01-04-node-http-tron-f134da58.mp4","durationSec":2781.29,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-2-2-node-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/01-nen-tang-nodejs/G01-04-node-http-tron-f134da58.mp4","durationSec":2781.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b160c0bfbec0ba40","etag":"70791c358ab47d201fb0501ff2d3c2e2","kichThuoc":298916642,"giay":2781,"goc":1796522938671,"tron":true,"noiDung":"b9ffac7ec9e6debf"},
       "parts": [
         {"t":5.1,"den":80.29,"ten":"Phần 1 · Chào bạn · Slot 2.2 phần 1 · Slide 1–2: sáu mục tiêu"},
         {"t":80.29,"den":183.47,"ten":"Phần 1 · Slide 3–4: HTTP là gì, các phiên bản"},
@@ -4474,7 +4474,7 @@
         {"t":2771.38,"vi":"Giờ hãy làm phần luyện tập của bài ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-3-1-expressjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/02-express-routing-middleware/G02-01-expressjs-tron-dc20fc25.mp4","durationSec":1696.28,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-3-1-expressjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/02-express-routing-middleware/G02-01-expressjs-tron-dc20fc25.mp4","durationSec":1696.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8f073cb2e44384dd","etag":"92dfb70ce4fc7d342ed8c952beb5f868","kichThuoc":194709471,"giay":1696,"goc":1796523470760,"tron":true,"noiDung":"2d9e3709e7133fc9"},
       "parts": [
         {"t":5.1,"den":103.59,"ten":"Phần 1 · Chào bạn · Slot 3.1 phần 1 · Slide 1–2: bìa và mục tiêu"},
         {"t":103.59,"den":228.89,"ten":"Phần 1 · Slide 4: vì sao Express (nửa code) · Slide 5: cấu trúc dự án"},
@@ -4752,7 +4752,7 @@
         {"t":1687.7,"vi":"Giờ làm phần luyện tập dưới video nhé."}
       ]
     },
-    "sdn302-goc-3-2-nosql-mongodb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G03-01-nosql-mongodb-tron-913f32a5.mp4","durationSec":1849.47,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-3-2-nosql-mongodb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G03-01-nosql-mongodb-tron-913f32a5.mp4","durationSec":1849.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"243a3650102e2c5b","etag":"142b9c825aef22ac570a320f4513af70","kichThuoc":216793308,"giay":1849,"goc":1797098761438,"tron":true,"noiDung":"0885308454489917"},
       "parts": [
         {"t":5.1,"den":117.67,"ten":"Phần 1 · Chào bạn · Slot 3.2 phần 1 · Slide 1–2: bìa và 6 mục tiêu"},
         {"t":117.67,"den":216.71,"ten":"Phần 1 · Slide 5–6: vì sao serialize, NoSQL là gì"},
@@ -5065,7 +5065,7 @@
         {"t":1841.08,"vi":"Luyện tập ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-3-3-node-mongodb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G03-05-nodejs-mongodb-tron-4beb079d.mp4","durationSec":1944.75,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-3-3-node-mongodb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G03-05-nodejs-mongodb-tron-4beb079d.mp4","durationSec":1944.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6845f5e614961c0b","etag":"4da0751e6d6acc4083fd3b2579781986","kichThuoc":231979828,"giay":1945,"goc":1797099120852,"tron":true,"noiDung":"b9b66a2aaa7b139e"},
       "parts": [
         {"t":5.1,"den":115.26,"ten":"Phần 1 · Chào bạn · Slot 3.3 phần 1 · Slide 1–2: mục tiêu"},
         {"t":115.26,"den":194.66,"ten":"Phần 1 · Slide 5–6: ba bước kết nối · Mô phỏng: vòng đời một kết nối"},
@@ -5369,7 +5369,7 @@
         {"t":1936.47,"vi":"Luyện tập ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-4-1-mongoose": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G04-01-mongoose-tron-eea2a823.mp4","durationSec":1467.26,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-4-1-mongoose": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G04-01-mongoose-tron-eea2a823.mp4","durationSec":1467.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"664df9671203de14","etag":"a63c60942b96410fa92a99a01a1d1c41","kichThuoc":167155589,"giay":1467,"goc":1797099276883,"tron":true,"noiDung":"2e68cf28908a7383"},
       "parts": [
         {"t":5.1,"den":115.94,"ten":"Phần 1 · Chào bạn · Slot 4.1 phần 1 · Slide 3–4: Mongoose là ODM"},
         {"t":115.94,"den":204.26,"ten":"Phần 1 · Slide 6: vì sao cần Mongoose · Slide 7–8: cài đặt & cấu hình"},
@@ -5594,7 +5594,7 @@
         {"t":1458.44,"vi":"Luyện tập ngay dưới video nhé."}
       ]
     },
-    "sdn302-goc-5-1-population": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G05-01-population-tron-6aaea430.mp4","durationSec":843.54,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-5-1-population": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/03-mongodb-mongoose/G05-01-population-tron-6aaea430.mp4","durationSec":843.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7661476788d4e8ba","etag":"c264a2141090f696ff6608294578d528","kichThuoc":88888201,"giay":844,"goc":1796526369334,"tron":true,"noiDung":"52cb3551107a2168"},
       "parts": [
         {"t":5.1,"den":114.05,"ten":"Phần 1 · Chào bạn · Slot 5.1 population (1/2)"},
         {"t":114.05,"den":206.72,"ten":"Phần 1 · Slide 6–8: cơ chế ref & populate()"},
@@ -5716,7 +5716,7 @@
         {"t":833.48,"vi":"Hết Slot năm chấm một, luyện tập ngay dưới video."}
       ]
     },
-    "sdn302-goc-6-restful-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/G06-restful-api-tron-5f0f52d7.mp4","durationSec":829.38,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-6-restful-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/G06-restful-api-tron-5f0f52d7.mp4","durationSec":829.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4f80f0ab31425278","etag":"8c945c095a783841becd68f196c88a81","kichThuoc":96118822,"giay":829,"goc":1796526567963,"tron":true,"noiDung":"1a6ff072a071eba8"},
       "parts": [
         {"t":5.1,"den":114.52,"ten":"Phần 1 · Chào bạn · Slot 6 RESTful API (1/2)"},
         {"t":114.52,"den":207.77,"ten":"Phần 1 · Slide 6–7: 6 ràng buộc & luật thực hành"},
@@ -5834,7 +5834,7 @@
         {"t":811.55,"vi":"Slot sau là EJS: template engine để server tự render HTML, chính là chữ View của MVC. Nhớ luyện tập dưới video."}
       ]
     },
-    "sdn302-goc-7-ejs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/G07-ejs-tron-b99a070c.mp4","durationSec":868.84,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-7-ejs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/G07-ejs-tron-b99a070c.mp4","durationSec":868.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5e08cc4b7f876721","etag":"ae1e8f1b3d450f25b24551a445738c6b","kichThuoc":97050848,"giay":869,"goc":1796526808808,"tron":true,"noiDung":"0c0c0955ae3be542"},
       "parts": [
         {"t":5.1,"den":80.57,"ten":"Phần 1 · Chào bạn · Slot 7 EJS (1/2)"},
         {"t":80.57,"den":185.26,"ten":"Phần 1 · Slide 5–6: template engine · cấu hình"},
@@ -5955,7 +5955,7 @@
         {"t":861.56,"vi":"Hẹn gặp lại."}
       ]
     },
-    "sdn302-goc-8-handlebars": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/G08-handlebars-tron-6c6ff10b.mp4","durationSec":830.51,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-8-handlebars": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/04-rest-api-mvc-templating/G08-handlebars-tron-6c6ff10b.mp4","durationSec":830.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14a700eaefa1678f","etag":"05c5d66d0f3faa6b1c78178fb44f6d1a","kichThuoc":82356123,"giay":831,"goc":1796523751123,"tron":true,"noiDung":"5cfd567127feccf9"},
       "parts": [
         {"t":5.1,"den":87.45,"ten":"Phần 1 · Chào bạn · Slot 8 Handlebars (1/2)"},
         {"t":87.45,"den":173.63,"ten":"Phần 1 · Slide 4–5: tính năng · vì sao dùng"},
@@ -6076,7 +6076,7 @@
         {"t":823.22,"vi":"Hẹn gặp lại."}
       ]
     },
-    "sdn302-goc-9-10-auth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G0910-auth-tron-479533b0.mp4","durationSec":2366.38,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-goc-9-10-auth": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/05-xac-thuc-bao-mat/G0910-auth-tron-479533b0.mp4","durationSec":2366.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"acbebfc63e727ec4","etag":"fd3d1b1fea05bc2e32296d0a41fde681","kichThuoc":265496450,"giay":2366,"goc":1796523913753,"tron":true,"noiDung":"1a7775a03bf2cbff"},
       "parts": [
         {"t":5.1,"den":92.57,"ten":"Phần 1 · Chào bạn · Slot 9–10 Xác thực (1/5)"},
         {"t":92.57,"den":191.08,"ten":"Phần 1 · Slide 5–7: kỹ thuật · mã hoá vs băm"},
@@ -6382,7 +6382,7 @@
         {"t":2358.92,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "sdn302-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-05-chon-de-tai-va-mat-diem-22d22d4c.mp4","durationSec":611.85,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/00-gioi-thieu-huong-dan-hoc/00-05-chon-de-tai-va-mat-diem-22d22d4c.mp4","durationSec":611.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4aa2414d2ef77b13","etag":"02eee0977be352ffcb3852d863a88cb4","kichThuoc":101149790,"giay":617,"goc":1796155454700,"noiDung":"0e8753694a39ffae"},
       "parts": [
         {"t":0,"den":99.23,"ten":"Chào bạn · SDN302 Bài 0.5 · Chạy được mà vẫn mất điểm"},
         {"t":99.23,"den":177.85,"ten":"Project tốt trông thế nào · Rubric sáu phép thử"},
@@ -6485,7 +6485,7 @@
         {"t":601.76,"vi":"Bài sau, mình viết app Express đầu tiên, tách route bằng Router, và chạy thật Express Generator."}
       ]
     },
-    "sdn302-project-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/06-02-checklist-project-40f13be6.mp4","durationSec":729.57,"nguonCau":"srt","nguonPhan":"canh",
+    "sdn302-project-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/server-side-development-nodejs-express-mongodb/06-tich-hop-react-trien-khai/06-02-checklist-project-40f13be6.mp4","durationSec":729.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a04a686ba6060de5","etag":"34199cefd490a7d412f3511e0cf1f0ee","kichThuoc":133673208,"giay":735,"goc":1796267823546,"noiDung":"7f11be3f0fb1f92b"},
       "parts": [
         {"t":0,"den":94.33,"ten":"Chào bạn · Mốc project · Chạy được, mà không trên sáu"},
         {"t":94.33,"den":175.31,"ten":"Sáu cổng, sáu chuẩn đầu ra · Dự án mẫu Book Club API"},

@@ -2,7 +2,7 @@
   "courseSlug": "discrete-mathematics",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "mad101-1-1-logic-menh-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/01-logic-chung-minh/01-01-logic-menh-de-14b558dd.mp4","durationSec":633.05,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-1-1-logic-menh-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/01-logic-chung-minh/01-01-logic-menh-de-14b558dd.mp4","durationSec":633.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c817fb89943daf3f","etag":"16f9fe433e411e0fb57b272b6cc32232","kichThuoc":51244406,"giay":638,"goc":1794901881594,"noiDung":"ed70c4ad8dbb36c0"},
       "parts": [
         {"t":0,"den":94.75,"ten":"Mở đầu · bài này học gì"},
         {"t":94.75,"den":189.86,"ten":"Câu hỏi và câu ra lệnh cũng không…"},
@@ -143,7 +143,7 @@
         {"t":627.99,"vi":"Ta rút gọn biểu thức bằng luật, thay vì lập bảng."}
       ]
     },
-    "mad101-1-2-tuong-duong-vi-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/01-logic-chung-minh/01-02-tuong-duong-logic-vi-tu-ee578f45.mp4","durationSec":580.07,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-1-2-tuong-duong-vi-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/01-logic-chung-minh/01-02-tuong-duong-logic-vi-tu-ee578f45.mp4","durationSec":580.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1248a55c37037b27","etag":"81ec65f8e63f2466f747bedfae13ff44","kichThuoc":46907003,"giay":585,"goc":1794902986409,"noiDung":"fa86198d0854c058"},
       "parts": [
         {"t":0,"den":140.6,"ten":"Mở đầu · bài này học gì"},
         {"t":140.6,"den":225.09,"ten":"Bẫy đề: phương án chỉ phủ định từng…"},
@@ -278,7 +278,7 @@
         {"t":572.5,"vi":"Hết Chương 1. Bài sau sang Chương 2: slide trường về tập hợp, buổi 9."}
       ]
     },
-    "mad101-2-1-tap-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-01-tap-hop-phep-toan-b24bdaff.mp4","durationSec":619.57,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-2-1-tap-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-01-tap-hop-phep-toan-b24bdaff.mp4","durationSec":619.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6b92da4d003c49a8","etag":"3ae1e94dd93c9431b44c3a352b5fd78c","kichThuoc":50200965,"giay":625,"goc":1794999890875,"noiDung":"33b8fac27f13f6f2"},
       "parts": [
         {"t":0,"den":175.37,"ten":"Mở đầu · bài này học gì"},
         {"t":175.37,"den":274.68,"ten":"Giờ ta đếm cho đúng"},
@@ -395,7 +395,7 @@
         {"t":610.74,"vi":"Bài sau là bài 2.2: hàm và dãy, với hàm băm, mã hóa, và các tổng hay gặp."}
       ]
     },
-    "mad101-2-2-ham-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-02-ham-day-tong-a5ae8d95.mp4","durationSec":723.63,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-2-2-ham-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-02-ham-day-tong-a5ae8d95.mp4","durationSec":723.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ad1bad38318e7f56","etag":"e120225e83153b0b7d5cbe001d90ab33","kichThuoc":57110947,"giay":729,"goc":1795001895366,"noiDung":"ba3292739e71fa91"},
       "parts": [
         {"t":0,"den":178.81,"ten":"Mở đầu · bài này học gì"},
         {"t":178.81,"den":296.87,"ten":"Khi chương trình cho kết quả khác nhau…"},
@@ -533,7 +533,7 @@
         {"t":714.54,"vi":"Hết Chương 2. Bài sau sang Chương 3: slide trường về thuật toán, buổi 19."}
       ]
     },
-    "mad101-3-1-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-01-big-o-96f92538.mp4","durationSec":746.12,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-3-1-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-01-big-o-96f92538.mp4","durationSec":746.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"157edbb26b1107c5","etag":"53aba9c91d66e035e6cf7c4d6b014411","kichThuoc":59667323,"giay":751,"goc":1795004312065,"noiDung":"157877094fc8f2b2"},
       "parts": [
         {"t":0,"den":181.92,"ten":"Mở đầu · bài này học gì"},
         {"t":181.92,"den":297.4,"ten":"Với n bằng bốn nghìn không trăm chín…"},
@@ -689,7 +689,7 @@
         {"t":738.15,"vi":"Hết Chương 3. Bài sau sang Chương 4: phép chia và số học mô-đun trong đời thật."}
       ]
     },
-    "mad101-4-1-so-hoc-mo-dun": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/04-so-hoc/04-01-so-hoc-mo-dun-03f21276.mp4","durationSec":924.14,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-4-1-so-hoc-mo-dun": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/04-so-hoc/04-01-so-hoc-mo-dun-03f21276.mp4","durationSec":924.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"240285ccb90229f8","etag":"d53bef35fd1ceb940404ee29752457b7","kichThuoc":74023149,"giay":929,"goc":1795009581215,"noiDung":"97ec8463601ade9c"},
       "parts": [
         {"t":0,"den":113.13,"ten":"Mở đầu · bài này học gì"},
         {"t":113.13,"den":195.19,"ten":"Bẫy đề thi"},
@@ -856,7 +856,7 @@
         {"t":915.74,"vi":"Hết Chương 4. Bài sau sang Chương 5: slide trường về quy nạp và đệ quy."}
       ]
     },
-    "mad101-5-1-quy-nap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/05-quy-nap-de-quy/05-01-quy-nap-5d5b1efb.mp4","durationSec":890.6,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-5-1-quy-nap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/05-quy-nap-de-quy/05-01-quy-nap-5d5b1efb.mp4","durationSec":890.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7a2e0ff6f818adc8","etag":"ec89b7ab1014a220d7316a3605d1cac1","kichThuoc":69734531,"giay":896,"goc":1795008492837,"noiDung":"cdb9c0edeb80abcf"},
       "parts": [
         {"t":0,"den":151.11,"ten":"Mở đầu · bài này học gì"},
         {"t":151.11,"den":290.31,"ten":"Ví dụ đầu của bài web"},
@@ -1015,7 +1015,7 @@
         {"t":881.9,"vi":"Hết Chương 5. Bài sau sang Chương 6: slide trường về các nguyên lý đếm cơ bản."}
       ]
     },
-    "mad101-6-1-dem-to-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/06-dem-to-hop/06-01-dem-to-hop-b1747c85.mp4","durationSec":803.93,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-6-1-dem-to-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/06-dem-to-hop/06-01-dem-to-hop-b1747c85.mp4","durationSec":803.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4cddd8d080013c2d","etag":"678b934add0705bac25e8531bfaf76d2","kichThuoc":66761714,"giay":809,"goc":1795014472621,"noiDung":"4972fd78cbb25347"},
       "parts": [
         {"t":0,"den":84.97,"ten":"Mở đầu · bài này học gì"},
         {"t":84.97,"den":173.72,"ten":"Ví dụ: thực đơn có 3 món gà…"},
@@ -1170,7 +1170,7 @@
         {"t":795.05,"vi":"Hết Chương 6. Bài sau sang Chương 7: slide trường về đồ thị và mô hình đồ thị."}
       ]
     },
-    "mad101-7-1-do-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/07-do-thi/07-01-do-thi-duong-di-ngan-nhat-b97cf12d.mp4","durationSec":876.86,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-7-1-do-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/07-do-thi/07-01-do-thi-duong-di-ngan-nhat-b97cf12d.mp4","durationSec":876.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"974db238a298297c","etag":"365ca36de6bb09586b192f484a6a2f8f","kichThuoc":80604714,"giay":882,"goc":1796772671844,"noiDung":"a954efd34c8077ca"},
       "parts": [
         {"t":0,"den":87.56,"ten":"Bài 7.1 · Đồ thị & đường đi ngắn nhất"},
         {"t":87.56,"den":223.08,"ten":"Mô hình các kết nối · đỉnh, cạnh, bậc"},
@@ -1294,7 +1294,7 @@
         {"t":867.94,"vi":"Bài sau ta sang Chương 8 về cây và cây khung: chính là đồ thị liên thông gọn nhất với đúng n trừ một cạnh."}
       ]
     },
-    "mad101-8-1-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/08-cay/08-01-cay-va-cay-khung-cb730285.mp4","durationSec":745.51,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-8-1-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/08-cay/08-01-cay-va-cay-khung-cb730285.mp4","durationSec":745.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"af2c59a03cc98f1d","etag":"1118d7e46f41e893ab97c34b0a4d1630","kichThuoc":69175846,"giay":751,"goc":1797183319918,"noiDung":"663729d63bce3ff0"},
       "parts": [
         {"t":0,"den":85.9,"ten":"Bài 8.1 · Cây & cây khung"},
         {"t":85.9,"den":205.64,"ten":"Cây là gì · ba tính chất vàng"},
@@ -1412,7 +1412,7 @@
         {"t":736.37,"vi":"Bài sau là bài nâng cao N1.1: nhìn lại toàn bộ toán rời rạc nằm ở đâu trong mã phần mềm thực tế."}
       ]
     },
-    "mad101-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-8-clo-4c1344fe.mp4","durationSec":785,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-8-clo-4c1344fe.mp4","durationSec":785,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"92f344009076157c","etag":"6beffc26df64cdf9bc48e456b5041143","kichThuoc":74305556,"giay":790,"goc":1796732011523,"noiDung":"c0d25b611486b92c"},
       "parts": [
         {"t":0,"den":87.22,"ten":"Bài 0.3 · 8 Chuẩn đầu ra (CLO)"},
         {"t":87.22,"den":208.33,"ten":"8 CLO khớp từng chương · checklist ôn thi"},
@@ -1536,7 +1536,7 @@
         {"t":775.42,"vi":"Bài sau, ta chính thức bước vào Chương 1, chạm tay vào CLO1 với slide logic mệnh đề của trường."}
       ]
     },
-    "mad101-d0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-05-bat-dau-tai-day-mad101-a1a0b647.mp4","durationSec":1664.11,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-05-bat-dau-tai-day-mad101-a1a0b647.mp4","durationSec":1664.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ed93684c3ebaa5a5","etag":"9791e1738a5cb1ad48394d38402bafb7","kichThuoc":160570037,"giay":1669,"goc":1796713725221,"noiDung":"171b23d95a81f175"},
       "parts": [
         {"t":0,"den":161.26,"ten":"Chào bạn · Bài 0.5 MAD101"},
         {"t":161.26,"den":286.79,"ten":"Ba tầng kiến thức & Bảy mốc lịch sử"},
@@ -1761,7 +1761,7 @@
         {"t":1654.35,"vi":"Làm xong bốn bước thực hành ngay dưới bài giảng này rồi mình sang Bài 1.3: mệnh đề, phép nối và bảng chân trị nhé."}
       ]
     },
-    "mad101-d2-3-tap-hop-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-03-tap-hop-di-sau-68f67e4c.mp4","durationSec":1079.52,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d2-3-tap-hop-di-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-03-tap-hop-di-sau-68f67e4c.mp4","durationSec":1079.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e098004cefc8d8e8","etag":"fa15edcdd57c6095b152b64ac98b63de","kichThuoc":105843918,"giay":1085,"goc":1796715624817,"noiDung":"b16d4bedb5b06e6e"},
       "parts": [
         {"t":0,"den":87.96,"ten":"Bài 2.3 · Tập hợp đi sâu · Hai lỗi tập hợp khi đi thực tập"},
         {"t":87.96,"den":197.24,"ten":"Định nghĩa, 2 cách viết & 7 tập số chuẩn"},
@@ -1910,7 +1910,7 @@
         {"t":1069.47,"vi":"Bài sau là bài 2.4: toàn bộ phép toán tập hợp, sơ đồ Venn, đẳng thức tập hợp và phép toán bit trên chuỗi bit."}
       ]
     },
-    "mad101-d2-4-phep-toan-tap-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-04-phep-toan-tap-hop-5cc8098a.mp4","durationSec":1185.43,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d2-4-phep-toan-tap-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-04-phep-toan-tap-hop-5cc8098a.mp4","durationSec":1185.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"32fc280d86c34f63","etag":"bc83aacd5923a8c74906b99bf9053c2f","kichThuoc":109438506,"giay":1191,"goc":1796774772286,"noiDung":"accfea40a4d74faf"},
       "parts": [
         {"t":0,"den":80.1,"ten":"Bài 2.4 · Phép toán tập hợp"},
         {"t":80.1,"den":164.8,"ten":"Năm phép toán cốt lõi & 2 CLB FPTU"},
@@ -2097,7 +2097,7 @@
         {"t":1181.81,"vi":"Hẹn gặp bạn ở bài sau!"}
       ]
     },
-    "mad101-d2-5-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-05-ham-don-anh-toan-anh-song-anh-ebcb9fca.mp4","durationSec":1513.54,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d2-5-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-05-ham-don-anh-toan-anh-song-anh-ebcb9fca.mp4","durationSec":1513.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6f9a52f867e00dd","etag":"f3ca6138c5a5dba8ce3cc5f04a0046b7","kichThuoc":136153737,"giay":1519,"goc":1796800997508,"noiDung":"f9590d82ef4510fc"},
       "parts": [
         {"t":0,"den":88.52,"ten":"Bài 2.5 · Hàm số · Một lỗi hàm làm lộ hoá đơn"},
         {"t":88.52,"den":202.06,"ten":"Hàm là gì · 5 thành phần"},
@@ -2348,7 +2348,7 @@
         {"t":1504.24,"vi":"Bài tiếp theo là bài 2.6 về dãy số và tổng xích ma, nơi mỗi dãy chính là hàm từ tập N."}
       ]
     },
-    "mad101-d2-6-day-va-tong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-06-day-va-tong-8a18bd67.mp4","durationSec":1382.29,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d2-6-day-va-tong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-06-day-va-tong-8a18bd67.mp4","durationSec":1382.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"880de078a1d0f423","etag":"3e0f2923d562e7b94d569dbed5e697eb","kichThuoc":122720199,"giay":1388,"goc":1796801963503,"noiDung":"a5b1c9eccb926a70"},
       "parts": [
         {"t":0,"den":88.55,"ten":"Bài 2.6 · Dãy và tổng · Vòng lặp nhỏ làm treo dịch vụ thật"},
         {"t":88.55,"den":180.59,"ten":"Dãy là gì · 4 bước tìm công thức"},
@@ -2542,7 +2542,7 @@
         {"t":1373.36,"vi":"Bài sau là bài 2.7: bài tập tổng hợp Chương 2 và Mốc dự án hai, hẹn gặp bạn ở bài sau."}
       ]
     },
-    "mad101-d3-2-thuat-toan-ma-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-02-thuat-toan-ma-gia-b9ba8c83.mp4","durationSec":1611.85,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d3-2-thuat-toan-ma-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-02-thuat-toan-ma-gia-b9ba8c83.mp4","durationSec":1611.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b9b3004a5fbcfed1","etag":"a0e3cf2cdabfc3e21bd3059ad152dd8d","kichThuoc":147665731,"giay":1617,"goc":1796771628000,"noiDung":"219836b3c6fee079"},
       "parts": [
         {"t":0,"den":88.96,"ten":"Bài 3.2 · Thuật toán bằng mã giả"},
         {"t":88.96,"den":180.95,"ten":"7 tính chất Rosen & 5 quy trình kiểm thử"},
@@ -2781,7 +2781,7 @@
         {"t":1600.25,"vi":"Bài sau là bài 3.3: chuyển những con số đếm hôm nay thành chứng minh Big-O, Big-Omega và Big-Theta bằng cặp chứng cứ C và k."}
       ]
     },
-    "mad101-d3-3-big-o-omega-theta": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-03-big-o-omega-theta-7cd69e59.mp4","durationSec":1553.5,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d3-3-big-o-omega-theta": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-03-big-o-omega-theta-7cd69e59.mp4","durationSec":1553.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6e67b4f1490e923a","etag":"799e1abd61ad487492a5cfc43e485aff","kichThuoc":146448227,"giay":1559,"goc":1797182289181,"noiDung":"e07d58d8089bd78e"},
       "parts": [
         {"t":0,"den":102.2,"ten":"Bài 3.3 · Sự tăng của hàm · Nhỏ thì thắng, lớn thì sập"},
         {"t":102.2,"den":194.54,"ten":"Định nghĩa Big-O & cặp chứng cứ (C, k)"},
@@ -3007,7 +3007,7 @@
         {"t":1543.12,"vi":"Hẹn gặp bạn ở bài 3.4: dùng Big-O, Big-Omega và Big-Theta để đo độ phức tạp vòng lặp và thuật toán."}
       ]
     },
-    "mad101-d3-4-do-phuc-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-04-do-phuc-tap-thuat-toan-d611ccaa.mp4","durationSec":1301.23,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-d3-4-do-phuc-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-04-do-phuc-tap-thuat-toan-d611ccaa.mp4","durationSec":1301.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3a31d52adcb2204","etag":"83b2e09d98214c4ea733b120b48e8688","kichThuoc":123509636,"giay":1306,"goc":1796810833426,"noiDung":"55952841b7f5d0a2"},
       "parts": [
         {"t":0,"den":105.76,"ten":"Bài 3.4 · Độ phức tạp thuật toán"},
         {"t":105.76,"den":210.61,"ten":"Đếm vòng lặp · năm công thức & bốn dáng"},
@@ -3211,7 +3211,7 @@
         {"t":1291.56,"vi":"Bài sau là bài 3.5: bài tập Chương 3 và mốc dự án ba, nơi bạn ghép toàn bộ Chương 3 vào thực hành thật."}
       ]
     },
-    "mad101-flm-b001": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/01-logic-chung-minh/01-00-session-1-slide-chuong-1-logic-6dac2161.mp4","durationSec":1960.55,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-flm-b001": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/01-logic-chung-minh/01-00-session-1-slide-chuong-1-logic-6dac2161.mp4","durationSec":1960.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"56a009d7dd0ac2c3","etag":"9c22dec2166cdd99ace7b0d6238d53e4","kichThuoc":211143877,"giay":1966,"goc":1794900820531,"noiDung":"f9d642dda66879c5"},
       "parts": [
         {"t":0,"den":131.29,"ten":"Mở đầu · bài này học gì"},
         {"t":131.29,"den":306.29,"ten":"Ví dụ trên slide hỏi"},
@@ -3646,7 +3646,7 @@
         {"t":1953.45,"vi":"Bài sau, bài khái niệm 1.1 trên web, luyện thêm logic mệnh đề với nhiều bài tập hơn."}
       ]
     },
-    "mad101-flm-b009": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-00-session-9-slide-chuong-2-tap-hop-ham-851c1bcb.mp4","durationSec":1860.21,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-flm-b009": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/02-tap-hop-ham-day/02-00-session-9-slide-chuong-2-tap-hop-ham-851c1bcb.mp4","durationSec":1860.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"24d899f9e7e2e214","etag":"349e75e4acf9ef89d83744ab45ba0eea","kichThuoc":179623808,"giay":1865,"goc":1795000712385,"noiDung":"e2061df6b56afa6a"},
       "parts": [
         {"t":0,"den":129.7,"ten":"Mở đầu · bài này học gì"},
         {"t":129.7,"den":301.98,"ten":"Ví dụ một"},
@@ -4020,7 +4020,7 @@
         {"t":1851.89,"vi":"Bài sau, bài khái niệm 2.1 trên web, luyện thêm tập hợp với bao hàm loại trừ và truy vấn SQL."}
       ]
     },
-    "mad101-flm-b015": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/06-dem-to-hop/06-00a-session-15-slide-chuong-5-dem-b709f625.mp4","durationSec":1028.73,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-flm-b015": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/06-dem-to-hop/06-00a-session-15-slide-chuong-5-dem-b709f625.mp4","durationSec":1028.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5041dd7b7f96357f","etag":"4113ee9292e0ee6bb4201d18aec2e5be","kichThuoc":101776610,"giay":1034,"goc":1795013483115,"noiDung":"fe1bcb77ed4cd983"},
       "parts": [
         {"t":0,"den":165.43,"ten":"Mở đầu · bài này học gì"},
         {"t":165.43,"den":278.41,"ten":"Ví dụ một là việc chọn đại diện…"},
@@ -4224,7 +4224,7 @@
         {"t":1022.86,"vi":"Sau đó bài khái niệm 6.1 học chỉnh hợp, tổ hợp và chuồng bồ câu."}
       ]
     },
-    "mad101-flm-b019": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-00-session-19-slide-chuong-3-thuat-toan-so-nguyen-f681ac0f.mp4","durationSec":2440.97,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-flm-b019": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/03-thuat-toan-big-o/03-00-session-19-slide-chuong-3-thuat-toan-so-nguyen-f681ac0f.mp4","durationSec":2440.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"67a19b0ee42d2a40","etag":"9a75cf653294519ec7c25f1982146289","kichThuoc":276709157,"giay":2446,"goc":1795009830197,"noiDung":"b2378597bc3d2541"},
       "parts": [
         {"t":0,"den":96.5,"ten":"Mở đầu · bài này học gì"},
         {"t":96.5,"den":235.94,"ten":"Ví dụ của slide"},
@@ -4687,7 +4687,7 @@
         {"t":2432.07,"vi":"Bài sau, bài khái niệm 3.1 trên web, luyện sâu Big-O. Rồi tới bài 4.1 về số học mô-đun."}
       ]
     },
-    "mad101-flm-b055": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/06-dem-to-hop/06-00b-session-55-slide-chuong-7-truy-hoi-7e234bb9.mp4","durationSec":1174.86,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-flm-b055": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/06-dem-to-hop/06-00b-session-55-slide-chuong-7-truy-hoi-7e234bb9.mp4","durationSec":1174.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"682d9951d2cdf7d7","etag":"a8f12edddd7d22b2c24097c042d066dc","kichThuoc":117388075,"giay":1180,"goc":1795031190784,"noiDung":"954d05c152bae317"},
       "parts": [
         {"t":0,"den":106.34,"ten":"Mở đầu · bài này học gì"},
         {"t":106.34,"den":282.52,"ten":"Câu hỏi: sau ba mươi năm"},
@@ -4903,7 +4903,7 @@
         {"t":1166.61,"vi":"Bài sau là bài khái niệm 6.1: chỉnh hợp, tổ hợp, tam giác Pascal và nguyên lý chuồng bồ câu."}
       ]
     },
-    "mad101-flm-slide-d04": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/05-quy-nap-de-quy/05-00-slide-chuong-4-quy-nap-de-quy-97c0c7bb.mp4","durationSec":1767.87,"nguonCau":"srt","nguonPhan":"cau",
+    "mad101-flm-slide-d04": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/05-quy-nap-de-quy/05-00-slide-chuong-4-quy-nap-de-quy-97c0c7bb.mp4","durationSec":1767.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bbce932d52569511","etag":"c8399576977b061641fc52434f1fb2a0","kichThuoc":186657991,"giay":1773,"goc":1795012368466,"noiDung":"a5f6685949fa1956"},
       "parts": [
         {"t":0,"den":130.27,"ten":"Mở đầu · bài này học gì"},
         {"t":130.27,"den":231.14,"ten":"Bước một, bước cơ sở"},
@@ -5262,7 +5262,7 @@
         {"t":1761.28,"vi":"Bài sau là bài khái niệm 5.1 trên web, luyện thêm quy nạp và hàm đệ quy."}
       ]
     },
-    "mad101-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-mad101-301233ea.mp4","durationSec":555.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "mad101-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-mad101-301233ea.mp4","durationSec":555.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"64d0cd0516ed6e97","etag":"bbe8be5aa51a4e30eae03d3bed2d60b5","kichThuoc":47808404,"giay":561,"goc":1794894286903,"noiDung":"c77c7ca866d34514"},
       "parts": [
         {"t":0,"den":95.41,"ten":"Chào bạn · MAD101 · Một chữ \"lớn hơn\" làm treo cả loạt máy"},
         {"t":95.41,"den":185.03,"ten":"Rời rạc là gì · khác MAE101 ra sao"},
@@ -5355,7 +5355,7 @@
         {"t":548.73,"vi":"Bài sau, mình đi từng khung slide Chương 1 của trường: logic mệnh đề."}
       ]
     },
-    "mad101-n1-1-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/09-nang-cao/09-01-moi-chu-de-xuat-hien-o-dau-trong-cs-98e693da.mp4","durationSec":715.51,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-n1-1-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/09-nang-cao/09-01-moi-chu-de-xuat-hien-o-dau-trong-cs-98e693da.mp4","durationSec":715.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5326503d88605c58","etag":"cef511bf6bde3bd84ffef48cd917fcbe","kichThuoc":73524912,"giay":721,"goc":1796816921289,"noiDung":"98c96a91bccb041d"},
       "parts": [
         {"t":0,"den":83.27,"ten":"Bài N1.1 · Toàn cảnh MAD101"},
         {"t":83.27,"den":181.58,"ten":"Logic → điều kiện, mạch, kiểm chứng"},
@@ -5469,7 +5469,7 @@
         {"t":705.23,"vi":"Chúc bạn thi đạt điểm thật cao, và hẹn gặp bạn ở CSD201, DBI202 cùng các môn kế tiếp."}
       ]
     },
-    "mad101-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-cach-hoc-f67c7ede.mp4","durationSec":689.78,"nguonCau":"srt","nguonPhan":"canh",
+    "mad101-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/discrete-mathematics/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-cach-hoc-f67c7ede.mp4","durationSec":689.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9e72d765b93383d","etag":"435d19b4371e7d9418bd576eeb5a93a0","kichThuoc":66763338,"giay":695,"goc":1797163153153,"noiDung":"84084094d0b836b7"},
       "parts": [
         {"t":0,"den":126.62,"ten":"Bài 0.4 · Tài liệu, công cụ & cách học"},
         {"t":126.62,"den":229.25,"ten":"Công cụ 1 · Bộ tạo bảng chân trị · Công cụ 2 · WolframAlpha"},

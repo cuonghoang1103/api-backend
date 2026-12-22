@@ -2,7 +2,7 @@
   "courseSlug": "front-end-web-development-with-react",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "fer202-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-fer202-4b15bf68.mp4","durationSec":453.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-fer202-4b15bf68.mp4","durationSec":453.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0dfac6df547ae431","etag":"885778397ce036373acf0fe39c8d0a34","kichThuoc":42478801,"giay":459,"goc":1795178246319,"noiDung":"3a72dc4ac3cd00bd"},
       "parts": [
         {"t":0,"den":89.14,"ten":"Chào bạn · khoá FER202"},
         {"t":89.14,"den":210.52,"ten":"Trái tim của React: UI là hàm của state"},
@@ -64,7 +64,7 @@
         {"t":444.2,"vi":"Chạy thử component React đầu tiên ngay trên trình duyệt, chưa cần cài gì, rồi hẵng sang bài mới cho chắc."}
       ]
     },
-    "fer202-0-2-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-f2ff3488.mp4","durationSec":369.53,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-0-2-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-f2ff3488.mp4","durationSec":369.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1cce6f4c6a52b381","etag":"22cdabbac9ef7898b2d77f23eba530a2","kichThuoc":30093433,"giay":375,"goc":1795179713642,"noiDung":"c0aa32e04c252908"},
       "parts": [
         {"t":0,"den":93.96,"ten":"Chào bạn · ôn nhanh bài 0.1 · Điểm cao vẫn trượt?"},
         {"t":93.95,"den":200.21,"ten":"Cấu trúc điểm: 5 cột · Hai điều kiện chặn cứng"},
@@ -118,7 +118,7 @@
         {"t":357.78,"vi":"Rồi ghé phòng thi trên web, xem thử một đề FE và một đề PE thật, để biết mình sẽ bị hỏi kiểu gì, trước khi sang bài mới."}
       ]
     },
-    "fer202-0-3-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-26cbb83a.mp4","durationSec":540.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-0-3-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-26cbb83a.mp4","durationSec":540.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3673b099db4e74d3","etag":"f9829852ed02dae12389541a66902723","kichThuoc":49415592,"giay":546,"goc":1795178712282,"noiDung":"24cdf5fbdf377007"},
       "parts": [
         {"t":0,"den":127.79,"ten":"Chào bạn · ôn nhanh bài 0.2 · Hai bạn cùng ôn thi"},
         {"t":127.79,"den":257.89,"ten":"CLO 1–3 · Nền móng · CLO 4–6 · Giao diện & tương tác"},
@@ -191,7 +191,7 @@
         {"t":532.9,"vi":"Đó là bước đầu của CLO 2 và CLO 3. Luyện xong rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-0-4-tai-lieu-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cai-dat-15fd3c74.mp4","durationSec":631.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-0-4-tai-lieu-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cai-dat-15fd3c74.mp4","durationSec":631.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bea4dd7678eb5509","etag":"5a0aa9c348cc7fbb8874f3a24a292e70","kichThuoc":47380758,"giay":637,"goc":1795178506674,"noiDung":"076a38422cc111e4"},
       "parts": [
         {"t":0,"den":128.68,"ten":"Chào bạn · ôn nhanh bài 0.3 · Buổi lab đầu tiên"},
         {"t":128.68,"den":238.1,"ten":"Bốn món đồ nghề · Hỏi phiên bản — output thật"},
@@ -272,7 +272,7 @@
         {"t":625.13,"vi":"Luyện JSX và component từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-1-1-fullstack-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-01-fullstack-va-vi-sao-react-3c04259f.mp4","durationSec":635.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-1-1-fullstack-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-01-fullstack-va-vi-sao-react-3c04259f.mp4","durationSec":635.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2fbd7aa2da39ca04","etag":"d93104088bc8ccf88a0a57ca89cafaa8","kichThuoc":53986353,"giay":641,"goc":1795179763871,"noiDung":"ddfea4d5cf444936"},
       "parts": [
         {"t":0,"den":87,"ten":"Chào bạn · ôn nhanh Nền tảng Web"},
         {"t":87,"den":218.43,"ten":"Bức tranh full-stack: hai nửa của web app"},
@@ -356,7 +356,7 @@
         {"t":626.84,"vi":"Gõ và chạy nút Like, luyện state và sự kiện từ dễ đến khó, rồi hẵng sang bài mới cho chắc."}
       ]
     },
-    "fer202-1-2-git-node-npm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-02-git-node-npm-84620180.mp4","durationSec":533.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-1-2-git-node-npm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-02-git-node-npm-84620180.mp4","durationSec":533.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"772c8650698f8357","etag":"4e68ecc7cd751e5fbec165f57ea438f8","kichThuoc":42005840,"giay":539,"goc":1795179506660,"noiDung":"943f6185c24a26ef"},
       "parts": [
         {"t":0,"den":84.47,"ten":"Chào bạn · ôn nhanh bài 1.1"},
         {"t":84.47,"den":222.97,"ten":"Git: ba vùng và vòng lặp hằng ngày"},
@@ -424,7 +424,7 @@
         {"t":521.35,"vi":"Ôn xong bộ đồ nghề rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track Git, luyện cài đặt, add, commit và remote từ dễ đến khó nhé."}
       ]
     },
-    "fer202-1-3-slot1-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-03-slide-slot1-tron-536c6e2a.mp4","durationSec":1897.05,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-1-3-slot1-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-03-slide-slot1-tron-536c6e2a.mp4","durationSec":1897.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dd95e1cf4b39218d","etag":"3d1ac21bd9f376346aed311c7fcffdb9","kichThuoc":290102760,"giay":1897,"goc":1796130149642,"tron":true,"noiDung":"7c253419a369fea7"},
       "parts": [
         {"t":5.2,"den":96.45,"ten":"Phần 1 · Ôn nhanh · What is React?"},
         {"t":96.45,"den":178.08,"ten":"Phần 1 · What is React? · React is just the view layer"},
@@ -713,7 +713,7 @@
         {"t":1880.03,"vi":"Học xong Slot 1 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track Git luyện cài đặt và commit từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-1-ex1-nodejs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-05-ex1-cai-nodejs-46701ea8.mp4","durationSec":636.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-1-ex1-nodejs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-05-ex1-cai-nodejs-46701ea8.mp4","durationSec":636.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"af42d46822ff8d4b","etag":"7562cfefbb3d5b053721654b9041335b","kichThuoc":50018393,"giay":642,"goc":1795165570552,"noiDung":"58ea6b60a530b646"},
       "parts": [
         {"t":0,"den":117.01,"ten":"Ôn nhanh bài trước · Vì sao phải cài trước tiên"},
         {"t":117.01,"den":214.56,"ten":"Chọn bản nào, cài bằng gì · Cài trên Windows"},
@@ -795,7 +795,7 @@
         {"t":624.13,"vi":"Cài xong Node rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện chạy lệnh node và npm từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-1-ex2-first-app": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-06-ex2-app-react-dau-tien-3db963b2.mp4","durationSec":629.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-1-ex2-first-app": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-06-ex2-app-react-dau-tien-3db963b2.mp4","durationSec":629.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"17f3b42e70cd34fc","etag":"5e62050d80a167863cc1e251a43c880c","kichThuoc":49401608,"giay":635,"goc":1795178512566,"noiDung":"09bdebc466da057d"},
       "parts": [
         {"t":0,"den":122.85,"ten":"Ôn nhanh bài trước · Làm xong bài này bạn có gì"},
         {"t":122.85,"den":223.13,"ten":"Chặng 1 — Tạo app bằng create-react-app · Cây thư mục dự án"},
@@ -878,7 +878,7 @@
         {"t":622.51,"vi":"Luyện sửa component App và viết JSX từ dễ đến khó, rồi hẵng sang bài mới cho chắc."}
       ]
     },
-    "fer202-1-ex3-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-07-ex3-git-push-5cc71eaa.mp4","durationSec":613.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-1-ex3-git": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-07-ex3-git-push-5cc71eaa.mp4","durationSec":613.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0330dadafb8bc050","etag":"235306e64d6581113b217743099a9ba1","kichThuoc":50926137,"giay":619,"goc":1795182024329,"noiDung":"82683912d6126090"},
       "parts": [
         {"t":0,"den":121.27,"ten":"Ôn nhanh bài trước · Vì sao cần Git"},
         {"t":121.27,"den":255.41,"ten":"Bước 1 — Cài Git & kiểm tra · Bước 2 — Git, bạn là ai?"},
@@ -957,7 +957,7 @@
         {"t":602.59,"vi":"Push được rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các lệnh Git từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-10-1-lazy-suspense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-01-lazy-suspense-61878f01.mp4","durationSec":641.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-10-1-lazy-suspense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-01-lazy-suspense-61878f01.mp4","durationSec":641.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a92897c3cef8907","etag":"d7c37dcc3a67787d4c8af3c6024dadd7","kichThuoc":48619461,"giay":647,"goc":1795187729517,"noiDung":"4954d62a15a6a96d"},
       "parts": [
         {"t":0,"den":86.72,"ten":"Chào bạn · ôn nhanh Chương 9 · Đi chợ khiêng cả kho hàng"},
         {"t":86.72,"den":188.3,"ten":"Bundle: một tệp gánh tất cả"},
@@ -1043,7 +1043,7 @@
         {"t":630.68,"vi":"Học xong lazy và Suspense rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện chia một route từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-10-2-slot15-lazy-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-02-slide-slot15-lazy-b5d561dd.mp4","durationSec":876.53,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-10-2-slot15-lazy-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-02-slide-slot15-lazy-b5d561dd.mp4","durationSec":876.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e0f58ab62473d22b","etag":"d4963f1a863e317b99ff18086a05fb7b","kichThuoc":145729633,"giay":882,"goc":1795196506163,"noiDung":"480e6237e2fb60a8"},
       "parts": [
         {"t":0,"den":113.28,"ten":"Chào bạn · ôn nhanh bài 10.1 · Slide bìa"},
         {"t":113.28,"den":196.38,"ten":"What is lazy API? · How to use React.lazy"},
@@ -1148,7 +1148,7 @@
         {"t":864.77,"vi":"Học xong slide Slot mười lăm rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện lazy và Suspense từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-10-ex23-lazy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-04-ex23-lazy-loading-3502bcc0.mp4","durationSec":614.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-10-ex23-lazy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-04-ex23-lazy-loading-3502bcc0.mp4","durationSec":614.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e055b39fa7c6eebb","etag":"4f5d773184095b5940fdcabda2ba1479","kichThuoc":47023435,"giay":620,"goc":1795861034263,"noiDung":"b32b8fd01c374e17"},
       "parts": [
         {"t":0,"den":121.63,"ten":"Chào bạn · ôn nhanh 10.1 và 10.2"},
         {"t":121.63,"den":204.78,"ten":"Tổng quan: ba tệp, hai chunk · Bước 1 — Khởi tạo project"},
@@ -1229,7 +1229,7 @@
         {"t":602.3,"vi":"Làm xong Exercise 23 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện lazy và Suspense từ dễ đến khó, rồi hẵng sang chương mới nhé."}
       ]
     },
-    "fer202-11-1-fetch-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-01-fetch-promise-async-b662ae7f.mp4","durationSec":707.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-1-fetch-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-01-fetch-promise-async-b662ae7f.mp4","durationSec":707.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c6baecdb6d0c2640","etag":"668831cc9ea0c246cc85f5f7973bcfb4","kichThuoc":59080130,"giay":713,"goc":1795188191748,"noiDung":"59a9c13d93d68b7f"},
       "parts": [
         {"t":0,"den":86.88,"ten":"Chào bạn · ôn nhanh Chương 10 · Danh sách trống rồi mới hiện"},
         {"t":86.88,"den":212.2,"ten":"Quán trà sữa: promise là cái chuông rung"},
@@ -1312,7 +1312,7 @@
         {"t":695.39,"vi":"Học xong promise và fetch rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện JavaScript bất đồng bộ từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-11-2-axios-json-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-02-axios-json-server-d8a86ac1.mp4","durationSec":750.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-2-axios-json-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-02-axios-json-server-d8a86ac1.mp4","durationSec":750.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"647a3b5c81c5b4cb","etag":"e65e0532a29bd20463c6d9cccd90f977","kichThuoc":59145634,"giay":756,"goc":1795189315251,"noiDung":"9b845e199d080798"},
       "parts": [
         {"t":0,"den":80.75,"ten":"Chào bạn · ôn nhanh bài 11.1 · Back-end chưa xong thì sao?"},
         {"t":80.75,"den":159.93,"ten":"json-server: API giả từ một tệp"},
@@ -1399,7 +1399,7 @@
         {"t":738.98,"vi":"Học xong Axios rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gọi API trong React từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-11-3-slot18-http-rest-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-03-slide-slot18-http-rest-985f7339.mp4","durationSec":1073.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-3-slot18-http-rest-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-03-slide-slot18-http-rest-985f7339.mp4","durationSec":1073.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"751af318db8f9c35","etag":"b774f77cb7ccbb95cc927d5c8b048c2d","kichThuoc":142022301,"giay":1079,"goc":1795188636773,"noiDung":"062441f20213c06f"},
       "parts": [
         {"t":0,"den":86.83,"ten":"Chào bạn · ôn nhanh bài 11.2 · Client-Server Communication"},
         {"t":86.83,"den":187.43,"ten":"Client and Server · Communication is asynchronous"},
@@ -1533,7 +1533,7 @@
         {"t":1063.67,"vi":"Bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gọi API trong React từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-11-4-slot19-fetch-axios-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-04-slide-slot19-fetch-axios-650122a1.mp4","durationSec":940.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-4-slot19-fetch-axios-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-04-slide-slot19-fetch-axios-650122a1.mp4","durationSec":940.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"03588f79c936ee7c","etag":"27d04e9a640f936b989535119c8cf99a","kichThuoc":144274203,"giay":946,"goc":1795190991559,"noiDung":"5664a39036b715d2"},
       "parts": [
         {"t":0,"den":87.86,"ten":"Chào bạn · ôn nhanh Slot 18 · Fetching and Caching Data"},
         {"t":87.86,"den":178.93,"ten":"Promise and Async/Await · Promise Example"},
@@ -1642,7 +1642,7 @@
         {"t":930.98,"vi":"Bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gọi API trong React từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-11-5-form-env-delete-bulk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-07-form-env-xoa-hang-loat-c521c9b5.mp4","durationSec":1219.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-5-form-env-delete-bulk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-07-form-env-xoa-hang-loat-c521c9b5.mp4","durationSec":1219.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7efc8140254710bf","etag":"ee22fa25b94a0d3f94152b1695db0cba","kichThuoc":119137676,"giay":1224,"goc":1795179944462,"noiDung":"824c86b249fa8888"},
       "parts": [
         {"t":0,"den":90.76,"ten":"Chào bạn · nửa ghi dữ liệu"},
         {"t":90.76,"den":173.53,"ten":"1. Một object state, một hàm onChange"},
@@ -1797,7 +1797,7 @@
         {"t":1207.41,"vi":"Bài sau là quiz Chương 11. Trước đó, bạn mở Code Lab ngay dưới bài giảng, tự gõ lại một đề PE nhé."}
       ]
     },
-    "fer202-11-ex26-json-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-05-ex26-json-server-544905e5.mp4","durationSec":672.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-ex26-json-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-05-ex26-json-server-544905e5.mp4","durationSec":672.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dd878881a017ca9c","etag":"26479adf45dda1f320a63aa3195e4d5e","kichThuoc":49778656,"giay":678,"goc":1795189077306,"noiDung":"cd53ae4f8d52648c"},
       "parts": [
         {"t":0,"den":83.25,"ten":"Chào bạn · ôn nhanh Slot 18, 19 · Server trong vài phút"},
         {"t":83.25,"den":168,"ten":"Đọc đề của trường · Tổng quan: thư mục và luồng dữ liệu"},
@@ -1878,7 +1878,7 @@
         {"t":660.33,"vi":"Học xong dựng server rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gọi API trong React từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-11-ex27-axios": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-06-ex27-axios-aa89e93f.mp4","durationSec":625.46,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-11-ex27-axios": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-06-ex27-axios-aa89e93f.mp4","durationSec":625.46,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f313e56049bb408a","etag":"d4f2c2a034b031bba37c6a414ff5705a","kichThuoc":50563398,"giay":631,"goc":1795189021083,"noiDung":"66927be9c98ab101"},
       "parts": [
         {"t":0,"den":123.07,"ten":"Chào bạn · ôn nhanh Exercise 26 · Từ server tới danh sách"},
         {"t":123.07,"den":208.18,"ten":"Tổng quan: luồng dữ liệu · Tạo dự án React và cài axios"},
@@ -1952,7 +1952,7 @@
         {"t":613.19,"vi":"Học xong Axios rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gọi API trong React từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-12-1-redux-toolkit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-01-flux-redux-toolkit-50d1c858.mp4","durationSec":638.53,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-12-1-redux-toolkit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-01-flux-redux-toolkit-50d1c858.mp4","durationSec":638.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f841ebe44484a24e","etag":"5ecb0ad6b307b7f0a450c237ec20deea","kichThuoc":48864567,"giay":644,"goc":1795188206670,"noiDung":"700e380343db5f0e"},
       "parts": [
         {"t":0,"den":100.98,"ten":"Chào bạn · ôn nhanh Chương 11 · Giỏ hàng cần ở mọi nơi"},
         {"t":100.98,"den":210.7,"ten":"Flux: dữ liệu chảy một chiều"},
@@ -2030,7 +2030,7 @@
         {"t":624.82,"vi":"Học xong Redux Toolkit cơ bản rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện slice, selector và dispatch từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-2-thunk-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-02-combine-reducer-thunk-67aafeee.mp4","durationSec":584.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-12-2-thunk-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-02-combine-reducer-thunk-67aafeee.mp4","durationSec":584.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fe5afbb9f0332840","etag":"fcd3545ac63476b96d874e9191e0e010","kichThuoc":47405815,"giay":589,"goc":1795188723729,"noiDung":"850c1ed7b55ae582"},
       "parts": [
         {"t":0,"den":83.36,"ten":"Chào bạn · ôn nhanh bài 12.1"},
         {"t":83.36,"den":192.68,"ten":"Nhiều slice, một store · Reducer phải thuần và đồng bộ"},
@@ -2098,7 +2098,7 @@
         {"t":572.59,"vi":"Học xong async thunk rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện thunk và middleware từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-3-slot16-redux-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-03-slide-slot16-17-redux-5893dfb7.mp4","durationSec":1546.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-12-3-slot16-redux-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-03-slide-slot16-17-redux-5893dfb7.mp4","durationSec":1546.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6b7c4cc101ce8087","etag":"98765dcbdb2060d0f4658775b02972ff","kichThuoc":222303388,"giay":1552,"goc":1795195426694,"noiDung":"f0757ae120530f32"},
       "parts": [
         {"t":0,"den":91.91,"ten":"Chào bạn · ôn nhanh bài 12.2"},
         {"t":91.91,"den":172.47,"ten":"Model-View-Controller Framework · Design Patterns"},
@@ -2261,7 +2261,7 @@
         {"t":1533.63,"vi":"Xem hết slide rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện slice, selector, dispatch và thunk từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-ex24-intro-redux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-04-ex24-gioi-thieu-redux-433044bf.mp4","durationSec":522.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-12-ex24-intro-redux": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-04-ex24-gioi-thieu-redux-433044bf.mp4","durationSec":522.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c1aa53c7a5fee8c9","etag":"341b7a49f945970f50d5f4f2eb1b0917","kichThuoc":40490269,"giay":528,"goc":1795187979502,"noiDung":"35b580680434f4da"},
       "parts": [
         {"t":0,"den":115.56,"ten":"Chào bạn · ôn nhanh Chương 12 · Kết quả cuối bài"},
         {"t":115.56,"den":191.69,"ten":"Tổng quan: sáu tệp, một luồng · Bước 1 — Khởi tạo dự án"},
@@ -2331,7 +2331,7 @@
         {"t":510.25,"vi":"Làm xong bộ đếm Redux rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện slice, selector và dispatch từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-12-ex25-redux-thunk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-05-ex25-redux-thunk-52d0bd7c.mp4","durationSec":597.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-12-ex25-redux-thunk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-05-ex25-redux-thunk-52d0bd7c.mp4","durationSec":597.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d43baba09fd07592","etag":"c62ea75f65f591144c888cb4bf29c8f0","kichThuoc":46546677,"giay":603,"goc":1795188960173,"noiDung":"056a290b3126a0d4"},
       "parts": [
         {"t":0,"den":81.41,"ten":"Chào bạn · ôn nhanh Exercise 24 · Kết quả cuối bài"},
         {"t":81.41,"den":181.44,"ten":"Đọc đề: thunk + logger · Tổng quan: đường đi của một thunk"},
@@ -2407,7 +2407,7 @@
         {"t":586.28,"vi":"Làm xong thunk rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện thunk và middleware từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-2-1-es6-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-01-es6-co-ban-baff54db.mp4","durationSec":601.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-2-1-es6-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-01-es6-co-ban-baff54db.mp4","durationSec":601.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"744790142239d4d9","etag":"05ea769305d4b2de9c19fdec00302aa4","kichThuoc":48298196,"giay":607,"goc":1795182083826,"noiDung":"034a25b9c1e57bc4"},
       "parts": [
         {"t":0,"den":91.05,"ten":"Chào bạn · ôn nhanh Chương 1"},
         {"t":91.05,"den":170.99,"ten":"let, const và var: phạm vi khối"},
@@ -2481,7 +2481,7 @@
         {"t":588.74,"vi":"Ôn xong ES6 cơ bản rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track JavaScript, luyện phần ES6 từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-2-2-destructuring-spread-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-02-destructuring-spread-module-4da27bf6.mp4","durationSec":593.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-2-2-destructuring-spread-modules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-02-destructuring-spread-module-4da27bf6.mp4","durationSec":593.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"eb0b853af1221ef6","etag":"6a94621e091b1ec9c40b7a99ab30a45f","kichThuoc":47913570,"giay":599,"goc":1795180622521,"noiDung":"c547d3c9e3e29580"},
       "parts": [
         {"t":0,"den":89.58,"ten":"Chào bạn · ôn nhanh bài 2.1 · Bấm Thêm mà màn hình đứng yên"},
         {"t":89.58,"den":216.24,"ten":"Destructuring object: mở hộp, lấy đúng ngăn"},
@@ -2556,7 +2556,7 @@
         {"t":580.47,"vi":"Học xong destructuring và spread rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track JavaScript, luyện phần ES6 từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-2-3-slot2-es6-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-03-slide-slot2-es6-tron-fc16492c.mp4","durationSec":1609.94,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-2-3-slot2-es6-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-03-slide-slot2-es6-tron-fc16492c.mp4","durationSec":1609.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4ec1cdd93aebc0fc","etag":"bdee9a00e5a0eee78529e74c004cc2c9","kichThuoc":243219887,"giay":1610,"goc":1796130920416,"tron":true,"noiDung":"477f3976a41a0635"},
       "parts": [
         {"t":5.2,"den":92.47,"ten":"Phần 1 · Ôn nhanh bài 2.2 · Getting with ES6 and Rendering with JSX"},
         {"t":92.47,"den":169.04,"ten":"Phần 1 · What is ES6? · Mô phỏng: một chuẩn, nhiều trình duyệt"},
@@ -2819,7 +2819,7 @@
         {"t":1589.79,"vi":"Xem xong Slot 2 phần hai rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track JavaScript, luyện Promise, async, await và class từ dễ đến khó, rồi hẵng sang Chương 3 nhé."}
       ]
     },
-    "fer202-3-1-jsx-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-01-jsx-co-ban-1e94a735.mp4","durationSec":538.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-3-1-jsx-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-01-jsx-co-ban-1e94a735.mp4","durationSec":538.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"789de6a46033d95c","etag":"5a8e42797865419057678944a87891e6","kichThuoc":45143195,"giay":544,"goc":1795182902870,"noiDung":"eeda72be6b30dd5c"},
       "parts": [
         {"t":0,"den":87.32,"ten":"Chào bạn · ôn nhanh bài 2.3"},
         {"t":87.32,"den":240.62,"ten":"JSX là gì? Cỗ máy biên dịch · Bốn luật JSX khác HTML"},
@@ -2887,7 +2887,7 @@
         {"t":524.69,"vi":"Học xong JSX rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện phần JSX và render danh sách từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-3-2-fragments-conditional": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-02-fragment-render-dieu-kien-1020981b.mp4","durationSec":483.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-3-2-fragments-conditional": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-02-fragment-render-dieu-kien-1020981b.mp4","durationSec":483.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23d9af98829da33c","etag":"94881641208cd2c92e412a13776c2390","kichThuoc":38744008,"giay":489,"goc":1795180726141,"noiDung":"8cb8a6c3c9069f22"},
       "parts": [
         {"t":0,"den":88.18,"ten":"Chào bạn · ôn nhanh bài 3.1 · Một component, bốn giao diện"},
         {"t":88.18,"den":169.22,"ten":"Fragment: một gốc, không thêm thẻ"},
@@ -2948,7 +2948,7 @@
         {"t":469.23,"vi":"Học xong Fragment và render có điều kiện rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện các bài render có điều kiện từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-3-3-slot3-jsx-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-03-slide-slot3-jsx-tron-66f32f6b.mp4","durationSec":1186.3,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-3-3-slot3-jsx-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-03-slide-slot3-jsx-tron-66f32f6b.mp4","durationSec":1186.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9521c109bfab8d1e","etag":"b867bc1a19f123b2c964f22f3dc28279","kichThuoc":155632732,"giay":1186,"goc":1796131683064,"tron":true,"noiDung":"ae5cecb0b479093d"},
       "parts": [
         {"t":5.2,"den":93.39,"ten":"Phần 1 · Ôn nhanh bài 3.2 · What is JSX?"},
         {"t":93.39,"den":180.09,"ten":"Phần 1 · JSX Content: Hello JSX · Mô phỏng: Hello JSX chạy thật"},
@@ -3133,7 +3133,7 @@
         {"t":1166.95,"vi":"Học xong Slot 2 và 3 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện render danh sách bằng map và key từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-3-ex4-jsx-es6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-04-ex4-jsx-es6-method-mang-28550cb9.mp4","durationSec":532.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-3-ex4-jsx-es6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-04-ex4-jsx-es6-method-mang-28550cb9.mp4","durationSec":532.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1b3bdb0198eb0c11","etag":"14efb701fa6381f3cf0d24bf4e6268d8","kichThuoc":45903631,"giay":538,"goc":1795180842095,"noiDung":"9b0ea99e271d519d"},
       "parts": [
         {"t":0,"den":120.73,"ten":"Ôn nhanh bài 3.3 · Vì sao cần method mảng?"},
         {"t":120.73,"den":199.82,"ten":"Tổng quan · Phần A — people"},
@@ -3203,7 +3203,7 @@
         {"t":518.83,"vi":"Làm xong lab này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện find, filter, reduce và map ra JSX từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-4-1-bootstrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-01-bootstrap-react-bootstrap-3432a554.mp4","durationSec":628.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-4-1-bootstrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-01-bootstrap-react-bootstrap-3432a554.mp4","durationSec":628.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f9cc01f8788d6722","etag":"338c7ac8cb89ba4d0c6baffeee8adfeb","kichThuoc":53503449,"giay":634,"goc":1795181819789,"noiDung":"054d50bdf5f3182f"},
       "parts": [
         {"t":0,"den":86.29,"ten":"Chào bạn · ôn nhanh Exercise 4"},
         {"t":86.29,"den":219.25,"ten":"Bootstrap là gì · cài vào app React"},
@@ -3284,7 +3284,7 @@
         {"t":620.11,"vi":"Muốn luyện thêm bố cục, làm bộ đề responsive của Nền tảng Web, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-4-3-slot4-bootstrap-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-02-slide-slot4-bootstrap-tron-59379f93.mp4","durationSec":2112.45,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-4-3-slot4-bootstrap-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-02-slide-slot4-bootstrap-tron-59379f93.mp4","durationSec":2112.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8ae05fe90733147","etag":"f608a80a9b704910e5c50768285d4d91","kichThuoc":317496531,"giay":2112,"goc":1796132452909,"tron":true,"noiDung":"64bdac7c4d1d8ec1"},
       "parts": [
         {"t":5.2,"den":95.2,"ten":"Phần 1 · Ôn nhanh bài 4.1"},
         {"t":95.2,"den":173.33,"ten":"Phần 1 · Front-End Web UI Frameworks"},
@@ -3605,7 +3605,7 @@
         {"t":2094.26,"vi":"Học xong bộ slide rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React luyện dàn lưới và component từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-4-4-slot7-react-bootstrap-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-10-slide-slot7-react-bootstrap-tron-c28b444b.mp4","durationSec":1354.09,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-4-4-slot7-react-bootstrap-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-10-slide-slot7-react-bootstrap-tron-c28b444b.mp4","durationSec":1354.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3aef48cf5065f042","etag":"5410a8b42c930b0329739f7c92606fc8","kichThuoc":220816808,"giay":1354,"goc":1796133350894,"tron":true,"noiDung":"0d6d15938c6f64a6"},
       "parts": [
         {"t":5.2,"den":112.82,"ten":"Phần 1 · Ôn nhanh Exercise 8 · Introduction to React-Bootstrap"},
         {"t":112.82,"den":197.81,"ten":"Phần 1 · What is React-Bootstrap?"},
@@ -3799,7 +3799,7 @@
         {"t":1335.75,"vi":"Học xong bài 4.3 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện component, props và state từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-4-ex10-react-bootstrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-12-ex10-react-bootstrap-5eaa1133.mp4","durationSec":536.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-4-ex10-react-bootstrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-12-ex10-react-bootstrap-5eaa1133.mp4","durationSec":536.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9e639027c81c6ee3","etag":"3226c2e980d26d1a31e578fff46ffe91","kichThuoc":43448581,"giay":542,"goc":1795183219973,"noiDung":"e8c79ad4f4f552e0"},
       "parts": [
         {"t":0,"den":107.63,"ten":"Ôn nhanh bài 4.3 · Một trang, bốn component"},
         {"t":107.63,"den":199.82,"ten":"Tổng quan: tệp và luồng dữ liệu · Bước 1 — Header với Navbar"},
@@ -3868,7 +3868,7 @@
         {"t":524.15,"vi":"Làm xong trang My Shop rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện ghép component với props và state từ dễ đến khó, rồi hẵng sang chương mới nhé."}
       ]
     },
-    "fer202-4-ex5-bootstrap-setup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-06-ex5-bat-dau-bootstrap-9d0a1e7f.mp4","durationSec":553.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-4-ex5-bootstrap-setup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-06-ex5-bat-dau-bootstrap-9d0a1e7f.mp4","durationSec":553.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"db2bb86430d66b62","etag":"6ba7c21a3ef3251fcdfcd2a52133e725","kichThuoc":45969753,"giay":559,"goc":1795183162406,"noiDung":"3a92644b35284c20"},
       "parts": [
         {"t":0,"den":116.25,"ten":"Ôn nhanh bài trước · Làm xong bài này bạn có gì"},
         {"t":116.25,"den":220.01,"ten":"Chặng 1 — npm install bootstrap · Chặng 2 — Trang HTML thuần"},
@@ -3940,7 +3940,7 @@
         {"t":541.52,"vi":"Làm xong lab rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React luyện JSX và className từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-4-ex6-grid-layout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-07-ex6-layout-grid-0c85c6cc.mp4","durationSec":678.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-4-ex6-grid-layout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-07-ex6-layout-grid-0c85c6cc.mp4","durationSec":678.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"21b55142a036701e","etag":"dd0f412570f2c0931726d1d88677bb71","kichThuoc":62141596,"giay":684,"goc":1795183973056,"noiDung":"1324cd2d886d219c"},
       "parts": [
         {"t":0,"den":136.46,"ten":"Ôn nhanh Exercise 5 · Một code, ba màn hình"},
         {"t":136.46,"den":258.58,"ten":"Tổng quan: tủ, tầng kệ, ngăn · Khởi tạo: Vite + Bootstrap"},
@@ -4025,7 +4025,7 @@
         {"t":666.5,"vi":"Dựng xong layout bằng lưới rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện chia cột và responsive từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-4-ex7-cards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-08-ex7-cot-the-cards-2000e097.mp4","durationSec":555.66,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-4-ex7-cards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-08-ex7-cot-the-cards-2000e097.mp4","durationSec":555.66,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d8b2219c3b8bde39","etag":"4eb72fab1a152a24e01ccfbecd929451","kichThuoc":50159775,"giay":561,"goc":1795182081794,"noiDung":"1f6e7b047445c2cc"},
       "parts": [
         {"t":0,"den":121.86,"ten":"Ôn nhanh Exercise 6 · Ba thẻ — cao bằng nhau, ảnh không méo"},
         {"t":121.86,"den":214.18,"ten":"Giải phẫu một card · Khởi tạo & dữ liệu"},
@@ -4098,7 +4098,7 @@
         {"t":544.91,"vi":"Làm xong cột thẻ rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện map danh sách thành card từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-4-ex8-form-controls": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-09-ex8-form-controls-268d5070.mp4","durationSec":657.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-4-ex8-form-controls": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-09-ex8-form-controls-268d5070.mp4","durationSec":657.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6fc34f54648468ce","etag":"8460f354bc7a1f91e5cde53b7ae24704","kichThuoc":59266960,"giay":663,"goc":1795183827772,"noiDung":"12505940baddad16"},
       "parts": [
         {"t":0,"den":144.21,"ten":"Ôn nhanh Exercise 7 · Form biết nghe lời"},
         {"t":144.21,"den":260.55,"ten":"Tổng quan: vòng controlled · Bước 1 — Khung form Bootstrap 5"},
@@ -4176,7 +4176,7 @@
         {"t":645.88,"vi":"Làm xong form đặt vé rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện ô nhập controlled từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-5-1-components-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-01-component-va-props-c1e493cb.mp4","durationSec":637.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-5-1-components-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-01-component-va-props-c1e493cb.mp4","durationSec":637.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8230c9efd08a5cee","etag":"63e1f9c7f3fd7ff420b5616f7d2e74fb","kichThuoc":53593292,"giay":642,"goc":1795185606594,"noiDung":"9f5e5d6710a89dc0"},
       "parts": [
         {"t":0,"den":89.05,"ten":"Chào bạn · ôn nhanh Exercise 10"},
         {"t":89.05,"den":168.16,"ten":"Component = hàm trả về JSX"},
@@ -4256,7 +4256,7 @@
         {"t":622.64,"vi":"Học xong component và props rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện tách component và truyền props từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-5-2-state-class-vs-function": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-02-state-class-vs-function-e7aa2931.mp4","durationSec":621.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-5-2-state-class-vs-function": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-02-state-class-vs-function-e7aa2931.mp4","durationSec":621.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2b0e5eaf211311c1","etag":"72829176716e19a6ee70079abb426859","kichThuoc":56090112,"giay":626,"goc":1795183944521,"noiDung":"fdab5c1ef4e63ef9"},
       "parts": [
         {"t":0,"den":81.76,"ten":"Chào bạn · ôn nhanh bài 5.1 · Biến tăng mà màn hình đứng im"},
         {"t":81.76,"den":219.69,"ten":"Biến thường bị xoá mỗi lần render"},
@@ -4337,7 +4337,7 @@
         {"t":606.56,"vi":"Học xong state rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện phần state với hooks như bộ đếm, nút bật tắt, từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-5-3-slot6-component-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-03-slide-slot6-component-tron-1881ae75.mp4","durationSec":1405.44,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-5-3-slot6-component-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-03-slide-slot6-component-tron-1881ae75.mp4","durationSec":1405.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2babb8146e113a42","etag":"a0f93e6188a16c794119c41255326d8e","kichThuoc":169348245,"giay":1405,"goc":1796133926856,"tron":true,"noiDung":"54d160b52a2ff1a7"},
       "parts": [
         {"t":5.1,"den":89.89,"ten":"Phần 1 · Ôn nhanh bài 5.2 · All about Components"},
         {"t":89.89,"den":191.2,"ten":"Phần 1 · What is a Component? · What is a Component? – cont’d"},
@@ -4554,7 +4554,7 @@
         {"t":1386.84,"vi":"Học xong Slot 6 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện function component, useEffect và ghép component từ dễ đến khó, rồi hẵng sang bài lab nhé."}
       ]
     },
-    "fer202-5-4-slot13-proptypes-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-07-slide-slot13-proptypes-tron-808c4300.mp4","durationSec":1097.77,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-5-4-slot13-proptypes-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-07-slide-slot13-proptypes-tron-808c4300.mp4","durationSec":1097.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f445eda7e6f10f7","etag":"38e878a6058ddf8a3a6b94175546e813","kichThuoc":179912672,"giay":1098,"goc":1796134452483,"tron":true,"noiDung":"acb5ff8cfc3a7fe8"},
       "parts": [
         {"t":5.2,"den":86.78,"ten":"Phần 1 · Ôn nhanh Exercise 11 · Validating Component Properties"},
         {"t":86.78,"den":169.93,"ten":"Phần 1 · What are PropTypes? · Mô phỏng: trạm soát props"},
@@ -4729,7 +4729,7 @@
         {"t":1081.31,"vi":"Học xong Slot 13 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện khai kiểu cho props từ dễ đến khó, rồi hẵng sang bài lab nhé."}
       ]
     },
-    "fer202-5-ex11-component-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-06-ex11-component-2-6b781e3b.mp4","durationSec":588.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-5-ex11-component-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-06-ex11-component-2-6b781e3b.mp4","durationSec":588.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f8f10fff2a35a8b0","etag":"2491a1322082400796faee4ae49285df","kichThuoc":47693712,"giay":594,"goc":1795185111192,"noiDung":"344ae75f8febe7ff"},
       "parts": [
         {"t":0,"den":105.39,"ten":"Ôn nhanh Exercise 9 · Ba app, một công thức"},
         {"t":105.39,"den":202.16,"ten":"Tổng quan: một vòng cho cả ba · Bước 1 — TodoList"},
@@ -4803,7 +4803,7 @@
         {"t":577.09,"vi":"Làm xong ba app rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện state với mảng và danh sách từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-5-ex19-proptypes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-09-ex19-proptypes-8fb3afcf.mp4","durationSec":533.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-5-ex19-proptypes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-09-ex19-proptypes-8fb3afcf.mp4","durationSec":533.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"36093bd01122712c","etag":"ad11e0267894f0fc640f739888a6c725","kichThuoc":43557931,"giay":539,"goc":1795184936547,"noiDung":"59eceffbfd74bd6b"},
       "parts": [
         {"t":0,"den":114.77,"ten":"Ôn nhanh bài 5.4 · Làm đúng đề mà vẫn sập?"},
         {"t":114.77,"den":195.26,"ten":"Tổng quan: dữ liệu đi đâu · Bước 1 — Tạo dự án"},
@@ -4872,7 +4872,7 @@
         {"t":521.13,"vi":"Làm xong Exercise 19 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện props có kiểu và giá trị mặc định từ dễ đến khó, rồi hẵng sang chương mới nhé."}
       ]
     },
-    "fer202-5-ex9-component-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-05-ex9-component-1-16462f3a.mp4","durationSec":562.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-5-ex9-component-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-05-ex9-component-1-16462f3a.mp4","durationSec":562.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5738bfbd89ae712c","etag":"2737617c726d01eb3085d26f52425226","kichThuoc":44370885,"giay":568,"goc":1795185411125,"noiDung":"d7e94a3d3d9f2283"},
       "parts": [
         {"t":0,"den":111.04,"ten":"Ôn nhanh bài 5.3 · Năm bài, mỗi bài một bậc"},
         {"t":111.04,"den":201.99,"ten":"Tổng quan: các tệp · Bài 1 — Profile"},
@@ -4940,7 +4940,7 @@
         {"t":550.48,"vi":"Làm xong Exercise 9 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện tách component và truyền props từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-6-1-events-forms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-01-event-handler-form-11913109.mp4","durationSec":632.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-6-1-events-forms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-01-event-handler-form-11913109.mp4","durationSec":632.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"48fcaceeee6868b7","etag":"b1cf99bd3eb3e02442067e92d0a1f2c1","kichThuoc":65179023,"giay":638,"goc":1795183927143,"noiDung":"323e7a956042e618"},
       "parts": [
         {"t":0,"den":85.4,"ten":"Chào bạn · ôn nhanh Chương 5"},
         {"t":85.4,"den":206.08,"ten":"Event handler: truyền một hàm"},
@@ -5021,7 +5021,7 @@
         {"t":617.11,"vi":"Học xong sự kiện và form rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện onClick, onChange và form controlled từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-6-2-slot11-events-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-02-slide-slot11-12-su-kien-tron-b8ddb734.mp4","durationSec":1934.76,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-6-2-slot11-events-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-02-slide-slot11-12-su-kien-tron-b8ddb734.mp4","durationSec":1934.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2a0bc50193edd16a","etag":"87d24dd3825642fb884c4c1e8306b5cd","kichThuoc":286191293,"giay":1935,"goc":1796134709246,"tron":true,"noiDung":"ceebb9ce4fcc84f9"},
       "parts": [
         {"t":5.1,"den":89.84,"ten":"Phần 1 · Ôn nhanh bài 6.1 · Event Handling and Reusable Components"},
         {"t":89.84,"den":173.47,"ten":"Phần 1 · Responding to Events · Declaring event handlers"},
@@ -5319,7 +5319,7 @@
         {"t":1916.11,"vi":"Học xong phần này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện state và hàm updater từ dễ đến khó, rồi hẵng sang bài lab nhé."}
       ]
     },
-    "fer202-6-ex16-event-handling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-05-ex16-xu-ly-su-kien-764ecf03.mp4","durationSec":579.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-6-ex16-event-handling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-05-ex16-xu-ly-su-kien-764ecf03.mp4","durationSec":579.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"efac1e7d9ac9f9f0","etag":"f0c170c5c503a9c711a75d2d70e4586b","kichThuoc":48992951,"giay":585,"goc":1795185484325,"noiDung":"566c64b8a65dcb79"},
       "parts": [
         {"t":0,"den":114.36,"ten":"Ôn nhanh bài 6.2 · Bấm mà không phản hồi?"},
         {"t":114.36,"den":209.08,"ten":"Tổng quan: một cú bấm đi đâu · Bước 1 — Tạo dự án"},
@@ -5393,7 +5393,7 @@
         {"t":565.68,"vi":"Làm xong Exercise 16 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện gắn handler, preventDefault và stopPropagation từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-6-ex17-render-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-06-ex17-render-commit-f01144e0.mp4","durationSec":503.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-6-ex17-render-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-06-ex17-render-commit-f01144e0.mp4","durationSec":503.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"11c1c4ff1d195458","etag":"59e239d33fc22d8c5f3a879d4c85d7fb","kichThuoc":43048935,"giay":509,"goc":1795185389361,"noiDung":"b615908c29b148d7"},
       "parts": [
         {"t":0,"den":109.5,"ten":"Ôn nhanh Exercise 16 · Render có phải là vẽ lại trang?"},
         {"t":109.5,"den":207.51,"ten":"Tổng quan: gọi món, nấu, mang ra bàn · Bước 1 — Dựng đúng đề"},
@@ -5456,7 +5456,7 @@
         {"t":490.94,"vi":"Làm xong Exercise 17 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện đếm render và đọc Console từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-6-ex18-state-snapshot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-07-ex18-state-snapshot-3aa8d260.mp4","durationSec":529.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-6-ex18-state-snapshot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-07-ex18-state-snapshot-3aa8d260.mp4","durationSec":529.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e684b42d94272d55","etag":"e0ca3d04e4a5788715fdc02644dc0754","kichThuoc":41289869,"giay":534,"goc":1795185680218,"noiDung":"1287849fd1798440"},
       "parts": [
         {"t":0,"den":107.79,"ten":"Ôn nhanh Exercise 17 · +1 ba lần mà chỉ tăng 1?"},
         {"t":107.79,"den":229.8,"ten":"Tổng quan: hai state, ba nút · Bước 1 — SnapshotDemo"},
@@ -5525,7 +5525,7 @@
         {"t":516.39,"vi":"Làm xong Exercise 18 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện state ảnh chụp và hàm updater từ dễ đến khó, rồi hẵng sang chương mới nhé."}
       ]
     },
-    "fer202-7-1-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-01-prop-drilling-context-ef2c8e14.mp4","durationSec":602.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-7-1-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-01-prop-drilling-context-ef2c8e14.mp4","durationSec":602.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"accbe32dee9f2070","etag":"3f094978a5fd77bf1f9699f21de70dbd","kichThuoc":57111634,"giay":608,"goc":1795186467746,"noiDung":"9466cd601f8e64ac"},
       "parts": [
         {"t":0,"den":89.2,"ten":"Chào bạn · ôn nhanh Chương 6 · Chế độ tối ở tầng thứ năm"},
         {"t":89.2,"den":227.88,"ten":"Prop drilling: chuyền tay qua từng tầng · Context: ba bước"},
@@ -5600,7 +5600,7 @@
         {"t":589.31,"vi":"Học xong Context rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện createContext, Provider và useContext từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-7-2-render-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-02-children-render-props-b47c6b84.mp4","durationSec":527.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-7-2-render-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-02-children-render-props-b47c6b84.mp4","durationSec":527.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"213406b64631624a","etag":"ea4abc616b0a88873cceb2fd3191ee1b","kichThuoc":47181081,"giay":532,"goc":1795185439596,"noiDung":"eb4875010f95714c"},
       "parts": [
         {"t":0,"den":87.06,"ten":"Chào bạn · ôn nhanh bài 7.1 · Năm hộp thoại, một cái khung"},
         {"t":87.06,"den":202.36,"ten":"children: component bọc"},
@@ -5668,7 +5668,7 @@
         {"t":513.13,"vi":"Học xong component tái dùng rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện children, render props và custom hook từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-7-3-slot8-props-context-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-03-slide-slot8-props-state-tron-534bd5c2.mp4","durationSec":1443.95,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-7-3-slot8-props-context-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-03-slide-slot8-props-state-tron-534bd5c2.mp4","durationSec":1443.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"390747ae0a2559b9","etag":"3226bfbd8b4daf9e06d7746a977006d4","kichThuoc":189173773,"giay":1444,"goc":1796135498605,"tron":true,"noiDung":"833f2f0950b7fbe2"},
       "parts": [
         {"t":5.1,"den":82.28,"ten":"Phần 1 · Ôn nhanh bài 7.2 · Props, State and Context"},
         {"t":82.28,"den":170.74,"ten":"Phần 1 · State in Class Components · Mô phỏng: sửa thẳng state"},
@@ -5905,7 +5905,7 @@
         {"t":1424.79,"vi":"Học xong bài này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện container component và Context từ dễ đến khó, rồi hẵng sang Chương 8 nhé."}
       ]
     },
-    "fer202-8-1-usestate-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-01-usestate-useeffect-1e216950.mp4","durationSec":793.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-8-1-usestate-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-01-usestate-useeffect-1e216950.mp4","durationSec":793.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"79b516f6ebf9af81","etag":"11500fcb60f7a2689431c0134f3302d0","kichThuoc":70279854,"giay":799,"goc":1795185851650,"noiDung":"1fd37f21effdee13"},
       "parts": [
         {"t":0,"den":91.95,"ten":"Chào bạn · ôn nhanh Chương 7"},
         {"t":91.95,"den":186.87,"ten":"Hooks là gì · hai luật của hooks"},
@@ -6005,7 +6005,7 @@
         {"t":781.37,"vi":"Học xong useState và useEffect rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện đồng hồ và tải dữ liệu từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-2-usecontext-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-02-usecontext-usereducer-13e70d3d.mp4","durationSec":734.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-8-2-usecontext-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-02-usecontext-usereducer-13e70d3d.mp4","durationSec":734.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c7f70d6ba1da37f5","etag":"8348176b75b9a4f474d7c3bdb29ee774","kichThuoc":63574891,"giay":740,"goc":1795187097348,"noiDung":"9e58aac533dedc9e"},
       "parts": [
         {"t":0,"den":91.05,"ten":"Chào bạn · ôn nhanh bài 8.1 · Giỏ hàng: logic rải khắp nơi"},
         {"t":91.05,"den":235.5,"ten":"useContext: nhắc nhanh bài 7.1"},
@@ -6095,7 +6095,7 @@
         {"t":721.11,"vi":"Học xong useContext và useReducer rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện counter và giỏ hàng bằng reducer, từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-3-slot9-hooks-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-03-slide-slot9-10-hooks-tron-9a3c07a0.mp4","durationSec":2436.03,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-8-3-slot9-hooks-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-03-slide-slot9-10-hooks-tron-9a3c07a0.mp4","durationSec":2436.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"febd20ef7a17c3b5","etag":"fb38423f64ae45da63b940a0d3b0715f","kichThuoc":375867779,"giay":2436,"goc":1796135993981,"tron":true,"noiDung":"53f590451edae4e3"},
       "parts": [
         {"t":5.1,"den":86.41,"ten":"Phần 1 · Ôn nhanh bài 8.2 · Introducing Hooks"},
         {"t":86.41,"den":166.02,"ten":"Phần 1 · What are Hooks? · Mô phỏng: tủ ngăn kéo của component"},
@@ -6485,7 +6485,7 @@
         {"t":2417.11,"vi":"Học xong bài này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, vào track React, luyện useContext và useReducer từ dễ đến khó, rồi hẵng sang bài lab nhé."}
       ]
     },
-    "fer202-8-ex12-usestate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-06-ex12-usestate-tron-b3c9d642.mp4","durationSec":1014.04,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-8-ex12-usestate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-06-ex12-usestate-tron-b3c9d642.mp4","durationSec":1014.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d529c88fe54dfeda","etag":"4328d78bd70eff73a9822a4c4e972dbb","kichThuoc":79318385,"giay":1014,"goc":1796136812087,"tron":true,"noiDung":"10885277e19251f8"},
       "parts": [
         {"t":5.1,"den":94.06,"ten":"Phần 1 · Chào bạn · ôn nhanh useState · Đọc đề Exercise 12"},
         {"t":94.06,"den":171.42,"ten":"Phần 1 · Tổng quan: vòng quay của một lần bấm · Bài 1 — Bộ đếm"},
@@ -6649,7 +6649,7 @@
         {"t":997.32,"vi":"Làm xong Exercise 12 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useState từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex13-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-08-ex13-useeffect-tron-d1d4d931.mp4","durationSec":1077.95,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-8-ex13-useeffect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-08-ex13-useeffect-tron-d1d4d931.mp4","durationSec":1077.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1a2afc9e8772685","etag":"30357fb85148f47db660a686b9a4f60b","kichThuoc":88092602,"giay":1078,"goc":1796137152639,"tron":true,"noiDung":"ad50bf7860d7efd8"},
       "parts": [
         {"t":5.1,"den":121.68,"ten":"Phần 1 · Chào bạn · ôn nhanh useEffect · Đọc đề Exercise 13"},
         {"t":121.68,"den":216.17,"ten":"Phần 1 · Bài 1 — UserPosts từng dòng · Chạy thật: lấy dữ liệu"},
@@ -6824,7 +6824,7 @@
         {"t":1061.91,"vi":"Làm xong Exercise 13 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useEffect từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex14-usecontext": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-10-ex14-usecontext-tron-1fd4cbae.mp4","durationSec":1112.45,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-8-ex14-usecontext": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-10-ex14-usecontext-tron-1fd4cbae.mp4","durationSec":1112.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ea1560dcad1f01f","etag":"8bc18ee4eec5a64e637f5052c4a948a4","kichThuoc":94545507,"giay":1112,"goc":1796137540500,"tron":true,"noiDung":"aa247fc7c05b6ec1"},
       "parts": [
         {"t":5.1,"den":87.93,"ten":"Phần 1 · Chào bạn · ôn nhanh useContext · Đọc đề Exercise 14"},
         {"t":87.93,"den":166.41,"ten":"Phần 1 · Tổng quan: ba mảnh ghép · Bước 1 — Themes và Context"},
@@ -7003,7 +7003,7 @@
         {"t":1095.62,"vi":"Làm xong Exercise 14 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useContext từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-8-ex15-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-12-ex15-usereducer-tron-885b66aa.mp4","durationSec":1131.54,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-8-ex15-usereducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-12-ex15-usereducer-tron-885b66aa.mp4","durationSec":1131.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"41f747b8d08dac24","etag":"c0f49e41724fce1702592ed861221c84","kichThuoc":94137850,"giay":1132,"goc":1796137956821,"tron":true,"noiDung":"a7d6798951ddcbd8"},
       "parts": [
         {"t":5.1,"den":85.87,"ten":"Phần 1 · Chào bạn · ôn nhanh useReducer · Đọc đề Exercise 15"},
         {"t":85.87,"den":188.14,"ten":"Phần 1 · Tổng quan: chiếc hộp có luật · Bước 1 — Hàm counterReducer"},
@@ -7182,7 +7182,7 @@
         {"t":1114.72,"vi":"Làm xong Exercise 15 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện useReducer từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-9-1-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-01-route-param-link-59f611f4.mp4","durationSec":787.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-9-1-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-01-route-param-link-59f611f4.mp4","durationSec":787.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f20aaa80fb69444d","etag":"743b2e481f0dce9dd607f0c972911f7e","kichThuoc":62570861,"giay":792,"goc":1795185930223,"noiDung":"c35b34e6892c0357"},
       "parts": [
         {"t":0,"den":87.98,"ten":"Chào bạn · ôn nhanh Chương 8"},
         {"t":87.98,"den":206.99,"ten":"SPA: một trang, chỉ đổi phần giữa"},
@@ -7280,7 +7280,7 @@
         {"t":774.62,"vi":"Học xong route, Link và tham số rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện dựng app nhiều trang từ dễ đến khó, rồi làm quiz chương 9 cho chắc nhé."}
       ]
     },
-    "fer202-9-2-slot14-router-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-02-slide-slot14-router-tron-4cc4bdfe.mp4","durationSec":1423.89,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-9-2-slot14-router-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-02-slide-slot14-router-tron-4cc4bdfe.mp4","durationSec":1423.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6433c9754ccb2fa3","etag":"e8461b089558075eceb1846863e95b54","kichThuoc":193761246,"giay":1424,"goc":1796138310320,"tron":true,"noiDung":"5a900033aa2bb5e3"},
       "parts": [
         {"t":5.2,"den":97.47,"ten":"Phần 1 · Ôn nhanh Chương 8 & bài 9.1"},
         {"t":97.47,"den":210.82,"ten":"Phần 1 · Introduction of a Router · What is React Router?"},
@@ -7502,7 +7502,7 @@
         {"t":1405.91,"vi":"Học xong bài 9.2 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện route, tham số và Link từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-9-ex20-decoupling-routes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-04-ex20-tach-route-a92ee293.mp4","durationSec":516.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-9-ex20-decoupling-routes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-04-ex20-tach-route-a92ee293.mp4","durationSec":516.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cd41517f43e346ae","etag":"3617904eb4cee3da1e9417ab1b1d5ac6","kichThuoc":45879662,"giay":522,"goc":1795187363725,"noiDung":"282e3d0003151e4a"},
       "parts": [
         {"t":0,"den":108.99,"ten":"Chào bạn · ôn nhanh bài 9.1"},
         {"t":108.99,"den":205.12,"ten":"Tổng quan: bảng route → máy map → Routes"},
@@ -7568,7 +7568,7 @@
         {"t":504.32,"vi":"Làm xong Exercise 20 rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện khai báo và tách route từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-9-ex21-resource-ids": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-05-ex21-resource-id-33c064fe.mp4","durationSec":507.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-9-ex21-resource-ids": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-05-ex21-resource-id-33c064fe.mp4","durationSec":507.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"285b50859e20efe8","etag":"5c8726ca1cd2d707531215c12a533ad5","kichThuoc":41321404,"giay":513,"goc":1795186541986,"noiDung":"7b942fd9471a7568"},
       "parts": [
         {"t":0,"den":101.93,"ten":"Ôn nhanh Exercise 20 · Một route, ngàn trang chi tiết"},
         {"t":101.93,"den":182.74,"ten":"Tổng quan: URL đi đâu? · Bước 1 — Cài và bọc BrowserRouter"},
@@ -7635,7 +7635,7 @@
         {"t":495.83,"vi":"Làm xong trang chi tiết rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện route có tham số và useParams từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-9-ex22-optional-link": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-06-ex22-optional-link-bf87b09f.mp4","durationSec":540.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-9-ex22-optional-link": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-06-ex22-optional-link-bf87b09f.mp4","durationSec":540.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"adcaf887b9d66fd2","etag":"9bd7b82cda4c29a9cf3d648becd3bbb9","kichThuoc":42387132,"giay":545,"goc":1795186359729,"noiDung":"9f6b22be00fbf33f"},
       "parts": [
         {"t":0,"den":110.32,"ten":"Ôn nhanh Exercise 21 · Bấm link, mất hết state"},
         {"t":110.32,"den":187.5,"ten":"Tổng quan: Navbar đứng yên, ruột đổi"},
@@ -7705,7 +7705,7 @@
         {"t":527.91,"vi":"Làm xong Navbar rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện Link, NavLink và query string từ dễ đến khó, rồi hẵng sang chương mới nhé."}
       ]
     },
-    "fer202-a1-1-performance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/13-nang-cao-a1-hieu-nang/13-01-memo-usememo-usecallback-641bbd16.mp4","durationSec":533.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-a1-1-performance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/13-nang-cao-a1-hieu-nang/13-01-memo-usememo-usecallback-641bbd16.mp4","durationSec":533.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9023b5dff214d4f2","etag":"a0b00c0cb48b3eede8ad22cb4f3bc4cb","kichThuoc":41206352,"giay":539,"goc":1795187963901,"noiDung":"b930a5309ef5049f"},
       "parts": [
         {"t":0,"den":95,"ten":"Chào bạn · ôn nhanh Chương 12 · Cha đổi, cả cây sáng lên"},
         {"t":94.99,"den":212.68,"ten":"React.memo: người gác cổng · Cái bẫy: hàm mới mỗi lần"},
@@ -7768,7 +7768,7 @@
         {"t":522.87,"vi":"Học xong memo rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện memo hoá từ dễ đến khó, rồi hẵng sang bài mới cho chắc nhé."}
       ]
     },
-    "fer202-a2-1-testing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/14-nang-cao-a2-kiem-thu/14-01-jest-testing-library-3a4c488c.mp4","durationSec":597.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-a2-1-testing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/14-nang-cao-a2-kiem-thu/14-01-jest-testing-library-3a4c488c.mp4","durationSec":597.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5e9ef87650cfa758","etag":"193b26e3a66ffd486cb658e62b90499b","kichThuoc":46166583,"giay":602,"goc":1795189776060,"noiDung":"982a19e6d6b3a5fd"},
       "parts": [
         {"t":0,"den":87.01,"ten":"Chào bạn · ôn nhanh A1 · Vì sao cần test?"},
         {"t":87.01,"den":197.99,"ten":"Jest và RTL: ai làm gì? · Cài đặt Jest & RTL"},
@@ -7839,7 +7839,7 @@
         {"t":586.35,"vi":"Học xong test rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện test component từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-a3-1-typescript-nextjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-01-typescript-nextjs-11f6eaeb.mp4","durationSec":625.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-a3-1-typescript-nextjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-01-typescript-nextjs-11f6eaeb.mp4","durationSec":625.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7be30a900049115d","etag":"029e87005d8338350e8c2a9a164ca118","kichThuoc":46462405,"giay":631,"goc":1795191308016,"noiDung":"28fd539cac9b4a4d"},
       "parts": [
         {"t":0,"den":85.12,"ten":"Chào bạn · ôn nhanh A2 · Vì sao cần kiểu?"},
         {"t":85.12,"den":219.62,"ten":"Gõ kiểu cho props · Kiểu cho state và sự kiện"},
@@ -7909,7 +7909,7 @@
         {"t":614.99,"vi":"Học xong TypeScript rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện kiểu cho React từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-a3-2-slot20-nextjs-tailwind-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-02-slide-slot20-nextjs-tailwind-8d40391a.mp4","durationSec":757.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-a3-2-slot20-nextjs-tailwind-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-02-slide-slot20-nextjs-tailwind-8d40391a.mp4","durationSec":757.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"859c8ecafb95a9b9","etag":"e31d6fcfa3256af06209b6003ea57cde","kichThuoc":109031534,"giay":762,"goc":1795190382418,"noiDung":"544a63679a2e719d"},
       "parts": [
         {"t":0,"den":80.43,"ten":"Chào bạn · ôn nhanh A3.1"},
         {"t":80.43,"den":191.53,"ten":"What is Next.js? · History and Features of Next.js"},
@@ -8000,7 +8000,7 @@
         {"t":741.9,"vi":"Muốn học sâu hơn, trang này có khoá Next.js và khoá Tailwind CSS riêng. Và bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện thêm từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "fer202-fe1-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/01-fe1-sp26-b5fe-phan-1-4a64ce4b.mp4","durationSec":967.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe1-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/01-fe1-sp26-b5fe-phan-1-4a64ce4b.mp4","durationSec":967.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7f29b1b57382491e","etag":"26b980250fd82d9337373617ab732f5c","kichThuoc":91806560,"giay":973,"noiDung":"391578b93102df3c"},
       "parts": [
         {"t":0,"den":121.61,"ten":"Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":121.61,"den":230.26,"ten":"Câu 1 · Thành phần máy tính · Câu 2 · React.lazy đi với gì?"},
@@ -8108,7 +8108,7 @@
         {"t":953.91,"vi":"Bạn có thể làm lại cả đề trong Phòng thi trên web của cuongthai.com. Phần hai đi từ câu mười bốn tới câu hai mươi sáu: React Router, Redux và Hooks. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe1-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/02-fe1-sp26-b5fe-phan-2-4ea1c41c.mp4","durationSec":915.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe1-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/02-fe1-sp26-b5fe-phan-2-4ea1c41c.mp4","durationSec":915.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d1c8f15c8bafa76c","etag":"2058935d16316d8efffab9d91212959b","kichThuoc":95634869,"giay":921,"noiDung":"458dfaf4799ee36a"},
       "parts": [
         {"t":4.6,"den":128.04,"ten":"Phần 2 · câu 14–26 · Câu 14 · Route có tham số"},
         {"t":128.05,"den":263.93,"ten":"Câu 15 · Routes và Route"},
@@ -8205,7 +8205,7 @@
         {"t":903.66,"vi":"Phần ba đi từ câu hai mươi bảy tới câu bốn mươi: JSX, Bootstrap, Tailwind, sự kiện, và mở đầu Next.js. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe1-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/03-fe1-sp26-b5fe-phan-3-65e02074.mp4","durationSec":736.65,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe1-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/03-fe1-sp26-b5fe-phan-3-65e02074.mp4","durationSec":736.65,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b7ba3aa9156e06d0","etag":"df83ea1753d0025e0626db43756aef15","kichThuoc":76620307,"giay":742,"noiDung":"c715383f4a5ada94"},
       "parts": [
         {"t":4.6,"den":100.48,"ten":"Phần 3 · câu 27–40 · Câu 27 · Mục đích của React"},
         {"t":100.48,"den":177.13,"ten":"Câu 28 · Đâu KHÔNG phải tính năng React"},
@@ -8289,7 +8289,7 @@
         {"t":727.83,"vi":"Phần cuối đi từ câu bốn mươi mốt tới câu năm mươi, kèm thống kê chương và những lỗ hổng cần ôn. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe1-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/04-fe1-sp26-b5fe-phan-4-b81950b8.mp4","durationSec":708.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe1-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/04-fe1-sp26-b5fe-phan-4-b81950b8.mp4","durationSec":708.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"32a5d210dd8b51df","etag":"d425beaeb76054bf7569eeef5cf50504","kichThuoc":69908886,"giay":714,"noiDung":"35c3a3d4f834cbdc"},
       "parts": [
         {"t":4.6,"den":126.16,"ten":"Phần 4 · câu 41–50 · Câu 41 · Lợi ích của SSR"},
         {"t":126.16,"den":205.62,"ten":"Câu 42 · Kích thước ô nhập Bootstrap 5"},
@@ -8370,7 +8370,7 @@
         {"t":697.12,"vi":"Bạn có thể làm lại đề trong Phòng thi trên web của cuongthai.com. Đề tiếp theo của loạt là FE hai, SP26. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/01-fe1-sp26-b5fe-tron-d4c0964f.mp4","durationSec":3349.85,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-fe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/01-fe1-sp26-b5fe-tron-d4c0964f.mp4","durationSec":3349.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a9abbc9f4752ff60","etag":"e15535eb5d80294a3006e83838d4364b","kichThuoc":328020778,"giay":3350,"goc":1797666653120,"tron":true,"noiDung":"99ea0055507fc7f6"},
       "parts": [
         {"t":5.1,"den":122.31,"ten":"Phần 1 · Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":122.31,"den":230.96,"ten":"Phần 1 · Câu 1 · Thành phần máy tính · Câu 2 · React.lazy đi với gì?"},
@@ -8916,7 +8916,7 @@
         {"t":3337.65,"vi":"Đề tiếp theo của loạt là FE hai, SP26. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe11-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/25-fe11-su26-tron-a4ba3824.mp4","durationSec":2764.05,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-fe11-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/25-fe11-su26-tron-a4ba3824.mp4","durationSec":2764.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"16f34a603da7c565","etag":"6cfe4a5b4b6797b23e01038df9753d75","kichThuoc":286253918,"giay":2764,"goc":1797671486237,"tron":true,"noiDung":"418bf7ee4e0a7715"},
       "parts": [
         {"t":5.1,"den":107.68,"ten":"Phần 1 · Cách học phần này · Cấu trúc đề & chiến lược thời gian"},
         {"t":107.68,"den":210.31,"ten":"Phần 1 · Câu 1 · useSelector đi với hook nào để SỬA state?"},
@@ -9409,7 +9409,7 @@
         {"t":2755.83,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe2-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/05-fe2-sp26-phan-1-98aa597a.mp4","durationSec":800.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe2-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/05-fe2-sp26-phan-1-98aa597a.mp4","durationSec":800.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"517c64da87f8ba58","etag":"096602d50fd9e9b0f58c5a887d3ae541","kichThuoc":77096291,"giay":805,"noiDung":"83cdf0cdfa135ca5"},
       "parts": [
         {"t":0,"den":129.52,"ten":"Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":129.52,"den":264.65,"ten":"Câu 1 · Khi nào dùng Redux?"},
@@ -9496,7 +9496,7 @@
         {"t":785.41,"vi":"Bạn có thể làm lại cả đề trong Phòng thi trên web của cuongthai.com. Phần hai đi từ câu mười một tới câu hai mươi hai: prop validator, router, Redux, hooks. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe2-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/06-fe2-sp26-phan-2-93b6d778.mp4","durationSec":892.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe2-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/06-fe2-sp26-phan-2-93b6d778.mp4","durationSec":892.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aabde752b767d7d2","etag":"cf091f9227e27c728a0f471fb1b7a234","kichThuoc":89318479,"giay":898,"noiDung":"68826348f93229d6"},
       "parts": [
         {"t":4.6,"den":122.43,"ten":"Phần 2 · câu 11–22 · Câu 11 · Mảng có ít nhất một phần tử"},
         {"t":122.43,"den":255.02,"ten":"Câu 12 · Router để làm gì? · Câu 13 · Khai báo một route"},
@@ -9590,7 +9590,7 @@
         {"t":883.49,"vi":"Phần ba đi từ câu hai mươi ba tới câu bốn mươi, phần lớn là ôn lại những câu bạn đã gặp. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe2-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/07-fe2-sp26-phan-3-342b8096.mp4","durationSec":855.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe2-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/07-fe2-sp26-phan-3-342b8096.mp4","durationSec":855.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d47d588601d4d09e","etag":"2d34068be259a3ddde8628919479e940","kichThuoc":79987180,"giay":861,"noiDung":"4e9dae9f64d62c60"},
       "parts": [
         {"t":4.6,"den":119.92,"ten":"Phần 3 · câu 23–40 · Câu 23 · Đâu KHÔNG phải front-end"},
         {"t":119.92,"den":228.47,"ten":"Câu 25 · Mở Chrome DevTools"},
@@ -9693,7 +9693,7 @@
         {"t":847.33,"vi":"Phần cuối đi từ câu bốn mươi mốt tới câu năm mươi, kèm thống kê chương và lỗ hổng cần ôn. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe2-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/08-fe2-sp26-phan-4-73b314e2.mp4","durationSec":875.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe2-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/08-fe2-sp26-phan-4-73b314e2.mp4","durationSec":875.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a7f26069c76c43c6","etag":"04de58978c493abd30b50fd533e91374","kichThuoc":85170410,"giay":881,"noiDung":"bfda38ce95a35859"},
       "parts": [
         {"t":4.6,"den":117.58,"ten":"Phần 4 · câu 41–50 · Câu 41 · Vì sao không nên lazy quá nhiều?"},
         {"t":117.58,"den":201.66,"ten":"Câu 42 · Flux khác MVC thế nào?"},
@@ -9781,7 +9781,7 @@
         {"t":863.45,"vi":"Bạn có thể làm lại đề trong Phòng thi trên web của cuongthai.com. Đề tiếp theo của loạt là FE tám, SU25. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/05-fe2-sp26-tron-6793c6f4.mp4","durationSec":3445.25,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-fe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/05-fe2-sp26-tron-6793c6f4.mp4","durationSec":3445.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e1b0914300a1e657","etag":"78876da6b36607a975db3c3235d57432","kichThuoc":325916033,"giay":3445,"goc":1797667784063,"tron":true,"noiDung":"243a73c075499615"},
       "parts": [
         {"t":5.1,"den":130.22,"ten":"Phần 1 · Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":130.22,"den":265.35,"ten":"Phần 1 · Câu 1 · Khi nào dùng Redux?"},
@@ -10327,7 +10327,7 @@
         {"t":3432.48,"vi":"Đề tiếp theo của loạt là FE tám, SU25. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe6-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/13-fe6-su25-thi-lai-phan-1-e54b190e.mp4","durationSec":875.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe6-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/13-fe6-su25-thi-lai-phan-1-e54b190e.mp4","durationSec":875.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"68d306958a419cbf","etag":"2440dce491314efc6fb548588ab3578f","kichThuoc":90606277,"giay":881,"noiDung":"0c00a55e8a8daa5d"},
       "parts": [
         {"t":0,"den":129.41,"ten":"Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":129.41,"den":239.67,"ten":"Câu 1 · Tham số initial state của reducer"},
@@ -10422,7 +10422,7 @@
         {"t":863.22,"vi":"Bạn có thể làm lại cả đề trong Phòng thi trên web của cuongthai.com. Phần hai đi từ câu mười bốn tới câu ba mươi, hầu hết là câu bạn đã gặp. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe6-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/14-fe6-su25-thi-lai-phan-2-134e27c0.mp4","durationSec":718.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe6-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/14-fe6-su25-thi-lai-phan-2-134e27c0.mp4","durationSec":718.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aa6c4d52b60b264d","etag":"38edc7a26aecf78a5c9d082e2c11e9c2","kichThuoc":74495011,"giay":724,"noiDung":"98f3bee5818c55dc"},
       "parts": [
         {"t":4.6,"den":89.66,"ten":"Phần 2 · câu 14–30 · Câu 14 · Tham số route"},
         {"t":89.66,"den":168.64,"ten":"Câu 15 · Suspense + lazy · Câu 16 · Kiểu kiến trúc REST"},
@@ -10514,7 +10514,7 @@
         {"t":709.45,"vi":"Phần ba đi từ câu ba mươi mốt tới câu bốn mươi bốn, có thêm ba câu Next.js mới. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe6-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/15-fe6-su25-thi-lai-phan-3-1b318df2.mp4","durationSec":721.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe6-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/15-fe6-su25-thi-lai-phan-3-1b318df2.mp4","durationSec":721.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"eb75f5932edd6890","etag":"0ecb5e4c733f7d5bc58bc2ea3911ac97","kichThuoc":71499411,"giay":727,"noiDung":"eec65fddac1b0d0a"},
       "parts": [
         {"t":4.6,"den":93.67,"ten":"Phần 3 · câu 31–44 · Câu 31 · Thao tác mảng \"nâng cao\""},
         {"t":93.67,"den":202.22,"ten":"Câu 32 · Render có điều kiện trong JSX"},
@@ -10600,7 +10600,7 @@
         {"t":713.1,"vi":"Phần cuối đi từ câu bốn mươi lăm tới câu năm mươi, kèm thống kê chương và lỗ hổng cần ôn. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe6-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/16-fe6-su25-thi-lai-phan-4-ccea93bc.mp4","durationSec":401.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe6-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/16-fe6-su25-thi-lai-phan-4-ccea93bc.mp4","durationSec":401.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8bd4a1cf37289e88","etag":"1d0eed15fd8f86f075b9dc09e8937dfc","kichThuoc":38884271,"giay":406,"noiDung":"b8eebd877cf27dbc"},
       "parts": [
         {"t":4.6,"den":81.5,"ten":"Phần 4 · câu 45–50 · Câu 45 · Hệ lưới Bootstrap giúp responsive"},
         {"t":81.5,"den":158.61,"ten":"Câu 46 · Thiếu class form-control thì sao?"},
@@ -10652,7 +10652,7 @@
         {"t":388.7,"vi":"Bạn có thể làm lại đề trong Phòng thi trên web của cuongthai.com. Đề cuối của loạt là FE bảy, SP hai nghìn không trăm hai mươi lăm. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe6-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/13-fe6-su25-thi-lai-tron-6a3c1452.mp4","durationSec":2737.98,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-fe6-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/13-fe6-su25-thi-lai-tron-6a3c1452.mp4","durationSec":2737.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f7449935a5d01021","etag":"7266d27d1285d42f2e4ea180ee9a1309","kichThuoc":270663661,"giay":2738,"goc":1797669844850,"tron":true,"noiDung":"f55397692412958e"},
       "parts": [
         {"t":5.1,"den":130.11,"ten":"Phần 1 · Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":130.11,"den":240.37,"ten":"Phần 1 · Câu 1 · Tham số initial state của reducer"},
@@ -11099,7 +11099,7 @@
         {"t":2730,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe7-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/17-fe7-sp2025-phan-1-fddc8479.mp4","durationSec":710.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe7-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/17-fe7-sp2025-phan-1-fddc8479.mp4","durationSec":710.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5fac74d4c73e2074","etag":"8063ec2e85cfc773b96922498cb98144","kichThuoc":73220702,"giay":716,"noiDung":"e871d8f5628f809e"},
       "parts": [
         {"t":0,"den":133.24,"ten":"Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":133.24,"den":213.35,"ten":"Câu 1 · Tham số action của reducer"},
@@ -11181,7 +11181,7 @@
         {"t":699.08,"vi":"Phần hai đi từ câu mười bốn tới câu hai mươi sáu: Router, HTTP, HOC, Hooks, và một câu mới về hiệu năng. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe7-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/18-fe7-sp2025-phan-2-20f520c2.mp4","durationSec":612.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe7-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/18-fe7-sp2025-phan-2-20f520c2.mp4","durationSec":612.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"88431ada9760b28d","etag":"e4f193624ed832240d261ab07818a52b","kichThuoc":62371125,"giay":618,"noiDung":"bf0da91863e2fd63"},
       "parts": [
         {"t":0,"den":81.42,"ten":"Cách học tập này · Câu 14 · Router để làm gì"},
         {"t":81.42,"den":185.35,"ten":"Câu 15 · Liên kết điều hướng trong React Router"},
@@ -11258,7 +11258,7 @@
         {"t":604.16,"vi":"Phần ba đi từ câu hai mươi bảy tới câu ba mươi chín, kèm câu ref ở câu ba mươi bảy. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe7-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/19-fe7-sp2025-phan-3-1b59541c.mp4","durationSec":562.46,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe7-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/19-fe7-sp2025-phan-3-1b59541c.mp4","durationSec":562.46,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f669a01adb4f44a","etag":"5811cabb46444ce65205d8dd7a6a0585","kichThuoc":59293134,"giay":568,"noiDung":"90e0495b79d9ca95"},
       "parts": [
         {"t":0,"den":99.33,"ten":"Cách học tập này · Câu 27 · Tính năng chính của React"},
         {"t":99.33,"den":193.16,"ten":"Câu 29 · Fragment trong JSX · Câu 30 · Vòng lặp ES6 cho mảng"},
@@ -11333,7 +11333,7 @@
         {"t":554.13,"vi":"Phần cuối đi từ câu bốn mươi tới câu năm mươi, kèm thống kê chương và lỗ hổng cần ôn. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe7-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/20-fe7-sp2025-phan-4-e92be196.mp4","durationSec":588.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe7-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/20-fe7-sp2025-phan-4-e92be196.mp4","durationSec":588.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"95f4bd78be8c8521","etag":"52e32fd94a18c6feeaf975c552b5cccd","kichThuoc":61053740,"giay":593,"noiDung":"5802a939d28a2172"},
       "parts": [
         {"t":0,"den":115.24,"ten":"Cách học tập này"},
         {"t":115.24,"den":203.52,"ten":"Câu 42 · Navbar có dropdown"},
@@ -11406,7 +11406,7 @@
         {"t":573.88,"vi":"Bạn đã đi hết năm đề FE: một, hai, tám, sáu và bảy. Hãy làm lại từng đề trong Phòng thi trên web của cuongthai.com. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe7-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/17-fe7-sp2025-tron-05675c28.mp4","durationSec":2495.21,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-fe7-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/17-fe7-sp2025-tron-05675c28.mp4","durationSec":2495.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d229a1b36d21c1d","etag":"75ad4a4c6f302e7ff2fb644ff175b5d9","kichThuoc":251589767,"giay":2495,"goc":1797670640934,"tron":true,"noiDung":"5813232ffd07d433"},
       "parts": [
         {"t":5.1,"den":133.94,"ten":"Phần 1 · Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":133.94,"den":214.05,"ten":"Phần 1 · Câu 1 · Tham số action của reducer"},
@@ -11790,7 +11790,7 @@
         {"t":2475.64,"vi":"Bạn đã đi hết năm đề FE: một, hai, tám, sáu và bảy. Hãy làm lại từng đề trong Phòng thi trên web của cuongthai.com. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe8-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/09-fe8-su25-phan-1-109489c4.mp4","durationSec":850.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe8-1-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/09-fe8-su25-phan-1-109489c4.mp4","durationSec":850.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"939635853f76f957","etag":"199dfa8ed4371fc1309e53edb2471129","kichThuoc":85947812,"giay":855,"noiDung":"2d14ff06a078d70f"},
       "parts": [
         {"t":0,"den":133.61,"ten":"Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":133.61,"den":226.63,"ten":"Câu 1 · Import từ module ES6"},
@@ -11886,7 +11886,7 @@
         {"t":834.56,"vi":"Bạn có thể làm lại cả đề trong Phòng thi trên web của cuongthai.com. Phần hai đi từ câu mười bốn tới câu hai mươi tám: Next.js, Redux, HTTP, và nhiều câu nền tảng. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe8-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/10-fe8-su25-phan-2-7524be7c.mp4","durationSec":751.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe8-2-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/10-fe8-su25-phan-2-7524be7c.mp4","durationSec":751.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2c31ce4c9f98ba93","etag":"a477addd6e38d9e1f98e24172fa28420","kichThuoc":75022773,"giay":756,"noiDung":"73c5e6df7514a6cd"},
       "parts": [
         {"t":4.6,"den":103.53,"ten":"Phần 2 · câu 14–28 · Câu 14 · Tạo dự án Next.js mới"},
         {"t":103.53,"den":186.83,"ten":"Câu 15 · Reducer phải là hàm thuần"},
@@ -11978,7 +11978,7 @@
         {"t":738.31,"vi":"Phần ba đi từ câu hai mươi chín tới câu bốn mươi: promise, Redux bất biến, Suspense, route, và các câu Bootstrap, Tailwind. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe8-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/11-fe8-su25-phan-3-d216b158.mp4","durationSec":617.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe8-3-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/11-fe8-su25-phan-3-d216b158.mp4","durationSec":617.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"32e74a497dbfe97d","etag":"04785c711e3304d76cf596b48d1c154e","kichThuoc":61009313,"giay":623,"noiDung":"826641b2c9c4ceaa"},
       "parts": [
         {"t":4.6,"den":112.19,"ten":"Phần 3 · câu 29–40 · Câu 29 · catch làm gì trong chuỗi promise?"},
         {"t":112.19,"den":218.8,"ten":"Câu 30 · Cập nhật state Redux bất biến"},
@@ -12055,7 +12055,7 @@
         {"t":608.55,"vi":"Phần cuối đi từ câu bốn mươi mốt tới câu năm mươi, kèm thống kê chương và những lỗ hổng cần ôn. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-fe8-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/12-fe8-su25-phan-4-360400b6.mp4","durationSec":660.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-fe8-4-chua-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/12-fe8-su25-phan-4-360400b6.mp4","durationSec":660.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"480c72251dc00989","etag":"40fc17c28b7b7dd391b7817454c88874","kichThuoc":66589270,"giay":666,"noiDung":"66ce090c1a997bbd"},
       "parts": [
         {"t":4.6,"den":95.43,"ten":"Phần 4 · câu 41–50 · Câu 41 · Lệnh chạy json-server"},
         {"t":95.43,"den":182.92,"ten":"Câu 42 · componentDidMount để làm gì?"},
@@ -12127,7 +12127,7 @@
         {"t":648,"vi":"Bạn có thể làm lại đề trong Phòng thi trên web của cuongthai.com. Đề tiếp theo của loạt là FE sáu, bản thi lại. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-fe8-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/09-fe8-su25-tron-5849a6af.mp4","durationSec":2899.93,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-fe8-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/09-fe8-su25-tron-5849a6af.mp4","durationSec":2899.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"38cb50b4836b57ce","etag":"0da2ca595f5cb0b6dcb4b8b80c170b9e","kichThuoc":285221928,"giay":2900,"goc":1797668953822,"tron":true,"noiDung":"3a81b02f51d01bdf"},
       "parts": [
         {"t":5.1,"den":134.31,"ten":"Phần 1 · Cách học tập này · Cấu trúc đề & chiến lược thời gian"},
         {"t":134.31,"den":227.33,"ten":"Phần 1 · Câu 1 · Import từ module ES6"},
@@ -12597,7 +12597,7 @@
         {"t":2887.25,"vi":"Đề tiếp theo của loạt là FE sáu, bản thi lại. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/00-huong-dan-thi-fe-86d4a683.mp4","durationSec":592.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/21-on-thi-fe/00-huong-dan-thi-fe-86d4a683.mp4","durationSec":592.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aec75f01c4abc889","etag":"086c966e452cb6edfd98f033d961a6ed","kichThuoc":43581497,"giay":598,"goc":1795187936161,"noiDung":"1a6d95adfbb84f86"},
       "parts": [
         {"t":0,"den":142.31,"ten":"Chào bạn · bài này nằm ở đâu · Đề FE trông như thế nào?"},
         {"t":142.31,"den":307.42,"ten":"Chiến thuật làm bài · Câu mẫu 1–3: React cơ bản"},
@@ -12654,7 +12654,7 @@
         {"t":579.53,"vi":"Học xong bài hướng dẫn này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các câu hỏi React cơ bản từ dễ đến khó, rồi hẵng sang loạt video chữa đề nhé."}
       ]
     },
-    "fer202-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-00-huong-dan-thi-pe-96159c24.mp4","durationSec":534.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-00-huong-dan-thi-pe-96159c24.mp4","durationSec":534.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"10c71e75ead72f33","etag":"7a3078f4681582b93c918bb1e71fa969","kichThuoc":40041643,"giay":539,"goc":1795179359674,"noiDung":"07a6a7dc3218d4de"},
       "parts": [
         {"t":0,"den":121.14,"ten":"Chào bạn · bài này nằm ở đâu · PE là gì?"},
         {"t":121.14,"den":230,"ten":"Đề hay ra những gì?"},
@@ -12710,7 +12710,7 @@
         {"t":520.1,"vi":"Học xong bài hướng dẫn này rồi, bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện các mẫu danh sách, form và thêm sửa xoá từ dễ đến khó, rồi hẵng sang loạt video chữa đề nhé."}
       ]
     },
-    "fer202-pe1-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-05-pe1-mo-dau-1529cfd1.mp4","durationSec":632.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe1-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-05-pe1-mo-dau-1529cfd1.mp4","durationSec":632.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"abd25d05044fcf05","etag":"974071a2a09dabe007bb0a3b934a21fb","kichThuoc":51691814,"giay":638,"noiDung":"804e7f4349e0b0ca"},
       "parts": [
         {"t":0,"den":83.7,"ten":"Chào mừng · Đề nói gì: bức tranh lớn"},
         {"t":83.7,"den":210.7,"ten":"Dữ liệu: database.json · Câu 1 — Department List"},
@@ -12787,7 +12787,7 @@
         {"t":624.82,"vi":"Tập sau mình giải câu một: bảng phòng ban, tra tên trưởng phòng, và nút View."}
       ]
     },
-    "fer202-pe1-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-06-pe1-cau-1-efd9f1e8.mp4","durationSec":494.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe1-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-06-pe1-cau-1-efd9f1e8.mp4","durationSec":494.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1e71fc75b7e9f883","etag":"9c6a691ef0de85aeb07ebbe648af53e7","kichThuoc":41270018,"giay":499,"noiDung":"0e313a037d94720f"},
       "parts": [
         {"t":0,"den":107.35,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":107.35,"den":198.4,"ten":"App.jsx: state depId · Hai lệnh fetch trong useEffect"},
@@ -12848,7 +12848,7 @@
         {"t":488.67,"vi":"Tập sau là câu hai: Accordion nhân viên và bảng lương."}
       ]
     },
-    "fer202-pe1-2-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-07-pe1-cau-2-aea9fc80.mp4","durationSec":540.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe1-2-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-07-pe1-cau-2-aea9fc80.mp4","durationSec":540.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"38894e10dbbd0375","etag":"c7a8335141cef7a263065481fdfc8365","kichThuoc":49460089,"giay":545,"noiDung":"e1555d93cf8ca81b"},
       "parts": [
         {"t":0,"den":126.86,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":126.86,"den":232.61,"ten":"App.jsx: gắn EmployeeList · Ba state, ba lệnh fetch"},
@@ -12916,7 +12916,7 @@
         {"t":532.61,"vi":"Tập sau là câu ba: người phụ thuộc, form, kiểm tra dữ liệu và lệnh PUT."}
       ]
     },
-    "fer202-pe1-3-cau-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-08-pe1-cau-3-3748b13a.mp4","durationSec":564.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe1-3-cau-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-08-pe1-cau-3-3748b13a.mp4","durationSec":564.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b2659803abc0a003","etag":"886534e47c52c4fffde4784cc8a17fe0","kichThuoc":55995460,"giay":570,"noiDung":"2d246e94f946dc84"},
       "parts": [
         {"t":0,"den":116.9,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":116.9,"den":208.04,"ten":"EmployeeList: nối Dependents"},
@@ -12986,7 +12986,7 @@
         {"t":554.51,"vi":"Tập sau mình sang đề ba, cùng kỳ Spring 2026, cùng dữ liệu công ty nhưng câu hai và câu ba khác hẳn."}
       ]
     },
-    "fer202-pe10-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-15-pe10-mo-dau-0b3c8aa1.mp4","durationSec":518.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe10-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-15-pe10-mo-dau-0b3c8aa1.mp4","durationSec":518.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"469f028d88516b64","etag":"9a5a8f75ac5607fa281ba5cce5a725a3","kichThuoc":42997073,"giay":524,"noiDung":"f9818d1ea47e8f34"},
       "parts": [
         {"t":0,"den":129.49,"ten":"Chào mừng · Bức tranh lớn: hai trang, một giỏ"},
         {"t":129.49,"den":245.35,"ten":"Câu 1 — bốn điểm · Câu 2 — bốn điểm"},
@@ -13048,7 +13048,7 @@
         {"t":510.81,"vi":"Tập sau là câu một: lấy sản phẩm, tính Rate, và ô chọn lọc theo loại."}
       ]
     },
-    "fer202-pe10-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-16-pe10-cau-1-c5585df5.mp4","durationSec":434.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe10-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-16-pe10-cau-1-c5585df5.mp4","durationSec":434.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8027b7ea560a055f","etag":"8c9a207db9b79917db67402eeddbe241","kichThuoc":37911683,"giay":440,"noiDung":"0dcbf343d9c46baf"},
       "parts": [
         {"t":0,"den":105.53,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":105.53,"den":207.64,"ten":"State + lấy dữ liệu · Danh sách loại + lọc"},
@@ -13103,7 +13103,7 @@
         {"t":424.48,"vi":"Tập sau là câu hai: Context giỏ hàng, tăng số lượng, Remove, và Place Order bằng POST."}
       ]
     },
-    "fer202-pe10-2-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-17-pe10-cau-2-4800b019.mp4","durationSec":497.66,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe10-2-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-17-pe10-cau-2-4800b019.mp4","durationSec":497.66,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"319cab0aae95e38f","etag":"2675036af79d27f84b120ede91158a74","kichThuoc":44153618,"giay":503,"noiDung":"7d4b434bd25ded8c"},
       "parts": [
         {"t":0,"den":110.28,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":110.27,"den":191.28,"ten":"CartContext: Provider + useCart"},
@@ -13167,7 +13167,7 @@
         {"t":489,"vi":"Tập sau là câu ba, tập cuối của đề mười: trang lịch sử đơn, định dạng ngày và tự tính tổng tiền."}
       ]
     },
-    "fer202-pe10-3-cau-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-18-pe10-cau-3-937aab23.mp4","durationSec":448.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe10-3-cau-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-18-pe10-cau-3-937aab23.mp4","durationSec":448.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ecbf7e5d35f90caa","etag":"75680246c62417ca6513923ca0f426de","kichThuoc":38984670,"giay":453,"noiDung":"58f45357d312e2fa"},
       "parts": [
         {"t":0,"den":119.13,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":119.13,"den":202.22,"ten":"Orders.jsx: lấy dữ liệu · formatDate: dd/MM/yyyy"},
@@ -13222,7 +13222,7 @@
         {"t":439.71,"vi":"Làm xong, mở trang orders, thấy tổng tiền khớp là bạn đã sẵn sàng. Chúc bạn thi tốt."}
       ]
     },
-    "fer202-pe17-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-19-pe17-doc-de-tron-6a463af7.mp4","durationSec":2730.45,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-pe17-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-19-pe17-doc-de-tron-6a463af7.mp4","durationSec":2730.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"805f8226080e8362","etag":"8234ce4c771649001e60dc20587e4fa7","kichThuoc":237281991,"giay":2730,"goc":1796138750465,"tron":true,"noiDung":"fb016769109809cd"},
       "parts": [
         {"t":5.1,"den":128.92,"ten":"Phần 1 · Chào mừng · Bức tranh lớn"},
         {"t":128.92,"den":209.87,"ten":"Phần 1 · Project Setup + schema · Task 1 — nửa điểm"},
@@ -13674,7 +13674,7 @@
         {"t":2720.63,"vi":"Hết đề mười bảy. Hẹn bạn ở đề tiếp theo."}
       ]
     },
-    "fer202-pe18-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-25-pe18-doc-de-tron-be2a4fed.mp4","durationSec":1832,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-pe18-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-25-pe18-doc-de-tron-be2a4fed.mp4","durationSec":1832,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d74415a1ce21bab4","etag":"b70f6c784b8eb224dc9c89a43886db70","kichThuoc":170445425,"giay":1832,"goc":1797678547439,"tron":true,"noiDung":"dfe4ea838b897658"},
       "parts": [
         {"t":5.1,"den":109.25,"ten":"Phần 1 · Chào mừng · Bức tranh lớn"},
         {"t":109.25,"den":192.37,"ten":"Phần 1 · Dữ liệu: database.json · Câu 1 — hiển thị & tìm kiếm"},
@@ -13956,7 +13956,7 @@
         {"t":1822.16,"vi":"Hết đề mười tám. Hẹn bạn ở đề tiếp theo."}
       ]
     },
-    "fer202-pe3-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-09-pe3-mo-dau-14945078.mp4","durationSec":492.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe3-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-09-pe3-mo-dau-14945078.mp4","durationSec":492.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5b22860d629024f7","etag":"e7e7fab79b8d79f9ea03b425d857dae0","kichThuoc":42126237,"giay":498,"goc":1797667247409,"noiDung":"6d93e0db1f15d1b7"},
       "parts": [
         {"t":0,"den":104.33,"ten":"Chào mừng · Đề nói gì: một trang ba câu"},
         {"t":104.33,"den":193.21,"ten":"Dữ liệu khác Đề 1 · Câu 1: giống hệt Đề 1"},
@@ -14016,7 +14016,7 @@
         {"t":485.01,"vi":"Tập sau là câu hai đề ba: Accordion, nhãn Manager, và bảng người phụ thuộc."}
       ]
     },
-    "fer202-pe3-1-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-10-pe3-cau-2-bb1cc5f4.mp4","durationSec":436.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe3-1-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-10-pe3-cau-2-bb1cc5f4.mp4","durationSec":436.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8b63c93d7c139618","etag":"04d4b0b08e6d7a94437bd98197fa46be","kichThuoc":36677987,"giay":442,"goc":1797667304342,"noiDung":"2fd767550ac4867e"},
       "parts": [
         {"t":0,"den":102.36,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":102.36,"den":187.03,"ten":"Gọi API có tham số depId · Accordion + Badge Manager"},
@@ -14074,7 +14074,7 @@
         {"t":426.85,"vi":"Tập sau là câu ba đề ba: bảng giờ làm, lương, form thêm giờ, chặn trùng dự án và lệnh POST."}
       ]
     },
-    "fer202-pe3-2-cau-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-11-pe3-cau-3-8346e2d5.mp4","durationSec":540.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe3-2-cau-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-11-pe3-cau-3-8346e2d5.mp4","durationSec":540.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bcf7cab860c3ea01","etag":"d9482699b909e12f0debb80482ca57be","kichThuoc":51585166,"giay":546,"goc":1797668514977,"noiDung":"dfcfa553dc5d991b"},
       "parts": [
         {"t":0,"den":114.44,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":114.44,"den":197.23,"ten":"EmployeeList: nối WorkHours · Bảng giờ làm & lương"},
@@ -14141,7 +14141,7 @@
         {"t":529.8,"vi":"Tập sau mình sang đề bảy, Summer 2025, Block một: danh sách phim, lọc kết hợp, và đặt vé."}
       ]
     },
-    "fer202-pe4-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-01-pe4-mo-dau-c6319fc2.mp4","durationSec":597.78,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-pe4-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-01-pe4-mo-dau-c6319fc2.mp4","durationSec":597.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"714d0020427170d8","etag":"55d4c3fca6c8ac048f59624c9f0b5ed3","kichThuoc":51357274,"giay":603,"goc":1796143306849,"noiDung":"66c7ee8520d85ab6"},
       "parts": [
         {"t":0,"den":128.89,"ten":"Chào mừng · Hai bạn, một câu hỏi"},
         {"t":128.89,"den":224.34,"ten":"Từ vựng trong đề · Câu 1 — hiển thị nhân viên"},
@@ -14234,7 +14234,7 @@
         {"t":593.49,"vi":"Tập sau mình giải Câu một, từng dòng một."}
       ]
     },
-    "fer202-pe4-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-02-pe4-cau-1-b2e76292.mp4","durationSec":587.93,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-pe4-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-02-pe4-cau-1-b2e76292.mp4","durationSec":587.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"595f93636fdd03e0","etag":"95e36ab40465378c0cbde4cb9d4fdd25","kichThuoc":58792107,"giay":593,"goc":1796143548187,"noiDung":"eb74e19879e5f486"},
       "parts": [
         {"t":0,"den":120.51,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":120.51,"den":195.98,"ten":"Dữ liệu: employees.js · Khung component + state"},
@@ -14321,7 +14321,7 @@
         {"t":579.86,"vi":"Tập sau là Câu hai, phần một: JSON Server, React Router và danh sách cây."}
       ]
     },
-    "fer202-pe4-2a-cau-2a": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-03-pe4-cau-2a-9cb2badc.mp4","durationSec":630.87,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-pe4-2a-cau-2a": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-03-pe4-cau-2a-9cb2badc.mp4","durationSec":630.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5fa0610834af589b","etag":"cd74be318920b569fae915fccefd7ef2","kichThuoc":76542592,"giay":636,"goc":1796143686323,"noiDung":"0b6fb13e19ef9f6d"},
       "parts": [
         {"t":0,"den":117.29,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":117.29,"den":223.29,"ten":"Dữ liệu: db.json · Chia hai trang với React Router"},
@@ -14419,7 +14419,7 @@
         {"t":624.29,"vi":"Tập sau mình làm đơn hàng với ánh xạ tên cây, rồi kiểm tra dữ liệu từng thông báo."}
       ]
     },
-    "fer202-pe4-2b-cau-2b": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-04-pe4-cau-2b-508cf9a7.mp4","durationSec":600.45,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-pe4-2b-cau-2b": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-04-pe4-cau-2b-508cf9a7.mp4","durationSec":600.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a6c609b36b4a55f","etag":"cf07193491dffe893e87e2b9505e2066","kichThuoc":73225841,"giay":606,"goc":1796143713149,"noiDung":"fbc6f093dd13c226"},
       "parts": [
         {"t":0,"den":100.47,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":100.47,"den":197.67,"ten":"Danh sách đơn: Promise.all & find · Form thêm đơn, nút xoá"},
@@ -14519,7 +14519,7 @@
         {"t":589.08,"vi":"Bạn bấm vào link Code Lab ngay dưới bài giảng này, luyện axios, form và validation từ dễ đến khó, rồi hẵng sang đề sau cho chắc nhé."}
       ]
     },
-    "fer202-pe7-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-12-pe7-mo-dau-dfdb29ae.mp4","durationSec":463.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe7-0-mo-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-12-pe7-mo-dau-dfdb29ae.mp4","durationSec":463.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2fde7d9d864df5f3","etag":"7f582733cfa7a989c0a07f1fc9c66fcc","kichThuoc":35786146,"giay":469,"goc":1797668206479,"noiDung":"4a3f70121923d81d"},
       "parts": [
         {"t":0,"den":110.43,"ten":"Chào mừng · Bức tranh lớn: hai trang"},
         {"t":110.43,"den":221,"ten":"Câu 1 — sáu điểm · Ba chỗ đề viết sai"},
@@ -14575,7 +14575,7 @@
         {"t":456.3,"vi":"Tập sau là câu một: thẻ phim, sắp xếp, tìm kiếm và hai bộ lọc kết hợp."}
       ]
     },
-    "fer202-pe7-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-13-pe7-cau-1-73db39a3.mp4","durationSec":454.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe7-1-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-13-pe7-cau-1-73db39a3.mp4","durationSec":454.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4bc1bb288582ea88","etag":"929434f5f1719faa2ab8813a05919661","kichThuoc":41646836,"giay":460,"goc":1797669147136,"noiDung":"0a77d3e327a74aef"},
       "parts": [
         {"t":0,"den":104.21,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":104.2,"den":213.53,"ten":"State + lấy dữ liệu · Giá trị duy nhất: new Set"},
@@ -14635,7 +14635,7 @@
         {"t":445.78,"vi":"Tập sau là câu hai: form đặt vé, kiểm tra, POST, PATCH và chuyển trang."}
       ]
     },
-    "fer202-pe7-2-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-14-pe7-cau-2-7fc082c2.mp4","durationSec":463.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-pe7-2-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/20-on-thi-pe/20-14-pe7-cau-2-7fc082c2.mp4","durationSec":463.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4d7cc60183e1ba23","etag":"c9fa7ff5991bfb1107c2ff39e6046a64","kichThuoc":40749391,"giay":469,"goc":1797669536026,"noiDung":"87bee50d4c7c971a"},
       "parts": [
         {"t":0,"den":113.71,"ten":"Ôn nhanh tập trước · Xem kết quả cần đạt"},
         {"t":113.71,"den":196.59,"ten":"State + hai ô chọn từ API · Giao diện form"},
@@ -14694,7 +14694,7 @@
         {"t":453.36,"vi":"Tập sau mình sang đề mười, Spring 2025: giỏ hàng dùng Context, đặt hàng, và lịch sử đơn."}
       ]
     },
-    "fer202-pefa26-0-chay-project": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V0.mp4","durationSec":940.93,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-0-chay-project": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V0.mp4","durationSec":940.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25a48ebea51d5f3d","etag":"940dff7886ba19beab90cbe0963b6c5f","kichThuoc":62808131,"giay":946,"noiDung":"fbd10491e49103e8"},
       "parts": [
         {"t":0,"den":180.97,"ten":"Mở đầu · bài này học gì"},
         {"t":180.97,"den":358.24,"ten":"Tệp hosts trên máy này ghi localhost ứng…"},
@@ -14885,7 +14885,7 @@
         {"t":929.97,"vi":"Video sau: Bootstrap dùng trong bài, từ lưới bốn cột tới thẻ, bảng và nhãn trạng thái."}
       ]
     },
-    "fer202-pefa26-1-doc-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V1.mp4","durationSec":1043.44,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-1-doc-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V1.mp4","durationSec":1043.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ee947c6577783c38","etag":"558cd058a887b51e029723e70aef4a93","kichThuoc":77630622,"giay":1049,"noiDung":"d92274cf9b5366aa"},
       "parts": [
         {"t":0,"den":117.79,"ten":"Mở đầu · bài này học gì"},
         {"t":117.79,"den":294.65,"ten":"Trước khi nộp phải xoá thư mục node_modules…"},
@@ -15065,7 +15065,7 @@
         {"t":1038.8,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "fer202-pefa26-10-hoi-dap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V10.mp4?v=3","durationSec":1109.21,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-10-hoi-dap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V10.mp4?v=3","durationSec":1109.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"083afe1724a67f2a","etag":"82b1849d3ac425afebad428f78d88d77","kichThuoc":140535858,"giay":1114,"noiDung":"4820dc420295a6da"},
       "parts": [
         {"t":0,"den":183.23,"ten":"Mở đầu · bài này học gì"},
         {"t":183.23,"den":298.59,"ten":"Thiếu onChange thì ô nhập đứng im"},
@@ -15276,7 +15276,7 @@
         {"t":1099.38,"vi":"Video sau: bức tranh tổng, hai cổng, lệnh chạy và cấu trúc thư mục."}
       ]
     },
-    "fer202-pefa26-2-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V2.mp4","durationSec":1220.73,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-2-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V2.mp4","durationSec":1220.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a77d1ebab5e91d13","etag":"ab984a3b6a66450947de128353719cc4","kichThuoc":141401710,"giay":1226,"noiDung":"15c14d598788a5a9"},
       "parts": [
         {"t":0,"den":161.19,"ten":"Mở đầu · bài này học gì"},
         {"t":161.19,"den":242.64,"ten":"Chạy thật: classes có bốn phần tử"},
@@ -15493,7 +15493,7 @@
         {"t":1213.51,"vi":"Video sau là nền bất đồng bộ và API."}
       ]
     },
-    "fer202-pefa26-3-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V3.mp4","durationSec":979.1,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-3-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V3.mp4","durationSec":979.1,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ed64c1cc3cbb3bf2","etag":"8640060f446112a074d9153296e95a70","kichThuoc":73906207,"giay":984,"noiDung":"cefe6d8fcde0e655"},
       "parts": [
         {"t":0,"den":182.93,"ten":"Mở đầu · bài này học gì"},
         {"t":182.93,"den":328.09,"ten":"Không có ngăn lecturers"},
@@ -15670,7 +15670,7 @@
         {"t":966.04,"vi":"Việc của bạn: mở bài nộp, chỉ từng phiếu GET, PATCH ở đúng dòng. Video sau là React Router."}
       ]
     },
-    "fer202-pefa26-4-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V4.mp4","durationSec":977.59,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-4-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V4.mp4","durationSec":977.59,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d81430587b9a429d","etag":"070f524f81930ca6665abc55f98b4c16","kichThuoc":152401771,"giay":983,"noiDung":"f394e466d9ac5b67"},
       "parts": [
         {"t":0,"den":93.03,"ten":"Mở đầu · bài này học gì"},
         {"t":93.03,"den":271.97,"ten":"Mình chạy thật Babel trong thư mục bài"},
@@ -15838,7 +15838,7 @@
         {"t":970.32,"vi":"Video sau là nền bất đồng bộ và API."}
       ]
     },
-    "fer202-pefa26-5-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V5.mp4","durationSec":1050.32,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-5-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V5.mp4","durationSec":1050.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"63d21820e4ced11b","etag":"474e4d3e2165c4e8ba51c1d3d384dfdf","kichThuoc":99831727,"giay":1056,"noiDung":"02c10d27e62d6711"},
       "parts": [
         {"t":0,"den":179.41,"ten":"Mở đầu · bài này học gì"},
         {"t":179.41,"den":355.51,"ten":"Mở lecturers vẫn khớp lecturers"},
@@ -16028,7 +16028,7 @@
         {"t":1043.25,"vi":"Video sau là nền JavaScript: các hàm mảng."}
       ]
     },
-    "fer202-pefa26-6-bootstrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V6.mp4","durationSec":799.21,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-6-bootstrap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V6.mp4","durationSec":799.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ca900a46c1bf486f","etag":"5618ff0c2c6af894c215a003e5c8d016","kichThuoc":60195105,"giay":804,"noiDung":"622084b5347f0d5f"},
       "parts": [
         {"t":0,"den":183.57,"ten":"Mở đầu · bài này học gì"},
         {"t":183.57,"den":360.97,"ten":"Md là bao nhiêu?"},
@@ -16174,7 +16174,7 @@
         {"t":787.45,"vi":"Đây là video cuối của loạt. Hãy mở bài nộp, chạy lại, và thử sửa từng lớp để tự thấy kết quả."}
       ]
     },
-    "fer202-pefa26-7-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V7.mp4","durationSec":1356.46,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-7-cau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V7.mp4","durationSec":1356.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b79e49e3051ecdb6","etag":"76d1097c61b44a0383d8edb30343fbda","kichThuoc":99794666,"giay":1362,"noiDung":"95164b6ab86887db"},
       "parts": [
         {"t":0,"den":93.01,"ten":"Mở đầu · bài này học gì"},
         {"t":93.01,"den":269.33,"ten":"Bước một: tải dữ liệu từ json-server"},
@@ -16425,7 +16425,7 @@
         {"t":1351.89,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "fer202-pefa26-8-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V8.mp4","durationSec":994.82,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-8-cau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V8.mp4","durationSec":994.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3fc5d444c2fc41cc","etag":"24855a71494bb36bcab988c7c04e5799","kichThuoc":89372054,"giay":1000,"noiDung":"5e19a672efe3205b"},
       "parts": [
         {"t":0,"den":133.16,"ten":"Mở đầu · bài này học gì"},
         {"t":133.16,"den":278.54,"ten":"Vì sao subject là null mà không phải…"},
@@ -16604,7 +16604,7 @@
         {"t":987.28,"vi":"Video sau là nền React: state và effect."}
       ]
     },
-    "fer202-pefa26-9-sua-code": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V9.mp4","durationSec":952.52,"nguonCau":"srt","nguonPhan":"cau",
+    "fer202-pefa26-9-sua-code": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/files/exam-attachments/rieng-7fe311a5ae83a9eacded6b8a/fer202-tham-dinh-V9.mp4","durationSec":952.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"290f21d47b647ea0","etag":"bbf6851eebad82c0a3e5d65fbf1e556c","kichThuoc":90240212,"giay":958,"noiDung":"de3f7c68984aaaed"},
       "parts": [
         {"t":0,"den":130.99,"ten":"Mở đầu · bài này học gì"},
         {"t":130.99,"den":221.57,"ten":"Bẫy: đừng xoá toLowerCase. includes vẫn phân biệt…"},
@@ -16776,7 +16776,7 @@
         {"t":940.18,"vi":"Việc của bạn: tự gõ lại tám bài trên bài nộp, mỗi bài dưới ba phút. Video sau là hỏi đáp thẩm định."}
       ]
     },
-    "fer202-q0-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-q0-chua-quiz-e5a5f5fc.mp4","durationSec":551.95,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q0-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/00-gioi-thieu-mon-hoc/00-q0-chua-quiz-e5a5f5fc.mp4","durationSec":551.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aeb5b4ca5c68fd97","etag":"33162a3a575cab6f451b80ec20426d42","kichThuoc":55530662,"giay":557,"goc":1796143797916,"noiDung":"623cb9d0ef4766e4"},
       "parts": [
         {"t":0,"den":120.87,"ten":"Cách học tập này · Câu 1 · Lợi ích của framework front-end"},
         {"t":120.87,"den":242.42,"ten":"Câu 2 · React để làm gì? SPA · Câu 3 · Node.js là gì?"},
@@ -16870,7 +16870,7 @@
         {"t":549.41,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q1-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-q1-chua-quiz-phan-1-eb118499.mp4","durationSec":728.71,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q1-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-q1-chua-quiz-phan-1-eb118499.mp4","durationSec":728.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6be532752476d27","etag":"84627efef2ec60ee8dec996d0e85e8ae","kichThuoc":61479791,"giay":734,"goc":1796144004550,"noiDung":"81beab92eac93637"},
       "parts": [
         {"t":0,"den":110.13,"ten":"Cách học tập này · Câu 1 · Thành phần máy tính"},
         {"t":110.13,"den":244.46,"ten":"Câu 2 · React là gì? · Câu 3 · Tính năng chính của React"},
@@ -16990,7 +16990,7 @@
         {"t":726.25,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q1-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-q1-chua-quiz-phan-2-f5e90213.mp4","durationSec":681.85,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q1-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/01-tong-quan-cai-dat/01-q1-chua-quiz-phan-2-f5e90213.mp4","durationSec":681.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"71f9ed4492b70c14","etag":"1a9030e5f044c792731b1af99a59c524","kichThuoc":66458794,"giay":687,"goc":1796144220108,"noiDung":"35f4111ac425aa2a"},
       "parts": [
         {"t":0,"den":113.37,"ten":"Cách học tập này · Câu 1 · Cài đặt Git"},
         {"t":113.37,"den":236.12,"ten":"Câu 2 · Khai báo tên và email · Câu 3 · Tạo repository mới"},
@@ -17107,7 +17107,7 @@
         {"t":679.42,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q10-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-q10-chua-quiz-phan-1-e26733f5.mp4","durationSec":637.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q10-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-q10-chua-quiz-phan-1-e26733f5.mp4","durationSec":637.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"216b9376a5cb03fb","etag":"5f2513a050e900b27d6dfa61e6949e56","kichThuoc":62667461,"giay":642,"goc":1797673113883,"noiDung":"e472b0965ade8be1"},
       "parts": [
         {"t":0,"den":131.89,"ten":"Cách học tập này · Câu 1 · Mục đích chính của code splitting"},
         {"t":131.89,"den":259.86,"ten":"Câu 2 · Mục đích của code splitting trong web"},
@@ -17178,7 +17178,7 @@
         {"t":622.84,"vi":"Tập sau mình chữa tiếp cú pháp: Suspense, fallback và cách khai báo lazy. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q10-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-q10-chua-quiz-phan-2-cd556a74.mp4","durationSec":599.47,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q10-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/10-code-splitting/10-q10-chua-quiz-phan-2-cd556a74.mp4","durationSec":599.47,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3060f99371852043","etag":"58d68700df7776511d1ce867cb2b81af","kichThuoc":59951038,"giay":605,"goc":1797673973843,"noiDung":"86565bc185b0214e"},
       "parts": [
         {"t":0,"den":128.04,"ten":"Cách học tập này · Câu 1 · Vai trò của Suspense"},
         {"t":128.04,"den":258.33,"ten":"Câu 2 · Bọc lazy bằng thuộc tính nào của Suspense?"},
@@ -17242,7 +17242,7 @@
         {"t":587.83,"vi":"Vậy là xong Chương mười. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương, rồi sang tập tiếp theo. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q11-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-q11-chua-quiz-phan-1-cd2eff3f.mp4","durationSec":643.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q11-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-q11-chua-quiz-phan-1-cd2eff3f.mp4","durationSec":643.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9c22d973ab106b3b","etag":"214f2f892c2d9153a1c3c7f8f97da164","kichThuoc":53370154,"giay":649,"goc":1797674054144,"noiDung":"c01b006531aa7173"},
       "parts": [
         {"t":0,"den":128.64,"ten":"Cách học tập này · Câu 1 · Server dùng để làm gì?"},
         {"t":128.64,"den":247.73,"ten":"Câu 2 · Giao thức của web"},
@@ -17318,7 +17318,7 @@
         {"t":631.46,"vi":"Tập sau mình chữa tiếp về fetch, Axios, Promise và json-server. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q11-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-q11-chua-quiz-phan-2-7138af55.mp4","durationSec":660.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q11-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/11-giao-tiep-client-server/11-q11-chua-quiz-phan-2-7138af55.mp4","durationSec":660.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c758ef453cbe488b","etag":"19ce73e981fefb2df812e6aa34e28dd9","kichThuoc":61419877,"giay":666,"goc":1797674915467,"noiDung":"2ec6758763604e24"},
       "parts": [
         {"t":0,"den":123.17,"ten":"Cách học tập này"},
         {"t":123.17,"den":255.53,"ten":"Câu 2 · Lấy dữ liệu JSON từ response"},
@@ -17389,7 +17389,7 @@
         {"t":650.04,"vi":"Vậy là xong Chương mười một. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương, rồi sang tập tiếp theo. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q12-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-q12-chua-quiz-phan-1-36d18f98.mp4","durationSec":799.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q12-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-q12-chua-quiz-phan-1-36d18f98.mp4","durationSec":799.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d215db0a0b277830","etag":"ef29052d2f4daeb56e6954a440f7bc53","kichThuoc":81762010,"giay":804,"goc":1797675277668,"noiDung":"84259ef092bff6e9"},
       "parts": [
         {"t":0,"den":128.76,"ten":"Cách học tập này · Câu 1 · Nguyên lý cốt lõi của Redux"},
         {"t":128.76,"den":210.6,"ten":"Câu 2 · Flux khác MVC thế nào?"},
@@ -17473,7 +17473,7 @@
         {"t":782.41,"vi":"Tập sau mình chữa tiếp phần còn lại: combineReducers, selector, dispatch, middleware và Thunk. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q12-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-q12-chua-quiz-phan-2-8ad906d5.mp4","durationSec":813.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q12-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/12-flux-redux/12-q12-chua-quiz-phan-2-8ad906d5.mp4","durationSec":813.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bf2050c807e4f188","etag":"bbca2fc13c94b53156801251e77e804d","kichThuoc":79727477,"giay":819,"goc":1797676094235,"noiDung":"5491c34475142c76"},
       "parts": [
         {"t":0,"den":133.82,"ten":"Cách học tập này · Câu 1 · Khi nào dùng combineReducers?"},
         {"t":133.82,"den":275.43,"ten":"Câu 2 · Selector là gì?"},
@@ -17557,7 +17557,7 @@
         {"t":801.91,"vi":"Vậy là xong phần chữa quiz Chương mười hai. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương, rồi sang phần nâng cao. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q2-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-q2-chua-quiz-phan-1-6fac9aee.mp4","durationSec":471.1,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q2-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-q2-chua-quiz-phan-1-6fac9aee.mp4","durationSec":471.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6301d1ba655469f","etag":"a3362b2ad46adbb7a427c3d25f2dae02","kichThuoc":41321866,"giay":476,"goc":1796140841657,"noiDung":"5a41c11e7dbc1f31"},
       "parts": [
         {"t":0,"den":111.85,"ten":"Cách học tập này · Câu 1 · ES6 là viết tắt của gì?"},
         {"t":111.85,"den":231.34,"ten":"Câu 2 · Khai báo hằng số · Câu 3 · Arrow function để làm gì?"},
@@ -17646,7 +17646,7 @@
         {"t":468.54,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q2-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-q2-chua-quiz-phan-2-0af624b1.mp4","durationSec":549.2,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q2-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/02-es6-cho-react/02-q2-chua-quiz-phan-2-0af624b1.mp4","durationSec":549.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b3773886111c499","etag":"32f9a22cf08e6fd35d921f7256527755","kichThuoc":47146723,"giay":554,"goc":1796144207043,"noiDung":"c37c8dbf3623204d"},
       "parts": [
         {"t":0,"den":111.36,"ten":"Cách học tập này · Câu 1 · Lặp qua mảng: for...of"},
         {"t":111.36,"den":259.47,"ten":"Câu 2 · \"Enhanced\" array: reduce"},
@@ -17742,7 +17742,7 @@
         {"t":546.74,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q3-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-q3-chua-quiz-a2e4f721.mp4","durationSec":710.43,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q3-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/03-jsx-va-render/03-q3-chua-quiz-a2e4f721.mp4","durationSec":710.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe536ed4c17b9b79","etag":"64ddc12265a3c1ce9d83ce92a9846cb1","kichThuoc":69799185,"giay":716,"goc":1796144389837,"noiDung":"26969cd4f22415ae"},
       "parts": [
         {"t":0,"den":106.12,"ten":"Cách học tập này · Câu 1 · JSX để làm gì?"},
         {"t":106.12,"den":228.82,"ten":"Câu 2 · Thuộc tính className · Câu 3 · Hiện biến bằng { }"},
@@ -17865,7 +17865,7 @@
         {"t":707.89,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q4-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-1-641085d3.mp4","durationSec":886.96,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q4-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-1-641085d3.mp4","durationSec":886.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"830b1ffaf22d3d70","etag":"a864785e4bdf2a8b3012318c5f0d76da","kichThuoc":88417731,"giay":892,"goc":1796141274257,"noiDung":"394f8a83231d6078"},
       "parts": [
         {"t":0,"den":122.59,"ten":"Cách học tập này · Câu 1 · Lưới 12 cột"},
         {"t":122.59,"den":253.4,"ten":"Câu 2 · Tạo lưới bằng row và col · Câu 3 · container-fluid"},
@@ -18003,7 +18003,7 @@
         {"t":884.55,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q4-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-2-161af139.mp4","durationSec":842.79,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q4-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-2-161af139.mp4","durationSec":842.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8e6186b050b898ef","etag":"a7c8a86551d68dc627cb1538cfff03df","kichThuoc":78078223,"giay":848,"goc":1796144495871,"noiDung":"be977c041f0bb642"},
       "parts": [
         {"t":0,"den":124.13,"ten":"Cách học tập này · Câu 1 · Class tạo nút"},
         {"t":124.13,"den":264.95,"ten":"Câu 2 · Thanh điều hướng · Câu 3 · Dropdown trong navbar"},
@@ -18130,7 +18130,7 @@
         {"t":840.34,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q4-3-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-3-c422ddf9.mp4","durationSec":805.02,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q4-3-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-3-c422ddf9.mp4","durationSec":805.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e3db2c446b0221b8","etag":"7be5029337c815ac634d7523f1b7de77","kichThuoc":80491993,"giay":810,"goc":1796144488826,"noiDung":"06bba7564fb6aecc"},
       "parts": [
         {"t":0,"den":117.67,"ten":"Cách học tập này · Câu 1 · React-Bootstrap là gì?"},
         {"t":117.67,"den":238.29,"ten":"Câu 2 · Mục đích của React-Bootstrap"},
@@ -18261,7 +18261,7 @@
         {"t":802.56,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q4-4-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-4-379ee4fb.mp4","durationSec":816.48,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q4-4-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/04-bootstrap/04-q4-chua-quiz-phan-4-379ee4fb.mp4","durationSec":816.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a7a68bc7ac1bbcf3","etag":"d79b466f2530d861d3e8577fa8708264","kichThuoc":82775867,"giay":822,"goc":1796141245398,"noiDung":"cabc4c73932c32c8"},
       "parts": [
         {"t":0,"den":128.36,"ten":"Cách học tập này · Câu 1 · Thiếu form-control"},
         {"t":128.36,"den":255.31,"ten":"Câu 2 · Ô nhập có validation · Câu 3 · Đổi cỡ ô nhập"},
@@ -18385,7 +18385,7 @@
         {"t":810.2,"vi":"Phần tiếp theo là Component, props và state. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q5-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-1-0b445681.mp4","durationSec":842.76,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q5-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-1-0b445681.mp4","durationSec":842.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a71763f837b7ce6b","etag":"76efb0df27f277df969820a61872d936","kichThuoc":73599082,"giay":848,"goc":1796141310015,"noiDung":"469bb6b6174088db"},
       "parts": [
         {"t":0,"den":132.48,"ten":"Cách học tập này · Câu 1 · Component là gì?"},
         {"t":132.48,"den":244.06,"ten":"Câu 2 · Functional Component viết bằng gì?"},
@@ -18525,7 +18525,7 @@
         {"t":834.97,"vi":"Phần hai sẽ là props, state, PropTypes và vòng đời. Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q5-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-2-af5f2be0.mp4","durationSec":880.76,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q5-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/05-component-va-state/05-q5-chua-quiz-phan-2-af5f2be0.mp4","durationSec":880.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6042f21fdc3d34c5","etag":"b8142267debf4d9b60fcaeff02494721","kichThuoc":86933902,"giay":886,"goc":1796149575448,"noiDung":"f15c4c82bb2b5fb0"},
       "parts": [
         {"t":0,"den":117.39,"ten":"Cách học tập này · Câu 1 · Cập nhật state trong class"},
         {"t":117.39,"den":250.55,"ten":"Câu 2 · Cập nhật state: tên bắt đầu bằng set"},
@@ -18669,7 +18669,7 @@
         {"t":878.28,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q6-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-q6-chua-quiz-phan-1-bfb11a1f.mp4","durationSec":808.62,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q6-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-q6-chua-quiz-phan-1-bfb11a1f.mp4","durationSec":808.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f9f6ec6b1e65a56","etag":"26b90a4cb75ffd9213d7ac1e51b1ff51","kichThuoc":81176501,"giay":814,"goc":1796141503536,"noiDung":"1348a84b27bca168"},
       "parts": [
         {"t":0,"den":147.42,"ten":"Cách học tập này · Câu 1 · Inline handler và hiệu năng"},
         {"t":147.42,"den":301.94,"ten":"Câu 2 · Chọn đoạn code inline handler"},
@@ -18797,7 +18797,7 @@
         {"t":806.13,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "fer202-q6-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-q6-chua-quiz-phan-2-5bd9b252.mp4","durationSec":726.29,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q6-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/06-xu-ly-su-kien/06-q6-chua-quiz-phan-2-5bd9b252.mp4","durationSec":726.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12ef781eb337a196","etag":"b7170ec3da00039304df9a152b284018","kichThuoc":72585333,"giay":732,"goc":1796144469460,"noiDung":"ca9d9fafd2edf978"},
       "parts": [
         {"t":0,"den":133.43,"ten":"Cách học tập này · Câu 1 · Đọc prop trong function component"},
         {"t":133.43,"den":265.85,"ten":"Câu 2 · Validator kiểu số"},
@@ -18914,7 +18914,7 @@
         {"t":723.44,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q7-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-q7-chua-quiz-phan-1-6381cf80.mp4","durationSec":678.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q7-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-q7-chua-quiz-phan-1-6381cf80.mp4","durationSec":678.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fec94d9bde2a5038","etag":"477ac14d425a0afb7b5c7948fd99919c","kichThuoc":59205300,"giay":683,"goc":1796297269578,"noiDung":"0276e9c4da4848b1"},
       "parts": [
         {"t":0,"den":129.78,"ten":"Cách học tập này · Câu 1 · Truyền dữ liệu từ cha xuống con"},
         {"t":129.78,"den":265.01,"ten":"Câu 2 · Prop dùng để làm gì?"},
@@ -18985,7 +18985,7 @@
         {"t":660.96,"vi":"Tập sau mình chữa tiếp phần hai của Chương bảy: container component, HOC, form dùng setState, và Context. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q7-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-q7-chua-quiz-phan-2-e0588613.mp4","durationSec":674.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q7-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/07-props-va-context/07-q7-chua-quiz-phan-2-e0588613.mp4","durationSec":674.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"879da0b9fb534c53","etag":"5820abceb576b8bdac83ee8043f84a91","kichThuoc":66000903,"giay":680,"goc":1795967842742,"noiDung":"3bc87b43b2c08c4a"},
       "parts": [
         {"t":0,"den":134.81,"ten":"Cách học tập này · Câu 1 · Container component để làm gì?"},
         {"t":134.81,"den":213.75,"ten":"Câu 2 · Higher-Order Component là gì?"},
@@ -19051,7 +19051,7 @@
         {"t":662.89,"vi":"Vậy là xong Chương bảy. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương, rồi sang Chương tám về Hooks. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q8-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-1-fe1f1f30.mp4","durationSec":693.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q8-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-1-fe1f1f30.mp4","durationSec":693.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1673ce6342d5890c","etag":"93e85acecca37e5a0a2c8f7071913d86","kichThuoc":60962650,"giay":699,"goc":1796296862294,"noiDung":"406e3e257c5a68e2"},
       "parts": [
         {"t":0,"den":131.73,"ten":"Cách học tập này · Câu 1 · Hook quản lý state"},
         {"t":131.73,"den":254.45,"ten":"Câu 2 · Viết useState cho bộ đếm"},
@@ -19124,7 +19124,7 @@
         {"t":681.89,"vi":"Tập sau mình chữa tiếp về thiết kế state và useReducer. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q8-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-2-53dde201.mp4","durationSec":714.71,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-q8-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-2-53dde201.mp4","durationSec":714.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"39e2fce8020817b3","etag":"dcb62d3bd79beefb6469819697f0e1f2","kichThuoc":74277305,"giay":720,"goc":1796562735800,"noiDung":"621e9651e4fbb96a"},
       "parts": [
         {"t":0,"den":134.88,"ten":"Cách học tập này · Câu 1 · Tìm lỗi: push rồi setItems"},
         {"t":134.88,"den":222.47,"ten":"Câu 2 · Tránh state mâu thuẫn"},
@@ -19236,7 +19236,7 @@
         {"t":711.98,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q8-3-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-3-43439ee5.mp4","durationSec":697.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q8-3-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-3-43439ee5.mp4","durationSec":697.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a11e8cb639b88bfd","etag":"ccde905a941d71e0a68c6209fcb16383","kichThuoc":66703412,"giay":703,"goc":1797670339472,"noiDung":"5caccaa8ce4fe2fd"},
       "parts": [
         {"t":0,"den":125.48,"ten":"Cách học tập này · Câu 1 · Hook xử lý side effect"},
         {"t":125.48,"den":273.97,"ten":"Câu 2 · Lợi ích chính của Hooks"},
@@ -19308,7 +19308,7 @@
         {"t":680.79,"vi":"Tập cuối mình chữa phần còn lại của Chương tám: mảng phụ thuộc, Context bằng hook, và các câu PropTypes lọt vào chương này. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q8-4-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-4-052c7be2.mp4","durationSec":703.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q8-4-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-q8-chua-quiz-phan-4-052c7be2.mp4","durationSec":703.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2c53086062eb19e8","etag":"aa5a1a87370108fa734f83cfa96a2cbf","kichThuoc":66271479,"giay":708,"goc":1797670800985,"noiDung":"dbb51ab61820adc5"},
       "parts": [
         {"t":0,"den":128.76,"ten":"Cách học tập này · Câu 1 · Dùng useContext đúng cách"},
         {"t":128.77,"den":205.58,"ten":"Câu 2 · Đọc theme bằng useContext"},
@@ -19380,7 +19380,7 @@
         {"t":691.62,"vi":"Vậy là xong Chương tám. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương, rồi sang tập tiếp theo. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q9-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-q9-chua-quiz-phan-1-1b778274.mp4","durationSec":749.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q9-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-q9-chua-quiz-phan-1-1b778274.mp4","durationSec":749.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5d8309022cc4fb73","etag":"0aca5d969711568c2f46ce7a303fcec9","kichThuoc":69137957,"giay":755,"goc":1797672142034,"noiDung":"0b2e47fa8b2980f3"},
       "parts": [
         {"t":0,"den":136.84,"ten":"Cách học tập này · Câu 1 · Router dùng để làm gì?"},
         {"t":136.84,"den":213.07,"ten":"Câu 2 · Mục đích chính của router"},
@@ -19460,7 +19460,7 @@
         {"t":734.56,"vi":"Tập sau mình chữa tiếp về tham số trên đường dẫn: dấu hai chấm, useParams và useNavigate. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q9-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-q9-chua-quiz-phan-2-3316c6ee.mp4","durationSec":598.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q9-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-q9-chua-quiz-phan-2-3316c6ee.mp4","durationSec":598.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3f9b4449274a9cd4","etag":"feb0fe884cedb2d44b16aeea2f5e97bf","kichThuoc":53738980,"giay":604,"goc":1797672084922,"noiDung":"8932f1abd906639c"},
       "parts": [
         {"t":0,"den":132.74,"ten":"Cách học tập này · Câu 1 · Route khớp /users/123"},
         {"t":132.74,"den":253.29,"ten":"Câu 2 · Tham số động trong đường dẫn"},
@@ -19529,7 +19529,7 @@
         {"t":583.76,"vi":"Tập cuối của chương mình chữa Link, useParams, useNavigate, route lồng nhau, và json-server. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-q9-3-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-q9-chua-quiz-phan-3-ad50381b.mp4","durationSec":740.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-q9-3-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/09-react-router/09-q9-chua-quiz-phan-3-ad50381b.mp4","durationSec":740.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d9f116285392d1f4","etag":"48528099941c2964c2bf070d23fac46c","kichThuoc":67532432,"giay":746,"goc":1797673147430,"noiDung":"a45ea893f6c808dd"},
       "parts": [
         {"t":0,"den":128.3,"ten":"Cách học tập này · Câu 1 · Tạo liên kết điều hướng"},
         {"t":128.3,"den":255.95,"ten":"Câu 2 · Câu quen: liên kết điều hướng"},
@@ -19607,7 +19607,7 @@
         {"t":729.04,"vi":"Vậy là xong Chương chín. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu cuối chương, rồi sang tập tiếp theo. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-qa1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/13-nang-cao-a1-hieu-nang/13-qa1-chua-quiz-a19000da.mp4","durationSec":277.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-qa1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/13-nang-cao-a1-hieu-nang/13-qa1-chua-quiz-a19000da.mp4","durationSec":277.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"850e9012632c2008","etag":"2de604f16b130f1f02fb50c172fcf489","kichThuoc":28364718,"giay":283,"goc":1797675727231,"noiDung":"7468ffcd8fab171f"},
       "parts": [
         {"t":0,"den":137.71,"ten":"Cách học tập này · Câu 1 · Tối ưu hiệu năng với Hooks"},
         {"t":137.71,"den":232.83,"ten":"Câu 2 · render và commit khác nhau thế nào?"},
@@ -19640,7 +19640,7 @@
         {"t":264.31,"vi":"Tiếp theo là phần Nâng cao A ba: TypeScript và Next.js. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu của chương. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-qa3-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-qa3-chua-quiz-phan-1-7f8def41.mp4","durationSec":617.95,"nguonCau":"srt","nguonPhan":"canh",
+    "fer202-qa3-1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-qa3-chua-quiz-phan-1-7f8def41.mp4","durationSec":617.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"479b8320bc2434f2","etag":"68f9da583d97db4dab4c3cb81af14a15","kichThuoc":59884471,"giay":623,"goc":1797678324887,"noiDung":"dd825a699765c3e5"},
       "parts": [
         {"t":0,"den":128.47,"ten":"Cách học tập này · Câu 1 · Next.js chủ yếu dùng để làm gì?"},
         {"t":128.47,"den":238.45,"ten":"Câu 2 · Mục đích chính của Next.js"},
@@ -19733,7 +19733,7 @@
         {"t":610.78,"vi":"Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-qa3-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-qa3-chua-quiz-phan-2-b62f3bfd.mp4","durationSec":596.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-qa3-2-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-qa3-chua-quiz-phan-2-b62f3bfd.mp4","durationSec":596.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cf29cdad7d9a51dd","etag":"1035e7c2d5797fcd70486bc6b0daff82","kichThuoc":55122105,"giay":601,"goc":1797676622275,"noiDung":"4451fe3f8ecab2ee"},
       "parts": [
         {"t":0,"den":137.82,"ten":"Cách học tập này · Câu 1 · Lệnh tạo dự án Next.js"},
         {"t":137.82,"den":247.42,"ten":"Câu 2 · Cách tạo dự án Next.js (công cụ nào)"},
@@ -19796,7 +19796,7 @@
         {"t":581.56,"vi":"Vậy là bạn đã đi hết phần chữa quiz của FER202. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu của từng chương, rồi chuyển sang ôn đề thực hành. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-qpt1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-qpt1-chua-quiz-progress-test-1-8564a1e4.mp4","durationSec":312.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-qpt1-chua-quiz": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/08-hooks/08-qpt1-chua-quiz-progress-test-1-8564a1e4.mp4","durationSec":312.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3a87795e5439d576","etag":"cb487db79f87b920c92f88ae90d1be15","kichThuoc":29073907,"giay":318,"goc":1797670912128,"noiDung":"78a93cc157ddc8e6"},
       "parts": [
         {"t":0,"den":133.82,"ten":"Cách học tập này · Câu 1 · Thuộc tính fallback của Suspense"},
         {"t":133.83,"den":271.23,"ten":"Câu 2 · Cách bọc lazy bằng Suspense"},
@@ -19835,7 +19835,7 @@
         {"t":300.83,"vi":"Chương mười có thêm mười lăm câu chi tiết về chủ đề này. Hãy làm lại các câu trên web, trong mục Luyện chuyên sâu, rồi sang Chương chín. Chúc bạn thi tốt!"}
       ]
     },
-    "fer202-wrap-up": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-03-tong-ket-meo-thi-28689699.mp4","durationSec":488.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "fer202-wrap-up": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/front-end-web-development-with-react/15-nang-cao-a3-ts-nextjs/15-03-tong-ket-meo-thi-28689699.mp4","durationSec":488.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3cc6a95c7a4c7fc4","etag":"f7cc859b6021aa01adf6c38d31e4abf7","kichThuoc":38913694,"giay":494,"goc":1795191304817,"noiDung":"784d9d0e8b1a4e9a"},
       "parts": [
         {"t":0,"den":108.59,"ten":"Chào bạn · bài cuối của môn · Bản đồ React: từ móng tới mái"},
         {"t":108.59,"den":212.75,"ten":"Gắn kiến thức vào câu hỏi thật"},

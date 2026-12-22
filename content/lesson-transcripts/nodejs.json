@@ -2,7 +2,7 @@
   "courseSlug": "nodejs",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "nodejs-0-0-start-here-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-08-bat-dau-tai-day-1-29157c08.mp4","durationSec":787.87,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-0-0-start-here-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-08-bat-dau-tai-day-1-29157c08.mp4","durationSec":787.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b54e9e97e5c3c539","etag":"751d66373d6650056afe7bda1c5490d7","kichThuoc":64652397,"giay":793,"goc":1797119642654,"noiDung":"3ad802911b54619a"},
       "parts": [
         {"t":0,"den":133.83,"ten":"Chào bạn · Bắt đầu tại đây (1/2)"},
         {"t":133.83,"den":233.22,"ten":"Client không tin được · tình huống OJT"},
@@ -118,7 +118,7 @@
         {"t":781.36,"vi":"Hẹn gặp bạn ở bài tiếp theo: Bắt đầu tại đây phần hai."}
       ]
     },
-    "nodejs-0-0-start-here-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-09-bat-dau-tai-day-2-4e6146e8.mp4","durationSec":942.79,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-0-0-start-here-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-09-bat-dau-tai-day-2-4e6146e8.mp4","durationSec":942.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f4da962a5cf19016","etag":"b867a2aefd72c0c78e769ae600a6ca00","kichThuoc":82380414,"giay":948,"goc":1797119996219,"noiDung":"240938afe60c2f55"},
       "parts": [
         {"t":0,"den":96.5,"ten":"Chào bạn · Bắt đầu tại đây 2/2 · Ví dụ: vết sơn và trụ cầu"},
         {"t":96.5,"den":216.84,"ten":"Ví dụ từ hệ thống đang chạy thật"},
@@ -241,7 +241,7 @@
         {"t":932.93,"vi":"Bài tiếp theo, bài 0.1, mình sẽ vào chi tiết khoá học, chạy server đầu tiên và trải rộng bản đồ toàn khoá."}
       ]
     },
-    "nodejs-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-01-ve-khoa-hoc-ban-do-90f345e8.mp4","durationSec":595.93,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-01-ve-khoa-hoc-ban-do-90f345e8.mp4","durationSec":595.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0f8393af56f81fe0","etag":"3380afb1e242810d3e95abff7106acd4","kichThuoc":87324992,"giay":601,"goc":1796148284563,"noiDung":"30638008cc8f3f8f"},
       "parts": [
         {"t":0,"den":103.1,"ten":"Chào bạn · khoá Node.js · Ví dụ: một quán ăn"},
         {"t":103.1,"den":183.26,"ten":"Frontend và backend · Chạy thật: server đầu tiên"},
@@ -340,7 +340,7 @@
         {"t":590.14,"vi":"Bài sau, mình nói cách học khoá này cho hiệu quả."}
       ]
     },
-    "nodejs-0-2-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-02-cach-hoc-hieu-qua-f677b3a1.mp4","durationSec":618.02,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-0-2-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-02-cach-hoc-hieu-qua-f677b3a1.mp4","durationSec":618.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6982eb1b9543589","etag":"f41f3cee86ca90003dbdf9cd9d8e50ae","kichThuoc":85685560,"giay":623,"goc":1796148514081,"noiDung":"1c78e4eee89bb9fb"},
       "parts": [
         {"t":0,"den":87.57,"ten":"Chào bạn · Node.js Bài 0.2 · Ví dụ: hai bạn, sáu mươi giờ"},
         {"t":87.57,"den":183.25,"ten":"Đọc code không phải là học · Vòng lặp năm bước"},
@@ -452,7 +452,7 @@
         {"t":610.33,"vi":"Bài sau, mình cài môi trường làm việc, đúng cách để sau này đổi được phiên bản."}
       ]
     },
-    "nodejs-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-03-cai-dat-moi-truong-98d6367b.mp4","durationSec":566.74,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-03-cai-dat-moi-truong-98d6367b.mp4","durationSec":566.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"45087e854363d54c","etag":"1622cfbb253dfca32c83d720452fb810","kichThuoc":77737671,"giay":572,"goc":1796148519488,"noiDung":"182a99096bdad548"},
       "parts": [
         {"t":0,"den":102.91,"ten":"Chào bạn · Node.js Bài 0.3 · Ví dụ: hai dự án, hai bản Node"},
         {"t":102.91,"den":217.06,"ten":"Chọn bản nào: LTS · macOS và Linux: nvm"},
@@ -553,7 +553,7 @@
         {"t":559.66,"vi":"Bài sau, mình xem dự án Notes API sẽ theo bạn suốt khoá học."}
       ]
     },
-    "nodejs-0-4-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-04-du-an-xuyen-suot-1761ef13.mp4","durationSec":557.69,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-0-4-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/00-gioi-thieu-huong-dan-hoc/00-04-du-an-xuyen-suot-1761ef13.mp4","durationSec":557.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c72f9fab1354a7a0","etag":"bf19afe38b1f73be7695013669f5df60","kichThuoc":75946470,"giay":563,"goc":1796150547627,"noiDung":"113a386c7d2da612"},
       "parts": [
         {"t":0,"den":83.17,"ten":"Chào bạn · Node.js Bài 0.4"},
         {"t":83.17,"den":186.75,"ten":"Một dự án lớn dần · Notes API và bốn tầng"},
@@ -649,7 +649,7 @@
         {"t":549.14,"vi":"Bài sau, ta vào chương 1 với biến và phạm vi: var, let và const."}
       ]
     },
-    "nodejs-1-1-bien-pham-vi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-01-bien-pham-vi-962e600f.mp4","durationSec":565.32,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-1-1-bien-pham-vi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-01-bien-pham-vi-962e600f.mp4","durationSec":565.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2804abdfa22d27f8","etag":"d744d06d9b3490aa1d6ef361990d7f49","kichThuoc":70964582,"giay":571,"goc":1796148503008,"noiDung":"0ab6f73351d32751"},
       "parts": [
         {"t":0,"den":107.74,"ten":"Chào bạn · Node.js Bài 1.1 · Đoán: vòng lặp in ra gì"},
         {"t":107.74,"den":196.45,"ten":"Mô phỏng: hộp phạm vi · Slide: hộp phạm vi"},
@@ -753,7 +753,7 @@
         {"t":558.59,"vi":"Bài sau, mình học hàm, closure và từ khoá this."}
       ]
     },
-    "nodejs-1-2-ham-closure-this": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-02-ham-closure-this-010ad4a4.mp4","durationSec":605.06,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-1-2-ham-closure-this": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-02-ham-closure-this-010ad4a4.mp4","durationSec":605.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"492ddc6565371f2a","etag":"e220ceaf5985f0fc7fccc955debc8982","kichThuoc":80354137,"giay":610,"goc":1796148624262,"noiDung":"6e01c5f0d18616ec"},
       "parts": [
         {"t":0,"den":88.24,"ten":"Chào bạn · Node.js Bài 1.2 · Câu đố: biến đáng lẽ đã chết"},
         {"t":88.24,"den":166.13,"ten":"Closure là hàm đeo ba lô · Mô phỏng: ba lô của hàm"},
@@ -862,7 +862,7 @@
         {"t":598.43,"vi":"Bài sau, mình xem vì sao sửa bản sao mà bản gốc lại đổi."}
       ]
     },
-    "nodejs-1-3-object-tham-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-03-object-mang-tham-chieu-4be439bc.mp4","durationSec":562.63,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-1-3-object-tham-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-03-object-mang-tham-chieu-4be439bc.mp4","durationSec":562.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"302a97796dcf78b5","etag":"0ec9ef3d3301dc513384aa89e19bd7a0","kichThuoc":76913870,"giay":568,"goc":1796047316535,"noiDung":"03dc961e7015d2ef"},
       "parts": [
         {"t":0,"den":88.17,"ten":"Chào bạn · Node.js Bài 1.3 · Chạy thật: bản gốc tự đổi"},
         {"t":88.17,"den":174.88,"ten":"Nguyên thuỷ chép, object chia sẻ · Mô phỏng: stack và heap"},
@@ -964,7 +964,7 @@
         {"t":556.67,"vi":"Bài sau là bài quan trọng nhất chương: bất đồng bộ."}
       ]
     },
-    "nodejs-1-4-bat-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-04-bat-dong-bo-tron-657173dd.mp4","durationSec":1260.48,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-1-4-bat-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-04-bat-dong-bo-tron-657173dd.mp4","durationSec":1260.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ad096c0a97a43d87","etag":"abb055b7c8cf0c05679ee3f0a53d0911","kichThuoc":165791393,"giay":1260,"goc":1797074849749,"tron":true,"noiDung":"0a1786f19a02b754"},
       "parts": [
         {"t":5.1,"den":97.67,"ten":"Phần 1 · Chào bạn · Node.js Bài 1.4 · Ví dụ: cái chuông báo"},
         {"t":97.67,"den":191.81,"ten":"Phần 1 · Backend chủ yếu là chờ · Ba thế hệ"},
@@ -1187,7 +1187,7 @@
         {"t":1247.92,"vi":"Bài sau, mình học module, CommonJS và ES Modules."}
       ]
     },
-    "nodejs-1-5-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-05-module-commonjs-esm-2c1db0d2.mp4","durationSec":588.05,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-1-5-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/01-javascript-nen-tang/01-05-module-commonjs-esm-2c1db0d2.mp4","durationSec":588.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e55acaf54e8a65e0","etag":"895cc7f35eab72f0eb86d4073e770503","kichThuoc":76776218,"giay":593,"goc":1796148607991,"noiDung":"d3babd4367905464"},
       "parts": [
         {"t":0,"den":83.99,"ten":"Chào bạn · Node.js Bài 1.5 · Tình huống: hai lỗi soi gương"},
         {"t":83.99,"den":165.17,"ten":"Vì sao có module, vì sao hai hệ"},
@@ -1293,7 +1293,7 @@
         {"t":580.94,"vi":"Bài sau, ta sang chương 2 và mở Node ra xem bên trong có gì."}
       ]
     },
-    "nodejs-10-1-nhan-file-multipart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-01-nhan-file-multipart-tron-1b5efda6.mp4","durationSec":1209.98,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-10-1-nhan-file-multipart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-01-nhan-file-multipart-tron-1b5efda6.mp4","durationSec":1209.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd55341efe9d13d2","etag":"33cd5cf41fcc8517114110b86de18686","kichThuoc":204398603,"giay":1210,"goc":1796253282914,"tron":true,"noiDung":"a4956c908e0439ce"},
       "parts": [
         {"t":5.1,"den":113.14,"ten":"Phần 1 · Chào bạn · Node.js Chương 10"},
         {"t":113.14,"den":202.33,"ten":"Phần 1 · File là một giống loài khác · Ba đường để file vào máy chủ"},
@@ -1489,7 +1489,7 @@
         {"t":1193.43,"vi":"Bài sau, 10.2: object storage và URL ký sẵn, lần upload mà server của bạn không bao giờ nhìn thấy."}
       ]
     },
-    "nodejs-10-2-object-storage-presigned": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-02-object-storage-presigned-tron-a293299f.mp4","durationSec":1365.33,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-10-2-object-storage-presigned": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-02-object-storage-presigned-tron-a293299f.mp4","durationSec":1365.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db29eed4fd76d660","etag":"dbbcd9369ef08956f5713575fdea8a96","kichThuoc":237464764,"giay":1365,"goc":1797080056936,"tron":true,"noiDung":"534dcca7c4852568"},
       "parts": [
         {"t":5.1,"den":109.54,"ten":"Phần 1 · Chào bạn · Node.js Bài 10.2"},
         {"t":109.54,"den":193.13,"ten":"Phần 1 · Vì sao không lưu lên đĩa server · Không phải hệ thống file"},
@@ -1707,7 +1707,7 @@
         {"t":1348.93,"vi":"Một shell PHP đổi tên thành png, và một ảnh PNG bảy trăm năm mươi tám kilobyte ăn gần hai trăm megabyte RAM."}
       ]
     },
-    "nodejs-10-3-kiem-file-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-03-kiem-file-that-tron-342b00c6.mp4","durationSec":1254.48,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-10-3-kiem-file-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-03-kiem-file-that-tron-342b00c6.mp4","durationSec":1254.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"08b794c6d814be1a","etag":"96ff31a10e19be7bd13616a2ddcc8c9d","kichThuoc":210993750,"giay":1254,"goc":1797080405709,"tron":true,"noiDung":"9783a8c0c9200eb9"},
       "parts": [
         {"t":5.1,"den":104.77,"ten":"Phần 1 · Chào bạn · Node.js Bài 10.3 · Shell PHP qua hai lớp kiểm"},
         {"t":104.77,"den":183.51,"ten":"Phần 1 · Một endpoint, ba bề mặt tấn công"},
@@ -1907,7 +1907,7 @@
         {"t":1237.09,"vi":"Bài sau, 10.4: phục vụ media trở lại, định dạng nào đáng giá, header cache thật của website, và phần ai cũng quên: xoá."}
       ]
     },
-    "nodejs-10-4-phuc-vu-media-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-04-phuc-vu-media-cache-tron-042b7a3c.mp4","durationSec":1172.86,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-10-4-phuc-vu-media-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/10-upload-object-storage/10-04-phuc-vu-media-cache-tron-042b7a3c.mp4","durationSec":1172.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f655ae99f77c444","etag":"d7c21fc4bdc3cf6c42ab8a2083818261","kichThuoc":204847516,"giay":1173,"goc":1797080422204,"tron":true,"noiDung":"278656b6d948e2b8"},
       "parts": [
         {"t":5.1,"den":106.85,"ten":"Phần 1 · Chào bạn · Node.js Bài 10.4"},
         {"t":106.85,"den":196.25,"ten":"Phần 1 · Upload một lần, đọc nghìn lần · Phép đo 1: định dạng và cỡ"},
@@ -2100,7 +2100,7 @@
         {"t":1157.87,"vi":"Chương sau, mười một: realtime với WebSocket, khi server tự lên tiếng mà không cần ai hỏi."}
       ]
     },
-    "nodejs-11-1-websocket-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-01-websocket-co-ban-tron-b19406d6.mp4","durationSec":1382.98,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-11-1-websocket-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-01-websocket-co-ban-tron-b19406d6.mp4","durationSec":1382.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7da1be79be356aa5","etag":"3665b512753819d69530862a0e817c62","kichThuoc":228439374,"giay":1383,"goc":1797080861455,"tron":true,"noiDung":"5b51e0664a7c36a3"},
       "parts": [
         {"t":5.1,"den":116.93,"ten":"Phần 1 · Chào bạn · Node.js Chương 11"},
         {"t":116.93,"den":208.48,"ten":"Phần 1 · Mọi request đều là ý của client · Ba cách biết tin"},
@@ -2324,7 +2324,7 @@
         {"t":1364.56,"vi":"Bài sau, 11.2: ws hay Socket.IO, cái tiện nghi tốn bao nhiêu RAM mỗi kết nối, và một lần phát tin làm gì với event loop của bạn."}
       ]
     },
-    "nodejs-11-2-ws-vs-socketio-rooms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-02-ws-vs-socketio-rooms-tron-f2d2cdd3.mp4","durationSec":1259.78,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-11-2-ws-vs-socketio-rooms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-02-ws-vs-socketio-rooms-tron-f2d2cdd3.mp4","durationSec":1259.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b3ce99c6ebb75e0","etag":"b72a1aa3ae9c4034d50b63f9f7989c50","kichThuoc":221915819,"giay":1260,"goc":1797081187073,"tron":true,"noiDung":"0c3b264df683f9cf"},
       "parts": [
         {"t":5.1,"den":113.93,"ten":"Phần 1 · Chào bạn · Bài 11.2 · Một lượt thích, hai nghìn socket"},
         {"t":113.93,"den":193,"ten":"Phần 1 · ws thô chỉ cho bạn một đường ống"},
@@ -2533,7 +2533,7 @@
         {"t":1240.71,"vi":"Bài sau, 11.3: xác thực một lần, phân quyền mọi lần. Bốn loại token qua cái bắt tay, và một lỗ cho phép bất kỳ ai đã đăng nhập đọc chat riêng của người khác."}
       ]
     },
-    "nodejs-11-3-xac-thuc-phan-quyen-socket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-03-xac-thuc-phan-quyen-socket-tron-78d2f908.mp4","durationSec":1342.89,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-11-3-xac-thuc-phan-quyen-socket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-03-xac-thuc-phan-quyen-socket-tron-78d2f908.mp4","durationSec":1342.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2a950fd4ab0551b4","etag":"f05c9ea9c95dd29c4dac7c92bd69d117","kichThuoc":237271215,"giay":1343,"goc":1797081196257,"tron":true,"noiDung":"b791a69063989522"},
       "parts": [
         {"t":5.1,"den":107.65,"ten":"Phần 1 · Chào bạn · Bài 11.3 · Một sự kiện, một cuộc chat riêng"},
         {"t":107.65,"den":195.49,"ten":"Phần 1 · REST kiểm mỗi lần, socket kiểm một lần"},
@@ -2766,7 +2766,7 @@
         {"t":1326.69,"vi":"Con bug không sinh ra lỗi nào, Redis adapter, sticky session, và một client chậm ăn một trăm tám mươi sáu megabyte."}
       ]
     },
-    "nodejs-11-4-scale-adapter-backpressure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-04-scale-adapter-backpressure-tron-b02fc2c8.mp4","durationSec":1257.62,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-11-4-scale-adapter-backpressure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/11-realtime-websocket/11-04-scale-adapter-backpressure-tron-b02fc2c8.mp4","durationSec":1257.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ea5ae5b36eb89fc8","etag":"b9f3f2ece967b3338945472d9fb964d9","kichThuoc":214014742,"giay":1258,"goc":1797081702003,"tron":true,"noiDung":"5a1f7b92679078ab"},
       "parts": [
         {"t":5.1,"den":118.41,"ten":"Phần 1 · Chào bạn · Bài 11.4 · Gửi đi, thành công, không ai nhận"},
         {"t":118.41,"den":198.59,"ten":"Phần 1 · Khi nào có tiến trình thứ hai"},
@@ -2979,7 +2979,7 @@
         {"t":1242.94,"vi":"Chương 12 đo chính Redis: vòng đi về, pipeline, cache, tính nguyên tử, Pub Sub và Stream."}
       ]
     },
-    "nodejs-12-1-redis-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-01-redis-co-ban-08a48d60.mp4","durationSec":738.61,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-12-1-redis-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-01-redis-co-ban-08a48d60.mp4","durationSec":738.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3931a4d58da9187f","etag":"ee30a306d0610b1b897d96b17c82ba7d","kichThuoc":122524127,"giay":744,"goc":1796157914936,"noiDung":"d94f93d350d4e2d5"},
       "parts": [
         {"t":0,"den":118.07,"ten":"Chào bạn · Bài 12.1 · Cùng một việc, hai tốc độ"},
         {"t":118.07,"den":197.38,"ten":"Hình hài của Redis · Redis nằm ở đâu trong máy tính"},
@@ -3111,7 +3111,7 @@
         {"t":725.73,"vi":"Bài sau, 12.2: cache-aside, khuôn mẫu ai cũng viết đầu tiên, đo trên năm trăm nghìn ghi chú, và bốn lần nó phản chủ."}
       ]
     },
-    "nodejs-12-2-cache-aside": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-02-cache-aside-tron-0c392fb4.mp4","durationSec":1170.28,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-12-2-cache-aside": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-02-cache-aside-tron-0c392fb4.mp4","durationSec":1170.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"315a54d83e039d03","etag":"8b672f5ea906dbdc76d705ed29487f3c","kichThuoc":198645801,"giay":1170,"goc":1796253716747,"tron":true,"noiDung":"0217e7a9e7de9936"},
       "parts": [
         {"t":5.1,"den":104.87,"ten":"Phần 1 · Chào bạn · Bài 12.2 · Lần đầu chậm, lần sau nhanh"},
         {"t":104.87,"den":209.01,"ten":"Phần 1 · Ví dụ đời thường: cuốn sổ cạnh điện thoại"},
@@ -3318,7 +3318,7 @@
         {"t":1153.84,"vi":"Bài sau, 12.3: cùng một trăm nghìn phiên đăng nhập lưu ba cách, và cái vách đá nơi thêm một trường làm RAM gấp năm phẩy sáu lần."}
       ]
     },
-    "nodejs-12-3-cau-truc-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-03-cau-truc-du-lieu-tron-d4078888.mp4","durationSec":1170.24,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-12-3-cau-truc-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-03-cau-truc-du-lieu-tron-d4078888.mp4","durationSec":1170.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6cb21a195a72a606","etag":"9c1b7979555f829663231c865c2bd986","kichThuoc":193956304,"giay":1170,"goc":1797081922223,"tron":true,"noiDung":"10a96212565f921b"},
       "parts": [
         {"t":5.1,"den":101.01,"ten":"Phần 1 · Chào bạn · Bài 12.3 · Cùng thông tin, một nửa RAM"},
         {"t":101.01,"den":207.93,"ten":"Phần 1 · Ví dụ đời thường: hộp hay bìa còng"},
@@ -3518,7 +3518,7 @@
         {"t":1155.65,"vi":"Năm trăm request cùng lọt qua giới hạn một trăm, và con bug INCR rồi EXPIRE khoá người dùng mãi mãi."}
       ]
     },
-    "nodejs-12-4-nguyen-tu-rate-limit-lock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-04-nguyen-tu-rate-limit-lock-tron-ce8b7fec.mp4","durationSec":1161.24,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-12-4-nguyen-tu-rate-limit-lock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-04-nguyen-tu-rate-limit-lock-tron-ce8b7fec.mp4","durationSec":1161.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"436b1f63e7211341","etag":"9a0fa35043676e39e3ed855bd26864f0","kichThuoc":191985435,"giay":1161,"goc":1797081955719,"tron":true,"noiDung":"62412ac896fa76a8"},
       "parts": [
         {"t":5.1,"den":98.1,"ten":"Phần 1 · Chào bạn · Bài 12.4 · Năm trăm request, giới hạn một trăm"},
         {"t":98.1,"den":198.27,"ten":"Phần 1 · Ví dụ đời thường: hai thu ngân, một bảng"},
@@ -3717,7 +3717,7 @@
         {"t":1148.4,"vi":"Vì sao cơ chế adapter của chương 11 lại sai hoàn toàn cho một hàng đợi công việc."}
       ]
     },
-    "nodejs-12-5-pubsub-streams": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-05-pubsub-streams-tron-547fed39.mp4","durationSec":1112.62,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-12-5-pubsub-streams": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-05-pubsub-streams-tron-547fed39.mp4","durationSec":1112.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bdbd0bdf1ae55fc4","etag":"703032c969d63715bcccde04545a501e","kichThuoc":184421335,"giay":1113,"goc":1797082481631,"tron":true,"noiDung":"a750a5792cb19371"},
       "parts": [
         {"t":5.1,"den":110.17,"ten":"Phần 1 · Chào bạn · Bài 12.5 · Tin nhắn đã biến mất"},
         {"t":110.17,"den":206.39,"ten":"Phần 1 · Bạn đã dùng Pub/Sub rồi: chương 11"},
@@ -3898,7 +3898,7 @@
         {"t":1096.71,"vi":"Bài sau, 12.6: vận hành Redis, những lệnh làm cả máy chủ đứng hình, và chuyện gì xảy ra khi Redis đầy."}
       ]
     },
-    "nodejs-12-6-van-hanh-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-06-van-hanh-production-tron-980234cf.mp4","durationSec":1131.03,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-12-6-van-hanh-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/12-redis/12-06-van-hanh-production-tron-980234cf.mp4","durationSec":1131.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"584e17e416c1c480","etag":"77e35f40629358b86ef139f2ee6300b8","kichThuoc":188347805,"giay":1131,"goc":1796254188292,"tron":true,"noiDung":"1edb93bf66f4cfac"},
       "parts": [
         {"t":5.1,"den":108.99,"ten":"Phần 1 · Chào bạn · Bài 12.6 · Lệnh của bạn, người khác chờ"},
         {"t":108.99,"den":189.44,"ten":"Phần 1 · Ví dụ đời thường: một quầy, một khách chậm"},
@@ -4076,7 +4076,7 @@
         {"t":1115.36,"vi":"Chương sau, 13: tác vụ nền và hàng đợi với BullMQ, mọi thứ bài 12.5 dựng bằng tay, được làm sẵn."}
       ]
     },
-    "nodejs-13-1-vi-sao-hang-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-01-vi-sao-hang-doi-66471e73.mp4","durationSec":808.57,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-13-1-vi-sao-hang-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-01-vi-sao-hang-doi-66471e73.mp4","durationSec":808.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"513009919e467f25","etag":"6db971208148b2f86cb5f49214a27257","kichThuoc":145182588,"giay":814,"goc":1796206458548,"noiDung":"2ca6e173c8c6bfcc"},
       "parts": [
         {"t":0,"den":112.09,"ten":"Chào bạn · Chương 13 · Một trăm người, năm email"},
         {"t":112.09,"den":194.23,"ten":"Cái gì thật sự hỏng · Ví dụ đời thường: thu ngân và nhà bếp"},
@@ -4219,7 +4219,7 @@
         {"t":802.16,"vi":"Bài sau, 13.2: mở hộp BullMQ ra xem."}
       ]
     },
-    "nodejs-13-2-bullmq-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-02-bullmq-co-ban-a19c1c20.mp4","durationSec":803.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nodejs-13-2-bullmq-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-02-bullmq-co-ban-a19c1c20.mp4","durationSec":803.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6dd32a3194f94d78","etag":"880fcec7f119445e85a24df5e2c13cb1","kichThuoc":148798929,"giay":808,"goc":1795615961897,"noiDung":"c2e5236b63f29cb7"},
       "parts": [
         {"t":0,"den":106.54,"ten":"Chào bạn · Bài 13.2 · Một job đi một vòng"},
         {"t":106.54,"den":207.37,"ten":"Từ bài 12.5 sang một thư viện · Ba đối tượng là cả bộ API"},
@@ -4309,7 +4309,7 @@
         {"t":795.31,"vi":"Bài sau, 13.3: thử lại, backoff, và idempotent."}
       ]
     },
-    "nodejs-13-3-thu-lai-va-idempotent": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-03-thu-lai-va-idempotent-tron-589ba242.mp4","durationSec":1153.49,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-13-3-thu-lai-va-idempotent": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-03-thu-lai-va-idempotent-tron-589ba242.mp4","durationSec":1153.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"911cf9b210246323","etag":"7e8209adc14e289ccc0276372ab9968c","kichThuoc":202430958,"giay":1153,"goc":1796254607704,"tron":true,"noiDung":"266372803469b05e"},
       "parts": [
         {"t":5.1,"den":104.05,"ten":"Phần 1 · Chào bạn · Bài 13.3 · Một đơn hàng, ba lần trừ tiền"},
         {"t":104.05,"den":209.01,"ten":"Phần 1 · Ví dụ đời thường: người giao hàng và cô thu ngân"},
@@ -4506,7 +4506,7 @@
         {"t":1143.02,"vi":"Bài sau, 13.4: lịch trình."}
       ]
     },
-    "nodejs-13-4-lich-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-04-lich-trinh-tron-8743e379.mp4","durationSec":1060.12,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-13-4-lich-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-04-lich-trinh-tron-8743e379.mp4","durationSec":1060.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3387b05d42aee72e","etag":"e6093c8e4363fde707f2008476778d50","kichThuoc":175224683,"giay":1060,"goc":1796254993755,"tron":true,"noiDung":"fd94d4b2e97a5928"},
       "parts": [
         {"t":5.1,"den":106.82,"ten":"Phần 1 · Chào bạn · Bài 13.4"},
         {"t":106.82,"den":182.78,"ten":"Phần 1 · Ví dụ đời thường: phòng khám · Delay: \"không sớm hơn\""},
@@ -4679,7 +4679,7 @@
         {"t":1049.01,"vi":"Bài sau, 13.5: khi worker chết."}
       ]
     },
-    "nodejs-13-5-worker-chet-va-van-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-05-worker-chet-va-van-hanh-tron-ca9b62b6.mp4","durationSec":1204.84,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-13-5-worker-chet-va-van-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/13-tac-vu-nen-hang-doi/13-05-worker-chet-va-van-hanh-tron-ca9b62b6.mp4","durationSec":1204.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"287fadf832f5514f","etag":"faf59a61f2a14f6d74d51ab095537f02","kichThuoc":209201778,"giay":1205,"goc":1796255335986,"tron":true,"noiDung":"259db1c8d5d1550b"},
       "parts": [
         {"t":5.1,"den":82.29,"ten":"Phần 1 · Chào bạn · Bài 13.5 · Giết worker giữa job"},
         {"t":82.29,"den":168.34,"ten":"Phần 1 · Bài này bạn mang về gì · Ví dụ đời thường: sổ mượn đồ"},
@@ -4878,7 +4878,7 @@
         {"t":1194.18,"vi":"Chương sau, 14: kiểm thử."}
       ]
     },
-    "nodejs-14-1-vi-sao-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-01-vi-sao-test-579a99aa.mp4","durationSec":752.87,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-14-1-vi-sao-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-01-vi-sao-test-579a99aa.mp4","durationSec":752.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e03646921c8e584e","etag":"431e55178ddde3d67afd400ead327e7f","kichThuoc":130821578,"giay":758,"goc":1796206798809,"noiDung":"12e892fb285fe74d"},
       "parts": [
         {"t":0,"den":107.17,"ten":"Chào bạn · Chương 14 · Cùng một luật, ba cái giá"},
         {"t":107.17,"den":209.94,"ten":"Ví dụ đời thường: nhà máy ô tô · Vì sao cần một bộ test"},
@@ -5003,7 +5003,7 @@
         {"t":747.14,"vi":"Bài sau, 14.2: test đơn vị."}
       ]
     },
-    "nodejs-14-2-unit-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-02-unit-test-tron-00eb51d1.mp4","durationSec":1040.88,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-14-2-unit-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-02-unit-test-tron-00eb51d1.mp4","durationSec":1040.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc1dfd4ea65a948c","etag":"08552f5edca5416a8335b82dde30f3bb","kichThuoc":179722965,"giay":1041,"goc":1797082599530,"tron":true,"noiDung":"0bbbbd1cf26b6094"},
       "parts": [
         {"t":5.1,"den":100,"ten":"Phần 1 · Chào bạn · Bài 14.2 · Mười hai test, vài mili giây"},
         {"t":100,"den":194.75,"ten":"Phần 1 · Ví dụ đời thường: phim trường · Hình dạng một bài test"},
@@ -5183,7 +5183,7 @@
         {"t":1028.61,"vi":"Bài sau, 14.3: tầng HTTP với supertest."}
       ]
     },
-    "nodejs-14-3-supertest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-03-supertest-bb2925ab.mp4","durationSec":667.61,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-14-3-supertest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-03-supertest-bb2925ab.mp4","durationSec":667.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6d84f97f0ff0241","etag":"44444bd728e743bf9d2f3d884f9ef573","kichThuoc":108107718,"giay":673,"goc":1796313952258,"noiDung":"4c813a9413d65603"},
       "parts": [
         {"t":0,"den":115.28,"ten":"Chào bạn · Bài 14.3 · Sáu yêu cầu thật"},
         {"t":115.28,"den":216.15,"ten":"Ví dụ đời thường: cửa trước · Một thay đổi: hàm dựng app"},
@@ -5303,7 +5303,7 @@
         {"t":660.87,"vi":"Bài sau, 14.4: cơ sở dữ liệu thật trong test."}
       ]
     },
-    "nodejs-14-4-db-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-04-db-that-tron-6be12170.mp4","durationSec":1049.71,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-14-4-db-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-04-db-that-tron-6be12170.mp4","durationSec":1049.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e3a46af812189e41","etag":"94236722babf967bc51da224cdb9be6a","kichThuoc":177578279,"giay":1050,"goc":1797082621649,"tron":true,"noiDung":"60b2564c7fde8ee4"},
       "parts": [
         {"t":5.1,"den":106.52,"ten":"Phần 1 · Chào bạn · Bài 14.4 · Năm yêu cầu, cùng một lúc"},
         {"t":106.52,"den":202.64,"ten":"Phần 1 · Ví dụ đời thường: sân tập và đường phố · Phép đo phân định"},
@@ -5480,7 +5480,7 @@
         {"t":1036.97,"vi":"Bài sau, 14.5: độ phủ, test chập chờn và CI."}
       ]
     },
-    "nodejs-14-5-do-phu-flaky-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-05-do-phu-tron-a7aadcb8.mp4","durationSec":1074.65,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-14-5-do-phu-flaky-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/14-kiem-thu/14-05-do-phu-tron-a7aadcb8.mp4","durationSec":1074.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2699c8901bac599f","etag":"05c27708e2eb4cc4d69764a06da521a5","kichThuoc":168738739,"giay":1075,"goc":1797083056025,"tron":true,"noiDung":"a274e233c5ff590d"},
       "parts": [
         {"t":5.1,"den":103.4,"ten":"Phần 1 · Chào bạn · Bài 14.5 · Một trăm phần trăm, và một lỗ hổng"},
         {"t":103.4,"den":202.18,"ten":"Phần 1 · Ví dụ đời thường: máy báo khói · Toàn bộ luật phân quyền"},
@@ -5655,7 +5655,7 @@
         {"t":1062.62,"vi":"Chương sau, chương 15: log và khả năng quan sát."}
       ]
     },
-    "nodejs-15-1-log-co-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-01-log-co-cau-truc-tron-ad552187.mp4","durationSec":1437.89,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-15-1-log-co-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-01-log-co-cau-truc-tron-ad552187.mp4","durationSec":1437.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f198b67f1b0cdd9","etag":"4d0594d92df665774d15d98d927d8b22","kichThuoc":238041672,"giay":1438,"goc":1797083167466,"tron":true,"noiDung":"0fa7d04fa50dd0f4"},
       "parts": [
         {"t":5.1,"den":85.31,"ten":"Phần 1 · Chào bạn · Bài 15.1 · Một dòng log tốn bao nhiêu"},
         {"t":85.31,"den":173.92,"ten":"Phần 1 · Bài này bạn mang về gì · Production lấy mất cái terminal"},
@@ -5887,7 +5887,7 @@
         {"t":1428.7,"vi":"Một trường duy nhất ghép chúng lại."}
       ]
     },
-    "nodejs-15-2-request-id": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-02-request-id-tron-41e12993.mp4","durationSec":1209.41,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-15-2-request-id": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-02-request-id-tron-41e12993.mp4","durationSec":1209.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"330a07f3bedf26b9","etag":"6b8cbd10b400bacbe2054d4bb692b2f1","kichThuoc":203038849,"giay":1209,"goc":1797083200834,"tron":true,"noiDung":"b22b48961e0670f0"},
       "parts": [
         {"t":5.1,"den":110.31,"ten":"Phần 1 · Chào bạn · Bài 15.2 · Mười tám dòng, ba request"},
         {"t":110.31,"den":211.83,"ten":"Phần 1 · Ví dụ đời thường: bếp có phiếu"},
@@ -6090,7 +6090,7 @@
         {"t":1194.48,"vi":"Bài sau, 15.3: giữ log tốn bao nhiêu tiền mỗi ngày, và tìm một dòng trong một triệu dòng mất bao lâu."}
       ]
     },
-    "nodejs-15-3-chi-phi-va-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-03-chi-phi-va-tim-kiem-tron-7461d447.mp4","durationSec":1206.21,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-15-3-chi-phi-va-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-03-chi-phi-va-tim-kiem-tron-7461d447.mp4","durationSec":1206.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ae3f840f87dd174a","etag":"a1c432f4e0bcf954c0955859bd2ddbc1","kichThuoc":198920198,"giay":1206,"goc":1797083661822,"tron":true,"noiDung":"e5835e5a1e3637b3"},
       "parts": [
         {"t":5.1,"den":111.52,"ten":"Phần 1 · Chào bạn · Bài 15.3 · Một cây kim trong một triệu dòng"},
         {"t":111.52,"den":205.16,"ten":"Phần 1 · Vì sao log có vẻ miễn phí"},
@@ -6281,7 +6281,7 @@
         {"t":1189.88,"vi":"Bài sau, 15.4: metric, một bộ đếm mười triệu lần vẫn chỉ tốn tám byte, cho tới khi một cái nhãn phá hỏng tất cả."}
       ]
     },
-    "nodejs-15-4-metrics-prometheus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-04-metrics-prometheus-tron-2dfcada0.mp4","durationSec":1267.93,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-15-4-metrics-prometheus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-04-metrics-prometheus-tron-2dfcada0.mp4","durationSec":1267.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"41e78613433ad8f1","etag":"679a3bedf2a02404c384fc9574ccc20c","kichThuoc":209738403,"giay":1268,"goc":1797084008004,"tron":true,"noiDung":"7e138cd98a9edcf5"},
       "parts": [
         {"t":5.1,"den":112.07,"ten":"Phần 1 · Chào bạn · Bài 15.4 · Ba trăm request, bảy dòng"},
         {"t":112.07,"den":203.96,"ten":"Phần 1 · Ví dụ đời thường: đồng hồ km và nhật ký"},
@@ -6480,7 +6480,7 @@
         {"t":1251.93,"vi":"Bài sau, 15.5: trace, cây thời gian của một request, cho biết từng mili giây đã đi đâu."}
       ]
     },
-    "nodejs-15-5-opentelemetry-trace": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-05-opentelemetry-trace-tron-e55f43eb.mp4","durationSec":1286.48,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-15-5-opentelemetry-trace": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-05-opentelemetry-trace-tron-e55f43eb.mp4","durationSec":1286.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3604f761cdb6ebd","etag":"edee99307cf87563d8f7e3cd1d17ce01","kichThuoc":209341479,"giay":1286,"goc":1797084069002,"tron":true,"noiDung":"f96aabac4fbb7fca"},
       "parts": [
         {"t":5.1,"den":113.86,"ten":"Phần 1 · Chào bạn · Bài 15.5"},
         {"t":113.86,"den":202,"ten":"Phần 1 · Ví dụ đời thường: lịch trình có bấm giờ"},
@@ -6673,7 +6673,7 @@
         {"t":1271.15,"vi":"Bài sau, 15.6: health check, cảnh báo, và chuyện bị gọi dậy lúc ba giờ sáng."}
       ]
     },
-    "nodejs-15-6-health-check-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-06-health-check-canh-bao-tron-9c441350.mp4","durationSec":1251.71,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-15-6-health-check-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/15-log-quan-sat/15-06-health-check-canh-bao-tron-9c441350.mp4","durationSec":1251.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e16f3c940202115b","etag":"bca13b6a8813f0e4ee75b21b4bde295d","kichThuoc":198696095,"giay":1252,"goc":1797084556714,"tron":true,"noiDung":"0d2d7fe763e08211"},
       "parts": [
         {"t":5.1,"den":120.88,"ten":"Phần 1 · Chào bạn · Bài 15.6"},
         {"t":120.88,"den":203,"ten":"Phần 1 · Ví dụ đời thường: hai câu hỏi ở phòng khám"},
@@ -6863,7 +6863,7 @@
         {"t":1238.89,"vi":"Giờ bạn đã thấy được thời gian đi đâu, mình đo xem thứ gì thật sự làm nó nhanh hơn."}
       ]
     },
-    "nodejs-16-1-do-truoc-khi-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-01-do-truoc-khi-doan-f816a980.mp4","durationSec":737.65,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-16-1-do-truoc-khi-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-01-do-truoc-khi-doan-f816a980.mp4","durationSec":737.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12b484408ce53ea1","etag":"cf1249d5cf065d56821fe5ffcd56fcf2","kichThuoc":116120587,"giay":743,"goc":1796318628705,"noiDung":"49c2c468ef1ecb52"},
       "parts": [
         {"t":0,"den":103.53,"ten":"Chào bạn · Bài 16.1 · Cùng một route, nhanh gấp mười hai lần"},
         {"t":103.53,"den":210.74,"ten":"Bệnh nhân · Ví dụ đời thường: bác sĩ chụp X-quang"},
@@ -6986,7 +6986,7 @@
         {"t":727.01,"vi":"Bài sau, 16.2: khi route có database, phép tính đổi hẳn, và thời gian nằm ở một chỗ rất bất ngờ."}
       ]
     },
-    "nodejs-16-2-nut-that-that-su": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-02-nut-that-that-su-b6412cd5.mp4","durationSec":784.34,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-16-2-nut-that-that-su": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-02-nut-that-that-su-b6412cd5.mp4","durationSec":784.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ab1425ca30ef0c84","etag":"ba0bad6ba0270e39eb4dcb3d980fdb5d","kichThuoc":122667666,"giay":790,"goc":1796318476493,"noiDung":"7fd08ca4e10332ce"},
       "parts": [
         {"t":0,"den":109.4,"ten":"Chào bạn · Bài 16.2 · Database làm bốn mươi micro giây"},
         {"t":109.4,"den":207.46,"ten":"Những con số đến từ đâu · Bấm giờ từng phần"},
@@ -7119,7 +7119,7 @@
         {"t":773.68,"vi":"Bài sau, 16.3: nén response, mức cài đặt chậm hơn hàng trăm lần, và cần gạt thứ hai: keep-alive."}
       ]
     },
-    "nodejs-16-3-nen-va-duong-truyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-03-nen-va-duong-truyen-af2f9e96.mp4","durationSec":746.48,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-16-3-nen-va-duong-truyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-03-nen-va-duong-truyen-af2f9e96.mp4","durationSec":746.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10f8e41f73f270ca","etag":"bd03cf4bbec90449a27b6f8597b7b814","kichThuoc":119581379,"giay":752,"goc":1796319082848,"noiDung":"250d20f06a1ee252"},
       "parts": [
         {"t":0,"den":116.33,"ten":"Chào bạn · Bài 16.3 · Một dòng cấu hình"},
         {"t":116.33,"den":210.51,"ten":"Phép đánh đổi thô · Đọc bảng đó"},
@@ -7248,7 +7248,7 @@
         {"t":737.44,"vi":"Bài sau, 16.4: cluster, chạy trên nhiều nhân, và route mà nó không giúp được."}
       ]
     },
-    "nodejs-16-4-cluster-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-04-cluster-mo-rong-ba3db754.mp4","durationSec":759.32,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-16-4-cluster-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-04-cluster-mo-rong-ba3db754.mp4","durationSec":759.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4a19d9a507fe92ca","etag":"48bd8a56f596b73224f3711b016afad3","kichThuoc":111889535,"giay":765,"goc":1796319819122,"noiDung":"1ff1ad63e9d15417"},
       "parts": [
         {"t":0,"den":118.69,"ten":"Chào bạn · Bài 16.4 · Cùng một thay đổi"},
         {"t":118.69,"den":225.05,"ten":"Cluster hoạt động thế nào · Hai route, năm cấu hình"},
@@ -7378,7 +7378,7 @@
         {"t":750.07,"vi":"Bài sau, 16.5: rò rỉ bộ nhớ, ảnh chụp heap, và cú giết không để lại lời nhắn nào."}
       ]
     },
-    "nodejs-16-5-ro-ri-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-05-ro-ri-bo-nho-ea9f1cbe.mp4","durationSec":881.86,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-16-5-ro-ri-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-05-ro-ri-bo-nho-ea9f1cbe.mp4","durationSec":881.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1b2a0192b8ddc91","etag":"2fdf547d3524e3715878751387515b7b","kichThuoc":141339774,"giay":887,"goc":1796320726396,"noiDung":"4b3aaad591ccfd40"},
       "parts": [
         {"t":0,"den":116.03,"ten":"Chào bạn · Bài 16.5 · Bốn đường cong"},
         {"t":116.03,"den":224.68,"ten":"Ba rò rỉ và một mẫu đối chứng · Đọc dòng đối chứng trước"},
@@ -7518,7 +7518,7 @@
         {"t":870.05,"vi":"Bài sau, 16.6: những phép tối ưu vô ích, một bộ tuần tự hoá nhanh hơn mà lại chậm hơn, và ba câu hỏi trước mọi phép tối ưu."}
       ]
     },
-    "nodejs-16-6-toi-uu-vo-ich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-06-toi-uu-vo-ich-tron-a0ad21f0.mp4","durationSec":1112.88,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-16-6-toi-uu-vo-ich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/16-hieu-nang/16-06-toi-uu-vo-ich-tron-a0ad21f0.mp4","durationSec":1112.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b4dcf354361adfcf","etag":"e095f5237ef7ed12f5dbf79d17f774dd","kichThuoc":164977931,"giay":1113,"goc":1797097865751,"tron":true,"noiDung":"22428cbdb0ce0212"},
       "parts": [
         {"t":5.1,"den":104.19,"ten":"Phần 1 · Chào bạn · Bài 16.6 phần 1 · Nhanh hơn, nhưng so với cái gì"},
         {"t":104.19,"den":209.63,"ten":"Phần 1 · Vật chứng A · Đo riêng, trên dữ liệu chương này"},
@@ -7708,7 +7708,7 @@
         {"t":1098.3,"vi":"Chương sau, Chương 17: Docker và triển khai, đưa mọi thứ đã đo lên một máy chủ thật."}
       ]
     },
-    "nodejs-17-1-anh-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-01-anh-docker-2d2111fb.mp4","durationSec":867.45,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-17-1-anh-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-01-anh-docker-2d2111fb.mp4","durationSec":867.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"689619f5b206b31a","etag":"3cf1c5535c99b8af34510d4fb6cc8425","kichThuoc":147819573,"giay":873,"goc":1796221716043,"noiDung":"874973d6ee3fc540"},
       "parts": [
         {"t":0,"den":110.14,"ten":"Chào bạn · Bài 17.1 · Cùng một app, bốn cỡ ảnh"},
         {"t":110.14,"den":207.98,"ten":"Ảnh là thứ đi đường · Mô phỏng: ảnh là chồng tầng"},
@@ -7847,7 +7847,7 @@
         {"t":857.62,"vi":"Bài sau, 17.2: cache tầng, và thứ tự dòng làm mỗi lần build chậm chín phẩy ba lần."}
       ]
     },
-    "nodejs-17-2-cache-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-02-cache-tang-673e1a4c.mp4","durationSec":872.47,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-17-2-cache-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-02-cache-tang-673e1a4c.mp4","durationSec":872.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"df4b0d9b08213703","etag":"2a29941fcc4ed4515b28805e3ba4c367","kichThuoc":151455754,"giay":878,"goc":1796321439158,"noiDung":"f8024cf094e5bc39"},
       "parts": [
         {"t":0,"den":103.81,"ten":"Chào bạn · Bài 17.2 · Sửa một dòng, build lại"},
         {"t":103.81,"den":210.08,"ten":"Quy tắc trong một câu"},
@@ -7988,7 +7988,7 @@
         {"t":862.08,"vi":"Bài sau, 17.3: PID 1, và dòng CMD làm mất mọi request đang xử lý mỗi lần deploy."}
       ]
     },
-    "nodejs-17-3-pid-1-tat-em": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-03-pid-1-tat-em-2d7c07d5.mp4","durationSec":897.51,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-17-3-pid-1-tat-em": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-03-pid-1-tat-em-2d7c07d5.mp4","durationSec":897.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"87d43b3bf56d0bf7","etag":"df8e0f1ee824d33f34cff46d78b0a514","kichThuoc":152007739,"giay":903,"goc":1796321603273,"noiDung":"227a5a779a6c68e7"},
       "parts": [
         {"t":0,"den":116.65,"ten":"Chào bạn · Bài 17.3 · Deploy đúng lúc đang có request"},
         {"t":116.65,"den":200.7,"ten":"Ai là PID 1 · Ba dòng CMD, một ảnh, đo thật"},
@@ -8138,7 +8138,7 @@
         {"t":889.41,"vi":"Bài sau, 17.4: bí mật vẫn nằm nguyên trong ảnh sau khi bạn tưởng đã xoá."}
       ]
     },
-    "nodejs-17-4-bi-mat-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-04-bi-mat-cau-hinh-0cc03964.mp4","durationSec":840.65,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-17-4-bi-mat-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-04-bi-mat-cau-hinh-0cc03964.mp4","durationSec":840.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d5c84b3708aeb17","etag":"2f03f11604d8b255925054cd80a7585b","kichThuoc":146864721,"giay":846,"goc":1796321409215,"noiDung":"5bbae67e402f6f36"},
       "parts": [
         {"t":0,"den":80.85,"ten":"Chào bạn · Bài 17.4 · Xoá rồi mà vẫn còn"},
         {"t":80.85,"den":186.71,"ten":"Bài này bạn mang về gì · Ảnh không phải một thư mục"},
@@ -8267,7 +8267,7 @@
         {"t":830.43,"vi":"Bài sau, 17.5: deploy không gián đoạn, đo bằng cách bắn request liên tục trong suốt lúc đổi container."}
       ]
     },
-    "nodejs-17-5-deploy-khong-gian-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-05-deploy-khong-gian-doan-d20e9555.mp4","durationSec":746.34,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-17-5-deploy-khong-gian-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-05-deploy-khong-gian-doan-d20e9555.mp4","durationSec":746.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4554c6ef48226b46","etag":"3b86e31cab3d857cbdd2e1b70479fbaa","kichThuoc":120168060,"giay":752,"goc":1796321675638,"noiDung":"53010583ba6804e5"},
       "parts": [
         {"t":0,"den":110.79,"ten":"Chào bạn · Bài 17.5 · Bắn request suốt lúc deploy"},
         {"t":110.79,"den":210.08,"ten":"Cách đo: bộ dò không bao giờ dừng"},
@@ -8380,7 +8380,7 @@
         {"t":737.07,"vi":"Bài sau, 17.6: khi deploy nói dối, build cũ, smoke test và quay lui."}
       ]
     },
-    "nodejs-17-6-deploy-hong-quay-lui": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-06-deploy-hong-quay-lui-tron-8541f1f2.mp4","durationSec":1089.94,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-17-6-deploy-hong-quay-lui": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/17-docker-trien-khai/17-06-deploy-hong-quay-lui-tron-8541f1f2.mp4","durationSec":1089.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6f622dbbd5a672ca","etag":"b52567fadb84ac09fd044c8053b5a234","kichThuoc":175222717,"giay":1090,"goc":1797097936897,"tron":true,"noiDung":"7679dc8b32f6cd5b"},
       "parts": [
         {"t":5.1,"den":105.39,"ten":"Phần 1 · Chào bạn · Bài 17.6 · Mọi kiểm tra đều xanh"},
         {"t":105.39,"den":213.4,"ten":"Phần 1 · Sự cố ngày 2 tháng 7 · Chẩn đoán bằng một lệnh"},
@@ -8557,7 +8557,7 @@
         {"t":1076.48,"vi":"Các tầng, ghép nối, khối nguyên hay tách dịch vụ, đo trên chính backend này."}
       ]
     },
-    "nodejs-18-1-tang-va-trach-nhiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-01-tang-va-trach-nhiem-bb1c62cc.mp4","durationSec":729.74,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-18-1-tang-va-trach-nhiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-01-tang-va-trach-nhiem-bb1c62cc.mp4","durationSec":729.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"309bbf84e6419e3f","etag":"0e1b74df405f77be1e440b8d619f7264","kichThuoc":117133257,"giay":735,"goc":1796323823958,"noiDung":"f1c170b7e983d00d"},
       "parts": [
         {"t":0,"den":81.97,"ten":"Chào bạn · Bài 18.1 · Trên bảng trắng và trong repo"},
         {"t":81.97,"den":162.17,"ten":"Bài này bạn mang về gì · Ba tầng, mỗi tầng được biết gì"},
@@ -8672,7 +8672,7 @@
         {"t":719.99,"vi":"Bài sau, 18.2: tổ chức theo loại hay theo tính năng, và cái file sáu nghìn một trăm mười ba dòng."}
       ]
     },
-    "nodejs-18-2-to-chuc-ma-nguon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-02-to-chuc-ma-nguon-a04c97bd.mp4","durationSec":653.92,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-18-2-to-chuc-ma-nguon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-02-to-chuc-ma-nguon-a04c97bd.mp4","durationSec":653.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2ecbe8f7660464a","etag":"c4e0daafd5b5f1f0bb8de9dcf37a9f3e","kichThuoc":103786644,"giay":659,"goc":1796323822661,"noiDung":"17dec336aa161197"},
       "parts": [
         {"t":0,"den":110.13,"ten":"Chào bạn · Bài 18.2 · Bốn file lớn nhất"},
         {"t":110.13,"den":197.76,"ten":"Theo loại, hay theo tính năng · Mỗi cách được gì, mất gì"},
@@ -8782,7 +8782,7 @@
         {"t":645.32,"vi":"Bài sau, 18.3: ghép nối, và sáu trăm lẻ tám model trong cùng một lược đồ."}
       ]
     },
-    "nodejs-18-3-ghep-noi-ranh-gioi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-03-ghep-noi-ranh-gioi-671720d8.mp4","durationSec":715.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nodejs-18-3-ghep-noi-ranh-gioi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-03-ghep-noi-ranh-gioi-671720d8.mp4","durationSec":715.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"df54e68d13969ad3","etag":"60ec2d8e8b1f08292bf09d387354879b","kichThuoc":119682943,"giay":721,"goc":1795615652511,"noiDung":"3ccd569b1e3050e9"},
       "parts": [
         {"t":0,"den":81.73,"ten":"Chào bạn · Bài 18.3 · Ai được dựa vào nhiều nhất"},
         {"t":81.73,"den":186.21,"ten":"Bài này bạn mang về gì · Đo thay vì đoán"},
@@ -8854,7 +8854,7 @@
         {"t":708.2,"vi":"Bài sau, 18.4: khối nguyên hay tách dịch vụ, quyết định bằng số."}
       ]
     },
-    "nodejs-18-4-monolith-hay-tach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-04-monolith-hay-tach-tron-17b403e2.mp4","durationSec":1052.27,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-18-4-monolith-hay-tach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-04-monolith-hay-tach-tron-17b403e2.mp4","durationSec":1052.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54f97c739df75bbf","etag":"664e2c853755388cb0ef2e176bb17ea7","kichThuoc":162749945,"giay":1052,"goc":1797098445295,"tron":true,"noiDung":"85b62c5a3099d642"},
       "parts": [
         {"t":5.1,"den":115.28,"ten":"Phần 1 · Chào bạn · Bài 18.4 · Cùng một việc, hai cách gọi"},
         {"t":115.28,"den":202.26,"ten":"Phần 1 · Tách mua được gì · Tách tốn gì"},
@@ -9009,7 +9009,7 @@
         {"t":1040.49,"vi":"Bài sau, 18.5: những quyết định không rút lại được."}
       ]
     },
-    "nodejs-18-5-quyet-dinh-kho-dao-nguoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-05-quyet-dinh-kho-dao-nguoc-b75d0c77.mp4","durationSec":682.65,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-18-5-quyet-dinh-kho-dao-nguoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-05-quyet-dinh-kho-dao-nguoc-b75d0c77.mp4","durationSec":682.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f1b900062c7a8372","etag":"b7726447be6d3caec847c816bd7b2689","kichThuoc":105274121,"giay":688,"goc":1796328039953,"noiDung":"9e54815ded45d67d"},
       "parts": [
         {"t":0,"den":111.35,"ten":"Chào bạn · Bài 18.5 · Hai quyết định, hai cái giá"},
         {"t":111.35,"den":196.64,"ten":"Hai loại cửa · Các cửa một chiều trong backend"},
@@ -9123,7 +9123,7 @@
         {"t":674.04,"vi":"Bài sau, 18.6, bài cuối khoá: mười tám chương, một hệ thống."}
       ]
     },
-    "nodejs-18-6-tong-ket-khoa-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-06-tong-ket-khoa-hoc-tron-8b6afb38.mp4","durationSec":1003.01,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-18-6-tong-ket-khoa-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/18-kien-truc/18-06-tong-ket-khoa-hoc-tron-8b6afb38.mp4","durationSec":1003.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"90a1b263fc9cd5ff","etag":"bc047e34b3b0d626466b808c77209caa","kichThuoc":151399754,"giay":1003,"goc":1797098710835,"tron":true,"noiDung":"048e3b37b43ca45a"},
       "parts": [
         {"t":5.1,"den":110.82,"ten":"Phần 1 · Chào bạn · Bài 18.6 · Từ 3 3 3 tới một hệ thống"},
         {"t":110.82,"den":198.45,"ten":"Phần 1 · Chương 1 tới 7: nền tảng, HTTP, dữ liệu"},
@@ -9265,7 +9265,7 @@
         {"t":992.91,"vi":"Cảm ơn bạn đã đi cùng suốt mười tám chương."}
       ]
     },
-    "nodejs-2-1-runtime-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-01-nodejs-that-ra-la-gi-84fa6b14.mp4","durationSec":711.67,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-2-1-runtime-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-01-nodejs-that-ra-la-gi-84fa6b14.mp4","durationSec":711.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"324eb5fc31211b77","etag":"bc934b114adbf3d59502c47be0d535bc","kichThuoc":109201561,"giay":717,"goc":1796152192147,"noiDung":"7714b41f5bf39cc9"},
       "parts": [
         {"t":0,"den":92.78,"ten":"Chào bạn · Node.js Bài 2.1 · Đơn luồng mà có mười một luồng"},
         {"t":92.78,"den":220.04,"ten":"Ngôn ngữ, framework, runtime · Trình duyệt cấm, Node cho"},
@@ -9386,7 +9386,7 @@
         {"t":702.49,"vi":"Bài sau, ta xem luồng duy nhất đó làm việc thế nào: event loop, đi qua từng pha."}
       ]
     },
-    "nodejs-2-2-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-02-event-loop-di-qua-tung-pha-fc271994.mp4","durationSec":608.14,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-2-2-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-02-event-loop-di-qua-tung-pha-fc271994.mp4","durationSec":608.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9da3720970ecc8bd","etag":"23ec689d49f290638ce608be32ac8434","kichThuoc":80832508,"giay":613,"goc":1796150539512,"noiDung":"a91e9eb4c9ede108"},
       "parts": [
         {"t":0,"den":82.99,"ten":"Chào bạn · Node.js Bài 2.2 · Đoán thứ tự in ra"},
         {"t":82.99,"den":195.13,"ten":"Một nhân viên, sáu quầy · Event loop thật ra là gì"},
@@ -9493,7 +9493,7 @@
         {"t":600.14,"vi":"Bài sau, mình xem nextTick và microtask có thể bỏ đói cả vòng lặp thế nào."}
       ]
     },
-    "nodejs-2-3-microtask": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-03-nexttick-microtask-bo-doi-118e036b.mp4","durationSec":581.17,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-2-3-microtask": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-03-nexttick-microtask-bo-doi-118e036b.mp4","durationSec":581.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d912dd53ed73cd29","etag":"516b93fe5e0701aa9ef2c1a8472df7ef","kichThuoc":89057174,"giay":586,"goc":1796152070399,"noiDung":"b30d796667b7cf98"},
       "parts": [
         {"t":0,"den":123.16,"ten":"Chào bạn · Node.js Bài 2.3"},
         {"t":123.16,"den":204.52,"ten":"Mô phỏng: xả cạn, kể cả việc thêm vào · Chạy thật: xả cạn"},
@@ -9599,7 +9599,7 @@
         {"t":573.24,"vi":"Bài sau, ta đo xem một phép tính nặng chặn event loop bao lâu, bằng số thật."}
       ]
     },
-    "nodejs-2-4-chan-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-04-chan-event-loop-do-that-cd08ddea.mp4","durationSec":614.81,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-2-4-chan-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-04-chan-event-loop-do-that-cd08ddea.mp4","durationSec":614.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5298fcd4c862dd29","etag":"6894ccfcd18856296f79143a5a2acca1","kichThuoc":103694558,"giay":620,"goc":1796148743845,"noiDung":"e87184ac1243a5d6"},
       "parts": [
         {"t":0,"den":84.08,"ten":"Chào bạn · Node.js Bài 2.4 · Máy tôi chạy nhanh mà"},
         {"t":84.08,"den":175.86,"ten":"Thí nghiệm nhịp tim · Mô phỏng: nhịp tim ngừng đập"},
@@ -9704,7 +9704,7 @@
         {"t":607.84,"vi":"Bài sau, ta chữa bệnh: ba cách đưa việc nặng ra khỏi event loop."}
       ]
     },
-    "nodejs-2-5-worker-threads": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-05-dua-viec-nang-ra-khoi-event-loop-278b1313.mp4","durationSec":610.76,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-2-5-worker-threads": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/02-ben-trong-nodejs-runtime/02-05-dua-viec-nang-ra-khoi-event-loop-278b1313.mp4","durationSec":610.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bfc5d3d1af841058","etag":"28d290f64c16396b67800f01e2d0bd64","kichThuoc":100793039,"giay":616,"goc":1796148961957,"noiDung":"e6f6cfa8e5d41212"},
       "parts": [
         {"t":0,"den":82.41,"ten":"Chào bạn · Node.js Bài 2.5 · Ba liều thuốc"},
         {"t":82.41,"den":170.77,"ten":"Căn bệnh và ba liều thuốc · Thuốc 1: worker thread"},
@@ -9802,7 +9802,7 @@
         {"t":601.91,"vi":"Bài sau, ta sang chương 3: các module lõi, bắt đầu với path và fs."}
       ]
     },
-    "nodejs-3-1-path-fs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-01-path-va-fs-c1f988a5.mp4","durationSec":571.33,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-3-1-path-fs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-01-path-va-fs-c1f988a5.mp4","durationSec":571.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a4506f4bc99a25ec","etag":"6aee4609de34f82c4777006da10f25e6","kichThuoc":90987489,"giay":577,"goc":1796149071525,"noiDung":"bdbb18263d2c4c48"},
       "parts": [
         {"t":0,"den":94.73,"ten":"Chào bạn · Node.js Bài 3.1"},
         {"t":94.73,"den":170.29,"ten":"Đừng nối chuỗi đường dẫn · Mô phỏng: hai hệ điều hành"},
@@ -9902,7 +9902,7 @@
         {"t":563.6,"vi":"Bài sau, ta xuống tới tận byte: Buffer, dữ liệu nhị phân."}
       ]
     },
-    "nodejs-3-2-buffer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-02-buffer-du-lieu-nhi-phan-383ae6a3.mp4","durationSec":543.11,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-3-2-buffer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-02-buffer-du-lieu-nhi-phan-383ae6a3.mp4","durationSec":543.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4188774be10e179","etag":"519b0f6e195eaeff69c8531836523eae","kichThuoc":86976833,"giay":548,"goc":1796149187897,"noiDung":"36afc773015d93df"},
       "parts": [
         {"t":0,"den":81.91,"ten":"Chào bạn · Node.js Bài 3.2 · Chữ cuối thành dấu hỏi"},
         {"t":81.91,"den":179.51,"ten":"Buffer là gì · Ký tự không phải là byte"},
@@ -9995,7 +9995,7 @@
         {"t":532.51,"vi":"Bài sau, ta dùng chính những mẩu byte này để xử lý một tệp ba trăm bốn mươi tám MB mà không làm nổ bộ nhớ: stream."}
       ]
     },
-    "nodejs-3-3-stream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-03-stream-thi-nghiem-348-mb-b429e797.mp4","durationSec":542.97,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-3-3-stream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-03-stream-thi-nghiem-348-mb-b429e797.mp4","durationSec":542.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cfe905dac0e9b6e1","etag":"c7910e75c1a7dba42bbef66d4b03fce2","kichThuoc":91216672,"giay":548,"goc":1796149212150,"noiDung":"03b8c024e5348571"},
       "parts": [
         {"t":0,"den":90,"ten":"Chào bạn · Node.js Bài 3.3 · Mười người cùng upload"},
         {"t":90,"den":175.01,"ten":"Thí nghiệm A: nạp hết · Thí nghiệm B: cho nó chảy"},
@@ -10086,7 +10086,7 @@
         {"t":533.51,"vi":"Bài sau, ta mở xem thứ nằm dưới mọi stream, server và socket: EventEmitter."}
       ]
     },
-    "nodejs-3-4-eventemitter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-04-eventemitter-37f0fa37.mp4","durationSec":542.9,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-3-4-eventemitter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-04-eventemitter-37f0fa37.mp4","durationSec":542.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c713700d0a070d2","etag":"08685e763f0fcb25c656c1285bd7ff83","kichThuoc":85055496,"giay":548,"goc":1796149223855,"noiDung":"001fa72d63f7d6df"},
       "parts": [
         {"t":0,"den":92.99,"ten":"Chào bạn · Node.js Bài 3.4 · Một sự kiện không ai nghe"},
         {"t":92.99,"den":179.97,"ten":"Chạy thật: tất cả đều là emitter · Phát và nghe"},
@@ -10184,7 +10184,7 @@
         {"t":533.95,"vi":"Bài sau, bài cuối chương 3: tự dựng một server HTTP không dùng framework nào."}
       ]
     },
-    "nodejs-3-5-http-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-05-server-http-khong-framework-5db709bd.mp4","durationSec":589.2,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-3-5-http-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/03-cac-module-loi/03-05-server-http-khong-framework-5db709bd.mp4","durationSec":589.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3c5687b7eb8a0680","etag":"be612993807dcea6be46d182a02456a3","kichThuoc":94973780,"giay":594,"goc":1796150896092,"noiDung":"ed9674b406b8fbb4"},
       "parts": [
         {"t":0,"den":99.76,"ten":"Chào bạn · Node.js Bài 3.5 · Một API, không gói nào"},
         {"t":99.76,"den":185.9,"ten":"Toàn bộ server: phần GET · Toàn bộ server: POST và 404"},
@@ -10282,7 +10282,7 @@
         {"t":579.32,"vi":"Bài sau, ta sang chương 4: npm và cách giữ một dự án sạch sẽ, bắt đầu với package.json."}
       ]
     },
-    "nodejs-4-1-package-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/04-npm-giu-du-an-sach/04-01-package-json-npm-scripts-140546ef.mp4","durationSec":722.95,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-4-1-package-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/04-npm-giu-du-an-sach/04-01-package-json-npm-scripts-140546ef.mp4","durationSec":722.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2906fbe958690038","etag":"724d6ede5082d5aa6adaeaba6461fcd1","kichThuoc":109699128,"giay":728,"goc":1796151081675,"noiDung":"c7ff9fadb479d5d4"},
       "parts": [
         {"t":0,"den":119,"ten":"Chào bạn · Node.js Bài 4.1 · Máy bạn chạy, server thì sập"},
         {"t":119,"den":232.2,"ten":"Ví dụ: tấm thẻ công thức nấu ăn · npm init -y: bộ khung"},
@@ -10401,7 +10401,7 @@
         {"t":714.33,"vi":"Bài sau, mình học semver và lockfile, gốc rễ của câu nói máy tôi chạy được mà."}
       ]
     },
-    "nodejs-4-2-semver-lockfile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/04-npm-giu-du-an-sach/04-02-semver-va-lockfile-ccb8dfa0.mp4","durationSec":627.49,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-4-2-semver-lockfile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/04-npm-giu-du-an-sach/04-02-semver-va-lockfile-ccb8dfa0.mp4","durationSec":627.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ce080ed93cd8adff","etag":"b1d710a9dedf7be3b2bebb516ef222a6","kichThuoc":99563577,"giay":633,"goc":1796152105410,"noiDung":"bc2dcd0e2bdf5ce7"},
       "parts": [
         {"t":0,"den":105.83,"ten":"Chào bạn · Node.js Bài 4.2 · Cùng repo, hai phiên bản"},
         {"t":105.83,"den":212.93,"ten":"Ví dụ: một cuốn giáo trình · Đọc một số phiên bản"},
@@ -10502,7 +10502,7 @@
         {"t":623.01,"vi":"Một phụ thuộc, sáu mươi tám gói."}
       ]
     },
-    "nodejs-4-3-bao-mat-npm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/04-npm-giu-du-an-sach/04-03-an-toan-chuoi-cung-ung-9fb76527.mp4","durationSec":712.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nodejs-4-3-bao-mat-npm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/04-npm-giu-du-an-sach/04-03-an-toan-chuoi-cung-ung-9fb76527.mp4","durationSec":712.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"295f6f2e503f5a5c","etag":"f62f2ad6b823d3076ca3c47234da7346","kichThuoc":117493804,"giay":718,"goc":1795614556177,"noiDung":"6b89ddd0b562ca20"},
       "parts": [
         {"t":0,"den":121.37,"ten":"Chào bạn · Node.js Bài 4.3"},
         {"t":121.37,"den":211.37,"ten":"Ví dụ: căn bếp nhà hàng · Một phụ thuộc, sáu mươi tám gói"},
@@ -10589,7 +10589,7 @@
         {"t":704.52,"vi":"Bài sau, ta sang chương 5: Express, bộ khung của mọi API."}
       ]
     },
-    "nodejs-5-1-tu-http-toi-express": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-01-tu-http-toi-express-tron-dbf89695.mp4","durationSec":1176.9,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-5-1-tu-http-toi-express": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-01-tu-http-toi-express-tron-dbf89695.mp4","durationSec":1176.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"65c12fc7098bfcb6","etag":"fb0c561356b456b2284b1b8117a5e187","kichThuoc":170387586,"giay":1177,"goc":1797074849659,"tron":true,"noiDung":"7f99b55bd9642659"},
       "parts": [
         {"t":5.1,"den":111.45,"ten":"Phần 1 · Chào bạn · Node.js Bài 5.1 · Chín dòng, header đầy đủ"},
         {"t":111.45,"den":188.68,"ten":"Phần 1 · Ví dụ: xây một ngôi nhà · Nhắc lại bốn nỗi khổ"},
@@ -10765,7 +10765,7 @@
         {"t":1162.61,"vi":"Bài sau: định tuyến, gồm tham số đường dẫn, chuỗi truy vấn, và Router."}
       ]
     },
-    "nodejs-5-2-dinh-tuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-02-dinh-tuyen-params-query-router-93b08792.mp4","durationSec":798.55,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-5-2-dinh-tuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-02-dinh-tuyen-params-query-router-93b08792.mp4","durationSec":798.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"78d7e69c9abc8439","etag":"2be1ca6a4794512a46c9846170bac42c","kichThuoc":127643397,"giay":804,"goc":1796151310230,"noiDung":"4157ca48a025891c"},
       "parts": [
         {"t":0,"den":104.48,"ten":"Chào bạn · Node.js Bài 5.2 · Trang tạo mới biến mất"},
         {"t":104.48,"den":209.11,"ten":"Ví dụ: quầy lễ tân · Giải phẫu một route"},
@@ -10894,7 +10894,7 @@
         {"t":791.18,"vi":"Bài sau: middleware, sợi dây chuyền mọi request đi qua."}
       ]
     },
-    "nodejs-5-3-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-03-middleware-soi-day-chuyen-tron-0b0746b3.mp4","durationSec":1198.93,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-5-3-middleware": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-03-middleware-soi-day-chuyen-tron-0b0746b3.mp4","durationSec":1198.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c9b7ba90daea67bb","etag":"8b535e8086d1f53d6719f85e5307caf8","kichThuoc":181218746,"giay":1199,"goc":1796252816391,"tron":true,"noiDung":"f5c978da0afc0074"},
       "parts": [
         {"t":5.1,"den":96.48,"ten":"Phần 1 · Chào bạn · Node.js Bài 5.3"},
         {"t":96.48,"den":176.03,"ten":"Phần 1 · Ví dụ: cổng sân bay · Định nghĩa trong một dòng"},
@@ -11080,7 +11080,7 @@
         {"t":1184.96,"vi":"Bài sau: xử lý lỗi tập trung, để một bản ghi hỏng không bao giờ kéo sập server nữa."}
       ]
     },
-    "nodejs-5-4-xu-ly-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-04-xu-ly-loi-tap-trung-tron-bb47aca6.mp4","durationSec":1209,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-5-4-xu-ly-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-04-xu-ly-loi-tap-trung-tron-bb47aca6.mp4","durationSec":1209,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b703fea66c2272ef","etag":"a8251b58a3229e7a232dcf3ec558c8d8","kichThuoc":195555531,"giay":1209,"goc":1797074849761,"tron":true,"noiDung":"4e2ec9fb3e5250d8"},
       "parts": [
         {"t":5.1,"den":102.48,"ten":"Phần 1 · Chào bạn · Node.js Bài 5.4"},
         {"t":102.48,"den":198.46,"ten":"Phần 1 · Ví dụ: một quầy cấp cứu · Nhớ lại bài 3.5"},
@@ -11271,7 +11271,7 @@
         {"t":1196.32,"vi":"Bài sau: ráp mọi thứ của chương này thành Notes API hoàn chỉnh."}
       ]
     },
-    "nodejs-5-5-notes-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-05-rap-notes-api-tron-b3392503.mp4","durationSec":1228.12,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-5-5-notes-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/05-express/05-05-rap-notes-api-tron-b3392503.mp4","durationSec":1228.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2d6dc989549cd731","etag":"f2fbb08e32371a723d48a49127a48111","kichThuoc":191824735,"giay":1228,"goc":1797075492778,"tron":true,"noiDung":"50c0648fb332e207"},
       "parts": [
         {"t":5.1,"den":103.66,"ten":"Phần 1 · Chào bạn · Node.js Bài 5.5 · Đổi database, router không đổi"},
         {"t":103.66,"den":192.1,"ten":"Phần 1 · Ví dụ: một nhà hàng nhỏ · Bố cục thư mục"},
@@ -11470,7 +11470,7 @@
         {"t":1215.31,"vi":"Chương sau: thiết kế REST API sao cho người khác dùng mà thấy dễ chịu."}
       ]
     },
-    "nodejs-6-1-tai-nguyen-phuong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-01-tai-nguyen-phuong-thuc-tron-b72f8536.mp4","durationSec":1324.91,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-6-1-tai-nguyen-phuong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-01-tai-nguyen-phuong-thuc-tron-b72f8536.mp4","durationSec":1324.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2d42a4db3091ffd6","etag":"87390d1a81436f5d8a8b13a054e4db0f","kichThuoc":200293507,"giay":1325,"goc":1797075538983,"tron":true,"noiDung":"5e1404a494d9b635"},
       "parts": [
         {"t":5.1,"den":110.68,"ten":"Phần 1 · Chào bạn · Node.js Bài 6.1"},
         {"t":110.68,"den":199.36,"ten":"Phần 1 · Ví dụ: phiếu gọi món · Danh từ, không phải động từ"},
@@ -11695,7 +11695,7 @@
         {"t":1310.98,"vi":"Bài sau: mã trạng thái, và một hình dạng phản hồi chốt một lần cho cả API."}
       ]
     },
-    "nodejs-6-2-ma-trang-thai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-02-ma-trang-thai-tron-232efab4.mp4","durationSec":1063.3,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-6-2-ma-trang-thai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-02-ma-trang-thai-tron-232efab4.mp4","durationSec":1063.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"34c60c1f01b30828","etag":"9919c7e54f2b8a3b0cad04563790d851","kichThuoc":165308808,"giay":1063,"goc":1797075539972,"tron":true,"noiDung":"a7ca8f743b6888f8"},
       "parts": [
         {"t":5.1,"den":103.6,"ten":"Phần 1 · Chào bạn · Node.js Bài 6.2 · Sai một mã, client quay vòng"},
         {"t":103.6,"den":181.56,"ten":"Phần 1 · Ví dụ: phiếu báo phát hàng · Những mã bạn thật sự cần"},
@@ -11879,7 +11879,7 @@
         {"t":1050.32,"vi":"Bài sau: kiểm tra dữ liệu bằng lược đồ, và trả lỗi theo từng trường."}
       ]
     },
-    "nodejs-6-3-validate-schema": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-03-validate-schema-tron-2145806b.mp4","durationSec":1151.64,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-6-3-validate-schema": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-03-validate-schema-tron-2145806b.mp4","durationSec":1151.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dd536603f978e147","etag":"e8e746cf897712831d500d0270e60e62","kichThuoc":187572683,"giay":1152,"goc":1797076108237,"tron":true,"noiDung":"fc7813e8639a576d"},
       "parts": [
         {"t":5.1,"den":99.07,"ten":"Phần 1 · Chào bạn · Node.js Bài 6.3 · Ba lỗi, ba lần bấm gửi"},
         {"t":99.07,"den":180.89,"ten":"Phần 1 · Ví dụ: quầy check-in sân bay · Quy tắc bài này áp đặt"},
@@ -12062,7 +12062,7 @@
         {"t":1138.34,"vi":"Bài sau: phân trang, lọc và sắp xếp, đo thật trên một triệu dòng."}
       ]
     },
-    "nodejs-6-4-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-04-phan-trang-tron-d31ba038.mp4","durationSec":1221.76,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-6-4-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-04-phan-trang-tron-d31ba038.mp4","durationSec":1221.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cfd786ddd3d8f360","etag":"0700733315dea69fddd3c48b07ce9679","kichThuoc":185984017,"giay":1222,"goc":1797076117847,"tron":true,"noiDung":"4b6822f3328bf5b7"},
       "parts": [
         {"t":5.1,"den":105.73,"ten":"Phần 1 · Chào bạn · Node.js Bài 6.4 · Trang cuối chậm gấp nghìn lần"},
         {"t":105.73,"den":181.67,"ten":"Phần 1 · Ví dụ: cuốn sách nghìn trang"},
@@ -12263,7 +12263,7 @@
         {"t":1207.04,"vi":"Bài sau: hợp đồng API, gồm phiên bản, ETag, và khoá idempotency."}
       ]
     },
-    "nodejs-6-5-hop-dong-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-05-hop-dong-api-tron-30d62fd2.mp4","durationSec":1178.94,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-6-5-hop-dong-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/06-thiet-ke-rest-api/06-05-hop-dong-api-tron-30d62fd2.mp4","durationSec":1178.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"49cdb1431e60a50a","etag":"8cd29edecd0d260491d0d69b28d614fd","kichThuoc":201950377,"giay":1179,"goc":1797076207476,"tron":true,"noiDung":"ac611be42443bb2d"},
       "parts": [
         {"t":5.1,"den":102.02,"ten":"Phần 1 · Chào bạn · Node.js Bài 6.5 · Một dòng .max(200), app cũ vỡ"},
         {"t":102.02,"den":185.36,"ten":"Phần 1 · Ví dụ: ổ cắm điện · Cái gì làm vỡ client"},
@@ -12458,7 +12458,7 @@
         {"t":1167.5,"vi":"Cái Map trong Notes API sẽ thành một cơ sở dữ liệu thật."}
       ]
     },
-    "nodejs-7-1-ket-noi-va-pool": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-01-ket-noi-va-pool-tron-590bed57.mp4","durationSec":1217.47,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-7-1-ket-noi-va-pool": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-01-ket-noi-va-pool-tron-590bed57.mp4","durationSec":1217.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5cddf1b12b062087","etag":"41b7b64aaafed83bdfe26db247493c6d","kichThuoc":218348403,"giay":1217,"goc":1797076946368,"tron":true,"noiDung":"13a77b5b7f793d33"},
       "parts": [
         {"t":5.1,"den":100.39,"ten":"Phần 1 · Chào bạn · Node.js Bài 7.1 · Khởi động lại là mất sạch"},
         {"t":100.39,"den":216,"ten":"Phần 1 · Con bug: cùng thao tác, hai server"},
@@ -12651,7 +12651,7 @@
         {"t":1202.4,"vi":"Bài sau, 7.2: lược đồ, migration, và một migration chết giữa đường trên bảng đã có dữ liệu."}
       ]
     },
-    "nodejs-7-2-luoc-do-va-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-02-luoc-do-va-migration-tron-4cbf1305.mp4","durationSec":1317.38,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-7-2-luoc-do-va-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-02-luoc-do-va-migration-tron-4cbf1305.mp4","durationSec":1317.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"80d12dee81971d58","etag":"d5d61b612459ab26706f770100650e81","kichThuoc":233504105,"giay":1317,"goc":1797076977634,"tron":true,"noiDung":"dd9617def87b8138"},
       "parts": [
         {"t":5.1,"den":98.31,"ten":"Phần 1 · Chào bạn · Node.js Bài 7.2 · Một migration ghi ngày hôm qua"},
         {"t":98.31,"den":210.43,"ten":"Phần 1 · Vì sao migration đáng một bài riêng · Lược đồ là bản mô tả"},
@@ -12882,7 +12882,7 @@
         {"t":1302.32,"vi":"Bài sau, 7.3: đổi ruột Notes API sang PostgreSQL, và chứng minh một lần cuộn ngược giao dịch."}
       ]
     },
-    "nodejs-7-3-crud-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-03-crud-transaction-tron-6648294b.mp4","durationSec":1278.68,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-7-3-crud-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-03-crud-transaction-tron-6648294b.mp4","durationSec":1278.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"af0bc98e5cf2092b","etag":"a66da3e82b58f4b24c7b9cfe0989b94d","kichThuoc":226192865,"giay":1279,"goc":1797077042106,"tron":true,"noiDung":"e3e86344503c5822"},
       "parts": [
         {"t":5.1,"den":102.94,"ten":"Phần 1 · Chào bạn · Node.js Bài 7.3"},
         {"t":102.94,"den":188.56,"ten":"Phần 1 · Lời hứa của bài 5.5 · Mô phỏng: đổi ruột tầng lưu trữ"},
@@ -13103,7 +13103,7 @@
         {"t":1264.27,"vi":"Bài sau, 7.4: quan hệ, và bẫy N+1, đếm từng câu SQL."}
       ]
     },
-    "nodejs-7-4-quan-he-va-n-plus-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-04-quan-he-va-n-plus-1-632557f9.mp4","durationSec":682.47,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-7-4-quan-he-va-n-plus-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-04-quan-he-va-n-plus-1-632557f9.mp4","durationSec":682.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9c56077939ad29fd","etag":"218327a2800aa3c8828a6b694c82c969","kichThuoc":122464278,"giay":688,"goc":1796155519448,"noiDung":"e887efb95e0cd3fe"},
       "parts": [
         {"t":0,"den":100.56,"ten":"Chào bạn · Node.js Bài 7.4"},
         {"t":100.56,"den":181.84,"ten":"Ba hình dạng quan hệ · API quan hệ, chạy thật"},
@@ -13224,7 +13224,7 @@
         {"t":674.14,"vi":"Bài sau, 7.5: chỉ mục, và cách đọc EXPLAIN ANALYZE trên một triệu dòng."}
       ]
     },
-    "nodejs-7-5-chi-muc-va-explain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-05-chi-muc-va-explain-3223c780.mp4","durationSec":772.24,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-7-5-chi-muc-va-explain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-05-chi-muc-va-explain-3223c780.mp4","durationSec":772.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"00e5a4c4919b7fac","etag":"6e8cecf59e10802676c5dd3c424e0eb5","kichThuoc":136264244,"giay":778,"goc":1796326510085,"noiDung":"a3b16f5ce4ad200e"},
       "parts": [
         {"t":0,"den":93.43,"ten":"Chào bạn · Node.js Bài 7.5"},
         {"t":93.43,"den":204.38,"ten":"Hình dung một cuốn danh bạ · Truy vấn khi chưa có chỉ mục"},
@@ -13354,7 +13354,7 @@
         {"t":764.1,"vi":"Bài sau, 7.6: giữ hợp đồng API của chương sáu khi đã có dữ liệu thật."}
       ]
     },
-    "nodejs-7-6-hop-dong-api-voi-du-lieu-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-06-hop-dong-api-voi-du-lieu-that-tron-f71e4b43.mp4","durationSec":1136.43,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-7-6-hop-dong-api-voi-du-lieu-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/07-postgresql-prisma/07-06-hop-dong-api-voi-du-lieu-that-tron-f71e4b43.mp4","durationSec":1136.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ded3440c3ad62606","etag":"01580e68437c7663f8ca90cfa842f59a","kichThuoc":182833962,"giay":1136,"goc":1797077835256,"tron":true,"noiDung":"44723cfb3111849d"},
       "parts": [
         {"t":5.1,"den":100.92,"ten":"Phần 1 · Chào bạn · Node.js Bài 7.6"},
         {"t":100.92,"den":202.22,"ten":"Phần 1 · Phân trang: những con số quyết định"},
@@ -13540,7 +13540,7 @@
         {"t":1126.24,"vi":"AUTHOR_ID bằng một sẽ thành người dùng đang đăng nhập."}
       ]
     },
-    "nodejs-8-1-mat-khau-va-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-01-mat-khau-va-bam-tron-7a131f75.mp4","durationSec":1373.97,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-8-1-mat-khau-va-bam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-01-mat-khau-va-bam-tron-7a131f75.mp4","durationSec":1373.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f7be8f05f65ce724","etag":"4193bcb9175831dbdfdeb6b0d0faae95","kichThuoc":237961760,"giay":1374,"goc":1797077950223,"tron":true,"noiDung":"e024915b9655a50c"},
       "parts": [
         {"t":5.1,"den":110.4,"ten":"Phần 1 · Chào bạn · Node.js Bài 8.1 · Một giây, một triệu mật khẩu"},
         {"t":110.4,"den":201.9,"ten":"Phần 1 · Mô hình mối đe doạ · Bốn cách thua"},
@@ -13768,7 +13768,7 @@
         {"t":1362.22,"vi":"JWT, refresh token, và xoay vòng."}
       ]
     },
-    "nodejs-8-2-jwt-access-refresh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-02-jwt-access-refresh-tron-364b3d96.mp4","durationSec":1370.26,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-8-2-jwt-access-refresh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-02-jwt-access-refresh-tron-364b3d96.mp4","durationSec":1370.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"69899dbd87243077","etag":"2d98e27d8fb6b908d1d392ef5d37121a","kichThuoc":236937772,"giay":1370,"goc":1797078004832,"tron":true,"noiDung":"2f03047eec1dbb04"},
       "parts": [
         {"t":5.1,"den":107.85,"ten":"Phần 1 · Chào bạn · Node.js Bài 8.2 · Sửa một chữ, chữ ký vỡ"},
         {"t":107.85,"den":182.9,"ten":"Phần 1 · Hai cách nhớ một người đã đăng nhập · Mổ một JWT bằng tay"},
@@ -14000,7 +14000,7 @@
         {"t":1356.39,"vi":"Bài 8.3: requireAuth, phân quyền, và cuối cùng xoá dòng AUTHOR_ID bằng một."}
       ]
     },
-    "nodejs-8-3-requireauth-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-03-requireauth-phan-quyen-tron-94d5166a.mp4","durationSec":1204.2,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-8-3-requireauth-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-03-requireauth-phan-quyen-tron-94d5166a.mp4","durationSec":1204.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"58ed660da92fab12","etag":"043c2a7592ba4faaa100304082d859af","kichThuoc":201600558,"giay":1204,"goc":1797078545704,"tron":true,"noiDung":"a8ad2e79377437b5"},
       "parts": [
         {"t":5.1,"den":100.12,"ten":"Phần 1 · Chào bạn · Node.js Bài 8.3 · Route công khai nhầm"},
         {"t":100.12,"den":200.73,"ten":"Phần 1 · Lời nói dối ở đầu service · Hai câu hỏi khác nhau"},
@@ -14197,7 +14197,7 @@
         {"t":1189.03,"vi":"Bài 8.4: trình duyệt cất token ở đâu, CSRF, đăng xuất mọi nơi, và chặn dò mật khẩu."}
       ]
     },
-    "nodejs-8-4-cookie-csrf-thu-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-04-cookie-csrf-thu-hoi-tron-026bc82f.mp4","durationSec":1322.71,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-8-4-cookie-csrf-thu-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/08-xac-thuc-phan-quyen/08-04-cookie-csrf-thu-hoi-tron-026bc82f.mp4","durationSec":1322.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a315f3ae7e860a8","etag":"f5c886e6fc04aaa2a6ff4e180a1904f1","kichThuoc":236790313,"giay":1323,"goc":1797078824319,"tron":true,"noiDung":"f38eac1f0bf12cc0"},
       "parts": [
         {"t":5.1,"den":99.44,"ten":"Phần 1 · Chào bạn · Node.js Bài 8.4"},
         {"t":99.44,"den":184.84,"ten":"Phần 1 · Sự lựa chọn, nói thẳng"},
@@ -14410,7 +14410,7 @@
         {"t":1308.99,"vi":"Chương chín: bảo mật ứng dụng, header bảo mật, CSP và CORS."}
       ]
     },
-    "nodejs-9-1-header-csp-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-01-header-csp-cors-tron-3bf9c979.mp4","durationSec":1291.65,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-9-1-header-csp-cors": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-01-header-csp-cors-tron-3bf9c979.mp4","durationSec":1291.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5eee849c5ed6fde9","etag":"0503da0705bc445349efa554555522ee","kichThuoc":215561609,"giay":1292,"goc":1797078868191,"tron":true,"noiDung":"b9ba46771fea3104"},
       "parts": [
         {"t":5.1,"den":104.74,"ten":"Phần 1 · Chào bạn · Node.js Bài 9.1"},
         {"t":104.74,"den":204.18,"ten":"Phần 1 · Header là mệnh lệnh · Nhìn xem bạn đang gửi gì"},
@@ -14618,7 +14618,7 @@
         {"t":1276.75,"vi":"Bài sau, 9.2: XSS trong một trình duyệt thật, từ ghi chú của người lạ tới phiên đăng nhập của bạn."}
       ]
     },
-    "nodejs-9-2-xss-va-sanitize": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-02-xss-va-sanitize-tron-865156b1.mp4","durationSec":1168.06,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-9-2-xss-va-sanitize": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-02-xss-va-sanitize-tron-865156b1.mp4","durationSec":1168.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"523b3e841b0a6e59","etag":"ba68c1d8a1a31ced9eef74721d722f9a","kichThuoc":191050160,"giay":1168,"goc":1797079294853,"tron":true,"noiDung":"1b496f3d627f8880"},
       "parts": [
         {"t":5.1,"den":102.4,"ten":"Phần 1 · Chào bạn · Node.js Bài 9.2"},
         {"t":102.4,"den":185.79,"ten":"Phần 1 · Không phải chuyện của trình duyệt · Ba dạng, một nguyên nhân"},
@@ -14802,7 +14802,7 @@
         {"t":1151.91,"vi":"Bài sau, 9.3: ba mươi mốt ký tự đóng băng máy chủ, một khoá JSON biến mọi người thành admin, và SSRF."}
       ]
     },
-    "nodejs-9-3-dau-vao-doc-hai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-03-dau-vao-doc-hai-tron-aa5681ed.mp4","durationSec":1139.37,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-9-3-dau-vao-doc-hai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-03-dau-vao-doc-hai-tron-aa5681ed.mp4","durationSec":1139.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a2cca214be13653","etag":"298edb8f8680bd7addd1af3210daa90f","kichThuoc":191690223,"giay":1139,"goc":1797079661342,"tron":true,"noiDung":"5fb1f23c81d89cb7"},
       "parts": [
         {"t":5.1,"den":103.3,"ten":"Phần 1 · Chào bạn · Node.js Bài 9.3 · 31 ký tự đóng băng máy chủ"},
         {"t":103.3,"den":201.82,"ten":"Phần 1 · Bốn đòn, bốn cái giá · ReDoS: quay lui thảm hoạ"},
@@ -14990,7 +14990,7 @@
         {"t":1123.75,"vi":"Bài sau, 9.4: bí mật JWT yếu bị bẻ trong chưa tới một mili giây, và lỗi của bạn khai ra gì."}
       ]
     },
-    "nodejs-9-4-bi-mat-va-phu-thuoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-04-bi-mat-va-phu-thuoc-tron-ecf1efdf.mp4","durationSec":1140.57,"nguonCau":"srt","nguonPhan":"canh",
+    "nodejs-9-4-bi-mat-va-phu-thuoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nodejs/09-bao-mat-ung-dung/09-04-bi-mat-va-phu-thuoc-tron-ecf1efdf.mp4","durationSec":1140.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d9673954082279d7","etag":"c4c02e9a49edecab44826727782cd7a6","kichThuoc":187796315,"giay":1141,"goc":1797079675188,"tron":true,"noiDung":"90b1f30107d7ec47"},
       "parts": [
         {"t":5.1,"den":107.58,"ten":"Phần 1 · Chào bạn · Node.js Bài 9.4"},
         {"t":107.58,"den":202.25,"ten":"Phần 1 · Chính tiến trình của bạn · Phép đo 1: bí mật JWT yếu"},

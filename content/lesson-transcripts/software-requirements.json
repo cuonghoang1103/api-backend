@@ -2,7 +2,7 @@
   "courseSlug": "software-requirements",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "swr302-1-1-yeu-cau-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-01-yeu-cau-la-gi-chuc-nang-phi-chuc-nang-1ff35ce3.mp4","durationSec":573.98,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-1-1-yeu-cau-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-01-yeu-cau-la-gi-chuc-nang-phi-chuc-nang-1ff35ce3.mp4","durationSec":573.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ceae6c97971198d6","etag":"3cbfd5405c626c267bd76d6eb095ebbd","kichThuoc":44108687,"giay":579,"goc":1796056157791,"noiDung":"9cbd3f4c5b648e04"},
       "parts": [
         {"t":0,"den":102.01,"ten":"Chào bạn · vào Chương 1 · Cái gì, hay cách nào"},
         {"t":102.01,"den":197.21,"ten":"Ba mức yêu cầu"},
@@ -97,7 +97,7 @@
         {"t":562.01,"vi":"Giờ bạn lấy năm câu bất kỳ trong đề TP2, tự gán nhãn ba mức và chức năng hay phi chức năng, rồi làm quiz Chương một ngay dưới video nhé."}
       ]
     },
-    "swr302-1-2-vi-sao-re-quan-trong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-02-vi-sao-re-quan-trong-cf02b223.mp4","durationSec":494.75,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-1-2-vi-sao-re-quan-trong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-02-vi-sao-re-quan-trong-cf02b223.mp4","durationSec":494.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"30a5faad9301f22a","etag":"bf119c9d51754d860c6b33c8bce1edc1","kichThuoc":40204318,"giay":500,"goc":1796058928000,"noiDung":"ffe72e840049ef8f"},
       "parts": [
         {"t":0,"den":91.97,"ten":"Chào bạn · ôn bài 1.1 · Dời một cái cửa sổ"},
         {"t":91.97,"den":197.63,"ten":"Chi phí sửa lỗi tăng theo pha"},
@@ -173,7 +173,7 @@
         {"t":483.77,"vi":"Giờ bạn thử tìm trong đề TP2 một chỗ dễ bị hiểu mơ hồ, viết lại cho rõ, rồi làm quiz Chương một ngay dưới video nhé."}
       ]
     },
-    "swr302-1-3-ch1-why-and-defined": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-03-vi-sao-ky-nghe-yeu-cau-va-dinh-nghia-db35ed83.mp4","durationSec":382.73,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-1-3-ch1-why-and-defined": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-03-vi-sao-ky-nghe-yeu-cau-va-dinh-nghia-db35ed83.mp4","durationSec":382.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b2dc60e1e323ae0f","etag":"cf5c00e035a88ca71e9288e1907d0e60","kichThuoc":37061295,"giay":388,"goc":1796058318635,"noiDung":"633b6966014c014a"},
       "parts": [
         {"t":0,"den":106.23,"ten":"Chào bạn · ôn nhanh bài 1.2 · Bìa chương 1 (slide 1)"},
         {"t":106.23,"den":226.2,"ten":"Mục lục chương (slide 3) · Đoán trước: lỗi sinh ra ở đâu?"},
@@ -231,7 +231,7 @@
         {"t":372.48,"vi":"Trước đó, bạn mở quiz chương một ngay dưới video, làm câu định nghĩa requirement, rồi hẵng sang bài 1.4 nhé."}
       ]
     },
-    "swr302-1-4-ch1-levels-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-04-cac-cap-va-loai-yeu-cau-tron-8036adc0.mp4","durationSec":1395.52,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-1-4-ch1-levels-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-04-cac-cap-va-loai-yeu-cau-tron-8036adc0.mp4","durationSec":1395.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"36f42871562f73aa","etag":"3842012161cc74ab3e81aaba745e3d1e","kichThuoc":165760734,"giay":1396,"goc":1796146050441,"tron":true,"noiDung":"66c833e94f786911"},
       "parts": [
         {"t":5.1,"den":84.12,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 1.3 · Năm câu, cùng là \"yêu cầu\"?"},
         {"t":84.12,"den":206.07,"ten":"Phần 1 · Bảng 1-1: mười thuật ngữ (slide 6)"},
@@ -411,7 +411,7 @@
         {"t":1380.69,"vi":"Giờ bạn mở quiz chương một ngay dưới video, làm các câu về loại yêu cầu, rồi hẵng sang bài 1.5 nhé."}
       ]
     },
-    "swr302-1-5-ch1-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-05-quy-trinh-phat-trien-va-quan-ly-23317381.mp4","durationSec":423.71,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-1-5-ch1-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-05-quy-trinh-phat-trien-va-quan-ly-23317381.mp4","durationSec":423.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"01d7cb0773e1043e","etag":"8246081d3343587ad5a722e34cd5ba73","kichThuoc":46651245,"giay":429,"goc":1796074719007,"noiDung":"f4f4ce130fdca9e5"},
       "parts": [
         {"t":0,"den":121.87,"ten":"Chào bạn · ôn nhanh bài 1.4"},
         {"t":121.87,"den":243.21,"ten":"Elicitation — khai thác (slide 18)"},
@@ -477,7 +477,7 @@
         {"t":413.56,"vi":"Giờ bạn mở quiz chương một ngay dưới video, làm các câu hỏi hoạt động này thuộc trạm nào, rồi hẵng sang bài 1.6 nhé."}
       ]
     },
-    "swr302-1-6-ch1-problems-benefits": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-06-sau-van-de-yeu-cau-va-loi-ich-19f01481.mp4","durationSec":509.94,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-1-6-ch1-problems-benefits": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/05-co-ban-ve-yeu-cau/05-06-sau-van-de-yeu-cau-va-loi-ich-19f01481.mp4","durationSec":509.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"672ca09ad27155dc","etag":"6b0712a6d8147f4e0cda3c54b00c1a71","kichThuoc":62739767,"giay":515,"goc":1796071504400,"noiDung":"8d1873187078dee6"},
       "parts": [
         {"t":0,"den":130.31,"ten":"Chào bạn · ôn nhanh bài 1.5 · Đội giỏi mà dự án vẫn hỏng"},
         {"t":130.31,"den":236.67,"ten":"2. Lập kế hoạch sai (slide 23)"},
@@ -545,7 +545,7 @@
         {"t":501.41,"vi":"Giờ bạn làm quiz một ngay dưới video, ôn trọn chương một, rồi hẵng sang chương hai nhé."}
       ]
     },
-    "swr302-10-1-prioritization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/21-01-uu-tien-yeu-cau-9d43f9bd.mp4","durationSec":449.62,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-10-1-prioritization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/21-01-uu-tien-yeu-cau-9d43f9bd.mp4","durationSec":449.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57656b0205035d8b","etag":"ba61113e3a6ab143fb3497d43e3285fa","kichThuoc":32342407,"giay":455,"goc":1796068034721,"noiDung":"7156b841773a48d7"},
       "parts": [
         {"t":0,"den":97.57,"ten":"Chào bạn · vào Chương 10 · Vali 20 ký"},
         {"t":97.57,"den":175.1,"ten":"MoSCoW · Giá trị, chi phí, rủi ro"},
@@ -612,7 +612,7 @@
         {"t":440.61,"vi":"Giờ bạn xếp bốn tính năng của nhóm vào MoSCoW, tính điểm, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-10-2-ai-ml-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/21-02-yeu-cau-ai-ml-dbd78797.mp4","durationSec":532.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-10-2-ai-ml-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/21-02-yeu-cau-ai-ml-dbd78797.mp4","durationSec":532.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9b5781ef1acc519","etag":"38a15ca0b422f3ea5de18413d2de4e2e","kichThuoc":40798630,"giay":538,"goc":1796066667179,"noiDung":"5fae1a98c4bd3ab2"},
       "parts": [
         {"t":0,"den":114.78,"ten":"Chào bạn · ôn bài 10.1 · Luật hay ví dụ"},
         {"t":114.78,"den":224.9,"ten":"Sáu loại yêu cầu mới · Chọn chỉ số theo chi phí lỗi"},
@@ -693,7 +693,7 @@
         {"t":521.07,"vi":"Giờ bạn chọn một tính năng AI nghĩ ra cho OMFS, viết ba yêu cầu có ngưỡng cho nó, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-10-3-ch16-why-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/16-why-techniques-tron-8ab5e471.mp4","durationSec":1019.65,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-10-3-ch16-why-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/16-why-techniques-tron-8ab5e471.mp4","durationSec":1019.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a2b957e81a40cd3","etag":"5fedcf707710932ed2de32ee5e730529","kichThuoc":98726113,"giay":1020,"goc":1796158684752,"tron":true,"noiDung":"eb8b9138d21511aa"},
       "parts": [
         {"t":5.1,"den":108.56,"ten":"Phần 1 · Chào bạn · mở đầu chương ưu tiên"},
         {"t":108.56,"den":227.01,"ten":"Phần 1 · Vì sao phải ưu tiên yêu cầu (slide 4)"},
@@ -827,7 +827,7 @@
         {"t":1000.5,"vi":"Hình mười bốn chấm một: điểm là số lần thắng, và tổng điểm bằng số cặp. Bài sau, 10.4a, là thang ba mức. Giờ bạn thử so cặp bốn yêu cầu của nhóm nhé."}
       ]
     },
-    "swr302-10-4-ch16-scales-matrix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/16-scales-matrix-tron-5ad9b4db.mp4","durationSec":1048.7,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-10-4-ch16-scales-matrix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/21-uu-tien-ai-ml/16-scales-matrix-tron-5ad9b4db.mp4","durationSec":1048.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dfe8b5b15fc9fcc1","etag":"03cbe47773c14648006aeacbb91529cb","kichThuoc":123585344,"giay":1049,"goc":1796158437726,"tron":true,"noiDung":"828956f851dcc7a1"},
       "parts": [
         {"t":5.1,"den":143.02,"ten":"Phần 1 · Chào bạn · nối từ bài 10.3"},
         {"t":143.02,"den":232.97,"ten":"Phần 1 · Thang ba mức: thuộc tính, nhiều lượt, phụ thuộc (slide 12)"},
@@ -963,7 +963,7 @@
         {"t":1037.85,"vi":"Giờ bạn thử tính priority cho ba tính năng của nhóm nhé."}
       ]
     },
-    "swr302-18r-1-ch18-why-dimensions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-1a-tron-bd3880c0.mp4","durationSec":1001.81,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-18r-1-ch18-why-dimensions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-1a-tron-bd3880c0.mp4","durationSec":1001.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4243bde7978afdc8","etag":"25af9c7b3c1624edd1030b8ad8814524","kichThuoc":111471790,"giay":1002,"goc":1797146414549,"tron":true,"noiDung":"3a94c40bcb7822fd"},
       "parts": [
         {"t":5.1,"den":134.26,"ten":"Phần 1 · Chào bạn · mở mục Tái dùng yêu cầu"},
         {"t":134.26,"den":232.21,"ten":"Phần 1 · Vì sao tái dùng yêu cầu? (slide 4)"},
@@ -1085,7 +1085,7 @@
         {"t":989.81,"vi":"Giờ bạn thử hỏi ba câu của ba chiều cho yêu cầu nhóm bạn định tái dùng nhé."}
       ]
     },
-    "swr302-18r-2-ch18-patterns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-2a-tron-796260dd.mp4","durationSec":1321.75,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-18r-2-ch18-patterns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-2a-tron-796260dd.mp4","durationSec":1321.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc55e788259a25bf","etag":"8ba7d833122e7174b7e5aa65a58d9144","kichThuoc":149195506,"giay":1322,"goc":1796156000392,"tron":true,"noiDung":"4ff2e7995db3c369"},
       "parts": [
         {"t":5.1,"den":213.99,"ten":"Phần 1 · Chào bạn · nối từ 18R.1"},
         {"t":213.99,"den":305.94,"ten":"Phần 1 · Mô phỏng OMFS: kho tài sản tái dùng theo năm phạm vi"},
@@ -1232,7 +1232,7 @@
         {"t":1309.17,"vi":"Giờ bạn thử viết template điền chỗ trống cho một loại yêu cầu mà nhóm bạn hay viết nhé."}
       ]
     },
-    "swr302-18r-3-ch18-barriers-success": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-3a-tron-2864ce4e.mp4","durationSec":1052.59,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-18r-3-ch18-barriers-success": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/17-tai-dung-yeu-cau/18-reuse-3a-tron-2864ce4e.mp4","durationSec":1052.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"39f5562162215571","etag":"b4c81ab8e0d87e19ff852c1a1dfec28a","kichThuoc":117502936,"giay":1053,"goc":1796156315481,"tron":true,"noiDung":"542158f06be537db"},
       "parts": [
         {"t":5.1,"den":111.6,"ten":"Phần 1 · Chào bạn · nối từ 18R.2"},
         {"t":111.6,"den":215.85,"ten":"Phần 1 · Rào cản 1–2: yêu cầu thiếu hoặc kém, NIH và NAH (slide 16)"},
@@ -1369,7 +1369,7 @@
         {"t":1033.07,"vi":"Bài sau, 19B.1, là ảnh hưởng của yêu cầu tới ước lượng và kế hoạch dự án. Giờ bạn thử đề xuất một việc nhỏ để bắt đầu một kho yêu cầu dùng chung cho nhóm nhé."}
       ]
     },
-    "swr302-19b-1-ch19-plans": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/18-ngoai-phat-trien-yeu-cau/19-plans-e91f2d57.mp4","durationSec":620.32,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-19b-1-ch19-plans": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/18-ngoai-phat-trien-yeu-cau/19-plans-e91f2d57.mp4","durationSec":620.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f1dbd44f40cd17eb","etag":"9c8371746eae08c46b05737e67f55962","kichThuoc":59801959,"giay":626,"goc":1796074991590,"noiDung":"aee209ea4b5d8ac8"},
       "parts": [
         {"t":0,"den":112.91,"ten":"Chào bạn · mở mục Ngoài phát triển yêu cầu"},
         {"t":112.91,"den":230.98,"ten":"Hình 19-1: yêu cầu chi phối kế hoạch, thiết kế, code và test (slide 4)"},
@@ -1464,7 +1464,7 @@
         {"t":614.6,"vi":"story point và vận tốc của ba sprint gần nhất nhé."}
       ]
     },
-    "swr302-19b-2-ch19-design-tests": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/18-ngoai-phat-trien-yeu-cau/19-design-tron-edb3f1bf.mp4","durationSec":1251.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-19b-2-ch19-design-tests": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/18-ngoai-phat-trien-yeu-cau/19-design-tron-edb3f1bf.mp4","durationSec":1251.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"84b8c7008f5c28a3","etag":"4e8a50d3db824bc0ee68e54075171034","kichThuoc":147647805,"giay":1252,"goc":1796156870139,"tron":true,"noiDung":"0de061c4aa822b6f"},
       "parts": [
         {"t":5.1,"den":184.34,"ten":"Phần 1 · Chào bạn · nối từ 19B.1"},
         {"t":184.34,"den":370.59,"ten":"Phần 1 · Mô phỏng OMFS: phân bổ yêu cầu xuống các hệ thống con"},
@@ -1622,7 +1622,7 @@
         {"t":1239.2,"vi":"Giờ bạn thử lập bảng yêu cầu và test cho nhóm, tìm yêu cầu nào chưa có test nhé."}
       ]
     },
-    "swr302-2-1-stakeholder-user-class": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-01-stakeholder-user-class-product-champion-1f8be02c.mp4","durationSec":567.8,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-2-1-stakeholder-user-class": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-01-stakeholder-user-class-product-champion-1f8be02c.mp4","durationSec":567.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6d4cd868e332478","etag":"52c912a3753dfdaecfd809f63ef9bd30","kichThuoc":45966081,"giay":573,"goc":1796056169456,"noiDung":"ba9b0c27377f675e"},
       "parts": [
         {"t":0,"den":111.2,"ten":"Chào bạn · vào Chương 2 · Đám cưới của ai?"},
         {"t":111.2,"den":223.9,"ten":"Customer, stakeholder, user · Lớp người dùng"},
@@ -1707,7 +1707,7 @@
         {"t":555.92,"vi":"Giờ bạn lập danh sách stakeholder và lớp người dùng cho đề TP2, chọn champion cho mỗi lớp, rồi làm quiz Chương hai ngay dưới video nhé."}
       ]
     },
-    "swr302-2-2-ch2-who-is-customer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-02-khoang-cach-ky-vong-va-khach-hang-edb6e521.mp4","durationSec":493.71,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-2-2-ch2-who-is-customer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-02-khoang-cach-ky-vong-va-khach-hang-edb6e521.mp4","durationSec":493.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a0aeaab8dcb91131","etag":"a1932413a374c142d06055511ac9d40d","kichThuoc":50395951,"giay":499,"goc":1796071532867,"noiDung":"e0580a567e913925"},
       "parts": [
         {"t":0,"den":113.22,"ten":"Chào bạn · ôn nhanh bài 2.1"},
         {"t":113.22,"den":211.6,"ten":"Mục lục chương (slide 3) · Khoảng cách kỳ vọng (slide 4)"},
@@ -1775,7 +1775,7 @@
         {"t":479.49,"vi":"Giờ bạn thử liệt kê các stakeholder của OMFS, đánh dấu ai là customer, ai là user trực tiếp, ai gián tiếp, rồi làm quiz hai ngay dưới video nhé."}
       ]
     },
-    "swr302-2-3-ch2-bill-of-rights": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-03-bill-of-rights-cua-khach-hang-83ce2c33.mp4","durationSec":555.85,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-2-3-ch2-bill-of-rights": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-03-bill-of-rights-cua-khach-hang-83ce2c33.mp4","durationSec":555.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"08c508c337772269","etag":"66e7279bc64fb6ec2d826c87ab8b9701","kichThuoc":65282980,"giay":561,"goc":1796071623500,"noiDung":"b7eb43074e871144"},
       "parts": [
         {"t":0,"den":88.06,"ten":"Chào bạn · ôn nhanh bài 2.2"},
         {"t":88.06,"den":191.79,"ten":"Quyền 1: BA nói ngôn ngữ của bạn (slide 9)"},
@@ -1855,7 +1855,7 @@
         {"t":547.5,"vi":"Giờ bạn thử viết lại mười quyền chỉ bằng mười động từ, rồi làm quiz hai ngay dưới video nhé."}
       ]
     },
-    "swr302-2-4-ch2-bill-of-responsibilities": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-04-bill-of-responsibilities-db2c136a.mp4","durationSec":554.12,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-2-4-ch2-bill-of-responsibilities": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-04-bill-of-responsibilities-db2c136a.mp4","durationSec":554.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"62122abf2bae25d5","etag":"cebf6d0179b793d64473c45a6357b23b","kichThuoc":70159387,"giay":559,"goc":1796071617418,"noiDung":"e7f8831f246383ae"},
       "parts": [
         {"t":0,"den":85.63,"ten":"Chào bạn · ôn nhanh bài 2.3"},
         {"t":85.63,"den":182.18,"ten":"Trách nhiệm 1: giáo dục BA về nghiệp vụ (slide 20)"},
@@ -1942,7 +1942,7 @@
         {"t":545.27,"vi":"Giờ bạn thử tự ghép mười cặp quyền và trách nhiệm từ trí nhớ, rồi làm quiz hai ngay dưới video nhé."}
       ]
     },
-    "swr302-2-5-ch2-agreement": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-05-nguoi-quyet-dinh-va-dong-thuan-1d280a61.mp4","durationSec":446.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-2-5-ch2-agreement": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/06-goc-nhin-khach-hang/06-05-nguoi-quyet-dinh-va-dong-thuan-1d280a61.mp4","durationSec":446.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"91eedcd3e24c60dc","etag":"53ab1e31dacda63e308774dcec695a30","kichThuoc":53555537,"giay":452,"goc":1796071578741,"noiDung":"e09f6e7126da4187"},
       "parts": [
         {"t":0,"den":113.29,"ten":"Chào bạn · ôn nhanh bài 2.4 · Ba người, ba ý, không ai chốt"},
         {"t":113.29,"den":215.23,"ten":"Đạt đồng thuận về yêu cầu (slide 31)"},
@@ -2010,7 +2010,7 @@
         {"t":439.16,"vi":"Trước đó, bạn làm quiz hai ngay dưới video để ôn trọn chương hai nhé."}
       ]
     },
-    "swr302-21e-1-ch21-gap-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/22-nang-cap-thay-the/21-gap-analysis-tron-82822d21.mp4","durationSec":1264.94,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-21e-1-ch21-gap-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/22-nang-cap-thay-the/21-gap-analysis-tron-82822d21.mp4","durationSec":1264.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"055b404adbda3fae","etag":"02c596959fb6e808dacca640022fc435","kichThuoc":134093783,"giay":1265,"goc":1796159508974,"tron":true,"noiDung":"6ae193bbce0fbd00"},
       "parts": [
         {"t":5.1,"den":113.22,"ten":"Phần 1 · Chào bạn · mở đầu chương nâng cấp và thay thế"},
         {"t":113.22,"den":215.69,"ten":"Phần 1 · Dự án nâng cấp và thay thế là gì (slide 4)"},
@@ -2170,7 +2170,7 @@
         {"t":1238.64,"vi":"Hãy ghi KPI bằng mô hình KPIM, và làm trước các yêu cầu cho phép những quy trình gắn với KPI quan trọng. Bài sau, 21E.2, là khi yêu cầu cũ không còn, và chấp nhận hệ thống mới. Giờ bạn thử ghi một KPI của hệ thống cũ nhóm bạn dùng nhé."}
       ]
     },
-    "swr302-21e-2-ch21-archaeology-adoption": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/22-nang-cap-thay-the/21-archaeology-adoption-tron-be5ce77e.mp4","durationSec":1132.27,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-21e-2-ch21-archaeology-adoption": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/22-nang-cap-thay-the/21-archaeology-adoption-tron-be5ce77e.mp4","durationSec":1132.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c7e1f07a054bd1c7","etag":"db29181cb76d5cf60d1a08363157e00c","kichThuoc":138567077,"giay":1132,"goc":1796158888323,"tron":true,"noiDung":"5c73a42c55a2267e"},
       "parts": [
         {"t":5.1,"den":138.45,"ten":"Phần 1 · Chào bạn · nối từ 21E.1"},
         {"t":138.45,"den":236.9,"ten":"Phần 1 · Mô phỏng OMFS: khảo cổ phần mềm cho hệ thống bảng tính"},
@@ -2309,7 +2309,7 @@
         {"t":1120.4,"vi":"Giờ bạn thử liệt kê các yêu cầu chuyển tiếp cho một hệ thống nhóm bạn sẽ thay nhé."}
       ]
     },
-    "swr302-22p-1-ch22-selecting": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/23-giai-phap-dong-goi-cots/22-selecting-tron-55a3cbee.mp4","durationSec":1339.86,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-22p-1-ch22-selecting": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/23-giai-phap-dong-goi-cots/22-selecting-tron-55a3cbee.mp4","durationSec":1339.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"75a249edf4c35d9b","etag":"a6a7d9bc342cdd263c3135cffd223f63","kichThuoc":157705581,"giay":1340,"goc":1796160322469,"tron":true,"noiDung":"bb06a2a9368771a0"},
       "parts": [
         {"t":5.1,"den":125.04,"ten":"Phần 1 · Chào bạn · mở đầu chương giải pháp đóng gói"},
         {"t":125.04,"den":261.22,"ten":"Phần 1 · Năm việc để chọn giải pháp đóng gói (slide 4)"},
@@ -2482,7 +2482,7 @@
         {"t":1328.14,"vi":"Giờ bạn thử lập ma trận với bốn yêu cầu cho một gói nhóm bạn cân nhắc nhé."}
       ]
     },
-    "swr302-22p-2-ch22-implementing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/23-giai-phap-dong-goi-cots/22-implementing-tron-00e5bf49.mp4","durationSec":1050.73,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-22p-2-ch22-implementing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/23-giai-phap-dong-goi-cots/22-implementing-tron-00e5bf49.mp4","durationSec":1050.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7772f4b0c9173eb7","etag":"72f1159c632f5458328cdad5a497e565","kichThuoc":124165052,"giay":1051,"goc":1796159967536,"tron":true,"noiDung":"7cd98d06f2aaecec"},
       "parts": [
         {"t":5.1,"den":129.42,"ten":"Phần 1 · Chào bạn · nối từ 22P.1"},
         {"t":129.42,"den":229.94,"ten":"Phần 1 · Năm loại yêu cầu hiện thực (slide 12)"},
@@ -2618,7 +2618,7 @@
         {"t":1039.58,"vi":"Giờ bạn thử liệt kê khoảng trống của một gói nhóm bạn cân nhắc nhé."}
       ]
     },
-    "swr302-3-1-ky-thuat-elicitation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-01-ky-thuat-khai-thac-ff4854da.mp4","durationSec":469.58,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3-1-ky-thuat-elicitation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-01-ky-thuat-khai-thac-ff4854da.mp4","durationSec":469.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"47d83683b7592986","etag":"2f5238d1c60ddd0af2d6b3af9b99b78b","kichThuoc":38636635,"giay":475,"goc":1796056974000,"noiDung":"ef8f14d2003f8125"},
       "parts": [
         {"t":0,"den":104.63,"ten":"Chào bạn · vào Chương 3 · Vì sao gọi là khai thác"},
         {"t":104.63,"den":207.18,"ten":"2 · Workshop · 3 · Quan sát"},
@@ -2692,7 +2692,7 @@
         {"t":459.08,"vi":"Giờ bạn thử chọn ba kỹ thuật cho OMFS, mỗi kỹ thuật gắn với một mục tiêu, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3-2-lap-ke-hoach-elicitation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-02-lap-ke-hoach-khai-thac-65b74d4e.mp4","durationSec":443.97,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3-2-lap-ke-hoach-elicitation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-02-lap-ke-hoach-khai-thac-65b74d4e.mp4","durationSec":443.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cb5f86f31ea2e5aa","etag":"4883acc6cea7b6e28d35104d4be8da0f","kichThuoc":34676214,"giay":449,"goc":1796059728349,"noiDung":"9de2256b3246b2b7"},
       "parts": [
         {"t":0,"den":106.56,"ten":"Chào bạn · ôn bài 3.1 · Đi chợ có danh sách"},
         {"t":106.56,"den":192.84,"ten":"Phân loại thứ gom được · Yêu cầu ngầm định"},
@@ -2762,7 +2762,7 @@
         {"t":431.75,"vi":"Giờ bạn thử lấy một câu yêu cầu bất kỳ của OMFS, đặt bốn câu hỏi nếu thì sao để lộ yêu cầu ẩn, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3-3-ch7-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-03-bo-cong-cu-elicitation-tron-89a68e92.mp4","durationSec":1501.21,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3-3-ch7-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-03-bo-cong-cu-elicitation-tron-89a68e92.mp4","durationSec":1501.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cc4c164f7633958c","etag":"ee4cdb443b20960f9d7330ac56a45fbb","kichThuoc":163381797,"giay":1501,"goc":1796147786367,"tron":true,"noiDung":"4f305cb42d744792"},
       "parts": [
         {"t":5.1,"den":97.31,"ten":"Phần 1 · Chào bạn · nối bài 3.2 · Bìa · mục tiêu chương 7 (slide 1–2)"},
         {"t":97.31,"den":191.16,"ten":"Phần 1 · Tổng quan elicitation · hình 7-1, 7-2 (slide 4)"},
@@ -2962,7 +2962,7 @@
         {"t":1484.96,"vi":"Giờ bạn chọn một kỹ thuật độc lập cho đề tài nhóm, viết ba yêu cầu tìm được từ nó, rồi làm quiz trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-3-4-ch7-planning": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-04-ke-hoach-va-tien-hanh-elicitation-2235dc81.mp4","durationSec":564.76,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3-4-ch7-planning": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-04-ke-hoach-va-tien-hanh-elicitation-2235dc81.mp4","durationSec":564.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cd07cbe99f509301","etag":"a60d306d2fb8eeab03a1a0ffebe74f48","kichThuoc":66178924,"giay":570,"goc":1796059954650,"noiDung":"96bffad712639ac7"},
       "parts": [
         {"t":0,"den":110.99,"ten":"Chào bạn · ôn nhanh 3.3"},
         {"t":110.99,"den":190.94,"ten":"Chọn kỹ thuật theo đặc điểm dự án · hình 7-3 (slide 23)"},
@@ -3039,7 +3039,7 @@
         {"t":553.75,"vi":"Giờ bạn chọn hàng hình 7-3 cho đề tài nhóm, lập kế hoạch cho một buổi khai thác thật, rồi làm quiz trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-3-5-ch7-classifying-input": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-05-phan-loai-dau-vao-tron-7ccb9004.mp4","durationSec":867.67,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3-5-ch7-classifying-input": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-05-phan-loai-dau-vao-tron-7ccb9004.mp4","durationSec":867.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d357ba05e56020f","etag":"a14082055111154b47e0971b7e4e484d","kichThuoc":95013284,"giay":868,"goc":1796148108396,"tron":true,"noiDung":"dd3421b52defbd5b"},
       "parts": [
         {"t":5.1,"den":109.64,"ten":"Phần 1 · Chào bạn · ôn nhanh 3.4 · Xấp giấy nhớ sau buổi workshop"},
         {"t":109.64,"den":192.29,"ten":"Phần 1 · 1. Business requirements (slide 28)"},
@@ -3162,7 +3162,7 @@
         {"t":851.89,"vi":"Giờ bạn phân ghi chú phỏng vấn của nhóm vào đủ chín rổ, xem rổ nào còn trống, rồi làm quiz trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-3-6-ch7-done-missing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-06-biet-khi-nao-xong-tron-f8f9b7e3.mp4","durationSec":850.45,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3-6-ch7-done-missing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/11-khai-thac-yeu-cau/11-06-biet-khi-nao-xong-tron-f8f9b7e3.mp4","durationSec":850.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aa804df90e53241e","etag":"4ac4d4c441fb5ae3a01e0fd32edd06d3","kichThuoc":92679208,"giay":850,"goc":1796148374477,"tron":true,"noiDung":"98a43a8b43f740cb"},
       "parts": [
         {"t":5.1,"den":106.63,"ten":"Phần 1 · Chào bạn · ôn nhanh 3.5 · Biết khi nào xong (1) (slide 33)"},
         {"t":106.63,"den":234.35,"ten":"Phần 1 · Đồng hồ \"đã đủ chưa?\" của OMFS"},
@@ -3282,7 +3282,7 @@
         {"t":831.03,"vi":"Giờ bạn lấy SRS của nhóm, chạy thử ba cách: giá trị biên, bảng quyết định, và ma trận CRUD; ghi lại mọi ô trống, rồi làm Quiz ba trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-30t-1-ch30-tools": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/24-cong-cu-re/30-tools-tron-7881065b.mp4","durationSec":1637.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-30t-1-ch30-tools": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/24-cong-cu-re/30-tools-tron-7881065b.mp4","durationSec":1637.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6e74953ea60b6d7f","etag":"2284677ba706b6d2884d3830d4eb2dcf","kichThuoc":195387617,"giay":1637,"goc":1796160786750,"tron":true,"noiDung":"b4b0d333d76dc422"},
       "parts": [
         {"t":5.1,"den":110.1,"ten":"Phần 1 · Chào bạn · mở đầu chương công cụ yêu cầu"},
         {"t":110.1,"den":201.46,"ten":"Phần 1 · Công cụ phát triển yêu cầu (slide 4)"},
@@ -3472,7 +3472,7 @@
         {"t":1617.22,"vi":"Khi chọn, hãy kiểm tra nó trao đổi dữ liệu được với các công cụ bạn đang dùng. Bài sau, 30T.2, là chọn và triển khai. Giờ bạn thử chọn ba năng lực quan trọng nhất cho nhóm bạn nhé."}
       ]
     },
-    "swr302-30t-2-ch30-selecting": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/24-cong-cu-re/30-selecting-tron-eb1aaca0.mp4","durationSec":745.98,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-30t-2-ch30-selecting": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/24-cong-cu-re/30-selecting-tron-eb1aaca0.mp4","durationSec":745.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"364c9f0441b5d7a7","etag":"5ef961abc5de3ebc6c994aa658539c39","kichThuoc":88908819,"giay":746,"goc":1796160600316,"tron":true,"noiDung":"b2ea7a0b0dcc3fac"},
       "parts": [
         {"t":5.1,"den":176.61,"ten":"Phần 1 · Chào bạn · nối từ 30T.1"},
         {"t":176.61,"den":267.36,"ten":"Phần 1 · Mô phỏng OMFS: chọn công cụ RM bằng bảng điểm"},
@@ -3575,7 +3575,7 @@
         {"t":735.13,"vi":"Giờ bạn thử chọn người ủng hộ công cụ cho nhóm bạn nhé."}
       ]
     },
-    "swr302-31i-1-ch31-relate-commitment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/25-cai-thien-quy-trinh/31-relate-commitment-tron-c7a99e10.mp4","durationSec":1292.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-31i-1-ch31-relate-commitment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/25-cai-thien-quy-trinh/31-relate-commitment-tron-c7a99e10.mp4","durationSec":1292.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4d171fa9eee77f66","etag":"4d036b0d4ba1c90e96054b3602941b40","kichThuoc":155835644,"giay":1292,"goc":1796161711641,"tron":true,"noiDung":"db67cc89f68b62ce"},
       "parts": [
         {"t":5.1,"den":113.67,"ten":"Phần 1 · Chào bạn · mở đầu chương cải thiện quy trình"},
         {"t":113.67,"den":205.76,"ten":"Phần 1 · Yêu cầu liên quan tới các quy trình khác: hình 31-1 (slide 4)"},
@@ -3740,7 +3740,7 @@
         {"t":1280.38,"vi":"Giờ bạn thử kể tên ba hành vi cam kết mà quản lý của bạn đang làm nhé."}
       ]
     },
-    "swr302-31i-2-ch31-spi-rootcause": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/25-cai-thien-quy-trinh/31-spi-rootcause-tron-0c5b9ae2.mp4","durationSec":824.26,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-31i-2-ch31-spi-rootcause": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/25-cai-thien-quy-trinh/31-spi-rootcause-tron-0c5b9ae2.mp4","durationSec":824.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aad89d967dc12720","etag":"c297b4c26e1d76e5f35aa946043735a5","kichThuoc":92182231,"giay":824,"goc":1796162180255,"tron":true,"noiDung":"3ec9b058e2fb91a2"},
       "parts": [
         {"t":5.1,"den":87.63,"ten":"Phần 1 · Chào bạn · nối từ 31I.1"},
         {"t":87.63,"den":217.01,"ten":"Phần 1 · Nguyên tắc 1: tiến hoá và liên tục (slide 12)"},
@@ -3844,7 +3844,7 @@
         {"t":813.71,"vi":"Giờ bạn thử hỏi vì sao ba lần cho một vấn đề của nhóm nhé."}
       ]
     },
-    "swr302-31i-3-ch31-cycle-roadmap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/25-cai-thien-quy-trinh/31-cycle-roadmap-tron-ee7d54a5.mp4","durationSec":1467.01,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-31i-3-ch31-cycle-roadmap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/25-cai-thien-quy-trinh/31-cycle-roadmap-tron-ee7d54a5.mp4","durationSec":1467.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"36f6820ae5410639","etag":"21f5f1af01df7debb1cba48de9d715b5","kichThuoc":176042195,"giay":1467,"goc":1796161194680,"tron":true,"noiDung":"826c250dccb911ac"},
       "parts": [
         {"t":5.1,"den":127.02,"ten":"Phần 1 · Chào bạn · nối từ 31I.2"},
         {"t":127.02,"den":216.81,"ten":"Phần 1 · Bước 1: đánh giá thực hành hiện tại (slide 18)"},
@@ -4030,7 +4030,7 @@
         {"t":1456.2,"vi":"Giờ bạn thử vẽ lộ trình ba cột mốc cho nhóm bạn nhé."}
       ]
     },
-    "swr302-32r-1-ch32-fundamentals": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/26-yeu-cau-va-rui-ro/32-fundamentals-tron-fc9211a4.mp4","durationSec":1327.13,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-32r-1-ch32-fundamentals": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/26-yeu-cau-va-rui-ro/32-fundamentals-tron-fc9211a4.mp4","durationSec":1327.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bffaa22dfd9b7705","etag":"bda3d6eac03763a116610fbfd24af2b8","kichThuoc":156607345,"giay":1327,"goc":1796162546080,"tron":true,"noiDung":"dbcf42c3b0c0784b"},
       "parts": [
         {"t":5.1,"den":109.12,"ten":"Phần 1 · Chào bạn · mở đầu chương cuối: rủi ro"},
         {"t":109.12,"den":187.38,"ten":"Phần 1 · Nền tảng của quản lý rủi ro phần mềm (slide 4)"},
@@ -4195,7 +4195,7 @@
         {"t":1316.18,"vi":"Giờ bạn thử điền mười ba trường cho một rủi ro của nhóm bạn nhé."}
       ]
     },
-    "swr302-32r-2-ch32-requirements-risks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/26-yeu-cau-va-rui-ro/32-requirements-risks-tron-b7aee974.mp4","durationSec":1357.87,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-32r-2-ch32-requirements-risks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/26-yeu-cau-va-rui-ro/32-requirements-risks-tron-b7aee974.mp4","durationSec":1357.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c158caf3e7d647e","etag":"60701e879b86b0487d76efad1c685dd9","kichThuoc":170747329,"giay":1358,"goc":1796163016689,"tron":true,"noiDung":"fc92db762fcf9b75"},
       "parts": [
         {"t":5.1,"den":202.8,"ten":"Phần 1 · Chào bạn · nối từ 32R.1"},
         {"t":202.8,"den":312.22,"ten":"Phần 1 · Rủi ro khơi gợi 5–8 (slide 12)"},
@@ -4369,7 +4369,7 @@
         {"t":1345.27,"vi":"Giờ bạn thử chọn một rủi ro cho mỗi hoạt động và ghi lại theo điều kiện và hệ quả nhé."}
       ]
     },
-    "swr302-3g-1-ch3-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-01-thuc-hanh-tot-to-chuc-ra-sao-6c7dcd08.mp4","durationSec":338.01,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-1-ch3-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-01-thuc-hanh-tot-to-chuc-ra-sao-6c7dcd08.mp4","durationSec":338.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"339f056c0207cd84","etag":"d01ba5108c42fc22cf53448a2a0e5cbc","kichThuoc":33656595,"giay":343,"goc":1796071469411,"noiDung":"d1bbf073e947bbdd"},
       "parts": [
         {"t":0,"den":98.17,"ten":"Chào bạn · vào phần 3G · Hộp năm mươi món đồ nghề"},
         {"t":98.17,"den":187.84,"ten":"Bảng 3-1: bảy nhóm thực hành · Hình 3-1: khung lặp"},
@@ -4418,7 +4418,7 @@
         {"t":326.72,"vi":"Giờ bạn mở Bảng 3-1, chọn năm thực hành nhóm mình sẽ dùng cho đề TP2 và ghi một câu vì sao, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3g-2-ch3-elicitation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-02-thuc-hanh-tot-khai-thac-tron-66b9821c.mp4","durationSec":814.14,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-2-ch3-elicitation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-02-thuc-hanh-tot-khai-thac-tron-66b9821c.mp4","durationSec":814.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"869bc7cda5189fa4","etag":"28ee7a6d31a90a49f11edc16a5ae438b","kichThuoc":89355827,"giay":814,"goc":1796146368637,"tron":true,"noiDung":"7b9b4ae7017bf180"},
       "parts": [
         {"t":5.1,"den":109.79,"ten":"Phần 1 · Chào bạn · ôn bài 3G.1 · Mười ba thực hành khai thác"},
         {"t":109.79,"den":207.32,"ten":"Phần 1 · 2 · Lớp người dùng · 3 · Product champion"},
@@ -4535,7 +4535,7 @@
         {"t":797.77,"vi":"Giờ bạn thử chọn ba kỹ thuật cho OMFS, theo thứ tự, và giải thích vì sao, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3g-3-ch3-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-03-thuc-hanh-tot-phan-tich-93a286f5.mp4","durationSec":418.11,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-3-ch3-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-03-thuc-hanh-tot-phan-tich-93a286f5.mp4","durationSec":418.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c530475f4b111675","etag":"9f8e66a62a55fd087ffca48bb619f56f","kichThuoc":46301663,"giay":423,"goc":1796061547567,"noiDung":"244a81a8785c677f"},
       "parts": [
         {"t":0,"den":105.95,"ten":"Chào bạn · ôn bài 3G.2 · Đi chợ về phải sơ chế"},
         {"t":105.95,"den":202.81,"ten":"2 · Prototype · 3 · Phân tích khả thi"},
@@ -4608,7 +4608,7 @@
         {"t":407.06,"vi":"Giờ bạn chọn ba trong tám thực hành nhóm mình chưa làm, ghi mỗi cái một việc cụ thể cho tuần này, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3g-4-ch3-specification": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-04-thuc-hanh-tot-dac-ta-13828360.mp4","durationSec":333.33,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-4-ch3-specification": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-04-thuc-hanh-tot-dac-ta-13828360.mp4","durationSec":333.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0f8824b3bd8ca3f0","etag":"35c466ad333c1d1284862f5dc22d2af8","kichThuoc":35551465,"giay":339,"goc":1796072803046,"noiDung":"206976d3b699d9e7"},
       "parts": [
         {"t":0,"den":72.85,"ten":"Chào bạn · ôn bài 3G.3 · Tờ khai in sẵn"},
         {"t":72.85,"den":139.73,"ten":"1 · Dùng template · 2 · Ghi nguồn gốc"},
@@ -4669,7 +4669,7 @@
         {"t":321.15,"vi":"Giờ bạn mở SRS của nhóm, chọn năm yêu cầu bất kỳ, kiểm từng cái đã có nhãn bền và nguồn gốc chưa, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3g-5-ch3-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-05-thuc-hanh-tot-tham-dinh-8648ebc6.mp4","durationSec":316.45,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-5-ch3-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-05-thuc-hanh-tot-tham-dinh-8648ebc6.mp4","durationSec":316.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ceaa61bac0a0325","etag":"5c69bcd6491fa2da28b6ea8ae81b04b9","kichThuoc":33070964,"giay":322,"goc":1796066404475,"noiDung":"27095716913d1812"},
       "parts": [
         {"t":0,"den":76.61,"ten":"Chào bạn · ôn bài 3G.4 · Trước khi đổ bê-tông"},
         {"t":76.61,"den":147.83,"ten":"1 · Review yêu cầu · 2 · Test yêu cầu"},
@@ -4719,7 +4719,7 @@
         {"t":307.17,"vi":"Giờ bạn chọn một yêu cầu của nhóm, viết thử một test cho nó, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3g-6-ch3-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-06-thuc-hanh-tot-quan-ly-0c073f79.mp4","durationSec":403.8,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-6-ch3-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-06-thuc-hanh-tot-quan-ly-0c073f79.mp4","durationSec":403.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68a3643bb21b9c66","etag":"5a2730aff667d82ff651e988c3f095e4","kichThuoc":43790700,"giay":409,"goc":1796067947159,"noiDung":"40dfb649696c1a4a"},
       "parts": [
         {"t":0,"den":111.51,"ten":"Chào bạn · ôn bài 3G.5 · File final_v2_thật_sự_final"},
         {"t":111.51,"den":186.94,"ten":"2 · Phân tích tác động · 3 · Baseline và phiên bản"},
@@ -4782,7 +4782,7 @@
         {"t":395.6,"vi":"Giờ bạn lập bảng trạng thái cho các yêu cầu của nhóm, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-3g-7-ch3-knowledge-pm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-07-thuc-hanh-tot-tri-thuc-tron-8bd072ad.mp4","durationSec":839.83,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-3g-7-ch3-knowledge-pm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/07-thuc-hanh-tot-re/07-07-thuc-hanh-tot-tri-thuc-tron-8bd072ad.mp4","durationSec":839.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd79363ba5262855","etag":"61097b47527394082c0919f45ede59ce","kichThuoc":91223242,"giay":840,"goc":1796146515211,"tron":true,"noiDung":"c9fe12f4ce87b838"},
       "parts": [
         {"t":5.1,"den":81.36,"ten":"Phần 1 · Chào bạn · ôn bài 3G.6 · Đội bóng cần nhiều hơn sơ đồ"},
         {"t":81.36,"den":179.59,"ten":"Phần 1 · 1 · Đào tạo BA · 2 · Giáo dục stakeholder"},
@@ -4903,7 +4903,7 @@
         {"t":824.82,"vi":"Giờ bạn kiểm xem kế hoạch dự án của nhóm đã có các công việc yêu cầu riêng chưa, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-4-1-use-case-user-story": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-01-use-case-user-story-74e0e8f4.mp4","durationSec":455.89,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-1-use-case-user-story": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-01-use-case-user-story-74e0e8f4.mp4","durationSec":455.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc976eebda50ef35","etag":"3c0f9c6affd13fd71468d13ee7e65f61","kichThuoc":32996046,"giay":461,"goc":1796057926293,"noiDung":"3202765ed6a2f567"},
       "parts": [
         {"t":0,"den":98.43,"ten":"Chào bạn · vào Chương 4 · Tính năng hay mục tiêu"},
         {"t":98.43,"den":206.25,"ten":"Use case là gì · Ví dụ: rút tiền ATM"},
@@ -4978,7 +4978,7 @@
         {"t":443.6,"vi":"Giờ bạn viết một user story cho OMFS, cho nó qua INVEST, và thêm ba tiêu chí chấp nhận, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-4-10-ch13-data-models": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-10-mo-hinh-du-lieu-tron-9ef9e13d.mp4","durationSec":706.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-10-ch13-data-models": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-10-mo-hinh-du-lieu-tron-9ef9e13d.mp4","durationSec":706.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aee2d656f71fcac9","etag":"2163a530143d76400caeb96b28f7b17b","kichThuoc":64498017,"giay":707,"goc":1796149893046,"tron":true,"noiDung":"197d244404dbefcc"},
       "parts": [
         {"t":5.1,"den":86.75,"ten":"Phần 1 · Chào bạn · sang chương 13 của sách"},
         {"t":86.75,"den":174.95,"ten":"Phần 1 · ERD — hình 13-1 (slide 5)"},
@@ -5083,7 +5083,7 @@
         {"t":693.19,"vi":"Giờ bạn lấy ERD vừa vẽ của nhóm, ghi lại cardinality bằng ký hiệu chân quạ nhé."}
       ]
     },
-    "swr302-4-11-ch13-dictionary-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-11-data-dictionary-crud-tron-d572452a.mp4","durationSec":765.85,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-11-ch13-dictionary-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-11-data-dictionary-crud-tron-d572452a.mp4","durationSec":765.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c8b26461f806c4b","etag":"ffeb7ee6cd146a1b0c0c81446b64a73c","kichThuoc":72612150,"giay":766,"goc":1796150019963,"tron":true,"noiDung":"12b468d3bba3a40e"},
       "parts": [
         {"t":5.1,"den":134.62,"ten":"Phần 1 · Chào bạn · ôn nhanh 4.10"},
         {"t":134.62,"den":216.9,"ten":"Phần 1 · Định nghĩa và mục đích (slide 9)"},
@@ -5179,7 +5179,7 @@
         {"t":753.48,"vi":"Giờ bạn lập ma trận CRUD cho các use case của nhóm và soi từng cột nhé."}
       ]
     },
-    "swr302-4-12-ch13-reports-dashboards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-12-report-dashboard-tron-a2d0a5e2.mp4","durationSec":1334.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-12-ch13-reports-dashboards": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-12-report-dashboard-tron-a2d0a5e2.mp4","durationSec":1334.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09edbfc6c7780fde","etag":"e2ebe41d9855002a8a1e2ed6a4367056","kichThuoc":150304067,"giay":1334,"goc":1796150161087,"tron":true,"noiDung":"514e22561df1eeea"},
       "parts": [
         {"t":5.1,"den":109.68,"ten":"Phần 1 · Chào bạn · ôn nhanh 4.11 · Đặc tả báo cáo (slide 13)"},
         {"t":109.68,"den":250.17,"ten":"Phần 1 · Khai thác yêu cầu báo cáo: bốn câu hỏi đầu (slide 15)"},
@@ -5365,7 +5365,7 @@
         {"t":1321.26,"vi":"Giờ bạn điền nửa đầu của mẫu cho một báo cáo của nhóm rồi sang bài business rule nhé."}
       ]
     },
-    "swr302-4-2-domain-model-dfd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-02-domain-model-tu-dien-tron-9d4a7a4f.mp4","durationSec":780.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-2-domain-model-dfd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-02-domain-model-tu-dien-tron-9d4a7a4f.mp4","durationSec":780.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a13d24d319bd79f1","etag":"4fb8b2a37f2dc16822443dd96bede9d5","kichThuoc":61398958,"giay":781,"goc":1796148583635,"tron":true,"noiDung":"fbbebd7d3dc625d3"},
       "parts": [
         {"t":5.1,"den":89.53,"ten":"Phần 1 · Chào bạn · ôn bài 4.1 · Một chữ, ba nghĩa"},
         {"t":89.53,"den":194.66,"ten":"Phần 1 · Domain model · Domain model của OMFS"},
@@ -5482,7 +5482,7 @@
         {"t":764.99,"vi":"Giờ bạn vẽ context diagram cho đề nhóm mình, kiểm từng mũi tên đã có nhãn chưa, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-4-3-ch8-usage-centric": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-03-use-case-va-user-story-tron-c28c1e4a.mp4","durationSec":926.27,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-3-ch8-usage-centric": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-03-use-case-va-user-story-tron-c28c1e4a.mp4","durationSec":926.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c884b6be12304a64","etag":"39c9a8b47392e2713ab082d0e04f1be1","kichThuoc":85037772,"giay":926,"goc":1796148702151,"tron":true,"noiDung":"af48774977346293"},
       "parts": [
         {"t":5.1,"den":88.03,"ten":"Phần 1 · Chào bạn · nối chương 3"},
         {"t":88.03,"den":179.69,"ten":"Phần 1 · Usage-centric hay product-centric (slide 4)"},
@@ -5598,7 +5598,7 @@
         {"t":907.49,"vi":"Giờ bạn viết ba user story và vẽ use case diagram cho đề tài nhóm, đánh dấu đúng primary và secondary actor, rồi làm quiz trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-4-4-ch8-anatomy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-04-giai-phau-use-case-tron-f34d32a0.mp4","durationSec":1382.72,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-4-ch8-anatomy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-04-giai-phau-use-case-tron-f34d32a0.mp4","durationSec":1382.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c2069db1b1ac4f0c","etag":"4093bede79e0ecd133564c4b23d3e3af","kichThuoc":146524100,"giay":1383,"goc":1796148853373,"tron":true,"noiDung":"2f310806cc771361"},
       "parts": [
         {"t":5.1,"den":118.93,"ten":"Phần 1 · Chào bạn · ôn nhanh 4.3 · Phác use case (slide 12)"},
         {"t":118.93,"den":212.52,"ten":"Phần 1 · Giải phẫu use case (slide 13) · Actor (slide 14)"},
@@ -5798,7 +5798,7 @@
         {"t":1367.01,"vi":"Giờ bạn vẽ activity diagram và tìm một quan hệ include cho đề tài nhóm, rồi làm quiz trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-4-5-ch8-working": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-05-use-case-thanh-functional-requirement-tron-7c2b4c82.mp4","durationSec":1366.51,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-5-ch8-working": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-05-use-case-thanh-functional-requirement-tron-7c2b4c82.mp4","durationSec":1366.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3cf952e9a5a9aca0","etag":"74c113cee7ea899dad8898b3e2878f77","kichThuoc":153798066,"giay":1367,"goc":1796149082106,"tron":true,"noiDung":"95a6d588405dc42b"},
       "parts": [
         {"t":5.1,"den":143.84,"ten":"Phần 1 · Chào bạn · ôn nhanh 4.4"},
         {"t":143.84,"den":237.73,"ten":"Phần 1 · Sáu cách, sáu ví dụ OMFS · Năm chủ đề của bài (slide 26)"},
@@ -5984,7 +5984,7 @@
         {"t":1352.28,"vi":"Giờ bạn rà một use case của nhóm xem có dính bẫy nào trong năm bẫy không, rồi xem bài 4.6 nhé."}
       ]
     },
-    "swr302-4-6-ch8-template": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-06-template-dac-ta-use-case-3f9f82ae.mp4","durationSec":501.38,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-6-ch8-template": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-06-template-dac-ta-use-case-3f9f82ae.mp4","durationSec":501.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf6022f05b3e5df8","etag":"694bf6881e4542ac43917fcba28c3daa","kichThuoc":47505676,"giay":507,"goc":1796073174140,"noiDung":"a9925457a13fe033"},
       "parts": [
         {"t":0,"den":121.92,"ten":"Chào bạn · ôn nhanh 4.4–4.5"},
         {"t":121.92,"den":240.3,"ten":"Điền mẫu cho \"Gửi yêu cầu đổi trả\" (OMFS)"},
@@ -6073,7 +6073,7 @@
         {"t":495.13,"vi":"Giờ bạn lấy một use case của nhóm và điền đủ mẫu này nhé."}
       ]
     },
-    "swr302-4-7-ch12-why-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-07-vi-sao-mo-hinh-hoa-tron-b6622b1c.mp4","durationSec":932.8,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-7-ch12-why-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-07-vi-sao-mo-hinh-hoa-tron-b6622b1c.mp4","durationSec":932.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c8e17a3b1844059e","etag":"1367acd4e468636158ef7e59d1f56699","kichThuoc":96319349,"giay":933,"goc":1796149338809,"tron":true,"noiDung":"5a0d294b0bc931fb"},
       "parts": [
         {"t":5.1,"den":109.64,"ten":"Phần 1 · Chào bạn · sang chương 12 của sách"},
         {"t":109.64,"den":220.76,"ten":"Phần 1 · Hình hữu ích trong biểu diễn yêu cầu (slide 4)"},
@@ -6201,7 +6201,7 @@
         {"t":917.52,"vi":"Giờ bạn nhìn một yêu cầu của nhóm và tự hỏi: thông tin này nên vẽ bằng loại sơ đồ nào, rồi xem bài 4.8 nhé."}
       ]
     },
-    "swr302-4-8-ch12-flow-models": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-08-mo-hinh-luong-hanh-vi-tron-300c5ae9.mp4","durationSec":1112.36,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-8-ch12-flow-models": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-08-mo-hinh-luong-hanh-vi-tron-300c5ae9.mp4","durationSec":1112.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f7603aff8243e2e7","etag":"1b54fbcb93b63d7c2a05c11142c92897","kichThuoc":101455508,"giay":1112,"goc":1796149510505,"tron":true,"noiDung":"8e3e820b72f62a97"},
       "parts": [
         {"t":5.1,"den":136.03,"ten":"Phần 1 · Chào bạn · ôn nhanh 4.7 · DFD — mục đích (slide 10)"},
         {"t":136.03,"den":242.07,"ten":"Phần 1 · Vẽ tay: context diagram của OMFS · Vẽ tay: mổ ra DFD mức 0"},
@@ -6361,7 +6361,7 @@
         {"t":1097.87,"vi":"Giờ bạn chọn một đối tượng của nhóm có vòng đời, liệt kê các trạng thái và sự kiện, rồi vẽ thử nhé."}
       ]
     },
-    "swr302-4-9-ch12-decision-uml-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-09-decision-uml-agile-tron-0809332b.mp4","durationSec":855.13,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4-9-ch12-decision-uml-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/12-phan-tich-mo-hinh-hoa/12-09-decision-uml-agile-tron-0809332b.mp4","durationSec":855.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d48c519a24f573a2","etag":"4dde0e07c9252662b7529b77d2176c90","kichThuoc":79757756,"giay":855,"goc":1796149713203,"tron":true,"noiDung":"30396c1f5f3b35ea"},
       "parts": [
         {"t":5.1,"den":133.08,"ten":"Phần 1 · Chào bạn · ôn nhanh 4.8 · Các sơ đồ tự học (slide 18)"},
         {"t":133.08,"den":273.89,"ten":"Phần 1 · Decision table — hình 12-6 (slide 20)"},
@@ -6483,7 +6483,7 @@
         {"t":839.03,"vi":"Giờ bạn chọn một chức năng của nhóm, ghi ra ba sự kiện và các trạng thái của nó, rồi điền thử một bảng sự kiện và phản ứng nhé."}
       ]
     },
-    "swr302-4b-1-ch4-role-tasks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/08-business-analyst/08-01-vai-tro-ba-va-10-nhiem-vu-tron-770f182c.mp4","durationSec":843.78,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4b-1-ch4-role-tasks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/08-business-analyst/08-01-vai-tro-ba-va-10-nhiem-vu-tron-770f182c.mp4","durationSec":843.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c8d9a2b99f03e142","etag":"0896faf42319a460a73fc7803d15fa8d","kichThuoc":83257581,"giay":844,"goc":1796403200620,"tron":true,"noiDung":"b797285b7d7c6212"},
       "parts": [
         {"t":5.1,"den":96.12,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 3G.7 · Ai đứng giữa khách và dev?"},
         {"t":96.12,"den":208.6,"ten":"Phần 1 · Mục lục (slide 3) · Vai trò BA: hình 4-1 (slide 4)"},
@@ -6595,7 +6595,7 @@
         {"t":829.49,"vi":"Giờ bạn làm quiz section BA ngay dưới video, chú ý các câu đánh tráo nhiệm vụ với kỹ năng nhé."}
       ]
     },
-    "swr302-4b-2-ch4-skills": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/08-business-analyst/08-02-14-ky-nang-ba-tron-a1c8f4c2.mp4","durationSec":910.51,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4b-2-ch4-skills": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/08-business-analyst/08-02-14-ky-nang-ba-tron-a1c8f4c2.mp4","durationSec":910.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9ac78afe15473477","etag":"a3883f9ec65aa5d29fbfa955b62ea362","kichThuoc":104213411,"giay":911,"goc":1796146657865,"tron":true,"noiDung":"6a8ca4388d8ea2cc"},
       "parts": [
         {"t":5.1,"den":117.02,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 4B.1 · Mười bốn kỹ năng (slide 16)"},
         {"t":117.02,"den":222.87,"ten":"Phần 1 · Kỹ năng 2: phỏng vấn & đặt câu hỏi (slide 18)"},
@@ -6719,7 +6719,7 @@
         {"t":896.68,"vi":"Giờ bạn làm quiz section BA ngay dưới video, và tự chấm mình cho bảy kỹ năng này nhé."}
       ]
     },
-    "swr302-4b-3-ch4-knowledge-backgrounds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/08-business-analyst/08-03-kien-thuc-xuat-than-ba-agile-20daf5b6.mp4","durationSec":520.14,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-4b-3-ch4-knowledge-backgrounds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/08-business-analyst/08-03-kien-thuc-xuat-than-ba-agile-20daf5b6.mp4","durationSec":520.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d16db9807d96c0bd","etag":"7333e13a578f3ec76ba23ba573a73a16","kichThuoc":63526500,"giay":525,"goc":1796058009053,"noiDung":"173890bff5c890d6"},
       "parts": [
         {"t":0,"den":83.86,"ten":"Chào bạn · ôn nhanh bài 4B.2 · Kiến thức cốt lõi (slide 31)"},
         {"t":83.86,"den":196.22,"ten":"Năm con đường trở thành BA (slide 32)"},
@@ -6796,7 +6796,7 @@
         {"t":509.22,"vi":"Trước đó, bạn làm quiz section BA ngay dưới video, và tự xác định mình đang đi con đường nào để biết cần học thêm gì nhé."}
       ]
     },
-    "swr302-5-1-srs-ieee-830": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-01-srs-ieee-830-tron-7901ee06.mp4","durationSec":723.67,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-1-srs-ieee-830": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-01-srs-ieee-830-tron-7901ee06.mp4","durationSec":723.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d57e0f2e2ba816b","etag":"f09eb96ce73090e434789aaf7687296a","kichThuoc":53969979,"giay":724,"goc":1796397822881,"tron":true,"noiDung":"c9a98819482cc017"},
       "parts": [
         {"t":5.1,"den":82.58,"ten":"Phần 1 · Chào bạn · vào Chương 5 · Hợp đồng xây nhà"},
         {"t":82.58,"den":173.53,"ten":"Phần 1 · Ai đọc SRS · Khung IEEE 830"},
@@ -6909,7 +6909,7 @@
         {"t":707.11,"vi":"Giờ bạn mở SRS của nhóm, tìm ba câu có từ mơ hồ, sửa bằng bốn bước vừa học, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-5-2-ch10-srs-labeling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-02-srs-muc-dich-nguoi-doc-tron-ec3ca7dd.mp4","durationSec":1360.32,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-2-ch10-srs-labeling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-02-srs-muc-dich-nguoi-doc-tron-ec3ca7dd.mp4","durationSec":1360.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5060e8728c6708cc","etag":"081dadfe9a62d4f74d816c80ae5f45e8","kichThuoc":144829035,"giay":1360,"goc":1796150554897,"tron":true,"noiDung":"7c110957a523c192"},
       "parts": [
         {"t":5.1,"den":108.35,"ten":"Phần 1 · Chào bạn · vào chương Documenting the requirements"},
         {"t":108.35,"den":246.7,"ten":"Phần 1 · Vì sao phải ghi tài liệu yêu cầu (slide 4)"},
@@ -7104,7 +7104,7 @@
         {"t":1348.39,"vi":"Giờ bạn chọn một cách đánh nhãn cho dự án của nhóm và ghi lý do nhé."}
       ]
     },
-    "swr302-5-3-ch10-tbd-template-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-05-srs-tbd-ui-tron-bec59fd0.mp4","durationSec":756.54,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-3-ch10-tbd-template-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-05-srs-tbd-ui-tron-bec59fd0.mp4","durationSec":756.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"099208597e754b38","etag":"0f98ad411bd2c290f0add0ca66858c06","kichThuoc":78299821,"giay":757,"goc":1796150818570,"tron":true,"noiDung":"8e78a79b38dacba8"},
       "parts": [
         {"t":5.1,"den":111.42,"ten":"Phần 1 · Chào bạn · vào TBD và giao diện"},
         {"t":111.42,"den":244.62,"ten":"Phần 1 · Sổ TBD của OMFS · Giao diện người dùng trong SRS (slide 14)"},
@@ -7206,7 +7206,7 @@
         {"t":743.71,"vi":"Giờ bạn đối chiếu SRS của nhóm với tám mục của mẫu, và ghi mục nào còn thiếu nhé."}
       ]
     },
-    "swr302-5-4-ch11-characteristics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-07-dac-diem-cau-yeu-cau-tron-8c4d12de.mp4","durationSec":977.11,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-4-ch11-characteristics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-07-dac-diem-cau-yeu-cau-tron-8c4d12de.mp4","durationSec":977.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c78577fddd7d7ec2","etag":"aef56ff6aa99d05dee74830c2b5b7f4c","kichThuoc":104945679,"giay":977,"goc":1796150961594,"tron":true,"noiDung":"bf9dfae5daa138e4"},
       "parts": [
         {"t":5.1,"den":99.54,"ten":"Phần 1 · Chào bạn · vào chương Writing excellent requirements"},
         {"t":99.54,"den":178.58,"ten":"Phần 1 · Đầy đủ và đúng (slide 5)"},
@@ -7340,7 +7340,7 @@
         {"t":959.12,"vi":"Bài sau, 5.5, là các hướng dẫn cụ thể để viết yêu cầu đạt được chúng. Giờ bạn rà một nhóm yêu cầu của dự án và tìm xem có cặp nào mâu thuẫn nhau không nhé."}
       ]
     },
-    "swr302-5-5-ch11-writing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-09-huong-dan-viet-goc-nhin-phong-cach-tron-282d5dcc.mp4","durationSec":1144.09,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-5-ch11-writing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-09-huong-dan-viet-goc-nhin-phong-cach-tron-282d5dcc.mp4","durationSec":1144.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1dfaba2f85c68891","etag":"d7cd894b40ce5fb3fa5dfab1bad5e44d","kichThuoc":121947949,"giay":1144,"goc":1796151295646,"tron":true,"noiDung":"1586a3e6cf74c9bf"},
       "parts": [
         {"t":5.1,"den":90.3,"ten":"Phần 1 · Chào bạn · từ đặc điểm sang cách viết"},
         {"t":90.3,"den":173.01,"ten":"Phần 1 · Góc nhìn hệ thống hay người dùng (slide 13)"},
@@ -7498,7 +7498,7 @@
         {"t":1131.04,"vi":"Giờ bạn tìm trong dự án của nhóm một yêu cầu có chữ and hoặc unless và thử tách nó nhé."}
       ]
     },
-    "swr302-5-6-ch11-ambiguity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-11-tranh-mo-ho-tu-mo-ho-tron-e7d97012.mp4","durationSec":1453.89,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-6-ch11-ambiguity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-11-tranh-mo-ho-tu-mo-ho-tron-e7d97012.mp4","durationSec":1453.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"82b50f5b129a0bb4","etag":"23b713fc103e22bc20fa55b323c56ff0","kichThuoc":144144304,"giay":1454,"goc":1796151751707,"tron":true,"noiDung":"c0d8bffc99c096e6"},
       "parts": [
         {"t":5.1,"den":92.33,"ten":"Phần 1 · Chào bạn · vào bẫy mơ hồ · Bản đồ hai nhóm bẫy (slide 21)"},
         {"t":92.33,"den":227.72,"ten":"Phần 1 · Từ mơ hồ, Bảng 11-2 (slide 22)"},
@@ -7715,7 +7715,7 @@
         {"t":1440.47,"vi":"Giờ bạn chọn một yêu cầu trong dự án của nhóm và hỏi: nó có nửa đối xứng nào còn thiếu không nhé."}
       ]
     },
-    "swr302-5-7-ch14-quality-attributes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-14-thuoc-tinh-chat-luong-tron-e7a8b961.mp4","durationSec":1125.57,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-7-ch14-quality-attributes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-14-thuoc-tinh-chat-luong-tron-e7a8b961.mp4","durationSec":1125.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eef16b1880c39b72","etag":"4ae6cfea29f859a93a257216fab5d3b4","kichThuoc":128830428,"giay":1126,"goc":1796152058262,"tron":true,"noiDung":"c11e00785e498808"},
       "parts": [
         {"t":5.1,"den":103.26,"ten":"Phần 1 · Chào bạn · từ chức năng sang chất lượng"},
         {"t":103.26,"den":338.65,"ten":"Phần 1 · Thuộc tính chất lượng: ngoài và trong (slide 4)"},
@@ -7868,7 +7868,7 @@
         {"t":1112.83,"vi":"Giờ bạn lấy một thuộc tính quan trọng của dự án nhóm và thử viết một yêu cầu SMART nhé."}
       ]
     },
-    "swr302-5-8-ch14-planguage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-16-planguage-tron-2329f393.mp4","durationSec":850.11,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-8-ch14-planguage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-16-planguage-tron-2329f393.mp4","durationSec":850.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5abd8c4c5b40fe2","etag":"759b393150ade08c2300595802b34470","kichThuoc":90967597,"giay":850,"goc":1796152296836,"tron":true,"noiDung":"246f634232a97930"},
       "parts": [
         {"t":5.1,"den":84.54,"ten":"Phần 1 · Chào bạn · từ SMART sang Planguage"},
         {"t":84.54,"den":252.58,"ten":"Phần 1 · Planguage là gì (slide 12)"},
@@ -7979,7 +7979,7 @@
         {"t":837.39,"vi":"Giờ bạn chọn hai yêu cầu chất lượng của nhóm và hỏi xem chúng có kéo nhau ngược chiều không nhé."}
       ]
     },
-    "swr302-5-9-ch14-constraints-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-18-rang-buoc-tron-10eed5da.mp4","durationSec":807.92,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5-9-ch14-constraints-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/14-dac-ta-srs/14-18-rang-buoc-tron-10eed5da.mp4","durationSec":807.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"527610c2c3029f28","etag":"b571bfc7e87506062f7f1f38c0babcae","kichThuoc":90301637,"giay":808,"goc":1796152544045,"tron":true,"noiDung":"36a3e9872d5f09c6"},
       "parts": [
         {"t":5.1,"den":139.77,"ten":"Phần 1 · Chào bạn · loại phi chức năng còn lại"},
         {"t":139.77,"den":258.77,"ten":"Phần 1 · Nguồn của ràng buộc (slide 17)"},
@@ -8096,7 +8096,7 @@
         {"t":794.15,"vi":"Giờ bạn chọn một yêu cầu chất lượng của dự án nhóm và viết nó thành một story kèm acceptance test hai mức nhé."}
       ]
     },
-    "swr302-5v-1-ch5-business-req-vision": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/09-vision-scope/09-01-business-requirements-va-tam-nhin-tron-9b1c63b2.mp4","durationSec":1138.3,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5v-1-ch5-business-req-vision": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/09-vision-scope/09-01-business-requirements-va-tam-nhin-tron-9b1c63b2.mp4","durationSec":1138.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79ce01568931a6e0","etag":"bdb3de02f1408bfc2305580d1fa025b2","kichThuoc":134217193,"giay":1138,"goc":1796146837921,"tron":true,"noiDung":"6124b78efa088b57"},
       "parts": [
         {"t":5.1,"den":102.18,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 4B.3 · Mục tiêu nào đo được?"},
         {"t":102.18,"den":208.9,"ten":"Phần 1 · Mục lục và ba chủ đề (slide 3–4)"},
@@ -8255,7 +8255,7 @@
         {"t":1122.74,"vi":"Giờ bạn viết vision statement cho đề tài nhóm mình theo bảy từ khoá, rồi đối chiếu với bộ mẫu TP2 ngay dưới bài nhé."}
       ]
     },
-    "swr302-5v-2-ch5-scope-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/09-vision-scope/09-02-pham-vi-gioi-han-boi-canh-tron-a7912ac8.mp4","durationSec":815.68,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5v-2-ch5-scope-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/09-vision-scope/09-02-pham-vi-gioi-han-boi-canh-tron-a7912ac8.mp4","durationSec":815.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ceb0d043331ca75f","etag":"ab81838235755960c466dbbf2d405764","kichThuoc":87024246,"giay":816,"goc":1796147077925,"tron":true,"noiDung":"b30db20b3fcc1b07"},
       "parts": [
         {"t":5.1,"den":127.41,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 5V.1 · Ghi cả cái không làm"},
         {"t":127.41,"den":235.16,"ten":"Phần 1 · 2.1 Tính năng chính (slide 19)"},
@@ -8360,7 +8360,7 @@
         {"t":800.64,"vi":"Giờ bạn điền thử bảng năm chiều cho đề tài nhóm mình, rồi làm quiz section Vision and Scope ngay dưới video nhé."}
       ]
     },
-    "swr302-5v-3-ch5-scope-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/09-vision-scope/09-03-ky-thuat-pham-vi-tron-a2d3fb96.mp4","durationSec":1076.44,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-5v-3-ch5-scope-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/09-vision-scope/09-03-ky-thuat-pham-vi-tron-a2d3fb96.mp4","durationSec":1076.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c123d31c0880193d","etag":"6c2228f9e76369129225f8fb6f7e6eb4","kichThuoc":117569115,"giay":1076,"goc":1796147219647,"tron":true,"noiDung":"a7546e60abb6ae3b"},
       "parts": [
         {"t":5.1,"den":104.14,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 5V.2"},
         {"t":104.14,"den":201.22,"ten":"Phần 1 · Đọc context diagram: hình 5-6 (slide 30)"},
@@ -8504,7 +8504,7 @@
         {"t":1058.26,"vi":"Giờ bạn viết event list cho đề tài nhóm, kiểm chéo với context diagram của mình, rồi làm quiz section Vision and Scope trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-6-1-tham-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/15-01-tham-dinh-yeu-cau-195ee578.mp4","durationSec":470.37,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6-1-tham-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/15-01-tham-dinh-yeu-cau-195ee578.mp4","durationSec":470.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"284be595a581ab66","etag":"af21f3e66de66babe39cf6866c623f46","kichThuoc":34708423,"giay":476,"goc":1796067954605,"noiDung":"90386ea826e32596"},
       "parts": [
         {"t":0,"den":123.23,"ten":"Chào bạn · vào Chương 6 · Thử áo mẫu trước khi may hàng loạt"},
         {"t":123.23,"den":222.93,"ten":"Năm kỹ thuật thẩm định"},
@@ -8578,7 +8578,7 @@
         {"t":460.25,"vi":"Giờ bạn chọn một yêu cầu của nhóm, viết ba acceptance criteria cho nó, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-6-2-ch17-inspection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/17-inspection-tron-421045f4.mp4","durationSec":2910.83,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6-2-ch17-inspection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/17-inspection-tron-421045f4.mp4","durationSec":2910.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4fe5be0ab7d49a2c","etag":"9f5257bed3f9b85794add125d7d535ce","kichThuoc":302830856,"giay":2911,"goc":1796152695159,"tron":true,"noiDung":"e291c169b2f87c26"},
       "parts": [
         {"t":5.1,"den":103.08,"ten":"Phần 1 · Chào bạn · từ bài giảng 6.1 sang slide chương 17"},
         {"t":103.08,"den":296.94,"ten":"Phần 1 · Slide 3 · Sáu chủ đề của chương"},
@@ -8967,7 +8967,7 @@
         {"t":2898.18,"vi":"Giờ bạn thử liệt kê ba exit criteria rồi áp vào một tài liệu của nhóm bạn nhé."}
       ]
     },
-    "swr302-6-3-ch17-review-tips": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/17-checklist-tron-472fe29e.mp4","durationSec":956.12,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6-3-ch17-review-tips": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/17-checklist-tron-472fe29e.mp4","durationSec":956.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1169e5091d420ca6","etag":"3707f19a850d307b06bd328b125c5c20","kichThuoc":100427677,"giay":956,"goc":1796269894639,"tron":true,"noiDung":"8d52550cdfe818a1"},
       "parts": [
         {"t":5.1,"den":279.1,"ten":"Phần 1 · Chào bạn · nối từ bài 6.2"},
         {"t":279.1,"den":417.04,"ten":"Phần 1 · Bảy mẹo review: mục lục (slide 17)"},
@@ -9101,7 +9101,7 @@
         {"t":943.48,"vi":"Giờ bạn thử viết ra kế hoạch review cho tài liệu của nhóm bạn: ai xem phần nào nhé."}
       ]
     },
-    "swr302-6-4-ch17-testing-acceptance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/17-testing-tron-b7d2ccfa.mp4","durationSec":947.63,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6-4-ch17-testing-acceptance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/15-tham-dinh-yeu-cau/17-testing-tron-b7d2ccfa.mp4","durationSec":947.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2bc89a0654525e1d","etag":"fbd2a209a375921237627a1cd9297ff4","kichThuoc":106897136,"giay":948,"goc":1796153269391,"tron":true,"noiDung":"e82335c187ff6894"},
       "parts": [
         {"t":5.1,"den":211.35,"ten":"Phần 1 · Chào bạn · nối từ bài 6.3"},
         {"t":211.35,"den":342.14,"ten":"Phần 1 · Mô phỏng OMFS: ba test khái niệm cho use case xem đơn hàng"},
@@ -9218,7 +9218,7 @@
         {"t":933.08,"vi":"Giờ bạn thử viết năm acceptance criteria cho một tính năng của nhóm, và thêm một rejection criterion nhé."}
       ]
     },
-    "swr302-6u-1-ch6-user-classes-personas": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/10-tieng-noi-nguoi-dung/10-01-lop-nguoi-dung-persona-tron-fec093b9.mp4","durationSec":820.14,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6u-1-ch6-user-classes-personas": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/10-tieng-noi-nguoi-dung/10-01-lop-nguoi-dung-persona-tron-fec093b9.mp4","durationSec":820.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"69ae524b46b167e9","etag":"cf603900a199380f4dd031b85b28f781","kichThuoc":93252590,"giay":820,"goc":1796147433934,"tron":true,"noiDung":"cb2bdff00b881d8f"},
       "parts": [
         {"t":5.1,"den":95.4,"ten":"Phần 1 · Chào bạn · ôn nhanh section 5V · Bìa chương 6 (slide 1–2)"},
         {"t":95.4,"den":191.28,"ten":"Phần 1 · Ba bước tìm tiếng nói người dùng (slide 4)"},
@@ -9331,7 +9331,7 @@
         {"t":803.26,"vi":"Giờ bạn viết một persona cho lớp favored của đề tài nhóm, rút ra ba yêu cầu, rồi làm quiz section trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-6u-2-ch6-product-champion": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/10-tieng-noi-nguoi-dung/10-02-product-champion-tron-5893cdaf.mp4","durationSec":847.7,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6u-2-ch6-product-champion": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/10-tieng-noi-nguoi-dung/10-02-product-champion-tron-5893cdaf.mp4","durationSec":847.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a50379d4dd6e0329","etag":"5f01bd6dd4acf905d34f17f47ffa241c","kichThuoc":97080045,"giay":848,"goc":1796147608864,"tron":true,"noiDung":"4a9af42c4810295a"},
       "parts": [
         {"t":5.1,"den":85.27,"ten":"Phần 1 · Chào bạn · ôn nhanh 6U.1"},
         {"t":85.27,"den":172.68,"ten":"Phần 1 · Đường giao tiếp user → developer · hình 6-3 (slide 11)"},
@@ -9445,7 +9445,7 @@
         {"t":830.5,"vi":"Giờ bạn viết một đoạn kỳ vọng cho champion của đề tài nhóm, chọn ba dòng trong bảng 6-2, rồi làm quiz section trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-6u-3-ch6-agile-conflicts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/10-tieng-noi-nguoi-dung/10-03-agile-va-xung-dot-f79f558a.mp4","durationSec":333.34,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-6u-3-ch6-agile-conflicts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/10-tieng-noi-nguoi-dung/10-03-agile-va-xung-dot-f79f558a.mp4","durationSec":333.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"30d830c42070e166","etag":"7ced620a9225b4216764c166b788ebe3","kichThuoc":32649080,"giay":339,"goc":1796063929129,"noiDung":"a0d2c502e072593f"},
       "parts": [
         {"t":0,"den":94.15,"ten":"Chào bạn · ôn nhanh 6U.2"},
         {"t":94.15,"den":184.16,"ten":"Product owner vs champion trên thang ba cấp"},
@@ -9493,7 +9493,7 @@
         {"t":322,"vi":"Giờ bạn chép bảng 6-3 vào sổ, viết cho mỗi hàng một ví dụ từ đề tài nhóm, rồi làm quiz section trong liên kết dưới video nhé."}
       ]
     },
-    "swr302-7-1-change-control": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/16-01-baseline-kiem-soat-thay-doi-d3045a34.mp4","durationSec":446.93,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-1-change-control": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/16-01-baseline-kiem-soat-thay-doi-d3045a34.mp4","durationSec":446.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c06ae9efd3f63a2","etag":"24d4e78958744434a9f98018d271f7ba","kichThuoc":33074289,"giay":452,"goc":1796066606206,"noiDung":"8f6bc050a72aed3f"},
       "parts": [
         {"t":0,"den":108.88,"ten":"Chào bạn · vào Chương 7 · Đổi thực đơn khi đã đặt bàn"},
         {"t":108.88,"den":196.93,"ten":"Thuộc tính và phiên bản · Quy trình bốn bước"},
@@ -9571,7 +9571,7 @@
         {"t":437.03,"vi":"Giờ bạn lấy một thay đổi gần đây của nhóm, thử viết phân tích tác động cho nó, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-7-2-traceability": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/16-02-truy-vet-ma-tran-rtm-232f8ab2.mp4","durationSec":447.78,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-2-traceability": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/16-02-truy-vet-ma-tran-rtm-232f8ab2.mp4","durationSec":447.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7485a525763e07b8","etag":"805ff72f6b33c14575d89bb7b80bf2d4","kichThuoc":32772797,"giay":453,"goc":1796066607931,"noiDung":"23f216057aabbcba"},
       "parts": [
         {"t":0,"den":114.15,"ten":"Chào bạn · ôn bài 7.1 · Máy giặt hỏng, tìm hoá đơn"},
         {"t":114.15,"den":219.46,"ten":"Chuỗi sáu mắt xích · Một RTM nhỏ: khôi phục mật khẩu"},
@@ -9644,7 +9644,7 @@
         {"t":438.64,"vi":"Giờ bạn mở ma trận của nhóm, đếm xem còn bao nhiêu ô trống, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-7-3-ch27-rm-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/27-rm-process-tron-c167ca86.mp4","durationSec":1398.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-3-ch27-rm-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/27-rm-process-tron-c167ca86.mp4","durationSec":1398.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"34eab5a2d38ef803","etag":"573285e747eb0336db9f8c84b7142e86","kichThuoc":135464570,"giay":1398,"goc":1796153921655,"tron":true,"noiDung":"746e9dd98306bb64"},
       "parts": [
         {"t":5.1,"den":116.32,"ten":"Phần 1 · Chào bạn · mở chương 7"},
         {"t":116.32,"den":353.57,"ten":"Phần 1 · Slide 3 · Bảy chủ đề của chương"},
@@ -9841,7 +9841,7 @@
         {"t":1387.3,"vi":"Giờ bạn thử đếm xem yêu cầu của nhóm bạn đang ở trạng thái nào nhé."}
       ]
     },
-    "swr302-7-4-ch27-issues-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/27-issues-tron-36e51e05.mp4","durationSec":1328.85,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-4-ch27-issues-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/27-issues-tron-36e51e05.mp4","durationSec":1328.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b1598a0bb087bbe3","etag":"324db4648f866a8cea60664260dfba38","kichThuoc":150287729,"giay":1329,"goc":1796153455792,"tron":true,"noiDung":"57d9d098aa0b3783"},
       "parts": [
         {"t":5.1,"den":140.98,"ten":"Phần 1 · Chào bạn · nối từ bài 7.3"},
         {"t":140.98,"den":261.78,"ten":"Phần 1 · Sáu loại vấn đề phổ biến: Bảng 27-2 (slide 9)"},
@@ -10014,7 +10014,7 @@
         {"t":1311.72,"vi":"Bài sau, 7.5a, là kiểm soát thay đổi: chính sách và quy trình. Giờ bạn thử vẽ burndown cho dự án nhóm bạn, mỗi tuần một điểm nhé."}
       ]
     },
-    "swr302-7-5-ch28-change-control": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/28-change-tron-d559172a.mp4","durationSec":1735.96,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-5-ch28-change-control": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/28-change-tron-d559172a.mp4","durationSec":1735.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d5b2561bc684ba40","etag":"253c7aaf76a447252a3c03d9af86b41b","kichThuoc":172577581,"giay":1736,"goc":1796154371065,"tron":true,"noiDung":"e018d33e41afd3b7"},
       "parts": [
         {"t":5.1,"den":98.92,"ten":"Phần 1 · Chào bạn · nối từ bài 7.4"},
         {"t":98.92,"den":254.53,"ten":"Phần 1 · Slide 3 · Chín chủ đề của chương"},
@@ -10238,7 +10238,7 @@
         {"t":1718.8,"vi":"Bài sau, 7.6a, là công cụ, đo hoạt động thay đổi và biểu đồ biến động. Giờ bạn thử viết điều lệ CCB bốn dòng cho nhóm bạn nhé."}
       ]
     },
-    "swr302-7-6-ch28-impact-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/28-impact-tron-3059b257.mp4","durationSec":2208.53,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-6-ch28-impact-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/28-impact-tron-3059b257.mp4","durationSec":2208.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0febd81fdaf4b652","etag":"0e72a5434c9d03b2aefa893d78ff0bcc","kichThuoc":250347399,"giay":2209,"goc":1796154901675,"tron":true,"noiDung":"3ce56df3a0910486"},
       "parts": [
         {"t":5.1,"den":115.67,"ten":"Phần 1 · Chào bạn · nối từ bài 7.5"},
         {"t":115.67,"den":301.37,"ten":"Phần 1 · Đo hoạt động thay đổi: năm số đo (slide 12)"},
@@ -10519,7 +10519,7 @@
         {"t":2195.57,"vi":"Giờ bạn thử nhìn backlog của nhóm bạn và xem tuần qua nó có đủ bốn kiểu thay đổi không nhé."}
       ]
     },
-    "swr302-7-7-ch29-tracing-concepts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/29-tracing-tron-63c473ab.mp4","durationSec":1296.43,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-7-ch29-tracing-concepts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/29-tracing-tron-63c473ab.mp4","durationSec":1296.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d2602d6d4fee5a5","etag":"6e70aaf5d618fb8bc72a790361361c57","kichThuoc":136808749,"giay":1296,"goc":1796155675340,"tron":true,"noiDung":"a97d7473841303c3"},
       "parts": [
         {"t":5.1,"den":117.36,"ten":"Phần 1 · Chào bạn · nối từ bài 7.6"},
         {"t":117.36,"den":275.23,"ten":"Phần 1 · Slide 3 · Bốn chủ đề của chương"},
@@ -10687,7 +10687,7 @@
         {"t":1284.13,"vi":"Giờ bạn thử tìm trong dự án của nhóm một yêu cầu thiếu hoặc một yêu cầu thừa nhé."}
       ]
     },
-    "swr302-7-8-ch29-rtm-procedure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/29-rtm-tron-6d1f57c8.mp4","durationSec":1357.7,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-7-8-ch29-rtm-procedure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/16-quan-ly-yeu-cau/29-rtm-tron-6d1f57c8.mp4","durationSec":1357.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4c23060c7f9f29b8","etag":"be589fa6289092ce0ac82a3acda5b09e","kichThuoc":148142812,"giay":1358,"goc":1796155349226,"tron":true,"noiDung":"ed2beaaa5e6d22ce"},
       "parts": [
         {"t":5.1,"den":189.55,"ten":"Phần 1 · Chào bạn · nối từ bài 7.7"},
         {"t":189.55,"den":343.44,"ten":"Phần 1 · Mô phỏng OMFS: một hàng RTM của tính năng hoàn tiền"},
@@ -10864,7 +10864,7 @@
         {"t":1345.55,"vi":"Giờ bạn thử kiểm toán xem yêu cầu nào của nhóm đã xong mà chưa có link nhé."}
       ]
     },
-    "swr302-8-1-oo-design-prototyping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/19-01-thiet-ke-oo-prototyping-15f0c8a2.mp4","durationSec":461.43,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-8-1-oo-design-prototyping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/19-01-thiet-ke-oo-prototyping-15f0c8a2.mp4","durationSec":461.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6bc1e05620a481d","etag":"02d83ffce2cc9dab407da5cdf23441d9","kichThuoc":34352764,"giay":467,"goc":1796073990863,"noiDung":"70e86b0cd5aa001e"},
       "parts": [
         {"t":0,"den":98.39,"ten":"Chào bạn · vào Chương 8"},
         {"t":98.39,"den":189.46,"ten":"Ví dụ: yêu cầu → sơ đồ lớp · Cây cầu truy vết được"},
@@ -10940,7 +10940,7 @@
         {"t":450.61,"vi":"Giờ bạn lấy một use case của nhóm, rút danh từ và động từ để dựng sơ đồ lớp nháp, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-8-2-ch15-what-why": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/15-prototype-tron-f4086f2d.mp4","durationSec":1088.04,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-8-2-ch15-what-why": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/15-prototype-tron-f4086f2d.mp4","durationSec":1088.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d2d16d538b68f5c1","etag":"e974e82684a43a91bb39315ac2f1ba41","kichThuoc":117367893,"giay":1088,"goc":1796157431393,"tron":true,"noiDung":"aaf772d3ac691e57"},
       "parts": [
         {"t":5.1,"den":117.85,"ten":"Phần 1 · Chào bạn · mở chương 8: prototyping"},
         {"t":117.85,"den":207.17,"ten":"Phần 1 · Prototyping là gì: ba mục đích, ba lớp thuộc tính (slide 4)"},
@@ -11079,7 +11079,7 @@
         {"t":1067.67,"vi":"Bài sau, 8.3, là throwaway và evolutionary, giấy và điện tử. Giờ bạn thử phân loại một prototype của nhóm bạn theo ba lớp thuộc tính nhé."}
       ]
     },
-    "swr302-8-3-ch15-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/15-types-tron-3f6ae2eb.mp4","durationSec":1444.37,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-8-3-ch15-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/15-types-tron-3f6ae2eb.mp4","durationSec":1444.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"59aa8fb6a4fb9bf5","etag":"702e0436d278a20fc370f01fb3194441","kichThuoc":159816907,"giay":1444,"goc":1796157933756,"tron":true,"noiDung":"27e53e59bd707861"},
       "parts": [
         {"t":5.1,"den":149.25,"ten":"Phần 1 · Chào bạn · nối từ 8.2"},
         {"t":149.25,"den":315.3,"ten":"Phần 1 · Evolutionary prototype (slide 10)"},
@@ -11258,7 +11258,7 @@
         {"t":1432.8,"vi":"Giờ bạn thử vẽ dialog map ba hộp cho một chức năng của nhóm bạn nhé."}
       ]
     },
-    "swr302-8-4-ch15-risks-success": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/15-risks-tron-ec6e4fa1.mp4","durationSec":1131.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-8-4-ch15-risks-success": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/19-thiet-ke-oo-prototyping/15-risks-tron-ec6e4fa1.mp4","durationSec":1131.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cd3addde0a9e002d","etag":"0238d2953a63c89b9bd65c6a4ce17c9b","kichThuoc":122492110,"giay":1132,"goc":1796157711518,"tron":true,"noiDung":"1ab0c6cf8e8fc2ab"},
       "parts": [
         {"t":5.1,"den":107.94,"ten":"Phần 1 · Chào bạn · nối từ 8.3"},
         {"t":107.94,"den":250.56,"ten":"Phần 1 · Bốn rủi ro của prototyping: mục lục (slide 19)"},
@@ -11408,7 +11408,7 @@
         {"t":1119.76,"vi":"Giờ bạn thử viết mục đích và số phận cho prototype tiếp theo của nhóm nhé."}
       ]
     },
-    "swr302-9-1-agile-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-01-yeu-cau-agile-a326ebad.mp4","durationSec":443.03,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9-1-agile-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-01-yeu-cau-agile-a326ebad.mp4","durationSec":443.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3f18e31a899dad0","etag":"66a72b1d0f5a755f43a4fecf1c537ff9","kichThuoc":32788047,"giay":448,"goc":1796066599008,"noiDung":"0486b13d8f3b1bb6"},
       "parts": [
         {"t":0,"den":106.78,"ten":"Chào bạn · vào Chương 9 · Hai cách xây nhà"},
         {"t":106.78,"den":194.06,"ten":"Product backlog · User story mapping"},
@@ -11473,7 +11473,7 @@
         {"t":431.82,"vi":"Giờ bạn lấy năm story của nhóm, sắp lên một story map, chọn walking skeleton, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-9-2-ch20-waterfall-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-waterfall-agile-78e2bff2.mp4","durationSec":583.62,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9-2-ch20-waterfall-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-waterfall-agile-78e2bff2.mp4","durationSec":583.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b327ba8b736b359c","etag":"ec45403a947bcfdb6566c8a7c825d788","kichThuoc":63583178,"giay":589,"goc":1796075648053,"noiDung":"1dbf0f7d562f1ced"},
       "parts": [
         {"t":0,"den":106.74,"ten":"Chào bạn · mở đầu chương agile"},
         {"t":106.74,"den":284.78,"ten":"Giới hạn của waterfall: bốn câu hỏi (slide 4)"},
@@ -11556,7 +11556,7 @@
         {"t":574.77,"vi":"Giờ bạn thử tự hỏi: dự án nhóm của bạn đang gần waterfall hay gần agile nhé."}
       ]
     },
-    "swr302-9-3-ch20-essentials-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-essentials-1-b9659648.mp4","durationSec":597.89,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9-3-ch20-essentials-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-essentials-1-b9659648.mp4","durationSec":597.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4e13ca16601eae32","etag":"78248e781decb0cd38eda21aca60b5ae","kichThuoc":71699659,"giay":603,"goc":1796078210518,"noiDung":"7b6544e24d8c6504"},
       "parts": [
         {"t":0,"den":99.38,"ten":"Chào bạn · nối từ 9.2 · Sáu khía cạnh thiết yếu (slide 8)"},
         {"t":99.38,"den":236.16,"ten":"Khía cạnh 1: sự tham gia của khách hàng (slide 9)"},
@@ -11633,7 +11633,7 @@
         {"t":592.03,"vi":"Giờ bạn thử sắp ba mục backlog của nhóm theo ưu tiên nhé."}
       ]
     },
-    "swr302-9-4-ch20-essentials-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-essentials-2a-tron-b069e507.mp4","durationSec":926.91,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9-4-ch20-essentials-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/20-yeu-cau-agile/20-essentials-2a-tron-b069e507.mp4","durationSec":926.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"149accb674933a3b","etag":"9f89837c23bdfe3d078b117f400b2982","kichThuoc":107790057,"giay":927,"goc":1796158214797,"tron":true,"noiDung":"96c65799855a71b4"},
       "parts": [
         {"t":5.1,"den":118.87,"ten":"Phần 1 · Chào bạn · nối từ 9.3 · Khía cạnh 4: thời điểm (slide 12)"},
         {"t":118.87,"den":254.43,"ten":"Phần 1 · Khía cạnh 5: epic, user story và feature (slide 13)"},
@@ -11756,7 +11756,7 @@
         {"t":915.55,"vi":"Giờ bạn thử chọn một thực hành agile rủi ro thấp cho nhóm mình nhé."}
       ]
     },
-    "swr302-9r-1-ch9-taxonomy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/13-business-rules/13-01-phan-loai-business-rule-tron-40d7c1b8.mp4","durationSec":1389.16,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9r-1-ch9-taxonomy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/13-business-rules/13-01-phan-loai-business-rule-tron-40d7c1b8.mp4","durationSec":1389.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b0ed0c3993dbac96","etag":"478db7564c2b92892c92d6dc5bfc3662","kichThuoc":143267324,"giay":1389,"goc":1797146396382,"tron":true,"noiDung":"416c4d0c4383abbf"},
       "parts": [
         {"t":5.1,"den":142.29,"ten":"Phần 1 · Chào bạn · sang chương 9 của sách"},
         {"t":142.29,"den":270.79,"ten":"Phần 1 · Định nghĩa và phân loại năm loại (slide 5)"},
@@ -11947,7 +11947,7 @@
         {"t":1375.04,"vi":"Giờ bạn lấy một rule tính toán của nhóm và viết nó thành bảng quy tắc, rồi kiểm các giá trị biên nhé."}
       ]
     },
-    "swr302-9r-2-ch9-document-discover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/13-business-rules/13-02-ghi-tai-lieu-kham-pha-rule-1ebb32f2.mp4","durationSec":548.86,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9r-2-ch9-document-discover": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/13-business-rules/13-02-ghi-tai-lieu-kham-pha-rule-1ebb32f2.mp4","durationSec":548.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3c4efb8ea29b64a2","etag":"dc11aec17806c1042c752485e4c249d3","kichThuoc":62295998,"giay":554,"goc":1796068149910,"noiDung":"10eadf5a36fcbcf8"},
       "parts": [
         {"t":0,"den":108.62,"ten":"Chào bạn · ôn nhanh 9R.1"},
         {"t":108.62,"den":197.44,"ten":"Bảng 9-4: danh mục business rule mẫu (slide 16)"},
@@ -12029,7 +12029,7 @@
         {"t":541.33,"vi":"Giờ bạn lập danh mục năm dòng cho các rule của nhóm và ghi nguồn của từng rule nhé."}
       ]
     },
-    "swr302-9r-3-ch9-rules-to-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/13-business-rules/13-03-business-rule-thanh-yeu-cau-3c83f7e0.mp4","durationSec":436.2,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-9r-3-ch9-rules-to-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/13-business-rules/13-03-business-rule-thanh-yeu-cau-3c83f7e0.mp4","durationSec":436.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"596af08122307c9d","etag":"4009100d266f1e5e9148224c3ce0ebc3","kichThuoc":46813162,"giay":441,"goc":1796066581051,"noiDung":"6e3100594b78515d"},
       "parts": [
         {"t":0,"den":80.74,"ten":"Chào bạn · ôn nhanh 9R.1 và 9R.2"},
         {"t":80.74,"den":172.85,"ten":"Ví dụ: từ hai rule đến yêu cầu Expired.Notify (slide 20)"},
@@ -12085,7 +12085,7 @@
         {"t":424.38,"vi":"Giờ bạn chọn một rule trong danh mục của nhóm, dẫn xuất ít nhất hai functional requirement từ nó, và ghi mã rule vào cột Origin nhé."}
       ]
     },
-    "swr302-assignment-bai-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-09-bai-mau-d1-d4-tron-2c5f6848.mp4","durationSec":995.71,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-bai-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-09-bai-mau-d1-d4-tron-2c5f6848.mp4","durationSec":995.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"896e7c11ac347079","etag":"e9642de6c3e4214c61620a0c37f115d9","kichThuoc":82375275,"giay":996,"goc":1796145067889,"tron":true,"noiDung":"bc88105f6addf895"},
       "parts": [
         {"t":5.1,"den":103.67,"ten":"Phần 1 · Chào bạn · ôn A.8 · Hai bộ mẫu có sẵn"},
         {"t":103.67,"den":185.57,"ten":"Phần 1 · Lát cắt dọc: một sợi chỉ · Tài liệu 1 · mục tiêu có ba phần"},
@@ -12221,7 +12221,7 @@
         {"t":980.97,"vi":"Giờ bạn tự đo bài nhóm theo năm ngưỡng, ghi những câu hỏi còn treo, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-assignment-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-01-de-bai-8-san-pham-ad317c96.mp4","durationSec":531.18,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-01-de-bai-8-san-pham-ad317c96.mp4","durationSec":531.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e441c9af97047c81","etag":"d2f2aa0a15a99009a7a0996c7deb873a","kichThuoc":46985422,"giay":536,"goc":1796071706269,"noiDung":"e9ed6a213cc84e51"},
       "parts": [
         {"t":0,"den":84.7,"ten":"Chào bạn · vào Assignment · Bốn bức tường không khớp"},
         {"t":84.7,"den":197.79,"ten":"Tám tài liệu phải nộp · Tám tài liệu là một chuỗi"},
@@ -12303,7 +12303,7 @@
         {"t":520.23,"vi":"Giờ bạn mở CT Work, tạo dự án theo template SWR302 cho nhóm mình, và làm xong bốn việc của tuần này nhé."}
       ]
     },
-    "swr302-assignment-huong-dan-1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-06-lam-d1-vision-scope-tron-fc563156.mp4","durationSec":996.86,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-huong-dan-1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-06-lam-d1-vision-scope-tron-fc563156.mp4","durationSec":996.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"876225e06f9906ba","etag":"1cc07795bcb63954591c7b3043104c3c","kichThuoc":79927753,"giay":997,"goc":1796144514120,"tron":true,"noiDung":"1c74965d29bee832"},
       "parts": [
         {"t":5.1,"den":97.73,"ten":"Phần 1 · Chào bạn · ôn bài A.5 · Hiến pháp của dự án"},
         {"t":97.73,"den":203.01,"ten":"Phần 1 · Phần 1: từng mục, đạt và trượt"},
@@ -12458,7 +12458,7 @@
         {"t":980.46,"vi":"Giờ bạn mở CT Work, lập Use Case List cho đề nhóm mình, rồi đặc tả trọn một use case có ít nhất hai ngoại lệ nhé."}
       ]
     },
-    "swr302-assignment-huong-dan-3-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-07-lam-d3-business-rules-tron-c105d707.mp4","durationSec":1207.38,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-huong-dan-3-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-07-lam-d3-business-rules-tron-c105d707.mp4","durationSec":1207.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a278714be49939a","etag":"d50c834f5d94f32fd86eae97f8d68baa","kichThuoc":92595343,"giay":1207,"goc":1797146122048,"tron":true,"noiDung":"ea51dc56ac6309b7"},
       "parts": [
         {"t":5.1,"den":100.95,"ten":"Phần 1 · Chào bạn · ôn bài A.6 · Luật có trước phần mềm"},
         {"t":100.95,"den":192.44,"ten":"Phần 1 · Một bảng năm cột · Năm loại luật"},
@@ -12641,7 +12641,7 @@
         {"t":1189.34,"vi":"Giờ bạn mở CT Work, viết năm mục từ điển cho nhóm, trong đó có ít nhất một cấu trúc dùng ký pháp, rồi đối chiếu với mock-up và use case nhé."}
       ]
     },
-    "swr302-assignment-huong-dan-6-8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-08-lam-d6-mockup-tron-47d64df4.mp4","durationSec":1336.24,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-huong-dan-6-8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-08-lam-d6-mockup-tron-47d64df4.mp4","durationSec":1336.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7988404e08674e72","etag":"53e3d730d69e17eb625c420e490eb111","kichThuoc":102137476,"giay":1336,"goc":1796144743805,"tron":true,"noiDung":"5c6fd8dc1bd5d570"},
       "parts": [
         {"t":5.1,"den":94.72,"ten":"Phần 1 · Chào bạn · ôn bài A.7 · Áo may lược"},
         {"t":94.72,"den":193.01,"ten":"Phần 1 · Vẽ màn hình nào · Xếp hạng độ phức tạp"},
@@ -12853,7 +12853,7 @@
         {"t":1321.13,"vi":"Giờ bạn điền ô vàng bằng số thật của nhóm, giải thích khoảng chênh bằng hai câu, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-assignment-ke-hoach-tuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-05-ke-hoach-tuan-2-9-3ea92f9d.mp4","durationSec":455.75,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-ke-hoach-tuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-05-ke-hoach-tuan-2-9-3ea92f9d.mp4","durationSec":455.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a9e67638dea53650","etag":"935230c6702dcc91406a5fb4d2022549","kichThuoc":38509246,"giay":461,"goc":1796060801487,"noiDung":"b2777c0d84f927c0"},
       "parts": [
         {"t":0,"den":116.35,"ten":"Chào bạn · ôn bài A.4 · Xếp lịch ngược từ giờ bay"},
         {"t":116.35,"den":203.35,"ten":"Tuần 4–5: phần thịt · Tuần 6–7: chất lượng và hình ảnh"},
@@ -12930,7 +12930,7 @@
         {"t":445.8,"vi":"Giờ bạn mở CT Work, đặt mốc cho tám tuần theo lịch này, và tạo sẵn một danh sách TBD cho nhóm nhé."}
       ]
     },
-    "swr302-assignment-phan-cong-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-04-nhom-nam-nguoi-raci-e5ad07b0.mp4","durationSec":445.04,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-phan-cong-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-04-nhom-nam-nguoi-raci-e5ad07b0.mp4","durationSec":445.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"88686b7d8780bf8c","etag":"7de304d55954f3c57f887b1f95cbbfce","kichThuoc":36549274,"giay":450,"goc":1796058455930,"noiDung":"d6e164db564a6efb"},
       "parts": [
         {"t":0,"den":108.62,"ten":"Chào bạn · ôn bài A.3 · Cách chia sai ai cũng thử"},
         {"t":108.62,"den":208.88,"ten":"Bảng RACI · Mỗi người chạm vào SRS"},
@@ -13006,7 +13006,7 @@
         {"t":434.63,"vi":"Giờ bạn mở CT Work, điền bảng RACI cho nhóm mình, kiểm mỗi dòng một chữ A, và tạo luôn bảng nhật ký đóng góp nhé."}
       ]
     },
-    "swr302-assignment-thuyet-trinh-va-tu-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-10-thuyet-trinh-tuan-9-3cbe609a.mp4","durationSec":479.92,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-thuyet-trinh-va-tu-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-10-thuyet-trinh-tuan-9-3cbe609a.mp4","durationSec":479.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e5cf8ecf46e5ee0","etag":"88b0cca44223405d02dc26e012056999","kichThuoc":39739816,"giay":485,"goc":1796066140453,"noiDung":"39287738f7fc0210"},
       "parts": [
         {"t":0,"den":93.92,"ten":"Chào bạn · ôn A.9 · Bố cục 20 phút"},
         {"t":93.92,"den":198.02,"ten":"Năm người nói phần nào · Slide nên trông thế nào"},
@@ -13089,7 +13089,7 @@
         {"t":471.53,"vi":"Giờ bạn chọn lát cắt dọc của nhóm, chia người nói, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-assignment-tp1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-02-de-tai-tp1-cars-68baf006.mp4","durationSec":457.73,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-tp1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-02-de-tai-tp1-cars-68baf006.mp4","durationSec":457.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2ef19f21c1170afd","etag":"368039d7c4356ffe5a693f500eead6a4","kichThuoc":38470972,"giay":463,"goc":1796058414444,"noiDung":"28896d98a168fc4f"},
       "parts": [
         {"t":0,"den":107.49,"ten":"Chào bạn · ôn bài A.1 · Đề nguyên văn"},
         {"t":107.49,"den":191.52,"ten":"Mỗi mục tiêu neo vào một con số · Trong và ngoài phạm vi"},
@@ -13154,7 +13154,7 @@
         {"t":447.42,"vi":"Giờ bạn gạch chân mọi nỗi đau trong đề mình chọn, viết thử một mục tiêu có số cho mỗi nỗi đau, rồi lưu vào CT Work nhé."}
       ]
     },
-    "swr302-assignment-tp2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-03-de-tai-tp2-omfs-fbea5bf3.mp4","durationSec":525.67,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-assignment-tp2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/01-assignment-nhom/01-03-de-tai-tp2-omfs-fbea5bf3.mp4","durationSec":525.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4eaa970fa24bf78f","etag":"a947376cbc8b3c740926fa57975b8e9a","kichThuoc":43682857,"giay":531,"goc":1796071619782,"noiDung":"bd0fc919b0beda09"},
       "parts": [
         {"t":0,"den":106.51,"ten":"Chào bạn · ôn bài A.2 · Đề nguyên văn"},
         {"t":106.51,"den":212.06,"ten":"Bốn nỗi đau, bốn mục tiêu"},
@@ -13228,7 +13228,7 @@
         {"t":513.96,"vi":"Giờ bạn mở dự án TP2 trên CT Work, ghi công thức sellable vào từ điển dữ liệu, và viết bốn mục tiêu có số cho bốn nỗi đau nhé."}
       ]
     },
-    "swr302-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-lo-trinh-36a9846f.mp4","durationSec":341.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-clo-lo-trinh-36a9846f.mp4","durationSec":341.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"91429677ff844d50","etag":"c6a80456c28ceac838b438c57b4a3c4e","kichThuoc":28243398,"giay":347,"goc":1796063003265,"noiDung":"9c4a311b736dbb33"},
       "parts": [
         {"t":0,"den":152.59,"ten":"Chào bạn · ôn bài 0.2 · CLO là gì"},
         {"t":152.59,"den":247.94,"ten":"CLO nào kiểm bằng bài nào · Lộ trình sáu chặng"},
@@ -13288,7 +13288,7 @@
         {"t":330,"vi":"Giờ bạn mở bài 0.3 trên trang khoá, xem lại bảng CLO, đánh dấu chương nào bạn thấy khó nhất, rồi hẵng sang bài 0.4 nhé."}
       ]
     },
-    "swr302-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-cau-truc-diem-7269372c.mp4","durationSec":403.23,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-cau-truc-diem-7269372c.mp4","durationSec":403.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e54786b9e92c2e90","etag":"e1f8b147c38dc80ff9dd53871a9d4e91","kichThuoc":30500655,"giay":408,"goc":1796056015417,"noiDung":"f9ee692425bfd51f"},
       "parts": [
         {"t":0,"den":116.9,"ten":"Chào bạn · ôn bài 0.1 · Gần bảy điểm vẫn trượt?"},
         {"t":116.9,"den":241.27,"ten":"Điểm chia làm năm phần · Ba chốt chặn cứng"},
@@ -13354,7 +13354,7 @@
         {"t":390.32,"vi":"Giờ bạn mở Phòng thi SWR302, xem thử một đề FE và một đề PE thật, chỉ xem hình dạng chưa cần làm, rồi hẵng sang bài 0.3 nhé."}
       ]
     },
-    "swr302-fe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-08-fe1-sp26-phan-4-ea8d24cd.mp4","durationSec":1079.23,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-fe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-08-fe1-sp26-phan-4-ea8d24cd.mp4","durationSec":1079.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b495c195ecbb60cf","etag":"0591c31bde1d2504ccc580ae5132a511","kichThuoc":123350372,"giay":1085,"goc":1796306445741,"noiDung":"1f4a5596c2037a73"},
       "parts": [
         {"t":5.1,"den":113.25,"ten":"Phần 4 · câu 46–60 · Câu 46 · Thang ba mức: ưu tiên cao là gì?"},
         {"t":113.25,"den":219.79,"ten":"Câu 47 · Mục đích của defect checklist"},
@@ -13512,7 +13512,7 @@
         {"t":1076.51,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "swr302-fe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-12-fe2-sp26-phan-4-ea917fbf.mp4","durationSec":1066.8,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-fe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-12-fe2-sp26-phan-4-ea917fbf.mp4","durationSec":1066.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"71abffe7df8383e1","etag":"1ecf741e33739e7461c529c3469f55c4","kichThuoc":130319453,"giay":1072,"goc":1796306859633,"noiDung":"135e02b647fbaa83"},
       "parts": [
         {"t":5.1,"den":98.42,"ten":"Phần 4 · câu 46–60"},
         {"t":98.42,"den":187.17,"ten":"Câu 47 · Đâu KHÔNG nói về validation?"},
@@ -13679,7 +13679,7 @@
         {"t":1064.08,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "swr302-fe27-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-04-fe27-sp26-phan-4-83c2eb58.mp4","durationSec":1046.97,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-fe27-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-04-fe27-sp26-phan-4-83c2eb58.mp4","durationSec":1046.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dacb5530a448b34e","etag":"71623ea5e91d3c417b4aae038188611f","kichThuoc":118833564,"giay":1052,"goc":1796307351050,"noiDung":"8905d0bade6da6ae"},
       "parts": [
         {"t":5.1,"den":107.44,"ten":"Phần 4 · câu 46–60 · Câu 46 · Làm việc với đội outsource"},
         {"t":107.44,"den":223.81,"ten":"Câu 47 · Các bước phân tích tác động thay đổi"},
@@ -13833,7 +13833,7 @@
         {"t":1044.01,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "swr302-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-00-thi-fe-tong-quan-4976d17b.mp4","durationSec":828.96,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/29-chua-tron-de-fe/29-00-thi-fe-tong-quan-4976d17b.mp4","durationSec":828.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc8483ccbed53d89","etag":"39425cd83345ef18fc83bed4f175c257","kichThuoc":85762664,"giay":834,"goc":1796312240226,"noiDung":"95f6b66ad381ad68"},
       "parts": [
         {"t":0,"den":86.78,"ten":"FE là gì · Cấu trúc đề & chiến lược 60 phút"},
         {"t":86.78,"den":165.94,"ten":"Ngân hàng câu FE thật · Chương nào hay ra"},
@@ -13966,7 +13966,7 @@
         {"t":825.45,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "swr302-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-00-thi-pe-tong-quan-07209705.mp4","durationSec":754.71,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-00-thi-pe-tong-quan-07209705.mp4","durationSec":754.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc3ce5f236e9da59","etag":"de25f80993c6bf3db1a2fa168f447006","kichThuoc":75980401,"giay":760,"goc":1796510922000,"noiDung":"f305b656248ae815"},
       "parts": [
         {"t":0,"den":98.08,"ten":"PE là gì · Một đề PE trông thế nào"},
         {"t":98.08,"den":200.49,"ten":"25 đề thật: sáu bộ câu · Thang điểm in trong template"},
@@ -14079,7 +14079,7 @@
         {"t":751.75,"vi":"Hẹn gặp bạn!"}
       ]
     },
-    "swr302-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swr302-quy-trinh-re-65225ce5.mp4","durationSec":505.6,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swr302-quy-trinh-re-65225ce5.mp4","durationSec":505.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e3f079f205ac417d","etag":"32e2d6539851455359b01e83f4e87307","kichThuoc":43233615,"giay":511,"goc":1796056051545,"noiDung":"97441f05bbd4a2fc"},
       "parts": [
         {"t":0,"den":92.13,"ten":"Chào bạn · khoá SWR302 · Cái xích đu trên cây"},
         {"t":92.13,"den":262.38,"ten":"Kỹ nghệ yêu cầu là gì · Năm hoạt động của kỹ nghệ yêu cầu"},
@@ -14154,7 +14154,7 @@
         {"t":492.72,"vi":"Giờ bạn mở trang khoá SWR302 trên cuongthai.com, đi một vòng mục lục bên trái, tìm đủ các phần vừa nói, rồi hẵng sang bài 0.2 nhé."}
       ]
     },
-    "swr302-lab-context-diagram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-02-context-diagram-dbd7484f.mp4","durationSec":548.27,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-lab-context-diagram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-02-context-diagram-dbd7484f.mp4","durationSec":548.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79cc8f941b7e7d5f","etag":"1bef67654525e93f61cc7dd5f790299f","kichThuoc":48385394,"giay":554,"goc":1796060222001,"noiDung":"c873a1970f2619ef"},
       "parts": [
         {"t":0,"den":96.74,"ten":"Chào bạn · ôn bài L.1 · Ngôi nhà và những người gõ cửa"},
         {"t":96.74,"den":211.43,"ten":"Chỉ có ba ký hiệu · Vòng tròn không có ruột"},
@@ -14244,7 +14244,7 @@
         {"t":538.83,"vi":"Giờ bạn vẽ context diagram cho đề TP1, soi bốn lỗi mất điểm, rồi so với bài mẫu nhé."}
       ]
     },
-    "swr302-lab-decision-table": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-06-bang-quyet-dinh-65cdaa37.mp4","durationSec":450.77,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-lab-decision-table": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-06-bang-quyet-dinh-65cdaa37.mp4","durationSec":450.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"89c436201d7a8734","etag":"6f0ce57cd3dd58c6489ebf575bfaa3e7","kichThuoc":34572880,"giay":456,"goc":1796072814185,"noiDung":"a37aa77068bdb43e"},
       "parts": [
         {"t":0,"den":81.73,"ten":"Chào bạn · ôn bài L.5 · Biển giảm giá quán cà phê"},
         {"t":81.73,"den":161.09,"ten":"TP2: hãng vận chuyển hợp lệ · Luật bốn mới là lý do"},
@@ -14318,7 +14318,7 @@
         {"t":442.13,"vi":"Giờ bạn lập bảng quyết định cho luật duyệt vượt sĩ số của đề TP1, rồi so với bài mẫu nhé."}
       ]
     },
-    "swr302-lab-dfd-erd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-05-dfd-tron-51852311.mp4","durationSec":876.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-lab-dfd-erd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-05-dfd-tron-51852311.mp4","durationSec":876.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"449b5f6e759cf3b6","etag":"bcc222c23ec04a3b21102abc04a8749d","kichThuoc":75598151,"giay":877,"goc":1796145340062,"tron":true,"noiDung":"552af7ae73433f91"},
       "parts": [
         {"t":5.1,"den":105.87,"ten":"Phần 1 · Chào bạn · ôn bài L.4 · Tờ phiếu order đi đâu"},
         {"t":105.87,"den":207.03,"ten":"Phần 1 · Bốn ký hiệu · Hố đen và phép màu"},
@@ -14457,7 +14457,7 @@
         {"t":862,"vi":"Giờ bạn vẽ ERD cho đề TP2, đối chiếu với DFD của mình, rồi so với bài mẫu nhé."}
       ]
     },
-    "swr302-lab-state-diagram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-04-state-diagram-b0727c49.mp4","durationSec":446.54,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-lab-state-diagram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-04-state-diagram-b0727c49.mp4","durationSec":446.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7dc9794fa814af4d","etag":"d356c4e78918af7615eb709ea80ac79e","kichThuoc":38169837,"giay":452,"goc":1796061690694,"noiDung":"c05b2f3bb9ea87c7"},
       "parts": [
         {"t":0,"den":83.82,"ten":"Chào bạn · ôn bài L.3 · Tra vận đơn"},
         {"t":83.82,"den":198.28,"ten":"Ký pháp · Trạng thái không phải hành động"},
@@ -14532,7 +14532,7 @@
         {"t":436.62,"vi":"Giờ bạn vẽ đời sống một yêu cầu vượt sĩ số cho đề TP1, kèm bảng trạng thái, rồi so với bài mẫu nhé."}
       ]
     },
-    "swr302-lab-swimlane": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-03-swimlane-73be7980.mp4","durationSec":459.76,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-lab-swimlane": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-03-swimlane-73be7980.mp4","durationSec":459.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"578120c320c7fce6","etag":"3216c0931fe1c06602a3bcdf2bfbc761","kichThuoc":38654665,"giay":465,"goc":1796058442052,"noiDung":"73b29256d8ef4670"},
       "parts": [
         {"t":0,"den":81.35,"ten":"Chào bạn · ôn bài L.2 · Chạy tiếp sức"},
         {"t":81.35,"den":188.09,"ten":"Ký pháp · Làn là vai trò, không phải phòng ban"},
@@ -14607,7 +14607,7 @@
         {"t":449.86,"vi":"Giờ bạn vẽ quy trình hiện tại và tương lai cho đề TP2, đếm số lần cắt làn, rồi so với bài mẫu nhé."}
       ]
     },
-    "swr302-lab-tong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-01-mo-hinh-nao-b710fb2d.mp4","durationSec":405.33,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-lab-tong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/02-lab-mo-hinh-hoa/02-01-mo-hinh-nao-b710fb2d.mp4","durationSec":405.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f8f3fe0b6897e0c7","etag":"2514266e8cf9ddc2b8672b0f28c38a71","kichThuoc":34811020,"giay":411,"goc":1796066996905,"noiDung":"77d66795ef5dd9fc"},
       "parts": [
         {"t":0,"den":96.91,"ten":"Chào bạn · mở phần LAB · Một kỹ năng, 55% điểm"},
         {"t":96.91,"den":177.89,"ten":"Bảng chọn mô hình · Cái bẫy: swimlane khác DFD"},
@@ -14678,7 +14678,7 @@
         {"t":393.31,"vi":"Giờ bạn mở đề nhóm mình, viết ra ba câu hỏi bạn cần trả lời, ghép mỗi câu với một mô hình trong bảng, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-pe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-01-0-pe1-mo-dau-tron-9a8724a7.mp4","durationSec":1278.55,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-pe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-01-0-pe1-mo-dau-tron-9a8724a7.mp4","durationSec":1278.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a344716606578bd","etag":"97a7c27cc92b43530ef45f5505954682","kichThuoc":128308782,"giay":1279,"goc":1796163308690,"tron":true,"noiDung":"eaa97411d9bb062f"},
       "parts": [
         {"t":5.1,"den":87.26,"ten":"Phần 1 · Chào bạn · đề PE1 SP26 · Đọc đề: đoạn 1–2"},
         {"t":87.26,"den":190.44,"ten":"Phần 1 · Đoạn 3: khách hàng · Đoạn 4–5: nhân viên & quản trị"},
@@ -14870,7 +14870,7 @@
         {"t":1264.96,"vi":"Giờ bạn vào Phòng thi, tự làm lại đề một trong chín mươi phút, rồi đối chiếu với video này."}
       ]
     },
-    "swr302-pe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-02-0-pe2-mo-dau-tron-7ee476e5.mp4","durationSec":1104.47,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-pe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-02-0-pe2-mo-dau-tron-7ee476e5.mp4","durationSec":1104.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dfd5997e0ff43d76","etag":"0bc6a9dcdcf04050a6ca99c47cec7285","kichThuoc":111805501,"giay":1104,"goc":1796163740924,"tron":true,"noiDung":"16aa145127deeaa6"},
       "parts": [
         {"t":5.1,"den":85.25,"ten":"Phần 1 · Chào bạn · đề PE2 SP26 · Đọc đề: đoạn 1–2"},
         {"t":85.25,"den":188.85,"ten":"Phần 1 · Đoạn 3–4: vòng đời một đơn · Đoạn 5: quản trị viên"},
@@ -15034,7 +15034,7 @@
         {"t":1095.96,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "swr302-pe25-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-25-4b-pe25-state-335fc29e.mp4","durationSec":388.47,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-pe25-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/27-luyen-thi-thuc-hanh-pe/27-25-4b-pe25-state-335fc29e.mp4","durationSec":388.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d654dc2d612233d2","etag":"f32e8a351bccc4327ede27724e68b8e3","kichThuoc":50740991,"giay":394,"goc":1796070190497,"noiDung":"f9541895daed2232"},
       "parts": [
         {"t":0,"den":113.2,"ten":"Chào bạn · ôn phần 1 · Bước 1: tìm trạng thái trong đề"},
         {"t":113.2,"den":189.37,"ten":"Bước 3: AI theo dõi — At-Risk"},
@@ -15097,7 +15097,7 @@
         {"t":385.27,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "swr302-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-nop-bai-a962cec9.mp4","durationSec":415.11,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/00-gioi-thieu-mon-hoc/00-04-tai-lieu-cong-cu-nop-bai-a962cec9.mp4","durationSec":415.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"90d2c4e9a2f61c9f","etag":"8c46826766cd31139ba161793ab46af5","kichThuoc":33583079,"giay":420,"goc":1796059796307,"noiDung":"dcbdd7317e742075"},
       "parts": [
         {"t":0,"den":116.15,"ten":"Chào bạn · ôn bài 0.3 · Hộp đồ nghề của BA"},
         {"t":116.15,"den":248.06,"ten":"Ngăn hai: công cụ · Ngăn ba: template"},
@@ -15159,7 +15159,7 @@
         {"t":403.37,"vi":"Giờ bạn cài Visual Paradigm hoặc mở draw.io theo hướng dẫn trên Exp Hub, vẽ thử một hình bất kỳ, rồi hẵng sang bài A.1 nhé."}
       ]
     },
-    "swr302-tp1-goi-01-vision-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-01-tp1-d1-vision-scope-a4e6f69e.mp4","durationSec":364,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-01-vision-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-01-tp1-d1-vision-scope-a4e6f69e.mp4","durationSec":364,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e802f927afb42bb3","etag":"0d21e7b6ce5a2a00f103becb60e2975f","kichThuoc":27007818,"giay":369,"goc":1796068066301,"noiDung":"934fe359b726ff74"},
       "parts": [
         {"t":0,"den":123.65,"ten":"Chào bạn · mở bộ mẫu TP1 · TP1 khác TP2 chỗ nào"},
         {"t":123.65,"den":208.84,"ten":"Sáu mục tiêu, hai đích bằng không"},
@@ -15213,7 +15213,7 @@
         {"t":354.9,"vi":"Giờ bạn rà đề của nhóm, liệt kê những con số bạn tự đặt, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-02-use-cases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-02-tp1-d2-use-case-1588e65f.mp4","durationSec":382.48,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-02-use-cases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-02-tp1-d2-use-case-1588e65f.mp4","durationSec":382.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e049739f6cf534a3","etag":"ff0c6121a49e924609007b9d61df5bed","kichThuoc":31993493,"giay":388,"goc":1796068090245,"noiDung":"2fa8c4b2c3ecc726"},
       "parts": [
         {"t":0,"den":120.38,"ten":"Chào bạn · ôn bài W1.1 · Mười bốn use case"},
         {"t":120.38,"den":216.89,"ten":"Bảy ngoại lệ — không phải độn thêm · POST-1 và ngoại lệ E6"},
@@ -15268,7 +15268,7 @@
         {"t":371.62,"vi":"Giờ bạn mở use case lõi của nhóm, đếm xem có bao nhiêu thứ độc lập có thể từ chối nó, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-03-business-rules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-03-tp1-d3-business-rule-6d3569c7.mp4","durationSec":388.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-03-business-rules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-03-tp1-d3-business-rule-6d3569c7.mp4","durationSec":388.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2d2e446906781ed2","etag":"2b872006f05eff6fe1d4a7e4180e6c8d","kichThuoc":29323913,"giay":394,"goc":1796068252576,"noiDung":"4dd32048c7a972e0"},
       "parts": [
         {"t":0,"den":88.78,"ten":"Chào bạn · ôn bài W1.2 · Hai mươi luật, năm kiểu, có nguồn"},
         {"t":88.78,"den":182.27,"ten":"Luật động không được biên dịch cứng"},
@@ -15333,7 +15333,7 @@
         {"t":379.21,"vi":"Giờ bạn đếm xem luật nào của nhóm có thể đổi theo năm hay theo kỳ, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-04-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-04-tp1-d4-srs-61a3726b.mp4","durationSec":409.54,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-04-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-04-tp1-d4-srs-61a3726b.mp4","durationSec":409.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8cdaed6e761cacb3","etag":"b8fac3b09db74b1b8c16c70d995178d5","kichThuoc":32596278,"giay":415,"goc":1796073111287,"noiDung":"6f6cc4a354610feb"},
       "parts": [
         {"t":0,"den":102.52,"ten":"Chào bạn · ôn bài W1.3 · SRS của TP1 khác TP2 chỗ nào"},
         {"t":102.52,"den":215.07,"ten":"QA-2, QA-3, QA-4 · “Nếu A2 sai thì bản 1.0 sai”"},
@@ -15398,7 +15398,7 @@
         {"t":398.78,"vi":"Giờ bạn lấy một than phiền mơ hồ trong đề của nhóm, biến nó thành một thuộc tính đủ bốn phần, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-05-data-dictionary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-05-tp1-d5-tu-dien-du-lieu-188ce786.mp4","durationSec":263.08,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-05-data-dictionary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-05-tp1-d5-tu-dien-du-lieu-188ce786.mp4","durationSec":263.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f70e5e808ae639be","etag":"5f539ba2ea61bb874d39878acec50724","kichThuoc":19306297,"giay":268,"goc":1796073071311,"noiDung":"c6a4c6c526f8cc74"},
       "parts": [
         {"t":0,"den":59.47,"ten":"Chào bạn · ôn bài W1.4 · Từ điển TP1 khác TP2 chỗ nào"},
         {"t":59.47,"den":116.19,"ten":"Bốn mục mang theo một lập luận"},
@@ -15443,7 +15443,7 @@
         {"t":253.02,"vi":"Giờ bạn chọn một mục trong từ điển của nhóm, viết ra sai sót mà nó ngăn được, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-06-mockups": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-06-tp1-d6-mock-up-bc6fd6be.mp4","durationSec":323.82,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-06-mockups": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-06-tp1-d6-mock-up-bc6fd6be.mp4","durationSec":323.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db2e37ee56489794","etag":"fa99a4d6790026f5aef4d529cfddff07","kichThuoc":23499236,"giay":329,"goc":1796073169266,"noiDung":"8b7f404afa3dc670"},
       "parts": [
         {"t":0,"den":80.67,"ten":"Chào bạn · ôn bài W1.5 · Mock-up TP1 khác TP2 chỗ nào"},
         {"t":80.67,"den":148.39,"ten":"M1 · đăng ký bị từ chối · M2 · quyết định vượt sĩ số"},
@@ -15496,7 +15496,7 @@
         {"t":314.44,"vi":"Giờ bạn chọn một use case của nhóm, vẽ nó ở trạng thái hỏng, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-07-prioritization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-07-tp1-d7-xep-uu-tien-54ddcf76.mp4","durationSec":346.24,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-07-prioritization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-07-tp1-d7-xep-uu-tien-54ddcf76.mp4","durationSec":346.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"831eb5966d2982ac","etag":"e937268e8151e4c989ef2729d153968c","kichThuoc":24108853,"giay":352,"goc":1796073555421,"noiDung":"197423ccd5607bee"},
       "parts": [
         {"t":0,"den":116.71,"ten":"Chào bạn · ôn bài W1.6 · D7 của TP1 khác TP2 chỗ nào"},
         {"t":116.71,"den":205.12,"ten":"Kết quả: hạng 1 và hạng 9, 12, 13"},
@@ -15550,7 +15550,7 @@
         {"t":337.16,"vi":"Giờ bạn viết ba lý do kế hoạch phát hành của nhóm khác với mô hình, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp1-goi-08-estimation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-08-tp1-d8-uoc-luong-749c9ccb.mp4","durationSec":294.58,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp1-goi-08-estimation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/03-bo-mau-tp1-cars/03-08-tp1-d8-uoc-luong-749c9ccb.mp4","durationSec":294.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5b7c298abcc08aa5","etag":"6d7120c064977de2528d490d9bd9defa","kichThuoc":22020904,"giay":300,"goc":1796076364811,"noiDung":"d3f054f556e39916"},
       "parts": [
         {"t":0,"den":94.58,"ten":"Chào bạn · ôn bài W1.7 · D8 của TP1 khác TP2 chỗ nào"},
         {"t":94.58,"den":172.98,"ten":"Đồng thuận chưa phải đầy đủ"},
@@ -15594,7 +15594,7 @@
         {"t":283.97,"vi":"Giờ bạn thử đổi một đầu vào trong ước lượng của nhóm, xem kết luận có còn đứng vững không, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp2-goi-01-vision-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-01-tp2-d1-vision-scope-e65496e5.mp4","durationSec":535.66,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-01-vision-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-01-tp2-d1-vision-scope-e65496e5.mp4","durationSec":535.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c95e68276616c3a3","etag":"916963eb4a61b4eeb76c56d514a89a89","kichThuoc":45015205,"giay":541,"goc":1796058567626,"noiDung":"2ce4de8278d4af05"},
       "parts": [
         {"t":0,"den":82.62,"ten":"Chào bạn · đọc bộ mẫu"},
         {"t":82.62,"den":175.62,"ten":"Cơ hội kinh doanh: nỗi đau có số"},
@@ -15670,7 +15670,7 @@
         {"t":523.85,"vi":"Giờ bạn đặt bản nháp Vision and Scope của nhóm cạnh bộ mẫu trên web, tô những chỗ nhóm còn thiếu số hoặc thiếu nguồn, rồi sửa trên CT Work nhé."}
       ]
     },
-    "swr302-tp2-goi-02-use-cases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-02-tp2-d2-use-cases-tron-c9afaa38.mp4","durationSec":789.97,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-02-use-cases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-02-tp2-d2-use-cases-tron-c9afaa38.mp4","durationSec":789.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6777d53b80980e40","etag":"e24b246bd0edfd72a94de47779454001","kichThuoc":65141891,"giay":790,"goc":1796145607865,"tron":true,"noiDung":"ab93a9ed8a3673d0"},
       "parts": [
         {"t":5.1,"den":105.74,"ten":"Phần 1 · Chào bạn · ôn bài W2.1 · Vì sao là mười bốn"},
         {"t":105.74,"den":207.34,"ten":"Phần 1 · Danh sách mười bốn use case"},
@@ -15783,7 +15783,7 @@
         {"t":775.39,"vi":"Giờ bạn chọn một use case của nhóm mình, viết lại hậu điều kiện sao cho không bao giờ để trạng thái làm dở nhé."}
       ]
     },
-    "swr302-tp2-goi-03-business-rules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-03-tp2-d3-business-rules-51d0b9ef.mp4","durationSec":427.34,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-03-business-rules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-03-tp2-d3-business-rules-51d0b9ef.mp4","durationSec":427.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1971b6f2b21b0cb3","etag":"8a19256ea5e0e6d543d5a6182063db0b","kichThuoc":31130461,"giay":433,"goc":1796071878439,"noiDung":"b89506564bc13b68"},
       "parts": [
         {"t":0,"den":88.61,"ten":"Chào bạn · ôn bài W2.2 · Điểm nằm quanh cái bảng"},
         {"t":88.61,"den":191.78,"ten":"Luật làm việc thật · Ba điều kiện, tám cột"},
@@ -15852,7 +15852,7 @@
         {"t":416.73,"vi":"Giờ bạn tìm một luật nhiều điều kiện trong đề nhóm mình, viết thành bảng quyết định, và xem có cột nào chưa ai trả lời được không nhé."}
       ]
     },
-    "swr302-tp2-goi-04-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-04-tp2-d4-srs-tron-e45e9245.mp4","durationSec":880.41,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-04-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-04-tp2-d4-srs-tron-e45e9245.mp4","durationSec":880.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"054113a72322b0d5","etag":"b013f7d97112fc660ef2ff79b87f19c9","kichThuoc":70833768,"giay":880,"goc":1796145838800,"tron":true,"noiDung":"f9e1b5f380aa0e86"},
       "parts": [
         {"t":5.1,"den":83.26,"ten":"Phần 1 · Chào bạn · ôn bài W2.3 · Một trăm lẻ một yêu cầu"},
         {"t":83.26,"den":161.94,"ten":"Phần 1 · Mục 1.2: quy ước · Mục 1.3: phạm vi"},
@@ -15985,7 +15985,7 @@
         {"t":864.81,"vi":"Giờ bạn mở SRS của nhóm, chạy bốn phép tự đo ở slide chín, và thêm ít nhất một yêu cầu cho luồng hỏng nhé."}
       ]
     },
-    "swr302-tp2-goi-05-data-dictionary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-05-tp2-d5-tu-dien-51fbebe3.mp4","durationSec":422.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-05-data-dictionary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-05-tp2-d5-tu-dien-51fbebe3.mp4","durationSec":422.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"81ee5c096c4da74f","etag":"bf7106e55c747f7b38095765cdf9b092","kichThuoc":34382249,"giay":428,"goc":1796072943237,"noiDung":"563e3daf3334cad0"},
       "parts": [
         {"t":0,"den":98.33,"ten":"Chào bạn · ôn bài W2.4 · Vì sao 110 mục"},
         {"t":98.33,"den":201.79,"ten":"Mục quan trọng nhất · Cột giá trị: trỏ, không chép"},
@@ -16057,7 +16057,7 @@
         {"t":411.8,"vi":"Giờ bạn bốc ngẫu nhiên một cấu trúc trong từ điển của nhóm, dò từng tên xem đã có mục riêng chưa, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp2-goi-06-mockups": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-06-tp2-d6-mock-up-e8072353.mp4","durationSec":490.88,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-06-mockups": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-06-tp2-d6-mock-up-e8072353.mp4","durationSec":490.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d297e0a49e854db","etag":"f241e3c5950ed1084f4b65f8b2f764e1","kichThuoc":41095760,"giay":496,"goc":1796066110110,"noiDung":"1f12b6c1818ac9bd"},
       "parts": [
         {"t":0,"den":117.75,"ten":"Chào bạn · ôn bài W2.5 · Mock-up sinh ra để hỏi"},
         {"t":117.75,"den":214.53,"ten":"Năm mock-up, hai trạng thái hỏng"},
@@ -16136,7 +16136,7 @@
         {"t":482.23,"vi":"Giờ bạn chấm điểm các use case của nhóm theo bảng chọn này, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp2-goi-07-prioritization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-07-tp2-d7-uu-tien-b12fec54.mp4","durationSec":452.83,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-07-prioritization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-07-tp2-d7-uu-tien-b12fec54.mp4","durationSec":452.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a0efe4d90596970","etag":"9d0e2ca11b509fd11e0252b21134497e","kichThuoc":37632200,"giay":458,"goc":1796066079125,"noiDung":"b95b0c511a572780"},
       "parts": [
         {"t":0,"den":121.56,"ten":"Chào bạn · ôn bài W2.6 · Mô hình chạy thế nào"},
         {"t":121.56,"den":247.47,"ten":"Bốn mục không đem đi chấm · Kết quả mười ba hạng"},
@@ -16207,7 +16207,7 @@
         {"t":443.74,"vi":"Giờ bạn viết một đoạn đối chiếu thứ hạng với kế hoạch phát hành của nhóm, rồi làm quiz ngay dưới video nhé."}
       ]
     },
-    "swr302-tp2-goi-08-estimation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-08-tp2-d8-uoc-luong-228c3b1d.mp4","durationSec":510.67,"nguonCau":"srt","nguonPhan":"canh",
+    "swr302-tp2-goi-08-estimation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-requirements/04-bo-mau-tp2-omfs/04-08-tp2-d8-uoc-luong-228c3b1d.mp4","durationSec":510.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c0f98d5df5f05076","etag":"d36c2adc276cfd014ab26568fd759dbb","kichThuoc":39483021,"giay":516,"goc":1796066349620,"noiDung":"bc19224c0c52ef97"},
       "parts": [
         {"t":0,"den":97.32,"ten":"Chào bạn · ôn bài W2.7 · Đầu vào và từng con số lấy từ đâu"},
         {"t":97.32,"den":186.73,"ten":"Ba đáp số · Số giờ của cách C"},

@@ -2,7 +2,7 @@
   "courseSlug": "spring-boot",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "sb-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-03-cai-dat-155e77b3.mp4","durationSec":1185.04,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-03-cai-dat-155e77b3.mp4","durationSec":1185.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"241a96de87e46947","etag":"8fc3e7f77fa6df97f9bbb19415337609","kichThuoc":157446671,"giay":1190,"goc":1795025260006,"noiDung":"dcc243f4cc7489a1"},
       "parts": [
         {"t":0,"den":86.62,"ten":"Mở đầu · bài này học gì"},
         {"t":86.62,"den":191.6,"ten":"Trước khi cài, chọn đúng bản"},
@@ -205,7 +205,7 @@
         {"t":1177.44,"vi":"Bài sau: giải phẫu dự án Spring Boot, đọc pom.xml từng dòng."}
       ]
     },
-    "sb-0-2-cau-truc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-04-cau-truc-du-an-a43c3b38.mp4","durationSec":1213.79,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-0-2-cau-truc-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-04-cau-truc-du-an-a43c3b38.mp4","durationSec":1213.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c56705948be8acdc","etag":"f2bd06e099a305b4aa71c7445f5fa71d","kichThuoc":159995674,"giay":1219,"goc":1795025215543,"noiDung":"6a7c54f84f8fe2f4"},
       "parts": [
         {"t":0,"den":184.72,"ten":"Mở đầu · bài này học gì"},
         {"t":184.72,"den":329.43,"ten":"Ba lớp sau là ba tầng mà đội…"},
@@ -411,7 +411,7 @@
         {"t":1204.66,"vi":"Hết Mục 0. Chương sau: Java hiện đại, bắt đầu với record và tính bất biến."}
       ]
     },
-    "sb-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-01-bat-dau-tai-day-fc17598c.mp4","durationSec":1155.26,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-01-bat-dau-tai-day-fc17598c.mp4","durationSec":1155.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9811c053dd021069","etag":"eba23ab3adc835b3c5fa34b3b0932e49","kichThuoc":160376689,"giay":1161,"goc":1795024605201,"noiDung":"4ef6c869ac62e915"},
       "parts": [
         {"t":0,"den":84.53,"ten":"Mở đầu · bài này học gì"},
         {"t":84.53,"den":197.34,"ten":"Cuối cùng là lộ trình cả khoá"},
@@ -591,7 +591,7 @@
         {"t":1146.44,"vi":"Bài sau: không có Spring thì phải tự viết bao nhiêu mã, và cái giá của một lỗ hổng."}
       ]
     },
-    "sb-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-02-bat-dau-khi-khong-co-efeab697.mp4","durationSec":1167,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/00-vi-sao-spring-boot/00-02-bat-dau-khi-khong-co-efeab697.mp4","durationSec":1167,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"708bae863d9ca663","etag":"b30ae370d880eedb56b77b304bb229ab","kichThuoc":173700691,"giay":1172,"goc":1795004648842,"noiDung":"9e87e19d2db1360f"},
       "parts": [
         {"t":0,"den":178.44,"ten":"Mở đầu · bài này học gì"},
         {"t":178.44,"den":350.71,"ten":"Thứ có trong Boot vì kiểu chuyện này…"},
@@ -790,7 +790,7 @@
         {"t":1158.76,"vi":"Bài sau: cài JDK và tạo dự án Spring Boot đầu tiên bằng Spring Initializr."}
       ]
     },
-    "sb-1-1-record-var": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-01-record-var-b61dc2d6.mp4","durationSec":1080.74,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-1-1-record-var": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-01-record-var-b61dc2d6.mp4","durationSec":1080.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3652c32786fef4a1","etag":"10759ce87b2113b88d23a7b5d0a8bab1","kichThuoc":145838370,"giay":1086,"goc":1794997820891,"noiDung":"b2e1da73b12c772e"},
       "parts": [
         {"t":0,"den":182.47,"ten":"Mở đầu · bài này học gì"},
         {"t":182.47,"den":356.8,"ten":"Ba trường private final"},
@@ -979,7 +979,7 @@
         {"t":1070.84,"vi":"Bài sau: sealed, pattern matching và switch, để trình biên dịch tìm giúp bạn trường hợp bị quên."}
       ]
     },
-    "sb-1-2-pattern-matching": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-02-pattern-matching-77cf9e43.mp4","durationSec":1112.95,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-1-2-pattern-matching": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-02-pattern-matching-77cf9e43.mp4","durationSec":1112.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2078c232c9a8dd2d","etag":"e26a1a648ef4e0bd609220a8a56e5fbe","kichThuoc":155088501,"giay":1118,"goc":1794992216398,"noiDung":"27474b3513d51fed"},
       "parts": [
         {"t":0,"den":82.49,"ten":"Mở đầu · bài này học gì"},
         {"t":82.49,"den":220.76,"ten":"Cuối cùng là câu chuyện Knight Capital năm…"},
@@ -1178,7 +1178,7 @@
         {"t":1102.77,"vi":"Bài sau: generics, interface hàm và lambda, và vì sao List of String quên mất kiểu của nó lúc chạy."}
       ]
     },
-    "sb-1-3-generics-lambda": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-03-generics-lambda-49d8f79d.mp4","durationSec":1374.57,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-1-3-generics-lambda": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-03-generics-lambda-49d8f79d.mp4","durationSec":1374.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"55d3aa541adea539","etag":"ba0c3e4ffc5d7cb63085f70220f2d2a1","kichThuoc":189225031,"giay":1380,"goc":1794993969486,"noiDung":"1f424c9b58268381"},
       "parts": [
         {"t":0,"den":180.44,"ten":"Mở đầu · bài này học gì"},
         {"t":180.44,"den":257.71,"ten":"Giờ chạy thật"},
@@ -1436,7 +1436,7 @@
         {"t":1365.75,"vi":"Bài sau: exception đúng cách, và vì sao bọc sai một lần là mất luôn nguyên nhân thật."}
       ]
     },
-    "sb-1-4-exception-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-04-exception-java-70772165.mp4","durationSec":1404.31,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-1-4-exception-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-04-exception-java-70772165.mp4","durationSec":1404.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ef0ae2298c5cb990","etag":"aeb0f9e4a29dd75f454ffc5b53244f45","kichThuoc":208920363,"giay":1410,"goc":1795026309577,"noiDung":"689efc5f33274a23"},
       "parts": [
         {"t":0,"den":119.02,"ten":"Mở đầu · bài này học gì"},
         {"t":119.02,"den":275.81,"ten":"Chạy thật: hàm readConfig đọc tệp mà không…"},
@@ -1697,7 +1697,7 @@
         {"t":1395.2,"vi":"Bài sau: chọn List, Set, Map bằng số đo thật, và đòn tấn công HashDoS vào HashMap."}
       ]
     },
-    "sb-1-5-collections": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-05-collections-48b85ca5.mp4","durationSec":1492.44,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-1-5-collections": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-05-collections-48b85ca5.mp4","durationSec":1492.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8bb3030495623c8b","etag":"69b3c826758ab605bf234c420dc5cb61","kichThuoc":183022376,"giay":1498,"goc":1795028843926,"noiDung":"e8ca49c20b71d549"},
       "parts": [
         {"t":0,"den":183.3,"ten":"Mở đầu · bài này học gì"},
         {"t":183.3,"den":356.14,"ten":"Chín phần mười trường hợp"},
@@ -1966,7 +1966,7 @@
         {"t":1481.06,"vi":"Bài sau là lab chương 1: dựng trạng thái đặt phòng LabFlow bằng record, sealed và switch, kèm câu hỏi phỏng vấn cả chương."}
       ]
     },
-    "sb-1-6-lab-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-06-lab-1-7c726fee.mp4","durationSec":1351.98,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-1-6-lab-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/01-java-hien-dai-1/01-06-lab-1-7c726fee.mp4","durationSec":1351.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a648adc882d7fe7d","etag":"08f9e65decdb3fbd858994a59f94f5e6","kichThuoc":183684141,"giay":1357,"goc":1795025158728,"noiDung":"167165dde0bdbae1"},
       "parts": [
         {"t":0,"den":182.07,"ten":"Mở đầu · bài này học gì"},
         {"t":182.07,"den":305.8,"ten":"Vẽ ra cho dễ thấy"},
@@ -2234,7 +2234,7 @@
         {"t":1341.15,"vi":"Tiếp theo: làm quiz 1.7 mười câu, rồi sang Chương 2 với Stream, đồng thời, và JVM. Hẹn gặp bạn."}
       ]
     },
-    "sb-10-1-mass-assignment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-01-mass-assignment-6be9fa32.mp4","durationSec":1192.11,"nguonCau":"srt","nguonPhan":"canh",
+    "sb-10-1-mass-assignment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-01-mass-assignment-6be9fa32.mp4","durationSec":1192.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72cb9f6c6d6ecefc","etag":"c80030b36c8dc6a87cb614dde7c01dad","kichThuoc":121504357,"giay":1197,"goc":1796478042425,"noiDung":"3ba90df9fbe2cadc"},
       "parts": [
         {"t":0,"den":84.88,"ten":"Ôn nhanh · hôm nay · Mở đầu: đòn tấn công rẻ nhất"},
         {"t":84.88,"den":208.69,"ten":"Đời thường: lễ tân lười và OWASP API 3"},
@@ -2405,7 +2405,7 @@
         {"t":1189.19,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-10-2-idor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-02-idor-82b96751.mp4","durationSec":1009.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-10-2-idor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-02-idor-82b96751.mp4","durationSec":1009.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"09f45a75090a3a1a","etag":"48384645dea63b5a8a2eecbcdfda190f","kichThuoc":100526768,"giay":1015,"goc":1795933592079,"noiDung":"a8e7653830867deb"},
       "parts": [
         {"t":0,"den":100.17,"ten":"Ôn nhanh · hôm nay · Chỉ đổi một con số trên đường dẫn"},
         {"t":100.17,"den":183.48,"ten":"Phân biệt BOLA và BFLA · Mã có lỗ trong LabFlow"},
@@ -2544,7 +2544,7 @@
         {"t":997.77,"vi":"Bài sau, 10.3: injection trong JPQL và native query, xem chỉ một dấu nháy đơn phá vỡ câu truy vấn thế nào. Hẹn gặp bạn."}
       ]
     },
-    "sb-10-3-injection-jpql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-03-injection-jpql-ff54d837.mp4","durationSec":1124.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-10-3-injection-jpql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-03-injection-jpql-ff54d837.mp4","durationSec":1124.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"339fe6135e3f9426","etag":"5c7c40dbcdb5298e504074008eed9ab6","kichThuoc":111882312,"giay":1130,"goc":1795704598822,"noiDung":"8344a81e92904a8f"},
       "parts": [
         {"t":0,"den":122.07,"ten":"Ôn nhanh · hôm nay · Ảo tưởng dùng JPA là an toàn"},
         {"t":122.07,"den":207.4,"ten":"Mã có lỗ trong LabFlow · Thí nghiệm 1: một dấu nháy"},
@@ -2700,7 +2700,7 @@
         {"t":1115.33,"vi":"Bạn kéo xuống phần thực hành ngay dưới bài giảng này, tự dự đoán cả bốn tình huống rồi hẵng sang bài mới nhé."}
       ]
     },
-    "sb-10-4-cors-csrf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-04-cors-csrf-59ee209f.mp4","durationSec":1366.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-10-4-cors-csrf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-04-cors-csrf-59ee209f.mp4","durationSec":1366.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6d3e0647da492d2e","etag":"089ff002c329c8fb05eaa3ee05145cba","kichThuoc":136078011,"giay":1372,"goc":1795707167656,"noiDung":"916a1a669fede19d"},
       "parts": [
         {"t":0,"den":154.43,"ten":"Ôn nhanh · hôm nay · Mở đầu: cùng một nhân vật"},
         {"t":154.42,"den":229.87,"ten":"Origin, Same-Origin Policy và Preflight"},
@@ -2890,7 +2890,7 @@
         {"t":1356.86,"vi":"Bài sau, 10.5: giới hạn tần suất, Actuator và lộ bí mật trong kho Git. Hẹn gặp bạn."}
       ]
     },
-    "sb-10-5-rate-limit-secret": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-05-rate-limit-secret-76205d4b.mp4","durationSec":1326.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-10-5-rate-limit-secret": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-05-rate-limit-secret-76205d4b.mp4","durationSec":1326.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"59fabdbfec1f14e3","etag":"e1a01ecd300445ee51370c989b57cdf4","kichThuoc":152052486,"giay":1331,"goc":1795711312000,"noiDung":"22992f5afb1f2757"},
       "parts": [
         {"t":0,"den":109.58,"ten":"Ôn nhanh · hôm nay · Ba lỗi nằm ngoài mọi controller"},
         {"t":109.58,"den":216.24,"ten":"Phần 1: đăng nhập không giới hạn"},
@@ -3067,7 +3067,7 @@
         {"t":1314.71,"vi":"Bài sau, bài 10.6: Lab chương 10 tự tay vá bảy lỗ hổng trên LabFlow và luyện phỏng vấn. Hẹn gặp bạn."}
       ]
     },
-    "sb-10-6-lab-10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-06-lab-10-f2beda18.mp4","durationSec":992.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-10-6-lab-10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/10-goc-hacker/10-06-lab-10-f2beda18.mp4","durationSec":992.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"422d68bb0cb4d0de","etag":"29cc6c699d5d67c2819050ff8e2b690e","kichThuoc":99907714,"giay":998,"goc":1795740592326,"noiDung":"e5a642fbfd1edc85"},
       "parts": [
         {"t":0,"den":80.47,"ten":"Ôn nhanh · hôm nay"},
         {"t":80.47,"den":207.56,"ten":"Năm bước làm Lab 10 và bộ tiêu chí đạt"},
@@ -3191,7 +3191,7 @@
         {"t":981.97,"vi":"Bài sau, bài 11.1 JUnit 5 và AssertJ, mình biến các bước kiểm này thành bộ test tự động. Hẹn gặp bạn."}
       ]
     },
-    "sb-11-1-junit5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-01-junit5-653b5d91.mp4","durationSec":1278.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-11-1-junit5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-01-junit5-653b5d91.mp4","durationSec":1278.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"41b63a16451044bb","etag":"e84d07b2ea7f40419f2d71aca8ab113d","kichThuoc":136484064,"giay":1284,"goc":1795931044787,"noiDung":"3b80d6a0949ff899"},
       "parts": [
         {"t":0,"den":95.51,"ten":"Ôn nhanh · hôm nay · Đời thường và kim tự tháp test"},
         {"t":95.51,"den":185.3,"ten":"JUnit 5 năm 2026 và các starter"},
@@ -3361,7 +3361,7 @@
         {"t":1266.42,"vi":"Bài sau, 11.2: ta bước sang Mockito để test đơn vị cho lớp BookingService khi cần giả lập repository và đồng hồ. Hẹn gặp bạn."}
       ]
     },
-    "sb-11-2-mockito": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-02-mockito-5ed938da.mp4","durationSec":1236.88,"nguonCau":"srt","nguonPhan":"canh",
+    "sb-11-2-mockito": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-02-mockito-5ed938da.mp4","durationSec":1236.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3c5dc9e93ac93eb","etag":"ad9518d2e3fbfc60f44eaa2b0e56b99a","kichThuoc":146863116,"giay":1242,"goc":1796447849061,"noiDung":"e34d491ec9366d4f"},
       "parts": [
         {"t":0,"den":94.73,"ten":"Ôn nhanh · hôm nay · Đời thường: buồng lái mô phỏng"},
         {"t":94.73,"den":217.88,"ten":"Đoạn mã được test: BookingService và Clock"},
@@ -3536,7 +3536,7 @@
         {"t":1226.31,"vi":"Bài sau, 11.3: ta kiểm tra tầng controller và đường đi HTTP bằng WebMvcTest. Hẹn gặp bạn."}
       ]
     },
-    "sb-11-3-mockmvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-03-mockmvc-45022379.mp4","durationSec":1187.41,"nguonCau":"srt","nguonPhan":"canh",
+    "sb-11-3-mockmvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-03-mockmvc-45022379.mp4","durationSec":1187.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"81add4bc86346de3","etag":"4ab8a2959ad064b6c823c80f97571ab4","kichThuoc":134655421,"giay":1193,"goc":1796445876639,"noiDung":"1157c0d08d68866d"},
       "parts": [
         {"t":0,"den":95.68,"ten":"Ôn nhanh · hôm nay · Đời thường: tập dượt quầy vé nhà hát"},
         {"t":95.68,"den":218.02,"ten":"Lần thử đầu: controller cũ và test ngây thơ"},
@@ -3701,7 +3701,7 @@
         {"t":1184.18,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-11-4-testcontainers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-04-testcontainers-885a7ea0.mp4","durationSec":1111.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-11-4-testcontainers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-04-testcontainers-885a7ea0.mp4","durationSec":1111.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"536f31dc9ba61239","etag":"b00abfcbf9a71cfb023c6fe3b43031bd","kichThuoc":116173290,"giay":1117,"goc":1795934424611,"noiDung":"dbebcf1b4d34a197"},
       "parts": [
         {"t":0,"den":117.82,"ten":"Ôn nhanh · hôm nay · Vì sao mock không bao giờ đủ?"},
         {"t":117.82,"den":216.08,"ten":"Sao không dùng H2? · Một container, khai báo như một bean"},
@@ -3858,7 +3858,7 @@
         {"t":1101.85,"vi":"Bài sau, 11.5: test endpoint có bảo mật với JWT và phân quyền. Hẹn gặp bạn."}
       ]
     },
-    "sb-11-5-test-security": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-05-test-security-80fd547a.mp4","durationSec":1108.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-11-5-test-security": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-05-test-security-80fd547a.mp4","durationSec":1108.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d34df4be796f13ee","etag":"937da1e0b6996815b617115b88cddebe","kichThuoc":119179613,"giay":1114,"goc":1795751773249,"noiDung":"01fc8d3c6cfe822f"},
       "parts": [
         {"t":0,"den":84.73,"ten":"Ôn nhanh · hôm nay · Đời thường: ba cách thử cửa văn phòng"},
         {"t":84.73,"den":193.47,"ten":"Kiến trúc ba mức kiểm thử"},
@@ -4005,7 +4005,7 @@
         {"t":1096.02,"vi":"Bài sau, 11.6: Lab chương 11 với kiểm thử đột biến diệt các lỗi cài sẵn và câu hỏi phỏng vấn tổng hợp. Hẹn gặp bạn."}
       ]
     },
-    "sb-11-6-lab-11": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-06-lab-11-16d38590.mp4","durationSec":1058.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-11-6-lab-11": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/11-kiem-thu/11-06-lab-11-16d38590.mp4","durationSec":1058.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bd653ca5545383b2","etag":"34a96069a0256521603c83ae67cbd563","kichThuoc":104914026,"giay":1064,"goc":1795940097143,"noiDung":"a7ee8cdb5d725a6d"},
       "parts": [
         {"t":0,"den":87.21,"ten":"Ôn nhanh · hôm nay · Đời thường và kiểm thử đột biến"},
         {"t":87.21,"den":212.85,"ten":"Tình huống và bốn việc của Lab 11"},
@@ -4150,7 +4150,7 @@
         {"t":1046.75,"vi":"Chương sau, bài 12.1: ta tạo tài liệu OpenAPI bằng springdoc để chuẩn bị nối API LabFlow với giao diện React. Hẹn gặp bạn."}
       ]
     },
-    "sb-12-1-openapi-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-01-openapi-spring-f7c28c28.mp4","durationSec":1200.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-12-1-openapi-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-01-openapi-spring-f7c28c28.mp4","durationSec":1200.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"76dd0a8b905fd418","etag":"327bdb531caa9f27c1eaedd4b390731b","kichThuoc":142983530,"giay":1206,"goc":1795918975993,"noiDung":"5de5a26c3decdc87"},
       "parts": [
         {"t":0,"den":87.09,"ten":"Ôn nhanh · hôm nay · Đời thường: thực đơn nhà hàng"},
         {"t":87.09,"den":187.62,"ten":"Một dependency, hợp đồng tự sinh"},
@@ -4302,7 +4302,7 @@
         {"t":1186.92,"vi":"Bài sau, 12.2: thiết kế API mà frontend dùng thấy dễ chịu, từ phân trang, số nguyên lớn tới múi giờ và phiên bản API. Hẹn gặp bạn."}
       ]
     },
-    "sb-12-2-thiet-ke-api-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-02-thiet-ke-api-fe-c4b44b06.mp4","durationSec":1276.34,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-12-2-thiet-ke-api-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-02-thiet-ke-api-fe-c4b44b06.mp4","durationSec":1276.34,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0b1ad86eb0cc6d5c","etag":"fdb6dea0104f2de7e0a53186b019855c","kichThuoc":128278948,"giay":1282,"goc":1795734828000,"noiDung":"67a7a7542521bb3f"},
       "parts": [
         {"t":0,"den":137.34,"ten":"Ôn nhanh · hôm nay · Đời thường: thực đơn quán cà phê"},
         {"t":137.34,"den":225.29,"ten":"Thực nghiệm 1: Page thô và khuôn Trang"},
@@ -4462,7 +4462,7 @@
         {"t":1263.64,"vi":"Bài sau, 12.3: cấu hình CORS đúng cách để trình duyệt và ứng dụng React gọi API mượt mà mà không mở toang cửa bảo mật. Hẹn gặp bạn."}
       ]
     },
-    "sb-12-3-cors-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-03-cors-spring-7324c07e.mp4","durationSec":1035.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-12-3-cors-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-03-cors-spring-7324c07e.mp4","durationSec":1035.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"84484976865a6d8e","etag":"931b69d6e265a9fc80478d9d8d630b99","kichThuoc":108156868,"giay":1041,"goc":1796470307113,"noiDung":"2a5c43649aba7b42"},
       "parts": [
         {"t":0,"den":95,"ten":"Ôn nhanh · hôm nay · Đời thường: trợ lý giữ căn cước"},
         {"t":95,"den":198.23,"ten":"Origin và chính sách cùng nguồn"},
@@ -4587,7 +4587,7 @@
         {"t":1021.17,"vi":"Bài sau, 12.4: ta gắn một trang React thật vào LabFlow, xử lý mạng rớt, bấm đúp và dùng proxy Vite. Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "sb-12-4-gan-vao-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-04-gan-vao-react-61a9937b.mp4","durationSec":1057.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-12-4-gan-vao-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-04-gan-vao-react-61a9937b.mp4","durationSec":1057.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"18e6a1a3e966842b","etag":"0186c8f4b929b9822692b54768ed0258","kichThuoc":124503509,"giay":1062,"goc":1795908674000,"noiDung":"16a8ea38b53b2a97"},
       "parts": [
         {"t":0,"den":115.25,"ten":"Ôn nhanh · hôm nay"},
         {"t":115.25,"den":213.82,"ten":"Tệp api.ts: client có kiểu, middleware và veProblem"},
@@ -4727,7 +4727,7 @@
         {"t":1046.28,"vi":"Bạn kéo xuống làm phần Thực hành ngay dưới bài giảng cho chắc tay, rồi sang bài 12.5 Lab chương mười hai nhé. Hẹn gặp bạn."}
       ]
     },
-    "sb-12-5-lab-12": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-05-lab-12-68f0590f.mp4","durationSec":973.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-12-5-lab-12": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/12-openapi-react/12-05-lab-12-68f0590f.mp4","durationSec":973.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ffaf1d6c7182b63d","etag":"9b7e91052f237f26ffb4b05c0344ec00","kichThuoc":101255801,"giay":978,"goc":1795735726709,"noiDung":"f9cc93483dd423ce"},
       "parts": [
         {"t":0,"den":90.67,"ten":"Ôn nhanh · hôm nay · Năm tin nhắn buổi sáng từ frontend"},
         {"t":90.67,"den":186.02,"ten":"Điểm xuất phát và hợp đồng bộ chấm"},
@@ -4855,7 +4855,7 @@
         {"t":962.02,"vi":"Xong trắc nghiệm chương 12, mình bước sang chương 13 để tăng tốc LabFlow bằng bộ nhớ đệm Redis. Hẹn gặp bạn ở bài sau."}
       ]
     },
-    "sb-13-1-cache-abstraction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-01-cache-abstraction-4b6af0c2.mp4","durationSec":1213.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-13-1-cache-abstraction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-01-cache-abstraction-4b6af0c2.mp4","durationSec":1213.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b751bfc3b5ddb5f2","etag":"50f7a218277ac7e3c2778993e85922e4","kichThuoc":118328046,"giay":1218,"goc":1795909571558,"noiDung":"2c69984d0a469cf1"},
       "parts": [
         {"t":0,"den":105.1,"ten":"Ôn nhanh · hôm nay · Bài toán LabFlow và năm cái bẫy"},
         {"t":105.1,"den":215.72,"ten":"Cơ chế Cacheable: proxy và CacheManager"},
@@ -5015,7 +5015,7 @@
         {"t":1201.41,"vi":"Bài sau, 13.2: cấu hình Redis thật, tuần tự hoá JSON và xử lý khi Redis mất kết nối. Hẹn gặp bạn."}
       ]
     },
-    "sb-13-2-redis-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-02-redis-cache-63f9bebd.mp4","durationSec":1356.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-13-2-redis-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-02-redis-cache-63f9bebd.mp4","durationSec":1356.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6f40986dcb434c81","etag":"fe5af301e74cc0d87b0f649c8bd5ed31","kichThuoc":140653804,"giay":1362,"goc":1795935200545,"noiDung":"659f1d950732a502"},
       "parts": [
         {"t":0,"den":80.68,"ten":"Ôn nhanh · hôm nay · Đời thường: tấm bảng trắng chung"},
         {"t":80.68,"den":208.36,"ten":"Spring Boot nối các mảnh thế nào"},
@@ -5183,7 +5183,7 @@
         {"t":1345.99,"vi":"Bài sau, 13.3: vô hiệu hoá cache, bão bùng tải khi hết hạn, và nhất quán cơ sở dữ liệu. Hẹn gặp bạn."}
       ]
     },
-    "sb-13-3-cache-invalidation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-03-cache-invalidation-e8d8732f.mp4","durationSec":1218.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-13-3-cache-invalidation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-03-cache-invalidation-e8d8732f.mp4","durationSec":1218.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b64565842dc7b26c","etag":"b9a020ebedac085bee79532c61b737af","kichThuoc":117433193,"giay":1223,"goc":1795932074939,"noiDung":"106b52df1b71607d"},
       "parts": [
         {"t":0,"den":114.67,"ten":"Ôn nhanh · hôm nay · Vì sao vô hiệu hoá cache khó?"},
         {"t":114.67,"den":215.27,"ten":"Cache-aside và bốn kiểu phối hợp"},
@@ -5345,7 +5345,7 @@
         {"t":1209.6,"vi":"Học xong rồi, bạn kéo xuống làm phần thực hành ngay dưới bài giảng này trước khi sang bài lab nhé."}
       ]
     },
-    "sb-13-4-lab-13": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-04-lab-13-354a452d.mp4","durationSec":897.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-13-4-lab-13": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/13-redis/13-04-lab-13-354a452d.mp4","durationSec":897.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8b19832162a8b6cd","etag":"39e028fe24d60103f12e7bbe3f6b3721","kichThuoc":98450388,"giay":903,"goc":1795913873867,"noiDung":"d006af27777198e1"},
       "parts": [
         {"t":0,"den":88.57,"ten":"Ôn nhanh · hôm nay · Tình huống demo SWP391"},
         {"t":88.57,"den":190.47,"ten":"Điểm xuất phát · Hợp đồng chấm · Bộ chấm kiểm mười mục"},
@@ -5455,7 +5455,7 @@
         {"t":885.63,"vi":"Video kế tiếp mở đầu chương 14, bài 14.1: xử lý bất đồng bộ với Async và executor trong Spring Boot. Hẹn gặp lại bạn."}
       ]
     },
-    "sb-14-1-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-01-async-5641bb57.mp4","durationSec":1286.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-14-1-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-01-async-5641bb57.mp4","durationSec":1286.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"83dce8c52d285a7c","etag":"18f369f8c766af2a45980db630fa569f","kichThuoc":140053564,"giay":1291,"goc":1795911238000,"noiDung":"94cfdc2fcb9ee21f"},
       "parts": [
         {"t":0,"den":103.39,"ten":"Ôn nhanh · hôm nay · Tình huống: vòng xoay hai giây"},
         {"t":103.39,"den":185.9,"ten":"Cơ chế @Async và lớp proxy · Mã nguồn: lớp ThongBaoAsync"},
@@ -5634,7 +5634,7 @@
         {"t":1275.12,"vi":"Bài sau, 14.2: tác vụ hẹn giờ với chú thích Scheduled và những bẫy lịch chạy trên nhiều máy chủ. Hẹn gặp bạn."}
       ]
     },
-    "sb-14-2-scheduled": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-02-scheduled-c5370cdd.mp4","durationSec":1161,"nguonCau":"srt","nguonPhan":"canh",
+    "sb-14-2-scheduled": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-02-scheduled-c5370cdd.mp4","durationSec":1161,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6156d9e5a222af82","etag":"efc9d8dd78a6238531fc01359d35dcfb","kichThuoc":110887152,"giay":1166,"goc":1796546133476,"noiDung":"4a8fff1aa5b87255"},
       "parts": [
         {"t":0,"den":130.13,"ten":"Ôn nhanh · hôm nay · Đời thường: bảo vệ ký túc xá lúc 22 giờ"},
         {"t":130.13,"den":215.43,"ten":"Mô phỏng: fixedRate nối đuôi vs fixedDelay nghỉ hai giây"},
@@ -5807,7 +5807,7 @@
         {"t":1158.08,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-14-3-application-event": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-03-application-event-2619e9ae.mp4","durationSec":1279.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-14-3-application-event": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-03-application-event-2619e9ae.mp4","durationSec":1279.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"41fa41f6d9bb9576","etag":"160e1447f0356f8df7b74f1bd5b45571","kichThuoc":126575220,"giay":1284,"goc":1795932536124,"noiDung":"8f842457867b2ba2"},
       "parts": [
         {"t":0,"den":89.92,"ten":"Ôn nhanh · hôm nay · Đời thường: lúc nào gửi thư xác nhận?"},
         {"t":89.92,"den":221.75,"ten":"Phát sự kiện và khung thí nghiệm"},
@@ -5974,7 +5974,7 @@
         {"t":1269.03,"vi":"Bài sau, 14.4: mẫu transactional outbox để đưa sự kiện ra ngoài biên giới một ứng dụng. Hẹn gặp bạn."}
       ]
     },
-    "sb-14-4-outbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-04-outbox-ed1d862b.mp4","durationSec":1141.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-14-4-outbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-04-outbox-ed1d862b.mp4","durationSec":1141.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1d7c7020b6a97fbc","etag":"e4909ee6841c47c3d8e84bd03d057fe5","kichThuoc":115574201,"giay":1146,"goc":1795915915179,"noiDung":"bdb16df0936b71c9"},
       "parts": [
         {"t":0,"den":123.47,"ten":"Ôn nhanh · hôm nay · Đặt vấn đề: bài toán ghi hai nơi"},
         {"t":123.47,"den":221.63,"ten":"Mã nguồn: ghi hai nơi và ghi outbox"},
@@ -6127,7 +6127,7 @@
         {"t":1130.33,"vi":"Bài sau, 14.5: hàng đợi tin nhắn với RabbitMQ, tin độc, hàng đợi thư chết và phân phối tải. Hẹn gặp bạn."}
       ]
     },
-    "sb-14-5-rabbitmq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-05-rabbitmq-e8ef1fe2.mp4","durationSec":1256.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-14-5-rabbitmq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-05-rabbitmq-e8ef1fe2.mp4","durationSec":1256.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dd3d508698be6274","etag":"980be20fd0a6826660f0edf405ecd899","kichThuoc":130768777,"giay":1261,"goc":1796546712519,"noiDung":"6dba877a28f4211b"},
       "parts": [
         {"t":0,"den":91.99,"ten":"Ôn nhanh · hôm nay · Năm con số đo thật"},
         {"t":91.99,"den":210.21,"ten":"Đời thường: phòng phân loại bưu điện"},
@@ -6288,7 +6288,7 @@
         {"t":1244.73,"vi":"Bài sau, 14.6: Lab chương 14 kết hợp outbox, RabbitMQ và bộ câu hỏi phỏng vấn tổng hợp. Hẹn gặp bạn."}
       ]
     },
-    "sb-14-6-lab-14": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-06-lab-14-68872945.mp4","durationSec":1015.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-14-6-lab-14": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/14-viec-nen/14-06-lab-14-68872945.mp4","durationSec":1015.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e4263f8527721c62","etag":"7ef81412dfce41e4f2e7c41c2b73728d","kichThuoc":105317470,"giay":1021,"goc":1795912098635,"noiDung":"0e5a8cfdba6cbf23"},
       "parts": [
         {"t":0,"den":119.01,"ten":"Ôn nhanh · hôm nay"},
         {"t":119.01,"den":200.61,"ten":"Điểm xuất phát và hợp đồng bộ chấm"},
@@ -6424,7 +6424,7 @@
         {"t":1004.6,"vi":"Bài sau ta sang chương 15 với bài 15.1: Spring Boot Actuator an toàn để giám sát ứng dụng và hàng chết. Hẹn gặp bạn."}
       ]
     },
-    "sb-15-1-actuator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-01-actuator-9a3a0d79.mp4","durationSec":1258.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-15-1-actuator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-01-actuator-9a3a0d79.mp4","durationSec":1258.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"61cae741795bcf02","etag":"89ab2535ee6efa053bd394293567309f","kichThuoc":130164924,"giay":1264,"goc":1795920501160,"noiDung":"cb88a015fc07ab25"},
       "parts": [
         {"t":0,"den":81.52,"ten":"Ôn nhanh · hôm nay · Tình huống: không đặt phòng được"},
         {"t":81.52,"den":192.29,"ten":"Đời thường: màn hình và phòng hồ sơ"},
@@ -6587,7 +6587,7 @@
         {"t":1246.9,"vi":"Học xong bài Actuator rồi, bạn mở phần Thực hành ngay dưới video này để làm ba bài tập cho chắc tay nhé. Hẹn gặp bạn ở bài sau."}
       ]
     },
-    "sb-15-2-micrometer-prometheus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-02-micrometer-prometheus-26135515.mp4","durationSec":1227.06,"nguonCau":"srt","nguonPhan":"canh",
+    "sb-15-2-micrometer-prometheus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-02-micrometer-prometheus-26135515.mp4","durationSec":1227.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a4a03e26f19dd7c","etag":"0a79b0608cc6dec7d7936bf9e9467bba","kichThuoc":127544786,"giay":1232,"goc":1796475823411,"noiDung":"6854eea35e7a6a39"},
       "parts": [
         {"t":0,"den":88.83,"ten":"Ôn nhanh · hôm nay · Đời thường · bức tranh số đo"},
         {"t":88.83,"den":185.44,"ten":"Demo thật: đọc actuator prometheus"},
@@ -6774,7 +6774,7 @@
         {"t":1215.85,"vi":"Bài sau, 15.3: log có cấu trúc dạng JSON và tracing đi theo từng request từ đầu tới cuối. Hẹn gặp lại bạn."}
       ]
     },
-    "sb-15-3-logging-traceid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-03-logging-traceid-09380ade.mp4","durationSec":1196.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-15-3-logging-traceid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-03-logging-traceid-09380ade.mp4","durationSec":1196.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7d355b69d38604e8","etag":"b0ce2676710cca758273d5cf974c10e4","kichThuoc":118124016,"giay":1201,"goc":1795916172464,"noiDung":"c7f7df12088d4ef5"},
       "parts": [
         {"t":0,"den":117.84,"ten":"Ôn nhanh · hôm nay · Đời thường: số thứ tự ở phòng khám"},
         {"t":117.84,"den":224.72,"ten":"Thí nghiệm 1: giả dòng log và thoát bằng JSON"},
@@ -6926,7 +6926,7 @@
         {"t":1186.71,"vi":"Sau đó ta sang bài 15.4: lab chương 15 và bộ câu hỏi phỏng vấn tổng hợp. Hẹn gặp bạn."}
       ]
     },
-    "sb-15-4-lab-15": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-04-lab-15-9822b539.mp4","durationSec":1082.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-15-4-lab-15": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/15-quan-sat/15-04-lab-15-9822b539.mp4","durationSec":1082.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e21db96b4a0eae55","etag":"3fd23106f356109c5f36ee68313bf724","kichThuoc":113704110,"giay":1087,"goc":1795918845844,"noiDung":"fba4c7f85a14f1cb"},
       "parts": [
         {"t":0,"den":101.46,"ten":"Ôn nhanh · hôm nay · Tuần đầu học kỳ: LabFlow mất tín hiệu"},
         {"t":101.46,"den":189.41,"ten":"Mười mục chấm: Probe và Số đo (1–7)"},
@@ -7059,7 +7059,7 @@
         {"t":1070.23,"vi":"Chương sau, Chương 16: hiệu năng và đo tải với HikariCP, virtual threads và k6. Hẹn gặp bạn ở bài 16.1."}
       ]
     },
-    "sb-16-1-hikari-pool": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-01-hikari-pool-4612d23e.mp4","durationSec":1363.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-16-1-hikari-pool": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-01-hikari-pool-4612d23e.mp4","durationSec":1363.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"84061217370a9f16","etag":"978dc44cbf55da99ed622809581e38bc","kichThuoc":134188063,"giay":1369,"goc":1795910731703,"noiDung":"73636a29e96af4f5"},
       "parts": [
         {"t":0,"den":82.28,"ten":"Ôn nhanh · hôm nay · 7 giờ sáng thứ Hai trên LabFlow"},
         {"t":82.28,"den":168.27,"ten":"Đời thường: chi nhánh ngân hàng 10 quầy"},
@@ -7242,7 +7242,7 @@
         {"t":1351.77,"vi":"Bài sau, 16.2: virtual thread trong server Spring Boot, khi hàng nghìn luồng ảo cùng xếp hàng vào pool mười kết nối. Hẹn gặp bạn."}
       ]
     },
-    "sb-16-2-virtual-threads-tomcat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-02-virtual-threads-tomcat-021d44e8.mp4","durationSec":1286.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-16-2-virtual-threads-tomcat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-02-virtual-threads-tomcat-021d44e8.mp4","durationSec":1286.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"89695ca468ae471f","etag":"cc4a7943cc277b14256c5030df5b1fd1","kichThuoc":125389722,"giay":1292,"goc":1795913671786,"noiDung":"28ed30c86b9ef412"},
       "parts": [
         {"t":0,"den":84.81,"ten":"Ôn nhanh · hôm nay · Đặt vấn đề: người dùng thứ 201"},
         {"t":84.81,"den":191.42,"ten":"Đời thường: 200 bồi bàn trước cửa bếp"},
@@ -7398,7 +7398,7 @@
         {"t":1273.93,"vi":"Bài sau, 16.3: đo tải và profiling với k6 và Java Flight Recorder để săn đúng điểm nghẽn trước khi tối ưu. Hẹn gặp bạn."}
       ]
     },
-    "sb-16-3-do-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-03-do-tai-317c62db.mp4","durationSec":1145.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-16-3-do-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-03-do-tai-317c62db.mp4","durationSec":1145.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"159db72ee3232849","etag":"5f9aa942e917a4787ea6aa45bcbb31a4","kichThuoc":114778717,"giay":1150,"goc":1795935670589,"noiDung":"f5de3512777d40f0"},
       "parts": [
         {"t":0,"den":121.46,"ten":"Ôn nhanh · hôm nay · Vì sao cảm giác đánh lừa ta"},
         {"t":121.46,"den":213.69,"ten":"Bài đo tải giống người dùng với k6"},
@@ -7544,7 +7544,7 @@
         {"t":1132.97,"vi":"Xong bài 16.3 rồi, bạn làm phần thực hành ngay dưới video cho vững, rồi sang bài 16.4 so sánh Spring Boot và Node.js nhé."}
       ]
     },
-    "sb-16-4-spring-vs-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-04-spring-vs-node-d6da6557.mp4","durationSec":1166.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-16-4-spring-vs-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-04-spring-vs-node-d6da6557.mp4","durationSec":1166.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a64e1cb1b0c64dbc","etag":"196af44676adc59aef628585b6a9bd3f","kichThuoc":135962125,"giay":1172,"goc":1795906293141,"noiDung":"9435bb5d582f69ab"},
       "parts": [
         {"t":0,"den":128,"ten":"Ôn nhanh · hôm nay · Đời thường: xe máy hay ô tô?"},
         {"t":128,"den":230.88,"ten":"Đối thủ Node.js thuần: server.mjs"},
@@ -7693,7 +7693,7 @@
         {"t":1153.34,"vi":"Bài sau, 16.5: Lab chương 16 và câu hỏi phỏng vấn, tối ưu thực chiến một API đang chậm tám giây. Hẹn gặp lại bạn."}
       ]
     },
-    "sb-16-5-lab-16": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-05-lab-16-339cc8bc.mp4","durationSec":1176.46,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-16-5-lab-16": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/16-hieu-nang/16-05-lab-16-339cc8bc.mp4","durationSec":1176.46,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"705b8ef478773f36","etag":"bf82c0009305222022fe05732e2c5be7","kichThuoc":125362111,"giay":1182,"goc":1795932469761,"noiDung":"48935516030b53a8"},
       "parts": [
         {"t":0,"den":89.21,"ten":"Ôn nhanh · hôm nay · Bối cảnh: \"trên máy em chạy nhanh lắm\""},
         {"t":89.2,"den":197.45,"ten":"Đời thường: thủ thư ôm cả kho 200.000 phiếu"},
@@ -7843,7 +7843,7 @@
         {"t":1165.6,"vi":"Bài sau ta sang chương 17 với bài 17.1: viết Dockerfile gọn và an toàn cho ứng dụng Spring Boot. Hẹn gặp bạn."}
       ]
     },
-    "sb-17-1-dockerfile-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-01-dockerfile-spring-35e4adf9.mp4","durationSec":1304.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-17-1-dockerfile-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-01-dockerfile-spring-35e4adf9.mp4","durationSec":1304.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"74f379136291b906","etag":"9a51d47e3fc143035cc15230855ca804","kichThuoc":127535656,"giay":1309,"goc":1795936759425,"noiDung":"711be131e957806e"},
       "parts": [
         {"t":0,"den":85,"ten":"Ôn nhanh · mở Chương 17"},
         {"t":85,"den":169.57,"ten":"Bản A — Dockerfile \"chạy được là được\""},
@@ -8003,7 +8003,7 @@
         {"t":1294.13,"vi":"Học xong bài 17.1, bạn làm ngay phần thực hành ba bước dưới bài giảng này để tự đo lớp ảnh và khôi phục bí mật nhé."}
       ]
     },
-    "sb-17-2-application-properties-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-02-application-properties-docker-07f25ea2.mp4","durationSec":1327.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-17-2-application-properties-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-02-application-properties-docker-07f25ea2.mp4","durationSec":1327.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"defa305d8b2e5622","etag":"be851575874de6a1a4a1d0ce045296b7","kichThuoc":134277707,"giay":1333,"goc":1795931120932,"noiDung":"122f104bbdc5664d"},
       "parts": [
         {"t":0,"den":81.98,"ten":"Ôn nhanh · hôm nay · Một image, ba môi trường và năm cái bẫy"},
         {"t":81.98,"den":173.95,"ten":"Đời thường: đầu bếp và tấm thẻ trên tường"},
@@ -8174,7 +8174,7 @@
         {"t":1314.84,"vi":"Bài sau, 17.3: thiết lập CI với GitHub Actions, chạy Testcontainers và quét bí mật gitleaks tự động. Hẹn gặp bạn ở bài sau."}
       ]
     },
-    "sb-17-3-github-actions-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-03-github-actions-spring-c2819c3b.mp4","durationSec":1391.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-17-3-github-actions-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-03-github-actions-spring-c2819c3b.mp4","durationSec":1391.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2c024fa7010bfb40","etag":"7808638a5bf19ae586b1f6d3749553f6","kichThuoc":146556953,"giay":1396,"goc":1795940520651,"noiDung":"ddbe8017919bdd47"},
       "parts": [
         {"t":0,"den":85.16,"ten":"Ôn nhanh · hôm nay · Đời thường: bếp thử và người kiểm định"},
         {"t":85.15,"den":224.16,"ten":"Tổng quan pipeline của LabFlow"},
@@ -8359,7 +8359,7 @@
         {"t":1377.64,"vi":"Bài sau, 17.4: checkpoint — dựng cả hệ thống Spring Boot, PostgreSQL và Redis chạy lên chỉ bằng một lệnh. Hẹn gặp bạn."}
       ]
     },
-    "sb-17-4-checkpoint-9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-04-checkpoint-9-59068e24.mp4","durationSec":1112.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-17-4-checkpoint-9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-04-checkpoint-9-59068e24.mp4","durationSec":1112.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7faa3bc127ba8571","etag":"c1582a219a0ff3b12148e4fa49de9256","kichThuoc":112344391,"giay":1118,"goc":1795914608653,"noiDung":"4566ef714c6f34bb"},
       "parts": [
         {"t":0,"den":112.57,"ten":"Ôn nhanh · hôm nay · Mục tiêu: một lệnh từ số không"},
         {"t":112.57,"den":232.82,"ten":"Tổng quan 3D: ba dịch vụ, một mạng"},
@@ -8505,7 +8505,7 @@
         {"t":1101.83,"vi":"Bài sau, 17.5: Lab chương 17 thực chiến kèm bộ câu hỏi phỏng vấn tổng hợp Docker và CI. Hẹn gặp bạn."}
       ]
     },
-    "sb-17-5-lab-17": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-05-lab-17-8e2e041d.mp4","durationSec":1124.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-17-5-lab-17": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/17-docker-ci/17-05-lab-17-8e2e041d.mp4","durationSec":1124.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b1696b9e3515a71b","etag":"aec0bde0cc8957ba63fa36c5bc90399a","kichThuoc":109806917,"giay":1130,"goc":1795910395178,"noiDung":"ff830da1f2809320"},
       "parts": [
         {"t":0,"den":81.79,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.79,"den":167.21,"ten":"Đời thường: nghiệm thu căn hộ từ căn nhà trống"},
@@ -8643,7 +8643,7 @@
         {"t":1113.75,"vi":"Bài sau, ta sang chương cuối, bài 18.1: đặc tả và thiết kế miền cho dự án cuối khoá LabFlow. Hẹn gặp bạn."}
       ]
     },
-    "sb-18-1-thiet-ke-capstone": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-01-thiet-ke-capstone-1784278c.mp4","durationSec":1318.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-18-1-thiet-ke-capstone": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-01-thiet-ke-capstone-1784278c.mp4","durationSec":1318.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0bb38292066eb397","etag":"8c66988366c2f65c46026718940836d3","kichThuoc":131118940,"giay":1324,"goc":1795911841521,"noiDung":"e1204260dfdf822d"},
       "parts": [
         {"t":0,"den":82.38,"ten":"Ôn nhanh · hôm nay"},
         {"t":82.38,"den":244.85,"ten":"Đời thường: khu ẩm thực năm quầy"},
@@ -8817,7 +8817,7 @@
         {"t":1307.35,"vi":"Bài sau, 18.2: xây API LabFlow với CRUD, quy tắc đặt phòng và xác thực JWT. Hẹn gặp bạn."}
       ]
     },
-    "sb-18-2-xay-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-02-xay-api-ba758f14.mp4","durationSec":1147.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-18-2-xay-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-02-xay-api-ba758f14.mp4","durationSec":1147.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e4ac2a8c06b8019b","etag":"4771944fb4b88b9a70bddd2886a7315c","kichThuoc":126637775,"giay":1153,"goc":1795937023604,"noiDung":"de009d3719f796cd"},
       "parts": [
         {"t":0,"den":86.26,"ten":"Ôn nhanh · hôm nay · Đời thường: quầy lễ tân sân cầu lông"},
         {"t":86.26,"den":204.31,"ten":"Ai đang gọi: API công khai của identity"},
@@ -8963,7 +8963,7 @@
         {"t":1133.67,"vi":"Bài sau, 18.3: viết kiểm thử tự động, bắn năm mươi yêu cầu đặt trùng song song, đóng gói Docker và dựng quy trình CI. Hẹn gặp bạn."}
       ]
     },
-    "sb-18-3-test-va-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-03-test-va-docker-5fcef219.mp4","durationSec":1249.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-18-3-test-va-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-03-test-va-docker-5fcef219.mp4","durationSec":1249.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c327a1b7a1dda073","etag":"0c5dc28e74fc28ad161b76d96b42e70e","kichThuoc":165418119,"giay":1254,"goc":1795906601143,"noiDung":"4ef2d9846c3b8708"},
       "parts": [
         {"t":0,"den":90.48,"ten":"Ôn nhanh · hôm nay · Đời thường và ba lớp bằng chứng"},
         {"t":90.48,"den":201.77,"ten":"Tổng quan bộ test: bốn tầng, mười sáu test"},
@@ -9127,7 +9127,7 @@
         {"t":1237.79,"vi":"Bài sau, 18.4: gắn giao diện React, danh sách kiểm cuối khoá và so sánh tổng thể với Node.js. Hẹn gặp bạn."}
       ]
     },
-    "sb-18-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-04-tong-ket-b86819a0.mp4","durationSec":1334.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-18-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-04-tong-ket-b86819a0.mp4","durationSec":1334.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5b65d041c0750e19","etag":"c7642af5ebd5d3f5ce7351ef49b74f06","kichThuoc":147641621,"giay":1340,"goc":1795912265618,"noiDung":"f6553a513e3e8525"},
       "parts": [
         {"t":0,"den":86.42,"ten":"Ôn nhanh · hôm nay · Đời thường: thực đơn và căn bếp"},
         {"t":86.42,"den":221.06,"ten":"1. Hợp đồng OpenAPI từ mã đang chạy"},
@@ -9302,7 +9302,7 @@
         {"t":1324.25,"vi":"Bài sau là 18.5: bài thi thực hành có giờ để kiểm tra toàn khoá Spring Boot. Hẹn gặp bạn ở thử thách cuối cùng."}
       ]
     },
-    "sb-18-5-thi-thuc-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-05-thi-thuc-hanh-60bd5b40.mp4","durationSec":1049.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-18-5-thi-thuc-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/18-du-an-cuoi-khoa/18-05-thi-thuc-hanh-60bd5b40.mp4","durationSec":1049.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f0f93b4aedc7c749","etag":"b3ba08a75ff1289ad263b3c3c44428a6","kichThuoc":111003479,"giay":1055,"goc":1795914848540,"noiDung":"27d8e15f51ae7ae1"},
       "parts": [
         {"t":0,"den":85.18,"ten":"Ôn nhanh · hôm nay · Đời thường & Đề thi ba giờ"},
         {"t":85.18,"den":197.56,"ten":"Quy định & Cách bộ chấm chạy"},
@@ -9439,7 +9439,7 @@
         {"t":1041.28,"vi":"Chúc mừng bạn đã đi trọn dự án cuối khoá LabFlow, hẹn gặp bạn ở bài trắc nghiệm cuối cùng!"}
       ]
     },
-    "sb-19-1-mvc-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-01-mvc-view-8b954335.mp4","durationSec":893.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-19-1-mvc-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-01-mvc-view-8b954335.mp4","durationSec":893.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bff0a6699a1f854c","etag":"ca435b1a232be33491f220ef75c709c4","kichThuoc":78547757,"giay":898,"goc":1795925008429,"noiDung":"156b0a03ac820fab"},
       "parts": [
         {"t":0,"den":95.08,"ten":"Ôn nhanh · hôm nay"},
         {"t":95.08,"den":189.61,"ten":"Đời thường: giao nguyên liệu hay dọn nguyên đĩa"},
@@ -9554,7 +9554,7 @@
         {"t":880.78,"vi":"Bài sau, 19.2: ta mở tệp template Thymeleaf ra để viết biểu thức, vòng lặp bảng thiết bị và ghép bố cục dùng chung. Hẹn gặp bạn."}
       ]
     },
-    "sb-19-2-thymeleaf-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-02-thymeleaf-co-ban-c4a0c464.mp4","durationSec":750.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-19-2-thymeleaf-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-02-thymeleaf-co-ban-c4a0c464.mp4","durationSec":750.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4e8a3f5be917321c","etag":"412986b2f56c19fc83d26850893d10cd","kichThuoc":73783492,"giay":756,"goc":1795933272657,"noiDung":"87c1ecd7c21bde51"},
       "parts": [
         {"t":0,"den":121.61,"ten":"Ôn nhanh · hôm nay"},
         {"t":121.61,"den":220.24,"ten":"Năm biểu thức phủ gần như mọi thứ"},
@@ -9658,7 +9658,7 @@
         {"t":738.84,"vi":"Bài sau 19.3, ta học xử lý form, ràng buộc dữ liệu bằng th object và biểu thức dấu sao. Hẹn gặp lại bạn."}
       ]
     },
-    "sb-19-3-form-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-03-form-validation-803c70a1.mp4","durationSec":845.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-19-3-form-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-03-form-validation-803c70a1.mp4","durationSec":845.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b65dcb003cc72bbf","etag":"f61f1a52745007b4c699ee776e32ed6d","kichThuoc":85142318,"giay":851,"goc":1795929553002,"noiDung":"f48145072406502b"},
       "parts": [
         {"t":0,"den":114.49,"ten":"Ôn nhanh · hôm nay · Đời thường & Ba việc của form server"},
         {"t":114.49,"den":231.51,"ten":"Controller: @ModelAttribute, BindingResult & Redirect"},
@@ -9773,7 +9773,7 @@
         {"t":836.19,"vi":"Bạn làm phần thực hành ngay dưới video cho chắc tay, rồi hẹn gặp ở bài 19.4 về layout và fragment nhé."}
       ]
     },
-    "sb-19-4-layout-fragment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-04-layout-fragment-d5b05fe9.mp4","durationSec":735.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-19-4-layout-fragment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-04-layout-fragment-d5b05fe9.mp4","durationSec":735.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f72f477c0405fbb5","etag":"005b693d5edbb98d55881a9da5331f89","kichThuoc":66486083,"giay":741,"goc":1795926632841,"noiDung":"c7c26360eb493bd6"},
       "parts": [
         {"t":0,"den":106.86,"ten":"Ôn nhanh · hôm nay"},
         {"t":106.86,"den":191.45,"ten":"Tổng quan: một khuôn ghép nhiều trang"},
@@ -9877,7 +9877,7 @@
         {"t":728.89,"vi":"Hẹn gặp bạn ở bài kế tiếp trong chương 19 về trang dựng ở server."}
       ]
     },
-    "sb-19-5-form-login": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-05-form-login-7eec34dc.mp4","durationSec":767.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-19-5-form-login": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-trang-dung-o-server/19-05-form-login-7eec34dc.mp4","durationSec":767.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"676f6f4f5f100db2","etag":"fe04ae6cc8abcc126c4bed18e8304377","kichThuoc":76182892,"giay":773,"goc":1795926262371,"noiDung":"bf7bd838f87c90b0"},
       "parts": [
         {"t":0,"den":84.53,"ten":"Ôn nhanh · hôm nay · Hai thế giới trong một ứng dụng"},
         {"t":84.53,"den":171.22,"ten":"Đời thường: thẻ đeo cổ và mật mã bấm tay"},
@@ -9983,7 +9983,7 @@
         {"t":757.23,"vi":"Chương 19 đã giúp bạn làm chủ trang dựng ở server ngay bên cạnh API của LabFlow. Hẹn gặp bạn ở bài sau."}
       ]
     },
-    "sb-19-6-lab-19": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-thymeleaf-mvc/19-06-lab-19-2166b0e9.mp4","durationSec":950.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-19-6-lab-19": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/19-thymeleaf-mvc/19-06-lab-19-2166b0e9.mp4","durationSec":950.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"105fdb9b880a9f53","etag":"6687b27a6d4f93f694245cc4668293c0","kichThuoc":93031886,"giay":955,"goc":1795929635866,"noiDung":"5a310b4ecb6cd8ed"},
       "parts": [
         {"t":0,"den":113.17,"ten":"Ôn nhanh · hôm nay · Bối cảnh: quầy nội bộ và cổng API"},
         {"t":113.16,"den":205.18,"ten":"Nhiệm vụ 2: biểu mẫu, validation và PRG"},
@@ -10107,7 +10107,7 @@
         {"t":941.55,"vi":"Chúc bạn hoàn thành tốt bài lab chương 19 và hẹn gặp lại bạn ở phần tiếp theo của lộ trình Spring Boot."}
       ]
     },
-    "sb-2-1-stream-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-01-stream-api-27a92ef8.mp4","durationSec":1166.62,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-1-stream-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-01-stream-api-27a92ef8.mp4","durationSec":1166.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b2842a02de13baa0","etag":"2db194c3a790ac7629688f661072ecf5","kichThuoc":146680233,"giay":1172,"goc":1795387429313,"noiDung":"83d1d40abbb1f0a4"},
       "parts": [
         {"t":0,"den":184.05,"ten":"Mở đầu · bài này học gì"},
         {"t":184.05,"den":281.4,"ten":"Nó không chứa gì"},
@@ -10332,7 +10332,7 @@
         {"t":1157.16,"vi":"Vì sao max trả về Optional, và con trỏ null đã làm sập Google Cloud năm 2025."}
       ]
     },
-    "sb-2-2-optional": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-02-optional-ab74e05c.mp4","durationSec":1085.16,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-2-optional": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-02-optional-ab74e05c.mp4","durationSec":1085.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4cc759917c164a62","etag":"bb9f443759f57e315e16aefb179a7061","kichThuoc":149009649,"giay":1090,"goc":1795028190260,"noiDung":"d97f78b83107ae02"},
       "parts": [
         {"t":0,"den":184.72,"ten":"Mở đầu · bài này học gì"},
         {"t":184.72,"den":363.02,"ten":"Giờ là cách mở hộp"},
@@ -10540,7 +10540,7 @@
         {"t":1077.22,"vi":"Hai trăm luồng của Tomcat, một bean đếm mất lượt truy cập, và CompletableFuture."}
       ]
     },
-    "sb-2-3-thread-executor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-03-thread-executor-8e019386.mp4","durationSec":1211.27,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-3-thread-executor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-03-thread-executor-8e019386.mp4","durationSec":1211.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"71e4d19b6741a4ec","etag":"c974b898d1fc5b68fe91c398bc9cd4e9","kichThuoc":153230567,"giay":1217,"goc":1795028718394,"noiDung":"d76eefc1df67e486"},
       "parts": [
         {"t":0,"den":182.67,"ten":"Mở đầu · bài này học gì"},
         {"t":182.67,"den":272.99,"ten":"Mỗi luồng là một cột stack riêng"},
@@ -10773,7 +10773,7 @@
         {"t":1201.44,"vi":"Một bean đếm mất lượt truy cập, khoá, kiểu atomic, và một vụ mất điện năm 2003."}
       ]
     },
-    "sb-2-4-race-condition": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-04-race-condition-c609a0b5.mp4","durationSec":1312.82,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-4-race-condition": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-04-race-condition-c609a0b5.mp4","durationSec":1312.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"06b80d507722c80d","etag":"ad48007401895c025eb433e8693f4a6d","kichThuoc":170746637,"giay":1318,"goc":1795003576038,"noiDung":"1c035df922dc430e"},
       "parts": [
         {"t":0,"den":157.15,"ten":"Mở đầu · bài này học gì"},
         {"t":157.15,"den":335.26,"ten":"Vì sao lại mất?"},
@@ -11032,7 +11032,7 @@
         {"t":1304.09,"vi":"Một nghìn request chậm xong trong một phẩy ba giây thay vì năm phẩy hai, và cái bẫy pinning."}
       ]
     },
-    "sb-2-5-virtual-threads": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-05-virtual-threads-55d2e882.mp4","durationSec":1247.31,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-5-virtual-threads": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-05-virtual-threads-55d2e882.mp4","durationSec":1247.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e83ffb9eb27a969d","etag":"5ddc70a171d63e68128444fb92f90359","kichThuoc":186048343,"giay":1253,"goc":1796674723437,"noiDung":"7fda4d77ae6d571b"},
       "parts": [
         {"t":0,"den":87.21,"ten":"Mở đầu · bài này học gì"},
         {"t":87.21,"den":263.46,"ten":"Quay lại nhà hàng của bài 2.3"},
@@ -11262,7 +11262,7 @@
         {"t":1232.31,"vi":"Bài sau: JVM và bộ gom rác. Heap, khoảng dừng của Serial, G1, ZGC, và vì sao container bị giết dù không có OutOfMemoryError."}
       ]
     },
-    "sb-2-6-jvm-gc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-06-jvm-gc-0b77a4d9.mp4","durationSec":1450.78,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-6-jvm-gc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-06-jvm-gc-0b77a4d9.mp4","durationSec":1450.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3328792310c33ddc","etag":"884e13c04f5f5d96be0fa8bc4c4a3aae","kichThuoc":204066599,"giay":1456,"goc":1795029377355,"noiDung":"dc1d73e290af11b5"},
       "parts": [
         {"t":0,"den":180.93,"ten":"Mở đầu · bài này học gì"},
         {"t":180.93,"den":353.6,"ten":"Bắt đầu với stack"},
@@ -11524,7 +11524,7 @@
         {"t":1439.5,"vi":"Bài sau là lab chương 2: thống kê lượt đặt của LabFlow, dùng hết stream, Optional, bộ đếm đồng thời và virtual thread."}
       ]
     },
-    "sb-2-7-lab-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-07-lab-2-90c153a7.mp4","durationSec":1227.11,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-2-7-lab-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/02-java-hien-dai-2/02-07-lab-2-90c153a7.mp4","durationSec":1227.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3045005b547216e6","etag":"d13602d170de5533d76625a218f31f5b","kichThuoc":155148733,"giay":1232,"goc":1795030469366,"noiDung":"15ebd8049cb19b13"},
       "parts": [
         {"t":0,"den":178.1,"ten":"Mở đầu · bài này học gì"},
         {"t":178.1,"den":352.87,"ten":"Mục một làm sẵn làm mẫu"},
@@ -11767,7 +11767,7 @@
         {"t":1224.17,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-20-1-mongo-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-01-mongo-vi-sao-4b5f67ca.mp4","durationSec":820.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-20-1-mongo-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-01-mongo-vi-sao-4b5f67ca.mp4","durationSec":820.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f9e470f25fc2ea5b","etag":"bcbfa080721bbd6a2a1f9a76ef544401","kichThuoc":79317630,"giay":826,"goc":1795925479929,"noiDung":"4e1de5c59d3379dc"},
       "parts": [
         {"t":0,"den":119.12,"ten":"Ôn nhanh · hôm nay · Vì sao phân biệt trước khi viết mã"},
         {"t":119.12,"den":231.9,"ten":"Hai đánh giá, hai hình dạng"},
@@ -11882,7 +11882,7 @@
         {"t":809.51,"vi":"Bài sau, 20.2: ta sẽ dùng record của Spring làm schema trong mã với Spring Data MongoDB. Hẹn gặp bạn."}
       ]
     },
-    "sb-20-2-spring-data-mongo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-02-spring-data-mongo-fdda3872.mp4","durationSec":991.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-20-2-spring-data-mongo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-02-spring-data-mongo-fdda3872.mp4","durationSec":991.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"43691c5b6394ae34","etag":"e2a4bfb2a69a4bfbc8e01947632aef02","kichThuoc":110121134,"giay":996,"goc":1795927433322,"noiDung":"315d6f844791c2fd"},
       "parts": [
         {"t":0,"den":81.88,"ten":"Ôn nhanh · hôm nay · Giống JPA — và bốn khác biệt nguy hiểm"},
         {"t":81.88,"den":171.65,"ten":"Đời thường: cuốn sổ đếm phiếu của CLB"},
@@ -12007,7 +12007,7 @@
         {"t":979.25,"vi":"Bạn kéo xuống phần Thực hành ngay dưới video, chạy đủ bốn bước với năm mươi request song song rồi hẵng sang bài 20.3 nhé. Hẹn gặp bạn."}
       ]
     },
-    "sb-20-3-mongo-query-index": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-03-mongo-query-index-4b9dcd67.mp4","durationSec":970.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-20-3-mongo-query-index": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-03-mongo-query-index-4b9dcd67.mp4","durationSec":970.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f8a1ef3467093e47","etag":"38fd3efcd1231078e55a84f2595e836d","kichThuoc":91769688,"giay":976,"goc":1795937751733,"noiDung":"c97933585c2f6273"},
       "parts": [
         {"t":0,"den":112.32,"ten":"Ôn nhanh · hôm nay · Hai document và hai trăm nghìn document"},
         {"t":112.32,"den":238.66,"ten":"Đọc explain(): một truy vấn, ba lần chạy"},
@@ -12131,7 +12131,7 @@
         {"t":960.72,"vi":"Bài sau, 20.4, ta tiếp tục hoàn thiện chương Spring Data MongoDB với phần thực hành tổng hợp. Hẹn gặp bạn."}
       ]
     },
-    "sb-20-4-mongo-ket-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-04-mongo-ket-hop-15379cde.mp4","durationSec":930.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-20-4-mongo-ket-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-spring-data-mongodb/20-04-mongo-ket-hop-15379cde.mp4","durationSec":930.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e6a8ae21c391746a","etag":"5045e685b4880392ec811367ad66ad35","kichThuoc":111772381,"giay":936,"goc":1795927143091,"noiDung":"61441a5d03a427e0"},
       "parts": [
         {"t":0,"den":82.67,"ten":"Ôn nhanh · hôm nay · Vì sao một ứng dụng dùng hai CSDL?"},
         {"t":82.67,"den":183.73,"ten":"Đời thường: thủ quỹ và thư ký"},
@@ -12257,7 +12257,7 @@
         {"t":920.97,"vi":"Vậy là bạn đã nắm trọn cách ghép MongoDB an toàn cạnh PostgreSQL. Hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "sb-20-5-lab-20": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-mongodb/20-05-lab-20-64392aab.mp4","durationSec":809.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-20-5-lab-20": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/20-mongodb/20-05-lab-20-64392aab.mp4","durationSec":809.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"97e7187e46465435","etag":"bfa2da7622255afd3d0b25149dbae60a","kichThuoc":73685517,"giay":815,"goc":1795928750284,"noiDung":"f563f8508ac8176b"},
       "parts": [
         {"t":0,"den":116.75,"ten":"Ôn nhanh · hôm nay · Bối cảnh LabFlow: hai cơ sở dữ liệu"},
         {"t":116.75,"den":206.84,"ten":"Nhiệm vụ 2: kiểm chéo và unique index"},
@@ -12368,7 +12368,7 @@
         {"t":800.31,"vi":"Xong bài này, bạn mở mục Thực hành và Lab ngay dưới video để tự dựng LabFlow và tự chấm đủ mười điểm nhé."}
       ]
     },
-    "sb-21-1-kien-truc-spa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-01-kien-truc-spa-8b5324d1.mp4","durationSec":977.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-21-1-kien-truc-spa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-01-kien-truc-spa-8b5324d1.mp4","durationSec":977.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b71689bd9aae8d9a","etag":"08f38bff5e7f498b00ef4991d80198c2","kichThuoc":91976576,"giay":983,"goc":1795928513164,"noiDung":"d66c82480df93d88"},
       "parts": [
         {"t":0,"den":89.14,"ten":"Ôn nhanh · hôm nay · Tổng quan: Khi React gọi Spring Boot"},
         {"t":89.14,"den":185.35,"ten":"Origin là gì · Ba mảnh ghép"},
@@ -12497,7 +12497,7 @@
         {"t":965.09,"vi":"Bạn bấm làm ngay phần Thực hành dưới bài giảng này cho vững tay, rồi sang bài 21.2 về xác thực SPA và cookie refresh. Hẹn gặp bạn."}
       ]
     },
-    "sb-21-2-jwt-refresh-cookie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-02-jwt-refresh-cookie-44e6e925.mp4","durationSec":956.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-21-2-jwt-refresh-cookie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-02-jwt-refresh-cookie-44e6e925.mp4","durationSec":956.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"81eaed25f64b9119","etag":"48d497a7d0035a447059c43dd6457d81","kichThuoc":100993062,"giay":962,"goc":1795926057505,"noiDung":"c6a489e0815be170"},
       "parts": [
         {"t":0,"den":123.87,"ten":"Ôn nhanh · hôm nay"},
         {"t":123.87,"den":239.31,"ten":"Hợp đồng phía server: AuthController"},
@@ -12616,7 +12616,7 @@
         {"t":945.54,"vi":"Hẹn gặp bạn ở bài tiếp theo của Chương 21, bài 21.4 sẽ thử cờ Secure trên HTTP thường. Chào bạn."}
       ]
     },
-    "sb-21-3-cors-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-03-cors-loi-af9ae163.mp4","durationSec":1040.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-21-3-cors-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-03-cors-loi-af9ae163.mp4","durationSec":1040.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"45338b83a4fbb67a","etag":"0bade08393b714ef6e65e756e540856c","kichThuoc":106522412,"giay":1046,"goc":1795928250082,"noiDung":"44eeba38c2541d38"},
       "parts": [
         {"t":0,"den":112.4,"ten":"Ôn nhanh · hôm nay · Đời thường: tờ khai và lễ tân"},
         {"t":112.4,"den":255.12,"ten":"Một kiểu lỗi chung: ApiError"},
@@ -12752,7 +12752,7 @@
         {"t":1032.24,"vi":"Học xong rồi, bạn làm phần Thực hành ngay dưới bài giảng cho chắc, rồi hẹn gặp ở bài sau nhé."}
       ]
     },
-    "sb-21-4-deploy-spa-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-04-deploy-spa-api-34137b6f.mp4","durationSec":1188.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-21-4-deploy-spa-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-react-spring-boot/21-04-deploy-spa-api-34137b6f.mp4","durationSec":1188.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aca72d234f7de71e","etag":"2b1050b2b9c3327dee35893a02b88ade","kichThuoc":136104980,"giay":1194,"goc":1795929585863,"noiDung":"a077bfd38179658f"},
       "parts": [
         {"t":0,"den":89.55,"ten":"Ôn nhanh · hôm nay · Bức tranh lớn: quầy lễ tân"},
         {"t":89.55,"den":200.12,"ten":"Tổng quan kiến trúc một origin"},
@@ -12903,7 +12903,7 @@
         {"t":1179.2,"vi":"Chúc bạn triển khai dự án React cùng API Spring thật suôn sẻ. Hẹn gặp bạn ở bài học tiếp theo."}
       ]
     },
-    "sb-21-5-lab-21": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-ket-noi-react-va-trien-khai/21-05-lab-21-e84e7943.mp4","durationSec":975.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-21-5-lab-21": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/21-ket-noi-react-va-trien-khai/21-05-lab-21-e84e7943.mp4","durationSec":975.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9958b4cdbc081b9e","etag":"b46ee6738aa05d509fb4804538e85cf7","kichThuoc":97825425,"giay":980,"goc":1795927113225,"noiDung":"0be1b739e3b5fbb0"},
       "parts": [
         {"t":0,"den":132.96,"ten":"Ôn nhanh · hôm nay"},
         {"t":132.96,"den":243.72,"ten":"Nhiệm vụ 1: Vite proxy và module api chấm js"},
@@ -13023,7 +13023,7 @@
         {"t":964.84,"vi":"Giờ bạn bấm vào phần Thực hành ngay dưới video để làm đủ sáu nhiệm vụ, tự chấm điểm mười, rồi sang bài sau nhé."}
       ]
     },
-    "sb-3-1-ioc-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-01-ioc-container-23f10eb1.mp4","durationSec":1172.16,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-1-ioc-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-01-ioc-container-23f10eb1.mp4","durationSec":1172.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"eb746a949e5d1b03","etag":"97edfa0645e4550c999027f7a9abe5b7","kichThuoc":161306821,"giay":1177,"goc":1795047944530,"noiDung":"6093fe90a7d4cf77"},
       "parts": [
         {"t":0,"den":179.97,"ten":"Mở đầu · bài này học gì"},
         {"t":179.97,"den":352.16,"ten":"Bài viết năm 2004 của Martin Fowler đặt…"},
@@ -13244,7 +13244,7 @@
         {"t":1162.2,"vi":"Bài sau: tiêm qua constructor hay qua field, hai ứng viên cho một chỗ, và vòng phụ thuộc chạy thật."}
       ]
     },
-    "sb-3-2-dependency-injection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-02-dependency-injection-04621a32.mp4","durationSec":1139.67,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-2-dependency-injection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-02-dependency-injection-04621a32.mp4","durationSec":1139.67,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e72294ce6d81ded1","etag":"5d60b6640bee84798a2faf20066dec8e","kichThuoc":154272051,"giay":1145,"goc":1795048693449,"noiDung":"9f6e29917463cb58"},
       "parts": [
         {"t":0,"den":177.14,"ten":"Mở đầu · bài này học gì"},
         {"t":177.14,"den":355.71,"ten":"Juergen Hoeller, người dẫn dắt Spring Framework, nhấn…"},
@@ -13458,7 +13458,7 @@
         {"t":1129.1,"vi":"Bài sau: bốn stereotype Component, Service, Repository, Controller, và mỗi cái thật sự thêm gì."}
       ]
     },
-    "sb-3-3-stereotype": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-03-stereotype-6c277a14.mp4","durationSec":1331.58,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-3-stereotype": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-03-stereotype-6c277a14.mp4","durationSec":1331.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"167a1bd743f8ea3d","etag":"9c55234e19c751d916ec8b5d94dfc8c1","kichThuoc":190080551,"giay":1337,"goc":1795054015243,"noiDung":"48b4ccc1ecc25e91"},
       "parts": [
         {"t":0,"den":183.64,"ten":"Mở đầu · bài này học gì"},
         {"t":183.64,"den":362.9,"ten":"Dòng đầu output là bằng chứng"},
@@ -13705,7 +13705,7 @@
         {"t":1320.7,"vi":"Bài sau: vòng đời bean và scope, từ constructor tới lúc huỷ, và singleton làm lộ dữ liệu giữa người dùng."}
       ]
     },
-    "sb-3-4-bean-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-04-bean-lifecycle-7e031c45.mp4","durationSec":1341.65,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-4-bean-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-04-bean-lifecycle-7e031c45.mp4","durationSec":1341.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"440537dfe0aac51f","etag":"a4eb76aa9d218ca7dfb53d74c97adbad","kichThuoc":183830350,"giay":1347,"goc":1795052715635,"noiDung":"35c47863b54375d7"},
       "parts": [
         {"t":0,"den":144.55,"ten":"Mở đầu · bài này học gì"},
         {"t":144.55,"den":250.13,"ten":"Bước một là constructor"},
@@ -13954,7 +13954,7 @@
         {"t":1330.04,"vi":"Bài sau: proxy và AOP. Transactional thật sự chạy thế nào, và bốn cái bẫy làm nó âm thầm không làm gì."}
       ]
     },
-    "sb-3-5-proxy-aop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-05-proxy-aop-91d61462.mp4","durationSec":1383.78,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-5-proxy-aop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-05-proxy-aop-91d61462.mp4","durationSec":1383.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5d867cf166981bf9","etag":"4dcc46b4e12dca559b9c48c40df65290","kichThuoc":205247719,"giay":1389,"goc":1795051268306,"noiDung":"cb79a781ac483603"},
       "parts": [
         {"t":0,"den":130.34,"ten":"Mở đầu · bài này học gì"},
         {"t":130.34,"den":308.28,"ten":"Chạy thật. Dòng đầu tiên: class của svc…"},
@@ -14208,7 +14208,7 @@
         {"t":1376.62,"vi":"Spring Boot quyết định tạo bean nào ra sao, và cách tự viết một starter."}
       ]
     },
-    "sb-3-6-auto-configuration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-06-auto-configuration-8f4ccffa.mp4","durationSec":1294.71,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-6-auto-configuration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-06-auto-configuration-8f4ccffa.mp4","durationSec":1294.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"14d0d529e9f6f119","etag":"ea91f4f864e0ebe4da2204532379f024","kichThuoc":190214583,"giay":1300,"goc":1795049581313,"noiDung":"a58291b97fd5f390"},
       "parts": [
         {"t":0,"den":179.74,"ten":"Mở đầu · bài này học gì"},
         {"t":179.74,"den":355.47,"ten":"EnableAutoConfiguration. Nó nạp mọi class liệt kê trong…"},
@@ -14437,7 +14437,7 @@
         {"t":1287.11,"vi":"Giá trị đến từ đâu, theo thứ tự nào, và bí mật không được nằm trong git."}
       ]
     },
-    "sb-3-7-profile-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-07-profile-config-45d9cfcb.mp4","durationSec":1227.43,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-7-profile-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-07-profile-config-45d9cfcb.mp4","durationSec":1227.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d2ede4238b21939c","etag":"9cd552f172dba96656f2ec8ef97968f5","kichThuoc":179623319,"giay":1233,"goc":1795049573405,"noiDung":"5a269538a9d2cd2c"},
       "parts": [
         {"t":0,"den":180.02,"ten":"Mở đầu · bài này học gì"},
         {"t":180.02,"den":291.38,"ten":"Tên tệp theo mẫu"},
@@ -14676,7 +14676,7 @@
         {"t":1217.46,"vi":"Bài sau: lab chương ba. Ta dựng lõi LabFlow bằng mọi thứ của chương, rồi luyện câu phỏng vấn."}
       ]
     },
-    "sb-3-8-lab-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-08-lab-3-9b156993.mp4","durationSec":1343.42,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-3-8-lab-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/03-loi-spring/03-08-lab-3-9b156993.mp4","durationSec":1343.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"268a1c95623fa5b8","etag":"1cd259dcddb4a2b28291aba63d17fddd","kichThuoc":200029976,"giay":1349,"goc":1795051251463,"noiDung":"46a3be136f0d3fb8"},
       "parts": [
         {"t":0,"den":180.3,"ten":"Mở đầu · bài này học gì"},
         {"t":180.3,"den":259.2,"ten":"Mục tiêu là sáu trên sáu"},
@@ -14924,7 +14924,7 @@
         {"t":1333.93,"vi":"Tiếp theo: làm quiz 3.9, rồi sang chương bốn, viết REST controller. Hẹn gặp bạn."}
       ]
     },
-    "sb-4-1-restcontroller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-01-restcontroller-537cb66c.mp4","durationSec":1317.81,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-4-1-restcontroller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-01-restcontroller-537cb66c.mp4","durationSec":1317.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b968d81a8e266743","etag":"6a866f5a988ac8d3116fe159d5c18871","kichThuoc":182184895,"giay":1323,"goc":1795102493114,"noiDung":"e529a8f1c7ce14ea"},
       "parts": [
         {"t":0,"den":182.37,"ten":"Mở đầu · bài này học gì"},
         {"t":182.37,"den":359.91,"ten":"RequestMapping labs ở đầu class là tiền tố…"},
@@ -15157,7 +15157,7 @@
         {"t":1306.9,"vi":"Bài sau: DTO. Vì sao trả thẳng entity ra JSON làm lộ dữ liệu, và mapper sửa thế nào."}
       ]
     },
-    "sb-4-2-dto": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-02-dto-6fcf5ed7.mp4","durationSec":1256.07,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-4-2-dto": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-02-dto-6fcf5ed7.mp4","durationSec":1256.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0966752ef7632138","etag":"e8d0dfd96742133b6549b021897a6ce3","kichThuoc":172293598,"giay":1261,"goc":1795105390169,"noiDung":"fb0e517e6d316e2d"},
       "parts": [
         {"t":0,"den":180.58,"ten":"Mở đầu · bài này học gì"},
         {"t":180.58,"den":358.82,"ten":"Mỗi vòng thêm ba tầng lồng nhau"},
@@ -15382,7 +15382,7 @@
         {"t":1246.09,"vi":"Jackson đọc body thế nào, các lỗi 415, 400, 406, và chuyện múi giờ."}
       ]
     },
-    "sb-4-3-requestbody": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-03-requestbody-b1f7aaaa.mp4","durationSec":1426.62,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-4-3-requestbody": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-03-requestbody-b1f7aaaa.mp4","durationSec":1426.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0dfb2f9071e95887","etag":"02338a06a571fcb548545b2d67ba02c6","kichThuoc":201985032,"giay":1432,"goc":1795106432805,"noiDung":"25b680aae8ee5ac7"},
       "parts": [
         {"t":0,"den":182.23,"ten":"Mở đầu · bài này học gì"},
         {"t":182.23,"den":357.06,"ten":"Output thật: startAt là LocalDateTime"},
@@ -15642,7 +15642,7 @@
         {"t":1416,"vi":"Bài sau: đường đi của request qua DispatcherServlet, filter và interceptor, kèm filter trả 413."}
       ]
     },
-    "sb-4-4-dispatcher-servlet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-04-dispatcher-servlet-740c62c6.mp4","durationSec":1520.52,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-4-4-dispatcher-servlet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-04-dispatcher-servlet-740c62c6.mp4","durationSec":1520.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"20d127993d78147f","etag":"6f9b3f14adb40588c368c2efb42da086","kichThuoc":262297422,"giay":1526,"goc":1795101580785,"noiDung":"d464bcc1853cfff7"},
       "parts": [
         {"t":0,"den":179.63,"ten":"Mở đầu · bài này học gì"},
         {"t":179.63,"den":359.54,"ten":"Người gọi HandlerAdapter là DispatcherServlet, trong hàm doDispatch"},
@@ -15909,7 +15909,7 @@
         {"t":1509.72,"vi":"Bài sau: thiết kế REST bền, với mã trạng thái, Location, phân trang, và idempotency."}
       ]
     },
-    "sb-4-5-thiet-ke-rest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-05-thiet-ke-rest-8b1ef8bf.mp4","durationSec":1464,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-4-5-thiet-ke-rest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-05-thiet-ke-rest-8b1ef8bf.mp4","durationSec":1464,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c2e2cc7cb1e457f3","etag":"c72dd46de213913ed28a5f373ff1eaec","kichThuoc":263251414,"giay":1469,"goc":1795102648339,"noiDung":"0965ba78222bfc25"},
       "parts": [
         {"t":0,"den":184.88,"ten":"Mở đầu · bài này học gì"},
         {"t":184.88,"den":326.29,"ten":"Xoá được thì 204"},
@@ -16173,7 +16173,7 @@
         {"t":1454.33,"vi":"Bài sau là Lab chương 4: dựng API đặt lịch LabFlow với mọi thứ của chương, chấm bằng script."}
       ]
     },
-    "sb-4-6-lab-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-06-lab-4-72cb3a8e.mp4","durationSec":1386.76,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-4-6-lab-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/04-rest-controller/04-06-lab-4-72cb3a8e.mp4","durationSec":1386.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e3cc4b9b6632aa93","etag":"7b15e72721d9b4b15a883eb4951a6872","kichThuoc":230421212,"giay":1392,"goc":1795103027043,"noiDung":"78075c4b09ff884d"},
       "parts": [
         {"t":0,"den":181.97,"ten":"Mở đầu · bài này học gì"},
         {"t":181.97,"den":310.15,"ten":"Hôm nay không trên tám"},
@@ -16407,7 +16407,7 @@
         {"t":1383.84,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-5-1-bean-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-01-bean-validation-6e5be2c8.mp4","durationSec":1537.25,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-5-1-bean-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-01-bean-validation-6e5be2c8.mp4","durationSec":1537.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"eee637c2bbfc8d36","etag":"bf00e8513fe5c78834a66425d3b09114","kichThuoc":230010942,"giay":1543,"goc":1795105724839,"noiDung":"3919faf6a75687a4"},
       "parts": [
         {"t":0,"den":103.26,"ten":"Mở đầu · bài này học gì"},
         {"t":103.26,"den":263.92,"ten":"Trước khi chuyển phiếu vào trong"},
@@ -16692,7 +16692,7 @@
         {"t":1528.21,"vi":"Bài sau: xử lý lỗi tập trung với ProblemDetail, một định dạng lỗi cho cả API."}
       ]
     },
-    "sb-5-2-exception-handler-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-02-problem-detail-090b0398.mp4","durationSec":1627.22,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-5-2-exception-handler-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-02-problem-detail-090b0398.mp4","durationSec":1627.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8bc3af25f8ddf383","etag":"6d3fa646ab800d11549daa80bc5ed155","kichThuoc":259415572,"giay":1632,"goc":1795112253670,"noiDung":"8b22bb502dac829b"},
       "parts": [
         {"t":0,"den":179.18,"ten":"Mở đầu · bài này học gì"},
         {"t":179.18,"den":357.66,"ten":"Controller trong gói v52 tạo lab và lượt…"},
@@ -16977,7 +16977,7 @@
         {"t":1617.09,"vi":"Bài sau: validator tuỳ biến, luật liên trường, và lỗ hổng tiêm biểu thức năm 2020."}
       ]
     },
-    "sb-5-3-custom-validator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-03-custom-validator-dbe23c95.mp4","durationSec":1497.46,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-5-3-custom-validator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-03-custom-validator-dbe23c95.mp4","durationSec":1497.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"21f71141ca4cb4ba","etag":"c850df5ebca95bfc16f1bec16b14d1a9","kichThuoc":247050793,"giay":1503,"goc":1795106990938,"noiDung":"f95ff5fec5e89bde"},
       "parts": [
         {"t":0,"den":183.49,"ten":"Mở đầu · bài này học gì"},
         {"t":183.49,"den":363.15,"ten":"Target nói nó được đặt ở đâu"},
@@ -17239,7 +17239,7 @@
         {"t":1487.59,"vi":"Bài sau: tạo mới hay cập nhật, dùng validation group hay tách DTO, và làm PATCH cho đúng."}
       ]
     },
-    "sb-5-4-validation-group": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-04-validation-group-ac4c8fb9.mp4","durationSec":1448.63,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-5-4-validation-group": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-04-validation-group-ac4c8fb9.mp4","durationSec":1448.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f479484993b6713b","etag":"4cf487152ba5dd0f84c2afe838645517","kichThuoc":211130865,"giay":1454,"goc":1795107388708,"noiDung":"47eff3632cbb90b6"},
       "parts": [
         {"t":0,"den":180.27,"ten":"Mở đầu · bài này học gì"},
         {"t":180.27,"den":293.83,"ten":"Cách một. Group chỉ là interface rỗng"},
@@ -17505,7 +17505,7 @@
         {"t":1439.06,"vi":"Bài sau: Lab chương 5, validate và xử lý lỗi từ đầu tới cuối, có bộ chấm tự động."}
       ]
     },
-    "sb-5-5-lab-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-05-lab-5-7af6a69f.mp4","durationSec":1417.46,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-5-5-lab-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/05-validation-loi/05-05-lab-5-7af6a69f.mp4","durationSec":1417.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"11db1a3dc1e48cd3","etag":"91044186f2f75e9c63b4993e940dcae0","kichThuoc":234899103,"giay":1423,"goc":1795110910450,"noiDung":"02a7ffa274938779"},
       "parts": [
         {"t":0,"den":179.53,"ten":"Mở đầu · bài này học gì"},
         {"t":179.53,"den":309.53,"ten":"Hợp đồng. Mã sinh viên có dạng SE180123:…"},
@@ -17753,7 +17753,7 @@
         {"t":1414.54,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-6-1-entity-repository": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-01-entity-repository-0b5199ea.mp4","durationSec":1606.62,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-6-1-entity-repository": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-01-entity-repository-0b5199ea.mp4","durationSec":1606.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"82458d66b75b9c6a","etag":"d0f0d391d21e60eec72e08bf19e90a28","kichThuoc":252667610,"giay":1612,"goc":1795135269028,"noiDung":"d8c32478c193015a"},
       "parts": [
         {"t":0,"den":139.67,"ten":"Mở đầu · bài này học gì"},
         {"t":139.67,"den":313.57,"ten":"Một hình ảnh đời thường để giữ trong…"},
@@ -18034,7 +18034,7 @@
         {"t":1603.6,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-6-2-persistence-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-02-persistence-context-fc5b0796.mp4","durationSec":1269.22,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-6-2-persistence-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-02-persistence-context-fc5b0796.mp4","durationSec":1269.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4200a1519c812fd6","etag":"8d487537cef7736523c17a633350b3b4","kichThuoc":208253207,"giay":1274,"goc":1795135914227,"noiDung":"f99978756f37c27d"},
       "parts": [
         {"t":0,"den":181.29,"ten":"Mở đầu · bài này học gì"},
         {"t":181.29,"den":358.97,"ten":"Có nhiều đường vào managed"},
@@ -18283,7 +18283,7 @@
         {"t":1266.32,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-6-3-quan-he-jpa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-03-quan-he-jpa-29b1cea6.mp4","durationSec":1339.89,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-6-3-quan-he-jpa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-03-quan-he-jpa-29b1cea6.mp4","durationSec":1339.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fcd6edb2dd43cd5a","etag":"3400249b16e47892c81d78f06b95b4e8","kichThuoc":226961868,"giay":1345,"goc":1795144533592,"noiDung":"549003854e697014"},
       "parts": [
         {"t":0,"den":180.75,"ten":"Mở đầu · bài này học gì"},
         {"t":180.75,"den":260.2,"ten":"OneToMany với mappedBy bằng lab"},
@@ -18531,7 +18531,7 @@
         {"t":1336.93,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-6-4-jpql-query": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-04-jpql-query-5ef508c7.mp4","durationSec":1268.16,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-6-4-jpql-query": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-04-jpql-query-5ef508c7.mp4","durationSec":1268.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e2ee55f4fb37b817","etag":"cd6783bfab938f02ba21ae07c0ad0b3c","kichThuoc":222683431,"giay":1273,"goc":1795142596854,"noiDung":"fb1ee2f4b5383ad4"},
       "parts": [
         {"t":0,"den":182.72,"ten":"Mở đầu · bài này học gì"},
         {"t":182.72,"den":362.14,"ten":"Phương thức thứ hai trả record BookingRow bằng…"},
@@ -18765,7 +18765,7 @@
         {"t":1265.16,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-6-5-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-05-transaction-ef502fe0.mp4","durationSec":1161.42,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-6-5-transaction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-05-transaction-ef502fe0.mp4","durationSec":1161.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9edc18c519815d6b","etag":"b8380d02fa26460df509d28403b4a384","kichThuoc":201958755,"giay":1167,"goc":1795143707210,"noiDung":"b0a2ebcc6f16d8f2"},
       "parts": [
         {"t":0,"den":182.83,"ten":"Mở đầu · bài này học gì"},
         {"t":182.83,"den":360.46,"ten":"DatCapChecked ném một checked exception"},
@@ -18987,7 +18987,7 @@
         {"t":1158.43,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-6-6-lab-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-06-lab-6-0a376797.mp4","durationSec":896.83,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-6-6-lab-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/06-jpa-postgresql/06-06-lab-6-0a376797.mp4","durationSec":896.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"53a3564a5b11ecd3","etag":"37f570d99c7bebc0b7efbc4145b8e41b","kichThuoc":146959841,"giay":902,"goc":1795142008940,"noiDung":"f8b27d5d48bc0eba"},
       "parts": [
         {"t":0,"den":83.22,"ten":"Mở đầu · bài này học gì"},
         {"t":83.22,"den":261.49,"ten":"Cuối cùng là năm câu trả lời phỏng…"},
@@ -19148,7 +19148,7 @@
         {"t":893.86,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-7-1-n-cong-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-01-n-cong-1-c04210bd.mp4","durationSec":1241.7,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-7-1-n-cong-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-01-n-cong-1-c04210bd.mp4","durationSec":1241.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"321044ee9b9e78b2","etag":"666fc805683d72bf9324e9311e1d6f5c","kichThuoc":212482255,"giay":1247,"goc":1795156917094,"noiDung":"065df35bb4550c32"},
       "parts": [
         {"t":0,"den":182.43,"ten":"Mở đầu · bài này học gì"},
         {"t":182.43,"den":360.87,"ten":"Bài 6.3 đã cho thấy vì sao phải…"},
@@ -19378,7 +19378,7 @@
         {"t":1238.75,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-7-2-lazy-eager": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-02-lazy-eager-c66f577e.mp4","durationSec":1069.81,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-7-2-lazy-eager": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-02-lazy-eager-c66f577e.mp4","durationSec":1069.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3d096a6ca192c84c","etag":"4e9ccc3db56e4352d1f62302e2bfcffc","kichThuoc":172239563,"giay":1075,"goc":1795164226705,"noiDung":"6a367b400d4c7ce6"},
       "parts": [
         {"t":0,"den":181.16,"ten":"Mở đầu · bài này học gì"},
         {"t":181.16,"den":361.11,"ten":"Phần lớn các nhóm đặt mọi quan hệ…"},
@@ -19571,7 +19571,7 @@
         {"t":1066.77,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-7-3-propagation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-03-propagation-50239ee0.mp4","durationSec":1000.98,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-7-3-propagation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-03-propagation-50239ee0.mp4","durationSec":1000.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"86b14cb176451681","etag":"ff0b0060e663106036f559fcd5c1e208","kichThuoc":163995232,"giay":1006,"goc":1795161060624,"noiDung":"1326c2a7e9855616"},
       "parts": [
         {"t":0,"den":179.44,"ten":"Mở đầu · bài này học gì"},
         {"t":179.44,"den":358.78,"ten":"Nhật ký nằm ở một bean riêng"},
@@ -19744,7 +19744,7 @@
         {"t":997.97,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-7-4-isolation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-04-isolation-468b805f.mp4","durationSec":984.27,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-7-4-isolation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-04-isolation-468b805f.mp4","durationSec":984.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9bb32d79fadda689","etag":"fab0ebe8b259e73a3b95e4b5a1126f4f","kichThuoc":168153821,"giay":990,"goc":1795160328151,"noiDung":"8a0544d3dd45e259"},
       "parts": [
         {"t":0,"den":120.71,"ten":"Mở đầu · bài này học gì"},
         {"t":120.71,"den":299.1,"ten":"Câu hỏi của bài"},
@@ -19920,7 +19920,7 @@
         {"t":981.31,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-7-5-khoa-lac-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-05-khoa-lac-quan-ae82b5ee.mp4","durationSec":1075.12,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-7-5-khoa-lac-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-05-khoa-lac-quan-ae82b5ee.mp4","durationSec":1075.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ff1a4d00a92a47dd","etag":"ca092a0fadb97c3f9c359c4cb60d6dc2","kichThuoc":179938729,"giay":1080,"goc":1795159491611,"noiDung":"28a3055609d4286f"},
       "parts": [
         {"t":0,"den":182.48,"ten":"Mở đầu · bài này học gì"},
         {"t":182.48,"den":360.03,"ten":"Cách ba: entity WalletV có cột Version"},
@@ -20115,7 +20115,7 @@
         {"t":1072.12,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-7-6-lab-7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-06-lab-7-4f1ee876.mp4","durationSec":795.89,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-7-6-lab-7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/07-jpa-chuyen-sau/07-06-lab-7-4f1ee876.mp4","durationSec":795.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"612675670f28a11d","etag":"da7198c9f02c06a2d47a0e3022649b9f","kichThuoc":128179128,"giay":801,"goc":1795158341952,"noiDung":"5f6af66196806099"},
       "parts": [
         {"t":0,"den":180.46,"ten":"Mở đầu · bài này học gì"},
         {"t":180.46,"den":358.39,"ten":"Mọi 409 là problem json"},
@@ -20253,7 +20253,7 @@
         {"t":792.95,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-8-1-vi-sao-flyway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-01-vi-sao-flyway-26227a51.mp4","durationSec":998.21,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-8-1-vi-sao-flyway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-01-vi-sao-flyway-26227a51.mp4","durationSec":998.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2582c0cf5b0c5178","etag":"6d18354905e83e2935d140ce36344541","kichThuoc":168886061,"giay":1003,"goc":1795161056177,"noiDung":"937201ee0e2ac6f1"},
       "parts": [
         {"t":0,"den":175.88,"ten":"Mở đầu · bài này học gì"},
         {"t":175.88,"den":355.8,"ten":"Hibernate tạo bảng"},
@@ -20423,7 +20423,7 @@
         {"t":995.19,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-8-2-viet-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-02-viet-migration-ca915408.mp4","durationSec":924.41,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-8-2-viet-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-02-viet-migration-ca915408.mp4","durationSec":924.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25f9a4917ef2aed4","etag":"feeac373ee75ccfa15da4c39b7dfda96","kichThuoc":154977380,"giay":930,"goc":1795163962024,"noiDung":"56829018eb61f265"},
       "parts": [
         {"t":0,"den":85.71,"ten":"Mở đầu · bài này học gì"},
         {"t":85.71,"den":258.38,"ten":"Quay lại tập phiếu công việc"},
@@ -20598,7 +20598,7 @@
         {"t":915.18,"vi":"Bài sau, 8.3: nạp dữ liệu tham chiếu ban đầu, và migration lặp lại. Hẹn gặp bạn."}
       ]
     },
-    "sb-8-3-seed-data": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-03-seed-data-18082247.mp4","durationSec":1010.99,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-8-3-seed-data": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-03-seed-data-18082247.mp4","durationSec":1010.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9dab148f1afe9efc","etag":"5f3d76145f819e548004f173ef284c18","kichThuoc":168298249,"giay":1016,"goc":1795164893099,"noiDung":"b76e2329c224e7e4"},
       "parts": [
         {"t":0,"den":180.41,"ten":"Mở đầu · bài này học gì"},
         {"t":180.41,"den":327.27,"ten":"Câu chèn trần sẽ nổ lỗi trùng khoá"},
@@ -20784,7 +20784,7 @@
         {"t":1007.96,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-8-4-flyway-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-04-flyway-ci-100a37a0.mp4","durationSec":1200.61,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-8-4-flyway-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-04-flyway-ci-100a37a0.mp4","durationSec":1200.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3abd11377a4b6bdf","etag":"66f7433a0adb3b9ffb314d0180a842c6","kichThuoc":203495694,"giay":1206,"goc":1795164447389,"noiDung":"de72e48ea318d221"},
       "parts": [
         {"t":0,"den":182.01,"ten":"Mở đầu · bài này học gì"},
         {"t":182.01,"den":257.16,"ten":"Flyway info là lệnh đầu tiên nên chạy…"},
@@ -21004,7 +21004,7 @@
         {"t":1189.88,"vi":"Bài sau, 8.5: lab chương 8, đưa một cơ sở dữ liệu production chưa có lịch sử vào Flyway. Hẹn gặp bạn."}
       ]
     },
-    "sb-8-5-lab-8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-05-lab-8-84685484.mp4","durationSec":742.32,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-8-5-lab-8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/08-flyway/08-05-lab-8-84685484.mp4","durationSec":742.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"039afbfc19f26d83","etag":"c82790dce964dc06a51ffe42d07a4ac4","kichThuoc":112095528,"giay":748,"goc":1795166600993,"noiDung":"f01bb14768c32c1e"},
       "parts": [
         {"t":0,"den":181.84,"ten":"Mở đầu · bài này học gì"},
         {"t":181.84,"den":359.9,"ten":"Cái thứ hai là bản sao production cũ"},
@@ -21132,7 +21132,7 @@
         {"t":732.12,"vi":"Hết chương 8. Chương 9: Spring Security và JWT, bắt đầu từ chuỗi filter. Hẹn gặp bạn."}
       ]
     },
-    "sb-9-1-security-filter-chain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-01-security-filter-chain-b1f4cc26.mp4","durationSec":1352.03,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-9-1-security-filter-chain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-01-security-filter-chain-b1f4cc26.mp4","durationSec":1352.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6b0d41647a121857","etag":"a5a4cc69e3b7104d0c063c4096698e60","kichThuoc":242220300,"giay":1357,"goc":1795170053986,"noiDung":"560a9b20e290eadd"},
       "parts": [
         {"t":0,"den":181.59,"ten":"Mở đầu · bài này học gì"},
         {"t":181.59,"den":360.63,"ten":"Không cấu hình gì thêm"},
@@ -21380,7 +21380,7 @@
         {"t":1349,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-9-2-password-encoder": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-02-password-encoder-8064125c.mp4","durationSec":1057.51,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-9-2-password-encoder": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-02-password-encoder-8064125c.mp4","durationSec":1057.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"097add7fc7f1053d","etag":"6ce15b75290ac8f15376b41b50c2bf00","kichThuoc":174450737,"giay":1063,"goc":1795191909211,"noiDung":"e69717b87a700a64"},
       "parts": [
         {"t":0,"den":184.75,"ten":"Mở đầu · bài này học gì"},
         {"t":184.75,"den":272.11,"ten":"Cost mười hai, hai trăm bốn mươi"},
@@ -21566,7 +21566,7 @@
         {"t":1054.59,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-9-3-dang-nhap-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-03-dang-nhap-jwt-01f7f61a.mp4","durationSec":1116.37,"nguonCau":"srt","nguonPhan":"cau",
+    "sb-9-3-dang-nhap-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-03-dang-nhap-jwt-01f7f61a.mp4","durationSec":1116.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"da61acc688bbf3cb","etag":"35d66729d12c012281df556ff7e5cf0d","kichThuoc":189573634,"giay":1122,"goc":1795192986038,"noiDung":"0ba486793a79e58f"},
       "parts": [
         {"t":0,"den":181.98,"ten":"Mở đầu · bài này học gì"},
         {"t":181.98,"den":358.66,"ten":"Mass assignment còn quay lại ở bài 10.1"},
@@ -21766,7 +21766,7 @@
         {"t":1113.46,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "sb-9-4-jwt-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-04-jwt-filter-ce246b52.mp4","durationSec":1130.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-9-4-jwt-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-04-jwt-filter-ce246b52.mp4","durationSec":1130.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e0a33e61b988536c","etag":"e9ce4bb600e84c25ba04984fee5298eb","kichThuoc":116635345,"giay":1136,"goc":1795708827331,"noiDung":"eef80470aa38a21b"},
       "parts": [
         {"t":0,"den":113.88,"ten":"Ôn nhanh · hôm nay · Nửa kia của JWT: resource server"},
         {"t":113.88,"den":209.28,"ten":"Cấu hình SecurityFilterChain"},
@@ -21914,7 +21914,7 @@
         {"t":1121.38,"vi":"Bài sau, 9.5: refresh token xoay vòng và đăng xuất thật sự hoạt động ra sao. Hẹn gặp bạn."}
       ]
     },
-    "sb-9-5-refresh-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-05-refresh-token-267fab06.mp4","durationSec":1170.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-9-5-refresh-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-05-refresh-token-267fab06.mp4","durationSec":1170.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"074d8a670dc8426d","etag":"9fa7b7c73bc5be803df3781ae0a9f244","kichThuoc":129496192,"giay":1176,"goc":1795692940413,"noiDung":"8a02f3a3435352f6"},
       "parts": [
         {"t":0,"den":83.38,"ten":"Ôn nhanh · hôm nay · Bài toán 15 phút hay 7 ngày"},
         {"t":83.38,"den":182.58,"ten":"Đời thường: vé ngày và thẻ hội viên bị cắt đôi"},
@@ -22078,7 +22078,7 @@
         {"t":1160.92,"vi":"Bài sau, 9.6: vai trò và phân quyền cấp phương thức với Spring Security. Hẹn gặp bạn ở bài tới."}
       ]
     },
-    "sb-9-6-phan-quyen-role": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-06-phan-quyen-role-94aa7ee8.mp4","durationSec":1009.88,"nguonCau":"srt","nguonPhan":"canh",
+    "sb-9-6-phan-quyen-role": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-06-phan-quyen-role-94aa7ee8.mp4","durationSec":1009.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99301b8bcb25751f","etag":"4447b34387e5a7727b2f03846d5d3b11","kichThuoc":98678138,"giay":1015,"goc":1796481396431,"noiDung":"bbda321d0e01b0b4"},
       "parts": [
         {"t":0,"den":86.49,"ten":"Ôn nhanh · hôm nay · Vì sao luật URL là chưa đủ"},
         {"t":86.49,"den":172.01,"ten":"Đời thường: toà nhà, tầng và tủ đồ"},
@@ -22223,7 +22223,7 @@
         {"t":999.67,"vi":"Bài sau, 9.7: Lab chương 9 tổng hợp toàn bộ bảo mật JWT và câu hỏi phỏng vấn. Hẹn gặp bạn."}
       ]
     },
-    "sb-9-7-lab-9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-07-lab-9-f1c7944e.mp4","durationSec":893.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "sb-9-7-lab-9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/spring-boot/09-security-jwt/09-07-lab-9-f1c7944e.mp4","durationSec":893.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9f3a4c634fc8133e","etag":"298e8c567e8598a1df1cd9f4a2c8ab27","kichThuoc":87327353,"giay":898,"goc":1795710342706,"noiDung":"adaf9f03bd3e9202"},
       "parts": [
         {"t":0,"den":86.55,"ten":"Ôn nhanh · hôm nay · Tình huống: mở cửa LabFlow tuần sau"},
         {"t":86.55,"den":208.73,"ten":"Tổng quan kiến trúc: bốn tầng bảo vệ"},

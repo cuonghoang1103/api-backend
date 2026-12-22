@@ -2,7 +2,7 @@
   "courseSlug": "nginx",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "nginx-0-0-bat-dau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-01-bat-dau-tai-day-1-5ea59a26.mp4","durationSec":454.48,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-0-0-bat-dau-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-01-bat-dau-tai-day-1-5ea59a26.mp4","durationSec":454.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cfbc6d7d547e58b8","etag":"9b4bbd7a55e289659ee27e2b256c5270","kichThuoc":71522051,"giay":460,"goc":1796204507870,"noiDung":"4499f97011632056"},
       "parts": [
         {"t":0,"den":92.72,"ten":"Chào bạn · khoá Nginx · Bài này mang về gì"},
         {"t":92.72,"den":183.61,"ten":"Nginx đứng ở đâu · Reverse proxy trong một câu"},
@@ -77,7 +77,7 @@
         {"t":449.09,"vi":"Bài sau: nền tảng cần biết và cách học khoá này."}
       ]
     },
-    "nginx-0-0-bat-dau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-02-bat-dau-tai-day-2-e7c401cf.mp4","durationSec":431.85,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-0-0-bat-dau-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-02-bat-dau-tai-day-2-e7c401cf.mp4","durationSec":431.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a1b8758c6cfa464","etag":"862ad30f2585d5715d9e2008d949102c","kichThuoc":73810233,"giay":437,"goc":1796204624817,"noiDung":"ec694ff3e91517a1"},
       "parts": [
         {"t":0,"den":86.28,"ten":"Chào bạn · nối từ bài trước · Bài này mang về gì"},
         {"t":86.28,"den":190.69,"ten":"Liên kết chéo · Không cần"},
@@ -151,7 +151,7 @@
         {"t":425.69,"vi":"Bài sau là bài 0.1: Nginx giải bài toán gì."}
       ]
     },
-    "nginx-0-1-bai-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-03-bai-toan-9713e3d9.mp4","durationSec":478.69,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-0-1-bai-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-03-bai-toan-9713e3d9.mp4","durationSec":478.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"07785d45e94f4b43","etag":"7e401f7a03d7991f224b6548e62cdfc5","kichThuoc":75781787,"giay":484,"goc":1796204359544,"noiDung":"06f4bb2f2b8c4f54"},
       "parts": [
         {"t":0,"den":90.68,"ten":"Chào bạn · nối từ bài trước · Bài này mang về gì"},
         {"t":90.68,"den":165.96,"ten":"Một tệp, hai máy chủ · Chạy thật: đo bằng ApacheBench"},
@@ -227,7 +227,7 @@
         {"t":465.96,"vi":"Vì sao một vòng lặp nặng chặn cả máy chủ Node, xem khoá Node.js, bài 2.4. Cách đo cho đúng trước khi kết luận, xem bài 16.1 cùng khoá."}
       ]
     },
-    "nginx-0-2-cai-va-chay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-04-cai-va-chay-426d08fd.mp4","durationSec":512.06,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-0-2-cai-va-chay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-04-cai-va-chay-426d08fd.mp4","durationSec":512.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a2b283dc531ae3f4","etag":"21ffc35e3779ad8e5eb96db17a5e45fc","kichThuoc":95361189,"giay":517,"goc":1796204457508,"noiDung":"ac856ddc080da41f"},
       "parts": [
         {"t":0,"den":89.97,"ten":"Chào bạn · nối từ bài 0.1 · Bài này mang về gì"},
         {"t":89.97,"den":178.7,"ten":"Hai phút để có một máy chủ · Bốn thói quen"},
@@ -321,7 +321,7 @@
         {"t":505.68,"vi":"Bài sau: tệp cấu hình nhỏ nhất, và cách Nginx đọc nó."}
       ]
     },
-    "nginx-0-3-cau-hinh-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-05-cau-hinh-dau-tien-13cded7d.mp4","durationSec":481.61,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-0-3-cau-hinh-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/00-bai-toan-va-ban-dung/00-05-cau-hinh-dau-tien-13cded7d.mp4","durationSec":481.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14f46c7f33bebb55","etag":"b519654910b6b3fa54b63c7e2375e9bb","kichThuoc":83902535,"giay":487,"goc":1796204445419,"noiDung":"16eec30b66b362ed"},
       "parts": [
         {"t":0,"den":87.04,"ten":"Chào bạn · nối từ bài 0.2 · Bài này mang về gì"},
         {"t":87.04,"den":162.68,"ten":"Mười dòng, mỗi dòng một lý do · Một cây ngữ cảnh"},
@@ -408,7 +408,7 @@
         {"t":475.61,"vi":"Chương 1: một request tìm ra khối server thế nào."}
       ]
     },
-    "nginx-1-1-listen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-01-listen-654f56b1.mp4","durationSec":515.32,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-1-1-listen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-01-listen-654f56b1.mp4","durationSec":515.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a0fcb5de8bf80ac","etag":"a41b41d30fb5dc514f11e9dbb771d66d","kichThuoc":87554453,"giay":521,"goc":1796204759384,"noiDung":"2c52b2046ae120fb"},
       "parts": [
         {"t":0,"den":98.73,"ten":"Chào bạn · nối từ Mục 0 · Bài này mang về gì"},
         {"t":98.73,"den":219.4,"ten":"listen khai báo gì · Liên kết chéo"},
@@ -492,7 +492,7 @@
         {"t":509.89,"vi":"Bài sau: server_name, và bốn mức ưu tiên."}
       ]
     },
-    "nginx-1-2-server-name": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-02-server-name-333bb702.mp4","durationSec":404.68,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-1-2-server-name": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-02-server-name-333bb702.mp4","durationSec":404.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"605a7d3cd4ade79e","etag":"e21f771fe6b8d54ea7f6ff010f42e146","kichThuoc":72337087,"giay":410,"goc":1796204710726,"noiDung":"0c9db3819b46e1b9"},
       "parts": [
         {"t":0,"den":83.52,"ten":"Chào bạn · nối từ bài 1.1 · Bài này mang về gì"},
         {"t":83.52,"den":172.25,"ten":"Liên kết chéo · Mô phỏng: bậc thang bốn mức"},
@@ -559,7 +559,7 @@
         {"t":397.65,"vi":"Bài sau: máy chủ mặc định, và cái trang bạn không định công bố."}
       ]
     },
-    "nginx-1-3-may-chu-mac-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-03-may-chu-mac-dinh-d296dfe2.mp4","durationSec":388.41,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-1-3-may-chu-mac-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-03-may-chu-mac-dinh-d296dfe2.mp4","durationSec":388.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a47430d7387e7327","etag":"52a567935090b98c4454b70081681a85","kichThuoc":67218687,"giay":394,"goc":1796204704587,"noiDung":"b89aff0bf7632b4b"},
       "parts": [
         {"t":0,"den":95.83,"ten":"Chào bạn · nối từ bài 1.2 · Bài này mang về gì"},
         {"t":95.83,"den":197.05,"ten":"Ba cổng, ba hành vi · Cổng nào cũng có mặc định"},
@@ -627,7 +627,7 @@
         {"t":382.35,"vi":"Bài sau: header Host là đầu vào của client."}
       ]
     },
-    "nginx-1-4-host-la-dau-vao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-04-host-la-dau-vao-6e532a4d.mp4","durationSec":436.16,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-1-4-host-la-dau-vao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-04-host-la-dau-vao-6e532a4d.mp4","durationSec":436.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d62e21f4ee3fe456","etag":"a1acbe9efe47fda66d9351e8cc841e1d","kichThuoc":72151100,"giay":441,"goc":1796204794451,"noiDung":"2127e04970164f2a"},
       "parts": [
         {"t":0,"den":85.49,"ten":"Chào bạn · nối từ bài 1.3 · Bài này mang về gì"},
         {"t":85.49,"den":175.64,"ten":"Một request, hai Host · Bốn biến, bốn nguồn"},
@@ -700,7 +700,7 @@
         {"t":429.59,"vi":"Bài sau: bố cục ba site, đấu dây từ đầu tới cuối."}
       ]
     },
-    "nginx-1-5-bo-cuc-nhieu-site": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-05-bo-cuc-nhieu-site-aef4b1dd.mp4","durationSec":393.73,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-1-5-bo-cuc-nhieu-site": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/01-chon-khoi-server/01-05-bo-cuc-nhieu-site-aef4b1dd.mp4","durationSec":393.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"131386febbb30eb9","etag":"e5248303a03ae3dcc027d31e06bd19d9","kichThuoc":68084193,"giay":399,"goc":1796204698812,"noiDung":"82748863fa47f738"},
       "parts": [
         {"t":0,"den":87.62,"ten":"Chào bạn · nối từ bài 1.4 · Bài này mang về gì"},
         {"t":87.62,"den":167.37,"ten":"Bốn thói quen · Tám trường hợp"},
@@ -771,7 +771,7 @@
         {"t":388.96,"vi":"Chương 2: location nào thắng."}
       ]
     },
-    "nginx-10-1-log-mac-dinh-bo-sot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-01-log-mac-dinh-bo-sot-0d66ad31.mp4","durationSec":456.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-10-1-log-mac-dinh-bo-sot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-01-log-mac-dinh-bo-sot-0d66ad31.mp4","durationSec":456.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"98b26617ff318250","etag":"2bdb0e7b2f9c746e4bc8529d1e8184c2","kichThuoc":77348563,"giay":461,"goc":1795612174402,"noiDung":"3f6ed3e40d39c0f5"},
       "parts": [
         {"t":0,"den":107.93,"ten":"Chào bạn · nối từ Chương 9 · Bài này mang về gì"},
         {"t":107.93,"den":195.72,"ten":"Cùng ba request, hai định dạng · Một dòng, từng trường"},
@@ -828,7 +828,7 @@
         {"t":443.7,"vi":"Bạn mở Code Lab Nginx, module logging và monitoring. Bài sau: log JSON, và cái escape quyết định máy có đọc nổi không."}
       ]
     },
-    "nginx-10-2-log-json-escape": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-02-log-json-escape-34f1d8c4.mp4","durationSec":500.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-10-2-log-json-escape": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-02-log-json-escape-34f1d8c4.mp4","durationSec":500.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f86f545e70fbadd6","etag":"d32271a2bf549472a8872084ad2e102c","kichThuoc":85261151,"giay":506,"goc":1795612371514,"noiDung":"744db50e3ff62874"},
       "parts": [
         {"t":0,"den":102.85,"ten":"Chào bạn · nối từ bài 10.1 · Bài này mang về gì"},
         {"t":102.85,"den":188.28,"ten":"Ba kiểu escape, ba request · Đọc ba kiểu"},
@@ -893,7 +893,7 @@
         {"t":488.81,"vi":"Bạn mở Code Lab Nginx, module logging và monitoring. Bài sau: không ghi log, và ghi log thật sự tốn bao nhiêu."}
       ]
     },
-    "nginx-10-3-khong-ghi-log-va-gia-cua-no": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-03-khong-ghi-log-va-gia-cua-no-ef30691f.mp4","durationSec":520.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-10-3-khong-ghi-log-va-gia-cua-no": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-03-khong-ghi-log-va-gia-cua-no-ef30691f.mp4","durationSec":520.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ff3089636ef66002","etag":"59f998f72e72f04075521279fdeca765","kichThuoc":84760885,"giay":526,"goc":1795612736632,"noiDung":"613d791dded0b5e1"},
       "parts": [
         {"t":0,"den":109.9,"ten":"Chào bạn · nối từ bài 10.2 · Bài này mang về gì"},
         {"t":109.9,"den":190.3,"ten":"Ba cách ghi ít đi · access_log off là tắt sạch"},
@@ -962,7 +962,7 @@
         {"t":506.74,"vi":"Bạn mở Code Lab Nginx, module logging và monitoring. Bài sau: error log, các mức, và thiết lập duy nhất làm đầy đĩa."}
       ]
     },
-    "nginx-10-4-error-log-va-cac-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-04-error-log-va-cac-muc-4c1506ff.mp4","durationSec":486.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-10-4-error-log-va-cac-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-04-error-log-va-cac-muc-4c1506ff.mp4","durationSec":486.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9efe3674e8af42bc","etag":"a68283d323afb693dcc536694297dcf3","kichThuoc":81394518,"giay":492,"goc":1795613208802,"noiDung":"5d262cf49d2204dc"},
       "parts": [
         {"t":0,"den":100.64,"ten":"Chào bạn · nối từ bài 10.3 · Bài này mang về gì"},
         {"t":100.63,"den":199.34,"ten":"Một dòng, mổ ra từng mảnh · Bốn errno, bốn mã trạng thái"},
@@ -1024,7 +1024,7 @@
         {"t":471.66,"vi":"Bạn mở Code Lab Nginx, module logging và monitoring. Bài sau: stub_status, bảy con số, và con số cho biết bạn đang rơi mất lưu lượng."}
       ]
     },
-    "nginx-10-5-stub-status": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-05-stub-status-d45feeb2.mp4","durationSec":498.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-10-5-stub-status": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/10-log-va-quan-sat/10-05-stub-status-d45feeb2.mp4","durationSec":498.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e30858e9f2ee293c","etag":"3b1aec9478b181efaa67f3bcfba3f579","kichThuoc":74583448,"giay":503,"goc":1795613280036,"noiDung":"2de571a1f1ab18a9"},
       "parts": [
         {"t":0,"den":113.11,"ten":"Chào bạn · nối từ bài 10.4 · Bài này mang về gì"},
         {"t":113.11,"den":199.61,"ten":"Bật nó lên · Bảy con số"},
@@ -1087,7 +1087,7 @@
         {"t":485.09,"vi":"Bạn mở Code Lab Nginx, module logging và monitoring. Chương sau, chương cuối: chẩn đoán, bắt Nginx khai ra khối nào đã xử lý request."}
       ]
     },
-    "nginx-11-1-bat-nginx-khai-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-01-bat-nginx-khai-ra-fa3fb314.mp4","durationSec":452.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-11-1-bat-nginx-khai-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-01-bat-nginx-khai-ra-fa3fb314.mp4","durationSec":452.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6f5e7dfb44718243","etag":"d865b6cf5c75fe9e1338a6a0b91d8143","kichThuoc":79692426,"giay":458,"goc":1795612963140,"noiDung":"8c3f9f2ffab35b19"},
       "parts": [
         {"t":0,"den":106.58,"ten":"Chào bạn · nối từ Chương 10 · Bài này mang về gì"},
         {"t":106.58,"den":188.85,"ten":"Phiên bản ngây thơ · add_header thay thế, không cộng dồn"},
@@ -1146,7 +1146,7 @@
         {"t":440.1,"vi":"Bạn mở Code Lab Nginx, module logging và monitoring. Bài sau: nginx -t chứng minh được gì, và không chứng minh được gì."}
       ]
     },
-    "nginx-11-2-nginx-t-chung-minh-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-02-nginx-t-chung-minh-gi-f543d62a.mp4","durationSec":433.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-11-2-nginx-t-chung-minh-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-02-nginx-t-chung-minh-gi-f543d62a.mp4","durationSec":433.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9e54e58ce4debd82","etag":"ee68ed4c2442e9f53455beef0fdaca6a","kichThuoc":73180424,"giay":439,"goc":1795612805545,"noiDung":"1ca97d646fae08a2"},
       "parts": [
         {"t":0,"den":99.96,"ten":"Chào bạn · nối từ bài 11.1 · Bài này mang về gì"},
         {"t":99.96,"den":195.6,"ten":"Tám cấu hình hỏng qua nginx -t · Bốn cái lọt qua, chạy thật"},
@@ -1202,7 +1202,7 @@
         {"t":422.6,"vi":"Bạn mở Code Lab Nginx, module production patterns và zero downtime. Bài sau: đọc một cấu hình do người khác viết."}
       ]
     },
-    "nginx-11-3-doc-cau-hinh-nguoi-khac-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-03-doc-cau-hinh-nguoi-khac-viet-be5ebe8e.mp4","durationSec":461.28,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-11-3-doc-cau-hinh-nguoi-khac-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-03-doc-cau-hinh-nguoi-khac-viet-be5ebe8e.mp4","durationSec":461.28,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6a1e813651fc0df7","etag":"cb498239b9633bd0b3ab7d28a452365b","kichThuoc":79851012,"giay":467,"goc":1795613119143,"noiDung":"f0d4c59666a3c124"},
       "parts": [
         {"t":0,"den":92.23,"ten":"Chào bạn · nối từ bài 11.2 · Bài này mang về gì"},
         {"t":92.23,"den":183.48,"ten":"nginx -T: toàn bộ, đã bung · Bản sao lưu lại khớp mẫu"},
@@ -1261,7 +1261,7 @@
         {"t":448.63,"vi":"Bạn mở Code Lab Nginx, module production patterns và zero downtime. Bài sau: đi từ một mã trạng thái tới đúng nguyên nhân."}
       ]
     },
-    "nginx-11-4-tu-ma-trang-thai-toi-nguyen-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-04-tu-ma-trang-thai-toi-nguyen-nhan-e7a6a3dd.mp4","durationSec":469,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-11-4-tu-ma-trang-thai-toi-nguyen-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-04-tu-ma-trang-thai-toi-nguyen-nhan-e7a6a3dd.mp4","durationSec":469,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cc2353ffc028ef40","etag":"db89faef20f79e9d81e19dc755b2dab6","kichThuoc":78049207,"giay":474,"goc":1795613039845,"noiDung":"0e5deb9067982d9a"},
       "parts": [
         {"t":0,"den":102.26,"ten":"Chào bạn · nối từ bài 11.3 · Bài này mang về gì"},
         {"t":102.26,"den":209.02,"ten":"Bảy request vào một máy chủ"},
@@ -1317,7 +1317,7 @@
         {"t":455.34,"vi":"Bạn mở Code Lab Nginx, module production patterns và zero downtime. Bài sau, bài cuối khoá: một cấu hình production, và phép thử chứng minh nó."}
       ]
     },
-    "nginx-11-5-cau-hinh-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-05-cau-hinh-production-c023404b.mp4","durationSec":559.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-11-5-cau-hinh-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/11-chan-doan/11-05-cau-hinh-production-c023404b.mp4","durationSec":559.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d5fc7d7fa38c1c44","etag":"9cdadc390983001872c1c8eb39ea1026","kichThuoc":99613679,"giay":564,"goc":1796399940768,"noiDung":"86f4dc085eac69f2"},
       "parts": [
         {"t":0,"den":104.89,"ten":"Chào bạn · nối từ bài 11.4 · Bài này mang về gì"},
         {"t":104.89,"den":184.19,"ten":"Khối http · Cổng 80 và khối mặc định 443"},
@@ -1384,7 +1384,7 @@
         {"t":544.66,"vi":"Bạn mở Code Lab Nginx, module production patterns và zero downtime, rồi làm bài 11.6, bài kiểm tra cuối khoá. Cảm ơn bạn đã học cùng mình tới tận đây."}
       ]
     },
-    "nginx-2-1-bon-loai-location": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-01-bon-loai-location-1ecfd56b.mp4","durationSec":409.76,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-2-1-bon-loai-location": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-01-bon-loai-location-1ecfd56b.mp4","durationSec":409.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b4af330a10ec32d1","etag":"0ce9d40727b6a81d548d169fa9aa6a55","kichThuoc":68798054,"giay":415,"goc":1796204951163,"noiDung":"6ebe7c2e2ce34c7b"},
       "parts": [
         {"t":0,"den":103.93,"ten":"Chào bạn · nối từ Chương 1 · Bài này mang về gì"},
         {"t":103.93,"den":180.23,"ten":"Thuật toán năm bước · Mô phỏng: năm bước cho /a/x.php"},
@@ -1462,7 +1462,7 @@
         {"t":403.18,"vi":"Bài sau: cái URI đem ra khớp không phải cái đã được gửi lên."}
       ]
     },
-    "nginx-2-2-uri-duoc-chuan-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-02-uri-duoc-chuan-hoa-328163a5.mp4","durationSec":349.3,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-2-2-uri-duoc-chuan-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-02-uri-duoc-chuan-hoa-328163a5.mp4","durationSec":349.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e331deb22cac455e","etag":"942cfc4e0a012d715ca7d5fe00033f21","kichThuoc":59714955,"giay":355,"goc":1796204914540,"noiDung":"072bb84bad62aeac"},
       "parts": [
         {"t":0,"den":86.56,"ten":"Chào bạn · nối từ bài 2.1 · Bài này mang về gì"},
         {"t":86.56,"den":174.17,"ten":"Tám cách viết · Liên kết chéo"},
@@ -1525,7 +1525,7 @@
         {"t":342.61,"vi":"Bài sau: chọn một khối cũng là chọn luôn những chỉ thị có hiệu lực."}
       ]
     },
-    "nginx-2-3-chon-khoi-chon-luon-chi-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-03-chon-khoi-chon-luon-chi-thi-36ff762a.mp4","durationSec":337.31,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-2-3-chon-khoi-chon-luon-chi-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-03-chon-khoi-chon-luon-chi-thi-36ff762a.mp4","durationSec":337.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55357bf7317e8cbf","etag":"a99e9df29c263070d3c6331dafce9443","kichThuoc":58035715,"giay":343,"goc":1796204979867,"noiDung":"72cc89aaec5cd934"},
       "parts": [
         {"t":0,"den":84.64,"ten":"Chào bạn · nối từ bài 2.2 · Bài này mang về gì"},
         {"t":84.64,"den":163.56,"ten":"Mô phỏng: danh sách bị thay cả bộ · Hai luật thừa hưởng"},
@@ -1587,7 +1587,7 @@
         {"t":325.38,"vi":"Bạn mở Code Lab Nginx, module nén, header và hiệu năng. Bài sau: root và alias, và dấu gạch chéo thiếu làm rò rỉ tệp."}
       ]
     },
-    "nginx-2-4-root-va-alias": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-04-root-va-alias-399f5ce4.mp4","durationSec":352.99,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-2-4-root-va-alias": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-04-root-va-alias-399f5ce4.mp4","durationSec":352.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"88e8d931f5d8f480","etag":"f0ebdf9d63eead79c41ebe3ccdf0649a","kichThuoc":56698536,"giay":358,"goc":1796204955592,"noiDung":"72d4d9d543fbaf3a"},
       "parts": [
         {"t":0,"den":78.31,"ten":"Chào bạn · nối từ bài 2.3 · Bài này mang về gì"},
         {"t":78.31,"den":175.07,"ten":"Liên kết chéo · Đường dẫn Nginx dựng ra"},
@@ -1652,7 +1652,7 @@
         {"t":347.27,"vi":"Bài sau: try_files, và cú chuyển hướng nội bộ."}
       ]
     },
-    "nginx-2-5-try-files-chuyen-huong-noi-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-05-try-files-chuyen-huong-noi-bo-42959907.mp4","durationSec":346.85,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-2-5-try-files-chuyen-huong-noi-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/02-location-nao-thang/02-05-try-files-chuyen-huong-noi-bo-42959907.mp4","durationSec":346.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4ee7f7fc21e93452","etag":"e8b2a0795b8cf1e59b5bd124c127fec9","kichThuoc":58978710,"giay":352,"goc":1796205021450,"noiDung":"f22c48d946d1094a"},
       "parts": [
         {"t":0,"den":80.05,"ten":"Chào bạn · nối từ bài 2.4 · Bài này mang về gì"},
         {"t":80.05,"den":160.01,"ten":"Bốn luật · Mô phỏng: khớp lại từ đầu"},
@@ -1712,7 +1712,7 @@
         {"t":337.7,"vi":"Dự phòng cho ứng dụng một trang và tệp tĩnh trên máy chủ thật, xem khoá Deploy lên VPS, bài 12.4."}
       ]
     },
-    "nginx-3-1-proxy-pass": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-01-proxy-pass-c33d8023.mp4","durationSec":356.44,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-3-1-proxy-pass": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-01-proxy-pass-c33d8023.mp4","durationSec":356.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"29f149ad48df9910","etag":"940a5ec434579cf6ed22651ac01ea9fd","kichThuoc":59590777,"giay":362,"goc":1796205122382,"noiDung":"67ae925346e9dce2"},
       "parts": [
         {"t":0,"den":84.12,"ten":"Chào bạn · nối từ Chương 2 · Bài này mang về gì"},
         {"t":84.12,"den":163.56,"ten":"Mô phỏng: cắt và dán đường dẫn · Bốn cách viết, đo thật"},
@@ -1779,7 +1779,7 @@
         {"t":350.65,"vi":"Bài sau: mặc định Nginx gửi gì lên upstream."}
       ]
     },
-    "nginx-3-2-header-len-upstream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-02-header-len-upstream-020f9c03.mp4","durationSec":396.42,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-3-2-header-len-upstream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-02-header-len-upstream-020f9c03.mp4","durationSec":396.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"766d47d4bb290aba","etag":"0b3589102d1ce363eb0fe620de96835f","kichThuoc":61940213,"giay":402,"goc":1796205169156,"noiDung":"cee7fd63d9ac37a5"},
       "parts": [
         {"t":0,"den":83.93,"ten":"Chào bạn · nối từ bài 3.1 · Bài này mang về gì"},
         {"t":83.93,"den":173.79,"ten":"Gọi qua proxy và gọi thẳng · Bốn điều bất ngờ"},
@@ -1845,7 +1845,7 @@
         {"t":389.97,"vi":"Bài sau: đệm, và cái gì thực sự làm hỏng luồng chảy."}
       ]
     },
-    "nginx-3-3-dem-va-luong-chay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-03-dem-va-luong-chay-84232b65.mp4","durationSec":340.25,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-3-3-dem-va-luong-chay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-03-dem-va-luong-chay-84232b65.mp4","durationSec":340.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"45210e4c366bf496","etag":"39602d62d9b62925aa99e3c8f98ed2bd","kichThuoc":54453692,"giay":346,"goc":1796205232623,"noiDung":"91e11473dc0f2f40"},
       "parts": [
         {"t":0,"den":88.52,"ten":"Chào bạn · nối từ bài 3.2 · Bài này mang về gì"},
         {"t":88.52,"den":156.76,"ten":"Cách đo · Sáu cấu hình, bấm giờ"},
@@ -1908,7 +1908,7 @@
         {"t":334.59,"vi":"Bài sau: timeout, và cú hai trăm nói dối."}
       ]
     },
-    "nginx-3-4-timeout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-04-timeout-50bb534f.mp4","durationSec":354.58,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-3-4-timeout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-04-timeout-50bb534f.mp4","durationSec":354.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6878c0d12b3f1cc2","etag":"f0a88b0d99d66247b1c4238ee10cac5e","kichThuoc":57151553,"giay":360,"goc":1796205188899,"noiDung":"20867230471d6b2a"},
       "parts": [
         {"t":0,"den":84.66,"ten":"Chào bạn · nối từ bài 3.3 · Bài này mang về gì"},
         {"t":84.66,"den":159.82,"ten":"Mô phỏng: ba đồng hồ trên trục thời gian"},
@@ -1976,7 +1976,7 @@
         {"t":347.55,"vi":"Bài sau: WebSocket, cú nâng cấp mà Nginx cố ý gỡ đi."}
       ]
     },
-    "nginx-3-5-websocket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-05-websocket-31d47b4f.mp4","durationSec":336.53,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-3-5-websocket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/03-reverse-proxy/03-05-websocket-31d47b4f.mp4","durationSec":336.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"86fa1eeba7615e55","etag":"6202cdebe2abe3fe056130c1c7c5e925","kichThuoc":53680877,"giay":342,"goc":1796205178123,"noiDung":"0da04484d3107d7e"},
       "parts": [
         {"t":0,"den":85.23,"ten":"Chào bạn · nối từ bài 3.4 · Bài này mang về gì"},
         {"t":85.23,"den":154.32,"ten":"Cái bắt tay · Liên kết chéo"},
@@ -2035,7 +2035,7 @@
         {"t":331.1,"vi":"Chương 4: tệp tĩnh, từ URI tới byte."}
       ]
     },
-    "nginx-4-1-tu-uri-toi-byte": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-01-tu-uri-toi-byte-649b7304.mp4","durationSec":373.33,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-4-1-tu-uri-toi-byte": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-01-tu-uri-toi-byte-649b7304.mp4","durationSec":373.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4de267c55b9d1d9a","etag":"3eb3ca0bd5a827abc05957e1fd2824bc","kichThuoc":64205661,"giay":379,"goc":1796205264797,"noiDung":"c305a5068d388596"},
       "parts": [
         {"t":0,"den":93.89,"ten":"Chào bạn · nối từ Chương 3 · Bài này mang về gì"},
         {"t":93.89,"den":183.86,"ten":"Mô phỏng: dò bảng kiểu · Đo trên sáu tệp"},
@@ -2106,7 +2106,7 @@
         {"t":366.21,"vi":"Bài sau: ETag dựng từ mtime, và vì sao deploy làm hỏng bộ đệm."}
       ]
     },
-    "nginx-4-2-etag-va-bo-dem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-02-etag-va-bo-dem-96eb3b92.mp4","durationSec":341.18,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-4-2-etag-va-bo-dem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-02-etag-va-bo-dem-96eb3b92.mp4","durationSec":341.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ea12cf4b746da45a","etag":"81666c895f8a251237ae5a9b2cdfc21c","kichThuoc":58076583,"giay":346,"goc":1796205356384,"noiDung":"a1fad621cb30d274"},
       "parts": [
         {"t":0,"den":75.21,"ten":"Chào bạn · nối từ bài 4.1 · Bài này mang về gì"},
         {"t":75.21,"den":150.04,"ten":"Mô phỏng: nhãn ETag · touch: cùng byte, ETag mới"},
@@ -2169,7 +2169,7 @@
         {"t":330.54,"vi":"Bạn mở Code Lab Nginx, module nén, header và hiệu năng. Bài sau: nén, trả giá một lần lúc dựng."}
       ]
     },
-    "nginx-4-3-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-03-nen-1b4f85d1.mp4","durationSec":334.27,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-4-3-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-03-nen-1b4f85d1.mp4","durationSec":334.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2533e2e2051a36e4","etag":"32cc165ecd7f503e963a0d324f389bde","kichThuoc":51283574,"giay":340,"goc":1796205374768,"noiDung":"53d378e833b6185f"},
       "parts": [
         {"t":0,"den":86.09,"ten":"Chào bạn · nối từ bài 4.2 · Bài này mang về gì"},
         {"t":86.09,"den":167.38,"ten":"Mô phỏng: bếp nấu từng đơn · Thời gian thì không"},
@@ -2227,7 +2227,7 @@
         {"t":321.68,"vi":"Bạn mở Code Lab Nginx, module nén, header và hiệu năng. Bài sau: sendfile và open_file_cache, đếm bằng lời gọi hệ thống."}
       ]
     },
-    "nginx-4-4-sendfile-va-open-file-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-04-sendfile-open-file-cache-fe61f20b.mp4","durationSec":312.25,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-4-4-sendfile-va-open-file-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-04-sendfile-open-file-cache-fe61f20b.mp4","durationSec":312.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1dfd111f65cabaa3","etag":"4ca2830b95b52f41f989fa963fe4894b","kichThuoc":49267998,"giay":318,"goc":1796205449699,"noiDung":"61bf4ec326cd1f1e"},
       "parts": [
         {"t":0,"den":70.81,"ten":"Chào bạn · nối từ bài 4.3 · Bài này mang về gì"},
         {"t":70.81,"den":145.15,"ten":"Mô phỏng: múc xô hay mở ống · sendfile: 186 thành 3"},
@@ -2282,7 +2282,7 @@
         {"t":299.1,"vi":"Bạn mở Code Lab Nginx, module nén, header và hiệu năng. Bài sau: một khối tệp tĩnh production, ráp lại và đem đo."}
       ]
     },
-    "nginx-4-5-khoi-tinh-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-05-khoi-tinh-production-d011e712.mp4","durationSec":331.12,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-4-5-khoi-tinh-production": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/04-tep-tinh/04-05-khoi-tinh-production-d011e712.mp4","durationSec":331.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"efc0bd7fa3df2bff","etag":"b745884a046ec8cd699236f3bc2d58cb","kichThuoc":54448486,"giay":336,"goc":1796205436783,"noiDung":"66ad7fc6893fef4d"},
       "parts": [
         {"t":0,"den":93.7,"ten":"Chào bạn · nối từ bài 4.4 · Bài này mang về gì"},
         {"t":93.7,"den":169.36,"ten":"Mô phỏng: bốn quầy đóng dấu · Từng tuyến, đo thật"},
@@ -2343,7 +2343,7 @@
         {"t":326.53,"vi":"Chương sau: bộ đệm đặt trước ứng dụng."}
       ]
     },
-    "nginx-5-1-bat-bo-dem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-01-bat-bo-dem-adf207b0.mp4","durationSec":313.25,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-5-1-bat-bo-dem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-01-bat-bo-dem-adf207b0.mp4","durationSec":313.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d2112e64878e1121","etag":"bf31679bd0020ae74586adf812ed47b8","kichThuoc":49790196,"giay":319,"goc":1796205432990,"noiDung":"5bba042e0384926c"},
       "parts": [
         {"t":0,"den":75.55,"ten":"Chào bạn · nối từ Chương 4 · Bài này mang về gì"},
         {"t":75.55,"den":148.33,"ten":"Mô phỏng: tủ có nhãn · Nhìn thấy nó chạy"},
@@ -2403,7 +2403,7 @@
         {"t":307.45,"vi":"Bài sau: cái gì được cache, và vụ rò rỉ."}
       ]
     },
-    "nginx-5-2-cai-gi-duoc-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-02-cai-gi-duoc-cache-7d2c8897.mp4","durationSec":300.31,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-5-2-cai-gi-duoc-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-02-cai-gi-duoc-cache-7d2c8897.mp4","durationSec":300.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9204a14e6a6ccf2","etag":"7e16d4d9fa19ef71ac223e8a0532a326","kichThuoc":47610687,"giay":306,"goc":1796205460168,"noiDung":"3914e7e161d69cc0"},
       "parts": [
         {"t":0,"den":71.01,"ten":"Chào bạn · nối từ bài 5.1 · Bài này mang về gì"},
         {"t":71.01,"den":134.06,"ten":"Phương thức · Mô phỏng: quầy phát theo số phòng"},
@@ -2465,7 +2465,7 @@
         {"t":295.29,"vi":"Bài sau: ai quyết định giữ bao lâu."}
       ]
     },
-    "nginx-5-3-ai-quyet-dinh-thoi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-03-ai-quyet-dinh-thoi-han-e9d8c99f.mp4","durationSec":378.04,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-5-3-ai-quyet-dinh-thoi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-03-ai-quyet-dinh-thoi-han-e9d8c99f.mp4","durationSec":378.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83b6b878100dc370","etag":"69a1f567ebf408f0d3ca5aa9470ccf9e","kichThuoc":55090180,"giay":383,"goc":1796205734548,"noiDung":"06d003d2292409cd"},
       "parts": [
         {"t":0,"den":90.76,"ten":"Chào bạn · nối từ bài 5.2 · Bài này mang về gì"},
         {"t":90.76,"den":184.03,"ten":"Dàn thí nghiệm · Bốn trường hợp, bấm giờ"},
@@ -2532,7 +2532,7 @@
         {"t":367.17,"vi":"Bạn mở Code Lab Nginx, module bộ đệm, tự bấm giờ cả bốn dòng. Bài sau: cơn giẫm đạp."}
       ]
     },
-    "nginx-5-4-con-giam-dap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-04-con-giam-dap-18952668.mp4","durationSec":330.54,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-5-4-con-giam-dap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-04-con-giam-dap-18952668.mp4","durationSec":330.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98c0bbe14b941cf0","etag":"de96b6ec3328995d055900212215698a","kichThuoc":54331073,"giay":336,"goc":1796205657238,"noiDung":"5c118f8fe41741fd"},
       "parts": [
         {"t":0,"den":90.42,"ten":"Chào bạn · nối từ bài 5.3 · Bài này mang về gì"},
         {"t":90.42,"den":172.8,"ten":"Hai mươi request, đếm thật · Một đi, mười chín chờ"},
@@ -2597,7 +2597,7 @@
         {"t":326.24,"vi":"Bài sau: phục vụ bản cũ."}
       ]
     },
-    "nginx-5-5-phuc-vu-ban-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-05-phuc-vu-ban-cu-e212e7c7.mp4","durationSec":383.77,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-5-5-phuc-vu-ban-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/05-bo-dem-truoc-ung-dung/05-05-phuc-vu-ban-cu-e212e7c7.mp4","durationSec":383.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4ba5243f0063c2cc","etag":"b07ceff781fbbe84f5610ac327a0d154","kichThuoc":60557657,"giay":389,"goc":1796205681766,"noiDung":"3dd4c462d4d5f50b"},
       "parts": [
         {"t":0,"den":99.6,"ten":"Chào bạn · nối từ bài 5.4 · Bài này mang về gì"},
         {"t":99.6,"den":175.66,"ten":"Hai location, một upstream sắp chết"},
@@ -2666,7 +2666,7 @@
         {"t":372.43,"vi":"Bạn mở Code Lab Nginx, module bộ đệm, tự giết upstream mà xem. Chương sau: TLS và HTTP/2."}
       ]
     },
-    "nginx-6-1-chuoi-chung-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-01-chuoi-chung-chi-cca9f029.mp4","durationSec":435.08,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-6-1-chuoi-chung-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-01-chuoi-chung-chi-cca9f029.mp4","durationSec":435.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a3103a0f306ef72","etag":"2aa05836d7181fc005b0cbfdc215e6c3","kichThuoc":72663582,"giay":440,"goc":1796205749963,"noiDung":"a3ae2f5ba024c871"},
       "parts": [
         {"t":0,"den":98.58,"ten":"Chào bạn · mở Chương 6 · Bài này mang về gì"},
         {"t":98.58,"den":197.56,"ten":"Ví dụ: giấy giới thiệu hai chữ ký"},
@@ -2748,7 +2748,7 @@
         {"t":429.04,"vi":"Bài sau: giao thức và bộ mã nào thật sự được dùng."}
       ]
     },
-    "nginx-6-2-giao-thuc-va-bo-ma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-02-giao-thuc-va-bo-ma-e6ed0cfb.mp4","durationSec":342.9,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-6-2-giao-thuc-va-bo-ma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-02-giao-thuc-va-bo-ma-e6ed0cfb.mp4","durationSec":342.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"615b7eaa5c880243","etag":"34151945c9836218081c708819dd4444","kichThuoc":55540578,"giay":348,"goc":1796205762721,"noiDung":"114c95382d98dc96"},
       "parts": [
         {"t":0,"den":96.24,"ten":"Chào bạn · nối từ bài 6.1 · Bài này mang về gì"},
         {"t":96.24,"den":172.24,"ten":"Đo từ cả hai phía · Tám mươi chín bộ mã"},
@@ -2813,7 +2813,7 @@
         {"t":338.45,"vi":"Bài sau: cái bắt tay tốn gì."}
       ]
     },
-    "nginx-6-3-gia-cua-bat-tay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-03-gia-cua-bat-tay-6a320573.mp4","durationSec":357.28,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-6-3-gia-cua-bat-tay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-03-gia-cua-bat-tay-6a320573.mp4","durationSec":357.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2ab7ca14f621e7cf","etag":"1c6d1b528a9985bbfc823a12c29d9226","kichThuoc":52682109,"giay":363,"goc":1796205773612,"noiDung":"75237985a419bfef"},
       "parts": [
         {"t":0,"den":91.21,"ten":"Chào bạn · nối từ bài 6.2 · Bài này mang về gì"},
         {"t":91.21,"den":164.92,"ten":"Cú bắt tay, tách riêng · Phiên bản và loại khoá"},
@@ -2885,7 +2885,7 @@
         {"t":353.11,"vi":"Bài sau: HTTP/2."}
       ]
     },
-    "nginx-6-4-http2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-04-http2-bca24a5d.mp4","durationSec":384.23,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-6-4-http2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-04-http2-bca24a5d.mp4","durationSec":384.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7d479a9041ecea35","etag":"2600802b09ed9a5c2c94b2a3238d027b","kichThuoc":54594288,"giay":389,"goc":1796205886031,"noiDung":"1c63a8c16bf1cc5d"},
       "parts": [
         {"t":0,"den":100.07,"ten":"Chào bạn · nối từ bài 6.3 · Bài này mang về gì"},
         {"t":100.07,"den":190.92,"ten":"Bật lên rồi xác nhận · Chạy thật: năm mươi tệp và HPACK"},
@@ -2950,7 +2950,7 @@
         {"t":378.24,"vi":"Bài sau: chuyển hướng sang HTTPS và HSTS."}
       ]
     },
-    "nginx-6-5-chuyen-huong-va-hsts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-05-chuyen-huong-va-hsts-b860e161.mp4","durationSec":363.11,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-6-5-chuyen-huong-va-hsts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/06-tls-va-http2/06-05-chuyen-huong-va-hsts-b860e161.mp4","durationSec":363.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cdd90510fa07a206","etag":"9ffecbf024e717951e3630dfc497afae","kichThuoc":57112860,"giay":368,"goc":1796205883932,"noiDung":"6b5d0b555f93b94d"},
       "parts": [
         {"t":0,"den":89.91,"ten":"Chào bạn · nối từ bài 6.4 · Bài này mang về gì"},
         {"t":89.91,"den":179.15,"ten":"Hai khối cổng 80 · Chạy thật: hai khối"},
@@ -3013,7 +3013,7 @@
         {"t":356.7,"vi":"Chương sau: giới hạn tần suất, kết nối và kích thước."}
       ]
     },
-    "nginx-7-1-limit-req": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-01-limit-req-fd869f51.mp4","durationSec":502.92,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-7-1-limit-req": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-01-limit-req-fd869f51.mp4","durationSec":502.92,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9c46005123cb71c0","etag":"80345c88218d43528ed9552e4a5acbb8","kichThuoc":69966747,"giay":508,"goc":1795608149199,"noiDung":"4d3311d7d2252910"},
       "parts": [
         {"t":0,"den":113.8,"ten":"Chào bạn · nối từ bài 6.5 · Bài này mang về gì"},
         {"t":113.8,"den":216.78,"ten":"Cái xô rỉ trong cấu hình · Bẫy: limit_req không thấy return"},
@@ -3073,7 +3073,7 @@
         {"t":489.51,"vi":"Bạn mở Code Lab Nginx, module rate limiting và access control. Bài sau: khoá giới hạn theo cái gì, và cái khoá giả mạo được."}
       ]
     },
-    "nginx-7-2-khoa-gioi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-02-khoa-gioi-han-999ad6bd.mp4","durationSec":511.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-7-2-khoa-gioi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-02-khoa-gioi-han-999ad6bd.mp4","durationSec":511.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"82424c5d7c748495","etag":"e351ce0a3d573b73d2dade87b4b6eafb","kichThuoc":78529388,"giay":517,"goc":1795608349851,"noiDung":"6b657b88d81b431f"},
       "parts": [
         {"t":0,"den":112.58,"ten":"Chào bạn · nối từ bài 7.1 · Bài này mang về gì"},
         {"t":112.58,"den":218.22,"ten":"Ai là client khi mọi người chung proxy"},
@@ -3136,7 +3136,7 @@
         {"t":498.54,"vi":"Bạn mở Code Lab Nginx, module rate limiting và access control. Bài sau: limit_conn, và cái đòn mà nó không chặn được."}
       ]
     },
-    "nginx-7-3-limit-conn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-03-limit-conn-328e283b.mp4","durationSec":468.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-7-3-limit-conn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-03-limit-conn-328e283b.mp4","durationSec":468.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"466ddfd0befab7ba","etag":"2773068596384924a85e4fbfd3c8d9d2","kichThuoc":72560030,"giay":474,"goc":1795608228997,"noiDung":"145a85f5b3910de8"},
       "parts": [
         {"t":0,"den":104.35,"ten":"Chào bạn · nối từ bài 7.2 · Bài này mang về gì"},
         {"t":104.35,"den":186.46,"ten":"Nó chạy: sáu request chậm, một IP"},
@@ -3197,7 +3197,7 @@
         {"t":455.95,"vi":"Bạn mở Code Lab Nginx, module rate limiting và access control. Bài sau: kích thước request, và cú từ chối tới trước lượt tải lên."}
       ]
     },
-    "nginx-7-4-kich-thuoc-request": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-04-kich-thuoc-request-493b2f90.mp4","durationSec":459.91,"nguonCau":"srt","nguonPhan":"canh",
+    "nginx-7-4-kich-thuoc-request": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-04-kich-thuoc-request-493b2f90.mp4","durationSec":459.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"451b44830ca0b56f","etag":"c75f9b98cd33b6f2cf3332ec1fb7e925","kichThuoc":76902332,"giay":465,"goc":1796206050671,"noiDung":"2e27d22edb215c85"},
       "parts": [
         {"t":0,"den":94.76,"ten":"Chào bạn · nối từ bài 7.3 · Bài này mang về gì"},
         {"t":94.76,"den":191.04,"ten":"Ba lượt tải lên với trần 20MB"},
@@ -3277,7 +3277,7 @@
         {"t":452.67,"vi":"Bài sau: ráp cả bốn giới hạn thành một lớp phòng thủ, rồi đem đo."}
       ]
     },
-    "nginx-7-5-lop-phong-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-05-lop-phong-thu-aa2c8dfd.mp4","durationSec":474.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-7-5-lop-phong-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/07-gioi-han/07-05-lop-phong-thu-aa2c8dfd.mp4","durationSec":474.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02dffee4e42d9739","etag":"2cb1929c36aac21344dd7aeea2511704","kichThuoc":72691290,"giay":480,"goc":1795608420107,"noiDung":"d0b0db5be5a75bb5"},
       "parts": [
         {"t":0,"den":94.16,"ten":"Chào bạn · nối từ bài 7.4 · Bài này mang về gì"},
         {"t":94.16,"den":171.78,"ten":"Khối server · Chạy thật: dò từng tuyến"},
@@ -3337,7 +3337,7 @@
         {"t":460.36,"vi":"Bạn mở Code Lab Nginx, module rate limiting và access control. Hết Chương 7. Bài sau sang Chương 8: rewrite và bốn cái cờ của nó."}
       ]
     },
-    "nginx-8-1-rewrite": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-01-rewrite-9cd1d959.mp4","durationSec":483.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-8-1-rewrite": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-01-rewrite-9cd1d959.mp4","durationSec":483.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bfb481318b55a9b8","etag":"53ea876846fd8575bfb3b73903b0e206","kichThuoc":78062808,"giay":488,"goc":1795608548785,"noiDung":"bbb44f27655e73d2"},
       "parts": [
         {"t":0,"den":112,"ten":"Chào bạn · nối từ Chương 7 · Bài này mang về gì"},
         {"t":112,"den":211.55,"ten":"Giải phẫu một lệnh rewrite"},
@@ -3397,7 +3397,7 @@
         {"t":471.78,"vi":"Bạn mở Code Lab Nginx, module rewrites và redirects. Bài sau: vì sao if là quỷ dữ, đo bằng ba cách."}
       ]
     },
-    "nginx-8-2-if-la-quy-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-02-if-la-quy-du-815e1d3a.mp4","durationSec":433.74,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-8-2-if-la-quy-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-02-if-la-quy-du-815e1d3a.mp4","durationSec":433.74,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"421ec1238d90bb36","etag":"4ea8cb71bc5e4db257acb37205b23f36","kichThuoc":67546277,"giay":439,"goc":1795610432841,"noiDung":"3466b31a433bcb0c"},
       "parts": [
         {"t":0,"den":87.18,"ten":"Chào bạn · nối từ bài 8.1 · Bài này mang về gì"},
         {"t":87.18,"den":184.22,"ten":"Phép dò 2: một header biến mất · Mô phỏng: phòng trong phòng"},
@@ -3454,7 +3454,7 @@
         {"t":422.94,"vi":"Bạn mở Code Lab Nginx, module rewrites và redirects. Bài sau: map, cái bảng tra thay thế mọi cái if."}
       ]
     },
-    "nginx-8-3-map": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-03-map-9ded4edf.mp4","durationSec":434.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-8-3-map": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-03-map-9ded4edf.mp4","durationSec":434.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f513066b9c392c73","etag":"547f77bf59d319dccf008a0335704729","kichThuoc":68620522,"giay":440,"goc":1795612519850,"noiDung":"1709c555d68228fa"},
       "parts": [
         {"t":0,"den":108.75,"ten":"Chào bạn · nối từ bài 8.2 · Bài này mang về gì"},
         {"t":108.75,"den":187,"ten":"Bốn kiểu khoá, đo thật · Một lần tra chạy thế nào"},
@@ -3511,7 +3511,7 @@
         {"t":421.15,"vi":"Bạn mở Code Lab Nginx, module rewrites và redirects. Bài sau: return, error_page, và những khối không ai gọi tới được."}
       ]
     },
-    "nginx-8-4-return-error-page": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-04-return-error-page-e7260ea7.mp4","durationSec":473.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-8-4-return-error-page": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-04-return-error-page-e7260ea7.mp4","durationSec":473.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"08ae89af66cf09a5","etag":"5040cf80c300a731d5fa61f2e6270437","kichThuoc":74557429,"giay":479,"goc":1795610895477,"noiDung":"ae878c90f5f6ca06"},
       "parts": [
         {"t":0,"den":98.13,"ten":"Chào bạn · nối từ bài 8.3 · Bài này mang về gì"},
         {"t":98.13,"den":194.4,"ten":"Vì sao trang lỗi in uri của chính nó"},
@@ -3569,7 +3569,7 @@
         {"t":462.02,"vi":"Bạn mở Code Lab Nginx, module rewrites và redirects. Bài sau: một cuộc chuyển đổi URL thật, ráp lại và đem đo."}
       ]
     },
-    "nginx-8-5-chuyen-doi-url": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-05-chuyen-doi-url-aab0e9fe.mp4","durationSec":453.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-8-5-chuyen-doi-url": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/08-viet-lai-va-anh-xa/08-05-chuyen-doi-url-aab0e9fe.mp4","durationSec":453.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"463d7ec4ae4ae68a","etag":"fcda65ee82fa4208dc03d659f47b04a1","kichThuoc":73358890,"giay":458,"goc":1795610633187,"noiDung":"f5cb2f14b59cd4d9"},
       "parts": [
         {"t":0,"den":86.79,"ten":"Chào bạn · nối từ bài 8.4 · Bài này mang về gì"},
         {"t":86.79,"den":176.91,"ten":"Tám phép dò · Vì sao là hình dạng này"},
@@ -3627,7 +3627,7 @@
         {"t":440.63,"vi":"Bạn mở Code Lab Nginx, module rewrites và redirects. Hết Chương 8. Bài sau sang Chương 9: khối upstream và bốn cách chọn máy."}
       ]
     },
-    "nginx-9-1-khoi-upstream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-01-khoi-upstream-63fa1ea4.mp4","durationSec":458.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-9-1-khoi-upstream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-01-khoi-upstream-63fa1ea4.mp4","durationSec":458.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"71a0a17e438d358c","etag":"eb0b5d693c2be8bb176d84605e38d01e","kichThuoc":72594574,"giay":463,"goc":1795610759353,"noiDung":"acc953db3807b9a0"},
       "parts": [
         {"t":0,"den":113.18,"ten":"Chào bạn · nối từ Chương 8 · Bài này mang về gì"},
         {"t":113.18,"den":216.71,"ten":"Bốn thuật toán, ba mươi request · Đọc bốn con số"},
@@ -3687,7 +3687,7 @@
         {"t":445.64,"vi":"Bạn mở Code Lab Nginx, module load balancing với upstream. Bài sau: định tuyến dính, và cái chữ cứu được bốn mươi bảy phần trăm người dùng."}
       ]
     },
-    "nginx-9-2-dinh-tuyen-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-02-dinh-tuyen-dinh-0d5fde50.mp4","durationSec":482.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-9-2-dinh-tuyen-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-02-dinh-tuyen-dinh-0d5fde50.mp4","durationSec":482.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fabab6fa72ebf1cd","etag":"3614307e2cb653ef14a8cbc6aa35d84b","kichThuoc":81794542,"giay":488,"goc":1795612655167,"noiDung":"124002bd231e969f"},
       "parts": [
         {"t":0,"den":88.33,"ten":"Chào bạn · nối từ bài 9.1 · Bài này mang về gì"},
         {"t":88.33,"den":179.28,"ten":"Mô phỏng: chia dư hay vòng tròn"},
@@ -3750,7 +3750,7 @@
         {"t":469.82,"vi":"Bạn mở Code Lab Nginx, module load balancing với upstream. Bài sau: khi một backend chết, ba mươi request mà không lỗi nào."}
       ]
     },
-    "nginx-9-3-khi-backend-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-03-khi-backend-chet-36fc0342.mp4","durationSec":514.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-9-3-khi-backend-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-03-khi-backend-chet-36fc0342.mp4","durationSec":514.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"67e8421ba220a83a","etag":"dd3bd48f9d3f2e20659cc04bbe0baa7d","kichThuoc":84342941,"giay":520,"goc":1795612896072,"noiDung":"bf168bfba4dcac97"},
       "parts": [
         {"t":0,"den":107.79,"ten":"Chào bạn · nối từ bài 9.2 · Bài này mang về gì"},
         {"t":107.79,"den":192.85,"ten":"Giết một trong ba, vẫn gửi tiếp"},
@@ -3817,7 +3817,7 @@
         {"t":502.53,"vi":"Bạn mở Code Lab Nginx, module load balancing với upstream. Bài sau: một trăm lẻ một request, một kết nối TCP."}
       ]
     },
-    "nginx-9-4-tai-dung-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-04-tai-dung-ket-noi-c083e0c6.mp4","durationSec":483.03,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-9-4-tai-dung-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-04-tai-dung-ket-noi-c083e0c6.mp4","durationSec":483.03,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"62aec1ead9db3c7d","etag":"0884c867a63f8a4bac6ab4ff78b78f44","kichThuoc":76253004,"giay":488,"goc":1795609462581,"noiDung":"af46dbf28e7200d4"},
       "parts": [
         {"t":0,"den":102.77,"ten":"Chào bạn · nối từ bài 9.3 · Bài này mang về gì"},
         {"t":102.77,"den":183.47,"ten":"Một upstream tự đếm kết nối"},
@@ -3880,7 +3880,7 @@
         {"t":471.99,"vi":"Bạn mở Code Lab Nginx, module load balancing với upstream. Bài sau: deploy mà không rớt một request nào."}
       ]
     },
-    "nginx-9-5-deploy-khong-rot-request": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-05-deploy-khong-rot-request-d9d35342.mp4","durationSec":528.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nginx-9-5-deploy-khong-rot-request": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nginx/09-can-bang-tai/09-05-deploy-khong-rot-request-d9d35342.mp4","durationSec":528.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3316c4643d2a2305","etag":"492e264bcc4c08d3f8a8f9f957368dc1","kichThuoc":89904743,"giay":534,"goc":1795613384326,"noiDung":"df9f3f64913c6d5a"},
       "parts": [
         {"t":0,"den":104.06,"ten":"Chào bạn · nối từ bài 9.4 · Bài này mang về gì"},
         {"t":104.06,"den":179.23,"ten":"Nạp lại ba lần dưới tải · Nạp lại thật sự làm gì"},

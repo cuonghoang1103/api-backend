@@ -2,7 +2,7 @@
   "courseSlug": "tieng-anh-ky-thuat-di-lam",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "tak-0-1-tu-danh-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/00-tieng-anh-cong-cu/00-03-tu-danh-gia-e24a31c5.mp4","durationSec":739.66,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-0-1-tu-danh-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/00-tieng-anh-cong-cu/00-03-tu-danh-gia-e24a31c5.mp4","durationSec":739.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5981069f9788d0c1","etag":"d250e5a3e5810997d21be55291de4669","kichThuoc":105221151,"giay":745,"goc":1795513219797,"noiDung":"902e88c37c0c02d6"},
       "parts": [
         {"t":0,"den":180.19,"ten":"Mở đầu · bài này học gì"},
         {"t":180.19,"den":351.44,"ten":"Đáp án lật ra bên phải"},
@@ -138,7 +138,7 @@
         {"t":729.44,"vi":"Bài sau mở đầu chương một: đọc tài liệu kỹ thuật, cấu trúc, đọc lướt, tutorial và reference."}
       ]
     },
-    "tak-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/00-tieng-anh-cong-cu/00-01-bat-dau-tai-day-46eae0d1.mp4","durationSec":771.19,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/00-tieng-anh-cong-cu/00-01-bat-dau-tai-day-46eae0d1.mp4","durationSec":771.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fcd7299b4bca1f6e","etag":"b1c0c3485a8238a95f88d8df5573c44d","kichThuoc":112780966,"giay":776,"goc":1795495094270,"noiDung":"33b53e7ab72970f4"},
       "parts": [
         {"t":0,"den":89.12,"ten":"Mở đầu · bài này học gì"},
         {"t":89.12,"den":168.75,"ten":"Vì sao cần?"},
@@ -275,7 +275,7 @@
         {"t":761.87,"vi":"Bài sau: khi tiếng Anh làm hỏng việc, vì im lặng, vì mơ hồ, hay vì sai giọng."}
       ]
     },
-    "tak-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/00-tieng-anh-cong-cu/00-02-bat-dau-khi-khong-co-6ebe4635.mp4","durationSec":799.78,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/00-tieng-anh-cong-cu/00-02-bat-dau-khi-khong-co-6ebe4635.mp4","durationSec":799.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4ef66e42d5e0ce55","etag":"38ab5482a81823a215455c5328adcd87","kichThuoc":105165299,"giay":805,"goc":1795862430327,"noiDung":"92fba8c6243e5cc5"},
       "parts": [
         {"t":0,"den":183.7,"ten":"Mở đầu · bài này học gì"},
         {"t":183.7,"den":362.91,"ten":"Ticket LF-188 ghi"},
@@ -426,7 +426,7 @@
         {"t":792.2,"vi":"Bài sau: tự đánh giá tiếng Anh của mình, và lập kế hoạch mười lăm phút mỗi ngày."}
       ]
     },
-    "tak-1-1-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-01-tai-lieu-ad6762dd.mp4","durationSec":914.61,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-1-1-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-01-tai-lieu-ad6762dd.mp4","durationSec":914.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fe06bf68ea171343","etag":"0ccd80ed0306913527e15912acd261e0","kichThuoc":120074675,"giay":920,"goc":1795519620892,"noiDung":"a8ff32c1dc53e0aa"},
       "parts": [
         {"t":0,"den":184.8,"ten":"Tuần thứ hai đi OJT"},
         {"t":184.8,"den":360.94,"ten":"Mỗi loại có một cách đọc riêng"},
@@ -601,7 +601,7 @@
         {"t":905.64,"vi":"Bài sau: đọc thông báo lỗi, log, issue GitHub, release notes và changelog."}
       ]
     },
-    "tak-1-2-loi-issue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-02-loi-issue-3fc52d6b.mp4","durationSec":794.86,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-1-2-loi-issue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-02-loi-issue-3fc52d6b.mp4","durationSec":794.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7f0f83ecc768d2e1","etag":"6ff53d5beeb1453cbea60989dcb5831a","kichThuoc":101785075,"giay":800,"goc":1795519227551,"noiDung":"25df04b2830c3cd8"},
       "parts": [
         {"t":0,"den":159.84,"ten":"Thứ tiếng Anh bạn đọc nhiều nhất khi…"},
         {"t":159.84,"den":299.71,"ten":"Là TypeScript. Type string is not assignable to…"},
@@ -759,7 +759,7 @@
         {"t":784.77,"vi":"Bài sau: đọc spec và yêu cầu bằng tiếng Anh, với những từ như MUST, SHOULD, MAY."}
       ]
     },
-    "tak-1-3-spec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-03-spec-2810190e.mp4","durationSec":792.8,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-1-3-spec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-03-spec-2810190e.mp4","durationSec":792.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6545bf612c359329","etag":"58a9dd55abfdbe9f970b92fb2d328c8b","kichThuoc":113953601,"giay":798,"goc":1795519195745,"noiDung":"00d968f66eaac1ca"},
       "parts": [
         {"t":0,"den":175.02,"ten":"Spec là một hợp đồng"},
         {"t":175.02,"den":353.47,"ten":"Chữ hoa quan trọng"},
@@ -902,7 +902,7 @@
         {"t":784.2,"vi":"Bài sau là lab của chương: tóm tắt một README, một luồng issue và một spec."}
       ]
     },
-    "tak-1-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-04-lab-f2ef9bd1.mp4","durationSec":763.42,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-1-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/01-doc-tieng-anh-ky-thuat/01-04-lab-f2ef9bd1.mp4","durationSec":763.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"758733cd7ff4b420","etag":"cc29aaca0f5b453dfd4bfeb9f3e496cf","kichThuoc":102035540,"giay":769,"goc":1795519148227,"noiDung":"4333f90deddaba17"},
       "parts": [
         {"t":0,"den":103.87,"ten":"Tuần đầu đi làm"},
         {"t":103.87,"den":281.72,"ten":"Trước khi xem đáp án"},
@@ -1046,7 +1046,7 @@
         {"t":755.24,"vi":"Tiếp theo là quiz Chương một, rồi Chương hai: viết ticket và bug report bằng tiếng Anh."}
       ]
     },
-    "tak-2-1-ticket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-01-ticket-34326f46.mp4","durationSec":874.55,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-2-1-ticket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-01-ticket-34326f46.mp4","durationSec":874.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5bf5ef2908e70a21","etag":"4308655eadc7ed086e898f146b66909d","kichThuoc":145606217,"giay":880,"goc":1797093496000,"noiDung":"66a723473b3d98fe"},
       "parts": [
         {"t":0,"den":94.97,"ten":"Ticket là lời nhắn cho người không ngồi…"},
         {"t":94.97,"den":226.85,"ten":"Thứ Hai, trưởng nhóm bảo"},
@@ -1208,7 +1208,7 @@
         {"t":865.52,"vi":"Bài sau: bug report, với bước tái hiện, mong đợi, thực tế và mức độ."}
       ]
     },
-    "tak-2-2-bug-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-02-bug-report-a2880e4a.mp4","durationSec":965.72,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-2-2-bug-report": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-02-bug-report-a2880e4a.mp4","durationSec":965.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9dd9a223afb9e31d","etag":"d310224af117af30469809b835d2891a","kichThuoc":151240724,"giay":971,"goc":1797093749136,"noiDung":"2ae73b6bec80bb50"},
       "parts": [
         {"t":0,"den":108.63,"ten":"Bug report chỉ có một việc"},
         {"t":108.63,"den":225.73,"ten":"Trước khi viết lại"},
@@ -1379,7 +1379,7 @@
         {"t":959.39,"vi":"Bài sau: cập nhật trạng thái và bình luận trên ticket."}
       ]
     },
-    "tak-2-3-cap-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-03-cap-nhat-95450092.mp4","durationSec":666.75,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-2-3-cap-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-03-cap-nhat-95450092.mp4","durationSec":666.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"06f79e7fa6d630f2","etag":"65a1d3499ab7d7c355ec40cd1d6e7750","kichThuoc":104043952,"giay":672,"goc":1797097640000,"noiDung":"4d22e80b0e8c17e9"},
       "parts": [
         {"t":0,"den":100.77,"ten":"Ở dự án offshore"},
         {"t":100.77,"den":278.48,"ten":"Mình chạy thật máy chủ labflow-mini của lab…"},
@@ -1510,7 +1510,7 @@
         {"t":659.21,"vi":"Bài sau là lab: viết lại năm bug report tiếng Việt thật thành tiếng Anh rõ ràng."}
       ]
     },
-    "tak-2-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-04-lab-c0ab3c55.mp4","durationSec":809.91,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-2-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/02-ticket-bug-report/02-04-lab-c0ab3c55.mp4","durationSec":809.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c327ede150c8cd0a","etag":"0876990fad00831d42f5744039f19e09","kichThuoc":125494954,"giay":815,"goc":1797098730442,"noiDung":"38044376b032acd0"},
       "parts": [
         {"t":0,"den":155.51,"ten":"Chín giờ sáng"},
         {"t":155.51,"den":297.79,"ten":"Trước khi tái hiện"},
@@ -1680,7 +1680,7 @@
         {"t":802.45,"vi":"Chương sau sang commit message: thể mệnh lệnh và quy tắc năm mươi bảy mươi hai."}
       ]
     },
-    "tak-3-1-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-01-commit-74834321.mp4","durationSec":873.72,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-3-1-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-01-commit-74834321.mp4","durationSec":873.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7bd11b4dc97c135d","etag":"ada0a6e205545109d8bfcf15ba958af5","kichThuoc":134682950,"giay":879,"goc":1797099403202,"noiDung":"076435c7f5b6280b"},
       "parts": [
         {"t":0,"den":170.96,"ten":"Bạn chuyển nhà"},
         {"t":170.96,"den":311.16,"ten":"Vì sao năm mươi và bảy mươi hai?"},
@@ -1847,7 +1847,7 @@
         {"t":864.08,"vi":"Bài sau: mô tả pull request, tóm tắt, vì sao, đã kiểm thế nào và rủi ro."}
       ]
     },
-    "tak-3-2-pr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-02-pr-07b99b73.mp4","durationSec":683.73,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-3-2-pr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-02-pr-07b99b73.mp4","durationSec":683.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"40fd8b0d15595448","etag":"4a97782e5316ba01f4fe667fb1d07752","kichThuoc":107990598,"giay":689,"goc":1797092176659,"noiDung":"d32a65e0a84f3951"},
       "parts": [
         {"t":0,"den":97.23,"ten":"Bạn sửa xe máy cho một người quen"},
         {"t":97.23,"den":277.13,"ten":"Vì sao page âm một ra ba tới…"},
@@ -1973,7 +1973,7 @@
         {"t":674.14,"vi":"Bài sau: bình luận review lịch sự và rõ ràng, gợi ý, câu hỏi, nit và chấp thuận."}
       ]
     },
-    "tak-3-3-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-03-review-e79b6a89.mp4","durationSec":846.98,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-3-3-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-03-review-e79b6a89.mp4","durationSec":846.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"49bc89107be31eae","etag":"f770eb940a985796af52a613dfbb28c8","kichThuoc":132676435,"giay":852,"goc":1797100371000,"noiDung":"f09e338b7d766ef1"},
       "parts": [
         {"t":0,"den":183.78,"ten":"Một người bạn nhờ bạn xem CV"},
         {"t":183.78,"den":360.37,"ten":"Hỏi, đừng mặc định người ta sai"},
@@ -2136,7 +2136,7 @@
         {"t":839.96,"vi":"Bài sau: lab, một pull request trọn vẹn bằng tiếng Anh."}
       ]
     },
-    "tak-3-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-04-lab-a5a4e856.mp4","durationSec":685.14,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-3-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/03-commit-pr-review/03-04-lab-a5a4e856.mp4","durationSec":685.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9254081ead7a312a","etag":"b8bdf756d3232d1ca8a882cd2d463175","kichThuoc":107309474,"giay":690,"goc":1797092183849,"noiDung":"e2d45220f483af66"},
       "parts": [
         {"t":0,"den":98.81,"ten":"Bạn nộp bài tập lớn"},
         {"t":98.81,"den":228.84,"ten":"Bước một. Tên nhánh theo ticket: fix"},
@@ -2267,7 +2267,7 @@
         {"t":677.86,"vi":"Chương sau: email công việc, bắt đầu từ cấu trúc một email."}
       ]
     },
-    "tak-4-1-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-01-cau-truc-782cdfdc.mp4","durationSec":834.4,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-4-1-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-01-cau-truc-782cdfdc.mp4","durationSec":834.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b44a0c095328d7ac","etag":"e60b40f1ea6509ea2348eee43c0fab8e","kichThuoc":131527368,"giay":840,"goc":1797124156059,"noiDung":"8fd82375b1ba71fc"},
       "parts": [
         {"t":0,"den":127.44,"ten":"Khách đọc email của bạn trên điện thoại"},
         {"t":127.44,"den":206.71,"ten":"Cuối cùng là hạn trả lời kèm múi…"},
@@ -2430,7 +2430,7 @@
         {"t":828.98,"vi":"Bài sau: hỏi lại cho rõ yêu cầu."}
       ]
     },
-    "tak-4-2-hoi-lai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-02-hoi-lai-2445c446.mp4","durationSec":634.02,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-4-2-hoi-lai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-02-hoi-lai-2445c446.mp4","durationSec":634.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"661f9de6e3bf0b14","etag":"23176a706eb6f3b19dd55ea64e9d0d48","kichThuoc":93309886,"giay":639,"goc":1797125081975,"noiDung":"aeba896ac441b9e9"},
       "parts": [
         {"t":0,"den":124.57,"ten":"Một yêu cầu mơ hồ tốn đúng một…"},
         {"t":124.57,"den":251.4,"ten":"Vì sao phải hỏi câu một?"},
@@ -2566,7 +2566,7 @@
         {"t":629.37,"vi":"Bài sau: báo trễ hạn."}
       ]
     },
-    "tak-4-4-bao-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-04-bao-su-co-406c23b2.mp4","durationSec":850.05,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-4-4-bao-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-04-bao-su-co-406c23b2.mp4","durationSec":850.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d036740381783b1e","etag":"44e350a600daeac3ae43922e58923b63","kichThuoc":131039606,"giay":855,"goc":1797104332780,"noiDung":"b7f7a8b30bfc3e61"},
       "parts": [
         {"t":0,"den":141.63,"ten":"Bạn ngồi ở cửa ra máy bay"},
         {"t":141.63,"den":315.75,"ten":"Cuối cùng là Next update"},
@@ -2717,7 +2717,7 @@
         {"t":843.75,"vi":"Bài sau: tin nhắn Slack và Teams tự đủ ý."}
       ]
     },
-    "tak-4-5-chat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-05-chat-5382e94c.mp4","durationSec":909.06,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-4-5-chat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-05-chat-5382e94c.mp4","durationSec":909.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d9a439b1d0a9b95f","etag":"7c508264abb92530f741f04920e5bf2d","kichThuoc":133728713,"giay":914,"goc":1797125712720,"noiDung":"ebef47a2e7a7024f"},
       "parts": [
         {"t":0,"den":159.47,"ten":"Bạn gọi cho bạn cùng phòng"},
         {"t":159.47,"den":334.95,"ten":"Câu hỏi đóng"},
@@ -2881,7 +2881,7 @@
         {"t":902.93,"vi":"Bài sau: lab sáu email cho sáu tình huống thật."}
       ]
     },
-    "tak-4-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-06-lab-012ae1d3.mp4","durationSec":917.47,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-4-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/04-email-chat/04-06-lab-012ae1d3.mp4","durationSec":917.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a093dbd145dd6069","etag":"b0c55bdfbf4d1bd857db2086d9c34598","kichThuoc":151999482,"giay":923,"goc":1797101951380,"noiDung":"c08b792e89ddf461"},
       "parts": [
         {"t":0,"den":95.52,"ten":"Mở thư mục Đã gửi của một thực…"},
         {"t":95.52,"den":196.5,"ten":"Bước một: sáu tình huống"},
@@ -3052,7 +3052,7 @@
         {"t":909.71,"vi":"Bài sau: quiz chương bốn, rồi sang chương năm, Q and A list với khách."}
       ]
     },
-    "tak-5-1-qa-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-01-qa-list-b61e6638.mp4","durationSec":940.38,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-5-1-qa-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-01-qa-list-b61e6638.mp4","durationSec":940.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fedb18dcb9606385","etag":"f24746d0ac70aedc53b5203b2d127e25","kichThuoc":159508349,"giay":946,"goc":1797102014756,"noiDung":"d87e7d71d8fd18ab"},
       "parts": [
         {"t":0,"den":157.94,"ten":"Tuần đầu đọc spec của khách"},
         {"t":157.94,"den":333.38,"ten":"Cuối cùng, mã thoát là một"},
@@ -3226,7 +3226,7 @@
         {"t":931.52,"vi":"Bài sau: câu hỏi đóng có đề xuất, chúng tôi giả định X, như vậy có đúng không."}
       ]
     },
-    "tak-5-2-cau-hoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-02-cau-hoi-dong-9be71574.mp4","durationSec":940.57,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-5-2-cau-hoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-02-cau-hoi-dong-9be71574.mp4","durationSec":940.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"99face4772127c47","etag":"6aa912bc9164bfd8d07533ba81e5168b","kichThuoc":160137214,"giay":946,"goc":1797127323266,"noiDung":"efe3265f1bcfe52d"},
       "parts": [
         {"t":0,"den":128.56,"ten":"Cùng một chuyện"},
         {"t":128.56,"den":307.76,"ten":"Thử chạy công cụ kiểm của bài trước…"},
@@ -3414,7 +3414,7 @@
         {"t":932.52,"vi":"Bài sau: xác nhận thay đổi bằng văn bản, và nhận ra phạm vi đang phình to."}
       ]
     },
-    "tak-5-3-xac-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-03-xac-nhan-5841dadd.mp4","durationSec":1049.56,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-5-3-xac-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-03-xac-nhan-5841dadd.mp4","durationSec":1049.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b2f93a230b26e43a","etag":"040efb1176ea1f675cdb13b888cc0236","kichThuoc":181484047,"giay":1055,"goc":1797127469135,"noiDung":"60c6fe107dd18819"},
       "parts": [
         {"t":0,"den":180.56,"ten":"Ngày hai mươi sáu tháng mười một"},
         {"t":180.56,"den":359.37,"ten":"Sáu: email và bảng hỏi đáp nói cùng…"},
@@ -3616,7 +3616,7 @@
         {"t":1042.03,"vi":"Bài sau là bài lab: lập bảng hỏi đáp từ một spec tiếng Anh ba trang."}
       ]
     },
-    "tak-5-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-04-lab-7c607da6.mp4","durationSec":1157.54,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-5-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/05-qa-list-spec/05-04-lab-7c607da6.mp4","durationSec":1157.54,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"eb451873beeb9563","etag":"e6e112a578addac488936b3ee81107a3","kichThuoc":202649873,"giay":1163,"goc":1797130390341,"noiDung":"9d97f547cd707834"},
       "parts": [
         {"t":0,"den":115.36,"ten":"Spec ghi: sinh viên đặt đồ tối đa…"},
         {"t":115.36,"den":291.9,"ten":"Bước một: đọc spec"},
@@ -3840,7 +3840,7 @@
         {"t":1150.6,"vi":"Bài sau mở chương sáu, phần nói: standup sáu mươi giây."}
       ]
     },
-    "tak-6-1-standup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-01-standup-ab98532f.mp4","durationSec":1067.35,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-6-1-standup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-01-standup-ab98532f.mp4","durationSec":1067.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9fcfdf1fd76bfb7a","etag":"d7056fdef9c9e5e835ab6fe2938d03b1","kichThuoc":174333754,"giay":1073,"goc":1797130190613,"noiDung":"7df29488ea73cccb"},
       "parts": [
         {"t":0,"den":136.08,"ten":"Chín giờ mười lăm"},
         {"t":136.08,"den":308.7,"ten":"Quay lại lời An"},
@@ -4052,7 +4052,7 @@
         {"t":1058.73,"vi":"Bài sau: demo cho khách, kịch bản, lời dẫn, và xử lý câu hỏi."}
       ]
     },
-    "tak-6-2-demo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-02-demo-865fc3b4.mp4","durationSec":1008.5,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-6-2-demo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-02-demo-865fc3b4.mp4","durationSec":1008.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8d6d88c617cb9e6d","etag":"c91e55122d6c71c9d4629885aa9bb9da","kichThuoc":168464842,"giay":1014,"goc":1797133605055,"noiDung":"bfaf00463edfcbf4"},
       "parts": [
         {"t":0,"den":176.6,"ten":"Cuối Sprint 6 của dự án LabFlow"},
         {"t":176.6,"den":354.43,"ten":"Tổng kết: đã xong gì"},
@@ -4244,7 +4244,7 @@
         {"t":998.08,"vi":"Bài sau: họp với khách, xin nhắc lại, xác nhận, không đồng ý lịch sự, và chốt việc."}
       ]
     },
-    "tak-6-4-nghe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-04-nghe-fd200a6d.mp4","durationSec":1124.22,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-6-4-nghe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-04-nghe-fd200a6d.mp4","durationSec":1124.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a3fda24c4a7ac981","etag":"b82105b409a4c6ce6881ce56ef9b1267","kichThuoc":172572304,"giay":1129,"goc":1797137285206,"noiDung":"f63c8446996f889a"},
       "parts": [
         {"t":0,"den":185.04,"ten":"Bảy giờ ba mươi sáng ở Bangalore"},
         {"t":185.04,"den":364.02,"ten":"I have a doubt là tôi có một…"},
@@ -4464,7 +4464,7 @@
         {"t":1115.45,"vi":"Bài sau: lab ghi âm một standup, một buổi demo ba phút và một buổi họp đóng vai."}
       ]
     },
-    "tak-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-05-lab-f87cd99b.mp4","durationSec":982.06,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-6-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/06-standup-demo-hop/06-05-lab-f87cd99b.mp4","durationSec":982.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"60d85c1a629756ff","etag":"1988a65b8eeeacd7b3a78cba3c6752b7","kichThuoc":174731094,"giay":987,"goc":1797137102375,"noiDung":"84d97e2d66a1dba1"},
       "parts": [
         {"t":0,"den":183.08,"ten":"An vừa nói xong phần standup đầu tiên…"},
         {"t":183.08,"den":299.29,"ten":"Nhóm một đo độ dài và tốc độ"},
@@ -4662,7 +4662,7 @@
         {"t":975.4,"vi":"Chương sau: từ vựng theo tình huống của một dự án thật."}
       ]
     },
-    "tak-7-1-tu-vung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-01-tu-vung-1e8fd7ad.mp4","durationSec":1336.85,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-7-1-tu-vung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-01-tu-vung-1e8fd7ad.mp4","durationSec":1336.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7459fa18639a58d6","etag":"1869eb7f463baf8e665f94ec28b7ba0f","kichThuoc":242137902,"giay":1342,"goc":1797141387660,"noiDung":"6d12cd2628491282"},
       "parts": [
         {"t":0,"den":177.75,"ten":"Sáu giờ tối thứ Sáu"},
         {"t":177.75,"den":357.44,"ten":"Tin nhắn của An"},
@@ -4927,7 +4927,7 @@
         {"t":1330.29,"vi":"Bài sau: các thuật ngữ người Việt hay phát âm sai."}
       ]
     },
-    "tak-7-3-mau-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-03-mau-cau-2405f96a.mp4","durationSec":1208.92,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-7-3-mau-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-03-mau-cau-2405f96a.mp4","durationSec":1208.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8b271544fdf85e23","etag":"fcff2eb720ba34856564674caadd171b","kichThuoc":195619558,"giay":1214,"goc":1797144724665,"noiDung":"be17dd129a9b771e"},
       "parts": [
         {"t":0,"den":179.38,"ten":"Standup sáng thứ Hai"},
         {"t":179.38,"den":359.22,"ten":"Một điều bất ngờ"},
@@ -5159,7 +5159,7 @@
         {"t":1202.46,"vi":"Bài sau: lab tự kiểm phát âm bằng ghi âm."}
       ]
     },
-    "tak-7-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-04-lab-5ea176d2.mp4","durationSec":1167.87,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-7-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/07-tu-vung-phat-am/07-04-lab-5ea176d2.mp4","durationSec":1167.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0c2cbec69755328f","etag":"ceaafd5285af65ccd1d60ed8f93a3951","kichThuoc":174572305,"giay":1173,"goc":1797144858716,"noiDung":"54c243188a598033"},
       "parts": [
         {"t":0,"den":138.56,"ten":"Cuộc gọi chiều thứ Năm với anh Kenji"},
         {"t":138.56,"den":258.48,"ten":"Trước khi tự làm"},
@@ -5390,7 +5390,7 @@
         {"t":1160.18,"vi":"Bài sau, chương tám: chuẩn bị bài test tiếng Anh của công ty."}
       ]
     },
-    "tak-8-3-tu-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-03-tu-cham-42e0ab8b.mp4","durationSec":1136.01,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-8-3-tu-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-03-tu-cham-42e0ab8b.mp4","durationSec":1136.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"213073c3f40478e4","etag":"81deeb8ff3cb4137251e36e584008423","kichThuoc":172211752,"giay":1141,"goc":1797150522097,"noiDung":"13e276ca3a79752a"},
       "parts": [
         {"t":0,"den":81.04,"ten":"Một khoá học kết thúc"},
         {"t":81.04,"den":233.06,"ten":"Bước một: đo lại bằng đúng các công…"},
@@ -5589,7 +5589,7 @@
         {"t":1128.13,"vi":"Bài sau: phỏng vấn tiếng Anh xin OJT ở FPT Software."}
       ]
     },
-    "tak-8-5-phong-van-ojt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-05-phong-van-ojt-ea44e941.mp4","durationSec":1398.01,"nguonCau":"srt","nguonPhan":"cau",
+    "tak-8-5-phong-van-ojt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-anh-ky-thuat-di-lam/08-bai-test-capstone/08-05-phong-van-ojt-ea44e941.mp4","durationSec":1398.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a94fbb5097d08682","etag":"b41856b2620ed231ae22b694e379053b","kichThuoc":243347118,"giay":1403,"goc":1797150906032,"noiDung":"45da3e3f9f7f4c37"},
       "parts": [
         {"t":0,"den":184.21,"ten":"Nhớ lại một buổi thi vấn đáp ở…"},
         {"t":184.21,"den":298.21,"ten":"Giờ là tám câu hỏi"},

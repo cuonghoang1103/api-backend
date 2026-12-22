@@ -2,7 +2,7 @@
   "courseSlug": "postgresql",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "postgresql-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-01-ve-khoa-hoc-ban-do-f4c02aca.mp4","durationSec":776.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-0-1-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-01-ve-khoa-hoc-ban-do-f4c02aca.mp4","durationSec":776.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9d6eadf309d6842b","etag":"74e3f9121428abd00ca5ac482d28e690","kichThuoc":121047296,"giay":782,"goc":1795659251523,"noiDung":"1bac82d67debd220"},
       "parts": [
         {"t":0,"den":88.25,"ten":"Chào bạn · khoá PostgreSQL · Bìa bài 0.1"},
         {"t":88.25,"den":199.71,"ten":"Mô phỏng: tắt máy là mất?"},
@@ -89,7 +89,7 @@
         {"t":765.57,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, xem qua danh sách bài luyện để biết sau mỗi chương mình sẽ luyện gì nhé."}
       ]
     },
-    "postgresql-0-2-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-02-cach-hoc-go-chay-doc-ke-hoach-tron-efe481ce.mp4","durationSec":1073.6,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-0-2-cach-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-02-cach-hoc-go-chay-doc-ke-hoach-tron-efe481ce.mp4","durationSec":1073.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"700b03f110b76c35","etag":"e2416c9033d7e672f7b61ded45281dfd","kichThuoc":158327423,"giay":1074,"goc":1797123190352,"tron":true,"noiDung":"2ff8527ae1601f96"},
       "parts": [
         {"t":5.1,"den":116.99,"ten":"Phần 1 · Chào bạn · ôn bài 0.1 · Bìa bài 0.2"},
         {"t":116.99,"den":214.47,"ten":"Phần 1 · Mô phỏng: JOIN nở dòng · Quy tắc duy nhất: gõ và chạy"},
@@ -266,7 +266,7 @@
         {"t":1057.81,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, xem danh sách bài luyện để biết sau mỗi chương mình sẽ luyện gì nhé."}
       ]
     },
-    "postgresql-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-04-cai-dat-docker-ket-noi-tron-ae9b86bd.mp4","durationSec":1272.11,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-0-3-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-04-cai-dat-docker-ket-noi-tron-ae9b86bd.mp4","durationSec":1272.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dbe74bda40381237","etag":"4e4f294e4400ad02b24b6206f1531f24","kichThuoc":181209210,"giay":1272,"goc":1797123705181,"tron":true,"noiDung":"0d9dd52ff9658ab8"},
       "parts": [
         {"t":5.1,"den":101.63,"ten":"Phần 1 · Chào bạn · ôn bài 0.2 · Bìa bài 0.3"},
         {"t":101.63,"den":213.36,"ten":"Phần 1 · Ba cách có máy chủ · Docker trong ba từ"},
@@ -464,7 +464,7 @@
         {"t":1254.21,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, làm lại các bước dựng máy chủ và tạo bảng bằng chính tay mình, rồi hãy sang bài sau cho chắc nhé."}
       ]
     },
-    "postgresql-0-4-mo-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-06-may-chu-client-ket-noi-tron-ea6b38b7.mp4","durationSec":1127.77,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-0-4-mo-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-06-may-chu-client-ket-noi-tron-ea6b38b7.mp4","durationSec":1127.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79f5389caf1630b3","etag":"9a398a3526b3e190809c3b1cd15bd964","kichThuoc":160164955,"giay":1128,"goc":1797123778736,"tron":true,"noiDung":"5d73b199e3aab1e5"},
       "parts": [
         {"t":5.1,"den":106.88,"ten":"Phần 1 · Chào bạn · ôn bài 0.3 · Bìa bài 0.4"},
         {"t":106.88,"den":207.72,"ten":"Phần 1 · Ví dụ đời thường: nhà hàng"},
@@ -632,7 +632,7 @@
         {"t":1111.77,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, xem các bài luyện của chương đầu, rồi hãy đi tiếp cho chắc nhé."}
       ]
     },
-    "postgresql-0-5-tu-sql-server-mysql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-08-tu-sql-server-mysql-doi-ten-tron-ce169b5d.mp4","durationSec":1468.37,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-0-5-tu-sql-server-mysql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/00-gioi-thieu-huong-dan-hoc/00-08-tu-sql-server-mysql-doi-ten-tron-ce169b5d.mp4","durationSec":1468.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ecc2ee9a12a8a7a9","etag":"171a972f3e5371db1de6a110bddd5677","kichThuoc":275384166,"giay":1468,"goc":1797123812731,"tron":true,"noiDung":"bd57212011472bd3"},
       "parts": [
         {"t":5.1,"den":105.82,"ten":"Phần 1 · Chào bạn · ôn bài 0.4 · Bìa bài 0.5"},
         {"t":105.82,"den":204.69,"ten":"Phần 1 · Ví dụ đời thường: chuyển nhà"},
@@ -859,7 +859,7 @@
         {"t":1450.82,"vi":"Học xong bài này, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, dịch thử vài câu SQL Server quen thuộc sang PostgreSQL, rồi hãy sang chương một nhé."}
       ]
     },
-    "postgresql-1-1-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-01-mo-hinh-quan-he-tron-34b9de42.mp4","durationSec":1081.02,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-1-1-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-01-mo-hinh-quan-he-tron-34b9de42.mp4","durationSec":1081.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f4728992e38f042","etag":"44de04c81c3827a5e77b1937c22a4886","kichThuoc":164573742,"giay":1081,"goc":1797124511876,"tron":true,"noiDung":"49f7d17c6430401c"},
       "parts": [
         {"t":5.1,"den":99.43,"ten":"Phần 1 · Chào bạn · ôn bài 0.4 · Bìa bài 1.1"},
         {"t":99.43,"den":183.72,"ten":"Phần 1 · Ví dụ đời thường: cuốn sổ giấy · Bảng, dòng, cột"},
@@ -1031,7 +1031,7 @@
         {"t":1064.08,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, tự dựng hai bảng có khoá ngoại và thử phá chúng, rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-1-2-acid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-03-acid-bon-bao-dam-tron-4ae5b0fc.mp4","durationSec":1133.48,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-1-2-acid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-03-acid-bon-bao-dam-tron-4ae5b0fc.mp4","durationSec":1133.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bac994eecd75bcd1","etag":"b1cf2f70770750b115e39e5fab26a42c","kichThuoc":163619982,"giay":1133,"goc":1797124522996,"tron":true,"noiDung":"79400dc63598e6f0"},
       "parts": [
         {"t":5.1,"den":94.36,"ten":"Phần 1 · Chào bạn · ôn bài 1.1 · Bìa bài 1.2"},
         {"t":94.36,"den":199.74,"ten":"Phần 1 · Mô phỏng: chuyển tiền trên sổ giấy · Chuyển tiền trên giấy"},
@@ -1211,7 +1211,7 @@
         {"t":1116.41,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, tự dựng một vụ chuyển tiền rồi cố tình phá nó, rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-1-3-vs-alternatives": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-05-postgresql-vs-mysql-sqlite-tron-5d3b6e9c.mp4","durationSec":937.71,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-1-3-vs-alternatives": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-05-postgresql-vs-mysql-sqlite-tron-5d3b6e9c.mp4","durationSec":937.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fbdbce0b9b5268d4","etag":"159eb460da2f73f2bf036819af3ba5ed","kichThuoc":136659030,"giay":938,"goc":1797129884765,"tron":true,"noiDung":"cff1fced0a8cc0f2"},
       "parts": [
         {"t":5.1,"den":86.88,"ten":"Phần 1 · Chào bạn · ôn bài 1.2 · Bìa bài 1.3"},
         {"t":86.88,"den":165.63,"ten":"Phần 1 · Ví dụ đời thường: ba cách giữ hồ sơ"},
@@ -1351,7 +1351,7 @@
         {"t":921.25,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, thử tự chọn cơ sở dữ liệu cho vài tình huống, rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-1-4-dong-chay-truy-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-07-dong-chay-truy-van-tron-65e8067a.mp4","durationSec":1042.33,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-1-4-dong-chay-truy-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/01-vi-sao-postgresql/01-07-dong-chay-truy-van-tron-65e8067a.mp4","durationSec":1042.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"467c8392c756b4f6","etag":"fc94d27eb456d1894b16e44330625854","kichThuoc":143095344,"giay":1042,"goc":1797130253423,"tron":true,"noiDung":"0ff14aba001f48da"},
       "parts": [
         {"t":5.1,"den":89.19,"ten":"Phần 1 · Chào bạn · ôn bài 1.3 · Bìa bài 1.4"},
         {"t":89.19,"den":179.52,"ten":"Phần 1 · Ví dụ đời thường: bếp nhà hàng · Năm trạm của một truy vấn"},
@@ -1512,7 +1512,7 @@
         {"t":1026.76,"vi":"Trước khi sang, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, chạy EXPLAIN trên vài truy vấn của chính bạn, rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-10-1-doc-explain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-01-doc-ke-hoach-explain-tron-ead40ba1.mp4","durationSec":1231.57,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-10-1-doc-explain": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-01-doc-ke-hoach-explain-tron-ead40ba1.mp4","durationSec":1231.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21231c74db5eedaf","etag":"1bb2bc31ffc61da8041be1790d6fde4b","kichThuoc":204688516,"giay":1232,"goc":1797137213385,"tron":true,"noiDung":"611cc3e178ef391a"},
       "parts": [
         {"t":5.1,"den":107.28,"ten":"Phần 1 · Chào bạn · ôn Chương 9 · Bìa bài 10.1"},
         {"t":107.28,"den":195.55,"ten":"Phần 1 · Ví dụ đời thường: app chỉ đường"},
@@ -1700,7 +1700,7 @@
         {"t":1214.47,"vi":"Bài sau, 10.2, mở nút Hash Join ra xem: một câu JOIN có tới ba thuật toán chạy phía sau, và cách nhận ra cái nào đang làm chậm bạn."}
       ]
     },
-    "postgresql-10-2-chien-luoc-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-03-chien-luoc-join-tron-20d0bda3.mp4","durationSec":1105.52,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-10-2-chien-luoc-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-03-chien-luoc-join-tron-20d0bda3.mp4","durationSec":1105.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9c16f08b1b1c290e","etag":"2e2f4fc036a421549d9cd2aca44d8985","kichThuoc":194874255,"giay":1106,"goc":1797137235775,"tron":true,"noiDung":"0f4ab40d78136ad4"},
       "parts": [
         {"t":5.1,"den":134.71,"ten":"Phần 1 · Chào bạn · ôn bài 10.1 · Bìa bài 10.2"},
         {"t":134.71,"den":214.65,"ten":"Phần 1 · Một JOIN, ba thuật toán · Nested Loop: vòng lặp lồng nhau"},
@@ -1877,7 +1877,7 @@
         {"t":1088.28,"vi":"Bài sau, 10.3: những con số ước lượng đó từ đâu ra, và chuyện gì xảy ra khi bộ lập kế hoạch tưởng một dòng mà thật ra là năm mươi nghìn."}
       ]
     },
-    "postgresql-10-3-thong-ke-uoc-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-05-thong-ke-uoc-luong-tron-1f9ac0ad.mp4","durationSec":1068.54,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-10-3-thong-ke-uoc-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-05-thong-ke-uoc-luong-tron-1f9ac0ad.mp4","durationSec":1068.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f0a4b00882c940cd","etag":"169840cbccad6de4f7bbc17166b75756","kichThuoc":188765779,"giay":1069,"goc":1797137444491,"tron":true,"noiDung":"f21e0327c60b5797"},
       "parts": [
         {"t":5.1,"den":85.99,"ten":"Phần 1 · Chào bạn · ôn bài 10.2 · Bìa bài 10.3"},
         {"t":85.99,"den":188.1,"ten":"Phần 1 · Ví dụ đời thường: bếp ăn của trường · Ước lượng từ đâu ra"},
@@ -2034,7 +2034,7 @@
         {"t":1048.47,"vi":"Bài sau, 10.4, bài cuối chương: đếm số trang một truy vấn chạm vào bằng BUFFERS, xem sắp xếp tràn đĩa, tìm câu chậm bằng pg_stat_statements, và tinh chỉnh một truy vấn Prisma thật."}
       ]
     },
-    "postgresql-10-4-buffers-tinh-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-07-buffers-tinh-chinh-tron-28155be6.mp4","durationSec":1109.21,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-10-4-buffers-tinh-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-07-buffers-tinh-chinh-tron-28155be6.mp4","durationSec":1109.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7892327cf0647f1f","etag":"bd9c04ab914f70b5ca0e4997be083134","kichThuoc":198090089,"giay":1109,"goc":1797137667213,"tron":true,"noiDung":"282df1a538e1ba17"},
       "parts": [
         {"t":5.1,"den":89.36,"ten":"Phần 1 · Chào bạn · ôn bài 10.3 · Bìa bài 10.4"},
         {"t":89.36,"den":176.24,"ten":"Phần 1 · Ví dụ đời thường: bàn học trong thư viện · Buffer là gì"},
@@ -2197,7 +2197,7 @@
         {"t":1089.96,"vi":"Chương sau, Chương 11, chuyển từ tốc độ sang đúng đắn: giao dịch, MVCC, mức cô lập và khoá, chuyện gì xảy ra khi hai người cùng sửa một dòng cùng lúc."}
       ]
     },
-    "postgresql-11-1-giao-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-01-giao-dich-tron-7c05181a.mp4","durationSec":1138.03,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-11-1-giao-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-01-giao-dich-tron-7c05181a.mp4","durationSec":1138.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"954e409a81a7b1fb","etag":"d7c365d4e3ecc7f0d05268930924a508","kichThuoc":180542743,"giay":1138,"goc":1797137772957,"tron":true,"noiDung":"86fa507c60c51fd2"},
       "parts": [
         {"t":5.1,"den":93.78,"ten":"Phần 1 · Chào bạn · mở Chương 11 · Bìa bài 11.1"},
         {"t":93.78,"den":184.64,"ten":"Phần 1 · Ví dụ đời thường: chuyển tiền là hai bước"},
@@ -2387,7 +2387,7 @@
         {"t":1127.03,"vi":"Câu trả lời là MVCC, nhiều phiên bản của cùng một dòng."}
       ]
     },
-    "postgresql-11-2-mvcc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-03-mvcc-tron-18ca4665.mp4","durationSec":1012.86,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-11-2-mvcc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-03-mvcc-tron-18ca4665.mp4","durationSec":1012.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a439db71116f5745","etag":"83704a6fbf18bb099b300c57e1b77b22","kichThuoc":162284101,"giay":1013,"goc":1797138075743,"tron":true,"noiDung":"3e29e061c476bdce"},
       "parts": [
         {"t":5.1,"den":110.74,"ten":"Phần 1 · Chào bạn · ôn bài 11.1 · Bìa bài 11.2"},
         {"t":110.74,"den":199.57,"ten":"Phần 1 · MVCC trong một câu · Ba cột ẩn: xmin, xmax, ctid"},
@@ -2558,7 +2558,7 @@
         {"t":1003.46,"vi":"Chính lựa chọn đó tạo ra ba mức cô lập."}
       ]
     },
-    "postgresql-11-3-muc-co-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-05-muc-co-lap-tron-ab8700e3.mp4","durationSec":1064.72,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-11-3-muc-co-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-05-muc-co-lap-tron-ab8700e3.mp4","durationSec":1064.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fff1e2671d437769","etag":"fd75524935400c2084ce5218334ceb16","kichThuoc":174846247,"giay":1065,"goc":1797138203281,"tron":true,"noiDung":"db5fa4d03501e674"},
       "parts": [
         {"t":5.1,"den":108.29,"ten":"Phần 1 · Chào bạn · ôn bài 11.2 · Bìa bài 11.3"},
         {"t":108.29,"den":209.87,"ten":"Phần 1 · Bốn hiện tượng bất thường"},
@@ -2730,7 +2730,7 @@
         {"t":1051.57,"vi":"Con bug ăn cắp tiền, ba cách sửa, hàng đợi SKIP LOCKED, và một deadlock thật."}
       ]
     },
-    "postgresql-11-4-khoa-deadlock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-07-khoa-deadlock-tron-98906fce.mp4","durationSec":1004.05,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-11-4-khoa-deadlock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/11-giao-dich-dong-thoi/11-07-khoa-deadlock-tron-98906fce.mp4","durationSec":1004.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"630f9bd0d430e93d","etag":"cbde974022a046212db48245ddacdb12","kichThuoc":160908118,"giay":1004,"goc":1797138207528,"tron":true,"noiDung":"645332d570d6584b"},
       "parts": [
         {"t":5.1,"den":108.4,"ten":"Phần 1 · Chào bạn · ôn bài 11.3 · Bìa bài 11.4"},
         {"t":108.4,"den":189.92,"ten":"Phần 1 · Người ghi chờ người ghi · Chạy thật: ai đang chặn ai"},
@@ -2898,7 +2898,7 @@
         {"t":989.7,"vi":"Lab sáu sẽ ghép tất cả: đặt một đơn hàng CT Shop trong một giao dịch, khoá tồn kho bằng FOR UPDATE."}
       ]
     },
-    "postgresql-12-1-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-01-ham-tron-4dcbd294.mp4","durationSec":1388.84,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-12-1-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-01-ham-tron-4dcbd294.mp4","durationSec":1388.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba244a75f51024a8","etag":"e682e73492eae899a657bce1fee3fc8b","kichThuoc":228866086,"giay":1389,"goc":1797138408647,"tron":true,"noiDung":"3154ddcd8c3e4061"},
       "parts": [
         {"t":5.1,"den":100.94,"ten":"Phần 1 · Chào bạn · mở Chương 12 · Bìa bài 12.1"},
         {"t":100.94,"den":179.3,"ten":"Phần 1 · Ví dụ đời thường: cái máy bán hàng"},
@@ -3123,7 +3123,7 @@
         {"t":1373.27,"vi":"Bài sau là trigger: một hàm mà cơ sở dữ liệu tự gọi mỗi khi một dòng thay đổi, như cái chuông cửa reo bất kể ai bấm."}
       ]
     },
-    "postgresql-12-2-trigger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-03-trigger-tron-f7ff9276.mp4","durationSec":1372.22,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-12-2-trigger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-03-trigger-tron-f7ff9276.mp4","durationSec":1372.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7d7d3f7cf6b33036","etag":"215fb899e7d4102cfbce6afb6c8630de","kichThuoc":221417108,"giay":1372,"goc":1797138705910,"tron":true,"noiDung":"5360bb15a3549508"},
       "parts": [
         {"t":5.1,"den":98.1,"ten":"Phần 1 · Chào bạn · bài trigger · Bìa bài 12.2"},
         {"t":98.1,"den":207.91,"ten":"Phần 1 · Ví dụ đời thường: cái chuông cửa"},
@@ -3344,7 +3344,7 @@
         {"t":1355.72,"vi":"Bài sau là view: một cái cửa sổ nhìn vào dữ liệu, không chứa dữ liệu, mà vẫn đổi được cách bạn nhìn và cách bạn cho người khác nhìn."}
       ]
     },
-    "postgresql-12-3-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-05-view-tron-d2865271.mp4","durationSec":1177.92,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-12-3-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-05-view-tron-d2865271.mp4","durationSec":1177.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b30ac6e714074e3","etag":"129bc5ea599bea464a1e63f19fea18ea","kichThuoc":188924919,"giay":1178,"goc":1797138727645,"tron":true,"noiDung":"82a65c8460e9b886"},
       "parts": [
         {"t":5.1,"den":100.86,"ten":"Phần 1 · Chào bạn · bài view · Bìa bài 12.3"},
         {"t":100.86,"den":193.76,"ten":"Phần 1 · Ví dụ đời thường: cái cửa sổ"},
@@ -3540,7 +3540,7 @@
         {"t":1160.22,"vi":"Bài sau là materialized view: khi truy vấn quá đắt, bạn lưu luôn kết quả, đổi độ tươi lấy tốc độ, và phải tự quyết định lúc nào làm mới."}
       ]
     },
-    "postgresql-12-4-materialized-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-07-materialized-view-tron-21cab2d0.mp4","durationSec":1240.88,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-12-4-materialized-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-07-materialized-view-tron-21cab2d0.mp4","durationSec":1240.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b808efdabaa37d0f","etag":"94ba1f11b96ac5bc07e0bd60ec2d7568","kichThuoc":196486855,"giay":1241,"goc":1797139203310,"tron":true,"noiDung":"37c5dff714a8bfd9"},
       "parts": [
         {"t":5.1,"den":99.07,"ten":"Phần 1 · Chào bạn · bài materialized view · Bìa bài 12.4"},
         {"t":99.07,"den":178.27,"ten":"Phần 1 · Ví dụ đời thường: tấm ảnh chụp"},
@@ -3741,7 +3741,7 @@
         {"t":1225.42,"vi":"Lab sáu đưa trigger và view vào làm việc trên cửa hàng CT Shop: luật tồn kho, nhật ký kiểm toán và bảng điều khiển doanh thu."}
       ]
     },
-    "postgresql-13-1-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-01-jsonb-tron-f9c73003.mp4","durationSec":1401,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-13-1-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-01-jsonb-tron-f9c73003.mp4","durationSec":1401,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c09a7efdb372e1a1","etag":"aaaac73d922915202e6116a08d32c4ea","kichThuoc":260195759,"giay":1401,"goc":1797139504339,"tron":true,"noiDung":"6ddaf4911809c867"},
       "parts": [
         {"t":5.1,"den":100.16,"ten":"Phần 1 · Chào bạn · mở Chương 13 · Bìa bài 13.1"},
         {"t":100.16,"den":188.26,"ten":"Phần 1 · Ví dụ đời thường: tờ khai và tờ thông số"},
@@ -3957,7 +3957,7 @@
         {"t":1385.76,"vi":"Trước khi sang bài mới, bạn chạy lại các câu trong bài ngay dưới video, và làm bài luyện JSONB trên Code Lab PostgreSQL nhé."}
       ]
     },
-    "postgresql-13-2-gin-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-03-gin-jsonb-tron-4e529cfe.mp4","durationSec":1150.12,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-13-2-gin-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-03-gin-jsonb-tron-4e529cfe.mp4","durationSec":1150.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9158fa6dd4cd0a50","etag":"f9ff502e2dc57e0be7cdc7d1d68851d0","kichThuoc":232161259,"giay":1150,"goc":1797139923526,"tron":true,"noiDung":"14612851d262c890"},
       "parts": [
         {"t":5.1,"den":83.44,"ten":"Phần 1 · Chào bạn · ôn bài 13.1 · Bìa bài 13.2"},
         {"t":83.44,"den":165.51,"ten":"Phần 1 · Ví dụ đời thường: mục lục cuối sách · Toán tử chứa"},
@@ -4155,7 +4155,7 @@
         {"t":1134.9,"vi":"Trước khi sang bài mới, bạn chạy lại các phép đo trong bài ngay dưới video, và làm bài luyện chỉ mục GIN trên Code Lab PostgreSQL nhé."}
       ]
     },
-    "postgresql-13-3-full-text-search": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-05-full-text-search-tron-4df878fb.mp4","durationSec":1118.87,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-13-3-full-text-search": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-05-full-text-search-tron-4df878fb.mp4","durationSec":1118.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9381c860dd64d2e2","etag":"f7ba88067afe267c479686344f623379","kichThuoc":221312177,"giay":1119,"goc":1797140304962,"tron":true,"noiDung":"03873052aae347e1"},
       "parts": [
         {"t":5.1,"den":87.45,"ten":"Phần 1 · Chào bạn · ôn bài 13.2 · Bìa bài 13.3"},
         {"t":87.45,"den":185.36,"ten":"Phần 1 · Vì sao LIKE không phải là tìm kiếm · to_tsvector: bốn bước"},
@@ -4324,7 +4324,7 @@
         {"t":1103.75,"vi":"Trước khi sang bài mới, bạn chạy lại các truy vấn ngay dưới video, và làm bài luyện tìm kiếm toàn văn trên Code Lab PostgreSQL nhé."}
       ]
     },
-    "postgresql-13-4-trigram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-07-trigram-tron-2b9f797b.mp4","durationSec":1127.7,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-13-4-trigram": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-07-trigram-tron-2b9f797b.mp4","durationSec":1127.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f67f07033ddc589b","etag":"27907d5f226b07c3bbf33cd17efa38a9","kichThuoc":220887773,"giay":1128,"goc":1797140317367,"tron":true,"noiDung":"7c4b152870792de2"},
       "parts": [
         {"t":5.1,"den":84.4,"ten":"Phần 1 · Chào bạn · ôn bài 13.3 · Bìa bài 13.4"},
         {"t":84.4,"den":184.12,"ten":"Phần 1 · Khi người dùng gõ sai chính tả · Trigram là gì"},
@@ -4496,7 +4496,7 @@
         {"t":1112.59,"vi":"Trước khi làm lab, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, luyện các bài trigram và tìm kiếm không dấu nhé."}
       ]
     },
-    "postgresql-14-1-gia-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-01-gia-ket-noi-tron-68a5e6ca.mp4","durationSec":1025.66,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-14-1-gia-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-01-gia-ket-noi-tron-68a5e6ca.mp4","durationSec":1025.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"20b8c73d46b7dbfd","etag":"173cd6fa768033f4fe7f97b3f5d790ba","kichThuoc":182617478,"giay":1026,"goc":1797141043271,"tron":true,"noiDung":"8c281a076fb73de2"},
       "parts": [
         {"t":5.1,"den":92.06,"ten":"Phần 1 · Chào bạn · ôn Chương 13 · Một kết nối tốn những gì"},
         {"t":92.06,"den":169.22,"ten":"Phần 1 · Ví dụ đời thường: mỗi khách một người phục vụ"},
@@ -4655,7 +4655,7 @@
         {"t":1009.66,"vi":"Bài sau, 14.2: pool nên lớn cỡ nào, pool của Prisma, và PgBouncer chạy thật, kể cả những thứ nó làm hỏng."}
       ]
     },
-    "postgresql-14-2-pool-pgbouncer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-03-pool-pgbouncer-tron-46683f02.mp4","durationSec":1054.04,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-14-2-pool-pgbouncer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-03-pool-pgbouncer-tron-46683f02.mp4","durationSec":1054.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e0af9f7af8c526c9","etag":"39b294b930088b3e8f9df3556cae5194","kichThuoc":181776620,"giay":1054,"goc":1797141058019,"tron":true,"noiDung":"626ac357b9511a3a"},
       "parts": [
         {"t":5.1,"den":84.52,"ten":"Phần 1 · Chào bạn · ôn bài 14.1 · Pool: trong app và đứng trước app"},
         {"t":84.52,"den":185.9,"ten":"Phần 1 · Ví dụ đời thường: bến xe buýt"},
@@ -4819,7 +4819,7 @@
         {"t":1036.31,"vi":"Bài sau, 14.3: nửa còn lại của việc vận hành, ai dọn những phiên bản dòng chết mà mỗi câu UPDATE bỏ lại, dọn lúc nào, và cái gì chặn việc dọn."}
       ]
     },
-    "postgresql-14-3-vacuum-bloat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-05-vacuum-bloat-tron-bd7c5421.mp4","durationSec":1044.84,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-14-3-vacuum-bloat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-05-vacuum-bloat-tron-bd7c5421.mp4","durationSec":1044.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef58d4ecc19b7656","etag":"95a7ce1b9c5826cc1d97c2b226081e00","kichThuoc":187982705,"giay":1045,"goc":1797141487248,"tron":true,"noiDung":"09bcd8ecbff0311b"},
       "parts": [
         {"t":5.1,"den":89,"ten":"Phần 1 · Chào bạn · ôn bài 14.2 · VACUUM, autovacuum và bloat"},
         {"t":89,"den":192.75,"ten":"Phần 1 · Ví dụ đời thường: bàn bẩn trong quán ăn"},
@@ -4989,7 +4989,7 @@
         {"t":1027.17,"vi":"Bài sau, 14.4: giám sát. Biến câu \"sao nó chậm thế\" thành một chẩn đoán, bằng ba khung nhìn, log máy chủ, và năm con số đáng đặt cảnh báo."}
       ]
     },
-    "postgresql-14-4-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-07-giam-sat-tron-a5c9dd97.mp4","durationSec":1012.89,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-14-4-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/14-ket-noi-pool-van-hanh/14-07-giam-sat-tron-a5c9dd97.mp4","durationSec":1012.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fafcde5ad80fc650","etag":"5a4ba788a0b79e5eb31c33a94c1a72b3","kichThuoc":180336390,"giay":1013,"goc":1797141508866,"tron":true,"noiDung":"f7550e3d7a1e96ec"},
       "parts": [
         {"t":5.1,"den":82.69,"ten":"Phần 1 · Chào bạn · ôn bài 14.3 · Giám sát: trả lời câu sao nó chậm"},
         {"t":82.69,"den":183.53,"ten":"Phần 1 · Ví dụ đời thường: bảng đồng hồ ô tô"},
@@ -5142,7 +5142,7 @@
         {"t":997.42,"vi":"Chương sau, 15.1: sao lưu bằng pg dump, phần vận hành cứu bạn khi mọi thứ ở trên đều đã thất bại."}
       ]
     },
-    "postgresql-15-1-pg-dump": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-01-pg-dump-tron-e937da2a.mp4","durationSec":1152.64,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-15-1-pg-dump": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-01-pg-dump-tron-e937da2a.mp4","durationSec":1152.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"704af1a38d06c70c","etag":"7b17201c4387d495b8900a020b9bab00","kichThuoc":191836184,"giay":1153,"goc":1797141543734,"tron":true,"noiDung":"e2ae36d364e67a0e"},
       "parts": [
         {"t":5.1,"den":96.21,"ten":"Phần 1 · Chào bạn · mở Chương 15 · Bìa bài 15.1"},
         {"t":96.21,"den":198.92,"ten":"Phần 1 · Ví dụ đời thường: tấm ảnh và chiếc camera · Hai họ sao lưu"},
@@ -5320,7 +5320,7 @@
         {"t":1130.16,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới video, tự dump một schema, khôi phục lên cơ sở dữ liệu mới và đếm lại dòng cho chắc nhé. Bài sau, mình cố ý xoá một bảng, rồi đưa nó về đúng một giây trước khi xoá."}
       ]
     },
-    "postgresql-15-2-wal-pitr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-03-wal-pitr-tron-440fec4b.mp4","durationSec":1191.38,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-15-2-wal-pitr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-03-wal-pitr-tron-440fec4b.mp4","durationSec":1191.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc12d036ff7ff43b","etag":"5062695581a95ee004c9683fd8c07520","kichThuoc":210064707,"giay":1191,"goc":1797142307290,"tron":true,"noiDung":"2b8e278910e935fa"},
       "parts": [
         {"t":5.1,"den":87.19,"ten":"Phần 1 · Chào bạn · ôn bài 15.1 · Bìa bài 15.2"},
         {"t":87.19,"den":201.24,"ten":"Phần 1 · Ví dụ đời thường: cuốn sổ của thu ngân"},
@@ -5501,7 +5501,7 @@
         {"t":1179.15,"vi":"Bài sau, chính dòng WAL này được truyền trực tiếp sang một máy chủ thứ hai: nhân bản."}
       ]
     },
-    "postgresql-15-3-nhan-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-05-nhan-ban-tron-bfa44396.mp4","durationSec":1178.09,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-15-3-nhan-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-05-nhan-ban-tron-bfa44396.mp4","durationSec":1178.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c7d5fb1e77f87fb0","etag":"28f369a904d46f80a011fe14df0df438","kichThuoc":197548231,"giay":1178,"goc":1797142334807,"tron":true,"noiDung":"6bf682f11566cddf"},
       "parts": [
         {"t":5.1,"den":81.54,"ten":"Phần 1 · Chào bạn · ôn bài 15.2 · Bìa bài 15.3"},
         {"t":81.54,"den":190.08,"ten":"Phần 1 · Ví dụ đời thường: giờ chính tả"},
@@ -5682,7 +5682,7 @@
         {"t":1167.25,"vi":"Bài sau: khi một bảng quá lớn, mình chia nó thành nhiều mảnh."}
       ]
     },
-    "postgresql-15-4-phan-manh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-07-phan-manh-tron-182f4f1d.mp4","durationSec":1005.33,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-15-4-phan-manh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-07-phan-manh-tron-182f4f1d.mp4","durationSec":1005.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"80818cdb4e163631","etag":"ce99612b8be3741808ec1e16357fda9c","kichThuoc":181482698,"giay":1005,"goc":1797142478349,"tron":true,"noiDung":"b2367f1a7a88519e"},
       "parts": [
         {"t":5.1,"den":85.98,"ten":"Phần 1 · Chào bạn · ôn bài 15.3 · Bìa bài 15.4"},
         {"t":85.98,"den":162.12,"ten":"Phần 1 · Ví dụ đời thường: tủ hồ sơ · Khai báo bảng phân mảnh"},
@@ -5841,7 +5841,7 @@
         {"t":980.89,"vi":"Học xong bài này, bạn bấm vào link Code Lab ngay dưới video, tự dựng mảnh theo tháng và tập xoay vòng tạo trước, bỏ cũ nhé. Tiếp theo là Lab 8: diễn tập vận hành thật cho Chương 14 và 15, từ sao lưu, khôi phục, tới dựng bản sao và đo độ trễ."}
       ]
     },
-    "postgresql-16-1-prisma-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-01-prisma-migration-tron-f5f92577.mp4","durationSec":1325.89,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-16-1-prisma-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-01-prisma-migration-tron-f5f92577.mp4","durationSec":1325.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1cfa107782260a13","etag":"467d7a100ef19fba7d11fdba0c46c186","kichThuoc":245212697,"giay":1326,"goc":1797143309978,"tron":true,"noiDung":"f6f7a5a8c9768425"},
       "parts": [
         {"t":5.1,"den":105.54,"ten":"Phần 1 · Chào bạn · ôn Chương 15 · Prisma và migration"},
         {"t":105.54,"den":204.32,"ten":"Phần 1 · Ví dụ đời thường: bản vẽ và sổ sửa nhà"},
@@ -6047,7 +6047,7 @@
         {"t":1310.92,"vi":"Bài sau, 16.2: đọc một lược đồ production thật, sáu trăm lẻ hai model của chính trang cuongthai.com."}
       ]
     },
-    "postgresql-16-2-luoc-do-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-03-luoc-do-that-tron-90f30cdc.mp4","durationSec":1133.89,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-16-2-luoc-do-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-03-luoc-do-that-tron-90f30cdc.mp4","durationSec":1133.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c600caff91a9b9dd","etag":"460523d711f23767cf6c4c0319141945","kichThuoc":208525233,"giay":1134,"goc":1797143311089,"tron":true,"noiDung":"04e97fdb324905c7"},
       "parts": [
         {"t":5.1,"den":87.29,"ten":"Phần 1 · Chào bạn · ôn bài 16.1 · Đọc một lược đồ production thật"},
         {"t":87.29,"den":176,"ten":"Phần 1 · Ví dụ đời thường: bản đồ, không phải danh bạ"},
@@ -6227,7 +6227,7 @@
         {"t":1119.1,"vi":"Bài sau, 16.3: checklist trước khi ra production, từng mục kèm một sự cố có thật của chính trang này."}
       ]
     },
-    "postgresql-16-3-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-05-checklist-tron-b73b6577.mp4","durationSec":1131.18,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-16-3-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-05-checklist-tron-b73b6577.mp4","durationSec":1131.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cd3394006d518cbe","etag":"b643d047fe21221cb4f99dc69e8e07c2","kichThuoc":187951442,"giay":1131,"goc":1797144066089,"tron":true,"noiDung":"00ad46a13e9c8d88"},
       "parts": [
         {"t":5.1,"den":80.8,"ten":"Phần 1 · Chào bạn · ôn bài 16.2 · Checklist trước khi ra production"},
         {"t":80.8,"den":156.6,"ten":"Phần 1 · Ví dụ đời thường: bảng kiểm của phi công"},
@@ -6398,7 +6398,7 @@
         {"t":1115.98,"vi":"Bài sau, 16.4, bài cuối của chương: chẩn đoán bốn sự cố thật chỉ bằng thống kê, và đề bài cho Lab 9."}
       ]
     },
-    "postgresql-16-4-capstone": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-07-capstone-tron-3edc9481.mp4","durationSec":1102.08,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-16-4-capstone": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-07-capstone-tron-3edc9481.mp4","durationSec":1102.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"492891a1046e2d28","etag":"2defe968bcfc99e410ee2e94746aa8fd","kichThuoc":191622230,"giay":1102,"goc":1797144188104,"tron":true,"noiDung":"057f1865f69045c1"},
       "parts": [
         {"t":5.1,"den":92.66,"ten":"Phần 1 · Chào bạn · ôn bài 16.3 · Capstone: bốn sự cố"},
         {"t":92.66,"den":168.37,"ten":"Phần 1 · Ví dụ đời thường: bác sĩ đo trước khi chữa"},
@@ -6565,7 +6565,7 @@
         {"t":1081.18,"vi":"Tiếp theo là Lab 9: tự tay nối một ứng dụng Node và Prisma vào CT Shop. Sau đó, chương mười bảy đặt PostgreSQL cạnh SQL Server, MySQL và MongoDB, và bài thi cuối khoá đang chờ bạn."}
       ]
     },
-    "postgresql-17-1-bon-he-csdl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-01-bon-he-csdl-4106edaa.mp4","durationSec":831.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-17-1-bon-he-csdl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-01-bon-he-csdl-4106edaa.mp4","durationSec":831.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2dda50c9d5862b03","etag":"36304a20d0be145e7a61437c61229509","kichThuoc":152153900,"giay":837,"goc":1795666477701,"noiDung":"d92a81fb87fed781"},
       "parts": [
         {"t":0,"den":80.61,"ten":"Chào bạn · ôn Chương 16 · Bìa bài 17.1"},
         {"t":80.61,"den":171.49,"ten":"Mô phỏng: bốn máy chủ trên một laptop"},
@@ -6645,7 +6645,7 @@
         {"t":816.77,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, chạy lại câu JOIN đọc đơn hàng số một, rồi tự viết lại nó dưới dạng một document JSON cho quen nhé."}
       ]
     },
-    "postgresql-17-2-cung-truy-van-ba-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-02-cung-truy-van-ba-he-tron-35592958.mp4","durationSec":1006.27,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-17-2-cung-truy-van-ba-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-02-cung-truy-van-ba-he-tron-35592958.mp4","durationSec":1006.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a0de8dea76339bfe","etag":"267d8efb56526fe198111c48217a099f","kichThuoc":171658879,"giay":1006,"goc":1797144717441,"tron":true,"noiDung":"263f6f8bca19774f"},
       "parts": [
         {"t":5.1,"den":114.88,"ten":"Phần 1 · Chào bạn · ôn bài 17.1 · Bìa bài 17.2"},
         {"t":114.88,"den":193.18,"ten":"Phần 1 · Báo cáo 1: câu SQL · Mô phỏng: một báo cáo, ba máy chủ"},
@@ -6796,7 +6796,7 @@
         {"t":987.92,"vi":"Học xong bài này, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, mở hai cửa sổ psql và tự chạy lại phép thử hai phiên, để thấy phiên đọc không hề phải chờ nhé."}
       ]
     },
-    "postgresql-17-3-mongodb-vs-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-04-mongodb-vs-jsonb-tron-b1ab5d5c.mp4","durationSec":963.12,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-17-3-mongodb-vs-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-04-mongodb-vs-jsonb-tron-b1ab5d5c.mp4","durationSec":963.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c04bcd3eb1394307","etag":"9c7ada46415db903e456b79a52009299","kichThuoc":165650491,"giay":963,"goc":1797144780503,"tron":true,"noiDung":"9a11ca767880c7e8"},
       "parts": [
         {"t":5.1,"den":124.22,"ten":"Phần 1 · Chào bạn · ôn bài 17.2 · Bìa bài 17.3"},
         {"t":124.22,"den":221.75,"ten":"Phần 1 · Ba cách lưu một đơn hàng"},
@@ -6938,7 +6938,7 @@
         {"t":945.88,"vi":"Học xong bài này, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, tạo chỉ mục GIN cho cột jsonb và so EXPLAIN trước và sau, cho tận mắt thấy nhé."}
       ]
     },
-    "postgresql-17-4-chon-he-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-06-chon-he-nao-466af19c.mp4","durationSec":665.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-17-4-chon-he-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/17-sql-server-mysql-postgresql-mongodb/17-06-chon-he-nao-466af19c.mp4","durationSec":665.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4664af312e28b63c","etag":"293272c84c24b56b55042f0c967bb5fc","kichThuoc":112617311,"giay":671,"goc":1795675478548,"noiDung":"f86262701241c272"},
       "parts": [
         {"t":0,"den":98.04,"ten":"Chào bạn · ôn bài 17.3 · Bìa bài 17.4"},
         {"t":98.04,"den":208.61,"ten":"Sáu câu hỏi trước khi gọi tên hãng"},
@@ -6999,7 +6999,7 @@
         {"t":654.08,"vi":"Học xong chương này, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, viết sáu câu trả lời cho đồ án của chính bạn, rồi làm bài kiểm tra Chương mười bảy nhé."}
       ]
     },
-    "postgresql-2-1-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-01-so-nguyen-id-tu-dong-tron-4d25cea8.mp4","durationSec":968.64,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-2-1-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-01-so-nguyen-id-tu-dong-tron-4d25cea8.mp4","durationSec":968.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7570b5abca4c2d2b","etag":"9ee2b395b410b916e9d05cc83b0403c3","kichThuoc":147684839,"giay":969,"goc":1797130268491,"tron":true,"noiDung":"507c548cd558b550"},
       "parts": [
         {"t":5.1,"den":119.94,"ten":"Phần 1 · Ôn bài trước · vào Chương 2 · Bìa bài 2.1"},
         {"t":119.94,"den":228.63,"ten":"Phần 1 · Kiểu là cái cốc · Họ số nguyên"},
@@ -7155,7 +7155,7 @@
         {"t":953.95,"vi":"Trước khi sang bài mới, bạn bấm vào link Code Lab ngay dưới video, tự tay thấy float trôi lệch rồi sửa bằng numeric nhé."}
       ]
     },
-    "postgresql-2-2-text": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-03-chu-text-varchar-char-tron-5a498307.mp4","durationSec":1004.74,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-2-2-text": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-03-chu-text-varchar-char-tron-5a498307.mp4","durationSec":1004.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cbd80aca24c83a9f","etag":"79424a44e20d19fcc65dc9ce067e908b","kichThuoc":145929175,"giay":1005,"goc":1797130365252,"tron":true,"noiDung":"95c8a3f1b0c033e0"},
       "parts": [
         {"t":5.1,"den":109.24,"ten":"Phần 1 · Ôn bài trước · vào kiểu chữ · Bìa bài 2.2"},
         {"t":109.24,"den":194.05,"ten":"Phần 1 · Ví dụ đời thường: ba tờ đơn · Ba kiểu chữ"},
@@ -7315,7 +7315,7 @@
         {"t":991.7,"vi":"Trước đó, bạn bấm link Code Lab ngay dưới video, tự tái hiện cái bẫy khoảng trắng của char nhé."}
       ]
     },
-    "postgresql-2-3-ngay-gio": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-05-boolean-ngay-gio-mui-gio-tron-1951fe16.mp4","durationSec":1004.52,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-2-3-ngay-gio": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-05-boolean-ngay-gio-mui-gio-tron-1951fe16.mp4","durationSec":1004.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dd6e6b07c1807056","etag":"ca731d72137eff9ecf03b8a0cce778bf","kichThuoc":153155836,"giay":1005,"goc":1797130658462,"tron":true,"noiDung":"05c08c690c2f86e5"},
       "parts": [
         {"t":5.1,"den":109.87,"ten":"Phần 1 · Ôn bài trước · vào ngày giờ · Bìa bài 2.3"},
         {"t":109.87,"den":185.52,"ten":"Phần 1 · Ví dụ đời thường: ba đồng hồ · boolean: đúng, sai, và NULL"},
@@ -7482,7 +7482,7 @@
         {"t":990.6,"vi":"Trước khi sang bài mới, bạn bấm link Code Lab ngay dưới video, thử nhìn cùng một khoảnh khắc trên hai đồng hồ nhé."}
       ]
     },
-    "postgresql-2-4-uuid-enum-array-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-07-uuid-va-enum-tron-1170046b.mp4","durationSec":1125.44,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-2-4-uuid-enum-array-jsonb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/02-kieu-du-lieu/02-07-uuid-va-enum-tron-1170046b.mp4","durationSec":1125.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9737f0c0c399bfd0","etag":"904662933fe5263a72d2c984bc08f63f","kichThuoc":161251305,"giay":1125,"goc":1797130665718,"tron":true,"noiDung":"6e4e84b4dad60783"},
       "parts": [
         {"t":5.1,"den":112.12,"ten":"Phần 1 · Ôn bài trước · bốn kiểu đặc sản · Bìa bài 2.4"},
         {"t":112.12,"den":215.59,"ten":"Phần 1 · Ví dụ đời thường: vé xếp hàng và mã ngẫu nhiên"},
@@ -7674,7 +7674,7 @@
         {"t":1110.78,"vi":"Trước khi sang bài mới, bạn bấm link Code Lab ngay dưới video, thử truy vấn jsonb bằng mũi tên đôi và at lớn hơn nhé."}
       ]
     },
-    "postgresql-3-1-khoa-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-01-khoa-chinh-tron-58d66319.mp4","durationSec":959.47,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-3-1-khoa-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-01-khoa-chinh-tron-58d66319.mp4","durationSec":959.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f97a569b602aba9","etag":"aec0df0bdd116e52d7c6074dd41c08ca","kichThuoc":150264632,"giay":959,"goc":1797130706897,"tron":true,"noiDung":"775c7ede751679e8"},
       "parts": [
         {"t":5.1,"den":84.19,"ten":"Phần 1 · Chào bạn · ôn bài 2.4 · Bìa bài 3.1"},
         {"t":84.19,"den":183.95,"ten":"Phần 1 · Ví dụ đời thường: số căn cước · Bảng không có khoá"},
@@ -7835,7 +7835,7 @@
         {"t":942.51,"vi":"Trước khi sang bài mới, bạn bấm link Code Lab PostgreSQL ngay dưới video, luyện dựng bảng có khoá chính, khoá tổ hợp và đọc các lỗi trùng khoá cho quen tay nhé."}
       ]
     },
-    "postgresql-3-2-khoa-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-02-khoa-ngoai-tron-97429fc7.mp4","durationSec":1166.74,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-3-2-khoa-ngoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-02-khoa-ngoai-tron-97429fc7.mp4","durationSec":1166.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b554e82665ece8d1","etag":"d170d2efe36eb45cc9426a5df4174eb9","kichThuoc":176413489,"giay":1167,"goc":1797131018368,"tron":true,"noiDung":"3260e5582c6ab0d1"},
       "parts": [
         {"t":5.1,"den":84.07,"ten":"Phần 1 · Chào bạn · ôn bài 3.1 · Bìa bài 3.2"},
         {"t":84.07,"den":202.68,"ten":"Phần 1 · Ví dụ đời thường: phiếu mượn sách · Vẽ thành sơ đồ ERD"},
@@ -8018,7 +8018,7 @@
         {"t":1149.57,"vi":"Trước khi sang bài mới, bạn bấm link Code Lab PostgreSQL ngay dưới video, luyện RESTRICT, CASCADE và SET NULL trên cùng một lệnh xoá cho quen nhé."}
       ]
     },
-    "postgresql-3-3-rang-buoc-cot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-03-rang-buoc-cot-tron-a9e58d1a.mp4","durationSec":1078.57,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-3-3-rang-buoc-cot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-03-rang-buoc-cot-tron-a9e58d1a.mp4","durationSec":1078.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5e8cb6f7b6b643b0","etag":"27aa44812e580e8e1c291b486c88e22a","kichThuoc":168485453,"giay":1079,"goc":1797131062330,"tron":true,"noiDung":"91700a572fbe315b"},
       "parts": [
         {"t":5.1,"den":109.54,"ten":"Phần 1 · Chào bạn · ôn bài 3.2 · Bìa bài 3.3"},
         {"t":109.54,"den":189.34,"ten":"Phần 1 · NOT NULL và DEFAULT · Một bảng đủ mọi ràng buộc"},
@@ -8182,7 +8182,7 @@
         {"t":1063.77,"vi":"Trước khi sang bài mới, bạn bấm link Code Lab PostgreSQL ngay dưới video, luyện phá từng ràng buộc và đọc lỗi cho quen nhé."}
       ]
     },
-    "postgresql-3-4-alter-chuan-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-04-alter-chuan-hoa-tron-165b0fe1.mp4","durationSec":1146.77,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-3-4-alter-chuan-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-04-alter-chuan-hoa-tron-165b0fe1.mp4","durationSec":1146.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"71db2ddaa57aae37","etag":"5ac8453ddc61c78570d555411c6eac05","kichThuoc":179803072,"giay":1147,"goc":1797131075325,"tron":true,"noiDung":"99a7d818f410a8b8"},
       "parts": [
         {"t":5.1,"den":110.31,"ten":"Phần 1 · Chào bạn · ôn bài 3.3 · Bìa bài 3.4"},
         {"t":110.31,"den":228.24,"ten":"Phần 1 · Hộp công cụ ALTER TABLE · Thêm cột vào bảng đã có dòng"},
@@ -8359,7 +8359,7 @@
         {"t":1130.83,"vi":"Trước khi sang Lab, bạn bấm link Code Lab PostgreSQL ngay dưới video, luyện tái hiện dị thường cập nhật rồi chuẩn hoá cho nó biến mất nhé."}
       ]
     },
-    "postgresql-4-1-insert": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-01-insert-nhieu-dong-tron-4fc15f88.mp4","durationSec":1298.35,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-4-1-insert": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-01-insert-nhieu-dong-tron-4fc15f88.mp4","durationSec":1298.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"293d417d526c49f4","etag":"f03e7222d69cbcacd656241bf0ca0759","kichThuoc":193318454,"giay":1298,"goc":1797131442276,"tron":true,"noiDung":"75ecbf005763d462"},
       "parts": [
         {"t":5.1,"den":100.84,"ten":"Phần 1 · Chào bạn · ôn Chương 3 · Mô phỏng: năm chuyến hay một chuyến"},
         {"t":100.84,"den":208.65,"ten":"Phần 1 · Bài này bạn mang về gì · Ví dụ đời thường: năm kiện hàng"},
@@ -8564,7 +8564,7 @@
         {"t":1279.99,"vi":"Trước khi sang, bạn mở link Code Lab PostgreSQL ngay dưới video, luyện INSERT nhiều dòng, RETURNING và UPSERT từ dễ đến khó rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-4-2-select-where": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-03-select-where-tron-e1cc7727.mp4","durationSec":1228.59,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-4-2-select-where": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-03-select-where-tron-e1cc7727.mp4","durationSec":1228.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e649851aa75118ed","etag":"fac1b19e8cee9bde79d2c027227bd532","kichThuoc":171727547,"giay":1229,"goc":1797131471399,"tron":true,"noiDung":"26974871eec58753"},
       "parts": [
         {"t":5.1,"den":105.99,"ten":"Phần 1 · Chào bạn · ôn bài 4.1 · Bìa bài 4.2"},
         {"t":105.99,"den":188.3,"ten":"Phần 1 · Hỏi thủ thư: chọn cột và chọn dòng"},
@@ -8755,7 +8755,7 @@
         {"t":1204.24,"vi":"Bài sau, bốn chấm ba, là ORDER BY, LIMIT và DISTINCT: sắp xếp, chia trang, và loại trùng. Trước khi sang, bạn mở link Code Lab PostgreSQL ngay dưới video, luyện lọc bảng note và tái hiện cái bẫy NULL rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-4-3-order-limit-distinct": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-05-order-limit-distinct-tron-2ca4a797.mp4","durationSec":1266.88,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-4-3-order-limit-distinct": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-05-order-limit-distinct-tron-2ca4a797.mp4","durationSec":1266.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be88036936e9bd2b","etag":"524d72de075f223eb994c20a9dbfb751","kichThuoc":175682451,"giay":1267,"goc":1797131940582,"tron":true,"noiDung":"14f7d1adde596cd3"},
       "parts": [
         {"t":5.1,"den":106.95,"ten":"Phần 1 · Chào bạn · ôn bài 4.2 · Bìa bài 4.3"},
         {"t":106.95,"den":248.51,"ten":"Phần 1 · Ví dụ đời thường: hàng đợi căng tin · ORDER BY nhiều khoá"},
@@ -8948,7 +8948,7 @@
         {"t":1259.66,"vi":"đi tiếp nhé."}
       ]
     },
-    "postgresql-4-4-update-delete": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-07-update-delete-tron-1f897b0b.mp4","durationSec":1116.14,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-4-4-update-delete": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-07-update-delete-tron-1f897b0b.mp4","durationSec":1116.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c38acdbca284a02","etag":"54775a93ff3c1f64116bf5472c834e3b","kichThuoc":163537784,"giay":1116,"goc":1797132026776,"tron":true,"noiDung":"c016c8637cc91d54"},
       "parts": [
         {"t":5.1,"den":104.69,"ten":"Phần 1 · Chào bạn · ôn bài 4.3 · Bìa bài 4.4"},
         {"t":104.69,"den":189.53,"ten":"Phần 1 · Ví dụ đời thường: tấm bảng trắng"},
@@ -9122,7 +9122,7 @@
         {"t":1096.15,"vi":"Trước khi sang, bạn mở link Code Lab PostgreSQL ngay dưới video, làm Lab hai và các bài luyện UPDATE, DELETE, chạy thử trong BEGIN và ROLLBACK, rồi hẵng đi tiếp nhé."}
       ]
     },
-    "postgresql-5-1-inner-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-01-inner-join-tron-b8739b34.mp4","durationSec":1195.54,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-5-1-inner-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-01-inner-join-tron-b8739b34.mp4","durationSec":1195.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2475df16244fb144","etag":"5cee106f7a94f7802f4e5ea4908686a1","kichThuoc":167534628,"giay":1196,"goc":1797132659406,"tron":true,"noiDung":"64f529d038c49871"},
       "parts": [
         {"t":5.1,"den":113.31,"ten":"Phần 1 · Chào bạn · ôn bài 4.4 · Bìa bài 5.1"},
         {"t":113.31,"den":195.78,"ten":"Phần 1 · Ví dụ đời thường: phiếu mượn sách · Hai bảng của chương"},
@@ -9311,7 +9311,7 @@
         {"t":1180.31,"vi":"Bài sau, năm chấm hai, là OUTER JOIN: giữ lại những dòng không có cặp, như Ngọc và bản nháp mồ côi."}
       ]
     },
-    "postgresql-5-2-outer-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-03-outer-join-tron-27e6f180.mp4","durationSec":1128,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-5-2-outer-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-03-outer-join-tron-27e6f180.mp4","durationSec":1128,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72615dded112a2ab","etag":"0d180bf6113dfe8e268510cff8b3c70f","kichThuoc":161528066,"giay":1128,"goc":1797132686591,"tron":true,"noiDung":"93b2e4f86662abc0"},
       "parts": [
         {"t":5.1,"den":105.91,"ten":"Phần 1 · Chào bạn · ôn bài 5.1 · Bìa bài 5.2"},
         {"t":105.91,"den":186.32,"ten":"Phần 1 · Ví dụ đời thường: ai chưa nộp bài · INNER JOIN làm rơi Ngọc"},
@@ -9497,7 +9497,7 @@
         {"t":1114.21,"vi":"Bài sau, năm chấm ba, là nối nhiều bảng và self-join: một bảng nối với chính nó."}
       ]
     },
-    "postgresql-5-3-multi-self-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-05-nhieu-bang-self-join-tron-af4a723d.mp4","durationSec":990.91,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-5-3-multi-self-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-05-nhieu-bang-self-join-tron-af4a723d.mp4","durationSec":990.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"91bfebf1ba701aa8","etag":"408de848eb9bbd9e9e547caf8160ed0a","kichThuoc":152281151,"giay":991,"goc":1797132770425,"tron":true,"noiDung":"5e913bd4d055226c"},
       "parts": [
         {"t":5.1,"den":99.53,"ten":"Phần 1 · Chào bạn · ôn bài 5.2 · Bìa bài 5.3"},
         {"t":99.53,"den":185.47,"ten":"Phần 1 · Ví dụ đời thường: thời khoá biểu"},
@@ -9649,7 +9649,7 @@
         {"t":975.28,"vi":"Bài sau, năm chấm bốn, là CROSS JOIN và những cạm bẫy: fan-out, thứ làm sai tổng của bạn."}
       ]
     },
-    "postgresql-5-4-cross-join-traps": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-07-cross-join-bay-tron-8426732c.mp4","durationSec":911.77,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-5-4-cross-join-traps": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/05-join/05-07-cross-join-bay-tron-8426732c.mp4","durationSec":911.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"697181a3caa656f7","etag":"cd2dd2f96fd2c441d546ee24bbec80a5","kichThuoc":141310581,"giay":912,"goc":1797133319991,"tron":true,"noiDung":"3de83d93bbbba532"},
       "parts": [
         {"t":5.1,"den":93.74,"ten":"Phần 1 · Chào bạn · ôn bài 5.3 · Bìa bài 5.4"},
         {"t":93.74,"den":199.06,"ten":"Phần 1 · Ví dụ đời thường: áo cỡ × màu · CROSS JOIN: mọi tổ hợp"},
@@ -9796,7 +9796,7 @@
         {"t":893.74,"vi":"Chương sau là tổng hợp và GROUP BY: đúng công cụ để chế ngự fan-out, và Lab ba sẽ luyện JOIN cùng GROUP BY trên cơ sở dữ liệu CT Shop."}
       ]
     },
-    "postgresql-6-1-ham-tong-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-01-ham-tong-hop-tron-20b65988.mp4","durationSec":1380.31,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-6-1-ham-tong-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-01-ham-tong-hop-tron-20b65988.mp4","durationSec":1380.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c632379846b5bf00","etag":"6ef40b4af303a9ef84178c9f8250873c","kichThuoc":201729396,"giay":1380,"goc":1797133335334,"tron":true,"noiDung":"c23bb7d9a0f6bb70"},
       "parts": [
         {"t":5.1,"den":120.44,"ten":"Phần 1 · Chào bạn · ôn bài 5.4 · Bìa bài 6.1"},
         {"t":120.44,"den":197.26,"ten":"Phần 1 · Ví dụ đời thường: ngăn kéo thu ngân"},
@@ -10021,7 +10021,7 @@
         {"t":1365.28,"vi":"Bài sau, sáu chấm hai, là GROUP BY: không phải một con số cho cả bảng, mà một con số cho mỗi nhóm."}
       ]
     },
-    "postgresql-6-2-group-by": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-03-group-by-tron-37edd1a8.mp4","durationSec":1479.28,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-6-2-group-by": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-03-group-by-tron-37edd1a8.mp4","durationSec":1479.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"00b261dd92066c3f","etag":"c47063a8a7a15da29aa45acc60870d74","kichThuoc":212372926,"giay":1479,"goc":1797133356094,"tron":true,"noiDung":"f300f7d875e8c9cc"},
       "parts": [
         {"t":5.1,"den":121.22,"ten":"Phần 1 · Chào bạn · ôn bài 6.1 · Bìa bài 6.2"},
         {"t":121.22,"den":224.91,"ten":"Phần 1 · Ví dụ đời thường: kiểm phiếu · Hai bảng của bài"},
@@ -10246,7 +10246,7 @@
         {"t":1462.88,"vi":"Bài sau, sáu chấm ba, là HAVING và FILTER: lọc những nhóm theo kết quả tổng hợp, và tính nhiều tổng có điều kiện chỉ trong một lượt quét."}
       ]
     },
-    "postgresql-6-3-having-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-05-having-filter-tron-79ac9758.mp4","durationSec":1391.4,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-6-3-having-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-05-having-filter-tron-79ac9758.mp4","durationSec":1391.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cdca5f01ce99715c","etag":"88e813fe9aedea20a7182ddef7a4b3c7","kichThuoc":202285769,"giay":1391,"goc":1797133716141,"tron":true,"noiDung":"c21adbbe1d7ad757"},
       "parts": [
         {"t":5.1,"den":122.67,"ten":"Phần 1 · Chào bạn · ôn bài 6.2 · Bìa bài 6.3"},
         {"t":122.67,"den":229.7,"ten":"Phần 1 · Ví dụ đời thường: các gian hàng ở chợ"},
@@ -10466,7 +10466,7 @@
         {"t":1381.69,"vi":"Mình sẽ chỉ cách phát hiện và hai cách chữa."}
       ]
     },
-    "postgresql-6-4-tong-hop-tren-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-07-tong-hop-tren-join-tron-d50c7259.mp4","durationSec":1320.62,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-6-4-tong-hop-tren-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-07-tong-hop-tren-join-tron-d50c7259.mp4","durationSec":1320.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d79129d74176d2fd","etag":"4d4312c8cf340dd59a8cde1ff3096089","kichThuoc":198736863,"giay":1321,"goc":1797133891307,"tron":true,"noiDung":"967af3a81cbf3f56"},
       "parts": [
         {"t":5.1,"den":112.99,"ten":"Phần 1 · Chào bạn · ôn bài 6.3 · Bìa bài 6.4"},
         {"t":112.99,"den":192.49,"ten":"Phần 1 · Ví dụ đời thường: sổ nộp bài · Dữ liệu: note và bình luận"},
@@ -10671,7 +10671,7 @@
         {"t":1304.33,"vi":"Sau Lab ba là chương bảy: truy vấn con và CTE, những công cụ làm cho cách sửa tổng hợp trước rồi ghép trở nên gọn gàng và dễ đọc."}
       ]
     },
-    "postgresql-7-1-subquery": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-01-truy-van-con-tron-1ff44a79.mp4","durationSec":1222.7,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-7-1-subquery": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-01-truy-van-con-tron-1ff44a79.mp4","durationSec":1222.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57bfd215598489f0","etag":"273175801346a523eb5cc2c76f6cad54","kichThuoc":171152836,"giay":1223,"goc":1797134194048,"tron":true,"noiDung":"0e5352fc18254b79"},
       "parts": [
         {"t":5.1,"den":105.52,"ten":"Phần 1 · Chào bạn · ôn bài 6.4 · Bìa bài 7.1"},
         {"t":105.52,"den":200.54,"ten":"Phần 1 · Ví dụ đời thường: trên trung bình lớp · Hai bảng của chương"},
@@ -10861,7 +10861,7 @@
         {"t":1205.79,"vi":"Bài sau, bảy chấm hai, là truy vấn con tương quan và EXISTS: khi truy vấn trong nhìn được dòng ngoài, và vì sao NOT EXISTS an toàn hơn NOT IN."}
       ]
     },
-    "postgresql-7-2-correlated-exists": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-03-tuong-quan-exists-tron-1f1a5c27.mp4","durationSec":1194.5,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-7-2-correlated-exists": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-03-tuong-quan-exists-tron-1f1a5c27.mp4","durationSec":1194.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d69960ca8e09243b","etag":"0f006dfe7f316bec3cede4c48560a3ae","kichThuoc":177387576,"giay":1194,"goc":1797134355886,"tron":true,"noiDung":"4c29796748c7f839"},
       "parts": [
         {"t":5.1,"den":105.41,"ten":"Phần 1 · Chào bạn · ôn bài 7.1 · Bìa bài 7.2"},
         {"t":105.41,"den":194.04,"ten":"Phần 1 · Ví dụ đời thường: cô giáo và danh sách lớp"},
@@ -11041,7 +11041,7 @@
         {"t":1178.81,"vi":"Bài sau, bảy chấm ba, là CTE: đặt tên cho từng bước của truy vấn, và chữa dứt điểm lỗi tổng bị nhân dòng của chương sáu."}
       ]
     },
-    "postgresql-7-3-cte": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-05-cte-tron-0a46172e.mp4","durationSec":1084.61,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-7-3-cte": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-05-cte-tron-0a46172e.mp4","durationSec":1084.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d561d9eeec112081","etag":"b31942bbc47d71b6e83871d61c9a69d2","kichThuoc":165478891,"giay":1085,"goc":1797134357371,"tron":true,"noiDung":"e603f80c3f9eb32e"},
       "parts": [
         {"t":5.1,"den":103.69,"ten":"Phần 1 · Chào bạn · ôn bài 7.2 · Bìa bài 7.3"},
         {"t":103.69,"den":191.19,"ten":"Phần 1 · Ví dụ đời thường: công thức nấu ăn · Ba bảng của bài"},
@@ -11206,7 +11206,7 @@
         {"t":1067.17,"vi":"Bài sau, bảy chấm bốn, là CTE đệ quy: khi một bước phải nuôi chính nó, để đi dọc sơ đồ tổ chức, cây danh mục, hay chuỗi trả lời bình luận."}
       ]
     },
-    "postgresql-7-4-recursive-cte": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-07-cte-de-quy-tron-0c5e1a09.mp4","durationSec":1251.41,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-7-4-recursive-cte": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/07-truy-van-con-cte/07-07-cte-de-quy-tron-0c5e1a09.mp4","durationSec":1251.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"01df2c413fddc677","etag":"0e825da79c582484847e4034c8b5aceb","kichThuoc":183700325,"giay":1251,"goc":1797134574738,"tron":true,"noiDung":"e2aa5d817220923d"},
       "parts": [
         {"t":5.1,"den":108.75,"ten":"Phần 1 · Chào bạn · ôn bài 7.3 · Bìa bài 7.4"},
         {"t":108.75,"den":185.33,"ten":"Phần 1 · Ví dụ đời thường: ai là sếp của tôi?"},
@@ -11396,7 +11396,7 @@
         {"t":1239.48,"vi":"Sau đó là Lab bốn, kết hợp CTE và hàm cửa sổ trên CT Shop."}
       ]
     },
-    "postgresql-8-1-window-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-01-ham-cua-so-la-gi-tron-e3355770.mp4","durationSec":1106.58,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-8-1-window-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-01-ham-cua-so-la-gi-tron-e3355770.mp4","durationSec":1106.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eea78e9034e34df5","etag":"ef6ffdac8d84a8924874b7dbd400504f","kichThuoc":184617175,"giay":1107,"goc":1797134941362,"tron":true,"noiDung":"9bc2f4aabb0d32c0"},
       "parts": [
         {"t":5.1,"den":99.94,"ten":"Phần 1 · Chào bạn · ôn bài 7.4 · Bìa bài 8.1"},
         {"t":99.94,"den":181.49,"ten":"Phần 1 · Ví dụ đời thường: bài kiểm tra của lớp"},
@@ -11570,7 +11570,7 @@
         {"t":1089.3,"vi":"Bài sau, tám chấm hai, đặt ORDER BY vào trong OVER để xếp hạng, và viết câu truy vấn nổi tiếng: top ba của mỗi danh mục."}
       ]
     },
-    "postgresql-8-2-ranking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-03-xep-hang-tron-b9d88ab3.mp4","durationSec":1025.92,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-8-2-ranking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-03-xep-hang-tron-b9d88ab3.mp4","durationSec":1025.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2b8876670977b940","etag":"ed4abeb4359983c936ac8468e297128c","kichThuoc":165472140,"giay":1026,"goc":1797134989361,"tron":true,"noiDung":"27680b01275a653d"},
       "parts": [
         {"t":5.1,"den":94.29,"ten":"Phần 1 · Chào bạn · ôn bài 8.1 · Bìa bài 8.2"},
         {"t":94.29,"den":176.42,"ten":"Phần 1 · Ví dụ đời thường: vạch đích"},
@@ -11725,7 +11725,7 @@
         {"t":1009.17,"vi":"Bài sau, tám chấm ba: LAG, LEAD và tổng luỹ tiến, để so mỗi tháng với tháng trước, và cộng dồn doanh thu."}
       ]
     },
-    "postgresql-8-3-lag-running-total": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-05-lag-lead-luy-tien-tron-0a87fb27.mp4","durationSec":1020.48,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-8-3-lag-running-total": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-05-lag-lead-luy-tien-tron-0a87fb27.mp4","durationSec":1020.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6111a4fedf48b9b1","etag":"0fd74287cb7070d630dc736489db5912","kichThuoc":173876072,"giay":1020,"goc":1797135386649,"tron":true,"noiDung":"433fc3afaa942ce8"},
       "parts": [
         {"t":5.1,"den":97.92,"ten":"Phần 1 · Chào bạn · ôn bài 8.2 · Bìa bài 8.3"},
         {"t":97.92,"den":173.98,"ten":"Phần 1 · Ví dụ đời thường: sổ tiết kiệm"},
@@ -11873,7 +11873,7 @@
         {"t":1001.03,"vi":"Bài sau, tám chấm bốn, bài cuối của chương: tự đặt khung cửa sổ, trung bình trượt ba ngày, ROWS và RANGE ở chỗ hoà, sửa last value, và NTILE."}
       ]
     },
-    "postgresql-8-4-frame-ntile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-07-khung-cua-so-ntile-tron-5566e888.mp4","durationSec":1107.5,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-8-4-frame-ntile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-07-khung-cua-so-ntile-tron-5566e888.mp4","durationSec":1107.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c11c704c265169b4","etag":"6bc98c7e3f219d43b71c2fe878bf4a7c","kichThuoc":183685964,"giay":1107,"goc":1797135740620,"tron":true,"noiDung":"46991be61b591c54"},
       "parts": [
         {"t":5.1,"den":90.79,"ten":"Phần 1 · Chào bạn · ôn bài 8.3 · Bìa bài 8.4"},
         {"t":90.79,"den":181.8,"ten":"Phần 1 · Ví dụ đời thường: kính lúp trên bảng nhiệt độ"},
@@ -12034,7 +12034,7 @@
         {"t":1087.81,"vi":"Tiếp theo là Lab bốn trên CT Shop: top ba mỗi danh mục, tăng trưởng theo tháng, tổng luỹ tiến. Sau đó là chương chín: chỉ mục, làm cho truy vấn chạy nhanh."}
       ]
     },
-    "postgresql-9-1-chi-muc-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-01-chi-muc-la-gi-tron-a66e748e.mp4","durationSec":1210.13,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-9-1-chi-muc-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-01-chi-muc-la-gi-tron-a66e748e.mp4","durationSec":1210.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e119f235f4307fed","etag":"a6b57aab6eb2a5000a5911a7c7c13448","kichThuoc":219619424,"giay":1210,"goc":1797136211249,"tron":true,"noiDung":"fdedc3ab4e5f0764"},
       "parts": [
         {"t":5.1,"den":90.11,"ten":"Phần 1 · Chào bạn · ôn Chương 8 · Bìa bài 9.1"},
         {"t":90.11,"den":196.08,"ten":"Phần 1 · Ví dụ đời thường: mục lục sách"},
@@ -12234,7 +12234,7 @@
         {"t":1192.72,"vi":"Bài sau, chín chấm hai: nên đặt chỉ mục cho cột nào, chỉ mục nhiều cột và vì sao thứ tự cột quyết định tất cả, cùng chỉ mục covering không cần chạm vào bảng."}
       ]
     },
-    "postgresql-9-2-to-hop-covering": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-03-to-hop-covering-tron-28e458c1.mp4","durationSec":1076.74,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-9-2-to-hop-covering": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-03-to-hop-covering-tron-28e458c1.mp4","durationSec":1076.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54694c622206fb4a","etag":"dea69d9609785e1639fe225a0f2c2a35","kichThuoc":193861800,"giay":1077,"goc":1797136588749,"tron":true,"noiDung":"bede14c4041351e7"},
       "parts": [
         {"t":5.1,"den":85.32,"ten":"Phần 1 · Chào bạn · ôn bài 9.1 · Bìa bài 9.2"},
         {"t":85.32,"den":173.45,"ten":"Phần 1 · Cột nào đáng có chỉ mục · Ví dụ đời thường: danh bạ"},
@@ -12386,7 +12386,7 @@
         {"t":1060.95,"vi":"Bài sau, chín chấm ba: khi nào chỉ mục không được dùng, độ chọn lọc, chỉ mục partial, và cái giá của mỗi chỉ mục khi ghi."}
       ]
     },
-    "postgresql-9-3-khong-dung-selectivity-partial": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-05-khong-dung-selectivity-partial-tron-8d5c8ce0.mp4","durationSec":1018.97,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-9-3-khong-dung-selectivity-partial": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-05-khong-dung-selectivity-partial-tron-8d5c8ce0.mp4","durationSec":1018.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4bf2eb4f97f831be","etag":"2455f7d8e4a3171e34fa08e765f9b4b1","kichThuoc":192153745,"giay":1019,"goc":1797136631947,"tron":true,"noiDung":"ac7704c3435cd169"},
       "parts": [
         {"t":5.1,"den":81.6,"ten":"Phần 1 · Chào bạn · ôn bài 9.2 · Bìa bài 9.3"},
         {"t":81.6,"den":164.34,"ten":"Phần 1 · Bốn lý do chỉ mục bị bỏ qua · Hàm bọc cột làm hỏng chỉ mục"},
@@ -12538,7 +12538,7 @@
         {"t":999.72,"vi":"Bài sau, chín chấm bốn, bước ra ngoài B-tree: GIN cho chây-sơn bi và mảng, BRIN cho bảng rất lớn, GiST cho khoảng thời gian chồng nhau, Hash, và chỉ mục unique."}
       ]
     },
-    "postgresql-9-4-loai-chi-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-07-loai-chi-muc-tron-fe141c28.mp4","durationSec":1046.12,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-9-4-loai-chi-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/09-chi-muc/09-07-loai-chi-muc-tron-fe141c28.mp4","durationSec":1046.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0cf23e3ba628236c","etag":"e311f388d8cf63205a66ae469ce39ca8","kichThuoc":185569323,"giay":1046,"goc":1797137046092,"tron":true,"noiDung":"c5943d8f77fea6b1"},
       "parts": [
         {"t":5.1,"den":115.2,"ten":"Phần 1 · Chào bạn · ôn bài 9.3 · Bìa bài 9.4"},
         {"t":115.2,"den":222.45,"ten":"Phần 1 · Mô phỏng: chỉ mục ngược GIN · GIN: chỉ mục ngược"},
@@ -12690,7 +12690,7 @@
         {"t":1033.85,"vi":"Rồi Lab năm, với một triệu đơn hàng CT Shop, đo trước và sau khi có chỉ mục."}
       ]
     },
-    "postgresql-fe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-17-fe1-phan-7-8ec73998.mp4","durationSec":814.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-fe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-17-fe1-phan-7-8ec73998.mp4","durationSec":814.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9c928a2a5bc381f2","etag":"9dd73203dc3cbf58dc0a43d0a2aa61ed","kichThuoc":101145749,"giay":820,"goc":1795784878395,"noiDung":"49edf43fea6f9461"},
       "parts": [
         {"t":4.6,"den":127.98,"ten":"Phần 7 · câu 43–50"},
         {"t":127.98,"den":217.6,"ten":"Câu 44 · Ngưỡng autovacuum và VACUUM có thu nhỏ tệp"},
@@ -12784,7 +12784,7 @@
         {"t":803,"vi":"Tiếp theo là đề FE2, năm mươi câu mới, chạy trên PostgreSQL mười bảy. Làm đề FE1 bấm giờ trong Phòng thi trước nhé. Hẹn gặp bạn!"}
       ]
     },
-    "postgresql-fe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-24-fe2-phan-7-7ba6383e.mp4","durationSec":835.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-fe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-24-fe2-phan-7-7ba6383e.mp4","durationSec":835.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9220cf8ec04aff37","etag":"acd62993c6a8a9d392e810c5aad86db8","kichThuoc":106536489,"giay":841,"goc":1795779493750,"noiDung":"40835fc6ecdabe4a"},
       "parts": [
         {"t":4.6,"den":130.72,"ten":"Phần 7 · câu 43–50"},
         {"t":130.72,"den":210.33,"ten":"Câu 44 · Bản sao async và commit có thể mất"},
@@ -12877,7 +12877,7 @@
         {"t":823.16,"vi":"Vậy là xong cả khoá PostgreSQL, từ số không tới production. Làm lại hai đề FE bấm giờ trong Phòng thi để chắc chắn. Chúc bạn thi tốt!"}
       ]
     },
-    "postgresql-lab-1-luoc-do-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-50-lab-1-luoc-do-ct-shop-tron-f44a9cc2.mp4","durationSec":1330.6,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-1-luoc-do-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/03-bang-rang-buoc-luoc-do/03-50-lab-1-luoc-do-ct-shop-tron-f44a9cc2.mp4","durationSec":1330.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b12387bdff6b8f4","etag":"08bc920b90b6d7a25e367d5dc58b3b8c","kichThuoc":228365018,"giay":1331,"goc":1797131368045,"tron":true,"noiDung":"45d15810bbc80752"},
       "parts": [
         {"t":5.1,"den":99.56,"ten":"Phần 1 · Chào bạn · ôn Chương 3 · Bìa Lab 1"},
         {"t":99.56,"den":190,"ten":"Phần 1 · Tệp tải về và cách chạy · Mười sáu luật của chủ shop"},
@@ -13100,7 +13100,7 @@
         {"t":1312.25,"vi":"Trước đó, bạn mở tệp kiểm ngay dưới video, chạy trên lược đồ của chính mình cho tới khi ra đúng hai mươi bảy lỗi và hai dấu vân tay, rồi vào Code Lab luyện thêm phần ràng buộc nhé."}
       ]
     },
-    "postgresql-lab-2-nap-truy-van-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-50-lab-2-nap-truy-van-ct-shop-tron-c15808a1.mp4","durationSec":1210.54,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-2-nap-truy-van-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/04-chen-truy-van/04-50-lab-2-nap-truy-van-ct-shop-tron-c15808a1.mp4","durationSec":1210.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bb8eca1187709166","etag":"0ba004440a7419284979ab565137098b","kichThuoc":211002481,"giay":1211,"goc":1797132067195,"tron":true,"noiDung":"db2679877aa6f7b0"},
       "parts": [
         {"t":5.1,"den":93.15,"ten":"Phần 1 · Chào bạn · ôn Chương 4 · Bìa Lab 2"},
         {"t":93.15,"den":171.09,"ten":"Phần 1 · Tệp tải về và chuẩn bị · Nạp theo mũi tên khoá ngoại"},
@@ -13306,7 +13306,7 @@
         {"t":1192.01,"vi":"Còn bây giờ, bạn tải bốn tệp CSV ngay dưới video, tự làm lại từ bước một tới U năm cho tới khi các con số tự kiểm khớp hết, rồi vào Code Lab luyện thêm phần truy vấn nhé."}
       ]
     },
-    "postgresql-lab-3-bao-cao-doanh-thu-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-50-lab-3-bao-cao-doanh-thu-ct-shop-tron-53647d94.mp4","durationSec":1192.94,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-3-bao-cao-doanh-thu-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/06-tong-hop-gom-nhom/06-50-lab-3-bao-cao-doanh-thu-ct-shop-tron-53647d94.mp4","durationSec":1192.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ee224efa61539fe2","etag":"9569defae68681b9be1c98855cffaabe","kichThuoc":203473587,"giay":1193,"goc":1797133917746,"tron":true,"noiDung":"640bef1320fc0696"},
       "parts": [
         {"t":5.1,"den":97.14,"ten":"Phần 1 · Chào bạn · ôn Chương 5 và 6 · Bìa Lab 3"},
         {"t":97.14,"den":202.23,"ten":"Phần 1 · Tệp tải về: một shop sạch"},
@@ -13490,7 +13490,7 @@
         {"t":1173.55,"vi":"Còn bây giờ, bạn tải tệp start ngay dưới video, tự làm R0 tới R6 cho tới khi bảng tự kiểm khớp hết, rồi vào Code Lab luyện thêm JOIN và GROUP BY nhé."}
       ]
     },
-    "postgresql-lab-4-cte-ham-cua-so-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-50-lab-4-cte-ham-cua-so-ct-shop-tron-5365f8d0.mp4","durationSec":1111.04,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-4-cte-ham-cua-so-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/08-ham-cua-so/08-50-lab-4-cte-ham-cua-so-ct-shop-tron-5365f8d0.mp4","durationSec":1111.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"375513c573b625d1","etag":"da411a9e5b8670f661d59ac2ec8f5915","kichThuoc":198884118,"giay":1111,"goc":1797135744741,"tron":true,"noiDung":"dc9dc0444cc09af1"},
       "parts": [
         {"t":5.1,"den":103.42,"ten":"Phần 1 · Chào bạn · ôn Chương 7 và 8 · Bìa Lab 4"},
         {"t":103.42,"den":205.93,"ten":"Phần 1 · Tệp tải về · một dáng cho mọi câu"},
@@ -13662,7 +13662,7 @@
         {"t":1093.47,"vi":"Còn bây giờ, bạn tải tệp start ngay dưới video, tự làm W1 tới W6 cho tới khi bảng tự kiểm khớp hết, rồi vào Code Lab luyện thêm hàm cửa sổ nhé."}
       ]
     },
-    "postgresql-lab-5-chi-muc-explain-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-50-lab-5-chi-muc-explain-ct-shop-tron-d7aa2e82.mp4","durationSec":1383.83,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-5-chi-muc-explain-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/10-explain-bo-lap-ke-hoach/10-50-lab-5-chi-muc-explain-ct-shop-tron-d7aa2e82.mp4","durationSec":1383.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"17a0190d28f03abc","etag":"c9fcbc6f3e17ad7083156afa54b0b642","kichThuoc":249272476,"giay":1384,"goc":1797137680234,"tron":true,"noiDung":"d283346077b754c9"},
       "parts": [
         {"t":5.1,"den":100.83,"ten":"Phần 1 · Chào bạn · ôn Chương 9 và 10 · Bìa Lab 5"},
         {"t":100.83,"den":196.58,"ten":"Phần 1 · Tệp tải về: một triệu đơn trong một phút"},
@@ -13876,7 +13876,7 @@
         {"t":1369.63,"vi":"Bài sau, Chương 11, chuyển từ nhanh sang đúng: giao dịch, MVCC, mức cô lập và khoá."}
       ]
     },
-    "postgresql-lab-6-dat-hang-an-toan-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-50-lab-6-dat-hang-an-toan-ct-shop-tron-6ae1f73c.mp4","durationSec":1499.07,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-6-dat-hang-an-toan-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/12-ham-trigger-view/12-50-lab-6-dat-hang-an-toan-ct-shop-tron-6ae1f73c.mp4","durationSec":1499.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc5db781c97f7f33","etag":"7e7a3aca0f41cbcb11fb965b2383512b","kichThuoc":268925997,"giay":1499,"goc":1797139439304,"tron":true,"noiDung":"d880ca06bbd7ecf2"},
       "parts": [
         {"t":5.1,"den":88.03,"ten":"Phần 1 · Chào bạn · ôn Chương 11 và 12 · Bìa Lab 6"},
         {"t":88.03,"den":174.04,"ten":"Phần 1 · Chuẩn bị: shop chuẩn và hai terminal"},
@@ -14115,7 +14115,7 @@
         {"t":1480.4,"vi":"Bài sau là bài mười ba chấm một, JSONB: mở cột attrs của sản phẩm, để Lab 7 tìm được bút gel xanh trong hàng nghìn món hàng."}
       ]
     },
-    "postgresql-lab-7-jsonb-tim-kiem-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-50-lab-7-jsonb-tim-kiem-ct-shop-tron-014f3c5f.mp4","durationSec":1571.07,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-7-jsonb-tim-kiem-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-50-lab-7-jsonb-tim-kiem-ct-shop-tron-014f3c5f.mp4","durationSec":1571.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cb88ab73095f627b","etag":"44c7dae3e4bbae5cb35544cf747cf324","kichThuoc":315916407,"giay":1571,"goc":1797140676515,"tron":true,"noiDung":"c85c16ffd74f1c9b"},
       "parts": [
         {"t":5.1,"den":95.89,"ten":"Phần 1 · Chào bạn · ôn Chương 13 · Bìa Lab 7"},
         {"t":95.89,"den":213.11,"ten":"Phần 1 · Tệp tải về: shop chuẩn + bảng tạm · Kế hoạch: hai nửa"},
@@ -14371,7 +14371,7 @@
         {"t":1554.33,"vi":"Trước khi sang chương mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, luyện các bài JSONB và tìm kiếm không dấu từ dễ tới khó nhé."}
       ]
     },
-    "postgresql-lab-8-sao-luu-nhan-ban-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-50-lab-8-sao-luu-nhan-ban-ct-shop-tron-b7f34a56.mp4","durationSec":1447.32,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-8-sao-luu-nhan-ban-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-50-lab-8-sao-luu-nhan-ban-ct-shop-tron-b7f34a56.mp4","durationSec":1447.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9640c2f613e5e2ba","etag":"6061897b180a0b720e6992367d0ef8f5","kichThuoc":279400193,"giay":1447,"goc":1797143272093,"tron":true,"noiDung":"b2ed9b9367c92972"},
       "parts": [
         {"t":5.1,"den":86.76,"ten":"Phần 1 · Chào bạn · ôn Chương 15 · Bìa Lab 8"},
         {"t":86.76,"den":194.58,"ten":"Phần 1 · Hai máy chủ trên laptop · Kế hoạch: role, sao lưu, bản sao"},
@@ -14620,7 +14620,7 @@
         {"t":1430.31,"vi":"Trước khi sang chương mới, bạn bấm vào link Code Lab PostgreSQL ngay dưới video, luyện các bài sao lưu, quyền và nhân bản từ dễ tới khó nhé."}
       ]
     },
-    "postgresql-lab-9-capstone-node-prisma-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-50-lab-9-capstone-node-prisma-ct-shop-tron-477a12ba.mp4","durationSec":1540.89,"nguonCau":"srt","nguonPhan":"canh",
+    "postgresql-lab-9-capstone-node-prisma-ct-shop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-50-lab-9-capstone-node-prisma-ct-shop-tron-477a12ba.mp4","durationSec":1540.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54d27c42f9c3f34b","etag":"4874397bc29ea8543f4845e7ce6260f1","kichThuoc":298139712,"giay":1541,"goc":1797144233497,"tron":true,"noiDung":"fd212f1393e71c3a"},
       "parts": [
         {"t":5.1,"den":108.31,"ten":"Phần 1 · Chào bạn · ôn Chương 16 · Bìa Lab 9"},
         {"t":108.31,"den":228.39,"ten":"Phần 1 · Hình dạng hệ thống · Tệp tải về và chuẩn bị"},
@@ -14842,7 +14842,7 @@
         {"t":1525.66,"vi":"Bạn tải lab9 starter ngay dưới video, tự làm C5 tới C9, cho tám test xanh rồi mới mở đáp án nhé."}
       ]
     },
-    "postgresql-pe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-04-pe1-phan-4-8db3283d.mp4","durationSec":395.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-pe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-04-pe1-phan-4-8db3283d.mp4","durationSec":395.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"99383cc7a526ef9dae850af24783a235423ab354","etag":"017f5dacebee372072f3de356f8c2067","kichThuoc":33502701,"giay":400,"goc":1795766886178,"noiDung":"72ce54b5ffe51466"},
       "parts": [
         {"t":0,"den":108.06,"ten":"Phần 4: Câu 5 và nộp bài · Câu 5 — đề bắt gì"},
         {"t":108.06,"den":189.2,"ten":"Vắng mặt khác bằng không · Câu 5a — viết và chạy"},
@@ -14888,7 +14888,7 @@
         {"t":387.73,"vi":"Video sau là đề PE2: mười câu trên cơ sở dữ liệu CT Shop của các lab."}
       ]
     },
-    "postgresql-pe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-10-pe2-phan-6-fcc8b900.mp4","durationSec":541.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "postgresql-pe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-10-pe2-phan-6-fcc8b900.mp4","durationSec":541.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d0a07c4b4e9177c9b05f094025af5e3050893330","etag":"10fc088693ec56e8f267ca4c93451a0b","kichThuoc":50218247,"giay":547,"goc":1795773561774,"noiDung":"e7180021d827972d"},
       "parts": [
         {"t":0,"den":115.26,"ten":"Phần 6: Câu 9 và câu 10 · Câu 9 — đề bắt gì"},
         {"t":115.26,"den":224.38,"ten":"Câu 9 — viết và chạy · Năm phép thử đọc từng dòng"},

@@ -2,7 +2,7 @@
   "courseSlug": "authentication",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "auth-0-1-giao-thuc-quen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-01-giao-thuc-quen-5d5b4626.mp4","durationSec":283.46,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-0-1-giao-thuc-quen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-01-giao-thuc-quen-5d5b4626.mp4","durationSec":283.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c1c0d92ce86e2f43","etag":"df3e7dc2f795b70752c922897ebd9b78","kichThuoc":18393147,"giay":289,"goc":1796194667714,"noiDung":"911839cfc6f8ff13"},
       "parts": [
         {"t":0,"den":74.25,"ten":"Chào · bài 0.1 · Quán ăn: thu ngân quên mọi gương mặt"},
         {"t":74.25,"den":142.43,"ten":"Thử 1: nhớ người theo địa chỉ IP"},
@@ -61,7 +61,7 @@
         {"t":277.35,"vi":"Bài sau, ta tách chữ đăng nhập thành ba bài toán riêng."}
       ]
     },
-    "auth-0-2-ba-bai-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-02-ba-bai-toan-6967290a.mp4","durationSec":277.98,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-0-2-ba-bai-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-02-ba-bai-toan-6967290a.mp4","durationSec":277.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98728fe3fff4d473","etag":"456cd27778a36188d2f40910ca05e9f2","kichThuoc":18366363,"giay":283,"goc":1796194680184,"noiDung":"64e6045e77f58a54"},
       "parts": [
         {"t":0,"den":69.16,"ten":"Chào · bài 0.2 · Quầy lễ tân với ba phép kiểm"},
         {"t":69.16,"den":137.25,"ten":"Cổng 2: chứng minh đi — 401 khi không chứng minh được"},
@@ -121,7 +121,7 @@
         {"t":270.84,"vi":"Bài sau: một cái đăng nhập chạy được, mà vẫn sai sáu chỗ."}
       ]
     },
-    "auth-0-3-dang-nhap-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-03-dang-nhap-sai-02280ff6.mp4","durationSec":291.9,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-0-3-dang-nhap-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-03-dang-nhap-sai-02280ff6.mp4","durationSec":291.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b1fea268f058675b","etag":"1a255c5c125cde3b4347f52364c385cd","kichThuoc":18777243,"giay":297,"goc":1796194719093,"noiDung":"c99abf22c28b593e"},
       "parts": [
         {"t":0,"den":68.89,"ten":"Chào · bài 0.3 · Mười phút tới một dự án chạy được"},
         {"t":68.89,"den":130.67,"ten":"Chạy thật: nó chạy. Đó mới là vấn đề."},
@@ -179,7 +179,7 @@
         {"t":284.54,"vi":"Hết Mục không. Tiếp theo, Chương một dựng các nguyên hàm bên dưới."}
       ]
     },
-    "auth-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-08-bat-dau-tai-day-1-6b451f29.mp4","durationSec":302.23,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-08-bat-dau-tai-day-1-6b451f29.mp4","durationSec":302.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"009d4a76b5cb4953","etag":"5d8e728a18d2cdd3da7f7233cd7e4c24","kichThuoc":19326092,"giay":307,"goc":1796194813588,"noiDung":"77c5a4723f72fcc9"},
       "parts": [
         {"t":0,"den":89.18,"ten":"Chào bạn · khoá Authentication · Ba hình ảnh đời thường"},
         {"t":89.18,"den":172.33,"ten":"Bảy cặp từ người ta hay lẫn"},
@@ -239,7 +239,7 @@
         {"t":295.08,"vi":"Bài sau, ta xem chuyện gì xảy ra khi tất cả những điều này làm sai."}
       ]
     },
-    "auth-0-9-bat-dau-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-09-bat-dau-tai-day-2-0290b11f.mp4","durationSec":271.59,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-0-9-bat-dau-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/00-bai-toan-moi-truong-chay-duoc/00-09-bat-dau-tai-day-2-0290b11f.mp4","durationSec":271.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ec1b338673286f5f","etag":"fcc91cdb35c54a27443a7c7b8b004ff7","kichThuoc":17037571,"giay":277,"goc":1796194784934,"noiDung":"22735c3a97b18cf5"},
       "parts": [
         {"t":0,"den":73.79,"ten":"Tiếp tục phần mở đầu · Sự cố 1/2: cách lưu và ghi log"},
         {"t":73.79,"den":152.79,"ten":"Quy luật: đời của một tín vật"},
@@ -292,7 +292,7 @@
         {"t":265.31,"vi":"Bài sau, bài không một: một giao thức quên sạch mọi thứ."}
       ]
     },
-    "auth-1-1-tin-vat-mang-theo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-01-tin-vat-mang-theo-968bd010.mp4","durationSec":250.58,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-1-1-tin-vat-mang-theo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-01-tin-vat-mang-theo-968bd010.mp4","durationSec":250.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bfde12506f83d45c","etag":"cade86f33e3575e7191b66ee61b372fd","kichThuoc":16547716,"giay":256,"goc":1796194792709,"noiDung":"3d07991dc893ef56"},
       "parts": [
         {"t":0,"den":60.69,"ten":"Chào · Chương 1 · Vé xi-nê là một tín vật bearer"},
         {"t":60.69,"den":127.47,"ten":"Chạy thật: một token, hai máy"},
@@ -340,7 +340,7 @@
         {"t":241.36,"vi":"Bài sau: token sinh ra từ đâu, và vì sao bộ sinh ngẫu nhiên quyết định nó có bị đoán hay không."}
       ]
     },
-    "auth-1-2-ngau-nhien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-02-ngau-nhien-c432b829.mp4","durationSec":254.14,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-1-2-ngau-nhien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-02-ngau-nhien-c432b829.mp4","durationSec":254.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8fd68035d6bee491","etag":"918c2d5d9ec8f1405584c1eea57dbce9","kichThuoc":15789911,"giay":259,"goc":1796194818057,"noiDung":"f9b43480ef989e67"},
       "parts": [
         {"t":0,"den":65.84,"ten":"Chào · bài 1.2 · Xổ số quay vs bảng in sẵn"},
         {"t":65.84,"den":139.01,"ten":"Ba giá trị chưa đủ, bốn thì đủ"},
@@ -389,7 +389,7 @@
         {"t":246.2,"vi":"Bài sau: có token tốt rồi, so sánh nó thế nào để không làm rò."}
       ]
     },
-    "auth-1-3-so-sanh-hang-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-03-so-sanh-hang-thoi-gian-3e7fa6d5.mp4","durationSec":296.85,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-1-3-so-sanh-hang-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-03-so-sanh-hang-thoi-gian-3e7fa6d5.mp4","durationSec":296.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ff57ca0724e77191","etag":"928c01586aeb08fc2d1789ee13f8a552","kichThuoc":18751662,"giay":302,"goc":1796194926155,"noiDung":"988224f6a2278188"},
       "parts": [
         {"t":0,"den":73.41,"ten":"Chào · bài 1.3 · Ổ khoá kêu tách ở mỗi chữ số đúng"},
         {"t":73.41,"den":139.87,"ten":"Đo đúng: === trên token 64 ký tự"},
@@ -448,7 +448,7 @@
         {"t":290.92,"vi":"Bài sau: băm, MAC và chữ ký."}
       ]
     },
-    "auth-1-4-bam-mac-chu-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-04-bam-mac-chu-ky-eedf1977.mp4","durationSec":282.93,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-1-4-bam-mac-chu-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-04-bam-mac-chu-ky-eedf1977.mp4","durationSec":282.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0155ad3c1d1bf103","etag":"0d0fd93cb77da32215d7505f716c5b90","kichThuoc":18172385,"giay":288,"goc":1796194928002,"noiDung":"be044186eb03bf77"},
       "parts": [
         {"t":0,"den":66.33,"ten":"Chào · bài 1.4 · Vân tay, dấu niêm, dấu công chứng"},
         {"t":66.33,"den":133.98,"ten":"Vì sao sha256(secret + message) vỡ · Giả mạo, thật sự"},
@@ -503,7 +503,7 @@
         {"t":273.01,"vi":"Bài sau: những bí mật rò ra mà chẳng cần ai tấn công, log, lỗi, git và bundle."}
       ]
     },
-    "auth-1-5-bi-mat-ro-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-05-bi-mat-ro-o-dau-dddb5fd6.mp4","durationSec":274.62,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-1-5-bi-mat-ro-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-05-bi-mat-ro-o-dau-dddb5fd6.mp4","durationSec":274.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0306591c329fc94f","etag":"15d7148a15b1e588b7d11446034e437b","kichThuoc":17648333,"giay":280,"goc":1796194960778,"noiDung":"3bf383c15e4c8e61"},
       "parts": [
         {"t":0,"den":71.38,"ten":"Chào · bài 1.5 · Bốn nơi một bí mật sống"},
         {"t":71.38,"den":138.19,"ten":"Deny-list và allow-list"},
@@ -555,7 +555,7 @@
         {"t":265.92,"vi":"Tiếp theo là Lab một: bạn tự dựng bộ công cụ của LabFlow ID, và một script sẽ chấm."}
       ]
     },
-    "auth-1-7-lab-bo-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-07-lab-bo-cong-cu-1b7521e4.mp4","durationSec":213.66,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-1-7-lab-bo-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/01-tin-vat-nguyen-ham/01-07-lab-bo-cong-cu-1b7521e4.mp4","durationSec":213.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8488bda4ae166e1b","etag":"bb5cff83a492ffc502884e94888098f2","kichThuoc":14108655,"giay":219,"goc":1796194938803,"noiDung":"006419fceb17464c"},
       "parts": [
         {"t":0,"den":49.65,"ten":"Chào · Lab 1 · Nhiệm vụ: sáu hàm"},
         {"t":49.65,"den":94.75,"ten":"Bắt đầu từ bản khởi đầu rỗng"},
@@ -602,7 +602,7 @@
         {"t":204.92,"vi":"Rồi làm quiz chương, và sang Chương hai, phần mật khẩu. Hẹn gặp bạn ở đó."}
       ]
     },
-    "auth-10-1-nhoi-tin-vat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-01-nhoi-tin-vat-22f41a5a.mp4","durationSec":219.9,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-10-1-nhoi-tin-vat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-01-nhoi-tin-vat-22f41a5a.mp4","durationSec":219.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d7ccc5e41d2a4904","etag":"e76e1e3e8df3ced27d5c18093364c6d3","kichThuoc":14301280,"giay":225,"goc":1796194949470,"noiDung":"d390f7b1b5702030"},
       "parts": [
         {"t":0,"den":61.17,"ten":"Chào · bài 10.1 · Nhồi tín vật là gì"},
         {"t":61.17,"den":113.53,"ten":"Cách sửa sai: khoá tài khoản"},
@@ -644,7 +644,7 @@
         {"t":213.45,"vi":"Bài sau: lừa đảo chuyển tiếp nguyên trang đăng nhập thật của bạn."}
       ]
     },
-    "auth-10-2-lua-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-02-lua-dao-89db7138.mp4","durationSec":227.8,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-10-2-lua-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-02-lua-dao-89db7138.mp4","durationSec":227.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"736b4df5697c1791","etag":"62563484480d86759fed82dc52c326dd","kichThuoc":14455566,"giay":233,"goc":1796194992619,"noiDung":"692ec9b1f12ab32c"},
       "parts": [
         {"t":0,"den":63.23,"ten":"Chào · bài 10.2 · Relay chạy thế nào"},
         {"t":63.23,"den":125.67,"ten":"Mật khẩu là một bí mật phát lại được"},
@@ -685,7 +685,7 @@
         {"t":220.69,"vi":"Bài sau: một khi phiên bị trộm, nó bị trộm qua kênh nào."}
       ]
     },
-    "auth-10-3-cap-phien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-03-cap-phien-86ad2872.mp4","durationSec":252.93,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-10-3-cap-phien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-03-cap-phien-86ad2872.mp4","durationSec":252.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"559f5ea5d270d40b","etag":"7dc9956b8698281cb84e2ee77e834fab","kichThuoc":15085099,"giay":258,"goc":1796195023655,"noiDung":"e0d765a0a12d5499"},
       "parts": [
         {"t":0,"den":69.2,"ten":"Chào · bài 10.3 · Kênh 1 — XSS"},
         {"t":69.2,"den":134.52,"ten":"Kênh 3 — thiết bị · Kênh 4 — log và URL"},
@@ -725,7 +725,7 @@
         {"t":247.81,"vi":"Bài sau: đánh vào tầng con người."}
       ]
     },
-    "auth-10-4-tang-con-nguoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-04-tang-con-nguoi-391dcb5f.mp4","durationSec":245.13,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-10-4-tang-con-nguoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-04-tang-con-nguoi-391dcb5f.mp4","durationSec":245.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a22f906b497c7ce7","etag":"1d9516026a2c1927abcde3bc2fb13742","kichThuoc":15291453,"giay":250,"goc":1796195025031,"noiDung":"5ff3479763cbf467"},
       "parts": [
         {"t":0,"den":67.71,"ten":"Chào · bài 10.4 · Mệt mỏi MFA — push bombing"},
         {"t":67.71,"den":132.47,"ten":"Vì sao ghép số chặn được · Kênh 2 — bàn hỗ trợ"},
@@ -770,7 +770,7 @@
         {"t":237.66,"vi":"Bài sau: chiếm tài khoản trước, và những cuộc đua chẳng ai kiểm thử."}
       ]
     },
-    "auth-10-5-chiem-truoc-va-dua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-05-chiem-truoc-va-dua-d758c06c.mp4","durationSec":246.06,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-10-5-chiem-truoc-va-dua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-05-chiem-truoc-va-dua-d758c06c.mp4","durationSec":246.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eef76e5cb881cdea","etag":"49820ec96fdb567f671d7ebe95324cd1","kichThuoc":15213621,"giay":251,"goc":1796195035438,"noiDung":"1790de352e404760"},
       "parts": [
         {"t":0,"den":64.95,"ten":"Chào · bài 10.5 · Chiếm tài khoản trước"},
         {"t":64.95,"den":129.36,"ten":"Cách sửa: không gộp vào chưa xác minh"},
@@ -816,7 +816,7 @@
         {"t":241.48,"vi":"Chương sau là vận hành phòng thủ."}
       ]
     },
-    "auth-10-7-lab-chong-nhoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-07-lab-chong-nhoi-b800c844.mp4","durationSec":212.49,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-10-7-lab-chong-nhoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/10-cac-cu-tan-cong/10-07-lab-chong-nhoi-b800c844.mp4","durationSec":212.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"add0ea0b5ace3365","etag":"5a2d604a01732bff56f15287a8a1091e","kichThuoc":12915253,"giay":218,"goc":1796195023213,"noiDung":"cd32c0fd97eda975"},
       "parts": [
         {"t":0,"den":48.83,"ten":"Chào · Lab 10 · Tín hiệu và ba kết cục"},
         {"t":48.83,"den":96.32,"ten":"Các luật, theo thứ tự · Luật quan trọng nhất"},
@@ -856,7 +856,7 @@
         {"t":207.93,"vi":"Chương sau: vận hành phòng thủ."}
       ]
     },
-    "auth-11-1-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-01-bi-mat-dc11df06.mp4","durationSec":240.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "auth-11-1-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-01-bi-mat-dc11df06.mp4","durationSec":240.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"403e6622435f4b9b","etag":"1bbf0125af46ba14453e2bcbba4375a3","kichThuoc":14929754,"giay":246,"goc":1795598212529,"noiDung":"23f6b1bdf68b9482"},
       "parts": [
         {"t":0,"den":66.67,"ten":"Chào · bài 11.1 · Môi trường, không phải mã"},
         {"t":66.67,"den":126.48,"ten":"Cái banner bạn ĐƯỢC phép log · Vì sao kho mã là vĩnh viễn"},
@@ -890,7 +890,7 @@
         {"t":233.57,"vi":"Bài sau: xoay một cái khoá mà không đá tất cả mọi người ra ngoài."}
       ]
     },
-    "auth-11-2-xoay-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-02-xoay-khoa-7c3a0b26.mp4","durationSec":236.99,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-11-2-xoay-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-02-xoay-khoa-7c3a0b26.mp4","durationSec":236.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5303584cd338229","etag":"6623b260efd58db24580b358dd315938","kichThuoc":14360059,"giay":242,"goc":1796195063124,"noiDung":"bc85f84987a845b8"},
       "parts": [
         {"t":0,"den":67.07,"ten":"Chào · bài 11.2 · Mẹo là một cửa sổ chồng"},
         {"t":67.07,"den":126.44,"ten":"Ba pha · Vì sao giới thiệu trước kích hoạt"},
@@ -931,7 +931,7 @@
         {"t":230.68,"vi":"Bài sau: giới hạn tần suất sống nổi với lưu lượng thật."}
       ]
     },
-    "auth-11-3-gioi-han-tan-suat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-03-gioi-han-tan-suat-b098cd89.mp4","durationSec":245.88,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-11-3-gioi-han-tan-suat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-03-gioi-han-tan-suat-b098cd89.mp4","durationSec":245.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"94740a981fe8e489","etag":"d0abeba1ad525a624ca072254711feb3","kichThuoc":14971329,"giay":251,"goc":1796195088655,"noiDung":"cfc882783021ac9c"},
       "parts": [
         {"t":0,"den":67.31,"ten":"Chào · bài 11.3 · Cái đếm phải chung"},
         {"t":67.31,"den":130.79,"ten":"Đo thật: bộ giới hạn · Giới hạn theo đúng khoá"},
@@ -978,7 +978,7 @@
         {"t":239.11,"vi":"Bài sau: nhật ký kiểm toán — ghi gì, và tuyệt đối không ghi gì."}
       ]
     },
-    "auth-11-4-nhat-ky-kiem-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-04-nhat-ky-kiem-toan-44a6bbac.mp4","durationSec":250.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "auth-11-4-nhat-ky-kiem-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-04-nhat-ky-kiem-toan-44a6bbac.mp4","durationSec":250.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a0745a581f90e7cd","etag":"b936da07be8915fce04d80779d5d696f","kichThuoc":15279233,"giay":256,"goc":1795614886119,"noiDung":"1905869b07cf752e"},
       "parts": [
         {"t":0,"den":70.91,"ten":"Chào · bài 11.4 · Ghi gì"},
         {"t":70.91,"den":135.3,"ten":"Bẫy \"log mọi thứ\" · Đo thật: thô so với an toàn"},
@@ -1015,7 +1015,7 @@
         {"t":240.62,"vi":"Nhật ký kiểm toán được đọc sau một vụ rò — nó không được gây ra vụ tiếp theo. Bài sau: sáu tín hiệu và runbook."}
       ]
     },
-    "auth-11-5-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-05-giam-sat-8d80e5ca.mp4","durationSec":250.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "auth-11-5-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-05-giam-sat-8d80e5ca.mp4","durationSec":250.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"951659886bd7ed5d","etag":"17760abc7d8046c54593f0dd539921cf","kichThuoc":14870739,"giay":256,"goc":1795615038504,"noiDung":"ff4ac138eed016df"},
       "parts": [
         {"t":0,"den":75.37,"ten":"Chào · bài 11.5 · Sáu tín hiệu"},
         {"t":75.37,"den":136.91,"ten":"Chỉ page cho việc cần người ngay · Đo thật: cuốn runbook"},
@@ -1049,7 +1049,7 @@
         {"t":242.63,"vi":"Đó là vận hành. Bài sau là Lab mười một: bạn viết safeAudit và triage."}
       ]
     },
-    "auth-11-7-lab-audit-runbook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-07-lab-audit-runbook-252396e9.mp4","durationSec":211.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "auth-11-7-lab-audit-runbook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/11-van-hanh/11-07-lab-audit-runbook-252396e9.mp4","durationSec":211.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1bf506ad9eb7ca22","etag":"c3d0d195c73f1972550ee476199fbfff","kichThuoc":12557170,"giay":217,"goc":1795615334271,"noiDung":"eed07b5d145501eb"},
       "parts": [
         {"t":0,"den":48.01,"ten":"Chào · Lab 11 · safeAudit — giữ các trường an toàn"},
         {"t":48.01,"den":91.81,"ten":"safeAudit — bỏ mọi bí mật · triage — bốn hành động"},
@@ -1080,7 +1080,7 @@
         {"t":200.5,"vi":"Làm xong lab này và quiz chương, bạn đã nắm chắc vận hành. Chương sau: chẩn đoán, và bắt đầu từ đâu."}
       ]
     },
-    "auth-12-1-nam-phut-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-01-nam-phut-dau-bc953819.mp4","durationSec":227.1,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-12-1-nam-phut-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-01-nam-phut-dau-bc953819.mp4","durationSec":227.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4b9bdb394be631ba","etag":"e26fd10ce57e6be0b9ed380f68771274","kichThuoc":13886417,"giay":232,"goc":1796195148013,"noiDung":"98b405c53132e8de"},
       "parts": [
         {"t":0,"den":62.85,"ten":"Chào · bài 12.1 · Đo trước khi đoán"},
         {"t":62.85,"den":119.64,"ten":"500 — một phụ thuộc sập · 403 so với 401"},
@@ -1118,7 +1118,7 @@
         {"t":222.3,"vi":"Bài sau: tám hình dạng hỏng."}
       ]
     },
-    "auth-12-2-tam-hinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-02-tam-hinh-dang-31f29176.mp4","durationSec":201.31,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-12-2-tam-hinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-02-tam-hinh-dang-31f29176.mp4","durationSec":201.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"741582fe5c895964","etag":"f58836870a4dbb57766a43a58892d2b8","kichThuoc":13344827,"giay":207,"goc":1796195143960,"noiDung":"cd9cfdfcec95394e"},
       "parts": [
         {"t":0,"den":46.33,"ten":"Chào · bài 12.2 · Tất cả đăng xuất, hoặc chỉ login mới hỏng"},
         {"t":46.33,"den":113.27,"ten":"Chạy, rồi 401 sau 15 phút · Chạy Postman, hỏng trình duyệt"},
@@ -1155,7 +1155,7 @@
         {"t":196.68,"vi":"Bài sau: hộp đồ nghề."}
       ]
     },
-    "auth-12-3-hop-do-nghe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-03-hop-do-nghe-16a0e176.mp4","durationSec":237.74,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-12-3-hop-do-nghe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-03-hop-do-nghe-16a0e176.mp4","durationSec":237.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7bcd2189a879e326","etag":"0e9996fc6ec560f0467a0e42a9792dff","kichThuoc":14443482,"giay":243,"goc":1796195170045,"noiDung":"e901a18c07364801"},
       "parts": [
         {"t":0,"den":63.47,"ten":"Chào · bài 12.3 · Giải một JWT bằng tay"},
         {"t":63.47,"den":121.76,"ten":"Đừng bao giờ tin một token đã giải · Kiểm một cookie"},
@@ -1197,7 +1197,7 @@
         {"t":230.37,"vi":"Tự trả lời lấy. Bài sau: soát một kho mã bạn không viết."}
       ]
     },
-    "auth-12-4-soat-kho-ma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-04-soat-kho-ma-052aa093.mp4","durationSec":244.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "auth-12-4-soat-kho-ma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-04-soat-kho-ma-052aa093.mp4","durationSec":244.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"07582eda3599bdc1","etag":"7df4b91bab251f3430a7df63db5ad575","kichThuoc":14647862,"giay":249,"goc":1795615501765,"noiDung":"e1df880b52bfd81b"},
       "parts": [
         {"t":0,"den":71.3,"ten":"Chào · bài 12.4 · Bắt đầu ở cổng, không phải tính năng"},
         {"t":71.3,"den":135.68,"ten":"Đo thật: grep các phản mẫu · Kiểm đường khôi phục"},
@@ -1232,7 +1232,7 @@
         {"t":236.49,"vi":"Cả khoá là một bảng kiểm để soát. Bài sau: dựng cái gì trước."}
       ]
     },
-    "auth-12-5-loi-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-05-loi-ket-dcf8bc1b.mp4","durationSec":259.45,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-12-5-loi-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-05-loi-ket-dcf8bc1b.mp4","durationSec":259.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b17d48d1e5b632cc","etag":"c58dc6951f0988cf478a04ed2b91cbb0","kichThuoc":15538648,"giay":265,"goc":1796195189536,"noiDung":"6c4506d423f69d4f"},
       "parts": [
         {"t":0,"den":74.62,"ten":"Chào · bài 12.5 · Đừng dựng nó từ đầu"},
         {"t":74.62,"den":140.38,"ten":"Phân quyền không phải chuyện gắn sau"},
@@ -1275,7 +1275,7 @@
         {"t":255.21,"vi":"Bài sau là dự án cuối khoá."}
       ]
     },
-    "auth-12-7-lab-du-an-cuoi-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-07-lab-du-an-cuoi-khoa-15e87b80.mp4","durationSec":231.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "auth-12-7-lab-du-an-cuoi-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/12-chan-doan/12-07-lab-du-an-cuoi-khoa-15e87b80.mp4","durationSec":231.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ac4ff547613a3a84","etag":"fa011d25b419d062eb2b67aca78300f5","kichThuoc":13823740,"giay":237,"goc":1795615535525,"noiDung":"ec639e7770c9105d"},
       "parts": [
         {"t":0,"den":57.4,"ten":"Chào · Lab 12 · Mười hai kịch bản"},
         {"t":57.4,"den":120.39,"ten":"Chuẩn bị · Bản tham khảo đạt 100"},
@@ -1310,7 +1310,7 @@
         {"t":221.54,"vi":"Giờ bạn đã dựng được, phá được, và sửa được một dịch vụ danh tính. Đó là cả khoá, được chứng minh."}
       ]
     },
-    "auth-2-1-da-co-csdl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-01-da-co-csdl-a88922f4.mp4","durationSec":235.21,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-2-1-da-co-csdl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-01-da-co-csdl-a88922f4.mp4","durationSec":235.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b24b4dc24ba1a84","etag":"ba0894e547f4f77be22a31dd2c3ec40f","kichThuoc":14874758,"giay":240,"goc":1796195201286,"noiDung":"aaa11b396d555afb"},
       "parts": [
         {"t":0,"den":68.37,"ten":"Chào · bài 2.1 · Tủ chìa khoá bị chụp ảnh"},
         {"t":68.37,"den":124.22,"ten":"Vì sao không muối sụp nhanh"},
@@ -1359,7 +1359,7 @@
         {"t":229.42,"vi":"Bài sau: chọn và chỉnh hàm băm bằng phép đo."}
       ]
     },
-    "auth-2-2-chon-va-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-02-chon-va-chinh-3b034fba.mp4","durationSec":240.48,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-2-2-chon-va-chinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-02-chon-va-chinh-3b034fba.mp4","durationSec":240.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"32b55d909fb6b950","etag":"87ff6830bbbe6232e24f25ceaae8e6eb","kichThuoc":14968767,"giay":246,"goc":1796195247949,"noiDung":"b5a1aab03783a7c3"},
       "parts": [
         {"t":0,"den":65.07,"ten":"Chào · bài 2.2 · Két hẹn giờ"},
         {"t":65.07,"den":120.21,"ten":"Đo: tune.mjs · Vì sao có ngân sách bộ nhớ"},
@@ -1406,7 +1406,7 @@
         {"t":234.71,"vi":"Bài sau: làm chính luồng đăng nhập thôi rò rỉ."}
       ]
     },
-    "auth-2-3-luong-dang-nhap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-03-luong-dang-nhap-1ed2abbf.mp4","durationSec":214.26,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-2-3-luong-dang-nhap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-03-luong-dang-nhap-1ed2abbf.mp4","durationSec":214.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2c414aad51cba260","etag":"6c055ab05059be50a5a21d19456deda2","kichThuoc":13830396,"giay":220,"goc":1796195256672,"noiDung":"a325e67eb8792e24"},
       "parts": [
         {"t":0,"den":52.35,"ten":"Chào · bài 2.3 · Lễ tân kiểm quá nhanh"},
         {"t":52.35,"den":103.96,"ten":"Băm giả cho người dùng không tồn tại"},
@@ -1445,7 +1445,7 @@
         {"t":208.08,"vi":"Bài sau: những mật khẩu nào phải từ chối ngay từ đầu."}
       ]
     },
-    "auth-2-4-chinh-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-04-chinh-sach-465603a1.mp4","durationSec":231.38,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-2-4-chinh-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-04-chinh-sach-465603a1.mp4","durationSec":231.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e3e83a42bff53b41","etag":"c2cebb5d9f26644eb10b5a148bee1f50","kichThuoc":14770547,"giay":237,"goc":1796195277783,"noiDung":"a0349c0fbd1d2e7f"},
       "parts": [
         {"t":0,"den":62.33,"ten":"Chào · bài 2.4 · Ổ khoá cổng chung"},
         {"t":62.33,"den":113.87,"ten":"Luật pha trộn có loại được mật khẩu phổ biến?"},
@@ -1486,7 +1486,7 @@
         {"t":222.21,"vi":"Bài sau: chuyển các dòng MD5 và bcrypt cũ sang argon2id mà không bắt ai đặt lại."}
       ]
     },
-    "auth-2-5-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-05-chuyen-doi-2f0af7ef.mp4","durationSec":222.45,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-2-5-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-05-chuyen-doi-2f0af7ef.mp4","durationSec":222.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"07354367706c1b55","etag":"e87a4b1ac335de6276ab90446a03e40a","kichThuoc":14540664,"giay":228,"goc":1796195282322,"noiDung":"318fea0f126aa3ea"},
       "parts": [
         {"t":0,"den":56.77,"ten":"Chào · bài 2.5 · Thay ổ khoá cả một toà nhà"},
         {"t":56.77,"den":108.14,"ten":"Bọc, từng bước · 1.003 dòng cũ, chuyển thật"},
@@ -1528,7 +1528,7 @@
         {"t":215.23,"vi":"Bài sau là Lab hai: dựng module mật khẩu và bảo vệ nó trước máy chấm."}
       ]
     },
-    "auth-2-7-lab-luu-mat-khau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-07-lab-luu-mat-khau-699ff5c7.mp4","durationSec":195.83,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-2-7-lab-luu-mat-khau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/02-mat-khau/02-07-lab-luu-mat-khau-699ff5c7.mp4","durationSec":195.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"17c7553f5d7c56a0","etag":"c30f509c92206336c63b42788c34d641","kichThuoc":12190169,"giay":201,"goc":1796195272664,"noiDung":"a44b6cf657fa5ba7"},
       "parts": [
         {"t":0,"den":46.94,"ten":"Chào · Lab 2 · Nhiệm vụ"},
         {"t":46.94,"den":100.84,"ten":"Chuẩn bị · Chín phép chấm, và mỗi cái nghĩa là gì"},
@@ -1565,7 +1565,7 @@
         {"t":188.95,"vi":"Chương sau chuyển sang phiên và cookie — giữ cho người dùng đăng nhập một lần."}
       ]
     },
-    "auth-3-1-bang-phien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-01-bang-phien-5a442993.mp4","durationSec":203.35,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-3-1-bang-phien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-01-bang-phien-5a442993.mp4","durationSec":203.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dce9a36f0615e92b","etag":"cdbebda1927635e3d23abcfd4983eda4","kichThuoc":12819578,"giay":209,"goc":1796195305520,"noiDung":"1a36fad80d338515"},
       "parts": [
         {"t":0,"den":58.95,"ten":"Chào · bài 3.1 · Một tấm vé gửi đồ"},
         {"t":58.95,"den":112.02,"ten":"Mỗi cột trả lời một câu hỏi"},
@@ -1606,7 +1606,7 @@
         {"t":195.98,"vi":"Bài sau: chính cái cookie mang token, thử trong trình duyệt thật."}
       ]
     },
-    "auth-3-2-thuoc-tinh-cookie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-02-thuoc-tinh-cookie-e2a34adb.mp4","durationSec":231.97,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-3-2-thuoc-tinh-cookie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-02-thuoc-tinh-cookie-e2a34adb.mp4","durationSec":231.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"980017beeb55ced4","etag":"44b8032233560e7f108cc279add2dca4","kichThuoc":15190986,"giay":237,"goc":1796195351156,"noiDung":"1a6da9f39b9898d9"},
       "parts": [
         {"t":0,"den":58.74,"ten":"Chào · bài 3.2 · Một chiếc vòng tay ở lễ hội"},
         {"t":58.74,"den":114.64,"ten":"Chromium 156 làm gì với mỗi Set-Cookie"},
@@ -1649,7 +1649,7 @@
         {"t":225.92,"vi":"Bài sau: cấp phiên mới ở mỗi lần đổi đặc quyền."}
       ]
     },
-    "auth-3-3-tai-sinh-phien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-03-tai-sinh-phien-3a9c20ce.mp4","durationSec":203.12,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-3-3-tai-sinh-phien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-03-tai-sinh-phien-3a9c20ce.mp4","durationSec":203.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4c2f71105791df15","etag":"7b574d20d011593d971b28a7c2cb5f65","kichThuoc":12805098,"giay":208,"goc":1796195356370,"noiDung":"e1bf32ab6a8a090a"},
       "parts": [
         {"t":0,"den":58.58,"ten":"Chào · bài 3.3 · Thẻ khách sạn, lập trình lại khi nhận phòng"},
         {"t":58.58,"den":108.83,"ten":"v0.3: start() luôn cấp phiên mới"},
@@ -1686,7 +1686,7 @@
         {"t":195.23,"vi":"Bài sau: đòn tấn công cưỡi lên cookie trình duyệt tự gửi, đó là CSRF."}
       ]
     },
-    "auth-3-4-csrf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-04-csrf-322b868f.mp4","durationSec":239.86,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-3-4-csrf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-04-csrf-322b868f.mp4","durationSec":239.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e47cb32485fb4869","etag":"5da91e1761deba7908d3da104d38a244","kichThuoc":15412912,"giay":245,"goc":1796195426552,"noiDung":"ac39133099946369"},
       "parts": [
         {"t":0,"den":60.51,"ten":"Chào · bài 3.4 · Một tờ có chữ ký trong phong bì người khác"},
         {"t":60.51,"den":115.3,"ten":"Đọc ma trận · CORS không phải một lớp phòng CSRF"},
@@ -1731,7 +1731,7 @@
         {"t":233.58,"vi":"Bài sau: ta quyết định chính cái phiên nên sống ở đâu."}
       ]
     },
-    "auth-3-5-phien-song-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-05-phien-song-o-dau-fc7397b9.mp4","durationSec":220.86,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-3-5-phien-song-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-05-phien-song-o-dau-fc7397b9.mp4","durationSec":220.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d48a4ea8355f6c0","etag":"02d5f649f136e5b17d7e5fed2bb74bd0","kichThuoc":13642235,"giay":226,"goc":1796195429925,"noiDung":"59f9af4ba5139a6a"},
       "parts": [
         {"t":0,"den":61.43,"ten":"Chào · bài 3.5"},
         {"t":61.43,"den":116.94,"ten":"Đọc các con số"},
@@ -1772,7 +1772,7 @@
         {"t":215.3,"vi":"Bài sau là Lab ba: bạn tự dựng lớp phiên."}
       ]
     },
-    "auth-3-7-lab-phien-cookie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-07-lab-phien-cookie-ff239427.mp4","durationSec":191.17,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-3-7-lab-phien-cookie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/03-phien-cookie/03-07-lab-phien-cookie-ff239427.mp4","durationSec":191.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7fb355887f8e5472","etag":"a45f85898fe7b14b174aca9f83afff22","kichThuoc":11758273,"giay":196,"goc":1796195414157,"noiDung":"c57af8bbfce40239"},
       "parts": [
         {"t":0,"den":45.28,"ten":"Chào · Lab 3 · Nhiệm vụ"},
         {"t":45.28,"den":92.21,"ten":"Chuẩn bị: chép, rồi chấm bản rỗng"},
@@ -1808,7 +1808,7 @@
         {"t":184.2,"vi":"Chương sau mổ xẻ token: mở một JWT ra từ bên trong."}
       ]
     },
-    "auth-4-1-giai-ma-bang-tay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-01-giai-ma-bang-tay-dbed4a7c.mp4","durationSec":240.99,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-4-1-giai-ma-bang-tay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-01-giai-ma-bang-tay-dbed4a7c.mp4","durationSec":240.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c15c71a8de4c923","etag":"e5d6c680159f8aace31ee004196caec2","kichThuoc":14721886,"giay":246,"goc":1796195476726,"noiDung":"2154a7e3cfdfe947"},
       "parts": [
         {"t":0,"den":65.24,"ten":"Chào · bài 4.1"},
         {"t":65.24,"den":131.62,"ten":"Giải mã, rồi sửa payload là vỡ niêm phong"},
@@ -1847,7 +1847,7 @@
         {"t":234.06,"vi":"Bài sau: cái trường trong header mà kẻ tấn công mê nhất — alg."}
       ]
     },
-    "auth-4-2-truong-alg": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-02-truong-alg-1e2e4579.mp4","durationSec":212.98,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-4-2-truong-alg": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-02-truong-alg-1e2e4579.mp4","durationSec":212.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d37bf8c6bccd5824","etag":"7499f1cef65da104759e72026722b534","kichThuoc":13067342,"giay":218,"goc":1796195465419,"noiDung":"67571ad4aac3daca"},
       "parts": [
         {"t":0,"den":59.8,"ten":"Chào · bài 4.2 · Ai quyết định ổ khoá trên cửa?"},
         {"t":59.8,"den":116.3,"ten":"Đòn 1 — alg: none · Đòn 2 — nhầm lẫn thuật toán"},
@@ -1886,7 +1886,7 @@
         {"t":205.41,"vi":"Bài sau: bảy claim, và cú tấn công cho mỗi cái bạn bỏ qua."}
       ]
     },
-    "auth-4-3-cac-claim": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-03-cac-claim-a56d2f8c.mp4","durationSec":234.79,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-4-3-cac-claim": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-03-cac-claim-a56d2f8c.mp4","durationSec":234.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bcca5b5a87bee88c","etag":"b3dda5c1641f715879807b338370e406","kichThuoc":14978019,"giay":240,"goc":1796195500479,"noiDung":"a7eb1e1d4b661710"},
       "parts": [
         {"t":0,"den":62.69,"ten":"Chào · bài 4.3 · Một lá thư có ký nhưng quên ghi gửi cho ai"},
         {"t":62.69,"den":127.3,"ten":"Bỏ một cái, và đây là cú tấn công"},
@@ -1929,7 +1929,7 @@
         {"t":227.05,"vi":"Bài sau: khoá, kid, JWKS và xoay vòng."}
       ]
     },
-    "auth-4-4-khoa-va-jwks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-04-khoa-va-jwks-3ceb8d7f.mp4","durationSec":247.67,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-4-4-khoa-va-jwks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-04-khoa-va-jwks-3ceb8d7f.mp4","durationSec":247.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b98a879c1be60cb7","etag":"07dcc0ff7b6f9a2023592ddbd5749cf9","kichThuoc":15988065,"giay":253,"goc":1796195517252,"noiDung":"f0f26984a764afca"},
       "parts": [
         {"t":0,"den":67.83,"ten":"Chào · bài 4.4 · Một công chứng viên và một cuốn sổ mẫu dấu"},
         {"t":67.83,"den":120.81,"ten":"Xác minh theo kid, bằng jose"},
@@ -1975,7 +1975,7 @@
         {"t":241.74,"vi":"Bài sau: trình duyệt nên cất token ở đâu."}
       ]
     },
-    "auth-4-5-cat-token-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-05-cat-token-o-dau-15cc0657.mp4","durationSec":233.49,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-4-5-cat-token-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-05-cat-token-o-dau-15cc0657.mp4","durationSec":233.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3e85e22c77b1ff93","etag":"71e17b106007e2dbbb8b1b625e04de8d","kichThuoc":14823318,"giay":239,"goc":1796195518025,"noiDung":"97fd3264288034e2"},
       "parts": [
         {"t":0,"den":63.91,"ten":"Chào · bài 4.5 · Ví, két, hay người giữ xe?"},
         {"t":63.91,"den":118.99,"ten":"Nó đọc được gì, và không đọc được gì"},
@@ -2015,7 +2015,7 @@
         {"t":226.78,"vi":"Bài sau là Lab bốn: bạn tự viết bộ xác minh JWT."}
       ]
     },
-    "auth-4-7-lab-kiem-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-07-lab-kiem-jwt-7e25713b.mp4","durationSec":212.98,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-4-7-lab-kiem-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/04-token-jwt/04-07-lab-kiem-jwt-7e25713b.mp4","durationSec":212.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8fabb80668fec85d","etag":"26e0e5e2ab9b7328c9727ebea64e87c4","kichThuoc":12818259,"giay":218,"goc":1796195512092,"noiDung":"737906d60a52d618"},
       "parts": [
         {"t":0,"den":48.06,"ten":"Chào · Lab 4 · Nhiệm vụ — makeVerifier"},
         {"t":48.06,"den":91.29,"ten":"Bản khởi đầu · Chín phép chấm, mười điểm, đạt là bảy"},
@@ -2054,7 +2054,7 @@
         {"t":204.7,"vi":"Chương sau: hai token, và vì sao cần một cái sống ngắn với một cái làm mới."}
       ]
     },
-    "auth-5-1-hai-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-01-hai-token-123f566e.mp4","durationSec":219.44,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-5-1-hai-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-01-hai-token-123f566e.mp4","durationSec":219.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"65e90cf62bf43c95","etag":"65a070d9855e4434fa05c31866dac627","kichThuoc":13560478,"giay":225,"goc":1796195530378,"noiDung":"31738658fb9cd620"},
       "parts": [
         {"t":0,"den":60.13,"ten":"Chào · bài 5.1 · Một vé ngày và một thẻ hội viên"},
         {"t":60.13,"den":112.47,"ten":"Vì sao không một token cho cả hai việc"},
@@ -2092,7 +2092,7 @@
         {"t":212.53,"vi":"Bài sau: xoay vòng, và cú tái dùng tố giác kẻ cắp."}
       ]
     },
-    "auth-5-2-xoay-vong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-02-xoay-vong-59dab62c.mp4","durationSec":223.43,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-5-2-xoay-vong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-02-xoay-vong-59dab62c.mp4","durationSec":223.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8f31abec9dd38d9d","etag":"083acdbc6f21fe6af1ebe564d3ef9790","kichThuoc":13736835,"giay":229,"goc":1796195584459,"noiDung":"ed8533d6efb02690"},
       "parts": [
         {"t":0,"den":65.25,"ten":"Chào · bài 5.2 · Một quyển séc, mỗi lần một cuống"},
         {"t":65.25,"den":117.43,"ten":"Chuỗi trong bảng · Một kẻ cắp phát lại token cũ"},
@@ -2133,7 +2133,7 @@
         {"t":216.99,"vi":"Bài sau: năm sự kiện bắt buộc phải kết thúc một phiên."}
       ]
     },
-    "auth-5-3-nam-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-03-nam-su-kien-170788a8.mp4","durationSec":226.35,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-5-3-nam-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-03-nam-su-kien-170788a8.mp4","durationSec":226.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8718b4d3df833040","etag":"3e95e49b339ba272220a6892286f72f6","kichThuoc":14232043,"giay":232,"goc":1796195624723,"noiDung":"12f16a93d98d8313"},
       "parts": [
         {"t":0,"den":66.12,"ten":"Chào · bài 5.3"},
         {"t":66.12,"den":121.17,"ten":"Sự kiện 1 — đăng xuất (thiết bị này)"},
@@ -2178,7 +2178,7 @@
         {"t":219.25,"vi":"Bài sau: trang thiết bị, nơi người dùng tự nhìn và tự cắt."}
       ]
     },
-    "auth-5-4-danh-sach-thiet-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-04-danh-sach-thiet-bi-698d4f6b.mp4","durationSec":211.34,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-5-4-danh-sach-thiet-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-04-danh-sach-thiet-bi-698d4f6b.mp4","durationSec":211.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5ab6517d9005c2ae","etag":"063f2667ad689853e40bec86d0f54b0a","kichThuoc":12784682,"giay":217,"goc":1796195637323,"noiDung":"ae1ff7d32a60b5a9"},
       "parts": [
         {"t":0,"den":58.03,"ten":"Chào · bài 5.4 · Một họ, một thiết bị"},
         {"t":58.03,"den":106.45,"ten":"Có phải bạn không? · Ba thiết bị, được liệt kê"},
@@ -2215,7 +2215,7 @@
         {"t":203.26,"vi":"Bài sau: cuộc đua refresh, và cú cảnh báo giả giết chết cả tính năng."}
       ]
     },
-    "auth-5-5-cuoc-dua-refresh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-05-cuoc-dua-refresh-2c39db5a.mp4","durationSec":222.53,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-5-5-cuoc-dua-refresh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-05-cuoc-dua-refresh-2c39db5a.mp4","durationSec":222.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"101373fd152744b7","etag":"b6929b9815f384422b5f69968c2726ff","kichThuoc":14033496,"giay":228,"goc":1796195662218,"noiDung":"8e5ec985482ea853"},
       "parts": [
         {"t":0,"den":60.13,"ten":"Chào · bài 5.5 · Hai tab, một cookie"},
         {"t":60.13,"den":113.53,"ten":"Cảnh báo giả còn tệ hơn không có · Cửa sổ ân hạn"},
@@ -2253,7 +2253,7 @@
         {"t":215.83,"vi":"Bài sau là Lab năm: bạn tự dựng lớp refresh token."}
       ]
     },
-    "auth-5-7-lab-xoay-vong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-07-lab-xoay-vong-3266348a.mp4","durationSec":221.63,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-5-7-lab-xoay-vong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/05-refresh-xoay-thu-hoi/05-07-lab-xoay-vong-3266348a.mp4","durationSec":221.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2c533291eb131060","etag":"d863519a665e1e10b283974171b881f9","kichThuoc":12870390,"giay":227,"goc":1796195679340,"noiDung":"9e6a223b1108aa03"},
       "parts": [
         {"t":0,"den":50.13,"ten":"Chào · Lab 5 · Nhiệm vụ — refreshLayer"},
         {"t":50.13,"den":108.13,"ten":"Bản khởi đầu · Tám phép chấm, mười điểm, đạt là bảy"},
@@ -2291,7 +2291,7 @@
         {"t":215.07,"vi":"Chương sau: vòng đời tài khoản, từ đăng ký tới xoá."}
       ]
     },
-    "auth-6-1-dang-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-01-dang-ky-79376b48.mp4","durationSec":197.23,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-6-1-dang-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-01-dang-ky-79376b48.mp4","durationSec":197.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a8e6f8e3c96d88f5","etag":"32488449dd50bddf0c073f8c3476fb45","kichThuoc":12380728,"giay":203,"goc":1796195674443,"noiDung":"ffdc2a5699dd2ba2"},
       "parts": [
         {"t":0,"den":61.85,"ten":"Chào · bài 6.1 · Một tấm thẻ thư viện mang tên bạn"},
         {"t":61.85,"den":113.42,"ten":"Form đăng ký làm lộ ai đã đăng ký"},
@@ -2331,7 +2331,7 @@
         {"t":189.52,"vi":"Bài sau: xác minh email, và cái máy quét bấm hộ mọi đường dẫn."}
       ]
     },
-    "auth-6-2-xac-minh-email": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-02-xac-minh-email-98178a56.mp4","durationSec":200.18,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-6-2-xac-minh-email": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-02-xac-minh-email-98178a56.mp4","durationSec":200.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"42bdbd44568cbd06","etag":"81911181a593fcdf56f2ceab98e19364","kichThuoc":12174606,"giay":205,"goc":1796195723692,"noiDung":"8934f74ca3dc813b"},
       "parts": [
         {"t":0,"den":56.2,"ten":"Chào · bài 6.2 · Một người đưa hàng cần chữ ký"},
         {"t":56.2,"den":111.4,"ten":"Vì sao không dùng một JWT · Cái máy quét bấm trước"},
@@ -2369,7 +2369,7 @@
         {"t":192.78,"vi":"Bài sau: luồng reset, cánh cửa bị tấn công nhiều nhất của bạn."}
       ]
     },
-    "auth-6-3-dat-lai-mat-khau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-03-dat-lai-mat-khau-c1e10f9d.mp4","durationSec":203.26,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-6-3-dat-lai-mat-khau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-03-dat-lai-mat-khau-c1e10f9d.mp4","durationSec":203.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55a7ff87cd20148c","etag":"bfc34ea2c5fc07e1fcb17afd977f041b","kichThuoc":12645168,"giay":209,"goc":1796195740225,"noiDung":"d2e14a9142b88208"},
       "parts": [
         {"t":0,"den":57.68,"ten":"Chào · bài 6.3 · Chìa dự phòng dưới thảm"},
         {"t":57.68,"den":104.5,"ten":"Cái token là bài 6.2, ngắn hơn"},
@@ -2408,7 +2408,7 @@
         {"t":195.99,"vi":"Bài sau: dò tài khoản, và cái rò không câu chữ nào đóng được."}
       ]
     },
-    "auth-6-4-do-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-04-do-tai-khoan-069f911f.mp4","durationSec":214.42,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-6-4-do-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-04-do-tai-khoan-069f911f.mp4","durationSec":214.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"207253d01512fedf","etag":"cb8eee46db9817d30f47a90ab9530838","kichThuoc":12918037,"giay":220,"goc":1796195750446,"noiDung":"2aa9661809d02176"},
       "parts": [
         {"t":0,"den":53.2,"ten":"Chào · bài 6.4 · Hai cái chuông cửa"},
         {"t":53.2,"den":106.67,"ten":"Rò câu chữ là nửa dễ · Cú rò thời gian mà câu chữ để ngỏ"},
@@ -2452,7 +2452,7 @@
         {"t":208.02,"vi":"Bài sau: đổi địa chỉ, và kết thúc tài khoản."}
       ]
     },
-    "auth-6-5-doi-email-va-xoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-05-doi-email-va-xoa-553ffdc1.mp4","durationSec":210.96,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-6-5-doi-email-va-xoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-05-doi-email-va-xoa-553ffdc1.mp4","durationSec":210.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b4ecf038f27d74b9","etag":"ca6aacc63d96b31f4059930678a82d66","kichThuoc":12895157,"giay":216,"goc":1796195765167,"noiDung":"3733918568ea9768"},
       "parts": [
         {"t":0,"den":56.45,"ten":"Chào · bài 6.5"},
         {"t":56.45,"den":102.81,"ten":"updateEmail xoá cờ đã-xác-minh · Báo cả địa chỉ cũ nữa"},
@@ -2490,7 +2490,7 @@
         {"t":204.35,"vi":"Bài sau là Lab sáu: bạn tự dựng lớp vòng đời tài khoản."}
       ]
     },
-    "auth-6-7-lab-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-07-lab-vong-doi-1fa6e020.mp4","durationSec":206.47,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-6-7-lab-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/06-vong-doi-tai-khoan/06-07-lab-vong-doi-1fa6e020.mp4","durationSec":206.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e6cf5bf1e559f01a","etag":"7bf0fd892c266f5158c559a035984e47","kichThuoc":11915350,"giay":212,"goc":1796195766940,"noiDung":"b402058bcdee11f7"},
       "parts": [
         {"t":0,"den":48.08,"ten":"Chào · Lab 6 · Hình dạng"},
         {"t":48.08,"den":106.59,"ten":"issueToken · consumeToken"},
@@ -2528,7 +2528,7 @@
         {"t":200.17,"vi":"Chương sau: yếu tố thứ hai, và passkey."}
       ]
     },
-    "auth-7-1-yeu-to-thu-hai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-01-yeu-to-thu-hai-0e81a138.mp4","durationSec":198.46,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-7-1-yeu-to-thu-hai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-01-yeu-to-thu-hai-0e81a138.mp4","durationSec":198.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b2230191f0ab24ae","etag":"a1cfa7de5a9b0a4804d397097da64a33","kichThuoc":12271530,"giay":204,"goc":1796195779435,"noiDung":"0fe764744332be99"},
       "parts": [
         {"t":0,"den":54.44,"ten":"Chào · bài 7.1 · Một cái khoá và một cái chốt"},
         {"t":54.44,"den":105.89,"ten":"Nó phòng được cái gì · Nó không phòng được cái gì"},
@@ -2565,7 +2565,7 @@
         {"t":192.25,"vi":"Bài sau: TOTP nhìn từ bên trong, trong ba mươi dòng."}
       ]
     },
-    "auth-7-2-totp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-02-totp-e7c41de9.mp4","durationSec":205.77,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-7-2-totp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-02-totp-e7c41de9.mp4","durationSec":205.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f487163755d12bac","etag":"54c562b3644011c329636b4a545720f5","kichThuoc":12570440,"giay":211,"goc":1796195796241,"noiDung":"141effc422b25a2d"},
       "parts": [
         {"t":0,"den":63.3,"ten":"Chào · bài 7.2 · Hai cái đồng hồ, một bí mật"},
         {"t":63.3,"den":119.05,"ten":"TOTP: counter chính là đồng hồ (RFC 6238)"},
@@ -2608,7 +2608,7 @@
         {"t":198.28,"vi":"Bài sau: đăng ký nó, và cái đường khôi phục bạn chắc chắn sẽ cần."}
       ]
     },
-    "auth-7-3-dang-ky-va-khoi-phuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-03-dang-ky-va-khoi-phuc-6c6c4b2c.mp4","durationSec":211.79,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-7-3-dang-ky-va-khoi-phuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-03-dang-ky-va-khoi-phuc-6c6c4b2c.mp4","durationSec":211.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"357df9f5d5edc74f","etag":"856122e226d9d8605ca6fedf363b6953","kichThuoc":13711331,"giay":217,"goc":1796195843235,"noiDung":"68560455d06714bb"},
       "parts": [
         {"t":0,"den":57.51,"ten":"Chào · bài 7.3 · Xác nhận trước khi tin"},
         {"t":57.51,"den":110.27,"ten":"Đăng ký, đo qua HTTP · Mã khôi phục: cái đường quay lại"},
@@ -2648,7 +2648,7 @@
         {"t":204.91,"vi":"Bài sau: passkey, và một dòng duy nhất giết chết lừa đảo."}
       ]
     },
-    "auth-7-4-passkey": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-04-passkey-73cb2935.mp4","durationSec":227.48,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-7-4-passkey": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-04-passkey-73cb2935.mp4","durationSec":227.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"51538f853455b1b9","etag":"515720d7b1af292dded0fc2970b6422c","kichThuoc":14046595,"giay":233,"goc":1796195886791,"noiDung":"1570fbb7081c7b85"},
       "parts": [
         {"t":0,"den":63.36,"ten":"Chào · bài 7.4 · Một con dấu sáp, không phải một từ chung"},
         {"t":63.36,"den":118.55,"ten":"Hai nghi thức · Một dòng: expectedOrigin"},
@@ -2688,7 +2688,7 @@
         {"t":221.67,"vi":"Bài sau: đưa passkey lên production."}
       ]
     },
-    "auth-7-5-trien-khai-passkey": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-05-trien-khai-passkey-d8d87c7f.mp4","durationSec":223.34,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-7-5-trien-khai-passkey": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-05-trien-khai-passkey-d8d87c7f.mp4","durationSec":223.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"42d23976bfa7c181","etag":"2a350cc295484f8e5c303e57bef1d8a3","kichThuoc":13883168,"giay":229,"goc":1796195918655,"noiDung":"881221a00d4c69a0"},
       "parts": [
         {"t":0,"den":65.5,"ten":"Chào · bài 7.5 · Một dòng cho mỗi bộ xác thực"},
         {"t":65.5,"den":119.42,"ten":"Bốn tuyến, hai nghi thức"},
@@ -2726,7 +2726,7 @@
         {"t":217.52,"vi":"Bài sau là Lab bảy: bạn tự viết TOTP từ gốc."}
       ]
     },
-    "auth-7-7-lab-totp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-07-lab-totp-4d61451d.mp4","durationSec":200.12,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-7-7-lab-totp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/07-yeu-to-thu-hai-passkey/07-07-lab-totp-4d61451d.mp4","durationSec":200.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"112694637733388f","etag":"585faa0aa06cc6f337891803d653ea4c","kichThuoc":11616115,"giay":205,"goc":1796195909673,"noiDung":"38803ce4d32e22cd"},
       "parts": [
         {"t":0,"den":54.49,"ten":"Chào · Lab 7 · Bạn dựng gì"},
         {"t":54.49,"den":99.69,"ten":"Chấm thế nào: 6 phép, 10 điểm, đạt 7"},
@@ -2764,7 +2764,7 @@
         {"t":194.02,"vi":"Chương sau: OAuth hai chấm một và OpenID Connect."}
       ]
     },
-    "auth-8-1-oauth-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-01-oauth-la-gi-d66a63c4.mp4","durationSec":213.5,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-8-1-oauth-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-01-oauth-la-gi-d66a63c4.mp4","durationSec":213.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"74003540f7811b33","etag":"998bd2f02011988587f7774fd1ffa257","kichThuoc":12518392,"giay":219,"goc":1796195957363,"noiDung":"5f6e85f23c3b2229"},
       "parts": [
         {"t":0,"den":64.1,"ten":"Chào · bài 8.1 · Một chìa valet"},
         {"t":64.1,"den":125.39,"ten":"Bốn vai · OIDC bằng OAuth cộng danh tính"},
@@ -2798,7 +2798,7 @@
         {"t":205.94,"vi":"Bài sau: luồng authorization code kèm PKCE, từng bước một."}
       ]
     },
-    "auth-8-2-luong-code-pkce": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-02-luong-code-pkce-0bbdbe71.mp4","durationSec":189.68,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-8-2-luong-code-pkce": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-02-luong-code-pkce-0bbdbe71.mp4","durationSec":189.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f79fa60ce52f74b","etag":"97deffbd00975978d459dbde6f419edf","kichThuoc":11553559,"giay":195,"goc":1796195959283,"noiDung":"a9d8cb776006ed9b"},
       "parts": [
         {"t":0,"den":45.48,"ten":"Chào · bài 8.2 · Bắt đầu: verifier và challenge"},
         {"t":45.48,"den":85.75,"ten":"Authorize: người dùng duyệt · Code trở về trong trình duyệt"},
@@ -2831,7 +2831,7 @@
         {"t":183.09,"vi":"Bài sau: state, nonce và redirect_uri."}
       ]
     },
-    "auth-8-3-state-nonce-redirect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-03-state-nonce-redirect-5229437b.mp4","durationSec":207.17,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-8-3-state-nonce-redirect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-03-state-nonce-redirect-5229437b.mp4","durationSec":207.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3c6f2073a90ba842","etag":"c0e83c069c012ebff946593f366cf39b","kichThuoc":12417873,"giay":212,"goc":1796195990705,"noiDung":"ad955c12d2c4237a"},
       "parts": [
         {"t":0,"den":61.56,"ten":"Chào · bài 8.3 · state: CSRF ở callback"},
         {"t":61.56,"den":112.81,"ten":"nonce: phát lại ID token · nonce, đo được"},
@@ -2865,7 +2865,7 @@
         {"t":200.78,"vi":"Bài sau: ID token, và bảy phép kiểm."}
       ]
     },
-    "auth-8-4-id-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-04-id-token-5436454e.mp4","durationSec":217.91,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-8-4-id-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-04-id-token-5436454e.mp4","durationSec":217.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"453c499fe1dcab38","etag":"ed789f143c8afb7f3d284a1fb386f385","kichThuoc":12608305,"giay":223,"goc":1796196002499,"noiDung":"f668be1dd71ecdbc"},
       "parts": [
         {"t":0,"den":63.77,"ten":"Chào · bài 8.4 · Thẻ lên máy bay so với thẻ căn cước"},
         {"t":63.77,"den":125.96,"ten":"Access token: khán giả là API · Bảy phép kiểm"},
@@ -2902,7 +2902,7 @@
         {"t":212.84,"vi":"Bài sau: làm một client thật."}
       ]
     },
-    "auth-8-5-lam-client-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-05-lam-client-that-6def5510.mp4","durationSec":203.43,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-8-5-lam-client-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-05-lam-client-that-6def5510.mp4","durationSec":203.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"93827f2eccc80db8","etag":"2b9fd1217a5daf0cf19588e63fa4f7a0","kichThuoc":12610474,"giay":209,"goc":1796196005677,"noiDung":"11386a5838697b02"},
       "parts": [
         {"t":0,"den":61.23,"ten":"Chào · bài 8.5 · Nối theo sub, không theo email"},
         {"t":61.23,"den":116.66,"ten":"Giữ một đường vào không qua provider · Gỡ nối"},
@@ -2938,7 +2938,7 @@
         {"t":196.81,"vi":"Bài sau là Lab tám: bạn viết bộ kiểm ID token."}
       ]
     },
-    "auth-8-7-lab-id-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-07-lab-id-token-0d97c583.mp4","durationSec":185.16,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-8-7-lab-id-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/08-oauth-oidc/08-07-lab-id-token-0d97c583.mp4","durationSec":185.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f229ae4314705112","etag":"cfc14af167f4de6efca59cded2802d2e","kichThuoc":10548440,"giay":190,"goc":1796195997487,"noiDung":"2443b9ad7533b638"},
       "parts": [
         {"t":0,"den":44.64,"ten":"Chào · Lab 8 · Bạn dựng gì"},
         {"t":44.64,"den":94.01,"ten":"Thứ tự quan trọng · Chuẩn bị"},
@@ -2974,7 +2974,7 @@
         {"t":180.28,"vi":"Chương sau: mô hình phân quyền."}
       ]
     },
-    "auth-9-1-phan-quyen-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-01-phan-quyen-la-gi-1375af09.mp4","durationSec":196.84,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-9-1-phan-quyen-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-01-phan-quyen-la-gi-1375af09.mp4","durationSec":196.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a1e2a51bc633dae4","etag":"e72d42af935e050c1542d0a925d0ecb2","kichThuoc":12839366,"giay":202,"goc":1796196016993,"noiDung":"1deecb053c798b7b"},
       "parts": [
         {"t":0,"den":61.75,"ten":"Chào · bài 9.1 · OWASP hạng một"},
         {"t":61.75,"den":125.93,"ten":"Vì sao nó hay bị quên · Ba luật cấu trúc"},
@@ -3009,7 +3009,7 @@
         {"t":189.66,"vi":"Bài sau: RBAC, và vì sao một boolean thành bốn mươi boolean."}
       ]
     },
-    "auth-9-2-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-02-rbac-e93972eb.mp4","durationSec":234.28,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-9-2-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-02-rbac-e93972eb.mp4","durationSec":234.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd15b1e72b136eea","etag":"44cdf054c01dcb20a222917090852c98","kichThuoc":14815469,"giay":240,"goc":1796196045668,"noiDung":"dc38c137ec8e6158"},
       "parts": [
         {"t":0,"den":66.33,"ten":"Chào · bài 9.2 · Bảng cấp quyền"},
         {"t":66.33,"den":127.64,"ten":"Cái boolean rồi sẽ mục rữa · Bảng chính là nguồn duy nhất"},
@@ -3054,7 +3054,7 @@
         {"t":227.88,"vi":"Bài sau: phần phân quyền mà một vai không diễn đạt nổi."}
       ]
     },
-    "auth-9-3-abac-rebac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-03-abac-rebac-e06ae46a.mp4","durationSec":247.51,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-9-3-abac-rebac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-03-abac-rebac-e06ae46a.mp4","durationSec":247.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"27220f6bbd853c03","etag":"e50230ab91d6cf916d48024652605d3a","kichThuoc":15301810,"giay":253,"goc":1796196102383,"noiDung":"db309335259398e6"},
       "parts": [
         {"t":0,"den":66.16,"ten":"Chào · bài 9.3 · ABAC: thuộc tính quyết định"},
         {"t":66.16,"den":128.27,"ten":"ReBAC: quan hệ quyết định · ReBAC có phạm vi, RBAC thì không"},
@@ -3098,7 +3098,7 @@
         {"t":241.51,"vi":"Bài sau: ranh giới tenant không bao giờ được rò."}
       ]
     },
-    "auth-9-4-nhieu-tenant": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-04-nhieu-tenant-3136f533.mp4","durationSec":238.81,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-9-4-nhieu-tenant": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-04-nhieu-tenant-3136f533.mp4","durationSec":238.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a5d5254890f74f32","etag":"10f3fb9b7e9f6586a702de530439d34d","kichThuoc":14622137,"giay":244,"goc":1796196132999,"noiDung":"3f69be04e196b7ee"},
       "parts": [
         {"t":0,"den":69.19,"ten":"Chào · bài 9.4 · Tenant được kiểm TRƯỚC TIÊN"},
         {"t":69.19,"den":128.26,"ten":"Cú rò bạn không thấy: 403"},
@@ -3139,7 +3139,7 @@
         {"t":231.88,"vi":"Bài sau: cổng duy nhất nằm ở đâu để không tuyến nào quên nó."}
       ]
     },
-    "auth-9-5-dat-phep-kiem-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-05-dat-phep-kiem-o-dau-d8c01d5e.mp4","durationSec":234.15,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-9-5-dat-phep-kiem-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-05-dat-phep-kiem-o-dau-d8c01d5e.mp4","durationSec":234.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc8678f703b8eb10","etag":"0f0dd4cbe443f382ea5e3f7012274436","kichThuoc":14397626,"giay":239,"goc":1796196157401,"noiDung":"9256342d7d96967a"},
       "parts": [
         {"t":0,"den":68.31,"ten":"Chào · bài 9.5 · Không nằm trong thân controller"},
         {"t":68.31,"den":122.33,"ten":"Cổng tự nạp tài nguyên · Một chỗ, ba mã trạng thái"},
@@ -3180,7 +3180,7 @@
         {"t":226.58,"vi":"Bài sau là Lab chín: bạn viết can và máy chấm cho mọi vai đấu với nó."}
       ]
     },
-    "auth-9-7-lab-can": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-07-lab-can-c48a4187.mp4","durationSec":207.02,"nguonCau":"srt","nguonPhan":"canh",
+    "auth-9-7-lab-can": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/authentication/09-phan-quyen/09-07-lab-can-c48a4187.mp4","durationSec":207.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e01b7ac9226361b6","etag":"e4eb052331a63ef32d297578c97d7cae","kichThuoc":12100502,"giay":212,"goc":1796196148396,"noiDung":"4f57f99aeda5d5c0"},
       "parts": [
         {"t":0,"den":63.38,"ten":"Chào · Lab 9 · Chuẩn bị"},
         {"t":63.38,"den":113.91,"ten":"Sáu phép, 10 điểm, đạt 7 · Con bug nổi tiếng: tenant sau vai"},

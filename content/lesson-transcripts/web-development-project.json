@@ -2,7 +2,7 @@
   "courseSlug": "web-development-project",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "wdp301-1-1-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-01-yeu-cau-actor-erd-bb40f777.mp4","durationSec":849.7,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-1-1-requirements": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-01-yeu-cau-actor-erd-bb40f777.mp4","durationSec":849.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0cbaf5083d743a97","etag":"ba8c83d5c8d43b48786f32f2ee54c61c","kichThuoc":78346319,"giay":855,"goc":1795007551670,"noiDung":"aac243f0257aee00"},
       "parts": [
         {"t":0,"den":107.63,"ten":"Mở đầu · bài này học gì"},
         {"t":107.63,"den":187.39,"ten":"Phần hai, Functional Requirements, đi từng Feature, trong…"},
@@ -139,7 +139,7 @@
         {"t":843.12,"vi":"Bài sau, 1.2, là dựng repo theo MVC phân lớp."}
       ]
     },
-    "wdp301-1-2-mvc-structure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-02-repo-mvc-phan-lop-c249b0be.mp4","durationSec":741.28,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-1-2-mvc-structure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-02-repo-mvc-phan-lop-c249b0be.mp4","durationSec":741.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c71af3d15fcde02c","etag":"487af3eeba40a61b5e525235537a3f38","kichThuoc":63235768,"giay":747,"goc":1795008574479,"noiDung":"083522b98b4d3bae"},
       "parts": [
         {"t":0,"den":120.69,"ten":"Mở đầu · bài này học gì"},
         {"t":120.69,"den":299.87,"ten":"Phần hai, thiết kế mã, đi từng chức…"},
@@ -265,7 +265,7 @@
         {"t":734.22,"vi":"Bài sau, 2.1, là Express và Mongoose CRUD đầy đủ."}
       ]
     },
-    "wdp301-2-1-express-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-01-express-mongoose-crud-da5c062e.mp4","durationSec":918.52,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-2-1-express-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-01-express-mongoose-crud-da5c062e.mp4","durationSec":918.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"78064da17fcebd48","etag":"01ba747ce4b68862cd8737908bff1e79","kichThuoc":91978722,"giay":924,"goc":1795009686901,"noiDung":"629c1bb3ec14b093"},
       "parts": [
         {"t":0,"den":172.98,"ten":"Mở đầu · bài này học gì"},
         {"t":172.98,"den":311.59,"ten":"Vì sao tách?"},
@@ -433,7 +433,7 @@
         {"t":911.12,"vi":"Bài sau, 3.1, là đăng nhập bằng JWT và phân quyền."}
       ]
     },
-    "wdp301-3-1-auth-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/03-xac-thuc-phan-quyen-jwt/03-01-auth-jwt-phan-quyen-1435ac12.mp4","durationSec":955.74,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-3-1-auth-jwt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/03-xac-thuc-phan-quyen-jwt/03-01-auth-jwt-phan-quyen-1435ac12.mp4","durationSec":955.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8c03275278ac8ca1","etag":"8fedafc7917ad3b94510750fd2603c4d","kichThuoc":96005958,"giay":961,"goc":1795399297572,"noiDung":"7b8bc9e37539d7e5"},
       "parts": [
         {"t":0,"den":181.6,"ten":"Mở đầu · bài này học gì"},
         {"t":181.6,"den":350.51,"ten":"Sinh một khoá ngẫu nhiên ba mươi hai…"},
@@ -606,7 +606,7 @@
         {"t":947.74,"vi":"Bài sau, 4.1, là React gọi API bằng axios, kèm token."}
       ]
     },
-    "wdp301-4-1-react-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/04-frontend-react-spa/04-01-react-axios-goi-api-06b38a96.mp4","durationSec":886.33,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-4-1-react-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/04-frontend-react-spa/04-01-react-axios-goi-api-06b38a96.mp4","durationSec":886.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1fb77279a05d93e4","etag":"851b653d667920b3534b5d990fb8fd36","kichThuoc":77863840,"giay":892,"goc":1795014324354,"noiDung":"3ff25f535624797d"},
       "parts": [
         {"t":0,"den":99.78,"ten":"Mở đầu · bài này học gì"},
         {"t":99.78,"den":278.88,"ten":"Trước khi viết React"},
@@ -764,7 +764,7 @@
         {"t":878.51,"vi":"Bài sau, 5.1, là tính năng lõi: hai người cùng bấm đặt một khung giờ."}
       ]
     },
-    "wdp301-5-1-core-feature": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-01-tinh-nang-loi-a5f8391b.mp4","durationSec":902.21,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-5-1-core-feature": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-01-tinh-nang-loi-a5f8391b.mp4","durationSec":902.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"70cfbbb7b22c8c61","etag":"31eb2e2e9a66e418ee3f8feb1997f359","kichThuoc":86037914,"giay":907,"goc":1795017593819,"noiDung":"6c415d4368f262e2"},
       "parts": [
         {"t":0,"den":158.77,"ten":"Mở đầu · bài này học gì"},
         {"t":158.77,"den":302.65,"ten":"Trước khi viết"},
@@ -928,7 +928,7 @@
         {"t":895,"vi":"Bài sau, 6.1, là Git, nhánh và nhịp iteration của cả nhóm."}
       ]
     },
-    "wdp301-6-1-git-iterations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-01-git-branch-iteration-a9d7a8ae.mp4","durationSec":1011.34,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-6-1-git-iterations": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-01-git-branch-iteration-a9d7a8ae.mp4","durationSec":1011.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8b3eac154950323b","etag":"e27e87c90faed3a39c5cf9e039054956","kichThuoc":90099125,"giay":1017,"goc":1795031363073,"noiDung":"ab11c981a0768140"},
       "parts": [
         {"t":0,"den":179.2,"ten":"Mở đầu · bài này học gì"},
         {"t":179.2,"den":262.74,"ten":"Huy lập kế hoạch"},
@@ -1125,7 +1125,7 @@
         {"t":1004.92,"vi":"Bài sau, 7.1, là thuyết trình và bảo vệ đồ án."}
       ]
     },
-    "wdp301-7-1-defense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/07-thuyet-trinh-bao-ve/07-01-thuyet-trinh-bao-ve-2f34117f.mp4","durationSec":944.88,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-7-1-defense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/07-thuyet-trinh-bao-ve/07-01-thuyet-trinh-bao-ve-2f34117f.mp4","durationSec":944.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c500b1a38e13f972","etag":"cd3b3471b477adb1f9404dc304921964","kichThuoc":89222009,"giay":950,"goc":1795015510073,"noiDung":"431eeeac8fe4034e"},
       "parts": [
         {"t":0,"den":145.57,"ten":"Mở đầu · bài này học gì"},
         {"t":145.57,"den":320.32,"ten":"Là thiết kế"},
@@ -1304,7 +1304,7 @@
         {"t":937.32,"vi":"Bài sau, 8.1, là test, Docker, hiệu năng và real-time."}
       ]
     },
-    "wdp301-8-1-advanced": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/08-ngoai-giao-trinh/08-01-test-deploy-realtime-5c8aa3f6.mp4","durationSec":1109.83,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-8-1-advanced": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/08-ngoai-giao-trinh/08-01-test-deploy-realtime-5c8aa3f6.mp4","durationSec":1109.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"79c1c856319b8f8d","etag":"6ae41d09c3d73908816983397469a86f","kichThuoc":108421631,"giay":1115,"goc":1795034881162,"noiDung":"00937788e854fc0c"},
       "parts": [
         {"t":0,"den":181.07,"ten":"Mở đầu · bài này học gì"},
         {"t":181.07,"den":290.16,"ten":"Vì endpoint đặt lịch cần đăng nhập"},
@@ -1519,7 +1519,7 @@
         {"t":1104.02,"vi":"Phần luyện tập dưới video giúp bạn chốt lại toàn bộ khoá."}
       ]
     },
-    "wdp301-chong-truot-diem-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-06-chong-truot-diem-cao-2e69552c.mp4","durationSec":715.26,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-chong-truot-diem-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-06-chong-truot-diem-cao-2e69552c.mp4","durationSec":715.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cc1ddcb373d0d7bf","etag":"d10d32a45f5b927417705cac6ff4c180","kichThuoc":59136099,"giay":721,"goc":1795008666144,"noiDung":"dc6d4fe7431e8af2"},
       "parts": [
         {"t":0,"den":116.49,"ten":"Mở đầu · bài này học gì"},
         {"t":116.49,"den":294.66,"ten":"Phần hai, Team Co-ordinating and Presenting, hai mươi…"},
@@ -1647,7 +1647,7 @@
         {"t":707.38,"vi":"Chương 1 bắt đầu với bài 1.1: actors, use case và mô hình dữ liệu."}
       ]
     },
-    "wdp301-clo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-03-chuan-dau-ra-clo-6e3c63e2.mp4","durationSec":688.24,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-clo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-03-chuan-dau-ra-clo-6e3c63e2.mp4","durationSec":688.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1fa87a3facf0c636","etag":"59e8e524ed0ad0a1cd260b5bc98ec50d","kichThuoc":66299915,"giay":694,"goc":1796754265542,"noiDung":"f479cb406cd22a89"},
       "parts": [
         {"t":0,"den":123.87,"ten":"Ôn bài 0.2 · hôm nay · Mô phỏng: năm mục chấm thi lái xe"},
         {"t":123.87,"den":224.38,"ten":"CLO1: Phân tích yêu cầu · Initiation"},
@@ -1745,7 +1745,7 @@
         {"t":680.57,"vi":"Bài sau, 0.4, cả nhóm sẽ cài đủ bộ công cụ và dựng repo đầu tiên."}
       ]
     },
-    "wdp301-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-04-cong-cu-cai-dat-6909e244.mp4","durationSec":663.71,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-04-cong-cu-cai-dat-6909e244.mp4","durationSec":663.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"704ea5cc7f765bdf","etag":"199f072b0958a73cf5483d061c545629","kichThuoc":57091227,"giay":669,"goc":1794999170312,"noiDung":"7a659c68e20062ba"},
       "parts": [
         {"t":0,"den":173.27,"ten":"Mở đầu · bài này học gì"},
         {"t":173.27,"den":312.44,"ten":"Đầu tiên trưởng nhóm tạo dự án trên…"},
@@ -1858,7 +1858,7 @@
         {"t":656.56,"vi":"Bài sau, 0.5, nhóm chọn đề tài bằng sáu phép thử."}
       ]
     },
-    "wdp301-d0-7-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-07-bat-dau-tai-day-7b53def9.mp4","durationSec":1228.4,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d0-7-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-07-bat-dau-tai-day-7b53def9.mp4","durationSec":1228.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d46261ab6e0c4779","etag":"cc373c2b4e64421ae331f998ceeebf9c","kichThuoc":130747114,"giay":1234,"goc":1797268616860,"noiDung":"04118abdb2c73a4d"},
       "parts": [
         {"t":0,"den":132.4,"ten":"Bắt đầu tại đây · bản đồ bài 0.7"},
         {"t":132.4,"den":220.27,"ten":"Bộ công nghệ MERN & sản phẩm ngoài đời"},
@@ -2012,7 +2012,7 @@
         {"t":1217.03,"vi":"Bạn làm tiếp bài luyện và câu hỏi ôn dưới video cho thật chắc, hẹn gặp ở bài 1.1: yêu cầu, tác nhân và mô hình dữ liệu."}
       ]
     },
-    "wdp301-d1-3-lap-nhom-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-03-lap-nhom-moi-truong-b5dee9c0.mp4","durationSec":1162.73,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d1-3-lap-nhom-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-03-lap-nhom-moi-truong-b5dee9c0.mp4","durationSec":1162.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a4c6a1fccbe3ce6a","etag":"0a4fa8bba7d04daa64ff46e7eb8c6823","kichThuoc":113432543,"giay":1168,"goc":1797391911420,"noiDung":"c1fc2c8d3d524763"},
       "parts": [
         {"t":0,"den":87.39,"ten":"Ôn nền · hôm nay · Mô phỏng: chuyến đi Đà Lạt & Tuần 1"},
         {"t":87.39,"den":213.35,"ten":"Bầu Trưởng nhóm đúng cách · Ma trận RACI & Hai luật thép"},
@@ -2171,7 +2171,7 @@
         {"t":1154.86,"vi":"Bài sau, 1.4, ta cùng thu thập yêu cầu và chốt phạm vi dự án."}
       ]
     },
-    "wdp301-d1-4-thu-thap-yeu-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-04-thu-thap-yeu-cau-96d53a63.mp4","durationSec":1261.13,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d1-4-thu-thap-yeu-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-04-thu-thap-yeu-cau-96d53a63.mp4","durationSec":1261.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dafd70e6d5283a64","etag":"9a3c6e52b93f4a3c2f3a0449f6d5fb7b","kichThuoc":135080258,"giay":1266,"goc":1797408146428,"noiDung":"ba5b76ed4c31d423"},
       "parts": [
         {"t":0,"den":104.85,"ten":"Ôn bài 1.3 · hôm nay"},
         {"t":104.85,"den":245.17,"ten":"6 nhóm câu hỏi chuẩn BA & Solo Mode"},
@@ -2331,7 +2331,7 @@
         {"t":1253.16,"vi":"Bài sau, 1.5, ta cùng viết trọn tài liệu SRS chuẩn cho đồ án."}
       ]
     },
-    "wdp301-d1-5-viet-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-05-viet-srs-dung-thu-giang-vien-cham-1ba68f0e.mp4","durationSec":1073.32,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d1-5-viet-srs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-05-viet-srs-dung-thu-giang-vien-cham-1ba68f0e.mp4","durationSec":1073.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"31a682e9f76bdcfc","etag":"c99a9b6817a45e8bf8e6d2b35fbd8c1a","kichThuoc":119843000,"giay":1079,"goc":1797273090714,"noiDung":"d5f57c63cad7710f"},
       "parts": [
         {"t":0,"den":96.88,"ten":"Ôn bài 1.4 · vị trí bài 1.5 · SRS là gì · 5 người đọc thật"},
         {"t":96.88,"den":235.61,"ten":"8 tầng SRS kiểu FU & trạm trung chuyển"},
@@ -2478,7 +2478,7 @@
         {"t":1061.6,"vi":"Bạn làm ngay bài luyện tập dưới video để chốt bộ SRS nhóm mình nhé. Bài sau 1.6 là lập kế hoạch Iteration, Backlog và luật LOC."}
       ]
     },
-    "wdp301-d1-6-lap-ke-hoach-iteration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-06-lap-ke-hoach-iteration-147f786e.mp4","durationSec":1081.43,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d1-6-lap-ke-hoach-iteration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/01-khoi-tao-yeu-cau-mvc/01-06-lap-ke-hoach-iteration-147f786e.mp4","durationSec":1081.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b959eff5132be57","etag":"c498dfa9b8afa5ff26c2b8667af92dc3","kichThuoc":110592763,"giay":1087,"goc":1797269592000,"noiDung":"780b26bb6678b110"},
       "parts": [
         {"t":0,"den":92.74,"ten":"Ôn bài 1.5 · hôm nay · Mô phỏng: nấu tiệc và lát cắt dọc"},
         {"t":92.74,"den":168.45,"ten":"Product Backlog và 3 thấu kính CQ2.3"},
@@ -2608,7 +2608,7 @@
         {"t":1069.85,"vi":"Bạn làm ngay bài luyện tập và trắc nghiệm dưới video cho chắc tay; bài sau, 1.7, mình gom trọn hồ sơ khởi tạo ở Lab Chương 1."}
       ]
     },
-    "wdp301-d2-2-thiet-ke-sds-csdl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-02-thiet-ke-sds-csdl-d0735700.mp4","durationSec":1134.33,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d2-2-thiet-ke-sds-csdl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-02-thiet-ke-sds-csdl-d0735700.mp4","durationSec":1134.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9d05ba5fcd185365","etag":"47321ada0af85fe123d206913623f8f5","kichThuoc":127852346,"giay":1140,"goc":1797270441967,"noiDung":"f9e5bf30cc5c0e68"},
       "parts": [
         {"t":0,"den":99.83,"ten":"Ôn bài trước · hôm nay · SDS khác gì SRS và 6 khối cốt lõi"},
         {"t":99.83,"den":212.86,"ten":"Mô phỏng 3D: MVC và 4 tầng MERN"},
@@ -2745,7 +2745,7 @@
         {"t":1122.63,"vi":"Bạn làm ngay bài luyện tập và trắc nghiệm dưới video cho vững tay; bài sau, 2.3, mình sẽ chốt trọn bộ Hợp đồng REST API."}
       ]
     },
-    "wdp301-d2-3-thiet-ke-rest-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-03-thiet-ke-rest-api-4b4cc052.mp4","durationSec":1258.46,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d2-3-thiet-ke-rest-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-03-thiet-ke-rest-api-4b4cc052.mp4","durationSec":1258.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"353f225e2378616f","etag":"be05f4d6f6c060ae6e4f10bbb3f5a560","kichThuoc":136003348,"giay":1264,"goc":1797341674391,"noiDung":"e5eb9464bd4fb55c"},
       "parts": [
         {"t":0,"den":96.96,"ten":"Ôn bài 2.2 · hôm nay · Mô phỏng: ổ cắm ba chấu và vỡ trận"},
         {"t":96.96,"den":228.64,"ten":"Tài nguyên REST và năm quy tắc URL"},
@@ -2903,7 +2903,7 @@
         {"t":1246.29,"vi":"Bạn làm ngay bài luyện tập và trắc nghiệm dưới video nhé; bài sau, 2.4, ta đi sâu vào Mongoose, chỉ mục và tối ưu truy vấn."}
       ]
     },
-    "wdp301-d2-4-mongoose-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-04-mongoose-cho-ca-nhom-d11eb1db.mp4","durationSec":1201.7,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d2-4-mongoose-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/02-backend-express-mongodb/02-04-mongoose-cho-ca-nhom-d11eb1db.mp4","durationSec":1201.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b958696a4644491","etag":"193ff3ebec11a7575cda8240eaf070bd","kichThuoc":134538906,"giay":1207,"goc":1797393983159,"noiDung":"f0fd895367d14688"},
       "parts": [
         {"t":0,"den":100.03,"ten":"Ôn bài 2.3 · vị trí trong khoá"},
         {"t":100.03,"den":213,"ten":"3D: bốn lớp chốt chặn & sáu quy ước schema"},
@@ -3076,7 +3076,7 @@
         {"t":1190.95,"vi":"Học xong tầng Mongoose cho cả nhóm rồi, bạn bấm vào bài luyện tập ngay dưới video, rồi hẵng sang Chương 3 về JWT nhé."}
       ]
     },
-    "wdp301-d3-2-bao-mat-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/03-xac-thuc-phan-quyen-jwt/03-02-bao-mat-api-nhom-ce1eeda9.mp4","durationSec":1421.96,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d3-2-bao-mat-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/03-xac-thuc-phan-quyen-jwt/03-02-bao-mat-api-nhom-ce1eeda9.mp4","durationSec":1421.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0eab2716645e9123","etag":"76af28931701888984f1d1eb12e9b2f9","kichThuoc":149604287,"giay":1427,"goc":1797402178877,"noiDung":"57f885a282a559d8"},
       "parts": [
         {"t":0,"den":147.65,"ten":"Ôn bài 3.1 · hôm nay · Mô phỏng 3D: 6 lớp bảo vệ API"},
         {"t":147.65,"den":273.58,"ten":"Băm mật khẩu với bcrypt"},
@@ -3256,7 +3256,7 @@
         {"t":1410.86,"vi":"Học xong bảo mật API rồi, bạn mở bài thực hành dưới video kiểm lại lỗ hổng, rồi sang bài 3.3 làm tìm kiếm và tải tệp nhé."}
       ]
     },
-    "wdp301-d3-3-tinh-nang-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/03-xac-thuc-phan-quyen-jwt/03-03-tinh-nang-chung-c187039d.mp4","durationSec":1108.42,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d3-3-tinh-nang-chung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/03-xac-thuc-phan-quyen-jwt/03-03-tinh-nang-chung-c187039d.mp4","durationSec":1108.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57bef0eec9405492","etag":"91a43601ed5ca3d32ede4a168c17b70c","kichThuoc":121500410,"giay":1114,"goc":1797395503414,"noiDung":"950532ec9a4b9add"},
       "parts": [
         {"t":0,"den":104.49,"ten":"Ôn bài 3.2 · hôm nay"},
         {"t":104.49,"den":183.24,"ten":"Hợp đồng query string · phiếu thư viện"},
@@ -3419,7 +3419,7 @@
         {"t":1096.66,"vi":"Bạn bấm vào phần thực hành ngay dưới video để tự ghép các chốt bảo vệ. Bài sau, 3.4, là bài thực hành tổng hợp và mốc dự án 3."}
       ]
     },
-    "wdp301-d4-2-cau-truc-frontend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/04-frontend-react-spa/04-02-cau-truc-frontend-2bc2eb5e.mp4","durationSec":1061.34,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d4-2-cau-truc-frontend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/04-frontend-react-spa/04-02-cau-truc-frontend-2bc2eb5e.mp4","durationSec":1061.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6dd8ab2913cc848c","etag":"783840874e81a3dbc253cbb9fb34492a","kichThuoc":130672020,"giay":1067,"goc":1797541267280,"noiDung":"5fd60c29a49b255f"},
       "parts": [
         {"t":0,"den":96.68,"ten":"Ôn bài 4.1 · hôm nay · Mô phỏng: front end thành \"chợ trời\""},
         {"t":96.68,"den":228.26,"ten":"Chọn bộ UI & Design Tokens (CQ4.1)"},
@@ -3565,7 +3565,7 @@
         {"t":1052.06,"vi":"Bài sau, 4.3, ta làm lớp gọi API có interceptor, quản lý state và biểu mẫu."}
       ]
     },
-    "wdp301-d5-2-tu-kiem-tich-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-02-tu-kiem-tich-hop-0a873d94.mp4","durationSec":1120.5,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d5-2-tu-kiem-tich-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/05-tinh-nang-loi/05-02-tu-kiem-tich-hop-0a873d94.mp4","durationSec":1120.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8963d6d8670833c4","etag":"b38615f424d6cc8ce2c1f4017a78be0d","kichThuoc":121641050,"giay":1126,"goc":1797543225595,"noiDung":"691b838d9e78e91d"},
       "parts": [
         {"t":0,"den":96.79,"ten":"Ôn bài 5.1 · vị trí FLM"},
         {"t":96.79,"den":224,"ten":"Mô phỏng 3D: Kim tự tháp kiểm thử"},
@@ -3715,7 +3715,7 @@
         {"t":1109.54,"vi":"Bài sau, 5.3, mình tái dùng chính API đã kiểm cho ứng dụng di động React Native, rồi thực chiến ở Lab Chương 5."}
       ]
     },
-    "wdp301-d6-2-git-flow-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-02-git-flow-nhom-658ae98e.mp4","durationSec":1285.14,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d6-2-git-flow-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-02-git-flow-nhom-658ae98e.mp4","durationSec":1285.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe586d5e7fc729ff","etag":"3238537cde63d44d3204d739e3739371","kichThuoc":129547035,"giay":1290,"goc":1797548634814,"noiDung":"1179c50074cc5649"},
       "parts": [
         {"t":0,"den":123.36,"ten":"Ôn bài 6.1 · hôm nay & FLM"},
         {"t":123.36,"den":273.24,"ten":"Bộ 10 lệnh hằng ngày trên ClinicBook"},
@@ -3867,7 +3867,7 @@
         {"t":1273.44,"vi":"Bạn làm ngay bài luyện tập dưới video này cho chắc tay; bài sau 6.3 là Merge Request, duyệt mã và đường ống CI trên GitLab."}
       ]
     },
-    "wdp301-d6-3-merge-request-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-03-merge-request-review-ci-315ead07.mp4","durationSec":1429.08,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d6-3-merge-request-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-03-merge-request-review-ci-315ead07.mp4","durationSec":1429.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e63aff3f49fb46d0","etag":"30eb3919895c98a474ee17619a5fa183","kichThuoc":163979944,"giay":1434,"goc":1797548970373,"noiDung":"9f0c5eff94e070ef"},
       "parts": [
         {"t":0,"den":157.96,"ten":"Ôn bài 6.2 · hôm nay · Mô phỏng: hai cổng & 7 bước MR"},
         {"t":157.96,"den":236.63,"ten":"Chạy thật: kiểm tra mô tả MR"},
@@ -4056,7 +4056,7 @@
         {"t":1419.68,"vi":"Bài sau, 6.4, mình học họp đứng 3 câu hỏi, biểu đồ burndown và cách xử lý đồng đội khó."}
       ]
     },
-    "wdp301-d6-4-sprint-va-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-04-van-hanh-iteration-va-nhom-1e5c7d36.mp4","durationSec":1635.47,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-d6-4-sprint-va-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/06-git-iteration-lam-nhom/06-04-van-hanh-iteration-va-nhom-1e5c7d36.mp4","durationSec":1635.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"efcd7c003bfc6e9d","etag":"6ed1cf1c017365df8ad9702d4fe2e048","kichThuoc":191668486,"giay":1641,"goc":1797551358181,"noiDung":"c16494e4b685e664"},
       "parts": [
         {"t":0,"den":190.85,"ten":"Ôn bài 6.3 · hôm nay · Mô phỏng: nhịp iteration & stand-up"},
         {"t":190.85,"den":289.8,"ten":"Nhật ký Task/Issue & bảng GitLab"},
@@ -4262,7 +4262,7 @@
         {"t":1624.07,"vi":"Bạn làm ngay thực hành và trắc nghiệm dưới video để chốt 8 thuật ngữ nhé. Bài sau 6.5 là lab Chương 6, rồi 7.3 bảo vệ cuối."}
       ]
     },
-    "wdp301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-01-gioi-thieu-wdp301-f611ddc6.mp4","durationSec":959.42,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-01-gioi-thieu-wdp301-f611ddc6.mp4","durationSec":959.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fa8099abd8624e48","etag":"509cedf461b2ddbb8ca12ec6f0b892a0","kichThuoc":96091027,"giay":965,"goc":1795000366957,"noiDung":"fe0359cf3f4ee327"},
       "parts": [
         {"t":0,"den":176.59,"ten":"Mở đầu · bài này học gì"},
         {"t":176.59,"den":347.87,"ten":"Giờ mới định nghĩa"},
@@ -4419,7 +4419,7 @@
         {"t":946.44,"vi":"Bạn vào Code Lab dưới video, ôn bài REST API đầu tiên. Bài sau, 0.4, mình cài đủ bộ công cụ và dựng repo cho dự án mẫu."}
       ]
     },
-    "wdp301-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-05-ngan-hang-de-tai-ec89c509.mp4","durationSec":756.42,"nguonCau":"srt","nguonPhan":"cau",
+    "wdp301-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-05-ngan-hang-de-tai-ec89c509.mp4","durationSec":756.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"853805cca21d2908","etag":"52886be53606f717c573efedfc92e407","kichThuoc":67371964,"giay":762,"goc":1795006273061,"noiDung":"cb98acc241bed5c7"},
       "parts": [
         {"t":0,"den":182.09,"ten":"Mở đầu · bài này học gì"},
         {"t":182.09,"den":308.99,"ten":"Bộ lọc sáu phép thử"},
@@ -4543,7 +4543,7 @@
         {"t":749.18,"vi":"Bài sau, 0.6, là những kiểu mất điểm hay gặp và cách đạt điểm cao."}
       ]
     },
-    "wdp301-thang-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-02-cach-tinh-diem-cddf4200.mp4","durationSec":624.65,"nguonCau":"srt","nguonPhan":"canh",
+    "wdp301-thang-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/web-development-project/00-gioi-thieu-do-an/00-02-cach-tinh-diem-cddf4200.mp4","durationSec":624.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f574634810d775ab","etag":"9be748f3c0e9889dcb75f7b302fb92fc","kichThuoc":62653589,"giay":630,"goc":1797549892804,"noiDung":"97630e127053e143"},
       "parts": [
         {"t":0,"den":123.24,"ten":"Ôn bài 0.1 · hôm nay · Tình huống: điểm cao vẫn trượt?"},
         {"t":123.24,"den":227.56,"ten":"Mô phỏng 3D: nghiệm thu từng chặng"},

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (phụ đề) — phụ đề của bản đọc khác lọt qua vì dài gần bằng video (PHUDEVANTAY2212)
+- **Triệu chứng:** `ctw-06-backlog-sprint-timeline` có câu chạy sớm hoặc trễ tới 2,6 giây so với tiếng nói; bấm mốc trong mục lục rơi vào giữa câu khác. Đường link, độ dài và câu đầu đều khớp nên không phép kiểm nào kêu.
+- **Nguyên nhân:** mốc từng câu lấy từ `thoigian.json` trên Mac, còn video dựng lại ở máy nhà. `thoiGianKhopVideo` chỉ so tổng thời lượng (lệch dưới 0,6 s) và câu đầu tiên; hai bản đọc cùng lời đã qua cả hai.
+- **Cách sửa:** `dungMuc` so mọi câu với SRT theo vị trí chữ cái (`khopCauVoiSrt`), lệch thì dùng SRT. Mỗi mục mang `dauVan` (băm SRT, etag và kích thước video, băm nội dung) trong `scripts/phu-de-van-tay.lib.mjs`; `--chi-kiem` và bước nạp lúc deploy kiểm lại. Quét 4.614 bài: đúng 1 bài lệch, đã sinh lại.
+- **Ảnh hưởng:** chỉ một bài đổi câu; các bài khác chỉ thêm dấu. Mục sai dấu thì không nạp, hàng cũ trong CSDL giữ nguyên.
+- **Bài học:** hai bản của cùng một lời nói có thể trùng độ dài. Muốn biết có đúng phiên bản không thì so từng mốc, hoặc so danh tính (mã băm), đừng so một con số tổng.
+
 ### 22/12/2026 — Web (Phòng thi) — xem lại bài thi cũ không thấy mình đã chọn gì (WEB-47)
 - **Triệu chứng:** lượt thi 7/30 điểm nhưng trang xem lại không đánh dấu câu nào; 6 trong 40 lượt của một tài khoản như vậy.
 - **Nguyên nhân:** tới 09/11/2026 `academy-seed-exam.mjs` xoá rồi tạo lại câu mỗi deploy nên mã câu đổi, còn `answers` và `feedback.perQuestion` giữ mã cũ; `buildReview` tra theo mã nên ra null. Sau 09/11 seed ghép theo vị trí: chèn một câu ở đầu là mọi mã phía sau trỏ sang câu khác.

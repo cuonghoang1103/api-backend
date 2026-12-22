@@ -2,7 +2,7 @@
   "courseSlug": "software-testing",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "swt301-agile-quadrants": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-02-agile-nen-tang-b-c85f6c54.mp4","durationSec":346.36,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-agile-quadrants": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-02-agile-nen-tang-b-c85f6c54.mp4","durationSec":346.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6dd50f4bfe0aa53a","etag":"7cff614e28eaf4fdcd1c8e0e4f7cdebc","kichThuoc":35017753,"giay":352,"goc":1796070450096,"noiDung":"9584e63859a8d144"},
       "parts": [
         {"t":0,"den":117.31,"ten":"Chào bạn · nối tiếp 9.1a · Mười hai nguyên tắc (slide 12)"},
         {"t":117.31,"den":209.99,"ten":"Thế nào là một đội (slide 13)"},
@@ -66,7 +66,7 @@
         {"t":339.81,"vi":"Whole team không xoá chuyên gia, nó xoá bức tường giữa các chuyên gia."}
       ]
     },
-    "swt301-agile-release-iteration-planning": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-06-release-iteration-planning-ecfa254a.mp4","durationSec":651.73,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-agile-release-iteration-planning": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-06-release-iteration-planning-ecfa254a.mp4","durationSec":651.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e6fc592946583241","etag":"614f4971ba50045b7c46dcef33bc26ac","kichThuoc":59896503,"giay":657,"goc":1796071066492,"noiDung":"5f9ebba244b1fa6f"},
       "parts": [
         {"t":0,"den":97,"ten":"Chào bạn · thực hành thứ tư · Củ hành kế hoạch (slide 65–66)"},
         {"t":97,"den":195.73,"ten":"Ba loại backlog (slide 67)"},
@@ -160,7 +160,7 @@
         {"t":646.25,"vi":"Giờ bạn mở Quiz 9 ngay dưới bài rồi hẵng xem tiếp nhé."}
       ]
     },
-    "swt301-agile-risk-estimation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-10-rui-ro-poker-tron-eb00a1dd.mp4","durationSec":805.93,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-agile-risk-estimation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-10-rui-ro-poker-tron-eb00a1dd.mp4","durationSec":805.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2cdb8f8aac8faf04","etag":"bb20513bf6b713628811c5de4320d837","kichThuoc":70159217,"giay":806,"goc":1797145900451,"tron":true,"noiDung":"dd6266bdaab34c16"},
       "parts": [
         {"t":5.1,"den":100.73,"ten":"Phần 1 · Chào bạn · bài cuối của Chương 9"},
         {"t":100.73,"den":201.79,"ten":"Phần 1 · Bài tập A: ma trận rủi ro cho iteration tới"},
@@ -268,7 +268,7 @@
         {"t":791.92,"vi":"Giờ bạn mở Quiz 9 ngay dưới bài, làm các câu về cả chương rồi hẵng sang phần luyện tập tổng hợp nhé."}
       ]
     },
-    "swt301-agile-testing-status-roles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-07-testing-trong-agile-tron-4d4a6ac3.mp4","durationSec":755.93,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-agile-testing-status-roles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-07-testing-trong-agile-tron-4d4a6ac3.mp4","durationSec":755.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"80751f4e78403cc3","etag":"2b7e783f1f7d3a0c392d74713270f5c7","kichThuoc":64621363,"giay":756,"goc":1797145896514,"tron":true,"noiDung":"8ff79cccac185885"},
       "parts": [
         {"t":5.1,"den":124.67,"ten":"Phần 1 · Chào bạn · phần không có slide"},
         {"t":124.67,"den":212.64,"ten":"Phần 1 · Code và test đan vào nhau (FA-2.1.2)"},
@@ -357,7 +357,7 @@
         {"t":744.9,"vi":"Giờ bạn mở Quiz 9 ngay dưới bài rồi hẵng xem tiếp nhé."}
       ]
     },
-    "swt301-agile-user-stories-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-05-user-story-retro-ci-tron-6c45a443.mp4","durationSec":847.06,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-agile-user-stories-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-05-user-story-retro-ci-tron-6c45a443.mp4","durationSec":847.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a592c15bb2ba3bf4","etag":"0ab033c98fab49ffb0829b5b300371bb","kichThuoc":78533233,"giay":847,"goc":1797145882200,"tron":true,"noiDung":"06b746bd1f095172"},
       "parts": [
         {"t":5.1,"den":94.03,"ten":"Phần 1 · Chào bạn · ba thực hành của tester"},
         {"t":94.03,"den":190.81,"ten":"Phần 1 · User story và 3C (slide 50)"},
@@ -472,7 +472,7 @@
         {"t":831.84,"vi":"Giờ bạn mở Quiz 9 ngay dưới bài, làm các câu về user story, retrospective và CI rồi hẵng xem tiếp nhé."}
       ]
     },
-    "swt301-agile-xp-scrum-kanban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-03-xp-scrum-kanban-tron-1bb5234e.mp4","durationSec":1113.81,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-agile-xp-scrum-kanban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-03-xp-scrum-kanban-tron-1bb5234e.mp4","durationSec":1113.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"01fd61dafd35fc3f","etag":"9a15ad14f6d9152948bd772fb6962427","kichThuoc":100004235,"giay":1114,"goc":1796167405062,"tron":true,"noiDung":"174a8a0a43f06dab"},
       "parts": [
         {"t":5.1,"den":80.64,"ten":"Phần 1 · Chào bạn · từ triết lý sang cách làm"},
         {"t":80.64,"den":199.17,"ten":"Phần 1 · Mục tiêu phần 1.2 (slide 23–24)"},
@@ -625,7 +625,7 @@
         {"t":1099.67,"vi":"Giờ bạn mở Quiz 9 ngay dưới bài, làm các câu về XP, Scrum, Kanban rồi hẵng xem tiếp nhé."}
       ]
     },
-    "swt301-blackbox-bva-template": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-03-bva-va-condition-template-tron-36ff2396.mp4","durationSec":1302.93,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-blackbox-bva-template": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-03-bva-va-condition-template-tron-36ff2396.mp4","durationSec":1302.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bc6a60e8036f0693","etag":"d45288d54728d6983deee592ea0d843d","kichThuoc":118002611,"giay":1303,"goc":1796568882676,"tron":true,"noiDung":"e71d2f9e4b2edc04"},
       "parts": [
         {"t":5.1,"den":91.22,"ten":"Phần 1 · Chào bạn · mép vùng · Hàm chấm điểm có lỗi lệch một"},
         {"t":91.22,"den":177.25,"ten":"Phần 1 · BVA: định nghĩa, 2 giá trị vs 3 giá trị"},
@@ -801,7 +801,7 @@
         {"t":1288.5,"vi":"Giờ bạn mở Quiz 4 ngay dưới Chương bốn, làm các câu về giá trị biên, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "swt301-blackbox-decision-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-04-bang-quyet-dinh-tron-48e3ba26.mp4","durationSec":848.77,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-blackbox-decision-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-04-bang-quyet-dinh-tron-48e3ba26.mp4","durationSec":848.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"28f8d1998abff2e6","etag":"bbdb797b15e4bc26c6f95e98f874ba9d","kichThuoc":72338372,"giay":849,"goc":1796275209575,"tron":true,"noiDung":"b8be8c875090275f"},
       "parts": [
         {"t":5.1,"den":134.45,"ten":"Phần 1 · Tổ hợp mới là chỗ khó · Ví dụ khoá SWT: bốn quy tắc"},
         {"t":134.45,"den":278.3,"ten":"Phần 1 · Bao nhiêu cột? Hai mũ n · Rút gọn: ba ý và điền hành động"},
@@ -922,7 +922,7 @@
         {"t":835.81,"vi":"Còn bây giờ bạn mở Quiz 4 ngay dưới bài, làm các câu về decision table nhé."}
       ]
     },
-    "swt301-blackbox-ep-bva": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-02-equivalence-partitioning-5874b721.mp4","durationSec":562.53,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-blackbox-ep-bva": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-02-equivalence-partitioning-5874b721.mp4","durationSec":562.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6990e12ffbef7c81","etag":"f1cf96e1c7408a7d09d18e0711e5fcce","kichThuoc":51261897,"giay":568,"goc":1796176743815,"noiDung":"2ff10d9b9124a7b5"},
       "parts": [
         {"t":0,"den":91.53,"ten":"Chào bạn · vô số giá trị · Cổng soát vé xe buýt"},
         {"t":91.53,"den":222.36,"ten":"Ví dụ phòng học 9h–22h · Ví dụ lãi tiết kiệm 3% · 5% · 7%"},
@@ -1008,7 +1008,7 @@
         {"t":553.59,"vi":"Giờ bạn mở Quiz 4 ngay dưới Chương bốn, làm các câu về EP, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "swt301-blackbox-state-transition": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-05-chuyen-trang-thai-tron-0be2bc9b.mp4","durationSec":732.2,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-blackbox-state-transition": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-05-chuyen-trang-thai-tron-0be2bc9b.mp4","durationSec":732.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc54d879520f09e4","etag":"46a9b76ceb400a66246aee10ea50b20b","kichThuoc":65720606,"giay":732,"goc":1796275527804,"tron":true,"noiDung":"9301a197b83aa07a"},
       "parts": [
         {"t":5.1,"den":121.25,"ten":"Phần 1 · Cùng input, kết quả khác nhau · Bốn thành phần và độ phủ"},
         {"t":121.25,"den":215.59,"ten":"Phần 1 · Sơ đồ PIN của máy ATM · Phủ mọi trạng thái: 2 test"},
@@ -1123,7 +1123,7 @@
         {"t":719.23,"vi":"Còn bây giờ bạn mở Quiz 4 ngay dưới bài, làm các câu về state transition nhé."}
       ]
     },
-    "swt301-blackbox-use-case": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-06-use-case-on-tong-hop-b0356b89.mp4","durationSec":586.36,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-blackbox-use-case": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-06-use-case-on-tong-hop-b0356b89.mp4","durationSec":586.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"29fc1fff7c8c14cd","etag":"c970d5ee256187ddc9d088b9ca67759b","kichThuoc":49766183,"giay":592,"goc":1796176941396,"noiDung":"c9552c1169d9b065"},
       "parts": [
         {"t":0,"den":121.14,"ten":"Test cả giao dịch · Use case ATM: chính và extension"},
         {"t":121.14,"den":236.15,"ten":"Độ phủ use case · Ôn 1: hành vi nào cần phủ"},
@@ -1213,7 +1213,7 @@
         {"t":574.18,"vi":"Chương bốn gần xong. Còn bây giờ bạn mở Quiz 4 ngay dưới bài, làm trọn một lượt, xem lại các câu sai, rồi sang Chương năm, white-box nhé."}
       ]
     },
-    "swt301-books-guide": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-06-tai-lieu-sach-ke-hoach-hoc-5b2d5bf2.mp4","durationSec":554.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-books-guide": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-06-tai-lieu-sach-ke-hoach-hoc-5b2d5bf2.mp4","durationSec":554.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72b50a472f5f5c23","etag":"38bc308755cd8eb08c7c0344b0209608","kichThuoc":44253317,"giay":560,"goc":1796171812602,"noiDung":"505734a5ba913a58"},
       "parts": [
         {"t":0,"den":139.85,"ten":"Chào bạn · ôn nhanh bài 0.5"},
         {"t":139.85,"den":295.37,"ten":"Bộ công cụ cần có · Sáu cuốn sách: đọc cuốn nào, lúc nào"},
@@ -1292,7 +1292,7 @@
         {"t":542.27,"vi":"Giờ bạn mở thư mục môn học trên máy, đối chiếu với tấm bản đồ ở bài 0.4 trên web, đánh dấu những gì mình đã có, rồi hẵng sang Chương một nhé."}
       ]
     },
-    "swt301-bug-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-10-quan-ly-defect-tron-d628891f.mp4","durationSec":1533.85,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-bug-lifecycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-10-quan-ly-defect-tron-d628891f.mp4","durationSec":1533.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f08c50e55ec221f","etag":"770bab51f511be3f9beb8159acb1fc82","kichThuoc":130478342,"giay":1534,"goc":1796166095091,"tron":true,"noiDung":"019ffee0c73c45c5"},
       "parts": [
         {"t":5,"den":106.81,"ten":"Phần 1 · Báo lỗi kiểu “nó hỏng rồi” · Incident là gì (slide 91)"},
         {"t":106.81,"den":219.57,"ten":"Phần 1 · Báo cáo defect phục vụ ai (slide 92)"},
@@ -1516,7 +1516,7 @@
         {"t":1525.13,"vi":"Mời bạn xem tiếp."}
       ]
     },
-    "swt301-ch1-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-06-bo-sung-slide-2023-tron-b3e21617.mp4","durationSec":1116.78,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch1-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-06-bo-sung-slide-2023-tron-b3e21617.mp4","durationSec":1116.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ec535ae7f7e4714d","etag":"683f673ac10f70a02fd746c765fc2256","kichThuoc":110810512,"giay":1117,"goc":1796163967446,"tron":true,"noiDung":"e0d10ddd9eeb6b0e"},
       "parts": [
         {"t":5,"den":157.27,"ten":"Phần 1 · Bộ slide cũ và từ cũ · Fault và độ tin cậy (slide 4, 6, 7)"},
         {"t":157.27,"den":258.87,"ten":"Phần 1 · Kiểm thử và chất lượng (slide 19, 21)"},
@@ -1672,7 +1672,7 @@
         {"t":1105.38,"vi":"Phần bổ sung tiếp theo của bộ cũ nằm ở bài 2.7."}
       ]
     },
-    "swt301-ch2-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-07-bo-sung-slide-2023-tron-adfb4867.mp4","durationSec":1127.08,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch2-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-07-bo-sung-slide-2023-tron-adfb4867.mp4","durationSec":1127.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c352b21fda8a8869","etag":"9d4f40be3da771b4245a6a90469dbd8d","kichThuoc":116277309,"giay":1127,"goc":1796164192395,"tron":true,"noiDung":"d0d92ce6605449b3"},
       "parts": [
         {"t":5,"den":152.69,"ten":"Phần 1 · Bộ slide cũ và từ cũ · V-model năm cấp (slide 4–6)"},
         {"t":152.69,"den":295.49,"ten":"Phần 1 · Báo cáo thực tế: hai giai đoạn (slide 8–9)"},
@@ -1832,7 +1832,7 @@
         {"t":1114.86,"vi":"Phần bổ sung tiếp theo của bộ cũ là bài 3.5, ở Chương ba."}
       ]
     },
-    "swt301-ch3-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-05-bo-sung-slide-2023-tron-3e9e58a1.mp4","durationSec":1116.71,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch3-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-05-bo-sung-slide-2023-tron-3e9e58a1.mp4","durationSec":1116.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f4da93e9e9dfc3b9","etag":"6e995708f4329922bd166ab1571e48fa","kichThuoc":107854871,"giay":1117,"goc":1796164469801,"tron":true,"noiDung":"d8e539025bbf8fd8"},
       "parts": [
         {"t":5,"den":109.24,"ten":"Phần 1 · Bộ slide cũ SWT3 · Kỹ thuật cá nhân và nhóm (slide 3)"},
         {"t":109.24,"den":256.3,"ten":"Phần 1 · Sáu lợi ích của review (slide 4)"},
@@ -1978,7 +1978,7 @@
         {"t":1102.27,"vi":"Giờ bạn mở Quiz ba ở cuối Chương ba, làm trọn một lượt rồi sang phần Lab một về review code."}
       ]
     },
-    "swt301-ch4-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-07-bo-sung-slide-2023-85c9b05a.mp4","durationSec":582.36,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch4-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-07-bo-sung-slide-2023-85c9b05a.mp4","durationSec":582.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7efe57c46137a178","etag":"4bd46e555ad566ebcdeb15da38aca8b4","kichThuoc":48992999,"giay":588,"goc":1796177004903,"noiDung":"bd1fa0d6652bcdbd"},
       "parts": [
         {"t":0,"den":137.2,"ten":"Bộ slide 2023 và từ cũ · Quy trình phát triển test"},
         {"t":137.2,"den":224.69,"ten":"Sáu kỹ thuật của BS 7925-2 · Tag cũ V, X, B, D"},
@@ -2052,7 +2052,7 @@
         {"t":574.31,"vi":"Còn bây giờ bạn mở Quiz 4 ngay dưới Chương bốn, làm trọn một lượt rồi sang Chương năm nhé."}
       ]
     },
-    "swt301-ch5-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/07-thiet-ke-test-white-box/07-03-bo-sung-2023-mcdc-lcsaj-ca27faf8.mp4","durationSec":443.79,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch5-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/07-thiet-ke-test-white-box/07-03-bo-sung-2023-mcdc-lcsaj-ca27faf8.mp4","durationSec":443.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c51b6e19ac73116","etag":"83b42b5ff94de129ecb08edb6c942666","kichThuoc":40914781,"giay":449,"goc":1796173745863,"noiDung":"5cb95441546d4e56"},
       "parts": [
         {"t":0,"den":148.1,"ten":"Chào bạn · bộ slide 2023 · Các trang trùng · đã học ở đâu"},
         {"t":148.1,"den":227.77,"ten":"MC/DC · cặp độc lập"},
@@ -2119,7 +2119,7 @@
         {"t":435.04,"vi":"Giờ bạn mở Quiz 5 ngay dưới Chương năm, làm hết các câu về white-box rồi hẵng sang Chương sáu nhé."}
       ]
     },
-    "swt301-ch7-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-12-bo-sung-slide-2023-tron-b80a94a6.mp4","durationSec":1308.16,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch7-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-12-bo-sung-slide-2023-tron-b80a94a6.mp4","durationSec":1308.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c9129f7de511489","etag":"79de2a659408bfbee19c7023765f6345","kichThuoc":113319312,"giay":1308,"goc":1796166678770,"tron":true,"noiDung":"4effdeb1eee49b43"},
       "parts": [
         {"t":5,"den":152.24,"ten":"Phần 1 · Bộ slide cũ còn gì? · Hệ buddy: nấc thứ sáu (slide 4, 6)"},
         {"t":152.24,"den":238.34,"ten":"Phần 1 · Bốn hoạt động của CM (slide 16–18)"},
@@ -2289,7 +2289,7 @@
         {"t":1297.52,"vi":"Chương tám là công cụ và tự động hoá."}
       ]
     },
-    "swt301-ch8-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-12-bo-sung-slide-2023-a557aebf.mp4","durationSec":723.34,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ch8-slides-2023": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-12-bo-sung-slide-2023-a557aebf.mp4","durationSec":723.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"acc5bb2e367fc533","etag":"eb6b0d8cc44eb7e01c6c75bb28e6f1a1","kichThuoc":66213025,"giay":729,"goc":1796070964371,"noiDung":"bd7d48f5cc313d92"},
       "parts": [
         {"t":0,"den":88.14,"ten":"Vì sao còn bộ slide cũ? · Mười hai loại công cụ cũ (trang 3)"},
         {"t":88.14,"den":218.48,"ten":"Bảng đối chiếu cũ → CTFL 2018"},
@@ -2381,7 +2381,7 @@
         {"t":717.91,"vi":"Bạn có thể làm Quiz tám ngay dưới bài để ôn nhé."}
       ]
     },
-    "swt301-choosing-test-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/08-ky-thuat-dua-kinh-nghiem/08-02-chon-ky-thuat-tron-a1751e04.mp4","durationSec":871.15,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-choosing-test-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/08-ky-thuat-dua-kinh-nghiem/08-02-chon-ky-thuat-tron-a1751e04.mp4","durationSec":871.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"545a8175a1c6a5d4","etag":"91b83748fe026e00aa31886e28355f1b","kichThuoc":76035512,"giay":871,"goc":1796276314841,"tron":true,"noiDung":"04bf69c3ae83ac3e"},
       "parts": [
         {"t":5.1,"den":128.57,"ten":"Phần 1 · Bạn chọn kỹ thuật nào? · Mức hình thức (slide 110)"},
         {"t":128.57,"den":236.25,"ten":"Phần 1 · Bảy yếu tố đầu (slide 111)"},
@@ -2505,7 +2505,7 @@
         {"t":855.57,"vi":"Chương sáu đến đây là hết. Bạn mở Quiz sáu ngay dưới bài, làm trọn một lượt, rồi sang bài lab hai nhé."}
       ]
     },
-    "swt301-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-03-clo-business-outcomes-muc-k-tron-cc0b99b8.mp4","durationSec":860.1,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-03-clo-business-outcomes-muc-k-tron-cc0b99b8.mp4","durationSec":860.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f48ff9d3071bb3ca","etag":"f3ab8f338b317c0d837c39b29b8bbb26","kichThuoc":76166002,"giay":860,"goc":1796270313482,"tron":true,"noiDung":"3e8edc56f3ab1c5b"},
       "parts": [
         {"t":5.1,"den":81.24,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 0.2 · Động từ tiết lộ kiểu câu hỏi"},
         {"t":81.24,"den":174.53,"ten":"Phần 1 · Mười chuẩn đầu ra của môn"},
@@ -2624,7 +2624,7 @@
         {"t":843.93,"vi":"Giờ bạn mở bài 0.3 trên khoá học, che mức K ở cuối mỗi dòng mục tiêu, tự đoán bằng động từ, rồi hẵng sang bài tiếp nhé."}
       ]
     },
-    "swt301-ci-automation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-10-pyramid-ci-tron-e71bc728.mp4","durationSec":1172.48,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-ci-automation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-10-pyramid-ci-tron-e71bc728.mp4","durationSec":1172.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"121ca53d8c6564d4","etag":"d99bc9e2bf79a65a9e15f463a52aabdb","kichThuoc":95213024,"giay":1172,"goc":1797145547000,"tron":true,"noiDung":"8b03eb4265f7fa7b"},
       "parts": [
         {"t":5.1,"den":130.71,"ten":"Phần 1 · Lắp các mảnh lại · Test pyramid của Mike Cohn"},
         {"t":130.71,"den":251.84,"ten":"Phần 1 · Đặt test đúng tầng: luật giảm giá của shop"},
@@ -2781,7 +2781,7 @@
         {"t":1154.49,"vi":"Tập tám chấm bảy bổ sung bộ slide hai nghìn không trăm hai mươi ba, rồi ta sang Lab ba. Bạn có thể làm Quiz tám ngay dưới bài, và luyện JUnit trên Code Lab nhé."}
       ]
     },
-    "swt301-configuration-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-08-quan-ly-cau-hinh-72c9e7b9.mp4","durationSec":532.8,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-configuration-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-08-quan-ly-cau-hinh-72c9e7b9.mp4","durationSec":532.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa07abb302dcfd6c","etag":"c2cca26b528214f875688111c894b66a","kichThuoc":44903608,"giay":538,"goc":1796070449294,"noiDung":"3d76e5b52e0f02a3"},
       "parts": [
         {"t":0,"den":124.84,"ten":"final_final2_THAT.docx · CM kiểm soát những gì (slide 74–75)"},
         {"t":124.84,"den":237.09,"ten":"Tám sự cố kinh điển (slide 76) · Mục đích của CM (slide 77)"},
@@ -2852,7 +2852,7 @@
         {"t":529.58,"vi":"Mời bạn xem tiếp."}
       ]
     },
-    "swt301-cyclomatic-complexity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/07-thiet-ke-test-white-box/07-02-cyclomatic-complexity-tron-f0a2066e.mp4","durationSec":1492.97,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-cyclomatic-complexity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/07-thiet-ke-test-white-box/07-02-cyclomatic-complexity-tron-f0a2066e.mp4","durationSec":1492.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b23f039e3c7fbbc","etag":"0ecc4e70e5504fc1257cb070d8a531c0","kichThuoc":139992782,"giay":1493,"goc":1796275801604,"tron":true,"noiDung":"2e12d611173dd0b1"},
       "parts": [
         {"t":5.1,"den":107.25,"ten":"Phần 1 · Chào bạn · con đường và ngã rẽ · V(G) là gì · hai công thức"},
         {"t":107.25,"den":192.88,"ten":"Phần 1 · Vẽ đồ thị từ code · Ví dụ 1 (ATM)"},
@@ -3072,7 +3072,7 @@
         {"t":1478.92,"vi":"Giờ bạn mở Quiz 5 ngay dưới Chương năm, làm hết các câu về coverage rồi hẵng sang bài sau nhé."}
       ]
     },
-    "swt301-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-cau-truc-diem-cbc90ca8.mp4","durationSec":487.65,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-02-dieu-kien-qua-mon-cau-truc-diem-cbc90ca8.mp4","durationSec":487.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a65ca452f789e21","etag":"e92db4b4c91d414a2ab43e33191925f3","kichThuoc":36477568,"giay":493,"goc":1796420556778,"noiDung":"95c57a8cc92fd5b4"},
       "parts": [
         {"t":0,"den":122.88,"ten":"Chào bạn · ôn nhanh bài 0.1 · Sáu phẩy năm mà vẫn trượt?"},
         {"t":122.88,"den":265.97,"ten":"Năm phần của điểm môn · Hình dạng đề PE và đề FE"},
@@ -3152,7 +3152,7 @@
         {"t":473.38,"vi":"Giờ bạn mở Phòng thi SWT301 trên cuongthai.com, xem thử một đề FE và một đề PE thật, chỉ xem hình dạng chưa cần làm, rồi hẵng sang bài 0.3 nhé."}
       ]
     },
-    "swt301-experience-based": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/08-ky-thuat-dua-kinh-nghiem/08-01-dua-kinh-nghiem-tron-54d0b941.mp4","durationSec":1181.14,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-experience-based": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/08-ky-thuat-dua-kinh-nghiem/08-01-dua-kinh-nghiem-tron-54d0b941.mp4","durationSec":1181.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cab657c579bab001","etag":"64ce41929b334269e96bcef0763a0dbe","kichThuoc":104179659,"giay":1181,"goc":1796276110780,"tron":true,"noiDung":"663abb22479fd640"},
       "parts": [
         {"t":5.1,"den":142.17,"ten":"Phần 1 · Họ kỹ thuật thứ ba · Dựa kinh nghiệm là gì"},
         {"t":142.17,"den":224.78,"ten":"Phần 1 · Mô phỏng: thả đòn vào form"},
@@ -3298,7 +3298,7 @@
         {"t":1170.54,"vi":"Bạn có thể làm Quiz sáu ngay dưới bài để ôn nhé."}
       ]
     },
-    "swt301-fe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/17-chua-de-fe/08-fe1-sp26-re-phan-4-0831f12c.mp4","durationSec":1089,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-fe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/17-chua-de-fe/08-fe1-sp26-re-phan-4-0831f12c.mp4","durationSec":1089,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"92ecdf1965cd0e4d","etag":"17500d3d20bb933299663dedc964fbf8","kichThuoc":114319575,"giay":1094,"goc":1796302243584,"noiDung":"a585da48a152f212"},
       "parts": [
         {"t":5.1,"den":105.81,"ten":"Phần 4 · câu 46–60 · Câu 46 · Mục tiêu chính của review"},
         {"t":105.81,"den":187.52,"ten":"Câu 47 · QA hay QC? (web chấm sai)"},
@@ -3465,7 +3465,7 @@
         {"t":1077.02,"vi":"Giờ bạn vào Phòng thi trên cuongthai.com, làm lại đề FE số một bấm giờ sáu mươi phút, rồi sang đề FE số hai. Chúc bạn thi tốt!"}
       ]
     },
-    "swt301-fe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/17-chua-de-fe/04-fe2-sp26-fe-phan-4-8da95388.mp4","durationSec":1094.66,"nguonCau":"srt","nguonPhan":"cau",
+    "swt301-fe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/17-chua-de-fe/04-fe2-sp26-fe-phan-4-8da95388.mp4","durationSec":1094.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"797b5c809765581a","etag":"d07031abbcb9eabbd75ad9396b794cf5","kichThuoc":109406241,"giay":1100,"goc":1796313829573,"noiDung":"089e02d924a291b5"},
       "parts": [
         {"t":0,"den":182.19,"ten":"Mở đầu · bài này học gì"},
         {"t":182.19,"den":356.67,"ten":"Từ cần nhớ"},
@@ -3633,7 +3633,7 @@
         {"t":1091.77,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "swt301-fe25-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/17-chua-de-fe/04-fe25-sp26-phan-4-490870b3.mp4","durationSec":1113.99,"nguonCau":"srt","nguonPhan":"cau",
+    "swt301-fe25-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/17-chua-de-fe/04-fe25-sp26-phan-4-490870b3.mp4","durationSec":1113.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1d65420b6ee9d03f","etag":"42f44caf2239d0b7aa16a0ce88295319","kichThuoc":107311063,"giay":1119,"goc":1796312026081,"noiDung":"1980b549acedf563"},
       "parts": [
         {"t":0,"den":179.92,"ten":"Mở đầu · bài này học gì"},
         {"t":179.92,"den":355.34,"ten":"Từ cần nhớ"},
@@ -3800,7 +3800,7 @@
         {"t":1111.1,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "swt301-final-exam-fe-guide": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/16-thi-cuoi-ky/16-02-thi-fe-c158db0f.mp4","durationSec":370.7,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-final-exam-fe-guide": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/16-thi-cuoi-ky/16-02-thi-fe-c158db0f.mp4","durationSec":370.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dcbec46caf572340","etag":"58f93050c75076f4fcbf576feeb07bc8","kichThuoc":27616134,"giay":376,"goc":1796072260201,"noiDung":"93bbb408e60721e5"},
       "parts": [
         {"t":0,"den":114.78,"ten":"Chào bạn · bài thi FE · Đề FE trông thế nào"},
         {"t":114.78,"den":201.92,"ten":"Câu tính toán K3 · Câu lặp: một trục số, nhiều đề"},
@@ -3852,7 +3852,7 @@
         {"t":367.44,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "swt301-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/16-thi-cuoi-ky/16-01-thi-pe-16d6923a.mp4","durationSec":334.52,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/16-thi-cuoi-ky/16-01-thi-pe-16d6923a.mp4","durationSec":334.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aef70bd5797f4fff","etag":"efb0efe16f9a0ac58c3767acfc6a8f69","kichThuoc":26948320,"giay":340,"goc":1796071091283,"noiDung":"f21afac7cb0257ab"},
       "parts": [
         {"t":0,"den":79.78,"ten":"Chào bạn · ngày thi PE · Ba câu và nơi đã học"},
         {"t":79.78,"den":153.87,"ten":"Ba bẫy không điểm · Hai mươi hai đề trong Phòng thi"},
@@ -3905,7 +3905,7 @@
         {"t":321.49,"vi":"Tập sau là bài thi lý thuyết FE: cấu trúc đề, chương nào nhiều câu, và kế hoạch hai tuần cuối. Bạn mở Phòng thi làm đề PE8 có bấm giờ ngay hôm nay nhé."}
       ]
     },
-    "swt301-fundamentals-principles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-01-kiem-thu-la-gi-tron-2138bdf0.mp4","durationSec":1066.35,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-fundamentals-principles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-01-kiem-thu-la-gi-tron-2138bdf0.mp4","durationSec":1066.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e9fc4627f50e8ee1","etag":"88ef8207035a9a1ba59373926bc912d2","kichThuoc":102167558,"giay":1066,"goc":1796270687437,"tron":true,"noiDung":"211279ceb08cabb1"},
       "parts": [
         {"t":5.1,"den":87.86,"ten":"Phần 1 · Chào bạn · vào Chương 1"},
         {"t":87.86,"den":254.17,"ten":"Phần 1 · Định nghĩa kiểm thử của ISTQB"},
@@ -4056,7 +4056,7 @@
         {"t":1051.37,"vi":"Giờ bạn mở Quiz 1 ngay dưới bài, làm các câu về mục tiêu và debugging, rồi hẵng sang bài 1.2 nhé."}
       ]
     },
-    "swt301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swt301-istqb-65bf3d8a.mp4","durationSec":512.45,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-01-gioi-thieu-swt301-istqb-65bf3d8a.mp4","durationSec":512.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54e90ececf81e40a","etag":"a0e70cbbd5418b7100a30f71d60f3099","kichThuoc":45742691,"giay":518,"goc":1796187332830,"noiDung":"75ba55f2b6a13c5e"},
       "parts": [
         {"t":0,"den":91.36,"ten":"Chào bạn · khoá SWT301 · Ai tìm ra lỗi trước người dùng?"},
         {"t":91.36,"den":232.39,"ten":"ISTQB: bộ luật chung của ngành kiểm thử"},
@@ -4132,7 +4132,7 @@
         {"t":499.34,"vi":"Giờ bạn mở trang khoá học SWT301 trên cuongthai.com, đi một vòng mục lục bên trái, tìm đủ các phần vừa nói, rồi hẵng sang bài 0.2 nhé."}
       ]
     },
-    "swt301-how-to-study": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-06-tai-lieu-sach-ke-hoach-hoc-5b2d5bf2.mp4","durationSec":554.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-how-to-study": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-06-tai-lieu-sach-ke-hoach-hoc-5b2d5bf2.mp4","durationSec":554.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72b50a472f5f5c23","etag":"38bc308755cd8eb08c7c0344b0209608","kichThuoc":44253317,"giay":560,"goc":1796171812602,"noiDung":"505734a5ba913a58"},
       "parts": [
         {"t":0,"den":139.85,"ten":"Chào bạn · ôn nhanh bài 0.5"},
         {"t":139.85,"den":295.37,"ten":"Bộ công cụ cần có · Sáu cuốn sách: đọc cuốn nào, lúc nào"},
@@ -4211,7 +4211,7 @@
         {"t":542.27,"vi":"Giờ bạn mở thư mục môn học trên máy, đối chiếu với tấm bản đồ ở bài 0.4 trên web, đánh dấu những gì mình đã có, rồi hẵng sang Chương một nhé."}
       ]
     },
-    "swt301-istqb-exam-strategy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-05-de-istqb-va-fe-tron-061d3912.mp4","durationSec":1072.36,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-istqb-exam-strategy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-05-de-istqb-va-fe-tron-061d3912.mp4","durationSec":1072.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a16ec243374ad54","etag":"17483b2b8b230d7d86ac15c605a4dad8","kichThuoc":90978773,"giay":1072,"goc":1796525651979,"tron":true,"noiDung":"9a5bac13eb73c1b9"},
       "parts": [
         {"t":5.1,"den":126.52,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 0.3 · Được phép sai bao nhiêu câu?"},
         {"t":126.52,"den":204.53,"ten":"Phần 1 · Thời gian theo mức K và luật thi"},
@@ -4373,7 +4373,7 @@
         {"t":1053.14,"vi":"Giờ bạn vào Phòng thi SWT301, làm thử mười câu đầu của một đề FE, bấm giờ mười phút, áp dụng các mẹo vừa học, rồi hẵng sang video tiếp nhé."}
       ]
     },
-    "swt301-junit-hands-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-07-hands-on-build-xml-tron-e9ec5b70.mp4","durationSec":1899.93,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-junit-hands-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-07-hands-on-build-xml-tron-e9ec5b70.mp4","durationSec":1899.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"379b3ace8df8c6e1","etag":"05f94c5a3f8c025ddd33e012c2bc197f","kichThuoc":165409792,"giay":1900,"goc":1797145368885,"tron":true,"noiDung":"2fa12d441e4ec316"},
       "parts": [
         {"t":5.1,"den":142.69,"ten":"Phần 1 · Ba file trong 04.Samples · Hai file jar và cấu trúc dự án"},
         {"t":142.69,"den":234.21,"ten":"Phần 1 · Chuỗi năm target · Property và taskdef: hai bẫy ở đầu file"},
@@ -4629,7 +4629,7 @@
         {"t":1883.84,"vi":"Luôn đọc số test đã chạy. Và phủ một trăm phần trăm chưa chắc đã bắt được lỗi. Bạn có thể làm Quiz tám ngay dưới bài để ôn nhé."}
       ]
     },
-    "swt301-lab1-pe-question1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-10-pe-cau-1-becce01d.mp4","durationSec":415.74,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab1-pe-question1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-10-pe-cau-1-becce01d.mp4","durationSec":415.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be22936dbc3263fd","etag":"166485cf80791b741ae7d4747799ad70","kichThuoc":46290374,"giay":421,"goc":1796186719663,"noiDung":"17e597ae21d508c0"},
       "parts": [
         {"t":0,"den":108.85,"ten":"Chào bạn · Lab 1 là buổi tập cho câu 1 · Class fileProcessor"},
         {"t":108.85,"den":209.89,"ten":"Lời giải: sáu defect"},
@@ -4694,7 +4694,7 @@
         {"t":404.58,"vi":"Giờ bạn mở Quiz của Lab 1 ngay dưới, rồi vào Phòng thi SWT301 thử một câu review code có bấm giờ hai mươi phút nhé."}
       ]
     },
-    "swt301-lab1-review-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-07-de-bai-checklist-bda73580.mp4","durationSec":467.43,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab1-review-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-07-de-bai-checklist-bda73580.mp4","durationSec":467.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b1339b9e0a1955c4","etag":"4611f4cc3625f73359e13a0f27121eb4","kichThuoc":38878648,"giay":473,"goc":1796186745335,"noiDung":"52fc54572110ce2d"},
       "parts": [
         {"t":0,"den":109.97,"ten":"Chào bạn · Chương 3 thành kỹ năng"},
         {"t":109.97,"den":258.97,"ten":"Mẫu báo cáo defect năm trường · Sheet Basic: 20 mục"},
@@ -4768,7 +4768,7 @@
         {"t":457.96,"vi":"Giờ bạn mở trang bài ngay dưới, tải file checklist, và đổi tên nó theo class trước khi bắt đầu nhé."}
       ]
     },
-    "swt301-lab1-static-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-09-phan-tich-tinh-tron-9c214d7b.mp4","durationSec":737.45,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab1-static-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-09-phan-tich-tinh-tron-9c214d7b.mp4","durationSec":737.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a04ab87a52fede0a","etag":"b05e91b0ac7d5a78766696e53f70bb56","kichThuoc":71338698,"giay":737,"goc":1796274548499,"tron":true,"noiDung":"72a224ba2dba29f1"},
       "parts": [
         {"t":5.1,"den":90.77,"ten":"Phần 1 · Chào bạn · phần công cụ của Lab 1"},
         {"t":90.77,"den":235.94,"ten":"Phần 1 · PVS-Studio và SonarQube · Cài và chạy trong IDE"},
@@ -4870,7 +4870,7 @@
         {"t":722.33,"vi":"Giờ bạn mở trang bài ngay dưới, chạy một công cụ trên code của mình, và log issue đầu tiên lên JIRA nhé."}
       ]
     },
-    "swt301-lab1-worked-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-08-review-reviewcode-tron-2ae01a26.mp4","durationSec":742.08,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab1-worked-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/05-lab1-review-code-phan-tich-tinh/05-08-review-reviewcode-tron-2ae01a26.mp4","durationSec":742.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b984c6d4389f3c7e","etag":"112f8b6a760d6e9e9bcf78cb2c459e9b","kichThuoc":78180818,"giay":742,"goc":1796274270281,"tron":true,"noiDung":"823d0802b9e599ab"},
       "parts": [
         {"t":5.1,"den":140.83,"ten":"Phần 1 · Chào bạn · đáp án để đối chiếu · Trang 1: dòng 1 tới 66"},
         {"t":140.83,"den":220.38,"ten":"Phần 1 · Trang 2: dòng 67 tới 120"},
@@ -4983,7 +4983,7 @@
         {"t":726.46,"vi":"Giờ bạn mở trang bài ngay dưới, chép class đã sửa về máy, và tự biên dịch một lần để thấy không còn cảnh báo nào nhé."}
       ]
     },
-    "swt301-lab2-blackbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-07-lab2-black-box-tron-ce46cc9a.mp4","durationSec":860.31,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-blackbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-07-lab2-black-box-tron-ce46cc9a.mp4","durationSec":860.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c8d9a9a5b1dbe6c2","etag":"5b9a1e6fd01192141dfdcbc40907f876","kichThuoc":82215635,"giay":860,"goc":1796276689782,"tron":true,"noiDung":"257003a5bc68a7a4"},
       "parts": [
         {"t":5.1,"den":114.9,"ten":"Phần 1 · Chào bạn · sang black-box"},
         {"t":114.9,"den":190.98,"ten":"Phần 1 · Slide 10–11: đề bài và tỉ lệ N:A:B"},
@@ -5091,7 +5091,7 @@
         {"t":838.88,"vi":"Bài sau, L2.8, mình điền từng ô của template Unit Test Case, xem sheet mẫu mười ba UTCID, và làm sheet cho hàm countCharacters của đề PE, có JUnit và JaCoCo chạy thật."}
       ]
     },
-    "swt301-lab2-chia-viec-5-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-04-phan-cua-tung-thanh-vien-918a0c47.mp4","durationSec":608.6,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-chia-viec-5-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-04-phan-cua-tung-thanh-vien-918a0c47.mp4","durationSec":608.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"49e546a7d63e8b05","etag":"a95a2f4be033ca0c8ab6c294a2cb9952","kichThuoc":50548200,"giay":614,"goc":1796178045874,"noiDung":"2069a5208e998d84"},
       "parts": [
         {"t":0,"den":91.48,"ten":"Chào bạn · ôn bài 2.3 · 5 người · 24 hàm · 540 dòng"},
         {"t":91.48,"den":201.62,"ten":"TV1 · Auth A — AuthService · TV2 · Auth B + chính sách"},
@@ -5190,7 +5190,7 @@
         {"t":598.06,"vi":"Giờ bạn mở Docs số 3, gửi cho từng bạn đúng mục hàm của bạn ấy, hẹn giờ kiểm bài, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "swt301-lab2-guide-appendix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-04-phu-luc-tron-a98006b4.mp4","durationSec":897.92,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-guide-appendix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-04-phu-luc-tron-a98006b4.mp4","durationSec":897.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a1a3a6660e98efda","etag":"87054ac76bb68b71137862dd98260229","kichThuoc":78780654,"giay":898,"goc":1796164818402,"tron":true,"noiDung":"6231b72a7bc55567"},
       "parts": [
         {"t":5.1,"den":103.44,"ten":"Phần 1 · Chào bạn · phần phụ lục · Xây nhà từ móng lên"},
         {"t":103.44,"den":221.16,"ten":"Phần 1 · Slide 72–75: thứ tự unit test · Driver và stub trong JUnit"},
@@ -5312,7 +5312,7 @@
         {"t":876.59,"vi":"Bài sau, L2.5, là bộ slide How to write PCL: đọc Detailed Design thế nào để điền PCL, với mười hai quy tắc. Làm quiz Lab 2 dưới video nhé."}
       ]
     },
-    "swt301-lab2-guide-pcl-rules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-03-pcl-ma-tran-tron-381d40ec.mp4","durationSec":1193.86,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-guide-pcl-rules": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-03-pcl-ma-tran-tron-381d40ec.mp4","durationSec":1193.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc73088144d1e1d8","etag":"259a46e47198364e3a9cafdbb6b17021","kichThuoc":110322138,"giay":1194,"goc":1797145061953,"tron":true,"noiDung":"8d92e5f8f5acc042"},
       "parts": [
         {"t":5.1,"den":160.98,"ten":"Phần 1 · Chào bạn · từ quy trình sang tay nghề"},
         {"t":160.98,"den":309.43,"ten":"Phần 1 · Slide 40–41: đầu vào và kết quả mong đợi"},
@@ -5483,7 +5483,7 @@
         {"t":1170.62,"vi":"Bài sau, L2.4, là phụ lục: thứ tự unit test giữa ba lớp, các loại checklist, và định nghĩa chính xác C0, C1, RC0. Làm quiz Lab 2 dưới video nhé."}
       ]
     },
-    "swt301-lab2-guide-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-02-huong-dan-unit-test-tron-ccaf74e7.mp4","durationSec":1283.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-guide-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-02-huong-dan-unit-test-tron-ccaf74e7.mp4","durationSec":1283.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"66c203dc74add056","etag":"636a2fbf6f3d1b00ca6368b48a58d7fb","kichThuoc":139991440,"giay":1284,"goc":1796276458289,"tron":true,"noiDung":"e6717903f4c88ae6"},
       "parts": [
         {"t":5.1,"den":89.99,"ten":"Phần 1 · Chào bạn · mở bộ hướng dẫn · Vì sao có cả một cuốn luật?"},
         {"t":89.99,"den":168.91,"ten":"Phần 1 · Slide 2–3: bộ hướng dẫn cho ai, để làm gì"},
@@ -5665,7 +5665,7 @@
         {"t":1263.12,"vi":"Bài sau, L2.3, mình học hình dạng của PCL, một ma trận, và công thức bốn bước để rút test case không thừa không thiếu. Làm quiz Lab 2 dưới video nhé."}
       ]
     },
-    "swt301-lab2-how-to-write-pcl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-05-cach-viet-pcl-tron-81f92db9.mp4","durationSec":1080.88,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-how-to-write-pcl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-05-cach-viet-pcl-tron-81f92db9.mp4","durationSec":1080.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f74bebcb7979507c","etag":"caadbbd43248fb51116323767cfbf59d","kichThuoc":93252730,"giay":1081,"goc":1796165223754,"tron":true,"noiDung":"5c2edcda69265b38"},
       "parts": [
         {"t":5.1,"den":137.42,"ten":"Phần 1 · Chào bạn · bộ slide thứ hai"},
         {"t":137.42,"den":281.47,"ten":"Phần 1 · Slide 7–9: viết PCL cần gì, cho ra gì"},
@@ -5811,7 +5811,7 @@
         {"t":1071.04,"vi":"Làm quiz Lab 2 dưới video nhé."}
       ]
     },
-    "swt301-lab2-labflow-chay-app-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-01b-labflow-demo-ben-trong-code-e0c51e03.mp4","durationSec":457.86,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-labflow-chay-app-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-01b-labflow-demo-ben-trong-code-e0c51e03.mp4","durationSec":457.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a42929e83fa5250","etag":"23666ed8f957ea176b28ac0f43b78da7","kichThuoc":44227025,"giay":463,"goc":1796177944522,"noiDung":"71ac8c477c672b85"},
       "parts": [
         {"t":0,"den":89.18,"ten":"Chào bạn · phần hai của bài 2.1"},
         {"t":89.18,"den":233.46,"ten":"Kiến trúc tầng: controller → service → repository"},
@@ -5886,7 +5886,7 @@
         {"t":446.01,"vi":"Giờ bạn mở project Lab2 trên CT Work, đọc Docs số 8 và 13, cài máy và tìm hàm của mình cho xong, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "swt301-lab2-labflow-nghiep-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-01-labflow-demo-nghiep-vu-du-lieu-35d082af.mp4","durationSec":519.25,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-labflow-nghiep-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-01-labflow-demo-nghiep-vu-du-lieu-35d082af.mp4","durationSec":519.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2e3b0fb5fdf48cc6","etag":"a240761a02ca87b1f33e7139611ac2e6","kichThuoc":37594589,"giay":525,"goc":1796177501660,"noiDung":"3ee544d1d0916c4b"},
       "parts": [
         {"t":0,"den":80.11,"ten":"Chào bạn · Lab 2 Unit Test · Vì sao phải hiểu dự án trước"},
         {"t":80.11,"den":205.54,"ten":"Ai dùng LabFlow Demo — năm vai"},
@@ -5972,7 +5972,7 @@
         {"t":507.2,"vi":"Giờ bạn mở README và file ERD của repo, tự kể lại hành trình đặt phòng cho một bạn trong nhóm nghe, rồi hẵng sang video tiếp theo nhé."}
       ]
     },
-    "swt301-lab2-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-01-tong-quan-lab-2-cd7b2625.mp4","durationSec":612.93,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-overview": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-01-tong-quan-lab-2-cd7b2625.mp4","durationSec":612.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bda053605f3ebfdd","etag":"2c13ca52311650457e148cee76e7ad4d","kichThuoc":48290135,"giay":618,"goc":1796613818216,"noiDung":"f0188686c8b66380"},
       "parts": [
         {"t":0,"den":83,"ten":"Chào bạn · từ lý thuyết sang tự tay làm"},
         {"t":83,"den":211.44,"ten":"Unit, PCL và chuẩn đầu ra"},
@@ -6057,7 +6057,7 @@
         {"t":606.82,"vi":"Làm thử quiz Lab 2 dưới video để chắc phần tổng quan nhé."}
       ]
     },
-    "swt301-lab2-report51-a-z": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-02-lab2-va-report-51-ce4ead9e.mp4","durationSec":653.42,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-report51-a-z": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-02-lab2-va-report-51-ce4ead9e.mp4","durationSec":653.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"26eb6f2d98d20c95","etag":"13c24186a197bc4aaf9b5ca0b03db82d","kichThuoc":50730957,"giay":659,"goc":1796177890890,"noiDung":"a1cb931a0bef13a1"},
       "parts": [
         {"t":0,"den":125.38,"ten":"Chào bạn · ôn bài 2.1 · Câu hỏi khó nhất lúc thuyết trình"},
         {"t":125.38,"den":238,"ten":"Workbook 5.1: Cover · Functions · Statistics · sheet từng hàm"},
@@ -6169,7 +6169,7 @@
         {"t":640.79,"vi":"Giờ bạn mở Docs số 2 trên project Lab2, đọc lại mục ba tới sáu, rồi tự xếp N A B cho các biên trong hàm của mình, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "swt301-lab2-report51-ct-work-excel": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-05-dien-51-ct-work-xuat-excel-be7d4dbe.mp4","durationSec":463.98,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-report51-ct-work-excel": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-05-dien-51-ct-work-xuat-excel-be7d4dbe.mp4","durationSec":463.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6e980ee7a7edc44a","etag":"11ec248768f0621b85e22470f2804596","kichThuoc":43855770,"giay":469,"goc":1796178233353,"noiDung":"a7ff6c235550b106"},
       "parts": [
         {"t":0,"den":129.86,"ten":"Chào bạn · ôn bài 2.4 · Cô sẽ chấm ba thứ"},
         {"t":129.86,"den":219.75,"ten":"Nhập ma trận: Value · Test case · bấm ô đánh O"},
@@ -6243,7 +6243,7 @@
         {"t":459.96,"vi":"Chúc cả nhóm thuyết trình thật tốt."}
       ]
     },
-    "swt301-lab2-template-worked": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-08-template-unit-test-case-tron-840a9d12.mp4","durationSec":900.25,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-template-worked": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-08-template-unit-test-case-tron-840a9d12.mp4","durationSec":900.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"06ce868e0263ab9c","etag":"b4f97aba19edd3631935e79759f161df","kichThuoc":74537032,"giay":900,"goc":1796525833586,"tron":true,"noiDung":"07e2ad0712283df3"},
       "parts": [
         {"t":5.1,"den":121.43,"ten":"Phần 1 · Chào bạn · mở template · Tám sheet của workbook"},
         {"t":121.43,"den":197.99,"ten":"Phần 1 · Sheet function: header và bộ đếm"},
@@ -6355,7 +6355,7 @@
         {"t":888.59,"vi":"Bạn mở đề PE FA23 trong Phòng thi và tự làm lại câu hai nhé."}
       ]
     },
-    "swt301-lab2-unit-test-points": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-09-unit-test-points-adcae7da.mp4","durationSec":503.9,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-unit-test-points": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-09-unit-test-points-adcae7da.mp4","durationSec":503.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e59a0a938a3c4c09","etag":"10072f7ef7daace39b86071274ea310a","kichThuoc":36543214,"giay":509,"goc":1796056877160,"noiDung":"69fc416c328eef65"},
       "parts": [
         {"t":0,"den":93.11,"ten":"Chào bạn · bài cuối phần lý thuyết"},
         {"t":93.11,"den":217.54,"ten":"Sheet 1: 110 quan điểm màn hình"},
@@ -6426,7 +6426,7 @@
         {"t":498.19,"vi":"Làm quiz Lab 2 dưới video trước khi sang loạt đó nhé."}
       ]
     },
-    "swt301-lab2-vi-du-login": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-03-vi-du-tron-vong-login-8ce9fed6.mp4","durationSec":577.03,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-vi-du-login": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/swt301-lab2/01-lab2-unit-test-labflow/01-03-vi-du-tron-vong-login-8ce9fed6.mp4","durationSec":577.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"36d952f2899539c2","etag":"a21de0fa246c3c158f9d8849c8390931","kichThuoc":50529196,"giay":582,"goc":1796177961297,"noiDung":"0634043d4bfaa524"},
       "parts": [
         {"t":0,"den":134.78,"ten":"Chào bạn · ôn bài 2.2 · Năm bước cho mỗi hàm"},
         {"t":134.78,"den":242.84,"ten":"Bước 1: liệt kê Condition và Confirmation"},
@@ -6531,7 +6531,7 @@
         {"t":565.38,"vi":"Giờ bạn mở file AuthServiceLoginTest, viết tiếp UTCID06 tới 13 theo Docs số 4, chạy cho xanh, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "swt301-lab2-whitebox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-06-lab2-white-box-b593328b.mp4","durationSec":575.76,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab2-whitebox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/09-lab2-unit-test/09-06-lab2-white-box-b593328b.mp4","durationSec":575.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25a3fd54ab74316a","etag":"5f80d8d9677bb5eb45077837867f3624","kichThuoc":50625081,"giay":581,"goc":1796072658459,"noiDung":"93fa28dbfab989b7"},
       "parts": [
         {"t":0,"den":102.13,"ten":"Chào bạn · vào đề white-box"},
         {"t":102.13,"den":204.52,"ten":"Slide 5–7: white, black, grey box"},
@@ -6611,7 +6611,7 @@
         {"t":568.04,"vi":"Bạn thử viết ngay PCL cho một method của mình rồi chạy JaCoCo nhé."}
       ]
     },
-    "swt301-lab25-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-03-cong-cu-1f075710.mp4","durationSec":356.87,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab25-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-03-cong-cu-1f075710.mp4","durationSec":356.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"89a9f2352d1b696a","etag":"eec634164ccb154e0ac4b3f1ad422d23","kichThuoc":29786568,"giay":362,"goc":1796177880912,"noiDung":"d799dc12171d68b6"},
       "parts": [
         {"t":0,"den":115.66,"ten":"Chào bạn · mảnh ghép thứ hai · Tĩnh và động"},
         {"t":115.66,"den":240.71,"ten":"Đọc kết quả SonarQube · Dòng lệnh và JaCoCo"},
@@ -6672,7 +6672,7 @@
         {"t":348.72,"vi":"Giờ bạn mở trang công cụ ngay dưới, dựng SonarQube và quét project mẫu một lượt nhé."}
       ]
     },
-    "swt301-lab25-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-01-de-bai-bf350c52.mp4","durationSec":322.76,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab25-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-01-de-bai-bf350c52.mp4","durationSec":322.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f49954240741ad4e","etag":"5b6b3ee47a465fd73f13fdc4d6a609cc","kichThuoc":25701223,"giay":328,"goc":1796177742737,"noiDung":"fc14ababced15bf2"},
       "parts": [
         {"t":0,"den":110.87,"ten":"Chào bạn · Lab 1 là gì · Ba mảnh ghép"},
         {"t":110.87,"den":192.51,"ten":"Bốn mục bắt buộc cho từng defect · Những mục form không ghi"},
@@ -6724,7 +6724,7 @@
         {"t":312.79,"vi":"Giờ bạn mở trang đề bài ngay dưới, đọc lại form, và hỏi cô một câu về chữ level trước khi bắt tay vào nhé."}
       ]
     },
-    "swt301-lab25-phan-tich-defect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-04-phan-tich-defect-a7b0bac7.mp4","durationSec":359.65,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab25-phan-tich-defect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-04-phan-tich-defect-a7b0bac7.mp4","durationSec":359.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8031024882ddaf8f","etag":"198e155be666976a9be02773d706f687","kichThuoc":29247238,"giay":365,"goc":1796186633871,"noiDung":"54bb3c83b2abab2e"},
       "parts": [
         {"t":0,"den":108.35,"ten":"Chào bạn · một defect đi trọn vòng · Ba chữ không được nhầm"},
         {"t":108.35,"den":227.86,"ten":"Gọi tên cấp test · BUG-01 đi trọn vòng"},
@@ -6783,7 +6783,7 @@
         {"t":352.01,"vi":"Giờ bạn mở trang phân tích defect ngay dưới, rồi thử đào một trong ba manh mối nhé."}
       ]
     },
-    "swt301-lab25-project-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-02-project-mau-b8fa8bc4.mp4","durationSec":310.33,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab25-project-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-02-project-mau-b8fa8bc4.mp4","durationSec":310.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e11ad880883d0974","etag":"7d3a65e8e0bc5687f807ff11b89316d4","kichThuoc":25488401,"giay":316,"goc":1796177786259,"noiDung":"d9a63dcdce8d4869"},
       "parts": [
         {"t":0,"den":81.1,"ten":"Chào bạn · mảnh ghép thứ nhất · Bên trong có gì"},
         {"t":81.1,"den":158.2,"ten":"Nghiệp vụ · Cách chạy"},
@@ -6833,7 +6833,7 @@
         {"t":301.3,"vi":"Giờ bạn mở trang project mẫu ngay dưới, clone về, và chạy cho một trăm mười hai test xanh hết nhé."}
       ]
     },
-    "swt301-lab25-slide-bai-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-06-slide-bai-mau-tron-3c79b76f.mp4","durationSec":805.21,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab25-slide-bai-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-06-slide-bai-mau-tron-3c79b76f.mp4","durationSec":805.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"78fbe869b74e2397","etag":"31167863a5843cc778d6f0da1899fc16","kichThuoc":88130850,"giay":805,"goc":1796272626729,"tron":true,"noiDung":"e4f202f771eb1f12"},
       "parts": [
         {"t":5.1,"den":92.79,"ten":"Phần 1 · Chào bạn · một bài làm hoàn chỉnh · Mỗi defect ba slide"},
         {"t":92.79,"den":186.44,"ten":"Phần 1 · Phần mở đầu: slide 1–7 · Kết quả công cụ: slide 8–10"},
@@ -6956,7 +6956,7 @@
         {"t":791.42,"vi":"Giờ bạn mở Quiz của Lab 1 ngay dưới, làm trọn một lượt, rồi hẵng sang Chương ba nhé."}
       ]
     },
-    "swt301-lab25-viet-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-05-viet-bao-cao-625fac4a.mp4","durationSec":342.57,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab25-viet-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/03-lab1-project-tool/03-05-viet-bao-cao-625fac4a.mp4","durationSec":342.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9b5b46a93ecfca1a","etag":"f78b56e68d35fd87d4034fb5292bae31","kichThuoc":29602305,"giay":348,"goc":1796186657461,"noiDung":"9964c9bd294b4be7"},
       "parts": [
         {"t":0,"den":75.56,"ten":"Chào bạn · mảnh ghép thứ ba · Bố cục đầy đủ"},
         {"t":75.56,"den":161.1,"ten":"Mẫu cho một defect · Quy tắc chụp ảnh minh chứng"},
@@ -7012,7 +7012,7 @@
         {"t":334.6,"vi":"Giờ bạn mở trang viết báo cáo ngay dưới, chép khối mẫu defect vào tài liệu của nhóm nhé."}
       ]
     },
-    "swt301-lab3-labflow-report52": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-06-lab3-labflow-report52-6ba740aa.mp4","durationSec":479.64,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab3-labflow-report52": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-06-lab3-labflow-report52-6ba740aa.mp4","durationSec":479.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"86177447b7cb258a","etag":"7293a782a40d80312228f82f5e779a6b","kichThuoc":39710264,"giay":485,"goc":1796299798009,"noiDung":"eefe0738284db6e2"},
       "parts": [
         {"t":0,"den":116.78,"ten":"Chào bạn · Lab 3 làm thật · Tám module, năm thành viên"},
         {"t":116.78,"den":215.44,"ten":"Mỗi case đi qua ít nhất hai thành phần · Chạy case bằng gì"},
@@ -7075,7 +7075,7 @@
         {"t":469.26,"vi":"Giờ bạn mở quiz Lab 3 ngay dưới bài, làm cho chắc rồi hẵng sang Lab 4, system test với Report 5.3 nhé."}
       ]
     },
-    "swt301-lab3-report-templates": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-01-template-report5-tron-18128082.mp4","durationSec":987.84,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab3-report-templates": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-01-template-report5-tron-18128082.mp4","durationSec":987.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6c25bffb0b53c35d","etag":"65a4a42cdd833f99eef3b076c0451ddf","kichThuoc":83713473,"giay":988,"goc":1796167223110,"tron":true,"noiDung":"30830273a5e15930"},
       "parts": [
         {"t":5.1,"den":119.3,"ten":"Phần 1 · Chào bạn · lên hai cấp cao hơn · Một chức năng, ba kính lúp"},
         {"t":119.3,"den":237.4,"ten":"Phần 1 · Sheet Cover (giống nhau cả ba) · Report 5.1: Guideline"},
@@ -7215,7 +7215,7 @@
         {"t":974.48,"vi":"Giờ bạn mở quiz Lab 3 ngay dưới bài, làm các câu về ba template rồi hẵng xem tiếp nhé."}
       ]
     },
-    "swt301-lab3-sample-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-04-doc-bao-cao-that-tron-f89e57da.mp4","durationSec":846.02,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab3-sample-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-04-doc-bao-cao-that-tron-f89e57da.mp4","durationSec":846.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c432a3d07523d369","etag":"2425974e67cd1b428b1baa9f48b506dc","kichThuoc":76626310,"giay":846,"goc":1797145685637,"tron":true,"noiDung":"196972d07ebe3f02"},
       "parts": [
         {"t":5.1,"den":132.21,"ten":"Phần 1 · Chào bạn · vai người review · Báo cáo của nhóm mẫu"},
         {"t":132.21,"den":224.64,"ten":"Phần 1 · Năm điều đáng học · Điều báo cáo không để lộ"},
@@ -7322,7 +7322,7 @@
         {"t":830.09,"vi":"Giờ bạn mở quiz Lab 3 ngay dưới bài, làm các câu về cách đọc báo cáo rồi hẵng sang Chương 9, kiểm thử trong Agile, nhé."}
       ]
     },
-    "swt301-lab3-worked-example": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-03-vi-du-report52-0ce163cc.mp4","durationSec":646.53,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab3-worked-example": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/12-lab3-bao-cao-integration-system/12-03-vi-du-report52-0ce163cc.mp4","durationSec":646.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c687d9883d1a90b3","etag":"d5be7008ab7088c4777d66c1ff767c5c","kichThuoc":58674326,"giay":652,"goc":1796052356633,"noiDung":"4b0430adfdf13410"},
       "parts": [
         {"t":0,"den":110.35,"ten":"Chào bạn · điền một sheet từ đầu"},
         {"t":110.35,"den":249.41,"ten":"Bước 2a: sáu case của Login"},
@@ -7409,7 +7409,7 @@
         {"t":638.39,"vi":"Giờ bạn mở quiz Lab 3 ngay dưới bài, làm các câu về điền sheet rồi hẵng xem tiếp nhé."}
       ]
     },
-    "swt301-lab4-chia-viec-ct-work": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-08-chia-viec-ct-work-1a2c20d4.mp4","durationSec":419.79,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab4-chia-viec-ct-work": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-08-chia-viec-ct-work-1a2c20d4.mp4","durationSec":419.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2c1720f9da4e5f46","etag":"203e4a29d76d2bd00606dc685af44bcf","kichThuoc":35622106,"giay":425,"goc":1796307900444,"noiDung":"60a965dd60cb72a9"},
       "parts": [
         {"t":0,"den":100.72,"ten":"Chào bạn · chặng về đích · Năm cái laptop, một tệp Excel"},
         {"t":100.72,"den":201.09,"ten":"Kế hoạch bảy ngày · Nhập một case và ghi một vòng"},
@@ -7471,7 +7471,7 @@
         {"t":415.81,"vi":"Chúc nhóm bạn thuyết trình thật tốt."}
       ]
     },
-    "swt301-lab4-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-01-de-bai-lab4-tron-e4acc9e1.mp4","durationSec":1134.68,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab4-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-01-de-bai-lab4-tron-e4acc9e1.mp4","durationSec":1134.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dcfe7375cab9142a","etag":"34c656b5c76a94cc2e673d39042e02f6","kichThuoc":113760501,"giay":1135,"goc":1797146106075,"tron":true,"noiDung":"628faac48cce4827"},
       "parts": [
         {"t":5.1,"den":84.23,"ten":"Phần 1 · Chào bạn · bài lab cuối"},
         {"t":84.23,"den":177.1,"ten":"Phần 1 · Không có đề: chỉ có một tệp mẫu · Nộp bốn thứ"},
@@ -7626,7 +7626,7 @@
         {"t":1118.68,"vi":"Giờ bạn mở quiz Lab 4 ngay dưới bài, làm các câu về system test và Report 5.3 rồi hẵng sang bài bốn chấm hai nhé."}
       ]
     },
-    "swt301-lab4-doc-mau-abclinic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-03-doc-mau-abclinic-tron-e8b63c97.mp4","durationSec":916.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab4-doc-mau-abclinic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-03-doc-mau-abclinic-tron-e8b63c97.mp4","durationSec":916.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cefb66519c55e647","etag":"11e121d3877477409c8df2b175d3a219","kichThuoc":78667900,"giay":916,"goc":1796169357418,"tron":true,"noiDung":"0060cba01ecf912d"},
       "parts": [
         {"t":5.1,"den":116.97,"ten":"Phần 1 · Chào bạn · mổ tệp mẫu · Đọc hai lượt"},
         {"t":116.97,"den":204.41,"ten":"Phần 1 · Nên học: case IM1 · TicketFlow: sheet \"system\" nhất"},
@@ -7749,7 +7749,7 @@
         {"t":901.97,"vi":"Giờ bạn mở quiz Lab 4 ngay dưới bài, làm câu về các lỗi của tệp mẫu rồi hẵng sang bài bốn chấm ba nhé."}
       ]
     },
-    "swt301-lab4-round-evidence-thong-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-07-round-evidence-thong-ke-21284563.mp4","durationSec":506.67,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab4-round-evidence-thong-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-07-round-evidence-thong-ke-21284563.mp4","durationSec":506.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a137447b73b08f92","etag":"90a912149caa7c660cf791094a1368dc","kichThuoc":39302145,"giay":512,"goc":1796307614162,"noiDung":"c8c848cabcd38c87"},
       "parts": [
         {"t":0,"den":103.04,"ten":"Chào bạn · nửa còn lại của Lab 4"},
         {"t":103.04,"den":205.13,"ten":"Ai chạy vòng nào · Evidence phải chứng minh được điều gì đó"},
@@ -7829,7 +7829,7 @@
         {"t":497.07,"vi":"Giờ bạn mở quiz Lab 4 ngay dưới bài, làm các câu về round và coverage rồi hẵng sang bài bốn chấm năm nhé."}
       ]
     },
-    "swt301-lab4-viet-test-case": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-05-viet-case-studentbooking-tron-d8d98e85.mp4","durationSec":954.07,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-lab4-viet-test-case": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/18-lab4-bao-cao-system-test/18-05-viet-case-studentbooking-tron-d8d98e85.mp4","durationSec":954.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"223ff579c07bcfc5","etag":"33b84e2fd43a934db71cbdeede245132","kichThuoc":96292606,"giay":954,"goc":1797146119614,"tron":true,"noiDung":"cde66661d3a85674"},
       "parts": [
         {"t":5.1,"den":98.68,"ten":"Phần 1 · Chào bạn · một workflow giải trọn · Sheet mẫu cho cả nhóm"},
         {"t":98.68,"den":215.55,"ten":"Phần 1 · Chạy app, mở Swagger UI"},
@@ -7961,7 +7961,7 @@
         {"t":936.48,"vi":"Giờ bạn mở quiz Lab 4 ngay dưới bài, làm các câu về cách viết case và lỗi SB7, rồi tự viết case cho workflow của mình trên CT Work nhé."}
       ]
     },
-    "swt301-levels-overview-matrix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-06-bang-tong-quan-003632b2.mp4","durationSec":310.58,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-levels-overview-matrix": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-06-bang-tong-quan-003632b2.mp4","durationSec":310.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b05f380af1f908bd","etag":"29db248bcdc09fc30d9e3b5fc8764f60","kichThuoc":33276915,"giay":316,"goc":1796176164120,"noiDung":"96077d2ba1707bdf"},
       "parts": [
         {"t":0,"den":119.96,"ten":"Chào bạn · cả chương trong một bảng · Năm dòng của bảng"},
         {"t":119.96,"den":239.62,"ten":"Cách đọc bảng · Thực hành: dùng bảng cho một yêu cầu"},
@@ -8009,7 +8009,7 @@
         {"t":300.92,"vi":"Giờ bạn mở Quiz 2 ngay dưới Chương hai, làm trọn một lượt và xem lại câu sai, rồi hẵng sang Lab 1 nhé."}
       ]
     },
-    "swt301-maintenance-test-plan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-05-bao-tri-test-plan-cfdfe473.mp4","durationSec":433.17,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-maintenance-test-plan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-05-bao-tri-test-plan-cfdfe473.mp4","durationSec":433.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5f72b3cbe1586221","etag":"8ef34c5e2b5d3fc21a39f9ca4e8dd9f2","kichThuoc":41455743,"giay":438,"goc":1796176228314,"noiDung":"6992e4e164ef59b6"},
       "parts": [
         {"t":0,"den":90.72,"ten":"Chào bạn · khi hệ thống đã chạy thật"},
         {"t":90.72,"den":233.39,"ten":"Phân tích tác động và khi thiếu đặc tả"},
@@ -8075,7 +8075,7 @@
         {"t":424.08,"vi":"Giờ bạn mở Quiz 2 ngay dưới Chương hai, làm hết các câu còn lại, rồi hẵng sang bài 2.6 nhé."}
       ]
     },
-    "swt301-pe-fa23": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-01-de-fa23-tron-ac67ed0a.mp4","durationSec":1497.79,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe-fa23": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-01-de-fa23-tron-ac67ed0a.mp4","durationSec":1497.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7ce5572a22f1a376","etag":"b5e9211f84c21f356191c9927fef4b41","kichThuoc":130310871,"giay":1498,"goc":1796168012321,"tron":true,"noiDung":"c83451f934682fc3"},
       "parts": [
         {"t":5.1,"den":85.75,"ten":"Phần 1 · Chào bạn · đề FA23 · Đồng hồ: hai mươi phút cho câu một"},
         {"t":85.75,"den":181.55,"ten":"Phần 1 · Bước 1: biên dịch trong đầu · Bước 2: lần theo logic"},
@@ -8272,7 +8272,7 @@
         {"t":1486.93,"vi":"Giờ bạn làm trọn đề PE8 trong Phòng thi có bấm giờ nhé."}
       ]
     },
-    "swt301-pe-fall24": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-03-de-fall24-tron-4e377f23.mp4","durationSec":1285.04,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe-fall24": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-03-de-fall24-tron-4e377f23.mp4","durationSec":1285.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54a7355333a0562e","etag":"f3bc140bd4012f87f29d99ef188e243f","kichThuoc":111067134,"giay":1285,"goc":1796168878461,"tron":true,"noiDung":"7dd1c502c712085d"},
       "parts": [
         {"t":5.1,"den":89.86,"ten":"Phần 1 · Chào bạn · đề FALL24 · Đọc đề: khuôn mới"},
         {"t":89.86,"den":179.02,"ten":"Phần 1 · Kỹ thuật 1: javac hai vòng"},
@@ -8438,7 +8438,7 @@
         {"t":1273.77,"vi":"Bạn làm trọn đề PE11 có bấm giờ tám mươi lăm phút nhé."}
       ]
     },
-    "swt301-pe-how-it-works": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-00-pe-van-hanh-the-nao-tron-1b8f6bdf.mp4","durationSec":1120.83,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe-how-it-works": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-00-pe-van-hanh-the-nao-tron-1b8f6bdf.mp4","durationSec":1120.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d00fc9e8aa97de86","etag":"b9b89f0b458077849ad3952b873914e5","kichThuoc":89083846,"giay":1121,"goc":1796167692905,"tron":true,"noiDung":"eb1b9c2d586abf39"},
       "parts": [
         {"t":5.1,"den":89.76,"ten":"Phần 1 · Chào bạn · vào phần PE · Không phải bài thi code"},
         {"t":89.76,"den":179.89,"ten":"Phần 1 · Hình thức thi trong một bảng"},
@@ -8591,7 +8591,7 @@
         {"t":1103.93,"vi":"Tập sau mình giải trọn đề FA23 đúng như trong phòng thi, bắt đầu từ câu một. Bạn mở sẵn đề PE8 trong Phòng thi để làm theo nhé."}
       ]
     },
-    "swt301-pe-sp25": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-04-de-sp25-tron-588acb48.mp4","durationSec":1236.2,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe-sp25": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-04-de-sp25-tron-588acb48.mp4","durationSec":1236.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"782ad8d23798abf0","etag":"87d455deedd132eb33ab60fa8636ed20","kichThuoc":107005338,"giay":1236,"goc":1796169149979,"tron":true,"noiDung":"3f6c1287ddd6035a"},
       "parts": [
         {"t":5.1,"den":118.56,"ten":"Phần 1 · Chào bạn · đề SPRING25 · Đọc đề: bối cảnh TravelEase"},
         {"t":118.56,"den":225.32,"ten":"Phần 1 · Kỹ thuật 1: rủi ro là xương sống"},
@@ -8745,7 +8745,7 @@
         {"t":1225.29,"vi":"Bạn làm trọn đề PE7 có bấm giờ tám mươi phút nhé."}
       ]
     },
-    "swt301-pe-su24-pe1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-02-de-su24-tron-d0891a59.mp4","durationSec":1315.97,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe-su24-pe1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-02-de-su24-tron-d0891a59.mp4","durationSec":1315.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"06e9461c7dd5bc8a","etag":"4e45aceb2a2803d2cae0db04e1bb3939","kichThuoc":115620168,"giay":1316,"goc":1796168467128,"tron":true,"noiDung":"f7ade627faee7df9"},
       "parts": [
         {"t":5.1,"den":129.22,"ten":"Phần 1 · Chào bạn · đề SU24 · Đọc đề: luật đỏ và câu một"},
         {"t":129.22,"den":214.67,"ten":"Phần 1 · Kỹ thuật 2: sửa đủ để chạy"},
@@ -8919,7 +8919,7 @@
         {"t":1294.86,"vi":"Tập sau là đề FALL24, một dạng khác hẳn: ba, năm, hai điểm, nộp file Word, câu một là báo cáo defect. Bạn làm câu ba trong đề PE14 rồi so với trang bài học nhé."}
       ]
     },
-    "swt301-pe23-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-06-de-su26-pe23-3-8d7d86de.mp4","durationSec":567.58,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe23-su26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-06-de-su26-pe23-3-8d7d86de.mp4","durationSec":567.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f4dcb84f51659254","etag":"e4289cfd1a673e5b8596bcb70f40ae7a","kichThuoc":51025221,"giay":573,"goc":1796420831900,"noiDung":"e5c5ebf7392021b2"},
       "parts": [
         {"t":0,"den":88.47,"ten":"Ảnh đề câu ba"},
         {"t":88.47,"den":205.08,"ten":"Bốn giả định ghi trước · Phần A: mười ca kiểm tra hợp lệ"},
@@ -9005,7 +9005,7 @@
         {"t":563.66,"vi":"Chúc bạn thi thực hành thật tốt."}
       ]
     },
-    "swt301-pe24-su26-0-doc-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-0-e2568992.mp4","durationSec":576.37,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe24-su26-0-doc-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-0-e2568992.mp4","durationSec":576.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0efc1323baa194e1","etag":"bf9e4c45b513795582e86ef041c5b404","kichThuoc":58353777,"giay":582,"goc":1796305488509,"noiDung":"53aa2bcbe2c1c7dd"},
       "parts": [
         {"t":0,"den":102.89,"ten":"Chào bạn · đề PE mới nhất · Instructions — luật điểm không"},
         {"t":102.89,"den":186.77,"ten":"Câu 1 — đề nói gì"},
@@ -9093,7 +9093,7 @@
         {"t":569.17,"vi":"Tập sau là câu một: tìm mười một lỗi trong CartCalculator, có chạy thật."}
       ]
     },
-    "swt301-pe24-su26-1-review-cartcalculator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-1-44dd09a1.mp4","durationSec":454.07,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe24-su26-1-review-cartcalculator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-1-44dd09a1.mp4","durationSec":454.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6141765592223d09","etag":"4f95e607621a418c3e4391770d37a8b0","kichThuoc":39057754,"giay":459,"goc":1796304851029,"noiDung":"73b5b390b9c8c353"},
       "parts": [
         {"t":0,"den":105.4,"ten":"Ảnh đề câu một · Bốn bước review"},
         {"t":105.4,"den":201.59,"ten":"Bước 2: chạy tay hàm main · Bước 3: giảm giá ra số âm"},
@@ -9174,7 +9174,7 @@
         {"t":444.03,"vi":"Tập sau là câu hai: số test tối thiểu cho calcBaggageFee, MC/DC, và JaCoCo chạy thật."}
       ]
     },
-    "swt301-pe24-su26-2-mcdc-calcbaggagefee": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-2-204ed689.mp4","durationSec":475.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe24-su26-2-mcdc-calcbaggagefee": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-2-204ed689.mp4","durationSec":475.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"56340c18bfeaaddd","etag":"63ec484c853ab76681ff77d0e07082f1","kichThuoc":38183821,"giay":481,"goc":1796300001642,"noiDung":"6d475f77dec98273"},
       "parts": [
         {"t":0,"den":87.58,"ten":"Ảnh đề câu hai · Tìm quyết định và câu lệnh"},
         {"t":87.58,"den":187.77,"ten":"Phủ câu lệnh, phủ quyết định: bốn test · MC/DC cho A hoặc B"},
@@ -9247,7 +9247,7 @@
         {"t":465.34,"vi":"Tập sau là câu ba, bốn điểm: test hộp đen cho hoàn tiền vé, bảng quyết định rút gọn và giá trị biên."}
       ]
     },
-    "swt301-pe24-su26-3-ticket-refund-black-box": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-3-57903bcc.mp4","durationSec":462.43,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-pe24-su26-3-ticket-refund-black-box": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/15-thi-thuc-hanh-pe/15-05-de-su26-pe24-3-57903bcc.mp4","durationSec":462.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a1092db0ae125e6d","etag":"5fabf9e5d2d38d9fe1154808503c3e15","kichThuoc":39109351,"giay":468,"goc":1796301105457,"noiDung":"d12ee13fea9849f4"},
       "parts": [
         {"t":0,"den":85.78,"ten":"Ảnh đề câu ba · Bốn giả định ghi trước"},
         {"t":85.78,"den":199.25,"ten":"Phần A: mười hai ca kiểm tra hợp lệ"},
@@ -9322,7 +9322,7 @@
         {"t":458.51,"vi":"Chúc bạn thi thực hành thật tốt."}
       ]
     },
-    "swt301-practice-mystbloom-blackbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-03-black-box-dang-ky-dang-nhap-tron-cf9a617e.mp4","durationSec":839.1,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-practice-mystbloom-blackbox": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-03-black-box-dang-ky-dang-nhap-tron-cf9a617e.mp4","durationSec":839.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb1a47d79a9a1829","etag":"bb4e1327b50e01a10b47a2a5e31eebc9","kichThuoc":67286159,"giay":839,"goc":1796276834665,"tron":true,"noiDung":"3a517edff32fa0f2"},
       "parts": [
         {"t":5,"den":125.35,"ten":"Phần 1 · Code không có luật viết sẵn · Luật giả định (cần xác nhận)"},
         {"t":125.35,"den":234.4,"ten":"Phần 1 · Bảng 3.1: phân tích test theo định dạng PE"},
@@ -9437,7 +9437,7 @@
         {"t":822.45,"vi":"Bài P.4 dùng những lỗi đã thấy để viết integration test cho luồng quên mật khẩu, một charter khám phá, và hai defect report."}
       ]
     },
-    "swt301-practice-mystbloom-integration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-04-integration-charter-defect-tron-fb17e6f3.mp4","durationSec":1054.02,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-practice-mystbloom-integration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-04-integration-charter-defect-tron-fb17e6f3.mp4","durationSec":1054.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fca5eab943521c56","etag":"427f17a382c17a3043bb129cb8612060","kichThuoc":85435893,"giay":1054,"goc":1796276964334,"tron":true,"noiDung":"39e36bffd8c6ad28"},
       "parts": [
         {"t":5,"den":130.87,"ten":"Phần 1 · Test mối nối · IT-01: quên mật khẩu → token → thư"},
         {"t":130.87,"den":275.7,"ten":"Phần 1 · IT-02: đặt lại mật khẩu → đăng nhập"},
@@ -9600,7 +9600,7 @@
         {"t":1045.1,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "swt301-practice-mystbloom-intro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-01-lam-quen-mystbloom-2e5357c0.mp4","durationSec":485.4,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-practice-mystbloom-intro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-01-lam-quen-mystbloom-2e5357c0.mp4","durationSec":485.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a368882fad8a158e","etag":"8c1b4b6772a1148b64a62a2cf1cc9a33","kichThuoc":39836171,"giay":491,"goc":1796189153508,"noiDung":"591a21d3c1cd5e10"},
       "parts": [
         {"t":0,"den":109.11,"ten":"Vì sao luyện trên code thật · Công nghệ và quy mô"},
         {"t":109.11,"den":221.91,"ten":"Đường đi của một request · Màn hình và chức năng cần test"},
@@ -9670,7 +9670,7 @@
         {"t":476.11,"vi":"Bạn mở bài thực hành P.1 ngay dưới video để lấy danh sách file cần đọc, rồi sang bài P.2 nhé."}
       ]
     },
-    "swt301-practice-mystbloom-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-02-review-loginservlet-dao-c3dc0e4b.mp4","durationSec":535.52,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-practice-mystbloom-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/14-du-an-luyen-mystbloom/14-02-review-loginservlet-dao-c3dc0e4b.mp4","durationSec":535.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5ee0881d974523c","etag":"6749682abe3328e8ea550335026ec254","kichThuoc":46605126,"giay":541,"goc":1796058610448,"noiDung":"d018188ea9ae1860"},
       "parts": [
         {"t":0,"den":92.41,"ten":"Nhận vai reviewer · Cách đọc: năm câu hỏi"},
         {"t":92.41,"den":192.12,"ten":"Nhóm 1: bảo mật (lỗi 1, 6, 7, 8, 12)"},
@@ -9755,7 +9755,7 @@
         {"t":526.07,"vi":"Bài P.3 dùng chính các luật còn thiếu ở lỗi mười một để thiết kế test black-box cho đăng ký và đăng nhập."}
       ]
     },
-    "swt301-psychology-ethics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-05-tam-ly-doc-lap-dao-duc-2ea7a6f8.mp4","durationSec":567.95,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-psychology-ethics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-05-tam-ly-doc-lap-dao-duc-2ea7a6f8.mp4","durationSec":567.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"07ea2b908f334456","etag":"b6a429f2151807c9845fe944ca1656e5","kichThuoc":56302278,"giay":573,"goc":1796175946053,"noiDung":"79d5174dfb909489"},
       "parts": [
         {"t":0,"den":98.44,"ten":"Chào bạn · bài cuối Chương 1 · Tự test và năm mức độc lập"},
         {"t":98.44,"den":207.91,"ten":"Confirmation bias và phản ứng tâm lý"},
@@ -9851,7 +9851,7 @@
         {"t":556.21,"vi":"Giờ bạn mở Quiz 1 ngay dưới bài, làm trọn các câu hỏi trên slide của Chương một, đặt mục tiêu từ tám mươi phần trăm, rồi hẵng sang Chương hai nhé."}
       ]
     },
-    "swt301-review-types-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-03-loai-review-tron-c7d579c4.mp4","durationSec":1345.07,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-review-types-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-03-loai-review-tron-c7d579c4.mp4","durationSec":1345.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6afe428100bbf76","etag":"f9ddbd74272b51e2a54271f6639fc5fc","kichThuoc":125259150,"giay":1345,"goc":1796273475984,"tron":true,"noiDung":"b5f31c27b6ded187"},
       "parts": [
         {"t":5.1,"den":109.14,"ten":"Phần 1 · Chào bạn · cột thứ ba của bản đồ · Kim tự tháp chính quy"},
         {"t":109.14,"den":198.35,"ten":"Phần 1 · Walkthrough · Technical review"},
@@ -10045,7 +10045,7 @@
         {"t":1330.29,"vi":"Giờ bạn mở Quiz 3 ngay dưới Chương ba, làm các câu về kỹ thuật review, rồi hẵng sang bài 3.4 nhé."}
       ]
     },
-    "swt301-risk-based-testing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-09-rui-ro-risk-based-testing-tron-86824292.mp4","durationSec":820.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-risk-based-testing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-09-rui-ro-risk-based-testing-tron-86824292.mp4","durationSec":820.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a20b5ec9370ba97","etag":"4ad244cec6ddce1f408ef430e88c6b9b","kichThuoc":72421821,"giay":820,"goc":1796165740742,"tron":true,"noiDung":"ccbfffe81fce2883"},
       "parts": [
         {"t":5,"den":95.61,"ten":"Phần 1 · Ôn thi 3 ngày, ôn gì trước? · Rủi ro là gì (slide 81)"},
         {"t":95.61,"den":186.47,"ten":"Phần 1 · Rủi ro sản phẩm và rủi ro dự án (slide 82–83)"},
@@ -10161,7 +10161,7 @@
         {"t":808.92,"vi":"Tập sau là Bài bảy chấm sáu: quản lý defect, mời bạn xem tiếp."}
       ]
     },
-    "swt301-sdlc-models": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-01-mo-hinh-vong-doi-tron-36f44260.mp4","durationSec":994.48,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-sdlc-models": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-01-mo-hinh-vong-doi-tron-36f44260.mp4","durationSec":994.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8000e3a09ee7777e","etag":"32109bbd05d2a6ce4b3798d34722442c","kichThuoc":95634161,"giay":994,"goc":1797144973027,"tron":true,"noiDung":"e27bc4608b292fa4"},
       "parts": [
         {"t":5.1,"den":112.85,"ten":"Phần 1 · Chào bạn · vào Chương 2 · Kiểm định lúc nào thì rẻ?"},
         {"t":112.85,"den":197.07,"ten":"Phần 1 · Tuần tự và waterfall · V-model: thiết kế test sớm hay muộn"},
@@ -10304,7 +10304,7 @@
         {"t":978.74,"vi":"Giờ bạn mở Quiz 2 ngay dưới Chương hai, làm các câu về RUP, Scrum và Kanban, rồi hẵng sang bài 2.2 nhé."}
       ]
     },
-    "swt301-seven-principles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-03-bay-nguyen-tac-tron-2d6def3a.mp4","durationSec":789.38,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-seven-principles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-03-bay-nguyen-tac-tron-2d6def3a.mp4","durationSec":789.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a2623d6dd41d5524","etag":"0951dd15b47019a699a4d9c42286fb43","kichThuoc":74783789,"giay":789,"goc":1796271320134,"tron":true,"noiDung":"083d3794946b8bae"},
       "parts": [
         {"t":5.1,"den":93.56,"ten":"Phần 1 · Chào bạn · bảy nguyên tắc"},
         {"t":93.56,"den":176,"ten":"Phần 1 · Nguyên tắc 2: không thể test vét cạn"},
@@ -10422,7 +10422,7 @@
         {"t":774.86,"vi":"Giờ bạn mở Quiz 1 ngay dưới bài, làm hết các câu về bảy nguyên tắc, rồi hẵng sang bài 1.4 nhé."}
       ]
     },
-    "swt301-static-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-04-phan-tich-tinh-tron-f245a36b.mp4","durationSec":816.88,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-static-analysis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-04-phan-tich-tinh-tron-f245a36b.mp4","durationSec":816.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"652f34c22aacf893","etag":"04409ac814f817e9038d5d358b914c4a","kichThuoc":69720123,"giay":817,"goc":1796273908305,"tron":true,"noiDung":"64daf51bb7a8793e"},
       "parts": [
         {"t":5.1,"den":90.33,"ten":"Phần 1 · Chào bạn · nhánh công cụ"},
         {"t":90.33,"den":227.32,"ten":"Phần 1 · Data flow: ba trạng thái của biến"},
@@ -10545,7 +10545,7 @@
         {"t":801.78,"vi":"Giờ bạn mở Quiz 3 ngay dưới Chương ba, làm trọn một lượt và xem lại câu sai, rồi hẵng sang Lab 1.7 nhé."}
       ]
     },
-    "swt301-static-reviews": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-02-quy-trinh-review-tron-a697f04d.mp4","durationSec":937.64,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-static-reviews": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-02-quy-trinh-review-tron-a697f04d.mp4","durationSec":937.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8ecf87dbb91e656c","etag":"34626cfdad059bbf97d3458204d2d1f0","kichThuoc":83681050,"giay":938,"goc":1796273170316,"tron":true,"noiDung":"f53cbd0bb938d6a9"},
       "parts": [
         {"t":5.1,"den":86.72,"ten":"Phần 1 · Chào bạn · review là một quy trình · Bản đồ 5 – 6 – 4 – 5"},
         {"t":86.72,"den":183.83,"ten":"Phần 1 · Năm hoạt động · Planning và entry, exit criteria"},
@@ -10680,7 +10680,7 @@
         {"t":923.3,"vi":"Giờ bạn mở Quiz 3 ngay dưới Chương ba, làm các câu về vai trò, rồi hẵng sang bài 3.3 nhé."}
       ]
     },
-    "swt301-static-testing-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-01-kiem-thu-tinh-tron-0ea6ed5a.mp4","durationSec":871.17,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-static-testing-basics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/04-kiem-thu-tinh/04-01-kiem-thu-tinh-tron-0ea6ed5a.mp4","durationSec":871.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"35d6668ca3448d5f","etag":"0f6cb03a75352810e51471288b79fb9d","kichThuoc":75986486,"giay":871,"goc":1796272860676,"tron":true,"noiDung":"69e1c8e91b2bc32e"},
       "parts": [
         {"t":5.1,"den":120.35,"ten":"Phần 1 · Chào bạn · vào Chương 3 · Cây phân loại và ba định nghĩa"},
         {"t":120.35,"den":247.76,"ten":"Phần 1 · Xem xét tĩnh được những gì · Vì sao đáng làm"},
@@ -10805,7 +10805,7 @@
         {"t":856.7,"vi":"Giờ bạn mở Quiz 3 ngay dưới Chương ba, làm các câu về tĩnh và động, rồi hẵng sang bài 3.2 nhé."}
       ]
     },
-    "swt301-system-acceptance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-03-system-acceptance-tron-7910bc7c.mp4","durationSec":892.5,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-system-acceptance": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-03-system-acceptance-tron-7910bc7c.mp4","durationSec":892.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9041a6462a38c7d8","etag":"a961241067d1d4bfe9fb71ce73a239dc","kichThuoc":88591216,"giay":893,"goc":1796272171058,"tron":true,"noiDung":"e932537cc8180237"},
       "parts": [
         {"t":5.1,"den":117.08,"ten":"Phần 1 · Chào bạn · hai cấp trên cùng · System testing"},
         {"t":117.08,"den":286.55,"ten":"Phần 1 · Acceptance testing là gì"},
@@ -10930,7 +10930,7 @@
         {"t":878.04,"vi":"Giờ bạn mở Quiz 2 ngay dưới Chương hai, làm phần cấp test cho hết, rồi hẵng sang bài 2.4 nhé."}
       ]
     },
-    "swt301-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-06-tai-lieu-sach-ke-hoach-hoc-5b2d5bf2.mp4","durationSec":554.29,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/00-gioi-thieu-mon-hoc/00-06-tai-lieu-sach-ke-hoach-hoc-5b2d5bf2.mp4","durationSec":554.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"72b50a472f5f5c23","etag":"38bc308755cd8eb08c7c0344b0209608","kichThuoc":44253317,"giay":560,"goc":1796171812602,"noiDung":"505734a5ba913a58"},
       "parts": [
         {"t":0,"den":139.85,"ten":"Chào bạn · ôn nhanh bài 0.5"},
         {"t":139.85,"den":295.37,"ten":"Bộ công cụ cần có · Sáu cuốn sách: đọc cuốn nào, lúc nào"},
@@ -11009,7 +11009,7 @@
         {"t":542.27,"vi":"Giờ bạn mở thư mục môn học trên máy, đối chiếu với tấm bản đồ ở bài 0.4 trên web, đánh dấu những gì mình đã có, rồi hẵng sang Chương một nhé."}
       ]
     },
-    "swt301-tdd-bdd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-09-test-pyramid-quadrants-b-5cf4d185.mp4","durationSec":648.63,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-tdd-bdd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/13-agile-testing/13-09-test-pyramid-quadrants-b-5cf4d185.mp4","durationSec":648.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cd1c1ad1ea6ef044","etag":"a6e195d1e115e6ffe697a95c1360a8bb","kichThuoc":55872365,"giay":654,"goc":1796056749381,"noiDung":"b9b0af00703b7eee"},
       "parts": [
         {"t":0,"den":105.44,"ten":"Chào bạn · phần ba của bài 9.6 · Test pyramid (FA-3.1.2)"},
         {"t":105.44,"den":204.53,"ten":"Testing quadrants (FA-3.1.3)"},
@@ -11095,7 +11095,7 @@
         {"t":636.46,"vi":"Bài sau, 9.7, là bài cuối của chương: rủi ro chất lượng, planning poker, acceptance criteria và exploratory testing."}
       ]
     },
-    "swt301-test-levels": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-02-cap-test-tron-f5b08cf2.mp4","durationSec":1287.62,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-levels": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-02-cap-test-tron-f5b08cf2.mp4","durationSec":1287.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe3220e80b57e703","etag":"3badfa0fabf817dd79bb80af380b949c","kichThuoc":120138804,"giay":1288,"goc":1796271813958,"tron":true,"noiDung":"be40ef9a23df7e0b"},
       "parts": [
         {"t":5.1,"den":100.49,"ten":"Phần 1 · Chào bạn · các cấp test · Cấp test và năm thuộc tính"},
         {"t":100.49,"den":197.79,"ten":"Phần 1 · Câu hỏi slide 40–41 · Component testing"},
@@ -11275,7 +11275,7 @@
         {"t":1272.4,"vi":"Giờ bạn mở Quiz 2 ngay dưới Chương hai, làm các câu về integration testing, rồi hẵng sang bài 2.3 nhé."}
       ]
     },
-    "swt301-test-monitoring-control": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-06-giam-sat-kiem-soat-tron-f71f19f0.mp4","durationSec":1096.83,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-monitoring-control": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-06-giam-sat-kiem-soat-tron-f71f19f0.mp4","durationSec":1096.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"93309db0adb9e006","etag":"22d4c9ee6468a192cfd300df480c8d5c","kichThuoc":94926709,"giay":1097,"goc":1797145243225,"tron":true,"noiDung":"70048e21b32af654"},
       "parts": [
         {"t":5,"den":106.14,"ten":"Phần 1 · Nhìn GPS rồi rẽ · Monitoring và control (slide 61–62)"},
         {"t":106.14,"den":193.11,"ten":"Phần 1 · Số đo trong kiểm thử (slide 63–64)"},
@@ -11430,7 +11430,7 @@
         {"t":1081.01,"vi":"Giờ bạn làm các câu về giám sát và báo cáo trong Quiz bảy ngay dưới Chương bảy. Tập sau là Bài bảy chấm bốn: quản lý cấu hình."}
       ]
     },
-    "swt301-test-organisation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-02c-to-chuc-kiem-thu-c-15ab4d6d.mp4","durationSec":505.06,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-organisation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-02c-to-chuc-kiem-thu-c-15ab4d6d.mp4","durationSec":505.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1c81213da7ccf0a6","etag":"86d3fc1b2fef41b99b41797e7c3934eb","kichThuoc":43075385,"giay":510,"goc":1796447799159,"noiDung":"3862dd32764fef0c"},
       "parts": [
         {"t":0,"den":111.39,"ten":"Vận dụng · Câu hỏi slide 21: ai làm việc gì"},
         {"t":111.39,"den":190.49,"ten":"Câu hỏi slide 23: lợi ích của độc lập"},
@@ -11511,7 +11511,7 @@
         {"t":501.4,"vi":"Mời bạn xem tiếp."}
       ]
     },
-    "swt301-test-plan-risk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-03-ke-hoach-test-tron-c8febae7.mp4","durationSec":2221.48,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-plan-risk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/10-quan-ly-test/10-03-ke-hoach-test-tron-c8febae7.mp4","durationSec":2221.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"66f47f182234d906","etag":"0944cee176667995fa10dabc5e0fa8d8","kichThuoc":190941536,"giay":2221,"goc":1797145116948,"tron":true,"noiDung":"ae2727329698685d"},
       "parts": [
         {"t":5,"den":158.18,"ten":"Phần 1 · Kế hoạch trước chuyến đi · Test plan (slide 27–28)"},
         {"t":158.18,"den":245.38,"ten":"Phần 1 · Strategy và approach (slide 29)"},
@@ -11812,7 +11812,7 @@
         {"t":2204.78,"vi":"Giờ bạn mở Quiz bảy ngay dưới Chương bảy, làm các câu về test plan và ước lượng, rồi sang Bài bảy chấm ba: giám sát và kiểm soát test."}
       ]
     },
-    "swt301-test-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-04-quy-trinh-test-tron-4a2c20c9.mp4","durationSec":922.11,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-process": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-04-quy-trinh-test-tron-4a2c20c9.mp4","durationSec":922.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a53d29bbd5ab0a2","etag":"6ac4fa7ded2d1ae0b748b9c9765fc31d","kichThuoc":94389253,"giay":922,"goc":1796271547812,"tron":true,"noiDung":"922f31ee21cdf544"},
       "parts": [
         {"t":5.1,"den":97.44,"ten":"Phần 1 · Chào bạn · bảy nhóm hoạt động"},
         {"t":97.44,"den":178.98,"ten":"Phần 1 · Bảy hoạt động trên một mũi tên"},
@@ -11940,7 +11940,7 @@
         {"t":907.74,"vi":"Giờ bạn mở Quiz 1 ngay dưới bài, làm các câu việc này ở bước nào, rồi hẵng sang bài 1.5 nhé."}
       ]
     },
-    "swt301-test-technique-categories": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-01-phan-loai-ky-thuat-test-3a595828.mp4","durationSec":598.71,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-technique-categories": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/06-thiet-ke-test-black-box/06-01-phan-loai-ky-thuat-test-3a595828.mp4","durationSec":598.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68a9aacdca8b286a","etag":"14b655f2e8cf58a2def09d53e2458300","kichThuoc":48974391,"giay":604,"goc":1796189974302,"noiDung":"4cd65fe46b550f8c"},
       "parts": [
         {"t":0,"den":85.99,"ten":"Chào bạn · bản đồ chương 4 · Ba cách kiểm một máy bán nước"},
         {"t":85.99,"den":221.75,"ten":"Kỹ thuật test dùng để làm gì · Cây phân loại"},
@@ -12030,7 +12030,7 @@
         {"t":589.99,"vi":"Giờ bạn mở Quiz 4 ngay dưới Chương bốn, làm các câu phân loại, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "swt301-test-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-04-loai-test-tron-0bc722d4.mp4","durationSec":789.53,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-test-types": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/02-kiem-thu-xuyen-suot-sdlc/02-04-loai-test-tron-0bc722d4.mp4","durationSec":789.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e01a66e083525fa","etag":"9bc5ae40bcafdc00f9d60068719ace4a","kichThuoc":73663863,"giay":790,"goc":1796272406294,"tron":true,"noiDung":"fec5c1ccd01e68d8"},
       "parts": [
         {"t":5.1,"den":140.19,"ten":"Phần 1 · Chào bạn · từ cấp test sang loại test · Bốn loại test"},
         {"t":140.19,"den":243.54,"ten":"Phần 1 · Kiểm thử phi chức năng và coverage"},
@@ -12153,7 +12153,7 @@
         {"t":773.84,"vi":"Giờ bạn mở Quiz 2 ngay dưới Chương hai, làm các câu về confirmation và regression, rồi hẵng sang bài 2.5 nhé."}
       ]
     },
-    "swt301-tools-benefits-risks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-05-loi-ich-rui-ro-tu-dong-hoa-tron-581b77a8.mp4","durationSec":901.57,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-tools-benefits-risks": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-05-loi-ich-rui-ro-tu-dong-hoa-tron-581b77a8.mp4","durationSec":901.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cb9632dd02f8d035","etag":"5ba1f59e09b3fbcadde762bf4440d94a","kichThuoc":84640212,"giay":902,"goc":1796166908727,"tron":true,"noiDung":"de92100d4dafd724"},
       "parts": [
         {"t":5.1,"den":113.43,"ten":"Phần 1 · Mua dễ, dùng khó · Bốn lợi ích tiềm năng (slide 38)"},
         {"t":113.43,"den":238.1,"ten":"Phần 1 · Rủi ro (1): bốn rủi ro về con người (slide 39)"},
@@ -12280,7 +12280,7 @@
         {"t":890.84,"vi":"Bạn có thể làm Quiz tám ngay dưới bài để ôn nhé."}
       ]
     },
-    "swt301-tools-by-activity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-03-cong-cu-theo-hoat-dong-b-c266bce7.mp4","durationSec":500.2,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-tools-by-activity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-03-cong-cu-theo-hoat-dong-b-c266bce7.mp4","durationSec":500.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ce405ab17a9ca424","etag":"bf0b21e73bb45f0ecd3dc5a80c97809c","kichThuoc":57968942,"giay":505,"goc":1796072321010,"noiDung":"e7b0c86f5200a991"},
       "parts": [
         {"t":0,"den":118.54,"ten":"Nối tiếp nhóm bốn"},
         {"t":118.54,"den":234.05,"ten":"Nhóm 5: hiệu năng, giám sát, phân tích động (slide 25–27)"},
@@ -12353,7 +12353,7 @@
         {"t":479.54,"vi":"Khung bao ngoài tất cả là công cụ quản lý test, trải suốt vòng đời. Hình này lấy từ syllabus cũ nên chưa có CI, BDD hay giám sát. Nhưng logic vẫn đúng: công cụ của developer nằm thấp trên chữ V, công cụ hướng nghiệp vụ nằm cao."}
       ]
     },
-    "swt301-tools-pyramid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-01-vi-sao-can-cong-cu-1eb9882b.mp4","durationSec":705.22,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-tools-pyramid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-01-vi-sao-can-cong-cu-1eb9882b.mp4","durationSec":705.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2a20420051551ef7","etag":"b3180677ec8c5a238424851db362edbe","kichThuoc":61800441,"giay":710,"goc":1796072425357,"noiDung":"12a361728cddd631"},
       "parts": [
         {"t":0,"den":139.58,"ten":"Một nghìn hai trăm test"},
         {"t":139.58,"den":244.44,"ten":"Bản đồ chương (slide 2–5) · Năm cách phân loại (slide 7)"},
@@ -12463,7 +12463,7 @@
         {"t":699.87,"vi":"Bạn có thể làm Quiz tám ngay dưới bài để ôn nhé."}
       ]
     },
-    "swt301-tools-selection-pilot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-06-chon-cong-cu-va-pilot-tron-02ccd085.mp4","durationSec":829.7,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-tools-selection-pilot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/11-cong-cu-tu-dong-hoa/11-06-chon-cong-cu-va-pilot-tron-02ccd085.mp4","durationSec":829.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5405fddf1a004d36","etag":"4da10a4e8e6ec577321683d89a13e2c7","kichThuoc":75856437,"giay":830,"goc":1796167057587,"tron":true,"noiDung":"c879651ef43edd2b"},
       "parts": [
         {"t":5.1,"den":132.17,"ten":"Phần 1 · Ba chặng: chọn, thử, triển khai"},
         {"t":132.17,"den":213.99,"ten":"Phần 1 · Chọn công cụ (2): sáu cân nhắc sau, PoC ở cuối (slide 51)"},
@@ -12578,7 +12578,7 @@
         {"t":809.24,"vi":"Tập sau chuyển sang hands-on JUnit: build file của môn, JUnit bốn, JUnit năm với Maven, và JaCoCo, kèm cả test đỏ. Bạn có thể làm Quiz tám ngay dưới bài để ôn nhé."}
       ]
     },
-    "swt301-whitebox-coverage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/07-thiet-ke-test-white-box/07-01-white-box-coverage-1df19ab1.mp4","durationSec":535.95,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-whitebox-coverage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/07-thiet-ke-test-white-box/07-01-white-box-coverage-1df19ab1.mp4","durationSec":535.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0d30d10b13e8a9ac","etag":"abcb7daa7d00dbce7b4a939903ccf6df","kichThuoc":46255667,"giay":541,"goc":1796176976537,"noiDung":"c20118eac7e17a01"},
       "parts": [
         {"t":0,"den":100.2,"ten":"Chào bạn · nhìn vào bên trong"},
         {"t":100.2,"den":179.97,"ten":"Statement coverage · đoạn code tô sáng"},
@@ -12665,7 +12665,7 @@
         {"t":527.38,"vi":"Giờ bạn mở Quiz 5 ngay dưới Chương năm, làm các câu về coverage rồi hẵng sang bài sau nhé."}
       ]
     },
-    "swt301-why-testing-necessary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-02-vi-sao-can-kiem-thu-tron-c99cb287.mp4","durationSec":918.87,"nguonCau":"srt","nguonPhan":"canh",
+    "swt301-why-testing-necessary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-testing/01-nen-tang-kiem-thu/01-02-vi-sao-can-kiem-thu-tron-c99cb287.mp4","durationSec":918.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"33a2827afed8c580","etag":"b9b95cbe480f24bd85b99b0d5101c294","kichThuoc":84849585,"giay":919,"goc":1796271065536,"tron":true,"noiDung":"8e54642533019027"},
       "parts": [
         {"t":5.1,"den":126.06,"ten":"Phần 1 · Chào bạn · ôn nhanh bài 1.1 · Bốn lý do cần kiểm thử"},
         {"t":126.06,"den":240.19,"ten":"Phần 1 · QA và QC: kiểm thử nằm ở đâu · Error, defect, failure"},

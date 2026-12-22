@@ -2,7 +2,7 @@
   "courseSlug": "tailwind-css",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "tw-0-0-start-here-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-01-tailwind-la-gi-dcca7564.mp4","durationSec":491.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-0-0-start-here-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-01-tailwind-la-gi-dcca7564.mp4","durationSec":491.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"06989ab6c143fced","etag":"180a8d8d33acdc0e1ab93f036d4f09c9","kichThuoc":83467757,"giay":497,"goc":1794887450403,"noiDung":"83f2b4695fc07cf6"},
       "parts": [
         {"t":0,"den":111.17,"ten":"Chào bạn · khoá Tailwind CSS · Bài này mang về gì"},
         {"t":111.17,"den":206.26,"ten":"Cùng một thẻ, hai cách · Chạy thật: dựng CSS rồi cân"},
@@ -62,7 +62,7 @@
         {"t":479.88,"vi":"Bạn mở Code Lab Tailwind, module Getting Started để luyện. Bài sau: cần biết gì trước, và cách học khoá này mà không bị ngợp."}
       ]
     },
-    "tw-0-0-start-here-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-02-can-biet-gi-truoc-9c945984.mp4","durationSec":465.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-0-0-start-here-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-02-can-biet-gi-truoc-9c945984.mp4","durationSec":465.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"75ba431ad1ebd08b","etag":"0e7883243f6637a6c78890cab6d77ceb","kichThuoc":77349939,"giay":471,"goc":1796287578151,"noiDung":"0ac775db09998996"},
       "parts": [
         {"t":0,"den":92.95,"ten":"Ôn nhanh · nối sang hôm nay · Bài này mang về gì"},
         {"t":92.95,"den":179.64,"ten":"Mô phỏng: trình duyệt đọc bảng kiểu từ trên xuống"},
@@ -120,7 +120,7 @@
         {"t":453.57,"vi":"Bạn mở Code Lab Tailwind, module Getting Started để luyện. Bài sau, 0.1: Tailwind là một trình sinh, không phải thư viện."}
       ]
     },
-    "tw-0-1-trinh-sinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-03-trinh-sinh-9975131a.mp4","durationSec":412.04,"nguonCau":"srt","nguonPhan":"canh",
+    "tw-0-1-trinh-sinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-03-trinh-sinh-9975131a.mp4","durationSec":412.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b174e59e2f02bce7","etag":"ef6c4be3d6790977dae377af291e56be","kichThuoc":70991730,"giay":417,"goc":1794889712223,"noiDung":"f09086b5112ff6ad"},
       "parts": [
         {"t":0,"den":81.65,"ten":"Ôn nhanh · nối sang bài 0.1 · Bài này mang về gì"},
         {"t":81.65,"den":170.94,"ten":"Mô phỏng: máy quét đọc chữ"},
@@ -199,7 +199,7 @@
         {"t":404.54,"vi":"Bài sau, 0.2: cái này khác gì inline style, đo lời phản đối."}
       ]
     },
-    "tw-0-2-phan-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-04-phan-doi-inline-style-745a0677.mp4","durationSec":422.45,"nguonCau":"srt","nguonPhan":"canh",
+    "tw-0-2-phan-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-04-phan-doi-inline-style-745a0677.mp4","durationSec":422.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd0cf61d2eaff659","etag":"492f603cf0ffb4853c8519cc4629ff58","kichThuoc":70574119,"giay":428,"goc":1794891154210,"noiDung":"902e8645730e57ea"},
       "parts": [
         {"t":0,"den":119.29,"ten":"Ôn nhanh · nối sang bài 0.2 · Bài này mang về gì"},
         {"t":119.29,"den":208.54,"ten":"Chỗ sự giống nhau dừng lại"},
@@ -276,7 +276,7 @@
         {"t":409.29,"vi":"Bạn mở Code Lab Tailwind, module Interactive States and Transitions để luyện. Bài sau, 0.3: bốn bộ phận chuyển động, và cái nào hay hỏng."}
       ]
     },
-    "tw-0-3-bon-bo-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-05-bon-bo-phan-12ea5f50.mp4","durationSec":471.85,"nguonCau":"srt","nguonPhan":"canh",
+    "tw-0-3-bon-bo-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/00-tailwind-la-gi/00-05-bon-bo-phan-12ea5f50.mp4","durationSec":471.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3de162500b13bdd9","etag":"b4d3bb666f8de3ecc97a0008b4716b90","kichThuoc":77895691,"giay":477,"goc":1794891718314,"noiDung":"4663679d7045f223"},
       "parts": [
         {"t":0,"den":90.25,"ten":"Ôn nhanh · nối sang bài 0.3 · Bài này mang về gì"},
         {"t":90.25,"den":171.72,"ten":"Mô phỏng: dây chuyền bốn trạm · Bốn bộ phận trong kho này"},
@@ -362,7 +362,7 @@
         {"t":464.96,"vi":"Bài sau mở Chương một: mọi giá trị khoảng cách là con số nhân bốn pi ích."}
       ]
     },
-    "tw-1-1-nhan-bon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-01-nhan-bon-a51bdeb2.mp4","durationSec":464.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-1-1-nhan-bon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-01-nhan-bon-a51bdeb2.mp4","durationSec":464.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c80d469803231010","etag":"129ca1e7f45b558b2c3a4ecf760a74c7","kichThuoc":75078201,"giay":470,"goc":1794895058052,"noiDung":"96f45706a635ab62"},
       "parts": [
         {"t":0,"den":88.66,"ten":"Ôn nhanh · nối sang Chương 1 · Bài này mang về gì"},
         {"t":88.66,"den":180.68,"ten":"Mô phỏng: cây thước nhân bốn · Tailwind 3: danh sách 35 khoá"},
@@ -420,7 +420,7 @@
         {"t":452.18,"vi":"Bạn mở Code Lab Tailwind, module Layout and Spacing Fundamentals để luyện thang này. Bài sau, 1.2: chỗ cái thang hết, đo được."}
       ]
     },
-    "tw-1-2-thang-het": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-02-thang-het-280e12d8.mp4","durationSec":437.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-1-2-thang-het": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-02-thang-het-280e12d8.mp4","durationSec":437.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a59ca9b1926483b9","etag":"0e3fad379b92017be39d2bc114326d64","kichThuoc":71062280,"giay":443,"goc":1794895152500,"noiDung":"cfb87a26874c9990"},
       "parts": [
         {"t":0,"den":87.39,"ten":"Ôn nhanh · nối sang bài 1.2 · Bài này mang về gì"},
         {"t":87.39,"den":165.38,"ten":"Trang này với tay tới đâu · Mô phỏng: bản đồ lỗ hổng"},
@@ -478,7 +478,7 @@
         {"t":424.99,"vi":"Bạn mở Code Lab Tailwind, module Typography and Color Utilities để luyện. Bài sau, 1.3: thang màu, và cái bậc mà tương phản đạt."}
       ]
     },
-    "tw-1-3-thang-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-03-thang-mau-53f6aaf2.mp4","durationSec":425.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-1-3-thang-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-03-thang-mau-53f6aaf2.mp4","durationSec":425.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5a2ac7a8c3447480","etag":"b1da41fa34d3649cb94b8b849c562185","kichThuoc":74055482,"giay":430,"goc":1796288204383,"noiDung":"4d332892fec39873"},
       "parts": [
         {"t":0,"den":87.5,"ten":"Ôn nhanh · nối sang bài 1.3 · Bài này mang về gì"},
         {"t":87.5,"den":173.71,"ten":"Mười một bậc slate, màu thật"},
@@ -535,7 +535,7 @@
         {"t":411.83,"vi":"Bạn mở Code Lab Tailwind, module Typography and Color Utilities để luyện màu chữ. Bài sau, 1.4: bố cục, vì sao flex nhiều hơn grid."}
       ]
     },
-    "tw-1-4-bo-cuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-04-bo-cuc-d1d1f98e.mp4","durationSec":395.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-1-4-bo-cuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-04-bo-cuc-d1d1f98e.mp4","durationSec":395.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aa5468ea30aa092c","etag":"d0147b73f141014ccb205dbe719c5678","kichThuoc":65722643,"giay":400,"goc":1794893780693,"noiDung":"f53db09d2ebd003d"},
       "parts": [
         {"t":0,"den":83.15,"ten":"Ôn nhanh · nối sang bài 1.4 · Bài này mang về gì"},
         {"t":83.14,"den":164.66,"ten":"Cái cặp chi phối mọi thứ · Vì sao cần cặp đó"},
@@ -586,7 +586,7 @@
         {"t":383.63,"vi":"Bạn mở Code Lab Tailwind, module Layout and Spacing Fundamentals để luyện flex và grid. Bài sau, 1.5: định cỡ."}
       ]
     },
-    "tw-1-5-dinh-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-05-dinh-co-cec95942.mp4","durationSec":430.13,"nguonCau":"srt","nguonPhan":"canh",
+    "tw-1-5-dinh-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/01-cai-thang/01-05-dinh-co-cec95942.mp4","durationSec":430.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dab4d160c0bd2a80","etag":"c049873e080284afde8f6ecf29b9da75","kichThuoc":74487385,"giay":435,"goc":1794896730038,"noiDung":"4579c373d67d3072"},
       "parts": [
         {"t":0,"den":89.13,"ten":"Ôn nhanh · nối sang bài 1.5 · Bài này mang về gì"},
         {"t":89.13,"den":190.92,"ten":"Mô phỏng: ba hệ quy chiếu · Ba hệ quy chiếu, trên slide"},
@@ -662,7 +662,7 @@
         {"t":418.43,"vi":"Bạn mở Code Lab Tailwind, module Responsive Design Patterns để luyện. Bài sau, Chương 2 bài 2.1: năm hình dạng biến thể."}
       ]
     },
-    "tw-10-1-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-01-cay-1f4104b1.mp4","durationSec":715.4,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-10-1-cay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-01-cay-1f4104b1.mp4","durationSec":715.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"94e55af73b0ebe53","etag":"04a996f6aafacd5747ffe060aa9d65fa","kichThuoc":114326863,"giay":721,"goc":1795025244409,"noiDung":"0d909733a96695bd"},
       "parts": [
         {"t":0,"den":181.45,"ten":"Mở đầu · bài này học gì"},
         {"t":181.45,"den":308.68,"ten":"Câu một trả lời không"},
@@ -805,7 +805,7 @@
         {"t":708.48,"vi":"Bài sau, 10.2: quy tắc có được phát sinh không."}
       ]
     },
-    "tw-10-2-q1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-02-q1-f96c1f5c.mp4","durationSec":595.87,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-10-2-q1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-02-q1-f96c1f5c.mp4","durationSec":595.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"da56ac0c8428d807","etag":"e355c265c4fd8556fc0202dab44ec6bd","kichThuoc":93216276,"giay":601,"goc":1795023876697,"noiDung":"38ac031a82962095"},
       "parts": [
         {"t":0,"den":109.74,"ten":"Mở đầu · bài này học gì"},
         {"t":109.74,"den":187.97,"ten":"Vì sao gạch chéo bảy mươi bị bỏ…"},
@@ -933,7 +933,7 @@
         {"t":589.59,"vi":"Bài sau, 10.3: DevTools nói cho bạn kẻ thắng."}
       ]
     },
-    "tw-10-3-q2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-03-q2-1b2bad4a.mp4","durationSec":746.55,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-10-3-q2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-03-q2-1b2bad4a.mp4","durationSec":746.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"84c88ab26bb133f2","etag":"017dcc0c641ac906ae0e982236c7f7cb","kichThuoc":104606294,"giay":752,"goc":1795026256940,"noiDung":"e859f5715287d660"},
       "parts": [
         {"t":0,"den":96.76,"ten":"Mở đầu · bài này học gì"},
         {"t":96.76,"den":268.4,"ten":"Vì sao lại là mt-8?"},
@@ -1077,7 +1077,7 @@
         {"t":739.25,"vi":"Bài sau, 10.4: độ đặc hiệu, rồi thứ tự."}
       ]
     },
-    "tw-10-4-q34": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-04-q34-a0a58a5c.mp4","durationSec":816.39,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-10-4-q34": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-04-q34-a0a58a5c.mp4","durationSec":816.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"58eb5698da7d229c","etag":"4b278ac825633207d4dab1c7c594cab2","kichThuoc":129396292,"giay":822,"goc":1795028121503,"noiDung":"37e71cc6e6963af5"},
       "parts": [
         {"t":0,"den":181.58,"ten":"Mở đầu · bài này học gì"},
         {"t":181.58,"den":361.41,"ten":"Card, dấu lớn hơn, card body"},
@@ -1230,7 +1230,7 @@
         {"t":809.65,"vi":"Bài sau, 10.5: lớp động và bẫy AI."}
       ]
     },
-    "tw-10-5-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-05-ai-b9f78061.mp4","durationSec":895.55,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-10-5-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/10-chan-doan/10-05-ai-b9f78061.mp4","durationSec":895.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"98b9499e6096e357","etag":"512a1529d70b1c9ba6e7a6affbc0b2cb","kichThuoc":146991449,"giay":901,"goc":1795027371855,"noiDung":"c541e4eaac2abe1c"},
       "parts": [
         {"t":0,"den":182.63,"ten":"Mở đầu · bài này học gì"},
         {"t":182.63,"den":326.3,"ten":"Máy quét thấy cả bốn, CSS có đủ"},
@@ -1407,7 +1407,7 @@
         {"t":891.82,"vi":"Hẹn gặp ở Chương 11."}
       ]
     },
-    "tw-11-1-song-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/11-song-qua-do-luong/11-01-song-qua-8debb390.mp4","durationSec":977.44,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-11-1-song-qua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/11-song-qua-do-luong/11-01-song-qua-8debb390.mp4","durationSec":977.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2d8f26eb86934e6d","etag":"b6511a931dc3464cd993c0b51b181b1f","kichThuoc":155342567,"giay":983,"goc":1795028068722,"noiDung":"aaf449e05da1a38c"},
       "parts": [
         {"t":0,"den":185.06,"ten":"Mở đầu · bài này học gì"},
         {"t":185.06,"den":359.68,"ten":"Quy luật của công cụ là quy luật…"},
@@ -1593,7 +1593,7 @@
         {"t":973.43,"vi":"Cảm ơn bạn đã học cùng."}
       ]
     },
-    "tw-2-1-nam-hinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-01-nam-hinh-dang-e0b1351c.mp4","durationSec":470.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-2-1-nam-hinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-01-nam-hinh-dang-e0b1351c.mp4","durationSec":470.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02df28bf643c50ac","etag":"32d4627dad30d172c281d94b981b0384","kichThuoc":80916561,"giay":476,"goc":1794894903784,"noiDung":"6558963337725641"},
       "parts": [
         {"t":0,"den":84.77,"ten":"Ôn nhanh · nối sang Chương 2 · Bài này mang về gì"},
         {"t":84.77,"den":165.01,"ten":"Mô phỏng: năm cái khuôn · Hình dạng 1: nối lớp giả"},
@@ -1653,7 +1653,7 @@
         {"t":456.43,"vi":"Bạn mở Code Lab Tailwind, module Interactive States and Transitions để luyện hover, focus, group. Bài sau, 2.2: group và peer hỏng âm thầm."}
       ]
     },
-    "tw-2-2-group-peer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-02-group-peer-0396166b.mp4","durationSec":499.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-2-2-group-peer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-02-group-peer-0396166b.mp4","durationSec":499.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3fe9b390c3b974a9","etag":"bfd604dd8af2ff50b57b64da91dbb191","kichThuoc":87949992,"giay":504,"goc":1794897631225,"noiDung":"b33d86133751f755"},
       "parts": [
         {"t":0,"den":83.6,"ten":"Ôn nhanh · nối sang bài 2.2 · Bài này mang về gì"},
         {"t":83.59,"den":192.04,"ten":"Mô phỏng: trình duyệt khớp từ phải sang trái"},
@@ -1716,7 +1716,7 @@
         {"t":486.06,"vi":"Bạn mở Code Lab Tailwind, module Interactive States and Transitions để luyện group và peer. Bài sau, 2.3: điểm ngắt thắng nhờ vị trí."}
       ]
     },
-    "tw-2-3-diem-ngat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-03-diem-ngat-42326907.mp4","durationSec":473.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-2-3-diem-ngat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-03-diem-ngat-42326907.mp4","durationSec":473.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b15b46c531567ab6","etag":"edb75eb591c99c40fb8a030773135338","kichThuoc":85204407,"giay":478,"goc":1794898913312,"noiDung":"0198eeda87d636a3"},
       "parts": [
         {"t":0,"den":86.68,"ten":"Ôn nhanh · nối sang bài 2.3 · Bài này mang về gì"},
         {"t":86.68,"den":171.94,"ten":"Mô phỏng: năm tầng media chồng lên nhau"},
@@ -1776,7 +1776,7 @@
         {"t":462.45,"vi":"Bạn mở Code Lab Tailwind, module Responsive Design Patterns để luyện. Bài sau, 2.4: chế độ tối."}
       ]
     },
-    "tw-2-4-che-do-toi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-04-che-do-toi-d040c6a8.mp4","durationSec":467.83,"nguonCau":"srt","nguonPhan":"canh",
+    "tw-2-4-che-do-toi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-04-che-do-toi-d040c6a8.mp4","durationSec":467.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b412ce2e51ce92a7","etag":"111db918edbbcfeeca3510c181675488","kichThuoc":86358052,"giay":473,"goc":1794899524116,"noiDung":"439277c6d565e646"},
       "parts": [
         {"t":0,"den":105.13,"ten":"Ôn nhanh · nối sang bài 2.4 · Bài này mang về gì"},
         {"t":105.13,"den":180.89,"ten":"Mô phỏng: bán kính nổ · Sự cố"},
@@ -1860,7 +1860,7 @@
         {"t":456.02,"vi":"Bạn mở Code Lab Tailwind, module Multi-Theme and Dynamic Theming Systems để luyện. Bài sau, 2.5: biến thể tuỳ ý."}
       ]
     },
-    "tw-2-5-bien-the-tuy-y": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-05-bien-the-tuy-y-b3106c20.mp4","durationSec":483.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-2-5-bien-the-tuy-y": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/02-bien-the/02-05-bien-the-tuy-y-b3106c20.mp4","durationSec":483.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cf87e6c4ae28b793","etag":"ea298f558dc4fe54a3ff56a0fae7b412","kichThuoc":88724417,"giay":489,"goc":1794902728024,"noiDung":"f595d5877f637159"},
       "parts": [
         {"t":0,"den":86.29,"ten":"Ôn nhanh · nối sang bài 2.5 · Bài này mang về gì"},
         {"t":86.29,"den":164.6,"ten":"Mô phỏng: cỗ máy dựng selector · Dấu và là cái thẻ"},
@@ -1921,7 +1921,7 @@
         {"t":471.92,"vi":"Bạn mở Code Lab Tailwind, module Interactive States and Transitions để luyện. Rồi làm bài kiểm tra Chương 2 trước khi sang Chương 3."}
       ]
     },
-    "tw-3-1-thu-tu-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-01-thu-tu-viet-29ec7165.mp4","durationSec":495.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-3-1-thu-tu-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-01-thu-tu-viet-29ec7165.mp4","durationSec":495.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5a1356aa30e32dbe","etag":"4e6f46b42fa03b5e37f16c816c7dafe1","kichThuoc":82714325,"giay":501,"goc":1794900519029,"noiDung":"ac7df3b0bc210d79"},
       "parts": [
         {"t":0,"den":87.43,"ten":"Ôn nhanh · mở Chương 3 · Bài này mang về gì"},
         {"t":87.43,"den":179.18,"ten":"Mô phỏng: túi vé và bảng kiểu · Bảng kiểu phân xử"},
@@ -1983,7 +1983,7 @@
         {"t":482.94,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 3.2: vì sao mt-8 thắng mt-32."}
       ]
     },
-    "tw-3-2-phep-sap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-02-phep-sap-5175f17d.mp4","durationSec":518.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-3-2-phep-sap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-02-phep-sap-5175f17d.mp4","durationSec":518.62,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"19916c47e2413cc6","etag":"d14753659a7c3e94fd5d2a7b9fcaa6ea","kichThuoc":92320874,"giay":524,"goc":1794901933800,"noiDung":"4ec35b19450b80f2"},
       "parts": [
         {"t":0,"den":85.73,"ten":"Ôn nhanh · nối sang bài 3.2 · Bài này mang về gì"},
         {"t":85.73,"den":172.6,"ten":"Mô phỏng: xếp như từ điển, xếp như số"},
@@ -2046,7 +2046,7 @@
         {"t":506.29,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 3.3: đo mức phơi nhiễm của một kho mã."}
       ]
     },
-    "tw-3-3-phoi-nhiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-03-phoi-nhiem-929718ba.mp4","durationSec":493.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-3-3-phoi-nhiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-03-phoi-nhiem-929718ba.mp4","durationSec":493.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a2dda2929c4da73d","etag":"4b5aa99c98c83de6c0d885e4aff544f1","kichThuoc":90163915,"giay":499,"goc":1794903200952,"noiDung":"a71a96dea2adccb1"},
       "parts": [
         {"t":0,"den":85.67,"ten":"Ôn nhanh · nối sang bài 3.3 · Bài này mang về gì"},
         {"t":85.67,"den":180.54,"ten":"Chạy thật: chuỗi mẫu và cn() · Đếm bằng grep"},
@@ -2108,7 +2108,7 @@
         {"t":480.48,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 3.4: tailwind-merge khôi phục luật cái sau thắng."}
       ]
     },
-    "tw-3-4-twmerge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-04-twmerge-31dce333.mp4","durationSec":478.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-3-4-twmerge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-04-twmerge-31dce333.mp4","durationSec":478.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"eb057cb7af1e5277","etag":"f098cb93e1bd249eaca41c4ad0f6e33c","kichThuoc":84654471,"giay":484,"goc":1794901806369,"noiDung":"8a71ec9ee41a94c7"},
       "parts": [
         {"t":0,"den":84.09,"ten":"Ôn nhanh · nối sang bài 3.4 · Bài này mang về gì"},
         {"t":84.09,"den":169.14,"ten":"Mô phỏng: máy hợp nhất · Cây thuộc tính"},
@@ -2166,7 +2166,7 @@
         {"t":465.52,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 3.5: cái thang leo thang, và chỗ của important."}
       ]
     },
-    "tw-3-5-important": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-05-important-1d527e08.mp4","durationSec":477.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-3-5-important": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/03-xung-dot/03-05-important-1d527e08.mp4","durationSec":477.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dca6ebbc5a367176","etag":"8f992f7f101151264bfa5e82f1ad3186","kichThuoc":82139305,"giay":482,"goc":1794902183888,"noiDung":"8e694b6edeb0d46c"},
       "parts": [
         {"t":0,"den":86.78,"ten":"Ôn nhanh · bài cuối Chương 3 · Bài này mang về gì"},
         {"t":86.78,"den":184.6,"ten":"Important thật ra làm gì · Mô phỏng: cái thang bốn bậc"},
@@ -2224,7 +2224,7 @@
         {"t":465.82,"vi":"Bạn mở Code Lab Tailwind, module Advanced Patterns and Performance để luyện. Bài sau, 3.6: kiểm tra Chương 3."}
       ]
     },
-    "tw-4-1-do-canh-lop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-01-do-canh-lop-108a029b.mp4","durationSec":465.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-4-1-do-canh-lop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-01-do-canh-lop-108a029b.mp4","durationSec":465.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7ee0b803d094e75d","etag":"5d81d85813dc569e39b2fe611a4bfd6e","kichThuoc":87725357,"giay":471,"goc":1794903543156,"noiDung":"618ef9fe4183d8c6"},
       "parts": [
         {"t":0,"den":92.35,"ten":"Ôn nhanh · mở Chương 4 · Bài này mang về gì"},
         {"t":92.35,"den":177.67,"ten":"Mô phỏng: phân bố và ô tín hiệu · Hai phe đều đúng"},
@@ -2286,7 +2286,7 @@
         {"t":452.55,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 4.2: vì sao at apply phá đúng cái làm nó đáng giá."}
       ]
     },
-    "tw-4-2-apply": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-02-apply-24083880.mp4","durationSec":475.92,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-4-2-apply": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-02-apply-24083880.mp4","durationSec":475.92,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fae726406be6e9dd","etag":"dcd62de6f444619141a59f03935bc1bc","kichThuoc":85369082,"giay":481,"goc":1794903692020,"noiDung":"59116e759c22eead"},
       "parts": [
         {"t":0,"den":96.41,"ten":"Ôn nhanh · nối sang bài 4.2 · Bài này mang về gì"},
         {"t":96.41,"den":173.44,"ten":"Mô phỏng: máy photo hay lời dẫn · Tailwind 4 từ chối"},
@@ -2347,7 +2347,7 @@
         {"t":463.48,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 4.3: prop className là một hợp đồng."}
       ]
     },
-    "tw-4-3-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-03-hop-dong-e8f45181.mp4","durationSec":457.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-4-3-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-03-hop-dong-e8f45181.mp4","durationSec":457.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"14a82602dd8ff3f8","etag":"6b92dfe61eae67b696fc9ebb002484b9","kichThuoc":91168171,"giay":462,"goc":1796291296116,"noiDung":"0518714e893f03d7"},
       "parts": [
         {"t":0,"den":93.37,"ten":"Ôn nhanh · nối sang bài 4.3 · Bài này mang về gì"},
         {"t":93.37,"den":190.55,"ten":"Mô phỏng: một phong bì, ba cửa"},
@@ -2405,7 +2405,7 @@
         {"t":443.92,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 4.4: biến thể, từ chuỗi if tới ma trận khai báo."}
       ]
     },
-    "tw-4-4-bien-the-cva": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-04-bien-the-cva-cb586eaf.mp4","durationSec":456.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-4-4-bien-the-cva": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-04-bien-the-cva-cb586eaf.mp4","durationSec":456.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9179b33fb6bd1273","etag":"63f1490c68b545d90cf780666d1beb8a","kichThuoc":85683245,"giay":462,"goc":1794904909920,"noiDung":"80a151f7fb91aa1d"},
       "parts": [
         {"t":0,"den":91.1,"ten":"Ôn nhanh · nối sang bài 4.4 · Bài này mang về gì"},
         {"t":91.1,"den":167.22,"ten":"Mô phỏng: bảng giá quán cà phê · Chỗ nó vỡ"},
@@ -2462,7 +2462,7 @@
         {"t":442.92,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Bài sau, 4.5: một cú tách thật, và con bọ đã gây ra nó."}
       ]
     },
-    "tw-4-5-primitives": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-05-primitives-d2f4af33.mp4","durationSec":425.47,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tw-4-5-primitives": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/04-component/04-05-primitives-d2f4af33.mp4","durationSec":425.47,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e2cf3c02ecbad662","etag":"6c305935a64e3ba07742e99aac8f9dec","kichThuoc":82330325,"giay":431,"goc":1794904182753,"noiDung":"a64df7207fbfe06a"},
       "parts": [
         {"t":0,"den":79.71,"ten":"Ôn nhanh · bài cuối Chương 4 · Bài này mang về gì"},
         {"t":79.71,"den":170.4,"ten":"Phần đầu tệp · Con bọ, từ lịch sử git"},
@@ -2517,7 +2517,7 @@
         {"t":412.76,"vi":"Bạn mở Code Lab Tailwind, module Component Patterns and Reusability để luyện. Chương sau, 5.1: extend thêm vào, theme thay thế."}
       ]
     },
-    "tw-5-1-extend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-01-extend-09e418b3.mp4","durationSec":660.3,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-5-1-extend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-01-extend-09e418b3.mp4","durationSec":660.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"49b88abd87eb9f47","etag":"6dc8bc8d93c908b270210a702a0c5555","kichThuoc":114713351,"giay":666,"goc":1795019393244,"noiDung":"cc8940986b13ce17"},
       "parts": [
         {"t":0,"den":144.3,"ten":"Mở đầu · bài này học gì"},
         {"t":144.3,"den":318.56,"ten":"Vì sao. theme chấm spacing nghĩa là thang…"},
@@ -2634,7 +2634,7 @@
         {"t":648.38,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 5.2: soát cái bạn đã thêm."}
       ]
     },
-    "tw-5-2-soat-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-02-soat-config-96b011de.mp4","durationSec":542.83,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-5-2-soat-config": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-02-soat-config-96b011de.mp4","durationSec":542.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3b11c31223d16326","etag":"63c5cdf5bb4ea7dd33ec09450977f248","kichThuoc":91290840,"giay":548,"goc":1795019446877,"noiDung":"5e93c03d6f9c0219"},
       "parts": [
         {"t":0,"den":130.36,"ten":"Mở đầu · bài này học gì"},
         {"t":130.36,"den":300.98,"ten":"Trước khi tin số không"},
@@ -2734,7 +2734,7 @@
         {"t":530.8,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 5.3: đặt tên theo vai trò."}
       ]
     },
-    "tw-5-3-dat-ten": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-03-dat-ten-96cdffe9.mp4","durationSec":554.12,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-5-3-dat-ten": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-03-dat-ten-96cdffe9.mp4","durationSec":554.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a13fad8cdc135a10","etag":"7d74043ad3f141f4a4ee61b8e0627016","kichThuoc":92503023,"giay":559,"goc":1795022285927,"noiDung":"05b871ba963a2284"},
       "parts": [
         {"t":0,"den":175.88,"ten":"Mở đầu · bài này học gì"},
         {"t":175.88,"den":293.03,"ten":"Câu hỏi máy móc"},
@@ -2829,7 +2829,7 @@
         {"t":539.82,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 5.4: hoạt ảnh, và một phép đo nói dối."}
       ]
     },
-    "tw-5-4-hoat-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-04-hoat-anh-f6e073cc.mp4","durationSec":590.65,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-5-4-hoat-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-04-hoat-anh-f6e073cc.mp4","durationSec":590.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1b9f9eed0eb7a777","etag":"e0b981e0e86ee2c7f7a83ec2dd536fed","kichThuoc":101991277,"giay":596,"goc":1795020042688,"noiDung":"31f35cb990609b41"},
       "parts": [
         {"t":0,"den":91.74,"ten":"Mở đầu · bài này học gì"},
         {"t":91.74,"den":179.73,"ten":"Vì sao lại là transform?"},
@@ -2937,7 +2937,7 @@
         {"t":578.04,"vi":"Bạn mở Code Lab Tailwind, module Advanced Animation and Motion Design để luyện. Bài sau, 5.5: plugin."}
       ]
     },
-    "tw-5-5-plugin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-05-plugin-82fe2fcc.mp4","durationSec":599.37,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-5-5-plugin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/05-mo-rong-cau-hinh/05-05-plugin-82fe2fcc.mp4","durationSec":599.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d17e2801f3190abd","etag":"88051f80dccf44c9b9c058bc036c2342","kichThuoc":105765278,"giay":605,"goc":1795020142227,"noiDung":"c15391927561d85e"},
       "parts": [
         {"t":0,"den":178.89,"ten":"Mở đầu · bài này học gì"},
         {"t":178.89,"den":283.49,"ten":"Hai trăm năm mươi dòng ta kiểm soát"},
@@ -3042,7 +3042,7 @@
         {"t":586.43,"vi":"Bạn mở Code Lab Tailwind, module Creating Custom Tailwind Plugins để luyện. Chương sau, 6.1: một lớp, đúng ở cả hai theme."}
       ]
     },
-    "tw-6-1-mot-lop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-01-mot-lop-9966e3ea.mp4","durationSec":591.93,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-6-1-mot-lop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-01-mot-lop-9966e3ea.mp4","durationSec":591.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b72b0ca4ae59fd0c","etag":"c1a3ebc7b89252a0eba3e2d477c617ee","kichThuoc":94840997,"giay":597,"goc":1794969635394,"noiDung":"fe0d1f8351a99b64"},
       "parts": [
         {"t":0,"den":140.54,"ten":"Mở đầu · bài này học gì"},
         {"t":140.54,"den":238.99,"ten":"Vì sao không thể áp nửa vời"},
@@ -3143,7 +3143,7 @@
         {"t":579.89,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 6.2: bẫy alpha value."}
       ]
     },
-    "tw-6-2-bay-alpha": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-02-bay-alpha-7164f23a.mp4","durationSec":584.24,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-6-2-bay-alpha": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-02-bay-alpha-7164f23a.mp4","durationSec":584.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"af228f28caa26ada","etag":"65c47cdaa7ee2d0afb52c1ade6363796","kichThuoc":94781760,"giay":590,"goc":1795019920649,"noiDung":"3ad4636c8d0ceb4c"},
       "parts": [
         {"t":0,"den":182.3,"ten":"Mở đầu · bài này học gì"},
         {"t":182.3,"den":284.32,"ten":"Chạy thật. Dựng CSS từ cấu hình thật…"},
@@ -3248,7 +3248,7 @@
         {"t":571.3,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 6.3: một trăm chín mươi bảy cái biến sống ở đâu."}
       ]
     },
-    "tw-6-3-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-03-cau-truc-999cfc47.mp4","durationSec":589.93,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-6-3-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-03-cau-truc-999cfc47.mp4","durationSec":589.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9729b72bac16449f","etag":"9b2087aca28684241e824791385a418a","kichThuoc":97283867,"giay":595,"goc":1795020493135,"noiDung":"d81b1865ca4214f6"},
       "parts": [
         {"t":0,"den":177.66,"ten":"Mở đầu · bài này học gì"},
         {"t":177.66,"den":275.18,"ten":"HTML tới, chưa có lớp nào"},
@@ -3350,7 +3350,7 @@
         {"t":577.37,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 6.4: khi một cái biến là công cụ sai."}
       ]
     },
-    "tw-6-4-khi-nao-khong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-04-khi-nao-khong-898cec0e.mp4","durationSec":536.72,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-6-4-khi-nao-khong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-04-khi-nao-khong-898cec0e.mp4","durationSec":536.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"04e822a0fac89481","etag":"749066b3fd48fc2bcc1e13b2a8cad004","kichThuoc":97535349,"giay":542,"goc":1795363805328,"noiDung":"7da18b00c7704a8e"},
       "parts": [
         {"t":0,"den":177.33,"ten":"Mở đầu · bài này học gì"},
         {"t":177.33,"den":351.73,"ten":"Chạy thật. Hai trăm thẻ, dựng ba cách"},
@@ -3455,7 +3455,7 @@
         {"t":524.89,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Bài sau, 6.5: cuộc di trú còn nợ."}
       ]
     },
-    "tw-6-5-di-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-05-di-tru-cac8a485.mp4","durationSec":611.56,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-6-5-di-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/06-bien-css-theme/06-05-di-tru-cac8a485.mp4","durationSec":611.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4f130c277c2ca234","etag":"ae4d811ace048297285520d1831b0a15","kichThuoc":91996809,"giay":617,"goc":1795020691771,"noiDung":"b7cbcbac538d2058"},
       "parts": [
         {"t":0,"den":102.35,"ten":"Mở đầu · bài này học gì"},
         {"t":102.35,"den":205.98,"ten":"Cuối cùng mới C"},
@@ -3572,7 +3572,7 @@
         {"t":601.73,"vi":"Bạn mở Code Lab Tailwind, module Tailwind Configuration and Theming để luyện. Hẹn gặp ở Chương 7."}
       ]
     },
-    "tw-7-1-strip-layer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-01-strip-layer-7befc1c3.mp4","durationSec":562.59,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-7-1-strip-layer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-01-strip-layer-7befc1c3.mp4","durationSec":562.59,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"149656f25898d808","etag":"39a9e663787d90affa8bf0dcb2ff6266","kichThuoc":88694236,"giay":568,"goc":1794975498426,"noiDung":"5a41be252a95feec"},
       "parts": [
         {"t":0,"den":168.94,"ten":"Mở đầu · bài này học gì"},
         {"t":168.94,"den":281.28,"ten":"Chạy thật trên máy của khoá, Tailwind 3"},
@@ -3677,7 +3677,7 @@
         {"t":555.13,"vi":"Bài sau, 7.2: cái nào thật sự phụ thuộc vị trí."}
       ]
     },
-    "tw-7-2-phan-loai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-02-phan-loai-dc8458be.mp4","durationSec":539.94,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-7-2-phan-loai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-02-phan-loai-dc8458be.mp4","durationSec":539.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c8f57ed3ad2b2057","etag":"caf5299ba520e13ab67fd6fbde019274","kichThuoc":82153777,"giay":545,"goc":1795020716581,"noiDung":"f7ef9c2ff83dc583"},
       "parts": [
         {"t":0,"den":125.88,"ten":"Mở đầu · bài này học gì"},
         {"t":125.88,"den":296.46,"ten":"Slide này là số đo của phép so"},
@@ -3788,7 +3788,7 @@
         {"t":534.37,"vi":"Bài sau, 7.3: ba dải."}
       ]
     },
-    "tw-7-3-ba-dai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-03-ba-dai-06dcfe4a.mp4","durationSec":562.2,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-7-3-ba-dai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-03-ba-dai-06dcfe4a.mp4","durationSec":562.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e19770e8baeddcc4","etag":"b68c21ee0c3d06294cb3d754197ae86f","kichThuoc":82350001,"giay":567,"goc":1794974330279,"noiDung":"4d54f898fab45a64"},
       "parts": [
         {"t":0,"den":100.32,"ten":"Mở đầu · bài này học gì"},
         {"t":100.32,"den":276.52,"ten":"Chạy thật, Tailwind 3"},
@@ -3892,7 +3892,7 @@
         {"t":556.24,"vi":"Bài sau, 7.4: Preflight."}
       ]
     },
-    "tw-7-4-preflight": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-04-preflight-371f80bf.mp4","durationSec":557.78,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-7-4-preflight": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-04-preflight-371f80bf.mp4","durationSec":557.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"54e7ed0be739caae","etag":"f4308d1d4c5f2825941386f0d4f64881","kichThuoc":82253573,"giay":563,"goc":1794978083271,"noiDung":"1c1b827ee2d8bf75"},
       "parts": [
         {"t":0,"den":125.55,"ten":"Mở đầu · bài này học gì"},
         {"t":125.55,"den":304.6,"ten":"Chạy thật trên máy của khoá"},
@@ -4001,7 +4001,7 @@
         {"t":551.39,"vi":"Bài sau, 7.5: đọc bảng kiểu đã dựng."}
       ]
     },
-    "tw-7-5-doc-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-05-doc-dau-ra-ea80fb2d.mp4","durationSec":723.6,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-7-5-doc-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/07-layer/07-05-doc-dau-ra-ea80fb2d.mp4","durationSec":723.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"183cd1067efea5cd","etag":"2e10e16a88fbe05af9a1d585b2fdd7cc","kichThuoc":105811859,"giay":729,"goc":1795021184771,"noiDung":"356334f7fe964243"},
       "parts": [
         {"t":0,"den":82.76,"ten":"Mở đầu · bài này học gì"},
         {"t":82.76,"den":177.21,"ten":"Bước hai: liệt kê mọi quy tắc đặt…"},
@@ -4142,7 +4142,7 @@
         {"t":719.95,"vi":"Hẹn gặp ở Chương 8."}
       ]
     },
-    "tw-8-1-can-no": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-01-can-no-6e6a3fc6.mp4","durationSec":623.73,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-8-1-can-no": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-01-can-no-6e6a3fc6.mp4","durationSec":623.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fa4201a9a4c16d05","etag":"3e22822cf8585004300f3ffdaa056264","kichThuoc":92864229,"giay":629,"goc":1795021068910,"noiDung":"e546fccd90c3ebb7"},
       "parts": [
         {"t":0,"den":133.59,"ten":"Mở đầu · bài này học gì"},
         {"t":133.59,"den":276.35,"ten":"Vì sao bốn mươi bảy giây"},
@@ -4265,7 +4265,7 @@
         {"t":617.36,"vi":"Bài sau, 8.2: vì sao gzip kết thúc cuộc tranh cãi."}
       ]
     },
-    "tw-8-2-gzip": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-02-gzip-8162d6a5.mp4","durationSec":556.37,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-8-2-gzip": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-02-gzip-8162d6a5.mp4","durationSec":556.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3171b5a8e0bd79af","etag":"fc83ed5c7f466df21b3fe7a33b42bca6","kichThuoc":89986196,"giay":562,"goc":1795020944994,"noiDung":"8fb0ec5cb0afdb52"},
       "parts": [
         {"t":0,"den":136.91,"ten":"Mở đầu · bài này học gì"},
         {"t":136.91,"den":225.44,"ten":"Vì sao? Hai quy tắc mt một và…"},
@@ -4378,7 +4378,7 @@
         {"t":550.45,"vi":"Bài sau, 8.3: chỗ các byte thật sự tập trung."}
       ]
     },
-    "tw-8-3-tap-trung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-03-tap-trung-a21e9e5f.mp4","durationSec":552.28,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-8-3-tap-trung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-03-tap-trung-a21e9e5f.mp4","durationSec":552.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1afa5b14919d6904","etag":"3241ffa7577d9034908dd21d9787ee92","kichThuoc":91418159,"giay":558,"goc":1795021093695,"noiDung":"a10d04e466dfeee3"},
       "parts": [
         {"t":0,"den":108.75,"ten":"Mở đầu · bài này học gì"},
         {"t":108.75,"den":247.78,"ten":"Thước thứ ba"},
@@ -4485,7 +4485,7 @@
         {"t":545.45,"vi":"Bài sau, 8.4: dựng nhanh là một triệu chứng."}
       ]
     },
-    "tw-8-4-glob-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-04-glob-hong-54fb7e76.mp4","durationSec":533.88,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-8-4-glob-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-04-glob-hong-54fb7e76.mp4","durationSec":533.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fcbad77454df35d1","etag":"f90148b72bde600a1c99b75c88f89a18","kichThuoc":83065980,"giay":539,"goc":1795021224238,"noiDung":"1536e51ba190f864"},
       "parts": [
         {"t":0,"den":135.65,"ten":"Mở đầu · bài này học gì"},
         {"t":135.65,"den":315.45,"ten":"Vì sao tệ hơn một lỗi?"},
@@ -4596,7 +4596,7 @@
         {"t":527.39,"vi":"Bài sau, 8.5: thứ tự tối ưu, và chỗ nên dừng."}
       ]
     },
-    "tw-8-5-thu-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-05-thu-tu-e6c7a160.mp4","durationSec":785.25,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-8-5-thu-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/08-kich-thuoc-dau-ra/08-05-thu-tu-e6c7a160.mp4","durationSec":785.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"733b213c51534630","etag":"16290620191158e6bf72663e940eb7f7","kichThuoc":134545333,"giay":791,"goc":1794982923180,"noiDung":"2cb7bbb5f95c368c"},
       "parts": [
         {"t":0,"den":89.63,"ten":"Mở đầu · bài này học gì"},
         {"t":89.63,"den":229.49,"ten":"Bước bốn là mọi thứ còn lại"},
@@ -4753,7 +4753,7 @@
         {"t":781.62,"vi":"Hẹn gặp ở Chương 9."}
       ]
     },
-    "tw-9-1-tuong-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-01-tuong-phan-a9ddec45.mp4","durationSec":572.42,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-9-1-tuong-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-01-tuong-phan-a9ddec45.mp4","durationSec":572.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"41ba01a13b1f34dd","etag":"201e16498774ed830d453b63974e2065","kichThuoc":96788186,"giay":578,"goc":1794985423994,"noiDung":"182afaad8c2fa36c"},
       "parts": [
         {"t":0,"den":95.06,"ten":"Mở đầu · bài này học gì"},
         {"t":95.06,"den":178.21,"ten":"Bước một: đưa từng kênh màu về tuyến…"},
@@ -4866,7 +4866,7 @@
         {"t":566.51,"vi":"Bài sau, 9.2: sự cố một phẩy mười sáu."}
       ]
     },
-    "tw-9-2-nen-toi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-02-nen-toi-d274a1a1.mp4","durationSec":611.93,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-9-2-nen-toi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-02-nen-toi-d274a1a1.mp4","durationSec":611.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd7113e89dcd12e6","etag":"db3e8c5c6c82203602ff0242e01b28f9","kichThuoc":100684497,"giay":617,"goc":1795021988922,"noiDung":"9960dc26e9b73a01"},
       "parts": [
         {"t":0,"den":172.46,"ten":"Mở đầu · bài này học gì"},
         {"t":172.46,"den":351.71,"ten":"Vì sao một khối CSS sửa được cả…"},
@@ -4986,7 +4986,7 @@
         {"t":605.29,"vi":"Bài sau, 9.3: ba trăm hai mươi sáu lớp không sinh ra gì."}
       ]
     },
-    "tw-9-3-lop-ma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-03-lop-ma-e0b657b4.mp4","durationSec":679.69,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-9-3-lop-ma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-03-lop-ma-e0b657b4.mp4","durationSec":679.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e4edc0f0e92178a5","etag":"a522a1aab21e5d2d615f54fa03c8b9be","kichThuoc":117006780,"giay":685,"goc":1795023559507,"noiDung":"279904782a47a1d6"},
       "parts": [
         {"t":0,"den":118.06,"ten":"Mở đầu · bài này học gì"},
         {"t":118.06,"den":206.61,"ten":"Bước một: gom mọi tên lớp có thật"},
@@ -5126,7 +5126,7 @@
         {"t":673.56,"vi":"Bài sau, 9.4: vòng focus."}
       ]
     },
-    "tw-9-4-focus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-04-focus-72c35d72.mp4","durationSec":691.82,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-9-4-focus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-04-focus-72c35d72.mp4","durationSec":691.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ef6bb5f94f6186ad","etag":"61c17323c7c8dd968b085b3276aa4d53","kichThuoc":109525133,"giay":697,"goc":1795023698469,"noiDung":"3d92b8e87b3ed736"},
       "parts": [
         {"t":0,"den":173.35,"ten":"Mở đầu · bài này học gì"},
         {"t":173.35,"den":283.01,"ten":"Một trăm mười chuỗi không đặt lại gì"},
@@ -5267,7 +5267,7 @@
         {"t":686.17,"vi":"Bài sau, 9.5: chuyển động."}
       ]
     },
-    "tw-9-5-chuyen-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-05-chuyen-dong-8f986ab2.mp4","durationSec":930.22,"nguonCau":"srt","nguonPhan":"cau",
+    "tw-9-5-chuyen-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tailwind-css/09-tiep-can/09-05-chuyen-dong-8f986ab2.mp4","durationSec":930.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"13cabe85901d674f","etag":"d136a1d9d0af3f208fafdc843d9f3a50","kichThuoc":164380692,"giay":935,"goc":1795027145302,"noiDung":"f1f31b6d95ed1ab0"},
       "parts": [
         {"t":0,"den":181.84,"ten":"Mở đầu · bài này học gì"},
         {"t":181.84,"den":357.47,"ten":"Hôm nay có mười một khối"},

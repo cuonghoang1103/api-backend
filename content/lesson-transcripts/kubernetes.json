@@ -2,7 +2,7 @@
   "courseSlug": "kubernetes",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "k8s-0-2-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-04-kien-truc-e3013dbd.mp4","durationSec":1521.28,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-0-2-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-04-kien-truc-e3013dbd.mp4","durationSec":1521.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9f1b14a2cbad89d","etag":"b92adb5357f3ff1aa643e1b76c9c896b","kichThuoc":233019444,"giay":1527,"goc":1797158484538,"noiDung":"88afe2246a4ca367"},
       "parts": [
         {"t":0,"den":87.75,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":87.75,"den":212.23,"ten":"Trụ sở và chi nhánh"},
@@ -239,7 +239,7 @@
         {"t":1513,"vi":"Bài sau, Bài 0.3: lab chương 0, làm thật mọi thứ vừa học trên cụm của bạn."}
       ]
     },
-    "k8s-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-01-kubernetes-la-gi-62fb0d31.mp4","durationSec":1650.52,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-01-kubernetes-la-gi-62fb0d31.mp4","durationSec":1650.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4db06b504bfd7924","etag":"54d20d61a34de45f9e748b8fa9f342cd","kichThuoc":230995465,"giay":1656,"goc":1797156716242,"noiDung":"b99a2a920de50da3"},
       "parts": [
         {"t":0,"den":90.99,"ten":"Chào bạn · khoá Kubernetes · Bài này mang về gì"},
         {"t":90.99,"den":186.7,"ten":"Kubernetes là ban quản lý chuỗi quán ăn"},
@@ -485,7 +485,7 @@
         {"t":1640.29,"vi":"Bài sau, bắt đầu tại đây phần hai: chuyện kinh dị có thật với Kubernetes, và khi nào bạn không cần nó."}
       ]
     },
-    "k8s-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-02-khi-nao-khong-can-kubernetes-35fef758.mp4","durationSec":1445.35,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/00-vi-sao-kubernetes/00-02-khi-nao-khong-can-kubernetes-35fef758.mp4","durationSec":1445.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a224869aef5e9d8b","etag":"449bb09ddadc881982d45aaffce36de6","kichThuoc":210913152,"giay":1451,"goc":1797154812403,"noiDung":"bdbb88421e3d51dd"},
       "parts": [
         {"t":0,"den":165.58,"ten":"Ôn phần một · hôm nay · Bài này mang về gì"},
         {"t":165.58,"den":273.64,"ten":"Vụ 1 — Reddit Pi-Day · Mô phỏng: route reflector là gì"},
@@ -712,7 +712,7 @@
         {"t":1436.51,"vi":"Bài sau, Bài 0.1: dựng cụm nhiều node đầu tiên của bạn bằng kind, ngay trên laptop."}
       ]
     },
-    "k8s-1-1-pod": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-01-pod-05aeb5df.mp4","durationSec":1413.16,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-1-1-pod": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-01-pod-05aeb5df.mp4","durationSec":1413.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"78a4b8e54157ed6b","etag":"5e31a93c0745f2af6ffad4d597f3764f","kichThuoc":208111666,"giay":1418,"goc":1797161250982,"noiDung":"e295700039d008a2"},
       "parts": [
         {"t":0,"den":93.36,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":93.36,"den":201.35,"ten":"Một Pod: một IP, chung localhost, chung volume"},
@@ -942,7 +942,7 @@
         {"t":1404.69,"vi":"Bài sau, Bài 1.2: kubectl dùng hằng ngày, những lệnh bạn sẽ gõ nhiều nhất."}
       ]
     },
-    "k8s-1-2-kubectl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-02-kubectl-e70868d3.mp4","durationSec":1512.89,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-1-2-kubectl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-02-kubectl-e70868d3.mp4","durationSec":1512.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"85c85255b0c1a5d4","etag":"e1d2e9ab37cf994469d214fe7e95c0af","kichThuoc":207096289,"giay":1518,"goc":1797163772657,"noiDung":"765116de71f480a2"},
       "parts": [
         {"t":0,"den":95.25,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":95.25,"den":224.87,"ten":"kubectl là cái điện thoại"},
@@ -1189,7 +1189,7 @@
         {"t":1502.95,"vi":"Bài sau, Bài 1.3: đọc và viết manifest, gồm apiVersion, kind, metadata và spec."}
       ]
     },
-    "k8s-1-3-yaml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-03-manifest-99356704.mp4","durationSec":1391.52,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-1-3-yaml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-03-manifest-99356704.mp4","durationSec":1391.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba3c099069ec8bf4","etag":"60b1bbd935eac7bd350b8d5479ecb928","kichThuoc":193013400,"giay":1397,"goc":1797167703034,"noiDung":"a2ff6de405ca89e4"},
       "parts": [
         {"t":0,"den":90.01,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":90.01,"den":207.28,"ten":"Tờ đơn đặt hàng, không phải kịch bản lệnh"},
@@ -1439,7 +1439,7 @@
         {"t":1384.2,"vi":"Bài sau, Bài 1.4: label, selector và namespace."}
       ]
     },
-    "k8s-1-4-label": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-04-label-1925a1ee.mp4","durationSec":1419.01,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-1-4-label": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/01-pod-va-kubectl/01-04-label-1925a1ee.mp4","durationSec":1419.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b7f2cbb5fd7507f","etag":"b91ad6fa64012a574749426f10b851dc","kichThuoc":212336544,"giay":1424,"goc":1797170278440,"noiDung":"51189e69688668b0"},
       "parts": [
         {"t":0,"den":82.07,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":82.07,"den":176.71,"ten":"Nhãn là thẻ đeo, selector là câu gọi theo thẻ"},
@@ -1688,7 +1688,7 @@
         {"t":1409.45,"vi":"Bài sau, Bài 1.5: lab chương một, cứu một bộ manifest bàn giao hỏng, và Mốc dự án một."}
       ]
     },
-    "k8s-2-1-deployment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-01-deployment-b143ec48.mp4","durationSec":1147.39,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-2-1-deployment": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-01-deployment-b143ec48.mp4","durationSec":1147.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"511d4debdb8c79aa","etag":"c879857f5360591045a5cbde18d76456","kichThuoc":194221411,"giay":1153,"goc":1797170066435,"noiDung":"d20845e60e21f264"},
       "parts": [
         {"t":0,"den":93.01,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":93.01,"den":214.14,"ten":"Chuỗi quán ăn: tổ bếp, quản lý ca, hợp đồng"},
@@ -1889,7 +1889,7 @@
         {"t":1138.85,"vi":"Bài sau, Bài 2.2: cập nhật dần và quay lui, đổi image mà không sập dịch vụ."}
       ]
     },
-    "k8s-2-2-rollout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-02-rollout-4b119373.mp4","durationSec":1094.16,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-2-2-rollout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-02-rollout-4b119373.mp4","durationSec":1094.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9b2f3c34c701751","etag":"0f2648e6a2a5c8abaa154a30d430e528","kichThuoc":177639001,"giay":1099,"goc":1797172648085,"noiDung":"a2f50b9c44728991"},
       "parts": [
         {"t":0,"den":87.13,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":87.13,"den":203.52,"ten":"Bốn tổ bếp, một công thức mới"},
@@ -2095,7 +2095,7 @@
         {"t":1084.29,"vi":"Bài sau, Bài 2.3: blue-green và canary, chuyển hết một lần, hoặc cho một phần nhỏ khách đi trước."}
       ]
     },
-    "k8s-2-3-chien-luoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-03-chien-luoc-ba895fc2.mp4","durationSec":1037.05,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-2-3-chien-luoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-03-chien-luoc-ba895fc2.mp4","durationSec":1037.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"88797bb374a8a067","etag":"0b0513f522224c5ece1dcb601bdb41a5","kichThuoc":179672007,"giay":1042,"goc":1797172632268,"noiDung":"b7904faf9575c99c"},
       "parts": [
         {"t":0,"den":87.04,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":87.04,"den":190.82,"ten":"Ba cách phát hành, kể bằng quán ăn"},
@@ -2279,7 +2279,7 @@
         {"t":1026.83,"vi":"Bài sau, Bài 2.4: Job và CronJob, những việc phải chạy xong rồi dừng, như migration và việc chạy đêm."}
       ]
     },
-    "k8s-2-4-jobs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-04-jobs-a8e3172f.mp4","durationSec":1054.91,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-2-4-jobs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/02-deployment/02-04-jobs-a8e3172f.mp4","durationSec":1054.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8cbc174137100bd0","etag":"100f2938368c97150c2eacdbc5bd42fd","kichThuoc":180298080,"giay":1060,"goc":1797175210781,"noiDung":"327cc679f2fb3068"},
       "parts": [
         {"t":0,"den":80.76,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":80.76,"den":173.47,"ten":"Đầu bếp trực ca và thợ gọi cho một việc"},
@@ -2475,7 +2475,7 @@
         {"t":1046.78,"vi":"Bài sau, Bài 2.5: lab chương hai, một lượt phát hành biết lúc nào phải dừng."}
       ]
     },
-    "k8s-3-1-service": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-01-service-c8e24e02.mp4","durationSec":1061.43,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-3-1-service": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-01-service-c8e24e02.mp4","durationSec":1061.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"53b588bafdd76e48","etag":"cf5547422d46dfc57b15351ec20daadd","kichThuoc":183074440,"giay":1067,"goc":1797175239606,"noiDung":"3b2fdc2aad2fb41f"},
       "parts": [
         {"t":0,"den":86.06,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":86.06,"den":162.89,"ten":"Vì sao IP của Pod không dùng được"},
@@ -2664,7 +2664,7 @@
         {"t":1051.56,"vi":"Bài sau, Bài 3.2: DNS trong cụm, tên đầy đủ của Service, và cách gỡ lỗi phân giải tên."}
       ]
     },
-    "k8s-3-2-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-02-dns-c8b18bdf.mp4","durationSec":939.3,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-3-2-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-02-dns-c8b18bdf.mp4","durationSec":939.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"59b0570b81344dfe","etag":"15e016849014c6cf02b0b33915b6a1f7","kichThuoc":166536452,"giay":945,"goc":1797176915368,"noiDung":"3bd66ee3ff4789b4"},
       "parts": [
         {"t":0,"den":137.26,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":137.26,"den":216.32,"ten":"Tên đầy đủ · CoreDNS tạo những bản ghi nào"},
@@ -2834,7 +2834,7 @@
         {"t":927.39,"vi":"Bài sau, Bài 3.3: Ingress và TLS, một cửa chính, định tuyến theo tên miền và đường dẫn, và chứng chỉ với cert-manager."}
       ]
     },
-    "k8s-3-4-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-04-gateway-bc20d25b.mp4","durationSec":1030.11,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-3-4-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/03-service-va-mang/03-04-gateway-bc20d25b.mp4","durationSec":1030.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7cce3c7d054b9811","etag":"e2c2e2224095a713387ac4acc0949ff9","kichThuoc":182159916,"giay":1035,"goc":1797178818420,"noiDung":"b94e1b4e01dfecbe"},
       "parts": [
         {"t":0,"den":87.6,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":87.6,"den":200.13,"ten":"Ingress thiếu chỗ cho gì · Ba đối tượng, ba người chủ"},
@@ -3016,7 +3016,7 @@
         {"t":1021.9,"vi":"Bài sau, Bài 3.5: lab chương ba, theo một request đi qua mọi tầng mạng."}
       ]
     },
-    "k8s-4-1-configmap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-01-configmap-b503b88c.mp4","durationSec":1029.15,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-4-1-configmap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-01-configmap-b503b88c.mp4","durationSec":1029.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"595e7f888b18339e","etag":"441a6abbbf931de89b9d10b9e2b59840","kichThuoc":183044674,"giay":1034,"goc":1797178818341,"noiDung":"c4e17d221d003731"},
       "parts": [
         {"t":0,"den":86.04,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":86.04,"den":176.21,"ten":"ConfigMap là tờ thực đơn trên tường"},
@@ -3211,7 +3211,7 @@
         {"t":1020.59,"vi":"Bài sau, Bài 4.2: Secret, và vì sao base64 không phải mã hoá."}
       ]
     },
-    "k8s-4-2-secret": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-02-secret-dea601d7.mp4","durationSec":1024.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "k8s-4-2-secret": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-02-secret-dea601d7.mp4","durationSec":1024.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0b9bb5a9ac9c79af","etag":"8952d052436750fab45781e61db86ce2","kichThuoc":181002434,"giay":1030,"goc":1797179674000,"noiDung":"7d92b1e329895f21"},
       "parts": [
         {"t":0,"den":81.8,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":81.8,"den":170.02,"ten":"Secret là phong bì, không phải két sắt"},
@@ -3343,7 +3343,7 @@
         {"t":1013.21,"vi":"Bài sau, Bài 4.3: Sealed Secrets và External Secrets, giữ bí mật trong Git an toàn và kéo từ kho quản lý bí mật."}
       ]
     },
-    "k8s-4-3-sealed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-03-sealed-secrets-va-external-secrets-05e7bba6.mp4","durationSec":1061.29,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-4-3-sealed": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-03-sealed-secrets-va-external-secrets-05e7bba6.mp4","durationSec":1061.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7930262bb43dcb0c","etag":"22539a6482868a0f7ea4d9b0a5bb4c8d","kichThuoc":187066128,"giay":1067,"goc":1797598728786,"noiDung":"8c43f3559fbdfc47"},
       "parts": [
         {"t":0,"den":81.19,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":81.19,"den":179.28,"ten":"Cả thư mục k8s vào Git, trừ một tệp"},
@@ -3528,7 +3528,7 @@
         {"t":1050.06,"vi":"Bài sau, Bài 4.4: Kustomize cho nhiều môi trường, một bản gốc, các lớp phủ mỏng cho dev, staging và prod."}
       ]
     },
-    "k8s-4-4-kustomize": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-04-kustomize-cho-nhieu-moi-truong-dbf71455.mp4","durationSec":988.22,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-4-4-kustomize": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/04-cau-hinh-va-bi-mat/04-04-kustomize-cho-nhieu-moi-truong-dbf71455.mp4","durationSec":988.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"34b31923c642d99e","etag":"464f3c99a084451f969a92a91ea955c1","kichThuoc":178371027,"giay":993,"goc":1797598627690,"noiDung":"a83615ab632411b5"},
       "parts": [
         {"t":0,"den":82.45,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":82.45,"den":175.28,"ten":"Chép thư mục làm môi trường lệch nhau"},
@@ -3703,7 +3703,7 @@
         {"t":982.35,"vi":"Rồi tới Chương 5, lưu trữ và ứng dụng có trạng thái."}
       ]
     },
-    "k8s-5-1-volume": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-01-volume-5431351e.mp4","durationSec":1583.03,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-5-1-volume": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-01-volume-5431351e.mp4","durationSec":1583.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d09100274b6972a9","etag":"c3793593b577caa5666eba61f374c1d7","kichThuoc":252069652,"giay":1588,"goc":1797610564751,"noiDung":"a2e402f8a1e9c23d"},
       "parts": [
         {"t":0,"den":100.52,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":100.52,"den":195.07,"ten":"Bốn tuổi thọ của một tệp · Các loại volume hay gặp"},
@@ -3942,7 +3942,7 @@
         {"t":1572,"vi":"Bài sau, Bài 5.2: StatefulSet, khi mỗi bản sao cần tên cố định, bản ghi DNS riêng và một ổ đĩa riêng."}
       ]
     },
-    "k8s-5-2-statefulset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-02-statefulset-b1cd3ecf.mp4","durationSec":1737.5,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-5-2-statefulset": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-02-statefulset-b1cd3ecf.mp4","durationSec":1737.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d12cffce1c886f1e","etag":"d92be21561d700e1d541854fcd60dd83","kichThuoc":269140197,"giay":1743,"goc":1797602221204,"noiDung":"b15ea54ab7aef6a8"},
       "parts": [
         {"t":0,"den":99.45,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":99.45,"den":220.87,"ten":"Thu ngân thời vụ và tủ khoá có số"},
@@ -4183,7 +4183,7 @@
         {"t":1726.76,"vi":"Bài sau, Bài 5.3: chạy PostgreSQL trên Kubernetes, và cân nhắc khi nào nên tự chạy hay thuê dịch vụ quản lý."}
       ]
     },
-    "k8s-5-3-postgres": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-03-postgres-517197c6.mp4","durationSec":2002.42,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-5-3-postgres": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-03-postgres-517197c6.mp4","durationSec":2002.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"428630cc24cd02a7","etag":"9a8097b57e27b89ba42ff22ced8bdbe6","kichThuoc":303834687,"giay":2008,"goc":1797611445652,"noiDung":"ee8ef868e1bae0f3"},
       "parts": [
         {"t":0,"den":109.78,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":109.78,"den":262.05,"ten":"Ba chỗ đặt cơ sở dữ liệu"},
@@ -4451,7 +4451,7 @@
         {"t":1993.29,"vi":"Bài sau, Bài 5.4: sao lưu tài nguyên và ổ đĩa của cả cụm Kubernetes bằng Velero."}
       ]
     },
-    "k8s-5-4-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-04-sao-luu-52b712c4.mp4","durationSec":2094.65,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-5-4-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/05-luu-tru-va-ung-dung-co-trang-thai/05-04-sao-luu-52b712c4.mp4","durationSec":2094.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7cf5861d0f283963","etag":"42665df8103e59ee79067324a5197660","kichThuoc":306484499,"giay":2100,"goc":1797602755718,"noiDung":"89141d46836a873a"},
       "parts": [
         {"t":0,"den":109.19,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":109.19,"den":190.85,"ten":"Hồ sơ và đồ trong tủ: mất cái gì, Velero lấy lại gì"},
@@ -4732,7 +4732,7 @@
         {"t":2083.36,"vi":"Bài sau, Lab 5.5: hoàn thiện mốc dự án LabFlow chương năm gồm lưu trữ, cơ sở dữ liệu và sao lưu hoàn chỉnh."}
       ]
     },
-    "k8s-6-1-probe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-01-probe-17ac6763.mp4","durationSec":1300.46,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-6-1-probe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-01-probe-17ac6763.mp4","durationSec":1300.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a845947e4320c282","etag":"27bb2a7e6450c4b11558e51fddc7026b","kichThuoc":223206894,"giay":1306,"goc":1797506703083,"noiDung":"7995eb5a6415af59"},
       "parts": [
         {"t":0,"den":91.22,"ten":"Ôn chương trước · hôm nay · Bài này mang về gì"},
         {"t":91.22,"den":238.87,"ten":"Quản lý ca và ba câu hỏi · kubelet hỏi bằng cách nào"},
@@ -4961,7 +4961,7 @@
         {"t":1289.8,"vi":"Bài sau, Bài 6.2: request, limit và OOMKilled, và con đường khác dẫn tới mã thoát một trăm ba mươi bảy."}
       ]
     },
-    "k8s-6-2-tai-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-02-tai-nguyen-130943ca.mp4","durationSec":1888.74,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-6-2-tai-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-02-tai-nguyen-130943ca.mp4","durationSec":1888.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2aaf660ed097ff1e","etag":"ba7696bf1a53d7a5edff0427cef07092","kichThuoc":287112974,"giay":1894,"goc":1797510023290,"noiDung":"9fed562b86410b56"},
       "parts": [
         {"t":0,"den":103.59,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":103.59,"den":212.96,"ten":"Suất đăng ký và mức tối đa được ăn"},
@@ -5199,7 +5199,7 @@
         {"t":1876.52,"vi":"Bài sau, bài 6.3: Horizontal Pod Autoscaler, để Kubernetes tự co giãn số Pod dựa trên mức dùng thực tế so với request."}
       ]
     },
-    "k8s-6-3-hpa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-03-hpa-5dee1644.mp4","durationSec":2117.12,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-6-3-hpa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-03-hpa-5dee1644.mp4","durationSec":2117.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"70448490f88d4b53","etag":"73d00cea2ab72c9968d45e9ffe706514","kichThuoc":315894988,"giay":2122,"goc":1797517630269,"noiDung":"9dcf7abd4a0a9896"},
       "parts": [
         {"t":0,"den":105.49,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":105.49,"den":266.94,"ten":"Gọi thêm nhân viên thời vụ khi quán đông"},
@@ -5463,7 +5463,7 @@
         {"t":2106.39,"vi":"Bài sau, bài 6.4: ngân sách gián đoạn và tắt êm, để lúc HPA hay bảo trì bớt Pod thì khách không bị rớt."}
       ]
     },
-    "k8s-6-4-pdb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-04-pdb-6f143ed4.mp4","durationSec":1512.9,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-6-4-pdb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/06-suc-khoe-tai-nguyen-va-co-gian/06-04-pdb-6f143ed4.mp4","durationSec":1512.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3fd6e67550fe0f0c","etag":"635e80c97def7603432af94a971beab6","kichThuoc":248774737,"giay":1518,"goc":1797517795874,"noiDung":"4f608105fb823700"},
       "parts": [
         {"t":0,"den":80.47,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":80.47,"den":189.65,"ten":"Hai câu hỏi khác nhau · Xoá Pod: hai đường chạy song song"},
@@ -5678,7 +5678,7 @@
         {"t":1502.36,"vi":"Bài sau, mở Chương bảy, Bài 7.1: Helm chart, cách đọc, kiểm tra và cài phần mềm có sẵn lên cụm."}
       ]
     },
-    "k8s-7-1-helm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-01-helm-97a9e940.mp4","durationSec":1922.62,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-7-1-helm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-01-helm-97a9e940.mp4","durationSec":1922.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"47841a86b9bb5f73","etag":"81613ca8b23a287fa3f9c0c8f058fe36","kichThuoc":295542134,"giay":1928,"goc":1797510301738,"noiDung":"edb9d15de2d6f37b"},
       "parts": [
         {"t":0,"den":99.25,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":99.25,"den":194.9,"ten":"Chart là bộ hồ sơ mở chi nhánh · Sáu từ khoá, bốn bước chạy"},
@@ -5930,7 +5930,7 @@
         {"t":1911.57,"vi":"Bài sau, Bài 7.2: GitOps với Argo CD — công cụ tự phát hiện lệch cấu hình và kéo cụm về đúng Git."}
       ]
     },
-    "k8s-7-2-gitops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-02-gitops-16882769.mp4","durationSec":1948.5,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-7-2-gitops": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-02-gitops-16882769.mp4","durationSec":1948.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"213aafa8bbbc430b","etag":"d9f59d85f1b976392554320ff6de6c03","kichThuoc":300548648,"giay":1954,"goc":1797521082252,"noiDung":"ea5bc97765ce696f"},
       "parts": [
         {"t":0,"den":105.6,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":105.6,"den":243.88,"ten":"Vấn đề: cụm và Git lệch nhau"},
@@ -6226,7 +6226,7 @@
         {"t":1938.38,"vi":"Bài sau, Bài 7.3: CI/CD vào cụm, ghim ảnh bằng digest và so sánh mô hình đẩy với mô hình kéo."}
       ]
     },
-    "k8s-7-3-cicd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-03-cicd-2677c63e.mp4","durationSec":1626.02,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-7-3-cicd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-03-cicd-2677c63e.mp4","durationSec":1626.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14874b2e620a03d6","etag":"253518bcef296a8c22123504d95042de","kichThuoc":273533568,"giay":1631,"goc":1797515009960,"noiDung":"a1453313cd118d28"},
       "parts": [
         {"t":0,"den":100.47,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":100.47,"den":212.35,"ten":"Con đường từ commit tới Pod · Tag dời được, digest thì không"},
@@ -6469,7 +6469,7 @@
         {"t":1615.13,"vi":"Hẹn gặp bạn ở Bài 7.4: Môi trường và thăng hạng, đưa đúng một digest đi qua dev, staging và production."}
       ]
     },
-    "k8s-7-4-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-04-moi-truong-e14c458f.mp4","durationSec":1762.97,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-7-4-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/07-dong-goi-va-dua-len/07-04-moi-truong-e14c458f.mp4","durationSec":1762.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"884178bc7d022694","etag":"066589e1795f79f77b2ca11c0a9d8e1f","kichThuoc":289573314,"giay":1768,"goc":1797533720069,"noiDung":"2b5e6f5fabdb768e"},
       "parts": [
         {"t":0,"den":93.24,"ten":"Ôn bài trước · hôm nay · Bìa: Môi trường và thăng cấp"},
         {"t":93.24,"den":219.64,"ten":"Ba môi trường, ba câu hỏi khác nhau"},
@@ -6720,7 +6720,7 @@
         {"t":1751.48,"vi":"Bài sau, Bài 7.5: Lab 7, ghép trọn đường phát hành có Helm, GitOps và thăng cấp từ đầu tới cuối."}
       ]
     },
-    "k8s-8-1-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-01-rbac-fe794791.mp4","durationSec":2065.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "k8s-8-1-rbac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-01-rbac-fe794791.mp4","durationSec":2065.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"07ee6f16f4e6db0a","etag":"6782a8121ddaa0acb8b4da182f0f9b75","kichThuoc":303076587,"giay":2071,"goc":1797556664801,"noiDung":"27118966cad735f0"},
       "parts": [
         {"t":0,"den":118.51,"ten":"Ôn bài trước · hôm nay · Bìa: RBAC và service account"},
         {"t":118.51,"den":210.78,"ten":"Mỗi lệnh đều bị hỏi hai câu"},
@@ -6961,7 +6961,7 @@
         {"t":2055.11,"vi":"Bài sau, Bài 8.2: NetworkPolicy, dựng tường lửa chặn lưu lượng mạng giữa các Pod mà RBAC không hề kiểm soát."}
       ]
     },
-    "k8s-8-2-network-policy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-02-network-policy-860f60b8.mp4","durationSec":1665.72,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-8-2-network-policy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-02-network-policy-860f60b8.mp4","durationSec":1665.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b483ff9387e04adc","etag":"017d7f283405e196c0d4fd994b3edfe5","kichThuoc":248442523,"giay":1671,"goc":1797546258055,"noiDung":"b497eca45e1877e1"},
       "parts": [
         {"t":0,"den":103.88,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":103.88,"den":221.11,"ten":"Mặc định mở hết · Demo: kiểm YAML và thử khi mở hết"},
@@ -7205,7 +7205,7 @@
         {"t":1654.84,"vi":"Bài sau, Bài 8.3: Pod Security Standards, chặn Pod đòi quyền nguy hiểm như chạy root hay dùng mạng của node."}
       ]
     },
-    "k8s-8-3-pod-security": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-03-pod-security-d0c5929c.mp4","durationSec":1562.7,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-8-3-pod-security": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-03-pod-security-d0c5929c.mp4","durationSec":1562.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a2b7970aefc93539","etag":"b1858f7b5cc886b044bba5560fd205ac","kichThuoc":240069911,"giay":1568,"goc":1797520839750,"noiDung":"f64c43f304560481"},
       "parts": [
         {"t":0,"den":104.33,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":104.33,"den":204.56,"ten":"Container không phải máy ảo"},
@@ -7441,7 +7441,7 @@
         {"t":1551.39,"vi":"Bạn bấm làm thực hành chương trình 08 và cụm kind ngay dưới bài giảng nhé. Hẹn gặp bạn ở Bài 8.4 về bảo mật image và admission."}
       ]
     },
-    "k8s-8-4-chuoi-cung-ung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-04-chuoi-cung-ung-1cf53b7b.mp4","durationSec":1690.07,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-8-4-chuoi-cung-ung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/08-bao-mat/08-04-chuoi-cung-ung-1cf53b7b.mp4","durationSec":1690.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8cb9f816e22b63f5","etag":"d7e4f41a574bf522480e5f42cc41132a","kichThuoc":251345272,"giay":1695,"goc":1797523980679,"noiDung":"6f809a2a12d54944"},
       "parts": [
         {"t":0,"den":93.11,"ten":"Ôn bài trước · hôm nay · Bài này mang về gì"},
         {"t":93.11,"den":195.23,"ten":"Ba câu hỏi về một cái ảnh · Cửa nhận nằm ở đâu: admission"},
@@ -7700,7 +7700,7 @@
         {"t":1680.85,"vi":"Học xong bài 8.4 rồi, bạn làm ngay bốn bước thực hành và thử cụm kind ngay dưới video cho chắc tay nhé."}
       ]
     },
-    "k8s-9-1-go-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-01-go-loi-e53b6c91.mp4","durationSec":1728.09,"nguonCau":"srt","nguonPhan":"canh",
+    "k8s-9-1-go-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/kubernetes/09-quan-sat-va-go-loi/09-01-go-loi-e53b6c91.mp4","durationSec":1728.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb2d20e1365a7ade","etag":"0426433eef46a0d5f2b6ff54ccb2938f","kichThuoc":157001883,"giay":1733,"goc":1797377320187,"noiDung":"3886fabda6df88d5"},
       "parts": [
         {"t":0,"den":98.51,"ten":"Ôn bài trước · hôm nay · Đầu bếp mới kẹt ở chặng nào?"},
         {"t":98.51,"den":222.31,"ten":"Sáu chặng của một Pod trong cụm · STATUS không phải phase"},

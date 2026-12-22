@@ -2,7 +2,7 @@
   "courseSlug": "communication-and-in-group-working-skills",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "ssg104-1-1-nhom-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-01-dinh-nghia-nhom-doi-tron-a635a54b.mp4","durationSec":2040.62,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-1-1-nhom-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-01-dinh-nghia-nhom-doi-tron-a635a54b.mp4","durationSec":2040.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83b6f1bfb03d31ff","etag":"0c669d776c5c8f73093d3c1bb7d1d387","kichThuoc":235226554,"giay":2041,"goc":1796484357357,"tron":true,"noiDung":"038fcf165d321928"},
       "parts": [
         {"t":5.1,"den":102.37,"ten":"Phần 1 · Chào bạn · Bài S1.1"},
         {"t":102.37,"den":192.01,"ten":"Phần 1 · Slide 2: bốn nội quy nuôi điểm tham gia"},
@@ -328,7 +328,7 @@
         {"t":2026.74,"vi":"Giờ bạn làm quiz Chương 1 ngay dưới bài để kiểm lại cả ba phần, rồi hẵng sang bài hợp tác nhé."}
       ]
     },
-    "ssg104-2-1-giao-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-01-giao-tiep-phi-ngon-ngu-tron-c4f76326.mp4","durationSec":1222.55,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-2-1-giao-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-01-giao-tiep-phi-ngon-ngu-tron-c4f76326.mp4","durationSec":1222.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"642bae66c45cacdd","etag":"cb12017f7a8db0eb39ae5f41fc1d8b14","kichThuoc":134120671,"giay":1223,"goc":1796488359950,"tron":true,"noiDung":"e1c3f2e9ef9ea2ba"},
       "parts": [
         {"t":5.1,"den":92.63,"ten":"Phần 1 · Chào bạn · Buổi 4 · Slide 1–3: bìa, ba mục tiêu, dàn ý"},
         {"t":92.63,"den":223.16,"ten":"Phần 1 · Slide 4: phi ngôn ngữ là gì"},
@@ -535,7 +535,7 @@
         {"t":1211.53,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-3-1-lanh-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-02-lanh-dao-doi-da-dang-tron-405f9d04.mp4","durationSec":2051.33,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-3-1-lanh-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-02-lanh-dao-doi-da-dang-tron-405f9d04.mp4","durationSec":2051.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c43753bd8d384214","etag":"ed3c625ce24e6f6d0f058345e289a66a","kichThuoc":271984233,"giay":2051,"goc":1796487247591,"tron":true,"noiDung":"a25170d0a5829431"},
       "parts": [
         {"t":5.1,"den":124.22,"ten":"Phần 1 · Chào bạn · Bài 10–11 · Slide 1–3: hai bài trong một bộ slide"},
         {"t":124.22,"den":223.51,"ten":"Phần 1 · Slide 6: lãnh đạo và quản lý không thay nhau được"},
@@ -874,7 +874,7 @@
         {"t":2040.41,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-4-1-xung-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-03-xung-dot-thuong-luong-tron-89660a32.mp4","durationSec":1538.03,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-4-1-xung-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-03-xung-dot-thuong-luong-tron-89660a32.mp4","durationSec":1538.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"502f7d0c85097386","etag":"b845827cb85ac81b6a9323490acbdea0","kichThuoc":204333573,"giay":1538,"goc":1796487651407,"tron":true,"noiDung":"561a99ce6fd3fd41"},
       "parts": [
         {"t":5.1,"den":151.76,"ten":"Phần 1 · Chào bạn · Bài 12"},
         {"t":151.76,"den":280.14,"ten":"Phần 1 · Slide 4: mặt tích cực, đường chữ U ngược"},
@@ -1127,7 +1127,7 @@
         {"t":1521.44,"vi":"Tuần này, hãy cùng nhóm làm một bảng chia việc có ghi rõ thế nào là xong. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-5-1-thuyet-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-02-thuyet-trinh-thuyet-phuc-tron-4460051e.mp4","durationSec":1239.64,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-5-1-thuyet-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-02-thuyet-trinh-thuyet-phuc-tron-4460051e.mp4","durationSec":1239.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1e980fdaf1028a47","etag":"c288f0c9c06b93f35175f51781ab4a75","kichThuoc":128960606,"giay":1240,"goc":1796488814851,"tron":true,"noiDung":"5f04e502a41fcc97"},
       "parts": [
         {"t":5.1,"den":98.81,"ten":"Phần 1 · Chào bạn · Bài 15 · Slide 1–3: bìa, dàn ý, năm mục tiêu"},
         {"t":98.81,"den":210.85,"ten":"Phần 1 · Slide 4: thuyết phục là gì"},
@@ -1340,7 +1340,7 @@
         {"t":1222.54,"vi":"Giờ hãy viết, đếm từ, và nói thành tiếng elevator speech của bạn trong ba mươi giây. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-6-1-viet-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-03-cuoc-hop-tron-118b1381.mp4","durationSec":1193.81,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-6-1-viet-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-03-cuoc-hop-tron-118b1381.mp4","durationSec":1193.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3fffafa77d8234eb","etag":"1d4e19ba9e14012622570163f63bcc4a","kichThuoc":149563364,"giay":1194,"goc":1796489350693,"tron":true,"noiDung":"9ceda9d707bea258"},
       "parts": [
         {"t":5.1,"den":85.49,"ten":"Phần 1 · Chào bạn · Bài 16 · Slide 1–3: bìa, dàn ý, ba mục tiêu"},
         {"t":85.49,"den":189.73,"ten":"Phần 1 · Slide 4: cuộc họp là gì · Slide 5: trước cuộc họp"},
@@ -1566,7 +1566,7 @@
         {"t":1182.69,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b1-l1-nhom-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-01-dinh-nghia-nhom-doi-tron-a635a54b.mp4","durationSec":2040.62,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b1-l1-nhom-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-01-dinh-nghia-nhom-doi-tron-a635a54b.mp4","durationSec":2040.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83b6f1bfb03d31ff","etag":"0c669d776c5c8f73093d3c1bb7d1d387","kichThuoc":235226554,"giay":2041,"goc":1796484357357,"tron":true,"noiDung":"038fcf165d321928"},
       "parts": [
         {"t":5.1,"den":102.37,"ten":"Phần 1 · Chào bạn · Bài S1.1"},
         {"t":102.37,"den":192.01,"ten":"Phần 1 · Slide 2: bốn nội quy nuôi điểm tham gia"},
@@ -1892,7 +1892,7 @@
         {"t":2026.74,"vi":"Giờ bạn làm quiz Chương 1 ngay dưới bài để kiểm lại cả ba phần, rồi hẵng sang bài hợp tác nhé."}
       ]
     },
-    "ssg104-b1-l2-hop-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-02-hop-tac-703b0461.mp4","durationSec":649.69,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b1-l2-hop-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-02-hop-tac-703b0461.mp4","durationSec":649.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a98e0de4cb6b469","etag":"064d6dda93d0502c783063f63f827a3d","kichThuoc":73935162,"giay":655,"goc":1796613607815,"noiDung":"4654ae9438f0761d"},
       "parts": [
         {"t":0,"den":82.03,"ten":"Chào bạn · Bài S1.2 · Slide 1–2: hợp tác là gì"},
         {"t":82.03,"den":192.65,"ten":"Slide 3–4: thế lưỡng nan của người tù, luật chơi"},
@@ -2006,7 +2006,7 @@
         {"t":638.86,"vi":"Giờ bạn vào nhóm chat, mỗi người viết một câu cam kết cho phần việc tuần này, có hạn chót rõ ràng, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "ssg104-b1-l3-tam-ly-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-03-tam-ly-hoc-nhom-tron-721651b5.mp4","durationSec":1319.06,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b1-l3-tam-ly-nhom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-03-tam-ly-hoc-nhom-tron-721651b5.mp4","durationSec":1319.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b2f82072d75176e","etag":"19f0b515ca056ed0ce775a00a8082680","kichThuoc":181648624,"giay":1319,"goc":1796484718388,"tron":true,"noiDung":"b3a8e9f76c09c272"},
       "parts": [
         {"t":5.1,"den":85.32,"ten":"Phần 1 · Chào bạn · Bài S1.3 · Slide 1–3: bốn mục tiêu"},
         {"t":85.32,"den":178.43,"ten":"Phần 1 · Slide 4–5: nhóm tác động lên ta thế nào"},
@@ -2224,7 +2224,7 @@
         {"t":1304.79,"vi":"Giờ bạn cùng nhóm làm activity thảo luận và quiz chương ngay dưới video, rồi hẹn bạn ở bài bốn nhé."}
       ]
     },
-    "ssg104-b1-l4-so-sanh-xa-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-04-so-sanh-xa-hoi-tron-2a0430ea.mp4","durationSec":1481.15,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b1-l4-so-sanh-xa-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/01-buoi-1-tong-quan-nhom-doi/01-04-so-sanh-xa-hoi-tron-2a0430ea.mp4","durationSec":1481.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a888c65123b3a542","etag":"080467952af98cf9b05b56dce91d9ed4","kichThuoc":192295882,"giay":1481,"goc":1796485095940,"tron":true,"noiDung":"d615328f8040ecb5"},
       "parts": [
         {"t":5.1,"den":112.61,"ten":"Phần 1 · Chào bạn · Bài S1.4 · Slide 1–4: mục tiêu và định nghĩa"},
         {"t":112.61,"den":192.4,"ten":"Phần 1 · Slide 5–6: quảng cáo và sự tương đồng"},
@@ -2457,7 +2457,7 @@
         {"t":1465.36,"vi":"Giờ bạn làm activity và quiz chương ngay dưới video, rồi hẹn bạn ở Buổi 2: lối tư duy và tư duy sáng tạo."}
       ]
     },
-    "ssg104-b2-l5-6-tu-duy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-01-loi-tu-duy-sang-tao-tron-6e4eec46.mp4","durationSec":1891.44,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b2-l5-6-tu-duy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-01-loi-tu-duy-sang-tao-tron-6e4eec46.mp4","durationSec":1891.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"317b984637fb3c4e","etag":"3c77b7ce4258bf4b3c70e9d7ebcea01a","kichThuoc":256168656,"giay":1891,"goc":1796485379761,"tron":true,"noiDung":"764a8cf4cfd9a876"},
       "parts": [
         {"t":5.1,"den":89.59,"ten":"Phần 1 · Chào bạn · Buổi 2 · Slide 1–3: hai chủ đề, năm mục tiêu"},
         {"t":89.59,"den":218.98,"ten":"Phần 1 · Slide 4–6: suy nghĩ là gì"},
@@ -2766,7 +2766,7 @@
         {"t":1876.22,"vi":"Giờ nhóm bạn chạy Activity sáng kiến xã hội bằng bảy quy tắc và năm bước ấy, rồi làm quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b2-l7-de-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-02-de-xuat-kinh-doanh-tron-cb110a6d.mp4","durationSec":1485.44,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b2-l7-de-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-02-de-xuat-kinh-doanh-tron-cb110a6d.mp4","durationSec":1485.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96832e5b6f18e134","etag":"6a1036432fb1351bdd94c1eb6d6349c8","kichThuoc":186328335,"giay":1485,"goc":1796485827033,"tron":true,"noiDung":"abed55702d79dbb7"},
       "parts": [
         {"t":5.1,"den":102.48,"ten":"Phần 1 · Chào bạn · Bài S2.7 · Slide 1–3: đề xuất kinh doanh là gì"},
         {"t":102.48,"den":180.51,"ten":"Phần 1 · Slide 4–5: bốn thành phần và ý tưởng"},
@@ -3020,7 +3020,7 @@
         {"t":1474.62,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b2-l7-de-xuat-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-03-de-xuat-kinh-doanh-tiep-f00bd547.mp4","durationSec":1032.42,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b2-l7-de-xuat-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-03-de-xuat-kinh-doanh-tiep-f00bd547.mp4","durationSec":1032.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"63b5aba2da9bfd45","etag":"d37239f8fa3b313f2c7ec2b7b37de9a3","kichThuoc":127053389,"giay":1038,"goc":1796409466692,"noiDung":"e24335d8c372da83"},
       "parts": [
         {"t":0,"den":86.39,"ten":"Chào bạn · Bài S2.7 (tiếp) · Slide 1–2: mục bảy, tiến độ"},
         {"t":86.39,"den":246.18,"ten":"Slide 3: mẫu tiến độ theo mốc"},
@@ -3203,7 +3203,7 @@
         {"t":1026.59,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b2-l8-phan-bien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-04-tu-duy-phan-bien-tron-a0cfdad4.mp4","durationSec":1456.24,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b2-l8-phan-bien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/02-buoi-2-tu-duy-phan-tich/02-04-tu-duy-phan-bien-tron-a0cfdad4.mp4","durationSec":1456.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"894d16004c347f74","etag":"1a6edbc904bcf68a3ec35d2768c4ef96","kichThuoc":181969576,"giay":1456,"goc":1796486443213,"tron":true,"noiDung":"3ca7e0484f4960e2"},
       "parts": [
         {"t":5.1,"den":114.12,"ten":"Phần 1 · Chào bạn · Bài S2.8 · Slide 1–3: mở bài và lời trích"},
         {"t":114.12,"den":189.52,"ten":"Phần 1 · Slide 5: tư duy phản biện là gì"},
@@ -3451,7 +3451,7 @@
         {"t":1445.23,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b3-l10-11-lanh-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-02-lanh-dao-doi-da-dang-tron-405f9d04.mp4","durationSec":2051.33,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b3-l10-11-lanh-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-02-lanh-dao-doi-da-dang-tron-405f9d04.mp4","durationSec":2051.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c43753bd8d384214","etag":"ed3c625ce24e6f6d0f058345e289a66a","kichThuoc":271984233,"giay":2051,"goc":1796487247591,"tron":true,"noiDung":"a25170d0a5829431"},
       "parts": [
         {"t":5.1,"den":124.22,"ten":"Phần 1 · Chào bạn · Bài 10–11 · Slide 1–3: hai bài trong một bộ slide"},
         {"t":124.22,"den":223.51,"ten":"Phần 1 · Slide 6: lãnh đạo và quản lý không thay nhau được"},
@@ -3790,7 +3790,7 @@
         {"t":2040.41,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b3-l12-xung-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-03-xung-dot-thuong-luong-tron-89660a32.mp4","durationSec":1538.03,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b3-l12-xung-dot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-03-xung-dot-thuong-luong-tron-89660a32.mp4","durationSec":1538.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"502f7d0c85097386","etag":"b845827cb85ac81b6a9323490acbdea0","kichThuoc":204333573,"giay":1538,"goc":1796487651407,"tron":true,"noiDung":"561a99ce6fd3fd41"},
       "parts": [
         {"t":5.1,"den":151.76,"ten":"Phần 1 · Chào bạn · Bài 12"},
         {"t":151.76,"den":280.14,"ten":"Phần 1 · Slide 4: mặt tích cực, đường chữ U ngược"},
@@ -4043,7 +4043,7 @@
         {"t":1521.44,"vi":"Tuần này, hãy cùng nhóm làm một bảng chia việc có ghi rõ thế nào là xong. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b3-l13-cang-thang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-04-cang-thang-trong-nhom-tron-a44df800.mp4","durationSec":1195.86,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b3-l13-cang-thang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-04-cang-thang-trong-nhom-tron-a44df800.mp4","durationSec":1195.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4da4354a48d74228","etag":"fbad0005990c8afa6af2896c992bbefe","kichThuoc":184240019,"giay":1196,"goc":1796487961411,"tron":true,"noiDung":"ae03d496294e3505"},
       "parts": [
         {"t":5.1,"den":92.6,"ten":"Phần 1 · Chào bạn · Bài 13 · Slide 1–2: bìa và ba mục tiêu"},
         {"t":92.6,"den":180.83,"ten":"Phần 1 · Slide 3: câu của Marilu Henner, hai đòn bẩy"},
@@ -4242,7 +4242,7 @@
         {"t":1179.51,"vi":"Tuần này, chọn hai cách hợp với lối sống của bạn và làm đều một tuần. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b3-l9-quyen-luc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-01-quyen-luc-trong-nhom-tron-7aa5775b.mp4","durationSec":1790.98,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b3-l9-quyen-luc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/03-buoi-3-ly-thuyet-nhom-doi/03-01-quyen-luc-trong-nhom-tron-7aa5775b.mp4","durationSec":1790.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1dc35d5f506d4bac","etag":"6aa8af77f188c2a42ab15d7cd40b3110","kichThuoc":216334278,"giay":1791,"goc":1796486863274,"tron":true,"noiDung":"8a8277f1f904f7ee"},
       "parts": [
         {"t":5.1,"den":87.28,"ten":"Phần 1 · Chào bạn · Buổi 3 · Bài 9"},
         {"t":87.28,"den":197.66,"ten":"Phần 1 · Slide 3–4: bảy mục tiêu"},
@@ -4563,7 +4563,7 @@
         {"t":1779.94,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b4-l14-phi-ngon-ngu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-01-giao-tiep-phi-ngon-ngu-tron-c4f76326.mp4","durationSec":1222.55,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b4-l14-phi-ngon-ngu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-01-giao-tiep-phi-ngon-ngu-tron-c4f76326.mp4","durationSec":1222.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"642bae66c45cacdd","etag":"cb12017f7a8db0eb39ae5f41fc1d8b14","kichThuoc":134120671,"giay":1223,"goc":1796488359950,"tron":true,"noiDung":"e1c3f2e9ef9ea2ba"},
       "parts": [
         {"t":5.1,"den":92.63,"ten":"Phần 1 · Chào bạn · Buổi 4 · Slide 1–3: bìa, ba mục tiêu, dàn ý"},
         {"t":92.63,"den":223.16,"ten":"Phần 1 · Slide 4: phi ngôn ngữ là gì"},
@@ -4770,7 +4770,7 @@
         {"t":1211.53,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b4-l15-thuyet-phuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-02-thuyet-trinh-thuyet-phuc-tron-4460051e.mp4","durationSec":1239.64,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b4-l15-thuyet-phuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-02-thuyet-trinh-thuyet-phuc-tron-4460051e.mp4","durationSec":1239.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1e980fdaf1028a47","etag":"c288f0c9c06b93f35175f51781ab4a75","kichThuoc":128960606,"giay":1240,"goc":1796488814851,"tron":true,"noiDung":"5f04e502a41fcc97"},
       "parts": [
         {"t":5.1,"den":98.81,"ten":"Phần 1 · Chào bạn · Bài 15 · Slide 1–3: bìa, dàn ý, năm mục tiêu"},
         {"t":98.81,"den":210.85,"ten":"Phần 1 · Slide 4: thuyết phục là gì"},
@@ -4983,7 +4983,7 @@
         {"t":1222.54,"vi":"Giờ hãy viết, đếm từ, và nói thành tiếng elevator speech của bạn trong ba mươi giây. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b4-l16-cuoc-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-03-cuoc-hop-tron-118b1381.mp4","durationSec":1193.81,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b4-l16-cuoc-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-03-cuoc-hop-tron-118b1381.mp4","durationSec":1193.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3fffafa77d8234eb","etag":"1d4e19ba9e14012622570163f63bcc4a","kichThuoc":149563364,"giay":1194,"goc":1796489350693,"tron":true,"noiDung":"9ceda9d707bea258"},
       "parts": [
         {"t":5.1,"den":85.49,"ten":"Phần 1 · Chào bạn · Bài 16 · Slide 1–3: bìa, dàn ý, ba mục tiêu"},
         {"t":85.49,"den":189.73,"ten":"Phần 1 · Slide 4: cuộc họp là gì · Slide 5: trước cuộc họp"},
@@ -5209,7 +5209,7 @@
         {"t":1182.69,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b4-l17-viet-chuyen-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-04-viet-chuyen-nghiep-tron-97b2e53d.mp4","durationSec":1152.83,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b4-l17-viet-chuyen-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-04-viet-chuyen-nghiep-tron-97b2e53d.mp4","durationSec":1152.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b67bfcd0591a7481","etag":"4fb56a8e8eec1087639cf0a8ae2a5c45","kichThuoc":140278537,"giay":1153,"goc":1796489829620,"tron":true,"noiDung":"615cc48f7cf5b513"},
       "parts": [
         {"t":5.1,"den":96.7,"ten":"Phần 1 · Chào bạn · Bài 17 · Slide 1–3: bìa, dàn ý, năm mục tiêu"},
         {"t":96.7,"den":204.03,"ten":"Phần 1 · Slide 4: mở đầu · Slide 5: nghĩ rồi mới viết"},
@@ -5420,7 +5420,7 @@
         {"t":1141.78,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b4-l18-email-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-05-email-thu-tron-8a86c95d.mp4","durationSec":975.04,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b4-l18-email-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-05-email-thu-tron-8a86c95d.mp4","durationSec":975.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2796dca297603634","etag":"11a6310201a8b16c043a331bd99bc481","kichThuoc":99431030,"giay":975,"goc":1796492954989,"tron":true,"noiDung":"c706ec15e5275dbe"},
       "parts": [
         {"t":5.1,"den":93.41,"ten":"Phần 1 · Chào bạn · Bài 18 · Slide 1–3: bìa, ba mục tiêu, email"},
         {"t":93.41,"den":182.55,"ten":"Phần 1 · Slide 4–5: quy tắc một, lời chào"},
@@ -5589,7 +5589,7 @@
         {"t":957.69,"vi":"Trước khi viết, hỏi người đọc ở bên trong hay bên ngoài, rồi chọn memo hay thư. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b4-l19-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-06-bao-cao-5f893410.mp4","durationSec":623.6,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b4-l19-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/04-buoi-4-nhom-doi-hanh-dong/04-06-bao-cao-5f893410.mp4","durationSec":623.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25013c806e808a29","etag":"e29960dde82b00c506f6c7a8d51864ef","kichThuoc":71865725,"giay":629,"goc":1796413368263,"noiDung":"393b4ce7ac11ffcb"},
       "parts": [
         {"t":0,"den":104.29,"ten":"Chào bạn · Bài 19 · Slide 1–3: bìa, dàn ý, ba mục tiêu"},
         {"t":104.29,"den":209.98,"ten":"Slide 5: cỡ và chức năng của báo cáo"},
@@ -5709,7 +5709,7 @@
         {"t":618.1,"vi":"Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b5-l20-nghe-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-01-phat-trien-nghe-nghiep-634957f7.mp4","durationSec":820.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ssg104-b5-l20-nghe-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-01-phat-trien-nghe-nghiep-634957f7.mp4","durationSec":820.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"51990384ce84b63c","etag":"d9662880375f02a9998e200b524511c6","kichThuoc":81549974,"giay":825,"goc":1796465428686,"noiDung":"4c7b9ceb5a2e4fbc"},
       "parts": [
         {"t":0,"den":100.01,"ten":"Chào bạn · Bài 20 · Slide 1–3: bìa, hai mục tiêu, câu mở đầu"},
         {"t":100,"den":208.22,"ten":"Slide 4: phát triển nghề nghiệp là gì"},
@@ -5816,7 +5816,7 @@
         {"t":809.23,"vi":"Trước bài CV, hãy viết ra năm thứ về bản thân ở slide chín. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b5-l21-22-cv": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-02-cv-thu-xin-viec-tron-5ce30f20.mp4","durationSec":1568.34,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b5-l21-22-cv": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-02-cv-thu-xin-viec-tron-5ce30f20.mp4","durationSec":1568.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e7459e561ddfb4d7","etag":"cc6ac37e274c3da7b5ed40559c938e34","kichThuoc":197720607,"giay":1568,"goc":1796493428145,"tron":true,"noiDung":"78aee00e28e5d8b2"},
       "parts": [
         {"t":5.1,"den":83.18,"ten":"Phần 1 · Chào bạn · Bài 21–22 · Slide 1–3: bìa, bốn mục tiêu, dàn ý"},
         {"t":83.18,"den":167.12,"ten":"Phần 1 · Slide 4–5: câu mở đầu và phân mục CV · Slide 6: CV là gì"},
@@ -6100,7 +6100,7 @@
         {"t":1555.03,"vi":"Giờ thì viết nháp lá thư của bạn, rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-b5-l23-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-03-chuan-bi-phong-van-tron-5b2308b2.mp4","durationSec":1101.27,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-b5-l23-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-03-chuan-bi-phong-van-tron-5b2308b2.mp4","durationSec":1101.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"621bbcf538d7b367","etag":"84050c8cef13c5f8bd6eb7d77fe4adcf","kichThuoc":124864237,"giay":1101,"goc":1796494029873,"tron":true,"noiDung":"9bc4bc835d40abeb"},
       "parts": [
         {"t":5.1,"den":83.69,"ten":"Phần 1 · Chào bạn · Bài 23 · Slide 1–3: bìa, dàn ý, ba mục tiêu"},
         {"t":83.69,"den":175.97,"ten":"Phần 1 · Slide 4: câu của Arthur Ashe"},
@@ -6305,7 +6305,7 @@
         {"t":1083.71,"vi":"Môn SSG104 khép lại ở đây. Hãy luyện chín câu ở slide mười sáu với bạn cùng nhóm, rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14dea3cb8b28e966","etag":"217103c49a6d67a27cc1a237e1f1ed59","kichThuoc":41765751,"giay":613,"goc":1796279194223,"noiDung":"27e6ba23866bf742"},
       "parts": [
         {"t":0,"den":121.45,"ten":"Chào bạn · SSG104"},
         {"t":121.45,"den":211.84,"ten":"Bản đồ môn: ba cụm, sáu chủ đề và phần nghề nghiệp"},
@@ -6400,7 +6400,7 @@
         {"t":596.46,"vi":"Giờ bạn lập nhóm chat với các bạn cùng nhóm, thống nhất một công cụ chia việc như Trello, rồi hẵng sang bài đầu tiên của Buổi 1 nhé."}
       ]
     },
-    "ssg104-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14dea3cb8b28e966","etag":"217103c49a6d67a27cc1a237e1f1ed59","kichThuoc":41765751,"giay":613,"goc":1796279194223,"noiDung":"27e6ba23866bf742"},
       "parts": [
         {"t":0,"den":121.45,"ten":"Chào bạn · SSG104"},
         {"t":121.45,"den":211.84,"ten":"Bản đồ môn: ba cụm, sáu chủ đề và phần nghề nghiệp"},
@@ -6495,7 +6495,7 @@
         {"t":596.46,"vi":"Giờ bạn lập nhóm chat với các bạn cùng nhóm, thống nhất một công cụ chia việc như Trello, rồi hẵng sang bài đầu tiên của Buổi 1 nhé."}
       ]
     },
-    "ssg104-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14dea3cb8b28e966","etag":"217103c49a6d67a27cc1a237e1f1ed59","kichThuoc":41765751,"giay":613,"goc":1796279194223,"noiDung":"27e6ba23866bf742"},
       "parts": [
         {"t":0,"den":121.45,"ten":"Chào bạn · SSG104"},
         {"t":121.45,"den":211.84,"ten":"Bản đồ môn: ba cụm, sáu chủ đề và phần nghề nghiệp"},
@@ -6590,7 +6590,7 @@
         {"t":596.46,"vi":"Giờ bạn lập nhóm chat với các bạn cùng nhóm, thống nhất một công cụ chia việc như Trello, rồi hẵng sang bài đầu tiên của Buổi 1 nhé."}
       ]
     },
-    "ssg104-n1-1-nghe-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-01-phat-trien-nghe-nghiep-634957f7.mp4","durationSec":820.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ssg104-n1-1-nghe-nghiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/05-buoi-5-kham-pha-nghe-nghiep/05-01-phat-trien-nghe-nghiep-634957f7.mp4","durationSec":820.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"51990384ce84b63c","etag":"d9662880375f02a9998e200b524511c6","kichThuoc":81549974,"giay":825,"goc":1796465428686,"noiDung":"4c7b9ceb5a2e4fbc"},
       "parts": [
         {"t":0,"den":100.01,"ten":"Chào bạn · Bài 20 · Slide 1–3: bìa, hai mục tiêu, câu mở đầu"},
         {"t":100,"den":208.22,"ten":"Slide 4: phát triển nghề nghiệp là gì"},
@@ -6697,7 +6697,7 @@
         {"t":809.23,"vi":"Trước bài CV, hãy viết ra năm thứ về bản thân ở slide chín. Rồi làm activity và quiz chương ngay dưới video nhé."}
       ]
     },
-    "ssg104-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh",
+    "ssg104-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/communication-and-in-group-working-skills/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-mon-hoc-51780f02.mp4","durationSec":607.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14dea3cb8b28e966","etag":"217103c49a6d67a27cc1a237e1f1ed59","kichThuoc":41765751,"giay":613,"goc":1796279194223,"noiDung":"27e6ba23866bf742"},
       "parts": [
         {"t":0,"den":121.45,"ten":"Chào bạn · SSG104"},
         {"t":121.45,"den":211.84,"ten":"Bản đồ môn: ba cụm, sáu chủ đề và phần nghề nghiệp"},

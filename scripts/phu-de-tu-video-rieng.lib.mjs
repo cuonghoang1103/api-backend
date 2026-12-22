@@ -9,6 +9,8 @@
  *   • `phude.vi.srt` — dự phòng khi không có/không khớp `thoigian.json` (chỉ có câu, không có phần).
  */
 
+import { khopCauVoiSrt } from './phu-de-van-tay.lib.mjs';
+
 const tron2 = (x) => Math.round(Number(x) * 100) / 100;
 const gon = (s) => String(s ?? '').replace(/\s+/g, ' ').trim();
 
@@ -180,6 +182,13 @@ export function dungMuc({ thongTin, srt, phan }) {
        thời lượng THẬT của tệp (ffprobe, `thoiLuongVideo`) như `xuat/ghep-phan.mts` làm; thiếu thì lùi về con số kia. */
     lech += Number(p.thoiLuongVideo) || Number(p.thoiLuongGiay) || Number(p.thoiGian?.tong) || 0;
   });
+
+  /* Tổng thời lượng + câu đầu khớp vẫn chưa đủ: hai bản đọc cùng lời có thể dài bằng nhau tới từng phần mười giây mà mốc ở giữa
+     trôi 2 giây (ctw-06, 22/12/2026). So MỌI câu với SRT đã kèm video. */
+  if (dung && cues.length && srtCau.length) {
+    const k = khopCauVoiSrt(cues, srtCau);
+    if (!k.khop) { canhBao.push(`thoigian.json không phải của video này: ${k.lyDo}`); dung = false; parts = []; }
+  }
 
   let nguonCau = 'thoigian';
   if (!dung || !cues.length) {

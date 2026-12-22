@@ -2,7 +2,7 @@
   "courseSlug": "react",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "rx-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-03-slide-muc-0-ef8fa539.mp4","durationSec":1014.77,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-03-slide-muc-0-ef8fa539.mp4","durationSec":1014.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c6c4cc7c1cafe5fb","etag":"8ca1b388fbb464cc304bd10e3b835e15","kichThuoc":163343779,"giay":1020,"goc":1795009938516,"noiDung":"af555164be3340a4"},
       "parts": [
         {"t":0,"den":181.88,"ten":"Mở đầu · bài này học gì"},
         {"t":181.88,"den":353.57,"ten":"Class component thành function component cộng hook"},
@@ -189,7 +189,7 @@
         {"t":1011.34,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-04-cai-dat-vite-typescript-f1170005.mp4","durationSec":1341.97,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-04-cai-dat-vite-typescript-f1170005.mp4","durationSec":1341.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aa4e50e6f6aa9651","etag":"9fc3161a64de0204f178a4abff812e52","kichThuoc":134950450,"giay":1347,"goc":1796232723951,"noiDung":"18fed20bb73f82c6"},
       "parts": [
         {"t":0,"den":104.98,"ten":"Ôn nhanh · hôm nay"},
         {"t":104.98,"den":214.66,"ten":"Slide: npm create vite, hai câu hỏi"},
@@ -407,7 +407,7 @@
         {"t":1331.89,"vi":"Bài sau, 0.2: JSX giải thích cho rõ, nó biến thành gì, và cái gì thật sự hiện lên màn hình."}
       ]
     },
-    "rx-0-2-jsx": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-05-jsx-giai-thich-cho-ro-3e6e7973.mp4","durationSec":1180.16,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-0-2-jsx": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-05-jsx-giai-thich-cho-ro-3e6e7973.mp4","durationSec":1180.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"113673d8742944cf","etag":"8cd22642f89493b5c02161290fd108fe","kichThuoc":123150427,"giay":1185,"goc":1796398943427,"noiDung":"c305ddd33bfb81e1"},
       "parts": [
         {"t":0,"den":99.08,"ten":"Ôn nhanh · hôm nay · Ba cái bẫy JSX của người mới"},
         {"t":99.08,"den":215.61,"ten":"Chạy thật: tsc dịch JSX ra gì · Chạy thật: runtime cổ điển"},
@@ -601,7 +601,7 @@
         {"t":1171.74,"vi":"Bài sau, 0.3: JavaScript bạn cần cho React, chạy thật trên danh sách bác sĩ."}
       ]
     },
-    "rx-0-3-js-cho-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-06-javascript-cho-react-92e50f3f.mp4","durationSec":1219.85,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-0-3-js-cho-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-06-javascript-cho-react-92e50f3f.mp4","durationSec":1219.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ab457540f6377ee7","etag":"2a828a0cb5800b3f76b5f37f121e3684","kichThuoc":133180524,"giay":1225,"goc":1796399138162,"noiDung":"58a2aa1c42e585b3"},
       "parts": [
         {"t":0,"den":132.74,"ten":"Ôn nhanh · hôm nay · React khó, hay JavaScript khó?"},
         {"t":132.74,"den":227.03,"ten":"Slide: destructuring và spread · Chạy thật: destructuring"},
@@ -795,7 +795,7 @@
         {"t":1208.11,"vi":"Chương 1 bắt đầu từ chính dự án đó: bài 1.1, component là hàm, đặt tên, mỗi tệp một component, và giữ cho thuần khiết."}
       ]
     },
-    "rx-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-01-bat-dau-tai-day-react-la-gi-46aa1c48.mp4","durationSec":1206.9,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-01-bat-dau-tai-day-react-la-gi-46aa1c48.mp4","durationSec":1206.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fed14eefc42a3132","etag":"acddb4e5dcce160f893f6b27ef65f138","kichThuoc":122577326,"giay":1212,"goc":1796235183206,"noiDung":"db25d958f71e4055"},
       "parts": [
         {"t":0,"den":90.34,"ten":"Chào bạn · khoá React · Tự sửa trang thì quên một bước"},
         {"t":90.34,"den":179.77,"ten":"Mô phỏng: giao diện là hàm của dữ liệu"},
@@ -986,7 +986,7 @@
         {"t":1195.75,"vi":"Bài sau, Bắt đầu tại đây phần hai: mình chạy thật một trang không cấu trúc để thấy nó sai ở đâu, rồi bàn cách học không kiệt sức."}
       ]
     },
-    "rx-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-02-bat-dau-tai-day-khong-cau-truc-9bacb241.mp4","durationSec":985.9,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/00-vi-sao-react/00-02-bat-dau-tai-day-khong-cau-truc-9bacb241.mp4","durationSec":985.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6fd417748094217","etag":"b14bed4b8cfdb42405c811d3b1f076cf","kichThuoc":100615100,"giay":991,"goc":1796398111905,"noiDung":"a5c1bc9ddafa223c"},
       "parts": [
         {"t":0,"den":82.91,"ten":"Ôn nhanh · hôm nay · Tuần 1: bạn A viết nút Đặt"},
         {"t":82.91,"den":162.31,"ten":"Tuần 3: bạn B thêm nút Huỷ"},
@@ -1152,7 +1152,7 @@
         {"t":975.76,"vi":"Bài sau, 0.1: mình cài đặt thật dự án bằng Vite và TypeScript, và đo so với Create React App."}
       ]
     },
-    "rx-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-01-slide-chuong-1-796c6025.mp4","durationSec":839.1,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-01-slide-chuong-1-796c6025.mp4","durationSec":839.1,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"277eadef6d5b5c71","etag":"b587328377dd6fc0874f041adea2c886","kichThuoc":144126838,"giay":844,"goc":1795011049115,"noiDung":"e0f707b8f94fc74e"},
       "parts": [
         {"t":0,"den":179.83,"ten":"Mở đầu · bài này học gì"},
         {"t":179.83,"den":336.15,"ten":"Trong StrictMode, mỗi component bị gọi hai lần,…"},
@@ -1320,7 +1320,7 @@
         {"t":835.72,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-1-1-component": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-02-component-la-ham-1452e13a.mp4","durationSec":1101.69,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-1-1-component": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-02-component-la-ham-1452e13a.mp4","durationSec":1101.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"65dfd3f65b8acc39","etag":"4bf47ceb9c9e1e31ed0675198e9d0512","kichThuoc":112017841,"giay":1107,"goc":1796403269583,"noiDung":"ebca2b9b7ff7a299"},
       "parts": [
         {"t":0,"den":103.96,"ten":"Ôn nhanh · hôm nay"},
         {"t":103.96,"den":200.88,"ten":"Chạy thật: tách Header ra tệp riêng"},
@@ -1500,7 +1500,7 @@
         {"t":1091.05,"vi":"Bài sau, 1.2: props và kiểu TypeScript của chúng, truyền dữ liệu xuống, children, và props chỉ đọc."}
       ]
     },
-    "rx-1-2-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-03-props-va-kieu-97e177a7.mp4","durationSec":1069.85,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-1-2-props": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-03-props-va-kieu-97e177a7.mp4","durationSec":1069.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a5294be7d1aa616","etag":"88c7a52a5a3b359bfb724fb96507028f","kichThuoc":116840204,"giay":1075,"goc":1796238542703,"noiDung":"430068edde12a591"},
       "parts": [
         {"t":0,"den":101.41,"ten":"Ôn nhanh · hôm nay · Mô phỏng: props chảy một chiều"},
         {"t":101.41,"den":184,"ten":"Slide: props là MỘT object cha đưa xuống con"},
@@ -1695,7 +1695,7 @@
         {"t":1061.51,"vi":"Bài sau, 1.3: vẽ danh sách bằng map, và vì sao mỗi phần tử cần một key."}
       ]
     },
-    "rx-1-3-danh-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-04-danh-sach-va-key-3560e2c3.mp4","durationSec":939.96,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-1-3-danh-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-04-danh-sach-va-key-3560e2c3.mp4","durationSec":939.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"05968e411c113d3d","etag":"4253511a2a740745d32ef674301f05c8","kichThuoc":98744849,"giay":945,"goc":1796402336464,"noiDung":"c5745e65708cc6b4"},
       "parts": [
         {"t":0,"den":88.34,"ten":"Ôn nhanh · hôm nay · Móc: ghi chú y tế nằm nhầm dòng"},
         {"t":88.34,"den":169.71,"ten":"Chạy thật: DanhSachBacSi trên trang chủ"},
@@ -1876,7 +1876,7 @@
         {"t":930.88,"vi":"Bài sau, 1.4: từ một bản mock-up tới cây component, chia nhỏ giao diện có phương pháp."}
       ]
     },
-    "rx-1-4-chia-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-05-tu-duy-component-a71d57bf.mp4","durationSec":776.23,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-1-4-chia-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/01-component-va-props/01-05-tu-duy-component-a71d57bf.mp4","durationSec":776.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"af5f31b1178b9f12","etag":"3fd6fd75c8c2225f50e9e716761e1185","kichThuoc":86806283,"giay":781,"goc":1796240717539,"noiDung":"f5810d7e6db57a88"},
       "parts": [
         {"t":0,"den":120.76,"ten":"Ôn nhanh · hôm nay · Slide: từ mock-up, khoanh hộp, đặt tên"},
         {"t":120.76,"den":206.87,"ten":"Slide: cây component trang chủ"},
@@ -2009,7 +2009,7 @@
         {"t":767.68,"vi":"Chương 2: state với useState, để trang chủ bắt đầu phản hồi khi người dùng bấm."}
       ]
     },
-    "rx-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-02-slide-chuong-10-856e24a8.mp4","durationSec":876.78,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-02-slide-chuong-10-856e24a8.mp4","durationSec":876.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5de0a84571c97969","etag":"2017e6484f1d078730f2b68942791d25","kichThuoc":154623842,"giay":882,"goc":1795014079732,"noiDung":"1f92c49daf55eaaa"},
       "parts": [
         {"t":0,"den":183.06,"ten":"Mở đầu · bài này học gì"},
         {"t":183.06,"den":361.28,"ten":"Đi từ trang chi tiết sang"},
@@ -2174,7 +2174,7 @@
         {"t":873.32,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-10-1-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-01-thiet-ke-03c349fb.mp4","durationSec":344.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-10-1-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-01-thiet-ke-03c349fb.mp4","durationSec":344.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"be5d1221f10cfd81","etag":"50a1efc3af32c1e5b02081134a224bf4","kichThuoc":48555460,"giay":350,"goc":1795616216772,"noiDung":"b7a1ba4cd8ae8d88"},
       "parts": [
         {"t":0,"den":102.94,"ten":"Ôn nhanh · hôm nay · Slide: năm bước thiết kế"},
         {"t":102.94,"den":208.42,"ten":"Slide: cây component"},
@@ -2229,7 +2229,7 @@
         {"t":338.28,"vi":"Bài sau, mười chấm hai: dựng tính năng qua bốn mốc."}
       ]
     },
-    "rx-10-2-xay-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-03-xay-dung-50d7c91f.mp4","durationSec":450.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-10-2-xay-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-03-xay-dung-50d7c91f.mp4","durationSec":450.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"12358c0678aa1d89","etag":"a0634e20e784f7cb1ba5928eff9ca892","kichThuoc":60686563,"giay":456,"goc":1795617067417,"noiDung":"8c02ec84fb61c301"},
       "parts": [
         {"t":0,"den":86.13,"ten":"Ôn nhanh · hôm nay · Slide: bốn mốc"},
         {"t":86.13,"den":162.11,"ten":"Slide: mốc 2, useQueries · Mã thật: useLichTuan và một ô"},
@@ -2299,7 +2299,7 @@
         {"t":442.22,"vi":"Bài sau, mười chấm ba: Profiler, khả năng tiếp cận, và test biết cắn."}
       ]
     },
-    "rx-10-3-chat-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-04-chat-luong-e415e445.mp4","durationSec":458.65,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-10-3-chat-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-04-chat-luong-e415e445.mp4","durationSec":458.65,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3665a730949cae3d","etag":"7ed9c4bc761eab2b5a9681612d2818d5","kichThuoc":55883146,"giay":464,"goc":1795624273974,"noiDung":"1b94ab27cd96f929"},
       "parts": [
         {"t":0,"den":95.41,"ten":"Ôn nhanh · hôm nay · Slide: Profiler khi đổi tuần"},
         {"t":95.41,"den":192.19,"ten":"Chạy thật: sau khi sửa"},
@@ -2370,7 +2370,7 @@
         {"t":451.04,"vi":"Bài sau, mười chấm bốn: build, deploy, và rubric tự chấm."}
       ]
     },
-    "rx-10-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-05-tong-ket-dcc108d9.mp4","durationSec":400.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-10-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/10-du-an-giua-khoa/10-05-tong-ket-dcc108d9.mp4","durationSec":400.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e12d05b976100f1f","etag":"3e224ee632cd605b7a78d72688e25a5b","kichThuoc":54388653,"giay":406,"goc":1795624206553,"noiDung":"e61891cd682ed6cd"},
       "parts": [
         {"t":0,"den":82.49,"ten":"Ôn nhanh · hôm nay · Slide: thứ gì vào dist"},
         {"t":82.49,"den":163.94,"ten":"Chạy thật: cùng dist trên năm máy chủ · Slide: nginx đúng"},
@@ -2430,7 +2430,7 @@
         {"t":394.1,"vi":"Hết Chương 10. Chương 11: bên trong React."}
       ]
     },
-    "rx-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-01-slide-chuong-11-adbbde66.mp4","durationSec":886.18,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-01-slide-chuong-11-adbbde66.mp4","durationSec":886.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e3b58fcf821fff20","etag":"88ef793a22b7578fcd8b32330a692c6c","kichThuoc":146076154,"giay":891,"goc":1795523008274,"noiDung":"ea048dfd6fc61430"},
       "parts": [
         {"t":0,"den":181.93,"ten":"Mở đầu · bài này học gì"},
         {"t":181.93,"den":348.67,"ten":"Chỉ đổi className"},
@@ -2605,7 +2605,7 @@
         {"t":882.68,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-11-1-virtual-dom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-02-virtual-dom-2341b3d4.mp4","durationSec":453.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-11-1-virtual-dom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-02-virtual-dom-2341b3d4.mp4","durationSec":453.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"52965a878268e1aa","etag":"fc0ceea0e09fbdd6a65c7216c6482fa6","kichThuoc":61514997,"giay":458,"goc":1795628197456,"noiDung":"a14dd48ec0cab3ee"},
       "parts": [
         {"t":0,"den":92.73,"ten":"Ôn nhanh · hôm nay · Slide: JSX chỉ là một object"},
         {"t":92.73,"den":178.88,"ten":"Mã thật: BangDem và MutationObserver"},
@@ -2673,7 +2673,7 @@
         {"t":446.52,"vi":"Bài sau, mười một chấm hai: key và danh tính component."}
       ]
     },
-    "rx-11-2-key-identity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-03-key-identity-3a363f0c.mp4","durationSec":457.83,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-11-2-key-identity": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-03-key-identity-3a363f0c.mp4","durationSec":457.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"262f975ef1faf667","etag":"1140ae3447849404ef60538d939c6c8a","kichThuoc":65600989,"giay":463,"goc":1795624544862,"noiDung":"a40f8908ab9ce95b"},
       "parts": [
         {"t":0,"den":101.54,"ten":"Mở đầu · bài này học gì"},
         {"t":101.54,"den":225.67,"ten":"Giờ tới ứng dụng thật"},
@@ -2755,7 +2755,7 @@
         {"t":449.79,"vi":"Bài sau, mười một chấm ba: StrictMode, useRef và useLayoutEffect."}
       ]
     },
-    "rx-11-3-strict-mode-ref": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-04-strict-mode-ref-31db3318.mp4","durationSec":857.09,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-11-3-strict-mode-ref": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-04-strict-mode-ref-31db3318.mp4","durationSec":857.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1e4526c40317600e","etag":"f6de0edaab7b8db47f0fb3c276264bec","kichThuoc":105836449,"giay":862,"goc":1795625104719,"noiDung":"c729e36644beca7b"},
       "parts": [
         {"t":0,"den":130.64,"ten":"Mở đầu · bài này học gì"},
         {"t":130.64,"den":258.53,"ten":"Vì sao React cố tình gỡ rồi dựng…"},
@@ -2917,7 +2917,7 @@
         {"t":850.34,"vi":"Bài sau, mười một chấm bốn: portal và error boundary."}
       ]
     },
-    "rx-11-4-portal-error-boundary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-05-portal-error-boundary-d0b88d0b.mp4","durationSec":1074.4,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-11-4-portal-error-boundary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-05-portal-error-boundary-d0b88d0b.mp4","durationSec":1074.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b5d13a5081597372","etag":"9783733b6d4f8a908ac0f32d17ebe1e3","kichThuoc":142515520,"giay":1080,"goc":1795639906958,"noiDung":"0efa447ec6590fad"},
       "parts": [
         {"t":0,"den":180.26,"ten":"Mở đầu · bài này học gì"},
         {"t":180.26,"den":356.2,"ten":"Hộp trong body đọc được ngôn ngữ tiếng…"},
@@ -3132,7 +3132,7 @@
         {"t":1068,"vi":"Bài sau, mười một chấm năm: tự dựng năm nâng cấp bên trong cho ứng dụng đặt lịch."}
       ]
     },
-    "rx-11-5-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-06-du-an-6ecbbf0a.mp4","durationSec":1031.2,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-11-5-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/11-react-ben-trong/11-06-du-an-6ecbbf0a.mp4","durationSec":1031.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b99be2862d1586fc","etag":"064fa681a66eb0ad1dc80aec6733f3f7","kichThuoc":132294273,"giay":1036,"goc":1795640092733,"noiDung":"9f93f71d6fd7bd4b"},
       "parts": [
         {"t":0,"den":180.5,"ten":"Mở đầu · bài này học gì"},
         {"t":180.5,"den":358.04,"ten":"Lỗi bốn trăm lẻ bốn"},
@@ -3326,7 +3326,7 @@
         {"t":1022.47,"vi":"Bài sau, mười hai chấm một, mở Chương mười hai: Suspense cho dữ liệu, và hàm use."}
       ]
     },
-    "rx-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-01-slide-chuong-12-7276e2b5.mp4","durationSec":941.41,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-01-slide-chuong-12-7276e2b5.mp4","durationSec":941.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"019ad8143d4b4a6e","etag":"02684d62f19aacb955990156ec511ec8","kichThuoc":164625581,"giay":947,"goc":1795030872045,"noiDung":"065be8ca8a35337c"},
       "parts": [
         {"t":0,"den":180.43,"ten":"Mở đầu · bài này học gì"},
         {"t":180.43,"den":352.81,"ten":"Khung xương cùng khuôn với hồ sơ thật"},
@@ -3511,7 +3511,7 @@
         {"t":937.96,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-12-1-suspense-use": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-02-suspense-use-690e1622.mp4","durationSec":1123.3,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-12-1-suspense-use": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-02-suspense-use-690e1622.mp4","durationSec":1123.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d37df42928f106b0","etag":"35ce80b125ff29fd4770d2882c28140d","kichThuoc":128509773,"giay":1129,"goc":1795648296791,"noiDung":"569459c22ed311be"},
       "parts": [
         {"t":0,"den":182.37,"ten":"Mở đầu · bài này học gì"},
         {"t":182.37,"den":293.72,"ten":"Hai: mã phía sau dòng đọc dữ liệu…"},
@@ -3725,7 +3725,7 @@
         {"t":1118.13,"vi":"Gõ phím là việc khẩn, danh sách thì chờ được."}
       ]
     },
-    "rx-12-2-transition": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-03-transition-fe478548.mp4","durationSec":1233.31,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-12-2-transition": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-03-transition-fe478548.mp4","durationSec":1233.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fdc869654f5f9f7f","etag":"b7d1232d14302dcb9decdfc2b0f189f2","kichThuoc":142501580,"giay":1239,"goc":1795633319369,"noiDung":"2da59bf49ba0f0d2"},
       "parts": [
         {"t":0,"den":141.06,"ten":"Mở đầu · bài này học gì"},
         {"t":141.06,"den":315.78,"ten":"Trước khi sửa, phải đo được"},
@@ -3960,7 +3960,7 @@
         {"t":1226.91,"vi":"useOptimistic, useActionState, và form action."}
       ]
     },
-    "rx-12-3-actions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-04-actions-57fc226c.mp4","durationSec":1125.7,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-12-3-actions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-04-actions-57fc226c.mp4","durationSec":1125.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ae6bc2b22c8e4b47","etag":"1a4eb33f8edfd00bdb3f93a0aaa3a28d","kichThuoc":137590356,"giay":1131,"goc":1795632918674,"noiDung":"ec565325021ea800"},
       "parts": [
         {"t":0,"den":183.35,"ten":"Mở đầu · bài này học gì"},
         {"t":183.35,"den":360.56,"ten":"DangLuu của useTransition cho ta dòng Đang lưu"},
@@ -4165,7 +4165,7 @@
         {"t":1117.12,"vi":"Bài sau, mười hai chấm bốn: React Compiler cho cả ứng dụng, và Server Components ở mức khái niệm."}
       ]
     },
-    "rx-12-4-compiler-rsc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-05-compiler-rsc-c3718722.mp4","durationSec":1241.05,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-12-4-compiler-rsc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/12-react-19-concurrent/12-05-compiler-rsc-c3718722.mp4","durationSec":1241.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b9faf4b45e5752b3","etag":"29deadc65959f0697d1b549f497ef90b","kichThuoc":140286638,"giay":1246,"goc":1795631345111,"noiDung":"0f052e5a5b9e4339"},
       "parts": [
         {"t":0,"den":179.41,"ten":"Mở đầu · bài này học gì"},
         {"t":179.41,"den":355.59,"ten":"Trước khi tin bản build"},
@@ -4386,7 +4386,7 @@
         {"t":1236.5,"vi":"Mở đầu bằng compound component và hook headless."}
       ]
     },
-    "rx-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-01-slide-chuong-13-379a11b1.mp4","durationSec":954.87,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-01-slide-chuong-13-379a11b1.mp4","durationSec":954.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3bebdbe8f8e3ab00","etag":"a89699941f9acb725ae8b082eb9b0f61","kichThuoc":159258141,"giay":960,"goc":1795018310262,"noiDung":"9976f1ee1ac97598"},
       "parts": [
         {"t":0,"den":184.9,"ten":"Mở đầu · bài này học gì"},
         {"t":184.9,"den":360.38,"ten":"Id lấy từ useId"},
@@ -4568,7 +4568,7 @@
         {"t":951.48,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-13-1-compound-headless": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-02-compound-headless-784bb0a5.mp4","durationSec":1450.34,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-13-1-compound-headless": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-02-compound-headless-784bb0a5.mp4","durationSec":1450.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bf46a5fffb469286","etag":"2c1d99766b24c92a03e83b3e93ada476","kichThuoc":169409296,"giay":1456,"goc":1794859269749,"noiDung":"ec3e1ae7a4c0b937"},
       "parts": [
         {"t":0,"den":180.1,"ten":"Mở đầu · bài này học gì"},
         {"t":180.1,"den":354.11,"ten":"Compound component là một bộ component chia sẻ…"},
@@ -4847,7 +4847,7 @@
         {"t":1441.42,"vi":"Bài sau: custom hook tốt và không tốt, rồi CSS Modules so với Tailwind, đo trên chính ứng dụng này."}
       ]
     },
-    "rx-13-2-hook-styling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-03-hook-styling-04ed4abf.mp4","durationSec":1555.99,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-13-2-hook-styling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-03-hook-styling-04ed4abf.mp4","durationSec":1555.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd657d878823902e","etag":"711bae9318dc424442ff71a4b38e4d76","kichThuoc":170961200,"giay":1561,"goc":1794864789396,"noiDung":"076ed96081b5e2fa"},
       "parts": [
         {"t":0,"den":130.76,"ten":"Mở đầu · bài này học gì"},
         {"t":130.76,"den":242.89,"ten":"Phần tiếp theo cho thấy vì sao"},
@@ -5159,7 +5159,7 @@
         {"t":1552.56,"vi":"Đo, virtualize, rồi đo lại."}
       ]
     },
-    "rx-13-3-danh-sach-dai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-04-danh-sach-dai-dd062974.mp4","durationSec":1574.22,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-13-3-danh-sach-dai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-04-danh-sach-dai-dd062974.mp4","durationSec":1574.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"52e8f1c43d6a2fb0","etag":"00b6acf9e7466cf8c9e3944718070511","kichThuoc":174311211,"giay":1579,"goc":1796293400348,"noiDung":"6a70ed69972675c4"},
       "parts": [
         {"t":0,"den":172.11,"ten":"Mở đầu · bài này học gì"},
         {"t":172.11,"den":349.92,"ten":"Chạy thật trên máy mình, CPU thường trước"},
@@ -5487,7 +5487,7 @@
         {"t":1568.11,"vi":"Bài sau: an toàn với XSS, và đa ngôn ngữ cho ứng dụng phòng khám."}
       ]
     },
-    "rx-13-4-bao-mat-i18n": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-05-bao-mat-i18n-cd0d41e5.mp4","durationSec":1377.23,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-13-4-bao-mat-i18n": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/13-mau-thiet-ke-kien-truc/13-05-bao-mat-i18n-cd0d41e5.mp4","durationSec":1377.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d6cdfd7672a99128","etag":"e3ab87a37069bff6ecce7a336b60abb0","kichThuoc":150489068,"giay":1382,"goc":1796286484648,"noiDung":"71b64243ad2a2c85"},
       "parts": [
         {"t":0,"den":181.4,"ten":"Mở đầu · bài này học gì"},
         {"t":181.4,"den":277.05,"ten":"Chuỗi độc nằm trong cơ sở dữ liệu…"},
@@ -5761,7 +5761,7 @@
         {"t":1371.85,"vi":"Bài sau mở Chương mười bốn: đưa ứng dụng phòng khám lên production."}
       ]
     },
-    "rx-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-01-slide-chuong-14-303440b3.mp4","durationSec":967.84,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-01-slide-chuong-14-303440b3.mp4","durationSec":967.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ab0ed19d6e3870bb","etag":"a47ae81af365e96e2fbf5547e8b37591","kichThuoc":158180916,"giay":973,"goc":1795013535019,"noiDung":"a2774f60a4203028"},
       "parts": [
         {"t":0,"den":183.65,"ten":"Mở đầu · bài này học gì"},
         {"t":183.65,"den":359.58,"ten":"Lần thứ hai và ba dùng token đã…"},
@@ -5933,7 +5933,7 @@
         {"t":960.13,"vi":"Bài kế là 14.1: xác thực. Chúc bạn thi cuối khoá thật tốt."}
       ]
     },
-    "rx-14-1-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-02-xac-thuc-e3356ccc.mp4","durationSec":1995.89,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-14-1-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-02-xac-thuc-e3356ccc.mp4","durationSec":1995.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d8e3a2471afbea98","etag":"3e2e32a9be7c230d9513f0a61b2c5c45","kichThuoc":234837353,"giay":2001,"goc":1794879395264,"noiDung":"965dd6826cd07c11"},
       "parts": [
         {"t":0,"den":118.47,"ten":"Mở đầu · bài này học gì"},
         {"t":118.47,"den":279.63,"ten":"Trước khi định nghĩa, xem một mô phỏng"},
@@ -6329,7 +6329,7 @@
         {"t":1990.53,"vi":"Hết giờ, thử lại có trần, mất mạng, và Idempotency-Key."}
       ]
     },
-    "rx-14-2-api-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-03-api-that-db8edc37.mp4","durationSec":2026.71,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-14-2-api-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-03-api-that-db8edc37.mp4","durationSec":2026.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e71f81cc42207876","etag":"08245def6a7ed714a3467dc1527bef98","kichThuoc":211741207,"giay":2032,"goc":1794885330428,"noiDung":"6deae8c22d4d62c6"},
       "parts": [
         {"t":0,"den":116.81,"ten":"Mở đầu · bài này học gì"},
         {"t":116.81,"den":290.96,"ten":"Trước khi xem mã, xem một mô phỏng"},
@@ -6751,7 +6751,7 @@
         {"t":2016.5,"vi":"Bài sau: build và deploy. Bỏ MSW, ngân sách bundle, header bảo mật, CSP và CI/CD."}
       ]
     },
-    "rx-14-3-build-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-04-build-deploy-41ce3559.mp4","durationSec":1982.95,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-14-3-build-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-04-build-deploy-41ce3559.mp4","durationSec":1982.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2392d40bc503829f","etag":"9868f24acd5ad7f337284d93d48bc7e4","kichThuoc":208818101,"giay":1988,"goc":1794889838391,"noiDung":"dd4dec9204787074"},
       "parts": [
         {"t":0,"den":112.89,"ten":"Mở đầu · bài này học gì"},
         {"t":112.89,"den":290.13,"ten":"Trước khi xem mã, xem một mô phỏng"},
@@ -7148,7 +7148,7 @@
         {"t":1973.75,"vi":"Bài sau, bài cuối của khoá: checklist production, checklist phỏng vấn middle, và mười lăm câu kèm ý trả lời."}
       ]
     },
-    "rx-14-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-05-phong-van-af0aa288.mp4","durationSec":1265.84,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-14-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/14-len-production/14-05-phong-van-af0aa288.mp4","durationSec":1265.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e432f15434f25852","etag":"e8d5caa533a5da780b78b351c4130959","kichThuoc":129337970,"giay":1271,"goc":1794885410787,"noiDung":"9bcdaa90fb0c8341"},
       "parts": [
         {"t":0,"den":102.31,"ten":"Mở đầu · bài này học gì"},
         {"t":102.31,"den":279.68,"ten":"Ví dụ dòng phiên"},
@@ -7399,7 +7399,7 @@
         {"t":1256.53,"vi":"Hết khoá React. Tiếp theo là bài thi cuối khoá: hai mươi câu, ba mươi phút. Chúc bạn phỏng vấn tốt!"}
       ]
     },
-    "rx-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-01-slide-chuong-2-d490202b.mp4","durationSec":873.76,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-01-slide-chuong-2-d490202b.mp4","durationSec":873.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ae50679e99c344f7","etag":"a6bd391b3a5e7bdb96d7e5e1d16ff639","kichThuoc":141023792,"giay":879,"goc":1795013346266,"noiDung":"b5e89916fccc9e2e"},
       "parts": [
         {"t":0,"den":181.5,"ten":"Mở đầu · bài này học gì"},
         {"t":181.5,"den":357.82,"ten":"Đo bằng Profiler"},
@@ -7574,7 +7574,7 @@
         {"t":870.27,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-2-1-use-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-02-use-state-a90cf0c1.mp4","durationSec":766.29,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-2-1-use-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-02-use-state-a90cf0c1.mp4","durationSec":766.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"361884d6c3233cb5","etag":"844aa7baab4972f3e1cb1b239cdcc54c","kichThuoc":82794206,"giay":772,"goc":1796398888371,"noiDung":"64c92620d5ca3fa2"},
       "parts": [
         {"t":0,"den":107.78,"ten":"Ôn nhanh · hôm nay · Slide: vì sao biến thường không đủ"},
         {"t":107.78,"den":196.47,"ten":"Slide: useState đưa cho bạn cái gì"},
@@ -7708,7 +7708,7 @@
         {"t":757.08,"vi":"Bài sau, 2.2: xử lý sự kiện, truyền hàm, nổi bọt, và chặn form tải lại trang."}
       ]
     },
-    "rx-2-2-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-03-su-kien-859d26a6.mp4","durationSec":669.74,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-2-2-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-03-su-kien-859d26a6.mp4","durationSec":669.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"755fd788efc7f673","etag":"75c9b4d6f0c583dbf8e2ee457e5461c1","kichThuoc":72068647,"giay":675,"goc":1796240455793,"noiDung":"df540909ddf95a19"},
       "parts": [
         {"t":0,"den":108.12,"ten":"Ôn nhanh · hôm nay"},
         {"t":108.12,"den":187.4,"ten":"Slide: ba cách viết handler"},
@@ -7829,7 +7829,7 @@
         {"t":662.13,"vi":"Bài sau, 2.3: cập nhật object và mảng trong state mà không sửa thẳng."}
       ]
     },
-    "rx-2-3-object-array": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-04-object-array-adebf48b.mp4","durationSec":761.93,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-2-3-object-array": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-04-object-array-adebf48b.mp4","durationSec":761.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"806a7a926a75593b","etag":"c1c6c7f6d05939e0d8585bb166ace922","kichThuoc":83369124,"giay":767,"goc":1796243544327,"noiDung":"b7c7d2fdacd6614d"},
       "parts": [
         {"t":0,"den":88.83,"ten":"Ôn nhanh · hôm nay"},
         {"t":88.83,"den":200.68,"ten":"Mô phỏng: biến là mũi tên trỏ object · Slide: bóng ma"},
@@ -7969,7 +7969,7 @@
         {"t":753.27,"vi":"Bài sau, 2.4: state nên ở đâu, nâng state lên, và một nguồn sự thật."}
       ]
     },
-    "rx-2-4-dat-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-05-dat-state-ed5e1124.mp4","durationSec":672.2,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-2-4-dat-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-05-dat-state-ed5e1124.mp4","durationSec":672.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7d793e069569330e","etag":"4aa39420897c5469bac3b07e977a1e73","kichThuoc":74729756,"giay":677,"goc":1796245571782,"noiDung":"273ae9b07bf430df"},
       "parts": [
         {"t":0,"den":89.73,"ten":"Ôn nhanh · hôm nay · Slide: anh em cần chung dữ liệu"},
         {"t":89.73,"den":167.55,"ten":"Mô phỏng: nâng state lên · Slide: KhuBacSi giữ bốn mẩu state"},
@@ -8099,7 +8099,7 @@
         {"t":663.34,"vi":"Bài sau, 2.5: dựng trọn màn hình bác sĩ, lọc, tìm, chi tiết và yêu thích."}
       ]
     },
-    "rx-2-5-man-hinh-bac-si": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-06-man-hinh-bac-si-ed1a92d9.mp4","durationSec":549.53,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-2-5-man-hinh-bac-si": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/02-state-va-su-kien/02-06-man-hinh-bac-si-ed1a92d9.mp4","durationSec":549.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2a5ec729033434c2","etag":"3495fd0cd869fa07495b0b91b00fe4bc","kichThuoc":54559180,"giay":555,"goc":1796242123832,"noiDung":"3259942cb9a4d28c"},
       "parts": [
         {"t":0,"den":110.78,"ten":"Ôn nhanh · hôm nay · Slide: kết quả chương"},
         {"t":110.78,"den":238.97,"ten":"Mô phỏng: lên kế hoạch trước khi gõ"},
@@ -8206,7 +8206,7 @@
         {"t":542.18,"vi":"Chương 3: form đặt lịch, với React Hook Form và Zod."}
       ]
     },
-    "rx-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-01-slide-chuong-3-f3aec025.mp4","durationSec":908.93,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-01-slide-chuong-3-f3aec025.mp4","durationSec":908.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"60dc7239c9079328","etag":"dedd5a87c470f7c97f149d2281b0adec","kichThuoc":158376050,"giay":914,"goc":1796461281244,"noiDung":"a577a59423eb03fa"},
       "parts": [
         {"t":0,"den":184.77,"ten":"Mở đầu · bài này học gì"},
         {"t":184.77,"den":363.66,"ten":"Type number vẫn trả chuỗi"},
@@ -8380,7 +8380,7 @@
         {"t":905.53,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-3-1-controlled": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-02-controlled-fad989e4.mp4","durationSec":743.46,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-3-1-controlled": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-02-controlled-fad989e4.mp4","durationSec":743.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09c1e9a37b4da95a","etag":"9198124e741f22d87efc3412d7270d7f","kichThuoc":80003407,"giay":749,"goc":1796244329013,"noiDung":"650a243a645deefe"},
       "parts": [
         {"t":0,"den":103.45,"ten":"Ôn nhanh · hôm nay · Slide: ô input vốn đã có bộ nhớ"},
         {"t":103.45,"den":212.05,"ten":"Chạy thật: không kiểm soát, đọc bằng ref"},
@@ -8520,7 +8520,7 @@
         {"t":734.1,"vi":"Bài sau, 3.2: React Hook Form cộng Zod, một schema cho cả luật lẫn kiểu."}
       ]
     },
-    "rx-3-2-react-hook-form": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-03-react-hook-form-14345084.mp4","durationSec":781.41,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-3-2-react-hook-form": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-03-react-hook-form-14345084.mp4","durationSec":781.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"06881164684d2fd6","etag":"5b31dbde4065ea9d1eb43be99cdce7f1","kichThuoc":92832502,"giay":787,"goc":1796246436895,"noiDung":"5823ca6ab82d8ccc"},
       "parts": [
         {"t":0,"den":81.71,"ten":"Ôn nhanh · hôm nay · Chạy thật: cùng một form, ba cách viết"},
         {"t":81.71,"den":188.77,"ten":"Slide: register nối ô vào form bằng ref"},
@@ -8659,7 +8659,7 @@
         {"t":773.03,"vi":"Bài sau, 3.3: lỗi đúng chỗ, trạng thái đang gửi, và không gửi hai lần."}
       ]
     },
-    "rx-3-3-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-04-loi-1939512f.mp4","durationSec":679.19,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-3-3-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-04-loi-1939512f.mp4","durationSec":679.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf7289e06f08b953","etag":"114e152cf12a8decf8994f5d9aeb62dd","kichThuoc":82166631,"giay":684,"goc":1796246537430,"noiDung":"ed687a7d378b8303"},
       "parts": [
         {"t":0,"den":123.63,"ten":"Ôn nhanh · hôm nay"},
         {"t":123.63,"den":215.15,"ten":"Slide: bốn trạng thái của một lần gửi"},
@@ -8791,7 +8791,7 @@
         {"t":669.63,"vi":"Bài sau, 3.4: gõ tiếng Việt và bẫy bộ gõ, composition, Enter, và NFC."}
       ]
     },
-    "rx-3-4-tieng-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-05-tieng-viet-1c179fa7.mp4","durationSec":914.87,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-3-4-tieng-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/03-form/03-05-tieng-viet-1c179fa7.mp4","durationSec":914.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"008f6b3e0a3aa9d7","etag":"90dca286df0e310ff8ca1f953adb85ea","kichThuoc":120348122,"giay":920,"goc":1796230547474,"noiDung":"7ea3578c373a003d"},
       "parts": [
         {"t":0,"den":84.45,"ten":"Ôn nhanh · hôm nay · Slide: ba sự kiện composition"},
         {"t":84.45,"den":169.95,"ten":"Chạy thật: gõ “cảm” kiểu VNI trong Chromium"},
@@ -8965,7 +8965,7 @@
         {"t":907.36,"vi":"Chương sau, bài 4.1: useEffect, dependency và cleanup."}
       ]
     },
-    "rx-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-01-slide-chuong-4-b8dcf24c.mp4","durationSec":880.43,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-01-slide-chuong-4-b8dcf24c.mp4","durationSec":880.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"04ebbf524ea4d57b","etag":"4e8dc436965733977a88b637ced87592","kichThuoc":152829666,"giay":886,"goc":1795028646788,"noiDung":"aa40169275ae4099"},
       "parts": [
         {"t":0,"den":176.08,"ten":"Mở đầu · bài này học gì"},
         {"t":176.08,"den":352.24,"ten":"Bẫy: cleanup này chỉ ghi nhật ký"},
@@ -9135,7 +9135,7 @@
         {"t":873.56,"vi":"Bài kế là 4.1: useEffect. Hẹn gặp bạn."}
       ]
     },
-    "rx-4-1-use-effect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-02-use-effect-88c8e770.mp4","durationSec":840.3,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-4-1-use-effect": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-02-use-effect-88c8e770.mp4","durationSec":840.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"320a8640181ccbb9","etag":"1474d1a489a9d9438c060735327a7d56","kichThuoc":98072533,"giay":846,"goc":1796246590754,"noiDung":"5fca5567973f93aa"},
       "parts": [
         {"t":0,"den":96.48,"ten":"Ôn nhanh · hôm nay"},
         {"t":96.48,"den":176.92,"ten":"Hình dạng của mọi effect"},
@@ -9293,7 +9293,7 @@
         {"t":833.91,"vi":"Bài sau, 4.2: có thể bạn không cần effect."}
       ]
     },
-    "rx-4-2-khong-can": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-03-khong-can-a0cdd80c.mp4","durationSec":684.22,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-4-2-khong-can": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-03-khong-can-a0cdd80c.mp4","durationSec":684.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"235fd7aa64ccb3cf","etag":"d2956d0f64e3dd0c5cc735510c0ffe86","kichThuoc":84363163,"giay":689,"goc":1796246522960,"noiDung":"7abc78ecc650c967"},
       "parts": [
         {"t":0,"den":129.14,"ten":"Ôn nhanh · hôm nay"},
         {"t":129.14,"den":211.78,"ten":"Slide: nhật ký thật · Chạy thật: oxlint bắt khuôn này"},
@@ -9428,7 +9428,7 @@
         {"t":677.55,"vi":"Bài sau, 4.3: vòng lặp vô hạn và closure cũ."}
       ]
     },
-    "rx-4-3-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-04-vong-lap-e3bb7f80.mp4","durationSec":729,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-4-3-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-04-vong-lap-e3bb7f80.mp4","durationSec":729,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"22aff643cb3f1d71","etag":"f4732fa82742d13ebcfc3f68e5a11181","kichThuoc":90144057,"giay":734,"goc":1796249547409,"noiDung":"89f0ffdff1736337"},
       "parts": [
         {"t":0,"den":120.44,"ten":"Ôn nhanh · hôm nay · Slide: setState trong effect không mảng"},
         {"t":120.44,"den":213.9,"ten":"Slide: object tạo trong render là mới mỗi lần"},
@@ -9562,7 +9562,7 @@
         {"t":723.8,"vi":"Bài sau, 4.4: hook tự viết."}
       ]
     },
-    "rx-4-4-custom-hook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-05-custom-hook-8aafc71b.mp4","durationSec":803.37,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-4-4-custom-hook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/04-effect/04-05-custom-hook-8aafc71b.mp4","durationSec":803.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3e7126fa13ec8d80","etag":"6e9d8f8f476771ff17533c002209748d","kichThuoc":95307097,"giay":809,"goc":1796248661459,"noiDung":"43409137dff0fa67"},
       "parts": [
         {"t":0,"den":129.49,"ten":"Ôn nhanh · hôm nay"},
         {"t":129.49,"den":206.35,"ten":"Slide: useDebounce · Chạy thật: gõ nhanh, lọc một lần"},
@@ -9716,7 +9716,7 @@
         {"t":795.71,"vi":"Chương sau, bài 5.1: context mà không render lại ồ ạt."}
       ]
     },
-    "rx-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-01-slide-chuong-5-365067fe.mp4","durationSec":826.45,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-01-slide-chuong-5-365067fe.mp4","durationSec":826.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"feee337723432da8","etag":"b965249cb42f1ba9cc952b005dae3bbb","kichThuoc":138585800,"giay":832,"goc":1795011944492,"noiDung":"e703574c602488b4"},
       "parts": [
         {"t":0,"den":182.24,"ten":"Mở đầu · bài này học gì"},
         {"t":182.24,"den":358.49,"ten":"Một context cho hàm đổi"},
@@ -9878,7 +9878,7 @@
         {"t":819.73,"vi":"Bài kế là 5.1: Context. Hẹn gặp bạn."}
       ]
     },
-    "rx-5-1-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-02-context-7ee3b87d.mp4","durationSec":682.53,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-5-1-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-02-context-7ee3b87d.mp4","durationSec":682.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b53c9cacf1c6b4a8","etag":"5974ab54f7abbc3084665a44ef6f032b","kichThuoc":88523696,"giay":688,"goc":1796248658026,"noiDung":"c8b8eeea76bd2147"},
       "parts": [
         {"t":0,"den":108.62,"ten":"Ôn nhanh · hôm nay · Slide: prop drilling"},
         {"t":108.62,"den":199.99,"ten":"Slide: context trong ba bước"},
@@ -9999,7 +9999,7 @@
         {"t":675.92,"vi":"Bài sau, 5.2: useReducer cho state phức tạp."}
       ]
     },
-    "rx-5-2-reducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-03-reducer-ea2ab956.mp4","durationSec":618.13,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-5-2-reducer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-03-reducer-ea2ab956.mp4","durationSec":618.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f32be05a113ba33","etag":"38d7a9b162448da290e73c0b93c42b48","kichThuoc":79128205,"giay":623,"goc":1796248383734,"noiDung":"9de0f0bd7072d88a"},
       "parts": [
         {"t":0,"den":107.2,"ten":"Ôn nhanh · hôm nay · Slide: ba useState rời"},
         {"t":107.2,"den":194.8,"ten":"Slide: dispatch, reducer, state mới · Chạy thật: một reducer"},
@@ -10113,7 +10113,7 @@
         {"t":611.51,"vi":"Bài sau, 5.3: Zustand cho state toàn ứng dụng."}
       ]
     },
-    "rx-5-3-zustand": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-04-zustand-c8d2cea3.mp4","durationSec":635.07,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-5-3-zustand": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-04-zustand-c8d2cea3.mp4","durationSec":635.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a58d83a7bde2959","etag":"42c93cd8c1b4a947fff02ddd7afd8d28","kichThuoc":75291757,"giay":640,"goc":1796248504016,"noiDung":"7d0b93cba84553f7"},
       "parts": [
         {"t":0,"den":93.18,"ten":"Ôn nhanh · hôm nay · Slide: store nằm ngoài cây"},
         {"t":93.18,"den":199.85,"ten":"Chạy thật: cài và tạo store · Slide: selector hẹp"},
@@ -10226,7 +10226,7 @@
         {"t":629.03,"vi":"Bài sau, 5.4: URL là state."}
       ]
     },
-    "rx-5-4-url-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-05-url-state-f11acd9d.mp4","durationSec":602.31,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-5-4-url-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-05-url-state-f11acd9d.mp4","durationSec":602.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9e09a6e7c9d1fdff","etag":"4932c086e484d5958938e1a25541c448","kichThuoc":68777271,"giay":608,"goc":1796250188371,"noiDung":"89d83fa6014ca691"},
       "parts": [
         {"t":0,"den":124.25,"ten":"Ôn nhanh · hôm nay · Slide: F5 xoá useState, URL thì còn"},
         {"t":124.25,"den":208.27,"ten":"Slide: URLSearchParams · Chạy thật: đọc và ghi query string"},
@@ -10335,7 +10335,7 @@
         {"t":593.06,"vi":"Bài sau, 5.5: tự dựng luồng đặt lịch bốn bước, store dùng chung và bộ lọc trên URL."}
       ]
     },
-    "rx-5-5-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-06-du-an-e8a70663.mp4","durationSec":489.83,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-5-5-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/05-chia-se-state/05-06-du-an-e8a70663.mp4","durationSec":489.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98c45b8ad4681add","etag":"cf0c67113bb120cee5982a6414cc499e","kichThuoc":51451232,"giay":495,"goc":1796249898721,"noiDung":"a4fda11395bd6355"},
       "parts": [
         {"t":0,"den":108.08,"ten":"Ôn nhanh · hôm nay · Slide: kết quả chương"},
         {"t":108.08,"den":237.79,"ten":"Lên kế hoạch trước khi gõ · Slide: tự gõ tiếp dự án"},
@@ -10419,7 +10419,7 @@
         {"t":482.2,"vi":"Chương sau, bài 6.1: fetch trong effect, và vì sao đau đầu."}
       ]
     },
-    "rx-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-01-slide-chuong-6-795d0208.mp4","durationSec":916.8,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-01-slide-chuong-6-795d0208.mp4","durationSec":916.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"99051e5b225f3ca5","etag":"dc094a47808ebab3679a3f8befb5f1bb","kichThuoc":161552435,"giay":922,"goc":1795011145959,"noiDung":"296f864427676654"},
       "parts": [
         {"t":0,"den":181.91,"ten":"Mở đầu · bài này học gì"},
         {"t":181.91,"den":360.87,"ten":"Cờ bỏ qua, AbortController và useQuery"},
@@ -10590,7 +10590,7 @@
         {"t":913.43,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-6-1-fetch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-02-fetch-c5c19b05.mp4","durationSec":729.8,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-6-1-fetch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-02-fetch-c5c19b05.mp4","durationSec":729.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7009e73e5e8167b2","etag":"8cf670e469dd62612e5eb5b6ee3ba937","kichThuoc":87008995,"giay":735,"goc":1796250764292,"noiDung":"2310603e320ef691"},
       "parts": [
         {"t":0,"den":105.83,"ten":"Ôn nhanh · hôm nay · Slide: state server chỉ là bản chụp"},
         {"t":105.83,"den":194.59,"ten":"Chạy thật: cài MSW và sáu API"},
@@ -10717,7 +10717,7 @@
         {"t":724,"vi":"Bài sau, 6.2: TanStack Query."}
       ]
     },
-    "rx-6-2-tanstack": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-03-tanstack-7c505f46.mp4","durationSec":706.42,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-6-2-tanstack": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-03-tanstack-7c505f46.mp4","durationSec":706.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd84f8e76644de33","etag":"03ce1798280c020b7e1af2be7c65a0dc","kichThuoc":82709670,"giay":712,"goc":1796250583445,"noiDung":"37852acb47864b47"},
       "parts": [
         {"t":0,"den":111.77,"ten":"Ôn nhanh · hôm nay · Slide: useQuery — một key, một hàm tải"},
         {"t":111.77,"den":186.8,"ten":"Chạy thật: useBacSi và hồ sơ không còn cuộc đua"},
@@ -10846,7 +10846,7 @@
         {"t":699.78,"vi":"Bài sau, 6.3: mutation và cập nhật lạc quan."}
       ]
     },
-    "rx-6-3-mutation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-04-mutation-3cb0ede7.mp4","durationSec":537.96,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-6-3-mutation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-04-mutation-3cb0ede7.mp4","durationSec":537.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"764d5acafb192b53","etag":"37fa3714bf57764590d2a597d0a7a899","kichThuoc":66578028,"giay":543,"goc":1796253310748,"noiDung":"f2ec148b1338d30d"},
       "parts": [
         {"t":0,"den":101.33,"ten":"Ôn nhanh · hôm nay · Slide: ghi là mutation"},
         {"t":101.33,"den":187.52,"ten":"Reducer co lại · Slide: 409 nghĩa là lưới giờ đã cũ"},
@@ -10945,7 +10945,7 @@
         {"t":531.75,"vi":"Bài sau, 6.4: đang tải, lỗi và rỗng."}
       ]
     },
-    "rx-6-4-loi-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-05-loi-api-d5441256.mp4","durationSec":611.22,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-6-4-loi-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/06-lay-du-lieu/06-05-loi-api-d5441256.mp4","durationSec":611.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3067af09e56c4984","etag":"2de6f70e456ebc945fabe974ebfee2ce","kichThuoc":71752080,"giay":616,"goc":1796251455971,"noiDung":"08a6dab28cc88703"},
       "parts": [
         {"t":0,"den":89.11,"ten":"Ôn nhanh · hôm nay · Bốn trạng thái, đúng thứ tự"},
         {"t":89.11,"den":179.46,"ten":"Chạy thật: skeleton trong Chromium"},
@@ -11061,7 +11061,7 @@
         {"t":603.97,"vi":"Chương sau, 7.1: React Router, nhiều trang trong một ứng dụng."}
       ]
     },
-    "rx-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-01-slide-chuong-7-0870e689.mp4","durationSec":888.95,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-01-slide-chuong-7-0870e689.mp4","durationSec":888.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b9afc4e6f7902070","etag":"66e61b552e8de06a4107924e4e2fd8f5","kichThuoc":160032487,"giay":894,"goc":1795015303450,"noiDung":"4a452f89523e8d10"},
       "parts": [
         {"t":0,"den":184.15,"ten":"Mở đầu · bài này học gì"},
         {"t":184.15,"den":360.2,"ten":"Sửa từ bản hiện tại để giữ nguyên…"},
@@ -11234,7 +11234,7 @@
         {"t":885.53,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-7-1-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-02-router-b297a87a.mp4","durationSec":687.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-7-1-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-02-router-b297a87a.mp4","durationSec":687.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"80e28454992e75fa","etag":"4747498e1ad75bf428ee44a6311deadb","kichThuoc":83664331,"giay":693,"goc":1795618226307,"noiDung":"d9dfa8728091efbd"},
       "parts": [
         {"t":0,"den":105.76,"ten":"Ôn nhanh · hôm nay"},
         {"t":105.76,"den":193.93,"ten":"Chạy thật: trộn hai bản là sập"},
@@ -11329,7 +11329,7 @@
         {"t":679.94,"vi":"Bài sau, 7.2: layout, route lồng nhau và trang cần đăng nhập."}
       ]
     },
-    "rx-7-2-layout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-03-layout-0e030d82.mp4","durationSec":520.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-7-2-layout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-03-layout-0e030d82.mp4","durationSec":520.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7c35976b182200ff","etag":"0690d329d5eab5062d3ef7a4b1a03ef3","kichThuoc":63880436,"giay":526,"goc":1795617783141,"noiDung":"9fbefd7560042afb"},
       "parts": [
         {"t":0,"den":86.03,"ten":"Ôn nhanh · hôm nay · Slide: layout route"},
         {"t":86.03,"den":179.21,"ten":"Slide: cây route = cây giao diện"},
@@ -11409,7 +11409,7 @@
         {"t":514.64,"vi":"Bài sau, 7.3: cấu trúc dự án mở rộng được."}
       ]
     },
-    "rx-7-3-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-04-cau-truc-db5b0217.mp4","durationSec":536.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-7-3-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-04-cau-truc-db5b0217.mp4","durationSec":536.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d02d01fda5ecb966","etag":"39732401ec45d7b2ae3671d52b8459e5","kichThuoc":63497875,"giay":542,"goc":1795618028778,"noiDung":"9d824151cf3d7ce8"},
       "parts": [
         {"t":0,"den":92.66,"ten":"Ôn nhanh · hôm nay · Slide: theo loại → theo tính năng"},
         {"t":92.66,"den":172.42,"ten":"Slide: alias, build xanh chưa chắc"},
@@ -11486,7 +11486,7 @@
         {"t":529.91,"vi":"Bài sau, 7.4: từ React sang Next.js."}
       ]
     },
-    "rx-7-4-sang-nextjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-05-sang-nextjs-0bafae2a.mp4","durationSec":472.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-7-4-sang-nextjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-05-sang-nextjs-0bafae2a.mp4","durationSec":472.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"37f50bde3843f9e8","etag":"16456c3a99dbcc2578553003c0204b00","kichThuoc":55501699,"giay":478,"goc":1795617719702,"noiDung":"17cdd8d34fced70f"},
       "parts": [
         {"t":0,"den":95.77,"ten":"Ôn nhanh · hôm nay · Slide: máy chủ gửi về cái gì"},
         {"t":95.77,"den":194.54,"ten":"Slide: route ↔ thư mục"},
@@ -11557,7 +11557,7 @@
         {"t":463.62,"vi":"Bài sau, 7.5: tự dựng bảy route, một layout, cổng đăng nhập và thư mục theo tính năng."}
       ]
     },
-    "rx-7-5-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-06-du-an-c2c233f8.mp4","durationSec":409.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-7-5-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/07-dinh-tuyen-va-cau-truc/07-06-du-an-c2c233f8.mp4","durationSec":409.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4b375b0275479221","etag":"bc280f0c3b0036ce40f99bfc7a4ae022","kichThuoc":46163519,"giay":415,"goc":1795616691895,"noiDung":"1b70cc5e57826db3"},
       "parts": [
         {"t":0,"den":113.36,"ten":"Ôn nhanh · hôm nay · Slide: bảy trang dưới một layout"},
         {"t":113.36,"den":227.4,"ten":"Slide: tự gõ tiếp dự án · Tự gõ: đỏ → xanh, lời giải che"},
@@ -11618,7 +11618,7 @@
         {"t":402.05,"vi":"Chương sau, Chương 8: hiệu năng, bắt đầu bằng chia gói theo route."}
       ]
     },
-    "rx-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-01-slide-chuong-8-4ab59cb2.mp4","durationSec":887.62,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-01-slide-chuong-8-4ab59cb2.mp4","durationSec":887.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f74ffe8a11388a77","etag":"e87c180d9e5ff34810821e2f885e2ffb","kichThuoc":151752099,"giay":893,"goc":1795030138175,"noiDung":"788af7cb5b88c9f7"},
       "parts": [
         {"t":0,"den":184.47,"ten":"Mở đầu · bài này học gì"},
         {"t":184.47,"den":361.15,"ten":"Tương tác thật đo bằng Event Timing"},
@@ -11786,7 +11786,7 @@
         {"t":884.2,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-8-1-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-02-do-494de4fb.mp4","durationSec":474.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-8-1-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-02-do-494de4fb.mp4","durationSec":474.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4634423b18a43442","etag":"9f9692336812d9c1e074df49f2556d66","kichThuoc":62335072,"giay":480,"goc":1795617668573,"noiDung":"8bcd6dd1e20b0a55"},
       "parts": [
         {"t":0,"den":83.22,"ten":"Ôn nhanh · hôm nay · Slide: đo trước, sửa một chỗ"},
         {"t":83.22,"den":182.8,"ten":"Slide: 200 bác sĩ giả"},
@@ -11854,7 +11854,7 @@
         {"t":465.22,"vi":"Bài sau, 8.2: memo, useMemo, useCallback, chỉ ở chỗ số đo bảo cần."}
       ]
     },
-    "rx-8-2-memo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-03-memo-f16367e2.mp4","durationSec":459.15,"nguonCau":"srt","nguonPhan":"canh",
+    "rx-8-2-memo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-03-memo-f16367e2.mp4","durationSec":459.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3bb016ba3fd15fe4","etag":"fb0b44e238df32d6bede43f5cc166daa","kichThuoc":55357749,"giay":464,"goc":1796251582417,"noiDung":"99997267182ff4e4"},
       "parts": [
         {"t":0,"den":89.02,"ten":"Ôn nhanh · hôm nay"},
         {"t":89.02,"den":187.64,"ten":"Slide: ba cách làm hỏng memo · Chạy thật: 200, 200, 1, 200"},
@@ -11940,7 +11940,7 @@
         {"t":452.73,"vi":"Bài sau, 8.3: chia nhỏ bundle và tải lười."}
       ]
     },
-    "rx-8-3-lazy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-04-lazy-a212183d.mp4","durationSec":520.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-8-3-lazy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-04-lazy-a212183d.mp4","durationSec":520.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d4ee551544905775","etag":"783d53670fe7077120d95811f688c041","kichThuoc":67829721,"giay":525,"goc":1795617897523,"noiDung":"2b9ded80e6cb7ffb"},
       "parts": [
         {"t":0,"den":89.78,"ten":"Ôn nhanh · hôm nay · Slide: bundle có gì"},
         {"t":89.78,"den":182.88,"ten":"Chạy thật: lần thử đầu · Slide: barrel kéo zod về"},
@@ -12016,7 +12016,7 @@
         {"t":514.26,"vi":"Bài sau, 8.4: component dễ tiếp cận."}
       ]
     },
-    "rx-8-4-a11y": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-05-a11y-f39ce585.mp4","durationSec":466.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-8-4-a11y": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/08-hieu-nang-va-tiep-can/08-05-a11y-f39ce585.mp4","durationSec":466.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"768d95e37fae0ca2","etag":"8fd667e7dd9273a4143484af90107cfe","kichThuoc":59021865,"giay":472,"goc":1795624606514,"noiDung":"570cafa3f1621fda"},
       "parts": [
         {"t":0,"den":87.59,"ten":"Ôn nhanh · hôm nay · Slide: axe 0 lỗi, bàn phím 0 cách chọn"},
         {"t":87.59,"den":185.76,"ten":"Slide: thẻ có sẵn trước ARIA · Mã thật: radio và bản ARIA"},
@@ -12090,7 +12090,7 @@
         {"t":458.11,"vi":"Hết Chương 8. Bài sau, chín chấm một: Testing Library căn bản, hỏi theo vai trò."}
       ]
     },
-    "rx-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-01-slide-chuong-9-c703730c.mp4","durationSec":831.25,"nguonCau":"srt","nguonPhan":"cau",
+    "rx-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-01-slide-chuong-9-c703730c.mp4","durationSec":831.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"018f32ca165abf81","etag":"2c2d1eeaa62277fea6723b735d39cea2","kichThuoc":134174177,"giay":837,"goc":1795522895561,"noiDung":"929f0c32b6d874f0"},
       "parts": [
         {"t":0,"den":105.82,"ten":"Mở đầu · bài này học gì"},
         {"t":105.82,"den":282.98,"ten":"Bẫy: dùng getBy để kiểm không có"},
@@ -12261,7 +12261,7 @@
         {"t":827.85,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "rx-9-1-testing-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-02-testing-library-915b9e96.mp4","durationSec":550.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-9-1-testing-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-02-testing-library-915b9e96.mp4","durationSec":550.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fa69ca72cd6aa4cb","etag":"2a21bdc3219c9172fb763d19ae7ded9b","kichThuoc":83589509,"giay":556,"goc":1795618105286,"noiDung":"848a297fb8b71392"},
       "parts": [
         {"t":0,"den":96.49,"ten":"Ôn nhanh · hôm nay · Slide: hỏi theo vai trò"},
         {"t":96.49,"den":178.3,"ten":"Slide: getBy, queryBy, findBy · Slide: đọc danh sách vai trò"},
@@ -12342,7 +12342,7 @@
         {"t":543.38,"vi":"Bài sau, chín chấm hai: test giao diện bất đồng bộ và gọi API."}
       ]
     },
-    "rx-9-2-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-03-async-2ac83bea.mp4","durationSec":459.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-9-2-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-03-async-2ac83bea.mp4","durationSec":459.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e11e52a7bc8dd3a0","etag":"8f904e377cf57fd4e9c3cfab2f33fda0","kichThuoc":70279292,"giay":465,"goc":1795617973959,"noiDung":"ac0d87cad3f0f481"},
       "parts": [
         {"t":0,"den":113.65,"ten":"Ôn nhanh · hôm nay · Slide: findBy hỏi lại"},
         {"t":113.65,"den":202.38,"ten":"Slide: client của app thử lại"},
@@ -12412,7 +12412,7 @@
         {"t":453.97,"vi":"Bài sau, chín chấm ba: test hook tự viết."}
       ]
     },
-    "rx-9-3-hook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-04-hook-1d8cf7db.mp4","durationSec":348,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-9-3-hook": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-04-hook-1d8cf7db.mp4","durationSec":348,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a0d49853831c3e05","etag":"e1f99f35403cd293d872ce04b23aef0d","kichThuoc":48024257,"giay":353,"goc":1795617831593,"noiDung":"ef266eceba601239"},
       "parts": [
         {"t":0,"den":75.43,"ten":"Ôn nhanh · hôm nay · Slide: renderHook"},
         {"t":75.43,"den":176.33,"ten":"Slide: wrapper · Chạy thật: thiếu wrapper, có wrapper"},
@@ -12469,7 +12469,7 @@
         {"t":340.05,"vi":"Bài sau, chín chấm bốn: độ phủ, test gì, và hai mươi câu phỏng vấn."}
       ]
     },
-    "rx-9-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-05-phong-van-9bec4239.mp4","durationSec":385.31,"nguonCau":"thoigian","nguonPhan":"canh",
+    "rx-9-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/react/09-test-react/09-05-phong-van-9bec4239.mp4","durationSec":385.31,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aa37a13b1e0f0d74","etag":"f202223cfd5e6a0cb520bb4f90d80f12","kichThuoc":48613032,"giay":391,"goc":1795618154762,"noiDung":"f39014d9ebe2c070"},
       "parts": [
         {"t":0,"den":84.37,"ten":"Ôn nhanh · hôm nay · Slide: độ phủ trước và sau"},
         {"t":84.37,"den":160.04,"ten":"Slide: độ phủ nói dối hai chiều · Slide: báo cáo HTML"},

@@ -2,7 +2,7 @@
   "courseSlug": "docker",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "dk-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-03-slide-muc-0-16c23193.mp4","durationSec":1554.28,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-03-slide-muc-0-16c23193.mp4","durationSec":1554.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"40366b8fe90ad874","etag":"d3c6b3b2320d705fd97fc87d5749cbc0","kichThuoc":287225982,"giay":1560,"goc":1795376969179,"noiDung":"2fefe12cdbf3f8af"},
       "parts": [
         {"t":0,"den":183.94,"ten":"Mở đầu · bài này học gì"},
         {"t":183.94,"den":309.38,"ten":"Ảnh máy ảo vài gigabyte"},
@@ -307,7 +307,7 @@
         {"t":1550.85,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-0-1-van-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-04-van-de-8bb2ee20.mp4","durationSec":787.73,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-0-1-van-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-04-van-de-8bb2ee20.mp4","durationSec":787.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c2b23c440d0df5e","etag":"82b5806cd563ed234c91f44694653226","kichThuoc":85439345,"giay":793,"goc":1796196866370,"noiDung":"c2e5a4bcbeda91aa"},
       "parts": [
         {"t":0,"den":104.2,"ten":"Ôn nhanh · hôm nay · Cú hỏng 1: máy tôi chạy được mà"},
         {"t":104.2,"den":216.07,"ten":"Chạy thật: môi trường là những tệp cụ thể"},
@@ -432,7 +432,7 @@
         {"t":777.62,"vi":"Bài sau, bài 0.2: cài Docker trên Linux, Mac và Windows, và bạn vừa cài chính xác những gì."}
       ]
     },
-    "dk-0-2-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-05-cai-dat-48b52a3e.mp4","durationSec":1021.2,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-0-2-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-05-cai-dat-48b52a3e.mp4","durationSec":1021.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"affb71fd9654bbfe","etag":"2ce7c7d6c9ee69c9e2969b36dd71c03f","kichThuoc":113221664,"giay":1026,"goc":1796197200803,"noiDung":"bd6a5b4c1b2794ed"},
       "parts": [
         {"t":0,"den":99.98,"ten":"Ôn nhanh · hôm nay · Ba câu hỏi khó hiểu"},
         {"t":99.98,"den":205.47,"ten":"Slide: Linux thẳng, Mac và Windows qua máy ảo"},
@@ -607,7 +607,7 @@
         {"t":1011.34,"vi":"Bài sau, bài 0.3: năm phút đầu tiên, chạy một web server và một cơ sở dữ liệu thật ngay trên máy bạn."}
       ]
     },
-    "dk-0-3-nam-phut": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-06-nam-phut-2d6e8e9b.mp4","durationSec":1038.04,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-0-3-nam-phut": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-06-nam-phut-2d6e8e9b.mp4","durationSec":1038.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2100057643538d71","etag":"61c136df51b838023a1d781bc24a0fc4","kichThuoc":115814970,"giay":1043,"goc":1796197267715,"noiDung":"fa43c4e6a8ed855a"},
       "parts": [
         {"t":0,"den":145.81,"ten":"Ôn nhanh · hôm nay · Chạy thật: một web server, một câu lệnh"},
         {"t":145.81,"den":232.21,"ten":"Mô phỏng: -p như gõ cửa máy · Chạy thật: hai nửa của -p"},
@@ -767,7 +767,7 @@
         {"t":1028.33,"vi":"Bài sau mở Chương 1, bài 1.1: container thật ra được làm bằng gì, namespace và cgroup."}
       ]
     },
-    "dk-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-01-bat-dau-tai-day-98cd8cf0.mp4","durationSec":1178.18,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-01-bat-dau-tai-day-98cd8cf0.mp4","durationSec":1178.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7022ef762f7599fc","etag":"e5ee7b0e215c69fe6a23f763f8add193","kichThuoc":149273009,"giay":1183,"goc":1796197450565,"noiDung":"1ea58175fb3ce7c1"},
       "parts": [
         {"t":0,"den":145.2,"ten":"Chào khoá Docker · Có thể bạn đã gặp Docker rồi"},
         {"t":145.2,"den":227.43,"ten":"Slide: thùng hàng tiêu chuẩn"},
@@ -964,7 +964,7 @@
         {"t":1168.13,"vi":"Bài sau là Bắt đầu tại đây phần hai: những sự cố có thật khi không có Docker, và cách học để không bỏ cuộc."}
       ]
     },
-    "dk-0-6-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-02-bat-dau-khi-khong-co-dbefcf49.mp4","durationSec":853.28,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-0-6-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/00-intro/00-02-bat-dau-khi-khong-co-dbefcf49.mp4","durationSec":853.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2cd40d1c4bc673a2","etag":"9171ee3b50da039034381d725f596a5e","kichThuoc":107922155,"giay":859,"goc":1796197214409,"noiDung":"de379638e66f2008"},
       "parts": [
         {"t":0,"den":105.05,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một tuần đồ án nhóm"},
         {"t":105.05,"den":217,"ten":"Slide: không Docker và có Docker · Slide: ba sự cố có thật"},
@@ -1123,7 +1123,7 @@
         {"t":843.35,"vi":"Bài sau, bài 0.1: soi kỹ ba cú hỏng quen thuộc mà Docker chấm dứt, và Docker không phải là cái gì."}
       ]
     },
-    "dk-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-01-slide-chuong-1-84b84846.mp4","durationSec":1310.37,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-01-slide-chuong-1-84b84846.mp4","durationSec":1310.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"76c15f12b9c29355","etag":"f5c94fc13b5dcfcf5a50069be56404b2","kichThuoc":235575475,"giay":1316,"goc":1795378522320,"noiDung":"5b7fbd34712f7d8b"},
       "parts": [
         {"t":0,"den":184.56,"ten":"Mở đầu · bài này học gì"},
         {"t":184.56,"den":361.55,"ten":"Cờ memory 256m ghi vào memory.max"},
@@ -1363,7 +1363,7 @@
         {"t":1306.9,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-1-1-container-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-02-container-la-gi-9a1402e8.mp4","durationSec":852.06,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-1-1-container-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-02-container-la-gi-9a1402e8.mp4","durationSec":852.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c8b506ee4c41998f","etag":"9f35d9e78afc366642156b626db1c811","kichThuoc":99979515,"giay":857,"goc":1796197178460,"noiDung":"0fad4ff04e779ac8"},
       "parts": [
         {"t":0,"den":104.09,"ten":"Ôn nhanh · hôm nay · Không có đối tượng container nào"},
         {"t":104.09,"den":183.21,"ten":"Slide: tiến trình đeo hai lớp kính"},
@@ -1496,7 +1496,7 @@
         {"t":845.7,"vi":"Bài sau, bài 1.2: image là những chồng tầng."}
       ]
     },
-    "dk-1-2-tang-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-03-tang-anh-396facb2.mp4","durationSec":788.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-1-2-tang-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-03-tang-anh-396facb2.mp4","durationSec":788.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"555ccb3b7bf7886d","etag":"e67bf1058a6e102d54e1d7a4658bfb75","kichThuoc":93173858,"giay":794,"goc":1795600392290,"noiDung":"00f280ecd5cf4ceb"},
       "parts": [
         {"t":0,"den":80.3,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một image là chồng tầng"},
         {"t":80.3,"den":155.86,"ten":"Chạy thật: docker history đọc ngược"},
@@ -1585,7 +1585,7 @@
         {"t":781.05,"vi":"Bài sau, bài 1.3: vòng đời một container, và PID 1."}
       ]
     },
-    "dk-1-3-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-04-vong-doi-77d458c2.mp4","durationSec":835.27,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-1-3-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-04-vong-doi-77d458c2.mp4","durationSec":835.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"91241d4057a2f78e","etag":"853ebf31edeefe7b6f27870d64b29f38","kichThuoc":86285425,"giay":841,"goc":1796199870023,"noiDung":"5cad238553d0bfe9"},
       "parts": [
         {"t":0,"den":100.54,"ten":"Ôn nhanh · hôm nay · Chạy thật: run là ba lệnh"},
         {"t":100.54,"den":195.06,"ten":"Slide: run là pull, create, start"},
@@ -1722,7 +1722,7 @@
         {"t":827.28,"vi":"Bài sau, bài 1.4: tầng ghi được, và vì sao dữ liệu của bạn biến mất."}
       ]
     },
-    "dk-1-4-tang-ghi-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-05-tang-ghi-duoc-b588f219.mp4","durationSec":744.71,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-1-4-tang-ghi-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-05-tang-ghi-duoc-b588f219.mp4","durationSec":744.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"37f217f495987f98","etag":"edbae31bc2c25118a8522b314807c625","kichThuoc":86264484,"giay":750,"goc":1796197359154,"noiDung":"4cb86255f2f0b86c"},
       "parts": [
         {"t":0,"den":124.44,"ten":"Ôn nhanh · hôm nay"},
         {"t":124.44,"den":217.44,"ten":"Slide: restart giữ, rm xoá"},
@@ -1848,7 +1848,7 @@
         {"t":737.98,"vi":"Bài sau, bài 1.5: ai thật sự chạy cái container."}
       ]
     },
-    "dk-1-5-ngan-xep-runtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-06-ngan-xep-runtime-bc220e84.mp4","durationSec":735.51,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-1-5-ngan-xep-runtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/01-mo-hinh/01-06-ngan-xep-runtime-bc220e84.mp4","durationSec":735.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"44dd323d37933657","etag":"034e425489c37a321c258b4dabc40ed7","kichThuoc":79458659,"giay":741,"goc":1796197318288,"noiDung":"212a9b694ee9bd02"},
       "parts": [
         {"t":0,"den":94.97,"ten":"Ôn nhanh · hôm nay · Mô phỏng: dây chuyền chạy một container"},
         {"t":94.97,"den":195.8,"ten":"Slide: bốn chương trình xếp chồng"},
@@ -1959,7 +1959,7 @@
         {"t":726.44,"vi":"Hết Chương 1. Chương 2 bắt đầu với bài 2.1: docker run, những cờ bạn dùng mỗi ngày."}
       ]
     },
-    "dk-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-01-slide-chuong-10-b4aa9e3a.mp4","durationSec":1043.2,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-01-slide-chuong-10-b4aa9e3a.mp4","durationSec":1043.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8753182e67cdf48d","etag":"f0b1bee31c977dfb18e6ba576b940d39","kichThuoc":220443082,"giay":1048,"goc":1797080023802,"noiDung":"423cb545b7c275e6"},
       "parts": [
         {"t":0,"den":181.49,"ten":"Mở đầu · bài này học gì"},
         {"t":181.49,"den":359.04,"ten":"Ba: một ảnh cho nhiều vai. Bốn: mạng…"},
@@ -2139,7 +2139,7 @@
         {"t":1039.81,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-10-1-ban-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-02-ban-ve-ab88111e.mp4","durationSec":454.29,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-10-1-ban-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-02-ban-ve-ab88111e.mp4","durationSec":454.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d247850dc12e86af","etag":"7bc6d74ad680c025219cfc5ef58deadc","kichThuoc":53096568,"giay":460,"goc":1796197101508,"noiDung":"3912a20fdb5858c0"},
       "parts": [
         {"t":0,"den":84.02,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một toà nhà, một cửa chính"},
         {"t":84.02,"den":172.24,"ten":"Chạy thật: chính sách được thực thi"},
@@ -2220,7 +2220,7 @@
         {"t":446.82,"vi":"Bài sau, bài 10.2: tầng dữ liệu, Postgres và Redis."}
       ]
     },
-    "dk-10-2-tang-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-03-tang-du-lieu-1827cb3a.mp4","durationSec":502.66,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-10-2-tang-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-03-tang-du-lieu-1827cb3a.mp4","durationSec":502.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a4be8caee225c628","etag":"f4ae92745e5c26d982eb62514660fee5","kichThuoc":62560269,"giay":508,"goc":1796197151774,"noiDung":"f4b8e77bc4729824"},
       "parts": [
         {"t":0,"den":85.68,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mật khẩu khắc lúc đúc két"},
         {"t":85.68,"den":199.69,"ten":"Chạy thật: initdb.d chạy đúng một lần"},
@@ -2307,7 +2307,7 @@
         {"t":494.91,"vi":"Bài sau, bài 10.3: API, worker, và migration."}
       ]
     },
-    "dk-10-3-api-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-04-api-migration-b3150f03.mp4","durationSec":668.58,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-10-3-api-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-04-api-migration-b3150f03.mp4","durationSec":668.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ec6ad4cbf1e519d","etag":"6c9b582d3eead144973fd76aa98430dd","kichThuoc":74183438,"giay":674,"goc":1796199879076,"noiDung":"7c392ee6a8168d9c"},
       "parts": [
         {"t":0,"den":86.29,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một khuôn, ba người"},
         {"t":86.29,"den":172.73,"ten":"Bẫy: alpine thiếu openssl"},
@@ -2413,7 +2413,7 @@
         {"t":660.77,"vi":"Bài sau, bài 10.4: frontend, Next.js trong container."}
       ]
     },
-    "dk-10-4-frontend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-05-frontend-3faece02.mp4","durationSec":482.42,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-10-4-frontend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-05-frontend-3faece02.mp4","durationSec":482.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b192901866db0b74","etag":"a5cb00a5125a7b9707325b40db8398de","kichThuoc":55941556,"giay":488,"goc":1796197281440,"noiDung":"72860b1c8defe259"},
       "parts": [
         {"t":0,"den":86.01,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chữ in lên bánh lúc nướng"},
         {"t":86.01,"den":171.92,"ten":"Chạy thật: standalone tiết kiệm được gì"},
@@ -2493,7 +2493,7 @@
         {"t":474.99,"vi":"Bài sau, bài 10.5: nginx đứng trước, và lắp cả cái tệp."}
       ]
     },
-    "dk-10-5-nginx-lap-rap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-06-nginx-lap-rap-ac78f064.mp4","durationSec":685.44,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-10-5-nginx-lap-rap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/10-stack-that/10-06-nginx-lap-rap-ac78f064.mp4","durationSec":685.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"de5168c60442649a","etag":"b91bfce288a43ce09d9cc7f1793d8255","kichThuoc":76157688,"giay":691,"goc":1796197493850,"noiDung":"2d45b90f33dffdac"},
       "parts": [
         {"t":0,"den":104.91,"ten":"Ôn nhanh · hôm nay · Mô phỏng: quầy lễ tân của toà nhà"},
         {"t":104.91,"den":225.17,"ten":"Chạy thật: một dấu gạch chéo · Slide: dấu / cuối proxy_pass"},
@@ -2617,7 +2617,7 @@
         {"t":681.19,"vi":"Bài sau là quiz chương 10."}
       ]
     },
-    "dk-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-01-slide-chuong-11-dd057a54.mp4","durationSec":679.62,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-01-slide-chuong-11-dd057a54.mp4","durationSec":679.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3bf09e8b445fc2cb","etag":"f58ef4f6be8c5d0181fb2f7619a891c1","kichThuoc":154186463,"giay":685,"goc":1795353337860,"noiDung":"d0920add96f00c0f"},
       "parts": [
         {"t":0,"den":184.34,"ten":"Mở đầu · bài này học gì"},
         {"t":184.34,"den":362.1,"ten":"Trong compose, deploy.resources chỉ là vài con số…"},
@@ -2741,7 +2741,7 @@
         {"t":676.22,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-11-1-restart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-02-restart-b100ef56.mp4","durationSec":526.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-11-1-restart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-02-restart-b100ef56.mp4","durationSec":526.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"76555da89ea77f2c","etag":"9b00dd51c2b5b431100049889d275452","kichThuoc":61620986,"giay":532,"goc":1795600021768,"noiDung":"3c18110f52fff053"},
       "parts": [
         {"t":0,"den":95.31,"ten":"Ôn nhanh · hôm nay · Mô phỏng: người gõ cửa kiên nhẫn"},
         {"t":95.31,"den":184.82,"ten":"Chạy thật: đo độ trễ bằng docker events"},
@@ -2802,7 +2802,7 @@
         {"t":518.51,"vi":"Bài sau, bài 11.2: hạn mức, và mã thoát 137."}
       ]
     },
-    "dk-11-2-han-muc-137": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-03-han-muc-137-b2b8225c.mp4","durationSec":550.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-11-2-han-muc-137": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-03-han-muc-137-b2b8225c.mp4","durationSec":550.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4b0ddbdc3f3b7cf2","etag":"e3913fcedffe8893df36cf3283c61f82","kichThuoc":63492464,"giay":556,"goc":1795600250861,"noiDung":"71ea611e79d050df"},
       "parts": [
         {"t":0,"den":86.55,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái ly và cái vòi"},
         {"t":86.54,"den":185.68,"ten":"Chạy thật: một cú OOM và ba bằng chứng"},
@@ -2864,7 +2864,7 @@
         {"t":542.59,"vi":"Bài sau, bài 11.3: log, xoay log, và cái đĩa đầy."}
       ]
     },
-    "dk-11-3-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-04-log-c6b8221d.mp4","durationSec":528.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-11-3-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-04-log-c6b8221d.mp4","durationSec":528.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2cf3453f13d6b777","etag":"eed52cb5bc1749e7bd4f38ff1721baa7","kichThuoc":57924343,"giay":533,"goc":1795600326423,"noiDung":"3b7f287defc5f3c6"},
       "parts": [
         {"t":0,"den":131.29,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cuộn giấy hoá đơn"},
         {"t":131.29,"den":218.83,"ten":"Slide: 33 MB và 2,6 MB · Chạy thật: không bảng nào đếm log"},
@@ -2928,7 +2928,7 @@
         {"t":520.18,"vi":"Bài sau, bài 11.4: cập nhật, CI CD, và quay lui."}
       ]
     },
-    "dk-11-4-cap-nhat-quay-lui": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-05-cap-nhat-quay-lui-6e4bb48a.mp4","durationSec":623.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-11-4-cap-nhat-quay-lui": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-05-cap-nhat-quay-lui-6e4bb48a.mp4","durationSec":623.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0463cabc44845ea2","etag":"51d722f2b57eb4a1ba513f6ff753499d","kichThuoc":74382038,"giay":628,"goc":1795600574937,"noiDung":"2fb92cdcbb774304"},
       "parts": [
         {"t":0,"den":89.63,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đổi ca ở quầy thu ngân"},
         {"t":89.63,"den":186.49,"ten":"Chạy thật: đo khoảng trống · Slide: khoảng trống khi tráo"},
@@ -2999,7 +2999,7 @@
         {"t":615.36,"vi":"Bài sau, bài 11.5: đĩa, dọn dẹp, và biết trước người dùng."}
       ]
     },
-    "dk-11-5-dia-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-06-dia-giam-sat-d759079f.mp4","durationSec":485.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-11-5-dia-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/11-production/11-06-dia-giam-sat-d759079f.mp4","durationSec":485.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6f9bcd2439988542","etag":"9d2359d33ed84ef773ec7c861e24bfcc","kichThuoc":54686657,"giay":490,"goc":1795600448807,"noiDung":"d5a3e061de046fab"},
       "parts": [
         {"t":0,"den":95.09,"ten":"Ôn nhanh · hôm nay · Mô phỏng: nhà kho bốn đống"},
         {"t":95.09,"den":178.96,"ten":"Slide: bốn thứ phình ra · Slide: thang prune"},
@@ -3056,7 +3056,7 @@
         {"t":475.2,"vi":"Bài sau là quiz chương 11. Chương 12 sẽ là chẩn đoán: khi mọi thứ hỏng thì bắt đầu từ đâu."}
       ]
     },
-    "dk-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-01-slide-chuong-12-3731ed53.mp4","durationSec":735.25,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-01-slide-chuong-12-3731ed53.mp4","durationSec":735.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5f3895cce42ffcc3","etag":"2abf8e13bda018d24b3e465ef84557d3","kichThuoc":190270965,"giay":741,"goc":1795353394056,"noiDung":"b43f3ba8e1c19287"},
       "parts": [
         {"t":0,"den":183.63,"ten":"Mở đầu · bài này học gì"},
         {"t":183.63,"den":360.76,"ten":"127 nghĩa là không có lệnh"},
@@ -3189,7 +3189,7 @@
         {"t":731.79,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-12-1-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-02-phuong-phap-8b9b4ad9.mp4","durationSec":559.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-12-1-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-02-phuong-phap-8b9b4ad9.mp4","durationSec":559.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"95fff618ddd02ed4","etag":"95d10e94265df4eda0589b99515231d6","kichThuoc":62536057,"giay":565,"goc":1795600631024,"noiDung":"894d5b48cee12c7b"},
       "parts": [
         {"t":0,"den":91.92,"ten":"Ôn nhanh · hôm nay · Mô phỏng: toà nhà bốn tầng"},
         {"t":91.92,"den":189.23,"ten":"Chạy thật: ba lệnh đầu tiên"},
@@ -3253,7 +3253,7 @@
         {"t":553.62,"vi":"Bài sau, bài 12.2: nó không khởi động được."}
       ]
     },
-    "dk-12-2-khong-khoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-03-khong-khoi-dong-606d6c3b.mp4","durationSec":597.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-12-2-khong-khoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-03-khong-khoi-dong-606d6c3b.mp4","durationSec":597.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1414db7b111053b4","etag":"39b87737f37c7786ec1bb31124379a02","kichThuoc":73778171,"giay":603,"goc":1795611198994,"noiDung":"f94c6cc4b1ed83fc"},
       "parts": [
         {"t":0,"den":113.68,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đọc từ cuối dòng lỗi"},
         {"t":113.68,"den":217.92,"ten":"Chạy thật: exec format error"},
@@ -3320,7 +3320,7 @@
         {"t":590.7,"vi":"Bài sau, bài 12.3: nó khởi động, rồi chết."}
       ]
     },
-    "dk-12-3-khoi-dong-roi-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-04-khoi-dong-roi-chet-02afa844.mp4","durationSec":545.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-12-3-khoi-dong-roi-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-04-khoi-dong-roi-chet-02afa844.mp4","durationSec":545.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a74b3026281ee95e","etag":"123718d96507f391bcbe06786ad82a3b","kichThuoc":70708019,"giay":551,"goc":1795610962885,"noiDung":"b3949291a7dc625d"},
       "parts": [
         {"t":0,"den":81.18,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hộp đen của container"},
         {"t":81.18,"den":202.89,"ten":"Chạy thật: đọc một vòng lặp sập"},
@@ -3380,7 +3380,7 @@
         {"t":538.21,"vi":"Bài sau, bài 12.4: bản dựng hỏng, hoặc chỉ hỏng trên CI."}
       ]
     },
-    "dk-12-4-dung-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-05-dung-hong-99070534.mp4","durationSec":593.34,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-12-4-dung-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-05-dung-hong-99070534.mp4","durationSec":593.34,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"31dc347039dd1861","etag":"db7b8b1c20f5c96aa6b2cb1c76effaed","kichThuoc":74562173,"giay":599,"goc":1795610126529,"noiDung":"80642b2318b10ae0"},
       "parts": [
         {"t":0,"den":82.3,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái thùng gửi cho BuildKit"},
         {"t":82.3,"den":177.7,"ten":"Chạy thật: chữ hoa và chữ thường · Slide: đọc từ dưới lên"},
@@ -3448,7 +3448,7 @@
         {"t":587,"vi":"Bài sau, bài 12.5: giờ bạn biết những gì."}
       ]
     },
-    "dk-12-5-ket-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-06-ket-khoa-620fd1ee.mp4","durationSec":490.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-12-5-ket-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/12-chan-doan/12-06-ket-khoa-620fd1ee.mp4","durationSec":490.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6d3e79378be5dae0","etag":"7c8ab44000abc2363f6c0e15ab555ca1","kichThuoc":51606935,"giay":496,"goc":1795600978006,"noiDung":"a8f9884e8697d438"},
       "parts": [
         {"t":0,"den":83.97,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cả khoá trong ba câu"},
         {"t":83.97,"den":175.53,"ten":"Slide: bản đồ toàn khoá · Chạy thật: một sự cố tổng hợp"},
@@ -3503,7 +3503,7 @@
         {"t":480.53,"vi":"Phần sau của khoá, từ chương 13, là Docker trong việc hằng ngày, bắt đầu bằng Dev Containers."}
       ]
     },
-    "dk-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-01-slide-chuong-13-ea0188bb.mp4","durationSec":687.29,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-01-slide-chuong-13-ea0188bb.mp4","durationSec":687.29,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6e89a8acef0cc721","etag":"7456db4db4d5497c10c18452fa9dd7f2","kichThuoc":165797240,"giay":693,"goc":1795365878221,"noiDung":"cdf338906022922f"},
       "parts": [
         {"t":0,"den":92.65,"ten":"Mở đầu · bài này học gì"},
         {"t":92.65,"den":182.12,"ten":"Chạy thật bằng CLI"},
@@ -3631,7 +3631,7 @@
         {"t":683.75,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-13-1-dev-containers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-02-dev-containers-4bda14c1.mp4","durationSec":544.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-13-1-dev-containers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-02-dev-containers-4bda14c1.mp4","durationSec":544.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b5de5aa885e8ce67","etag":"c25d7f99663b710dcc5258cc94f7f2b3","kichThuoc":73025696,"giay":549,"goc":1795601761362,"noiDung":"88ed91f8bbfab7ba"},
       "parts": [
         {"t":0,"den":102.57,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái xưởng cạnh nhà"},
         {"t":102.57,"den":204.5,"ten":"Slide: devcontainer.json"},
@@ -3689,7 +3689,7 @@
         {"t":532.18,"vi":"Bài sau, bài 13.2: sửa mã thấy ngay, với hot reload, compose watch và trình gỡ lỗi trong container."}
       ]
     },
-    "dk-13-2-hot-reload-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-03-hot-reload-debug-f9ce2eb9.mp4","durationSec":569.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-13-2-hot-reload-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-03-hot-reload-debug-f9ce2eb9.mp4","durationSec":569.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a712bdba65936a9","etag":"7d1c633ad775705c16791bdfbbf17003","kichThuoc":68005844,"giay":575,"goc":1795610187503,"noiDung":"8ab19db5850da195"},
       "parts": [
         {"t":0,"den":82.18,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cửa kính và người đưa thư"},
         {"t":82.18,"den":167.07,"ten":"Chạy thật: bẫy node_modules · Slide: bind mount phủ lên"},
@@ -3748,7 +3748,7 @@
         {"t":560.8,"vi":"Bài sau, bài 13.3: dịch vụ thật cho test, Postgres dùng một lần rồi vứt."}
       ]
     },
-    "dk-13-3-db-that-cho-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-04-db-that-cho-test-f1af190e.mp4","durationSec":518.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-13-3-db-that-cho-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-04-db-that-cho-test-f1af190e.mp4","durationSec":518.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b74c465754feb8df","etag":"166fa4585f0a0253b26ef6400e39e0f7","kichThuoc":62746304,"giay":524,"goc":1795602537339,"noiDung":"0ce4aed2ad0580cf"},
       "parts": [
         {"t":0,"den":109.68,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái bàn thử dùng một lần"},
         {"t":109.68,"den":217.26,"ten":"Chạy thật: Postgres khởi động hai lần"},
@@ -3806,7 +3806,7 @@
         {"t":509.55,"vi":"Bài sau, bài 13.4: Docker trên Mac và Windows thật ra là một máy ảo Linux."}
       ]
     },
-    "dk-13-4-mac-windows": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-05-mac-windows-fe770778.mp4","durationSec":600.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-13-4-mac-windows": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/13-phat-trien/13-05-mac-windows-fe770778.mp4","durationSec":600.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6400a89c41da5185","etag":"9b7cc2f2f420dceafc6e48b1c1b5a2ca","kichThuoc":80621888,"giay":605,"goc":1795603016274,"noiDung":"649c9555c7b55d91"},
       "parts": [
         {"t":0,"den":118.54,"ten":"Ôn nhanh · hôm nay · Mô phỏng: căn phòng kín trong nhà"},
         {"t":118.54,"den":205.18,"ten":"Slide: máy ảo Linux · Chạy thật: ba nghìn tệp nhỏ"},
@@ -3866,7 +3866,7 @@
         {"t":589.55,"vi":"Bài sau là quiz chương 13. Chương 14 dùng Docker cho mọi việc, bắt đầu bằng chạy công cụ mà không cần cài."}
       ]
     },
-    "dk-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-01-slide-chuong-14-14b0d20f.mp4","durationSec":694.43,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-01-slide-chuong-14-14b0d20f.mp4","durationSec":694.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"36ea6dadc77c8a46","etag":"79bd72eae97e2ad61aa5efe944e47f64","kichThuoc":156885792,"giay":700,"goc":1795364027161,"noiDung":"766f3055dabc3f55"},
       "parts": [
         {"t":0,"den":102.48,"ten":"Mở đầu · bài này học gì"},
         {"t":102.48,"den":206.89,"ten":"Ví dụ bên phải"},
@@ -3982,7 +3982,7 @@
         {"t":690.97,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-14-1-cong-cu-khong-cai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-02-cong-cu-khong-cai-32b57466.mp4","durationSec":641.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-14-1-cong-cu-khong-cai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-02-cong-cu-khong-cai-32b57466.mp4","durationSec":641.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cdca0ddc3052a89c","etag":"adad0d6993a6ba67ca69584bb7b3a7f8","kichThuoc":71197193,"giay":647,"goc":1795603127291,"noiDung":"a465ed8987be1fea"},
       "parts": [
         {"t":0,"den":104.49,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tiệm cho mượn đồ nghề"},
         {"t":104.49,"den":194.32,"ten":"Chạy thật: -it trong script"},
@@ -4051,7 +4051,7 @@
         {"t":634.42,"vi":"Bài sau: mọi loại cơ sở dữ liệu và hạ tầng, mỗi thứ một lệnh."}
       ]
     },
-    "dk-14-2-kho-du-lieu-mot-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-03-kho-du-lieu-mot-lenh-9a77b1f5.mp4","durationSec":674.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-14-2-kho-du-lieu-mot-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-03-kho-du-lieu-mot-lenh-9a77b1f5.mp4","durationSec":674.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c800e71c6603e18c","etag":"519f21b609538d814a9d76f36c1f9fc6","kichThuoc":77868006,"giay":680,"goc":1795618292544,"noiDung":"7564337658777715"},
       "parts": [
         {"t":0,"den":104.39,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bảng tám công tắc"},
         {"t":104.39,"den":220.69,"ten":"Chạy thật: phép dò giết RabbitMQ · Slide: tám dịch vụ"},
@@ -4126,7 +4126,7 @@
         {"t":666.88,"vi":"Bài sau: tự host dịch vụ, có HTTPS tự động."}
       ]
     },
-    "dk-14-3-tu-host": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-04-tu-host-c6f6d86d.mp4","durationSec":560.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-14-3-tu-host": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-04-tu-host-c6f6d86d.mp4","durationSec":560.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"631ceb6621ffd0cc","etag":"bad2ac6131bf97135ad81796eb547ae0","kichThuoc":69907891,"giay":566,"goc":1795611131206,"noiDung":"34b574a0ce541110"},
       "parts": [
         {"t":0,"den":110.94,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một cửa trước"},
         {"t":110.94,"den":186.35,"ten":"Slide: Caddy và nginx · Chạy thật: HTTPS mà máy chưa tin"},
@@ -4189,7 +4189,7 @@
         {"t":553.57,"vi":"Bài sau: GPU và AI cục bộ trong container."}
       ]
     },
-    "dk-14-4-gpu-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-05-gpu-ai-24b24323.mp4","durationSec":570.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-14-4-gpu-ai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/14-moi-viec/14-05-gpu-ai-24b24323.mp4","durationSec":570.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a1778415022228bf","etag":"a2ea1e72658d0e97e121e4ab854bd18c","kichThuoc":68201949,"giay":576,"goc":1795523222159,"noiDung":"97f711e23ac2e709"},
       "parts": [
         {"t":0,"den":123.38,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ổ điện trong tường"},
         {"t":123.37,"den":212.85,"ten":"Slide: mảnh ghép ở máy chủ · Slide: thiếu toolkit"},
@@ -4252,7 +4252,7 @@
         {"t":562.81,"vi":"Bài sau là quiz chương 14. Chương 15 bắt đầu với BuildKit nâng cao."}
       ]
     },
-    "dk-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-01-slide-chuong-15-faae2d3f.mp4","durationSec":562.94,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-01-slide-chuong-15-faae2d3f.mp4","durationSec":562.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3ab31b925bb37030","etag":"d9eb988229d017dc2c57b7a49698b8b5","kichThuoc":144706109,"giay":568,"goc":1795361940040,"noiDung":"dfb447ea4b0d6dcc"},
       "parts": [
         {"t":0,"den":180.16,"ten":"Mở đầu · bài này học gì"},
         {"t":180.16,"den":356.89,"ten":"Chúng chạy container gắn ổ máy chủ"},
@@ -4351,7 +4351,7 @@
         {"t":560.01,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-15-1-buildx-bake": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-02-buildx-bake-059412ba.mp4","durationSec":572.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-15-1-buildx-bake": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-02-buildx-bake-059412ba.mp4","durationSec":572.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ce3edb47c913d435","etag":"d1564d95e4587b4877543df94d96500f","kichThuoc":68162749,"giay":577,"goc":1795610692224,"noiDung":"535bddfd4a619925"},
       "parts": [
         {"t":0,"den":105.6,"ten":"Ôn nhanh · hôm nay · Mô phỏng: xưởng dựng của riêng bạn"},
         {"t":105.6,"den":191.1,"ten":"Slide: builder và node"},
@@ -4412,7 +4412,7 @@
         {"t":565.17,"vi":"Bài sau: bảo mật sâu hơn, ai mới thật sự là root."}
       ]
     },
-    "dk-15-2-rootless-podman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-03-rootless-podman-23442329.mp4","durationSec":582.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-15-2-rootless-podman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-03-rootless-podman-23442329.mp4","durationSec":582.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3d107b91602f84be","etag":"df31c603fb12bdf1e7ba21d59f5bf124","kichThuoc":69227087,"giay":588,"goc":1795611018154,"noiDung":"d9f10bdea9a52d93"},
       "parts": [
         {"t":0,"den":105.24,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chìa khoá vạn năng"},
         {"t":105.24,"den":187.27,"ten":"Slide: nhóm docker là root · Chạy thật: Docker rootless"},
@@ -4475,7 +4475,7 @@
         {"t":575.77,"vi":"Bài sau: nhiều máy ở mức nhẹ, Docker Swarm."}
       ]
     },
-    "dk-15-3-swarm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-04-swarm-4c2632ac.mp4","durationSec":586.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-15-3-swarm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-04-swarm-4c2632ac.mp4","durationSec":586.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4d3d4c021f159467","etag":"648fa6874ae73787efa44701b4a5bc2b","kichThuoc":64144750,"giay":592,"goc":1795611073816,"noiDung":"3dde94673815a351"},
       "parts": [
         {"t":0,"den":114.79,"ten":"Ôn nhanh · hôm nay · Mô phỏng: người quản lý và ba người thợ"},
         {"t":114.79,"den":215.84,"ten":"Slide: manager và worker · Chạy thật: một service ba bản"},
@@ -4539,7 +4539,7 @@
         {"t":578.23,"vi":"Bài sau: từ Compose tới Kubernetes, và khi nào bạn không cần nó."}
       ]
     },
-    "dk-15-4-kubernetes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-05-kubernetes-791676bb.mp4","durationSec":545.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-15-4-kubernetes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/15-nang-cao/15-05-kubernetes-791676bb.mp4","durationSec":545.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1ccd464a472c98ac","etag":"8d3326bed3009def7d6c27ad9a21b628","kichThuoc":70830060,"giay":551,"goc":1795610823534,"noiDung":"563b2c46cbf23a1c"},
       "parts": [
         {"t":0,"den":96.13,"ten":"Ôn nhanh · hôm nay"},
         {"t":96.13,"den":172.11,"ten":"Slide: kind · Chạy thật: kubectl sinh YAML"},
@@ -4598,7 +4598,7 @@
         {"t":534.27,"vi":"Bài sau là quiz chương 15. Rồi chương 16: dự án cuối khoá, đóng gói và đưa một ứng dụng thật lên production."}
       ]
     },
-    "dk-16-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-01-slide-chuong-16-79c34010.mp4","durationSec":580.94,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-16-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-01-slide-chuong-16-79c34010.mp4","durationSec":580.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"72f4f96e9151f1f9","etag":"cf505e5de6fbab9e3f315ba16fa98bda","kichThuoc":148639720,"giay":586,"goc":1795357227688,"noiDung":"1ee54b067586a091"},
       "parts": [
         {"t":0,"den":180.79,"ten":"Mở đầu · bài này học gì"},
         {"t":180.79,"den":356.82,"ten":"Sang bài 16.2"},
@@ -4696,7 +4696,7 @@
         {"t":578.01,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-16-1-dong-goi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-02-dong-goi-9d365c4d.mp4","durationSec":822.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-16-1-dong-goi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-02-dong-goi-9d365c4d.mp4","durationSec":822.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b54fb899e62eacb6","etag":"af92cff59fc64ed76b19feb5a2855f70","kichThuoc":88010021,"giay":827,"goc":1794970417521,"noiDung":"c13b50fe02829883"},
       "parts": [
         {"t":0,"den":90.7,"ten":"Ôn nhanh · hôm nay · Slide: ứng dụng phòng khám"},
         {"t":90.7,"den":209.43,"ten":"Chạy thật: Dockerfile ngày 0 · Slide: ngày 0 nặng 2,2 GB"},
@@ -4782,7 +4782,7 @@
         {"t":816.04,"vi":"Bài sau: Compose cho dev và cho prod."}
       ]
     },
-    "dk-16-2-compose-dev-prod": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-03-compose-dev-prod-dc3eba8b.mp4","durationSec":652.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-16-2-compose-dev-prod": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-03-compose-dev-prod-dc3eba8b.mp4","durationSec":652.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"98a71ebb68c7882a","etag":"87e5f3bd26f75a881dc8fdb574f46bf7","kichThuoc":66803860,"giay":657,"goc":1794969997527,"noiDung":"3c39eecacc9b02ea"},
       "parts": [
         {"t":0,"den":106.57,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba tấm kính chồng lên nhau"},
         {"t":106.57,"den":226.08,"ten":"Slide: ba tệp · Chạy thật: hai mạng"},
@@ -4853,7 +4853,7 @@
         {"t":642.76,"vi":"Bài sau: đưa lên. CI build, registry, deploy và quay lui."}
       ]
     },
-    "dk-16-3-ci-ghcr-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-04-ci-ghcr-deploy-e674829b.mp4","durationSec":761.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-16-3-ci-ghcr-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-04-ci-ghcr-deploy-e674829b.mp4","durationSec":761.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4c69e99f51349032","etag":"d4310b4e6cf66d58e4a9c594c3bbf229","kichThuoc":79702752,"giay":767,"goc":1794953744563,"noiDung":"ffb83edbf5622211"},
       "parts": [
         {"t":0,"den":107.83,"ten":"Ôn nhanh · hôm nay · Mô phỏng: băng chuyền sáu trạm"},
         {"t":107.83,"den":192.38,"ten":"Slide: một tag, hai kiến trúc"},
@@ -4939,7 +4939,7 @@
         {"t":755.1,"vi":"Bài sau, bài cuối khoá: tuần đầu trên production."}
       ]
     },
-    "dk-16-4-van-hanh-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-05-van-hanh-su-co-b8f09817.mp4","durationSec":923.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-16-4-van-hanh-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/16-du-an-cuoi-khoa/16-05-van-hanh-su-co-b8f09817.mp4","durationSec":923.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2b2e6f045c5abc6d","etag":"b91f84d8bf17a0c3266522282cd26847","kichThuoc":103577041,"giay":929,"goc":1796072314890,"noiDung":"a6ff314c84b7f9ae"},
       "parts": [
         {"t":0,"den":102.51,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cây chẩn đoán"},
         {"t":102.51,"den":189.2,"ten":"Chạy thật: sao lưu và khôi phục thử"},
@@ -5048,7 +5048,7 @@
         {"t":913.88,"vi":"Đây là bài cuối của khoá Docker. Cảm ơn bạn đã đi tới tận đây, hẹn gặp ở bài thi cuối khoá."}
       ]
     },
-    "dk-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-01-slide-chuong-2-d1c7cc4a.mp4","durationSec":1367.19,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-01-slide-chuong-2-d1c7cc4a.mp4","durationSec":1367.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"36f0a1a3732816ed","etag":"418d535796d254bc87bed5b42af19a85","kichThuoc":254354940,"giay":1372,"goc":1795371076913,"noiDung":"bf18f80fed5788f6"},
       "parts": [
         {"t":0,"den":184.74,"ten":"Mở đầu · bài này học gì"},
         {"t":184.74,"den":359.91,"ten":"Cờ u chạy dưới UID của bạn"},
@@ -5305,7 +5305,7 @@
         {"t":1363.72,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-2-1-docker-run": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-02-docker-run-95435ddd.mp4","durationSec":921.15,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-2-1-docker-run": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-02-docker-run-95435ddd.mp4","durationSec":921.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d2dc6d04f5263625","etag":"bfb82be239a353bbd3eea02c9b41f14a","kichThuoc":102162211,"giay":926,"goc":1796197879239,"noiDung":"f2dc71299109bf73"},
       "parts": [
         {"t":0,"den":87.11,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tên ảnh là bức tường"},
         {"t":87.11,"den":215.32,"ten":"Chạy thật: cờ đặt sai chỗ"},
@@ -5458,7 +5458,7 @@
         {"t":914.44,"vi":"Bài sau, bài 2.2: quan sát một container đang chạy."}
       ]
     },
-    "dk-2-2-quan-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-03-quan-sat-bf93f3a1.mp4","durationSec":810.88,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-2-2-quan-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-03-quan-sat-bf93f3a1.mp4","durationSec":810.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4a28cb7e571522ba","etag":"0eb9c127ac825a4362ccd2f9a2fa28ac","kichThuoc":84563838,"giay":816,"goc":1796197941735,"noiDung":"0df205fabb6163d9"},
       "parts": [
         {"t":0,"den":97.98,"ten":"Ôn nhanh · hôm nay · Mô phỏng: sáu câu hỏi, sáu câu lệnh"},
         {"t":97.98,"den":213.73,"ten":"Chạy thật: docker logs và hai luồng"},
@@ -5596,7 +5596,7 @@
         {"t":803.11,"vi":"Bài sau, bài 2.3: vào bên trong, kể cả khi không có shell nào."}
       ]
     },
-    "dk-2-3-vao-ben-trong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-04-vao-ben-trong-065a6d7d.mp4","durationSec":731.87,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-2-3-vao-ben-trong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-04-vao-ben-trong-065a6d7d.mp4","durationSec":731.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1cec9b517ad26cbe","etag":"70238fe619013b49d63017a28a0a1caa","kichThuoc":80178894,"giay":737,"goc":1796197951301,"noiDung":"7bfd6f775219e329"},
       "parts": [
         {"t":0,"den":129.63,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba cửa vào một container"},
         {"t":129.63,"den":224.46,"ten":"Slide: exec mở tiến trình MỚI"},
@@ -5707,7 +5707,7 @@
         {"t":724.82,"vi":"Bài sau, bài 2.4: môi trường, người dùng và tham số."}
       ]
     },
-    "dk-2-4-moi-truong-nguoi-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-05-moi-truong-nguoi-dung-6d91f392.mp4","durationSec":735.81,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-2-4-moi-truong-nguoi-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-05-moi-truong-nguoi-dung-6d91f392.mp4","durationSec":735.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ed906710346d0cac","etag":"19bfd994e49b5657b6b09c7907821f1c","kichThuoc":79010297,"giay":741,"goc":1796197963205,"noiDung":"18ece6ad94121b30"},
       "parts": [
         {"t":0,"den":95.08,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn nguồn biến môi trường"},
         {"t":95.08,"den":184.07,"ten":"Chạy thật: ai thắng · Chạy thật: --env-file đọc nguyên văn"},
@@ -5833,7 +5833,7 @@
         {"t":727.81,"vi":"Bài sau, bài 2.5: giới hạn, chính sách khởi động lại và healthcheck."}
       ]
     },
-    "dk-2-5-gioi-han-restart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-06-gioi-han-restart-671c2c0f.mp4","durationSec":754.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-2-5-gioi-han-restart": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/02-chay-container/02-06-gioi-han-restart-671c2c0f.mp4","durationSec":754.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e18acbb182758d31","etag":"142c46516489ce65d65e672394454726","kichThuoc":82506358,"giay":760,"goc":1795603358915,"noiDung":"f7d3556136f53448"},
       "parts": [
         {"t":0,"den":103.27,"ten":"Ôn nhanh · hôm nay · Mô phỏng: trần bộ nhớ như cái ly"},
         {"t":103.27,"den":197.9,"ten":"Chạy thật: đâm vào tường có chủ ý · Slide: thử chạm trần"},
@@ -5918,7 +5918,7 @@
         {"t":746.68,"vi":"Hết Chương 2. Chương 3 bắt đầu với bài 3.1: đọc một cái tên ảnh."}
       ]
     },
-    "dk-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-01-slide-chuong-3-1c958ab3.mp4","durationSec":1165.33,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-01-slide-chuong-3-1c958ab3.mp4","durationSec":1165.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"04d3a0f9fcb34cef","etag":"e48c9311c8731f1f599e81a63d46f4bc","kichThuoc":225771774,"giay":1171,"goc":1795372971746,"noiDung":"edc6dbc672bab412"},
       "parts": [
         {"t":0,"den":180.33,"ten":"Mở đầu · bài này học gì"},
         {"t":180.33,"den":358.02,"ten":"Chỉ mục của nginx alpine có amd64"},
@@ -6127,7 +6127,7 @@
         {"t":1161.87,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-3-1-ten-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-02-ten-anh-92969ff7.mp4","durationSec":740.09,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-3-1-ten-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-02-ten-anh-92969ff7.mp4","durationSec":740.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d712bec58088693","etag":"09d3aa52bf684fafb92e84179098b778","kichThuoc":80009005,"giay":745,"goc":1796197925886,"noiDung":"c8d526b08f0e0e46"},
       "parts": [
         {"t":0,"den":95.34,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mổ một cái tên ảnh"},
         {"t":95.34,"den":195.12,"ten":"Chạy thật: bốn cách viết, một ảnh"},
@@ -6250,7 +6250,7 @@
         {"t":732.7,"vi":"Bài sau, bài 3.2: tag thì di chuyển, digest thì không."}
       ]
     },
-    "dk-3-2-tag-digest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-03-tag-digest-05f62fc2.mp4","durationSec":725.25,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-3-2-tag-digest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-03-tag-digest-05f62fc2.mp4","durationSec":725.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6df5ef33236ddeb6","etag":"2ccf2cfc883089967d79bdc1bd1932e1","kichThuoc":84551956,"giay":731,"goc":1796197954022,"noiDung":"b57be411141049da"},
       "parts": [
         {"t":0,"den":100.14,"ten":"Ôn nhanh · hôm nay · Mô phỏng: nhãn dán và vân tay"},
         {"t":100.14,"den":190.42,"ten":"Slide: docker tag dời nhãn không cảnh báo"},
@@ -6369,7 +6369,7 @@
         {"t":716.84,"vi":"Bài sau, bài 3.3: registry, Hub, GHCR và của riêng bạn."}
       ]
     },
-    "dk-3-3-registry": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-04-registry-89889863.mp4","durationSec":678.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-3-3-registry": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-04-registry-89889863.mp4","durationSec":678.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"596c6093436ac0f4","etag":"87d446c5741420c9c727f464b3d0cf45","kichThuoc":77718084,"giay":683,"goc":1795603184358,"noiDung":"a661f2525ae0dc45"},
       "parts": [
         {"t":0,"den":129.15,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba kho, một API"},
         {"t":129.15,"den":250.44,"ten":"Slide: config.json chỉ base64"},
@@ -6446,7 +6446,7 @@
         {"t":670.62,"vi":"Bài sau, bài 3.4: ảnh đa kiến trúc và lỗi exec format error."}
       ]
     },
-    "dk-3-4-da-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-05-da-kien-truc-0c2b3e77.mp4","durationSec":699.03,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-3-4-da-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-05-da-kien-truc-0c2b3e77.mp4","durationSec":699.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d1c2c491c372b1d","etag":"91ea66d1f6a73c5af1c7b05bfd709f46","kichThuoc":75780234,"giay":704,"goc":1796197983159,"noiDung":"f7e29321362bd80c"},
       "parts": [
         {"t":0,"den":83.36,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một tên, nhiều kiến trúc"},
         {"t":83.36,"den":171.96,"ten":"Slide: hai kiểu chết · Chạy thật: hai lỗi thật trên máy Mac"},
@@ -6551,7 +6551,7 @@
         {"t":691.28,"vi":"Bài sau, bài 3.5: giữ cho var lib docker khỏi nuốt cả cái đĩa."}
       ]
     },
-    "dk-3-5-don-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-06-don-dia-3403f6fc.mp4","durationSec":594.68,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-3-5-don-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/03-anh-registry/03-06-don-dia-3403f6fc.mp4","durationSec":594.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0cf95d8daf76d2ba","etag":"a3c852091513e02218f08f6445a039f9","kichThuoc":68246068,"giay":600,"goc":1796197882317,"noiDung":"c74021cf5d8261b7"},
       "parts": [
         {"t":0,"den":118.07,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái đĩa đầy dần"},
         {"t":118.07,"den":195.98,"ten":"Slide: máy dựng ôm 355 GB bộ đệm"},
@@ -6652,7 +6652,7 @@
         {"t":585.64,"vi":"Hết Chương 3. Chương 4 bắt đầu với bài 4.1: Dockerfile đầu tiên, và ngữ cảnh dựng."}
       ]
     },
-    "dk-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-01-slide-chuong-4-432a0d09.mp4","durationSec":1238.8,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-01-slide-chuong-4-432a0d09.mp4","durationSec":1238.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1cc5d634b6bea247","etag":"30b81223e84a4708739571ecb8982dbb","kichThuoc":233871094,"giay":1244,"goc":1794978129649,"noiDung":"6f64b5c2043039e4"},
       "parts": [
         {"t":0,"den":112.65,"ten":"Mở đầu · bài này học gì"},
         {"t":112.65,"den":288.15,"ten":"Trước khi chạy dòng nào"},
@@ -6882,7 +6882,7 @@
         {"t":1230.12,"vi":"Bài kế là 4.1: Dockerfile đầu tiên, và ngữ cảnh dựng. Hẹn gặp bạn."}
       ]
     },
-    "dk-4-1-dockerfile-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-02-dockerfile-dau-tien-bcfb4fd4.mp4","durationSec":680.3,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-4-1-dockerfile-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-02-dockerfile-dau-tien-bcfb4fd4.mp4","durationSec":680.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8816398d71dc5eb6","etag":"0ed4efb2f92ad21e6ca446a7a417b2ab","kichThuoc":75527579,"giay":686,"goc":1796198088949,"noiDung":"22b3ef86f289d6e5"},
       "parts": [
         {"t":0,"den":111.29,"ten":"Ôn nhanh · hôm nay · Chạy thật: một ứng dụng thật"},
         {"t":111.29,"den":223.46,"ten":"Chạy thật: dựng, chạy, gọi"},
@@ -6993,7 +6993,7 @@
         {"t":673.01,"vi":"Bài sau, bài 4.2: mọi chỉ thị, và nó thật sự làm gì."}
       ]
     },
-    "dk-4-2-cac-chi-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-03-cac-chi-thi-71cbd031.mp4","durationSec":694.84,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-4-2-cac-chi-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-03-cac-chi-thi-71cbd031.mp4","durationSec":694.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f4bd7eccb68e7716","etag":"31014984ee4f4571c5e6229abcc1a69a","kichThuoc":82433162,"giay":700,"goc":1796198091001,"noiDung":"768c8b393ad83362"},
       "parts": [
         {"t":0,"den":114.29,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chỉ thị nhóm theo cái giá"},
         {"t":114.29,"den":206.68,"ten":"Slide: RUN — mỗi dòng một shell mới"},
@@ -7110,7 +7110,7 @@
         {"t":686.79,"vi":"Bài sau, bài 4.3: CMD, ENTRYPOINT và script entrypoint."}
       ]
     },
-    "dk-4-3-cmd-entrypoint": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-04-cmd-entrypoint-2ad758c5.mp4","durationSec":709.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-4-3-cmd-entrypoint": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-04-cmd-entrypoint-2ad758c5.mp4","durationSec":709.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"55567a6946aaa27d","etag":"a7cf048894e2e2f1f59c00058aaa96c4","kichThuoc":79228866,"giay":715,"goc":1795603296816,"noiDung":"392c10cd4a15051b"},
       "parts": [
         {"t":0,"den":126.39,"ten":"Ôn nhanh · hôm nay · Mô phỏng: lệnh chạy = ENTRYPOINT + CMD"},
         {"t":126.39,"den":251.94,"ten":"Slide: lệnh cuối = ENTRYPOINT + CMD"},
@@ -7190,7 +7190,7 @@
         {"t":702.02,"vi":"Bài sau, bài 4.4: ARG và ENV, lúc dựng so với lúc chạy."}
       ]
     },
-    "dk-4-4-arg-env": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-05-arg-env-b42411bb.mp4","durationSec":747.3,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-4-4-arg-env": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-05-arg-env-b42411bb.mp4","durationSec":747.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5556ed91b246a7f4","etag":"b7a8c7be3a0fc238cd1dffc507e93dab","kichThuoc":80529073,"giay":753,"goc":1796198242988,"noiDung":"2dcbfbf4d20373dd"},
       "parts": [
         {"t":0,"den":123.54,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai thời điểm"},
         {"t":123.54,"den":240.04,"ten":"Slide: ARG sống lúc dựng, ENV đi theo ảnh"},
@@ -7315,7 +7315,7 @@
         {"t":737.61,"vi":"Bài sau, bài 4.5: công thức cho Node, Next.js, Python, Go và trang tĩnh."}
       ]
     },
-    "dk-4-5-cong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-06-cong-thuc-f7525471.mp4","durationSec":849.98,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-4-5-cong-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/04-dockerfile/04-06-cong-thuc-f7525471.mp4","durationSec":849.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f33ad16c95b568f","etag":"6a6f3e8580cdbf9a1c27b33ddfd1364a","kichThuoc":106275594,"giay":855,"goc":1796198472913,"noiDung":"83ee0b9a5a96bb7b"},
       "parts": [
         {"t":0,"den":134.3,"ten":"Ôn nhanh · hôm nay"},
         {"t":134.3,"den":226.28,"ten":"Chạy thật: công thức 2 · Next.js standalone"},
@@ -7452,7 +7452,7 @@
         {"t":843.28,"vi":"Bài sau, bài 4.6: kiểm tra cả chương Dockerfile."}
       ]
     },
-    "dk-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-01-slide-chuong-5-6879e87b.mp4","durationSec":1206.95,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-01-slide-chuong-5-6879e87b.mp4","durationSec":1206.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4f523694b9d6f7f0","etag":"11228e1b678f2c5c93147876e23e91af","kichThuoc":208560480,"giay":1212,"goc":1794976551982,"noiDung":"3f8ca13c80cecf12"},
       "parts": [
         {"t":0,"den":136.53,"ten":"Mở đầu · bài này học gì"},
         {"t":136.53,"den":315.61,"ten":"Bước bốn npm ci chạy lại hai phẩy…"},
@@ -7674,7 +7674,7 @@
         {"t":1203.54,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-5-1-cache-quyet-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-02-cache-quyet-dinh-d99b4411.mp4","durationSec":636.36,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-5-1-cache-quyet-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-02-cache-quyet-dinh-d99b4411.mp4","durationSec":636.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef71cb68bf70ecb9","etag":"9a4486fe270e5f3f187cdd6e0342672f","kichThuoc":74695965,"giay":642,"goc":1796198587891,"noiDung":"d45b039f5887f73d"},
       "parts": [
         {"t":0,"den":84.05,"ten":"Ôn nhanh · hôm nay · Mô phỏng: khoá như dãy domino"},
         {"t":84.05,"den":172.69,"ten":"Slide: RUN nhìn chuỗi, COPY nhìn nội dung"},
@@ -7791,7 +7791,7 @@
         {"t":628.69,"vi":"Bài sau, bài 5.2: thứ tự, biến bốn phút dựng lại thành sáu giây."}
       ]
     },
-    "dk-5-2-thu-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-03-thu-tu-67ecc77e.mp4","durationSec":547.09,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-5-2-thu-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-03-thu-tu-67ecc77e.mp4","durationSec":547.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"85459d84d3134fb0","etag":"a1eb0a735d7d03e646b407eb9103128d","kichThuoc":60428939,"giay":552,"goc":1796198485633,"noiDung":"7eda37a23c3d9def"},
       "parts": [
         {"t":0,"den":99.7,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cùng chỉ thị, khác thứ tự"},
         {"t":99.7,"den":190.93,"ten":"Slide: đổi chỗ một dòng COPY"},
@@ -7880,7 +7880,7 @@
         {"t":538.37,"vi":"Bài sau, bài 5.3: cache mount, giữ lại phần đã tải giữa các lượt dựng."}
       ]
     },
-    "dk-5-3-cache-mount": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-04-cache-mount-730fe50f.mp4","durationSec":539.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-5-3-cache-mount": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-04-cache-mount-730fe50f.mp4","durationSec":539.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"055fb5a472f4fd1e","etag":"d34e69ca8fdbb1ed94b9f1994aa959f2","kichThuoc":66944316,"giay":545,"goc":1795602716619,"noiDung":"ef08119219335b5e"},
       "parts": [
         {"t":0,"den":118.65,"ten":"Ôn nhanh · hôm nay"},
         {"t":118.64,"den":193.97,"ten":"Slide: 63 giây so với 9 giây"},
@@ -7947,7 +7947,7 @@
         {"t":532.94,"vi":"Bài sau, bài 5.4: chia sẻ cache với CI."}
       ]
     },
-    "dk-5-4-cache-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-05-cache-ci-e9045941.mp4","durationSec":489.14,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-5-4-cache-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-05-cache-ci-e9045941.mp4","durationSec":489.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ee6f3672cb593ed5","etag":"87e5ef51a597c0139dd33878d0c57dbf","kichThuoc":60644706,"giay":494,"goc":1796198555938,"noiDung":"8e522f47fa3eff87"},
       "parts": [
         {"t":0,"den":104.42,"ten":"Ôn nhanh · hôm nay · Mô phỏng: gửi hộp cache giữa hai máy"},
         {"t":104.42,"den":191.38,"ten":"Slide: một workflow GitHub Actions"},
@@ -8027,7 +8027,7 @@
         {"t":482.99,"vi":"Bài sau, bài 5.5: chẩn đoán một lượt dựng chậm."}
       ]
     },
-    "dk-5-5-chan-doan-dung-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-06-chan-doan-dung-cham-5bb8c05d.mp4","durationSec":589.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-5-5-chan-doan-dung-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/05-cache/05-06-chan-doan-dung-cham-5bb8c05d.mp4","durationSec":589.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cd5f77b5bac5681b","etag":"1be939506e2fb3d56080c7333f213963","kichThuoc":66767199,"giay":595,"goc":1795602894786,"noiDung":"d71c57168cea3394"},
       "parts": [
         {"t":0,"den":91.46,"ten":"Ôn nhanh · hôm nay · Chạy thật: ba phép đo"},
         {"t":91.46,"den":168.74,"ten":"Chạy thật: tìm cái bước đắt tiền · Mô phỏng: biểu đồ thác"},
@@ -8097,7 +8097,7 @@
         {"t":583.14,"vi":"Bài sau, bài 5.6: kiểm tra cả Chương 5."}
       ]
     },
-    "dk-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-01-slide-chuong-6-06c9f338.mp4","durationSec":882.65,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-01-slide-chuong-6-06c9f338.mp4","durationSec":882.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f1af61566b045fa2","etag":"3674e523b318aac31116c246e0331ac7","kichThuoc":193086958,"giay":888,"goc":1795368148708,"noiDung":"3fdfbe9881bafa4d"},
       "parts": [
         {"t":0,"den":183.22,"ten":"Mở đầu · bài này học gì"},
         {"t":183.22,"den":357.55,"ten":"Distroless cho production ổn định"},
@@ -8264,7 +8264,7 @@
         {"t":879.17,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-6-1-multi-stage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-02-multi-stage-470c3d8f.mp4","durationSec":590.62,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-6-1-multi-stage": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-02-multi-stage-470c3d8f.mp4","durationSec":590.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4c407e2c28958a74","etag":"bf836af9213902695f08fef1e6d3a0b4","kichThuoc":65301937,"giay":596,"goc":1796198578761,"noiDung":"fda238d9cb1d4306"},
       "parts": [
         {"t":0,"den":117.58,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai căn bếp"},
         {"t":117.58,"den":201.99,"ten":"Slide: stage sau bắt đầu trống · Slide: 1,88 GB xuống 467 MB"},
@@ -8364,7 +8364,7 @@
         {"t":583.63,"vi":"Bài sau, bài 6.2: chọn ảnh nền, và cái bẫy musl."}
       ]
     },
-    "dk-6-2-chon-anh-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-03-chon-anh-nen-6a4e589b.mp4","durationSec":723.97,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-6-2-chon-anh-nen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-03-chon-anh-nen-6a4e589b.mp4","durationSec":723.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"62a1591bdcbb3e3d","etag":"fdb34b57959f7b3dc16bc962e1e1fc0c","kichThuoc":83096338,"giay":729,"goc":1796198767041,"noiDung":"ebb4f34aa90e0301"},
       "parts": [
         {"t":0,"den":99.12,"ten":"Ôn nhanh · hôm nay · Chạy thật: bốn ảnh nền, hai cột"},
         {"t":99.12,"den":181.2,"ten":"Mô phỏng: cùng điện, khác phích cắm"},
@@ -8486,7 +8486,7 @@
         {"t":716.8,"vi":"Bài sau, bài 6.3: tìm ra và cắt đi những megabyte."}
       ]
     },
-    "dk-6-3-cat-kich-thuoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-04-cat-kich-thuoc-901455c4.mp4","durationSec":671.2,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-6-3-cat-kich-thuoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-04-cat-kich-thuoc-901455c4.mp4","durationSec":671.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ece30d2579993de2","etag":"c0f0673b10e68cf627cf2b7be37bf228","kichThuoc":75230365,"giay":676,"goc":1796198694477,"noiDung":"33353673ee024bf1"},
       "parts": [
         {"t":0,"den":91.92,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tìm tầng béo"},
         {"t":91.92,"den":194.52,"ten":"Slide: đo trước khi cắt · Tám việc có tác dụng, theo thứ tự"},
@@ -8599,7 +8599,7 @@
         {"t":664.47,"vi":"Bài sau, bài 6.4: chạy một container cho an toàn."}
       ]
     },
-    "dk-6-4-chay-an-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-05-chay-an-toan-54c217f9.mp4","durationSec":649.39,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-6-4-chay-an-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-05-chay-an-toan-54c217f9.mp4","durationSec":649.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7e2b477825f03773","etag":"108d304234118f4c3ddffade6d4f61f7","kichThuoc":80117053,"giay":655,"goc":1796198772829,"noiDung":"f7d48cca4f7e81e6"},
       "parts": [
         {"t":0,"den":94.84,"ten":"Ôn nhanh · hôm nay · Mô phỏng: năm lớp khoá"},
         {"t":94.84,"den":189.81,"ten":"Slide: năm lớp khoá quanh tiến trình"},
@@ -8706,7 +8706,7 @@
         {"t":642,"vi":"Bài sau, bài 6.5: quét lỗ hổng, SBOM và chuỗi cung ứng."}
       ]
     },
-    "dk-6-5-quet-chuoi-cung-ung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-06-quet-chuoi-cung-ung-6b520419.mp4","durationSec":594.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-6-5-quet-chuoi-cung-ung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/06-anh-nho-an-toan/06-06-quet-chuoi-cung-ung-6b520419.mp4","durationSec":594.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d2d2e913f75f8b7e","etag":"4ee2c8a18d4c4ab345ccc3c38d2775a9","kichThuoc":66429611,"giay":599,"goc":1795602948677,"noiDung":"a8b6565a90b95248"},
       "parts": [
         {"t":0,"den":103.81,"ten":"Ôn nhanh · hôm nay · Mô phỏng: băng chuyền chuỗi cung ứng"},
         {"t":103.8,"den":185.68,"ten":"Slide: chuỗi cung ứng · Slide: 12 lỗi có bản vá ⇒ còn 1"},
@@ -8777,7 +8777,7 @@
         {"t":585.57,"vi":"Hết Chương 6. Chương 7: dữ liệu, với volume, bind mount và tmpfs."}
       ]
     },
-    "dk-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-01-slide-chuong-7-8c2734a0.mp4","durationSec":958.81,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-01-slide-chuong-7-8c2734a0.mp4","durationSec":958.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d16dec961d964933","etag":"ce1acf15bf0737ee17fdc2390a779cde","kichThuoc":192853836,"giay":964,"goc":1795021612950,"noiDung":"d694579113ce0cb5"},
       "parts": [
         {"t":0,"den":137.82,"ten":"Mở đầu · bài này học gì"},
         {"t":137.82,"den":260.57,"ten":"Bẫy: gõ nhầm đường một tệp chưa có"},
@@ -8956,7 +8956,7 @@
         {"t":949.96,"vi":"Bài kế là 7.1: vì sao container quên, và ba cách chữa. Hẹn gặp bạn."}
       ]
     },
-    "dk-7-1-ba-cach-gan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-02-ba-cach-gan-6d6d527a.mp4","durationSec":621.61,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-7-1-ba-cach-gan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-02-ba-cach-gan-6d6d527a.mp4","durationSec":621.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"26465d6396d577f9","etag":"541451479f1aedba87ef9c2e778a8697","kichThuoc":69263827,"giay":627,"goc":1796198697735,"noiDung":"ff992dc897a0051e"},
       "parts": [
         {"t":0,"den":87.37,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bàn làm việc của container"},
         {"t":87.37,"den":170.59,"ten":"Slide: tầng ghi chết theo docker rm"},
@@ -9053,7 +9053,7 @@
         {"t":615.42,"vi":"Bài sau, bài 7.2: volume, đào sâu."}
       ]
     },
-    "dk-7-2-volume": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-03-volume-5effb656.mp4","durationSec":584.35,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-7-2-volume": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-03-volume-5effb656.mp4","durationSec":584.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1748862c48715e02","etag":"f40eeb63e252ca3203da32ba365b77b0","kichThuoc":67086267,"giay":590,"goc":1796198790988,"noiDung":"1efb3ecf9b786515"},
       "parts": [
         {"t":0,"den":92.34,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tủ ngăn kéo có nhãn"},
         {"t":92.34,"den":173.17,"ten":"Slide: volume chỉ là một thư mục"},
@@ -9160,7 +9160,7 @@
         {"t":576.8,"vi":"Bài sau, bài 7.3: bind mount, và bốn cái bẫy."}
       ]
     },
-    "dk-7-3-bind-mount": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-04-bind-mount-8e7b84e0.mp4","durationSec":672.06,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-7-3-bind-mount": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-04-bind-mount-8e7b84e0.mp4","durationSec":672.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4fa8bfcb374453b2","etag":"93e2f98b3543e1d47f0ebff09fe10550","kichThuoc":81202977,"giay":677,"goc":1796198911358,"noiDung":"631847e440402fba"},
       "parts": [
         {"t":0,"den":100.46,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ô cửa nhìn ra thư mục của bạn"},
         {"t":100.46,"den":188.56,"ten":"Slide: sửa trên máy, container thấy ngay"},
@@ -9266,7 +9266,7 @@
         {"t":664.16,"vi":"Bài sau, bài 7.4: tmpfs, gốc chỉ đọc, và bí mật."}
       ]
     },
-    "dk-7-4-tmpfs-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-05-tmpfs-bi-mat-bb78d582.mp4","durationSec":588.5,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-7-4-tmpfs-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-05-tmpfs-bi-mat-bb78d582.mp4","durationSec":588.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a642569c72aebd2","etag":"4e61d633f058435def0f80c4b4265478","kichThuoc":64583963,"giay":594,"goc":1796198888339,"noiDung":"fbf5fd4fdf47c4f2"},
       "parts": [
         {"t":0,"den":100.31,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tấm bảng trắng"},
         {"t":100.31,"den":194.77,"ten":"Chạy thật: restart cũng xoá · Slide: tmpfs là RAM"},
@@ -9369,7 +9369,7 @@
         {"t":581.55,"vi":"Bài sau, bài 7.5: sao lưu, khôi phục, di chuyển."}
       ]
     },
-    "dk-7-5-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-06-sao-luu-d90e8315.mp4","durationSec":586.46,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-7-5-sao-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/07-du-lieu/07-06-sao-luu-d90e8315.mp4","durationSec":586.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6382f7f8959c399b","etag":"253cf2fb0a801c501b4a816b3dbd92eb","kichThuoc":70444322,"giay":592,"goc":1796199163256,"noiDung":"658e245996ba416c"},
       "parts": [
         {"t":0,"den":87.83,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bản sao và hy vọng"},
         {"t":87.83,"den":166.38,"ten":"Slide: volume :ro + thư mục máy + tar"},
@@ -9464,7 +9464,7 @@
         {"t":580.85,"vi":"Hết Chương 7. Chương 8: mạng."}
       ]
     },
-    "dk-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-01-slide-chuong-8-563ab11b.mp4","durationSec":990.27,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-01-slide-chuong-8-563ab11b.mp4","durationSec":990.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6e21743368bbef8d","etag":"2c9fd88ace789f1c0ee0653b13676b65","kichThuoc":203864083,"giay":996,"goc":1794979322447,"noiDung":"6162fc7ea59700de"},
       "parts": [
         {"t":0,"den":184.79,"ten":"Mở đầu · bài này học gì"},
         {"t":184.79,"den":359.37,"ten":"Bridge mặc định không trả lời tên"},
@@ -9634,7 +9634,7 @@
         {"t":986.75,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-8-1-mang-bridge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-02-mang-bridge-be19910b.mp4","durationSec":583.65,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-8-1-mang-bridge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-02-mang-bridge-be19910b.mp4","durationSec":583.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f77c49aaec586f26","etag":"3656fe93040d63688597a87f65b463e9","kichThuoc":67055218,"giay":589,"goc":1796199187615,"noiDung":"36a43a527542f478"},
       "parts": [
         {"t":0,"den":86.64,"ten":"Ôn nhanh · hôm nay"},
         {"t":86.64,"den":191.27,"ten":"Chạy thật: lần theo sợi dây veth"},
@@ -9729,7 +9729,7 @@
         {"t":576.45,"vi":"Bài sau, bài 8.2: công bố cổng, và cái bẫy tường lửa."}
       ]
     },
-    "dk-8-2-cong-bo-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-03-cong-bo-cong-d5b08cd3.mp4","durationSec":781.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-8-2-cong-bo-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-03-cong-bo-cong-d5b08cd3.mp4","durationSec":781.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"94d54580dd56830e","etag":"d44958bc32a07f2bacbb1e9cb85d042c","kichThuoc":95182822,"giay":787,"goc":1795603677925,"noiDung":"8d6035fa9db70e1b"},
       "parts": [
         {"t":0,"den":87.36,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ngôi nhà nhiều cửa"},
         {"t":87.36,"den":169.12,"ten":"Slide: EXPOSE chỉ là ghi chú"},
@@ -9816,7 +9816,7 @@
         {"t":774.73,"vi":"Bài sau, bài 8.3: container nói chuyện với nhau."}
       ]
     },
-    "dk-8-3-goi-nhau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-04-goi-nhau-3bfede43.mp4","durationSec":652.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-8-3-goi-nhau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-04-goi-nhau-3bfede43.mp4","durationSec":652.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3bc40f5a3cd74ef8","etag":"13a8c48dc92abba0c4b35f7d1e9b9ecd","kichThuoc":74312168,"giay":658,"goc":1795603239049,"noiDung":"ff885bcc8f34761f"},
       "parts": [
         {"t":0,"den":101.68,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cuốn danh bạ của mạng"},
         {"t":101.68,"den":182.35,"ten":"Slide: DNS nhúng 127.0.0.11 · Chạy thật: mở nắp DNS nhúng"},
@@ -9887,7 +9887,7 @@
         {"t":644.24,"vi":"Bài sau, bài 8.4: localhost, máy chủ, và --network host."}
       ]
     },
-    "dk-8-4-toi-may-chu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-05-toi-may-chu-57a2c9da.mp4","durationSec":538.53,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-8-4-toi-may-chu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-05-toi-may-chu-57a2c9da.mp4","durationSec":538.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f1ffc549ea9b60d","etag":"ac4e24da7e073b883519d6aeb55c7cb3","kichThuoc":63699231,"giay":544,"goc":1796199192545,"noiDung":"d8803f4d004a87af"},
       "parts": [
         {"t":0,"den":108.79,"ten":"Ôn nhanh · hôm nay · Mô phỏng: localhost là một tấm gương"},
         {"t":108.79,"den":232.23,"ten":"Slide: bốn chữ localhost"},
@@ -9973,7 +9973,7 @@
         {"t":532.17,"vi":"Bài sau, bài 8.5: chẩn đoán mạng container."}
       ]
     },
-    "dk-8-5-chan-doan-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-06-chan-doan-mang-50c5ec6a.mp4","durationSec":570.08,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-8-5-chan-doan-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/08-mang/08-06-chan-doan-mang-50c5ec6a.mp4","durationSec":570.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f0a3d31e9782b3e1","etag":"5d344fd9eedb14a9d521e7860a590b9a","kichThuoc":66583992,"giay":575,"goc":1796199275113,"noiDung":"9799d7263d55f303"},
       "parts": [
         {"t":0,"den":115.16,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn cánh cửa, mở đúng thứ tự"},
         {"t":115.16,"den":208.69,"ten":"Slide: bốn câu hỏi theo thứ tự"},
@@ -10071,7 +10071,7 @@
         {"t":561.21,"vi":"Hết Chương 8. Chương 9: Compose, một tệp thay cho năm lệnh docker run."}
       ]
     },
-    "dk-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-01-slide-chuong-9-50afc5a2.mp4","durationSec":909.17,"nguonCau":"srt","nguonPhan":"cau",
+    "dk-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-01-slide-chuong-9-50afc5a2.mp4","durationSec":909.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3630878203f19cec","etag":"47061e6aa9916f9cacfb1ec8c3e44119","kichThuoc":184208703,"giay":914,"goc":1795370179334,"noiDung":"5122a8fc498c62f2"},
       "parts": [
         {"t":0,"den":178.75,"ten":"Mở đầu · bài này học gì"},
         {"t":178.75,"den":357.56,"ten":"Bài 9.2: hầu hết khoá dịch vụ là…"},
@@ -10235,7 +10235,7 @@
         {"t":905.71,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dk-9-1-file-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-02-file-dau-tien-70b8893b.mp4","durationSec":549.54,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-9-1-file-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-02-file-dau-tien-70b8893b.mp4","durationSec":549.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98323334b3f85906","etag":"f2a48525abe13d547283c0fd657871b8","kichThuoc":62047525,"giay":555,"goc":1796199262968,"noiDung":"c3569554c5b2f398"},
       "parts": [
         {"t":0,"den":95.13,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bảy lệnh, một tệp"},
         {"t":95.13,"den":199.03,"ten":"Chạy thật: up xanh hết, rồi kiểm lại"},
@@ -10329,7 +10329,7 @@
         {"t":543.61,"vi":"Bài sau, bài 9.2: tra cứu một dịch vụ."}
       ]
     },
-    "dk-9-2-tra-cuu-dich-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-03-tra-cuu-dich-vu-8856851a.mp4","durationSec":510.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dk-9-2-tra-cuu-dich-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-03-tra-cuu-dich-vu-8856851a.mp4","durationSec":510.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3c0708d91443528b","etag":"df0b1094629d2318d9d568c3911407b5","kichThuoc":55093564,"giay":516,"goc":1795603066326,"noiDung":"655c34c77d650aa2"},
       "parts": [
         {"t":0,"den":102.69,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một dịch vụ là một cái tủ"},
         {"t":102.69,"den":223.24,"ten":"Chạy thật: YAML tự đổi giá trị"},
@@ -10387,7 +10387,7 @@
         {"t":502.53,"vi":"Bài sau, bài 9.3: depends_on, healthcheck, và thứ tự khởi động."}
       ]
     },
-    "dk-9-3-thu-tu-khoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-04-thu-tu-khoi-dong-76ffe2dd.mp4","durationSec":598.18,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-9-3-thu-tu-khoi-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-04-thu-tu-khoi-dong-76ffe2dd.mp4","durationSec":598.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c56397c7d44d4205","etag":"d107356012e115fef5202843141293f8","kichThuoc":66622853,"giay":603,"goc":1796199366110,"noiDung":"782bc3259a8aa1b5"},
       "parts": [
         {"t":0,"den":111.64,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đèn bật chưa phải đèn xanh"},
         {"t":111.64,"den":207.68,"ten":"Slide: depends_on trần"},
@@ -10490,7 +10490,7 @@
         {"t":590.6,"vi":"Bài sau, bài 9.4: biến, tệp .env, và profile."}
       ]
     },
-    "dk-9-4-bien-profile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-05-bien-profile-d19cb859.mp4","durationSec":602.82,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-9-4-bien-profile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-05-bien-profile-d19cb859.mp4","durationSec":602.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4422a5a4077e65d4","etag":"46310cfd7781cf1a50f515c223d5169f","kichThuoc":62841692,"giay":608,"goc":1796199380121,"noiDung":"76bc868c16013046"},
       "parts": [
         {"t":0,"den":100.85,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai cái .env, hai người đọc"},
         {"t":100.85,"den":214.3,"ten":"Slide: hai cái .env · Chạy thật: sáu dạng nội suy"},
@@ -10597,7 +10597,7 @@
         {"t":595.99,"vi":"Bài sau, bài 9.5: nhiều tệp, dev với prod."}
       ]
     },
-    "dk-9-5-nhieu-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-06-nhieu-file-3f7b86f8.mp4","durationSec":517.86,"nguonCau":"srt","nguonPhan":"canh",
+    "dk-9-5-nhieu-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/docker/09-compose/09-06-nhieu-file-3f7b86f8.mp4","durationSec":517.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"56b5ace50e29a852","etag":"15f07fb44056aa7b69492d116ec23381","kichThuoc":53520931,"giay":523,"goc":1796199342884,"noiDung":"3fc687563cc12ec0"},
       "parts": [
         {"t":0,"den":99.42,"ten":"Ôn nhanh · hôm nay · Mô phỏng: giấy can chồng lên tờ nền"},
         {"t":99.42,"den":209.21,"ten":"Slide: override tự nạp · Chạy thật: luật hợp nhất"},

@@ -2,7 +2,7 @@
   "courseSlug": "huong-dan-ct-work",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "ctw-01-bat-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-6cb8dece.mp4","durationSec":463.49,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-01-bat-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-6cb8dece.mp4","durationSec":463.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57c398318d3f3a7c","etag":"465a5103a44fb0b7d6704c5d73af8e8a","kichThuoc":45334572,"giay":469,"goc":1796619756004,"noiDung":"cfc33793a8b7dcd5"},
       "parts": [
         {"t":0,"den":118.26,"ten":"Mở đầu · Nhóm chat lộn xộn"},
         {"t":118.26,"den":200.13,"ten":"Trang không gian · Tạo không gian mới"},
@@ -84,7 +84,7 @@
         {"t":452.8,"vi":"Còn bây giờ, bạn mở CT Work theo link ngay dưới video, tạo không gian và dự án đầu tiên của nhóm mình, rồi hẵng sang tập sau cho chắc nhé."}
       ]
     },
-    "ctw-02-board-hang-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-94e263f0.mp4","durationSec":371.29,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-02-board-hang-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-94e263f0.mp4","durationSec":371.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b96b6b6b9cde466d","etag":"938271a8d36b0fa881d4ef5c18b55c9c","kichThuoc":35767454,"giay":377,"goc":1796791677357,"noiDung":"34e692222bac19c3"},
       "parts": [
         {"t":0,"den":122.66,"ten":"Mở đầu · Board là gì"},
         {"t":122.66,"den":234.04,"ten":"Chip \"Chờ…\" · Kéo thẻ"},
@@ -160,7 +160,7 @@
         {"t":360.14,"vi":"Còn bây giờ, bạn mở CT Work theo link dưới video, tạo vài thẻ cho nhóm và tập kéo, lọc, nhóm theo người, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-03-the-viec-chi-tiet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-d6c5e322.mp4","durationSec":376.24,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-03-the-viec-chi-tiet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-d6c5e322.mp4","durationSec":376.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"39b63d1f03f55c25","etag":"26145af367f64d86fa7b21292c888e87","kichThuoc":37040042,"giay":382,"goc":1796653979212,"noiDung":"b00a6981e5d5dc8b"},
       "parts": [
         {"t":0,"den":122.94,"ten":"Mở đầu · Thẻ viết cụt lủn"},
         {"t":122.94,"den":231.81,"ten":"Chia việc con · Liên kết chặn"},
@@ -227,7 +227,7 @@
         {"t":365.75,"vi":"Còn bây giờ, bạn mở CT Work theo link dưới video, viết lại cho thật đủ một thẻ việc của nhóm mình, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-04-tro-chuyen-docs-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-f6910c3c.mp4","durationSec":363.68,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-04-tro-chuyen-docs-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-f6910c3c.mp4","durationSec":363.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6e3bd9b4d83ba1d","etag":"6c19559ce7382031f85b7663652e516d","kichThuoc":31223645,"giay":369,"goc":1797603922937,"noiDung":"5819421dcb65d955"},
       "parts": [
         {"t":0,"den":100.26,"ten":"Mở đầu · Năm cái app cho một nhóm"},
         {"t":100.26,"den":176.74,"ten":"Gửi tin và gọi · Đọc Docs"},
@@ -289,7 +289,7 @@
         {"t":352.88,"vi":"Còn bây giờ, bạn mở CT Work theo link dưới video, gửi tin đầu tiên vào kênh nhóm và viết trang quy ước, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-05-moi-nhom-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-4f87f495.mp4","durationSec":370.25,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-05-moi-nhom-phan-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-4f87f495.mp4","durationSec":370.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"baa52ec7d039756a","etag":"08e3c7ced5aadc47c3c77ae5c873f8fb","kichThuoc":34080691,"giay":376,"goc":1796795582230,"noiDung":"b91c2865693606f9"},
       "parts": [
         {"t":0,"den":100.54,"ten":"Mở đầu · Chìa khoá và căn nhà"},
         {"t":100.54,"den":180.41,"ten":"Link mời · Bốn vai trò không gian"},
@@ -360,65 +360,78 @@
         {"t":358.79,"vi":"Còn bây giờ, bạn mở CT Work theo link dưới video, mời đủ thành viên vào nhóm và gửi link chỉ xem cho giảng viên, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-06-backlog-sprint-timeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-0d2ea806.mp4","durationSec":398.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ctw-06-backlog-sprint-timeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-06-backlog-sprint-timeline-0d2ea806.mp4","durationSec":398.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9c56e0a8bf749bb2","etag":"6503d0dc5181d803863a662ce724d350","kichThuoc":42660198,"giay":404,"goc":1796647323726,"noiDung":"9a734b779a06c78b"},
       "parts": [
-        {"t":0,"den":116.95,"ten":"Mở đầu · Kho việc và những đợt chạy"},
-        {"t":116.95,"den":195.85,"ten":"Tạo thẻ và kéo vào sprint · Bắt đầu và kết thúc sprint"},
-        {"t":195.85,"den":298.34,"ten":"Dòng thời gian · Danh sách thẻ, JQL và Xuất"},
-        {"t":298.34,"den":398.06,"ten":"Tự làm thử · Tóm tắt"}
+        {"t":0,"den":115.94,"ten":"Mở đầu · Kho việc và những đợt chạy"},
+        {"t":115.94,"den":196.88,"ten":"Tạo thẻ và kéo vào sprint · Bắt đầu và kết thúc sprint"},
+        {"t":196.88,"den":296.84,"ten":"Dòng thời gian · Danh sách thẻ, JQL và Xuất"},
+        {"t":296.84,"den":398.62,"ten":"Tự làm thử · Tóm tắt"}
       ],
       "cues": [
         {"t":5,"vi":"Chào bạn, đến với tập sáu của loạt Hướng dẫn CT Work."},
-        {"t":9.35,"vi":"Tập trước bạn đã mời cả nhóm vào không gian, phát đúng vai trò cho từng người, và gửi link chỉ xem cho giảng viên."},
-        {"t":18.38,"vi":"Có người rồi, giờ là lúc lập kế hoạch: việc gì làm trước, làm trong đợt nào, và khi nào xong."},
-        {"t":27.7,"vi":"Đồ án mười tuần mà chỉ có một hạn nộp cuối kỳ, thì tuần chín cả nhóm mới cuống cuồng bắt đầu."},
-        {"t":35.74,"vi":"Cách các công ty phần mềm làm là chia nhỏ thời gian. Họ gọi đó là Scrum."},
-        {"t":41.59,"vi":"Mọi việc cần làm đổ vào một cái kho, tên là Backlog."},
-        {"t":45.6,"vi":"Rồi cứ một hai tuần, nhóm bốc một ít việc trong kho ra làm cho xong. Mỗi đợt như vậy gọi là một Sprint, nghĩa là một chặng chạy nước rút."},
-        {"t":56.74,"vi":"Hết chặng, nhóm xem lại đã xong gì, rồi bốc tiếp. Mười tuần thành năm chặng nhỏ, chặng nào cũng có thứ để nộp."},
-        {"t":67.58,"vi":"Mở mục Backlog ở thanh bên. Trang này xếp từ trên xuống: các sprint, rồi tới kho Backlog ở cuối."},
-        {"t":75.59,"vi":"Trên cùng là Sprint 2, đang chạy, từ mười hai tới hai mươi lăm tháng mười, có sáu thẻ, cộng lại hai mươi sáu điểm."},
-        {"t":85.11,"vi":"Dòng nhỏ bên dưới tên sprint là mục tiêu sprint: chặng này làm xong để người dùng được gì."},
-        {"t":92.66,"vi":"Tiếp theo là Sprint 3, đã lên lịch nhưng chưa chạy. Cuối cùng là Backlog, nơi chứa việc chưa xếp vào sprint nào."},
-        {"t":101.94,"vi":"Cột bên trái là danh sách Epic, mỗi epic kèm thanh tiến độ. Bấm một epic, ví dụ Tìm và đặt phòng tự học, là chỉ còn thẻ của mảng đó."},
-        {"t":113.55,"vi":"Bấm Mọi thẻ để xem lại tất cả."},
-        {"t":117.65,"vi":"Nghĩ ra việc mới thì thêm ngay vào kho. Ở cuối Backlog, bấm Tạo thẻ."},
-        {"t":123.06,"vi":"Gõ Trang hồ sơ sinh viên, nhấn Enter. Thẻ mới NHOM-26 nằm ngay trong Backlog."},
-        {"t":129.41,"vi":"Muốn làm việc này ở chặng sau, nắm thẻ và kéo lên khối Sprint 3, rồi thả."},
-        {"t":135.55,"vi":"Sprint 3 từ bốn thẻ thành năm thẻ. Đó là toàn bộ việc lập kế hoạch: kéo việc từ kho vào chặng."},
-        {"t":145.25,"vi":"Mỗi sprint có hai nút quan trọng nằm bên phải tên sprint."},
-        {"t":149.87,"vi":"Sprint 3 có nút Bắt đầu sprint. Nút đang mờ vì Sprint 2 vẫn còn chạy: một lúc chỉ chạy một sprint."},
-        {"t":158.81,"vi":"Khi bấm được, nó hỏi ngày bắt đầu, ngày kết thúc và mục tiêu, rồi mới bắt đầu chạy."},
-        {"t":165.83,"vi":"Sprint đang chạy thì có nút Kết thúc sprint. Mình bấm thử vào nút của Sprint 2."},
-        {"t":172.7,"vi":"Hộp thoại đếm sẵn: đã xong mấy thẻ, chưa xong mấy thẻ. Ở đây chưa xong sáu thẻ, hai mươi sáu điểm."},
-        {"t":180.8,"vi":"Thẻ chưa xong không bị mất. Bạn chọn chuyển chúng sang sprint sau, hoặc trả về Backlog. Việc con chưa xong cũng đi theo."},
-        {"t":190.25,"vi":"Mình chỉ xem thử nên bấm Huỷ, sprint vẫn chạy bình thường."},
-        {"t":196.55,"vi":"Backlog cho biết làm gì. Còn khi nào làm thì xem ở Dòng thời gian, tiếng Anh là Timeline, hay còn gọi là biểu đồ Gantt."},
-        {"t":205.71,"vi":"Mỗi thẻ là một thanh ngang, chạy từ ngày bắt đầu tới hạn chót. Các thanh được gom theo epic."},
-        {"t":213.04,"vi":"Thanh trên cùng đổi khung nhìn: Ngày, Tuần, Tháng, Quý. Mình bấm Tháng để nhìn xa, rồi về Tuần để nhìn gần."},
-        {"t":221.82,"vi":"Thấy các mũi tên nhỏ không? Đó là liên kết chặn ở tập ba: NHOM-14 phải xong thì mới tới NHOM-15, rồi tới NHOM-16."},
-        {"t":232.72,"vi":"Viền cam là đường găng: chuỗi việc mà trễ một ngày là cả dự án trễ một ngày. Ở đây đường găng dài hai mươi hai ngày."},
-        {"t":242.55,"vi":"Còn nút đỏ Một xung đột lịch báo có thẻ được xếp bắt đầu trước khi thẻ chặn nó xong. Bấm vào để xem và dời lịch cho đúng."},
-        {"t":254.53,"vi":"Cuối cùng là trang Thẻ: mọi thẻ của dự án xếp thành một bảng như bảng tính, có cột trạng thái, ưu tiên, người làm, điểm và hạn chót."},
-        {"t":265.39,"vi":"Muốn lọc phức tạp, bấm nút JQL ở góc trên. JQL là ngôn ngữ truy vấn kiểu Jira, gõ điều kiện như một câu."},
-        {"t":275.42,"vi":"Ví dụ câu này nghĩa là: thẻ giao cho tôi, và trạng thái chưa phải Xong. Nhấn Enter, bảng chỉ còn đúng năm việc mình phải làm."},
-        {"t":285.49,"vi":"Nút Xuất xuất đúng danh sách đang lọc ra ba dạng: CSV để nhập lại vào công cụ khác, Excel đủ mọi trường, và PDF để in hoặc nộp báo cáo."},
-        {"t":299.04,"vi":"Tới lượt bạn lập kế hoạch cho dự án của nhóm."},
-        {"t":302.48,"vi":"Một, vào Backlog, tạo năm thẻ cho các việc của nhóm."},
-        {"t":306.81,"vi":"Hai, kéo ba thẻ vào sprint đầu tiên, rồi bấm Bắt đầu sprint, chọn hai tuần và ghi một câu mục tiêu."},
-        {"t":315.42,"vi":"Ba, mở trang Thẻ, bật JQL, gõ câu lọc việc của tôi chưa xong, rồi thử xuất ra Excel."},
-        {"t":323.12,"vi":"Dừng video lại và làm thử nhé."},
-        {"t":328.28,"vi":"Gợi ý: nếu thẻ không hiện trên Dòng thời gian, là vì nó chưa có ngày bắt đầu hoặc hạn chót. Mở thẻ, đặt ngày là thấy."},
-        {"t":338.15,"vi":"Còn câu JQL thì chép đúng từng chữ như trên màn hình, kể cả dấu ngoặc tròn sau chữ currentUser."},
-        {"t":348.01,"vi":"Tóm lại nhé. Backlog là kho mọi việc. Sprint là một chặng một hai tuần, có mục tiêu rõ ràng."},
-        {"t":355.74,"vi":"Lập kế hoạch là tạo thẻ trong kho rồi kéo vào sprint. Bắt đầu, rồi kết thúc sprint, việc chưa xong chuyển sang chặng sau."},
-        {"t":365.68,"vi":"Dòng thời gian vẽ thẻ theo ngày, mũi tên là liên kết chặn, viền cam là đường găng."},
-        {"t":371.94,"vi":"Trang Thẻ lọc bằng JQL và xuất ra CSV, Excel, PDF."},
-        {"t":377.27,"vi":"Tập sau mình đi sâu vào Docs có mẫu và xin duyệt, vẽ sơ đồ bằng AI, lên lịch họp và biến biên bản thành thẻ việc."},
-        {"t":386.75,"vi":"Còn bây giờ, bạn mở CT Work theo link dưới video, xếp sprint đầu tiên cho nhóm mình và bấm Bắt đầu, rồi hẵng sang tập sau nhé."}
+        {"t":9.66,"vi":"Tập trước bạn đã mời cả nhóm vào không gian, phát đúng vai trò cho từng người, và gửi link chỉ xem cho giảng viên."},
+        {"t":17.87,"vi":"Có người rồi, giờ là lúc lập kế hoạch: việc gì làm trước, làm trong đợt nào, và khi nào xong."},
+        {"t":27.05,"vi":"Đồ án mười tuần mà chỉ có một hạn nộp cuối kỳ, thì tuần chín cả nhóm mới cuống cuồng bắt đầu."},
+        {"t":33.88,"vi":"Cách các công ty phần mềm làm là chia nhỏ thời gian."},
+        {"t":37.84,"vi":"Họ gọi đó là Scrum."},
+        {"t":40.16,"vi":"Mọi việc cần làm đổ vào một cái kho, tên là Backlog."},
+        {"t":45.02,"vi":"Rồi cứ một hai tuần, nhóm bốc một ít việc trong kho ra làm cho xong. Mỗi đợt như vậy gọi là một Sprint, nghĩa là một chặng chạy nước rút."},
+        {"t":55.57,"vi":"Hết chặng, nhóm xem lại đã xong gì, rồi bốc tiếp. Mười tuần thành năm chặng nhỏ, chặng nào cũng có thứ để nộp."},
+        {"t":66.41,"vi":"Mở mục Backlog ở thanh bên. Trang này xếp từ trên xuống: các sprint, rồi tới kho Backlog ở cuối."},
+        {"t":75.43,"vi":"Trên cùng là Sprint 2, đang chạy, từ mười hai tới hai mươi lăm tháng mười, có sáu thẻ, cộng lại hai mươi sáu điểm."},
+        {"t":84.18,"vi":"Dòng nhỏ bên dưới tên sprint là mục tiêu sprint: chặng này làm xong để người dùng được gì."},
+        {"t":91.08,"vi":"Tiếp theo là Sprint 3, đã lên lịch nhưng chưa chạy."},
+        {"t":95.05,"vi":"Cuối cùng là Backlog, nơi chứa việc chưa xếp vào sprint nào."},
+        {"t":99.73,"vi":"Cột bên trái là danh sách Epic, mỗi epic kèm thanh tiến độ. Bấm một epic, ví dụ Tìm và đặt phòng tự học, là chỉ còn thẻ của mảng đó."},
+        {"t":111.2,"vi":"Bấm Mọi thẻ để xem lại tất cả."},
+        {"t":115.94,"vi":"Nghĩ ra việc mới thì thêm ngay vào kho."},
+        {"t":119.34,"vi":"Ở cuối Backlog, bấm Tạo thẻ."},
+        {"t":122.42,"vi":"Gõ Trang hồ sơ sinh viên, nhấn Enter."},
+        {"t":125.65,"vi":"Thẻ mới NHOM-26 nằm ngay trong Backlog."},
+        {"t":129.21,"vi":"Muốn làm việc này ở chặng sau, nắm thẻ và kéo lên khối Sprint 3, rồi thả."},
+        {"t":135.84,"vi":"Sprint 3 từ bốn thẻ thành năm thẻ."},
+        {"t":138.64,"vi":"Đó là toàn bộ việc lập kế hoạch: kéo việc từ kho vào chặng."},
+        {"t":144.94,"vi":"Mỗi sprint có hai nút quan trọng nằm bên phải tên sprint."},
+        {"t":149.48,"vi":"Sprint 3 có nút Bắt đầu sprint."},
+        {"t":152.64,"vi":"Nút đang mờ vì Sprint 2 vẫn còn chạy: một lúc chỉ chạy một sprint."},
+        {"t":158.62,"vi":"Khi bấm được, nó hỏi ngày bắt đầu, ngày kết thúc và mục tiêu, rồi mới bắt đầu chạy."},
+        {"t":165.85,"vi":"Sprint đang chạy thì có nút Kết thúc sprint."},
+        {"t":169.55,"vi":"Mình bấm thử vào nút của Sprint 2."},
+        {"t":172.76,"vi":"Hộp thoại đếm sẵn: đã xong mấy thẻ, chưa xong mấy thẻ. Ở đây chưa xong sáu thẻ, hai mươi sáu điểm."},
+        {"t":180.68,"vi":"Thẻ chưa xong không bị mất. Bạn chọn chuyển chúng sang sprint sau, hoặc trả về Backlog. Việc con chưa xong cũng đi theo."},
+        {"t":190.36,"vi":"Mình chỉ xem thử nên bấm Huỷ, sprint vẫn chạy bình thường."},
+        {"t":196.88,"vi":"Backlog cho biết làm gì. Còn khi nào làm thì xem ở Dòng thời gian, tiếng Anh là Timeline, hay còn gọi là biểu đồ Gantt."},
+        {"t":206.99,"vi":"Mỗi thẻ là một thanh ngang, chạy từ ngày bắt đầu tới hạn chót."},
+        {"t":211.83,"vi":"Các thanh được gom theo epic."},
+        {"t":214.41,"vi":"Thanh trên cùng đổi khung nhìn: Ngày, Tuần, Tháng, Quý. Mình bấm Tháng để nhìn xa, rồi về Tuần để nhìn gần."},
+        {"t":224.66,"vi":"Thấy các mũi tên nhỏ không? Đó là liên kết chặn ở tập ba: NHOM-14 phải xong thì mới tới NHOM-15, rồi tới NHOM-16."},
+        {"t":234.03,"vi":"Viền cam là đường găng: chuỗi việc mà trễ một ngày là cả dự án trễ một ngày. Ở đây đường găng dài hai mươi hai ngày."},
+        {"t":242.32,"vi":"Còn nút đỏ Một xung đột lịch báo có thẻ được xếp bắt đầu trước khi thẻ chặn nó xong. Bấm vào để xem và dời lịch cho đúng."},
+        {"t":252.69,"vi":"Cuối cùng là trang Thẻ: mọi thẻ của dự án xếp thành một bảng như bảng tính, có cột trạng thái, ưu tiên, người làm, điểm và hạn chót."},
+        {"t":263.55,"vi":"Muốn lọc phức tạp, bấm nút JQL ở góc trên."},
+        {"t":268.05,"vi":"JQL là ngôn ngữ truy vấn kiểu Jira, gõ điều kiện như một câu."},
+        {"t":273.39,"vi":"Ví dụ câu này nghĩa là: thẻ giao cho tôi, và trạng thái chưa phải Xong."},
+        {"t":279.59,"vi":"Nhấn Enter, bảng chỉ còn đúng năm việc mình phải làm."},
+        {"t":283.89,"vi":"Nút Xuất xuất đúng danh sách đang lọc ra ba dạng: CSV để nhập lại vào công cụ khác, Excel đủ mọi trường, và PDF để in hoặc nộp báo cáo."},
+        {"t":296.84,"vi":"Tới lượt bạn lập kế hoạch cho dự án của nhóm."},
+        {"t":300.59,"vi":"Một, vào Backlog, tạo năm thẻ cho các việc của nhóm."},
+        {"t":305.8,"vi":"Hai, kéo ba thẻ vào sprint đầu tiên, rồi bấm Bắt đầu sprint, chọn hai tuần và ghi một câu mục tiêu."},
+        {"t":314.3,"vi":"Ba, mở trang Thẻ, bật JQL, gõ câu lọc việc của tôi chưa xong, rồi thử xuất ra Excel."},
+        {"t":322.93,"vi":"Dừng video lại và làm thử nhé."},
+        {"t":328.66,"vi":"Gợi ý: nếu thẻ không hiện trên Dòng thời gian, là vì nó chưa có ngày bắt đầu hoặc hạn chót."},
+        {"t":336.02,"vi":"Mở thẻ, đặt ngày là thấy."},
+        {"t":338.93,"vi":"Còn câu JQL thì chép đúng từng chữ như trên màn hình, kể cả dấu ngoặc tròn sau chữ currentUser."},
+        {"t":347.82,"vi":"Tóm lại nhé. Backlog là kho mọi việc."},
+        {"t":352.32,"vi":"Sprint là một chặng một hai tuần, có mục tiêu rõ ràng."},
+        {"t":356.58,"vi":"Lập kế hoạch là tạo thẻ trong kho rồi kéo vào sprint."},
+        {"t":360.8,"vi":"Bắt đầu, rồi kết thúc sprint, việc chưa xong chuyển sang chặng sau."},
+        {"t":366.07,"vi":"Dòng thời gian vẽ thẻ theo ngày, mũi tên là liên kết chặn, viền cam là đường găng."},
+        {"t":372.56,"vi":"Trang Thẻ lọc bằng JQL và xuất ra CSV, Excel, PDF."},
+        {"t":378.93,"vi":"Tập sau mình đi sâu vào Docs có mẫu và xin duyệt, vẽ sơ đồ bằng AI, lên lịch họp và biến biên bản thành thẻ việc."},
+        {"t":387.87,"vi":"Còn bây giờ, bạn mở CT Work theo link dưới video, xếp sprint đầu tiên cho nhóm mình và bấm Bắt đầu, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-07-docs-so-do-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-07-docs-so-do-hop-c5ac3dca.mp4","durationSec":556.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ctw-07-docs-so-do-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-07-docs-so-do-hop-c5ac3dca.mp4","durationSec":556.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"96053a8695dfd07a","etag":"29447627cdb218b0e4a51ebbb70ce3a0","kichThuoc":60922326,"giay":561,"goc":1792234899659,"noiDung":"9d106b4216f4da97"},
       "parts": [
         {"t":0,"den":96.36,"ten":"Mở đầu · Giấy tờ nằm rải rác"},
         {"t":96.36,"den":218.49,"ten":"Trang mới từ mẫu · Xin phê duyệt và xuất file"},
@@ -494,7 +507,7 @@
         {"t":543.19,"vi":"Còn bây giờ, bạn mở dự án của nhóm theo link ngay dưới video, tạo trang SRS đầu tiên từ mẫu và lên lịch buổi họp tuần, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-08-bao-cao-dong-gop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-fa796fad.mp4","durationSec":500.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ctw-08-bao-cao-dong-gop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-fa796fad.mp4","durationSec":500.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bf95644c23aeb698","etag":"a2d5a4d6d98abe8fb87caa9944794e5d","kichThuoc":56655990,"giay":506,"goc":1792235760086,"noiDung":"da29f938fa3be00e"},
       "parts": [
         {"t":0,"den":91.85,"ten":"Mở đầu · Cảm giác hay số liệu?"},
         {"t":91.85,"den":172.77,"ten":"Sức khoẻ, Burndown, Vận tốc"},
@@ -567,7 +580,7 @@
         {"t":489.1,"vi":"Còn bây giờ, bạn mở Báo cáo của nhóm mình theo link dưới video, tạo báo cáo tuần đầu tiên gửi giảng viên, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-09-giang-vien-lop-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-3dab3a93.mp4","durationSec":639.6,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-09-giang-vien-lop-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-3dab3a93.mp4","durationSec":639.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8b415bbd0080608b","etag":"3c00dd666904f0897cd1cdfe56d35809","kichThuoc":61502576,"giay":645,"goc":1797616772320,"noiDung":"7a5ba6aa91469887"},
       "parts": [
         {"t":0,"den":112.62,"ten":"Mở đầu · Một lớp, bảy nhóm"},
         {"t":112.62,"den":220.69,"ten":"Trang Lớp học · Tạo lớp"},
@@ -679,7 +692,7 @@
         {"t":628.79,"vi":"Còn bây giờ, bạn vào trang Lớp học theo link dưới video, tạo một lớp thử và mở điểm danh QR lần đầu, rồi hẵng sang tập sau nhé."}
       ]
     },
-    "ctw-10-cong-khach-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-6c6aeeb4.mp4","durationSec":423.82,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-10-cong-khach-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-6c6aeeb4.mp4","durationSec":423.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ec1935f039f58748","etag":"6034d375ec622fe49560abf456eb9315","kichThuoc":42769296,"giay":429,"goc":1796794708485,"noiDung":"e7fbadf8e4c6cd91"},
       "parts": [
         {"t":0,"den":104.66,"ten":"Mở đầu · Khách hỏi mỗi ngày"},
         {"t":104.66,"den":214.4,"ten":"Board Kanban của dự án khách · Xem trước như khách"},
@@ -755,7 +768,7 @@
         {"t":412.6,"vi":"Còn bây giờ, bạn mở CT Work theo link ngay dưới video, tạo một dự án khách thử và xem trước như khách, rồi hẵng sang tập sau cho chắc nhé."}
       ]
     },
-    "ctw-11-ai-agent-tich-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-b6b82e63.mp4","durationSec":589.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ctw-11-ai-agent-tich-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-b6b82e63.mp4","durationSec":589.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0d786ef7308dcd68","etag":"29b25233a7116e131ab24d6a7b6e3040","kichThuoc":62464817,"giay":595,"goc":1792233512872,"noiDung":"c8586d6dfaf80ed7"},
       "parts": [
         {"t":0,"den":103.83,"ten":"Mở đầu · Cuối sprint, ai cũng bận"},
         {"t":103.83,"den":189.84,"ten":"Hỏi AI về dự án"},
@@ -834,7 +847,7 @@
         {"t":576.41,"vi":"Còn bây giờ, bạn mở CT Work theo link ngay dưới video, hỏi AI một câu về dự án của nhóm, rồi tự kiểm lại câu trả lời trước khi sang tập sau nhé."}
       ]
     },
-    "ctw-12-app-may-tinh-dien-thoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-747c1dd2.mp4","durationSec":450.46,"nguonCau":"srt","nguonPhan":"canh",
+    "ctw-12-app-may-tinh-dien-thoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-747c1dd2.mp4","durationSec":450.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f4c5af4852a744d","etag":"e276b9af82e27ca57aa71bd548cdf973","kichThuoc":45389081,"giay":456,"goc":1796796492588,"noiDung":"cf3d63c56fb77d9d"},
       "parts": [
         {"t":0,"den":97.78,"ten":"Mở đầu · Một tab giữa ba mươi tab"},
         {"t":97.78,"den":177.41,"ten":"Trang tải app"},

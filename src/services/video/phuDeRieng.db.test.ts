@@ -23,8 +23,8 @@ import { prisma } from '../../config/database.js';
 import { buildTutorCall } from '../courseTutor.service.js';
 import { coPhuDe, phongHoc } from './phuDe.service.js';
 
-type TongKet = { ghi: number; khongDoi: number; lechUrl: number; khongCoBai: number; hong: number };
-type NapPhuDeRieng = (p: typeof prisma, o: { dir: string; apply: boolean; log?: (s: string) => void }) => Promise<TongKet>;
+type TongKet = { ghi: number; khongDoi: number; lechUrl: number; saiDau: number; khongCoBai: number; hong: number };
+type NapPhuDeRieng = (p: typeof prisma, o: { dir: string; thoiLuong?: string; apply: boolean; log?: (s: string) => void }) => Promise<TongKet>;
 
 async function coCsdl(): Promise<boolean> {
   const url = process.env.DATABASE_URL;
@@ -139,6 +139,20 @@ test('phụ đề video riêng: seed idempotent + phòng video + gia sư chọn 
   const lan3 = await napPhuDeRieng(prisma, { dir: thuMuc, apply: true, log: im });
   assert.equal(lan3.ghi, 1);
   assert.equal(await prisma.lessonOwnTranscript.count({ where: { lessonId: a.id } }), 1);
+
+  // Dấu vân tay (22/12/2026): tệp video ở cùng URL đã bị thay ⇒ không ghi, hàng cũ giữ nguyên; đúng tệp ⇒ ghi.
+  const { bamNoiDung } = (await import(new URL('../../../scripts/phu-de-van-tay.lib.mjs', import.meta.url).href)) as { bamNoiDung: (m: unknown) => string };
+  const thoiLuong = path.join(thuMuc, 'thoi-luong.txt');
+  const webCo = (etag: string) => writeFileSync(thoiLuong, JSON.stringify({ [new URL(URL_A).pathname.slice(1)]: { giay: 335, kichThuoc: 9, etag } }));
+  const mucMoi = { ...mucA, cues: [mucA.cues[0], { t: 200, vi: 'Nhánh chỉ là một con trỏ nhẹ tới commit.' }, { t: 300, vi: 'Hết bài.' }] };
+  ghiTep({ [a.slug!]: { ...mucMoi, dauVan: { srt: 's', etag: 'cu', kichThuoc: 9, giay: 335, noiDung: bamNoiDung(mucMoi) } } });
+  webCo('moi');
+  const lan4 = await napPhuDeRieng(prisma, { dir: thuMuc, thoiLuong, apply: true, log: im });
+  assert.deepEqual([lan4.ghi, lan4.saiDau], [0, 1]);
+  assert.equal((await prisma.lessonOwnTranscript.findUniqueOrThrow({ where: { id: r1.id } })).soCau, 2);
+  webCo('cu');
+  const lan5 = await napPhuDeRieng(prisma, { dir: thuMuc, thoiLuong, apply: true, log: im });
+  assert.deepEqual([lan5.ghi, lan5.saiDau], [1, 0]);
 
   // ── Gia sư ──
   const hoi = { userId: 0, question: 'chỗ 3:20 em chưa hiểu', phongVideo: true, phuDeGiay: 200 };

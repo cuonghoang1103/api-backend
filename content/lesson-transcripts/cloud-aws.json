@@ -2,7 +2,7 @@
   "courseSlug": "cloud-aws",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "aws-0-1-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-01-tai-khoan-an-toan-64de037e.mp4","durationSec":1025.52,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-1-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-01-tai-khoan-an-toan-64de037e.mp4","durationSec":1025.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e42ba6b09a8dbd8e","etag":"9bb73a0ce40cef1913b328d649e3df80","kichThuoc":141256730,"giay":1031,"goc":1795068103236,"noiDung":"a72db38a48ccdd21"},
       "parts": [
         {"t":0,"den":184.63,"ten":"Mở đầu · bài này học gì"},
         {"t":184.63,"den":362.17,"ten":"Trả sau thì ngược lại"},
@@ -197,7 +197,7 @@
         {"t":1017.97,"vi":"Hệ thống thật của cuongthai.com sẽ biến hình sang AWS, từng hộp một."}
       ]
     },
-    "aws-0-2-cloud-vs-vps": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-02-cloud-va-vps-36333f2a.mp4","durationSec":1209,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-2-cloud-vs-vps": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-02-cloud-va-vps-36333f2a.mp4","durationSec":1209,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"639e94ca9b144a1b","etag":"5306d8ba39092823106963e99b1567be","kichThuoc":155509879,"giay":1214,"goc":1795069191774,"noiDung":"2c460febd748aa09"},
       "parts": [
         {"t":0,"den":181.87,"ten":"Mở đầu · bài này học gì"},
         {"t":181.87,"den":256.98,"ten":"Redis thành ElastiCache, chạy Redis OSS hoặc Valkey"},
@@ -401,7 +401,7 @@
         {"t":1202.22,"vi":"Region, vùng sẵn sàng, và edge, đo độ trễ thật từ Việt Nam."}
       ]
     },
-    "aws-0-3-ha-tang-toan-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-03-ha-tang-toan-cau-e6c2f058.mp4","durationSec":1176.61,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-3-ha-tang-toan-cau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-03-ha-tang-toan-cau-e6c2f058.mp4","durationSec":1176.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f4c52c89e68eac49","etag":"d335ef1ef74a5795a1a58d1a29b7c9eb","kichThuoc":140959857,"giay":1182,"goc":1795067247413,"noiDung":"f0299470ffdbbf2d"},
       "parts": [
         {"t":0,"den":183.05,"ten":"Mở đầu · bài này học gì"},
         {"t":183.05,"den":276.9,"ten":"Tên AZ như ap southeast 1a chỉ là…"},
@@ -600,7 +600,7 @@
         {"t":1165.08,"vi":"Bài sau: bộ công cụ. AWS CLI, LocalStack để luyện miễn phí trên máy, và Terraform."}
       ]
     },
-    "aws-0-4-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-04-cong-cu-08485e01.mp4","durationSec":1157.79,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-4-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-04-cong-cu-08485e01.mp4","durationSec":1157.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"19eda82c2922fad7","etag":"dbb19ea4b4578c7debd3805d193d4c4b","kichThuoc":139219295,"giay":1163,"goc":1795067580178,"noiDung":"bc87cf57e559cd91"},
       "parts": [
         {"t":0,"den":184.4,"ten":"Mở đầu · bài này học gì"},
         {"t":184.4,"den":269.82,"ten":"Để yên hai mươi tới ba mươi phút…"},
@@ -805,7 +805,7 @@
         {"t":1148.33,"vi":"Mục 0 khép lại ở đây. Chương sau: IAM, ai được làm gì trên tài khoản của bạn."}
       ]
     },
-    "aws-0-6-ban-do-cloud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-06-ban-do-cloud-22575940.mp4","durationSec":887.1,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-6-ban-do-cloud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-06-ban-do-cloud-22575940.mp4","durationSec":887.1,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"89f172ef56703663","etag":"d38a233687ade885bd0f9262bb345bf1","kichThuoc":120080695,"giay":892,"goc":1795135062602,"noiDung":"35c53079bb18b919"},
       "parts": [
         {"t":0,"den":160.49,"ten":"Mở đầu · bài này học gì"},
         {"t":160.49,"den":303.89,"ten":"Vì sao khoá này học AWS?"},
@@ -960,7 +960,7 @@
         {"t":883.59,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-01-bat-dau-tai-day-4264e7e9.mp4","durationSec":1003.16,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-01-bat-dau-tai-day-4264e7e9.mp4","durationSec":1003.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd94ef89e8136887","etag":"b1a216ff26a490bfc682d26b4aec1e32","kichThuoc":150724093,"giay":1008,"goc":1795068389992,"noiDung":"0eb43ae96d195e6e"},
       "parts": [
         {"t":0,"den":93.61,"ten":"Mở đầu · bài này học gì"},
         {"t":93.61,"den":273.32,"ten":"Cuối cùng là sáu lợi ích kèm mặt…"},
@@ -1119,7 +1119,7 @@
         {"t":993.25,"vi":"Bài sau: những thảm hoạ có thật trên cloud khi người ta không biết, và ba thói quen để bạn không thành nạn nhân."}
       ]
     },
-    "aws-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-02-tham-hoa-cloud-f7528607.mp4","durationSec":956.02,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/00-cloud-la-gi/00-02-tham-hoa-cloud-f7528607.mp4","durationSec":956.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"952b1ab7f1ed5973","etag":"7b418783b866bc72c2363329b04b4885","kichThuoc":139428574,"giay":961,"goc":1795069188076,"noiDung":"2db1f4ecbbef7942"},
       "parts": [
         {"t":0,"den":157.59,"ten":"Mở đầu · bài này học gì"},
         {"t":157.59,"den":291.5,"ten":"Ví dụ giá thật"},
@@ -1286,7 +1286,7 @@
         {"t":945.77,"vi":"Bài sau: tạo tài khoản AWS an toàn, khoá tài khoản root bằng MFA, và đặt cảnh báo ngân sách đầu tiên."}
       ]
     },
-    "aws-1-1-khai-niem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-01-khai-niem-3fd67977.mp4","durationSec":1170.57,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-1-khai-niem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-01-khai-niem-3fd67977.mp4","durationSec":1170.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b8de27d555cc1279","etag":"f358fae271a14da8c0520868c5544a62","kichThuoc":148745608,"giay":1176,"goc":1795069817016,"noiDung":"4043d63860ab4271"},
       "parts": [
         {"t":0,"den":183.34,"ten":"Mở đầu · bài này học gì"},
         {"t":183.34,"den":282.5,"ten":"Là IAM group"},
@@ -1500,7 +1500,7 @@
         {"t":1157.8,"vi":"IAM toàn cầu và miễn phí. Thứ bạn cấu hình trong nó là trách nhiệm của bạn. Bài sau: đọc và viết policy JSON từng dòng."}
       ]
     },
-    "aws-1-2-doc-policy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-02-doc-policy-38a03915.mp4","durationSec":1096.64,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-2-doc-policy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-02-doc-policy-38a03915.mp4","durationSec":1096.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c0ae9f5027cb69a3","etag":"902fdd4da5099966b955f1b064024c51","kichThuoc":149035934,"giay":1102,"goc":1795069952030,"noiDung":"af33dcb7754ecf19"},
       "parts": [
         {"t":0,"den":183.57,"ten":"Mở đầu · bài này học gì"},
         {"t":183.57,"den":362.61,"ten":"Bẫy phổ biến nhất của S3"},
@@ -1707,7 +1707,7 @@
         {"t":1087.76,"vi":"Bài sau: quyền tối thiểu trong thực tế, bắt đầu từ con số không và thêm từng quyền theo lỗi."}
       ]
     },
-    "aws-1-3-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-03-toi-thieu-0263ac59.mp4","durationSec":1088.14,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-3-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-03-toi-thieu-0263ac59.mp4","durationSec":1088.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2d65d091821b5e7f","etag":"9665799db27db5683f84e81cee69df3d","kichThuoc":144567221,"giay":1093,"goc":1795069570175,"noiDung":"edc38ebbf3df9f53"},
       "parts": [
         {"t":0,"den":178.3,"ten":"Mở đầu · bài này học gì"},
         {"t":178.3,"den":350.5,"ten":"Quản trị gắn policy inline tên đọc báo…"},
@@ -1909,7 +1909,7 @@
         {"t":1079.3,"vi":"Bài sau: khoá truy cập, profile CLI và IAM Identity Center."}
       ]
     },
-    "aws-1-4-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-04-khoa-a8e958fd.mp4","durationSec":1120.49,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-4-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-04-khoa-a8e958fd.mp4","durationSec":1120.49,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c2521c39e9b45983","etag":"26d185f825f8c7c06d9b86ddcd8b5ff5","kichThuoc":145454430,"giay":1126,"goc":1795072459169,"noiDung":"a9c8663751b16ef0"},
       "parts": [
         {"t":0,"den":129.85,"ten":"Mở đầu · bài này học gì"},
         {"t":129.85,"den":308.03,"ten":"Chạy thật trên Moto"},
@@ -2103,7 +2103,7 @@
         {"t":1113.37,"vi":"Bài sau: role và thông tin xác thực tạm, STS."}
       ]
     },
-    "aws-1-5-role-sts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-05-role-sts-c90a6f71.mp4","durationSec":1225.41,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-5-role-sts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-05-role-sts-c90a6f71.mp4","durationSec":1225.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"70ee82797df2a9d0","etag":"27cad4bfcdeace45b30ce0fedc85d58b","kichThuoc":154209143,"giay":1231,"goc":1795069947440,"noiDung":"0e402402e3dfc850"},
       "parts": [
         {"t":0,"den":97.22,"ten":"Mở đầu · bài này học gì"},
         {"t":97.22,"den":173.91,"ten":"Slide này gói ba câu hỏi đó"},
@@ -2322,7 +2322,7 @@
         {"t":1217.59,"vi":"Bài sau: role cho máy, OIDC từ GitHub Actions."}
       ]
     },
-    "aws-1-6-oidc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-06-oidc-35bb3b5e.mp4","durationSec":1231.68,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-6-oidc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-06-oidc-35bb3b5e.mp4","durationSec":1231.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"00d3545dca8012ae","etag":"c3a2a0035e05322bcd11e7fb67bc1548","kichThuoc":166056698,"giay":1237,"goc":1795070418875,"noiDung":"3a6c2b7f9fb7cf8b"},
       "parts": [
         {"t":0,"den":134.38,"ten":"Mở đầu · bài này học gì"},
         {"t":134.38,"den":244.97,"ten":"Slide này là toàn bộ luồng"},
@@ -2540,7 +2540,7 @@
         {"t":1223.73,"vi":"Bài sau: góc hacker, khoá lộ, đào coin và CloudTrail."}
       ]
     },
-    "aws-1-7-lo-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-07-lo-khoa-8f5d57e9.mp4","durationSec":1145.01,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-7-lo-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-07-lo-khoa-8f5d57e9.mp4","durationSec":1145.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6955e1a23fdc374a","etag":"f7208024f15237b2ae70f4426aef6828","kichThuoc":156409984,"giay":1150,"goc":1795070221186,"noiDung":"a392411232048a58"},
       "parts": [
         {"t":0,"den":86.85,"ten":"Mở đầu · bài này học gì"},
         {"t":86.85,"den":167.09,"ten":"Bước ba là bám trụ"},
@@ -2746,7 +2746,7 @@
         {"t":1139.07,"vi":"Bài sau: lab chương 1 và câu hỏi phỏng vấn."}
       ]
     },
-    "aws-1-8-lab-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-08-lab-1-d66929e7.mp4","durationSec":1014.64,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-1-8-lab-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/01-iam/01-08-lab-1-d66929e7.mp4","durationSec":1014.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1c18a788345e09a2","etag":"f49afb375669fe3cd00433d9e4acab40","kichThuoc":133146554,"giay":1020,"goc":1795072618641,"noiDung":"1bc507873d43e72b"},
       "parts": [
         {"t":0,"den":130.34,"ten":"Mở đầu · bài này học gì"},
         {"t":130.34,"den":306.63,"ten":"Trước khi làm, đọc thang chấm 100 điểm"},
@@ -2934,7 +2934,7 @@
         {"t":1006.22,"vi":"Ta cũng sẽ đặt R2 của cuongthai.com cạnh S3, vì R2 nói cùng giao thức."}
       ]
     },
-    "aws-10-1-logs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-01-logs-692a1c4f.mp4","durationSec":847.77,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-10-1-logs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-01-logs-692a1c4f.mp4","durationSec":847.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"836922ffd8de9990","etag":"4c6b5469b4af8396050e3fbf2b1a902f","kichThuoc":107943171,"giay":853,"goc":1795191119210,"noiDung":"c429487a16cd8c6e"},
       "parts": [
         {"t":0,"den":165.34,"ten":"Mở đầu · bài này học gì"},
         {"t":165.34,"den":278.38,"ten":"Chạy thật trên LocalStack"},
@@ -3088,7 +3088,7 @@
         {"t":843.97,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-10-2-metrics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-02-metrics-9e386fe3.mp4","durationSec":820.8,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-10-2-metrics": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-02-metrics-9e386fe3.mp4","durationSec":820.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bed657b22068e733","etag":"1fb0a4bab00e5cebf62644ef6b317be1","kichThuoc":98138364,"giay":826,"goc":1795192291966,"noiDung":"e2a204bba856417a"},
       "parts": [
         {"t":0,"den":152.47,"ten":"Mở đầu · bài này học gì"},
         {"t":152.47,"den":290.22,"ten":"Bẫy kinh điển trong đề thi"},
@@ -3236,7 +3236,7 @@
         {"t":817,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-10-3-alarms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-03-alarms-8fd018a3.mp4","durationSec":786.8,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-10-3-alarms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-03-alarms-8fd018a3.mp4","durationSec":786.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"259f826531088d31","etag":"2ec3e3db6adf28d8a056c13bdc7d844f","kichThuoc":101065518,"giay":792,"goc":1795191238015,"noiDung":"a76c211e1ec128be"},
       "parts": [
         {"t":0,"den":111.79,"ten":"Mở đầu · bài này học gì"},
         {"t":111.79,"den":279.44,"ten":"Ví dụ: tổng lỗi năm trăm trong sáu…"},
@@ -3378,7 +3378,7 @@
         {"t":783,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-10-4-tracing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-04-tracing-b4594d39.mp4","durationSec":792.09,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-10-4-tracing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-04-tracing-b4594d39.mp4","durationSec":792.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c518cce1ff613aa1","etag":"37a173c811988b421b419629088ea082","kichThuoc":98148347,"giay":797,"goc":1795190392694,"noiDung":"62dca4bc1c7a7856"},
       "parts": [
         {"t":0,"den":178.66,"ten":"Mở đầu · bài này học gì"},
         {"t":178.66,"den":357.56,"ten":"Hỏi Jaeger có những dịch vụ nào"},
@@ -3513,7 +3513,7 @@
         {"t":788.29,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-10-5-lab-10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-05-lab-10-1a45fb26.mp4","durationSec":670.52,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-10-5-lab-10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/10-cloudwatch/10-05-lab-10-1a45fb26.mp4","durationSec":670.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"641437154394edca","etag":"75efa1b1b2e0886e3241de3531eb5987","kichThuoc":84418712,"giay":676,"goc":1795190262588,"noiDung":"a7edfe145891d307"},
       "parts": [
         {"t":0,"den":184.31,"ten":"Mở đầu · bài này học gì"},
         {"t":184.31,"den":359.23,"ten":"Phép ba qua"},
@@ -3629,7 +3629,7 @@
         {"t":659.56,"vi":"Chương 11 là Terraform: dựng tất cả những thứ này bằng mã, thay vì gõ tay từng lệnh. Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-11-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-01-vi-sao-bam-tay-khong-mo-rong-duoc-e6aa47eb.mp4","durationSec":1070.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-11-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-01-vi-sao-bam-tay-khong-mo-rong-duoc-e6aa47eb.mp4","durationSec":1070.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ee4c08e8dee1a665","etag":"67edbb97fbdd9bc9707eb7f4c9bee22a","kichThuoc":112479506,"giay":1076,"goc":1795985743857,"noiDung":"a993240c40f29559"},
       "parts": [
         {"t":0,"den":98.87,"ten":"Ôn nhanh → hôm nay · Hình dung: nồi canh và công thức"},
         {"t":98.87,"den":226.63,"ten":"Chạy thật (1): dựng tay dev theo wiki"},
@@ -3762,7 +3762,7 @@
         {"t":1059.3,"vi":"Bài sau, 11.2: giải phẫu từng dòng tệp Terraform đầu tiên, từ provider, resource cho tới plan và apply."}
       ]
     },
-    "aws-11-2-terraform": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-02-terraform-co-ban-tren-aws-6729ebf7.mp4","durationSec":1368.49,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-11-2-terraform": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-02-terraform-co-ban-tren-aws-6729ebf7.mp4","durationSec":1368.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b2d75595cec2d047","etag":"78b26d476f856f1eb7570a999695d5f8","kichThuoc":140817878,"giay":1374,"goc":1797094363231,"noiDung":"b9249c5959e75d1e"},
       "parts": [
         {"t":0,"den":95.08,"ten":"Ôn nhanh → hôm nay · Hình dung: nhà thầu và bảng báo giá"},
         {"t":95.08,"den":207.11,"ten":"Các mảnh: terraform và provider"},
@@ -3969,7 +3969,7 @@
         {"t":1357.8,"vi":"Bài sau, 11.3: ta tách cấu hình thành biến, giá trị cục bộ và module để tái sử dụng gọn gàng cho nhiều môi trường."}
       ]
     },
-    "aws-11-3-bien-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-03-bien-output-va-module-e1156894.mp4","durationSec":1021.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-11-3-bien-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-03-bien-output-va-module-e1156894.mp4","durationSec":1021.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0dc2e81ecba9d8e8","etag":"941f278f76c5c5080b1bd7da87c8f025","kichThuoc":112112816,"giay":1027,"goc":1795985728243,"noiDung":"1b149acb63587d66"},
       "parts": [
         {"t":0,"den":97.29,"ten":"Ôn nhanh → hôm nay"},
         {"t":97.29,"den":174.25,"ten":"Giải phẫu module: biến, locals, cidrsubnet và output"},
@@ -4106,7 +4106,7 @@
         {"t":1012.38,"vi":"Bài sau, 11.4: state, khoá state khi làm nhóm và cách phát hiện drift khi có người sửa tay."}
       ]
     },
-    "aws-11-4-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-04-state-backend-s3-khoa-va-drift-923ecaa0.mp4","durationSec":1148.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-11-4-state": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-04-state-backend-s3-khoa-va-drift-923ecaa0.mp4","durationSec":1148.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1147e91c4c2a894e","etag":"5e28833be52275ad86cbeb554a2f3e25","kichThuoc":127053715,"giay":1154,"goc":1795986599333,"noiDung":"b005c04299365385"},
       "parts": [
         {"t":0,"den":96.98,"ten":"Ôn nhanh → hôm nay"},
         {"t":96.98,"den":177.07,"ten":"Trong state có gì và bảy lệnh thao tác chuẩn"},
@@ -4254,7 +4254,7 @@
         {"t":1139.36,"vi":"Bài sau, 11.5: Lab Chương 11, tự tay dựng hạ tầng LabFlow bằng Terraform."}
       ]
     },
-    "aws-11-5-lab-11": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-05-lab-11-eb93580f.mp4","durationSec":936.94,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-11-5-lab-11": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/11-terraform/11-05-lab-11-eb93580f.mp4","durationSec":936.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c6c9203d25089dad","etag":"cea6b82603b5755f1c0e2022ff3aa727","kichThuoc":102656549,"giay":942,"goc":1797095718000,"noiDung":"ba58da096da62b3c"},
       "parts": [
         {"t":0,"den":95.88,"ten":"Ôn nhanh → hôm nay · Tình huống OJT & kiến trúc LabFlow dev"},
         {"t":95.88,"den":176.16,"ten":"Đề bài 7 yêu cầu & provider"},
@@ -4388,7 +4388,7 @@
         {"t":924.74,"vi":"Sang chương 12, ta nối quy trình này vào GitHub Actions, ECR và ECS để tự động hoá hoàn toàn từ đẩy mã tới production."}
       ]
     },
-    "aws-12-1-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-01-duong-ong-build-test-day-len-ecr-0cde5c0b.mp4","durationSec":990.95,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-12-1-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-01-duong-ong-build-test-day-len-ecr-0cde5c0b.mp4","durationSec":990.95,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02f420be97fdfa71","etag":"7f7dc75dcd9c03525861b6f2f42d640f","kichThuoc":104548039,"giay":996,"goc":1795986627241,"noiDung":"b12d27a62e4432dc"},
       "parts": [
         {"t":0,"den":94.89,"ten":"Ôn nhanh → hôm nay · Tình huống: đẩy tay tối thứ Sáu"},
         {"t":94.89,"den":202.55,"ten":"Tổng quan đường ống năm chặng"},
@@ -4513,7 +4513,7 @@
         {"t":977.82,"vi":"Bài sau, 12.2: ảnh đã nằm sẵn trên ECR rồi, ta sẽ tự động cập nhật Task Definition lên ECS Fargate và luyện cách quay lui an toàn."}
       ]
     },
-    "aws-12-2-deploy-ecs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-02-deploy-len-ecs-cuon-chieu-va-blue-green-9db9d260.mp4","durationSec":967.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-12-2-deploy-ecs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-02-deploy-len-ecs-cuon-chieu-va-blue-green-9db9d260.mp4","durationSec":967.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"750f45e37dfbd64b","etag":"6091ae9edb532e0ffde65ba4fcded607","kichThuoc":117898070,"giay":973,"goc":1795984224090,"noiDung":"16c3e07208b6f514"},
       "parts": [
         {"t":0,"den":92.75,"ten":"Ôn nhanh → hôm nay"},
         {"t":92.74,"den":201.41,"ten":"Tổng quan luồng cập nhật từ ECR lên ECS"},
@@ -4634,7 +4634,7 @@
         {"t":954.98,"vi":"Bài sau, 12.3: mình đưa luôn Terraform vào đường ống CI, tự chạy plan trên Pull Request và chỉ apply an toàn khi gộp vào nhánh chính."}
       ]
     },
-    "aws-12-3-terraform-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-03-terraform-trong-ci-plan-tren-pr-apply-co-duyet-04c0c3f9.mp4","durationSec":978.77,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-12-3-terraform-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-03-terraform-trong-ci-plan-tren-pr-apply-co-duyet-04c0c3f9.mp4","durationSec":978.77,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"db2b17e428be9611","etag":"37197e62d158b92be3125a1dd80e5dbe","kichThuoc":114635556,"giay":984,"goc":1795983262414,"noiDung":"84b64306fcaa22f3"},
       "parts": [
         {"t":0,"den":91.53,"ten":"Ôn nhanh → hôm nay"},
         {"t":91.53,"den":197.88,"ten":"Tổng quan: plan trên PR, apply có duyệt"},
@@ -4756,7 +4756,7 @@
         {"t":967.25,"vi":"Bài sau, 12.4: ta bước vào bài lab tổng hợp Chương 12, ghép đường ống từ mã ứng dụng tới hạ tầng hoàn chỉnh cho LabFlow."}
       ]
     },
-    "aws-12-4-lab-12": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-04-lab-12-8295400b.mp4","durationSec":850.01,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-12-4-lab-12": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/12-cicd/12-04-lab-12-8295400b.mp4","durationSec":850.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a5e8a48c36cd5aa","etag":"0fae9c39dd0d49ef17e587f497a5ed9d","kichThuoc":98531231,"giay":855,"goc":1797095076807,"noiDung":"7e7e5234d820d5f4"},
       "parts": [
         {"t":0,"den":95.38,"ten":"Ôn nhanh → hôm nay · Tình huống OJT & dây chuyền tự động"},
         {"t":95.38,"den":209.85,"ten":"Tổng quan workflow LabFlow (3D)"},
@@ -4869,7 +4869,7 @@
         {"t":838.04,"vi":"Chương 13 sắp tới, ta sang phần chi phí và bảo mật khi chạy thật: đọc hoá đơn, tối ưu chi phí và AWS Well-Architected."}
       ]
     },
-    "aws-13-1-hoa-don": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-01-hieu-hoa-don-cost-explorer-tag-9c47335a.mp4","durationSec":1085.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-13-1-hoa-don": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-01-hieu-hoa-don-cost-explorer-tag-9c47335a.mp4","durationSec":1085.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f115d9207cfa3eab","etag":"0414de3818a39a4b31a879eb53b3a2ad","kichThuoc":114500621,"giay":1091,"goc":1795984668266,"noiDung":"988771def2fa7e26"},
       "parts": [
         {"t":0,"den":122.43,"ten":"Ôn nhanh → hôm nay · Tình huống: hoá đơn đội hai trăm đô"},
         {"t":122.43,"den":250.43,"ten":"Mô phỏng: đọc Cost Explorer từng bước"},
@@ -5004,7 +5004,7 @@
         {"t":1074.21,"vi":"Bài sau, 13.2: tối ưu chi phí thực chiến với Savings Plans, Reserved Instances, Spot và chọn đúng cỡ máy."}
       ]
     },
-    "aws-13-2-toi-uu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-02-cam-nang-toi-uu-chi-phi-29fe2d6c.mp4","durationSec":1184.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-13-2-toi-uu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-02-cam-nang-toi-uu-chi-phi-29fe2d6c.mp4","durationSec":1184.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c0b4d265ce84a9cc","etag":"adaea126d2065e55412f3fd30881d2fc","kichThuoc":127800106,"giay":1190,"goc":1795983870240,"noiDung":"53c37ff4fd7754a0"},
       "parts": [
         {"t":0,"den":82.4,"ten":"Ôn nhanh → hôm nay · Tình huống: giảm nửa hoá đơn dự án"},
         {"t":82.4,"den":198.92,"ten":"Mô phỏng 3D: năm tầng tối ưu đúng thứ tự"},
@@ -5155,7 +5155,7 @@
         {"t":1173.1,"vi":"Bài sau, 13.3: khung kiến trúc chuẩn AWS Well-Architected Framework với sáu trụ cột thiết kế hệ thống chạy thật."}
       ]
     },
-    "aws-13-3-well-architected": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-03-well-architected-e8417573.mp4","durationSec":911.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-13-3-well-architected": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-03-well-architected-e8417573.mp4","durationSec":911.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2b7516c05a192477","etag":"f06e676ff9d89ff398a9a728de3196f2","kichThuoc":93649564,"giay":916,"goc":1795983561011,"noiDung":"e5f5c685a14f92b1"},
       "parts": [
         {"t":0,"den":133.75,"ten":"Ôn nhanh → hôm nay · Tình huống thật: buổi duyệt kiến trúc"},
         {"t":133.75,"den":266.98,"ten":"Trụ 1 & 2: Vận hành và Bảo mật"},
@@ -5264,7 +5264,7 @@
         {"t":901.39,"vi":"Bài sau, mình bước sang Chương 14: dự án cuối khoá đưa LabFlow lên AWS kiểu chạy thật."}
       ]
     },
-    "aws-13-4-bao-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-04-dich-vu-bao-mat-c9f7ca60.mp4","durationSec":949.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-13-4-bao-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-04-dich-vu-bao-mat-c9f7ca60.mp4","durationSec":949.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1b49699e1c3b7d4f","etag":"f2a0c96648ba2339e12e13891730032d","kichThuoc":100174298,"giay":955,"goc":1795983583516,"noiDung":"e7dd5c035924c75d"},
       "parts": [
         {"t":0,"den":79.95,"ten":"Ôn nhanh → hôm nay"},
         {"t":79.95,"den":193.98,"ten":"Mô phỏng 3D: bốn lớp phòng thủ AWS · KMS và mã hoá phong bì"},
@@ -5376,7 +5376,7 @@
         {"t":939.01,"vi":"Bài sau, 13.5: cẩm nang dọn dẹp tài nguyên và bộ lệnh kiểm tra xem còn thứ gì đang âm thầm tính tiền trên tài khoản."}
       ]
     },
-    "aws-13-5-don-dep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-05-don-sach-moi-thu-8d6dfe39.mp4","durationSec":998.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-13-5-don-dep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-05-don-sach-moi-thu-8d6dfe39.mp4","durationSec":998.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c20470a6084a2778","etag":"9a4b40a23de4188b73250b1451a8b7df","kichThuoc":107403982,"giay":1004,"goc":1795984366168,"noiDung":"3829fcb03886a659"},
       "parts": [
         {"t":0,"den":85.75,"ten":"Ôn nhanh → hôm nay"},
         {"t":85.75,"den":195.19,"ten":"Mô phỏng 3D: bốn tầng lưới quét dọn sạch"},
@@ -5491,7 +5491,7 @@
         {"t":987.81,"vi":"Bài sau, 13.6: Lab 13 thực hành tổng hợp soi hoá đơn, thiết kế bảo mật và kiểm chứng dọn sạch không còn gì tính tiền."}
       ]
     },
-    "aws-13-6-lab-13": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-06-lab-13-334d6579.mp4","durationSec":879.2,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-13-6-lab-13": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/13-chi-phi-bao-mat/13-06-lab-13-334d6579.mp4","durationSec":879.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"75f4dbc98df84132","etag":"7976816c909a6715a35b26b61d8f81d9","kichThuoc":110536123,"giay":884,"goc":1797095808423,"noiDung":"9686106c11754ea7"},
       "parts": [
         {"t":0,"den":94.99,"ten":"Ôn nhanh → hôm nay · Tình huống OJT & kiểm tra ngôi nhà"},
         {"t":94.99,"den":211.91,"ten":"Bản đồ kiểm toán 5 lớp (3D)"},
@@ -5610,7 +5610,7 @@
         {"t":868.36,"vi":"Chương mười bốn sắp tới là chặng hấp dẫn nhất: dự án cuối khoá, đưa toàn bộ hệ thống LabFlow lên AWS theo chuẩn chạy thật."}
       ]
     },
-    "aws-14-1-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-01-kien-truc-04b005b0.mp4","durationSec":830.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-14-1-kien-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-01-kien-truc-04b005b0.mp4","durationSec":830.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fb901bbac8c5a010","etag":"185ec610f3d50b4997bbb0cac489433f","kichThuoc":87659771,"giay":835,"goc":1795985327787,"noiDung":"aabd19193ab6fed5"},
       "parts": [
         {"t":0,"den":81.55,"ten":"Ôn nhanh → hôm nay · OJT FPT Software & bản vẽ trước khi xây"},
         {"t":81.55,"den":205.7,"ten":"Sơ đồ 3D: bốn tầng kiến trúc LabFlow"},
@@ -5710,7 +5710,7 @@
         {"t":817.63,"vi":"Bạn làm phần thực hành vẽ sơ đồ và dự toán ngay dưới video này, rồi sang bài 14.2 dựng mạng VPC, RDS và S3 bằng Terraform nhé."}
       ]
     },
-    "aws-14-2-mang-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-02-mang-du-lieu-af177aed.mp4","durationSec":903.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-14-2-mang-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-02-mang-du-lieu-af177aed.mp4","durationSec":903.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f716da81bbc089d8","etag":"cf2c22058789c78714fbc6d865114bfc","kichThuoc":104782873,"giay":909,"goc":1795984506634,"noiDung":"2070ccc6269375af"},
       "parts": [
         {"t":0,"den":84.66,"ten":"Ôn nhanh → hôm nay"},
         {"t":84.66,"den":195.97,"ten":"Mô phỏng 3D: bốn lớp Terraform và thứ tự dựng"},
@@ -5822,7 +5822,7 @@
         {"t":892.18,"vi":"Bạn làm phần thực hành ngay dưới video này, rồi sang bài 14.3 dựng tầng ứng dụng với ECR, ECS Fargate và ALB nhé."}
       ]
     },
-    "aws-14-3-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-03-ung-dung-51c70f33.mp4","durationSec":1059.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-14-3-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-03-ung-dung-51c70f33.mp4","durationSec":1059.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a57eb72d8512a10","etag":"a753aec2aad00bfb5e9b1b23a516845c","kichThuoc":124266354,"giay":1065,"goc":1795986920018,"noiDung":"e105a23f8213e984"},
       "parts": [
         {"t":0,"den":95.16,"ten":"Ôn nhanh → hôm nay · Tình huống: deploy chiều thứ Sáu"},
         {"t":95.15,"den":219.94,"ten":"Mô phỏng: chuỗi bếp giao đồ ăn"},
@@ -5957,7 +5957,7 @@
         {"t":1047.94,"vi":"Bài sau, 14.4: mình hoàn thiện tầng lưu trữ S3, tăng tốc bằng CloudFront và gắn tên miền qua Route 53 cho LabFlow."}
       ]
     },
-    "aws-14-4-cicd-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-04-cicd-giam-sat-a494e479.mp4","durationSec":1088.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-14-4-cicd-giam-sat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-04-cicd-giam-sat-a494e479.mp4","durationSec":1088.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"81268880c8e3b0b7","etag":"32e7d4c4505574e9748ddb0c39ec3d63","kichThuoc":131148155,"giay":1093,"goc":1795986997792,"noiDung":"a9c2f096e3346359"},
       "parts": [
         {"t":0,"den":100.52,"ten":"Ôn nhanh → hôm nay · Tình huống: 2 giờ sáng thứ Bảy"},
         {"t":100.52,"den":211.31,"ten":"Mô phỏng: băng chuyền, buồng lái và báo cháy"},
@@ -6089,7 +6089,7 @@
         {"t":1077.2,"vi":"Bài sau, 14.5: mình bước vào buổi bảo vệ dự án LabFlow và tổng kết toàn bộ kiến trúc trước khi sang phần luyện thi chứng chỉ."}
       ]
     },
-    "aws-14-5-bao-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-05-bao-ve-c54a0567.mp4","durationSec":1183.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-14-5-bao-ve": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/14-du-an-cuoi-khoa/14-05-bao-ve-c54a0567.mp4","durationSec":1183.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"401765443b84c01f","etag":"51bbec8504d2935a6a7044b70134bb75","kichThuoc":117106303,"giay":1189,"goc":1795989003610,"noiDung":"0eb338bc13ff6290"},
       "parts": [
         {"t":0,"den":99.19,"ten":"Ôn nhanh → hôm nay · Tình huống: buổi phỏng vấn OJT"},
         {"t":99.19,"den":218.01,"ten":"Mô phỏng: trả phòng, thuyết trình, sa hình"},
@@ -6242,7 +6242,7 @@
         {"t":1172.46,"vi":"Bài sau, 15.1: mở màn Chương mười lăm với bản đồ kỳ thi CLF C02 và bốn miền kiến thức trọng tâm."}
       ]
     },
-    "aws-15-1-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-01-ban-do-1930875e.mp4","durationSec":1077.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-15-1-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-01-ban-do-1930875e.mp4","durationSec":1077.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f2fbb7d2a31405ea","etag":"eb719d5dc51144d1364b861c567a7653","kichThuoc":112169414,"giay":1083,"goc":1795987748384,"noiDung":"ae08cce0253e09e4"},
       "parts": [
         {"t":0,"den":88.75,"ten":"Ôn nhanh → hôm nay · Tình huống: chứng chỉ khi đi OJT"},
         {"t":88.75,"den":198.55,"ten":"Mô phỏng: chiếc bánh và sáu mươi lăm viên bi"},
@@ -6379,7 +6379,7 @@
         {"t":1067.16,"vi":"Bài sau, 15.2: ôn sâu và bóc bẫy hai miền đầu tiên là Cloud Concepts cùng Security and Compliance."}
       ]
     },
-    "aws-15-2-khai-niem-bao-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-02-khai-niem-bao-mat-94b8a6a6.mp4","durationSec":1274.74,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-15-2-khai-niem-bao-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-02-khai-niem-bao-mat-94b8a6a6.mp4","durationSec":1274.74,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6bd840f51c952e98","etag":"9900ef12b466ae8d9c54cd9fec7c2c92","kichThuoc":130559063,"giay":1280,"goc":1795987924557,"noiDung":"14c3132ed1b3255a"},
       "parts": [
         {"t":0,"den":91.71,"ten":"Ôn nhanh → hôm nay · Tình huống OJT và 54% điểm đề thi"},
         {"t":91.71,"den":228.29,"ten":"Miền 1: Sáu lợi ích của Cloud"},
@@ -6531,7 +6531,7 @@
         {"t":1263.78,"vi":"Bài sau, 15.3: tổng ôn Miền ba và Miền bốn gồm dịch vụ cốt lõi, mô hình giá và các gói hỗ trợ của AWS."}
       ]
     },
-    "aws-15-3-dich-vu-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-03-domain-3-4-dich-vu-chi-phi-39a3a4dc.mp4","durationSec":1161.4,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-15-3-dich-vu-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-03-domain-3-4-dich-vu-chi-phi-39a3a4dc.mp4","durationSec":1161.4,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2ea640f009ac08d0","etag":"5f62ba272d3c95c6b424c3601859582a","kichThuoc":119247969,"giay":1167,"goc":1795988096977,"noiDung":"5afe2bca2c2a64a1"},
       "parts": [
         {"t":0,"den":92.93,"ten":"Ôn nhanh → hôm nay · Bản đồ CLF-C02: Domain 3 và 4"},
         {"t":92.93,"den":180.07,"ten":"Domain 3: Compute, Storage và Database"},
@@ -6670,7 +6670,7 @@
         {"t":1151.92,"vi":"Bài sau 15.4: làm trọn đề thử CLF-C02 và chiến thuật canh giờ để chốt điểm đỗ chắc chắn."}
       ]
     },
-    "aws-15-4-de-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-04-de-thu-2b95f5c1.mp4","durationSec":1059.1,"nguonCau":"thoigian","nguonPhan":"canh",
+    "aws-15-4-de-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/15-clf-c02/15-04-de-thu-2b95f5c1.mp4","durationSec":1059.1,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e207ff03b2f7ea82","etag":"8ffd826630b7a71b82d05dee57169750","kichThuoc":115248416,"giay":1064,"goc":1795985548964,"noiDung":"707cc0676a7b8903"},
       "parts": [
         {"t":0,"den":88.35,"ten":"Ôn nhanh → hôm nay · Vì sao học đủ vẫn dễ trượt đề?"},
         {"t":88.35,"den":211.23,"ten":"Mô phỏng 3D: phễu loại đáp án ba tầng"},
@@ -6804,7 +6804,7 @@
         {"t":1047.19,"vi":"Bài sau mở màn Chương mười sáu: 16.1 bản đồ đề Solutions Architect Associate SAA-C03 và bước nhảy từ nền tảng lên kiến trúc sư."}
       ]
     },
-    "aws-16-1-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-01-ban-do-de-bon-domain-thiet-ke-48967109.mp4","durationSec":1007.49,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-16-1-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-01-ban-do-de-bon-domain-thiet-ke-48967109.mp4","durationSec":1007.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"935ad17eb348a351","etag":"7dbaafc1d8bcd23502a21a42dc61c64c","kichThuoc":104644982,"giay":1013,"goc":1796442986723,"noiDung":"8b8e7514daff69af"},
       "parts": [
         {"t":0,"den":113.22,"ten":"Ôn nhanh → hôm nay · Tình huống OJT & bốn bản vẽ toà nhà"},
         {"t":113.22,"den":247.36,"ten":"Cấu trúc kỳ thi SAA-C03 vs CLF-C02"},
@@ -6933,7 +6933,7 @@
         {"t":994.8,"vi":"Bài sau, 16.2: ta mổ xẻ Domain một, Thiết kế kiến trúc an toàn chiếm ba mươi phần trăm — phần ăn điểm lớn nhất của đề SAA-C03."}
       ]
     },
-    "aws-16-2-an-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-02-thiet-ke-kien-truc-an-toan-42d98a37.mp4","durationSec":1080.82,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-16-2-an-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-02-thiet-ke-kien-truc-an-toan-42d98a37.mp4","durationSec":1080.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"33b345c53f1fcc35","etag":"6e60d547c79ce43034f65185073b4b1f","kichThuoc":113780570,"giay":1086,"goc":1796443677440,"noiDung":"c1ebad727420e646"},
       "parts": [
         {"t":0,"den":96.83,"ten":"Ôn nhanh → hôm nay · Security Review OJT & ngân hàng ba vòng"},
         {"t":96.83,"den":225.54,"ten":"IAM nhiều tài khoản: Organizations & SCP"},
@@ -7069,7 +7069,7 @@
         {"t":1067.98,"vi":"Bài sau, 16.3: ta sang Domain hai, Thiết kế kiến trúc chịu lỗi hai mươi sáu phần trăm — tách lỏng, Multi-AZ và phục hồi thảm hoạ."}
       ]
     },
-    "aws-16-3-chiu-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-03-thiet-ke-kien-truc-chiu-loi-9188beca.mp4","durationSec":1072.05,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-16-3-chiu-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-03-thiet-ke-kien-truc-chiu-loi-9188beca.mp4","durationSec":1072.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c307997c0d7c694","etag":"b82f99020647e7465a27a7d9b6fc9b00","kichThuoc":115536886,"giay":1077,"goc":1796443466086,"noiDung":"9b124750eaf2cbed"},
       "parts": [
         {"t":0,"den":100.29,"ten":"Ôn nhanh → hôm nay"},
         {"t":100.29,"den":227.21,"ten":"Multi-AZ: chống điểm chết đơn trong một vùng"},
@@ -7204,7 +7204,7 @@
         {"t":1059.56,"vi":"Bài sau, 16.4: sang Domain ba, Thiết kế kiến trúc hiệu năng cao hai mươi bốn phần trăm: tính toán, lưu trữ, bộ đệm và mạng."}
       ]
     },
-    "aws-16-4-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-04-thiet-ke-kien-truc-hieu-nang-cao-c030b621.mp4","durationSec":1203.45,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-16-4-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-04-thiet-ke-kien-truc-hieu-nang-cao-c030b621.mp4","durationSec":1203.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8124baef183cd43a","etag":"0809a93c47cbaa19873e53d4ace068ea","kichThuoc":126705704,"giay":1209,"goc":1796443917516,"noiDung":"80388fc0c70b234a"},
       "parts": [
         {"t":0,"den":112.62,"ten":"Ôn nhanh → hôm nay · Tình huống OJT: không sập nhưng chậm"},
         {"t":112.62,"den":259.71,"ten":"Mô phỏng 3D: bốn tầng tốc độ"},
@@ -7372,7 +7372,7 @@
         {"t":1191.22,"vi":"Bài sau, 16.5: sang Domain bốn, Thiết kế kiến trúc tối ưu chi phí hai mươi phần trăm, chọn mô hình tính tiền và vòng đời lưu trữ."}
       ]
     },
-    "aws-16-5-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-05-thiet-ke-kien-truc-toi-uu-chi-phi-afda2b2a.mp4","durationSec":1147.82,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-16-5-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-05-thiet-ke-kien-truc-toi-uu-chi-phi-afda2b2a.mp4","durationSec":1147.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7e95accf8d2f85b2","etag":"95c5b6eff8f53f662d1009c206f36f9b","kichThuoc":120625062,"giay":1153,"goc":1796444170629,"noiDung":"f0dec5819bc394a0"},
       "parts": [
         {"t":0,"den":111.54,"ten":"Ôn nhanh → hôm nay"},
         {"t":111.54,"den":251.66,"ten":"Mô phỏng 3D: bốn tầng tối ưu chi phí"},
@@ -7528,7 +7528,7 @@
         {"t":1136.43,"vi":"Bài sau, 16.6: bước vào đề thi thử SAA-C03 trọn vẹn sáu mươi lăm câu để tổng duyệt cả bốn Domain trước ngày thi thật."}
       ]
     },
-    "aws-16-6-de-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-06-de-thu-day-du-va-hoc-gi-tiep-327e3648.mp4","durationSec":1022.47,"nguonCau":"srt","nguonPhan":"canh",
+    "aws-16-6-de-thu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/16-saa-c03/16-06-de-thu-day-du-va-hoc-gi-tiep-327e3648.mp4","durationSec":1022.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b976c06a55c9789b","etag":"d0e1bdbdf6a19923afd6a6e030f3a3ef","kichThuoc":107890270,"giay":1028,"goc":1796446100360,"noiDung":"fe662c6adbf7e5d8"},
       "parts": [
         {"t":0,"den":96.3,"ten":"Ôn nhanh → hôm nay"},
         {"t":96.3,"den":224.74,"ten":"Chiến lược làm đề thử 65 câu trong 130 phút"},
@@ -7665,7 +7665,7 @@
         {"t":1013.65,"vi":"Hẹn gặp bạn ở các khoá thực chiến Node.js, Spring Boot và Docker trên cường thái chấm com!"}
       ]
     },
-    "aws-2-1-s3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-01-s3-3ecb3325.mp4","durationSec":973.32,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-1-s3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-01-s3-3ecb3325.mp4","durationSec":973.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"56805c0ecf180d34","etag":"a8d41bb1e3d10a271e4c899930275eb8","kichThuoc":149622184,"giay":979,"goc":1795095160098,"noiDung":"92993f9c4120e6d4"},
       "parts": [
         {"t":0,"den":183.53,"ten":"Mở đầu · bài này học gì"},
         {"t":183.53,"den":322.43,"ten":"Giờ tới bucket"},
@@ -7842,7 +7842,7 @@
         {"t":969.83,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-2-2-r2-giao-thuc-s3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-02-r2-giao-thuc-s3-ce5024d7.mp4","durationSec":930.81,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-2-r2-giao-thuc-s3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-02-r2-giao-thuc-s3-ce5024d7.mp4","durationSec":930.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"70236fb54018094f","etag":"53ea509f62bfe1605ab986e3a05746a4","kichThuoc":141511183,"giay":936,"goc":1795094119937,"noiDung":"7ba50fc5ee3fc0c4"},
       "parts": [
         {"t":0,"den":175.72,"ten":"Mở đầu · bài này học gì"},
         {"t":175.72,"den":261.21,"ten":"Dải trên là bốn tầng HMAC"},
@@ -8009,7 +8009,7 @@
         {"t":921.24,"vi":"Nhớ ô đỏ: chữ ký bảo vệ yêu cầu, không bảo vệ khoá bị lộ. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-2-3-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-03-quyen-08debaca.mp4","durationSec":1083.27,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-3-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-03-quyen-08debaca.mp4","durationSec":1083.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dff3b97fa998a101","etag":"7b3c2c1a87af2c79c044ba2cfddb1a0e","kichThuoc":164389130,"giay":1089,"goc":1795105690900,"noiDung":"d48f5031dcb9413c"},
       "parts": [
         {"t":0,"den":169.86,"ten":"Mở đầu · bài này học gì"},
         {"t":169.86,"den":252.57,"ten":"Giờ tới cổng chính"},
@@ -8201,7 +8201,7 @@
         {"t":1079.88,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-2-4-presigned": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-04-presigned-495e2fa8.mp4","durationSec":973.21,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-4-presigned": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-04-presigned-495e2fa8.mp4","durationSec":973.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4969c3a42786bf14","etag":"cd5b3afaf28cd03559108fe654154789","kichThuoc":155883594,"giay":978,"goc":1795109297487,"noiDung":"303429d06226812d"},
       "parts": [
         {"t":0,"den":114.62,"ten":"Mở đầu · bài này học gì"},
         {"t":114.62,"den":217.23,"ten":"Chạy thật trên LocalStack, bật kiểm chữ ký"},
@@ -8368,7 +8368,7 @@
         {"t":969.76,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-2-5-phien-ban-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-05-phien-ban-vong-doi-da469955.mp4","durationSec":813.08,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-5-phien-ban-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-05-phien-ban-vong-doi-da469955.mp4","durationSec":813.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fad74c2828ae9744","etag":"0e1232c65b6ecf06c1bb479e089e2746","kichThuoc":132675348,"giay":818,"goc":1795106896786,"noiDung":"955e32a7b78cc5ee"},
       "parts": [
         {"t":0,"den":102.97,"ten":"Mở đầu · bài này học gì"},
         {"t":102.97,"den":280.53,"ten":"Chạy thật trên LocalStack"},
@@ -8505,7 +8505,7 @@
         {"t":809.63,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-2-6-lo-bucket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-06-lo-bucket-2c1c6f9d.mp4","durationSec":717.57,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-6-lo-bucket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-06-lo-bucket-2c1c6f9d.mp4","durationSec":717.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"697c7f018a548a15","etag":"542e5d25300ce9509e4fd1cf6c8fa1ca","kichThuoc":107778108,"giay":723,"goc":1795107024891,"noiDung":"b4c69af41c3b2408"},
       "parts": [
         {"t":0,"den":170.48,"ten":"Mở đầu · bài này học gì"},
         {"t":170.48,"den":345.49,"ten":"Chạy thật, chỉ trên phòng lab versitygw ở…"},
@@ -8636,7 +8636,7 @@
         {"t":714.08,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-2-7-lab-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-07-lab-2-73127c67.mp4","durationSec":592.04,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-2-7-lab-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/02-s3/02-07-lab-2-73127c67.mp4","durationSec":592.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"482cfddd77f38d7b","etag":"9b62c0eeaa40b0d23e655a1b4aac91f0","kichThuoc":89362673,"giay":597,"goc":1795106893916,"noiDung":"952bd1066ce687a8"},
       "parts": [
         {"t":0,"den":149.24,"ten":"Mở đầu · bài này học gì"},
         {"t":149.24,"den":268.56,"ten":"Chạy thật bộ chấm với một bucket trơn"},
@@ -8741,7 +8741,7 @@
         {"t":588.37,"vi":"Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-3-1-vpc-subnet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-01-vpc-subnet-23b18a10.mp4","durationSec":909.92,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-1-vpc-subnet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-01-vpc-subnet-23b18a10.mp4","durationSec":909.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"50d34a379127fd19","etag":"1f423879881463a6c110e751a3cbf5e4","kichThuoc":136626820,"giay":915,"goc":1795116029855,"noiDung":"b777b49832326bfb"},
       "parts": [
         {"t":0,"den":184.76,"ten":"Mở đầu · bài này học gì"},
         {"t":184.76,"den":360.89,"ten":"Giờ tới CIDR"},
@@ -8919,7 +8919,7 @@
         {"t":906.34,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-3-2-route-igw": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-02-route-igw-2eb19ec0.mp4","durationSec":795.53,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-2-route-igw": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-02-route-igw-2eb19ec0.mp4","durationSec":795.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"284a9b00b800b791","etag":"db85421353d863860f8c647cb8e77a81","kichThuoc":119195236,"giay":801,"goc":1795114811612,"noiDung":"3e43ff09d4ce334f"},
       "parts": [
         {"t":0,"den":184.48,"ten":"Mở đầu · bài này học gì"},
         {"t":184.48,"den":360.47,"ten":"Ô đỏ là hệ quả"},
@@ -9063,7 +9063,7 @@
         {"t":792.13,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-3-3-security-group": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-03-security-group-4115b376.mp4","durationSec":894.5,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-3-security-group": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-03-security-group-4115b376.mp4","durationSec":894.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3397685188b4f641","etag":"11a83c839236f8acad74145d61d52e3c","kichThuoc":135110485,"giay":900,"goc":1795112583076,"noiDung":"3581b3f71d4b8b93"},
       "parts": [
         {"t":0,"den":179.84,"ten":"Mở đầu · bài này học gì"},
         {"t":179.84,"den":277.28,"ten":"Cách dùng: security group là tường lửa chính"},
@@ -9219,7 +9219,7 @@
         {"t":890.86,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-3-4-nat-endpoint": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-04-nat-endpoint-19790d2b.mp4","durationSec":748.44,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-4-nat-endpoint": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-04-nat-endpoint-19790d2b.mp4","durationSec":748.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8ea8a34444d0b4d4","etag":"f886b2e2e05e9d50fd830bffe7dab400","kichThuoc":106669157,"giay":754,"goc":1795112911397,"noiDung":"5799efa61ef0f0fd"},
       "parts": [
         {"t":0,"den":121.48,"ten":"Mở đầu · bài này học gì"},
         {"t":121.48,"den":294.14,"ten":"Chạy thật trên LocalStack"},
@@ -9348,7 +9348,7 @@
         {"t":744.85,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-3-5-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-05-ket-noi-cdeba0ed.mp4","durationSec":704.4,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-5-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-05-ket-noi-cdeba0ed.mp4","durationSec":704.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b3a76f32920483cd","etag":"97c0211ba03e65f4cc040821609ada77","kichThuoc":104148920,"giay":710,"goc":1795114288779,"noiDung":"19bf824e1dba5576"},
       "parts": [
         {"t":0,"den":129.95,"ten":"Mở đầu · bài này học gì"},
         {"t":129.95,"den":307.67,"ten":"Chạy thật trên LocalStack"},
@@ -9474,7 +9474,7 @@
         {"t":693.16,"vi":"Bài 3.6: vào máy private mà không mở SSH ra Internet, và đọc VPC flow log. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-3-6-vao-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-06-vao-may-baca4c02.mp4","durationSec":777.75,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-6-vao-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-06-vao-may-baca4c02.mp4","durationSec":777.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"97d5e81bd9d1c274","etag":"5509121e9d87228774c7a98205edf93f","kichThuoc":113293323,"giay":783,"goc":1795114806240,"noiDung":"9fe3d39c9ca3b77f"},
       "parts": [
         {"t":0,"den":180.88,"ten":"Mở đầu · bài này học gì"},
         {"t":180.88,"den":352.97,"ten":"Bộ đếm của chính sách DROP"},
@@ -9610,7 +9610,7 @@
         {"t":774.32,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-3-7-lab-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-07-lab-3-e20e9260.mp4","durationSec":638.21,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-3-7-lab-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/03-vpc/03-07-lab-3-e20e9260.mp4","durationSec":638.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"989378d528313eb2","etag":"3795ccc4adb028322ddcb4e84ae0df3e","kichThuoc":89284138,"giay":643,"goc":1795114869566,"noiDung":"bfe1c71ee98b7d52"},
       "parts": [
         {"t":0,"den":184.86,"ten":"Mở đầu · bài này học gì"},
         {"t":184.86,"den":361.24,"ten":"Khi đó hàm tự rơi về bảng main…"},
@@ -9724,7 +9724,7 @@
         {"t":634.65,"vi":"Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-4-1-ec2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-01-ec2-2356d689.mp4","durationSec":931.88,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-1-ec2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-01-ec2-2356d689.mp4","durationSec":931.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"65585cfca0347031","etag":"54ac6f1120f0c98c0c94663139219058","kichThuoc":131405095,"giay":937,"goc":1795118096708,"noiDung":"abc0ec907f663cc7"},
       "parts": [
         {"t":0,"den":155.69,"ten":"Mở đầu · bài này học gì"},
         {"t":155.69,"den":279.93,"ten":"Slide này là bảng tra để bạn dừng…"},
@@ -9901,7 +9901,7 @@
         {"t":921.15,"vi":"Bài 4.2 biến một máy trống thành máy chủ API ngay lần khởi động đầu, bằng user data. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-4-2-user-data": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-02-user-data-fe7b3043.mp4","durationSec":880.04,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-2-user-data": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-02-user-data-fe7b3043.mp4","durationSec":880.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f8df1e757b56b6d2","etag":"b38eba0278b3647a8cdd2395df8a776f","kichThuoc":119610190,"giay":885,"goc":1795117948350,"noiDung":"1a4c779119dd94aa"},
       "parts": [
         {"t":0,"den":88.48,"ten":"Mở đầu · bài này học gì"},
         {"t":88.48,"den":207.96,"ten":"Slide này nói user data chạy ra sao"},
@@ -10071,7 +10071,7 @@
         {"t":876.49,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-4-3-ebs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-03-ebs-5c8ce704.mp4","durationSec":828.46,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-3-ebs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-03-ebs-5c8ce704.mp4","durationSec":828.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"408d9c399e159fc1","etag":"3f602a9d3533c671ccff5ceb18c2d267","kichThuoc":111742430,"giay":834,"goc":1795118780889,"noiDung":"75f23393e7a739fc"},
       "parts": [
         {"t":0,"den":179.98,"ten":"Mở đầu · bài này học gì"},
         {"t":179.98,"den":322.87,"ten":"Chạy thật trên LocalStack"},
@@ -10219,7 +10219,7 @@
         {"t":816.87,"vi":"Bài 4.4 mở một địa chỉ đặc biệt trong mọi máy EC2, và vụ Capital One năm 2019. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-4-4-imds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-04-imds-d652a9ba.mp4","durationSec":860.73,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-4-imds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-04-imds-d652a9ba.mp4","durationSec":860.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"548d57bde00d8042","etag":"bd24d62ddd61db160c9a8113d3bf850b","kichThuoc":122846166,"giay":866,"goc":1795120638473,"noiDung":"b5b81bcdad9b69bf"},
       "parts": [
         {"t":0,"den":135.01,"ten":"Mở đầu · bài này học gì"},
         {"t":135.01,"den":307.9,"ten":"Chạy thật. Dịch vụ metadata ở đây là…"},
@@ -10361,7 +10361,7 @@
         {"t":857.3,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-4-5-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-05-gia-cb3af07e.mp4","durationSec":688.99,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-5-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-05-gia-cb3af07e.mp4","durationSec":688.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"083fece04e7abda2","etag":"551560018e4548d7dadc57fd8e148c5c","kichThuoc":91505389,"giay":694,"goc":1795118487342,"noiDung":"371d8310d2e13283"},
       "parts": [
         {"t":0,"den":105.41,"ten":"Mở đầu · bài này học gì"},
         {"t":105.41,"den":282.17,"ten":"Chạy thật. Script gia.py đọc tệp giá on-demand…"},
@@ -10490,7 +10490,7 @@
         {"t":685.43,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-4-6-gpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-06-gpu-dbd3b87d.mp4","durationSec":630.64,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-6-gpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-06-gpu-dbd3b87d.mp4","durationSec":630.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"33dff4ecb0dca068","etag":"a1be17575be1133eb18873f248f037ab","kichThuoc":82891505,"giay":636,"goc":1795119637578,"noiDung":"3e3f8286716b4de6"},
       "parts": [
         {"t":0,"den":148.36,"ten":"Mở đầu · bài này học gì"},
         {"t":148.36,"den":324.4,"ten":"Chạy thật trên LocalStack"},
@@ -10604,7 +10604,7 @@
         {"t":627.12,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-4-7-lab-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-07-lab-4-5f28ca9e.mp4","durationSec":688.92,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-4-7-lab-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/04-ec2/04-07-lab-4-5f28ca9e.mp4","durationSec":688.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"67c1ecc75c919b79","etag":"f9e7e594d1b9c77279ace8c6dc06150e","kichThuoc":88835448,"giay":694,"goc":1795119833354,"noiDung":"913fdc04b531852b"},
       "parts": [
         {"t":0,"den":184.64,"ten":"Mở đầu · bài này học gì"},
         {"t":184.64,"den":355.06,"ten":"Lệnh tr nối các luật thành một chuỗi"},
@@ -10718,7 +10718,7 @@
         {"t":685.33,"vi":"Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-5-1-alb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-01-alb-8007997e.mp4","durationSec":902.24,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-5-1-alb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-01-alb-8007997e.mp4","durationSec":902.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"284b12aa0491a56e","etag":"3d274fc9510a395cdeca018253d34d4e","kichThuoc":122754309,"giay":908,"goc":1795136613276,"noiDung":"4e1ce9e1a9fe7700"},
       "parts": [
         {"t":0,"den":144.93,"ten":"Mở đầu · bài này học gì"},
         {"t":144.93,"den":323.99,"ten":"Chạy thật phần cấu hình"},
@@ -10869,7 +10869,7 @@
         {"t":892.66,"vi":"Bài 5.2 cho số máy sau ALB tự co giãn theo tải, và tự thay máy chết. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-5-2-auto-scaling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-02-auto-scaling-aa7fc1e0.mp4","durationSec":724.92,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-5-2-auto-scaling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-02-auto-scaling-aa7fc1e0.mp4","durationSec":724.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b1b2cc44018fe8f4","etag":"98ba92a7fa04428f096c91820875f7f2","kichThuoc":102910242,"giay":730,"goc":1795132354064,"noiDung":"8ee67a5039032209"},
       "parts": [
         {"t":0,"den":131.66,"ten":"Mở đầu · bài này học gì"},
         {"t":131.66,"den":287.82,"ten":"Chạy thật phần cấu hình trên Moto"},
@@ -10994,7 +10994,7 @@
         {"t":721.38,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-5-3-route53": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-03-route53-11c5528b.mp4","durationSec":877.51,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-5-3-route53": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-03-route53-11c5528b.mp4","durationSec":877.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6a0ddbeb45f8d3fe","etag":"2035074307d910404005fd36d41959f0","kichThuoc":123944584,"giay":883,"goc":1795131559857,"noiDung":"58a94a11f8ba62dd"},
       "parts": [
         {"t":0,"den":142.06,"ten":"Mở đầu · bài này học gì"},
         {"t":142.06,"den":315.33,"ten":"Chạy thật trên LocalStack bản 4.12"},
@@ -11145,7 +11145,7 @@
         {"t":874.08,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-5-4-cloudfront": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-04-cloudfront-874b6639.mp4","durationSec":818.69,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-5-4-cloudfront": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-04-cloudfront-874b6639.mp4","durationSec":818.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"897627de60150396","etag":"ef4ee973d95aaac33d98df0062350577","kichThuoc":114122532,"giay":824,"goc":1795134971265,"noiDung":"a93a4295887c09ba"},
       "parts": [
         {"t":0,"den":144.51,"ten":"Mở đầu · bài này học gì"},
         {"t":144.51,"den":319.84,"ten":"Chạy thật phần cấu hình"},
@@ -11289,7 +11289,7 @@
         {"t":815.21,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-5-5-waf-ddos": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-05-waf-ddos-8ea708ed.mp4","durationSec":850.15,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-5-5-waf-ddos": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-05-waf-ddos-8ea708ed.mp4","durationSec":850.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f7c8b942e2963b49","etag":"1d7dced0503e799d59ee6a24eebde681","kichThuoc":112782022,"giay":855,"goc":1795136537847,"noiDung":"2463f4b3eb829e1c"},
       "parts": [
         {"t":0,"den":151.78,"ten":"Mở đầu · bài này học gì"},
         {"t":151.78,"den":233.93,"ten":"Chạy thật phần cấu hình trên Moto"},
@@ -11424,7 +11424,7 @@
         {"t":846.64,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-5-6-lab-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-06-lab-5-3d713544.mp4","durationSec":658.13,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-5-6-lab-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/05-ra-internet/05-06-lab-5-3d713544.mp4","durationSec":658.13,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5b7ea41e4792468d","etag":"cd9e16115061a2f911c47dbb81c4776f","kichThuoc":84458362,"giay":663,"goc":1795134629706,"noiDung":"15a36e9d59e70c27"},
       "parts": [
         {"t":0,"den":184.88,"ten":"Mở đầu · bài này học gì"},
         {"t":184.88,"den":265.18,"ten":"Đây là dáng vẻ thường gặp của lần…"},
@@ -11535,7 +11535,7 @@
         {"t":654.7,"vi":"Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-6-1-rds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-01-rds-087726c7.mp4","durationSec":776.84,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-6-1-rds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-01-rds-087726c7.mp4","durationSec":776.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"461351b4e1b9a850","etag":"08fe4572fa4c412a3e827926392c2164","kichThuoc":113286034,"giay":782,"goc":1795141419231,"noiDung":"c139b36abbfc0996"},
       "parts": [
         {"t":0,"den":170.01,"ten":"Mở đầu · bài này học gì"},
         {"t":170.01,"den":347.28,"ten":"Chạy thật phần cấu hình"},
@@ -11661,7 +11661,7 @@
         {"t":773.41,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-6-2-van-hanh-rds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-02-van-hanh-rds-d6a4dcc3.mp4","durationSec":833.46,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-6-2-van-hanh-rds": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-02-van-hanh-rds-d6a4dcc3.mp4","durationSec":833.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"beb5ec0942843708","etag":"2ef59739c65495ea5002c548ff9f8900","kichThuoc":121931668,"giay":839,"goc":1795141532936,"noiDung":"02bf82dd1a6c1a9e"},
       "parts": [
         {"t":0,"den":97.25,"ten":"Mở đầu · bài này học gì"},
         {"t":97.25,"den":203.78,"ten":"Trước khi chọn công cụ"},
@@ -11822,7 +11822,7 @@
         {"t":821.41,"vi":"Bài 6.3 là Secrets Manager và Parameter Store: cất mật khẩu, xoay mật khẩu, và đọc chúng từ ứng dụng. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-6-3-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-03-bi-mat-c5893365.mp4","durationSec":936.69,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-6-3-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-03-bi-mat-c5893365.mp4","durationSec":936.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"96455ff4d24d32c2","etag":"e3299418db7a9e4763fdbb3977f0963c","kichThuoc":139929654,"giay":942,"goc":1795143490573,"noiDung":"3d93e5a0186916c7"},
       "parts": [
         {"t":0,"den":107.96,"ten":"Mở đầu · bài này học gì"},
         {"t":107.96,"den":286.21,"ten":"Chạy thật. Đây là một Dockerfile sai"},
@@ -11998,7 +11998,7 @@
         {"t":933.19,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-6-4-dynamodb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-04-dynamodb-c1f87ec1.mp4","durationSec":759.63,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-6-4-dynamodb": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-04-dynamodb-c1f87ec1.mp4","durationSec":759.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9e4dffd8d65833fd","etag":"a43c77adf72fdd376d1ab3892020503c","kichThuoc":112302058,"giay":765,"goc":1795143027860,"noiDung":"4f083d7223ef8905"},
       "parts": [
         {"t":0,"den":86.16,"ten":"Mở đầu · bài này học gì"},
         {"t":86.16,"den":195.44,"ten":"Câu hỏi đó quan trọng thì thêm một…"},
@@ -12140,7 +12140,7 @@
         {"t":755.83,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-6-5-elasticache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-05-elasticache-ef587120.mp4","durationSec":951.52,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-6-5-elasticache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-05-elasticache-ef587120.mp4","durationSec":951.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"590fcb2c2db6c758","etag":"45bf2dba38957ed7e995015399dc4459","kichThuoc":132061917,"giay":957,"goc":1795143422746,"noiDung":"d3234435aa4b0e1d"},
       "parts": [
         {"t":0,"den":178.02,"ten":"Mở đầu · bài này học gì"},
         {"t":178.02,"den":355.99,"ten":"Dòng hai, Redis OSS"},
@@ -12301,7 +12301,7 @@
         {"t":947.72,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-6-6-lab-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-06-lab-6-e3032e43.mp4","durationSec":729.28,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-6-6-lab-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/06-csdl-bi-mat/06-06-lab-6-e3032e43.mp4","durationSec":729.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f3a8541d7105f338","etag":"0c242d8991a0b7e2bb98cbbecdc7ce5c","kichThuoc":98527445,"giay":735,"goc":1795141842376,"noiDung":"27fc459fb04a8b76"},
       "parts": [
         {"t":0,"den":152.25,"ten":"Mở đầu · bài này học gì"},
         {"t":152.25,"den":327.07,"ten":"Chạy thật bản làm vội"},
@@ -12437,7 +12437,7 @@
         {"t":718.4,"vi":"Chương 7 là container trên AWS: ECR, ECS và Fargate. Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-7-1-ecr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-01-ecr-9435ed31.mp4","durationSec":756.57,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-7-1-ecr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-01-ecr-9435ed31.mp4","durationSec":756.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"eacfc6806912ba5e","etag":"92206a623ca1bfd500aab5afbcbfad21","kichThuoc":105720073,"giay":762,"goc":1795144232737,"noiDung":"8b1caadfa92a04d7"},
       "parts": [
         {"t":0,"den":113.04,"ten":"Mở đầu · bài này học gì"},
         {"t":113.04,"den":292.11,"ten":"Chạy thật phần API"},
@@ -12567,7 +12567,7 @@
         {"t":752.77,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-7-2-ecs-khai-niem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-02-ecs-khai-niem-bacfb863.mp4","durationSec":943.01,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-7-2-ecs-khai-niem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-02-ecs-khai-niem-bacfb863.mp4","durationSec":943.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a5ad1ed21a0eb30a","etag":"b51efd2a9f0caccf0e41536f29978689","kichThuoc":126036827,"giay":948,"goc":1795145653458,"noiDung":"6ec2b152c673169c"},
       "parts": [
         {"t":0,"den":116.77,"ten":"Mở đầu · bài này học gì"},
         {"t":116.77,"den":296.37,"ten":"Chạy thật phần một"},
@@ -12727,7 +12727,7 @@
         {"t":939.21,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-7-3-fargate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-03-fargate-08453a41.mp4","durationSec":809.81,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-7-3-fargate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-03-fargate-08453a41.mp4","durationSec":809.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8da1f3a45105fdfd","etag":"d59b7ca2ddee7a8b1ab75d26cd17a489","kichThuoc":112951826,"giay":815,"goc":1795145441309,"noiDung":"210a591b1ba13cfa"},
       "parts": [
         {"t":0,"den":133.05,"ten":"Mở đầu · bài này học gì"},
         {"t":133.05,"den":220.64,"ten":"Cuối cùng, RDS chỉ nhận cổng năm nghìn…"},
@@ -12865,7 +12865,7 @@
         {"t":806.02,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-7-4-so-sanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-04-so-sanh-de0387a6.mp4","durationSec":684.49,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-7-4-so-sanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-04-so-sanh-de0387a6.mp4","durationSec":684.49,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4b1e4b587b3a5771","etag":"fef155c64888cad76c73039adaa0a1fe","kichThuoc":84263420,"giay":690,"goc":1795144262648,"noiDung":"aa551f73a90b60ca"},
       "parts": [
         {"t":0,"den":170.72,"ten":"Mở đầu · bài này học gì"},
         {"t":170.72,"den":344.78,"ten":"Chạy thật. Vẫn API LabFlow nhỏ"},
@@ -12979,7 +12979,7 @@
         {"t":680.69,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-7-5-lab-7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-05-lab-7-52bdcc33.mp4","durationSec":688.21,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-7-5-lab-7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/07-ecr-ecs/07-05-lab-7-52bdcc33.mp4","durationSec":688.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5f1093fe944bf2f6","etag":"ccfecdcad49b03b1a627de117ccb0576","kichThuoc":94194650,"giay":693,"goc":1795145521934,"noiDung":"09f6cf65c937a89d"},
       "parts": [
         {"t":0,"den":151.14,"ten":"Mở đầu · bài này học gì"},
         {"t":151.14,"den":324.62,"ten":"Chạy thật. Dựng bản làm vội: repository"},
@@ -13095,7 +13095,7 @@
         {"t":684.41,"vi":"Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-8-1-lambda": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-01-lambda-9f672cfa.mp4","durationSec":866.74,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-8-1-lambda": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-01-lambda-9f672cfa.mp4","durationSec":866.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"533aec7ce8ccb4bd","etag":"6e9fac8e808a196234421c74cc4e5c2d","kichThuoc":116736386,"giay":872,"goc":1795158884356,"noiDung":"e4243c961e2637c0"},
       "parts": [
         {"t":0,"den":157.1,"ten":"Mở đầu · bài này học gì"},
         {"t":157.1,"den":336.03,"ten":"Chạy thật trên LocalStack"},
@@ -13251,7 +13251,7 @@
         {"t":862.94,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-8-2-api-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-02-api-gateway-dc62cb67.mp4","durationSec":971.37,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-8-2-api-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-02-api-gateway-dc62cb67.mp4","durationSec":971.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4ae1ad5fa3fe1596","etag":"a43f86d2817e2b690a06d00a3408df07","kichThuoc":120478084,"giay":977,"goc":1795161052778,"noiDung":"d168830d13c3bf60"},
       "parts": [
         {"t":0,"den":184.52,"ten":"Mở đầu · bài này học gì"},
         {"t":184.52,"den":333.54,"ten":"Slide giữ nguyên bảng so sánh"},
@@ -13419,7 +13419,7 @@
         {"t":967.57,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-8-3-lambda-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-03-lambda-java-bb9aac8b.mp4","durationSec":873.23,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-8-3-lambda-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-03-lambda-java-bb9aac8b.mp4","durationSec":873.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4a5d05b043eb4d3d","etag":"083dbe92c2ca5767ba505899b3de5abb","kichThuoc":110210469,"giay":878,"goc":1795160802537,"noiDung":"2a081bb669551d61"},
       "parts": [
         {"t":0,"den":182.68,"ten":"Mở đầu · bài này học gì"},
         {"t":182.68,"den":360.97,"ten":"Hàm Spring dựng bằng mvn package"},
@@ -13575,7 +13575,7 @@
         {"t":869.43,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-8-4-khi-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-04-khi-nao-4ec8067a.mp4","durationSec":846.06,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-8-4-khi-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-04-khi-nao-4ec8067a.mp4","durationSec":846.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e0d52138005e1f56","etag":"ba8e8246792d1af2b9a6839c4a929228","kichThuoc":106919734,"giay":851,"goc":1795163182535,"noiDung":"84ea1088c65ef899"},
       "parts": [
         {"t":0,"den":93.31,"ten":"Mở đầu · bài này học gì"},
         {"t":93.31,"den":272.78,"ten":"Chạy thật một đoạn mã tính chi phí…"},
@@ -13719,7 +13719,7 @@
         {"t":839.67,"vi":"Bài 8.5 là lab của chương. Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-8-5-lab-8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-05-lab-8-76d2b71c.mp4","durationSec":685.82,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-8-5-lab-8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/08-lambda/08-05-lab-8-76d2b71c.mp4","durationSec":685.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9e8a6b3a3ec7abb9","etag":"91712f2c5b02e0825ea7c944fd2bd7b7","kichThuoc":87241246,"giay":691,"goc":1795163409096,"noiDung":"079519d9d06c6624"},
       "parts": [
         {"t":0,"den":184.32,"ten":"Mở đầu · bài này học gì"},
         {"t":184.32,"den":317.01,"ten":"Điểm: hai trên tám"},
@@ -13843,7 +13843,7 @@
         {"t":682.02,"vi":"Hẹn bạn ở chương sau."}
       ]
     },
-    "aws-9-1-sqs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-01-sqs-55742bf1.mp4","durationSec":891.94,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-9-1-sqs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-01-sqs-55742bf1.mp4","durationSec":891.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b7285538015becd4","etag":"7aa859f80eeb13467b76fdb6f22ebc2e","kichThuoc":113501571,"giay":897,"goc":1795165588380,"noiDung":"66edd101dfc524a4"},
       "parts": [
         {"t":0,"den":148.63,"ten":"Mở đầu · bài này học gì"},
         {"t":148.63,"den":259.09,"ten":"Chạy thật trên LocalStack"},
@@ -14000,7 +14000,7 @@
         {"t":888.14,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-9-2-sns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-02-sns-20cf6265.mp4","durationSec":778.99,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-9-2-sns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-02-sns-20cf6265.mp4","durationSec":778.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1ab854df6e35493c","etag":"4c1eec668658c9395fb3f60535e9a260","kichThuoc":91508969,"giay":784,"goc":1795165672119,"noiDung":"68a0a513ced05293"},
       "parts": [
         {"t":0,"den":104.5,"ten":"Mở đầu · bài này học gì"},
         {"t":104.5,"den":279.1,"ten":"Chạy thật trên LocalStack"},
@@ -14139,7 +14139,7 @@
         {"t":775.19,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-9-3-eventbridge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-03-eventbridge-1d2243aa.mp4","durationSec":780.7,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-9-3-eventbridge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-03-eventbridge-1d2243aa.mp4","durationSec":780.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7bba414ea74dac0b","etag":"542f99331f087a2df4be108718ea41da","kichThuoc":102609370,"giay":786,"goc":1795167654674,"noiDung":"ccbf3f7b5a8ad681"},
       "parts": [
         {"t":0,"den":137.5,"ten":"Mở đầu · bài này học gì"},
         {"t":137.5,"den":315.23,"ten":"Chạy thật trên LocalStack"},
@@ -14280,7 +14280,7 @@
         {"t":776.9,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-9-4-s3-trigger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-04-s3-trigger-79f2a108.mp4","durationSec":811.48,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-9-4-s3-trigger": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-04-s3-trigger-79f2a108.mp4","durationSec":811.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"79912231b614995c","etag":"1462fc4697f329081cb28b75ec22c574","kichThuoc":98964672,"giay":817,"goc":1795169261257,"noiDung":"4175dca9b87b6cd1"},
       "parts": [
         {"t":0,"den":175.19,"ten":"Mở đầu · bài này học gì"},
         {"t":175.19,"den":353.63,"ten":"Khoá object tới ở dạng mã hoá URL"},
@@ -14423,7 +14423,7 @@
         {"t":807.68,"vi":"Hẹn bạn ở bài sau."}
       ]
     },
-    "aws-9-5-lab-9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-05-lab-9-a91acc80.mp4","durationSec":663.93,"nguonCau":"srt","nguonPhan":"cau",
+    "aws-9-5-lab-9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/cloud-aws/09-su-kien/09-05-lab-9-a91acc80.mp4","durationSec":663.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8f558ab03d91ac61","etag":"b8292af89a4c6701f315b813a5153d1f","kichThuoc":84962458,"giay":669,"goc":1795190252165,"noiDung":"8650b7f99b79ab6d"},
       "parts": [
         {"t":0,"den":185.02,"ten":"Mở đầu · bài này học gì"},
         {"t":185.02,"den":356.96,"ten":"Không raw, không bộ lọc, không queue policy"},

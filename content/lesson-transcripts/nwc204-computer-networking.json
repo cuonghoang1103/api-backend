@@ -2,7 +2,7 @@
   "courseSlug": "nwc204-computer-networking",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "nwc204-0-1-ho-so-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/00-khung-chuong-trinh/00-01-bat-dau-tai-day-nwc204-9f8535ae.mp4","durationSec":744.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "nwc204-0-1-ho-so-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/00-khung-chuong-trinh/00-01-bat-dau-tai-day-nwc204-9f8535ae.mp4","durationSec":744.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"00b053661c9aa104","etag":"49d17a46d5177f7d52f86c20a3edca13","kichThuoc":64739518,"giay":749,"goc":1795646611286,"noiDung":"16fa6b31f392f8e4"},
       "parts": [
         {"t":0,"den":124.97,"ten":"Chào bạn · NWC204 · Một cú Enter đi qua những đâu"},
         {"t":124.97,"den":202.55,"ten":"Mạng ra đời thế nào"},
@@ -113,7 +113,7 @@
         {"t":735.31,"vi":"Bài sau, mình vào Chương 1: mạng gồm những thành phần nào, nối với nhau theo kiểu gì."}
       ]
     },
-    "nwc204-1-1-mang-la-gi-thanh-phan-to-po": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/01-mang-may-tinh-hom-nay/01-01-mang-la-gi-thanh-phan-to-po-a1e89f1d.mp4","durationSec":1031.88,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-1-1-mang-la-gi-thanh-phan-to-po": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/01-mang-may-tinh-hom-nay/01-01-mang-la-gi-thanh-phan-to-po-a1e89f1d.mp4","durationSec":1031.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"74087d8460d4cb93","etag":"7fbf2070ccaa5d5f0023d3354150dd7b","kichThuoc":108797463,"giay":1037,"goc":1795648917236,"noiDung":"0baa7c34de47c998"},
       "parts": [
         {"t":0,"den":104.77,"ten":"Mở đầu · bài này học gì"},
         {"t":104.77,"den":233.81,"ten":"Slide 2 có ba cột"},
@@ -307,7 +307,7 @@
         {"t":1022.92,"vi":"Bài sau: nhà và văn phòng nối ra Internet thế nào, và băng thông khác độ trễ ra sao."}
       ]
     },
-    "nwc204-1-2-ket-noi-do-tin-cay-de-doa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/01-mang-may-tinh-hom-nay/01-02-ket-noi-do-tin-cay-de-doa-22ea982d.mp4","durationSec":1095.96,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-1-2-ket-noi-do-tin-cay-de-doa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/01-mang-may-tinh-hom-nay/01-02-ket-noi-do-tin-cay-de-doa-22ea982d.mp4","durationSec":1095.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cac4479a37e558a3","etag":"a238a4a5d218fc2181db3b99954ce9b7","kichThuoc":111267340,"giay":1101,"goc":1795648529459,"noiDung":"253f0c9d855343ec"},
       "parts": [
         {"t":0,"den":148.66,"ten":"Mở đầu · bài này học gì"},
         {"t":148.66,"den":269.82,"ten":"Trước khi đọc định nghĩa"},
@@ -510,7 +510,7 @@
         {"t":1086.45,"vi":"Bài sau: nghề IT, dùng công cụ AI cho đúng, và bốn lệnh tự kiểm mạng của chính mình."}
       ]
     },
-    "nwc204-1-3-nghe-it-cong-cu-ai-va-tu-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/01-mang-may-tinh-hom-nay/01-03-nghe-it-cong-cu-ai-va-tu-kiem-e91dcd30.mp4","durationSec":989.89,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-1-3-nghe-it-cong-cu-ai-va-tu-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/01-mang-may-tinh-hom-nay/01-03-nghe-it-cong-cu-ai-va-tu-kiem-e91dcd30.mp4","durationSec":989.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ba2f7ebb5febb75a","etag":"7e38ce62529a24b9bc33f3c9fdf79413","kichThuoc":97722379,"giay":995,"goc":1795647345187,"noiDung":"e72eb1a5b61bf603"},
       "parts": [
         {"t":0,"den":144.41,"ten":"Mở đầu · bài này học gì"},
         {"t":144.41,"den":227.8,"ten":"Bước một: đưa cả sơ đồ"},
@@ -688,7 +688,7 @@
         {"t":978.31,"vi":"Làm quiz Chương 1 nhé. Chương sau: vào thiết bị Cisco qua console và SSH, và các chế độ của IOS."}
       ]
     },
-    "nwc204-10-1-cau-truc-dia-chi-ipv4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/11-dia-chi-ipv4/11-01-cau-truc-dia-chi-ipv4-1f4af696.mp4","durationSec":2207.93,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-10-1-cau-truc-dia-chi-ipv4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/11-dia-chi-ipv4/11-01-cau-truc-dia-chi-ipv4-1f4af696.mp4","durationSec":2207.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3316c3fd2e0818bc","etag":"257ca2a2261258c205644d4368c5b971","kichThuoc":236100753,"giay":2213,"goc":1796297664155,"noiDung":"61f5580483e7891b"},
       "parts": [
         {"t":0,"den":136.08,"ten":"Mở đầu · bài này học gì"},
         {"t":136.08,"den":315.6,"ten":"Slide 2: chương nặng nhất của môn"},
@@ -1079,7 +1079,7 @@
         {"t":2204.09,"vi":"R1 sắp có mạng thứ hai thật."}
       ]
     },
-    "nwc204-10-2-chia-subnet-va-vlsm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/11-dia-chi-ipv4/11-02-chia-subnet-va-vlsm-718e142e.mp4","durationSec":2032.24,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-10-2-chia-subnet-va-vlsm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/11-dia-chi-ipv4/11-02-chia-subnet-va-vlsm-718e142e.mp4","durationSec":2032.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9765fed72c6aa57b","etag":"4054cf51c91e96e7968f60ecaa3cb703","kichThuoc":213760456,"giay":2038,"goc":1794916465170,"noiDung":"829e768727254d8d"},
       "parts": [
         {"t":0,"den":181.08,"ten":"Mở đầu · bài này học gì"},
         {"t":181.08,"den":359.42,"ten":"Lại sáu bit host"},
@@ -1435,7 +1435,7 @@
         {"t":2022.84,"vi":"Bài sau, 10.3: Lab 2.2 tính mạng con trên Packet Tracer, và ôn cho bài thi giữa kỳ."}
       ]
     },
-    "nwc204-10-3-lab-2-2-va-thi-giua-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/11-dia-chi-ipv4/11-03-lab-2-2-va-thi-giua-ky-f9c9d010.mp4","durationSec":2000.86,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-10-3-lab-2-2-va-thi-giua-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/11-dia-chi-ipv4/11-03-lab-2-2-va-thi-giua-ky-f9c9d010.mp4","durationSec":2000.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c8f76d606ef7d63c","etag":"cdead99f6ce467c3afd0251bd6fa9c19","kichThuoc":224997706,"giay":2006,"goc":1794919979843,"noiDung":"ab87ea1c52f1fc03"},
       "parts": [
         {"t":0,"den":149.38,"ten":"Mở đầu · bài này học gì"},
         {"t":149.38,"den":300.7,"ten":"Trước khi gõ lệnh"},
@@ -1767,7 +1767,7 @@
         {"t":1994.61,"vi":"Bài sau, 11.1: cấu trúc địa chỉ IPv6."}
       ]
     },
-    "nwc204-11-1-cau-truc-dia-chi-ipv6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/12-dia-chi-ipv6/12-01-cau-truc-dia-chi-ipv6-a4c8607a.mp4","durationSec":1773.39,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-11-1-cau-truc-dia-chi-ipv6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/12-dia-chi-ipv6/12-01-cau-truc-dia-chi-ipv6-a4c8607a.mp4","durationSec":1773.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"18f606445c79b72c","etag":"0d0c914762b42e3a48962a29756c201d","kichThuoc":202477353,"giay":1779,"goc":1794929532848,"noiDung":"abe181805552643b"},
       "parts": [
         {"t":0,"den":152.4,"ten":"Mở đầu · bài này học gì"},
         {"t":152.4,"den":244.14,"ten":"Vì sao đủ?"},
@@ -2080,7 +2080,7 @@
         {"t":1764.93,"vi":"Bài sau, 11.2: cấu hình IPv6, multicast và chia subnet IPv6."}
       ]
     },
-    "nwc204-11-2-cau-hinh-va-chia-subnet-ipv6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/12-dia-chi-ipv6/12-02-cau-hinh-va-chia-subnet-ipv6-553acb9b.mp4","durationSec":2224.87,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-11-2-cau-hinh-va-chia-subnet-ipv6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/12-dia-chi-ipv6/12-02-cau-hinh-va-chia-subnet-ipv6-553acb9b.mp4","durationSec":2224.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7cda8944b7ace665","etag":"e9d09762626c70a5e2190d971aeb0a53","kichThuoc":245076458,"giay":2230,"goc":1794932641675,"noiDung":"b3d6792eef61ed22"},
       "parts": [
         {"t":0,"den":156.1,"ten":"Mở đầu · bài này học gì"},
         {"t":156.1,"den":248.64,"ten":"Thứ hai: địa chỉ toàn cục gõ bằng…"},
@@ -2464,7 +2464,7 @@
         {"t":2216.62,"vi":"Bài sau, 12.1: thông điệp ICMP, cách mạng tự báo lỗi của chính nó."}
       ]
     },
-    "nwc204-12-1-thong-diep-icmp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/13-icmp/13-01-thong-diep-icmp-260dba8e.mp4","durationSec":1656.4,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-12-1-thong-diep-icmp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/13-icmp/13-01-thong-diep-icmp-260dba8e.mp4","durationSec":1656.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"49c3726ef96a3f80","etag":"e1c604d86268398f18673ebf78eac2b2","kichThuoc":185666660,"giay":1662,"goc":1794930520776,"noiDung":"5e5b2fb74c5b1c6f"},
       "parts": [
         {"t":0,"den":125.05,"ten":"Mở đầu · bài này học gì"},
         {"t":125.05,"den":282.75,"ten":"Slide 2: bốn buổi"},
@@ -2761,7 +2761,7 @@
         {"t":1649.14,"vi":"Bài sau, 12.2: ping, traceroute và Lab 2.3."}
       ]
     },
-    "nwc204-12-2-ping-traceroute-va-lab-2-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/13-icmp/13-02-ping-traceroute-va-lab-2-3-748a477f.mp4","durationSec":2234.32,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-12-2-ping-traceroute-va-lab-2-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/13-icmp/13-02-ping-traceroute-va-lab-2-3-748a477f.mp4","durationSec":2234.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2f6881d0405212fb","etag":"d8c26647f6ac889238d98718b589c5d6","kichThuoc":244926416,"giay":2240,"goc":1794932466835,"noiDung":"c3ecf0a753b95b67"},
       "parts": [
         {"t":0,"den":150.38,"ten":"Mở đầu · bài này học gì"},
         {"t":150.38,"den":328.62,"ten":"Chạy thật trong mạng ảo của bài"},
@@ -3203,7 +3203,7 @@
         {"t":2226.25,"vi":"Bài sau, chương 13: tầng giao vận, TCP, UDP và số hiệu cổng."}
       ]
     },
-    "nwc204-13-1-tang-giao-van-va-so-hieu-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/14-tang-giao-van/14-01-tang-giao-van-va-so-hieu-cong-8dca980d.mp4","durationSec":1693.43,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-13-1-tang-giao-van-va-so-hieu-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/14-tang-giao-van/14-01-tang-giao-van-va-so-hieu-cong-8dca980d.mp4","durationSec":1693.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2bd1ccaedfe8655e","etag":"ebed1733d2aa8f2144b6dd567b36b570","kichThuoc":171292637,"giay":1699,"goc":1794930422928,"noiDung":"ff8a4621d9fd57af"},
       "parts": [
         {"t":0,"den":124.79,"ten":"Mở đầu · bài này học gì"},
         {"t":124.79,"den":284.93,"ten":"Slide 2: hai buổi"},
@@ -3518,7 +3518,7 @@
         {"t":1685.08,"vi":"Bài sau, 13.2: bắt tay ba bước, tính tin cậy, và đọc một máy chủ thật."}
       ]
     },
-    "nwc204-13-2-bat-tay-tin-cay-va-doc-may-chu-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/14-tang-giao-van/14-02-bat-tay-tin-cay-va-doc-may-chu-that-e68c8861.mp4","durationSec":2135.72,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-13-2-bat-tay-tin-cay-va-doc-may-chu-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/14-tang-giao-van/14-02-bat-tay-tin-cay-va-doc-may-chu-that-e68c8861.mp4","durationSec":2135.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"61bb2a1ecd68e68a","etag":"24d078e677113c8b3750147d5447d118","kichThuoc":233842831,"giay":2141,"goc":1796299127049,"noiDung":"20b7770bcf5978f8"},
       "parts": [
         {"t":0,"den":83.11,"ten":"Mở đầu · bài này học gì"},
         {"t":83.11,"den":209.7,"ten":"Trước khi gửi dữ liệu"},
@@ -3886,7 +3886,7 @@
         {"t":2127.21,"vi":"Bài sau, 14.1: tầng ứng dụng, trình diễn, phiên, và mạng ngang hàng."}
       ]
     },
-    "nwc204-14-1-tang-ung-dung-va-ngang-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/15-tang-ung-dung/15-01-tang-ung-dung-va-ngang-hang-4b02420d.mp4","durationSec":1456.25,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-14-1-tang-ung-dung-va-ngang-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/15-tang-ung-dung/15-01-tang-ung-dung-va-ngang-hang-4b02420d.mp4","durationSec":1456.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"11854b1a571690ce","etag":"137caee0e7e8269808ef4e31916073b7","kichThuoc":153438267,"giay":1462,"goc":1794929574715,"noiDung":"d065c77580a9b50f"},
       "parts": [
         {"t":0,"den":88.28,"ten":"Mở đầu · bài này học gì"},
         {"t":88.28,"den":163.72,"ten":"Slide 1. Chương 14 là Module 15 của…"},
@@ -4184,7 +4184,7 @@
         {"t":1447,"vi":"Bài sau, 14.2: web, thư điện tử, DNS, DHCP và chia sẻ tệp."}
       ]
     },
-    "nwc204-14-2-web-email-dns-dhcp-chia-se-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/15-tang-ung-dung/15-02-web-email-dns-dhcp-chia-se-tep-4195fffa.mp4","durationSec":2797.36,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-14-2-web-email-dns-dhcp-chia-se-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/15-tang-ung-dung/15-02-web-email-dns-dhcp-chia-se-tep-4195fffa.mp4","durationSec":2797.36,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2af1746ea4477405","etag":"4d9586719838bcaf280bd2e4aa129fc4","kichThuoc":282340024,"giay":2803,"goc":1794977034488,"noiDung":"8c91c00a79712ada"},
       "parts": [
         {"t":0,"den":181.07,"ten":"Mở đầu · bài này học gì"},
         {"t":181.07,"den":354.62,"ten":"Slide 12: giải phẫu một lượt trao đổi…"},
@@ -4718,7 +4718,7 @@
         {"t":2793.66,"vi":"Hẹn gặp bạn ở chương 15."}
       ]
     },
-    "nwc204-15-1-moi-de-doa-va-cac-kieu-tan-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/16-an-ninh-mang/16-01-moi-de-doa-va-cac-kieu-tan-cong-6bb5c307.mp4","durationSec":1598.06,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-15-1-moi-de-doa-va-cac-kieu-tan-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/16-an-ninh-mang/16-01-moi-de-doa-va-cac-kieu-tan-cong-6bb5c307.mp4","durationSec":1598.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"02aa9299b83a3144","etag":"decf5343ce74e9aba77edaa101546b54","kichThuoc":172873494,"giay":1603,"goc":1794940288577,"noiDung":"b6d78a7969ff68e9"},
       "parts": [
         {"t":0,"den":100.98,"ten":"Mở đầu · bài này học gì"},
         {"t":100.98,"den":185.75,"ten":"Slide 1. Chương 15 là Module 16 của…"},
@@ -5054,7 +5054,7 @@
         {"t":1588.82,"vi":"Bài sau, 15.2: giảm thiểu tấn công và làm cứng thiết bị, kèm lệnh và phép nghiệm thu cho từng bước."}
       ]
     },
-    "nwc204-15-2-giam-thieu-va-lam-cung-thiet-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/16-an-ninh-mang/16-02-giam-thieu-va-lam-cung-thiet-bi-b4b374ef.mp4","durationSec":2330.01,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-15-2-giam-thieu-va-lam-cung-thiet-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/16-an-ninh-mang/16-02-giam-thieu-va-lam-cung-thiet-bi-b4b374ef.mp4","durationSec":2330.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"adfd75be8f8f0096","etag":"3294b56b64c2fb7f1a7dfefe5af8e376","kichThuoc":247940138,"giay":2335,"goc":1794943779348,"noiDung":"e1112e7e9a2652e2"},
       "parts": [
         {"t":0,"den":182.79,"ten":"Mở đầu · bài này học gì"},
         {"t":182.79,"den":359.33,"ten":"Vòng thiết bị"},
@@ -5511,7 +5511,7 @@
         {"t":2322.49,"vi":"Bài sau, 16.1: thiết bị, giao thức và cách mở rộng một mạng nhỏ."}
       ]
     },
-    "nwc204-16-1-thiet-bi-giao-thuc-va-mo-rong-mang-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/17-dung-mang-nho/17-01-thiet-bi-giao-thuc-va-mo-rong-mang-nho-412a84bf.mp4","durationSec":2147.19,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-16-1-thiet-bi-giao-thuc-va-mo-rong-mang-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/17-dung-mang-nho/17-01-thiet-bi-giao-thuc-va-mo-rong-mang-nho-412a84bf.mp4","durationSec":2147.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bae0f7e86215790e","etag":"e543735ce4cd02d92a71ea686a02def9","kichThuoc":212320642,"giay":2152,"goc":1794943677570,"noiDung":"f45e69a610c988b3"},
       "parts": [
         {"t":0,"den":89.92,"ten":"Mở đầu · bài này học gì"},
         {"t":89.92,"den":203.6,"ten":"Slide 1. Chương 16 là Module 17 của…"},
@@ -5882,7 +5882,7 @@
         {"t":2140.68,"vi":"Bài sau, 16.2: kiểm chứng, ra lệnh và gỡ lỗi một mạng nhỏ."}
       ]
     },
-    "nwc204-16-2-kiem-chung-ra-lenh-va-go-loi-mang-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/17-dung-mang-nho/17-02-kiem-chung-ra-lenh-va-go-loi-mang-nho-3d611a73.mp4","durationSec":2396.19,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-16-2-kiem-chung-ra-lenh-va-go-loi-mang-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/17-dung-mang-nho/17-02-kiem-chung-ra-lenh-va-go-loi-mang-nho-3d611a73.mp4","durationSec":2396.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"152078815b598e83","etag":"8654e60c14d61372267070ed9b808821","kichThuoc":250979106,"giay":2401,"goc":1794973058087,"noiDung":"067a04312ec8d2a5"},
       "parts": [
         {"t":0,"den":184.31,"ten":"Mở đầu · bài này học gì"},
         {"t":184.31,"den":360.4,"ten":"Trên pc1, địa chỉ .100 do DHCP cấp,…"},
@@ -6296,7 +6296,7 @@
         {"t":2392.33,"vi":"Mọi thứ còn lại là luyện tập."}
       ]
     },
-    "nwc204-2-1-vao-thiet-bi-console-ssh-va-che-do-ios": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-01-vao-thiet-bi-console-ssh-va-che-do-ios-3ce66206.mp4","durationSec":1258.03,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-2-1-vao-thiet-bi-console-ssh-va-che-do-ios": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-01-vao-thiet-bi-console-ssh-va-che-do-ios-3ce66206.mp4","durationSec":1258.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"38595c0cafe52e60","etag":"a37f1fe3ad065eee339babdd53aae13c","kichThuoc":129370204,"giay":1263,"goc":1795653319109,"noiDung":"4078b3ab3140132d"},
       "parts": [
         {"t":0,"den":112.56,"ten":"Mở đầu · bài này học gì"},
         {"t":112.56,"den":250.87,"ten":"Slide 2 hỏi một câu hay"},
@@ -6522,7 +6522,7 @@
         {"t":1249.47,"vi":"Bài sau: cấu trúc lệnh, trợ giúp ngay trong IOS, và làm cứng thiết bị."}
       ]
     },
-    "nwc204-2-2-cau-truc-lenh-tro-giup-va-lam-cung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-02-cau-truc-lenh-tro-giup-va-lam-cung-353e3310.mp4","durationSec":1268.72,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-2-2-cau-truc-lenh-tro-giup-va-lam-cung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-02-cau-truc-lenh-tro-giup-va-lam-cung-353e3310.mp4","durationSec":1268.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"762543da9afa02e1","etag":"fa5451d3253fb39c3e73a9caee594460","kichThuoc":128553886,"giay":1274,"goc":1795650964973,"noiDung":"5a7798ad5ec77737"},
       "parts": [
         {"t":0,"den":169.91,"ten":"Mở đầu · bài này học gì"},
         {"t":169.91,"den":341.86,"ten":"Vì sao keyword viết tắt được"},
@@ -6756,7 +6756,7 @@
         {"t":1259.44,"vi":"Bài sau: lưu cấu hình, running-config với startup-config, và thiết bị đầu cuối cần những gì."}
       ]
     },
-    "nwc204-2-3-luu-cau-hinh-va-cong-dia-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-03-luu-cau-hinh-va-cong-dia-chi-9af789c4.mp4","durationSec":1238.08,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-2-3-luu-cau-hinh-va-cong-dia-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-03-luu-cau-hinh-va-cong-dia-chi-9af789c4.mp4","durationSec":1238.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd25580fe457a526","etag":"2abfbd1334888571d28ac3e892f0d64d","kichThuoc":129767848,"giay":1243,"goc":1795651055972,"noiDung":"52a5333f98720a32"},
       "parts": [
         {"t":0,"den":175.78,"ten":"Mở đầu · bài này học gì"},
         {"t":175.78,"den":353.27,"ten":"Ví dụ đi hết của bài web"},
@@ -6986,7 +6986,7 @@
         {"t":1230.06,"vi":"Bài sau: cấu hình IP cho switch và máy tính, rồi kiểm tra kết nối."}
       ]
     },
-    "nwc204-2-4-cau-hinh-ip-va-kiem-tra-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-04-cau-hinh-ip-va-kiem-tra-ket-noi-e832faf4.mp4","durationSec":1293.81,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-2-4-cau-hinh-ip-va-kiem-tra-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-04-cau-hinh-ip-va-kiem-tra-ket-noi-e832faf4.mp4","durationSec":1293.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"36f03c3238068697","etag":"9e8e42981d37d2240e3737e771012bac","kichThuoc":130052530,"giay":1299,"goc":1795648872786,"noiDung":"bbd5b34c7b1ec732"},
       "parts": [
         {"t":0,"den":177.76,"ten":"Mở đầu · bài này học gì"},
         {"t":177.76,"den":353.79,"ten":"Exit ra global config, rồi ip default-gateway 192.168.1.1"},
@@ -7232,7 +7232,7 @@
         {"t":1284.52,"vi":"Bài sau: Lab 1.1, cấu hình cơ bản một switch và một máy tính qua Tera Term."}
       ]
     },
-    "nwc204-2-5-lab-1-1-tera-term-va-cau-hinh-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-05-lab-1-1-tera-term-va-cau-hinh-co-ban-736625d0.mp4","durationSec":1438.91,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-2-5-lab-1-1-tera-term-va-cau-hinh-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/02-cau-hinh-switch-va-thiet-bi-dau-cuoi/02-05-lab-1-1-tera-term-va-cau-hinh-co-ban-736625d0.mp4","durationSec":1438.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cb2f525b3c4866a2","etag":"b810067d5db4c5174aec6ff5d71d5d07","kichThuoc":135894496,"giay":1444,"goc":1795524029295,"noiDung":"6c99fb0a2833c0f7"},
       "parts": [
         {"t":0,"den":88.29,"ten":"Mở đầu · bài này học gì"},
         {"t":88.29,"den":262.25,"ten":"Phần bốn: dùng AI để cấu hình và…"},
@@ -7498,7 +7498,7 @@
         {"t":1432.05,"vi":"Bài sau mở chương 3: luật, giao thức và bộ giao thức."}
       ]
     },
-    "nwc204-3-1-luat-giao-thuc-va-bo-giao-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/03-giao-thuc-va-mo-hinh/03-01-luat-giao-thuc-va-bo-giao-thuc-9a4e567d.mp4","durationSec":1577.73,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-3-1-luat-giao-thuc-va-bo-giao-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/03-giao-thuc-va-mo-hinh/03-01-luat-giao-thuc-va-bo-giao-thuc-9a4e567d.mp4","durationSec":1577.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7c199cfdd79a652b","etag":"b3624f5cb9a2795a8cd088e948e5d8bc","kichThuoc":156178532,"giay":1583,"goc":1795652591215,"noiDung":"25dfaa22dacd5b70"},
       "parts": [
         {"t":0,"den":150.95,"ten":"Mở đầu · bài này học gì"},
         {"t":150.95,"den":264.46,"ten":"Slide 2: giao thức là một thoả thuận"},
@@ -7778,7 +7778,7 @@
         {"t":1570.9,"vi":"Bài sau: 3.2, mô hình tham chiếu và đóng gói dữ liệu."}
       ]
     },
-    "nwc204-3-2-mo-hinh-tham-chieu-va-dong-goi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/03-giao-thuc-va-mo-hinh/03-02-mo-hinh-tham-chieu-va-dong-goi-f575116e.mp4","durationSec":1519.22,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-3-2-mo-hinh-tham-chieu-va-dong-goi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/03-giao-thuc-va-mo-hinh/03-02-mo-hinh-tham-chieu-va-dong-goi-f575116e.mp4","durationSec":1519.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2745c7274d86157d","etag":"555471580127ae79f8846dbfac5a5d83","kichThuoc":154352311,"giay":1524,"goc":1794858275890,"noiDung":"9c61145c39855f3a"},
       "parts": [
         {"t":0,"den":163.88,"ten":"Mở đầu · bài này học gì"},
         {"t":163.88,"den":339.39,"ten":"Vì sao phải phân tầng?"},
@@ -8077,7 +8077,7 @@
         {"t":1510.83,"vi":"Bài sau: 3.3, Lab 1.2, thiết kế hệ thống truyền thông và cài Wireshark."}
       ]
     },
-    "nwc204-3-3-lab-1-2-wireshark": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/03-giao-thuc-va-mo-hinh/03-03-lab-1-2-wireshark-84e1ba43.mp4","durationSec":1185.3,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-3-3-lab-1-2-wireshark": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/03-giao-thuc-va-mo-hinh/03-03-lab-1-2-wireshark-84e1ba43.mp4","durationSec":1185.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4be01ded349f78bc","etag":"65437b1e24dfb9c5591f7f45dfb8c6f4","kichThuoc":122758973,"giay":1191,"goc":1794859527315,"noiDung":"8a2cd48455725e69"},
       "parts": [
         {"t":0,"den":183.51,"ten":"Mở đầu · bài này học gì"},
         {"t":183.51,"den":358.95,"ten":"Luật sáu, cách gửi"},
@@ -8297,7 +8297,7 @@
         {"t":1178.43,"vi":"Bài sau: chương 4, bài 4.1, tầng vật lý và cáp đồng."}
       ]
     },
-    "nwc204-4-1-tang-vat-ly-va-cap-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/04-tang-vat-ly/04-01-tang-vat-ly-va-cap-dong-ed37ad72.mp4","durationSec":1503.68,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-4-1-tang-vat-ly-va-cap-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/04-tang-vat-ly/04-01-tang-vat-ly-va-cap-dong-ed37ad72.mp4","durationSec":1503.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d04724ce8e69c20e","etag":"bf3271a261e80ce3df6f01b65e8dc506","kichThuoc":144140231,"giay":1509,"goc":1794862421945,"noiDung":"2d82cf61f1cc4a13"},
       "parts": [
         {"t":0,"den":117.51,"ten":"Mở đầu · bài này học gì"},
         {"t":117.51,"den":213.81,"ten":"Slide 2: đóng gói dừng lại ở đâu"},
@@ -8597,7 +8597,7 @@
         {"t":1496.74,"vi":"Bài sau: 4.2, cáp UTP, cáp quang và không dây."}
       ]
     },
-    "nwc204-4-2-utp-cap-quang-va-khong-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/04-tang-vat-ly/04-02-utp-cap-quang-va-khong-day-7d095911.mp4","durationSec":1794.43,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-4-2-utp-cap-quang-va-khong-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/04-tang-vat-ly/04-02-utp-cap-quang-va-khong-day-7d095911.mp4","durationSec":1794.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"80ef6382ca9b1736","etag":"bc07b0c112cc1a00f8a374be183631a4","kichThuoc":169378083,"giay":1800,"goc":1794868262315,"noiDung":"da6e63edec7af27c"},
       "parts": [
         {"t":0,"den":181.02,"ten":"Mở đầu · bài này học gì"},
         {"t":181.02,"den":277.07,"ten":"Cùng là 1 Gbps"},
@@ -8951,7 +8951,7 @@
         {"t":1786.11,"vi":"Bài sau: 4.3, Lab 1.3, xem thông tin card mạng có dây và không dây."}
       ]
     },
-    "nwc204-4-3-lab-1-3-thong-tin-nic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/04-tang-vat-ly/04-03-lab-1-3-thong-tin-nic-ea7a0cae.mp4","durationSec":1268.15,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-4-3-lab-1-3-thong-tin-nic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/04-tang-vat-ly/04-03-lab-1-3-thong-tin-nic-ea7a0cae.mp4","durationSec":1268.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6cc2ff699bc40286","etag":"7fc3f97939b49fb70248b88c014d0580","kichThuoc":118990927,"giay":1273,"goc":1796290858802,"noiDung":"2fe580a213323ab0"},
       "parts": [
         {"t":0,"den":144.38,"ten":"Mở đầu · bài này học gì"},
         {"t":144.38,"den":322.58,"ten":"Bước một, nối laptop vào switch bằng cáp…"},
@@ -9200,7 +9200,7 @@
         {"t":1258.81,"vi":"Bài sau: chương 4B, hệ đếm. Nhị phân và thập lục phân, nền cho mọi địa chỉ MAC và IP."}
       ]
     },
-    "nwc204-4b-1-he-nhi-phan-va-chuyen-doi-8-bit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/05-he-dem/05-01-he-nhi-phan-va-chuyen-doi-8-bit-4c56caaf.mp4","durationSec":1288.79,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-4b-1-he-nhi-phan-va-chuyen-doi-8-bit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/05-he-dem/05-01-he-nhi-phan-va-chuyen-doi-8-bit-4c56caaf.mp4","durationSec":1288.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"02b52a7f2b62b371","etag":"6bf6ff868c7ee019ad46a5ae4f2cf20e","kichThuoc":117049423,"giay":1294,"goc":1794870409072,"noiDung":"443945dd29c138c4"},
       "parts": [
         {"t":0,"den":110.7,"ten":"Mở đầu · bài này học gì"},
         {"t":110.7,"den":260.03,"ten":"Slide 2: vì sao lại có chương này"},
@@ -9431,7 +9431,7 @@
         {"t":1280.62,"vi":"Bài sau: 4B.2, hệ thập lục phân, và vì sao MAC với IPv6 dùng nó."}
       ]
     },
-    "nwc204-4b-2-he-thap-luc-phan-mac-va-ipv6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/05-he-dem/05-02-he-thap-luc-phan-mac-va-ipv6-0c220b95.mp4","durationSec":919.62,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-4b-2-he-thap-luc-phan-mac-va-ipv6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/05-he-dem/05-02-he-thap-luc-phan-mac-va-ipv6-0c220b95.mp4","durationSec":919.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dc8e7fcd0bc82f45","etag":"278387018946b38e2de7d3e7144ba995","kichThuoc":80989277,"giay":925,"goc":1794868313403,"noiDung":"3af82ba9ab4595ab"},
       "parts": [
         {"t":0,"den":167.29,"ten":"Mở đầu · bài này học gì"},
         {"t":167.29,"den":344.76,"ten":"Chạy thật một dòng python3 in cả bảng…"},
@@ -9608,7 +9608,7 @@
         {"t":911.41,"vi":"Bài sau: 4B.3, phép AND theo bit, cách router quyết định cùng mạng hay khác mạng."}
       ]
     },
-    "nwc204-4b-3-phep-and-theo-bit-va-mat-na-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/05-he-dem/05-03-phep-and-theo-bit-va-mat-na-mang-8df5d695.mp4","durationSec":851.68,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-4b-3-phep-and-theo-bit-va-mat-na-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/05-he-dem/05-03-phep-and-theo-bit-va-mat-na-mang-8df5d695.mp4","durationSec":851.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2bc1b83ee9d68ea3","etag":"8a9e8c2d05be7a8d612807946135830b","kichThuoc":81179986,"giay":857,"goc":1794868164091,"noiDung":"adf1cb1b23a46251"},
       "parts": [
         {"t":0,"den":171.61,"ten":"Mở đầu · bài này học gì"},
         {"t":171.61,"den":312.76,"ten":"Slide 16: làm đủ bốn octet"},
@@ -9761,7 +9761,7 @@
         {"t":847.15,"vi":"Ta quay về với khung và địa chỉ MAC."}
       ]
     },
-    "nwc204-5-1-muc-dich-tang-lien-ket-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/06-tang-lien-ket-du-lieu/06-01-muc-dich-tang-lien-ket-du-lieu-416d9fac.mp4","durationSec":1380.37,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-5-1-muc-dich-tang-lien-ket-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/06-tang-lien-ket-du-lieu/06-01-muc-dich-tang-lien-ket-du-lieu-416d9fac.mp4","durationSec":1380.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e21f79a338c7d481","etag":"12c3c3f2f7e30c15ac46c7e706b19bbc","kichThuoc":126991737,"giay":1386,"goc":1794870937722,"noiDung":"c714f9e414fba677"},
       "parts": [
         {"t":0,"den":127.73,"ten":"Mở đầu · bài này học gì"},
         {"t":127.73,"den":283.96,"ten":"Slide 2: Where the frame lives"},
@@ -10021,7 +10021,7 @@
         {"t":1376.35,"vi":"Ai được phát, và phát lúc nào."}
       ]
     },
-    "nwc204-5-2-topo-mang-va-dieu-khien-truy-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/06-tang-lien-ket-du-lieu/06-02-topo-mang-va-dieu-khien-truy-cap-a4b1c32a.mp4","durationSec":1460.48,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-5-2-topo-mang-va-dieu-khien-truy-cap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/06-tang-lien-ket-du-lieu/06-02-topo-mang-va-dieu-khien-truy-cap-a4b1c32a.mp4","durationSec":1460.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bb391ceef30ce342","etag":"5cdfb2c633ca916b932b024c66ecddc0","kichThuoc":134656143,"giay":1466,"goc":1794873156783,"noiDung":"f416407ad798f133"},
       "parts": [
         {"t":0,"den":183.17,"ten":"Mở đầu · bài này học gì"},
         {"t":183.17,"den":345.82,"ten":"Cùng một mớ dây"},
@@ -10326,7 +10326,7 @@
         {"t":1453.25,"vi":"Bài sau, 5.3: khung dữ liệu, và tầng 2 trên một máy chủ thật."}
       ]
     },
-    "nwc204-5-3-khung-du-lieu-va-tang-2-tren-may-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/06-tang-lien-ket-du-lieu/06-03-khung-du-lieu-va-tang-2-tren-may-that-5616df9e.mp4","durationSec":1955.44,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-5-3-khung-du-lieu-va-tang-2-tren-may-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/06-tang-lien-ket-du-lieu/06-03-khung-du-lieu-va-tang-2-tren-may-that-5616df9e.mp4","durationSec":1955.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4aa49cbc5999dc96","etag":"87626c280cc374212580392fcb8638bf","kichThuoc":181967183,"giay":1961,"goc":1794879821099,"noiDung":"1eaa31db361c8956"},
       "parts": [
         {"t":0,"den":181.71,"ten":"Mở đầu · bài này học gì"},
         {"t":181.71,"den":308.56,"ten":"IPv4, IPv6, hay ARP?"},
@@ -10705,7 +10705,7 @@
         {"t":1949.18,"vi":"Bài sau, 6.1: khung Ethernet và địa chỉ MAC."}
       ]
     },
-    "nwc204-6-1-khung-ethernet-va-dia-chi-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-01-khung-ethernet-va-dia-chi-mac-3363e031.mp4","durationSec":1505.37,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-6-1-khung-ethernet-va-dia-chi-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-01-khung-ethernet-va-dia-chi-mac-3363e031.mp4","durationSec":1505.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1887457895aff393","etag":"3bed7a4aff8751d4f1b34cacc6d5f955","kichThuoc":147297247,"giay":1511,"goc":1794877712986,"noiDung":"0731b8535d9ce4fc"},
       "parts": [
         {"t":0,"den":112.78,"ten":"Mở đầu · bài này học gì"},
         {"t":112.78,"den":188.73,"ten":"Slide 2: Ethernet is layer 1 and layer…"},
@@ -10994,7 +10994,7 @@
         {"t":1498.73,"vi":"Bài sau, 6.2: bảng MAC, và cách switch chuyển tiếp từng khung."}
       ]
     },
-    "nwc204-6-2-bang-mac-va-cach-switch-chuyen-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-02-bang-mac-va-cach-switch-chuyen-tiep-82ddcb7f.mp4","durationSec":1786.65,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-6-2-bang-mac-va-cach-switch-chuyen-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-02-bang-mac-va-cach-switch-chuyen-tiep-82ddcb7f.mp4","durationSec":1786.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9bedd6c2bf38e9c3","etag":"1b5e81445033d02fbcc0c055e11ab903","kichThuoc":171611086,"giay":1792,"goc":1794879677775,"noiDung":"c66e534daf79a3ed"},
       "parts": [
         {"t":0,"den":84.39,"ten":"Mở đầu · bài này học gì"},
         {"t":84.39,"den":218.36,"ten":"Bước một: một khung tới cổng Fa0/1"},
@@ -11363,7 +11363,7 @@
         {"t":1777.47,"vi":"Bài sau, 6.3: Lab 1.4, Wireshark, MAC của thiết bị, và bảng MAC của switch."}
       ]
     },
-    "nwc204-6-3-lab-1-4-wireshark-va-bang-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-03-lab-1-4-wireshark-va-bang-mac-7e947cb2.mp4","durationSec":1543.73,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-6-3-lab-1-4-wireshark-va-bang-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/07-chuyen-mach-ethernet/07-03-lab-1-4-wireshark-va-bang-mac-7e947cb2.mp4","durationSec":1543.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"aa095c12138213ed","etag":"0ad35e1047bff6683a5745eeebeec91e","kichThuoc":157544188,"giay":1549,"goc":1796288561534,"noiDung":"df541bc24d04042a"},
       "parts": [
         {"t":0,"den":184.03,"ten":"Mở đầu · bài này học gì"},
         {"t":184.03,"den":362.13,"ten":"Bài lab thành công khi cả ba góc…"},
@@ -11661,7 +11661,7 @@
         {"t":1535.11,"vi":"Bài sau, 7.1: tầng mạng và gói tin IPv4, nơi router bắt đầu làm việc."}
       ]
     },
-    "nwc204-7-1-dac-tinh-tang-mang-va-goi-ipv4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/08-tang-mang/08-01-dac-tinh-tang-mang-va-goi-ipv4-a01c331f.mp4","durationSec":2178.37,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-7-1-dac-tinh-tang-mang-va-goi-ipv4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/08-tang-mang/08-01-dac-tinh-tang-mang-va-goi-ipv4-a01c331f.mp4","durationSec":2178.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ee7199a83c2d4a4f","etag":"80a78d18c3bc5512bc2fa2217140ccc0","kichThuoc":223642747,"giay":2184,"goc":1796290485299,"noiDung":"d525d1c26790d74e"},
       "parts": [
         {"t":0,"den":110.36,"ten":"Mở đầu · bài này học gì"},
         {"t":110.36,"den":213.51,"ten":"Slide 2: Layer 3 is where anywhere begins"},
@@ -12071,7 +12071,7 @@
         {"t":2170.1,"vi":"Bài sau, 7.2: gói IPv6, cách một máy chọn đường, và bảng định tuyến của router."}
       ]
     },
-    "nwc204-7-2-goi-ipv6-va-bang-dinh-tuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/08-tang-mang/08-02-goi-ipv6-va-bang-dinh-tuyen-24017263.mp4","durationSec":2235.47,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-7-2-goi-ipv6-va-bang-dinh-tuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/08-tang-mang/08-02-goi-ipv6-va-bang-dinh-tuyen-24017263.mp4","durationSec":2235.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6ba19bb4eeb884f0","etag":"29444d1117d172ee5aeaddc102750e8f","kichThuoc":226826950,"giay":2241,"goc":1794893288459,"noiDung":"28fbfbd226c63a9a"},
       "parts": [
         {"t":0,"den":134.75,"ten":"Mở đầu · bài này học gì"},
         {"t":134.75,"den":310.52,"ten":"Chạy thật trong mạng ảo"},
@@ -12506,7 +12506,7 @@
         {"t":2227.42,"vi":"Bài sau, 7.3: ôn tập Module 1 tới 7, và cái bẫy trong câu CQ8.1."}
       ]
     },
-    "nwc204-7-3-on-tap-module-1-den-7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/08-tang-mang/08-03-on-tap-module-1-den-7-30a3439e.mp4","durationSec":1343.94,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-7-3-on-tap-module-1-den-7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/08-tang-mang/08-03-on-tap-module-1-den-7-30a3439e.mp4","durationSec":1343.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"11a39959cc0a9454","etag":"71d2801cd01a410df60e49935e2cacc4","kichThuoc":125749397,"giay":1349,"goc":1794889932717,"noiDung":"de3088a0a4848c84"},
       "parts": [
         {"t":0,"den":184.85,"ten":"Mở đầu · bài này học gì"},
         {"t":184.85,"den":357.85,"ten":"Nếu bạn đã bỏ qua 4B"},
@@ -12755,7 +12755,7 @@
         {"t":1341.81,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nwc204-8-1-mac-va-ip-hai-dia-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/09-phan-giai-dia-chi/09-01-mac-va-ip-hai-dia-chi-fa345323.mp4","durationSec":1280.99,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-8-1-mac-va-ip-hai-dia-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/09-phan-giai-dia-chi/09-01-mac-va-ip-hai-dia-chi-fa345323.mp4","durationSec":1280.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0bf13a59974060cd","etag":"e4c62618c5060110233121c35c481554","kichThuoc":127001078,"giay":1286,"goc":1794893826802,"noiDung":"e7ffbec5682f2e9b"},
       "parts": [
         {"t":0,"den":127.93,"ten":"Mở đầu · bài này học gì"},
         {"t":127.93,"den":307.31,"ten":"Slide 2: Two addresses"},
@@ -12992,7 +12992,7 @@
         {"t":1278.9,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "nwc204-8-2-arp-va-neighbor-discovery": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/09-phan-giai-dia-chi/09-02-arp-va-neighbor-discovery-a4c76d90.mp4","durationSec":2728.03,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-8-2-arp-va-neighbor-discovery": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/09-phan-giai-dia-chi/09-02-arp-va-neighbor-discovery-a4c76d90.mp4","durationSec":2728.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9764ee555a07d8ab","etag":"295410fc234ab76bf924638d9268f032","kichThuoc":288788565,"giay":2733,"goc":1794906486808,"noiDung":"27e45cc3d63eed46"},
       "parts": [
         {"t":0,"den":81.02,"ten":"Mở đầu · bài này học gì"},
         {"t":81.02,"den":185.36,"ten":"Slide 5: ARP"},
@@ -13471,7 +13471,7 @@
         {"t":2725.96,"vi":"Hẹn gặp lại."}
       ]
     },
-    "nwc204-9-1-cau-hinh-khoi-dau-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/10-cau-hinh-router-co-ban/10-01-cau-hinh-khoi-dau-router-ae7de060.mp4","durationSec":1518.77,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-9-1-cau-hinh-khoi-dau-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/10-cau-hinh-router-co-ban/10-01-cau-hinh-khoi-dau-router-ae7de060.mp4","durationSec":1518.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4ac22dd8307a3d2b","etag":"a661517d0dc255ae0843a01cde90d918","kichThuoc":167856406,"giay":1524,"goc":1794902246463,"noiDung":"559b2e01f0df7271"},
       "parts": [
         {"t":0,"den":106.72,"ten":"Mở đầu · bài này học gì"},
         {"t":106.72,"den":200.13,"ten":"Trước khi đọc slide 2"},
@@ -13805,7 +13805,7 @@
         {"t":1511.67,"vi":"Bài sau: bật các cổng của router, và default gateway cho máy trạm."}
       ]
     },
-    "nwc204-9-2-cau-hinh-cong-va-default-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/10-cau-hinh-router-co-ban/10-02-cau-hinh-cong-va-default-gateway-20fb3f86.mp4","durationSec":1659.43,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-9-2-cau-hinh-cong-va-default-gateway": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/10-cau-hinh-router-co-ban/10-02-cau-hinh-cong-va-default-gateway-20fb3f86.mp4","durationSec":1659.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"37d2dbe3525b87dc","etag":"c35eb2f25c94ff9ac35bb87e39217ae0","kichThuoc":176821557,"giay":1665,"goc":1794908060328,"noiDung":"c48cb6a205a5018f"},
       "parts": [
         {"t":0,"den":126.52,"ten":"Mở đầu · bài này học gì"},
         {"t":126.52,"den":275.96,"ten":"Giờ mình gõ đúng khối đó vào R1"},
@@ -14138,7 +14138,7 @@
         {"t":1652.09,"vi":"Bài sau: Lab 2.1, tự tay dựng một mạng có switch và router."}
       ]
     },
-    "nwc204-9-3-lab-2-1-dung-mang-switch-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/10-cau-hinh-router-co-ban/10-03-lab-2-1-dung-mang-switch-router-1bd7ab1a.mp4","durationSec":1501.4,"nguonCau":"srt","nguonPhan":"cau",
+    "nwc204-9-3-lab-2-1-dung-mang-switch-router": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/nwc204-computer-networking/10-cau-hinh-router-co-ban/10-03-lab-2-1-dung-mang-switch-router-1bd7ab1a.mp4","durationSec":1501.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5ad998052eb3b8f2","etag":"dc4571226897ea29db04a78cb18168bb","kichThuoc":154546605,"giay":1507,"goc":1794906974245,"noiDung":"268f14f017091975"},
       "parts": [
         {"t":0,"den":152.28,"ten":"Mở đầu · bài này học gì"},
         {"t":152.28,"den":327.24,"ten":"Vì sao bài này cần cả bốn chương?"},

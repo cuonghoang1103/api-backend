@@ -1,6 +1,9 @@
+import type { Metadata } from 'next';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import ExamReviewClient from './ExamReviewClient';
+
+export const metadata: Metadata = { title: 'Kết quả thi — Exam result', robots: { index: false, follow: false } };
 
 export const dynamic = 'force-dynamic';
 

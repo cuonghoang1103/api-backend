@@ -18,6 +18,7 @@ import { gradeCode, type PeGradeResult } from './exam.grading.service.js';
 import { baiDaLuu, thongKeDeThat, xemLaiMoPhong, MODE_STANDARD } from './exam/moPhong.service.js';
 import { cauHinhMon, MO_PHONG_MON } from './exam/moPhongConfig.js';
 import { thoiGianLamGiay } from './exam/thoiGianLam.js';
+import { chupDe, dungAnhChup, ghepLuotCu, lichSuDe, type KetQuaCau } from './exam/ghepLuotCu.js';
 
 // ── Shapes ────────────────────────────────────────────────────────────
 export type ExamKind = 'FE' | 'PE';
@@ -242,7 +243,7 @@ export async function loadOwnedAttempt(attemptId: number, userId: number) {
       exam: {
         include: {
           questions: { orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }] },
-          course: { select: { courseCode: true } },
+          course: { select: { courseCode: true, slug: true } },
         },
       },
     },
@@ -356,6 +357,7 @@ export async function submitFinalExam(
         correctCount: mcqResults.filter((p) => p.correct).length,
         total: mcqResults.length,
       } as object,
+      deChup: chupDe(questions) as unknown as object,
       integritySignals: (integritySignals ?? undefined) as object | undefined,
     },
   });
@@ -376,7 +378,19 @@ export async function buildReview(attemptId: number, userId: number) {
   });
   const bmByQ = new Map(bm.map((b) => [b.questionId, b.note]));
 
-  const questions = attempt.exam.questions.map((q) => ({
+  // Đề có thể đã đổi sau lượt thi này (WEB-47): lượt mới đọc ảnh chụp, lượt cũ ghép lại và nói rõ câu nào không chắc.
+  const chup = dungAnhChup(attempt.deChup, attempt.exam.questions);
+  const per = (Array.isArray(feedback.perQuestion) ? feedback.perQuestion : []) as KetQuaCau[];
+  const theoMa = new Map(per.map((x) => [x.questionId, x]));
+  const cu = chup ? null : ghepLuotCu({
+    cau: attempt.exam.questions, perQuestion: per, answers,
+    correctCount: typeof feedback.correctCount === 'number' ? feedback.correctCount : undefined,
+    luc: (attempt.submittedAt ?? attempt.startedAt).getTime() / 1000,
+    lichSu: lichSuDe(attempt.exam.course, attempt.exam.kind, attempt.exam.code),
+  });
+  const ds = chup ?? attempt.exam.questions.map((q) => ({ q, banCu: false, conCau: true }));
+
+  const questions = ds.map(({ q, banCu, conCau }, i) => ({
     id: q.id, kind: q.kind as QuestionKind, sortOrder: q.sortOrder,
     points: num(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
     options: Array.isArray(q.options) ? q.options : null,
@@ -387,17 +401,24 @@ export async function buildReview(attemptId: number, userId: number) {
     rubric: q.rubric ?? null,
     speakingPrompts: Array.isArray(q.speakingPrompts) ? q.speakingPrompts : null,
     // the candidate's own answer for this question
-    myAnswer: answers[String(q.id)] ?? null,
+    myAnswer: cu ? cu[i].traLoi : (answers[String(q.id)] ?? theoMa.get(q.id)?.selected ?? null),
+    // true ⇒ đề đã đổi sau lượt thi, không xác định được bạn đã chọn gì: trang phải nói rõ, không để như "bỏ trống".
+    khongKhoiPhuc: cu ? cu[i].tinhTrang === 'KHONG_CHAC' : false,
+    // Đang hiện bản đề lúc thi (đề nay đã khác) / đáp án của đề được sửa sau lượt thi.
+    banCu, suaDapAn: cu ? cu[i].suaDapAn : false,
     bookmarked: bmByQ.has(q.id),
     bookmarkNote: bmByQ.get(q.id) ?? null,
-    canSave: true,
+    canSave: conCau,
   }));
+  const soKhongKhoiPhuc = questions.filter((q) => q.khongKhoiPhuc).length;
+  const perMoi = cu ? cu.flatMap((x) => (x.per ? [x.per] : [])) : per;
 
-  // Thống kê theo chương/CLO cho đề FE thật đã nộp (câu đã được phân chương — sectionId).
+  // Thống kê theo chương/CLO cho đề FE thật đã nộp (câu đã được phân chương — sectionId). Có câu không ghép được thì
+  // bỏ hẳn bảng: thiếu câu là số "đúng theo chương" sai.
   let chapterStats: ReturnType<typeof thongKeDeThat> = null;
-  if (attempt.exam.kind === 'FE' && attempt.status !== 'IN_PROGRESS' && Array.isArray(feedback.perQuestion)) {
+  if (attempt.exam.kind === 'FE' && attempt.status !== 'IN_PROGRESS' && perMoi.length && !soKhongKhoiPhuc) {
     const sections = await prisma.courseSection.findMany({ where: { courseId: attempt.exam.courseId }, select: { id: true, title: true, sortOrder: true } });
-    chapterStats = thongKeDeThat(attempt.exam.questions, feedback.perQuestion as Array<{ questionId: number; correct?: boolean }>, sections, attempt.exam.course?.courseCode ?? null);
+    chapterStats = thongKeDeThat(ds.map((x) => x.q), perMoi as Array<{ questionId: number; correct?: boolean }>, sections, attempt.exam.course?.courseCode ?? null);
   }
 
   return {
@@ -408,9 +429,10 @@ export async function buildReview(attemptId: number, userId: number) {
       score: attempt.score == null ? null : num(attempt.score),
       maxScore: attempt.maxScore == null ? null : num(attempt.maxScore),
       passed: attempt.passed, gradingMode: attempt.gradingMode,
-      feedback,
+      feedback: cu && per.length ? { ...feedback, perQuestion: perMoi } : feedback,
     },
     mock: null,
+    soKhongKhoiPhuc,
     chapterStats,
     cloTen: chapterStats ? cauHinhMon(attempt.exam.course?.courseCode)?.cloTen ?? {} : {},
     exam: examHeader(attempt.exam),
@@ -425,7 +447,10 @@ export async function listMyAttempts(userId: number, examId?: number, dangLam = 
     // Bài đang dở: chỉ lượt STANDARD (app iOS/desktop "làm tiếp" bằng /exams/:id — lượt mô phỏng mở ở web /exam/mo-phong).
     where: { userId, ...(examId ? { examId } : {}), status: dangLam ? 'IN_PROGRESS' : { in: ['SUBMITTED', 'GRADED', 'EXPIRED'] }, ...(dangLam ? { mode: MODE_STANDARD } : {}) },
     orderBy: { id: 'desc' },
-    include: {
+    // Chọn đúng cột cần: `de_chup`/`paper`/`feedback` nặng hàng chục KB mỗi lượt.
+    select: {
+      id: true, examId: true, status: true, submittedAt: true, timeSpentSeconds: true, score: true, maxScore: true, passed: true,
+      gradingMode: true, aiAssisted: true, startedAt: true, expiresAt: true, mode: true,
       exam: {
         select: {
           id: true, title: true, kind: true, peType: true, code: true, courseId: true, passMark: true, totalPoints: true,

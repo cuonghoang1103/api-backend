@@ -1910,6 +1910,10 @@ model ExamAttempt {
   // Ảnh chụp đề mô phỏng (câu + đáp án + chương/CLO) — tự chứa, sống sót
   // qua mọi lần seed lại đề. Null với lượt STANDARD.
   paper            Json?     @db.JsonB
+  // Ảnh chụp câu hỏi lúc NỘP của lượt STANDARD (WEB-47): đề sửa sau đó thì
+  // xem lại vẫn đúng câu, đúng phương án đã chọn. Null với lượt nộp trước
+  // 22/12/2026 — những lượt đó ghép lại lúc đọc (exam/ghepLuotCu.ts).
+  deChup           Json?     @map("de_chup") @db.JsonB
   // Tiến độ tự lưu giữa giờ: { flags: number[], idx, savedAt, … }.
   progress         Json?     @db.JsonB
   createdAt        DateTime  @default(now()) @map("created_at")

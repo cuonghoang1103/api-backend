@@ -23,6 +23,7 @@ import { askExamTutor, askExamTutorStream, revealAnswer, getRelatedLesson, docTu
 import { isProEffective, laAdmin } from '../services/pro.service.js';
 import { listComments, createComment, updateComment, deleteComment } from '../services/examComment.service.js';
 import { luuTienDo } from '../services/exam/moPhong.service.js';
+import { chupDe } from '../services/exam/ghepLuotCu.js';
 import { thoiGianLamGiay } from '../services/exam/thoiGianLam.js';
 
 const router = Router();
@@ -487,6 +488,7 @@ async function finalizePe(
       gradingMode: extra.gradingMode ?? attempt.gradingMode ?? 'AI',
       answers: (extra.answers ?? (attempt.answers as object)) as object,
       feedback: { perQuestion } as object,
+      deChup: chupDe(attempt.exam.questions) as unknown as object,
       integritySignals: (extra.integritySignals ?? undefined) as object | undefined,
     },
   });

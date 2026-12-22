@@ -168,7 +168,7 @@ describe('Phòng thi mô phỏng (HTTP + DB thật)', { skip: !RUN ? 'không có
     assert.equal(o.data.nganHang.nguonPhanBo, 'DE_THAT');
     const ch1 = o.data.nganHang.nhom.find((n: any) => n.nhom === `s${secIds[1]}`);
     assert.equal(ch1.deThat, 8);
-    assert.deepEqual(o.data.dePe.map((p: any) => [p.nguon, p.coMayCham]), [['CODELAB', true], ['EXAM', false]]);
+    assert.deepEqual(o.data.dePe.map((p: any) => [p.nguon, p.coMayCham]), [['EXAM', false], ['CODELAB', true]]);
     assert.equal((await call(null, '/mock/XXX999/overview')).status, 404);
   });
 

@@ -3,7 +3,8 @@
  *
  * `exam_attempts.answers[questionId]` và `feedback.perQuestion[].selected` lưu CHỈ SỐ phương án; trang xem lại đọc
  * phương án + đáp án ĐANG CÓ trong `exam_questions`. Nên khi seed ghi thứ tự mới, chỉ số cũ phải đổi theo trong CÙNG
- * giao dịch. Lượt mô phỏng (`paper` khác null) mang ảnh chụp đề riêng ⇒ không đụng.
+ * giao dịch. Lượt mô phỏng (`paper`) và lượt nộp từ 22/12/2026 (`de_chup`)
+ * mang ảnh chụp đề riêng ⇒ không đụng.
  */
 import { promptHash } from './_exam-hash.mjs';
 
@@ -75,7 +76,7 @@ export async function coNguoiDangThi(prisma, examId, bayGio = new Date()) {
 export async function ghiDoiThuTu(prisma, examId, ds) {
   const theoCau = new Map(ds.map((x) => [x.id, x.anhXa]));
   return prisma.$transaction(async (tx) => {
-    const luot = await tx.$queryRaw`SELECT id, answers, feedback FROM exam_attempts WHERE exam_id = ${examId} AND paper IS NULL ORDER BY id FOR UPDATE`;
+    const luot = await tx.$queryRaw`SELECT id, answers, feedback FROM exam_attempts WHERE exam_id = ${examId} AND paper IS NULL AND de_chup IS NULL ORDER BY id FOR UPDATE`;
     let soLuot = 0;
     for (const l of luot) {
       const m = doiLuot(l, theoCau);

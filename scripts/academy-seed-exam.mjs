@@ -16,8 +16,8 @@
  *   } ] }
  *
  * Idempotent: an exam is keyed by (courseId, kind, code). Re-running updates the
- * exam's metadata and rewrites its questions IN PLACE by position (question i keeps
- * its id), so user bookmarks / comments / answers that point at question ids survive.
+ * exam's metadata and rewrites its questions IN PLACE, matching old and new questions by
+ * content first and by position last (ghepCau in _exam-lich-su.mjs), so user bookmarks / comments / answers that point at question ids survive.
  * Câu chỉ ĐỔI THỨ TỰ phương án: lượt thi cũ lưu chỉ số ⇒ chỉ số được đổi theo trong cùng giao dịch
  * (scripts/_exam-hoan-vi.mjs). Đang có người làm dở đề đó ⇒ HOÃN các câu này tới lần seed sau.
  *
@@ -28,6 +28,7 @@
 import { PrismaClient, Prisma } from '@prisma/client';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { ghepCau } from './_exam-lich-su.mjs';
 import { coNguoiDangThi, ghiDoiThuTu, timHoanVi } from './_exam-hoan-vi.mjs';
 
 const prisma = new PrismaClient();
@@ -79,9 +80,13 @@ async function main() {
     };
     const qs = Array.isArray(e.questions) ? e.questions : [];
     console.log(`  ${existing ? 'UPDATE' : 'CREATE'} exam [${e.kind}${e.peType ? '/' + e.peType : ''}] ${code || ''} — ${qs.length} question(s)`);
-    const cu = existing
+    const cuGoc = existing
       ? await prisma.examQuestion.findMany({ where: { examId: existing.id }, orderBy: [{ sortOrder: 'asc' }, { id: 'asc' }], select: { id: true, prompt: true, options: true } })
       : [];
+    const ghep = ghepCau(cuGoc, qs);
+    const cu = ghep.map((j) => (j < 0 ? undefined : cuGoc[j])); // cu[i] = câu cũ của câu mới thứ i
+    const doiCho = ghep.filter((j, i) => j >= 0 && j !== i).length;
+    if (doiCho) console.log(`    ⇄ ${doiCho} câu đổi chỗ trong đề — giữ nguyên mã câu`);
     // Chỉ coi là đổi thứ tự khi đề bài y nguyên — tránh nhầm hai câu khác nhau có cùng bộ phương án (Đúng/Sai).
     const hoanVi = qs.map((q, i) => (cu[i] && cu[i].prompt === (q.prompt ?? '') ? timHoanVi(cu[i].options, q.options) : null));
     const soDoi = hoanVi.filter(Boolean).length;
@@ -125,9 +130,9 @@ async function main() {
       console.log(`    ↻ đã đổi thứ tự ${doiThuTu.length} câu · ánh xạ lại ${kq.soLuot} lượt thi cũ · ghi chú ${kq.soBinhLuan} câu trả lời AI`
         + (kq.canXem.length ? ` · người dùng có nhắc chữ cái, không tự sửa: ${kq.canXem.join(', ')}` : ''));
     }
-    if (cu.length > qs.length) {
-      await prisma.examQuestion.deleteMany({ where: { id: { in: cu.slice(qs.length).map((x) => x.id) } } });
-    }
+    const conDung = new Set(ghep);
+    const thua = cuGoc.filter((_, j) => !conDung.has(j)).map((x) => x.id);
+    if (thua.length) await prisma.examQuestion.deleteMany({ where: { id: { in: thua } } });
     console.log(`    ✓ exam #${exam.id} seeded with ${qs.length} question(s)`);
   }
 

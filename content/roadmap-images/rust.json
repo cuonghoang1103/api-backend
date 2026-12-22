@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/rust/bia-b69c05f6c1.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/rust/bia-b69c05f6c1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bến leo núi ngoài trời: dây leo thắt nút gọn, móc khoá an toàn đã siết chốt treo trên vách đá có nắng.",
+   "en": "A sunny rock face with a neatly tied climbing rope and a locked carabiner clipped to an anchor."
+  },
+  "chuThich": {
+   "vi": "Người leo kiểm chốt trước khi rời mặt đất. Rust bắt kiểm quyền sở hữu bộ nhớ lúc biên dịch, trước khi chương trình chạy.",
+   "en": "Climbers check the lock before leaving the ground. Rust checks memory ownership at compile time, before anything runs."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bến leo núi ngoài trời: dây leo thắt nút gọn, móc khoá an toàn đã siết chốt treo trên vách đá có nắng.\nVật chính: móc khoá an toàn đã siết chốt. Chỉ một điểm nhấn màu đỏ ở chốt vặn của móc khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f0e4d3f406"
+ }
+}

@@ -16,12 +16,17 @@
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { stopAudio } from './audio';
+import { useChu } from './chu/useChu';
 
 export type TrangThaiMicro = 'nghi' | 'mo' | 'ghi';
 
 /** Có micro nào đang mở trên trang không — âm nền của khung cảnh học phải im để không lọt vào bản ghi. */
 let soDangGhi = 0;
 export const dangGhiAm = () => soDangGhi > 0;
+/** Gọi NGAY khi micro bắt đầu mở hoặc vừa đóng — tiếng động khoá học cắt tức thì, không chờ nhịp kiểm. */
+const ngheMicro = new Set<() => void>();
+export const ngheGhiAm = (f: () => void) => { ngheMicro.add(f); return () => { ngheMicro.delete(f); }; };
+const doiSoGhi = (d: number) => { soDangGhi += d; ngheMicro.forEach((f) => f()); };
 
 export function useMicro(o: {
   /** `coTieng` = false khi suốt lượt ghi không có tiếng nói (bấm nhầm, im lặng) — bên gọi
@@ -36,14 +41,15 @@ export function useMicro(o: {
    *  khỏi vẽ lại cả cây React. Có cái này thì `muc` trả về luôn là 0. */
   onMuc?: (m: number) => void;
 }) {
+  const cx = useChu();
   const [trangThai, setTrangThai] = useState<TrangThaiMicro>('nghi');
   useEffect(() => {
     if (trangThai === 'nghi') return;
-    soDangGhi += 1;
-    return () => { soDangGhi -= 1; };
+    doiSoGhi(1);
+    return () => doiSoGhi(-1);
   }, [trangThai]);
   const [muc, setMuc] = useState(0);
-  const [loi, setLoi] = useState('');
+  const [hong, setHong] = useState(false);
   const r = useRef<{ mr?: MediaRecorder; stream?: MediaStream; ac?: AudioContext; raf?: number; hen?: ReturnType<typeof setTimeout>; huy?: boolean }>({});
   const opt = useRef(o);
   opt.current = o;
@@ -84,7 +90,7 @@ export function useMicro(o: {
     if (dangMo.current || r.current.mr?.state === 'recording') return;
     dangMo.current = true;
     stopAudio();
-    setLoi('');
+    setHong(false);
     setTrangThai('mo');
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
@@ -139,7 +145,7 @@ export function useMicro(o: {
     } catch {
       donDep();
       setTrangThai('nghi');
-      setLoi('Không mở được micro. Cho phép trình duyệt dùng micro rồi thử lại.');
+      setHong(true);
     } finally {
       dangMo.current = false;
     }
@@ -159,5 +165,5 @@ export function useMicro(o: {
     else donDep();
   }, [donDep]);
 
-  return { trangThai, muc, loi, batDau, dung, huy };
+  return { trangThai, muc, loi: hong ? cx.loiMicro : '', batDau, dung, huy };
 }

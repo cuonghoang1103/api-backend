@@ -18,6 +18,9 @@ import { ChuNhat, imTieng, noiChu, tieng } from '../Chung';
 import { SinhSo, boFuri, docSoNho, ghiTraLoi, maVanMoi, xepTheoSoNho, TEN_HOP, type CauDoiDap, type CauSai, type NnGame } from '../khung';
 import type { ManProps } from '../TrangGame';
 import s from './doidap.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from '../chu';
+import { chuLuc } from '../../../chuLuc';
 
 const CAU_MOI_CHANG = 5;
 const TEN_BAN: Record<NnGame, string> = { ja: 'Usagi-san', zh: '小兔 Xiǎotù', en: 'Bunny' };
@@ -80,6 +83,7 @@ export function CanhDoiDapXemThu({ nn }: { nn?: string } = {}) {
 type Cau = { so: number; cau: CauDoiDap; thuTu: number[]; lanHai: boolean; hop: number; tong: number };
 
 export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: ManProps) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const de = deGoc as CauDoiDap[];
   const tinhGio = luaChon.cheDo !== 'vuot-chang';
   const R = useRef<{
@@ -138,7 +142,7 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
 
   const cauKe = useCallback(() => {
     const r = R.current; if (!r || r.xong) return;
-    if (!tinhGio && r.tim <= 0) { ket('Hết tim rồi!'); return; }
+    if (!tinhGio && r.tim <= 0) { ket(chuLuc(CHU).hetTim); return; }
     if (!tinhGio && r.trongChang >= CAU_MOI_CHANG) {
       r.changQua = r.chang; r.chang += 1; r.trongChang = 0;
       if (r.changQua % 3 === 0) r.tim = Math.min(3, r.tim + 1);
@@ -212,7 +216,7 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
       if (tinhGio) {
         const con = Math.max(0, 60 - (performance.now() - r.batDau) / 1000);
         setHud((h) => (h.giay === Math.ceil(con) ? h : { ...h, giay: Math.ceil(con) }));
-        if (con <= 0) { ket('Hết giờ!'); return; }
+        if (con <= 0) { ket(chuLuc(CHU).hetGio); return; }
       }
       if (!cau || r.dung_gio) return;
       if (!tinhGio && thongThaRef.current) { r.batDauCau = performance.now(); return; } // thong thả: đồng hồ câu đứng yên
@@ -244,20 +248,20 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
   return (
     <CanhQuan>
       <div className={s.hud}>
-        <button type="button" className={s.hudNut} onClick={onThoat} aria-label="Thoát về sảnh">✕</button>
-        <div className={s.hudO}><small>Điểm</small><b>{hud.diem}</b></div>
+        <button type="button" className={s.hudNut} onClick={onThoat} aria-label={tx.thoatSanh}>✕</button>
+        <div className={s.hudO}><small>{tx.diem}</small><b>{hud.diem}</b></div>
         {hud.combo >= 2 && <div className={`${s.hudO} ${s.hudCombo}`} key={hud.combo}><small>Combo</small><b>×{hud.combo}</b></div>}
         <div className={s.hudGian} />
         {tinhGio
-          ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>Còn</small><b>{hud.giay}s</b></div>
+          ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>{tx.con}</small><b>{hud.giay}s</b></div>
           : (
             <>
               <button type="button" className={s.hudNut} style={{ width: 'auto', padding: '0 10px', fontSize: 13 }} onClick={doiThongTha} aria-pressed={thongTha}
-                title={thongTha ? 'Đang thong thả: không đếm giờ từng câu, bấm Tiếp để sang câu' : 'Bật thong thả: tắt đồng hồ từng câu'}>
-                {thongTha ? '🐢 Thong thả: bật' : '⏱ Có giờ'}
+                title={thongTha ? tx.thongThaMo : tx.batThongTha}>
+                {thongTha ? tx.thongThaBat : tx.coGio}
               </button>
-              <div className={s.hudO}><small>Chặng {hud.chang}</small><div className={s.thanhChang}><i style={{ width: `${(hud.trong / CAU_MOI_CHANG) * 100}%` }} /></div></div>
-              <div className={s.hudO} aria-label={`${hud.tim} tim`}><small>Tim</small><b className={s.tim}>{[1, 2, 3].map((i) => <span key={i} data-con={i <= hud.tim ? '1' : '0'}>♥</span>)}</b></div>
+              <div className={s.hudO}><small>{tx.chang(hud.chang)}</small><div className={s.thanhChang}><i style={{ width: `${(hud.trong / CAU_MOI_CHANG) * 100}%` }} /></div></div>
+              <div className={s.hudO} aria-label={tx.soTim(hud.tim)}><small>{tx.tim}</small><b className={s.tim}>{[1, 2, 3].map((i) => <span key={i} data-con={i <= hud.tim ? '1' : '0'}>♥</span>)}</b></div>
             </>
           )}
       </div>
@@ -271,12 +275,12 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
             </div>
             <div className={s.bong} data-hd={cau.cau.hd ? '1' : '0'}>
               <div className={s.bongDau}>
-                <span className={s.nhom}>{cau.cau.hd ? 'Hỏi – đáp' : cau.cau.nhom || 'Ngữ pháp'}</span>
-                <span className={s.hopNhan}>{cau.lanHai ? 'Gặp lại' : TEN_HOP[cau.hop]}</span>
+                <span className={s.nhom}>{cau.cau.hd ? tx.hoiDapNhan : cau.cau.nhom || tx.nguPhap}</span>
+                <span className={s.hopNhan}>{cau.lanHai ? tx.gapLai : TEN_HOP(lg)[cau.hop]}</span>
               </div>
               <div className={s.bongChu}><ChuNhat jp={deHien} kana={luaChon.kana} /></div>
               {cau.cau.noi && (
-                <button type="button" className={s.loa} data-chay={thoNoi ? '1' : '0'} onClick={() => docDe(cau.cau)} aria-label="Nghe lại (phím cách)">🔊</button>
+                <button type="button" className={s.loa} data-chay={thoNoi ? '1' : '0'} onClick={() => docDe(cau.cau)} aria-label={tx.ngheLaiPhim}>🔊</button>
               )}
               <svg className={s.vong} viewBox="0 0 40 40" aria-hidden style={coThongTha ? { visibility: 'hidden' } : undefined}>
                 <circle cx="20" cy="20" r="16" pathLength={100} className={s.vongNen} />
@@ -307,34 +311,34 @@ export default function ManDoiDap({ nn, luaChon, de: deGoc, onXong, onThoat }: M
           <div className={s.chan}>
             {daDap && !dapDung ? (
               <div className={s.giai}>
-                <b>{hetGio ? '⏰ Hết giờ!' : 'Chưa đúng.'} Câu đúng: <ChuNhat jp={cau.cau.lc[cau.cau.da]!} kana /></b>
+                <b>{hetGio ? tx.hetGioDau : tx.chuaDung}{' '}{tx.cauDung}{' '}<ChuNhat jp={cau.cau.lc[cau.cau.da]!} kana /></b>
                 {cau.cau.gt && <p>{cau.cau.gt.replace(/\*\*/g, '')}</p>}
-                {hetGio && !tinhGio && <p><small>Hết giờ chứ chưa phải trả lời sai — cần thêm thời gian đọc thì bật <b>🐢 Thong thả</b> ở thanh trên.</small></p>}
+                {hetGio && !tinhGio && <p><small>{tx.hetGioMo}{' '}<b>{tx.thongTha}</b>{' '}{tx.oThanhTren}</small></p>}
                 {!tinhGio && (
                   <div className={s.hangNut}>
-                    <button type="button" className={s.nutNghe} onClick={() => docDung(cau.cau)}>🔊 Nghe câu đúng</button>
-                    <button type="button" className={s.nutTiep} onClick={cauKe}>Tiếp tục →</button>
+                    <button type="button" className={s.nutNghe} onClick={() => docDung(cau.cau)}>{tx.ngheCauDung}</button>
+                    <button type="button" className={s.nutTiep} onClick={cauKe}>{tx.tiepTuc}</button>
                   </div>
                 )}
               </div>
             ) : (
               coThongTha && daDap ? (
                 <div className={s.giai}>
-                  <b>Chính xác! Nói to câu đáp theo Gấu một lần.</b>
+                  <b>{tx.noiTheo}</b>
                   <div className={s.hangNut}>
-                    <button type="button" className={s.nutNghe} onClick={() => docDung(cau.cau)}>🔊 Nghe lại</button>
-                    <button type="button" className={s.nutTiep} onClick={cauKe}>Tiếp tục → <small>(Enter)</small></button>
+                    <button type="button" className={s.nutNghe} onClick={() => docDung(cau.cau)}>{tx.ngheLaiLoa}</button>
+                    <button type="button" className={s.nutTiep} onClick={cauKe}>{tx.tiepTuc}{' '}<small>(Enter)</small></button>
                   </div>
                 </div>
               ) : (
-                <span className={s.chanChu}>{daDap ? 'Chính xác! Nói to câu đáp theo Gấu một lần.' : coThongTha ? 'Thong thả: không đếm giờ · phím 1–4 để chọn · phím cách để nghe lại' : 'Phím 1–4 để chọn · phím cách để nghe lại'}</span>
+                <span className={s.chanChu}>{daDap ? tx.noiTheo : coThongTha ? tx.phimThongTha : tx.phim}</span>
               )
             )}
           </div>
         </div>
       )}
 
-      {qua !== null && <div className={s.phu}><div className={s.quaChang}>Qua chặng {qua}! {qua % 3 === 0 && <small>+1 ♥</small>}</div></div>}
+      {qua !== null && <div className={s.phu}><div className={s.quaChang}>{tx.quaChang(qua)}{' '}{qua % 3 === 0 && <small>+1 ♥</small>}</div></div>}
     </CanhQuan>
   );
 }

@@ -19,6 +19,7 @@
  * unchanged, so the rendered math survives. It re-renders (and re-runs KaTeX)
  * only when html/L actually change (e.g. the EN/VI toggle).
  */
+import './exam.css'; // gồm cả luật ẩn thanh web khi đang trong phòng thi (html.phong-thi-kin)
 import { memo, useEffect, useId, useLayoutEffect, useRef } from 'react';
 import { pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { maTrongLoiGiai } from '@/lib/phongThi/maTrongLoiGiai';

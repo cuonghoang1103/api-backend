@@ -348,6 +348,8 @@ export async function createPage(userId: number, projectId: number, input: Creat
 }
 
 export interface UpdatePageInput {
+  /** Nội dung mà `contentJson` được tính từ đó (chỉ mã máy chủ truyền). Thiếu ⇒ lấy bản trong CSDL lúc ghi. */
+  computedFrom?: unknown;
   title?: string;
   contentJson?: unknown;
   status?: PageStatus;
@@ -449,7 +451,7 @@ export async function updatePage(userId: number, projectId: number, num: number,
     if (p.status === 'ARCHIVED' && input.status === undefined) throw new BadRequestError('This document is archived — move it back to Draft to edit it', 'WORK_PAGE_ARCHIVED');
     const { applyPageContentViaCollab } = await import('../../socket/work-docs-collaboration.gateway.js');
     const r = await applyPageContentViaCollab({
-      pageId: p.id, base: baseContent, next: json, actorId: userId, mode: 'merge',
+      pageId: p.id, base: input.computedFrom ?? baseContent, next: json, actorId: userId, mode: 'merge',
       title: input.title !== undefined ? (input.title.trim() || 'Untitled') : undefined,
       note: input.versionNote ?? (input.aiProvenance ? 'AI suggestion applied' : null),
     });

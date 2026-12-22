@@ -11,7 +11,7 @@ import { after, before, describe, it } from 'node:test';
 import express from 'express';
 import { prisma } from '../config/database.js';
 import { errorHandler } from '../middleware/errorHandler.js';
-import { tachTu, timNhanh } from '../services/timKiemNhanh.js';
+import { tachTu, timBaiHoc, timNhanh } from '../services/timKiemNhanh.js';
 
 const RUN = process.env.WORK_DB_TEST === '1';
 const tag = `tkn${randomBytes(3).toString('hex')}`;
@@ -75,6 +75,22 @@ describe('tìm nhanh', { skip: !RUN }, () => {
   it('không dấu, đảo thứ tự từ; mọi từ phải có mặt', async () => {
     assert.deepEqual(slugs((await tim(`du lieu ${tag} co so`)).khoaHoc), ['ten']);
     assert.deepEqual((await tim(`${tag} khongcotu`)).khoaHoc, []);
+  });
+
+  it('KH-07 timBaiHoc: ra bài theo tên và mô tả của khoá công khai; bài nháp, khoá nháp, riêng admin, sắp ra mắt, môn Academy không ra', async () => {
+    const khoa = await prisma.course.findMany({ where: { slug: { startsWith: tag } }, select: { id: true, slug: true } });
+    for (const k of khoa) {
+      await prisma.courseSection.create({ data: { courseId: k.id, title: 'C1', lessons: { create: [
+        { title: `Thông điệp nhân|||${tag} dmesg`, slug: `${k.slug}-b1`, isPublished: true, content: `${tag}-bi-mat` },
+        { title: 'Bài khác', description: `đọc ${tag} DMESG`, slug: `${k.slug}-b2`, isPublished: true },
+        { title: `${tag} dmesg nháp`, slug: `${k.slug}-b3`, isPublished: false },
+      ] } } });
+    }
+    const d = await timBaiHoc(`dmesg ${tag}`);
+    assert.deepEqual(slugs(d).sort(), ['phu-b1', 'phu-b2', 'ten-b1', 'ten-b2']);
+    assert.deepEqual(slugs(d).slice(0, 2).sort(), ['phu-b1', 'ten-b1'], 'khớp tên đứng trước khớp mô tả');
+    assert.deepEqual(Object.keys(d[0]!).sort(), ['khoaSlug', 'khoaTen', 'slug', 'title'], 'không trả thân bài hay link video');
+    assert.deepEqual(await timBaiHoc(`${tag}-bi-mat`), [], 'không tìm trong thân bài');
   });
 
   it('kỳ Academy tắt ⇒ môn không ra; ký tự lạ không làm hỏng truy vấn', async () => {

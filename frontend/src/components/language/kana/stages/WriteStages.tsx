@@ -8,6 +8,8 @@ import { Volume2, Loader2, ArrowRight } from 'lucide-react';
 import { speakVocabEntry } from '@/lib/notesTts';
 import { normalizeRomaji, type KanaItem, type StageProps } from '../types';
 import { AnswerBar } from './common';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 function expectedRomaji(word: KanaItem[]): string {
   return word.map((w) => w.romaji).join('');
@@ -31,6 +33,7 @@ function TypedAnswer({
   reduced: boolean;
   autoFocus?: boolean;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
   const [value, setValue] = useState('');
   const [result, setResult] = useState<'correct' | 'wrong' | null>(null);
 
@@ -61,11 +64,11 @@ function TypedAnswer({
             }
           }}
           placeholder={placeholder}
-          className={`min-w-0 flex-1 rounded-xl border bg-[var(--bg-surface)] px-4 py-3 text-lg text-text-primary outline-none transition placeholder:text-text-muted focus:border-neon-violet/60 ${
+          className={`min-w-0 flex-1 rounded-xl border bg-[var(--bg-surface)] px-4 py-3 text-lg text-text-primary outline-none transition placeholder:text-text-muted focus:border-ao-nhan/60 ${
             result === 'correct'
-              ? 'border-neon-green/60'
+              ? 'border-ao-dung/60'
               : result === 'wrong'
-                ? 'border-neon-red/60'
+                ? 'border-ao-sai/60'
                 : 'border-[var(--border-color)]'
           }`}
         />
@@ -74,10 +77,8 @@ function TypedAnswer({
             type="button"
             onClick={submit}
             disabled={!value.trim()}
-            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-neon-violet px-4 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
-          >
-            Kiểm tra
-            <ArrowRight size={16} />
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-xl bg-ao-nhan px-4 text-sm font-semibold text-ao-tren transition hover:opacity-90 disabled:opacity-40"
+          >{tx.kiemTra}<ArrowRight size={16} />
           </button>
         )}
       </div>
@@ -90,18 +91,19 @@ function TypedAnswer({
 
 // ─── Stage 4: Write the answer ───────────────────────────────────
 export function WriteAnswerStage({ target, onResult, onNext, reduced }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   return (
     <div>
       <div className="flex flex-col items-center rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-4 py-8 text-center">
         <div className="font-heading text-6xl font-bold leading-none text-text-primary sm:text-7xl">
           {target.kana}
         </div>
-        <p className="mt-3 text-sm text-text-muted">Gõ romaji của kana này</p>
+        <p className="mt-3 text-sm text-text-muted">{tx.goRomaji}</p>
       </div>
       <TypedAnswer
         answerKey={normalizeRomaji(target.romaji)}
         solution={target.romaji}
-        placeholder="e.g. ka"
+        placeholder={tx.vdKa}
         onResult={onResult}
         onNext={onNext}
         reduced={reduced}
@@ -112,6 +114,7 @@ export function WriteAnswerStage({ target, onResult, onNext, reduced }: StagePro
 
 // ─── Stages 5 & 6: Write a word / Write text ─────────────────────
 function WordStage({ word, onResult, onNext, reduced, hint }: StageProps & { hint: string }) {
+  const tx = useChu(CHU_CHU_CAI);
   const kana = word.map((w) => w.kana).join('');
   const solution = word.map((w) => w.romaji).join('');
   return (
@@ -125,7 +128,7 @@ function WordStage({ word, onResult, onNext, reduced, hint }: StageProps & { hin
       <TypedAnswer
         answerKey={normalizeRomaji(expectedRomaji(word))}
         solution={solution}
-        placeholder="Type romaji (spaces allowed)"
+        placeholder={tx.oRomajiCach}
         onResult={onResult}
         onNext={onNext}
         reduced={reduced}
@@ -135,15 +138,18 @@ function WordStage({ word, onResult, onNext, reduced, hint }: StageProps & { hin
 }
 
 export function WriteWordStage(props: StageProps) {
-  return <WordStage {...props} hint="Gõ romaji của cả chuỗi kana" />;
+  const tx = useChu(CHU_CHU_CAI);
+  return <WordStage {...props} hint={tx.goRomajiChuoi} />;
 }
 
 export function WriteTextStage(props: StageProps) {
-  return <WordStage {...props} hint="Gõ romaji cả đoạn — có thể cách giữa các âm" />;
+  const tx = useChu(CHU_CHU_CAI);
+  return <WordStage {...props} hint={tx.goRomajiDoan} />;
 }
 
 // ─── Stage 7: Listen ─────────────────────────────────────────────
 export function ListenStage({ target, onResult, onNext, reduced }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   const [busy, setBusy] = useState(false);
   const [missingVoice, setMissingVoice] = useState(false);
 
@@ -168,22 +174,18 @@ export function ListenStage({ target, onResult, onNext, reduced }: StageProps) {
         <button
           type="button"
           onClick={() => void play()}
-          className="inline-flex items-center gap-2 rounded-2xl bg-neon-violet/15 px-6 py-4 text-lg font-semibold text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/25 focus:outline-none focus-visible:ring-2"
+          className="inline-flex items-center gap-2 rounded-2xl bg-ao-nhan/15 px-6 py-4 text-lg font-semibold text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/25 focus:outline-none focus-visible:ring-2"
         >
-          {busy ? <Loader2 size={22} className="animate-spin" /> : <Volume2 size={22} />}
-          Nghe
-        </button>
-        <p className="mt-3 text-sm text-text-muted">Nghe rồi gõ romaji bạn nghe được</p>
+          {busy ? <Loader2 size={22} className="animate-spin" /> : <Volume2 size={22} />}{tx.nghe}</button>
+        <p className="mt-3 text-sm text-text-muted">{tx.ngheGo}</p>
         {missingVoice && (
-          <p className="mt-2 max-w-xs text-xs text-neon-orange">
-            Trình duyệt chưa cài giọng tiếng Nhật — hãy cài gói giọng ja-JP để nghe được kana.
-          </p>
+          <p className="mt-2 max-w-xs text-xs text-ao-cam">{tx.chuaCoGiongNhat}</p>
         )}
       </div>
       <TypedAnswer
         answerKey={normalizeRomaji(target.romaji)}
         solution={target.romaji}
-        placeholder="Type romaji"
+        placeholder={tx.oRomaji}
         onResult={onResult}
         onNext={onNext}
         reduced={reduced}

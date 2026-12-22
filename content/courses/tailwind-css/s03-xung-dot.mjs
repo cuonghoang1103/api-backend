@@ -788,7 +788,7 @@ npx @tailwindcss/cli -i in.css -o ../out4.css &amp;&amp; grep -oE '^ *\\.mt-[0-9
 
     /* ─────────────────────────── 3.3 ─────────────────────────── */
     {
-      title: '3.3 — Measuring one codebase&#39;s exposure|||3.3 — Đo mức PHƠI NHIỄM của một kho mã',
+      title: '3.3 — Measuring one codebase’s exposure|||3.3 — Đo mức PHƠI NHIỄM của một kho mã',
       slug: 'tw-3-3-phoi-nhiem',
       type: 'VIDEO',
       description: 'Đo 14/11/2026: kho này có 1.091 chỗ gọi `cn()` trong className và 2.169 chuỗi mẫu có nội suy (đếm bằng cây cú pháp — grep theo dòng chỉ thấy 1.616). Tức 66,5% cách soạn lớp động KHÔNG đi qua bộ phân giải xung đột. Đây là cách đo phơi nhiễm của chính bạn.',

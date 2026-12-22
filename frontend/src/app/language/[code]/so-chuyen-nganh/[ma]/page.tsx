@@ -18,8 +18,13 @@ import { daGapTu, type TuHoc } from '@/lib/ctlanguage/hocTuVung';
 import { khoHtv } from '@/lib/ctlanguage/khoTrinhDuyet';
 import { khoaTu, nguonSoCn, soTheoNguon, theHtvTheoKhoa, theTrongSo } from '@/lib/ctlanguage/soTu';
 import { usePro } from '@/hooks/usePro';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export default function BoChuyenNganhPage() {
+  const tx = useChu(CHU_CHU_CAI);
+  const nt = useTieng();
   const p = useParams();
   const code = String(p.code);
   const ma = String(p.ma);
@@ -29,28 +34,30 @@ export default function BoChuyenNganhPage() {
   const { isPro } = usePro();
   const { hien, nut: bao } = useBao();
   const [bo, setBo] = useState<ChiTietBoChuyenNganh | null>(null);
-  const [loi, setLoi] = useState<string | null>(null);
+  const [loiGoc, setLoi] = useState<unknown>(null);
+  const loi = loiGoc ? loiMang(loiGoc, nt) : null;
   const [on, setOn] = useState<TuHoc[] | null>(null);
 
   useEffect(() => {
     if (!nn) return;
     let song = true;
-    apiSoChuyenNganh.chiTiet(nn, ma).then((d) => song && setBo(d)).catch((e) => song && setLoi(loiMang(e)));
+    apiSoChuyenNganh.chiTiet(nn, ma).then((d) => song && setBo(d)).catch((e) => song && setLoi(e));
     return () => { song = false; };
   }, [nn, ma]);
 
   const nhom = useMemo(() => {
     const m = new Map<string, NonNullable<ChiTietBoChuyenNganh['tu']>>();
-    for (const t of bo?.tu ?? []) { const n = t.nhom ?? 'Khác'; m.set(n, [...(m.get(n) ?? []), t]); }
+    for (const t of bo?.tu ?? []) { const n = t.nhom ?? tx.khac; m.set(n, [...(m.get(n) ?? []), t]); }
     return [...m.entries()];
-  }, [bo]);
+  }, [bo, tx]);
   const tuHoc = useMemo((): TuHoc[] => (bo?.tu ?? []).filter((t) => t.nghiaVi).map((t) => ({
     k: khoaTu(nn ?? 'en', t.chu), id: t.id, chu: t.chu, doc: t.doc, nghia: t.nghiaVi!, viDu: t.viDu, viDuDoc: t.viDuDoc, viDuNghia: t.viDuNghia,
   })), [bo, nn]);
 
-  if (!nn) return <KhungCTL code={code} dangO="so-chuyen-nganh" tieuDe="Sổ chuyên ngành"><div className={s.trong}>Không hỗ trợ ngôn ngữ này.</div></KhungCTL>;
+  if (!nn) return <KhungCTL code={code} dangO="so-chuyen-nganh" tieuDe={tx.soChuyenNganh}><div className={s.trong}>{tx.khongHoTroNn}</div></KhungCTL>;
 
-  const tenSo = `Chuyên ngành · ${bo?.ten ?? ''}`;
+  // Tên sổ là DỮ LIỆU (app điện thoại dùng chung) nên luôn tiếng Việt; chỉ chữ hiện ra mới theo ngôn ngữ web.
+  const tenSo = CHU_CHU_CAI.vi.chuyenNganhTen(bo?.ten ?? '');
   const soBo = soTheoNguon(so.guong, nn, nguonSoCn(ma));
   const trongSo = soBo.length ? theTrongSo(so.guong, nn, soBo.map((x) => x.id)) : [];
   const theHtv = theHtvTheoKhoa(so.guong, nn);
@@ -58,34 +65,30 @@ export default function BoChuyenNganhPage() {
 
   const luuCaBo = () => {
     if (!bo) return;
-    if (!so.dangNhap) { hien('Đăng nhập để lưu vào sổ — sổ đồng bộ với app CT Language trên điện thoại.'); return; }
-    if (so.trang !== 'san') { hien('Sổ đang đồng bộ, thử lại sau giây lát.'); return; }
+    if (!so.dangNhap) { hien(tx.dangNhapSo); return; }
+    if (so.trang !== 'san') { hien(tx.soDangDongBo); return; }
     const kq = luuTu(nn, bo.tu.map((t) => ({ id: t.id, chu: t.chu, doc: t.doc ?? null, hanViet: t.hanViet ?? null, nghiaVi: t.nghiaVi ?? null })),
       { laPro: isPro, nguonSo: nguonSoCn(ma), tenSo: tenSo.slice(0, 60) });
-    hien(kq.chan ? `Đã lưu ${kq.moi} từ — sổ bản miễn phí tối đa 200 từ, nâng Pro để lưu thêm.` : `Đã lưu ${kq.moi} từ mới vào sổ “${tenSo}”.`);
+    hien(kq.chan ? tx.daLuuToiDa(kq.moi) : tx.daLuuMoi(kq.moi, tx.chuyenNganhTen(tenNoiDung(bo.ten, nt))));
   };
 
   return (
-    <KhungCTL code={code} dangO="so-chuyen-nganh" quayVe={`/language/${code}/so-chuyen-nganh`} tieuDe={bo?.ten ?? 'Sổ chuyên ngành'} hep>
+    <KhungCTL code={code} dangO="so-chuyen-nganh" quayVe={`/language/${code}/so-chuyen-nganh`} tieuDe={(bo && tenNoiDung(bo.ten, nt)) ?? tx.soChuyenNganh} hep>
       {loi ? <div className={s.loi}>{loi}</div> : null}
-      {!bo && !loi ? <div className={s.trong}>Đang tải bộ từ…</div> : null}
+      {!bo && !loi ? <div className={s.trong}>{tx.dangTaiBoTu}</div> : null}
       {bo ? (
         <>
-          <p className={s.eyebrow}>{laBoDeThi(ma) ? 'Từ theo đề thi' : 'Theo nghề'}</p>
-          <h1 className={s.h1}>{bo.ten}</h1>
-          {bo.moTa ? <p className={s.lede}>{bo.moTa}</p> : null}
-          <p className={s.note} style={{ marginTop: 8 }}>
-            {bo.tu.length} từ · {bo.tu.filter((t) => t.viDu).length} câu ví dụ · soạn tay bởi CuongThai
-            {trongSo.length ? ` · trong sổ “${soBo[0]!.ten}” ${trongSo.length}/${bo.tu.length}` : ''}
-            {daGap ? ` · đã học ${daGap}/${tuHoc.length}` : ''}
-          </p>
+          <p className={s.eyebrow}>{laBoDeThi(ma) ? tx.tuTheoDe : tx.theoNghe}</p>
+          <h1 className={s.h1}>{tenNoiDung(bo.ten, nt)}</h1>
+          {bo.moTa ? <p className={s.lede}>{tenNoiDung(bo.moTa, nt)}</p> : null}
+          <p className={s.note} style={{ marginTop: 8 }}>{tx.boThongKe(bo.tu.length, bo.tu.filter((t) => t.viDu).length, trongSo.length ? tx.trongSo(soBo[0]!.ten, trongSo.length, bo.tu.length) : '', daGap ? tx.daHocSo(daGap, tuHoc.length) : '')}</p>
           <div className={s.chips} style={{ marginTop: 16 }}>
             {nn === 'en' && laBoDeThi(ma) ? (
-              <Link href={`/language/${code}/hoc-tu-vung?nhom=cn-${ma}`} className={`${s.btn}`}><GraduationCap size={16} /> Học theo bài</Link>
+              <Link href={`/language/${code}/hoc-tu-vung?nhom=cn-${ma}`} className={`${s.btn}`}><GraduationCap size={16} /> {tx.hocTheoBai}</Link>
             ) : null}
-            <button type="button" className={`${s.btn} ${nn === 'en' && laBoDeThi(ma) ? s.btnPhu : ''}`} disabled={tuHoc.length < 3} onClick={() => setOn([...tuHoc].sort(() => Math.random() - 0.5).slice(0, 20))}><ListChecks size={16} /> Ôn nhanh 20 từ</button>
+            <button type="button" className={`${s.btn} ${nn === 'en' && laBoDeThi(ma) ? s.btnPhu : ''}`} disabled={tuHoc.length < 3} onClick={() => setOn([...tuHoc].sort(() => Math.random() - 0.5).slice(0, 20))}><ListChecks size={16} /> {tx.onNhanh20}</button>
             <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={luuCaBo} disabled={trongSo.length >= bo.tu.length}>
-              {trongSo.length >= bo.tu.length ? <><Check size={16} /> Cả bộ đã trong sổ</> : <><BookmarkPlus size={16} /> Lưu cả bộ vào sổ</>}
+              {trongSo.length >= bo.tu.length ? <><Check size={16} /> {tx.caBoDaLuu}</> : <><BookmarkPlus size={16} /> {tx.luuCaBo}</>}
             </button>
           </div>
 
@@ -105,7 +108,7 @@ export default function BoChuyenNganhPage() {
                             {t.viDuDoc && nn !== 'en' ? <div className={s.lineDoc}>{t.viDuDoc}</div> : null}
                             {t.viDuNghia ? <div className={s.vocabVd}>{t.viDuNghia}</div> : null}
                           </div>
-                          <NutNghe chu={t.viDu} nn={nn} nhan="Nghe câu ví dụ" mau="var(--lh-ink-3)" />
+                          <NutNghe chu={t.viDu} nn={nn} nhan={tx.ngheViDu} mau="var(--lh-ink-3)" />
                         </div>
                       ) : null}
                     </div>
@@ -117,12 +120,12 @@ export default function BoChuyenNganhPage() {
             </section>
           ))}
           <div style={{ marginTop: 28 }}>
-            <button type="button" className={`${s.btn} ${s.btnLon}`} disabled={tuHoc.length < 3} onClick={() => setOn([...tuHoc].sort(() => Math.random() - 0.5).slice(0, 20))}><Play size={16} fill="currentColor" /> Ôn nhanh bộ này</button>
+            <button type="button" className={`${s.btn} ${s.btnLon}`} disabled={tuHoc.length < 3} onClick={() => setOn([...tuHoc].sort(() => Math.random() - 0.5).slice(0, 20))}><Play size={16} fill="currentColor" /> {tx.onNhanhBo}</button>
           </div>
         </>
       ) : null}
       {on && bo ? (
-        <PhienHoc nn={nn} tenBai={bo.ten} baiId={null} cheDo="on" daGap={(k) => daGapTu(kho, theHtv, nn, k)}
+        <PhienHoc nn={nn} tenBai={tenNoiDung(bo.ten, nt)} baiId={null} cheDo="on" daGap={(k) => daGapTu(kho, theHtv, nn, k)}
           tu={on} dong={() => setOn(null)} />
       ) : null}
       {bao}

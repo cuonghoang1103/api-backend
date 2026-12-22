@@ -24,6 +24,8 @@ import {
   Keyboard, RotateCcw, Trophy, Timer, Zap, Target, AlertTriangle, Eye, EyeOff,
 } from 'lucide-react';
 import { TYPING_PASSAGES, TYPING_KEY, type TypingPassage } from './data/typing';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 interface Best {
   wpm: number;
@@ -37,6 +39,7 @@ interface Wrong {
 }
 
 export default function TypingPanel({ stageId }: { stageId: string }) {
+  const tx = CHU[useTranslation().locale];
   const forStage = useMemo(
     () => TYPING_PASSAGES.filter((p) => p.stage === stageId),
     [stageId],
@@ -155,11 +158,7 @@ export default function TypingPanel({ stageId }: { stageId: string }) {
 
   return (
     <div>
-      <p className="text-sm text-text-secondary leading-relaxed mb-4 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
-        Bài thi IELTS trên máy tính bắt gõ toàn bộ phần Viết trong 60 phút — gõ mổ cò là mất vài phút và mất
-        cả sức chú ý lẽ ra dành cho nội dung. Ngoài ra, gõ lại một câu ĐÚNG làm câu đó dính vào tay nhanh hơn
-        đọc nó năm lần, nên mọi đoạn ở đây đều là câu mẫu dùng được thật, không phải văn bản ngẫu nhiên.
-      </p>
+      <p className="text-sm text-text-secondary leading-relaxed mb-4 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">{tx.typeMo}</p>
 
       {/* Chọn đoạn */}
       <div className="flex gap-2 overflow-x-auto pb-2 mb-4 -mx-1 px-1">
@@ -207,14 +206,12 @@ export default function TypingPanel({ stageId }: { stageId: string }) {
 
         {hydrated && record && (
           <p className="mt-3 inline-flex items-center gap-1.5 text-xs text-tone-amber">
-            <Trophy className="w-3.5 h-3.5" />
-            Kỷ lục của bạn: {record.wpm} wpm · {record.accuracy}% chính xác
-          </p>
+            <Trophy className="w-3.5 h-3.5" />{tx.kyLucWpm(record.wpm, record.accuracy)}</p>
         )}
 
         {passage.watch && passage.watch.length > 0 && (
           <div className="mt-3">
-            <p className="text-xs text-text-muted mb-1.5">Từ hay gõ sai trong đoạn này</p>
+            <p className="text-xs text-text-muted mb-1.5">{tx.tuHaySai}</p>
             <div className="flex flex-wrap gap-1.5">
               {passage.watch.map((w) => (
                 <span
@@ -279,17 +276,13 @@ export default function TypingPanel({ stageId }: { stageId: string }) {
             onClick={() => setShowVi((v) => !v)}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-secondary hover:text-text-primary transition-colors"
           >
-            {showVi ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-            Sổ lỗi ({wrongs.length})
-          </button>
+            {showVi ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}{tx.soLoiSo(wrongs.length)}</button>
           <button
             type="button"
             onClick={reset}
             className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-secondary hover:text-text-primary transition-colors"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Gõ lại
-          </button>
+            <RotateCcw className="w-3.5 h-3.5" />{tx.goLai}</button>
         </div>
       </div>
 
@@ -297,11 +290,9 @@ export default function TypingPanel({ stageId }: { stageId: string }) {
       {showVi && (
         <div className="mt-3 rounded-2xl border border-rose-500/25 bg-rose-500/[0.06] p-4">
           <p className="flex items-center gap-2 text-tone-rose text-sm font-semibold mb-2">
-            <AlertTriangle className="w-4 h-4" />
-            Sổ lỗi — những chỗ bạn gõ sai
-          </p>
+            <AlertTriangle className="w-4 h-4" />{tx.soLoiTd}</p>
           {wrongs.length === 0 ? (
-            <p className="text-text-secondary text-sm">Chưa có lỗi nào. Gõ tiếp đi.</p>
+            <p className="text-text-secondary text-sm">{tx.chuaLoi}</p>
           ) : (
             <div className="flex flex-wrap gap-2">
               {wrongs.map((w, i) => (
@@ -309,7 +300,7 @@ export default function TypingPanel({ stageId }: { stageId: string }) {
                   key={i}
                   className="text-xs rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface-hover)] px-2.5 py-1.5 font-mono"
                 >
-                  <span className="text-text-muted">vị trí {w.index + 1}: </span>
+                  <span className="text-text-muted">{tx.viTri(w.index + 1)}{' '}</span>
                   <span className="text-tone-rose">{w.typed === ' ' ? '␣' : w.typed}</span>
                   <span className="text-text-muted"> → </span>
                   <span className="text-tone-emerald">{w.expected === ' ' ? '␣' : w.expected}</span>
@@ -324,33 +315,26 @@ export default function TypingPanel({ stageId }: { stageId: string }) {
       {done && (
         <div className="mt-4 rounded-2xl border border-emerald-400/30 bg-emerald-500/[0.08] p-6 text-center">
           <p className="text-4xl mb-2">{accuracy >= 98 ? '🏆' : accuracy >= 92 ? '👍' : '💪'}</p>
-          <p className="text-2xl font-bold text-text-primary">
-            {wpm} wpm · {accuracy}% chính xác
-          </p>
+          <p className="text-2xl font-bold text-text-primary">{tx.wpmCx(wpm, accuracy)}</p>
           <p className="text-text-secondary text-sm mt-2 leading-relaxed max-w-lg mx-auto">
             {accuracy >= 98
-              ? 'Rất tốt. Tốc độ này gõ Writing trên máy thoải mái. Thử đoạn khó hơn.'
+              ? tx.tTot
               : accuracy >= 92
-                ? 'Khá ổn. Mở sổ lỗi xem bạn hay sai ở từ nào — thường chỉ vài từ lặp đi lặp lại.'
-                : 'Còn sai nhiều. Gõ CHẬM lại và đúng, tốc độ tự lên sau. Gõ nhanh mà sai thì không luyện được gì.'}
+                ? tx.tKha
+                : tx.tYeu}
           </p>
           <button
             type="button"
             onClick={reset}
             className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-primary text-sm hover:bg-[var(--bg-surface-active)] transition-colors"
           >
-            <RotateCcw className="w-4 h-4" />
-            Gõ lại đoạn này
-          </button>
+            <RotateCcw className="w-4 h-4" />{tx.goLaiDoan}</button>
         </div>
       )}
 
       <p className="mt-4 text-xs text-text-muted leading-relaxed flex gap-2">
         <Keyboard className="w-3.5 h-3.5 shrink-0 mt-0.5" />
-        <span>
-          Độ chính xác tính theo lần gõ ĐẦU TIÊN ở mỗi vị trí — xoá đi gõ lại vẫn tính là sai, nếu không thì
-          con số vô nghĩa. Gõ sai không làm kẹt bài: ký tự đỏ lên, ghi vào sổ lỗi, rồi bạn vẫn đi tiếp.
-        </span>
+        <span>{tx.cachTinh}</span>
       </p>
     </div>
   );

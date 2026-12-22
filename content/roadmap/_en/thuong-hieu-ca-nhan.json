@@ -1,0 +1,148 @@
+{
+ "_": {
+  "ten": "Personal Brand for Developers",
+  "moTa": "Do real work, then let others see it: GitHub, portfolio, articles, LinkedIn, video and public speaking. No vanity counts, no fake expertise; each stage leaves something useful for others."
+ },
+ "_chang": {
+  "1 · Nền: bạn muốn được nhớ vì điều gì": {
+   "ten": "1 · Foundations: What Do You Want to Be Known For?",
+   "tenNgan": "What You're Known For"
+  },
+  "2 · GitHub và portfolio": {
+   "ten": "2 · GitHub and Portfolio",
+   "tenNgan": "GitHub and Portfolio"
+  },
+  "3 · Viết và chia sẻ": {
+   "ten": "3 · Writing and Sharing",
+   "tenNgan": "Writing and Sharing"
+  },
+  "4 · Video và nói trước đám đông": {
+   "ten": "4 · Video and Public Speaking",
+   "tenNgan": "Video and Public Speaking"
+  },
+  "5 · Giữ được lâu dài": {
+   "ten": "5 · Keeping It Going",
+   "tenNgan": "Keeping It Going"
+  }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Thương hiệu cá nhân là gì và không là gì": {
+  "ten": "What a Personal Brand Really Is",
+  "moTa": "You know what people currently remember you for."
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Chọn một góc hẹp": {
+  "ten": "Pick a Narrow Angle",
+  "moTa": "You have a content angle and three months of topics."
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › An toàn và ranh giới khi công khai": {
+  "ten": "Safety and Boundaries",
+  "moTa": "You have clear boundaries and secure accounts before becoming more visible."
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Dự án: trang giới thiệu một câu": {
+  "ten": "Project: A One-Line Bio Everywhere",
+  "moTa": "You have a consistent identity on your main channels."
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Kiểm tra chặng: Định vị bản thân": {
+  "ten": "Stage Check: What You're Known For",
+  "moTa": "You know which parts of \"What You're Known For\" you have mastered and which to revisit."
+ },
+ "2 · GitHub và portfolio › Hồ sơ GitHub dễ đọc": {
+  "ten": "A Readable GitHub Profile",
+  "moTa": "You have a tidy GitHub profile that leads straight to your best work."
+ },
+ "2 · GitHub và portfolio › Kể dự án như một câu chuyện": {
+  "ten": "Case Studies",
+  "moTa": "You can write a project case study with decisions and results."
+ },
+ "2 · GitHub và portfolio › Trang portfolio nhanh và đơn giản": {
+  "ten": "A Fast, Simple Portfolio",
+  "moTa": "You have your own fast portfolio that makes you easy to contact."
+ },
+ "2 · GitHub và portfolio › Đóng góp mã nguồn mở": {
+  "ten": "Open Source Contributions",
+  "moTa": "You can contribute to an open source project the right way."
+ },
+ "2 · GitHub và portfolio › Dự án: hồ sơ kỹ thuật hoàn chỉnh": {
+  "ten": "Project: A Complete Technical Profile",
+  "moTa": "You have a public technical profile ready to send."
+ },
+ "2 · GitHub và portfolio › Kiểm tra chặng: GitHub & portfolio": {
+  "ten": "Stage Check: GitHub and Portfolio",
+  "moTa": "You know which parts of \"GitHub and Portfolio\" you have mastered and which to revisit."
+ },
+ "3 · Viết và chia sẻ › Học công khai": {
+  "ten": "Learn in Public",
+  "moTa": "You can turn what you just learned into notes that help others."
+ },
+ "3 · Viết và chia sẻ › Viết bài kỹ thuật đáng đọc": {
+  "ten": "Technical Articles",
+  "moTa": "You can write technical articles with data that readers can follow."
+ },
+ "3 · Viết và chia sẻ › LinkedIn không sáo rỗng": {
+  "ten": "LinkedIn Without the Buzzwords",
+  "moTa": "You have a clear LinkedIn profile and know how to connect politely."
+ },
+ "3 · Viết và chia sẻ › Bản quyền và ghi nguồn": {
+  "ten": "Copyright and Credit",
+  "moTa": "You use other people's content within its license."
+ },
+ "3 · Viết và chia sẻ › Chọn một kênh chính": {
+  "ten": "Pick One Main Channel",
+  "moTa": "You have one main channel and can reuse content on others."
+ },
+ "3 · Viết và chia sẻ › Kể bằng tiếng Anh khi đã sẵn sàng": {
+  "ten": "Share in English When Ready",
+  "moTa": "You can write short technical notes in English."
+ },
+ "3 · Viết và chia sẻ › Dự án: tám tuần, tám bài": {
+  "ten": "Project: Eight Weeks, Eight Posts",
+  "moTa": "You have a writing habit and a real body of posts."
+ },
+ "3 · Viết và chia sẻ › Kiểm tra chặng: Viết & chia sẻ": {
+  "ten": "Stage Check: Writing and Sharing",
+  "moTa": "You know which parts of \"Writing and Sharing\" you have mastered and which to revisit."
+ },
+ "4 · Video và nói trước đám đông › Quay video đầu tiên bằng điện thoại": {
+  "ten": "Your First Phone Video",
+  "moTa": "You can film a short, clearly audible video with one idea."
+ },
+ "4 · Video và nói trước đám đông › Quay màn hình và hướng dẫn": {
+  "ten": "Screencasts and Tutorials",
+  "moTa": "You can make clear tutorials without exposing private information."
+ },
+ "4 · Video và nói trước đám đông › Nói trước nhóm nhỏ": {
+  "ten": "Speaking to a Small Group",
+  "moTa": "You can speak for five minutes to a small group, on time and to the point."
+ },
+ "4 · Video và nói trước đám đông › Tham gia và tổ chức cộng đồng": {
+  "ten": "Community and Meetups",
+  "moTa": "You have a small network of people who know your work."
+ },
+ "4 · Video và nói trước đám đông › Dự án: một buổi chia sẻ thật": {
+  "ten": "Project: Give a Real Talk",
+  "moTa": "You have a finished talk and content you can reuse."
+ },
+ "4 · Video và nói trước đám đông › Kiểm tra chặng: Video & nói trước người": {
+  "ten": "Stage Check: Video and Public Speaking",
+  "moTa": "You know which parts of \"Video and Public Speaking\" you have mastered and which to revisit."
+ },
+ "5 · Giữ được lâu dài › Nhịp làm bền": {
+  "ten": "A Sustainable Rhythm",
+  "moTa": "You have a sharing schedule that fits your studies and health."
+ },
+ "5 · Giữ được lâu dài › Người hướng dẫn và giúp lại người sau": {
+  "ten": "Mentors and Paying It Forward",
+  "moTa": "You know how to ask for advice well and pay it forward."
+ },
+ "5 · Giữ được lâu dài › Đọc phản hồi, không đuổi số": {
+  "ten": "Feedback Over Vanity Metrics",
+  "moTa": "You use feedback to improve without being led by vanity metrics."
+ },
+ "5 · Giữ được lâu dài › Dự án cuối: hồ sơ công khai sau sáu tháng": {
+  "ten": "Capstone: Your Six-Month Body of Work",
+  "moTa": "You have a public body of work that shows who you are and what you can do."
+ },
+ "5 · Giữ được lâu dài › Kiểm tra chặng: Giữ lâu dài": {
+  "ten": "Stage Check: Keeping It Going",
+  "moTa": "You know which parts of \"Keeping It Going\" you have mastered and which to revisit."
+ }
+}

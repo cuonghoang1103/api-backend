@@ -1,0 +1,896 @@
+{
+ "_chang": {
+  "1 · Nền: bạn muốn được nhớ vì điều gì": {
+   "tenNgan": "Định vị bản thân"
+  },
+  "2 · GitHub và portfolio": {
+   "tenNgan": "GitHub & portfolio"
+  },
+  "3 · Viết và chia sẻ": {
+   "tenNgan": "Viết & chia sẻ"
+  },
+  "4 · Video và nói trước đám đông": {
+   "tenNgan": "Video & nói trước người"
+  },
+  "5 · Giữ được lâu dài": {
+   "tenNgan": "Giữ lâu dài"
+  }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Thương hiệu cá nhân là gì và không là gì": {
+  "body": "**Vì sao cần:** Đó là điều người khác nói về công việc của bạn khi bạn không có mặt. Bạn không tạo ra nó bằng khẩu hiệu.\n\n### Ý chính\n\n- Làm việc tốt, kể lại rõ, đều đặn\n- Trung thực về mức độ: đang học thì nói đang học\n- Lợi ích thật: việc làm, cộng tác, người góp ý\n\n### Lỗi hay gặp\n\n- Tự gọi mình là chuyên gia\n- Khoe số người theo dõi\n\n### Làm ngay (25 phút)\n\nHỏi 3 người từng làm việc với bạn: \"Bạn nhớ mình làm tốt việc gì?\". Ghi nguyên văn.\n\n**Đạt khi:** Có 3 câu trả lời và một điểm chung hoặc một điều bất ngờ.\n\n### Tự kiểm tra\n\n1. Bạn muốn được nhớ vì điều gì sau một năm?\n2. Bằng chứng hiện có là gì?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-4-thuong-hieu-ca-nhan",
+    "ten": "1.4 — Thương hiệu cá nhân: trụ cột, nhận diện, và website làm trung tâm",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-3-hoc",
+    "ten": "3.3 — Học hỏi và phát triển: em học công nghệ mới thế nào, và dùng AI một cách trung thực",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Biết người khác đang nhớ mình vì điều gì."
+  }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Chọn một góc hẹp": {
+  "body": "**Vì sao cần:** \"Lập trình viên\" thì có hàng triệu. \"Người kể lại sự cố triển khai của đồ án sinh viên\" thì ít hơn nhiều.\n\n### Ý chính\n\n- Giao của: việc đang làm, điều thích, điều người khác cần\n- Đủ hẹp để nhớ, đủ rộng để làm một năm\n- Đổi được, không cần đúng ngay\n\n### Lỗi hay gặp\n\n- Viết về mọi công nghệ mới ra\n\n### Làm ngay (30 phút)\n\nViết 3 câu dạng \"Mình giúp [ai] làm [việc gì] bằng cách [kể lại điều gì]\". Chọn một câu dùng trong 3 tháng.\n\n**Đạt khi:** Liệt kê được 15 chủ đề nhỏ thuộc góc đó trong 10 phút.\n\n### Tự kiểm tra\n\n1. Ai sẽ đọc thứ này?\n2. Bạn có việc thật nào để kể?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-3-chon-ngach-khan-gia",
+    "ten": "1.3 — Chọn ngách và một người xem có thật",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-3-tru-cot-lich-dang",
+    "ten": "2.3 — Trụ cột, series và một nhịp đăng giữ được",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có góc nội dung và danh sách chủ đề cho ba tháng.",
+   "canTruoc": [
+    "1 · Nền: bạn muốn được nhớ vì điều gì › Thương hiệu cá nhân là gì và không là gì"
+   ]
+  }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › An toàn và ranh giới khi công khai": {
+  "body": "**Vì sao cần:** Thứ đã lên mạng rất khó gỡ hết. Đặt ranh giới trước khi đăng.\n\n### Ý chính\n\n- Không đăng địa chỉ, lịch trình, giấy tờ, ảnh người khác khi chưa hỏi\n- Không kể bí mật công ty, khách hàng\n- Hai lớp xác thực cho mọi tài khoản\n- Biết cách chặn, báo cáo, và nghỉ\n\n### Lỗi hay gặp\n\n- Chụp màn hình có khoá bí mật hoặc tên khách\n\n### Làm ngay (30 phút)\n\nSoát 20 bài gần nhất và ảnh đại diện của bạn, gỡ thứ lộ thông tin riêng, bật hai lớp cho 3 tài khoản chính.\n\n**Đạt khi:** Tìm tên bạn trên Google ở cửa sổ ẩn danh không thấy thông tin bạn không muốn lộ.\n\n### Tự kiểm tra\n\n1. Thông tin nào của bạn đang công khai?\n2. Bạn xử lý bình luận ác ý thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-1-nda",
+    "ten": "10.1 — NDA và những gì được nói: mạng xã hội, CV, GitHub, phỏng vấn",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-5-tai-khoan",
+    "ten": "10.5 — Vệ sinh tài khoản cá nhân: trình quản lý mật khẩu, 2FA, SSH key, token phạm vi hẹp",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-8-lab",
+    "ten": "10.8 — Lab: Tự kiểm tra an ninh cá nhân",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-3-1",
+    "ten": "3.1 — Quyền riêng tư là gì và vì sao quan trọng",
+    "nguon": "Law and Ethics in Digital Technology · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có ranh giới rõ và tài khoản an toàn trước khi xuất hiện nhiều hơn."
+  }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Dự án: trang giới thiệu một câu": {
+  "body": "**Vì sao cần:** Mọi nơi nói cùng một điều thì người ta mới nhớ.\n\n### Ý chính\n\n- Một câu, một ảnh rõ mặt hoặc hình đại diện thống nhất, một liên kết\n- Dùng chung cho GitHub, LinkedIn, trang cá nhân\n\n### Lỗi hay gặp\n\n- Mỗi nơi một nghề khác nhau\n\n### Làm ngay (45 phút)\n\nViết một câu giới thiệu dưới 20 chữ, đặt ở 3 nơi, liên kết chúng với nhau.\n\n**Đạt khi:** Người lạ vào từ nơi nào cũng tìm được hai nơi còn lại.\n\n### Tự kiểm tra\n\n1. Câu đó có nói bạn làm được gì không?\n2. Chữ nào ai cũng dùng được thì bỏ?\n\n### Biết khi nào là đủ\n\nBa người lạ đọc phần giới thiệu và nói đúng bạn làm gì. Chưa cần logo hay bộ nhận diện.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-4-thuong-hieu-ca-nhan",
+    "ten": "1.4 — Thương hiệu cá nhân: trụ cột, nhận diện, và website làm trung tâm",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
+    "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có nhận diện thống nhất trên các kênh chính.",
+   "canTruoc": [
+    "1 · Nền: bạn muốn được nhớ vì điều gì › Chọn một góc hẹp",
+    "1 · Nền: bạn muốn được nhớ vì điều gì › An toàn và ranh giới khi công khai"
+   ]
+  }
+ },
+ "2 · GitHub và portfolio › Hồ sơ GitHub dễ đọc": {
+  "body": "**Vì sao cần:** Đây là nơi người tuyển kỹ thuật mở đầu tiên.\n\n### Ý chính\n\n- README hồ sơ ngắn, ghim 3 đến 6 repo tốt nhất\n- Repo dang dở thì để riêng tư hoặc ghi rõ\n- Lịch commit xanh không phải mục tiêu\n\n### Lỗi hay gặp\n\n- Ghim 6 repo chép từ hướng dẫn\n\n### Làm ngay (45 phút)\n\nDọn hồ sơ: ghim lại, viết README hồ sơ 10 dòng, sửa mô tả từng repo thành một câu.\n\n**Đạt khi:** Người lạ tìm được dự án tốt nhất của bạn trong 15 giây.\n\n### Tự kiểm tra\n\n1. Repo nào bạn không muốn bị hỏi tới?\n2. Repo nào thể hiện đúng góc bạn chọn?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
+    "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-3-github",
+    "ten": "1.3 — GitHub và portfolio làm chỗ dựa cho CV: kho ghim, README, lịch sử sạch",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-1-readme",
+    "ten": "5.1 — README giúp người khác chạy được ngay",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có hồ sơ GitHub gọn, dẫn thẳng tới việc tốt nhất."
+  }
+ },
+ "2 · GitHub và portfolio › Kể dự án như một câu chuyện": {
+  "body": "**Vì sao cần:** Ảnh chụp màn hình không nói bạn nghĩ thế nào. Bài kể dự án thì có.\n\n### Ý chính\n\n- Vấn đề, ràng buộc, lựa chọn, kết quả có số, điều sẽ làm khác\n- Nói rõ phần mình làm trong dự án nhóm\n- Sơ đồ nhỏ và liên kết chạy thật\n\n### Lỗi hay gặp\n\n- Liệt kê công nghệ thay cho kết quả\n\n### Làm ngay (90 phút)\n\nViết bài 500 đến 700 chữ về dự án tốt nhất theo khung trên.\n\n**Đạt khi:** Người đọc hỏi lại được một câu về quyết định kỹ thuật của bạn.\n\n### Tự kiểm tra\n\n1. Con số nào chứng minh kết quả?\n2. Bạn đã sai ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-2-adr",
+    "ten": "5.2 — Ghi quyết định kiến trúc (ADR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-11-3-cau-chuyen",
+    "ten": "11.3 — Kể câu chuyện pipeline của bạn: repo hồ sơ và phần trình bày hai phút",
+    "nguon": "Jenkins & GitLab CI · Chương 11",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Viết được bài kể dự án có quyết định và kết quả."
+  }
+ },
+ "2 · GitHub và portfolio › Trang portfolio nhanh và đơn giản": {
+  "body": "**Vì sao cần:** Trang của bạn là nơi duy nhất bạn kiểm soát hoàn toàn.\n\n### Ý chính\n\n- Trang chủ một màn hình: là ai, làm gì, 3 dự án, liên hệ\n- Tải nhanh, đọc được trên điện thoại, dùng được bằng bàn phím\n- Tên miền riêng nếu có điều kiện, không bắt buộc\n\n### Lỗi hay gặp\n\n- Hiệu ứng nặng che mất nội dung\n- Thanh phần trăm kỹ năng\n\n### Làm ngay (180 phút)\n\nDựng trang bằng công nghệ bạn thạo, triển khai lên GitHub Pages hoặc dịch vụ miễn phí.\n\n**Đạt khi:** Đọc được nội dung chính khi tắt JavaScript; người lạ tìm ra cách liên hệ trong 10 giây.\n\n### Tự kiểm tra\n\n1. Phần nào người xem bỏ qua?\n2. Trang nặng bao nhiêu?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-2-github-pages",
+    "ten": "15.2 — GitHub Pages: xuất bản portfolio React/Vite",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-14-3-deploy",
+    "ten": "14.3 — Đưa lên hosting",
+    "nguon": "Nền tảng Lập trình Web · Chương 14",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-3-5-responsive",
+    "ten": "3.5 — Thiết kế responsive: một trang, mọi màn hình",
+    "nguon": "Nền tảng Lập trình Web · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-2-5-tables-media-a11y",
+    "ten": "2.5 — Bảng, media và khả năng tiếp cận",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Có portfolio riêng, nhanh, dễ liên hệ.",
+   "canTruoc": [
+    "2 · GitHub và portfolio › Kể dự án như một câu chuyện"
+   ]
+  }
+ },
+ "2 · GitHub và portfolio › Đóng góp mã nguồn mở": {
+  "body": "**Vì sao cần:** Một PR được gộp vào dự án người khác là lời giới thiệu có chữ ký.\n\n### Ý chính\n\n- Bắt đầu từ dự án bạn đang dùng\n- Đọc hướng dẫn góp code, sửa tài liệu hoặc lỗi nhỏ trước\n- Kiên nhẫn và lịch sự khi chờ review\n\n### Lỗi hay gặp\n\n- Gửi PR sửa một dấu phẩy để lấy số\n- Gửi PR do AI viết mà không hiểu\n\n### Làm ngay (120 phút)\n\nTìm một issue phù hợp, bình luận xin nhận, gửi một PR nhỏ có mô tả rõ.\n\n**Đạt khi:** PR được phản hồi. Bị từ chối kèm lý do vẫn là đạt.\n\n### Tự kiểm tra\n\n1. Dự án yêu cầu test thế nào?\n2. Bạn học được gì từ review?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-4-dong-gop-ma-nguon-mo",
+    "ten": "15.4 — Đóng góp mã nguồn mở lần đầu",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-5-4-fork-upstream",
+    "ten": "5.4 — Fork và upstream: đóng góp cho dự án của người khác",
+    "nguon": "Git & GitHub · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-2-pr",
+    "ten": "3.2 — Mô tả pull request: tóm tắt, vì sao, đã kiểm thế nào, ảnh chụp, rủi ro",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Đóng góp được vào một dự án mã nguồn mở đúng quy trình."
+  }
+ },
+ "2 · GitHub và portfolio › Dự án: hồ sơ kỹ thuật hoàn chỉnh": {
+  "body": "**Vì sao cần:** Gom lại thành một bộ mà bạn dám gửi cho bất kỳ ai.\n\n### Ý chính\n\n- GitHub, portfolio, một bài kể dự án, một PR bên ngoài\n- Nhờ 3 người xem và ghi chỗ khó hiểu\n- Sửa rồi đóng băng 3 tháng\n\n### Lỗi hay gặp\n\n- Sửa giao diện mãi không công bố\n\n### Làm ngay (240 phút)\n\nHoàn thiện bộ hồ sơ, gửi cho 3 người đi làm và xin một điều cần sửa nhất.\n\n**Đạt khi:** Đã sửa ít nhất 3 góp ý và gửi được liên kết mà không phải giải thích thêm.\n\n### Tự kiểm tra\n\n1. Góp ý nào lặp lại?\n2. Bạn bỏ dự án nào đi?\n\n### Biết khi nào là đủ\n\nKhi ai đó hỏi \"bạn làm được gì\", bạn gửi một liên kết là đủ.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-2-ho-so",
+    "ten": "10.2 — Sản phẩm D1–D3: CV, GitHub và LinkedIn, soát từng dòng",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-3-github",
+    "ten": "1.3 — GitHub và portfolio làm chỗ dựa cho CV: kho ghim, README, lịch sử sạch",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ hồ sơ kỹ thuật công khai sẵn sàng gửi đi.",
+   "canTruoc": [
+    "2 · GitHub và portfolio › Hồ sơ GitHub dễ đọc",
+    "2 · GitHub và portfolio › Trang portfolio nhanh và đơn giản",
+    "2 · GitHub và portfolio › Đóng góp mã nguồn mở"
+   ]
+  }
+ },
+ "3 · Viết và chia sẻ › Học công khai": {
+  "body": "**Vì sao cần:** Ghi lại điều vừa học giúp chính bạn nhớ, và giúp người đi sau một bước.\n\n### Ý chính\n\n- Viết cho bạn của tháng trước\n- Ngắn, một ý, có ví dụ chạy được\n- Sai thì sửa công khai, không xoá im lặng\n\n### Lỗi hay gặp\n\n- Đợi giỏi rồi mới viết\n\n### Làm ngay (30 phút)\n\nViết một ghi chú 150 đến 250 chữ về một lỗi bạn vừa sửa: triệu chứng, nguyên nhân, cách sửa.\n\n**Đạt khi:** Người gặp cùng lỗi làm theo được.\n\n### Tự kiểm tra\n\n1. Bạn đã kiểm lại điều mình viết chưa?\n2. Có điều gì chưa chắc cần ghi rõ?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-4-keep-learning",
+    "ten": "10.4 — Cách tiếp tục học",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-2-ghi-lai-ban-sua",
+    "ten": "11.2 — Ghi lại bản sửa: nguyên nhân gốc, thay đổi, test chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-1-nguon-y-tuong",
+    "ten": "2.1 — Ý tưởng thật sự đến từ đâu",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Biến điều vừa học thành ghi chú có ích cho người khác."
+  }
+ },
+ "3 · Viết và chia sẻ › Viết bài kỹ thuật đáng đọc": {
+  "body": "**Vì sao cần:** Một bài có số đo thật được tìm thấy nhiều năm sau.\n\n### Ý chính\n\n- Tiêu đề nói rõ kết quả\n- Đoạn đầu trả lời luôn\n- Code chạy được, có phiên bản, có nguồn\n- Đọc to để bắt câu lủng củng\n\n### Lỗi hay gặp\n\n- Dịch bài người khác mà không ghi nguồn\n- Đăng bản AI viết nguyên văn\n\n### Làm ngay (120 phút)\n\nViết một bài 800 đến 1.200 chữ về vấn đề bạn đã tự giải, có số trước và sau.\n\n**Đạt khi:** Một người trong nghề đọc và không tìm ra lỗi kỹ thuật lớn.\n\n### Tự kiểm tra\n\n1. Người đọc làm được gì sau khi đọc?\n2. Đoạn nào chỉ để khoe?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-3-rfc",
+    "ten": "5.3 — Tài liệu thiết kế và RFC",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-1-tai-lieu",
+    "ten": "1.1 — Đọc tài liệu: cấu trúc, đọc lướt, tutorial và reference",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/writing-3-bottom-line-up-front-choose-the-first-sentence",
+    "ten": "Kết luận đặt lên đầu",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Viết được bài kỹ thuật có số liệu và làm theo được.",
+   "canTruoc": [
+    "3 · Viết và chia sẻ › Học công khai"
+   ]
+  }
+ },
+ "3 · Viết và chia sẻ › LinkedIn không sáo rỗng": {
+  "body": "**Vì sao cần:** Người tuyển tìm ở đây. Hồ sơ rõ ràng quan trọng hơn đăng bài mỗi ngày.\n\n### Ý chính\n\n- Dòng tiêu đề nói việc bạn làm được\n- Mô tả dự án có kết quả\n- Kết nối kèm lời nhắn thật\n- Bình luận có ích trước khi đăng bài\n\n### Lỗi hay gặp\n\n- Bài kể khổ có mười dòng xuống hàng\n- Nhận kỹ năng mình chưa làm\n\n### Làm ngay (60 phút)\n\nViết lại tiêu đề và phần giới thiệu, thêm 2 dự án, gửi 5 lời kết nối có lý do.\n\n**Đạt khi:** Ít nhất 2 người trả lời, hồ sơ khớp với CV.\n\n### Tự kiểm tra\n\n1. Từ khoá nào người tuyển dùng để tìm bạn?\n2. Lời nhắn của bạn nói gì về họ?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-4-linkedin",
+    "ten": "1.4 — LinkedIn cho sinh viên: hồ sơ recruiter tìm thấy, kết nối, và xin giới thiệu nội bộ",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-5-chat",
+    "ten": "4.5 — Tin nhắn Slack/Teams tự đủ ý, và phép lịch sự khi làm bất đồng bộ",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có hồ sơ LinkedIn rõ và biết kết nối tử tế."
+  }
+ },
+ "3 · Viết và chia sẻ › Bản quyền và ghi nguồn": {
+  "body": "**Vì sao cần:** Dùng ảnh, nhạc, code của người khác mà không phép có thể bị gỡ hoặc kiện, và mất uy tín.\n\n### Ý chính\n\n- Kiểm giấy phép trước khi dùng\n- Creative Commons có nhiều loại, đọc điều kiện\n- Ghi nguồn không thay thế cho xin phép\n\n### Lỗi hay gặp\n\n- \"Ảnh trên Google là miễn phí\"\n\n### Làm ngay (30 phút)\n\nSoát 5 ảnh hoặc đoạn code bạn từng đăng: của ai, giấy phép gì, đã làm đúng điều kiện chưa.\n\n**Đạt khi:** Mỗi mục có kết luận: giữ, thêm ghi nguồn, hoặc thay.\n\n### Tự kiểm tra\n\n1. CC BY và CC BY-NC khác nhau thế nào?\n2. Code không có tệp LICENSE thì được dùng không?\n\n> Luật Sở hữu trí tuệ được sửa đổi bởi Luật 131/2025/QH15, hiệu lực từ 01/4/2026. Trường hợp tranh chấp hãy hỏi luật sư.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-24-4-ban-quyen-luat-choi",
+    "ten": "24.4 — Bản quyền & luật chơi",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 24",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-7-1",
+    "ten": "7.1 — Kiến thức bản quyền cho creator và thương hiệu",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/epl201-ethics-privacy-legal-issues-in-imc/learn?lessonSlug=epl201-ts-7-3",
+    "ten": "7.3 — Giấy phép, Creative Commons và nội dung do người dùng tạo",
+    "nguon": "Ethics, Privacy & Legal Issues in IMC · Chương 7",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "EPL201"
+   },
+   {
+    "href": "/courses/ite304-law-and-ethics-in-digital-technology/learn?lessonSlug=ite304-ts-5-4",
+    "ten": "5.4 — Giấy phép phần mềm và mã nguồn mở",
+    "nguon": "Law and Ethics in Digital Technology · Chương 5",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "ITE304"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Dùng nội dung của người khác đúng giấy phép."
+  }
+ },
+ "3 · Viết và chia sẻ › Chọn một kênh chính": {
+  "body": "**Vì sao cần:** Có mặt ở sáu nơi thì nơi nào cũng nửa vời. Một kênh chính, các kênh khác dẫn về.\n\n### Ý chính\n\n- Chọn theo người bạn muốn gặp và cách bạn thích kể: chữ, hình, nói\n- Trang riêng của bạn luôn là bản gốc\n- Dùng lại nội dung, không chép y nguyên\n\n### Lỗi hay gặp\n\n- Mở kênh mới mỗi khi chán kênh cũ\n\n### Làm ngay (25 phút)\n\nSo 4 kênh theo ba tiêu chí: người xem, sức bạn bỏ ra mỗi tuần, thời gian nội dung còn được tìm thấy. Chọn một cho 3 tháng.\n\n**Đạt khi:** Nói được lý do chọn và lý do bỏ ba kênh còn lại.\n\n### Tự kiểm tra\n\n1. Ba tháng tới bạn sẽ không làm kênh nào?\n2. Nội dung gốc của bạn nằm ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-1-bon-nen-tang",
+    "ten": "1.1 — Bốn nền tảng, bốn luật chơi",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-4-tai-su-dung-noi-dung",
+    "ten": "2.4 — Một video, năm mảnh nội dung",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/dme201c-digital-marketing-and-e-commerce/learn?lessonSlug=dme201c-ts-4-2",
+    "ten": "4.2 — Marketing mạng xã hội",
+    "nguon": "Digital Marketing and E-commerce · Chương 4",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "DME201c"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Có một kênh chính và biết dùng lại nội dung cho kênh khác."
+  }
+ },
+ "3 · Viết và chia sẻ › Kể bằng tiếng Anh khi đã sẵn sàng": {
+  "body": "**Vì sao cần:** Bài kỹ thuật tiếng Anh đơn giản mở thêm người đọc và cơ hội làm với đội nước ngoài.\n\n### Ý chính\n\n- Bắt đầu bằng README và mô tả PR\n- Viết câu ngắn, nhờ công cụ sửa, tự hiểu vì sao sửa\n- Không dịch từng chữ\n\n### Lỗi hay gặp\n\n- Đợi tiếng Anh hoàn hảo\n\n### Làm ngay (60 phút)\n\nViết lại một ghi chú 150 chữ của bạn bằng tiếng Anh đơn giản và nhờ một người đọc.\n\n**Đạt khi:** Người không biết tiếng Việt hiểu đúng ý chính.\n\n### Tự kiểm tra\n\n1. Câu nào phải viết lại vì dịch từng chữ?\n2. Từ kỹ thuật nào nên giữ nguyên?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-1-commit",
+    "ten": "3.1 — Commit message: thể mệnh lệnh, quy tắc 50/72, Conventional Commits",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-7-3-mau-cau",
+    "ten": "7.3 — 100 mẫu câu cho tình huống làm việc hằng ngày",
+    "nguon": "Technical English at Work · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-23-2-kich-ban-tieng-anh",
+    "ten": "23.2 — Viết kịch bản tiếng Anh trước khi giỏi",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 23",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-23-1-chien-luoc-song-ngu",
+    "ten": "23.1 — Chiến lược song ngữ: một kênh hay hai kênh",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 23",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": false,
+   "lamDuoc": "Viết được ghi chú kỹ thuật ngắn bằng tiếng Anh.",
+   "canTruoc": [
+    "3 · Viết và chia sẻ › Học công khai"
+   ]
+  }
+ },
+ "3 · Viết và chia sẻ › Dự án: tám tuần, tám bài": {
+  "body": "**Vì sao cần:** Đều đặn tám tuần đủ để bạn biết mình thích kể gì và người ta cần gì.\n\n### Ý chính\n\n- Một bài mỗi tuần, dài ngắn tuỳ ý\n- Kho ý tưởng lấy từ việc đang làm\n- Cuối kỳ gom bài tốt nhất vào portfolio\n\n### Lỗi hay gặp\n\n- Đăng 5 bài tuần đầu rồi dừng\n\n### Làm ngay (960 phút)\n\nViết và đăng 8 bài theo góc đã chọn, ghi mỗi bài một câu phản hồi đáng nhớ.\n\n**Đạt khi:** Đủ 8 bài, có ít nhất một phản hồi từ người lạ.\n\n### Tự kiểm tra\n\n1. Bài nào dễ viết nhất?\n2. Bài nào được hỏi nhiều nhất?\n\n### Biết khi nào là đủ\n\nCó người lạ nhắn cảm ơn hoặc hỏi tiếp vì một bài bạn viết.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-3-tru-cot-lich-dang",
+    "ten": "2.3 — Trụ cột, series và một nhịp đăng giữ được",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-2-vong-lap-cai-tien",
+    "ten": "26.2 — Vòng lặp cải tiến hằng tuần",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 960,
+   "batBuoc": true,
+   "lamDuoc": "Có thói quen viết và một tập bài thật.",
+   "canTruoc": [
+    "3 · Viết và chia sẻ › Viết bài kỹ thuật đáng đọc",
+    "3 · Viết và chia sẻ › Bản quyền và ghi nguồn"
+   ]
+  }
+ },
+ "4 · Video và nói trước đám đông › Quay video đầu tiên bằng điện thoại": {
+  "body": "**Vì sao cần:** Thiết bị không phải rào cản. Tiếng rõ quan trọng hơn hình đẹp.\n\n### Ý chính\n\n- Ngồi cạnh cửa sổ, đặt máy ngang mắt\n- Micro gần miệng hoặc phòng ít vang\n- Nói theo 3 ý, không đọc nguyên văn\n\n### Lỗi hay gặp\n\n- Mua máy trước khi quay\n- Quay lại 30 lần cho hoàn hảo\n\n### Làm ngay (90 phút)\n\nQuay 60 giây giải thích một khái niệm bạn vừa học, xem lại, quay lần hai rồi dừng.\n\n**Đạt khi:** Nghe rõ từng chữ bằng loa điện thoại, một ý duy nhất.\n\n### Tự kiểm tra\n\n1. Bạn dùng từ đệm nào nhiều nhất?\n2. Ý chính nằm ở giây thứ mấy?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-03-4-len-hinh-tu-nhien",
+    "ten": "3.4 — Lên hình tự nhiên: teleprompter, ánh mắt, năng lượng",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-08-2-anh-sang-tu-nhien",
+    "ten": "8.2 — Ánh sáng tự nhiên: cửa sổ và nắng trưa Việt Nam",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-09-1-am-thanh-quan-trong",
+    "ten": "9.1 — Vì sao âm thanh quan trọng hơn hình",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-00-2-do-nghe-cua-ban",
+    "ten": "0.2 — Đồ nghề của bạn, và mỗi máy nên làm việc gì",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Mục 0",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Quay được video ngắn nghe rõ, một ý."
+  }
+ },
+ "4 · Video và nói trước đám đông › Quay màn hình và hướng dẫn": {
+  "body": "**Vì sao cần:** Đây là loại video lập trình viên làm tốt nhất: cho xem code đang chạy.\n\n### Ý chính\n\n- Chữ to, ẩn thông báo, ẩn khoá bí mật\n- Chuẩn bị sẵn trạng thái, cắt đoạn chờ\n- Kết quả trước, cách làm sau\n\n### Lỗi hay gặp\n\n- Gõ sai 5 phút không cắt\n- Lộ token trên màn hình\n\n### Làm ngay (120 phút)\n\nQuay hướng dẫn 3 đến 5 phút cho một việc nhỏ, có phụ đề.\n\n**Đạt khi:** Một người làm theo thành công mà không hỏi.\n\n### Tự kiểm tra\n\n1. Bạn đã che thông tin nào?\n2. Đoạn nào nên cắt?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-22-1-thiet-ke-bai-giang",
+    "ten": "22.1 — Thiết kế bài giảng: nguyên lý của Mayer và độ dài video",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 22",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-22-2-quay-man-hinh",
+    "ten": "22.2 — Quay màn hình chuẩn: OBS, macOS và một bàn làm việc gọn",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 22",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-16-3-phu-de",
+    "ten": "16.3 — Phụ đề: SRT, cứng/mềm, vùng an toàn",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 16",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-12-2-cat-dung-co-ban",
+    "ten": "12.2 — Cắt dựng: split, jump cut, B-roll, keyframe",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 12",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Làm được video hướng dẫn rõ ràng, an toàn thông tin.",
+   "canTruoc": [
+    "4 · Video và nói trước đám đông › Quay video đầu tiên bằng điện thoại"
+   ]
+  }
+ },
+ "4 · Video và nói trước đám đông › Nói trước nhóm nhỏ": {
+  "body": "**Vì sao cần:** Bắt đầu với 5 người quen, không phải 500 người lạ.\n\n### Ý chính\n\n- Một thông điệp, ba ý, một ví dụ\n- Tập đứng, nói ra tiếng, có bấm giờ\n- Chuẩn bị 3 câu hỏi khó nhất\n\n### Lỗi hay gặp\n\n- Chép chữ lên slide để đọc\n\n### Làm ngay (60 phút)\n\nNói 5 phút cho nhóm học về một lỗi bạn đã sửa. Nhờ một người ghi nhận xét.\n\n**Đạt khi:** Đúng giờ và người nghe nói lại được thông điệp chính.\n\n### Tự kiểm tra\n\n1. Lúc nào người nghe mất tập trung?\n2. Câu hỏi nào bạn chưa trả lời được?",
+  "lessons": [
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-5-1-thuyet-trinh",
+    "ten": "5.1 — Trình bày có sức nặng",
+    "nguon": "Communication and In-Group Working Skills · Chương 5",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-b4-l14-phi-ngon-ngu",
+    "ten": "B4.1 — Trình bày phi ngôn ngữ (23 slide)",
+    "nguon": "Communication and In-Group Working Skills · Buổi 4",
+    "kieu": "slide",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/talk-2-pick-the-strongest-opening-line",
+    "ten": "Chọn câu mở đầu mạnh",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Nói được 5 phút trước nhóm nhỏ, đúng giờ, rõ ý."
+  }
+ },
+ "4 · Video và nói trước đám đông › Tham gia và tổ chức cộng đồng": {
+  "body": "**Vì sao cần:** Cơ hội tốt thường đến từ người đã thấy bạn làm việc.\n\n### Ý chính\n\n- Đi nghe, đặt một câu hỏi, chào một người\n- Nhận việc nhỏ của ban tổ chức\n- Đăng ký nói chủ đề nhỏ mình làm thật\n\n### Lỗi hay gặp\n\n- Chỉ đi để phát CV\n\n### Làm ngay (90 phút)\n\nTham gia một buổi của CLB trường hoặc cộng đồng kỹ thuật, nói chuyện với 2 người và nhắn lại hôm sau.\n\n**Đạt khi:** Có một cuộc trò chuyện tiếp diễn sau sự kiện.\n\n### Tự kiểm tra\n\n1. Bạn giúp được gì cho nhóm đó?\n2. Chủ đề nào bạn nói được 10 phút?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-4-tu-xa",
+    "ten": "6.4 — Giao tiếp từ xa và bất đồng bộ",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-2-1-giao-tiep",
+    "ten": "2.1 — Lời, phi lời & lắng nghe",
+    "nguon": "Communication and In-Group Working Skills · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SSG104"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có mạng lưới nhỏ những người biết việc bạn làm."
+  }
+ },
+ "4 · Video và nói trước đám đông › Dự án: một buổi chia sẻ thật": {
+  "body": "**Vì sao cần:** Nội dung một buổi nói dùng lại được thành bài viết, video và slide.\n\n### Ý chính\n\n- 10 đến 15 phút, có demo và phương án khi demo hỏng\n- Tập trước 3 người\n- Ghi hình, viết lại thành bài\n\n### Lỗi hay gặp\n\n- Làm slide trước khi biết thông điệp\n\n### Làm ngay (480 phút)\n\nNói ở lớp, CLB hoặc họp nhóm trực tuyến, rồi đăng slide và bài viết.\n\n**Đạt khi:** Có bản ghi, ít nhất 3 câu hỏi từ người nghe và một bài viết rút ra.\n\n### Tự kiểm tra\n\n1. Câu hỏi nào cho bạn chủ đề tiếp theo?\n2. Lần sau bạn cắt phần nào?\n\n### Biết khi nào là đủ\n\nCó người mời bạn nói hoặc viết lần nữa.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-4-tai-su-dung-noi-dung",
+    "ten": "2.4 — Một video, năm mảnh nội dung",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/talk-4-close-strongly-and-handle-the-clock",
+    "ten": "Kết mạnh và giữ giờ",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Có một buổi nói hoàn chỉnh và nội dung dùng lại nhiều nơi.",
+   "canTruoc": [
+    "4 · Video và nói trước đám đông › Nói trước nhóm nhỏ",
+    "4 · Video và nói trước đám đông › Quay màn hình và hướng dẫn"
+   ]
+  }
+ },
+ "5 · Giữ được lâu dài › Nhịp làm bền": {
+  "body": "**Vì sao cần:** Người ta nhớ người đều đặn, không nhớ người bùng nổ một tháng.\n\n### Ý chính\n\n- Lịch nhỏ hơn sức của bạn\n- Làm sẵn hai bài dự phòng\n- Có tuần nghỉ, báo trước\n\n### Lỗi hay gặp\n\n- Đăng mỗi ngày rồi kiệt sức trước kỳ thi\n\n### Làm ngay (30 phút)\n\nLập lịch 12 tuần có 2 tuần nghỉ, gắn với lịch thi và đồ án.\n\n**Đạt khi:** Lịch tốn không quá 3 giờ mỗi tuần.\n\n### Tự kiểm tra\n\n1. Tuần nào bạn chắc chắn bận?\n2. Việc gì gom làm một lần được?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-2-vong-lap-cai-tien",
+    "ten": "26.2 — Vòng lặp cải tiến hằng tuần",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-3-tru-cot-lich-dang",
+    "ten": "2.3 — Trụ cột, series và một nhịp đăng giữ được",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-21-4-vlog-hoc-tap-thuong-hieu",
+    "ten": "21.4 — Vlog học tập & xây thương hiệu",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 21",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có lịch chia sẻ hợp với việc học và sức khoẻ."
+  }
+ },
+ "5 · Giữ được lâu dài › Người hướng dẫn và giúp lại người sau": {
+  "body": "**Vì sao cần:** Một người đi trước chỉ cho bạn chỗ sắp vấp. Giúp người đi sau khiến bạn hiểu kỹ hơn.\n\n### Ý chính\n\n- Xin lời khuyên cho một câu hỏi cụ thể, không xin \"làm mentor\"\n- Báo lại kết quả sau khi làm theo\n- Trả lời một câu hỏi của người mới mỗi tuần\n\n### Lỗi hay gặp\n\n- Nhắn tin dài kể cả cuộc đời\n- Biến mất sau khi được giúp\n\n### Làm ngay (45 phút)\n\nGửi một câu hỏi cụ thể cho một người đi trước và trả lời kỹ một câu hỏi của người mới.\n\n**Đạt khi:** Có câu trả lời hoặc lời cảm ơn, và bạn đã báo lại kết quả.\n\n### Tự kiểm tra\n\n1. Câu hỏi của bạn trả lời được trong 5 phút không?\n2. Bạn học được gì khi giải thích?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-4-phat-trien",
+    "ten": "8.4 — Phát triển: phản hồi, 1:1 và sự nghiệp",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-2-hoi",
+    "ten": "8.2 — Hỏi câu hỏi tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-2-1-giao-tiep",
+    "ten": "2.1 — Lời, phi lời & lắng nghe",
+    "nguon": "Communication and In-Group Working Skills · Chương 2",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SSG104"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Biết xin lời khuyên đúng cách và giúp lại người khác."
+  }
+ },
+ "5 · Giữ được lâu dài › Đọc phản hồi, không đuổi số": {
+  "body": "**Vì sao cần:** Số lượt xem dao động vì nhiều lý do. Câu hỏi và cơ hội mới cho biết bạn đang có ích.\n\n### Ý chính\n\n- Đếm: câu hỏi thật, lời mời, người quay lại\n- Xem số theo tháng, không theo giờ\n- Phản hồi xấu: tách phần đúng ra khỏi cách nói\n\n### Lỗi hay gặp\n\n- Xoá bài vì ít lượt thích\n\n### Làm ngay (30 phút)\n\nGhi 5 phản hồi đáng giá nhất tháng qua và việc bạn sẽ đổi vì chúng.\n\n**Đạt khi:** Có ít nhất một thay đổi cụ thể cho tháng tới.\n\n### Tự kiểm tra\n\n1. Con số nào làm bạn buồn mà không giúp gì?\n2. Ai là người bạn muốn phục vụ?",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-1-doc-analytics",
+    "ten": "26.1 — Đọc analytics đúng như nền tảng định nghĩa",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-25-4-thu-nghiem-cai-tien",
+    "ten": "25.4 — Thử nghiệm và đọc số liệu trung thực",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 25",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-3-nhan-review",
+    "ten": "4.3 — Nhận góp ý cho tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Dùng phản hồi để cải thiện mà không bị số liệu dẫn dắt."
+  }
+ },
+ "5 · Giữ được lâu dài › Dự án cuối: hồ sơ công khai sau sáu tháng": {
+  "body": "**Vì sao cần:** Sáu tháng làm thật tạo thành thứ không ai chép được.\n\n### Ý chính\n\n- 3 dự án, 12 bài, 1 buổi nói, 1 đóng góp mã nguồn mở\n- Trang tổng hợp dẫn tới tất cả\n- Viết lại điều đã học và hướng tiếp theo\n\n### Lỗi hay gặp\n\n- Đợi đủ hoàn hảo mới gom lại\n\n### Làm ngay (1200 phút)\n\nLàm trang tổng hợp sáu tháng, gửi cho 10 người bạn muốn học hỏi hoặc làm việc cùng.\n\n**Đạt khi:** Có ít nhất 2 cuộc trò chuyện hoặc cơ hội đến từ trang này.\n\n### Tự kiểm tra\n\n1. Thứ nào có ích cho người khác nhất?\n2. Sáu tháng tới bạn bỏ gì, giữ gì?\n\n### Biết khi nào là đủ\n\nCơ hội bắt đầu tự tìm tới, và người mới gặp đã biết bạn làm gì.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-2-ho-so",
+    "ten": "10.2 — Sản phẩm D1–D3: CV, GitHub và LinkedIn, soát từng dòng",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-27-4-tu-danh-gia-buoc-tiep",
+    "ten": "27.4 — Tự đánh giá & bước tiếp theo",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 27",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-4-thuong-hieu-ca-nhan",
+    "ten": "1.4 — Thương hiệu cá nhân: trụ cột, nhận diện, và website làm trung tâm",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Có một tập công việc công khai kể đúng con người và năng lực của bạn.",
+   "canTruoc": [
+    "2 · GitHub và portfolio › Dự án: hồ sơ kỹ thuật hoàn chỉnh",
+    "3 · Viết và chia sẻ › Dự án: tám tuần, tám bài",
+    "5 · Giữ được lâu dài › Nhịp làm bền"
+   ]
+  }
+ },
+ "1 · Nền: bạn muốn được nhớ vì điều gì › Kiểm tra chặng: Định vị bản thân": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra chương 1 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Bạn muốn được nhớ vì điều gì sau một năm?\n2. Ai sẽ đọc thứ này?\n3. Thông tin nào của bạn đang công khai?\n4. Câu đó có nói bạn làm được gì không?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-01-5-quiz",
+    "ten": "1.5 — Kiểm tra chương 1",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Định vị bản thân đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · GitHub và portfolio › Kiểm tra chặng: GitHub & portfolio": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra Chương 15 (Git & GitHub)\n- 1.6 — Kiểm tra Chương 1 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Repo nào bạn không muốn bị hỏi tới?\n2. Con số nào chứng minh kết quả?\n3. Phần nào người xem bỏ qua?\n4. Dự án yêu cầu test thế nào?\n5. Góp ý nào lặp lại?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-5-quiz",
+    "ten": "15.5 — Kiểm tra Chương 15",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng GitHub & portfolio đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Viết và chia sẻ › Kiểm tra chặng: Viết & chia sẻ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.5 — Kiểm tra chương 2 (Content Creator: Quay, Dựng & Đăng Video)\n- 5.6 — Kiểm tra Chương 5 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Bạn đã kiểm lại điều mình viết chưa?\n2. Người đọc làm được gì sau khi đọc?\n3. Từ khoá nào người tuyển dùng để tìm bạn?\n4. CC BY và CC BY-NC khác nhau thế nào?\n5. Ba tháng tới bạn sẽ không làm kênh nào?\n6. Câu nào phải viết lại vì dịch từng chữ?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-02-5-quiz",
+    "ten": "2.5 — Kiểm tra chương 2",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Viết & chia sẻ đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Video và nói trước đám đông › Kiểm tra chặng: Video & nói trước người": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 22.5 — Kiểm tra chương 22 (Content Creator: Quay, Dựng & Đăng Video)\n- 3.5 — Kiểm tra chương 3 (Content Creator: Quay, Dựng & Đăng Video)\n\n### Tự trả lời\n\n1. Bạn dùng từ đệm nào nhiều nhất?\n2. Bạn đã che thông tin nào?\n3. Lúc nào người nghe mất tập trung?\n4. Bạn giúp được gì cho nhóm đó?\n5. Câu hỏi nào cho bạn chủ đề tiếp theo?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-22-5-quiz",
+    "ten": "22.5 — Kiểm tra chương 22",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 22",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-03-5-quiz",
+    "ten": "3.5 — Kiểm tra chương 3",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Video & nói trước người đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Giữ được lâu dài › Kiểm tra chặng: Giữ lâu dài": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 26.5 — Kiểm tra chương 26 (Content Creator: Quay, Dựng & Đăng Video)\n- 10.5 — Kiểm tra cuối khoá: cả khoá học trong 20 tình huống (IT Interview Prep)\n\n### Tự trả lời\n\n1. Tuần nào bạn chắc chắn bận?\n2. Câu hỏi của bạn trả lời được trong 5 phút không?\n3. Con số nào làm bạn buồn mà không giúp gì?\n4. Thứ nào có ích cho người khác nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/content-creator/learn?lessonSlug=cr-26-5-quiz",
+    "ten": "26.5 — Kiểm tra chương 26",
+    "nguon": "Content Creator: Quay, Dựng & Đăng Video · Chương 26",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-5-kiem-tra-cuoi-khoa",
+    "ten": "10.5 — Kiểm tra cuối khoá: cả khoá học trong 20 tình huống",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Giữ lâu dài đã nắm, phần nào cần học lại."
+  }
+ }
+}

@@ -478,7 +478,7 @@ export const fileApi = {
 // Mirrors the envelope convention: every call resolves to
 // `{ data: <payload> }`; callers read `res.data.data`.
 // ─── RoadMap (Role/Skill learning paths) ────────────────────────────
-export interface ResourceItemT { type: string; title: string; url: string; premium?: boolean }
+export interface ResourceItemT { type: string; title: string; titleEn?: string; url: string; premium?: boolean }
 export interface RoadmapNodeT {
   id: number; stage: number; stageLabel: string; order: number; side: string; kind: string;
   title: string; subtitle: string | null; icon: string | null; description: string | null;
@@ -498,13 +498,15 @@ export interface RoadmapNodeT {
   canTruoc?: number[];
   /** "Học xong làm được gì" — null thì dùng description. */
   lamDuoc?: string | null;
+  /** Bản tiếng Anh; null hoặc thiếu ⇒ hiện tiếng Việt. Khi hiện EN thì ẩn `subtitle`. */
+  titleEn?: string | null; descriptionEn?: string | null; lamDuocEn?: string | null;
 }
 export type RoadmapLessonKind = 'slide' | 'video' | 'bai-doc' | 'quiz' | 'lab' | 'mo-phong' | 'code-lab' | 'trang';
-export interface RoadmapLessonT { href: string; ten: string; nguon?: string; kieu: RoadmapLessonKind; academy?: boolean; ma?: string }
-export interface RoadmapNodeBodyT { id: number; body: string | null; lessons: RoadmapLessonT[] | null; resources: ResourceItemT[] | null }
-export interface RoadmapStageT { stage: number; stageLabel: string; /** Tên ngắn (≤ 28 ký tự) cho sơ đồ. */ tenNgan?: string; nodes: RoadmapNodeT[]; }
+export interface RoadmapLessonT { href: string; ten: string; nguon?: string; tenEn?: string; nguonEn?: string; kieu: RoadmapLessonKind; academy?: boolean; ma?: string }
+export interface RoadmapNodeBodyT { id: number; body: string | null; /** null hoặc thiếu ⇒ bài đọc chưa có bản EN. */ bodyEn?: string | null; lessons: RoadmapLessonT[] | null; resources: ResourceItemT[] | null }
+export interface RoadmapStageT { stage: number; stageLabel: string; /** Tên ngắn (≤ 28 ký tự) cho sơ đồ. */ tenNgan?: string; stageLabelEn?: string | null; tenNganEn?: string | null; nodes: RoadmapNodeT[]; }
 export interface RoadmapListItemT {
-  slug: string; title: string; type: string; description: string | null;
+  slug: string; title: string; type: string; description: string | null; titleEn?: string | null; descriptionEn?: string | null;
   icon: string | null; color: string | null; nodeCount: number;
   stageCount: number; linkedCount: number; bodyCount: number; doneCount: number;
   /** Sơ đồ toàn cảnh: nhóm, slug lộ trình nên học trước, tổng phút ước tính của các bước bắt buộc. */
@@ -514,7 +516,7 @@ export interface RoadmapListItemT {
 }
 export type RoadmapNhomT = 'nen-tang' | 'nghe' | 'ky-nang' | 'di-lam' | 'san-pham';
 export interface RoadmapDetailT {
-  slug: string; title: string; type: string; description: string | null; icon: string | null; color: string | null;
+  slug: string; title: string; type: string; description: string | null; titleEn?: string | null; descriptionEn?: string | null; icon: string | null; color: string | null;
   stages: RoadmapStageT[]; doneNodeIds: number[]; total: number;
   /** Hình minh hoạ: nguyên nội dung content/roadmap-images/<slug>.json. */
   hinh?: Record<string, unknown>;
@@ -1321,7 +1323,30 @@ export const musicAccessApi = {
     ),
 };
 
+export interface BaiNhacMo {
+  ma: string; title: string; artist: string; durationSeconds: number | null; coverImage: string | null;
+  giayPhep: string; linkGiayPhep: string; linkNguon: string; ghiCong: string; nguon: string;
+  /** Đã có bản trong thư viện chung (id bài). */
+  trackId: number | null; linkNghe: string;
+}
+export interface GoiYYouTube { id: number; trackId: number; videoId: string; tieuDe: string; kenh: string; giay: number | null; diem: number }
+export interface SuaBaiNhac { title?: string; artist?: string; coverImage?: string | null; tamTrang?: string[]; coQuyenPhat?: boolean; nguonQuyen?: string; hocBai?: boolean }
+
 export const musicApi = {
+  /** Bản tìm được trên YouTube cho bài chưa nối mã (nghe tạm, không gán vào bài). */
+  banYouTube: (id: string | number) =>
+    api.get<{ data: { videoId: string; tieuDe: string; kenh: string } | null }>(`/music/tracks/${id}/ban-youtube`).then((r) => r.data.data),
+  timNhacMo: (q: string) => api.get<{ data: BaiNhacMo[] }>('/music/nguon-mo/tim', { params: { q } }).then((r) => r.data.data),
+  luuNhacMo: (ma: string) => api.post<{ data: Record<string, unknown> }>('/music/nguon-mo/luu', { ma }, { timeout: 180000 }).then((r) => r.data.data),
+  theoTamTrang: (khoa: string) =>
+    api.get<{ data: { khoa: string; ten: string; thuVien: Array<Record<string, unknown>>; nhacMo: BaiNhacMo[] } }>(`/music/tam-trang/${khoa}`).then((r) => r.data.data),
+  suaBai: (id: string | number, b: SuaBaiNhac) => api.patch<{ data: Record<string, unknown> }>(`/music/admin/tracks/${id}/thong-tin`, b).then((r) => r.data.data),
+  goiYYouTube: () =>
+    api.get<{ data: Array<{ id: number; title: string; artist: string; durationSeconds: number | null; goiY: GoiYYouTube[] }> }>('/music/admin/goi-y-youtube').then((r) => r.data.data),
+  timGoiYYouTube: (soBai: number) => api.post<{ data: { daTim: number; loi: string | null } }>('/music/admin/goi-y-youtube/tim', { soBai }, { timeout: 180000 }).then((r) => r.data.data),
+  quyetGoiYYouTube: (id: number, duyet: boolean) => api.post(`/music/admin/goi-y-youtube/${id}`, { duyet }),
+  canSuaTen: () =>
+    api.get<{ data: Array<{ id: number; title: string; artist: string; deXuat: { title: string; artist: string } }> }>('/music/admin/can-sua-ten').then((r) => r.data.data),
   getTracks: (params?: { page?: number; size?: number; keyword?: string; category?: 'NORMAL' | 'REMIX' }) =>
     api.get('/music/tracks', { params }),
   getTrack: (id: number) => api.get(`/music/tracks/${id}`),
@@ -2164,8 +2189,9 @@ export const coursesApi = {
   getCurriculum: (courseId: number) =>
     api.get(`/courses/${courseId}/curriculum`),
 
-  getLesson: (courseId: number, lessonId: number) =>
-    api.get(`/courses/${courseId}/lessons/${lessonId}`),
+  /** `mau`: nhận thân bài đã tô màu lệnh, log, mã sẵn ở máy chủ (CSDL và mọi nơi khác vẫn là bản gốc). */
+  getLesson: (courseId: number, lessonId: number, mau = false) =>
+    api.get(`/courses/${courseId}/lessons/${lessonId}`, mau ? { params: { mau: 1 } } : undefined),
 
   getProgress: (courseId: number) =>
     api.get(`/courses/${courseId}/progress`),
@@ -2301,7 +2327,9 @@ export const coursesApi = {
   // ── Course-LEVEL documents (the fixed "Tài liệu" area) ──
   getCourseDocuments: (courseId: number) => api.get(`/courses/${courseId}/documents`),
   // Roadmap sơ đồ đầu khoá (28/11/2026): 4 ý mỗi bài — content/roadmap-khoa/<slug>.json. null = khoá chưa có mô tả.
-  getCourseRoadmap: (slug: string) => api.get(`/courses/${encodeURIComponent(slug)}/roadmap`),
+  getCourseRoadmap: (slug: string, lang: 'vi' | 'en' = 'vi') => api.get(`/courses/${encodeURIComponent(slug)}/roadmap`, lang === 'en' ? { params: { lang } } : undefined),
+  /** Trang giáo trình của một bài (`bai` = id hoặc slug). Mở được khi chưa đăng nhập; phần chưa có quyền kê ở `khoaPhan`. */
+  getGiaoTrinh: (slug: string, bai: number | string, lang: 'vi' | 'en' = 'vi') => api.get(`/courses/${encodeURIComponent(slug)}/bai/${encodeURIComponent(String(bai))}/giao-trinh`, { params: { lang } }),
   addCourseDocumentLink: (courseId: number, title: string, url: string) =>
     api.post(`/courses/${courseId}/documents/link`, { title, url }),
   uploadCourseDocumentDirect: async (

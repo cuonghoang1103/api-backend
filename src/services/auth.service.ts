@@ -9,6 +9,7 @@ import { emailService } from './email.service.js';
 import { generateOtp, verifyOtp, getOtpTtl, type OtpType } from './otp.service.js';
 import { logger } from '../utils/logger.js';
 import { putObject } from '../config/r2.js';
+import { taiCongKhai } from './linkNgoai/taiAnToan.js';
 import { mfaAtConHieuLuc } from './mfa/adminMfa.js';
 import { phienConHieuLuc, loiPhienThuHoi } from './phienDangNhap.js';
 import { taoTenDangNhapDep } from './doiTenDangNhap.service.js';
@@ -470,24 +471,18 @@ export class AuthService {
 
     try {
       // 6 giây là đủ cho một ảnh vài chục KB; quá thì bỏ, đừng để người dùng
-      // đứng chờ ở màn đăng nhập.
-      const res = await fetch(nguon, { signal: AbortSignal.timeout(6000) });
-      if (!res.ok) return null;
-      // ⚠️ Kiểm LẠI sau chuyển hướng. `fetch` đi theo 3xx, nên một máy chủ
-      // được phép mà chuyển tiếp ra chỗ khác là vòng qua được chốt bên trên.
-      // `graph.facebook.com/.../picture` VỐN chuyển hướng sang `fbcdn.net` —
-      // cả hai đều trong danh sách, nên đường thật vẫn chạy.
-      if (!mienDuocPhep(res.url || nguon)) {
-        logger.warn('oauth avatar: chuyển hướng ra miền lạ', { cuoi: (res.url || '').slice(0, 80) });
-        return null;
-      }
-      const loai = (res.headers.get('content-type') || '').split(';')[0].trim();
+      // đứng chờ ở màn đăng nhập. Danh sách miền xét ở MỌI chặng chuyển hướng,
+      // TRƯỚC khi gọi (`graph.facebook.com/.../picture` vốn chuyển sang
+      // `fbcdn.net` — cả hai đều trong danh sách).
+      const { byte: buf, kieu } = await taiCongKhai(nguon, {
+        tranByte: 2 * 1024 * 1024, hetGioMs: 6000, theo: (u) => mienDuocPhep(u.href),
+      });
+      const loai = kieu.split(';')[0].trim();
       const duoi = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }[loai];
       // Chỉ nhận ĐÚNG ba loại ảnh. `content-type` lạ nghĩa là nhà cung cấp trả
       // về trang lỗi hoặc HTML chuyển hướng, không phải ảnh.
       if (!duoi) return null;
-      const buf = Buffer.from(await res.arrayBuffer());
-      if (!buf.length || buf.length > 2 * 1024 * 1024) return null;
+      if (!buf.length) return null;
 
       // Khoá gắn theo (nhà cung cấp, id) nên đăng nhập lại KHÔNG sinh rác;
       // thêm mốc thời gian vì object R2 mang `immutable` — cùng khoá thì CDN

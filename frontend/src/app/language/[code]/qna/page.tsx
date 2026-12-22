@@ -19,8 +19,11 @@ import { Chip,
   CardsSkeleton,
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
 
 export default function QnaPage() {
+  const tx = useChu(CHU_NGHE_DOC);
   const code = String(useParams().code);
   const reduced = usePrefersReducedMotion();
 
@@ -62,13 +65,11 @@ export default function QnaPage() {
       disabled={!items || items.length === 0}
       className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-sm font-medium ring-1 transition disabled:cursor-not-allowed disabled:opacity-50 ${
         randomMode
-          ? 'bg-neon-orange/20 text-neon-orange ring-neon-orange/40'
+          ? 'bg-ao-cam/20 text-ao-cam ring-ao-cam/40'
           : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
       }`}
     >
-      <Shuffle size={16} />
-      Câu hỏi ngẫu nhiên
-    </button>
+      <Shuffle size={16} />{tx.cauNgauNhien}</button>
   );
 
   return (
@@ -78,7 +79,7 @@ export default function QnaPage() {
         if (lvls.length < 2) return null;
         return (
           <div className="mb-4 -mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <Chip active={levelFilter == null} onClick={() => setLevelFilter(null)}>Tất cả cấp độ</Chip>
+            <Chip active={levelFilter == null} onClick={() => setLevelFilter(null)}>{tx.tatCaCap}</Chip>
             {lvls.map((lv) => (
               <Chip key={lv} active={levelFilter === lv} onClick={() => setLevelFilter(lv)}>{lv}</Chip>
             ))}
@@ -90,8 +91,8 @@ export default function QnaPage() {
       ) : items.length === 0 ? (
         <EmptyState
           emoji="💬"
-          title="Chưa có câu hỏi"
-          hint="Nội dung Q&A cho ngôn ngữ này sẽ sớm được thêm."
+          title={tx.chuaCoCauHoi}
+          hint={tx.chuaCoCauHoiMo}
         />
       ) : randomMode ? (
         <RandomMode items={levelFilter ? items.filter((x) => x.level === levelFilter) : items} reduced={reduced} />
@@ -151,7 +152,7 @@ function AnswerBody({ item }: { item: QnaItem }) {
   return (
     <div className="border-t border-[var(--border-color)] px-4 pb-4 pt-3">
       <div className="flex items-start gap-2">
-        <p className="min-w-0 flex-1 break-words text-lg font-semibold text-neon-violet">{item.answer}</p>
+        <p className="min-w-0 flex-1 break-words text-lg font-semibold text-ao-nhan">{item.answer}</p>
         <SpeakerButton text={item.answer} audioUrl={item.audioUrl} rate={0.85} />
       </div>
       {item.pronunciation && <p className="mt-1 text-sm text-text-muted">{item.pronunciation}</p>}
@@ -162,6 +163,7 @@ function AnswerBody({ item }: { item: QnaItem }) {
 
 // ─── Random / reflex mode ─────────────────────────────────────────
 function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const pickRandom = useCallback(
     (excludeId?: number) => {
       if (items.length === 1) return 0;
@@ -204,13 +206,13 @@ function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) 
             style={{ pointerEvents: 'auto' }}
             className="card flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-3xl p-6 text-center"
           >
-            <span className="text-xs font-semibold uppercase tracking-wide text-neon-orange">Câu hỏi</span>
+            <span className="text-xs font-semibold uppercase tracking-wide text-ao-cam">{tx.cauHoi}</span>
             <p className="max-w-full break-words text-xl font-bold text-text-primary sm:text-2xl">{current.question}</p>
 
             {answered && (
               <div className="mt-2 w-full border-t border-[var(--border-color)] pt-4">
                 <div className="flex items-center justify-center gap-2">
-                  <p className="max-w-full break-words text-lg font-semibold text-neon-violet sm:text-xl">{current.answer}</p>
+                  <p className="max-w-full break-words text-lg font-semibold text-ao-nhan sm:text-xl">{current.answer}</p>
                   <SpeakerButton text={current.answer} audioUrl={current.audioUrl} rate={0.85} />
                 </div>
                 {current.pronunciation && (
@@ -228,19 +230,15 @@ function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) 
           <button
             type="button"
             onClick={() => setRevealed(true)}
-            className="rounded-full bg-neon-violet/20 px-5 py-2.5 font-medium text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30"
-          >
-            Hiện đáp án
-          </button>
+            className="rounded-full bg-ao-nhan/20 px-5 py-2.5 font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30"
+          >{tx.hienDapAn}</button>
         ) : (
           <button
             type="button"
             onClick={next}
-            className="inline-flex items-center gap-2 rounded-full bg-neon-orange/20 px-5 py-2.5 font-medium text-neon-orange ring-1 ring-neon-orange/40 transition hover:bg-neon-orange/30"
+            className="inline-flex items-center gap-2 rounded-full bg-ao-cam/20 px-5 py-2.5 font-medium text-ao-cam ring-1 ring-ao-cam/40 transition hover:bg-ao-cam/30"
           >
-            <Shuffle size={17} />
-            Câu tiếp theo
-          </button>
+            <Shuffle size={17} />{tx.cauTiepTheo}</button>
         )}
       </div>
     </div>

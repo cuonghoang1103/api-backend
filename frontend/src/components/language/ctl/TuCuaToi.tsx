@@ -14,6 +14,10 @@ import { NutNghe, css as s } from './chung';
 import { boDanhDau, datKho, datThuoc, docHien, locTuCuaToi, nhanTu, type LocTuCuaToi, type TuHoc } from '@/lib/ctlanguage/hocTuVung';
 import { khoHtv } from '@/lib/ctlanguage/khoTrinhDuyet';
 import type { NnCTL } from '@/lib/ctlanguage/soTu';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
+
+type Tx = (typeof CHU_LUYEN)['vi'];
 
 export interface MucTuCuaToi extends TuHoc {
   thuoc: boolean;
@@ -26,15 +30,16 @@ export interface MucTuCuaToi extends TuHoc {
   hocLuc: string;
 }
 
-const LOC: { ma: LocTuCuaToi; ten: string }[] = [
-  { ma: 'tatCa', ten: 'Tất cả' }, { ma: 'dangHoc', ten: 'Đang học' }, { ma: 'thuoc', ten: 'Đã thuộc' }, { ma: 'kho', ten: 'Khó' },
-];
+const LOC = (tx: Tx): { ma: LocTuCuaToi; ten: string }[] => ([
+  { ma: 'tatCa', ten: tx.tatCa }, { ma: 'dangHoc', ten: tx.lDangHoc }, { ma: 'thuoc', ten: tx.lDaThuoc }, { ma: 'kho', ten: tx.lKho },
+]);
 
 export function TuCuaToi({ nn, ds, dong, onLai }: { nn: NnCTL; ds: MucTuCuaToi[]; dong: () => void; onLai: (ten: string, ds: TuHoc[]) => void }) {
+  const tx = useChu(CHU_LUYEN);
   const [loc, setLoc] = useState<LocTuCuaToi>('tatCa');
   const [tim, setTim] = useState('');
   const hien = useMemo(() => locTuCuaToi(ds, loc, tim).sort((a, b) => b.hocLuc.localeCompare(a.hocLuc)), [ds, loc, tim]);
-  const tenLoc = LOC.find((x) => x.ma === loc)!.ten;
+  const tenLoc = LOC(tx).find((x) => x.ma === loc)!.ten;
 
   useEffect(() => {
     const f = (e: KeyboardEvent) => { if (e.key === 'Escape' && !document.querySelector('[data-ctl-phat-am]')) dong(); };
@@ -47,14 +52,14 @@ export function TuCuaToi({ nn, ds, dong, onLai }: { nn: NnCTL; ds: MucTuCuaToi[]
     khoHtv.dat((k) => f(t.chiTaiKhoan ? nhanTu(k, t, nn, t.hocLuc) : k));
 
   return (
-    <div className={s.mo} onClick={dong} role="dialog" aria-modal="true" aria-label="Từ của tôi">
+    <div className={s.mo} onClick={dong} role="dialog" aria-modal="true" aria-label={tx.tuCuaToi}>
       <div className={s.moHop} style={{ width: 'min(100%, 40rem)', maxHeight: 'min(88vh, 860px)' }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <h2 className={s.h2} style={{ flex: 1, fontSize: 22 }}>Từ của tôi</h2>
-          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label="Đóng"><X size={16} /></button>
+          <h2 className={s.h2} style={{ flex: 1, fontSize: 22 }}>{tx.tuCuaToi}</h2>
+          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label={tx.dong}><X size={16} /></button>
         </div>
-        <div className={s.seg} style={{ marginTop: 12 }} role="tablist" aria-label="Lọc">
-          {LOC.map((x) => (
+        <div className={s.seg} style={{ marginTop: 12 }} role="tablist" aria-label={tx.loc}>
+          {LOC(tx).map((x) => (
             <button key={x.ma} type="button" role="tab" aria-selected={loc === x.ma} className={s.segBtn} data-on={loc === x.ma || undefined} onClick={() => setLoc(x.ma)}>
               {x.ten} <span className={s.chipSo}>{locTuCuaToi(ds, x.ma, '').length}</span>
             </button>
@@ -62,22 +67,22 @@ export function TuCuaToi({ nn, ds, dong, onLai }: { nn: NnCTL; ds: MucTuCuaToi[]
         </div>
         <label className={s.chip} style={{ display: 'flex', marginTop: 10 }}>
           <Search size={14} />
-          <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder="Tìm từ hoặc nghĩa" aria-label="Tìm từ"
+          <input value={tim} onChange={(e) => setTim(e.target.value)} placeholder={tx.timTuNghia} aria-label={tx.timTu}
             style={{ background: 'transparent', outline: 'none', border: 0, flex: 1, minWidth: 0, color: 'var(--lh-ink)' }} />
         </label>
         {hien.length >= 2 ? (
           <button type="button" className={`${s.btn} ${s.btnLon}`} style={{ width: '100%', marginTop: 12 }}
-            onClick={() => onLai(`Ôn lại · ${tenLoc}`, hien.slice(0, 20))}>
-            <RotateCcw size={17} /> {hien.length > 20 ? 'Ôn lại 20 từ đầu của nhóm này' : `Ôn lại ${hien.length} từ của nhóm này`}
+            onClick={() => onLai(tx.onLaiNhom(tenLoc), hien.slice(0, 20))}>
+            <RotateCcw size={17} /> {hien.length > 20 ? tx.on20Dau : tx.onNhomNay(hien.length)}
           </button>
         ) : null}
         {!hien.length ? (
           <div className={s.trong} style={{ padding: '36px 8px' }}>
-            {tim ? 'Không tìm thấy — thử từ khoá khác.' : 'Chưa có từ nào ở mục này. Học một bài ở trang Học từ vựng — từ đã học / đã biết sẽ hiện ở đây.'}
+            {tim ? tx.khongThay : tx.mucTrong}
           </div>
         ) : (
           <>
-            <p className={s.note} style={{ marginTop: 12 }}>{hien.length} từ</p>
+            <p className={s.note} style={{ marginTop: 12 }}>{tx.soTu(hien.length)}</p>
             <div style={{ display: 'grid', gap: 8, marginTop: 8 }}>
               {hien.map((t) => {
                 const d = docHien(t);
@@ -89,26 +94,24 @@ export function TuCuaToi({ nn, ds, dong, onLai }: { nn: NnCTL; ds: MucTuCuaToi[]
                       <div className={s.vocabNghia}>{t.nghia}</div>
                       <div className={s.chips} style={{ marginTop: 8, gap: 6 }}>
                         <span className={`${s.chip} ${s.chipNho}`} style={{ color: t.thuoc ? 'var(--lh-ok)' : 'var(--lh-accent)', borderColor: 'transparent', background: t.thuoc ? 'var(--lh-ok-soft)' : 'var(--lh-accent-soft)' }}>
-                          {t.daBiet ? 'Đã biết' : t.thuoc ? 'Đã thuộc' : 'Đang học'}
+                          {t.daBiet ? tx.daBiet : t.thuoc ? tx.lDaThuoc : tx.lDangHoc}
                         </span>
-                        {t.kho ? <span className={`${s.chip} ${s.chipNho}`} style={{ color: 'var(--lh-bad)', borderColor: 'transparent', background: 'var(--lh-bad-soft)' }}>Khó</span> : null}
-                        {t.chiTaiKhoan ? <span className={`${s.chip} ${s.chipNho}`} title="Học trên app điện thoại — có trong sổ ôn lặp của tài khoản">📱 từ app</span> : null}
+                        {t.kho ? <span className={`${s.chip} ${s.chipNho}`} style={{ color: 'var(--lh-bad)', borderColor: 'transparent', background: 'var(--lh-bad-soft)' }}>{tx.lKho}</span> : null}
+                        {t.chiTaiKhoan ? <span className={`${s.chip} ${s.chipNho}`} title={tx.tuAppMo}>{tx.tuApp}</span> : null}
                       </div>
                       <div className={s.chips} style={{ marginTop: 8, gap: 6 }}>
                         <button type="button" className={`${s.chip} ${s.chipNho}`} onClick={() => sua(t, (k) => datKho(k, nn, t.k, !t.kho))}>
-                          <AlertTriangle size={13} /> {t.kho ? 'Bỏ đánh dấu khó' : 'Đánh dấu khó'}
+                          <AlertTriangle size={13} /> {t.kho ? tx.boKho : tx.danhKho}
                         </button>
                         {!t.thuoc ? (
                           <button type="button" className={`${s.chip} ${s.chipNho}`} onClick={() => sua(t, (k) => datThuoc(k, nn, t.k))}>
-                            <BadgeCheck size={13} /> Đánh dấu đã thuộc
-                          </button>
+                            <BadgeCheck size={13} /> {tx.danhThuoc}</button>
                         ) : null}
                         {!t.chiTaiKhoan ? (
                           <button type="button" className={`${s.chip} ${s.chipNho}`}
-                            title={t.coThe ? 'Gỡ trạng thái trên trình duyệt này; thẻ ôn lặp của tài khoản vẫn giữ' : 'Từ quay lại thành từ mới ở bài của nó'}
-                            onClick={() => { if (window.confirm(`Bỏ đánh dấu “${t.chu}” và học lại như từ mới?${t.coThe ? '\n(Thẻ ôn lặp trong tài khoản vẫn giữ.)' : ''}`)) khoHtv.dat((k) => boDanhDau(k, nn, t.k)); }}>
-                            <Undo2 size={13} /> Bỏ đánh dấu · học lại
-                          </button>
+                            title={t.coThe ? tx.goTrangThai : tx.thanhTuMoi}
+                            onClick={() => { if (window.confirm(tx.hoiBoDanhDau(t.chu, t.coThe ? tx.theVanGiu : ''))) khoHtv.dat((k) => boDanhDau(k, nn, t.k)); }}>
+                            <Undo2 size={13} /> {tx.boDanhDauLai}</button>
                         ) : null}
                       </div>
                     </div>

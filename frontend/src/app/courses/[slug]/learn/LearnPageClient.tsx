@@ -28,6 +28,7 @@ import LenhTrongVideo from '@/components/academy/giaSu/LenhTrongVideo';
 import { useNutHoiSlide } from '@/components/academy/giaSu/nutHoiSlide';
 import LuyenTapCodeLab from '@/components/courses/LuyenTapCodeLab';
 import { KhoiTaiLieuBen, ThuVienTaiLieu } from '@/components/courses/tai-lieu/TaiLieuKhoa';
+import { baiHocDau } from '@/lib/hocNhanh';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import DuAnTrongBai from '@/components/courses/du-an/DuAnTrongBai';
 import LessonQuizPlayer, { type QuizData } from './LessonQuizPlayer';
@@ -278,6 +279,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const [previewingDocId, setPreviewingDocId] = useState<number | null>(null);
   // Certificate (earned at 100%) + the 10%-off code redeemed from it.
   const [certificate, setCertificate] = useState<{ id: number; certificateNumber: string } | null>(null);
+  // Đủ bài mà máy chủ chưa cấp chứng nhận (còn quiz dưới 80%) ⇒ nói rõ, không để người học chờ một tờ không tới.
+  const [thieuQuiz, setThieuQuiz] = useState(false);
+  const [lanHoiCn, setLanHoiCn] = useState(0);
   const [redeemCode, setRedeemCode] = useState<{ code: string; expiresAt: string | null } | null>(null);
   const [redeeming, setRedeeming] = useState(false);
 
@@ -397,8 +401,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           || (requestedSlug && allLessons.find(l => l.slug === requestedSlug))
           || theoTienTo
           || (thu ? baiHocThu[0] : undefined)
-          || allLessons[0];
-        const chiTiet = target && (!thu || target.isFreePreview) ? coursesApi.getLesson(data.id, target.id).then((r) => r?.data?.data ?? null).catch(() => null) : null;
+          || baiHocDau(allLessons);
+        const chiTiet = target && (!thu || target.isFreePreview) ? coursesApi.getLesson(data.id, target.id, true).then((r) => r?.data?.data ?? null).catch(() => null) : null;
         setProgress(await tienDo);
         if (target) {
           // `?t=<giây>&track=VI|EN|YT` (link mốc từ trang góp ý) ⇒ mở bài rồi tua tới đó, đúng track.
@@ -460,7 +464,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     setVideoTrack(null);
     if (!course.isEnrolled && !lesson.isFreePreview) return; // bài khoá: hiện ổ khoá, không gọi API để nhận 401/402
     try {
-      const res = await coursesApi.getLesson(course.id, lesson.id);
+      const res = await coursesApi.getLesson(course.id, lesson.id, true);
       nhanChiTiet(lesson.id, res?.data?.data ?? null);
     } catch {
       nhanChiTiet(lesson.id, null);
@@ -541,9 +545,15 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           const c = res.data?.data as { id: number; certificateNumber: string } | undefined;
           if (c?.id) setCertificate({ id: c.id, certificateNumber: c.certificateNumber });
         })
-        .catch(() => { /* not issued yet / race — the effect re-runs on next progress change */ });
+        .catch((e) => { if ((e as { response?: { status?: number } })?.response?.status === 404) setThieuQuiz(true); });
     }
-  }, [progress, course, certificate]);
+  }, [progress, course, certificate, lanHoiCn]);
+  // Nộp quiz xong mà máy chủ vừa cấp tờ ⇒ LessonQuizPlayer báo qua sự kiện này, hỏi lại ngay.
+  useEffect(() => {
+    const nghe = () => setLanHoiCn((n) => n + 1);
+    window.addEventListener('ct:chung-nhan', nghe);
+    return () => window.removeEventListener('ct:chung-nhan', nghe);
+  }, []);
 
   const handleRedeem = async () => {
     if (!certificate || redeeming) return;
@@ -793,6 +803,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     daDangNhap,
     xemThu,
     certificate,
+    thieuQuiz: thieuQuiz && !certificate,
     redeemCode,
     redeeming,
     handleRedeem,
@@ -863,31 +874,22 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       </header>
 
       {soDoMo && (
-        <div className="fixed inset-0 z-[80] overflow-y-auto bg-black/55 p-2 backdrop-blur-[2px] sm:p-6" role="dialog" aria-modal="true"
-          aria-label={locale === 'en' ? 'Course roadmap' : 'Lộ trình khoá học'}
-          onKeyDown={(e) => { if (e.key === 'Escape' && !document.querySelector('[aria-modal="true"][role="dialog"] aside')) setSoDoMo(false); }}
-          onClick={(e) => { if (e.target === e.currentTarget) setSoDoMo(false); }}>
-          <div className="relative mx-auto max-w-[1240px]">
-            <button type="button" onClick={() => setSoDoMo(false)} aria-label={locale === 'en' ? 'Close' : 'Đóng'}
-              className="absolute -top-1 right-0 z-10 rounded-full bg-black/50 p-2 text-white hover:bg-black/70 sm:-right-3 sm:-top-3">
-              <X className="h-4 w-4" />
-            </button>
-            <SoDoKhoa
-              slug={slug}
-              sections={course.sections}
-              xong={daXongBai}
-              hienTai={currentLesson?.id ?? null}
-              lang={locale === 'en' ? 'en' : 'vi'}
-              yeuCau={course.requirements ? course.requirements.split(/\n+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
-              hocDuoc={course.whatYouLearn ? course.whatYouLearn.split(/\n+|;\s+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
-              onVaoHoc={(id) => {
-                const f = flatLessons.find(x => x.lesson.id === id);
-                setSoDoMo(false);
-                if (f) { void selectLesson(f.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-              }}
-            />
-          </div>
-        </div>
+        <SoDoKhoa
+          slug={slug}
+          tenKhoa={pickLang(course.title, locale)}
+          sections={course.sections}
+          xong={daXongBai}
+          hienTai={currentLesson?.id ?? null}
+          lang={locale === 'en' ? 'en' : 'vi'}
+          yeuCau={course.requirements ? course.requirements.split(/\n+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
+          hocDuoc={course.whatYouLearn ? course.whatYouLearn.split(/\n+|;\s+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
+          onDong={() => setSoDoMo(false)}
+          onVaoHoc={(id) => {
+            const f = flatLessons.find(x => x.lesson.id === id);
+            setSoDoMo(false);
+            if (f && id !== currentLesson?.id) { void selectLesson(f.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          }}
+        />
       )}
 
       <ThuVienTaiLieu
@@ -1000,9 +1002,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                       <Award className="w-6 h-6" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-heading font-bold text-text-primary">🎉 Chúc mừng! Bạn đã hoàn thành khóa học</h3>
+                      <h3 className="text-lg font-heading font-bold text-text-primary">Chúc mừng! Bạn đã hoàn thành khóa học</h3>
                       <p className="text-sm text-text-secondary mt-0.5">
-                        Chứng chỉ đã được cấp. Xem/in chứng chỉ và đổi mã giảm 10% cho khóa học tiếp theo.
+                        Chứng nhận đã được cấp. Xem, tải chứng nhận và đổi mã giảm 10% cho khóa học tiếp theo.
                       </p>
                       <div className="flex items-center gap-3 mt-3 flex-wrap">
                         <Link
@@ -1010,7 +1012,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                           target="_blank"
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-sm font-medium hover:opacity-90 transition-opacity"
                         >
-                          <Award className="w-4 h-4" /> Xem chứng chỉ
+                          <Award className="w-4 h-4" /> Xem chứng nhận
                         </Link>
                         {redeemCode ? (
                           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-darkbg border border-green-500/40 text-sm">

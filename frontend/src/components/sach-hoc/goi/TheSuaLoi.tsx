@@ -7,13 +7,14 @@
  */
 import { useState } from 'react';
 import { bam, luuSoOn, type MetaLuot, type NgonNguGoi } from './apiCuongMini';
-import { c, ngonNguUI } from './chu';
+import { c } from './chu';
 import s from '../course.module.css';
+import { useNgonNgu } from '../chu/nen';
 
 const TEN: Record<NgonNguGoi, string> = { en: 'tiếng Anh', ja: 'tiếng Nhật', zh: 'tiếng Trung' };
 
 export default function TheSuaLoi({ meta, nn, phuDe, onDaLuu }: { meta: MetaLuot; nn: NgonNguGoi; phuDe: boolean; onDaLuu?: (loai: 'sua' | 'tu') => void }) {
-  const ui = ngonNguUI();
+  const ui = useNgonNgu();
   const [daLuu, setDaLuu] = useState<Record<string, 'dang' | 'xong' | 'loi'>>({});
   const luu = async (khoa: string, loai: 'sua' | 'tu', muc: Parameters<typeof luuSoOn>[0][number]) => {
     if (daLuu[khoa] === 'dang' || daLuu[khoa] === 'xong') return;

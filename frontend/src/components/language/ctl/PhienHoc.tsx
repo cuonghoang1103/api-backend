@@ -28,6 +28,9 @@ import {
 } from '@/lib/ctlanguage/hocTuVung';
 import { khoHtv } from '@/lib/ctlanguage/khoTrinhDuyet';
 import { idTam, theHtvTheoKhoa, type ChamOn, type MucTuCTL, type NnCTL, type TheTuCTL } from '@/lib/ctlanguage/soTu';
+import { maVung, useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 export const TU_MOI_MOI_LUOT = 8;
 const TIM = 5;
@@ -47,6 +50,7 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
   /** Chế độ "kiemTraDot": id đợt 4 ngày. */
   dotId?: string | null;
 }) {
+  const tx = useChu(CHU_LUYEN);
   const { isPro } = usePro();
   const kho = khoHtv.useGiaTri();
   const so = useSoTu();
@@ -326,17 +330,17 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
   }, []);
 
   const tien = buoc === 'tongKet' ? 1 : hang.length ? (viTri + (daCham ? 1 : 0)) / hang.length : 0;
-  const tenCheDo = cheDo === 'hoc' ? 'Học' : cheDo === 'on' ? 'Ôn lại' : cheDo === 'kiemTraDot' ? 'Kiểm tra 4 ngày' : 'Kiểm tra nhanh';
+  const tenCheDo = cheDo === 'hoc' ? tx.pHoc : cheDo === 'on' ? tx.pOnLai : cheDo === 'kiemTraDot' ? tx.pKiemTra4 : tx.pKiemTraNhanh;
   const dotMo = cheDo === 'hoc' && buoc === 'tongKet' ? dotDangMo(kho, nn) : null;
 
   return (
     <div className={s.root} style={{ paddingTop: 0 }} data-ctl-root>
       <div className={s.phien} role="dialog" aria-modal="true" aria-label={`${tenCheDo} · ${tenBai}`}>
         <div className={s.phienTop}>
-          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label="Thoát phiên"><X size={18} /></button>
+          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label={tx.thoatPhien}><X size={18} /></button>
           <div className={s.phienThanh}><i style={{ width: `${tien * 100}%` }} /></div>
           {chuoi >= 3 ? <span className={s.combo}><Flame size={15} /> {chuoi}</span> : null}
-          <span className={s.tim} aria-label={`${tim} tim`}><Heart size={18} fill="currentColor" /> {tim}</span>
+          <span className={s.tim} aria-label={tx.soTim(tim)}><Heart size={18} fill="currentColor" /> {tim}</span>
         </div>
         <div className={s.phienNoi}>
           <div className={s.phienNoiIn}>
@@ -344,18 +348,18 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
             {hetTim ? (
               <div className={s.tongKet}>
                 <div style={{ fontSize: 54 }}>🐻</div>
-                <h2 className={s.h2}>Hết tim rồi!</h2>
-                <p className={s.lede} style={{ margin: '10px auto 0' }}>Không sao — Gấu tặng bạn 3 tim để học tiếp. Sai là một phần của học.</p>
-                <button type="button" className={`${s.btn} ${s.btnLon}`} style={{ marginTop: 18 }} onClick={() => { setTim(3); setHetTim(false); sangKe(); }}>Nhận 3 tim · học tiếp</button>
+                <h2 className={s.h2}>{tx.hetTimRoi}</h2>
+                <p className={s.lede} style={{ margin: '10px auto 0' }}>{tx.tangTim}</p>
+                <button type="button" className={`${s.btn} ${s.btnLon}`} style={{ marginTop: 18 }} onClick={() => { setTim(3); setHetTim(false); sangKe(); }}>{tx.nhan3Tim}</button>
               </div>
             ) : buoc === 'daHocHet' ? (
               <div className={s.tongKet}>
                 <div style={{ fontSize: 54 }}>✅</div>
-                <h2 className={s.h2}>Bài này bạn đã học hết từ mới</h2>
-                <p className={s.lede} style={{ margin: '10px auto 0' }}>Ôn lại cả bài, hoặc sang bài kế.</p>
+                <h2 className={s.h2}>{tx.hetTuMoi}</h2>
+                <p className={s.lede} style={{ margin: '10px auto 0' }}>{tx.onCaBai}</p>
                 <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 18, flexWrap: 'wrap' }}>
-                  {baiKe ? <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={baiKe}>Bài kế</button> : null}
-                  <button type="button" className={`${s.btn} ${s.btnPhu} ${s.btnLon}`} onClick={dong}>Đóng</button>
+                  {baiKe ? <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={baiKe}>{tx.baiKe}</button> : null}
+                  <button type="button" className={`${s.btn} ${s.btnPhu} ${s.btnLon}`} onClick={dong}>{tx.dong}</button>
                 </div>
               </div>
             ) : buoc === 'tongKet' ? (
@@ -379,9 +383,9 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
           muc.loai === 'the' ? (
             <div className={s.ketQua}>
               <div className={s.ketQuaIn}>
-                <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={() => daBietTu(muc.tu)} title="Bỏ qua từ này, coi như đã thuộc">Đã biết từ này</button>
+                <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={() => daBietTu(muc.tu)} title={tx.boQuaCoiThuoc}>{tx.daBietTu}</button>
                 <span style={{ flex: 1 }} />
-                <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={() => sangKe()} autoFocus>Tiếp tục ↵</button>
+                <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={() => sangKe()} autoFocus>{tx.tiepTucEnter}</button>
               </div>
             </div>
           ) : muc.loai === 'nguPhap' ? (
@@ -390,12 +394,12 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
                 {daCham ? (
                   <>
                     <div className={s.kqChu}>
-                      <div className={s.kqTitle}>{dungCau ? 'Chính xác!' : 'Chưa đúng'}</div>
+                      <div className={s.kqTitle}>{dungCau ? tx.chinhXac : tx.chuaDung}</div>
                       <div className={s.kqSub}>{muc.cau.gt}</div>
                     </div>
-                    <button type="button" className={`${s.btn} ${s.btnLon} ${dungCau ? s.btnDung : s.btnSai}`} onClick={() => sangKe()} autoFocus>Tiếp tục ↵</button>
+                    <button type="button" className={`${s.btn} ${s.btnLon} ${dungCau ? s.btnDung : s.btnSai}`} onClick={() => sangKe()} autoFocus>{tx.tiepTucEnter}</button>
                   </>
-                ) : <span className={s.note} style={{ flex: 1 }}>Phím 1–{Math.min(5, muc.cau.lc.length)} để chọn</span>}
+                ) : <span className={s.note} style={{ flex: 1 }}>{tx.phim1Den(Math.min(5, muc.cau.lc.length))}</span>}
               </div>
             </div>
           ) : muc.loai === 'cau' ? (
@@ -404,18 +408,18 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
                 {daCham ? (
                   <>
                     <div className={s.kqChu}>
-                      <div className={s.kqTitle}>{dungCau ? (vuaHoc ? `Đã học “${vuaHoc}” ✓` : 'Chính xác!') : 'Chưa đúng'}</div>
+                      <div className={s.kqTitle}>{dungCau ? (vuaHoc ? tx.daHocTu(vuaHoc) : tx.chinhXac) : tx.chuaDung}</div>
                       <div className={s.kqSub}><b>{muc.cau.tu.chu}</b>{docHien(muc.cau.tu) ? ` ${docHien(muc.cau.tu)}` : ''} — {muc.cau.tu.nghia}</div>
                     </div>
-                    <button type="button" className={`${s.btn} ${s.btnLon} ${dungCau ? s.btnDung : s.btnSai}`} onClick={() => sangKe()} autoFocus>Tiếp tục ↵</button>
+                    <button type="button" className={`${s.btn} ${s.btnLon} ${dungCau ? s.btnDung : s.btnSai}`} onClick={() => sangKe()} autoFocus>{tx.tiepTucEnter}</button>
                   </>
                 ) : (
                   <>
-                    <span className={s.note} style={{ flex: 1 }}>{['goTu', 'ngheGo', 'xepChu', 'xepCau'].includes(muc.cau.dang) ? 'Enter để kiểm tra' : 'Phím 1–4 để chọn'}</span>
+                    <span className={s.note} style={{ flex: 1 }}>{['goTu', 'ngheGo', 'xepChu', 'xepCau'].includes(muc.cau.dang) ? tx.enterKt : tx.phim14}</span>
                     {['goTu', 'ngheGo', 'xepChu', 'xepCau'].includes(muc.cau.dang) ? (
-                      <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={kiemTra} disabled={muc.cau.dang.startsWith('xep') ? !xep.length : !go.trim()}>Kiểm tra</button>
+                      <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={kiemTra} disabled={muc.cau.dang.startsWith('xep') ? !xep.length : !go.trim()}>{tx.kiemTra}</button>
                     ) : (
-                      <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={() => { setChon(-1); cham(muc.cau, false); }}>Không biết</button>
+                      <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={() => { setChon(-1); cham(muc.cau, false); }}>{tx.khongBiet}</button>
                     )}
                   </>
                 )}
@@ -431,23 +435,27 @@ export function PhienHoc({ nn, tenBai, baiId, tu, cheDo, dong, baiKe, daGap, ngu
 // ─── Thẻ học một từ ───────────────────────────────────────────────────────────────────────────────────────────────
 
 function TheHoc({ w, nn }: { w: TuHoc & { nhanLoai?: string | null; cumTu?: string[] | null; hoTu?: string[] | null; ghiChu?: string | null; anhUrl?: string | null; hanViet?: string | null }; nn: NnCTL }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const d = docHien(w);
   return (
     <div className={s.theTu}>
-      <div className={s.dangLabel}>Từ mới</div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 14, marginTop: 10 }}>
-        <div className={s.minh}>
-          <div className={s.theChu}>{w.chu}</div>
-          {d || w.hanViet ? <div className={s.theDoc}>{d}{w.hanViet ? ` · ${w.hanViet}` : ''}</div> : null}
-        </div>
+      <div className={s.theHai} data-anh={w.anhUrl ? '' : undefined}>
         {w.anhUrl ? <img src={w.anhUrl} alt="" className={s.anh} /> : null}
-        <NutNghe chu={w.chu} nn={nn} />
-        <NutNghe chu={w.chu} nn={nn} cham nhan="Nghe chậm" />
+        <div className={s.minh}>
+          <div className={s.dangLabel}>{tx.tuMoi}</div>
+          <div className={s.theChu} lang={nn}>{w.chu}</div>
+          {d || w.hanViet ? <div className={s.theDoc}>{d}{w.hanViet ? `, ${w.hanViet}` : ''}</div> : null}
+          <div className={s.theNghia}>{w.nghia}</div>
+          <div className={s.nutNghe}>
+            <NutNghe chu={w.chu} nn={nn} />
+            <NutNghe chu={w.chu} nn={nn} cham nhan={tx.ngheCham} />
+            <NutPhatAm cau={w.chu} doc={w.doc} nghia={w.nghia} nn={nn} />
+          </div>
+        </div>
       </div>
-      <div className={s.theNghia}>{w.nghia}</div>
-      <div style={{ marginTop: 10 }}><NutPhatAm cau={w.chu} doc={w.doc} nghia={w.nghia} nn={nn} /></div>
       <div className={s.theMeta}>
-        {w.nhanLoai ? <span className={`${s.chip} ${s.chipNho}`}>{w.nhanLoai}</span> : null}
+        {w.nhanLoai ? <span className={`${s.chip} ${s.chipNho}`}>{tenNoiDung(w.nhanLoai, nt)}</span> : null}
         {w.cap ? <span className={`${s.chip} ${s.chipNho}`}>{w.cap}</span> : null}
       </div>
       {w.viDu ? (
@@ -458,13 +466,13 @@ function TheHoc({ w, nn }: { w: TuHoc & { nhanLoai?: string | null; cumTu?: stri
               {w.viDuDoc && nn !== 'en' ? <div className={s.lineDoc}>{w.viDuDoc}</div> : null}
               {w.viDuNghia ? <div className={s.theVdNghia}>{w.viDuNghia}</div> : null}
             </div>
-            <NutNghe chu={w.viDu} nn={nn} nhan="Nghe câu ví dụ" />
+            <NutNghe chu={w.viDu} nn={nn} nhan={tx.ngheViDu} />
             <NutPhatAm gon cau={w.viDu} doc={nn !== 'en' ? w.viDuDoc : null} nghia={w.viDuNghia} nn={nn} />
           </div>
         </div>
       ) : null}
-      {w.cumTu?.length ? <p className={s.note} style={{ marginTop: 12 }}><b>Cụm hay đi kèm:</b> {w.cumTu.join(' · ')}</p> : null}
-      {w.hoTu?.length ? <p className={s.note} style={{ marginTop: 4 }}><b>Họ từ:</b> {w.hoTu.join(' · ')}</p> : null}
+      {w.cumTu?.length ? <p className={s.note} style={{ marginTop: 12 }}><b>{tx.cumHay}</b> {w.cumTu.join(' · ')}</p> : null}
+      {w.hoTu?.length ? <p className={s.note} style={{ marginTop: 4 }}><b>{tx.hoTu}</b> {w.hoTu.join(' · ')}</p> : null}
       {w.ghiChu ? <p className={s.note} style={{ marginTop: 4 }}>ⓘ {w.ghiChu}</p> : null}
     </div>
   );
@@ -476,6 +484,7 @@ function CauHoiView({ c, nn, chon, go, xep, daCham, setGo, setXep, chonPA }: {
   c: CauHoi; nn: NnCTL; chon: number | null; go: string; xep: number[]; daCham: boolean;
   setGo: (v: string) => void; setXep: (v: number[]) => void; chonPA: (i: number) => void;
 }) {
+  const tx = useChu(CHU_LUYEN);
   const nghe = () => void phat({ text: c.tu.chu, voice: GIONG_MAC_DINH[nn] });
   const ngheCham = () => void phat({ text: c.tu.chu, voice: GIONG_MAC_DINH[nn], toc: 0.7 });
   const kq = (i: number) => (!daCham ? undefined : i === c.dung ? 'dung' : i === chon ? 'sai' : undefined);
@@ -485,26 +494,26 @@ function CauHoiView({ c, nn, chon, go, xep, daCham, setGo, setXep, chonPA }: {
       {c.dang === 'chonNghia' || c.dang === 'chonCachDoc' ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
           <div className={s.deTo}>{c.de}</div>
-          <button type="button" className={s.icoBtn} onClick={nghe} aria-label="Nghe"><Volume2 size={16} /></button>
+          <button type="button" className={s.icoBtn} onClick={nghe} aria-label={tx.nghe}><Volume2 size={16} /></button>
         </div>
       ) : c.dang === 'ngheChonTu' || c.dang === 'ngheGo' ? (
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginTop: 12 }}>
-          <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={nghe}><Volume2 size={20} /> Nghe lại</button>
-          <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={ngheCham}>🐢 Chậm</button>
-          {c.dang === 'ngheGo' ? <span className={s.note}>Gợi ý nghĩa: {c.de}</span> : null}
+          <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={nghe}><Volume2 size={20} /> {tx.ngheLai}</button>
+          <button type="button" className={`${s.btn} ${s.btnPhu}`} onClick={ngheCham}>{tx.chamRua}</button>
+          {c.dang === 'ngheGo' ? <span className={s.note}>{tx.goiYNghia(c.de)}</span> : null}
         </div>
       ) : c.dang === 'dungSai' ? (
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
             <div className={s.deTo}>{c.tu.chu}</div>
-            <button type="button" className={s.icoBtn} onClick={nghe} aria-label="Nghe"><Volume2 size={16} /></button>
+            <button type="button" className={s.icoBtn} onClick={nghe} aria-label={tx.nghe}><Volume2 size={16} /></button>
           </div>
-          <div className={s.deVua}>nghĩa là “{c.de}”?</div>
+          <div className={s.deVua}>{tx.nghiaLa(c.de)}</div>
         </div>
       ) : c.dang === 'dienCau' ? (
         <div className={s.deVua}>{c.de}</div>
       ) : c.dang === 'xepCau' ? (
-        <div className={s.deVua}>Xếp thành câu: “{c.de}”</div>
+        <div className={s.deVua}>{tx.xepCau(c.de)}</div>
       ) : (
         <div className={s.deTo} style={{ fontSize: 'clamp(22px, 3.6vw, 30px)' }}>{c.de}</div>
       )}
@@ -521,10 +530,10 @@ function CauHoiView({ c, nn, chon, go, xep, daCham, setGo, setXep, chonPA }: {
         </div>
       ) : c.dang === 'goTu' || c.dang === 'ngheGo' ? (
         <input className={s.input} value={go} onChange={(e) => setGo(e.target.value)} disabled={daCham} autoFocus autoComplete="off" autoCapitalize="off" spellCheck={false}
-          placeholder={c.dang === 'goTu' ? 'Gõ từ tiếng Anh…' : 'Gõ từ vừa nghe…'} aria-label="Câu trả lời" />
+          placeholder={c.dang === 'goTu' ? tx.goTuAnh : tx.goTuNghe} aria-label={tx.cauTraLoi} />
       ) : c.dang === 'xepChu' || c.dang === 'xepCau' ? (
         <>
-          <div className={s.xepO} aria-label="Đáp án đang xếp">
+          <div className={s.xepO} aria-label={tx.dangXep}>
             {xep.map((i, j) => (
               <button key={`${i}-${j}`} type="button" className={s.manh} disabled={daCham} onClick={() => setXep(xep.filter((_, x) => x !== j))}>{c.manh[i]}</button>
             ))}
@@ -543,10 +552,11 @@ function CauHoiView({ c, nn, chon, go, xep, daCham, setGo, setXep, chonPA }: {
 // ─── Câu ngữ pháp ─────────────────────────────────────────────────────────────────────────────────────────────────
 
 function CauNguPhapView({ diem, c, chon, daCham, chonPA }: { diem: TomTatNguPhap; c: CauQuizNguPhap; chon: number | null; daCham: boolean; chonPA: (i: number) => void }) {
+  const tx = useChu(CHU_LUYEN);
   const kq = (i: number) => (!daCham ? undefined : i === c.da ? 'dung' : i === chon ? 'sai' : undefined);
   return (
     <div>
-      <div className={s.dangLabel} style={{ color: '#7c3aed', display: 'flex', alignItems: 'center', gap: 6 }}><BookOpenCheck size={15} /> Ngữ pháp · {diem.cap}</div>
+      <div className={s.dangLabel} style={{ color: 'rgb(var(--a-phu))', display: 'flex', alignItems: 'center', gap: 6 }}><BookOpenCheck size={15} /> {tx.npCap(diem.cap)}</div>
       <div className={s.note} style={{ marginTop: 6, fontWeight: 700 }}>{diem.tieuDe}{diem.mau ? <span className={s.npMau} style={{ marginLeft: 8 }}>{diem.mau}</span> : null}</div>
       <div className={s.deVua}>{c.h}</div>
       <div className={s.pa}>
@@ -565,6 +575,7 @@ function CauNguPhapView({ diem, c, chon, daCham, chonPA }: { diem: TomTatNguPhap
 // ─── Ghép cặp ─────────────────────────────────────────────────────────────────────────────────────────────────────
 
 function GhepCap({ ds, nn, xong }: { ds: TuHoc[]; nn: NnCTL; xong: (ds: TuHoc[], sai: Set<string>) => void }) {
+  const tx = useChu(CHU_LUYEN);
   const phai = useMemo(() => [...ds].sort(() => Math.random() - 0.5), [ds]);
   const [trai, setTrai] = useState<string | null>(null);
   const [daXong, setDaXong] = useState<Set<string>>(new Set());
@@ -586,7 +597,7 @@ function GhepCap({ ds, nn, xong }: { ds: TuHoc[]; nn: NnCTL; xong: (ds: TuHoc[],
   return (
     <div>
       <div className={s.dangLabel}>{TEN_DANG.ghepCap}</div>
-      <div className={s.deVua}>Ghép từ với nghĩa của nó</div>
+      <div className={s.deVua}>{tx.ghepNghia}</div>
       <div className={s.ghepLuoi}>
         <div className={s.ghepCot}>
           {ds.map((w) => (
@@ -612,42 +623,42 @@ function TongKet({ cheDo, daHoc, biet, dungNgay, sai, gap, chuoiMax, homNay, muc
   homNay: number; mucTieu: number; chan200: boolean; nn: NnCTL; tu: TuHoc[]; baiKe?: (() => void) | null; dong: () => void;
   np: TomTatNguPhap | null; npKq: { dung: number; tong: number }; hanDot: string | null;
 }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const pt = gap ? Math.round(([...dungNgay].filter((k) => !sai.has(k)).length / gap) * 100) : 100;
   const canOn = tu.filter((w) => sai.has(w.k));
   const thuocMoi = cheDo === 'kiemTraDot' ? tu.filter((w) => dungNgay.has(w.k) && !sai.has(w.k)) : [];
-  const tieuDe = cheDo === 'hoc' ? (daHoc.length || biet ? 'Xong bài!' : 'Xong lượt!') : cheDo === 'on' ? 'Ôn xong!'
-    : cheDo === 'kiemTraDot' ? (sai.size ? 'Đã kiểm tra xong' : 'Nhớ hết! 🏆') : 'Kiểm tra xong!';
+  const tieuDe = cheDo === 'hoc' ? (daHoc.length || biet ? tx.xongBai : tx.xongLuot) : cheDo === 'on' ? tx.onXong
+    : cheDo === 'kiemTraDot' ? (sai.size ? tx.daKtXong : tx.nhoHet) : tx.ktXong;
   return (
     <div className={s.tongKet}>
       <div style={{ fontSize: 54 }}>{cheDo === 'hoc' ? (daHoc.length ? '🎉' : '👏') : cheDo === 'kiemTraDot' && !sai.size ? '🏆' : '💪'}</div>
       <h2 className={s.h2}>{tieuDe}</h2>
-      {cheDo === 'hoc' ? <p className={s.lede} style={{ margin: '8px auto 0' }}>Hôm nay {homNay}/{mucTieu} từ mới{homNay >= mucTieu ? ' — đạt mục tiêu! 🎯' : ''}.</p> : null}
+      {cheDo === 'hoc' ? <p className={s.lede} style={{ margin: '8px auto 0' }}>{tx.homNayTu(homNay, mucTieu, homNay >= mucTieu ? tx.datMt : '')}</p> : null}
       <div className={s.tongSo}>
-        {cheDo === 'hoc' ? <div className={s.statO}><div className={s.statSo}>{daHoc.length}</div><div className={s.statNhan}>từ đã học</div></div> : null}
-        {cheDo === 'hoc' && biet ? <div className={s.statO}><div className={s.statSo}>{biet}</div><div className={s.statNhan}>đã biết, bỏ qua</div></div> : null}
-        <div className={s.statO}><div className={s.statSo}>{pt}%</div><div className={s.statNhan}>đúng ngay lần đầu</div></div>
-        <div className={s.statO}><div className={s.statSo}>{chuoiMax}</div><div className={s.statNhan}>chuỗi đúng dài nhất</div></div>
+        {cheDo === 'hoc' ? <div className={s.statO}><div className={s.statSo}>{daHoc.length}</div><div className={s.statNhan}>{tx.tuDaHoc}</div></div> : null}
+        {cheDo === 'hoc' && biet ? <div className={s.statO}><div className={s.statSo}>{biet}</div><div className={s.statNhan}>{tx.daBietBoQua}</div></div> : null}
+        <div className={s.statO}><div className={s.statSo}>{pt}%</div><div className={s.statNhan}>{tx.dungLanDau}</div></div>
+        <div className={s.statO}><div className={s.statSo}>{chuoiMax}</div><div className={s.statNhan}>{tx.chuoiDai}</div></div>
       </div>
-      {daHoc.length ? <p className={s.note} style={{ marginTop: 16 }}>Đã học: {daHoc.map((w) => w.chu).join(' · ')} — đã vào ôn lặp (sổ “Học từ vựng”).</p> : null}
-      {thuocMoi.length ? <p className={s.note} style={{ marginTop: 16 }}>Đã thuộc: {thuocMoi.map((w) => w.chu).join(' · ')} — sẽ không hiện lại trong lượt học mới.</p> : null}
-      {canOn.length ? <p className={s.note} style={{ marginTop: 6 }}>Cần ôn thêm: {canOn.map((w) => w.chu).join(' · ')}{cheDo === 'kiemTraDot' ? ' — đã đưa vào ôn lặp, gặp lại ngay hôm nay.' : ''}</p> : null}
+      {daHoc.length ? <p className={s.note} style={{ marginTop: 16 }}>{tx.daHocDs(daHoc.map((w) => w.chu).join(' · '))}</p> : null}
+      {thuocMoi.length ? <p className={s.note} style={{ marginTop: 16 }}>{tx.daThuocDs(thuocMoi.map((w) => w.chu).join(' · '))}</p> : null}
+      {canOn.length ? <p className={s.note} style={{ marginTop: 6 }}>{tx.canOnDs(canOn.map((w) => w.chu).join(' · '), cheDo === 'kiemTraDot' ? tx.vaoOnLap : '')}</p> : null}
       {hanDot ? (
         <div className={s.bao} style={{ marginTop: 14, textAlign: 'left' }}>
-          <b>Ôn sau 4 ngày:</b> từ vừa học vào đợt kiểm tra — {new Date(hanDot).toLocaleString('vi-VN', { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })} Gấu hỏi lại ở mục “Hôm nay”.
-          Đúng ⇒ đã thuộc; sai ⇒ vào ôn lặp.
-        </div>
+          <b>{tx.on4Ngay}</b> {tx.vaoDot(new Date(hanDot).toLocaleString(maVung(nt), { weekday: 'long', day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' }))}</div>
       ) : null}
       {np ? (
         <div className={s.bao} style={{ marginTop: 10, textAlign: 'left' }}>
-          <b>{npKq.tong ? `Ngữ pháp vừa luyện · đúng ${npKq.dung}/${npKq.tong}` : 'Ngữ pháp đi cùng bài'}:</b> {np.tieuDe}{np.mau ? ` — ${np.mau}` : ''}{np.nghia ? ` (${np.nghia})` : ''}
+          <b>{npKq.tong ? tx.npVuaLuyen(npKq.dung, npKq.tong) : tx.npCungBai}:</b> {np.tieuDe}{np.mau ? ` — ${np.mau}` : ''}{np.nghia ? ` (${np.nghia})` : ''}
         </div>
       ) : null}
-      {chan200 ? <div className={s.bao} style={{ marginTop: 14 }}>Sổ bản miễn phí đã đủ 200 từ — tiến độ vẫn lưu trên trình duyệt này, nhưng không vào ôn lặp của tài khoản. <a href="/pro">Nâng Pro</a> để học không giới hạn trên mọi máy.</div> : null}
+      {chan200 ? <div className={s.bao} style={{ marginTop: 14 }}>{tx.soDay}{' '}<a href="/pro">{tx.nangProNgan}</a> {tx.khongGioiHan}</div> : null}
       <div style={{ display: 'flex', gap: 10, justifyContent: 'center', marginTop: 22, flexWrap: 'wrap' }}>
-        {baiKe && cheDo === 'hoc' ? <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={baiKe}>Học tiếp ↵</button> : null}
-        <button type="button" className={`${s.btn} ${s.btnPhu} ${s.btnLon}`} onClick={dong}>Xong</button>
+        {baiKe && cheDo === 'hoc' ? <button type="button" className={`${s.btn} ${s.btnLon}`} onClick={baiKe}>{tx.hocTiepEnter}</button> : null}
+        <button type="button" className={`${s.btn} ${s.btnPhu} ${s.btnLon}`} onClick={dong}>{tx.xong}</button>
       </div>
-      <p className={s.note} style={{ marginTop: 10 }}>{nn === 'en' ? 'Mẹo: học xong thì nghe một tập podcast cùng cấp để gặp lại từ trong ngữ cảnh.' : ''}</p>
+      <p className={s.note} style={{ marginTop: 10 }}>{nn === 'en' ? tx.meoPodcast : ''}</p>
     </div>
   );
 }

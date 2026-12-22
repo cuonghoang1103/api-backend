@@ -23,7 +23,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs5-on",
     "ten": "⭐ CS.5 — 🧪 Bài tập · bytecode, thứ tự khởi tạo, rò rỉ HashSet, lỗi bộ nhớ, đếm JIT, heap container",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -66,7 +66,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs4-on",
     "ten": "⭐ CS.4 — 🧪 Bài tập · săn lỗi equals, hoá đơn bất biến, view, làm tròn VAT, builder, khoá entity",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -170,7 +170,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs1-on",
     "ten": "⭐ CS.1 — 🧪 Bài tập · max generic, hàm PECS, săn heap pollution, lambda, sắp nhiều khoá, kho generic",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -221,7 +221,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs2-on",
     "ten": "⭐ CS.2 — 🧪 Bài tập · đoán pipeline, bảng điểm, toMap trùng khoá, Optional, f3 kiểu PE, lỗi song song",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -258,7 +258,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs3-on",
     "ten": "⭐ CS.3 — 🧪 Bài tập · record, enum, thanh toán sealed, text block, luồng ảo, viết lại cho JDK 8",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -319,7 +319,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -397,7 +397,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -1220,7 +1220,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -1233,7 +1233,7 @@
    {
     "href": "/courses/object-oriented-programming/learn?lessonSlug=pro192-cs8-on",
     "ten": "⭐ CS.8 — 🧪 Bài tập · đua tiền phạt, deadlock chuyển tiền, quét song song, bảng điều khiển, sản xuất–tiêu thụ, in ra gì",
-    "nguon": "Object-Oriented Programming · ⭐ Chuyên sâu",
+    "nguon": "Object-Oriented Programming · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "PRO192"
@@ -1412,6 +1412,693 @@
     "ten": "13.5 — Phỏng vấn thử: vòng Java Core 60 phút có kịch bản, phiếu chấm và tự ghi hình",
     "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 13",
     "kieu": "video"
+   }
+  ]
+ },
+ "1 · Java Core › Thực hành chặng: Java Core": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.6 — Lab chương 1 + câu hỏi phỏng vấn**: Lõi luật đặt phòng LabFlow bằng record + sealed + exception + collections: tệp khởi đầu, 11 mục kiểm, thang điểm, lời giải ẩn, 5 câu phỏng vấn Java core.\n- **Mốc dự án 2 — Domain bằng Java hiện đại: record, trạng thái sealed, đúng collection**: Mốc dự án 2/22 (sau Chương 1): Domain bằng Java hiện đại: record, trạng thái sealed, đúng collection — yêu cầu, bảng theo đề tài, ví dụ chạy thật, gợi ý theo tầng, đạt khi, nộp gì.\n- **2.7 — Lab chương 2 + câu hỏi phỏng vấn**: Thống kê 200 000 lượt đặt: Stream, Optional, bộ đếm 8 luồng an toàn, gọi 6 lab song song có hết giờ; tệp khởi đầu + bộ kiểm 6 mục, thang điểm, lời giải ẩn, 5 câu phỏng vấn chương 2.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-6-lab-1",
+    "ten": "1.6 — Lab chương 1 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Domain bằng Java hiện đại: record, trạng thái sealed, đúng collection",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-7-lab-2",
+    "ten": "2.7 — Lab chương 2 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Java Core."
+  }
+ },
+ "1 · Java Core › Kiểm tra chặng: Java Core": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.7 — Kiểm tra chương 1 (Spring Boot)\n- 2.8 — Kiểm tra chương 2 (Spring Boot)\n\n### Tự trả lời\n\n1. **JDK, JRE và JVM khác nhau thế nào?**\n2. **`==` khác `equals()` thế nào?**\n3. **ArrayList hay LinkedList?**\n4. **Type erasure là gì, gây hạn chế gì?**\n5. **Functional interface là gì?**\n6. **Các bản LTS của Java?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-1-7-quiz",
+    "ten": "1.7 — Kiểm tra chương 1",
+    "nguon": "Spring Boot · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-8-quiz",
+    "ten": "2.8 — Kiểm tra chương 2",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "1 · Java Core › Thực hành chặng: Java Core"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Java Core, phần nào cần học lại."
+  }
+ },
+ "2 · Đa luồng Java › Thực hành chặng: Đa luồng Java": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 3 — Báo cáo bằng Stream, và một cuộc tranh chấp nhìn thấy được**: Mốc dự án 3/22 (sau Chương 2): Báo cáo bằng Stream, và một cuộc tranh chấp nhìn thấy được — yêu cầu, bảng theo đề tài, ví dụ chạy thật, gợi ý theo tầng, đạt khi, nộp gì.\n- **8.6 — Lab 8: Gỡ lỗi đa luồng & khoá + Mốc 8: CTCache phân mảnh**: Lab chương 8: xử lý bốn phiếu sự cố đa luồng thực tế về nuốt InterruptedException và thread dump HotSpot, va chạm khoá String/Integer và wait/notify/DCL, bẫy nâng cấp ReentrantReadWriteLock và StampedLock, tác dụng phụ C.\n- **9.6 — Lab 9: Gỡ lỗi Pool, CompletableFuture & ngữ cảnh + Mốc 9: CTCache bất đồng bộ**: Lab chương 9: xử lý bốn phiếu sự cố thực tế tại ShipPulse Logistics về ThreadPoolExecutor và bẫy DiscardOldestPolicy, ForkJoinPool ManagedBlocker và lịch dừng câm, deadlock chết đói CompletableFuture cùng bẫy DelaySchedu.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Báo cáo bằng Stream, và một cuộc tranh chấp nhìn thấy được",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-6-lab",
+    "ten": "8.6 — 🧪 Lab 8: Gỡ lỗi đa luồng & khoá + Mốc 8: CTCache phân mảnh",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-6-lab",
+    "ten": "9.6 — 🧪 Lab 9: Gỡ lỗi Pool, CompletableFuture & ngữ cảnh + Mốc 9: CTCache bất đồng bộ",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Đa luồng Java."
+  }
+ },
+ "2 · Đa luồng Java › Kiểm tra chặng: Đa luồng Java": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.7 — Kiểm tra Chương 8 (Java Core In Depth — JVM, Collections, Concurrency & Interviews)\n- 9.7 — Kiểm tra Chương 9 (Java Core In Depth — JVM, Collections, Concurrency & Interviews)\n\n### Tự trả lời\n\n1. **`start()` khác `run()`?**\n2. **ReentrantLock hơn synchronized ở đâu?**\n3. **Các tham số của ThreadPoolExecutor?**\n4. **Điều kiện xảy ra deadlock và cách phòng?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-8-7-quiz",
+    "ten": "8.7 — Kiểm tra Chương 8",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-9-7-quiz",
+    "ten": "9.7 — Kiểm tra Chương 9",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "2 · Đa luồng Java › Thực hành chặng: Đa luồng Java"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Đa luồng Java, phần nào cần học lại."
+  }
+ },
+ "3 · Spring Boot › Thực hành chặng: Spring Boot": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **3.8 — Lab chương 3 + câu hỏi phỏng vấn**: Sửa lõi LabFlow: lô được-cả-hoặc-không, controller không trạng thái, prototype qua ObjectProvider, cấu hình có kiểm tra, aspect @Timed; bộ chấm 6 mục chạy với PostgreSQL (khởi đầu 1/6), thang điểm, lời giải ẩn, 5 câu phỏ.\n- **Mốc dự án 4 — Để Spring nối dây: tầng, tiêm phụ thuộc và luật trong cấu hình**: Mốc dự án 4/22 (sau Chương 3): Để Spring nối dây: tầng, tiêm phụ thuộc và luật trong cấu hình — yêu cầu, bảng theo đề tài, ví dụ chạy thật, gợi ý theo tầng, đạt khi, nộp gì.\n- **7.6 — Lab chương 7 + câu hỏi phỏng vấn**: Chống đặt trùng lịch dưới tải trên HAI bản ứng dụng: bộ chấm 8 mục bắn tới 20 request cùng lúc (khởi đầu 2/8, lời giải 8/8 ×3), hạn mức 2 lượt/ngày, duyệt có version, 409 dạng ProblemDetail; hai bẫy: synchronized 3/8 (kh.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-8-lab-3",
+    "ten": "3.8 — Lab chương 3 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-moc-4",
+    "ten": "🛠 Mốc dự án 4 — Để Spring nối dây: tầng, tiêm phụ thuộc và luật trong cấu hình",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-6-lab-7",
+    "ten": "7.6 — Lab chương 7 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Spring Boot."
+  }
+ },
+ "3 · Spring Boot › Kiểm tra chặng: Spring Boot": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.9 — Kiểm tra chương 3 (Spring Boot)\n- 7.7 — Kiểm tra chương 7 (Spring Boot)\n\n### Tự trả lời\n\n1. **IoC và DI là gì?**\n2. **Một request đi qua Spring MVC thế nào?**\n3. **N+1 là gì, phát hiện và sửa thế nào?**\n4. **Spring Security chặn request ở đâu?**\n5. **Unit test khác integration test? @SpringBootTest khác slice test?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-3-9-quiz",
+    "ten": "3.9 — Kiểm tra chương 3",
+    "nguon": "Spring Boot · Chương 3",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-7-7-quiz",
+    "ten": "7.7 — Kiểm tra chương 7",
+    "nguon": "Spring Boot · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "3 · Spring Boot › Thực hành chặng: Spring Boot"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Spring Boot, phần nào cần học lại."
+  }
+ },
+ "4 · SQL & PostgreSQL › Thực hành chặng: SQL & PostgreSQL": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời**: Mốc dự án 11/17 (sau Chương 11 — Giao dịch & đồng thời): Thao tác then chốt, an toàn khi đồng thời — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn**: Mốc dự án 9/17 (sau Chương 9 — Chỉ mục): Kế hoạch chỉ mục xuất phát từ truy vấn của bạn — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming**: Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở má.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Thao tác then chốt, an toàn khi đồng thời",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-9",
+    "ten": "🛠 Mốc dự án 9 — Kế hoạch chỉ mục xuất phát từ truy vấn của bạn",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-8-sao-luu-nhan-ban-ct-shop",
+    "ten": "Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming",
+    "nguon": "PostgreSQL · Chương 15",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng SQL & PostgreSQL."
+  }
+ },
+ "4 · SQL & PostgreSQL › Kiểm tra chặng: SQL & PostgreSQL": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.5 — Kiểm tra Chương 11 (PostgreSQL)\n- 9.5 — Kiểm tra Chương 9 (PostgreSQL)\n\n### Tự trả lời\n\n1. **Index giúp nhanh hơn thế nào, giá phải trả là gì?**\n2. **ACID là gì?**\n3. **Partitioning khác sharding?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-11-5-quiz",
+    "ten": "11.5 — Kiểm tra Chương 11",
+    "nguon": "PostgreSQL · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-5-quiz",
+    "ten": "9.5 — Kiểm tra Chương 9",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "4 · SQL & PostgreSQL › Thực hành chặng: SQL & PostgreSQL"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng SQL & PostgreSQL, phần nào cần học lại."
+  }
+ },
+ "5 · NoSQL, Redis & sharding › Thực hành chặng: NoSQL, Redis & sharding": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 11 — Mở rộng Redis cho LabFlow: Nhân bản, Sentinel, Cluster và tính dung lượng**: Tự tay xử lý 6 bài toán mở rộng Redis Chương 11 trên Redis thật và ioredis cho LabFlow: dựng nhân bản + dây chuyền + tránh FULLRESYNC bằng repl-backlog-size và masterauth, tái hiện mất lượt ghi bất đồng bộ + kiểm giá trị.\n- **Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả**: Tự tay xử lý 6 bài toán bộ đệm thực chiến chương 6 trên Redis thật và ioredis cho LabFlow: nâng cấp cache-aside năm dòng (try/catch suy giảm an toàn, đệm dấu hiệu rỗng, rắc nhiễu TTL, chọn đúng tầng DTO và chọn khuôn), l.\n- **Lab 9 — Bộ nhớ, đẩy khoá, RDB/AOF và khôi phục Redis cho LabFlow**: Tự tay xử lý 6 bài toán bộ nhớ và lưu lâu dài Chương 9 trên Redis thật và ioredis cho LabFlow trên VPS 6 GB: soi 4 chỉ số bộ nhớ cùng chi phí phụ và bắt thủ phạm theo byte bằng --memkeys, tái hiện 3 bẫy đẩy khoá (OOM bất.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-11",
+    "ten": "🧪 Lab 11 — Mở rộng Redis cho LabFlow: Nhân bản, Sentinel, Cluster và tính dung lượng",
+    "nguon": "Redis · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-6",
+    "ten": "🧪 Lab 6 — Bộ đệm LabFlow: đẩy khoá cũ, chống giẫm đạp, nhất quán và đo hiệu quả",
+    "nguon": "Redis · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-lab-9",
+    "ten": "🧪 Lab 9 — Bộ nhớ, đẩy khoá, RDB/AOF và khôi phục Redis cho LabFlow",
+    "nguon": "Redis · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng NoSQL, Redis & sharding."
+  }
+ },
+ "5 · NoSQL, Redis & sharding › Kiểm tra chặng: NoSQL, Redis & sharding": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 11.6 — Trắc nghiệm: nhân bản, Sentinel và Cluster (Redis)\n- 6.6 — Trắc nghiệm: làm bộ đệm (Redis)\n\n### Tự trả lời\n\n1. **Vì sao Redis nhanh dù xử lý lệnh trên một luồng?**\n2. **RDB khác AOF?**\n3. **Khi nào chọn MongoDB thay PostgreSQL?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-11-6-quiz",
+    "ten": "11.6 — Trắc nghiệm: nhân bản, Sentinel và Cluster",
+    "nguon": "Redis · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-6-6-quiz",
+    "ten": "6.6 — Trắc nghiệm: làm bộ đệm",
+    "nguon": "Redis · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "5 · NoSQL, Redis & sharding › Thực hành chặng: NoSQL, Redis & sharding"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng NoSQL, Redis & sharding, phần nào cần học lại."
+  }
+ },
+ "6 · Kafka & messaging › Thực hành chặng: Kafka & messaging": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **14.6 — Lab chương 14 + câu hỏi phỏng vấn**: Lab có bộ chấm 10 mục trên RabbitMQ và hai instance thật: thông báo mọi quyết định duyệt/từ chối/hết hạn qua outbox, relay an toàn với SKIP LOCKED, worker email idempotent có hàng chết, sống sót khi broker dừng, không si.\n- **Mốc dự án 15 — Việc không nên chặn request: sự kiện, async và hẹn giờ**: Mốc dự án 15/22 (sau Chương 14): Việc không nên chặn request: sự kiện, async và hẹn giờ — yêu cầu, bảng theo đề tài, ví dụ chạy thật, gợi ý theo tầng, đạt khi, nộp gì.\n- **1.5 — Lab 1: Kiểm toán cụm lõi LabFlow & Mốc dự án 1**: Bài lab tổng hợp Chương 1 (partition/offset, cụm 3 broker KRaft & leader epoch, nhân bản ISR/min.insync.replicas, lưu trữ segment/index/Page Cache) kèm hướng dẫn tự viết Mini-Log lưu đĩa hoàn thành Mốc dự án 1.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-6-lab-14",
+    "ten": "14.6 — Lab chương 14 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-moc-15",
+    "ten": "🛠 Mốc dự án 15 — Việc không nên chặn request: sự kiện, async và hẹn giờ",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Kiểm toán cụm lõi LabFlow & Mốc dự án 1",
+    "nguon": "Apache Kafka · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kafka & messaging."
+  }
+ },
+ "6 · Kafka & messaging › Kiểm tra chặng: Kafka & messaging": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 14.7 — Kiểm tra chương 14 (Spring Boot)\n- 1.6 — Kiểm tra Chương 1 (Apache Kafka)\n\n### Tự trả lời\n\n1. **Topic, partition, offset là gì? Kafka đảm bảo thứ tự ở đâu?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-14-7-quiz",
+    "ten": "14.7 — Kiểm tra chương 14",
+    "nguon": "Spring Boot · Chương 14",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Apache Kafka · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "6 · Kafka & messaging › Thực hành chặng: Kafka & messaging"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kafka & messaging, phần nào cần học lại."
+  }
+ },
+ "7 · Microservice & system design › Thực hành chặng: Microservice & system design": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **15.4 — Lab chương 15 + câu hỏi phỏng vấn**: Lab có bộ chấm 10 mục với PostgreSQL, Redis và Jaeger thật: cổng công khai đóng, probe đúng khi CSDL đứng hình, histogram, số đo lượt đặt và lỗi theo mã, gauge, nhãn có giới hạn trước 300 vòng rác, log JSON không giả đượ.\n- **Mốc dự án 16 — Nhìn thấy nó đang chạy: health, số đo và log**: Mốc dự án 16/22 (sau Chương 15): Nhìn thấy nó đang chạy: health, số đo và log — yêu cầu, bảng theo đề tài, ví dụ chạy thật, gợi ý theo tầng, đạt khi, nộp gì.\n- **1.5 — Lab 1: Kiểm toán Năng lực, Chi phí & SLO (DormShuttle) & Mốc dự án 1**: Tổng hợp trọn vẹn Chương 1 qua bài lab thực chiến kiểm toán hệ thống xe buýt nội khu DormShuttle (ước lượng sóng 06:55 và 5 năm, Định luật Little + đo SQLite 30.000 dòng, mô hình chi phí TCO + chốt AI 4 lớp, toán học Sha.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-15-4-lab-15",
+    "ten": "15.4 — Lab chương 15 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-moc-16",
+    "ten": "🛠 Mốc dự án 16 — Nhìn thấy nó đang chạy: health, số đo và log",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Kiểm toán Năng lực, Chi phí & SLO (DormShuttle) & 🛠 Mốc dự án 1",
+    "nguon": "System Design in Practice · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Microservice & system design."
+  }
+ },
+ "7 · Microservice & system design › Kiểm tra chặng: Microservice & system design": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 15.5 — Kiểm tra chương 15 (Spring Boot)\n- 1.6 — Kiểm tra Chương 1 (System Design in Practice)\n\n### Tự trả lời\n\n1. **Khi nào nên tách microservice?**\n2. **Trả lời một câu system design theo khung nào?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-15-5-quiz",
+    "ten": "15.5 — Kiểm tra chương 15",
+    "nguon": "Spring Boot · Chương 15",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "System Design in Practice · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "7 · Microservice & system design › Thực hành chặng: Microservice & system design"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Microservice & system design, phần nào cần học lại."
+  }
+ },
+ "8 · Cloud & DevOps › Thực hành chặng: Cloud & DevOps": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **17.5 — Lab chương 17 + câu hỏi phỏng vấn**: Lab có bộ chấm 10 mục chạy thật: biến bản \"chạy được trên máy em\" của nhóm (Dockerfile ngây thơ, compose đọc .env, Redis mở cổng, workflow không ghim) thành bản giao được — image chia lớp không root không bí mật, compose.\n- **Mốc dự án 18 — Đóng hộp để giao: image Docker, compose và CI**: Mốc dự án 18/22 (sau Chương 17): Đóng hộp để giao: image Docker, compose và CI — yêu cầu, bảng theo đề tài, ví dụ chạy thật, gợi ý theo tầng, đạt khi, nộp gì.\n- **5.5 — Lab: phỏng vấn thử DevOps 45 phút xoay quanh một buổi diễn tập sự cố**: Bài lab: buổi phỏng vấn thử DevOps 45 phút — phần câu hỏi nhanh, rồi một buổi diễn tập sự cố \"502 sau deploy\" người hỏi lật từng thẻ bằng chứng (dựng lại từ sự cố musl/glibc thật), một tình huống đầy đĩa, phiếu chấm theo.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-17-5-lab-17",
+    "ten": "17.5 — Lab chương 17 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-moc-18",
+    "ten": "🛠 Mốc dự án 18 — Đóng hộp để giao: image Docker, compose và CI",
+    "nguon": "Spring Boot · Chương 17",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-5-5-lab-mock-devops",
+    "ten": "5.5 — Lab: phỏng vấn thử DevOps 45 phút xoay quanh một buổi diễn tập sự cố",
+    "nguon": "IT Interview Prep · Chương 5",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cloud & DevOps."
+  }
+ },
+ "8 · Cloud & DevOps › Kiểm tra chặng: Cloud & DevOps": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 17.6 — Kiểm tra chương 17 (Spring Boot)\n- 5.6 — Kiểm tra Chương 5 (IT Interview Prep)\n\n### Tự trả lời\n\n1. **Dockerfile cho Spring Boot nên viết thế nào?**\n2. **Phân quyền trên AWS thế nào cho an toàn?**\n3. **Một pipeline CI/CD tối thiểu gồm gì?**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-17-6-quiz",
+    "ten": "17.6 — Kiểm tra chương 17",
+    "nguon": "Spring Boot · Chương 17",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "IT Interview Prep · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "8 · Cloud & DevOps › Thực hành chặng: Cloud & DevOps"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cloud & DevOps, phần nào cần học lại."
+  }
+ },
+ "9 · DSA & coding › Thực hành chặng: DSA & coding": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.4 — Bộ luyện 2: tám đề có lời giải từng bước**: Tám đề từ dễ tới khó phủ cả chương: bình phương mảng đã sắp, palindrome xoá một ký tự, danh sách liên kết đối xứng, cờ Hà Lan, 3Sum gần nhất, thay ký tự lặp dài nhất, tìm mọi anagram, đếm mảng con có điểm nhỏ hơn k — mỗi.\n- **13.6 — Lab 13: trả lời phỏng vấn bằng bằng chứng + Mốc dự án 13**: Kiểm sáu khẳng định bằng mã, viết bộ chạy việc theo thứ tự từng khoá trong giờ, và biến dự án CTCache thành câu chuyện phỏng vấn mà mọi con số đều có bằng chứng.\n- **11.3 — Lab 11: Mẫu thiết kế trong JDK + Mốc dự án 11**: Lab chương 11: xử lý ba phiếu thực chiến tại VeloPay Gateway về Static Factory/Builder/Flyweight/Singleton (JEP 390, Reflection, Deserialization), Decorator/Adapter/Dynamic Proxy (bẫy live view, InvocationTargetException.\n- **Code Lab: Coding Interview Prep — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-4-luyen",
+    "ten": "2.4 — Bộ luyện 2: tám đề có lời giải từng bước",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-13-6-lab",
+    "ten": "13.6 — 🧪 Lab 13: trả lời phỏng vấn bằng bằng chứng + 🛠 Mốc dự án 13",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-11-3-lab",
+    "ten": "11.3 — 🧪 Lab 11: Mẫu thiết kế trong JDK + Mốc dự án 11",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Code Lab: Coding Interview Prep — Luyện tập",
+    "nguon": "196 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng DSA & coding."
+  }
+ },
+ "9 · DSA & coding › Kiểm tra chặng: DSA & coding": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.5 — Quiz chương 2: hai con trỏ và cửa sổ trượt (Coding Interview Prep)\n- 0.3 — Kiểm tra Mục 0 (Coding Interview Prep)\n\n### Tự trả lời\n\n1. **Quy trình giải một bài coding trước mặt người phỏng vấn?**\n2. **Viết LRU cache.**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-2-5-quiz",
+    "ten": "2.5 — Quiz chương 2: hai con trỏ và cửa sổ trượt",
+    "nguon": "Coding Interview Prep · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "9 · DSA & coding › Thực hành chặng: DSA & coding"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng DSA & coding, phần nào cần học lại."
+  }
+ },
+ "10 · Kể dự án › Thực hành chặng: Kể dự án": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.5 — Lab 2: quay video tự giới thiệu (90 giây tiếng Việt + 60 giây tiếng Anh) và tự chấm**: Bài lab làm được ngay: dựng góc quay như phỏng vấn online, quay ba lượt phần tự giới thiệu tiếng Việt 90 giây và tiếng Anh 60 giây, xem lại với bảng kiểm (thời lượng, từ đệm, ánh mắt, tốc độ, móc câu), tự chấm bằng rubri.\n- **12.6 — Lab 12: ba phiếu sự cố + Mốc dự án 12**: Tái hiện và sửa ba sự cố hiệu năng (cấp phát, pool đói luồng, rò rỉ) rồi đo CTCache trước và sau bằng phân vị, định luật Little và JFR.\n- **7.4 — Lab 7: Nâng cấp JDK 21 & JPMS + Mốc 7: Đóng gói module CTCache**: Lab chương 7: xử lý bốn phiếu sự cố thật về classfile Preview 65.65535 và cờ JVM cũ, đóng gói mạnh --add-opens và split package, kiểm toán jdeprscan/jdeps cùng bẫy Cleaner bắt this và chuẩn bị JEP 500, Multi-Release JAR.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-5-lab-tu-gioi-thieu",
+    "ten": "2.5 — Lab 2: quay video tự giới thiệu (90 giây tiếng Việt + 60 giây tiếng Anh) và tự chấm",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-6-lab",
+    "ten": "12.6 — 🧪 Lab 12: ba phiếu sự cố + 🛠 Mốc dự án 12",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 12",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-7-4-lab",
+    "ten": "7.4 — 🧪 Lab 7: Nâng cấp JDK 21 & JPMS + Mốc 7: Đóng gói module CTCache",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kể dự án."
+  }
+ },
+ "10 · Kể dự án › Kiểm tra chặng: Kể dự án": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (IT Interview Prep)\n- 12.7 — Kiểm tra Chương 12 (Java Core In Depth — JVM, Collections, Concurrency & Interviews)\n\n### Tự trả lời\n\n1. **\"Kể về dự án bạn tự hào nhất.\"**\n2. **\"Kể một quyết định kỹ thuật có đánh đổi.\"**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-12-7-quiz",
+    "ten": "12.7 — Kiểm tra Chương 12",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "10 · Kể dự án › Thực hành chặng: Kể dự án"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kể dự án, phần nào cần học lại."
+  }
+ },
+ "11 · Dùng AI khi code › Thực hành chặng: Dùng AI khi code": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **AI coding: dùng giỏi và kiểm chứng được**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Dùng AI khi code."
+  }
+ },
+ "11 · Dùng AI khi code › Kiểm tra chặng: Dùng AI khi code": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. **\"Bạn dùng AI khi lập trình thế nào?\"**\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "11 · Dùng AI khi code › Thực hành chặng: Dùng AI khi code"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Dùng AI khi code, phần nào cần học lại."
+  }
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Thực hành chặng: Tiếng Anh & phỏng vấn hành vi": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **8.5 — Lab 8: bảy ngày nói tiếng Anh, 15 phút mỗi ngày, có ghi âm và phiếu chấm**: Lab bảy ngày cho người kém tiếng Anh: lịch 15 phút/ngày (ghi âm mốc, shadowing, kể dự án, 10 từ khó, câu cứu nguy, phỏng vấn thử 10 phút, ghi lại và so sánh), phiếu chấm năm tiêu chí, gợi ý dùng trợ lý AI giọng nói làm n.\n- **4.6 — Lab: phỏng vấn thử backend 45 phút có kịch bản và phiếu chấm**: Bài lab: chạy một buổi phỏng vấn thử backend 45 phút với bạn bè (hoặc tự quay), theo kịch bản canh giờ, nhánh Node hoặc Java, có bài review code bắt lỗi SQL injection/thiếu kiểm quyền/thiếu await, phiếu chấm theo năm tín.\n- **9.5 — Lab 9: viết bốn email và chọn giữa hai offer**: Lab hai phần: (1) viết bốn email thật (cảm ơn, hỏi tiếp, xin góp ý, nhận hoặc từ chối offer) bằng tiếng Việt và tiếng Anh theo tình huống cho sẵn; (2) đọc hai offer minh hoạ, tìm dấu hiệu rủi ro và lừa đảo, chấm bảng trọ.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-5-lab-noi-tieng-anh",
+    "ten": "8.5 — Lab 8: bảy ngày nói tiếng Anh, 15 phút mỗi ngày, có ghi âm và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-6-lab-mock-backend",
+    "ten": "4.6 — Lab: phỏng vấn thử backend 45 phút có kịch bản và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-5-lab-email-offer",
+    "ten": "9.5 — Lab 9: viết bốn email và chọn giữa hai offer",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếng Anh & phỏng vấn hành vi."
+  }
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Kiểm tra chặng: Tiếng Anh & phỏng vấn hành vi": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (IT Interview Prep)\n- 4.7 — Kiểm tra Chương 4 (IT Interview Prep)\n\n### Tự trả lời\n\n1. **\"Introduce yourself.\"**\n2. **\"Kể một lần bất đồng với đồng đội.\"**\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-7-quiz",
+    "ten": "4.7 — Kiểm tra Chương 4",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "12 · Tiếng Anh & phỏng vấn hành vi › Thực hành chặng: Tiếng Anh & phỏng vấn hành vi"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếng Anh & phỏng vấn hành vi, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: buổi phỏng vấn thử trọn vẹn 90 phút": {
+  "body": "**Vì sao cần:** Biết từng phần chưa đủ. Trả lời liền mạch dưới áp lực là một kỹ năng riêng.\n\n### Yêu cầu\n\n- 10 phút giới thiệu và dự án\n- 30 phút Java, Spring, SQL\n- 25 phút code\n- 20 phút thiết kế\n- 5 phút hỏi lại\n\n### Làm từng bước\n\n1. Mời một người đi làm hoặc dùng phần luyện phỏng vấn trên web\n2. Ghi âm\n3. Chấm từng phần\n4. Học lại hai phần yếu nhất\n5. Làm lại sau một tuần\n\n**Đạt khi:** lần hai tăng điểm ở hai phần yếu, không câu nào phải trả lời bằng định nghĩa thuộc lòng.",
+  "lessons": [
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-2-7-lab-2",
+    "ten": "2.7 — Lab chương 2 + câu hỏi phỏng vấn",
+    "nguon": "Spring Boot · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-13-6-lab",
+    "ten": "13.6 — 🧪 Lab 13: trả lời phỏng vấn bằng bằng chứng + 🛠 Mốc dự án 13",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-4-6-lab-mock-backend",
+    "ten": "4.6 — Lab: phỏng vấn thử backend 45 phút có kịch bản và phiếu chấm",
+    "nguon": "IT Interview Prep · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 720,
+   "batBuoc": true,
+   "lamDuoc": "Trải qua phỏng vấn thử trọn vẹn và biết phần cần sửa."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Câu nào làm bạn im lặng lâu nhất?\n2. Bạn có ví dụ thật cho mỗi công nghệ trong CV không?\n3. Bạn hỏi lại người phỏng vấn điều gì?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: buổi phỏng vấn thử trọn vẹn 90 phút"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  },
+  "lessons": [
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
    }
   ]
  }

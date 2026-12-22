@@ -1585,7 +1585,7 @@ ${PROPS106}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ10 = [
   Q('PATCH /v0/me merged the body into the Account entity with readerForUpdating and Lan sent "role":"ADMIN". Why could she still not approve bookings right after the request?|||PATCH /v0/me trộn thân request vào entity Account bằng readerForUpdating và Lan gửi "role":"ADMIN". Vì sao ngay sau request đó Lan vẫn chưa duyệt được lượt đặt?', [
     'The CHECK constraint rejected ADMIN|||Ràng buộc CHECK từ chối ADMIN',

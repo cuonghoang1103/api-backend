@@ -15,11 +15,13 @@ import { NenKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NenKhungCanh';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import { NutKhungCanh } from '@/components/sach-hoc/vo/khung-canh/NutKhungCanh';
 import { useKhungCanh } from '@/components/sach-hoc/vo/khung-canh/useKhungCanh';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import { ANH } from './anh';
 import { AmOn } from './AmOn';
 import { hanPhan, nganCua, tenPhan } from './chuTu';
 import { LichThuoc } from './LichThuoc';
 import s from './tu.module.css';
+import { useChuTuDien } from './useChuTuDien';
 
 /** Vị trí ngăn trên ảnh, phần trăm: máy tính 7 cột, điện thoại 3 cột. */
 const TOA = {
@@ -31,6 +33,7 @@ const itChuyenDong = () => window.matchMedia('(prefers-reduced-motion: reduce)')
 const coO = (t: string) => ([...t].length > 2 ? 'min(19cqh, 21cqw)' : [...t].length > 1 ? 'min(25cqh, 28cqw)' : 'min(41cqh, 46cqw)');
 
 export default function TuChu(p: TongQuanProps) {
+  const cx = useChuTuDien();
   const { course, done, plan, savePlan, loggedIn, sanSang, furi, onFuri, onOpen, onOpenDay, onMucLuc, onCongCu, onHoi, nutVo, nutPhongCach } = p;
   const DAYS = course.days;
   const kc = useKhungCanh();
@@ -52,10 +55,12 @@ export default function TuChu(p: TongQuanProps) {
   const nut = useRef<(HTMLButtonElement | null)[]>([]);
   const hen = useRef<ReturnType<typeof setTimeout>>(undefined);
   useEffect(() => () => { clearTimeout(hen.current); stopAudio(); }, []);
+  const im = useIm();
   const keo = (i: number) => {
     clearTimeout(hen.current);
     setZoom(i);
     const it = itChuyenDong();
+    keu('nganGo', { sau: 0.2 }); // lại gần tủ trước, ngăn mở ở giây 0,43
     hen.current = setTimeout(() => {
       setMo(i);
       phong.current?.scrollIntoView({ block: 'start', behavior: it ? 'auto' : 'smooth' });
@@ -64,6 +69,7 @@ export default function TuChu(p: TongQuanProps) {
   };
   const day = useCallback(() => {
     clearTimeout(hen.current); stopAudio();
+    keu('dayNgan');
     const i = mo;
     setMo(null); setZoom(null);
     if (i !== null) requestAnimationFrame(() => nut.current[i]?.focus({ preventScroll: true }));
@@ -83,40 +89,40 @@ export default function TuChu(p: TongQuanProps) {
       <div className={s.xa}>
         <div>
           <NutDoiNgonNgu lop={s.the} />
-          <button type="button" className={s.the} onClick={onMucLuc}>Danh sách bài</button>
-          <button type="button" className={s.the} onClick={onHoi}>Hỏi CuongMini</button>
-          <button type="button" className={s.the} onClick={onCongCu}>Công cụ</button>
+          <button type="button" className={s.the} onClick={onMucLuc}>{cx.dsBai}</button>
+          <button type="button" className={s.the} onClick={onHoi}>{cx.hoiMini}</button>
+          <button type="button" className={s.the} onClick={onCongCu}>{cx.congCu}</button>
         </div>
         <div>
-          <button type="button" className={s.the} onClick={onFuri}>{furi ? 'Ẩn pinyin' : 'Hiện pinyin'}</button>
+          <button type="button" className={s.the} onClick={onFuri}>{furi ? cx.anPinyin : cx.hienPinyin}</button>
           {nutPhongCach?.(s.the)}
           <NutKhungCanh kc={kc} lop={s.the} />
-          <button type="button" className={s.the} onClick={toggleTheme}>{toi ? 'Trời sáng' : 'Trời tối'}</button>
+          <button type="button" className={s.the} onClick={toggleTheme}>{toi ? cx.troiSang : cx.troiToi}</button>
         </div>
       </div>
 
-      <section ref={phong} className={s.phong} aria-label="Tủ ngăn kéo, mỗi ngăn một bài">
+      <section ref={phong} className={s.phong} aria-label={cx.tuNgan}>
         <div className={s.may} data-gan={zoom !== null || undefined} data-mo={mo !== null || undefined} {...(mo !== null ? ({ inert: '' } as object) : null)} style={zoom === null ? undefined : tamNgan(zoom)}>
           <picture>
             <source media="(max-width: 760px)" srcSet={ANH.tuDt} width={880} height={2463} />
-            <img className={s.anhTu} src={ANH.tu} alt="Tủ gỗ hai mươi mốt ngăn, treo biển 百字柜" width={1840} height={1190} />
+            <img className={s.anhTu} src={ANH.tu} alt={cx.tuAlt} width={1840} height={1190} />
           </picture>
           {/* Cửa sổ trên tường: nhìn ra đúng khung cảnh người học đang chọn. */}
           <div className={s.cuaSo} aria-hidden><div className={s.ngoaiTroi}><NenKhungCanh kc={kc} kieu="bai" /></div></div>
-          <ol className={s.cacNgan}>
+          <ol className={s.cacNgan} {...im}>
             {ngan.map((n, i) => {
               const dan = !n.co.length, day0 = sanSang && xong[i];
               return (
                 <li key={n.d.n} className={s.ngan} data-tiep={(sanSang && i === tiep && !xong[i]) || undefined} style={viTri(i)}>
                   <button
-                    ref={(e) => { nut.current[i] = e; }} type="button" title={`Bài ${n.so}: ${n.ten}`} onClick={() => keo(i)}
-                    aria-label={`Bài ${n.so}, ${n.chu}, ${n.ten}${dan ? ', sắp có' : day0 ? ', đã học xong' : ''}`}
+                    ref={(e) => { nut.current[i] = e; }} type="button" title={cx.baiTen(n.so, n.ten)} onClick={() => keo(i)}
+                    aria-label={cx.nganX(n.so, n.chu, n.ten, dan ? 1 : day0 ? 2 : 0)}
                   />
                   <i aria-hidden className={s.soNgan}>{n.so}</i>
                   <span aria-hidden className={s.nhanNgan} data-mo={dan || undefined}>
                     {furi && <span className={s.pinNgan}>{n.pin}</span>}
                     <span className={s.chuNgan} data-to={!furi || undefined}>{n.chu}</span>
-                    {dan && <em style={{ transform: `rotate(${NGHIENG[i % 5]}deg)` }}>sắp có</em>}
+                    {dan && <em style={{ transform: `rotate(${NGHIENG[i % 5]}deg)` }}>{cx.sapCo}</em>}
                     {day0 && <b className={s.hat} />}
                   </span>
                 </li>
@@ -127,21 +133,21 @@ export default function TuChu(p: TongQuanProps) {
 
         {zoom === null && (
           <div className={s.loi}>
-            <h1>Tủ trăm chữ</h1>
-            <p className={s.giay}>Mỗi ngăn là một bài. Kéo ra học, học xong thì ngăn đầy chữ.</p>
-            <button type="button" className={`${s.the} ${s.son} ${s.to}`} onClick={() => keo(tiep)}>
-              <span>{sanSang && xong.some(Boolean) ? 'Học tiếp' : 'Bắt đầu'}: Bài {ngan[tiep].so}, {ngan[tiep].ten.split(/[,—]/)[0].trim()}</span>
+            <h1>{cx.tuTen}</h1>
+            <p className={s.giay}>{cx.tuMo}</p>
+            <button type="button" className={`${s.the} ${s.son} ${s.to}`} {...im} onClick={() => keo(tiep)}>
+              <span>{sanSang && xong.some(Boolean) ? cx.hocTiep : cx.batDau}: {cx.bai(ngan[tiep].so)}, {ngan[tiep].ten.split(/[,—]/)[0].trim()}</span>
             </button>
           </div>
         )}
 
         {cur && mo !== null && (
-          <div className={s.mo} role="dialog" aria-label={`Bài ${cur.so}: ${cur.ten}`}>
+          <div className={s.mo} role="dialog" aria-label={cx.baiTen(cur.so, cur.ten)}>
             <div className={s.moDau}>
-              <button type="button" className={s.the} onClick={day}>Đẩy ngăn vào</button>
-              <h2 ref={tieuDe} tabIndex={-1}>Bài {cur.so}: {cur.ten}</h2>
-              {cur.cau && <button type="button" lang="zh" className={s.cau} aria-label={`Nghe: ${cur.cau}`} onClick={() => void play({ text: cur.cau })}>{cur.cau}</button>}
-              {cur.co.length > 0 && <button type="button" className={`${s.the} ${s.son}`} onClick={() => onOpenDay(cur.d.n)}>Mở sách bài này</button>}
+              <button type="button" className={s.the} {...im} onClick={day}>{cx.dayNgan}</button>
+              <h2 ref={tieuDe} tabIndex={-1}>{cx.baiTen(cur.so, cur.ten)}</h2>
+              {cur.cau && <button type="button" lang="zh" className={s.cau} aria-label={cx.nghe(cur.cau)} onClick={() => void play({ text: cur.cau })}>{cur.cau}</button>}
+              {cur.co.length > 0 && <button type="button" className={`${s.the} ${s.son}`} onClick={() => onOpenDay(cur.d.n)}>{cx.moSach}</button>}
             </div>
             <div className={s.khe}>
               <div className={s.hoc} key={cur.so}>
@@ -155,7 +161,7 @@ export default function TuChu(p: TongQuanProps) {
                       <li key={l.id} style={viO(k)}>
                         <button type="button" data-day={(sanSang && done.includes(l.id)) || undefined} onClick={() => onOpen(l)}>
                           <span className={s.khoi} aria-hidden><span lang="zh" style={{ fontSize: coO(hanPhan(course, l)) }}>{hanPhan(course, l)}</span></span>
-                          <span className={s.tenO}>{tenPhan(course, l)}<small>{sanSang && done.includes(l.id) ? 'đã đầy' : `${l.minutes} phút`}</small></span>
+                          <span className={s.tenO}>{tenPhan(course, l, cx.phanBai0)}<small>{sanSang && done.includes(l.id) ? cx.daDay : cx.phut(l.minutes)}</small></span>
                         </button>
                       </li>
                     ))}
@@ -163,18 +169,18 @@ export default function TuChu(p: TongQuanProps) {
                       <li style={viO(cur.co.length)}>
                         <button type="button" onClick={() => luyen(mo)}>
                           <span className={s.khoi} aria-hidden><span lang="zh" style={{ fontSize: coO('写') }}>写</span></span>
-                          <span className={s.tenO}>Luyện viết<small>bốc chữ</small></span>
+                          <span className={s.tenO}>{cx.luyenViet}<small>{cx.bocChuNho}</small></span>
                         </button>
                       </li>
                     )}
                   </ol>
-                ) : <p className={s.niem}>Bài đang soạn, sắp mở niêm</p>}
+                ) : <p className={s.niem}>{cx.dangSoan}</p>}
                 <span aria-hidden lang="zh" className={s.bien}>{cur.chu} {furi ? cur.pin : ''}</span>
               </div>
             </div>
             <p className={s.moLoi}>
-              {!cur.co.length ? 'Ngăn này mở khi bài soạn xong.' : sanSang && xong[mo] ? 'Ngăn này đã đầy. Mở lại ô nào cũng được.' : 'Mỗi ô là một phần của bài. Học lần lượt từ trái sang.'}
-              {cur.co.length >= 8 && <button type="button" className={s.the} onClick={() => luyen(mo)}>Luyện viết: bốc chữ</button>}
+              {!cur.co.length ? cx.nganCho : sanSang && xong[mo] ? cx.nganDay : cx.nganMo}
+              {cur.co.length >= 8 && <button type="button" className={s.the} onClick={() => luyen(mo)}>{cx.luyenVietBoc}</button>}
             </p>
           </div>
         )}
@@ -183,15 +189,15 @@ export default function TuChu(p: TongQuanProps) {
       <section className={s.bep}>
         <NenKhungCanh kc={kc} kieu="ban" />
         <div className={s.hai}>
-          <LichThuoc course={course} plan={plan} savePlan={savePlan} sanSang={sanSang} xongNgay={xong} loggedIn={loggedIn} onOpenDay={(n) => (ngan[n - 1].co.length ? onOpenDay(n) : keo(n - 1))} />
+          <LichThuoc course={course} done={done} plan={plan} savePlan={savePlan} sanSang={sanSang} xongNgay={xong} loggedIn={loggedIn} onOpenDay={(n) => (ngan[n - 1].co.length ? onOpenDay(n) : keo(n - 1))} />
           <div>
             <AmOn course={course} done={done} sanSang={sanSang} furi={furi} />
             <div className={`${s.giay} ${s.them}`}>
-              <h2>Bắt đầu từ đâu?</h2>
-              {sanSang && <p>Đã đầy {xong.filter(Boolean).length} trên {coBai} ngăn đang có bài, {ngan.reduce((a, n) => a + n.co.filter((l) => done.includes(l.id)).length, 0)} trên {ngan.reduce((a, n) => a + n.co.length, 0)} phần.</p>}
+              <h2>{cx.batDauDau}</h2>
+              {sanSang && <p>{cx.demNgan(xong.filter(Boolean).length, coBai, ngan.reduce((a, n) => a + n.co.filter((l) => done.includes(l.id)).length, 0), ngan.reduce((a, n) => a + n.co.length, 0))}</p>}
               <ul>
                 <li><button type="button" onClick={() => onOpen(course.intro)}>{course.intro.title}</button></li>
-                <li><button type="button" onClick={onMucLuc}>Danh sách bài dạng chữ</button></li>
+                <li><button type="button" onClick={onMucLuc}>{cx.dsBaiChu}</button></li>
                 {(course.extras ?? []).filter(isReady).map((l) => <li key={l.id}><button type="button" onClick={() => onOpen(l)}>{l.title}</button></li>)}
               </ul>
             </div>
@@ -200,8 +206,7 @@ export default function TuChu(p: TongQuanProps) {
         <footer className={s.chan}>
           {nutVo}
           <p>
-            Giọng người bản xứ ở phần Cân thanh điệu: bộ thu âm Audio-CMN (Chen Wang, Yue Tan, Hugo Lopez), CC BY-SA 4.0. Nét chữ: hanzi-writer-data (Arphic).
-            Vân gỗ, tường, bình, ấm trà: Poly Haven (CC0). Phông Ma Shan Zheng, Noto Serif CJK (OFL).
+            {cx.nguonTu}
           </p>
         </footer>
       </section>

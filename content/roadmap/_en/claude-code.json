@@ -1,0 +1,680 @@
+{
+ "_": {
+  "ten": "Claude Code",
+  "moTa": "Master Claude Code, Anthropic's agentic coding CLI: installation, sessions, CLAUDE.md, slash commands, MCP, hooks, subagents, skills, plugins, permissions and best practices."
+ },
+ "_chang": {
+  "Giới thiệu": {
+   "ten": "Introduction",
+   "tenNgan": "Introduction"
+  },
+  "Cách dùng Claude": {
+   "ten": "Using Claude",
+   "tenNgan": "Using Claude"
+  },
+  "Phím tắt & tiền tố": {
+   "ten": "Shortcuts & Prefixes",
+   "tenNgan": "Shortcuts & Prefixes"
+  },
+  "Lệnh claude (CLI)": {
+   "ten": "The claude Command (CLI)",
+   "tenNgan": "The claude Command"
+  },
+  "Lệnh phiên (Session)": {
+   "ten": "Session Commands",
+   "tenNgan": "Session Commands"
+  },
+  "Ngữ cảnh & Bộ nhớ": {
+   "ten": "Context & Memory",
+   "tenNgan": "Context & Memory"
+  },
+  "Cấu hình": {
+   "ten": "Configuration",
+   "tenNgan": "Configuration"
+  },
+  "Hiểu các khái niệm": {
+   "ten": "Core Concepts",
+   "tenNgan": "Core Concepts"
+  },
+  "Chọn model": {
+   "ten": "Choosing a Model",
+   "tenNgan": "Choosing a Model"
+  },
+  "Claude Workflow": {
+   "ten": "Claude Workflow",
+   "tenNgan": "Claude Workflow"
+  },
+  "CLAUDE.md chi tiết": {
+   "ten": "CLAUDE.md in Depth",
+   "tenNgan": "CLAUDE.md in Depth"
+  },
+  "Skills": {
+   "ten": "Skills",
+   "tenNgan": "Skills"
+  },
+  "Subagents": {
+   "ten": "Subagents",
+   "tenNgan": "Subagents"
+  },
+  "Hooks": {
+   "ten": "Hooks",
+   "tenNgan": "Hooks"
+  },
+  "Vòng lặp & Quản lý ngữ cảnh": {
+   "ten": "Loops & Context Management",
+   "tenNgan": "Loops & Context"
+  },
+  "Advanced Claude Code": {
+   "ten": "Advanced Claude Code",
+   "tenNgan": "Advanced Claude Code"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Giới thiệu › Claude Code là gì": {
+  "ten": "What Claude Code Is",
+  "moTa": "An agentic CLI that reads and edits code, runs commands, and uses tools right in your terminal. It is more than a chatbot."
+ },
+ "Giới thiệu › Coding Agent là gì": {
+  "ten": "What a Coding Agent Is",
+  "moTa": "An AI agent that plans and carries out multi-step work (read, edit, run) on its own instead of only making suggestions."
+ },
+ "Giới thiệu › Agentic Loop là gì": {
+  "ten": "What the Agentic Loop Is",
+  "moTa": "A loop of plan, read files, edit, run tests, observe, and repeat until the task is done."
+ },
+ "Giới thiệu › Vibe Coding là gì": {
+  "ten": "What Vibe Coding Is",
+  "moTa": "Build software by giving instructions to an AI. See the Vibe Coding roadmap."
+ },
+ "Giới thiệu › Cài đặt Claude": {
+  "ten": "Install Claude",
+  "moTa": "Install it with npm, sign in, and run your first session in your repo."
+ },
+ "Giới thiệu › Subscription vs API": {
+  "ten": "Subscription vs API",
+  "moTa": "Use a subscription plan (Pro/Max) or an API key billed per token. Choose based on your needs."
+ },
+ "Giới thiệu › API usage": {
+  "ten": "API Usage",
+  "moTa": "Run Claude Code with an API key (Anthropic/Bedrock/Vertex) and track token costs."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "ten": "Stage Practice: Introduction",
+  "moTa": "You can do the main work of the \"Introduction\" stage on your own."
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "ten": "Stage Check: Introduction",
+  "moTa": "You know which parts of \"Introduction\" you have mastered and which to revisit."
+ },
+ "Cách dùng Claude › Claude CLI": {
+  "ten": "Claude CLI",
+  "moTa": "The main way to use it: run claude in the terminal and work with your repo directly."
+ },
+ "Cách dùng Claude › Desktop App": {
+  "ten": "Desktop App",
+  "moTa": "Use Claude Code through the desktop app, with no terminal needed."
+ },
+ "Cách dùng Claude › Editor Extensions": {
+  "ten": "Editor Extensions",
+  "moTa": "Run it in VS Code / JetBrains: review diffs and run commands right in the editor."
+ },
+ "Cách dùng Claude › Mobile (Channels)": {
+  "ten": "Mobile (Channels)",
+  "moTa": "Control the agent through messaging channels or third-party integrations."
+ },
+ "Cách dùng Claude › Community Tools": {
+  "ten": "Community Tools",
+  "moTa": "Community tools that extend Claude Code (awesome lists, wrappers, and so on)."
+ },
+ "Cách dùng Claude › Common Usecases": {
+  "ten": "Common Usecases",
+  "moTa": "Fix bugs, refactor, write tests, explain code, create pull requests, write documentation."
+ },
+ "Cách dùng Claude › Thực hành chặng: Cách dùng Claude": {
+  "ten": "Stage Practice: Using Claude",
+  "moTa": "You can do the main work of the \"Using Claude\" stage on your own."
+ },
+ "Cách dùng Claude › Kiểm tra chặng: Cách dùng Claude": {
+  "ten": "Stage Check: Using Claude",
+  "moTa": "You know which parts of \"Using Claude\" you have mastered and which to revisit."
+ },
+ "Phím tắt & tiền tố › Ctrl+C": {
+  "ten": "Ctrl+C",
+  "moTa": "Cancel the running operation / exit the current input box."
+ },
+ "Phím tắt & tiền tố › Ctrl+R": {
+  "ten": "Ctrl+R",
+  "moTa": "Reverse search through your command history."
+ },
+ "Phím tắt & tiền tố › Esc": {
+  "ten": "Esc",
+  "moTa": "Interrupt a Claude response that is running."
+ },
+ "Phím tắt & tiền tố › Esc + Esc": {
+  "ten": "Esc + Esc",
+  "moTa": "Edit or go back to a previous message (rewind the conversation)."
+ },
+ "Phím tắt & tiền tố › Shift+Tab": {
+  "ten": "Shift+Tab",
+  "moTa": "Switch the automation mode (auto-accept / Plan mode)."
+ },
+ "Phím tắt & tiền tố › Slash Commands (/)": {
+  "ten": "Slash Commands (/)",
+  "moTa": "Type / to call built-in and custom commands."
+ },
+ "Phím tắt & tiền tố › Tiền tố ! (bash)": {
+  "ten": "Prefix ! (bash)",
+  "moTa": "Start a line with ! to run a shell command directly."
+ },
+ "Phím tắt & tiền tố › Tiền tố \\ (xuống dòng)": {
+  "ten": "Prefix \\ (New Line)",
+  "moTa": "Use \\ to enter multiple lines in one prompt."
+ },
+ "Phím tắt & tiền tố › Tiền tố @ (nhắc file)": {
+  "ten": "Prefix @ (Mention a File)",
+  "moTa": "Type @ to quickly reference a file or folder in the context."
+ },
+ "Phím tắt & tiền tố › Thực hành chặng: Phím tắt & tiền tố": {
+  "ten": "Stage Practice: Shortcuts & Prefixes",
+  "moTa": "You can do the main work of the \"Shortcuts & Prefixes\" stage on your own."
+ },
+ "Phím tắt & tiền tố › Kiểm tra chặng: Phím tắt & tiền tố": {
+  "ten": "Stage Check: Shortcuts & Prefixes",
+  "moTa": "You know which parts of \"Shortcuts & Prefixes\" you have mastered and which to revisit."
+ },
+ "Lệnh claude (CLI) › claude": {
+  "ten": "claude",
+  "moTa": "Open an interactive session in the current directory."
+ },
+ "Lệnh claude (CLI) › claude -c (--continue)": {
+  "ten": "claude -c (--continue)",
+  "moTa": "Continue the most recent session in that directory."
+ },
+ "Lệnh claude (CLI) › claude -r (--resume)": {
+  "ten": "claude -r (--resume)",
+  "moTa": "Pick an old session from a list and resume it."
+ },
+ "Lệnh claude (CLI) › claude -p (--print)": {
+  "ten": "claude -p (--print)",
+  "moTa": "Headless mode: print the result and exit. Use it in scripts and CI."
+ },
+ "Lệnh claude (CLI) › claude \"query\"": {
+  "ten": "claude \"query\"",
+  "moTa": "Send a prompt straight away when it starts."
+ },
+ "Lệnh claude (CLI) › claude --add-dir": {
+  "ten": "claude --add-dir",
+  "moTa": "Add a folder outside the repo to the working scope."
+ },
+ "Lệnh claude (CLI) › Thực hành chặng: Lệnh claude": {
+  "ten": "Stage Practice: The claude Command",
+  "moTa": "You can do the main work of the \"The claude Command\" stage on your own."
+ },
+ "Lệnh claude (CLI) › Kiểm tra chặng: Lệnh claude": {
+  "ten": "Stage Check: The claude Command",
+  "moTa": "You know which parts of \"The claude Command\" you have mastered and which to revisit."
+ },
+ "Lệnh phiên (Session) › /help": {
+  "ten": "/help",
+  "moTa": "See the list of commands and get help."
+ },
+ "Lệnh phiên (Session) › /usage": {
+  "ten": "/usage",
+  "moTa": "See your current usage and quota."
+ },
+ "Lệnh phiên (Session) › /clear": {
+  "ten": "/clear",
+  "moTa": "Clear all context and start a clean conversation."
+ },
+ "Lệnh phiên (Session) › /cost": {
+  "ten": "/cost",
+  "moTa": "See the token cost of the current session."
+ },
+ "Lệnh phiên (Session) › /exit": {
+  "ten": "/exit",
+  "moTa": "Exit Claude Code."
+ },
+ "Lệnh phiên (Session) › /export": {
+  "ten": "/export",
+  "moTa": "Export the current conversation to a file."
+ },
+ "Lệnh phiên (Session) › /status": {
+  "ten": "/status",
+  "moTa": "See the session status, model, and configuration."
+ },
+ "Lệnh phiên (Session) › /rewind": {
+  "ten": "/rewind",
+  "moTa": "Go back to an earlier state or message."
+ },
+ "Lệnh phiên (Session) › /plan": {
+  "ten": "/plan",
+  "moTa": "Turn on Plan mode: plan before editing."
+ },
+ "Lệnh phiên (Session) › /doctor": {
+  "ten": "/doctor",
+  "moTa": "Check your installation and diagnose problems."
+ },
+ "Lệnh phiên (Session) › Thực hành chặng: Lệnh phiên": {
+  "ten": "Stage Practice: Session Commands",
+  "moTa": "You can do the main work of the \"Session Commands\" stage on your own."
+ },
+ "Lệnh phiên (Session) › Kiểm tra chặng: Lệnh phiên": {
+  "ten": "Stage Check: Session Commands",
+  "moTa": "You know which parts of \"Session Commands\" you have mastered and which to revisit."
+ },
+ "Ngữ cảnh & Bộ nhớ › /context": {
+  "ten": "/context",
+  "moTa": "See what is taking up the context."
+ },
+ "Ngữ cảnh & Bộ nhớ › /compact": {
+  "ten": "/compact",
+  "moTa": "Compact the conversation to free up context while keeping the key points."
+ },
+ "Ngữ cảnh & Bộ nhớ › /init": {
+  "ten": "/init",
+  "moTa": "Create an initial CLAUDE.md for the project."
+ },
+ "Ngữ cảnh & Bộ nhớ › /memory": {
+  "ten": "/memory",
+  "moTa": "View or edit the memory (CLAUDE.md) that is loaded."
+ },
+ "Ngữ cảnh & Bộ nhớ › Thực hành chặng: Ngữ cảnh & Bộ nhớ": {
+  "ten": "Stage Practice: Context & Memory",
+  "moTa": "You can do the main work of the \"Context & Memory\" stage on your own."
+ },
+ "Ngữ cảnh & Bộ nhớ › Kiểm tra chặng: Ngữ cảnh & Bộ nhớ": {
+  "ten": "Stage Check: Context & Memory",
+  "moTa": "You know which parts of \"Context & Memory\" you have mastered and which to revisit."
+ },
+ "Cấu hình › /config": {
+  "ten": "/config",
+  "moTa": "Open or change the Claude Code configuration."
+ },
+ "Cấu hình › /permissions": {
+  "ten": "/permissions",
+  "moTa": "Manage allow/deny rules for tools and commands."
+ },
+ "Cấu hình › /model": {
+  "ten": "/model",
+  "moTa": "Change the model in use (Opus/Sonnet/Haiku)."
+ },
+ "Cấu hình › /agents": {
+  "ten": "/agents",
+  "moTa": "Manage the project's subagents."
+ },
+ "Cấu hình › /hooks": {
+  "ten": "/hooks",
+  "moTa": "Configure hooks for events."
+ },
+ "Cấu hình › /mcp": {
+  "ten": "/mcp",
+  "moTa": "Manage the connected MCP servers."
+ },
+ "Cấu hình › Thực hành chặng: Cấu hình": {
+  "ten": "Stage Practice: Configuration",
+  "moTa": "You can do the main work of the \"Configuration\" stage on your own."
+ },
+ "Cấu hình › Kiểm tra chặng: Cấu hình": {
+  "ten": "Stage Check: Configuration",
+  "moTa": "You know which parts of \"Configuration\" you have mastered and which to revisit."
+ },
+ "Hiểu các khái niệm › CLAUDE.md": {
+  "ten": "CLAUDE.md",
+  "moTa": "A file that tells Claude about the codebase, conventions, and build/test commands. It is loaded every session."
+ },
+ "Hiểu các khái niệm › Context": {
+  "ten": "Context",
+  "moTa": "The context window is what Claude \"remembers\" in a session. Manage it so it does not overflow."
+ },
+ "Hiểu các khái niệm › Modes": {
+  "ten": "Modes",
+  "moTa": "Modes: default, auto-accept, Plan mode, and permission modes."
+ },
+ "Hiểu các khái niệm › Models": {
+  "ten": "Models",
+  "moTa": "The Claude models (Opus/Sonnet/Haiku) and when to use each one."
+ },
+ "Hiểu các khái niệm › Tools": {
+  "ten": "Tools",
+  "moTa": "The tools Claude uses: read/write files, run bash, search, web, and more."
+ },
+ "Hiểu các khái niệm › MCP": {
+  "ten": "MCP",
+  "moTa": "Model Context Protocol: plug external tools and data into Claude."
+ },
+ "Hiểu các khái niệm › Skills": {
+  "ten": "Skills",
+  "moTa": "Package instructions and scripts for repeated tasks; they activate automatically based on context."
+ },
+ "Hiểu các khái niệm › Plugins": {
+  "ten": "Plugins",
+  "moTa": "Bundles of commands, agents, hooks, and MCP shared through a marketplace."
+ },
+ "Hiểu các khái niệm › Hooks": {
+  "ten": "Hooks",
+  "moTa": "Run commands automatically on events (PreToolUse/PostToolUse, and so on) for linting, formatting, and blocking."
+ },
+ "Hiểu các khái niệm › Subagents": {
+  "ten": "Subagents",
+  "moTa": "Specialized child agents (review/test/research) that run in parallel, each with its own context."
+ },
+ "Hiểu các khái niệm › Thực hành chặng: Hiểu các khái niệm": {
+  "ten": "Stage Practice: Core Concepts",
+  "moTa": "You can do the main work of the \"Core Concepts\" stage on your own."
+ },
+ "Hiểu các khái niệm › Kiểm tra chặng: Hiểu các khái niệm": {
+  "ten": "Stage Check: Core Concepts",
+  "moTa": "You know which parts of \"Core Concepts\" you have mastered and which to revisit."
+ },
+ "Chọn model › Opus": {
+  "ten": "Opus",
+  "moTa": "The strongest model, for hard problems, architecture, and deep reasoning."
+ },
+ "Chọn model › Sonnet": {
+  "ten": "Sonnet",
+  "moTa": "A balance of speed and quality. Use it day to day."
+ },
+ "Chọn model › Haiku": {
+  "ten": "Haiku",
+  "moTa": "Fast and cheap, for simple tasks and large volumes."
+ },
+ "Chọn model › Thực hành chặng: Chọn model": {
+  "ten": "Stage Practice: Choosing a Model",
+  "moTa": "You can do the main work of the \"Choosing a Model\" stage on your own."
+ },
+ "Chọn model › Kiểm tra chặng: Chọn model": {
+  "ten": "Stage Check: Choosing a Model",
+  "moTa": "You know which parts of \"Choosing a Model\" you have mastered and which to revisit."
+ },
+ "Claude Workflow › Claude Workflow": {
+  "ten": "Claude Workflow",
+  "moTa": "The working process: explore, plan, code, verify, commit."
+ },
+ "Claude Workflow › Permission Modes": {
+  "ten": "Permission Modes",
+  "moTa": "default / acceptEdits / plan / bypassPermissions: different levels of automation."
+ },
+ "Claude Workflow › Plan Mode": {
+  "ten": "Plan Mode",
+  "moTa": "Only plans and does not edit files until you approve."
+ },
+ "Claude Workflow › Manage Sessions": {
+  "ten": "Manage Sessions",
+  "moTa": "Continue and restore sessions to keep long-running work going."
+ },
+ "Claude Workflow › Resume": {
+  "ten": "Resume",
+  "moTa": "Pick an old session to continue (claude -r)."
+ },
+ "Claude Workflow › Rewind": {
+  "ten": "Rewind",
+  "moTa": "Roll back the conversation state or a checkpoint."
+ },
+ "Claude Workflow › Usage Best Practices": {
+  "ten": "Usage Best Practices",
+  "moTa": "Tips for working effectively: clear prompts, small steps, verification, and subagents."
+ },
+ "Claude Workflow › Thực hành chặng: Claude Workflow": {
+  "ten": "Stage Practice: Claude Workflow",
+  "moTa": "You can do the main work of the \"Claude Workflow\" stage on your own."
+ },
+ "Claude Workflow › Kiểm tra chặng: Claude Workflow": {
+  "ten": "Stage Check: Claude Workflow",
+  "moTa": "You know which parts of \"Claude Workflow\" you have mastered and which to revisit."
+ },
+ "CLAUDE.md chi tiết › How to Structure": {
+  "ten": "How to Structure",
+  "moTa": "How to structure CLAUDE.md: overview, commands, conventions, prohibitions, and common errors."
+ },
+ "CLAUDE.md chi tiết › Locations": {
+  "ten": "Locations",
+  "moTa": "CLAUDE.md at the project level, in subfolders, and at the user level (~/.claude)."
+ },
+ "CLAUDE.md chi tiết › Thực hành chặng: CLAUDE.md chi tiết": {
+  "ten": "Stage Practice: CLAUDE.md in Depth",
+  "moTa": "You can do the main work of the \"CLAUDE.md in Depth\" stage on your own."
+ },
+ "CLAUDE.md chi tiết › Kiểm tra chặng: CLAUDE.md chi tiết": {
+  "ten": "Stage Check: CLAUDE.md in Depth",
+  "moTa": "You know which parts of \"CLAUDE.md in Depth\" you have mastered and which to revisit."
+ },
+ "Skills › Skills": {
+  "ten": "Skills",
+  "moTa": "Packaged skills that Claude activates automatically when a task matches."
+ },
+ "Skills › Creating Skills": {
+  "ten": "Creating Skills",
+  "moTa": "Write SKILL.md plus resources and put them in .claude/skills."
+ },
+ "Skills › Skill Best Practices": {
+  "ten": "Skill Best Practices",
+  "moTa": "Describe clearly when to use the skill, keep it short, and split out resources."
+ },
+ "Skills › Thực hành chặng: Skills": {
+  "ten": "Stage Practice: Skills",
+  "moTa": "You can do the main work of the \"Skills\" stage on your own."
+ },
+ "Skills › Kiểm tra chặng: Skills": {
+  "ten": "Stage Check: Skills",
+  "moTa": "You know which parts of \"Skills\" you have mastered and which to revisit."
+ },
+ "Subagents › Subagents": {
+  "ten": "Subagents",
+  "moTa": "Specialized child agents with their own context that run several tasks in parallel."
+ },
+ "Subagents › Creating Subagents": {
+  "ten": "Creating Subagents",
+  "moTa": "Define an agent (description, tools, model) in .claude/agents."
+ },
+ "Subagents › Thực hành chặng: Subagents": {
+  "ten": "Stage Practice: Subagents",
+  "moTa": "You can do the main work of the \"Subagents\" stage on your own."
+ },
+ "Subagents › Kiểm tra chặng: Subagents": {
+  "ten": "Stage Check: Subagents",
+  "moTa": "You know which parts of \"Subagents\" you have mastered and which to revisit."
+ },
+ "Hooks › Hooks": {
+  "ten": "Hooks",
+  "moTa": "Run commands automatically around the session and tool lifecycle."
+ },
+ "Hooks › Hook Events & Matchers": {
+  "ten": "Hook Events & Matchers",
+  "moTa": "Choose the events and conditions (matchers) that trigger a hook."
+ },
+ "Hooks › Hook Types": {
+  "ten": "Hook Types",
+  "moTa": "Hook types: run a command, block an action, or transform input and output."
+ },
+ "Hooks › Hook Inputs & Outputs": {
+  "ten": "Hook Inputs & Outputs",
+  "moTa": "The JSON a hook receives and returns; exit codes control behavior."
+ },
+ "Hooks › Sự kiện: SessionStart / SessionEnd": {
+  "ten": "Events: SessionStart / SessionEnd",
+  "moTa": "Hooks that run when a session starts or ends."
+ },
+ "Hooks › Sự kiện: PreToolUse / PostToolUse": {
+  "ten": "Events: PreToolUse / PostToolUse",
+  "moTa": "Hooks that run before or after Claude uses a tool (linting, blocking dangerous commands)."
+ },
+ "Hooks › Sự kiện: UserPromptSubmit / Stop": {
+  "ten": "Events: UserPromptSubmit / Stop",
+  "moTa": "Hooks that run when the user submits a prompt or when Claude stops."
+ },
+ "Hooks › Thực hành chặng: Hooks": {
+  "ten": "Stage Practice: Hooks",
+  "moTa": "You can do the main work of the \"Hooks\" stage on your own."
+ },
+ "Hooks › Kiểm tra chặng: Hooks": {
+  "ten": "Stage Check: Hooks",
+  "moTa": "You know which parts of \"Hooks\" you have mastered and which to revisit."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Loops (chạy lặp)": {
+  "ten": "Loops",
+  "moTa": "Let Claude run in a loop until a condition is met (for example, fix until the tests pass)."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Manage Context": {
+  "ten": "Manage Context",
+  "moTa": "Keep the context short and relevant for high quality and low cost."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Understand Claude Pricing": {
+  "ten": "Understand Claude Pricing",
+  "moTa": "Understand input/output token pricing by model to optimize cost."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Use /compact và /clear": {
+  "ten": "Use /compact and /clear",
+  "moTa": "Compact or clear the context at the right time to avoid overflow and drift."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Be mindful of extensions": {
+  "ten": "Be Mindful of Extensions",
+  "moTa": "MCP servers and extensions load a lot of context. Consider enabling them only when needed."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Use subagents & hooks": {
+  "ten": "Use Subagents & Hooks",
+  "moTa": "Push side work to subagents and automate with hooks to save context."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Thinking modes & Effort": {
+  "ten": "Thinking Modes & Effort",
+  "moTa": "Adjust the level of \"thinking\" (think / think hard) to the difficulty."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Prompt Caching": {
+  "ten": "Prompt Caching",
+  "moTa": "Cache the repeated parts of a prompt to cut tokens and speed things up."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Thực hành chặng: Vòng lặp & Quản lý ngữ cảnh": {
+  "ten": "Stage Practice: Loops & Context",
+  "moTa": "You can do the main work of the \"Loops & Context\" stage on your own."
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Kiểm tra chặng: Vòng lặp & Quản lý ngữ cảnh": {
+  "ten": "Stage Check: Loops & Context",
+  "moTa": "You know which parts of \"Loops & Context\" you have mastered and which to revisit."
+ },
+ "Advanced Claude Code › Customize Status Line": {
+  "ten": "Customize Status Line",
+  "moTa": "Customize the status line (branch, model, cost, and so on)."
+ },
+ "Advanced Claude Code › Connecting Tools with MCP": {
+  "ten": "Connecting Tools with MCP",
+  "moTa": "Plug databases, APIs, browsers, and Slack into Claude through MCP servers."
+ },
+ "Advanced Claude Code › Skills for MCP": {
+  "ten": "Skills for MCP",
+  "moTa": "Combine Skills with MCP so the agent uses external tools more smoothly."
+ },
+ "Advanced Claude Code › Channels": {
+  "ten": "Channels",
+  "moTa": "Interaction channels (messaging, third-party integrations)."
+ },
+ "Advanced Claude Code › Tunnels": {
+  "ten": "Tunnels",
+  "moTa": "Connect remote MCP or open a secure tunnel to internal services."
+ },
+ "Advanced Claude Code › Scheduling Jobs": {
+  "ten": "Scheduling Jobs",
+  "moTa": "Run Claude on a schedule/cron in headless mode."
+ },
+ "Advanced Claude Code › Model Configuration": {
+  "ten": "Model Configuration",
+  "moTa": "Configure the default model, the provider (Bedrock/Vertex), and fallbacks."
+ },
+ "Advanced Claude Code › Opusplan": {
+  "ten": "Opusplan",
+  "moTa": "Plan with Opus, then execute with a lighter model to balance cost."
+ },
+ "Advanced Claude Code › Output Styles": {
+  "ten": "Output Styles",
+  "moTa": "Customize the style of Claude's responses."
+ },
+ "Advanced Claude Code › Plugins": {
+  "ten": "Plugins",
+  "moTa": "Install and create plugins that package commands, agents, hooks, and MCP."
+ },
+ "Advanced Claude Code › Code Intelligence": {
+  "ten": "Code Intelligence",
+  "moTa": "Navigate and understand large codebases through the IDE and tools."
+ },
+ "Advanced Claude Code › Scaling Claude": {
+  "ten": "Scaling Claude",
+  "moTa": "Run several sessions or agents in parallel for large workloads."
+ },
+ "Advanced Claude Code › Headless mode": {
+  "ten": "Headless Mode",
+  "moTa": "claude -p in scripts and CI, and the Agent SDK: non-interactive automation."
+ },
+ "Advanced Claude Code › Git Worktrees": {
+  "ten": "Git Worktrees",
+  "moTa": "Use several worktrees to run in parallel without conflicts."
+ },
+ "Advanced Claude Code › Agent Team": {
+  "ten": "Agent Team",
+  "moTa": "Coordinate several agents to work together as a team."
+ },
+ "Advanced Claude Code › Security Best Practices": {
+  "ten": "Security Best Practices",
+  "moTa": "Review dangerous commands, avoid prompt injection, and protect secrets."
+ },
+ "Advanced Claude Code › Claude Code Security": {
+  "ten": "Claude Code Security",
+  "moTa": "The permission model, sandboxing, and data handling: staying safe when you give an agent permission to execute."
+ },
+ "Advanced Claude Code › Analytics & Troubleshooting": {
+  "ten": "Analytics & Troubleshooting",
+  "moTa": "Monitor your team's usage and fix common problems."
+ },
+ "Advanced Claude Code › Thực hành chặng: Advanced Claude Code": {
+  "ten": "Stage Practice: Advanced Claude Code",
+  "moTa": "You can do the main work of the \"Advanced Claude Code\" stage on your own."
+ },
+ "Advanced Claude Code › Kiểm tra chặng: Advanced Claude Code": {
+  "ten": "Stage Check: Advanced Claude Code",
+  "moTa": "You know which parts of \"Advanced Claude Code\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: biến một repo thật thành nơi AI làm việc được": {
+  "ten": "Project: Turn a Real Repo into a Place Where AI Can Work",
+  "moTa": "You have a repo configured so AI can work in it safely, with before-and-after measurements."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Vibe Coding": {
+  "ten": "Vibe Coding",
+  "moTa": "Build products fast with an AI agent."
+ },
+ "Tiếp tục học › OpenClaw": {
+  "ten": "OpenClaw",
+  "moTa": "Self-host an agent (running Claude Code) 24/7."
+ },
+ "Tiếp tục học › LeetCode & Phỏng vấn": {
+  "ten": "LeetCode and Interviews",
+  "moTa": "Practice algorithms for interviews."
+ },
+ "Tiếp tục học › AI Engineer": {
+  "ten": "AI Engineer",
+  "moTa": "Go deeper into ML/LLMs and build AI applications."
+ },
+ "Tiếp tục học › Git & GitHub": {
+  "ten": "Git & GitHub",
+  "moTa": "The version control foundation for every workflow."
+ },
+ "Tiếp tục học › Prompt Engineering": {
+  "ten": "Prompt Engineering",
+  "moTa": "Write effective prompts for Claude and LLMs."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

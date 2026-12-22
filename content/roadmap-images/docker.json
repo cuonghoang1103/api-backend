@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/docker/bia-d33d54ace4.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/docker/bia-d33d54ace4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cần cẩu cảng đang nhấc một container thép trơn lên tàu ban ngày, bầu trời xanh, các container cùng cỡ xếp ngay ngắn bên dưới.",
+   "en": "A harbour crane lifting a plain steel container onto a ship by day, identical containers stacked neatly below under a blue sky."
+  },
+  "chuThich": {
+   "vi": "Cảng nào cũng nhấc được vì thùng nào cũng cùng cỡ. Docker đóng gói ứng dụng theo cách đó, máy nào cũng chạy như nhau.",
+   "en": "Any port can lift it because every box is the same size. Docker packs apps that way, so they run the same everywhere."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cần cẩu cảng đang nhấc một container thép trơn lên tàu ban ngày, bầu trời xanh, các container cùng cỡ xếp ngay ngắn bên dưới.\nVật chính: container đang được cần cẩu nhấc lên. Chỉ một điểm nhấn màu đỏ ở container đang được nhấc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d1d9b0930c"
+ }
+}

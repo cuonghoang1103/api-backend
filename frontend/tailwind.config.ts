@@ -116,6 +116,15 @@ const config: Config = {
   red: "#f43f5e",
   pink: "#ec4899",
   },
+  // Màu theo "áo" của từng tiếng ở /language (components/language/ao). Ngoài áo thì ra đúng màu cũ. "r g b" ⇒ dùng được bg-ao-nhan/15.
+  ao: {
+  nhan: "rgb(var(--ao-nhan, 139 92 246) / <alpha-value>)",
+  tren: "rgb(var(--ao-tren, 255 255 255) / <alpha-value>)",
+  phu: "rgb(var(--ao-phu, 34 211 238) / <alpha-value>)",
+  cam: "rgb(var(--ao-cam, 251 146 60) / <alpha-value>)",
+  dung: "rgb(var(--ao-dung, 74 222 128) / <alpha-value>)",
+  sai: "rgb(var(--ao-sai, 244 63 94) / <alpha-value>)",
+  },
   // Accent colors
   accent: {
     DEFAULT: "#1877f2",

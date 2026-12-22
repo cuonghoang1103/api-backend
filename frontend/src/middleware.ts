@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { SHOP_ENABLED, CART_ENABLED, COMMERCE_ENABLED } from '@/lib/featureFlags';
 import { DUONG_KHONG_CO, coCookiePhien, kiemKhoa, slugTrangKhoa } from '@/lib/khoaTonTai';
+import { chuyenPhongThi } from '@/lib/phongThi/duongCu';
 import { getServerApiBaseUrl } from '@/lib/server-api';
 
 /**
@@ -53,6 +54,12 @@ export async function middleware(request: NextRequest) {
  if (slugKhoa !== null) {
   const khongCo = !coCookiePhien(request.headers.get('cookie') ?? '') && (await kiemKhoa(slugKhoa, getServerApiBaseUrl())) === 'khong-co';
   return khongCo ? NextResponse.rewrite(new URL(DUONG_KHONG_CO, request.url)) : NextResponse.next();
+ }
+
+ // Phòng thi gộp (23/12/2026): đường cũ trả 308 thật. permanentRedirect() trong page.tsx chỉ ra 200 kèm thẻ meta vì trang đã bắt đầu chảy.
+ if (pathname === '/exam' || pathname.startsWith('/exam/mo-phong')) {
+  const moi = chuyenPhongThi(pathname, request.nextUrl.searchParams);
+  return moi ? NextResponse.redirect(new URL(moi, request.url), 308) : NextResponse.next();
  }
 
  if (pathname.startsWith('/admin')) {
@@ -217,6 +224,7 @@ export const config = {
    '/admin/:path*', '/admin', '/creator/:path*', '/creator', '/learn/:path*',
    '/phong-video/:path*',
    '/my-courses',
+   '/exam', '/exam/mo-phong', '/exam/mo-phong/:path*',
    '/work', '/work/:path*',
    // Commerce routes — intercepted so they redirect home while disabled.
    '/shop/:path*', '/shop', '/cart', '/checkout', '/my-orders',

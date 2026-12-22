@@ -1495,7 +1495,7 @@ ${tl('https://www.crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-In
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ11 = [
   Q('Surefire printed "Tests run: 15 … in giờ kết thúc" and "Tests run: 0 … in QuyTacDat — khung giờ một lượt đặt". What do you conclude?|||Surefire in "Tests run: 15 … in giờ kết thúc" và "Tests run: 0 … in QuyTacDat — khung giờ một lượt đặt". Bạn kết luận gì?', [
     'The outer class lost its tests; the CSV rows did not run|||Lớp ngoài bị mất test; các dòng CSV không chạy',

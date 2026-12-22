@@ -145,10 +145,12 @@ export function kemChuTrongAnh<Q extends CauTho>(q: Q, courseCode: string | null
 /** Một câu ảnh đứng riêng (sổ tay): vị trí trang chính là sortOrder của câu. */
 export function chuanCauAnh<Q extends CauTho & { sortOrder: number }>(q: Q, exam: CoMa, courseCode: string | null | undefined): Q & { chiAnh: boolean } {
   const t = trangDeAnh(courseCode, exam.code);
-  if (!laTrangAnh(q) || !laFeLuuNhamPe(exam) || !t || !laTracNghiemAnh(exam, courseCode, t.pa.length)) return { ...q, chiAnh: false };
+  if (!laTrangAnh(q) || !laFeLuuNhamPe({ ...exam, kind: 'PE', peType: 'WRITE' }) || !t || !laTracNghiemAnh(exam, courseCode, t.pa.length)) return { ...q, chiAnh: false };
   const n = Number(t.pa[q.sortOrder] ?? 0) || PA_KHI_KHONG_RO;
   return {
     ...q, kind: 'MCQ', prompt: LOI_DAN_ANH, rubric: null, chiAnh: true,
+    // Sổ tay để ôn lại: ảnh đã xoá đáp án, đáp án chỉ hiện khi bấm xem.
+    imageUrl: (t.che || t.manh || t.dai) && q.id ? taoDuongChe(q.id) ?? q.imageUrl : q.imageUrl,
     options: phuongAn(t, q.sortOrder, n), correctIndexes: chiSo(t.dap[q.sortOrder] ?? '').filter((x) => x < n),
   };
 }

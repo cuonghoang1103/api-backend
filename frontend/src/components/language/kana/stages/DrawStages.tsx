@@ -10,6 +10,8 @@ import { speakVocabEntry } from '@/lib/notesTts';
 import type { StageProps } from '../types';
 import { DrawingCanvas, type DrawingCanvasHandle } from '../DrawingCanvas';
 import { AnswerBar } from './common';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 function CanvasFrame({
   children,
@@ -44,24 +46,21 @@ const TOOL_BTN =
 
 // ─── Stage 8: Stroke order (tracing) ─────────────────────────────
 export function StrokeOrderStage({ target, onResult, onNext }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   const canvasRef = useRef<DrawingCanvasHandle | null>(null);
   const [guide, setGuide] = useState(true);
 
   return (
     <div>
-      <p className="mb-3 text-center text-sm text-text-muted">
-        Tô theo nét mẫu để luyện tay viết{' '}
-        <span className="font-semibold text-text-secondary">{target.romaji}</span> — bài luyện, không chấm điểm
-      </p>
+      <p className="mb-3 text-center text-sm text-text-muted">{tx.toTheoMau}{' '}<span className="font-semibold text-text-secondary">{target.romaji}</span> {tx.khongCham}</p>
       <CanvasFrame canvasRef={canvasRef}>
         <GuideKana kana={target.kana} visible={guide} />
       </CanvasFrame>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
         <button type="button" className={TOOL_BTN} onClick={() => canvasRef.current?.clear()}>
-          <Eraser size={16} /> Xoá
-        </button>
+          <Eraser size={16} /> {tx.xoa}</button>
         <button type="button" className={TOOL_BTN} onClick={() => setGuide((g) => !g)}>
-          {guide ? <EyeOff size={16} /> : <Eye size={16} />} {guide ? 'Ẩn mẫu' : 'Hiện mẫu'}
+          {guide ? <EyeOff size={16} /> : <Eye size={16} />} {guide ? tx.anMau : tx.hienMau}
         </button>
         <button
           type="button"
@@ -69,9 +68,8 @@ export function StrokeOrderStage({ target, onResult, onNext }: StageProps) {
             onResult(true);
             onNext();
           }}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-neon-violet px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90"
-        >
-          Tiếp <ArrowRight size={16} />
+          className="inline-flex items-center gap-1.5 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren transition hover:opacity-90"
+        >{tx.tiep}{' '}<ArrowRight size={16} />
         </button>
       </div>
     </div>
@@ -80,6 +78,7 @@ export function StrokeOrderStage({ target, onResult, onNext }: StageProps) {
 
 // ─── Stage 9: Draw kana (from memory) ────────────────────────────
 export function DrawKanaStage({ target, onResult, onNext, reduced }: StageProps) {
+  const tx = useChu(CHU_CHU_CAI);
   const canvasRef = useRef<DrawingCanvasHandle | null>(null);
   const [revealed, setRevealed] = useState(false);
   const [graded, setGraded] = useState<'correct' | 'wrong' | null>(null);
@@ -95,15 +94,13 @@ export function DrawKanaStage({ target, onResult, onNext, reduced }: StageProps)
   return (
     <div>
       <div className="mb-3 flex items-center justify-center gap-2 text-center">
-        <p className="text-sm text-text-muted">
-          Vẽ kana đọc là{' '}
-          <span className="font-heading text-lg font-bold text-text-primary">{target.romaji}</span>
+        <p className="text-sm text-text-muted">{tx.veKana}{' '}<span className="font-heading text-lg font-bold text-text-primary">{target.romaji}</span>
         </p>
         <button
           type="button"
           onClick={speak}
-          aria-label="Phát âm"
-          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-neon-violet transition hover:bg-neon-violet/15"
+          aria-label={tx.phatAm}
+          className="inline-flex h-7 w-7 items-center justify-center rounded-full text-ao-nhan transition hover:bg-ao-nhan/15"
         >
           <Volume2 size={16} />
         </button>
@@ -113,10 +110,9 @@ export function DrawKanaStage({ target, onResult, onNext, reduced }: StageProps)
       </CanvasFrame>
       <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">
         <button type="button" className={TOOL_BTN} onClick={() => canvasRef.current?.clear()}>
-          <Eraser size={16} /> Xoá
-        </button>
+          <Eraser size={16} /> {tx.xoa}</button>
         <button type="button" className={TOOL_BTN} onClick={() => setRevealed((r) => !r)}>
-          {revealed ? <EyeOff size={16} /> : <Eye size={16} />} {revealed ? 'Ẩn đáp án' : 'Hiện đáp án'}
+          {revealed ? <EyeOff size={16} /> : <Eye size={16} />} {revealed ? tx.anDapAn : tx.hienDapAn}
         </button>
       </div>
 
@@ -125,17 +121,15 @@ export function DrawKanaStage({ target, onResult, onNext, reduced }: StageProps)
           <button
             type="button"
             onClick={() => grade(false)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neon-red/50 bg-neon-red/10 px-4 py-2.5 text-sm font-semibold text-neon-red transition hover:bg-neon-red/20"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-ao-sai/50 bg-ao-sai/10 px-4 py-2.5 text-sm font-semibold text-ao-sai transition hover:bg-ao-sai/20"
           >
-            <X size={16} /> Sai
-          </button>
+            <X size={16} /> {tx.sai}</button>
           <button
             type="button"
             onClick={() => grade(true)}
-            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-neon-green/50 bg-neon-green/10 px-4 py-2.5 text-sm font-semibold text-neon-green transition hover:bg-neon-green/20"
+            className="inline-flex items-center justify-center gap-1.5 rounded-xl border border-ao-dung/50 bg-ao-dung/10 px-4 py-2.5 text-sm font-semibold text-ao-dung transition hover:bg-ao-dung/20"
           >
-            <Check size={16} /> Đúng
-          </button>
+            <Check size={16} /> {tx.dung}</button>
         </div>
       ) : (
         <AnswerBar status={graded} solution={`${target.kana} = ${target.romaji}`} onNext={onNext} reduced={reduced} />

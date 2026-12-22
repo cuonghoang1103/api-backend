@@ -16,6 +16,7 @@ import { GauMua, type MiengGau } from '@/components/linh-vat';
 import { GAU_CT_THEO_CAM_XUC } from './gauCtTheoCamXuc';
 import { MascotBubble } from './MascotBubble';
 import { gauTat, datGauTat, noi, dungNoi, daTuongTac } from './giongGau';
+import { useTranslation } from '@/context/LocaleContext';
 import { getLine, type Emotion } from '@/lib/mascotData';
 import { loiTheoTinhHinh, type TinhHinh } from './trangThaiBip';
 
@@ -26,23 +27,23 @@ const CAM_2D: Record<CamXucGau, Emotion> = {
   celebrate: 'cheer', sleepy: 'happy', miss: 'sad', lonely: 'sad', comeback: 'cheer',
 };
 /** Bấm gấu lần lượt đi qua bộ biểu cảm — ai cũng thấy đủ bộ mặt (và đạo cụ) sau vài cú chạm. */
-const VONG: { cam: CamXucGau; cau: string }[] = [
-  { cam: 'cheer', cau: 'Tuyệt vời! 🎉' },
-  { cam: 'inspect', cau: 'Để mình soi bài của bạn xem nào…' },
-  { cam: 'correct', cau: 'Đúng rồi! Chuẩn không cần chỉnh!' },
-  { cam: 'wrong', cau: 'Chưa đúng rồi, thử lại nào — không sao đâu!' },
-  { cam: 'grade', cau: 'Để mình chấm bài nhé.' },
-  { cam: 'love', cau: 'Bạn chăm quá, mình thương ghê!' },
-  { cam: 'streak', cau: 'Giữ lửa nha, đừng để tắt!' },
-  { cam: 'celebrate', cau: 'Qua chặng rồi! Pháo giấy nào! 🎊' },
-  { cam: 'think', cau: 'Để mình nghĩ chút…' },
-  { cam: 'surprised', cau: 'Ối, đúng ngay lần đầu!' },
-  { cam: 'miss', cau: 'Mình nhớ bạn lắm đó…' },
-  { cam: 'lonely', cau: 'Mấy hôm nay bạn đi đâu vậy?' },
-  { cam: 'comeback', cau: 'A, bạn quay lại rồi!' },
-  { cam: 'sleepy', cau: 'Hoáp… buồn ngủ quá.' },
-  { cam: 'sleep', cau: 'Zzz…' },
-  { cam: 'happy', cau: 'Học tiếp nào! 🐻' },
+const VONG: { cam: CamXucGau; cau: string; en: string }[] = [
+  { cam: 'cheer', cau: 'Tuyệt vời! 🎉', en: 'Wonderful! 🎉' },
+  { cam: 'inspect', cau: 'Để mình soi bài của bạn xem nào…', en: 'Let me look at your work…' },
+  { cam: 'correct', cau: 'Đúng rồi! Chuẩn không cần chỉnh!', en: 'Correct! Spot on!' },
+  { cam: 'wrong', cau: 'Chưa đúng rồi, thử lại nào — không sao đâu!', en: 'Not quite, try again. No worries!' },
+  { cam: 'grade', cau: 'Để mình chấm bài nhé.', en: 'Let me mark this.' },
+  { cam: 'love', cau: 'Bạn chăm quá, mình thương ghê!', en: 'You work so hard, I love it!' },
+  { cam: 'streak', cau: 'Giữ lửa nha, đừng để tắt!', en: 'Keep the flame going!' },
+  { cam: 'celebrate', cau: 'Qua chặng rồi! Pháo giấy nào! 🎊', en: 'Stage cleared! Confetti time! 🎊' },
+  { cam: 'think', cau: 'Để mình nghĩ chút…', en: 'Let me think…' },
+  { cam: 'surprised', cau: 'Ối, đúng ngay lần đầu!', en: 'Oh, right the first time!' },
+  { cam: 'miss', cau: 'Mình nhớ bạn lắm đó…', en: 'I missed you a lot…' },
+  { cam: 'lonely', cau: 'Mấy hôm nay bạn đi đâu vậy?', en: 'Where have you been lately?' },
+  { cam: 'comeback', cau: 'A, bạn quay lại rồi!', en: 'Oh, you are back!' },
+  { cam: 'sleepy', cau: 'Hoáp… buồn ngủ quá.', en: 'Yawn… so sleepy.' },
+  { cam: 'sleep', cau: 'Zzz…', en: 'Zzz…' },
+  { cam: 'happy', cau: 'Học tiếp nào! 🐻', en: 'Let us keep learning! 🐻' },
 ];
 const VUI: CamXucGau[] = ['happy', 'cheer', 'comeback', 'celebrate', 'correct', 'streak'];
 
@@ -73,11 +74,12 @@ export default function GauChao({
   huong?: 'trai' | 'phai' | 'tren';
   vayLucVao?: boolean;
 }) {
+  const nn = useTranslation().locale === 'vi' ? 'vi' : 'en';
   const macDinh = useMemo(() => {
-    if (text || emotion) return { emotion: emotion ?? 'happy', text: text ?? getLine(variant, CAM_2D[emotion ?? 'happy'], seed) };
-    if (tinhHinh) return loiTheoTinhHinh(tinhHinh, seed);
-    return { emotion: 'happy' as CamXucGau, text: getLine(variant, 'happy', seed) };
-  }, [text, emotion, tinhHinh, variant, seed]);
+    if (text || emotion) return { emotion: emotion ?? 'happy', text: text ?? getLine(variant, CAM_2D[emotion ?? 'happy'], seed, nn) };
+    if (tinhHinh) return loiTheoTinhHinh(tinhHinh, seed, nn);
+    return { emotion: 'happy' as CamXucGau, text: getLine(variant, 'happy', seed, nn) };
+  }, [text, emotion, tinhHinh, variant, seed, nn]);
 
   const [cam, setCam] = useState<CamXucGau>(macDinh.emotion);
   const [cau, setCau] = useState(macDinh.text);
@@ -110,7 +112,7 @@ export default function GauChao({
   const bam = () => {
     const b = VONG[vong.current++ % VONG.length];
     setCam(b.cam);
-    setCau(b.cau);
+    setCau(nn === 'en' ? b.en : b.cau);
     if (VUI.includes(b.cam)) setVayKey((k) => k + 1);
     setLanNoi((n) => n + 1);
   };
@@ -139,15 +141,15 @@ export default function GauChao({
   return (
     <div className={`relative flex ${doc ? 'flex-col-reverse items-center' : huong === 'trai' ? 'flex-row-reverse items-end' : 'flex-row items-end'} gap-2 sm:gap-3 ${className}`}>
       <div className="relative">
-        <button type="button" onClick={bam} aria-label="Bấm để Gấu nói chuyện" className="block cursor-pointer rounded-3xl border-0 bg-transparent p-0 outline-offset-4">
+        <button type="button" onClick={bam} aria-label={nn === 'en' ? 'Tap to make the bear talk' : 'Bấm để Gấu nói chuyện'} className="block cursor-pointer rounded-3xl border-0 bg-transparent p-0 outline-offset-4">
           <GauMua bieuCam={hinh.bieuCam} dang={hinh.dang} mieng={hinh.bieuCam === 'buonNgu' ? undefined : nhep} kichThuoc={Math.round(size * 0.86)} nhan="" />
         </button>
         <button
           type="button"
           onClick={doiTat}
-          aria-label={tat ? 'Bật tiếng Gấu' : 'Tắt tiếng Gấu'}
+          aria-label={nn === 'en' ? (tat ? 'Turn bear sound on' : 'Turn bear sound off') : tat ? 'Bật tiếng Gấu' : 'Tắt tiếng Gấu'}
           aria-pressed={tat}
-          title={tat ? 'Bật tiếng' : 'Tắt tiếng'}
+          title={nn === 'en' ? (tat ? 'Sound on' : 'Sound off') : tat ? 'Bật tiếng' : 'Tắt tiếng'}
           className="absolute bottom-1 right-1 inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--border-color)] bg-[var(--bg-card)] text-text-secondary shadow-sm transition hover:text-text-primary"
         >
           {tat ? <VolumeX size={15} /> : <Volume2 size={15} />}

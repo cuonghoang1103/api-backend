@@ -11,6 +11,8 @@ import type { DapAn, Nhom, Opt } from './de/types';
 import type { KetQuaCau } from './cham';
 import { HinhSvg } from './HinhSvg';
 import s from '../chung/cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 export type NhomProps = {
   g: Nhom;
@@ -35,24 +37,25 @@ export function ChuDam({ t }: { t: string }) {
 }
 
 function Co({ n, co, datCo, xem }: { n: number; co: Set<number>; datCo: (n: number) => void; xem: boolean }) {
+  const tx = CHU[useTranslation().locale];
   if (xem) return null;
   const on = co.has(n);
   return (
     <button type="button" className={`${s.co} ${on ? s.coOn : ''}`} onClick={() => datCo(n)} aria-pressed={on}
-      aria-label={on ? `Bỏ cờ xem lại câu ${n}` : `Cắm cờ xem lại câu ${n}`} title="Cờ xem lại (Alt+F)">⚑</button>
+      aria-label={on ? tx.boCo(n) : tx.camCo(n)} title={tx.coXemLai}>⚑</button>
   );
 }
 
 function Giai({ n, p }: { n: number; p: NhomProps }) {
+  const tx = CHU[useTranslation().locale];
   if (!p.xem) return null;
   const k = p.kq?.get(n);
   const da = p.dapAn[n];
   if (!k || !da) return null;
   return (
     <div className={`${s.giai} ${k.dung ? s.giaiDung : s.giaiSai}`}>
-      <b>{n}.</b> {k.dung ? <span style={{ color: 'var(--c-ok)' }}>✓ Đúng</span> : <span style={{ color: 'var(--c-red)' }}>✗ {k.traLoi ? <>Bạn: <s>{k.traLoi}</s></> : 'Bỏ trống'}</span>}
-      {' · '}Đáp án: <b>{p.g.dang === 'mcq2' ? da.a.join(' + ') : da.a.join(' / ')}</b>
-      {da.ev && p.onViTri && <button type="button" className={s.nutViTri} onClick={() => p.onViTri!(n)}>📍 Vị trí trong bài</button>}
+      <b>{n}.</b> {k.dung ? <span style={{ color: 'var(--c-ok)' }}>{tx.dungDau}</span> : <span style={{ color: 'var(--c-red)' }}>✗ {k.traLoi ? <>{tx.ban}{' '}<s>{k.traLoi}</s></> : tx.boTrong}</span>}{' '}{tx.dapAnCham}{' '}<b>{p.g.dang === 'mcq2' ? da.a.join(' + ') : da.a.join(' / ')}</b>
+      {da.ev && p.onViTri && <button type="button" className={s.nutViTri} onClick={() => p.onViTri!(n)}>{tx.viTri}</button>}
       <div style={{ marginTop: 4 }}><ChuDam t={da.vi} /></div>
     </div>
   );
@@ -65,17 +68,19 @@ const lopO = (p: NhomProps, n: number) => {
 
 /** Ô gõ chữ đánh số. */
 function OGo({ n, p, ngan }: { n: number; p: NhomProps; ngan?: boolean }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <input
       id={`q-${n}`} data-cau={n} className={`${s.o} ${ngan ? s.oNgan : ''} ${lopO(p, n)}`} value={p.ans[n] ?? ''} placeholder={String(n)}
       readOnly={p.xem} onChange={(e) => p.set(n, e.target.value)} onFocus={() => p.onFocus(n)}
-      autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} aria-label={`Câu ${n}`}
+      autoComplete="off" autoCorrect="off" autoCapitalize="off" spellCheck={false} aria-label={tx.cau(n)}
     />
   );
 }
 
 /** Ô chọn (danh sách tiêu đề / người / từ) — nhận kéo-thả từ hộp lựa chọn. */
 function OChon({ n, p, ds }: { n: number; p: NhomProps; ds: Opt[] }) {
+  const tx = CHU[useTranslation().locale];
   const [tha, setTha] = useState(false);
   return (
     <span
@@ -85,7 +90,7 @@ function OChon({ n, p, ds }: { n: number; p: NhomProps; ds: Opt[] }) {
       onDrop={(e) => { e.preventDefault(); setTha(false); const k = e.dataTransfer.getData('text/plain'); if (k && !p.xem) p.set(n, k); }}
     >
       <select id={`q-${n}`} data-cau={n} className={`${s.chonO} ${lopO(p, n)}`} value={p.ans[n] ?? ''} disabled={p.xem}
-        onChange={(e) => p.set(n, e.target.value)} onFocus={() => p.onFocus(n)} aria-label={`Câu ${n}`}>
+        onChange={(e) => p.set(n, e.target.value)} onFocus={() => p.onFocus(n)} aria-label={tx.cau(n)}>
         <option value="">{n}</option>
         {ds.map((o) => <option key={o.k} value={o.k}>{o.k}{o.t !== o.k ? ` — ${o.t.length > 48 ? `${o.t.slice(0, 46)}…` : o.t}` : ''}</option>)}
       </select>
@@ -114,6 +119,7 @@ function Dong({ text, p }: { text: string; p: NhomProps }) {
 }
 
 function HopLuaChon({ p }: { p: NhomProps }) {
+  const tx = CHU[useTranslation().locale];
   const h = p.g.hop;
   if (!h || p.g.dang === 'map') return null;
   const daDung = new Set(Object.entries(p.ans).filter(([n]) => Number(n) >= p.g.tu && Number(n) <= p.g.den).map(([, v]) => v));
@@ -124,7 +130,7 @@ function HopLuaChon({ p }: { p: NhomProps }) {
         {h.ds.map((o) => (
           <span key={o.k} className={`${s.manh} ${daDung.has(o.k) && p.g.dang === 'heading' ? s.manhDaDung : ''}`} draggable={!p.xem}
             onDragStart={(e) => { e.dataTransfer.setData('text/plain', o.k); e.dataTransfer.effectAllowed = 'copy'; }}
-            title={p.xem ? undefined : 'Kéo thả vào ô câu hỏi, hoặc chọn trong ô'}>
+            title={p.xem ? undefined : tx.keoTha}>
             <b style={{ minWidth: 22 }}>{o.k}</b>{o.t !== o.k && <span>{o.t}</span>}
           </span>
         ))}
@@ -138,6 +144,7 @@ const TFNG = ['TRUE', 'FALSE', 'NOT GIVEN'];
 const YNNG = ['YES', 'NO', 'NOT GIVEN'];
 
 export function NhomCau(p: NhomProps) {
+  const tx = CHU[useTranslation().locale];
   const { g } = p;
   const so = (a: number, b: number) => (a === b ? `Question ${a}` : `Questions ${a}–${b}`);
   const cacSo = Array.from({ length: g.den - g.tu + 1 }, (_, i) => g.tu + i).filter((n) => !p.chiCau || p.chiCau.includes(n));
@@ -199,7 +206,7 @@ export function NhomCau(p: NhomProps) {
                   {g.hop!.ds.map((o, j) => (
                     <td key={o.k} style={p.xem && p.dapAn[c.n]?.a.includes(o.k) ? { background: 'var(--c-ok-soft)', boxShadow: 'inset 0 0 0 2px var(--c-ok)' } : undefined}>
                       <input type="radio" id={j === 0 ? `q-${c.n}` : undefined} data-cau={c.n} name={`q${c.n}`} checked={p.ans[c.n] === o.k} disabled={p.xem}
-                        onChange={() => p.set(c.n, o.k)} onFocus={() => p.onFocus(c.n)} aria-label={`Câu ${c.n}: ${o.k}`} />
+                        onChange={() => p.set(c.n, o.k)} onFocus={() => p.onFocus(c.n)} aria-label={tx.cauChon(c.n, o.k)} />
                     </td>
                   ))}
                 </tr>
@@ -225,7 +232,7 @@ export function NhomCau(p: NhomProps) {
               <Co n={c.n} co={p.co} datCo={p.datCo} xem={p.xem} />
             </div>
             {chon && (
-              <div className={s.luaChon} role="radiogroup" aria-label={`Câu ${c.n}`} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(120px, max-content))' }}>
+              <div className={s.luaChon} role="radiogroup" aria-label={tx.cau(c.n)} style={{ gridTemplateColumns: 'repeat(auto-fit, minmax(120px, max-content))' }}>
                 {chon.map((o, j) => (
                   <label key={o} className={p.xem && p.dapAn[c.n]?.a.includes(o) ? s.lcDung : p.xem && p.ans[c.n] === o && !kq?.dung ? s.lcSai : ''}>
                     <input type="radio" id={j === 0 ? `q-${c.n}` : undefined} data-cau={c.n} name={`q${c.n}`} checked={p.ans[c.n] === o} disabled={p.xem}
@@ -236,7 +243,7 @@ export function NhomCau(p: NhomProps) {
               </div>
             )}
             {c.chon && (
-              <div className={s.luaChon} role="radiogroup" aria-label={`Câu ${c.n}`}>
+              <div className={s.luaChon} role="radiogroup" aria-label={tx.cau(c.n)}>
                 {c.chon.map((o, j) => (
                   <label key={o.k} className={p.xem && p.dapAn[c.n]?.a.includes(o.k) ? s.lcDung : p.xem && p.ans[c.n] === o.k && !kq?.dung ? s.lcSai : ''}>
                     <input type="radio" id={j === 0 ? `q-${c.n}` : undefined} data-cau={c.n} name={`q${c.n}`} checked={p.ans[c.n] === o.k} disabled={p.xem}
@@ -277,7 +284,7 @@ export function NhomCau(p: NhomProps) {
                 </label>
               ))}
             </div>
-            {!p.xem && <div className={s.mo} style={{ marginLeft: 34 }}>Đã chọn {daChon.length}/{ns.length}</div>}
+            {!p.xem && <div className={s.mo} style={{ marginLeft: 34 }}>{tx.daChon(daChon.length, ns.length)}</div>}
             {ns.map((n) => <Giai key={n} n={n} p={p} />)}
           </div>
         );

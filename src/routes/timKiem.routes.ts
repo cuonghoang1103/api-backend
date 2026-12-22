@@ -17,7 +17,7 @@ import { Router, type Request, type Response, type NextFunction } from 'express'
 import { prisma } from '../config/database.js';
 import type { ApiResponse } from '../types/index.js';
 import { timNhanhLimiter } from '../middleware/orderRateLimit.js';
-import { timNhanh } from '../services/timKiemNhanh.js';
+import { timBaiHoc, timNhanh } from '../services/timKiemNhanh.js';
 import { RIENG_ADMIN } from '../services/course/quyenNoiDung.js';
 
 const router = Router();
@@ -36,6 +36,17 @@ type Loai = 'tat-ca' | 'nguoi' | 'bai-viet' | 'khoa-hoc';
 router.get('/nhanh', timNhanhLimiter, async (req: Request, res: Response<ApiResponse>, next: NextFunction) => {
   try {
     const data = await timNhanh(typeof req.query.q === 'string' ? req.query.q : '');
+    res.set('Cache-Control', 'public, max-age=60');
+    res.json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+});
+
+/** GET /tim-kiem/bai?q= — ô tìm ở /courses: bài học khớp tên hoặc mô tả, chỉ khoá công khai. */
+router.get('/bai', timNhanhLimiter, async (req: Request, res: Response<ApiResponse>, next: NextFunction) => {
+  try {
+    const data = await timBaiHoc(typeof req.query.q === 'string' ? req.query.q : '');
     res.set('Cache-Control', 'public, max-age=60');
     res.json({ success: true, data });
   } catch (error) {

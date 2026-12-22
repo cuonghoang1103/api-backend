@@ -7,6 +7,7 @@ import type { ComponentType, ReactNode, RefObject } from 'react';
 import type { Course } from '../course';
 import type { Block, Day, Lesson } from '../types';
 import type { Plan } from '../lichHoc';
+import type { TenTieng } from '@/lib/amThanhHoc';
 
 export type KieuLuyen = { ma: string; ten: string; mo: string };
 export type KhungLuyenProps = { ma: string; course: Course; day: Day; lessons: Lesson[]; loggedIn: boolean; onDoi: (ma: string) => void; onVe: () => void; /** Phần học kế tiếp, để luyện xong đi thẳng sang. */ tiep?: { ten: string; mo: () => void } | null };
@@ -33,6 +34,8 @@ export type Ao = {
   /** Phần luyện mở từ cuối mỗi phần; trả [] nếu ngày này không đủ dữ liệu. */
   luyen?: (lessons: Lesson[]) => KieuLuyen[];
   KhungLuyen?: ComponentType<KhungLuyenProps>;
+  /** Tiếng động khi một phần vừa được đánh dấu đã học. */
+  tiengXong?: TenTieng;
 };
 
 /** Thứ CoursePage giao cho vỏ bài. Mọi trạng thái học (đã học, điểm, lịch, gia sư) vẫn do CoursePage giữ. */

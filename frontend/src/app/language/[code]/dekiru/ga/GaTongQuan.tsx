@@ -10,12 +10,12 @@
  */
 import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
-import { Bell, BellOff, BookOpen, CalendarPlus, ChevronLeft, ChevronRight, List, Pause, PenTool, Play, Wrench } from 'lucide-react';
+import { BookOpen, CalendarPlus, ChevronLeft, ChevronRight, List, Pause, PenTool, Play, Wrench } from 'lucide-react';
 import { useTranslation } from '@/context/LocaleContext';
 import { isReady, type Course } from '@/components/sach-hoc/course';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
 import { buildIcs, khoiLuong, lichGoiY, schedule, tinhVe, todayIso, type Plan } from '@/components/sach-hoc/lichHoc';
-import { TIENG, useAmBao } from './amBao';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import { CAU_LED, CAU_LED_HET, CHU, CHU_NHAT, ngayNgan } from './chu';
 import { chiaChang, dauMoi, dungGa, gaDangHoc, tienDoGa, type Ga, type MaChang } from './tuyen';
 import { TauNho } from './TauNho';
@@ -76,15 +76,16 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
   const dang = gaDangHoc(ga, td);
   const cuoi = ga[ga.length - 1];
   const daQua = useMemo(() => ga.filter((g) => td.get(g.n)?.daQua).map((g) => g.n), [ga, td]);
-  const am = useAmBao(course.storageKey);
+  const im = useIm();
+  /* Tàu vào ga: chỉ kêu khi người học vừa bấm để tới đây, và nhảy tới đúng chỗ hoạt ảnh đang chạy. */
+  const tauRef = useRef<HTMLDivElement>(null);
+  useEffect(() => { keu('tauVao', { daChay: () => Number(tauRef.current?.getAnimations?.()[0]?.currentTime ?? 0) / 1000 }); }, []);
 
   /* ── Dấu mới: ga vừa qua kể từ lần mở trang này trước đó (nhớ trên máy) ── */
   const [moi, setMoi] = useState<number[]>([]);
   /** Ga vừa đóng dấu, đang nằm trên biển trước khi tàu sang ga sau. */
   const [vuaDong, setVuaDong] = useState<number | null>(null);
   const khoaDau = `${course.storageKey}:dau-da-xem`;
-  const keuRef = useRef(am.keu);
-  keuRef.current = am.keu;
   useEffect(() => {
     if (!sanSang) return;
     let cu: number[] | null = null;
@@ -94,7 +95,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
     if (!m.length) return;
     setMoi(m);
     if (!itChuyenDong()) setVuaDong(m[m.length - 1]);
-    keuRef.current(TIENG.dongDau);
+    keu('dongDau', { sau: 0.67 }); // dấu chạm biển ở 0,35 + 55% của 0,6 giây
   }, [sanSang, daQua, khoaDau]);
   useEffect(() => {
     if (vuaDong == null) return;
@@ -112,7 +113,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
   const laDang = xem === dang;
   const [changMo, setChangMo] = useState<MaChang | null>(null);
   const cMo = chang.find((x) => x.ma === (changMo ?? xem.chang)) ?? chang[0];
-  const xemGa = (g: Ga | undefined) => { if (g) { setChon(g.n); setChangMo(null); } };
+  const xemGa = (g: Ga | undefined) => { if (g) { if (g !== xem) keu('doiGa'); setChon(g.n); setChangMo(null); } };
 
   /* ── Lên tàu: tàu rời ga 1,3 giây rồi mở bài ── */
   const [di, setDi] = useState(false);
@@ -120,8 +121,8 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
   useEffect(() => () => clearTimeout(henDi.current), []);
   const lenTau = () => {
     if (di) return;
+    keu('lenTau');
     if (itChuyenDong()) { onOpenDay(xem.n); return; }
-    am.keu(TIENG.lenTau);
     setDi(true);
     henDi.current = setTimeout(() => onOpenDay(xem.n), 1300);
   };
@@ -172,9 +173,6 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
       <section className={s.san} aria-label={c.gaDangXem}>
         <div className={s.sanDau}>
           <p className={s.tenTuyen}><span aria-hidden className={s.huyHieu}>DK</span>{c.tuyen}</p>
-          <button type="button" className={s.nutPhu} onClick={am.doi} aria-pressed={am.bat}>
-            {am.bat ? <Bell size={16} aria-hidden /> : <BellOff size={16} aria-hidden />}{am.bat ? c.amBat : c.amTat}
-          </button>
         </div>
         <div className={s.cotBien}>
           <div aria-hidden className={s.dayTreo}><i /><i /></div>
@@ -187,7 +185,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
               {sanSang && tdXem.daQua && <span aria-hidden lang="ja" className={s.dauBien} data-moi={vuaDong === xem.n || undefined}>{CHU_NHAT.daDong}</span>}
             </div>
             <div aria-hidden className={s.vachBien}><i /></div>
-            <div className={s.keGa}>
+            <div className={s.keGa} {...im}>
               <button type="button" onClick={() => xemGa(truoc)} disabled={!truoc} aria-label={truoc ? `${c.gaTruoc}: ${truoc.jp}` : c.gaDau}>
                 {truoc && <ChevronLeft size={20} aria-hidden />}<span lang={truoc ? 'ja' : undefined}>{truoc ? truoc.jp : c.gaDau}</span>
               </button>
@@ -198,7 +196,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
           </div>
         </div>
         <div className={s.duongRay} aria-hidden>
-          <div className={s.tau}><TauLon /></div>
+          <div ref={tauRef} className={s.tau}><TauLon /></div>
           <div className={s.ray} />
         </div>
         <div aria-hidden className={s.gachVang} />
@@ -225,7 +223,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
           {sanSang && !dang && <p className={s.ledNho}>{c.hetTuyen}</p>}
         </div>
         <div className={s.cotNut}>
-          <button type="button" className={s.nutChinh} onClick={lenTau} aria-disabled={di || undefined}>{nhanNut}</button>
+          <button type="button" className={s.nutChinh} {...im} onClick={lenTau} aria-disabled={di || undefined}>{nhanNut}</button>
           {sanSang && dang && !laDang && <button type="button" className={s.nutPhu} onClick={() => { setChon(null); setVuaDong(null); setChangMo(null); }}>{c.veGa(dang.so)}</button>}
         </div>
         <p className="sr-only" role="status">{vuaDong != null ? c.vuaDong(ga.find((g) => g.n === vuaDong)?.jp ?? '') : ''}</p>
@@ -260,7 +258,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
             <div aria-hidden className={s.duong} />
             <div aria-hidden className={s.duongQua} data-an={!sanSang || undefined} />
             {oTau >= 0 && <div aria-hidden className={s.tauNho} style={{ transform: `translateX(${oTau * RONG_GA}px)` }}><TauNho className={s.tauNhun} /></div>}
-            <ol className={s.dsGa} onKeyDown={phim}>
+            <ol className={s.dsGa} {...im} onKeyDown={phim}>
               {cMo.ga.map((g) => {
                 const t = td.get(g.n);
                 const laNay = g === dang;
@@ -292,7 +290,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
       </section>
 
       <div className={s.haiCot}>
-        <VeThang course={course} done={done} ga={ga} chuaQua={(g) => !td.get(g.n)?.daQua} plan={plan} savePlan={savePlan} homNay={homNay} sanSang={sanSang} lich={lich} l={l} onOpenDay={onOpenDay} onLuu={() => am.keu(TIENG.dung)} />
+        <VeThang course={course} done={done} ga={ga} chuaQua={(g) => !td.get(g.n)?.daQua} plan={plan} savePlan={savePlan} homNay={homNay} sanSang={sanSang} lich={lich} l={l} onOpenDay={onOpenDay} onLuu={() => keu('mayVe')} />
 
         {/* ═══ Sổ dấu ga ═══ */}
         <div className={s.cotDau}>
@@ -357,6 +355,7 @@ function VeThang({ course, done, ga, chuaQua, plan, savePlan, homNay, sanSang, l
   onLuu: () => void;
 }) {
   const c = CHU[l];
+  const im = useIm();
   // Đang sửa dở thì giữ bản sửa; không thì theo vé đã lưu, nguyên từng chữ; chưa có vé thì gợi ý 1 bài mỗi tuần từ hôm nay.
   const [sua, setSua] = useState<Plan | null>(null);
   const [vuaLuu, setVuaLuu] = useState(false);
@@ -414,7 +413,7 @@ function VeThang({ course, done, ga, chuaQua, plan, savePlan, homNay, sanSang, l
         ))}
       </div>
 
-      <button type="button" className={s.nutLuu} disabled={!duocLuu || daLuu} onClick={() => { savePlan(ve); setSua(null); setVuaLuu(true); onLuu(); }}>{daLuu ? c.daLuu : c.luuVe}</button>
+      <button type="button" className={s.nutLuu} {...im} disabled={!duocLuu || daLuu} onClick={() => { savePlan(ve); setSua(null); setVuaLuu(true); onLuu(); }}>{daLuu ? c.daLuu : c.luuVe}</button>
       {plan && sua && <button type="button" className={s.nutVe} onClick={() => setSua(null)}>{c.huy}</button>}
       {daLuu && (
         <>

@@ -18,10 +18,13 @@ import type { CauDeThi } from '../types';
 import { play, stopAudio, type Clip } from '../audio';
 import {
   NGUONG_DO, SO_LAN_NGHE, THOI_GIAN, cham, chonDapAn, conLai, conLuotNghe, diemCau, docKhoDT, dongHo, ghiKhoDT, ghiNghe, ghiNop,
-  hetGio, loiNhacNop, luuDang, nhanXet, soDaLam, tachNghe, taoLuot, tiepTuc, tongDiem, xoaDang,
+  hetGio, luuDang, soDaLam, tachNghe, taoLuot, tiepTuc, tongDiem, xoaDang,
   type CheDoThi, type KetQuaThi, type KhoDT, type LuotThi,
 } from './deThiThuan';
+import { useImKhiThi } from '@/lib/amThanhHoc';
 import st from './dethi.module.css';
+import { useChuNhat } from '../chu/useChuNhat';
+import { Dam } from '../chu/nen';
 
 const CHU = 'ABCD';
 // Người dẫn (đọc số câu + câu hỏi) dùng giọng Nhật thứ hai — giọng `dan` của khoá là người dẫn TIẾNG ANH (IELTS).
@@ -58,12 +61,13 @@ export default function DeThi50({
   tenDe?: (bai: number, i: number) => string;
   gioiThieu?: ReactNode;
 }) {
+  const cx = useChuNhat();
   const dsBai = useMemo(() => bai.filter((n) => de[n]?.length), [de, bai]);
   const [chonBai, setChonBai] = useState(dsBai[0] ?? 1);
   const [cheDo, setCheDo] = useState<CheDoThi>('thi');
   const [phut, setPhut] = useState<number>(phutMacDinh);
   const [dangNghe, setDangNghe] = useState(false);
-  const ten = (n: number, i: number) => (tenDe ? tenDe(n, i) : `Bài ${n} · Đề ${i + 1}`);
+  const ten = (n: number, i: number) => (tenDe ? tenDe(n, i) : cx.deTen(n, i + 1));
   const [kho, setKho] = useState<KhoDT>({ best: {}, dang: {}, lich: [] });
   useEffect(() => { setKho(docKhoDT()); }, []);
 
@@ -108,6 +112,7 @@ export default function DeThi50({
 
   // Đồng hồ: cộng dồn thời gian thật giữa hai nhịp (tab ẩn vẫn tính — như phòng thi). Hết giờ ⇒ tự nộp.
   const dangThi = !!luot;
+  useImKhiThi(dangThi);
   useEffect(() => {
     if (!dangThi) return;
     let truoc = Date.now();
@@ -192,33 +197,33 @@ export default function DeThi50({
         <div className={st.bar}>
           <div className={st.barInfo}>
             <b className={st.barTen}>{luot.ten}</b>
-            <span className={st.mut}>Câu {luot.cur + 1}/{n} · đã làm {lam}</span>
+            <span className={st.mut}>{cx.cauDaLam(luot.cur + 1, n, lam)}</span>
           </div>
-          <span className={`${st.clock} ${con <= NGUONG_DO ? st.clockLow : ''}`} aria-label={luot.han ? `Còn ${dongHo(con)}` : `Đã làm ${dongHo(luot.daDung)}`}>
+          <span className={`${st.clock} ${con <= NGUONG_DO ? st.clockLow : ''}`} aria-label={luot.han ? cx.conGio(dongHo(con)) : cx.daGio(dongHo(luot.daDung))}>
             {luot.han ? dongHo(con) : dongHo(luot.daDung)}
           </span>
-          <button type="button" className={st.btnMain} onClick={() => setXacNhan(true)}>Nộp bài</button>
+          <button type="button" className={st.btnMain} onClick={() => setXacNhan(true)}>{cx.nopBai}</button>
           <div className={st.prog} aria-hidden><i style={{ width: `${(lam / n) * 100}%` }} /></div>
         </div>
 
         <div className={st.card}>
           <div className={st.topic}>
             <span>{q.chuDe}</span>
-            {diemCau(q) !== 1 && <span className={st.lop}>{diemCau(q)} điểm</span>}
+            {diemCau(q) !== 1 && <span className={st.lop}>{cx.diem(diemCau(q))}</span>}
             <span className={st.flex} />
-            <span>{luot.cheDo === 'luyen' ? 'Luyện · chấm ngay' : 'Thi thật · chấm khi nộp'}</span>
+            <span>{luot.cheDo === 'luyen' ? cx.luyenChamNgay : cx.thiChamNop}</span>
           </div>
           {q.doan && <div className={st.doan} lang="ja">{q.doan}</div>}
           {q.nghe && (
             <div className={st.ngheRow}>
               <button type="button" className={st.btn} onClick={nghe} disabled={dangNghe || conNghe <= 0}>
-                <Volume2 size={16} /> {dangNghe ? 'Đang phát…' : conNghe === Infinity ? 'Nghe' : conNghe > 0 ? `Nghe (còn ${conNghe}/${SO_LAN_NGHE} lượt)` : 'Đã nghe đủ 2 lượt'}
+                <Volume2 size={16} /> {dangNghe ? cx.dangPhat : conNghe === Infinity ? cx.ngheNut : conNghe > 0 ? cx.ngheCon(conNghe, SO_LAN_NGHE) : cx.ngheDu}
               </button>
-              <span className={st.mut}>Đọc câu hỏi + phương án trước rồi bấm nghe.{luot.cheDo === 'thi' ? ' Lời thoại hiện sau khi nộp bài.' : ''}</span>
+              <span className={st.mut}>{cx.docTruocNghe}{luot.cheDo === 'thi' ? ` ${cx.loiThoaiSau}` : ''}</span>
             </div>
           )}
           <div className={`${st.q} ${q.de.length > 34 || q.doan ? st.qLong : ''}`} lang="ja">{q.de}</div>
-          <div className={st.opts} role="radiogroup" aria-label={`Câu ${luot.cur + 1}`}>
+          <div className={st.opts} role="radiogroup" aria-label={cx.cauSo(luot.cur + 1)}>
             {q.chon.map((c, j) => {
               const cls = hienDap ? (j === q.dung ? st.optOk : j === a ? st.optNo : st.optDim) : '';
               return (
@@ -232,22 +237,22 @@ export default function DeThi50({
           </div>
           {hienDap && (
             <div className={`${st.giai} ${a === q.dung ? st.giaiOk : st.giaiNo}`}>
-              <b>{a === q.dung ? '✓ Đúng!' : `✗ Chưa đúng — đáp án ${CHU[q.dung]}.`}</b> {q.giaiThich}
+              <b>{a === q.dung ? cx.dungCham : cx.saiDapAn(CHU[q.dung])}</b> {q.giaiThich}
               {q.nghe && <LoiNghe nghe={q.nghe} />}
             </div>
           )}
           <div className={st.nav}>
-            <button type="button" className={st.btn} disabled={luot.cur === 0} onClick={() => sang(luot.cur - 1)}><ArrowLeft size={16} /> Câu trước</button>
-            <button type="button" className={`${st.btn} ${st.flag}`} aria-pressed={luot.co[luot.cur]} onClick={datCo}><Flag size={15} /> Đánh dấu</button>
+            <button type="button" className={st.btn} disabled={luot.cur === 0} onClick={() => sang(luot.cur - 1)}><ArrowLeft size={16} /> {cx.cauTruoc}</button>
+            <button type="button" className={`${st.btn} ${st.flag}`} aria-pressed={luot.co[luot.cur]} onClick={datCo}><Flag size={15} /> {cx.danhDau}</button>
             <button type="button" className={st.btnMain} onClick={tiep}>
-              {luot.cur === n - 1 ? 'Xem lại / Nộp' : <>Câu tiếp <ArrowRight size={16} /></>}
+              {luot.cur === n - 1 ? cx.xemLaiNop : <>{cx.cauTiep} <ArrowRight size={16} /></>}
             </button>
           </div>
         </div>
 
-        <div className={st.cells} role="group" aria-label="Bảng câu hỏi">
+        <div className={st.cells} role="group" aria-label={cx.bangCau}>
           {luot.qs.map((_, j) => (
-            <button key={j} type="button" onClick={() => sang(j)} aria-label={`Câu ${j + 1}${luot.ans[j] != null ? ', đã làm' : ''}${luot.co[j] ? ', đánh dấu' : ''}`}
+            <button key={j} type="button" onClick={() => sang(j)} aria-label={cx.oCau(j + 1, luot.ans[j] != null, !!luot.co[j])}
               aria-current={j === luot.cur ? 'true' : undefined}
               className={`${st.cell} ${luot.cheDo === 'luyen' && luot.ans[j] != null ? (luot.ans[j] === luot.qs[j].dung ? st.cellOk : st.cellNo) : luot.ans[j] != null ? st.cellDa : ''} ${luot.co[j] ? st.cellCo : ''} ${j === luot.cur ? st.cellCur : ''}`}>
               {j + 1}
@@ -255,20 +260,20 @@ export default function DeThi50({
           ))}
         </div>
         <div className={st.legend}>
-          <span>■ đã làm</span><span className={st.legCo}>● đánh dấu</span><span>khung màu = câu đang xem</span>
+          <span>{cx.chuDaLam}</span><span className={st.legCo}>{cx.chuDanhDau}</span><span>{cx.chuDangXem}</span>
           <span className={st.flex} />
-          <span className={st.phim}>Phím 1–4 / A–D chọn · Enter câu tiếp · F đánh dấu</span>
-          <button type="button" className={st.link} onClick={thoat}>{luot.khoa ? 'Lưu & thoát' : 'Thoát'}</button>
+          <span className={st.phim}>{cx.phimTat}</span>
+          <button type="button" className={st.link} onClick={thoat}>{luot.khoa ? cx.luuThoat : cx.thoat}</button>
         </div>
 
         {xacNhan && (
           <div className={st.modal} role="dialog" aria-modal="true" aria-labelledby="dt-nop" onClick={(e) => { if (e.target === e.currentTarget) setXacNhan(false); }}>
             <div className={st.box}>
-              <div className={st.boxHead}><b id="dt-nop">Nộp bài?</b><button type="button" className={st.iconBtn} aria-label="Đóng" onClick={() => setXacNhan(false)}><X size={18} /></button></div>
-              <p>{loiNhacNop(luot)}</p>
+              <div className={st.boxHead}><b id="dt-nop">{cx.nopHoi}</b><button type="button" className={st.iconBtn} aria-label={cx.dong} onClick={() => setXacNhan(false)}><X size={18} /></button></div>
+              <p>{cx.nhacNop(luot)}</p>
               <div className={st.boxRow}>
-                <button type="button" className={st.btn} onClick={() => setXacNhan(false)}>Làm tiếp</button>
-                <button type="button" className={st.btnMain} onClick={nop} autoFocus>Nộp</button>
+                <button type="button" className={st.btn} onClick={() => setXacNhan(false)}>{cx.lamTiep}</button>
+                <button type="button" className={st.btnMain} onClick={nop} autoFocus>{cx.nop}</button>
               </div>
             </div>
           </div>
@@ -288,34 +293,34 @@ export default function DeThi50({
       <div className={st.wrap} ref={goc}>
         <div className={st.card}>
           <div className={st.score}>
-            <div className={st.hanko} aria-label={`${String(r.diem).replace('.', ',')} trên 10 điểm`}>
-              {String(r.diem).replace('.', ',')}<small>/ 10 điểm</small>
+            <div className={st.hanko} aria-label={cx.diemMuoi(r.diem)}>
+              {cx.thap(r.diem)}<small>{cx.tren10}</small>
             </div>
             <div className={st.scoreTxt}>
-              <b className={st.scoreTen}>{l.ten}: đúng {r.dung}/{r.tong} câu{r.diemToi !== r.tong ? ` · ${r.diemDat}/${r.diemToi} điểm` : ''}</b>
-              <span className={st.mut}>Thời gian làm {dongHo(l.daDung)}{l.han && hetGio(l) ? ' (hết giờ, tự nộp)' : ''} · {nhanXet(r.dung, r.tong)}</span>
-              {l.khoa && kho.best[l.khoa] != null && <span className={st.mut}>Cao nhất đề này: {kho.best[l.khoa]}/{r.diemToi}{r.diemToi !== r.tong ? ' điểm' : ''}</span>}
+              <b className={st.scoreTen}>{l.ten}: {cx.kqCau(r.dung, r.tong)}{r.diemToi !== r.tong ? ` · ${cx.diemTren(r.diemDat, r.diemToi)}` : ''}</b>
+              <span className={st.mut}>{cx.thoiGianLam(dongHo(l.daDung), !!l.han && hetGio(l))} · {cx.nhanXet(r.dung, r.tong)}</span>
+              {l.khoa && kho.best[l.khoa] != null && <span className={st.mut}>{cx.caoNhatDe(`${kho.best[l.khoa]}/${r.diemToi}`, r.diemToi !== r.tong)}</span>}
               <div className={st.row}>
-                <button type="button" className={st.btnMain} onClick={lamLai}><RotateCcw size={15} /> Làm lại đề này</button>
+                <button type="button" className={st.btnMain} onClick={lamLai}><RotateCcw size={15} /> {cx.lamLaiDe}</button>
                 {r.sai.length > 0 && (
-                  <button type="button" className={st.btn} onClick={() => batDau(taoLuot(null, `${l.ten.replace(/ · câu sai$/, '')} · câu sai`, r.sai.map((s) => s.q), l.cheDo, 0))}>
-                    Làm lại {r.sai.length} câu sai
+                  <button type="button" className={st.btn} onClick={() => batDau(taoLuot(null, `${l.ten.replace(/ · (?:câu sai|missed questions)$/, '')} · ${cx.cauSaiDuoi}`, r.sai.map((s) => s.q), l.cheDo, 0))}>
+                    {cx.lamLaiSai(r.sai.length)}
                   </button>
                 )}
-                <button type="button" className={st.btn} onClick={() => setKq(null)}>Về danh sách đề</button>
+                <button type="button" className={st.btn} onClick={() => setKq(null)}>{cx.veDsDe}</button>
               </div>
             </div>
           </div>
         </div>
 
         {r.theoPhan.length > 0 && (<>
-          <div className={st.h}>Điểm theo phần</div>
+          <div className={st.h}>{cx.diemPhan}</div>
           <div className={st.tb}>
             {r.theoPhan.map((p) => {
               const pt = p.diemToi ? (p.diemDat / p.diemToi) * 100 : 0;
               return (
                 <div key={p.phan} className={st.tr}>
-                  <span>{p.phan} <span className={st.mut}>({p.dung}/{p.tong} câu)</span></span>
+                  <span>{p.phan} <span className={st.mut}>({p.dung}/{p.tong})</span></span>
                   <span className={st.m}><i className={pt < 60 ? st.mLo : ''} style={{ width: `${pt}%` }} /></span>
                   <span className={st.num}>{p.diemDat}/{p.diemToi}</span>
                 </div>
@@ -324,7 +329,7 @@ export default function DeThi50({
           </div>
         </>)}
 
-        <div className={st.h}>Điểm theo chủ đề</div>
+        <div className={st.h}>{cx.diemChuDe}</div>
         <div className={st.tb}>
           {r.theoChuDe.map((c) => {
             const p = (c.dung / c.tong) * 100;
@@ -340,26 +345,26 @@ export default function DeThi50({
 
         {l.qs.some((q) => q.nghe) && (
           <details className={`${st.note} ${st.tatCaNghe}`}>
-            <summary>🎧 Xem lời thoại toàn bộ phần nghe ({l.qs.filter((q) => q.nghe).length} câu)</summary>
+            <summary>🎧 {cx.xemLoiThoai(l.qs.filter((q) => q.nghe).length)}</summary>
             {l.qs.map((q, i) => q.nghe ? (
               <div key={i}>
-                <b>Câu {i + 1}</b> · {q.de} — đáp án <b lang="ja">{CHU[q.dung]}. {q.chon[q.dung]}</b>
+                <b>{cx.cauSo(i + 1)}</b> · {q.de} — {cx.dapAnNho} <b lang="ja">{CHU[q.dung]}. {q.chon[q.dung]}</b>
                 <LoiNghe nghe={q.nghe} />
               </div>
             ) : null)}
           </details>
         )}
 
-        <div className={st.h}>{r.sai.length ? `Câu sai và giải thích (${r.sai.length})` : 'Không sai câu nào 🎉'}</div>
+        <div className={st.h}>{r.sai.length ? cx.cauSaiGiai(r.sai.length) : cx.khongSai}</div>
         {r.sai.map(({ i, q, chon }) => (
           <div key={i} className={st.wrong}>
-            <div className={st.topic}><span>Câu {i + 1} · {q.chuDe}</span>{diemCau(q) !== 1 && <span className={st.lop}>{diemCau(q)} điểm</span>}</div>
+            <div className={st.topic}><span>{cx.cauSo(i + 1)} · {q.chuDe}</span>{diemCau(q) !== 1 && <span className={st.lop}>{cx.diem(diemCau(q))}</span>}</div>
             {q.doan && <div className={st.doan} lang="ja">{q.doan}</div>}
             <div className={st.wq} lang="ja">{q.de}</div>
             {q.nghe && <LoiNghe nghe={q.nghe} />}
             <div className={st.wa}>
-              Đáp án: <b lang="ja">{CHU[q.dung]}. {q.chon[q.dung]}</b>
-              {chon != null ? <> · bạn chọn: <s lang="ja">{CHU[chon]}. {q.chon[chon]}</s></> : <> · <em>bỏ trống</em></>}
+               {cx.dapAn} <b lang="ja">{CHU[q.dung]}. {q.chon[q.dung]}</b>
+              {chon != null ? <> · {cx.banChon} <s lang="ja">{CHU[chon]}. {q.chon[chon]}</s></> : <> · <em>{cx.boTrong}</em></>}
             </div>
             <div className={st.giai}>{q.giaiThich}</div>
           </div>
@@ -374,27 +379,26 @@ export default function DeThi50({
     <div className={st.wrap} ref={goc}>
       {gioiThieu ?? (
         <p className={st.intro}>
-          Mỗi đề <b>50 câu khác nhau</b> (các đề cùng bài không trùng câu), hiện từng câu một như Socrative. Câu hỏi tự soạn theo đúng các
-          dạng đề trên lớp.
+          <Dam t={cx.deMo} />
         </p>
       )}
       {dsBai.length > 1 && (
-        <div className={st.row} role="group" aria-label="Chọn bài">
-          <span className={st.lbl}>Bài</span>
+        <div className={st.row} role="group" aria-label={cx.chonBai}>
+          <span className={st.lbl}>{cx.baiNhan}</span>
           {dsBai.map((n) => (
-            <button key={n} type="button" className={st.pill} aria-pressed={chonBai === n} onClick={() => setChonBai(n)}>Bài {n}</button>
+            <button key={n} type="button" className={st.pill} aria-pressed={chonBai === n} onClick={() => setChonBai(n)}>{cx.bai(n)}</button>
           ))}
         </div>
       )}
-      <div className={st.row} role="group" aria-label="Chế độ">
-        <span className={st.lbl}>Chế độ</span>
-        <button type="button" className={st.pill} aria-pressed={cheDo === 'thi'} onClick={() => setCheDo('thi')}>Thi thật · chấm khi nộp</button>
-        <button type="button" className={st.pill} aria-pressed={cheDo === 'luyen'} onClick={() => setCheDo('luyen')}>Luyện · chấm ngay từng câu</button>
+      <div className={st.row} role="group" aria-label={cx.cheDo}>
+        <span className={st.lbl}>{cx.cheDo}</span>
+        <button type="button" className={st.pill} aria-pressed={cheDo === 'thi'} onClick={() => setCheDo('thi')}>{cx.thiChamNop}</button>
+        <button type="button" className={st.pill} aria-pressed={cheDo === 'luyen'} onClick={() => setCheDo('luyen')}>{cx.luyenTungCau}</button>
       </div>
-      <div className={st.row} role="group" aria-label="Thời gian">
-        <span className={st.lbl}>Thời gian</span>
+      <div className={st.row} role="group" aria-label={cx.thoiGian}>
+        <span className={st.lbl}>{cx.thoiGian}</span>
         {thoiGian.map((p) => (
-          <button key={p} type="button" className={st.pill} aria-pressed={phut === p} onClick={() => setPhut(p)}>{p ? `${p} phút` : 'Không giới hạn'}</button>
+          <button key={p} type="button" className={st.pill} aria-pressed={phut === p} onClick={() => setPhut(p)}>{p ? cx.phut(p) : cx.khongGioiHan}</button>
         ))}
       </div>
       <div className={st.grid}>
@@ -405,17 +409,16 @@ export default function DeThi50({
           const toi = tongDiem(d);
           return (
             <button key={khoa} type="button" className={st.de} onClick={() => moDe(chonBai, i)}>
-              <b>Đề {i + 1}</b>
-              <span className={st.mut}>{d.length} câu{toi !== d.length ? ` · ${toi} điểm` : ''} · {new Set(d.map((c) => c.chuDe)).size} chủ đề</span>
-              {dang && <span className={st.dang}>Đang làm dở: {soDaLam(dang)}/{d.length}</span>}
-              <span className={st.stamp}>{best != null ? `Cao nhất: ${best}/${toi}` : 'Chưa làm'}</span>
+              <b>{cx.de(i + 1)}</b>
+              <span className={st.mut}>{cx.soCau(d.length)}{toi !== d.length ? ` · ${cx.diem(toi)}` : ''} · {cx.soChuDe(new Set(d.map((c) => c.chuDe)).size)}</span>
+              {dang && <span className={st.dang}>{cx.dangDo(soDaLam(dang), d.length)}</span>}
+              <span className={st.stamp}>{best != null ? cx.caoNhat(best, toi) : cx.chuaLam}</span>
             </button>
           );
         })}
       </div>
       <p className={st.note}>
-        Mẹo: phím <b>1–4</b> hoặc <b>A–D</b> để chọn, <b>Enter</b> sang câu tiếp, <b>F</b> đánh dấu câu. Đang làm dở mà thoát thì lần sau
-        mở lại vẫn tiếp tục được trên máy này (chế độ + thời gian giữ như lúc bắt đầu).
+        <Dam t={cx.deMeo} />
       </p>
     </div>
   );

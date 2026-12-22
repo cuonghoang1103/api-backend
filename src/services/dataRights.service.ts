@@ -46,7 +46,7 @@ export async function exportUserData(userId: number): Promise<unknown> {
   });
   if (!user) throw new AppError('User not found', 404, 'USER_NOT_FOUND');
 
-  const [shopOrders, courseOrders] = await Promise.all([
+  const [shopOrders, courseOrders, certificates, externalCertificates] = await Promise.all([
     prisma.shopOrder.findMany({
       where: { userId },
       select: {
@@ -60,6 +60,14 @@ export async function exportUserData(userId: number): Promise<unknown> {
       select: { orderCode: true, courseId: true, status: true, paymentMethod: true, createdAt: true },
       orderBy: { id: 'desc' },
     }),
+    prisma.certificate.findMany({
+      where: { userId },
+      select: { certificateNumber: true, issuedAt: true, loai: true, tenNguoiHoc: true, tenKhoa: true, soBai: true, diem: true, hienThi: true, thuHoiLuc: true },
+      orderBy: { id: 'desc' },
+    }),
+    prisma.externalCertificate.findMany({
+      where: { userId }, select: { ten: true, noiCap: true, ngayCap: true, ngayHetHan: true, duongDan: true, tepTen: true, createdAt: true }, orderBy: { id: 'desc' },
+    }),
   ]);
 
   return {
@@ -68,6 +76,8 @@ export async function exportUserData(userId: number): Promise<unknown> {
     profile: user,
     shopOrders,
     courseOrders,
+    certificates,
+    externalCertificates,
   };
 }
 
@@ -75,6 +85,8 @@ export async function anonymizeAccount(userId: number): Promise<{ anonymized: tr
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { id: true, avatarUrl: true, coverPhotoUrl: true } });
   if (!user) throw new AppError('User not found', 404, 'USER_NOT_FOUND');
   const now = new Date();
+  // Tệp chứng chỉ người dùng tự cất: lấy khoá trước khi giao dịch xoá hàng.
+  const tepChungChi = (await prisma.externalCertificate.findMany({ where: { userId, tepKhoa: { not: null } }, select: { tepKhoa: true } })).map((c) => c.tepKhoa!);
 
   // Sign in with Apple: thu hồi token ở Apple TRƯỚC khi giao dịch dưới xoá dòng kết nối (App Store 5.1.1(v)).
   // Không bao giờ ném — thiếu cấu hình / Apple hỏng chỉ ghi WARN, việc xoá vẫn chạy.
@@ -123,6 +135,9 @@ export async function anonymizeAccount(userId: number): Promise<{ anonymized: tr
     // Vòng quay may mắn: lịch sử lượt quay + quà.
     prisma.ctlVongQuay.deleteMany({ where: { userId } }),
     prisma.ctLanguageProfile.deleteMany({ where: { userId } }),
+    // Chứng nhận: tờ giữ BẢN CHỤP họ tên lúc cấp, xoá tên ở users thôi thì trang kiểm tra công khai vẫn hiện tên.
+    prisma.certificate.updateMany({ where: { userId }, data: { tenNguoiHoc: null, hienThi: 'RIENG_TU', choTimKiem: false } }),
+    prisma.externalCertificate.deleteMany({ where: { userId } }),
     // Nhận xét học tập hằng tuần (tiếng Anh): báo cáo chứa số liệu học + chữ nhận xét về chính người đó.
     prisma.ieltsNhanXetTuan.deleteMany({ where: { userId } }),
     prisma.ieltsNhanXetCaiDat.deleteMany({ where: { userId } }),
@@ -155,6 +170,7 @@ export async function anonymizeAccount(userId: number): Promise<{ anonymized: tr
     const keys = [user.avatarUrl, user.coverPhotoUrl]
       .map((v) => khoaAnhHoSo(v, (u) => storage.keyFromUrl(u)))
       .filter((k): k is string => !!k);
+    keys.push(...tepChungChi);
     if (keys.length) await storage.deleteMany([...new Set(keys)]);
   } catch (err) {
     logger.warn('anonymizeAccount: delete profile images failed', { userId, error: (err as Error).message });

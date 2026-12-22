@@ -21,6 +21,11 @@ import {
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
 import KanaGrid, { type KanaMode } from '@/components/language/kana/KanaGrid';
+import { type Tieng, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+
+type Tx = (typeof CHU_CHU_CAI)['vi'];
 
 // ─── Grouping model ──────────────────────────────────────────────
 interface ChildGroup {
@@ -35,20 +40,20 @@ interface ParentSection {
 }
 
 /** Which top-level section a DB group belongs to, by name prefix. */
-function parentOf(name: string): { key: string; label: string; priority: number } {
+function parentOf(tx: Tx, nt: Tieng, name: string): { key: string; label: string; priority: number } {
   if (name.startsWith('Hiragana')) return { key: 'hiragana', label: 'Hiragana', priority: 0 };
   if (name.startsWith('Katakana')) return { key: 'katakana', label: 'Katakana', priority: 1 };
   if (name.startsWith('Kanji')) return { key: 'kanji', label: 'Kanji', priority: 2 };
-  if (name.startsWith('Ký hiệu')) return { key: 'special', label: 'Ký hiệu đặc biệt', priority: 3 };
+  if (name.startsWith('Ký hiệu')) return { key: 'special', label: tx.kyHieuDb, priority: 3 };
   // Unknown group (non-JA languages) → its own section, keeps them working.
-  return { key: `other:${name}`, label: name, priority: 10 };
+  return { key: `other:${name}`, label: tenNoiDung(name, nt), priority: 10 };
 }
 
 /** Short chip label: the part after "– " if present, else "Cơ bản". */
-function subLabelOf(name: string): string {
+function subLabelOf(tx: Tx, nt: Tieng, name: string): string {
   const idx = name.indexOf('– ');
-  if (idx >= 0) return name.slice(idx + 2).trim();
-  return 'Cơ bản';
+  if (idx >= 0) return tenNoiDung(name.slice(idx + 2).trim(), nt);
+  return tx.coBan;
 }
 
 /** KanaGrid rendering mode for a group. Vowel-aligned gojūon columns are a
@@ -62,10 +67,10 @@ function modeOf(name: string, code: string): KanaMode {
   return 'gojuon';
 }
 
-function buildSections(groups: AlphabetGroup[], code: string): ParentSection[] {
+function buildSections(tx: Tx, nt: Tieng, groups: AlphabetGroup[], code: string): ParentSection[] {
   const byKey = new Map<string, { section: ParentSection; priority: number }>();
   for (const group of groups) {
-    const p = parentOf(group.name);
+    const p = parentOf(tx, nt, group.name);
     let entry = byKey.get(p.key);
     if (!entry) {
       entry = { section: { key: p.key, label: p.label, children: [] }, priority: p.priority };
@@ -73,7 +78,7 @@ function buildSections(groups: AlphabetGroup[], code: string): ParentSection[] {
     }
     entry.section.children.push({
       group,
-      subLabel: subLabelOf(group.name),
+      subLabel: subLabelOf(tx, nt, group.name),
       mode: modeOf(group.name, code),
     });
   }
@@ -82,6 +87,8 @@ function buildSections(groups: AlphabetGroup[], code: string): ParentSection[] {
 
 // ─── Page ────────────────────────────────────────────────────────
 export default function AlphabetPage() {
+  const tx = useChu(CHU_CHU_CAI);
+  const nt = useTieng();
   const code = String(useParams().code);
   const reduced = usePrefersReducedMotion();
 
@@ -101,7 +108,7 @@ export default function AlphabetPage() {
         if (!alive) return;
         const data = res.data.data ?? [];
         setGroups(data);
-        const sections = buildSections(data, code);
+        const sections = buildSections(CHU_CHU_CAI.vi, 'vi', data, code);
         const first = sections[0];
         if (first) setExpanded(new Set([first.key]));
       })
@@ -113,7 +120,7 @@ export default function AlphabetPage() {
     };
   }, [code]);
 
-  const sections = useMemo(() => (groups ? buildSections(groups, code) : []), [groups, code]);
+  const sections = useMemo(() => (groups ? buildSections(tx, nt, groups, code) : []), [groups, code, tx, nt]);
 
   const toggleParent = (section: ParentSection) => {
     setExpanded((prev) => {
@@ -130,10 +137,9 @@ export default function AlphabetPage() {
       {code === 'ja' && (
         <Link
           href={`/language/${code}/alphabet/practice`}
-          className="inline-flex items-center gap-1.5 rounded-full bg-neon-gradient px-3.5 py-1.5 text-sm font-semibold text-white shadow-neon transition hover:opacity-95"
+          className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-3.5 py-1.5 text-sm font-semibold text-ao-tren transition hover:opacity-95"
         >
-          <Dumbbell size={16} /> Luyện tập
-        </Link>
+          <Dumbbell size={16} /> {tx.luyenTap}</Link>
       )}
       <button
         type="button"
@@ -141,25 +147,23 @@ export default function AlphabetPage() {
         aria-pressed={hideRomaji}
         className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition ${
           hideRomaji
-            ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40'
+            ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
             : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
         }`}
       >
-        {hideRomaji ? <EyeOff size={16} /> : <Eye size={16} />}
-        Ẩn phiên âm
-      </button>
+        {hideRomaji ? <EyeOff size={16} /> : <Eye size={16} />}{tx.anPhienAm}</button>
     </div>
   );
 
   return (
-    <SectionShell code={code} title="Bảng chữ cái" icon={<Type />} section="Bảng chữ cái" right={toolbar}>
+    <SectionShell code={code} title={tx.bangChuCai} icon={<Type />} section={tx.bangChuCai} right={toolbar}>
       {groups === null ? (
         <CardsSkeleton count={8} />
       ) : sections.length === 0 ? (
         <EmptyState
           emoji="🈳"
-          title="Chưa có bảng chữ cái"
-          hint="Nội dung bảng chữ cái cho ngôn ngữ này sẽ sớm được thêm."
+          title={tx.chuaCoBang}
+          hint={tx.chuaCoBangMo}
         />
       ) : (
         <div className="space-y-3">
@@ -179,9 +183,7 @@ export default function AlphabetPage() {
                 >
                   <span className="flex min-w-0 flex-wrap items-center gap-2.5">
                     <span className="min-w-0 break-words font-heading text-lg font-bold text-text-primary">{section.label}</span>
-                    <span className="shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-text-muted ring-1 ring-[var(--border-color)]">
-                      {section.children.length} bảng
-                    </span>
+                    <span className="shrink-0 rounded-full bg-[var(--bg-surface)] px-2 py-0.5 text-[11px] font-medium text-text-muted ring-1 ring-[var(--border-color)]">{tx.soBang(section.children.length)}</span>
                   </span>
                   <motion.span
                     animate={{ rotate: isOpen ? 180 : 0 }}
@@ -222,7 +224,7 @@ export default function AlphabetPage() {
                         {activeChild ? (
                           <>
                             {activeChild.group.description && (
-                              <p className="mb-3 text-sm text-text-muted">{activeChild.group.description}</p>
+                              <p className="mb-3 text-sm text-text-muted">{tenNoiDung(activeChild.group.description, nt)}</p>
                             )}
                             <KanaGrid
                               items={activeChild.group.items}
@@ -232,7 +234,7 @@ export default function AlphabetPage() {
                             />
                           </>
                         ) : (
-                          <p className="py-6 text-center text-sm text-text-muted">Nhóm này chưa có bảng.</p>
+                          <p className="py-6 text-center text-sm text-text-muted">{tx.nhomChuaCoBang}</p>
                         )}
                       </div>
                     </motion.div>

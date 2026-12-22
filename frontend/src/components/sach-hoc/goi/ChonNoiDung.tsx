@@ -7,8 +7,10 @@
  *  - Luyện phát âm: bộ câu (của bài đang mở / bộ cơ bản) + vị trí đã lưu.
  */
 import type { ChuDeWeb, PhienTomTat } from './apiCuongMini';
-import { c, ngonNguUI } from './chu';
+import { c } from './chu';
 import s from '../course.module.css';
+import { useChuGoi } from '../chu/useChuGoi';
+import { useNgonNgu } from '../chu/nen';
 
 const ngayGio = (iso: string, en: boolean) => {
   try { return new Date(iso).toLocaleString(en ? 'en-GB' : 'vi-VN', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit' }); } catch { return ''; }
@@ -23,7 +25,8 @@ export function ChonChuDe({ chuDeDs, phien, chuDeId, tenBai, onChon, onTiep, onL
   onTiep: (p: PhienTomTat) => void;
   onLai: (p: PhienTomTat) => void;
 }) {
-  const ui = ngonNguUI();
+  const cx = useChuGoi();
+  const ui = useNgonNgu();
   const en = ui === 'en';
   const nhom = new Map<string, ChuDeWeb[]>();
   for (const x of chuDeDs) { const k = en ? x.nhomEn : x.nhom; nhom.set(k, [...(nhom.get(k) ?? []), x]); }
@@ -52,7 +55,7 @@ export function ChonChuDe({ chuDeDs, phien, chuDeId, tenBai, onChon, onTiep, onL
         <div className={s.goiNhanMuc}>{phien.length ? c('chuDeKhac', ui) : c('chonNoiDung', ui)}</div>
         <div className={s.goiChipHang}>
           <button type="button" className={s.goiChip} data-chon={chuDeId === 'bai-hien-tai' || undefined} onClick={() => onChon('bai-hien-tai')}>
-            📖 {tenBai || (en ? 'Free talk' : 'Trò chuyện tự do')}
+            📖 {tenBai || (en ? 'Free talk' : cx.tuDo)}
           </button>
         </div>
         {[...nhom.entries()].map(([k, ds]) => (
@@ -81,7 +84,7 @@ export function ChonBoCau({ coBai, soCauBai, nguon, onNguon, phien, onTiep, onLa
   onTiep: (p: PhienTomTat) => void;
   onLai: (p: PhienTomTat) => void;
 }) {
-  const ui = ngonNguUI();
+  const ui = useNgonNgu();
   return (
     <div className={s.goiChon}>
       <div className={s.goiChipHang}>

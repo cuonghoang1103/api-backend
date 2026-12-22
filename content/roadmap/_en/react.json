@@ -1,0 +1,524 @@
+{
+ "_": {
+  "ten": "React",
+  "moTa": "The full React path: CLI tools, components and JSX, hooks, state management, routing, styling, component libraries, testing, API calls, forms and validation, animation, error boundaries and Suspense, frameworks and mobile."
+ },
+ "_chang": {
+  "Chuẩn bị": {
+   "ten": "Getting Ready",
+   "tenNgan": "Getting Ready"
+  },
+  "Component & Rendering": {
+   "ten": "Component & Rendering",
+   "tenNgan": "Component & Rendering"
+  },
+  "Hooks": {
+   "ten": "Hooks",
+   "tenNgan": "Hooks"
+  },
+  "State Management": {
+   "ten": "State Management",
+   "tenNgan": "State Management"
+  },
+  "Routing": {
+   "ten": "Routing",
+   "tenNgan": "Routing"
+  },
+  "Viết CSS trong React": {
+   "ten": "Writing CSS in React",
+   "tenNgan": "Writing CSS in React"
+  },
+  "Component / Headless Libraries": {
+   "ten": "Component / Headless Libraries",
+   "tenNgan": "Component Libraries"
+  },
+  "Testing": {
+   "ten": "Testing",
+   "tenNgan": "Testing"
+  },
+  "Gọi API": {
+   "ten": "Calling APIs",
+   "tenNgan": "Calling APIs"
+  },
+  "Forms & Validation": {
+   "ten": "Forms & Validation",
+   "tenNgan": "Forms & Validation"
+  },
+  "Animation, Error Boundary & Suspense": {
+   "ten": "Animation, Error Boundary & Suspense",
+   "tenNgan": "Animation & Suspense"
+  },
+  "Framework & Mobile": {
+   "ten": "Framework & Mobile",
+   "tenNgan": "Framework & Mobile"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Chuẩn bị › JavaScript vững": {
+  "ten": "Solid JavaScript",
+  "moTa": "ES6+, array methods, promises and async, destructuring, and modules."
+ },
+ "Chuẩn bị › TypeScript (nên có)": {
+  "ten": "TypeScript (Recommended)",
+  "moTa": "Types for props and state."
+ },
+ "Chuẩn bị › CLI Tools — Vite": {
+  "ten": "CLI Tools: Vite",
+  "moTa": "Start and run a React dev server extremely fast (replacing Create React App, which is no longer maintained)."
+ },
+ "Chuẩn bị › Vite": {
+  "ten": "Vite",
+  "moTa": "Vite is a next-generation build tool with instant HMR and an extremely fast dev server thanks to native ESM. It fully replaces Create React App in modern projects."
+ },
+ "Chuẩn bị › Thực hành chặng: Chuẩn bị": {
+  "ten": "Stage Practice: Getting Ready",
+  "moTa": "You can do the main work of the \"Getting Ready\" stage on your own."
+ },
+ "Chuẩn bị › Kiểm tra chặng: Chuẩn bị": {
+  "ten": "Stage Check: Getting Ready",
+  "moTa": "You know which parts of \"Getting Ready\" you have mastered and which to revisit."
+ },
+ "Component & Rendering › JSX & Functional Components": {
+  "ten": "JSX & Functional Components",
+  "moTa": "Function components, props, rendering lists, and keys."
+ },
+ "Component & Rendering › Component Lifecycle": {
+  "ten": "Component Lifecycle",
+  "moTa": "Mount, update, unmount. Understand it through useEffect instead of the old class lifecycle methods."
+ },
+ "Component & Rendering › Props vs State": {
+  "ten": "Props vs State",
+  "moTa": "Props: data passed down from the parent (read-only). State: internal data; changing it causes a re-render."
+ },
+ "Component & Rendering › Conditional & List Rendering": {
+  "ten": "Conditional & List Rendering",
+  "moTa": "Conditional rendering, map with key, and fragments."
+ },
+ "Component & Rendering › Composition & Render Props": {
+  "ten": "Composition & Render Props",
+  "moTa": "Combine components through children instead of inheritance; render props share logic through a function as a child."
+ },
+ "Component & Rendering › Events": {
+  "ten": "Events",
+  "moTa": "onClick, onChange, and so on; synthetic events and React's event delegation."
+ },
+ "Component & Rendering › Components": {
+  "ten": "Components",
+  "moTa": "A component is an independent, reusable block of UI. Each component returns JSX describing the interface, which breaks the UI into manageable parts."
+ },
+ "Component & Rendering › Functional Components": {
+  "ten": "Functional Components",
+  "moTa": "A functional component is a function that takes props and returns JSX. It is the standard pattern in modern React and works fully with the hooks system, replacing class components."
+ },
+ "Component & Rendering › Rendering": {
+  "ten": "Rendering",
+  "moTa": "React works out what changed and re-renders exactly the components that need it. Understanding the reconciliation mechanism helps you write efficient UI and avoid unwanted re-renders."
+ },
+ "Component & Rendering › Lists and Keys": {
+  "ten": "Lists and Keys",
+  "moTa": "Use map() to render a list; the key helps React tell which item changed. A key must be unique and stable between renders to avoid UI bugs."
+ },
+ "Component & Rendering › Refs": {
+  "ten": "Refs",
+  "moTa": "useRef creates a ref that can hold any value and persists across the whole lifecycle. Use it to access a DOM node or store a value that doesn't need to trigger a re-render."
+ },
+ "Component & Rendering › Thực hành chặng: Component & Rendering": {
+  "ten": "Stage Practice: Component & Rendering",
+  "moTa": "You can do the main work of the \"Component & Rendering\" stage on your own."
+ },
+ "Component & Rendering › Kiểm tra chặng: Component & Rendering": {
+  "ten": "Stage Check: Component & Rendering",
+  "moTa": "You know which parts of \"Component & Rendering\" you have mastered and which to revisit."
+ },
+ "Hooks › useState / useReducer": {
+  "ten": "useState / useReducer",
+  "moTa": "Simple local state (useState) or complex state with actions (useReducer)."
+ },
+ "Hooks › useEffect": {
+  "ten": "useEffect",
+  "moTa": "Side effects, the dependency array, and cleanup functions."
+ },
+ "Hooks › useRef / useContext": {
+  "ten": "useRef / useContext",
+  "moTa": "useRef: holds a value without causing a re-render. useContext: reads context without prop drilling."
+ },
+ "Hooks › useMemo / useCallback": {
+  "ten": "useMemo / useCallback",
+  "moTa": "Memoize heavy computed values or functions, to avoid recomputing or creating a new function on every render."
+ },
+ "Hooks › Custom Hooks": {
+  "ten": "Custom Hooks",
+  "moTa": "Package reusable logic (use plus a name) and share it across many components."
+ },
+ "Hooks › High Order Components": {
+  "ten": "High Order Components",
+  "moTa": "A function that takes a component and returns a new one (wrapping extra logic). An older pattern from before hooks."
+ },
+ "Hooks › Hooks Best Practices": {
+  "ten": "Hooks Best Practices",
+  "moTa": "Rules of Hooks: call them only at the top level, give a complete dependency array, and avoid nesting them in conditions."
+ },
+ "Hooks › Hooks": {
+  "ten": "Hooks",
+  "moTa": "Hooks let a functional component use state and other React features. Knowing how hooks work is the foundation for learning each specific hook."
+ },
+ "Hooks › useState": {
+  "ten": "useState",
+  "moTa": "useState is the most basic hook for adding state to a functional component. Each time you call setState, React re-renders the component to update the UI."
+ },
+ "Hooks › useReducer": {
+  "ten": "useReducer",
+  "moTa": "useReducer manages complex state through a reducer function and action dispatch. It suits cases where the state update logic has many branches or the parts depend on each other."
+ },
+ "Hooks › useContext": {
+  "ten": "useContext",
+  "moTa": "useContext reads a value from a Context, so you don't pass props through many component layers. It is the alternative to prop drilling in React."
+ },
+ "Hooks › useMemo": {
+  "ten": "useMemo",
+  "moTa": "useMemo memoizes a computed result and recomputes only when a dependency changes. Use it to optimize performance for heavy calculations or when creating new objects or arrays."
+ },
+ "Hooks › useCallback": {
+  "ten": "useCallback",
+  "moTa": "useCallback memoizes a function and returns the same reference while its dependencies are unchanged. Combine it with React.memo to stop child components from re-rendering unnecessarily."
+ },
+ "Hooks › Creating Custom Hooks": {
+  "ten": "Creating Custom Hooks",
+  "moTa": "A custom hook is a function whose name starts with use and that can call other hooks. It lets you extract logic, reuse it across components, and unit test it easily."
+ },
+ "Hooks › Thực hành chặng: Hooks": {
+  "ten": "Stage Practice: Hooks",
+  "moTa": "You can do the main work of the \"Hooks\" stage on your own."
+ },
+ "Hooks › Kiểm tra chặng: Hooks": {
+  "ten": "Stage Check: Hooks",
+  "moTa": "You know which parts of \"Hooks\" you have mastered and which to revisit."
+ },
+ "State Management › Context API": {
+  "ten": "Context API",
+  "moTa": "Share state without prop drilling. It suits state that rarely changes (theme, auth)."
+ },
+ "State Management › Zustand": {
+  "ten": "Zustand",
+  "moTa": "Minimal global state, with no wrapping Provider and little boilerplate."
+ },
+ "State Management › Redux Toolkit (RTK)": {
+  "ten": "Redux Toolkit (RTK)",
+  "moTa": "Modern standard Redux: less boilerplate, plus RTK Query for fetching data."
+ },
+ "State Management › Jotai / MobX": {
+  "ten": "Jotai / MobX",
+  "moTa": "Jotai: state as small atoms. MobX: reactive, OOP-style state, which is less common now."
+ },
+ "State Management › State Management": {
+  "ten": "State Management",
+  "moTa": "When state must be shared between many components that aren't parent and child, you need a global state management solution instead of prop drilling."
+ },
+ "State Management › Context": {
+  "ten": "Context",
+  "moTa": "React Context is a library-free way to share state. It suits theme, auth, and locale. It isn't optimal for state that changes often, because every consumer re-renders."
+ },
+ "State Management › Jotai": {
+  "ten": "Jotai",
+  "moTa": "Jotai splits state into small atoms, and each component subscribes only to the atoms it needs. This optimizes rendering, because only components that use an atom re-render when it changes."
+ },
+ "State Management › Thực hành chặng: State Management": {
+  "ten": "Stage Practice: State Management",
+  "moTa": "You can do the main work of the \"State Management\" stage on your own."
+ },
+ "State Management › Kiểm tra chặng: State Management": {
+  "ten": "Stage Check: State Management",
+  "moTa": "You know which parts of \"State Management\" you have mastered and which to revisit."
+ },
+ "Routing › React Router": {
+  "ten": "React Router",
+  "moTa": "Client-side navigation: nested routes, loaders, and layout routes."
+ },
+ "Routing › Tanstack Router": {
+  "ten": "TanStack Router",
+  "moTa": "A 100% type-safe router (types inferred from routes) that works well with TanStack Query."
+ },
+ "Routing › Routers": {
+  "ten": "Routers",
+  "moTa": "An SPA has only one HTML page, and a router lets you move between pages without reloading the browser. It is the foundation of every React app with multiple screens."
+ },
+ "Routing › React Router v7": {
+  "ten": "React Router v7",
+  "moTa": "React Router v7 supports data loading, actions, loaders, and a plain React Form, removing the need for a separate fetch library for navigation. It is the most powerful framework router for SPAs."
+ },
+ "Routing › Thực hành chặng: Routing": {
+  "ten": "Stage Practice: Routing",
+  "moTa": "You can do the main work of the \"Routing\" stage on your own."
+ },
+ "Routing › Kiểm tra chặng: Routing": {
+  "ten": "Stage Check: Routing",
+  "moTa": "You know which parts of \"Routing\" you have mastered and which to revisit."
+ },
+ "Viết CSS trong React › Tailwind CSS": {
+  "ten": "Tailwind CSS",
+  "moTa": "Utility-first. The most popular way to style React components today."
+ },
+ "Viết CSS trong React › CSS Modules": {
+  "ten": "CSS Modules",
+  "moTa": ".module.css files scoped to each component, avoiding class name conflicts."
+ },
+ "Viết CSS trong React › Material UI / Chakra UI": {
+  "ten": "Material UI / Chakra UI",
+  "moTa": "Prebuilt component sets based on a design system. Fast to develop with, but less room for deep customization."
+ },
+ "Viết CSS trong React › Panda CSS": {
+  "ten": "Panda CSS",
+  "moTa": "Build-time CSS-in-JS (zero runtime). Like Tailwind, but type-safe by token."
+ },
+ "Viết CSS trong React › Writing CSS": {
+  "ten": "Writing CSS",
+  "moTa": "React doesn't require any particular way of writing CSS. Each approach has trade-offs in scoped styles, runtime performance, and DX. Choose what fits the size of your project."
+ },
+ "Viết CSS trong React › Thực hành chặng: Viết CSS trong React": {
+  "ten": "Stage Practice: Writing CSS in React",
+  "moTa": "You can do the main work of the \"Writing CSS in React\" stage on your own."
+ },
+ "Viết CSS trong React › Kiểm tra chặng: Viết CSS trong React": {
+  "ten": "Stage Check: Writing CSS in React",
+  "moTa": "You know which parts of \"Writing CSS in React\" you have mastered and which to revisit."
+ },
+ "Component / Headless Libraries › shadcn/ui": {
+  "ten": "shadcn/ui",
+  "moTa": "Components you copy and paste into your source (not an npm package), so you have full control of the code."
+ },
+ "Component / Headless Libraries › Radix UI / React Aria / Ark UI": {
+  "ten": "Radix UI / React Aria / Ark UI",
+  "moTa": "Headless components: accessibility and keyboard handling are done for you, and you style them however you like."
+ },
+ "Component / Headless Libraries › Headless Components": {
+  "ten": "Headless Components",
+  "moTa": "Headless components provide logic and accessibility without rendering HTML. You focus on behavior, get high reuse, and have complete control of the look."
+ },
+ "Component / Headless Libraries › Radix UI": {
+  "ten": "Radix UI",
+  "moTa": "Radix UI provides unstyled components (Dialog, Popover, Dropdown, and so on) with WAI-ARIA handled for you. Accessibility is highly accurate, and you control the look completely."
+ },
+ "Component / Headless Libraries › React Aria": {
+  "ten": "React Aria",
+  "moTa": "React Aria provides hooks for building accessible components yourself. It is lighter than headless components because it is logic only, with no component tree. It suits cases where you want full control of the DOM."
+ },
+ "Component / Headless Libraries › Ark UI": {
+  "ten": "Ark UI",
+  "moTa": "Ark UI is a headless library from the Chakra UI team. It provides component primitives with a highly type-safe API and doesn't depend on a CSS framework."
+ },
+ "Component / Headless Libraries › Component Libraries": {
+  "ten": "Component Libraries",
+  "moTa": "A component library gives you both logic and ready-made UI. It suits cases where you need to deliver fast and don't need a very complex custom design."
+ },
+ "Component / Headless Libraries › Material UI (MUI)": {
+  "ten": "Material UI (MUI)",
+  "moTa": "MUI provides hundreds of React components following Material Design 3. It has a large ecosystem and rich documentation, but a large bundle size and is hard to customize deeply unless you know MUI's architecture."
+ },
+ "Component / Headless Libraries › Chakra UI": {
+  "ten": "Chakra UI",
+  "moTa": "Chakra UI lets you style directly through props (md:flex, bg: blue, and so on). It has good DX and is accessible by default. v2 is no longer developed, as the project moved to v3."
+ },
+ "Component / Headless Libraries › TypeScript với React Patterns": {
+  "ten": "TypeScript with React Patterns",
+  "moTa": "Learn the TypeScript patterns specific to React: generic components, typing children with FC vs PropsWithChildren, discriminated unions for complex props, generic forwardRef, and React utility types such as ComponentProps and ElementRef."
+ },
+ "Component / Headless Libraries › Thực hành chặng: Component / Headless Libraries": {
+  "ten": "Stage Practice: Component Libraries",
+  "moTa": "You can do the main work of the \"Component Libraries\" stage on your own."
+ },
+ "Component / Headless Libraries › Kiểm tra chặng: Component / Headless Libraries": {
+  "ten": "Stage Check: Component Libraries",
+  "moTa": "You know which parts of \"Component Libraries\" you have mastered and which to revisit."
+ },
+ "Testing › Vitest / Jest": {
+  "ten": "Vitest / Jest",
+  "moTa": "Unit and component tests. Vitest is faster when you use Vite."
+ },
+ "Testing › Playwright / Cypress": {
+  "ten": "Playwright / Cypress",
+  "moTa": "E2E tests that simulate a real user working in the browser."
+ },
+ "Testing › Vitest": {
+  "ten": "Vitest",
+  "moTa": "Vitest is a Jest-compatible test runner that runs on the Vite engine, with very fast startup and re-runs. It is the default choice for new React projects, replacing Jest."
+ },
+ "Testing › Jest": {
+  "ten": "Jest",
+  "moTa": "Jest is a mature test runner with strong mocking, snapshot testing, and built-in coverage. It is still common in legacy and CRA projects. If you start a new project, prefer Vitest."
+ },
+ "Testing › react-testing-library": {
+  "ten": "react-testing-library",
+  "moTa": "react-testing-library encourages you to query the DOM instead of checking internal state or implementation. Writing tests around user behavior makes them more durable when you refactor a component."
+ },
+ "Testing › Playwright": {
+  "ten": "Playwright",
+  "moTa": "Playwright supports Chromium, Firefox, and WebKit with auto-waiting, network interception, and a trace viewer. It suits E2E tests that check real user flows in a real browser."
+ },
+ "Testing › Cypress": {
+  "ten": "Cypress",
+  "moTa": "Cypress offers time-travel debugging, real-time reload, and a strong dashboard service. It suits writing E2E tests quickly with a good developer experience, especially in small teams."
+ },
+ "Testing › Thực hành chặng: Testing": {
+  "ten": "Stage Practice: Testing",
+  "moTa": "You can do the main work of the \"Testing\" stage on your own."
+ },
+ "Testing › Kiểm tra chặng: Testing": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "Gọi API › TanStack Query (react-query)": {
+  "ten": "TanStack Query (React-Query)",
+  "moTa": "Automatic caching, revalidation, and refetching. The de facto standard for calling APIs in React."
+ },
+ "Gọi API › Axios / swr": {
+  "ten": "Axios / Swr",
+  "moTa": "Axios: a popular HTTP client. SWR (from Vercel): a lightweight fetch hook with stale-while-revalidate."
+ },
+ "Gọi API › Apollo / Relay / urql (GraphQL)": {
+  "ten": "Apollo / Relay / Urql (GraphQL)",
+  "moTa": "GraphQL clients for React: schema-based caching and query and mutation hooks."
+ },
+ "Gọi API › API Calls": {
+  "ten": "API Calls",
+  "moTa": "API calls are how React talks to the backend. Choose a suitable library to handle loading, errors, caching, and automatic refetching instead of writing useEffect by hand."
+ },
+ "Gọi API › SWR": {
+  "ten": "SWR",
+  "moTa": "SWR uses stale-while-revalidate from the HTTP RFC. Its API is extremely simple and it revalidates automatically on focus. It is lighter than TanStack Query and suits projects that don't need complex features."
+ },
+ "Gọi API › Apollo Client": {
+  "ten": "Apollo Client",
+  "moTa": "Apollo Client manages complete GraphQL state: queries, mutations, subscriptions, and cache normalization. It suits cases where the backend already uses GraphQL and you need complex caching."
+ },
+ "Gọi API › Relay": {
+  "ten": "Relay",
+  "moTa": "Relay is the GraphQL client Facebook uses in production. It integrates deeply with a compiler to optimize queries and uses an immutable cache. It is powerful but has a steep learning curve."
+ },
+ "Gọi API › urql": {
+  "ten": "urql",
+  "moTa": "urql gives a simpler GraphQL experience than Apollo. Its modular architecture lets you add exchanges (cache, auth, retry, and so on) as needed. It suits cases where you want GraphQL without the complexity."
+ },
+ "Gọi API › Axios": {
+  "ten": "Axios",
+  "moTa": "Axios provides interceptors, automatic JSON transforms, cancellation, and typed responses. Combined with custom hooks, it forms a reusable data-fetching layer that replaces calling fetch directly."
+ },
+ "Gọi API › rtk-query": {
+  "ten": "rtk-query",
+  "moTa": "RTK Query comes from Redux Toolkit and automatically generates hooks for API calls with caching and invalidation, with no extra reducers or actions to write. It suits projects that already use Redux."
+ },
+ "Gọi API › Socket.IO-client (WebSockets)": {
+  "ten": "socket.io-client (WebSockets)",
+  "moTa": "Use it when you need a continuous two-way channel between client and server, for example real-time chat, notifications, and collaborative editing."
+ },
+ "Gọi API › Server APIs": {
+  "ten": "Server APIs",
+  "moTa": "Learn how React talks to the backend through REST or GraphQL: from fetching data with fetch or axios and managing loading and error states, to integrating data-fetching libraries such as TanStack Query, SWR, and Apollo Client."
+ },
+ "Gọi API › GSock": {
+  "ten": "GSock",
+  "moTa": "No npm package named GSock was found (checked 22 December 2026), so do not install it. For plain WebSockets in React, use the browser's built-in WebSocket API or react-use-websocket."
+ },
+ "Gọi API › Thực hành chặng: Gọi API": {
+  "ten": "Stage Practice: Calling APIs",
+  "moTa": "You can do the main work of the \"Calling APIs\" stage on your own."
+ },
+ "Gọi API › Kiểm tra chặng: Gọi API": {
+  "ten": "Stage Check: Calling APIs",
+  "moTa": "You know which parts of \"Calling APIs\" you have mastered and which to revisit."
+ },
+ "Forms & Validation › React Hook Form": {
+  "ten": "React Hook Form",
+  "moTa": "Performant forms (few re-renders) with easy validation integration."
+ },
+ "Forms & Validation › Zod": {
+  "ten": "Zod",
+  "moTa": "TypeScript-first schema validation, used for both forms and APIs."
+ },
+ "Forms & Validation › Formik": {
+  "ten": "Formik",
+  "moTa": "A form management library that was popular before React Hook Form."
+ },
+ "Forms & Validation › Formish": {
+  "ten": "Formish",
+  "moTa": "The formish package on npm has stayed at 0.1.2 since 2022 and is not a good choice for new projects. For schema-first, type-safe forms, choose React Hook Form with Zod, or TanStack Form."
+ },
+ "Forms & Validation › Valibot": {
+  "ten": "Valibot",
+  "moTa": "Valibot is a validation library with a modular architecture: you bundle only the parts you use. It has strong TypeScript inference without depending on a schema definition, which cuts bundle size significantly compared with Zod."
+ },
+ "Forms & Validation › Thực hành chặng: Forms & Validation": {
+  "ten": "Stage Practice: Forms & Validation",
+  "moTa": "You can do the main work of the \"Forms & Validation\" stage on your own."
+ },
+ "Forms & Validation › Kiểm tra chặng: Forms & Validation": {
+  "ten": "Stage Check: Forms & Validation",
+  "moTa": "You know which parts of \"Forms & Validation\" you have mastered and which to revisit."
+ },
+ "Animation, Error Boundary & Suspense › Framer Motion": {
+  "ten": "Framer Motion",
+  "moTa": "The most popular animation library for React: declarative, with gestures and layout animation."
+ },
+ "Animation, Error Boundary & Suspense › Error Boundaries": {
+  "ten": "Error Boundaries",
+  "moTa": "A component that catches runtime errors in its children and shows a fallback UI instead of a blank crashed page."
+ },
+ "Animation, Error Boundary & Suspense › Suspense": {
+  "ten": "Suspense",
+  "moTa": "Show a fallback while a lazy-loaded component or data is still loading."
+ },
+ "Animation, Error Boundary & Suspense › Animation với Framer Motion": {
+  "ten": "Animation with Framer Motion",
+  "moTa": "Framer Motion provides a declarative API for building animations and gestures intuitively. Knowing motion components, variants, layout animations, and AnimatePresence is the foundation for building lively UI."
+ },
+ "Animation, Error Boundary & Suspense › React Spring": {
+  "ten": "React Spring",
+  "moTa": "React Spring uses a spring physics model instead of duration-based animation, which feels more natural and responsive. It suits cases where you need high performance or want to combine it with another state library."
+ },
+ "Animation, Error Boundary & Suspense › Portals": {
+  "ten": "Portals",
+  "moTa": "Portals let you render a child component at any DOM location. They are commonly used for modals, tooltips, and dialogs so they aren't affected by the parent's overflow, z-index, or DOM hierarchy."
+ },
+ "Animation, Error Boundary & Suspense › Thực hành chặng: Animation, Error Boundary & Suspense": {
+  "ten": "Stage Practice: Animation & Suspense",
+  "moTa": "You can do the main work of the \"Animation & Suspense\" stage on your own."
+ },
+ "Animation, Error Boundary & Suspense › Kiểm tra chặng: Animation, Error Boundary & Suspense": {
+  "ten": "Stage Check: Animation & Suspense",
+  "moTa": "You know which parts of \"Animation & Suspense\" you have mastered and which to revisit."
+ },
+ "Framework & Mobile › Next.js": {
+  "ten": "Next.js",
+  "moTa": "SSR, SSG, and ISR, the App Router, SEO, and API routes."
+ },
+ "Framework & Mobile › Astro": {
+  "ten": "Astro",
+  "moTa": "Content-first, shipping almost no JS by default. Use React only in the \"islands\" that need interaction."
+ },
+ "Framework & Mobile › React Native": {
+  "ten": "React Native",
+  "moTa": "Use React to build real iOS and Android mobile apps."
+ },
+ "Framework & Mobile › Mobile Applications": {
+  "ten": "Mobile Applications",
+  "moTa": "Use React Native to build iOS and Android apps with a shared codebase. Learn how to handle navigation, platform-specific code, gestures, and deployment to the App Store and Google Play."
+ },
+ "Framework & Mobile › Thực hành chặng: Framework & Mobile": {
+  "ten": "Stage Practice: Framework & Mobile",
+  "moTa": "You can do the main work of the \"Framework & Mobile\" stage on your own."
+ },
+ "Framework & Mobile › Kiểm tra chặng: Framework & Mobile": {
+  "ten": "Stage Check: Framework & Mobile",
+  "moTa": "You know which parts of \"Framework & Mobile\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng quản lý có dữ liệu máy chủ": {
+  "ten": "Project: A Management App with Server Data",
+  "moTa": "You have a complete React app with server data."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

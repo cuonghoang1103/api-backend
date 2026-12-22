@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/go/bia-b1bb8fbd58.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/go/bia-b1bb8fbd58-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đường đua điền kinh ngoài trời buổi sáng với tám làn chạy trống thẳng tắp, bàn đạp xuất phát đặt ở từng làn.",
+   "en": "An outdoor running track in the morning with eight empty straight lanes, a starting block in each."
+  },
+  "chuThich": {
+   "vi": "Nhiều người cùng chạy mà không va vào nhau vì mỗi người một làn. Go làm nhiều việc cùng lúc bằng goroutine và channel.",
+   "en": "Many run at once without colliding because each has a lane. Go does many things at once with goroutines and channels."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đường đua điền kinh ngoài trời buổi sáng với tám làn chạy trống thẳng tắp, bàn đạp xuất phát đặt ở từng làn.\nVật chính: tám làn chạy có bàn đạp xuất phát. Chỉ một điểm nhấn màu đỏ ở bàn đạp xuất phát ở một làn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "061afa42ed"
+ }
+}

@@ -97,7 +97,7 @@ export function nhanDe(e: DeTho): string {
 
   // Phần mô tả riêng của đề ("Sneaker Collection", "CSDL nhân sự"): bỏ mã môn, chữ loại đề, học kỳ.
   const a = moTaRieng(tenEn); const c = moTaRieng(tenVi);
-  if (a && !(loai === 'PT' && /^(Quiz|Progress Test)/i.test(a))) them(a, c || a);
+  if (a && !(loai === 'PT' && /^(Quiz|Progress Test)/i.test(a))) them(/^authored$/i.test(a) ? 'practice paper' : a, c || a);
   return `${en.join(', ')}|||${vi.join(', ')}`;
 }
 

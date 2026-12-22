@@ -612,7 +612,7 @@ export async function fillReport3Page(userId: number, projectId: number, num: nu
   const filled = applySrsFill(doc, data, input.sections);
   if (!filled.length) return { filled, page };
   const updated = await updatePage(userId, projectId, num, {
-    contentJson: doc, version: input.version ?? page.version,
+    contentJson: doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version,
     versionNote: `Filled from structured requirements (${filled.join(', ')})`,
   });
   return { filled, page: updated };

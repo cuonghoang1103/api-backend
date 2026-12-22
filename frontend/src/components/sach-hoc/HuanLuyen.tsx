@@ -13,6 +13,7 @@ import api from '@/lib/api';
 import { isReady, type Course } from './course';
 import type { Chuoi } from './ChaoBuoiSang';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
 
 export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, onGoi, onMoBaiTap }: {
   course: Course;
@@ -25,6 +26,7 @@ export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, o
   /** Mở đúng bài chứa bài tập + cuộn tới bài tập đó (mục 88). */
   onMoBaiTap?: (lessonId: string, quizId: string) => void;
 }) {
+  const cx = useChu();
   const [chuoi, setChuoi] = useState<Chuoi | null>(null);
   useEffect(() => {
     if (!loggedIn) return;
@@ -56,51 +58,51 @@ export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, o
     return { id, p, n: d?.n, ten: d ? course.dayName(d.n) : '', baiTap: q?.title, tenBai: bai?.title, lessonId: q?.lessonId };
   }), [scores, course, mucBaiTap]);
   const tb = Object.values(scores).length ? Math.round(Object.values(scores).reduce((a, b) => a + b, 0) / Object.values(scores).length) : null;
-  const ten = course.lang === 'ja' ? 'tiếng Nhật' : course.lang === 'zh' ? 'tiếng Trung' : 'tiếng Anh';
+  const ten = cx.tieng(course.lang);
 
-  if (!loggedIn) return <p className={s.hello}>Đăng nhập để CuongMini theo dõi tiến độ và chuỗi ngày học của bạn.</p>;
+  if (!loggedIn) return <p className={s.hello}>{cx.dangNhapHl}</p>;
   return (
     <div className={s.hlBoc}>
       <div className={s.hlTren}>
         <div className={s.hlChuoi} data-chay={(chuoi?.chuoi ?? 0) > 0 || undefined}>
           <Flame size={22} />
           <b>{chuoi?.chuoi ?? 0}</b>
-          <span>ngày liên tiếp{chuoi && chuoi.kyLuc > 1 ? <small>kỷ lục {chuoi.kyLuc}</small> : null}</span>
+          <span>{cx.ngayLienTiep}{chuoi && chuoi.kyLuc > 1 ? <small>{cx.kyLucNho} {chuoi.kyLuc}</small> : null}</span>
           {chuoi && chuoi.chuoi > 1 && chuoi.chuoi >= chuoi.kyLuc && <i><Trophy size={11} /></i>}
         </div>
-        <div className={s.hlSo}><b>{tongBai ? Math.round((tongXong / tongBai) * 100) : 0}%</b><small>{tongXong}/{tongBai} bài</small></div>
-        <div className={s.hlSo}><b>{tb == null ? '—' : `${tb}%`}</b><small>điểm bài tập</small></div>
+        <div className={s.hlSo}><b>{tongBai ? Math.round((tongXong / tongBai) * 100) : 0}%</b><small>{cx.baiTren(tongXong, tongBai)}</small></div>
+        <div className={s.hlSo}><b>{tb == null ? '—' : `${tb}%`}</b><small>{cx.diemBaiTap}</small></div>
       </div>
       {chuoi && (
-        <div className={s.hlTuan} title="14 ngày gần nhất">
-          {chuoi.ngay.map((d, k) => <span key={d.day} title={`${d.day}: ${d.viec} việc`} data-co={d.viec > 0 || undefined} data-nay={k === chuoi.ngay.length - 1 || undefined} />)}
+        <div className={s.hlTuan} title={cx.tuan14}>
+          {chuoi.ngay.map((d, k) => <span key={d.day} title={`${d.day}: ${cx.soViec(d.viec)}`} data-co={d.viec > 0 || undefined} data-nay={k === chuoi.ngay.length - 1 || undefined} />)}
         </div>
       )}
-      {chuoi && !chuoi.daHocHomNay && <p className={s.hlNhac}>🔥 Hôm nay chưa học — xong một bài (hoặc luyện nói 3 lượt) là giữ được chuỗi.</p>}
+      {chuoi && !chuoi.daHocHomNay && <p className={s.hlNhac}>{cx.giuChuoi}</p>}
 
       {baiTiep && (
         <button type="button" className={s.hlTiep} onClick={() => onMoBai(baiTiep.id)}>
           <Target size={16} />
-          <span><small>Nên học tiếp</small>{baiTiep.title}</span>
+          <span><small>{cx.nenHocTiep}</small>{baiTiep.title}</span>
           <ChevronRight size={16} />
         </button>
       )}
 
       <div className={s.hlGoi}>
-        <button type="button" onClick={() => onGoi('phat-am')}><Mic size={15} /> Luyện phát âm</button>
-        <button type="button" onClick={() => onGoi('tro-chuyen')}><MessagesSquare size={15} /> Trò chuyện {ten}</button>
+        <button type="button" onClick={() => onGoi('phat-am')}><Mic size={15} /> {cx.luyenPhatAm}</button>
+        <button type="button" onClick={() => onGoi('tro-chuyen')}><MessagesSquare size={15} /> {cx.troChuyen(ten)}</button>
       </div>
 
       {yeu.length > 0 && (
         <section className={s.hlKhoi}>
-          <h4><AlertTriangle size={14} /> Bài tập nên làm lại</h4>
+          <h4><AlertTriangle size={14} /> {cx.nenLamLai}</h4>
           {yeu.map((y) => (
             <button
               key={y.id}
               type="button"
               className={s.hlDong}
               disabled={!y.n && !y.lessonId}
-              title={y.lessonId ? `Mở bài "${y.tenBai ?? ''}" và tới bài tập này` : undefined}
+              title={y.lessonId ? cx.moBaiTap(y.tenBai ?? '') : undefined}
               onClick={() => { if (y.lessonId && onMoBaiTap) onMoBaiTap(y.lessonId, y.id); else if (y.n) onMoBuoi(y.n); }}
             >
               <span className={s.hlDiem} data-thap={y.p < 50 || undefined}>{y.p}%</span>
@@ -111,12 +113,12 @@ export function HuanLuyen({ course, done, scores, loggedIn, onMoBai, onMoBuoi, o
               <ChevronRight size={14} />
             </button>
           ))}
-          <p className={s.hlGhiChu}>Điểm lần làm gần nhất, dưới 70%. Làm lại đạt từ 70% là bài tự rời danh sách.</p>
+          <p className={s.hlGhiChu}>{cx.hlGhiChu}</p>
         </section>
       )}
 
       <section className={s.hlKhoi}>
-        <h4>Tiến độ từng buổi</h4>
+        <h4>{cx.tienDoBuoi(course.unit.toLowerCase())}</h4>
         {ngay.map((d) => (
           <button key={d.n} type="button" className={s.hlBuoi} onClick={() => onMoBuoi(d.n)}>
             <span>{d.ten}</span>

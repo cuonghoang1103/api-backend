@@ -1,0 +1,308 @@
+{
+ "khoa": "typescript",
+ "bai": {
+  "typescript-5-3-discriminated-union": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một lượt đặt không phải một cờ đúng sai. Nó đang nháp, không hợp lệ, chờ duyệt, đã xác nhận hoặc bị huỷ, và mỗi trạng thái mang dữ liệu riêng. Union có nhãn mô hình hoá đúng điều đó.",
+    "moXe": {
+     "nhan": "Đọc kiểu",
+     "tieuDe": "Nhãn nói bạn đang ở đâu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kiểu",
+         "mau": "type BookingState =\n  | { step: 'draft' }\n  | { step: 'invalid'; code: SlotCode }\n  | { step: 'pending'; record: BookingRecord }",
+         "truong": [
+          {
+           "v": "",
+           "t": "step",
+           "nghia": "Trường chung, mỗi thành viên một giá trị khác nhau. Đây là nhãn."
+          },
+          {
+           "v": "",
+           "t": "code",
+           "nghia": "Chỉ có khi không hợp lệ."
+          },
+          {
+           "v": "",
+           "t": "record",
+           "nghia": "Chỉ có khi đã lưu. Đang nháp thì đừng hòng đọc tới."
+          }
+         ],
+         "ma": "typescript"
+        },
+        {
+         "ten": "Lỗi tsc",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "demo5/ts-05-3/nonarrow/bad.ts"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "10,16"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "error TS2339"
+          },
+          {
+           "v": "",
+           "t": ": Property "
+          },
+          {
+           "v": "gv",
+           "t": "'record'"
+          },
+          {
+           "v": "",
+           "t": " does not exist on type "
+          },
+          {
+           "v": "gv",
+           "t": "'BookingState'"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "10,16",
+           "nghia": "Dòng 10, cột 16."
+          },
+          {
+           "v": "xa",
+           "t": "error TS2339",
+           "nghia": "Đọc một trường không có trên mọi thành viên. Phải thử nhãn trước."
+          },
+          {
+           "v": "gv",
+           "t": "'record'",
+           "nghia": "Trường bị đọc quá sớm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thu hẹp rồi mới đọc",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsc -p demo5/ts-05-3/label && node demo5/ts-05-3/label/state.ts",
+       "ketQua": [
+        [
+         "Draft",
+         "Invalid: TOO_LONG",
+         "Cancelled #7 (exam week)"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "switch theo nhãn",
+       "sac": "ok",
+       "giaiThich": "Trong từng nhánh `case`, cả object được thu hẹp: chỗ này có `code`, chỗ kia có `record`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao không dùng năm cờ `boolean` thay cho nhãn?",
+      "dapAn": [
+       "Vì chậm hơn",
+       "Vì cờ cho phép những tổ hợp vô nghĩa, và tsc không biết dữ liệu nào đi kèm",
+       "Vì TypeScript cấm"
+      ],
+      "dung": 1,
+      "vi": "Nhãn bảo đảm mỗi lúc chỉ ở đúng một trạng thái, kèm đúng dữ liệu của nó."
+     },
+     {
+      "hoi": "Hàm trả về `state is ActiveState` viết sai điều kiện. tsc báo gì?",
+      "dapAn": [
+       "Lỗi biên dịch",
+       "Không báo gì, sập lúc chạy",
+       "Cảnh báo"
+      ],
+      "dung": 1,
+      "vi": "Type predicate là một lời hứa, tsc tin chứ không kiểm thân hàm."
+     },
+     {
+      "hoi": "Gặp TS2339 khi đọc `state.record`. Sửa thế nào?",
+      "dapAn": [
+       "Ép kiểu bằng `as any`",
+       "Thử `state.step` trước rồi mới đọc",
+       "Thêm dấu ?"
+      ],
+      "dung": 1,
+      "vi": "Thu hẹp về thành viên có trường đó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A booking is not a yes-or-no flag. It is a draft, invalid, pending, confirmed or cancelled, and each state carries its own data. A discriminated union models exactly that.",
+    "moXe": {
+     "nhan": "Read the type",
+     "tieuDe": "The tag tells you where you are",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Type",
+         "mau": "type BookingState =\n  | { step: 'draft' }\n  | { step: 'invalid'; code: SlotCode }\n  | { step: 'pending'; record: BookingRecord }",
+         "truong": [
+          {
+           "v": "",
+           "t": "step",
+           "nghia": "A field they all share, with a different value in each member. This is the tag."
+          },
+          {
+           "v": "",
+           "t": "code",
+           "nghia": "Only there when the booking is invalid."
+          },
+          {
+           "v": "",
+           "t": "record",
+           "nghia": "Only there once it is saved. A draft does not have it to read."
+          }
+         ],
+         "ma": "typescript"
+        },
+        {
+         "ten": "tsc error",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "demo5/ts-05-3/nonarrow/bad.ts"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "10,16"
+          },
+          {
+           "v": "",
+           "t": "): "
+          },
+          {
+           "v": "xa",
+           "t": "error TS2339"
+          },
+          {
+           "v": "",
+           "t": ": Property "
+          },
+          {
+           "v": "gv",
+           "t": "'record'"
+          },
+          {
+           "v": "",
+           "t": " does not exist on type "
+          },
+          {
+           "v": "gv",
+           "t": "'BookingState'"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "10,16",
+           "nghia": "Line 10, column 16."
+          },
+          {
+           "v": "xa",
+           "t": "error TS2339",
+           "nghia": "You read a field that not every member has. Test the tag first."
+          },
+          {
+           "v": "gv",
+           "t": "'record'",
+           "nghia": "The field you read too early."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Narrow first, then read",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "npx tsc -p demo5/ts-05-3/label && node demo5/ts-05-3/label/state.ts",
+       "ketQua": [
+        [
+         "Draft",
+         "Invalid: TOO_LONG",
+         "Cancelled #7 (exam week)"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "switch on the tag",
+       "sac": "ok",
+       "giaiThich": "Inside each `case` the whole object is narrowed: `code` is available here, `record` there."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why not use five `boolean` flags instead of a tag?",
+      "dapAn": [
+       "They are slower",
+       "Flags allow nonsense combinations, and tsc cannot tell which data goes with them",
+       "TypeScript forbids it"
+      ],
+      "dung": 1,
+      "vi": "A tag guarantees exactly one state at a time, with exactly its own data."
+     },
+     {
+      "hoi": "A function returns `state is ActiveState` but its condition is wrong. What does tsc say?",
+      "dapAn": [
+       "A compile error",
+       "Nothing, it crashes at run time",
+       "A warning"
+      ],
+      "dung": 1,
+      "vi": "A type predicate is a promise. tsc believes it and never checks the function body."
+     },
+     {
+      "hoi": "You get TS2339 when reading `state.record`. How do you fix it?",
+      "dapAn": [
+       "Cast it with `as any`",
+       "Test `state.step` first, then read",
+       "Add a ?"
+      ],
+      "dung": 1,
+      "vi": "Narrow down to a member that has the field."
+     }
+    ]
+   }
+  }
+ }
+}

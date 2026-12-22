@@ -1,0 +1,1859 @@
+{
+ "_chang": {
+  "1 · Bắt đầu đúng": {
+   "tenNgan": "Bắt đầu đúng"
+  },
+  "2 · Nền lập trình (năm 1)": {
+   "tenNgan": "Nền lập trình"
+  },
+  "3 · Dữ liệu và giải thuật (năm 1–2)": {
+   "tenNgan": "Dữ liệu & giải thuật"
+  },
+  "4 · Web từ đầu tới cuối (năm 2)": {
+   "tenNgan": "Web trọn vẹn"
+  },
+  "5 · Làm nhóm và đồ án (năm 2–3)": {
+   "tenNgan": "Làm nhóm & đồ án"
+  },
+  "6 · Đưa lên chạy thật (năm 3)": {
+   "tenNgan": "Chạy thật"
+  },
+  "7 · Hướng đi sâu: chọn một": {
+   "tenNgan": "Đi sâu một hướng"
+  },
+  "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng)": {
+   "tenNgan": "Chuẩn bị OJT"
+  },
+  "9 · OJT và sau OJT": {
+   "tenNgan": "OJT & việc làm"
+  }
+ },
+ "1 · Bắt đầu đúng › Ngành phần mềm có những việc gì": {
+  "body": "**Vì sao cần:** Biết đích trông thế nào thì mới chọn được môn đáng học kỹ. Nhiều bạn học lan man hai năm đầu vì chưa hình dung công việc hằng ngày.\n\n### Ý chính\n\n- Backend lo dữ liệu và luật nghiệp vụ, frontend lo thứ người dùng chạm vào, QA lo rủi ro, DevOps lo hệ thống chạy ổn, BA và PM lo làm đúng thứ cần làm\n- Hai năm đầu mọi hướng học chung một nền: lập trình, cấu trúc dữ liệu, cơ sở dữ liệu, mạng, Git\n- Chọn hướng ở năm ba vẫn kịp, miễn nền chắc\n\n### Lỗi hay gặp\n\n- Chọn hướng theo lương nghe được trên mạng\n- Học năm framework trong một kỳ, không dự án nào xong\n\n### Làm ngay (30 phút)\n\nĐọc 5 tin tuyển thực tập sinh ở công ty bạn muốn vào. Ghi lại kỹ năng xuất hiện từ 3 lần trở lên vào một bảng, đánh dấu cái bạn đã biết.\n\n**Đạt khi:** Có bảng ít nhất 8 kỹ năng, mỗi dòng ghi số lần gặp và trạng thái \"biết / chưa\".\n\n### Tự kiểm tra\n\n1. Bốn vai trong một đội phần mềm khác nhau ở điểm nào?\n2. Kỹ năng nào xuất hiện nhiều nhất trong 5 tin bạn đọc?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-1-tim-viec",
+    "ten": "0.1 — Tìm việc ở đâu, đọc tin tuyển dụng thế nào, và nhận ra tin lừa đảo",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-2-ban-do-ky-nang",
+    "ten": "0.2 — Đối chiếu kỹ năng với tin tuyển dụng: ma trận kỹ năng có bằng chứng",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-0-1-vai-tro",
+    "ten": "0.1 — Vai trò: dev, tester, BA, PM, PO, Scrum Master",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Mục 0",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Nói được công việc của từng vai và biết mình thiếu kỹ năng nào."
+  }
+ },
+ "1 · Bắt đầu đúng › Dựng máy và thạo đồ nghề": {
+  "body": "**Vì sao cần:** Bạn sẽ dùng terminal, IDE và Git mỗi ngày trong nhiều năm. Thạo sớm thì mọi môn sau đều nhanh hơn.\n\n### Ý chính\n\n- Một IDE chính (VS Code cho web, IntelliJ IDEA cho Java), biết tìm tệp, tìm chữ, nhảy tới định nghĩa bằng phím\n- Terminal: di chuyển thư mục, xem tệp, chạy chương trình\n- Sinh viên được dùng miễn phí bản đầy đủ của nhiều công cụ qua GitHub Student Pack\n\n### Lỗi hay gặp\n\n- Cài mười extension mà không biết cái nào làm gì\n- Bấm nút Run mà không biết lệnh thật phía sau\n\n### Làm ngay (60 phút)\n\nCài VS Code, Git và Node.js. Từ terminal: tạo thư mục, tạo tệp hello.js, chạy nó, rồi mở đúng thư mục đó trong VS Code bằng lệnh.\n\n**Đạt khi:** Làm lại toàn bộ từ đầu trong 5 phút mà không nhìn hướng dẫn.\n\n### Tự kiểm tra\n\n1. Terminal, shell và IDE khác nhau thế nào?\n2. Lệnh nào cho biết bạn đang ở thư mục nào?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-0-3-cai-dat-may",
+    "ten": "0.3 — Cài đặt máy của bạn (công cụ miễn phí)",
+    "nguon": "Nền tảng Lập trình Web · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-0-1-cai-dat",
+    "ten": "0.1 — Cài VS Code và IntelliJ IDEA (giấy phép sinh viên miễn phí), trên Mac và Windows",
+    "nguon": "IDE & Developer Toolbox · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-1-1-dieu-huong",
+    "ten": "1.1 — Điều hướng: Quick Open, Command Palette, Go to Symbol/Definition/References",
+    "nguon": "IDE & Developer Toolbox · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-1-1-terminal",
+    "ten": "1.1 — Terminal: nói chuyện với máy tính bằng chữ",
+    "nguon": "Nền tảng Lập trình Web · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự dựng máy làm việc và chạy chương trình từ dòng lệnh."
+  }
+ },
+ "1 · Bắt đầu đúng › Cách học không quên": {
+  "body": "**Vì sao cần:** Đọc lại slide cho cảm giác đã hiểu, nhưng vài ngày sau là quên. Tự nhớ lại và ôn ngắt quãng mới giữ được lâu.\n\n### Ý chính\n\n- Học xong gấp sách, viết ra những gì nhớ được, rồi mới mở lại để so\n- Ôn lại sau 1 ngày, 3 ngày, 1 tuần thay vì dồn một đêm\n- Với lập trình: tự gõ, tự sửa lỗi, rồi giải thích lại cho người khác\n\n### Lỗi hay gặp\n\n- Chép code mà không chạy\n- Xem video liền ba tiếng và coi đó là đã học\n\n### Làm ngay (30 phút)\n\nChọn bài học hôm qua. Không mở tài liệu, viết ra giấy 5 ý chính và một ví dụ code. Mở lại bài, đánh dấu chỗ thiếu.\n\n**Đạt khi:** Có danh sách chỗ thiếu và lịch ôn lại đúng những chỗ đó.\n\n### Tự kiểm tra\n\n1. Vì sao nhớ lại hiệu quả hơn đọc lại?\n2. Lịch ôn tuần này của bạn là gì?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-0-4-cach-hoc",
+    "ten": "0.4 — Cách học khoá này (và không bỏ cuộc)",
+    "nguon": "Nền tảng Lập trình Web · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-4-keep-learning",
+    "ten": "10.4 — Cách tiếp tục học",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có cách học và lịch ôn riêng, đo được bằng thứ mình tự nhớ lại."
+  }
+ },
+ "1 · Bắt đầu đúng › Dự án 1: trang giới thiệu bản thân trên GitHub": {
+  "body": "**Vì sao cần:** Một kho công khai có tên bạn là bằng chứng đầu tiên rằng bạn làm được việc, và là chỗ để mọi dự án sau nối vào.\n\n### Ý chính\n\n- Một repo, một tệp README rõ ràng, một trang HTML đơn giản\n- Commit nhỏ, mỗi commit một ý\n- GitHub Pages cho bạn một địa chỉ công khai miễn phí\n\n### Lỗi hay gặp\n\n- Đẩy tệp chứa mật khẩu hoặc số điện thoại lên kho công khai\n- Một commit tên \"update\" chứa tất cả\n\n### Làm ngay (90 phút)\n\nTạo repo, viết trang HTML có tên, ngành, mục tiêu năm nay và 3 liên kết. Đẩy lên GitHub, bật Pages.\n\n**Đạt khi:** Mở được trang bằng điện thoại của người khác, repo có ít nhất 5 commit có nghĩa.\n\n### Tự kiểm tra\n\n1. Commit và push khác nhau thế nào?\n2. Thứ gì không bao giờ được đưa lên kho công khai?\n\n### Biết khi nào là đủ\n\nBạn mở terminal không sợ, tự đẩy được code lên GitHub và có một trang công khai. Đủ rồi, sang chặng 2, chưa cần trang đẹp.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-3-vong-lap-hang-ngay",
+    "ten": "1.3 — Vòng lặp hằng ngày: add, commit, diff — và add -p",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-2-1-html-basics",
+    "ten": "2.1 — HTML là gì: phần tử, thẻ, thuộc tính",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-2-github-pages",
+    "ten": "15.2 — GitHub Pages: xuất bản portfolio React/Vite",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-5-gitignore",
+    "ten": "1.5 — .gitignore, và thứ không bao giờ được commit",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có trang cá nhân đang chạy trên Internet và repo đầu tiên.",
+   "canTruoc": [
+    "1 · Bắt đầu đúng › Dựng máy và thạo đồ nghề"
+   ]
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Biến, điều kiện, vòng lặp, hàm": {
+  "body": "**Vì sao cần:** Mọi ngôn ngữ đều xây từ bốn viên gạch này. Chắc ở đây thì đổi ngôn ngữ chỉ mất vài tuần.\n\n### Ý chính\n\n- Biến là tên gắn với giá trị; kiểu quyết định phép toán nào dùng được\n- Vòng lặp cần ba thứ: bắt đầu, điều kiện dừng, bước tiến\n- Hàm nhận đầu vào, trả đầu ra, làm một việc\n\n### Lỗi hay gặp\n\n- Lệch một đơn vị ở điều kiện dừng\n- Hàm vừa tính vừa in vừa đọc bàn phím\n\n### Làm ngay (60 phút)\n\nViết chương trình đọc n số, in tổng, lớn nhất, nhỏ nhất và trung bình. Tách mỗi phép tính thành một hàm. Không dùng hàm có sẵn.\n\n**Đạt khi:** Chạy đúng với n = 1, với số âm và với dãy toàn số bằng nhau.\n\n### Tự kiểm tra\n\n1. Vì sao trung bình của số nguyên hay ra sai?\n2. Khi nào vòng lặp chạy mãi?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-1-variables-types",
+    "ten": "4.1 — Biến, kiểu dữ liệu và console",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-2-conditions-loops",
+    "ten": "4.2 — Điều kiện và vòng lặp",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-3-functions",
+    "ten": "4.3 — Hàm: logic dùng lại được",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/programming-fundamentals",
+    "ten": "PRF192 — Nhập môn lập trình",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/code-lab/c",
+    "ten": "Code Lab C",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Viết được chương trình nhỏ chia hàm rõ ràng."
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Đọc lỗi và gỡ lỗi từ ngày đầu": {
+  "body": "**Vì sao cần:** Người mới mất nhiều thời gian nhất vì sợ thông báo lỗi. Thông báo lỗi là câu trả lời, chỉ cần biết đọc.\n\n### Ý chính\n\n- Đọc dòng đầu: loại lỗi và lý do; tìm dòng thuộc tệp của mình\n- Tái hiện được lỗi rồi mới sửa\n- Đổi một thứ mỗi lần\n\n### Lỗi hay gặp\n\n- Sửa ba chỗ cùng lúc rồi không biết chỗ nào đúng\n- Dán lỗi cho AI trước khi tự đọc\n\n### Làm ngay (45 phút)\n\nLấy một bài đã chạy đúng, cố tình tạo 3 lỗi: sai kiểu, sai chỉ số mảng, chia cho 0. Đọc từng thông báo và ghi nó nói gì.\n\n**Đạt khi:** Với mỗi lỗi, chỉ ra đúng dòng gây ra và giải thích bằng một câu.\n\n### Tự kiểm tra\n\n1. Lỗi cú pháp khác lỗi lúc chạy thế nào?\n2. Bước đầu tiên khi gặp lỗi là gì?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-2-reading-errors-debugging",
+    "ten": "10.2 — Đọc lỗi & vòng lặp gỡ lỗi",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-1-quy-trinh",
+    "ten": "1.1 — Vòng lặp: tái hiện, khoanh vùng, giả thuyết, kiểm, sửa, chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-1-giai-phau",
+    "ten": "2.1 — Giải phẫu stack trace: frame, thứ tự đọc, dòng nào là code của bạn",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đọc hiểu thông báo lỗi và khoanh được dòng gây lỗi."
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Lập trình hướng đối tượng với Java": {
+  "body": "**Vì sao cần:** Hầu hết hệ thống doanh nghiệp và môn đồ án đều viết theo hướng đối tượng. Hiểu lớp và đối tượng thì đọc được Spring, Android, C#.\n\n### Ý chính\n\n- Lớp là khuôn, đối tượng là thứ được đúc ra\n- Đóng gói: dữ liệu private, thay đổi qua phương thức có luật\n- Kế thừa cho quan hệ \"là một\", kết hợp cho quan hệ \"có một\"\n\n### Lỗi hay gặp\n\n- Tạo getter, setter cho mọi trường rồi coi là đóng gói\n- Kế thừa chỉ để dùng lại vài dòng code\n\n### Làm ngay (90 phút)\n\nViết lớp TaiKhoan có số dư, nạp, rút. Không cho rút quá số dư, không cho sửa số dư từ bên ngoài.\n\n**Đạt khi:** Mọi cách làm số dư âm từ hàm main đều bị từ chối và có thông báo rõ.\n\n### Tự kiểm tra\n\n1. Đóng gói bảo vệ điều gì?\n2. Khi nào dùng kết hợp thay vì kế thừa?",
+  "lessons": [
+   {
+    "href": "/courses/object-oriented-programming",
+    "ten": "PRO192 — Lập trình hướng đối tượng",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/code-lab/pro192-practice",
+    "ten": "PRO192 — Luyện tập",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/java-core",
+    "ten": "Code Lab Java Core",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế được vài lớp có luật dữ liệu rõ ràng.",
+   "canTruoc": [
+    "2 · Nền lập trình (năm 1) › Biến, điều kiện, vòng lặp, hàm"
+   ]
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Máy tính, hệ điều hành và mạng đủ dùng": {
+  "body": "**Vì sao cần:** Khi web chậm hay không kết nối được, câu trả lời thường nằm ở bộ nhớ, tiến trình, cổng hoặc DNS, không nằm trong code.\n\n### Ý chính\n\n- Tiến trình có bộ nhớ riêng, luồng dùng chung bộ nhớ\n- Gõ một địa chỉ web: DNS, kết nối TCP, TLS, HTTP, hiển thị\n- Cổng là số phòng trong cùng một toà nhà IP\n\n### Lỗi hay gặp\n\n- Học thuộc bảy tầng OSI mà không giải thích được một lần mở trang web\n\n### Làm ngay (60 phút)\n\nMở DevTools tab Network, tải lại một trang, chọn yêu cầu đầu tiên và ghi thời gian DNS, kết nối, chờ, tải.\n\n**Đạt khi:** Kể lại được hành trình của yêu cầu đó bằng 6 câu, có số đo thật.\n\n### Tự kiểm tra\n\n1. Tiến trình và luồng khác nhau thế nào?\n2. DNS trả lời câu hỏi gì?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-0-2-web-hoat-dong",
+    "ten": "0.2 — Web hoạt động thế nào, trong một bức tranh",
+    "nguon": "Nền tảng Lập trình Web · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
+    "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Hệ điều hành làm gì cho code của bạn, vì sao nó tồn tại, và những lỗi trả giá bằng mạng người",
+    "nguon": "Operating Systems for Developers · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/os-lab",
+    "ten": "OS Lab",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/net-lab",
+    "ten": "Net Lab",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích được chuyện gì xảy ra từ lúc gõ địa chỉ tới lúc thấy trang."
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Dự án 2: chương trình quản lý trên dòng lệnh": {
+  "body": "**Vì sao cần:** Đây là lần đầu bạn tự quyết chia tệp, chia lớp và xử lý người dùng nhập sai. Kỹ năng này dùng lại ở mọi đồ án.\n\n### Ý chính\n\n- Menu, thêm, sửa, xoá, tìm, lưu tệp\n- Kiểm dữ liệu nhập ở một chỗ, không rải khắp nơi\n- Tách phần hiển thị khỏi phần xử lý\n\n### Lỗi hay gặp\n\n- Viết tất cả trong hàm main\n- Chương trình chết khi gõ chữ vào chỗ cần số\n\n### Làm ngay (240 phút)\n\nLàm chương trình quản lý thiết bị phòng lab bằng Java: thêm, mượn, trả, tìm, lưu ra tệp và đọc lại.\n\n**Đạt khi:** Tắt chương trình mở lại vẫn còn dữ liệu; gõ sai 5 kiểu khác nhau không làm chương trình dừng.\n\n### Tự kiểm tra\n\n1. Lớp nào trong bài của bạn biết về bàn phím? Lớp nào không được biết?\n2. Bạn kiểm dữ liệu ở đâu?\n\n### Biết khi nào là đủ\n\nBạn viết được chương trình 300 đến 500 dòng chia lớp hợp lý mà không chép mẫu, và tự tìm ra lỗi của mình trong đa số trường hợp.",
+  "lessons": [
+   {
+    "href": "/code-lab/lab211",
+    "ten": "LAB211 — bài luyện theo LOC",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/pro192-practice",
+    "ten": "PRO192 — Luyện tập",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm trọn một chương trình có lưu dữ liệu và chịu được nhập sai.",
+   "canTruoc": [
+    "2 · Nền lập trình (năm 1) › Lập trình hướng đối tượng với Java",
+    "2 · Nền lập trình (năm 1) › Đọc lỗi và gỡ lỗi từ ngày đầu"
+   ]
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Độ phức tạp và cấu trúc dữ liệu căn bản": {
+  "body": "**Vì sao cần:** Chọn đúng cấu trúc dữ liệu thường tăng tốc hơn mọi mẹo tối ưu. Đây cũng là phần được hỏi ở vòng code.\n\n### Ý chính\n\n- Big-O mô tả thời gian tăng thế nào khi dữ liệu lớn lên\n- Mảng đọc nhanh theo chỉ số, bảng băm tìm nhanh theo khoá, cây giữ thứ tự\n- Hai vòng lặp lồng nhau trên cùng dữ liệu thường là dấu hiệu để nghĩ tới bảng băm\n\n### Lỗi hay gặp\n\n- Nói Big-O mà không nói n là gì\n- Dùng danh sách rồi tìm tuyến tính hàng nghìn lần\n\n### Làm ngay (90 phút)\n\nĐếm số lần xuất hiện của mỗi từ trong một đoạn văn 1.000 từ theo hai cách: hai vòng lặp và bảng băm. Đo thời gian.\n\n**Đạt khi:** Có hai số đo và một câu giải thích vì sao khác nhau.\n\n### Tự kiểm tra\n\n1. Khi nào mảng tốt hơn bảng băm?\n2. n trong bài của bạn là gì?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-1-big-o",
+    "ten": "0.1 — Big-O dùng được để suy luận",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-1-1-hash-map",
+    "ten": "1.1 — Hash map và set: đổi bộ nhớ lấy thời gian",
+    "nguon": "Coding Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/data-structures-and-algorithms",
+    "ten": "CSD201 — Cấu trúc dữ liệu và giải thuật",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/algorithms",
+    "ten": "Trực quan thuật toán",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Ước lượng được độ phức tạp và chọn cấu trúc dữ liệu có lý do."
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Luyện giải bài đều đặn": {
+  "body": "**Vì sao cần:** Giải thuật là kỹ năng, chỉ lên bằng luyện đều. Mỗi ngày một bài hơn mười bài một ngày chủ nhật.\n\n### Ý chính\n\n- Đọc đề, làm tay một ví dụ, nói cách làm rồi mới code\n- Kẹt quá 25 phút thì xem gợi ý, hôm sau tự làm lại\n- Ghi lại dạng bài, không ghi lời giải\n\n### Lỗi hay gặp\n\n- Học thuộc lời giải\n- Chỉ làm bài dễ để thấy xanh\n\n### Làm ngay (45 phút)\n\nLàm một bài mức Easy trong Code Lab của khoá DSA theo đúng thứ tự: ví dụ tay, nói cách làm, code, tự test 3 ca biên.\n\n**Đạt khi:** Qua máy chấm và viết được một câu \"bài này thuộc dạng…\".\n\n### Tự kiểm tra\n\n1. Ca biên nào bạn đã thử?\n2. Nếu dữ liệu gấp 100 lần thì cách của bạn còn chạy không?",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-2-khung",
+    "ten": "0.2 — Khung giải mọi đề",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/dsa-interview-practice",
+    "ten": "Luyện giải thuật có máy chấm",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/phong-van",
+    "ten": "Bài phỏng vấn mỗi ngày",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Có nhịp luyện đều và sổ ghi các dạng bài.",
+   "canTruoc": [
+    "3 · Dữ liệu và giải thuật (năm 1–2) › Độ phức tạp và cấu trúc dữ liệu căn bản"
+   ]
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Cơ sở dữ liệu và SQL": {
+  "body": "**Vì sao cần:** Gần như phần mềm nào cũng đọc ghi dữ liệu. SQL ra đời từ thập niên 1970 và vẫn là kỹ năng được hỏi nhiều.\n\n### Ý chính\n\n- Bảng, khoá chính, khoá ngoại, ràng buộc\n- Bốn câu lệnh gốc và JOIN; GROUP BY để thống kê\n- Chỉ mục giúp đọc nhanh nhưng ghi chậm hơn\n\n### Lỗi hay gặp\n\n- Lưu danh sách trong một cột ngăn bằng dấu phẩy\n- Quên WHERE khi UPDATE hoặc DELETE\n\n### Làm ngay (90 phút)\n\nThiết kế 4 bảng cho việc mượn thiết bị. Viết câu truy vấn: ai đang giữ thiết bị nào, quá hạn bao nhiêu ngày.\n\n**Đạt khi:** Truy vấn đúng cả khi có thiết bị chưa ai mượn và người mượn nhiều món.\n\n### Tự kiểm tra\n\n1. INNER JOIN và LEFT JOIN khác nhau thế nào?\n2. Vì sao cần khoá ngoại?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-8-1-databases",
+    "ten": "8.1 — Vì sao cần cơ sở dữ liệu, và bên trong có gì",
+    "nguon": "Nền tảng Lập trình Web · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-1-1-mo-hinh-quan-he",
+    "ten": "1.1 — Mô hình quan hệ & vì sao nó thắng",
+    "nguon": "PostgreSQL · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-5-1-inner-join",
+    "ten": "5.1 — INNER JOIN: ráp các dòng lại với nhau",
+    "nguon": "PostgreSQL · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/introduction-to-databases",
+    "ten": "DBI202 — Hệ cơ sở dữ liệu",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab SQL",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Thiết kế được lược đồ nhỏ và viết truy vấn nối nhiều bảng."
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Tiếng Anh đọc tài liệu": {
+  "body": "**Vì sao cần:** Tài liệu gốc, thông báo lỗi và câu trả lời tốt nhất phần lớn bằng tiếng Anh. Bắt đầu từ đọc, 15 phút mỗi ngày.\n\n### Ý chính\n\n- Đọc để tìm câu trả lời, không dịch từng chữ\n- Ghi từ theo cụm, kèm câu gốc\n- Viết commit và README bằng tiếng Anh đơn giản\n\n### Lỗi hay gặp\n\n- Đợi giỏi tiếng Anh rồi mới đọc tài liệu\n- Bật dịch tự động cho mọi thứ nên không bao giờ quen mặt chữ\n\n### Làm ngay (20 phút)\n\nĐọc phần \"Getting started\" của một thư viện bạn đang dùng. Viết lại 5 câu tiếng Việt và ghi 10 cụm từ mới kèm câu gốc.\n\n**Đạt khi:** Hôm sau nhìn cụm từ nhớ được nghĩa ít nhất 7 trên 10.\n\n### Tự kiểm tra\n\n1. Phần nào của trang tài liệu nên đọc trước?\n2. \"Deprecated\" nghĩa là gì với bạn khi chọn hàm để dùng?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-1-tai-lieu",
+    "ten": "1.1 — Đọc tài liệu: cấu trúc, đọc lướt, tutorial và reference",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-2-loi-issue",
+    "ten": "1.2 — Thông báo lỗi, log, issue GitHub, release notes và changelog",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-0-1-tu-danh-gia",
+    "ten": "0.1 — Tự đánh giá và kế hoạch 15 phút mỗi ngày",
+    "nguon": "Technical English at Work · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/language",
+    "ten": "Khoá ngoại ngữ",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được tài liệu và thông báo lỗi tiếng Anh để tự tìm câu trả lời."
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Dự án 3: ứng dụng có cơ sở dữ liệu thật": {
+  "body": "**Vì sao cần:** Ghép ba thứ đã học: lập trình, thiết kế dữ liệu và xử lý lỗi. Đây là dự án đầu tiên đáng ghi vào CV.\n\n### Ý chính\n\n- Vẽ lược đồ trước, viết code sau\n- Câu truy vấn luôn dùng tham số, không nối chuỗi\n- Có dữ liệu mẫu để người khác chạy thử ngay\n\n### Lỗi hay gặp\n\n- Nối chuỗi SQL từ dữ liệu nhập\n- Mật khẩu cơ sở dữ liệu nằm trong code\n\n### Làm ngay (300 phút)\n\nĐưa chương trình quản lý thiết bị sang PostgreSQL. Thêm báo cáo top 5 thiết bị được mượn nhiều nhất theo tháng.\n\n**Đạt khi:** Người khác làm theo README chạy được trong 10 phút; nhập dấu nháy đơn vào ô tìm kiếm không gây lỗi.\n\n### Tự kiểm tra\n\n1. SQL injection xảy ra khi nào?\n2. Vì sao cần dữ liệu mẫu?\n\n### Biết khi nào là đủ\n\nBạn tự vẽ lược đồ cho một bài toán mới, viết truy vấn nối ba bảng và giải được đa số bài Easy trong 30 phút.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-4-chon-he-nao",
+    "ten": "17.4 — Chọn hệ nào?",
+    "nguon": "PostgreSQL · Chương 17",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-1-1-sql",
+    "ten": "1.1 — SQL injection, thấy tận mắt và vá",
+    "nguon": "Web Security · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-1-readme",
+    "ten": "5.1 — README giúp người khác chạy được ngay",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 300,
+   "batBuoc": true,
+   "lamDuoc": "Làm được ứng dụng có cơ sở dữ liệu, người khác cài và chạy được.",
+   "canTruoc": [
+    "3 · Dữ liệu và giải thuật (năm 1–2) › Cơ sở dữ liệu và SQL",
+    "2 · Nền lập trình (năm 1) › Dự án 2: chương trình quản lý trên dòng lệnh"
+   ]
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › HTML, CSS và JavaScript": {
+  "body": "**Vì sao cần:** Web là cách nhanh nhất để người khác dùng được thứ bạn làm. Framework đổi, ba thứ này vẫn ở lại.\n\n### Ý chính\n\n- HTML mang nghĩa, CSS mang hình, JavaScript mang hành vi\n- Bố cục bằng flexbox và grid, thử ở màn hình điện thoại trước\n- Mã bất đồng bộ: gọi API, chờ, xử lý lỗi\n\n### Lỗi hay gặp\n\n- Dùng div cho mọi thứ nên bàn phím không bấm được\n- Quên trạng thái đang tải và lỗi\n\n### Làm ngay (120 phút)\n\nDựng trang danh sách thiết bị đọc dữ liệu từ một API công khai, có ô tìm, trạng thái đang tải, rỗng và lỗi.\n\n**Đạt khi:** Tắt mạng rồi tải lại, trang báo lỗi dễ hiểu thay vì trắng; dùng được bằng phím Tab.\n\n### Tự kiểm tra\n\n1. Event loop giúp trình duyệt không bị đơ thế nào?\n2. Vì sao button tốt hơn div?",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-2-3-semantic-html",
+    "ten": "2.3 — HTML ngữ nghĩa: ý nghĩa trước trang trí",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-3-3-flexbox",
+    "ten": "3.3 — Flexbox: bố cục một chiều",
+    "nguon": "Nền tảng Lập trình Web · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-5-4-fetch-apis",
+    "ten": "5.4 — fetch: lấy dữ liệu từ API",
+    "nguon": "Nền tảng Lập trình Web · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/html-css",
+    "ten": "Code Lab HTML CSS",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/javascript",
+    "ten": "Code Lab JavaScript",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Làm được trang web đọc dữ liệu từ API, đủ trạng thái."
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › React và TypeScript": {
+  "body": "**Vì sao cần:** React là lựa chọn phổ biến ở tin tuyển dụng frontend, và là nội dung môn FER202. TypeScript bắt lỗi trước khi chạy.\n\n### Ý chính\n\n- Giao diện là hàm của trạng thái\n- Trạng thái đặt ở nơi thấp nhất mà các phần cần dùng chung\n- TypeScript mô tả hình dạng dữ liệu, nhất là dữ liệu từ API\n\n### Lỗi hay gặp\n\n- Chép dữ liệu tính được vào state\n- Dùng any cho mọi thứ khó\n\n### Làm ngay (120 phút)\n\nChuyển trang danh sách thiết bị sang React và TypeScript, tách ít nhất 3 component có props rõ kiểu.\n\n**Đạt khi:** Không còn any, tắt mạng vẫn báo lỗi đúng, lọc và phân trang hoạt động.\n\n### Tự kiểm tra\n\n1. Khi nào component vẽ lại?\n2. Vì sao danh sách cần key ổn định?",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-1-2-props",
+    "ten": "1.2 — Props và kiểu TypeScript: truyền dữ liệu xuống, children, và props chỉ đọc",
+    "nguon": "React · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-1-3-danh-sach",
+    "ten": "1.3 — Hiển thị danh sách và key: map, key ổn định, và bug key={index}",
+    "nguon": "React · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/typescript/learn?lessonSlug=typescript-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — TypeScript là gì, và vì sao nó ra đời",
+    "nguon": "TypeScript · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/front-end-web-development-with-react",
+    "ten": "FER202 — React",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/code-lab/fer202-practice",
+    "ten": "FER202 — Luyện tập",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Viết được giao diện React có kiểu rõ ràng.",
+   "canTruoc": [
+    "4 · Web từ đầu tới cuối (năm 2) › HTML, CSS và JavaScript"
+   ]
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Backend: chọn Node.js hoặc Spring Boot": {
+  "body": "**Vì sao cần:** Học sâu một bên hơn biết sơ cả hai. Node.js nối tiếp JavaScript, Spring Boot nối tiếp Java và hay gặp ở doanh nghiệp.\n\n### Ý chính\n\n- Cấu trúc ba tầng: nhận yêu cầu, xử lý luật, đọc ghi dữ liệu\n- REST: tài nguyên, phương thức, mã trạng thái\n- Kiểm dữ liệu vào ở biên, trả lỗi thống nhất\n\n### Lỗi hay gặp\n\n- Viết luật nghiệp vụ trong controller\n- Trả mã 200 kèm chữ \"lỗi\"\n\n### Làm ngay (120 phút)\n\nViết API cho thiết bị: danh sách có phân trang, chi tiết, thêm, sửa, xoá. Kiểm dữ liệu vào, trả 400 và 404 đúng chỗ.\n\n**Đạt khi:** Gọi bằng curl đủ 5 đường dẫn, mỗi đường thử một ca đúng và một ca sai.\n\n### Tự kiểm tra\n\n1. 401 và 403 khác nhau thế nào?\n2. Tầng nào được biết về SQL?",
+  "lessons": [
+   {
+    "href": "/courses/nodejs/learn?lessonSlug=nodejs-0-1-gioi-thieu",
+    "ten": "0.1 — Về khoá học này & bản đồ toàn khoá",
+    "nguon": "Node.js · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/spring-boot/learn?lessonSlug=sb-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Spring Boot là gì, lịch sử ra đời, và vì sao doanh nghiệp Việt Nam vẫn chạy trên nó",
+    "nguon": "Spring Boot · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/api-design/learn?lessonSlug=api-0-1-http",
+    "ten": "0.1 — HTTP bạn thật sự cần: đọc request và response từng dòng",
+    "nguon": "API & System Design · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/nodejs-express",
+    "ten": "Code Lab Node.js (Express)",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/spring-boot",
+    "ten": "Code Lab Spring Boot",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Viết được REST API có kiểm dữ liệu và lỗi rõ ràng.",
+   "canTruoc": [
+    "3 · Dữ liệu và giải thuật (năm 1–2) › Cơ sở dữ liệu và SQL"
+   ]
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Đăng nhập và phân quyền": {
+  "body": "**Vì sao cần:** Lỗi phân quyền làm lộ dữ liệu người khác và rất dễ mắc. Đồ án nào có đăng nhập cũng bị hỏi phần này.\n\n### Ý chính\n\n- Mật khẩu băm bằng bcrypt hoặc argon2, không bao giờ lưu chữ thường\n- Xác thực là \"bạn là ai\", phân quyền là \"bạn được làm gì\"\n- Quyền kiểm ở máy chủ, ẩn nút trên giao diện không phải là bảo mật\n\n### Lỗi hay gặp\n\n- Chỉ kiểm quyền ở giao diện\n- Đổi id trên địa chỉ là xem được đơn của người khác\n\n### Làm ngay (60 phút)\n\nThêm đăng nhập cho API thiết bị, hai vai: sinh viên và quản lý. Viết 4 lời gọi thử truy cập trái phép.\n\n**Đạt khi:** Cả 4 lời gọi trái phép đều bị chặn đúng mã 401 hoặc 403.\n\n### Tự kiểm tra\n\n1. Vì sao không được tự nghĩ ra cách băm mật khẩu?\n2. IDOR là gì?",
+  "lessons": [
+   {
+    "href": "/courses/authentication/learn?lessonSlug=auth-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Xác thực là gì, ra đời thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Authentication · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-3-1-idor",
+    "ten": "3.1 — IDOR / BOLA: đọc dữ liệu của người khác",
+    "nguon": "Web Security · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-7-1-auth-basics",
+    "ten": "7.1 — Xác thực và phân quyền",
+    "nguon": "Nền tảng Lập trình Web · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-7-4-passwords",
+    "ten": "7.4 — Mật khẩu: hash, muối, bcrypt",
+    "nguon": "Nền tảng Lập trình Web · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/authentication-practice",
+    "ten": "Luyện xác thực",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Thêm được đăng nhập, phân quyền và tự thử phá nó.",
+   "canTruoc": [
+    "4 · Web từ đầu tới cuối (năm 2) › Backend: chọn Node.js hoặc Spring Boot"
+   ]
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Dự án 4: web hoàn chỉnh có đăng nhập": {
+  "body": "**Vì sao cần:** Một sản phẩm đủ giao diện, API, dữ liệu, đăng nhập và đang chạy trên mạng nói thay bạn nhiều hơn danh sách công nghệ.\n\n### Ý chính\n\n- Phạm vi nhỏ, làm trọn: 5 đến 8 màn hình\n- Viết ghi chú quyết định: vì sao chọn cách này\n- Đưa lên mạng sớm, cập nhật nhiều lần\n\n### Lỗi hay gặp\n\n- Ôm chat, thanh toán, AI cùng lúc nên không xong gì\n- Chỉ chạy được trên máy mình\n\n### Làm ngay (600 phút)\n\nLàm hệ đặt phòng lab: xem lịch trống, đặt, huỷ, quản lý duyệt. Đưa lên một dịch vụ chạy miễn phí hoặc VPS.\n\n**Đạt khi:** Hai người đặt cùng phòng cùng giờ thì chỉ một người thành công, và bạn giải thích được vì sao.\n\n### Tự kiểm tra\n\n1. Điều gì chặn đặt trùng khi hai yêu cầu đến cùng lúc?\n2. Nếu có thêm một tuần bạn sửa gì trước?\n\n### Biết khi nào là đủ\n\nBạn vẽ được đường đi của một yêu cầu từ nút bấm tới cơ sở dữ liệu và ngược lại, chỉ ra mỗi bước nằm ở tệp nào.",
+  "lessons": [
+   {
+    "href": "/courses/fullstack-project",
+    "ten": "Dự án Full-stack",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-8-1-race",
+    "ten": "8.1 — Race condition: đặt trùng, mất cập nhật, kiểm-rồi-làm",
+    "nguon": "Debugging Methodically · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-5-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Deploy là gì, đã tiến hoá thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Deploy lên VPS · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/projects/labflow-ai",
+    "ten": "Dự án mẫu LabFlow AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Có một sản phẩm web chạy thật, có người ngoài dùng thử.",
+   "canTruoc": [
+    "4 · Web từ đầu tới cuối (năm 2) › React và TypeScript",
+    "4 · Web từ đầu tới cuối (năm 2) › Đăng nhập và phân quyền"
+   ]
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Yêu cầu: làm đúng thứ cần làm": {
+  "body": "**Vì sao cần:** Nhiều đồ án trễ vì hiểu sai yêu cầu, không phải vì code chậm. Yêu cầu tốt là yêu cầu kiểm được.\n\n### Ý chính\n\n- User story nói ai cần gì để làm gì; tiêu chí chấp nhận nói thế nào là xong\n- Hỏi bằng ví dụ cụ thể, có số\n- Ghi lại điều đã chốt\n\n### Lỗi hay gặp\n\n- \"Giao diện thân thiện\", \"chạy nhanh\" mà không có cách đo\n- Tự đoán thay vì hỏi\n\n### Làm ngay (60 phút)\n\nLấy một yêu cầu mơ hồ của đồ án, viết lại thành 1 user story và 4 tiêu chí theo mẫu Given / When / Then, có một ca lỗi.\n\n**Đạt khi:** Bạn khác đọc xong tự viết được test mà không hỏi thêm.\n\n### Tự kiểm tra\n\n1. Tiêu chí nào của bạn chưa đo được?\n2. Ai xác nhận yêu cầu này?",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-5-user-story-ac",
+    "ten": "4.5 — User story & tiêu chí chấp nhận (Given/When/Then)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-1-khoi-goi-yeu-cau",
+    "ten": "4.1 — Khơi gợi yêu cầu: phỏng vấn \"khách\", Q&A list và bản ghi",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/software-requirements/learn?lessonSlug=swr302-1-1-yeu-cau-la-gi",
+    "ten": "1.1 — Yêu cầu là gì? Chức năng vs phi chức năng",
+    "nguon": "Software Requirements · Chương 1",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SWR302"
+   },
+   {
+    "href": "/code-lab/swr302-practice",
+    "ten": "SWR302 — Luyện tập",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Viết được yêu cầu mà người khác kiểm được."
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Git trong nhóm: nhánh, PR, review": {
+  "body": "**Vì sao cần:** Đồ án nhóm hỏng nhiều nhất ở ngày gộp code. Nhánh nhỏ và pull request sớm tránh được phần lớn.\n\n### Ý chính\n\n- Một nhánh cho một việc, sống dưới vài ngày\n- Pull request nhỏ, mô tả vì sao và đã kiểm thế nào\n- Review nói về code, không nói về người\n\n### Lỗi hay gặp\n\n- Dồn hai tuần vào một PR 3.000 dòng\n- Bấm duyệt mà không chạy thử\n\n### Làm ngay (60 phút)\n\nCùng một bạn: mỗi người mở một PR sửa cùng một tệp để tạo xung đột, rồi giải quyết và gộp.\n\n**Đạt khi:** main vẫn chạy sau hai lần gộp, mỗi PR có ít nhất một nhận xét cụ thể.\n\n### Tự kiểm tra\n\n1. Khi có xung đột, bạn quyết giữ dòng nào bằng cách nào?\n2. PR bao nhiêu dòng thì còn đọc kỹ được?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
+    "ten": "6.1 — Giải phẫu một pull request thật sự được review",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-2-review",
+    "ten": "6.2 — Review: cho và nhận phản hồi",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-18-2-xung-dot-web-xml",
+    "ten": "18.2 — Tai nạn: xung đột web.xml và pull request để lâu",
+    "nguon": "Git & GitHub · Chương 18",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-3-2-pr-tot",
+    "ten": "3.2 — Mở PR dễ review",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Làm việc nhóm qua nhánh, pull request và review.",
+   "canTruoc": [
+    "1 · Bắt đầu đúng › Dự án 1: trang giới thiệu bản thân trên GitHub"
+   ]
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Chia việc và chạy sprint trên CT Work": {
+  "body": "**Vì sao cần:** Nhìn thấy việc thì mới biết đang trễ. Bảng việc còn là bằng chứng đóng góp khi chấm đồ án.\n\n### Ý chính\n\n- Thẻ việc nhỏ làm xong trong một hai ngày\n- Mỗi thẻ có người chịu trách nhiệm và định nghĩa \"xong\"\n- Cuối tuần nhìn lại: cái gì trễ, vì sao\n\n### Lỗi hay gặp\n\n- Thẻ tên \"Làm backend\" kéo dài ba tuần\n- Cập nhật bảng vào đêm trước khi nộp\n\n### Làm ngay (45 phút)\n\nTạo dự án trên CT Work, chia một tính năng thành 6 đến 10 thẻ, ước lượng và xếp vào sprint một tuần.\n\n**Đạt khi:** Không thẻ nào ước quá 2 ngày, thẻ nào cũng có tiêu chí xong.\n\n### Tự kiểm tra\n\n1. Dấu hiệu nào cho thấy thẻ quá to?\n2. Khi trễ, bạn cắt gì trước?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-2-chia-nho",
+    "ten": "2.2 — Chia nhỏ công việc",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-3-uoc-luong",
+    "ten": "2.3 — Ước lượng: story point và planning poker",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-4-ct-work",
+    "ten": "2.4 — Vận hành trên CT Work",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-2-wbs-ct-work",
+    "ten": "2.2 — Từ WBS sang Epic & thẻ việc trên CT Work (đối chiếu 46 Req × 5 việc)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/ct-work",
+    "ten": "CT Work",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Chia nhỏ và theo dõi được một sprint thật.",
+   "canTruoc": [
+    "5 · Làm nhóm và đồ án (năm 2–3) › Yêu cầu: làm đúng thứ cần làm"
+   ]
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm thử đủ để ngủ ngon": {
+  "body": "**Vì sao cần:** Đồ án có test thì sửa thoải mái tới phút cuối. Đi làm, code không có test thường không qua được review.\n\n### Ý chính\n\n- Nhiều test đơn vị nhanh, ít test đầu cuối cho luồng quan trọng nhất\n- Chọn ca bằng phân vùng và giá trị biên\n- Gặp lỗi thì viết test tái hiện trước khi sửa\n\n### Lỗi hay gặp\n\n- Chạy theo phần trăm độ phủ\n- Test chép lại đúng cách code đang làm\n\n### Làm ngay (90 phút)\n\nViết 8 test cho luật đặt phòng: trùng giờ, sát giờ, quá khứ, ngày nghỉ. Cố tình làm hỏng code để thấy test đỏ.\n\n**Đạt khi:** Mỗi lần làm hỏng một luật, ít nhất một test đỏ và nói rõ luật nào hỏng.\n\n### Tự kiểm tra\n\n1. Giá trị biên của giờ đặt phòng là gì?\n2. Test nào của bạn sẽ không bao giờ đỏ?",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-0-1-kim-tu-thap",
+    "ten": "0.2 — Kim tự tháp test (và chiếc cúp), đo thật trên LabFlow Lite",
+    "nguon": "Testing · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-1-4-ham-thuan",
+    "ten": "1.4 — Test hàm thuần: phân vùng, giá trị biên, bảng quyết định, thuộc tính",
+    "nguon": "Testing · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-testing",
+    "ten": "SWT301 — Kiểm thử phần mềm",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Luyện testing",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Viết được bộ test bắt lỗi thật cho luật nghiệp vụ.",
+   "canTruoc": [
+    "4 · Web từ đầu tới cuối (năm 2) › Backend: chọn Node.js hoặc Spring Boot"
+   ]
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Dự án 5: đồ án nhóm có quy trình": {
+  "body": "**Vì sao cần:** Đây là lần tập gần nhất với công việc thật: yêu cầu, chia việc, review, test, demo, báo cáo.\n\n### Ý chính\n\n- Demo được mỗi tuần, dù nhỏ\n- Mỗi người nhận một luồng dọc từ giao diện tới dữ liệu\n- Tài liệu viết song song, không dồn cuối kỳ\n\n### Lỗi hay gặp\n\n- Một người làm frontend, một người làm backend, tuần cuối mới ráp\n- Không ai chịu trách nhiệm phần triển khai\n\n### Làm ngay (1200 phút)\n\nChạy trọn môn SWP391 hoặc một đồ án tương đương với bảng việc, PR, test và bản demo mỗi tuần.\n\n**Đạt khi:** Có bản chạy trên mạng, lịch sử PR của mọi thành viên và một bản kể lại sự cố kèm cách sửa.\n\n### Tự kiểm tra\n\n1. Bạn đóng góp phần nào, chứng minh bằng gì?\n2. Quyết định nào của nhóm sai và sửa thế nào?\n\n### Biết khi nào là đủ\n\nBạn kể lại đồ án trong 3 phút: bài toán, phần mình làm, một quyết định khó và kết quả đo được.",
+  "lessons": [
+   {
+    "href": "/courses/software-development-project",
+    "ten": "SWP391 — Đồ án phần mềm",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai",
+    "ten": "Dự án một mình năm vai",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-16-2-sprint-mo-phong",
+    "ten": "16.2 — Một sprint trọn vẹn, chạy thật: bốn issue, bốn nhánh, một xung đột",
+    "nguon": "Git & GitHub · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-3-ket-thuc",
+    "ten": "12.3 — Review, retro và báo cáo",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 12",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Cùng nhóm đưa một sản phẩm từ yêu cầu tới bản demo.",
+   "canTruoc": [
+    "5 · Làm nhóm và đồ án (năm 2–3) › Git trong nhóm: nhánh, PR, review",
+    "5 · Làm nhóm và đồ án (năm 2–3) › Chia việc và chạy sprint trên CT Work",
+    "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm thử đủ để ngủ ngon"
+   ]
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Linux và dòng lệnh": {
+  "body": "**Vì sao cần:** Máy chủ của bạn gần như chắc chắn chạy Linux. Đây cũng là nền của Docker, CI và cloud.\n\n### Ý chính\n\n- Tệp, quyền, tiến trình, dịch vụ, log\n- Ống dẫn ghép lệnh nhỏ thành câu trả lời\n- SSH bằng khoá, không dùng mật khẩu\n\n### Lỗi hay gặp\n\n- chmod 777 cho qua lỗi quyền\n- Chép lệnh có sudo và rm mà không đọc\n\n### Làm ngay (90 phút)\n\nTừ một tệp access log mẫu, tìm 5 địa chỉ gọi nhiều nhất và số lỗi 5xx bằng một dòng lệnh mỗi câu.\n\n**Đạt khi:** Giải thích được từng đoạn trong dòng lệnh của mình.\n\n### Tự kiểm tra\n\n1. Quyền 640 nghĩa là gì?\n2. Xem log của một dịch vụ bằng lệnh nào?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-2-ong-dan",
+    "ten": "3.2 — Ống dẫn: hai chương trình, chạy cùng một lúc",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-1-mo-hinh-quyen",
+    "ten": "4.1 — Mô hình quyền, và rwx nghĩa là gì trên một thư mục",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-3-ssh",
+    "ten": "9.3 — SSH: khoá, file cấu hình và đường hầm",
+    "nguon": "Linux & Bash · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-2-3-awk-sort-uniq",
+    "ten": "2.3 — awk, cut, sort, uniq -c: IP gọi nhiều nhất, URL nhiều nhất, số request mỗi phút",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "Code Lab Linux",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/tu-dien-lenh",
+    "ten": "Từ điển lệnh",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Làm việc được trên máy chủ Linux và tự tìm câu trả lời trong log."
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Docker": {
+  "body": "**Vì sao cần:** Hết cảnh \"máy em chạy mà\". Công ty nào chạy web cũng gần như có Docker ở đâu đó.\n\n### Ý chính\n\n- Image là bản đóng gói, container là bản đang chạy\n- Dockerfile nhiều giai đoạn cho ảnh nhỏ\n- Dữ liệu để ở volume, bí mật không nằm trong image\n\n### Lỗi hay gặp\n\n- Đưa tệp .env vào image\n- Chạy bằng root khi không cần\n\n### Làm ngay (90 phút)\n\nĐóng gói dự án 4: một Dockerfile cho API và một tệp Compose chạy cả API lẫn PostgreSQL.\n\n**Đạt khi:** Máy sạch chỉ có Docker, gõ một lệnh là chạy; xoá container dựng lại vẫn còn dữ liệu.\n\n### Tự kiểm tra\n\n1. Image và container khác nhau thế nào?\n2. Vì sao thứ tự lệnh trong Dockerfile ảnh hưởng tốc độ build?",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-1-van-de",
+    "ten": "0.1 — Docker thật sự giải quyết cái gì",
+    "nguon": "Docker · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-5-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Docker là gì, ra đời thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Docker · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-5-cong-thuc",
+    "ten": "4.5 — Công thức: Node, Next.js, Python, Go, trang tĩnh",
+    "nguon": "Docker · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab Docker",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/docker",
+    "ten": "Khoá Docker",
+    "nguon": "Khoá học trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Đóng gói ứng dụng để máy nào cũng chạy giống nhau.",
+   "canTruoc": [
+    "6 · Đưa lên chạy thật (năm 3) › Linux và dòng lệnh"
+   ]
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › CI/CD với GitHub Actions": {
+  "body": "**Vì sao cần:** Máy tự chạy test mỗi lần đẩy code thì lỗi bị bắt trong vài phút, không phải trong buổi demo.\n\n### Ý chính\n\n- CI: mỗi PR đều build và test\n- CD: gộp xong thì đưa lên môi trường chạy\n- Bí mật để trong kho bí mật của CI\n\n### Lỗi hay gặp\n\n- Pipeline đỏ mà vẫn gộp\n- In khoá bí mật ra log\n\n### Làm ngay (60 phút)\n\nThêm workflow chạy lint, test và build ở mỗi PR. Bật quy tắc không cho gộp khi đỏ.\n\n**Đạt khi:** Mở một PR cố tình làm hỏng test và nút gộp bị khoá.\n\n### Tự kiểm tra\n\n1. CI khác CD ở đâu?\n2. Khi pipeline chậm, bạn xem gì trước?",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-11-2-actions",
+    "ten": "11.2 — GitHub Actions: CI từ số 0",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
+    "ten": "0.2 — Workflow, job, bước, runner",
+    "nguon": "GitHub Actions · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-1-github-actions",
+    "ten": "9.1 — Chạy test trong GitHub Actions",
+    "nguon": "Testing · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/github-actions",
+    "ten": "Code Lab GitHub Actions",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được pipeline chặn code hỏng.",
+   "canTruoc": [
+    "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm thử đủ để ngủ ngon"
+   ]
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Triển khai, giám sát, sao lưu": {
+  "body": "**Vì sao cần:** Sản phẩm chỉ thật khi có người dùng và bạn biết nó đang hỏng trước khi họ nhắn tin.\n\n### Ý chính\n\n- Tên miền, HTTPS, reverse proxy, biến môi trường\n- Log, chỉ số, cảnh báo cho vài thứ quan trọng nhất\n- Bản sao lưu chưa thử khôi phục thì chưa phải bản sao lưu\n\n### Lỗi hay gặp\n\n- Sửa trực tiếp trên máy chủ\n- Không có cách quay về bản trước\n\n### Làm ngay (90 phút)\n\nĐưa dự án lên một VPS hoặc dịch vụ miễn phí, bật kiểm tra sống mỗi phút, viết 5 dòng cách quay về bản trước rồi làm thử.\n\n**Đạt khi:** Quay về bản trước trong dưới 5 phút, làm được khi có người bấm giờ.\n\n### Tự kiểm tra\n\n1. Bạn biết web chết bằng cách nào?\n2. Lần cuối thử khôi phục bản sao lưu là khi nào?",
+  "lessons": [
+   {
+    "href": "/courses/deploy-vps/learn?lessonSlug=deploy-0-5-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Deploy là gì, đã tiến hoá thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Deploy lên VPS · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/nginx/learn?lessonSlug=nginx-0-0-bat-dau-1",
+    "ten": "Bắt đầu tại đây (1/2) — Khoá này là gì, và vì sao Nginx đáng học",
+    "nguon": "Nginx · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Observability là gì, ra đời thế nào, và vì sao nó quan trọng với bạn",
+    "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-10-3-feature-flag",
+    "ten": "10.3 — Feature flag, công tắc ngắt, canary và rollback",
+    "nguon": "Debugging Methodically · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Đưa sản phẩm lên mạng, theo dõi và quay lui được.",
+   "canTruoc": [
+    "6 · Đưa lên chạy thật (năm 3) › Docker"
+   ]
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Dự án 6: đường phát hành cho đồ án": {
+  "body": "**Vì sao cần:** Biến đồ án thành hệ thống có người vận hành. Đây là phần ít sinh viên có nên rất dễ nổi bật khi phỏng vấn.\n\n### Ý chính\n\n- Từ commit tới bản chạy không cần thao tác tay\n- Có kiểm tra sau khi lên và cách quay lui\n- Có trang ghi sự cố\n\n### Lỗi hay gặp\n\n- Tự động hoá một quy trình chưa từng chạy tay thành công\n\n### Làm ngay (360 phút)\n\nNối Docker, CI và máy chủ: gộp vào main thì tự build, đẩy ảnh, triển khai, kiểm tra sống; hỏng thì giữ bản cũ.\n\n**Đạt khi:** Cố tình đẩy một bản hỏng và người dùng không thấy lỗi.\n\n### Tự kiểm tra\n\n1. Bước nào trong đường phát hành dễ gãy nhất?\n2. Ai nhận thông báo khi gãy?\n\n### Biết khi nào là đủ\n\nBạn đưa một thay đổi nhỏ từ máy mình lên bản chạy thật trong 15 phút và quay lui được, không cần ai giúp.",
+  "lessons": [
+   {
+    "href": "/courses/jenkins-gitlab-ci/learn?lessonSlug=jgc-9-1-ban-goc",
+    "ten": "9.1 — Pipeline gốc trên GitHub Actions: test, build, quét, deploy có duyệt",
+    "nguon": "Jenkins & GitLab CI · Chương 9",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-0-2-bon-tang",
+    "ten": "0.2 — Workflow, job, bước, runner",
+    "nguon": "GitHub Actions · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-2-deploy-script",
+    "ten": "16.2 — Script deploy mức production, và unit systemd chạy app",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/van-hanh-he-thong-lon/learn?lessonSlug=vhl-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Vận hành bằng lời đời thường, lịch sử, và những ngày Internet đứng hình",
+    "nguon": "Operating Systems at Millions-of-Users Scale · Mục 0",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 360,
+   "batBuoc": true,
+   "lamDuoc": "Có đường phát hành tự động, chịu được bản lỗi.",
+   "canTruoc": [
+    "6 · Đưa lên chạy thật (năm 3) › CI/CD với GitHub Actions",
+    "6 · Đưa lên chạy thật (năm 3) › Triển khai, giám sát, sao lưu"
+   ]
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Hướng DevOps và Cloud": {
+  "body": "**Vì sao cần:** Hợp nếu bạn thích hệ thống, tự động hoá và tìm nguyên nhân sự cố.\n\n### Ý chính\n\n- Thứ tự: Linux, mạng, Docker, CI/CD, hạ tầng bằng code, một cloud, Kubernetes\n- Học một cloud cho kỹ rồi mới so sánh\n- Kubernetes sau khi đã vận hành được Docker thật\n\n### Lỗi hay gặp\n\n- Nhảy vào Kubernetes khi chưa tự triển khai nổi một ứng dụng\n- Gom chứng chỉ mà không có dự án\n\n### Làm ngay (60 phút)\n\nMở lộ trình DevOps, đánh dấu bước đã biết, chọn 5 bước tiếp theo cho tháng này.\n\n**Đạt khi:** Có danh sách 5 bước, mỗi bước kèm ngày và một sản phẩm nhỏ làm ra.\n\n### Tự kiểm tra\n\n1. Vì sao học hạ tầng bằng code trước Kubernetes?\n2. Dự án nào của bạn sẽ dùng làm nơi tập?",
+  "lessons": [
+   {
+    "href": "/courses/infrastructure-as-code/learn?lessonSlug=iac-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Infrastructure as Code là gì, lịch sử, và những sự cố do server dựng tay",
+    "nguon": "Infrastructure as Code: Terraform & Ansible · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/kubernetes/learn?lessonSlug=k8s-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Kubernetes là gì, ra đời thế nào, vì sao công ty dùng",
+    "nguon": "Kubernetes · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/cloud-aws/learn?lessonSlug=aws-0-6-ban-do-cloud",
+    "ten": "0.6 — Bản đồ cloud: AWS, Azure, Google Cloud, Cloudflare và VPS",
+    "nguon": "Cloud Fundamentals (AWS) · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/roadmap/devops",
+    "ten": "Lộ trình DevOps",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/roadmap/kubernetes",
+    "ten": "Lộ trình Kubernetes",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": false,
+   "lamDuoc": "Có kế hoạch học DevOps một tháng gắn với dự án của mình.",
+   "canTruoc": [
+    "6 · Đưa lên chạy thật (năm 3) › Docker"
+   ]
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Hướng AI ứng dụng": {
+  "body": "**Vì sao cần:** Hợp nếu bạn thích xây sản phẩm dùng mô hình có sẵn. Phần khó nằm ở dữ liệu, đánh giá và an toàn.\n\n### Ý chính\n\n- Bắt đầu từ gọi API, prompt, structured output, gọi công cụ\n- Rồi tới RAG, agent và bộ đo chất lượng\n- Toán và học máy sâu cần khi muốn hiểu hoặc huấn luyện mô hình\n\n### Lỗi hay gặp\n\n- Làm chatbot mà không có bộ câu hỏi kiểm tra\n- Gửi khoá API xuống trình duyệt\n\n### Làm ngay (60 phút)\n\nGọi một mô hình để phân loại 20 phản hồi người dùng, bắt trả đúng JSON, so với nhãn bạn tự gán.\n\n**Đạt khi:** Có tỉ lệ đúng trên 20 câu và danh sách câu sai.\n\n### Tự kiểm tra\n\n1. Khi nào không nên dùng AI?\n2. Bạn biết bản prompt mới tốt hơn bằng cách nào?",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — \"Ứng dụng LLM\" là gì, và vì sao nó không chỉ là một ô chat",
+    "nguon": "Building AI Apps with LLMs · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-4-2-json-schema",
+    "ten": "4.2 — Ép output theo JSON schema",
+    "nguon": "Building AI Apps with LLMs · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-4-do-luong-prompt",
+    "ten": "2.4 — Kiểm và cải tiến prompt lặp lại",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/roadmap/ai-engineer",
+    "ten": "Lộ trình AI Engineer",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": false,
+   "lamDuoc": "Làm được một tính năng AI nhỏ có số đo chất lượng.",
+   "canTruoc": [
+    "4 · Web từ đầu tới cuối (năm 2) › Backend: chọn Node.js hoặc Spring Boot"
+   ]
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Hướng Backend chuyên sâu": {
+  "body": "**Vì sao cần:** Hợp nếu bạn thích dữ liệu, hiệu năng và thiết kế hệ thống. Đây là hướng có nhiều chỗ thực tập.\n\n### Ý chính\n\n- Sâu một ngôn ngữ: bộ nhớ, đa luồng, thư viện chuẩn\n- Cơ sở dữ liệu: chỉ mục, giao dịch, đọc kế hoạch truy vấn\n- Cache, hàng đợi và thiết kế hệ thống nhỏ\n\n### Lỗi hay gặp\n\n- Thêm Redis và Kafka vì \"cho giống công ty lớn\"\n\n### Làm ngay (60 phút)\n\nLấy câu truy vấn chậm nhất của đồ án, đọc EXPLAIN ANALYZE, thêm chỉ mục và đo lại.\n\n**Đạt khi:** Có số trước và sau, giải thích được dòng thay đổi trong kế hoạch truy vấn.\n\n### Tự kiểm tra\n\n1. Vì sao chỉ mục có khi không được dùng?\n2. Cache làm sai dữ liệu khi nào?",
+  "lessons": [
+   {
+    "href": "/courses/java-core-chuyen-sau/learn?lessonSlug=jvc-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — \"Java Core chuyên sâu\" là gì, và phỏng vấn 1–4 năm thật ra kiểm tra gì",
+    "nguon": "Java Core In Depth — JVM, Collections, Concurrency & Interviews · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-9-3-khong-dung-selectivity-partial",
+    "ten": "9.3 — Khi chỉ mục KHÔNG được dùng, độ chọn lọc & partial index",
+    "nguon": "PostgreSQL · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/redis/learn?lessonSlug=rd-1-1-mot-luong",
+    "ten": "1.1 — Một luồng, và vì sao thế là nhanh",
+    "nguon": "Redis · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/roadmap/backend",
+    "ten": "Lộ trình Backend",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/roadmap/phong-van-java-backend",
+    "ten": "Phỏng vấn Java Backend",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": false,
+   "lamDuoc": "Đo và sửa được một nút thắt hiệu năng thật.",
+   "canTruoc": [
+    "3 · Dữ liệu và giải thuật (năm 1–2) › Cơ sở dữ liệu và SQL"
+   ]
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Làm việc cùng AI mà vẫn hiểu": {
+  "body": "**Vì sao cần:** AI viết code nhanh, nhưng người ký tên chịu trách nhiệm là bạn. Phỏng vấn vẫn hỏi bạn, không hỏi AI.\n\n### Ý chính\n\n- Tự làm trước, dùng AI để soi lại\n- Không gộp dòng nào mình không giải thích được\n- Kiểm bằng test, log và số đo, không kiểm bằng cảm giác\n\n### Lỗi hay gặp\n\n- Nhờ AI làm hết đồ án rồi không trả lời được câu hỏi\n- Dán dữ liệu thật của khách vào công cụ AI\n\n### Làm ngay (45 phút)\n\nNhờ AI viết một hàm có luật nghiệp vụ. Trước khi chạy, ghi 3 chỗ bạn nghi sai, rồi viết test cho 3 chỗ đó.\n\n**Đạt khi:** Ít nhất một chỗ nghi được chứng minh đúng hoặc sai bằng test.\n\n### Tự kiểm tra\n\n1. Dòng nào trong hàm đó bạn chưa giải thích được?\n2. Dữ liệu gì không được gửi cho AI?",
+  "lessons": [
+   {
+    "href": "/courses/ide-va-do-nghe-dev/learn?lessonSlug=ide-2-8-ai-tro-ly",
+    "ten": "2.6 — AI trợ lý trong IDE, dùng có trách nhiệm",
+    "nguon": "IDE & Developer Toolbox · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-6-5-tu-review-code-ai",
+    "ten": "6.5 — Tự review code như người khác viết: checklist, đọc diff hôm sau & AI review không viết hộ",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/roadmap/nguoi-kiem-soat-ai",
+    "ten": "Lộ trình Người kiểm soát AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Dùng AI để nhanh hơn mà vẫn làm chủ code."
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Dự án 7: đào sâu một mảng của đồ án": {
+  "body": "**Vì sao cần:** Nhà tuyển dụng nhớ người làm rất kỹ một thứ hơn người biết mười thứ. Đây là câu chuyện chính khi phỏng vấn.\n\n### Ý chính\n\n- Chọn một vấn đề đo được: chậm, hay hỏng, khó triển khai, trả lời sai\n- Đo trước, sửa, đo sau\n- Viết lại thành bài ngắn\n\n### Lỗi hay gặp\n\n- Đổi công nghệ mà không có số đo nào\n\n### Làm ngay (480 phút)\n\nChọn một trong ba hướng, cải thiện đồ án và viết bài kể lại 500 đến 800 chữ có hai biểu đồ hoặc bảng số.\n\n**Đạt khi:** Người ngoài nhóm đọc bài, nói lại đúng vấn đề và kết quả.\n\n### Tự kiểm tra\n\n1. Con số nào chứng minh việc bạn làm có ích?\n2. Bạn đã bỏ phương án nào, vì sao?\n\n### Biết khi nào là đủ\n\nBạn trả lời được 5 câu hỏi \"vì sao\" liên tiếp về phần mình chọn mà không phải nói \"em không rõ\".",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/performance-load-testing/learn?lessonSlug=perf-1-1-do-tre",
+    "ten": "1.1 — Độ trễ: p50, p95, p99 và vì sao trung bình nói dối",
+    "nguon": "Performance & Load Testing · Chương 1",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-2-adr",
+    "ten": "5.2 — Ghi quyết định kiến trúc (ADR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 480,
+   "batBuoc": true,
+   "lamDuoc": "Có một câu chuyện kỹ thuật sâu, có số liệu, để kể khi phỏng vấn.",
+   "canTruoc": [
+    "6 · Đưa lên chạy thật (năm 3) › Dự án 6: đường phát hành cho đồ án"
+   ]
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Đọc điều kiện OJT và lập lịch ngược": {
+  "body": "**Vì sao cần:** Kỳ thực tập doanh nghiệp có điều kiện môn học và hạn nộp. Biết muộn thì mất một kỳ.\n\n### Ý chính\n\n- Điều kiện môn, tín chỉ và hạn đăng ký lấy từ phòng đào tạo và thông báo chính thức của trường\n- Doanh nghiệp thường tuyển trước ngày bắt đầu, nên lập lịch ngược từ hạn đó\n- Có phương án hai: công ty khác, tự xin, dự án thay thế nếu trường cho phép\n\n### Lỗi hay gặp\n\n- Dựa vào kinh nghiệm khoá trước vì quy định có thể đã đổi\n- Còn nợ môn điều kiện mà không biết\n\n### Làm ngay (30 phút)\n\nViết một trang: kỳ OJT mục tiêu, các môn còn thiếu, hạn nộp, 10 công ty muốn vào. Hỏi phòng đào tạo điều chưa chắc.\n\n**Đạt khi:** Mỗi mốc có ngày cụ thể và nguồn (thông báo, email, người trả lời).\n\n### Tự kiểm tra\n\n1. Môn nào đang chặn bạn?\n2. Nếu công ty đầu tiên từ chối, bước tiếp theo là gì?\n\n> Ví dụ lịch: OJT vào kỳ hè thì CV và dự án nên xong từ đầu năm, luyện phỏng vấn trong khoảng tháng 2 đến tháng 4.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-1-tim-viec",
+    "ten": "0.1 — Tìm việc ở đâu, đọc tin tuyển dụng thế nào, và nhận ra tin lừa đảo",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-3-lab-bang-ung-tuyen",
+    "ten": "0.3 — Lab 0: dựng bảng điều khiển tìm việc (bảng theo dõi, ma trận kỹ năng, lịch)",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Có lịch OJT lập ngược từ hạn thật, biết rõ thứ đang thiếu."
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › CV một trang và hồ sơ GitHub": {
+  "body": "**Vì sao cần:** Người tuyển đọc lướt. CV tốt giúp họ tìm thấy bằng chứng ngay: dự án, vai trò, kết quả.\n\n### Ý chính\n\n- Mỗi dự án: bài toán, phần mình làm, kết quả có số\n- Chỉ ghi thứ trả lời được khi bị hỏi\n- Ghim 3 repo có README và ảnh chạy thật\n\n### Lỗi hay gặp\n\n- Thanh phần trăm kỹ năng\n- Ghi dự án nhóm như thể làm một mình\n\n### Làm ngay (90 phút)\n\nViết CV một trang bằng trình tạo CV trên web, ghim 3 repo, sửa README của repo tốt nhất.\n\n**Đạt khi:** Một người lạ đọc 30 giây nói lại đúng bạn làm được gì.\n\n### Tự kiểm tra\n\n1. Dòng nào trong CV bạn sợ bị hỏi nhất?\n2. Con số nào trong CV có bằng chứng?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-1-cv",
+    "ten": "1.1 — CV kỹ thuật một trang được đọc tới cuối: cấu trúc, gạch đầu dòng, con số, ATS",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-3-github",
+    "ten": "1.3 — GitHub và portfolio làm chỗ dựa cho CV: kho ghim, README, lịch sử sạch",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-1-ho-so-github",
+    "ten": "15.1 — Hồ sơ GitHub như một CV: profile README, repo ghim & README dự án",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "lab"
+   },
+   {
+    "href": "/cv",
+    "ten": "Trình tạo CV",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có CV một trang và hồ sơ GitHub khớp nhau.",
+   "canTruoc": [
+    "7 · Hướng đi sâu: chọn một › Dự án 7: đào sâu một mảng của đồ án"
+   ]
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Luyện phỏng vấn kỹ thuật và hành vi": {
+  "body": "**Vì sao cần:** Biết và nói được là hai kỹ năng. Nói thử ra tiếng vài lần là khác hẳn.\n\n### Ý chính\n\n- Tự giới thiệu 90 giây\n- Ba câu chuyện theo STAR: khó khăn, bất đồng, thất bại\n- Vòng code: nói cách nghĩ trước khi gõ\n\n### Lỗi hay gặp\n\n- Học thuộc câu trả lời\n- Im lặng khi bí\n\n### Làm ngay (60 phút)\n\nLàm một buổi phỏng vấn thử 30 phút trên web, ghi lại 3 câu trả lời kém nhất và viết lại.\n\n**Đạt khi:** Lần hai trả lời 3 câu đó trong 2 phút mỗi câu, có ví dụ thật.\n\n### Tự kiểm tra\n\n1. Câu chuyện thất bại của bạn dạy bạn điều gì?\n2. Bạn hỏi lại người phỏng vấn câu gì?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-1-gioi-thieu",
+    "ten": "2.1 — \"Giới thiệu về bản thân\": câu trả lời 90 giây bằng tiếng Việt và tiếng Anh",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-2-star",
+    "ten": "2.2 — Câu chuyện STAR từ dự án của bạn: cấu trúc, \"em\" chứ không phải \"nhóm\", và con số",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-7-1-coding",
+    "ten": "7.1 — Vòng coding trong một bài: khung giải, Big-O, và tám mẫu bài có lời giải bằng JavaScript và Java",
+    "nguon": "IT Interview Prep · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   },
+   {
+    "href": "/code-lab/phong-van",
+    "ten": "Bài code phỏng vấn mỗi ngày",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Trả lời gọn, có ví dụ thật và nói được cách nghĩ khi code.",
+   "canTruoc": [
+    "3 · Dữ liệu và giải thuật (năm 1–2) › Luyện giải bài đều đặn"
+   ]
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Tiếng Anh cho phỏng vấn và công việc": {
+  "body": "**Vì sao cần:** Nhiều công ty có bài kiểm tra hoặc vòng nói tiếng Anh. Chuẩn bị đúng phần hay gặp là đủ để bắt đầu.\n\n### Ý chính\n\n- Tự giới thiệu, kể dự án, hỏi lại khi chưa hiểu\n- Viết được ticket, mô tả PR và email ngắn\n- Nói mỗi ngày 15 phút, ghi âm nghe lại\n\n### Lỗi hay gặp\n\n- Chỉ học ngữ pháp mà không mở miệng\n\n### Làm ngay (30 phút)\n\nGhi âm 60 giây kể dự án bằng tiếng Anh. Nghe lại, sửa 3 chỗ, ghi âm lần hai.\n\n**Đạt khi:** Bản hai không dừng quá 3 giây và người nghe hiểu dự án làm gì.\n\n### Tự kiểm tra\n\n1. Nói \"tôi chưa hiểu câu hỏi\" bằng tiếng Anh lịch sự thế nào?\n2. Từ kỹ thuật nào bạn hay đọc sai?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-1-gioi-thieu",
+    "ten": "8.1 — Giới thiệu bản thân bằng tiếng Anh: hiện tại, quá khứ, tương lai trong 60 giây",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-2-du-an",
+    "ten": "8.2 — Giải thích dự án bằng tiếng Anh: kiến trúc, vai trò của bạn, một vấn đề, kết quả",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-8-5-phong-van-ojt",
+    "ten": "8.5 — Phỏng vấn tiếng Anh xin OJT ở FPT Software: trả lời câu kỹ thuật, một buổi phỏng vấn thử trọn vẹn, câu nên hỏi lại",
+    "nguon": "Technical English at Work · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-7-2-phat-am",
+    "ten": "7.2 — Thuật ngữ người Việt hay phát âm sai",
+    "nguon": "Technical English at Work · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/language",
+    "ten": "Khoá ngoại ngữ",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Giới thiệu bản thân và dự án bằng tiếng Anh trong một phút."
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Dự án 8: nộp 10 đơn có theo dõi": {
+  "body": "**Vì sao cần:** Xin việc là một quy trình, đo được thì sửa được. Mỗi lần từ chối cho biết nên sửa CV, kỹ năng hay cách nói.\n\n### Ý chính\n\n- Mỗi đơn chỉnh CV theo tin tuyển\n- Ghi ngày nộp, phản hồi, vòng trượt\n- Sau mỗi buổi viết lại câu hỏi đã gặp\n\n### Lỗi hay gặp\n\n- Gửi một CV cho 100 nơi\n- Đóng tiền hoặc nộp giấy tờ gốc để được \"nhận việc\"\n\n### Làm ngay (180 phút)\n\nLập bảng theo dõi, nộp 10 đơn thực tập trong 2 tuần, mỗi đơn kèm một câu nói vì sao hợp với công ty.\n\n**Đạt khi:** Bảng đủ 10 dòng, có ít nhất một thay đổi CV rút ra từ phản hồi.\n\n### Tự kiểm tra\n\n1. Bạn trượt nhiều nhất ở vòng nào?\n2. Dấu hiệu nào cho thấy tin tuyển là lừa đảo?\n\n### Biết khi nào là đủ\n\nBạn đã có buổi phỏng vấn thật, và sau mỗi buổi biết chính xác cần học gì tiếp. Không cần đợi tới lúc \"biết hết\" mới nộp.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-3-lab-bang-ung-tuyen",
+    "ten": "0.3 — Lab 0: dựng bảng điều khiển tìm việc (bảng theo dõi, ma trận kỹ năng, lịch)",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-2-sau-phong-van",
+    "ten": "9.2 — Sau phỏng vấn: email cảm ơn, hỏi tiếp, xin góp ý, và đối diện lời từ chối",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-3-offer",
+    "ten": "9.3 — Đọc và thương lượng offer: trợ cấp vs lương, gross vs net, thử việc, hợp đồng, NDA",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-11-4-tong-ket",
+    "ten": "11.5 — Ngày phỏng vấn, sau phỏng vấn, lừa đảo và NDA — và cả khoá trên một trang",
+    "nguon": "Coding Interview Prep · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 180,
+   "batBuoc": true,
+   "lamDuoc": "Chạy được quy trình xin thực tập có số liệu và cải thiện theo phản hồi.",
+   "canTruoc": [
+    "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › CV một trang và hồ sơ GitHub",
+    "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Luyện phỏng vấn kỹ thuật và hành vi"
+   ]
+  }
+ },
+ "9 · OJT và sau OJT › Tuần đầu ở công ty": {
+  "body": "**Vì sao cần:** Ấn tượng đầu đến từ cách bạn hỏi, ghi chép và báo tiến độ, không phải từ việc biết hết.\n\n### Ý chính\n\n- Chạy được dự án trên máy, sửa README nếu thấy thiếu\n- Hỏi kèm: đã thử gì, đang nghĩ gì, cần gì\n- Báo sớm khi kẹt hoặc trễ\n\n### Lỗi hay gặp\n\n- Kẹt hai ngày không nói\n- Mang code hoặc dữ liệu công ty về máy cá nhân\n\n### Làm ngay (45 phút)\n\nViết mẫu câu hỏi của riêng bạn gồm 4 dòng: mục tiêu, đã thử, kết quả, câu hỏi. Dùng thử cho một vấn đề đang gặp.\n\n**Đạt khi:** Người nhận trả lời được ngay mà không phải hỏi ngược.\n\n### Tự kiểm tra\n\n1. Kẹt bao lâu thì nên hỏi?\n2. Thông tin gì không được chia sẻ ra ngoài?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-1-onboarding",
+    "ten": "8.1 — Làm quen: đọc codebase lớn",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-2-hoi",
+    "ten": "8.2 — Hỏi câu hỏi tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-3-viec-dau",
+    "ten": "8.3 — Những ticket đầu tiên",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-1-nda",
+    "ten": "10.1 — NDA và những gì được nói: mạng xã hội, CV, GitHub, phỏng vấn",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Vì sao công việc đầu tiên chủ yếu là code của người khác",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Mục 0",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Vào dự án mới, hỏi đúng cách và giữ bí mật công việc."
+  }
+ },
+ "9 · OJT và sau OJT › Đọc và sửa code người khác": {
+  "body": "**Vì sao cần:** Công việc đầu tiên thường là sửa lỗi trong hệ thống có sẵn. Đọc code là phần lớn thời gian.\n\n### Ý chính\n\n- Lần theo một yêu cầu từ giao diện tới dữ liệu\n- Khoá hành vi bằng test trước khi sửa\n- Sửa nhỏ nhất đủ giải quyết\n\n### Lỗi hay gặp\n\n- Viết lại vì \"code xấu\"\n- Sửa mà không hiểu vì sao nó từng như vậy\n\n### Làm ngay (60 phút)\n\nChọn một dự án mã nguồn mở nhỏ, chạy nó, lần theo một chức năng và vẽ sơ đồ 6 đến 10 ô.\n\n**Đạt khi:** Chỉ ra được tệp và dòng cần sửa để đổi một câu chữ trên màn hình.\n\n### Tự kiểm tra\n\n1. Lệnh nào cho biết vì sao dòng này được thêm?\n2. Test nào bảo vệ chỗ bạn sắp sửa?",
+  "lessons": [
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-2-lan-request",
+    "ten": "2.2 — Lần một request bằng Find Usages và Call Hierarchy",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-4-lich-su",
+    "ten": "2.4 — Đọc lịch sử để hiểu \"vì sao\": git log, blame, ticket cũ",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-3-1-characterization",
+    "ten": "3.1 — Characterization test trên code Java và Node cũ thật",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-8-2-sua-toi-thieu",
+    "ten": "8.2 — Bản sửa tối thiểu: test trước, thay đổi nhỏ nhất, PR dọn dẹp tách riêng",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Vào được một kho code lạ và sửa an toàn một chỗ nhỏ."
+  }
+ },
+ "9 · OJT và sau OJT › Đồ án tốt nghiệp gắn với hướng đi": {
+  "body": "**Vì sao cần:** Đồ án cuối là sản phẩm lớn nhất bạn có khi ra trường. Chọn đề tài phục vụ hướng nghề thì một công đôi việc.\n\n### Ý chính\n\n- Bài toán có người dùng thật\n- Có phần khó đúng hướng của bạn: phát hành, dữ liệu, AI\n- Phạm vi chốt sớm, cắt được\n\n### Lỗi hay gặp\n\n- Chọn đề tài to để gây ấn tượng\n- Để tài liệu tới tháng cuối\n\n### Làm ngay (60 phút)\n\nViết một trang đề xuất: ai dùng, vấn đề, 5 chức năng, phần khó, thứ sẽ không làm.\n\n**Đạt khi:** Giảng viên hoặc người đi làm đọc xong đặt được câu hỏi về phần khó, không hỏi \"làm gì vậy\".\n\n### Tự kiểm tra\n\n1. Nếu chỉ còn một tháng, bạn giữ 3 chức năng nào?\n2. Ai sẽ dùng thử bản đầu?",
+  "lessons": [
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-1-charter-pham-vi",
+    "ten": "2.1 — Project Charter & phạm vi: MoSCoW, MaxLOC và cái KHÔNG làm",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-4-quan-ly-rui-ro-raid",
+    "ten": "2.4 — Quản lý rủi ro (RAID) từ ngày 1",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-0-3-ban-do-labflow",
+    "ten": "0.3 — Bản đồ LabFlow AI trong 20 phút: đọc trang dự án & LF #2 đúng thứ tự",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Mục 0",
+    "kieu": "lab"
+   },
+   {
+    "href": "/projects/labflow-ai",
+    "ten": "LabFlow AI — đồ án mẫu",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được đề tài đồ án vừa sức, có người dùng và đúng hướng nghề.",
+   "canTruoc": [
+    "9 · OJT và sau OJT › Tuần đầu ở công ty"
+   ]
+  }
+ },
+ "9 · OJT và sau OJT › Nhận việc đầu tiên và kế hoạch 12 tháng": {
+  "body": "**Vì sao cần:** Việc đầu tiên quan trọng ở chỗ học được gì và học từ ai. Lương là một phần, không phải tất cả.\n\n### Ý chính\n\n- So offer theo: việc làm hằng ngày, người hướng dẫn, thu nhập, hợp đồng\n- Đọc kỹ hợp đồng thử việc và cam kết đào tạo trước khi ký\n- Mỗi quý chọn một kỹ năng, có sản phẩm chứng minh\n\n### Lỗi hay gặp\n\n- Nhận lời ngay trong cuộc gọi\n- Ký cam kết bồi thường mà chưa đọc\n\n### Làm ngay (45 phút)\n\nViết kế hoạch 12 tháng: 4 quý, mỗi quý một kỹ năng, một sản phẩm và người sẽ góp ý.\n\n**Đạt khi:** Mỗi quý có một thứ người khác xem được.\n\n### Tự kiểm tra\n\n1. Điều khoản nào trong offer bạn cần hỏi lại?\n2. Bạn đo tiến bộ bằng gì?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-3-offer",
+    "ten": "9.3 — Đọc và thương lượng offer: trợ cấp vs lương, gross vs net, thử việc, hợp đồng, NDA",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-4-phat-trien",
+    "ten": "8.4 — Phát triển: phản hồi, 1:1 và sự nghiệp",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/psf201-personal-finance/learn?lessonSlug=psf201-ts-2-1",
+    "ten": "2.1 — Dòng tiền và các phương pháp lập ngân sách",
+    "nguon": "Personal Finance · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "PSF201"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "So được các offer và có kế hoạch phát triển năm đầu."
+  }
+ },
+ "9 · OJT và sau OJT › Dự án 9: hồ sơ tốt nghiệp": {
+  "body": "**Vì sao cần:** Gom ba năm làm thật về một chỗ để ai cũng thấy bạn làm được gì trong vài phút.\n\n### Ý chính\n\n- Ba dự án, mỗi dự án một trang: vấn đề, cách làm, kết quả, bài học\n- Bản chạy thật hoặc video ngắn\n- Một bài kể sự cố và cách xử lý\n\n### Lỗi hay gặp\n\n- Mười dự án giống bài hướng dẫn trên mạng\n\n### Làm ngay (240 phút)\n\nLàm trang portfolio từ trang đầu tiên của chặng 1, thêm 3 dự án và một bài kể sự cố.\n\n**Đạt khi:** Ba người đi làm xem và mỗi người hỏi được một câu về kỹ thuật.\n\n### Tự kiểm tra\n\n1. Dự án nào thể hiện đúng hướng bạn chọn?\n2. Bạn đã xoá gì để trang gọn hơn?\n\n### Biết khi nào là đủ\n\nBạn có việc làm hoặc có phỏng vấn đều đặn, và biết quý tới học gì. Lộ trình này xong, chuyển sang lộ trình nghề bạn chọn.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-15-2-github-pages",
+    "ten": "15.2 — GitHub Pages: xuất bản portfolio React/Vite",
+    "nguon": "Git & GitHub · Chương 15",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-3-github",
+    "ten": "1.3 — GitHub và portfolio làm chỗ dựa cho CV: kho ghim, README, lịch sử sạch",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-4-postmortem",
+    "ten": "5.4 — Báo cáo sau sự cố (postmortem)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Có portfolio kể được ba câu chuyện kỹ thuật thật.",
+   "canTruoc": [
+    "9 · OJT và sau OJT › Đồ án tốt nghiệp gắn với hướng đi"
+   ]
+  }
+ },
+ "1 · Bắt đầu đúng › Kiểm tra chặng: Bắt đầu đúng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n\n### Tự trả lời\n\n1. Bốn vai trong một đội phần mềm khác nhau ở điểm nào?\n2. Terminal, shell và IDE khác nhau thế nào?\n3. Vì sao nhớ lại hiệu quả hơn đọc lại?\n4. Commit và push khác nhau thế nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Bắt đầu đúng đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Nền lập trình (năm 1) › Kiểm tra chặng: Nền lập trình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra chương 4 (Nền tảng Lập trình Web)\n- 10.6 — Kiểm tra chương 10 (khép khoá) (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Vì sao trung bình của số nguyên hay ra sai?\n2. Lỗi cú pháp khác lỗi lúc chạy thế nào?\n3. Đóng gói bảo vệ điều gì?\n4. Tiến trình và luồng khác nhau thế nào?\n5. Lớp nào trong bài của bạn biết về bàn phím? Lớp nào không được biết?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-4-6-quiz",
+    "ten": "4.6 — Kiểm tra chương 4",
+    "nguon": "Nền tảng Lập trình Web · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-6-quiz",
+    "ten": "10.6 — Kiểm tra chương 10 (khép khoá)",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Nền lập trình đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Dữ liệu và giải thuật (năm 1–2) › Kiểm tra chặng: Dữ liệu & giải thuật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.3 — Kiểm tra Mục 0 (Coding Interview Prep)\n- 8.6 — Kiểm tra chương 8 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Khi nào mảng tốt hơn bảng băm?\n2. Ca biên nào bạn đã thử?\n3. INNER JOIN và LEFT JOIN khác nhau thế nào?\n4. Phần nào của trang tài liệu nên đọc trước?\n5. SQL injection xảy ra khi nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsa-interview/learn?lessonSlug=dsa-0-3-quiz",
+    "ten": "0.3 — Kiểm tra Mục 0",
+    "nguon": "Coding Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-8-6-quiz",
+    "ten": "8.6 — Kiểm tra chương 8",
+    "nguon": "Nền tảng Lập trình Web · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dữ liệu & giải thuật đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Web từ đầu tới cuối (năm 2) › Kiểm tra chặng: Web trọn vẹn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (React)\n- 2.6 — Kiểm tra chương 2 (Nền tảng Lập trình Web)\n\n### Tự trả lời\n\n1. Event loop giúp trình duyệt không bị đơ thế nào?\n2. Khi nào component vẽ lại?\n3. 401 và 403 khác nhau thế nào?\n4. Vì sao không được tự nghĩ ra cách băm mật khẩu?\n5. Điều gì chặn đặt trùng khi hai yêu cầu đến cùng lúc?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/react/learn?lessonSlug=rx-1-5-kiem-tra",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "React · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-2-6-quiz",
+    "ten": "2.6 — Kiểm tra chương 2",
+    "nguon": "Nền tảng Lập trình Web · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Web trọn vẹn đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Làm nhóm và đồ án (năm 2–3) › Kiểm tra chặng: Làm nhóm & đồ án": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Software Teamwork: Agile, Scrum & Code Review)\n- 4.9 — Kiểm tra Chương 4 (Solo Team Project: Run a 5-Role Software Project like a Company)\n\n### Tự trả lời\n\n1. Tiêu chí nào của bạn chưa đo được?\n2. Khi có xung đột, bạn quyết giữ dòng nào bằng cách nào?\n3. Dấu hiệu nào cho thấy thẻ quá to?\n4. Giá trị biên của giờ đặt phòng là gì?\n5. Bạn đóng góp phần nào, chứng minh bằng gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-4-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Làm nhóm & đồ án đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Đưa lên chạy thật (năm 3) › Kiểm tra chặng: Chạy thật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra: định vị lại (Docker)\n- 3.7 — Kiểm tra Chương 3 (Linux & Bash)\n\n### Tự trả lời\n\n1. Quyền 640 nghĩa là gì?\n2. Image và container khác nhau thế nào?\n3. CI khác CD ở đâu?\n4. Bạn biết web chết bằng cách nào?\n5. Bước nào trong đường phát hành dễ gãy nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-0-4-quiz",
+    "ten": "0.4 — Kiểm tra: định vị lại",
+    "nguon": "Docker · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-7-quiz",
+    "ten": "3.7 — Kiểm tra Chương 3",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chạy thật đã nắm, phần nào cần học lại."
+  }
+ },
+ "7 · Hướng đi sâu: chọn một › Kiểm tra chặng: Đi sâu một hướng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Tự trả lời\n\n1. Vì sao học hạ tầng bằng code trước Kubernetes?\n2. Khi nào không nên dùng AI?\n3. Vì sao chỉ mục có khi không được dùng?\n4. Dòng nào trong hàm đó bạn chưa giải thích được?\n5. Con số nào chứng minh việc bạn làm có ích?\n\n**Đạt khi:** trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Đi sâu một hướng đã nắm, phần nào cần học lại."
+  }
+ },
+ "8 · Chuẩn bị OJT (trước kỳ OJT 4–6 tháng) › Kiểm tra chặng: Chuẩn bị OJT": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.4 — Kiểm tra Mục 0 (IT Interview Prep)\n- 1.6 — Kiểm tra Chương 1 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Môn nào đang chặn bạn?\n2. Dòng nào trong CV bạn sợ bị hỏi nhất?\n3. Câu chuyện thất bại của bạn dạy bạn điều gì?\n4. Nói \"tôi chưa hiểu câu hỏi\" bằng tiếng Anh lịch sự thế nào?\n5. Bạn trượt nhiều nhất ở vòng nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-4-quiz",
+    "ten": "0.4 — Kiểm tra Mục 0",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chuẩn bị OJT đã nắm, phần nào cần học lại."
+  }
+ },
+ "9 · OJT và sau OJT › Kiểm tra chặng: OJT & việc làm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 8.6 — Kiểm tra Chương 8 (Software Teamwork: Agile, Scrum & Code Review)\n- 2.7 — Kiểm tra Chương 2 (Legacy Code: Reading, Testing and Refactoring)\n\n### Tự trả lời\n\n1. Kẹt bao lâu thì nên hỏi?\n2. Lệnh nào cho biết vì sao dòng này được thêm?\n3. Nếu chỉ còn một tháng, bạn giữ 3 chức năng nào?\n4. Điều khoản nào trong offer bạn cần hỏi lại?\n5. Dự án nào thể hiện đúng hướng bạn chọn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/doc-code-cu-va-refactor/learn?lessonSlug=lgc-2-7-quiz",
+    "ten": "2.7 — Kiểm tra Chương 2",
+    "nguon": "Legacy Code: Reading, Testing and Refactoring · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng OJT & việc làm đã nắm, phần nào cần học lại."
+  }
+ }
+}

@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/leetcode/bia-951ef7b9e0.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/leetcode/bia-951ef7b9e0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân tập bóng rổ ngoài trời buổi sáng, một giỏ đầy bóng đặt cạnh vạch ném, một quả nằm trước rổ.",
+   "en": "An outdoor basketball court in the morning, a cart full of balls by the free-throw line and one ball in front of the hoop."
+  },
+  "chuThich": {
+   "vi": "Ném đúng tư thế mỗi ngày một ít thì tới trận tay tự nhớ. Luyện đề cũng cần đều, hiểu dạng, không cần học thuộc lời giải.",
+   "en": "A few good shots a day and your hands remember on match day. Problems need steady practice and patterns, not memorised answers."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân tập bóng rổ ngoài trời buổi sáng, một giỏ đầy bóng đặt cạnh vạch ném, một quả nằm trước rổ.\nVật chính: giỏ bóng cạnh vạch ném. Chỉ một điểm nhấn màu đỏ ở một quả bóng nằm trên sân.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7ec23eb655"
+ }
+}

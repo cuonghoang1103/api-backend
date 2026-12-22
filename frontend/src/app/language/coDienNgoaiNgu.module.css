@@ -1,0 +1,26 @@
+/* Cùng bộ màu với phong cách Cổ điển của các khoá (components/sach-hoc/coDien.module.css). */
+.trang {
+  --muc: #211d18; --muc-2: #5f5649; --ke: #d5cab7; --nhan: #96371f; --nen: #f5f1e8; --be: #fdfaf4; --tren-nhan: #fffdf8; --cd-chu: var(--font-fraunces), 'Fraunces Variable', Georgia, serif;
+  --ds-muc: var(--muc); --ds-muc-2: var(--muc-2); --ds-ke: var(--ke); --ds-nhan: var(--nhan); --ds-h3: 550 24px/1.25 var(--cd-chu);
+  min-height: 100vh; background: var(--nen); color: var(--muc); font-size: 17px; line-height: 1.55;
+}
+:global(html.theme-dark) .trang { --muc: #f1ebe0; --muc-2: #b0a696; --ke: #403930; --nhan: #efa58c; --nen: #1a1714; --be: #23201b; --tren-nhan: #1a1714; }
+.trang :is(a, button):focus-visible { outline: 3px solid var(--muc); outline-offset: 2px; }
+.giay { width: min(100%, 1120px); margin: 0 auto; padding: 40px 24px 60px; }
+.dau { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 32px; margin-bottom: 40px; padding-bottom: 26px; border-bottom: 1px solid var(--ke); }
+.dau > div:first-child { flex: 1 1 380px; }
+.dau h1 { font-family: var(--cd-chu); font-size: clamp(38px, 5vw, 58px); font-weight: 500; line-height: 1.05; letter-spacing: -0.02em; }
+.dau p { max-width: 52ch; margin-top: 10px; color: var(--muc-2); }
+.nut { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
+.nut > * { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 4px; font-size: 16.5px; font-weight: 650; }
+.chinh { background: var(--nhan); color: var(--tren-nhan); }
+.phu { box-shadow: 0 0 0 1.5px var(--ke) inset; color: var(--muc); }
+.phu:hover { background: var(--be); }
+.dau .loiGau { background: var(--be); color: var(--muc); font-size: 16px; }
+.cuoi { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); gap: 30px 44px; margin: 46px 0 34px; }
+.cuoi h2 { padding-bottom: 8px; border-bottom: 1px solid var(--ke); font-family: var(--cd-chu); font-size: 23px; font-weight: 550; }
+.cuoi p { margin-top: 8px; }
+.cuoi .tu { display: flex; align-items: center; gap: 6px; font-family: var(--cd-chu); font-size: 32px; line-height: 1.2; }
+.loa { width: 44px; height: 44px; color: var(--nhan); }
+.nho { font-size: 15.5px; color: var(--muc-2); }
+.lk { display: inline-flex; align-items: center; min-height: 44px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }

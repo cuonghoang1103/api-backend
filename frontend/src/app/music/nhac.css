@@ -34,7 +34,9 @@
   --nhac-phu-anh: rgba(255, 255, 255, 0.9);
   --nhac-man: rgba(15, 23, 42, 0.45);
 }
-html.theme-dark {
+/* .nhac-toi-luon: trang toàn màn hình luôn nền tối, kể cả khi web đang ở chế độ sáng. */
+html.theme-dark,
+.nhac-toi-luon {
   --nhac-nen: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0f172a 100%);
   --nhac-chu: #f8fafc;
   --nhac-chu-2: #94a3b8;
@@ -292,3 +294,48 @@ html:not(.theme-dark) .nhac-vach-quet { display: none; }
 @media (prefers-reduced-motion: reduce) {
   .nhac-khung-dinh { transition: none; }
 }
+
+/* ── Đợt 2 (22/12/2026) ─────────────────────────────────────────────── */
+.nhac-lua {
+  min-height: 2rem; padding: 0 0.7rem; border-radius: 0.6rem; font-size: 12px; font-weight: 600;
+  border: 1px solid var(--nhac-vien-nhe); background: var(--nhac-phu); color: var(--nhac-chu-2);
+}
+.nhac-lua:hover { background: var(--nhac-phu-2); }
+.nhac-lua[aria-pressed='true'], .nhac-lua[aria-selected='true'] { background: rgba(139, 92, 246, 0.16); border-color: rgba(139, 92, 246, 0.5); color: var(--nhac-tim); }
+.nhac-lua:focus-visible, .nhac-nut-phu:focus-visible, .nhac-nut-toi:focus-visible, .nhac-nut-tron:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+.nhac-nut-phu {
+  display: inline-flex; align-items: center; gap: 0.4rem; min-height: 2.25rem; padding: 0 0.7rem; border-radius: 0.65rem;
+  font-size: 12px; font-weight: 600; color: var(--nhac-chu-2); border: 1px solid var(--nhac-vien-nhe); background: var(--nhac-phu);
+}
+.nhac-nut-phu:hover { background: var(--nhac-phu-2); }
+.nhac-bang-noi { background: var(--nhac-the-dac); border: 1px solid var(--nhac-vien); box-shadow: 0 18px 50px var(--nhac-bong-mau); }
+.nhac-bang-noi fieldset + fieldset { border-top: 1px solid var(--nhac-vien-nhe); }
+
+/* Nút trên nền luôn tối (toàn màn hình, lời bài hát). */
+.nhac-nut-toi {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem; min-height: 2.5rem; padding: 0 0.9rem;
+  border-radius: 0.7rem; font-size: 13px; font-weight: 600; color: #e2e8f0; background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);
+}
+.nhac-nut-toi:hover:not(:disabled) { background: rgba(255, 255, 255, 0.16); }
+.nhac-nut-toi:disabled { opacity: 0.45; }
+.nhac-nut-toi[data-chinh] { background: #7c3aed; border-color: transparent; color: #fff; }
+.nhac-nut-tron {
+  display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; flex-shrink: 0; border-radius: 999px; color: #e2e8f0;
+}
+.nhac-nut-tron svg { width: 1.25rem; height: 1.25rem; }
+.nhac-nut-tron:hover { background: rgba(255, 255, 255, 0.1); }
+.nhac-nut-tron[aria-pressed='true'], .nhac-nut-tron[data-bat] { color: #c4b5fd; background: rgba(139, 92, 246, 0.22); }
+.nhac-nut-tron[data-lon] { width: 4rem; height: 4rem; background: #7c3aed; color: #fff; }
+.nhac-nut-tron[data-lon] svg { width: 1.6rem; height: 1.6rem; }
+
+/* Thanh trượt: vùng chạm 28px, ray 5px. */
+.nhac-truot { position: relative; height: 1.75rem; display: flex; align-items: center; cursor: pointer; touch-action: none; user-select: none; border-radius: 0.5rem; }
+.nhac-truot:focus-visible { outline: 2px solid #a78bfa; outline-offset: 2px; }
+.nhac-truot-ray { position: relative; width: 100%; height: 5px; border-radius: 999px; overflow: hidden; background: rgba(148, 163, 184, 0.35); }
+.nhac-truot-ray i { position: absolute; inset: 0 auto 0 0; background: #8b5cf6; }
+.nhac-truot b { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 999px; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity 0.15s; pointer-events: none; }
+.nhac-truot:hover b, .nhac-truot:focus-visible b, .nhac-truot:active b { opacity: 1; }
+@media (pointer: coarse) { .nhac-truot b { opacity: 1; } }
+
+/* Khoảng chừa đáy của .app-main dưới trang toàn màn hình: cùng nền tối, không lộ dải trắng ở chế độ sáng. */
+.app-main:has(> .nhac-toi-luon) { background: #0f172a; }

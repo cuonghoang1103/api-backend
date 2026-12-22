@@ -2,18 +2,21 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import CoursePage from '@/components/sach-hoc/CoursePage';
+import { KhoaPhu } from '@/components/language/vo/KhoaPhu';
+import khung from '../dekiru/ga/khung.module.css';
 import { JP } from './data';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_KHOA_PHU } from '@/app/language/chu/khoaPhu';
 
 /** Khoá JP — tiếng Nhật từ 0 đến N1. Nội dung ở data.ts + bai/, bộ khung ở components/sach-hoc. */
 export default function JpPage() {
+  const tx = useChu(CHU_KHOA_PHU);
   const code = String(useParams().code);
   if (code !== 'ja') {
     return (
-      <div style={{ maxWidth: 560, margin: '96px auto', padding: 16, textAlign: 'center' }}>
-        Khoá JP chỉ có ở mục Tiếng Nhật. <Link href="/language/ja/jp" style={{ fontWeight: 600 }}>Mở khoá</Link>
+      <div style={{ maxWidth: 560, margin: '96px auto', padding: 16, textAlign: 'center' }}>{tx.chiTiengNhat}{' '}<Link href="/language/ja/jp" style={{ fontWeight: 600 }}>{tx.moKhoa}</Link>
       </div>
     );
   }
-  return <CoursePage course={JP} />;
+  return <KhoaPhu course={JP} khoa="nhat" mau={khung.khung} />;
 }

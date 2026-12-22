@@ -23,9 +23,12 @@ import { Chip,
 import { usePro } from '@/hooks/usePro';
 import { PronounceButton, PronunciationTrainer } from '@/components/language/PronunciationTrainer';
 import { getImageUrl, getMediaUrl } from '@/lib/utils';
+import { useChu, useMoiNhat } from '@/app/language/chu/chung';
+import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
 
 // ─── Mini play/pause audio (admin voice) ───────────────────────────
 function MiniAudio({ src, label }: { src: string; label: string }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const ref = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
 
@@ -45,11 +48,11 @@ function MiniAudio({ src, label }: { src: string; label: string }) {
     const el = ref.current;
     if (!el) return;
     if (el.paused) {
-      void el.play().then(() => setPlaying(true)).catch(() => toast.error('Không phát được âm thanh'));
+      void el.play().then(() => setPlaying(true)).catch(() => toast.error(tx.loiPhat));
     } else {
       el.pause();
     }
-  }, []);
+  }, [tx]);
 
   return (
     <>
@@ -57,7 +60,7 @@ function MiniAudio({ src, label }: { src: string; label: string }) {
       <button
         type="button"
         onClick={toggle}
-        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-cyan ring-1 ring-neon-cyan/30 transition hover:bg-neon-cyan/10"
+        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
       >
         {playing ? <Pause size={13} /> : <Play size={13} />} {label}
       </button>
@@ -67,6 +70,7 @@ function MiniAudio({ src, label }: { src: string; label: string }) {
 
 // ─── Practice recorder (client-side only, no upload) ───────────────
 function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const [supported, setSupported] = useState(true);
   const [recording, setRecording] = useState(false);
   const [clipUrl, setClipUrl] = useState<string | null>(null);
@@ -102,7 +106,7 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
 
   const start = useCallback(async () => {
     if (!supported) {
-      toast.error('Trình duyệt không hỗ trợ ghi âm');
+      toast.error(tx.khongGhiAm);
       return;
     }
     try {
@@ -126,9 +130,9 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
       rec.start();
       setRecording(true);
     } catch {
-      toast.error('Không truy cập được micro');
+      toast.error(tx.khongMicro);
     }
-  }, [supported]);
+  }, [supported, tx]);
 
   const stop = useCallback(() => {
     recorderRef.current?.stop();
@@ -139,8 +143,8 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
     const el = userAudioRef.current;
     if (!el) return;
     el.currentTime = 0;
-    void el.play().catch(() => toast.error('Không phát lại được'));
-  }, []);
+    void el.play().catch(() => toast.error(tx.loiPhatLai));
+  }, [tx]);
 
   // Play admin voice, then the user recording back-to-back to compare.
   const compare = useCallback(() => {
@@ -156,12 +160,12 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
     admin.currentTime = 0;
     void admin.play().catch(() => {
       admin.removeEventListener('ended', onAdminEnd);
-      toast.error('Không phát được âm thanh mẫu');
+      toast.error(tx.loiPhatMau);
     });
-  }, []);
+  }, [tx]);
 
   if (!supported) {
-    return <p className="mt-2 text-[11px] text-text-muted">Trình duyệt không hỗ trợ ghi âm luyện tập.</p>;
+    return <p className="mt-2 text-[11px] text-text-muted">{tx.khongHoTroGhi}</p>;
   }
 
   return (
@@ -170,19 +174,17 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
         <button
           type="button"
           onClick={start}
-          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/10"
+          className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/10"
         >
-          <Mic size={13} /> Ghi âm
-        </button>
+          <Mic size={13} /> {tx.ghiAm}</button>
       ) : (
         <button
           type="button"
           onClick={stop}
-          className="inline-flex items-center gap-1.5 rounded-full bg-neon-orange/15 px-2.5 py-1 text-xs font-medium text-neon-orange ring-1 ring-neon-orange/40 transition hover:bg-neon-orange/25"
+          className="inline-flex items-center gap-1.5 rounded-full bg-ao-cam/15 px-2.5 py-1 text-xs font-medium text-ao-cam ring-1 ring-ao-cam/40 transition hover:bg-ao-cam/25"
         >
-          <span className="h-2 w-2 animate-pulse rounded-full bg-neon-orange" />
-          <Square size={12} /> Dừng
-        </button>
+          <span className="h-2 w-2 animate-pulse rounded-full bg-ao-cam" />
+          <Square size={12} /> {tx.dung}</button>
       )}
 
       {clipUrl && (
@@ -191,20 +193,18 @@ function PracticeRecorder({ voiceSrc }: { voiceSrc: string | null }) {
           <button
             type="button"
             onClick={replay}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-cyan ring-1 ring-neon-cyan/30 transition hover:bg-neon-cyan/10"
+            className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
           >
-            <Play size={13} /> Nghe lại
-          </button>
+            <Play size={13} /> {tx.ngheLai}</button>
           {voiceSrc && (
             <>
               <audio ref={adminAudioRef} src={voiceSrc} preload="none" className="hidden" />
               <button
                 type="button"
                 onClick={compare}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-blue ring-1 ring-neon-blue/30 transition hover:bg-neon-blue/10"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
               >
-                <Play size={13} /> So sánh mẫu
-              </button>
+                <Play size={13} /> {tx.soSanh}</button>
             </>
           )}
         </>
@@ -223,6 +223,7 @@ function ConversationCard({
   code: string;
   onImage: (url: string) => void;
 }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const router = useRouter();
   const { isPro } = usePro();
   const [showMeaning, setShowMeaning] = useState(false);
@@ -240,7 +241,7 @@ function ConversationCard({
         <button
           type="button"
           onClick={() => onImage(getImageUrl(item.imageUrl ?? undefined))}
-          aria-label="Phóng to hình minh hoạ"
+          aria-label={tx.phongToHinh}
           className="mb-3 block w-full overflow-hidden rounded-xl ring-1 ring-[var(--border-color)]"
         >
           <Image
@@ -269,7 +270,7 @@ function ConversationCard({
 
       {/* Answer bubble (right) */}
       <div className="mt-3 flex flex-col items-end">
-        <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-neon-violet/20 px-3.5 py-2 ring-1 ring-neon-violet/30">
+        <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-ao-nhan/20 px-3.5 py-2 ring-1 ring-ao-nhan/30">
           <p className="break-words text-sm text-text-primary">{item.answer}</p>
         </div>
         <div className="mt-1 flex min-w-0 flex-wrap items-center justify-end gap-2 pr-1">
@@ -280,7 +281,7 @@ function ConversationCard({
         </div>
         {voiceSrc && (
           <div className="mt-1.5 pr-1">
-            <MiniAudio src={voiceSrc} label="Nghe mẫu" />
+            <MiniAudio src={voiceSrc} label={tx.ngheMau} />
           </div>
         )}
         <div className="mt-1.5 pr-1">
@@ -296,7 +297,7 @@ function ConversationCard({
           target={item.answer}
           reading={item.answerPronunciation}
           languageCode={code}
-          title="Luyện nói câu trả lời"
+          title={tx.luyenNoi}
           onClose={() => setPronOpen(false)}
         />
       )}
@@ -308,9 +309,9 @@ function ConversationCard({
             type="button"
             onClick={() => setShowMeaning((v) => !v)}
             aria-expanded={showMeaning}
-            className="text-xs font-medium text-text-muted transition hover:text-neon-violet"
+            className="text-xs font-medium text-text-muted transition hover:text-ao-nhan"
           >
-            {showMeaning ? 'Ẩn nghĩa' : 'Xem nghĩa'}
+            {showMeaning ? tx.anNghia : tx.xemNghia}
           </button>
           {showMeaning && <p className="mt-1 text-sm text-text-secondary">{item.meaningVi}</p>}
         </div>
@@ -322,6 +323,8 @@ function ConversationCard({
 }
 
 export default function ConversationPage() {
+  const tx = useChu(CHU_NGHE_DOC);
+  const txMoi = useMoiNhat(tx);
   const code = String(useParams().code);
   const [items, setItems] = useState<ConversationItem[]>([]);
   // Level filter (A1..C2 / N5..N1 / HSK) — chips appear once items carry level
@@ -349,7 +352,7 @@ export default function ConversationPage() {
         if (alive) setItems(all);
       })
       .catch(() => {
-        if (alive) toast.error('Không tải được nội dung giao tiếp');
+        if (alive) toast.error(txMoi.current.loiTaiGt);
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -357,16 +360,16 @@ export default function ConversationPage() {
     return () => {
       alive = false;
     };
-  }, [code]);
+  }, [code, txMoi]);
 
   return (
-    <SectionShell code={code} title="Giao tiếp" icon={<MessagesSquare size={26} className="text-neon-violet" />}>
+    <SectionShell code={code} title={tx.giaoTiep} icon={<MessagesSquare size={26} className="text-ao-nhan" />}>
       {(() => {
         const lvls = [...new Set((items ?? []).map((x) => x.level).filter(Boolean))] as string[];
         if (lvls.length < 2) return null;
         return (
           <div className="mb-4 -mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-            <Chip active={levelFilter == null} onClick={() => setLevelFilter(null)}>Tất cả cấp độ</Chip>
+            <Chip active={levelFilter == null} onClick={() => setLevelFilter(null)}>{tx.tatCaCap}</Chip>
             {lvls.map((lv) => (
               <Chip key={lv} active={levelFilter === lv} onClick={() => setLevelFilter(lv)}>{lv}</Chip>
             ))}
@@ -378,8 +381,8 @@ export default function ConversationPage() {
       ) : items.length === 0 ? (
         <EmptyState
           emoji="💬"
-          title="Chưa có mẫu câu giao tiếp"
-          hint="Các đoạn hội thoại luyện nói cho ngôn ngữ này sẽ sớm được thêm vào."
+          title={tx.chuaCoGt}
+          hint={tx.chuaCoGtMo}
         />
       ) : (
         <div className="space-y-4">
@@ -402,12 +405,12 @@ export default function ConversationPage() {
             className="fixed inset-0 z-[100] flex items-center justify-center bg-black/80 p-4"
             role="dialog"
             aria-modal="true"
-            aria-label="Xem hình"
+            aria-label={tx.xemHinh}
           >
             <button
               type="button"
               onClick={() => setLightbox(null)}
-              aria-label="Đóng"
+              aria-label={tx.dong}
               className="absolute right-4 top-4 inline-flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
             >
               <X size={20} />

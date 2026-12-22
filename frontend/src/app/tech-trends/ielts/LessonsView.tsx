@@ -15,6 +15,8 @@ import {
 } from 'lucide-react';
 import type { StageBundle } from './data/bundles';
 import ExercisePanel from './ExercisePanel';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 export default function LessonsView({
   d, speak, current, supported,
@@ -24,6 +26,7 @@ export default function LessonsView({
   current: string | null;
   supported: boolean;
 }) {
+  const tx = CHU[useTranslation().locale];
   const UNITS = d.units;
   const total = UNITS.reduce((n, u) => n + u.lessons.length, 0);
   const [unitId, setUnitId] = useState(UNITS[0].id);
@@ -74,7 +77,7 @@ export default function LessonsView({
       {hydrated && (
         <div className="mb-5">
           <div className="flex items-center justify-between text-xs text-text-secondary mb-1.5">
-            <span>Bài đã học</span>
+            <span>{tx.baiDaHoc}</span>
             <span>{doneCount}/{total}</span>
           </div>
           <div className="h-2 rounded-full bg-[var(--bg-surface-active)] overflow-hidden">
@@ -136,7 +139,7 @@ export default function LessonsView({
                 {ok
                   ? <CheckCircle2 className="w-3.5 h-3.5 text-tone-emerald shrink-0" />
                   : <Circle className="w-3.5 h-3.5 text-text-muted shrink-0" />}
-                <span className="text-[10px] font-bold text-tone-sky">Bài {l.n}</span>
+                <span className="text-[10px] font-bold text-tone-sky">{tx.bai(l.n)}</span>
               </div>
               <p className="text-xs text-text-primary leading-snug">{l.title}</p>
             </button>
@@ -148,9 +151,7 @@ export default function LessonsView({
       <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-6">
         <div className="flex items-start justify-between gap-3 flex-wrap">
           <div>
-            <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-tone-sky">
-              Bài {lesson.n}/{total}
-            </span>
+            <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-tone-sky">{tx.baiTren(lesson.n, total)}</span>
             <h3 className="text-xl font-bold text-text-primary mt-2">{lesson.title}</h3>
           </div>
           <button
@@ -163,16 +164,14 @@ export default function LessonsView({
             }`}
           >
             <CheckCircle2 className="w-4 h-4" />
-            {hydrated && done[lesson.id] ? 'Đã học' : 'Đánh dấu đã học'}
+            {hydrated && done[lesson.id] ? tx.daHoc : tx.danhDau}
           </button>
         </div>
 
         {/* Mục tiêu */}
         <div className="mt-4 rounded-xl border border-violet-500/25 bg-violet-500/10 p-4">
           <p className="flex items-center gap-2 text-tone-violet text-sm font-semibold mb-1.5">
-            <Target className="w-4 h-4" />
-            Học xong bài này bạn làm được gì
-          </p>
+            <Target className="w-4 h-4" />{tx.hocXong}</p>
           <p className="text-text-primary text-sm leading-relaxed">{lesson.goal}</p>
         </div>
 
@@ -198,7 +197,7 @@ export default function LessonsView({
                       <button
                         type="button"
                         onClick={() => speak(ex.en)}
-                        aria-label={`Nghe: ${ex.en}`}
+                        aria-label={tx.ngheTu(ex.en)}
                         className={`shrink-0 p-1.5 rounded-lg transition-all active:scale-90 ${
                           current === ex.en ? 'bg-violet-500/30 text-tone-violet' : 'text-text-muted hover:text-tone-violet'
                         }`}
@@ -213,15 +212,13 @@ export default function LessonsView({
               {b.mistake && (
                 <div className="mt-3 rounded-xl border border-rose-500/25 bg-rose-500/[0.07] p-3">
                   <p className="flex items-center gap-1.5 text-tone-rose text-xs font-semibold mb-2">
-                    <AlertTriangle className="w-3.5 h-3.5" />
-                    Lỗi người Việt hay mắc
-                  </p>
+                    <AlertTriangle className="w-3.5 h-3.5" />{tx.loiHayMac}</p>
                   <p className="text-sm text-tone-rose">
-                    <span className="text-tone-rose font-mono text-xs mr-1.5">SAI</span>
+                    <span className="text-tone-rose font-mono text-xs mr-1.5">{tx.saiHoa}</span>
                     {b.mistake.wrong}
                   </p>
                   <p className="text-sm text-tone-emerald mt-1">
-                    <span className="text-tone-emerald font-mono text-xs mr-1.5">ĐÚNG</span>
+                    <span className="text-tone-emerald font-mono text-xs mr-1.5">{tx.dungHoa}</span>
                     {b.mistake.right}
                   </p>
                   <p className="text-xs text-text-secondary mt-2 leading-relaxed">{b.mistake.why}</p>
@@ -235,9 +232,7 @@ export default function LessonsView({
         {lesson.keyWords && lesson.keyWords.length > 0 && (
           <div className="mt-5">
             <p className="flex items-center gap-2 text-sm font-semibold text-text-primary mb-2">
-              <BookMarked className="w-4 h-4 text-tone-sky" />
-              Từ cần thuộc ngay
-            </p>
+              <BookMarked className="w-4 h-4 text-tone-sky" />{tx.tuCanThuoc}</p>
             <div className="grid gap-2 sm:grid-cols-2">
               {lesson.keyWords.map((w, i) => (
                 <div key={i} className="flex items-center gap-2 rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface-hover)] px-3 py-2">
@@ -250,7 +245,7 @@ export default function LessonsView({
                     <button
                       type="button"
                       onClick={() => speak(w.en)}
-                      aria-label={`Nghe: ${w.en}`}
+                      aria-label={tx.ngheTu(w.en)}
                       className="shrink-0 p-1.5 rounded-lg text-text-muted hover:text-tone-violet transition-colors"
                     >
                       <Volume2 className="w-4 h-4" />
@@ -267,7 +262,7 @@ export default function LessonsView({
           <div className="mt-5">
             <ExercisePanel
               items={d.exercisesByLesson[lesson.id]}
-              title={`Bài tập bài ${lesson.n}`}
+              title={tx.baiTapBai(lesson.n)}
               storageKeyHint={`${d.id}:${lesson.id}`}
             />
           </div>
@@ -276,9 +271,7 @@ export default function LessonsView({
         {/* Tự luyện */}
         <div className="mt-5 rounded-xl border border-amber-500/25 bg-amber-500/[0.07] p-4">
           <p className="flex items-center gap-2 text-tone-amber text-sm font-semibold mb-2">
-            <ListChecks className="w-4 h-4" />
-            Tự luyện ngoài trang này
-          </p>
+            <ListChecks className="w-4 h-4" />{tx.tuLuyen}</p>
           <ul className="space-y-1.5">
             {lesson.practice.map((p, i) => (
               <li key={i} className="text-text-primary text-sm leading-relaxed flex gap-2">

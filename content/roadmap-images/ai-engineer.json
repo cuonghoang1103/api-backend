@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/ai-engineer/bia-2f8c88afea.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/ai-engineer/bia-2f8c88afea-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn thợ sáng sủa có cánh tay robot nhỏ đang đặt một mảnh ghép gỗ vào bộ xếp hình, một bàn tay người giữ khung bên cạnh.",
+   "en": "A bright workbench where a small robot arm places a wooden puzzle piece while a human hand steadies the frame."
+  },
+  "chuThich": {
+   "vi": "Mô hình làm nhanh từng mảnh, con người giữ khung và chịu trách nhiệm. Kỹ sư AI ghép hai phần đó thành sản phẩm dùng được.",
+   "en": "The model places pieces fast, a person holds the frame and answers for it. AI engineers join both into something usable."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn thợ sáng sủa có cánh tay robot nhỏ đang đặt một mảnh ghép gỗ vào bộ xếp hình, một bàn tay người giữ khung bên cạnh.\nVật chính: cánh tay robot nhỏ đặt mảnh ghép. Chỉ một điểm nhấn màu đỏ ở mảnh ghép đang được đặt.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6718a4542f"
+ }
+}

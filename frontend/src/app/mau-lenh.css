@@ -1,0 +1,81 @@
+/* Màu nghĩa của lệnh, log, mã (mục 4b, 22/12/2026). Tám màu, mỗi màu MỘT nghĩa trên cả trang; máy chủ gắn lớp sẵn
+   (src/services/course/toMau). Đổi mã màu thì chạy frontend/src/lib/mauLenh.test.ts: mọi cặp chữ/nền phải đạt 4,5. */
+:root {
+  --mau-lenh: #00706a;   /* lệnh, chương trình */
+  --mau-co: #7a35c4;     /* cờ, tên trường, cách làm */
+  --mau-giatri: #7a5c00; /* chuỗi, con số, giá trị */
+  --mau-noi: #1560bd;    /* đường dẫn, địa chỉ, dịch vụ, ổ đĩa */
+  --mau-ai: #9a4a00;     /* người, tiến trình */
+  --mau-loi: #b3261e;    /* hỏng, bị từ chối */
+  --mau-duoc: #0d7a4e;   /* được */
+  --mau-phu: #565b6a;    /* giờ, cổng, chú thích */
+}
+/* Khối mã nền tối ở CẢ HAI giao diện ⇒ dùng bảng màu nền tối. */
+html.theme-dark,
+.rich-content pre,
+.mau-nen-toi {
+  --mau-lenh: #63d3c4;
+  --mau-co: #cba6ff;
+  --mau-giatri: #e7d28a;
+  --mau-noi: #7fbaff;
+  --mau-ai: #ffb169;
+  --mau-loi: #ff9185;
+  --mau-duoc: #5fcf9b;
+  --mau-phu: #8f95a6;
+}
+.mau-lenh { color: var(--mau-lenh); }
+.mau-co { color: var(--mau-co); }
+.mau-giatri { color: var(--mau-giatri); }
+.mau-noi { color: var(--mau-noi); }
+.mau-ai { color: var(--mau-ai); }
+.mau-loi { color: var(--mau-loi); }
+.mau-duoc { color: var(--mau-duoc); }
+.mau-phu { color: var(--mau-phu); }
+
+/* Màu cũ người soạn gắn tay (tok-*) nhường cho màu nghĩa ở khối máy chủ đã tô. */
+.rich-content pre.mau-xong [class^='tok-'] { color: inherit; font-style: inherit; }
+
+/* Kết quả terminal nhiều dòng: trước 22/12/2026 thiếu dòng này nên cả log dồn thành một đoạn văn (sổ lỗi OUTDONG2212). */
+.rich-content .out { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* Phiên terminal: thanh nhãn (Terminal, mongosh, SQL…) + nút chép như khối mã. */
+.rich-content .out.khoi-code { position: relative; padding-top: 2.75rem; }
+.rich-content .out .khoi-code-thanh {
+  position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.25rem 0.6rem 0.25rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); white-space: nowrap;
+}
+.rich-content .out .khoi-code-ngonngu { font-size: 0.72rem; line-height: 1.4; letter-spacing: 0.04em; color: var(--mau-phu); user-select: none; }
+.rich-content .out .khoi-code-chep {
+  margin-left: auto;
+  font: 500 0.75rem/1rem var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
+  padding: 0.3rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+/* LỆNH người gõ khác KẾT QUẢ máy in ra: dải nền, vạch trái, chữ đậm hơn. Dấu nhắc mờ và không chép theo. */
+.rich-content .mau-dl {
+  display: block; margin: 0 -0.5rem; padding: 0.1rem 0.5rem 0.1rem calc(0.5rem - 3px);
+  border-left: 3px solid var(--mau-lenh); border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--mau-lenh) 9%, transparent); color: var(--text-primary); font-weight: 500;
+}
+.rich-content pre .mau-dl { color: #eceef4; }
+/* Phiên gõ lệnh trong khối mã: xuống dòng như .out, không thì khung lệnh cụt giữa chừng trên điện thoại. */
+.rich-content pre.mau-xong[class*=' vo-'] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rich-content pre.mau-xong[class*=' vo-'] code { white-space: inherit; }
+.rich-content .mau-dl:not(:first-child) { margin-top: 0.35rem; }
+.rich-content .mau-dl:not(:last-child) { margin-bottom: 0.35rem; }
+.mau-nhac { user-select: none; -webkit-user-select: none; font-weight: 400; }
+/* Lệnh một dòng quá dài: xuống dòng ở ; && | khi hiển thị. Chữ của lệnh không đổi, chép ra vẫn là một dòng. */
+.mau-xuong::after { content: '\A\00a0\00a0'; white-space: pre; }
+
+.rich-content .mau-chu-giai { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0.45rem 0 1.15rem; line-height: 1.5; }
+.rich-content .mau-chu-giai span { font-size: 0.8125rem; }
+.rich-content .mau-chu-giai > .ml-vi,
+.rich-content .mau-chu-giai > .ml-en { flex-wrap: wrap; gap: 2px 14px; }
+.rich-content[data-ml='vi'] .mau-chu-giai > .ml-vi,
+.rich-content[data-ml='en'] .mau-chu-giai > .ml-en { display: flex; }
+.rich-content .out:has(+ .mau-chu-giai),
+.rich-content pre:has(+ .mau-chu-giai) { margin-bottom: 0; }

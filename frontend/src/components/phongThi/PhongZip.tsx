@@ -155,7 +155,7 @@ function SauNop({ d, L, chon, setChon, tam, luuTuCham, dangLuu, chamMay, dangCha
       <div><h2>{d.attempt.score == null ? t('Đã nộp, chưa chấm', 'Submitted, not marked yet') : d.attempt.passed ? t('Đạt', 'Passed') : t('Chưa đạt', 'Not passed')}</h2>
         {d.nop && <p className={g.mo} style={{ overflowWrap: 'anywhere' }}>{d.nop.tenTep}, {(d.nop.kichThuoc / 1024).toFixed(0)} KB, {t(`${d.nop.soTep} tệp mã`, dem(d.nop.soTep, 'source file'))}</p>}
         <p style={{ marginTop: 10 }}><Link className={g.phu} href={`/exam/attempt/${luot}`}>{t('Xem đề và đáp án mẫu', 'Paper and model answer')}</Link></p></div>
-      <div><div className={z.so} style={{ color: d.attempt.score == null ? undefined : d.attempt.passed ? 'var(--ok)' : 'var(--cam)' }}>{d.attempt.score == null ? '…' : diem1(d.attempt.score, L)}<small> / {p.thangDiem}</small></div>
+      <div><div className={z.so} style={{ color: d.attempt.score == null ? undefined : d.attempt.passed ? 'var(--ok)' : 'var(--cam)' }}>{d.attempt.score == null ? '–' : diem1(d.attempt.score, L)}<small> / {p.thangDiem}</small></div>
         <p className={g.mo}>{d.attempt.score == null ? t('Tự chấm ở dưới để có điểm', 'Mark it below to get a score') : d.attempt.gradingMode === 'AUTO' ? t('Điểm máy chấm', 'Grader score') : t('Điểm tự chấm', 'Self-check score')}</p></div>
     </div></section>
 

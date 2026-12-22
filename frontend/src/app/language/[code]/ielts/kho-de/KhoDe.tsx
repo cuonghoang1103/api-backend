@@ -24,6 +24,9 @@ import {
   layDanhMucNoi, layDanhMucViet, layDeViet, layThe,
   type DanhMucNoi, type DanhMucViet, type DeVietKho, type SoSanh78, type LoiNguoiViet, type TheNoiKho,
 } from './khoApi';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
+import { chuLuc } from '../../../chuLuc';
 
 type Tab = 'noi' | 't1' | 't2';
 const TAB: { id: Tab; ten: string }[] = [{ id: 'noi', ten: '🎙️ Speaking' }, { id: 't1', ten: '📊 Writing Task 1' }, { id: 't2', ten: '✍️ Writing Task 2' }];
@@ -31,6 +34,7 @@ const the = 'rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface
 const demTu = (s: string) => (s.trim() ? s.trim().split(/\s+/).length : 0);
 
 export default function KhoDe() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [tab, setTab] = useState<Tab>('noi');
   const [id, setId] = useState<string | null>(null);
   const [noi, setNoi] = useState<DanhMucNoi | null>(null);
@@ -43,8 +47,8 @@ export default function KhoDe() {
     const t = q.get('tab');
     if (t === 't1' || t === 't2' || t === 'noi') setTab(t);
     setId(q.get('id'));
-    layDanhMucNoi().then(setNoi).catch(() => setLoi('Không tải được kho đề — thử lại sau.'));
-    layDanhMucViet().then(setViet).catch(() => setLoi('Không tải được kho đề — thử lại sau.'));
+    layDanhMucNoi().then(setNoi).catch(() => setLoi(chuLuc(CHU).loiTai));
+    layDanhMucViet().then(setViet).catch(() => setLoi(chuLuc(CHU).loiTai));
   }, []);
 
   const chon = (t: Tab, i: string | null) => {
@@ -56,21 +60,18 @@ export default function KhoDe() {
   const nhom = useMemo(() => {
     const k = loc.trim().toLowerCase();
     const khop = (s: string) => !k || s.toLowerCase().includes(k);
-    if (tab === 'noi') return (noi?.nhom ?? []).map((g) => ({ ...g, items: g.items.filter((x) => khop(`${x.cueCard} ${x.tenVi}`)).map((x) => ({ id: x.id, dau: x.cueCard, phu: x.tenVi })) }));
+    if (tab === 'noi') return (noi?.nhom ?? []).map((g) => ({ ...g, items: g.items.filter((x) => khop(`${x.cueCard} ${x.tenVi}`)).map((x) => ({ id: x.id, dau: x.cueCard, phu: lg === 'en' ? x.ten : x.tenVi })) }));
     return ((tab === 't1' ? viet?.task1 : viet?.task2) ?? []).map((g) => ({ ...g, items: g.items.filter((x) => khop(`${x.ten} ${x.cauHoi} ${x.chuDe}`)).map((x) => ({ id: x.id, dau: x.ten, phu: x.cauHoi })) }));
-  }, [tab, noi, viet, loc]);
+  }, [tab, noi, viet, loc, lg]);
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-6 text-text-primary">
       <NutDoiNgonNgu lop="mb-4 inline-flex min-h-[44px] items-center rounded border border-current px-3 text-sm font-semibold" />
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h1 className="text-2xl font-bold">Kho đề IELTS Speaking + Writing</h1>
-        <Link href="/language/en/ielts" className="text-sm underline text-text-secondary">← Khoá IELTS</Link>
+        <h1 className="text-2xl font-bold">{tx.tieuDe}</h1>
+        <Link href="/language/en/ielts" className="text-sm underline text-text-secondary">{tx.veKhoa}</Link>
       </div>
-      <p className="mb-4 text-sm text-text-secondary">
-        Đích band 8.0 Academic. Mỗi đề có bài mẫu band 7 và band 8 kèm phân tích vì sao khác nhau theo 4 tiêu chí. Tự làm trước, rồi mới mở bài mẫu.
-        Đề tự soạn theo các dạng chủ đề hay gặp — không chép đề thật; số liệu Task 1 là số tự đặt.
-      </p>
+      <p className="mb-4 text-sm text-text-secondary">{tx.gioiThieu}{lg === 'en' && ` ${tx.giaiThichVi}`}</p>
       <div className="mb-4 flex flex-wrap gap-2">
         {TAB.map((t) => {
           const n = t.id === 'noi' ? noi?.tong : (t.id === 't1' ? viet?.task1 : viet?.task2)?.reduce((a, g) => a + g.items.length, 0);
@@ -85,12 +86,12 @@ export default function KhoDe() {
       {loi && <p className="text-red-500">{loi}</p>}
       {id ? (tab === 'noi' ? <ChiTietNoi id={id} veDs={() => chon(tab, null)} /> : <ChiTietViet id={id} veDs={() => chon(tab, null)} />) : (
         <>
-          <input value={loc} onChange={(e) => setLoc(e.target.value)} placeholder="Lọc theo chủ đề (vd. travel, technology, family)…"
+          <input value={loc} onChange={(e) => setLoc(e.target.value)} placeholder={tx.locChuDe}
             className="mb-4 w-full rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] px-3 py-2 text-sm" />
-          {!noi && !viet && !loi && <p className="text-text-secondary">Đang tải…</p>}
+          {!noi && !viet && !loi && <p className="text-text-secondary">{tx.dangTai}</p>}
           {nhom.filter((g) => g.items.length).map((g) => (
             <section key={g.id} className="mb-6">
-              <h2 className="mb-2 text-lg font-semibold">{g.ten} <span className="text-sm font-normal text-text-secondary">({g.items.length})</span></h2>
+              <h2 className="mb-2 text-lg font-semibold">{tx.nhom[g.id] ?? g.ten} <span className="text-sm font-normal text-text-secondary">({g.items.length})</span></h2>
               <div className="grid gap-2 sm:grid-cols-2">
                 {g.items.map((x) => (
                   <button key={x.id} type="button" onClick={() => chon(tab, x.id)} className={`${the} text-left hover:border-sky-500`}>
@@ -101,7 +102,7 @@ export default function KhoDe() {
               </div>
             </section>
           ))}
-          {(noi || viet) && !nhom.some((g) => g.items.length) && <p className="text-text-secondary">Chưa có đề nào ở mục này.</p>}
+          {(noi || viet) && !nhom.some((g) => g.items.length) && <p className="text-text-secondary">{tx.trong}</p>}
         </>
       )}
     </div>
@@ -109,10 +110,11 @@ export default function KhoDe() {
 }
 
 function BangSoSanh({ ds }: { ds: SoSanh78[] }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <div className="overflow-x-auto">
       <table className="w-full border-collapse text-sm">
-        <thead><tr><th className="w-16 border-b border-[var(--border-light)] p-2 text-left">Tiêu chí</th><th className="border-b border-[var(--border-light)] p-2 text-left">Band 7</th><th className="border-b border-[var(--border-light)] p-2 text-left">Band 8</th></tr></thead>
+        <thead><tr><th className="w-16 border-b border-[var(--border-light)] p-2 text-left">{tx.tieuChi}</th><th className="border-b border-[var(--border-light)] p-2 text-left">Band 7</th><th className="border-b border-[var(--border-light)] p-2 text-left">Band 8</th></tr></thead>
         <tbody>{ds.map((x) => (
           <tr key={x.tieuChi} className="align-top"><td className="border-b border-[var(--border-light)] p-2 font-semibold">{x.tieuChi}</td>
             <td className="border-b border-[var(--border-light)] p-2"><ChuDam t={x.band7} /></td><td className="border-b border-[var(--border-light)] p-2"><ChuDam t={x.band8} /></td></tr>
@@ -131,9 +133,10 @@ function DsLoi({ ds }: { ds: LoiNguoiViet[] }) {
 }
 
 function BaiMau({ band, s, phanTich }: { band: string; s: string; phanTich: string[] }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <div className={`${the} mt-2`}>
-      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-sky-600">{band} · {demTu(s)} từ</div>
+      <div className="mb-2 text-xs font-semibold uppercase tracking-wide text-sky-600">{tx.bandTu(band, demTu(s))}</div>
       <div className="whitespace-pre-line text-[15px] leading-relaxed">{s}</div>
       <ul className="mt-3 space-y-1.5 border-t border-[var(--border-light)] pt-3 text-sm text-text-secondary">{phanTich.map((p, i) => <li key={i}><ChuDam t={p} /></li>)}</ul>
     </div>
@@ -149,31 +152,32 @@ function ChonBand({ bands, chon, dat }: { bands: string[]; chon: number; dat: (i
 }
 
 function ChiTietNoi({ id, veDs }: { id: string; veDs: () => void }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [t, setT] = useState<TheNoiKho | null>(null);
   const [loi, setLoi] = useState('');
   const [xemMau, setXemMau] = useState(false);
   const [band, setBand] = useState(1);
   const [thi, setThi] = useState(false);
   const [kq, setKq] = useState<KetQuaNoi | null>(null);
-  useEffect(() => { layThe(id).then(setT).catch(() => setLoi('Không tìm thấy thẻ đề này.')); }, [id]);
-  if (loi) return <p className="text-red-500">{loi} <button type="button" className="underline" onClick={veDs}>Về danh sách</button></p>;
-  if (!t) return <p className="text-text-secondary">Đang tải…</p>;
+  useEffect(() => { layThe(id).then(setT).catch(() => setLoi(chuLuc(CHU).khongThayThe)); }, [id]);
+  if (loi) return <p className="text-red-500">{loi} <button type="button" className="underline" onClick={veDs}>{tx.veDs}</button></p>;
+  if (!t) return <p className="text-text-secondary">{tx.dangTai}</p>;
   if (thi) {
-    const de: DeNoi = { id: t.id, kyNang: 'noi', ten: `Kho đề Nói · ${t.ten}`, boDe: 'Kho đề', capDo: 'Band 7.0 → 8.0', moTa: t.moTa, phut: 13, part1: t.part1, part2: t.part2, part3: t.part3, mau: t.mau };
+    const de: DeNoi = { id: t.id, kyNang: 'noi', ten: tx.tenKhoNoi(t.ten), boDe: tx.khoDe, capDo: 'Band 7.0 → 8.0', moTa: t.moTa, phut: 13, part1: t.part1, part2: t.part2, part3: t.part3, mau: t.mau };
     return <PhongNoi de={de} cheDo="luyen" onXong={(k) => { setKq(k); setThi(false); }} />;
   }
   const p2 = t.mau.filter((m) => m.part === 2).sort((a, b) => a.band.localeCompare(b.band));
   const khac = t.mau.filter((m) => m.part !== 2);
   return (
     <div className="space-y-5">
-      <button type="button" onClick={veDs} className="text-sm underline text-text-secondary">← Danh sách thẻ</button>
+      <button type="button" onClick={veDs} className="text-sm underline text-text-secondary">{tx.dsThe}</button>
       <div className={the}>
-        <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Part 2 · Cue card · {t.tenVi}</div>
+        <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Part 2 · Cue card · {lg === 'en' ? t.ten : t.tenVi}</div>
         <div className="mt-2 whitespace-pre-line text-[15px] font-medium leading-relaxed">{t.part2.cueCard}</div>
         <div className="mt-3 flex flex-wrap gap-2">
-          <button type="button" onClick={() => setThi(true)} className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white">🎙️ Luyện với giám khảo AI (Part 1–2–3)</button>
+          <button type="button" onClick={() => setThi(true)} className="rounded-lg bg-sky-600 px-4 py-2 text-sm font-semibold text-white">{tx.luyenAi}</button>
         </div>
-        {kq && <p className="mt-3 text-sm">Lần luyện vừa rồi: <b>band {kq.band.toFixed(1)}</b> (FC {kq.tieuChi.fc} · LR {kq.tieuChi.lr} · GRA {kq.tieuChi.gra} · P {kq.tieuChi.p}). {kq.nhanXet}</p>}
+        {kq && <p className="mt-3 text-sm">{tx.lanVuaRoi}{' '}<b>band {kq.band.toFixed(1)}</b> (FC {kq.tieuChi.fc} · LR {kq.tieuChi.lr} · GRA {kq.tieuChi.gra} · P {kq.tieuChi.p}). {kq.nhanXet}</p>}
       </div>
       <div className="grid gap-4 md:grid-cols-2">
         {[{ ten: 'Part 1', ds: t.part1 }, { ten: 'Part 3', ds: t.part3 }].map((p) => (
@@ -184,37 +188,36 @@ function ChiTietNoi({ id, veDs }: { id: string; veDs: () => void }) {
         ))}
       </div>
       <div className={the}>
-        <h3 className="mb-2 font-semibold">Mẹo dựng bài Part 2</h3>
+        <h3 className="mb-2 font-semibold">{tx.meoP2}</h3>
         <ul className="ml-5 list-disc space-y-1 text-sm">{t.part2.goiY.map((g, i) => <li key={i}><ChuDam t={g} /></li>)}</ul>
-        <div className="mt-2 text-sm text-text-secondary">Câu hỏi chốt: {t.part2.cauChot.join(' · ')}</div>
+        <div className="mt-2 text-sm text-text-secondary">{tx.cauChot(t.part2.cauChot.join(' · '))}</div>
       </div>
       {!xemMau ? (
-        <button type="button" onClick={() => setXemMau(true)} className="w-full rounded-xl border border-dashed border-sky-500 py-3 text-sm font-semibold text-sky-600">
-          Đã tự nói thử? Mở bài mẫu band 7 & 8 + phân tích
-        </button>
+        <button type="button" onClick={() => setXemMau(true)} className="w-full rounded-xl border border-dashed border-sky-500 py-3 text-sm font-semibold text-sky-600">{tx.moMauNoi}</button>
       ) : (
         <>
           <section>
-            <div className="mb-1 flex items-center justify-between"><h3 className="font-semibold">Bài mẫu Part 2</h3><ChonBand bands={p2.map((m) => m.band)} chon={band} dat={setBand} /></div>
+            <div className="mb-1 flex items-center justify-between"><h3 className="font-semibold">{tx.mauP2}</h3><ChonBand bands={p2.map((m) => m.band)} chon={band} dat={setBand} /></div>
             {p2[band] && <BaiMau band={p2[band]!.band} s={p2[band]!.s} phanTich={p2[band]!.phanTich} />}
           </section>
-          <section className={the}><h3 className="mb-2 font-semibold">Vì sao bài 7 là 7, bài 8 là 8</h3><BangSoSanh ds={t.soSanh78} /></section>
+          <section className={the}><h3 className="mb-2 font-semibold">{tx.viSao}</h3><BangSoSanh ds={t.soSanh78} /></section>
           <section>
-            <h3 className="font-semibold">Bài mẫu Part 1 & Part 3</h3>
+            <h3 className="font-semibold">{tx.mauP13}</h3>
             {khac.map((m) => (<div key={m.cau} className="mt-3"><div className="text-sm font-medium">Part {m.part}: {m.cau}</div><BaiMau band={m.band} s={m.s} phanTich={m.phanTich} /></div>))}
           </section>
         </>
       )}
       <section className={the}>
-        <h3 className="mb-2 font-semibold">Từ & cụm nâng band</h3>
+        <h3 className="mb-2 font-semibold">{tx.cumTu}</h3>
         <ul className="space-y-1.5 text-sm">{t.tuNangBand.map((x) => <li key={x.en}><b>{x.en}</b> — {x.vi}<div className="italic text-text-secondary">{x.viDu}</div></li>)}</ul>
       </section>
-      <section className={the}><h3 className="mb-2 font-semibold">Lỗi người Việt hay mắc</h3><DsLoi ds={t.loiNguoiViet} /></section>
+      <section className={the}><h3 className="mb-2 font-semibold">{tx.loiHayMac}</h3><DsLoi ds={t.loiNguoiViet} /></section>
     </div>
   );
 }
 
 function ChiTietViet({ id, veDs }: { id: string; veDs: () => void }) {
+  const tx = CHU[useTranslation().locale];
   const [d, setD] = useState<DeVietKho | null>(null);
   const [loi, setLoi] = useState('');
   const [xemMau, setXemMau] = useState(false);
@@ -223,10 +226,10 @@ function ChiTietViet({ id, veDs }: { id: string; veDs: () => void }) {
   const [bai, setBai] = useState('');
   const [cham, setCham] = useState<{ dang: boolean; giay: number; kq: KetQuaViet | null; tb: string }>({ dang: false, giay: 0, kq: null, tb: '' });
   useEffect(() => {
-    layDeViet(id).then((x) => { setD(x); try { setBai(localStorage.getItem(`kho-ielts-bai-${x.id}`) ?? ''); } catch { /* bỏ qua */ } }).catch(() => setLoi('Không tìm thấy đề này.'));
+    layDeViet(id).then((x) => { setD(x); try { setBai(localStorage.getItem(`kho-ielts-bai-${x.id}`) ?? ''); } catch { /* bỏ qua */ } }).catch(() => setLoi(chuLuc(CHU).khongThayDe));
   }, [id]);
-  if (loi) return <p className="text-red-500">{loi} <button type="button" className="underline" onClick={veDs}>Về danh sách</button></p>;
-  if (!d) return <p className="text-text-secondary">Đang tải…</p>;
+  if (loi) return <p className="text-red-500">{loi} <button type="button" className="underline" onClick={veDs}>{tx.veDs}</button></p>;
+  if (!d) return <p className="text-text-secondary">{tx.dangTai}</p>;
   const min = d.task === 1 ? 150 : 250;
   const n = demTu(bai);
   const luu = (v: string) => { setBai(v); try { localStorage.setItem(`kho-ielts-bai-${d.id}`, v); } catch { /* đầy bộ nhớ */ } };
@@ -234,62 +237,60 @@ function ChiTietViet({ id, veDs }: { id: string; veDs: () => void }) {
     setCham({ dang: true, giay: 0, kq: null, tb: '' });
     try {
       const r = await thiChamViet({ bai, de: d.de, task: d.task, moTaHinh: d.moTaSo }, (giay) => setCham((c) => ({ ...c, giay })));
-      setCham({ dang: false, giay: 0, kq: r.ketQua, tb: r.ketQua ? '' : (r.thongBao || 'Chưa chấm được — thử lại sau.') });
+      setCham({ dang: false, giay: 0, kq: r.ketQua, tb: r.ketQua ? '' : (r.thongBao || tx.loiCham) });
     } catch (e) {
       const st = (e as { response?: { status?: number } })?.response?.status;
-      setCham({ dang: false, giay: 0, kq: null, tb: st === 401 ? 'Đăng nhập để AI chấm bài.' : 'Chưa chấm được — thử lại sau.' });
+      setCham({ dang: false, giay: 0, kq: null, tb: st === 401 ? tx.canDangNhap : tx.loiCham });
     }
   };
   const mau = [...d.mau].sort((a, b) => a.band.localeCompare(b.band));
   return (
     <div className="space-y-5">
-      <button type="button" onClick={veDs} className="text-sm underline text-text-secondary">← Danh sách đề</button>
+      <button type="button" onClick={veDs} className="text-sm underline text-text-secondary">{tx.dsDe}</button>
       <div className={the}>
-        <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">Task {d.task} · {d.dang} · {d.chuDe} · {d.task === 1 ? '20' : '40'} phút</div>
+        <div className="text-xs font-semibold uppercase tracking-wide text-text-secondary">{tx.dongDe(d.task, d.dang, d.chuDe, d.task === 1 ? '20' : '40')}</div>
         <div className="mt-2 whitespace-pre-line text-[15px] leading-relaxed">{d.de}</div>
-        <button type="button" onClick={() => setXemVi((v) => !v)} className="mt-2 text-xs underline text-text-secondary">{xemVi ? 'Ẩn' : 'Xem'} bản dịch</button>
+        <button type="button" onClick={() => setXemVi((v) => !v)} className="mt-2 text-xs underline text-text-secondary">{xemVi ? tx.an : tx.xem}{' '}{tx.banDich}</button>
         {xemVi && <p className="mt-1 text-sm text-text-secondary">{d.deVi}</p>}
       </div>
       {d.figure && <FigureView figure={d.figure} />}
       {d.figure2 && <FigureView figure={d.figure2} />}
       <div className={the}>
-        <h3 className="mb-2 font-semibold">Tự viết</h3>
+        <h3 className="mb-2 font-semibold">{tx.tuViet}</h3>
         <textarea value={bai} onChange={(e) => luu(e.target.value)} rows={12} spellCheck={false}
-          className="w-full rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] p-3 text-[15px] leading-relaxed" placeholder={`Viết ít nhất ${min} từ…`} />
+          className="w-full rounded-lg border border-[var(--border-light)] bg-[var(--bg-surface)] p-3 text-[15px] leading-relaxed" placeholder={tx.vietItNhat(min)} />
         <div className="mt-2 flex flex-wrap items-center gap-3 text-sm">
-          <span className={n < min ? 'text-red-500' : 'text-emerald-600'}>{n} / {min} từ</span>
+          <span className={n < min ? 'text-red-500' : 'text-emerald-600'}>{tx.demTu(n, min)}</span>
           <button type="button" disabled={cham.dang || n < 50} onClick={goiCham} className="rounded-lg bg-sky-600 px-4 py-1.5 font-semibold text-white disabled:opacity-50">
-            {cham.dang ? `AI đang chấm… ${cham.giay}s` : 'AI chấm theo 4 tiêu chí'}
+            {cham.dang ? tx.dangCham(cham.giay) : tx.chamAi}
           </button>
           {cham.tb && <span className="text-red-500">{cham.tb}</span>}
         </div>
         {cham.kq && (
           <div className="mt-3 space-y-2 text-sm">
             <div><b>Band {cham.kq.band.toFixed(1)}</b> — {cham.kq.nhanXet}</div>
-            <ul className="space-y-1">{cham.kq.tieuChi.map((x) => <li key={x.ma}><b>{x.ten}: {x.band.toFixed(1)}</b> — {x.manh} <span className="text-text-secondary">Sửa: {x.sua}</span></li>)}</ul>
+            <ul className="space-y-1">{cham.kq.tieuChi.map((x) => <li key={x.ma}><b>{x.ten}: {x.band.toFixed(1)}</b> — {x.manh} <span className="text-text-secondary">{tx.sua(x.sua)}</span></li>)}</ul>
           </div>
         )}
       </div>
       <div className={the}>
-        <h3 className="mb-2 font-semibold">Dàn ý</h3>
+        <h3 className="mb-2 font-semibold">{tx.danY}</h3>
         <ol className="ml-5 list-decimal space-y-1 text-sm">{d.danY.map((x) => <li key={x.phan}><b>{x.phan}</b>: <ChuDam t={x.y} /></li>)}</ol>
-        <h3 className="mb-1 mt-3 font-semibold">Từ vựng chủ đề</h3>
+        <h3 className="mb-1 mt-3 font-semibold">{tx.tuVungChuDe}</h3>
         <ul className="grid gap-1 text-sm sm:grid-cols-2">{d.tuVung.map((x) => <li key={x.en}><b>{x.en}</b> — {x.vi}</li>)}</ul>
       </div>
       {!xemMau ? (
-        <button type="button" onClick={() => setXemMau(true)} className="w-full rounded-xl border border-dashed border-sky-500 py-3 text-sm font-semibold text-sky-600">
-          Đã viết xong? Mở bài mẫu band 7 & 8 + nhận xét
-        </button>
+        <button type="button" onClick={() => setXemMau(true)} className="w-full rounded-xl border border-dashed border-sky-500 py-3 text-sm font-semibold text-sky-600">{tx.moMauViet}</button>
       ) : (
         <>
           <section>
-            <div className="mb-1 flex items-center justify-between"><h3 className="font-semibold">Bài mẫu</h3><ChonBand bands={mau.map((m) => m.band)} chon={band} dat={setBand} /></div>
+            <div className="mb-1 flex items-center justify-between"><h3 className="font-semibold">{tx.baiMau}</h3><ChonBand bands={mau.map((m) => m.band)} chon={band} dat={setBand} /></div>
             {mau[band] && <BaiMau band={mau[band]!.band} s={mau[band]!.s} phanTich={mau[band]!.nhanXet} />}
           </section>
-          <section className={the}><h3 className="mb-2 font-semibold">Vì sao bài 7 là 7, bài 8 là 8</h3><BangSoSanh ds={d.soSanh78} /></section>
+          <section className={the}><h3 className="mb-2 font-semibold">{tx.viSao}</h3><BangSoSanh ds={d.soSanh78} /></section>
         </>
       )}
-      <section className={the}><h3 className="mb-2 font-semibold">Lỗi người Việt hay mắc</h3><DsLoi ds={d.loiNguoiViet} /></section>
+      <section className={the}><h3 className="mb-2 font-semibold">{tx.loiHayMac}</h3><DsLoi ds={d.loiNguoiViet} /></section>
     </div>
   );
 }

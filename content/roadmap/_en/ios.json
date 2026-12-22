@@ -1,0 +1,812 @@
+{
+ "_": {
+  "ten": "iOS",
+  "moTa": "The full iOS path: choosing a language (Swift), core programming, version control, Xcode, UIKit, SwiftUI, architecture (MVVM, VIPER), reactive programming (Combine), persistence, networking, concurrency, dependency managers, frameworks and accessibility, testing, code quality, CI/CD and App Store release."
+ },
+ "_chang": {
+  "Chọn ngôn ngữ": {
+   "ten": "Choosing a Language",
+   "tenNgan": "Choosing a Language"
+  },
+  "Nền tảng lập trình": {
+   "ten": "Programming Foundations",
+   "tenNgan": "Programming Foundations"
+  },
+  "Version Control & Xcode": {
+   "ten": "Version Control & Xcode",
+   "tenNgan": "Version Control & Xcode"
+  },
+  "UIKit & SwiftUI": {
+   "ten": "UIKit & SwiftUI",
+   "tenNgan": "UIKit & SwiftUI"
+  },
+  "Kiến trúc": {
+   "ten": "Architecture",
+   "tenNgan": "Architecture"
+  },
+  "Reactive Programming": {
+   "ten": "Reactive Programming",
+   "tenNgan": "Reactive Programming"
+  },
+  "Data Persistence": {
+   "ten": "Data Persistence",
+   "tenNgan": "Data Persistence"
+  },
+  "Networking": {
+   "ten": "Networking",
+   "tenNgan": "Networking"
+  },
+  "Dependency Manager": {
+   "ten": "Dependency Manager",
+   "tenNgan": "Dependency Manager"
+  },
+  "Framework & Accessibility": {
+   "ten": "Framework & Accessibility",
+   "tenNgan": "Framework & Accessibility"
+  },
+  "Testing, Code Quality & Debug": {
+   "ten": "Testing, Code Quality & Debug",
+   "tenNgan": "Testing & Code Quality"
+  },
+  "CI/CD & Phát hành": {
+   "ten": "CI/CD & Release",
+   "tenNgan": "CI/CD & Release"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Chọn ngôn ngữ › Swift (khuyến nghị)": {
+  "ten": "Swift (Recommended)",
+  "moTa": "Apple's modern official language, with optionals, structs and protocol-oriented programming."
+ },
+ "Chọn ngôn ngữ › Objective-C": {
+  "ten": "Objective-C",
+  "moTa": "The older language. You still find it in long-lived codebases, and it interoperates with Swift."
+ },
+ "Chọn ngôn ngữ › Lịch sử Swift và vì sao nên chọn Swift": {
+  "ten": "The History of Swift and Why Choose It",
+  "moTa": "Apple introduced Swift in 2014 to replace Objective-C, aiming to be safer, faster and easier to read. Understanding why it was created helps you judge Swift's role in the iOS ecosystem."
+ },
+ "Chọn ngôn ngữ › Objective-C cơ bản": {
+  "ten": "Objective-C Basics",
+  "moTa": "Objective-C was the iOS foundation language before Swift and is still in many older codebases. Mastering the basic syntax, interface and implementation declarations, properties, categories and message passing lets you read and maintain legacy code."
+ },
+ "Chọn ngôn ngữ › Tương tác Swift và Objective-C": {
+  "ten": "Swift and Objective-C Interoperability",
+  "moTa": "Swift and Objective-C can be used together in one project through a bridging header and export with @objc. Knowing how to call Swift code from Objective-C and the reverse is a necessary skill in mixed codebases."
+ },
+ "Chọn ngôn ngữ › Tổng quan các ngôn ngữ lập trình iOS": {
+  "ten": "Overview of iOS Programming Languages",
+  "moTa": "Learn the characteristics of Swift (official, modern) and Objective-C (legacy, C-compatible). Decide which language fits based on project requirements and the job market."
+ },
+ "Chọn ngôn ngữ › Architectural Patterns": {
+  "ten": "Architectural Patterns",
+  "moTa": "Architectures split code into clear layers that make it easier to test, extend and maintain. Understand the basic differences between the groups: separating data flow (MVC/MVP), binding (MVVM), coordinating (MVVM-C), layered (VIPER) and unidirectional (TCA)."
+ },
+ "Chọn ngôn ngữ › MVVM-C (Coordinators)": {
+  "ten": "MVVM-C (Coordinators)",
+  "moTa": "A Coordinator manages navigation flow (push, present, pop) instead of a ViewController creating the next screen itself. The ViewController only handles UI and the Coordinator handles the navigation flow, which makes ViewControllers reusable and navigation testable in isolation."
+ },
+ "Chọn ngôn ngữ › Lịch sử và vì sao chọn Swift": {
+  "ten": "History and Why Choose Swift",
+  "moTa": "Learn why Apple created Swift in 2014 and the context of Swift replacing Objective-C, so you understand the direction of the language."
+ },
+ "Chọn ngôn ngữ › Lợi thế của Swift so với Objective-C": {
+  "ten": "Swift's Advantages Over Objective-C",
+  "moTa": "Swift is more type-safe, avoids many common Objective-C runtime errors, and has shorter, more readable syntax for new projects."
+ },
+ "Chọn ngôn ngữ › Cú pháp cơ bản của Swift": {
+  "ten": "Basic Swift Syntax",
+  "moTa": "Master the foundation of Swift syntax: declaring variables, functions, control structures and basic data types, so you can write your first Swift program."
+ },
+ "Chọn ngôn ngữ › Pick a Language": {
+  "ten": "Pick a Language",
+  "moTa": "Choose Swift when you start a brand-new project. Choose Objective-C when you must maintain an old codebase (before 2014), integrate legacy C/C++ libraries, or work with some low-level Apple APIs that do not yet have a full Swift wrapper."
+ },
+ "Chọn ngôn ngữ › Thực hành chặng: Chọn ngôn ngữ": {
+  "ten": "Stage Practice: Choosing a Language",
+  "moTa": "You can do the main work of the \"Choosing a Language\" stage on your own."
+ },
+ "Chọn ngôn ngữ › Kiểm tra chặng: Chọn ngôn ngữ": {
+  "ten": "Stage Check: Choosing a Language",
+  "moTa": "You know which parts of \"Choosing a Language\" you have mastered and which to revisit."
+ },
+ "Nền tảng lập trình › OOP & Functional Programming": {
+  "ten": "OOP & Functional Programming",
+  "moTa": "Classes, structs and protocols. Swift supports both programming styles."
+ },
+ "Nền tảng lập trình › Memory Management (ARC)": {
+  "ten": "Memory Management (ARC)",
+  "moTa": "Automatic Reference Counting. Understand strong, weak and unowned references to avoid retain cycles."
+ },
+ "Nền tảng lập trình › Error Handling": {
+  "ten": "Error Handling",
+  "moTa": "do/try/catch, the Result type and throwing functions."
+ },
+ "Nền tảng lập trình › Concurrency (GCD & async/await)": {
+  "ten": "Concurrency (GCD & async/await)",
+  "moTa": "GCD (the older way) and Task, actors and async/await (modern structured concurrency)."
+ },
+ "Nền tảng lập trình › Kiến trúc iOS": {
+  "ten": "iOS Architecture",
+  "moTa": "The iOS operating system is organized into four layers: Core OS, Core Services, Media and Cocoa Touch. Understanding this architecture helps you choose the right framework and debug effectively when you need to dig deep."
+ },
+ "Nền tảng lập trình › Core OS": {
+  "ten": "Core OS",
+  "moTa": "Core OS is the lowest layer. It provides services such as security (the Security framework), memory management, networking (BSD sockets) and the file system. All higher frameworks build on it."
+ },
+ "Nền tảng lập trình › Core Services": {
+  "ten": "Core Services",
+  "moTa": "Core Services provides higher-level features such as data management (SQLite), networking (CFNetwork), location (Core Location), iCloud and web services. This is the layer most apps interact with."
+ },
+ "Nền tảng lập trình › Media layer": {
+  "ten": "Media Layer",
+  "moTa": "The Media layer includes the frameworks that let apps work with audio, video, graphics and animation: AVFoundation, Core Graphics, Core Animation, Core Image, Core Audio and Metal. Each framework serves a distinct purpose."
+ },
+ "Nền tảng lập trình › Core Graphics": {
+  "ten": "Core Graphics",
+  "moTa": "Core Graphics (Quartz 2D) is iOS's 2D drawing system. It lets you create vector graphics, process images and draw custom content through CGContext. Mastering it lets you build your own custom drawing and custom views."
+ },
+ "Nền tảng lập trình › Core Animation": {
+  "ten": "Core Animation",
+  "moTa": "Core Animation is iOS's rendering engine. It creates smooth 60 fps animation through CALayer and CABasicAnimation. Understanding the animation model lets you build lively UIs without hurting performance."
+ },
+ "Nền tảng lập trình › AVFoundation": {
+  "ten": "AVFoundation",
+  "moTa": "AVFoundation is the main framework for playing, recording, editing and processing audio and video, from low level to high level. Use it to build cameras, audio players, video editors and streaming apps."
+ },
+ "Nền tảng lập trình › Core Image": {
+  "ten": "Core Image",
+  "moTa": "Core Image provides more than 200 filters (CIFilter) for image processing such as blur, color adjustment and face detection, so you do not write the algorithms from scratch. Processing runs on the GPU for high performance."
+ },
+ "Nền tảng lập trình › Core Audio": {
+  "ten": "Core Audio",
+  "moTa": "Core Audio is the low-level audio framework set: Audio Toolbox, Audio Unit and OpenAL. It fits when you need detailed audio control such as audio sessions, mixers or real-time audio processing."
+ },
+ "Nền tảng lập trình › Metal": {
+  "ten": "Metal",
+  "moTa": "Metal talks directly to the GPU for maximum performance in 3D graphics and parallel computing. It is needed for games, CAD, visualization and apps that need complex rendering."
+ },
+ "Nền tảng lập trình › Cocoa Touch": {
+  "ten": "Cocoa Touch",
+  "moTa": "Cocoa Touch is the top framework layer. It provides the user interface (UIKit/SwiftUI) and important services such as gesture recognition, push notifications, local authentication and the security sandbox."
+ },
+ "Nền tảng lập trình › Lập trình hướng đối tượng": {
+  "ten": "Object-Oriented Programming",
+  "moTa": "OOP is the main paradigm in iOS: UIView and UIViewController are both classes. Mastering classes, inheritance, polymorphism and encapsulation lets you organize iOS code in a structured, reusable way."
+ },
+ "Nền tảng lập trình › Lập trình hàm": {
+  "ten": "Functional Programming",
+  "moTa": "Swift supports the functional paradigm: map, filter, reduce, flatMap and closures are higher-order functions. Functional programming gives you shorter code, fewer side effects and code that is easier to reason about."
+ },
+ "Nền tảng lập trình › Quản lý bộ nhớ": {
+  "ten": "Memory Management",
+  "moTa": "ARC (Automatic Reference Counting) manages memory automatically in Swift by counting references. Understanding strong, weak and unowned references and how to find retain cycles helps you avoid memory leaks and unexpected crashes."
+ },
+ "Nền tảng lập trình › Vòng đời ViewController": {
+  "ten": "ViewController Lifecycle",
+  "moTa": "Each ViewController goes through a series of lifecycle methods from creation to destruction: init, viewDidLoad, viewWillAppear, viewDidAppear, viewWillDisappear, viewDidDisappear, dealloc. Putting the right logic in the right method avoids UI bugs and memory leaks."
+ },
+ "Nền tảng lập trình › Xử lý lỗi": {
+  "ten": "Error Handling",
+  "moTa": "Swift uses do-catch with throws and throw for recoverable errors, while Objective-C uses NSError. Knowing both mechanisms and when to use the Result type helps you write safer code that is easier to debug."
+ },
+ "Nền tảng lập trình › Closures (chuyên sâu)": {
+  "ten": "Closures in Depth",
+  "moTa": "Go deep on closures in Swift: shorthand argument names ($0, $1), trailing closures when the closure is the last parameter, and capture semantics. Closures are the building block of most asynchronous patterns in iOS."
+ },
+ "Nền tảng lập trình › Capturing Values & Memory Management với Closures": {
+  "ten": "Capturing Values and Memory Management with Closures",
+  "moTa": "Understand how closures capture values and the risk of retain cycles. Learn to use capture lists [weak self] and [unowned self] to avoid memory leaks, a must when you work with UIViewController and delegates."
+ },
+ "Nền tảng lập trình › GCD Queue System": {
+  "ten": "GCD Queue System",
+  "moTa": "Understand Grand Central Dispatch: serial vs. concurrent queues, the role of the main queue, QoS (userInitiated, utility, background) and when to use DispatchQueue.global(). Choosing the wrong queue is a common cause of deadlocks and UI jank."
+ },
+ "Nền tảng lập trình › Cập nhật Swift và iOS SDK mới": {
+  "ten": "Keeping up with New Swift and iOS SDK Releases",
+  "moTa": "Follow new Swift versions (syntax, features) and new iOS SDK versions (APIs, frameworks) to take advantage of improvements and keep your app compatible."
+ },
+ "Nền tảng lập trình › Cập nhật xu hướng từ WWDC": {
+  "ten": "Following Trends from WWDC",
+  "moTa": "Watch the yearly WWDC sessions to learn about new frameworks, best practices, design guidelines and important platform changes from Apple."
+ },
+ "Nền tảng lập trình › Phiên bản Swift mới nhất": {
+  "ten": "The Latest Swift Version",
+  "moTa": "Keep up with new Swift releases to learn new features, improved syntax and breaking changes. Follow Swift.org and the official release notes."
+ },
+ "Nền tảng lập trình › iOS SDK mới nhất": {
+  "ten": "The Latest iOS SDK",
+  "moTa": "Each year Apple releases a new iOS SDK with new APIs, new frameworks and changes to old APIs. Keep up to date to use the operating system's new features."
+ },
+ "Nền tảng lập trình › New Feature Announcements": {
+  "ten": "New Feature Announcements",
+  "moTa": "WWDC is the main event where Apple announces new frameworks, new APIs and development trends. Follow it to prepare early for upcoming technologies."
+ },
+ "Nền tảng lập trình › iOS Architecture": {
+  "ten": "iOS Architecture",
+  "moTa": "iOS is organized into 4 layers: Core OS (system services, security), Core Services (networking, data), Media (graphics, audio, video) and Cocoa Touch (UIKit, SwiftUI). Knowing which layer handles what helps you pick the right API."
+ },
+ "Nền tảng lập trình › Core Programming Concepts": {
+  "ten": "Core Programming Concepts",
+  "moTa": "The foundational principles that apply across iOS: object-oriented and functional programming, ARC memory management, do-catch error handling, and closures with captured values. Knowing this well makes every iOS framework easier to approach."
+ },
+ "Nền tảng lập trình › Thực hành chặng: Nền tảng lập trình": {
+  "ten": "Stage Practice: Programming Foundations",
+  "moTa": "You can do the main work of the \"Programming Foundations\" stage on your own."
+ },
+ "Nền tảng lập trình › Kiểm tra chặng: Nền tảng lập trình": {
+  "ten": "Stage Check: Programming Foundations",
+  "moTa": "You know which parts of \"Programming Foundations\" you have mastered and which to revisit."
+ },
+ "Version Control & Xcode › Git & GitHub": {
+  "ten": "Git & GitHub",
+  "moTa": "Source code management, required in every software project."
+ },
+ "Version Control & Xcode › Xcode & Project Setup": {
+  "ten": "Xcode & Project Setup",
+  "moTa": "The official IDE: targets, schemes, the simulator and Interface Builder."
+ },
+ "Version Control & Xcode › Cài đặt Xcode": {
+  "ten": "Installing Xcode",
+  "moTa": "Download Xcode from the Mac App Store or the Apple Developer site. Xcode is the only IDE for iOS development and contains the compiler, simulator, debugger and interface tools."
+ },
+ "Version Control & Xcode › Preferences (Tuỳ chọn cấu hình)": {
+  "ten": "Preferences",
+  "moTa": "Configure Xcode: appearance (theme, font size), keyboard shortcuts, indentation, build system and file templates. Tuning preferences makes your workflow efficient and personal."
+ },
+ "Version Control & Xcode › Tạo dự án mới (New Project)": {
+  "ten": "Creating a New Project",
+  "moTa": "Create a new project: choose a template (App, Framework, Test), set the bundle ID, team, deployment target and language. Understand the structure of schemes and configurations (Debug/Release)."
+ },
+ "Version Control & Xcode › Giao diện Xcode (Interface Overview)": {
+  "ten": "Xcode Interface Overview",
+  "moTa": "Get to know the 5 main areas of Xcode: the toolbar (run, stop, scheme), navigators (project, search, issues), the editor (code, interface), inspectors (file, attributes) and the debug area."
+ },
+ "Version Control & Xcode › Cấu trúc Project (Project Files & Groups)": {
+  "ten": "Project Structure: Files and Groups",
+  "moTa": "Understand how Xcode organizes files: the project.pbxproj file (manages references), groups (logical folders), targets (app, test, framework) and build settings. Know the difference between a folder reference and a group."
+ },
+ "Version Control & Xcode › Keeping Updated with WWDC": {
+  "ten": "Keeping Updated with WWDC",
+  "moTa": "WWDC happens every year and is where Apple announces new frameworks, Swift changes and new best practices. Following the official sessions and updating Swift and the iOS SDK regularly keeps your learning path from going out of date."
+ },
+ "Version Control & Xcode › Cài đặt môi trường phát triển": {
+  "ten": "Setting up the Development Environment",
+  "moTa": "Download and install Xcode from the Mac App Store, the only official IDE for iOS development. Create and manage simulators for each iPhone, iPad and Apple Watch model so you can test your app."
+ },
+ "Version Control & Xcode › Thực hành chặng: Version Control & Xcode": {
+  "ten": "Stage Practice: Version Control & Xcode",
+  "moTa": "You can do the main work of the \"Version Control & Xcode\" stage on your own."
+ },
+ "Version Control & Xcode › Kiểm tra chặng: Version Control & Xcode": {
+  "ten": "Stage Check: Version Control & Xcode",
+  "moTa": "You know which parts of \"Version Control & Xcode\" you have mastered and which to revisit."
+ },
+ "UIKit & SwiftUI › SwiftUI": {
+  "ten": "SwiftUI",
+  "moTa": "Modern declarative UI: views, modifiers, layout, @State and @Binding."
+ },
+ "UIKit & SwiftUI › UIKit (nền cũ)": {
+  "ten": "UIKit (the Older Foundation)",
+  "moTa": "View controllers, Storyboards and XIBs, Auto Layout. Many long-lived projects still use it."
+ },
+ "UIKit & SwiftUI › Navigation & State Management": {
+  "ten": "Navigation & State Management",
+  "moTa": "NavigationStack (SwiftUI) and Navigation Controller (UIKit), and passing state between screens."
+ },
+ "UIKit & SwiftUI › Interface Builder": {
+  "ten": "Interface Builder",
+  "moTa": "Interface Builder (IB) lets you design the UI visually with storyboards (.storyboard) or XIB files (.xib). Learn the canvas, Object Library, Size inspector and Connection inspector."
+ },
+ "UIKit & SwiftUI › IBOutlets & IBActions": {
+  "ten": "IBOutlets & IBActions",
+  "moTa": "An IBOutlet declares a reference from code to a view in IB; an IBAction defines a method that handles a UI event. They are the two core connections between a storyboard or XIB and Swift or Objective-C."
+ },
+ "UIKit & SwiftUI › Auto Layout": {
+  "ten": "Auto Layout",
+  "moTa": "Auto Layout uses constraints (geometric relationships) to compute view position and size dynamically. Master constraints, stack views, the safe area and priorities so the UI adapts to every screen size."
+ },
+ "UIKit & SwiftUI › UIKit: Components & Views": {
+  "ten": "UIKit: Components & Views",
+  "moTa": "UIKit provides a rich view system: UIControl (button, text field), container views (scroll, table, collection) and gesture recognizers. Understand the view hierarchy, the layout cycle and custom drawing."
+ },
+ "UIKit & SwiftUI › UIViewController": {
+  "ten": "UIViewController",
+  "moTa": "A UIViewController manages one screen: it handles the view lifecycle (loadView, viewDidLoad, viewWillAppear and so on), manages child controllers, receives events, and coordinates data flow between model and view."
+ },
+ "UIKit & SwiftUI › Storyboards (Interface Builder)": {
+  "ten": "Storyboards (Interface Builder)",
+  "moTa": "Storyboards let you design the UI by drag and drop, and define the screen flow and segues between view controllers. Although less common than code, you still need to know them to read legacy code."
+ },
+ "UIKit & SwiftUI › XIB / NIB Files": {
+  "ten": "XIB / NIB Files",
+  "moTa": "XIB (XML Interface Builder) lets you split the UI into separate files and reuse custom views and cells. Knowing how to load a NIB with Bundle and UINib helps you manage the UI more modularly."
+ },
+ "UIKit & SwiftUI › View Transitions": {
+  "ten": "View Transitions",
+  "moTa": "iOS supports several kinds of transition: push, pop, modal and custom transition animators. Understand UIViewControllerAnimatedTransitioning and UIViewControllerTransitioningDelegate to create custom screen transition animations."
+ },
+ "UIKit & SwiftUI › Declarative Syntax (SwiftUI)": {
+  "ten": "Declarative Syntax (SwiftUI)",
+  "moTa": "SwiftUI uses declarative syntax: you describe what the UI should look like instead of issuing step-by-step commands as in UIKit. Comparing imperative (UIKit) and declarative (SwiftUI) shows the difference and helps you choose the right tool."
+ },
+ "UIKit & SwiftUI › Reusable Components (SwiftUI)": {
+  "ten": "Reusable Components (SwiftUI)",
+  "moTa": "Split the UI into small, pluggable Views. Use @ViewBuilder, generic Views and protocols to build a reusable component library and reduce duplicated code."
+ },
+ "UIKit & SwiftUI › Data Binding (SwiftUI)": {
+  "ten": "Data Binding (SwiftUI)",
+  "moTa": "SwiftUI provides automatic data binding through @State, @Binding, @ObservedObject, @StateObject and @EnvironmentObject. Understand the dependency graph mechanism so the UI updates by itself when data changes, with no manual work."
+ },
+ "UIKit & SwiftUI › SwiftUI Views & Modifiers": {
+  "ten": "SwiftUI Views & Modifiers",
+  "moTa": "Everything in SwiftUI is a View. Create custom views and modifiers (ViewModifier) to encapsulate display logic, which keeps UI code tidy and easy to maintain."
+ },
+ "UIKit & SwiftUI › Building Interfaces with SwiftUI": {
+  "ten": "Building Interfaces with SwiftUI",
+  "moTa": "Master Text, Image, Button, TextField, List, ScrollView, LazyVStack, VStack, HStack, ZStack, Form, Picker, Toggle and Slider. Know when to use which control and how to customize the UI."
+ },
+ "UIKit & SwiftUI › HIG (Human Interface Guidelines)": {
+  "ten": "HIG (Human Interface Guidelines)",
+  "moTa": "The HIG is the standard UX/UI document for iOS. Learn its principles (clarity, deference, depth) and its guidelines for navigation, typography, color, iconography and animation. Apps that follow the HIG are rated highly by Apple during App Store review."
+ },
+ "UIKit & SwiftUI › UI Design Systems": {
+  "ten": "UI Design Systems",
+  "moTa": "Set up a design system with design tokens (color, spacing, typography), a component library and a style guide. It keeps a team's UI consistent, cuts development time and is easy to maintain as the app grows."
+ },
+ "UIKit & SwiftUI › UIKit Views & View Controllers": {
+  "ten": "UIKit Views & View Controllers",
+  "moTa": "Master UIView, UIViewController, the view controller lifecycle (viewDidLoad, viewWillAppear, viewDidAppear and so on) and the view lifecycle (layoutSubviews, draw). Understand how UIKit manages the view hierarchy with addSubview and removeFromSuperview."
+ },
+ "UIKit & SwiftUI › Navigation Controllers & Segues": {
+  "ten": "Navigation Controllers & Segues",
+  "moTa": "UINavigationController manages a stack of view controllers with push and pop. A segue connects two screens in a storyboard and passes data through prepare(for:). Understand the navigation bar, toolbar and navigation item."
+ },
+ "UIKit & SwiftUI › UITabBarController & Tab Navigation": {
+  "ten": "UITabBarController & Tab Navigation",
+  "moTa": "UITabBarController lets users switch between the app's main feature groups with a tab bar. Each tab holds its own UINavigationController, which keeps the navigation stack when you switch tabs."
+ },
+ "UIKit & SwiftUI › Modals & Sheet Presentations": {
+  "ten": "Modals & Sheet Presentations",
+  "moTa": "Present a modal screen over the current one: full screen, page sheet, form sheet and custom sheet (iOS 15+). Use UIPresentationController and adaptive presentation to handle modals across device sizes."
+ },
+ "UIKit & SwiftUI › Auto Layout & Constraints": {
+  "ten": "Auto Layout & Constraints",
+  "moTa": "Auto Layout uses constraints (NSLayoutConstraint or SnapKit) to set a view's position and size from its relationships with other views. Avoid hard-coded frames to support many screen sizes."
+ },
+ "UIKit & SwiftUI › SwiftUI Navigation & NavigationStack": {
+  "ten": "SwiftUI Navigation & NavigationStack",
+  "moTa": "NavigationStack (iOS 16+) replaces the old NavigationView and manages the navigation path as a stack. It supports deep linking and programmatic navigation. Use NavigationLink and navigationDestination for conditional navigation."
+ },
+ "UIKit & SwiftUI › Gesture Recognizers & User Interactions": {
+  "ten": "Gesture Recognizers & User Interactions",
+  "moTa": "UITapGestureRecognizer, UIPanGestureRecognizer, UIPinchGestureRecognizer and UILongPressGestureRecognizer recognize gestures. Combine them with UIResponder to handle custom touch events when a gesture recognizer is not enough."
+ },
+ "UIKit & SwiftUI › Animations (UIKit & SwiftUI)": {
+  "ten": "Animations (UIKit & SwiftUI)",
+  "moTa": "UIKit: UIView.animate, CABasicAnimation and UIViewPropertyAnimator. SwiftUI: withAnimation and the animation modifier. Understand timing functions, duration and curves to create natural animation that saves battery."
+ },
+ "UIKit & SwiftUI › Dynamic Type & Adaptive Layout": {
+  "ten": "Dynamic Type & Adaptive Layout",
+  "moTa": "Dynamic Type lets users change the system font size, and your app must respond correctly. Adaptive layout uses size classes, traitCollection and GeometryReader so the UI adapts to iPhone, iPad and orientation."
+ },
+ "UIKit & SwiftUI › TableView & CollectionView": {
+  "ten": "TableView & CollectionView",
+  "moTa": "UITableView is for simple lists and UICollectionView for more complex layouts (grids, custom layouts). Learn the data source, delegate, diffable data source, compositional layout and cell reuse for good performance."
+ },
+ "UIKit & SwiftUI › UICollectionView Compositional Layout": {
+  "ten": "UICollectionView Compositional Layout",
+  "moTa": "Compositional layout lets you build flexible grid, list and circular layouts in a single UICollectionView. Combine it with NSCollectionLayoutSection to create rich UIs like the App Store."
+ },
+ "UIKit & SwiftUI › Dark Mode Support": {
+  "ten": "Dark Mode Support",
+  "moTa": "Adaptive colors use UIColor(systemColor:) or Color(asset:) in SwiftUI. Semantic colors change automatically with the user interface style. Design the UI correctly for a consistent experience in both modes."
+ },
+ "UIKit & SwiftUI › Custom Controls & Drawing": {
+  "ten": "Custom Controls & Drawing",
+  "moTa": "Override draw(in:) in a UIView, or use Canvas in SwiftUI, to draw custom graphics. Understand Core Graphics contexts, paths and layers to build controls and charts the SDK does not provide."
+ },
+ "UIKit & SwiftUI › SwiftUI Canvas & Graphics": {
+  "ten": "SwiftUI Canvas & Graphics",
+  "moTa": "The Canvas view in SwiftUI provides a GraphicsContext for drawing custom shapes, images and text. It fits charts, graphs and drawing apps without using Core Graphics directly."
+ },
+ "UIKit & SwiftUI › Focus & Keyboard Management": {
+  "ten": "Focus & Keyboard Management",
+  "moTa": "UIKit: UITextField, becomeFirstResponder, dismissing the keyboard. SwiftUI: the focused modifier. Handle the keyboardWillShow and keyboardWillHide notifications to adjust scroll content so the keyboard does not cover the input."
+ },
+ "UIKit & SwiftUI › NavigationView & NavigationLink": {
+  "ten": "NavigationView & NavigationLink",
+  "moTa": "NavigationView creates a navigation stack and NavigationLink triggers push and pop. Learn how to pass display conditions and use programmatic navigation instead of relying on the destination alone, so you control the flow flexibly."
+ },
+ "UIKit & SwiftUI › Presenting & Dismissing Views": {
+  "ten": "Presenting & Dismissing Views",
+  "moTa": "sheet and fullScreenCover present temporary content without breaking the navigation system; alert and confirmationDialog handle quick interactions. Know how to pass isPresented or item and use .dismiss to close correctly."
+ },
+ "UIKit & SwiftUI › Lottie": {
+  "ten": "Lottie",
+  "moTa": "Lottie plays vector animations exported from After Effects as JSON (lottie-ios). Use LottieAnimationView to load, play, loop and pause, and learn to adjust speed and progress and to integrate it into SwiftUI through UIViewRepresentable when needed."
+ },
+ "UIKit & SwiftUI › Giao diện cơ bản": {
+  "ten": "Basic UI",
+  "moTa": "Create your first screen with basic elements: labels, buttons and input fields, using SwiftUI for new projects or UIKit for older ones."
+ },
+ "UIKit & SwiftUI › Pushing và Presenting": {
+  "ten": "Pushing and Presenting",
+  "moTa": "Push uses a navigation controller to go deeper into a hierarchy with a Back button, while present shows a modal that covers the whole screen for a temporary task."
+ },
+ "UIKit & SwiftUI › Modals và Navigation": {
+  "ten": "Modals and Navigation",
+  "moTa": "Use a modal for a task that needs full focus (creating content, signing in); use navigation for a hierarchical flow with a clear parent-child relationship."
+ },
+ "UIKit & SwiftUI › Navigation Stack": {
+  "ten": "Navigation Stack",
+  "moTa": "A navigation stack manages a list of view controllers: push adds to the stack and pop returns, keeping state as you move between screens."
+ },
+ "UIKit & SwiftUI › NavigationStack (SwiftUI)": {
+  "ten": "NavigationStack (SwiftUI)",
+  "moTa": "NavigationStack replaces NavigationView from SwiftUI 4 and provides push/pop navigation with NavigationLink and NavigationPath."
+ },
+ "UIKit & SwiftUI › Tạo Animation cơ bản": {
+  "ten": "Basic Animation",
+  "moTa": "SwiftUI uses the `withAnimation()` modifier to animate state changes; UIKit uses `UIView.animate(withDuration:animations:)` to change view properties smoothly."
+ },
+ "UIKit & SwiftUI › XIB Files": {
+  "ten": "XIB Files",
+  "moTa": "A XIB is an XML file that describes a UI and is compiled into a NIB at runtime. Use it when you want to separate UI design from code or reuse a view across several screens."
+ },
+ "UIKit & SwiftUI › Thực hành chặng: UIKit & SwiftUI": {
+  "ten": "Stage Practice: UIKit & SwiftUI",
+  "moTa": "You can do the main work of the \"UIKit & SwiftUI\" stage on your own."
+ },
+ "UIKit & SwiftUI › Kiểm tra chặng: UIKit & SwiftUI": {
+  "ten": "Stage Check: UIKit & SwiftUI",
+  "moTa": "You know which parts of \"UIKit & SwiftUI\" you have mastered and which to revisit."
+ },
+ "Kiến trúc › MVVM": {
+  "ten": "MVVM",
+  "moTa": "The most popular architecture today, and it works well with SwiftUI and Combine."
+ },
+ "Kiến trúc › MVC / MVP": {
+  "ten": "MVC / MVP",
+  "moTa": "MVC is Apple's default (UIKit); MVP separates logic from the ViewController more clearly."
+ },
+ "Kiến trúc › VIPER / TCA": {
+  "ten": "VIPER / TCA",
+  "moTa": "More complex architectures for large apps. VIPER separates layers very clearly, and TCA (The Composable Architecture) manages state in a Redux style."
+ },
+ "Kiến trúc › Implement Delegate Pattern": {
+  "ten": "Implement Delegate Pattern",
+  "moTa": "Delegation is a foundational iOS pattern that lets two objects communicate without tight coupling. It uses a protocol to define the contract between the delegator and the delegate."
+ },
+ "Kiến trúc › Capturing Values & Memory Mgmt.": {
+  "ten": "Capturing Values & Memory Mgmt.",
+  "moTa": "Closures capture variables from the surrounding scope, which can leak memory if they capture a strong reference. Use `[weak self]` or `[unowned self]` to avoid retain cycles."
+ },
+ "Kiến trúc › Thực hành chặng: Kiến trúc": {
+  "ten": "Stage Practice: Architecture",
+  "moTa": "You can do the main work of the \"Architecture\" stage on your own."
+ },
+ "Kiến trúc › Kiểm tra chặng: Kiến trúc": {
+  "ten": "Stage Check: Architecture",
+  "moTa": "You know which parts of \"Architecture\" you have mastered and which to revisit."
+ },
+ "Reactive Programming › Combine": {
+  "ten": "Combine",
+  "moTa": "Apple's official reactive framework, with Publisher and Subscriber, and it works well with SwiftUI."
+ },
+ "Reactive Programming › RxSwift": {
+  "ten": "RxSwift",
+  "moTa": "Reactive Extensions for Swift. It was popular before Combine and is still widely used with UIKit."
+ },
+ "Reactive Programming › Reactive Programming": {
+  "ten": "Reactive Programming",
+  "moTa": "Reactive programming models one-way data flow: events are emitted from a source and subscribers receive and react to them, with no callback hell. These foundational concepts apply to both Combine and RxSwift and help you manage async work, events and state consistently."
+ },
+ "Reactive Programming › Combine: Publishers & Subscribers": {
+  "ten": "Combine: Publishers & Subscribers",
+  "moTa": "A Publisher emits values and a Subscriber receives them. Learn @Published, CurrentValueSubject and PassthroughSubject, and how to create a subscription with .sink or assign. This is the foundation for building reactive pipelines in SwiftUI and UIKit."
+ },
+ "Reactive Programming › Combine: Operators & Pipelines": {
+  "ten": "Combine: Operators & Pipelines",
+  "moTa": "Operators transform, filter and combine streams to build a chained data-processing pipeline. Learn .map, .filter, .combineLatest, .flatMap, .merge, .zip and .removeDuplicates, and use them to transform API responses, filter input and merge several data sources declaratively."
+ },
+ "Reactive Programming › Combine & MVVM": {
+  "ten": "Combine & MVVM",
+  "moTa": "Use @Published properties in the ViewModel to emit signals to the View automatically, and subscribe through .sink or .onReceive in SwiftUI. The View updates the UI automatically when data changes, with no delegates or NotificationCenter."
+ },
+ "Reactive Programming › RxSwift: Observables & Observers": {
+  "ten": "RxSwift: Observables & Observers",
+  "moTa": "An Observable emits elements or a terminating signal, and an Observer subscribes to receive them. Know the event types (next, error, completed), the subscription lifecycle and how to dispose with DisposeBag to avoid memory leaks."
+ },
+ "Reactive Programming › RxSwift: Subjects": {
+  "ten": "RxSwift: Subjects",
+  "moTa": "A Subject is both an Observable (emits) and an Observer (receives), used to share events and build relays. BehaviorSubject keeps the last value; PublishSubject emits only from the time of subscription; ReplaySubject buffers earlier values; AsyncSubject emits only the last value when it completes."
+ },
+ "Reactive Programming › RxSwift: Operators": {
+  "ten": "RxSwift: Operators",
+  "moTa": "map, flatMap, filter, combineLatest, withLatestFrom and distinctUntilChanged are common RxSwift operators. Learn to chain operators to transform streams, handle errors gracefully and combine several observables into a powerful processing pipeline."
+ },
+ "Reactive Programming › RxSwift: Schedulers": {
+  "ten": "RxSwift: Schedulers",
+  "moTa": "Schedulers control the thread a subscription and its emissions run on. subscribeOn sets the thread for the source; observeOn changes the thread for downstream. Use MainScheduler for UI updates and a serial or concurrent DispatchQueue for background work."
+ },
+ "Reactive Programming › RxSwift & MVVM": {
+  "ten": "RxSwift & MVVM",
+  "moTa": "Variable and BehaviorRelay hold state in the ViewModel; output properties are Observables for the View to subscribe to. Input is bound from the View (UITextField, Button) through ControlProperty. Binding the View and ViewModel through a DisposeBag creates a clear, testable data flow."
+ },
+ "Reactive Programming › Mô hình Delegate (Delegate Pattern)": {
+  "ten": "The Delegate Pattern",
+  "moTa": "A delegate relationship lets one object hand some of its behavior to another. Delegation underlies many Apple APIs, such as UITableView, UICollectionView and UITextField."
+ },
+ "Reactive Programming › Callbacks & Completion Handlers": {
+  "ten": "Callbacks & Completion Handlers",
+  "moTa": "Master the completion handler: a pattern that passes a closure as a parameter to signal when an asynchronous task finishes. It is the most traditional way to handle results in iOS before async/await arrived."
+ },
+ "Reactive Programming › Callback Hell và Promise Pattern": {
+  "ten": "Callback Hell and the Promise Pattern",
+  "moTa": "Recognize callback hell, the pyramid of doom that appears when many completion handlers nest. Learn to refactor with promises and futures (for example PromiseKit) or async/await so asynchronous code is easier to read and maintain."
+ },
+ "Reactive Programming › Async/Await (chuyên sâu)": {
+  "ten": "async/await in Depth",
+  "moTa": "Master the async/await syntax: async functions that return a value or throw, Task and TaskGroup for running concurrent tasks, and actor isolation for thread safety. This is the standard way to write asynchronous code in Swift 5.5+."
+ },
+ "Reactive Programming › Operation Queues": {
+  "ten": "Operation Queues",
+  "moTa": "NSOperation and OperationQueue manage concurrency in a more organized way than GCD. They let you cancel tasks, set dependencies between operations and reuse complex logic clearly."
+ },
+ "Reactive Programming › Concurrency and Multithreading": {
+  "ten": "Concurrency and Multithreading",
+  "moTa": "An overview of GCD for low-level queue coordination, async/await for clear asynchronous syntax, and Combine for reactive programming in Swift. This is the foundation for handling network calls and database operations without blocking the UI thread."
+ },
+ "Reactive Programming › Thực hành chặng: Reactive Programming": {
+  "ten": "Stage Practice: Reactive Programming",
+  "moTa": "You can do the main work of the \"Reactive Programming\" stage on your own."
+ },
+ "Reactive Programming › Kiểm tra chặng: Reactive Programming": {
+  "ten": "Stage Check: Reactive Programming",
+  "moTa": "You know which parts of \"Reactive Programming\" you have mastered and which to revisit."
+ },
+ "Data Persistence › SwiftData / Core Data": {
+  "ten": "SwiftData / Core Data",
+  "moTa": "SwiftData (newer, Swift-native) or Core Data (older, powerful): the official local persistence ORMs."
+ },
+ "Data Persistence › UserDefaults & Keychain": {
+  "ten": "UserDefaults & Keychain",
+  "moTa": "UserDefaults is for small, non-sensitive settings; the Keychain stores encrypted data (tokens, passwords)."
+ },
+ "Data Persistence › File System / SQLite": {
+  "ten": "File System / SQLite",
+  "moTa": "Work with files directly, or use plain SQLite when you do not need a full ORM."
+ },
+ "Data Persistence › Keychain": {
+  "ten": "Keychain",
+  "moTa": "Learn to use the Keychain Services API to store sensitive data securely and encrypted on the device. The Keychain protects data from unauthorized access, even on a jailbroken device, and is far better than UserDefaults."
+ },
+ "Data Persistence › UserDefaults": {
+  "ten": "UserDefaults",
+  "moTa": "`UserDefaults` stores small key-value data such as user settings and app state. SwiftUI uses the `@AppStorage` property wrapper; UIKit calls `UserDefaults.standard`."
+ },
+ "Data Persistence › Thực hành chặng: Data Persistence": {
+  "ten": "Stage Practice: Data Persistence",
+  "moTa": "You can do the main work of the \"Data Persistence\" stage on your own."
+ },
+ "Data Persistence › Kiểm tra chặng: Data Persistence": {
+  "ten": "Stage Check: Data Persistence",
+  "moTa": "You know which parts of \"Data Persistence\" you have mastered and which to revisit."
+ },
+ "Networking › URLSession": {
+  "ten": "URLSession",
+  "moTa": "The official HTTP client: calling APIs, JSON with Codable and async requests."
+ },
+ "Networking › Alamofire": {
+  "ten": "Alamofire",
+  "moTa": "The most popular networking library, with a more convenient API than plain URLSession for complex requests."
+ },
+ "Networking › REST / GraphQL & JSON Parsing": {
+  "ten": "REST / GraphQL & JSON Parsing",
+  "moTa": "The Codable protocol parses JSON automatically, and it is Swift's standard way to handle API responses."
+ },
+ "Networking › HTTP & HTTPS": {
+  "ten": "HTTP & HTTPS",
+  "moTa": "Master HTTP: the methods GET, POST, PUT, PATCH and DELETE; common status codes (200, 201, 400, 401, 403, 404, 500); request and response headers; and why HTTPS is required to encrypt traffic and authenticate the server with certificate pinning."
+ },
+ "Networking › REST API & GraphQL": {
+  "ten": "REST API & GraphQL",
+  "moTa": "Tell REST (resource-based, stateless, CRUD endpoints) from GraphQL (a query language that lets the client pick exactly the fields it needs). Understand how to design and consume both of the most common API styles in iOS apps."
+ },
+ "Networking › JSON Parsing với Codable": {
+  "ten": "JSON Parsing with Codable",
+  "moTa": "Use the Codable protocol to decode JSON into Swift structs and enums and to encode them back. Learn the strategies for keys (keyDecodingStrategy), dates (dateDecodingStrategy) and custom coding keys, the standard way to parse API data."
+ },
+ "Networking › JSON vs XML Parsing": {
+  "ten": "JSON vs XML Parsing",
+  "moTa": "Compare JSON and XML: pros and cons, and when you meet XML (RSS feeds, SOAP web services, legacy APIs). Learn to use XMLParser to parse XML in iOS when needed, and JSONSerialization for plain JSON."
+ },
+ "Networking › Thực hành chặng: Networking": {
+  "ten": "Stage Practice: Networking",
+  "moTa": "You can do the main work of the \"Networking\" stage on your own."
+ },
+ "Networking › Kiểm tra chặng: Networking": {
+  "ten": "Stage Check: Networking",
+  "moTa": "You know which parts of \"Networking\" you have mastered and which to revisit."
+ },
+ "Dependency Manager › Swift Package Manager (SPM)": {
+  "ten": "Swift Package Manager (SPM)",
+  "moTa": "Apple's official package manager, built into Xcode, and the one to try first."
+ },
+ "Dependency Manager › CocoaPods / Carthage": {
+  "ten": "CocoaPods / Carthage",
+  "moTa": "Older package managers, still needed for some libraries that do not support SPM yet."
+ },
+ "Dependency Manager › Dependency Manager trong iOS": {
+  "ten": "Dependency Manager in iOS",
+  "moTa": "Understanding the differences between CocoaPods, Carthage and Swift Package Manager helps you choose the right tool for each project, balancing convenience, control and build performance."
+ },
+ "Dependency Manager › CocoaPods": {
+  "ten": "CocoaPods",
+  "moTa": "CocoaPods is the most popular dependency manager for iOS. It uses a Podfile to declare libraries and creates a workspace automatically. It fits when you want a huge library ecosystem and a fast install."
+ },
+ "Dependency Manager › Carthage": {
+  "ten": "Carthage",
+  "moTa": "Carthage uses a Cartfile to manage libraries, builds them into binaries and integrates them into the project manually. It fits when you want full control over the build and want to avoid changing the project file."
+ },
+ "Dependency Manager › Thực hành chặng: Dependency Manager": {
+  "ten": "Stage Practice: Dependency Manager",
+  "moTa": "You can do the main work of the \"Dependency Manager\" stage on your own."
+ },
+ "Dependency Manager › Kiểm tra chặng: Dependency Manager": {
+  "ten": "Stage Check: Dependency Manager",
+  "moTa": "You know which parts of \"Dependency Manager\" you have mastered and which to revisit."
+ },
+ "Framework & Accessibility › ARKit / MapKit / HealthKit / Core ML": {
+  "ten": "ARKit / MapKit / HealthKit / Core ML",
+  "moTa": "Apple's powerful native frameworks: AR, maps, health and on-device machine learning."
+ },
+ "Framework & Accessibility › Accessibility (VoiceOver/Dynamic Type)": {
+  "ten": "Accessibility (VoiceOver/Dynamic Type)",
+  "moTa": "Support visually impaired and hearing-impaired users. It is required for an app to pass Apple review well."
+ },
+ "Framework & Accessibility › XCFramework & Library Types": {
+  "ten": "XCFramework & Library Types",
+  "moTa": "Tell static libraries (.a), dynamic libraries (.dylib) and XCFramework (Apple's multi-platform package format) apart. Understanding how libraries are linked and loaded helps you debug symbol conflicts and lipo builds."
+ },
+ "Framework & Accessibility › Accessibility Inspector": {
+  "ten": "Accessibility Inspector",
+  "moTa": "Accessibility Inspector is an Xcode tool for checking and verifying the accessibility properties of each UI element, with VoiceOver and Dynamic Type support, to make sure the app is usable by everyone."
+ },
+ "Framework & Accessibility › ARKit": {
+  "ten": "ARKit",
+  "moTa": "ARKit is Apple's framework for building augmented reality apps. It combines the camera, sensors and vision processing to detect surfaces, track motion and overlay virtual content on the real world."
+ },
+ "Framework & Accessibility › HealthKit": {
+  "ten": "HealthKit",
+  "moTa": "HealthKit reads and writes health data in the iOS Health app, including heart rate, steps, sleep and nutrition. It matters for fitness, medical and wellness apps."
+ },
+ "Framework & Accessibility › GameKit": {
+  "ten": "GameKit",
+  "moTa": "GameKit provides game features such as Game Center leaderboards, achievements, local and Bluetooth multiplayer, and voice chat. It also supports inviting friends, storing scores and peer-to-peer connections."
+ },
+ "Framework & Accessibility › MapKit": {
+  "ten": "MapKit",
+  "moTa": "MapKit integrates Apple Maps into an iOS app, with custom annotations, routing, geocoding and nearby places. It needs no API key, unlike Google Maps."
+ },
+ "Framework & Accessibility › Core ML": {
+  "ten": "Core ML",
+  "moTa": "Core ML lets you integrate trained machine learning models (image classification, NLP, object detection) into an iOS app efficiently, using the on-device Neural Engine for privacy and battery savings."
+ },
+ "Framework & Accessibility › VoiceOver": {
+  "ten": "VoiceOver",
+  "moTa": "VoiceOver is the screen reader built into iOS. Your app needs accessibility labels, traits and hints so visually impaired users can navigate by sound."
+ },
+ "Framework & Accessibility › Frameworks & Library": {
+  "ten": "Frameworks & Library",
+  "moTa": "Besides UIKit and SwiftUI, iOS offers many specialized frameworks: ARKit for augmented reality, HealthKit for health data, MapKit for maps, Core ML for machine learning and GameKit for games. Each serves its own domain, so choose the right framework when your project needs it."
+ },
+ "Framework & Accessibility › Thực hành chặng: Framework & Accessibility": {
+  "ten": "Stage Practice: Framework & Accessibility",
+  "moTa": "You can do the main work of the \"Framework & Accessibility\" stage on your own."
+ },
+ "Framework & Accessibility › Kiểm tra chặng: Framework & Accessibility": {
+  "ten": "Stage Check: Framework & Accessibility",
+  "moTa": "You know which parts of \"Framework & Accessibility\" you have mastered and which to revisit."
+ },
+ "Testing, Code Quality & Debug › XCTest / XCUITest": {
+  "ten": "XCTest / XCUITest",
+  "moTa": "XCTest is for unit tests and XCUITest is for automated UI tests."
+ },
+ "Testing, Code Quality & Debug › SwiftLint / SwiftFormat": {
+  "ten": "SwiftLint / SwiftFormat",
+  "moTa": "Lint and format Swift code automatically so the whole team keeps one consistent style."
+ },
+ "Testing, Code Quality & Debug › Xcode Debugger & Instruments": {
+  "ten": "Xcode Debugger & Instruments",
+  "moTa": "Breakpoints and the view debugger; Instruments for profiling CPU, memory and leaks."
+ },
+ "Testing, Code Quality & Debug › Breakpoints, Debug Navigator & Stepping": {
+  "ten": "Breakpoints, Debug Navigator & Stepping",
+  "moTa": "Use breakpoints (symbolic, conditional, watchpoints) to pause execution. The Debug Navigator shows threads and the call stack. Stepping (step over, step into, step out) walks through code line by line."
+ },
+ "Testing, Code Quality & Debug › SwiftLint": {
+  "ten": "SwiftLint",
+  "moTa": "SwiftLint automatically checks Swift code against configured rules and finds style guide violations, potential bugs and anti-patterns. Integrate it into the CI pipeline to keep code quality consistent across the team."
+ },
+ "Testing, Code Quality & Debug › SwiftFormat": {
+  "ten": "SwiftFormat",
+  "moTa": "SwiftFormat is an open source tool by Nick Lockwood (not Apple's swift-format) that formats Swift code by convention. You can add it to a pre-commit hook or Xcode to format before each commit."
+ },
+ "Testing, Code Quality & Debug › Tailor": {
+  "ten": "Tailor",
+  "moTa": "Tailor is a cross-platform static analysis tool for Swift. It finds issues with performance (unused variables, slow loops), safety (force casts, force try) and naming convention compliance without building."
+ },
+ "Testing, Code Quality & Debug › Debugging Techniques": {
+  "ten": "Debugging Techniques",
+  "moTa": "Master debugging techniques such as symbolic breakpoints, memory graph debugging, the address sanitizer, the network link conditioner and view debugging, to find and fix hard-to-spot bugs in real iOS apps."
+ },
+ "Testing, Code Quality & Debug › Profiling với Instruments": {
+  "ten": "Profiling with Instruments",
+  "moTa": "Use Instruments to find memory leaks, CPU bottlenecks and GPU bottlenecks, and to optimize iOS app performance systematically."
+ },
+ "Testing, Code Quality & Debug › Chiến lược Unit Testing & UI Testing": {
+  "ten": "Unit Testing and UI Testing Strategy",
+  "moTa": "Tell unit tests (business logic), integration tests (module interaction) and UI tests (the user interface) apart to build an effective test pyramid."
+ },
+ "Testing, Code Quality & Debug › Test Plan và Code Coverage": {
+  "ten": "Test Plans and Code Coverage",
+  "moTa": "Use Xcode test plans to group test configurations, manage schemes and track code coverage, so quality meets the threshold before release."
+ },
+ "Testing, Code Quality & Debug › Code Quality Tools": {
+  "ten": "Code Quality Tools",
+  "moTa": "Use SwiftLint or SwiftFormat to check style automatically and catch code smells against your team's conventions. Combine the Xcode debugger with breakpoints and Instruments for performance profiling, so code is both clean and fast."
+ },
+ "Testing, Code Quality & Debug › Thực hành chặng: Testing, Code Quality & Debug": {
+  "ten": "Stage Practice: Testing & Code Quality",
+  "moTa": "You can do the main work of the \"Testing & Code Quality\" stage on your own."
+ },
+ "Testing, Code Quality & Debug › Kiểm tra chặng: Testing, Code Quality & Debug": {
+  "ten": "Stage Check: Testing & Code Quality",
+  "moTa": "You know which parts of \"Testing & Code Quality\" you have mastered and which to revisit."
+ },
+ "CI/CD & Phát hành › Fastlane": {
+  "ten": "Fastlane",
+  "moTa": "Automate build, signing and upload. It is the standard CI/CD tool for iOS."
+ },
+ "CI/CD & Phát hành › GitHub Actions / Jenkins / CircleCI": {
+  "ten": "GitHub Actions / Jenkins / CircleCI",
+  "moTa": "A CI pipeline that runs tests and builds automatically on every push."
+ },
+ "CI/CD & Phát hành › TestFlight & App Store Distribution": {
+  "ten": "TestFlight & App Store Distribution",
+  "moTa": "TestFlight sends beta builds to testers; the final build goes through App Store Connect review."
+ },
+ "CI/CD & Phát hành › GitLab CI/CD cho iOS": {
+  "ten": "GitLab CI/CD for iOS",
+  "moTa": "Use GitLab CI to build, test and distribute an iOS app automatically through a GitLab repository and the GitLab container registry."
+ },
+ "CI/CD & Phát hành › Azure DevOps cho iOS": {
+  "ten": "Azure DevOps for iOS",
+  "moTa": "Use Azure Pipelines to automate building, testing and deploying an iOS app on Microsoft Azure infrastructure, with macOS agent support."
+ },
+ "CI/CD & Phát hành › App Store Optimization (ASO)": {
+  "ten": "App Store Optimization (ASO)",
+  "moTa": "Optimize the title, keywords, description, screenshots and preview video to raise search ranking and conversion rate on the App Store."
+ },
+ "CI/CD & Phát hành › Thực hành chặng: CI/CD & Phát hành": {
+  "ten": "Stage Practice: CI/CD & Release",
+  "moTa": "You can do the main work of the \"CI/CD & Release\" stage on your own."
+ },
+ "CI/CD & Phát hành › Kiểm tra chặng: CI/CD & Phát hành": {
+  "ten": "Stage Check: CI/CD & Release",
+  "moTa": "You know which parts of \"CI/CD & Release\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng iOS đưa lên TestFlight": {
+  "ten": "Project: An iOS App on TestFlight",
+  "moTa": "You have an iOS app that other people can install."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

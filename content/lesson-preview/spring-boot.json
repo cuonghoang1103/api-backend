@@ -1,0 +1,7508 @@
+{
+ "khoa": "spring-boot",
+ "bai": {
+  "sb-7-1-n-cong-1": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một màn hình 100 lượt đặt, một lời gọi repository trông vô hại, và Hibernate gửi 116 câu SQL. Cùng màn hình đó phục vụ được bằng một câu.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Một chuyến lấy hộp phiếu mượn",
+       "mau": "from bookings b1_0 where b1_0.status=?"
+      },
+      {
+       "cau": "Mỗi phiếu lại đi xuống kho hồ sơ tra một cái tên",
+       "mau": "100× select s1_0.id,s1_0.email,s1_0.student_code from students s1_0 where s1_0.id=?"
+      },
+      {
+       "cau": "Đưa kho hồ sơ một danh sách tất cả tên cần tra",
+       "mau": "where s1_0.id = any (?)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc log SQL",
+     "tieuDe": "Đọc dấu vết của N+1",
+     "gioiThieu": "Dấu `N×` ở đầu là số lần câu đó được gửi đi.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Log SQL",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "1×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " b1_0.id,b1_0.end_at,b1_0.lab_id,b1_0.start_at,b1_0.status,b1_0.student_id "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "bookings"
+          },
+          {
+           "v": "",
+           "t": " b1_0 where b1_0.status=? order by b1_0.id fetch first ? rows only\n"
+          },
+          {
+           "v": "xa",
+           "t": "15×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " l1_0.id,l1_0.capacity,l1_0.code,l1_0.name "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": " l1_0 where l1_0.id=?\n"
+          },
+          {
+           "v": "xa",
+           "t": "100×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " s1_0.id,s1_0.email,s1_0.student_code "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "students"
+          },
+          {
+           "v": "",
+           "t": " s1_0 where s1_0.id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1×",
+           "nghia": "Câu lấy 100 lượt đặt. Đây là số 1 trong \"N+1\"."
+          },
+          {
+           "v": "xa",
+           "t": "15×",
+           "nghia": "Mỗi phòng khác nhau một câu. Cùng một phòng gặp lại thì lấy từ cache cấp 1."
+          },
+          {
+           "v": "xa",
+           "t": "100×",
+           "nghia": "Mỗi sinh viên khác nhau một câu. Cùng một câu lặp nhiều lần chỉ khác tham số là dấu hiệu của N+1."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "gv",
+           "t": "bao nhiêu lần"
+          },
+          {
+           "v": "tu",
+           "t": "bảng nào"
+          },
+          {
+           "v": "xa",
+           "t": "chỗ lặp thừa"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Năm cách",
+     "tieuDe": "Cùng một màn hình, bốn con số",
+     "gioiThieu": "Đo trên PostgreSQL thật với 20 phòng, 200 sinh viên.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số câu SQL gửi đi",
+       "moTa": "Batch fetching là khi không sửa được câu truy vấn: đỡ nhiều nhưng vẫn tăng theo dữ liệu.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "chạm từng dòng",
+         "so": 116
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "nhóm 16",
+         "so": 9
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "một câu",
+         "so": 1
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Thời gian, tính bằng mili giây",
+       "moTa": "Máy đo đang bận và cơ sở dữ liệu nằm sát bên. Qua mạng thật, 115 câu thừa còn đắt hơn nhiều.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "116 câu",
+         "so": 223
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "9 câu",
+         "so": 176
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "1 câu",
+         "so": 37
+        },
+        {
+         "ten": "DTO",
+         "ghiChu": "1 câu, 3 cột",
+         "so": 10
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao N+1 trốn kỹ lúc phát triển?",
+      "dapAn": [
+       "Vì IDE giấu log",
+       "Vì dữ liệu thử ít phòng, cache cấp 1 che gần hết số câu",
+       "Vì chỉ xảy ra ở Oracle"
+      ],
+      "dung": 1,
+      "vi": "N là số phía cha khác nhau. Dữ liệu thử có ba phòng thì chỉ thừa ba câu."
+     },
+     {
+      "hoi": "Danh sách chỉ đọc, cần đúng ba cột. Cách nào rẻ nhất?",
+      "dapAn": [
+       "DTO projection",
+       "LAZY rồi chạm từng dòng",
+       "Batch fetching"
+      ],
+      "dung": 0,
+      "vi": "Một câu, ba cột, 0 entity được nạp, 10 ms trong phép đo."
+     },
+     {
+      "hoi": "Không sửa được câu truy vấn vì nằm trong thư viện. Làm gì trước?",
+      "dapAn": [
+       "Bỏ thư viện",
+       "Đặt `hibernate.default_batch_fetch_size`",
+       "Tăng RAM"
+      ],
+      "dung": 1,
+      "vi": "116 câu còn 9 câu mà không sửa dòng mã nào. Nhưng đó là giảm nhẹ, không phải thiết kế."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One screen of 100 bookings, one innocent-looking repository call, and Hibernate sends 116 SQL statements. The same screen can be served with a single one.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "One trip to fetch the box of loan slips",
+       "mau": "from bookings b1_0 where b1_0.status=?"
+      },
+      {
+       "cau": "For every slip, another walk down to the archive to look up one name",
+       "mau": "100× select s1_0.id,s1_0.email,s1_0.student_code from students s1_0 where s1_0.id=?"
+      },
+      {
+       "cau": "Handing the archive one list with every name you need",
+       "mau": "where s1_0.id = any (?)"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the SQL log",
+     "tieuDe": "The fingerprint of N+1",
+     "gioiThieu": "The `N×` in front is how many times that statement was sent.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "SQL log",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "1×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " b1_0.id,b1_0.end_at,b1_0.lab_id,b1_0.start_at,b1_0.status,b1_0.student_id "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "bookings"
+          },
+          {
+           "v": "",
+           "t": " b1_0 where b1_0.status=? order by b1_0.id fetch first ? rows only\n"
+          },
+          {
+           "v": "xa",
+           "t": "15×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " l1_0.id,l1_0.capacity,l1_0.code,l1_0.name "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": " l1_0 where l1_0.id=?\n"
+          },
+          {
+           "v": "xa",
+           "t": "100×"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "le",
+           "t": "select"
+          },
+          {
+           "v": "",
+           "t": " s1_0.id,s1_0.email,s1_0.student_code "
+          },
+          {
+           "v": "ca",
+           "t": "from"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "students"
+          },
+          {
+           "v": "",
+           "t": " s1_0 where s1_0.id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1×",
+           "nghia": "The query that fetches the 100 bookings. This is the 1 in \"N+1\"."
+          },
+          {
+           "v": "xa",
+           "t": "15×",
+           "nghia": "One query per different room. A room it has already met comes from the first-level cache."
+          },
+          {
+           "v": "xa",
+           "t": "100×",
+           "nghia": "One query per different student. The same statement repeated with only the parameter changing is the mark of N+1."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "gv",
+           "t": "how many times"
+          },
+          {
+           "v": "tu",
+           "t": "which table"
+          },
+          {
+           "v": "xa",
+           "t": "the repeated part"
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Five ways",
+     "tieuDe": "The same screen, four numbers",
+     "gioiThieu": "Measured on a real PostgreSQL with 20 rooms and 200 students.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "SQL statements sent",
+       "moTa": "Batch fetching is for when you cannot change the query: a big help, but it still grows with the data.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "touch every row",
+         "so": 116
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "groups of 16",
+         "so": 9
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "one query",
+         "so": 1
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Time, in milliseconds",
+       "moTa": "The test machine was busy and the database sits right next to it. Over a real network the 115 extra queries cost far more.",
+       "nhom": [
+        {
+         "ten": "LAZY",
+         "ghiChu": "116 queries",
+         "so": 223
+        },
+        {
+         "ten": "batch",
+         "ghiChu": "9 queries",
+         "so": 176
+        },
+        {
+         "ten": "join fetch",
+         "ghiChu": "1 query",
+         "so": 37
+        },
+        {
+         "ten": "DTO",
+         "ghiChu": "1 query, 3 columns",
+         "so": 10
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does N+1 hide so well during development?",
+      "dapAn": [
+       "The IDE hides the log",
+       "Test data has few rooms, and the first-level cache covers most of the queries",
+       "It only happens on Oracle"
+      ],
+      "dung": 1,
+      "vi": "N is the number of different parents. With three rooms in the test data, only three queries are wasted."
+     },
+     {
+      "hoi": "A read-only list that needs exactly three columns. What is cheapest?",
+      "dapAn": [
+       "DTO projection",
+       "LAZY, then touching each row",
+       "Batch fetching"
+      ],
+      "dung": 0,
+      "vi": "One query, three columns, 0 entities loaded, 10 ms in the measurement."
+     },
+     {
+      "hoi": "You cannot change the query because it lives in a library. What do you do first?",
+      "dapAn": [
+       "Drop the library",
+       "Set `hibernate.default_batch_fetch_size`",
+       "Add RAM"
+      ],
+      "dung": 1,
+      "vi": "From 116 queries down to 9 without touching a line of code. But that is relief, not a design."
+     }
+    ]
+   }
+  },
+  "sb-0-1-cai-dat": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lần chạy đầu tiên của bạn sẽ đỏ lòm. Đó là chuyện bình thường, và Spring Boot đã viết sẵn cách sửa ở cuối màn hình. Bài này dạy bạn đọc đúng chỗ đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đừng đọc cả trăm dòng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Thiếu database",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "APPLICATION FAILED TO START"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Description"
+          },
+          {
+           "v": "",
+           "t": ":\nFailed to configure a "
+          },
+          {
+           "v": "tu",
+           "t": "DataSource"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'url' attribute is not specified"
+          },
+          {
+           "v": "",
+           "t": " and no embedded datasource could be configured."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "APPLICATION FAILED TO START",
+           "nghia": "Tìm khung này trước, bỏ qua stack trace ở trên."
+          },
+          {
+           "v": "ca",
+           "t": "Description",
+           "nghia": "Chuyện gì đã xảy ra, bằng câu thường."
+          },
+          {
+           "v": "tu",
+           "t": "DataSource",
+           "nghia": "Kho kết nối tới cơ sở dữ liệu."
+          },
+          {
+           "v": "gv",
+           "t": "'url' attribute is not specified",
+           "nghia": "Bạn chưa nói cơ sở dữ liệu nằm ở đâu."
+          }
+         ]
+        },
+        {
+         "ten": "Trùng cổng",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "APPLICATION FAILED TO START"
+          },
+          {
+           "v": "",
+           "t": "\nWeb server failed to start. "
+          },
+          {
+           "v": "gv",
+           "t": "Port 8080 was already in use"
+          },
+          {
+           "v": "",
+           "t": ".\n"
+          },
+          {
+           "v": "ok",
+           "t": "Action"
+          },
+          {
+           "v": "",
+           "t": ":"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "Port 8080 was already in use",
+           "nghia": "Có một bản khác đang chạy, thường là bản bạn quên tắt trong IDE."
+          },
+          {
+           "v": "ok",
+           "t": "Action",
+           "nghia": "Phần này nói luôn cách sửa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai lệnh kiểm nhanh",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java -version",
+       "ketQua": [
+        [
+         "openjdk version \"21.0.12.1\" 2026-08-18 LTS"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Kiểm trước tiên",
+       "sac": "ok",
+       "giaiThich": "Thấy 1.8 ở đây nghĩa là một bản Java cũ đang đứng trước trong PATH."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl -s -i localhost:8080/",
+       "ketQua": [
+        [
+         "HTTP/1.1 404"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "App đã sống",
+       "giaiThich": "404 là đúng: máy chủ chạy rồi, chỉ là bạn chưa viết địa chỉ nào."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`mvnw` để làm gì khi máy chưa cài Maven?",
+      "dapAn": [
+       "Không dùng được",
+       "Nó tự tải đúng bản Maven của dự án",
+       "Nó thay cho Java"
+      ],
+      "dung": 1,
+      "vi": "Nhờ vậy cả nhóm và máy build dùng cùng một bản."
+     },
+     {
+      "hoi": "Vì sao tệp jar rỗng mà đã nặng hơn 22 MB?",
+      "dapAn": [
+       "Vì có Java bên trong",
+       "Vì có sẵn Tomcat và các thư viện",
+       "Vì có dữ liệu mẫu"
+      ],
+      "dung": 1,
+      "vi": "Bù lại, chỉ cần một lệnh `java -jar` là chạy."
+     },
+     {
+      "hoi": "Tắt PostgreSQL lúc app đang chạy. Yêu cầu tiếp theo ra sao?",
+      "dapAn": [
+       "Lỗi ngay lập tức",
+       "Chờ khoảng 30 giây rồi trả 500",
+       "Trả dữ liệu cũ"
+      ],
+      "dung": 1,
+      "vi": "Kho kết nối cố xin kết nối mới tới hết thời gian chờ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Your very first run will end in a wall of red. That is normal, and Spring Boot writes the fix at the bottom of the screen. This lesson teaches you where to look.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Skip the hundred lines",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No database",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "APPLICATION FAILED TO START"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Description"
+          },
+          {
+           "v": "",
+           "t": ":\nFailed to configure a "
+          },
+          {
+           "v": "tu",
+           "t": "DataSource"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'url' attribute is not specified"
+          },
+          {
+           "v": "",
+           "t": " and no embedded datasource could be configured."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "APPLICATION FAILED TO START",
+           "nghia": "Find this box first and skip the stack trace above it."
+          },
+          {
+           "v": "ca",
+           "t": "Description",
+           "nghia": "What went wrong, in plain words."
+          },
+          {
+           "v": "tu",
+           "t": "DataSource",
+           "nghia": "The pool of database connections."
+          },
+          {
+           "v": "gv",
+           "t": "'url' attribute is not specified",
+           "nghia": "You never said where the database is."
+          }
+         ]
+        },
+        {
+         "ten": "Port taken",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "APPLICATION FAILED TO START"
+          },
+          {
+           "v": "",
+           "t": "\nWeb server failed to start. "
+          },
+          {
+           "v": "gv",
+           "t": "Port 8080 was already in use"
+          },
+          {
+           "v": "",
+           "t": ".\n"
+          },
+          {
+           "v": "ok",
+           "t": "Action"
+          },
+          {
+           "v": "",
+           "t": ":"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "Port 8080 was already in use",
+           "nghia": "Another copy is running, usually one you forgot in the IDE."
+          },
+          {
+           "v": "ok",
+           "t": "Action",
+           "nghia": "This part tells you how to fix it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Two quick checks",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java -version",
+       "ketQua": [
+        [
+         "openjdk version \"21.0.12.1\" 2026-08-18 LTS"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Check this first",
+       "sac": "ok",
+       "giaiThich": "If you see 1.8 here, an old Java comes first in your PATH."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl -s -i localhost:8080/",
+       "ketQua": [
+        [
+         "HTTP/1.1 404"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "The app is alive",
+       "giaiThich": "404 is right: the server is up, you just have not written any endpoint yet."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is `mvnw` for when Maven is not installed?",
+      "dapAn": [
+       "It will not work",
+       "It downloads the exact Maven the project wants",
+       "It replaces Java"
+      ],
+      "dung": 1,
+      "vi": "That way the team and the build server all use the same version."
+     },
+     {
+      "hoi": "Why is an empty app already over 22 MB?",
+      "dapAn": [
+       "Java is inside",
+       "Tomcat and the libraries are inside",
+       "Sample data"
+      ],
+      "dung": 1,
+      "vi": "In return, a single `java -jar` runs it."
+     },
+     {
+      "hoi": "You stop PostgreSQL while the app runs. What does the next request do?",
+      "dapAn": [
+       "Fails at once",
+       "Waits about 30 seconds, then returns 500",
+       "Returns old data"
+      ],
+      "dung": 1,
+      "vi": "The pool keeps trying for a connection until its timeout."
+     }
+    ]
+   }
+  },
+  "sb-0-2-cau-truc-du-an": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn viết 5 lớp, Spring dựng ra 190 đối tượng. Còn lớp thứ sáu bạn vừa thêm thì nó không thấy, và chẳng báo lỗi gì. Bài này cho bạn nhìn thấy cả hai chuyện đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc danh sách bean",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "BeanCount",
+         "mau": [
+          {
+           "v": "",
+           "t": "Tong so bean: "
+          },
+          {
+           "v": "gv",
+           "t": "190"
+          },
+          {
+           "v": "",
+           "t": "\n  labController -> "
+          },
+          {
+           "v": "tu",
+           "t": "LabController"
+          },
+          {
+           "v": "",
+           "t": "\n  labRepository -> LabRepository"
+          },
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0"
+          },
+          {
+           "v": "",
+           "t": "\n  labService -> "
+          },
+          {
+           "v": "tu",
+           "t": "LabService"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "190",
+           "nghia": "Bạn viết 5. Phần còn lại do Spring Boot tự cấu hình."
+          },
+          {
+           "v": "tu",
+           "t": "LabController",
+           "nghia": "Đúng lớp của bạn."
+          },
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0",
+           "nghia": "Không phải lớp của bạn, mà là một lớp bọc do Spring sinh ra để dịch lỗi cơ sở dữ liệu."
+          }
+         ]
+        },
+        {
+         "ten": "Lớp vô hình",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "xa",
+           "t": "404"
+          },
+          {
+           "v": "",
+           "t": "\nTong so bean: "
+          },
+          {
+           "v": "gv",
+           "t": "190"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "404",
+           "nghia": "Endpoint đã viết đúng mà không có."
+          },
+          {
+           "v": "gv",
+           "t": "190",
+           "nghia": "Vẫn 190: lớp mới nằm ngoài package gốc nên không được quét."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một yêu cầu đi qua ba tầng",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "nhận HTTP"
+        },
+        {
+         "id": "s",
+         "ten": "Service",
+         "phu": "quy tắc"
+        },
+        {
+         "id": "r",
+         "ten": "Repository",
+         "phu": "nói với DB"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "đếm?",
+         "dong": "@GetMapping(\"/labs/count\")"
+        },
+        {
+         "tu": "s",
+         "den": "r",
+         "nhan": "hỏi DB",
+         "dong": "SELECT count(*) FROM lab"
+        },
+        {
+         "tu": "r",
+         "den": "s",
+         "nhan": "3",
+         "ketQua": "duoc",
+         "dong": "LabService.java"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "3",
+         "ketQua": "duoc",
+         "dong": "Map<String, Integer> count() { return Map.of(\"count\", service.count()); }"
+        }
+       ],
+       "ketLuan": "Mỗi tầng chỉ nói chuyện với tầng ngay dưới. Đổi cơ sở dữ liệu thì controller không hay biết."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Endpoint mới trả 404 mà code không lỗi. Kiểm gì đầu tiên?",
+      "dapAn": [
+       "Cổng mạng",
+       "Lớp có nằm trong package gốc không",
+       "Phiên bản Java"
+      ],
+      "dung": 1,
+      "vi": "Spring chỉ quét từ package chứa lớp main trở xuống."
+     },
+     {
+      "hoi": "Cùng một cấu hình có ở application.yml, biến môi trường và tham số dòng lệnh. Ai thắng?",
+      "dapAn": [
+       "application.yml",
+       "Biến môi trường",
+       "Tham số dòng lệnh"
+      ],
+      "dung": 2,
+      "vi": "Càng gần lúc chạy thì càng thắng."
+     },
+     {
+      "hoi": "Vì sao không viết câu SQL ngay trong controller?",
+      "dapAn": [
+       "Vì không chạy được",
+       "Vì khó thử, khó đổi, và quy tắc nghiệp vụ bị rải khắp nơi",
+       "Vì chậm"
+      ],
+      "dung": 1,
+      "vi": "Ba tầng tách ba lý do để sửa code."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You write 5 classes and Spring builds 190 objects. The sixth class you just added is ignored, without a single error. This lesson lets you see both.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the bean list",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "BeanCount",
+         "mau": [
+          {
+           "v": "",
+           "t": "Total beans: "
+          },
+          {
+           "v": "gv",
+           "t": "190"
+          },
+          {
+           "v": "",
+           "t": "\n  labController -> "
+          },
+          {
+           "v": "tu",
+           "t": "LabController"
+          },
+          {
+           "v": "",
+           "t": "\n  labRepository -> LabRepository"
+          },
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0"
+          },
+          {
+           "v": "",
+           "t": "\n  labService -> "
+          },
+          {
+           "v": "tu",
+           "t": "LabService"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "190",
+           "nghia": "You wrote 5. Spring Boot set up the rest."
+          },
+          {
+           "v": "tu",
+           "t": "LabController",
+           "nghia": "Exactly your class."
+          },
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0",
+           "nghia": "Not your class, but a wrapper Spring generated to translate database errors."
+          }
+         ]
+        },
+        {
+         "ten": "The invisible class",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "xa",
+           "t": "404"
+          },
+          {
+           "v": "",
+           "t": "\nTotal beans: "
+          },
+          {
+           "v": "gv",
+           "t": "190"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "404",
+           "nghia": "The endpoint is written correctly and is not there."
+          },
+          {
+           "v": "gv",
+           "t": "190",
+           "nghia": "Still 190: the new class sits outside the root package, so it was never scanned."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "A request through three layers",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "takes HTTP"
+        },
+        {
+         "id": "s",
+         "ten": "Service",
+         "phu": "the rules"
+        },
+        {
+         "id": "r",
+         "ten": "Repository",
+         "phu": "talks to DB"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "count?",
+         "dong": "@GetMapping(\"/labs/count\")"
+        },
+        {
+         "tu": "s",
+         "den": "r",
+         "nhan": "ask the DB",
+         "dong": "SELECT count(*) FROM lab"
+        },
+        {
+         "tu": "r",
+         "den": "s",
+         "nhan": "3",
+         "ketQua": "duoc",
+         "dong": "LabService.java"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "3",
+         "ketQua": "duoc",
+         "dong": "Map<String, Integer> count() { return Map.of(\"count\", service.count()); }"
+        }
+       ],
+       "ketLuan": "Each layer talks only to the one below. Swap the database and the controller never notices."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A new endpoint gives 404 and the code is fine. What do you check first?",
+      "dapAn": [
+       "The port",
+       "Whether the class is under the root package",
+       "The Java version"
+      ],
+      "dung": 1,
+      "vi": "Spring only scans from the package of the main class downwards."
+     },
+     {
+      "hoi": "The same setting is in application.yml, an environment variable and a command-line argument. Who wins?",
+      "dapAn": [
+       "application.yml",
+       "The environment variable",
+       "The command-line argument"
+      ],
+      "dung": 2,
+      "vi": "The closer to launch time, the stronger."
+     },
+     {
+      "hoi": "Why not write SQL in the controller?",
+      "dapAn": [
+       "It will not run",
+       "It is hard to test and change, and business rules end up everywhere",
+       "It is slow"
+      ],
+      "dung": 1,
+      "vi": "Three layers separate three reasons to change code."
+     }
+    ],
+    "dichTu": {
+     "Total beans: 190": "Tong so bean: 190"
+    }
+   }
+  },
+  "sb-1-1-record-var": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "32 dòng chỉ để nói phòng lab có id, tên và sức chứa. Với record thì một dòng. Nhưng record có một lỗ hổng mà nhiều người tưởng là không có.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "So hai record giống hệt",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Demo1",
+         "mau": [
+          {
+           "v": "",
+           "t": "Lab[id=1, name=Lab AI, capacity="
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": "]\na == b       = "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\na.equals(b)  = "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nLab[id=1, name=Lab AI, capacity="
+          },
+          {
+           "v": "ca",
+           "t": "40"
+          },
+          {
+           "v": "",
+           "t": "] | a vẫn là "
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Hai đối tượng nằm ở hai chỗ."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Dữ liệu giống nhau nên coi là bằng nhau. Bạn không phải viết `equals`."
+          },
+          {
+           "v": "ca",
+           "t": "40",
+           "nghia": "Muốn \"đổi\" thì tạo record mới. Bản cũ vẫn là 30."
+          }
+         ]
+        },
+        {
+         "ten": "Lỗ hổng",
+         "mau": [
+          {
+           "v": "",
+           "t": "record thường: [08:00, 10:00, "
+          },
+          {
+           "v": "xa",
+           "t": "13:00"
+          },
+          {
+           "v": "",
+           "t": "]\nrecord an toàn: [08:00, "
+          },
+          {
+           "v": "ok",
+           "t": "10:00"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "13:00",
+           "nghia": "Có người thêm vào danh sách gốc, và record \"bất biến\" đổi theo."
+          },
+          {
+           "v": "ok",
+           "t": "10:00",
+           "nghia": "Bản an toàn chép danh sách bằng `List.copyOf` lúc tạo."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Kiểm dữ liệu ngay ở cửa",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số dòng mã cho cùng một lớp dữ liệu",
+       "moTa": "Cùng constructor, getter, equals, hashCode, toString.",
+       "nhom": [
+        {
+         "ten": "LabClass.java",
+         "ghiChu": "viết tay",
+         "so": 32
+        },
+        {
+         "ten": "Lab.java",
+         "ghiChu": "record",
+         "so": 1
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao không nhận request thẳng vào entity?",
+      "dapAn": [
+       "Vì chậm",
+       "Vì kẻ gian thêm trường admin là được cấp quyền",
+       "Vì JSON không hợp"
+      ],
+      "dung": 1,
+      "vi": "Dùng một record chỉ có đúng những trường cho phép gửi lên."
+     },
+     {
+      "hoi": "`var list = new ArrayList<>();` là danh sách gì?",
+      "dapAn": [
+       "String",
+       "Object",
+       "Tự đoán khi thêm phần tử"
+      ],
+      "dung": 1,
+      "vi": "Không có gì để suy ra kiểu, nên thành Object."
+     },
+     {
+      "hoi": "Record làm entity JPA được không?",
+      "dapAn": [
+       "Được",
+       "Không, entity cần sửa được và cần lớp con",
+       "Được nếu có @Id"
+      ],
+      "dung": 1,
+      "vi": "Record hợp cho dữ liệu vào, dữ liệu ra và khoá."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "32 lines just to say that a lab has an id, a name and a capacity. A record needs one. But records have a hole many people think is not there.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Comparing two identical records",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Demo1",
+         "mau": [
+          {
+           "v": "",
+           "t": "Lab[id=1, name=Lab AI, capacity="
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": "]\na == b       = "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\na.equals(b)  = "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nLab[id=1, name=Lab AI, capacity="
+          },
+          {
+           "v": "ca",
+           "t": "40"
+          },
+          {
+           "v": "",
+           "t": "] | a is still "
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Two objects in two places."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Same data, so they are equal. You never wrote `equals`."
+          },
+          {
+           "v": "ca",
+           "t": "40",
+           "nghia": "To \"change\" it you make a new one. The old one still says 30."
+          }
+         ]
+        },
+        {
+         "ten": "The hole",
+         "mau": [
+          {
+           "v": "",
+           "t": "plain record: [08:00, 10:00, "
+          },
+          {
+           "v": "xa",
+           "t": "13:00"
+          },
+          {
+           "v": "",
+           "t": "]\nsafe record: [08:00, "
+          },
+          {
+           "v": "ok",
+           "t": "10:00"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "13:00",
+           "nghia": "Somebody added to the original list and the \"immutable\" record changed too."
+          },
+          {
+           "v": "ok",
+           "t": "10:00",
+           "nghia": "The safe one copies the list with `List.copyOf` when it is built."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Check the data at the door",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Lines of code for the same data class",
+       "moTa": "Same constructor, getters, equals, hashCode and toString.",
+       "nhom": [
+        {
+         "ten": "LabClass.java",
+         "ghiChu": "by hand",
+         "so": 32
+        },
+        {
+         "ten": "Lab.java",
+         "ghiChu": "record",
+         "so": 1
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why not bind a request straight onto an entity?",
+      "dapAn": [
+       "It is slow",
+       "Someone adds an admin field and gets the role",
+       "JSON does not fit"
+      ],
+      "dung": 1,
+      "vi": "Use a record holding only the fields clients may send."
+     },
+     {
+      "hoi": "`var list = new ArrayList<>();` is a list of what?",
+      "dapAn": [
+       "String",
+       "Object",
+       "Decided when you add"
+      ],
+      "dung": 1,
+      "vi": "There is nothing to infer from, so it becomes Object."
+     },
+     {
+      "hoi": "Can a record be a JPA entity?",
+      "dapAn": [
+       "Yes",
+       "No, entities must be mutable and allow subclasses",
+       "Yes, with @Id"
+      ],
+      "dung": 1,
+      "vi": "Records suit input, output and keys."
+     }
+    ],
+    "dichTu": {
+     "Lab[id=1, name=Lab AI, capacity=40] | a is still 30": "Lab[id=1, name=Lab AI, capacity=40] | a vẫn là 30",
+     "plain record: [08:00, 10:00, 13:00]": "record thường: [08:00, 10:00, 13:00]",
+     "safe record: [08:00, 10:00]": "record an toàn: [08:00, 10:00]"
+    }
+   }
+  },
+  "sb-1-2-pattern-matching": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Thêm một trạng thái mới cho lượt đặt phòng. Có bao nhiêu chỗ trong code phải sửa theo? Với `sealed`, trình biên dịch đi tìm giúp bạn và không cho build tới khi sửa hết.",
+    "moXe": {
+     "nhan": "Đọc lỗi biên dịch",
+     "tieuDe": "Lỗi có ích nhất của bạn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Thiếu nhánh",
+         "mau": [
+          {
+           "v": "",
+           "t": "ThemTrangThai.java:"
+          },
+          {
+           "v": "gv",
+           "t": "13"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "error"
+          },
+          {
+           "v": "",
+           "t": ": the switch expression "
+          },
+          {
+           "v": "ca",
+           "t": "does not cover all possible input values"
+          },
+          {
+           "v": "",
+           "t": "\n        return "
+          },
+          {
+           "v": "tu",
+           "t": "switch"
+          },
+          {
+           "v": "",
+           "t": " (s) {"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "13",
+           "nghia": "Đúng dòng phải sửa."
+          },
+          {
+           "v": "ca",
+           "t": "does not cover all possible input values",
+           "nghia": "Vừa thêm `NoShow` mà switch này chưa nói phải làm gì."
+          }
+         ]
+        },
+        {
+         "ten": "Người lạ",
+         "mau": [
+          {
+           "v": "",
+           "t": "Troi.java:5: "
+          },
+          {
+           "v": "xa",
+           "t": "error"
+          },
+          {
+           "v": "",
+           "t": ": class is not allowed to extend "
+          },
+          {
+           "v": "ca",
+           "t": "sealed class"
+          },
+          {
+           "v": "",
+           "t": ": BookingStatus (as it is not listed in its "
+          },
+          {
+           "v": "ok",
+           "t": "'permits' clause"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "sealed class",
+           "nghia": "Cây kiểu đã đóng."
+          },
+          {
+           "v": "ok",
+           "t": "'permits' clause",
+           "nghia": "Chỉ những lớp có tên ở đây mới được vào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Một switch, năm câu trả lời",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java Status.java",
+       "ketQua": [
+        [
+         "Chờ duyệt"
+        ],
+        [
+         "Huỷ muộn (tính phí)"
+        ]
+       ],
+       "nhan": "Theo trạng thái",
+       "sac": "ok",
+       "giaiThich": "Mỗi nhánh vừa nhận ra kiểu vừa lấy luôn dữ liệu bên trong, không phải ép kiểu."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao không nên thêm `default` vào switch trên kiểu sealed?",
+      "dapAn": [
+       "Vì chậm",
+       "Vì nó làm mất lời nhắc của trình biên dịch khi có kiểu mới",
+       "Vì sai cú pháp"
+      ],
+      "dung": 1,
+      "vi": "Kiểu mới sẽ lặng lẽ rơi vào default."
+     },
+     {
+      "hoi": "Khi nào enum là đủ, khi nào cần sealed?",
+      "dapAn": [
+       "Luôn dùng enum",
+       "Mỗi trạng thái có dữ liệu riêng thì cần sealed",
+       "Luôn dùng sealed"
+      ],
+      "dung": 1,
+      "vi": "Từ chối thì có lý do, đã duyệt thì có người duyệt."
+     },
+     {
+      "hoi": "Quên `break` trong switch kiểu cũ thì sao?",
+      "dapAn": [
+       "Báo lỗi",
+       "Chạy luôn sang nhánh kế tiếp",
+       "Dừng lại"
+      ],
+      "dung": 1,
+      "vi": "Cú pháp mũi tên không có lỗi này."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You add a new booking status. How many places need updating? With `sealed`, the compiler finds them and refuses to build until you fix every one.",
+    "moXe": {
+     "nhan": "Read the compile error",
+     "tieuDe": "The most useful error you get",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Missing case",
+         "mau": [
+          {
+           "v": "",
+           "t": "ThemTrangThai.java:"
+          },
+          {
+           "v": "gv",
+           "t": "13"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "error"
+          },
+          {
+           "v": "",
+           "t": ": the switch expression "
+          },
+          {
+           "v": "ca",
+           "t": "does not cover all possible input values"
+          },
+          {
+           "v": "",
+           "t": "\n        return "
+          },
+          {
+           "v": "tu",
+           "t": "switch"
+          },
+          {
+           "v": "",
+           "t": " (s) {"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "13",
+           "nghia": "The exact line to fix."
+          },
+          {
+           "v": "ca",
+           "t": "does not cover all possible input values",
+           "nghia": "You just added `NoShow` and this switch does not say what to do with it."
+          }
+         ]
+        },
+        {
+         "ten": "A stranger",
+         "mau": [
+          {
+           "v": "",
+           "t": "Troi.java:5: "
+          },
+          {
+           "v": "xa",
+           "t": "error"
+          },
+          {
+           "v": "",
+           "t": ": class is not allowed to extend "
+          },
+          {
+           "v": "ca",
+           "t": "sealed class"
+          },
+          {
+           "v": "",
+           "t": ": BookingStatus (as it is not listed in its "
+          },
+          {
+           "v": "ok",
+           "t": "'permits' clause"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "sealed class",
+           "nghia": "The family is closed."
+          },
+          {
+           "v": "ok",
+           "t": "'permits' clause",
+           "nghia": "Only the classes named here may join."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "One switch, five answers",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java Status.java",
+       "ketQua": [
+        [
+         "Waiting for approval"
+        ],
+        [
+         "Cancelled late (a fee applies)"
+        ]
+       ],
+       "nhan": "By status",
+       "sac": "ok",
+       "giaiThich": "Each case recognises the type and unpacks its data in one go, with no casts."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why avoid `default` in a switch over a sealed type?",
+      "dapAn": [
+       "It is slow",
+       "You lose the compiler reminder when a new type appears",
+       "It is a syntax error"
+      ],
+      "dung": 1,
+      "vi": "The new type would quietly fall into default."
+     },
+     {
+      "hoi": "When is an enum enough, and when do you need sealed?",
+      "dapAn": [
+       "Always enum",
+       "Sealed when each state carries its own data",
+       "Always sealed"
+      ],
+      "dung": 1,
+      "vi": "A rejection has a reason, an approval has an approver."
+     },
+     {
+      "hoi": "What if you forget `break` in an old-style switch?",
+      "dapAn": [
+       "An error",
+       "It runs on into the next case",
+       "It stops"
+      ],
+      "dung": 1,
+      "vi": "The arrow form does not have this problem."
+     }
+    ],
+    "dichTu": {
+     "Waiting for approval": "Chờ duyệt",
+     "Cancelled late (a fee applies)": "Huỷ muộn (tính phí)"
+    }
+   }
+  },
+  "sb-1-3-generics-lambda": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`List<String>` mà bên trong có số 42, và chương trình chỉ nổ khi bạn lấy ra ở một dòng khác hẳn. Hiểu vì sao thì bạn đọc được mọi cảnh báo unchecked của Spring.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Kiểu biến mất lúc chạy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Erasure",
+         "mau": [
+          {
+           "v": "",
+           "t": "Erasure.java:"
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ai",
+           "t": "warning"
+          },
+          {
+           "v": "",
+           "t": ": [unchecked] unchecked call to add(E)\nsize = "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " — chưa ai phát hiện\n"
+          },
+          {
+           "v": "xa",
+           "t": "ClassCastException"
+          },
+          {
+           "v": "",
+           "t": ": class java.lang.Integer cannot be cast to class java.lang.String\n    at Erasure.main(Erasure.java:"
+          },
+          {
+           "v": "xa",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "warning",
+           "nghia": "Cảnh báo duy nhất bạn nhận được. Đừng bỏ qua."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "Dòng gây lỗi: số 42 lọt vào."
+          },
+          {
+           "v": "xa",
+           "t": "12",
+           "nghia": "Dòng nổ: lúc lấy ra. Lúc chạy, danh sách không nhớ nó chỉ chứa String."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Vì sao Spring cứ đòi lambda",
+     "gioiThieu": "Bạn đưa phần việc, Spring lo mở và đóng giao dịch quanh nó.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "Code của bạn",
+         "phu": "lambda"
+        },
+        {
+         "id": "t",
+         "ten": "TxTemplate",
+         "phu": "khuôn có sẵn"
+        },
+        {
+         "id": "d",
+         "ten": "Cơ sở dữ liệu",
+         "phu": "booking"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "đưa việc",
+         "dong": "TxTemplate.java"
+        },
+        {
+         "tu": "t",
+         "den": "d",
+         "nhan": "BEGIN",
+         "dong": "BEGIN"
+        },
+        {
+         "tu": "t",
+         "den": "d",
+         "nhan": "INSERT",
+         "ketQua": "hong",
+         "dong": "INSERT booking"
+        },
+        {
+         "tu": "t",
+         "den": "d",
+         "nhan": "ROLLBACK",
+         "ketQua": "duoc",
+         "dong": "ROLLBACK because lab đã kín lịch"
+        }
+       ],
+       "ketLuan": "Bạn chỉ viết phần giữa. Lỗi ở đâu thì khuôn cũng nhớ quay lại, không ai quên được."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`List<? extends Number>` cho phép làm gì?",
+      "dapAn": [
+       "Thêm số vào",
+       "Lấy số ra",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Không biết đích xác là danh sách Integer hay Double nên không cho thêm."
+     },
+     {
+      "hoi": "Vì sao `Runnable r = () -> count++;` không biên dịch được?",
+      "dapAn": [
+       "Sai cú pháp",
+       "Biến cục bộ dùng trong lambda không được đổi",
+       "Thiếu kiểu trả về"
+      ],
+      "dung": 1,
+      "vi": "Lambda có thể chạy sau, ở luồng khác. Cần đếm thì dùng `AtomicInteger`."
+     },
+     {
+      "hoi": "Lambda có phải là lớp ẩn danh viết tắt không?",
+      "dapAn": [
+       "Phải",
+       "Không, nó được tạo lúc chạy qua invokedynamic",
+       "Tuỳ phiên bản"
+      ],
+      "dung": 1,
+      "vi": "Vì vậy không có tệp class riêng cho mỗi lambda."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A `List<String>` with the number 42 inside, and the program only blows up when you read it on a completely different line. Know why, and every unchecked warning makes sense.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Types vanish at run time",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Erasure",
+         "mau": [
+          {
+           "v": "",
+           "t": "Erasure.java:"
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ai",
+           "t": "warning"
+          },
+          {
+           "v": "",
+           "t": ": [unchecked] unchecked call to add(E)\nsize = "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " — nobody has noticed\n"
+          },
+          {
+           "v": "xa",
+           "t": "ClassCastException"
+          },
+          {
+           "v": "",
+           "t": ": class java.lang.Integer cannot be cast to class java.lang.String\n    at Erasure.main(Erasure.java:"
+          },
+          {
+           "v": "xa",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "warning",
+           "nghia": "The only warning you get. Do not ignore it."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "The guilty line: 42 slips in."
+          },
+          {
+           "v": "xa",
+           "t": "12",
+           "nghia": "The line that blows up: reading it. At run time the list has forgotten it was for strings."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Why Spring keeps asking for lambdas",
+     "gioiThieu": "You hand over the work, and Spring opens and closes the transaction around it.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "Your code",
+         "phu": "lambda"
+        },
+        {
+         "id": "t",
+         "ten": "TxTemplate",
+         "phu": "the template"
+        },
+        {
+         "id": "d",
+         "ten": "Database",
+         "phu": "booking"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "t",
+         "nhan": "the work",
+         "dong": "TxTemplate.java"
+        },
+        {
+         "tu": "t",
+         "den": "d",
+         "nhan": "BEGIN",
+         "dong": "BEGIN"
+        },
+        {
+         "tu": "t",
+         "den": "d",
+         "nhan": "INSERT",
+         "ketQua": "hong",
+         "dong": "INSERT booking"
+        },
+        {
+         "tu": "t",
+         "den": "d",
+         "nhan": "ROLLBACK",
+         "ketQua": "duoc",
+         "dong": "ROLLBACK because the lab is full"
+        }
+       ],
+       "ketLuan": "You only write the middle. Whatever fails, the template remembers to roll back, so nobody can forget."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What can you do with a `List<? extends Number>`?",
+      "dapAn": [
+       "Add numbers",
+       "Read numbers",
+       "Both"
+      ],
+      "dung": 1,
+      "vi": "It may be a list of Integer or of Double, so adding is not allowed."
+     },
+     {
+      "hoi": "Why does `Runnable r = () -> count++;` not compile?",
+      "dapAn": [
+       "Bad syntax",
+       "A local variable used in a lambda must not change",
+       "No return type"
+      ],
+      "dung": 1,
+      "vi": "It may run later on another thread. Use `AtomicInteger` to count."
+     },
+     {
+      "hoi": "Is a lambda just a shorter anonymous class?",
+      "dapAn": [
+       "Yes",
+       "No, it is created at run time through invokedynamic",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "That is why there is no extra class file for each lambda."
+     }
+    ],
+    "dichTu": {
+     "size = 1 — nobody has noticed": "size = 1 — chưa ai phát hiện",
+     "ROLLBACK because the lab is full": "ROLLBACK because lab đã kín lịch"
+    }
+   }
+  },
+  "sb-1-4-exception-java": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai giờ sáng, log có một stack trace dài ba màn hình. Người có nghề nhìn mười giây là biết hỏng ở đâu. Bài này là mười giây đó.",
+    "moXe": {
+     "nhan": "Đọc stack trace",
+     "tieuDe": "Có nguyên nhân và mất nguyên nhân",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Làm đúng",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "Chain$BookingConflictException"
+          },
+          {
+           "v": "",
+           "t": ": Lab 7 is already booked for that slot\n    at Chain$BookingService.book(Chain.java:21)\n"
+          },
+          {
+           "v": "ok",
+           "t": "Caused by"
+          },
+          {
+           "v": "",
+           "t": ": java.sql.SQLException: duplicate key value violates unique constraint "
+          },
+          {
+           "v": "ai",
+           "t": "\"booking_no_overlap\""
+          },
+          {
+           "v": "",
+           "t": "\n    at Chain$BookingRepository.insert(Chain.java:"
+          },
+          {
+           "v": "gv",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Chain$BookingConflictException",
+           "nghia": "Dòng đầu nói bằng tiếng nghiệp vụ: phòng đã có người đặt."
+          },
+          {
+           "v": "ok",
+           "t": "Caused by",
+           "nghia": "Đi thẳng xuống đây. Nguyên nhân gốc nằm ở `Caused by` cuối cùng."
+          },
+          {
+           "v": "gv",
+           "t": "6",
+           "nghia": "Dòng thật sự hỏng, trong code của bạn."
+          }
+         ]
+        },
+        {
+         "ten": "Làm sai",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "java.lang.RuntimeException"
+          },
+          {
+           "v": "",
+           "t": ": duplicate key value violates unique constraint \"booking_no_overlap\"\n    at Chain$BookingService.bookBad(Chain.java:"
+          },
+          {
+           "v": "xa",
+           "t": "27"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "java.lang.RuntimeException",
+           "nghia": "Tên lỗi không nói lên điều gì."
+          },
+          {
+           "v": "xa",
+           "t": "27",
+           "nghia": "Chỗ bọc lại lỗi, không phải chỗ hỏng. Dòng trong repository đã mất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đóng tài nguyên không cần nhớ",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java Twr.java",
+       "ketQua": [
+        [
+         "open connection"
+        ],
+        [
+         "close statement"
+        ],
+        [
+         "close connection"
+        ],
+        [
+         "caught: query failed"
+        ],
+        [
+         "  suppressed: close statement failed"
+        ]
+       ],
+       "nhan": "try-with-resources",
+       "sac": "ok",
+       "giaiThich": "Truy vấn hỏng mà vẫn đóng đủ, theo thứ tự ngược lại. Lỗi lúc đóng được giữ kèm, không đè lên lỗi thật."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`return` nằm trong `finally` thì sao?",
+      "dapAn": [
+       "Không sao",
+       "Nuốt mất exception",
+       "Không biên dịch được"
+      ],
+      "dung": 1,
+      "vi": "Hàm \"thành công\" trong khi thật ra đã hỏng."
+     },
+     {
+      "hoi": "Bọc lỗi lại thì phải nhớ gì?",
+      "dapAn": [
+       "Viết message thật dài",
+       "Truyền lỗi gốc vào làm cause",
+       "In ra console"
+      ],
+      "dung": 1,
+      "vi": "Thiếu nó là mất đúng dòng cần tìm."
+     },
+     {
+      "hoi": "Trả stack trace cho người dùng API có sao không?",
+      "dapAn": [
+       "Tiện cho họ gỡ lỗi",
+       "Không, nó lộ thư viện, phiên bản, tên bảng",
+       "Chỉ xấu về giao diện"
+      ],
+      "dung": 1,
+      "vi": "Trả một mã lỗi, còn chi tiết để trong log."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "It is 2 a.m. and the log holds three screens of stack trace. Someone experienced finds the fault in ten seconds. This lesson is those ten seconds.",
+    "moXe": {
+     "nhan": "Read the stack trace",
+     "tieuDe": "With and without the cause",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Done right",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "Chain$BookingConflictException"
+          },
+          {
+           "v": "",
+           "t": ": Lab 7 is already booked for that slot\n    at Chain$BookingService.book(Chain.java:21)\n"
+          },
+          {
+           "v": "ok",
+           "t": "Caused by"
+          },
+          {
+           "v": "",
+           "t": ": java.sql.SQLException: duplicate key value violates unique constraint "
+          },
+          {
+           "v": "ai",
+           "t": "\"booking_no_overlap\""
+          },
+          {
+           "v": "",
+           "t": "\n    at Chain$BookingRepository.insert(Chain.java:"
+          },
+          {
+           "v": "gv",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Chain$BookingConflictException",
+           "nghia": "The first line speaks business: the lab is already booked."
+          },
+          {
+           "v": "ok",
+           "t": "Caused by",
+           "nghia": "Go straight here. The root cause is the last `Caused by`."
+          },
+          {
+           "v": "gv",
+           "t": "6",
+           "nghia": "The line that really failed, in your own code."
+          }
+         ]
+        },
+        {
+         "ten": "Done wrong",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "java.lang.RuntimeException"
+          },
+          {
+           "v": "",
+           "t": ": duplicate key value violates unique constraint \"booking_no_overlap\"\n    at Chain$BookingService.bookBad(Chain.java:"
+          },
+          {
+           "v": "xa",
+           "t": "27"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "java.lang.RuntimeException",
+           "nghia": "The name tells you nothing."
+          },
+          {
+           "v": "xa",
+           "t": "27",
+           "nghia": "Where it was rewrapped, not where it broke. The repository line is gone."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Closing without remembering",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java Twr.java",
+       "ketQua": [
+        [
+         "open connection"
+        ],
+        [
+         "close statement"
+        ],
+        [
+         "close connection"
+        ],
+        [
+         "caught: query failed"
+        ],
+        [
+         "  suppressed: close statement failed"
+        ]
+       ],
+       "nhan": "try-with-resources",
+       "sac": "ok",
+       "giaiThich": "The query failed and everything still closed, in reverse order. The closing error is attached and does not hide the real one."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does a `return` inside `finally` do?",
+      "dapAn": [
+       "Nothing special",
+       "It swallows the exception",
+       "It does not compile"
+      ],
+      "dung": 1,
+      "vi": "The method \"succeeds\" when it has actually failed."
+     },
+     {
+      "hoi": "What must you remember when you rewrap an exception?",
+      "dapAn": [
+       "Write a long message",
+       "Pass the original as the cause",
+       "Print it"
+      ],
+      "dung": 1,
+      "vi": "Without it you lose the very line you need."
+     },
+     {
+      "hoi": "Is it fine to return the stack trace to API users?",
+      "dapAn": [
+       "Handy for their debugging",
+       "No, it reveals libraries, versions and table names",
+       "It only looks ugly"
+      ],
+      "dung": 1,
+      "vi": "Return an error code and keep the details in the log."
+     }
+    ]
+   }
+  },
+  "sb-1-5-collections": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"LinkedList chèn đầu nhanh hơn\" là đúng, và gần như không bao giờ quan trọng. Bài này đo thật để bạn chọn collection bằng con số thay vì bằng câu thuộc lòng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Set mà chứa bản trùng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "equals / hashCode",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "quên hashCode"
+          },
+          {
+           "v": "",
+           "t": ": size = "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", contains = "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "record"
+          },
+          {
+           "v": "",
+           "t": "      : size = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", contains = "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "đổi khoá"
+          },
+          {
+           "v": "",
+           "t": "    : contains(chính nó) = "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": ", size = 1, remove = false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Hai phòng giống hệt nhau mà Set giữ cả hai, vì hash khác nhau."
+          },
+          {
+           "v": "ok",
+           "t": "record",
+           "nghia": "Tự có `equals` và `hashCode` khớp nhau."
+          },
+          {
+           "v": "ca",
+           "t": "đổi khoá",
+           "nghia": "Sửa đối tượng sau khi cho vào Set thì chính nó cũng không tìm thấy mình."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đọc ngẫu nhiên, đo thật",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho cùng số lần get(i)",
+       "moTa": "LinkedList phải đi từng nút tới vị trí cần. ArrayList nhảy thẳng tới.",
+       "nhom": [
+        {
+         "ten": "ArrayList",
+         "ghiChu": "get",
+         "so": 1.0
+        },
+        {
+         "ten": "LinkedList",
+         "ghiChu": "get",
+         "so": 712.4
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để chèn vào đầu",
+       "moTa": "Đây là chỗ ArrayList thua. Cần chèn hai đầu thì dùng ArrayDeque.",
+       "nhom": [
+        {
+         "ten": "ArrayList",
+         "ghiChu": "dời cả mảng",
+         "so": 5284.7
+        },
+        {
+         "ten": "LinkedList",
+         "ghiChu": "đổi một con trỏ",
+         "so": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cần tìm ca học gần nhất trước 12:00. Dùng gì?",
+      "dapAn": [
+       "HashMap",
+       "LinkedHashMap",
+       "TreeMap"
+      ],
+      "dung": 2,
+      "vi": "Nó giữ khoá theo thứ tự nên trả lời được câu \"gần nhất\"."
+     },
+     {
+      "hoi": "`Map.of` duyệt theo thứ tự nào?",
+      "dapAn": [
+       "Thứ tự viết",
+       "Không cố định, đổi giữa các lần chạy",
+       "Bảng chữ cái"
+      ],
+      "dung": 1,
+      "vi": "Cần thứ tự thì dùng `LinkedHashMap`."
+     },
+     {
+      "hoi": "Kẻ gian gửi hàng vạn tham số có cùng hashCode để làm gì?",
+      "dapAn": [
+       "Để đọc dữ liệu",
+       "Để dồn vào một ngăn, làm máy chủ kiệt CPU",
+       "Để đăng nhập"
+      ],
+      "dung": 1,
+      "vi": "Java 8 đổi ngăn đông thành cây nên đỡ hơn nhiều, và Tomcat giới hạn số tham số."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"LinkedList is faster at inserting\" is true and almost never matters. This lesson measures it, so you choose a collection by numbers and not by heart.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A Set with duplicates",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "equals / hashCode",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "no hashCode"
+          },
+          {
+           "v": "",
+           "t": ": size = "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ", contains = "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "record"
+          },
+          {
+           "v": "",
+           "t": "      : size = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", contains = "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "key changed"
+          },
+          {
+           "v": "",
+           "t": "    : contains(itself) = "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": ", size = 1, remove = false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Two identical labs and the Set keeps both, because the hashes differ."
+          },
+          {
+           "v": "ok",
+           "t": "record",
+           "nghia": "Comes with matching `equals` and `hashCode`."
+          },
+          {
+           "v": "ca",
+           "t": "key changed",
+           "nghia": "Change an object after adding it and the Set cannot even find that same object."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Random reads, measured",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for the same number of get(i)",
+       "moTa": "LinkedList walks node by node. ArrayList jumps straight there.",
+       "nhom": [
+        {
+         "ten": "ArrayList",
+         "ghiChu": "get",
+         "so": 1.0
+        },
+        {
+         "ten": "LinkedList",
+         "ghiChu": "get",
+         "so": 712.4
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to insert at the front",
+       "moTa": "This is where ArrayList loses. To insert at both ends, use ArrayDeque.",
+       "nhom": [
+        {
+         "ten": "ArrayList",
+         "ghiChu": "shifts the array",
+         "so": 5284.7
+        },
+        {
+         "ten": "LinkedList",
+         "ghiChu": "moves one pointer",
+         "so": 0.4
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You need the closest slot before 12:00. Which map?",
+      "dapAn": [
+       "HashMap",
+       "LinkedHashMap",
+       "TreeMap"
+      ],
+      "dung": 2,
+      "vi": "It keeps keys sorted, so it can answer \"closest\"."
+     },
+     {
+      "hoi": "In what order does `Map.of` iterate?",
+      "dapAn": [
+       "As written",
+       "Not fixed, it changes between runs",
+       "Alphabetical"
+      ],
+      "dung": 1,
+      "vi": "Use `LinkedHashMap` when order matters."
+     },
+     {
+      "hoi": "Why would an attacker send tens of thousands of parameters with the same hashCode?",
+      "dapAn": [
+       "To read data",
+       "To pile them into one bucket and burn the CPU",
+       "To log in"
+      ],
+      "dung": 1,
+      "vi": "Java 8 turns crowded buckets into trees, which helps a lot, and Tomcat caps the number of parameters."
+     }
+    ],
+    "dichTu": {
+     "no hashCode: size = 2, contains = false": "quên hashCode: size = 2, contains = false",
+     "key changed    : contains(itself) = false, size = 1, remove = false": "đổi khoá    : contains(chính nó) = false, size = 1, remove = false"
+    }
+   }
+  },
+  "sb-2-1-stream-api": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Stream không chạy từng bước trên cả danh sách. Nó cầm từng phần tử đi hết đường ống, và dừng ngay khi đủ. Nhìn log một lần là hết nhầm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Lười một cách có ích",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "findFirst",
+         "mau": [
+          {
+           "v": "",
+           "t": "filter "
+          },
+          {
+           "v": "nh",
+           "t": "Lab AI"
+          },
+          {
+           "v": "",
+           "t": "\nfilter "
+          },
+          {
+           "v": "tu",
+           "t": "Lab IoT"
+          },
+          {
+           "v": "",
+           "t": "\nmap    "
+          },
+          {
+           "v": "tu",
+           "t": "Lab IoT"
+          },
+          {
+           "v": "",
+           "t": "\nresult = "
+          },
+          {
+           "v": "ok",
+           "t": "LAB IOT"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "Lab AI",
+           "nghia": "Không đạt điều kiện, bỏ, đi tiếp."
+          },
+          {
+           "v": "tu",
+           "t": "Lab IoT",
+           "nghia": "Đạt, nên được đưa sang map ngay, không chờ phần tử khác."
+          },
+          {
+           "v": "ok",
+           "t": "LAB IOT",
+           "nghia": "Có kết quả rồi thì dừng. Lab Mạng và Lab Robot chưa hề bị đụng tới."
+          }
+         ]
+        },
+        {
+         "ten": "sorted",
+         "mau": [
+          {
+           "v": "",
+           "t": "before sorted Lab AI\nbefore sorted Lab IoT\nbefore sorted Lab Robot\n"
+          },
+          {
+           "v": "xa",
+           "t": "after"
+          },
+          {
+           "v": "",
+           "t": "  sorted "
+          },
+          {
+           "v": "ok",
+           "t": "Lab AI"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "after",
+           "nghia": "`sorted` phải thấy hết mọi phần tử rồi mới cho ra phần tử đầu tiên."
+          },
+          {
+           "v": "ok",
+           "t": "Lab AI",
+           "nghia": "Với hàng triệu dòng, hãy để cơ sở dữ liệu sắp giúp."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chạy song song mà dùng chung một danh sách",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số phần tử còn lại, đáng lẽ 100.000",
+       "moTa": "`forEach(shared::add)` mất dữ liệu mà không báo lỗi, mỗi lần chạy một số khác. `toList()` thì đủ.",
+       "nhom": [
+        {
+         "ten": "run 1",
+         "ghiChu": "shared::add",
+         "so": 48310
+        },
+        {
+         "ten": "run 2",
+         "ghiChu": "shared::add",
+         "so": 74265
+        },
+        {
+         "ten": "toList()",
+         "ghiChu": "đúng cách",
+         "so": 100000
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Viết xong pipeline mà không thấy gì in ra. Vì sao?",
+      "dapAn": [
+       "Danh sách rỗng",
+       "Thiếu thao tác kết thúc như toList hay count",
+       "Lỗi in"
+      ],
+      "dung": 1,
+      "vi": "Không ai hỏi kết quả thì nó không chạy."
+     },
+     {
+      "hoi": "Dùng lại một stream lần thứ hai thì sao?",
+      "dapAn": [
+       "Chạy lại từ đầu",
+       "Ném IllegalStateException",
+       "Trả rỗng"
+      ],
+      "dung": 1,
+      "vi": "Giữ danh sách, đừng giữ stream."
+     },
+     {
+      "hoi": "Gọi API chậm trong `.parallel()` có nên không?",
+      "dapAn": [
+       "Nên, để nhanh hơn",
+       "Không, cả ứng dụng dùng chung một bể luồng nhỏ đó",
+       "Nên nếu ít phần tử"
+      ],
+      "dung": 1,
+      "vi": "Dùng executor riêng hoặc virtual thread."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A stream does not run each step over the whole list. It carries one element through the entire pipe and stops as soon as it has enough. See the log once and you will never mix it up again.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Usefully lazy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "findFirst",
+         "mau": [
+          {
+           "v": "",
+           "t": "filter "
+          },
+          {
+           "v": "nh",
+           "t": "Lab AI"
+          },
+          {
+           "v": "",
+           "t": "\nfilter "
+          },
+          {
+           "v": "tu",
+           "t": "Lab IoT"
+          },
+          {
+           "v": "",
+           "t": "\nmap    "
+          },
+          {
+           "v": "tu",
+           "t": "Lab IoT"
+          },
+          {
+           "v": "",
+           "t": "\nresult = "
+          },
+          {
+           "v": "ok",
+           "t": "LAB IOT"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "Lab AI",
+           "nghia": "Fails the test, dropped, move on."
+          },
+          {
+           "v": "tu",
+           "t": "Lab IoT",
+           "nghia": "Passes and goes straight to map without waiting for the others."
+          },
+          {
+           "v": "ok",
+           "t": "LAB IOT",
+           "nghia": "One result is enough, so it stops. The remaining labs were never touched."
+          }
+         ]
+        },
+        {
+         "ten": "sorted",
+         "mau": [
+          {
+           "v": "",
+           "t": "before sorted Lab AI\nbefore sorted Lab IoT\nbefore sorted Lab Robot\n"
+          },
+          {
+           "v": "xa",
+           "t": "after"
+          },
+          {
+           "v": "",
+           "t": "  sorted "
+          },
+          {
+           "v": "ok",
+           "t": "Lab AI"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "after",
+           "nghia": "`sorted` has to see everything before it lets the first one out."
+          },
+          {
+           "v": "ok",
+           "t": "Lab AI",
+           "nghia": "With millions of rows, let the database do the sorting."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Parallel, writing to one shared list",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Elements left, out of 100,000 expected",
+       "moTa": "`forEach(shared::add)` loses data silently, a different amount each run. `toList()` keeps everything.",
+       "nhom": [
+        {
+         "ten": "run 1",
+         "ghiChu": "shared::add",
+         "so": 48310
+        },
+        {
+         "ten": "run 2",
+         "ghiChu": "shared::add",
+         "so": 74265
+        },
+        {
+         "ten": "toList()",
+         "ghiChu": "the right way",
+         "so": 100000
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You wrote a pipeline and nothing is printed. Why?",
+      "dapAn": [
+       "The list is empty",
+       "There is no terminal operation such as toList or count",
+       "Printing failed"
+      ],
+      "dung": 1,
+      "vi": "If nobody asks for a result, it does not run."
+     },
+     {
+      "hoi": "What if you use the same stream twice?",
+      "dapAn": [
+       "It starts over",
+       "It throws IllegalStateException",
+       "It returns nothing"
+      ],
+      "dung": 1,
+      "vi": "Keep the list, not the stream."
+     },
+     {
+      "hoi": "Should you call a slow API inside `.parallel()`?",
+      "dapAn": [
+       "Yes, it is faster",
+       "No, the whole app shares that one small thread pool",
+       "Yes, with few elements"
+      ],
+      "dung": 1,
+      "vi": "Use your own executor, or virtual threads."
+     }
+    ]
+   }
+  },
+  "sb-2-2-optional": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Null là lỗi hay gặp nhất đời đi làm. `Optional` không xoá được nó, nhưng buộc người gọi phải trả lời câu \"nếu không có thì sao?\" ngay lúc viết code.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Có, không có, và bẫy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Optional",
+         "mau": [
+          {
+           "v": "",
+           "t": "student of #99 = "
+          },
+          {
+           "v": "tu",
+           "t": "nobody"
+          },
+          {
+           "v": "",
+           "t": "\norElseThrow -> "
+          },
+          {
+           "v": "ok",
+           "t": "booking 99 not found"
+          },
+          {
+           "v": "",
+           "t": "\nget() on empty -> "
+          },
+          {
+           "v": "xa",
+           "t": "java.util.NoSuchElementException"
+          },
+          {
+           "v": "",
+           "t": ": No value present"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "nobody",
+           "nghia": "`orElse`: có giá trị thay thế."
+          },
+          {
+           "v": "ok",
+           "t": "booking 99 not found",
+           "nghia": "`orElseThrow`: ném lỗi nói đúng chuyện gì."
+          },
+          {
+           "v": "xa",
+           "t": "java.util.NoSuchElementException",
+           "nghia": "`get()` trên hộp rỗng. Chỉ là NullPointerException đổi tên."
+          }
+         ]
+        },
+        {
+         "ten": "NPE",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          },
+          {
+           "v": "",
+           "t": ": Cannot invoke "
+          },
+          {
+           "v": "tu",
+           "t": "\"Npe$Building.name()\""
+          },
+          {
+           "v": "",
+           "t": " because the return value of "
+          },
+          {
+           "v": "ok",
+           "t": "\"Npe$Lab.building()\""
+          },
+          {
+           "v": "",
+           "t": " is null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"Npe$Building.name()\"",
+           "nghia": "Lời gọi bị vỡ."
+          },
+          {
+           "v": "ok",
+           "t": "\"Npe$Lab.building()\"",
+           "nghia": "Thủ phạm: hàm này trả null. Dòng code có bốn lời gọi mà Java chỉ đúng một."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "orElse chạy cả khi không cần",
+     "gioiThieu": "Phòng đã có trong hộp, nhưng hàm lấy giá trị dự phòng vẫn được gọi.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java Opt.java",
+       "ketQua": [
+        [
+         "-- orElse with a present value:"
+        ],
+        [
+         "    (defaultBooking() was called)"
+        ],
+        [
+         "-- orElseGet with a present value:"
+        ]
+       ],
+       "nhan": "orElse",
+       "sac": "xa",
+       "giaiThich": "Nếu giá trị dự phòng tốn một truy vấn thì dùng `orElseGet`: nó chỉ chạy khi hộp rỗng."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trường của entity nên khai `Optional<String>` không?",
+      "dapAn": [
+       "Nên, an toàn hơn",
+       "Không, JPA không hiểu và chính nó vẫn có thể null",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Optional chỉ dành cho kiểu trả về."
+     },
+     {
+      "hoi": "Hàm trả danh sách mà không có gì thì trả về gì?",
+      "dapAn": [
+       "null",
+       "Optional<List>",
+       "Danh sách rỗng"
+      ],
+      "dung": 2,
+      "vi": "Người gọi lặp luôn được, không phải kiểm gì."
+     },
+     {
+      "hoi": "`@Nullable` của JSpecify có chặn lỗi lúc biên dịch không?",
+      "dapAn": [
+       "Có, javac tự chặn",
+       "Cần thêm công cụ như NullAway trong build",
+       "Không bao giờ"
+      ],
+      "dung": 1,
+      "vi": "Một mình javac bỏ qua chú thích đó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Null is the bug you will meet most often. `Optional` does not remove it, but it makes the caller answer \"what if there is nothing?\" while writing the code.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "There, not there, and a trap",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Optional",
+         "mau": [
+          {
+           "v": "",
+           "t": "student of #99 = "
+          },
+          {
+           "v": "tu",
+           "t": "nobody"
+          },
+          {
+           "v": "",
+           "t": "\norElseThrow -> "
+          },
+          {
+           "v": "ok",
+           "t": "booking 99 not found"
+          },
+          {
+           "v": "",
+           "t": "\nget() on empty -> "
+          },
+          {
+           "v": "xa",
+           "t": "java.util.NoSuchElementException"
+          },
+          {
+           "v": "",
+           "t": ": No value present"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "nobody",
+           "nghia": "`orElse`: a fallback value."
+          },
+          {
+           "v": "ok",
+           "t": "booking 99 not found",
+           "nghia": "`orElseThrow`: throws an error that says what is missing."
+          },
+          {
+           "v": "xa",
+           "t": "java.util.NoSuchElementException",
+           "nghia": "`get()` on an empty box. Just a NullPointerException with another name."
+          }
+         ]
+        },
+        {
+         "ten": "NPE",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          },
+          {
+           "v": "",
+           "t": ": Cannot invoke "
+          },
+          {
+           "v": "tu",
+           "t": "\"Npe$Building.name()\""
+          },
+          {
+           "v": "",
+           "t": " because the return value of "
+          },
+          {
+           "v": "ok",
+           "t": "\"Npe$Lab.building()\""
+          },
+          {
+           "v": "",
+           "t": " is null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "\"Npe$Building.name()\"",
+           "nghia": "The call that broke."
+          },
+          {
+           "v": "ok",
+           "t": "\"Npe$Lab.building()\"",
+           "nghia": "The culprit: this returned null. The line has four calls and Java names the one."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "orElse runs even when nobody needs it",
+     "gioiThieu": "The box is full, yet the fallback method is still called.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java Opt.java",
+       "ketQua": [
+        [
+         "-- orElse with a present value:"
+        ],
+        [
+         "    (defaultBooking() was called)"
+        ],
+        [
+         "-- orElseGet with a present value:"
+        ]
+       ],
+       "nhan": "orElse",
+       "sac": "xa",
+       "giaiThich": "If the fallback costs a query, use `orElseGet`: it only runs when the box is empty."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Should an entity field be `Optional<String>`?",
+      "dapAn": [
+       "Yes, it is safer",
+       "No, JPA does not map it and it can be null itself",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Optional is for return types."
+     },
+     {
+      "hoi": "A method returns a list and there is nothing. What should it return?",
+      "dapAn": [
+       "null",
+       "Optional<List>",
+       "An empty list"
+      ],
+      "dung": 2,
+      "vi": "The caller can loop straight away without checking."
+     },
+     {
+      "hoi": "Does JSpecify's `@Nullable` stop mistakes at compile time?",
+      "dapAn": [
+       "Yes, javac does it",
+       "Only with a tool such as NullAway in the build",
+       "Never"
+      ],
+      "dung": 1,
+      "vi": "On its own javac ignores the annotation."
+     }
+    ]
+   }
+  },
+  "sb-2-3-thread-executor": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trang chi tiết phòng gọi ba dịch vụ, mỗi cái vài trăm mili giây. Gọi lần lượt mất gần một giây. Gọi cùng lúc thì chỉ bằng cái chậm nhất.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mười hai việc, bốn luồng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Pool",
+         "mau": [
+          {
+           "v": "",
+           "t": "lab 1 ok on "
+          },
+          {
+           "v": "tu",
+           "t": "pool-1-thread-1"
+          },
+          {
+           "v": "",
+           "t": "\nlab 4 ok on pool-1-thread-4\nlab 7 ok on "
+          },
+          {
+           "v": "tu",
+           "t": "pool-1-thread-1"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": " tasks x 200 ms on "
+          },
+          {
+           "v": "ca",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " threads: "
+          },
+          {
+           "v": "ok",
+           "t": "606 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "pool-1-thread-1",
+           "nghia": "Xong việc 1 thì nhận tiếp việc 7. Luồng được dùng lại."
+          },
+          {
+           "v": "ca",
+           "t": "4",
+           "nghia": "Mỗi lúc chỉ bốn việc chạy, số còn lại xếp hàng."
+          },
+          {
+           "v": "ok",
+           "t": "606 ms",
+           "nghia": "Ba đợt, mỗi đợt 200 ms. Làm lần lượt thì mất 12 lần như vậy."
+          }
+         ]
+        },
+        {
+         "ten": "run và start",
+         "mau": [
+          {
+           "v": "",
+           "t": "run() — just a method call:\n  running on "
+          },
+          {
+           "v": "xa",
+           "t": "main"
+          },
+          {
+           "v": "",
+           "t": "\nstart() — a new OS thread:\n  running on "
+          },
+          {
+           "v": "ok",
+           "t": "worker-B"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "main",
+           "nghia": "`run()` chỉ là gọi hàm, không có luồng mới nào."
+          },
+          {
+           "v": "ok",
+           "t": "worker-B",
+           "nghia": "`start()` mới thật sự xin một luồng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba dịch vụ, hai cách gọi",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Tổng thời gian, mili giây",
+       "moTa": "Lấy tên phòng, số lượt đặt và thời tiết.",
+       "nhom": [
+        {
+         "ten": "sequential",
+         "ghiChu": "lần lượt",
+         "so": 905
+        },
+        {
+         "ten": "parallel",
+         "ghiChu": "CompletableFuture",
+         "so": 404
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao chương trình in xong mà không chịu thoát?",
+      "dapAn": [
+       "Vòng lặp vô hạn",
+       "Quên tắt executor, luồng của nó vẫn chờ việc",
+       "Thiếu System.exit"
+      ],
+      "dung": 1,
+      "vi": "Dùng try-with-resources hoặc gọi `shutdown()`."
+     },
+     {
+      "hoi": "`Executors.newFixedThreadPool` trên production nguy hiểm chỗ nào?",
+      "dapAn": [
+       "Quá ít luồng",
+       "Hàng đợi không có giới hạn, có thể ngốn hết bộ nhớ",
+       "Không tắt được"
+      ],
+      "dung": 1,
+      "vi": "Trong Spring Boot hãy dùng `ThreadPoolTaskExecutor` với hàng đợi có trần."
+     },
+     {
+      "hoi": "Dịch vụ thời tiết treo. Làm sao để trang vẫn hiện?",
+      "dapAn": [
+       "Chờ tới khi xong",
+       "Đặt hạn giờ và có giá trị thay thế",
+       "Bỏ trang đó"
+      ],
+      "dung": 1,
+      "vi": "Một phụ thuộc chậm mà không có hạn giờ sẽ giữ hết luồng của máy chủ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The lab page calls three services, each a few hundred milliseconds. One after another it takes almost a second. Together it takes only as long as the slowest.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Twelve jobs, four threads",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Pool",
+         "mau": [
+          {
+           "v": "",
+           "t": "lab 1 ok on "
+          },
+          {
+           "v": "tu",
+           "t": "pool-1-thread-1"
+          },
+          {
+           "v": "",
+           "t": "\nlab 4 ok on pool-1-thread-4\nlab 7 ok on "
+          },
+          {
+           "v": "tu",
+           "t": "pool-1-thread-1"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "gv",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": " tasks x 200 ms on "
+          },
+          {
+           "v": "ca",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " threads: "
+          },
+          {
+           "v": "ok",
+           "t": "606 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "pool-1-thread-1",
+           "nghia": "Finishes job 1, then picks up job 7. Threads are reused."
+          },
+          {
+           "v": "ca",
+           "t": "4",
+           "nghia": "Only four run at a time, the rest wait in line."
+          },
+          {
+           "v": "ok",
+           "t": "606 ms",
+           "nghia": "Three waves of 200 ms. One by one it would be twelve."
+          }
+         ]
+        },
+        {
+         "ten": "run and start",
+         "mau": [
+          {
+           "v": "",
+           "t": "run() — just a method call:\n  running on "
+          },
+          {
+           "v": "xa",
+           "t": "main"
+          },
+          {
+           "v": "",
+           "t": "\nstart() — a new OS thread:\n  running on "
+          },
+          {
+           "v": "ok",
+           "t": "worker-B"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "main",
+           "nghia": "`run()` is an ordinary call. No new thread."
+          },
+          {
+           "v": "ok",
+           "t": "worker-B",
+           "nghia": "`start()` really asks for a thread."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three services, two ways to call them",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Total time, milliseconds",
+       "moTa": "The lab name, the bookings and the weather.",
+       "nhom": [
+        {
+         "ten": "sequential",
+         "ghiChu": "one by one",
+         "so": 905
+        },
+        {
+         "ten": "parallel",
+         "ghiChu": "CompletableFuture",
+         "so": 404
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does the program finish printing and never exit?",
+      "dapAn": [
+       "An infinite loop",
+       "The executor was never shut down and its threads wait for work",
+       "No System.exit"
+      ],
+      "dung": 1,
+      "vi": "Use try-with-resources, or call `shutdown()`."
+     },
+     {
+      "hoi": "What is risky about `Executors.newFixedThreadPool` in production?",
+      "dapAn": [
+       "Too few threads",
+       "Its queue has no limit and can eat all the memory",
+       "It cannot be stopped"
+      ],
+      "dung": 1,
+      "vi": "In Spring Boot use `ThreadPoolTaskExecutor` with a bounded queue."
+     },
+     {
+      "hoi": "The weather service hangs. How does the page still load?",
+      "dapAn": [
+       "Wait for it",
+       "Set a timeout and a fallback",
+       "Drop the page"
+      ],
+      "dung": 1,
+      "vi": "One slow dependency without a timeout will hold every server thread."
+     }
+    ]
+   }
+  },
+  "sb-2-4-race-condition": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bốn luồng, mỗi luồng cộng một triệu. Đáng lẽ bốn triệu, thực tế có khi chỉ 1,3 triệu, và không có lỗi nào hiện ra. Vì `count++` là ba bước, không phải một.",
+    "moXe": {
+     "nhan": "Đọc bytecode",
+     "tieuDe": "Bên trong một dấu ++",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "count++",
+         "mau": [
+          {
+           "v": "",
+           "t": "2: "
+          },
+          {
+           "v": "tu",
+           "t": "getfield"
+          },
+          {
+           "v": "",
+           "t": "      #7                  // Field count:I\n5: iconst_1\n6: "
+          },
+          {
+           "v": "ca",
+           "t": "iadd"
+          },
+          {
+           "v": "",
+           "t": "\n7: "
+          },
+          {
+           "v": "xa",
+           "t": "putfield"
+          },
+          {
+           "v": "",
+           "t": "      #7                  // Field count:I"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "getfield",
+           "nghia": "Đọc số hiện tại, ví dụ 41."
+          },
+          {
+           "v": "ca",
+           "t": "iadd",
+           "nghia": "Cộng thành 42, trong đầu của riêng mình."
+          },
+          {
+           "v": "xa",
+           "t": "putfield",
+           "nghia": "Ghi 42. Luồng kia cũng đọc 41 và cũng ghi 42: mất một lần cộng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai người cùng giữ thứ người kia cần",
+     "gioiThieu": "An và Bình cùng đặt hai phòng A và B, nhưng theo thứ tự ngược nhau.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "An",
+         "phu": "booking-an"
+        },
+        {
+         "id": "b",
+         "ten": "Bình",
+         "phu": "booking-binh"
+        },
+        {
+         "id": "k",
+         "ten": "Khoá phòng",
+         "phu": "A, B",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "k",
+         "nhan": "giữ A",
+         "ketQua": "duoc",
+         "dong": "\"booking-an\":"
+        },
+        {
+         "tu": "b",
+         "den": "k",
+         "nhan": "giữ B",
+         "ketQua": "duoc",
+         "dong": "\"booking-binh\":"
+        },
+        {
+         "tu": "a",
+         "den": "k",
+         "nhan": "chờ B",
+         "ketQua": "hong",
+         "dong": "which is held by \"booking-binh\"",
+         "nhanManh": true
+        },
+        {
+         "tu": "b",
+         "den": "k",
+         "nhan": "chờ A",
+         "ketQua": "hong",
+         "dong": "which is held by \"booking-an\"",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Cả hai chờ nhau mãi, không có dòng lỗi nào. Ai cũng khoá phòng có id nhỏ trước thì vòng này không thể hình thành."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bốn cách đếm tới 4 triệu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Kết quả đếm được",
+       "moTa": "Chỉ cách đầu tiên sai, và nó không báo gì.",
+       "nhom": [
+        {
+         "ten": "plain++",
+         "ghiChu": "không bảo vệ",
+         "so": 1325539
+        },
+        {
+         "ten": "synchronized",
+         "ghiChu": "một người một lúc",
+         "so": 4000000
+        },
+        {
+         "ten": "AtomicInteger",
+         "ghiChu": "một thao tác",
+         "so": 4000000
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đã dùng ConcurrentHashMap, sao `get` rồi `put` vẫn mất dữ liệu?",
+      "dapAn": [
+       "Map bị lỗi",
+       "Hai lời gọi rời, có người chen vào giữa",
+       "Thiếu volatile"
+      ],
+      "dung": 1,
+      "vi": "`merge` hoặc `compute` làm cả hai trong một bước."
+     },
+     {
+      "hoi": "Một service có trường `count` thì sao?",
+      "dapAn": [
+       "Mỗi yêu cầu một bản",
+       "Mọi yêu cầu dùng chung, nên bị tranh chấp",
+       "Không được phép"
+      ],
+      "dung": 1,
+      "vi": "Service chỉ có một đối tượng cho cả ứng dụng."
+     },
+     {
+      "hoi": "`volatile` có làm `count++` an toàn không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chỉ giúp luồng khác thấy giá trị mới",
+       "Chỉ trên Java 21"
+      ],
+      "dung": 1,
+      "vi": "Nhìn thấy đúng số chưa đủ, vì vẫn còn ba bước."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Four threads add one million each. You expect four million, get about 1.3, and see no error at all. Because `count++` is three steps and not one.",
+    "moXe": {
+     "nhan": "Read the bytecode",
+     "tieuDe": "Inside a single ++",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "count++",
+         "mau": [
+          {
+           "v": "",
+           "t": "2: "
+          },
+          {
+           "v": "tu",
+           "t": "getfield"
+          },
+          {
+           "v": "",
+           "t": "      #7                  // Field count:I\n5: iconst_1\n6: "
+          },
+          {
+           "v": "ca",
+           "t": "iadd"
+          },
+          {
+           "v": "",
+           "t": "\n7: "
+          },
+          {
+           "v": "xa",
+           "t": "putfield"
+          },
+          {
+           "v": "",
+           "t": "      #7                  // Field count:I"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "getfield",
+           "nghia": "Read the current number, say 41."
+          },
+          {
+           "v": "ca",
+           "t": "iadd",
+           "nghia": "Add to 42, in private."
+          },
+          {
+           "v": "xa",
+           "t": "putfield",
+           "nghia": "Write 42. The other thread also read 41 and also writes 42: one increment is lost."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Each holds what the other needs",
+     "gioiThieu": "An and Binh both book labs A and B, in opposite order.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "An",
+         "phu": "booking-an"
+        },
+        {
+         "id": "b",
+         "ten": "Binh",
+         "phu": "booking-binh"
+        },
+        {
+         "id": "k",
+         "ten": "Lab locks",
+         "phu": "A, B",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "k",
+         "nhan": "holds A",
+         "ketQua": "duoc",
+         "dong": "\"booking-an\":"
+        },
+        {
+         "tu": "b",
+         "den": "k",
+         "nhan": "holds B",
+         "ketQua": "duoc",
+         "dong": "\"booking-binh\":"
+        },
+        {
+         "tu": "a",
+         "den": "k",
+         "nhan": "waits B",
+         "ketQua": "hong",
+         "dong": "which is held by \"booking-binh\"",
+         "nhanManh": true
+        },
+        {
+         "tu": "b",
+         "den": "k",
+         "nhan": "waits A",
+         "ketQua": "hong",
+         "dong": "which is held by \"booking-an\"",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "They wait forever, with no error in the log. If everybody locks the smaller id first, the circle cannot form."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Four ways to count to 4 million",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "What each one counted",
+       "moTa": "Only the first is wrong, and it does not tell you.",
+       "nhom": [
+        {
+         "ten": "plain++",
+         "ghiChu": "unprotected",
+         "so": 1325539
+        },
+        {
+         "ten": "synchronized",
+         "ghiChu": "one at a time",
+         "so": 4000000
+        },
+        {
+         "ten": "AtomicInteger",
+         "ghiChu": "one operation",
+         "so": 4000000
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You use ConcurrentHashMap. Why does `get` then `put` still lose data?",
+      "dapAn": [
+       "The map is broken",
+       "Two separate calls, and someone slips in between",
+       "volatile is missing"
+      ],
+      "dung": 1,
+      "vi": "`merge` or `compute` does both in one step."
+     },
+     {
+      "hoi": "What about a `count` field in a service?",
+      "dapAn": [
+       "One per request",
+       "Shared by all requests, so they race",
+       "It is not allowed"
+      ],
+      "dung": 1,
+      "vi": "There is a single service object for the whole app."
+     },
+     {
+      "hoi": "Does `volatile` make `count++` safe?",
+      "dapAn": [
+       "Yes",
+       "No, it only lets other threads see the new value",
+       "Only on Java 21"
+      ],
+      "dung": 1,
+      "vi": "Seeing the right number is not enough. There are still three steps."
+     }
+    ]
+   }
+  },
+  "sb-2-5-virtual-threads": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một nghìn yêu cầu cùng tới, mỗi cái chỉ ngồi chờ một giây. Máy chủ mất hơn năm giây mới xong. Bật một dòng cấu hình, còn hơn một giây. Bài này cho biết vì sao, và khi nào nó không giúp gì.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Trước và sau một dòng cấu hình",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Luồng thường",
+         "mau": [
+          {
+           "v": "",
+           "t": "1000 requests in "
+          },
+          {
+           "v": "xa",
+           "t": "5284 ms"
+          },
+          {
+           "v": "",
+           "t": " | p50 "
+          },
+          {
+           "v": "gv",
+           "t": "3159 ms"
+          },
+          {
+           "v": "",
+           "t": ", max 5272 ms | distinct server threads: "
+          },
+          {
+           "v": "ca",
+           "t": "200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "5284 ms",
+           "nghia": "1000 yêu cầu chia 200 luồng là năm đợt."
+          },
+          {
+           "v": "gv",
+           "t": "3159 ms",
+           "nghia": "Người ở giữa chờ hơn ba giây cho việc một giây."
+          },
+          {
+           "v": "ca",
+           "t": "200",
+           "nghia": "Trần mặc định của Tomcat."
+          }
+         ]
+        },
+        {
+         "ten": "Virtual thread",
+         "mau": [
+          {
+           "v": "",
+           "t": "1000 requests in "
+          },
+          {
+           "v": "ok",
+           "t": "1306 ms"
+          },
+          {
+           "v": "",
+           "t": " | p50 "
+          },
+          {
+           "v": "ok",
+           "t": "1162 ms"
+          },
+          {
+           "v": "",
+           "t": ", max 1278 ms | distinct server threads: "
+          },
+          {
+           "v": "ca",
+           "t": "1000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1306 ms",
+           "nghia": "Mọi yêu cầu cùng chờ một lúc."
+          },
+          {
+           "v": "ca",
+           "t": "1000",
+           "nghia": "Mỗi yêu cầu một luồng riêng. Luồng loại này rất rẻ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Kẹt vì synchronized trên Java 21",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho 100 việc ngủ 100 ms",
+       "moTa": "Ngủ trong `synchronized` thì virtual thread không nhường chỗ được.",
+       "nhom": [
+        {
+         "ten": "synchronized",
+         "ghiChu": "bị ghim",
+         "so": 2510
+        },
+        {
+         "ten": "ReentrantLock",
+         "ghiChu": "nhường được",
+         "so": 101
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bật virtual thread, mà cơ sở dữ liệu chỉ có 10 kết nối. Nhanh hơn không?",
+      "dapAn": [
+       "Nhanh hơn nhiều",
+       "Không, mọi người vẫn xếp hàng chờ 10 kết nối",
+       "Chậm hơn hẳn"
+      ],
+      "dung": 1,
+      "vi": "Nút thắt chỉ dời từ luồng sang kho kết nối."
+     },
+     {
+      "hoi": "Việc tính toán nặng CPU có lợi không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chỉ giúp khi luồng ngồi chờ",
+       "Tuỳ RAM"
+      ],
+      "dung": 1,
+      "vi": "Số nhân CPU vẫn vậy."
+     },
+     {
+      "hoi": "Có cần tạo bể virtual thread để dùng lại không?",
+      "dapAn": [
+       "Cần",
+       "Không, mỗi việc tạo một cái mới",
+       "Chỉ khi ít việc"
+      ],
+      "dung": 1,
+      "vi": "Muốn giới hạn số việc cùng lúc thì dùng `Semaphore`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A thousand requests arrive together and each just waits one second. The server needs over five. Switch on one setting and it takes a little over one. Here is why, and when it does not help.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Before and after one setting",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Platform threads",
+         "mau": [
+          {
+           "v": "",
+           "t": "1000 requests in "
+          },
+          {
+           "v": "xa",
+           "t": "5284 ms"
+          },
+          {
+           "v": "",
+           "t": " | p50 "
+          },
+          {
+           "v": "gv",
+           "t": "3159 ms"
+          },
+          {
+           "v": "",
+           "t": ", max 5272 ms | distinct server threads: "
+          },
+          {
+           "v": "ca",
+           "t": "200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "5284 ms",
+           "nghia": "1000 requests over 200 threads is five waves."
+          },
+          {
+           "v": "gv",
+           "t": "3159 ms",
+           "nghia": "The person in the middle waits over three seconds for a one-second job."
+          },
+          {
+           "v": "ca",
+           "t": "200",
+           "nghia": "The Tomcat default limit."
+          }
+         ]
+        },
+        {
+         "ten": "Virtual threads",
+         "mau": [
+          {
+           "v": "",
+           "t": "1000 requests in "
+          },
+          {
+           "v": "ok",
+           "t": "1306 ms"
+          },
+          {
+           "v": "",
+           "t": " | p50 "
+          },
+          {
+           "v": "ok",
+           "t": "1162 ms"
+          },
+          {
+           "v": "",
+           "t": ", max 1278 ms | distinct server threads: "
+          },
+          {
+           "v": "ca",
+           "t": "1000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1306 ms",
+           "nghia": "Every request waits at the same time."
+          },
+          {
+           "v": "ca",
+           "t": "1000",
+           "nghia": "One thread per request. This kind is very cheap."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Stuck behind synchronized on Java 21",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for 100 jobs that sleep 100 ms",
+       "moTa": "Asleep inside `synchronized`, a virtual thread cannot give up its place.",
+       "nhom": [
+        {
+         "ten": "synchronized",
+         "ghiChu": "pinned",
+         "so": 2510
+        },
+        {
+         "ten": "ReentrantLock",
+         "ghiChu": "steps aside",
+         "so": 101
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You enable virtual threads but the database pool has 10 connections. Is it faster?",
+      "dapAn": [
+       "Much faster",
+       "No, everyone still queues for 10 connections",
+       "Much slower"
+      ],
+      "dung": 1,
+      "vi": "The bottleneck just moves from threads to the pool."
+     },
+     {
+      "hoi": "Does CPU-heavy work benefit?",
+      "dapAn": [
+       "Yes",
+       "No, it only helps when threads wait",
+       "It depends on RAM"
+      ],
+      "dung": 1,
+      "vi": "You still have the same number of cores."
+     },
+     {
+      "hoi": "Should you pool virtual threads for reuse?",
+      "dapAn": [
+       "Yes",
+       "No, create a new one per task",
+       "Only with few tasks"
+      ],
+      "dung": 1,
+      "vi": "To limit how many run at once, use a `Semaphore`."
+     }
+    ]
+   }
+  },
+  "sb-2-6-jvm-gc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Container khởi động lại liên tục, mã thoát 137, log ứng dụng sạch trơn. Không phải code của bạn ném lỗi. Hệ điều hành đã giết nó vì ăn quá phần RAM.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai kiểu hết bộ nhớ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bị giết",
+         "mau": [
+          {
+           "v": "",
+           "t": "holding 200 MB\nexit="
+          },
+          {
+           "v": "xa",
+           "t": "137"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "OOMKilled"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "137",
+           "nghia": "128 cộng 9: tiến trình nhận tín hiệu SIGKILL."
+          },
+          {
+           "v": "ca",
+           "t": "OOMKilled",
+           "nghia": "Docker xác nhận: vượt giới hạn RAM của container."
+          }
+         ]
+        },
+        {
+         "ten": "Tự báo",
+         "mau": [
+          {
+           "v": "",
+           "t": "Exception in thread \"main\" "
+          },
+          {
+           "v": "ok",
+           "t": "java.lang.OutOfMemoryError"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "Java heap space"
+          },
+          {
+           "v": "",
+           "t": "\n    at Fill.main(Fill.java:"
+          },
+          {
+           "v": "gv",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": ")\nexit="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "java.lang.OutOfMemoryError",
+           "nghia": "Đặt heap theo tỷ lệ RAM thì JVM tự dừng và nói vì sao."
+          },
+          {
+           "v": "gv",
+           "t": "7",
+           "nghia": "Có cả dòng code. Dễ tìm hơn mã 137 rất nhiều."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chọn bộ thu gom theo độ trễ",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Trễ thêm tệ nhất của một yêu cầu 1 ms",
+       "moTa": "Tính bằng mili giây, cùng chương trình, heap 1 GB.",
+       "nhom": [
+        {
+         "ten": "Serial",
+         "ghiChu": "một luồng",
+         "so": 92.5
+        },
+        {
+         "ten": "Parallel",
+         "ghiChu": "ưu tiên thông lượng",
+         "so": 57.3
+        },
+        {
+         "ten": "G1",
+         "ghiChu": "mặc định",
+         "so": 8.9
+        },
+        {
+         "ten": "ZGC",
+         "ghiChu": "ưu tiên trễ thấp",
+         "so": 7.7
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Nên đặt heap trong container thế nào?",
+      "dapAn": [
+       "Không đặt gì",
+       "`-XX:MaxRAMPercentage=75`",
+       "`-Xmx` bằng đúng RAM container"
+      ],
+      "dung": 1,
+      "vi": "Mặc định chỉ dùng một phần tư RAM, còn đặt bằng đúng RAM thì sẽ bị giết."
+     },
+     {
+      "hoi": "Gặp StackOverflowError thì tăng `-Xss` có đúng không?",
+      "dapAn": [
+       "Đúng",
+       "Hiếm khi, thường là đệ quy không có điểm dừng",
+       "Phải tăng heap"
+      ],
+      "dung": 1,
+      "vi": "Hay gặp nhất là hai entity trỏ vào nhau khi chuyển ra JSON."
+     },
+     {
+      "hoi": "Bộ nhớ tăng mãi. Lệnh nào cho biết ai đang chiếm?",
+      "dapAn": [
+       "`jcmd <pid> GC.class_histogram`",
+       "`docker ps`",
+       "`java -version`"
+      ],
+      "dung": 0,
+      "vi": "Nó đếm số đối tượng theo từng lớp, chạy được ngay trên tiến trình đang sống."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The container keeps restarting with exit code 137 and the app log is clean. Your code did not throw anything. The kernel killed it for taking too much RAM.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two ways to run out of memory",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Killed",
+         "mau": [
+          {
+           "v": "",
+           "t": "holding 200 MB\nexit="
+          },
+          {
+           "v": "xa",
+           "t": "137"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "OOMKilled"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "137",
+           "nghia": "128 plus 9: the process got SIGKILL."
+          },
+          {
+           "v": "ca",
+           "t": "OOMKilled",
+           "nghia": "Docker confirms it: over the container limit."
+          }
+         ]
+        },
+        {
+         "ten": "It tells you",
+         "mau": [
+          {
+           "v": "",
+           "t": "Exception in thread \"main\" "
+          },
+          {
+           "v": "ok",
+           "t": "java.lang.OutOfMemoryError"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "Java heap space"
+          },
+          {
+           "v": "",
+           "t": "\n    at Fill.main(Fill.java:"
+          },
+          {
+           "v": "gv",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": ")\nexit="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "java.lang.OutOfMemoryError",
+           "nghia": "With the heap set as a share of the RAM, the JVM stops itself and says why."
+          },
+          {
+           "v": "gv",
+           "t": "7",
+           "nghia": "You even get the line. Far easier than a bare 137."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Pick a collector by delay",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Worst extra delay for a 1 ms request",
+       "moTa": "In milliseconds, same program, 1 GB heap.",
+       "nhom": [
+        {
+         "ten": "Serial",
+         "ghiChu": "one thread",
+         "so": 92.5
+        },
+        {
+         "ten": "Parallel",
+         "ghiChu": "favours throughput",
+         "so": 57.3
+        },
+        {
+         "ten": "G1",
+         "ghiChu": "the default",
+         "so": 8.9
+        },
+        {
+         "ten": "ZGC",
+         "ghiChu": "favours low delay",
+         "so": 7.7
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How should you size the heap in a container?",
+      "dapAn": [
+       "Leave it",
+       "`-XX:MaxRAMPercentage=75`",
+       "`-Xmx` equal to the container RAM"
+      ],
+      "dung": 1,
+      "vi": "The default uses only a quarter of the RAM, and using all of it gets you killed."
+     },
+     {
+      "hoi": "You get StackOverflowError. Is raising `-Xss` the fix?",
+      "dapAn": [
+       "Yes",
+       "Rarely, it is usually recursion with no end",
+       "Raise the heap"
+      ],
+      "dung": 1,
+      "vi": "The classic case is two entities pointing at each other when turned into JSON."
+     },
+     {
+      "hoi": "Memory keeps growing. Which command shows what fills it?",
+      "dapAn": [
+       "`jcmd <pid> GC.class_histogram`",
+       "`docker ps`",
+       "`java -version`"
+      ],
+      "dung": 0,
+      "vi": "It counts objects per class on the running process."
+     }
+    ]
+   }
+  },
+  "sb-3-1-ioc-container": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trong app Spring bạn không hề gõ `new BookingService`. Vậy ai gõ? Bài này viết một container 50 dòng để bạn thấy Spring không có phép màu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khởi động, từng dòng một",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "IocApp",
+         "mau": [
+          {
+           "v": "",
+           "t": "1) before SpringApplication.run\n   new "
+          },
+          {
+           "v": "tu",
+           "t": "JdbcBookingRepo"
+          },
+          {
+           "v": "",
+           "t": "()\n   new SystemClock()\n   new "
+          },
+          {
+           "v": "ca",
+           "t": "BookingService"
+          },
+          {
+           "v": "",
+           "t": "(repo, clock)\n2) context ready: AnnotationConfigApplicationContext\n   bean definitions: "
+          },
+          {
+           "v": "gv",
+           "t": "122"
+          },
+          {
+           "v": "",
+           "t": "\n   same instance? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "JdbcBookingRepo",
+           "nghia": "Thứ được cần thì tạo trước."
+          },
+          {
+           "v": "ca",
+           "t": "BookingService",
+           "nghia": "Tạo sau, vì constructor của nó xin hai thứ ở trên."
+          },
+          {
+           "v": "gv",
+           "t": "122",
+           "nghia": "Bạn viết vài lớp, còn lại là của Spring Boot."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Hỏi hai lần vẫn là một đối tượng."
+          }
+         ]
+        },
+        {
+         "ten": "@Lazy",
+         "mau": [
+          {
+           "v": "",
+           "t": "4) first getBean(ReportGenerator):\n   new "
+          },
+          {
+           "v": "ca",
+           "t": "ReportGenerator"
+          },
+          {
+           "v": "",
+           "t": "()  <- only now, because "
+          },
+          {
+           "v": "ok",
+           "t": "@Lazy"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ReportGenerator",
+           "nghia": "Không được tạo lúc khởi động."
+          },
+          {
+           "v": "ok",
+           "t": "@Lazy",
+           "nghia": "Khởi động nhanh hơn, nhưng lỗi cũng tới muộn hơn. Ít khi đáng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Container đi hỏi từng constructor",
+     "gioiThieu": "Bạn chỉ xin một controller.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "bạn xin cái này"
+        },
+        {
+         "id": "s",
+         "ten": "Service",
+         "phu": "cần hai thứ"
+        },
+        {
+         "id": "r",
+         "ten": "Repo",
+         "phu": "không cần gì"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "cần",
+         "dong": "getBean(BookingController):"
+        },
+        {
+         "tu": "s",
+         "den": "r",
+         "nhan": "cần",
+         "dong": "new JdbcBookingRepo(0 deps)"
+        },
+        {
+         "tu": "r",
+         "den": "s",
+         "nhan": "đây",
+         "ketQua": "duoc",
+         "dong": "new BookingService(2 deps)"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "đây",
+         "ketQua": "duoc",
+         "dong": "new BookingController(1 deps)"
+        }
+       ],
+       "ketLuan": "Thứ tự tới từ chính các constructor. Thêm một phụ thuộc thì bạn không phải sửa chỗ nào khác."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bean là gì?",
+      "dapAn": [
+       "Mọi đối tượng trong Java",
+       "Đối tượng do container của Spring tạo và quản lý",
+       "Một tệp cấu hình"
+      ],
+      "dung": 1,
+      "vi": "Bạn tự `new` thì nó chỉ là đối tượng thường, mọi annotation của Spring bên trong đều vô hiệu."
+     },
+     {
+      "hoi": "Thiếu một phụ thuộc thì biết khi nào?",
+      "dapAn": [
+       "Khi có người dùng gọi tới",
+       "Ngay lúc khởi động",
+       "Khi biên dịch"
+      ],
+      "dung": 1,
+      "vi": "Vì mọi singleton được tạo sớm. Hỏng lúc khởi động tốt hơn hỏng trước mặt khách."
+     },
+     {
+      "hoi": "A cần B, B cần A. Container làm gì?",
+      "dapAn": [
+       "Tạo cả hai",
+       "Báo vòng lặp và dừng",
+       "Bỏ qua một cái"
+      ],
+      "dung": 1,
+      "vi": "Tách phần chung ra một lớp thứ ba."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "In a Spring app you never write `new BookingService`. So who does? This lesson builds a 50-line container to show there is no magic.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Startup, line by line",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "IocApp",
+         "mau": [
+          {
+           "v": "",
+           "t": "1) before SpringApplication.run\n   new "
+          },
+          {
+           "v": "tu",
+           "t": "JdbcBookingRepo"
+          },
+          {
+           "v": "",
+           "t": "()\n   new SystemClock()\n   new "
+          },
+          {
+           "v": "ca",
+           "t": "BookingService"
+          },
+          {
+           "v": "",
+           "t": "(repo, clock)\n2) context ready: AnnotationConfigApplicationContext\n   bean definitions: "
+          },
+          {
+           "v": "gv",
+           "t": "122"
+          },
+          {
+           "v": "",
+           "t": "\n   same instance? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "JdbcBookingRepo",
+           "nghia": "What others need is created first."
+          },
+          {
+           "v": "ca",
+           "t": "BookingService",
+           "nghia": "Created later, because its constructor asks for the two above."
+          },
+          {
+           "v": "gv",
+           "t": "122",
+           "nghia": "You wrote a few classes, the rest belongs to Spring Boot."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Ask twice, get the same object."
+          }
+         ]
+        },
+        {
+         "ten": "@Lazy",
+         "mau": [
+          {
+           "v": "",
+           "t": "4) first getBean(ReportGenerator):\n   new "
+          },
+          {
+           "v": "ca",
+           "t": "ReportGenerator"
+          },
+          {
+           "v": "",
+           "t": "()  <- only now, because "
+          },
+          {
+           "v": "ok",
+           "t": "@Lazy"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ReportGenerator",
+           "nghia": "Not created at startup."
+          },
+          {
+           "v": "ok",
+           "t": "@Lazy",
+           "nghia": "Faster startup, but mistakes show up later too. Rarely worth it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "The container asks each constructor",
+     "gioiThieu": "You only ask for a controller.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "you ask for it"
+        },
+        {
+         "id": "s",
+         "ten": "Service",
+         "phu": "needs two"
+        },
+        {
+         "id": "r",
+         "ten": "Repo",
+         "phu": "needs nothing"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "needs",
+         "dong": "getBean(BookingController):"
+        },
+        {
+         "tu": "s",
+         "den": "r",
+         "nhan": "needs",
+         "dong": "new JdbcBookingRepo(0 deps)"
+        },
+        {
+         "tu": "r",
+         "den": "s",
+         "nhan": "here",
+         "ketQua": "duoc",
+         "dong": "new BookingService(2 deps)"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "here",
+         "ketQua": "duoc",
+         "dong": "new BookingController(1 deps)"
+        }
+       ],
+       "ketLuan": "The order comes from the constructors themselves. Add a dependency and nothing else needs changing."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is a bean?",
+      "dapAn": [
+       "Any Java object",
+       "An object the Spring container creates and manages",
+       "A config file"
+      ],
+      "dung": 1,
+      "vi": "If you `new` it yourself it is a plain object and none of its Spring annotations work."
+     },
+     {
+      "hoi": "When do you learn that a dependency is missing?",
+      "dapAn": [
+       "When a user hits it",
+       "At startup",
+       "At compile time"
+      ],
+      "dung": 1,
+      "vi": "All singletons are created early. Failing at startup beats failing in front of a customer."
+     },
+     {
+      "hoi": "A needs B and B needs A. What does the container do?",
+      "dapAn": [
+       "Creates both",
+       "Reports a cycle and stops",
+       "Skips one"
+      ],
+      "dung": 1,
+      "vi": "Move the shared part into a third class."
+     }
+    ]
+   }
+  },
+  "sb-3-2-dependency-injection": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Có hai lớp cùng gửi được thông báo. Spring đưa cho bạn cái nào? Nếu bạn không nói rõ thì nó từ chối khởi động, và đó là câu trả lời hay nhất.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc lời từ chối",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Hai ứng viên",
+         "mau": [
+          {
+           "v": "",
+           "t": "Parameter 0 of constructor in com.cuongthai.c3.di.dup."
+          },
+          {
+           "v": "tu",
+           "t": "BookingNotifier"
+          },
+          {
+           "v": "",
+           "t": " required a "
+          },
+          {
+           "v": "ca",
+           "t": "single bean"
+          },
+          {
+           "v": "",
+           "t": ", but "
+          },
+          {
+           "v": "xa",
+           "t": "2 were found"
+          },
+          {
+           "v": "",
+           "t": ":\nConsider marking one of the beans as "
+          },
+          {
+           "v": "ok",
+           "t": "@Primary"
+          },
+          {
+           "v": "",
+           "t": ", updating the consumer to accept multiple beans, or using "
+          },
+          {
+           "v": "ok",
+           "t": "@Qualifier"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "BookingNotifier",
+           "nghia": "Lớp đang xin."
+          },
+          {
+           "v": "xa",
+           "t": "2 were found",
+           "nghia": "Có hai lớp cùng khớp."
+          },
+          {
+           "v": "ok",
+           "t": "@Primary",
+           "nghia": "Cái mặc định khi không ai nói gì."
+          },
+          {
+           "v": "ok",
+           "t": "@Qualifier",
+           "nghia": "Gọi đích danh một cái."
+          }
+         ]
+        },
+        {
+         "ten": "Tiêm vào field",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          },
+          {
+           "v": "",
+           "t": ": Cannot invoke \"com.cuongthai.c3.di.ok.NotificationSender.send(String, String)\" because "
+          },
+          {
+           "v": "ca",
+           "t": "\"this.sender\""
+          },
+          {
+           "v": "",
+           "t": " is null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"this.sender\"",
+           "nghia": "Trong bài test bạn tự `new` lớp này, không có Spring nên trường vẫn trống."
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException",
+           "nghia": "Tiêm qua constructor thì không thể quên: thiếu là không biên dịch."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Lấy hết, theo thứ tự",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java … DiApp",
+       "ketQua": [
+        [
+         "Reminder got EmailSender (the @Primary one)"
+        ],
+        [
+         "all senders (by @Order): [SmsSender, EmailSender, ZaloSender]"
+        ]
+       ],
+       "nhan": "List<NotificationSender>",
+       "sac": "ok",
+       "giaiThich": "Xin một `List` thì Spring đưa mọi bean cùng kiểu. Thêm kênh mới chỉ là thêm một lớp."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao nên tiêm qua constructor?",
+      "dapAn": [
+       "Vì ngắn hơn",
+       "Trường để final được, test không cần Spring, thiếu là biết ngay",
+       "Vì chạy nhanh hơn"
+      ],
+      "dung": 1,
+      "vi": "Constructor dài quá cũng là tín hiệu: lớp này ôm quá nhiều việc."
+     },
+     {
+      "hoi": "Lớp chỉ có một constructor, có cần ghi `@Autowired` không?",
+      "dapAn": [
+       "Cần",
+       "Không",
+       "Chỉ khi có hai tham số"
+      ],
+      "dung": 1,
+      "vi": "Spring tự dùng constructor duy nhất đó."
+     },
+     {
+      "hoi": "Gặp báo lỗi vòng phụ thuộc, nên làm gì?",
+      "dapAn": [
+       "Bật cho phép vòng",
+       "Thiết kế lại để một chiều",
+       "Dùng field injection"
+      ],
+      "dung": 1,
+      "vi": "Vòng thường nói rằng hai lớp đang chung một trách nhiệm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two classes can both send notifications. Which one does Spring hand you? If you do not say, it refuses to start, and that is the best possible answer.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the refusal",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Two candidates",
+         "mau": [
+          {
+           "v": "",
+           "t": "Parameter 0 of constructor in com.cuongthai.c3.di.dup."
+          },
+          {
+           "v": "tu",
+           "t": "BookingNotifier"
+          },
+          {
+           "v": "",
+           "t": " required a "
+          },
+          {
+           "v": "ca",
+           "t": "single bean"
+          },
+          {
+           "v": "",
+           "t": ", but "
+          },
+          {
+           "v": "xa",
+           "t": "2 were found"
+          },
+          {
+           "v": "",
+           "t": ":\nConsider marking one of the beans as "
+          },
+          {
+           "v": "ok",
+           "t": "@Primary"
+          },
+          {
+           "v": "",
+           "t": ", updating the consumer to accept multiple beans, or using "
+          },
+          {
+           "v": "ok",
+           "t": "@Qualifier"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "BookingNotifier",
+           "nghia": "The class that is asking."
+          },
+          {
+           "v": "xa",
+           "t": "2 were found",
+           "nghia": "Two classes match."
+          },
+          {
+           "v": "ok",
+           "t": "@Primary",
+           "nghia": "The default when nobody says otherwise."
+          },
+          {
+           "v": "ok",
+           "t": "@Qualifier",
+           "nghia": "Ask for one by name."
+          }
+         ]
+        },
+        {
+         "ten": "Field injection",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          },
+          {
+           "v": "",
+           "t": ": Cannot invoke \"com.cuongthai.c3.di.ok.NotificationSender.send(String, String)\" because "
+          },
+          {
+           "v": "ca",
+           "t": "\"this.sender\""
+          },
+          {
+           "v": "",
+           "t": " is null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"this.sender\"",
+           "nghia": "In a test you `new` the class yourself. No Spring, so the field stays empty."
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException",
+           "nghia": "With constructor injection you cannot forget: it would not compile."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Take them all, in order",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java … DiApp",
+       "ketQua": [
+        [
+         "Reminder got EmailSender (the @Primary one)"
+        ],
+        [
+         "all senders (by @Order): [SmsSender, EmailSender, ZaloSender]"
+        ]
+       ],
+       "nhan": "List<NotificationSender>",
+       "sac": "ok",
+       "giaiThich": "Ask for a `List` and Spring gives you every bean of that type. A new channel is just a new class."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why inject through the constructor?",
+      "dapAn": [
+       "It is shorter",
+       "Fields can be final, tests need no Spring, and anything missing shows at once",
+       "It runs faster"
+      ],
+      "dung": 1,
+      "vi": "A constructor that is too long is a signal too: the class does too much."
+     },
+     {
+      "hoi": "With a single constructor, do you need `@Autowired`?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "Only with two parameters"
+      ],
+      "dung": 1,
+      "vi": "Spring uses the only constructor by itself."
+     },
+     {
+      "hoi": "You get a dependency cycle error. What should you do?",
+      "dapAn": [
+       "Allow cycles in the settings",
+       "Redesign so it goes one way",
+       "Switch to field injection"
+      ],
+      "dung": 1,
+      "vi": "A cycle usually means two classes share one responsibility."
+     }
+    ]
+   }
+  },
+  "sb-3-3-stereotype": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`@Service`, `@Repository`, `@Component` làm cùng một việc: tạo bean. Vậy sao phải có ba? Và vì sao thiếu một chữ `@Configuration` thì chiếc đồng hồ của bạn hoá thành ba chiếc?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một chiếc đồng hồ hay ba",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "CfgApp",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "FullConfig.clock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\n"
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\n"
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\n"
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\nfull: policy and audit share one Clock? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nlite: policy and audit share one Clock? "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "FullConfig.clock()",
+           "nghia": "Có `@Configuration`: hai bean cùng gọi mà thân hàm chỉ chạy một lần."
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()",
+           "nghia": "Không có: mỗi lời gọi là một lần `new`, ba lần tất cả."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Hai nơi cầm hai đồng hồ khác nhau. Với kho kết nối thì đây là thảm hoạ."
+          }
+         ]
+        },
+        {
+         "ten": "Lớp bọc",
+         "mau": [
+          {
+           "v": "",
+           "t": "full config class: FullConfig"
+          },
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0"
+          },
+          {
+           "v": "",
+           "t": "\nlite config class: "
+          },
+          {
+           "v": "nh",
+           "t": "LiteConfig"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0",
+           "nghia": "Spring sinh ra lớp con để chặn lời gọi và trả lại bean đã có."
+          },
+          {
+           "v": "nh",
+           "t": "LiteConfig",
+           "nghia": "Lớp nguyên bản, không ai chặn gì."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`@Repository` có gì hơn `@Component`?",
+      "dapAn": [
+       "Không có gì",
+       "Lỗi cơ sở dữ liệu được đổi sang lỗi chung của Spring",
+       "Tự viết SQL"
+      ],
+      "dung": 1,
+      "vi": "Đổi loại cơ sở dữ liệu thì phần bắt lỗi không phải sửa."
+     },
+     {
+      "hoi": "Muốn đưa `Clock` của JDK vào container thì làm sao?",
+      "dapAn": [
+       "Ghi @Component lên lớp Clock",
+       "Viết một hàm @Bean trả về nó",
+       "Không được"
+      ],
+      "dung": 1,
+      "vi": "Lớp của người khác thì bạn không gắn annotation được."
+     },
+     {
+      "hoi": "Tên mặc định của bean từ hàm `clock()` là gì?",
+      "dapAn": [
+       "Clock",
+       "clock",
+       "Ngẫu nhiên"
+      ],
+      "dung": 1,
+      "vi": "Lấy theo tên hàm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`@Service`, `@Repository` and `@Component` all do the same thing: create a bean. So why three? And why does leaving out `@Configuration` turn your one clock into three?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One clock or three",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "CfgApp",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "FullConfig.clock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\n"
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\n"
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\n"
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()"
+          },
+          {
+           "v": "",
+           "t": " body runs\nfull: policy and audit share one Clock? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nlite: policy and audit share one Clock? "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "FullConfig.clock()",
+           "nghia": "With `@Configuration` two beans call it and the body runs once."
+          },
+          {
+           "v": "xa",
+           "t": "LiteConfig.liteClock()",
+           "nghia": "Without it every call is a new object, three in all."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Two places hold two different clocks. With a connection pool that is a disaster."
+          }
+         ]
+        },
+        {
+         "ten": "The wrapper",
+         "mau": [
+          {
+           "v": "",
+           "t": "full config class: FullConfig"
+          },
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0"
+          },
+          {
+           "v": "",
+           "t": "\nlite config class: "
+          },
+          {
+           "v": "nh",
+           "t": "LiteConfig"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "$$SpringCGLIB$$0",
+           "nghia": "Spring generates a subclass that catches the call and returns the existing bean."
+          },
+          {
+           "v": "nh",
+           "t": "LiteConfig",
+           "nghia": "The plain class. Nobody catches anything."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `@Repository` add to `@Component`?",
+      "dapAn": [
+       "Nothing",
+       "Database errors are translated into Spring's own",
+       "It writes SQL"
+      ],
+      "dung": 1,
+      "vi": "Change databases and your error handling stays the same."
+     },
+     {
+      "hoi": "How do you put the JDK's `Clock` in the container?",
+      "dapAn": [
+       "Put @Component on Clock",
+       "Write a @Bean method that returns it",
+       "You cannot"
+      ],
+      "dung": 1,
+      "vi": "You cannot annotate a class you do not own."
+     },
+     {
+      "hoi": "What is the default name of the bean from the method `clock()`?",
+      "dapAn": [
+       "Clock",
+       "clock",
+       "Random"
+      ],
+      "dung": 1,
+      "vi": "It is the method name."
+     }
+    ]
+   }
+  },
+  "sb-3-4-bean-lifecycle": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "200 sinh viên mở trang hồ sơ, 182 người thấy hồ sơ của người khác. Lỗi chỉ là một trường nằm sai chỗ trong controller. Bài này đo cho bạn thấy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hồ sơ đi lạc",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "leak.sh",
+         "mau": [
+          {
+           "v": "",
+           "t": "wrong profile: "
+          },
+          {
+           "v": "xa",
+           "t": "182"
+          },
+          {
+           "v": "",
+           "t": " / "
+          },
+          {
+           "v": "gv",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "sv6"
+          },
+          {
+           "v": "",
+           "t": " -> profile of "
+          },
+          {
+           "v": "xa",
+           "t": "sv10"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "sv7"
+          },
+          {
+           "v": "",
+           "t": " -> profile of "
+          },
+          {
+           "v": "xa",
+           "t": "sv10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "182",
+           "nghia": "Số người nhận nhầm."
+          },
+          {
+           "v": "tu",
+           "t": "sv6",
+           "nghia": "Người đang hỏi."
+          },
+          {
+           "v": "xa",
+           "t": "sv10",
+           "nghia": "Người ghi vào trường dùng chung sau cùng. Ai đọc lúc đó cũng nhận hồ sơ này."
+          }
+         ]
+        },
+        {
+         "ten": "Vòng đời",
+         "mau": [
+          {
+           "v": "",
+           "t": " 1. "
+          },
+          {
+           "v": "tu",
+           "t": "constructor"
+          },
+          {
+           "v": "",
+           "t": "\n 5. "
+          },
+          {
+           "v": "ca",
+           "t": "@PostConstruct"
+          },
+          {
+           "v": "",
+           "t": "\n 8. BeanPostProcessor AFTER init  <- "
+          },
+          {
+           "v": "ai",
+           "t": "proxies are made here"
+          },
+          {
+           "v": "",
+           "t": "\n10. ApplicationReadyEvent: "
+          },
+          {
+           "v": "ok",
+           "t": "app is ready"
+          },
+          {
+           "v": "",
+           "t": "\n12. "
+          },
+          {
+           "v": "xa",
+           "t": "@PreDestroy"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "constructor",
+           "nghia": "Đối tượng ra đời, phụ thuộc có thể chưa đủ."
+          },
+          {
+           "v": "ca",
+           "t": "@PostConstruct",
+           "nghia": "Mọi thứ đã được tiêm. Khởi tạo ở đây."
+          },
+          {
+           "v": "ai",
+           "t": "proxies are made here",
+           "nghia": "Từ đây bên ngoài cầm lớp bọc. Trước đó `@Transactional` chưa có tác dụng."
+          },
+          {
+           "v": "xa",
+           "t": "@PreDestroy",
+           "nghia": "Dọn dẹp khi tắt êm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hai người, một trường",
+     "gioiThieu": "Controller chỉ có một đối tượng và nó cất sinh viên hiện tại vào một trường.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "sv6",
+         "phu": "yêu cầu 1"
+        },
+        {
+         "id": "b",
+         "ten": "sv10",
+         "phu": "yêu cầu 2"
+        },
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "trường dùng chung",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "c",
+         "nhan": "ghi sv6",
+         "dong": "sv6"
+        },
+        {
+         "tu": "b",
+         "den": "c",
+         "nhan": "ghi sv10",
+         "dong": "sv10"
+        },
+        {
+         "tu": "c",
+         "den": "a",
+         "nhan": "trả sv10",
+         "ketQua": "hong",
+         "dong": "sv6 -> profile of sv10",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Dùng biến cục bộ thì mỗi yêu cầu có bản riêng, và số nhầm là 0 trên 200."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao lỗi này không lộ ra khi bạn tự thử?",
+      "dapAn": [
+       "Vì máy bạn nhanh",
+       "Vì một mình thì không ai ghi đè ai",
+       "Vì có cache"
+      ],
+      "dung": 1,
+      "vi": "Phải bắn nhiều yêu cầu cùng lúc."
+     },
+     {
+      "hoi": "Bean prototype tiêm vào singleton thì mỗi lần dùng có bản mới không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chỉ được tiêm một lần",
+       "Tuỳ phiên bản"
+      ],
+      "dung": 1,
+      "vi": "Muốn bản mới thì xin qua `ObjectProvider`."
+     },
+     {
+      "hoi": "Gọi hàm `@Transactional` trong `@PostConstruct` của chính bean đó thì sao?",
+      "dapAn": [
+       "Có giao dịch",
+       "Không có, vì lớp bọc chưa tồn tại",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Việc cần giao dịch lúc khởi động thì đặt sau `ApplicationReadyEvent`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "200 students open their profile and 182 see somebody else's. The bug is a single field in the wrong place in a controller. This lesson measures it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Profiles gone astray",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "leak.sh",
+         "mau": [
+          {
+           "v": "",
+           "t": "wrong profile: "
+          },
+          {
+           "v": "xa",
+           "t": "182"
+          },
+          {
+           "v": "",
+           "t": " / "
+          },
+          {
+           "v": "gv",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "sv6"
+          },
+          {
+           "v": "",
+           "t": " -> profile of "
+          },
+          {
+           "v": "xa",
+           "t": "sv10"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "tu",
+           "t": "sv7"
+          },
+          {
+           "v": "",
+           "t": " -> profile of "
+          },
+          {
+           "v": "xa",
+           "t": "sv10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "182",
+           "nghia": "How many got the wrong one."
+          },
+          {
+           "v": "tu",
+           "t": "sv6",
+           "nghia": "The one asking."
+          },
+          {
+           "v": "xa",
+           "t": "sv10",
+           "nghia": "The last one to write the shared field. Everybody reading then gets this profile."
+          }
+         ]
+        },
+        {
+         "ten": "Lifecycle",
+         "mau": [
+          {
+           "v": "",
+           "t": " 1. "
+          },
+          {
+           "v": "tu",
+           "t": "constructor"
+          },
+          {
+           "v": "",
+           "t": "\n 5. "
+          },
+          {
+           "v": "ca",
+           "t": "@PostConstruct"
+          },
+          {
+           "v": "",
+           "t": "\n 8. BeanPostProcessor AFTER init  <- "
+          },
+          {
+           "v": "ai",
+           "t": "proxies are made here"
+          },
+          {
+           "v": "",
+           "t": "\n10. ApplicationReadyEvent: "
+          },
+          {
+           "v": "ok",
+           "t": "app is ready"
+          },
+          {
+           "v": "",
+           "t": "\n12. "
+          },
+          {
+           "v": "xa",
+           "t": "@PreDestroy"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "constructor",
+           "nghia": "The object is born, dependencies may not be complete."
+          },
+          {
+           "v": "ca",
+           "t": "@PostConstruct",
+           "nghia": "Everything is injected. Initialise here."
+          },
+          {
+           "v": "ai",
+           "t": "proxies are made here",
+           "nghia": "From here on outsiders hold the wrapper. Before this `@Transactional` has no effect."
+          },
+          {
+           "v": "xa",
+           "t": "@PreDestroy",
+           "nghia": "Clean up on a graceful stop."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Two people, one field",
+     "gioiThieu": "There is one controller object and it keeps the current student in a field.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "sv6",
+         "phu": "request 1"
+        },
+        {
+         "id": "b",
+         "ten": "sv10",
+         "phu": "request 2"
+        },
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "shared field",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "c",
+         "nhan": "writes sv6",
+         "dong": "sv6"
+        },
+        {
+         "tu": "b",
+         "den": "c",
+         "nhan": "writes sv10",
+         "dong": "sv10"
+        },
+        {
+         "tu": "c",
+         "den": "a",
+         "nhan": "gets sv10",
+         "ketQua": "hong",
+         "dong": "sv6 -> profile of sv10",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Use a local variable and each request has its own. The count of wrong profiles becomes 0 out of 200."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does this bug not show when you test alone?",
+      "dapAn": [
+       "Your machine is fast",
+       "Alone, nobody overwrites anybody",
+       "Because of a cache"
+      ],
+      "dung": 1,
+      "vi": "You have to fire many requests at once."
+     },
+     {
+      "hoi": "A prototype bean injected into a singleton: do you get a new one each time?",
+      "dapAn": [
+       "Yes",
+       "No, it is injected once",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "To get a new one, ask through `ObjectProvider`."
+     },
+     {
+      "hoi": "What if you call a `@Transactional` method from the same bean's `@PostConstruct`?",
+      "dapAn": [
+       "There is a transaction",
+       "There is none, the wrapper does not exist yet",
+       "It fails"
+      ],
+      "dung": 1,
+      "vi": "Put startup work that needs a transaction after `ApplicationReadyEvent`."
+     }
+    ]
+   }
+  },
+  "sb-3-5-proxy-aop": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hàm có `@Transactional`, ném lỗi giữa chừng, vậy mà dữ liệu vẫn nằm lại trong bảng. Annotation không hỏng. Bạn đã đi vòng qua người gác cửa.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một lỗi, hai kết cục",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Gọi từ ngoài",
+         "mau": [
+          {
+           "v": "",
+           "t": "inserted an; transaction active? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Initiating transaction rollback"
+          },
+          {
+           "v": "",
+           "t": "\n-> IllegalStateException: lab is full\nrows in booking: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Đi qua lớp bọc nên giao dịch đã mở."
+          },
+          {
+           "v": "ca",
+           "t": "Initiating transaction rollback",
+           "nghia": "Có lỗi, lớp bọc quay lại hết."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Sạch."
+          }
+         ]
+        },
+        {
+         "ten": "Tự gọi mình",
+         "mau": [
+          {
+           "v": "",
+           "t": "B) bookTwice() calls "
+          },
+          {
+           "v": "xa",
+           "t": "this.book()"
+          },
+          {
+           "v": "",
+           "t": " twice (self-invocation)\n   inserted binh; transaction active? "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\n   -> IllegalStateException: lab is full\n   rows in booking: "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "this.book()",
+           "nghia": "`this` là đối tượng thật, không phải lớp bọc."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Không ai mở giao dịch."
+          },
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Hai dòng nằm lại dù đã ném lỗi."
+          }
+         ]
+        },
+        {
+         "ten": "Lỗi checked",
+         "mau": [
+          {
+           "v": "",
+           "t": "-> "
+          },
+          {
+           "v": "ca",
+           "t": "IOException"
+          },
+          {
+           "v": "",
+           "t": ": bad line 7\nrows in booking: "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "IOException",
+           "nghia": "Mặc định Spring chỉ quay lại với lỗi unchecked."
+          },
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "Giao dịch được commit dù đã hỏng. Thêm `rollbackFor` để sửa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đường đi đúng, qua lớp bọc",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "bên ngoài"
+        },
+        {
+         "id": "p",
+         "ten": "Lớp bọc",
+         "phu": "BEGIN / COMMIT"
+        },
+        {
+         "id": "t",
+         "ten": "Service",
+         "phu": "đối tượng thật"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "p",
+         "nhan": "book()",
+         "ketQua": "duoc",
+         "dong": "Creating new transaction with name [com.cuongthai.c3.aop.BookingService.book]"
+        },
+        {
+         "tu": "p",
+         "den": "t",
+         "nhan": "book()",
+         "ketQua": "duoc",
+         "dong": "inserted an; transaction active? true"
+        },
+        {
+         "tu": "t",
+         "den": "p",
+         "nhan": "rollback",
+         "ketQua": "duoc",
+         "dong": "Initiating transaction rollback"
+        }
+       ],
+       "ketLuan": "Mọi phép màu nằm ở lớp bọc. Lời gọi `this.book()` bắt đầu từ trong đối tượng thật nên không đi qua đó. Tách sang một bean khác là xong."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hàm `cleanup()` gọi `this.deleteLab(7)`, và `deleteLab` có kiểm quyền bằng aspect. Sinh viên gọi `cleanup()` thì sao?",
+      "dapAn": [
+       "Bị chặn",
+       "Phòng lab bị xoá",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Bước kiểm quyền cũng nằm ở lớp bọc, nên cũng bị bỏ qua."
+     },
+     {
+      "hoi": "Đánh dấu hàm là `final` thì sao?",
+      "dapAn": [
+       "An toàn hơn",
+       "Lớp bọc không ghi đè được, và có thể ra NullPointerException",
+       "Không ảnh hưởng"
+      ],
+      "dung": 1,
+      "vi": "Lớp bọc của Spring là một lớp con."
+     },
+     {
+      "hoi": "Làm sao biết một bean có lớp bọc hay không?",
+      "dapAn": [
+       "Không biết được",
+       "In tên lớp, thấy `$$SpringCGLIB$$`",
+       "Xem trong pom.xml"
+      ],
+      "dung": 1,
+      "vi": "Không thấy nghĩa là annotation chưa có tác dụng gì."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The method has `@Transactional`, it throws halfway, and the rows are still in the table. The annotation is not broken. You walked around the doorman.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Same failure, two endings",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Called from outside",
+         "mau": [
+          {
+           "v": "",
+           "t": "inserted an; transaction active? "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Initiating transaction rollback"
+          },
+          {
+           "v": "",
+           "t": "\n-> IllegalStateException: lab is full\nrows in booking: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "It went through the wrapper, so a transaction is open."
+          },
+          {
+           "v": "ca",
+           "t": "Initiating transaction rollback",
+           "nghia": "An error, and the wrapper undoes everything."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Clean."
+          }
+         ]
+        },
+        {
+         "ten": "Calling itself",
+         "mau": [
+          {
+           "v": "",
+           "t": "B) bookTwice() calls "
+          },
+          {
+           "v": "xa",
+           "t": "this.book()"
+          },
+          {
+           "v": "",
+           "t": " twice (self-invocation)\n   inserted binh; transaction active? "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\n   -> IllegalStateException: lab is full\n   rows in booking: "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "this.book()",
+           "nghia": "`this` is the real object, not the wrapper."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Nobody opened a transaction."
+          },
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Two rows stay even though it threw."
+          }
+         ]
+        },
+        {
+         "ten": "Checked exception",
+         "mau": [
+          {
+           "v": "",
+           "t": "-> "
+          },
+          {
+           "v": "ca",
+           "t": "IOException"
+          },
+          {
+           "v": "",
+           "t": ": bad line 7\nrows in booking: "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "IOException",
+           "nghia": "By default Spring only rolls back on unchecked exceptions."
+          },
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "The transaction was committed anyway. Add `rollbackFor` to fix it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "The right path, through the proxy",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "outside"
+        },
+        {
+         "id": "p",
+         "ten": "Proxy",
+         "phu": "BEGIN / COMMIT"
+        },
+        {
+         "id": "t",
+         "ten": "Service",
+         "phu": "the real object"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "p",
+         "nhan": "book()",
+         "ketQua": "duoc",
+         "dong": "Creating new transaction with name [com.cuongthai.c3.aop.BookingService.book]"
+        },
+        {
+         "tu": "p",
+         "den": "t",
+         "nhan": "book()",
+         "ketQua": "duoc",
+         "dong": "inserted an; transaction active? true"
+        },
+        {
+         "tu": "t",
+         "den": "p",
+         "nhan": "rollback",
+         "ketQua": "duoc",
+         "dong": "Initiating transaction rollback"
+        }
+       ],
+       "ketLuan": "All the magic is in the proxy. A call to `this.book()` starts inside the real object and never passes it. Move the method to another bean and it works."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`cleanup()` calls `this.deleteLab(7)`, and an aspect checks permissions on `deleteLab`. A student calls `cleanup()`. What happens?",
+      "dapAn": [
+       "Blocked",
+       "The lab is deleted",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "The permission check lives in the proxy too, so it is skipped too."
+     },
+     {
+      "hoi": "What if the method is `final`?",
+      "dapAn": [
+       "It is safer",
+       "The proxy cannot override it, and you may get a NullPointerException",
+       "No effect"
+      ],
+      "dung": 1,
+      "vi": "The Spring proxy is a subclass."
+     },
+     {
+      "hoi": "How do you know whether a bean is proxied?",
+      "dapAn": [
+       "You cannot",
+       "Print the class name and look for `$$SpringCGLIB$$`",
+       "Look in pom.xml"
+      ],
+      "dung": 1,
+      "vi": "If it is missing, the annotation is doing nothing."
+     }
+    ]
+   }
+  },
+  "sb-3-6-auto-configuration": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Thêm một thư viện vào pom.xml và tự nhiên có kho kết nối, có máy chủ web. Không phải đoán mò: Spring Boot chỉ hỏi vài câu có hoặc không, và nó cho bạn xem cả câu trả lời.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc báo cáo điều kiện",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Được áp",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "Positive matches"
+          },
+          {
+           "v": "",
+           "t": ":\n   "
+          },
+          {
+           "v": "tu",
+           "t": "DataSourceAutoConfiguration"
+          },
+          {
+           "v": "",
+           "t": " matched:\n      - "
+          },
+          {
+           "v": "ca",
+           "t": "@ConditionalOnClass"
+          },
+          {
+           "v": "",
+           "t": " found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "DataSourceAutoConfiguration",
+           "nghia": "Bộ cấu hình lo kho kết nối."
+          },
+          {
+           "v": "ca",
+           "t": "@ConditionalOnClass",
+           "nghia": "Câu hỏi: có thư viện này trên classpath không? Có."
+          }
+         ]
+        },
+        {
+         "ten": "Nhường bạn",
+         "mau": [
+          {
+           "v": "",
+           "t": "SmsAutoConfiguration#smsSender:\n   "
+          },
+          {
+           "v": "xa",
+           "t": "Did not match"
+          },
+          {
+           "v": "",
+           "t": ":\n      - "
+          },
+          {
+           "v": "ca",
+           "t": "@ConditionalOnMissingBean"
+          },
+          {
+           "v": "",
+           "t": " (types: com.cuongthai.sms.SmsSender; SearchStrategy: all) "
+          },
+          {
+           "v": "ok",
+           "t": "found beans"
+          },
+          {
+           "v": "",
+           "t": " of type 'com.cuongthai.sms.SmsSender'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@ConditionalOnMissingBean",
+           "nghia": "Câu hỏi: chưa ai tự định nghĩa bean này chứ?"
+          },
+          {
+           "v": "ok",
+           "t": "found beans",
+           "nghia": "Bạn đã có bean của riêng mình, nên bản mặc định rút lui."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Mặc định, rồi của bạn",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java … AutoApp",
+       "ketQua": [
+        [
+         "[LabFlow -> 0901234567] Booking #42 approved  (default console sender)"
+        ],
+        [
+         "SmsSender beans: smsSender"
+        ]
+       ],
+       "nhan": "Không cấu hình gì"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "java … AutoApp --spring.profiles.active=zalo",
+       "ketQua": [
+        [
+         "[Zalo OA -> 0901234567] Booking #42 approved  (our bean)"
+        ],
+        [
+         "SmsSender beans: zaloSender"
+        ]
+       ],
+       "nhan": "Có bean riêng",
+       "sac": "ok",
+       "giaiThich": "Chỉ còn `zaloSender`. Bạn không phải tắt gì cả."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn biết vì sao một bean không được tạo, làm gì?",
+      "dapAn": [
+       "Đọc mã nguồn Spring",
+       "Chạy với `--debug` và tìm trong Negative matches",
+       "Khởi động lại"
+      ],
+      "dung": 1,
+      "vi": "Báo cáo ghi rõ câu hỏi nào trả lời \"không\"."
+     },
+     {
+      "hoi": "Auto-configuration chạy trước hay sau bean của bạn?",
+      "dapAn": [
+       "Trước",
+       "Sau",
+       "Cùng lúc"
+      ],
+      "dung": 1,
+      "vi": "Nhờ vậy nó biết bạn đã có gì rồi để nhường."
+     },
+     {
+      "hoi": "Vì sao để thừa thư viện H2 trên máy thật là nguy hiểm?",
+      "dapAn": [
+       "Tốn dung lượng",
+       "Chỉ cần thêm một dòng cấu hình là trang quản trị của nó mở ra",
+       "Làm chậm build"
+      ],
+      "dung": 1,
+      "vi": "Công cụ dành cho lúc phát triển thì khoá trong profile dev."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Add a library to pom.xml and suddenly you have a connection pool and a web server. It is not guessing: Spring Boot asks a few yes-or-no questions, and it will show you the answers.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the conditions report",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Applied",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "Positive matches"
+          },
+          {
+           "v": "",
+           "t": ":\n   "
+          },
+          {
+           "v": "tu",
+           "t": "DataSourceAutoConfiguration"
+          },
+          {
+           "v": "",
+           "t": " matched:\n      - "
+          },
+          {
+           "v": "ca",
+           "t": "@ConditionalOnClass"
+          },
+          {
+           "v": "",
+           "t": " found required classes 'javax.sql.DataSource', 'org.springframework.jdbc.datasource.embedded.EmbeddedDatabaseType' (OnClassCondition)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "DataSourceAutoConfiguration",
+           "nghia": "The one that sets up the pool."
+          },
+          {
+           "v": "ca",
+           "t": "@ConditionalOnClass",
+           "nghia": "The question: is this library on the classpath? Yes."
+          }
+         ]
+        },
+        {
+         "ten": "It steps aside",
+         "mau": [
+          {
+           "v": "",
+           "t": "SmsAutoConfiguration#smsSender:\n   "
+          },
+          {
+           "v": "xa",
+           "t": "Did not match"
+          },
+          {
+           "v": "",
+           "t": ":\n      - "
+          },
+          {
+           "v": "ca",
+           "t": "@ConditionalOnMissingBean"
+          },
+          {
+           "v": "",
+           "t": " (types: com.cuongthai.sms.SmsSender; SearchStrategy: all) "
+          },
+          {
+           "v": "ok",
+           "t": "found beans"
+          },
+          {
+           "v": "",
+           "t": " of type 'com.cuongthai.sms.SmsSender'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@ConditionalOnMissingBean",
+           "nghia": "The question: has nobody defined this bean yet?"
+          },
+          {
+           "v": "ok",
+           "t": "found beans",
+           "nghia": "You have your own bean, so the default steps back."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The default, then yours",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java … AutoApp",
+       "ketQua": [
+        [
+         "[LabFlow -> 0901234567] Booking #42 approved  (default console sender)"
+        ],
+        [
+         "SmsSender beans: smsSender"
+        ]
+       ],
+       "nhan": "No configuration"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "java … AutoApp --spring.profiles.active=zalo",
+       "ketQua": [
+        [
+         "[Zalo OA -> 0901234567] Booking #42 approved  (our bean)"
+        ],
+        [
+         "SmsSender beans: zaloSender"
+        ]
+       ],
+       "nhan": "With your own bean",
+       "sac": "ok",
+       "giaiThich": "Only `zaloSender` is left. You did not have to switch anything off."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A bean was not created. How do you find out why?",
+      "dapAn": [
+       "Read the Spring source",
+       "Run with `--debug` and look in Negative matches",
+       "Restart"
+      ],
+      "dung": 1,
+      "vi": "The report says which question was answered with no."
+     },
+     {
+      "hoi": "Do auto-configurations run before or after your beans?",
+      "dapAn": [
+       "Before",
+       "After",
+       "Together"
+      ],
+      "dung": 1,
+      "vi": "That is how it knows what you already have."
+     },
+     {
+      "hoi": "Why is a leftover H2 library dangerous in production?",
+      "dapAn": [
+       "It wastes space",
+       "One extra line of configuration and its admin page is open",
+       "Slower builds"
+      ],
+      "dung": 1,
+      "vi": "Keep development tools locked inside the dev profile."
+     }
+    ]
+   }
+  },
+  "sb-3-7-profile-config": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Mật khẩu lỡ commit rồi xoá ngay ở commit sau. Coi như xong? Không. Bài này cho bạn thấy nó vẫn nằm trong lịch sử, và cách để chuyện đó không xảy ra từ đầu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khởi động hỏng đúng cách",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Giá trị sai",
+         "mau": [
+          {
+           "v": "",
+           "t": "Property: "
+          },
+          {
+           "v": "tu",
+           "t": "labflow.booking.maxHours"
+          },
+          {
+           "v": "",
+           "t": "\nValue: \""
+          },
+          {
+           "v": "xa",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\"\nOrigin: "
+          },
+          {
+           "v": "ca",
+           "t": "System Environment Property \"LABFLOW_BOOKING_MAXHOURS\""
+          },
+          {
+           "v": "",
+           "t": "\nReason: "
+          },
+          {
+           "v": "ok",
+           "t": "must be less than or equal to 8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "labflow.booking.maxHours",
+           "nghia": "Tên thuộc tính sai."
+          },
+          {
+           "v": "ca",
+           "t": "System Environment Property \"LABFLOW_BOOKING_MAXHOURS\"",
+           "nghia": "Nó tới từ đâu. Khỏi phải lục từng tệp."
+          },
+          {
+           "v": "ok",
+           "t": "must be less than or equal to 8",
+           "nghia": "Luật bạn tự đặt trên lớp cấu hình."
+          }
+         ]
+        },
+        {
+         "ten": "Thiếu bí mật",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "PlaceholderResolutionException"
+          },
+          {
+           "v": "",
+           "t": ": Could not resolve placeholder "
+          },
+          {
+           "v": "xa",
+           "t": "'LABFLOW_DB_PASSWORD'"
+          },
+          {
+           "v": "",
+           "t": " in value"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "PlaceholderResolutionException",
+           "nghia": "Bản prod không có giá trị dự phòng, nên thiếu là dừng ngay lúc khởi động."
+          },
+          {
+           "v": "xa",
+           "t": "'LABFLOW_DB_PASSWORD'",
+           "nghia": "Biến môi trường này chưa được đặt."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Git không quên",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git log --oneline",
+       "ketQua": [
+        [
+         "<hash> move password to env var"
+        ],
+        [
+         "<hash> add db config"
+        ]
+       ],
+       "nhan": "Đã sửa rồi mà",
+       "sac": "xa",
+       "giaiThich": "Chạy `git log -p` thì dòng mật khẩu cũ vẫn hiện ra đầy đủ. Ai clone kho cũng đọc được. Chỉ có một cách: đổi mật khẩu."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cùng một jar chạy ở dev và prod, khác nhau ở đâu?",
+      "dapAn": [
+       "Code",
+       "Cấu hình đưa vào từ bên ngoài",
+       "Phiên bản Java"
+      ],
+      "dung": 1,
+      "vi": "Build một lần, chạy khắp nơi, chỉ đổi biến môi trường."
+     },
+     {
+      "hoi": "Hơn chục `@Value` rải khắp nơi thì nên thay bằng gì?",
+      "dapAn": [
+       "`@ConfigurationProperties`",
+       "Biến static",
+       "Để nguyên"
+      ],
+      "dung": 0,
+      "vi": "Một lớp có kiểu, kiểm được giá trị, thấy hết ở một chỗ."
+     },
+     {
+      "hoi": "Mật khẩu đã lên GitHub. Việc đầu tiên là gì?",
+      "dapAn": [
+       "Xoá commit",
+       "Đổi mật khẩu đó ngay",
+       "Chuyển kho sang riêng tư"
+      ],
+      "dung": 1,
+      "vi": "Coi như nó đã bị lấy. Dọn lịch sử tính sau."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You committed a password and removed it in the next commit. Done? No. This lesson shows it still sitting in the history, and how to avoid the whole thing.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Failing the right way",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "A bad value",
+         "mau": [
+          {
+           "v": "",
+           "t": "Property: "
+          },
+          {
+           "v": "tu",
+           "t": "labflow.booking.maxHours"
+          },
+          {
+           "v": "",
+           "t": "\nValue: \""
+          },
+          {
+           "v": "xa",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\"\nOrigin: "
+          },
+          {
+           "v": "ca",
+           "t": "System Environment Property \"LABFLOW_BOOKING_MAXHOURS\""
+          },
+          {
+           "v": "",
+           "t": "\nReason: "
+          },
+          {
+           "v": "ok",
+           "t": "must be less than or equal to 8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "labflow.booking.maxHours",
+           "nghia": "Which setting is wrong."
+          },
+          {
+           "v": "ca",
+           "t": "System Environment Property \"LABFLOW_BOOKING_MAXHOURS\"",
+           "nghia": "Where it came from. No need to search every file."
+          },
+          {
+           "v": "ok",
+           "t": "must be less than or equal to 8",
+           "nghia": "The rule you put on the settings class."
+          }
+         ]
+        },
+        {
+         "ten": "A missing secret",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "PlaceholderResolutionException"
+          },
+          {
+           "v": "",
+           "t": ": Could not resolve placeholder "
+          },
+          {
+           "v": "xa",
+           "t": "'LABFLOW_DB_PASSWORD'"
+          },
+          {
+           "v": "",
+           "t": " in value"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "PlaceholderResolutionException",
+           "nghia": "The prod profile has no fallback, so it stops at startup."
+          },
+          {
+           "v": "xa",
+           "t": "'LABFLOW_DB_PASSWORD'",
+           "nghia": "This environment variable is not set."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Git does not forget",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git log --oneline",
+       "ketQua": [
+        [
+         "<hash> move password to env var"
+        ],
+        [
+         "<hash> add db config"
+        ]
+       ],
+       "nhan": "It was fixed, right?",
+       "sac": "xa",
+       "giaiThich": "Run `git log -p` and the old password line is still there in full. Anyone who clones the repository can read it. The only cure is to change the password."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The same jar runs in dev and prod. What differs?",
+      "dapAn": [
+       "The code",
+       "The configuration passed in from outside",
+       "The Java version"
+      ],
+      "dung": 1,
+      "vi": "Build once, run anywhere, change only environment variables."
+     },
+     {
+      "hoi": "A dozen `@Value` fields are scattered around. What is better?",
+      "dapAn": [
+       "`@ConfigurationProperties`",
+       "Static variables",
+       "Leave them"
+      ],
+      "dung": 0,
+      "vi": "One typed class, validated, all in one place."
+     },
+     {
+      "hoi": "A password reached GitHub. What is the first thing to do?",
+      "dapAn": [
+       "Delete the commit",
+       "Change that password now",
+       "Make the repository private"
+      ],
+      "dung": 1,
+      "vi": "Assume it has been taken. Clean the history later."
+     }
+    ]
+   }
+  }
+ }
+}

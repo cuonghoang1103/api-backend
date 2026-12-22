@@ -1,0 +1,652 @@
+{
+ "_": {
+  "ten": "Node.js",
+  "moTa": "The full Node.js path: the runtime and modules, npm, error handling, async programming, files, CLI apps, building and calling APIs, template engines, databases, testing, logging, debugging, threads and streams."
+ },
+ "_chang": {
+  "Node.js Runtime": {
+   "ten": "Node.js Runtime",
+   "tenNgan": "Node.js Runtime"
+  },
+  "npm & Packages": {
+   "ten": "npm & Packages",
+   "tenNgan": "npm & Packages"
+  },
+  "Error Handling": {
+   "ten": "Error Handling",
+   "tenNgan": "Error Handling"
+  },
+  "Async Programming": {
+   "ten": "Async Programming",
+   "tenNgan": "Async Programming"
+  },
+  "Working with Files & CLI Apps": {
+   "ten": "Working with Files & CLI Apps",
+   "tenNgan": "Files & CLI Apps"
+  },
+  "Xây & Gọi API": {
+   "ten": "Building & Calling APIs",
+   "tenNgan": "Building & Calling APIs"
+  },
+  "Xác thực & Realtime": {
+   "ten": "Authentication & Real-Time",
+   "tenNgan": "Auth & Real-Time"
+  },
+  "Template Engines": {
+   "ten": "Template Engines",
+   "tenNgan": "Template Engines"
+  },
+  "Working with Databases": {
+   "ten": "Working with Databases",
+   "tenNgan": "Working with Databases"
+  },
+  "Testing": {
+   "ten": "Testing",
+   "tenNgan": "Testing"
+  },
+  "Logging, Debugging & Keep App Running": {
+   "ten": "Logging, Debugging & Keep App Running",
+   "tenNgan": "Logging & Debugging"
+  },
+  "Threads & Streams": {
+   "ten": "Threads & Streams",
+   "tenNgan": "Threads & Streams"
+  },
+  "Production": {
+   "ten": "Production",
+   "tenNgan": "Production"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Node.js Runtime › What is Node.js & Why use it": {
+  "ten": "What Is Node.js & Why Use It",
+  "moTa": "A JS runtime that runs outside the browser (the V8 engine), with non-blocking I/O. It suits servers and CLI tools."
+ },
+ "Node.js Runtime › CommonJS vs ESM": {
+  "ten": "CommonJS vs ESM",
+  "moTa": "require/module.exports (older) vs. import/export (the modern ES module standard)."
+ },
+ "Node.js Runtime › Node.js vs Browser": {
+  "ten": "Node.js vs Browser",
+  "moTa": "There is no window or DOM, but there are fs, process, and Buffer: two different JS environments."
+ },
+ "Node.js Runtime › Running Node.js Code & npx": {
+  "ten": "Running Node.js Code & npx",
+  "moTa": "node file.js, the REPL, and npx to run a package without installing it globally."
+ },
+ "Node.js Runtime › Giới thiệu Node.js": {
+  "ten": "Introduction to Node.js",
+  "moTa": "Node.js is a JavaScript runtime built on the V8 engine. It lets you run JS outside the browser to build servers and CLIs. Understanding Node.js is the foundation for going deeper into backend development."
+ },
+ "Node.js Runtime › Lịch sử Node.js": {
+  "ten": "History of Node.js",
+  "moTa": "Ryan Dahl created Node.js in 2009 on top of the V8 engine, bringing the non-blocking I/O model to the server side. Knowing the history helps you understand Node.js's core design decisions."
+ },
+ "Node.js Runtime › Node.js và trình duyệt — đâu khác nhau?": {
+  "ten": "Node.js vs. The Browser: What Differs?",
+  "moTa": "Node.js and the browser both run V8 but have different global objects and APIs. The browser has the DOM and the Fetch API; Node.js has fs, http, and path. Understanding the differences keeps you from getting confused when moving code between the two environments."
+ },
+ "Node.js Runtime › Modules — khái niệm cơ bản": {
+  "ten": "Modules: The Basics",
+  "moTa": "A module is a reusable unit of code. It keeps code organized and avoids global variable conflicts. Node.js uses a module system to split an application into independent files."
+ },
+ "Node.js Runtime › CommonJS — module system mặc định của Node.js": {
+  "ten": "CommonJS: Node.js's Default Module System",
+  "moTa": "CommonJS (CJS) is the default module system in Node.js. It uses require() to import and module.exports to export. Most legacy Node.js code and current npm packages use CJS."
+ },
+ "Node.js Runtime › ESM — ECMAScript Modules": {
+  "ten": "ESM: ECMAScript Modules",
+  "moTa": "ESM is JavaScript's standard module system, with import/export. Node.js supports ESM through .mjs or \"type\": \"module\" in package.json. ESM is gradually becoming the mainstream."
+ },
+ "Node.js Runtime › Tạo và import modules": {
+  "ten": "Creating and Importing Modules",
+  "moTa": "Learn to export from a module with module.exports, export default, or named exports, and to import with require() or import. This skill is the foundation for organizing code in every Node.js application."
+ },
+ "Node.js Runtime › Module Wrapper — cách Node.js thực thi module": {
+  "ten": "Module Wrapper: How Node.js Runs a Module",
+  "moTa": "Each module in Node.js is wrapped in an IIFE with variables such as module, exports, require, __dirname, and __filename. Understanding the module wrapper helps you debug and understand how scope works in Node.js."
+ },
+ "Node.js Runtime › global — object toàn cục": {
+  "ten": "global: The global Object",
+  "moTa": "global is the global object in Node.js (the equivalent of window in the browser). It contains console, setTimeout, and Buffer. Understanding global helps you avoid polluting global variables and debug correctly."
+ },
+ "Node.js Runtime › Các Built-in Module Thường Dùng": {
+  "ten": "Commonly Used Built-in Modules",
+  "moTa": "Get to know built-in modules such as os (system information), util (utility functions), crypto (encryption), buffer (binary data), and events (event management). They are used in almost every Node.js project."
+ },
+ "Node.js Runtime › Lịch sử phát triển Node.js": {
+  "ten": "History of Node.js Development",
+  "moTa": "Ryan Dahl created Node.js in 2009 on Chrome's V8 engine, to support asynchronous, event-driven I/O. The project was first sponsored by Joyent and then grew into the most popular runtime for server-side JavaScript."
+ },
+ "Node.js Runtime › Global Object trong Node.js": {
+  "ten": "Global Object in Node.js",
+  "moTa": "Node.js has a global object that acts as the global namespace (not a global variable like window). It contains console, setTimeout, Buffer, process, and globalThis. In ESM there is no true global scope; use var to assign onto global."
+ },
+ "Node.js Runtime › Các Built-in Modules phổ biến": {
+  "ten": "Popular Built-in Modules",
+  "moTa": "Node.js ships with built-in modules that need no npm install: fs (file system), path (paths), http (HTTP server and client), crypto (encryption), events (event emitter), stream (streaming data), zlib (compression), and util (utilities). This is the core toolkit for building applications."
+ },
+ "Node.js Runtime › Thực hành chặng: Node.js Runtime": {
+  "ten": "Stage Practice: Node.js Runtime",
+  "moTa": "You can do the main work of the \"Node.js Runtime\" stage on your own."
+ },
+ "Node.js Runtime › Kiểm tra chặng: Node.js Runtime": {
+  "ten": "Stage Check: Node.js Runtime",
+  "moTa": "You know which parts of \"Node.js Runtime\" you have mastered and which to revisit."
+ },
+ "npm & Packages › npm — Local/Global Install": {
+  "ten": "npm: Local/Global Install",
+  "moTa": "package.json, node_modules, and local (per project) vs. global (CLI tool) installs."
+ },
+ "npm & Packages › Semantic Versioning": {
+  "ten": "Semantic Versioning",
+  "moTa": "^1.2.3 and ~1.2.3: major.minor.patch, and the rules for when a change is breaking."
+ },
+ "npm & Packages › npm Workspaces": {
+  "ten": "npm Workspaces",
+  "moTa": "Manage a monorepo with many packages in one repo, sharing dependencies."
+ },
+ "npm & Packages › Creating & Publishing Packages": {
+  "ten": "Creating & Publishing Packages",
+  "moTa": "Package your own code and publish it to the npm registry."
+ },
+ "npm & Packages › npm — quản lý package": {
+  "ten": "npm: Managing Packages",
+  "moTa": "npm is Node.js's default package manager, with a registry holding millions of packages. Knowing how to use npm helps you find, install, and manage libraries effectively."
+ },
+ "npm & Packages › npm install — các loại dependency": {
+  "ten": "npm install: Types of Dependency",
+  "moTa": "npm install has several dependency types: dependencies (needed in production), devDependencies (development only), and optionalDependencies (fine either way). Choosing the right type optimizes the production build and avoids installing packages you don't need."
+ },
+ "npm & Packages › npx — chạy package trực tiếp": {
+  "ten": "npx: Run a Package Directly",
+  "moTa": "npx lets you run a command from an npm package without installing it globally, or run a binary from node_modules/.bin. It downloads the package if it isn't there yet, which is handy for one-time CLI tools."
+ },
+ "npm & Packages › package.json — cấu hình project": {
+  "ten": "package.json: Project Configuration",
+  "moTa": "package.json is the main configuration file of a Node.js project. It declares the name, version, scripts, and dependencies. Understanding its structure is the first step when starting any Node.js project."
+ },
+ "npm & Packages › Quản lý dependencies trong Node.js": {
+  "ten": "Managing Dependencies in Node.js",
+  "moTa": "package-lock.json records the exact version of each installed package, so a reinstall gives the same result on every machine. Understanding it and committing it keeps the team consistent."
+ },
+ "npm & Packages › npx — Chạy package mà không cần install": {
+  "ten": "npx: Run a Package Without Installing",
+  "moTa": "npx lets you run a command from an npm package in the registry without installing it into the project. Very handy for trying out a tool or running a CLI script quickly."
+ },
+ "npm & Packages › Cập nhật packages": {
+  "ten": "Updating Packages",
+  "moTa": "Use npm update to update packages within the version constraints in package.json. Use npm outdated to check which packages are out of date. Version constraints are ^ (caret), ~ (tilde), or an exact version."
+ },
+ "npm & Packages › Chạy scripts trong package.json": {
+  "ten": "Running Scripts in package.json",
+  "moTa": "npm run runs the scripts defined in the scripts field of package.json. Lifecycle scripts such as prestart, start, and poststart run automatically. Pass arguments with --, and use npm-run-all or concurrently to run several scripts in parallel."
+ },
+ "npm & Packages › dotenv — Quản lý environment variables": {
+  "ten": "dotenv: Managing Environment Variables",
+  "moTa": "dotenv reads the .env file and puts the environment variables into process.env. Use it to keep credentials (passwords, API keys) out of source code. Call require('dotenv').config() at the top of the entry file, and add .env to .gitignore."
+ },
+ "npm & Packages › Thực hành chặng: npm & Packages": {
+  "ten": "Stage Practice: npm & Packages",
+  "moTa": "You can do the main work of the \"npm & Packages\" stage on your own."
+ },
+ "npm & Packages › Kiểm tra chặng: npm & Packages": {
+  "ten": "Stage Check: npm & Packages",
+  "moTa": "You know which parts of \"npm & Packages\" you have mastered and which to revisit."
+ },
+ "Error Handling › System / User-specified / Assertion Errors": {
+  "ten": "System / User-Specified / Assertion Errors",
+  "moTa": "System errors (ENOENT and so on), errors you throw yourself, and assert() to check conditions."
+ },
+ "Error Handling › Uncaught Exceptions": {
+  "ten": "Uncaught Exceptions",
+  "moTa": "An uncaught error crashes the process. Always use try/catch or handle promise rejections."
+ },
+ "Error Handling › JavaScript Errors — Error object": {
+  "ten": "JavaScript Errors: Error Object",
+  "moTa": "Node.js throws the standard JavaScript error types such as SyntaxError, TypeError, ReferenceError, and RangeError. Knowing the Error object with its message and stack trace helps you debug quickly and accurately."
+ },
+ "Error Handling › System Errors trong Node.js": {
+  "ten": "System Errors in Node.js",
+  "moTa": "System errors are caused by the OS or the underlying system and carry codes such as ENOENT (file not found) and EACCES (permission denied). Recognizing system error codes helps you handle system errors systematically instead of just reading the message."
+ },
+ "Error Handling › User-specified Errors": {
+  "ten": "User-Specified Errors",
+  "moTa": "User-specified errors come from business logic: wrong input, duplicate data. Throwing meaningful errors lets an API return a clear message instead of crashing for no clear reason."
+ },
+ "Error Handling › Assertion Errors trong Node.js": {
+  "ten": "Assertion Errors in Node.js",
+  "moTa": "Assertion errors are raised by the assert module when a checked condition is false. Use assert.ok(), assert.equal(), and assert.strictEqual() to validate input and invariants in your code and catch bugs early."
+ },
+ "Error Handling › Custom Error Classes": {
+  "ten": "Custom Error Classes",
+  "moTa": "Create classes that extend Error to define your own business errors (ValidationError, NotFoundError). Custom errors let you tell error types apart and catch and handle them selectively in each part of the application."
+ },
+ "Error Handling › Error-first Callbacks": {
+  "ten": "Error-First Callbacks",
+  "moTa": "An error-first callback is the convention of passing the error as the first argument: callback(err, data). Most older Node.js APIs use this pattern. Knowing the convention helps you read and write older async code consistently."
+ },
+ "Error Handling › Bắt lỗi trong async code": {
+  "ten": "Catching Errors in Async Code",
+  "moTa": "Errors in an async function must be caught with try/catch; you can't use .catch() on a callback. Understanding how try/catch works with promises and async/await helps you avoid unhandled promise rejections, a common error in Node.js."
+ },
+ "Error Handling › Exit Codes trong Node.js": {
+  "ten": "Exit Codes in Node.js",
+  "moTa": "Exit code 0 means success, 1 means an uncaught error, 2 means misuse of a command, and 128 or higher means a signal such as SIGINT (130). In async code, use process.exitCode instead of process.exit() to avoid exiting prematurely. This matters when you work with Docker and CI/CD."
+ },
+ "Error Handling › Thực hành chặng: Error Handling": {
+  "ten": "Stage Practice: Error Handling",
+  "moTa": "You can do the main work of the \"Error Handling\" stage on your own."
+ },
+ "Error Handling › Kiểm tra chặng: Error Handling": {
+  "ten": "Stage Check: Error Handling",
+  "moTa": "You know which parts of \"Error Handling\" you have mastered and which to revisit."
+ },
+ "Async Programming › Event Loop": {
+  "ten": "Event Loop",
+  "moTa": "The core mechanism that makes Node non-blocking: the call stack, the callback queue, and microtasks."
+ },
+ "Async Programming › Callbacks → Promises → async/await": {
+  "ten": "Callbacks → Promises → async/await",
+  "moTa": "The evolution of asynchronous handling in JS and Node. async/await is the modern standard."
+ },
+ "Async Programming › Event Emitter": {
+  "ten": "Event Emitter",
+  "moTa": "A publish/subscribe pattern built into Node (the base of the HTTP server and streams)."
+ },
+ "Async Programming › setTimeout/setInterval/setImmediate/nextTick": {
+  "ten": "setTimeout/setInterval/setImmediate/nextTick",
+  "moTa": "Ways to schedule code to run, each with a different priority in the event loop."
+ },
+ "Async Programming › Xử lý lỗi bất đồng bộ (Async Error Handling)": {
+  "ten": "Async Error Handling",
+  "moTa": "Asynchronous errors don't fly into a catch by themselves. You need to understand how promise rejections and failing async functions are caught in the right place, to avoid an unhandled rejection crashing the server."
+ },
+ "Async Programming › Callstack & Stack Trace": {
+  "ten": "Callstack & Stack Trace",
+  "moTa": "The call stack shows the order in which functions were called. Reading a stack trace correctly lets you trace back where an error spread from, especially in a long async chain."
+ },
+ "Async Programming › Promises": {
+  "ten": "Promises",
+  "moTa": "A promise is an object that represents the future result of an asynchronous operation. Master Promise.all, Promise.race, and chaining to compose asynchronous logic effectively."
+ },
+ "Async Programming › async/await": {
+  "ten": "async/await",
+  "moTa": "async/await is syntactic sugar over promises that makes asynchronous code easier to read. You need to understand how await works with errors, parallelism, and execution order."
+ },
+ "Async Programming › Callbacks": {
+  "ten": "Callbacks",
+  "moTa": "A callback is a function passed as an argument to handle an asynchronous result. Even though the ecosystem moved to promises, many older APIs still use the (err, result) callback convention."
+ },
+ "Async Programming › setTimeout, setInterval, setImmediate": {
+  "ten": "setTimeout, setInterval, setImmediate",
+  "moTa": "setTimeout and setInterval run in the timers phase; setImmediate runs in the check phase, after I/O. Understanding the order among them lets you control the execution flow precisely."
+ },
+ "Async Programming › process.nextTick": {
+  "ten": "process.nextTick",
+  "moTa": "process.nextTick puts a callback in the nextTick queue, which runs before every phase of the event loop. Use it to make sure code runs as early as possible after the current operation."
+ },
+ "Async Programming › Thực hành chặng: Async Programming": {
+  "ten": "Stage Practice: Async Programming",
+  "moTa": "You can do the main work of the \"Async Programming\" stage on your own."
+ },
+ "Async Programming › Kiểm tra chặng: Async Programming": {
+  "ten": "Stage Check: Async Programming",
+  "moTa": "You know which parts of \"Async Programming\" you have mastered and which to revisit."
+ },
+ "Working with Files & CLI Apps › fs module": {
+  "ten": "fs Module",
+  "moTa": "Read and write files with the sync, async, and promises APIs."
+ },
+ "Working with Files & CLI Apps › path / __dirname / __filename": {
+  "ten": "Path / __dirname / __filename",
+  "moTa": "Handle paths across platforms and get the path of the current file or directory."
+ },
+ "Working with Files & CLI Apps › process.env / dotenv": {
+  "ten": "process.env / dotenv",
+  "moTa": "Read environment variables. dotenv loads them from a .env file during local development."
+ },
+ "Working with Files & CLI Apps › Building CLI Apps (commander/inquirer)": {
+  "ten": "Building CLI Apps (Commander/Inquirer)",
+  "moTa": "Parse arguments, interactive prompts, and progress bars for command-line tools."
+ },
+ "Working with Files & CLI Apps › Module fs": {
+  "ten": "Module fs",
+  "moTa": "The fs module provides an API for working with the file system: reading, writing, copying, and deleting files and directories. You need to know both the sync and the async (callback and promise) versions."
+ },
+ "Working with Files & CLI Apps › __dirname, __filename & process.cwd()": {
+  "ten": "__dirname, __filename & process.cwd()",
+  "moTa": "__dirname is the absolute path of the current file's directory; __filename is the full path including the file name; process.cwd() is the directory the process is running in. Know the differences to avoid path mix-ups."
+ },
+ "Working with Files & CLI Apps › Module path": {
+  "ten": "Module Path",
+  "moTa": "The path module provides utilities for handling and normalizing file paths across operating systems (Windows, Linux, macOS). Always use path.join instead of joining strings by hand."
+ },
+ "Working with Files & CLI Apps › glob, globby — Pattern matching file": {
+  "ten": "Glob, Globby: Pattern Matching File",
+  "moTa": "glob and globby find files by pattern such as **/*.js and src/**/*.ts. globby adds .gitignore support and async. Needed for build tools and automation scripts."
+ },
+ "Working with Files & CLI Apps › fs-extra — fs mở rộng": {
+  "ten": "fs-extra: An Extended fs",
+  "moTa": "fs-extra extends the fs module with utility functions such as copy, move, remove, outputFile, and outputJson. It cuts a lot of boilerplate when you work with files."
+ },
+ "Working with Files & CLI Apps › chokidar — File watching": {
+  "ten": "chokidar: File Watching",
+  "moTa": "chokidar is a cross-platform wrapper over fs.watch and fs.watchFile, used to watch for file changes. It is the core of nodemon and many build tools."
+ },
+ "Working with Files & CLI Apps › Xây dựng Command Line App": {
+  "ten": "Building a Command-Line App",
+  "moTa": "A CLI app takes input from the terminal and handles commands. Use commander to parse arguments and inquirer or prompts to create interactive prompts. CLI tools are a necessary developer skill."
+ },
+ "Working with Files & CLI Apps › prompts — Interactive CLI prompts": {
+  "ten": "prompts: Interactive CLI Prompts",
+  "moTa": "prompts is a lightweight async library for creating interactive CLI prompts in Node.js. It supports text, number, confirm, select, and multiselect. Pros: a modern, promise-based API with TypeScript support. It is not compatible with some older terminals."
+ },
+ "Working with Files & CLI Apps › Inquirer — CLI prompt library phổ biến": {
+  "ten": "Inquirer: A Popular CLI Prompt Library",
+  "moTa": "Inquirer is the most popular CLI library in Node.js. It supports text, confirm, list, checkbox, password, and editor prompts. It has both synchronous and promise-based APIs. Pros: many plugins, full TypeScript definitions, and a large community."
+ },
+ "Working with Files & CLI Apps › stdout và stderr trong Node.js": {
+  "ten": "Stdout and Stderr in Node.js",
+  "moTa": "process.stdout and process.stderr are writable streams used to write output and errors to the terminal. console.log uses stdout and console.error uses stderr. Telling normal output from errors lets you redirect in the shell: command > output.txt 2> errors.txt."
+ },
+ "Working with Files & CLI Apps › chalk — Tô màu terminal output": {
+  "ten": "chalk: Colored Terminal Output",
+  "moTa": "chalk is a simple library for coloring terminal strings with a chainable API: chalk.red('Error').bold().underline(). It supports nested styles and colors. It is lightweight, tree-shakeable, and ESM-compatible. Some older terminals don't support it, so you need a fallback."
+ },
+ "Working with Files & CLI Apps › figlet — ASCII art banners cho CLI": {
+  "ten": "figlet: ASCII Art Banners for CLI",
+  "moTa": "figlet turns text into ASCII art banners using fonts such as Standard, Ghost, Banner, and Slant. Combine it with chalk to create colored ASCII art. Use it when you need a logo or welcome banner for a CLI application."
+ },
+ "Working with Files & CLI Apps › cli-progress — Thanh tiến trình CLI": {
+  "ten": "cli-progress: CLI Progress Bars",
+  "moTa": "cli-progress shows progress bars in the terminal for time-consuming tasks such as downloading files or batch processing. It supports single bars, multi-bars, and presets (progress bar, slider). It computes ETA and throughput automatically. You can combine it with chalk for styled progress bars."
+ },
+ "Working with Files & CLI Apps › Thực hành chặng: Working with Files & CLI Apps": {
+  "ten": "Stage Practice: Files & CLI Apps",
+  "moTa": "You can do the main work of the \"Files & CLI Apps\" stage on your own."
+ },
+ "Working with Files & CLI Apps › Kiểm tra chặng: Working with Files & CLI Apps": {
+  "ten": "Stage Check: Files & CLI Apps",
+  "moTa": "You know which parts of \"Files & CLI Apps\" you have mastered and which to revisit."
+ },
+ "Xây & Gọi API › Express": {
+  "ten": "Express",
+  "moTa": "Routes, middleware, request and response, and error handling."
+ },
+ "Xây & Gọi API › NestJS": {
+  "ten": "NestJS",
+  "moTa": "Structured, TypeScript-first, with dependency injection."
+ },
+ "Xây & Gọi API › Fastify / Hono": {
+  "ten": "Fastify / Hono",
+  "moTa": "Light and fast, with schema validation (Fastify); Hono also runs on edge runtimes."
+ },
+ "Xây & Gọi API › axios / fetch / ky / got": {
+  "ten": "Axios / Fetch / Ky / Got",
+  "moTa": "HTTP clients on the Node side. fetch has been built in since Node 18."
+ },
+ "Xây & Gọi API › Hono — Framework siêu nhẹ": {
+  "ten": "Hono: An Ultra-Light Framework",
+  "moTa": "Hono is a lightweight HTTP framework that is runtime-agnostic (Node.js, Deno, Bun, Cloudflare Workers). It suits cases where you need high performance without the overhead of NestJS or the complexity of Fastify."
+ },
+ "Xây & Gọi API › http module — Web từ gốc": {
+  "ten": "The http Module: The Web from the Ground Up",
+  "moTa": "The http module is the base that Express, Fastify, and Hono all wrap. Understanding http.ServerRequest and http.ServerResponse makes frameworks easier to debug and lets you handle edge cases that the abstraction hides."
+ },
+ "Xây & Gọi API › Ky — HTTP client tối giản cho trình duyệt và Node": {
+  "ten": "Ky: A Minimal HTTP Client for Browsers and Node",
+  "moTa": "Ky is an HTTP client built on the native Fetch API. It runs in browsers, Deno, Bun and Node.js (which now ships with fetch). Use it when the project must be cross-runtime, or when you want simpler code than axios but still need retries and timeouts."
+ },
+ "Xây & Gọi API › got — HTTP client nặng tính năng": {
+  "ten": "got: A Feature-Rich HTTP Client",
+  "moTa": "got provides retry logic, redirect handling, pagination helpers, and a hook system out of the box. It suits cases where a microservice calling many external APIs needs a robust HTTP client with high fault tolerance."
+ },
+ "Xây & Gọi API › Xây dựng và gọi API trong Node.js": {
+  "ten": "Building and Calling APIs in Node.js",
+  "moTa": "Build an HTTP server with the http module (low-level), or with Express, Fastify, or Hono. RESTful endpoints need routing, request body parsing (JSON middleware), CORS, authentication, and validation. To call an external API, use axios, native fetch, ky, or got for advanced features."
+ },
+ "Xây & Gọi API › Tổng quan Xây dựng và Gọi API": {
+  "ten": "Overview: Building and Calling APIs",
+  "moTa": "Master the principles of RESTful API design: how to name endpoints and use the right HTTP methods and status codes. Work with HTTP requests, responses, headers, and bodies in Node.js."
+ },
+ "Xây & Gọi API › Kiến trúc REST API — Thiết kế endpoint theo chuẩn": {
+  "ten": "REST API Architecture: Designing Standard Endpoints",
+  "moTa": "Designing a RESTful API to the standard lets client and server communicate consistently. You need to know the HTTP methods (GET, POST, PUT, DELETE, PATCH), status codes (2xx, 4xx, 5xx), resource naming conventions, and versioning strategy."
+ },
+ "Xây & Gọi API › Thực hành chặng: Xây & Gọi API": {
+  "ten": "Stage Practice: Building & Calling APIs",
+  "moTa": "You can do the main work of the \"Building & Calling APIs\" stage on your own."
+ },
+ "Xây & Gọi API › Kiểm tra chặng: Xây & Gọi API": {
+  "ten": "Stage Check: Building & Calling APIs",
+  "moTa": "You know which parts of \"Building & Calling APIs\" you have mastered and which to revisit."
+ },
+ "Xác thực & Realtime › JWT & Passport.js": {
+  "ten": "JWT & Passport.js",
+  "moTa": "jsonwebtoken signs and verifies tokens; Passport.js is multi-strategy authentication middleware."
+ },
+ "Xác thực & Realtime › WebSocket (Socket.IO)": {
+  "ten": "WebSocket (Socket.IO)",
+  "moTa": "Two-way real-time communication for chat and notifications."
+ },
+ "Xác thực & Realtime › jsonwebtoken — Mã hoá JWT thủ công": {
+  "ten": "jsonwebtoken: Handling JWTs Manually",
+  "moTa": "The jsonwebtoken package lets you sign and verify JWTs directly without Passport. Use it when you want full control of the auth flow or need to integrate with an existing SSO or identity provider."
+ },
+ "Xác thực & Realtime › Thực hành chặng: Xác thực & Realtime": {
+  "ten": "Stage Practice: Auth & Real-Time",
+  "moTa": "You can do the main work of the \"Auth & Real-Time\" stage on your own."
+ },
+ "Xác thực & Realtime › Kiểm tra chặng: Xác thực & Realtime": {
+  "ten": "Stage Check: Auth & Real-Time",
+  "moTa": "You know which parts of \"Auth & Real-Time\" you have mastered and which to revisit."
+ },
+ "Template Engines › ejs / pug": {
+  "ten": "Ejs / Pug",
+  "moTa": "Traditional server-side HTML rendering. Still used when you don't need an SPA or SSR framework."
+ },
+ "Template Engines › EJS — Template engine đơn giản nhất": {
+  "ten": "EJS: The Simplest Template Engine",
+  "moTa": "EJS lets you embed JavaScript logic directly in HTML with <% %> tags. It is very easy to learn and suits rendering HTML on the server without a complex framework."
+ },
+ "Template Engines › Pug — Template engine theo cú pháp rút gọn": {
+  "ten": "Pug: A Template Engine with Shorthand Syntax",
+  "moTa": "Pug (formerly Jade) uses indentation to define the DOM structure, removing closing tags and cutting boilerplate. It is common in Express projects that need templates with shared layouts."
+ },
+ "Template Engines › Marko — Template engine với hot reloading tự động": {
+  "ten": "Marko: A Template Engine with Automatic Hot Reloading",
+  "moTa": "Marko is a template engine developed by eBay that supports real-time UI updates without rebuilding. It suits applications that return HTML from the server but still want a near-SPA experience."
+ },
+ "Template Engines › Thực hành chặng: Template Engines": {
+  "ten": "Stage Practice: Template Engines",
+  "moTa": "You can do the main work of the \"Template Engines\" stage on your own."
+ },
+ "Template Engines › Kiểm tra chặng: Template Engines": {
+  "ten": "Stage Check: Template Engines",
+  "moTa": "You know which parts of \"Template Engines\" you have mastered and which to revisit."
+ },
+ "Working with Databases › PostgreSQL": {
+  "ten": "PostgreSQL",
+  "moTa": "Queries, relations, and transactions: the main relational database."
+ },
+ "Working with Databases › Prisma / Drizzle / TypeORM": {
+  "ten": "Prisma / Drizzle / TypeORM",
+  "moTa": "Type-safe ORMs for Node and TypeScript. Prisma is the most popular; Drizzle is lighter and closer to SQL."
+ },
+ "Working with Databases › MongoDB & Mongoose": {
+  "ten": "MongoDB & Mongoose",
+  "moTa": "A NoSQL document store. Mongoose is the most popular ODM."
+ },
+ "Working with Databases › Redis": {
+  "ten": "Redis",
+  "moTa": "Cache, sessions, and queues."
+ },
+ "Working with Databases › Mongoose — ORM cho MongoDB với schema rõ ràng": {
+  "ten": "Mongoose: An ODM for MongoDB with Explicit Schemas",
+  "moTa": "Mongoose adds a schema layer on top of MongoDB. It lets you define document structure, validate data, and add middleware (hooks) for CRUD operations. It is very popular in Node.js applications that use MongoDB."
+ },
+ "Working with Databases › Native Drivers — Giao tiếp trực tiếp với database": {
+  "ten": "Native Drivers: Talking to the Database Directly",
+  "moTa": "Native drivers such as mysql2 for MySQL, pg for PostgreSQL, and the mongodb driver for MongoDB talk to the database server directly over its own protocol. They let you optimize performance and fully control SQL queries, but require more hand-written code."
+ },
+ "Working with Databases › Knex — Query builder cho nhiều loại SQL database": {
+  "ten": "Knex: A Query Builder for Many SQL Databases",
+  "moTa": "Knex is a query builder that lets you write SQL queries in a chainable way without writing raw SQL strings. It supports migrations and seeding, and makes it easy to switch between MySQL, PostgreSQL, and SQLite. It is lighter than an ORM but more powerful than a raw driver."
+ },
+ "Working with Databases › Drizzle — ORM type-safe nhẹ và nhanh": {
+  "ten": "Drizzle: A Light, Fast, Type-Safe ORM",
+  "moTa": "Drizzle is a TypeScript-first ORM that stresses keeping SQL as it is, with type safety. The schema is declared in TypeScript and queries stay close to plain SQL, with no magic. It is lighter than Prisma and TypeORM and suits developers who like control."
+ },
+ "Working with Databases › TypeORM — ORM hỗ trợ Data Mapper và Active Record": {
+  "ten": "TypeORM: An ORM Supporting Data Mapper and Active Record",
+  "moTa": "TypeORM supports both the Data Mapper and Active Record patterns and works with MySQL, PostgreSQL, SQLite, and many other databases. It has rich migration, relation, and subscriber features. It suits projects that need high abstraction and consistency across database types."
+ },
+ "Working with Databases › Sequelize — ORM SQL cổ điển cho Node.js": {
+  "ten": "Sequelize: The Classic SQL ORM for Node.js",
+  "moTa": "Sequelize is the oldest SQL ORM in the Node.js ecosystem. It supports many relational databases, with migrations, seeding, and complex associations. It suits projects that need backward compatibility or want a large community and rich documentation."
+ },
+ "Working with Databases › Thực hành chặng: Working with Databases": {
+  "ten": "Stage Practice: Working with Databases",
+  "moTa": "You can do the main work of the \"Working with Databases\" stage on your own."
+ },
+ "Working with Databases › Kiểm tra chặng: Working with Databases": {
+  "ten": "Stage Check: Working with Databases",
+  "moTa": "You know which parts of \"Working with Databases\" you have mastered and which to revisit."
+ },
+ "Testing › Jest / Vitest / node:test": {
+  "ten": "Jest / Vitest / node:test",
+  "moTa": "Unit and integration tests. node:test is the test runner built into Node 18 and later."
+ },
+ "Testing › Playwright / Cypress": {
+  "ten": "Playwright / Cypress",
+  "moTa": "E2E tests for apps with a UI in front of a Node backend."
+ },
+ "Testing › Vitest — Test runner nhanh dựa trên Vite": {
+  "ten": "Vitest: A Fast Vite-Based Test Runner",
+  "moTa": "Vitest is a modern test runner that uses Vite as its engine, with very fast speed thanks to hot-module replacement. Its API is compatible with Jest, so switching is easy. It supports native TypeScript and ESM and runs tests in parallel by default."
+ },
+ "Testing › node:test — Module testing tích hợp sẵn trong Node.js": {
+  "ten": "node:test: The Testing Module Built into Node.js",
+  "moTa": "The node:test module provides a test runner built into Node.js since version 18. It supports parallel tests, mocking, and snapshots. You need no extra dependency, which suits projects that want to cut external dependencies."
+ },
+ "Testing › Jest — Framework test phổ biến trong hệ sinh thái Node.js": {
+  "ten": "Jest: A Popular Test Framework in the Node.js Ecosystem",
+  "moTa": "Jest is a testing framework developed by Meta, very popular for its strong mocking, snapshot testing, and built-in coverage reports. It is bundled into many boilerplates and frameworks. Although Vitest is more popular for new projects, Jest is still a safe choice for large projects with lots of documentation."
+ },
+ "Testing › Playwright — End-to-end testing đa trình duyệt": {
+  "ten": "Playwright: Cross-Browser End-to-End Testing",
+  "moTa": "Playwright is Microsoft's E2E testing tool. It supports Chromium, Firefox, and WebKit from the same API. Besides the UI, you can also test APIs through requests. It suits testing web applications that really run in a browser."
+ },
+ "Testing › Cypress — End-to-end testing với dashboard và recording": {
+  "ten": "Cypress: End-to-End Testing with a Dashboard and Recording",
+  "moTa": "Cypress is an E2E testing framework known for time travel (a snapshot at each step), automatic waiting, and the Cypress Dashboard for recording tests. It suits teams that need detailed reports, built-in CI/CD integration, and simple DX."
+ },
+ "Testing › Thực hành chặng: Testing": {
+  "ten": "Stage Practice: Testing",
+  "moTa": "You can do the main work of the \"Testing\" stage on your own."
+ },
+ "Testing › Kiểm tra chặng: Testing": {
+  "ten": "Stage Check: Testing",
+  "moTa": "You know which parts of \"Testing\" you have mastered and which to revisit."
+ },
+ "Logging, Debugging & Keep App Running › Winston / Morgan": {
+  "ten": "Winston / Morgan",
+  "moTa": "Structured logs (Winston) plus HTTP request logs (Morgan middleware)."
+ },
+ "Logging, Debugging & Keep App Running › node --inspect (Debugging)": {
+  "ten": "Node --inspect (Debugging)",
+  "moTa": "Debug Node with Chrome DevTools or VS Code: breakpoints and stepping through real code."
+ },
+ "Logging, Debugging & Keep App Running › nodemon / pm2 / --watch": {
+  "ten": "nodemon / pm2 / --watch",
+  "moTa": "Restart automatically when code changes (dev), or keep the app running 24/7 with clustering (production)."
+ },
+ "Logging, Debugging & Keep App Running › Using Debugger": {
+  "ten": "Using Debugger",
+  "moTa": "console.log is only a stopgap. A real debugger lets you set breakpoints, step through code, inspect variables, and profile performance. It is needed when you debug complex logic."
+ },
+ "Logging, Debugging & Keep App Running › Giám sát thay đổi (Dev)": {
+  "ten": "Watching for Changes (Dev)",
+  "moTa": "The built-in --watch mode in Node.js 18 and later restarts more lightly than nodemon but lacks debounce and ignore patterns. Use chokidar when you need custom watch logic. Choosing the right tool avoids constant restarts while you debug."
+ },
+ "Logging, Debugging & Keep App Running › --watch — Tự khởi động lại khi code thay đổi": {
+  "ten": "--watch: Restart Automatically When Code Changes",
+  "moTa": "Since Node.js 18, the --watch flag lets the process restart itself when files change, with no third-party package. For small projects, this is the simplest way to get good DX."
+ },
+ "Logging, Debugging & Keep App Running › Winston — Logging library linh hoạt cho production": {
+  "ten": "Winston: A Flexible Logging Library for Production",
+  "moTa": "Winston is the most popular logging library in Node.js. It supports many transports (console, file, HTTP, database) and custom log formats. It has log levels (error, warn, info, debug) and supports log rotation. It suits production applications that need structured logging."
+ },
+ "Logging, Debugging & Keep App Running › Morgan — Middleware ghi log HTTP request cho Express": {
+  "ten": "Morgan: HTTP Request Logging Middleware for Express",
+  "moTa": "Morgan is Express middleware that logs HTTP requests and responses. It automatically captures the method, URL, status code, response time, and more, without complex configuration. It suits cases where you want to monitor API traffic quickly."
+ },
+ "Logging, Debugging & Keep App Running › Giữ Ứng Dụng Chạy Trong Production": {
+  "ten": "Keeping the App Running in Production",
+  "moTa": "Learn how to keep a Node.js application running when it crashes or the server restarts, using pm2, systemd, and a Docker restart policy. This is a must for production deployment."
+ },
+ "Logging, Debugging & Keep App Running › APM (Application Performance Monitoring)": {
+  "ten": "APM (Application Performance Monitoring)",
+  "moTa": "Use APM tools such as Datadog, New Relic, or Clinic.js to track latency, throughput, and errors and to analyze bottlenecks. APM helps you find problems before users report them."
+ },
+ "Logging, Debugging & Keep App Running › Sử dụng APM (Application Performance Monitoring)": {
+  "ten": "Using APM (Application Performance Monitoring)",
+  "moTa": "APM tools track response time, throughput, and error rates; provide distributed tracing across services; and detect memory leaks and bottlenecks. Datadog, New Relic, Elastic APM, and AppSignal are popular choices. Tracing helps you find bottlenecks."
+ },
+ "Logging, Debugging & Keep App Running › Giám sát thay đổi trong quá trình phát triển": {
+  "ten": "Watching for Changes During Development",
+  "moTa": "nodemon restarts the server automatically when files change. Options: --ignore patterns, --ext extensions, and watch mode. Node.js 18 and later has a built-in --watch flag. node-dev restarts faster and keeps state. These tools speed up the development workflow."
+ },
+ "Logging, Debugging & Keep App Running › Thực hành chặng: Logging, Debugging & Keep App Running": {
+  "ten": "Stage Practice: Logging & Debugging",
+  "moTa": "You can do the main work of the \"Logging & Debugging\" stage on your own."
+ },
+ "Logging, Debugging & Keep App Running › Kiểm tra chặng: Logging, Debugging & Keep App Running": {
+  "ten": "Stage Check: Logging & Debugging",
+  "moTa": "You know which parts of \"Logging & Debugging\" you have mastered and which to revisit."
+ },
+ "Threads & Streams › Worker Threads / Child Process / Cluster": {
+  "ten": "Worker Threads / Child Process / Cluster",
+  "moTa": "Node is single-threaded by default. Three ways to use multiple CPU cores."
+ },
+ "Threads & Streams › Streams": {
+  "ten": "Streams",
+  "moTa": "Process large data as a stream of chunks instead of loading it all into RAM."
+ },
+ "Threads & Streams › Memory Leaks & Garbage Collection": {
+  "ten": "Memory Leaks & Garbage Collection",
+  "moTa": "V8's garbage collection is automatic, but closures and listeners you don't remove still cause leaks, so profile regularly."
+ },
+ "Threads & Streams › Thực hành chặng: Threads & Streams": {
+  "ten": "Stage Practice: Threads & Streams",
+  "moTa": "You can do the main work of the \"Threads & Streams\" stage on your own."
+ },
+ "Threads & Streams › Kiểm tra chặng: Threads & Streams": {
+  "ten": "Stage Check: Threads & Streams",
+  "moTa": "You know which parts of \"Threads & Streams\" you have mastered and which to revisit."
+ },
+ "Production › Docker & deploy": {
+  "ten": "Docker & Deploy",
+  "moTa": "Package and deploy a Node app."
+ },
+ "Production › Thực hành chặng: Production": {
+  "ten": "Stage Practice: Production",
+  "moTa": "You can do the main work of the \"Production\" stage on your own."
+ },
+ "Production › Kiểm tra chặng: Production": {
+  "ten": "Stage Check: Production",
+  "moTa": "You know which parts of \"Production\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: dịch vụ Node.js sẵn sàng chạy thật": {
+  "ten": "Project: A Production-Ready Node.js Service",
+  "moTa": "You have a Node.js service that meets the standard to run in production."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

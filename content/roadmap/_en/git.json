@@ -1,0 +1,852 @@
+{
+ "_": {
+  "ten": "Git & GitHub",
+  "moTa": "The full Git and GitHub path: version control concepts, repositories and staging, branching, remotes and merge strategies, undoing changes, rewriting history, hooks, tagging, GitHub essentials, collaboration (pull requests, reviews, issues), GitHub Actions and the GitHub API."
+ },
+ "_chang": {
+  "Khái niệm & Cài đặt": {
+   "ten": "Concepts & Setup",
+   "tenNgan": "Concepts & Setup"
+  },
+  "Repository & Staging": {
+   "ten": "Repository & Staging",
+   "tenNgan": "Repository & Staging"
+  },
+  "Branching": {
+   "ten": "Branching",
+   "tenNgan": "Branching"
+  },
+  "Remote & Merge Strategies": {
+   "ten": "Remote & Merge Strategies",
+   "tenNgan": "Remote & Merge Strategies"
+  },
+  "Undoing Changes": {
+   "ten": "Undoing Changes",
+   "tenNgan": "Undoing Changes"
+  },
+  "Nâng cao": {
+   "ten": "Advanced Topics",
+   "tenNgan": "Advanced Topics"
+  },
+  "Git Hooks & Tagging": {
+   "ten": "Git Hooks & Tagging",
+   "tenNgan": "Git Hooks & Tagging"
+  },
+  "GitHub Essentials": {
+   "ten": "GitHub Essentials",
+   "tenNgan": "GitHub Essentials"
+  },
+  "Cộng tác trên GitHub": {
+   "ten": "Collaborating on GitHub",
+   "tenNgan": "Collaborating on GitHub"
+  },
+  "Git Workflow": {
+   "ten": "Git Workflow",
+   "tenNgan": "Git Workflow"
+  },
+  "GitHub Actions": {
+   "ten": "GitHub Actions",
+   "tenNgan": "GitHub Actions"
+  },
+  "GitHub API & Nền tảng mở rộng": {
+   "ten": "GitHub API & Extending the Platform",
+   "tenNgan": "GitHub API & Extensions"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Khái niệm & Cài đặt › What is Version Control?": {
+  "ten": "What Is Version Control?",
+  "moTa": "Track the history of file changes over time, so many people collaborate without overwriting each other."
+ },
+ "Khái niệm & Cài đặt › Cài đặt & git config": {
+  "ten": "Installation and git config",
+  "moTa": "git config, SSH keys and .gitignore."
+ },
+ "Khái niệm & Cài đặt › Hệ thống kiểm soát phiên bản (Version Control)": {
+  "ten": "Version Control Systems",
+  "moTa": "Learn what a version control system is: a tool that records changes over time so you can restore earlier versions, compare them, and coordinate when many people work on the same codebase."
+ },
+ "Khái niệm & Cài đặt › Git vs các hệ thống VCS khác": {
+  "ten": "Git vs. Other VCS",
+  "moTa": "Compare Git with Subversion, Mercurial and CVS, and understand Git's distributed model: every clone is a full copy of the repository and does not depend on a central server."
+ },
+ "Khái niệm & Cài đặt › Cài đặt Git trên máy local": {
+  "ten": "Installing Git on Your Machine",
+  "moTa": "Install Git on common operating systems: Windows (git-scm.com), macOS (Homebrew) and Linux (apt/yum). Run git --version to confirm the installation worked."
+ },
+ "Khái niệm & Cài đặt › Cấu hình Git với git config": {
+  "ten": "Configuring Git with git config",
+  "moTa": "git config sets Git's configuration options. Setting user.name and user.email is required because this information is attached to every commit and identifies who made the change."
+ },
+ "Khái niệm & Cài đặt › Cấu hình Local vs Global": {
+  "ten": "Local vs. Global Configuration",
+  "moTa": "Git has three configuration levels: local (the current repository), global (the current user) and system (the whole machine). Knowing each scope helps you avoid configuration conflicts between projects."
+ },
+ "Khái niệm & Cài đặt › Tại sao cần Version Control?": {
+  "ten": "Why Use Version Control?",
+  "moTa": "Version control tracks every change to your code, lets you return to an earlier state, and lets a team work without overwriting each other. Alone or in a team, a VCS is indispensable in modern software development."
+ },
+ "Khái niệm & Cài đặt › Git so với các hệ thống VCS khác": {
+  "ten": "Git Compared with Other VCS",
+  "moTa": "Git is distributed (everyone has the full history locally), fast because it does not depend on the network, and has a powerful branching model. Compared with centralized Subversion, Git is more flexible and fits modern development workflows."
+ },
+ "Khái niệm & Cài đặt › Cài đặt Git qua Package Manager": {
+  "ten": "Installing Git with a Package Manager",
+  "moTa": "Many operating systems let you install Git through a package manager instead of downloading a separate installer. Use a package manager when you want easy updates and centralized software management."
+ },
+ "Khái niệm & Cài đặt › Thực hành chặng: Khái niệm & Cài đặt": {
+  "ten": "Stage Practice: Concepts & Setup",
+  "moTa": "You can do the main work of the \"Concepts & Setup\" stage on your own."
+ },
+ "Khái niệm & Cài đặt › Kiểm tra chặng: Khái niệm & Cài đặt": {
+  "ten": "Stage Check: Concepts & Setup",
+  "moTa": "You know which parts of \"Concepts & Setup\" you have mastered and which to revisit."
+ },
+ "Repository & Staging › git init / Cloning Repositories": {
+  "ten": "git init / Cloning Repositories",
+  "moTa": "Create a new repo or download an existing one from a remote."
+ },
+ "Repository & Staging › Working Directory, Staging Area & Commit": {
+  "ten": "Working Directory, Staging Area & Commit",
+  "moTa": "Git's 3 areas: edit files (working directory), git add (staging area), git commit (saved permanently)."
+ },
+ "Repository & Staging › Viewing Commit History (git log)": {
+  "ten": "Viewing Commit History (git log)",
+  "moTa": "git log --oneline and --graph show commit history in different formats."
+ },
+ "Repository & Staging › Repository là gì": {
+  "ten": "What Is a Repository",
+  "moTa": "A repository is a directory whose changes Git tracks in full. It stores objects such as commits, branches and tags, and holds the project's complete history and data."
+ },
+ "Repository & Staging › Khởi tạo Repository cục bộ với git init": {
+  "ten": "Creating a Local Repository with git init",
+  "moTa": "git init creates a new Git repository in the current directory and makes a hidden .git folder with all the structure and metadata Git needs to start tracking changes."
+ },
+ "Repository & Staging › Working Directory": {
+  "ten": "Working Directory",
+  "moTa": "The working directory is the folder on your computer that holds the actual project files, where you read and edit code. It is the project's current state, separate from Git's internal data."
+ },
+ "Repository & Staging › Staging Area (Index)": {
+  "ten": "Staging Area (Index)",
+  "moTa": "The staging area (or index) sits between the working directory and the repository. It lets you pick which changes go into the next commit, so you control exactly what is saved to history."
+ },
+ "Repository & Staging › Committing Changes": {
+  "ten": "Committing Changes",
+  "moTa": "git commit creates a new snapshot of the project and records the staged changes in the repository history with a descriptive message. Each commit has a unique SHA-1 hash, so you can reference and restore it exactly."
+ },
+ "Repository & Staging › .gitignore": {
+  "ten": ".gitignore",
+  "moTa": "The .gitignore file lists the files and folders Git should not track: sensitive files (credentials), compiled files (.class, .o) and dependencies (node_modules). It keeps unrelated files out of the repository, where they would clutter history and create security risks."
+ },
+ "Repository & Staging › Git Remotes": {
+  "ten": "Git Remotes",
+  "moTa": "A remote is a copy of the repository stored on a remote server, usually GitHub, GitLab or Bitbucket. Understanding remotes lets you connect a local repository to cloud hosting platforms to share and collaborate."
+ },
+ "Repository & Staging › git log options": {
+  "ten": "git log Options",
+  "moTa": "git log has many options: --oneline (short form), --graph (show branches), --stat (number of changed files), --patch or -p (line-by-line changes), and --author and --grep to filter by author or keyword."
+ },
+ "Repository & Staging › Between Commits": {
+  "ten": "Between Commits",
+  "moTa": "git diff commitA commitB shows the difference between two commits. Use it to see exactly what changed between two points in time, before you cherry-pick, revert or write a changelog."
+ },
+ "Repository & Staging › Between Branches": {
+  "ten": "Between Branches",
+  "moTa": "git diff branchA..branchB shows all changes between two branches. It is very useful before a merge, to review what will change and spot potential conflicts."
+ },
+ "Repository & Staging › Staged Changes": {
+  "ten": "Staged Changes",
+  "moTa": "git diff --cached or git diff --staged shows changes in the staging area that are not yet committed. Use it to check exactly what will be saved before you run git commit."
+ },
+ "Repository & Staging › Unstaged Changes": {
+  "ten": "Unstaged Changes",
+  "moTa": "Use git diff to see changes in the working directory that are not yet staged, so you can decide exactly what to commit."
+ },
+ "Repository & Staging › Viewing Diffs": {
+  "ten": "Viewing Diffs",
+  "moTa": "Compare file contents between the working directory, the staging area and commits with git diff. Know the difference between --staged and no flag so you see the right scope of changes."
+ },
+ "Repository & Staging › Thực hành chặng: Repository & Staging": {
+  "ten": "Stage Practice: Repository & Staging",
+  "moTa": "You can do the main work of the \"Repository & Staging\" stage on your own."
+ },
+ "Repository & Staging › Kiểm tra chặng: Repository & Staging": {
+  "ten": "Stage Check: Repository & Staging",
+  "moTa": "You know which parts of \"Repository & Staging\" you have mastered and which to revisit."
+ },
+ "Branching › Creating, Renaming & Deleting Branch": {
+  "ten": "Creating, Renaming & Deleting Branch",
+  "moTa": "A branch in Git is just a lightweight pointer, so creating and deleting one is very fast."
+ },
+ "Branching › Checkout Branch & Detached HEAD": {
+  "ten": "Checkout Branch & Detached HEAD",
+  "moTa": "Switch branches. A detached HEAD happens when you check out a commit directly (no branch)."
+ },
+ "Branching › Fast-Forward vs Non-FF Merge": {
+  "ten": "Fast-Forward vs Non-FF Merge",
+  "moTa": "A fast-forward merge only moves the pointer; a non-fast-forward merge creates a new merge commit when two branches have diverged."
+ },
+ "Branching › Branching Basics": {
+  "ten": "Branching Basics",
+  "moTa": "A branch in Git is simply a movable pointer to a commit. Branches let you develop features in parallel, keep risky changes away from the main codebase, and give you a safe space to experiment."
+ },
+ "Branching › Tạo nhánh với git branch / git checkout -b": {
+  "ten": "Creating a Branch with git branch / git checkout -b",
+  "moTa": "git branch <name> creates a new branch pointing at the current commit. git checkout -b creates it and switches to it. Creating a branch in Git is extremely fast and cheap because it only creates a new reference and copies no data."
+ },
+ "Branching › Renaming Branch": {
+  "ten": "Renaming Branch",
+  "moTa": "git branch -m <old_name> <new_name> renames a local branch. Use meaningful names that follow a convention (feature/, fix/, release/) so the branch's purpose is clear."
+ },
+ "Branching › Deleting Branch": {
+  "ten": "Deleting Branch",
+  "moTa": "git branch -d <name> safely deletes a branch that has been merged; git branch -D forces deletion when it has not. Cleaning up finished branches keeps the repository tidy and avoids confusion over time."
+ },
+ "Branching › Cherry Picking Commits": {
+  "ten": "Cherry Picking Commits",
+  "moTa": "git cherry-pick <commit-hash> picks a specific commit from another branch and applies it. Use it to backport a feature or a fix without merging the whole branch. The new commit gets a different hash."
+ },
+ "Branching › Thực hành chặng: Branching": {
+  "ten": "Stage Practice: Branching",
+  "moTa": "You can do the main work of the \"Branching\" stage on your own."
+ },
+ "Branching › Kiểm tra chặng: Branching": {
+  "ten": "Stage Check: Branching",
+  "moTa": "You know which parts of \"Branching\" you have mastered and which to revisit."
+ },
+ "Remote & Merge Strategies › Remotes (fetch/pull/push)": {
+  "ten": "Remotes (fetch/pull/push)",
+  "moTa": "origin and upstream; fetch downloads without merging, and pull equals fetch plus merge."
+ },
+ "Remote & Merge Strategies › Rebase": {
+  "ten": "Rebase",
+  "moTa": "Rewrite history into a straight line. It is cleaner than a merge, but do not rebase a public branch."
+ },
+ "Remote & Merge Strategies › Squash & Cherry-picking": {
+  "ten": "Squash & Cherry-Picking",
+  "moTa": "Squash combines several commits into one; cherry-pick applies a single commit from another branch."
+ },
+ "Remote & Merge Strategies › Handling Merge Conflicts": {
+  "ten": "Handling Merge Conflicts",
+  "moTa": "Read the <<<<<<< / ======= / >>>>>>> markers, choose the right change, and use a mergetool."
+ },
+ "Remote & Merge Strategies › Merging Basics": {
+  "ten": "Merging Basics",
+  "moTa": "git merge <branch> brings another branch's development history into the current branch. Git uses two main strategies: fast-forward (when possible) and three-way merge (when it needs a new commit to join two diverged branches)."
+ },
+ "Remote & Merge Strategies › Managing Remotes": {
+  "ten": "Managing Remotes",
+  "moTa": "The git remote command lets you add, rename, remove and list remotes. Managing remotes helps you organize several upstream sources, set the official upstream when you fork, and keep the repository free of extra remotes."
+ },
+ "Remote & Merge Strategies › Fetch without Merge": {
+  "ten": "Fetch Without Merge",
+  "moTa": "git fetch downloads data from the remote but does not merge it into the current branch, unlike git pull, which fetches and then merges right away. Knowing when to use fetch lets you inspect changes before merging and avoid unexpected conflicts."
+ },
+ "Remote & Merge Strategies › Pushing / Pulling Changes": {
+  "ten": "Pushing / Pulling Changes",
+  "moTa": "git push sends locally saved commits to the remote repository, and git pull fetches and automatically merges the latest changes from the remote. Use them to share code or get updates from teammates."
+ },
+ "Remote & Merge Strategies › git rebase": {
+  "ten": "git rebase",
+  "moTa": "Moves the commits of the current branch onto a new base by creating new commits, keeping history linear. Use it instead of merge in a rebase workflow to keep the commit graph clean."
+ },
+ "Remote & Merge Strategies › Thực hành chặng: Remote & Merge Strategies": {
+  "ten": "Stage Practice: Remote & Merge Strategies",
+  "moTa": "You can do the main work of the \"Remote & Merge Strategies\" stage on your own."
+ },
+ "Remote & Merge Strategies › Kiểm tra chặng: Remote & Merge Strategies": {
+  "ten": "Stage Check: Remote & Merge Strategies",
+  "moTa": "You know which parts of \"Remote & Merge Strategies\" you have mastered and which to revisit."
+ },
+ "Undoing Changes › git reset (--soft/--mixed/--hard)": {
+  "ten": "git reset (--soft/--mixed/--hard)",
+  "moTa": "Three levels of going back: keep staged changes (--soft), keep working changes (--mixed), or wipe everything (--hard, be careful)."
+ },
+ "Undoing Changes › git revert": {
+  "ten": "git revert",
+  "moTa": "Creates a NEW commit that reverses a change. It is safe for branches that have been pushed or shared."
+ },
+ "Undoing Changes › git stash": {
+  "ten": "git stash",
+  "moTa": "Temporarily set aside uncommitted changes so you can switch tasks, then restore them later."
+ },
+ "Undoing Changes › git reflog": {
+  "ten": "git reflog",
+  "moTa": "A log of EVERY change to HEAD, your \"lifeline\" when a reset or rebase goes wrong."
+ },
+ "Undoing Changes › Xem Diff giữa Commits, Branches, Staged và Unstaged": {
+  "ten": "Viewing Diffs Between Commits, Branches, Staged and Unstaged Changes",
+  "moTa": "Use git diff to compare content between commits, between branches, and to see staged and unstaged changes. It is the core step for reviewing changes before you commit or undo."
+ },
+ "Undoing Changes › Rewriting History với filter-branch và push --force": {
+  "ten": "Rewriting History with filter-branch and push --force",
+  "moTa": "git filter-branch rewrites history in bulk (change an email, remove sensitive files). git push --force overwrites remote history: extremely dangerous if misused, but necessary after a rebase or history rewrite."
+ },
+ "Undoing Changes › Linear vs Non-Linear": {
+  "ten": "Linear vs Non-Linear",
+  "moTa": "Linear history (using rebase) gives a clean, readable log but hides some of the real history. Non-linear history (using merge) preserves the real history but makes the log more complex. Choose the strategy that fits your project workflow."
+ },
+ "Undoing Changes › Git Stash Basics": {
+  "ten": "Git Stash Basics",
+  "moTa": "Use git stash to temporarily save uncommitted changes when you must switch branches in a hurry, and git stash pop to restore them. It avoids unnecessary commits and lost work."
+ },
+ "Undoing Changes › git push --force": {
+  "ten": "git push --force",
+  "moTa": "Use git push --force (or --force-with-lease) to overwrite remote history, and only when you are sure you will not overwrite someone else's commits."
+ },
+ "Undoing Changes › git filter-branch": {
+  "ten": "git filter-branch",
+  "moTa": "Use git filter-branch to change the content of many commits at once, mainly to fix commit information or remove sensitive files from the entire history."
+ },
+ "Undoing Changes › Thực hành chặng: Undoing Changes": {
+  "ten": "Stage Practice: Undoing Changes",
+  "moTa": "You can do the main work of the \"Undoing Changes\" stage on your own."
+ },
+ "Undoing Changes › Kiểm tra chặng: Undoing Changes": {
+  "ten": "Stage Check: Undoing Changes",
+  "moTa": "You know which parts of \"Undoing Changes\" you have mastered and which to revisit."
+ },
+ "Nâng cao › git commit --amend": {
+  "ten": "git commit --amend",
+  "moTa": "Fix the most recent commit (message or content). Avoid amending a commit that has already been pushed to a shared branch."
+ },
+ "Nâng cao › git bisect": {
+  "ten": "git bisect",
+  "moTa": "Binary search through commit history to find the exact commit that introduced a bug."
+ },
+ "Nâng cao › git worktree & Submodules": {
+  "ten": "git worktree & Submodules",
+  "moTa": "A worktree gives you several working directories for one repo. A submodule embeds another repo inside the main one."
+ },
+ "Nâng cao › Git LFS & Patch": {
+  "ten": "Git LFS & Patch",
+  "moTa": "LFS manages large binary files; git diff and git apply create and apply patches without merging directly."
+ },
+ "Nâng cao › Merge Strategies": {
+  "ten": "Merge Strategies",
+  "moTa": "Git supports several merge strategies: fast-forward, recursive, octopus, theirs and ours. Each fits a different situation, and choosing correctly keeps commit history clean and avoids complex conflicts."
+ },
+ "Nâng cao › Git Hooks là gì và vì sao cần dùng": {
+  "ten": "What Git Hooks Are and Why Use Them",
+  "moTa": "Git hooks are scripts that run automatically at certain points in the Git workflow (before or after commit, push, merge). They automate code quality checks, style, tests and team rules without manual effort."
+ },
+ "Nâng cao › Client Hooks và Server Hooks": {
+  "ten": "Client Hooks and Server Hooks",
+  "moTa": "Client hooks run on the developer's machine (pre-commit, prepare-commit-msg, commit-msg, post-commit, and so on). Server hooks run on the Git server (pre-receive, update, post-receive). Knowing the hook types helps you put each check in the right place."
+ },
+ "Nâng cao › Git Hook commit-msg": {
+  "ten": "Git Hook Commit-Msg",
+  "moTa": "The commit-msg hook runs after the developer enters the message and before the commit is created. Use it to validate the commit message format (for example Conventional Commits), reject invalid messages, or add the ticket ID from the branch name automatically."
+ },
+ "Nâng cao › Git Hook post-checkout": {
+  "ten": "Git Hook Post-Checkout",
+  "moTa": "The post-checkout hook runs every time you run git checkout. Use it to install dependencies automatically, restore tracked files, or show current branch information. A common example is running npm install automatically when you switch to a branch where package.json changed."
+ },
+ "Nâng cao › Tagging: Quản lý và Push Tags": {
+  "ten": "Tagging: Managing and Pushing Tags",
+  "moTa": "Tags mark specific points in commit history, usually release versions (v1.0.0). You need to create annotated vs. lightweight tags, list tags, delete local and remote tags, and push a single tag or all tags at once."
+ },
+ "Nâng cao › Checkout Tags": {
+  "ten": "Checkout Tags",
+  "moTa": "git checkout <tag> moves the working tree to the state of a specific tag. Understand the detached HEAD state when you check out a tag, how to return to the main branch, and the limit of committing on a tag (the commit will not belong to any branch)."
+ },
+ "Nâng cao › Submodules: Thêm & Cập nhật": {
+  "ten": "Submodules: Adding and Updating",
+  "moTa": "A Git submodule embeds one repository inside another. Use git submodule add to add one and git submodule update to sync it. It fits when a project depends on a library that is managed separately."
+ },
+ "Nâng cao › Git LFS: What & Why": {
+  "ten": "Git LFS: What & Why",
+  "moTa": "Git LFS replaces the content of large files (images, videos, datasets) with pointers in the repository and stores the real content on a separate LFS server. It greatly reduces repository size and speeds up cloning."
+ },
+ "Nâng cao › Git Patch": {
+  "ten": "Git Patch",
+  "moTa": "A patch is a text file that records the changes between two commit states. Knowing how to create and apply patches lets you share changes by email or file without pushing to a remote."
+ },
+ "Nâng cao › Git Attributes": {
+  "ten": "Git Attributes",
+  "moTa": "Git attributes let you define Git's behavior per path: mark binary files, apply a custom diff, set up a filter driver, or export-ignore. The .gitattributes file is the tool for controlling exactly how Git handles files."
+ },
+ "Nâng cao › Thực hành chặng: Nâng cao": {
+  "ten": "Stage Practice: Advanced Topics",
+  "moTa": "You can do the main work of the \"Advanced Topics\" stage on your own."
+ },
+ "Nâng cao › Kiểm tra chặng: Nâng cao": {
+  "ten": "Stage Check: Advanced Topics",
+  "moTa": "You know which parts of \"Advanced Topics\" you have mastered and which to revisit."
+ },
+ "Git Hooks & Tagging › Git Hooks (pre-commit/pre-push)": {
+  "ten": "Git Hooks (pre-commit/pre-push)",
+  "moTa": "Scripts that run automatically at certain points (before commit or push). Lint and tests can block a bad commit automatically."
+ },
+ "Git Hooks & Tagging › Tagging & GitHub Releases": {
+  "ten": "Tagging & GitHub Releases",
+  "moTa": "Tag versions (semver) and create a GitHub Release with a changelog and artifacts."
+ },
+ "Git Hooks & Tagging › Git Hook: post-update": {
+  "ten": "Git Hook: Post-Update",
+  "moTa": "The post-update hook runs on the server after a push is accepted, often to update reference information or trigger external CI/CD. Understanding it lets you build your own server-side automation."
+ },
+ "Git Hooks & Tagging › Git Hook: pre-push": {
+  "ten": "Git Hook: Pre-Push",
+  "moTa": "The pre-push hook runs on your local machine before data is sent to the remote. It can run tests or a linter, or block the push if the code does not meet the standard. It is the last line of defense before code leaves the dev machine."
+ },
+ "Git Hooks & Tagging › Managing Tags": {
+  "ten": "Managing Tags",
+  "moTa": "Use git tag -d to delete a local tag, git push origin :refs/tags/<tag> to delete a remote tag, and git fetch --tags to sync fully, which avoids tag conflicts on the remote."
+ },
+ "Git Hooks & Tagging › Adding / Updating": {
+  "ten": "Adding / Updating",
+  "moTa": "Use git submodule add to attach another repository to your project and git submodule update to pull the version recorded in the parent commit. It fits when you share a library across several projects."
+ },
+ "Git Hooks & Tagging › Thực hành chặng: Git Hooks & Tagging": {
+  "ten": "Stage Practice: Git Hooks & Tagging",
+  "moTa": "You can do the main work of the \"Git Hooks & Tagging\" stage on your own."
+ },
+ "Git Hooks & Tagging › Kiểm tra chặng: Git Hooks & Tagging": {
+  "ten": "Stage Check: Git Hooks & Tagging",
+  "moTa": "You know which parts of \"Git Hooks & Tagging\" you have mastered and which to revisit."
+ },
+ "GitHub Essentials › Tạo tài khoản & Repository": {
+  "ten": "Creating an Account and a Repository",
+  "moTa": "Public vs. private repos, README, .gitignore and license."
+ },
+ "GitHub Essentials › Forking vs Cloning": {
+  "ten": "Forking vs Cloning",
+  "moTa": "A fork makes a copy on your GitHub account; a clone downloads to your machine. Use both when you contribute to open source."
+ },
+ "GitHub Essentials › Markdown & Project README": {
+  "ten": "Markdown & Project README",
+  "moTa": "Standard Markdown syntax. A good README is the face of every repo."
+ },
+ "GitHub Essentials › GitHub Essentials": {
+  "ten": "GitHub Essentials",
+  "moTa": "GitHub is a cloud platform for hosting Git repositories. It supports collaboration through pull requests, code review, issue tracking, Actions and Packages. Understanding GitHub's role is the first step to joining the software development community."
+ },
+ "GitHub Essentials › Creating Account": {
+  "ten": "Creating Account",
+  "moTa": "Sign up for a GitHub account at github.com with a username, email and password. Verify your email to unlock all features. A free account lets you create unlimited public and private repositories."
+ },
+ "GitHub Essentials › GitHub Interface": {
+  "ten": "GitHub Interface",
+  "moTa": "Get to know the GitHub interface: the navigation bar, the main repository page, and the Code, Pull requests, Issues, Actions and Settings tabs. Navigating quickly makes you more efficient when you collaborate and manage projects."
+ },
+ "GitHub Essentials › Setting up Profile": {
+  "ten": "Setting up Profile",
+  "moTa": "Set up your GitHub profile: avatar, bio, location, website and social links, and pinned repositories. A complete profile is an important digital business card for collaboration, job applications and open source communities."
+ },
+ "GitHub Essentials › Creating Repositories": {
+  "ten": "Creating Repositories",
+  "moTa": "Create a new repository on GitHub through the web interface: choose a name, write a description, pick public or private, and initialize a README, .gitignore and license. The GitHub repository becomes the origin remote you push local code to."
+ },
+ "GitHub Essentials › GitHub Profile README": {
+  "ten": "GitHub Profile README",
+  "moTa": "GitHub lets you create an introduction section on your profile page in Markdown. Knowing how to write a profile README lets you present yourself, your skills and your featured projects to recruiters and the community."
+ },
+ "GitHub Essentials › Repository Private vs Public": {
+  "ten": "Repository Private vs Public",
+  "moTa": "A repository has two visibility modes: Public, which anyone can view, and Private, which only invited people can access. Choose the right mode for each kind of project, from open source to sensitive team work."
+ },
+ "GitHub Essentials › GitHub Releases": {
+  "ten": "GitHub Releases",
+  "moTa": "GitHub Releases is the official way to distribute software versions from a repository. Unlike tags, which are only markers in Git, Releases add binary assets, release notes and a changelog in the GitHub interface. They are tied to git tags to mark versions."
+ },
+ "GitHub Essentials › GitHub CLI: Cài đặt & Thiết lập": {
+  "ten": "GitHub CLI: Installation and Setup",
+  "moTa": "GitHub CLI (gh) lets you work with GitHub entirely from the terminal: create PRs, manage issues and run workflows without leaving the command line. It speeds up your daily workflow considerably."
+ },
+ "GitHub Essentials › GitHub CLI: Quản lý Repository & Issue": {
+  "ten": "GitHub CLI: Managing Repositories and Issues",
+  "moTa": "Use gh repo create, gh issue list and gh issue create to manage repositories and issues straight from the terminal. Combine them with grep and sort to build a personalized workflow."
+ },
+ "GitHub Essentials › GitHub CLI: Pull Requests": {
+  "ten": "GitHub CLI: Pull Requests",
+  "moTa": "Create a PR with gh pr create, view the diff with gh pr diff, and review and merge a PR with gh pr merge. The CLI is especially useful when you work on several PRs at once or write automation scripts."
+ },
+ "GitHub Essentials › GitHub Pages": {
+  "ten": "GitHub Pages",
+  "moTa": "GitHub Pages hosts static websites (HTML, CSS, JS) directly from a repository, from the gh-pages branch or the docs folder. It is free, integrates with CI/CD and supports custom domains."
+ },
+ "GitHub Essentials › GitHub Codespaces": {
+  "ten": "GitHub Codespaces",
+  "moTa": "Codespaces gives you a cloud dev machine, reachable from the browser or VS Code desktop. Use devcontainer.json to define a standard development environment for the whole team and remove \"works on my machine\" errors."
+ },
+ "GitHub Essentials › GitHub Sponsors": {
+  "ten": "GitHub Sponsors",
+  "moTa": "GitHub Sponsors lets developers receive funding directly from the community and from companies that use open source. As a maintainer, setting up sponsorship tiers and payouts makes your project more sustainable."
+ },
+ "GitHub Essentials › GitHub Gists": {
+  "ten": "GitHub Gists",
+  "moTa": "A gist is a quick way to share a code snippet with a public or secret URL. It supports syntax highlighting and revision history, and can be embedded directly in a web page. Handy for sharing one-liners, config templates or quick notes."
+ },
+ "GitHub Essentials › GitHub Packages": {
+  "ten": "GitHub Packages",
+  "moTa": "GitHub Packages is an integrated registry for many ecosystems: npm, Docker, Maven, NuGet and RubyGems. Together with a repository, it lets you manage code and packages in one place with consistent access control."
+ },
+ "GitHub Essentials › GitHub Pages & Triển khai Website tĩnh": {
+  "ten": "GitHub Pages and Deploying Static Websites",
+  "moTa": "GitHub Pages hosts a static website directly from a repository, free, on a github.io domain. It has built-in Jekyll support and automatically builds and deploys every time a new commit lands on the configured branch."
+ },
+ "GitHub Essentials › Custom Domains": {
+  "ten": "Custom Domains",
+  "moTa": "A custom domain replaces username.github.io with your own domain such as yoursite.com. You need to configure DNS records (A, CNAME, ALIAS) correctly and set up HTTPS through GitHub's Let's Encrypt integration."
+ },
+ "GitHub Essentials › Static Site Generators": {
+  "ten": "Static Site Generators",
+  "moTa": "A static site generator builds a website from templates and Markdown. Jekyll is built into GitHub Pages and needs no external build pipeline. Hugo and Astro need GitHub Actions to build before deploying."
+ },
+ "GitHub Essentials › GitHub Education": {
+  "ten": "GitHub Education",
+  "moTa": "GitHub Education provides free tools and resources for teachers and students: GitHub Free for organizations, Classroom and the Campus Program. The goal is to bring Git and collaborative development into the curriculum."
+ },
+ "GitHub Essentials › GitHub Marketplace": {
+  "ten": "GitHub Marketplace",
+  "moTa": "GitHub Marketplace is where you find and install apps and actions to automate CI/CD, code review and project management. Using the right Marketplace tools saves time and reduces manual effort."
+ },
+ "GitHub Essentials › GitHub Security": {
+  "ten": "GitHub Security",
+  "moTa": "GitHub Security offers features such as Dependabot (automatically updates vulnerable dependencies), Secret Scanning (detects sensitive information leaked in code) and Code Scanning (static analysis of source code). Adopting them early prevents security risks before deployment."
+ },
+ "GitHub Essentials › GitHub Models": {
+  "ten": "GitHub Models",
+  "moTa": "GitHub Models lets you try large AI models (LLMs) directly in the GitHub interface without a third-party API account. It is the fastest way to evaluate a model's capabilities before you integrate it into a product."
+ },
+ "GitHub Essentials › GitHub Copilot": {
+  "ten": "GitHub Copilot",
+  "moTa": "GitHub Copilot is an AI assistant that suggests code in real time inside your editor. Using Copilot well, from writing prompts to adjusting configuration, speeds up software development considerably."
+ },
+ "GitHub Essentials › CITATION files": {
+  "ten": "CITATION Files",
+  "moTa": "A CITATION.cff file declares standardized citation information (author names, DOI, version) that tools such as Zotero and BibTeX can read directly. Research projects and open source libraries need this file so users can cite them correctly."
+ },
+ "GitHub Essentials › Contribution Guidelines": {
+  "ten": "Contribution Guidelines",
+  "moTa": "CONTRIBUTING.md sets out the contribution process: fork the repository, create a branch following the naming convention, write commit messages, and run tests before sending a PR. Open source projects need it to keep contributions high quality."
+ },
+ "GitHub Essentials › GitHub Wikis": {
+  "ten": "GitHub Wikis",
+  "moTa": "A GitHub Wiki is a documentation space built into the repository. It works as its own Git repository (you can clone it and edit offline). Use it for guides, API references or any content you need to maintain alongside the code."
+ },
+ "GitHub Essentials › GitHub Organizations": {
+  "ten": "GitHub Organizations",
+  "moTa": "A GitHub organization lets you manage many members and repositories together under one name, instead of managing individual personal accounts. It suits companies, open source projects or study groups."
+ },
+ "GitHub Essentials › What and Why use?": {
+  "ten": "What and Why Use?",
+  "moTa": "GitHub is a cloud platform for hosting remote repositories, with support for collaboration, code review and CI/CD. Use it when you need to share code or work as a team on one project."
+ },
+ "GitHub Essentials › Installation and Setup": {
+  "ten": "Installation and Setup",
+  "moTa": "Install gh (GitHub CLI) with brew, apt or winget, then run gh auth login to sign in and connect to your GitHub account. This lets you manage repos, issues and PRs from the command line instead of the web interface."
+ },
+ "GitHub Essentials › Repository management": {
+  "ten": "Repository Management",
+  "moTa": "Use gh repo create to create a repo, gh repo clone to copy one, gh repo delete to delete one and gh repo rename to rename one. These are faster operations that need no browser."
+ },
+ "GitHub Essentials › Issue Management": {
+  "ten": "Issue Management",
+  "moTa": "Use gh issue create, gh issue list and gh issue close to manage issues from the terminal. Combined with automation scripts or CI, you can update issue status without leaving your coding environment."
+ },
+ "GitHub Essentials › Documentation": {
+  "ten": "Documentation",
+  "moTa": "Use GitHub Wiki or the docs/ folder in the repository to write project documentation. Markdown and Git let you version the docs together with the code."
+ },
+ "GitHub Essentials › Thực hành chặng: GitHub Essentials": {
+  "ten": "Stage Practice: GitHub Essentials",
+  "moTa": "You can do the main work of the \"GitHub Essentials\" stage on your own."
+ },
+ "GitHub Essentials › Kiểm tra chặng: GitHub Essentials": {
+  "ten": "Stage Check: GitHub Essentials",
+  "moTa": "You know which parts of \"GitHub Essentials\" you have mastered and which to revisit."
+ },
+ "Cộng tác trên GitHub › Pull Requests & Code Review": {
+  "ten": "Pull Requests & Code Review",
+  "moTa": "PRs from a fork or branch, review, resolving comments and protected branches."
+ },
+ "Cộng tác trên GitHub › Issues & Labels": {
+  "ten": "Issues & Labels",
+  "moTa": "Track bugs and features, label them to classify, and link a PR to close an issue automatically."
+ },
+ "Cộng tác trên GitHub › GitHub Discussions & Projects": {
+  "ten": "GitHub Discussions & Projects",
+  "moTa": "Discussions are for Q&A and open conversation; Projects (Kanban) plan the work."
+ },
+ "Cộng tác trên GitHub › Organizations & Teams": {
+  "ten": "Organizations & Teams",
+  "moTa": "Manage access by team within an organization instead of person by person."
+ },
+ "Cộng tác trên GitHub › Quy trình cộng tác trên GitHub": {
+  "ten": "Collaboration Workflow on GitHub",
+  "moTa": "The basic collaboration workflow is to fork the repository, clone it locally, create a new branch, write code, push to your own branch, and open a pull request. Mastering it is the foundation for contributing to any open source project."
+ },
+ "Cộng tác trên GitHub › Pull Request (PR)": {
+  "ten": "Pull Request (PR)",
+  "moTa": "A pull request asks to merge changes from one branch into the main branch. Knowing how to create one, describe it, link related issues and manage it keeps code quality high through review before merging."
+ },
+ "Cộng tác trên GitHub › Pull Request từ Fork": {
+  "ten": "Pull Requests from a Fork",
+  "moTa": "When you fork a repository, your changes live in your own copy. A PR from a fork sends them to the original repository and asks the owner to review and accept the contribution. This workflow is at the heart of the open source development model."
+ },
+ "Cộng tác trên GitHub › Collaborators": {
+  "ten": "Collaborators",
+  "moTa": "Collaborators are members given direct access to a repository, which is different from a fork. The owner can add or remove collaborators and assign read, triage, write or admin roles to control who can push directly to the repository."
+ },
+ "Cộng tác trên GitHub › Saved Replies": {
+  "ten": "Saved Replies",
+  "moTa": "Saved replies store ready-made response templates for issues and pull requests. They save time when you answer the same kind of question many times, which helps maintainers of large projects in particular."
+ },
+ "Cộng tác trên GitHub › Mentions (@)": {
+  "ten": "Mentions (@)",
+  "moTa": "Use the @ symbol followed by a username or team name to notify them directly in a comment, issue or PR. Mentions are an effective way to bring the right person into a discussion."
+ },
+ "Cộng tác trên GitHub › Reactions": {
+  "ten": "Reactions",
+  "moTa": "GitHub supports reactions on comments, issues and PRs instead of writing a comment. Reactions such as thumbs-up, heart or confused give quick feedback, reduce noise in a discussion and show community sentiment."
+ },
+ "Cộng tác trên GitHub › Student Developer Pack": {
+  "ten": "Student Developer Pack",
+  "moTa": "The Student Developer Pack bundles offers from partners: IDEs, cloud hosting, DNS, CI/CD and many other services, completely free once you verify an .edu email account or academic document. You need to renew it every year while you are a student."
+ },
+ "Cộng tác trên GitHub › GitHub Classroom": {
+  "ten": "GitHub Classroom",
+  "moTa": "GitHub Classroom automatically creates a private repository for each student or group from a template, manages deadlines and runs automated grading through Actions. Teachers track progress and receive submissions directly on GitHub instead of by email."
+ },
+ "Cộng tác trên GitHub › Campus Program": {
+  "ten": "Campus Program",
+  "moTa": "The Campus Program grants unlimited GitHub Free admin access to a whole university organization. Teachers, staff and students can all create unlimited public and private repositories, which suits large-scale IT training programs."
+ },
+ "Cộng tác trên GitHub › Labelling Issues / PRs": {
+  "ten": "Labelling Issues / PRs",
+  "moTa": "Labels on GitHub classify and filter issues and PRs by type (bug, feature, docs), priority (priority, good first issue) or status (wontfix, help wanted). Consistent naming rules make them easy for the whole team to manage."
+ },
+ "Cộng tác trên GitHub › Collaborators / Members": {
+  "ten": "Collaborators / Members",
+  "moTa": "A repository owner adds collaborators (people with direct push access), and an organization owner adds members (who get permissions from a team). Assign permissions clearly: Read (view), Triage (manage issues and PRs), Maintain (manage non-sensitive branches) and Admin (full control)."
+ },
+ "Cộng tác trên GitHub › Teams within Organization": {
+  "ten": "Teams Within Organization",
+  "moTa": "Teams let you layer permissions within an organization: create child teams, assign Read, Triage, Maintain or Admin to each team, and add members to a team instead of managing each person. This lowers the risk of granting the wrong repository permissions."
+ },
+ "Cộng tác trên GitHub › Project Planning": {
+  "ten": "Project Planning",
+  "moTa": "GitHub Projects provides Kanban boards, milestones and tracking issues to plan sprints, follow the backlog and assign tasks to members, all inside the repository with no external tool."
+ },
+ "Cộng tác trên GitHub › Kanban Boards": {
+  "ten": "Kanban Boards",
+  "moTa": "GitHub Projects supports Kanban boards with custom columns (To Do, In Progress, Done) where you drag and drop issues and PRs and follow work status in real time. Boards update automatically when issues close or PRs merge."
+ },
+ "Cộng tác trên GitHub › Roadmaps": {
+  "ten": "Roadmaps",
+  "moTa": "Use milestones together with GitHub Projects to build a roadmap: group issues and PRs by release milestone, track percentage complete and set deadlines. The whole team can see the direction of development and prioritize work."
+ },
+ "Cộng tác trên GitHub › Collaboration on GitHub": {
+  "ten": "Collaboration on GitHub",
+  "moTa": "Understand the collaboration models: direct push (small teams) and fork plus pull request (open source). Tell the read, triage, write, maintain and admin roles apart so you assign permissions accurately."
+ },
+ "Cộng tác trên GitHub › Working in a Team": {
+  "ten": "Working in a Team",
+  "moTa": "Create an organization on GitHub, add members to teams and assign permissions by team instead of by person. Set up branch protection rules to require a review before merging."
+ },
+ "Cộng tác trên GitHub › Thực hành chặng: Cộng tác trên GitHub": {
+  "ten": "Stage Practice: Collaborating on GitHub",
+  "moTa": "You can do the main work of the \"Collaborating on GitHub\" stage on your own."
+ },
+ "Cộng tác trên GitHub › Kiểm tra chặng: Cộng tác trên GitHub": {
+  "ten": "Stage Check: Collaborating on GitHub",
+  "moTa": "You know which parts of \"Collaborating on GitHub\" you have mastered and which to revisit."
+ },
+ "Git Workflow › Git Workflow (GitFlow/Trunk-based)": {
+  "ten": "Git Workflow (GitFlow/Trunk-based)",
+  "moTa": "GitFlow uses many long-lived branches; trunk-based development and GitHub flow use short-lived branches that merge quickly into main."
+ },
+ "Git Workflow › Commit Message & Branch Naming Convention": {
+  "ten": "Commit Message & Branch Naming Convention",
+  "moTa": "Conventional Commits (feat/fix/chore) and clear branch names make history readable and let you generate the changelog automatically."
+ },
+ "Git Workflow › Commit Messages": {
+  "ten": "Commit Messages",
+  "moTa": "A good commit message helps others, and you in the future, understand a change. Learn conventions for clear messages: a category prefix (feat, fix, docs), a short summary on the first line, and a detailed explanation in the body when needed."
+ },
+ "Git Workflow › Branch Naming": {
+  "ten": "Branch Naming",
+  "moTa": "Consistent branch naming tells you the type of work (feature, bugfix, hotfix) and makes branches easy to find. Common patterns are feature/, bugfix/, hotfix/ and release/, in lowercase with hyphens so names read well on every operating system."
+ },
+ "Git Workflow › PR Guidelines": {
+  "ten": "PR Guidelines",
+  "moTa": "PR guidelines set how to write the PR description (link the issue, describe the change, checklist), the review rules (number of reviewers, response time) and the merge conditions (CI passed, approved). They help the whole team review quickly and consistently."
+ },
+ "Git Workflow › Thực hành chặng: Git Workflow": {
+  "ten": "Stage Practice: Git Workflow",
+  "moTa": "You can do the main work of the \"Git Workflow\" stage on your own."
+ },
+ "Git Workflow › Kiểm tra chặng: Git Workflow": {
+  "ten": "Stage Check: Git Workflow",
+  "moTa": "You know which parts of \"Git Workflow\" you have mastered and which to revisit."
+ },
+ "GitHub Actions › YAML Syntax & Workflow Triggers": {
+  "ten": "YAML Syntax & Workflow Triggers",
+  "moTa": "The structure of .github/workflows/*.yml files, with triggers on push, PR, schedule or manual run."
+ },
+ "GitHub Actions › Workflow Runners & Context": {
+  "ten": "Workflow Runners & Context",
+  "moTa": "GitHub-hosted vs. self-hosted runners, and context variables (github.event, secrets and so on)."
+ },
+ "GitHub Actions › Secrets, Env Vars & Caching": {
+  "ten": "Secrets, Env Vars & Caching",
+  "moTa": "Store credentials safely and cache dependencies between runs so builds are faster."
+ },
+ "GitHub Actions › Marketplace Actions & Storing Artifacts": {
+  "ten": "Marketplace Actions & Storing Artifacts",
+  "moTa": "Use ready-made actions from the Marketplace instead of rewriting them, and store output files between jobs."
+ },
+ "GitHub Actions › GitHub Actions: YAML Syntax": {
+  "ten": "GitHub Actions: YAML Syntax",
+  "moTa": "GitHub Actions workflows are defined in YAML. Understanding the structure of jobs, steps, uses and run, and correct indentation, is the required foundation before you write any workflow."
+ },
+ "GitHub Actions › GitHub Actions: Workflow Triggers": {
+  "ten": "GitHub Actions: Workflow Triggers",
+  "moTa": "Workflows are triggered by events such as push, pull_request, issue_comment, release and schedule. Knowing how to combine several triggers under on helps you design a pipeline for each scenario."
+ },
+ "GitHub Actions › GitHub Actions: Scheduled Workflows": {
+  "ten": "GitHub Actions: Scheduled Workflows",
+  "moTa": "Use on.schedule with cron syntax to run a workflow automatically at fixed times. It suits daily builds, data backups, periodic reports or cleaning up old resources."
+ },
+ "GitHub Actions › Workflow Runners": {
+  "ten": "Workflow Runners",
+  "moTa": "A runner is the machine that runs a workflow: either a GitHub-hosted runner (Ubuntu, Windows, macOS) or a self-hosted runner on your own infrastructure. The choice affects speed, cost and security."
+ },
+ "GitHub Actions › Workflow Context": {
+  "ten": "Workflow Context",
+  "moTa": "Context objects such as github, matrix, env and steps provide information about the triggering event, commit, branch and running job. Use ${{ github.ref }} and ${{ github.sha }} to pass dynamic data into steps."
+ },
+ "GitHub Actions › Secrets & Environment Variables": {
+  "ten": "Secrets & Environment Variables",
+  "moTa": "GitHub Secrets encrypts and stores tokens, API keys and passwords for use in workflows through ${{ secrets.SECRET_NAME }}. Never hard-code sensitive information in a workflow file."
+ },
+ "GitHub Actions › Caching Dependencies": {
+  "ten": "Caching Dependencies",
+  "moTa": "Use actions/cache to store node_modules, vendor and .pip directories, which cuts dependency install time on later runs. Set sensible keys and paths so the cache is reused correctly."
+ },
+ "GitHub Actions › Storing Artifacts": {
+  "ten": "Storing Artifacts",
+  "moTa": "Use actions/upload-artifact to save build output, test reports and binaries, and actions/download-artifact in a later job. This passes data between jobs that have no direct dependency on each other."
+ },
+ "GitHub Actions › Workflow Status & Branch Protection": {
+  "ten": "Workflow Status & Branch Protection",
+  "moTa": "GitHub shows a workflow status badge right on the repo. Combine it with branch protection rules that require status checks to pass before merging, so only code that passed CI/CD reaches the main branch."
+ },
+ "GitHub Actions › Marketplace Actions": {
+  "ten": "Marketplace Actions",
+  "moTa": "GitHub Marketplace has thousands of community-built actions, from deploying to AWS/GCP/Azure and sending Slack notifications to security scanning. Using the right action cuts the time spent writing workflows considerably."
+ },
+ "GitHub Actions › GitHub Actions: Usecases": {
+  "ten": "GitHub Actions: Usecases",
+  "moTa": "The most common use cases are automated CI/CD, automated testing, scheduled reporting, auto-commenting and labeling PRs, auto-closing stale issues and release automation. Each has its own workflow structure to master."
+ },
+ "GitHub Actions › Workflow Expressions": {
+  "ten": "Workflow Expressions",
+  "moTa": "Workflow expressions (${{ }} syntax) let you write dynamic expressions inside GitHub Actions YAML: compute values, access environment variables and check conditions. Mastering the syntax lets you write flexible, reusable workflows with less hard-coding."
+ },
+ "GitHub Actions › Scheduled Workflows": {
+  "ten": "Scheduled Workflows",
+  "moTa": "Declare on.schedule with cron syntax in a workflow YAML to run jobs periodically, for example to clean up old branches, check dependencies or generate daily or weekly reports automatically."
+ },
+ "GitHub Actions › Deploying Static Websites": {
+  "ten": "Deploying Static Websites",
+  "moTa": "Write a CI/CD workflow that builds and deploys a static website to GitHub Pages or a hosting platform such as Netlify or Vercel on every push to the main branch, so production content always matches the latest code."
+ },
+ "GitHub Actions › Thực hành chặng: GitHub Actions": {
+  "ten": "Stage Practice: GitHub Actions",
+  "moTa": "You can do the main work of the \"GitHub Actions\" stage on your own."
+ },
+ "GitHub Actions › Kiểm tra chặng: GitHub Actions": {
+  "ten": "Stage Check: GitHub Actions",
+  "moTa": "You know which parts of \"GitHub Actions\" you have mastered and which to revisit."
+ },
+ "GitHub API & Nền tảng mở rộng › REST API & GraphQL API": {
+  "ten": "REST API & GraphQL API",
+  "moTa": "Work with GitHub programmatically to automate repo, issue and PR management."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Apps & Webhooks": {
+  "ten": "GitHub Apps & Webhooks",
+  "moTa": "An app installs into an organization and receives events (push, PR, issue) through webhooks in real time."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Pages / Codespaces / Packages": {
+  "ten": "GitHub Pages / Codespaces / Packages",
+  "moTa": "Pages hosts a static site free from a repo. Codespaces is a cloud dev environment. Packages is a private registry."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub CLI (gh)": {
+  "ten": "GitHub CLI (Gh)",
+  "moTa": "Work with PRs, issues and repos right in the terminal, without opening a browser."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Apps: What are these?": {
+  "ten": "GitHub Apps: What Are These?",
+  "moTa": "A GitHub App subscribes to webhook events to respond automatically. It differs from an OAuth App, which acts on behalf of a user. It suits building bots, automation tools or deeply integrated CI/CD services."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Apps: Use in Automation": {
+  "ten": "GitHub Apps: Use in Automation",
+  "moTa": "After you create a GitHub App, register webhook events (push, pull_request, issues) and deploy a webhook server to respond. The app runs independently of any user account, which suits tools that serve many organizations."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Webhooks: What are these?": {
+  "ten": "GitHub Webhooks: What Are These?",
+  "moTa": "A webhook is an HTTP POST that GitHub sends to your server when an event happens (push, PR, issue and so on). Understanding the payload structure, how to verify the signature and how to handle retries is the foundation of every automation integration."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Webhooks: Use in Automation": {
+  "ten": "GitHub Webhooks: Use in Automation",
+  "moTa": "Deploy a webhook endpoint (Node.js, Python, Go and so on) to receive payloads, verify the HMAC signature, handle events and trigger actions such as creating tickets, sending notifications, deploying code or updating a database."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub REST API: Getting Started": {
+  "ten": "GitHub REST API: Getting Started",
+  "moTa": "The REST API gives you full CRUD on repositories, issues, PRs, comments and releases; every action in the web interface has an equivalent API call. Start with a GET request and a Personal Access Token."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub API": {
+  "ten": "GitHub API",
+  "moTa": "GitHub provides an API to automate almost every action on the platform: create issues, manage PRs, work with repositories. Understanding the request/response structure and authentication is the foundation for building integration tools."
+ },
+ "GitHub API & Nền tảng mở rộng › REST API": {
+  "ten": "REST API",
+  "moTa": "A REST API uses standard HTTP methods (GET, POST, PUT, PATCH, DELETE) to work with resources. Each endpoint represents a specific resource such as repositories, issues or users, with clear status codes in the response."
+ },
+ "GitHub API & Nền tảng mở rộng › GraphQL API": {
+  "ten": "GraphQL API",
+  "moTa": "A GraphQL API lets you query exactly the data you need, which reduces over-fetching compared with REST. GitHub's GraphQL API supports powerful nested queries, which suits fetching complex data from many entities at once."
+ },
+ "GitHub API & Nền tảng mở rộng › Tạo Ứng dụng tích hợp GitHub": {
+  "ten": "Building GitHub Integrations",
+  "moTa": "GitHub offers three extension models: GitHub Apps, OAuth Apps and Personal Access Tokens. Each has its own permission scope, installation method and use case. Choosing the right model is the first step before you start developing."
+ },
+ "GitHub API & Nền tảng mở rộng › GitHub Apps": {
+  "ten": "GitHub Apps",
+  "moTa": "A GitHub App is a standalone application that acts as itself and can be installed on a personal account or an organization. It gets its own token for each installation, which suits automation tools and CI/CD services."
+ },
+ "GitHub API & Nền tảng mở rộng › OAuth Apps": {
+  "ten": "OAuth Apps",
+  "moTa": "An OAuth App accesses GitHub as the user through an OAuth flow. It suits web applications that act on behalf of a user who has authorized them, with scopes controlling access in detail."
+ },
+ "GitHub API & Nền tảng mở rộng › Webhooks": {
+  "ten": "Webhooks",
+  "moTa": "A webhook lets your server receive an HTTP POST request when something happens on GitHub, such as a push, a pull request or an opened issue. Configure the payload URL and a secret for verification, then handle events to build real-time features and automation."
+ },
+ "GitHub API & Nền tảng mở rộng › Creating Apps": {
+  "ten": "Creating Apps",
+  "moTa": "Create a GitHub App from Settings > Developer settings to build an automation integration with broader permissions than OAuth. Use it when you need to install the app on many repositories or organizations in a controlled way."
+ },
+ "GitHub API & Nền tảng mở rộng › Thực hành chặng: GitHub API & Nền tảng mở rộng": {
+  "ten": "Stage Practice: GitHub API & Extensions",
+  "moTa": "You can do the main work of the \"GitHub API & Extensions\" stage on your own."
+ },
+ "GitHub API & Nền tảng mở rộng › Kiểm tra chặng: GitHub API & Nền tảng mở rộng": {
+  "ten": "Stage Check: GitHub API & Extensions",
+  "moTa": "You know which parts of \"GitHub API & Extensions\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: dẫn một repo nhóm qua một lần phát hành": {
+  "ten": "Project: Lead a Team Repo Through a Release",
+  "moTa": "You can lead a team's Git workflow."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

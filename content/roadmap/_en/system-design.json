@@ -1,0 +1,604 @@
+{
+ "_": {
+  "ten": "System Design",
+  "moTa": "The full system design path: performance and scalability, latency and throughput, the CAP theorem, consistency and availability patterns, DNS and CDNs, load balancers, application architecture, databases, caching, asynchronism, communication protocols, performance antipatterns, monitoring, cloud design patterns, and reliability and security patterns."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Consistency & Availability Patterns": {
+   "ten": "Consistency & Availability Patterns",
+   "tenNgan": "Consistency Patterns"
+  },
+  "DNS & CDN": {
+   "ten": "DNS & CDN",
+   "tenNgan": "DNS & CDN"
+  },
+  "Load Balancer": {
+   "ten": "Load Balancer",
+   "tenNgan": "Load Balancer"
+  },
+  "Kiến trúc ứng dụng": {
+   "ten": "Application Architecture",
+   "tenNgan": "Application Architecture"
+  },
+  "Database": {
+   "ten": "Database",
+   "tenNgan": "Database"
+  },
+  "Caching": {
+   "ten": "Caching",
+   "tenNgan": "Caching"
+  },
+  "Asynchronism": {
+   "ten": "Asynchronism",
+   "tenNgan": "Asynchronism"
+  },
+  "Communication": {
+   "ten": "Communication",
+   "tenNgan": "Communication"
+  },
+  "Performance Antipatterns": {
+   "ten": "Performance Antipatterns",
+   "tenNgan": "Performance Antipatterns"
+  },
+  "Monitoring & Observability": {
+   "ten": "Monitoring & Observability",
+   "tenNgan": "Monitoring & Observability"
+  },
+  "Cloud Design Patterns": {
+   "ten": "Cloud Design Patterns",
+   "tenNgan": "Cloud Design Patterns"
+  },
+  "Reliability & Security Patterns": {
+   "ten": "Reliability & Security Patterns",
+   "tenNgan": "Reliability & Security"
+  },
+  "Thực hành": {
+   "ten": "Practice",
+   "tenNgan": "Practice"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng › Cách tiếp cận 1 bài System Design": {
+  "ten": "How to Approach a System Design Problem",
+  "moTa": "Clarify the requirements, estimate scale, design at a high level, go deep into each part, then discuss trade-offs."
+ },
+ "Nền tảng › Performance vs Scalability": {
+  "ten": "Performance vs Scalability",
+  "moTa": "Performance: fast for one user. Scalability: still fast as load grows. Two different goals."
+ },
+ "Nền tảng › Latency vs Throughput": {
+  "ten": "Latency vs Throughput",
+  "moTa": "Latency: the time of one request. Throughput: the number of requests handled per second."
+ },
+ "Nền tảng › CAP Theorem": {
+  "ten": "CAP Theorem",
+  "moTa": "Consistency, Availability, Partition tolerance: you can only pick 2 of 3 when the network partitions."
+ },
+ "Nền tảng › System Design là gì?": {
+  "ten": "What Is System Design?",
+  "moTa": "System design is the process of defining the architecture, components, and communication of a software system so it meets requirements for scalability, reliability, and performance. It matters because it lets you foresee problems and make well-founded design decisions before you code."
+ },
+ "Nền tảng › Bảo mật trong System Design": {
+  "ten": "Security in System Design",
+  "moTa": "Security principles from the start: least privilege, defense in depth, data encryption, authentication and authorization, and designing for security failures."
+ },
+ "Nền tảng › Cách tiếp cận System Design (How to Approach System Design)": {
+  "ten": "How to Approach System Design",
+  "moTa": "Master a 4-step process: estimate the requirements (capacity estimation), design at a high level, design each component in detail, and review. Use it whenever you start any system design problem."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Consistency & Availability Patterns › Weak / Eventual / Strong Consistency": {
+  "ten": "Weak / Eventual / Strong Consistency",
+  "moTa": "Three levels of guarantee on how data stays in sync between nodes, each a trade-off against speed and availability."
+ },
+ "Consistency & Availability Patterns › Fail-over & Replication": {
+  "ten": "Fail-Over & Replication",
+  "moTa": "Switch to a standby node when the primary fails; replicate data to increase availability."
+ },
+ "Consistency & Availability Patterns › Availability in Numbers (99.9%...)": {
+  "ten": "Availability in Numbers (99.9%...)",
+  "moTa": "The \"number of nines\" shows how much downtime is allowed per year. Real SLAs are measured with this number."
+ },
+ "Consistency & Availability Patterns › Thực hành chặng: Consistency & Availability Patterns": {
+  "ten": "Stage Practice: Consistency Patterns",
+  "moTa": "You can do the main work of the \"Consistency Patterns\" stage on your own."
+ },
+ "Consistency & Availability Patterns › Kiểm tra chặng: Consistency & Availability Patterns": {
+  "ten": "Stage Check: Consistency Patterns",
+  "moTa": "You know which parts of \"Consistency Patterns\" you have mastered and which to revisit."
+ },
+ "DNS & CDN › Domain Name System (DNS)": {
+  "ten": "Domain Name System (DNS)",
+  "moTa": "Resolve domain names to IP addresses. The first layer every request goes through."
+ },
+ "DNS & CDN › Content Delivery Network (Push/Pull CDN)": {
+  "ten": "Content Delivery Network (Push/Pull CDN)",
+  "moTa": "Cache static assets close to users. Push: you push content to the CDN yourself. Pull: the CDN fetches it on the first request."
+ },
+ "DNS & CDN › CDN đẩy (Push CDN)": {
+  "ten": "Push CDN",
+  "moTa": "The origin server actively pushes content to the CDN whenever there is an update. It suits content that changes rarely, when you need tight control over release timing, and want to optimize bandwidth cost."
+ },
+ "DNS & CDN › CDN kéo (Pull CDN)": {
+  "ten": "Pull CDN",
+  "moTa": "The CDN automatically pulls content from the origin server the first time it is requested. It suits content that changes often, when you want simple setup, and store only content that is actually accessed."
+ },
+ "DNS & CDN › Thực hành chặng: DNS & CDN": {
+  "ten": "Stage Practice: DNS & CDN",
+  "moTa": "You can do the main work of the \"DNS & CDN\" stage on your own."
+ },
+ "DNS & CDN › Kiểm tra chặng: DNS & CDN": {
+  "ten": "Stage Check: DNS & CDN",
+  "moTa": "You know which parts of \"DNS & CDN\" you have mastered and which to revisit."
+ },
+ "Load Balancer › Load Balancer vs Reverse Proxy": {
+  "ten": "Load Balancer vs Reverse Proxy",
+  "moTa": "A load balancer distributes load across many servers; a reverse proxy hides the real servers. One component can play both roles."
+ },
+ "Load Balancer › Layer 4 vs Layer 7 Load Balancing": {
+  "ten": "Layer 4 vs Layer 7 Load Balancing",
+  "moTa": "L4: routes by IP and port (fast). L7: routes by HTTP content (more flexible)."
+ },
+ "Load Balancer › Horizontal vs Vertical Scaling": {
+  "ten": "Horizontal vs Vertical Scaling",
+  "moTa": "Horizontal: add machines (needs a load balancer and stateless services). Vertical: upgrade the existing machine (limited by hardware)."
+ },
+ "Load Balancer › Load Balancers": {
+  "ten": "Load Balancers",
+  "moTa": "A load balancer receives requests from clients and distributes them to one of many backend servers by an algorithm (round-robin, least connections, and so on). It is the single entry point to the system, increasing throughput and improving availability when a server fails."
+ },
+ "Load Balancer › Load Balancing Algorithms": {
+  "ten": "Load Balancing Algorithms",
+  "moTa": "Algorithms such as round robin, least connections, IP hash, and weighted distribution spread requests sensibly across backends. Choosing the right algorithm directly affects performance and how evenly load is spread."
+ },
+ "Load Balancer › Thực hành chặng: Load Balancer": {
+  "ten": "Stage Practice: Load Balancer",
+  "moTa": "You can do the main work of the \"Load Balancer\" stage on your own."
+ },
+ "Load Balancer › Kiểm tra chặng: Load Balancer": {
+  "ten": "Stage Check: Load Balancer",
+  "moTa": "You know which parts of \"Load Balancer\" you have mastered and which to revisit."
+ },
+ "Kiến trúc ứng dụng › Microservices vs Monolith": {
+  "ten": "Microservices vs Monolith",
+  "moTa": "The trade-off between simplicity (monolith) and scale with independent deployment (microservices)."
+ },
+ "Kiến trúc ứng dụng › Service Discovery": {
+  "ten": "Service Discovery",
+  "moTa": "A mechanism for a service to find the address of another service in a dynamic system (containers, Kubernetes)."
+ },
+ "Kiến trúc ứng dụng › Application Layer (Layer 7)": {
+  "ten": "Application Layer (Layer 7)",
+  "moTa": "The layer that handles business logic, where application logic lives. At this layer, a request is understood by context (URL, header, body) rather than only as a network packet, which allows smart routing and request optimization."
+ },
+ "Kiến trúc ứng dụng › Thực hành chặng: Kiến trúc ứng dụng": {
+  "ten": "Stage Practice: Application Architecture",
+  "moTa": "You can do the main work of the \"Application Architecture\" stage on your own."
+ },
+ "Kiến trúc ứng dụng › Kiểm tra chặng: Kiến trúc ứng dụng": {
+  "ten": "Stage Check: Application Architecture",
+  "moTa": "You know which parts of \"Application Architecture\" you have mastered and which to revisit."
+ },
+ "Database › SQL vs NoSQL": {
+  "ten": "SQL vs NoSQL",
+  "moTa": "Choose a suitable store: strictly relational (SQL) or flexible schema (NoSQL: key-value, document, wide-column, graph)."
+ },
+ "Database › Replication & Sharding": {
+  "ten": "Replication & Sharding",
+  "moTa": "Replication increases read capacity and fault tolerance; sharding scales writes when one machine is not enough."
+ },
+ "Database › Federation & Denormalization": {
+  "ten": "Federation & Denormalization",
+  "moTa": "Federation: split the database by function. Denormalization: deliberately duplicate data to read faster."
+ },
+ "Database › SQL Tuning": {
+  "ten": "SQL Tuning",
+  "moTa": "Tune SQL queries by analyzing the execution plan, creating the right indexes, and optimizing joins. A well-written query can be hundreds of times faster than a naive one."
+ },
+ "Database › Key-Value Store": {
+  "ten": "Key-Value Store",
+  "moTa": "Stores simple key-value pairs, as Redis and Memcached do. It suits sessions, caches, counters, and cases that need fast reads and writes at O(1), but is limited when you need complex queries."
+ },
+ "Database › Document Store": {
+  "ten": "Document Store",
+  "moTa": "Stores data as JSON or BSON documents with a flexible schema. It suits data whose structure is not fixed, but the trade-offs are weaker consistency and difficult joins across collections."
+ },
+ "Database › Wide Column Store": {
+  "ten": "Wide Column Store",
+  "moTa": "Stores data in dynamic columns, optimized for write-heavy workloads and large range queries. Cassandra stands out for horizontal scaling and high availability with no single point of failure."
+ },
+ "Database › Graph Databases": {
+  "ten": "Graph Databases",
+  "moTa": "Stores data as nodes and edges, optimized for problems with many complex relationships between entities, such as social networks, fraud detection, and recommendation engines."
+ },
+ "Database › Materialized View": {
+  "ten": "Materialized View",
+  "moTa": "A materialized view stores the result of a complex query ahead of time as a physical table. Reading is much faster than recomputing the original query, especially when the source data changes rarely."
+ },
+ "Database › Index Table": {
+  "ten": "Index Table",
+  "moTa": "An index table is a separate table built on an attribute often used as a query key, other than the primary key. This pattern avoids scanning all the data and speeds up queries that don't use the primary key."
+ },
+ "Database › Thực hành chặng: Database": {
+  "ten": "Stage Practice: Database",
+  "moTa": "You can do the main work of the \"Database\" stage on your own."
+ },
+ "Database › Kiểm tra chặng: Database": {
+  "ten": "Stage Check: Database",
+  "moTa": "You know which parts of \"Database\" you have mastered and which to revisit."
+ },
+ "Caching › Cache-Aside / Write-Through / Write-Behind": {
+  "ten": "Cache-Aside / Write-Through / Write-Behind",
+  "moTa": "The three most common caching strategies. They differ in when the cache and the database are written."
+ },
+ "Caching › Client/CDN/Web Server/App/DB Caching": {
+  "ten": "Client/CDN/Web Server/App/DB Caching",
+  "moTa": "Caches exist at MANY layers. Each layer takes a different kind of load off the system."
+ },
+ "Caching › Refresh Ahead": {
+  "ten": "Refresh Ahead",
+  "moTa": "A strategy of reading ahead and refreshing the cache before it expires, based on a prediction of access patterns. It cuts cache misses noticeably but wastes resources if the prediction is wrong."
+ },
+ "Caching › Cache tầng ứng dụng (Application-Level Caching)": {
+  "ten": "Application-Level Caching",
+  "moTa": "Covers caching strategies at the application layer: distributed caches such as Redis and Memcached vs. in-process caches (Caffeine, Guava). They reduce database load and improve latency for repeated queries."
+ },
+ "Caching › Cache tầng Database (Database Caching)": {
+  "ten": "Database Caching",
+  "moTa": "Put a cache layer (Redis, Memcached) between the application and the database to store frequently used query results. It cuts database load and improves latency, but you must manage cache invalidation carefully to avoid stale data."
+ },
+ "Caching › Thực hành chặng: Caching": {
+  "ten": "Stage Practice: Caching",
+  "moTa": "You can do the main work of the \"Caching\" stage on your own."
+ },
+ "Caching › Kiểm tra chặng: Caching": {
+  "ten": "Stage Check: Caching",
+  "moTa": "You know which parts of \"Caching\" you have mastered and which to revisit."
+ },
+ "Asynchronism › Message Queues (Kafka/RabbitMQ)": {
+  "ten": "Message Queues (Kafka/RabbitMQ)",
+  "moTa": "Asynchronous processing, decoupling services, and absorbing traffic spikes."
+ },
+ "Asynchronism › Task Queues & Back Pressure": {
+  "ten": "Task Queues & Back Pressure",
+  "moTa": "A task queue handles background jobs; back pressure signals the producer when the consumer is overloaded."
+ },
+ "Asynchronism › Background Jobs": {
+  "ten": "Background Jobs",
+  "moTa": "Background jobs are tasks that run asynchronously outside the main request and response flow, such as sending email, processing images, or settling accounts. They reduce latency for the user and keep requests from timing out when processing takes long."
+ },
+ "Asynchronism › Event-Driven Architecture": {
+  "ten": "Event-Driven Architecture",
+  "moTa": "Event-driven architecture is a model where components communicate by emitting and listening for events instead of calling functions synchronously. It gives loose coupling and makes asynchronous processing efficient."
+ },
+ "Asynchronism › Schedule Driven (Cron Job / Scheduled Tasks)": {
+  "ten": "Schedule Driven (Cron Job / Scheduled Tasks)",
+  "moTa": "Schedule-driven is a model that runs tasks on a fixed schedule: cron, an interval, or a calendar. It suits periodic reports, data cleanup, or sync jobs during off-peak hours."
+ },
+ "Asynchronism › Returning Results cho Background Jobs": {
+  "ten": "Returning Results for Background Jobs",
+  "moTa": "When a job runs in the background, the client needs a way to get the result: polling for status, a webhook callback, or a WebSocket. Choosing the right mechanism directly affects the user experience and the complexity of the system."
+ },
+ "Asynchronism › Back Pressure": {
+  "ten": "Back Pressure",
+  "moTa": "Back pressure is a technique where the downstream system tells the upstream to slow its sending rate when it is overloaded. It prevents buffer overflow and system crashes when requests pile up."
+ },
+ "Asynchronism › Task Queues": {
+  "ten": "Task Queues",
+  "moTa": "The task queue architecture (Celery, Sidekiq, Bull) moves heavy or slow work out of the main request. It keeps the UI responsive and lets the system handle more load."
+ },
+ "Asynchronism › Messaging": {
+  "ten": "Messaging",
+  "moTa": "Message-oriented middleware (a message broker) lets services communicate with loose coupling, without depending on each other's availability. A producer sends a message to a queue or topic and a consumer processes it asynchronously, which increases scalability and fault tolerance."
+ },
+ "Asynchronism › Queue-Based Load Leveling": {
+  "ten": "Queue-Based Load Leveling",
+  "moTa": "Queue-based load leveling uses a queue as a buffer between producer and consumer to even out load, so the consumer isn't overwhelmed by a sudden traffic spike. The consumer works at its own pace, and the system stays stable even when the workload is uneven."
+ },
+ "Asynchronism › Competing Consumers": {
+  "ten": "Competing Consumers",
+  "moTa": "Competing consumers lets many consumer instances poll the same queue, with each message handled by exactly one consumer. This pattern increases throughput and reliability: add workers to scale up, and if a worker dies another worker takes its message."
+ },
+ "Asynchronism › Choreography": {
+  "ten": "Choreography",
+  "moTa": "Choreography is an architectural style where each service decides its next action based on the events it receives, instead of using a central orchestrator. It reduces coupling but makes the end-to-end flow harder to follow, so you need distributed tracing."
+ },
+ "Asynchronism › Claim Check": {
+  "ten": "Claim Check",
+  "moTa": "The claim check pattern separates a large payload (file, image, document) from the message header. You store the payload in external storage (object storage, a database) and send only a claim check (a reference ID) through the message broker. This avoids oversized messages clogging the broker and lowers messaging latency."
+ },
+ "Asynchronism › Async Request Reply": {
+  "ten": "Async Request Reply",
+  "moTa": "Async request-reply lets a client send a request as a message, carry on with other work, and receive the response through a callback or polling. The client isn't blocked, and the system works at its own pace. It suits long-running operations and the webhook pattern."
+ },
+ "Asynchronism › Mô hình Pub/Sub (Publisher/Subscriber)": {
+  "ten": "Publish/Subscribe (Pub/Sub) Model",
+  "moTa": "A publisher sends messages to a topic, and subscribers register to receive from that topic. The two sides are fully decoupled and don't know each other. It suits event-driven systems and real-time notifications, and reduces coupling between services."
+ },
+ "Asynchronism › Hàng đợi ưu tiên (Priority Queue)": {
+  "ten": "Priority Queue",
+  "moTa": "Messages are processed by priority instead of first-come first-served. Use it when you need different SLAs for different kinds of requests (VIP users, critical tasks run first) or to separate traffic by priority."
+ },
+ "Asynchronism › Thực hành chặng: Asynchronism": {
+  "ten": "Stage Practice: Asynchronism",
+  "moTa": "You can do the main work of the \"Asynchronism\" stage on your own."
+ },
+ "Asynchronism › Kiểm tra chặng: Asynchronism": {
+  "ten": "Stage Check: Asynchronism",
+  "moTa": "You know which parts of \"Asynchronism\" you have mastered and which to revisit."
+ },
+ "Communication › HTTP / TCP / UDP": {
+  "ten": "HTTP / TCP / UDP",
+  "moTa": "TCP is reliable and ordered; UDP is fast but gives no guarantees. Choose by need (video calls use UDP)."
+ },
+ "Communication › REST vs GraphQL vs RPC/gRPC": {
+  "ten": "REST vs GraphQL vs RPC/gRPC",
+  "moTa": "Three common styles of service communication, differing in flexibility and performance."
+ },
+ "Communication › Idempotent Operations": {
+  "ten": "Idempotent Operations",
+  "moTa": "Calling an API many times gives the same result. Required when there are retries in a distributed system."
+ },
+ "Communication › REST fundamentals": {
+  "ten": "REST Fundamentals",
+  "moTa": "Covers REST in detail: resources, HTTP methods, HATEOAS, and status codes. It helps you design APIs that are consistent and easy to extend, and is a baseline for comparing other protocols."
+ },
+ "Communication › Backends for Frontend (BFF)": {
+  "ten": "Backends for Frontend (BFF)",
+  "moTa": "Backends for frontend creates a dedicated API layer for each type of client (web, mobile, TV). Each BFF aggregates and formats data for that client's own needs, which reduces client-side logic and keeps the shared API from bloating."
+ },
+ "Communication › Thực hành chặng: Communication": {
+  "ten": "Stage Practice: Communication",
+  "moTa": "You can do the main work of the \"Communication\" stage on your own."
+ },
+ "Communication › Kiểm tra chặng: Communication": {
+  "ten": "Stage Check: Communication",
+  "moTa": "You know which parts of \"Communication\" you have mastered and which to revisit."
+ },
+ "Performance Antipatterns › Busy Database / Busy Frontend": {
+  "ten": "Busy Database / Busy Frontend",
+  "moTa": "Pushing too much processing into the database or the client is a sign the design is at the wrong layer."
+ },
+ "Performance Antipatterns › Chatty I/O & Extraneous Fetching": {
+  "ten": "Chatty I/O & Extraneous Fetching",
+  "moTa": "Making too many small requests, or fetching extra data you don't use, wastes bandwidth."
+ },
+ "Performance Antipatterns › Noisy Neighbor & Retry Storm": {
+  "ten": "Noisy Neighbor & Retry Storm",
+  "moTa": "One tenant takes all the shared resources; synchronized retries make a failing service fall over even harder."
+ },
+ "Performance Antipatterns › Improper Instantiation": {
+  "ten": "Improper Instantiation",
+  "moTa": "The antipattern of repeatedly creating expensive objects (connections, threads, object graphs) inside a request instead of reusing them. It leads to GC pressure, CPU spikes, and sudden latency increases."
+ },
+ "Performance Antipatterns › Monolithic Persistence": {
+  "ten": "Monolithic Persistence",
+  "moTa": "The antipattern of storing all kinds of data in one database instead of separating them by access characteristics. It causes bottlenecks and makes it hard to scale each part of the data on its own."
+ },
+ "Performance Antipatterns › No Caching": {
+  "ten": "No Caching",
+  "moTa": "The antipattern of not using a cache even though the data changes rarely and is read many times. Every request hits the database, causing high latency and wasted resources."
+ },
+ "Performance Antipatterns › Noisy Neighbor": {
+  "ten": "Noisy Neighbor",
+  "moTa": "The antipattern where one tenant or process takes over shared resources (CPU, I/O, bandwidth), seriously degrading the performance of other tenants."
+ },
+ "Performance Antipatterns › Synchronous I/O": {
+  "ten": "Synchronous I/O",
+  "moTa": "Synchronous I/O blocks the calling thread until the I/O finishes, which wastes resources and makes scaling hard. Asynchronous I/O (async I/O, non-blocking I/O) lets the thread keep working while it waits, which raises throughput significantly."
+ },
+ "Performance Antipatterns › Sequential Convoy": {
+  "ten": "Sequential Convoy",
+  "moTa": "A sequential convoy happens when many messages in the same group must be processed in order, creating a bottleneck where one slow message slows the whole group. Design so messages are processed independently in parallel, or group them sensibly."
+ },
+ "Performance Antipatterns › Thực hành chặng: Performance Antipatterns": {
+  "ten": "Stage Practice: Performance Antipatterns",
+  "moTa": "You can do the main work of the \"Performance Antipatterns\" stage on your own."
+ },
+ "Performance Antipatterns › Kiểm tra chặng: Performance Antipatterns": {
+  "ten": "Stage Check: Performance Antipatterns",
+  "moTa": "You know which parts of \"Performance Antipatterns\" you have mastered and which to revisit."
+ },
+ "Monitoring & Observability › Performance/Availability/Security Monitoring": {
+  "ten": "Performance/Availability/Security Monitoring",
+  "moTa": "Monitor continuously to find problems before users report them."
+ },
+ "Monitoring & Observability › Instrumentation & Visualization/Alerts": {
+  "ten": "Instrumentation & Visualization/Alerts",
+  "moTa": "Instrument your code (logs, metrics, traces), plus dashboards and automatic alerts when a threshold is crossed."
+ },
+ "Monitoring & Observability › Health Monitoring": {
+  "ten": "Health Monitoring",
+  "moTa": "Health monitoring periodically checks the state of each component (service, database, cache) through health check endpoints to find failed nodes early, enable automatic failover, and reduce downtime."
+ },
+ "Monitoring & Observability › Availability Monitoring": {
+  "ten": "Availability Monitoring",
+  "moTa": "Availability monitoring tracks the share of time the system serves successfully, distinguishing planned from unplanned downtime. It relies on SLIs, SLOs, and SLAs to keep service commitments to users."
+ },
+ "Monitoring & Observability › Performance Monitoring": {
+  "ten": "Performance Monitoring",
+  "moTa": "Performance monitoring collects metrics such as latency (p50, p95, p99), throughput (requests per second), CPU, memory, and I/O to find bottlenecks before they affect users. Performance data is the basis for scaling and optimization."
+ },
+ "Monitoring & Observability › Security Monitoring": {
+  "ten": "Security Monitoring",
+  "moTa": "Security monitoring watches authentication logs and detects brute force, anomalous access, and security policy violations in real time. Combine SIEM with rule-based alerting to respond quickly to security incidents."
+ },
+ "Monitoring & Observability › Usage Monitoring": {
+  "ten": "Usage Monitoring",
+  "moTa": "Usage monitoring tracks how users interact with the system: feature usage, API call patterns, session length. This data supports product decisions and early detection of unusual behavior (fraud, abuse)."
+ },
+ "Monitoring & Observability › Instrumentation": {
+  "ten": "Instrumentation",
+  "moTa": "Instrumentation is embedding monitoring code in an application to generate logs, metrics, and distributed traces automatically. The three pillars of observability (logging, metrics, tracing), combined, let you debug fast and understand the request flow in a distributed system."
+ },
+ "Monitoring & Observability › Thực hành chặng: Monitoring & Observability": {
+  "ten": "Stage Practice: Monitoring & Observability",
+  "moTa": "You can do the main work of the \"Monitoring & Observability\" stage on your own."
+ },
+ "Monitoring & Observability › Kiểm tra chặng: Monitoring & Observability": {
+  "ten": "Stage Check: Monitoring & Observability",
+  "moTa": "You know which parts of \"Monitoring & Observability\" you have mastered and which to revisit."
+ },
+ "Cloud Design Patterns › Circuit Breaker & Retry": {
+  "ten": "Circuit Breaker & Retry",
+  "moTa": "Stop calling a failing service to avoid cascading failure; retry with backoff on temporary errors."
+ },
+ "Cloud Design Patterns › CQRS & Event Sourcing": {
+  "ten": "CQRS & Event Sourcing",
+  "moTa": "Separate the read and write models; store the sequence of events instead of only the final state."
+ },
+ "Cloud Design Patterns › Sidecar & Strangler Fig": {
+  "ten": "Sidecar & Strangler Fig",
+  "moTa": "Sidecar: attach extra functions to the main service. Strangler fig: replace the old system gradually, with no big-bang rewrite."
+ },
+ "Cloud Design Patterns › Gateway Routing/Aggregation/Offloading": {
+  "ten": "Gateway Routing/Aggregation/Offloading",
+  "moTa": "An API gateway routes requests, combines many calls into one, or handles shared concerns (auth, SSL) for all services."
+ },
+ "Cloud Design Patterns › Queue-Based Load Leveling & Competing Consumers": {
+  "ten": "Queue-Based Load Leveling & Competing Consumers",
+  "moTa": "Use a queue as a buffer between a producer and consumer of different speeds; many consumers process one queue."
+ },
+ "Cloud Design Patterns › Data Management": {
+  "ten": "Data Management",
+  "moTa": "Data management is a set of strategies (caching, sharding, replication, CQRS, event sourcing) for accessing and storing data efficiently in a distributed system, balancing consistency, availability, and latency."
+ },
+ "Cloud Design Patterns › Valet Key": {
+  "ten": "Valet Key",
+  "moTa": "The valet key pattern lets a client access a resource (blob storage, database) directly through a pre-signed URL or a limited-permission token, instead of going through the application server. It reduces server load and increases scalability for large uploads and downloads."
+ },
+ "Cloud Design Patterns › Static Content Hosting": {
+  "ten": "Static Content Hosting",
+  "moTa": "Static content hosting deploys static assets (HTML, CSS, JS, images) to a CDN or cloud object storage instead of an application server. It cuts latency with edge caching, reduces infrastructure cost, and scales automatically."
+ },
+ "Cloud Design Patterns › Scheduling Agent Supervisor": {
+  "ten": "Scheduling Agent Supervisor",
+  "moTa": "The scheduler agent supervisor pattern separates the scheduler (which manages the schedule) from the agent (which runs the task), with a supervisor that monitors and restarts agents when they fail. It makes sure background jobs run on schedule even if a worker fails temporarily, avoiding missed schedules."
+ },
+ "Cloud Design Patterns › Pipes & Filters": {
+  "ten": "Pipes & Filters",
+  "moTa": "Pipes and filters splits a complex processing task into a chain of small steps (filters) connected by data channels (pipes). Each filter is independent, reusable, and can be changed on its own without affecting the other steps."
+ },
+ "Cloud Design Patterns › External Config Store": {
+  "ten": "External Config Store",
+  "moTa": "An external config store moves application configuration (connection strings, feature flags, environment parameters) out of the source code into an external storage service. This lets you change configuration without rebuilding or redeploying the application."
+ },
+ "Cloud Design Patterns › Compute Resource Consolidation": {
+  "ten": "Compute Resource Consolidation",
+  "moTa": "Compute resource consolidation combines many applications or tasks onto one server or container to use resources more efficiently. This pattern suits tasks with low traffic that can share resources without conflict."
+ },
+ "Cloud Design Patterns › Leader Election": {
+  "ten": "Leader Election",
+  "moTa": "Leader election makes sure only one node in a group performs a coordinating task at a time, avoiding conflicts when many nodes want control. The pattern uses a distributed election mechanism (for example ZooKeeper or etcd) to choose and monitor the leader."
+ },
+ "Cloud Design Patterns › Deployment Stamps": {
+  "ten": "Deployment Stamps",
+  "moTa": "Deployment stamps deploys independent copies of the whole infrastructure (web tier, business tier, database) for each group of tenants. Each stamp scales on its own, which isolates resources and serves customer groups with different SLAs."
+ },
+ "Cloud Design Patterns › Geodes": {
+  "ten": "Geodes",
+  "moTa": "Geodes provides a facade layer with its own routing and a client SDK for each region, placed closest to users. A client connects to the nearest endpoint and is automatically directed to the best backend deployment, which cuts latency significantly for users spread around the world."
+ },
+ "Cloud Design Patterns › Retry": {
+  "ten": "Retry",
+  "moTa": "Automatically retry an operation that failed because of a temporary error (timeout, network), combining exponential backoff and jitter to avoid a retry storm."
+ },
+ "Cloud Design Patterns › Federated Identity": {
+  "ten": "Federated Identity",
+  "moTa": "Delegate authentication to an external identity provider (OAuth, SAML, OIDC) to reduce the cost of managing accounts and improve the user experience."
+ },
+ "Cloud Design Patterns › Gatekeeper": {
+  "ten": "Gatekeeper",
+  "moTa": "Put an intermediary proxy in front of the application to authenticate, validate payloads, and protect the backend from direct access from the internet."
+ },
+ "Cloud Design Patterns › Thực hành chặng: Cloud Design Patterns": {
+  "ten": "Stage Practice: Cloud Design Patterns",
+  "moTa": "You can do the main work of the \"Cloud Design Patterns\" stage on your own."
+ },
+ "Cloud Design Patterns › Kiểm tra chặng: Cloud Design Patterns": {
+  "ten": "Stage Check: Cloud Design Patterns",
+  "moTa": "You know which parts of \"Cloud Design Patterns\" you have mastered and which to revisit."
+ },
+ "Reliability & Security Patterns › Bulkhead & Throttling": {
+  "ten": "Bulkhead & Throttling",
+  "moTa": "Isolate resources into groups (bulkhead) so a failure in one part doesn't bring down the whole system; limit the request rate."
+ },
+ "Reliability & Security Patterns › Health Endpoint Monitoring": {
+  "ten": "Health Endpoint Monitoring",
+  "moTa": "A /health endpoint lets the monitoring system or orchestrator know whether a service is alive or needs a restart."
+ },
+ "Reliability & Security Patterns › Federated Identity & Gatekeeper": {
+  "ten": "Federated Identity & Gatekeeper",
+  "moTa": "Delegate authentication to a third party (SSO); the gatekeeper is a proxy layer that checks requests before they reach the main system."
+ },
+ "Reliability & Security Patterns › Anti-Corruption Layer": {
+  "ten": "Anti-Corruption Layer",
+  "moTa": "An anti-corruption layer is an intermediary service that keeps the new system's domain model from being polluted by concepts and constraints of a legacy system. It translates languages, converts protocols, and protects the integrity of the new architecture."
+ },
+ "Reliability & Security Patterns › Ambassador": {
+  "ten": "Ambassador",
+  "moTa": "An ambassador is a service deployed with the consumer to take over networking tasks for the application: retry, circuit breaker, logging, and routing. This separates connection logic from business logic and lets the main application talk to the outside world safely."
+ },
+ "Reliability & Security Patterns › Khả dụng cao (High Availability)": {
+  "ten": "High Availability",
+  "moTa": "Design a fault-tolerant system by removing single points of failure (SPOF), spreading load, and recovering automatically, so the system is always available to serve."
+ },
+ "Reliability & Security Patterns › Compensating Transaction": {
+  "ten": "Compensating Transaction",
+  "moTa": "Undo the operations already done when one step in a chain of distributed operations fails, which ensures eventual consistency without holding locks on resources for long."
+ },
+ "Reliability & Security Patterns › Scheduler Agent Supervisor": {
+  "ten": "Scheduler Agent Supervisor",
+  "moTa": "Coordinate many distributed steps through a central agent that can monitor, retry, or undo each step when it fails."
+ },
+ "Reliability & Security Patterns › Khả năng phục hồi (Resiliency)": {
+  "ten": "Resiliency",
+  "moTa": "The ability of a system to recover on its own from failure and keep working at an acceptable level even when a component fails. It includes circuit breaker, retry with exponential backoff, graceful degradation, and bulkhead to keep failures from spreading."
+ },
+ "Reliability & Security Patterns › Thực hành chặng: Reliability & Security Patterns": {
+  "ten": "Stage Practice: Reliability & Security",
+  "moTa": "You can do the main work of the \"Reliability & Security\" stage on your own."
+ },
+ "Reliability & Security Patterns › Kiểm tra chặng: Reliability & Security Patterns": {
+  "ten": "Stage Check: Reliability & Security",
+  "moTa": "You know which parts of \"Reliability & Security\" you have mastered and which to revisit."
+ },
+ "Thực hành › Case Studies (URL Shortener, Feed, Chat...)": {
+  "ten": "Case Studies (URL Shortener, Feed, Chat...)",
+  "moTa": "Practice designing the classic systems. The best way to prepare for a system design interview."
+ },
+ "Thực hành › Thiết kế và triển khai (Design & Implementation)": {
+  "ten": "Design and Implementation",
+  "moTa": "Turn a design into real code: choose the right technology, write clear APIs, handle edge cases, and keep code clean and testable. It matters when you need to show your coding skills in a system design interview."
+ },
+ "Thực hành › Thực hành chặng: Thực hành": {
+  "ten": "Stage Practice: Practice",
+  "moTa": "You can do the main work of the \"Practice\" stage on your own."
+ },
+ "Thực hành › Kiểm tra chặng: Thực hành": {
+  "ten": "Stage Check: Practice",
+  "moTa": "You know which parts of \"Practice\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: bản thiết kế có số liệu cho hệ thống bán vé": {
+  "ten": "Project: A Ticketing System Design with Capacity Numbers",
+  "moTa": "You have a system design you can present in an interview."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

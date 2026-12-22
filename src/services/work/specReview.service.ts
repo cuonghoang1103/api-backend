@@ -392,7 +392,7 @@ export async function applyFinding(userId: number, projectId: number, reviewId: 
         throw new AppError('The text changed since the check — run the check again', 409, 'WORK_SPEC_STALE');
       }
       await pages.updatePage(userId, projectId, page.number, {
-        contentJson: r.doc, versionNote: note, version: page.version, ...(fromAi ? { aiProvenance: { model: review.model } } : {}),
+        contentJson: r.doc, computedFrom: page.contentJson ?? undefined, versionNote: note, version: page.version, ...(fromAi ? { aiProvenance: { model: review.model } } : {}),
       });
     } else {
       const num = claimed.target!.issueNumber!;

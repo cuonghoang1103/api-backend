@@ -29,7 +29,7 @@ export default {
   course: {
     syncOrder: true, // 06/12/2026: bài lab bổ sung phải đứng TRƯỚC bài kiểm tra cuối chương (seeder mặc định đẩy bài mới xuống cuối)
     slug: 'observability-monitoring',
-    title: 'Observability & Monitoring (Node.js trên VPS)',
+    title: 'Observability & Monitoring (Node.js on a VPS)|||Observability & Monitoring (Node.js trên VPS)',
     level: 'INTERMEDIATE',
     language: 'Vietnamese',
     status: 'PUBLISHED',

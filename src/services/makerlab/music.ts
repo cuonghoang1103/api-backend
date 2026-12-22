@@ -26,11 +26,17 @@
  */
 
 import { spawn } from 'child_process';
+import { randomUUID } from 'node:crypto';
+import { rm, writeFile } from 'node:fs/promises';
+import os from 'node:os';
+import path from 'node:path';
 import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
 import { getStorageProvider } from '../../storage/StorageProvider.js';
-import { quyenNhac } from '../musicAccess.service.js';
-import { nguonPhat } from '../nhac/nguonPhat.js';
+import { quyenNhac, type NguoiNghe } from '../musicAccess.service.js';
+import { CHON_QUYEN, duocNgheTep, type DongQuyen } from '../nhac/cachNghe.js';
+import { taiCongKhai } from '../linkNgoai/taiAnToan.js';
+import { maYouTube, nguonPhat } from '../nhac/nguonPhat.js';
 import { PCM_SAMPLE_RATE } from './audio.js';
 import { dungHangDoi, hieuYeuCau, type BaiTrongKho } from './musicTim.js';
 
@@ -72,10 +78,13 @@ function absolute(u: string): string {
  * `yt-dlp -g` trả về URL googlevideo dùng được ngay, không phải tải bài
  * về đĩa. Mất 1-2 giây, và chỉ tốn khi bài đó thật sự là link YouTube.
  */
-async function giaiLinkYoutube(url: string): Promise<string> {
+async function giaiLinkYoutube(tho: string): Promise<string> {
   // `kho:<khoá R2>` — bài trong kho riêng: xin link ký sẵn 15 phút ngay trước khi phát, không dựa vào link công khai.
-  if (url.startsWith('kho:')) return getStorageProvider().signedUrl(url.slice(4), 900);
-  if (!/(?:youtube\.com|youtu\.be)/i.test(url)) return url;
+  if (tho.startsWith('kho:')) return getStorageProvider().signedUrl(tho.slice(4), 900);
+  const ma = maYouTube(tho);
+  if (!ma) return tho;
+  // Dựng lại từ mã video: yt-dlp mở được MỌI trang, mà link bài do tài khoản bất kỳ gửi (POST /music/tracks/remote).
+  const url = `https://www.youtube.com/watch?v=${ma}`;
 
   return new Promise((resolve) => {
     const yt = spawn(process.env.YTDLP_PATH || 'yt-dlp', [
@@ -107,13 +116,18 @@ async function giaiLinkYoutube(url: string): Promise<string> {
   });
 }
 
+const NHAC_NGOAI_TRAN = 60 * 1024 * 1024;
+
 export async function streamTrackAsPcm(
   url: string,
   onChunk: (pcm: Buffer) => boolean | Promise<boolean>,
   opts: { sampleRate?: number } = {},
 ): Promise<{ bytes: number; stopped: boolean }> {
   const rate = opts.sampleRate ?? PCM_SAMPLE_RATE;
-  const nguon = await giaiLinkYoutube(url);
+  // `ngoai:<link>` — link lạ do người dùng gửi: ffmpeg tự nối mạng thì không rào được, nên tải có rào về tệp tạm rồi mới mở.
+  const tam = url.startsWith('ngoai:') ? path.join(os.tmpdir(), `robot-nhac-${randomUUID()}`) : null;
+  if (tam) await writeFile(tam, (await taiCongKhai(url.slice(6), { tranByte: NHAC_NGOAI_TRAN, hetGioMs: 60_000 })).byte);
+  const nguon = tam ?? await giaiLinkYoutube(url);
 
   // ffmpeg đọc thẳng từ URL — không tải về đĩa VPS. Một bài 4 phút là
   // 7,7 MB PCM; ghi ra rồi đọc lại chỉ để xoá là ba lần chạm đĩa thừa.
@@ -147,6 +161,7 @@ export async function streamTrackAsPcm(
     }
   } finally {
     ff.kill('SIGKILL');
+    if (tam) await rm(tam, { force: true });
   }
 
   if (!bytes) {
@@ -189,18 +204,23 @@ export function stopMusicOn(deviceId: number): boolean {
 
 // ─── Kho nhạc nạp sẵn (15/11/2026) ─────────────────────────
 // Cả thư viện /music (cả mục REMIX), nhớ 5 phút — dò không dấu trong bộ nhớ thay vì `contains` phân biệt dấu.
-let _kho: { den: number; ds: BaiTrongKho[] } | null = null;
-async function khoNhac(): Promise<BaiTrongKho[]> {
+let _kho: { den: number; ds: Array<BaiTrongKho & { quyen: DongQuyen }> } | null = null;
+async function khoNhac(nguoi: NguoiNghe): Promise<BaiTrongKho[]> {
+  const ds = await khoDay();
+  // Robot của người khác chỉ bật bài có quyền phát bằng tệp — nó không có màn hình để hiện trình phát YouTube.
+  return nguoi.laChu ? ds : ds.filter((b) => b.url.startsWith('kho:') && duocNgheTep(b.quyen, nguoi));
+}
+async function khoDay(): Promise<Array<BaiTrongKho & { quyen: DongQuyen }>> {
   if (_kho && _kho.den > Date.now()) return _kho.ds;
   const rows = await prisma.musicTrack.findMany({
     where: { active: true, OR: [{ audioUrl: { not: null } }, { localPath: { not: null } }] },
-    select: { id: true, title: true, artist: true, audioUrl: true, localPath: true, durationSeconds: true, category: true, language: true },
+    select: { ...CHON_QUYEN, title: true, artist: true, durationSeconds: true, category: true, language: true },
   });
-  const ds: BaiTrongKho[] = [];
+  const ds: Array<BaiTrongKho & { quyen: DongQuyen }> = [];
   for (const r of rows) {
     const n = nguonPhat(r);
-    const url = n?.loai === 'r2' ? `kho:${n.khoa}` : n?.loai === 'youtube' || n?.loai === 'ngoai' ? n.url : n ? absolute(n.duong) : null;
-    if (url) ds.push({ id: r.id, title: r.title, artist: r.artist, url, durationSeconds: r.durationSeconds, category: r.category, language: r.language });
+    const url = n?.loai === 'r2' ? `kho:${n.khoa}` : n?.loai === 'youtube' ? n.url : n?.loai === 'ngoai' ? `ngoai:${n.url}` : n ? absolute(n.duong) : null;
+    if (url) ds.push({ id: r.id, title: r.title, artist: r.artist, url, durationSeconds: r.durationSeconds, category: r.category, language: r.language, quyen: r });
   }
   _kho = { den: Date.now() + 5 * 60_000, ds };
   return ds;
@@ -273,7 +293,7 @@ export async function playMusicOn(
   }
 
   const yc = hieuYeuCau(query);
-  const kho = await khoNhac();
+  const kho = await khoNhac(nguoi);
   let { hang, theo } = dungHangDoi(kho, yc);
 
   // Không có trong thư viện ⇒ đi tìm ngoài YouTube, tải về R2, thêm vào thư viện rồi phát.

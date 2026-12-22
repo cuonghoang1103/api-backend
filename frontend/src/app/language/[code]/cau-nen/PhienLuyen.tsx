@@ -24,6 +24,8 @@ import { doc, CauNghe } from './CauNghe';
 import { Chu } from './Chu';
 import type { Cau } from './kieu';
 import s from './caunen.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chuGiaoDien';
 
 export type MucLuyen = { cau: Cau; kieu: 've' | 'ev' };
 export type CheDo = 'ghep' | 'go' | 'noi';
@@ -52,6 +54,7 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
   /** Nhãn nút cuối (mặc định "Xong"). */
   nhan?: string;
 }) {
+  const tx = CHU[useTranslation().locale];
   const [i, setI] = useState(0);
   const [kq, setKq] = useState<boolean[]>([]);
   const [combo, setCombo] = useState(0);
@@ -72,7 +75,7 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(() => { setDanhSach(ds); setI(0); setKq([]); setCombo(0); }, [khoaDs]);
 
-  if (!danhSach.length) return <div className={s.card}><div className={s.muted}>Không có câu nào ở đây.</div></div>;
+  if (!danhSach.length) return <div className={s.card}><div className={s.muted}>{tx.trong}</div></div>;
 
   const xong = i >= danhSach.length;
   const dung = kq.filter(Boolean).length;
@@ -84,22 +87,21 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img className={s.doneImg} src={`https://media.cuongthai.com/hoc/hinh/${pct >= 80 ? 'trophy' : pct >= 50 ? 'flexed-biceps' : 'seedling'}.webp`} alt="" />
         <div className={s.doneBig}>{dung}/{danhSach.length}</div>
-        <div style={{ fontWeight: 700, fontSize: 18, margin: '4px 0 2px' }}>{pct >= 80 ? 'Tuyệt vời!' : pct >= 50 ? 'Khá lắm — ôn thêm chút nữa' : 'Bắt đầu là khó nhất — làm lại nhé'}</div>
+        <div style={{ fontWeight: 700, fontSize: 18, margin: '4px 0 2px' }}>{pct >= 80 ? tx.tuyet : pct >= 50 ? tx.kha : tx.dauKho}</div>
         <div className={s.muted}>{tieuDe} · {pct}% · +{dung * 10} XP</div>
         {sai.length > 0 && (
           <div style={{ textAlign: 'left', marginTop: 16 }}>
-            <div className={s.qLabel} style={{ marginBottom: 6 }}>Câu cần ôn lại ({sai.length})</div>
+            <div className={s.qLabel} style={{ marginBottom: 6 }}>{tx.cauCanOn(sai.length)}</div>
             {sai.map((c) => <CauNghe key={c.id} en={c.en} vi={c.vi} />)}
           </div>
         )}
         <div className={s.qActions} style={{ justifyContent: 'center' }}>
           {sai.length > 0 && (
             <button type="button" className={s.btnGhost} onClick={() => { setDanhSach(danhSach.filter((_, k) => !kq[k])); setI(0); setKq([]); setLan((x) => x + 1); }}>
-              <RotateCcw size={15} /> Làm lại {sai.length} câu sai
-            </button>
+              <RotateCcw size={15} />{' '}{tx.lamLaiSai(sai.length)}</button>
           )}
-          <button type="button" className={s.btnGhost} onClick={() => { setI(0); setKq([]); setLan((x) => x + 1); }}><RotateCcw size={15} /> Làm lại cả lượt</button>
-          {onXong && <button type="button" className={s.btn} onClick={() => onXong(dung, danhSach.length, sai.map((c) => c.id))}>{nhan ?? 'Xong'} <ArrowRight size={15} /></button>}
+          <button type="button" className={s.btnGhost} onClick={() => { setI(0); setKq([]); setLan((x) => x + 1); }}><RotateCcw size={15} />{' '}{tx.lamLaiCa}</button>
+          {onXong && <button type="button" className={s.btn} onClick={() => onXong(dung, danhSach.length, sai.map((c) => c.id))}>{nhan ?? tx.xong} <ArrowRight size={15} /></button>}
         </div>
       </div>
     );
@@ -115,14 +117,14 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
       </div>
       {epCheDo ? null : m.kieu === 've' ? (
         <div className={s.modeRow}>
-          {choGhep && <button type="button" className={`${s.modeBtn} ${cdThat === 'ghep' ? s.modeBtnOn : ''}`} onClick={() => chonCd('ghep')}><Puzzle size={14} /> Ghép mảnh</button>}
-          <button type="button" className={`${s.modeBtn} ${cdThat === 'go' ? s.modeBtnOn : ''}`} onClick={() => chonCd('go')}><Keyboard size={14} /> Gõ</button>
-          <button type="button" className={`${s.modeBtn} ${cdThat === 'noi' ? s.modeBtnOn : ''}`} onClick={() => chonCd('noi')}><Mic size={14} /> Nói</button>
+          {choGhep && <button type="button" className={`${s.modeBtn} ${cdThat === 'ghep' ? s.modeBtnOn : ''}`} onClick={() => chonCd('ghep')}><Puzzle size={14} />{' '}{tx.ghepManh}</button>}
+          <button type="button" className={`${s.modeBtn} ${cdThat === 'go' ? s.modeBtnOn : ''}`} onClick={() => chonCd('go')}><Keyboard size={14} />{' '}{tx.go}</button>
+          <button type="button" className={`${s.modeBtn} ${cdThat === 'noi' ? s.modeBtnOn : ''}`} onClick={() => chonCd('noi')}><Mic size={14} />{' '}{tx.noi}</button>
         </div>
       ) : (
         <div className={s.modeRow}>
-          <button type="button" className={`${s.modeBtn} ${cdEv === 'nghe' ? s.modeBtnOn : ''}`} onClick={() => chonEv('nghe')}><Ear size={14} /> Nghe (che chữ)</button>
-          <button type="button" className={`${s.modeBtn} ${cdEv === 'doc' ? s.modeBtnOn : ''}`} onClick={() => chonEv('doc')}><BookOpen size={14} /> Đọc</button>
+          <button type="button" className={`${s.modeBtn} ${cdEv === 'nghe' ? s.modeBtnOn : ''}`} onClick={() => chonEv('nghe')}><Ear size={14} />{' '}{tx.ngheChe}</button>
+          <button type="button" className={`${s.modeBtn} ${cdEv === 'doc' ? s.modeBtnOn : ''}`} onClick={() => chonEv('doc')}><BookOpen size={14} />{' '}{tx.docChu}</button>
         </div>
       )}
       {m.kieu === 've'
@@ -134,33 +136,34 @@ export function PhienLuyen({ ds, kho, tieuDe, choGhep = true, onTraLoi, onXong, 
 
 /* ── Nhờ CuongMini xem ── */
 function NutAi({ huong, cau, bai, onKq }: { huong: 'vi-en' | 'en-vi'; cau: Cau; bai: string; onKq: (k: AiKq) => void }) {
+  const tx = CHU[useTranslation().locale];
   const { isAuthenticated } = useLangUser();
   const [busy, setBusy] = useState(false);
   const [kq, setKq] = useState<AiKq | null>(null);
   const [err, setErr] = useState('');
-  if (!isAuthenticated) return <div className={s.muted} style={{ marginTop: 8 }}>🔒 Đăng nhập để nhờ CuongMini xem câu của bạn.</div>;
+  if (!isAuthenticated) return <div className={s.muted} style={{ marginTop: 8 }}>{tx.khachAi}</div>;
   const hoi = async () => {
     setBusy(true); setErr('');
     try {
       const r = await api.post('/ielts/ai/cham-dich', { huong, vi: cau.vi, mau: [cau.en, ...(cau.alt ?? [])], bai, khung: cau.khung }, AI_TIMEOUT);
       const d = r.data?.data as { ketQua: AiKq | null; lyDo?: string };
-      if (d?.ketQua) { setKq(d.ketQua); onKq(d.ketQua); } else setErr(d?.lyDo === 'ai_unavailable' ? 'CuongMini đang tạm nghỉ — thử lại sau.' : 'Chưa xem được, thử lại nhé.');
+      if (d?.ketQua) { setKq(d.ketQua); onKq(d.ketQua); } else setErr(d?.lyDo === 'ai_unavailable' ? tx.aiNghi : tx.aiChua);
     } catch (e) {
       const m = (e as { response?: { data?: { message?: string } } })?.response;
-      setErr(m?.data?.message || 'Không gửi được. Thử lại nhé.');
+      setErr(m?.data?.message || tx.loiGui);
     } finally { setBusy(false); }
   };
   return (
     <>
-      {!kq && <button type="button" className={s.chipBtn} disabled={busy} onClick={hoi} style={{ marginTop: 10 }}><Sparkles size={14} /> {busy ? 'CuongMini đang xem…' : 'Nhờ CuongMini xem câu của mình'}</button>}
+      {!kq && <button type="button" className={s.chipBtn} disabled={busy} onClick={hoi} style={{ marginTop: 10 }}><Sparkles size={14} /> {busy ? tx.aiDang : tx.aiNho}</button>}
       {err && <div className={s.loi} style={{ color: 'var(--lh-bad)' }}>{err}</div>}
       {kq && (
         <div className={s.ai}>
           <div style={{ fontWeight: 800, color: kq.dung ? 'var(--lh-good)' : 'var(--lh-bad)' }}>
-            {kq.dung ? '✓ CuongMini: câu của bạn ĐÚNG — được tính điểm' : '✗ CuongMini: câu này chưa đúng'}
+            {kq.dung ? tx.aiDung : tx.aiSai}
           </div>
           {kq.nhanXet.split('\n').filter(Boolean).map((p, k) => <p key={k}><Chu text={p} /></p>)}
-          {kq.cauSua && <CauNghe en={kq.cauSua} vi="Câu CuongMini sửa cho bạn" />}
+          {kq.cauSua && <CauNghe en={kq.cauSua} vi={tx.aiSua} />}
         </div>
       )}
     </>
@@ -169,6 +172,7 @@ function NutAi({ huong, cau, bai, onKq }: { huong: 'vi-en' | 'en-vi'; cau: Cau; 
 
 /* ── Việt → Anh ── */
 function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTiep: (dung: boolean) => void }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [txt, setTxt] = useState('');
   const [chon, setChon] = useState<number[]>([]);
   const [kq, setKq] = useState<KetQuaCham | null>(null);
@@ -191,7 +195,7 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
   const baiLam = cd === 'ghep' ? chon.map((k) => manh[k]).join(' ') : txt;
   const kiem = (bai = baiLam) => {
     if (!bai.trim()) return;
-    const r = cham(bai, cau);
+    const r = cham(lg, bai, cau);
     setKq(r);
     doc(cau.en);
   };
@@ -200,7 +204,7 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
     toiDaMs: 20_000,
     tuDung: { imMs: 1500 },
     onXong: async (blob, { coTieng }) => {
-      if (!coTieng) { setErr('Chưa nghe thấy bạn nói — bấm micro rồi nói to câu tiếng Anh.'); return; }
+      if (!coTieng) { setErr(tx.chuaNgheNoi); return; }
       setBusy(true); setErr('');
       try {
         // Ưu tiên máy chấm phát âm (mọi tài khoản đã đăng nhập): vừa nghe ra chữ để chấm dịch, vừa có điểm phát âm.
@@ -221,10 +225,10 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
           t = r.data.data?.text ?? '';
         }
         setTxt(t.trim());
-        if (t.trim()) kiem(t.trim()); else setErr('Máy chưa nghe ra chữ nào. Thử nói chậm và rõ hơn.');
+        if (t.trim()) kiem(t.trim()); else setErr(tx.khongRaChu);
       } catch (e) {
         const st = (e as { response?: { status?: number } })?.response?.status;
-        setErr(st === 401 ? 'Đăng nhập để dùng chế độ Nói.' : 'Chưa nghe ra lời nói — thử lại hoặc chuyển sang Gõ.');
+        setErr(st === 401 ? tx.dangNhapNoi : tx.khongRaLoi);
       } finally { setBusy(false); }
     },
   });
@@ -232,18 +236,18 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
   const dung = !!kq && (kq.dung || aiDung);
   return (
     <div className={s.qCard}>
-      <div className={s.qLabel}>Dịch sang tiếng Anh</div>
+      <div className={s.qLabel}>{tx.dichSangAnh}</div>
       <div className={s.qVi}>{cau.vi}</div>
       <span className={s.qKhung}>{cau.khung}</span>
       {cau.goi && !kq && (
         goi ? <div className={s.loi}>💡 <Chu text={cau.goi} /></div>
-          : <button type="button" className={s.chipBtn} style={{ marginLeft: 8 }} onClick={() => setGoi(true)}>💡 Gợi ý từ</button>
+          : <button type="button" className={s.chipBtn} style={{ marginLeft: 8 }} onClick={() => setGoi(true)}>{tx.goiYTu}</button>
       )}
 
       {cd === 'ghep' && (
         <>
           <div className={s.chipsDich}>
-            {chon.length === 0 && <span className={s.muted} style={{ alignSelf: 'center' }}>Chạm các mảnh bên dưới theo đúng thứ tự tiếng Anh…</span>}
+            {chon.length === 0 && <span className={s.muted} style={{ alignSelf: 'center' }}>{tx.chamManh}</span>}
             {chon.map((k, j) => <button key={j} type="button" className={s.chip} disabled={!!kq} onClick={() => setChon(chon.filter((_, x) => x !== j))}>{manh[k]}</button>)}
           </div>
           <div className={s.chips}>
@@ -252,43 +256,43 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
         </>
       )}
       {cd === 'go' && (
-        <input ref={inp} className={s.qInput} value={txt} disabled={!!kq} placeholder="Gõ câu tiếng Anh của bạn…" autoCapitalize="sentences" autoCorrect="off" spellCheck={false}
+        <input ref={inp} className={s.qInput} value={txt} disabled={!!kq} placeholder={tx.goCau} autoCapitalize="sentences" autoCorrect="off" spellCheck={false}
           onChange={(e) => setTxt(e.target.value)} onKeyDown={(e) => { if (e.key === 'Enter') { if (kq) onTiep(dung); else kiem(); } }} />
       )}
       {cd === 'noi' && (
         <div style={{ marginTop: 14 }}>
-          {!isAuthenticated ? <div className={s.muted}>🔒 Đăng nhập để nói câu trả lời (máy chép lời rồi chấm). Hoặc chọn Gõ / Ghép mảnh.</div> : (
+          {!isAuthenticated ? <div className={s.muted}>{tx.khachNoi}</div> : (
             <div className={s.qActions} style={{ marginTop: 0 }}>
               {mic.trangThai === 'ghi'
-                ? <button type="button" className={`${s.btn}`} style={{ background: 'var(--lh-bad)' }} onClick={mic.dung}><Square size={15} /> Xong</button>
-                : <button type="button" className={s.btn} disabled={busy || !!kq || mic.trangThai === 'mo'} onClick={() => { setErr(''); void mic.batDau(); }}><Mic size={16} /> {busy ? 'Đang nghe ra chữ…' : mic.trangThai === 'mo' ? 'Đang mở micro…' : 'Bấm rồi nói câu tiếng Anh'}</button>}
+                ? <button type="button" className={`${s.btn}`} style={{ background: 'var(--lh-bad)' }} onClick={mic.dung}><Square size={15} />{' '}{tx.xong}</button>
+                : <button type="button" className={s.btn} disabled={busy || !!kq || mic.trangThai === 'mo'} onClick={() => { setErr(''); void mic.batDau(); }}><Mic size={16} /> {busy ? tx.dangRaChu : mic.trangThai === 'mo' ? tx.moMic : tx.bamNoi}</button>}
               {mic.trangThai === 'ghi' && <span className={s.meter}><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>}
             </div>
           )}
-          {txt && <div className={s.loi}>Máy nghe ra: “<b>{txt}</b>”{diemPa != null && <> · phát âm <b>{diemPa}</b>/100</>}</div>}
+          {txt && <div className={s.loi}>{tx.mayNgheMo}<b>{txt}</b>”{diemPa != null && <>{' '}{tx.phatAm}{' '}<b>{diemPa}</b>/100</>}</div>}
           {(err || mic.loi) && <div className={s.loi} style={{ color: 'var(--lh-bad)' }}>{err || mic.loi}</div>}
         </div>
       )}
 
       {!kq ? (
         <div className={s.qActions}>
-          {cd !== 'noi' && <button type="button" className={s.btn} disabled={!baiLam.trim()} onClick={() => kiem()}><Check size={16} /> Kiểm tra</button>}
-          <button type="button" className={s.btnGhost} onClick={() => { setKq({ dung: false, gan: cau.en, manh: [], giong: 0, nhanXet: 'Bạn chọn xem đáp án — câu này sẽ quay lại trong phần ôn.' }); doc(cau.en); }}><Eye size={15} /> Không biết — xem đáp án</button>
+          {cd !== 'noi' && <button type="button" className={s.btn} disabled={!baiLam.trim()} onClick={() => kiem()}><Check size={16} />{' '}{tx.kiemTra}</button>}
+          <button type="button" className={s.btnGhost} onClick={() => { setKq({ dung: false, gan: cau.en, manh: [], giong: 0, nhanXet: tx.chonXem, xemDapAn: true }); doc(cau.en); }}><Eye size={15} />{' '}{tx.khongBiet}</button>
         </div>
       ) : (
         <div className={`${s.fb} ${dung ? s.fbGood : s.fbBad}`}>
-          <div className={s.fbHead}>{dung ? <><Check size={18} /> {kq.dung ? 'Chính xác!' : 'Đúng (CuongMini xác nhận)'}</> : <><X size={18} /> Chưa đúng</>}</div>
+          <div className={s.fbHead}>{dung ? <><Check size={18} /> {kq.dung ? tx.chinhXac : tx.dungAi}</> : <><X size={18} />{' '}{tx.chuaDung}</>}</div>
           {!kq.dung && kq.manh.length > 0 && (
-            <div className={s.diff} aria-label="So với câu mẫu">
+            <div className={s.diff} aria-label={tx.soMau}>
               {kq.manh.map((x, k) => <span key={k} className={x.loai === 'ok' ? s.dOk : x.loai === 'thieu' ? s.dThieu : s.dThua}>{x.tu}</span>)}
             </div>
           )}
           {!kq.dung && <div className={s.loi}><Chu text={kq.nhanXet} /></div>}
-          <CauNghe en={kq.dung ? kq.gan : cau.en} vi={kq.dung ? undefined : 'Câu mẫu'} />
-          {cau.alt?.length ? <div className={s.muted}>Cũng đúng: {cau.alt.join(' · ')}</div> : null}
-          {cau.loi && !kq.dung && <div className={s.loi}>⚠️ Lỗi hay gặp: <Chu text={cau.loi} /></div>}
-          {!kq.dung && baiLam.trim() && kq.nhanXet.indexOf('xem đáp án') < 0 && <NutAi huong="vi-en" cau={cau} bai={baiLam} onKq={(k) => setAiDung(k.dung)} />}
-          <div className={s.qActions}><button type="button" className={s.btn} onClick={() => { stopAudio(); onTiep(dung); }}>Tiếp <ArrowRight size={16} /></button></div>
+          <CauNghe en={kq.dung ? kq.gan : cau.en} vi={kq.dung ? undefined : tx.cauMau} />
+          {cau.alt?.length ? <div className={s.muted}>{tx.cungDung(cau.alt.join(' · '))}</div> : null}
+          {cau.loi && !kq.dung && <div className={s.loi}>{tx.loiHayGap}{' '}<Chu text={cau.loi} /></div>}
+          {!kq.dung && baiLam.trim() && !kq.xemDapAn && <NutAi huong="vi-en" cau={cau} bai={baiLam} onKq={(k) => setAiDung(k.dung)} />}
+          <div className={s.qActions}><button type="button" className={s.btn} onClick={() => { stopAudio(); onTiep(dung); }}>{tx.tiepNut}{' '}<ArrowRight size={16} /></button></div>
         </div>
       )}
     </div>
@@ -297,6 +301,7 @@ function CauVE({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDo; onTi
 
 /* ── Anh → Việt ── */
 function CauEV({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDoEV; onTiep: (dung: boolean) => void }) {
+  const tx = CHU[useTranslation().locale];
   const [chonK, setChonK] = useState<number | null>(null);
   const [tuGo, setTuGo] = useState(false);
   const [txt, setTxt] = useState('');
@@ -312,11 +317,11 @@ function CauEV({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDoEV; on
   const anChu = cd === 'nghe' && !daTra && !daHien;
   return (
     <div className={s.qCard}>
-      <div className={s.qLabel}>{cd === 'nghe' ? 'Nghe rồi chọn nghĩa' : 'Đọc rồi chọn nghĩa'}</div>
+      <div className={s.qLabel}>{cd === 'nghe' ? tx.ngheChon : tx.docChon}</div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', margin: '10px 0 4px', flexWrap: 'wrap' }}>
-        <button type="button" className={s.btn} onClick={() => doc(cau.en)}><Volume2 size={17} /> Nghe</button>
-        <button type="button" className={s.btnGhost} onClick={() => doc(cau.en, true)}><Snail size={16} /> Chậm</button>
-        {anChu && <button type="button" className={s.chipBtn} onClick={() => setDaHien(true)}><Eye size={14} /> Hiện chữ</button>}
+        <button type="button" className={s.btn} onClick={() => doc(cau.en)}><Volume2 size={17} />{' '}{tx.nghe}</button>
+        <button type="button" className={s.btnGhost} onClick={() => doc(cau.en, true)}><Snail size={16} />{' '}{tx.cham}</button>
+        {anChu && <button type="button" className={s.chipBtn} onClick={() => setDaHien(true)}><Eye size={14} />{' '}{tx.hienChu}</button>}
       </div>
       <div className={s.qVi} style={anChu ? { filter: 'blur(9px)', userSelect: 'none' } : undefined}>{cau.en}</div>
       {!tuGo ? (
@@ -328,20 +333,20 @@ function CauEV({ cau, kho, cd, onTiep }: { cau: Cau; kho: Cau[]; cd: CheDoEV; on
         </div>
       ) : (
         <>
-          <input className={s.qInput} value={txt} disabled={!!aiKq} onChange={(e) => setTxt(e.target.value)} placeholder="Gõ nghĩa tiếng Việt theo cách bạn hiểu…" />
+          <input className={s.qInput} value={txt} disabled={!!aiKq} onChange={(e) => setTxt(e.target.value)} placeholder={tx.goNghia} />
           {!aiKq && txt.trim() && <NutAi huong="en-vi" cau={cau} bai={txt} onKq={setAiKq} />}
         </>
       )}
       {!daTra && (
         <div className={s.qActions}>
-          <button type="button" className={s.chipBtn} onClick={() => setTuGo((x) => !x)}>{tuGo ? 'Quay lại chọn đáp án' : '✍️ Tự gõ nghĩa (CuongMini chấm)'}</button>
+          <button type="button" className={s.chipBtn} onClick={() => setTuGo((x) => !x)}>{tuGo ? tx.quayLaiChon : tx.tuGoNghia}</button>
         </div>
       )}
       {daTra && (
         <div className={`${s.fb} ${dung ? s.fbGood : s.fbBad}`}>
-          <div className={s.fbHead}>{dung ? <><Check size={18} /> Đúng!</> : <><X size={18} /> Chưa đúng</>}</div>
+          <div className={s.fbHead}>{dung ? <><Check size={18} />{' '}{tx.dungThan}</> : <><X size={18} />{' '}{tx.chuaDung}</>}</div>
           <CauNghe en={cau.en} vi={cau.vi} phu={<span className={s.qKhung}>{cau.khung}</span>} />
-          <div className={s.qActions}><button type="button" className={s.btn} onClick={() => { stopAudio(); onTiep(dung); }}>Tiếp <ArrowRight size={16} /></button></div>
+          <div className={s.qActions}><button type="button" className={s.btn} onClick={() => { stopAudio(); onTiep(dung); }}>{tx.tiepNut}{' '}<ArrowRight size={16} /></button></div>
         </div>
       )}
     </div>

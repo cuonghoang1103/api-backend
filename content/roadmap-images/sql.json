@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/sql/bia-e7196882c0.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/sql/bia-e7196882c0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kho hàng rộng ban ngày có các dãy kệ cao thẳng tắp, xe nâng tay đang dừng trước một ô kệ để lấy đúng một thùng.",
+   "en": "A wide warehouse by day with straight rows of tall shelves, a hand stacker stopped to pull exactly one box."
+  },
+  "chuThich": {
+   "vi": "Kho lớn cỡ nào cũng tìm được nếu biết hỏi đúng dãy, đúng ô. SQL là cách hỏi đó, dùng được ở gần như mọi hệ thống.",
+   "en": "Any warehouse is searchable if you ask for the right row and slot. SQL is how you ask, in nearly every system."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kho hàng rộng ban ngày có các dãy kệ cao thẳng tắp, xe nâng tay đang dừng trước một ô kệ để lấy đúng một thùng.\nVật chính: dãy kệ kho và một thùng được lấy ra. Chỉ một điểm nhấn màu đỏ ở thùng hàng đang được lấy ra.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ddb0d779a2"
+ }
+}

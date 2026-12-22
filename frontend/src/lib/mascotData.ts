@@ -86,6 +86,45 @@ const LINES: Record<MascotId, Record<Emotion, string[]>> = {
   },
 };
 
+/** Bản tiếng Anh, cùng nhóm, cùng số câu (cùng seed ⇒ cùng vị trí câu). */
+const LINES_EN: typeof LINES = {
+  bip: {
+    happy: ["Let's keep going! 🐼", 'What shall we learn today?', "I'm ready!", "Let's start!"],
+    cheer: ['Wonderful! 🎉', 'You nailed it!', 'Spot on!', 'Yes, that is right!'],
+    think: ['Let me think…', 'A bit tricky, right?', 'Take your time.'],
+    sad: ['No worries, try again!', 'So close!', 'One mistake helps you remember!', 'Chin up, we go again!'],
+    wow: ['Right the first time! 😲', 'Wow, you remember fast!', 'I can hardly believe it!'],
+  },
+  sensei: {
+    happy: ["Let's begin the lesson.", 'Are you ready?', 'Slow and steady.'],
+    cheer: ['Very good! Clear progress.', 'Correct. Keep it in mind.', 'Nicely done!'],
+    think: ['Look closely at the radical.', 'Hint: break the character into parts.', 'Read it once more.', 'Watch the stroke order.'],
+    sad: ['This one trips everybody up.', 'Once more, slowly.', 'If something is unclear, ask me.'],
+    wow: ['Oh, impressive!', 'Faster than I expected.'],
+  },
+  zippy: {
+    happy: ["Let's goooo! ⚡", 'Come on, game time!', 'Fully charged! 🔋'],
+    cheer: ['TOP OF THE TOP! 🔥', 'Unstoppable!', 'On fire! ⚡', 'You are so cool!'],
+    think: ['Think fast! 💨', 'Almost there, come on!'],
+    sad: ['Hey, up you get!', "You'll win the next one!", 'Keep going, so close!'],
+    wow: ['WOOOO! 🤯', 'What?! That was amazing!'],
+  },
+  grumpy: {
+    happy: ['Zzz… oh, you are back?', 'Yawn… more studying?', 'I dozed off… 😴'],
+    cheer: ['Oh… nice one. Zzz…', 'Yeah, good… back to sleep.'],
+    think: ["Zzz… think, I'll wait…", 'Nap first, think later?'],
+    sad: ['Take a little break… Zzz', 'Too much studying is tiring.'],
+    wow: ["Oh?! Now I'm awake! 😳"],
+  },
+  sage: {
+    happy: ['A long journey begins with one step.', 'A little every day is enough.'],
+    cheer: ['Excellent! I am proud of you. 👑', 'You have reached a new height! ⭐', 'Your practice has paid off!'],
+    think: ['Patience. Hard words are the memorable ones.', 'Think it over, and it will come.'],
+    sad: ['Stumbling is part of the way.', 'The best have missed this one too.'],
+    wow: ['Few people can do that! ✨'],
+  },
+};
+
 /** Contexts that always want the same mascot, because only that one fits. */
 const CAST: Record<Context, { mascot: MascotId; emotion: Emotion }> = {
   welcome: { mascot: 'bip', emotion: 'happy' },
@@ -122,8 +161,9 @@ function hash(s: string): number {
  * random, which is fine for one-shot reactions but must not be called during
  * render of a component that re-renders — the text would flicker.
  */
-export function getLine(mascot: MascotId, emotion: Emotion, seed?: string | number): string {
-  const bank = LINES[mascot]?.[emotion] ?? LINES[mascot]?.happy ?? LINES.bip.happy;
+export function getLine(mascot: MascotId, emotion: Emotion, seed?: string | number, nn: 'vi' | 'en' = 'vi'): string {
+  const kho = nn === 'en' ? LINES_EN : LINES;
+  const bank = kho[mascot]?.[emotion] ?? kho[mascot]?.happy ?? kho.bip.happy;
   if (!bank.length) return '';
   const i = seed === undefined
     ? Math.floor(Math.random() * bank.length)
@@ -141,7 +181,10 @@ export function getMascotImage(mascot: MascotId, emotion: Emotion = 'happy'): st
   return `/mascots/${special ?? mascot}.png`;
 }
 
-export function mascotName(mascot: MascotId): string {
+const TEN_EN: Partial<Record<MascotId, string>> = { bip: 'Bip', grumpy: 'Sleepy Bear' };
+
+export function mascotName(mascot: MascotId, nn: 'vi' | 'en' = 'vi'): string {
+  if (nn === 'en' && TEN_EN[mascot]) return TEN_EN[mascot];
   return MASCOTS[mascot]?.name ?? MASCOTS.bip.name;
 }
 

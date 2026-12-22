@@ -110,6 +110,12 @@ export function DuAnKhoaV2({
             </div>
 
             {tien && tien.moc.length > 0 && (
+              // KH-18: các mốc (có khoá 17 mốc) gập trong một dòng để "Nội dung khoá học" không bị đẩy xuống sâu.
+              <details className="group border-t border-ct-border">
+              <summary className="ct-focus flex min-h-11 cursor-pointer list-none items-center justify-between gap-3 px-4 text-ct-sm font-medium text-ct-text hover:bg-ct-surface-2">
+                <span>{nn === 'en' ? `See all ${tien.moc.length} milestones` : `Xem ${tien.moc.length} mốc của dự án`}</span>
+                <ChevronRight size={16} aria-hidden="true" className="shrink-0 text-ct-text-3 transition-transform group-open:rotate-90 motion-reduce:transition-none" />
+              </summary>
               <ol className="divide-y divide-ct-border border-t border-ct-border">
                 {tien.moc.map((m) => {
                   const tenMoc = giaiMa(pickLang(m.ten, locale));
@@ -169,6 +175,7 @@ export function DuAnKhoaV2({
                   );
                 })}
               </ol>
+              </details>
             )}
           </div>
 

@@ -45,6 +45,7 @@ import { prisma } from '../config/database.js';
 import { config } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
+import { sachChu } from './nhac/chuBai.js';
 import { nguonPhat, type NguonPhat } from './nhac/nguonPhat.js';
 
 // ─── Types ────────────────────────────────────────────────────
@@ -744,6 +745,9 @@ export class MusicService {
     durationSeconds?: number;
     fileSize?: number;
     category?: string;
+    nguoiThemId?: number;
+    lufs?: number;
+    dinhDb?: number;
   }): Promise<unknown> {
     // Validate the audio reference. Two cases:
     //   1. R2 bucket key — e.g. "audio/songs/1234-abcd.mp3". No
@@ -786,8 +790,12 @@ export class MusicService {
 
     return prisma.musicTrack.create({
       data: {
-        title: data.title,
-        artist: data.artist,
+        // Giải mã `&amp;`, `&#39;` ngay lúc nhận (MUS-05) — mọi đường thêm bài đều qua đây.
+        title: sachChu(data.title) || 'Không tên',
+        artist: sachChu(data.artist) || 'Không rõ',
+        nguoiThemId: data.nguoiThemId,
+        lufs: data.lufs,
+        dinhDb: data.dinhDb,
         localPath: data.localPath,
         // Derive audioUrl from localPath when not explicitly
         // provided. The frontend player only reads audioUrl, so
@@ -878,12 +886,14 @@ export class MusicService {
     coverUrl?: string | null,
     /** Link YouTube gốc — cất vào `publicId` (cột bỏ trống với nhạc) để `goBanR2` trả bài về YouTube được. */
     youtubeUrl?: string | null,
+    am?: { lufs: number; dinhDb: number } | null,
   ): Promise<unknown> {
     await prisma.musicTrack.update({
       where: { id },
       data: {
         localPath: key,
         audioUrl: null,
+        ...(am ? { lufs: am.lufs, dinhDb: am.dinhDb } : {}),
         ...(youtubeUrl && /youtube\.com|youtu\.be/.test(youtubeUrl) ? { publicId: youtubeUrl } : {}),
         fileSize: BigInt(Math.max(0, Math.floor(size))),
         // Only overwrite the cover when we successfully copied it to R2;

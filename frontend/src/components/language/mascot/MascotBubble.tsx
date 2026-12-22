@@ -10,6 +10,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { useReducedMotion } from 'framer-motion';
+import { useTieng } from '@/app/language/chu/chung';
 import { getLine, MASCOTS, type Emotion, type MascotId } from '@/lib/mascotData';
 
 const MS_PER_CHAR = 26;
@@ -29,6 +30,7 @@ export function MascotBubble({
   text?: string;
   className?: string;
 }) {
+  const nn = useTieng();
   const reduce = useReducedMotion();
   const [shown, setShown] = useState('');
   // The line is chosen in an effect, not during render: getLine() without a seed
@@ -38,8 +40,8 @@ export function MascotBubble({
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    setLine(text ?? getLine(character, emotion, seed));
-  }, [character, emotion, seed, text]);
+    setLine(text ?? getLine(character, emotion, seed, nn));
+  }, [character, emotion, seed, text, nn]);
 
   useEffect(() => {
     if (!line) { setShown(''); return; }

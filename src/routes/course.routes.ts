@@ -3,11 +3,11 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
-import { randomBytes } from 'crypto';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { askCourseTutor, streamCourseTutor } from '../services/courseTutor.service.js';
+import { capNeuDu } from '../services/chungNhan/dichVu.js';
 import { batDauQuiz, duocXemDapAnTheoBai, nopQuiz } from '../services/course/nopQuiz.js';
 import { chuanTrack, docDoanHoi } from '../services/video/phuDeRieng.js';
 import { docSlideHoi } from '../services/courseTutor.context.js';
@@ -28,6 +28,8 @@ import {
   RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
+import { toMauBai } from '../services/course/toMau/index.js';
+import { dongBoTheoBai } from '../services/course/xemTruoc/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
@@ -1050,7 +1052,7 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
             },
           },
         },
-        lessonProgress: { select: { lessonId: true, isCompleted: true, updatedAt: true } },
+        lessonProgress: { select: { lessonId: true, isCompleted: true, updatedAt: true, lastPositionSeconds: true } },
         certificate: { select: { id: true, certificateNumber: true } },
       },
       orderBy: { enrolledAt: 'desc' },
@@ -1082,6 +1084,7 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
         lastLessonId: lastLesson?.id,
         lastLessonSlug: lastLesson?.slug,
         lastLessonTitle: lastLesson?.title,
+        lastPositionSeconds: lastLesson && !lastProgress?.isCompleted ? lastProgress?.lastPositionSeconds : undefined,
         lastAccessedAt: lastProgress?.updatedAt,
         certificateId: enrollment.certificate?.id,
         certificateNumber: enrollment.certificate?.certificateNumber,
@@ -1476,6 +1479,7 @@ router.post('/lessons', authenticate, requireAdmin('ROLE_ADMIN'), async (req, re
 
     const courseId = (await prisma.courseSection.findUnique({ where: { id: sectionId }, select: { courseId: true } }))?.courseId;
     if (courseId) await syncCourseStats(courseId);
+    void dongBoTheoBai(sectionId); // xem trước của bài: chạy nền, hỏng không ảnh hưởng việc lưu
 
     res.status(201).json({ success: true, data: {
       ...created,
@@ -1558,6 +1562,7 @@ router.put('/lessons/:id', authenticate, requireAdmin('ROLE_ADMIN'), async (req,
 
     const courseId = (await prisma.courseSection.findUnique({ where: { id: updated.sectionId }, select: { courseId: true } }))?.courseId;
     if (courseId) await syncCourseStats(courseId);
+    if (req.body.content !== undefined || req.body.title !== undefined) void dongBoTheoBai(updated.sectionId);
 
     const refreshed = await prisma.lesson.findUnique({
       where: { id },
@@ -1669,6 +1674,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
     const quyen = await quyenXemBai(req.userId, { id: lesson.id, courseId, isPublished: lesson.isPublished });
     if (!lesson.isPublished && !quyen.laAdmin) throw new AppError('Lesson not found', 404);
     if (!quyen.xem) throw loiBaiKhoa(req.userId);
+    const coMau = String(req.query.mau || '') === '1';
 
     res.json({
       success: true,
@@ -1678,7 +1684,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
         sourceCodeUrl: lesson.details?.sourceCodeUrl,
         // Ghi chú giảng dạy KHÔNG nằm trong phần học thử — như serializeCourse và /curriculum.
-        teachingNotes: quyen.day ? lesson.details?.teachingNotes : undefined,
+        teachingNotes: quyen.day ? (coMau ? await toMauBai(lesson.details?.teachingNotes) : lesson.details?.teachingNotes) : undefined,
         quizData: lesson.details?.quizData,
         // For a private DIRECT video this returns a short-lived signed
         // GET URL the browser can stream; for YouTube/embed/external it
@@ -1691,7 +1697,9 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
         // Lesson body text is paid content too. Even a free
         // preview gets the marketing copy via description, but
         // `content` (the full article) is gated.
-        content: lesson.content,
+        // ?mau=1 (trang học): lệnh, log, mã đã tô sẵn ở máy chủ. Chỉ là lớp trình bày — màn soạn của admin và app cũ không
+        // gửi tham số này nên luôn nhận bản gốc, không có đường nào để thẻ màu quay ngược vào CSDL.
+        content: coMau ? await toMauBai(lesson.content) : lesson.content,
         documents: lesson.documents.map(serializeDocument),
         assignments: lesson.assignments.map((assignment) => ({
           ...assignment,
@@ -2267,6 +2275,11 @@ router.post('/:id/enroll', authenticate, async (req, res: Response<ApiResponse>,
   } catch (error) { next(error); }
 });
 
+/** Cấp chứng nhận nếu đã đủ; hỏng thì chỉ ghi log. */
+async function capTo(req: Request, courseId: number): Promise<string | null> {
+  try { return await capNeuDu(req.userId!, courseId, req.cookies?.locale === 'en' ? 'en' : 'vi'); } catch (e) { logger.warn('chứng nhận: cấp tờ hỏng', { courseId, userId: req.userId, error: (e as Error).message }); return null; }
+}
+
 router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const courseId = parseInt(req.params.id);
@@ -2355,39 +2368,9 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
       },
     });
 
-    // Issue a certificate the moment the student reaches 100%. Idempotent:
-    // one certificate per (user, course). We swallow a unique-constraint
-    // race (two lessons finishing near-simultaneously) so it never 500s.
-    let certificateNumber: string | undefined;
-    if (isCourseComplete) {
-      const existingCert = await prisma.certificate.findUnique({
-        where: { userId_courseId: { userId: req.userId!, courseId } },
-        select: { certificateNumber: true },
-      });
-      if (existingCert) {
-        certificateNumber = existingCert.certificateNumber;
-      } else {
-        certificateNumber = `CUONGTHAI-${new Date().getFullYear()}-${randomBytes(5).toString('hex').toUpperCase()}`;
-        try {
-          await prisma.certificate.create({
-            data: {
-              userId: req.userId!,
-              courseId,
-              enrollmentId: enrollment.id,
-              certificateNumber,
-              issuedAt: new Date(),
-            },
-          });
-        } catch {
-          // Lost a race — read back whatever landed.
-          const c = await prisma.certificate.findUnique({
-            where: { userId_courseId: { userId: req.userId!, courseId } },
-            select: { certificateNumber: true },
-          });
-          certificateNumber = c?.certificateNumber;
-        }
-      }
-    }
+    // Chứng nhận: máy chủ tự tính lại đủ điều kiện (đủ bài VÀ quiz từng chương từ 80%), không tin "đã xong" ở lời gọi này.
+    // Lỗi khi cấp không được làm hỏng việc lưu tiến độ; lần đánh dấu hoặc lần nộp quiz sau sẽ cấp lại.
+    const certificateNumber = isCompleted ? (await capTo(req, courseId)) ?? undefined : undefined;
 
     res.json({ success: true, data: { ...progress, isCourseComplete, certificateNumber } });
   } catch (error) { next(error); }
@@ -3255,7 +3238,10 @@ router.post('/lessons/:id(\\d+)/quiz/start', authenticate, gioiHanQuiz, async (r
 router.post('/lessons/:id(\\d+)/quiz/submit', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
-    res.json({ success: true, data: await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers) });
+    const kq = await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers);
+    // Quiz có thể là phần cuối cùng còn thiếu của chứng nhận.
+    const bai = await prisma.lesson.findUnique({ where: { id: Number(req.params.id) }, select: { section: { select: { courseId: true } } } });
+    res.json({ success: true, data: { ...kq, certificateNumber: (bai && await capTo(req, bai.section.courseId)) ?? undefined } });
   } catch (e) { next(e); }
 });
 

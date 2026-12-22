@@ -14,22 +14,29 @@ import { languageApi, notebookApi, type KanaTip, type KanaConfusable } from '@/l
 import { HanziWriterBox, type HanziWriterHandle } from '@/components/language/hanzi/HanziWriterBox';
 import { usePro } from '@/hooks/usePro';
 import { useRef } from 'react';
+import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
-function tipToMarkdown(t: KanaTip): string {
-  const lines = [`## ${t.char}${t.romaji ? ` (${t.romaji})` : ''}`, '', `**Mẹo nhớ:** ${t.mnemonic}`];
-  if (t.strokeTip) lines.push('', `**Thứ tự nét:** ${t.strokeTip}`);
+type Tx = (typeof CHU_CHU_CAI)['vi'];
+
+function tipToMarkdown(tx: Tx, t: KanaTip): string {
+  const lines = [`## ${t.char}${t.romaji ? ` (${t.romaji})` : ''}`, '', tx.mdMeoNho(t.mnemonic)];
+  if (t.strokeTip) lines.push('', tx.mdThuTuNet(t.strokeTip));
   if (t.confusable.length) {
-    lines.push('', '**Dễ nhầm với:**');
+    lines.push('', tx.mdDeNham);
     for (const c of t.confusable) lines.push(`- ${c.char}${c.romaji ? ` (${c.romaji})` : ''} — ${c.how}`);
   }
   if (t.examples.length) {
-    lines.push('', '**Từ ví dụ:**');
+    lines.push('', tx.mdTuViDu);
     for (const e of t.examples) lines.push(`- ${e.word} (${e.reading}) — ${e.meaningVi}`);
   }
   return lines.join('\n');
 }
 
 export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: string | null; code: string }) {
+  const tx = useChu(CHU_CHU_CAI);
+  const nt = useTieng();
   const { isPro } = usePro();
   const [writing, setWriting] = useState(false);
   const [outline, setOutline] = useState(true);
@@ -50,44 +57,42 @@ export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: 
   }, [char]);
 
   const askTip = useCallback(async () => {
-    if (!isPro) { toast.info('Mẹo nhớ AI dành cho tài khoản Pro — nâng cấp tại /pro nhé.'); return; }
+    if (!isPro) { toast.info(tx.meoPro); return; }
     setTipLoading(true);
     try {
       const r = await languageApi.kanaTip({ char, romaji: romaji ?? undefined });
       setTip(r.data.data ?? null);
     } catch (e) {
-      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Không lấy được mẹo nhớ, thử lại nhé.');
+      toast.error(loiMayChu(e, nt, tx.loiMeo));
     } finally {
       setTipLoading(false);
     }
-  }, [char, romaji, isPro]);
+  }, [char, romaji, isPro, nt, tx]);
 
   const save = useCallback(async () => {
     if (!tip) return;
     try {
-      await notebookApi.save({ code, title: `Kana ${tip.char}${tip.romaji ? ` (${tip.romaji})` : ''}`, kind: 'vocab', body: tipToMarkdown(tip) });
+      await notebookApi.save({ code, title: `Kana ${tip.char}${tip.romaji ? ` (${tip.romaji})` : ''}`, kind: 'vocab', body: tipToMarkdown(tx, tip) });
       setSaved(true);
-      toast.success('Đã lưu vào sổ tay');
+      toast.success(tx.daLuuSoTay);
     } catch {
-      toast.error('Không lưu được, thử lại nhé.');
+      toast.error(tx.loiLuu);
     }
-  }, [tip, code]);
+  }, [tip, code, tx]);
 
   return (
     <div className="mt-4 space-y-3 text-left">
       {/* ── Known confusables. Free, instant, and the highest-value thing here. ── */}
       {confusable.length > 0 && (
-        <div className="rounded-xl bg-neon-orange/10 p-3 ring-1 ring-neon-orange/25">
-          <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-neon-orange">
-            <AlertTriangle size={13} /> Dễ nhầm với
-          </p>
+        <div className="rounded-xl bg-ao-cam/10 p-3 ring-1 ring-ao-cam/25">
+          <p className="mb-2 flex items-center gap-1.5 text-xs font-bold uppercase tracking-wide text-ao-cam">
+            <AlertTriangle size={13} /> {tx.deNham}</p>
           <ul className="space-y-2">
             {confusable.map((c) => (
               <li key={c.char} className="flex gap-2.5">
                 <span className="shrink-0 font-heading text-2xl font-bold leading-none text-text-primary">{c.char}</span>
                 <span className="min-w-0 text-xs leading-relaxed text-text-secondary">
-                  {c.romaji && <span className="font-semibold text-neon-orange">{c.romaji} — </span>}
+                  {c.romaji && <span className="font-semibold text-ao-cam">{c.romaji} — </span>}
                   {c.how}
                 </span>
               </li>
@@ -101,19 +106,17 @@ export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: 
           type="button"
           onClick={() => setWriting((v) => !v)}
           className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-sm font-semibold ring-1 transition ${
-            writing ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
+            writing ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
           }`}
         >
-          <PenTool size={15} /> Luyện viết
-        </button>
+          <PenTool size={15} /> {tx.luyenViet}</button>
         <button
           type="button"
           onClick={() => void askTip()}
           disabled={tipLoading}
-          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-neon-gradient px-3 py-2 text-sm font-semibold text-white transition hover:opacity-95 disabled:opacity-60"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl bg-ao-nhan px-3 py-2 text-sm font-semibold text-ao-tren transition hover:opacity-95 disabled:opacity-60"
         >
-          {tipLoading ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
-          Mẹo nhớ AI{!isPro && ' 🔒'}
+          {tipLoading ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}{tx.meoAi}{!isPro && ' 🔒'}
         </button>
       </div>
 
@@ -144,15 +147,14 @@ export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: 
                   onClick={() => setOutline((v) => !v)}
                   className="rounded-full px-3 py-1 text-xs font-semibold text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-text-primary"
                 >
-                  {outline ? 'Ẩn nét mẫu' : 'Hiện nét mẫu'}
+                  {outline ? tx.anNetMau : tx.hienNetMau}
                 </button>
                 <button
                   type="button"
                   onClick={() => writer.current?.animate()}
                   className="inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-semibold text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-text-primary"
                 >
-                  <RotateCcw size={12} /> Xem lại nét
-                </button>
+                  <RotateCcw size={12} /> {tx.xemLaiNet}</button>
               </div>
             </div>
           </motion.div>
@@ -164,14 +166,15 @@ export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: 
           <motion.div
             initial={{ opacity: 0, y: 6 }}
             animate={{ opacity: 1, y: 0 }}
-            className="space-y-2 rounded-xl bg-neon-violet/10 p-3 ring-1 ring-neon-violet/25"
+            className="space-y-2 rounded-xl bg-ao-nhan/10 p-3 ring-1 ring-ao-nhan/25"
           >
+            <GhiChuTiengViet chu={tip.mnemonic} className="text-xs text-text-muted" />
             <p className="text-sm leading-relaxed text-text-primary">
-              <span className="font-bold text-neon-violet">Mẹo nhớ: </span>{tip.mnemonic}
+              <span className="font-bold text-ao-nhan">{tx.meoNho}{' '}</span>{tip.mnemonic}
             </p>
             {tip.strokeTip && (
               <p className="text-xs leading-relaxed text-text-secondary">
-                <span className="font-semibold">Nét: </span>{tip.strokeTip}
+                <span className="font-semibold">{tx.net}{' '}</span>{tip.strokeTip}
               </p>
             )}
             {tip.examples.length > 0 && (
@@ -179,7 +182,7 @@ export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: 
                 {tip.examples.map((e) => (
                   <li key={e.word} className="text-xs text-text-secondary">
                     <span className="font-heading text-sm font-bold text-text-primary">{e.word}</span>
-                    {e.reading && <span className="text-neon-cyan"> ({e.reading})</span>} — {e.meaningVi}
+                    {e.reading && <span className="text-ao-phu"> ({e.reading})</span>} — {e.meaningVi}
                   </li>
                 ))}
               </ul>
@@ -190,7 +193,7 @@ export function KanaStudyPanel({ char, romaji, code }: { char: string; romaji?: 
               disabled={saved}
               className="inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[var(--bg-surface)] px-3 py-2 text-xs font-semibold text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-text-primary disabled:opacity-60"
             >
-              {saved ? <><Check size={13} /> Đã lưu vào sổ tay</> : <><BookmarkPlus size={13} /> Lưu vào sổ tay</>}
+              {saved ? <><Check size={13} /> {tx.daLuuSoTay}</> : <><BookmarkPlus size={13} /> {tx.luuSoTay}</>}
             </button>
           </motion.div>
         )}

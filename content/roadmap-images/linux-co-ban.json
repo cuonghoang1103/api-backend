@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/linux-co-ban/bia-8db4c545ee.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/linux-co-ban/bia-8db4c545ee-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khoang lái mở của một chiếc máy kéo cũ giữa cánh đồng buổi sớm, các cần gạt kim loại trơn xếp hàng cạnh vô lăng, ghế ngồi đã sờn.",
+   "en": "The open cab of an old tractor in a field at early morning, plain metal levers in a row beside the wheel and a worn seat."
+  },
+  "chuThich": {
+   "vi": "Không có nút tự động, mỗi cần gạt làm đúng một việc và bạn quyết định hết. Dòng lệnh Linux cho bạn quyền điều khiển trực tiếp như vậy.",
+   "en": "No automatic button, each lever does one job and you decide everything. The Linux command line gives you that same direct control."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khoang lái mở của một chiếc máy kéo cũ giữa cánh đồng buổi sớm, các cần gạt kim loại trơn xếp hàng cạnh vô lăng, ghế ngồi đã sờn.\nVật chính: hàng cần gạt cạnh vô lăng. Chỉ một điểm nhấn màu đỏ ở núm của một cần gạt.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ff3e4f058f"
+ }
+}

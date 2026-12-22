@@ -73,6 +73,8 @@ export type StorageCategory =
   | 'audio/songs'
   | 'nhac-rieng'
   | 'audio/notifications'
+  // Tiếng của tập podcast tự viết (Không gian): riêng tư, chỉ trả link ký có hạn.
+  | 'audio/podcast'
   | 'video'
   | 'videos/lesson'
   | 'documents/lesson'

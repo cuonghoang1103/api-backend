@@ -1,0 +1,360 @@
+{
+ "_": {
+  "ten": "OpenClaw",
+  "moTa": "A self-hosted, open source (MIT) AI assistant platform that runs coding agents such as Claude Code around the clock and connects to WhatsApp, Telegram, Discord and iMessage. Covers architecture, installation (Docker/K8s/VPS), the Gateway, model providers, channels, tools, skills, automation and security."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Cài đặt & nền tảng": {
+   "ten": "Installation & Setup",
+   "tenNgan": "Installation & Setup"
+  },
+  "Gateway (lõi luôn chạy)": {
+   "ten": "Gateway (the Always-on Core)",
+   "tenNgan": "Gateway"
+  },
+  "Model providers": {
+   "ten": "Model Providers",
+   "tenNgan": "Model Providers"
+  },
+  "Channels (nhắn tin)": {
+   "ten": "Channels (Messaging)",
+   "tenNgan": "Channels"
+  },
+  "Web, Nodes & thiết bị": {
+   "ten": "Web, Nodes & Devices",
+   "tenNgan": "Web, Nodes & Devices"
+  },
+  "Tools (năng lực agent)": {
+   "ten": "Tools (Agent Capabilities)",
+   "tenNgan": "Tools"
+  },
+  "Skills & ClawHub": {
+   "ten": "Skills & ClawHub",
+   "tenNgan": "Skills & ClawHub"
+  },
+  "Tự động hoá (24/7)": {
+   "ten": "Automation (24/7)",
+   "tenNgan": "Automation"
+  },
+  "CLI & bảo mật": {
+   "ten": "CLI & Security",
+   "tenNgan": "CLI & Security"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục": {
+   "ten": "Next Steps",
+   "tenNgan": "Next Steps"
+  }
+ },
+ "Nền tảng › OpenClaw là gì": {
+  "ten": "What OpenClaw Is",
+  "moTa": "A self-hosted personal AI assistant: you run the agent on your own infrastructure and keep full control of your data and costs."
+ },
+ "Nền tảng › Vì sao tự-host": {
+  "ten": "Why Self-Host",
+  "moTa": "You do not depend on a SaaS: your data stays on your machine, you can customize deeply, it runs 24/7, and costs follow the API you choose."
+ },
+ "Nền tảng › Kiến trúc: Gateway & Agent": {
+  "ten": "Architecture: Gateway and Agent",
+  "moTa": "The Gateway is always running. It receives a message, starts an agent turn, calls tools, and replies through a channel."
+ },
+ "Nền tảng › Agent Runtime": {
+  "ten": "Agent Runtime",
+  "moTa": "The runtime that executes OpenClaw's agentic loop (read, think, call a tool, repeat)."
+ },
+ "Nền tảng › Multi-agent & delegate": {
+  "ten": "Multi-Agent & Delegate",
+  "moTa": "Several agents work together. The main agent delegates sub-tasks to specialized subagents."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Cài đặt & nền tảng › Getting Started": {
+  "ten": "Getting Started",
+  "moTa": "Install the Gateway, configure it for the first time, and run your first agent. This is the fastest path to a working assistant."
+ },
+ "Cài đặt & nền tảng › Cài bằng Docker": {
+  "ten": "Install with Docker",
+  "moTa": "The recommended way to run it stably and in isolation: containerize the Gateway."
+ },
+ "Cài đặt & nền tảng › Cài bằng Node/Bun": {
+  "ten": "Install with Node/Bun",
+  "moTa": "Run it directly on a JS runtime for development and customization."
+ },
+ "Cài đặt & nền tảng › Cloud & Kubernetes": {
+  "ten": "Cloud & Kubernetes",
+  "moTa": "Deploy to a managed cloud (Railway/Fly/Render) or Kubernetes to run at scale."
+ },
+ "Cài đặt & nền tảng › Chạy trên VPS / Raspberry Pi": {
+  "ten": "Run on a VPS / Raspberry Pi",
+  "moTa": "Self-host 24/7 on a cheap VPS or a Pi at home. Linux, macOS, Windows, Android, and iOS are supported."
+ },
+ "Cài đặt & nền tảng › Thực hành chặng: Cài đặt & nền tảng": {
+  "ten": "Stage Practice: Installation & Setup",
+  "moTa": "You can do the main work of the \"Installation & Setup\" stage on your own."
+ },
+ "Cài đặt & nền tảng › Kiểm tra chặng: Cài đặt & nền tảng": {
+  "ten": "Stage Check: Installation & Setup",
+  "moTa": "You know which parts of \"Installation & Setup\" you have mastered and which to revisit."
+ },
+ "Gateway (lõi luôn chạy) › Gateway là gì": {
+  "ten": "What the Gateway Is",
+  "moTa": "The central process that manages sessions, channels, tools, and agents. It is the heart of OpenClaw."
+ },
+ "Gateway (lõi luôn chạy) › Cấu hình Gateway": {
+  "ten": "Configure the Gateway",
+  "moTa": "Configuration files, environment variables, and customizing agents, channels, and tools."
+ },
+ "Gateway (lõi luôn chạy) › Authentication": {
+  "ten": "Authentication",
+  "moTa": "Authenticate users and devices that access the Gateway securely."
+ },
+ "Gateway (lõi luôn chạy) › Health & doctor": {
+  "ten": "Health & Doctor",
+  "moTa": "Check system health and diagnose configuration problems."
+ },
+ "Gateway (lõi luôn chạy) › Chạy nền & heartbeat": {
+  "ten": "Background Running and Heartbeat",
+  "moTa": "Keep the Gateway alive 24/7 in the background, with a heartbeat mechanism to monitor it."
+ },
+ "Gateway (lõi luôn chạy) › Thực hành chặng: Gateway": {
+  "ten": "Stage Practice: Gateway",
+  "moTa": "You can do the main work of the \"Gateway\" stage on your own."
+ },
+ "Gateway (lõi luôn chạy) › Kiểm tra chặng: Gateway": {
+  "ten": "Stage Check: Gateway",
+  "moTa": "You know which parts of \"Gateway\" you have mastered and which to revisit."
+ },
+ "Model providers › Providers tổng quan": {
+  "ten": "Providers Overview",
+  "moTa": "Plug in several LLM providers, choose a model for each job, and configure failover."
+ },
+ "Model providers › Anthropic (Claude)": {
+  "ten": "Anthropic (Claude)",
+  "moTa": "Use Claude as the agent's brain. It suits a strong coding agent."
+ },
+ "Model providers › OpenAI & Google": {
+  "ten": "OpenAI & Google",
+  "moTa": "Plug in GPT / Gemini and mix several providers for different kinds of work."
+ },
+ "Model providers › Model local (Ollama)": {
+  "ten": "Model Local (Ollama)",
+  "moTa": "Run models offline and privately with Ollama, so no data leaves your machine."
+ },
+ "Model providers › Định tuyến provider (ClawRouter)": {
+  "ten": "Provider Routing (ClawRouter)",
+  "moTa": "Route and fail over between several providers to optimize cost and stability."
+ },
+ "Model providers › Thực hành chặng: Model providers": {
+  "ten": "Stage Practice: Model Providers",
+  "moTa": "You can do the main work of the \"Model Providers\" stage on your own."
+ },
+ "Model providers › Kiểm tra chặng: Model providers": {
+  "ten": "Stage Check: Model Providers",
+  "moTa": "You know which parts of \"Model Providers\" you have mastered and which to revisit."
+ },
+ "Channels (nhắn tin) › Channels tổng quan": {
+  "ten": "Channels Overview",
+  "moTa": "Connect the agent to messaging apps, so you can control it and get replies by chat from anywhere."
+ },
+ "Channels (nhắn tin) › Telegram": {
+  "ten": "Telegram",
+  "moTa": "The most popular and easiest channel to plug in: a Telegram bot controls the agent."
+ },
+ "Channels (nhắn tin) › WhatsApp": {
+  "ten": "WhatsApp",
+  "moTa": "Connect WhatsApp so you can message the assistant like a contact."
+ },
+ "Channels (nhắn tin) › Discord / Slack": {
+  "ten": "Discord / Slack",
+  "moTa": "Bring the agent into a group server as a shared assistant for the whole team."
+ },
+ "Channels (nhắn tin) › iMessage / Signal / SMS": {
+  "ten": "iMessage / Signal / SMS",
+  "moTa": "Private channels and native messaging on your phone."
+ },
+ "Channels (nhắn tin) › Nhóm & phân quyền kênh": {
+  "ten": "Groups and Channel Permissions",
+  "moTa": "Manage who can talk to the agent, broadcast groups, and access groups."
+ },
+ "Channels (nhắn tin) › Thực hành chặng: Channels": {
+  "ten": "Stage Practice: Channels",
+  "moTa": "You can do the main work of the \"Channels\" stage on your own."
+ },
+ "Channels (nhắn tin) › Kiểm tra chặng: Channels": {
+  "ten": "Stage Check: Channels",
+  "moTa": "You know which parts of \"Channels\" you have mastered and which to revisit."
+ },
+ "Web, Nodes & thiết bị › Web Control UI": {
+  "ten": "Web Control UI",
+  "moTa": "A web dashboard to manage the agent and chat with it."
+ },
+ "Web, Nodes & thiết bị › Webchat & TUI": {
+  "ten": "Webchat & TUI",
+  "moTa": "Chat through the web or a terminal interface (TUI) when you need something lightweight."
+ },
+ "Web, Nodes & thiết bị › Nodes (thiết bị)": {
+  "ten": "Nodes (Devices)",
+  "moTa": "Connect a phone or computer as a node, giving the agent ears, eyes, and hands in the real world."
+ },
+ "Web, Nodes & thiết bị › Computer use, camera, voice": {
+  "ten": "Computer Use, Camera, Voice",
+  "moTa": "Control the computer, use the camera, and wake the agent by voice (voicewake)."
+ },
+ "Web, Nodes & thiết bị › Thực hành chặng: Web, Nodes & thiết bị": {
+  "ten": "Stage Practice: Web, Nodes & Devices",
+  "moTa": "You can do the main work of the \"Web, Nodes & Devices\" stage on your own."
+ },
+ "Web, Nodes & thiết bị › Kiểm tra chặng: Web, Nodes & thiết bị": {
+  "ten": "Stage Check: Web, Nodes & Devices",
+  "moTa": "You know which parts of \"Web, Nodes & Devices\" you have mastered and which to revisit."
+ },
+ "Tools (năng lực agent) › Tools tổng quan": {
+  "ten": "Tools Overview",
+  "moTa": "Give the agent tools to do real work: browse the web, run commands, read files, generate images, and more."
+ },
+ "Tools (năng lực agent) › Browser control": {
+  "ten": "Browser Control",
+  "moTa": "Let the agent control a browser to operate real web pages."
+ },
+ "Tools (năng lực agent) › Exec & code execution": {
+  "ten": "Exec & Code Execution",
+  "moTa": "Run shell commands and execute code, with a safe approvals mechanism."
+ },
+ "Tools (năng lực agent) › Web fetch & search": {
+  "ten": "Web Fetch & Search",
+  "moTa": "Fetch web content and search (Brave/Perplexity/Exa, and so on) so the agent has fresh information."
+ },
+ "Tools (năng lực agent) › Subagents & swarm": {
+  "ten": "Subagents & Swarm",
+  "moTa": "Split large work among several subagents running in parallel (a swarm) for speed and coverage."
+ },
+ "Tools (năng lực agent) › Permission modes": {
+  "ten": "Permission Modes",
+  "moTa": "Permission modes: ask first or automatic. They control what the agent does without approval."
+ },
+ "Tools (năng lực agent) › Thực hành chặng: Tools": {
+  "ten": "Stage Practice: Tools",
+  "moTa": "You can do the main work of the \"Tools\" stage on your own."
+ },
+ "Tools (năng lực agent) › Kiểm tra chặng: Tools": {
+  "ten": "Stage Check: Tools",
+  "moTa": "You know which parts of \"Tools\" you have mastered and which to revisit."
+ },
+ "Skills & ClawHub › Skills": {
+  "ten": "Skills",
+  "moTa": "Package specialized abilities (prompt, tools, instructions) so the agent handles a kind of task properly."
+ },
+ "Skills & ClawHub › Tạo skill riêng": {
+  "ten": "Create Your Own Skill",
+  "moTa": "Write a skill for your own process. The skill workshop helps you build it."
+ },
+ "Skills & ClawHub › ClawHub (marketplace)": {
+  "ten": "ClawHub (Marketplace)",
+  "moTa": "A community store of skills and plugins. Install them ready-made to extend capabilities fast."
+ },
+ "Skills & ClawHub › Xuất bản skill lên ClawHub": {
+  "ten": "Publish a Skill to ClawHub",
+  "moTa": "Package and publish your skill for others to use."
+ },
+ "Skills & ClawHub › Thực hành chặng: Skills & ClawHub": {
+  "ten": "Stage Practice: Skills & ClawHub",
+  "moTa": "You can do the main work of the \"Skills & ClawHub\" stage on your own."
+ },
+ "Skills & ClawHub › Kiểm tra chặng: Skills & ClawHub": {
+  "ten": "Stage Check: Skills & ClawHub",
+  "moTa": "You know which parts of \"Skills & ClawHub\" you have mastered and which to revisit."
+ },
+ "Tự động hoá (24/7) › Automation tổng quan": {
+  "ten": "Automation Overview",
+  "moTa": "Let the agent run on a schedule or on events, so it is a proactive assistant instead of one that only answers when asked."
+ },
+ "Tự động hoá (24/7) › Cron jobs (theo lịch)": {
+  "ten": "Cron Jobs (Scheduled)",
+  "moTa": "Run recurring tasks (a morning email summary, reports, and so on)."
+ },
+ "Tự động hoá (24/7) › Hooks & webhooks": {
+  "ten": "Hooks & Webhooks",
+  "moTa": "Trigger the agent on events (internal hooks or external webhooks)."
+ },
+ "Tự động hoá (24/7) › Tasks & TaskFlow": {
+  "ten": "Tasks & TaskFlow",
+  "moTa": "Define multi-step tasks and durable workflows."
+ },
+ "Tự động hoá (24/7) › Standing orders": {
+  "ten": "Standing Orders",
+  "moTa": "Standing instructions (\"always do X when Y\") that the agent follows on its own."
+ },
+ "Tự động hoá (24/7) › Thực hành chặng: Tự động hoá": {
+  "ten": "Stage Practice: Automation",
+  "moTa": "You can do the main work of the \"Automation\" stage on your own."
+ },
+ "Tự động hoá (24/7) › Kiểm tra chặng: Tự động hoá": {
+  "ten": "Stage Check: Automation",
+  "moTa": "You know which parts of \"Automation\" you have mastered and which to revisit."
+ },
+ "CLI & bảo mật › OpenClaw CLI": {
+  "ten": "OpenClaw CLI",
+  "moTa": "Manage everything from the command line: setup, gateway, doctor, skills, secrets."
+ },
+ "CLI & bảo mật › MCP & skills qua CLI": {
+  "ten": "MCP & Skills via the CLI",
+  "moTa": "Plug in MCP servers and manage skills with commands, extending the agent's tools."
+ },
+ "CLI & bảo mật › Bảo mật Gateway": {
+  "ten": "Gateway Security",
+  "moTa": "Limit agent permissions, protect secrets, and control access. This is extremely important when you self-host."
+ },
+ "CLI & bảo mật › Secrets & phân quyền exec": {
+  "ten": "Secrets and Exec Permissions",
+  "moTa": "Manage secret keys, approve exec commands, and set the scope of operator permissions."
+ },
+ "CLI & bảo mật › Remote access an toàn": {
+  "ten": "Secure Remote Access",
+  "moTa": "Reach the Gateway remotely over a private network (Tailscale and so on) safely."
+ },
+ "CLI & bảo mật › Thực hành chặng: CLI & bảo mật": {
+  "ten": "Stage Practice: CLI & Security",
+  "moTa": "You can do the main work of the \"CLI & Security\" stage on your own."
+ },
+ "CLI & bảo mật › Kiểm tra chặng: CLI & bảo mật": {
+  "ten": "Stage Check: CLI & Security",
+  "moTa": "You know which parts of \"CLI & Security\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: một trợ lý tự host chạy ổn hai tuần": {
+  "ten": "Project: A Self-Hosted Assistant That Runs Reliably for Two Weeks",
+  "moTa": "You can run a self-hosted assistant safely for two weeks."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục › Release notes & cập nhật": {
+  "ten": "Release Notes and Updates",
+  "moTa": "Follow new features and breaking changes, and upgrade safely."
+ },
+ "Tiếp tục › Học sâu Claude Code": {
+  "ten": "Learn Claude Code in Depth",
+  "moTa": "OpenClaw often runs Claude Code as its agent. Know Claude Code well to get the most out of it."
+ },
+ "Tiếp tục › Thực hành chặng: Tiếp tục": {
+  "ten": "Stage Practice: Next Steps",
+  "moTa": "You can do the main work of the \"Next Steps\" stage on your own."
+ },
+ "Tiếp tục › Kiểm tra chặng: Tiếp tục": {
+  "ten": "Stage Check: Next Steps",
+  "moTa": "You know which parts of \"Next Steps\" you have mastered and which to revisit."
+ }
+}

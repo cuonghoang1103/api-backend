@@ -29,7 +29,7 @@ import type { Track } from '@/types';
 
 const AUTO_HIDE_DELAY = 5000; // 5 seconds
 
-// Playback speed presets, in display order.
+// Tốc độ phát presets, in display order.
 const SPEED_PRESETS = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2] as const;
 function formatSpeed(r: number): string {
   return r === 1 ? '1×' : `${r}×`;
@@ -118,8 +118,9 @@ function SeekBar({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="relative h-2 flex-1 bg-darkborder rounded-full cursor-pointer group/seek select-none touch-none"
+      className="relative h-2 flex-1 bg-[var(--bg-surface)] rounded-full cursor-pointer group/seek select-none touch-none"
       role="slider"
+      aria-label="Vị trí bài hát"
       aria-valuemin={0}
       aria-valuemax={Math.max(duration, 0)}
       aria-valuenow={Math.floor(displayValue)}
@@ -175,18 +176,18 @@ function QueuePopover({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.98 }}
       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-      className="absolute bottom-full left-0 right-0 mb-2 mx-3 max-w-3xl sm:left-auto sm:right-6 sm:mx-0 bg-darkcard/95 backdrop-blur-md border border-darkborder rounded-2xl shadow-2xl z-[65] overflow-hidden"
+      className="absolute bottom-full left-0 right-0 mb-2 mx-3 max-w-3xl sm:left-auto sm:right-6 sm:mx-0 bg-[var(--bg-card)] backdrop-blur-md border border-[var(--border-color)] rounded-2xl shadow-2xl z-[65] overflow-hidden"
       role="dialog"
-      aria-label="Play queue"
+      aria-label="Hàng đợi"
     >
-      <div className="flex items-center justify-between p-3 border-b border-darkborder">
+      <div className="flex items-center justify-between p-3 border-b border-[var(--border-color)]">
         <div className="flex items-center gap-2">
           <ListMusic className="w-4 h-4 text-neon-violet" />
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-text-primary">
-            Play Queue
+            Hàng đợi
           </span>
           <span className="text-[10px] font-mono text-text-muted">
-            {items.length} {items.length === 1 ? 'track' : 'tracks'}
+            {items.length} bài
           </span>
         </div>
         <div className="flex items-center gap-1">
@@ -198,8 +199,8 @@ function QueuePopover({ onClose }: { onClose: () => void }) {
                 clearManualQueue();
               }}
               className="px-2 py-1 text-[10px] font-mono text-text-muted hover:text-red-400 rounded-lg transition-colors"
-              title="Clear queue"
-              aria-label="Clear queue"
+              title="Xoá hàng đợi"
+              aria-label="Xoá hàng đợi"
             >
               <Trash2 className="w-3.5 h-3.5" />
             </button>
@@ -207,8 +208,8 @@ function QueuePopover({ onClose }: { onClose: () => void }) {
           <button
             onClick={onClose}
             className="p-1 text-text-muted hover:text-text-primary rounded-lg transition-colors"
-            title="Close queue"
-            aria-label="Close queue"
+            title="Đóng hàng đợi"
+            aria-label="Đóng hàng đợi"
           >
             <X className="w-4 h-4" />
           </button>
@@ -219,10 +220,10 @@ function QueuePopover({ onClose }: { onClose: () => void }) {
           <div className="py-8 text-center">
             <ListMusic className="w-8 h-8 mx-auto mb-2 text-text-muted opacity-40" />
             <p className="text-xs font-mono text-text-muted">
-              Queue is empty
+              Hàng đợi trống
             </p>
             <p className="text-[10px] font-mono text-text-muted/70 mt-1">
-              Use &quot;Play next&quot; or &quot;Add to queue&quot; on any track
+              Bấm “Phát tiếp theo” hoặc “Thêm vào hàng đợi” ở một bài.
             </p>
           </div>
         ) : (
@@ -271,12 +272,12 @@ function SortableQueueItem({ track, onRemove }: { track: Track; onRemove: () => 
         {...attributes}
         {...listeners}
         className="p-1 text-text-muted hover:text-text-primary cursor-grab active:cursor-grabbing"
-        title="Drag to reorder"
-        aria-label="Drag handle"
+        title="Kéo để đổi chỗ"
+        aria-label="Kéo để đổi chỗ"
       >
         <GripVertical className="w-3.5 h-3.5" />
       </button>
-      <div className="relative w-8 h-8 rounded-md overflow-hidden shrink-0 bg-darkborder">
+      <div className="relative w-8 h-8 rounded-md overflow-hidden shrink-0 bg-[var(--bg-surface)]">
         {track.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={track.coverImage} alt="" className="w-full h-full object-cover" />
@@ -293,8 +294,8 @@ function SortableQueueItem({ track, onRemove }: { track: Track; onRemove: () => 
       <button
         onClick={onRemove}
         className="p-1 text-text-muted hover:text-red-400 opacity-0 group-hover:opacity-100 transition-opacity"
-        title="Remove from queue"
-        aria-label="Remove from queue"
+        title="Bỏ khỏi hàng đợi"
+        aria-label="Bỏ khỏi hàng đợi"
       >
         <X className="w-3.5 h-3.5" />
       </button>
@@ -333,9 +334,9 @@ function SpeedMenu({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-      className="absolute bottom-full mb-2 right-0 bg-darkcard/95 backdrop-blur-md border border-darkborder rounded-xl shadow-xl z-[65] py-1 min-w-[120px]"
+      className="absolute bottom-full mb-2 right-0 bg-[var(--bg-card)] backdrop-blur-md border border-[var(--border-color)] rounded-xl shadow-xl z-[65] py-1 min-w-[120px]"
       role="menu"
-      aria-label="Playback speed"
+      aria-label="Tốc độ phát"
     >
       {SPEED_PRESETS.map((r) => (
         <button
@@ -413,7 +414,8 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 20, opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] bg-darkbg/95 border-t border-darkborder shadow-2xl"
+      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] border-t shadow-2xl"
+      style={{ background: 'var(--bg-overlay)', borderColor: 'var(--border-color)' }}
     >
       {/* Invisible activity tracker — stopPropagation prevents clicks from
           bubbling to the motion wrapper and accidentally triggering
@@ -455,25 +457,29 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
             <div className="flex items-center gap-3">
               <button
                 onClick={toggleShuffle}
+                aria-label="Trộn bài"
+                aria-pressed={isShuffled}
                 className={`p-1.5 rounded-lg transition-all ${isShuffled ? 'text-neon-violet' : 'text-text-muted hover:text-text-primary'}`}
               >
                 <Shuffle className="w-4 h-4" />
               </button>
-              <button onClick={() => { previous(); onActivity(); }} className="p-1.5 text-text-secondary hover:text-text-primary transition-colors">
+              <button aria-label="Bài trước" onClick={() => { previous(); onActivity(); }} className="p-1.5 text-text-secondary hover:text-text-primary transition-colors">
                 <SkipBack className="w-5 h-5" />
               </button>
               <motion.button
                 whileTap={{ scale: 0.88 }}
+                aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
                 onClick={() => { togglePlay(); onActivity(); }}
                 className="w-10 h-10 bg-gradient-to-r from-neon-indigo to-neon-violet rounded-full flex items-center justify-center text-white shadow-lg shadow-neon-violet/25"
               >
                 {isPlaying ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4 ml-0.5" />}
               </motion.button>
-              <button onClick={() => { next(); onActivity(); }} className="p-1.5 text-text-secondary hover:text-text-primary transition-colors">
+              <button aria-label="Bài sau" onClick={() => { next(); onActivity(); }} className="p-1.5 text-text-secondary hover:text-text-primary transition-colors">
                 <SkipForward className="w-5 h-5" />
               </button>
               <button
                 onClick={cycleRepeat}
+                aria-label={repeatMode === 'one' ? 'Đang lặp một bài' : repeatMode === 'all' ? 'Đang lặp danh sách' : 'Lặp lại'}
                 className={`p-1.5 rounded-lg transition-all ${repeatMode !== 'none' ? 'text-neon-violet' : 'text-text-muted hover:text-text-primary'}`}
               >
                 <RepeatIcon className="w-4 h-4" />
@@ -506,7 +512,7 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
                 // the mute toggle.
                 <span className="text-[10px] text-text-muted whitespace-nowrap">Phím âm lượng máy</span>
               ) : (
-                <div className="relative h-2 flex-1 bg-darkborder rounded-full cursor-pointer group/vol">
+                <div className="relative h-2 flex-1 bg-[var(--bg-surface)] rounded-full cursor-pointer group/vol">
                   <div
                     className="absolute top-0 left-0 h-full bg-neon-violet/70 rounded-full"
                     style={{ width: `${isMuted ? 0 : volume * 100}%` }}
@@ -519,7 +525,7 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
                     }}
                   />
                   <input
-                    type="range" min={0} max={1} step={0.01}
+                    type="range" min={0} max={1} step={0.01} aria-label="Âm lượng"
                     value={isMuted ? 0 : volume}
                     onChange={(e) => { setVolume(parseFloat(e.target.value)); onActivity(); }}
                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
@@ -531,8 +537,8 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
             <button
               onClick={() => { setQueueOpen((v) => !v); setSpeedOpen(false); onActivity(); }}
               className={`relative p-1.5 rounded-lg transition-colors ${queueOpen ? 'text-neon-violet' : 'text-text-muted hover:text-text-primary'}`}
-              title="Play queue"
-              aria-label="Play queue"
+              title="Hàng đợi"
+              aria-label="Hàng đợi"
             >
               <ListMusic className="w-4 h-4" />
               {manualQueueLen > 0 && (
@@ -546,8 +552,8 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
               <button
                 onClick={() => { setSpeedOpen((v) => !v); setQueueOpen(false); onActivity(); }}
                 className={`px-2 py-1 rounded-lg text-[10px] font-mono font-bold transition-colors min-w-[36px] ${speedOpen ? 'text-neon-violet bg-neon-violet/10' : 'text-text-muted hover:text-text-primary'}`}
-                title="Playback speed"
-                aria-label="Playback speed"
+                title="Tốc độ phát"
+                aria-label="Tốc độ phát"
               >
                 {playbackRate === 1 ? '1×' : `${playbackRate}×`}
               </button>
@@ -558,10 +564,10 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
             <div className="text-xs text-text-muted tabular-nums hidden md:block">
               {currentIndex + 1} / {tracks.length}
             </div>
-            <button onClick={onClose} className="text-text-muted hover:text-red-400 transition-colors" title="Close player">
+            <button onClick={onClose} className="text-text-muted hover:text-red-400 transition-colors" title="Đóng thanh phát" aria-label="Đóng thanh phát">
               <X className="w-4 h-4" />
             </button>
-            <button onClick={onCollapse} className="text-text-muted hover:text-text-primary transition-colors" title="Minimize">
+            <button onClick={onCollapse} className="text-text-muted hover:text-text-primary transition-colors" title="Thu gọn" aria-label="Thu gọn">
               <ChevronUp className="w-4 h-4" />
             </button>
           </div>
@@ -598,11 +604,12 @@ function MiniBar({ onExpand, onClose }: { onExpand: () => void; onClose: () => v
       initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 80, opacity: 0 }}
-      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] bg-darkbg/95 border-t border-darkborder/50"
+      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] border-t"
+      style={{ background: 'var(--bg-overlay)', borderColor: 'var(--border-color)' }}
     >
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center gap-3 py-2.5">
-          <button onClick={onExpand} className="relative w-9 h-9 rounded-lg overflow-hidden shadow-md shrink-0">
+          <button aria-label="Mở rộng thanh phát" onClick={onExpand} className="relative w-9 h-9 rounded-lg overflow-hidden shadow-md shrink-0">
             {isSafeCoverUrl(currentTrack.coverImage) && !imgError ? (
               <Image src={currentTrack.coverImage} alt={currentTrack.title} fill className="object-cover" onError={() => setImgError(true)} />
             ) : (
@@ -618,6 +625,7 @@ function MiniBar({ onExpand, onClose }: { onExpand: () => void; onClose: () => v
           </button>
 
           <button
+            aria-label={isPlaying ? 'Tạm dừng' : 'Phát'}
             onClick={togglePlay}
             className="w-8 h-8 bg-gradient-to-r from-neon-indigo to-neon-violet rounded-full flex items-center justify-center text-white shadow-md shrink-0"
           >
@@ -627,7 +635,7 @@ function MiniBar({ onExpand, onClose }: { onExpand: () => void; onClose: () => v
           <button
             onClick={onClose}
             className="text-text-muted hover:text-red-400 transition-colors shrink-0"
-            title="Close player"
+            title="Đóng thanh phát" aria-label="Đóng thanh phát"
           >
             <X className="w-4 h-4" />
           </button>
@@ -706,6 +714,7 @@ export default function GlobalMusicPlayer() {
 
   // Always show player on any page when there's a current track
   if (!currentTrack || tracks.length === 0) return null;
+  if (pathname === '/music/now-playing') return null; // trang này đã đủ nút, thanh nhỏ chỉ che mất hàng âm lượng
   if (hidden) return null;
 
   return (

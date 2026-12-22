@@ -76,7 +76,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b010",
     "ten": "📑 Buổi 10 — 4. Descriptive analytics",
-    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics (buổi 10–1",
+    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -134,7 +134,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b022",
     "ten": "📑 Buổi 22 — 8. Regression for business prediction",
-    "nguon": "Business Data Analytics · FLM 8 · Regression for business predicti",
+    "nguon": "Business Data Analytics · FLM 8",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -171,7 +171,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b049",
     "ten": "📑 Buổi 49 — 17. Linear optimization for business decisions",
-    "nguon": "Business Data Analytics · FLM 17 · Linear optimization for busines",
+    "nguon": "Business Data Analytics · FLM 17",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -309,7 +309,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b019",
     "ten": "📑 Buổi 19 — 7. Data Selection & Indexing Techniques (Pandas II)",
-    "nguon": "Business Computing · FLM 7 · Data Selection & Indexing Techni",
+    "nguon": "Business Computing · FLM 7",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -400,7 +400,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b028",
     "ten": "📑 Buổi 28 — 10. Descriptive Analytics & Aggregation (Pandas V)",
-    "nguon": "Business Computing · FLM 10 · Descriptive Analytics & Aggrega",
+    "nguon": "Business Computing · FLM 10",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -534,7 +534,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b025",
     "ten": "📑 Buổi 25 — 9. Data Quality Management & Wrangling (Pandas IV)",
-    "nguon": "Business Computing · FLM 9 · Data Quality Management & Wrangl",
+    "nguon": "Business Computing · FLM 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -587,7 +587,7 @@
    {
     "href": "/courses/dsp391m-data-science-capstone-project/learn?lessonSlug=dsp391m-2-1-data",
     "ten": "Giai đoạn 2 — Thu thập & hiểu dữ liệu",
-    "nguon": "Data Science - Capstone Project · Phase 2 — Data collection",
+    "nguon": "Data Science - Capstone Project · Phase 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DSP391m"
@@ -616,7 +616,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b025",
     "ten": "📑 Buổi 25 — 9. Data Quality Management & Wrangling (Pandas IV)",
-    "nguon": "Business Computing · FLM 9 · Data Quality Management & Wrangl",
+    "nguon": "Business Computing · FLM 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -1030,7 +1030,7 @@
    {
     "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-flm-b025",
     "ten": "📑 Buổi 25 — 9. Data Quality Management & Wrangling (Pandas IV)",
-    "nguon": "Business Computing · FLM 9 · Data Quality Management & Wrangl",
+    "nguon": "Business Computing · FLM 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BCP201"
@@ -1074,7 +1074,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b005",
     "ten": "📑 Buổi 5 — Chapter 3 Numerical descriptive measure",
-    "nguon": "Applied Statistics for Business · FLM 3 · Chapter 3 Numerical descriptive",
+    "nguon": "Applied Statistics for Business · FLM 3 · Chapter 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1111,7 +1111,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b043",
     "ten": "📑 Buổi 43 — Chapter 13 Simple Linear Regression",
-    "nguon": "Applied Statistics for Business · FLM 12 · Chapter 13 Simple Linear Regres",
+    "nguon": "Applied Statistics for Business · FLM 12 · Chapter 13",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1156,7 +1156,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b029",
     "ten": "📑 Buổi 29 — Chapter 9 Fundamental of hypothesis testing: one-sample tests",
-    "nguon": "Applied Statistics for Business · FLM 9 · Chapter 9 Fundamental of hypothe",
+    "nguon": "Applied Statistics for Business · FLM 9 · Chapter 9",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1193,7 +1193,7 @@
    {
     "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-flm-b039",
     "ten": "📑 Buổi 39 — Chapter 11 Analysis of Variance",
-    "nguon": "Applied Statistics for Business · FLM 11 · Chapter 11 Analysis of Variance",
+    "nguon": "Applied Statistics for Business · FLM 11 · Chapter 11",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "MAS202"
@@ -1238,7 +1238,7 @@
    {
     "href": "/courses/bda201-business-data-analytics/learn?lessonSlug=bda201-flm-b010",
     "ten": "📑 Buổi 10 — 4. Descriptive analytics",
-    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics (buổi 10–1",
+    "nguon": "Business Data Analytics · FLM 4 · Descriptive analytics",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDA201"
@@ -1563,7 +1563,7 @@
   ]
  },
  "Phân tích Thống kê Mô tả › Độ nhọn (Kurtosis)": {
-  "body": "Kurtosis (độ nhọn) cho biết **đuôi** của một phân bố dày hay mỏng so với phân bố chuẩn. Hình dung hai lớp cùng điểm trung bình 7, độ lệch chuẩn bằng nhau: lớp A ai cũng quanh 6–8, lớp B thì phần lớn được 7 nhưng thỉnh thoảng có người 1 điểm hoặc 10 điểm. Hai lớp \"giống nhau\" ở mean và std, nhưng lớp B có kurtosis cao hơn vì xuất hiện nhiều giá trị cực đoan hơn.\n\n### Vì sao cần biết\nMean và độ lệch chuẩn không nói gì về xác suất của các biến cố hiếm. Trong tài chính, vận hành hệ thống hay phát hiện gian lận, chính các giá trị ở đuôi mới gây thiệt hại. Kurtosis cao là dấu hiệu cảnh báo rằng giả định \"dữ liệu gần chuẩn\" (nền tảng của nhiều kiểm định và khoảng tin cậy) có thể sai.\n\n### Ý chính\n- Phân bố chuẩn có kurtosis = 3. Nhiều thư viện báo **excess kurtosis** = kurtosis − 3, nên chuẩn cho giá trị 0. Hãy luôn kiểm tra thư viện bạn dùng báo kiểu nào.\n- Excess kurtosis > 0 (leptokurtic): đuôi dày, đỉnh thường nhọn, nhiều ngoại lai hơn mức chuẩn dự đoán.\n- Excess kurtosis < 0 (platykurtic): đuôi mỏng, phân bố phẳng hơn, ít ngoại lai.\n- Kurtosis là moment bậc 4 chuẩn hoá: lấy trung bình của (x − mean)^4 chia cho std^4. Lũy thừa bốn khiến một vài điểm xa tâm chi phối kết quả.\n- Skewness (độ xiên, moment bậc 3) đo tính **bất đối xứng**; kurtosis đo độ **dày đuôi**. Hai khái niệm khác nhau, thường báo cáo cùng nhau.\n\n```python\nimport numpy as np\nfrom scipy import stats\n\nrng = np.random.default_rng(0)\nchuan = rng.normal(0, 1, 100_000)\ndai_duoi = rng.standard_t(df=5, size=100_000)   # phân bố t: đuôi dày\n\nprint(stats.kurtosis(chuan))      # ~0 (mặc định là excess kurtosis)\nprint(stats.kurtosis(dai_duoi))   # > 0, vài đơn vị\nprint(stats.skew(dai_duoi))       # ~0: đối xứng nhưng đuôi dày\n```\n\n### Lỗi hay gặp\n- Nhầm \"nhọn\" với \"cao\": kurtosis chủ yếu phản ánh đuôi, không phải chiều cao đỉnh.\n- Quên phân biệt kurtosis thường và excess kurtosis khi so sánh với số 3 hoặc 0.\n- Tin vào kurtosis tính từ mẫu nhỏ: một ngoại lai là đủ làm số này nhảy vọt, nên cần xem histogram hoặc boxplot kèm theo.\n\n### Tự kiểm tra\n1. Hai phân bố cùng mean và std, một cái có excess kurtosis 4, một cái −1: cái nào dễ có ngoại lai hơn?\n2. Phân bố đối xứng hoàn toàn có thể có kurtosis cao không?",
+  "body": "Kurtosis (độ nhọn) cho biết **đuôi** của một phân bố dày hay mỏng so với phân bố chuẩn. Hình dung hai lớp cùng điểm trung bình 7, độ lệch chuẩn bằng nhau: lớp A ai cũng quanh 6–8, lớp B thì phần lớn được 7 nhưng thỉnh thoảng có người 1 điểm hoặc 10 điểm. Hai lớp \"giống nhau\" ở mean và std, nhưng lớp B có kurtosis cao hơn vì xuất hiện nhiều giá trị cực đoan hơn.\n\n### Vì sao cần biết\nMean và độ lệch chuẩn không nói gì về xác suất của các biến cố hiếm. Trong tài chính, vận hành hệ thống hay phát hiện gian lận, chính các giá trị ở đuôi mới gây thiệt hại. Kurtosis cao là dấu hiệu cảnh báo rằng giả định \"dữ liệu gần chuẩn\" (nền tảng của nhiều kiểm định và khoảng tin cậy) có thể sai.\n\n### Ý chính\n- Phân bố chuẩn có kurtosis = 3. Nhiều thư viện báo **excess kurtosis** = kurtosis − 3, nên chuẩn cho giá trị 0. Hãy luôn kiểm tra thư viện bạn dùng báo kiểu nào.\n- Excess kurtosis > 0 (leptokurtic): đuôi dày, đỉnh thường nhọn, nhiều ngoại lai hơn mức chuẩn dự đoán.\n- Excess kurtosis < 0 (platykurtic): đuôi mỏng, phân bố phẳng hơn, ít ngoại lai.\n- Kurtosis là moment bậc 4 chuẩn hoá: lấy trung bình của (x − mean)^4 chia cho std^4. Luỹ thừa bốn khiến một vài điểm xa tâm chi phối kết quả.\n- Skewness (độ xiên, moment bậc 3) đo tính **bất đối xứng**; kurtosis đo độ **dày đuôi**. Hai khái niệm khác nhau, thường báo cáo cùng nhau.\n\n```python\nimport numpy as np\nfrom scipy import stats\n\nrng = np.random.default_rng(0)\nchuan = rng.normal(0, 1, 100_000)\ndai_duoi = rng.standard_t(df=5, size=100_000)   # phân bố t: đuôi dày\n\nprint(stats.kurtosis(chuan))      # ~0 (mặc định là excess kurtosis)\nprint(stats.kurtosis(dai_duoi))   # > 0, vài đơn vị\nprint(stats.skew(dai_duoi))       # ~0: đối xứng nhưng đuôi dày\n```\n\n### Lỗi hay gặp\n- Nhầm \"nhọn\" với \"cao\": kurtosis chủ yếu phản ánh đuôi, không phải chiều cao đỉnh.\n- Quên phân biệt kurtosis thường và excess kurtosis khi so sánh với số 3 hoặc 0.\n- Tin vào kurtosis tính từ mẫu nhỏ: một ngoại lai là đủ làm số này nhảy vọt, nên cần xem histogram hoặc boxplot kèm theo.\n\n### Tự kiểm tra\n1. Hai phân bố cùng mean và std, một cái có excess kurtosis 4, một cái −1: cái nào dễ có ngoại lai hơn?\n2. Phân bố đối xứng hoàn toàn có thể có kurtosis cao không?",
   "lessons": [
    {
     "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-3-1-descriptive-distributions",
@@ -2031,7 +2031,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-4-1-clustering",
     "ten": "4.1 — Học không giám sát & gom cụm",
-    "nguon": "Machine Learning · Module 4 — Unsupervised learning",
+    "nguon": "Machine Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2176,7 +2176,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-2-1-regression",
     "ten": "2.1 — Học có giám sát & hồi quy tuyến tính",
-    "nguon": "Machine Learning · Module 2 — Supervised learning: Regressi",
+    "nguon": "Machine Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2200,7 +2200,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
     "ten": "3.1 — Phân loại & độ đo",
-    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2245,7 +2245,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-4-1-clustering",
     "ten": "4.1 — Học không giám sát & gom cụm",
-    "nguon": "Machine Learning · Module 4 — Unsupervised learning",
+    "nguon": "Machine Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2319,7 +2319,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-1-2-features-and-stats",
     "ten": "1.2 — Feature engineering & thống kê suy diễn",
-    "nguon": "Machine Learning · Module 1 — EDA for Machine Learning",
+    "nguon": "Machine Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2348,7 +2348,7 @@
    {
     "href": "/courses/ail303m-machine-learning/learn?lessonSlug=ail303m-3-1-classification",
     "ten": "3.1 — Phân loại & độ đo",
-    "nguon": "Machine Learning · Module 3 — Supervised learning: Classifi",
+    "nguon": "Machine Learning · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "AIL303m"
@@ -2427,7 +2427,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2435,7 +2435,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2506,7 +2506,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2544,7 +2544,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2557,7 +2557,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2570,7 +2570,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2594,7 +2594,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-1-1-nn-basics",
     "ten": "1.1 — Cơ bản mạng nơ-ron",
-    "nguon": "Deep Learning · Module 1 — Mạng nơ-ron & học sâu",
+    "nguon": "Deep Learning · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
@@ -2615,7 +2615,7 @@
    {
     "href": "/courses/dpl302m-deep-learning/learn?lessonSlug=dpl302m-4-1-cnn-foundations",
     "ten": "4.1 — Nền tảng CNN",
-    "nguon": "Deep Learning · Module 4 — Mạng tích chập (CNN)",
+    "nguon": "Deep Learning · Module 4",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL302m"
@@ -2644,7 +2644,7 @@
    {
     "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-2-1-rnn-embeddings",
     "ten": "M2.1 — Mô hình chuỗi: RNN, LSTM & word embeddings",
-    "nguon": "Deep Learning · Module 2 — Sequences & Transformers",
+    "nguon": "Deep Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL303m"
@@ -2702,7 +2702,7 @@
    {
     "href": "/courses/dpl303m-deep-learning/learn?lessonSlug=dpl303m-2-2-transformers",
     "ten": "M2.2 — Attention, Transformer & HuggingFace",
-    "nguon": "Deep Learning · Module 2 — Sequences & Transformers",
+    "nguon": "Deep Learning · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DPL303m"
@@ -2715,7 +2715,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-1-1-hadoop-hdfs-mapreduce",
     "ten": "1.1 — Vì sao Big Data, khả năng mở rộng & Hadoop",
-    "nguon": "Big Data · Module 1 — Giới thiệu Big Data",
+    "nguon": "Big Data · Module 1",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2723,7 +2723,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-3-1-spark-integration",
     "ten": "3.1 — Tích hợp & xử lý với Apache Spark",
-    "nguon": "Big Data · Module 3 — Tích hợp & xử lý",
+    "nguon": "Big Data · Module 3",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2731,7 +2731,7 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-2-1-modeling-nosql",
     "ten": "2.1 — Mô hình hoá & hệ quản trị dữ liệu",
-    "nguon": "Big Data · Module 2 — Mô hình hoá & hệ quản trị",
+    "nguon": "Big Data · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
@@ -2833,7 +2833,7 @@
    {
     "href": "/courses/rmb302-research-methods-amp-quantitative-analysis/learn?lessonSlug=rmb302-2-1-variables-scales",
     "ten": "2.1 — Biến, thang đo & thống kê mô tả",
-    "nguon": "Research Methods &amp; Quantitative Analysis · Chapter 2",
+    "nguon": "Research Methods & Quantitative Analysis · Chapter 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "RMB302"
@@ -2886,11 +2886,489 @@
    {
     "href": "/courses/bdi302c-big-data/learn?lessonSlug=bdi302c-2-1-modeling-nosql",
     "ten": "2.1 — Mô hình hoá & hệ quản trị dữ liệu",
-    "nguon": "Big Data · Module 2 — Mô hình hoá & hệ quản trị",
+    "nguon": "Big Data · Module 2",
     "kieu": "bai-doc",
     "academy": true,
     "ma": "BDI302c"
    }
   ]
+ },
+ "Các loại phân tích dữ liệu › Thực hành chặng: Các loại phân tích dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Các loại phân tích dữ liệu."
+  }
+ },
+ "Các loại phân tích dữ liệu › Kiểm tra chặng: Các loại phân tích dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 7 — Phân tích nâng cao (Business Intelligence (BI))\n- Quiz — Chương 4: Phân tích khám phá và trực quan hoá (Data Science)\n\n### Tự trả lời\n\n1. Dự báo số khách tháng sau và quyết định thuê thêm bao nhiêu nhân viên: câu nào là predictive, câu nào là prescriptive?\n2. Cho ví dụ một câu hỏi thuộc mỗi cấp trong lĩnh vực bạn quan tâm.\n3. Vì sao cần ghi lại định nghĩa của từng chỉ số?\n4. Doanh thu tổng giảm nhưng doanh thu từng khu vực đều tăng — điều gì có thể xảy ra?\n5. R² = 0,8 trên tập huấn luyện nhưng 0,3 trên tập kiểm tra cho thấy điều gì?\n6. Nêu biến quyết định, hàm mục tiêu và ràng buộc cho bài toán chia ngân sách quảng cáo.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/itb302c-business-intelligence-bi/learn?lessonSlug=itb302c-quiz-7",
+    "ten": "Quiz 7 — Phân tích nâng cao",
+    "nguon": "Business Intelligence (BI) · Chapter 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "ITB302c"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-4",
+    "ten": "Quiz — Chương 4: Phân tích khám phá và trực quan hoá",
+    "nguon": "Data Science · Chương 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Các loại phân tích dữ liệu › Thực hành chặng: Các loại phân tích dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Các loại phân tích dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Excel › Thực hành chặng: Excel": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Hàm cơ bản (VLOOKUP/IF/SUM)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Phân tích & Báo cáo bằng Excel**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Hàm IF và ứng dụng lồng ghép**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Excel."
+  }
+ },
+ "Excel › Kiểm tra chặng: Excel": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Excel nâng cao (Business Computing)\n- Quiz 3 — Excel cơ bản (Business Computing)\n\n### Tự trả lời\n\n1. Khác biệt giữa `COUNT` và `COUNTA`?\n2. Vì sao nên tách sheet dữ liệu gốc khỏi sheet báo cáo?\n3. Viết công thức xếp loại A (từ 8 trở lên), B (từ 6,5), C (dưới 6,5) cho điểm ở ô B2.\n4. Vì sao `VLOOKUP` không thể lấy cột nằm bên trái cột khoá?\n5. Cột có 100 dòng, 92 ô là số, 8 ô trống: `COUNT` và `COUNTA` trả bao nhiêu?\n6. Làm sao biết đơn hàng lớn nhất thuộc khách nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-quiz-4",
+    "ten": "Quiz 4 — Excel nâng cao",
+    "nguon": "Business Computing · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "BCP201"
+   },
+   {
+    "href": "/courses/bcp201-business-computing/learn?lessonSlug=bcp201-quiz-3",
+    "ten": "Quiz 3 — Excel cơ bản",
+    "nguon": "Business Computing · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "BCP201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Excel › Thực hành chặng: Excel"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Excel, phần nào cần học lại."
+  }
+ },
+ "Ngôn ngữ lập trình › Thực hành chặng: Ngôn ngữ lập trình": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)**: Lab dự án CT Shop sau Chương 6: báo cáo 9 tháng 2026 cho buổi họp — doanh thu theo tháng (date_trunc), theo danh mục (JOIN 5 bảng + self-join, đối chiếu tổng 411.147.000 đ), khách chưa mua (LEFT JOIN … IS NULL vs NOT EXI.\n- **Mốc dự án 6 — Báo cáo: tổng hợp và gom nhóm**: Mốc dự án 6/17 (sau Chương 6 — Tổng hợp & gom nhóm): Báo cáo: tổng hợp và gom nhóm — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)**: Lab dự án CT Shop sau Chương 8: tăng trưởng so tháng trước (LAG) và cùng kỳ năm ngoái (LAG 12) trên 21 tháng, bẫy WHERE chạy trước cửa sổ; tuần trống của Moleskine (generate_series + LEFT JOIN) và NULLIF chống chia cho 0.\n- **Code Lab: Python**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-3-bao-cao-doanh-thu-ct-shop",
+    "ten": "Lab 3 — CT Shop: báo cáo 9 tháng (JOIN + GROUP BY)",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Báo cáo: tổng hợp và gom nhóm",
+    "nguon": "PostgreSQL · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-lab-4-cte-ham-cua-so-ct-shop",
+    "ten": "Lab 4 — CT Shop: bảng điều khiển tăng trưởng (CTE + hàm cửa sổ)",
+    "nguon": "PostgreSQL · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ngôn ngữ lập trình."
+  }
+ },
+ "Ngôn ngữ lập trình › Kiểm tra chặng: Ngôn ngữ lập trình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 8 — Công cụ & báo cáo kinh doanh (Data analysis)\n- Quiz 4 — Làm sạch & biến đổi (Python for Business Analytics)\n\n### Tự trả lời\n\n1. Viết một dòng pandas tính doanh thu trung bình theo tháng từ cột `order_date` và `amount`.\n2. Khác biệt giữa `WHERE` và `HAVING`?\n3. Làm sao kiểm tra `merge` có làm tăng số dòng ngoài ý muốn?\n4. Khi nào dùng `dict` thay vì `list`?\n5. `mutate()` và `summarise()` khác nhau thế nào?\n6. Bạn sẽ chọn ngôn ngữ nào cho mục tiêu của mình, và vì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-quiz-8",
+    "ten": "Quiz 8 — Công cụ & báo cáo kinh doanh",
+    "nguon": "Data analysis · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "EDA301"
+   },
+   {
+    "href": "/courses/pba301-python-for-business-analytics/learn?lessonSlug=pba301-quiz-4",
+    "ten": "Quiz 4 — Làm sạch & biến đổi",
+    "nguon": "Python for Business Analytics · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "PBA301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ngôn ngữ lập trình › Thực hành chặng: Ngôn ngữ lập trình"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ngôn ngữ lập trình, phần nào cần học lại."
+  }
+ },
+ "Thu thập & Làm sạch Dữ liệu › Thực hành chặng: Thu thập & Làm sạch Dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 1 — Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy**: Mốc dự án 1/17 (sau Chương 1 — Vì sao PostgreSQL tồn tại): Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy — yêu cầu, đạt khi, gợi ý theo tầng và ví dụ SQL chạy thật.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/postgresql/learn?lessonSlug=postgresql-moc-1",
+    "ten": "🛠 Mốc dự án 1 — Kế hoạch dữ liệu: thực thể, câu hỏi và một máy chủ đang chạy",
+    "nguon": "PostgreSQL · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Thu thập & Làm sạch Dữ liệu."
+  }
+ },
+ "Thu thập & Làm sạch Dữ liệu › Kiểm tra chặng: Thu thập & Làm sạch Dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 2: Thu thập dữ liệu (Data Science)\n- Quiz — Chương 3: Làm sạch và dữ liệu tidy (Data Science)\n\n### Tự trả lời\n\n1. Bạn sẽ ưu tiên nguồn nào khi cùng một dữ liệu có cả API lẫn trang web để scrape, và vì sao?\n2. Từ điển dữ liệu gồm những thông tin gì và dùng để làm gì?\n3. Trung bình 15 triệu, trung vị 8 triệu: bạn suy ra điều gì về phân phối?\n4. Mã trạng thái 429 nghĩa là gì và nên xử lý ra sao?\n5. Khi nào nên scrape và khi nào nên tìm API?\n6. Winsorize khác với việc xoá ngoại lai ở điểm nào?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-2",
+    "ten": "Quiz — Chương 2: Thu thập dữ liệu",
+    "nguon": "Data Science · Chương 2",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-3",
+    "ten": "Quiz — Chương 3: Làm sạch và dữ liệu tidy",
+    "nguon": "Data Science · Chương 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Thu thập & Làm sạch Dữ liệu › Thực hành chặng: Thu thập & Làm sạch Dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Thu thập & Làm sạch Dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Phân tích Thống kê Mô tả › Thực hành chặng: Phân tích Thống kê Mô tả": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.6 — Bài tập chương 5: thống kê mô tả + Mốc dự án 4**: Tám bài tập tổng hợp chương 5 (tóm tắt số, thân-lá, bảng tần số, tứ phân vị, box plot, chuỗi thời gian) kèm rubric, lời giải Python và mốc dự án 4 khám sức khoẻ bộ dữ liệu.\n- **Bài tập 1 — mô tả một đội bán hàng**: Bài tập: tính trung bình, trung vị, mốt, phương sai và độ lệch chuẩn mẫu, hệ số biến thiên, tứ phân vị, IQR và kiểm tra ngoại lai cho doanh số 9 nhân viên; dùng điểm z và CV so sánh hai đội; kèm lời giải.\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d5-6-lab",
+    "ten": "5.6 — 🧪 Bài tập chương 5: thống kê mô tả + 🛠 Mốc dự án 4",
+    "nguon": "Statistics and Probability · Chương 5",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-1-2-exercise",
+    "ten": "Bài tập 1 — mô tả một đội bán hàng",
+    "nguon": "Applied Statistics for Business · Phần 1",
+    "kieu": "lab",
+    "academy": true,
+    "ma": "MAS202"
+   },
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Phân tích Thống kê Mô tả."
+  }
+ },
+ "Phân tích Thống kê Mô tả › Kiểm tra chặng: Phân tích Thống kê Mô tả": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.7 — Kiểm tra Chương 5 (Statistics and Probability)\n- Quiz 1 — Thống kê mô tả (Applied Statistics for Business)\n\n### Tự trả lời\n\n1. Nhóm A: 9, 10, 10, 11. Nhóm B: 0, 5, 15, 20. Hai nhóm giống nhau ở đâu, khác nhau ở đâu?\n2. Vì sao không chạy nhiều t-test thay cho ANOVA?\n3. Khi nào nên dùng IQR thay cho độ lệch chuẩn?\n4. Bỏ giá trị 40 khỏi ví dụ trên, trung bình mới là bao nhiêu và nói lên điều gì?\n5. Tìm mode của `đỏ, xanh, xanh, vàng, đỏ, xanh`.\n6. Vì sao phương sai không thể âm?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/statistics-and-probability/learn?lessonSlug=mas291-d5-7-quiz",
+    "ten": "5.7 — Kiểm tra Chương 5",
+    "nguon": "Statistics and Probability · Chương 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAS291"
+   },
+   {
+    "href": "/courses/mas202-applied-statistics-for-business/learn?lessonSlug=mas202-quiz-1",
+    "ten": "Quiz 1 — Thống kê mô tả",
+    "nguon": "Applied Statistics for Business · Phần 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "MAS202"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Phân tích Thống kê Mô tả › Thực hành chặng: Phân tích Thống kê Mô tả"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Phân tích Thống kê Mô tả, phần nào cần học lại."
+  }
+ },
+ "Trực quan hoá Dữ liệu › Thực hành chặng: Trực quan hoá Dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Trực quan hoá Dữ liệu."
+  }
+ },
+ "Trực quan hoá Dữ liệu › Kiểm tra chặng: Trực quan hoá Dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Trực quan hoá (Data analysis)\n- Quiz 3 — Chọn biểu đồ (Data visualization & Infographic design)\n\n### Tự trả lời\n\n1. `fig` và `ax` khác nhau thế nào?\n2. Bạn có 12 tháng doanh số của 3 sản phẩm: chọn biểu đồ nào và vì sao?\n3. Vì sao biểu đồ cột dễ đọc chính xác hơn biểu đồ tròn?\n4. Vì sao trục của biểu đồ cột phải bắt đầu từ 0 còn biểu đồ đường thì không bắt buộc?\n5. Vì sao nối điểm qua khoảng thời gian thiếu dữ liệu có thể gây hiểu nhầm?\n6. Làm sao xử lý scatter có 100.000 điểm bị chồng lên nhau?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-quiz-4",
+    "ten": "Quiz 4 — Trực quan hoá",
+    "nguon": "Data analysis · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "EDA301"
+   },
+   {
+    "href": "/courses/did301-data-visualization-infographic-design/learn?lessonSlug=did301-quiz-3",
+    "ten": "Quiz 3 — Chọn biểu đồ",
+    "nguon": "Data visualization & Infographic design · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DID301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Trực quan hoá Dữ liệu › Thực hành chặng: Trực quan hoá Dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Trực quan hoá Dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Machine Learning cơ bản › Thực hành chặng: Machine Learning cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Machine Learning cơ bản."
+  }
+ },
+ "Machine Learning cơ bản › Kiểm tra chặng: Machine Learning cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 9: Học không giám sát (Data Science)\n- Quiz — Chương 7: Mô hình hồi quy và phân loại (Data Science)\n\n### Tự trả lời\n\n1. Dự đoán khách hàng nào sẽ huỷ gói thuê bao thuộc nhóm nào? Còn chia khách thành nhóm theo thói quen mua sắm?\n2. Khi nào recall quan trọng hơn precision?\n3. Vì sao cần giữ lại một tập test không đụng đến cho đến cuối?\n4. Một cửa hàng muốn nhóm khách theo hành vi mua sắm mà chưa có nhóm định sẵn: họ nào phù hợp?\n5. Dự đoán số ngày giao hàng là phân loại hay hồi quy?\n6. Vì sao phải chuẩn hoá trước khi chạy k-means?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-9",
+    "ten": "Quiz — Chương 9: Học không giám sát",
+    "nguon": "Data Science · Chương 9",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-7",
+    "ten": "Quiz — Chương 7: Mô hình hồi quy và phân loại",
+    "nguon": "Data Science · Chương 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Machine Learning cơ bản › Thực hành chặng: Machine Learning cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Machine Learning cơ bản, phần nào cần học lại."
+  }
+ },
+ "Big Data & Deep Learning (nâng cao) › Thực hành chặng: Big Data & Deep Learning": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Big Data & Deep Learning."
+  }
+ },
+ "Big Data & Deep Learning (nâng cao) › Kiểm tra chặng: Big Data & Deep Learning": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao HDFS lưu nhiều bản sao của mỗi khối?\n2. Vì sao cần hàm kích hoạt phi tuyến?\n3. Vì sao CNN dùng ít tham số hơn mạng kết nối đầy đủ cho ảnh?\n4. Trạng thái ẩn của RNN dùng để làm gì?\n5. TF-IDF làm nổi bật loại từ nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Big Data & Deep Learning (nâng cao) › Thực hành chặng: Big Data & Deep Learning"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Big Data & Deep Learning, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SQL**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 1 — Tổng quan & quy trình (Data analysis)\n- Quiz — Chương 1: Đặt bài toán khoa học dữ liệu (Data Science)\n\n### Tự trả lời\n\n1. \"Vì sao doanh số tháng này giảm?\" thuộc loại phân tích nào?\n2. Xếp hạng hài lòng 1–5 thuộc thang đo nào, và nên dùng thống kê gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/eda301-data-analysis/learn?lessonSlug=eda301-quiz-1",
+    "ten": "Quiz 1 — Tổng quan & quy trình",
+    "nguon": "Data analysis · Chapter 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "EDA301"
+   },
+   {
+    "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-ts-quiz-1",
+    "ten": "Quiz — Chương 1: Đặt bài toán khoa học dữ liệu",
+    "nguon": "Data Science · Chương 1",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DSI201"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: một báo cáo khiến người đọc ra quyết định": {
+  "body": "**Vì sao cần:** Biểu đồ đẹp chưa đủ. Phân tích có ích khi ai đó làm khác đi sau khi đọc.\n\n### Yêu cầu\n\n- Bộ dữ liệu thật từ 5.000 dòng\n- Làm sạch có ghi chép\n- Ba câu hỏi kinh doanh\n- Một trang tóm tắt và bảng theo dõi\n\n### Làm từng bước\n\n1. Chọn dữ liệu mở và viết ba câu hỏi\n2. Làm sạch bằng SQL hoặc Python\n3. Phân tích, vẽ\n4. Viết kết luận, nói rõ điều chưa chắc\n\n**Đạt khi:** người khác chạy lại ra cùng con số, và người đọc nói được nên làm gì tiếp.",
+  "lessons": [
+   {
+    "href": "/code-lab/sql",
+    "ten": "Code Lab: SQL",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/python",
+    "ten": "Code Lab: Python",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Hoàn thành một phân tích từ dữ liệu thô tới khuyến nghị."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Con số nào dễ gây hiểu nhầm nhất?\n2. Dữ liệu thiếu ảnh hưởng gì?\n3. Tương quan nào không phải nguyên nhân?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: một báo cáo khiến người đọc ra quyết định"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

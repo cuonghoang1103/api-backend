@@ -21,6 +21,8 @@
  * ============================================================
  */
 
+import { catBiaVuong } from './nhac/catBia.js';
+import { doAmLuong } from './nhac/amLuong.js';
 import { execFile } from 'child_process';
 import { promisify } from 'util';
 import { randomBytes } from 'crypto';
@@ -30,7 +32,8 @@ import fs from 'fs/promises';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import { uploadAudio, uploadImage } from '../storage/uploadService.js';
-import { assertPublicHost } from './hub.service.js';
+import { taiCongKhai } from './linkNgoai/taiAnToan.js';
+import { maYouTube } from './nhac/nguonPhat.js';
 
 const execFileAsync = promisify(execFile);
 
@@ -58,6 +61,8 @@ export interface ExtractResult {
   key: string;
   url: string;
   size: number;
+  /** Độ to đo lúc rút (đều âm lượng giữa các bài). null = không đo được. */
+  amLuong: { lufs: number; dinhDb: number } | null;
 }
 
 /**
@@ -73,22 +78,13 @@ export async function downloadImageToR2(
 ): Promise<string | null> {
   if (!imageUrl || !/^https?:\/\//.test(imageUrl)) return null;
   try {
-    // SSRF guard: block internal hostnames / private-IP targets before
-    // fetching an admin-supplied cover url (mirrors hub.service's importer).
-    // Without it, a cover like http://169.254.169.254/... would hit internal
-    // metadata endpoints from the server.
-    let parsedHost: string;
-    try {
-      parsedHost = new URL(imageUrl).hostname;
-    } catch {
-      return null;
-    }
-    await assertPublicHost(parsedHost);
-    const resp = await fetch(imageUrl, { redirect: 'error', signal: AbortSignal.timeout(15_000) });
-    if (!resp.ok) return null;
-    const buffer = Buffer.from(await resp.arrayBuffer());
-    if (buffer.length === 0) return null;
-    const mimetype = resp.headers.get('content-type') || 'image/jpeg';
+    // Bìa là link người dùng gửi (POST /music/tracks/remote): bộ tải có rào kiểm IP mọi chặng và nối đúng IP vừa kiểm.
+    const { byte: tho, kieu } = await taiCongKhai(imageUrl, { tranByte: config.maxFileSizeImages, hetGioMs: 15_000 });
+    if (tho.length === 0) return null;
+    // Bìa YouTube là khung ngang có viền đen trên dưới ⇒ cắt giữa thành hình vuông (MUS-10).
+    const vuong = await catBiaVuong(tho);
+    const buffer = vuong ?? tho;
+    const mimetype = vuong ? 'image/jpeg' : kieu || 'image/jpeg';
     const stored = await uploadImage(
       { buffer, originalName: 'cover.jpg', mimetype, size: buffer.length },
       'images/playlist-covers',
@@ -109,7 +105,9 @@ export async function extractYoutubeAudioToR2(
   youtubeUrl: string,
   options: { userId?: number; /** Trần kích thước một bài (byte) — 05/10/2026: 30 MB cho mọi tài khoản. */ maxBytes?: number } = {},
 ): Promise<ExtractResult> {
-  if (!youtubeUrl || !/^https?:\/\//.test(youtubeUrl)) {
+  // Dựng lại link từ mã video: yt-dlp nhận mọi trang web, nên đưa nguyên chuỗi người dùng gửi là cho nó gọi vào mạng nội bộ.
+  const ma = maYouTube(youtubeUrl);
+  if (!ma) {
     throw new YoutubeAudioError('Track không có URL YouTube hợp lệ.', 'BAD_URL', 400);
   }
   if (extractionInProgress) {
@@ -151,7 +149,7 @@ export async function extractYoutubeAudioToR2(
         ...(options.maxBytes ? ['--max-filesize', String(options.maxBytes)] : []),
         ...ffmpegArgs,
         '-o', outTemplate,
-        youtubeUrl,
+        `https://www.youtube.com/watch?v=${ma}`,
       ],
       { timeout: 150_000, maxBuffer: 16 * 1024 * 1024 },
     );
@@ -184,6 +182,7 @@ export async function extractYoutubeAudioToR2(
       );
     }
 
+    const amLuong = await doAmLuong(buffer);
     const stored = await uploadAudio(
       {
         buffer,
@@ -195,7 +194,7 @@ export async function extractYoutubeAudioToR2(
     );
 
     logger.info(`[ytdl] extracted ${youtubeUrl} → R2 ${stored.key} (${buffer.length}B)`);
-    return { key: stored.key, url: stored.url, size: stored.size };
+    return { key: stored.key, url: stored.url, size: stored.size, amLuong };
   } catch (err) {
     if (err instanceof YoutubeAudioError) throw err;
     const msg = (err as Error)?.message || String(err);

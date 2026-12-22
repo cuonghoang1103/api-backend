@@ -14,3 +14,11 @@ export function duongCu(q: Record<string, string | string[] | undefined>): strin
   const s = p.toString();
   return `/exam/${ma}${s ? `?${s}` : ''}`;
 }
+
+/** Đường dẫn cũ của hai trang phòng thi ⇒ đường mới, null = không phải đường cũ. Gọi ở middleware để trả 308 thật. */
+export function chuyenPhongThi(duong: string, q: URLSearchParams): string | null {
+  const luot = /^\/exam\/mo-phong\/(?:fe|pe)\/(\d+)\/?$/.exec(duong);
+  if (luot) return `/exam/phong/${luot[1]}`;
+  if (/^\/exam\/mo-phong(\/|$)/.test(duong)) return duongCu(Object.fromEntries(q)) ?? '/exam';
+  return duong === '/exam' && q.has('course') ? duongCu(Object.fromEntries(q)) : null;
+}

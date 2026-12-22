@@ -136,6 +136,8 @@ export interface NoiDungBaiV2Props {
   daDangNhap: boolean;
   xemThu: boolean;
   certificate: { id: number; certificateNumber: string } | null;
+  /** Học đủ bài nhưng chưa đủ quiz nên chưa có chứng nhận. */
+  thieuQuiz?: boolean;
   redeemCode: { code: string; expiresAt: string | null } | null;
   redeeming: boolean;
   handleRedeem: () => Promise<void>;
@@ -225,6 +227,7 @@ export function NoiDungBaiV2({
   daDangNhap,
   xemThu,
   certificate,
+  thieuQuiz,
   redeemCode,
   redeeming,
   handleRedeem,
@@ -436,6 +439,21 @@ export function NoiDungBaiV2({
         </section>
       )}
 
+      {thieuQuiz && (
+        <section className="mb-8 rounded-ct-lg border border-ct-border bg-ct-surface p-5">
+          <div className="flex items-start gap-3">
+            <Award size={20} aria-hidden="true" className="mt-0.5 shrink-0 text-ct-text-3" />
+            <div className="min-w-0 flex-1">
+              <h2 className="text-ct-h4 font-semibold text-ct-text">{h.thieuQuizTieuDe}</h2>
+              <p className="mt-1 text-ct-sm text-ct-text-2">{h.thieuQuizMoTa}</p>
+              <Button variant="secondary" size="sm" href="/certificates/my" className="mt-3 max-lg:min-h-11">
+                {h.xemConThieu}
+              </Button>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 2. Lesson header */}
       <header>
         {eyebrowChuong && (
@@ -541,13 +559,13 @@ export function NoiDungBaiV2({
       {videoTracks.length > 0 && (
         <div className="mt-6">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <div
+            {/* KH-20: chỉ hiện bản video đang có; một bản thì không cần thẻ chọn. */}
+            {videoTracks.length > 1 ? (<div
               role="tablist"
               aria-label={h.ngonNguVideo}
               className="inline-flex rounded-ct-md bg-ct-surface-2 p-1"
             >
-              {VIDEO_TRACK_ORDER_V2.map((key) => {
-                const has = videoTracks.some((t) => t.track === key);
+              {VIDEO_TRACK_ORDER_V2.filter((key) => videoTracks.some((t) => t.track === key)).map((key) => {
                 const on = activeTrack === key;
                 const hint = TRACK_HINT_V2[key][nn];
                 return (
@@ -556,26 +574,20 @@ export function NoiDungBaiV2({
                     type="button"
                     role="tab"
                     aria-selected={on}
-                    disabled={!has}
-                    title={has ? hint : h.goiYSapCo(hint)}
+                    title={hint}
                     onClick={() => chooseTrack(key)}
                     className={cn(
                       'ct-anim ct-focus h-8 rounded-ct-sm px-3 text-ct-sm font-medium transition-colors duration-[120ms]',
                       on
                         ? 'bg-ct-surface text-ct-text shadow-ct-1'
-                        : has
-                          ? 'text-ct-text-2 hover:text-ct-text'
-                          : 'cursor-not-allowed text-ct-text-3',
+                        : 'text-ct-text-2 hover:text-ct-text',
                     )}
                   >
                     {TRACK_LABEL_V2[key]}
-                    {!has && (
-                      <span className="font-normal text-ct-text-3">{` ${h.sapCo}`}</span>
-                    )}
                   </button>
                 );
               })}
-            </div>
+            </div>) : <span />}
 
             {activeVideo?.credit && (
               <p className="text-ct-xs text-ct-text-3">{h.nguonVideo(activeVideo.credit)}</p>

@@ -5,6 +5,8 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ChevronRight, Search, X } from 'lucide-react';
 import type { Course } from '@/types';
+import { COURSE_HINTS } from '@/data/academyRoadmap';
+import { timMon } from '@/lib/hocNhanh';
 import { AnhBia } from '@/components/courses/chuong-trinh/KhoaHoc';
 import { cn, pickLang } from '@/lib/utils';
 import { giaiMa, type BoChuAcademyV2, type NgonNgu } from './chuAcademyV2';
@@ -38,26 +40,7 @@ export default function TimMonV2({
   const hopTimRef = useRef<HTMLDivElement>(null);
   const danhSachRef = useRef<HTMLDivElement>(null);
 
-  const ketQua = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    if (!q) return [];
-    return allCourses
-      .filter(
-        (item) =>
-          (item.courseCode || '').toLowerCase().includes(q) ||
-          item.title.toLowerCase().includes(q) ||
-          giaiMa(item.title).toLowerCase().includes(q),
-      )
-      .sort((a, b) => {
-        const ac = (a.courseCode || '').toLowerCase();
-        const bc = (b.courseCode || '').toLowerCase();
-        const aExact = ac === q ? 0 : 1;
-        const bExact = bc === q ? 0 : 1;
-        if (aExact !== bExact) return aExact - bExact;
-        return ac.localeCompare(bc);
-      })
-      .slice(0, 12);
-  }, [query, allCourses]);
+  const ketQua = useMemo(() => timMon(query, allCourses, COURSE_HINTS), [query, allCourses]);
 
   const hienDropdown = moPanel && query.trim().length > 0;
 

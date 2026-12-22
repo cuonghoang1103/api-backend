@@ -21,6 +21,7 @@ import WriteBlock, { startOf, useStrokeData } from './WriteBlock';
 import s from './course.module.css';
 import k from './kanji.module.css';
 import { docTruyVan } from './moiTruong';
+import { useChu } from './chu/useChu';
 
 /* ── Mở thẻ từ bất cứ đâu ─────────────────────────────────────────────── */
 
@@ -58,6 +59,7 @@ export function useKanjiDict(course: Course | null | undefined, want = true) {
 /* ── Hoạt hình thứ tự nét ─────────────────────────────────────────────── */
 
 function StrokePlayer({ ch, paths }: { ch: string; paths?: string[] }) {
+  const cx = useChu();
   const n = paths?.length ?? 0;
   // shown = số nét đã hiện; anim = nét đang chạy (null = đứng yên).
   const [shown, setShown] = useState(n);
@@ -89,17 +91,17 @@ function StrokePlayer({ ch, paths }: { ch: string; paths?: string[] }) {
   if (!paths?.length) {
     return (
       <div className={k.player}>
-        <svg viewBox="0 0 109 109" className={k.svg} role="img" aria-label={`Chữ ${ch}`}>
+        <svg viewBox="0 0 109 109" className={k.svg} role="img" aria-label={cx.chuX(ch)}>
           <text x="54.5" y="60" textAnchor="middle" dominantBaseline="middle" className={`${k.fallback} ${k.mincho}`}>{ch}</text>
         </svg>
-        <div className={k.step}>Chưa có dữ liệu thứ tự nét cho chữ này.</div>
+        <div className={k.step}>{cx.chuaCoNet}</div>
       </div>
     );
   }
   const cur = anim ?? (shown > 0 && shown < n ? shown - 1 : null);
   return (
     <div className={k.player}>
-      <svg viewBox="0 0 109 109" className={k.svg} role="img" aria-label={`Thứ tự nét chữ ${ch}: ${n} nét`}>
+      <svg viewBox="0 0 109 109" className={k.svg} role="img" aria-label={cx.thuTuNetX(ch, n)}>
         <path d="M54.5 2V107M2 54.5H107" className={k.guide} />
         {paths.map((d, i) => <path key={`t${i}`} d={d} className={k.stTodo} />)}
         {paths.map((d, i) => {
@@ -122,19 +124,19 @@ function StrokePlayer({ ch, paths }: { ch: string; paths?: string[] }) {
           return <text key={`n${i}`} x={x - 4} y={y - 1.5} className={`${k.num} ${i === cur ? k.numCur : ''}`}>{i + 1}</text>;
         })}
       </svg>
-      <div className={k.step}>Nét {Math.min(n, anim !== null ? anim + 1 : shown)}/{n}</div>
+      <div className={k.step}>{cx.netTren(Math.min(n, anim !== null ? anim + 1 : shown), n)}</div>
       <div className={k.controls}>
-        <button type="button" className={k.iconBtn} onClick={() => go(0)} aria-label="Về đầu" title="Về đầu"><RotateCcw size={15} /></button>
-        <button type="button" className={k.iconBtn} onClick={() => go(shown - 1)} disabled={shown === 0} aria-label="Lùi một nét" title="Lùi một nét"><ChevronLeft size={16} /></button>
+        <button type="button" className={k.iconBtn} onClick={() => go(0)} aria-label={cx.veDau} title={cx.veDau}><RotateCcw size={15} /></button>
+        <button type="button" className={k.iconBtn} onClick={() => go(shown - 1)} disabled={shown === 0} aria-label={cx.luiNet} title={cx.luiNet}><ChevronLeft size={16} /></button>
         <button type="button" className={k.play} onClick={toggle}>
-          {playing ? <><Pause size={15} /> Dừng</> : <><Play size={15} /> {shown >= n ? 'Phát lại' : 'Phát'}</>}
+          {playing ? <><Pause size={15} /> {cx.dungLai}</> : <><Play size={15} /> {shown >= n ? cx.phatLaiNgan : cx.phat}</>}
         </button>
-        <button type="button" className={k.iconBtn} onClick={stepFwd} disabled={shown >= n || anim !== null} aria-label="Nét tiếp theo" title="Nét tiếp theo"><ChevronRight size={16} /></button>
-        <button type="button" className={k.iconBtn} onClick={() => go(n)} aria-label="Hiện đủ nét" title="Hiện đủ nét"><SkipForward size={15} /></button>
+        <button type="button" className={k.iconBtn} onClick={stepFwd} disabled={shown >= n || anim !== null} aria-label={cx.netTiep} title={cx.netTiep}><ChevronRight size={16} /></button>
+        <button type="button" className={k.iconBtn} onClick={() => go(n)} aria-label={cx.hienDuNet} title={cx.hienDuNet}><SkipForward size={15} /></button>
       </div>
       <div className={k.controls}>
-        <button type="button" className={k.iconBtn} aria-pressed={slow} onClick={() => setSlow(!slow)}>{slow ? 'Chậm ✓' : 'Chậm'}</button>
-        <button type="button" className={k.iconBtn} aria-pressed={nums} onClick={() => setNums(!nums)}>{nums ? 'Số nét ✓' : 'Số nét'}</button>
+        <button type="button" className={k.iconBtn} aria-pressed={slow} onClick={() => setSlow(!slow)}>{slow ? cx.chamBat : cx.chamTat}</button>
+        <button type="button" className={k.iconBtn} aria-pressed={nums} onClick={() => setNums(!nums)}>{nums ? cx.soNetBat : cx.soNetTat}</button>
       </div>
     </div>
   );
@@ -147,14 +149,15 @@ type Row = { w: string; ro: string; vi: string; n?: number; bang?: boolean };
 function WordRow({ r, ch, now, learned, dict, onOpen }: {
   r: Row; ch: string; now: number | null; learned: Map<string, number>; dict: KanjiDict; onOpen: (c: string) => void;
 }) {
+  const cx = useChu();
   const others = kanjiOf(r.w).filter((c) => c !== ch);
   return (
     <div className={`${k.word} ${r.bang ? k.wordBang : ''}`}>
-      <button type="button" className={k.speak} aria-label={`Nghe: ${plain(r.w)}`} onClick={() => play({ text: kana(r.w) })}><Volume2 size={14} /></button>
+      <button type="button" className={k.speak} aria-label={cx.nghe(plain(r.w))} onClick={() => play({ text: kana(r.w) })}><Volume2 size={14} /></button>
       <div className={k.wordW}>
         <span><Inline text={r.w} /></span>
-        {r.bang && <span className={`${k.tag} ${k.tagBang}`}>cô chép</span>}
-        {r.n !== undefined && <span className={`${k.tag} ${r.n === now ? k.tagNow : ''}`}>Bài {r.n}</span>}
+        {r.bang && <span className={`${k.tag} ${k.tagBang}`}>{cx.coChep}</span>}
+        {r.n !== undefined && <span className={`${k.tag} ${r.n === now ? k.tagNow : ''}`}>{cx.bai(r.n)}</span>}
       </div>
       <div>
         <div className={s.ro}>{r.ro}</div>
@@ -167,8 +170,8 @@ function WordRow({ r, ch, now, learned, dict, onOpen }: {
               const hv = dict.han[c]?.hv ?? dict.bang[c]?.hv?.split(/[\s(]/)[0];
               return (
                 <button key={c} type="button" className={`${k.chip} ${done ? k.chipDone : at !== undefined ? k.chipTodo : ''}`}
-                  onClick={() => onOpen(c)} title={done ? `Đã học ở Bài ${at}` : at !== undefined ? `Học ở Bài ${at}` : 'Chữ ngoài danh sách của lớp'}>
-                  <b>{c}</b>{hv}{done ? ` · B${at} ✓` : at !== undefined ? ` · B${at}` : ''}
+                  onClick={() => onOpen(c)} title={at === undefined ? cx.ngoaiLop : cx.hocO(at, done)}>
+                  <b>{c}</b>{hv}{done ? ` · ${cx.baiTat(at)} ✓` : at !== undefined ? ` · ${cx.baiTat(at)}` : ''}
                 </button>
               );
             })}
@@ -182,6 +185,7 @@ function WordRow({ r, ch, now, learned, dict, onOpen }: {
 /* ── Nội dung thẻ ─────────────────────────────────────────────────────── */
 
 function KanjiBody({ ch, dict, onOpen }: { ch: string; dict: KanjiDict; onOpen: (c: string) => void }) {
+  const cx = useChu();
   const strokes = useStrokeData();
   const paths = strokes?.[ch];
   const now = useMemo(() => currentBai(), []);
@@ -230,7 +234,7 @@ function KanjiBody({ ch, dict, onOpen }: { ch: string; dict: KanjiDict; onOpen: 
             <span className={`${k.big} ${k.mincho}`}>{ch}</span>
             {hv && <span className={k.hv}>{hv}</span>}
             {firstWord && (
-              <button type="button" className={k.iconBtn} onClick={() => play({ text: kana(firstWord.w) })} aria-label="Nghe từ tiêu biểu">
+              <button type="button" className={k.iconBtn} onClick={() => play({ text: kana(firstWord.w) })} aria-label={cx.ngheTieuBieu}>
                 <Volume2 size={15} /> {plain(firstWord.w)}
               </button>
             )}
@@ -244,50 +248,50 @@ function KanjiBody({ ch, dict, onOpen }: { ch: string; dict: KanjiDict; onOpen: 
             <span className={k.readVal}>{kun.length ? kun.map((x) => <span key={x}>{x}</span>) : <span>—</span>}</span>
           </div>
           <div className={k.badges}>
-            {paths && <span className={k.badge}>{paths.length} nét</span>}
+            {paths && <span className={k.badge}>{cx.soNet(paths.length)}</span>}
             {lop !== undefined && (
               <span className={`${k.badge} ${dict.lop[lop]?.nguon === 'slide' ? k.badgeLop : k.badgeDk}`}>
-                Chữ của lớp · Bài {lop}{dict.lop[lop]?.nguon === 'slide' ? ' (slide của cô)' : ' (dự kiến)'}
+                {cx.chuCuaLop(lop, dict.lop[lop]?.nguon === 'slide')}
               </span>
             )}
-            {lop === undefined && bang && <span className={k.badge}>Gặp ở bảng chữ Hán Bài {bang.n}</span>}
-            {all.length > 0 && <span className={k.badge}>{all.length} từ trong khoá</span>}
+            {lop === undefined && bang && <span className={k.badge}>{cx.gapBang(bang.n)}</span>}
+            {all.length > 0 && <span className={k.badge}>{cx.tuTrongKhoa(all.length)}</span>}
             {/* ⭐ Cầu Hán Việt (29/11/2026): cùng chữ ở tiếng Trung + từ ghép dùng chung + cảnh báo bạn giả. */}
             <Link href={`/language/ja/han-viet?c=${encodeURIComponent(ch)}`} className={k.badge} style={{ textDecoration: 'underline', textUnderlineOffset: 3 }}>
-              Hán Việt · {ch} trong tiếng Trung →
+              {cx.hanVietTrung(ch)}
             </Link>
           </div>
-          {han?.nho && <div className={k.nho}><b>Cách nhớ: </b><Inline text={han.nho} /></div>}
+          {han?.nho && <div className={k.nho}><b>{cx.cachNho} </b><Inline text={han.nho} /></div>}
         </div>
       </div>
 
       {handRows.length > 0 && (
         <section className={k.sec}>
-          <div className={k.secTitle}>Từ đi chung <small>từ tiêu biểu{handRows.some((r) => r.bang) ? ' — nền xanh là từ cô chép trên bảng' : ''}</small></div>
+          <div className={k.secTitle}>{cx.tuDiChung} <small>{cx.tuTieuBieu(handRows.some((r) => !!r.bang))}</small></div>
           <div className={k.words}>{handRows.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div>
         </section>
       )}
 
       {rest.length > 0 && (
         <section className={k.sec}>
-          <div className={k.secTitle}>Chữ {ch} trong từ vựng của khoá <small>chip xanh = chữ Hán đã học</small></div>
-          {inNow.length > 0 && <><div className={k.groupLbl}>Bài đang học (Bài {now})</div><div className={k.words}>{inNow.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div></>}
-          {before.length > 0 && <><div className={k.groupLbl}>{now === null ? 'Các bài' : 'Đã gặp ở bài trước — ghép với chữ đã học'}</div><div className={k.words}>{before.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div></>}
+          <div className={k.secTitle}>{cx.chuTrongKhoa(ch)} <small>{cx.chipXanh}</small></div>
+          {inNow.length > 0 && <><div className={k.groupLbl}>{cx.baiDangHoc(now!)}</div><div className={k.words}>{inNow.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div></>}
+          {before.length > 0 && <><div className={k.groupLbl}>{now === null ? cx.cacBai : cx.gapTruoc}</div><div className={k.words}>{before.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div></>}
           {later.length > 0 && (showLater
-            ? <><div className={k.groupLbl}>Sẽ gặp ở bài sau</div><div className={k.words}>{later.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div></>
-            : <button type="button" className={`${s.btnGhost} ${k.more}`} onClick={() => setShowLater(true)}>Xem {later.length} từ ở các bài sau</button>)}
+            ? <><div className={k.groupLbl}>{cx.gapSau}</div><div className={k.words}>{later.map((r) => <WordRow key={r.w} r={r} {...rowProps} />)}</div></>
+            : <button type="button" className={`${s.btnGhost} ${k.more}`} onClick={() => setShowLater(true)}>{cx.xemSau(later.length)}</button>)}
         </section>
       )}
 
       {exs.length > 0 && (
         <section className={k.sec}>
-          <div className={k.secTitle}>Câu ví dụ</div>
+          <div className={k.secTitle}>{cx.cauViDu}</div>
           <div className={k.exs}>
             {exs.map((e) => (
               <div key={e.text} className={k.ex}>
-                <button type="button" className={k.speak} aria-label="Nghe câu" onClick={() => play({ text: e.text })}><Volume2 size={14} /></button>
+                <button type="button" className={k.speak} aria-label={cx.ngheCau} onClick={() => play({ text: e.text })}><Volume2 size={14} /></button>
                 <div>
-                  <div className={k.exText}><Inline text={e.text} /> <span className={k.tag}>Bài {e.n}</span></div>
+                  <div className={k.exText}><Inline text={e.text} /> <span className={k.tag}>{cx.bai(e.n)}</span></div>
                   <div className={s.ro}>{e.ro}</div>
                   <div className={k.exVi}><Inline text={e.vi} /></div>
                 </div>
@@ -299,10 +303,10 @@ function KanjiBody({ ch, dict, onOpen }: { ch: string; dict: KanjiDict; onOpen: 
 
       <section className={k.sec}>
         {!write ? (
-          <button type="button" className={s.btn} onClick={() => setWrite(true)}><PenLine size={15} /> Tập viết chữ {ch}</button>
+          <button type="button" className={s.btn} onClick={() => setWrite(true)}><PenLine size={15} /> {cx.tapViet(ch)}</button>
         ) : (
           <div className={k.writeWrap}>
-            <WriteBlock b={{ t: 'write', id: `kj-${ch}`, title: `Tập viết chữ ${ch}`, chars: [ch], note: 'Xem hoạt hình ở trên cho thuộc thứ tự nét, rồi tô theo chữ mờ ở ô đầu và tự viết ở hai ô sau.' }} />
+            <WriteBlock b={{ t: 'write', id: `kj-${ch}`, title: cx.tapViet(ch), chars: [ch], note: cx.tapVietMo }} />
           </div>
         )}
       </section>
@@ -313,6 +317,7 @@ function KanjiBody({ ch, dict, onOpen }: { ch: string; dict: KanjiDict; onOpen: 
 /* ── Khung bật lên (đặt một lần trong CoursePage) ─────────────────────── */
 
 export function KanjiHost({ course }: { course: Course }) {
+  const cx = useChu();
   const [stack, setStack] = useState<string[]>([]);
   const open = stack.length > 0;
   const ch = stack[stack.length - 1];
@@ -363,20 +368,20 @@ export function KanjiHost({ course }: { course: Course }) {
   return (
     <>
       <div className={k.scrim} onClick={() => setStack([])} />
-      <div className={k.sheet} role="dialog" aria-modal="true" aria-label={`Chữ Hán ${ch}`}>
+      <div className={k.sheet} role="dialog" aria-modal="true" aria-label={cx.chuHan(ch)}>
         <div className={k.head}>
           {stack.length > 1 && (
-            <button type="button" className={k.iconBtn} onClick={() => setStack((st) => st.slice(0, -1))} aria-label={`Quay lại chữ ${stack[stack.length - 2]}`}>
+            <button type="button" className={k.iconBtn} onClick={() => setStack((st) => st.slice(0, -1))} aria-label={cx.quayLaiChu(stack[stack.length - 2])}>
               <ArrowLeft size={16} /> {stack[stack.length - 2]}
             </button>
           )}
-          <div className={k.headTitle}>Chữ Hán {ch}{hv ? <small>{hv}</small> : null}</div>
-          <button type="button" className={k.iconBtn} onClick={() => setStack([])} aria-label="Đóng"><X size={18} /></button>
+          <div className={k.headTitle}>{cx.chuHan(ch)}{hv ? <small>{hv}</small> : null}</div>
+          <button type="button" className={k.iconBtn} onClick={() => setStack([])} aria-label={cx.dong}><X size={18} /></button>
         </div>
         <div className={k.body} ref={bodyRef}>
           {dict ? <KanjiBody key={ch} ch={ch} dict={dict} onOpen={push} />
-            : err ? <div className={k.loading}>Không tải được dữ liệu chữ Hán. Kiểm tra mạng rồi mở lại.</div>
-              : <div className={k.loading}>Đang tải…</div>}
+            : err ? <div className={k.loading}>{cx.loiChuHan}</div>
+              : <div className={k.loading}>{cx.dangTai}</div>}
         </div>
       </div>
     </>

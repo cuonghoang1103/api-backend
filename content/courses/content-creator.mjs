@@ -43,7 +43,7 @@ export default {
   category: { slug: 'content-creation', name: 'Sáng tạo nội dung', icon: 'Video', sortOrder: 5 },
   course: {
     slug: 'content-creator',
-    title: 'Content Creator: Quay, Dựng & Đăng Video',
+    title: 'Content Creator: Film, Edit & Publish Video|||Content Creator: Quay, Dựng & Đăng Video',
     level: 'BEGINNER',
     language: 'Vietnamese',
     // Công khai từ 22/09/2026 theo yêu cầu người dùng ("deploy trước phần đã xong") —

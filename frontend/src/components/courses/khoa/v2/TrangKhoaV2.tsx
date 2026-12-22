@@ -14,6 +14,9 @@ import {
 } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { useAcademyProfile } from '@/hooks/useAcademyProfile';
+import { kyTheoKhung } from '@/components/academy/locTheoNganh';
+import { baiHocDau } from '@/lib/hocNhanh';
 import {
   BarChart3,
   BookOpen,
@@ -238,7 +241,7 @@ export default function TrangKhoaV2({
   );
 
   const baiTiepTheo = useMemo(
-    () => allLessons.find((l) => !baiXong.has(l.id)) ?? null,
+    () => baiHocDau(allLessons.filter((l) => !baiXong.has(l.id))) ?? null,
     [allLessons, baiXong],
   );
   const baiTiepTheoTen = baiTiepTheo ? giaiMa(pickLang(baiTiepTheo.title, locale)) : null;
@@ -265,7 +268,7 @@ export default function TrangKhoaV2({
   const onBamChinh = useCallback(() => {
     if (coQuyenHoc) {
       if (!vaoDuoc && coPhienCode) {
-        router.push(tienDo > 0 ? duongBai() : duongBai(allLessons[0]?.id));
+        router.push(tienDo > 0 ? duongBai() : duongBai(baiHocDau(allLessons)?.id));
         return;
       }
       void batDauHoc();
@@ -352,11 +355,16 @@ export default function TrangKhoaV2({
     [sections],
   );
 
+  // KH-12: đã chọn ngành thì ghi kỳ theo khung ngành đó — cùng con số với /academy (ô kỳ trong CSDL chỉ giữ được một ngành).
+  const { profile: hoSoNganh } = useAcademyProfile();
+  const kyKhung = isAcademy ? kyTheoKhung(hoSoNganh, course.courseCode) : null;
+  const tenKyHoc = kyKhung ? `Kỳ ${kyKhung}` : course.semesterName;
+
   const eyebrowMuc: string[] = isAcademy
     ? [
         course.courseCode ? giaiMa(course.courseCode) : '',
         k.fptuAcademy,
-        tenKyAcademy(course.semesterName, c, locale),
+        tenKyAcademy(tenKyHoc, c, locale),
       ].filter(Boolean)
     : [
         course.loTrinhKy != null ? c.hocKy(course.loTrinhKy) : '',
@@ -972,9 +980,11 @@ function KhoaLienQuanV2({
       huy = true;
     };
   }, [soKy]);
+  const { profile: hoSoNganh } = useAcademyProfile();
 
   if (isAcademy) {
-    const kyAcademy = tenKyAcademy(course.semesterName, c, locale);
+    const kyKhung = kyTheoKhung(hoSoNganh, course.courseCode);
+    const kyAcademy = tenKyAcademy(kyKhung ? `Kỳ ${kyKhung}` : course.semesterName, c, locale);
     return (
       <div className={PHAN_CACH_MUC}>
         <p className="text-ct-sm text-ct-text-2">

@@ -16,7 +16,7 @@
  * Bài đang làm tự lưu localStorage (luuBai.ts — ThiMay.tsx ghi mỗi lần đổi).
  */
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { DeDoc, DeNghe, Nhom, PhanDoc, PhanNghe } from './de/types';
+import type { DeDoc, DeNghe, KyNang, Nhom, PhanDoc, PhanNghe } from './de/types';
 import { chamNhom, cauTheoSo, dinhDangGio, type KetQuaCau } from './cham';
 import { NhomCau } from './Nhom';
 import { BaiDoc, LoiThoai, type ToSang } from './BaiDoc';
@@ -24,6 +24,9 @@ import { ThanhThi, HoiNop, HelpNoiDung, useDongHo } from './ThanhThi';
 import { useHienThi } from '../chung/MenuTren';
 import { play, stopAudio, setRate, getRate, getVolume, setVolume, type Clip } from '@/components/sach-hoc/audio';
 import s from '../chung/cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
+import { nhanDe } from './nhanDe';
 
 export type TrangThaiLam = {
   ans: Record<number, string>;
@@ -54,6 +57,7 @@ const KHOA_CHIA = 'ielts-cdt:chia';
 const KIEM_TRA_GIAY = 120;
 
 export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, onNop, onThoat }: Props) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const xem = !!kq;
   const { tc, doi, thuocTinh } = useHienThi();
   const phan = useMemo(() => (de.phan as (PhanDoc | PhanNghe)[]).filter((p) => phanChon.includes(p.so)), [de, phanChon]);
@@ -233,7 +237,8 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
     const ns = (nhomTheoPhan.get(so) ?? []).flatMap((g) => Array.from({ length: g.den - g.tu + 1 }, (_, i) => g.tu + i));
     return { lam: ns.filter((n) => (tt.ans[n] ?? '').trim()).length, tong: ns.length, ns };
   };
-  const tenPhan = laNghe ? 'Part' : 'Passage';
+  const laSangLoc = (de.kyNang as KyNang) === 'sangloc'; // Đề 0 mượn khung bài đọc
+  const tenPhan = laNghe || laSangLoc ? 'Part' : 'Passage';
   const chuaLam = cacSo.filter((n) => !(tt.ans[n] ?? '').trim());
 
   const phanHien = phan.find((p) => p.so === phanDang) ?? phan[0];
@@ -274,28 +279,28 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
   return (
     <div className={`${s.goc} ${s.thi}`} {...thuocTinh}>
       <ThanhThi
-        tenBai={de.ten} kyNang={laNghe ? 'Listening' : 'Reading'} cheDo={cheDoChu} con={con} daQua={daQua} xem={xem}
+        tenBai={nhanDe(lg, de.ten)} kyNang={laNghe ? 'Listening' : laSangLoc ? 'Screening' : 'Reading'} cheDo={cheDoChu} con={con} daQua={daQua} xem={xem}
         tc={tc} doi={doi} onThoat={() => { stopAudio(); onThoat(); }} onNop={xem ? undefined : () => setHoiNop(true)}
         phu={phuDongHo} help={<HelpNoiDung kyNang={laNghe ? 'nghe' : 'doc'} />}
         them={(
           <>
             {laNghe && (
-              <label className={s.amLuong} title="Âm lượng">
-                🔊<input type="range" min={0} max={1} step={0.05} value={vol} aria-label="Âm lượng" onChange={(e) => { const v = Number(e.target.value); setVol(v); setVolume(v); }} />
+              <label className={s.amLuong} title={tx.amLuong}>
+                🔊<input type="range" min={0} max={1} step={0.05} value={vol} aria-label={tx.amLuong} onChange={(e) => { const v = Number(e.target.value); setVol(v); setVolume(v); }} />
               </label>
             )}
-            {!laNghe && <button type="button" className={s.iconBtn} onClick={() => setMoNote((v) => !v)} aria-expanded={moNote} title="Tô sáng & ghi chú">📝 {theNotes.length || ''}</button>}
+            {!laNghe && <button type="button" className={s.iconBtn} onClick={() => setMoNote((v) => !v)} aria-expanded={moNote} title={tx.toGhi}>📝 {theNotes.length || ''}</button>}
           </>
         )}
       />
       {canh && <div className={s.canhBao} role="alert">⏰ {canh}</div>}
       {moNote && (
-        <div className={s.dsNote} aria-label="Ghi chú">
+        <div className={s.dsNote} aria-label={tx.ghiChu}>
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, marginBottom: 6 }}>
             <b>Notes ({theNotes.length}) · Highlights ({soTo})</b>
             {!xem && soTo > 0 && <button type="button" className={s.nutNho} onClick={() => setHl(phanHien.so)(() => [])}>Clear all ({tenPhan} {phanHien.so})</button>}
           </div>
-          {theNotes.length === 0 && <p className={s.mo} style={{ margin: 0 }}>Chọn chữ trong bài đọc → chuột phải → <b>Note</b>.</p>}
+          {theNotes.length === 0 && <p className={s.mo} style={{ margin: 0 }}>{tx.cachGhi}{' '}<b>Note</b>.</p>}
           <ul style={{ margin: 0, padding: 0 }}>
             {theNotes.map(({ so, h }) => {
               const p = (phan as PhanDoc[]).find((x) => x.so === so);
@@ -313,7 +318,7 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
       {hoiNop && (
         <HoiNop chuaLam={chuaLam} co={tt.co.filter((n) => cacSo.includes(n)).sort((a, b) => a - b)} tong={cacSo.length} toiCau={toiCau}
           dong={() => setHoiNop(false)} nop={() => { setHoiNop(false); stopAudio(); onNop?.(); }}
-          dongThem={laNghe && nghe.dang ? <p className={s.loi} style={{ marginTop: 0 }}>Băng đang phát — nộp bây giờ là bỏ phần còn lại.</p> : undefined} />
+          dongThem={laNghe && nghe.dang ? <p className={s.loi} style={{ marginTop: 0 }}>{tx.bangDangPhat}</p> : undefined} />
       )}
 
       {/* ── Giữa ── */}
@@ -331,9 +336,9 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
                 <h2 className={s.tieuDeDoc}>Part {phanHien.so} — {phanHien.tieuDe}</h2>
                 <p className={s.gioiThieu}>{(phanHien as PhanNghe).boiCanh}</p>
                 <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap', marginBottom: 10 }}>
-                  <button type="button" className={s.nutPhu} onClick={() => phatPhan(phanHien.so, 0, false)}>▶ Nghe lại cả Part {phanHien.so}</button>
-                  {nghe.dang && <button type="button" className={s.nutPhu} onClick={() => stopAudio()}>■ Dừng</button>}
-                  <span className={s.mo}>Bấm ▶ ở từng câu thoại để nghe lại đúng đoạn đó.</span>
+                  <button type="button" className={s.nutPhu} onClick={() => phatPhan(phanHien.so, 0, false)}>{tx.ngheLaiPart(phanHien.so)}</button>
+                  {nghe.dang && <button type="button" className={s.nutPhu} onClick={() => stopAudio()}>{tx.dungPhat}</button>}
+                  <span className={s.mo}>{tx.bamCau}</span>
                 </div>
                 <LoiThoai loi={(phanHien as PhanNghe).loi} ev={evHien} dangDong={nghe.phan === phanHien.so ? nghe.dong : -1} onPhat={(i) => phatDong(phanHien.so, i)} />
               </>
@@ -354,7 +359,7 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
           </div>
         )}
         {cotTrai && (
-          <button type="button" className={s.thanh} aria-label="Kéo để đổi độ rộng hai cột (hoặc dùng phím ← →)" onPointerDown={keo}
+          <button type="button" className={s.thanh} aria-label={tx.keoCotPhim} onPointerDown={keo}
             onKeyDown={(e) => { if (e.key === 'ArrowLeft') { e.stopPropagation(); setChia((v) => Math.max(25, v - 2)); } if (e.key === 'ArrowRight') { e.stopPropagation(); setChia((v) => Math.min(75, v + 2)); } }} />
         )}
         <div className={`${s.cot} ${s.cotHoi} ${cotTrai && tab === 'doc' ? s.anHep : ''}`} style={laNghe && !xem ? { maxWidth: 980, margin: '0 auto' } : undefined}>
@@ -362,25 +367,24 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
             <div className={s.ngheThanh}>
               {cheDo === 'full' ? (
                 tt.daNghe ? (
-                  <span>{nghe.dang ? <>🔊 Now playing <b>Part {nghe.phan}</b>{nghe.dong === -1 ? ' — time to read the questions' : ''}. Băng phát một lần, không dừng, không tua.</> : con != null ? <>Băng đã hết. Kiểm tra lại đáp án — tự nộp sau <b>{dinhDangGio(con)}</b>.</> : 'Băng đã phát (tải lại trang giữa chừng thì không phát lại được — như thi thật). Bấm Submit khi xong.'}</span>
+                  <span>{nghe.dang ? <>🔊 Now playing <b>Part {nghe.phan}</b>{tx.motLan(nghe.dong === -1 ? ' — time to read the questions' : '')}</> : con != null ? <>{tx.bangHet}{' '}<b>{dinhDangGio(con)}</b>.</> : tx.bangDaPhat}</span>
                 ) : (
                   <>
-                    <button type="button" className={s.batDau} onClick={phatToanBo}>▶ Phát băng</button>
-                    <span className={s.mo}>Băng sẽ tự chạy. Nếu không nghe thấy, bấm nút này.</span>
+                    <button type="button" className={s.batDau} onClick={phatToanBo}>{tx.phatBang}</button>
+                    <span className={s.mo}>{tx.bangTuChay}</span>
                   </>
                 )
               ) : (
                 <>
-                  <button type="button" className={s.nutPhu} onClick={() => phatPhan(phanHien.so)}>▶ Phát Part {phanHien.so}</button>
-                  <button type="button" className={s.nutPhu} disabled={!nghe.dang || nghe.dong <= 0} onClick={() => phatPhan(nghe.phan ?? phanHien.so, Math.max(0, nghe.dong - 1), false)} title="Câu trước">⏮</button>
-                  <button type="button" className={s.nutPhu} disabled={!nghe.dang || nghe.dong < 0} onClick={() => phatPhan(nghe.phan ?? phanHien.so, nghe.dong + 1, false)} title="Câu sau">⏭</button>
-                  <button type="button" className={s.nutPhu} disabled={!nghe.dang} onClick={() => stopAudio()}>■ Dừng</button>
-                  <label className={s.mo}>Tốc độ{' '}
-                    <select value={toc} onChange={(e) => { const v = Number(e.target.value); setRate(v); setToc(v); }} style={{ height: 30 }}>
+                  <button type="button" className={s.nutPhu} onClick={() => phatPhan(phanHien.so)}>{tx.phatPart(phanHien.so)}</button>
+                  <button type="button" className={s.nutPhu} disabled={!nghe.dang || nghe.dong <= 0} onClick={() => phatPhan(nghe.phan ?? phanHien.so, Math.max(0, nghe.dong - 1), false)} title={tx.cauTruoc}>⏮</button>
+                  <button type="button" className={s.nutPhu} disabled={!nghe.dang || nghe.dong < 0} onClick={() => phatPhan(nghe.phan ?? phanHien.so, nghe.dong + 1, false)} title={tx.cauSau}>⏭</button>
+                  <button type="button" className={s.nutPhu} disabled={!nghe.dang} onClick={() => stopAudio()}>{tx.dungPhat}</button>
+                  <label className={s.mo}>{tx.tocDo}{' '}<select value={toc} onChange={(e) => { const v = Number(e.target.value); setRate(v); setToc(v); }} style={{ height: 30 }}>
                       {[0.75, 0.9, 1, 1.15, 1.25].map((v) => <option key={v} value={v}>{v}×</option>)}
                     </select>
                   </label>
-                  <span className={s.mo}>{nghe.dang ? `Đang phát Part ${nghe.phan}${nghe.dong >= 0 ? ` · câu thoại ${nghe.dong + 1}` : ''}` : 'Practice: nghe lại, tua từng câu thoại.'}</span>
+                  <span className={s.mo}>{nghe.dang ? tx.dangPhatPart(nghe.phan ?? '', nghe.dong >= 0 ? tx.cauThoai(nghe.dong + 1) : '') : tx.practiceMo}</span>
                 </>
               )}
             </div>
@@ -410,7 +414,7 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
                 const cls = [s.oSo, xem ? (k?.dung ? s.oSoDung : s.oSoSai) : (tt.ans[n] ?? '').trim() ? s.oSoLam : '', cauDang === n ? s.oSoDang : '', co.has(n) ? s.oSoCo : ''].join(' ');
                 return (
                   <button key={n} type="button" className={cls} onClick={() => toiCau(n)}
-                    aria-label={`Câu ${n}${(tt.ans[n] ?? '').trim() ? ', đã trả lời' : ', chưa trả lời'}${co.has(n) ? ', có cờ' : ''}`}>{n}</button>
+                    aria-label={tx.cauTrangThai(n, (tt.ans[n] ?? '').trim() ? tx.daTraLoi : tx.chuaTraLoi, co.has(n) ? tx.coCo : '')}>{n}</button>
                 );
               })}
             </div>
@@ -418,10 +422,10 @@ export function PhongLam({ de, cheDo, phanChon, tt, setTt, kq, cauMo, buocBo, on
         })}
         <div className={s.duoiPhai}>
           {!xem && cauDang != null && (
-            <button type="button" className={`${s.iconBtn} ${co.has(cauDang) ? s.coOn : ''}`} onClick={() => datCo(cauDang)} aria-pressed={co.has(cauDang)} title="Cắm cờ xem lại câu đang làm (Alt+F)">⚑ Review</button>
+            <button type="button" className={`${s.iconBtn} ${co.has(cauDang) ? s.coOn : ''}`} onClick={() => datCo(cauDang)} aria-pressed={co.has(cauDang)} title={tx.camCoDang}>⚑ Review</button>
           )}
-          <button type="button" className={s.iconBtn} onClick={() => buoc(-1)} aria-label="Câu trước (←)">◀</button>
-          <button type="button" className={s.iconBtn} onClick={() => buoc(1)} aria-label="Câu sau (→)">▶</button>
+          <button type="button" className={s.iconBtn} onClick={() => buoc(-1)} aria-label={tx.cauTruocPhim}>◀</button>
+          <button type="button" className={s.iconBtn} onClick={() => buoc(1)} aria-label={tx.cauSauPhim}>▶</button>
         </div>
       </footer>
     </div>

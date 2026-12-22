@@ -1,7 +1,7 @@
 /** cd frontend && npx tsx --test src/lib/phongThi/phongThi.test.ts */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
-import { duongCu } from './duongCu';
+import { chuyenPhongThi, duongCu } from './duongCu';
 import { bangGio, docTraLoi } from './luot';
 import { conNgay, ngayVn } from './ngayThi';
 import { maTrongLoiGiai } from './maTrongLoiGiai';
@@ -61,4 +61,9 @@ it('đồng hồ, bài đã lưu, đếm ngày thi', () => {
   assert.deepEqual(docTraLoi({ 1: [0, 2], 2: 'mã', 3: null }), { chon: { 1: [0, 2] }, code: { 2: 'mã' } });
   assert.equal(conNgay('2026-12-23', '2027-01-01'), 9);
   assert.equal(ngayVn(new Date('2026-12-22T18:00:00Z')), '2026-12-23');
+});
+it('middleware: đường cũ đổi sang đường mới, đường mới để yên', () => {
+  const d = (u: string) => { const x = new URL(u, 'https://a.b'); return chuyenPhongThi(x.pathname, x.searchParams); };
+  assert.deepEqual(['/exam/mo-phong', '/exam/mo-phong?course=CSD201', '/exam/mo-phong/fe/12', '/exam?course=JPD113&kind=READING'].map(d), ['/exam', '/exam/CSD201', '/exam/phong/12', '/exam/JPD113?the=fe']);
+  assert.deepEqual(['/exam', '/exam?ky=5&co=pe', '/exam?muc=lich-su', '/exam?course=//evil.com'].map(d), [null, null, null, null]);
 });

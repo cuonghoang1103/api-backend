@@ -1,0 +1,452 @@
+{
+ "_": {
+  "ten": "Docker",
+  "moTa": "The full Docker path: container architecture, installation, images and Dockerfiles, running containers from the CLI, networking, storage, Docker Compose, registries, image optimization and security, debugging, and moving on to Kubernetes or Swarm."
+ },
+ "_chang": {
+  "Kiến trúc Container": {
+   "ten": "Container Architecture",
+   "tenNgan": "Container Architecture"
+  },
+  "Cài đặt & CLI": {
+   "ten": "Installation & CLI",
+   "tenNgan": "Installation & CLI"
+  },
+  "Image & Dockerfile": {
+   "ten": "Image & Dockerfile",
+   "tenNgan": "Image & Dockerfile"
+  },
+  "Mạng & Lưu trữ": {
+   "ten": "Networking & Storage",
+   "tenNgan": "Networking & Storage"
+  },
+  "Docker Compose & Swarm": {
+   "ten": "Docker Compose & Swarm",
+   "tenNgan": "Docker Compose & Swarm"
+  },
+  "Container Registry": {
+   "ten": "Container Registry",
+   "tenNgan": "Container Registry"
+  },
+  "Bảo mật & Tối ưu": {
+   "ten": "Security & Optimization",
+   "tenNgan": "Security & Optimization"
+  },
+  "Debug & CI": {
+   "ten": "Debug & CI",
+   "tenNgan": "Debug & CI"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Kiến trúc Container › Bare Metal vs VMs vs Containers": {
+  "ten": "Bare Metal vs VMs vs Containers",
+  "moTa": "Containers share the host kernel (lightweight, fast to start), unlike VMs, which virtualize a whole OS."
+ },
+ "Kiến trúc Container › Namespaces & cgroups": {
+  "ten": "Namespaces & Cgroups",
+  "moTa": "Namespaces isolate processes, network and filesystem; cgroups limit CPU and RAM. Together they are the Linux foundation of containers."
+ },
+ "Kiến trúc Container › Union Filesystems": {
+  "ten": "Union Filesystems",
+  "moTa": "The mechanism that stacks layers on top of each other (OverlayFS). It explains why image rebuilds and caching are fast."
+ },
+ "Kiến trúc Container › Giới thiệu lộ trình Docker": {
+  "ten": "Introduction to the Docker Roadmap",
+  "moTa": "This roadmap takes you from basic concepts to real-world deployment. Each step builds on the one before, so you understand deeply before you practice."
+ },
+ "Kiến trúc Container › Container là gì?": {
+  "ten": "What Is a Container?",
+  "moTa": "A container is a packaging unit that holds code, runtime, libraries and settings, so an application runs the same way in every environment, from a dev machine to production."
+ },
+ "Kiến trúc Container › Tại sao cần Container?": {
+  "ten": "Why Use Containers?",
+  "moTa": "Containers solve the \"works on my machine\" problem by packaging the whole runtime environment. They isolate applications and use resources more efficiently than VMs."
+ },
+ "Kiến trúc Container › Công nghệ nền tảng của Container": {
+  "ten": "Core Container Technologies",
+  "moTa": "Docker builds on Linux kernel features: namespaces isolate processes, cgroups limit resources, and a union filesystem (overlay2) stores image layers efficiently."
+ },
+ "Kiến trúc Container › Kiến trúc Docker và Container Ecosystem": {
+  "ten": "Docker Architecture and the Container Ecosystem",
+  "moTa": "Understand how Docker is built: the Docker daemon, containerd, runc and the OCI runtime spec. Knowing each component's role helps you debug and pick the right tool for each situation."
+ },
+ "Kiến trúc Container › containerd và OCI": {
+  "ten": "containerd and OCI",
+  "moTa": "containerd is the main container runtime Docker uses underneath. The OCI (Open Container Initiative) defines two standards: runtime-spec for running containers and image-spec for the image format. Understanding OCI helps you debug and choose the right tools."
+ },
+ "Kiến trúc Container › Thiết kế ứng dụng cho Container": {
+  "ten": "Designing Applications for Containers",
+  "moTa": "Containers call for stateless application design: keep state outside, in a volume or a database. Pass configuration through environment variables instead of hard-coding it. A health check endpoint lets the container runtime monitor the application's status."
+ },
+ "Kiến trúc Container › Các công nghệ nền tảng — BuildKit, Kaniko, img": {
+  "ten": "Build Tools: BuildKit, Kaniko, Img",
+  "moTa": "By default Docker uses its legacy build engine. BuildKit supports parallel builds, smarter caching and smaller images. Use it when a project needs fast CI/CD or builds without a Docker daemon."
+ },
+ "Kiến trúc Container › Thực hành chặng: Kiến trúc Container": {
+  "ten": "Stage Practice: Container Architecture",
+  "moTa": "You can do the main work of the \"Container Architecture\" stage on your own."
+ },
+ "Kiến trúc Container › Kiểm tra chặng: Kiến trúc Container": {
+  "ten": "Stage Check: Container Architecture",
+  "moTa": "You know which parts of \"Container Architecture\" you have mastered and which to revisit."
+ },
+ "Cài đặt & CLI › Docker Desktop / Engine (Linux)": {
+  "ten": "Docker Desktop / Engine (Linux)",
+  "moTa": "Install Docker on macOS/Windows (Docker Desktop) or on Linux (Docker Engine directly)."
+ },
+ "Cài đặt & CLI › Docker CLI & docker run": {
+  "ten": "Docker CLI & docker run",
+  "moTa": "docker run/ps/exec/logs/stop are the basic commands for working with containers."
+ },
+ "Cài đặt & CLI › Quản lý package trong Linux": {
+  "ten": "Package Management in Linux",
+  "moTa": "Container images are usually Linux-based, so you need to install and update software with a package manager (apt, yum/dnf, apk) to write Dockerfiles effectively."
+ },
+ "Cài đặt & CLI › Câu lệnh Shell cơ bản": {
+  "ten": "Basic Shell Commands",
+  "moTa": "The shell (bash/sh) is your main tool for interacting with containers: navigating files, reading logs, debugging processes and processing text. Commands such as grep, awk, sed, chmod and chown are essential."
+ },
+ "Cài đặt & CLI › Lập trình với ngôn ngữ scripting": {
+  "ten": "Programming with a Scripting Language",
+  "moTa": "Shell scripting automates tasks inside containers (startup scripts, health checks). Python is also common in the Docker world; many tools and CLIs are written in it."
+ },
+ "Cài đặt & CLI › Cài đặt Docker": {
+  "ten": "Installing Docker",
+  "moTa": "Install Docker on your computer: Docker Desktop for Windows/macOS or Docker Engine directly on Linux. Verify the installation with docker run hello-world."
+ },
+ "Cài đặt & CLI › Docker CLI Nâng Cao": {
+  "ten": "Advanced Docker CLI",
+  "moTa": "You know advanced CLI commands such as docker inspect, docker stats and docker top for checking container state. You know how to use docker system df to see how much disk space Docker is using."
+ },
+ "Cài đặt & CLI › Docker System Prune": {
+  "ten": "Docker System Prune",
+  "moTa": "Use docker system prune, docker image prune and docker container prune to free disk space. The --all and --volumes flags clean more thoroughly, so you avoid a full disk after long use of Docker."
+ },
+ "Cài đặt & CLI › Docker Context": {
+  "ten": "Docker Context",
+  "moTa": "Use docker context to manage several Docker endpoints (local, remote server, Swarm manager). A single command switches the whole CLI to another environment without exporting DOCKER_HOST."
+ },
+ "Cài đặt & CLI › Các câu lệnh CLI cơ bản": {
+  "ten": "Basic CLI Commands",
+  "moTa": "The core commands: `docker run` (create and run a container), `docker ps` (list running containers), `docker exec` (run a command inside a container), `docker stop/start/restart`, `docker rm` and `docker images`. Combine `--name`, `-d`, `-p` and `-v` to control behavior."
+ },
+ "Cài đặt & CLI › Công cụ CLI bổ sung": {
+  "ten": "Additional CLI Tools",
+  "moTa": "Besides the main docker CLI, you should know docker-compose (defines multi-container apps), docker context (switches environments), dive (analyzes image layers), ctop (monitors containers) and lazydocker (a terminal UI). These tools make your daily work more productive."
+ },
+ "Cài đặt & CLI › Các công cụ CLI bổ sung": {
+  "ten": "More CLI Tools",
+  "moTa": "Besides the basic docker CLI, you should know docker stats (resource monitoring), docker inspect (detailed config), dive (image layer analysis) and ctr/crictl (talk directly to the container runtime) for debugging when the docker CLI is not enough."
+ },
+ "Cài đặt & CLI › Công cụ CLI bổ sung — dive, ctop, docker-scan": {
+  "ten": "Extra CLI Tools: Dive, Ctop, Docker-Scan",
+  "moTa": "CLI tools beyond native docker help you inspect images (dive), monitor containers (ctop/top), scan for vulnerabilities (trivy/docker-scan) and interact with containers (ctr, nerdctl). Use them when you need deeper analysis or a replacement for the default tools."
+ },
+ "Cài đặt & CLI › Thực hành chặng: Cài đặt & CLI": {
+  "ten": "Stage Practice: Installation & CLI",
+  "moTa": "You can do the main work of the \"Installation & CLI\" stage on your own."
+ },
+ "Cài đặt & CLI › Kiểm tra chặng: Cài đặt & CLI": {
+  "ten": "Stage Check: Installation & CLI",
+  "moTa": "You know which parts of \"Installation & CLI\" you have mastered and which to revisit."
+ },
+ "Image & Dockerfile › Dockerfiles": {
+  "ten": "Dockerfiles",
+  "moTa": "FROM/RUN/COPY/CMD/ENTRYPOINT make up the recipe for building an image."
+ },
+ "Image & Dockerfile › Building Container Images": {
+  "ten": "Building Container Images",
+  "moTa": "docker build, .dockerignore and the build context."
+ },
+ "Image & Dockerfile › Efficient Layer Caching": {
+  "ten": "Efficient Layer Caching",
+  "moTa": "Put rarely changing instructions (dependencies) at the top to use the cache, so builds are much faster."
+ },
+ "Image & Dockerfile › Multi-stage Builds": {
+  "ten": "Multi-Stage Builds",
+  "moTa": "Separate the build stage (heavy, has the compiler) from the runtime stage (light) to get a compact image."
+ },
+ "Image & Dockerfile › Image Tagging Best Practices": {
+  "ten": "Image Tagging Best Practices",
+  "moTa": "Use clear semver tags and avoid relying on \"latest\" alone in production."
+ },
+ "Image & Dockerfile › Sử dụng Image từ bên thứ ba": {
+  "ten": "Using Third-Party Images",
+  "moTa": "Most workloads use ready-made images from Docker Hub or another registry. Learn to tell official from community images, check tags, scan for security issues and avoid supply chain risks."
+ },
+ "Image & Dockerfile › Container Lifecycle": {
+  "ten": "Container Lifecycle",
+  "moTa": "Master the whole container lifecycle: create, run, pause, unpause, stop, restart and remove. Understand the difference between stop and kill so you do not lose data when stopping a container that is writing logs."
+ },
+ "Image & Dockerfile › Dockerfile HEALTHCHECK": {
+  "ten": "Dockerfile HEALTHCHECK",
+  "moTa": "Declare HEALTHCHECK in the Dockerfile so Docker checks container status automatically. Combine it with docker inspect to see the health history and catch hung containers early without external monitoring."
+ },
+ "Image & Dockerfile › Tối ưu kích thước Image": {
+  "ten": "Optimizing Image Size",
+  "moTa": "A smaller image builds faster, pulls faster and has a smaller attack surface. Use a light base image (Alpine, scratch, distroless), multi-stage builds to drop build tools, fewer RUN layers by combining commands, and delete apt/yum caches in the same layer that created them."
+ },
+ "Image & Dockerfile › Thực hành chặng: Image & Dockerfile": {
+  "ten": "Stage Practice: Image & Dockerfile",
+  "moTa": "You can do the main work of the \"Image & Dockerfile\" stage on your own."
+ },
+ "Image & Dockerfile › Kiểm tra chặng: Image & Dockerfile": {
+  "ten": "Stage Check: Image & Dockerfile",
+  "moTa": "You know which parts of \"Image & Dockerfile\" you have mastered and which to revisit."
+ },
+ "Mạng & Lưu trữ › Networks (bridge/host)": {
+  "ten": "Networks (Bridge/Host)",
+  "moTa": "The default bridge, host mode sharing the network namespace, port mapping, and internal DNS between containers."
+ },
+ "Mạng & Lưu trữ › Volumes": {
+  "ten": "Volumes",
+  "moTa": "Persistent storage managed by Docker that survives container removal."
+ },
+ "Mạng & Lưu trữ › Bind Mounts": {
+  "ten": "Bind Mounts",
+  "moTa": "Map a host directory straight into the container. Good for development (hot reload of code)."
+ },
+ "Mạng & Lưu trữ › Mạng Docker": {
+  "ten": "Docker Networking",
+  "moTa": "Docker offers several network drivers (bridge, host, overlay, none) so containers can talk to each other and to the outside. Choose the driver that fits your application architecture."
+ },
+ "Mạng & Lưu trữ › Ephemeral Filesystem của Container": {
+  "ten": "Ephemeral Container Filesystem",
+  "moTa": "A container's default filesystem lasts only as long as the container: every change is lost when it stops. Understand this to avoid data loss and design your application properly."
+ },
+ "Mạng & Lưu trữ › Overlay Network & Service Discovery": {
+  "ten": "Overlay Network & Service Discovery",
+  "moTa": "Create an overlay network in Docker Swarm so containers communicate through automatic DNS. Understand how service discovery works without manual IP configuration; it is the foundation for building distributed systems."
+ },
+ "Mạng & Lưu trữ › tmpfs Mount": {
+  "ten": "Tmpfs Mount",
+  "moTa": "Use --mount type=tmpfs to mount RAM directly into the container. It suits sensitive temporary data such as session tokens: it is never written to disk and disappears when the container stops."
+ },
+ "Mạng & Lưu trữ › Driver Network Tùy Chỉnh": {
+  "ten": "Custom Network Drivers",
+  "moTa": "Learn the network drivers: none for isolated containers, macvlan for containers that appear as physical devices, ipvlan for flexible subnet splitting. The right driver lets containers fit your network topology."
+ },
+ "Mạng & Lưu trữ › Named Volume & tmpfs Mount": {
+  "ten": "Named Volume & Tmpfs Mount",
+  "moTa": "Tell named volumes, anonymous volumes and tmpfs mounts apart so you pick the right one: volumes for persistent data, tmpfs for sensitive temporary data. Avoid the mistake of using a bind mount when you need portability."
+ },
+ "Mạng & Lưu trữ › Mạng nâng cao — Overlay, CNI và Service Mesh": {
+  "ten": "Advanced Networking: Overlay, CNI and Service Mesh",
+  "moTa": "When containers run on several machines (Docker Swarm or K8s), a single bridge or host network is not enough. An overlay network creates a virtual network across hosts. CNI (Container Network Interface) is the standard for plugging network plugins into an orchestrator. A service mesh (Linkerd, Istio) adds observability, traffic management and mTLS between containers without code changes."
+ },
+ "Mạng & Lưu trữ › Cấu hình Runtime": {
+  "ten": "Runtime Configuration",
+  "moTa": "Docker lets you configure the logging driver (`json-file`, `syslog`, `fluentd`) and storage driver (`overlay2`, `btrfs`, `vfs`) through `daemon.json`. Set `--log-opt` and `--storage-driver`, and limit memory and CPU with `--memory` and `--cpus`. Correct configuration makes debugging easier and allocates resources sensibly."
+ },
+ "Mạng & Lưu trữ › Bảo mật Runtime": {
+  "ten": "Runtime Security",
+  "moTa": "You already know the basics of container security; this part focuses on kernel-level mechanisms: seccomp restricts system calls, AppArmor controls file and network access, and Linux capabilities split root privileges into small units. Apply them with `--security-opt` and `--cap-drop`."
+ },
+ "Mạng & Lưu trữ › Data Persistence": {
+  "ten": "Data Persistence",
+  "moTa": "Use named volumes for databases and data that must persist, tmpfs for sensitive data that only needs to live in RAM, and bind mounts for code that changes constantly. Learn volume drivers (local, rexray, convoy) to connect cloud storage, and back up and restore data containers properly."
+ },
+ "Mạng & Lưu trữ › Cấu hình Docker Daemon": {
+  "ten": "Configuring the Docker Daemon",
+  "moTa": "The Docker daemon is configured through /etc/docker/daemon.json or dockerd flags. Important options include the log driver (json-file, syslog), storage driver (overlay2, devicemapper), registry mirrors and insecure-registries. Use them when you need to change how the daemon stores logs, manages storage or pulls images from a private registry."
+ },
+ "Mạng & Lưu trữ › Thực hành chặng: Mạng & Lưu trữ": {
+  "ten": "Stage Practice: Networking & Storage",
+  "moTa": "You can do the main work of the \"Networking & Storage\" stage on your own."
+ },
+ "Mạng & Lưu trữ › Kiểm tra chặng: Mạng & Lưu trữ": {
+  "ten": "Stage Check: Networking & Storage",
+  "moTa": "You know which parts of \"Networking & Storage\" you have mastered and which to revisit."
+ },
+ "Docker Compose & Swarm › Docker Compose": {
+  "ten": "Docker Compose",
+  "moTa": "Define several services (app, database, cache) in one YAML file and start them with `docker compose up`."
+ },
+ "Docker Compose & Swarm › Docker Swarm": {
+  "ten": "Docker Swarm",
+  "moTa": "Simple orchestration built into the Docker CLI, lighter than Kubernetes."
+ },
+ "Docker Compose & Swarm › Docker Compose cho Dev": {
+  "ten": "Docker Compose for Dev",
+  "moTa": "Use docker-compose.override.yml to override configuration for development: different ports, code mounted as a volume, dev environment variables. This separates dev and prod config without maintaining many separate compose files."
+ },
+ "Docker Compose & Swarm › Docker Swarm: Orchestration": {
+  "ten": "Docker Swarm: Orchestration",
+  "moTa": "Deploy an application to a Swarm cluster with replicas and rolling updates. Containers restart automatically when a node fails, services scale easily with docker service scale, and you roll back when a deployment fails."
+ },
+ "Docker Compose & Swarm › Docker Swarm — Multi-node trong 5 phút": {
+  "ten": "Docker Swarm: Multi-Node in 5 Minutes",
+  "moTa": "Docker Swarm is the orchestrator built into Docker Engine; nothing extra to install. A Swarm cluster has manager nodes (coordination) and worker nodes (run containers). Swarm provides service replication, rolling updates, secret management and an ingress mesh, enough for many production cases and far simpler than Kubernetes."
+ },
+ "Docker Compose & Swarm › Hot Reloading": {
+  "ten": "Hot Reloading",
+  "moTa": "In development, mount the code directory into the container and use a file watcher (nodemon, webpack HMR, gin) to restart or reload automatically when code changes. Combine `docker compose watch` or a volume mount with the hot-reload tools built into your language or framework."
+ },
+ "Docker Compose & Swarm › Developer Experience": {
+  "ten": "Developer Experience",
+  "moTa": "Use devcontainers to standardize the dev environment across a team, the Docker extension for VS Code to debug inside a container, and `docker compose up` to start the whole stack. These tools cut local setup time from days to a few minutes."
+ },
+ "Docker Compose & Swarm › Thực hành chặng: Docker Compose & Swarm": {
+  "ten": "Stage Practice: Docker Compose & Swarm",
+  "moTa": "You can do the main work of the \"Docker Compose & Swarm\" stage on your own."
+ },
+ "Docker Compose & Swarm › Kiểm tra chặng: Docker Compose & Swarm": {
+  "ten": "Stage Check: Docker Compose & Swarm",
+  "moTa": "You know which parts of \"Docker Compose & Swarm\" you have mastered and which to revisit."
+ },
+ "Container Registry › Docker Hub / GHCR": {
+  "ten": "Docker Hub / GHCR",
+  "moTa": "Push and pull images, tags, public and private repositories."
+ },
+ "Container Registry › ECR / GCR / ACR (Cloud Registries)": {
+  "ten": "ECR / GCR / ACR (Cloud Registries)",
+  "moTa": "Each cloud provider's own registry, integrated with IAM and the internal VPC network."
+ },
+ "Container Registry › Docker Registry Authentication": {
+  "ten": "Docker Registry Authentication",
+  "moTa": "Log in to a private registry with docker login to push and pull images. Understand how credentials are stored in ~/.docker/config.json, and manage access tokens for CI/CD instead of real passwords."
+ },
+ "Container Registry › Container Registries (Cloud)": {
+  "ten": "Container Registries (Cloud)",
+  "moTa": "Besides Docker Hub, each cloud platform has its own registry: AWS ECR, Google GCR, Azure ACR and GitHub ghcr.io. They integrate deeply with the platform's IAM/authorization, automatic scanning and private networking. Choose a registry on the same cloud provider to reduce latency and simplify networking."
+ },
+ "Container Registry › Sử dụng Image từ bên thứ ba — verify, pin tag, multi-arch": {
+  "ten": "Using Third-Party Images: Verify, Pin Tags, Multi-Arch",
+  "moTa": "Not every image on Docker Hub or a public registry is trustworthy. Check the source (official image, stars, maintainer), pin by digest instead of tag (avoid :latest drift), and verify that a multi-arch image matches your CPU. Apply this before deploying any image you did not build yourself to production."
+ },
+ "Container Registry › Thực hành chặng: Container Registry": {
+  "ten": "Stage Practice: Container Registry",
+  "moTa": "You can do the main work of the \"Container Registry\" stage on your own."
+ },
+ "Container Registry › Kiểm tra chặng: Container Registry": {
+  "ten": "Stage Check: Container Registry",
+  "moTa": "You know which parts of \"Container Registry\" you have mastered and which to revisit."
+ },
+ "Bảo mật & Tối ưu › Image Security & Scanning": {
+  "ten": "Image Security & Scanning",
+  "moTa": "Scan images for CVE vulnerabilities (docker scout/trivy) before deploying."
+ },
+ "Bảo mật & Tối ưu › Container Security (non-root, least privilege)": {
+  "ten": "Container Security (Non-Root, Least Privilege)",
+  "moTa": "Run processes as non-root inside the container and limit capabilities."
+ },
+ "Bảo mật & Tối ưu › Users & Groups Permissions": {
+  "ten": "Users & Groups Permissions",
+  "moTa": "Use USER in the Dockerfile and map UID/GID with the host to avoid file permission errors on mounts."
+ },
+ "Bảo mật & Tối ưu › Giới Hạn Tài Nguyên Container": {
+  "ten": "Container Resource Limits",
+  "moTa": "Use --memory and --cpus to limit resources so a container cannot consume the whole host. Set --pids-limit to prevent fork bomb attacks. Leaving resources unlimited is a common mistake that crashes the whole host."
+ },
+ "Bảo mật & Tối ưu › Docker Secrets": {
+  "ten": "Docker Secrets",
+  "moTa": "Use docker secret create to store passwords and API keys safely in Swarm. Secrets are encrypted at rest and in transit, mounted into a container only when needed, and do not appear in docker inspect or environment variables."
+ },
+ "Bảo mật & Tối ưu › Cấu Hình Runtime Bảo Mật": {
+  "ten": "Hardened Runtime Configuration",
+  "moTa": "Run containers with a read-only filesystem (--read-only) and block privilege escalation (--security-opt no-new-privileges). Combine them with the default seccomp profile to reduce the syscalls a container can reach and shrink the attack surface."
+ },
+ "Bảo mật & Tối ưu › Runtime Security": {
+  "ten": "Runtime Security",
+  "moTa": "This part extends your security knowledge: use `--security-opt seccomp=profile.json` to apply a custom profile, `--cap-drop ALL` together with `--cap-add` for only the permissions you need, and check capabilities with `docker run --rm alpine capsh --print` to confirm the container has no excess privileges."
+ },
+ "Bảo mật & Tối ưu › Cấu hình Runtime — Storage driver, logging driver, daemon.json": {
+  "ten": "Runtime Configuration: Storage Driver, Logging Driver, daemon.json",
+  "moTa": "The Docker daemon has many runtime options configurable in daemon.json: storage driver (overlay2, btrfs), logging driver (json-file, syslog), registry mirror and insecure registry. Use them when deploying on physical servers or when you need to tune I/O and logging."
+ },
+ "Bảo mật & Tối ưu › Thực hành chặng: Bảo mật & Tối ưu": {
+  "ten": "Stage Practice: Security & Optimization",
+  "moTa": "You can do the main work of the \"Security & Optimization\" stage on your own."
+ },
+ "Bảo mật & Tối ưu › Kiểm tra chặng: Bảo mật & Tối ưu": {
+  "ten": "Stage Check: Security & Optimization",
+  "moTa": "You know which parts of \"Security & Optimization\" you have mastered and which to revisit."
+ },
+ "Debug & CI › Debugging Containers": {
+  "ten": "Debugging Containers",
+  "moTa": "Use docker exec to get into a running container, read logs and inspect."
+ },
+ "Debug & CI › Continuous Integration": {
+  "ten": "Continuous Integration",
+  "moTa": "Build and test images automatically in a CI/CD pipeline."
+ },
+ "Debug & CI › Debug Container Đang Chạy": {
+  "ten": "Debugging a Running Container",
+  "moTa": "Use docker exec -it to open a shell in a running container, docker diff to check filesystem changes, and docker stats to see CPU and memory in real time. This trio is indispensable when a container misbehaves."
+ },
+ "Debug & CI › Docker Logging Configuration": {
+  "ten": "Docker Logging Configuration",
+  "moTa": "Configure a log driver that fits the environment: json-file for local dev, syslog for a central log server, awslogs for CloudWatch. Use docker logs --tail and --since to filter logs efficiently when a container writes a lot."
+ },
+ "Debug & CI › Testcontainers": {
+  "ten": "Testcontainers",
+  "moTa": "Use the Testcontainers library (Java, Go, Python...) to spin up real containers (databases, message queues) in unit tests. Replace mocks with real services for fuller test coverage without depending on external services."
+ },
+ "Debug & CI › Tích hợp Docker vào CI/CD Pipeline": {
+  "ten": "Integrating Docker into a CI/CD Pipeline",
+  "moTa": "Integrating Docker into CI/CD means every commit produces a tested image that is ready to deploy. A standard pipeline builds the image, runs unit and integration tests in a container, scans for vulnerabilities, then pushes the image to a registry tagged with the commit hash or semver."
+ },
+ "Debug & CI › Chạy Container": {
+  "ten": "Running Containers",
+  "moTa": "Use `--restart` (no, on-failure, unless-stopped, always) so a container restarts after a crash or a Docker restart. Use `--init` to run tini inside the container in place of the PID 1 process, which handles zombie processes correctly. Combine with `HEALTHCHECK` in the Dockerfile."
+ },
+ "Debug & CI › Thực hành chặng: Debug & CI": {
+  "ten": "Stage Practice: Debug & CI",
+  "moTa": "You can do the main work of the \"Debug & CI\" stage on your own."
+ },
+ "Debug & CI › Kiểm tra chặng: Debug & CI": {
+  "ten": "Stage Check: Debug & CI",
+  "moTa": "You know which parts of \"Debug & CI\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: đóng gói một hệ thống nhiều dịch vụ": {
+  "ten": "Project: Package a Multi-Service System",
+  "moTa": "You can package a multi-service system so it is safe and reproducible."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Sang Kubernetes": {
+  "ten": "Moving to Kubernetes",
+  "moTa": "Orchestrate containers at large scale, when a single host or Compose is not enough."
+ },
+ "Tiếp tục học › Database trong Container": {
+  "ten": "Database in Container",
+  "moTa": "Many popular databases (PostgreSQL, MySQL, MongoDB, Redis) are distributed as images. You need to know how to mount volumes for persistent data, configure the network and set up for production."
+ },
+ "Tiếp tục học › Container Ecosystem & Standards": {
+  "ten": "Container Ecosystem & Standards",
+  "moTa": "Learn the OCI runtime spec that Docker follows, containerd as the underlying runtime engine, nerdctl as a Docker-compatible CLI for containerd, and Podman as a daemonless alternative. Understanding the ecosystem helps you choose the right tool for each use case."
+ },
+ "Tiếp tục học › Deploy Container lên Production": {
+  "ten": "Deploying Containers to Production",
+  "moTa": "There are several ways to get containers into production. The simplest is to run on a VM (SSH in, docker run). The next step is an orchestrator such as Docker Swarm or Kubernetes. The most common approach today is a managed Kubernetes from a cloud provider (EKS, GKE, AKS) or a PaaS."
+ },
+ "Tiếp tục học › Nền tảng PaaS hỗ trợ Container": {
+  "ten": "PaaS Platforms for Containers",
+  "moTa": "A PaaS (Platform as a Service) lets you deploy containers without managing servers or an orchestrator. Heroku has long supported Dockerfiles, and Render and Railway also pull images from a registry or build directly. It suits fast deploys, staging environments, or personal projects where you do not want to worry about infrastructure."
+ },
+ "Tiếp tục học › Kubernetes (K8s) — Điều phối container quy mô lớn": {
+  "ten": "Kubernetes (K8s): Large-Scale Container Orchestration",
+  "moTa": "Kubernetes is the de facto standard for orchestrating containers in production. Where docker-compose runs multiple containers on one machine, K8s extends across many nodes, with self-healing, rolling updates and horizontal scaling. You can run K8s locally with minikube or Kind before using a managed service."
+ },
+ "Tiếp tục học › Nomad — Lựa chọn thay thế nhẹ cho Kubernetes": {
+  "ten": "Nomad: A Lightweight Alternative to Kubernetes",
+  "moTa": "HashiCorp Nomad is a simpler scheduler than Kubernetes that still supports containers (through the docker driver), jobs and multi-region deployment. Nomad needs no complicated setup, its configuration is shorter, and it integrates well with the HashiCorp toolset (Vault, Consul). It fits when you want a lightweight solution or already use the HashiCorp ecosystem."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

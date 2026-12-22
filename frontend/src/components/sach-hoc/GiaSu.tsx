@@ -7,41 +7,46 @@ import { play } from './audio';
 import { MiniCuong } from './MiniCuong';
 import ChatMarkdown from '@/components/chat/ChatMarkdown';
 import type { TutorAsk } from './tutorContext';
-import type { LuotGiaSu } from './lichSuGiaSu';
+import { LOI_GIAN_DOAN, type LuotGiaSu } from './lichSuGiaSu';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import type { Chu } from './chu/chung';
+import { Dam, Chen } from './chu/nen';
 
 export type Turn = LuotGiaSu;
 
-/** Bốn nút đặt sẵn — ứng với các `y` mới trong src/services/ielts/hoiAI.service.ts. */
-const CHIPS: TutorAsk[] = [
-  { label: 'Giảng lại trang này dễ hiểu hơn', y: 'giang' },
-  { label: 'Hướng dẫn tôi học trang này', y: 'huongdan' },
-  { label: 'Cho thêm ví dụ', y: 'vidu' },
-  { label: 'Kiểm tra nhanh tôi 3 câu', y: 'kiemtra' },
-];
-
+/** Bốn nút đặt sẵn — ứng với các `y` mới trong src/services/ielts/hoiAI.service.ts. `cauHoi` là lời gửi cho AI, không phải chữ giao diện. */
+const dungNut = (cx: Chu): { CHIPS: TutorAsk[]; FOLLOW: TutorAsk[] } => ({
+CHIPS: [
+  { label: cx.hoiGiang, y: 'giang' },
+  { label: cx.hoiHuongDan, y: 'huongdan' },
+  { label: cx.hoiViDu, y: 'vidu' },
+  { label: cx.hoiKiemTra, y: 'kiemtra' },
+],
 /** Câu hỏi tiếp sau một câu trả lời — hỏi tiếp dựa trên chính câu vừa trả lời. */
-const FOLLOW: TutorAsk[] = [
-  { label: 'Giải thích dễ hơn nữa', cauHoi: 'Giải thích lại câu trả lời vừa rồi dễ hơn nữa, như cho người mới bắt đầu hoàn toàn.' },
-  { label: 'Thêm ví dụ khác', cauHoi: 'Cho thêm 3 ví dụ khác cho ý vừa giải thích, kèm nghĩa tiếng Việt.' },
-  { label: 'Ra bài tập cho tôi', cauHoi: 'Ra 3 câu bài tập ngắn (dịch Việt → Anh) về đúng ý vừa giải thích. Đáp án để cuối dưới dòng **Đáp án**.' },
-];
+FOLLOW: [
+  { label: cx.hoiDeHon, cauHoi: 'Giải thích lại câu trả lời vừa rồi dễ hơn nữa, như cho người mới bắt đầu hoàn toàn.' },
+  { label: cx.hoiViDuKhac, cauHoi: 'Cho thêm 3 ví dụ khác cho ý vừa giải thích, kèm nghĩa tiếng Việt.' },
+  { label: cx.hoiBaiTap, cauHoi: 'Ra 3 câu bài tập ngắn (dịch Việt → Anh) về đúng ý vừa giải thích. Đáp án để cuối dưới dòng **Đáp án**.' },
+],
+});
 
 /** Câu tiếng Anh in nghiêng trong câu trả lời (`*...*`) — để bấm nghe cả loạt. */
 function englishExamples(md: string): string[] {
   return [...md.matchAll(/(?<![*\w])\*([^*\n]{3,160})\*(?!\*)/g)]
     .map((m) => m[1].trim())
-    .filter((t) => /^[A-Za-z0-9 ,.'’?!:;()\-]+$/.test(t) && /[a-z]/i.test(t));
+    .filter((t) => /^[A-Za-z0-9 ,.'’?!:;()-]+$/.test(t) && /[a-z]/i.test(t));
 }
 
 function AnswerTools({ text }: { text: string }) {
+  const cx = useChu();
   const [copied, setCopied] = useState(false);
   const ex = englishExamples(text);
   return (
     <div className={s.ansTools}>
       {ex.length > 0 && (
         <button type="button" className={s.ansTool} onClick={() => play(ex.map((text) => ({ text })))}>
-          <Volume2 size={13} /> Nghe {ex.length} ví dụ
+          <Volume2 size={13} /> {cx.ngheViDu(ex.length)}
         </button>
       )}
       <button
@@ -54,7 +59,7 @@ function AnswerTools({ text }: { text: string }) {
           }).catch(() => {});
         }}
       >
-        {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? 'Đã chép' : 'Chép'}
+        {copied ? <Check size={13} /> : <Copy size={13} />} {copied ? cx.daChep : cx.chep}
       </button>
     </div>
   );
@@ -86,6 +91,8 @@ export function GiaSu({
   /** Mở cuộc gọi luyện phát âm bằng giọng (chỉ khoá IELTS). */
   onGoi?: () => void;
 }) {
+  const cx = useChu();
+  const { CHIPS, FOLLOW } = dungNut(cx);
   const [text, setText] = useState('');
   const [the, setThe] = useState<'hoi' | 'hl'>('hoi');
   const bodyRef = useRef<HTMLDivElement>(null);
@@ -113,28 +120,28 @@ export function GiaSu({
         <MiniCuong size={46} nghi={asking} />
         <div className="min-w-0 flex-1" style={{ position: 'relative' }}>
           <div className={s.thTen}>CuongMini</div>
-          <div className={s.thTrangThai} data-nghi={asking || undefined} title={`${name} · Đang học: ${lessonTitle}`}>
+          <div className={s.thTrangThai} data-nghi={asking || undefined} title={`${name} · ${cx.dangHocTen(lessonTitle)}`}>
             <i /><span className={s.thChip}>{name.replace(/^Gia sư\s*/i, '')}</span>
-            <span className={s.thCat}>{asking ? 'Đang soạn câu trả lời…' : `Đang học: ${lessonTitle}`}</span>
+            <span className={s.thCat}>{asking ? cx.dangSoanTl : cx.dangHocTen(lessonTitle)}</span>
           </div>
         </div>
         {onGoi && (
-          <button type="button" className={`${s.goiMoNut} ${s.thGoi}`} onClick={onGoi} title="Gọi CuongMini luyện nói — đọc theo câu mẫu, máy chấm và sửa bằng tiếng Việt">
-            <Phone size={14} /><span>Luyện nói</span>
+          <button type="button" className={`${s.goiMoNut} ${s.thGoi}`} onClick={onGoi} title={cx.goiTip}>
+            <Phone size={14} /><span>{cx.luyenNoiNut}</span>
           </button>
         )}
         {turns.length > 0 && (
-          <button type="button" className={s.iconBtn} onClick={onClear} aria-label="Xoá cuộc trò chuyện của bài này" title="Xoá cuộc trò chuyện của bài này">
+          <button type="button" className={s.iconBtn} onClick={onClear} aria-label={cx.xoaTroChuyen} title={cx.xoaTroChuyen}>
             <Trash2 size={16} />
           </button>
         )}
         {onRong && (
-          <button type="button" className={`${s.iconBtn} ${s.nutRong}`} onClick={onRong} aria-pressed={!!rong} aria-label={rong ? 'Thu hẹp khung gia sư' : 'Mở rộng khung gia sư'} title={rong ? 'Thu hẹp khung gia sư' : 'Mở rộng khung gia sư (chữ to, dễ đọc câu trả lời dài)'}>
+          <button type="button" className={`${s.iconBtn} ${s.nutRong}`} onClick={onRong} aria-pressed={!!rong} aria-label={rong ? cx.thuHepKhung : cx.moRongKhung} title={rong ? cx.thuHepKhung : cx.moRongKhungTip}>
             {rong ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
           </button>
         )}
         {onClose && (
-          <button type="button" className={s.iconBtn} onClick={onClose} aria-label={closeLabel ?? 'Đóng'} title={closeLabel ?? 'Đóng'}>
+          <button type="button" className={s.iconBtn} onClick={onClose} aria-label={closeLabel ?? cx.dong} title={closeLabel ?? cx.dong}>
             <X size={18} />
           </button>
         )}
@@ -142,8 +149,8 @@ export function GiaSu({
 
       {huanLuyen && (
         <div className={s.tutorThe} role="tablist">
-          <button type="button" role="tab" aria-selected={the === 'hoi'} data-chon={the === 'hoi' || undefined} onClick={() => setThe('hoi')}>💬 Hỏi đáp</button>
-          <button type="button" role="tab" aria-selected={the === 'hl'} data-chon={the === 'hl' || undefined} onClick={() => setThe('hl')}>🧭 Huấn luyện</button>
+          <button type="button" role="tab" aria-selected={the === 'hoi'} data-chon={the === 'hoi' || undefined} onClick={() => setThe('hoi')}>{cx.theHoi}</button>
+          <button type="button" role="tab" aria-selected={the === 'hl'} data-chon={the === 'hl' || undefined} onClick={() => setThe('hl')}>{cx.theHl}</button>
         </div>
       )}
       {the === 'hl' && huanLuyen ? <div className={s.tutorBody}>{huanLuyen}</div> : <>
@@ -151,13 +158,13 @@ export function GiaSu({
         <div className={s.thChao}>
           <MiniCuong size={30} />
           <p>
-            Chào bạn! Mình là <b>CuongMini</b> 👋 Mình giảng lại, cho thêm ví dụ hoặc chấm câu giúp bạn ngay trên trang đang học.
-            {' '}Muốn hỏi riêng một chỗ thì <b>bôi đen</b> đoạn đó trong bài rồi bấm một nút bên dưới.
+            <Dam t={cx.chaoMini} />
+            {' '}<Dam t={cx.chaoMini2} />
           </p>
         </div>
         {!loggedIn ? (
           <p className={s.hello}>
-            <Link href="/login" className={s.linkBtn}>Đăng nhập</Link> để hỏi gia sư.
+            <Chen t={cx.dangNhapHoi}><Link href="/login" className={s.linkBtn}>{cx.dangNhap}</Link></Chen>
           </p>
         ) : (
           <div className={s.chips}>
@@ -169,12 +176,12 @@ export function GiaSu({
           </div>
         )}
         {selection && (
-          <div className={s.sel}>Đang hỏi về: “{selection.length > 120 ? `${selection.slice(0, 120)}…` : selection}”</div>
+          <div className={s.sel}>{cx.dangHoiVe} “{selection.length > 120 ? `${selection.slice(0, 120)}…` : selection}”</div>
         )}
 
         {turns.some((t) => t.cu) && (
           <div className={s.khoiPhuc} role="status">
-            <History size={13} aria-hidden /> Đã khôi phục {turns.filter((t) => t.cu).length} lượt hỏi đáp của trang này (lưu trên trình duyệt này, không đồng bộ sang máy khác).
+            <History size={13} aria-hidden /> {cx.khoiPhuc(turns.filter((t) => t.cu).length)}
           </div>
         )}
         {turns.map((t, i) => (
@@ -185,16 +192,16 @@ export function GiaSu({
               <div className={s.turnA}>
                 {t.err ? (
                   <span>
-                    <span className={s.bad}>{t.err}</span>
+                    <span className={s.bad}>{t.err === LOI_GIAN_DOAN ? cx.gianDoan : t.err}</span>
                     {t.ask && onRetry && loggedIn && (
                       <button type="button" className={`${s.ansTool} ${s.nutHoiLai}`} disabled={asking} onClick={() => onRetry(i)}>
-                        <RotateCcw size={13} /> Hỏi lại
+                        <RotateCcw size={13} /> {cx.hoiLai}
                       </button>
                     )}
                   </span>
                 )
                   : t.a === null ? (
-                    <span className={s.typing} aria-label="Gia sư đang soạn câu trả lời"><i /><i /><i /></span>
+                    <span className={s.typing} aria-label={cx.giaSuDangSoan}><i /><i /><i /></span>
                   ) : (
                     <>
                       <ChatMarkdown content={t.a} renderMath={false} />
@@ -220,7 +227,7 @@ export function GiaSu({
             className={s.tutorInput}
             rows={1}
             value={text}
-            placeholder="Hỏi bất cứ điều gì về bài này…"
+            placeholder={cx.hoiBatCu}
             onChange={(e) => setText(e.target.value)}
             onKeyDown={(e) => {
               // Enter gửi, Shift+Enter xuống dòng. Bỏ qua lúc gõ tiếng Việt (IME)
@@ -231,7 +238,7 @@ export function GiaSu({
               }
             }}
           />
-          <button type="button" className={s.btn} onClick={send} disabled={asking || !text.trim()} aria-label="Gửi">
+          <button type="button" className={s.btn} onClick={send} disabled={asking || !text.trim()} aria-label={cx.gui}>
             <Send size={16} />
           </button>
         </div>

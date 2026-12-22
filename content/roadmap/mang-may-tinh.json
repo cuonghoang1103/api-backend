@@ -1,0 +1,742 @@
+{
+ "_chang": {
+  "1 · Bức tranh toàn cảnh": {
+   "tenNgan": "Bức tranh chung"
+  },
+  "2 · Địa chỉ, định tuyến, DNS": {
+   "tenNgan": "Địa chỉ & DNS"
+  },
+  "3 · TCP, UDP và TLS": {
+   "tenNgan": "Vận chuyển & TLS"
+  },
+  "4 · HTTP, cache, cân bằng tải": {
+   "tenNgan": "HTTP & cân bằng tải"
+  },
+  "5 · Chẩn đoán và phỏng vấn": {
+   "tenNgan": "Chẩn đoán mạng"
+  }
+ },
+ "1 · Bức tranh toàn cảnh › Hành trình của một địa chỉ web": {
+  "body": "**Vì sao cần:** Câu hỏi phỏng vấn kinh điển, cũng là bản đồ cho cả lộ trình.\n\n### Ý chính\n\n- DNS, TCP, TLS, HTTP theo thứ tự\n- Mỗi chặng tốn thời gian và hỏng theo kiểu riêng\n- Trình duyệt nhớ kết quả cũ\n\n### Lỗi hay gặp\n\n- Kể tên giao thức mà không nói chúng để làm gì\n\n### Làm ngay (40 phút)\n\nMở tab Network của trình duyệt, tải một trang, chỉ ra thời gian DNS, kết nối, TLS và chờ phản hồi của request đầu tiên.\n\n**Đạt khi:** Vẽ được sơ đồ các chặng kèm số mili giây bạn đo.\n\n### Tự kiểm tra\n\n1. Lần tải thứ hai nhanh hơn vì đâu?\n2. Chặng nào CDN rút ngắn?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-0-2-go-dia-chi",
+    "ten": "0.2 — Chuyện gì xảy ra khi bạn gõ một địa chỉ rồi Enter",
+    "nguon": "Networking for Developers · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-0-1-cai-dat",
+    "ten": "0.1 — Phòng lab mạng: công cụ và một máy chủ thử",
+    "nguon": "Networking for Developers · Mục 0",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Kể được đường đi của một request kèm số đo."
+  }
+ },
+ "1 · Bức tranh toàn cảnh › Mô hình tầng và đóng gói": {
+  "body": "**Vì sao cần:** Chia tầng giúp khoanh vùng lỗi: hỏng ở đường dây hay ở ứng dụng.\n\n### Ý chính\n\n- Frame, packet, segment bọc nhau\n- Mỗi tầng chỉ nhìn phần đầu của mình\n- Mô hình TCP/IP là thứ dùng hằng ngày\n\n### Lỗi hay gặp\n\n- Học thuộc bảy tầng OSI mà không gắn với công cụ nào\n\n### Làm ngay (45 phút)\n\nBắt một request HTTP bằng Wireshark hoặc đọc mẫu trong bài. Tô màu phần Ethernet, IP, TCP, HTTP.\n\n**Đạt khi:** Chỉ đúng địa chỉ MAC, IP và cổng trong gói thật.\n\n### Tự kiểm tra\n\n1. Router nhìn địa chỉ nào?\n2. Vì sao MAC đổi qua từng chặng còn IP thì không?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-1-osi-tcpip",
+    "ten": "1.2 — OSI và TCP/IP: mô hình người ta thật sự dùng",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-2-dong-goi",
+    "ten": "1.3 — Đóng gói: frame, packet, segment — đọc một frame từng byte",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-3-ethernet-arp",
+    "ten": "1.4 — Ethernet, địa chỉ MAC và ARP: frame tìm thiết bị kế tiếp ra sao",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được một gói tin theo từng tầng."
+  }
+ },
+ "1 · Bức tranh toàn cảnh › Cổng và socket": {
+  "body": "**Vì sao cần:** \"Port already in use\" và \"Connection refused\" đều nằm ở đây.\n\n### Ý chính\n\n- Một kết nối là bộ bốn địa chỉ và cổng\n- Nghe ở `127.0.0.1` khác `0.0.0.0`\n- `ss -ltnp` cho biết ai đang nghe\n\n### Lỗi hay gặp\n\n- Nghe ở localhost trong container rồi hỏi sao bên ngoài không vào được\n\n### Làm ngay (30 phút)\n\nMở máy chủ nhỏ ở hai địa chỉ nghe khác nhau, gọi từ máy khác, giải thích kết quả. Tìm và dừng tiến trình chiếm cổng.\n\n**Đạt khi:** Phân biệt được \"refused\" với \"timed out\" bằng thí nghiệm của bạn.\n\n### Tự kiểm tra\n\n1. Vì sao refused trả lời ngay còn timed out phải chờ?\n2. Hai tiến trình nghe cùng cổng được không?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-4-cong-socket",
+    "ten": "1.5 — Cổng và socket: một máy phục vụ nhiều ứng dụng và nhiều khách thế nào",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-1-giao-dien-cong-dns",
+    "ten": "9.1 — Mạng nhìn từ shell: giao diện, cổng và DNS",
+    "nguon": "Linux & Bash · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Giải quyết được lỗi cổng và địa chỉ nghe."
+  }
+ },
+ "1 · Bức tranh toàn cảnh › Dự án: giải phẫu một request": {
+  "body": "**Vì sao cần:** Tự tay thấy từng tầng một lần thì nhớ lâu hơn đọc mười lần.\n\n### Ý chính\n\n- Chọn một request\n- Ghi bằng chứng ở mỗi tầng\n- Trình bày cho người chưa học mạng\n\n### Lỗi hay gặp\n\n- Chép sơ đồ trên mạng\n\n### Làm ngay (60 phút)\n\nLàm Lab 1 của khoá Mạng, rồi viết một trang \"chuyện của một request\" có ảnh chụp công cụ.\n\n**Đạt khi:** Người đọc chưa học mạng kể lại được.\n\n### Tự kiểm tra\n\n1. Chặng nào bạn chưa có bằng chứng?\n2. Công cụ nào cho bằng chứng đó?\n\n### Biết khi nào là đủ\n\nAi nói \"mạng lỗi\", bạn hỏi lại \"lỗi ở tầng nào\".",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-6-lab-giai-phau-request",
+    "ten": "Lab 1 — Giải phẫu một request của LabFlow: bản đồ, các tầng, chặng router, ARP, kết nối thứ hai, làm hỏng và sửa",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chứng minh được đường đi của một request bằng dữ liệu thật."
+  }
+ },
+ "2 · Địa chỉ, định tuyến, DNS › IPv4, CIDR và chia mạng con": {
+  "body": "**Vì sao cần:** Cần khi tạo VPC, đặt mạng Docker, viết luật tường lửa.\n\n### Ý chính\n\n- `/24` có 256 địa chỉ\n- Dải riêng 10, 172.16, 192.168\n- Chồng dải thì không nối được\n\n### Lỗi hay gặp\n\n- Quên AWS giữ 5 địa chỉ mỗi subnet\n- Chọn dải trùng mạng công ty\n\n### Làm ngay (60 phút)\n\nChia 10.20.0.0/16 thành 6 subnet cho 3 vùng, mỗi vùng một công khai và một riêng. Tính tay rồi kiểm bằng công cụ.\n\n**Đạt khi:** Không dải nào chồng nhau, còn chỗ mở rộng.\n\n### Tự kiểm tra\n\n1. /26 có bao nhiêu máy?\n2. Máy 10.20.1.5/24 gửi thẳng cho ai?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-1-ipv4-cidr",
+    "ten": "2.1 — IPv4, CIDR và chia subnet bằng tay",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-2-dinh-tuyen",
+    "ten": "2.2 — Bảng định tuyến, gateway và traceroute",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chia được dải địa chỉ cho một hệ thống."
+  }
+ },
+ "2 · Địa chỉ, định tuyến, DNS › NAT và mạng Docker": {
+  "body": "**Vì sao cần:** Hiểu NAT thì hiểu vì sao máy ở nhà ra Internet được mà ngoài không vào được.\n\n### Ý chính\n\n- NAT đổi địa chỉ và cổng nguồn\n- Container có mạng riêng và DNS riêng\n- Công bố cổng là một luật NAT\n\n### Lỗi hay gặp\n\n- Gọi `localhost` từ container này sang container kia\n\n### Làm ngay (40 phút)\n\nChạy hai container cùng mạng tự tạo, gọi nhau bằng tên. Sau đó thử trên bridge mặc định và so.\n\n**Đạt khi:** Giải thích được vì sao một cách gọi được bằng tên còn cách kia thì không.\n\n### Tự kiểm tra\n\n1. Máy ngoài gọi vào container qua đường nào?\n2. Hai nhà cùng 192.168.1.5 có xung đột không?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-3-nat",
+    "ten": "2.3 — NAT, dải IP riêng và mạng Docker",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-8-1-mang-bridge",
+    "ten": "8.1 — Mạng, và vì sao bridge mặc định là cái sai",
+    "nguon": "Docker · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-8-4-toi-may-chu",
+    "ten": "8.4 — localhost, máy chủ, và --network host",
+    "nguon": "Docker · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Giải thích và sửa được lỗi kết nối giữa container."
+  }
+ },
+ "2 · Địa chỉ, định tuyến, DNS › DNS từ gốc tới bản ghi": {
+  "body": "**Vì sao cần:** Rất nhiều sự cố lớn bắt đầu ở DNS, và DNS chậm đổi là chuyện bình thường cần tính trước.\n\n### Ý chính\n\n- Resolver hỏi gốc, TLD, máy chủ có thẩm quyền\n- A, AAAA, CNAME, MX, TXT\n- TTL quyết định bao lâu người khác còn thấy bản cũ\n\n### Lỗi hay gặp\n\n- Hạ TTL cùng lúc đổi địa chỉ\n- Kết luận \"DNS sai\" khi chỉ là cache trên máy\n\n### Làm ngay (50 phút)\n\nDùng `dig +trace` với một tên miền, ghi từng chặng. Lập kế hoạch chuyển máy chủ không gián đoạn có mốc hạ TTL.\n\n**Đạt khi:** Kế hoạch nói rõ hạ TTL trước bao lâu và cách quay lui.\n\n### Tự kiểm tra\n\n1. CNAME ở gốc tên miền vướng gì?\n2. Hai người thấy hai địa chỉ khác nhau, có thể vì đâu?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
+    "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
+    "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-3-ttl-cache",
+    "ten": "3.3 — TTL, cache và vì sao đổi DNS lại chậm",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Đọc và lên kế hoạch đổi DNS không làm gián đoạn."
+  }
+ },
+ "2 · Địa chỉ, định tuyến, DNS › Dự án: chuyển máy chủ không gián đoạn": {
+  "body": "**Vì sao cần:** Ghép địa chỉ, định tuyến và DNS vào một việc có thật.\n\n### Ý chính\n\n- Chạy song song hai nơi\n- Theo dõi lượng gọi vào nơi cũ\n- Có mốc quay lui\n\n### Lỗi hay gặp\n\n- Tắt máy cũ ngay khi đổi bản ghi\n\n### Làm ngay (75 phút)\n\nLàm Lab 3 của khoá Mạng: kiểm tra và chuyển máy cho LabFlow. Viết runbook có giờ.\n\n**Đạt khi:** Bộ kiểm xanh, runbook người khác làm theo được.\n\n### Tự kiểm tra\n\n1. Khi nào tắt máy cũ là an toàn?\n2. Email có bị ảnh hưởng không?\n\n### Biết khi nào là đủ\n\nBạn đọc một dải CIDR ra số máy trong đầu và không ngạc nhiên khi DNS đổi chậm.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-6-lab-dns-labflow",
+    "ten": "Lab 3 — DNS của LabFlow: kiểm tra, chuyển máy chủ và hai sự cố",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-6-lab-duong-vao-labflow",
+    "ten": "Lab 2 — Con đường đi vào LabFlow: kế hoạch địa chỉ, bản đồ đường đi, NAT và hai sự cố",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 75,
+   "batBuoc": true,
+   "lamDuoc": "Chuyển được một dịch vụ sang máy khác có kế hoạch quay lui."
+  }
+ },
+ "3 · TCP, UDP và TLS › TCP: bắt tay, tin cậy, đóng": {
+  "body": "**Vì sao cần:** Timeout, reset, cạn cổng: hiểu TCP thì đọc được chúng.\n\n### Ý chính\n\n- Bắt tay ba bước\n- ACK và truyền lại\n- TIME_WAIT là bình thường, cạn cổng thì không\n\n### Lỗi hay gặp\n\n- Mở kết nối mới cho mỗi request\n- Không đặt timeout\n\n### Làm ngay (50 phút)\n\nBắt gói một kết nối, đánh dấu SYN, SYN-ACK, ACK, dữ liệu, FIN. Rồi gọi 200 request có và không có keep-alive, so thời gian.\n\n**Đạt khi:** Có số đo hai cách và giải thích chênh lệch.\n\n### Tự kiểm tra\n\n1. RST khác FIN thế nào?\n2. Vì sao cần giới hạn số kết nối trong pool?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-1-bat-tay",
+    "ten": "4.1 — Bắt tay ba bước và đóng kết nối",
+    "nguon": "Networking for Developers · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-2-tin-cay",
+    "ten": "4.2 — Độ tin cậy: số thứ tự, ACK và truyền lại",
+    "nguon": "Networking for Developers · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-4-trang-thai",
+    "ten": "4.4 — Trạng thái kết nối, TIME_WAIT và cạn cổng",
+    "nguon": "Networking for Developers · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-5-keepalive-pool",
+    "ten": "4.5 — Keep-alive, pool kết nối và timeout trong code của bạn",
+    "nguon": "Networking for Developers · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Đọc được vòng đời một kết nối TCP."
+  }
+ },
+ "3 · TCP, UDP và TLS › UDP và QUIC": {
+  "body": "**Vì sao cần:** DNS, gọi video và HTTP/3 chạy trên UDP. Biết khi nào chấp nhận mất gói.\n\n### Ý chính\n\n- UDP không hứa gì\n- QUIC dựng lại tin cậy phía trên và gộp luôn TLS\n- Một số mạng chặn UDP\n\n### Lỗi hay gặp\n\n- Nói \"UDP nhanh hơn TCP\" mà không nói đổi lấy gì\n\n### Làm ngay (30 phút)\n\nKiểm một trang có HTTP/3 bằng tab Network, rồi chặn UDP cổng 443 và xem trình duyệt lùi về đâu.\n\n**Đạt khi:** Có ảnh trước và sau khi chặn.\n\n### Tự kiểm tra\n\n1. Vì sao gọi video chịu mất gói tốt hơn chờ?\n2. Mất một gói ảnh hưởng HTTP/2 và HTTP/3 khác nhau ra sao?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-5-1-udp",
+    "ten": "5.1 — UDP: gửi rồi quên",
+    "nguon": "Networking for Developers · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-5-2-quic",
+    "ten": "5.2 — QUIC: tầng vận chuyển dựng lại trên UDP",
+    "nguon": "Networking for Developers · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-5-3-udp-thuc-te",
+    "ten": "5.3 — UDP ngoài đời: tường lửa, NAT và khi QUIC bị chặn",
+    "nguon": "Networking for Developers · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được giữa TCP và UDP có lý do."
+  }
+ },
+ "3 · TCP, UDP và TLS › TLS và chứng chỉ": {
+  "body": "**Vì sao cần:** Chứng chỉ hết hạn là sự cố ngớ ngẩn nhất và vẫn xảy ra ở công ty lớn.\n\n### Ý chính\n\n- TLS cho bí mật, toàn vẹn, đúng máy chủ\n- Chuỗi tin cậy tới CA gốc\n- Tự gia hạn và cảnh báo trước hạn\n\n### Lỗi hay gặp\n\n- Tắt kiểm chứng chỉ cho chạy được\n- Thiếu chứng chỉ trung gian\n\n### Làm ngay (60 phút)\n\nDùng `openssl s_client` đọc chuỗi của ba trang, ghi hạn. Viết script báo khi còn dưới 14 ngày.\n\n**Đạt khi:** Script báo đúng với một chứng chỉ hết hạn thử nghiệm.\n\n### Tự kiểm tra\n\n1. Ổ khoá xanh có nghĩa trang đáng tin không?\n2. SNI để làm gì?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
+    "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-2-bat-tay-tls",
+    "ten": "6.2 — Bắt tay TLS 1.3, từng bước",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-3-chung-chi",
+    "ten": "6.3 — Chứng chỉ, chuỗi tin cậy và CA",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-4-loi-tls",
+    "ten": "6.4 — Chẩn đoán lỗi TLS",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Kiểm và theo dõi được chứng chỉ của một trang."
+  }
+ },
+ "3 · TCP, UDP và TLS › Dự án: siết HTTPS cho một trang": {
+  "body": "**Vì sao cần:** Bằng chứng tốt hơn cấu hình chép trên mạng.\n\n### Ý chính\n\n- Đo trước\n- Sửa từng thứ\n- Đo lại\n\n### Lỗi hay gặp\n\n- Bật HSTS dài ngày trước khi chắc mọi tên miền con có HTTPS\n\n### Làm ngay (60 phút)\n\nLàm Lab 6 của khoá Mạng. Viết bảng trước và sau: phiên bản TLS, chuỗi, chuyển hướng, HSTS.\n\n**Đạt khi:** Bộ kiểm xanh, mỗi dòng trong bảng có lệnh chứng minh.\n\n### Tự kiểm tra\n\n1. Thiết lập nào khó quay lại nhất?\n2. Ai bị ảnh hưởng nếu bỏ TLS cũ?\n\n### Biết khi nào là đủ\n\nNhìn một lỗi kết nối, bạn nói được nó hỏng ở bắt tay TCP hay TLS.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-5-lab-tls-labflow",
+    "ten": "Lab 6 — Siết HTTPS của LabFlow: chứng minh, đọc chuỗi, giải mã, chẩn đoán",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-6-lab-tcp-labflow",
+    "ten": "Lab 4 — Mổ xẻ TCP của LabFlow: đọc một kết nối, đo thuế, chẩn đoán hai sự cố",
+    "nguon": "Networking for Developers · Chương 4",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Siết được HTTPS và chứng minh kết quả."
+  }
+ },
+ "4 · HTTP, cache, cân bằng tải › HTTP từ 1.1 tới 3": {
+  "body": "**Vì sao cần:** Bạn dùng HTTP mỗi ngày. Header và mã trạng thái là nơi phần lớn lỗi tích hợp nằm.\n\n### Ý chính\n\n- Phương thức, mã trạng thái, header\n- HTTP/2 ghép nhiều request trên một kết nối\n- HTTP/3 bỏ nghẽn đầu hàng của TCP\n\n### Lỗi hay gặp\n\n- Trả 200 kèm lỗi trong thân\n- Dùng GET để đổi dữ liệu\n\n### Làm ngay (45 phút)\n\nGọi một API bằng `curl -v`, chú thích từng dòng gửi và nhận. Lặp lại với `--http1.1` và `--http2`.\n\n**Đạt khi:** Giải thích được mọi header trong request của bạn.\n\n### Tự kiểm tra\n\n1. 401 khác 403 thế nào?\n2. Idempotent là gì, phương thức nào có?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-1-http11",
+    "ten": "7.1 — HTTP/1.1 trên dây",
+    "nguon": "Networking for Developers · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-2-http2",
+    "ten": "7.2 — HTTP/2: ghép kênh, HPACK và vì sao server push bị bỏ",
+    "nguon": "Networking for Developers · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-3-http3",
+    "ten": "7.3 — HTTP/3 trên QUIC",
+    "nguon": "Networking for Developers · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-2-curl",
+    "ten": "9.2 — curl: những cờ thật sự quan trọng",
+    "nguon": "Linux & Bash · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đọc và viết được request HTTP đúng ngữ nghĩa."
+  }
+ },
+ "4 · HTTP, cache, cân bằng tải › Cache và CDN": {
+  "body": "**Vì sao cần:** Cache đúng làm web nhanh gấp nhiều lần. Cache sai cho người này thấy dữ liệu người khác.\n\n### Ý chính\n\n- `Cache-Control`, `ETag`\n- Khoá cache gồm những gì\n- Proxy ở giữa có thể ghi đè header\n\n### Lỗi hay gặp\n\n- Cache trang có thông tin đăng nhập\n- Đặt header trong ứng dụng mà không kiểm ở ngoài\n\n### Làm ngay (45 phút)\n\nDùng `curl -I` đọc header cache của 5 loại tài nguyên trên một trang. Viết chính sách cache cho từng loại.\n\n**Đạt khi:** Chính sách nói rõ loại nào không bao giờ cache và vì sao.\n\n### Tự kiểm tra\n\n1. `no-cache` khác `no-store` thế nào?\n2. Vì sao tên tệp có mã băm?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-4-header-quan-trong",
+    "ten": "7.4 — Các header đổi hành vi: cache, nén, CORS, bảo mật",
+    "nguon": "Networking for Developers · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
+    "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
+    "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-3-nginx-nuot-header",
+    "ten": "8.3 — Khi proxy ghi đè header cache của bạn",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Viết được chính sách cache an toàn."
+  }
+ },
+ "4 · HTTP, cache, cân bằng tải › Proxy và cân bằng tải": {
+  "body": "**Vì sao cần:** 502, 503, 504 nói ba chuyện khác nhau. Đọc đúng tiết kiệm nửa buổi.\n\n### Ý chính\n\n- L4 chuyển kết nối, L7 hiểu HTTP\n- Kiểm sức khoẻ bỏ máy hỏng\n- `X-Forwarded-For` chỉ tin khi do proxy của mình đặt\n\n### Lỗi hay gặp\n\n- Kiểm sức khoẻ chỉ kiểm cổng mở\n- Lưu phiên trong bộ nhớ một máy\n\n### Làm ngay (45 phút)\n\nDựng nginx trước hai bản API. Tắt một bản, làm một bản chậm, ghi mã trạng thái nhận được.\n\n**Đạt khi:** Tự tạo được 502 và 504, nói rõ cách tạo.\n\n### Tự kiểm tra\n\n1. 504 lỗi của ai?\n2. Rút một máy ra mà không rớt request thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
+    "ten": "10.1 — Cân bằng tải L4 và L7",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
+    "ten": "10.2 — Thuật toán chia và kiểm tra sức khoẻ",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-4-ma-loi-gateway",
+    "ten": "10.4 — Đọc đúng 502, 503, 504 và 524",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-5-proxy-header",
+    "ten": "7.5 — Proxy trên đường đi: X-Forwarded-For, Host và IP thật của người dùng",
+    "nguon": "Networking for Developers · Chương 7",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đọc đúng lỗi cổng và cấu hình được cân bằng tải."
+  }
+ },
+ "4 · HTTP, cache, cân bằng tải › Kết nối thời gian thực": {
+  "body": "**Vì sao cần:** Chat, thông báo, bảng điểm trực tiếp cần máy chủ chủ động gửi.\n\n### Ý chính\n\n- Polling, SSE, WebSocket\n- Nhịp tim để biết đã chết\n- Nhiều máy chủ thì cần kênh chung\n\n### Lỗi hay gặp\n\n- Chọn WebSocket cho thứ chỉ cần SSE\n- Không xử lý kết nối lại\n\n### Làm ngay (40 phút)\n\nLàm thông báo một chiều bằng SSE. Ngắt mạng 10 giây rồi nối lại, xem có mất tin không.\n\n**Đạt khi:** Nối lại không mất và không lặp tin.\n\n### Tự kiểm tra\n\n1. Proxy hay làm hỏng kết nối dài ở đâu?\n2. 10.000 kết nối nhàn rỗi tốn gì?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-1-polling-sse",
+    "ten": "9.1 — Polling, long polling và Server-Sent Events",
+    "nguon": "Networking for Developers · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-2-websocket",
+    "ten": "9.2 — WebSocket: nâng cấp, frame và nhịp tim",
+    "nguon": "Networking for Developers · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-3-mo-rong-ws",
+    "ten": "9.3 — Mở rộng kết nối sống lâu",
+    "nguon": "Networking for Developers · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Chọn đúng kiểu kết nối thời gian thực."
+  }
+ },
+ "4 · HTTP, cache, cân bằng tải › Dự án: tầng vào của một hệ thống": {
+  "body": "**Vì sao cần:** Một chỗ gom HTTP, cache, TLS và cân bằng tải.\n\n### Ý chính\n\n- Hai bản ứng dụng, một proxy\n- Log có thời gian từng chặng\n- Thử hỏng có chủ ý\n\n### Lỗi hay gặp\n\n- Chỉ thử khi mọi thứ khoẻ\n\n### Làm ngay (120 phút)\n\nLàm Lab 10 của khoá Mạng. Thêm cache cho tài nguyên tĩnh và ghi thời gian upstream vào log.\n\n**Đạt khi:** Tắt một bản không làm rớt request mới, log chỉ ra được chặng chậm.\n\n### Tự kiểm tra\n\n1. Điểm hỏng duy nhất còn lại là gì?\n2. Bạn cập nhật proxy thế nào?\n\n### Biết khi nào là đủ\n\nBạn giải thích được mọi header và mọi mã 5xx trên hệ thống của mình.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
+    "ten": "Lab 10 — Dựng tầng cân bằng tải của LabFlow: chia, dính, chữa, hầm, đọc mã",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-5-lab-cdn-labflow",
+    "ten": "Lab 8 — Kiểm toán tầng CDN của LabFlow: chứng minh cache, bắt header bị nuốt, đụng giới hạn",
+    "nguon": "Networking for Developers · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được tầng vào chịu được một máy hỏng."
+  }
+ },
+ "5 · Chẩn đoán và phỏng vấn › Công cụ đo đường đi": {
+  "body": "**Vì sao cần:** \"Mạng chậm\" phải thành con số trước khi sửa.\n\n### Ý chính\n\n- `ping`, `mtr`, `iperf3`, `curl -w`\n- Độ trễ khác băng thông\n- Mb khác MB\n\n### Lỗi hay gặp\n\n- Kết luận mất gói từ một router không trả lời ICMP\n\n### Làm ngay (45 phút)\n\nĐo tới ba đích: máy cùng mạng, trong nước, nước ngoài. Lập bảng trễ, băng thông, thời gian byte đầu.\n\n**Đạt khi:** Bảng có ít nhất 3 lần đo mỗi đích và nhận xét.\n\n### Tự kiểm tra\n\n1. Tải tệp lớn chậm vì trễ hay băng thông?\n2. Vì sao đo một lần không đủ?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-3-do-duong",
+    "ten": "11.3 — Đo đường đi: mtr, ping, iperf3 và curl -w",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-14-6b-toc-do-mang-nha",
+    "ten": "14.6b — Vì sao mạng nhà chậm: Mb hay MB, cổng 100M hay gigabit, chuẩn Wi-Fi và tìm cổ chai",
+    "nguon": "Networking for Developers · Chương 14",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đo và nói được mạng chậm ở đâu."
+  }
+ },
+ "5 · Chẩn đoán và phỏng vấn › Bắt và đọc gói tin": {
+  "body": "**Vì sao cần:** Khi hai bên cãi nhau \"tôi đã gửi\", gói tin là trọng tài.\n\n### Ý chính\n\n- Lọc theo máy và cổng\n- Theo một luồng TCP\n- Chỉ bắt trên mạng bạn được phép\n\n### Lỗi hay gặp\n\n- Bắt mọi thứ rồi không tìm ra gì\n- Lưu tệp bắt gói có mật khẩu\n\n### Làm ngay (50 phút)\n\nBắt gói một lần gọi API lỗi bằng `tcpdump`, mở bằng Wireshark, chỉ ra bên nào đóng kết nối.\n\n**Đạt khi:** Chỉ đúng số thứ tự gói làm bằng chứng.\n\n### Tự kiểm tra\n\n1. Vì sao không đọc được nội dung HTTPS?\n2. Vẫn thấy được gì?\n\n> Chỉ bắt gói trên máy và mạng của bạn hoặc nơi bạn được cho phép.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-1-tcpdump",
+    "ten": "11.1 — tcpdump: bắt gói trên máy chủ không giao diện",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-2-wireshark",
+    "ten": "11.2 — Wireshark: theo một luồng, đọc một request chậm",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Dùng gói tin làm bằng chứng khi gỡ lỗi."
+  }
+ },
+ "5 · Chẩn đoán và phỏng vấn › Bảng kiểm theo tầng": {
+  "body": "**Vì sao cần:** Có thứ tự cố định thì lúc gấp không bỏ sót.\n\n### Ý chính\n\n- Từ dưới lên hoặc từ trên xuống, chọn một\n- Mỗi tầng một lệnh kiểm\n- Đọc mã lỗi trong log ứng dụng\n\n### Lỗi hay gặp\n\n- Nhảy ngay vào sửa cấu hình tường lửa\n\n### Làm ngay (35 phút)\n\nViết bảng kiểm một trang của riêng bạn: tầng, lệnh, kết quả đúng, kết quả sai nghĩa là gì.\n\n**Đạt khi:** Dùng bảng tìm ra lỗi do người khác cài trong 10 phút.\n\n### Tự kiểm tra\n\n1. ENOTFOUND ở tầng nào?\n2. ECONNRESET thường do đâu?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-4-phuong-phap",
+    "ten": "11.4 — Bảng kiểm chẩn đoán theo tầng",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-4b-loi-mang-trong-log",
+    "ten": "11.4b — Đọc lỗi mạng trong log ứng dụng: ENOTFOUND, ECONNREFUSED, ETIMEDOUT, ECONNRESET ở Node.js và Java",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-6-1-phan-tang",
+    "ten": "6.1 — Tầng nào sai: DNS, TLS, proxy, ứng dụng — và mỗi mã trạng thái thật sự nói gì",
+    "nguon": "Debugging Methodically · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Có bảng kiểm riêng để khoanh lỗi mạng."
+  }
+ },
+ "5 · Chẩn đoán và phỏng vấn › Trả lời câu hỏi mạng khi phỏng vấn": {
+  "body": "**Vì sao cần:** Người hỏi muốn thấy bạn suy luận, không phải đọc thuộc.\n\n### Ý chính\n\n- Trả lời theo chặng, dừng hỏi muốn đi sâu chỗ nào\n- Kèm một lần bạn gặp thật\n- Nói rõ chỗ chưa biết\n\n### Lỗi hay gặp\n\n- Nói liền 10 phút không dừng\n\n### Làm ngay (40 phút)\n\nGhi âm câu trả lời 3 phút cho \"chuyện gì xảy ra khi gõ một địa chỉ\", nghe lại, sửa, ghi lần hai.\n\n**Đạt khi:** Lần hai dưới 3 phút, có một ví dụ thật của bạn.\n\n### Tự kiểm tra\n\n1. Bạn sẽ đi sâu ở chặng nào?\n2. Câu nào bạn hay lạc?",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-12-1-cau-hoi",
+    "ten": "12.1 — Câu hỏi kinh điển và cách trả lời",
+    "nguon": "Networking for Developers · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-12-2-tinh-huong",
+    "ten": "12.2 — Vòng tình huống: chẩn đoán từ một triệu chứng",
+    "nguon": "Networking for Developers · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Trả lời trôi chảy câu hỏi mạng kinh điển."
+  }
+ },
+ "5 · Chẩn đoán và phỏng vấn › Dự án: chẩn đoán một sự cố": {
+  "body": "**Vì sao cần:** Bài tổng hợp gần nhất với một ca trực thật.\n\n### Ý chính\n\n- Triệu chứng, giả thuyết, bằng chứng\n- Ghi giờ từng bước\n- Kết bằng cách ngăn lặp lại\n\n### Lỗi hay gặp\n\n- Sửa hai thứ cùng lúc\n\n### Làm ngay (90 phút)\n\nLàm Lab 11 của khoá Mạng, rồi viết postmortem một trang.\n\n**Đạt khi:** Bộ kiểm xanh, postmortem có dòng thời gian và một việc phòng ngừa.\n\n### Tự kiểm tra\n\n1. Dấu hiệu nào nếu có cảnh báo thì biết sớm hơn?\n2. Giả thuyết nào sai, tốn bao lâu?\n\n### Biết khi nào là đủ\n\nNgười khác gọi bạn khi \"mạng lỗi\", và bạn bắt đầu bằng câu hỏi chứ không bằng sửa thử. Học tiếp Docker hoặc DevOps.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-5-lab-chan-doan",
+    "ten": "Lab 11 — Chẩn đoán một sự cố của LabFlow theo tầng: bắt, theo, đo, đi bảng kiểm",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-13-4-co-y-lam-hong",
+    "ten": "13.4 — Cố tình làm hỏng rồi chẩn đoán",
+    "nguon": "Networking for Developers · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-3-postmortem-nho",
+    "ten": "11.3 — Postmortem nhỏ: dòng thời gian, 5 Whys, hành động, không đổ lỗi",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Chẩn đoán trọn một sự cố mạng và viết lại."
+  }
+ },
+ "1 · Bức tranh toàn cảnh › Kiểm tra chặng: Bức tranh chung": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 1: các tầng và gói tin (Networking for Developers)\n- Quiz — Mục 0: mạng, phòng lab và hành trình một URL (Networking for Developers)\n\n### Tự trả lời\n\n1. Lần tải thứ hai nhanh hơn vì đâu?\n2. Router nhìn địa chỉ nào?\n3. Vì sao refused trả lời ngay còn timed out phải chờ?\n4. Chặng nào bạn chưa có bằng chứng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-1-5-quiz",
+    "ten": "Quiz — Chương 1: các tầng và gói tin",
+    "nguon": "Networking for Developers · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-0-3-quiz",
+    "ten": "Quiz — Mục 0: mạng, phòng lab và hành trình một URL",
+    "nguon": "Networking for Developers · Mục 0",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Bức tranh chung đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Địa chỉ, định tuyến, DNS › Kiểm tra chặng: Địa chỉ & DNS": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 2: địa chỉ IP, định tuyến và NAT (Networking for Developers)\n- Quiz — Chương 3: DNS tới tận gốc (Networking for Developers)\n\n### Tự trả lời\n\n1. /26 có bao nhiêu máy?\n2. Máy ngoài gọi vào container qua đường nào?\n3. CNAME ở gốc tên miền vướng gì?\n4. Khi nào tắt máy cũ là an toàn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-2-7-quiz",
+    "ten": "Quiz — Chương 2: địa chỉ IP, định tuyến và NAT",
+    "nguon": "Networking for Developers · Chương 2",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-7-quiz",
+    "ten": "Quiz — Chương 3: DNS tới tận gốc",
+    "nguon": "Networking for Developers · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Địa chỉ & DNS đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · TCP, UDP và TLS › Kiểm tra chặng: Vận chuyển & TLS": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 6: TLS và chứng chỉ (Networking for Developers)\n- Quiz — Chương 4: TCP (Networking for Developers)\n\n### Tự trả lời\n\n1. RST khác FIN thế nào?\n2. Vì sao gọi video chịu mất gói tốt hơn chờ?\n3. Ổ khoá xanh có nghĩa trang đáng tin không?\n4. Thiết lập nào khó quay lại nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-6-quiz",
+    "ten": "Quiz — Chương 6: TLS và chứng chỉ",
+    "nguon": "Networking for Developers · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-7-quiz",
+    "ten": "Quiz — Chương 4: TCP",
+    "nguon": "Networking for Developers · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Vận chuyển & TLS đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · HTTP, cache, cân bằng tải › Kiểm tra chặng: HTTP & cân bằng tải": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 7: HTTP từ 1.1 tới 3 (Networking for Developers)\n- Quiz — Chương 10: Cân bằng tải và proxy (Networking for Developers)\n\n### Tự trả lời\n\n1. 401 khác 403 thế nào?\n2. `no-cache` khác `no-store` thế nào?\n3. 504 lỗi của ai?\n4. Proxy hay làm hỏng kết nối dài ở đâu?\n5. Điểm hỏng duy nhất còn lại là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-7-7-quiz",
+    "ten": "Quiz — Chương 7: HTTP từ 1.1 tới 3",
+    "nguon": "Networking for Developers · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-6-quiz",
+    "ten": "Quiz — Chương 10: Cân bằng tải và proxy",
+    "nguon": "Networking for Developers · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng HTTP & cân bằng tải đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Chẩn đoán và phỏng vấn › Kiểm tra chặng: Chẩn đoán mạng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz — Chương 11: Công cụ và chẩn đoán (Networking for Developers)\n- Quiz — Chương 12: Mạng trong phỏng vấn (Networking for Developers)\n\n### Tự trả lời\n\n1. Tải tệp lớn chậm vì trễ hay băng thông?\n2. Vì sao không đọc được nội dung HTTPS?\n3. ENOTFOUND ở tầng nào?\n4. Bạn sẽ đi sâu ở chặng nào?\n5. Dấu hiệu nào nếu có cảnh báo thì biết sớm hơn?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-11-6-quiz",
+    "ten": "Quiz — Chương 11: Công cụ và chẩn đoán",
+    "nguon": "Networking for Developers · Chương 11",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-12-4-quiz",
+    "ten": "Quiz — Chương 12: Mạng trong phỏng vấn",
+    "nguon": "Networking for Developers · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Chẩn đoán mạng đã nắm, phần nào cần học lại."
+  }
+ }
+}

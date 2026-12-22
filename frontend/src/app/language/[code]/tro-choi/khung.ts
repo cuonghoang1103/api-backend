@@ -16,6 +16,8 @@
 import { useEffect, useState } from 'react';
 import api from '@/lib/api';
 import { useAuthStore } from '@/store/authStore';
+import { CHU, type Lg } from './chu';
+import { chuLuc } from '../../chuLuc';
 
 // ─── Kiểu ────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -86,11 +88,11 @@ export type KetQuaVan = {
 };
 
 export const anhTu = (anh: string) => `https://media.cuongthai.com/hoc/hinh/${anh}.webp`;
-export const TEN_NN: Record<NnGame, string> = { ja: 'tiếng Nhật', zh: 'tiếng Trung', en: 'tiếng Anh' };
+export const TEN_NN = (lg: Lg): Record<NnGame, string> => ({ ja: CHU[lg].nnNhat, zh: CHU[lg].nnTrung, en: CHU[lg].nnAnh });
 /** "chữ Nhật" / "chữ Hán" / "từ tiếng Anh" — nhãn đáp án trên đề. */
-export const TEN_CHU: Record<NnGame, string> = { ja: 'chữ Nhật', zh: 'chữ Hán', en: 'từ tiếng Anh' };
+export const TEN_CHU = (lg: Lg): Record<NnGame, string> => ({ ja: CHU[lg].chuNhat, zh: CHU[lg].chuHan, en: CHU[lg].chuAnh });
 /** Nhãn công tắc chữ phụ. */
-export const TEN_PHU: Record<NnGame, string> = { ja: 'Hiện furigana trên chữ Hán', zh: 'Hiện pinyin trên chữ Hán', en: 'Hiện phiên âm IPA' };
+export const TEN_PHU = (lg: Lg): Record<NnGame, string> => ({ ja: CHU[lg].hienFuri, zh: CHU[lg].hienPinyin, en: CHU[lg].hienIpa });
 
 // ─── Ảnh không dùng được (loai-anh.json của máy chủ) — `hopTroAnh` giống hệt troChoiDeThuan.ts ─────────────────────
 
@@ -166,7 +168,7 @@ export function taiKhoTu(nn: NnGame): Promise<KhoTu> {
       for (const b of mc.bo) bo.push({ ma: b.ma, ten: b.ten, nhom: b.ma.startsWith('bs-') ? 'bo-sung' : 'chu-de', soTu: b.soTu });
       mc.tu.forEach((t, i) => tu.push(tuMayChu(nn, t, i)));
     }
-    const loi = !mc ? (dk.length ? 'Chưa tải được bộ chủ đề (mất mạng?) — đang chơi bằng Dekiru có sẵn.' : 'Chưa tải được bộ từ — kiểm tra mạng rồi thử lại.') : null;
+    const loi = !mc ? (dk.length ? chuLuc(CHU).loiChuDe : chuLuc(CHU).loiTu) : null;
     if (!mc) khoTu.delete(nn); // lần sau thử lại
     return { nn, bo, tu, loi };
   })();
@@ -204,7 +206,7 @@ export function taiKhoCau(nn: NnGame): Promise<KhoCau> {
         cau.push({ k: c.id, bo: [`cap:${c.cap}`], de: c.h, noi: docDuoc ? c.h : undefined, lc: c.lc, da: c.da, gt: c.gt, hd: false, nhom: c.tieuDe });
       }
     } catch {
-      loi = dk.length ? 'Chưa tải được thư viện ngữ pháp (mất mạng?) — đang chơi bằng Dekiru có sẵn.' : 'Chưa tải được câu hỏi — kiểm tra mạng rồi thử lại.';
+      loi = dk.length ? chuLuc(CHU).loiNguPhap : chuLuc(CHU).loiCau;
       khoCau.delete(nn);
     }
     return { nn, bo, cau, loi };
@@ -247,7 +249,7 @@ export class SinhSo {
  *  ĐÚNG luật `soNhoThuan.ts › traLoi` của máy chủ (vectơ thử ở soNhoThuan.test.ts) — iOS làm y hệt. */
 export const KHOANG_HOP_MS = [0, 10 * 60_000, 86_400_000, 3 * 86_400_000, 7 * 86_400_000, 16 * 86_400_000];
 export const HOP_CAO_NHAT = KHOANG_HOP_MS.length - 1;
-export const TEN_HOP = ['Mới', 'Vừa gặp', 'Đang nhớ', 'Nhớ khá', 'Nhớ chắc', 'Thuộc lòng'];
+export const TEN_HOP = (lg: Lg) => ([CHU[lg].hop0, CHU[lg].hop1, CHU[lg].hop2, CHU[lg].hop3, CHU[lg].hop4, CHU[lg].hop5]);
 
 /** h = hộp · d = hạn ôn (ms) · s = số lần sai · c = lúc sửa (ms, để gộp "mới hơn thắng"). */
 type O = { h: number; d: number; s?: number; c?: number };

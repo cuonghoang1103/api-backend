@@ -42,6 +42,7 @@
 .ghi li small { font-size: 0.92em; font-weight: 700; white-space: nowrap; }
 .ghi .tay { margin-top: 12px; font-size: clamp(18px, 1.5cqw, 22px); transform: rotate(-1.4deg); }
 .ghiNghia { margin: -7px 0 10px; font-size: 18px; font-weight: 700; line-height: 1.25; }
+.ghiNho { margin: 10px 0 0; font-size: 13px; font-weight: 400; line-height: 1.4; }
 /* chữ đặt trên mặt bàn: luôn có mảnh giấy đục phía sau, cảnh nền nào cũng đọc được */
 .chongDuoi p, .bangs h2, .bang small, .khac, .chan > p { background: #f6ecdf; color: #2b1708; border-radius: 2px; box-shadow: 1px 2px 4px rgba(12, 5, 2, 0.32); }
 .tach { position: absolute; width: calc(var(--w) * 0.22); left: calc(var(--w) * 0.86); top: calc(var(--w) * -0.03); }
@@ -114,7 +115,7 @@
 .lich ol { list-style: none; margin: 12px 0 0; padding: 0; }
 .lich li button { display: flex; align-items: baseline; gap: 12px; width: 100%; min-height: 44px; padding: 7px 0; border-top: 1.5px solid #1c1310; text-align: left; font-size: 20px; font-stretch: 78%; line-height: 1.15; }
 .lich li button:hover { background: rgba(255, 216, 58, 0.55); }
-.lich li span { flex: 0 0 92px; font-weight: 700; }
+.lich li button > span { flex: 0 0 92px; font-weight: 700; white-space: nowrap; }
 .lich li b { flex: 1; min-width: 0; font-weight: 800; }
 .lich li em { display: block; font-size: 15px; font-stretch: 90%; font-style: normal; font-weight: 600; line-height: 1.25; }
 .lich li small { font-size: 15px; font-weight: 700; }

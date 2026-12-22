@@ -339,6 +339,16 @@ declare module '@/app/courses/[slug]/learn/LearnPageClient' {
   const LearnPageClient: ComponentType<{ slug: string }>;
   export default LearnPageClient;
 }
+declare module '@/app/courses/[slug]/giao-trinh/[bai]/TrangGiaoTrinhClient' {
+  import type { ComponentType } from 'react';
+  const TrangGiaoTrinhClient: ComponentType<{ slug: string; bai: string; banDau: unknown; ngonBanDau: 'vi' | 'en' }>;
+  export default TrangGiaoTrinhClient;
+}
+declare module '@/app/language/LanguageLanding' {
+  import type { ComponentType } from 'react';
+  const LanguageLanding: ComponentType; // `daiApp` là phần máy chủ web dựng sẵn, app không có
+  export default LanguageLanding;
+}
 declare module '@/app/courses/[slug]/learn/ExamReturnBanner' {
   import type { ComponentType } from 'react';
   const ExamReturnBanner: ComponentType;

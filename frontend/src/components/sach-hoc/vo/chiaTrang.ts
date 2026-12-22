@@ -41,33 +41,37 @@ export const mocTrang = (trang: readonly Trang[]): (string | null)[] => trang.ma
   return t.viTriH === null && laBaiLuyen(d) && 'id' in d && d.id ? `bt-${d.id}` : `vt-${t.viTriH ?? t.viTri[0]}`;
 });
 
+/** Tên máy tự đặt cho trang không có tiêu đề. Giao diện tiếng Anh truyền bảng khác (chu/chung.ts › trangCt). */
+export type TenTrang = { moDau: string; trang: string; soDo: string; ngheChep: string; phatAm: string; baiTap: string; luyen: string };
+const TEN_VI: TenTrang = { moDau: 'Mở đầu', trang: 'Trang', soDo: 'Sơ đồ', ngheChep: 'Nghe và chép lại', phatAm: 'Phát âm', baiTap: 'Bài tập', luyen: 'Luyện' };
+
 /** Bỏ markup, số thứ tự và biểu tượng đứng đầu: "2. Thì **hiện tại**" → "Thì hiện tại". */
-export function tenGon(t: string): string {
+export function tenGon(t: string, trong = TEN_VI.trang): string {
   const x = tachBoSung(t).chu
     .replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1')
     .replace(/\*\*|==|~~/g, '')
     .replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '')
     .replace(/^(?:\d+[a-z]?[.)]|[①-⑳])\s*/, '')
     .trim();
-  return x ? x[0].toUpperCase() + x.slice(1) : 'Trang';
+  return x ? x[0].toUpperCase() + x.slice(1) : trong;
 }
 
 /** Số câu của một bài luyện (bài viết, đọc chữ… tính một). */
 export const soCau = (b: Block) => (!laBaiLuyen(b) ? 0 : 'items' in b && Array.isArray(b.items) ? b.items.length : 'questions' in b ? b.questions.length : 1);
 const CAU_MOI_TRANG = 20;
 
-function tenKhoi(b: Block): string {
+function tenKhoi(b: Block, ct: TenTrang): string {
   const t = 'title' in b && typeof b.title === 'string' ? b.title : '';
-  if (!laBaiLuyen(b)) return t ? tenGon(t) : 'Sơ đồ';
-  const x = tenGon(t || (b.t === 'dictation' ? 'Nghe và chép lại' : b.t === 'phatam' ? 'Phát âm' : 'Bài tập'))
+  if (!laBaiLuyen(b)) return t ? tenGon(t, ct.trang) : ct.soDo;
+  const x = tenGon(t || (b.t === 'dictation' ? ct.ngheChep : b.t === 'phatam' ? ct.phatAm : ct.baiTap), ct.trang)
     .replace(/^Luyện nhanh mục \d+\s*[—–-]\s*/i, '');
-  return /^(luyện|kiểm tra|bài|questions?\b|[ivx]+\.)/i.test(x) ? x : `Luyện: ${x}`;
+  return /^(luyện|kiểm tra|bài|questions?\b|[ivx]+\.)/i.test(x) || x === ct.baiTap ? x : `${ct.luyen}: ${x}`;
 }
 
-export function chiaTrang(blocks: readonly Block[], tenDau = 'Mở đầu'): Trang[] {
+export function chiaTrang(blocks: readonly Block[], ct: TenTrang = TEN_VI): Trang[] {
   const coH = blocks.some((b) => b.t === 'h');
   const ra: Trang[] = [];
-  let c: Trang = { ten: tenDau, tieuDe: null, blocks: [], viTri: [], viTriH: null };
+  let c: Trang = { ten: ct.moDau, tieuDe: null, blocks: [], viTri: [], viTriH: null };
   /** Số khối bài giảng kể từ đầu trang hoặc từ bài luyện gần nhất. */
   let giang = 0;
   /** Đã có bài nghe/đọc trong trang mà loạt câu hỏi của nó chưa kết thúc. */
@@ -85,7 +89,7 @@ export function chiaTrang(blocks: readonly Block[], tenDau = 'Mở đầu'): Tra
       // Hai tiêu đề liền nhau: tiêu đề sau nằm trong trang của tiêu đề trước, không đẻ ra trang rỗng.
       const lienTruoc = c.tieuDe !== null && c.blocks.length === 0;
       const cauHoiCuaNguon = /^questions?\b/i.test(tenGon(b.text)) && c.blocks.some(laNguon);
-      if (!lienTruoc && !cauHoiCuaNguon) { mo(tenGon(b.text), b.text, i); return; }
+      if (!lienTruoc && !cauHoiCuaNguon) { mo(tenGon(b.text, ct.trang), b.text, i); return; }
     }
     const luyen = laBaiLuyen(b);
     // Loạt câu hỏi của bài nghe vừa hết (gặp khối khác sau bài luyện) ⇒ các quy tắc cắt chạy lại.
@@ -98,14 +102,14 @@ export function chiaTrang(blocks: readonly Block[], tenDau = 'Mở đầu'): Tra
       let tu = c.blocks.length;
       while (tu > cuoiLuyen + 1 && c.blocks[tu - 1].t === 'p') tu -= 1;
       const theo = c.blocks.splice(tu), viTriTheo = c.viTri.splice(tu);
-      mo(tenKhoi(b), null, null);
+      mo(tenKhoi(b, ct), null, null);
       c.blocks.push(...theo); c.viTri.push(...viTriTheo);
     } else if (!choHoi && c.blocks.length > 0) {
       const cat = (b.t === 'sodo' && c.blocks.length >= 4)
         || (b.t === 'hinh' && c.blocks.length >= 3)
         || (luyen && !truocLaLuyen && giang >= 3)
         || (luyen && !coH);
-      if (cat) mo(tenKhoi(b), null, null);
+      if (cat) mo(tenKhoi(b, ct), null, null);
     }
     c.blocks.push(b); c.viTri.push(i);
     if (laNguon(b)) { choHoi = true; giang = 0; } else if (luyen) giang = 0; else giang += 1;
@@ -142,13 +146,15 @@ export function trangCuaBaiTap(ds: readonly Trang[], id: string): number {
   return ds.findIndex((t) => t.blocks.some((b) => 'id' in b && b.id === id));
 }
 
+type LoaiDem = 'video' | 'hoiThoai' | 'tu' | 'bang' | 'nghe' | 'doc' | 'luyen';
+const DEM_VI: Record<LoaiDem, string> = { video: 'video', hoiThoai: 'hội thoại', tu: 'từ', bang: 'bảng', nghe: 'bài nghe', doc: 'bài đọc', luyen: 'bài luyện' };
 /** Đếm nhanh "có gì bên trong" một bài, cho danh sách phần của ngày. */
-export function demBenTrong(blocks: readonly Block[], soVideo = 0): string {
+export function demBenTrong(blocks: readonly Block[], soVideo = 0, dem: (loai: LoaiDem, n: number) => string = (t, k) => `${k} ${DEM_VI[t]}`): string {
   const n = (f: (b: Block) => boolean) => blocks.filter(f).length;
   const tu = blocks.reduce((a, b) => a + (b.t === 'vocab' ? b.items.length : 0), 0);
-  const muc: [number, string][] = [
-    [soVideo, 'video'], [n((b) => b.t === 'dialogue'), 'hội thoại'], [tu, 'từ'], [n((b) => b.t === 'table' || b.t === 'patterns'), 'bảng'],
-    [n((b) => b.t === 'listen'), 'bài nghe'], [n((b) => b.t === 'passage'), 'bài đọc'], [n(laBaiLuyen), 'bài luyện'],
+  const muc: [number, LoaiDem][] = [
+    [soVideo, 'video'], [n((b) => b.t === 'dialogue'), 'hoiThoai'], [tu, 'tu'], [n((b) => b.t === 'table' || b.t === 'patterns'), 'bang'],
+    [n((b) => b.t === 'listen'), 'nghe'], [n((b) => b.t === 'passage'), 'doc'], [n(laBaiLuyen), 'luyen'],
   ];
-  return muc.filter(([k]) => k > 0).map(([k, t]) => `${k} ${t}`).join(', ');
+  return muc.filter(([k]) => k > 0).map(([k, t]) => dem(t, k)).join(', ');
 }

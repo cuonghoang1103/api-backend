@@ -14,6 +14,9 @@ import { ThanhThi, HopThoai, HelpNoiDung, useDongHo } from './ThanhThi';
 import { useHienThi } from '../chung/MenuTren';
 import FigureView from '@/app/tech-trends/ielts/FigureView';
 import s from '../chung/cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
+import { nhanDe } from './nhanDe';
 
 export type TrangThaiViet = { bai: Record<number, string>; batDau: number; hetLuc: number | null };
 export const demTuViet = (t: string) => (t.trim() ? t.trim().split(/\s+/).length : 0);
@@ -24,6 +27,7 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
   buocBo?: string;
   onNop: () => void; onThoat: () => void;
 }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const { tc, doi, thuocTinh } = useHienThi();
   const tasks = de.task.filter((t) => taskChon.includes(t.so));
   const [dang, setDang] = useState(tasks[0]?.so ?? 1);
@@ -74,7 +78,7 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
     const c = chon();
     if (!c) return;
     const doan = c.a === c.b ? c.o.value : c.o.value.slice(c.a, c.b);
-    try { await navigator.clipboard.writeText(doan); baoNhanh(cat ? 'Cut' : 'Copied'); } catch { baoNhanh('Dùng Ctrl/⌘+C'); return; }
+    try { await navigator.clipboard.writeText(doan); baoNhanh(cat ? 'Cut' : 'Copied'); } catch { baoNhanh(tx.dungCtrlC); return; }
     if (cat && c.a !== c.b) { ghi(c.o.value.slice(0, c.a) + c.o.value.slice(c.b)); requestAnimationFrame(() => { c.o.focus(); c.o.setSelectionRange(c.a, c.a); }); }
     else c.o.focus();
   };
@@ -86,22 +90,22 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
       ghi(c.o.value.slice(0, c.a) + chu + c.o.value.slice(c.b));
       requestAnimationFrame(() => { c.o.focus(); c.o.setSelectionRange(c.a + chu.length, c.a + chu.length); });
       baoNhanh('Pasted');
-    } catch { baoNhanh('Dùng Ctrl/⌘+V'); c.o.focus(); }
+    } catch { baoNhanh(tx.dungCtrlV); c.o.focus(); }
   };
 
   return (
     <div className={`${s.goc} ${s.thi}`} {...thuocTinh}>
-      <ThanhThi tenBai={de.ten} kyNang="Writing" cheDo={`${cheDo === 'full' ? 'Full test' : 'Practice'}${buocBo ? ` · ${buocBo}` : ''}`} con={con} daQua={daQua}
+      <ThanhThi tenBai={nhanDe(lg, de.ten)} kyNang="Writing" cheDo={`${cheDo === 'full' ? 'Full test' : 'Practice'}${buocBo ? ` · ${buocBo}` : ''}`} con={con} daQua={daQua}
         tc={tc} doi={doi} onThoat={onThoat} onNop={() => setHoi(true)} phu={goiYGio} help={<HelpNoiDung kyNang="viet" />} />
       {canh && <div className={s.canhBao} role="alert">⏰ {canh}</div>}
       {hoi && (
-        <HopThoai tieuDe="Submit — nộp bài viết?" dong={() => setHoi(false)}>
+        <HopThoai tieuDe={tx.hoiNopViet} dong={() => setHoi(false)}>
           <ul style={{ margin: '0 0 10px', paddingLeft: 18, fontSize: 14.5 }}>
-            {tasks.map((x) => { const n = demTuViet(tt.bai[x.so] ?? ''); return <li key={x.so}>Task {x.so}: <b style={{ color: n < x.minTu ? 'var(--c-red)' : 'var(--c-ok)' }}>{n}</b> / {x.minTu} từ{n < x.minTu ? ' — dưới mức tối thiểu, sẽ bị trừ TA/TR' : ' ✓'}</li>; })}
+            {tasks.map((x) => { const n = demTuViet(tt.bai[x.so] ?? ''); return <li key={x.so}>Task {x.so}: <b style={{ color: n < x.minTu ? 'var(--c-red)' : 'var(--c-ok)' }}>{n}</b>{' '}{tx.trenTu(x.minTu)}{n < x.minTu ? tx.duoiMin : ' ✓'}</li>; })}
           </ul>
-          <p className={s.mo} style={{ margin: '0 0 12px' }}>Sau khi nộp, nhờ AI chấm theo 4 tiêu chí (band ước tính).</p>
+          <p className={s.mo} style={{ margin: '0 0 12px' }}>{tx.sauNop}</p>
           <div className={s.hangNut}>
-            <button type="button" className={s.nutPhu} onClick={() => setHoi(false)}>Viết tiếp</button>
+            <button type="button" className={s.nutPhu} onClick={() => setHoi(false)}>{tx.vietTiep}</button>
             <button type="button" className={s.nop} onClick={() => { setHoi(false); onNop(); }}>Submit</button>
           </div>
         </HopThoai>
@@ -119,7 +123,7 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
           {t.figure2 && <div className={s.fig}><FigureView figure={t.figure2} /></div>}
           {!t.figure && t.bieuDo && <div style={{ margin: '12px 0' }}><BieuDoSvg bd={t.bieuDo} /></div>}
         </div>
-        <button type="button" className={s.thanh} aria-label="Kéo để đổi độ rộng hai cột" onPointerDown={keo}
+        <button type="button" className={s.thanh} aria-label={tx.keoCot} onPointerDown={keo}
           onKeyDown={(e) => { if (e.key === 'ArrowLeft') setChia((v) => Math.max(25, v - 2)); if (e.key === 'ArrowRight') setChia((v) => Math.min(70, v + 2)); }} />
         <div className={`${s.cot} ${s.cotHoi} ${tab === 'de' ? s.anHep : ''}`}>
           <div className={s.vietCongCu}>
@@ -131,13 +135,13 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
           </div>
           <textarea
             ref={oRef}
-            className={s.vietO} value={bai} spellCheck={false} autoCorrect="off" autoCapitalize="off" aria-label={`Bài viết Task ${t.so}`}
+            className={s.vietO} value={bai} spellCheck={false} autoCorrect="off" autoCapitalize="off" aria-label={tx.baiVietTask(t.so)}
             placeholder={`Type your answer for Task ${t.so} here (at least ${t.minTu} words)…`}
             onChange={(e) => ghi(e.target.value)}
           />
           <div className={s.demTu}>
-            <span>{soTu < t.minTu ? <span style={{ color: 'var(--c-red)' }}>⚠ Còn thiếu {t.minTu - soTu} từ so với mức tối thiểu.</span> : 'Đủ số từ tối thiểu.'}</span>
-            <span>No spell-checker — như phòng thi thật.</span>
+            <span>{soTu < t.minTu ? <span style={{ color: 'var(--c-red)' }}>{tx.conThieu(t.minTu - soTu)}</span> : tx.duTu}</span>
+            <span>{tx.khongChinhTa}</span>
           </div>
         </div>
       </div>
@@ -148,8 +152,8 @@ export function PhongViet({ de, cheDo, taskChon, tt, setTt, buocBo, onNop, onTho
             : <button key={x.so} type="button" className={s.phanTat} onClick={() => { setDang(x.so); setTab('viet'); }}><b>Task {x.so}</b>{demTuViet(tt.bai[x.so] ?? '')} words</button>
         ))}
         <div className={s.duoiPhai}>
-          <button type="button" className={s.iconBtn} disabled={dang === tasks[0].so} onClick={() => setDang(tasks[0].so)} aria-label="Task trước">◀</button>
-          <button type="button" className={s.iconBtn} disabled={dang === tasks[tasks.length - 1].so} onClick={() => setDang(tasks[tasks.length - 1].so)} aria-label="Task sau">▶</button>
+          <button type="button" className={s.iconBtn} disabled={dang === tasks[0].so} onClick={() => setDang(tasks[0].so)} aria-label={tx.taskTruoc}>◀</button>
+          <button type="button" className={s.iconBtn} disabled={dang === tasks[tasks.length - 1].so} onClick={() => setDang(tasks[tasks.length - 1].so)} aria-label={tx.taskSau}>▶</button>
         </div>
       </footer>
     </div>

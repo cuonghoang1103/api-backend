@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/cpp/bia-12180ba574.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/cpp/bia-12180ba574-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khoang động cơ một chiếc xe cổ mở nắp dưới nắng, các ống và bu lông lộ rõ, cờ lê đặt trên khăn vải cạnh đèn pha.",
+   "en": "The open engine bay of a vintage car in sunlight, pipes and bolts exposed, a wrench on a cloth by the headlight."
+  },
+  "chuThich": {
+   "vi": "Mở nắp máy thì tự tay chỉnh được từng con ốc, và cũng tự chịu trách nhiệm. C++ cho bạn quyền điều khiển sát phần cứng.",
+   "en": "With the hood open you tune every bolt and own every mistake. C++ gives you control close to the hardware."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khoang động cơ một chiếc xe cổ mở nắp dưới nắng, các ống và bu lông lộ rõ, cờ lê đặt trên khăn vải cạnh đèn pha.\nVật chính: động cơ xe lộ ra dưới nắp mở. Chỉ một điểm nhấn màu đỏ ở chiếc khăn vải dưới cờ lê.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "428ff0c75e"
+ }
+}

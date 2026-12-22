@@ -1768,7 +1768,7 @@ ${MA_DON_PHIEN_BAN}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ2 = [
   Q('In the console you see a folder "uploads/" in a bucket. What is it really?|||Trên console bạn thấy thư mục "uploads/" trong bucket. Thực chất nó là gì?', [
     'A directory object that holds its children|||Một đối tượng thư mục chứa các con',

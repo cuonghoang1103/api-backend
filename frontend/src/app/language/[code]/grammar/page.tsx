@@ -24,6 +24,9 @@ import {
   useLangUser,
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
+import { useChu } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_VIET } from '@/app/language/chu/viet';
 
 const ALL = '__all__';
 
@@ -37,6 +40,7 @@ export default function GrammarPage() {
 }
 
 function GrammarInner() {
+  const tx = useChu(CHU_VIET);
   const code = String(useParams().code);
   const router = useRouter();
   const reduced = usePrefersReducedMotion();
@@ -93,19 +97,17 @@ function GrammarInner() {
     try {
       await languageApi.recordProgress({ itemType: 'GRAMMAR', itemId: point.id, status: 'MASTERED' });
       setLearned((prev) => new Set(prev).add(point.id));
-      toast.success('Đã đánh dấu là đã học');
+      toast.success(tx.daDanhDau);
     } catch {
-      toast.error('Không thể lưu tiến độ, thử lại sau');
+      toast.error(tx.loiTienDo);
     }
-  }, []);
+  }, [tx]);
 
   return (
-    <SectionShell code={code} title="Ngữ pháp" icon={<GraduationCap />}>
+    <SectionShell code={code} title={tx.nguPhap} icon={<GraduationCap />}>
       {levels.length > 0 && (
-        <div role="tablist" aria-label="Cấp độ" className="mb-5 flex flex-wrap gap-2">
-          <Chip active={level === ALL} onClick={() => setLevel(ALL)}>
-            Tất cả
-          </Chip>
+        <div role="tablist" aria-label={tx.capDo} className="mb-5 flex flex-wrap gap-2">
+          <Chip active={level === ALL} onClick={() => setLevel(ALL)}>{tx.tatCa}</Chip>
           {levels.map((lv) => (
             <Chip key={lv} active={level === lv} onClick={() => setLevel(lv)}>
               {lv}
@@ -119,8 +121,8 @@ function GrammarInner() {
       ) : items.length === 0 ? (
         <EmptyState
           emoji="📘"
-          title="Chưa có ngữ pháp"
-          hint="Điểm ngữ pháp cho cấp độ này sẽ sớm được thêm."
+          title={tx.chuaCoNp}
+          hint={tx.chuaCoNpMo}
         />
       ) : (
         <ul className="flex flex-col gap-3">
@@ -175,6 +177,7 @@ function GrammarRow({
   isPro: boolean;
   onExplain: () => void;
 }) {
+  const tx = useChu(CHU_VIET);
   const panelId = `grammar-panel-${point.id}`;
   const headerId = `grammar-header-${point.id}`;
   const examples = point.examples ?? [];
@@ -187,20 +190,20 @@ function GrammarRow({
         aria-expanded={open}
         aria-controls={panelId}
         onClick={onToggle}
-        className="flex w-full items-center gap-3 px-4 py-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/50"
+        className="flex w-full items-center gap-3 px-4 py-3.5 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50"
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <span className="font-heading text-base font-semibold text-text-primary">{point.title}</span>
             {point.level && (
-              <span className="rounded-full bg-neon-violet/15 px-2 py-0.5 text-[11px] font-medium text-neon-violet ring-1 ring-neon-violet/30">
+              <span className="rounded-full bg-ao-nhan/15 px-2 py-0.5 text-[11px] font-medium text-ao-nhan ring-1 ring-ao-nhan/30">
                 {point.level}
               </span>
             )}
           </div>
           {/* A grammar structure IS the lesson — clipping it to one line hides
               the half that matters ("Vます → Vたい" becomes "Vます → V…"). */}
-          <p className="mt-1 break-words font-mono text-sm text-neon-cyan">{point.structure}</p>
+          <p className="mt-1 break-words font-mono text-sm text-ao-phu">{point.structure}</p>
         </div>
         <motion.span
           aria-hidden
@@ -226,6 +229,7 @@ function GrammarRow({
             className="overflow-hidden"
           >
             <div className="space-y-4 border-t border-[var(--border-color)] px-4 py-4">
+              <GhiChuTiengViet chu={point.explanation} className="text-xs text-text-muted" />
               {point.explanation && (
                 <div
                   className="note-prose lang-prose max-w-full break-words text-sm leading-relaxed text-text-secondary"
@@ -235,7 +239,7 @@ function GrammarRow({
 
               {examples.length > 0 && (
                 <div className="space-y-2.5">
-                  <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">Ví dụ</h3>
+                  <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.viDu}</h3>
                   <ul className="space-y-2.5">
                     {examples.map((ex, i) => (
                       <li
@@ -259,20 +263,20 @@ function GrammarRow({
               )}
 
               {point.commonMistakes && (
-                <div className="flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+                <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
                   <AlertTriangle size={18} className="mt-0.5 shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide">Lỗi thường gặp</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide">{tx.loiThuongGap}</p>
                     <p className="mt-0.5 whitespace-pre-line text-sm">{point.commonMistakes}</p>
                   </div>
                 </div>
               )}
 
               {point.comparedWith && (
-                <div className="flex items-start gap-2 rounded-xl bg-neon-blue/10 p-3 text-neon-blue ring-1 ring-neon-blue/30">
+                <div className="flex items-start gap-2 rounded-xl bg-ao-phu/10 p-3 text-ao-phu ring-1 ring-ao-phu/30">
                   <GitCompare size={18} className="mt-0.5 shrink-0" />
                   <div className="min-w-0">
-                    <p className="text-xs font-semibold uppercase tracking-wide">So sánh với</p>
+                    <p className="text-xs font-semibold uppercase tracking-wide">{tx.soSanhVoi}</p>
                     <p className="mt-0.5 whitespace-pre-line text-sm">{point.comparedWith}</p>
                   </div>
                 </div>
@@ -287,12 +291,12 @@ function GrammarRow({
                     disabled={learned}
                     className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-medium ring-1 transition ${
                       learned
-                        ? 'cursor-default bg-neon-green/15 text-neon-green ring-neon-green/30'
-                        : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-green hover:ring-neon-green/40'
+                        ? 'cursor-default bg-ao-dung/15 text-ao-dung ring-ao-dung/30'
+                        : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-dung hover:ring-ao-dung/40'
                     }`}
                   >
                     <Check size={16} />
-                    {learned ? 'Đã học' : 'Đánh dấu đã học'}
+                    {learned ? tx.daHoc : tx.danhDauDaHoc}
                   </button>
                 )}
               </div>

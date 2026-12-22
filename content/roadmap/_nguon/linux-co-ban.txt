@@ -1,0 +1,240 @@
+@slug linux-co-ban
+@title Linux và dòng lệnh
+@type skill
+@icon Terminal
+@color #b45309
+@mota Từ dấu nhắc đầu tiên tới một máy chủ tự dựng, chạy dịch vụ và chẩn đoán được khi hỏng. Học được trên macOS, WSL2 hoặc một máy ảo. Mỗi bước có việc gõ tay và tiêu chí đạt.
+# 1 · Dấu nhắc và hệ thống tệp | Dấu nhắc & tệp
+## Có một shell Linux thật để tập | Get a real Linux shell | hoc | 40
+vi: Đọc về Linux mà không gõ thì sau một tuần là quên. Một chỗ tập phá được giúp bạn dám thử.
+y: Kernel, shell và terminal là ba thứ khác nhau ;; Windows dùng WSL2, macOS dùng máy ảo hoặc container Ubuntu ;; Chỗ tập phải xoá đi dựng lại được
+loi: Tập lệnh xoá trên thư mục thật ;; Tưởng Terminal chính là Linux
+lam: Dựng một Ubuntu bằng WSL2, máy ảo hoặc container. Chạy `uname -a`, `echo $SHELL`, `cat /etc/os-release` rồi ghi mỗi lệnh nói gì.
+dat: Bạn xoá và dựng lại được chỗ tập trong dưới 10 phút.
+hoi: Shell làm gì khi bạn nhấn Enter? ;; Vì sao cùng một lệnh cho kết quả khác trên macOS?
+hoc: lnx:0.2 lnx:0.3 lnx:15.3
+nguon: *Install WSL => https://learn.microsoft.com/en-us/windows/wsl/install
+duoc: Có một môi trường Linux để tập mà không sợ hỏng.
+## Đi lại trong cây thư mục | Navigate the filesystem | hoc | 40
+vi: Gần nửa số lỗi của người mới là đứng nhầm thư mục.
+y: Đường dẫn tuyệt đối bắt đầu bằng `/`, tương đối tính từ chỗ đang đứng ;; `/etc` là cấu hình, `/var` là dữ liệu thay đổi, `/home` là của người dùng ;; `ls -l` cho biết loại, quyền, chủ và kích thước
+loi: Gõ `cd /home` khi muốn về thư mục của mình
+lam: Không dùng chuột, tìm tệp cấu hình SSH, tệp log mới nhất và thư mục nhà của bạn. Ghi đường dẫn tuyệt đối của ba thứ.
+dat: Từ bất kỳ đâu, bạn về đúng ba chỗ đó bằng một lệnh.
+hoi: `.` và `..` là gì? ;; Vì sao log nằm trong `/var`?
+hoc: lnx:1.1 lnx:1.2 lnx:1.3 lnx:1.4
+nguon: *Filesystem Hierarchy Standard => https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html
+duoc: Biết mình đang ở đâu và tìm được thứ cần tìm.
+## Tạo, chép, chuyển, xoá an toàn | Create, copy, move, delete safely | thuc-hanh | 40
+vi: `rm` không có thùng rác. Thói quen đúng từ đầu rẻ hơn khôi phục dữ liệu.
+y: Shell khai triển `*` trước khi lệnh chạy ;; Thử bằng `ls` hoặc `echo` rồi mới đổi thành `rm` ;; Luôn để tên có dấu cách trong nháy kép
+loi: `rm -rf $THU_MUC/` khi biến rỗng ;; Chép đè mà không dùng `-i`
+lam: Tạo 30 tệp có tên lộn xộn, cả dấu cách. Chuyển tệp `.log` vào một thư mục, xoá tệp `.tmp`, không đụng tệp khác.
+dat: Trước mỗi lần xoá bạn đã in ra danh sách sẽ bị xoá.
+hoi: Ai khai triển dấu `*`? ;; Vì sao `rm *` gặp tệp tên `-i` lại lạ?
+hoc: lnx:2.1 lnx:2.2 cl:linux-bash
+nguon: *GNU Coreutils => https://www.gnu.org/software/coreutils/manual/coreutils.html
+duoc: Thao tác hàng loạt với tệp mà không mất dữ liệu.
+truoc: Đi lại trong cây thư mục
+## Tìm bằng find và grep | Find things with find and grep | thuc-hanh | 45
+vi: Trên máy chủ không có ô tìm kiếm. Hai lệnh này trả lời "tệp ở đâu" và "chữ này nằm trong tệp nào".
+y: `find` tìm theo tên, tuổi, kích thước ;; `grep -rn` tìm theo nội dung ;; `-exec … +` hoặc `xargs -0` để làm việc với kết quả
+loi: Quên nháy mẫu tên nên shell khai triển trước ;; Tìm từ `/` rồi chìm trong lỗi quyền
+lam: Trong `/etc` và `/var/log`: tìm 5 tệp lớn nhất, tệp sửa trong 24 giờ qua, và mọi dòng có chữ `error` không phân biệt hoa thường.
+dat: Ba câu trả lời, mỗi câu một lệnh, không sửa bằng tay.
+hoi: `find . -name *.log` sai ở đâu? ;; Khi nào dùng `-print0`?
+hoc: lnx:2.3 lnx:3.3
+nguon: *GNU Findutils => https://www.gnu.org/software/findutils/ ;; *GNU grep => https://www.gnu.org/software/grep/manual/grep.html
+duoc: Tìm được tệp và nội dung trên máy lạ.
+## Dự án: sửa gói bàn giao lộn xộn | Project: fix a messy handover | du-an | 60
+vi: Việc thật thường bắt đầu bằng một thư mục người khác để lại.
+y: Kiểm kê trước khi sửa ;; Giữ bản gốc ;; Ghi lại mọi lệnh đã chạy
+loi: Sửa ngay trên bản duy nhất
+lam: Làm lab chương 1 của khoá Linux: kiểm toán và sửa gói bàn giao LabFlow. Lưu lịch sử lệnh thành tệp ghi chú.
+dat: Bộ kiểm của lab xanh, và ghi chú đủ để người khác làm lại.
+hoi: Lệnh nào nguy hiểm nhất bạn đã chạy? ;; Làm sao chứng minh không mất tệp nào?
+hoc: lnx:lnx-lab-1
+nguon: *GNU tar => https://www.gnu.org/software/tar/manual/tar.html
+duoc: Dọn được một thư mục lạ mà không làm mất gì.
+du: Bạn làm việc với tệp trong terminal nhanh hơn dùng chuột, và luôn xem trước khi xoá.
+# 2 · Ống dẫn và xử lý văn bản | Ống dẫn & văn bản
+## Ba dòng chuẩn và chuyển hướng | Standard streams | hoc | 35
+vi: Hiểu stdout và stderr là hiểu vì sao log mất, vì sao script im lặng.
+y: 0 là vào, 1 là ra, 2 là lỗi ;; `>` ghi đè, `>>` nối thêm ;; Thứ tự `2>&1` quan trọng
+loi: `lệnh 2>&1 > tệp` rồi thắc mắc vì sao lỗi vẫn ra màn hình
+lam: Chạy một lệnh vừa có kết quả vừa có lỗi. Tách thành hai tệp, rồi gộp thành một tệp.
+dat: Bạn đoán đúng nội dung từng tệp trước khi mở.
+hoi: Vì sao lỗi nên đi ra stderr? ;; `/dev/null` để làm gì?
+hoc: lnx:3.1
+nguon: *Bash: Redirections => https://www.gnu.org/software/bash/manual/html_node/Redirections.html
+duoc: Điều khiển được kết quả và lỗi đi đâu.
+## Ghép lệnh bằng ống dẫn | Compose with pipes | thuc-hanh | 45
+vi: Mỗi lệnh làm một việc, ghép lại thành công cụ bạn cần ngay lúc đó.
+y: `sort | uniq -c | sort -rn` đếm tần suất ;; `cut`, `tr`, `wc`, `head` cho việc nhỏ ;; Xây từng chặng, xem kết quả rồi nối tiếp
+loi: Viết một dòng dài rồi mới chạy lần đầu ;; `uniq` khi chưa `sort`
+lam: Từ một tệp log truy cập web, lấy 10 địa chỉ gọi nhiều nhất và số lần mỗi mã trạng thái.
+dat: Kết quả khớp khi đếm tay trên 20 dòng đầu.
+hoi: Hai lệnh trong ống chạy lần lượt hay cùng lúc? ;; Mã thoát của ống là của lệnh nào?
+hoc: lnx:3.2 lnx:3.4 cl:linux-bash
+nguon: *Bash: Pipelines => https://www.gnu.org/software/bash/manual/html_node/Pipelines.html
+duoc: Trả lời câu hỏi về dữ liệu văn bản bằng một dòng lệnh.
+truoc: Ba dòng chuẩn và chuyển hướng
+## sed và awk vừa đủ dùng | Just enough sed and awk | hoc | 50
+vi: Sửa hàng loạt và cộng cột là hai việc gặp suốt khi đọc log và cấu hình.
+y: `sed 's/cũ/mới/g'` xem trước, `-i` mới ghi ;; `awk '{s+=$3} END {print s}'` cộng cột ;; Phức tạp hơn 3 dòng thì chuyển sang Python
+loi: Dùng `sed -i` ngay lần đầu ;; Quên rằng `sed -i` trên macOS cần thêm tham số
+lam: Đổi cổng trong một bản sao tệp cấu hình bằng `sed`, rồi tính tổng dung lượng trả về theo từng mã trạng thái bằng `awk`.
+dat: `diff` cho thấy đúng một dòng đổi, và tổng của bạn khớp với cách tính khác.
+hoi: `$1` trong awk là gì? ;; Khi nào nên bỏ awk?
+hoc: lnx:3.5 lnx:3.6
+nguon: *GNU sed => https://www.gnu.org/software/sed/manual/sed.html ;; *GNU awk => https://www.gnu.org/software/gawk/manual/gawk.html
+duoc: Sửa và tổng hợp văn bản không cần mở trình soạn thảo.
+## Dự án: điều tra một sự cố bằng log | Project: investigate from logs | du-an | 75
+vi: Đây là cảnh hay gặp nhất khi đi làm: có một tệp log và một câu "sao lúc 2 giờ nó chậm?".
+y: Đặt câu hỏi trước, chọn lệnh sau ;; Khoanh thời gian ;; Bằng chứng là dòng log, không phải cảm giác
+loi: Cuộn log bằng mắt
+lam: Làm Lab 3 của khoá Linux. Viết báo cáo 10 dòng: chuyện gì, lúc nào, bằng chứng, việc cần làm.
+dat: Bộ kiểm xanh, mỗi kết luận kèm lệnh đã dùng.
+hoi: Kết luận nào bạn chưa chắc? ;; Thiếu thông tin gì trong log?
+hoc: lnx:lnx-lab-3 log:3.8
+nguon: *journalctl => https://www.freedesktop.org/software/systemd/man/latest/journalctl.html
+duoc: Tìm ra nguyên nhân sự cố từ tệp log bằng dòng lệnh.
+du: Có một câu hỏi về tệp văn bản, bạn nghĩ ra ống dẫn trong đầu trước khi gõ.
+# 3 · Quyền, người dùng, tiến trình | Quyền & tiến trình
+## Đọc và đổi quyền | Read and change permissions | hoc | 45
+vi: "Permission denied" có lý do rõ ràng. `chmod 777` là cách tạo lỗ hổng, không phải cách sửa.
+y: Ba nhóm: chủ, nhóm, người khác ;; `x` trên thư mục nghĩa là được đi vào ;; `umask` quyết định quyền mặc định
+loi: Đặt 777 cho chạy được ;; Quên quyền của thư mục cha
+lam: Tạo hai người dùng và một nhóm. Làm một thư mục cả hai cùng ghi được, người thứ ba không đọc được.
+dat: Kiểm bằng `sudo -u` cho cả ba người, đúng như thiết kế.
+hoi: 640 nghĩa là gì? ;; Vì sao xoá tệp cần quyền trên thư mục?
+hoc: lnx:4.1 lnx:4.2 lnx:4.3
+nguon: *chmod(1) => https://man7.org/linux/man-pages/man1/chmod.1.html
+duoc: Đặt đúng quyền cho tệp dùng chung.
+## Người dùng, nhóm và sudo | Users, groups and sudo | hoc | 30
+vi: Chạy mọi thứ bằng root thì một lỗi nhỏ thành mất cả máy.
+y: Mỗi dịch vụ một người dùng riêng ;; `sudo` để lại dấu vết ;; Sửa sudoers bằng `visudo`
+loi: Cho ứng dụng web chạy bằng root
+lam: Tạo người dùng chỉ được `sudo` khởi động lại đúng một dịch vụ.
+dat: Lệnh được phép chạy được, lệnh khác bị từ chối và có trong log.
+hoi: Vì sao không đăng nhập thẳng bằng root? ;; `su` khác `sudo` thế nào?
+hoc: lnx:4.4 lnx:4.5
+nguon: *sudoers => https://www.sudo.ws/docs/man/sudoers.man/
+duoc: Cấp đúng quyền quản trị cần thiết.
+truoc: Đọc và đổi quyền
+## Tiến trình và tín hiệu | Processes and signals | thuc-hanh | 45
+vi: Cần biết cái gì đang chạy, ăn gì, và dừng nó sao cho không hỏng dữ liệu.
+y: `ps`, `top` để nhìn ;; SIGTERM xin dừng, SIGKILL giết ngay ;; Tiến trình con, zombie, chạy nền
+loi: Phản xạ `kill -9` ;; Giết nhầm vì khớp tên
+lam: Viết script bắt SIGTERM để dọn tệp tạm. Dừng nó bằng SIGTERM rồi bằng SIGKILL, so sánh.
+dat: Chỉ ra được tệp tạm còn lại trong trường hợp nào và vì sao.
+hoi: Ctrl-C gửi tín hiệu gì? ;; Vì sao zombie không giết được?
+hoc: lnx:5.1 lnx:5.2 lnx:5.3 lnx:5.4
+nguon: *signal(7) => https://man7.org/linux/man-pages/man7/signal.7.html
+duoc: Dừng một tiến trình đúng cách và giải thích được.
+## Dự án: máy nhiều người dùng | Project: a shared machine | du-an | 60
+vi: Ghép quyền, nhóm và tiến trình vào một tình huống có người thật dùng chung.
+y: Thiết kế trên giấy trước ;; Kiểm cả ca không được phép ;; Ghi lại để dựng lại được
+loi: Chỉ thử ca được phép
+lam: Dựng máy cho nhóm 4 người: thư mục chung, thư mục riêng, một người vận hành dịch vụ. Viết script kiểm 8 ca quyền.
+dat: Script kiểm báo đủ 8 ca đúng, dựng lại trên máy sạch vẫn đúng.
+hoi: Ai đọc được bí mật của ai? ;; Thêm người thứ năm mất mấy lệnh?
+hoc: lnx:4.5 lnx:14.4
+nguon: *CIS Benchmarks: giới thiệu => https://www.cisecurity.org/cis-benchmarks
+duoc: Dựng được một máy dùng chung có phân quyền đúng.
+du: Gặp "Permission denied" bạn đi kiểm từng lớp thay vì đổi quyền bừa.
+# 4 · Viết script Bash | Script Bash
+## Biến, dấu nháy, điều kiện | Variables, quoting, conditions | hoc | 50
+vi: Dấu nháy sai là nguồn lỗi số một của script.
+y: Luôn viết `"$bien"` ;; Mã thoát 0 là thành công ;; `[[ ]]` cho điều kiện trong Bash
+loi: Đặt khoảng trắng quanh dấu `=` ;; So sánh số bằng `>`
+lam: Viết script nhận tên thư mục, báo số tệp và dung lượng. Thử với tên có dấu cách, tên rỗng, thư mục không tồn tại.
+dat: Ba ca lỗi đều có thông báo rõ và mã thoát khác 0.
+hoi: `$?` là gì? ;; Nháy đơn khác nháy kép ở đâu?
+hoc: lnx:6.1 lnx:6.2 lnx:6.4
+nguon: *Bash Reference Manual => https://www.gnu.org/software/bash/manual/bash.html
+duoc: Viết được script nhỏ không vỡ khi gặp dữ liệu lạ.
+## Vòng lặp, hàm và tham số | Loops, functions, arguments | hoc | 45
+vi: Việc lặp lại quá ba lần thì nên thành script có tham số.
+y: Lặp qua tệp bằng glob, không bằng `ls` ;; Hàm dùng `local` ;; `getopts` hoặc `case` để đọc tuỳ chọn
+loi: `for f in $(ls)` vỡ với tên có dấu cách
+lam: Viết script đổi tên ảnh hàng loạt theo ngày, có `--dry-run` và `--help`.
+dat: `--dry-run` không đổi gì, chạy thật hai lần không hỏng tên.
+hoi: Vì sao cần `--dry-run`? ;; `"$@"` khác `$*` thế nào?
+hoc: lnx:6.5 lnx:7.2 cl:linux-bash
+nguon: *ShellCheck => https://www.shellcheck.net/
+duoc: Viết script có tham số, chạy thử được trước.
+truoc: Biến, dấu nháy, điều kiện
+## Script chịu được lỗi | Scripts that fail safely | thuc-hanh | 50
+vi: Script chạy lúc 2 giờ sáng không có ai nhìn. Nó phải tự dừng đúng lúc và tự dọn.
+y: `set -euo pipefail` và giới hạn của nó ;; `trap` để dọn tệp tạm ;; Khoá để không chạy chồng
+loi: Bỏ qua lỗi bằng `|| true` khắp nơi
+lam: Lấy script ở bước trước, thêm chế độ nghiêm ngặt, `trap`, khoá. Chạy ShellCheck tới khi sạch.
+dat: Ngắt giữa chừng không để lại tệp tạm, chạy hai bản cùng lúc thì bản sau thoát.
+hoi: `set -e` không bắt được trường hợp nào? ;; Vì sao cần `mktemp`?
+hoc: lnx:7.1 lnx:7.3 lnx:7.4
+nguon: *ShellCheck Wiki => https://www.shellcheck.net/wiki/
+duoc: Viết script tự dọn và tự báo khi hỏng.
+## Dự án: script sao lưu có kiểm chứng | Project: a verified backup script | du-an | 90
+vi: Bản sao lưu chưa thử khôi phục thì chưa phải bản sao lưu.
+y: Nén, đặt tên theo ngày, giữ N bản ;; Kiểm mã băm ;; Thử khôi phục tự động
+loi: Báo thành công khi tệp rỗng ;; Lưu cùng ổ với dữ liệu gốc
+lam: Viết script sao lưu một thư mục, giữ 7 bản, kiểm được bằng cách khôi phục vào chỗ tạm rồi so.
+dat: Cố ý làm hỏng một bản nén, script báo lỗi và mã thoát khác 0.
+hoi: Đĩa đầy giữa chừng thì sao? ;; Làm sao biết nó đã không chạy ba ngày?
+hoc: lnx:7.5 lnx:16.3
+nguon: *GNU tar => https://www.gnu.org/software/tar/manual/tar.html
+duoc: Có script sao lưu tự kiểm được bằng khôi phục.
+du: Script của bạn qua ShellCheck, có `--help`, và bạn dám để nó tự chạy.
+# 5 · Mạng, dịch vụ, vận hành | Dịch vụ & vận hành
+## SSH và chuyển tệp | SSH and file transfer | thuc-hanh | 45
+vi: SSH là cửa vào mọi máy chủ. Khoá đúng cách vừa nhanh vừa an toàn hơn mật khẩu.
+y: Khoá riêng không rời máy bạn ;; `~/.ssh/config` đặt tên cho máy ;; `rsync` chỉ gửi phần đổi
+loi: Quyền của `~/.ssh` quá rộng ;; Bỏ qua cảnh báo khoá máy chủ đổi
+lam: Vào máy ảo bằng khoá, đặt tên ngắn trong config, đồng bộ một thư mục bằng `rsync` hai lần.
+dat: Lần đồng bộ thứ hai gần như không gửi gì, đăng nhập mật khẩu đã tắt mà bạn vẫn vào được.
+hoi: Mất khoá riêng thì làm gì? ;; Dấu `/` cuối đường dẫn trong rsync đổi gì?
+hoc: lnx:9.3 lnx:9.4 net:14.3
+nguon: *OpenSSH manual => https://www.openssh.com/manual.html ;; *rsync => https://download.samba.org/pub/rsync/rsync.1
+duoc: Vào máy chủ và chuyển tệp an toàn.
+## Gói phần mềm, đĩa và log | Packages, disk and logs | hoc | 40
+vi: Ba thứ này gây phần lớn sự cố máy chủ nhỏ, đĩa đầy đứng đầu.
+y: `df` nhìn ổ, `du` nhìn thư mục ;; `apt` quản lý gói và khoá ký ;; `journalctl -u` theo dịch vụ
+loi: Xoá log đang mở rồi thấy đĩa không trống ra ;; Cài bằng cách dán script lạ vào shell
+lam: Tạo tệp 1 GB rồi giả vờ không biết, truy ra nó bằng `df` và `du`.
+dat: Tìm ra trong dưới 3 phút bằng lệnh, ghi lại đường đi.
+hoi: Vì sao `df` và `du` lệch nhau? ;; inode hết thì báo gì?
+hoc: lnx:10.1 lnx:10.2 lnx:10.3
+nguon: *Ubuntu Server documentation => https://documentation.ubuntu.com/server/
+duoc: Tìm ra thứ làm đầy đĩa và đọc log dịch vụ.
+## Chạy ứng dụng bằng systemd | Run an app with systemd | thuc-hanh | 60
+vi: Ứng dụng phải tự lên khi máy khởi động lại và tự sống lại khi chết.
+y: Unit khai người dùng, lệnh, chính sách restart ;; `daemon-reload` sau khi sửa ;; Timer thay cron khi cần log và bắt kịp
+loi: Chạy bằng `nohup` rồi quên ;; Ghi bí mật vào unit ai cũng đọc được
+lam: Đưa một API nhỏ vào unit, chạy bằng người dùng riêng. Giết tiến trình, rồi khởi động lại máy.
+dat: Dịch vụ sống lại trong cả hai ca, log đọc được bằng `journalctl`.
+hoi: `enable` khác `start` thế nào? ;; Restart liên tục thì systemd làm gì?
+hoc: lnx:11.1 lnx:11.2
+nguon: *systemd.service => https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html
+duoc: Biến một chương trình thành dịch vụ tự phục hồi.
+## Chẩn đoán một máy chủ lạ | Diagnose an unfamiliar server | hoc | 60
+vi: Có phương pháp thì năm phút đầu không hoảng.
+y: Hỏi: cái gì đổi, từ bao giờ ;; Nhìn CPU, bộ nhớ, đĩa, mạng theo thứ tự ;; Chỉ đọc trước, sửa sau
+loi: Khởi động lại trước khi thu bằng chứng
+lam: Nhờ bạn hoặc AI viết script làm hỏng máy tập theo một trong ba cách: đĩa đầy, cổng bị chiếm, quyền sai. Tìm ra không xem script.
+dat: Tìm đúng nguyên nhân trong 15 phút, có nhật ký từng bước.
+hoi: Load average 8 trên máy 4 nhân nói gì? ;; Khi nào khởi động lại là đúng?
+hoc: lnx:12.1 lnx:12.2 lnx:12.3 lnx:14.2
+nguon: The USE Method (Brendan Gregg) => https://www.brendangregg.com/usemethod.html
+duoc: Chẩn đoán máy chủ lạ theo một trình tự cố định.
+## Dự án: máy chủ từ số 0 | Project: a server from scratch | du-an | 240
+vi: Ghép cả lộ trình: dựng, khoá cửa, chạy dịch vụ, sao lưu, theo dõi, rồi cứu khi hỏng.
+y: Script dựng chạy lại được ;; Tường lửa chỉ mở cổng cần ;; Có sao lưu và cảnh báo đĩa
+loi: Bấm tay rồi không nhớ đã làm gì
+lam: Theo chương 16 của khoá Linux: dựng máy bằng script, chạy một API sau nginx, đặt sao lưu, rồi xử lý tám sự cố của "tuần đầu".
+dat: Xoá máy và dựng lại bằng script trong dưới 30 phút, bài thi cuối khoá đạt từ 80%.
+hoi: Bước nào còn làm tay? ;; Ai vào được máy này?
+hoc: lnx:16.1 lnx:16.2 lnx:16.4 lnx:16.5
+nguon: *nginx: Beginner's Guide => https://nginx.org/en/docs/beginners_guide.html
+duoc: Tự dựng và vận hành được một máy chủ Linux.
+du: Bạn xoá máy chủ tập không tiếc vì dựng lại được. Học tiếp Mạng, rồi Docker.

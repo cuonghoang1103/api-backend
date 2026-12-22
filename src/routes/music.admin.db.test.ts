@@ -11,7 +11,7 @@
  * KHÔNG ra mạng:
  *  - yt-dlp = một script giả (YT_DLP_PATH) ghi ra tệp .mp3 vài KB;
  *  - fetch tới googleapis.com / i.ytimg.com trả dữ liệu giả, mọi host khác ngoài 127.0.0.1 ⇒ ném lỗi;
- *  - dns.lookup của *.ytimg.com trả một IP công khai giả (chốt SSRF của downloadImageToR2);
+ *  - bộ tải có rào của downloadImageToR2 dùng DNS giả (*.ytimg.com ⇒ một IP công khai) và fetch giả ở trên;
  *  - R2: chạy dưới `node --test` ⇒ storage sandbox TỰ BẬT (kho trong RAM, xem src/config/storageSandbox.ts).
  */
 import assert from 'node:assert/strict';
@@ -65,13 +65,12 @@ globalThis.fetch = (async (input: RequestInfo | URL, init?: RequestInit) => {
   throw new Error(`test: chặn gọi mạng ra ${url.hostname}`);
 }) as typeof fetch;
 
-const dnsP = (await import('node:dns/promises')).default as unknown as { lookup: (...a: unknown[]) => Promise<unknown> };
-const lookupThat = dnsP.lookup.bind(dnsP);
-dnsP.lookup = async (host: unknown, ...rest: unknown[]) => {
-  if (typeof host === 'string' && /(^|\.)ytimg\.com$/.test(host)) return [{ address: '142.250.1.1', family: 4 }];
-  if (typeof host === 'string' && !/^(localhost|127\.0\.0\.1)$/.test(host)) throw new Error(`test: chặn DNS ${host}`);
-  return lookupThat(host, ...rest);
-};
+// Bìa đi qua bộ tải có rào (nối thẳng IP, không dùng fetch toàn cục) ⇒ thay cả DNS lẫn lượt gọi của nó.
+const { __datMangChoTest } = await import('../services/linkNgoai/taiAnToan.js');
+__datMangChoTest((url) => globalThis.fetch(url), async (host) => {
+  if (!/(^|\.)ytimg\.com$/.test(host)) throw new Error(`test: chặn DNS ${host}`);
+  return [{ address: '142.250.1.1' }];
+});
 
 const { default: express } = await import('express');
 const { default: jwt } = await import('jsonwebtoken');
@@ -186,7 +185,7 @@ describe('Nhạc — tuyến ADMIN (HTTP + DB thật)', { skip: !RUN ? 'không c
     await prisma.$disconnect().catch(() => {});
     await closeRedis().catch(() => {});
     globalThis.fetch = fetchThat;
-    dnsP.lookup = lookupThat;
+    __datMangChoTest(null);
   });
 
   it('GET /admin/tracks — chỉ ADMIN (trước 08/12 mọi tài khoản đọc được cả bài đã ẩn)', async () => {

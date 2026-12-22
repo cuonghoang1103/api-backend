@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/kubernetes/bia-fb448d99fa.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/kubernetes/bia-fb448d99fa-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đội thuyền chèo dài nhìn từ trên cao trên mặt nước xanh, các mái chèo đều nhịp, không thấy rõ mặt ai.",
+   "en": "A long rowing boat from high above on green water, oars in perfect rhythm, faces not visible."
+  },
+  "chuThich": {
+   "vi": "Một người mỏi thì có người thay, thuyền vẫn đi đúng hướng. Kubernetes giữ đủ số tay chèo cho ứng dụng của bạn.",
+   "en": "When one rower tires another steps in and the boat holds course. Kubernetes keeps the right number of oars for your app."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đội thuyền chèo dài nhìn từ trên cao trên mặt nước xanh, các mái chèo đều nhịp, không thấy rõ mặt ai.\nVật chính: chiếc thuyền dài với các mái chèo đều nhịp. Chỉ một điểm nhấn màu đỏ ở bánh lái phía đuôi thuyền.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "68f4fbf7bc"
+ }
+}

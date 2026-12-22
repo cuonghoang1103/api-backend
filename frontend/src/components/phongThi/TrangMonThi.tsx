@@ -175,10 +175,10 @@ export default function TrangMonThi() {
               <div>
                 <h2>{t('Chương trình', 'Programme')}</h2>
                 {coNganh
-                  ? <button type="button" className={s.dong} aria-pressed={ct === 'nganh'} onClick={() => dat(() => { setCt('nganh'); setKy(0); })}><span>{t('Môn của ngành tôi', 'My major')}</span><span>{chuan.filter((m) => m.kyNganh != null).length}</span></button>
+                  ? <button type="button" className={s.dong} aria-pressed={ct === 'nganh'} onClick={() => dat(() => { setCt('nganh'); setKy(0); })}><span>{t('Môn của ngành tôi', 'My major')}</span><span>{ds ? chuan.filter((m) => m.kyNganh != null).length : ''}</span></button>
                   : ds && <a className={s.dong} href="/academy"><span>{t('Chọn ngành để lọc môn', 'Pick a major to filter')}</span><span aria-hidden="true">→</span></a>}
-                <button type="button" className={s.dong} aria-pressed={ct === 'fptu'} onClick={() => dat(() => setCt('fptu'))}><span>{t('Tất cả môn FPTU', 'All FPTU courses')}</span><span>{chuan.filter((m) => !m.web).length}</span></button>
-                <button type="button" className={s.dong} aria-pressed={ct === 'web'} onClick={() => dat(() => { setCt('web'); setKy(0); })}><span>{t('Khoá web', 'Web courses')}</span><span>{chuan.filter((m) => m.web).length}</span></button>
+                <button type="button" className={s.dong} aria-pressed={ct === 'fptu'} onClick={() => dat(() => setCt('fptu'))}><span>{t('Tất cả môn FPTU', 'All FPTU courses')}</span><span>{ds ? chuan.filter((m) => !m.web).length : ''}</span></button>
+                <button type="button" className={s.dong} aria-pressed={ct === 'web'} onClick={() => dat(() => { setCt('web'); setKy(0); })}><span>{t('Khoá web', 'Web courses')}</span><span>{ds ? chuan.filter((m) => m.web).length : ''}</span></button>
               </div>
               {ct !== 'web' && (
                 <div>
@@ -186,7 +186,7 @@ export default function TrangMonThi() {
                   <div className={s.kys}>
                     {[1, 2, 3, 4, 5, 6, 7, 8, 9].map((k) => {
                       const n = chuan.filter((m) => kyCua(m) === k && qua(m, 'ky')).length;
-                      return <button key={k} type="button" aria-pressed={ky === k} aria-label={t(`Kỳ ${k}, ${n} môn`, `Term ${k}, ${dem(n, 'course')}`)} onClick={() => dat(() => setKy(ky === k ? 0 : k))}>{k}<small>{t(`${n} môn`, `${n}`)}</small></button>;
+                      return <button key={k} type="button" aria-pressed={ky === k} aria-label={ds ? t(`Kỳ ${k}, ${n} môn`, `Term ${k}, ${dem(n, 'course')}`) : t(`Kỳ ${k}`, `Term ${k}`)} onClick={() => dat(() => setKy(ky === k ? 0 : k))}>{k}<small>{ds ? t(`${n} môn`, `${n}`) : '\u00a0'}</small></button>;
                     })}
                   </div>
                 </div>
@@ -203,7 +203,7 @@ export default function TrangMonThi() {
                 <h2>{t('Nhóm môn', 'Subject area')}</h2>
                 {NHOM.map((k) => (
                   <button key={k} type="button" className={s.dong} aria-pressed={nhom === k} onClick={() => dat(() => setNhom(nhom === k ? '' : k))}>
-                    <i style={{ background: MAU_NHOM[k] }} /><span>{TEN_NHOM[k][L === 'vi' ? 0 : 1]}</span><span>{chuan.filter((m) => m.nhom === k && qua(m, 'nhom')).length}</span>
+                    <i style={{ background: MAU_NHOM[k] }} /><span>{TEN_NHOM[k][L === 'vi' ? 0 : 1]}</span><span>{ds ? chuan.filter((m) => m.nhom === k && qua(m, 'nhom')).length : ''}</span>
                   </button>
                 ))}
               </div>

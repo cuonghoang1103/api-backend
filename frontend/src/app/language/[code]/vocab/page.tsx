@@ -3,7 +3,7 @@
  * My Language — Vocabulary section.
  * Three modes (List / Flashcards / Quiz) over a language's vocab categories,
  * plus an SRS review deck via `?mode=review`.
- * Theme-aware (CSS vars, never `dark:`), neon-violet accents, mobile-first.
+ * Theme-aware (CSS vars, never `dark:`), ao-nhan accents, mobile-first.
  */
 import React, {
   Suspense,
@@ -54,6 +54,10 @@ import {
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
 import { getImageUrl } from '@/lib/utils';
+import { loiMayChu, useChu, useMoiNhat, useTieng } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_TU_VUNG } from '@/app/language/chu/tuVung';
 
 // ─── Constants / helpers ─────────────────────────────────────────
 type View = 'list' | 'cards' | 'quiz';
@@ -91,6 +95,9 @@ export default function VocabPage() {
 }
 
 function VocabInner() {
+  const tx = useChu(CHU_TU_VUNG);
+  const txMoi = useMoiNhat(tx);
+  const nt = useTieng();
   const code = String(useParams().code);
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -194,7 +201,7 @@ function VocabInner() {
         if (!cats.length) setLoading(false);
       } catch {
         if (alive) {
-          toast.error('Không tải được dữ liệu từ vựng');
+          toast.error(tx.loiTaiDuLieu);
           setLoading(false);
         }
       }
@@ -267,13 +274,13 @@ function VocabInner() {
           setTotalPages(1);
         }
       } catch {
-        toast.error('Không tải được từ vựng');
+        toast.error(txMoi.current.loiTaiTu);
       } finally {
         setLoading(false);
         setLoadingMore(false);
       }
     },
-    [code, debounced, activeCat, reviewMode, srcKind, activeColl],
+    [code, debounced, activeCat, reviewMode, srcKind, activeColl, txMoi],
   );
 
   useEffect(() => {
@@ -298,17 +305,17 @@ function VocabInner() {
         await languageApi.recordProgress({ itemType: 'VOCAB', itemId: word.id, status: nxt });
       } catch {
         setStatuses((prev) => new Map(prev).set(word.id, current));
-        toast.error('Không cập nhật được trạng thái');
+        toast.error(tx.loiTrangThai);
       }
     },
-    [statuses],
+    [statuses, tx],
   );
 
   // ─── Favorite toggle (optimistic) ──────────────────────────────
   const toggleFav = useCallback(
     async (word: VocabWord) => {
       if (!isAuthenticated) {
-        toast.error('Đăng nhập để lưu từ yêu thích');
+        toast.error(tx.dangNhapYeuThich);
         return;
       }
       const wasFav = favIds.has(word.id);
@@ -329,10 +336,10 @@ function VocabInner() {
           else nx.delete(word.id);
           return nx;
         });
-        toast.error('Không lưu được, thử lại nhé');
+        toast.error(tx.loiLuuNhe);
       }
     },
-    [favIds, isAuthenticated, srcKind],
+    [favIds, isAuthenticated, srcKind, tx],
   );
 
   const pickCategory = useCallback((id: number) => {
@@ -358,11 +365,11 @@ function VocabInner() {
         const body = target.word ? { wordIds: [target.word.id] } : { categoryId: target.categoryId };
         const res = await languageApi.addToCollection(collectionId, body);
         const { added } = res.data.data;
-        const collName = collections.find((c) => c.id === collectionId)?.name ?? 'bộ sưu tập';
+        const collName = collections.find((c) => c.id === collectionId)?.name ?? tx.boSuuTapThuong;
         toast.success(
           added > 0
-            ? `Đã thêm ${added} từ vào “${collName}”`
-            : `Tất cả từ đã có sẵn trong “${collName}”`,
+            ? tx.daThemTu(added, collName)
+            : tx.daCoSan(collName),
         );
         setCollSheet(null);
         void refreshCollections();
@@ -370,10 +377,10 @@ function VocabInner() {
           void loadWords({ append: false, page: 1 });
         }
       } catch {
-        toast.error('Không thêm được vào bộ sưu tập');
+        toast.error(tx.loiThemBo);
       }
     },
-    [collections, refreshCollections, srcKind, activeColl, loadWords],
+    [collections, refreshCollections, srcKind, activeColl, loadWords, tx],
   );
 
   // Remove one word while viewing a collection
@@ -385,17 +392,17 @@ function VocabInner() {
         await languageApi.removeFromCollection(activeColl, word.id);
         void refreshCollections();
       } catch {
-        toast.error('Không gỡ được từ khỏi bộ sưu tập');
+        toast.error(tx.loiGoBo);
         void loadWords({ append: false, page: 1 });
       }
     },
-    [activeColl, refreshCollections, loadWords],
+    [activeColl, refreshCollections, loadWords, tx],
   );
 
   // ─── CSV export ────────────────────────────────────────────────
   const exportCsv = useCallback(() => {
     if (!words.length) {
-      toast.error('Không có từ để xuất');
+      toast.error(tx.khongCoTuXuat);
       return;
     }
     const esc = (v: string) => `"${(v ?? '').replace(/"/g, '""')}"`;
@@ -416,7 +423,7 @@ function VocabInner() {
     a.click();
     a.remove();
     URL.revokeObjectURL(url);
-  }, [words, categories, activeCat, code]);
+  }, [words, categories, activeCat, code, tx]);
 
   // ─── Header right slot ─────────────────────────────────────────
   const headerRight = (
@@ -426,8 +433,8 @@ function VocabInner() {
         value={view}
         onChange={setView}
         options={[
-          { value: 'list', label: 'Danh sách', icon: <List size={15} /> },
-          { value: 'cards', label: 'Thẻ', icon: <Layers size={15} /> },
+          { value: 'list', label: tx.danhSach, icon: <List size={15} /> },
+          { value: 'cards', label: tx.the, icon: <Layers size={15} /> },
           { value: 'quiz', label: 'Quiz', icon: <HelpCircle size={15} /> },
         ]}
       />
@@ -435,9 +442,9 @@ function VocabInner() {
         <button
           type="button"
           onClick={exportCsv}
-          title="Tải CSV"
-          aria-label="Tải CSV"
-          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+          title={tx.taiCsv}
+          aria-label={tx.taiCsv}
+          className="inline-flex h-9 w-9 items-center justify-center rounded-full text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
         >
           <Download size={16} />
         </button>
@@ -449,12 +456,10 @@ function VocabInner() {
   const empty = !loading && words.length === 0;
 
   return (
-    <SectionShell code={code} title="Từ vựng" icon={<BookOpen className="text-neon-violet" />} right={headerRight}>
+    <SectionShell code={code} title={tx.tuVung} icon={<BookOpen className="text-ao-nhan" />} right={headerRight}>
       {reviewMode && (
-        <div className="mb-4 flex items-center gap-2 rounded-xl bg-neon-cyan/10 px-3 py-2 text-sm text-neon-cyan ring-1 ring-neon-cyan/25">
-          <RotateCcw size={15} />
-          Bộ ôn tập hôm nay · {words.length} từ
-        </div>
+        <div className="mb-4 flex items-center gap-2 rounded-xl bg-ao-phu/10 px-3 py-2 text-sm text-ao-phu ring-1 ring-ao-phu/25">
+          <RotateCcw size={15} />{tx.boOnHomNay(words.length)}</div>
       )}
 
       {/* Category chips + search (list-affecting filters) */}
@@ -466,7 +471,7 @@ function VocabInner() {
             if (lvls.length < 2) return null;
             return (
               <div className="-mx-1 flex gap-2 overflow-x-auto px-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                <Chip active={levelFilter == null} onClick={() => setLevelFilter(null)}>Tất cả cấp độ</Chip>
+                <Chip active={levelFilter == null} onClick={() => setLevelFilter(null)}>{tx.tatCaCap}</Chip>
                 {lvls.map((lv) => (
                   <Chip key={lv} active={levelFilter === lv} onClick={() => setLevelFilter(lv)}>{lv}</Chip>
                 ))}
@@ -482,7 +487,7 @@ function VocabInner() {
               >
                 <span className="inline-flex items-center gap-1.5">
                   {c.icon && <span aria-hidden>{c.icon}</span>}
-                  {c.name}
+                  {tenNoiDung(c.name, nt)}
                   {typeof c.wordCount === 'number' && (
                     <span className="text-text-muted">({c.wordCount})</span>
                   )}
@@ -496,9 +501,7 @@ function VocabInner() {
             <div className="-mx-1 flex items-center gap-2 overflow-x-auto px-1 pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
               <Chip active={srcKind === 'favorites'} onClick={pickFavorites}>
                 <span className="inline-flex items-center gap-1.5">
-                  <Heart size={13} className={srcKind === 'favorites' ? 'fill-current' : ''} />
-                  Yêu thích
-                  <span className="text-text-muted">({favIds.size})</span>
+                  <Heart size={13} className={srcKind === 'favorites' ? 'fill-current' : ''} />{tx.yeuThich}<span className="text-text-muted">({favIds.size})</span>
                 </span>
               </Chip>
               {collections.map((cl) => (
@@ -517,19 +520,17 @@ function VocabInner() {
               <button
                 type="button"
                 onClick={() => setCollSheet('manage')}
-                className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+                className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
               >
-                <Plus size={13} /> Bộ sưu tập
-              </button>
+                <Plus size={13} /> {tx.boSuuTap}</button>
               {srcKind === 'category' && activeCat != null && (
                 <button
                   type="button"
                   onClick={() => setCollSheet({ categoryId: activeCat })}
-                  title="Lưu cả chủ đề này vào một bộ sưu tập"
-                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-neon-violet hover:ring-neon-violet/40"
+                  title={tx.luuCaChuDeMo}
+                  className="inline-flex shrink-0 items-center gap-1 rounded-full px-3 py-1.5 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
                 >
-                  <FolderPlus size={13} /> Lưu cả chủ đề
-                </button>
+                  <FolderPlus size={13} /> {tx.luuCaChuDe}</button>
               )}
             </div>
           )}
@@ -541,14 +542,14 @@ function VocabInner() {
             <input
               value={search}
               onChange={(e) => setSearch(e.target.value)}
-              placeholder="Search vocabulary…"
-              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2.5 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-muted focus:border-neon-violet/50 focus:outline-none focus:ring-2 focus:ring-neon-violet/20"
+              placeholder={tx.timTuVung}
+              className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] py-2.5 pl-9 pr-9 text-sm text-text-primary placeholder:text-text-muted focus:border-ao-nhan/50 focus:outline-none focus:ring-2 focus:ring-ao-nhan/20"
             />
             {search && (
               <button
                 type="button"
                 onClick={() => setSearch('')}
-                aria-label="Xoá tìm kiếm"
+                aria-label={tx.xoaTim}
                 className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-full p-1 text-text-muted hover:text-text-primary"
               >
                 <X size={15} />
@@ -563,15 +564,15 @@ function VocabInner() {
         <CardsSkeleton />
       ) : empty ? (
         <EmptyState
-          title={srcKind === 'favorites' ? 'Chưa có từ yêu thích' : srcKind === 'collection' ? 'Bộ sưu tập trống' : 'Chưa có từ vựng'}
+          title={srcKind === 'favorites' ? tx.chuaYeuThich : srcKind === 'collection' ? tx.boTrong : tx.chuaCoTu}
           hint={
             reviewMode
-              ? 'Không có từ nào cần ôn hôm nay. Quay lại sau nhé!'
+              ? tx.khongCanOn
               : srcKind === 'favorites'
-                ? 'Bấm ♥ trên một từ bất kỳ để thêm vào đây.'
+                ? tx.goiYYeuThich
                 : srcKind === 'collection'
-                  ? 'Bấm nút ＋ trên từ (hoặc "Lưu cả chủ đề") để thêm từ vào bộ sưu tập.'
-                  : 'Danh mục này chưa có từ, hãy chọn danh mục khác.'
+                  ? tx.goiYBo
+                  : tx.goiYDanhMuc
           }
         />
       ) : view === 'list' ? (
@@ -659,17 +660,18 @@ function VocabInner() {
 
 // ─── Heart button (favorite toggle) ──────────────────────────────
 function HeartButton({ active, onClick, size = 15 }: { active: boolean; onClick: () => void; size?: number }) {
+  const tx = useChu(CHU_TU_VUNG);
   return (
     <button
       type="button"
       onClick={onClick}
-      title={active ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
-      aria-label={active ? 'Bỏ yêu thích' : 'Thêm vào yêu thích'}
+      title={active ? tx.boYeuThich : tx.themYeuThich}
+      aria-label={active ? tx.boYeuThich : tx.themYeuThich}
       aria-pressed={active}
       className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full transition ${
         active
-          ? 'text-neon-pink'
-          : 'text-text-muted hover:text-neon-pink'
+          ? 'text-ao-nhan'
+          : 'text-text-muted hover:text-ao-nhan'
       }`}
     >
       <Heart size={size} className={active ? 'fill-current' : ''} />
@@ -709,6 +711,7 @@ function ListView({
   onExplain: (w: VocabWord) => void;
   onPronounce: (w: VocabWord) => void;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
@@ -752,9 +755,9 @@ function ListView({
                     <button
                       type="button"
                       onClick={() => onAddToCollection(w)}
-                      title="Lưu vào bộ sưu tập"
-                      aria-label="Lưu vào bộ sưu tập"
-                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-neon-violet"
+                      title={tx.luuVaoBo}
+                      aria-label={tx.luuVaoBo}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-ao-nhan"
                     >
                       <FolderPlus size={15} />
                     </button>
@@ -762,9 +765,9 @@ function ListView({
                       <button
                         type="button"
                         onClick={() => onRemoveFromCollection(w)}
-                        title="Gỡ khỏi bộ sưu tập này"
-                        aria-label="Gỡ khỏi bộ sưu tập này"
-                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-neon-pink"
+                        title={tx.goKhoiBo}
+                        aria-label={tx.goKhoiBo}
+                        className="inline-flex h-7 w-7 items-center justify-center rounded-full text-text-muted transition hover:text-ao-nhan"
                       >
                         <X size={15} />
                       </button>
@@ -776,7 +779,7 @@ function ListView({
               {/* Meaning is what the learner came for — accent colour lifts it
                   out of the grey block; the example sentences step down a size
                   and a shade so the eye lands on the meaning first. */}
-              <p className="mt-2 font-medium text-cat-vocab-icon">{w.meaningVi}</p>
+              <p className="mt-2 font-medium text-ao-nhan">{w.meaningVi}</p>
               {w.exampleSentence && (
                 <p className="mt-1.5 text-[13px] leading-relaxed text-text-secondary">{w.exampleSentence}</p>
               )}
@@ -797,9 +800,9 @@ function ListView({
             type="button"
             onClick={onLoadMore}
             disabled={loadingMore}
-            className="rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30 disabled:opacity-60"
+            className="rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30 disabled:opacity-60"
           >
-            {loadingMore ? 'Đang tải…' : 'Tải thêm'}
+            {loadingMore ? tx.dangTai : tx.taiThem}
           </button>
         </div>
       )}
@@ -809,10 +812,10 @@ function ListView({
 
 // ─── Flashcards view ─────────────────────────────────────────────
 const RATINGS: { label: string; quality: number; cls: string }[] = [
-  { label: 'Again', quality: 2, cls: 'bg-neon-pink/15 text-neon-pink ring-neon-pink/30' },
-  { label: 'Hard', quality: 3, cls: 'bg-neon-orange/15 text-neon-orange ring-neon-orange/30' },
-  { label: 'Good', quality: 4, cls: 'bg-neon-cyan/15 text-neon-cyan ring-neon-cyan/30' },
-  { label: 'Easy', quality: 5, cls: 'bg-neon-green/15 text-neon-green ring-neon-green/30' },
+  { label: 'Again', quality: 2, cls: 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/30' },
+  { label: 'Hard', quality: 3, cls: 'bg-ao-cam/15 text-ao-cam ring-ao-cam/30' },
+  { label: 'Good', quality: 4, cls: 'bg-ao-phu/15 text-ao-phu ring-ao-phu/30' },
+  { label: 'Easy', quality: 5, cls: 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' },
 ];
 
 function FlashcardsView({
@@ -834,6 +837,7 @@ function FlashcardsView({
   onExplain: (w: VocabWord) => void;
   onPronounce: (w: VocabWord) => void;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [done, setDone] = useState(false);
@@ -881,12 +885,12 @@ function FlashcardsView({
         try {
           await languageApi.recordProgress({ itemType: 'VOCAB', itemId: w.id, quality });
         } catch {
-          toast.error('Không lưu được kết quả');
+          toast.error(tx.loiLuuKetQua);
         }
       }
       advance();
     },
-    [words, index, advance],
+    [words, index, advance, tx],
   );
 
   const restart = () => {
@@ -899,15 +903,14 @@ function FlashcardsView({
     return (
       <div className="card flex flex-col items-center gap-4 py-14 text-center">
         <div className="text-5xl">🎉</div>
-        <p className="text-lg font-semibold text-text-primary">Hoàn thành bộ thẻ!</p>
-        <p className="text-sm text-text-muted">Bạn đã ôn hết {words.length} từ.</p>
+        <p className="text-lg font-semibold text-text-primary">{tx.xongBoThe}</p>
+        <p className="text-sm text-text-muted">{tx.daOnHet(words.length)}</p>
         <button
           type="button"
           onClick={restart}
-          className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30"
+          className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30"
         >
-          <RotateCcw size={15} /> Ôn lại
-        </button>
+          <RotateCcw size={15} /> {tx.onLai}</button>
       </div>
     );
   }
@@ -933,7 +936,7 @@ function FlashcardsView({
           className="relative block h-72 w-full cursor-pointer rounded-2xl"
           animate={{ rotateY: flipped ? 180 : 0 }}
           transition={{ duration: flipDur, ease: 'easeInOut' }}
-          aria-label="Lật thẻ"
+          aria-label={tx.latThe}
         >
           {/* Single face: content swaps at the flip midpoint (card edge-on).
               The back content gets its own rotateY(180) so it isn't mirrored
@@ -966,7 +969,7 @@ function FlashcardsView({
               <>
                 <span className="max-w-full break-words px-3 text-4xl font-bold text-text-primary sm:px-0">{w.word}</span>
                 <SpeakerButton text={w.word} reading={w.pronunciations?.[0]?.value} audioUrl={w.audioUrl} />
-                <span className="text-xs text-text-muted">Chạm để lật</span>
+                <span className="text-xs text-text-muted">{tx.chamDeLat}</span>
               </>
             )}
           </div>
@@ -992,14 +995,13 @@ function FlashcardsView({
             <button
               type="button"
               onClick={advance}
-              className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30"
-            >
-              Tiếp <ChevronRight size={15} />
+              className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30"
+            >{tx.tiep}{' '}<ChevronRight size={15} />
             </button>
           </div>
         )
       ) : (
-        <p className="mt-4 text-center text-xs text-text-muted">Lật thẻ để xem nghĩa</p>
+        <p className="mt-4 text-center text-xs text-text-muted">{tx.latDeXem}</p>
       )}
     </div>
   );
@@ -1051,6 +1053,8 @@ function QuizView({
   languageCode: string;
   isPro: boolean;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
+  const nt = useTieng();
   const router = useRouter();
   const [mode, setMode] = useState<'static' | 'ai'>('static');
   const [questions, setQuestions] = useState<QuizQuestion[]>(() => buildQuiz(words));
@@ -1100,12 +1104,12 @@ function QuizView({
       setQuestions(qs);
       resetProgress();
     } catch (e: unknown) {
-      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không tạo được quiz AI, thử lại sau.';
+      const msg = loiMayChu(e, nt, tx.loiQuizAi);
       setAiError(msg);
     } finally {
       setAiLoading(false);
     }
-  }, [isPro, router, languageCode, categoryId, resetProgress]);
+  }, [isPro, router, languageCode, categoryId, resetProgress, nt, tx]);
 
   // Persist quiz result once at the end.
   useEffect(() => {
@@ -1124,8 +1128,8 @@ function QuizView({
     return (
       <EmptyState
         emoji="🧩"
-        title="Cần ít nhất 4 từ để làm quiz"
-        hint="Hãy chọn một danh mục có nhiều từ hơn."
+        title={tx.canBonTu}
+        hint={tx.chonDanhMucNhieu}
       />
     );
   }
@@ -1137,17 +1141,15 @@ function QuizView({
       <div className="relative card flex flex-col items-center gap-4 overflow-hidden py-14 text-center">
         {celebrate && <ConfettiBurst reduced={reduced} />}
         <div className="text-5xl">{celebrate ? '🏆' : pct >= 50 ? '👍' : '📚'}</div>
-        <p className="text-lg font-semibold text-text-primary">
-          {score} / {questions.length} đúng
-        </p>
+        <p className="text-lg font-semibold text-text-primary">{tx.diemQuiz(score, questions.length)}</p>
         <p className="text-sm text-text-muted">{pct}%{mode === 'ai' ? ' · Quiz AI' : ''}</p>
         <button
           type="button"
           onClick={mode === 'ai' ? loadAiQuiz : regenerate}
           disabled={aiLoading}
-          className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30 disabled:opacity-60"
+          className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30 disabled:opacity-60"
         >
-          <RotateCcw size={15} /> {aiLoading ? 'Đang tạo…' : 'Làm lại'}
+          <RotateCcw size={15} /> {aiLoading ? tx.dangTao : tx.lamLai}
         </button>
       </div>
     );
@@ -1180,34 +1182,30 @@ function QuizView({
           type="button"
           onClick={() => { if (mode !== 'static') regenerate(); }}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition ${
-            mode === 'static' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-text-primary'
+            mode === 'static' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)] hover:text-text-primary'
           }`}
-        >
-          Quiz thường
-        </button>
+        >{tx.quizThuong}</button>
         <button
           type="button"
           onClick={loadAiQuiz}
           disabled={aiLoading}
           className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold ring-1 transition disabled:opacity-60 ${
-            mode === 'ai' ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40' : 'bg-neon-violet/10 text-neon-violet ring-neon-violet/30 hover:bg-neon-violet/20'
+            mode === 'ai' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-ao-nhan/10 text-ao-nhan ring-ao-nhan/30 hover:bg-ao-nhan/20'
           }`}
         >
           {aiLoading ? <Loader2 size={13} className="animate-spin" /> : <Sparkles size={13} />}
-          {aiLoading ? 'Đang tạo…' : 'Quiz AI'}
-          {!isPro && <span className="rounded-full bg-neon-violet/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+          {aiLoading ? tx.dangTao : tx.quizAi}
+          {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
         </button>
       </div>
 
       {aiError && (
-        <p className="mb-3 rounded-xl bg-neon-orange/10 p-2.5 text-center text-xs text-neon-orange ring-1 ring-neon-orange/30">{aiError}</p>
+        <p className="mb-3 rounded-xl bg-ao-cam/10 p-2.5 text-center text-xs text-ao-cam ring-1 ring-ao-cam/30">{aiError}</p>
       )}
 
       <div className="mb-3 flex items-center justify-between text-sm font-medium text-text-muted">
-        <span>
-          Câu {index + 1} / {questions.length}
-        </span>
-        <span className="text-neon-violet">Điểm: {score}</span>
+        <span>{tx.cauSo(index + 1, questions.length)}</span>
+        <span className="text-ao-nhan">{tx.diem(score)}</span>
       </div>
 
       <AnimatePresence mode="wait">
@@ -1230,10 +1228,10 @@ function QuizView({
               const isCorrect = opt === q.correct;
               const isPicked = opt === selected;
               let cls =
-                'border-[var(--border-color)] bg-[var(--bg-card)] text-text-primary hover:border-neon-violet/40';
+                'border-[var(--border-color)] bg-[var(--bg-card)] text-text-primary hover:border-ao-nhan/40';
               if (answered) {
-                if (isCorrect) cls = 'border-neon-green/50 bg-neon-green/15 text-neon-green';
-                else if (isPicked) cls = 'border-neon-pink/50 bg-neon-pink/15 text-neon-pink';
+                if (isCorrect) cls = 'border-ao-dung/50 bg-ao-dung/15 text-ao-dung';
+                else if (isPicked) cls = 'border-ao-nhan/50 bg-ao-nhan/15 text-ao-nhan';
                 else cls = 'border-[var(--border-color)] bg-[var(--bg-card)] text-text-muted';
               }
               return (
@@ -1254,9 +1252,10 @@ function QuizView({
         </motion.div>
       </AnimatePresence>
 
+      {answered && <GhiChuTiengViet chu={q.explanation} className="mt-4 text-xs text-text-muted" />}
       {answered && q.explanation && (
-        <p className="mt-4 rounded-xl bg-neon-violet/10 p-3 text-sm text-text-secondary ring-1 ring-neon-violet/25">
-          <span className="font-semibold text-neon-violet">Giải thích: </span>{q.explanation}
+        <p className="mt-4 rounded-xl bg-ao-nhan/10 p-3 text-sm text-text-secondary ring-1 ring-ao-nhan/25">
+          <span className="font-semibold text-ao-nhan">{tx.giaiThich}{' '}</span>{q.explanation}
         </p>
       )}
 
@@ -1265,9 +1264,9 @@ function QuizView({
           <button
             type="button"
             onClick={next}
-            className="inline-flex items-center gap-2 rounded-full bg-neon-violet/20 px-5 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 hover:bg-neon-violet/30"
+            className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/20 px-5 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 hover:bg-ao-nhan/30"
           >
-            {index + 1 >= questions.length ? 'Xem kết quả' : 'Tiếp'} <ChevronRight size={15} />
+            {index + 1 >= questions.length ? tx.xemKetQua : tx.tiep} <ChevronRight size={15} />
           </button>
         </div>
       )}
@@ -1294,6 +1293,8 @@ function CollectionSheet({
   onClose: () => void;
   onDeleted: (collectionId: number) => void;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
+  const nt = useTieng();
   const [name, setName] = useState('');
   const [busy, setBusy] = useState(false);
   const [editingId, setEditingId] = useState<number | null>(null);
@@ -1309,10 +1310,9 @@ function CollectionSheet({
       await languageApi.createCollection({ code, name: n });
       setName('');
       onChanged();
-      toast.success(`Đã tạo bộ sưu tập “${n}”`);
+      toast.success(tx.daTaoBo(n));
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Không tạo được bộ sưu tập');
+      toast.error(loiMayChu(err, nt, tx.loiTaoBo));
     } finally {
       setBusy(false);
     }
@@ -1327,23 +1327,22 @@ function CollectionSheet({
       setEditingId(null);
       onChanged();
     } catch (err: unknown) {
-      const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message;
-      toast.error(msg || 'Không đổi tên được');
+      toast.error(loiMayChu(err, nt, tx.loiDoiTen));
     } finally {
       setBusy(false);
     }
   };
 
   const remove = async (cl: VocabCollection) => {
-    if (!window.confirm(`Xoá bộ sưu tập “${cl.name}”? Các từ trong đó không bị mất khỏi từ điển.`)) return;
+    if (!window.confirm(tx.hoiXoaBo(cl.name))) return;
     setBusy(true);
     try {
       await languageApi.deleteCollection(cl.id);
       onDeleted(cl.id);
       onChanged();
-      toast.success('Đã xoá bộ sưu tập');
+      toast.success(tx.daXoaBo);
     } catch {
-      toast.error('Không xoá được bộ sưu tập');
+      toast.error(tx.loiXoaBo);
     } finally {
       setBusy(false);
     }
@@ -1355,7 +1354,7 @@ function CollectionSheet({
       onClick={onClose}
       role="dialog"
       aria-modal="true"
-      aria-label="Bộ sưu tập từ vựng"
+      aria-label={tx.boSuuTapTu}
     >
       <div
         className="max-h-[80vh] w-full max-w-md overflow-y-auto rounded-t-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-4 shadow-2xl sm:rounded-2xl"
@@ -1365,14 +1364,14 @@ function CollectionSheet({
           <h3 className="text-base font-semibold text-text-primary">
             {target
               ? target.word
-                ? `Lưu “${target.word.word}” vào…`
-                : 'Lưu cả chủ đề vào…'
-              : 'Bộ sưu tập của bạn'}
+                ? tx.luuTuVao(target.word.word)
+                : tx.luuChuDeVao
+              : tx.boCuaBan}
           </h3>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng"
+            aria-label={tx.dong}
             className="rounded-full p-1.5 text-text-muted hover:text-text-primary"
           >
             <X size={16} />
@@ -1390,25 +1389,22 @@ function CollectionSheet({
               if (e.nativeEvent.isComposing) return;
               if (e.key === 'Enter') void create();
             }}
-            placeholder="New collection name… (e.g. Hard words, N5 review)"
+            placeholder={tx.tenBoMoi}
             maxLength={120}
-            className="min-w-0 flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-neon-violet/50 focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-ao-nhan/50 focus:outline-none"
           />
           <button
             type="button"
             onClick={() => void create()}
             disabled={busy || !name.trim()}
-            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-neon-violet/20 px-3 py-2 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30 disabled:opacity-50"
+            className="inline-flex shrink-0 items-center gap-1 rounded-xl bg-ao-nhan/20 px-3 py-2 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30 disabled:opacity-50"
           >
-            <Plus size={14} /> Tạo
-          </button>
+            <Plus size={14} /> {tx.tao}</button>
         </div>
 
         {/* List */}
         {collections.length === 0 ? (
-          <p className="py-6 text-center text-sm text-text-muted">
-            Chưa có bộ sưu tập nào — tạo một cái ở trên nhé.
-          </p>
+          <p className="py-6 text-center text-sm text-text-muted">{tx.chuaCoBo}</p>
         ) : (
           <div className="space-y-1.5">
             {collections.map((cl) => (
@@ -1427,14 +1423,14 @@ function CollectionSheet({
                       }}
                       maxLength={120}
                       autoFocus
-                      className="min-w-0 flex-1 rounded-lg border border-neon-violet/40 bg-[var(--bg-card)] px-2 py-1 text-sm text-text-primary focus:outline-none"
+                      className="min-w-0 flex-1 rounded-lg border border-ao-nhan/40 bg-[var(--bg-card)] px-2 py-1 text-sm text-text-primary focus:outline-none"
                     />
                     <button
                       type="button"
                       onClick={() => void rename(cl.id)}
                       disabled={busy}
-                      className="rounded-full p-1.5 text-neon-green hover:bg-neon-green/10"
-                      aria-label="Lưu tên"
+                      className="rounded-full p-1.5 text-ao-dung hover:bg-ao-dung/10"
+                      aria-label={tx.luuTen}
                     >
                       <Check size={15} />
                     </button>
@@ -1446,12 +1442,12 @@ function CollectionSheet({
                       onClick={() => (target ? onPick(cl.id) : undefined)}
                       disabled={busy}
                       className={`flex min-w-0 flex-1 items-center gap-2 text-left text-sm text-text-primary ${
-                        target ? 'cursor-pointer hover:text-neon-violet' : 'cursor-default'
+                        target ? 'cursor-pointer hover:text-ao-nhan' : 'cursor-default'
                       }`}
                     >
                       <span aria-hidden>{cl.icon || <Folder size={15} className="text-text-muted" />}</span>
                       <span className="truncate font-medium">{cl.name}</span>
-                      <span className="shrink-0 text-xs text-text-muted">({cl.wordCount} từ)</span>
+                      <span className="shrink-0 text-xs text-text-muted">{tx.soTuNgoac(cl.wordCount)}</span>
                       {target && <ChevronRight size={14} className="ml-auto shrink-0 text-text-muted" />}
                     </button>
                     <button
@@ -1460,16 +1456,16 @@ function CollectionSheet({
                         setEditingId(cl.id);
                         setEditName(cl.name);
                       }}
-                      className="rounded-full p-1.5 text-text-muted hover:text-neon-violet"
-                      aria-label={`Đổi tên ${cl.name}`}
+                      className="rounded-full p-1.5 text-text-muted hover:text-ao-nhan"
+                      aria-label={tx.doiTen(cl.name)}
                     >
                       <Pencil size={13} />
                     </button>
                     <button
                       type="button"
                       onClick={() => void remove(cl)}
-                      className="rounded-full p-1.5 text-text-muted hover:text-neon-pink"
-                      aria-label={`Xoá ${cl.name}`}
+                      className="rounded-full p-1.5 text-text-muted hover:text-ao-nhan"
+                      aria-label={tx.xoa(cl.name)}
                     >
                       <Trash2 size={13} />
                     </button>
@@ -1481,9 +1477,7 @@ function CollectionSheet({
         )}
 
         {target && (
-          <p className="mt-3 text-center text-xs text-text-muted">
-            Chạm vào một bộ sưu tập để lưu. Từ trùng sẽ tự bỏ qua.
-          </p>
+          <p className="mt-3 text-center text-xs text-text-muted">{tx.chamBoDeLuu}</p>
         )}
       </div>
     </div>

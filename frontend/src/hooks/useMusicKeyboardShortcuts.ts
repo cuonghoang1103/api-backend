@@ -56,6 +56,8 @@ export function useMusicKeyboardShortcuts(): void {
       switch (e.key) {
         case ' ': // Space
         case 'Spacebar':
+          // Đang đứng ở một nút / liên kết / thanh trượt thì phím cách là của nút đó.
+          if (e.target instanceof HTMLElement && e.target.closest('button,a,[role="button"],[role="slider"],[role="tab"],summary,video,audio')) return;
           e.preventDefault();
           state.togglePlay();
           return;

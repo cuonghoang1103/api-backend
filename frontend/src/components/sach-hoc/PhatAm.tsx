@@ -19,6 +19,8 @@ import { blobToWav16k } from './wav';
 import { useMicro } from './useMicro';
 import type { Block } from './types';
 import s from './course.module.css';
+import { useChu } from './chu/useChu';
+import { Dam } from './chu/nen';
 
 type Am = { am: string; diem: number };
 type Tu = { tu: string; diem: number; loi: string; am: Am[] };
@@ -26,13 +28,6 @@ type KetQua = { diem: { chinhXac: number; troiChay: number; dayDu: number; tong:
 
 const ACCENT_KEY = 'sachhoc:phat-am-giong';
 const GHI_TOI_DA_MS = 15_000;
-const LOI: Record<string, string> = {
-  chua_co_khoa: 'Máy chấm phát âm chưa được bật trên máy chủ.',
-  het_luot_ngay: 'Hôm nay bạn đã chấm 150 lượt — mai luyện tiếp nhé.',
-  het_luot_thang: 'Máy chấm phát âm đã hết lượt miễn phí của tháng này.',
-  khong_nghe_thay: 'Chưa nghe rõ — đọc to, gần micro hơn và đọc đúng câu mẫu.',
-  loi_may_cham: 'Máy chấm đang trục trặc, thử lại sau ít phút.',
-};
 
 /** Tách phiên âm thành âm: nhị trùng âm, tʃ/dʒ và nguyên âm dài (ː) là MỘT âm. */
 const GHEP = ['eɪ', 'aɪ', 'ɔɪ', 'aʊ', 'əʊ', 'oʊ', 'ɪə', 'eə', 'ʊə', 'tʃ', 'dʒ'];
@@ -56,6 +51,7 @@ const GIONG_MAU = { uk: 'uk-nu', us: 'us-nu', ja: 'ja-nu', zh: 'zh-nu' } as cons
 const bare = (t: string) => t.replace(/\{([^|}]+)\|[^}]+\}/g, '$1');
 
 function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: string }; giong: GiongCham; onDiem?: (tong: number) => void }) {
+  const cx = useChu();
   const ngoai = giong === 'ja' || giong === 'zh';
   const [busy, setBusy] = useState(false);
   const [url, setUrl] = useState<string | null>(null);
@@ -73,10 +69,10 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
       fd.append('giong', giong);
       const r = await api.post('/ielts/ai/cham-phat-am', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       const d = r.data?.data as { ketQua: KetQua | null; lyDo?: string };
-      if (d?.ketQua) { setKq(d.ketQua); onDiem?.(d.ketQua.diem.tong); } else setErr(LOI[d?.lyDo ?? ''] ?? 'Chưa chấm được, thử lại nhé.');
+      if (d?.ketQua) { setKq(d.ketQua); onDiem?.(d.ketQua.diem.tong); } else setErr((cx.loiPhatAm as Record<string, string>)[d?.lyDo ?? ''] ?? cx.chuaChamDuoc);
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-      setErr(m?.status === 401 ? 'Đăng nhập để chấm phát âm.' : m?.data?.message || 'Không gửi được bản ghi. Thử lại nhé.');
+      setErr(m?.status === 401 ? cx.dangNhapPa : m?.data?.message || cx.khongGuiGhi);
     } finally { setBusy(false); }
   };
 
@@ -86,7 +82,7 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
     tuDung: { imMs: 1200 },
     onXong: (blob, { coTieng }) => {
       // Im lặng cả lượt (bấm nhầm) thì đừng gửi: Azure sẽ chấm thành "đọc thiếu" từng từ.
-      if (!coTieng) { setErr('Mình chưa nghe thấy bạn nói gì. Bấm “Đọc & chấm” rồi đọc to câu trên nhé.'); return; }
+      if (!coTieng) { setErr(cx.chuaNghePa); return; }
       setUrl(URL.createObjectURL(blob)); void cham(blob);
     },
   });
@@ -114,20 +110,20 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
         </div>
         <div className={s.paBtns}>
           <button type="button" className={s.btnGhost} onClick={() => play({ text: it.text, voice: GIONG_MAU[giong] })}>
-            <Volume2 size={15} /> Nghe mẫu
+            <Volume2 size={15} /> {cx.ngheMau}
           </button>
           {mic.trangThai === 'ghi' ? (
-            <button type="button" className={s.recOn} onClick={mic.dung}><Square size={14} /> Xong</button>
+            <button type="button" className={s.recOn} onClick={mic.dung}><Square size={14} /> {cx.ttXong}</button>
           ) : (
             <button type="button" className={s.btn} onClick={ghi} disabled={busy || mic.trangThai === 'mo'}>
-              <Mic size={15} /> {mic.trangThai === 'mo' ? 'Đang mở micro…' : busy ? 'Đang chấm…' : kq ? 'Đọc lại' : 'Đọc & chấm'}
+              <Mic size={15} /> {mic.trangThai === 'mo' ? cx.dangMoMic : busy ? cx.dangCham : kq ? cx.docLai : cx.docCham}
             </button>
           )}
         </div>
       </div>
       {mic.trangThai === 'ghi' && (
         <div className={s.paLive}>
-          <span className={s.paDot} /> Đang nghe — đọc to dòng trên, nói xong máy tự chấm
+          <span className={s.paDot} /> {cx.dangNghePa}
           <span className={s.paMeter}><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span>
         </div>
       )}
@@ -136,17 +132,17 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
         <div className={s.paResult}>
           <div className={s.paScores}>
             <span className={`${s.paTotal} ${mau(kq.diem.tong)}`}>{kq.diem.tong}</span>
-            <span>Chính xác <b>{kq.diem.chinhXac}</b></span>
-            <span>Trôi chảy <b>{kq.diem.troiChay}</b></span>
-            <span>Đọc đủ <b>{kq.diem.dayDu}</b></span>
+            <span>{cx.paChinhXac} <b>{kq.diem.chinhXac}</b></span>
+            <span>{cx.paTroiChay} <b>{kq.diem.troiChay}</b></span>
+            <span>{cx.paDocDu} <b>{kq.diem.dayDu}</b></span>
           </div>
           <div className={s.paWords}>
             {tu.map((w, i) => (
-              <span key={i} className={`${s.paWord} ${w.loi === 'Omission' ? s.paOmit : mau(w.diem)}`} title={w.loi === 'Omission' ? 'Đọc thiếu từ này' : `${w.diem} điểm`}>
+              <span key={i} className={`${s.paWord} ${w.loi === 'Omission' ? s.paOmit : mau(w.diem)}`} title={w.loi === 'Omission' ? cx.docThieuTu : cx.diem(w.diem)}>
                 <b>{w.tu}</b>
-                {w.loi === 'Omission' ? <small>đọc thiếu</small> : w.loi === 'Insertion' ? <small>đọc thừa</small> : (
+                {w.loi === 'Omission' ? <small>{cx.docThieu}</small> : w.loi === 'Insertion' ? <small>{cx.docThua}</small> : (
                   <span className={s.paPhones}>
-                    {w.am.map((a, j) => <i key={j} className={mau(a.diem)} title={`${a.am ? `/${a.am}/ ` : ''}${a.diem} điểm`}>{a.am || '•'}</i>)}
+                    {w.am.map((a, j) => <i key={j} className={mau(a.diem)} title={`${a.am ? `/${a.am}/ ` : ''}${cx.diem(a.diem)}`}>{a.am || '•'}</i>)}
                   </span>
                 )}
               </span>
@@ -154,9 +150,9 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
           </div>
           {ngoai && (() => {
             const t = [...tu].filter((w) => w.loi !== 'Insertion').sort((a, b) => a.diem - b.diem)[0];
-            return t && t.diem < 80 ? <div className={s.quizSub}>Chữ cần sửa nhất: <b>{t.tu}</b> ({t.diem} điểm). {giong === 'zh' ? 'Nghe lại mẫu, để ý THANH ĐIỆU của chữ đó.' : 'Nghe lại mẫu, để ý độ dài âm (trường âm, っ, ん).'}</div> : null;
+            return t && t.diem < 80 ? <div className={s.quizSub}><Dam t={cx.chuCanSua(t.tu, t.diem, giong === 'zh')} /></div> : null;
           })()}
-          {!ngoai && yeu && <div className={s.quizSub}>Âm cần sửa nhất: <b>/{yeu.am}/</b> trong “{yeu.tu}” ({yeu.diem} điểm). Bấm “Nghe mẫu”, để ý khẩu hình âm đó rồi đọc lại.</div>}
+          {!ngoai && yeu && <div className={s.quizSub}><Dam t={cx.amCanSua(yeu.am, yeu.tu, yeu.diem)} /></div>}
           {(() => {
             // Chữ CUỐI câu bị chấm thấp: thường là nuốt âm cuối (/dz/, /ts/, /st/…) — lỗi hay gặp nhất
             // của người Việt — hoặc ngừng đọc quá sớm. Nhắc cụ thể + bảo nghe lại chính mình.
@@ -165,12 +161,11 @@ function MotCau({ it, giong, onDiem }: { it: { text: string; ipa: string; vi?: s
             if (!cuoi || ngoai || (cuoi.loi !== 'Omission' && cuoi.diem >= 60)) return null;
             return (
               <div className={s.quizSub}>
-                💡 Chữ cuối “<b>{cuoi.tu}</b>” bị chấm thấp. Người Việt rất hay <b>nuốt âm cuối</b> ở từ cuối câu — đọc rõ trọn âm cuối
-                {cuoi.ipa ? <> (<b>/{cuoi.ipa}/</b>)</> : null}, giữ hơi thêm một nhịp rồi mới dừng. Bấm ▶ nghe lại bản ghi bên dưới xem âm cuối có rõ không.
+                💡 <Dam t={cx.nuotAmCuoi(cuoi.tu, cuoi.ipa)} />
               </div>
             );
           })()}
-          {kq.ngheRa && <div className={s.quizSub}>Máy nghe ra: “{kq.ngheRa}”</div>}
+          {kq.ngheRa && <div className={s.quizSub}>{cx.mayNgheRa} “{kq.ngheRa}”</div>}
           {url && <audio src={url} controls className={s.recAudio} />}
         </div>
       )}
@@ -188,6 +183,7 @@ export function CauPhatAm({ text, ro, vi, onDiem }: { text: string; ro: string; 
 }
 
 export default function PhatAm({ b }: { b: Extract<Block, { t: 'phatam' }> }) {
+  const cx = useChu();
   // Khoá JP/CH (05/10/2026): chấm theo đúng thứ tiếng của khoá, không có lựa chọn giọng Anh/Mỹ.
   const nn = ngonNguKhoa();
   const [giong, setGiong] = useState<'uk' | 'us'>('uk');
@@ -195,13 +191,13 @@ export default function PhatAm({ b }: { b: Extract<Block, { t: 'phatam' }> }) {
   const chon = (g: 'uk' | 'us') => { setGiong(g); try { localStorage.setItem(ACCENT_KEY, g); } catch { /* bỏ qua */ } };
   return (
     <div className={s.quiz}>
-      <div className={s.quizTitle}>🗣️ {b.title ?? 'Luyện phát âm — máy chấm từng âm'}</div>
+      <div className={s.quizTitle}>🗣️ {b.title ?? cx.paTen}</div>
       <div className={s.quizSub}>
-        <ChuHan text={b.note ?? 'Bấm “Nghe mẫu”, rồi “Đọc & chấm” và đọc to đúng câu đó (tối đa 15 giây). Máy tô màu từng từ và từng âm: xanh là đúng, vàng là gần đúng, đỏ là cần sửa.'} />
+        <ChuHan text={b.note ?? cx.paMo} />
       </div>
-      {nn === 'en' && <div className={s.modeSwitch} role="tablist" aria-label="Chấm theo giọng">
-        <button type="button" role="tab" aria-selected={giong === 'uk'} className={`${s.modeBtn} ${giong === 'uk' ? s.modeBtnOn : ''}`} onClick={() => chon('uk')}>🇬🇧 Giọng Anh (như bài học)</button>
-        <button type="button" role="tab" aria-selected={giong === 'us'} className={`${s.modeBtn} ${giong === 'us' ? s.modeBtnOn : ''}`} onClick={() => chon('us')}>🇺🇸 Giọng Mỹ</button>
+      {nn === 'en' && <div className={s.modeSwitch} role="tablist" aria-label={cx.chamGiong}>
+        <button type="button" role="tab" aria-selected={giong === 'uk'} className={`${s.modeBtn} ${giong === 'uk' ? s.modeBtnOn : ''}`} onClick={() => chon('uk')}>{cx.giongAnh}</button>
+        <button type="button" role="tab" aria-selected={giong === 'us'} className={`${s.modeBtn} ${giong === 'us' ? s.modeBtnOn : ''}`} onClick={() => chon('us')}>{cx.giongMy}</button>
       </div>}
       {b.items.map((it) => <MotCau key={`${nn}-${giong}-${it.text}`} it={it} giong={nn === 'en' ? giong : nn} />)}
     </div>

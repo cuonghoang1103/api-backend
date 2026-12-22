@@ -229,13 +229,13 @@ export async function deThi(userId: number, o: { course?: string; subject?: stri
   }
   if (o.subject) {
     const tq = await moPhong.tongQuan(o.subject, userId);
-    return { moPhong: tq, link: `${WEB()}/exam/mo-phong` };
+    return { moPhong: tq, link: `${WEB()}/exam` };
   }
   if (o.course) {
     const ds = await examSvc.listExamsForCourse(o.course, userId);
     return { course: o.course, deThi: ds, link: `${WEB()}/exam`, goiY: 'Xem lại một lượt đã nộp: exam với attempt = id lượt (có đáp án như trang xem lại).' };
   }
-  return { moPhong: await moPhong.danhSachMon(), link: `${WEB()}/exam/mo-phong`, goiY: 'Chi tiết một môn: exam với subject = mã môn (vd FER202).' };
+  return { moPhong: await moPhong.danhSachMon(), link: `${WEB()}/exam`, goiY: 'Chi tiết một môn: exam với subject = mã môn (vd FER202).' };
 }
 
 // ───────────────────────────── links ─────────────────────────────

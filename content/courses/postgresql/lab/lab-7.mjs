@@ -1964,7 +1964,7 @@ ${details('Xem toàn bộ lab7-solution.sql', code(SOL))}
 `;
 
 export default {
-  title: 'Lab 7 — CT Shop: thuộc tính JSONB và ô tìm kiếm không dấu|||Lab 7 — CT Shop: JSONB attributes and an accent-free search box',
+  title: 'Lab 7 — CT Shop: JSONB attributes and an accent-free search box|||Lab 7 — CT Shop: thuộc tính JSONB và ô tìm kiếm không dấu',
   slug: 'postgresql-lab-7-jsonb-tim-kiem-ct-shop',
   type: 'LESSON',
   description: 'Lab 7 sau Chương 13: nhập và làm sạch 48 tài liệu JSON thông số vào product.attrs (bẫy độ ưu tiên ||, CHECK IS JSON OBJECT + jsonb_typeof, jsonb_set/jsonb_strip_nulls/jsonb_set_lax), sàn 60.000 tin đăng với bộ lọc @> trên GIN jsonb_path_ops, JSON_TABLE NESTED cho kế toán, cấu hình vn_unaccent, tài liệu tìm kiếm có trọng số do trigger giữ, pg_trgm cho gõ sai + GiST KNN gợi ý, hàm search_products gọi từ Prisma. Output thật PostgreSQL 17.11.',

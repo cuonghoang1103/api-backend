@@ -1298,7 +1298,7 @@ ${giai('Xem lời giải mẫu (làm thử trước đã!)', `<p>Lời giải m�
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ17 = [
   Q('The naive Dockerfile does COPY . . and then mvn package. You change one line of Java and rebuild. What happens?|||Dockerfile ngây thơ làm COPY . . rồi mới mvn package. Bạn sửa một dòng Java rồi build lại. Chuyện gì xảy ra?', [
     'Only the changed class is recompiled; everything else comes from cache|||Chỉ lớp vừa sửa được biên dịch lại; mọi thứ khác lấy từ cache',

@@ -143,7 +143,7 @@ export async function applyUpdateSection(userId: number, projectId: number, a: {
   const blocks = (markdownToTiptap(a.markdown).doc.content ?? []) as MdNode[] as PmNode[];
   const r = replaceSection((cur.contentJson ?? { type: 'doc', content: [] }) as unknown as PmNode, a.heading, blocks, a.mode === 'append' ? 'append' : 'replace');
   const note = `AI suggestion applied: ${r.found ? (a.mode === 'append' ? 'added to' : 'rewrote') : 'added'} section “${clip(a.heading, 80)}”`;
-  const p = await pages.updatePage(userId, projectId, a.number, { contentJson: r.doc, versionNote: note, version: cur.version, aiProvenance: { model: await assistantModel() } });
+  const p = await pages.updatePage(userId, projectId, a.number, { contentJson: r.doc, computedFrom: cur.contentJson ?? undefined, versionNote: note, version: cur.version, aiProvenance: { model: await assistantModel() } });
   if (!p) throw new NotFoundError('Document not found');
   return { summary: `Updated document ${a.number} (${r.found ? 'section rewritten' : 'new section added'})`, number: a.number, pageNumber: a.number };
 }

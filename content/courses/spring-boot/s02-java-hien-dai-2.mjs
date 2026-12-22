@@ -1789,7 +1789,7 @@ ${giai('Xem một lời giải (hãy tự làm ít nhất 45 phút trước)', `
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ2 = [
   Q('labs.stream().filter(l -> { System.out.println(l); return true; }); — with no other call. What is printed?|||labs.stream().filter(l -> { System.out.println(l); return true; }); — không gọi gì thêm. In ra gì?', [
     'Every lab name|||Tên mọi lab',

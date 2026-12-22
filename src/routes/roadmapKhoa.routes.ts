@@ -1,24 +1,40 @@
 /**
- * GET /api/v1/courses/:slug/roadmap — mô tả 4 ý mỗi bài cho sơ đồ lộ trình đầu khoá (công khai, không cần đăng nhập).
- * GET /api/v1/courses/roadmap/danh-sach — slug các khoá đã có mô tả.
- * Gắn TRƯỚC courseRoutes trong src/index.ts. Dữ liệu: src/services/roadmapKhoa.ts.
+ * GET /api/v1/courses/:slug/roadmap — mô tả mỗi bài cho sơ đồ lộ trình đầu khoá (công khai, không cần đăng nhập).
+ * GET /api/v1/courses/:slug/bai/:bai/giao-trinh — trang giáo trình / xem trước của một bài (`bai` = slug hoặc id).
+ * GET /api/v1/courses/roadmap/danh-sach — slug các khoá đã có mô tả biên soạn.
+ * Gắn TRƯỚC courseRoutes trong src/index.ts. Dữ liệu: bảng `lesson_previews` (services/course/xemTruoc); CSDL chưa nạp
+ * bảng đó thì lùi về tệp content/roadmap-khoa/<slug>.json như trước.
  */
 import { Router, type Response } from 'express';
 import type { ApiResponse } from '../types/index.js';
+import { optionalAuthConHan } from '../middleware/auth.js';
+import { docGiaoTrinh, docRoadmapTuBang } from '../services/course/xemTruoc/index.js';
 import { docRoadmapKhoa, dsKhoaCoRoadmap } from '../services/roadmapKhoa.js';
 
 const router = Router();
+const ngonNgu = (v: unknown) => (v === 'en' ? 'en' as const : 'vi' as const);
 
 router.get('/roadmap/danh-sach', (_req, res: Response<ApiResponse>) => {
   res.set('Cache-Control', 'public, max-age=300');
   res.json({ success: true, data: dsKhoaCoRoadmap() });
 });
 
-router.get('/:slug/roadmap', (req, res: Response<ApiResponse>) => {
-  const data = docRoadmapKhoa(String(req.params.slug || ''));
-  res.set('Cache-Control', 'public, max-age=300');
-  // Khoá chưa có tệp ⇒ 200 + null (không phải lỗi: giao diện vẫn vẽ sơ đồ từ chương/bài, chỉ thiếu 4 ý).
-  res.json({ success: true, data });
+router.get('/:slug/roadmap', async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const slug = String(req.params.slug || '');
+    const data = (await docRoadmapTuBang(slug, ngonNgu(req.query.lang))) ?? docRoadmapKhoa(slug);
+    res.set('Cache-Control', 'public, max-age=300');
+    // Khoá chưa có gì ⇒ 200 + null (không phải lỗi: giao diện vẫn vẽ sơ đồ từ chương/bài).
+    res.json({ success: true, data });
+  } catch (e) { next(e); }
+});
+
+router.get('/:slug/bai/:bai/giao-trinh', optionalAuthConHan, async (req, res: Response<ApiResponse>, next) => {
+  try {
+    const data = await docGiaoTrinh(String(req.params.slug), String(req.params.bai), req.userId, ngonNgu(req.query.lang));
+    res.set('Cache-Control', 'private, no-store'); // phần trả về tuỳ người gọi có quyền xem bài hay không
+    res.json({ success: true, data });
+  } catch (e) { next(e); }
 });
 
 export default router;

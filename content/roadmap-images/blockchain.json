@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/blockchain/bia-db3db2f4e8.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/blockchain/bia-db3db2f4e8-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chuỗi mắt xích thép lớn trên bến cảng ban ngày, mỗi mắt móc chặt vào mắt trước, đầu chuỗi buộc vào cọc neo.",
+   "en": "A large steel chain on a quay by day, every link locked into the one before, its end fastened to a bollard."
+  },
+  "chuThich": {
+   "vi": "Muốn thay một mắt giữa chuỗi thì phải tháo mọi mắt phía sau. Vì thế sửa lại sổ blockchain cũ rất khó giấu.",
+   "en": "To swap a link in the middle you must undo every link after it. That is why old blockchain records are hard to alter quietly."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chuỗi mắt xích thép lớn trên bến cảng ban ngày, mỗi mắt móc chặt vào mắt trước, đầu chuỗi buộc vào cọc neo.\nVật chính: chuỗi mắt xích móc vào nhau. Chỉ một điểm nhấn màu đỏ ở một mắt xích trong chuỗi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "454bbf6d54"
+ }
+}

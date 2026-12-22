@@ -1,0 +1,264 @@
+{
+ "_": {
+  "ten": "Data Engineer",
+  "moTa": "Move data from business systems to where it can be analyzed: SQL and modeling, ETL/ELT, data warehouses, stream processing, Spark and the lakehouse, orchestration and data quality."
+ },
+ "_chang": {
+  "📚 Học trên cuongthai.com (theo thứ tự)": {
+   "ten": "📚 Learn on cuongthai.com (in Order)",
+   "tenNgan": "Learn on cuongthai.com"
+  },
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Mô hình hoá & Kho dữ liệu": {
+   "ten": "Data Modeling & Warehousing",
+   "tenNgan": "Modeling & Warehousing"
+  },
+  "Ingest: Batch, CDC & Streaming": {
+   "ten": "Ingest: Batch, CDC & Streaming",
+   "tenNgan": "Ingestion"
+  },
+  "Dữ liệu lớn & Lakehouse": {
+   "ten": "Big Data & Lakehouse",
+   "tenNgan": "Big Data & Lakehouse"
+  },
+  "Điều phối, Chất lượng & Vận hành": {
+   "ten": "Orchestration, Quality & Operations",
+   "tenNgan": "Orchestration & Quality"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Python for Backend & AI": {
+  "ten": "Python for Backend & AI Course",
+  "moTa": "The common language of AI and data: types, functions, OOP, async, and an intro to numpy and pandas. This course only has its opening lesson on this site so far; the rest is in progress. While you wait, study with the lessons and resources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá PostgreSQL": {
+  "ten": "PostgreSQL Course",
+  "moTa": "Real SQL on PostgreSQL: queries, indexes, and transactions. All data ends up in a database sooner or later."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Docker": {
+  "ten": "Docker Course",
+  "moTa": "Run the whole data stack (PostgreSQL, Kafka, ClickHouse, Airflow) on your machine with Compose."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Data Engineering": {
+  "ten": "Data Engineering Course",
+  "moTa": "OLTP vs OLAP, analytical modeling, batch and CDC ingestion, ClickHouse, dbt, orchestration and quality. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Apache Kafka": {
+  "ten": "Apache Kafka Course",
+  "moTa": "Event streams, Kafka Connect, CDC with Debezium and stream processing."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Spark & Lakehouse": {
+  "ten": "Spark & Lakehouse Course",
+  "moTa": "Spark, Delta/Iceberg and Airflow in depth, for data too big for one machine. Only the opening lessons are on this site so far; the rest is in progress. Meanwhile, use the lessons and sources in this step."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Linux & Bash": {
+  "ten": "Linux & Bash Course",
+  "moTa": "Working on servers, cron, and scripts that process files."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "ten": "Stage Practice: Learn on cuongthai.com",
+  "moTa": "You can do the main work of the \"Learn on cuongthai.com\" stage on your own."
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "ten": "Stage Check: Learn on cuongthai.com",
+  "moTa": "You know which parts of \"Learn on cuongthai.com\" you have mastered and which to revisit."
+ },
+ "Nền tảng › Data Engineer làm gì": {
+  "ten": "What Does a Data Engineer Do?",
+  "moTa": "Build and run the data pipelines that give analysts, data scientists and AI clean data on time. A data engineer owns the flow of data; a data scientist draws conclusions from it."
+ },
+ "Nền tảng › SQL nâng cao": {
+  "ten": "Advanced SQL",
+  "moTa": "Window functions, CTEs and query tuning: the tools this job uses most."
+ },
+ "Nền tảng › OLTP vs OLAP": {
+  "ten": "OLTP vs OLAP",
+  "moTa": "A transactional database (many small writes) differs from an analytical store (scans over many rows), which is why the latter uses columnar storage."
+ },
+ "Nền tảng › Python cho công việc dữ liệu": {
+  "ten": "Python for Data Work",
+  "moTa": "You can write a robust step that processes large files."
+ },
+ "Nền tảng › Gọi API nguồn cho đúng": {
+  "ten": "Pulling from Source APIs",
+  "moTa": "You can pull data from an API with nothing missing and nothing duplicated."
+ },
+ "Nền tảng › Thiết kế cơ sở dữ liệu nguồn": {
+  "ten": "Source Database Design",
+  "moTa": "You can assess a source table before you load it."
+ },
+ "Nền tảng › Linux, Docker và Git đủ dùng": {
+  "ten": "Just Enough Linux, Docker and Git",
+  "moTa": "You can package a data processing step."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Mô hình hoá & Kho dữ liệu › Star schema & Dimensional modeling": {
+  "ten": "Star Schema & Dimensional Modeling",
+  "moTa": "Fact tables plus dimension tables (Kimball): the basis of most data warehouses."
+ },
+ "Mô hình hoá & Kho dữ liệu › Kho dữ liệu cột (ClickHouse/BigQuery/Snowflake)": {
+  "ten": "Columnar Warehouses (ClickHouse/BigQuery/Snowflake)",
+  "moTa": "Store by column, compress heavily, and scan billions of rows in seconds."
+ },
+ "Mô hình hoá & Kho dữ liệu › dbt (transform bằng SQL)": {
+  "ten": "dbt: Transformations in SQL",
+  "moTa": "Write data transformations as code: models, tests, docs and lineage."
+ },
+ "Mô hình hoá & Kho dữ liệu › Chọn mức chi tiết của bảng sự kiện": {
+  "ten": "Declaring the Grain",
+  "moTa": "You can state the correct grain for a fact table."
+ },
+ "Mô hình hoá & Kho dữ liệu › Chiều thay đổi theo thời gian": {
+  "ten": "Slowly Changing Dimensions",
+  "moTa": "You can preserve the history of a dimension."
+ },
+ "Mô hình hoá & Kho dữ liệu › Kimball, Inmon, Data Vault": {
+  "ten": "Kimball, Inmon, Data Vault",
+  "moTa": "You can read and choose a modeling approach."
+ },
+ "Mô hình hoá & Kho dữ liệu › Hàm cửa sổ cho phân tích": {
+  "ten": "Window Functions for Analysis",
+  "moTa": "You can write analytical queries over time."
+ },
+ "Mô hình hoá & Kho dữ liệu › Dự án: kho dữ liệu nhỏ cho cửa hàng": {
+  "ten": "Project: A Small Warehouse for a Shop",
+  "moTa": "You have a small data warehouse that reconciles with its source."
+ },
+ "Mô hình hoá & Kho dữ liệu › Thực hành chặng: Mô hình hoá & Kho dữ liệu": {
+  "ten": "Stage Practice: Modeling & Warehousing",
+  "moTa": "You can do the main work of the \"Modeling & Warehousing\" stage on your own."
+ },
+ "Mô hình hoá & Kho dữ liệu › Kiểm tra chặng: Mô hình hoá & Kho dữ liệu": {
+  "ten": "Stage Check: Modeling & Warehousing",
+  "moTa": "You know which parts of \"Modeling & Warehousing\" you have mastered and which to revisit."
+ },
+ "Ingest: Batch, CDC & Streaming › ETL vs ELT": {
+  "ten": "ETL vs ELT",
+  "moTa": "Transform before loading (ETL), or load raw data and transform it in the warehouse (ELT). As warehouses got more powerful, ELT became common."
+ },
+ "Ingest: Batch, CDC & Streaming › Change Data Capture (Debezium)": {
+  "ten": "Change Data Capture (Debezium)",
+  "moTa": "Read the source database's WAL and turn each change into an event, with no full table rescans."
+ },
+ "Ingest: Batch, CDC & Streaming › Xử lý luồng (Kafka Streams / Flink)": {
+  "ten": "Stream Processing (Kafka Streams / Flink)",
+  "moTa": "Compute continuously over a stream of events in time windows."
+ },
+ "Ingest: Batch, CDC & Streaming › Nạp tăng dần và chạy lại an toàn": {
+  "ten": "Incremental, Idempotent Loads",
+  "moTa": "You can write a load step that is safe to rerun."
+ },
+ "Ingest: Batch, CDC & Streaming › Kafka: topic, partition, offset": {
+  "ten": "Kafka: Topic, Partition, Offset",
+  "moTa": "You can explain and run a basic Kafka flow."
+ },
+ "Ingest: Batch, CDC & Streaming › Dạng dữ liệu và đổi lược đồ": {
+  "ten": "Serialization and Schema Evolution",
+  "moTa": "You can change a schema without breaking consumers."
+ },
+ "Ingest: Batch, CDC & Streaming › Đúng một lần nghĩa là gì": {
+  "ten": "What Exactly-Once Really Means",
+  "moTa": "You can process events without double counting."
+ },
+ "Ingest: Batch, CDC & Streaming › Dự án: luồng sự kiện vào kho": {
+  "ten": "Project: An Event Stream into the Warehouse",
+  "moTa": "You have an event stream into the warehouse that survives failures."
+ },
+ "Ingest: Batch, CDC & Streaming › Thực hành chặng: Ingest: Batch, CDC & Streaming": {
+  "ten": "Stage Practice: Ingestion",
+  "moTa": "You can do the main work of the \"Ingestion\" stage on your own."
+ },
+ "Ingest: Batch, CDC & Streaming › Kiểm tra chặng: Ingest: Batch, CDC & Streaming": {
+  "ten": "Stage Check: Ingestion",
+  "moTa": "You know which parts of \"Ingestion\" you have mastered and which to revisit."
+ },
+ "Dữ liệu lớn & Lakehouse › Apache Spark": {
+  "ten": "Apache Spark",
+  "moTa": "Distributed processing for data too big for one machine: DataFrame, Spark SQL, partitions and shuffles."
+ },
+ "Dữ liệu lớn & Lakehouse › Lakehouse (Delta Lake / Apache Iceberg)": {
+  "ten": "Lakehouse (Delta Lake / Apache Iceberg)",
+  "moTa": "Tables with ACID transactions on Parquet files in object storage: a data lake and a warehouse in one."
+ },
+ "Dữ liệu lớn & Lakehouse › Parquet & định dạng cột": {
+  "ten": "Parquet and Columnar Formats",
+  "moTa": "The standard columnar file format of the data ecosystem."
+ },
+ "Dữ liệu lớn & Lakehouse › Khi nào cần dữ liệu lớn": {
+  "ten": "Do You Need Big Data?",
+  "moTa": "You can decide with numbers whether you need a distributed system."
+ },
+ "Dữ liệu lớn & Lakehouse › Phân vùng và lệch dữ liệu": {
+  "ten": "Partitioning and Data Skew",
+  "moTa": "You can choose a sensible partitioning scheme."
+ },
+ "Dữ liệu lớn & Lakehouse › Dự án: hồ dữ liệu thu nhỏ": {
+  "ten": "Project: A Mini Lakehouse",
+  "moTa": "You can use versioned tables on object storage."
+ },
+ "Dữ liệu lớn & Lakehouse › Thực hành chặng: Dữ liệu lớn & Lakehouse": {
+  "ten": "Stage Practice: Big Data & Lakehouse",
+  "moTa": "You can do the main work of the \"Big Data & Lakehouse\" stage on your own."
+ },
+ "Dữ liệu lớn & Lakehouse › Kiểm tra chặng: Dữ liệu lớn & Lakehouse": {
+  "ten": "Stage Check: Big Data & Lakehouse",
+  "moTa": "You know which parts of \"Big Data & Lakehouse\" you have mastered and which to revisit."
+ },
+ "Điều phối, Chất lượng & Vận hành › Apache Airflow / Dagster": {
+  "ten": "Apache Airflow / Dagster",
+  "moTa": "Schedule and orchestrate pipelines as a dependency graph, with retries and monitoring."
+ },
+ "Điều phối, Chất lượng & Vận hành › Data quality & contracts": {
+  "ten": "Data Quality & Contracts",
+  "moTa": "Test data the way you test code: nulls, duplicates, distribution drift. Use data contracts between the producing and consuming teams."
+ },
+ "Điều phối, Chất lượng & Vận hành › Chi phí & quản trị dữ liệu": {
+  "ten": "Data Cost and Governance",
+  "moTa": "Access control, personal data (Vietnam's Personal Data Protection Law 91/2025/QH15), and storage and query costs."
+ },
+ "Điều phối, Chất lượng & Vận hành › Lập lịch bằng DAG": {
+  "ten": "Orchestrating with DAGs",
+  "moTa": "You can orchestrate a pipeline with retries and backfills."
+ },
+ "Điều phối, Chất lượng & Vận hành › Kiểm chất lượng tự động": {
+  "ten": "Automated Data Tests",
+  "moTa": "You can stop bad data before it reaches readers."
+ },
+ "Điều phối, Chất lượng & Vận hành › Dữ liệu cá nhân và quyền truy cập": {
+  "ten": "Personal Data and Access Control",
+  "moTa": "You can protect personal data in the warehouse."
+ },
+ "Điều phối, Chất lượng & Vận hành › Phỏng vấn Data Engineer": {
+  "ten": "Data Engineering Interviews",
+  "moTa": "You can present a data pipeline design."
+ },
+ "Điều phối, Chất lượng & Vận hành › Thực hành chặng: Điều phối, Chất lượng & Vận hành": {
+  "ten": "Stage Practice: Orchestration & Quality",
+  "moTa": "You can do the main work of the \"Orchestration & Quality\" stage on your own."
+ },
+ "Điều phối, Chất lượng & Vận hành › Kiểm tra chặng: Điều phối, Chất lượng & Vận hành": {
+  "ten": "Stage Check: Orchestration & Quality",
+  "moTa": "You know which parts of \"Orchestration & Quality\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: đường ống dữ liệu từ nguồn tới báo cáo": {
+  "ten": "Project: A Data Pipeline from Source to Report",
+  "moTa": "You have a rerunnable data pipeline with quality checks."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

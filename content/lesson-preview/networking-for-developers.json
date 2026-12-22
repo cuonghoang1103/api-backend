@@ -1202,6 +1202,2575 @@
      }
     ]
    }
+  },
+  "netdev-1-1-osi-tcpip": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Sếp muốn `/api` chạy sang máy khác. Người lo mạng bảo bộ cân bằng tải không làm được, còn nginx thì được. Khác nhau ở chỗ mỗi thiết bị đọc gói tin tới đâu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một gói, bốn lớp phong bì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "tshark",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "Ethernet II"
+          },
+          {
+           "v": "",
+           "t": ", Src: 02:00:0a:0a:01:0a (02:00:0a:0a:01:0a), Dst: 02:00:0a:0a:01:fe (02:00:0a:0a:01:fe)\n"
+          },
+          {
+           "v": "gv",
+           "t": "Internet Protocol Version 4"
+          },
+          {
+           "v": "",
+           "t": ", Src: 10.10.1.10, Dst: 10.10.2.10\n"
+          },
+          {
+           "v": "ok",
+           "t": "Transmission Control Protocol"
+          },
+          {
+           "v": "",
+           "t": ", Src Port: 53122, Dst Port: 80, Seq: 1, Ack: 1, Len: 83\n"
+          },
+          {
+           "v": "ca",
+           "t": "Hypertext Transfer Protocol"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Ethernet II",
+           "nghia": "Tầng 2. Chỉ đưa tới thiết bị kế tiếp, ở đây là router, không phải máy chủ web."
+          },
+          {
+           "v": "gv",
+           "t": "Internet Protocol Version 4",
+           "nghia": "Tầng 3. Từ máy bạn tới tận máy chủ."
+          },
+          {
+           "v": "ok",
+           "t": "Transmission Control Protocol",
+           "nghia": "Tầng 4. Cổng 80 cho biết chương trình nào nhận."
+          },
+          {
+           "v": "ca",
+           "t": "Hypertext Transfer Protocol",
+           "nghia": "Tầng 7. Đường dẫn và nội dung nằm ở đây."
+          }
+         ]
+        },
+        {
+         "ten": "curl -v",
+         "mau": [
+          {
+           "v": "",
+           "t": "*   Trying "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.2.10:80"
+          },
+          {
+           "v": "",
+           "t": "...\n> "
+          },
+          {
+           "v": "ca",
+           "t": "GET /api/hello HTTP/1.1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "10.10.2.10:80",
+           "nghia": "Chuyện của tầng 4: mở một kết nối tới một cổng."
+          },
+          {
+           "v": "ca",
+           "t": "GET /api/hello HTTP/1.1",
+           "nghia": "Dòng bắt đầu bằng `>` hay `<` là tầng 7: đúng chữ HTTP được gửi và nhận."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Mỗi thiết bị đọc tới đâu",
+     "gioiThieu": "Theo yêu cầu đi qua từng thiết bị.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Máy bạn",
+         "phu": "curl"
+        },
+        {
+         "id": "s",
+         "ten": "Switch",
+         "phu": "tầng 2"
+        },
+        {
+         "id": "r",
+         "ten": "Router",
+         "phu": "tầng 3"
+        },
+        {
+         "id": "n",
+         "ten": "nginx",
+         "phu": "tầng 7",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "Ethernet",
+         "dong": "Switch đọc header Ethernet rồi chuyển đi."
+        },
+        {
+         "tu": "s",
+         "den": "r",
+         "nhan": "IP",
+         "dong": "Router đọc tới header IP — nó không bao giờ thấy URL của bạn."
+        },
+        {
+         "tu": "r",
+         "den": "n",
+         "nhan": "HTTP",
+         "ketQua": "duoc",
+         "dong": "Chỉ proxy L7 như nginx, và chính API của bạn, mới đọc HTTP."
+        }
+       ],
+       "trong": "Bấm Chạy để xem ai đọc tới đâu.",
+       "ketLuan": "Thiết bị chỉ hành động được trên thứ nó đọc. Chia theo đường dẫn thì phải là nginx."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nhìn từng tầng",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl -sv http://10.10.2.10/ 2>&1",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Thấy tầng 4 (kết nối, cổng) và tầng 7 (chữ HTTP)."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 10.10.2.10",
+       "ketQua": [
+        [
+         "10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Thấy tầng 3: gói sẽ đi qua router nào."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`curl` báo \"Connection refused\". Nên xem ở đâu trước?",
+      "dapAn": [
+       "Máy chủ có gì đang nghe cổng đó không",
+       "Bản ghi DNS của tên miền",
+       "Chứng chỉ HTTPS của trang đã hết hạn hay chưa"
+      ],
+      "dung": 0,
+      "vi": "Bị từ chối tức là đã tới được máy, chỉ là không ai mở cửa. Dùng `ss -tlnp` để xem. Có khi tường lửa cũng trả lời như vậy."
+     },
+     {
+      "hoi": "Vì sao đổi từ Wi-Fi sang dây cáp mà mã Node không phải sửa?",
+      "dapAn": [
+       "Vì Node tự nhận ra loại mạng rồi chỉnh theo",
+       "Vì Wi-Fi và dây cáp dùng chung một địa chỉ MAC",
+       "Vì tầng ứng dụng không nhìn thấy tầng liên kết"
+      ],
+      "dung": 2,
+      "vi": "Mỗi tầng chỉ nói chuyện với tầng ngay trên và ngay dưới nó."
+     },
+     {
+      "hoi": "OSI có bảy tầng, còn hệ thống thật chạy theo mô hình nào?",
+      "dapAn": [
+       "Đúng bảy tầng đó",
+       "Bốn tầng TCP/IP",
+       "Ba tầng: web, ứng dụng, cơ sở dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "Số tầng của OSI còn dùng để gọi tên, như \"bộ cân bằng tải L4\". Đề CCNA cũng gọi theo các số này."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The boss wants `/api` to go to another machine. The network person says the load balancer cannot do it and nginx can. The difference is how far into the packet each box reads.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One packet, four envelopes",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "tshark",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "Ethernet II"
+          },
+          {
+           "v": "",
+           "t": ", Src: 02:00:0a:0a:01:0a (02:00:0a:0a:01:0a), Dst: 02:00:0a:0a:01:fe (02:00:0a:0a:01:fe)\n"
+          },
+          {
+           "v": "gv",
+           "t": "Internet Protocol Version 4"
+          },
+          {
+           "v": "",
+           "t": ", Src: 10.10.1.10, Dst: 10.10.2.10\n"
+          },
+          {
+           "v": "ok",
+           "t": "Transmission Control Protocol"
+          },
+          {
+           "v": "",
+           "t": ", Src Port: 53122, Dst Port: 80, Seq: 1, Ack: 1, Len: 83\n"
+          },
+          {
+           "v": "ca",
+           "t": "Hypertext Transfer Protocol"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Ethernet II",
+           "nghia": "Layer 2. It only reaches the next device, which here is the router and not the web server."
+          },
+          {
+           "v": "gv",
+           "t": "Internet Protocol Version 4",
+           "nghia": "Layer 3. From your machine all the way to the server."
+          },
+          {
+           "v": "ok",
+           "t": "Transmission Control Protocol",
+           "nghia": "Layer 4. Port 80 says which program receives it."
+          },
+          {
+           "v": "ca",
+           "t": "Hypertext Transfer Protocol",
+           "nghia": "Layer 7. The path and the content live here."
+          }
+         ]
+        },
+        {
+         "ten": "curl -v",
+         "mau": [
+          {
+           "v": "",
+           "t": "*   Trying "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.2.10:80"
+          },
+          {
+           "v": "",
+           "t": "...\n> "
+          },
+          {
+           "v": "ca",
+           "t": "GET /api/hello HTTP/1.1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "10.10.2.10:80",
+           "nghia": "Layer 4 at work: opening a connection to a port."
+          },
+          {
+           "v": "ca",
+           "t": "GET /api/hello HTTP/1.1",
+           "nghia": "Lines that start with `>` or `<` are layer 7: the actual HTTP text going out and coming back."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "How far each box reads",
+     "gioiThieu": "Follow the request from box to box.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "You",
+         "phu": "curl"
+        },
+        {
+         "id": "s",
+         "ten": "Switch",
+         "phu": "layer 2"
+        },
+        {
+         "id": "r",
+         "ten": "Router",
+         "phu": "layer 3"
+        },
+        {
+         "id": "n",
+         "ten": "nginx",
+         "phu": "layer 7",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "Ethernet",
+         "dong": "A switch reads the Ethernet header and forwards."
+        },
+        {
+         "tu": "s",
+         "den": "r",
+         "nhan": "IP",
+         "dong": "A router reads up to the IP header — it never sees your URL."
+        },
+        {
+         "tu": "r",
+         "den": "n",
+         "nhan": "HTTP",
+         "ketQua": "duoc",
+         "dong": "Only an L7 proxy such as nginx, and your API itself, read HTTP."
+        }
+       ],
+       "trong": "Press Run to see who reads how far.",
+       "ketLuan": "A box can only act on what it reads. Splitting by path takes something like nginx."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Looking at the layers",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl -sv http://10.10.2.10/ 2>&1",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Shows layer 4 (connection, port) and layer 7 (the HTTP text)."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 10.10.2.10",
+       "ketQua": [
+        [
+         "10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Shows layer 3: which router the packet will go through."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`curl` says \"Connection refused\". Where do you look first?",
+      "dapAn": [
+       "Whether anything listens on that port",
+       "The DNS record of the domain",
+       "Whether the site's HTTPS certificate has run out"
+      ],
+      "dung": 0,
+      "vi": "Refused means you did reach the machine and nobody opened the door. Check with `ss -tlnp`. A firewall can give the same answer."
+     },
+     {
+      "hoi": "You switch from Wi-Fi to a cable. Why does your Node code not change?",
+      "dapAn": [
+       "Because Node detects the kind of network and adapts",
+       "Because Wi-Fi and cable share one MAC address",
+       "Because the application layer never sees the link layer"
+      ],
+      "dung": 2,
+      "vi": "Each layer only talks to the one above and the one below."
+     },
+     {
+      "hoi": "OSI has seven layers. Which model do real systems run?",
+      "dapAn": [
+       "Those same seven",
+       "The four of TCP/IP",
+       "Three: web, application, database"
+      ],
+      "dung": 1,
+      "vi": "OSI numbers live on as names, as in \"L4 load balancer\". CCNA uses the same numbers."
+     }
+    ]
+   }
+  },
+  "netdev-1-2-dong-goi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn gửi 83 byte, trên dây lại là 149. Phần dư đi đâu? Và vì sao gói 1472 byte qua được, thêm đúng một byte thì bị từ chối?",
+    "moXe": {
+     "nhan": "Đọc từng số",
+     "tieuDe": "Mổ một frame thật",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Độ dài",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "149"
+          },
+          {
+           "v": "",
+           "t": " 02:00:0a:0a:01:fe 02:00:0a:0a:01:0a 0x0800 "
+          },
+          {
+           "v": "gv",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": " 135 64 6 "
+          },
+          {
+           "v": "ok",
+           "t": "32"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "83"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "149",
+           "nghia": "Cả frame. Trừ ba phần dưới đây ra còn 14 byte, chính là header Ethernet."
+          },
+          {
+           "v": "gv",
+           "t": "20",
+           "nghia": "Header IP."
+          },
+          {
+           "v": "ok",
+           "t": "32",
+           "nghia": "Header TCP, dài hơn mức cơ bản vì có thêm tuỳ chọn thời gian."
+          },
+          {
+           "v": "ca",
+           "t": "83",
+           "nghia": "Chữ HTTP bạn thật sự gửi."
+          }
+         ]
+        },
+        {
+         "ten": "Từng byte",
+         "mau": [
+          {
+           "v": "",
+           "t": "0000  "
+          },
+          {
+           "v": "xa",
+           "t": "02 00 0a 0a 01 fe"
+          },
+          {
+           "v": "",
+           "t": " 02 00 0a 0a 01 0a "
+          },
+          {
+           "v": "gv",
+           "t": "08 00"
+          },
+          {
+           "v": "",
+           "t": " 45 00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "02 00 0a 0a 01 fe",
+           "nghia": "Sáu byte đầu: địa chỉ MAC của nơi nhận kế tiếp, là router."
+          },
+          {
+           "v": "gv",
+           "t": "08 00",
+           "nghia": "Cho biết bên trong là một gói IPv4."
+          }
+         ]
+        },
+        {
+         "ten": "Vượt giới hạn",
+         "mau": [
+          {
+           "v": "",
+           "t": "PING 10.10.2.10 (10.10.2.10) 1472("
+          },
+          {
+           "v": "ok",
+           "t": "1500"
+          },
+          {
+           "v": "",
+           "t": ") bytes of data.\nPING 10.10.2.10 (10.10.2.10) 1473("
+          },
+          {
+           "v": "xa",
+           "t": "1501"
+          },
+          {
+           "v": "",
+           "t": ") bytes of data.\n"
+          },
+          {
+           "v": "xa",
+           "t": "ping: sendmsg: Message too long"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1500",
+           "nghia": "Vừa khít giới hạn của Ethernet: dữ liệu, 8 byte ICMP và 20 byte IP."
+          },
+          {
+           "v": "xa",
+           "t": "1501",
+           "nghia": "Quá một byte. Lệnh có cờ cấm cắt nhỏ, nên máy không gửi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Gói lại, từng lớp",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "h",
+         "ten": "HTTP",
+         "phu": "83 byte"
+        },
+        {
+         "id": "t",
+         "ten": "TCP",
+         "phu": "segment"
+        },
+        {
+         "id": "i",
+         "ten": "IP",
+         "phu": "packet"
+        },
+        {
+         "id": "e",
+         "ten": "Ethernet",
+         "phu": "frame",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "h",
+         "den": "t",
+         "nhan": "+ 32",
+         "dong": "dữ liệu + header TCP = một segment"
+        },
+        {
+         "tu": "t",
+         "den": "i",
+         "nhan": "+ 20",
+         "dong": "segment + header IP = một packet"
+        },
+        {
+         "tu": "i",
+         "den": "e",
+         "nhan": "+ 14",
+         "ketQua": "duoc",
+         "dong": "packet + header Ethernet = một frame"
+        }
+       ],
+       "trong": "Bấm Chạy để bọc 83 byte này lại.",
+       "ketLuan": "Mỗi tầng coi phần bên trong là một khối kín. Máy nhận bóc ra theo chiều ngược lại."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Tự thử giới hạn",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ping -c 1 -M do -s 1472 10.10.2.10",
+       "ketQua": [
+        [
+         "1480 bytes from 10.10.2.10: icmp_seq=1 ttl=63 time=0.092 ms"
+        ]
+       ],
+       "tinh": true,
+       "sac": "ok",
+       "giaiThich": "Cờ `-M do` cấm cắt nhỏ. Đây là lệnh của Linux, trên macOS dùng `ping -D -s 1472`."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ping -c 1 -M do -s 1473 10.10.2.10",
+       "ketQua": [
+        [
+         "ping: sendmsg: Message too long"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "Thêm một byte là không gửi được."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "MTU là 1500. Vì sao mỗi đoạn TCP trong bài chỉ chở được 1448 byte dữ liệu?",
+      "dapAn": [
+       "Vì phần còn lại dành cho header IP và TCP, kèm tuỳ chọn thời gian",
+       "Vì card mạng luôn giữ lại một ít chỗ để phòng khi phải gửi lại",
+       "Vì header Ethernet nằm trong 1500 byte đó"
+      ],
+      "dung": 0,
+      "vi": "MSS báo lúc mở kết nối là 1460. Bật tuỳ chọn thời gian thì mất thêm 12 byte ở mỗi đoạn."
+     },
+     {
+      "hoi": "Bắt gói trên máy chủ thấy một \"gói\" 4057 byte. MTU hỏng rồi sao?",
+      "dapAn": [
+       "Đúng, phải hạ MTU của máy chủ xuống thấp hơn",
+       "Không, Ethernet cho phép gói lớn khi đường truyền rảnh",
+       "Không, card mạng cắt nó ra sau lúc bắt gói"
+      ],
+      "dung": 2,
+      "vi": "Tắt TSO và GSO trên máy thử, hoặc bắt gói ngoài dây, thì thấy các đoạn thật."
+     },
+     {
+      "hoi": "Segment, packet, frame: tên nào ứng với tầng IP?",
+      "dapAn": [
+       "Segment",
+       "Packet",
+       "Frame"
+      ],
+      "dung": 1,
+      "vi": "Segment là của TCP, frame là của Ethernet."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You send 83 bytes and 149 go out. Where does the rest come from? And why does a ping of 1472 bytes pass while one more byte is refused?",
+    "moXe": {
+     "nhan": "Read the numbers",
+     "tieuDe": "Taking a real frame apart",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The lengths",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "149"
+          },
+          {
+           "v": "",
+           "t": " 02:00:0a:0a:01:fe 02:00:0a:0a:01:0a 0x0800 "
+          },
+          {
+           "v": "gv",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": " 135 64 6 "
+          },
+          {
+           "v": "ok",
+           "t": "32"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "83"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "149",
+           "nghia": "The whole frame. Take away the three parts below and 14 bytes remain, the Ethernet header."
+          },
+          {
+           "v": "gv",
+           "t": "20",
+           "nghia": "The IP header."
+          },
+          {
+           "v": "ok",
+           "t": "32",
+           "nghia": "The TCP header, longer than the basic one because it carries timestamps."
+          },
+          {
+           "v": "ca",
+           "t": "83",
+           "nghia": "The HTTP text you actually sent."
+          }
+         ]
+        },
+        {
+         "ten": "Byte by byte",
+         "mau": [
+          {
+           "v": "",
+           "t": "0000  "
+          },
+          {
+           "v": "xa",
+           "t": "02 00 0a 0a 01 fe"
+          },
+          {
+           "v": "",
+           "t": " 02 00 0a 0a 01 0a "
+          },
+          {
+           "v": "gv",
+           "t": "08 00"
+          },
+          {
+           "v": "",
+           "t": " 45 00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "02 00 0a 0a 01 fe",
+           "nghia": "The first six bytes: the MAC address of the next receiver, the router."
+          },
+          {
+           "v": "gv",
+           "t": "08 00",
+           "nghia": "Says that an IPv4 packet is inside."
+          }
+         ]
+        },
+        {
+         "ten": "Over the limit",
+         "mau": [
+          {
+           "v": "",
+           "t": "PING 10.10.2.10 (10.10.2.10) 1472("
+          },
+          {
+           "v": "ok",
+           "t": "1500"
+          },
+          {
+           "v": "",
+           "t": ") bytes of data.\nPING 10.10.2.10 (10.10.2.10) 1473("
+          },
+          {
+           "v": "xa",
+           "t": "1501"
+          },
+          {
+           "v": "",
+           "t": ") bytes of data.\n"
+          },
+          {
+           "v": "xa",
+           "t": "ping: sendmsg: Message too long"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1500",
+           "nghia": "Exactly the Ethernet limit: the data, 8 bytes of ICMP and 20 of IP."
+          },
+          {
+           "v": "xa",
+           "t": "1501",
+           "nghia": "One byte too many. The command forbids splitting, so the machine will not send it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Wrapping it up, layer by layer",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "h",
+         "ten": "HTTP",
+         "phu": "83 bytes"
+        },
+        {
+         "id": "t",
+         "ten": "TCP",
+         "phu": "segment"
+        },
+        {
+         "id": "i",
+         "ten": "IP",
+         "phu": "packet"
+        },
+        {
+         "id": "e",
+         "ten": "Ethernet",
+         "phu": "frame",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "h",
+         "den": "t",
+         "nhan": "+ 32",
+         "dong": "data + TCP header = a segment"
+        },
+        {
+         "tu": "t",
+         "den": "i",
+         "nhan": "+ 20",
+         "dong": "segment + IP header = a packet"
+        },
+        {
+         "tu": "i",
+         "den": "e",
+         "nhan": "+ 14",
+         "ketQua": "duoc",
+         "dong": "packet + Ethernet header = a frame"
+        }
+       ],
+       "trong": "Press Run to wrap these 83 bytes.",
+       "ketLuan": "Each layer treats what is inside as a sealed block. The receiver unwraps it in the opposite order."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Try the limit yourself",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ping -c 1 -M do -s 1472 10.10.2.10",
+       "ketQua": [
+        [
+         "1480 bytes from 10.10.2.10: icmp_seq=1 ttl=63 time=0.092 ms"
+        ]
+       ],
+       "tinh": true,
+       "sac": "ok",
+       "giaiThich": "`-M do` forbids splitting. This is the Linux form. On macOS use `ping -D -s 1472`."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ping -c 1 -M do -s 1473 10.10.2.10",
+       "ketQua": [
+        [
+         "ping: sendmsg: Message too long"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "One byte more and it will not go."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The MTU is 1500. Why does each TCP segment in the lesson carry just 1448 bytes of data?",
+      "dapAn": [
+       "Because the rest goes to the IP and TCP headers, timestamps included",
+       "Because the network card always keeps some room in case it must resend",
+       "Because the Ethernet header is counted in the 1500"
+      ],
+      "dung": 0,
+      "vi": "The MSS announced when the connection opens is 1460. Timestamps cost another 12 bytes per segment."
+     },
+     {
+      "hoi": "A capture on the server shows a 4057-byte \"packet\". Is the MTU broken?",
+      "dapAn": [
+       "Yes, the server's MTU has to be set to something lower",
+       "No, Ethernet allows big packets when the line is quiet",
+       "No, the network card cuts it up after the capture point"
+      ],
+      "dung": 2,
+      "vi": "Turn TSO and GSO off on a test machine, or capture on the wire, and you see the real segments."
+     },
+     {
+      "hoi": "Segment, packet, frame: which name belongs to the IP layer?",
+      "dapAn": [
+       "Segment",
+       "Packet",
+       "Frame"
+      ],
+      "dung": 1,
+      "vi": "Segments belong to TCP, frames to Ethernet."
+     }
+    ]
+   }
+  },
+  "netdev-1-3-ethernet-arp": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai giờ sáng, bạn thay một máy chủ hỏng bằng máy mới, giữ nguyên địa chỉ IP. Mạng vẫn gửi tới máy cũ thêm chín giây nữa. Ai còn nhớ nó?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hỏi IP, nhận lại MAC",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ARP",
+         "mau": [
+          {
+           "v": "",
+           "t": "02:00:0a:0a:01:0a > "
+          },
+          {
+           "v": "xa",
+           "t": "ff:ff:ff:ff:ff:ff"
+          },
+          {
+           "v": "",
+           "t": ", ethertype ARP (0x0806), length 42: Request who-has "
+          },
+          {
+           "v": "gv",
+           "t": "10.10.1.254"
+          },
+          {
+           "v": "",
+           "t": " tell 10.10.1.10, length 28\nReply 10.10.1.254 is-at "
+          },
+          {
+           "v": "ok",
+           "t": "02:00:0a:0a:01:fe"
+          },
+          {
+           "v": "",
+           "t": ", length 28"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ff:ff:ff:ff:ff:ff",
+           "nghia": "Gửi cho mọi máy trong mạng."
+          },
+          {
+           "v": "gv",
+           "t": "10.10.1.254",
+           "nghia": "Muốn tới 10.10.2.10 ở mạng khác, máy bạn hỏi địa chỉ của router, không hỏi máy chủ."
+          },
+          {
+           "v": "ok",
+           "t": "02:00:0a:0a:01:fe",
+           "nghia": "Router trả lời riêng cho bạn."
+          }
+         ]
+        },
+        {
+         "ten": "Qua router",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:01:0a"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:01:fe"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.1.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.2.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:02:fe"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:02:0a"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.1.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.2.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "63"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:01:0a",
+           "nghia": "Hai cột đầu là MAC. Qua router là đổi cả hai."
+          },
+          {
+           "v": "ok",
+           "t": "10.10.1.10",
+           "nghia": "Địa chỉ IP thì giữ nguyên suốt đường, trừ khi có NAT."
+          },
+          {
+           "v": "gv",
+           "t": "64",
+           "nghia": "TTL, mỗi router trừ đi một."
+          }
+         ]
+        },
+        {
+         "ten": "Nhớ nhầm",
+         "mau": [
+          {
+           "v": "",
+           "t": "ping 1: LOST | 02:00:0a:0a:01:bb "
+          },
+          {
+           "v": "gv",
+           "t": "DELAY"
+          },
+          {
+           "v": "",
+           "t": "\nping 5: LOST | 02:00:0a:0a:01:bb "
+          },
+          {
+           "v": "gv",
+           "t": "PROBE"
+          },
+          {
+           "v": "",
+           "t": "\nping 8: LOST |  "
+          },
+          {
+           "v": "xa",
+           "t": "FAILED"
+          },
+          {
+           "v": "",
+           "t": "\nping 9: "
+          },
+          {
+           "v": "ok",
+           "t": "reply"
+          },
+          {
+           "v": "",
+           "t": " | 02:00:0a:0a:01:cc REACHABLE"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "PROBE",
+           "nghia": "Máy bạn bắt đầu nghi và hỏi lại địa chỉ cũ."
+          },
+          {
+           "v": "xa",
+           "t": "FAILED",
+           "nghia": "Không ai trả lời, xoá đi."
+          },
+          {
+           "v": "ok",
+           "t": "reply",
+           "nghia": "Hỏi lại cả mạng, và tìm thấy máy mới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Ping một máy cùng mạng",
+     "gioiThieu": "Bộ nhớ ARP đang trống.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Máy khách",
+         "phu": "10.10.1.10"
+        },
+        {
+         "id": "s",
+         "ten": "Switch",
+         "phu": "cả mạng"
+        },
+        {
+         "id": "b",
+         "ten": "client2",
+         "phu": "10.10.1.11",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "s",
+         "nhan": "ai giữ?",
+         "dong": "Request who-has 10.10.1.11 tell 10.10.1.10, length 28"
+        },
+        {
+         "tu": "s",
+         "den": "b",
+         "nhan": "mọi cổng",
+         "dong": "ff:ff:ff:ff:ff:ff"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "là tôi",
+         "ketQua": "duoc",
+         "dong": "Reply 10.10.1.11 is-at 02:00:0a:0a:01:0b, length 28"
+        },
+        {
+         "tu": "a",
+         "den": "b",
+         "nhan": "ping",
+         "ketQua": "duoc",
+         "dong": "10.10.1.10 > 10.10.1.11: ICMP echo request, id 51900, seq 1, length 64"
+        }
+       ],
+       "trong": "Bấm Chạy để gửi một ping.",
+       "ketLuan": "Lần sau máy khách không hỏi nữa, vì đã ghi vào bộ nhớ. Tiện, cho tới ngày máy kia bị thay."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Xem và sửa bộ nhớ ARP",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ip neigh show",
+       "ketQua": [
+        [
+         "10.10.1.254 dev eth0 lladdr 02:00:0a:0a:01:fe REACHABLE"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Máy bạn đang nhớ ai ở đâu. Trên Windows và macOS là `arp -a`."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "arping -U -c 1 -I eth0 10.10.1.11",
+       "ketQua": [
+        [
+         "Sent 1 probes (1 broadcast(s))",
+         "Received 0 response(s)"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Máy mới tự báo địa chỉ của mình cho cả mạng. Không ai trả lời là đúng."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Máy bạn (10.10.1.10) ping 10.10.2.20, một máy ở mạng khác. Nó hỏi ARP cho địa chỉ nào?",
+      "dapAn": [
+       "Cổng mặc định, 10.10.1.254",
+       "10.10.2.20",
+       "255.255.255.255"
+      ],
+      "dung": 0,
+      "vi": "ARP không đi qua router. Đích ở mạng khác thì chỉ cần MAC của router."
+     },
+     {
+      "hoi": "Thay máy chủ mà không muốn ai phải chờ. Máy mới nên làm gì ngay khi lên?",
+      "dapAn": [
+       "Khởi động lại switch để nó học lại từ đầu",
+       "Đổi sang một địa chỉ IP khác",
+       "Gửi một gratuitous ARP báo địa chỉ mới"
+      ],
+      "dung": 2,
+      "vi": "Các công cụ chuyển dự phòng như keepalived làm sẵn việc này."
+     },
+     {
+      "hoi": "Switch nhận một frame gửi tới địa chỉ MAC nó chưa từng thấy. Nó làm gì?",
+      "dapAn": [
+       "Bỏ frame đi và báo lỗi về máy gửi",
+       "Gửi ra mọi cổng, trừ cổng vừa nhận",
+       "Gửi lên router để hỏi xem máy đó đang ở đâu"
+      ],
+      "dung": 1,
+      "vi": "Khi máy kia trả lời, switch ghi lại cổng. Cisco gọi đây là \"unknown unicast flooding\"."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "At two in the morning you replace a dead server and keep its IP address. For nine more seconds the network goes on sending to the old one. Who still remembers it?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Ask for an IP, get a MAC",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ARP",
+         "mau": [
+          {
+           "v": "",
+           "t": "02:00:0a:0a:01:0a > "
+          },
+          {
+           "v": "xa",
+           "t": "ff:ff:ff:ff:ff:ff"
+          },
+          {
+           "v": "",
+           "t": ", ethertype ARP (0x0806), length 42: Request who-has "
+          },
+          {
+           "v": "gv",
+           "t": "10.10.1.254"
+          },
+          {
+           "v": "",
+           "t": " tell 10.10.1.10, length 28\nReply 10.10.1.254 is-at "
+          },
+          {
+           "v": "ok",
+           "t": "02:00:0a:0a:01:fe"
+          },
+          {
+           "v": "",
+           "t": ", length 28"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ff:ff:ff:ff:ff:ff",
+           "nghia": "Sent to every machine on the network."
+          },
+          {
+           "v": "gv",
+           "t": "10.10.1.254",
+           "nghia": "To reach 10.10.2.10 on another network, your machine asks for the router and not for the server."
+          },
+          {
+           "v": "ok",
+           "t": "02:00:0a:0a:01:fe",
+           "nghia": "The router answers you alone."
+          }
+         ]
+        },
+        {
+         "ten": "Past the router",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:01:0a"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:01:fe"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.1.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.2.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:02:fe"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:02:0a"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.1.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "10.10.2.10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "gv",
+           "t": "63"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "02:00:0a:0a:01:0a",
+           "nghia": "The first two columns are MAC addresses. Both change at the router."
+          },
+          {
+           "v": "ok",
+           "t": "10.10.1.10",
+           "nghia": "IP addresses stay the same all the way, unless there is NAT."
+          },
+          {
+           "v": "gv",
+           "t": "64",
+           "nghia": "The TTL, one less after each router."
+          }
+         ]
+        },
+        {
+         "ten": "Out of date",
+         "mau": [
+          {
+           "v": "",
+           "t": "ping 1: LOST | 02:00:0a:0a:01:bb "
+          },
+          {
+           "v": "gv",
+           "t": "DELAY"
+          },
+          {
+           "v": "",
+           "t": "\nping 5: LOST | 02:00:0a:0a:01:bb "
+          },
+          {
+           "v": "gv",
+           "t": "PROBE"
+          },
+          {
+           "v": "",
+           "t": "\nping 8: LOST |  "
+          },
+          {
+           "v": "xa",
+           "t": "FAILED"
+          },
+          {
+           "v": "",
+           "t": "\nping 9: "
+          },
+          {
+           "v": "ok",
+           "t": "reply"
+          },
+          {
+           "v": "",
+           "t": " | 02:00:0a:0a:01:cc REACHABLE"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "PROBE",
+           "nghia": "Your machine grows suspicious and checks the old address."
+          },
+          {
+           "v": "xa",
+           "t": "FAILED",
+           "nghia": "No answer, so it gives up on it."
+          },
+          {
+           "v": "ok",
+           "t": "reply",
+           "nghia": "It asks the whole network again and finds the new machine."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Pinging a neighbour",
+     "gioiThieu": "The ARP cache is empty.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Client",
+         "phu": "10.10.1.10"
+        },
+        {
+         "id": "s",
+         "ten": "Switch",
+         "phu": "everyone"
+        },
+        {
+         "id": "b",
+         "ten": "client2",
+         "phu": "10.10.1.11",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "s",
+         "nhan": "who has?",
+         "dong": "Request who-has 10.10.1.11 tell 10.10.1.10, length 28"
+        },
+        {
+         "tu": "s",
+         "den": "b",
+         "nhan": "every port",
+         "dong": "ff:ff:ff:ff:ff:ff"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "me",
+         "ketQua": "duoc",
+         "dong": "Reply 10.10.1.11 is-at 02:00:0a:0a:01:0b, length 28"
+        },
+        {
+         "tu": "a",
+         "den": "b",
+         "nhan": "ping",
+         "ketQua": "duoc",
+         "dong": "10.10.1.10 > 10.10.1.11: ICMP echo request, id 51900, seq 1, length 64"
+        }
+       ],
+       "trong": "Press Run to send one ping.",
+       "ketLuan": "Next time the client does not ask, it has the answer on file. Handy, until the day the other machine is replaced."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Reading and fixing the ARP cache",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ip neigh show",
+       "ketQua": [
+        [
+         "10.10.1.254 dev eth0 lladdr 02:00:0a:0a:01:fe REACHABLE"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Whom your machine remembers, and where. On Windows and macOS it is `arp -a`."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "arping -U -c 1 -I eth0 10.10.1.11",
+       "ketQua": [
+        [
+         "Sent 1 probes (1 broadcast(s))",
+         "Received 0 response(s)"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "The new machine announces its address to the whole network. Getting no reply is normal."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Your machine (10.10.1.10) pings 10.10.2.20, which is on another network. Which address does it send an ARP request for?",
+      "dapAn": [
+       "The gateway, 10.10.1.254",
+       "10.10.2.20",
+       "255.255.255.255"
+      ],
+      "dung": 0,
+      "vi": "ARP does not cross a router. For another network, the router's MAC is all you need."
+     },
+     {
+      "hoi": "You replace a server and want nobody to wait. What should the new machine do as soon as it is up?",
+      "dapAn": [
+       "Restart the switch so that it learns again",
+       "Move to a different IP address",
+       "Send a gratuitous ARP with its new address"
+      ],
+      "dung": 2,
+      "vi": "Failover tools such as keepalived do this for you."
+     },
+     {
+      "hoi": "A switch gets a frame for a MAC address it has never seen. What does it do?",
+      "dapAn": [
+       "It drops the frame and reports back to the sender",
+       "It sends it out of every port except the one it came in on",
+       "It passes it up to the router to ask where that machine is"
+      ],
+      "dung": 1,
+      "vi": "When the other machine replies, the switch notes the port. Cisco calls this \"unknown unicast flooding\"."
+     }
+    ]
+   }
+  },
+  "netdev-2-1-ipv4-cidr": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một máy vào Internet bình thường nhưng không tới được đúng một mạng trong công ty. Đã thay dây, đã ngờ tường lửa. Lỗi nằm ở mặt nạ, gõ nhầm /24 thành /16.",
+    "moXe": {
+     "nhan": "Đọc từng dòng",
+     "tieuDe": "Tính tay một địa chỉ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "/26",
+         "mau": [
+          {
+           "v": "",
+           "t": "77    = 0100 1101\nAND   = 0100 0000 = "
+          },
+          {
+           "v": "ok",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": "\n        0111 1111 = "
+          },
+          {
+           "v": "ca",
+           "t": "127"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "64",
+           "nghia": "Giữ hai bit đầu của byte cuối, các bit sau về 0. Mạng là 192.168.50.64."
+          },
+          {
+           "v": "ca",
+           "t": "127",
+           "nghia": "Bật hết các bit sau lên 1. Đó là địa chỉ broadcast, 192.168.50.127."
+          }
+         ]
+        },
+        {
+         "ten": "Gõ nhầm",
+         "mau": [
+          {
+           "v": "",
+           "t": "10.10.2.10 "
+          },
+          {
+           "v": "ok",
+           "t": "via 10.10.1.254"
+          },
+          {
+           "v": "",
+           "t": " dev eth0 src 10.10.1.11 uid 0\n10.10.2.10 "
+          },
+          {
+           "v": "xa",
+           "t": "dev eth0"
+          },
+          {
+           "v": "",
+           "t": " src 10.10.1.11 uid 0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "via 10.10.1.254",
+           "nghia": "Mặt nạ /24: đích ở mạng khác, gửi cho router."
+          },
+          {
+           "v": "xa",
+           "t": "dev eth0",
+           "nghia": "Mặt nạ /16: máy tưởng đích ở ngay cạnh nên tự đi tìm, và không ai trả lời."
+          }
+         ]
+        },
+        {
+         "ten": "Chia một khối",
+         "mau": [
+          {
+           "v": "",
+           "t": "iot      300  "
+          },
+          {
+           "v": "ok",
+           "t": "10.20.0.0/23"
+          },
+          {
+           "v": "",
+           "t": "     10.20.0.1    10.20.1.254  10.20.1.255     510\nweb      100  "
+          },
+          {
+           "v": "ok",
+           "t": "10.20.2.0/25"
+          },
+          {
+           "v": "",
+           "t": "     10.20.2.1    10.20.2.126  10.20.2.127     126\ndb        20  "
+          },
+          {
+           "v": "ok",
+           "t": "10.20.2.128/27"
+          },
+          {
+           "v": "",
+           "t": "   10.20.2.129  10.20.2.158  10.20.2.159      30"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "10.20.0.0/23",
+           "nghia": "300 máy cần 512 địa chỉ, nên là /23. Nhóm lớn xếp trước, không để lại lỗ trống ở giữa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hỏi máy xem nó định gửi đi đâu",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 10.10.1.200",
+       "ketQua": [
+        [
+         "10.10.1.200 dev eth0 src 10.10.1.10 uid 0"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Không có chữ `via`: cùng mạng, tự giao. Thật ra không có máy nào ở địa chỉ này, nhưng mặt nạ không biết điều đó."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 10.10.2.10",
+       "ketQua": [
+        [
+         "10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Có `via`: khác mạng, giao cho router."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Địa chỉ 192.168.50.77/26 thuộc mạng nào?",
+      "dapAn": [
+       "192.168.50.0",
+       "192.168.50.64",
+       "192.168.50.72"
+      ],
+      "dung": 1,
+      "vi": "Cỡ khối là 256 − 192 = 64, nên các mạng bắt đầu ở 0, 64, 128 và 192. Số 77 nằm trong khối thứ hai."
+     },
+     {
+      "hoi": "Mạng /26 cấp được cho bao nhiêu máy?",
+      "dapAn": [
+       "62",
+       "30",
+       "64"
+      ],
+      "dung": 0,
+      "vi": "Có 64 địa chỉ, trừ địa chỉ mạng và địa chỉ broadcast. Riêng /31 giữa hai router thì dùng được cả hai."
+     },
+     {
+      "hoi": "Máy tự có địa chỉ 169.254.x.x, dù mạng văn phòng dùng dải khác. Điều đó nói lên gì?",
+      "dapAn": [
+       "Mặt nạ của nó dài quá 24 bit",
+       "Nó đang dùng địa chỉ công cộng của nhà mạng",
+       "Nó không nhận được địa chỉ từ DHCP"
+      ],
+      "dung": 2,
+      "vi": "Xin mãi không ai cấp nên máy tự đặt. Kiểm dây, VLAN và máy chủ DHCP."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A machine reaches the Internet fine and cannot reach one particular network in the office. The cable was replaced, the firewall was blamed. The fault was the mask: somebody typed /16 for /24.",
+    "moXe": {
+     "nhan": "Line by line",
+     "tieuDe": "Working out an address by hand",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "/26",
+         "mau": [
+          {
+           "v": "",
+           "t": "77    = 0100 1101\nAND   = 0100 0000 = "
+          },
+          {
+           "v": "ok",
+           "t": "64"
+          },
+          {
+           "v": "",
+           "t": "\n        0111 1111 = "
+          },
+          {
+           "v": "ca",
+           "t": "127"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "64",
+           "nghia": "Keep the first two bits of the last byte and clear the rest. The network is 192.168.50.64."
+          },
+          {
+           "v": "ca",
+           "t": "127",
+           "nghia": "Set all the later bits to 1. That is the broadcast address, 192.168.50.127."
+          }
+         ]
+        },
+        {
+         "ten": "The typo",
+         "mau": [
+          {
+           "v": "",
+           "t": "10.10.2.10 "
+          },
+          {
+           "v": "ok",
+           "t": "via 10.10.1.254"
+          },
+          {
+           "v": "",
+           "t": " dev eth0 src 10.10.1.11 uid 0\n10.10.2.10 "
+          },
+          {
+           "v": "xa",
+           "t": "dev eth0"
+          },
+          {
+           "v": "",
+           "t": " src 10.10.1.11 uid 0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "via 10.10.1.254",
+           "nghia": "With /24 the target is on another network, so it goes to the router."
+          },
+          {
+           "v": "xa",
+           "t": "dev eth0",
+           "nghia": "With /16 the machine thinks the target is next door. It looks for it by itself and nobody answers."
+          }
+         ]
+        },
+        {
+         "ten": "Splitting a block",
+         "mau": [
+          {
+           "v": "",
+           "t": "iot      300  "
+          },
+          {
+           "v": "ok",
+           "t": "10.20.0.0/23"
+          },
+          {
+           "v": "",
+           "t": "     10.20.0.1    10.20.1.254  10.20.1.255     510\nweb      100  "
+          },
+          {
+           "v": "ok",
+           "t": "10.20.2.0/25"
+          },
+          {
+           "v": "",
+           "t": "     10.20.2.1    10.20.2.126  10.20.2.127     126\ndb        20  "
+          },
+          {
+           "v": "ok",
+           "t": "10.20.2.128/27"
+          },
+          {
+           "v": "",
+           "t": "   10.20.2.129  10.20.2.158  10.20.2.159      30"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "10.20.0.0/23",
+           "nghia": "300 machines need 512 addresses, so a /23. The biggest group goes first and no holes are left in between."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ask the machine where it will send",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 10.10.1.200",
+       "ketQua": [
+        [
+         "10.10.1.200 dev eth0 src 10.10.1.10 uid 0"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "No `via`: same network, delivered directly. There is no machine at that address at all, but the mask cannot know that."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 10.10.2.10",
+       "ketQua": [
+        [
+         "10.10.2.10 via 10.10.1.254 dev eth0 src 10.10.1.10 uid 0"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "With `via`: another network, handed to the router."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which network does 192.168.50.77/26 belong to?",
+      "dapAn": [
+       "192.168.50.0",
+       "192.168.50.64",
+       "192.168.50.72"
+      ],
+      "dung": 1,
+      "vi": "The block size is 256 − 192 = 64, so networks start at 0, 64, 128 and 192. 77 falls into the second block."
+     },
+     {
+      "hoi": "How many machines can a /26 hold?",
+      "dapAn": [
+       "62",
+       "30",
+       "64"
+      ],
+      "dung": 0,
+      "vi": "There are 64 addresses, less the network and the broadcast address. A /31 between two routers is the exception, both are usable."
+     },
+     {
+      "hoi": "A machine has a 169.254.x.x address, though the office uses another range. What does that tell you?",
+      "dapAn": [
+       "Its mask is longer than 24 bits",
+       "It is using a public address from the ISP",
+       "It got no address from DHCP"
+      ],
+      "dung": 2,
+      "vi": "It asked, nobody answered, and it made one up. Check the cable, the VLAN and the DHCP server."
+     }
+    ]
+   }
+  },
+  "netdev-2-2-dinh-tuyen": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Khách gửi ảnh chụp `traceroute` với một dòng toàn dấu sao ở chặng 3 và bảo mạng của bạn hỏng. Trang web vẫn mở được. Ai đúng?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc bảng và đường đi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ip route",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "default"
+          },
+          {
+           "v": "",
+           "t": " via "
+          },
+          {
+           "v": "ok",
+           "t": "192.168.50.1"
+          },
+          {
+           "v": "",
+           "t": " dev eth0\n192.168.50.0/24 dev eth0 proto kernel "
+          },
+          {
+           "v": "ca",
+           "t": "scope link"
+          },
+          {
+           "v": "",
+           "t": " src 192.168.50.10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "default",
+           "nghia": "Dùng khi không dòng nào khác khớp."
+          },
+          {
+           "v": "ok",
+           "t": "192.168.50.1",
+           "nghia": "Chặng kế. Laptop không biết gì thêm về đường đi."
+          },
+          {
+           "v": "ca",
+           "t": "scope link",
+           "nghia": "Mạng ngay cạnh, giao thẳng. Dòng này tự có khi bạn đặt địa chỉ."
+          }
+         ]
+        },
+        {
+         "ten": "Dấu sao",
+         "mau": [
+          {
+           "v": "",
+           "t": "  3.|-- ???                       "
+          },
+          {
+           "v": "gv",
+           "t": "100.0"
+          },
+          {
+           "v": "",
+           "t": "    10    0.0   0.0   0.0   0.0   0.0\n  4.|-- 203.0.113.10               "
+          },
+          {
+           "v": "ok",
+           "t": "0.0%"
+          },
+          {
+           "v": "",
+           "t": "    10    0.4   0.2   0.1   0.4   0.1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100.0",
+           "nghia": "Router này không trả lời câu hỏi thăm dò. Nhiều router được cấu hình như vậy."
+          },
+          {
+           "v": "ok",
+           "t": "0.0%",
+           "nghia": "Đích không mất gói nào, tức là chặng 3 vẫn chuyển tốt."
+          }
+         ]
+        },
+        {
+         "ten": "Vòng lặp",
+         "mau": [
+          {
+           "v": "",
+           "t": " 3  "
+          },
+          {
+           "v": "xa",
+           "t": "192.0.2.3"
+          },
+          {
+           "v": "",
+           "t": "  0.067 ms\n 4  "
+          },
+          {
+           "v": "gv",
+           "t": "198.51.100.1"
+          },
+          {
+           "v": "",
+           "t": "  0.026 ms\n 5  "
+          },
+          {
+           "v": "xa",
+           "t": "192.0.2.3"
+          },
+          {
+           "v": "",
+           "t": "  0.028 ms\n 6  "
+          },
+          {
+           "v": "gv",
+           "t": "198.51.100.1"
+          },
+          {
+           "v": "",
+           "t": "  0.033 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "192.0.2.3",
+           "nghia": "Hai địa chỉ thay nhau lặp lại. Hai router đang đẩy gói qua lại, tới khi TTL hết."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "traceroute lừa các router ra mặt",
+     "gioiThieu": "Mỗi router trừ TTL đi một. Về 0 thì bỏ gói và báo cho người gửi. Chặng 3 được lược bớt cho gọn.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "l",
+         "ten": "Laptop",
+         "phu": ".50.10"
+        },
+        {
+         "id": "h",
+         "ten": "Router nhà",
+         "phu": "chặng 1"
+        },
+        {
+         "id": "i",
+         "ten": "ISP",
+         "phu": "chặng 2"
+        },
+        {
+         "id": "s",
+         "ten": "Máy chủ",
+         "phu": "chặng 4",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "l",
+         "den": "h",
+         "nhan": "TTL 1",
+         "dong": "53040 → 33434 Len=32"
+        },
+        {
+         "tu": "h",
+         "den": "l",
+         "nhan": "hết hạn",
+         "ketQua": "hong",
+         "dong": "Time-to-live exceeded (Time to live exceeded in transit)"
+        },
+        {
+         "tu": "l",
+         "den": "i",
+         "nhan": "TTL 2",
+         "dong": "52581 → 33435 Len=32"
+        },
+        {
+         "tu": "i",
+         "den": "l",
+         "nhan": "hết hạn",
+         "ketQua": "hong",
+         "dong": "Time-to-live exceeded (Time to live exceeded in transit)"
+        },
+        {
+         "tu": "l",
+         "den": "s",
+         "nhan": "TTL 4",
+         "dong": "43503 → 33437 Len=32"
+        },
+        {
+         "tu": "s",
+         "den": "l",
+         "nhan": "tới nơi",
+         "ketQua": "duoc",
+         "dong": "Destination unreachable (Port unreachable)"
+        }
+       ],
+       "trong": "Bấm Chạy để gửi từng gói.",
+       "ketLuan": "Gói cuối gõ vào một cổng không ai mở, nên câu \"không có gì ở đây\" của máy chủ lại là dấu hiệu đã tới nơi."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai lệnh hay dùng",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "traceroute -n 203.0.113.10",
+       "ketQua": [
+        [
+         " 1  192.168.50.1  0.591 ms  0.509 ms  0.495 ms",
+         " 2  198.51.100.1  0.483 ms  0.409 ms  0.388 ms",
+         " 3  192.0.2.3  0.364 ms  0.329 ms  0.308 ms",
+         " 4  203.0.113.10  0.279 ms  0.199 ms  0.160 ms"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Mỗi dòng một router, mỗi router ba lần đo. Trên Windows là `tracert -d`."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 8.8.8.8",
+       "ketQua": [
+        [
+         "RTNETLINK answers: Network is unreachable"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "Chạy trên router của nhà mạng trong bài. Nó không có tuyến mặc định, nên không biết thì nói không biết."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong bảng có `default`, `203.0.113.0/24` và `203.0.113.10/32`. Gói tới 203.0.113.10 theo dòng nào?",
+      "dapAn": [
+       "Dòng /24",
+       "Dòng /32",
+       "Dòng `default`, vì nó đứng đầu bảng"
+      ],
+      "dung": 1,
+      "vi": "Dòng khớp cụ thể nhất thắng, không kể thứ tự. CCNA gọi là \"longest prefix match\"."
+     },
+     {
+      "hoi": "`mtr` báo mất gói ở chặng 5, và mọi chặng sau cũng mất cho tới tận đích. Kết luận?",
+      "dapAn": [
+       "Đáng lo, gói bắt đầu mất từ quanh chặng 5",
+       "Không sao, chặng 5 chỉ không thích trả lời",
+       "Máy của bạn có mặt nạ mạng sai"
+      ],
+      "dung": 0,
+      "vi": "Mất ở một chặng rồi chặng sau lại đủ thì vô hại. Mất kéo dài tới đích mới là thật."
+     },
+     {
+      "hoi": "Router nhà bạn không biết gì về mạng 203.0.113.0/24. Gói tới đó có đi được không?",
+      "dapAn": [
+       "Không, nó trả lời \"Network is unreachable\"",
+       "Được, nếu laptop ghi sẵn cả đường đi vào gói",
+       "Được, nó đưa cho nhà mạng theo tuyến mặc định"
+      ],
+      "dung": 2,
+      "vi": "Chỉ các router lớn không có tuyến mặc định mới trả lời như vậy. Còn lại, mỗi máy chỉ cần biết chặng kế."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A customer sends a `traceroute` with nothing but stars at hop 3 and says your network is broken. The site still opens. Who is right?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the table and the path",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ip route",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "default"
+          },
+          {
+           "v": "",
+           "t": " via "
+          },
+          {
+           "v": "ok",
+           "t": "192.168.50.1"
+          },
+          {
+           "v": "",
+           "t": " dev eth0\n192.168.50.0/24 dev eth0 proto kernel "
+          },
+          {
+           "v": "ca",
+           "t": "scope link"
+          },
+          {
+           "v": "",
+           "t": " src 192.168.50.10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "default",
+           "nghia": "Used when no other line matches."
+          },
+          {
+           "v": "ok",
+           "t": "192.168.50.1",
+           "nghia": "The next hop. The laptop knows nothing more about the way."
+          },
+          {
+           "v": "ca",
+           "t": "scope link",
+           "nghia": "The network next door, delivered directly. This line appears by itself when you set an address."
+          }
+         ]
+        },
+        {
+         "ten": "The stars",
+         "mau": [
+          {
+           "v": "",
+           "t": "  3.|-- ???                       "
+          },
+          {
+           "v": "gv",
+           "t": "100.0"
+          },
+          {
+           "v": "",
+           "t": "    10    0.0   0.0   0.0   0.0   0.0\n  4.|-- 203.0.113.10               "
+          },
+          {
+           "v": "ok",
+           "t": "0.0%"
+          },
+          {
+           "v": "",
+           "t": "    10    0.4   0.2   0.1   0.4   0.1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100.0",
+           "nghia": "This router does not answer probes. Many are set up that way."
+          },
+          {
+           "v": "ok",
+           "t": "0.0%",
+           "nghia": "The target loses nothing, so hop 3 is passing traffic just fine."
+          }
+         ]
+        },
+        {
+         "ten": "A loop",
+         "mau": [
+          {
+           "v": "",
+           "t": " 3  "
+          },
+          {
+           "v": "xa",
+           "t": "192.0.2.3"
+          },
+          {
+           "v": "",
+           "t": "  0.067 ms\n 4  "
+          },
+          {
+           "v": "gv",
+           "t": "198.51.100.1"
+          },
+          {
+           "v": "",
+           "t": "  0.026 ms\n 5  "
+          },
+          {
+           "v": "xa",
+           "t": "192.0.2.3"
+          },
+          {
+           "v": "",
+           "t": "  0.028 ms\n 6  "
+          },
+          {
+           "v": "gv",
+           "t": "198.51.100.1"
+          },
+          {
+           "v": "",
+           "t": "  0.033 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "192.0.2.3",
+           "nghia": "Two addresses take turns. Two routers push the packet back and forth until its TTL runs out."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "How traceroute makes routers show themselves",
+     "gioiThieu": "Each router takes one off the TTL. At 0 it drops the packet and tells the sender. Hop 3 is left out to keep it short.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "l",
+         "ten": "Laptop",
+         "phu": ".50.10"
+        },
+        {
+         "id": "h",
+         "ten": "Home box",
+         "phu": "hop 1"
+        },
+        {
+         "id": "i",
+         "ten": "ISP",
+         "phu": "hop 2"
+        },
+        {
+         "id": "s",
+         "ten": "Server",
+         "phu": "hop 4",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "l",
+         "den": "h",
+         "nhan": "TTL 1",
+         "dong": "53040 → 33434 Len=32"
+        },
+        {
+         "tu": "h",
+         "den": "l",
+         "nhan": "expired",
+         "ketQua": "hong",
+         "dong": "Time-to-live exceeded (Time to live exceeded in transit)"
+        },
+        {
+         "tu": "l",
+         "den": "i",
+         "nhan": "TTL 2",
+         "dong": "52581 → 33435 Len=32"
+        },
+        {
+         "tu": "i",
+         "den": "l",
+         "nhan": "expired",
+         "ketQua": "hong",
+         "dong": "Time-to-live exceeded (Time to live exceeded in transit)"
+        },
+        {
+         "tu": "l",
+         "den": "s",
+         "nhan": "TTL 4",
+         "dong": "43503 → 33437 Len=32"
+        },
+        {
+         "tu": "s",
+         "den": "l",
+         "nhan": "arrived",
+         "ketQua": "duoc",
+         "dong": "Destination unreachable (Port unreachable)"
+        }
+       ],
+       "trong": "Press Run to send the probes.",
+       "ketLuan": "The last probe knocks on a port nobody uses, so the server's \"nothing here\" is the sign of arrival."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Two commands you will use",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "traceroute -n 203.0.113.10",
+       "ketQua": [
+        [
+         " 1  192.168.50.1  0.591 ms  0.509 ms  0.495 ms",
+         " 2  198.51.100.1  0.483 ms  0.409 ms  0.388 ms",
+         " 3  192.0.2.3  0.364 ms  0.329 ms  0.308 ms",
+         " 4  203.0.113.10  0.279 ms  0.199 ms  0.160 ms"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "One router per line, three timings each. On Windows it is `tracert -d`."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "ip route get 8.8.8.8",
+       "ketQua": [
+        [
+         "RTNETLINK answers: Network is unreachable"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "giaiThich": "Run on the lesson's ISP router. It has no default route, so when it does not know, it says so."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The table has `default`, `203.0.113.0/24` and `203.0.113.10/32`. Which line does a packet to 203.0.113.10 follow?",
+      "dapAn": [
+       "The /24",
+       "The /32",
+       "The `default` line, since it comes first"
+      ],
+      "dung": 1,
+      "vi": "The most specific match wins, whatever the order. CCNA calls it \"longest prefix match\"."
+     },
+     {
+      "hoi": "`mtr` shows loss at hop 5 and at every hop after it, right to the target. What do you conclude?",
+      "dapAn": [
+       "Worth worrying, packets start to go missing around hop 5",
+       "Nothing wrong, hop 5 just does not like to answer",
+       "Your own machine has the wrong subnet mask"
+      ],
+      "dung": 0,
+      "vi": "Loss at one hop that vanishes at the next is harmless. Loss that lasts to the target is real."
+     },
+     {
+      "hoi": "Your home router knows nothing about 203.0.113.0/24. Can a packet get there?",
+      "dapAn": [
+       "No, it answers \"Network is unreachable\"",
+       "Yes, if the laptop writes the whole route into the packet",
+       "Yes, it hands it to the ISP by the default route"
+      ],
+      "dung": 2,
+      "vi": "Only big routers without a default route answer like that. Everyone else just needs to know the next hop."
+     }
+    ]
+   }
   }
  }
 }

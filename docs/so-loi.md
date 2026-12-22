@@ -4484,3 +4484,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `gon()` chỉ dọn chữ ngoài đoạn mã; thêm một phép thử trong `rut.test.ts`.
 - **Ảnh hưởng:** 762 trên 93.640 lượt rút (`git add .`, `BEGIN ... COMMIT`, `node a.mjs ./b.mjs`…). Không chữ nào mất, chỉ khác dấu cách. Cần chạy lại bước đổ bảng xem trước.
 - **Bài học:** dọn dấu câu cho văn xuôi thì phải chừa đoạn mã ra trước.
+
+## 23/12/2026 — Bảng xem trước của bài: số mũ và chỉ số dưới bị nuốt, 2^(32−p) thành "232−p" (SOMU2312)
+- **Triệu chứng:** bài Mạng 2.1 ghi "số host dùng được = 232−p − 2"; Toán ghi "(xn)′ = nxn−1"; Xác suất ghi "P(B | Ei)". Ngoài ra "optional chaining ?." thành "chaining?.", "UPDATE ... WHERE" thành "UPDATE... WHERE".
+- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` ghép chữ trong `<sup>`, `<sub>` như chữ thường; `gon()` coi `?.`, `??`, `...` là dấu câu.
+- **Cách sửa:** `soMu()` ghi 2⁵³, x₁ khi toàn số, còn lại ghi `^` và `_` (2^(32−p), e^x, x_i); dùng cả ở `cauHoi.ts`. `gon()` chừa các ký hiệu trên ra. Thêm một phép thử.
+- **Ảnh hưởng:** 996 lượt rút của các môn toán, xác suất, vật lý, mạng hiện sai công thức; so 93.640 lượt trước và sau, không mất chữ nào, hai bài thêm được một mục. Cần chạy lại bước đổ bảng xem trước.
+- **Bài học:** đưa HTML về chữ thường thì thẻ nào mang nghĩa phải đổi sang ký hiệu tương đương, không bỏ đi.

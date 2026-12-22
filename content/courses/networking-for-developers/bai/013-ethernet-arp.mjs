@@ -52,7 +52,7 @@ ${net('arp', 'gateway', 'en', 'Pinging another network: watch which IP the clien
 ${run('c13-q-in', 'tcpdump -e -n -r', 1)}
 <p>One copy of our <em>own</em> broadcast arrives back at us — Docker Desktop's virtual bridge reflects it. The second line in the earlier capture was that reflection, not a second request. When a capture looks strange, first ask: in which direction was each packet captured?</p>
 </div>
-<p>After the pings the cache holds both neighbours:</p>
+<p>After the pings the cache holds both neighbours (on macOS and Windows, read it with <code>arp -a</code>):</p>
 ${run('c13-arp', 'ip neigh show', 1, { lan: 3 })}
 <p>Each entry moves through states: <strong>REACHABLE</strong> (confirmed recently) → <strong>STALE</strong> (not confirmed for a while; still used, re-checked on next use) → <strong>DELAY</strong> (traffic is flowing; wait 5 s for a confirmation) → <strong>PROBE</strong> (send unicast ARP probes) → back to REACHABLE, or <strong>FAILED</strong>.</p>
 
@@ -160,7 +160,7 @@ ${net('arp', 'gateway', 'vi', 'Ping sang mạng khác: xem máy khách hỏi ARP
 ${run('c13-q-in', 'tcpdump -e -n -r', 1)}
 <p>Một bản sao broadcast của <em>chính ta</em> quay về lại với ta — bridge ảo của Docker Desktop phản hồi nó. Dòng thứ hai trong bản bắt lúc nãy là bản phản hồi đó, không phải một request thứ hai. Khi bản bắt trông lạ, hãy hỏi trước: mỗi gói được bắt theo chiều nào?</p>
 </div>
-<p>Sau hai lần ping, cache giữ cả hai hàng xóm:</p>
+<p>Sau hai lần ping, cache giữ cả hai hàng xóm (trên macOS và Windows, xem bằng <code>arp -a</code>):</p>
 ${run('c13-arp', 'ip neigh show', 1, { lan: 3 })}
 <p>Mỗi mục đi qua các trạng thái: <strong>REACHABLE</strong> (mới được xác nhận) → <strong>STALE</strong> (lâu chưa xác nhận; vẫn dùng, lần dùng sau sẽ kiểm lại) → <strong>DELAY</strong> (đang có lưu lượng; chờ 5 giây xem có xác nhận) → <strong>PROBE</strong> (gửi các gói thăm dò ARP unicast) → quay về REACHABLE, hoặc <strong>FAILED</strong>.</p>
 

@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (Không gian) — cảnh động không hiện, chỉ còn ảnh tĩnh, không báo lỗi (KGCANH2212)
+- **Triệu chứng:** mở /music/khong-gian trong `next dev`: chỉ thấy ảnh tĩnh dù máy có WebGL2; bản dựng thử ngoài Next thì cảnh chạy.
+- **Nguyên nhân:** `CanhSong.huy()` (`frontend/src/lib/khongGian/canhSong.ts`) gọi `loseContext()`. React StrictMode chạy effect hai lần trên CÙNG một canvas ⇒ lần hai `getContext` trả lại đúng ngữ cảnh đã mất.
+- **Cách sửa:** `huy()` chỉ xoá texture và chương trình, không bỏ ngữ cảnh; ảnh tải về sau khi đã đóng thì bỏ (commit `074b9d49f`).
+- **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
+- **Bài học:** dọn dẹp trong effect phải để phần tử DOM dùng lại được; thử trong Next thật, bản dựng riêng không có StrictMode nên không lộ.
+
 ### 22/12/2026 — Web (trang nhạc) — giây đang nghe của bài này bị áp sang bài khác (MUS-01, NHACVITRI2212)
 - **Triệu chứng:** ở /music/remix nghe tới 0:24 rồi dừng, mở /music: bài đầu thư viện đứng sẵn ở 0:24 dù chưa nghe lần nào.
 - **Nguyên nhân:** `cuong-music-v2` giữ MỘT `currentTime` chung; `setTracks` lấy số đó cho cả trường hợp không khôi phục được bài cũ và rơi về bài đầu. Ngoài ra `scheduleSave(loadPersisted)` lưu lại đúng thứ vừa đọc, còn `flushSave` ghi đè làm mất tốc độ phát và hàng đợi.

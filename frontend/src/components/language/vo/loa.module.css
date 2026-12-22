@@ -1,0 +1,34 @@
+/* Nút loa, dòng nhắc (vẽ ở <body> nên tự mang màu) và mục Âm thanh trong ngăn Công cụ (theo --lh-* của khoá). */
+.chu { margin-left: 5px; white-space: nowrap; }
+@media (max-width: 640px) { .dau { display: none; } }
+@container thanhkhoa (max-width: 960px) { .dau { display: none; } }
+.nhac {
+  position: fixed; z-index: 89; max-width: min(280px, calc(100vw - 16px)); min-height: 44px; padding: 10px 16px; background: #211d18; color: #fdfaf4; border-radius: 6px; font-size: 15.5px; font-weight: 600; line-height: 1.4; text-align: left;
+  box-shadow: 0 10px 26px rgba(20, 14, 8, 0.4);
+}
+.nhac:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+:global(html.theme-dark) .nhac { background: #f1ebe0; color: #211d18; }
+@media print { .nhac { display: none; } }
+
+.o { display: grid; gap: 4px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid var(--lh-line); color: var(--lh-ink); font-size: 16px; line-height: 1.45; }
+.o h3 { font-size: 18px; font-weight: 700; }
+.o small { font-size: 14.5px; color: var(--lh-ink-2); }
+.hang, .keo > span { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.hang { min-height: 48px; cursor: pointer; }
+.keo { display: block; margin-top: 4px; }
+.keo small { display: block; }
+.keo[data-mo] { opacity: 0.55; }
+.keo output { font-variant-numeric: tabular-nums; color: var(--lh-ink-2); }
+.o input[type='range'] {
+  appearance: none; display: block; width: 100%; height: 44px; margin: 0; background: linear-gradient(var(--lh-accent), var(--lh-accent)) 0 50% / var(--v) 6px no-repeat, linear-gradient(var(--lh-line), var(--lh-line)) 0 50% / 100% 6px no-repeat; cursor: pointer; touch-action: pan-y;
+}
+.o input[type='range']::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; border: 3px solid var(--lh-surface); border-radius: 50%; background: var(--lh-accent); box-shadow: 0 0 0 1px var(--lh-accent); }
+.o input[type='range']::-moz-range-thumb { width: 20px; height: 20px; border: 3px solid var(--lh-surface); border-radius: 50%; background: var(--lh-accent); box-shadow: 0 0 0 1px var(--lh-accent); }
+.o input[type='range']:disabled { cursor: default; }
+.cong { appearance: none; flex: none; position: relative; width: 52px; height: 30px; margin: 0; border: 2px solid var(--lh-ink-2); border-radius: 999px; background: transparent; cursor: pointer; }
+.cong::after { content: ''; position: absolute; left: 4px; top: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--lh-ink-2); transition: transform 0.15s; }
+.cong:checked { border-color: var(--lh-accent); background: var(--lh-accent); }
+.cong:checked::after { background: var(--lh-surface); transform: translateX(22px); }
+.o :is(input, button):focus-visible { outline: 3px solid var(--lh-accent); outline-offset: 2px; border-radius: 6px; }
+.lien { min-height: 44px; padding: 0 6px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { .cong::after { transition: none; } }

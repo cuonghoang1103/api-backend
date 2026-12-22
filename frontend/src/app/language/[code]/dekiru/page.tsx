@@ -5,6 +5,8 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage, { type TongQuanProps } from '@/components/sach-hoc/CoursePage';
+import { MucAmThanh } from '@/components/language/vo/MucAmThanh';
+import { NutLoa } from '@/components/language/vo/NutLoa';
 import { BaoDoiPhongCach, NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { NutVoGiaoDien } from '@/components/language/vo/NutVoGiaoDien';
 import { BaoLuiVo, GiuVoMoi, KhungChoVo, khungCho } from '@/components/language/vo/VoMoi';
@@ -19,6 +21,8 @@ import khung from './ga/khung.module.css';
 // thì không tải, và bản cũ (KeHoach trong CoursePage) cũng chỉ tải khi cần.
 const GaTongQuan = dynamic(() => import('./ga/GaTongQuan'), { loading: khungCho('nhat') });
 const CongSoatVe = dynamic(() => import('./ga/CongSoatVe'), { loading: khungCho('nhat', true) });
+const TOA = { ma: 'trongToa', ten: { vi: 'Tiếng trong toa', en: 'Inside the train' }, mo: { vi: 'Tàu chạy đều, rất nhỏ, trong lúc bạn học.', en: 'A steady, very quiet ride while you study.' } } as const;
+const SAN = ['lenTau', 'doiGa', 'congDung', 'congSai'] as const;
 const veTongQuan = (p: TongQuanProps) => <GiuVoMoi khoa="nhat"><GaTongQuan {...p} /></GiuVoMoi>;
 const SoatVe = (p: ComponentProps<typeof CongSoatVe>) => <GiuVoMoi khoa="nhat"><CongSoatVe {...p} /></GiuVoMoi>;
 
@@ -46,7 +50,8 @@ export default function DekiruPage() {
       tongQuan={moi ? veTongQuan : undefined}
       tracNghiem={moi ? SoatVe : null}
       nutVo={<NutVoGiaoDien khoa="nhat" vo={vo} />}
-      nutPhongCach={(lop) => <NutPhongCach khoa="nhat" vo={vo} lop={lop} />}
+      mucAmThanh={moi && <MucAmThanh thu="lenTau" nen={TOA} />}
+      nutPhongCach={(lop) => <>{moi && <NutLoa lop={lop} thu="lenTau" san={SAN} nen={TOA.ma} />}<NutPhongCach khoa="nhat" vo={vo} lop={lop} /></>}
       // 📷 Sách gốc: thẻ đầu mỗi bài, chỉ tài khoản được phép thấy. Buổi n = Bài n − 1.
       lessonExtra={(l, dayN) => (<><NutSachGoc lesson={l} bai={dayN ? dayN - 1 : undefined} /><NutTaiLieuGoc lessonId={l.id} /></>)}
     />

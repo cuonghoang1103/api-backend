@@ -5,6 +5,7 @@
  * ô viết hanzi-writer sẵn có của web (cùng dữ liệu nét, cùng cách chấm với khối "Tập viết").
  */
 import { useEffect, useMemo, useRef, useState } from 'react';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import { HanziWriterBox, type HanziWriterHandle } from '@/components/language/hanzi/HanziWriterBox';
 import { play } from '@/components/sach-hoc/audio';
 import type { Lesson } from '@/components/sach-hoc/types';
@@ -31,12 +32,14 @@ export function BocChu({ lessons, xong }: { lessons: Lesson[]; xong: { ten: stri
   useEffect(() => { if (o.current) setCo(Math.min(340, Math.floor(o.current.clientWidth))); }, []);
   const c = ds[i];
   const khay = useMemo(() => (ds.length ? khayCua(ds, i) : []), [ds, i]);
+  const im = useIm();
   if (!c) return null;
 
   const boc = (k: string) => {
     if (buoc !== 'chon' || lay.length > 1) return;
     const n = [...lay, k];
     setLay(n);
+    keu('khoiGo', { truocGiong: true });
     if (n.length < 2) return;
     if (dungKhoi(n, c.khoi)) {
       setLay([...c.khoi]);
@@ -70,8 +73,8 @@ export function BocChu({ lessons, xong }: { lessons: Lesson[]; xong: { ten: stri
             <HanziWriterBox
               key={c.chu} ref={viet} char={c.chu} lang="zh" size={co} kieu="giay" mode={mau ? 'animate' : 'quiz'} showOutline showGrid
               onReady={(n) => setNet((x) => ({ ...x, tong: n }))} onError={setLoi}
-              onStrokeRight={(n) => setNet((x) => ({ ...x, xong: n + 1 }))} onStrokeWrong={() => setNet((x) => ({ ...x, sai: x.sai + 1 }))}
-              onQuizComplete={() => { setBuoc('xong'); void play({ text: c.chu }); }}
+              onStrokeRight={(n) => { keu('butLong'); setNet((x) => ({ ...x, xong: n + 1 })); }} onStrokeWrong={() => setNet((x) => ({ ...x, sai: x.sai + 1 }))}
+              onQuizComplete={() => { setBuoc('xong'); keu('chuongGio', { truocGiong: true }); void play({ text: c.chu }); }}
             />
           )}
         </div>
@@ -95,11 +98,11 @@ export function BocChu({ lessons, xong }: { lessons: Lesson[]; xong: { ten: stri
           {buoc === 'xong' && <button type="button" className={s.the} onClick={vietLai}>Viết lại</button>}
           {(buoc === 'xong' || loi) && (i < ds.length - 1
             ? <button type="button" className={`${s.the} ${s.son}`} onClick={() => sang(i + 1)}>Chữ tiếp theo</button>
-            : <button type="button" className={`${s.the} ${s.son}`} onClick={xong.mo}>{xong.ten}</button>)}
+            : <button type="button" className={`${s.the} ${s.son}`} {...im} onClick={() => { keu('chieng'); xong.mo(); }}>{xong.ten}</button>)}
           {buoc === 'chon' && sai >= 2 && <button type="button" className={s.the} onClick={() => sang((i + 1) % ds.length)}>Bỏ qua chữ này</button>}
         </div>
       </div>
-      <div className={s.khay} role="group" aria-label="Khay khối gỗ">
+      <div className={s.khay} {...im} role="group" aria-label="Khay khối gỗ">
         {khay.map((k) => (
           <button key={k} type="button" disabled={buoc !== 'chon' || lay.length > 1} data-lay={lay.includes(k) || undefined} aria-label={`Khối ${k}, ${KHOI[k]}`} onClick={() => boc(k)}>
             <span className={s.khoi} lang="zh"><span>{k}</span></span><small>{KHOI[k]}</small>

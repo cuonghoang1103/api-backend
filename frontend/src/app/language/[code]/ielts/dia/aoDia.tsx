@@ -20,6 +20,7 @@ const AO_DIA: Ao = {
   TrangTri: () => <span className={s.diaNho} />,
   luyen: cachLuyen,
   KhungLuyen: LuyenDia,
+  tiengXong: 'mayBam',
 };
 
 export default function BaiDia(p: VoBaiProps) {

@@ -7,6 +7,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type PointerEvent } from 'react';
 import { phanDaPhat, play, stopAudio, type Voice } from '@/components/sach-hoc/audio';
 import { CauPhatAm } from '@/components/sach-hoc/PhatAm';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import type { KhungLuyenProps } from '@/components/sach-hoc/vo/kieu';
 import { loiGhi } from '../chung/api';
 import { cachLuyen, cauNhai, chonLuot, dungCau, manhDangDoc } from './cauLuyen';
@@ -59,6 +60,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
     if (!L || dung) return;
     setTra({ ...tra, [dong]: t }); setKeo(null);
     if (t === L.dung) { nghe(dong); return; }
+    keu('diaXuoc');
     setRung((n) => n + 1);
     if (sai.includes(dong)) return;
     setSai([...sai, dong]);
@@ -66,7 +68,8 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
       loiGhi([{ nguon: `dia:${course.stage}:${day.n}:${L.tuGoc}`, kyNang: 'tuvung', dang: 'Điền lời', cauHoi: `${L.tu.map((w, k) => (k === L.o ? `____${L.dau}` : k > L.o && k < L.o + L.dai ? '' : w)).filter(Boolean).join(' ')} (${L.nghia})`, daChon: t, dapAn: L.dung, giaiThich: `${L.tuGoc} ${L.ipa}: ${L.tuVi}` }]).catch(() => { /* mất mạng: chỉ thiếu dòng trong Sổ lỗi */ });
     }
   };
-  const tiep = () => { stopAudio(); setThe(null); if (dong >= cau.length - 1) setHet(true); else setDong(dong + 1); };
+  const im = useIm();
+  const tiep = () => { stopAudio(); setThe(null); if (dong >= cau.length - 1) { setHet(true); keu('mayBam'); } else { setDong(dong + 1); keu('cassette'); } };
 
   const xemTu = (manh: string) => {
     const t = manh.toLowerCase().replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '');
@@ -146,7 +149,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
         )}
       </div>
 
-      <div className={s.dai}>
+      <div className={s.dai} {...im}>
         {ma === 'dien' && !het && !dung && L?.chon.map((t, i) => {
           const cam = keo?.t === t ? keo : null;
           return (
@@ -158,9 +161,9 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
             >{t}</button>
           );
         })}
-        {ma === 'dien' && !het && <button type="button" className={`${s.nhan} ${tra[dong] || dangPhat ? '' : s.do}`} onClick={() => (dangPhat ? stopAudio() : nghe(dong))}>{dangPhat ? 'Dừng' : dung ? 'Nghe lại' : 'Nghe câu'}</button>}
+        {ma === 'dien' && !het && <button type="button" className={`${s.nhan} ${tra[dong] || dangPhat ? '' : s.do}`} onClick={() => { keu('cassette', { truocGiong: true }); if (dangPhat) stopAudio(); else nghe(dong); }}>{dangPhat ? 'Dừng' : dung ? 'Nghe lại' : 'Nghe câu'}</button>}
         {ma === 'dien' && !het && dung && <button type="button" className={`${s.nhan} ${s.do}`} onClick={tiep}>{dong >= cau.length - 1 ? 'Xem kết quả' : 'Câu tiếp'}</button>}
-        {ma === 'nghe' && <button type="button" className={`${s.nhan} ${s.do}`} onClick={() => (dangPhat ? stopAudio() : nghe(0, true))}>{dangPhat ? 'Dừng' : 'Nghe cả 6 câu'}</button>}
+        {ma === 'nghe' && <button type="button" className={`${s.nhan} ${s.do}`} onClick={() => { keu('cassette', { truocGiong: true }); if (dangPhat) stopAudio(); else nghe(0, true); }}>{dangPhat ? 'Dừng' : 'Nghe cả 6 câu'}</button>}
         {ma !== 'nhai' && (het || ma === 'nghe') && tatCa.length > cau.length && <button type="button" className={s.nhan} onClick={() => setLuot(luot + 1)}>Đổi 6 câu khác</button>}
         {het && <button type="button" className={s.nhan} onClick={lamLai}>Làm lại</button>}
         <button type="button" className={`${s.nhan} ${het && !phanSau ? s.do : ''}`} onClick={onVe}>Về bài học</button>

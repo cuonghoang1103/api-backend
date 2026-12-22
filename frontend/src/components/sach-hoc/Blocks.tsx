@@ -9,7 +9,7 @@ import { useBanNho } from './nhoBaiLam';
 import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
-import { ChuHan, CongThuc, OBangTrung, useTrungMoi } from './vo/khoiTrung';
+import { ChuHan, CongThuc, NgatDong, OBangTrung, useTrungMoi } from './vo/khoiTrung';
 import { cauDocDuoc, coSoRieng, tachBoSung } from './vo/chuBoSung';
 import s from './course.module.css';
 
@@ -70,7 +70,7 @@ export function Inline({ text }: { text: string }) {
             : p.startsWith('==') ? <mark key={i} className={s.hl}><Inline text={p.slice(2, -2)} /></mark>
               // {漢字|かな}: chữ Hán có furigana (ẩn/hiện theo nút của trang).
               : p.startsWith('{') && p.includes('|') ? (
-                <ruby key={i} className={s.ruby}><Kj text={p.slice(1, p.indexOf('|'))} /><rt>{p.slice(p.indexOf('|') + 1, -1)}</rt></ruby>
+                <Fragment key={i}><NgatDong /><ruby className={s.ruby}><Kj text={p.slice(1, p.indexOf('|'))} /><rt>{p.slice(p.indexOf('|') + 1, -1)}</rt></ruby></Fragment>
               )
             : <Kj key={i} text={p} />,
       )}

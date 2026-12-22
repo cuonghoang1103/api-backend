@@ -21,6 +21,9 @@ export function ChuHan({ text }: { text: string }) {
   return useTrungMoi() ? <Kj text={text} /> : <>{text}</>;
 }
 
+/** Chỗ được xuống dòng, đứng TRƯỚC mỗi từ có pinyin: từ không bị chẻ đôi (pinyin ở dòng trên, chữ ở dòng dưới), dấu câu không rơi xuống đầu dòng. */
+export function NgatDong() { return useTrungMoi() ? <wbr /> : null; }
+
 /** Công thức "S + 很 + Adj" thành khối gỗ; phần có chữ Hán là khối sơn đỏ. */
 export function CongThuc({ text, children }: { text: string; children: ReactNode }) {
   if (!useTrungMoi()) return <>{children}</>;

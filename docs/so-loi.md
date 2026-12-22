@@ -5,10 +5,17 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (trang học) — phần lớn video bài giảng báo "Video này chưa có phụ đề" (PHUDECU2212)
+- **Triệu chứng:** log deploy báo phụ đề "lệch URL 2110 / 2453 bài"; đếm trên bản đồ thì 4.250 bài có video của mình mà không có phụ đề dùng được ⇒ khung video báo chưa có phụ đề, CuongMini không đọc được lời giảng.
+- **Nguyên nhân:** `content/lesson-transcripts/*.json` sinh lần cuối giữa tháng 11; từ đó gần như mọi video được đọc lại bằng giọng mới (tên tệp R2 mang mã băm ⇒ URL khác) và thêm ~2.000 video, nhưng không ai chạy lại `scripts/phu-de-tu-video-rieng.mjs`. `phu-de-video-rieng-seed.mjs` bỏ qua vì lệch URL là ĐÚNG — gắn vào thì mốc trôi.
+- **Bẫy suýt dính:** chạy lại script với dữ liệu trên Mac thì 1.019 tệp `phude.vi.srt` là của giọng CŨ (thong-tin.json được đồng bộ, SRT thì không) ⇒ URL khớp mà mốc sai tới 140 giây.
+- **Cách sửa:** lấy SRT từ máy nhà (nơi dựng video); thêm `srtKhopVideo` so câu cuối với độ dài tệp THẬT trên web (`_thoi-luong.json`), lệch thì bỏ; `--chi-kiem` đếm bài thiếu và `deploy-nha.sh` nhắc trước khi deploy. Sinh lại xong: 4.514 bài có phụ đề đúng video, 77 bài còn thiếu (phần lớn là video đang đẩy lại và 39 bài FER202).
+- **Bài học:** hai tệp nằm cạnh nhau chưa chắc cùng phiên bản. Trước khi ghép dữ liệu theo khoá, phải có một phép đo độc lập (ở đây: độ dài video) nói rằng chúng là của nhau.
+
 ### 22/12/2026 — Web (video bài giảng) — 42 video trên web không phát được: 41 tệp mp4 bị cắt giữa chừng, 1 tệp 0 byte (MP4CUT2212)
 - **Triệu chứng:** đo thời lượng 4.500 tệp bằng ffprobe thì 42 tệp báo `Invalid data found when processing input`; mở bài đó trên web là khung video đứng im. Nhiều nhất: operating-systems 10, postgresql 9, nodejs 5, testing 5.
 - **Nguyên nhân:** tệp trên R2 có `ftyp` + `mdat` nhưng KHÔNG có `moov`, kích thước là bội của 256 KB + 48 byte ⇒ lệnh nén bản web bị ngắt giữa chừng mà bước đẩy vẫn lấy tệp dở (tên mang mã băm của tệp dở; `da39a3ee` = băm của tệp rỗng). Chưa truy được lượt nén nào bị ngắt và vì sao. Mọi bước kiểm sau đó chỉ hỏi "URL có trả 200 không".
-- **Cách sửa:** nén + đẩy lại từ bản gốc `video.mp4` trên máy nhà (cả 42 bản gốc đọc được). Đợt này gắn 13 tệp mới, độ dài khớp bản gốc; 29 tệp còn lại đang nén, gắn ở đợt sau. Đã có chốt phát hiện: `scripts/do-thoi-luong-video.mjs` liệt kê tệp hỏng, `gan-web.mts` tự gọi sau mỗi lần gắn, `deploy-nha.sh` nhắc trước khi deploy.
+- **Cách sửa:** nén + đẩy lại từ bản gốc `video.mp4` trên máy nhà (cả 42 bản gốc đọc được). Đợt này gắn 17 tệp mới, độ dài khớp bản gốc; 25 tệp còn lại đang nén, gắn ở đợt sau. Đã có chốt phát hiện: `scripts/do-thoi-luong-video.mjs` liệt kê tệp hỏng, `gan-web.mts` tự gọi sau mỗi lần gắn, `deploy-nha.sh` nhắc trước khi deploy.
 - **Ảnh hưởng:** 42 tệp ở 14 khoá (vài tệp gắn cho hơn một bài); tổng giờ của các khoá đó hiện "hơn … giờ" cho tới khi đẩy lại.
 - **Bài học:** HTTP 200 không có nghĩa là video phát được. Kiểm tệp media phải MỞ nó (ffprobe), và phải kiểm TRƯỚC khi đẩy lên kho.
 

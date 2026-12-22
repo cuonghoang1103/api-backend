@@ -7,6 +7,7 @@
  *   node scripts/phu-de-tu-video-rieng.mjs              # mọi video đã gắn vi.url trong content/course-videos
  *   node scripts/phu-de-tu-video-rieng.mjs --khoa git   # chỉ vài khoá (phẩy để nhiều khoá)
  *   node scripts/phu-de-tu-video-rieng.mjs --kho        # chỉ in, không ghi tệp
+ *   node scripts/phu-de-tu-video-rieng.mjs --chi-kiem   # vài giây: đếm bài có video mà phụ đề thiếu / của video cũ
  *   PHUDE_BO_QUA=obj-,sio- node scripts/phu-de-tu-video-rieng.mjs   # bỏ hẳn kịch bản các tiền tố này (mục lục chia theo câu)
  *
  * id bài ↔ thư mục video lấy bằng cách nạp `src/bai/<id>/kichban.ts` của dự án dựng video (KHOA/CHUONG/BAI.slug) — y như
@@ -16,7 +17,11 @@
  * MỤC LỤC (`parts`) có cho MỌI video (17/11/2026): cảnh của thoigian.json, hoặc cảnh của kịch bản căn theo SRT, gộp thành
  * chương 1–4 phút; không có cảnh ⇒ chia theo câu chuyển ý. Xem `chiaChuong` trong lib.
  *
- * Chạy ở MÁY CÓ dữ liệu dựng video (máy Mac): cần
+ * ⚠️ SRT phải lấy từ MÁY NHÀ (nơi dựng video). Bản chép ở ~/Videos trên Mac không được đồng bộ lại SRT khi đọc lại giọng
+ * (22/12/2026: 1.019 tệp là của giọng cũ, 1.080 tệp không có). Chép riêng SRT + thông tin (~100 MB) rồi trỏ --video-dir vào — lệnh rsync ngay dưới chú thích này.
+ * Lấy nhầm bản cũ thì `srtKhopVideo` bỏ mục đó (so với độ dài tệp trên web).
+ *
+ * Cần
  *   --video-dir  (mặc định ~/Videos/CuongThai-KhoaHoc)         thong-tin.json + phude.vi.srt mỗi bài
  *   --nguon-dir  (mặc định ~/Documents/video-bai-giang)        public/bai/<id>/thoigian.json + src/bai/<id>/kichban.ts
  *
@@ -26,12 +31,15 @@
  * GỘP chứ không xoá: mục cũ trong tệp JSON mà video không có trên máy này vẫn được GIỮ nếu URL của nó vẫn
  * khớp bản đồ; mục có URL không còn trong bản đồ (video đã thay) thì bị bỏ — phụ đề của video cũ trỏ sai mốc.
  */
+// rsync -a --prune-empty-dirs --include='*/' --include=thong-tin.json --include=phude.vi.srt --exclude='*' \
+//   linux-nha:Videos/CuongThai-KhoaHoc/ /tmp/srt-nha/ && node scripts/phu-de-tu-video-rieng.mjs --video-dir /tmp/srt-nha
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
-import { chiMucUrl, demTu, dungMuc, vietJson } from './phu-de-tu-video-rieng.lib.mjs';
+import { chiMucUrl, demTu, docSrt, dungMuc, srtKhopVideo, vietJson } from './phu-de-tu-video-rieng.lib.mjs';
+import { docBoDem, giayCua } from './thoi-luong-video.lib.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
@@ -71,6 +79,20 @@ async function main() {
     banDo.push((await import(pathToFileURL(path.join(mapDir, f)).href)).default);
   }
   const theoUrl = chiMucUrl(banDo);
+  const dem = docBoDem(path.join(mapDir, '_thoi-luong.json'));
+  if (args.includes('--chi-kiem')) {
+    const co = new Set();
+    for (const f of existsSync(RA_DIR) ? readdirSync(RA_DIR).filter((x) => x.endsWith('.json')) : []) {
+      const j = docJson(path.join(RA_DIR, f));
+      for (const [slug, m] of Object.entries(j.lessons ?? {})) co.add(`${j.courseSlug}/${slug}/${m.track ?? 'VI'} ${m.videoUrl}`);
+    }
+    const thieu = [...theoUrl].flatMap(([url, ds]) => ds.filter((d) => !co.has(`${d.courseSlug}/${d.lessonSlug}/${d.track} ${url}`)));
+    const theo = {};
+    for (const d of thieu) theo[d.courseSlug] = (theo[d.courseSlug] ?? 0) + 1;
+    console.log(`Phụ đề video riêng: ${thieu.length} bài có video mà phụ đề thiếu hoặc của video cũ${thieu.length ? ' ⇒ chạy lại scripts/phu-de-tu-video-rieng.mjs (đọc đầu tệp)' : ''}`);
+    if (thieu.length) console.log(`  ${Object.entries(theo).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k, n]) => `${k} ${n}`).join(' · ')}`);
+    process.exit(thieu.length ? 1 : 0);
+  }
 
   // 2. Thư mục bài ↔ id dự án dựng (để tìm thoigian.json — hoặc ít nhất danh sách CẢNH của kịch bản).
   //
@@ -169,8 +191,11 @@ async function main() {
       })
       : [{ thoiGian: thoiGianCua(thuMuc), thoiLuongGiay: Number(tt.thoiLuongGiay) }];
 
-    const { muc, canhBao } = dungMuc({ thongTin: tt, srt: docSrtTep(thuMuc), phan });
     const nhan = path.relative(VIDEO_DIR, thuMuc);
+    const srt = docSrtTep(thuMuc);
+    const dungVideo = srtKhopVideo(docSrt(srt), giayCua(dem, tt.r2Url));
+    if (!dungVideo.khop) { boQua++; console.warn(`  ⚠ ${nhan}: ${dungVideo.lyDo}`); continue; }
+    const { muc, canhBao } = dungMuc({ thongTin: tt, srt, phan });
     if (!muc) { boQua++; console.warn(`  ⚠ ${nhan}: ${canhBao.join('; ')}`); continue; }
     if (canhBao.length) console.warn(`  ⚠ ${nhan}: ${canhBao.join('; ')}`);
     soVideo++;

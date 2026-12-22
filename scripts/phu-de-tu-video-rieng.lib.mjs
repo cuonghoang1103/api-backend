@@ -142,6 +142,19 @@ export function thoiGianKhopVideo(tg, thoiLuongGiay, srtCau, lech = 0) {
 }
 
 /**
+ * SRT có đúng là của video ĐANG PHÁT không? `giayThat` = độ dài tệp trên web (ffprobe — content/course-videos/_thoi-luong.json).
+ * Video luôn dài hơn câu cuối một đoạn ngắn (khung kết ~5–15 giây). Lệch khỏi khoảng đó ⇒ SRT của bản đọc cũ: bỏ, thà không
+ * có phụ đề còn hơn phụ đề trôi mốc. Đo 22/12/2026: 4.434/4.435 video khớp khi lấy SRT ở máy nhà, còn bản chép trên Mac thì
+ * 1.019 tệp là của giọng cũ (câu cuối cách hết video tới 140 giây).
+ */
+export function srtKhopVideo(srtCau, giayThat) {
+  if (!srtCau?.length || !(giayThat > 0)) return { khop: false, lyDo: !srtCau?.length ? 'không có SRT' : 'chưa đo thời lượng tệp trên web' };
+  const cuoi = Math.max(...srtCau.map((c) => c.b));
+  const du = giayThat - cuoi;
+  return du >= -1.5 && du <= 25 ? { khop: true } : { khop: false, lyDo: `SRT không phải của video này (câu cuối ${tron2(cuoi)}s, video ${giayThat}s)` };
+}
+
+/**
  * Dựng MỘT mục phụ đề cho một video.
  *
  * @param {object} p

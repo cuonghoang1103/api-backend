@@ -8,7 +8,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {
-  canCanhTheoSrt, cauTuSrt, cauTuThoiGian, chiaChuong, chiaTheoCau, chiMucUrl, docSrt, dungMuc, giaySrt, gopCanh,
+  canCanhTheoSrt, cauTuSrt, cauTuThoiGian, chiaChuong, chiaTheoCau, chiMucUrl, srtKhopVideo, docSrt, dungMuc, giaySrt, gopCanh,
   phanTuThoiGian, tenTuCau, thoiGianKhopVideo, vietJson,
 } from './phu-de-tu-video-rieng.lib.mjs';
 
@@ -200,4 +200,13 @@ test('vietJson: đọc lại được, sắp theo slug, chạy lại ra đúng t
   assert.deepEqual(Object.keys(doc.lessons), ['a', 'b']);
   assert.deepEqual(doc.lessons.b, lessons.b);
   assert.equal(vietJson({ courseSlug: 'git', sinhBoi: 'x', lessons: JSON.parse(s).lessons }), s);
+});
+
+test('srtKhopVideo: SRT của giọng cũ (câu cuối cách hết video cả phút, hoặc quá độ dài) bị bỏ', () => {
+  const srt = [{ a: 0, b: 2, chu: 'x' }, { a: 530, b: 535.5, chu: 'y' }];
+  assert.equal(srtKhopVideo(srt, 546).khop, true);
+  assert.equal(srtKhopVideo([{ a: 490, b: 496.3, chu: 'y' }], 546).khop, false);
+  assert.equal(srtKhopVideo([{ a: 1570, b: 1578.7, chu: 'y' }], 1225).khop, false);
+  assert.equal(srtKhopVideo(srt, null).khop, false);
+  assert.equal(srtKhopVideo([], 546).khop, false);
 });

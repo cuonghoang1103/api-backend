@@ -253,6 +253,10 @@ if ! THIEU_GIAY=$(node scripts/do-thoi-luong-video.mjs --chi-kiem 2>&1); then
     warn "Có video chưa đo thời lượng (không chặn deploy):"
     printf '%s\n' "$THIEU_GIAY" | tail -6 | sed 's/^/         /'
 fi
+if ! THIEU_PHUDE=$(node scripts/phu-de-tu-video-rieng.mjs --chi-kiem 2>&1); then
+    warn "Có video thiếu phụ đề (không chặn deploy):"
+    printf '%s\n' "$THIEU_PHUDE" | tail -3 | sed 's/^/         /'
+fi
 
 # ─── 0a. CHỐT CHỐNG LÙI PRODUCTION ─────────────────────────────────────
 #

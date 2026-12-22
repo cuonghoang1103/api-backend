@@ -32,5 +32,7 @@ export default {
     'jgc-5-1-shared-library': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-01-shared-library-9cf70c48.mp4' }, defaultVideoTrack: 'VI'},
     'jgc-5-2-jcasc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/05-jenkins-o-quy-mo-doi/05-02-jcasc-d286160d.mp4' }, defaultVideoTrack: 'VI'},
     'jgc-8-2-environments': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/08-phat-hanh-voi-gitlab/08-02-environment-duyet-tay-b24f74ac.mp4' }, defaultVideoTrack: 'VI'},
+    'jgc-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/00-vi-sao-jenkins-va-gitlab-ci/00-01-bat-dau-tai-day-72e3ae9c.mp4' }, defaultVideoTrack: 'VI' },
+    'jgc-1-3-jenkins-home': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/jenkins-gitlab-ci/01-kien-truc-jenkins/01-03-jenkins-home-254cb85a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

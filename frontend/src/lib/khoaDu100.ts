@@ -14,7 +14,7 @@
  * software-requirements, authentication, operating-systems, nodejs, server-side-development-nodejs-express-mongodb, typescript.
  * 15/12/2026 soát lại: 45 khoá đỏ (đủ video giọng mới). GỠ web-development-project (thêm 13 bài nội dung chưa video). Chưa gắn:
  * discrete-mathematics (31 bài chương 1–8 chưa video), multiplatform-mobile-app-development (10), programming-fundamentals (9.0a).
- * 23/12/2026 soát lại, tính cả bài CHỮ chưa có video: thêm linux-bash, operating-systems, prisma-orm, programming-fundamentals, software-testing.
+ * 23/12/2026 soát lại, tính cả bài CHỮ chưa có video: thêm java-core-chuyen-sau, linux-bash, operating-systems, prisma-orm, programming-fundamentals, software-testing.
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
  */
 export type MauDone = 'xanh' | 'do';
@@ -54,6 +54,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'introduction-to-databases': { mau: 'do', ngay: '23/12/2026', ghiChu: '91/91 bài giảng có video giọng mới' },
   'java-web-application-development': { mau: 'do', ngay: '23/12/2026', ghiChu: '104/104 bài giảng có video giọng mới' },
   'linux-bash': { mau: 'do', ngay: '23/12/2026', ghiChu: '91/91 bài giảng có video giọng mới' },
+  'java-core-chuyen-sau': { mau: 'do', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới' },
   'log-tu-a-den-z': { mau: 'do', ngay: '23/12/2026', ghiChu: '124/124 bài giảng có video giọng mới' },
   'mathematics-for-engineering': { mau: 'do', ngay: '23/12/2026', ghiChu: '33/33 bài giảng có video giọng mới' },
   'mongodb': { mau: 'do', ngay: '23/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },

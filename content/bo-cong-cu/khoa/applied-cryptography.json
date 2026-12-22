@@ -1,0 +1,36 @@
+{
+  "khoa": "applied-cryptography",
+  "ngayKiem": "2026-12-23",
+  "sau": "crypto-0-9-bat-dau-hoc-xong",
+  "caiDat": "crypto-0-2-cai-lab",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 4
+    },
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 5
+    },
+    {
+      "id": "openssl",
+      "muc": "ngay",
+      "soBai": 7
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1",
+    "tool-6-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

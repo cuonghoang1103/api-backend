@@ -1,0 +1,58 @@
+{
+  "khoa": "web-foundations",
+  "ngayKiem": "2026-12-23",
+  "sau": "wf-0-2-web-hoat-dong",
+  "caiDat": "wf-0-3-cai-dat-may",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 19
+    },
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 44
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "wf-3-5b-wireframes",
+      "soBai": 2
+    },
+    {
+      "id": "drawio",
+      "muc": "toi",
+      "bai": "wf-3-5b-wireframes",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-8-1",
+    "tool-17-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/web-foundations-practice"
+    },
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

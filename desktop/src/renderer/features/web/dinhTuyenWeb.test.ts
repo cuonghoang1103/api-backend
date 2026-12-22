@@ -364,7 +364,8 @@ describe('khopTuyenWeb', () => {
     // 30/11/2026: +2 🧭 Khám phá cùng CuongMini (/kham-pha, /kham-pha/:slug).
     // 01/12/2026: +1 Tiếng Anh từ số 0 — Nền tảng A0 (/language/:code/nen-tang).
     // 22/12/2026: +1 trang bài kiểu giáo trình (/courses/:slug/giao-trinh/:bai).
-    expect(thay.size).toBe(256);
+    // 23/12/2026: +1 🧰 Bộ công cụ (/bo-cong-cu).
+    expect(thay.size).toBe(257);
   });
 });
 

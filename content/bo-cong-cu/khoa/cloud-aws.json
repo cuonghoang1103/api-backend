@@ -1,0 +1,65 @@
+{
+  "khoa": "cloud-aws",
+  "ngayKiem": "2026-12-23",
+  "sau": "aws-0-9-bat-dau-khi-khong-co",
+  "caiDat": "aws-0-4-cong-cu",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "awscli",
+      "muc": "ngay",
+      "soBai": 27
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "aws-2-3-quyen",
+      "soBai": 11
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "aws-3-1-vpc-subnet",
+      "soBai": 4
+    },
+    {
+      "id": "terraform",
+      "muc": "toi",
+      "phienBan": "1.11",
+      "bai": "aws-11-4-state",
+      "soBai": 3
+    },
+    {
+      "id": "opentofu",
+      "muc": "nangcao",
+      "bai": "aws-11-1-vi-sao",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Bản mã nguồn mở tách ra từ Terraform, đọc cùng tệp HCL của Chương 11.",
+        "en": "The open source fork of Terraform; it reads the same HCL files as Chapter 11."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-10-1",
+    "tool-7-1",
+    "tool-4-1",
+    "tool-14-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

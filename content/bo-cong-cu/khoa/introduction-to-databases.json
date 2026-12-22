@@ -1,0 +1,102 @@
+{
+  "khoa": "introduction-to-databases",
+  "ma": "DBI202",
+  "ngayKiem": "2026-12-23",
+  "sau": "dbi202-bat-dau-tai-day",
+  "caiDat": "dbi202-cai-dat-ket-noi",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "canO": [
+        "macos",
+        "linux"
+      ],
+      "ghiChu": {
+        "vi": "Chạy SQL Server trong một hộp riêng. macOS bắt buộc vì SQL Server không có bản cài cho máy Mac; Linux dùng cách này là gọn nhất. Windows cài thẳng cơ sở dữ liệu lên máy thì không cần.",
+        "en": "Runs SQL Server in its own box. Required on macOS, because SQL Server has no Mac installer, and the tidiest way on Linux. Not needed on Windows if you install the databases directly."
+      }
+    },
+    {
+      "id": "sql-server",
+      "muc": "ngay",
+      "phienBan": "2022",
+      "soBai": 95,
+      "ghiChu": {
+        "vi": "Bản Developer hoặc Express đều miễn phí và đủ cho môn này. Trang tải hiện đưa bản 2025 lên đầu; câu lệnh trong môn chạy được trên cả 2022 và 2025.",
+        "en": "Developer and Express are both free and enough here. The download page now shows 2025 first; the statements in this subject run on both 2022 and 2025."
+      }
+    },
+    {
+      "id": "postgresql",
+      "muc": "ngay",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Cho các ô 🐘 trong bài, để so sánh hai hệ. Chạy bằng Docker là gọn nhất.",
+        "en": "For the 🐘 boxes that compare both systems. Docker is the tidiest way."
+      }
+    },
+    {
+      "id": "ssms",
+      "muc": "ngay",
+      "soBai": 32,
+      "ghiChu": {
+        "vi": "Cửa sổ viết truy vấn, giống phòng máy của trường. Chỉ có trên Windows.",
+        "en": "The query window used in school labs. Windows only."
+      }
+    },
+    {
+      "id": "dbeaver",
+      "muc": "ngay",
+      "soBai": 3,
+      "ghiChu": {
+        "vi": "Máy Mac và Linux dùng thay SSMS; mở được cả SQL Server và PostgreSQL.",
+        "en": "Replaces SSMS on Mac and Linux; opens both SQL Server and PostgreSQL."
+      },
+      "tuyChon": true
+    },
+    {
+      "id": "vscode-mssql",
+      "muc": "ngay",
+      "soBai": 4,
+      "ghiChu": {
+        "vi": "Nối vào SQL Server trong VS Code: tạo bảng, viết truy vấn. Cài VS Code trước.",
+        "en": "Connect to SQL Server inside VS Code: create tables and write queries. Install VS Code first."
+      },
+      "tuyChon": true
+    },
+    {
+      "id": "drawio",
+      "muc": "toi",
+      "bai": "dbi202-slide-dbi5-1",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-1-1",
+    "tool-7-1",
+    "tool-17-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "SSMS trên máy phòng lab",
+        "en": "SSMS on lab computers"
+      },
+      "oDay": {
+        "vi": "SSMS trên Windows; DBeaver hoặc phần mở rộng MSSQL của VS Code trên Mac và Linux",
+        "en": "SSMS on Windows; DBeaver or the VS Code MSSQL extension on Mac and Linux"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "khoa": "mongodb",
+  "ngayKiem": "2026-12-23",
+  "sau": "mgo-0-9-bat-dau-hoc-the-nao",
+  "caiDat": "mgo-0-2-moi-truong-lab",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "MongoDB của khoá chạy trong Docker, dựng bằng tệp compose.yaml ở bài cài đặt.",
+        "en": "The course runs MongoDB in Docker, from the compose.yaml file in the setup lesson."
+      }
+    },
+    {
+      "id": "mongodb",
+      "muc": "ngay",
+      "phienBan": "8.0",
+      "soBai": 17,
+      "ghiChu": {
+        "vi": "Lệnh docker compose tải ảnh mongo:8.0 và mở cổng 47017 trên máy bạn. mongosh có sẵn bên trong.",
+        "en": "docker compose pulls the mongo:8.0 image and opens port 47017. mongosh is included."
+      },
+      "sanCo": true
+    },
+    {
+      "id": "compass",
+      "muc": "ngay",
+      "soBai": 3,
+      "ghiChu": {
+        "vi": "Nhìn database bằng cửa sổ: dán chuỗi dưới đây rồi bấm Connect.",
+        "en": "See the database in a window: paste the string below and press Connect."
+      },
+      "chep": {
+        "nhan": {
+          "vi": "Chuỗi kết nối",
+          "en": "Connection string"
+        },
+        "giaTri": "mongodb://127.0.0.1:47017/?directConnection=true"
+      },
+      "tuyChon": true
+    },
+    {
+      "id": "atlas",
+      "muc": "toi",
+      "bai": "mgo-10-6-nang-cap-atlas",
+      "soBai": 11,
+      "ghiChu": {
+        "vi": "MongoDB chạy sẵn trên mạng. Dùng khi đưa dự án lên mạng, hoặc khi máy không chạy được Docker.",
+        "en": "MongoDB hosted for you. Use it when your project goes online or your computer cannot run Docker."
+      }
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "mgo-6-2-transaction",
+      "soBai": 1
+    },
+    {
+      "id": "k6",
+      "muc": "nangcao",
+      "bai": "mgo-10-4-do-tai",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Đo tải các API đọc MongoDB ở quy mô lớn hơn script trong bài.",
+        "en": "Load tests MongoDB-backed APIs at a larger scale than the lesson script."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-2-1",
+    "tool-7-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "Compass và Atlas (SDN302, WDP301)",
+        "en": "Compass and Atlas (SDN302, WDP301)"
+      },
+      "oDay": {
+        "vi": "mongosh trong Docker; Compass vẫn mở được đúng dữ liệu đó",
+        "en": "mongosh inside Docker; Compass can open the same data"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Không chạy được Docker: tạo cụm M0 miễn phí trên MongoDB Atlas, tạo database ngay trên trang web ở mục Browse Collections.",
+      "en": "Cannot run Docker: create a free M0 cluster on MongoDB Atlas and create the database on its website under Browse Collections.",
+      "link": "https://www.mongodb.com/cloud/atlas/register"
+    },
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

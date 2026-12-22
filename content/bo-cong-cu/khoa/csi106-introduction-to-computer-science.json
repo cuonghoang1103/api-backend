@@ -1,0 +1,41 @@
+{
+  "khoa": "csi106-introduction-to-computer-science",
+  "ma": "CSI106",
+  "ngayKiem": "2026-12-23",
+  "sau": "csi106-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "sql-server",
+      "muc": "toi",
+      "bai": "csi106-11-0b-slides-phep-toan-quan-he-thiet-ke",
+      "soBai": 2
+    },
+    {
+      "id": "ssms",
+      "muc": "toi",
+      "bai": "csi106-11-0b-slides-phep-toan-quan-he-thiet-ke",
+      "soBai": 1
+    },
+    {
+      "id": "openssl",
+      "muc": "toi",
+      "bai": "csi106-12-0-slides-an-toan-dao-duc",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "csi106-11-0b-slides-phep-toan-quan-he-thiet-ke",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "ghiChu": {
+        "vi": "Để chạy lệnh dựng SQL Server Developer trong một hộp riêng. Cài thẳng SQL Server Developer lên máy thì không cần Docker.",
+        "en": "Runs SQL Server Developer in its own box with one command. If you install SQL Server Developer directly, you do not need Docker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-1-1"
+  ]
+}

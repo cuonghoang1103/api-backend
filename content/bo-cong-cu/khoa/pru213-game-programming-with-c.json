@@ -1,0 +1,46 @@
+{
+  "khoa": "pru213-game-programming-with-c",
+  "ma": "PRU213",
+  "ngayKiem": "2026-12-23",
+  "sau": "pru213-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "visual-studio",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Viết C# cho Unity trên máy Mac và Linux, thay Visual Studio. Cài thêm tiện ích Unity.",
+        "en": "Write C# for Unity on Mac and Linux instead of Visual Studio. Add the Unity extension."
+      },
+      "chiO": [
+        "macos",
+        "linux"
+      ],
+      "phu": true
+    },
+    {
+      "id": "unity",
+      "muc": "ngay",
+      "soBai": 7
+    },
+    {
+      "id": "rider",
+      "muc": "nangcao",
+      "bai": "pru213-0-0-tai-lieu",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Viết C# cho Unity, chạy trên cả Windows và Mac.",
+        "en": "Write C# for Unity on both Windows and Mac."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-12-1",
+    "tool-5-1"
+  ]
+}

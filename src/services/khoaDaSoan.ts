@@ -15,6 +15,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { practiceTrackSlugFor } from './codeLab.practice.js';
 import { coVideo, tongThoiLuong, type TongThoiLuong } from './course/thoiLuongVideo.js';
+import { laBaiKhongTinh, LOAI_BAI_KHONG_TINH } from './course/baiKhongTinh.js';
 
 export const NGUONG_BYTE = 4000;
 export const TI_LE_DA_SOAN = 0.2;
@@ -46,7 +47,7 @@ export async function demBaiDaSoan(courseIds: number[]): Promise<Map<number, SoL
            )::int AS "soBaiDaSoan"
     FROM lessons l
     JOIN course_sections cs ON cs.id = l.section_id
-    WHERE l.is_published = true AND cs.course_id IN (${Prisma.join(courseIds)})
+    WHERE l.is_published = true AND l.lesson_type <> ${LOAI_BAI_KHONG_TINH} AND cs.course_id IN (${Prisma.join(courseIds)})
     GROUP BY cs.course_id`;
   for (const r of rows) kq.set(Number(r.courseId), { soBai: Number(r.soBai), soBaiDaSoan: Number(r.soBaiDaSoan) });
   return kq;
@@ -81,7 +82,7 @@ export async function tinhBaoGom(
   course: { id: number; slug: string },
   sections: Array<{ lessons: Array<{ lessonType: string; content: string | null; videoDurationSeconds: number } & Parameters<typeof coVideo>[0]> }>,
 ): Promise<BaoGomKhoa> {
-  const bai = sections.flatMap((s) => s.lessons);
+  const bai = sections.flatMap((s) => s.lessons).filter((l) => !laBaiKhongTinh(l.lessonType));
   const soBaiDaSoan = bai.filter(laBaiDaSoan).length;
   const thoiLuong = tongThoiLuong(bai);
   const [deThi, track] = await Promise.all([

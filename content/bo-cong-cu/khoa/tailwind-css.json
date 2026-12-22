@@ -1,0 +1,34 @@
+{
+  "khoa": "tailwind-css",
+  "ngayKiem": "2026-12-23",
+  "sau": "tw-0-0-start-here-2",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 20
+    },
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 25
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "tw-2-2-group-peer",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

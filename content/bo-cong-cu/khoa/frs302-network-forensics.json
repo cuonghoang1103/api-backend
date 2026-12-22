@@ -1,0 +1,16 @@
+{
+  "khoa": "frs302-network-forensics",
+  "ma": "FRS302",
+  "ngayKiem": "2026-12-23",
+  "sau": "frs302-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "wireshark",
+      "muc": "ngay",
+      "soBai": 4
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1"
+  ]
+}

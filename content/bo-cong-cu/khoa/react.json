@@ -1,0 +1,63 @@
+{
+  "khoa": "react",
+  "ngayKiem": "2026-12-23",
+  "sau": "rx-0-9-bat-dau-khi-khong-co",
+  "caiDat": "rx-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 6,
+      "ghiChu": {
+        "vi": "Chạy Vite và npm. Cần từ bản 22.12 trở lên.",
+        "en": "Runs Vite and npm. Version 22.12 or later is required."
+      }
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Gõ mã React và TypeScript, không cần cài thêm phần mở rộng.",
+        "en": "Write React and TypeScript; no extension needed."
+      }
+    },
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 29,
+      "ghiChu": {
+        "vi": "Mở trang ở http://localhost:5173 và bấm F12 để xem lỗi.",
+        "en": "Open http://localhost:5173 and press F12 to read errors."
+      }
+    },
+    {
+      "id": "react-devtools",
+      "muc": "ngay",
+      "soBai": 10
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "create-react-app (tài liệu FER202 cũ)",
+        "en": "create-react-app (older FER202 material)"
+      },
+      "oDay": {
+        "vi": "Vite, vì create-react-app đã ngừng phát triển",
+        "en": "Vite, because create-react-app is no longer developed"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

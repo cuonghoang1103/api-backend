@@ -1,0 +1,228 @@
+[
+  {
+    "id": "web-frontend",
+    "vi": "Frontend web",
+    "en": "Web frontend",
+    "congCu": [
+      "vscode",
+      "nodejs",
+      "git",
+      "chrome",
+      "react-devtools",
+      "figma"
+    ],
+    "khoa": [
+      "web-foundations",
+      "typescript",
+      "react",
+      "nextjs",
+      "tailwind-css",
+      "testing"
+    ]
+  },
+  {
+    "id": "backend-node",
+    "vi": "Backend Node.js",
+    "en": "Node.js backend",
+    "congCu": [
+      "vscode",
+      "nodejs",
+      "git",
+      "docker-desktop",
+      "postgresql",
+      "dbeaver",
+      "mongodb",
+      "compass",
+      "redis",
+      "redis-insight",
+      "postman",
+      "curl"
+    ],
+    "khoa": [
+      "nodejs",
+      "nestjs",
+      "postgresql",
+      "mongodb",
+      "redis",
+      "prisma-orm",
+      "socket-io",
+      "api-design"
+    ]
+  },
+  {
+    "id": "backend-java",
+    "vi": "Backend Java, Spring Boot",
+    "en": "Java and Spring Boot backend",
+    "congCu": [
+      "intellij",
+      "jdk",
+      "maven",
+      "git",
+      "docker-desktop",
+      "postgresql",
+      "dbeaver",
+      "postman",
+      "curl"
+    ],
+    "khoa": [
+      "java-core-chuyen-sau",
+      "spring-boot",
+      "postgresql",
+      "kafka",
+      "software-architecture"
+    ]
+  },
+  {
+    "id": "dotnet",
+    "vi": ".NET",
+    "en": ".NET",
+    "congCu": [
+      "visual-studio",
+      "rider",
+      "dotnet",
+      "git",
+      "sql-server",
+      "ssms",
+      "vscode-mssql",
+      "postman"
+    ],
+    "khoa": []
+  },
+  {
+    "id": "devops",
+    "vi": "DevOps và cloud",
+    "en": "DevOps and cloud",
+    "congCu": [
+      "wsl",
+      "git",
+      "gh",
+      "docker-desktop",
+      "docker-engine",
+      "kubectl",
+      "kind",
+      "helm",
+      "k9s",
+      "headlamp",
+      "terraform",
+      "ansible",
+      "awscli",
+      "azure-cli",
+      "jenkins",
+      "grafana"
+    ],
+    "khoa": [
+      "linux-bash",
+      "docker",
+      "github-actions",
+      "kubernetes",
+      "infrastructure-as-code",
+      "cloud-aws",
+      "azure-devops",
+      "jenkins-gitlab-ci"
+    ]
+  },
+  {
+    "id": "du-lieu-ai",
+    "vi": "Dữ liệu và AI",
+    "en": "Data and AI",
+    "congCu": [
+      "python",
+      "uv",
+      "jupyter",
+      "colab",
+      "vscode",
+      "git",
+      "docker-desktop",
+      "dbeaver"
+    ],
+    "khoa": [
+      "python",
+      "math-for-ml",
+      "machine-learning",
+      "deep-learning",
+      "data-engineering",
+      "llm-apps"
+    ]
+  },
+  {
+    "id": "bao-mat-mang",
+    "vi": "Mạng và bảo mật",
+    "en": "Networking and security",
+    "congCu": [
+      "wsl",
+      "virtualbox",
+      "wireshark",
+      "packet-tracer",
+      "nmap",
+      "zap",
+      "burp",
+      "openssl",
+      "curl"
+    ],
+    "khoa": [
+      "networking-for-developers",
+      "web-security",
+      "devsecops",
+      "network-security",
+      "applied-cryptography"
+    ]
+  },
+  {
+    "id": "kiem-thu",
+    "vi": "Kiểm thử",
+    "en": "Software testing",
+    "congCu": [
+      "vscode",
+      "intellij",
+      "jdk",
+      "postman",
+      "bruno",
+      "jmeter",
+      "k6",
+      "excel",
+      "chrome"
+    ],
+    "khoa": [
+      "testing",
+      "performance-load-testing",
+      "debug-co-phuong-phap"
+    ]
+  },
+  {
+    "id": "di-dong-nhung",
+    "vi": "Di động và nhúng",
+    "en": "Mobile and embedded",
+    "congCu": [
+      "vscode",
+      "nodejs",
+      "expo-go",
+      "android-studio",
+      "xcode",
+      "arduino-ide",
+      "esp-idf",
+      "gcc",
+      "wsl"
+    ],
+    "khoa": [
+      "react-native",
+      "nhung-iot-chuyen-sau"
+    ]
+  },
+  {
+    "id": "noi-dung",
+    "vi": "Nội dung và thiết kế",
+    "en": "Content and design",
+    "congCu": [
+      "davinci",
+      "obs",
+      "ffmpeg",
+      "figma",
+      "drawio"
+    ],
+    "khoa": [
+      "content-creator",
+      "ux-ui-for-developers",
+      "media-processing"
+    ]
+  }
+]

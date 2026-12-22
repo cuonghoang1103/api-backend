@@ -1,0 +1,38 @@
+{
+  "khoa": "content-creator",
+  "ngayKiem": "2026-12-23",
+  "sau": "cr-00-bat-dau-tai-day",
+  "caiDat": "cr-00-2-do-nghe-cua-ban",
+  "congCu": [
+    {
+      "id": "davinci",
+      "muc": "ngay",
+      "soBai": 52
+    },
+    {
+      "id": "ffmpeg",
+      "muc": "toi",
+      "bai": "cr-05-4-codec-bitrate-log",
+      "soBai": 5
+    },
+    {
+      "id": "obs",
+      "muc": "toi",
+      "bai": "cr-22-2-quay-man-hinh",
+      "soBai": 6
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "cr-04-3-shot-list",
+      "soBai": 1
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "cr-25-3-thiet-ke-thumbnail",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": []
+}

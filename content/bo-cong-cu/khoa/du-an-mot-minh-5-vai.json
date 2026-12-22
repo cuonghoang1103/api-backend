@@ -1,0 +1,91 @@
+{
+  "khoa": "du-an-mot-minh-5-vai",
+  "ngayKiem": "2026-12-23",
+  "sau": "dm5-0-2-bat-dau-2",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 29
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 8
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "dm5-2-6-report1-report2",
+      "soBai": 33
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "dm5-4-4-screen-flow-wireframe",
+      "soBai": 5
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "dm5-6-2-git-flow-mot-nguoi",
+      "soBai": 5
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "dm5-6-4-docker-compose-seed-env",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "16",
+      "bai": "dm5-5-lab",
+      "soBai": 3
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "dm5-6-3-ci-toi-thieu-dod",
+      "soBai": 3
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "phienBan": "22",
+      "bai": "dm5-6-3-ci-toi-thieu-dod",
+      "soBai": 1
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "dm5-5-4-hop-dong-api-openapi",
+      "soBai": 12
+    },
+    {
+      "id": "postman",
+      "muc": "toi",
+      "bai": "dm5-8-2-tich-hop-be-fe-hop-dong-cors",
+      "soBai": 5
+    },
+    {
+      "id": "k6",
+      "muc": "toi",
+      "bai": "dm5-10-3-hieu-nang",
+      "soBai": 4
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1",
+    "tool-5-1",
+    "tool-17-1",
+    "tool-8-1"
+  ]
+}

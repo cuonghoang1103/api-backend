@@ -152,6 +152,8 @@ const giongRoutes = (await import(path.join(__dirname, 'routes', 'giong.routes.j
 const tocDoMangRoutes = (await import(path.join(__dirname, 'routes', 'tocDoMang.routes.js'))).default;
 // ⌨️ Từ điển lệnh (30/11/2026) — dữ liệu tĩnh content/tu-dien-lenh/, công khai, chỉ đọc.
 const tuDienLenhRoutes = (await import(path.join(__dirname, 'routes', 'tuDienLenh.routes.js'))).default;
+// 🧰 Bộ công cụ (23/12/2026) — dữ liệu tĩnh content/bo-cong-cu/, công khai, chỉ đọc.
+const boCongCuRoutes = (await import(path.join(__dirname, 'routes', 'boCongCu.routes.js'))).default;
 const voiceMiniRoutes = (await import(path.join(__dirname, 'routes', 'voiceMini.routes.js'))).default;
 // Công cụ tài liệu: ảnh trang bài giảng/đề bài → chữ + công thức → file Word
 const docToolsRoutes = (await import(path.join(__dirname, 'routes', 'docTools.routes.js'))).default;
@@ -773,6 +775,7 @@ app.use('/api/v1/fb', fbBotRoutes);
 app.use('/api/v1/giong', giongRoutes);
 app.use('/api/v1/toc-do-mang', tocDoMangRoutes);
 app.use('/api/v1/tu-dien-lenh', tuDienLenhRoutes);
+app.use('/api/v1/bo-cong-cu', boCongCuRoutes);
 // Voice CuongMini. KHÔNG phải '/api/v1/voice' — chỗ đó là Voice Hub.
 app.use('/api/v1/voice-mini', voiceMiniRoutes);
 app.use('/api/v1/doc-tools', docToolsRoutes);

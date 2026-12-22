@@ -1,0 +1,136 @@
+{
+  "khoa": "spring-boot",
+  "ngayKiem": "2026-12-23",
+  "sau": "sb-0-9-bat-dau-khi-khong-co",
+  "caiDat": "sb-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 8,
+      "ghiChu": {
+        "vi": "Chạy PostgreSQL, sau này là Redis và MongoDB, mà không cài thẳng lên máy.",
+        "en": "Runs PostgreSQL, and later Redis and MongoDB, without installing them."
+      }
+    },
+    {
+      "id": "postgresql",
+      "muc": "ngay",
+      "phienBan": "16",
+      "soBai": 15,
+      "ghiChu": {
+        "vi": "Bài 0.1 chạy ảnh postgres:16 ở cổng 5432.",
+        "en": "Lesson 0.1 runs the postgres:16 image on port 5432."
+      },
+      "sanCo": true
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 6,
+      "ghiChu": {
+        "vi": "Viết, chạy và gỡ lỗi Spring Boot. Bài giảng dùng lệnh ./mvnw nên trình soạn mã nào cũng theo được.",
+        "en": "Write, run and debug Spring Boot. Lessons use the ./mvnw command, so any editor works."
+      }
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "phienBan": "7",
+      "bai": "sb-13-2-redis-cache",
+      "soBai": 6
+    },
+    {
+      "id": "mongodb",
+      "muc": "toi",
+      "bai": "sb-20-2-spring-data-mongo",
+      "soBai": 5
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "sb-4-1-restcontroller",
+      "soBai": 4
+    },
+    {
+      "id": "k6",
+      "muc": "toi",
+      "bai": "sb-16-3-do-tai",
+      "soBai": 6
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "sb-15-2-micrometer-prometheus",
+      "soBai": 5
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "sb-11-1-junit5",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Dự án có sẵn tệp mvnw, nó tự tải đúng bản Maven.",
+        "en": "The project ships mvnw, which downloads the right Maven."
+      },
+      "sanCo": true
+    },
+    {
+      "id": "wsl",
+      "muc": "toi",
+      "bai": "sb-4-6-lab-4",
+      "soBai": 2
+    },
+    {
+      "id": "vscode",
+      "muc": "nangcao",
+      "bai": "sb-0-1-cai-dat",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Thay IntelliJ: cài thêm bộ tiện ích Java và Spring Boot.",
+        "en": "Replaces IntelliJ with the Java and Spring Boot extension packs."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1",
+    "tool-1-1",
+    "tool-7-1",
+    "tool-11-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "NetBeans và Tomcat cài riêng (PRJ301)",
+        "en": "NetBeans and a separate Tomcat (PRJ301)"
+      },
+      "oDay": {
+        "vi": "IntelliJ hoặc terminal, Tomcat đã nằm sẵn trong tệp jar",
+        "en": "IntelliJ or the terminal; Tomcat is already inside the jar"
+      }
+    },
+    {
+      "truong": {
+        "vi": "SQL Server",
+        "en": "SQL Server"
+      },
+      "oDay": {
+        "vi": "PostgreSQL chạy trong Docker",
+        "en": "PostgreSQL running in Docker"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

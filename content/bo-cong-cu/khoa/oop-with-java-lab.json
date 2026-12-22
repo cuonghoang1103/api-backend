@@ -1,0 +1,42 @@
+{
+  "khoa": "oop-with-java-lab",
+  "ma": "LAB211",
+  "ngayKiem": "2026-12-23",
+  "sau": "lab211-clo-ky-nang",
+  "caiDat": "lab211-cai-dat",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "soBai": 17
+    },
+    {
+      "id": "netbeans",
+      "muc": "ngay",
+      "soBai": 9
+    },
+    {
+      "id": "intellij",
+      "muc": "nangcao",
+      "bai": "lab211-bay-nguoi-cham",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Thay NetBeans. Định dạng mã bằng Ctrl+Alt+L trước khi nộp.",
+        "en": "Replaces NetBeans. Format code with Ctrl+Alt+L before you submit."
+      }
+    },
+    {
+      "id": "eclipse",
+      "muc": "nangcao",
+      "bai": "lab211-bay-nguoi-cham",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Thay NetBeans. Định dạng mã bằng Ctrl+Shift+F trước khi nộp.",
+        "en": "Replaces NetBeans. Format code with Ctrl+Shift+F before you submit."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1"
+  ]
+}

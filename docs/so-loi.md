@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Seed khoá học — 4 khoá giữ nội dung cũ sau lượt tám mà deploy vẫn xanh (SEEDTENHAI2312)
+- **Triệu chứng:** content-creator, deploy-vps, observability-monitoring, web-foundations seed thoát mã 1; người học vẫn thấy bản cũ.
+- **Nguyên nhân:** commit b63d65185 đổi `course.title` sang "EN|||VI", mà `scripts/course-seed.mjs` coi `|||` trong tên khoá là lỗi soạn.
+- **Cách sửa:** commit 6ec21b4f2: nhận tên có đúng hai vế khác rỗng, thiếu một vế vẫn báo lỗi.
+- **Ảnh hưởng:** 4 khoá, từ lượt tám tới lần seed sau.
+- **Bài học:** đổi dạng một trường nội dung thì chạy seed thật trên CSDL tạm cho đúng các khoá vừa đổi, không chỉ chạy tsc.
+
 ### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
 - **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.
 - **Nguyên nhân:** dưới 820px `.side` (`nhan-xet-tuan/nhanXet.module.css`) chuyển sang hàng ngang để vuốt các tuần, nhưng nút, ô chọn và đoạn ghi chú cũng là con trực tiếp của nó.

@@ -1,0 +1,34 @@
+{
+  "khoa": "statistics-data-science",
+  "ngayKiem": "2026-12-23",
+  "sau": "stats-ds-0-9-bat-dau-hoc-xong",
+  "caiDat": "stats-ds-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "python",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "jupyter",
+      "muc": "ngay",
+      "soBai": 2
+    }
+  ],
+  "nhomVideo": [
+    "tool-14-1",
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Python: dùng Google Colab, chạy ngay trong trình duyệt và có sẵn numpy, pandas.",
+      "en": "No Python yet: use Google Colab in the browser, with numpy and pandas ready.",
+      "link": "https://colab.research.google.com/"
+    }
+  ]
+}

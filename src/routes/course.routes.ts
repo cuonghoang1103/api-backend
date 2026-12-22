@@ -33,6 +33,7 @@ import { dongBoTheoBai } from '../services/course/xemTruoc/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
+import { BAI_TINH_TIEN_DO, laBaiKhongTinh } from '../services/course/baiKhongTinh.js';
 import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
@@ -410,7 +411,7 @@ async function syncCourseStats(courseId: number) {
     include: { lessons: true },
   });
 
-  const totalLessons = sections.reduce((sum, section) => sum + section.lessons.length, 0);
+  const totalLessons = sections.reduce((sum, section) => sum + section.lessons.filter((l) => !laBaiKhongTinh(l.lessonType)).length, 0);
   const totalDurationSeconds = (await tongThoiLuongTheoKhoa([courseId])).get(courseId)?.giay ?? 0;
 
   await prisma.course.update({
@@ -962,7 +963,7 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
     if (req.userId && ds.length > 0) {
       const rows = await prisma.enrollment.findMany({
         where: { userId: req.userId, courseId: { in: ds.map((c) => c.id) } },
-        select: { courseId: true, _count: { select: { lessonProgress: { where: { isCompleted: true } } } } },
+        select: { courseId: true, _count: { select: { lessonProgress: { where: { isCompleted: true, lesson: BAI_TINH_TIEN_DO } } } } },
       });
       for (const r of rows) ghiDanh.set(r.courseId, { soBaiXong: r._count.lessonProgress });
     }
@@ -1048,19 +1049,19 @@ router.get('/my', authenticate, async (req, res: Response<ApiResponse>, next) =>
             courseCode: true,
             semester: { select: { name: true } },
             sections: {
-              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true, slug: true } } },
+              select: { lessons: { where: { isPublished: true }, select: { id: true, title: true, slug: true, lessonType: true } } },
             },
           },
         },
-        lessonProgress: { select: { lessonId: true, isCompleted: true, updatedAt: true, lastPositionSeconds: true } },
+        lessonProgress: { select: { lessonId: true, isCompleted: true, lesson: { select: { lessonType: true } }, updatedAt: true, lastPositionSeconds: true } },
         certificate: { select: { id: true, certificateNumber: true } },
       },
       orderBy: { enrolledAt: 'desc' },
     });
 
     const serializedEnrollments = enrollments.map((enrollment) => {
-      const totalLessons = enrollment.course.sections.reduce((sum, section) => sum + section.lessons.length, 0);
-      const completedLessons = enrollment.lessonProgress.filter((item) => item.isCompleted).length;
+      const totalLessons = enrollment.course.sections.reduce((sum, section) => sum + section.lessons.filter((l) => !laBaiKhongTinh(l.lessonType)).length, 0);
+      const completedLessons = enrollment.lessonProgress.filter((item) => item.isCompleted && !laBaiKhongTinh(item.lesson.lessonType)).length;
       const progressPercent = totalLessons > 0 ? Math.round((completedLessons / totalLessons) * 100) : 0;
       const lastProgress = [...enrollment.lessonProgress]
         .sort((a, b) => new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime())[0];
@@ -2342,12 +2343,13 @@ router.post('/:id/progress', authenticate, async (req, res: Response<ApiResponse
     });
 
     const courseLessons = await prisma.lesson.count({
-      where: { section: { courseId } },
+      where: { section: { courseId }, ...BAI_TINH_TIEN_DO },
     });
     const completedCount = await prisma.lessonProgress.count({
       where: {
         enrollmentId: enrollment.id,
         isCompleted: true,
+        lesson: BAI_TINH_TIEN_DO,
       },
     });
 

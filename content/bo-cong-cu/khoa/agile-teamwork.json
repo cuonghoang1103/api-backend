@@ -1,0 +1,50 @@
+{
+  "khoa": "agile-teamwork",
+  "ngayKiem": "2026-12-23",
+  "sau": "agl-0-9-bat-dau-khi-khong-co",
+  "caiDat": "agl-0-2-cong-cu",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 4
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "agl-1-1-agile",
+      "soBai": 23
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "agl-2-1-ticket",
+      "soBai": 6
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "phienBan": "22",
+      "bai": "agl-4-5-lab",
+      "soBai": 10
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "agl-3-5-lab",
+      "soBai": 3
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "16",
+      "bai": "agl-3-3-ci",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-8-1",
+    "tool-17-1",
+    "tool-7-1"
+  ]
+}

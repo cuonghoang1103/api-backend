@@ -1,0 +1,16 @@
+{
+  "khoa": "seo-analytics",
+  "ngayKiem": "2026-12-23",
+  "sau": "seo-0-9-bat-dau-hoc-xong",
+  "caiDat": "seo-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "chrome",
+      "muc": "ngay",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1"
+  ]
+}

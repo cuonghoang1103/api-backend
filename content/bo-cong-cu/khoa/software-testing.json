@@ -1,0 +1,99 @@
+{
+  "khoa": "software-testing",
+  "ma": "SWT301",
+  "ngayKiem": "2026-12-23",
+  "sau": "swt301-chuan-dau-ra",
+  "caiDat": "swt301-tai-lieu-cong-cu",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "soBai": 8
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 13
+    },
+    {
+      "id": "postman",
+      "muc": "ngay",
+      "soBai": 12
+    },
+    {
+      "id": "excel",
+      "muc": "ngay",
+      "soBai": 20
+    },
+    {
+      "id": "maven",
+      "muc": "toi",
+      "bai": "swt301-lab25-phan-tich-defect",
+      "soBai": 6
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "swt301-lab25-project-mau",
+      "soBai": 3
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "swt301-lab25-project-mau",
+      "soBai": 2
+    },
+    {
+      "id": "jmeter",
+      "muc": "toi",
+      "bai": "swt301-tools-by-activity",
+      "soBai": 5
+    },
+    {
+      "id": "k6",
+      "muc": "toi",
+      "bai": "swt301-tools-by-activity",
+      "soBai": 4
+    },
+    {
+      "id": "zap",
+      "muc": "toi",
+      "bai": "swt301-tools-by-activity",
+      "soBai": 4
+    },
+    {
+      "id": "jenkins",
+      "muc": "toi",
+      "bai": "swt301-lab2-how-to-write-pcl",
+      "soBai": 7
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "swt301-lab2-guide-pcl-rules",
+      "soBai": 2
+    },
+    {
+      "id": "eclipse",
+      "muc": "toi",
+      "bai": "swt301-lab1-static-analysis",
+      "soBai": 5
+    },
+    {
+      "id": "burp",
+      "muc": "nangcao",
+      "bai": "swt301-lab2-guide-pcl-rules",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Sửa request để thử máy chủ có tự kiểm dữ liệu không.",
+        "en": "Edits requests to test whether the server validates data itself."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-4-1",
+    "tool-6-1",
+    "tool-11-1",
+    "tool-13-1"
+  ]
+}

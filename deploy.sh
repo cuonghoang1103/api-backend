@@ -1088,6 +1088,7 @@ for route in \
     fb/webhook \
     toc-do-mang/ping \
     tu-dien-lenh \
+    bo-cong-cu \
     kham-pha \
     voice-mini/voices \
     messages/threads \

@@ -1,0 +1,47 @@
+{
+  "khoa": "sba301-integrate-single-page-application-with-spring-boot",
+  "ma": "SBA301",
+  "ngayKiem": "2026-12-23",
+  "sau": "sba301-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "soBai": 0,
+      "phu": true
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 1,
+      "phu": true
+    },
+    {
+      "id": "intellij",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "postman",
+      "muc": "ngay",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-6-1",
+    "tool-4-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

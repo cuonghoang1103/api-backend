@@ -26,6 +26,7 @@ import { cn, pickLang } from '@/lib/utils';
 import { Button } from '@/components/ui/Button';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import { ThuVienTaiLieu, type TepKhoa } from '@/components/courses/tai-lieu/TaiLieuKhoa';
+import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
 import { CHU_HOC_V2, giaiMa, type NgonNgu } from './chuHocV2';
 import { ThanhTrenHocV2 } from './ThanhTrenHocV2';
 import { MucLucHocV2 } from './MucLucHocV2';
@@ -361,6 +362,7 @@ export default function TrangHocV2({
   );
 
   const sections = useMemo(() => course.sections ?? [], [course.sections]);
+  const sectionsSoDo = useMemo(() => boBaiCongCu(sections), [sections]);
   // Chỗ đang dừng của từng bài cho thẻ "Bạn đang ở đây"; bài đang mở lấy giây thật của trình phát.
   const giayDangO = useCallback(
     (id: number) => {
@@ -371,10 +373,10 @@ export default function TrangHocV2({
   );
   const tenKhoa = giaiMa(pickLang(course.title, locale));
   const soBaiXong = useMemo(
-    () => flatLessons.filter((f) => isCompleted(f.lesson.id)).length,
+    () => flatLessons.filter((f) => !laBaiCongCu(f.lesson) && isCompleted(f.lesson.id)).length,
     [flatLessons, isCompleted],
   );
-  const tongBai = flatLessons.length || course.totalLessons || 0;
+  const tongBai = flatLessons.filter((f) => !laBaiCongCu(f.lesson)).length || course.totalLessons || 0;
 
   const yeuCauSoDo = useMemo(
     () =>
@@ -585,7 +587,7 @@ export default function TrangHocV2({
       {moSoDo && sections.length > 0 && (
         <SoDoKhoa
           slug={slug}
-          sections={sections}
+          sections={sectionsSoDo}
           xong={daXongBai}
           hienTai={currentLesson?.id ?? null}
           lang={nn}
@@ -616,6 +618,8 @@ export default function TrangHocV2({
         }}
         linkTai={(d) => coursesApi.downloadDocumentUrl(d.id)}
         laAdmin={Boolean(course.isAdmin)}
+        slugKhoa={slug}
+        locale={nn}
       />
 
       {/* Mobile bottom navigation bar */}
@@ -624,7 +628,7 @@ export default function TrangHocV2({
           slug={slug}
           h={h}
           daXong={isCompleted(currentLesson.id)}
-          xemThu={xemThu}
+          xemThu={xemThu || laBaiCongCu(currentLesson)}
           savingProgress={savingProgress}
           prevLesson={prevLesson}
           nextLesson={nextLesson}

@@ -36,6 +36,9 @@ import { coursesApi } from '@/lib/api';
 import { cn, pickLang, sanitizeHtml, stripInlineColors } from '@/lib/utils';
 import { isYouTubeUrl } from '@/lib/youtube-player';
 import { moTaTheoNgonNgu } from '@/lib/moTaBai';
+import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
+import BaiBoCongCu from '@/components/bo-cong-cu/BaiBoCongCu';
+import { DaiCongCu } from '@/components/bo-cong-cu/DaiCongCu';
 import ChoThanBai from '@/components/courses/hoc/ChoThanBai';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -254,6 +257,8 @@ export function NoiDungBaiV2({
   }
 
   const daXong = isCompleted(currentLesson.id);
+  const laCongCu = laBaiCongCu(currentLesson);
+  const baiCongCu = currentIndex === 0 ? flatLessons.find((f) => laBaiCongCu(f.lesson))?.lesson ?? null : null;
   const tenBai = giaiMa(pickLang(currentLesson.title, locale));
   const moTaBai = giaiMa(moTaTheoNgonNgu(currentLesson.description, locale)).trim();
 
@@ -361,6 +366,7 @@ export function NoiDungBaiV2({
   }
 
   const onKetThucVideo = () => {
+    if (laCongCu) return; // video chung của bài Bộ công cụ: đọc tiếp bên dưới, không nhảy bài
     if (!isCompleted(currentLesson.id)) void markComplete();
     if (nextLesson) {
       toast.info(h.chuyenBaiTiep);
@@ -476,6 +482,8 @@ export function NoiDungBaiV2({
 
         {moTaBai && <p className="mt-3 break-words text-ct-body-lg text-ct-text-2">{moTaBai}</p>}
       </header>
+
+      {baiCongCu && <DaiCongCu slug={slug} locale={nn} onMo={() => onChonBai(baiCongCu)} />}
 
       <ChoThanBai bai={currentLesson} locale={nn} onThuLai={() => onChonBai(currentLesson)} />
 
@@ -657,13 +665,13 @@ export function NoiDungBaiV2({
               />
             )}
 
-            <LuyenTapCodeLab
+            {!laCongCu && <LuyenTapCodeLab
               courseSlug={slug}
               lessonSlug={currentLesson.slug}
               lessonId={currentLesson.id}
               lessonTitle={tenBai}
               locale={locale}
-            />
+            />}
 
             {activeTrack === 'YT' && activeVideo?.url && (
               <div>
@@ -703,7 +711,7 @@ export function NoiDungBaiV2({
 
       {/* 6. Lesson text (no card, no heading). Bài dài có slide ⇒ thanh "Đi tới: Video · Slide · Bài đọc · Thực hành"
           + nút thu gọn slide (NhayPhanBai, 21/12/2026). */}
-      {currentLesson.content && (
+      {currentLesson.content && !laCongCu && (
         <NhayPhanBai
           noiDungRef={khungNoiDungRef}
           videoRef={khungVideoRef}
@@ -713,7 +721,8 @@ export function NoiDungBaiV2({
           coVideo={videoTracks.length > 0}
         />
       )}
-      {currentLesson.content && (
+      {currentLesson.content && (() => {
+        const thanBai = (
         <div
           id={noiDungId}
           ref={khungNoiDungRef}
@@ -726,7 +735,9 @@ export function NoiDungBaiV2({
             ),
           }}
         />
-      )}
+        );
+        return laCongCu ? <BaiBoCongCu slug={slug} locale={nn} tenKhoa={pickLang(course.title, locale)} duPhong={thanBai} /> : thanBai;
+      })()}
 
       {/* 7. Course project milestone + teaching notes */}
       {!xemThu && <div className="mt-8 empty:hidden">
@@ -893,7 +904,7 @@ export function NoiDungBaiV2({
       {course.sections && course.sections.length > 0 && (
         <div className="mt-12 [&>*]:mb-0">
           <CourseRoadmapPanel
-            sections={course.sections}
+            sections={boBaiCongCu(course.sections)}
             isCompleted={isCompleted}
             currentLessonId={currentLesson.id}
             overallProgress={overallProgress}
@@ -916,7 +927,7 @@ export function NoiDungBaiV2({
         onChonBai={onChonBai}
         onDanhDauXong={() => void markComplete()}
         nutPhu={currentLesson.lessonType === 'QUIZ'}
-        xemThu={xemThu}
+        xemThu={xemThu || laCongCu}
       />
     </article>
   );

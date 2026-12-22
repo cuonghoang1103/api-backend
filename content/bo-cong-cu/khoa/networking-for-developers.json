@@ -1,0 +1,64 @@
+{
+  "khoa": "networking-for-developers",
+  "ngayKiem": "2026-12-23",
+  "sau": "netdev-0-9-bat-dau-hoc-xong",
+  "caiDat": "netdev-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 12
+    },
+    {
+      "id": "curl",
+      "muc": "ngay",
+      "soBai": 75
+    },
+    {
+      "id": "wireshark",
+      "muc": "ngay",
+      "soBai": 13
+    },
+    {
+      "id": "packet-tracer",
+      "muc": "ngay",
+      "soBai": 5
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "netdev-0-2-go-dia-chi",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1",
+    "tool-4-1",
+    "tool-7-1",
+    "tool-15-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "Packet Tracer (NWC204)",
+        "en": "Packet Tracer (NWC204)"
+      },
+      "oDay": {
+        "vi": "curl, tcpdump và Wireshark trên mạng thật; Packet Tracer để dựng mạng giả",
+        "en": "curl, tcpdump and Wireshark on a real network; Packet Tracer to build a simulated one"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

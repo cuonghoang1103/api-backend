@@ -1,0 +1,21 @@
+{
+  "khoa": "nwc303-network-connectivity",
+  "ma": "NWC303",
+  "ngayKiem": "2026-12-23",
+  "sau": "nwc303-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "packet-tracer",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "wireshark",
+      "muc": "ngay",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1"
+  ]
+}

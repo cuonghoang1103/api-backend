@@ -82,7 +82,7 @@
   background: var(--lh-accent);
 }
 .sanhTen .h1 { margin: 2px 0 4px; }
-.sanhTen .khauHieu { color: rgba(255, 255, 255, 0.92); }
+.sanhTen .khauHieu { color: inherit; }
 .sanhLuoi { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; margin-top: 16px; }
 .theHuongDan { grid-column: 1 / -1; }
 /* ▶ Video hướng dẫn 30 giây (08/12/2026) — thẻ ở đầu sảnh + hộp xem. Hai theme đi theo token --lh-*. */

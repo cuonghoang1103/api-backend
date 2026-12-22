@@ -14842,7 +14842,7 @@
         {"t":1525.66,"vi":"Bạn tải lab9 starter ngay dưới video, tự làm C5 tới C9, cho tám test xanh rồi mới mở đáp án nhé."}
       ]
     },
-    "postgresql-pe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-04-pe1-phan-4-8db3283d.mp4","durationSec":395.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"99383cc7a526ef9dae850af24783a235423ab354","etag":"017f5dacebee372072f3de356f8c2067","kichThuoc":33502701,"giay":400,"goc":1795766886178,"noiDung":"72ce54b5ffe51466"},
+    "postgresql-pe1-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-04-pe1-phan-4-8db3283d.mp4","durationSec":395.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"99383cc7a526ef9d","etag":"017f5dacebee372072f3de356f8c2067","kichThuoc":33502701,"giay":400,"goc":1795766886178,"noiDung":"72ce54b5ffe51466"},
       "parts": [
         {"t":0,"den":108.06,"ten":"Phần 4: Câu 5 và nộp bài · Câu 5 — đề bắt gì"},
         {"t":108.06,"den":189.2,"ten":"Vắng mặt khác bằng không · Câu 5a — viết và chạy"},
@@ -14888,7 +14888,7 @@
         {"t":387.73,"vi":"Video sau là đề PE2: mười câu trên cơ sở dữ liệu CT Shop của các lab."}
       ]
     },
-    "postgresql-pe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-10-pe2-phan-6-fcc8b900.mp4","durationSec":541.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d0a07c4b4e9177c9b05f094025af5e3050893330","etag":"10fc088693ec56e8f267ca4c93451a0b","kichThuoc":50218247,"giay":547,"goc":1795773561774,"noiDung":"e7180021d827972d"},
+    "postgresql-pe2-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-10-pe2-phan-6-fcc8b900.mp4","durationSec":541.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d0a07c4b4e9177c9","etag":"10fc088693ec56e8f267ca4c93451a0b","kichThuoc":50218247,"giay":547,"goc":1795773561774,"noiDung":"e7180021d827972d"},
       "parts": [
         {"t":0,"den":115.26,"ten":"Phần 6: Câu 9 và câu 10 · Câu 9 — đề bắt gì"},
         {"t":115.26,"den":224.38,"ten":"Câu 9 — viết và chạy · Năm phép thử đọc từng dòng"},

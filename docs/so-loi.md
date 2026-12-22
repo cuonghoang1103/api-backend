@@ -5,6 +5,13 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Phỏng vấn — câu nói ngược hoàn toàn được "Phủ ý 85%", cao hơn hai câu đúng (WEB-24, WEB24DOTU2212)
+- **Triệu chứng:** phiên 53: "setTimeout chạy trước Promise… macrotask được ưu tiên hơn" ra 85%; hai câu đúng 62% và 42%. Đã sửa hai lần bằng thêm đồng nghĩa và luật bắt câu ngược, vẫn hỏng.
+- **Nguyên nhân:** `services/interview/scoring.ts` dò TỪ. Câu ngược và câu đúng dùng cùng một bộ từ, nên không bảng từ hay luật mẫu câu nào tách được hai câu đó. Con số được trưng ra như thể đo được đúng/sai.
+- **Cách sửa (commit cùng mục này):** không có AI chấm thì không còn số nào của máy: báo cáo, lịch sử, PDF, bản đọc, thẻ ôn chỉ có "Ý có nhắc tới" / "Ý chưa thấy", đáp án mẫu, và ô tự chấm (`components/interview/DoiChieuY.tsx`). API bỏ số của máy lúc ĐỌC (`kieuDiem.ts › boSoCuaMay`), CSDL giữ nguyên nên phiên cũ hiện theo cách mới. Thẻ ôn theo điểm tự chấm, máy không đè nữa. Thêm khái niệm min-heap = "đống nhỏ nhất".
+- **Ảnh hưởng:** `report.overallScore` vẫn trả số cũ vì app cũ hiện null thành 0. App iOS và desktop bản cũ còn thấy số tổng này tới khi cập nhật. Đường có AI chấm không đổi.
+- **Bài học:** vá lần thứ ba cùng một chỗ là dấu hiệu phép đo sai loại, không phải thiếu luật. Không đo được thì đừng in số.
+
 ### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
 - **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
 - **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.

@@ -17,6 +17,7 @@ import Markdown from '@/components/markdown/Markdown';
 import { interviewApi } from '@/lib/interview-api';
 import { makeT, type ILang } from '@/lib/interview-i18n';
 import type { SessionState, PublicTurn, SubmitAnswerResponse, IntegritySignals } from '@/types/interview';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 function fmtTime(ms: number): string {
   const s = Math.floor(ms / 1000);
@@ -24,6 +25,7 @@ function fmtTime(ms: number): string {
 }
 
 export default function InterviewRoomPage() {
+  useTieuDeTab('Phiên phỏng vấn', 'Interview session');
   const params = useParams();
   const router = useRouter();
   const sessionId = Number(params.id);

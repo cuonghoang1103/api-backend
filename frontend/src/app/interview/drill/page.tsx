@@ -14,6 +14,7 @@ import Markdown from '@/components/markdown/Markdown';
 import { useNgonNguKhu } from '@/lib/ngonNguChung';
 import { interviewApi } from '@/lib/interview-api';
 import type { DrillCard } from '@/types/interview';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const RATINGS = [
   { q: 1, vi: 'Quên', en: 'Forgot', cls: 'border-red-500/50 text-tone-red hover:bg-red-500/10' },
@@ -23,6 +24,7 @@ const RATINGS = [
 ];
 
 export default function InterviewDrillPage() {
+  useTieuDeTab('Ôn thẻ phỏng vấn', 'Interview review cards');
   // Share the module-wide language choice with the setup/history pages; default = site language.
   const [nnKhu, chonNnKhu] = useNgonNguKhu('interview:uiLang', (l) => l.toUpperCase());
   const lang: 'VI' | 'EN' = nnKhu === 'vi' ? 'VI' : 'EN';
@@ -51,7 +53,9 @@ export default function InterviewDrillPage() {
       const res = await interviewApi.gradeCard(card.cardId, { quality, answer: answer.trim() || undefined });
       const d = res.data.data;
       if (d.deterministic) {
-        toast.info(`${L('Phủ ý', 'Coverage')}: ${d.deterministic.score}%${d.deterministic.redFlagsHit.length ? L(' · có chỗ có vẻ nói ngược đáp án mẫu', ' · may contradict the model answer') : ''}`);
+        const thieu = d.deterministic.mustMiss;
+        const nguoc = d.deterministic.redFlagsHit.length ? L(' Có chỗ có thể ngược với đáp án mẫu.', ' Something may contradict the model answer.') : '';
+        if (thieu.length || nguoc) toast.info(`${thieu.length ? `${L('Ý chưa thấy trong câu của bạn', 'Ideas not found in your answer')}: ${thieu.join('; ')}.` : ''}${nguoc}`);
       }
       setDone((n) => n + 1);
       // advance
@@ -110,7 +114,7 @@ export default function InterviewDrillPage() {
                   value={answer}
                   onChange={(e) => setAnswer(e.target.value)}
                   rows={5}
-                  placeholder={L('(Tuỳ chọn) Trả lời nhanh rồi bấm Hiện đáp án — nếu có, máy sẽ chấm khách quan.', '(Optional) Answer quickly then reveal — if you do, the grader scores it objectively.')}
+                  placeholder={L('(Tuỳ chọn) Trả lời nhanh rồi bấm Hiện đáp án. Máy sẽ chỉ ra ý chưa thấy, bạn tự chấm.', '(Optional) Answer quickly, then reveal. The machine lists ideas it did not find; you score yourself.')}
                   className="w-full rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 text-text-primary font-mono text-sm focus:outline-none focus:border-amber-500/60 resize-y mb-3"
                 />
                 <button onClick={() => setRevealed(true)} className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-amber-500 text-slate-950 font-semibold">

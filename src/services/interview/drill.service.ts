@@ -9,8 +9,9 @@
  */
 import { prisma } from '../../config/database.js';
 import { ForbiddenError, NotFoundError } from '../../middleware/errorHandler.js';
-import { scheduleSm2, masteryFromState, qualityFromGrade } from '../srs/sm2.js';
+import { scheduleSm2, masteryFromState } from '../srs/sm2.js';
 import { deterministicScore, withLanguagePairs, type RubricCriterion } from './scoring.js';
+import { chiDoTu, daTuCham } from './kieuDiem.js';
 import type { InterviewMasteryLevel } from '@prisma/client';
 
 const DRILL_LIMIT = (() => {
@@ -35,11 +36,16 @@ export async function createReviewCardsForSession(userId: number, sessionId: num
   for (const t of turns) {
     const q = t.question;
     if (!q?.conceptId) continue;
-    const det = t.deterministicScore as { score?: number; redFlagsHit?: string[] } | null;
+    const det = t.deterministicScore as { score?: number; redFlagsHit?: string[]; mustMiss?: string[] } | null;
     if (!det) continue;
     const score = det.score ?? 100;
-    const redFlag = (det.redFlagsHit?.length ?? 0) > 0;
-    if (score >= 70 && !redFlag) continue; // only weak / red-flag concepts
+    // Câu chỉ được dò từ: tin điểm tự chấm; chưa tự chấm thì lấy "còn ý chính chưa thấy" làm lý do ôn, không lấy % (WEB-24).
+    const doTu = chiDoTu(t);
+    const redFlag = !doTu && (det.redFlagsHit?.length ?? 0) > 0;
+    const canOn = !doTu ? score < 70 || redFlag
+      : daTuCham(t.selfScore, false) ? ((t.selfScore as { score?: number }).score ?? 0) < 70
+        : (det.mustMiss?.length ?? 0) + (det.redFlagsHit?.length ?? 0) > 0;
+    if (!canOn) continue; // only weak / red-flag concepts
 
     const existing = await prisma.interviewReviewCard.findUnique({
       where: { uk_interview_reviewcard_user_concept: { userId, conceptId: q.conceptId } },
@@ -118,10 +124,9 @@ export async function getDrill(userId: number, opts: { lang?: 'VI' | 'EN'; limit
 }
 
 /**
- * Grade a card. If `answer` is supplied, the objective deterministic score
- * drives the SM-2 quality (and a red flag resets the interval); otherwise the
- * user's self-rated `quality` (0-5) is used. Returns the deterministic result
- * (if any) so the client can show coverage, plus the new schedule.
+ * Grade a card by the user's self-rated `quality` (0-5). If `answer` is supplied, the word
+ * finder also lists which ideas of the model answer were mentioned — information only: it
+ * cannot tell right from wrong, so it never overrides the rating (WEB-24).
  */
 export async function gradeCard(
   userId: number,
@@ -134,8 +139,7 @@ export async function gradeCard(
 
   const answer = typeof body.answer === 'string' ? body.answer : '';
   let det = null;
-  let redFlagHit = false;
-  let quality = Math.max(0, Math.min(5, Number(body.quality) || 0));
+  const quality = Math.max(0, Math.min(5, Number(body.quality) || 0));
 
   if (answer.trim() && card.questionId) {
     const q = await prisma.interviewQuestion.findUnique({ where: { id: card.questionId } });
@@ -145,15 +149,12 @@ export async function gradeCard(
         { mustMention: q.mustMention, shouldMention: q.shouldMention, redFlags: q.redFlags, synonyms: withLanguagePairs(q.synonyms, [q.mustMention, q.mustMentionEn], [q.shouldMention, q.shouldMentionEn]) },
         { redFlagPenalty: redFlagPenalty() },
       );
-      redFlagHit = det.redFlagsHit.length > 0;
-      quality = qualityFromGrade(det.score, redFlagHit); // objective overrides self-rating
     }
   }
 
   const sched = scheduleSm2(
     { easeFactor: card.easeFactor, repetitions: card.repetitions, intervalDays: card.intervalDays, lapses: card.lapses },
     quality,
-    { resetOnRedFlag: redFlagHit },
   );
   const masteryLevel = masteryFromState(sched) as InterviewMasteryLevel;
 

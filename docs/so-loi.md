@@ -7,6 +7,48 @@
 
 
 
+### 23/12/2026 — Dây chuyền video — máy L4 bị Colab thu giữa lúc đang chạy (L4THU2312)
+- **Triệu chứng:** 04:22 và 04:44 mất phiên GPU, mỗi lần bỏ 11 việc giọng và 3 tập đang dựng.
+- **Nguyên nhân:** chưa chứng minh. Nghi do từ 02:41 mọi lệnh đi đường tệp, nhân Jupyter im lặng nên Colab coi máy là rỗi dù GPU chạy 100%.
+- **Cách sửa:** chương trình quản việc (`tho-lenh3.py`) chạy tiền cảnh trong một ô, tự sinh việc đọc và dựng, in tiến độ thật; lưu các câu đã đọc về máy nhà mỗi phút để giao lại không phải đọc từ đầu. Máy thuê 04:46 sống trên 80 phút.
+- **Ảnh hưởng:** mất khoảng 40 phút công của L4, không hỏng tập nào.
+- **Bài học:** đổi cách giao việc cho máy thuê thì theo dõi luôn thời gian sống của máy, không chỉ tốc độ.
+
+### 23/12/2026 — Dây chuyền video — máy nhà hết RAM vì ba tập có video nhúng dựng cùng lúc (RAMNHA2312)
+- **Triệu chứng:** 04:13 hệ thống giết llama-server và coredns của một cụm kind; 04:18 tải lên 239, swap đầy.
+- **Nguyên nhân:** thêm làn dựng thứ ba, cả ba nhận tập `ctw-*` có video nhúng; Remotion mặc định dùng tới nửa RAM làm bộ đệm khung; sau đó còn chạy tsc chồng lên.
+- **Cách sửa:** còn 2 làn, mỗi làn `MemoryMax=7G`, `MemorySwapMax=0`; `--offthreadvideo-cache-size-in-bytes` 1 GB (`LAM_BAI_VID_CACHE`). Đỉnh mỗi làn sau sửa 5,9 GB.
+- **Ảnh hưởng:** dịch vụ khác trên máy nhà gián đoạn khoảng 1 phút; ba tập dựng lại từ đầu, không bản hỏng nào lên web.
+- **Bài học:** thêm làn thì đặt trần RAM trước, và thử bằng tập nặng nhất chứ không phải tập trung bình.
+
+### 23/12/2026 — Dây chuyền video — dựng chậm 60–100 phút mỗi tập, tăng số tab không nhanh hơn (DUNGCHAM2312)
+- **Triệu chứng:** 3, 6 hay 12 tab đều mất khoảng 80 giây cho 900 khung; ổ đĩa bị ghi 300–800 MB/s.
+- **Nguyên nhân:** nghẽn ở một trình duyệt; Chrome để bộ nhớ dùng chung của từng khung trong `TMPDIR` trên ổ đĩa.
+- **Cách sửa:** nhiều tập song song, mỗi tập 4 tab; `TMPDIR` ở `/dev/shm`. Từ 1,7 lên 5–6 tập/giờ.
+- **Ảnh hưởng:** không ảnh hưởng chất lượng video.
+- **Bài học:** đo từng nút thắt trước khi thêm luồng.
+
+### 23/12/2026 — Dây chuyền video — tập đọc xong nằm chờ tới 45 phút mới được dựng (DANGKY2312)
+- **Triệu chứng:** 02:45–03:30 có 9 tập đạt giọng mà không vào hàng dựng.
+- **Nguyên nhân:** `sau-giong.sh` chờ `dang-ky.mts` quét khoảng 5.500 kịch bản, trong khi bước dựng không cần kết quả đó.
+- **Cách sửa:** thả vào hàng ngay, `dang-ky` chạy nền một lượt sau.
+- **Ảnh hưởng:** chỉ chậm.
+- **Bài học:** đặt việc nặng không ai chờ ra khỏi đường chính.
+
+### 23/12/2026 — Cửa kiểm kịch bản — lỗi kiểu của tập mã `mma-d1-7`, `wdp-d4-3` lọt qua (LOCTSC2312)
+- **Triệu chứng:** 5 tập đã dựng vẫn còn lỗi tsc: mma-d3-3, mma-d3-7, mma-dieu-kien, wdp-d6-2, wdp-d6-3.
+- **Nguyên nhân:** biểu thức lọc trong `cong-agl.sh`, `cong-tsc-xa.sh` chỉ nhận mã dạng số-số.
+- **Cách sửa:** lấy mã theo tên thư mục `src/bai/<mã>/`; sửa kiểu cả 5 tập; thêm `tsconfig.jp.json`.
+- **Ảnh hưởng:** xem khung hình wdp-d6-2 thì đúng, bốn tập kia chỉ sai khai kiểu; không dựng lại.
+- **Bài học:** bộ lọc không khớp thì phải báo, đừng coi là đạt.
+
+### 23/12/2026 — Bước sau giọng — tập kẹt vì máy nghe chép số bằng chữ số (CHEPSO2312)
+- **Triệu chứng:** "mười bốn phẩy sáu phần trăm" bị chấm 0,79 vì máy nghe ghi "14,6%", cả tập nằm ở "cần soát".
+- **Nguyên nhân:** so chuỗi ký tự, không so giá trị.
+- **Cách sửa:** `so_khop.py` bung số ra mọi cách đọc đúng giá trị rồi so từng từ hai chiều, kể cả đơn vị; khác một từ là vẫn phải soát. Có phép thử, câu được tha ghi ở `tha-so.log`.
+- **Ảnh hưởng:** khoảng 1/4 số câu bị giữ gần đây thuộc loại này.
+- **Bài học:** nới một cửa kiểm thì nới theo điều kiện chứng minh được, kèm ca sai phải bị chặn.
+
 ### 23/12/2026 — Code Lab OSG202 — ba đề để lọt bài sai, có một lỗi bảo mật (LOTOSG2312)
 - **Triệu chứng:** bộ lọc gói tin không so địa chỉ đích vẫn đạt; bài chia việc xoay vòng cho pool vẫn đạt; tra tên dừng ở 7 hoặc 9 liên kết vẫn đạt.
 - **Nguyên nhân:** ca kiểm trong `osg202-slide-osg9-2`, `osg202-cs3-on`, `osg202-slide-osg11-1` không ca nào để riêng điều kiện đó quyết định kết quả; người viết chỉ thử các bài sai tự nghĩ ra.

@@ -12,6 +12,7 @@ import { DongHoRuiRo, DongViec, Khung, Nut, The, ThanhTienDo, cx } from './ui';
 import { ChiTietViec, thongBao } from './ChiTietViec';
 import { SoanKeHoach, TaoKy, ThemMon } from './ThietLap';
 import { LichHoc } from './LichHoc';
+import NutTiengNen from '@/components/tieng-nen/NutTiengNen';
 
 function BieuDo({ diem }: { diem: Array<{ ngay: string; tyLe: number }> }) {
   if (diem.length < 2) return <p className="text-xs text-text-muted">Biểu đồ sẽ có sau vài ngày (mỗi sáng 7h hệ thống chụp lại một lần).</p>;
@@ -61,7 +62,8 @@ export default function TrangHocTap() {
           <h1 className="font-heading text-2xl font-black text-text-primary sm:text-3xl">🎯 Huấn luyện học kỳ</h1>
           <p className="text-sm text-text-muted">{tq.hocKy.ten} · Tuần <b className="text-text-primary">{tq.tuan}</b>/{tq.hocKy.soTuan} · thi FE tuần {tq.hocKy.tuanThi}</p>
         </div>
-        <div className="flex gap-2">
+        <div className="flex flex-wrap gap-2">
+          <NutTiengNen lang="vi" nhan className="inline-flex min-h-[40px] items-center gap-2 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] px-3.5 text-sm font-medium text-text-primary hover:bg-[var(--bg-surface-hover)]" />
           <Nut kieu="phu" onClick={() => setThemMon(true)}><Plus size={14} /> Thêm môn</Nut>
         </div>
       </div>

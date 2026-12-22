@@ -64,6 +64,7 @@ import AuthBoot from '@/components/providers/AuthBoot'
 import GacHoiDanhGia from '@/components/gopY/GacHoiDanhGia'
 import BaoHoatDong from '@/components/providers/BaoHoatDong'
 import MusicAudioController from '@/components/music/MusicAudioController'
+import ChoTiengNen from '@/components/tieng-nen/ChoTiengNen'
 import MusicHistoryRecorder from '@/components/music/MusicHistoryRecorder'
 import LocaleWrapper from '@/components/providers/LocaleWrapper'
 import ClientOnly from '@/components/providers/ClientOnly'
@@ -442,6 +443,7 @@ export default function RootLayout({
               <MusicHistoryRecorder />
               <GlobalMusicPlayer />
               <ListenTogetherSync />
+              <ChoTiengNen />
               <LoiMoiDoiKhang />
               <FloatingAIAssistant />
               <ProExpiryReminder />

@@ -93,11 +93,16 @@ function tachHai(s: string): KhaiNiem | null {
 const boNhay = (s: string) => s.replace(/`/g, '');
 
 const CO_DAU = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
+/** Chữ Việt vốn không có dấu và không trùng từ tiếng Anh nào ("read_only + tmpfs cho /tmp"). Bộ kiểm: scripts/chu-viet-khong-dau.mjs. */
+export const VIET_KHONG_DAU = new Set('ai sai khi cho theo xem hai trong ghi giao xong xoay nhanh nhau quay trang tranh trung ngay khung khoa nghe nghi trao thay thua chung danh canh kho sau qua ra chia hay gom'.split(' '));
 /** Câu viết bằng tiếng Việt (tên người, địa danh, chữ trích trong ngoặc kép hay trong mã thì không tính). */
 export function laTiengViet(s: string): boolean {
   const tu = s.replace(/`[^`]*`/g, ' ').replace(/["“«'‘][^"”»'’]*["”»'’]/g, ' ').match(/\p{L}+/gu) ?? [];
   const viet = tu.filter((w) => CO_DAU.test(w)).length;
-  return viet > 0 && viet / tu.length >= 0.3 && (viet > 1 || tu.length <= 3);
+  if (viet > 0 && viet / tu.length >= 0.3 && (viet > 1 || tu.length <= 3)) return true;
+  // Chữ đầu câu viết hoa vẫn tính ("Theo dõi…"); viết hoa giữa câu là tên riêng ("Trang").
+  const khongDau = tu.filter((w, i) => VIET_KHONG_DAU.has(i ? w : w.toLowerCase())).length;
+  return khongDau > 0 && (khongDau > 1 || viet > 0 || tu.length <= 12);
 }
 /** Bài tiếng Anh hay chua nghĩa Việt trong ngoặc cho người học: "closure (bao đóng)". Bản xem trước tiếng Anh bỏ phần đó. */
 const boChuaViet = (s: string) => s.replace(/`[^`]*`|\s*\((?=\p{Ll})[^()`]*\)/gu, (m) => (m[0] !== '`' && laTiengViet(m) ? '' : m));
@@ -113,10 +118,11 @@ function chiTiengAnh(r: KetQuaRut): KetQuaRut {
     cauHoi: r.cauHoi && !v(g(r.cauHoi)) ? g(r.cauHoi) : null,
     lienTuong: r.lienTuong && !v(g(r.lienTuong.chu)) ? { ten: v(r.lienTuong.ten) ? '' : g(r.lienTuong.ten), chu: g(r.lienTuong.chu) } : null,
     namDuoc: r.namDuoc.map(g).filter((x) => !v(x)),
-    khaiNiem: r.khaiNiem.map((k) => ({ ten: g(k.ten), nghia: g(k.nghia) })).filter((k) => k.ten && k.nghia && !v(k.ten) && !v(k.nghia)),
+    // "Trung toàn — roughly mid-thigh up": giữ vế tiếng Anh.
+    khaiNiem: r.khaiNiem.map((k) => { const n = g(k.nghia); const i = n.indexOf(' — '); return { ten: g(k.ten), nghia: i > 0 && v(n.slice(0, i)) && !v(n.slice(i + 3)) ? hoaDau(n.slice(i + 3)) : n }; }).filter((k) => k.ten && k.nghia && !v(k.ten) && !v(k.nghia)),
     thucHanh: r.thucHanh && (de.length || dat) ? { phut: r.thucHanh.phut, de, dat } : null,
     // Tên bài của web chỉ ghi tiếng Việt ("Middleware: helmet và CORS"): một chữ thường có dấu là đủ biết.
-    nguon: r.nguon.filter((n) => !(n.trong && (n.ten.match(/\p{L}+/gu) ?? []).some((w) => /^\p{Ll}/u.test(w) && CO_DAU.test(w)))).map((n) => ({ ...n, ten: v(n.ten) ? mien(n.url) : g(n.ten), deLam: v(n.deLam) ? '' : g(n.deLam) })),
+    nguon: r.nguon.filter((n) => !(n.trong && (n.ten.match(/\p{L}+/gu) ?? []).some((w) => /^\p{Ll}/u.test(w) && (CO_DAU.test(w) || VIET_KHONG_DAU.has(w))))).map((n) => ({ ...n, ten: v(n.ten) ? mien(n.url) : g(n.ten), deLam: v(n.deLam) ? '' : g(n.deLam) })),
     chuyenThat: r.chuyenThat.map((c) => ({ ...c, ten: g(c.ten), chu: g(c.chu) })).filter((c) => !v(c.ten) && !v(c.chu)),
     // Lệnh mà chương trình in ra tiếng Việt thì bỏ; bài soạn tay có bản dịch kèm dòng gốc.
     lenh: r.lenh.filter((l) => !v(l.ketQua.join(' ')) && !v(l.lenh)).map((l) => ({ ...l, ten: v(l.ten) ? '' : g(l.ten), giaiThich: v(l.giaiThich) ? '' : g(l.giaiThich) })),

@@ -44,7 +44,7 @@ export default function TrangGiaoTrinhClient({ slug, bai, banDau, ngonBanDau }: 
           <p className={s.phu}>{phu}</p>
           {d.coNoiDung && !d.dangSoan
             ? <GiaoTrinh bai={d} ngon={ngonD} daDangNhap={dangNhap} duongVe={`/courses/${slug}/giao-trinh/${bai}`} />
-            : <p>{d.moTa}</p>}
+            : d.moTa && <p>{d.moTa}</p>}
           <p className={s.cuoi}><Link href={vaoHoc}>{en ? 'Open the full lesson' : 'Vào học bài đầy đủ'}</Link></p>
         </>}
         {!d && hong && <p role="alert">{ngon === 'en' ? 'This lesson could not be loaded. Try again in a moment.' : 'Chưa tải được bài này. Bạn thử lại sau một lát.'}</p>}

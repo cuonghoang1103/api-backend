@@ -16,7 +16,7 @@ import { LA_SHELL, tenShiki, toMauKhoi } from '../toMau/toMauKhoi.js';
 import { chonCauHoi, type CauQuiz } from './cauHoi.js';
 import { NHAY_THAT } from './dom.js';
 import { COT_RUT, COT_SOAN, type BaiSoan, type CauHoiBai, type HinhBai, type Khoi, type ManhNghia, type Phan, type TepSoan } from './kieu.js';
-import { noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
+import { laTiengViet, noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
 
 const J = (v: unknown) => (v == null ? Prisma.DbNull : (v as Prisma.InputJsonValue));
 export const bamSoanCua = (v: unknown) => createHash('sha1').update(JSON.stringify(v)).digest('hex');
@@ -392,8 +392,11 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
     nenHocTruoc: (vi?.nenHocTruoc ?? []).map((i) => lienQuan.get(i)).filter(Boolean), dungLaiO: (vi?.dungLaiO ?? []).map((i) => lienQuan.get(i)).filter(Boolean),
     baiSau: ke ? { slug: ke.slug, so: soCuaBai(pickLang(ke.title, 'vi'), pickLang(l.section.title, 'vi'), viTri + 1), ten: pickLang(ke.title, ngon) } : null,
   };
-  if (!h) return { ...goc, coNoiDung: false, ngonNgu: ngon, moTa: pickLang(l.description ?? '', ngon) };
+  // Mô tả bài trong kho hầu hết chỉ có tiếng Việt: người đọc bản tiếng Anh thà không thấy còn hơn thấy lẫn.
+  const moTa0 = pickLang(l.description ?? '', ngon);
+  const moTa = ngon === 'en' && laTiengViet(moTa0) ? '' : moTa0;
+  if (!h) return { ...goc, coNoiDung: false, ngonNgu: ngon, moTa };
 
-  return { ...goc, coNoiDung: true, moTa: pickLang(l.description ?? '', ngon), ...(await dungNoiDung(h, xem)) };
+  return { ...goc, coNoiDung: true, moTa, ...(await dungNoiDung(h, xem)) };
 }
 export type GiaoTrinhRa = Awaited<ReturnType<typeof docGiaoTrinh>>;

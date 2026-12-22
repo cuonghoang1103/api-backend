@@ -16,6 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { parseFragment, serialize } from 'parse5';
+import { chuVietLot, CO_DAU, coDauViet, giongHet } from './chu-viet-khong-dau.mjs';
 
 const giaiMa = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;|&apos;/g, "'").replace(/&nbsp;/g, ' ').replace(/&hellip;/g, '…').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).replace(/&amp;/g, '&');
 /** Chữ của bài theo từng dòng; thẻ khối tính là xuống dòng. */
@@ -30,7 +31,7 @@ export function motNgon(html, ngon) {
   di(cay);
   return serialize(cay);
 }
-export const CO_DAU = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
+export { CO_DAU };
 /** Khung của phần soạn, bỏ hết chữ: hai thứ tiếng phải ra cùng một khung. */
 export function khung(d) {
   const di = (o, k) => (Array.isArray(o) ? o.map((x) => di(x, k)) : o && typeof o === 'object' ? Object.fromEntries(Object.entries(o).filter(([a]) => a !== 'dichTu' && a !== 'gioiThieu').sort(([a], [b]) => (a < b ? -1 : 1)).map(([a, v]) => [a, di(v, a)])) : typeof o !== 'string' || ['kieu', 'id', 'tu', 'den', 'sac', 'v', 'url', 'loai', 'ma'].includes(k) ? o : o.trim() ? '…' : '');
@@ -61,6 +62,9 @@ export function namTrong(cau, dong) {
 }
 const soTrong = (s) => [...String(s).matchAll(/(?<![\p{L}\d.,])\d+(?:[.,]\d+)*/gu)].map((m) => m[0].replace(/[.,]$/, '')).filter((x) => Number(x) > 3 || /[.,]/.test(x));
 const chuMau = (m) => (typeof m === 'string' ? m : m.map((x) => x.t).join(''));
+
+/** Khoá kỹ thuật và mã nguồn: không phải chữ cho người đọc. */
+const KHONG_HIEN = new Set(['dichTu', 'suyTu', 'hien', 'id', 'tu', 'den', 'kieu', 'v', 'url', 'sac', 'sacKetQua', 'ma', 'loai']);
 
 export function kiemBai(d, html, ngon = null) {
   const loi = [];
@@ -125,10 +129,12 @@ export function kiemBai(d, html, ngon = null) {
   // Tiêu đề và nhãn hiện ra là chữ trơn: dấu ngược sẽ lòi nguyên hình.
   for (const m of JSON.stringify([d.moXe, d.moPhong, d.lenh]).matchAll(/"(?:tieuDe|nhan|phu)":"([^"]*`[^"]*)"/g)) loi.push(`tiêu đề có dấu ngược: ${m[1]}`);
   if (/—/.test(JSON.stringify([d.moXe?.tieuDe, d.moPhong?.tieuDe, d.lenh?.tieuDe]))) loi.push('tiêu đề phần có dấu gạch dài');
-  const chuHien = (o, k) => (Array.isArray(o) ? o.flatMap((x) => chuHien(x, k)) : o && typeof o === 'object' ? Object.entries(o).flatMap(([a, v]) => (['dichTu', 'suyTu'].includes(a) ? [] : chuHien(v, a))) : typeof o === 'string' ? [[k, o]] : []);
+  const chuHien = (o, k) => (Array.isArray(o) ? o.flatMap((x) => chuHien(x, k)) : o && typeof o === 'object' ? Object.entries(o).flatMap(([a, v]) => (KHONG_HIEN.has(a) || v === 'duoc' || v === 'hong' ? [] : chuHien(v, a))) : typeof o === 'string' ? [[k, o]] : []);
   for (const [k, s] of chuHien(d)) {
     if (!['lenh', 'hien', 'dong', 'mau', 'ketQua', 't'].includes(k)) for (const x of loiChu(s)) loi.push(`${x} ở ${k}: ${s.slice(0, 80)}`);
-    if (ngon === 'en' && CO_DAU.test(s)) loi.push(`còn chữ Việt trong bản tiếng Anh, ${k}: ${s.slice(0, 80)}`);
+    const lot = ngon === 'en' && k !== 'lenh' ? chuVietLot(s, { ma: ['dong', 'mau', 'ketQua', 't'].includes(k) && s.length > 24 }) : [];
+    if (lot.length) loi.push(`chữ Việt không dấu trong bản tiếng Anh, ${k}: ${lot.join(' ')} — "${s.slice(0, 80)}"`);
+    if (ngon === 'en' && coDauViet(s)) loi.push(`còn chữ Việt trong bản tiếng Anh, ${k}: ${s.slice(0, 80)}`);
   }
   return loi;
 }
@@ -138,6 +144,7 @@ export function kiemHaiNgon(b, html) {
   for (const n of ['vi', 'en']) {
     if (!b[n]) loi.push(`[${n}] thiếu bản này`); else loi.push(...kiemBai(b[n], html, n).map((x) => `[${n}] ${x}`));
   }
+  for (const x of giongHet(b.vi, b.en, [...KHONG_HIEN])) if (x.nghi && !/^(?:duoc|hong)$/.test(x.chu) && !/\.lenh$/.test(x.duong)) loi.push(`quên dịch ${x.duong}: "${x.chu}"`);
   if (b.vi && b.en && khung(b.vi) !== khung(b.en)) loi.push('hai thứ tiếng khác khung (số khối, số bước, đáp án đúng hoặc màu)');
   return loi;
 }

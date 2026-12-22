@@ -16,7 +16,7 @@ const AO_DIA: Ao = {
   nhanVe: 'Về bàn đĩa',
   nhanNgay: 'Cả ngày',
   tenNgay: tenDia,
-  Bia: ({ course, day }) => <span className={s.biaTo}><BiaDia i={day.n - 1} {...tenDia(course, day)} /></span>,
+  Bia: ({ course, day }) => { const t = tenDia(course, day); return <span className={s.biaTo}><BiaDia i={day.n - 1} ten={t.ten} lang={t.lang} /></span>; },
   TrangTri: () => <span className={s.diaNho} />,
   luyen: cachLuyen,
   KhungLuyen: LuyenDia,

@@ -2,7 +2,7 @@
 .ban {
   --w: min(100cqw, 1480px);
   position: relative; isolation: isolate; overflow: hidden; min-height: 760px; container-type: inline-size; padding-bottom: 40px;
-  background: radial-gradient(1100px 800px at 22% 60px, rgba(255, 214, 160, 0.3), transparent 70%), radial-gradient(1300px 900px at 90% 100%, rgba(10, 4, 2, 0.45), transparent), #3a2114 url(./anh/ban.webp) 50% 0/1300px 1300px;
+  background: #dcbd92;
   color: #1c1310; font-family: var(--phong-dia, 'Arial Narrow', Arial, sans-serif); font-size: 16px; line-height: 1.4;
 }
 /* Khung con của container: cqw chỉ tính được từ con trở vào nên --w khai lại ở con trực tiếp. */
@@ -39,7 +39,9 @@
 .ghi li span { flex: 1; min-width: 0; }
 .ghi li small { font-size: 0.92em; font-weight: 700; white-space: nowrap; }
 .ghi .tay { margin-top: 12px; font-size: clamp(18px, 1.5cqw, 22px); transform: rotate(-1.4deg); }
-.ghiCu { margin-top: 6px; font-size: 14px; }
+.ghiNghia { margin: -7px 0 10px; font-size: 18px; font-weight: 700; line-height: 1.25; }
+/* chữ đặt trên mặt bàn: luôn có mảnh giấy đục phía sau, cảnh nền nào cũng đọc được */
+.chongDuoi p, .bangs h2, .bang small, .khac, .chan > p { background: #f6ecdf; color: #2b1708; border-radius: 2px; box-shadow: 1px 2px 4px rgba(12, 5, 2, 0.32); }
 .tach { position: absolute; width: calc(var(--w) * 0.22); left: calc(var(--w) * 0.86); top: calc(var(--w) * -0.03); }
 .but { position: absolute; width: calc(var(--w) * 0.22); left: calc(var(--w) * 0.6); top: calc(var(--w) * 0.44); transform: rotate(-24deg); }
 
@@ -90,8 +92,8 @@
 .vach small { font-size: 14px; font-weight: 600; white-space: nowrap; }
 .trai { --la: clamp(170px, 21cqw, 300px); position: relative; height: calc(var(--la) * 1.34); margin-top: 14px; touch-action: pan-y; cursor: grab; }
 .la { position: absolute; left: 50%; top: 44px; width: var(--la); margin-left: calc(var(--la) / -2); transition: transform 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.05); }
-.chongDuoi { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 0 12px; color: #ffe8cc; text-align: center; }
-.chongDuoi p { min-width: 220px; min-height: 48px; font-size: 16px; line-height: 1.35; }
+.chongDuoi { display: flex; justify-content: center; align-items: center; gap: 18px; padding: 0 12px; text-align: center; }
+.chongDuoi p { min-width: 220px; min-height: 48px; padding: 7px 16px; font-size: 16px; line-height: 1.35; }
 .chongDuoi b, .chongDuoi p span { display: block; }
 .chongDuoi b { font-size: 18px; font-weight: 800; }
 
@@ -112,13 +114,14 @@
 .lich li button:hover { background: rgba(255, 216, 58, 0.55); }
 .lich li span { flex: 0 0 92px; font-weight: 700; }
 .lich li b { flex: 1; min-width: 0; font-weight: 800; }
+.lich li em { display: block; font-size: 15px; font-stretch: 90%; font-style: normal; font-weight: 600; line-height: 1.25; }
 .lich li small { font-size: 15px; font-weight: 700; }
-.lich li[data-xong] b { text-decoration: line-through; }
+.lich li[data-xong] b > span { text-decoration: line-through; }
 .gap { display: block; min-height: 44px; font-weight: 800; text-decoration: underline; text-underline-offset: 4px; }
 .lich .tay { margin-top: 10px; font-size: 22px; }
 .nho { font-size: 15px; }
-.bangs { flex: 1.3 1 440px; min-width: 0; color: #ffe8cc; }
-.bangs h2 { font-size: 30px; font-weight: 900; font-stretch: 88%; }
+.bangs { flex: 1.3 1 440px; min-width: 0; }
+.bangs h2 { width: fit-content; padding: 4px 16px; font-size: 30px; font-weight: 900; font-stretch: 88%; }
 .bangs > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(clamp(150px, 16cqw, 230px), 1fr)); gap: 14px 8px; margin-top: 10px; }
 .bang { display: block; text-align: center; transition: transform 0.25s; }
 .bang:hover { transform: translateY(-5px); }
@@ -126,17 +129,17 @@
 .vo img { position: absolute; inset: 0; width: 100%; height: 100%; }
 .vo i { position: absolute; left: 17%; right: 17%; top: 22%; height: 3.4cqw; }
 .vo b { position: absolute; left: 17%; right: 17%; top: 27.5%; height: 14%; display: grid; place-items: center; font-size: clamp(14px, 8cqw, 19px); font-weight: 800; font-stretch: 84%; line-height: 1; white-space: nowrap; }
-.bang small { display: block; margin-top: -4px; padding: 0 6px; font-size: 15px; line-height: 1.3; color: #ffe8cc; }
-.khac { list-style: none; margin: 22px 0 0; padding: 0; }
-.khac :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; text-align: left; font-size: 17px; font-weight: 700; color: #ffe8cc; text-decoration: underline; text-underline-offset: 4px; }
+.bang small { display: block; width: fit-content; max-width: 100%; margin: 2px auto 0; padding: 3px 9px 4px; font-size: 15px; line-height: 1.3; }
+.khac { list-style: none; width: fit-content; max-width: 100%; margin: 22px 0 0; padding: 8px 18px; }
+.khac :is(a, button) { display: inline-flex; align-items: center; min-height: 44px; text-align: left; font-size: 17px; font-weight: 700; text-decoration: underline; text-underline-offset: 4px; }
 .chan { position: relative; z-index: 41; width: var(--w); margin: 0 auto; padding: 10px clamp(14px, 3cqw, 46px) 20px; }
 .chan > div { width: fit-content; max-width: 100%; padding: 12px 14px; background: var(--lh-surface); color: var(--lh-ink); }
-.chan > p { margin-top: 14px; font-size: 13.5px; color: #ffe8cc; }
+.chan > p { width: fit-content; max-width: 100%; margin-top: 14px; padding: 4px 10px; font-size: 13.5px; }
 
 .toi { display: none; position: absolute; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(60cqw 640px at 36% 300px, #ffdeb0, #dfbb91 60%, #d8b48c); }
 :global(html.theme-dark) .toi { display: block; }
 :global(html.theme-dark) .do { background: linear-gradient(180deg, #a82a10, #96210b 18%, #96210b 80%, #701505); }
-:global(html.theme-dark) .ban { background: linear-gradient(rgba(12, 5, 2, 0.5), rgba(12, 5, 2, 0.5)), #1f110a url(./anh/ban.webp) 50% 0/1300px 1300px; }
+
 
 @container (max-width: 480px) {
   .nutTren { gap: 8px; padding: 12px 10px 0; }

@@ -1,18 +1,13 @@
 /** Tên in trên bìa đĩa và hoạ tiết của bìa. Chỉ là nhãn trang trí: tên bài thật luôn nằm ở tờ ghi cạnh đĩa. */
 import type { Course } from '@/components/sach-hoc/course';
 import type { Day } from '@/components/sach-hoc/types';
+import { TEN_NGAY } from './tenNgay';
 
-/** Tập 1: tên ngắn tiếng Anh theo điểm chính của từng ngày. Tập khác chưa đặt thì suy từ tên bài đầu tiên. */
-const TAP_1 = [
-  'Simple Present', 'Keywords', 'Pronouns', 'Yes or No', 'Countable Nouns', 'My Opinion', 'Adjectives & Adverbs', 'Free Time',
-  'Past & Present', 'Habits', 'Collocation', 'Not Given', 'Modal Verbs', 'Both Views', 'Passive Voice',
-];
-export function tenDia(course: Course, day: Day): { ten: string; lang?: string } {
-  const t = course.stage === 'sach1' ? TAP_1[day.n - 1] : undefined;
-  if (t) return { ten: t, lang: 'en' };
+/** Tên tiếng Anh trên bìa và nghĩa tiếng Việt đi kèm. Ngày chưa đặt tên (thêm sau này) thì lấy từ tên bài đầu tiên. */
+export function tenDia(course: Course, day: Day): { ten: string; lang?: string; nghia?: string } {
+  const t = TEN_NGAY[course.stage]?.[day.n - 1];
+  if (t) return { ten: t[0], lang: 'en', nghia: t[1] };
   const goc = (day.title ?? day.lessons[0]?.title ?? '').replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1');
-  const anh = goc.match(/\(([A-Za-z][A-Za-z &'’/-]{3,28})\)/)?.[1];
-  if (anh) return { ten: anh, lang: 'en' };
   return { ten: goc.split(/\s*[:—(,]\s*/)[0] || course.dayName(day.n) };
 }
 

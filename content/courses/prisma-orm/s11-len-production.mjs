@@ -883,10 +883,12 @@ ${G11_4}
 </div>
 
 <h3>The seed: <code>upsert</code>, and nothing else</h3>
-<pre><code class="language-typescript"><span class="tok-comment">// package.json — this is where Prisma looks</span>
-"prisma": {
-  "seed": "tsx prisma/seed.ts"
-}</code></pre>
+<pre><code class="language-typescript"><span class="tok-comment">// prisma.config.ts — this is where Prisma looks</span>
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { seed: 'tsx prisma/seed.ts' },
+});</code></pre>
+<p>Older projects keep the command in <code>package.json</code> under <code>"prisma": { "seed": … }</code>. Prisma 6.19.3 still runs it and prints a deprecation warning. Prisma 7.10.1 does not: <code>prisma db seed</code> says “No seed command configured” and exits with code 0, so a pipeline stays green while the table stays empty. Prisma 7 also no longer seeds after <code>migrate reset</code>; run the seed yourself.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// ❌ Runs once. The second run is a P2002 or a duplicate row.</span>
 await prisma.category.create({ data: { slug: 'databases', name: 'Cơ sở dữ liệu' } });
 
@@ -1048,10 +1050,12 @@ xong: 190000 hàng lần này · còn null: 0</div>
 </div>
 
 <h3>Seed: <code>upsert</code>, và không gì khác</h3>
-<pre><code class="language-typescript"><span class="tok-comment">// package.json — đây là chỗ Prisma tìm</span>
-"prisma": {
-  "seed": "tsx prisma/seed.ts"
-}</code></pre>
+<pre><code class="language-typescript"><span class="tok-comment">// prisma.config.ts — đây là chỗ Prisma tìm</span>
+export default defineConfig({
+  schema: 'prisma/schema.prisma',
+  migrations: { seed: 'tsx prisma/seed.ts' },
+});</code></pre>
+<p>Dự án cũ để lệnh này trong <code>package.json</code>, ở <code>"prisma": { "seed": … }</code>. Prisma 6.19.3 vẫn chạy và in cảnh báo sắp bỏ. Prisma 7.10.1 thì không: <code>prisma db seed</code> ghi “No seed command configured” rồi thoát với mã 0, nên pipeline vẫn xanh trong khi bảng vẫn trống. Prisma 7 cũng không còn tự seed sau <code>migrate reset</code>, bạn phải tự chạy.</p>
 <pre><code class="language-typescript"><span class="tok-comment">// ❌ Chạy được MỘT lần. Lần hai là P2002 hoặc một hàng trùng.</span>
 await prisma.category.create({ data: { slug: 'databases', name: 'Cơ sở dữ liệu' } });
 

@@ -86,6 +86,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'software-development-project': { mau: 'do', ngay: '23/12/2026', ghiChu: '66/66 bài giảng có video giọng mới' },
   'spring-boot': { mau: 'do', ngay: '23/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
+  'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
   'testing': { mau: 'do', ngay: '23/12/2026', ghiChu: '68/68 bài giảng có video giọng mới' },
 });
 

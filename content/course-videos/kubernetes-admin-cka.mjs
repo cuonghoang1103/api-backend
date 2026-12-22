@@ -74,6 +74,7 @@ export default {
     'cka-10-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-06-lab-so-tay-go-loi-moc-10-9bed6e44.mp4' }, defaultVideoTrack: 'VI'},
     'cka-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-04-lab-ho-so-mo-rong-6b052e3b.mp4' }, defaultVideoTrack: 'VI'},
     'cka-12-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/12-thi-cka-va-phong-van/12-05-lab-ea22544d.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-10-3-control-plane-hong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-03-control-plane-hong-d5f47f89.mp4' }, defaultVideoTrack: 'VI' },
+    'cka-10-3-control-plane-hong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-03-control-plane-hong-d5f47f89.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-4-5-dien-tap': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/04-etcd/04-05-dien-tap-28f412c3.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

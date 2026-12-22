@@ -17,7 +17,9 @@ export default {
     'dso-0-8-bat-dau-tai-day': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/00-bat-dau-tai-day/00-01-bat-dau-tai-day-92d40957.mp4' }, defaultVideoTrack: 'VI'},
     'dso-1-2-ban-do': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-va-ban-do/01-02-ban-do-cong-a1474a82.mp4' }, defaultVideoTrack: 'VI'},
     'dso-2-1-neu-da-hoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-trong-duong-ong/02-01-bi-mat-song-o-dau-eb8e4ff1.mp4' }, defaultVideoTrack: 'VI'},
-    'dso-0-2-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/00-mo-dau-devsecops/00-04-lab-mo-hinh-de-doa-4c4bb413.mp4' }, defaultVideoTrack: 'VI' },
-    'dso-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/01-cong-bao-mat-trong-sdlc/01-05-lab-dung-cong-chi-chan-loi-moi-0462cde5.mp4' }, defaultVideoTrack: 'VI' },
+    'dso-0-2-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/00-mo-dau-devsecops/00-04-lab-mo-hinh-de-doa-4c4bb413.mp4' }, defaultVideoTrack: 'VI'},
+    'dso-1-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/01-cong-bao-mat-trong-sdlc/01-05-lab-dung-cong-chi-chan-loi-moi-0462cde5.mp4' }, defaultVideoTrack: 'VI'},
+    'dso-1-1-sdlc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/01-vong-doi-va-duong-ong/01-01-sdl-ssdf-samm-5bdad098.mp4' }, defaultVideoTrack: 'VI' },
+    'dso-9-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/devsecops/09-chinh-sach-va-tuan-thu/09-04-lab-may-soat-ve-b5d98c1f.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

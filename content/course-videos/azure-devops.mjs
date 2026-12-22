@@ -61,6 +61,7 @@ export default {
     'azd-8-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/08-azure-boards-repos-truy-vet/08-05-lab-soat-bang-viec-chinh-sach-truy-vet-ba56175e.mp4' }, defaultVideoTrack: 'VI'},
     'azd-10-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/10-iac-tren-azure/10-04-lab-soat-xoa-dung-lai-iac-d8809adc.mp4' }, defaultVideoTrack: 'VI'},
     'azd-11-4-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/11-chung-chi-phong-van-ho-so/11-04-lab-soat-ho-so-resource-group-83e6807d.mp4' }, defaultVideoTrack: 'VI'},
-    'azd-7-3-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-van-hanh/07-03-canh-bao-action-group-runbook-d0fda1de.mp4' }, defaultVideoTrack: 'VI' },
+    'azd-7-3-canh-bao': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/07-giam-sat-va-van-hanh/07-03-canh-bao-action-group-runbook-d0fda1de.mp4' }, defaultVideoTrack: 'VI'},
+    'azd-2-3-managed-identity': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/azure-devops/02-danh-tinh-va-phan-quyen/02-03-managed-identity-3c2ca03a.mp4' }, defaultVideoTrack: 'VI' },
   },
 };

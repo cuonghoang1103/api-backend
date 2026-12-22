@@ -37,20 +37,39 @@ html.theme-dark,
 
 /* Kết quả terminal nhiều dòng: trước 22/12/2026 thiếu dòng này nên cả log dồn thành một đoạn văn (sổ lỗi OUTDONG2212). */
 .rich-content .out { white-space: pre-wrap; overflow-wrap: anywhere; }
-.rich-content .out.khoi-code { position: relative; padding-right: 5.5rem; }
-.rich-content .out .khoi-code-thanh { position: absolute; top: 6px; right: 6px; white-space: nowrap; }
+/* Phiên terminal: thanh nhãn (Terminal, mongosh, SQL…) + nút chép như khối mã. */
+.rich-content .out.khoi-code { position: relative; padding-top: 2.75rem; }
+.rich-content .out .khoi-code-thanh {
+  position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+  padding: 0.25rem 0.6rem 0.25rem 1.1rem; border-bottom: 1px solid color-mix(in srgb, currentColor 14%, transparent); white-space: nowrap;
+}
+.rich-content .out .khoi-code-ngonngu { font-size: 0.72rem; line-height: 1.4; letter-spacing: 0.04em; color: var(--mau-phu); user-select: none; }
 .rich-content .out .khoi-code-chep {
+  margin-left: auto;
   font: 500 0.75rem/1rem var(--font-jetbrains-mono), 'JetBrains Mono', monospace;
   padding: 0.3rem 0.6rem;
   border-radius: 6px;
-  border: 1px solid var(--border-color, #d6d8e2);
-  background: var(--bg-surface, transparent);
+  border: 1px solid color-mix(in srgb, currentColor 22%, transparent);
+  background: transparent;
   color: inherit;
   cursor: pointer;
 }
-@media (max-width: 480px) {
-  .rich-content .out.khoi-code { padding-right: 1.1rem; padding-top: 2.6rem; }
+
+/* LỆNH người gõ khác KẾT QUẢ máy in ra: dải nền, vạch trái, chữ đậm hơn. Dấu nhắc mờ và không chép theo. */
+.rich-content .mau-dl {
+  display: block; margin: 0 -0.5rem; padding: 0.1rem 0.5rem 0.1rem calc(0.5rem - 3px);
+  border-left: 3px solid var(--mau-lenh); border-radius: 0 6px 6px 0;
+  background: color-mix(in srgb, var(--mau-lenh) 9%, transparent); color: var(--text-primary); font-weight: 500;
 }
+.rich-content pre .mau-dl { color: #eceef4; }
+/* Phiên gõ lệnh trong khối mã: xuống dòng như .out, không thì khung lệnh cụt giữa chừng trên điện thoại. */
+.rich-content pre.mau-xong[class*=' vo-'] { white-space: pre-wrap; overflow-wrap: anywhere; }
+.rich-content pre.mau-xong[class*=' vo-'] code { white-space: inherit; }
+.rich-content .mau-dl:not(:first-child) { margin-top: 0.35rem; }
+.rich-content .mau-dl:not(:last-child) { margin-bottom: 0.35rem; }
+.mau-nhac { user-select: none; -webkit-user-select: none; font-weight: 400; }
+/* Lệnh một dòng quá dài: xuống dòng ở ; && | khi hiển thị. Chữ của lệnh không đổi, chép ra vẫn là một dòng. */
+.mau-xuong::after { content: '\A\00a0\00a0'; white-space: pre; }
 
 .rich-content .mau-chu-giai { display: flex; flex-wrap: wrap; gap: 2px 14px; margin: 0.45rem 0 1.15rem; line-height: 1.5; }
 .rich-content .mau-chu-giai span { font-size: 0.8125rem; }

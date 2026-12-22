@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Script nhập nhạc — chạy `--ghi` trên web thật báo "Không tìm thấy tài khoản quản trị", không nhập bài nào (NHAPNHAC2312)
+- **Triệu chứng:** lượt chạy thử (không ghi) báo 56/56 bài ổn, tới lượt `--ghi` thì dừng ngay, chưa ghi gì.
+- **Nguyên nhân:** `scripts/nhac-nhap-nguon-mo.mjs:23` chỉ tìm vai trò `ROLE_ADMIN`, còn web thật dùng `ADMIN`. Lượt chạy thử bỏ qua bước tìm tài khoản nên không lộ.
+- **Cách sửa:** tìm cả `ADMIN` lẫn `ROLE_ADMIN` như `cron.service.ts`, `gopY.service.ts`.
+- **Ảnh hưởng:** không mất dữ liệu; 56 bài lùi sang sau lượt chín.
+- **Bài học:** lượt chạy thử phải đi qua mọi bước chuẩn bị của lượt thật, chỉ bỏ đúng lệnh ghi.
+
 ### 23/12/2026 — App desktop + Web — "Luyện phỏng vấn" không mở được trong app, "Bảng học" không sáng mục menu (TUYENPV2312)
 - **Triệu chứng:** hai test đỏ sẵn trên main. Trong app, `/code-lab/phong-van` bị đọc thành bộ đề tên "phong-van" nên báo không có. Trên web, mở `/bang-hoc` thì menu Học không gạch chân.
 - **Nguyên nhân:** trang thêm ở web nhưng quên bảng tuyến `dinhTuyenWeb.ts` và `MENU_PREFIXES` (`navLabels.ts`). Test đã bắt đúng mà không nằm trong `npm test` nên không ai thấy.

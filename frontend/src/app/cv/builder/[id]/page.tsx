@@ -16,6 +16,7 @@ import CvPreview from '@/components/cv/CvPreview';
 import type { CvDocumentDetail, CvProfile, CvLintResult } from '@/types/cv';
 import { vungNgay, useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { dichSoat } from '@/app/cv/dichSoat';
 
 const inputCls = 'rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2 py-1.5 text-sm text-[var(--text-primary)]';
 const TEMPLATES = [{ v: 'ats', l: 'ATS-Optimized' }, { v: 'technical', l: 'Technical' }, { v: 'vietnam', l: 'Vietnamese' }, { v: 'senior', l: 'Senior' }];
@@ -144,7 +145,7 @@ export default function CvBuilderPage() {
           <section className="mt-4 rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
             <div className="flex items-center gap-3"><span className="text-2xl font-semibold tabular-nums">{lint.score}</span><span className="text-sm text-[var(--text-secondary)]">/100 · {lint.band}</span></div>
             <div className="mt-1 text-xs text-[var(--text-secondary)]">{lint.counts.items} {dn('mục ·', lint.counts.items)} {lint.counts.strongBullets} {dn('bullet mạnh ·', lint.counts.strongBullets)} {lint.counts.weakBullets} {dn('yếu')}</div>
-            {lint.issues.length > 0 && <ul className="mt-2 space-y-1 text-sm">{lint.issues.slice(0, 6).map((i, k) => <li key={k} className="text-[var(--text-secondary)]">• {i.problem}</li>)}</ul>}
+            {lint.issues.length > 0 && <ul className="mt-2 space-y-1 text-sm">{lint.issues.slice(0, 6).map((i, k) => <li key={k} className="text-[var(--text-secondary)]">• {dichSoat(i.problem)}</li>)}</ul>}
           </section>
         )}
 

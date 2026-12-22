@@ -18,6 +18,7 @@ import { cvApi } from '@/lib/cv-api';
 import type { CvLintResult, CvSeverity, CvCritiqueResult } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { dichSoat } from '@/app/cv/dichSoat';
 
 const MARKETS = [
   { value: 'VN', get label() { return dn('Việt Nam'); } },
@@ -264,8 +265,8 @@ export default function CvReviewPage() {
                   <ul className="mt-3 space-y-3">
                     {list.map((i, idx) => (
                       <li key={idx} className="border-l-2 border-[var(--border-color)] pl-3">
-                        <div className="text-sm">{i.problem}</div>
-                        {i.suggestedFix && <div className="mt-0.5 text-xs text-[var(--text-secondary)]">→ {i.suggestedFix}</div>}
+                        <div className="text-sm">{dichSoat(i.problem)}</div>
+                        {i.suggestedFix && <div className="mt-0.5 text-xs text-[var(--text-secondary)]">→ {dichSoat(i.suggestedFix)}</div>}
                       </li>
                     ))}
                   </ul>
@@ -293,13 +294,13 @@ export default function CvReviewPage() {
               <section className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-card)] p-5">
                 <div className="flex items-center gap-2 text-sm font-semibold text-emerald-500"><CheckCircle2 className="h-4 w-4" /> {dn('Đang làm tốt')}</div>
                 <ul className="mt-2 space-y-1">
-                  {res.strengths.map((s, i) => <li key={i} className="text-sm text-[var(--text-secondary)]">• {s}</li>)}
+                  {res.strengths.map((s, i) => <li key={i} className="text-sm text-[var(--text-secondary)]">• {dichSoat(s)}</li>)}
                 </ul>
               </section>
             )}
 
             <p className="pb-4 text-xs text-[var(--text-secondary)]">
-              {dn('Quy ước')} {res.market === 'VN' ? dn('Việt Nam') : dn('quốc tế')} {dn('· cấp')} {res.level}. {res.conventionNotes.level}
+              {dn('Quy ước')} {res.market === 'VN' ? dn('Việt Nam') : dn('quốc tế')} {dn('· cấp')} {res.level}. {dichSoat(res.conventionNotes.level)}
             </p>
 
             <div className="flex gap-2 pb-8">

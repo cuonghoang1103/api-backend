@@ -51,14 +51,23 @@ export interface ParsedDraft {
 export interface ConfidenceFlag { field: string; reason: string }
 
 // ─── Section-header dictionary (bilingual) ─────────────────────────────────
+// ⚠️ `\b` của JS chỉ biết chữ ASCII: sau "ữ", "ệ", "ỉ" không có ranh giới từ ⇒ "Ngôn ngữ", "Công nghệ", "Chứng chỉ" từng
+// không bao giờ khớp (WEB-50). Các mục đó dùng HET: hết dòng, hoặc nối bằng "&", "và", "/" với một tên mục khác.
+const HET = '\\s*(?:(?:&|/|,|và|-)\\s*\\p{L}[\\p{L}\\s]{0,24})?\\s*:?\\s*$';
+const dongMuc = (ten: string) => new RegExp(`^(?:${ten})${HET}`, 'iu');
 const SECTION_PATTERNS: { key: SectionKey; re: RegExp }[] = [
+  { key: 'skills', re: dongMuc('ngôn ngữ lập trình|ngôn ngữ & công cụ|công nghệ(?: sử dụng| thành thạo)?|công cụ(?: & công nghệ)?') },
+  { key: 'languages', re: dongMuc('ngoại ngữ|ngôn ngữ|trình độ ngoại ngữ|năng lực ngoại ngữ|khả năng ngôn ngữ') },
+  { key: 'certifications', re: dongMuc('chứng chỉ|bằng cấp|chứng chỉ (?:chuyên môn|quốc tế|ngoại ngữ)|khoá học|khóa học') },
+  { key: 'experience', re: dongMuc('quá trình (?:làm việc|công tác)|lịch sử làm việc|hoạt động ngoại khoá|hoạt động ngoại khóa|hoạt động') },
+  { key: 'education', re: dongMuc('quá trình (?:học tập|đào tạo)|đào tạo|trình độ học vấn') },
   { key: 'summary', re: /^(summary|profile|professional summary|objective|about( me)?|giới thiệu|tóm tắt|mục tiêu)\b/i },
-  { key: 'experience', re: /^(work )?(experience|employment|work history|professional experience|kinh nghiệm( làm việc)?)\b/i },
+  { key: 'experience', re: /^(work )?(experience|employment|work history|professional experience|kinh nghiệm( làm việc)?)(?![\p{L}])/iu },
   { key: 'projects', re: /^(projects?|personal projects?|dự án|sản phẩm)\b/i },
   { key: 'education', re: /^(education|academic|học vấn|học vấn & bằng cấp|trình độ học vấn)\b/i },
-  { key: 'skills', re: /^(skills?|technical skills?|tech(nologies)?|kỹ năng|kỹ năng chuyên môn|công nghệ)\b/i },
-  { key: 'languages', re: /^(languages?|ngoại ngữ|ngôn ngữ)\b/i },
-  { key: 'certifications', re: /^(certifications?|certificates?|licenses?|chứng chỉ|chứng nhận)\b/i },
+  { key: 'skills', re: /^(skills?|technical skills?|tech(nologies)?|kỹ năng|kỹ năng chuyên môn)\b/i },
+  { key: 'languages', re: /^(languages?)\b/i },
+  { key: 'certifications', re: /^(certifications?|certificates?|licenses?|chứng nhận)\b/i },
   { key: 'awards', re: /^(awards?|honou?rs?|achievements?|giải thưởng|thành tích)\b/i },
 ];
 type SectionKey = 'summary' | 'experience' | 'projects' | 'education' | 'skills' | 'languages' | 'certifications' | 'awards';
@@ -69,6 +78,40 @@ const URL_RE = /\b((?:https?:\/\/)?(?:www\.)?[a-z0-9-]+\.[a-z]{2,}(?:\/[^\s,]*)?
 const BULLET_RE = /^\s*[-•·*▪◦‣–]\s+/;
 // A date range like "2021 - Present", "03/2020 – 2022", "Jan 2019 - Dec 2021"
 const DATE_RANGE_RE = /((?:19|20)\d{2}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec|thg|tháng)[a-z]*\.?\s*(?:19|20)?\d{2,4}|\d{1,2}\/\d{4})\s*(?:[-–—to→]+|đến)\s*((?:present|now|current|hiện tại|nay)|(?:19|20)\d{2}|\d{1,2}\/\d{4}|(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.?\s*(?:19|20)?\d{2,4})/i;
+
+/** 34 tỉnh/thành sau 07/2025, tên cũ vẫn hay gặp trong CV, và vài thành phố lớn. So không phân biệt hoa thường. */
+const NOI = ('hà nội|hồ chí minh|tp\\.? ?hcm|tphcm|hcmc|sài gòn|đà nẵng|hải phòng|cần thơ|huế|thừa thiên huế|an giang|bắc ninh|bắc giang|cà mau|cao bằng|đắk lắk|đắk nông|'
+  + 'điện biên|đồng nai|đồng tháp|gia lai|hà tĩnh|hưng yên|khánh hoà|khánh hòa|nha trang|lai châu|lâm đồng|đà lạt|lạng sơn|lào cai|yên bái|nghệ an|vinh|ninh bình|nam định|hà nam|phú thọ|'
+  + 'vĩnh phúc|hoà bình|hòa bình|quảng ngãi|quảng nam|quảng ninh|hạ long|quảng trị|quảng bình|sơn la|tây ninh|long an|thái nguyên|bắc kạn|thanh hoá|thanh hóa|tuyên quang|hà giang|vĩnh long|'
+  + 'bến tre|trà vinh|tiền giang|bình dương|thủ dầu một|bình phước|bình định|quy nhơn|phú yên|ninh thuận|bình thuận|phan thiết|bà rịa|vũng tàu|kiên giang|phú quốc|hậu giang|sóc trăng|bạc liêu|'
+  + 'hải dương|thái bình|kon tum|hoà lạc|hòa lạc|ha ?noi|ho chi minh(?: city)?|saigon|da ?nang|hai phong|can tho|hue|nha trang');
+const NOI_RE = new RegExp(`(?<![\\p{L}])(?:${NOI})(?![\\p{L}])`, 'iu');
+/** Đoạn chỉ gồm địa danh, kèm quận/huyện, quốc gia, "Remote"/"Hybrid" — không phải tên công ty có chữ "Hà Nội". */
+const CHI_LA_NOI = new RegExp(`^(?:(?:tp|tp\\.|thành phố|tỉnh)\\s*)?(?:${NOI})(?:\\s*,?\\s*(?:việt nam|vietnam|vn))?(?:\\s*[(-]?\\s*(?:remote|hybrid|onsite)\\)?)?$`, 'iu');
+
+/** Địa điểm trong khối đầu CV: có nhãn ("Địa chỉ: …") thì lấy nguyên, không thì đoạn có địa danh giữa các dấu ngăn. */
+function timDiaDiem(dongDau: string[]): string | null {
+  for (const l of dongDau) {
+    const m = /(?:địa chỉ|địa điểm|nơi ở|address|location)\s*:\s*([^|•·;]{2,100})/iu.exec(l);
+    if (m) return m[1].trim();
+  }
+  for (const l of dongDau) for (const doan of l.split(/\s*[|•·;]\s*|\s+[-–—]\s+/)) {
+    const d = doan.trim();
+    if (d.length <= 80 && NOI_RE.test(d) && !/@|https?:|\d{4,}/.test(d) && !/^(?:đại học|trường|công ty|university)/iu.test(d)) {
+      const phan = d.split(/\s*,\s*/).filter((x) => !PHONE_RE.test(x));
+      const i = phan.findIndex((x) => NOI_RE.test(x));
+      return phan.slice(Math.max(0, i - 2)).join(', ').replace(/^(?:sđt|email|điện thoại)\s*:?/iu, '').trim();
+    }
+  }
+  return null;
+}
+
+/** Sau khi bỏ ngày / GPA khỏi dòng: dọn ngoặc rỗng, "từ tháng" cụt và dấu ngăn thừa. */
+const donDong = (s: string) => s
+  .replace(/[([{]\s*(?:từ|tháng|từ tháng)?\s*[,;|–—-]?\s*[)\]}]/giu, ' ')
+  .replace(/\s+(?:từ tháng|từ|tháng)\s*$/iu, '')
+  .replace(/\s+([,;)])/g, '$1').replace(/([,;|])(?:\s*[,;|])+/g, '$1').replace(/\s{2,}/g, ' ')
+  .replace(/^[\s|,;–—-]+|[\s|,;–—-]+$/g, '').trim();
 
 function normalizeMonth(raw: string): string | null {
   const s = raw.trim().toLowerCase();
@@ -87,7 +130,7 @@ function normalizeMonth(raw: string): string | null {
  */
 export function parseRawText(text: string): { draft: ParsedDraft; confidenceFlags: ConfidenceFlag[] } {
   const flags: ConfidenceFlag[] = [];
-  const rawLines = text.replace(/\r/g, '').split('\n');
+  const rawLines = text.normalize('NFC').replace(/\r/g, '').split('\n'); // PDF hay trả chữ Việt dạng tổ hợp
   const lines = rawLines.map((l) => l.replace(/\t/g, ' ').trimEnd());
 
   const draft: ParsedDraft = {
@@ -140,6 +183,9 @@ export function parseRawText(text: string): { draft: ParsedDraft; confidenceFlag
 
   // ── Split into sections by header lines ──
   const sections = splitSections(lines);
+  const dauMuc = lines.findIndex((l) => laTieuDeMuc(l));
+  draft.contact.location = timDiaDiem(lines.slice(0, dauMuc >= 0 ? dauMuc : 12).filter((l, i, ds) => l.trim() && l.trim() !== draft.contact.fullName && ds.indexOf(l) === i));
+  if (draft.contact.headline && (draft.contact.headline === draft.contact.location || CHI_LA_NOI.test(draft.contact.headline) || PHONE_RE.test(draft.contact.headline))) draft.contact.headline = null;
   if (!sections.some((s) => s.key === 'experience' || s.key === 'projects')) {
     flags.push({ field: 'experience', reason: 'Không nhận ra mục kinh nghiệm/dự án — có thể cần chỉnh tay' });
   }
@@ -185,22 +231,24 @@ function ensureHttp(u: string): string {
   return /^https?:\/\//i.test(u) ? u : `https://${u}`;
 }
 
+/** Dòng này có phải tiêu đề mục không, và là mục nào. */
+function laTieuDeMuc(line: string): SectionKey | null {
+  const t = line.trim();
+  if (!t || t.length > 40) return null;
+  // A header never carries content after a colon — "Languages: TypeScript,
+  // Python" is a SKILLS body line, not a LANGUAGES section header.
+  const colon = t.indexOf(':');
+  if (colon >= 0 && t.slice(colon + 1).trim()) return null;
+  // Header heuristic: short line, matches a known section word, few words.
+  for (const p of SECTION_PATTERNS) if (p.re.test(t)) return p.key;
+  return null;
+}
+
 function splitSections(lines: string[]): { key: SectionKey | 'header'; lines: string[] }[] {
   const out: { key: SectionKey | 'header'; lines: string[] }[] = [];
   let current: { key: SectionKey | 'header'; lines: string[] } = { key: 'header', lines: [] };
-  const isHeader = (line: string): SectionKey | null => {
-    const t = line.trim();
-    if (!t || t.length > 40) return null;
-    // A header never carries content after a colon — "Languages: TypeScript,
-    // Python" is a SKILLS body line, not a LANGUAGES section header.
-    const colon = t.indexOf(':');
-    if (colon >= 0 && t.slice(colon + 1).trim()) return null;
-    // Header heuristic: short line, matches a known section word, few words.
-    for (const p of SECTION_PATTERNS) if (p.re.test(t)) return p.key;
-    return null;
-  };
   for (const line of lines) {
-    const key = isHeader(line);
+    const key = laTieuDeMuc(line);
     if (key) {
       if (current.lines.length || current.key !== 'header') out.push(current);
       current = { key, lines: [] };
@@ -232,7 +280,7 @@ function parseItems(body: string[], kind: CvItemKind, flags: ConfidenceFlag[]): 
       continue;
     }
     // A standalone GPA line belongs to the current item, not a new one.
-    const gpaOnly = line.match(/^gpa[:\s]*([0-9.]+(?:\s*\/\s*[0-9.]+)?)\s*$/i);
+    const gpaOnly = line.match(/^(?:gpa|điểm(?: trung bình| tb)?)[:\s]*([0-9.,]+(?:\s*\/\s*[0-9.,]+)?)\s*$/iu);
     if (gpaOnly && cur) { cur.gpa = gpaOnly[1].replace(/\s/g, ''); continue; }
     // Header line for a new item.
     push();
@@ -244,16 +292,20 @@ function parseItems(body: string[], kind: CvItemKind, flags: ConfidenceFlag[]): 
       cur.endDate = end;
       cur.isCurrent = /present|now|current|hiện tại|nay/i.test(dm[2]);
       // Strip the date from the title, split remaining "Title — Org" / "Title, Org".
-      cur.title = line.replace(dm[0], '').replace(/[|,–—-]\s*$/, '').trim() || line;
+      cur.title = donDong(line.replace(dm[0], '')) || line;
     }
+    // GPA trên dòng học vấn có ô riêng ⇒ lấy ra khỏi tên trường (trước đây hiện hai lần).
+    const gpaTrong = kind === 'EDUCATION' ? cur.title.match(/[(\s,|–—-]*(?:gpa|điểm(?: trung bình| tb)?)[:\s]*([0-9]+(?:[.,][0-9]+)?(?:\s*\/\s*[0-9]+(?:[.,][0-9]+)?)?)\)?/iu) : null;
+    if (gpaTrong) { cur.gpa = gpaTrong[1].replace(/\s/g, ''); cur.title = donDong(cur.title.replace(gpaTrong[0], ' ')) || cur.title; }
     const parts = cur.title.split(/\s+(?:[-–—|@]|at|tại)\s+/i);
     if (parts.length >= 2) {
       cur.title = parts[0].trim();
       cur.organization = parts.slice(1).join(' ').trim();
     }
-    if (kind === 'EDUCATION') {
-      const gpa = line.match(/gpa[:\s]*([0-9.]+(?:\s*\/\s*[0-9.]+)?)/i);
-      if (gpa) cur.gpa = gpa[1].replace(/\s/g, '');
+    // "Công ty Ví Dụ, Hà Nội" ⇒ địa điểm là của mục này, không phải của tên công ty.
+    for (const o of ['organization', 'title'] as const) {
+      const m = cur.location ? null : /^(.+?)\s*(?:[,|]|\()\s*([^,|()]+)\)?$/u.exec(cur[o] ?? '');
+      if (m && CHI_LA_NOI.test(m[2].trim())) { cur[o] = m[1].trim(); cur.location = m[2].trim(); }
     }
   }
   push();
@@ -278,7 +330,9 @@ function parseSkills(body: string[]): DraftSkill[] {
 
 function parseLanguages(body: string[]): ParsedDraft['languageSkills'] {
   const out: ParsedDraft['languageSkills'] = [];
-  for (const raw of body) {
+  // "Tiếng Việt (bản ngữ), Tiếng Anh (B2)" trên một dòng: tách ở dấu ngăn đứng ngay trước tên một ngôn ngữ khác.
+  const tach = body.flatMap((l) => l.split(/\s*[,;|•]\s*(?=(?:tiếng\s|english|japanese|chinese|korean|french|german|vietnamese))/iu));
+  for (const raw of tach) {
     const line = raw.replace(BULLET_RE, '').trim();
     if (!line) continue;
     const cert = line.match(/\b(IELTS|TOEIC|TOEFL|JLPT|HSK)\b[:\s]*([0-9.]+|N[1-5])?/i);

@@ -232,11 +232,11 @@ function ContactSection({ profile, onSaved }: { profile: CvProfile; onSaved: () 
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <Field label={dn('Họ và tên')}><input className={inputCls} value={f.fullName} onChange={set('fullName')} placeholder="Nguyen Van A" /></Field>
-        <Field label={dn('Chức danh')}><input className={inputCls} value={f.headline} onChange={set('headline')} placeholder="Backend Engineer" /></Field>
+        <Field label={dn('Họ và tên')}><input className={inputCls} value={f.fullName} onChange={set('fullName')} placeholder={dn('Nguyễn Văn A')} /></Field>
+        <Field label={dn('Chức danh')}><input className={inputCls} value={f.headline} onChange={set('headline')} placeholder={dn('Lập trình viên Backend')} /></Field>
         <Field label="Email"><input className={inputCls} value={f.email} onChange={set('email')} placeholder="you@email.com" /></Field>
         <Field label={dn('Số điện thoại')}><input className={inputCls} value={f.phone} onChange={set('phone')} placeholder="+84…" /></Field>
-        <Field label={dn('Địa điểm')}><input className={inputCls} value={f.location} onChange={set('location')} placeholder="Ho Chi Minh City" /></Field>
+        <Field label={dn('Địa điểm')}><input className={inputCls} value={f.location} onChange={set('location')} placeholder={dn('TP. Hồ Chí Minh')} /></Field>
         <Field label={dn('Ngày sinh (chỉ CV thị trường VN)')}><input type="date" className={inputCls} value={f.dateOfBirth} onChange={set('dateOfBirth')} /></Field>
         <Field label="GitHub"><input className={inputCls} value={f.github} onChange={set('github')} placeholder="https://github.com/…" /></Field>
         <Field label="LinkedIn"><input className={inputCls} value={f.linkedin} onChange={set('linkedin')} placeholder="https://linkedin.com/in/…" /></Field>
@@ -247,7 +247,7 @@ function ContactSection({ profile, onSaved }: { profile: CvProfile; onSaved: () 
       <div className="mt-4">
         <Field label={dn('Tóm tắt (professional summary)')}>
           <textarea className={`${inputCls} min-h-[90px] resize-y`} value={f.summary} onChange={set('summary')}
-            placeholder="2–3 sentences: who you are, your strengths, the role you want. No fluff." />
+            placeholder={dn('2–3 câu: bạn là ai, mạnh về gì, muốn vị trí nào. Đừng viết sáo rỗng.')} />
         </Field>
       </div>
 
@@ -610,13 +610,13 @@ function Bullets({ item, onChanged }: { item: CvItem; onChanged: () => Promise<v
           value={text}
           onChange={(e) => setText(e.target.value)}
           onKeyDown={(e) => { if (e.key === 'Enter') add(); }}
-          placeholder="Add an achievement — start with a strong verb (built, migrated, reduced…)"
+          placeholder={dn('Thêm một thành tích, bắt đầu bằng động từ mạnh (xây dựng, tối ưu, rút ngắn…)')}
         />
         <input
           className={`${inputCls} text-xs`}
           value={facts}
           onChange={(e) => setFacts(e.target.value)}
-          placeholder="(optional) Raw facts / numbers you remember — anchors for future AI rewrites"
+          placeholder={dn('(không bắt buộc) Số liệu, sự việc bạn nhớ được, để AI viết lại mà không bịa')}
         />
         <button className={btnGhost} onClick={add} disabled={busy}>
           {busy ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Plus className="h-3.5 w-3.5" />} {dn('Thêm dòng')}
@@ -655,7 +655,7 @@ function SkillsSection({ profile, onChanged }: { profile: CvProfile; onChanged: 
             <span key={s.id} className="inline-flex items-center gap-1.5 rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-2 py-1 text-sm">
               {s.name}
               {s.proficiency && <span className="text-xs text-[var(--text-secondary)]">· {s.proficiency}</span>}
-              <button className="text-red-500 hover:opacity-80" onClick={async () => { await cvApi.deleteSkill(s.id); await onChanged(); }}>
+              <button type="button" aria-label={`${dn('Bỏ kỹ năng')}: ${s.name}`} title={dn('Bỏ kỹ năng')} className="text-red-500 hover:opacity-80" onClick={async () => { await cvApi.deleteSkill(s.id); await onChanged(); }}>
                 <X className="h-3 w-3" />
               </button>
             </span>
@@ -663,11 +663,11 @@ function SkillsSection({ profile, onChanged }: { profile: CvProfile; onChanged: 
         </div>
       )}
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_auto_1fr_auto]">
-        <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="Skill (Node.js)" />
+        <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder={dn('Kỹ năng (Node.js)')} />
         <select className={inputCls} value={category} onChange={(e) => setCategory(e.target.value as CvSkillCategory)}>
           {SKILL_CATS.map((c) => <option key={c.value} value={c.value}>{c.label}</option>)}
         </select>
-        <input className={inputCls} value={prof} onChange={(e) => setProf(e.target.value)} placeholder="Level (optional)" />
+        <input className={inputCls} value={prof} onChange={(e) => setProf(e.target.value)} placeholder={dn('Mức độ (không bắt buộc)')} />
         <button className={btnPrimary} onClick={add} disabled={busy}><Plus className="h-4 w-4" /> {dn('Thêm')}</button>
       </div>
     </Card>
@@ -695,14 +695,14 @@ function CertsSection({ profile, onChanged }: { profile: CvProfile; onChanged: (
           {profile.certifications.map((c) => (
             <li key={c.id} className="flex items-center justify-between rounded-lg border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm">
               <span>{c.name}{c.issuer && <span className="text-[var(--text-secondary)]"> · {c.issuer}</span>}</span>
-              <button className={btnDanger} onClick={async () => { await cvApi.deleteCert(c.id); await onChanged(); }}><Trash2 className="h-3.5 w-3.5" /></button>
+              <button type="button" aria-label={`${dn('Bỏ chứng chỉ')}: ${c.name}`} className={btnDanger} onClick={async () => { await cvApi.deleteCert(c.id); await onChanged(); }}><Trash2 className="h-3.5 w-3.5" /></button>
             </li>
           ))}
         </ul>
       )}
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-[1fr_1fr_auto]">
-        <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder="Certificate (AWS SAA)" />
-        <input className={inputCls} value={issuer} onChange={(e) => setIssuer(e.target.value)} placeholder="Issuer (Amazon)" />
+        <input className={inputCls} value={name} onChange={(e) => setName(e.target.value)} onKeyDown={(e) => e.key === 'Enter' && add()} placeholder={dn('Chứng chỉ (AWS SAA)')} />
+        <input className={inputCls} value={issuer} onChange={(e) => setIssuer(e.target.value)} placeholder={dn('Nơi cấp (Amazon)')} />
         <button className={btnPrimary} onClick={add} disabled={busy}><Plus className="h-4 w-4" /> {dn('Thêm')}</button>
       </div>
     </Card>
@@ -742,17 +742,17 @@ function LangsSection({ profile, onChanged }: { profile: CvProfile; onChanged: (
                 {l.proficiency && <span className="text-[var(--text-secondary)]"> · {l.proficiency}</span>}
                 {l.certName && <span className="text-[var(--text-secondary)]"> · {l.certName} {l.certScore}</span>}
               </span>
-              <button className={btnDanger} onClick={async () => { await cvApi.deleteLang(l.id); await onChanged(); }}><Trash2 className="h-3.5 w-3.5" /></button>
+              <button type="button" aria-label={`${dn('Bỏ ngoại ngữ')}: ${l.language}`} className={btnDanger} onClick={async () => { await cvApi.deleteLang(l.id); await onChanged(); }}><Trash2 className="h-3.5 w-3.5" /></button>
             </li>
           ))}
         </ul>
       )}
       <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-4">
-        <input className={inputCls} value={language} onChange={(e) => setLanguage(e.target.value)} placeholder="Language (English)" />
-        <input className={inputCls} value={proficiency} onChange={(e) => setProficiency(e.target.value)} placeholder="Level (Professional)" />
-        <input className={inputCls} value={certName} onChange={(e) => setCertName(e.target.value)} placeholder="Certificate (IELTS)" />
+        <input className={inputCls} value={language} onChange={(e) => setLanguage(e.target.value)} placeholder={dn('Ngôn ngữ (Tiếng Anh)')} />
+        <input className={inputCls} value={proficiency} onChange={(e) => setProficiency(e.target.value)} placeholder={dn('Trình độ (Thành thạo)')} />
+        <input className={inputCls} value={certName} onChange={(e) => setCertName(e.target.value)} placeholder={dn('Chứng chỉ (IELTS)')} />
         <div className="flex gap-2">
-          <input className={inputCls} value={certScore} onChange={(e) => setCertScore(e.target.value)} placeholder="Score (7.5)" />
+          <input className={inputCls} value={certScore} onChange={(e) => setCertScore(e.target.value)} placeholder={dn('Điểm (7.5)')} />
           <button className={btnPrimary} onClick={add} disabled={busy}><Plus className="h-4 w-4" /></button>
         </div>
       </div>

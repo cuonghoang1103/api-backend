@@ -21,6 +21,7 @@ import { cvApi } from '@/lib/cv-api';
 import type { CvCompleteness, CvDocumentSummary } from '@/types/cv';
 import { useNgonNguDn } from '@/lib/dichKhu';
 import { dn } from '@/app/cv/dn';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const EXPORT_FORMATS: { fmt: 'pdf' | 'docx' | 'txt' | 'md' | 'json'; label: string; hint?: string }[] = [
   { fmt: 'pdf', label: 'PDF', hint: 'ATS-safe' },
@@ -32,6 +33,7 @@ const EXPORT_FORMATS: { fmt: 'pdf' | 'docx' | 'txt' | 'md' | 'json'; label: stri
 
 export default function CvDashboardPage() {
   useNgonNguDn(); // vẽ lại khi người dùng đổi ngôn ngữ web (chữ lấy qua `dn`)
+  useTieuDeTab('CV Builder — CV thật, đi phỏng vấn được', 'CV Builder — an honest CV that gets interviews');
   const router = useRouter();
   const [comp, setComp] = useState<CvCompleteness | null>(null);
   const [loading, setLoading] = useState(true);
@@ -138,7 +140,7 @@ export default function CvDashboardPage() {
                     ) : (
                       <Circle className="h-4 w-4 shrink-0 text-[var(--text-secondary)] opacity-50" />
                     )}
-                    <span className={c.done ? '' : 'text-[var(--text-secondary)]'}>{c.label}</span>
+                    <span className={c.done ? '' : 'text-[var(--text-secondary)]'}>{dn(c.label)}</span>
                   </li>
                 ))}
               </ul>

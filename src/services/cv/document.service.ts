@@ -15,7 +15,7 @@ import { lintCv } from './rules/documentLinter.js';
 import { profileToLintInput, persistBulletStrengths } from './lint.service.js';
 import { loadRuleOverrides } from './rules/overrides.js';
 import { exportCvData, type ExportFormat, type ExportResult } from './export.service.js';
-import type { CvMarket, CvLevel } from './rules/conventions.js';
+import { doanCapDo, type CvMarket, type CvLevel } from './rules/conventions.js';
 
 type FullProfile = Awaited<ReturnType<typeof getOrCreateProfile>>;
 interface IncludedIds { items?: number[]; skills?: number[] }
@@ -47,7 +47,7 @@ const upsertSchema = z.object({
 export async function createDocument(userId: number, body: unknown) {
   const data = upsertSchema.parse(body);
   const profile = await getOrCreateProfile(userId);
-  const level = (LEVELS.includes(profile.seniority as string) ? profile.seniority : 'MID') as CvLevel;
+  const level = (LEVELS.includes(profile.seniority as string) ? profile.seniority : doanCapDo(profile)) as CvLevel;
   return prisma.cvDocument.create({
     data: {
       profileId: profile.id,

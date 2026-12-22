@@ -12101,6 +12101,6130 @@
      }
     ]
    }
+  },
+  "postgresql-7-2-correlated-exists": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Ai chưa viết ghi chú nào?\" Câu `NOT IN` trông đúng hoàn toàn và trả về không ai cả. Ngọc rõ ràng chưa viết gì. Một ô NULL đã xoá sạch câu trả lời.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng câu hỏi, hai cách viết",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "NOT EXISTS",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "ok",
+           "t": "1 row"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Ngoc",
+           "nghia": "Đúng: không có ghi chú nào mang id của cô."
+          }
+         ]
+        },
+        {
+         "ten": "NOT IN",
+         "mau": [
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "xa",
+           "t": "0 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0 rows",
+           "nghia": "Danh sách có một NULL. \"4 khác NULL?\" thì PostgreSQL trả lời \"không rõ\", nên không ai được chọn."
+          }
+         ]
+        },
+        {
+         "ten": "Đếm từng dòng",
+         "mau": [
+          {
+           "v": "",
+           "t": " Intro to SQL |        "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Indexes      |        "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\n Timezones    |        "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Truy vấn trong chạy lại cho từng ghi chú, dùng id của chính ghi chú đó."
+          },
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "Không có bình luận thì ra 0, và ghi chú vẫn được giữ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong EXISTS viết SELECT 1 hay SELECT * có khác nhau không?",
+      "dapAn": [
+       "Có, 1 nhanh hơn",
+       "Không, nó chỉ xem có dòng nào hay không",
+       "Chỉ lấy dòng đầu"
+      ],
+      "dung": 1,
+      "vi": "Gặp dòng đầu tiên là nó dừng."
+     },
+     {
+      "hoi": "Tìm \"không có trong bảng kia\" thì viết thế nào cho an toàn?",
+      "dapAn": [
+       "`NOT IN`",
+       "`NOT EXISTS`",
+       "`<>`"
+      ],
+      "dung": 1,
+      "vi": "Nó không bị NULL làm sai."
+     },
+     {
+      "hoi": "Truy vấn tương quan chậm khi nào?",
+      "dapAn": [
+       "Luôn luôn",
+       "Khi bảng ngoài lớn và cột bên trong không có index",
+       "Khi có ORDER BY"
+      ],
+      "dung": 1,
+      "vi": "Nó chạy một lần cho mỗi dòng ngoài."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Who has not written a note?\" The `NOT IN` query looks perfectly right and returns nobody. Ngoc clearly has none. One NULL wiped out the answer.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One question, two spellings",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "NOT EXISTS",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "Ngoc"
+          },
+          {
+           "v": "",
+           "t": "\n("
+          },
+          {
+           "v": "ok",
+           "t": "1 row"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Ngoc",
+           "nghia": "Right: no note carries her id."
+          }
+         ]
+        },
+        {
+         "ten": "NOT IN",
+         "mau": [
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "xa",
+           "t": "0 rows"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0 rows",
+           "nghia": "The list holds a NULL. \"Is 4 different from NULL?\" gets the answer \"unknown\", so nobody qualifies."
+          }
+         ]
+        },
+        {
+         "ten": "Count per row",
+         "mau": [
+          {
+           "v": "",
+           "t": " Intro to SQL |        "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Indexes      |        "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\n Timezones    |        "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "The inner query runs again for each note, using that note's id."
+          },
+          {
+           "v": "gv",
+           "t": "0",
+           "nghia": "No comments gives 0, and the note stays."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "In EXISTS, does SELECT 1 differ from SELECT *?",
+      "dapAn": [
+       "Yes, 1 is faster",
+       "No, it only checks whether a row exists",
+       "Only the first row"
+      ],
+      "dung": 1,
+      "vi": "It stops at the first row it finds."
+     },
+     {
+      "hoi": "What is the safe way to ask \"not in the other table\"?",
+      "dapAn": [
+       "`NOT IN`",
+       "`NOT EXISTS`",
+       "`<>`"
+      ],
+      "dung": 1,
+      "vi": "NULL cannot spoil it."
+     },
+     {
+      "hoi": "When is a correlated subquery slow?",
+      "dapAn": [
+       "Always",
+       "When the outer table is big and the inner column has no index",
+       "With ORDER BY"
+      ],
+      "dung": 1,
+      "vi": "It runs once per outer row."
+     }
+    ]
+   }
+  },
+  "postgresql-7-4-recursive-cte": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Sơ đồ tổ chức sâu bao nhiêu tầng? Bạn không biết trước, nên không thể viết sẵn số lần JOIN. CTE đệ quy cứ hỏi \"dưới người này là ai\" cho tới khi hết người.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mỗi vòng đi xuống một tầng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cấp bậc",
+         "mau": [
+          {
+           "v": "",
+           "t": "     "
+          },
+          {
+           "v": "tu",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "\n     "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " | Bob\n     "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " | Carol\n     "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " | Dave\n     "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " | Erin"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "1",
+           "nghia": "Điểm bắt đầu: người không có quản lý."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Vòng sau: mọi người báo cáo cho Alice."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Vòng cuối. Dưới Erin không còn ai nên dừng."
+          }
+         ]
+        },
+        {
+         "ten": "Đường đi",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice > Bob > Dave > "
+          },
+          {
+           "v": "ok",
+           "t": "Erin"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "ok",
+           "t": "Alice > Carol"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Erin",
+           "nghia": "Mỗi tầng nối thêm tên mình vào đường của người trên. Giống thanh địa chỉ thư mục."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A quản lý B, B quản lý A. Truy vấn sẽ ra sao?",
+      "dapAn": [
+       "Bỏ qua",
+       "Chạy mãi không dừng",
+       "Báo lỗi ngay"
+      ],
+      "dung": 1,
+      "vi": "Giữ danh sách đã đi qua, hoặc chặn độ sâu."
+     },
+     {
+      "hoi": "Một CTE đệ quy có hai phần nào?",
+      "dapAn": [
+       "Phần khởi đầu và phần lặp",
+       "SELECT và UPDATE",
+       "Hai bảng"
+      ],
+      "dung": 0,
+      "vi": "Phần lặp đọc kết quả của vòng ngay trước."
+     },
+     {
+      "hoi": "Dùng nó cho việc gì ngoài sơ đồ tổ chức?",
+      "dapAn": [
+       "Bình luận trả lời lồng nhau, danh mục con",
+       "Tính tổng",
+       "Sắp xếp"
+      ],
+      "dung": 0,
+      "vi": "Bất cứ bảng nào có cột trỏ về chính nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "How many levels deep is the org chart? You do not know, so you cannot write the right number of joins. A recursive CTE keeps asking \"who reports to this person\" until nobody is left.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One level per round",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Levels",
+         "mau": [
+          {
+           "v": "",
+           "t": "     "
+          },
+          {
+           "v": "tu",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "Alice"
+          },
+          {
+           "v": "",
+           "t": "\n     "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " | Bob\n     "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " | Carol\n     "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " | Dave\n     "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " | Erin"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "1",
+           "nghia": "The starting point: the one with no manager."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Next round: everyone who reports to Alice."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "The last round. Nobody is below Erin, so it stops."
+          }
+         ]
+        },
+        {
+         "ten": "The path",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice > Bob > Dave > "
+          },
+          {
+           "v": "ok",
+           "t": "Erin"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "ok",
+           "t": "Alice > Carol"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Erin",
+           "nghia": "Each level adds its name to the path above. Like the address bar of a folder."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A manages B and B manages A. What happens?",
+      "dapAn": [
+       "It skips them",
+       "It never ends",
+       "It fails at once"
+      ],
+      "dung": 1,
+      "vi": "Keep a list of visited rows or cap the depth."
+     },
+     {
+      "hoi": "What are the two parts of a recursive CTE?",
+      "dapAn": [
+       "A starting part and a repeating part",
+       "SELECT and UPDATE",
+       "Two tables"
+      ],
+      "dung": 0,
+      "vi": "The repeating part reads the result of the previous round."
+     },
+     {
+      "hoi": "What else is it good for besides org charts?",
+      "dapAn": [
+       "Nested replies and sub-categories",
+       "Sums",
+       "Sorting"
+      ],
+      "dung": 0,
+      "vi": "Any table with a column pointing at itself."
+     }
+    ]
+   }
+  },
+  "postgresql-8-2-ranking": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai người cùng bán được 150. Cả hai hạng 2 hay một hạng 2 một hạng 3? Người kế tiếp hạng 3 hay hạng 4? Ba hàm xếp hạng, ba câu trả lời.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Chỗ đồng hạng mới thấy khác",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Vùng North",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | "
+          },
+          {
+           "v": "tu",
+           "t": "150.00"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |    "
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Bob    | "
+          },
+          {
+           "v": "tu",
+           "t": "150.00"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |    "
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Alice  | 100.00 |  "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ok",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |    "
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "150.00",
+           "nghia": "Hai dòng bằng nhau."
+          },
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "`row_number`: ai cũng một số riêng, kể cả khi bằng nhau."
+          },
+          {
+           "v": "ok",
+           "t": "4",
+           "nghia": "`rank`: hai người hạng 2 thì người sau là hạng 4, như thi đấu."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "`dense_rank`: người sau là hạng 3, không bỏ số nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lấy đúng 2 giao dịch cao nhất mỗi vùng thì dùng hàm nào?",
+      "dapAn": [
+       "`row_number`",
+       "`rank`",
+       "`dense_rank`"
+      ],
+      "dung": 0,
+      "vi": "Hai hàm kia có thể trả nhiều hơn 2 khi đồng hạng."
+     },
+     {
+      "hoi": "Vì sao phải bọc trong truy vấn con mới lọc được hạng?",
+      "dapAn": [
+       "Vì cú pháp dài",
+       "Vì hạng được tính sau WHERE",
+       "Vì thiếu index"
+      ],
+      "dung": 1,
+      "vi": "Câu ngoài mới thấy được cột hạng."
+     },
+     {
+      "hoi": "Đồng hạng mà thứ tự cứ đổi mỗi lần chạy. Sửa sao?",
+      "dapAn": [
+       "Thêm một cột không trùng vào ORDER BY",
+       "Chạy lại",
+       "Dùng DISTINCT"
+      ],
+      "dung": 0,
+      "vi": "Thường là id."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two people both sold 150. Are they both 2nd, or 2nd and 3rd? Is the next one 3rd or 4th? Three ranking functions, three answers.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The tie shows the difference",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "North",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | "
+          },
+          {
+           "v": "tu",
+           "t": "150.00"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |    "
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Bob    | "
+          },
+          {
+           "v": "tu",
+           "t": "150.00"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " |    "
+          },
+          {
+           "v": "ca",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Alice  | 100.00 |  "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "ok",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " |    "
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "150.00",
+           "nghia": "Two equal rows."
+          },
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "`row_number`: a different number for each, even in a tie."
+          },
+          {
+           "v": "ok",
+           "t": "4",
+           "nghia": "`rank`: two at 2nd, so the next is 4th, as in sport."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "`dense_rank`: the next is 3rd, with no gap."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Exactly 2 top sales per region: which function?",
+      "dapAn": [
+       "`row_number`",
+       "`rank`",
+       "`dense_rank`"
+      ],
+      "dung": 0,
+      "vi": "The others may return more than 2 when there is a tie."
+     },
+     {
+      "hoi": "Why wrap it in a subquery before filtering by rank?",
+      "dapAn": [
+       "Long syntax",
+       "The rank is worked out after WHERE",
+       "A missing index"
+      ],
+      "dung": 1,
+      "vi": "Only the outer query can see the rank column."
+     },
+     {
+      "hoi": "Tied rows change order on every run. How do you fix it?",
+      "dapAn": [
+       "Add a unique column to ORDER BY",
+       "Run it again",
+       "Use DISTINCT"
+      ],
+      "dung": 0,
+      "vi": "Usually the id."
+     }
+    ]
+   }
+  },
+  "postgresql-8-3-lag-running-total": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tháng này bán hơn hay kém tháng trước bao nhiêu? Từ đầu năm tới giờ cộng dồn được bao nhiêu? Hai câu hỏi quen thuộc, mỗi câu một hàm cửa sổ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Nhìn lại dòng trước",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "lag",
+         "mau": [
+          {
+           "v": "",
+           "t": " Bob  | 2026-01-20 | 200.00 |        |\n Bob  | 2026-03-01 | 150.00 | "
+          },
+          {
+           "v": "tu",
+           "t": "200.00"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "xa",
+           "t": "-50.00"
+          },
+          {
+           "v": "",
+           "t": "\n Dave | 2026-03-10 | 220.00 | "
+          },
+          {
+           "v": "tu",
+           "t": "180.00"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "ok",
+           "t": "40.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "200.00",
+           "nghia": "Giá trị của dòng ngay trước, trong cùng người bán."
+          },
+          {
+           "v": "xa",
+           "t": "-50.00",
+           "nghia": "Giảm 50."
+          },
+          {
+           "v": "ok",
+           "t": "40.00",
+           "nghia": "Tăng 40."
+          }
+         ]
+        },
+        {
+         "ten": "Cộng dồn",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | 2026-01-05 | 100.00 |        "
+          },
+          {
+           "v": "ok",
+           "t": "100.00"
+          },
+          {
+           "v": "",
+           "t": "\n Alice  | 2026-02-10 | 150.00 |        "
+          },
+          {
+           "v": "ok",
+           "t": "250.00"
+          },
+          {
+           "v": "",
+           "t": "\n Bob    | 2026-01-20 | 200.00 |        "
+          },
+          {
+           "v": "ca",
+           "t": "200.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "250.00",
+           "nghia": "100 cộng 150."
+          },
+          {
+           "v": "ca",
+           "t": "200.00",
+           "nghia": "Sang người khác thì đếm lại từ đầu, nhờ `PARTITION BY`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dòng đầu tiên của mỗi người có `lag` bằng gì?",
+      "dapAn": [
+       "0",
+       "NULL",
+       "Chính nó"
+      ],
+      "dung": 1,
+      "vi": "Chưa có dòng trước. Muốn 0 thì đưa giá trị thay thế vào `lag`."
+     },
+     {
+      "hoi": "Quên `ORDER BY` trong cửa sổ khi cộng dồn thì sao?",
+      "dapAn": [
+       "Vẫn đúng",
+       "Dòng nào cũng ra tổng cả nhóm",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Không có thứ tự thì không có \"tới dòng này\"."
+     },
+     {
+      "hoi": "Trước khi có hàm này người ta phải làm gì?",
+      "dapAn": [
+       "Tự ghép bảng với chính nó",
+       "Không làm được",
+       "Dùng DISTINCT"
+      ],
+      "dung": 0,
+      "vi": "Dài hơn và chậm hơn nhiều."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Did we sell more or less than last time, and by how much? What is the total so far this year? Two everyday questions, one window function each.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Look at the row before",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "lag",
+         "mau": [
+          {
+           "v": "",
+           "t": " Bob  | 2026-01-20 | 200.00 |        |\n Bob  | 2026-03-01 | 150.00 | "
+          },
+          {
+           "v": "tu",
+           "t": "200.00"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "xa",
+           "t": "-50.00"
+          },
+          {
+           "v": "",
+           "t": "\n Dave | 2026-03-10 | 220.00 | "
+          },
+          {
+           "v": "tu",
+           "t": "180.00"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "ok",
+           "t": "40.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "200.00",
+           "nghia": "The value from the previous row of the same seller."
+          },
+          {
+           "v": "xa",
+           "t": "-50.00",
+           "nghia": "Down 50."
+          },
+          {
+           "v": "ok",
+           "t": "40.00",
+           "nghia": "Up 40."
+          }
+         ]
+        },
+        {
+         "ten": "Running total",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | 2026-01-05 | 100.00 |        "
+          },
+          {
+           "v": "ok",
+           "t": "100.00"
+          },
+          {
+           "v": "",
+           "t": "\n Alice  | 2026-02-10 | 150.00 |        "
+          },
+          {
+           "v": "ok",
+           "t": "250.00"
+          },
+          {
+           "v": "",
+           "t": "\n Bob    | 2026-01-20 | 200.00 |        "
+          },
+          {
+           "v": "ca",
+           "t": "200.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "250.00",
+           "nghia": "100 plus 150."
+          },
+          {
+           "v": "ca",
+           "t": "200.00",
+           "nghia": "A new seller starts over, thanks to `PARTITION BY`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `lag` give on each seller's first row?",
+      "dapAn": [
+       "0",
+       "NULL",
+       "Itself"
+      ],
+      "dung": 1,
+      "vi": "There is no previous row. Pass a default to `lag` if you want 0."
+     },
+     {
+      "hoi": "What if a running total has no `ORDER BY` in the window?",
+      "dapAn": [
+       "Still right",
+       "Every row shows the total of the whole group",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Without an order there is no \"up to this row\"."
+     },
+     {
+      "hoi": "What did people do before this function?",
+      "dapAn": [
+       "Join the table to itself",
+       "It was impossible",
+       "Use DISTINCT"
+      ],
+      "dung": 0,
+      "vi": "Much longer and much slower."
+     }
+    ]
+   }
+  },
+  "postgresql-9-3-khong-dung-selectivity-partial": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Có index trên email mà truy vấn vẫn quét hết bảng. Chỉ vì bạn viết `lower(email)`. Với cơ sở dữ liệu, đó là một cột khác.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Khi nào index bị bỏ qua",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bọc hàm",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on event (actual time=333.823..656.620 rows=1 loops=1)\n  Filter: ("
+          },
+          {
+           "v": "ca",
+           "t": "lower(email)"
+          },
+          {
+           "v": "",
+           "t": " = 'user250000@example.com'::text)\nExecution Time: "
+          },
+          {
+           "v": "xa",
+           "t": "656.645 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "lower(email)",
+           "nghia": "Index đang xếp theo `email`, không theo `lower(email)`."
+          },
+          {
+           "v": "xa",
+           "t": "656.645 ms",
+           "nghia": "Đọc hết 500.000 dòng."
+          }
+         ]
+        },
+        {
+         "ten": "Index trên biểu thức",
+         "mau": [
+          {
+           "v": "",
+           "t": "Bitmap Index Scan on "
+          },
+          {
+           "v": "ok",
+           "t": "idx_event_lower_email"
+          },
+          {
+           "v": "",
+           "t": "\nExecution Time: "
+          },
+          {
+           "v": "ok",
+           "t": "0.049 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.049 ms",
+           "nghia": "Tạo index trên đúng `lower(email)` là xong."
+          }
+         ]
+        },
+        {
+         "ten": "Giá trị quá phổ biến",
+         "mau": [
+          {
+           "v": "",
+           "t": "Seq Scan on event (actual time=0.013..75.986 rows="
+          },
+          {
+           "v": "gv",
+           "t": "330000"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n  Filter: (status = "
+          },
+          {
+           "v": "ca",
+           "t": "'active'"
+          },
+          {
+           "v": "",
+           "t": "::text)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "330000",
+           "nghia": "Hai phần ba bảng. Nhảy qua index từng ấy lần còn chậm hơn đọc thẳng."
+          },
+          {
+           "v": "ca",
+           "t": "'active'",
+           "nghia": "Bỏ qua index ở đây là quyết định đúng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Tám index làm việc ghi chậm bao nhiêu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để chèn 100.000 dòng",
+       "moTa": "Cùng dữ liệu. Mỗi dòng mới phải ghi vào mọi index.",
+       "nhom": [
+        {
+         "ten": "ev0",
+         "ghiChu": "không index",
+         "so": 87.855
+        },
+        {
+         "ten": "ev8",
+         "ghiChu": "tám index",
+         "so": 1215.946
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chỉ 1% số dòng ở trạng thái chờ và bạn hay tìm chúng. Index nào gọn nhất?",
+      "dapAn": [
+       "Index trên cả cột",
+       "Index kèm `WHERE status = 'pending'`",
+       "Không cần index"
+      ],
+      "dung": 1,
+      "vi": "Trong bài nó chỉ 128 kB, thay cho 3,4 MB."
+     },
+     {
+      "hoi": "`LIKE '%foo'` có dùng được index thường không?",
+      "dapAn": [
+       "Có",
+       "Không, không biết bắt đầu từ chữ nào",
+       "Chỉ với cột ngắn"
+      ],
+      "dung": 1,
+      "vi": "Cần loại index theo cụm ba chữ, có ở chương về tìm kiếm."
+     },
+     {
+      "hoi": "Bọc cột ngày trong một hàm rồi so sánh thì vấn đề là gì?",
+      "dapAn": [
+       "Sai kết quả",
+       "Index trên cột đó không dùng được",
+       "Không có"
+      ],
+      "dung": 1,
+      "vi": "Viết thành khoảng: từ đầu ngày tới trước đầu ngày sau."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "There is an index on email and the query still scans the whole table, just because you wrote `lower(email)`. To the database that is a different column.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "When an index is ignored",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Wrapped in a function",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on event (actual time=333.823..656.620 rows=1 loops=1)\n  Filter: ("
+          },
+          {
+           "v": "ca",
+           "t": "lower(email)"
+          },
+          {
+           "v": "",
+           "t": " = 'user250000@example.com'::text)\nExecution Time: "
+          },
+          {
+           "v": "xa",
+           "t": "656.645 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "lower(email)",
+           "nghia": "The index is sorted by `email`, not by `lower(email)`."
+          },
+          {
+           "v": "xa",
+           "t": "656.645 ms",
+           "nghia": "All 500,000 rows read."
+          }
+         ]
+        },
+        {
+         "ten": "Expression index",
+         "mau": [
+          {
+           "v": "",
+           "t": "Bitmap Index Scan on "
+          },
+          {
+           "v": "ok",
+           "t": "idx_event_lower_email"
+          },
+          {
+           "v": "",
+           "t": "\nExecution Time: "
+          },
+          {
+           "v": "ok",
+           "t": "0.049 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.049 ms",
+           "nghia": "Create an index on exactly `lower(email)` and it is solved."
+          }
+         ]
+        },
+        {
+         "ten": "Too common",
+         "mau": [
+          {
+           "v": "",
+           "t": "Seq Scan on event (actual time=0.013..75.986 rows="
+          },
+          {
+           "v": "gv",
+           "t": "330000"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n  Filter: (status = "
+          },
+          {
+           "v": "ca",
+           "t": "'active'"
+          },
+          {
+           "v": "",
+           "t": "::text)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "330000",
+           "nghia": "Two thirds of the table. Hopping through an index that often is slower than just reading."
+          },
+          {
+           "v": "ca",
+           "t": "'active'",
+           "nghia": "Skipping the index here is the right call."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What eight indexes cost a write",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to insert 100,000 rows",
+       "moTa": "The same data. Each new row is written to every index.",
+       "nhom": [
+        {
+         "ten": "ev0",
+         "ghiChu": "no index",
+         "so": 87.855
+        },
+        {
+         "ten": "ev8",
+         "ghiChu": "eight indexes",
+         "so": 1215.946
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Only 1% of rows are pending and you look for them often. Which index is smallest?",
+      "dapAn": [
+       "An index on the whole column",
+       "An index with `WHERE status = 'pending'`",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "In the lesson it is 128 kB instead of 3.4 MB."
+     },
+     {
+      "hoi": "Can `LIKE '%foo'` use an ordinary index?",
+      "dapAn": [
+       "Yes",
+       "No, there is no first letter to start from",
+       "Only on short columns"
+      ],
+      "dung": 1,
+      "vi": "It takes a trigram index, covered in the search chapter."
+     },
+     {
+      "hoi": "What goes wrong when you wrap a date column in a function and compare?",
+      "dapAn": [
+       "Wrong results",
+       "The index on that column cannot be used",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "Write a range: from the start of the day to before the next one."
+     }
+    ]
+   }
+  },
+  "postgresql-9-4-loai-chi-muc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một index 24 kB làm được việc của index 11 MB. Một loại khác tìm được bên trong JSON. B-tree là mặc định tốt, nhưng không phải lựa chọn duy nhất.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Tìm bên trong JSON",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chưa có GIN",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on event  (cost=0.00..14191.00 rows=25253 width=0) (actual time=0.011..99.797 rows=25000 loops=1)\n  Filter: (props "
+          },
+          {
+           "v": "ca",
+           "t": "@>"
+          },
+          {
+           "v": "",
+           "t": " '{\"tags\": [\"t15\"]}'::jsonb)\nExecution Time: "
+          },
+          {
+           "v": "xa",
+           "t": "100.867 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@>",
+           "nghia": "\"Có chứa\". B-tree không hiểu phép này."
+          },
+          {
+           "v": "xa",
+           "t": "100.867 ms",
+           "nghia": "Mở từng JSON ra xem."
+          }
+         ]
+        },
+        {
+         "ten": "Có GIN",
+         "mau": [
+          {
+           "v": "",
+           "t": "Bitmap Index Scan on "
+          },
+          {
+           "v": "ok",
+           "t": "idx_event_props"
+          },
+          {
+           "v": "",
+           "t": "\n  Index Cond: (props @> '{\"tags\": [\"t15\"]}'::jsonb)\n  Buffers: shared hit="
+          },
+          {
+           "v": "ok",
+           "t": "135"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "idx_event_props",
+           "nghia": "GIN giống mục lục cuối sách: mỗi từ khoá kèm danh sách trang."
+          },
+          {
+           "v": "ok",
+           "t": "135",
+           "nghia": "Chỉ đọc 135 trang của index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng cột ngày, hai loại index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số trang trên đĩa",
+       "moTa": "BRIN chỉ nhớ khoảng nhỏ nhất và lớn nhất của từng khối. Hợp khi dữ liệu nằm theo đúng thứ tự thời gian.",
+       "nhom": [
+        {
+         "ten": "idx_event_created",
+         "ghiChu": "B-tree",
+         "so": 1374
+        },
+        {
+         "ten": "idx_event_created_brin",
+         "ghiChu": "BRIN",
+         "so": 3
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bảng log chỉ ghi thêm, hay lọc theo khoảng ngày. Chọn gì?",
+      "dapAn": [
+       "B-tree",
+       "BRIN",
+       "GIN"
+      ],
+      "dung": 1,
+      "vi": "Gần như miễn phí về dung lượng."
+     },
+     {
+      "hoi": "Vì sao GIN làm việc ghi chậm hơn?",
+      "dapAn": [
+       "Vì nó khoá bảng",
+       "Một dòng có nhiều từ khoá, phải ghi vào nhiều chỗ",
+       "Vì nó nén"
+      ],
+      "dung": 1,
+      "vi": "Hợp cho bảng đọc nhiều hơn ghi."
+     },
+     {
+      "hoi": "Không biết chọn loại nào thì sao?",
+      "dapAn": [
+       "B-tree",
+       "GIN",
+       "Hash"
+      ],
+      "dung": 0,
+      "vi": "Nó lo được so bằng, khoảng và sắp xếp."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A 24 kB index doing the job of an 11 MB one. Another kind that can search inside JSON. B-tree is a good default and not the only choice.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "Searching inside JSON",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Without GIN",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on event  (cost=0.00..14191.00 rows=25253 width=0) (actual time=0.011..99.797 rows=25000 loops=1)\n  Filter: (props "
+          },
+          {
+           "v": "ca",
+           "t": "@>"
+          },
+          {
+           "v": "",
+           "t": " '{\"tags\": [\"t15\"]}'::jsonb)\nExecution Time: "
+          },
+          {
+           "v": "xa",
+           "t": "100.867 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@>",
+           "nghia": "\"Contains\". A B-tree does not understand it."
+          },
+          {
+           "v": "xa",
+           "t": "100.867 ms",
+           "nghia": "Every JSON opened and checked."
+          }
+         ]
+        },
+        {
+         "ten": "With GIN",
+         "mau": [
+          {
+           "v": "",
+           "t": "Bitmap Index Scan on "
+          },
+          {
+           "v": "ok",
+           "t": "idx_event_props"
+          },
+          {
+           "v": "",
+           "t": "\n  Index Cond: (props @> '{\"tags\": [\"t15\"]}'::jsonb)\n  Buffers: shared hit="
+          },
+          {
+           "v": "ok",
+           "t": "135"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "idx_event_props",
+           "nghia": "GIN is like the index at the back of a book: each word with its pages."
+          },
+          {
+           "v": "ok",
+           "t": "135",
+           "nghia": "Only 135 index pages read."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The same date column, two kinds of index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Pages on disk",
+       "moTa": "BRIN only remembers the smallest and largest value of each block. It fits data stored in time order.",
+       "nhom": [
+        {
+         "ten": "idx_event_created",
+         "ghiChu": "B-tree",
+         "so": 1374
+        },
+        {
+         "ten": "idx_event_created_brin",
+         "ghiChu": "BRIN",
+         "so": 3
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An append-only log, filtered by date range. Which index?",
+      "dapAn": [
+       "B-tree",
+       "BRIN",
+       "GIN"
+      ],
+      "dung": 1,
+      "vi": "It costs almost no space."
+     },
+     {
+      "hoi": "Why does GIN slow down writes?",
+      "dapAn": [
+       "It locks the table",
+       "One row has many keys, so many entries to write",
+       "It compresses"
+      ],
+      "dung": 1,
+      "vi": "Best where reads outnumber writes."
+     },
+     {
+      "hoi": "Not sure which to pick?",
+      "dapAn": [
+       "B-tree",
+       "GIN",
+       "Hash"
+      ],
+      "dung": 0,
+      "vi": "It handles equality, ranges and sorting."
+     }
+    ]
+   }
+  },
+  "postgresql-10-2-chien-luoc-join": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ghép hai bảng có ba cách làm. PostgreSQL tự chọn. Biết ba cách đó thì nhìn kế hoạch là hiểu vì sao nó chọn, và khi nào nó chọn sai.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Ba cách ghép",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Nested Loop",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "Nested Loop"
+          },
+          {
+           "v": "",
+           "t": "  (cost=0.71..50.04 rows=5 width=29) (actual time=0.018..0.034 rows=5 loops=1)\n  ->  Index Scan using customer_pkey on customer c  (cost=0.29..8.30 rows=1 width=23) (actual time=0.005..0.005 rows=1 "
+          },
+          {
+           "v": "gv",
+           "t": "loops=5"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Nested Loop",
+           "nghia": "Với mỗi đơn hàng, đi tìm khách. Tuyệt khi ít dòng và có index."
+          },
+          {
+           "v": "gv",
+           "t": "loops=5",
+           "nghia": "Tìm 5 lần. Nếu đây là 500.000 thì có chuyện."
+          }
+         ]
+        },
+        {
+         "ten": "Hash Join",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "ok",
+           "t": "Hash Join"
+          },
+          {
+           "v": "",
+           "t": "  (cost=302.00..10292.06 rows=500000 width=12) (actual time=1.741..100.909 rows=500000 loops=1)\n      Buckets: 16384  Batches: 1  Memory Usage: "
+          },
+          {
+           "v": "gv",
+           "t": "558kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Hash Join",
+           "nghia": "Nạp bảng nhỏ vào bộ nhớ một lần, rồi quét bảng lớn mà tra."
+          },
+          {
+           "v": "gv",
+           "t": "558kB",
+           "nghia": "Cả 10.000 khách chỉ tốn chừng này."
+          }
+         ]
+        },
+        {
+         "ten": "Merge Join",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "tu",
+           "t": "Merge Join"
+          },
+          {
+           "v": "",
+           "t": "  (cost=65394.56..72944.06 rows=500000 width=12) (actual time=121.352..206.787 rows=500000 loops=1)\n      Sort Method: external merge  Disk: "
+          },
+          {
+           "v": "xa",
+           "t": "10800kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Merge Join",
+           "nghia": "Hai bên đã sắp thì đi song song như kéo khoá áo."
+          },
+          {
+           "v": "xa",
+           "t": "10800kB",
+           "nghia": "Ở đây phải sắp trước, và tràn ra đĩa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hash Join có cần index trên cột ghép không?",
+      "dapAn": [
+       "Có",
+       "Không",
+       "Chỉ một bên"
+      ],
+      "dung": 1,
+      "vi": "Nó tự dựng bảng tra trong bộ nhớ."
+     },
+     {
+      "hoi": "Thấy Nested Loop với loops rất lớn. Nghi gì trước?",
+      "dapAn": [
+       "Thiếu RAM",
+       "Ước lượng số dòng sai",
+       "Mạng chậm"
+      ],
+      "dung": 1,
+      "vi": "Nó tưởng chỉ có vài dòng."
+     },
+     {
+      "hoi": "Có nên tắt một kiểu join vĩnh viễn không?",
+      "dapAn": [
+       "Nên",
+       "Không, chỉ tắt tạm để so sánh",
+       "Tuỳ bảng"
+      ],
+      "dung": 1,
+      "vi": "Sửa thống kê và index, đừng ép kế hoạch."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "There are three ways to join two tables. PostgreSQL picks one. Know all three and a plan tells you why it chose, and when it chose badly.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "Three ways to join",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Nested Loop",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "Nested Loop"
+          },
+          {
+           "v": "",
+           "t": "  (cost=0.71..50.04 rows=5 width=29) (actual time=0.018..0.034 rows=5 loops=1)\n  ->  Index Scan using customer_pkey on customer c  (cost=0.29..8.30 rows=1 width=23) (actual time=0.005..0.005 rows=1 "
+          },
+          {
+           "v": "gv",
+           "t": "loops=5"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Nested Loop",
+           "nghia": "For each order, look up the customer. Great for few rows with an index."
+          },
+          {
+           "v": "gv",
+           "t": "loops=5",
+           "nghia": "Five lookups. If this said 500,000 you would have a problem."
+          }
+         ]
+        },
+        {
+         "ten": "Hash Join",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "ok",
+           "t": "Hash Join"
+          },
+          {
+           "v": "",
+           "t": "  (cost=302.00..10292.06 rows=500000 width=12) (actual time=1.741..100.909 rows=500000 loops=1)\n      Buckets: 16384  Batches: 1  Memory Usage: "
+          },
+          {
+           "v": "gv",
+           "t": "558kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Hash Join",
+           "nghia": "Load the small table into memory once, then scan the big one and look up."
+          },
+          {
+           "v": "gv",
+           "t": "558kB",
+           "nghia": "All 10,000 customers take only this much."
+          }
+         ]
+        },
+        {
+         "ten": "Merge Join",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "tu",
+           "t": "Merge Join"
+          },
+          {
+           "v": "",
+           "t": "  (cost=65394.56..72944.06 rows=500000 width=12) (actual time=121.352..206.787 rows=500000 loops=1)\n      Sort Method: external merge  Disk: "
+          },
+          {
+           "v": "xa",
+           "t": "10800kB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Merge Join",
+           "nghia": "With both sides sorted it walks them together like a zip."
+          },
+          {
+           "v": "xa",
+           "t": "10800kB",
+           "nghia": "Here it had to sort first, and spilled to disk."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does a Hash Join need an index on the join column?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "On one side"
+      ],
+      "dung": 1,
+      "vi": "It builds its own lookup table in memory."
+     },
+     {
+      "hoi": "You see a Nested Loop with a huge loops value. What do you suspect?",
+      "dapAn": [
+       "Not enough RAM",
+       "A bad row estimate",
+       "A slow network"
+      ],
+      "dung": 1,
+      "vi": "It thought there were only a few rows."
+     },
+     {
+      "hoi": "Should you switch off a join type for good?",
+      "dapAn": [
+       "Yes",
+       "No, only temporarily to compare",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Fix statistics and indexes, do not force the plan."
+     }
+    ]
+   }
+  },
+  "postgresql-10-3-thong-ke-uoc-luong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "PostgreSQL đoán 400 dòng, thật ra có 2.000. Nó không ngu. Nó không biết rằng ai ở Hà Nội thì đương nhiên ở miền Bắc.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Đoán trước và sau khi được dạy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trước",
+         "mau": [
+          {
+           "v": "",
+           "t": "Seq Scan on customer  (cost=0.00..227.00 rows="
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          },
+          {
+           "v": "",
+           "t": " width=29) (actual time=0.006..0.927 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n  Filter: (("
+          },
+          {
+           "v": "ca",
+           "t": "city = 'Hanoi'"
+          },
+          {
+           "v": "",
+           "t": "::text) AND ("
+          },
+          {
+           "v": "ca",
+           "t": "region = 'North'"
+          },
+          {
+           "v": "",
+           "t": "::text))"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "400",
+           "nghia": "Một phần năm nhân một phần năm. Nó tưởng hai điều kiện không liên quan."
+          },
+          {
+           "v": "ok",
+           "t": "2000",
+           "nghia": "Thật ra điều kiện thứ hai không lọc thêm gì."
+          }
+         ]
+        },
+        {
+         "ten": "Sau",
+         "mau": [
+          {
+           "v": "",
+           "t": "Seq Scan on customer  (cost=0.00..227.00 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": " width=29) (actual time=0.006..0.680 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": " loops=1)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2000",
+           "nghia": "Sau `CREATE STATISTICS` và `ANALYZE`, đoán đúng từng dòng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vừa nạp một triệu dòng và mọi truy vấn chậm hẳn. Thử gì đầu tiên?",
+      "dapAn": [
+       "`VACUUM FULL`",
+       "`ANALYZE`",
+       "Khởi động lại"
+      ],
+      "dung": 1,
+      "vi": "Thống kê vẫn là của bảng lúc còn nhỏ."
+     },
+     {
+      "hoi": "Đoán sai 5 lần thì có đáng lo không?",
+      "dapAn": [
+       "Không bao giờ",
+       "Có thể, vì nó nhân lên qua từng bước ghép",
+       "Luôn làm hỏng"
+      ],
+      "dung": 1,
+      "vi": "Lệch hàng nghìn lần thì chắc chắn chọn sai cách."
+     },
+     {
+      "hoi": "Thống kê lấy từ đâu?",
+      "dapAn": [
+       "Đếm cả bảng",
+       "Một mẫu ngẫu nhiên",
+       "Người dùng nhập"
+      ],
+      "dung": 1,
+      "vi": "Nên nó nhanh, và đôi khi lệch."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "PostgreSQL guessed 400 rows and found 2,000. It is not stupid. It does not know that anyone in Hanoi is in the North by definition.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "The guess, before and after a lesson",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Before",
+         "mau": [
+          {
+           "v": "",
+           "t": "Seq Scan on customer  (cost=0.00..227.00 rows="
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          },
+          {
+           "v": "",
+           "t": " width=29) (actual time=0.006..0.927 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": " loops=1)\n  Filter: (("
+          },
+          {
+           "v": "ca",
+           "t": "city = 'Hanoi'"
+          },
+          {
+           "v": "",
+           "t": "::text) AND ("
+          },
+          {
+           "v": "ca",
+           "t": "region = 'North'"
+          },
+          {
+           "v": "",
+           "t": "::text))"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "400",
+           "nghia": "A fifth times a fifth. It assumes the two conditions are unrelated."
+          },
+          {
+           "v": "ok",
+           "t": "2000",
+           "nghia": "In truth the second condition filters nothing more."
+          }
+         ]
+        },
+        {
+         "ten": "After",
+         "mau": [
+          {
+           "v": "",
+           "t": "Seq Scan on customer  (cost=0.00..227.00 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": " width=29) (actual time=0.006..0.680 rows="
+          },
+          {
+           "v": "ok",
+           "t": "2000"
+          },
+          {
+           "v": "",
+           "t": " loops=1)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2000",
+           "nghia": "After `CREATE STATISTICS` and `ANALYZE` the guess is exact."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You just loaded a million rows and everything is slow. What do you try first?",
+      "dapAn": [
+       "`VACUUM FULL`",
+       "`ANALYZE`",
+       "A restart"
+      ],
+      "dung": 1,
+      "vi": "The statistics still describe the small table."
+     },
+     {
+      "hoi": "Is a guess that is off by five worth worrying about?",
+      "dapAn": [
+       "Never",
+       "Possibly, it multiplies through every join",
+       "It always breaks things"
+      ],
+      "dung": 1,
+      "vi": "Off by thousands and the plan will surely be wrong."
+     },
+     {
+      "hoi": "Where do the statistics come from?",
+      "dapAn": [
+       "A full count",
+       "A random sample",
+       "Typed in by you"
+      ],
+      "dung": 1,
+      "vi": "That makes it fast, and sometimes off."
+     }
+    ]
+   }
+  },
+  "postgresql-11-1-giao-dich": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một câu lỗi trong giao dịch, và mọi câu sau đều bị từ chối dù chúng hoàn toàn đúng. Đó không phải máy chủ giận. Bài này chỉ cách lùi về giữa chừng thay vì bỏ hết.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bị đầu độc và được cứu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bị đầu độc",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "BEGIN"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation \"accounts\" violates check constraint \"accounts_balance_check\"\nERROR:  current transaction is aborted, "
+          },
+          {
+           "v": "xa",
+           "t": "commands ignored until end of transaction block"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "commands ignored until end of transaction block",
+           "nghia": "Mọi lệnh sau đó bị bỏ qua, đúng hay sai không quan trọng."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "Gõ COMMIT mà nhận ROLLBACK. Hãy đọc chữ máy chủ trả về."
+          }
+         ]
+        },
+        {
+         "ten": "SAVEPOINT",
+         "mau": [
+          {
+           "v": "",
+           "t": "UPDATE 1\n"
+          },
+          {
+           "v": "tu",
+           "t": "SAVEPOINT"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation \"accounts\" violates check constraint \"accounts_balance_check\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          },
+          {
+           "v": "",
+           "t": "\nUPDATE 1\n"
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "SAVEPOINT",
+           "nghia": "Cắm một cái mốc."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "Lùi về mốc. Phần trước mốc còn nguyên."
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT",
+           "nghia": "Lần này lưu thật: chuyển 40 thành công."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Không gõ BEGIN thì một câu UPDATE có nằm trong giao dịch không?",
+      "dapAn": [
+       "Không",
+       "Có, một giao dịch riêng tự mở tự đóng",
+       "Chỉ với INSERT"
+      ],
+      "dung": 1,
+      "vi": "Vì vậy một câu lệnh không bao giờ sửa được một nửa."
+     },
+     {
+      "hoi": "Tạo bảng rồi ROLLBACK. Bảng còn không?",
+      "dapAn": [
+       "Còn",
+       "Không",
+       "Còn nhưng rỗng"
+      ],
+      "dung": 1,
+      "vi": "PostgreSQL cho cả lệnh đổi cấu trúc vào giao dịch. Nhiều hệ khác thì không."
+     },
+     {
+      "hoi": "Có nên gọi API thanh toán khi đang mở giao dịch không?",
+      "dapAn": [
+       "Nên, cho gọn",
+       "Không, khoá bị giữ suốt lúc chờ mạng",
+       "Tuỳ ngân hàng"
+      ],
+      "dung": 1,
+      "vi": "Và gọi API thì ROLLBACK không rút lại được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One statement in a transaction fails and everything after it is refused, even though it is correct. The server is not sulking. This lesson shows how to step back halfway instead of losing it all.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Poisoned, then rescued",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Poisoned",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "BEGIN"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation \"accounts\" violates check constraint \"accounts_balance_check\"\nERROR:  current transaction is aborted, "
+          },
+          {
+           "v": "xa",
+           "t": "commands ignored until end of transaction block"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "commands ignored until end of transaction block",
+           "nghia": "Everything after is ignored, right or wrong."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "You typed COMMIT and got ROLLBACK. Read what the server answers."
+          }
+         ]
+        },
+        {
+         "ten": "SAVEPOINT",
+         "mau": [
+          {
+           "v": "",
+           "t": "UPDATE 1\n"
+          },
+          {
+           "v": "tu",
+           "t": "SAVEPOINT"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  new row for relation \"accounts\" violates check constraint \"accounts_balance_check\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          },
+          {
+           "v": "",
+           "t": "\nUPDATE 1\n"
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "SAVEPOINT",
+           "nghia": "Plant a marker."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "Back to the marker. What came before it survives."
+          },
+          {
+           "v": "ok",
+           "t": "COMMIT",
+           "nghia": "This time it really saves: 40 was transferred."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Without BEGIN, is a single UPDATE inside a transaction?",
+      "dapAn": [
+       "No",
+       "Yes, its own, opened and closed for you",
+       "Only INSERT"
+      ],
+      "dung": 1,
+      "vi": "So a statement never changes only half of its rows."
+     },
+     {
+      "hoi": "You create a table, then ROLLBACK. Is the table there?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "Yes, empty"
+      ],
+      "dung": 1,
+      "vi": "PostgreSQL puts schema changes in transactions too. Many others do not."
+     },
+     {
+      "hoi": "Should you call a payment API while a transaction is open?",
+      "dapAn": [
+       "Yes, it is tidy",
+       "No, locks are held while the network is slow",
+       "It depends on the bank"
+      ],
+      "dung": 1,
+      "vi": "And ROLLBACK cannot take back an API call."
+     }
+    ]
+   }
+  },
+  "postgresql-11-2-mvcc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "100.000 dòng, sửa hết hai lần, bảng nặng gấp ba. PostgreSQL không ghi đè. Nó viết bản mới và để bản cũ lại cho người đang đọc.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Sửa là viết một dòng mới",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trước",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "(0,1)"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "741"
+          },
+          {
+           "v": "",
+           "t": " |    0 |  1 | first"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "(0,1)",
+           "nghia": "Chỗ nằm trên đĩa: trang 0, ô 1."
+          },
+          {
+           "v": "gv",
+           "t": "741",
+           "nghia": "Số của giao dịch đã tạo ra nó."
+          }
+         ]
+        },
+        {
+         "ten": "Sau",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "(0,2)"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "742"
+          },
+          {
+           "v": "",
+           "t": " |    0 |  1 | second"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "(0,2)",
+           "nghia": "Đã sang ô 2. Đây là một dòng khác. Dòng cũ vẫn nằm ở ô 1."
+          },
+          {
+           "v": "gv",
+           "t": "742",
+           "nghia": "Do giao dịch kế tiếp tạo ra."
+          }
+         ]
+        },
+        {
+         "ten": "Xác dòng",
+         "mau": [
+          {
+           "v": "",
+           "t": "     "
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": " |     "
+          },
+          {
+           "v": "xa",
+           "t": "199915"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "100000",
+           "nghia": "Dòng đang sống."
+          },
+          {
+           "v": "xa",
+           "t": "199915",
+           "nghia": "Dòng đã chết, chờ `VACUUM` dọn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Người đọc không phải chờ người ghi",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Phiên A",
+         "phu": "đang sửa"
+        },
+        {
+         "id": "t",
+         "ten": "accounts",
+         "phu": "hai phiên bản"
+        },
+        {
+         "id": "b",
+         "ten": "Phiên B",
+         "phu": "đang đọc"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "t",
+         "nhan": "trừ 10",
+         "dong": "A│ UPDATE accounts SET balance = balance - 10 WHERE id = 'A';"
+        },
+        {
+         "tu": "t",
+         "den": "b",
+         "nhan": "50",
+         "ketQua": "duoc",
+         "dong": "B│  A  |   50.00"
+        },
+        {
+         "tu": "a",
+         "den": "t",
+         "nhan": "COMMIT",
+         "dong": "A│ COMMIT;"
+        },
+        {
+         "tu": "t",
+         "den": "b",
+         "nhan": "40",
+         "ketQua": "duoc",
+         "dong": "B│  A  |   40.00"
+        }
+       ],
+       "ketLuan": "B nhận ngay bản cũ 50 mà không phải đợi. A commit xong thì lần đọc sau mới thấy 40."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Xoá nửa bảng rồi mà tệp không nhỏ lại. Vì sao?",
+      "dapAn": [
+       "Xoá chưa xong",
+       "Chỗ trống được giữ lại để dùng cho dòng mới",
+       "Lỗi"
+      ],
+      "dung": 1,
+      "vi": "Chỉ `VACUUM FULL` trả chỗ về cho hệ điều hành, và nó khoá bảng."
+     },
+     {
+      "hoi": "Một giao dịch quên đóng suốt đêm gây hại gì?",
+      "dapAn": [
+       "Không gì",
+       "Dòng chết không được dọn, bảng cứ phình",
+       "Mất dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "Bản cũ phải giữ lại phòng khi nó còn cần."
+     },
+     {
+      "hoi": "Hai người cùng sửa một dòng thì sao?",
+      "dapAn": [
+       "Cả hai cùng sửa được",
+       "Người sau chờ người trước xong",
+       "Báo lỗi ngay"
+      ],
+      "dung": 1,
+      "vi": "Ghi với ghi thì vẫn phải chờ nhau."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "100,000 rows, all updated twice, and the table is three times heavier. PostgreSQL never overwrites. It writes a new version and leaves the old one for whoever is still reading.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "An update is a new row",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Before",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "(0,1)"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "741"
+          },
+          {
+           "v": "",
+           "t": " |    0 |  1 | first"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "(0,1)",
+           "nghia": "Its place on disk: page 0, slot 1."
+          },
+          {
+           "v": "gv",
+           "t": "741",
+           "nghia": "The transaction that created it."
+          }
+         ]
+        },
+        {
+         "ten": "After",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "(0,2)"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "gv",
+           "t": "742"
+          },
+          {
+           "v": "",
+           "t": " |    0 |  1 | second"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "(0,2)",
+           "nghia": "Now in slot 2. This is another row. The old one is still in slot 1."
+          },
+          {
+           "v": "gv",
+           "t": "742",
+           "nghia": "Made by the next transaction."
+          }
+         ]
+        },
+        {
+         "ten": "Dead rows",
+         "mau": [
+          {
+           "v": "",
+           "t": "     "
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": " |     "
+          },
+          {
+           "v": "xa",
+           "t": "199915"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "100000",
+           "nghia": "Live rows."
+          },
+          {
+           "v": "xa",
+           "t": "199915",
+           "nghia": "Dead rows waiting for `VACUUM`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Readers do not wait for writers",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Session A",
+         "phu": "updating"
+        },
+        {
+         "id": "t",
+         "ten": "accounts",
+         "phu": "two versions"
+        },
+        {
+         "id": "b",
+         "ten": "Session B",
+         "phu": "reading"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "t",
+         "nhan": "take 10",
+         "dong": "A│ UPDATE accounts SET balance = balance - 10 WHERE id = 'A';"
+        },
+        {
+         "tu": "t",
+         "den": "b",
+         "nhan": "50",
+         "ketQua": "duoc",
+         "dong": "B│  A  |   50.00"
+        },
+        {
+         "tu": "a",
+         "den": "t",
+         "nhan": "COMMIT",
+         "dong": "A│ COMMIT;"
+        },
+        {
+         "tu": "t",
+         "den": "b",
+         "nhan": "40",
+         "ketQua": "duoc",
+         "dong": "B│  A  |   40.00"
+        }
+       ],
+       "ketLuan": "B gets the old 50 at once, with no waiting. After A commits, the next read shows 40."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You delete half a table and the file does not shrink. Why?",
+      "dapAn": [
+       "The delete is unfinished",
+       "The space is kept for new rows",
+       "It is a bug"
+      ],
+      "dung": 1,
+      "vi": "Only `VACUUM FULL` gives space back, and it locks the table."
+     },
+     {
+      "hoi": "What harm does a transaction left open all night do?",
+      "dapAn": [
+       "None",
+       "Dead rows cannot be cleaned and tables keep growing",
+       "Data is lost"
+      ],
+      "dung": 1,
+      "vi": "Old versions are kept in case it still needs them."
+     },
+     {
+      "hoi": "Two people update the same row. What happens?",
+      "dapAn": [
+       "Both succeed at once",
+       "The second waits for the first",
+       "An error at once"
+      ],
+      "dung": 1,
+      "vi": "Writers still wait for writers."
+     }
+    ]
+   }
+  },
+  "postgresql-11-3-muc-co-lap": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai người cùng trực. Mỗi người xem lịch, thấy còn người kia, nên xin nghỉ. Kết quả: không còn ai trực, mà không ai làm gì sai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng câu chuyện, hai mức cô lập",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Repeatable Read",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Mai"
+          },
+          {
+           "v": "",
+           "t": "   | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "f",
+           "nghia": "Cả hai cùng nghỉ. Không ai ghi đè ai nên máy chủ thấy ổn."
+          }
+         ]
+        },
+        {
+         "ten": "Serializable",
+         "mau": [
+          {
+           "v": "",
+           "t": "B│ "
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  could not serialize access due to read/write dependencies among transactions\nB│ "
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  The transaction might succeed "
+          },
+          {
+           "v": "ok",
+           "t": "if retried"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ERROR",
+           "nghia": "Máy chủ thấy B đã đọc thứ mà A vừa đổi, nên huỷ B."
+          },
+          {
+           "v": "ok",
+           "t": "if retried",
+           "nghia": "Chạy lại là được. Code của bạn phải lo phần đó."
+          }
+         ]
+        },
+        {
+         "ten": "Read Committed",
+         "mau": [
+          {
+           "v": "",
+           "t": "A│   "
+          },
+          {
+           "v": "gv",
+           "t": "100.00"
+          },
+          {
+           "v": "",
+           "t": "\nA│   "
+          },
+          {
+           "v": "xa",
+           "t": "999.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100.00",
+           "nghia": "Lần đọc đầu."
+          },
+          {
+           "v": "xa",
+           "t": "999.00",
+           "nghia": "Cùng giao dịch, đọc lại ra số khác vì có người vừa commit. Đây là mức mặc định."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Báo cáo gồm năm truy vấn, các con số phải khớp nhau. Mức nào?",
+      "dapAn": [
+       "Read Committed",
+       "Repeatable Read",
+       "Không cần giao dịch"
+      ],
+      "dung": 1,
+      "vi": "Cả năm câu nhìn cùng một bức ảnh."
+     },
+     {
+      "hoi": "Dùng Serializable thì code phải có thêm gì?",
+      "dapAn": [
+       "Thêm index",
+       "Vòng thử lại khi gặp lỗi 40001",
+       "Khoá bảng"
+      ],
+      "dung": 1,
+      "vi": "Bị huỷ là chuyện bình thường ở mức này."
+     },
+     {
+      "hoi": "Trừ kho thì có cần tăng mức cô lập không?",
+      "dapAn": [
+       "Bắt buộc",
+       "Thường không, một câu UPDATE tự trừ và tự kiểm là đủ",
+       "Phải dùng Serializable"
+      ],
+      "dung": 1,
+      "vi": "Mức cao dành cho luật trải trên nhiều dòng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two people are on call. Each checks, sees the other, and takes the night off. Now nobody is on call, and neither did anything wrong.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One story, two isolation levels",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Repeatable Read",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Mai"
+          },
+          {
+           "v": "",
+           "t": "   | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "f",
+           "nghia": "Both are off. Nobody overwrote anybody, so the server sees no problem."
+          }
+         ]
+        },
+        {
+         "ten": "Serializable",
+         "mau": [
+          {
+           "v": "",
+           "t": "B│ "
+          },
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  could not serialize access due to read/write dependencies among transactions\nB│ "
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  The transaction might succeed "
+          },
+          {
+           "v": "ok",
+           "t": "if retried"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ERROR",
+           "nghia": "The server saw that B read what A just changed, so it cancelled B."
+          },
+          {
+           "v": "ok",
+           "t": "if retried",
+           "nghia": "Run it again. Your code has to do that part."
+          }
+         ]
+        },
+        {
+         "ten": "Read Committed",
+         "mau": [
+          {
+           "v": "",
+           "t": "A│   "
+          },
+          {
+           "v": "gv",
+           "t": "100.00"
+          },
+          {
+           "v": "",
+           "t": "\nA│   "
+          },
+          {
+           "v": "xa",
+           "t": "999.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100.00",
+           "nghia": "The first read."
+          },
+          {
+           "v": "xa",
+           "t": "999.00",
+           "nghia": "The same transaction reads another number, because someone committed. This is the default level."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A report runs five queries and the numbers must agree. Which level?",
+      "dapAn": [
+       "Read Committed",
+       "Repeatable Read",
+       "No transaction"
+      ],
+      "dung": 1,
+      "vi": "All five see the same snapshot."
+     },
+     {
+      "hoi": "What must your code add to use Serializable?",
+      "dapAn": [
+       "More indexes",
+       "A retry loop for error 40001",
+       "Table locks"
+      ],
+      "dung": 1,
+      "vi": "Being cancelled is normal at this level."
+     },
+     {
+      "hoi": "Do you need a higher level to reduce stock?",
+      "dapAn": [
+       "Always",
+       "Usually not, one UPDATE that subtracts and checks is enough",
+       "Serializable"
+      ],
+      "dung": 1,
+      "vi": "Higher levels are for rules that span several rows."
+     }
+    ],
+    "dichTu": {
+     "Mai": "Mai"
+    }
+   }
+  },
+  "postgresql-12-2-trigger": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một trigger viết thiếu một dòng, và mọi lệnh INSERT biến mất mà không có lỗi nào. Trigger mạnh ở chỗ không ai quên được nó, và nguy hiểm cũng ở đó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Nhật ký và cái bẫy",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Nhật ký",
+         "mau": [
+          {
+           "v": "",
+           "t": "   1 | "
+          },
+          {
+           "v": "tu",
+           "t": "UPDATE"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "37"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "42"
+          },
+          {
+           "v": "",
+           "t": "\n   2 | "
+          },
+          {
+           "v": "tu",
+           "t": "UPDATE"
+          },
+          {
+           "v": "",
+           "t": " | 74 | 79\n 500 | "
+          },
+          {
+           "v": "xa",
+           "t": "DELETE"
+          },
+          {
+           "v": "",
+           "t": " | 17 |"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "UPDATE",
+           "nghia": "Việc đã xảy ra, dù do app, script hay ai gõ tay."
+          },
+          {
+           "v": "gv",
+           "t": "37",
+           "nghia": "Giá trị cũ (OLD)."
+          },
+          {
+           "v": "ok",
+           "t": "42",
+           "nghia": "Giá trị mới (NEW)."
+          },
+          {
+           "v": "xa",
+           "t": "DELETE",
+           "nghia": "Xoá thì không có giá trị mới."
+          }
+         ]
+        },
+        {
+         "ten": "Nuốt dòng",
+         "mau": [
+          {
+           "v": "",
+           "t": "INSERT 0 "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "0 dòng được chèn. Trigger `BEFORE` trả về NULL nghĩa là \"bỏ qua\", và không có lỗi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn tự ghi `updated_at` thì dùng loại nào?",
+      "dapAn": [
+       "`BEFORE UPDATE`",
+       "`AFTER UPDATE`",
+       "Loại nào cũng được"
+      ],
+      "dung": 0,
+      "vi": "Chỉ trước khi ghi mới sửa được dòng sắp ghi."
+     },
+     {
+      "hoi": "Lệnh trong trigger bị lỗi thì lệnh gốc thế nào?",
+      "dapAn": [
+       "Vẫn chạy",
+       "Bị huỷ theo",
+       "Chạy lại"
+      ],
+      "dung": 1,
+      "vi": "Chúng chung một giao dịch."
+     },
+     {
+      "hoi": "Có nên gửi email trong trigger không?",
+      "dapAn": [
+       "Nên",
+       "Không, ghi vào một bảng rồi để tiến trình khác gửi",
+       "Chỉ email ngắn"
+      ],
+      "dung": 1,
+      "vi": "Email đã gửi thì ROLLBACK không lấy lại được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A trigger with one missing line, and every INSERT vanishes without an error. Triggers are strong because nobody can forget them, and dangerous for the same reason.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A log and a trap",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Audit log",
+         "mau": [
+          {
+           "v": "",
+           "t": "   1 | "
+          },
+          {
+           "v": "tu",
+           "t": "UPDATE"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "gv",
+           "t": "37"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "42"
+          },
+          {
+           "v": "",
+           "t": "\n   2 | "
+          },
+          {
+           "v": "tu",
+           "t": "UPDATE"
+          },
+          {
+           "v": "",
+           "t": " | 74 | 79\n 500 | "
+          },
+          {
+           "v": "xa",
+           "t": "DELETE"
+          },
+          {
+           "v": "",
+           "t": " | 17 |"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "UPDATE",
+           "nghia": "What happened, whether from the app, a script or by hand."
+          },
+          {
+           "v": "gv",
+           "t": "37",
+           "nghia": "The old value (OLD)."
+          },
+          {
+           "v": "ok",
+           "t": "42",
+           "nghia": "The new value (NEW)."
+          },
+          {
+           "v": "xa",
+           "t": "DELETE",
+           "nghia": "A delete has no new value."
+          }
+         ]
+        },
+        {
+         "ten": "Swallowed",
+         "mau": [
+          {
+           "v": "",
+           "t": "INSERT 0 "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "0 rows inserted. A `BEFORE` trigger that returns NULL means \"skip\", with no error."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which kind sets `updated_at` for you?",
+      "dapAn": [
+       "`BEFORE UPDATE`",
+       "`AFTER UPDATE`",
+       "Either"
+      ],
+      "dung": 0,
+      "vi": "Only before the write can the row still be changed."
+     },
+     {
+      "hoi": "The trigger fails. What about the original statement?",
+      "dapAn": [
+       "It still runs",
+       "It is undone too",
+       "It is retried"
+      ],
+      "dung": 1,
+      "vi": "They share one transaction."
+     },
+     {
+      "hoi": "Should a trigger send an e-mail?",
+      "dapAn": [
+       "Yes",
+       "No, write to a table and let another process send it",
+       "Only short ones"
+      ],
+      "dung": 1,
+      "vi": "ROLLBACK cannot unsend an e-mail."
+     }
+    ]
+   }
+  },
+  "postgresql-12-4-materialized-view": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Báo cáo tính lại từ một triệu sự kiện mỗi lần mở: 49,7 mili giây. Lưu sẵn kết quả: 0,023. Đổi lại, con số bạn thấy có thể đã cũ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mới hay nhanh",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lệch nhau",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "view"
+          },
+          {
+           "v": "",
+           "t": "    |       "
+          },
+          {
+           "v": "ok",
+           "t": "3433"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "xa",
+           "t": "matview"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "xa",
+           "t": "1433"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "3433",
+           "nghia": "View thường: tính lại lúc hỏi, luôn đúng."
+          },
+          {
+           "v": "xa",
+           "t": "1433",
+           "nghia": "Materialized view: ảnh chụp từ lần làm mới trước, chưa biết ghi chú vừa thêm."
+          }
+         ]
+        },
+        {
+         "ten": "Không cho làm mới",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot refresh materialized view \"public.note_summary_mv\" "
+          },
+          {
+           "v": "ca",
+           "t": "concurrently"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  Create a unique index with no WHERE clause"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "concurrently",
+           "nghia": "Làm mới mà không chặn người đang đọc."
+          },
+          {
+           "v": "ok",
+           "t": "HINT",
+           "nghia": "Cần một index duy nhất để so dòng cũ với dòng mới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Một ngày trong một triệu sự kiện",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây",
+       "moTa": "Cùng câu hỏi, cùng đáp án.",
+       "nhom": [
+        {
+         "ten": "view",
+         "ghiChu": "tính lại",
+         "so": 49.685
+        },
+        {
+         "ten": "matview",
+         "ghiChu": "đọc sẵn",
+         "so": 0.023
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trang nào hợp với materialized view?",
+      "dapAn": [
+       "Số dư tài khoản",
+       "Bảng thống kê cập nhật mỗi giờ",
+       "Giỏ hàng"
+      ],
+      "dung": 1,
+      "vi": "Chỗ mà cũ vài chục phút không sao."
+     },
+     {
+      "hoi": "Nó có tự cập nhật khi bảng gốc đổi không?",
+      "dapAn": [
+       "Có",
+       "Không, bạn phải gọi REFRESH",
+       "Mỗi phút một lần"
+      ],
+      "dung": 1,
+      "vi": "Đặt một lịch chạy và ghi giờ cập nhật lên trang."
+     },
+     {
+      "hoi": "View thường có làm truy vấn nhanh hơn không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chỉ là một câu truy vấn có tên",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Lợi ở chỗ sửa một nơi, mọi nơi cùng đúng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A report recalculated from a million events every time: 49.7 milliseconds. Stored in advance: 0.023. The price is that the number may be out of date.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Fresh or fast",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "They differ",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "view"
+          },
+          {
+           "v": "",
+           "t": "    |       "
+          },
+          {
+           "v": "ok",
+           "t": "3433"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "xa",
+           "t": "matview"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "xa",
+           "t": "1433"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "3433",
+           "nghia": "A plain view: worked out when asked, always right."
+          },
+          {
+           "v": "xa",
+           "t": "1433",
+           "nghia": "A materialized view: a snapshot from the last refresh. It has not seen the new note."
+          }
+         ]
+        },
+        {
+         "ten": "Refresh refused",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot refresh materialized view \"public.note_summary_mv\" "
+          },
+          {
+           "v": "ca",
+           "t": "concurrently"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "HINT"
+          },
+          {
+           "v": "",
+           "t": ":  Create a unique index with no WHERE clause"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "concurrently",
+           "nghia": "Refresh without blocking readers."
+          },
+          {
+           "v": "ok",
+           "t": "HINT",
+           "nghia": "It needs a unique index to match old rows with new ones."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "One day out of a million events",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds",
+       "moTa": "The same question and the same answer.",
+       "nhom": [
+        {
+         "ten": "view",
+         "ghiChu": "recalculated",
+         "so": 49.685
+        },
+        {
+         "ten": "matview",
+         "ghiChu": "ready made",
+         "so": 0.023
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which page suits a materialized view?",
+      "dapAn": [
+       "An account balance",
+       "Statistics refreshed every hour",
+       "A shopping cart"
+      ],
+      "dung": 1,
+      "vi": "Where being half an hour old does no harm."
+     },
+     {
+      "hoi": "Does it update itself when the base table changes?",
+      "dapAn": [
+       "Yes",
+       "No, you call REFRESH",
+       "Every minute"
+      ],
+      "dung": 1,
+      "vi": "Schedule it, and show the time of the last refresh."
+     },
+     {
+      "hoi": "Does a plain view make a query faster?",
+      "dapAn": [
+       "Yes",
+       "No, it is only a query with a name",
+       "Sometimes"
+      ],
+      "dung": 1,
+      "vi": "The gain is fixing one place for everyone."
+     }
+    ]
+   }
+  },
+  "postgresql-13-1-jsonb": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Laptop có RAM và CPU, bàn phím thì không. Thêm cột cho từng loại hàng thì bảng đầy ô trống. `jsonb` giữ phần khác nhau, còn phần chung vẫn là cột.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một mũi tên và hai mũi tên",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "-> / ->>",
+         "mau": [
+          {
+           "v": "",
+           "t": " Laptop Pro 14 | "
+          },
+          {
+           "v": "xa",
+           "t": "\"Acme\""
+          },
+          {
+           "v": "",
+           "t": "  | "
+          },
+          {
+           "v": "ok",
+           "t": "Acme"
+          },
+          {
+           "v": "",
+           "t": "        | string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"Acme\"",
+           "nghia": "`->` trả về JSON, nên còn dấu ngoặc kép. So với chữ Acme là không khớp."
+          },
+          {
+           "v": "ok",
+           "t": "Acme",
+           "nghia": "`->>` trả về chữ. Dùng cái này để lọc và hiển thị."
+          }
+         ]
+        },
+        {
+         "ten": "Khoá thiếu",
+         "mau": [
+          {
+           "v": "",
+           "t": " Laptop Pro 14 | "
+          },
+          {
+           "v": "gv",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": "  | M3\n Phone X       | "
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": "   |"
+          },
+          {
+           "v": "xa",
+           "t": " "
+          },
+          {
+           "v": "",
+           "t": "\n Keyboard K1   |     |"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "16",
+           "nghia": "Có khoá thì ra giá trị."
+          },
+          {
+           "v": "gv",
+           "t": "8",
+           "nghia": "Điện thoại có RAM nhưng không ghi CPU, ô sau để trống. Gõ sai tên khoá cũng y như vậy, không có lỗi."
+          }
+         ]
+        },
+        {
+         "ten": "json / jsonb",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"b\":1,\"a\":2,"
+          },
+          {
+           "v": "xa",
+           "t": "\"a\":3"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "\"a\": 3"
+          },
+          {
+           "v": "",
+           "t": ", \"b\": 1}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"a\":3",
+           "nghia": "`json` giữ nguyên chữ, cả khoá trùng."
+          },
+          {
+           "v": "ok",
+           "t": "\"a\": 3",
+           "nghia": "`jsonb` chỉ giữ cái sau cùng, và đọc nhanh hơn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chọn `json` hay `jsonb`?",
+      "dapAn": [
+       "json",
+       "jsonb",
+       "Như nhau"
+      ],
+      "dung": 1,
+      "vi": "Đánh index được và không phải đọc lại chữ mỗi lần."
+     },
+     {
+      "hoi": "Lọc theo một khoá trong jsonb mà ra rỗng. Nghi gì?",
+      "dapAn": [
+       "Mất dữ liệu",
+       "Gõ sai tên khoá, hoặc dùng `->` thay cho `->>`",
+       "Thiếu quyền"
+      ],
+      "dung": 1,
+      "vi": "Cả hai đều im lặng."
+     },
+     {
+      "hoi": "Giá bán nên nằm trong jsonb không?",
+      "dapAn": [
+       "Nên",
+       "Không, nó luôn có và cần đúng kiểu",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Để cột thì có numeric, NOT NULL và CHECK."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Laptops have RAM and a CPU, keyboards do not. A column for every kind of product leaves the table full of holes. `jsonb` holds what varies while the rest stays in columns.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One arrow or two",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "-> / ->>",
+         "mau": [
+          {
+           "v": "",
+           "t": " Laptop Pro 14 | "
+          },
+          {
+           "v": "xa",
+           "t": "\"Acme\""
+          },
+          {
+           "v": "",
+           "t": "  | "
+          },
+          {
+           "v": "ok",
+           "t": "Acme"
+          },
+          {
+           "v": "",
+           "t": "        | string"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"Acme\"",
+           "nghia": "`->` returns JSON, quotes included. Compare it with the text Acme and nothing matches."
+          },
+          {
+           "v": "ok",
+           "t": "Acme",
+           "nghia": "`->>` returns text. Use it to filter and display."
+          }
+         ]
+        },
+        {
+         "ten": "Missing key",
+         "mau": [
+          {
+           "v": "",
+           "t": " Laptop Pro 14 | "
+          },
+          {
+           "v": "gv",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": "  | M3\n Phone X       | "
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": "   |"
+          },
+          {
+           "v": "xa",
+           "t": " "
+          },
+          {
+           "v": "",
+           "t": "\n Keyboard K1   |     |"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "16",
+           "nghia": "The key exists, so you get a value."
+          },
+          {
+           "v": "gv",
+           "t": "8",
+           "nghia": "The phone has RAM but no CPU entry, so the next cell is empty. A misspelt key looks just the same, with no error."
+          }
+         ]
+        },
+        {
+         "ten": "json / jsonb",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"b\":1,\"a\":2,"
+          },
+          {
+           "v": "xa",
+           "t": "\"a\":3"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "\"a\": 3"
+          },
+          {
+           "v": "",
+           "t": ", \"b\": 1}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "\"a\":3",
+           "nghia": "`json` keeps the text as it is, duplicate keys included."
+          },
+          {
+           "v": "ok",
+           "t": "\"a\": 3",
+           "nghia": "`jsonb` keeps the last one only, and reads faster."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`json` or `jsonb`?",
+      "dapAn": [
+       "json",
+       "jsonb",
+       "No difference"
+      ],
+      "dung": 1,
+      "vi": "It can be indexed and is not re-parsed on every read."
+     },
+     {
+      "hoi": "You filter on a jsonb key and get nothing. What do you suspect?",
+      "dapAn": [
+       "Lost data",
+       "A misspelt key, or `->` instead of `->>`",
+       "Permissions"
+      ],
+      "dung": 1,
+      "vi": "Both are silent."
+     },
+     {
+      "hoi": "Should the price live in jsonb?",
+      "dapAn": [
+       "Yes",
+       "No, it is always there and needs a proper type",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "As a column it gets numeric, NOT NULL and CHECK."
+     }
+    ]
+   }
+  },
+  "postgresql-13-3-full-text-search": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Gõ \"index\" phải ra cả bài viết \"indexes\" và \"indexing\". `LIKE` không làm được. PostgreSQL có sẵn bộ tìm kiếm hiểu chuyện đó, khỏi cần thêm một máy chủ nữa.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Câu văn biến thành từ khoá",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "to_tsvector",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "'brown':3"
+          },
+          {
+           "v": "",
+           "t": " 'dog':10 "
+          },
+          {
+           "v": "ok",
+           "t": "'fox':4"
+          },
+          {
+           "v": "",
+           "t": " 'jump':6 "
+          },
+          {
+           "v": "ca",
+           "t": "'lazi':9"
+          },
+          {
+           "v": "",
+           "t": " 'quick':2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'fox':4",
+           "nghia": "\"foxes\" được đưa về gốc \"fox\". Số 4 là vị trí trong câu."
+          },
+          {
+           "v": "ca",
+           "t": "'lazi':9",
+           "nghia": "Gốc không phải lúc nào cũng là một từ thật. Chữ tìm kiếm cũng bị rút y như vậy nên vẫn khớp."
+          },
+          {
+           "v": "tu",
+           "t": "'brown':3",
+           "nghia": "Những từ như \"the\" hay \"over\" đã bị bỏ."
+          }
+         ]
+        },
+        {
+         "ten": "Xếp hạng",
+         "mau": [
+          {
+           "v": "",
+           "t": "  1 | PostgreSQL indexing basics | "
+          },
+          {
+           "v": "ok",
+           "t": "0.6957"
+          },
+          {
+           "v": "",
+           "t": "\n  3 | Fast queries with indexes  | "
+          },
+          {
+           "v": "gv",
+           "t": "0.6687"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.6957",
+           "nghia": "Từ khoá có trong tiêu đề và nhiều lần trong bài nên lên trước."
+          },
+          {
+           "v": "gv",
+           "t": "0.6687",
+           "nghia": "Bài này viết \"indexes\", vẫn được tìm ra."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thêm một index GIN",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây trên 200.000 bài",
+       "moTa": "Từ quét cả bảng thành tra mục lục.",
+       "nhom": [
+        {
+         "ten": "Seq Scan",
+         "ghiChu": "chưa có index",
+         "so": 15.104
+        },
+        {
+         "ten": "GIN",
+         "ghiChu": "có index",
+         "so": 0.057
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tiếng Việt thì sao?",
+      "dapAn": [
+       "Dùng cấu hình english",
+       "Dùng cấu hình simple, kèm bỏ dấu nếu cần",
+       "Không tìm được"
+      ],
+      "dung": 1,
+      "vi": "Không có bộ rút gốc cho tiếng Việt, và cũng ít cần vì từ không biến đổi."
+     },
+     {
+      "hoi": "Người dùng gõ một chuỗi bất kỳ vào ô tìm kiếm. Hàm nào an toàn?",
+      "dapAn": [
+       "`to_tsquery`",
+       "`websearch_to_tsquery`",
+       "`LIKE`"
+      ],
+      "dung": 1,
+      "vi": "Nó không báo lỗi khi gõ sai cú pháp."
+     },
+     {
+      "hoi": "Khi nào mới cần tới Elasticsearch?",
+      "dapAn": [
+       "Ngay từ đầu",
+       "Khi tìm kiếm là tính năng chính và đã vượt sức PostgreSQL",
+       "Khi có trên 100 bài"
+      ],
+      "dung": 1,
+      "vi": "Thêm một hệ thống là thêm một thứ phải giữ cho khớp."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Searching \"index\" should find \"indexes\" and \"indexing\" too. `LIKE` cannot. PostgreSQL has a search engine built in that understands this, with no extra server.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A sentence becomes keywords",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "to_tsvector",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "'brown':3"
+          },
+          {
+           "v": "",
+           "t": " 'dog':10 "
+          },
+          {
+           "v": "ok",
+           "t": "'fox':4"
+          },
+          {
+           "v": "",
+           "t": " 'jump':6 "
+          },
+          {
+           "v": "ca",
+           "t": "'lazi':9"
+          },
+          {
+           "v": "",
+           "t": " 'quick':2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'fox':4",
+           "nghia": "\"foxes\" is reduced to its root, \"fox\". The 4 is its position."
+          },
+          {
+           "v": "ca",
+           "t": "'lazi':9",
+           "nghia": "The root is not always a real word. The search term is reduced the same way, so they still match."
+          },
+          {
+           "v": "tu",
+           "t": "'brown':3",
+           "nghia": "Words like \"the\" and \"over\" are gone."
+          }
+         ]
+        },
+        {
+         "ten": "Ranking",
+         "mau": [
+          {
+           "v": "",
+           "t": "  1 | PostgreSQL indexing basics | "
+          },
+          {
+           "v": "ok",
+           "t": "0.6957"
+          },
+          {
+           "v": "",
+           "t": "\n  3 | Fast queries with indexes  | "
+          },
+          {
+           "v": "gv",
+           "t": "0.6687"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.6957",
+           "nghia": "The keyword is in the title and repeated in the text, so it ranks first."
+          },
+          {
+           "v": "gv",
+           "t": "0.6687",
+           "nghia": "This one says \"indexes\" and is found anyway."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Add one GIN index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds over 200,000 articles",
+       "moTa": "From scanning the table to looking it up.",
+       "nhom": [
+        {
+         "ten": "Seq Scan",
+         "ghiChu": "no index",
+         "so": 15.104
+        },
+        {
+         "ten": "GIN",
+         "ghiChu": "indexed",
+         "so": 0.057
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What about Vietnamese?",
+      "dapAn": [
+       "Use the english configuration",
+       "Use the simple configuration, removing accents if needed",
+       "It cannot be searched"
+      ],
+      "dung": 1,
+      "vi": "There is no stemmer for Vietnamese, and little need, since words do not change form."
+     },
+     {
+      "hoi": "Users type anything into the search box. Which function is safe?",
+      "dapAn": [
+       "`to_tsquery`",
+       "`websearch_to_tsquery`",
+       "`LIKE`"
+      ],
+      "dung": 1,
+      "vi": "It does not fail on odd syntax."
+     },
+     {
+      "hoi": "When do you need Elasticsearch?",
+      "dapAn": [
+       "From day one",
+       "When search is the main feature and has outgrown PostgreSQL",
+       "Past 100 articles"
+      ],
+      "dung": 1,
+      "vi": "One more system is one more thing to keep in step."
+     }
+    ]
+   }
+  },
+  "postgresql-13-4-trigram": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Gõ sai chính tả cả ba từ mà vẫn ra đúng bài. Bí quyết là cắt chữ thành từng mẩu ba ký tự rồi đếm xem trùng bao nhiêu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Giống nhau bao nhiêu phần",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ba ký tự",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"  c\""
+          },
+          {
+           "v": "",
+           "t": ",\" ca\",\"at \","
+          },
+          {
+           "v": "ok",
+           "t": "cat"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "cat",
+           "nghia": "Một mẩu ba ký tự."
+          },
+          {
+           "v": "ca",
+           "t": "\"  c\"",
+           "nghia": "Thêm khoảng trắng ở đầu, nên hai từ cùng chữ đầu được cộng điểm."
+          }
+         ]
+        },
+        {
+         "ten": "Điểm",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "0.7692308"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "xa",
+           "t": "0.13333334"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.7692308",
+           "nghia": "Gõ sai một chữ: gần như giống hệt."
+          },
+          {
+           "v": "xa",
+           "t": "0.13333334",
+           "nghia": "Hai từ chẳng liên quan."
+          }
+         ]
+        },
+        {
+         "ten": "Tìm bài",
+         "mau": [
+          {
+           "v": "",
+           "t": " PostgreSQL indexing basics | "
+          },
+          {
+           "v": "ok",
+           "t": "0.433"
+          },
+          {
+           "v": "",
+           "t": "\n Fast queries with indexes  | 0.171\n Scaling a database         | "
+          },
+          {
+           "v": "nh",
+           "t": "0.000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.433",
+           "nghia": "Không từ nào gõ đúng, bài cần tìm vẫn đứng đầu."
+          },
+          {
+           "v": "nh",
+           "t": "0.000",
+           "nghia": "Không có mẩu nào chung."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Tìm ở giữa chuỗi",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho ILIKE với %12345%",
+       "moTa": "Loại tìm kiếm mà B-tree chịu thua.",
+       "nhom": [
+        {
+         "ten": "Seq Scan",
+         "ghiChu": "đọc hết",
+         "so": 77.121
+        },
+        {
+         "ten": "GIN trigram",
+         "ghiChu": "có index",
+         "so": 0.075
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Ô \"tìm theo một đoạn mã đơn hàng\" nên dùng gì?",
+      "dapAn": [
+       "Full-text search",
+       "Trigram",
+       "B-tree"
+      ],
+      "dung": 1,
+      "vi": "Full-text làm việc với từ trọn vẹn."
+     },
+     {
+      "hoi": "Chuỗi tìm chỉ có 2 ký tự thì sao?",
+      "dapAn": [
+       "Vẫn nhanh",
+       "Không đủ một mẩu ba ký tự nên khó dùng index",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Bắt gõ ít nhất 3 ký tự rồi mới tìm."
+     },
+     {
+      "hoi": "Muốn dùng phải bật gì?",
+      "dapAn": [
+       "Extension `pg_trgm`",
+       "Một máy chủ mới",
+       "Không gì cả"
+      ],
+      "dung": 0,
+      "vi": "Có sẵn trong PostgreSQL, chỉ cần tạo một lần cho mỗi database."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Misspell all three words and still get the right article. The trick is cutting text into three-letter pieces and counting how many match.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "How alike are they",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Three letters",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"  c\""
+          },
+          {
+           "v": "",
+           "t": ",\" ca\",\"at \","
+          },
+          {
+           "v": "ok",
+           "t": "cat"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "cat",
+           "nghia": "One piece of three letters."
+          },
+          {
+           "v": "ca",
+           "t": "\"  c\"",
+           "nghia": "Padded at the front, so sharing the first letter scores points."
+          }
+         ]
+        },
+        {
+         "ten": "Score",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "0.7692308"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "xa",
+           "t": "0.13333334"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.7692308",
+           "nghia": "One typo: almost identical."
+          },
+          {
+           "v": "xa",
+           "t": "0.13333334",
+           "nghia": "Two unrelated words."
+          }
+         ]
+        },
+        {
+         "ten": "Finding it",
+         "mau": [
+          {
+           "v": "",
+           "t": " PostgreSQL indexing basics | "
+          },
+          {
+           "v": "ok",
+           "t": "0.433"
+          },
+          {
+           "v": "",
+           "t": "\n Fast queries with indexes  | 0.171\n Scaling a database         | "
+          },
+          {
+           "v": "nh",
+           "t": "0.000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.433",
+           "nghia": "Not one word spelt right and the article still comes first."
+          },
+          {
+           "v": "nh",
+           "t": "0.000",
+           "nghia": "Nothing in common."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Searching the middle of a string",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for ILIKE with %12345%",
+       "moTa": "The kind of search a B-tree cannot help.",
+       "nhom": [
+        {
+         "ten": "Seq Scan",
+         "ghiChu": "read all",
+         "so": 77.121
+        },
+        {
+         "ten": "GIN trigram",
+         "ghiChu": "indexed",
+         "so": 0.075
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A box that searches by part of an order code: what fits?",
+      "dapAn": [
+       "Full-text search",
+       "Trigrams",
+       "B-tree"
+      ],
+      "dung": 1,
+      "vi": "Full-text search works with whole words."
+     },
+     {
+      "hoi": "What if the search text is only 2 letters?",
+      "dapAn": [
+       "Still fast",
+       "Too short for a three-letter piece, so the index hardly helps",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Ask for at least 3 letters before searching."
+     },
+     {
+      "hoi": "What must you enable first?",
+      "dapAn": [
+       "The `pg_trgm` extension",
+       "A new server",
+       "Nothing"
+      ],
+      "dung": 0,
+      "vi": "It ships with PostgreSQL. Create it once per database."
+     }
+    ]
+   }
+  },
+  "postgresql-14-1-gia-ket-noi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Truy vấn mất 0,4 mili giây, mở kết nối để chạy nó mất hơn 6. Mỗi yêu cầu mở một kết nối là tốn hầu hết thời gian cho phần chào hỏi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hết chỗ thì không có thương lượng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Hết suất",
+         "mau": [
+          {
+           "v": "",
+           "t": "opened "
+          },
+          {
+           "v": "gv",
+           "t": "100"
+          },
+          {
+           "v": "",
+           "t": " connections before failing\nERROR "
+          },
+          {
+           "v": "ca",
+           "t": "53300"
+          },
+          {
+           "v": "",
+           "t": ": sorry, "
+          },
+          {
+           "v": "xa",
+           "t": "too many clients already"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100",
+           "nghia": "Trần mặc định của PostgreSQL."
+          },
+          {
+           "v": "ca",
+           "t": "53300",
+           "nghia": "Mã lỗi để code của bạn nhận ra."
+          },
+          {
+           "v": "xa",
+           "t": "too many clients already",
+           "nghia": "Yêu cầu mới hỏng ngay, không phải chậm đi."
+          }
+         ]
+        },
+        {
+         "ten": "Suất dành riêng",
+         "mau": [
+          {
+           "v": "",
+           "t": "opened "
+          },
+          {
+           "v": "gv",
+           "t": "97"
+          },
+          {
+           "v": "",
+           "t": " connections before failing\nERROR 53300: remaining connection slots are "
+          },
+          {
+           "v": "ok",
+           "t": "reserved"
+          },
+          {
+           "v": "",
+           "t": " for roles with the SUPERUSER attribute"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "97",
+           "nghia": "App chỉ được 97."
+          },
+          {
+           "v": "ok",
+           "t": "reserved",
+           "nghia": "Ba chỗ cuối để dành cho quản trị, để bạn còn vào mà cứu."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "50 truy vấn, ba cách",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Tổng mili giây",
+       "moTa": "Truy vấn y hệt nhau, chỉ khác cách lấy kết nối.",
+       "nhom": [
+        {
+         "ten": "new connection",
+         "ghiChu": "mở mới mỗi lần",
+         "so": 338.25
+        },
+        {
+         "ten": "one connection",
+         "ghiChu": "dùng lại một cái",
+         "so": 21.27
+        },
+        {
+         "ten": "pool (max 10)",
+         "ghiChu": "lấy từ kho",
+         "so": 22.09
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Gặp lỗi này, có nên tăng `max_connections` lên 1000?",
+      "dapAn": [
+       "Nên",
+       "Không, mỗi kết nối là một tiến trình tốn bộ nhớ",
+       "Không được phép"
+      ],
+      "dung": 1,
+      "vi": "Giảm số kết nối mỗi app giữ, hoặc thêm PgBouncer."
+     },
+     {
+      "hoi": "Deploy bản mới trong lúc bản cũ còn chạy. Kết nối ra sao?",
+      "dapAn": [
+       "Không đổi",
+       "Tạm thời gấp đôi",
+       "Giảm nửa"
+      ],
+      "dung": 1,
+      "vi": "Tính cả lúc này khi chọn cỡ pool."
+     },
+     {
+      "hoi": "Lệnh nào cho biết ai đang giữ kết nối?",
+      "dapAn": [
+       "`pg_stat_activity`",
+       "`EXPLAIN`",
+       "`pg_dump`"
+      ],
+      "dung": 0,
+      "vi": "Xem thêm cột trạng thái để biết ai đang ngồi không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The query takes 0.4 milliseconds and opening a connection for it takes over 6. Open one per request and most of the time goes on saying hello.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "No room means no",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Full",
+         "mau": [
+          {
+           "v": "",
+           "t": "opened "
+          },
+          {
+           "v": "gv",
+           "t": "100"
+          },
+          {
+           "v": "",
+           "t": " connections before failing\nERROR "
+          },
+          {
+           "v": "ca",
+           "t": "53300"
+          },
+          {
+           "v": "",
+           "t": ": sorry, "
+          },
+          {
+           "v": "xa",
+           "t": "too many clients already"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "100",
+           "nghia": "The PostgreSQL default."
+          },
+          {
+           "v": "ca",
+           "t": "53300",
+           "nghia": "The code your program can check."
+          },
+          {
+           "v": "xa",
+           "t": "too many clients already",
+           "nghia": "New requests fail at once, they do not slow down."
+          }
+         ]
+        },
+        {
+         "ten": "Reserved",
+         "mau": [
+          {
+           "v": "",
+           "t": "opened "
+          },
+          {
+           "v": "gv",
+           "t": "97"
+          },
+          {
+           "v": "",
+           "t": " connections before failing\nERROR 53300: remaining connection slots are "
+          },
+          {
+           "v": "ok",
+           "t": "reserved"
+          },
+          {
+           "v": "",
+           "t": " for roles with the SUPERUSER attribute"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "97",
+           "nghia": "The app only gets 97."
+          },
+          {
+           "v": "ok",
+           "t": "reserved",
+           "nghia": "The last three are kept for the admin, so you can get in and fix things."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "50 queries, three ways",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Total milliseconds",
+       "moTa": "Identical queries, only the connection differs.",
+       "nhom": [
+        {
+         "ten": "new connection",
+         "ghiChu": "opened each time",
+         "so": 338.25
+        },
+        {
+         "ten": "one connection",
+         "ghiChu": "one reused",
+         "so": 21.27
+        },
+        {
+         "ten": "pool (max 10)",
+         "ghiChu": "from the pool",
+         "so": 22.09
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You hit this error. Raise `max_connections` to 1000?",
+      "dapAn": [
+       "Yes",
+       "No, each connection is a process that uses memory",
+       "It is not allowed"
+      ],
+      "dung": 1,
+      "vi": "Lower what each app holds, or add PgBouncer."
+     },
+     {
+      "hoi": "You deploy while the old version is still up. What about connections?",
+      "dapAn": [
+       "No change",
+       "They double for a while",
+       "They halve"
+      ],
+      "dung": 1,
+      "vi": "Allow for that when sizing the pool."
+     },
+     {
+      "hoi": "Where do you see who holds connections?",
+      "dapAn": [
+       "`pg_stat_activity`",
+       "`EXPLAIN`",
+       "`pg_dump`"
+      ],
+      "dung": 0,
+      "vi": "The state column shows who is idle."
+     }
+    ]
+   }
+  },
+  "postgresql-14-2-pool-pgbouncer": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Pool 100 kết nối phục vụ nhanh hơn pool 10? Ngược lại. Trên máy 4 nhân, 100 truy vấn cùng chạy là 100 người tranh nhau 4 cái ghế.",
+    "moXe": {
+     "nhan": "Đọc phép tính",
+     "tieuDe": "Hai phép tính cần thuộc",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Cỡ pool",
+         "mau": [
+          {
+           "v": "",
+           "t": "pool_size ≈ ("
+          },
+          {
+           "v": "tu",
+           "t": "số nhân CPU"
+          },
+          {
+           "v": "",
+           "t": " × 2) + "
+          },
+          {
+           "v": "ca",
+           "t": "số đĩa hiệu dụng"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "số nhân CPU",
+           "nghia": "4 nhân thì khoảng 9 tới 10. Ít hơn hẳn bạn tưởng."
+          },
+          {
+           "v": "ca",
+           "t": "số đĩa hiệu dụng",
+           "nghia": "Một ổ SSD tính là 1."
+          }
+         ]
+        },
+        {
+         "ten": "Tổng cả hệ thống",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": " × "
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "xa",
+           "t": "120"
+          },
+          {
+           "v": "",
+           "t": "   >   max_connections = "
+          },
+          {
+           "v": "ok",
+           "t": "100"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "12",
+           "nghia": "Số tiến trình của app."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "Pool của mỗi tiến trình."
+          },
+          {
+           "v": "xa",
+           "t": "120",
+           "nghia": "Vượt trần. Lúc đông người là gãy."
+          },
+          {
+           "v": "ok",
+           "t": "100",
+           "nghia": "Trần của máy chủ. Còn phải chừa chỗ cho migration và cho bạn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "PgBouncer làm gì?",
+      "dapAn": [
+       "Tăng tốc truy vấn",
+       "Cho hàng trăm kết nối của app dùng chung vài chục kết nối thật",
+       "Sao lưu"
+      ],
+      "dung": 1,
+      "vi": "Nó đứng giữa app và cơ sở dữ liệu."
+     },
+     {
+      "hoi": "Ở chế độ transaction, thứ gì hỏng?",
+      "dapAn": [
+       "SELECT thường",
+       "Những gì gắn với phiên: `SET`, `LISTEN`, bảng tạm",
+       "INSERT"
+      ],
+      "dung": 1,
+      "vi": "Giao dịch sau có thể chạy trên một kết nối thật khác."
+     },
+     {
+      "hoi": "Yêu cầu phải xếp hàng chờ pool. Có phải dấu hiệu xấu?",
+      "dapAn": [
+       "Luôn xấu",
+       "Chờ ngắn là tốt, chờ lâu mới đáng lo",
+       "Không bao giờ chờ mới đúng"
+      ],
+      "dung": 1,
+      "vi": "Xếp hàng ngắn nhanh hơn là cùng chen vào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Does a pool of 100 serve faster than a pool of 10? The opposite. On 4 cores, 100 queries at once are 100 people fighting over 4 chairs.",
+    "moXe": {
+     "nhan": "Read the sum",
+     "tieuDe": "Two sums worth knowing",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Pool size",
+         "mau": [
+          {
+           "v": "",
+           "t": "pool_size ≈ ("
+          },
+          {
+           "v": "tu",
+           "t": "CPU cores"
+          },
+          {
+           "v": "",
+           "t": " × 2) + "
+          },
+          {
+           "v": "ca",
+           "t": "effective disks"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "CPU cores",
+           "nghia": "4 cores gives about 9 or 10. Far fewer than you would think."
+          },
+          {
+           "v": "ca",
+           "t": "effective disks",
+           "nghia": "One SSD counts as 1."
+          }
+         ]
+        },
+        {
+         "ten": "The whole system",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": " × "
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "xa",
+           "t": "120"
+          },
+          {
+           "v": "",
+           "t": "   >   max_connections = "
+          },
+          {
+           "v": "ok",
+           "t": "100"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "12",
+           "nghia": "App processes."
+          },
+          {
+           "v": "gv",
+           "t": "10",
+           "nghia": "The pool in each one."
+          },
+          {
+           "v": "xa",
+           "t": "120",
+           "nghia": "Over the limit. It breaks on a busy day."
+          },
+          {
+           "v": "ok",
+           "t": "100",
+           "nghia": "The server limit. Leave room for migrations and for yourself."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does PgBouncer do?",
+      "dapAn": [
+       "Speeds up queries",
+       "Lets hundreds of app connections share a few dozen real ones",
+       "Makes backups"
+      ],
+      "dung": 1,
+      "vi": "It sits between the app and the database."
+     },
+     {
+      "hoi": "In transaction mode, what breaks?",
+      "dapAn": [
+       "Plain SELECTs",
+       "Whatever is tied to a session: `SET`, `LISTEN`, temporary tables",
+       "INSERTs"
+      ],
+      "dung": 1,
+      "vi": "The next transaction may run on a different real connection."
+     },
+     {
+      "hoi": "Requests queue for the pool. Is that a bad sign?",
+      "dapAn": [
+       "Always",
+       "A short wait is good, a long one is a worry",
+       "There should be no wait"
+      ],
+      "dung": 1,
+      "vi": "A short queue beats a stampede."
+     }
+    ],
+    "dichTu": {
+     "pool_size ≈ (CPU cores × 2) + effective disks": "pool_size ≈ (số nhân CPU × 2) + số đĩa hiệu dụng"
+    }
+   }
+  },
+  "postgresql-14-3-vacuum-bloat": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bảng một triệu dòng được phép chứa hai trăm nghìn dòng chết rồi mới có người tới dọn. Với bảng hay sửa, ngưỡng mặc định đó là quá trễ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khi nào người dọn tới",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Công thức",
+         "mau": [
+          {
+           "v": "",
+           "t": "ngưỡng = 50 + "
+          },
+          {
+           "v": "ca",
+           "t": "0,2"
+          },
+          {
+           "v": "",
+           "t": " × "
+          },
+          {
+           "v": "gv",
+           "t": "1 000 000"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "xa",
+           "t": "200 050"
+          },
+          {
+           "v": "",
+           "t": " dead tuple"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "0,2",
+           "nghia": "Tỷ lệ mặc định: 20% số dòng."
+          },
+          {
+           "v": "gv",
+           "t": "1 000 000",
+           "nghia": "Số dòng của bảng. Bảng càng lớn càng dọn trễ."
+          },
+          {
+           "v": "xa",
+           "t": "200 050",
+           "nghia": "Số dòng chết phải tích đủ."
+          }
+         ]
+        },
+        {
+         "ten": "Chờ xem",
+         "mau": [
+          {
+           "v": "",
+           "t": "[45s] autovacuum_count="
+          },
+          {
+           "v": "nh",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " · n_dead_tup="
+          },
+          {
+           "v": "xa",
+           "t": "1000"
+          },
+          {
+           "v": "",
+           "t": " · last_autovacuum=chưa\n[50s] autovacuum_count="
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1000",
+           "nghia": "Đã đủ dòng chết từ đầu."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Nhưng người dọn chỉ thức dậy mỗi 60 giây."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bảng đơn hàng lớn và bị sửa liên tục. Nên làm gì?",
+      "dapAn": [
+       "Tắt autovacuum",
+       "Hạ tỷ lệ cho riêng bảng đó xuống khoảng 1%",
+       "Chạy `VACUUM FULL` mỗi giờ"
+      ],
+      "dung": 1,
+      "vi": "Dọn thường xuyên hơn, mỗi lần nhẹ hơn."
+     },
+     {
+      "hoi": "`VACUUM FULL` trên bảng đang phục vụ khách thì sao?",
+      "dapAn": [
+       "Không ai để ý",
+       "Bảng bị khoá hẳn tới khi xong",
+       "Chỉ chậm hơn"
+      ],
+      "dung": 1,
+      "vi": "`VACUUM` thường thì không khoá đọc ghi."
+     },
+     {
+      "hoi": "Autovacuum chạy mà dòng chết vẫn không giảm. Vì sao?",
+      "dapAn": [
+       "Có giao dịch cũ đang mở",
+       "Thiếu index",
+       "Đĩa đầy"
+      ],
+      "dung": 0,
+      "vi": "Dòng nào còn có thể được nhìn thấy thì không được dọn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A table with a million rows may pile up two hundred thousand dead ones before anyone cleans. For a table you update a lot, that default is far too late.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "When the cleaner comes",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The formula",
+         "mau": [
+          {
+           "v": "",
+           "t": "threshold = 50 + "
+          },
+          {
+           "v": "ca",
+           "t": "0.2"
+          },
+          {
+           "v": "",
+           "t": " × "
+          },
+          {
+           "v": "gv",
+           "t": "1,000,000"
+          },
+          {
+           "v": "",
+           "t": " = "
+          },
+          {
+           "v": "xa",
+           "t": "200,050"
+          },
+          {
+           "v": "",
+           "t": " dead tuples"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "0.2",
+           "nghia": "The default share: 20% of the rows."
+          },
+          {
+           "v": "gv",
+           "t": "1,000,000",
+           "nghia": "Rows in the table. The bigger, the later."
+          },
+          {
+           "v": "xa",
+           "t": "200,050",
+           "nghia": "Dead rows needed before it starts."
+          }
+         ]
+        },
+        {
+         "ten": "Watching",
+         "mau": [
+          {
+           "v": "",
+           "t": "[45s] autovacuum_count="
+          },
+          {
+           "v": "nh",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " · n_dead_tup="
+          },
+          {
+           "v": "xa",
+           "t": "1000"
+          },
+          {
+           "v": "",
+           "t": " · last_autovacuum=never\n[50s] autovacuum_count="
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "1000",
+           "nghia": "There were enough dead rows from the start."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "But the cleaner only wakes up every 60 seconds."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The orders table is large and updated all the time. What do you do?",
+      "dapAn": [
+       "Turn autovacuum off",
+       "Lower the share for that table to about 1%",
+       "Run `VACUUM FULL` hourly"
+      ],
+      "dung": 1,
+      "vi": "Cleaning more often makes each pass lighter."
+     },
+     {
+      "hoi": "`VACUUM FULL` on a live table: what happens?",
+      "dapAn": [
+       "Nobody notices",
+       "The table is locked until it finishes",
+       "It is just slower"
+      ],
+      "dung": 1,
+      "vi": "Plain `VACUUM` does not block reads or writes."
+     },
+     {
+      "hoi": "Autovacuum runs but dead rows do not go down. Why?",
+      "dapAn": [
+       "An old transaction is still open",
+       "A missing index",
+       "The disk is full"
+      ],
+      "dung": 0,
+      "vi": "Rows that someone may still see cannot be removed."
+     }
+    ],
+    "dichTu": {
+     "threshold = 50 + 0.2 × 1,000,000 = 200,050 dead tuples": "ngưỡng = 50 + 0,2 × 1 000 000 = 200 050 dead tuple",
+     "[45s] autovacuum_count=0 · n_dead_tup=1000 · last_autovacuum=never": "[45s] autovacuum_count=0 · n_dead_tup=1000 · last_autovacuum=chưa"
+    }
+   }
+  },
+  "postgresql-14-4-giam-sat": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Truy vấn 51 mili giây trông đáng sợ, truy vấn 0,05 mili giây trông vô hại. Cái vô hại đang ngốn gấp mười lần thời gian của máy chủ, vì nó chạy 20.000 lần.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai đang tốn thời gian thật",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "pg_stat_statements",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "20005"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "xa",
+           "t": "1048.5"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "ok",
+           "t": "0.05"
+          },
+          {
+           "v": "",
+           "t": " | 20005 | SELECT count(*) FROM big WHERE bucket = $1\n     2 |   "
+          },
+          {
+           "v": "gv",
+           "t": "103.3"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ca",
+           "t": "51.65"
+          },
+          {
+           "v": "",
+           "t": " |     2 | SELECT count(*) FROM big WHERE val LIKE $1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "20005",
+           "nghia": "Số lần chạy."
+          },
+          {
+           "v": "ok",
+           "t": "0.05",
+           "nghia": "Mỗi lần rất nhanh."
+          },
+          {
+           "v": "xa",
+           "t": "1048.5",
+           "nghia": "Cộng lại thì đứng đầu bảng. Sắp theo cột này trước tiên."
+          },
+          {
+           "v": "gv",
+           "t": "103.3",
+           "nghia": "Câu trông chậm thật ra tốn ít hơn nhiều."
+          }
+         ]
+        },
+        {
+         "ten": "pg_stat_activity",
+         "mau": [
+          {
+           "v": "",
+           "t": "  240 | web-quen | "
+          },
+          {
+           "v": "xa",
+           "t": "idle in transaction"
+          },
+          {
+           "v": "",
+           "t": "           | Client   | ClientRead    |  6.2 | UPDATE hang SET n = n + 1 WHER"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "idle in transaction",
+           "nghia": "Đã mở giao dịch, sửa một dòng, rồi im lặng. Nó đang giữ khoá của dòng đó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cả web đứng vì một phiên \"idle in transaction\". Cứu thế nào?",
+      "dapAn": [
+       "Khởi động lại máy chủ",
+       "Ngắt đúng phiên đó, rồi đặt hạn giờ cho loại này",
+       "Chờ"
+      ],
+      "dung": 1,
+      "vi": "`idle_in_transaction_session_timeout` tự ngắt giúp bạn."
+     },
+     {
+      "hoi": "Sắp danh sách truy vấn theo cột nào để chọn việc làm trước?",
+      "dapAn": [
+       "Thời gian trung bình",
+       "Tổng thời gian",
+       "Số dòng"
+      ],
+      "dung": 1,
+      "vi": "Giảm nửa cái đứng đầu là thấy ngay."
+     },
+     {
+      "hoi": "Cache hit 99% mà vẫn chậm. Có mâu thuẫn không?",
+      "dapAn": [
+       "Có",
+       "Không, đọc quá nhiều từ RAM cũng chậm",
+       "Số đo sai"
+      ],
+      "dung": 1,
+      "vi": "Nhìn số trang mỗi truy vấn đọc, đừng chỉ nhìn tỷ lệ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A 51-millisecond query looks scary and a 0.05-millisecond one looks harmless. The harmless one uses ten times more server time, because it runs 20,000 times.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who really uses the time",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "pg_stat_statements",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "20005"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "xa",
+           "t": "1048.5"
+          },
+          {
+           "v": "",
+           "t": " |  "
+          },
+          {
+           "v": "ok",
+           "t": "0.05"
+          },
+          {
+           "v": "",
+           "t": " | 20005 | SELECT count(*) FROM big WHERE bucket = $1\n     2 |   "
+          },
+          {
+           "v": "gv",
+           "t": "103.3"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ca",
+           "t": "51.65"
+          },
+          {
+           "v": "",
+           "t": " |     2 | SELECT count(*) FROM big WHERE val LIKE $1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "20005",
+           "nghia": "How often it ran."
+          },
+          {
+           "v": "ok",
+           "t": "0.05",
+           "nghia": "Each run is very fast."
+          },
+          {
+           "v": "xa",
+           "t": "1048.5",
+           "nghia": "Added up it tops the list. Sort by this column first."
+          },
+          {
+           "v": "gv",
+           "t": "103.3",
+           "nghia": "The slow-looking one costs far less in total."
+          }
+         ]
+        },
+        {
+         "ten": "pg_stat_activity",
+         "mau": [
+          {
+           "v": "",
+           "t": "  240 | web-quen | "
+          },
+          {
+           "v": "xa",
+           "t": "idle in transaction"
+          },
+          {
+           "v": "",
+           "t": "           | Client   | ClientRead    |  6.2 | UPDATE hang SET n = n + 1 WHER"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "idle in transaction",
+           "nghia": "Opened a transaction, changed a row and went quiet. It is holding that row's lock."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The site hangs on one \"idle in transaction\" session. How do you rescue it?",
+      "dapAn": [
+       "Restart the server",
+       "End that session, then set a timeout for this kind",
+       "Wait"
+      ],
+      "dung": 1,
+      "vi": "`idle_in_transaction_session_timeout` does it for you."
+     },
+     {
+      "hoi": "Sort the query list by which column to choose what to fix?",
+      "dapAn": [
+       "Average time",
+       "Total time",
+       "Rows"
+      ],
+      "dung": 1,
+      "vi": "Halve the top one and you notice at once."
+     },
+     {
+      "hoi": "A 99% cache hit rate and still slow. Is that a contradiction?",
+      "dapAn": [
+       "Yes",
+       "No, reading far too much from RAM is slow too",
+       "The figure is wrong"
+      ],
+      "dung": 1,
+      "vi": "Look at pages read per query, not just the ratio."
+     }
+    ]
+   }
   }
  }
 }

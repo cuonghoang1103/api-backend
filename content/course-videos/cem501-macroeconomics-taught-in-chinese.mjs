@@ -1,0 +1,42 @@
+/**
+ * YouTube track cho CEM501 — Macroeconomics. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/cem501-macroeconomics-taught-in-chinese.mjs
+ */
+export default {
+  courseSlug: "cem501-macroeconomics-taught-in-chinese",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "cem501-1-1-intro-variables": { yt: "heBErnN3ZPk", credit: "MIT OpenCourseWare — Lecture 1: Introduction to 14.02 Principles of Macroeconomics" },
+    "cem501-ts-1-1": { yt: "d8uTB5XorBw", credit: "CrashCourse — Macroeconomics: Crash Course Economics #5" },
+    "cem501-ts-1-2": { yt: "Rgr1vRjxzFg", credit: "Khan Academy — Components of GDP | GDP: Measuring national income | Macroeconomics | Khan Academy" },
+    "cem501-ts-1-3": { yt: "iNfNZ1mIGRE", credit: "Jason Welker — Real GDP and the GDP Deflator" },
+    "cem501-ts-2-1": { yt: "UHiUYj5EA0w", credit: "CrashCourse — Productivity and Growth: Crash Course Economics #6" },
+    "cem501-ts-2-2": { yt: "eVAS-t83Tx0", credit: "Marginal Revolution University — Intro to the Solow Model of Economic Growth" },
+    "cem501-ts-2-3": { yt: "SVWX4Xjl4Os", credit: "Marginal Revolution University — Conditional Convergence: Limits to Growth in the Solow Model" },
+    "cem501-ts-2-4": { yt: "1SBnK9XIlZE", credit: "DW News — How China became a superpower: 40 years of economic reform | DW News" },
+    "cem501-ts-3-1": { yt: "3FudpA_fCGQ", credit: "Think Econ — How to Calculate the Unemployment Rate | Macroeconomics | Think Econ" },
+    "cem501-ts-3-2": { yt: "DWLv6JHa7YE", credit: "EconplusDal — Y1 21) Types and Causes of Unemployment (Cyclical, Structural, Frictional and more)" },
+    "cem501-ts-3-3": { yt: "CZgTBZcCzOc", credit: "Marginal Revolution University — Understanding Inflation and CPI (Consumer Price Index)" },
+    "cem501-ts-3-4": { yt: "Q_C3whhH2gc", credit: "Marginal Revolution University — Costs of Inflation: Price Confusion and Money Illusion" },
+    "cem501-ts-4-1": { yt: "spQmUVGQf5k", credit: "EconplusDal — Classical Aggregate Supply Aggregate Demand (AS/AD) Model - Short Run and Long Run" },
+    "cem501-ts-4-2": { yt: "scN-1B6plos", credit: "Khan Academy — Shifts in aggregate demand | Aggregate demand and aggregate supply | Macroeconomics | Khan Academy" },
+    "cem501-ts-4-3": { yt: "OPV1BOs1ISI", credit: "EconplusDal — Y1 1) Macro Objectives of Government (Growth Unemployment, Inflation, Trade - TIGERS)" },
+    "cem501-ts-5-1": { yt: "hPkh8kOldU4", credit: "Khan Academy — Keynesian economics | Aggregate demand and aggregate supply | Macroeconomics | Khan Academy" },
+    "cem501-ts-5-2": { yt: "v7ZWTZ9NgU4", credit: "Khan Academy — Phillips curve | Inflation - measuring the cost of living | Macroeconomics | Khan Academy" },
+    "cem501-ts-6-1": { yt: "_LPh72gx6GE", credit: "Khan Academy — Money supply: M0, M1, and M2 | The monetary system | Macroeconomics | Khan Academy" },
+    "cem501-ts-6-2": { yt: "93_Va7I7Lgg", credit: "Marginal Revolution University — Fractional Reserve Banking and the Money Multiplier Made Simple" },
+    "cem501-ts-6-3": { yt: "C8Eb4-Wz27A", credit: "Khan Academy — Monetary policy tools | Financial sector | AP Macroeconomics | Khan Academy" },
+    "cem501-ts-6-4": { yt: "kXgtYlhzQFU", credit: "You Will Love Economics — Macro: Unit 4.4 -- The Effects of Monetary Policy" },
+    "cem501-ts-7-1": { yt: "NEcfy0HpewQ", credit: "EconplusDal — Y1 30) Fiscal Policy - Government Spending and Taxation" },
+    "cem501-ts-7-2": { yt: "tpMsBi47k8Q", credit: "Khan Academy — Deficits and debt | AP Macroeconomics | Khan Academy" },
+    "cem501-ts-7-3": { yt: "lL7s34qietM", credit: "ReviewEcon — Macro 3.8 & 3.9 Fiscal Policy and Automatic Stabilizers" },
+    "cem501-ts-7-4": { yt: "7da2Yy0zXPY", credit: "Marginal Revolution University — What Is Crowding Out?" },
+    "cem501-ts-8-1": { yt: "dirBYVjDk7A", credit: "Khan Academy — Balance of payments: Current account | Foreign exchange and trade | Macroeconomics | Khan Academy" },
+    "cem501-ts-8-2": { yt: "D41EuDh3epI", credit: "Jacob Clifford — The Foreign Exchange Market- Macro 6.3" },
+    "cem501-ts-8-3": { yt: "4xcEfd35XRU", credit: "IMF Institute Learning Channel — Classification of Exchange Rate Regimes" },
+    "cem501-ts-8-4": { yt: "xx9xNJlPOJo", credit: "Khan Academy — Comparative advantage specialization and gains from trade | Microeconomics | Khan Academy" },
+    "cem501-ts-9-1": { yt: "TXrOpjG4dUs", credit: "Khan Academy — The business cycle | Aggregate demand and aggregate supply | Macroeconomics | Khan Academy" },
+    "cem501-ts-9-2": { yt: "ucPrWHF_5Lc", credit: "MIT OpenCourseWare — Lecture 20: The Mundell-Fleming Model" },
+    "cem501-ts-9-3": { yt: "rKv9EYpEuWc", credit: "Robert Reich — Class 8: “Macroeconomic Policy” by UC Berkeley Professor Reich" },
+  },
+};

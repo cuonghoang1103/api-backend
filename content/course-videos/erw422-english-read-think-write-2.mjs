@@ -1,0 +1,40 @@
+/**
+ * YouTube track cho ERW422 — English Read-Think-Write 2. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/erw422-english-read-think-write-2.mjs
+ */
+export default {
+  courseSlug: "erw422-english-read-think-write-2",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "erw422-flm-b002": { yt: "duu7NEJ9kGE", credit: "BBC Learning English — Study Skills – Using sources" },
+    "erw422-flm-b003": { yt: "e5fLxoUiv6w", credit: "University of Louisville Writing Center — Writing with Sources: Quoting, Paraphrasing and Summarizing" },
+    "erw422-flm-b004": { yt: "0DeQy7yx504", credit: "DBUWritingCenter — Comparison of MLA and APA Documentation of Sources" },
+    "erw422-flm-b005": { yt: "PLTOVoHbH5c", credit: "libncsu — Evaluating Sources for Credibility" },
+    "erw422-flm-b006": { yt: "R7WjaIRgO4M", credit: "Smart Student — How to avoid plagiarism in academic writing" },
+    "erw422-flm-b007": { yt: "JUkTuhJq5cc", credit: "The Nature of Writing — Integrating Quotations | Essay Writing" },
+    "erw422-flm-b008": { yt: "Cl81BElzrz0", credit: "IvyWrite — 6 Approaches to Synthesizing Sources Like a Pro!" },
+    "erw422-flm-b009": { yt: "HGHqTB-yVNw", credit: "Analyn Palugod — The Writing Process: Revising and Editing" },
+    "erw422-flm-b010": { yt: "K50ES8CLk8A", credit: "Writing Better — Revising to Improve Your Essay Writing" },
+    "erw422-flm-b011": { yt: "ghdeUbB1uCo", credit: "Akademiskt skrivande/Academic Writing — Editing for style" },
+    "erw422-flm-b012": { yt: "pYb7p0DiVMI", credit: "David Taylor — How to Proofread Tutorial: 10 Proofreading Techniques They Didn't Teach You in School" },
+    "erw422-flm-b013": { yt: "tY8CX0J3ILc", credit: "MIT Comparative Media Studies/Writing — No One Writes Alone: Peer Review in the Classroom - A Guide For Students" },
+    "erw422-flm-b016": { yt: "CNr-E8g35nI", credit: "UT English — 4 - Reading Actively: How to Annotate a Text" },
+    "erw422-flm-b017": { yt: "LBKaUSkPRTU", credit: "Madeline James Writes — Process for Planning a New Writing Project" },
+    "erw422-flm-b019": { yt: "bhtz7RSaKlc", credit: "Learn Academic English — How to Write a Summary of an Academic Article in English: Writing Tips" },
+    "erw422-flm-b021": { yt: "VZAc_VGEsqo", credit: "Dr. Daniel Beugnet — ProfBTV: The Summary/Response Essay" },
+    "erw422-flm-b022": { yt: "5MPn0Seciu8", credit: "The Learning Hive Academy — How to write a Text Response | Essay structure | Lisa Tran" },
+    "erw422-flm-b027": { yt: "oCmzoYxl9LA", credit: "Tatiana Cortes — How to Write an Informative Essay" },
+    "erw422-flm-b028": { yt: "ZJiKTtX-qCc", credit: "Reem Atallah — Synthesizing Sources Into College-Level Essays" },
+    "erw422-flm-b029": { yt: "yBbN9OYJA4E", credit: "Tutors — Informative Essay | Purpose, Structure, and Examples" },
+    "erw422-flm-b030": { yt: "xV4nKVCAOfU", credit: "Honors Mason — Handling Sources: Writing with Multiple Sources" },
+    "erw422-flm-b041": { yt: "h2I6N5tsKhc", credit: "britishcouncilsg — How to Write an Argumentative Essay - Thesis Statements and Paragraphs" },
+    "erw422-flm-b043": { yt: "w3IngQDdYv4", credit: "IELTS Ryan — IELTS How to write an argument essay outline (part 1 of 2)" },
+    "erw422-flm-b045": { yt: "GmR82FlyRHw", credit: "Teaching Intentionally — Argumentative Writing Unit - Lesson 5: Body Paragraphs" },
+    "erw422-flm-b047": { yt: "q7MTrpRC_70", credit: "TenMarks Amazon — How to Create Sentence Variety" },
+    "erw422-flm-b048": { yt: "KqWhAIZ3Kxw", credit: "Jared Chandler — Sentence Combining with Prepositional Phrases" },
+    "erw422-flm-b051": { yt: "RDpgpgsPc_k", credit: "theLecturette — Writing Concisely: Eliminating Wordiness" },
+    "erw422-flm-b055": { yt: "3GEWmf77E-8", credit: "britishcouncilsg — How to Write an Argumentative Essay - Editing" },
+    "erw422-flm-b056": { yt: "AMysaahWjZo", credit: "Bokomaru Publications — How to write and revise an argument essay" },
+    "erw422-flm-b057": { yt: "nXWTSPExYoc", credit: "Tech meets Rhet: English Composition Resources — How to be a Great Peer Editor: 7 Peer Review Tips" },
+  },
+};

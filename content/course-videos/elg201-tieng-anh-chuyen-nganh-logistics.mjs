@@ -1,0 +1,41 @@
+/**
+ * YouTube track cho ELG201 — Tiếng Anh chuyên ngành Logistics. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/elg201-tieng-anh-chuyen-nganh-logistics.mjs
+ */
+export default {
+  courseSlug: "elg201-tieng-anh-chuyen-nganh-logistics",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "elg201-ts-1-1": { yt: "4-QU7WiVxh8", credit: "AIMS Education — What is Logistics Management? Meaning, Basic Functions, Examples & Strategies| AIMS Education" },
+    "elg201-ts-1-2": { yt: "Lpp9bHtPAN0", credit: "Simplilearn — Supply Chain Management In 6 Minutes | What Is Supply Chain Management? | Simplilearn" },
+    "elg201-ts-1-3": { yt: "B2SlQTcTibs", credit: "10 Min For Supply Chain — Freight Forwarding Process | Who is Freight Forwarder ? | Freight Forwarding Business | Roles" },
+    "elg201-ts-1-4": { yt: "YZ97mbJUClc", credit: "Logistics Stories — A1-A2 English Story | Import Operation Process in Logistics" },
+    "elg201-ts-2-1": { yt: "qLs3b1rHqfs", credit: "Simplified Learning Civil Engineering — Comparing the Modes of Transportation | Road vs. Rail vs. Water vs. Air | Transportation |" },
+    "elg201-ts-2-3": { yt: "x9PQgbB4y6M", credit: "Aeroclass — How Does Air Cargo Work? | Aeroclass Lessons" },
+    "elg201-ts-2-4": { yt: "2JcHMhtH6_s", credit: "Ticket To Know — How Container Ports Work: Logistics of Intermodal Transport" },
+    "elg201-ts-3-1": { yt: "4LuSSdzK6aM", credit: "TEXIN INDUSTRIES — Incoterms for beginners | Global Trade Explained" },
+    "elg201-ts-3-2": { yt: "N2MTbDfSNlU", credit: "Trade Winds Today — Mastering Incoterms 2020: Essential Shipping Terms Explained (EXW, FCA, CPT, CIP, DAP, DPU, DDP)" },
+    "elg201-ts-3-3": { yt: "gsSCu6rSkow", credit: "Trade Winds Today — Master Incoterms 2020 for Sea Transport: FAS, FOB, CFR, CIF Explained!" },
+    "elg201-ts-4-1": { yt: "qWMEJhDWOOE", credit: "Eurosender International Shipping — Commercial Invoice Explained" },
+    "elg201-ts-4-2": { yt: "reAjDV9j09g", credit: "Tradelinks Resources — Bill of Lading : Types of Bill of Lading & Bill of Lading Samples" },
+    "elg201-ts-4-3": { yt: "9bZwWuiw8hQ", credit: "Trade Finance Global — Letters of Credit - What is a Letter of Credit (Trade Finance Global LC Guide)" },
+    "elg201-ts-4-4": { yt: "PIph_F0yAr8", credit: "10 Min For Supply Chain — Export Documentation Explained | 16 Export Documents Every Supply Chain Professional Must Know" },
+    "elg201-ts-5-2": { yt: "S0MIvD3d8dI", credit: "Vixnk - English — How to Check Import Tariffs for Any Country | HS Code Lookup Tutorial 2026" },
+    "elg201-ts-5-3": { yt: "bnlFj3i4pmk", credit: "TYGS — What Does a Customs Broker Do?" },
+    "elg201-ts-5-4": { yt: "GOqhXw-VlFk", credit: "Labelmaster — Shipping Dangerous Goods: Proper packaging prevents peril" },
+    "elg201-ts-6-1": { yt: "sbhloH4Leh0", credit: "Logistics Sector Skill Council — Different Types of Warehouse Layouts" },
+    "elg201-ts-6-2": { yt: "0NOER-Lle-0", credit: "Leaders Talk - ThinkEduca — Inventory Management  in 11 minutes" },
+    "elg201-ts-6-4": { yt: "o-S2Z_Dl9kw", credit: "Leaders Talk - ThinkEduca — What Is a Warehouse Management System (WMS)? | Explained in 12 minutes" },
+    "elg201-ts-7-1": { yt: "DQM-4yZVe0c", credit: "Train Learn Grow — Container port animation - how a shipping container port works - logistics training" },
+    "elg201-ts-7-2": { yt: "jOAiJoPmVNs", credit: "10 Min For Supply Chain — Ocean Freight Rate | Ocean Freight Charges | Ocean Freight Cost | How To Calculate Sea Freight Rates" },
+    "elg201-ts-7-3": { yt: "-j7FruW71Zw", credit: "【Logistics YouTuber】 IINO san — What's the difference between Free Time, Demurrage, Detention?" },
+    "elg201-ts-7-4": { yt: "4XEWEt7x8cI", credit: "Vietnam Today — Vietnam aims to become regional logistics hub | Vietnam Today" },
+    "elg201-ts-8-1": { yt: "3t-O5fnm3QA", credit: "Business English Benjamin · engVid — Business English: Asking for and providing a quotation – expressions for email & phone" },
+    "elg201-ts-8-3": { yt: "htlYnX5Jh28", credit: "Learn English with Jessica — Learn How to Make Complaints in English - Learn English Speaking" },
+    "elg201-ts-8-4": { yt: "Tw2r9DkL5co", credit: "Animated English — Essential Business English 4 — A Telephone Call" },
+    "elg201-ts-9-1": { yt: "O0DQ5q8Oau0", credit: "Steve Orenstein — What is Last Mile Delivery?" },
+    "elg201-ts-9-2": { yt: "42t_t0-sxs0", credit: "MVC Logistics Academy — What is REVERSE LOGISTICS? Part 1 (SUPPLY CHAIN BASICS)" },
+    "elg201-ts-9-3": { yt: "ONpoSrGcwmM", credit: "10 Min For Supply Chain — Cold Chain Logistics | Vaccine Cold Chain | Cold Chain Logistics Process,Cold Supply Chain Logistics" },
+    "elg201-ts-9-4": { yt: "4JUPcWk_Tas", credit: "Daily Logistics — Green Logistics-how sustainable practices can elevate your business | Daily Logistics" },
+  },
+};

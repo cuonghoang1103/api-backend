@@ -1,5 +1,8 @@
 /** Lịch học của một khoá kiểu sách — hàm THUẦN (không React, không gọi mạng), dùng qua useTienDo.ts. */
 
+import { isReady } from './manifest';
+import type { Day } from './types';
+
 export type Plan = {
   /** YYYY-MM-DD — ngày học buổi đầu tiên. */
   start: string;
@@ -29,6 +32,48 @@ export function schedule(plan: Plan, n: number): string[] {
   }
   return out;
 }
+
+const tuIso = (x: string) => { const [y, m, d] = x.split('-').map(Number); return new Date(y, m - 1, d); };
+
+export type Ve = { moiTuan: number; tuan: number; den: string };
+/**
+ * Còn `conLai` bài, mỗi ngày học một bài vào các thứ đã chọn ⇒ bài cuối rơi vào ngày nào.
+ * Đếm từ hôm nay, hoặc từ ngày bắt đầu nếu ngày đó còn ở phía trước. null = chưa đủ dữ kiện, hoặc không còn bài nào.
+ */
+export function tinhVe(thu: readonly number[], batDau: string, homNay: string, conLai: number): Ve | null {
+  const ds = [...new Set(thu)].filter((x) => x >= 0 && x <= 6);
+  if (!ds.length || conLai <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(batDau) || !homNay) return null;
+  const cur = tuIso(batDau > homNay ? batDau : homNay);
+  // Nhảy trọn tuần trước, còn dư (1…k bài) mới dò từng ngày.
+  const du = ((conLai - 1) % ds.length) + 1;
+  cur.setDate(cur.getDate() + ((conLai - du) / ds.length) * 7);
+  for (let con = du; ; cur.setDate(cur.getDate() + 1)) {
+    if (ds.includes(cur.getDay()) && --con === 0) break;
+  }
+  return { moiTuan: ds.length, tuan: Math.ceil(conLai / ds.length), den: iso(cur) };
+}
+
+type KhoaLich = { days: readonly Day[]; buoiPhu?: (d: Day) => boolean };
+const phutCua = (d: Day) => d.lessons.filter(isReady).reduce((a, l) => a + (l.minutes || 0), 0);
+const chinh = (k: KhoaLich) => k.days.filter((d) => !k.buoiPhu?.(d) && d.lessons.some(isReady));
+/** Một bài từ chừng này giờ trở lên thì học mỗi ngày một bài là không tưởng ⇒ gợi ý một bài mỗi tuần. */
+const GIO_BAI_DAI = 8;
+
+/** Lịch gợi ý cho người chưa lưu lịch, MỘT chỗ cho mọi phong cách học. Khoá bài dài: 1 bài/tuần, đúng thứ của hôm nay. Khoá khác: thứ 2 tới thứ 6. */
+export function lichGoiY(k: KhoaLich, homNay: string | null): Plan {
+  const c = chinh(k);
+  const gio = c.reduce((a, d) => a + phutCua(d), 0) / 60 / Math.max(1, c.length);
+  return { start: homNay ?? '', days: !homNay ? [] : gio >= GIO_BAI_DAI ? [tuIso(homNay).getDay()] : [1, 2, 3, 4, 5], time: '20:00' };
+}
+
+/** Còn mấy bài và một bài trung bình bao nhiêu giờ, cộng từ `minutes` trong mục lục khoá (buổi phụ không tính). */
+export function khoiLuong(k: KhoaLich, done: readonly string[]): { conLai: number; gioMoiBai: number } {
+  const xong = new Set(done);
+  const con = chinh(k).filter((d) => !d.lessons.filter(isReady).every((l) => xong.has(l.id)));
+  return { conLai: con.length, gioMoiBai: Math.max(0.5, tronGio(con.reduce((a, d) => a + phutCua(d), 0) / 60 / Math.max(1, con.length))) };
+}
+/** Dưới 5 giờ thì tới nửa giờ, từ 5 giờ thì tròn giờ. */
+const tronGio = (g: number) => (g < 5 ? Math.round(g * 2) / 2 : Math.round(g));
 
 export function fmtDate(isoDate: string) {
   const [y, m, d] = isoDate.split('-').map(Number);

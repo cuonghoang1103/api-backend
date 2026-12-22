@@ -12,7 +12,8 @@ import { buildIcs, schedule } from './lichHoc';
 import { chamMcq } from './tracNghiem';
 import { CACH_DOC } from '../../app/language/[code]/dekiru/ga/tenGa';
 import { CAU_LED, CAU_LED_HET, CHU, CHU_NHAT, ngayNgan } from '../../app/language/[code]/dekiru/ga/chu';
-import { boRuby, changCua, chiaChang, dauMoi, dungGa, gaDangHoc, tachTen, phimDapAn, tienDoGa, tinhVe, veGoiY } from '../../app/language/[code]/dekiru/ga/tuyen';
+import { khoiLuong, lichGoiY, tinhVe } from './lichHoc';
+import { boRuby, changCua, chiaChang, dauMoi, dungGa, gaDangHoc, tachTen, phimDapAn, tienDoGa } from '../../app/language/[code]/dekiru/ga/tuyen';
 
 // Cùng cách dựng với data.ts › DAYS (data.ts kéo theo React nên không nạp ở đây).
 const DAYS = OUTLINE.map(({ n, title }) => ({ n: n + 1, title, lessons: MANIFEST[n]?.lessons ?? [] }));
@@ -107,10 +108,22 @@ test('hai ngôn ngữ đủ khoá, ngày viết theo từng thứ tiếng', () =
   assert.equal(ngayNgan('2026-12-22', 'en'), 'Tue, 22 Dec 2026');
 });
 
-test('vé gợi ý cho người chưa lưu lịch: 1 bài mỗi tuần, đúng thứ của hôm nay', () => {
-  assert.deepEqual(veGoiY('2026-12-22'), { start: '2026-12-22', days: [2], time: '20:00' });
-  assert.equal(tinhVe(veGoiY('2026-12-22').days, '2026-12-22', '2026-12-22', 56)!.tuan, 56);
-  assert.deepEqual(veGoiY(null).days, [], 'máy chủ chưa biết hôm nay ⇒ không đoán');
+test('lịch gợi ý và khối lượng: một cách tính cho mọi phong cách học (WEB-55)', () => {
+  const mot = (n: number, phut: number, title = 'x') => ({ n, title, lessons: [{ id: `b${n}`, kind: 'vocab', title: '', goal: '', minutes: phut, ready: true }] }) as never;
+  const dai = { days: [mot(1, 1140), mot(2, 1140), mot(3, 60, '語彙 kho')], buoiPhu: (d: { title?: string }) => (d.title ?? '').startsWith('語彙') };
+  assert.deepEqual(lichGoiY(dai, '2026-12-22'), { start: '2026-12-22', days: [2], time: '20:00' });
+  assert.deepEqual(khoiLuong(dai, []), { conLai: 2, gioMoiBai: 19 });
+  assert.deepEqual(khoiLuong(dai, ['b1']), { conLai: 1, gioMoiBai: 19 });
+  const ngan = { days: [mot(1, 255), mot(2, 255)] };
+  assert.deepEqual(lichGoiY(ngan, '2026-12-22').days, [1, 2, 3, 4, 5]);
+  assert.equal(khoiLuong(ngan, []).gioMoiBai, 4.5);
+  assert.deepEqual(lichGoiY(dai, null).days, [], 'máy chủ chưa biết hôm nay ⇒ không đoán');
+  // Hai phong cách không được tự tính riêng, không ghi cứng số tuần hay số phút.
+  for (const f of ['components/sach-hoc/KeHoach.tsx', 'app/language/[code]/dekiru/ga/GaTongQuan.tsx']) {
+    const t = readFileSync(`frontend/src/${f}`, 'utf8');
+    assert.match(t, /khoiLuong\(course, done\)/, f); assert.match(t, /lichGoiY\(course/, f); assert.match(t, /tinhVe\(/, f);
+    assert.doesNotMatch(t, /60–90|days: \[1, 2, 3, 4, 5\]/, f);
+  }
 });
 
 test('cổng soát vé: phím chọn đáp án', () => {

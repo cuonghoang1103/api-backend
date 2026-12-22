@@ -1,0 +1,37 @@
+/* Nút, bảng chọn và dòng báo của "Phong cách học". Bảng và dòng báo vẽ ở <body> nên tự mang màu, không theo --lh-*. */
+.du { white-space: nowrap; }
+.ngan { display: none; white-space: nowrap; }
+@media (max-width: 640px) { .du { display: none; } .ngan { display: inline; } }
+@container thanhkhoa (max-width: 960px) { .du { display: none; } .ngan { display: inline; } }
+.bang {
+  position: fixed; z-index: 90; width: min(360px, calc(100vw - 16px)); max-height: 84vh; overflow-y: auto; padding: 14px 16px 16px; background: #fdfaf4; color: #211d18; border-radius: 6px;
+  box-shadow: 0 0 0 1px rgba(33, 29, 24, 0.24), 0 18px 44px rgba(20, 14, 8, 0.4); font-size: 16px; line-height: 1.4;
+}
+.bang :is(button):focus-visible, .bao button:focus-visible { outline: 3px solid currentColor; outline-offset: 2px; }
+.bang header { display: flex; justify-content: space-between; align-items: center; }
+.bang h2 { font-size: 20px; font-weight: 700; }
+.bang header button { min-height: 44px; padding: 0 8px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.bang p { margin-top: 10px; font-size: 14.5px; color: #544a3d; }
+.luoi { display: grid; gap: 8px; margin-top: 4px; }
+.luoi button { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 14px; align-items: center; padding: 8px; text-align: left; border-radius: 5px; box-shadow: 0 0 0 1px #cfc4b1 inset; }
+.luoi button:hover { background: #f1eadc; }
+.luoi button[aria-checked='true'] { box-shadow: 0 0 0 2.5px #211d18 inset; }
+.luoi button > svg { display: block; width: 120px; height: 76px; border-radius: 3px; }
+.luoi b { display: block; font-size: 17.5px; font-weight: 700; }
+.luoi small { display: block; margin-top: 2px; font-size: 14.5px; line-height: 1.4; color: #544a3d; }
+.luoi em { display: inline-flex; align-items: center; gap: 5px; margin-top: 4px; font-size: 14px; font-style: normal; font-weight: 700; }
+.bao {
+  position: fixed; z-index: 89; left: 50%; bottom: calc(var(--app-bottom-nav-h, 0px) + env(safe-area-inset-bottom, 0px) + 84px); transform: translateX(-50%); display: flex; align-items: center; gap: 4px; width: max-content; max-width: calc(100vw - 24px);
+  padding: 6px 6px 6px 18px; background: #211d18; color: #fdfaf4; border-radius: 6px; box-shadow: 0 12px 32px rgba(20, 14, 8, 0.45); font-size: 16px; line-height: 1.4;
+}
+.bao button:last-child { font-size: 24px; line-height: 1; }
+.bao button { flex: none; min-width: 44px; min-height: 44px; padding: 0 10px; font-weight: 700; }
+.bao button:first-of-type { text-decoration: underline; text-underline-offset: 3px; color: #ffd98a; }
+:global(html.theme-dark) .bang { background: #26221d; color: #f1ebe0; box-shadow: 0 0 0 1px rgba(241, 235, 224, 0.26), 0 18px 44px rgba(0, 0, 0, 0.6); }
+:global(html.theme-dark) .bang :is(p, small) { color: #cfc6b8; }
+:global(html.theme-dark) .luoi button { box-shadow: 0 0 0 1px #4d463c inset; }
+:global(html.theme-dark) .luoi button:hover { background: #332e27; }
+:global(html.theme-dark) .luoi button[aria-checked='true'] { box-shadow: 0 0 0 2.5px #f1ebe0 inset; }
+:global(html.theme-dark) .bao { background: #f1ebe0; color: #211d18; }
+:global(html.theme-dark) .bao button:first-of-type { color: #7a3d00; }
+@media print { .bao { display: none; } }

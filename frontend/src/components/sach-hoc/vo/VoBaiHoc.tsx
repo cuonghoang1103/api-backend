@@ -145,6 +145,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
             <button type="button" className={s.nhan} onClick={() => { const e = p.giayRef.current; if (e) inKhung(e, { lop: `${s.vo} ${ao.lop} ${s.banIn}`, tieuDe: `${course.title}: ${lesson.title}` }); }}>In ra giấy / PDF</button>
           )}
           {!giaSu && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={moHoi}>Hỏi CuongMini</button>}
+          {p.nutPhongCach?.(s.nhan)}
           <NutKhungCanh kc={kc} lop={s.nhan} />
           <div className={s.toc} role="group" aria-label="Tốc độ đọc"><span aria-hidden>Tốc độ</span>{nutToc}</div>
         </header>

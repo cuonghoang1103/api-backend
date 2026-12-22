@@ -5,6 +5,41 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (khoá tiếng Nhật) — bấm "Về giao diện cũ" rồi không tìm được đường quay lại (PHONGCACH2212)
+- **Triệu chứng:** người học bấm về bản cũ để so, sau đó không thấy nút nào để mở lại bản ga tàu.
+- **Nguyên nhân:** nút đổi chỉ nằm cuối trang tổng quan (dưới cả bảng lịch) và trong ngăn Công cụ; ở trang bài không có. Hai bản đặt nút ở chỗ khác nhau.
+- **Cách sửa:** nút "Phong cách học" cố định trên thanh trên cùng ở mọi phong cách và mọi trang của khoá, mở bảng chọn có hình (`NutPhongCach.tsx`), đổi xong có dòng báo kèm Hoàn tác. Danh sách phong cách ở `PHONG_CACH` (`lib/voGiaoDien.ts`), bỏ chữ "giao diện cũ / mới" khỏi phần người học thấy.
+- **Ảnh hưởng:** tiếng Nhật ngay; tiếng Anh, Trung dùng cùng nút khi bản mới của hai khoá lên. Giá trị lưu trên máy (`cu` / `moi`) không đổi.
+- **Bài học:** đường lùi phải có đường quay lại ở đúng chỗ người ta vừa đứng. Nút đổi trạng thái thì hai trạng thái đều phải thấy nó ngay.
+
+### 22/12/2026 — Web (khoá sách, giao diện cũ) — chữ trên thanh công cụ đè lên nhau ở cửa sổ 561–1280px (THANHKHOA2212)
+- **Triệu chứng:** cửa sổ rộng 606px, `/language/ja/dekiru?vo=cu`: "3/1331 bài · 0/58 buổi", "Ẩn furigana", "Ẩn romaji", "Công cụ", "Mục lục" chồng lên nhau.
+- **Nguyên nhân:** `.iconBtn` có `white-space: nowrap` nhưng vẫn co được tới `min-width: 34px`, nên thiếu chỗ thì nút co lại còn chữ tràn ra ngoài. Nhãn chỉ ẩn từ 560px trở xuống. Có từ lúc dựng khung (3e592612b, 27/09), nặng hẳn khi thêm ô "bài · buổi" (8d3af1490, 05/10) và nút Công cụ (f20cc54c3, 09/11). Bản mới của tiếng Nhật đã vá riêng tới 1023px nên bản cũ không ai để ý.
+- **Cách sửa:** nút trên thanh không co nữa (`flex-shrink: 0`), nhãn ẩn theo bề ngang thật của thanh (`@container thanhkhoa`) cho mọi khoá, cả hai giao diện. Đo bằng trình duyệt mọi bề rộng 360–1280, bước 20px; `hopCaiApp.test.ts` giữ hai luật CSS.
+- **Ảnh hưởng:** tiếng Nhật, Anh, Trung. Dưới 1280px thanh chỉ còn biểu tượng, rê chuột hoặc trình đọc màn hình vẫn có tên nút.
+- **Bài học:** chỉ kiểm 390 và 1440 thì lọt cả khoảng giữa. Phần tử có `nowrap` trong hàng flex phải có `flex-shrink: 0` hoặc `overflow: hidden`.
+
+### 22/12/2026 — Web (điện thoại) — hộp "Cài CuongThai lên màn hình chính" che nút Tiếp tục của màn chào và che bài học (HOPCAI2212)
+- **Triệu chứng:** mở khoá học trên điện thoại, hộp mời cài app nổi đè lên màn chào mỗi ngày, che nút "Tiếp tục"; vào bài thì che nội dung.
+- **Nguyên nhân:** `PWAInstallPrompt` chỉ né vài trang làm việc theo địa chỉ, không có `/language/...`, `/academy/...`, và không hề biết đang có hộp thoại nào mở.
+- **Cách sửa:** `lib/hopCaiApp.ts`: không hiện ở trang trong khoá học; đang có `aria-modal="true"` hoặc `<dialog open>` thì chờ, đóng rồi mới hiện. Có test.
+- **Ảnh hưởng:** người học chỉ thấy lời mời ở trang chủ và các trang giới thiệu.
+- **Bài học:** hộp nổi không gấp phải nhường mọi hộp thoại, và danh sách trang cấm phải tính cả trang học, không chỉ trang gõ.
+
+### 22/12/2026 — Web (khoá ngôn ngữ) — trang tổng quan giao diện mới để trống vài giây khi nạp chậm (VOCHO2212)
+- **Triệu chứng:** lần mở đầu sau khi máy chủ khởi động, `/language/ja/dekiru` trống khoảng 7 giây, không có dấu hiệu gì. Rớt mạng giữa chừng thì không bao giờ hiện.
+- **Nguyên nhân:** phần giao diện mới nạp bằng `next/dynamic` với khung chờ là một thẻ rỗng; gói hỏng thì lỗi ném thẳng ra ngoài.
+- **Cách sửa:** `components/language/vo/VoMoi.tsx`: khung chờ có chữ "Đang mở…", quá 12 giây hoặc gói lỗi thì tự về giao diện cũ trong lần mở đó kèm dòng báo và nút "Thử lại". Lựa chọn đã nhớ của người học không đổi. Thêm `loading.tsx` cho ba khoá.
+- **Ảnh hưởng:** tiếng Nhật, Anh; tiếng Trung dùng cùng thành phần khi trang mới của khoá đó lên.
+- **Bài học:** khung chờ rỗng giống hệt trang hỏng. Đường lùi do người học bấm chưa đủ, phải có cả đường lùi tự động.
+
+### 22/12/2026 — Nội dung (IELTS Ngày 2) — video "keyword technique" thành video riêng tư
+- **Triệu chứng:** thẻ video thứ hai của bài Đọc Ngày 2 báo "Video riêng tư" (YouTube `pSkjHMs9GjY`).
+- **Nguyên nhân:** chủ kênh chuyển video sang riêng tư sau khi mình gắn; không có phép quét định kỳ nào cho video YouTube của IELTS.
+- **Cách sửa:** bỏ video đó ở `ielts/videos.ts` (bài vẫn còn video chính thức của TakeIELTS). Quét 690 video và 346 ảnh của năm tập: chỉ một mục này hỏng.
+- **Ảnh hưởng:** một bài, bớt một video tham khảo.
+- **Bài học:** liên kết của người khác có thể chết bất cứ lúc nào, nên quét lại định kỳ bằng oEmbed.
+
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.
 - **Nguyên nhân:** `buildQuizBlock` (`courseTutor.service.ts`) luôn đưa "Đáp án đúng" và lời giải vào prompt rồi dặn "đừng chỉ đọc đáp án". Máy chủ cũng không hề biết ai đã nộp: quiz trong bài chấm hoàn toàn ở trình duyệt.

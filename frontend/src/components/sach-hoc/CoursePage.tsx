@@ -58,6 +58,8 @@ export type TongQuanProps = {
   rate: number;
   onRate: (r: number) => void;
   nutVo?: ReactNode;
+  /** Trang tự đặt nút trên cùng của mình (`tran`) phải vẽ nút này. */
+  nutPhongCach?: (lop: string) => ReactNode;
 };
 
 /** Vỏ trang bài học mới của một khoá (components/sach-hoc/vo). `n` = 0: các bài đứng ngoài buổi (mở đầu, tra cứu). Buổi không nhận thì mở bằng giao diện cũ. */
@@ -87,7 +89,7 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, voBai, tran = false }: {
+export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung, nutVo, nutPhongCach, voBai, tran = false }: {
   course: Course;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
@@ -97,8 +99,10 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
   tracNghiem?: ComponentType<{ b: KhoiMcq }> | null;
   /** Lớp CSS đặt lại biến màu --lh-* cho riêng khoá này. Không truyền ⇒ bộ màu chung. */
   khung?: string;
-  /** Nút đổi giao diện mới / cũ của khoá (NutVoGiaoDien) — hiện cuối trang tổng quan và trong ngăn Công cụ. */
+  /** Chỗ thứ hai để đổi phong cách học (NutVoGiaoDien): cuối trang tổng quan và trong ngăn Công cụ. */
   nutVo?: ReactNode;
+  /** Nút "Phong cách học" trên thanh trên cùng, nhận lớp nút của khung đang đứng (NutPhongCach). Khoá có một phong cách thì không truyền. */
+  nutPhongCach?: (lop: string) => ReactNode;
   /** Vỏ trang bài học mới (chia trang, tab các phần) cho những buổi nó nhận. Không truyền ⇒ trang bài như cũ. */
   voBai?: VoBai;
   /** Trang tổng quan riêng tràn cả màn: không thanh trên, không cột gia sư (tự đặt nút của mình). */
@@ -532,6 +536,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               onTuKiem={() => ask({ label: `Kiểm tra cả buổi ${dayVo.n}`, y: 'kiemtra', chu: `Buổi ${dayVo.n}` })}
               giayRef={articleRef}
               nutVo={nutVo}
+              nutPhongCach={nutPhongCach}
             />
           </VoMoiCtx.Provider>
         )}
@@ -573,6 +578,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                 </button>
               ))}
             </div>
+            {nutPhongCach?.(`${s.iconBtn} ${s.phongCachNut}`)}
             <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
               <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
             </button>
@@ -622,7 +628,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               <CalendarDays size={16} /> Kế hoạch & tiến độ
             </button>
             {(course.links ?? []).map((k) => (
-              <Link key={k.href} href={k.href} className={s.tocPlan}>{k.label}</Link>
+              <Link key={k.href} href={k.href} className={s.tocPlan}>{khung ? k.label.replace(/^[\p{Extended_Pictographic}\uFE0F\u200D\s]+/u, '') : k.label}</Link>
             ))}
             {(() => {
               // Mở đầu + tra cứu + ôn thi: gom thành MỘT thẻ gập (09/11/2026) — trước đây trải dài cả màn hình trên đầu mục lục.
@@ -699,7 +705,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                         className={`${s.theBaiTongQuan} ${view.t === 'day' && view.n === d.n ? s.tocDayBtnActive : ''}`}
                         onClick={() => go({ t: 'day', n: d.n })}
                       >
-                        📋 Tổng quan {course.dayName(d.n).toLowerCase()} — lộ trình &amp; video
+                        <span className={s.emo} aria-hidden>📋 </span>Tổng quan {course.dayName(d.n).toLowerCase()} — lộ trình &amp; video
                       </button>
                       {(() => {
                         // Nhóm HỌC (29/11/2026, chung với app iOS): nhóm có số + Học tiếp; khoá không khai ⇒ cách cũ.
@@ -769,6 +775,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
               rate,
               onRate: setRate,
               nutVo,
+              nutPhongCach,
             })}
             {view.t === 'plan' && !tongQuan && (
               <KeHoach

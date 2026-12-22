@@ -8,10 +8,23 @@
  * Tệp này THUẦN (không React). Hook: lib/useVoGiaoDien.ts. Phần máy chủ: components/language/vo/NenVoGiaoDien.tsx.
  * Thêm một khoá: bọc layout của khoá bằng NenVoGiaoDien, gọi hook ở trang, thêm mã khoá vào KHOA_DA_CO_BAN_MOI.
  */
-export type Vo = 'moi' | 'cu';
+/** Mã lưu trên máy người học. 'cu' = Cổ điển, 'moi' = phong cách riêng của khoá. Thêm phong cách: thêm mã ở đây và một mục ở PHONG_CACH. */
+export const MA_VO = ['moi', 'cu'] as const;
+export type Vo = (typeof MA_VO)[number];
 export type KhoaVo = 'nhat' | 'anh' | 'trung';
 
 export const TEN_KHOA_VO: Record<KhoaVo, string> = { nhat: 'Tiếng Nhật', anh: 'Tiếng Anh', trung: 'Tiếng Trung' };
+type HaiTieng = { vi: string; en: string };
+export type PhongCach = { ma: Vo; ten: HaiTieng; mo: HaiTieng };
+const CO_DIEN: PhongCach = { ma: 'cu', ten: { vi: 'Cổ điển', en: 'Classic' }, mo: { vi: 'Trang sách gọn, mục lục ở bên trái', en: 'A clean book page with contents on the left' } };
+/** Phong cách học của từng khoá, theo thứ tự hiện trong bảng chọn. Tên hiện cho người học lấy ở đây, không viết "giao diện cũ / mới". */
+export const PHONG_CACH: Record<KhoaVo, readonly PhongCach[]> = {
+  nhat: [{ ma: 'moi', ten: { vi: 'Nhà ga', en: 'Station' }, mo: { vi: 'Mỗi bài là một ga trên tuyến tàu', en: 'Every lesson is a stop on the line' } }, CO_DIEN],
+  anh: [{ ma: 'moi', ten: { vi: 'Phòng đĩa than', en: 'Record room' }, mo: { vi: 'Mỗi ngày là một đĩa trên bàn học', en: 'Every day is a record on your desk' } }, CO_DIEN],
+  trung: [{ ma: 'moi', ten: { vi: 'Tủ trăm chữ', en: 'Cabinet of characters' }, mo: { vi: 'Mỗi bài là một ngăn tủ gỗ', en: 'Every lesson is a wooden drawer' } }, CO_DIEN],
+};
+export const tenPhongCach = (khoa: KhoaVo, ma: Vo, nn: 'vi' | 'en' = 'vi'): string => PHONG_CACH[khoa].find((p) => p.ma === ma)?.ten[nn] ?? ma;
+
 /** Khoá nào thật sự có hai bản thì mới hiện ô chọn ở trang admin. */
 export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh'];
 /**
@@ -21,7 +34,7 @@ export const KHOA_DA_CO_BAN_MOI: readonly KhoaVo[] = ['nhat', 'anh'];
 export const MAC_DINH_KHOA: Record<KhoaVo, Vo> = { nhat: 'moi', anh: 'moi', trung: 'moi' };
 export const khoaLuu = (khoa: KhoaVo) => `ct-vo-${khoa}`;
 
-export const docGiaTri = (v: unknown): Vo | null => (v === 'moi' || v === 'cu' ? v : null);
+export const docGiaTri = (v: unknown): Vo | null => ((MA_VO as readonly unknown[]).includes(v) ? (v as Vo) : null);
 
 export function chonVo(x: { url?: unknown; rieng?: unknown; macDinh?: unknown }): Vo {
   return docGiaTri(x.url) ?? docGiaTri(x.rieng) ?? docGiaTri(x.macDinh) ?? 'moi';
@@ -48,7 +61,7 @@ export function datRieng(khoa: KhoaVo, vo: Vo): void {
 
 export const THUOC_TINH_CHO = 'data-vo-cho';
 /** Phần bị che là khung khoá học (`data-vo-noi` ở CoursePage khi có `nutVo`), trang con khác trong cùng layout thì không. */
-export const CSS_CHO = `html[${THUOC_TINH_CHO}] [data-vo-noi]{visibility:hidden}`;
+export const CSS_CHO = `html[${THUOC_TINH_CHO}] [data-vo-noi]{visibility:hidden}html[${THUOC_TINH_CHO}] [data-vo-noi]::before{content:'Đang mở…';visibility:visible;display:block;padding:30vh 0 40vh;text-align:center;font-size:18px;font-weight:700}`;
 /** Chạy trước lần vẽ đầu. Tự gỡ sau 6 giây để trang không bao giờ trống nếu React không chạy được. */
 export function bootScript(khoa: KhoaVo, macDinh: Vo): string {
   return `try{var h=document.documentElement,m=location.search.match(/[?&]vo=(cu|moi)(?:&|$)/),v=m&&m[1];if(!v)v=localStorage.getItem('${khoaLuu(khoa)}');if((v==='cu'||v==='moi')&&v!=='${macDinh}'){h.setAttribute('${THUOC_TINH_CHO}','');setTimeout(function(){h.removeAttribute('${THUOC_TINH_CHO}')},6000)}}catch(e){}`;

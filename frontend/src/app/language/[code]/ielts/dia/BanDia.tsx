@@ -36,7 +36,7 @@ const itChuyenDong = () => typeof window !== 'undefined' && window.matchMedia('(
 const bo = (t: string) => t.replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1');
 const xoay = (r: number): CSSProperties => ({ '--r': `${r}deg` }) as CSSProperties;
 
-export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang, onOpen, onOpenDay, onMucLuc, onCongCu, onHoi, rate, onRate, nutVo }: TongQuanProps) {
+export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang, onOpen, onOpenDay, onMucLuc, onCongCu, onHoi, rate, onRate, nutVo, nutPhongCach }: TongQuanProps) {
   const DAYS = course.days;
   const n = DAYS.length;
   const { theme, toggleTheme } = useTheme();
@@ -114,6 +114,7 @@ export default function BanDia({ course, done, plan, savePlan, loggedIn, sanSang
           <button type="button" className={s.nhan} onClick={onCongCu}>Công cụ</button>
         </div>
         <div>
+          {nutPhongCach?.(s.nhan)}
           <NutKhungCanh kc={kc} lop={s.nhan} />
           <button type="button" className={s.nhan} aria-pressed={toi} onClick={toggleTheme}>{toi ? 'Bật đèn' : 'Tắt đèn'}</button>
         </div>

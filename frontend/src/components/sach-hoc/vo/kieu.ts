@@ -73,6 +73,8 @@ export type VoBaiProps = {
   onHoi: () => void;
   onTuKiem: () => void;
   giayRef: RefObject<HTMLElement>;
-  /** Nút "Về giao diện cũ". */
+  /** Chỗ thứ hai để đổi phong cách học, cuối trang. */
   nutVo?: ReactNode;
+  /** Nút "Phong cách học" ở hàng nút trên cùng, nhận lớp nút của vỏ. */
+  nutPhongCach?: (lop: string) => ReactNode;
 };

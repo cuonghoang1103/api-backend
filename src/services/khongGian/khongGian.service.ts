@@ -1,6 +1,7 @@
 /**
  * KHÔNG GIAN (22/12/2026) — cài đặt cảnh + tiếng nền, phiên tập trung (mọi tài khoản), podcast tự viết + RSS (người vào được trang nhạc).
  */
+import { open, readFile } from 'node:fs/promises';
 import { z } from 'zod';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
@@ -9,6 +10,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { getStorageProvider } from '../../storage/StorageProvider.js';
 import { deleteByKey } from '../../storage/uploadService.js';
 import { buildKey } from '../../storage/keys.js';
+import { taoHangDoi } from '../../utils/hangDoi.js';
 import { LoiTai, taiCongKhai } from '../linkNgoai/taiAnToan.js';
 import { docRss, type KenhRss } from './rss.js';
 
@@ -66,14 +68,15 @@ export async function ghiPhien(userId: number, tho: unknown, bayGio = new Date()
 
 const khuonTap = z.object({ ten: z.string().trim().min(1).max(160), loi: z.string().trim().min(1).max(60_000), kieu: z.enum(['CHU', 'THU', 'CT']).default('CHU') });
 type Tap = Prisma.TapPodcastGetPayload<object>;
-const raTap = async ({ tiengKhoa, userId: _u, tiengByte: _b, ...t }: Tap) => ({ ...t, tieng: tiengKhoa ? await getSignedReadUrl(tiengKhoa) : null });
+const raTap = async <T extends Omit<Tap, 'loi' | 'moc'>>({ tiengKhoa, userId: _u, tiengByte: _b, ...t }: T) => ({ ...t, tieng: tiengKhoa ? await getSignedReadUrl(tiengKhoa) : null });
 
 export async function lietKePodcast(userId: number) {
   const [tap, kenh] = await Promise.all([
-    prisma.tapPodcast.findMany({ where: { userId }, orderBy: { updatedAt: 'desc' }, take: HAN.tap }),
+    // Không kèm lời và mốc câu: 200 tập × 60.000 chữ cái là 12 MB cho một danh sách chỉ hiện tên. Mở tập nào thì `docTapDu` lấy tập đó.
+    prisma.tapPodcast.findMany({ where: { userId }, select: { id: true, userId: true, ten: true, kieu: true, tiengKhoa: true, tiengByte: true, giay: true, createdAt: true, updatedAt: true }, orderBy: { updatedAt: 'desc' }, take: HAN.tap }),
     prisma.kenhPodcast.findMany({ where: { userId }, orderBy: { createdAt: 'desc' }, take: HAN.kenh, select: { id: true, ten: true, url: true } }),
   ]);
-  return { tap: await Promise.all(tap.map(raTap)), kenh };
+  return { tap: await Promise.all(tap.map((t) => raTap(t))), kenh };
 }
 
 function docTap(tho: unknown) {
@@ -86,6 +89,7 @@ async function tapCua(userId: number, id: number): Promise<Tap> {
   if (!t) throw new AppError('Không tìm thấy tập này', 404, 'KG_TAP_KHONG_CO');
   return t;
 }
+export const docTapDu = async (userId: number, id: number) => raTap(await tapCua(userId, id));
 export async function taoTap(userId: number, tho: unknown) {
   const d = docTap(tho);
   if ((await prisma.tapPodcast.count({ where: { userId } })) >= HAN.tap) throw new AppError(`Mỗi tài khoản giữ tối đa ${HAN.tap} tập. Xoá bớt tập cũ rồi thêm nhé.`, 409, 'KG_TAP_DAY');
@@ -123,16 +127,28 @@ export function docMoc(tho: unknown, giay: number | null): number[] | null {
   for (const x of a) { if (typeof x !== 'number' || !Number.isFinite(x) || x < truoc || (giay && x > giay + 1)) return null; truoc = x; }
   return a as number[];
 }
-export async function ganTieng(userId: number, id: number, tep: Buffer, o: { giay?: unknown; moc?: unknown }) {
-  const t = await tapCua(userId, id), dang = nhanTieng(tep);
-  if (!dang) throw new AppError('Tệp này không phải âm thanh trang đọc được (webm, ogg, m4a, mp3, wav, flac)', 415, 'KG_TIENG_LA');
+/** Ném lỗi nếu tập không phải của người này, hoặc thêm `byte` nữa thì quá 1 GB. Gọi trước khi nhận tệp và lần nữa trước khi lưu. */
+export async function conChoTieng(userId: number, id: number, byte: number): Promise<Tap> {
+  const t = await tapCua(userId, id);
   const da = await prisma.tapPodcast.aggregate({ where: { userId, id: { not: id } }, _sum: { tiengByte: true } });
-  if ((da._sum.tiengByte ?? 0) + tep.length > HAN.tiengTong) throw new AppError('Phần tiếng đã dùng hết 1 GB. Xoá bớt tập cũ rồi thêm nhé.', 409, 'KG_TIENG_DAY');
+  if ((da._sum.tiengByte ?? 0) + byte > HAN.tiengTong) throw new AppError('Phần tiếng đã dùng hết 1 GB. Xoá bớt tập cũ rồi thêm nhé.', 409, 'KG_TIENG_DAY');
+  return t;
+}
+/** Kho lưu trữ nhận cả tệp một lần ⇒ chỉ đọc vào RAM ngay lúc đẩy lên, hai tệp một lúc cho cả máy. */
+const xepDay = taoHangDoi(2, 20, () => new AppError('Nhiều người đang lưu tiếng cùng lúc, thử lại sau ít phút.', 429, 'KG_TIENG_DONG'));
+async function dauTep(duong: string): Promise<Buffer> {
+  const f = await open(duong, 'r');
+  try { const b = Buffer.alloc(64); return b.subarray(0, (await f.read(b, 0, 64, 0)).bytesRead); } finally { await f.close(); }
+}
+export async function ganTieng(userId: number, id: number, tep: { duong: string; co: number }, o: { giay?: unknown; moc?: unknown }) {
+  const dang = nhanTieng(await dauTep(tep.duong));
+  if (!dang) throw new AppError('Tệp này không phải âm thanh trang đọc được (webm, ogg, m4a, mp3, wav, flac)', 415, 'KG_TIENG_LA');
+  const t = await conChoTieng(userId, id, tep.co);
   const so = Number(o.giay), giay = Number.isFinite(so) && so > 0 && so < 86_400 ? so : null;
   const khoa = buildKey('audio/podcast', `tieng${dang.duoi}`, { userId });
-  await getStorageProvider().put(khoa, tep, dang.kieu);
+  await xepDay(async () => getStorageProvider().put(khoa, await readFile(tep.duong), dang.kieu));
   try {
-    const moi = await prisma.tapPodcast.update({ where: { id }, data: { kieu: 'THU', tiengKhoa: khoa, tiengByte: tep.length, giay, moc: docMoc(o.moc, giay) ?? Prisma.DbNull } });
+    const moi = await prisma.tapPodcast.update({ where: { id }, data: { kieu: 'THU', tiengKhoa: khoa, tiengByte: tep.co, giay, moc: docMoc(o.moc, giay) ?? Prisma.DbNull } });
     if (t.tiengKhoa) await deleteByKey(t.tiengKhoa).catch(() => undefined);
     return await raTap(moi);
   } catch (e) { await deleteByKey(khoa).catch(() => undefined); throw e; }

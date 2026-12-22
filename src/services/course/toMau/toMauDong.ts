@@ -8,6 +8,8 @@ import { choNgat, gomLenh, nhacVo, VO, type DongLenh, type TenVo } from './voLen
 
 export { dauNhac } from './voLenh.js';
 
+/** Dòng dài hơn thế này là dữ liệu dán vào (base64, JSON một dòng): các luật tô dò lại từ mỗi từ nên chậm theo bình phương. */
+const TRAN_DONG = 2000;
 const HINH_VE = /[│├└┌┐┘─━┃▼▲◄►⇒→←↓↑═║╔╗╚╝█▓░]/;
 const CHU_VIET = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 // "0 failed", "failed: 0", "errors=0" là tin tốt ⇒ không đỏ.
@@ -172,6 +174,7 @@ export function toMauDong(chu: string, bietLenh?: ReadonlySet<string>, toNgon?: 
   for (let i = 0; i < dong.length; i += 1) {
     const d = dong[i]!;
     const xuong = () => { if (i < dong.length - 1) them([{ v: '', t: '\n' }]); };
+    if (d.length > TRAN_DONG) { them([{ v: '', t: d }]); xuong(); continue; }
     const n = nhac[i];
     if (n) {
       kq.coLenh = true;

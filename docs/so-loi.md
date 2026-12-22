@@ -21,6 +21,27 @@
 - **Ảnh hưởng:** tờ đã cấp giữ nguyên hiệu lực, trang kiểm tra ghi rõ tờ cũ cấp theo số bài đã đánh dấu.
 - **Bài học:** thứ dùng làm bằng chứng phải tính lại từ dữ liệu máy chủ tự ghi, không dùng con số suy ra từ nút bấm của người học.
 
+### 23/12/2026 — API (trang học) — một bài có nghìn thẻ `<code>` không đóng làm cả máy chủ đứng (TOMAU2312)
+- **Triệu chứng:** người soát chỉ ra; đo bản cũ với 8.000 thẻ `<code>` không đóng: 1,26 giây CPU liền một mạch, gấp đôi số thẻ là gấp bốn thời gian. Bản mới 13 ms.
+- **Nguyên nhân:** `toMau/index.ts` gặp mỗi thẻ mở lại dò tới cuối bài để tìm thẻ đóng; hai regex `([\s\S]*?)</div>` cũng vậy; thẻ `<code>` trong câu không bao giờ nhường luồng.
+- **Cách sửa:** ghép cặp thẻ một lượt cho cả bài, bỏ hai regex đó, nhường luồng ở mọi thẻ; bài quá 2 triệu ký tự, khối quá 60.000 hoặc dòng quá 2.000 thì để chữ không màu. Bộ đệm bài đã tô tính theo byte, trần 32 MB (trước là 48 triệu ký tự, tức tới 96 MB).
+- **Ảnh hưởng:** chỉ admin soạn được bài nên chưa ai gặp.
+- **Bài học:** `[\s\S]*?</x>` trên chữ không tin được là bình phương khi thiếu thẻ đóng. Trần bộ đệm phải tính bằng byte, vì một ký tự Việt là hai byte.
+
+### 23/12/2026 — API (podcast của Không gian) — mỗi lượt gửi tiếng giữ 60 MB trong RAM, người gửi ngắt giữa chừng thì không nhả (KGTAITIENG2312)
+- **Triệu chứng:** người soát chỉ ra; vài người mạng chậm cùng gửi tệp to là đủ làm đầy RAM của backend.
+- **Nguyên nhân:** `multer.memoryStorage()` ôm cả tệp suốt lúc nhận; hạn 1 GB chỉ kiểm SAU khi nhận xong. Multer 1.4.5 không gọi `next` khi kết nối đứt, nên mọi thứ gắn với lượt đó nằm lại.
+- **Cách sửa:** `khongGian/nhanTieng.ts` ghi thẳng ra thư mục tạm riêng của từng lượt, kiểm chủ tập và chỗ trống theo `Content-Length` trước khi nhận, mỗi người 2 lượt, cả máy 10; dọn theo sự kiện `close` của res. Chỉ đọc vào RAM lúc đẩy lên kho, hai tệp một lúc.
+- **Ảnh hưởng:** chưa mở trang nhạc cho người khác nên chưa ai gặp.
+- **Bài học:** đếm số lượt đang chạy thì phải có đường trả lượt khi kết nối đứt; đừng trông vào callback của thư viện.
+
+### 23/12/2026 — Bảo mật (tải link ngoài) — tên miền đổi địa chỉ giữa lúc kiểm và lúc nối thì lọt vào mạng nội bộ (DNSREBIND2312)
+- **Triệu chứng:** người soát đọc mã: `taiAnToan.ts` hỏi DNS để kiểm, rồi `fetch` tự hỏi DNS lần nữa để nối. Chưa có dấu hiệu bị dùng.
+- **Nguyên nhân:** hai lần hỏi độc lập. Máy chủ DNS của kẻ xấu (TTL 0) trả IP công khai lần đầu, `127.0.0.1` hoặc `169.254.169.254` lần sau.
+- **Cách sửa:** `linkNgoai/ghimIp.ts` nối bằng `http/https.request` với `lookup` trả đúng danh sách IP đã kiểm; mỗi chặng chuyển hướng kiểm và ghim lại; không dùng lại kết nối cũ. Áp cho RSS podcast, `attach_from_url`, ảnh xem trước, link Google/Figma/GitHub. Test bằng DNS giả lật mặt và máy chủ thật ở 127.0.0.1.
+- **Ảnh hưởng:** CÒN cùng lỗ này ở `agent/webTool.ts` (`doc_web`), `work/webhooks.service.ts`, `work/resources.service.ts`: chưa sửa trong lượt này.
+- **Bài học:** kiểm một thứ rồi đưa TÊN của nó cho người khác dùng là chưa kiểm. Phải đưa đúng giá trị đã kiểm.
+
 ### 23/12/2026 — Web (mọi trang) — trình phát YouTube đo màn hình 60 lần mỗi giây dù không nghe gì (KHUNGYT2312)
 - **Triệu chứng:** người soát mã thấy vòng `requestAnimationFrame` không bao giờ dừng ở mọi trang, kể cả khi chưa mở bài nào.
 - **Nguyên nhân:** `KhungYouTube.tsx` gắn ở layout gốc, vòng lặp chỉ thoát sớm từng nhịp chứ không tự dừng.

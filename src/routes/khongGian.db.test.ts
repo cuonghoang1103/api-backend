@@ -82,10 +82,31 @@ describe('Không gian', { skip: process.env.WORK_DB_TEST !== '1' }, () => {
     assert.equal(co.status, 200);
     assert.deepEqual([co.data.kieu, co.data.giay, co.data.moc, typeof co.data.tieng, 'tiengKhoa' in co.data], ['THU', 4, [0, 2], 'string', false]);
     assert.equal((await goi('PUT', `/podcast/tap/${t.data.id}`, 'pro', { ten: 'Tập đầu', loi: 'Lời khác.', kieu: 'THU' })).data.moc, null);
+    const ds = (await goi('GET', '/podcast', 'pro')).data.tap[0]; assert.equal(ds.ten, 'Tập đầu'); assert.ok(!('loi' in ds) && !('moc' in ds), 'danh sách không kèm lời');
+    assert.equal((await goi('GET', `/podcast/tap/${t.data.id}`, 'pro')).data.loi, 'Lời khác.'); assert.equal((await goi('GET', `/podcast/tap/${t.data.id}`, 'pro2')).status, 404);
     assert.equal((await goi('DELETE', `/podcast/tap/${t.data.id}`, 'pro2')).status, 404);
     assert.deepEqual((await goi('GET', '/podcast', 'pro2')).data, { tap: [], kenh: [] });
     assert.equal((await goi('DELETE', `/podcast/tap/${t.data.id}`, 'pro')).status, 200);
     assert.equal((await goi('GET', '/podcast/kenh/abc', 'pro')).status, 404);
+  });
+
+  it('gửi tiếng: ghi đĩa tạm, tối đa hai lượt một người, kiểm chỗ trước khi nhận, ngắt giữa chừng thì dọn sạch', async () => {
+    const http = await import('node:http'); const { existsSync, readdirSync } = await import('node:fs'); const { GOC_TAM } = await import('../services/khongGian/nhanTieng.js');
+    const conLai = () => (existsSync(GOC_TAM) ? readdirSync(GOC_TAM) : []); const cho = async (f: () => boolean) => { for (let i = 0; i < 200 && !f(); i++) await new Promise((r) => setTimeout(r, 10)); assert.ok(f()); };
+    const id = (await goi('POST', '/podcast/tap', 'pro', { ten: 'Tập gửi', loi: 'Câu.' })).data.id as number; const url = new URL(`${base}/api/v1/khong-gian/podcast/tap/${id}/tieng`);
+    /** Gửi phần đầu rồi treo, như mạng chậm. */
+    const treo = () => { const q = http.request(url, { method: 'POST', headers: { Authorization: `Bearer ${token.pro}`, 'Content-Type': 'multipart/form-data; boundary=X', 'Transfer-Encoding': 'chunked' } }); q.on('error', () => undefined); q.write('--X\r\nContent-Disposition: form-data; name="tieng"; filename="a.webm"\r\n\r\nabcdef'); return q; };
+    const f = () => { const x = new FormData(); x.set('tieng', new Blob([new Uint8Array([0x1a, 0x45, 0xdf, 0xa3, ...Array(60).fill(1)])]), 'a.webm'); return x; };
+    const a = treo(); const b = treo(); await cho(() => conLai().length === 2);
+    assert.equal((await goi('POST', `/podcast/tap/${id}/tieng`, 'pro', f())).code, 'KG_TIENG_DANG_GUI');
+    a.destroy(); b.destroy(); await cho(() => conLai().length === 0);
+    assert.equal((await goi('POST', `/podcast/tap/${id}/tieng`, 'pro', f())).status, 200, 'ngắt xong thì trả lại chỗ'); assert.deepEqual(conLai(), []);
+    assert.equal((await goi('POST', `/podcast/tap/${id}/tieng`, 'pro', new FormData())).status, 400); assert.deepEqual(conLai(), []);
+    // Đầy 1 GB: từ chối ngay khi đọc header, chưa nhận byte nào của tệp.
+    const day = await prisma.tapPodcast.create({ data: { userId: uid.pro!, ten: 'đầy', loi: 'x', tiengByte: 1024 * 1024 * 1024 } });
+    const dau = (n: number) => new Promise<{ s: number; c: string }>((ok, hong) => { const q = http.request(url, { method: 'POST', headers: { Authorization: `Bearer ${token.pro}`, 'Content-Type': 'multipart/form-data; boundary=X', 'Content-Length': n } }, (r) => { let t = ''; r.on('data', (x) => { t += x; }); r.on('end', () => { q.destroy(); ok({ s: r.statusCode!, c: JSON.parse(t).code }); }); }); q.on('error', hong); q.flushHeaders(); });
+    assert.deepEqual(await dau(20 * 1024 * 1024), { s: 409, c: 'KG_TIENG_DAY' }); assert.deepEqual(await dau(70 * 1024 * 1024), { s: 413, c: 'KG_TIENG_LON' });
+    await prisma.tapPodcast.delete({ where: { id: day.id } }); assert.deepEqual(conLai(), []);
   });
 
   it('podcast theo ba mức của trang nhạc; cài đặt và phiên tập trung thì mức nào cũng dùng được', async () => {

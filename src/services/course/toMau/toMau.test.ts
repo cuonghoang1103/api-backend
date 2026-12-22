@@ -193,3 +193,17 @@ test('thẻ của bài vắt ngang lệnh: vẫn tô, chỉ không đóng khung'
   assert.equal(goMau(moi), html);
   assert.equal((moi.match(/mau-dl/g) ?? []).length, 1);
 });
+
+test('HTML hỏng hoặc quá cỡ: xong nhanh, chữ gốc còn nguyên', async () => {
+  const n = 40_000;
+  const ca: Record<string, string> = {
+    'code không đóng': '<code>x '.repeat(n), 'pre không đóng': '<pre>x '.repeat(n), 'out không đóng': '<div class="out">$ ls '.repeat(n), 'code shell không đóng': '<code class="language-bash">$ ls '.repeat(n),
+    'span không đóng rồi mã': `${'<span>'.repeat(n)}${'<code>ls</code>'.repeat(5000)}`, 'thẻ đóng lạc loài': `${'<p>'.repeat(n)}${'</li>'.repeat(n)}<code>ls</code>`,
+    'thẻ cụt': `<code>ls</code>${'<code class="'.repeat(n)}`, 'một dòng dài': `<div class="out">${'a.b-c/'.repeat(9000)}</div>`, 'khối khổng lồ': `<pre>${'x y '.repeat(200_000)}</pre>`, 'cả bài khổng lồ': `<code>ls</code>${'chữ '.repeat(600_000)}`,
+  };
+  for (const [ten, s] of Object.entries(ca)) {
+    // Đo thời gian CPU, không đo đồng hồ: máy chạy test đang bận thì đồng hồ nói sai.
+    const t = process.cpuUsage(); const moi = await toMauHtml(s); const het = process.cpuUsage(t).user / 1000;
+    assert.equal(goMau(moi), s, ten); assert.ok(het < 3000, `${ten}: ${Math.round(het)} ms CPU`);
+  }
+});

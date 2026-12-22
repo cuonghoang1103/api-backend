@@ -6,6 +6,7 @@
  * (`sanSang` = false) thì không hiện hạt đồng hay con số nào.
  */
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
+import Link from 'next/link';
 import { useTheme } from '@/context/ThemeContext';
 import { play, stopAudio } from '@/components/sach-hoc/audio';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
@@ -81,6 +82,7 @@ export default function TuChu(p: TongQuanProps) {
     <div className={s.tu} data-tu-chu data-canh={kc.canh ?? undefined} data-buoi={kc.buoi}>
       <div className={s.xa}>
         <div>
+          <Link href={course.backHref} className={s.the}>Ngôn ngữ khác</Link>
           <button type="button" className={s.the} onClick={onMucLuc}>Danh sách bài</button>
           <button type="button" className={s.the} onClick={onHoi}>Hỏi CuongMini</button>
           <button type="button" className={s.the} onClick={onCongCu}>Công cụ</button>

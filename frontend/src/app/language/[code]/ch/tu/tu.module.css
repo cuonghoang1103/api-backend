@@ -160,7 +160,7 @@
 }
 @media (max-width: 760px) {
   .xa { justify-content: center; }
-  .xa > div { justify-content: center; }
+  .xa > div { display: contents; }
   .the { padding-inline: 13px; font-size: 15.5px; }
   .xa .the { padding-inline: 10px; font-size: 14.5px; }
   .xa, .xa > div { gap: 8px 7px; }

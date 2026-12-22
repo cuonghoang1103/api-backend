@@ -241,7 +241,7 @@ export default {
 <h3>On the job: what reviewers say</h3>
 <p>In an outsourcing team (FPT Software, for example) the most common review comments on a junior's first Express pull request are: "business logic in the controller — move it to a service", "this returns <code>res.status(500).send(err)</code> — you are sending the error object to the client", and "follow the existing error format". The team's error shape is a <em>contract</em> with the frontend and sometimes with the customer's QA scripts — never invent a second one in your module. Our shape is <code>{"error": {"code", "message"}}</code>; Chapter 5 adds a <code>details</code> field for validation.</p>
 
-${spring(true, 'Spring Boot gives you the same layers by convention: @RestController (controller + route mapping in one class), @Service, and @Repository; a @RestControllerAdvice plays the role of our errorHandler. Spring also hides the "framework" header by default but has its own leak: server.error.include-stacktrace.', [
+${spring(true, 'Spring Boot gives you the same layers by convention: @RestController (controller + route mapping in one class), @Service, and @Repository; a @RestControllerAdvice plays the role of our errorHandler. Spring also hides the "framework" header by default but has its own leak: spring.web.error.include-stacktrace (server.error.include-stacktrace before Boot 4).', [
   ['sb-4-1-restcontroller', 'Spring Boot 4.1 — @RestController and request mapping'],
   ['sb-3-2-dependency-injection', 'Spring Boot 3.2 — Dependency injection: constructor or field'],
   ['sb-3-3-stereotype', 'Spring Boot 3.3 — Stereotype annotations, @Configuration and @Bean'],
@@ -357,7 +357,7 @@ ${NGUON}
 <h3>Đi làm thật: người review sẽ nói gì</h3>
 <p>Trong đội outsourcing (ví dụ FPT Software), những bình luận review hay gặp nhất ở pull request Express đầu tiên của một bạn mới: "logic nghiệp vụ nằm trong controller — chuyển sang service", "chỗ này trả <code>res.status(500).send(err)</code> — em đang gửi nguyên object lỗi cho client", và "theo đúng định dạng lỗi đang có". Định dạng lỗi của đội là <em>hợp đồng</em> với frontend, có khi với cả script QA của khách hàng — đừng bao giờ tự đặt thêm định dạng thứ hai trong module của mình. Định dạng của ta là <code>{"error": {"code", "message"}}</code>; Chương 5 thêm trường <code>details</code> cho lỗi validate.</p>
 
-${spring(false, 'Spring Boot cho bạn đúng các lớp này theo quy ước: @RestController (controller + ánh xạ route trong một lớp), @Service và @Repository; @RestControllerAdvice đóng vai errorHandler của ta. Spring mặc định không gửi header lộ framework, nhưng có kiểu lộ riêng: server.error.include-stacktrace.', [
+${spring(false, 'Spring Boot cho bạn đúng các lớp này theo quy ước: @RestController (controller + ánh xạ route trong một lớp), @Service và @Repository; @RestControllerAdvice đóng vai errorHandler của ta. Spring mặc định không gửi header lộ framework, nhưng có kiểu lộ riêng: spring.web.error.include-stacktrace (trước Boot 4 là server.error.include-stacktrace).', [
   ['sb-4-1-restcontroller', 'Spring Boot 4.1 — @RestController và request mapping'],
   ['sb-3-2-dependency-injection', 'Spring Boot 3.2 — Dependency injection: qua constructor hay qua field'],
   ['sb-3-3-stereotype', 'Spring Boot 3.3 — Annotation phân loại, @Configuration và @Bean'],

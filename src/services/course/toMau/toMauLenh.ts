@@ -9,7 +9,7 @@
 import { LENH, LENH_MO_HO } from './tuDien.js';
 
 export type Mau = '' | 'le' | 'ca' | 'gv' | 'tu' | 'ai' | 'xa' | 'ok' | 'nh';
-export interface Manh { v: Mau; t: string }
+export interface Manh { v: Mau; t: string; /** Dấu nhắc của vỏ lệnh: mờ, không chép theo. */ nhac?: boolean }
 export type KieuDoan = 'lenh' | 'log' | 'chung';
 
 export const LOP: Record<Exclude<Mau, ''>, string> = {
@@ -100,6 +100,7 @@ export function toMau(s: string, kieu: KieuDoan = loai(s), bietLenh?: ReadonlySe
       continue;
     }
     if (kieu === 'lenh') {
+      if (kt === '$' && s[i + 1] === '(' && s[i + 2] !== '(') { them('', '$('); dauLenh = true; continue; } // $(docker inspect …): bên trong lại là một lệnh
       if (kt === '#' && /^#(?:\s|!)/.test(s.slice(i, i + 2)) && (i === 0 || /\s/.test(tr))) { them('nh', s.slice(i).match(/^[^\n]*/)![0]); continue; }
       if (dauTu && dauLenh) {
         const w = s.slice(i).match(/^\$(?= )|^[A-Za-z_]\w*(?==)|^[\w./-]+/);

@@ -168,7 +168,7 @@ function ghi() {
     const g = doc(b, 'goc.json'); const m = doc(b, 'moi.json'); const L = kiemHet(g, m); const song = ds.find((x) => x.lesson.slug === b).lesson.quiz.questions;
     g.cau.forEach((c, i) => {
       if (c.bo || !m.cau[i]) return; const q = song[i];
-      if (bamCau(q) !== c.bam) { bo++; console.log('BỎ', c.khoa, bamCau(q) === bamCau({ ...c.goc, options: m.cau[i].options }) ? 'đã ghi rồi' : 'câu trong nguồn đã đổi so với lúc trích ⇒ trích lại'); return; }
+      if (bamCau(q) !== c.bam) { bo++; if (bamCau(q) !== bamCau({ ...c.goc, question: m.cau[i].question || c.goc.question, options: m.cau[i].options })) console.log('BỎ', c.khoa, 'câu trong nguồn đã đổi so với lúc trích ⇒ trích lại'); /* bằng nhau = đã ghi từ trước, im lặng */ return; }
       if (L[i].length && !co('ep')) { bo++; console.log('BỎ', c.khoa, L[i][0]); return; }
       const n = timNguon(cay, q); if (n.loi) { bo++; console.log('BỎ', c.khoa, n.loi); return; }
       the.set(bamTap(q), { cu: c.goc, moi: m.cau[i] }); for (const { tep, muc } of n.cho) { if (!theo.has(tep)) theo.set(tep, new Map()); for (const d of doanThay(readFileSync(tep, 'utf8'), muc, c.goc, m.cau[i])) theo.get(tep).set(`${d.start}-${d.end}`, d); }

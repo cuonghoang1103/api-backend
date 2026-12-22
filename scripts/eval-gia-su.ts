@@ -5,6 +5,7 @@
  *   npx tsx scripts/eval-gia-su.ts --that          # gọi model THẬT (tốn tiền)
  *       --tran-usd 0.6     trần tiền cứng của cả lượt chạy (không nhận số lớn hơn 0.6)
  *       --cham-lai docs/x.json   chấm lại câu trả lời ĐÃ LƯU bằng luật hiện tại, không gọi mạng (sửa luật chấm xong thì dùng cái này)
+ *       --lap 2            hỏi mỗi câu mấy lần (thấy được dao động của model); hết một vòng mới sang vòng sau
  *       --chi id1,id2      chỉ vài câu        --model <tên>   so model khác     --ra docs/x.md   nơi ghi báo cáo
  *
  * Prompt dựng bằng ĐÚNG `buildTutorCall` của production; model + cổng lấy từ `endpointFor/modelFor('course_tutor')`; gọi qua
@@ -184,6 +185,9 @@ const nhom = [...new Set(ds.map((c) => c.nhom))];
 const hang: CauHoi[] = [];
 for (let i = 0; hang.length < ds.length; i++) for (const n of nhom) { const x = ds.filter((c) => c.nhom === n)[i]; if (x) hang.push(x); }
 
+const LAP = Math.min(5, Math.max(1, Number(giaTri('--lap') ?? 1) || 1));
+const hangLap = Array.from({ length: LAP }, () => hang).flat();
+
 async function chay(c: CauHoi): Promise<KetQua> {
   const p = dung.get(c.id)!;
   const t0 = Date.now();
@@ -209,8 +213,8 @@ async function chay(c: CauHoi): Promise<KetQua> {
     }
   }
 }
-for (let i = 0; i < hang.length; i += 2) {
-  for (const k of await Promise.all(hang.slice(i, i + 2).map(chay))) {
+for (let i = 0; i < hangLap.length; i += 2) {
+  for (const k of await Promise.all(hangLap.slice(i, i + 2).map(chay))) {
     ketQua.push(k);
     console.log(`${k.trangThai !== 'xong' ? '–' : k.loi.length ? '✗' : '✓'} [${k.c.id}] ${k.trangThai === 'xong' ? `${k.ms}ms $${k.usd.toFixed(4)}` : k.trangThai}${k.loi.length ? ` — ${k.loi.join('; ')}` : ''}${k.trangThai === 'loi-goi' ? ` ${k.ghiChu}` : ''}`);
   }
@@ -227,7 +231,7 @@ const md: string[] = [
   `- **Đạt ${dat}/${xong.length} (${pt(dat, xong.length)})** · chưa đo ${ketQua.length - xong.length}/${ketQua.length} (hết tiền trong trần hoặc cổng lỗi).`,
   `- Tiền: ~${so.daTieu.toFixed(4)} $ theo giá niêm yết, trần ${TRAN} $. Token vào ${tong((k) => k.vao)}, ra ${tong((k) => k.ra)}; ${(tong((k) => k.kyTu) / Math.max(1, tong((k) => k.vao))).toFixed(2)} ký tự/token vào.`,
   ...(canGk ? [`- Giám khảo AI \`${MODEL_GK}\`: đúng ${gkDung}/${mauGk.length} câu mẫu đã biết kết quả${GK_TIN ? '' : ' — KHÔNG đủ tin, đọc tay các câu có giám khảo'}.`, ...gkLoi.map((x) => `  - sai: ${x}`)] : []),
-  '- Một lượt chạy, mỗi câu hỏi một lần: chênh một hai câu giữa hai lượt là chuyện thường, không kết luận từ đó.', '',
+  `- Mỗi câu hỏi ${LAP} lần. Chênh một hai câu giữa hai lượt là chuyện thường, không kết luận từ đó.`, '',
   '| Nhóm | Đạt | Tỉ lệ |', '|---|---|---|',
   ...nhom.map((n) => { const x = xong.filter((k) => k.c.nhom === n); const d = x.filter((k) => !k.loi.length).length; return `| ${n} | ${d}/${x.length} | ${pt(d, x.length)} |`; }),
   '', '## Từng câu', '',

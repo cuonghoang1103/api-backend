@@ -1,4 +1,5 @@
 import { Router, Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
@@ -3239,13 +3240,19 @@ export function docAnhDan(raw: unknown): { media_type: string; data: string }[] 
 
 // ─── Quiz trong bài: máy chủ ghi lượt làm (QUIZLO2212) ───────────────
 // Trình duyệt vẫn tự chấm để hiện kết quả ngay; hai tuyến này để máy chủ biết ai ĐÃ NỘP — gia sư chỉ được thấy đáp án khi đó.
-router.post('/lessons/:id(\d+)/quiz/start', authenticate, async (req, res: Response<ApiResponse>, next) => {
+/** Một lượt làm là 2 lời gọi; 30/phút/người dư cho bấm nhanh, đủ chặn vòng lặp dội hàng. */
+const gioiHanQuiz = rateLimit({
+  windowMs: 60_000, max: 30, standardHeaders: true, legacyHeaders: false,
+  keyGenerator: (req) => `quiz-bai:${(req as Request).userId}`,
+  message: { success: false, message: 'Bạn thao tác hơi nhanh — đợi một chút nhé.', code: 'RATE_LIMIT_EXCEEDED' },
+});
+router.post('/lessons/:id(\d+)/quiz/start', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
     res.json({ success: true, data: await batDauQuiz(req.userId!, Number(req.params.id)) });
   } catch (e) { next(e); }
 });
-router.post('/lessons/:id(\d+)/quiz/submit', authenticate, async (req, res: Response<ApiResponse>, next) => {
+router.post('/lessons/:id(\d+)/quiz/submit', authenticate, gioiHanQuiz, async (req, res: Response<ApiResponse>, next) => {
   try {
     await chanBaiKhongQuyen(req.userId, Number(req.params.id));
     res.json({ success: true, data: await nopQuiz(req.userId!, Number(req.params.id), req.body?.answers) });

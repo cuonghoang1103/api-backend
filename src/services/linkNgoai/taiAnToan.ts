@@ -3,7 +3,8 @@
  *
  * Bốn lớp, cùng tinh thần `agent/webTool.ts` + bản vá QA của `work/gitSource.ts` (`fetchCungNguon`):
  *   1. CHỈ https, và CHỈ host trong danh sách của loại link (`hostChoPhep`) — mọi chặng, kể cả chặng chuyển hướng;
- *   2. phân giải DNS rồi kiểm MỌI IP (`ipBiCam`) — tên miền "đúng" mà trỏ vào 127.0.0.1 vẫn bị chặn;
+ *   2. phân giải DNS MỘT lần, kiểm MỌI IP (`ipBiCam`) rồi nối đúng các IP ấy (`ghimIp.ts`) — tên miền "đúng" mà trỏ vào
+ *      127.0.0.1 vẫn bị chặn, kể cả khi nó đổi câu trả lời giữa lúc kiểm và lúc nối (DNS rebinding);
  *   3. tự theo chuyển hướng (`redirect: 'manual'`), tối đa 4 chặng; sang host ngoài danh sách ⇒ DỪNG, không theo
  *      (riêng trang đăng nhập Google ⇒ báo "link riêng tư", không gọi tới);
  *   4. trần byte khi đọc thân (đọc theo mẩu, vượt trần là cắt — không `res.arrayBuffer()` một file 2GB).
@@ -12,17 +13,18 @@
 import { lookup } from 'node:dns/promises';
 import { isIP } from 'node:net';
 import { ipBiCam } from '../agent/webTool.js';
+import { goiGhimIp } from './ghimIp.js';
 import { hostChoPhep, laDangNhapGoogle, type LoaiLink } from './nhanDien.js';
 
-export type FetchLike = (url: string, init: { headers: Record<string, string>; redirect: 'manual'; signal?: AbortSignal }) => Promise<Response>;
+export type FetchLike = (url: string, init: { headers: Record<string, string>; redirect: 'manual'; signal?: AbortSignal; /** Chỉ được nối tới các IP này. */ ips: string[] }) => Promise<Response>;
 export type LookupLike = (host: string) => Promise<Array<{ address: string }>>;
 
-let fetchImpl: FetchLike = (url, init) => fetch(url, init);
+let fetchImpl: FetchLike = goiGhimIp;
 let lookupImpl: LookupLike = (host) => lookup(host, { all: true });
 
 /** CHỈ cho test: thay fetch / DNS (null ⇒ thật). */
 export function __datMangChoTest(f: FetchLike | null, l: LookupLike | null = null): void {
-  fetchImpl = f ?? ((url, init) => fetch(url, init));
+  fetchImpl = f ?? goiGhimIp;
   lookupImpl = l ?? ((host) => lookup(host, { all: true }));
 }
 
@@ -34,7 +36,8 @@ export class LoiTai extends Error {
 
 export interface KetQuaTai { byte: Buffer; kieu: string; url: string; status: number; /** content-disposition (tên file Drive). */ dispo: string }
 
-async function kiemHost(loai: LoaiLink, u: URL): Promise<void> {
+/** Trả các IP đã kiểm của chặng này: kết nối chỉ được đi tới đúng chúng. */
+async function kiemHost(loai: LoaiLink, u: URL): Promise<string[]> {
   if (u.protocol !== 'https:') throw new LoiTai(`chỉ gọi https (${u.protocol})`, 'CAM');
   const host = u.hostname.replace(/^\[|\]$/g, '');
   if (isIP(host)) throw new LoiTai(`không gọi thẳng địa chỉ IP (${host})`, 'CAM');
@@ -47,6 +50,7 @@ async function kiemHost(loai: LoaiLink, u: URL): Promise<void> {
   }
   const ban = ds.find((r) => ipBiCam(r.address));
   if (ban || !ds.length) throw new LoiTai(`"${host}" trỏ vào địa chỉ nội bộ`, 'CAM');
+  return ds.map((r) => r.address);
 }
 
 /**
@@ -58,13 +62,13 @@ export async function taiCoRao(loai: LoaiLink, url: string, o: { tranByte: numbe
 }
 
 /** Một chặng của link CÔNG KHAI bất kỳ: http(s), IP (gõ thẳng hoặc sau DNS) không được nội bộ. */
-async function kiemCongKhai(u: URL): Promise<void> {
+async function kiemCongKhai(u: URL): Promise<string[]> {
   if (u.protocol !== 'https:' && u.protocol !== 'http:') throw new LoiTai(`chỉ gọi http(s) (${u.protocol})`, 'CAM');
   if (u.username || u.password) throw new LoiTai('URL không được chứa tài khoản/mật khẩu', 'CAM');
   const host = u.hostname.replace(/^\[|\]$/g, '');
   if (isIP(host)) {
     if (ipBiCam(host)) throw new LoiTai(`địa chỉ nội bộ (${host}) không được phép`, 'CAM');
-    return;
+    return [host];
   }
   if (!host.includes('.') || /\.(local|internal|localhost)$/i.test(host) || host === 'localhost') throw new LoiTai(`"${host}" không phải tên miền công khai`, 'CAM');
   let ds: Array<{ address: string }>;
@@ -75,6 +79,7 @@ async function kiemCongKhai(u: URL): Promise<void> {
   }
   const ban = ds.find((r) => ipBiCam(r.address));
   if (ban || !ds.length) throw new LoiTai(`"${host}" trỏ vào địa chỉ nội bộ`, 'CAM');
+  return ds.map((r) => r.address);
 }
 
 /**
@@ -88,7 +93,7 @@ export async function taiCongKhai(url: string, o: { tranByte: number; hetGioMs?:
 
 async function taiQuaRao(
   url: string, o: { tranByte: number; headers?: Record<string, string>; hetGioMs?: number },
-  kiem: (u: URL) => Promise<void>, theoDuoc: (tiep: URL) => boolean,
+  kiem: (u: URL) => Promise<string[]>, theoDuoc: (tiep: URL) => boolean,
 ): Promise<KetQuaTai> {
   let u: URL;
   try { u = new URL(url); } catch { throw new LoiTai('URL hỏng', 'CAM'); }
@@ -96,14 +101,14 @@ async function taiQuaRao(
   const signal = AbortSignal.timeout(o.hetGioMs ?? 20_000);
   let res: Response | null = null;
   for (let i = 0; i <= 4; i++) {
-    await kiem(u);
+    const ips = await kiem(u);
     const headers: Record<string, string> = {
       'User-Agent': 'CuongThaiAgent/1.0 (+https://cuongthai.com)',
       Accept: '*/*',
       ...(u.hostname === hostDau ? (o.headers ?? {}) : {}),
     };
     try {
-      res = await fetchImpl(u.toString(), { headers, redirect: 'manual', signal });
+      res = await fetchImpl(u.toString(), { headers, redirect: 'manual', signal, ips });
     } catch (e) {
       throw new LoiTai((e as Error).name === 'TimeoutError' ? 'quá thời gian chờ' : 'không kết nối được', 'MANG');
     }

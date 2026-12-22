@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Bảo mật (tải link ngoài) — tên miền đổi địa chỉ giữa lúc kiểm và lúc nối thì lọt vào mạng nội bộ (DNSREBIND2312)
+- **Triệu chứng:** người soát đọc mã: `taiAnToan.ts` hỏi DNS để kiểm, rồi `fetch` tự hỏi DNS lần nữa để nối. Chưa có dấu hiệu bị dùng.
+- **Nguyên nhân:** hai lần hỏi độc lập. Máy chủ DNS của kẻ xấu (TTL 0) trả IP công khai lần đầu, `127.0.0.1` hoặc `169.254.169.254` lần sau.
+- **Cách sửa:** `linkNgoai/ghimIp.ts` nối bằng `http/https.request` với `lookup` trả đúng danh sách IP đã kiểm; mỗi chặng chuyển hướng kiểm và ghim lại; không dùng lại kết nối cũ. Áp cho RSS podcast, `attach_from_url`, ảnh xem trước, link Google/Figma/GitHub. Test bằng DNS giả lật mặt và máy chủ thật ở 127.0.0.1.
+- **Ảnh hưởng:** CÒN cùng lỗ này ở `agent/webTool.ts` (`doc_web`), `work/webhooks.service.ts`, `work/resources.service.ts`: chưa sửa trong lượt này.
+- **Bài học:** kiểm một thứ rồi đưa TÊN của nó cho người khác dùng là chưa kiểm. Phải đưa đúng giá trị đã kiểm.
+
 ### 23/12/2026 — Web (mọi trang) — trình phát YouTube đo màn hình 60 lần mỗi giây dù không nghe gì (KHUNGYT2312)
 - **Triệu chứng:** người soát mã thấy vòng `requestAnimationFrame` không bao giờ dừng ở mọi trang, kể cả khi chưa mở bài nào.
 - **Nguyên nhân:** `KhungYouTube.tsx` gắn ở layout gốc, vòng lặp chỉ thoát sớm từng nhịp chứ không tự dừng.

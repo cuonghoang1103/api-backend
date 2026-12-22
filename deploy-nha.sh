@@ -330,7 +330,7 @@ fi
 if [ -f scripts/exam-check.mjs ] && command -v node &>/dev/null; then
     info "Kiểm đề thi (đáp án mẫu phải chạy đúng)..."
     DE_LOI=0
-    for de in content/exams/{AUTHENTICATION,DOCKER,GIT,LINUX-BASH,NEXTJS,NGINX,NODEJS,POSTGRESQL,PRISMA-ORM,REDIS,SOCKET-IO,TAILWIND-CSS,TYPESCRIPT,WF,GITHUB-ACTIONS,OBJECT-STORAGE,DEPLOY-VPS,MEDIA-PROCESSING,OBSERVABILITY-MONITORING}-*.mjs; do
+    for de in content/exams/{API-DESIGN,AUTHENTICATION,DOCKER,GIT,LINUX-BASH,NEXTJS,NGINX,NODEJS,POSTGRESQL,PRISMA-ORM,REDIS,SOCKET-IO,TAILWIND-CSS,TYPESCRIPT,WF,GITHUB-ACTIONS,OBJECT-STORAGE,DEPLOY-VPS,MEDIA-PROCESSING,OBSERVABILITY-MONITORING}-*.mjs; do
         [ -e "$de" ] || continue
         if ! node scripts/exam-check.mjs "$de" >/tmp/exam-check-nha.log 2>&1; then
             warn "  đề hỏng: $de"; tail -6 /tmp/exam-check-nha.log | sed 's/^/         /'

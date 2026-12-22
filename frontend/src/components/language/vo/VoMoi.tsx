@@ -15,10 +15,13 @@ import { Component, useEffect, type ReactNode } from 'react';
 import { luiTamVo, thuLaiVo, useLuiVo } from '@/lib/useVoGiaoDien';
 import { tenPhongCach, type KhoaVo } from '@/lib/voGiaoDien';
 import s from './voMoi.module.css';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_TU_VUNG } from '@/app/language/chu/tuVung';
 
 export const CHO_TOI_DA_MS = 12_000;
 
 export function KhungChoVo({ khoa, thap }: { khoa?: KhoaVo; /** Phần nhỏ trong bài (một bài tập), không phải cả trang. */ thap?: boolean }) {
+  const tx = useChu(CHU_TU_VUNG);
   useEffect(() => {
     if (!khoa) return;
     const t = setTimeout(() => luiTamVo(khoa, 'cham'), CHO_TOI_DA_MS);
@@ -27,7 +30,7 @@ export function KhungChoVo({ khoa, thap }: { khoa?: KhoaVo; /** Phần nhỏ tro
   return (
     <div className={s.cho} data-thap={thap || undefined} role="status" aria-busy="true">
       <div className={s.bien} aria-hidden><i /><i /><i /></div>
-      <p>Đang mở…</p>
+      <p>{tx.dangMo}</p>
     </div>
   );
 }
@@ -47,13 +50,14 @@ export class GiuVoMoi extends Component<{ khoa: KhoaVo; children: ReactNode }, {
 
 /** Dòng báo khi vừa tự về giao diện cũ. */
 export function BaoLuiVo({ khoa }: { khoa: KhoaVo }) {
+  const tx = useChu(CHU_TU_VUNG);
   const lyDo = useLuiVo(khoa);
   if (!lyDo) return null;
   const ten = tenPhongCach(khoa, 'moi');
   return (
     <p className={s.bao} role="status">
-      <span>{lyDo === 'cham' ? `Phong cách ${ten} mở quá lâu` : `Phong cách ${ten} chưa mở được`} nên trang đang dùng Cổ điển. Bài học và tiến độ vẫn đủ.</span>
-      <button type="button" onClick={() => thuLaiVo(khoa)}>Thử lại {ten}</button>
+      <span>{tx.veCoDien(lyDo === 'cham' ? tx.moQuaLau(ten) : tx.chuaMoDuoc(ten))}</span>
+      <button type="button" onClick={() => thuLaiVo(khoa)}>{tx.thuLaiVo(ten)}</button>
     </p>
   );
 }

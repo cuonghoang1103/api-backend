@@ -19,16 +19,20 @@ import {
   useLangUser,
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
+import { maVung, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LOP } from '@/app/language/chu/lop';
 
-const SECTION_LABELS: Record<LangItemType, string> = {
-  VOCAB: 'Từ vựng',
-  ALPHABET: 'Bảng chữ cái',
-  GRAMMAR: 'Ngữ pháp',
-  LISTENING: 'Nghe',
-  CONVERSATION: 'Hội thoại',
-  READING: 'Đọc',
+type Tx = (typeof CHU_LOP)['vi'];
+
+const SECTION_LABELS = (tx: Tx): Record<LangItemType, string> => ({
+  VOCAB: tx.tuVung,
+  ALPHABET: tx.bangChuCai,
+  GRAMMAR: tx.nguPhap,
+  LISTENING: tx.nghe,
+  CONVERSATION: tx.hoiThoai,
+  READING: tx.doc,
   QNA: 'Q&A',
-};
+});
 const SECTION_ORDER: LangItemType[] = [
   'VOCAB',
   'ALPHABET',
@@ -40,6 +44,7 @@ const SECTION_ORDER: LangItemType[] = [
 ];
 
 export default function StatsPage() {
+  const tx = useChu(CHU_LOP);
   const code = String(useParams().code);
   const reduced = usePrefersReducedMotion();
   const { isAuthenticated } = useLangUser();
@@ -71,28 +76,24 @@ export default function StatsPage() {
   }, [code, isAuthenticated]);
 
   return (
-    <SectionShell code={code} title="Thống kê" icon={<BarChart3 />}>
+    <SectionShell code={code} title={tx.thongKe} icon={<BarChart3 />}>
       {!isAuthenticated ? (
         <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[var(--border-color)] py-16 text-center">
           <div className="mb-3 text-5xl">🔒</div>
-          <p className="font-medium text-text-secondary">Đăng nhập để xem tiến độ</p>
-          <p className="mt-1 max-w-sm text-sm text-text-muted">
-            Theo dõi chuỗi ngày học, tiến độ từng mục và lịch sử kiểm tra của bạn.
-          </p>
+          <p className="font-medium text-text-secondary">{tx.dangNhapXem}</p>
+          <p className="mt-1 max-w-sm text-sm text-text-muted">{tx.dangNhapXemMo}</p>
           <Link
             href="/login"
             className="mt-4 rounded-full bg-ao-nhan/20 px-5 py-2.5 font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30"
-          >
-            Đăng nhập
-          </Link>
+          >{tx.dangNhap}</Link>
         </div>
       ) : loading ? (
         <StatsSkeleton />
       ) : !stats ? (
         <EmptyState
           emoji="📊"
-          title="Chưa có dữ liệu"
-          hint="Bắt đầu học để xem thống kê tiến độ của bạn tại đây."
+          title={tx.chuaCoDuLieu}
+          hint={tx.chuaCoDuLieuMo}
         />
       ) : (
         <div className="flex flex-col gap-6">
@@ -107,6 +108,7 @@ export default function StatsPage() {
 
 // ─── Streak ───────────────────────────────────────────────────────
 function StreakCard({ streak }: { streak: number }) {
+  const tx = useChu(CHU_LOP);
   return (
     <div className="card flex items-center gap-4 rounded-2xl p-5 shadow-[var(--shadow-md)]">
       <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ao-cam/15 text-ao-cam">
@@ -114,10 +116,10 @@ function StreakCard({ streak }: { streak: number }) {
       </div>
       <div>
         <p className="font-heading text-3xl font-bold text-text-primary">
-          {streak} <span className="text-base font-medium text-text-muted">ngày</span>
+          {streak} <span className="text-base font-medium text-text-muted">{tx.ngay}</span>
         </p>
         <p className="text-sm text-text-muted">
-          {streak > 0 ? 'Chuỗi ngày học liên tiếp — giữ vững nhé!' : 'Học hôm nay để bắt đầu chuỗi ngày.'}
+          {streak > 0 ? tx.chuoiNgayMo : tx.batDauChuoi}
         </p>
       </div>
     </div>
@@ -130,13 +132,14 @@ function SectionProgress({
 }: {
   perSection: LearningStats['perSection'];
 }) {
+  const tx = useChu(CHU_LOP);
   const rows = SECTION_ORDER.map((key) => ({ key, data: perSection[key] })).filter((r) => r.data);
   if (rows.length === 0) {
     return null;
   }
   return (
     <div>
-      <h2 className="mb-3 font-heading text-lg font-bold text-text-primary">Tiến độ từng mục</h2>
+      <h2 className="mb-3 font-heading text-lg font-bold text-text-primary">{tx.tienDoTungMuc}</h2>
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
         {rows.map(({ key, data }) => {
           const pct = data.total > 0 ? (data.mastered / data.total) * 100 : 0;
@@ -144,12 +147,12 @@ function SectionProgress({
             <div key={key} className="card flex items-center gap-4 rounded-2xl p-4 shadow-[var(--shadow-md)]">
               <ProgressRing value={pct} />
               <div className="min-w-0 flex-1">
-                <p className="font-medium text-text-primary">{SECTION_LABELS[key]}</p>
+                <p className="font-medium text-text-primary">{SECTION_LABELS(tx)[key]}</p>
                 <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-text-muted">
-                  <span className="text-ao-cam">Đang học: {data.learning}</span>
-                  <span className="text-ao-phu">Ôn tập: {data.reviewing}</span>
-                  <span className="text-ao-dung">Thành thạo: {data.mastered}</span>
-                  <span>Tổng: {data.total}</span>
+                  <span className="text-ao-cam">{tx.dangHocSo(data.learning)}</span>
+                  <span className="text-ao-phu">{tx.onTapSo(data.reviewing)}</span>
+                  <span className="text-ao-dung">{tx.thanhThaoSo(data.mastered)}</span>
+                  <span>{tx.tongSo(data.total)}</span>
                 </div>
               </div>
             </div>
@@ -174,6 +177,8 @@ function QuizHistoryChart({
   history: LearningStats['quizHistory'];
   reduced: boolean;
 }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   const [hovered, setHovered] = useState<number | null>(null);
   const CHART_H = 160;
 
@@ -195,11 +200,9 @@ function QuizHistoryChart({
 
   return (
     <div>
-      <h2 className="mb-3 font-heading text-lg font-bold text-text-primary">Lịch sử kiểm tra</h2>
+      <h2 className="mb-3 font-heading text-lg font-bold text-text-primary">{tx.lichSuKt}</h2>
       {bars.length === 0 ? (
-        <div className="card rounded-2xl p-6 text-center text-sm text-text-muted shadow-[var(--shadow-md)]">
-          Chưa có bài kiểm tra nào. Làm quiz để xem lịch sử ở đây.
-        </div>
+        <div className="card rounded-2xl p-6 text-center text-sm text-text-muted shadow-[var(--shadow-md)]">{tx.chuaCoKt}</div>
       ) : (
         <div className="card rounded-2xl p-4 shadow-[var(--shadow-md)]">
           <div className="overflow-x-auto">
@@ -221,7 +224,7 @@ function QuizHistoryChart({
                         {b.score}/{b.total}
                       </span>
                       <span className="ml-1 text-text-muted">
-                        · {b.date.toLocaleDateString('vi-VN')}
+                        · {b.date.toLocaleDateString(maVung(nt))}
                       </span>
                     </div>
                   )}

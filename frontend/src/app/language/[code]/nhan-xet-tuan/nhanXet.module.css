@@ -20,6 +20,7 @@
 
 .side { display: flex; flex-direction: column; gap: 6px; position: sticky; top: 5rem; }
 @media (max-width: 820px) { .side { position: static; flex-direction: row; overflow-x: auto; padding-bottom: 4px; } }
+@media (max-width: 820px) { .side > * { flex: 0 0 auto; margin-top: 0 !important; } .side > .sideNote { flex-basis: 260px; margin: 0; } }
 .week {
   text-align: left; border: 1px solid var(--nx-line); background: var(--nx-surface); color: var(--nx-ink);
   border-radius: calc(var(--a-bo) + 0px); padding: 8px 10px; cursor: pointer; font: inherit; font-size: 14px; min-width: 150px;

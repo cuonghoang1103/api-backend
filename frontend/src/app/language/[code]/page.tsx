@@ -40,6 +40,10 @@ import { useMotion, useCountUp } from '@/lib/motion';
 import { GauMua, skinTheoNgonNgu } from '@/components/linh-vat';
 import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './hub.module.css';
+import { maVung, tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LOP } from '@/app/language/chu/lop';
+
+type Tx = (typeof CHU_LOP)['vi'];
 
 /**
  * The skills, in learning order.
@@ -51,21 +55,21 @@ import s from './hub.module.css';
  * The old `n: 1..12` is gone. It was the tile's own position rendered into its
  * corner: a number that answered a question nobody asked.
  */
-const SECTIONS = [
-  { key: 'alphabet', label: 'Bảng chữ cái', desc: 'Chữ cái & phát âm', icon: Type },
-  { key: 'hanzi', label: 'Luyện viết chữ Hán', desc: 'Nét mẫu, tô theo & viết', icon: PenTool },
+const kyNang = (tx: Tx) => [
+  { key: 'alphabet', label: tx.bangChuCai, desc: tx.bangChuCaiMo, icon: Type },
+  { key: 'hanzi', label: tx.vietHanJa, desc: tx.vietHanJaMo, icon: PenTool },
   // ✍️ 29/11/2026 — chỉ tiếng Trung: 1.200 chữ HSK 1–4 theo nét (dữ liệu tĩnh, khách luyện được).
-  { key: 'viet-chu', label: 'Luyện viết chữ HSK', desc: 'HSK 1–4 · 1.200 chữ theo nét', icon: PenTool },
-  { key: 'vocab', label: 'Từ vựng', desc: 'Học từ theo chủ đề', icon: BookOpen },
-  { key: 'grammar', label: 'Ngữ pháp', desc: 'Cấu trúc câu', icon: GraduationCap },
-  { key: 'listening', label: 'Nghe', desc: 'Luyện nghe & shadowing', icon: Headphones },
-  { key: 'conversation', label: 'Giao tiếp', desc: 'Hội thoại hằng ngày', icon: MessagesSquare },
-  { key: 'reading', label: 'Đọc', desc: 'Bài đọc & báo', icon: Newspaper },
-  { key: 'qna', label: 'Q&A', desc: 'Câu hỏi thường gặp', icon: HelpCircle },
-  { key: 'writing', label: 'Luyện viết', desc: 'AI chữa bài & chấm điểm', icon: PenLine },
-  { key: 'roleplay', label: 'Hội thoại AI', desc: 'Nhập vai tình huống', icon: Bot },
-  { key: 'translate', label: 'Dịch văn bản', desc: 'Dịch 2 chiều & giải thích', icon: Languages },
-  { key: 'grammar-check', label: 'Kiểm tra ngữ pháp', desc: 'Soi lỗi, chấm & sửa', icon: SpellCheck },
+  { key: 'viet-chu', label: tx.vietHsk, desc: tx.vietHskMo, icon: PenTool },
+  { key: 'vocab', label: tx.tuVung, desc: tx.tuVungMo, icon: BookOpen },
+  { key: 'grammar', label: tx.nguPhap, desc: tx.nguPhapMo, icon: GraduationCap },
+  { key: 'listening', label: tx.nghe, desc: tx.ngheMo, icon: Headphones },
+  { key: 'conversation', label: tx.giaoTiep, desc: tx.giaoTiepMo, icon: MessagesSquare },
+  { key: 'reading', label: tx.doc, desc: tx.docMo, icon: Newspaper },
+  { key: 'qna', label: 'Q&A', desc: tx.hoiDapMo, icon: HelpCircle },
+  { key: 'writing', label: tx.luyenViet, desc: tx.luyenVietMo, icon: PenLine },
+  { key: 'roleplay', label: tx.hoiThoaiAi, desc: tx.hoiThoaiAiMo, icon: Bot },
+  { key: 'translate', label: tx.dich, desc: tx.dichMo, icon: Languages },
+  { key: 'grammar-check', label: tx.kiemTraNp, desc: tx.kiemTraNpMo, icon: SpellCheck },
 ] as const;
 
 // Kanji/hanzi only exist in Japanese and Chinese — showing the tile on English
@@ -111,13 +115,15 @@ function StartCard({ href, icon, title, desc }: {
 function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
   title: string;
   note?: string;
-  items: ReadonlyArray<(typeof SECTIONS)[number]>;
+  items: ReadonlyArray<ReturnType<typeof kyNang>[number]>;
   code: string;
   counts: Record<string, number> | undefined;
   loading: boolean;
   m: ReturnType<typeof useMotion>;
   isAi?: boolean;
 }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   if (!items.length) return null;
   return (
     <motion.section variants={m.childEnter} className={s.section}>
@@ -150,7 +156,7 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
               {isAi ? (
                 <span className={s.proTag}>PRO</span>
               ) : (
-                <span className={s.rowMeta}>{loading ? '…' : trong ? 'Sắp có' : `${count.toLocaleString('vi-VN')} mục`}</span>
+                <span className={s.rowMeta}>{loading ? '…' : trong ? tx.sapCo : tx.soMuc(count.toLocaleString(maVung(nt)))}</span>
               )}
               <ChevronRight size={16} className={s.chev} />
             </Link>
@@ -162,6 +168,8 @@ function SkillSection({ title, note, items, code, counts, loading, m, isAi }: {
 }
 
 export default function LanguageHomePage() {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   const params = useParams();
   const code = String(params.code);
   const router = useRouter();
@@ -217,8 +225,8 @@ export default function LanguageHomePage() {
   // Hanzi only exists in Japanese and Chinese — showing the tile on English
   // would promise a page with nothing in it.
   const visible = useMemo(
-    () => SECTIONS.filter((sec) => (!CJK_ONLY.has(sec.key) || CJK_CODES.has(code)) && (!(sec.key in ZH_ONLY) || code === 'zh')),
-    [code],
+    () => kyNang(tx).filter((sec) => (!CJK_ONLY.has(sec.key) || CJK_CODES.has(code)) && (!(sec.key in ZH_ONLY) || code === 'zh')),
+    [code, tx],
   );
   const learnSections = useMemo(() => visible.filter((sec) => !AI_SECTIONS.has(sec.key)), [visible]);
   const aiSections = useMemo(() => visible.filter((sec) => AI_SECTIONS.has(sec.key)), [visible]);
@@ -229,30 +237,28 @@ export default function LanguageHomePage() {
     return (
       <div className={s.root}>
         <div className={s.notFound}>
-          <EmptyState title="Không tìm thấy ngôn ngữ" hint="Ngôn ngữ này chưa tồn tại hoặc đã bị ẩn." />
+          <EmptyState title={tx.khongThayNn} hint={tx.khongThayNnMo} />
           <div className="mt-6">
-            <Link href="/language" className={s.notFoundLink}>
-              ← Về danh sách ngôn ngữ
-            </Link>
+            <Link href="/language" className={s.notFoundLink}>{tx.veDanhSachNn}</Link>
           </div>
         </div>
       </div>
     );
   }
 
-  const name = lang?.name ?? code.toUpperCase();
-  const heading = st && st.streak > 0 ? `Ngày thứ ${st.streak} liên tiếp.` : 'Hôm nay học gì?';
+  const name = tenTieng(code, nt, lang?.name ?? code.toUpperCase());
+  const heading = st && st.streak > 0 ? tx.ngayLienTiep(st.streak) : tx.homNayHocGi;
   const lede = due > 0
-    ? `Có ${due} thẻ từ vựng đến hạn ôn. Ôn trước, rồi học tiếp bài mới — trí nhớ giữ lâu hơn theo thứ tự đó.`
-    : 'Đi theo lộ trình nếu muốn có người dẫn đường, hoặc chọn thẳng một kỹ năng bên dưới.';
+    ? tx.coTheDenHan(due)
+    : tx.theoLoTrinh;
 
   return (
     <AoTieng
       code={code}
       phai={isAuthenticated && (
         <span className={s.barLinks}>
-          <Link href={`/language/notebook?code=${code}`} className={s.barLink}><NotebookPen size={16} aria-hidden /> Sổ tay</Link>
-          <Link href={`/language/${code}/stats`} className={s.barLink}><BarChart3 size={16} aria-hidden /> Thống kê</Link>
+          <Link href={`/language/notebook?code=${code}`} className={s.barLink}><NotebookPen size={16} aria-hidden /> {tx.soTay}</Link>
+          <Link href={`/language/${code}/stats`} className={s.barLink}><BarChart3 size={16} aria-hidden /> {tx.thongKe}</Link>
         </span>
       )}
     >
@@ -268,20 +274,20 @@ export default function LanguageHomePage() {
                 dang="vayChao"
                 skin={skinTheoNgonNgu(code)}
                 kichThuoc={148}
-                nhan={`Gấu CT chào bạn tới khoá ${name}`}
+                nhan={tx.gauChao(name)}
               />
             </div>
             <div className="min-w-0">
-              <p className={s.eyebrow}>{name} · Khoá của bạn</p>
+              <p className={s.eyebrow}>{tx.khoaCuaBan(name)}</p>
               <h1 className={s.h1}>{heading}</h1>
               <p className={s.lede}>{lede}</p>
             </div>
           </div>
           {isAuthenticated && st && (
             <div className={s.stats}>
-              <Stat value={st.streak} label="ngày liên tiếp" icon={<Flame size={18} />} />
-              <Stat value={st.xp} label="điểm XP" icon={<Zap size={18} />} />
-              <Stat value={st.hearts} label="tim còn lại" icon={<Heart size={17} />} />
+              <Stat value={st.streak} label={tx.ngayLien} icon={<Flame size={18} />} />
+              <Stat value={st.xp} label={tx.diemXp} icon={<Zap size={18} />} />
+              <Stat value={st.hearts} label={tx.timCon} icon={<Heart size={17} />} />
             </div>
           )}
         </motion.header>
@@ -290,17 +296,16 @@ export default function LanguageHomePage() {
             rows on purpose: a hub with fourteen equal entries has no entry point. */}
         <motion.section variants={m.childEnter} className={s.section}>
           <div className={s.sectionHead}>
-            <h2 className={s.h2}>Bắt đầu</h2>
+            <h2 className={s.h2}>{tx.batDau}</h2>
           </div>
           {isAuthenticated && due > 0 && (
             <div className={s.review}>
               <span className={s.reviewFlame} aria-hidden><Flame size={24} /></span>
               <div className="min-w-0 flex-1">
-                <p className={s.reviewTitle}>{due} thẻ đến hạn ôn tập</p>
-                <p className={s.reviewDesc}>Lặp lại ngắt quãng — ôn đúng lúc sắp quên để nhớ lâu.</p>
+                <p className={s.reviewTitle}>{tx.theDenHan(due)}</p>
+                <p className={s.reviewDesc}>{tx.onNgatQuang}</p>
               </div>
-              <Link href={`/language/${code}/vocab?mode=review`} className={s.primaryBtn}>
-                Ôn ngay <ChevronRight size={16} />
+              <Link href={`/language/${code}/vocab?mode=review`} className={s.primaryBtn}>{tx.onNgay}{' '}<ChevronRight size={16} />
               </Link>
             </div>
           )}
@@ -310,21 +315,21 @@ export default function LanguageHomePage() {
               <StartCard
                 href="/language/en/nen-tang"
                 icon={<GraduationCap size={22} strokeWidth={1.75} />}
-                title="Bắt đầu từ số 0 · Nền tảng A0"
-                desc="Chưa biết gì cũng học được: bảng chữ cái, phiên âm, âm người Việt hay sai, nói ngay câu đầu tiên — 28 ngày tới tự giới thiệu và phỏng vấn thực tập IT"
+                title={tx.nenTang}
+                desc={tx.nenTangMo}
               />
             )}
             <StartCard
               href={`/language/${code}/roadmap`}
               icon={<Route size={22} strokeWidth={1.75} />}
-              title="Lộ trình học"
-              desc="Đi từng chặng từ cơ bản đến nâng cao"
+              title={tx.loTrinhHoc}
+              desc={tx.loTrinhHocMo}
             />
             <StartCard
               href={`/language/${code}/practice`}
               icon={<Dumbbell size={22} strokeWidth={1.75} />}
-              title="Luyện tập"
-              desc="Bài tập ngắn mỗi ngày, tính XP và chuỗi ngày"
+              title={tx.luyenTap}
+              desc={tx.luyenTapMo}
             />
             {/* IELTS sống ở đây, không ở /tech-trends nữa: một chỗ học tiếng Anh. */}
             {/* Khoá theo giáo trình của trường: Dekiru Nihongo (JPD113/JPD123). */}
@@ -333,56 +338,56 @@ export default function LanguageHomePage() {
               <StartCard
                 href="/language/ja/jp"
                 icon={<Target size={22} strokeWidth={1.75} />}
-                title="JP · Từ 0 đến N1"
-                desc="Lộ trình JLPT tự học: kana, hội thoại, ngữ pháp, chữ Hán, nghe, nói — luyện nói cùng CuongMini"
+                title={tx.jpTen}
+                desc={tx.jpMo}
               />
             )}
             {code === 'zh' && (
               <StartCard
                 href="/language/zh/ch"
                 icon={<Target size={22} strokeWidth={1.75} />}
-                title="CH · Từ 0 đến HSK 6"
-                desc="Pinyin, thanh điệu, hội thoại, chữ Hán (xem nét, tập viết), nghe, nói — luyện nói cùng CuongMini"
+                title={tx.chTen}
+                desc={tx.chMo}
               />
             )}
             {code === 'ja' && (
               <StartCard
                 href="/language/ja/dekiru"
                 icon={<BookOpen size={22} strokeWidth={1.75} />}
-                title="できる日本語 · Bài 0–15"
-                desc="Học từ con số 0 theo sách trên lớp: kana, ngữ pháp, từ vựng, nói, nghe"
+                title={tx.dekiruTen}
+                desc={tx.dekiruMo}
               />
             )}
             {code === 'en' && (
               <StartCard
                 href="/language/en/ielts"
                 icon={<Target size={22} strokeWidth={1.75} />}
-                title="IELTS 0 → 8.0 · 5 tập"
-                desc="Từ mất gốc tới band 8.0: 129 ngày học, 12 đề thi trên máy, gia sư AI giảng từng trang"
+                title={tx.ieltsTen}
+                desc={tx.ieltsMo}
               />
             )}
             {code === 'en' && (
               <StartCard
                 href="/language/en/cau-nen"
                 icon={<Languages size={22} strokeWidth={1.75} />}
-                title="1000 câu nền · dịch 2 chiều"
-                desc="Mất gốc? 30 ngày, 1000+ câu Việt ↔ Anh: mỗi ngày một khung câu, nghe – nhắc – dịch – viết tay – ôn lặp, hết dịch từng chữ"
+                title={tx.cauNenTen}
+                desc={tx.cauNenMo}
               />
             )}
             {code === 'en' && (
               <StartCard
                 href="/language/en/giao-tiep"
                 icon={<MessagesSquare size={22} strokeWidth={1.75} />}
-                title="Tiếng Anh giao tiếp"
-                desc="30 ngày A2 → B2: hội thoại đời sống, công sở, video call, kết bạn — nghe nhiều giọng, nói theo mẫu, nhập vai"
+                title={tx.giaoTiepAnh}
+                desc={tx.giaoTiepAnhMo}
               />
             )}
             {code === 'en' && (
               <StartCard
                 href="/language/en/nhan-xet-tuan"
                 icon={<BarChart3 size={22} strokeWidth={1.75} />}
-                title="Nhận xét tuần của CuongMini"
-                desc="Số liệu thật 7 ngày qua: ngày học, bài xong, band, từ mới — 3 điểm yếu có bằng chứng + kế hoạch tuần sau theo ngày"
+                title={tx.nhanXetTuan}
+                desc={tx.nhanXetTuanMo}
               />
             )}
           </div>
@@ -393,33 +398,33 @@ export default function LanguageHomePage() {
         {CTL_CODES.has(code) && (
           <motion.section variants={m.childEnter} className={s.section}>
             <div className={s.sectionHead}>
-              <h2 className={s.h2}>Như trên app CT Language</h2>
-              <span className={s.sectionNote}>Học chung tiến độ với điện thoại</span>
+              <h2 className={s.h2}>{tx.nhuApp}</h2>
+              <span className={s.sectionNote}>{tx.chungTienDo}</span>
             </div>
             <div className={s.startGrid}>
               <StartCard
                 href={`/language/${code}/hoc-tu-vung`}
                 icon={<Layers size={22} strokeWidth={1.75} />}
-                title="Học từ vựng"
-                desc={code === 'en' ? 'Lộ trình IELTS 0 → 8.0 theo ngày, 20 từ/ngày · theo chủ đề · chuyên ngành theo môn' : 'Theo cấp và theo chủ đề: thẻ từ, kiểm tra nhiều dạng, ôn lặp'}
+                title={tx.hocTuVung}
+                desc={code === 'en' ? tx.hocTuVungAnhMo : tx.hocTuVungMo}
               />
               <StartCard
                 href={`/language/${code}/podcast`}
                 icon={<Podcast size={22} strokeWidth={1.75} />}
-                title="Podcast theo cấp"
-                desc="Nghe từng câu bằng giọng thật, chạm từ để tra, song ngữ / che chữ, câu hỏi hiểu bài"
+                title={tx.podcast}
+                desc={tx.podcastMo}
               />
               <StartCard
                 href={`/language/${code}/so-chuyen-nganh`}
                 icon={<Briefcase size={22} strokeWidth={1.75} />}
-                title="Sổ chuyên ngành"
-                desc={code === 'en' ? 'Từ theo đề thi các môn FPT + từ theo nghề, có câu ví dụ, lưu vào sổ' : 'Từ theo nghề cho người đi làm, du học — có câu ví dụ, lưu vào sổ'}
+                title={tx.soChuyenNganh}
+                desc={code === 'en' ? tx.soChuyenNganhAnhMo : tx.soChuyenNganhMo}
               />
               <StartCard
                 href={`/language/${code}/tro-choi`}
                 icon={<Gamepad2 size={22} strokeWidth={1.75} />}
-                title="Trò chơi"
-                desc={code === 'ja' ? 'Câu Chữ · Tai Thính · Đối Đáp — Dekiru Bài 1–10 + chủ đề có ảnh, sổ nhớ ôn lặp' : 'Câu Chữ · Tai Thính · Đối Đáp — từ có ảnh theo chủ đề, ngữ pháp theo cấp, sổ nhớ ôn lặp'}
+                title={tx.troChoi}
+                desc={code === 'ja' ? tx.troChoiNhatMo : tx.troChoiMo}
               />
             </div>
           </motion.section>
@@ -428,8 +433,8 @@ export default function LanguageHomePage() {
         {/* Two sections, because a lesson and an AI tool are different promises:
             one has content waiting, the other needs Pro and writes something new. */}
         <SkillSection
-          title="Kỹ năng"
-          note={`${learnSections.length} phần`}
+          title={tx.kyNang}
+          note={tx.soPhan(learnSections.length)}
           items={learnSections}
           code={code}
           counts={counts}
@@ -437,8 +442,8 @@ export default function LanguageHomePage() {
           m={m}
         />
         <SkillSection
-          title="Công cụ AI"
-          note="Dành cho gói Pro"
+          title={tx.congCuAi}
+          note={tx.choPro}
           items={aiSections}
           code={code}
           counts={counts}

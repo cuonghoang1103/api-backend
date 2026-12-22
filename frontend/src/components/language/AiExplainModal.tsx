@@ -21,18 +21,23 @@ import { toast } from 'sonner';
 import { languageApi, notebookApi, type AiExplanation } from '@/lib/language-api';
 import { SpeakerButton } from '@/components/language/primitives';
 import type { VocabLang } from '@/lib/notesTts';
+import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_TU_VUNG } from '@/app/language/chu/tuVung';
+
+type Tx = (typeof CHU_TU_VUNG)['vi'];
 
 /** Compose the explanation into a Markdown note body for the notebook. */
-function explanationToMarkdown(d: AiExplanation): string {
+function explanationToMarkdown(tx: Tx, d: AiExplanation): string {
   const parts: string[] = [];
   if (d.summary) parts.push(`> ${d.summary}`);
   if (d.explanation) parts.push(d.explanation);
   if (d.examples.length) {
-    parts.push('### Ví dụ');
+    parts.push(tx.mdViDu);
     parts.push(d.examples.map((e) => `- ${e.text}${e.reading ? ` (${e.reading})` : ''}${e.translation ? ` — ${e.translation}` : ''}`).join('\n'));
   }
   if (d.tips.length) {
-    parts.push('### Mẹo & lưu ý');
+    parts.push(tx.mdMeo);
     parts.push(d.tips.map((t) => `- ${t}`).join('\n'));
   }
   return parts.join('\n\n');
@@ -59,8 +64,11 @@ export function AiExplainModal({
   title: string;
   onClose: () => void;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
+  const nt = useTieng();
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const [loiGoc, setError] = useState<unknown>(null);
+  const error = loiGoc ? loiMayChu(loiGoc, nt, tx.loiGiaiThich) : null;
   const [data, setData] = useState<AiExplanation | null>(null);
   const [mounted, setMounted] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -70,11 +78,11 @@ export function AiExplainModal({
     if (!data || saving || saved) return;
     setSaving(true);
     try {
-      await notebookApi.save({ code: languageCode, title, kind: kind === 'vocab' ? 'vocab' : 'grammar', body: explanationToMarkdown(data) });
+      await notebookApi.save({ code: languageCode, title, kind: kind === 'vocab' ? 'vocab' : 'grammar', body: explanationToMarkdown(tx, data) });
       setSaved(true);
-      toast.success('Đã lưu vào sổ tay ngôn ngữ');
+      toast.success(tx.daLuuSoTayNn);
     } catch (e: unknown) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không lưu được, thử lại sau.');
+      toast.error(loiMayChu(e, nt, tx.loiLuuSau));
     } finally {
       setSaving(false);
     }
@@ -102,10 +110,7 @@ export function AiExplainModal({
         if (alive) setData(res.data.data ?? null);
       })
       .catch((e: unknown) => {
-        const msg =
-          (e as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Không thể tải lời giải thích. Vui lòng thử lại.';
-        if (alive) setError(msg);
+        if (alive) setError(e);
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -138,7 +143,7 @@ export function AiExplainModal({
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
-          aria-label="Gia sư AI"
+          aria-label={tx.giaSuAi}
           className="card flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl"
         >
           {/* Header */}
@@ -147,13 +152,13 @@ export function AiExplainModal({
               <Sparkles size={17} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-ao-nhan">Gia sư AI</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-ao-nhan">{tx.giaSuAi}</p>
               <p className="truncate font-heading text-base font-semibold text-text-primary">{title}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Đóng"
+              aria-label={tx.dong}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-text-primary"
             >
               <X size={18} />
@@ -165,7 +170,7 @@ export function AiExplainModal({
             {loading ? (
               <div className="flex flex-col items-center justify-center gap-3 py-14 text-center">
                 <Loader2 size={28} className="animate-spin text-ao-nhan" />
-                <p className="text-sm text-text-muted">Đang soạn lời giải thích…</p>
+                <p className="text-sm text-text-muted">{tx.dangSoan}</p>
               </div>
             ) : error ? (
               <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
@@ -174,6 +179,7 @@ export function AiExplainModal({
               </div>
             ) : data ? (
               <div className="space-y-4">
+                <GhiChuTiengViet chu={data.explanation || data.summary} className="text-xs text-text-muted" />
                 {data.summary && (
                   <p className="rounded-xl bg-ao-nhan/10 p-3 text-sm font-medium text-text-primary ring-1 ring-ao-nhan/25">
                     {data.summary}
@@ -188,7 +194,7 @@ export function AiExplainModal({
 
                 {data.examples.length > 0 && (
                   <div className="space-y-2.5">
-                    <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">Ví dụ</h3>
+                    <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.viDu}</h3>
                     <ul className="space-y-2.5">
                       {data.examples.map((ex, i) => (
                         <li
@@ -220,7 +226,7 @@ export function AiExplainModal({
                   <div className="flex items-start gap-2 rounded-xl bg-ao-phu/10 p-3 text-ao-phu ring-1 ring-ao-phu/30">
                     <Lightbulb size={18} className="mt-0.5 shrink-0" />
                     <div className="min-w-0">
-                      <p className="text-xs font-semibold uppercase tracking-wide">Mẹo & lưu ý</p>
+                      <p className="text-xs font-semibold uppercase tracking-wide">{tx.meo}</p>
                       <ul className="mt-1 list-disc space-y-1 pl-4 text-sm text-text-secondary">
                         {data.tips.map((t, i) => (
                           <li key={i}>{t}</li>
@@ -239,10 +245,10 @@ export function AiExplainModal({
                   } disabled:opacity-70`}
                 >
                   {saving ? <Loader2 size={15} className="animate-spin" /> : saved ? <Check size={15} /> : <BookmarkPlus size={15} />}
-                  {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
+                  {saved ? tx.daLuuSoTay : tx.luuSoTay}
                 </button>
 
-                <p className="pt-1 text-center text-[11px] text-text-muted">Nội dung do AI tạo — hãy kiểm chứng khi cần.</p>
+                <p className="pt-1 text-center text-[11px] text-text-muted">{tx.canhBaoAi}</p>
               </div>
             ) : null}
           </div>
@@ -258,6 +264,7 @@ export function AiExplainModal({
  * /pro; Pro users open the modal (managed by the parent via `onOpen`).
  */
 export function AiExplainButton({ isPro, onOpen, className = '' }: { isPro: boolean; onOpen: () => void; className?: string }) {
+  const tx = useChu(CHU_TU_VUNG);
   return (
     <button
       type="button"
@@ -265,13 +272,13 @@ export function AiExplainButton({ isPro, onOpen, className = '' }: { isPro: bool
         e.stopPropagation();
         onOpen();
       }}
-      title="Giải thích bằng AI"
+      title={tx.giaiThichBangAi}
       /* Secondary: outline. Same shape as the primary, deliberately lighter —
          this is the optional extra, not the point of the card. */
       className={`inline-flex items-center gap-1.5 rounded-full bg-transparent px-3.5 py-1.5 text-xs font-bold text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/10 ${className}`}
     >
       <Sparkles size={14} />
-      <span>Giải thích AI</span>
+      <span>{tx.giaiThichAi}</span>
       {!isPro && (
         <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide">
           Pro

@@ -10,10 +10,13 @@ import { RotateCcw, X } from 'lucide-react';
 import { GIONG_MAC_DINH, NutNghe, css as s, phat } from './chung';
 import { chamOnThe } from '@/lib/ctlanguage/dongBo';
 import { CHAM_ON, chamThe, moTaCham, type ChamOn, type NnCTL, type TheTuCTL } from '@/lib/ctlanguage/soTu';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 const MAU: Record<ChamOn, string> = { quen: 'rgb(var(--a-sai))', kho: 'rgb(var(--a-cam))', nho: 'rgb(var(--a-phu))', de: 'rgb(var(--a-dung))' };
 
 export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; dong: () => void; tuDoc: boolean }) {
+  const tx = useChu(CHU_LUYEN);
   const [hang, setHang] = useState(the);
   const [i, setI] = useState(0);
   const [lat, setLat] = useState(false);
@@ -54,9 +57,9 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
   const bayGio = new Date();
   return (
     <div className={s.root} style={{ paddingTop: 0 }}>
-      <div className={s.phien} role="dialog" aria-modal="true" aria-label="Ôn thẻ đến hạn">
+      <div className={s.phien} role="dialog" aria-modal="true" aria-label={tx.onTheDenHan}>
         <div className={s.phienTop}>
-          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label="Thoát"><X size={18} /></button>
+          <button type="button" className={s.icoBtn} style={{ '--c': 'var(--lh-ink-3)' } as CSSProperties} onClick={dong} aria-label={tx.thoat}><X size={18} /></button>
           <div className={s.phienThanh}><i style={{ width: `${(Math.min(i, hang.length) / Math.max(1, hang.length)) * 100}%` }} /></div>
           <span className={s.note}>{Math.min(i + 1, hang.length)}/{hang.length}</span>
         </div>
@@ -64,8 +67,8 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
           <div className={s.phienNoiIn}>
             {t ? (
               <>
-                <div className={`${s.theTu} ${s.lat}`} data-lat={lat || undefined} onClick={() => setLat(true)} role="button" tabIndex={0} aria-label={lat ? 'Mặt sau' : 'Lật thẻ'}>
-                  <div className={s.dangLabel}>Ôn lặp · {lat ? 'bạn nhớ tới đâu?' : 'nhớ nghĩa rồi lật thẻ'}</div>
+                <div className={`${s.theTu} ${s.lat}`} data-lat={lat || undefined} onClick={() => setLat(true)} role="button" tabIndex={0} aria-label={lat ? tx.matSau : tx.latThe}>
+                  <div className={s.dangLabel}>{tx.onLapDau(lat ? tx.nhoToiDau : tx.nhoRoiLat)}</div>
                   <div className={s.theChu}>{t.muc.chu}</div>
                   <div onClick={(e) => e.stopPropagation()}><NutNghe chu={t.muc.chu} nn={nn} /></div>
                   {lat ? (
@@ -73,7 +76,7 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
                       {t.muc.doc && t.muc.doc !== t.muc.chu ? <div className={s.theDoc}>{t.muc.doc.replace(/[『』]/g, '')}{t.muc.hanViet ? ` · ${t.muc.hanViet}` : ''}</div> : null}
                       <div className={s.theNghia}>{t.muc.nghiaVi || t.muc.nghiaEn || '—'}</div>
                     </>
-                  ) : <div className={s.note}><RotateCcw size={13} style={{ display: 'inline' }} /> Bấm thẻ hoặc phím Space để lật</div>}
+                  ) : <div className={s.note}><RotateCcw size={13} style={{ display: 'inline' }} /> {tx.bamLat}</div>}
                 </div>
                 {lat ? (
                   <div className={s.cham}>
@@ -88,11 +91,9 @@ export function OnThe({ nn, the, dong, tuDoc }: { nn: NnCTL; the: TheTuCTL[]; do
             ) : (
               <div className={s.tongKet}>
                 <div style={{ fontSize: 54 }}>🌱</div>
-                <h2 className={s.h2}>Ôn xong lượt này!</h2>
-                <p className={s.lede} style={{ margin: '8px auto 0' }}>
-                  Quên {dem.quen} · Khó {dem.kho} · Nhớ {dem.nho} · Dễ {dem.de}. Lịch ôn mới đã lưu lên tài khoản — app trên điện thoại sẽ nhắc đúng hẹn.
-                </p>
-                <button type="button" className={`${s.btn} ${s.btnLon}`} style={{ marginTop: 20 }} onClick={dong}>Xong</button>
+                <h2 className={s.h2}>{tx.xongLuotOn}</h2>
+                <p className={s.lede} style={{ margin: '8px auto 0' }}>{tx.thongKeOn(dem.quen, dem.kho, dem.nho, dem.de)}</p>
+                <button type="button" className={`${s.btn} ${s.btnLon}`} style={{ marginTop: 20 }} onClick={dong}>{tx.xong}</button>
               </div>
             )}
           </div>

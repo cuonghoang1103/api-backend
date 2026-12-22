@@ -22,6 +22,9 @@ import { MascotRow, MascotScene } from '@/components/language/mascot/MascotScene
 import { Mascot } from '@/components/language/mascot/mascot';
 import { useMotion } from '@/lib/motion';
 import { dailyMascot, mascotName } from '@/lib/mascotData';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { CHU_LUYEN } from '@/app/language/chu/luyen';
 
 const PATH_OFFSETS = [0, 44, 64, 44, 0, -44, -64, -44];
 
@@ -83,6 +86,8 @@ const UNIT_THEMES = [
  * special two stay special.
  */
 function PracticeGreeting({ dailyPct, streak }: { dailyPct: number; streak: number }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   // Rotates daily so the cast takes turns greeting the learner. Resolved in an
   // effect too: dailyMascot() reads the clock, and the server's day and the
   // browser's day can differ — picking during SSR would hydrate-mismatch.
@@ -90,21 +95,23 @@ function PracticeGreeting({ dailyPct, streak }: { dailyPct: number; streak: numb
   useEffect(() => { setId(dailyMascot()); }, []);
 
   if (dailyPct >= 100) {
-    return <MascotScene context="done" text="Mục tiêu hôm nay xong rồi! Ta tự hào về con 👑" size={64} className="mb-4" />;
+    return <MascotScene context="done" text={tx.vuaXong} size={64} className="mb-4" />;
   }
   if (dailyPct === 0 && streak > 0) {
-    return <MascotScene context="streak" text={`Chuỗi ${streak} ngày đang cháy! Làm một bài giữ lửa nào 🔥`} size={64} className="mb-4" />;
+    return <MascotScene context="streak" text={tx.chuoiChay(streak)} size={64} className="mb-4" />;
   }
 
-  const name = mascotName(id);
+  const name = mascotName(id, nt);
   const text =
     dailyPct > 0
-      ? `Sắp chạm mục tiêu hôm nay rồi (${dailyPct}%) — cố thêm chút nữa nha! 🔥`
-      : `Chào bạn, ${name} đây! Làm một bài ngắn để khởi động nhé 💪`;
+      ? tx.sapCham(dailyPct)
+      : tx.chaoLuyen(name);
   return <MascotRow character={id} emotion="happy" text={text} size={64} className="mb-4" />;
 }
 
 export default function PracticePage() {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   const code = String(useParams().code);
   const { isAuthenticated } = useLangUser();
   const { isPro } = usePro();
@@ -160,15 +167,15 @@ export default function PracticePage() {
       // Shake the node itself: the toast says why, the shake says WHICH.
       setShakeKey(l.lessonKey);
       setTimeout(() => setShakeKey(null), 400);
-      toast.info('Hoàn thành bài trước để mở khóa bài này.');
+      toast.info(tx.xongBaiTruoc);
       return;
     }
-    if (data && data.state.hearts <= 0) { toast.info('Bạn đã hết tim — chờ hồi phục rồi luyện tiếp nhé.'); return; }
+    if (data && data.state.hearts <= 0) { toast.info(tx.hetTimCho); return; }
     setActive(l);
   };
 
   const onFinished = (result: PracticeCompleteResult) => {
-    toast.success(`+${result.xpGained} XP${result.leveledUp ? ` · Vương miện ${result.crown}!` : ''}`);
+    toast.success(`+${result.xpGained} XP${result.leveledUp ? tx.vuongMienCham(result.crown) : ''}`);
     load();
     setBoard(null); // leaderboard changed
     setAch(null);   // XP/badges changed → refetch on next visit
@@ -181,7 +188,7 @@ export default function PracticePage() {
       const res = await languageApi.practiceReminder({ languageCode: code, enabled: !data.state.reminderEnabled, hour: data.state.reminderHour });
       setData((d) => (d ? { ...d, state: res.data.data } : d));
     } catch {
-      toast.error('Không lưu được cài đặt nhắc.');
+      toast.error(tx.loiNhac);
     } finally {
       setSavingReminder(false);
     }
@@ -189,11 +196,11 @@ export default function PracticePage() {
 
   if (!isAuthenticated) {
     return (
-      <SectionShell code={code} title="Luyện tập" icon={<Dumbbell className="text-ao-nhan" />}>
+      <SectionShell code={code} title={tx.luyenTap} icon={<Dumbbell className="text-ao-nhan" />}>
         <div className="py-10">
-          <EmptyState emoji="🏋️" title="Đăng nhập để luyện tập" hint="Theo dõi XP, chuỗi ngày và vương miện của bạn." />
+          <EmptyState emoji="🏋️" title={tx.dangNhapLuyen} hint={tx.dangNhapLuyenMo} />
           <div className="mt-5 text-center">
-            <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-5 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90">Đăng nhập</Link>
+            <Link href="/login" className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan px-5 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90">{tx.dangNhap}</Link>
           </div>
         </div>
       </SectionShell>
@@ -204,39 +211,36 @@ export default function PracticePage() {
   const dailyPct = st && st.dailyGoalXp > 0 ? Math.min(100, Math.round((st.dailyXp / st.dailyGoalXp) * 100)) : 0;
 
   return (
-    <SectionShell code={code} title="Luyện tập" icon={<Dumbbell className="text-ao-nhan" />}>
+    <SectionShell code={code} title={tx.luyenTap} icon={<Dumbbell className="text-ao-nhan" />}>
       {loading ? (
         <div className="flex items-center justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-ao-nhan" /></div>
       ) : !data || data.units.length === 0 ? (
-        <EmptyState emoji="🧩" title="Chưa có bài luyện tập" hint="Cần các danh mục từ vựng (≥4 từ) để tạo bài. Quản trị viên có thể thêm trong trang admin." />
+        <EmptyState emoji="🧩" title={tx.chuaCoBai} hint={tx.chuaCoBaiMo} />
       ) : (
         <div className="mx-auto max-w-lg">
           <PracticeGreeting dailyPct={dailyPct} streak={st?.streak ?? 0} />
 
           {/* HUD */}
           <div className="mb-4 flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] px-4 py-3 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/10 px-2 py-0.5 text-sm font-bold text-ao-nhan ring-1 ring-ao-nhan/25" title={`Cấp độ ${st!.level} · ${st!.xpIntoLevel}/${st!.xpForLevel} XP đến cấp sau`}><Star size={15} className="fill-ao-nhan" /> Lv{st!.level}</span>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ao-cam" title="Chuỗi ngày"><Flame size={18} /> {st!.streak}</span>
-            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ao-nhan" title="Tim"><Heart size={18} className="fill-ao-nhan" /> {st!.hearts}</span>
-            <span className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-ao-nhan" title="Tổng XP"><Zap size={18} /> {st!.xp}</span>
-            <div className="ml-auto flex items-center gap-2" title="Mục tiêu hôm nay">
+            <span className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/10 px-2 py-0.5 text-sm font-bold text-ao-nhan ring-1 ring-ao-nhan/25" title={tx.capDoXp(st!.level, st!.xpIntoLevel, st!.xpForLevel)}><Star size={15} className="fill-ao-nhan" /> Lv{st!.level}</span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ao-cam" title={tx.chuoiNgay}><Flame size={18} /> {st!.streak}</span>
+            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-ao-nhan" title={tx.tim}><Heart size={18} className="fill-ao-nhan" /> {st!.hearts}</span>
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-sm font-semibold text-ao-nhan" title={tx.tongXp}><Zap size={18} /> {st!.xp}</span>
+            <div className="ml-auto flex items-center gap-2" title={tx.mucTieuHomNay}>
               <ProgressRing value={dailyPct} size={40} stroke={5} label={`${st!.dailyXp}`} />
               <span className="text-xs text-text-muted">/{st!.dailyGoalXp} XP</span>
             </div>
           </div>
 
           {/* Tabs */}
-          <div className="mb-5 flex items-center gap-2">
+          <div className="mb-5 flex flex-wrap items-center gap-2">
             <button onClick={() => setTab('path')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'path' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
-              <Dumbbell size={15} /> Lộ trình bài học
-            </button>
+              <Dumbbell size={15} /> {tx.loTrinhBai}</button>
             <button onClick={() => setTab('board')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'board' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
-              <Trophy size={15} /> Xếp hạng tuần
-            </button>
+              <Trophy size={15} /> {tx.xepHangTuan}</button>
             <button onClick={() => setTab('ach')} className={`inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-sm font-semibold ring-1 transition ${tab === 'ach' ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'text-text-muted ring-[var(--border-color)] hover:text-text-primary'}`}>
-              <Award size={15} /> Thành tựu
-            </button>
-            <Link href={`/language/${code}/roadmap`} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan"><Route size={14} /> Lộ trình</Link>
+              <Award size={15} /> {tx.thanhTuu}</button>
+            <Link href={`/language/${code}/roadmap`} className="ml-auto inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan"><Route size={14} /> {tx.loTrinh}</Link>
           </div>
 
           {tab === 'path' ? (
@@ -246,9 +250,7 @@ export default function PracticePage() {
                   {/* Say the cap and both ways out. The old copy gave a rate
                       and a countdown and never mentioned that finishing the
                       daily goal refills everything — so waiting looked like the
-                      only option it wasn't. */}
-                  Hết tim — hồi 1 tim mỗi 12 phút (tối đa {st!.maxHearts}){st!.heartsFullInMin ? `, tim tiếp theo sau ~${st!.heartsFullInMin} phút` : ''}. Xong mục tiêu hôm nay là đầy tim ngay.
-                </p>
+                      only option it wasn't. */}{tx.hetTim(st!.maxHearts, st!.heartsFullInMin ? tx.timTiep(st!.heartsFullInMin) : '')}</p>
               )}
 
               <div className="space-y-10">
@@ -269,12 +271,12 @@ export default function PracticePage() {
                           <div className="flex items-center gap-3">
                             <span className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white/10 text-lg font-black ${theme.text}`}>{ui + 1}</span>
                             <div className="min-w-0 flex-1">
-                              <p className={`text-[10px] font-bold uppercase tracking-wider ${theme.text} opacity-80`}>Chặng {ui + 1}</p>
-                              <p className="truncate text-base font-bold text-text-primary">{unit.label}</p>
+                              <p className={`text-[10px] font-bold uppercase tracking-wider ${theme.text} opacity-80`}>{tx.changSo(ui + 1)}</p>
+                              <p className="truncate text-base font-bold text-text-primary">{tenNoiDung(unit.label, nt)}</p>
                             </div>
                             <div className="shrink-0 text-right">
-                              <p className={`text-sm font-bold ${theme.text}`}>{done}/{unit.lessons.length} bài</p>
-                              <p className="text-[10px] text-text-muted">{words > 0 ? `${words} từ` : ''}{gold > 0 ? ` · ${gold} 👑` : ''}</p>
+                              <p className={`text-sm font-bold ${theme.text}`}>{tx.xBai(done, unit.lessons.length)}</p>
+                              <p className="text-[10px] text-text-muted">{words > 0 ? tx.soTu(words) : ''}{gold > 0 ? ` · ${gold} 👑` : ''}</p>
                             </div>
                           </div>
                           <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-black/20">
@@ -307,9 +309,7 @@ export default function PracticePage() {
                                     animate={m.reduce ? undefined : { y: [0, -4, 0] }}
                                     transition={{ duration: 1.2, repeat: Infinity }}
                                     className="mb-1 rounded-lg bg-state-current px-2.5 py-1 font-round text-[10px] font-extrabold uppercase tracking-wide text-[#4A3600] shadow-lg"
-                                  >
-                                    Bắt đầu
-                                  </motion.span>
+                                  >{tx.batDau}</motion.span>
                                 )}
 
                                 {/* The current node is the ONE looping animation
@@ -318,7 +318,7 @@ export default function PracticePage() {
                                 <motion.button
                                   type="button"
                                   onClick={() => onLessonClick(l)}
-                                  aria-label={l.name}
+                                  aria-label={tenNoiDung(l.name, nt)}
                                   animate={shakeKey === l.lessonKey ? m.shake.animate : undefined}
                                   transition={m.shake.transition}
                                   {...(isCurrent && !l.locked ? m.pulseRing : {})}
@@ -356,9 +356,9 @@ export default function PracticePage() {
                                   </span>
                                 )}
 
-                                <span className={`mt-1.5 max-w-[9rem] truncate text-center font-round text-xs font-bold ${l.locked ? 'text-text-muted' : 'text-text-secondary'}`}>{l.name}</span>
+                                <span className={`mt-1.5 max-w-[9rem] truncate text-center font-round text-xs font-bold ${l.locked ? 'text-text-muted' : 'text-text-secondary'}`}>{tenNoiDung(l.name, nt)}</span>
                                 {!l.locked && l.wordCount > 0 && (
-                                  <span className="text-[10px] text-text-muted">{l.wordCount} từ</span>
+                                  <span className="text-[10px] text-text-muted">{tx.soTu(l.wordCount)}</span>
                                 )}
                                 {isLast && unit.lessons.every((x) => x.crown > 0) && (
                                   // A real checkpoint: it marks a unit actually
@@ -366,8 +366,7 @@ export default function PracticePage() {
                                   // reward behind one, and a chest that opens
                                   // onto nothing is a lie.
                                   <span className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-state-done/15 px-3 py-1.5 font-round text-xs font-extrabold text-state-done ring-1 ring-state-done/30">
-                                    <Trophy size={13} /> Xong chặng {ui + 1}
-                                  </span>
+                                    <Trophy size={13} /> {tx.xongChang(ui + 1)}</span>
                                 )}
                               </motion.div>
                             );
@@ -383,14 +382,14 @@ export default function PracticePage() {
               <div className="mt-8 flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] px-4 py-3 ring-1 ring-[var(--border-color)]">
                 <Bell size={18} className="text-text-secondary" />
                 <div className="min-w-0 flex-1">
-                  <p className="text-sm font-medium text-text-primary">Nhắc học hằng ngày</p>
-                  <p className="text-xs text-text-muted">Nhắc bạn giữ chuỗi ngày lúc {String(st!.reminderHour).padStart(2, '0')}:00</p>
+                  <p className="text-sm font-medium text-text-primary">{tx.nhacHoc}</p>
+                  <p className="text-xs text-text-muted">{tx.nhacLuc(String(st!.reminderHour).padStart(2, '0'))}</p>
                 </div>
                 <button type="button" onClick={toggleReminder} disabled={savingReminder} aria-pressed={st!.reminderEnabled} className={`relative h-6 w-11 shrink-0 rounded-full transition disabled:opacity-60 ${st!.reminderEnabled ? 'bg-ao-dung' : 'bg-[var(--border-color)]'}`}>
                   <span className={`absolute top-0.5 h-5 w-5 rounded-full bg-white transition-all ${st!.reminderEnabled ? 'left-[22px]' : 'left-0.5'}`} />
                 </button>
               </div>
-              <p className="mt-2 text-center text-[11px] text-text-muted">Nhắc trong ứng dụng khi bạn quay lại. Nhắc qua email sẽ được bổ sung sau.</p>
+              <p className="mt-2 text-center text-[11px] text-text-muted">{tx.nhacMo}</p>
             </>
           ) : tab === 'board' ? (
             <LeaderboardView board={board} loading={boardLoading} />
@@ -410,8 +409,10 @@ export default function PracticePage() {
 const BADGE_ICON: Record<string, typeof Award> = { Sparkles, BookOpenCheck, Flame, Zap, Crown, Award, Star };
 
 function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; loading: boolean }) {
+  const tx = useChu(CHU_LUYEN);
+  const nt = useTieng();
   if (loading) return <div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-ao-nhan" /></div>;
-  if (!ach) return <EmptyState emoji="🏅" title="Chưa có thành tựu" hint="Hoàn thành bài học để mở khóa huy hiệu và lên cấp!" />;
+  if (!ach) return <EmptyState emoji="🏅" title={tx.chuaCoTt} hint={tx.chuaCoTtMo} />;
   const pct = ach.level.xpForLevel > 0 ? Math.min(100, Math.round((ach.level.xpIntoLevel / ach.level.xpForLevel) * 100)) : 0;
   return (
     <div className="space-y-5">
@@ -420,8 +421,8 @@ function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; lo
         <div className="flex items-center gap-3">
           <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ao-nhan/15 text-lg font-black text-ao-nhan ring-1 ring-ao-nhan/30">{ach.level.level}</span>
           <div className="min-w-0 flex-1">
-            <p className="text-sm font-bold text-text-primary">Cấp độ {ach.level.level}</p>
-            <p className="text-xs text-text-muted">{ach.level.xpIntoLevel} / {ach.level.xpForLevel} XP đến cấp {ach.level.level + 1}</p>
+            <p className="text-sm font-bold text-text-primary">{tx.capDo(ach.level.level)}</p>
+            <p className="text-xs text-text-muted">{tx.xpDen(ach.level.xpIntoLevel, ach.level.xpForLevel, ach.level.level + 1)}</p>
           </div>
           <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Zap size={14} /> {ach.level.xp}</span>
         </div>
@@ -433,8 +434,7 @@ function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; lo
       {/* Badges */}
       <div>
         <p className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
-          <Award size={14} /> Huy hiệu · {ach.earnedCount}/{ach.badges.length}
-        </p>
+          <Award size={14} /> {tx.huyHieu(ach.earnedCount, ach.badges.length)}</p>
         <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
           {ach.badges.map((b) => {
             const Icon = BADGE_ICON[b.icon] ?? Award;
@@ -446,8 +446,8 @@ function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; lo
                     <Icon size={18} className={b.earned && (b.icon === 'Flame' || b.icon === 'Star') ? 'fill-current' : ''} />
                   </span>
                   <div className="min-w-0 flex-1">
-                    <p className={`truncate text-xs font-bold ${b.earned ? 'text-text-primary' : 'text-text-secondary'}`}>{b.label}</p>
-                    <p className="truncate text-[10px] text-text-muted">{b.description}</p>
+                    <p className={`truncate text-xs font-bold ${b.earned ? 'text-text-primary' : 'text-text-secondary'}`}>{tenNoiDung(b.label, nt)}</p>
+                    <p className="truncate text-[10px] text-text-muted">{tenNoiDung(b.description, nt)}</p>
                   </div>
                 </div>
                 {!b.earned && (
@@ -458,7 +458,7 @@ function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; lo
                     <p className="mt-1 text-right text-[10px] text-text-muted">{Math.min(b.current, b.goal)}/{b.goal}</p>
                   </div>
                 )}
-                {b.earned && <p className="mt-2 text-right text-[10px] font-semibold text-ao-dung">✓ Đã đạt</p>}
+                {b.earned && <p className="mt-2 text-right text-[10px] font-semibold text-ao-dung">{tx.daDat}</p>}
               </div>
             );
           })}
@@ -469,21 +469,22 @@ function AchievementsView({ ach, loading }: { ach: AchievementsResult | null; lo
 }
 
 function LeaderboardView({ board, loading }: { board: Leaderboard | null; loading: boolean }) {
+  const tx = useChu(CHU_LUYEN);
   if (loading) return <div className="flex items-center justify-center py-16"><Loader2 className="h-6 w-6 animate-spin text-ao-nhan" /></div>;
   if (!board || (board.entries.length === 0 && (!board.me || board.me.weeklyXp === 0))) {
-    return <EmptyState emoji="🏆" title="Chưa có ai lên bảng tuần này" hint="Hoàn thành bài học để nhận XP và leo hạng!" />;
+    return <EmptyState emoji="🏆" title={tx.chuaCoHang} hint={tx.chuaCoHangMo} />;
   }
   const medal = (rank: number) => (rank === 1 ? '🥇' : rank === 2 ? '🥈' : rank === 3 ? '🥉' : `#${rank}`);
   const inList = board.me && board.entries.some((e) => e.isMe);
   return (
     <div>
-      <p className="mb-3 text-center text-xs text-text-muted">Xếp hạng theo XP trong tuần này</p>
+      <p className="mb-3 text-center text-xs text-text-muted">{tx.xepTheoXp}</p>
       <ul className="space-y-1.5">
         {board.entries.map((e) => (
           <li key={e.userId} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 ring-1 ${e.isMe ? 'bg-ao-nhan/10 ring-ao-nhan/40' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'}`}>
             <span className="w-8 shrink-0 text-center text-sm font-bold text-text-secondary">{medal(e.rank)}</span>
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-xs font-bold text-ao-nhan">{e.name.slice(0, 1).toUpperCase()}</span>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{e.name}{e.isMe ? ' (bạn)' : ''}</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{e.name}{e.isMe ? tx.banNgoac : ''}</span>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Zap size={14} /> {e.weeklyXp}</span>
           </li>
         ))}
@@ -493,7 +494,7 @@ function LeaderboardView({ board, loading }: { board: Leaderboard | null; loadin
           <div className="flex items-center gap-3 rounded-xl bg-ao-nhan/10 px-3 py-2.5 ring-1 ring-ao-nhan/40">
             <span className="w-8 shrink-0 text-center text-sm font-bold text-text-secondary">{board.me.rank ? `#${board.me.rank}` : '—'}</span>
             <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-xs font-bold text-ao-nhan">{board.me.name.slice(0, 1).toUpperCase()}</span>
-            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{board.me.name} (bạn)</span>
+            <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{tx.tenBan(board.me.name)}</span>
             <span className="inline-flex items-center gap-1 text-sm font-semibold text-ao-nhan"><Zap size={14} /> {board.me.weeklyXp}</span>
           </div>
         </div>

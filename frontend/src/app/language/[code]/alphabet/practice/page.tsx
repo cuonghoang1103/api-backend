@@ -25,6 +25,8 @@ import {
 } from '@/components/language/kana/types';
 import { StagePicker } from '@/components/language/kana/StagePicker';
 import { KanaSession } from '@/components/language/kana/KanaSession';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 const STORAGE_KEY = 'kana-practice-settings';
 const VALID_COUNTS = new Set([0, 10, 20, 40]);
@@ -62,6 +64,7 @@ function loadStored(groups: KanaGroup[]): PracticeSettings {
 }
 
 export default function KanaPracticePage() {
+  const tx = useChu(CHU_CHU_CAI);
   const code = String(useParams().code);
   const reduced = usePrefersReducedMotion();
 
@@ -102,16 +105,15 @@ export default function KanaPracticePage() {
   return (
     <SectionShell
       code={code}
-      title="Luyện tập bảng chữ cái"
-      section="Luyện tập"
+      title={tx.luyenBang}
+      section={tx.luyenTap}
       icon={<GraduationCap className="text-ao-nhan" />}
       right={
         <Link
           href={`/language/${code}/alphabet`}
           className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-text-primary"
         >
-          <ArrowLeft size={15} /> Bảng chữ cái
-        </Link>
+          <ArrowLeft size={15} /> {tx.bangChuCai}</Link>
       }
     >
       {code !== 'ja' ? (
@@ -119,15 +121,15 @@ export default function KanaPracticePage() {
         // (pinyin) alphabet entries aren't typeable answers, so gate it to ja.
         <EmptyState
           emoji="🈳"
-          title="Luyện tập hiện chỉ hỗ trợ bảng kana tiếng Nhật"
-          hint="Với ngôn ngữ này, hãy học qua bảng chữ cái, từ vựng và quiz từ vựng nhé."
+          title={tx.chiKana}
+          hint={tx.chiKanaMo}
         />
       ) : groups === null || settings === null ? (
         groups !== null && groups.length === 0 ? (
           <EmptyState
             emoji="🈳"
-            title="Ngôn ngữ này chưa có bảng kana"
-            hint="Tính năng luyện tập dành cho các bảng chữ như Hiragana / Katakana."
+            title={tx.chuaCoKana}
+            hint={tx.chuaCoKanaMo}
           />
         ) : (
           <CardsSkeleton count={9} />
@@ -135,8 +137,8 @@ export default function KanaPracticePage() {
       ) : groups.length === 0 ? (
         <EmptyState
           emoji="🈳"
-          title="Ngôn ngữ này chưa có bảng kana"
-          hint="Tính năng luyện tập dành cho các bảng chữ như Hiragana / Katakana."
+          title={tx.chuaCoKana}
+          hint={tx.chuaCoKanaMo}
         />
       ) : phase === 'picker' ? (
         <StagePicker

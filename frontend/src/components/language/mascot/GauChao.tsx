@@ -76,9 +76,9 @@ export default function GauChao({
 }) {
   const nn = useTranslation().locale === 'vi' ? 'vi' : 'en';
   const macDinh = useMemo(() => {
-    if (text || emotion) return { emotion: emotion ?? 'happy', text: text ?? getLine(variant, CAM_2D[emotion ?? 'happy'], seed) };
+    if (text || emotion) return { emotion: emotion ?? 'happy', text: text ?? getLine(variant, CAM_2D[emotion ?? 'happy'], seed, nn) };
     if (tinhHinh) return loiTheoTinhHinh(tinhHinh, seed, nn);
-    return { emotion: 'happy' as CamXucGau, text: getLine(variant, 'happy', seed) };
+    return { emotion: 'happy' as CamXucGau, text: getLine(variant, 'happy', seed, nn) };
   }, [text, emotion, tinhHinh, variant, seed, nn]);
 
   const [cam, setCam] = useState<CamXucGau>(macDinh.emotion);

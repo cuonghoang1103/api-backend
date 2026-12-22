@@ -9,6 +9,8 @@ import { RotateCcw, SlidersHorizontal, Trophy } from 'lucide-react';
 import { ProgressRing } from '@/components/language/primitives';
 import type { QuestionResult, StageType } from './types';
 import { STAGE_META, ACCENT_TEXT } from './stages';
+import { useChu } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export function KanaResults({
   results,
@@ -21,6 +23,7 @@ export function KanaResults({
   onReconfigure: () => void;
   reduced: boolean;
 }) {
+  const tx = useChu(CHU_CHU_CAI);
   const total = results.length;
   const correct = results.filter((r) => r.correct).length;
   const pct = total ? Math.round((correct / total) * 100) : 0;
@@ -48,7 +51,7 @@ export function KanaResults({
   }, [pct, reduced]);
 
   const praise =
-    pct >= 90 ? 'Xuất sắc!' : pct >= 70 ? 'Làm tốt lắm!' : pct >= 50 ? 'Khá ổn, luyện thêm nhé' : 'Cùng luyện lại nào';
+    pct >= 90 ? tx.xuatSac : pct >= 70 ? tx.lamTot : pct >= 50 ? tx.khaOn : tx.luyenLai;
 
   return (
     <div className="mx-auto max-w-md">
@@ -58,14 +61,12 @@ export function KanaResults({
         </span>
         <ProgressRing value={pct} size={104} stroke={9} />
         <p className="mt-3 font-heading text-xl font-bold text-text-primary">{praise}</p>
-        <p className="mt-1 text-sm text-text-secondary">
-          Đúng <span className="font-semibold text-ao-dung">{correct}</span> / {total} câu
-        </p>
+        <p className="mt-1 text-sm text-text-secondary">{tx.dung}{' '}<span className="font-semibold text-ao-dung">{correct}</span> {tx.trenCau(total)}</p>
       </div>
 
       {perStage.length > 0 && (
         <div className="mt-4 space-y-2">
-          <h3 className="text-sm font-semibold text-text-secondary">Theo từng bài</h3>
+          <h3 className="text-sm font-semibold text-text-secondary">{tx.theoBai}</h3>
           {perStage.map(([stage, s]) => {
             const meta = STAGE_META[stage];
             const Icon = meta.icon;
@@ -78,7 +79,7 @@ export function KanaResults({
                 <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--bg-card)] ${ACCENT_TEXT[meta.accent]}`}>
                   <Icon size={16} />
                 </span>
-                <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{meta.name}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-medium text-text-primary">{tx[meta.name]}</span>
                 <span className="text-sm text-text-secondary">
                   {s.correct}/{s.total}
                 </span>
@@ -95,15 +96,13 @@ export function KanaResults({
           onClick={onReconfigure}
           className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[var(--border-color)] bg-[var(--bg-surface)] px-4 py-3 text-sm font-semibold text-text-secondary transition hover:text-text-primary"
         >
-          <SlidersHorizontal size={16} /> Đổi cài đặt
-        </button>
+          <SlidersHorizontal size={16} /> {tx.doiCaiDat}</button>
         <button
           type="button"
           onClick={onRetry}
           className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-ao-nhan px-4 py-3 text-sm font-bold text-ao-tren transition hover:opacity-90"
         >
-          <RotateCcw size={16} /> Làm lại
-        </button>
+          <RotateCcw size={16} /> {tx.lamLai}</button>
       </div>
     </div>
   );

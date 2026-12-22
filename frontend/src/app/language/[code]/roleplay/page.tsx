@@ -13,6 +13,10 @@ import { SectionShell, SpeakerButton } from '@/components/language/primitives';
 import { usePro } from '@/hooks/usePro';
 import { useSpeech } from '@/hooks/useSpeech';
 import type { VocabLang } from '@/lib/notesTts';
+import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_VIET } from '@/app/language/chu/viet';
+
+type Tx = (typeof CHU_VIET)['vi'];
 
 function speakLang(code: string): VocabLang | undefined {
   const c = (code || '').toLowerCase();
@@ -22,18 +26,20 @@ function speakLang(code: string): VocabLang | undefined {
   return undefined;
 }
 
-const SCENARIOS = [
-  { emoji: '🍜', label: 'Gọi món ở nhà hàng', value: 'Gọi món ăn tại nhà hàng — AI đóng vai nhân viên phục vụ.' },
-  { emoji: '🧭', label: 'Hỏi đường', value: 'Hỏi đường đến một địa điểm — AI đóng vai người dân địa phương.' },
-  { emoji: '🏨', label: 'Nhận phòng khách sạn', value: 'Nhận phòng (check-in) khách sạn — AI đóng vai lễ tân.' },
-  { emoji: '💼', label: 'Phỏng vấn xin việc', value: 'Phỏng vấn xin việc — AI đóng vai nhà tuyển dụng.' },
-  { emoji: '🛍️', label: 'Mua sắm', value: 'Mua sắm ở cửa hàng — AI đóng vai người bán hàng.' },
-  { emoji: '👋', label: 'Làm quen bạn mới', value: 'Làm quen một người bạn mới — AI đóng vai người bạn đó.' },
-];
+const SCENARIOS = (tx: Tx) => ([
+  { emoji: '🍜', label: tx.goiMon, value: 'Gọi món ăn tại nhà hàng — AI đóng vai nhân viên phục vụ.' },
+  { emoji: '🧭', label: tx.hoiDuong, value: 'Hỏi đường đến một địa điểm — AI đóng vai người dân địa phương.' },
+  { emoji: '🏨', label: tx.nhanPhong, value: 'Nhận phòng (check-in) khách sạn — AI đóng vai lễ tân.' },
+  { emoji: '💼', label: tx.phongVan, value: 'Phỏng vấn xin việc — AI đóng vai nhà tuyển dụng.' },
+  { emoji: '🛍️', label: tx.muaSam, value: 'Mua sắm ở cửa hàng — AI đóng vai người bán hàng.' },
+  { emoji: '👋', label: tx.lamQuen, value: 'Làm quen một người bạn mới — AI đóng vai người bạn đó.' },
+]);
 
 type Turn = { role: 'user' | 'assistant'; content: string; translation?: string; correction?: string };
 
 export default function RolePlayPage() {
+  const tx = useChu(CHU_VIET);
+  const nt = useTieng();
   const code = String(useParams().code);
   const router = useRouter();
   const { isPro } = usePro();
@@ -84,12 +90,12 @@ export default function RolePlayPage() {
         return next;
       });
     } catch (e: unknown) {
-      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không gửi được, thử lại sau.';
+      const msg = loiMayChu(e, nt, tx.loiGui);
       setError(msg);
     } finally {
       setSending(false);
     }
-  }, [code]);
+  }, [code, nt, tx]);
 
   const begin = () => {
     if (!isPro) { router.push('/pro'); return; }
@@ -117,14 +123,14 @@ export default function RolePlayPage() {
     if (!isPro) { router.push('/pro'); return; }
     void startRecording(async (blob) => {
       if (autoStop.current) { clearTimeout(autoStop.current); autoStop.current = null; }
-      if (!blob) { setError('Không ghi âm được — micro bị chặn?'); return; }
+      if (!blob) { setError(tx.loiMicro); return; }
       setTranscribing(true);
       try {
         const r = await languageApi.transcribe({ audio: blob, languageCode: code });
         const txt = (r.data.data?.text || '').trim();
         if (txt) setInput((p) => (p.trim() ? p.trimEnd() + ' ' : '') + txt);
       } catch {
-        setError('Không nhận dạng được giọng nói.');
+        setError(tx.loiGiongNoi);
       } finally {
         setTranscribing(false);
       }
@@ -140,13 +146,13 @@ export default function RolePlayPage() {
   };
 
   return (
-    <SectionShell code={code} title="Hội thoại AI" icon={<Bot className="text-ao-phu" />}>
+    <SectionShell code={code} title={tx.hoiThoaiAi} icon={<Bot className="text-ao-phu" />}>
       <div className="mx-auto max-w-2xl">
         {!started ? (
           <div className="space-y-4">
-            <p className="text-sm text-text-muted">Chọn tình huống rồi trò chuyện với AI (đóng vai). Bạn có thể gõ hoặc nói.</p>
+            <p className="text-sm text-text-muted">{tx.hoiThoaiAiMo}</p>
             <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-              {SCENARIOS.map((s) => (
+              {SCENARIOS(tx).map((s) => (
                 <button
                   key={s.value}
                   type="button"
@@ -165,7 +171,7 @@ export default function RolePlayPage() {
             <input
               value={custom}
               onChange={(e) => setCustom(e.target.value)}
-              placeholder="…or describe your own scenario"
+              placeholder={tx.tuTaTinhHuong}
               className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
             />
             <button
@@ -174,8 +180,7 @@ export default function RolePlayPage() {
               disabled={!custom.trim() && !scenario}
               className="inline-flex items-center gap-2 rounded-full bg-ao-nhan px-5 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90 disabled:opacity-40"
             >
-              <Bot size={16} /> Bắt đầu
-              {!isPro && <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+              <Bot size={16} /> {tx.batDau}{!isPro && <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
             </button>
           </div>
         ) : (
@@ -183,10 +188,9 @@ export default function RolePlayPage() {
             {/* Scenario bar */}
             <div className="mb-2 flex items-center gap-2 rounded-xl bg-[var(--bg-surface)] px-3 py-2 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
               <Bot size={16} className="shrink-0 text-ao-phu" />
-              <p className="min-w-0 flex-1 truncate text-xs text-text-secondary">{scenario}</p>
-              <button type="button" onClick={restart} title="Đổi tình huống" className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan">
-                <RotateCcw size={13} /> Đổi
-              </button>
+              <p className="min-w-0 flex-1 truncate text-xs text-text-secondary">{SCENARIOS(tx).find((x) => x.value === scenario && nt === 'en')?.label ?? scenario}</p>
+              <button type="button" onClick={restart} title={tx.doiTinhHuong} className="inline-flex items-center gap-1 text-xs font-medium text-text-muted hover:text-ao-nhan">
+                <RotateCcw size={13} /> {tx.doi}</button>
             </div>
 
             {/* Messages */}
@@ -204,7 +208,7 @@ export default function RolePlayPage() {
                         <SpeakerButton text={t.content} forceLang={forceLang} size={14} className="h-6 w-6" rate={0.9} />
                         {t.translation && (
                           <button type="button" onClick={() => setShowTrans((s) => ({ ...s, [i]: !s[i] }))} className="inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-[11px] font-medium text-text-muted hover:text-ao-nhan">
-                            <Languages size={12} /> {showTrans[i] ? 'Ẩn' : 'Dịch'}
+                            <Languages size={12} /> {showTrans[i] ? tx.an : tx.dich}
                           </button>
                         )}
                       </div>
@@ -222,8 +226,7 @@ export default function RolePlayPage() {
               ))}
               {sending && (
                 <div className="flex items-center gap-2 text-sm text-text-muted">
-                  <Loader2 size={16} className="animate-spin text-ao-phu" /> AI đang trả lời…
-                </div>
+                  <Loader2 size={16} className="animate-spin text-ao-phu" /> {tx.aiDangTraLoi}</div>
               )}
             </div>
 
@@ -241,7 +244,7 @@ export default function RolePlayPage() {
                   type="button"
                   onClick={toggleMic}
                   disabled={transcribing || sending}
-                  title={recording ? 'Dừng' : 'Nói'}
+                  title={recording ? tx.dung : tx.noi}
                   className={`inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full ring-1 transition disabled:opacity-50 ${
                     recording ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40' : 'bg-[var(--bg-surface)] text-ao-nhan ring-[var(--border-color)] hover:ring-ao-nhan/40'
                   }`}
@@ -255,7 +258,7 @@ export default function RolePlayPage() {
                 // Hội thoại bằng tiếng Nhật: Enter khi bộ gõ đang dựng chữ là
                 // phím chốt chữ, gửi lúc đó thì câu trả lời đứt giữa chừng
                 onKeyDown={(e) => { if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submitMsg(); } }}
-                placeholder="Type your reply…"
+                placeholder={tx.nhapTraLoi}
                 rows={1}
                 className="max-h-32 min-h-[40px] flex-1 resize-none rounded-2xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3.5 py-2.5 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
               />
@@ -264,7 +267,7 @@ export default function RolePlayPage() {
                 onClick={submitMsg}
                 disabled={!input.trim() || sending}
                 className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ao-nhan text-ao-tren transition hover:opacity-90 disabled:opacity-40"
-                aria-label="Gửi"
+                aria-label={tx.gui}
               >
                 <Send size={17} />
               </button>

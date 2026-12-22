@@ -14,10 +14,12 @@ import { SectionShell, ProgressRing, useLangUser } from '@/components/language/p
 import { MascotRow } from '@/components/language/mascot/MascotScene';
 import { useTienDo } from '@/components/sach-hoc/useTienDo';
 import type { Course } from '@/components/sach-hoc/course';
-import { KHOA_CHINH } from '@/lib/khoaChinh';
-import { dungLoTrinh, loiBip, type NutLoTrinh } from './loTrinhData';
+import { KHOA_CHINH, tenKhoaChinh } from '@/lib/khoaChinh';
+import { chuChang, chuNhan, donViHien, dungLoTrinh, loiBip, type NutLoTrinh } from './loTrinhData';
 import LoTrinh3D from './LoTrinh3D';
 import s from './loTrinh.module.css';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LOP } from '@/app/language/chu/lop';
 
 /** Khoá chính theo mã — tải chậm: mỗi khoá một chunk, trang chỉ kéo đúng khoá đang xem. */
 const NAP_KHOA: Record<string, () => Promise<Course>> = {
@@ -29,6 +31,7 @@ const NAP_KHOA: Record<string, () => Promise<Course>> = {
 export const coLoTrinhKhoa = (code: string) => !!NAP_KHOA[code] && !!KHOA_CHINH[code];
 
 export default function LoTrinhKhoa({ code }: { code: string }) {
+  const tx = useChu(CHU_LOP);
   const [course, setCourse] = useState<Course | null>(null);
   useEffect(() => {
     let alive = true;
@@ -37,8 +40,8 @@ export default function LoTrinhKhoa({ code }: { code: string }) {
   }, [code]);
   if (!course) {
     return (
-      <SectionShell code={code} title="Lộ trình" icon={<Route className="text-ao-nhan" />}>
-        <div className="flex items-center justify-center py-20 text-sm text-text-muted">Đang tải lộ trình…</div>
+      <SectionShell code={code} title={tx.loTrinh} icon={<Route className="text-ao-nhan" />}>
+        <div className="flex items-center justify-center py-20 text-sm text-text-muted">{tx.dangTaiLt}</div>
       </SectionShell>
     );
   }
@@ -46,15 +49,17 @@ export default function LoTrinhKhoa({ code }: { code: string }) {
 }
 
 function Than({ code, course }: { code: string; course: Course }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   const router = useRouter();
   const { isAuthenticated } = useLangUser();
   const { done } = useTienDo(isAuthenticated, course.stage, course.storageKey);
   const giam = useReducedMotion();
   const lt = useMemo(() => dungLoTrinh(code, course, done), [code, course, done]);
-  const donVi = course.unit || 'Bài';
+  const donVi = donViHien(course.unit, nt) || tx.bai;
   const href = KHOA_CHINH[code].href;
   const moBai = useCallback((n: number) => router.push(`${href}?buoi=${n}`), [router, href]);
-  const loi = useMemo(() => loiBip(lt, donVi), [lt, donVi]);
+  const loi = useMemo(() => loiBip(lt, donVi, nt), [lt, donVi, nt]);
 
   /* Máy tính rộng ≥ 900px mới dựng 3D (bản 2D vẫn luôn có ở cột phải). */
   const [rong, setRong] = useState(false);
@@ -105,24 +110,22 @@ function Than({ code, course }: { code: string; course: Course }) {
     if (el) setTimeout(() => el.scrollIntoView({ block: 'center', behavior: giam ? 'auto' : 'smooth' }), 300);
   }, [lt.hienTai, lt.xong, giam]);
 
-  const mocChu = (x: NutLoTrinh) => x.loai === 'kiemtra' ? 'Kiểm tra chặng' : x.loai === 'thithu' ? 'Thi thử' : x.loai === 'khotu' ? 'Kho từ' : '';
+  const mocChu = (x: NutLoTrinh) => x.loai === 'kiemtra' ? tx.kiemTraChang : x.loai === 'thithu' ? tx.thiThu : x.loai === 'khotu' ? tx.khoTu : '';
 
   return (
     <SectionShell
       code={code}
-      title="Lộ trình"
+      title={tx.loTrinh}
       icon={<Route className="text-ao-nhan" />}
       right={lt.tong > 0 ? (
         <div className="flex items-center gap-2.5">
           <ProgressRing value={lt.pct} size={44} label={`${lt.pct}`} />
-          <span className="text-sm text-text-muted">{lt.xong}/{lt.tong} {donVi.toLowerCase()}</span>
+          <span className="text-sm text-text-muted">{lt.xong}/{lt.tong} {donVi.toLowerCase()}{nt === 'en' && lt.tong !== 1 ? 's' : ''}</span>
         </div>
       ) : undefined}
     >
       <p className="mb-4 text-sm text-text-secondary">
-        <b className="text-text-primary">{KHOA_CHINH[code].ten}</b> — {KHOA_CHINH[code].capDo}. Lộ trình là chính các bài của khoá:
-        bấm một bài để vào học, tiến độ lấy từ bài bạn đã hoàn thành.
-      </p>
+        <b className="text-text-primary">{tenKhoaChinh(code, nt).ten}</b> {tx.loTrinhLa(tenKhoaChinh(code, nt).capDo)}</p>
 
       <div className={s.khoi}>
         {/* Cột 3D — chỉ máy tính rộng */}
@@ -153,8 +156,8 @@ function Than({ code, course }: { code: string; course: Course }) {
               <header className={s.changDau}>
                 <span className={s.changSo} aria-hidden>{ci + 1}</span>
                 <div className="min-w-0">
-                  <h2 id={`chang-${c.key}`} className={s.changTen}>{c.ten}</h2>
-                  {c.mota && <p className={s.changMo}>{c.mota}</p>}
+                  <h2 id={`chang-${c.key}`} className={s.changTen}>{chuChang(code, c, nt).ten}</h2>
+                  {c.mota && <p className={s.changMo}>{chuChang(code, c, nt).mota}</p>}
                 </div>
                 <span className={s.changTien}>{c.xong}/{c.nut.length}</span>
               </header>
@@ -181,14 +184,14 @@ function Than({ code, course }: { code: string; course: Course }) {
                         </span>
                         <span className={s.than}>
                           <span className={`${s.ten} ${!x.sanSang ? s.tenMo : ''}`}>
-                            <span className="sr-only">{donVi} {x.so}{x.xong ? ', đã xong' : x.hienTai ? ', đang học' : ''}: </span>
+                            <span className="sr-only">{donVi} {x.so}{x.xong ? tx.docDaXong : x.hienTai ? tx.docDangHoc : ''}: </span>
                             {x.title}
                           </span>
                           {(moc || x.nhan || !x.sanSang) && (
                             <span className={s.phuNhan}>
                               {moc && <span className={s.moc}>{x.loai === 'thithu' ? '🎯' : x.loai === 'kiemtra' ? '🚩' : '📚'} {moc}</span>}
-                              {x.nhan && <span className={`${s.moc} ${s.mocXam}`}>{x.nhan}</span>}
-                              {!x.sanSang && <span className={`${s.moc} ${s.mocXam}`}><Lock size={10} /> sắp có</span>}
+                              {x.nhan && <span className={`${s.moc} ${s.mocXam}`}>{chuNhan(x.nhan, nt)}</span>}
+                              {!x.sanSang && <span className={`${s.moc} ${s.mocXam}`}><Lock size={10} /> {tx.sapCoThuong}</span>}
                             </span>
                           )}
                         </span>
@@ -200,7 +203,7 @@ function Than({ code, course }: { code: string; course: Course }) {
               </ol>
             </motion.section>
           ))}
-          {!isAuthenticated && <p className={s.ghiChu}>Đăng nhập để tiến độ đồng bộ giữa các máy — chưa đăng nhập thì lưu trên trình duyệt này.</p>}
+          {!isAuthenticated && <p className={s.ghiChu}>{tx.dangNhapDongBo}</p>}
         </div>
       </div>
     </SectionShell>

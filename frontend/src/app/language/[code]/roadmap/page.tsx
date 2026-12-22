@@ -43,6 +43,8 @@ import { MascotRow } from '@/components/language/mascot/MascotScene';
 import { dailyMascot, mascotName } from '@/lib/mascotData';
 import { SectionShell, EmptyState, ProgressRing, useLangUser } from '@/components/language/primitives';
 import LoTrinhKhoa, { coLoTrinhKhoa } from '@/components/language/roadmap3d/LoTrinhKhoa';
+import { useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_LOP } from '@/app/language/chu/lop';
 
 const ICONS: Record<string, typeof Route> = {
   Type, BookOpen, GraduationCap, Headphones, MessagesSquare, Newspaper, HelpCircle, PenLine, Bot, Route,
@@ -66,16 +68,18 @@ type NodeStatus = 'done' | 'current' | 'todo';
 
 /** Today's coach welcomes the learner and nudges them to the next unit. */
 function RoadmapGreeting({ doneCount, total }: { doneCount: number; total: number }) {
+  const tx = useChu(CHU_LOP);
+  const nt = useTieng();
   // Rotates daily so the cast takes turns greeting the learner.
   const [id, setId] = useState(() => dailyMascot());
   useEffect(() => { setId(dailyMascot()); }, []);
-  const name = mascotName(id);
+  const name = mascotName(id, nt);
   const text =
     doneCount === 0
-      ? `Chào bạn, mình là ${name}! Bấm vào một chặng để xem các bài học bên trong nhé 🌟`
+      ? tx.loiChaoLt(name)
       : doneCount >= total
-        ? `Bạn đã đi hết lộ trình rồi — ${name} phục sát đất! 🏆`
-        : `${name} đây! Bạn đã xong ${doneCount}/${total} chặng — học tiếp chặng phát sáng nha 💪`;
+        ? tx.loiChaoHet(name)
+        : tx.loiChaoTiep(name, doneCount, total);
   return <MascotRow character={id} emotion={doneCount >= total ? 'cheer' : 'happy'} text={text} size={64} className="mb-4" />;
 }
 
@@ -88,6 +92,7 @@ export default function RoadmapPage() {
 }
 
 function RoadmapApi({ code }: { code: string }) {
+  const tx = useChu(CHU_LOP);
   const { isAuthenticated } = useLangUser();
   const [data, setData] = useState<Roadmap | null>(null);
   const [loading, setLoading] = useState(true);
@@ -123,7 +128,7 @@ function RoadmapApi({ code }: { code: string }) {
   );
 
   const toggleDone = useCallback(async (nodeId: number) => {
-    if (!isAuthenticated) { toast.info('Đăng nhập để lưu tiến độ lộ trình.'); return; }
+    if (!isAuthenticated) { toast.info(tx.dangNhapLt); return; }
     setToggling(true);
     // Optimistic.
     setDone((prev) => {
@@ -146,11 +151,11 @@ function RoadmapApi({ code }: { code: string }) {
         if (next.has(nodeId)) next.delete(nodeId); else next.add(nodeId);
         return next;
       });
-      toast.error('Không lưu được, thử lại sau.');
+      toast.error(tx.loiLuuSau);
     } finally {
       setToggling(false);
     }
-  }, [isAuthenticated]);
+  }, [isAuthenticated, tx]);
 
   const total = data?.total ?? 0;
   const doneCount = done.size;
@@ -159,13 +164,13 @@ function RoadmapApi({ code }: { code: string }) {
   return (
     <SectionShell
       code={code}
-      title="Lộ trình"
+      title={tx.loTrinh}
       icon={<Route className="text-ao-nhan" />}
       right={
         total > 0 ? (
           <div className="flex items-center gap-2.5">
             <ProgressRing value={pct} size={44} label={`${pct}`} />
-            <span className="text-sm text-text-muted">{doneCount}/{total} chặng</span>
+            <span className="text-sm text-text-muted">{tx.soChang(doneCount, total)}</span>
           </div>
         ) : undefined
       }
@@ -177,8 +182,8 @@ function RoadmapApi({ code }: { code: string }) {
       ) : !data || total === 0 ? (
         <EmptyState
           emoji="🗺️"
-          title="Chưa có lộ trình cho ngôn ngữ này"
-          hint="Quản trị viên có thể tạo hoặc seed lộ trình trong trang admin."
+          title={tx.chuaCoLt}
+          hint={tx.chuaCoLtMo}
         />
       ) : (
         <div className="space-y-2">
@@ -186,10 +191,10 @@ function RoadmapApi({ code }: { code: string }) {
 
           {/* Legend */}
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-text-muted">
-            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ao-dung/20 text-ao-dung"><Check size={11} /></span> Đã xong</span>
-            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ao-nhan/25 text-ao-nhan"><Play size={10} /></span> Nên học tiếp</span>
-            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)]"><Circle size={8} className="text-text-muted" /></span> Chưa học</span>
-            <span className="inline-flex items-center gap-1.5"><span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">nhánh</span> Kỹ năng bổ trợ (thứ tự linh hoạt)</span>
+            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ao-dung/20 text-ao-dung"><Check size={11} /></span> {tx.daXong}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ao-nhan/25 text-ao-nhan"><Play size={10} /></span> {tx.nenHocTiep}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)]"><Circle size={8} className="text-text-muted" /></span> {tx.chuaHoc}</span>
+            <span className="inline-flex items-center gap-1.5"><span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">{tx.nhanh}</span> {tx.kyNangBoTro}</span>
           </div>
 
           {data.stages.map((stage, si) => {
@@ -199,7 +204,7 @@ function RoadmapApi({ code }: { code: string }) {
                 {/* Stage header */}
                 <div className="mb-4 flex items-center justify-center">
                   <span className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/10 px-4 py-1.5 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/25">
-                    <span className="text-xs opacity-70">Chặng {stage.stage + 1}</span>
+                    <span className="text-xs opacity-70">{tx.changSo(stage.stage + 1)}</span>
                     {stage.stageLabel}
                     <span className="text-xs font-normal text-text-muted">{stageDone}/{stage.nodes.length}</span>
                   </span>
@@ -248,13 +253,12 @@ function RoadmapApi({ code }: { code: string }) {
                                   <span className="rounded-full bg-ao-nhan/10 px-1.5 py-0.5 text-[10px] font-semibold text-ao-nhan ring-1 ring-ao-nhan/25">{n.level}</span>
                                 )}
                                 {isBranch && (
-                                  <span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">nhánh</span>
+                                  <span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">{tx.nhanh}</span>
                                 )}
                               </div>
                               <h3 className="mt-1.5 font-heading text-sm font-semibold text-text-primary">{n.title}</h3>
                               {n.subtitle && <p className="mt-0.5 text-xs text-text-muted">{n.subtitle}</p>}
-                              <span className={`mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-text-secondary ${left ? 'sm:flex-row-reverse' : ''}`}>
-                                Xem chi tiết <ArrowRight size={12} className="transition group-hover:translate-x-0.5" />
+                              <span className={`mt-2 inline-flex items-center gap-1 text-[11px] font-medium text-text-secondary ${left ? 'sm:flex-row-reverse' : ''}`}>{tx.xemChiTiet}{' '}<ArrowRight size={12} className="transition group-hover:translate-x-0.5" />
                               </span>
                             </button>
                           </div>
@@ -303,6 +307,7 @@ function NodeDrawer({
   onToggleDone: () => void;
   onClose: () => void;
 }) {
+  const tx = useChu(CHU_LOP);
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
   useEffect(() => {
@@ -364,15 +369,15 @@ function NodeDrawer({
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
               {node.level && <span className="rounded-full bg-ao-nhan/10 px-1.5 py-0.5 text-[10px] font-semibold text-ao-nhan ring-1 ring-ao-nhan/25">{node.level}</span>}
-              {node.kind === 'alternative' && <span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">nhánh</span>}
-              {isDone && <span className="inline-flex items-center gap-1 rounded-full bg-ao-dung/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-dung"><Check size={10} /> đã xong</span>}
+              {node.kind === 'alternative' && <span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">{tx.nhanh}</span>}
+              {isDone && <span className="inline-flex items-center gap-1 rounded-full bg-ao-dung/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-dung"><Check size={10} /> {tx.daXongThuong}</span>}
             </div>
             <p className="truncate font-heading text-base font-semibold text-text-primary">{node.title}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            aria-label="Đóng"
+            aria-label={tx.dong}
             className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-text-primary"
           >
             <X size={18} />
@@ -384,20 +389,16 @@ function NodeDrawer({
           {node.description ? (
             <p className="whitespace-pre-wrap text-sm leading-relaxed text-text-secondary">{node.description}</p>
           ) : (
-            <p className="text-sm text-text-muted">Chưa có phần giới thiệu cho chặng này.</p>
+            <p className="text-sm text-text-muted">{tx.chuaCoGioiThieu}</p>
           )}
 
           {wantsLessons && (
             <div className="mt-4">
-              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">
-                Bài học trong chặng này {lessons ? `(${lessons.length})` : ''}
-              </h4>
+              <h4 className="mb-2 text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.baiTrongChang(lessons ? `(${lessons.length})` : '')}</h4>
               {lessons === null ? (
                 <div className="flex justify-center py-4"><Loader2 size={18} className="animate-spin text-ao-nhan" /></div>
               ) : lessons.length === 0 ? (
-                <p className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm text-text-muted ring-1 ring-[var(--border-color)]">
-                  Nội dung cấp {node.level} đang được bổ sung — quay lại sau nhé.
-                </p>
+                <p className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm text-text-muted ring-1 ring-[var(--border-color)]">{tx.capDangBoSung(node.level ?? '')}</p>
               ) : (
                 <ul className="space-y-1.5">
                   {lessons.map((c) => {
@@ -414,7 +415,7 @@ function NodeDrawer({
                           <span className="min-w-0 flex-1 truncate font-medium text-text-primary">
                             {c.name.includes('·') ? c.name.slice(c.name.lastIndexOf('·') + 1).trim() : c.name}
                           </span>
-                          <span className="shrink-0 text-xs text-text-muted">{c.wordCount ?? c._count?.words ?? 0} từ</span>
+                          <span className="shrink-0 text-xs text-text-muted">{tx.soTu(c.wordCount ?? c._count?.words ?? 0)}</span>
                           <ArrowRight size={14} className="shrink-0 text-text-muted" />
                         </Link>
                       </li>
@@ -435,14 +436,13 @@ function NodeDrawer({
                 rel="noopener noreferrer"
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ao-nhan px-4 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90"
               >
-                <Sparkles size={16} /> Học ngay
-              </a>
+                <Sparkles size={16} /> {tx.hocNgay}</a>
             ) : (
               <Link
                 href={href}
                 className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ao-nhan px-4 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90"
               >
-                <Sparkles size={16} /> Học ngay <ArrowRight size={15} />
+                <Sparkles size={16} /> {tx.hocNgay}{' '}<ArrowRight size={15} />
               </Link>
             )
           )}
@@ -451,8 +451,7 @@ function NodeDrawer({
               href={`/language/${code}/practice`}
               className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ao-dung/15 px-4 py-2.5 text-sm font-semibold text-ao-dung ring-1 ring-ao-dung/30 transition hover:bg-ao-dung/25"
             >
-              <Dumbbell size={16} /> Luyện tập
-            </Link>
+              <Dumbbell size={16} /> {tx.luyenTap}</Link>
           )}
           <button
             type="button"
@@ -465,11 +464,11 @@ function NodeDrawer({
             }`}
           >
             {toggling ? <Loader2 size={15} className="animate-spin" /> : isDone ? <Check size={15} /> : <Circle size={15} />}
-            {isDone ? 'Đã xong' : 'Đánh dấu xong'}
+            {isDone ? tx.daXong : tx.danhDauXong}
           </button>
         </div>
         {!isAuthenticated && (
-          <p className="px-4 pb-3 text-center text-[11px] text-text-muted">Đăng nhập để lưu tiến độ lộ trình.</p>
+          <p className="px-4 pb-3 text-center text-[11px] text-text-muted">{tx.dangNhapLt}</p>
         )}
       </motion.div>
     </motion.div>,

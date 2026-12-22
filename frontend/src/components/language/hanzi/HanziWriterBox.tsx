@@ -13,6 +13,8 @@
 import { useCallback, useEffect, useImperativeHandle, useRef, useState, forwardRef } from 'react';
 import type { CharacterJson } from 'hanzi-writer';
 import { api } from '@/lib/api';
+import { useChu, useMoiNhat } from '@/app/language/chu/chung';
+import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export type WriterMode = 'animate' | 'trace' | 'quiz';
 
@@ -59,7 +61,7 @@ const dataCache = new Map<string, CharacterJson>();
 
 /** Fetch one character's geometry from OUR backend. The library's default
  *  loader points at a CDN the CSP would refuse. */
-async function loadChar(c: string, lang: 'ja' | 'zh', onError?: (m: string) => void): Promise<CharacterJson> {
+async function loadChar(c: string, lang: 'ja' | 'zh', thieu?: (c: string) => void): Promise<CharacterJson> {
   const key = `${lang}:${c}`;
   const hit = dataCache.get(key);
   if (hit) return hit;
@@ -69,7 +71,7 @@ async function loadChar(c: string, lang: 'ja' | 'zh', onError?: (m: string) => v
     dataCache.set(key, data);
     return data;
   } catch (e) {
-    onError?.(`Chưa có dữ liệu nét cho chữ "${c}".`);
+    thieu?.(c);
     throw e;
   }
 }
@@ -78,6 +80,8 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
   { char, lang = 'ja', size = 260, mode, showOutline = true, showGrid = true, onQuizComplete, onStrokeWrong, onStrokeRight, onReady, onError, loadData, kieu, tuChay = true },
   ref,
 ) {
+  const tx = useChu(CHU_CHU_CAI);
+  const txMoi = useMoiNhat(tx);
   const holder = useRef<HTMLDivElement | null>(null);
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const writer = useRef<any>(null);
@@ -93,7 +97,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
     let created: unknown = null;
     setLoading(true);
     const nap = (c: string, onErr?: (m: string) => void) =>
-      cbs.current.loadData ? cbs.current.loadData(c) : loadChar(c, lang, onErr);
+      cbs.current.loadData ? cbs.current.loadData(c) : loadChar(c, lang, onErr && ((ch) => onErr(txMoi.current.chuaCoNet(ch))));
 
     (async () => {
       try {
@@ -132,7 +136,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
 
         if (alive) setLoading(false);
       } catch {
-        if (alive) { setLoading(false); cbs.current.onError?.('Không tải được bộ vẽ chữ.'); }
+        if (alive) { setLoading(false); cbs.current.onError?.(txMoi.current.loiBoVe); }
       }
     })();
 
@@ -142,7 +146,7 @@ export const HanziWriterBox = forwardRef<HanziWriterHandle, Props>(function Hanz
       try { (created as { cancelQuiz?: () => void } | null)?.cancelQuiz?.(); } catch { /* not quizzing */ }
       writer.current = null;
     };
-  }, [char, lang, size, showOutline, kieu]);
+  }, [char, lang, size, showOutline, kieu, txMoi]);
 
   const animate = useCallback(() => {
     writer.current?.animateCharacter?.();

@@ -20,6 +20,10 @@ import { languageApi, notebookApi, type PronunciationResult } from '@/lib/langua
 import { SpeakerButton, ProgressRing } from '@/components/language/primitives';
 import { useSpeech } from '@/hooks/useSpeech';
 import type { VocabLang } from '@/lib/notesTts';
+import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { CHU_TU_VUNG } from '@/app/language/chu/tuVung';
+
+type Tx = (typeof CHU_TU_VUNG)['vi'];
 
 function speakLang(code: string): VocabLang | undefined {
   const c = (code || '').toLowerCase();
@@ -29,11 +33,11 @@ function speakLang(code: string): VocabLang | undefined {
   return undefined;
 }
 
-const VERDICT: Record<PronunciationResult['verdict'], { label: string; ring: string; text: string }> = {
-  good: { label: 'Tốt', ring: 'text-ao-dung', text: 'text-ao-dung' },
-  ok: { label: 'Khá', ring: 'text-ao-phu', text: 'text-ao-phu' },
-  poor: { label: 'Cần luyện thêm', ring: 'text-ao-cam', text: 'text-ao-cam' },
-};
+const VERDICT = (tx: Tx): Record<PronunciationResult['verdict'], { label: string; ring: string; text: string }> => ({
+  good: { label: tx.tot, ring: 'text-ao-dung', text: 'text-ao-dung' },
+  ok: { label: tx.kha, ring: 'text-ao-phu', text: 'text-ao-phu' },
+  poor: { label: tx.canLuyen, ring: 'text-ao-cam', text: 'text-ao-cam' },
+});
 
 export function PronunciationTrainer({
   target,
@@ -48,6 +52,8 @@ export function PronunciationTrainer({
   title: string;
   onClose: () => void;
 }) {
+  const tx = useChu(CHU_TU_VUNG);
+  const nt = useTieng();
   const { startRecording, stopRecording, recording, recordSupported } = useSpeech();
   const [mounted, setMounted] = useState(false);
   const [scoring, setScoring] = useState(false);
@@ -63,18 +69,18 @@ export function PronunciationTrainer({
   const saveToNotebook = async (r: PronunciationResult) => {
     if (saved) return;
     const body = [
-      `**Mục tiêu:** ${r.target}${reading ? ` (${reading})` : ''}`,
-      r.heard ? `**Máy nghe được:** ${r.heard}` : '',
-      `**Điểm:** ${r.score}/100 (${r.verdict})`,
+      tx.mdMucTieu(r.target, reading ? ` (${reading})` : ''),
+      r.heard ? tx.mdNgheDuoc(r.heard) : '',
+      tx.mdDiem(r.score, r.verdict),
       r.feedback ? `\n${r.feedback}` : '',
-      r.tips.length ? `\n### Mẹo\n${r.tips.map((t) => `- ${t}`).join('\n')}` : '',
+      r.tips.length ? tx.mdMeoDs(r.tips.map((t) => `- ${t}`).join('\n')) : '',
     ].filter(Boolean).join('\n\n');
     try {
       await notebookApi.save({ code: languageCode, title, kind: 'pronunciation', reading: reading ?? undefined, body });
       setSaved(true);
-      toast.success('Đã lưu vào sổ tay');
+      toast.success(tx.daLuuSoTay);
     } catch (e: unknown) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không lưu được.');
+      toast.error(loiMayChu(e, nt, tx.loiLuu));
     }
   };
 
@@ -100,7 +106,7 @@ export function PronunciationTrainer({
     if (recordedUrlRef.current) { URL.revokeObjectURL(recordedUrlRef.current); recordedUrlRef.current = null; setRecordedUrl(null); }
     void startRecording(async (blob) => {
       if (autoStopTimer.current) { clearTimeout(autoStopTimer.current); autoStopTimer.current = null; }
-      if (!blob) { setError('Không ghi âm được — micro bị chặn hoặc không khả dụng.'); return; }
+      if (!blob) { setError(tx.loiMicro); return; }
       const url = URL.createObjectURL(blob);
       recordedUrlRef.current = url;
       setRecordedUrl(url);
@@ -110,8 +116,7 @@ export function PronunciationTrainer({
         setResult(r.data.data ?? null);
       } catch (e: unknown) {
         const msg =
-          (e as { response?: { data?: { message?: string } } })?.response?.data?.message ||
-          'Không chấm được, vui lòng thử lại.';
+          loiMayChu(e, nt, tx.loiCham);
         setError(msg);
       } finally {
         setScoring(false);
@@ -119,7 +124,7 @@ export function PronunciationTrainer({
     });
     // Safety cap so a forgotten recording doesn't run forever / upload huge audio.
     autoStopTimer.current = setTimeout(() => stopRecording(), 12_000);
-  }, [recording, startRecording, stopRecording, languageCode, target, reading]);
+  }, [recording, startRecording, stopRecording, languageCode, target, reading, nt, tx]);
 
   const replay = useCallback(() => {
     if (!recordedUrl) return;
@@ -129,7 +134,7 @@ export function PronunciationTrainer({
 
   if (!mounted) return null;
 
-  const v = result ? VERDICT[result.verdict] : null;
+  const v = result ? VERDICT(tx)[result.verdict] : null;
 
   return createPortal(
     <AnimatePresence>
@@ -150,7 +155,7 @@ export function PronunciationTrainer({
           onClick={(e) => e.stopPropagation()}
           role="dialog"
           aria-modal="true"
-          aria-label="Luyện phát âm"
+          aria-label={tx.luyenPhatAm}
           className="card flex max-h-[88vh] w-full max-w-md flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl"
         >
           {/* Header */}
@@ -159,13 +164,13 @@ export function PronunciationTrainer({
               <Mic size={17} />
             </span>
             <div className="min-w-0 flex-1">
-              <p className="text-[11px] font-medium uppercase tracking-wide text-ao-nhan">Luyện phát âm</p>
+              <p className="text-[11px] font-medium uppercase tracking-wide text-ao-nhan">{tx.luyenPhatAm}</p>
               <p className="truncate font-heading text-base font-semibold text-text-primary">{title}</p>
             </div>
             <button
               type="button"
               onClick={onClose}
-              aria-label="Đóng"
+              aria-label={tx.dong}
               className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-text-primary"
             >
               <X size={18} />
@@ -186,7 +191,7 @@ export function PronunciationTrainer({
             {!recordSupported ? (
               <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
                 <AlertTriangle size={18} className="mt-0.5 shrink-0" />
-                <p className="text-sm">Trình duyệt không hỗ trợ ghi âm. Hãy thử trên Chrome/Safari mới.</p>
+                <p className="text-sm">{tx.khongHoTroGhi}</p>
               </div>
             ) : (
               <>
@@ -201,19 +206,18 @@ export function PronunciationTrainer({
                         ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
                         : 'bg-ao-nhan/15 text-ao-nhan ring-ao-nhan/40 hover:bg-ao-nhan/25'
                     }`}
-                    aria-label={recording ? 'Dừng ghi' : 'Bắt đầu đọc'}
+                    aria-label={recording ? tx.dungGhi : tx.batDauDoc}
                   >
                     {recording ? <Square size={26} /> : <Mic size={28} />}
                   </button>
                   <p className="text-xs text-text-muted">
-                    {scoring ? 'Đang chấm…' : recording ? 'Đang nghe… bấm để dừng' : 'Bấm micro rồi đọc to'}
+                    {scoring ? tx.dangCham : recording ? tx.dangNgheDung : tx.bamMicDoc}
                   </p>
                 </div>
 
                 {scoring && (
                   <div className="mt-4 flex items-center justify-center gap-2 text-sm text-text-muted">
-                    <Loader2 size={18} className="animate-spin text-ao-nhan" /> Đang phân tích phát âm…
-                  </div>
+                    <Loader2 size={18} className="animate-spin text-ao-nhan" /> {tx.dangPhanTich}</div>
                 )}
 
                 {error && !scoring && (
@@ -232,8 +236,7 @@ export function PronunciationTrainer({
                       <div className="min-w-0 flex-1">
                         <p className={`text-sm font-semibold ${v.text}`}>{v.label}</p>
                         {result.heard && (
-                          <p className="mt-0.5 break-words text-xs text-text-muted">
-                            Máy nghe được: <span className="text-text-secondary">{result.heard}</span>
+                          <p className="mt-0.5 break-words text-xs text-text-muted">{tx.mayNghe}{' '}<span className="text-text-secondary">{result.heard}</span>
                           </p>
                         )}
                         {recordedUrl && (
@@ -242,8 +245,7 @@ export function PronunciationTrainer({
                             onClick={replay}
                             className="mt-1 inline-flex items-center gap-1 text-xs font-medium text-ao-nhan hover:underline"
                           >
-                            <Play size={12} /> Nghe lại bản ghi
-                          </button>
+                            <Play size={12} /> {tx.ngheLaiGhi}</button>
                         )}
                       </div>
                     </div>
@@ -267,15 +269,14 @@ export function PronunciationTrainer({
                         onClick={toggleRecord}
                         className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-nhan hover:ring-ao-nhan/40"
                       >
-                        <RotateCcw size={15} /> Thử lại
-                      </button>
+                        <RotateCcw size={15} /> {tx.thuLai}</button>
                       <button
                         type="button"
                         onClick={() => saveToNotebook(result)}
                         disabled={saved}
                         className={`inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'}`}
                       >
-                        {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu' : 'Lưu vào sổ tay'}
+                        {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuu : tx.luuSoTay}
                       </button>
                     </div>
                   </div>
@@ -295,6 +296,7 @@ export function PronunciationTrainer({
  * the trainer (managed by the parent via `onOpen`).
  */
 export function PronounceButton({ isPro, onOpen, className = '' }: { isPro: boolean; onOpen: () => void; className?: string }) {
+  const tx = useChu(CHU_TU_VUNG);
   return (
     <button
       type="button"
@@ -302,13 +304,13 @@ export function PronounceButton({ isPro, onOpen, className = '' }: { isPro: bool
         e.stopPropagation();
         onOpen();
       }}
-      title="Luyện phát âm"
+      title={tx.luyenPhatAm}
       /* Primary: filled. Speaking the word is the main thing to DO with a
          vocabulary card, so it must not look like a peer of the AI button. */
       className={`inline-flex items-center gap-1.5 rounded-full bg-ao-phu px-3.5 py-1.5 text-xs font-bold text-ao-tren shadow-sm transition hover:opacity-90 ${className}`}
     >
       <Mic size={14} />
-      <span>Luyện đọc</span>
+      <span>{tx.luyenDoc}</span>
       {!isPro && (
         <span className="rounded-full bg-white/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none tracking-wide">
           Pro

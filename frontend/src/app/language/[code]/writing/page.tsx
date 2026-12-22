@@ -13,6 +13,12 @@ import { SectionShell, ProgressRing, SpeakerButton } from '@/components/language
 import { usePro } from '@/hooks/usePro';
 import type { VocabLang } from '@/lib/notesTts';
 import { EN_WRITING_LESSONS, type WritingLesson } from '@/data/enWritingPrompts';
+import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { tenNoiDung } from '@/app/language/chu/tenNoiDung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_VIET } from '@/app/language/chu/viet';
+
+type Tx = (typeof CHU_VIET)['vi'];
 
 function speakLang(code: string): VocabLang | undefined {
   const c = (code || '').toLowerCase();
@@ -22,16 +28,18 @@ function speakLang(code: string): VocabLang | undefined {
   return undefined;
 }
 
-const VERDICT: Record<WritingFeedback['verdict'], { label: string; cls: string }> = {
-  good: { label: 'Tốt', cls: 'text-ao-dung' },
-  ok: { label: 'Khá', cls: 'text-ao-phu' },
-  poor: { label: 'Cần cải thiện', cls: 'text-ao-cam' },
-};
+const VERDICT = (tx: Tx): Record<WritingFeedback['verdict'], { label: string; cls: string }> => ({
+  good: { label: tx.tot, cls: 'text-ao-dung' },
+  ok: { label: tx.kha, cls: 'text-ao-phu' },
+  poor: { label: tx.canCaiThien, cls: 'text-ao-cam' },
+});
 
 // ─── Kho bài viết có hướng dẫn (chỉ EN) ───────────────────────────
 const LEVELS = ['A1', 'A2', 'B1', 'B2'] as const;
 
 function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
+  const tx = useChu(CHU_VIET);
+  const nt = useTieng();
   const [level, setLevel] = useState<'all' | (typeof LEVELS)[number]>('all');
   const [openIdx, setOpenIdx] = useState<number | null>(null);
   const [showModel, setShowModel] = useState<Record<number, boolean>>({});
@@ -45,11 +53,9 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
     <div className="rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
       <div className="mb-1 flex items-center gap-2">
         <BookOpen size={18} className="text-ao-dung" />
-        <h2 className="font-heading text-base font-bold text-text-primary">Đề luyện viết có hướng dẫn</h2>
+        <h2 className="font-heading text-base font-bold text-text-primary">{tx.deCoHuongDan}</h2>
       </div>
-      <p className="mb-3 text-xs text-text-muted">
-        Chọn một đề, xem dàn ý &amp; mẫu câu, bấm <b>Dùng đề này</b> rồi viết bên dưới — AI sẽ chấm. Bí thì mở <b>bài mẫu</b> để tham khảo.
-      </p>
+      <p className="mb-3 text-xs text-text-muted">{tx.deMo1}{' '}<b>{tx.dungDeNay}</b> {tx.deMo2}{' '}<b>{tx.baiMauThuong}</b> {tx.deMo3}</p>
 
       <div className="mb-3 flex flex-wrap gap-1.5">
         {(['all', ...LEVELS] as const).map((lv) => (
@@ -63,7 +69,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                 : 'bg-[var(--bg-primary)] text-text-muted ring-[var(--border-color)] hover:text-text-secondary'
             }`}
           >
-            {lv === 'all' ? 'Tất cả' : lv}
+            {lv === 'all' ? tx.tatCa : lv}
           </button>
         ))}
       </div>
@@ -79,7 +85,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                 className="flex w-full items-center gap-2 px-3 py-2.5 text-left"
               >
                 <span className="rounded-full bg-ao-dung/15 px-2 py-0.5 text-[10px] font-bold text-ao-dung ring-1 ring-ao-dung/30">{l.level}</span>
-                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text-primary">{l.title}</span>
+                <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text-primary">{tenNoiDung(l.title, nt)}</span>
                 <ChevronDown size={16} className={`shrink-0 text-text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
               </button>
 
@@ -90,7 +96,8 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                   </p>
 
                   <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Gợi ý / Dàn ý</p>
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.goiYDanY}</p>
+                    <GhiChuTiengViet chu={l.guide.join(' ')} className="mb-1 text-xs text-text-muted" />
                     <ul className="space-y-1">
                       {l.guide.map((g, gi) => (
                         <li key={gi} className="flex gap-1.5 text-text-secondary">
@@ -102,7 +109,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                   </div>
 
                   <div>
-                    <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Mẫu câu hữu ích</p>
+                    <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.mauCau}</p>
                     <div className="flex flex-wrap gap-1.5">
                       {l.phrases.map((p, pi) => (
                         <span key={pi} className="rounded-md bg-ao-phu/10 px-2 py-0.5 text-xs text-ao-phu ring-1 ring-ao-phu/25">{p}</span>
@@ -115,21 +122,20 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                       type="button"
                       onClick={() => onUse(l)}
                       className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-3 py-1.5 text-xs font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25"
-                    >
-                      Dùng đề này <ArrowRight size={14} />
+                    >{tx.dungDeNay}{' '}<ArrowRight size={14} />
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowModel((s) => ({ ...s, [i]: !s[i] }))}
                       className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-dung hover:ring-ao-dung/40"
                     >
-                      <Eye size={14} /> {showModel[i] ? 'Ẩn bài mẫu' : 'Xem bài mẫu'}
+                      <Eye size={14} /> {showModel[i] ? tx.anBaiMau : tx.xemBaiMau}
                     </button>
                   </div>
 
                   {showModel[i] && (
                     <div className="rounded-lg bg-ao-dung/10 p-2.5 ring-1 ring-ao-dung/30">
-                      <p className="mb-1 text-xs font-semibold text-ao-dung">Bài mẫu (tham khảo — đừng chép y nguyên)</p>
+                      <p className="mb-1 text-xs font-semibold text-ao-dung">{tx.baiMauLuuY}</p>
                       <p className="whitespace-pre-wrap text-sm text-text-primary">{l.model}</p>
                     </div>
                   )}
@@ -144,6 +150,8 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
 }
 
 export default function WritingPage() {
+  const tx = useChu(CHU_VIET);
+  const nt = useTieng();
   const code = String(useParams().code);
   const router = useRouter();
   const { isPro } = usePro();
@@ -168,24 +176,24 @@ export default function WritingPage() {
       textRef.current?.focus();
     }, 60);
   };
-  const v = result ? VERDICT[result.verdict] : null;
+  const v = result ? VERDICT(tx)[result.verdict] : null;
 
   const saveToNotebook = async () => {
     if (!result || saved) return;
     const body = [
-      prompt.trim() ? `**Đề bài:** ${prompt.trim()}` : '',
-      `### Bài viết của bạn\n${text.trim()}`,
-      `**Điểm:** ${result.score}/100${result.level ? ` · ${result.level}` : ''} (${result.verdict})`,
+      prompt.trim() ? tx.mdDeBai(prompt.trim()) : '',
+      tx.mdBaiViet(text.trim()),
+      tx.mdDiem(result.score, result.level ? ` · ${result.level}` : '', result.verdict),
       result.feedback ? `\n${result.feedback}` : '',
-      result.corrections.length ? `### Lỗi & gợi ý\n${result.corrections.map((c) => `- ${c.original ? `~~${c.original}~~ → ` : ''}${c.suggestion}${c.note ? ` (${c.note})` : ''}`).join('\n')}` : '',
-      result.corrected ? `### Bản viết lại\n${result.corrected}` : '',
+      result.corrections.length ? tx.mdLoi(result.corrections.map((c) => `- ${c.original ? `~~${c.original}~~ → ` : ''}${c.suggestion}${c.note ? ` (${c.note})` : ''}`).join('\n')) : '',
+      result.corrected ? tx.mdVietLai(result.corrected) : '',
     ].filter(Boolean).join('\n\n');
     try {
-      await notebookApi.save({ code, title: prompt.trim() || 'Bài viết', kind: 'writing', body });
+      await notebookApi.save({ code, title: prompt.trim() || tx.baiViet, kind: 'writing', body });
       setSaved(true);
-      toast.success('Đã lưu vào sổ tay');
+      toast.success(tx.daLuuSoTay);
     } catch (e: unknown) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không lưu được.');
+      toast.error(loiMayChu(e, nt, tx.loiLuu));
     }
   };
 
@@ -199,7 +207,7 @@ export default function WritingPage() {
       const r = await languageApi.gradeWriting({ languageCode: code, text, prompt: prompt.trim() || undefined });
       setResult(r.data.data ?? null);
     } catch (e: unknown) {
-      const msg = (e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không chấm được, thử lại sau.';
+      const msg = loiMayChu(e, nt, tx.loiCham);
       setError(msg);
     } finally {
       setLoading(false);
@@ -207,31 +215,29 @@ export default function WritingPage() {
   };
 
   return (
-    <SectionShell code={code} title="Luyện viết" icon={<PenLine className="text-ao-dung" />}>
+    <SectionShell code={code} title={tx.luyenViet} icon={<PenLine className="text-ao-dung" />}>
       <div className="mx-auto max-w-2xl space-y-4">
-        <p className="text-sm text-text-muted">
-          Viết một đoạn văn — AI sẽ chấm điểm, chỉ lỗi cụ thể và gợi ý bản viết lại. Có thể nhập đề bài (tùy chọn).
-        </p>
+        <p className="text-sm text-text-muted">{tx.luyenVietMo}</p>
 
         {code === 'en' && <WritingPromptBank onUse={useLesson} />}
 
         <input
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
-          placeholder="Prompt (optional) — e.g. Introduce yourself"
+          placeholder={tx.nhapDe}
           className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
         />
         <textarea
           ref={textRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Write your essay here…"
+          placeholder={tx.vietBai}
           rows={7}
           className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
         />
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-text-muted">{text.trim().length} ký tự</span>
+          <span className="text-xs text-text-muted">{tx.soKyTu(text.trim().length)}</span>
           <button
             type="button"
             onClick={grade}
@@ -239,7 +245,7 @@ export default function WritingPage() {
             className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-4 py-2 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25 disabled:opacity-50"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-            {loading ? 'Đang chấm…' : 'Chấm bài'}
+            {loading ? tx.dangCham : tx.chamBai}
             {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
           </button>
         </div>
@@ -270,7 +276,8 @@ export default function WritingPage() {
 
             {result.corrections.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">Lỗi & gợi ý</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.loiGoiY}</h3>
+                <GhiChuTiengViet chu={result.corrections.map((c) => c.note ?? '').join(' ')} className="text-xs text-text-muted" />
                 <ul className="space-y-2">
                   {result.corrections.map((c, i) => (
                     <li key={i} className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
@@ -289,7 +296,7 @@ export default function WritingPage() {
             {result.corrected && (
               <div className="rounded-xl bg-ao-dung/10 p-3 ring-1 ring-ao-dung/30">
                 <div className="mb-1 flex items-center gap-2">
-                  <span className="text-xs font-semibold text-ao-dung">Bản viết lại</span>
+                  <span className="text-xs font-semibold text-ao-dung">{tx.banVietLai}</span>
                   <SpeakerButton text={result.corrected} forceLang={forceLang} size={15} className="h-6 w-6" rate={0.9} />
                 </div>
                 <p className="whitespace-pre-wrap text-sm text-text-primary">{result.corrected}</p>
@@ -302,7 +309,7 @@ export default function WritingPage() {
               disabled={saved}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'}`}
             >
-              {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
+              {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuuSoTay : tx.luuSoTay}
             </button>
           </div>
         )}

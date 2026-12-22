@@ -11,6 +11,7 @@
 import api from '@/lib/api';
 import type { CauQuizNguPhap, TomTatNguPhap } from './hocTuVung';
 import type { NnCTL } from './soTu';
+import { loiMayChu, type Tieng } from '@/app/language/chu/so';
 
 const lay = async <T,>(duong: string, params?: Record<string, string | number>): Promise<T> =>
   (await api.get(duong, { params })).data.data as T;
@@ -138,11 +139,11 @@ export const apiTuDien = {
 export const nnTuCode = (code: string): NnCTL | null => (code === 'en' || code === 'ja' || code === 'zh' ? code : null);
 
 /** Thông điệp lỗi gọn cho người học. */
-export function loiMang(e: unknown): string {
-  const r = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-  if (r?.status === 404) return 'Không tìm thấy nội dung này.';
-  if (r?.status === 429) return r.data?.message ?? 'Thao tác hơi nhanh, chờ một chút nhé.';
-  return r?.data?.message ?? 'Chưa tải được — kiểm tra mạng rồi thử lại.';
+export function loiMang(e: unknown, nn: Tieng = 'vi'): string {
+  const en = nn === 'en', ma = (e as { response?: { status?: number } })?.response?.status;
+  if (ma === 404) return en ? 'We could not find this content.' : 'Không tìm thấy nội dung này.';
+  if (ma === 429) return en ? 'That was a little fast. Please wait a moment.' : loiMayChu(e, nn, 'Thao tác hơi nhanh, chờ một chút nhé.');
+  return loiMayChu(e, nn, en ? 'Could not load. Check your connection and try again.' : 'Chưa tải được — kiểm tra mạng rồi thử lại.');
 }
 
 // ─── ⭐ Cầu Hán Việt (công khai — `src/routes/ctlanguage.hanViet.routes.ts`, 29/11/2026) ─────────────────────────────

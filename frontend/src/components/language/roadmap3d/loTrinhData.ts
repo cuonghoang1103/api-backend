@@ -55,6 +55,35 @@ export const CHANG_THEO_MA: Record<string, ChangDef[]> = {
   ],
 };
 
+/** Tên và mô tả chặng bằng tiếng Anh, theo mã ngôn ngữ + khoá chặng. */
+const CHANG_EN: Record<string, Record<string, { ten: string; mota: string }>> = {
+  ja: {
+    sach: { ten: 'Class textbook', mota: 'できる日本語 Lessons 0–15, matching JPD113 · JPD123' },
+    n4: { ten: 'JLPT N4', mota: 'Lessons 16–25: potential, volitional, giving and receiving, passive, causative, basic honorifics' },
+    n3: { ten: 'JLPT N3', mota: 'Lessons 26–40: intermediate grammar, exam-style reading and listening' },
+    n2: { ten: 'JLPT N2', mota: 'Lessons 41–55: N2 grammar, commentary, work email, full mock tests' },
+    khotu: { ten: 'Word bank', mota: 'Words by topic, for extra review after the roadmap' },
+  },
+  zh: {
+    pinyin: { ten: 'Pinyin & tones', mota: 'Lesson 0: sounds, the 4 tones, basic strokes' },
+    hsk1: { ten: 'HSK 1', mota: 'Lessons 1–20: 150 words, 20 conversation topics, HSK 1 mock test' },
+    hsk2: { ten: 'HSK 2', mota: 'Lessons 21–40' },
+    hsk3: { ten: 'HSK 3+', mota: 'From Lesson 41' },
+  },
+  en: {
+    nen: { ten: 'Foundation', mota: 'Days 1–5: core grammar, vocabulary by topic, Listening Parts 1–2' },
+    but: { ten: 'Breakthrough', mota: 'Days 6–10: reading question types, Writing Task 1, Speaking Parts 1–2' },
+    dich: { ten: 'Final stretch', mota: 'Days 11–15: essays, Listening Parts 3–4, mock test room' },
+  },
+};
+/** Tên và mô tả chặng để hiện, theo ngôn ngữ giao diện. */
+export const chuChang = (code: string, c: ChangDef, nn: 'vi' | 'en') => (nn === 'en' ? CHANG_EN[code]?.[c.key] : undefined) ?? { ten: c.ten, mota: c.mota };
+const DON_VI_EN: Record<string, string> = { Bài: 'Lesson', Ngày: 'Day' };
+/** Đơn vị của khoá ("Bài", "Ngày") để hiện. */
+export const donViHien = (donVi: string, nn: 'vi' | 'en') => (nn === 'en' ? DON_VI_EN[donVi] ?? donVi : donVi);
+/** "JPD113 · Bài 1–3" ⇒ "JPD113 · Lessons 1–3". */
+export const chuNhan = (s: string, nn: 'vi' | 'en') => (nn === 'en' ? s.replace(/Bài (?=\d+–)/, 'Lessons ') : s);
+
 export type NutLoTrinh = {
   /** `Day.n` — tham số `?buoi=` khi mở bài. */
   n: number;
@@ -117,10 +146,17 @@ export function dungLoTrinh(code: string, course: Course, done: string[]): LoTri
 }
 
 /** Lời Bíp nói trên trang lộ trình theo tiến độ. */
-export function loiBip(lt: LoTrinh, donVi: string): string {
+export function loiBip(lt: LoTrinh, donVi: string, nn: 'vi' | 'en' = 'vi'): string {
+  const ht = lt.hienTai;
+  if (nn === 'en') {
+    const dv = donVi.toLowerCase();
+    if (!lt.tong) return 'This roadmap is still being written. Please check back later!';
+    if (lt.xong === 0) return `Hi, I'm Bip! This roadmap has ${lt.tong} ${dv}${lt.tong === 1 ? '' : 's'}. Let's begin with ${donVi} ${lt.nut[0]?.so ?? 0} 🌱`;
+    if (lt.xong >= lt.tong) return 'You finished the whole roadmap. Bip is amazed! 🏆';
+    return `${lt.xong}/${lt.tong} done! Up next today: ${donVi} ${ht?.so ?? ''} 💪`;
+  }
   if (!lt.tong) return 'Lộ trình đang được soạn — quay lại sau nhé!';
   if (lt.xong === 0) return `Chào bạn! Mình là Bíp. Lộ trình có ${lt.tong} ${donVi.toLowerCase()}, bắt đầu từ ${donVi} ${lt.nut[0]?.so ?? 0} nha 🌱`;
   if (lt.xong >= lt.tong) return 'Bạn đi hết lộ trình rồi — Bíp phục sát đất! 🏆';
-  const ht = lt.hienTai;
   return `Bạn xong ${lt.xong}/${lt.tong} rồi! Hôm nay học tiếp ${donVi} ${ht?.so ?? ''} nhé 💪`;
 }

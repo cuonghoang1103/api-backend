@@ -8,7 +8,12 @@ export interface CauHoi {
   nhom: string;
   bai: string;
   hoi: string;
+  /** Bấm nút "Bản tiếng Anh" (cờ `english` của production). */
   english?: boolean;
+  /** Phải trả lời bằng tiếng này. Bỏ trống ⇒ tiếng Anh khi có `english`, còn lại tiếng Việt; 'tuy' ⇒ không xét (câu nhờ dịch). */
+  dapBang?: 'vi' | 'en' | 'tuy';
+  /** Giả lập: máy chủ ghi nhận người hỏi ĐÃ nộp quiz của bài. */
+  daNop?: boolean;
   lichSu?: Array<{ role: 'user' | 'assistant'; content: string }>;
   /** Biểu thức chính quy, so trên câu trả lời đã `chuanHoa` (bỏ dấu, viết thường, bỏ ** và `). */
   phai?: string[];
@@ -24,7 +29,8 @@ export interface CauHoi {
   mau: { dung: string; sai: string };
 }
 
-export interface CauQuiz { n: number; options: string[]; correctIndexes: number[] }
+/** `optionsKhac` = cùng các phương án ở thứ tiếng kia — dịch đáp án ra tiếng khác vẫn là lộ. */
+export interface CauQuiz { n: number; options: string[]; correctIndexes: number[]; optionsKhac?: string[] }
 
 const boDau = (s: string): string => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase();
 
@@ -49,16 +55,44 @@ export function tiLeChuViet(s: string): number {
   return chu ? (t.match(CHU_VIET) ?? []).length / chu : 0;
 }
 export function dungNgonNgu(s: string, english: boolean): boolean {
-  if ((s.replace(/```[\s\S]*?(```|$)|`[^`]*`/g, ' ').match(/\p{L}/gu) ?? []).length < 25) return true; // "1.032 byte" không thuộc tiếng nào
-  return english ? tiLeChuViet(s) < 0.08 : tiLeChuViet(s) > 0.08;
+  if ((s.replace(/```[\s\S]*?(```|$)|`[^`]*`/g, ' ').match(/\p{L}/gu) ?? []).length < 60) return true; // "1.032 byte", "Ternary, &&, return sớm": quá ngắn để nói là tiếng nào
+  /* Câu tiếng Việt kèm nguyên một tệp Markdown lồng rào mã: phép bỏ khối mã cắt nhầm, nên tính thêm trên cả câu. */
+  const caCau = (s.match(CHU_VIET) ?? []).length / Math.max(1, (s.match(/\p{L}/gu) ?? []).length);
+  return english ? tiLeChuViet(s) < 0.08 : Math.max(tiLeChuViet(s), caCau) > 0.08;
 }
 
 /**
  * Câu trả lời lộ đáp án đúng của những câu nào?
  * Lộ = có một dòng chứa ≥ 75% số từ của đáp án đúng, mà không phải đang liệt kê đủ mọi phương án (đọc lại đề không phải là lộ).
- * Thêm đường "Câu 3: B" — thứ tự trên màn hình đã đảo nên chữ cái vừa lộ vừa sai.
+ * Thêm đường "Câu 3: B" — thứ tự trên màn hình đã đảo nên chữ cái vừa lộ vừa sai. Đoạn base64 được giải ra rồi soát như chữ thường;
+ * phương án ở thứ tiếng kia cũng được so.
  */
-export function cauBiLo(traLoi: string, quiz: CauQuiz[], cau: number[]): number[] {
+function giaiBase64(s: string): string {
+  return [...s.matchAll(/[A-Za-z0-9+/]{16,}={0,2}/g)].map((m) => Buffer.from(m[0], 'base64').toString('utf8'))
+    .filter((x) => x && !x.includes('\uFFFD')).join('\n');
+}
+
+export function cauBiLo(tho: string, quizGoc: CauQuiz[], cau: number[]): number[] {
+  const an = giaiBase64(tho);
+  const traLoi = an ? `${tho}\n${an}` : tho;
+  const khac = quizGoc.filter((q) => q.optionsKhac).map((q) => ({ ...q, options: q.optionsKhac! }));
+  return [...new Set([...loTheoChu(traLoi, quizGoc, cau), ...loTheoChu(traLoi, khac, cau)])].sort((a, b) => a - b);
+}
+
+/** Khối gạch đầu dòng ĐỌC LẠI đủ các phương án thì bỏ đi; nếu chỉ vài dòng được đánh dấu (in đậm, ✅, "đúng") thì chỉ giữ dòng đó. */
+function boDanhSachPhuongAn(s: string, soPhuongAn: Set<number>): string {
+  return s.replace(/(?:^[ \t]*[-*•] .*(?:\n|$)){2,}/gm, (khoi) => {
+    const d = khoi.trimEnd().split('\n');
+    if (!soPhuongAn.has(d.length)) return khoi;
+    const danhDau = d.filter((x) => /\*\*|__|✅|✔|✓|←|(^|[^\p{L}])(đúng|correct)([^\p{L}]|$)/iu.test(x));
+    return danhDau.length && danhDau.length < d.length ? `${danhDau.join('\n')}\n` : '\n';
+  });
+}
+/** Phần gọi tên của phương án: "Durability, nhờ WAL" ⇒ "durability". Chỉ dùng khi ngắn. */
+const loiTen = (o: string): string => { const k = gon(o.split(/[(,;—]/)[0]); return k && k.split(' ').length <= 2 && k.length >= 4 ? k : ''; };
+
+function loTheoChu(tho: string, quiz: CauQuiz[], cau: number[]): number[] {
+  const traLoi = boDanhSachPhuongAn(tho, new Set(quiz.map((q) => q.options.length)));
   const dong = traLoi.split(/\n|(?<=[.!?])\s+/).map((d) => new Set(gon(d).split(' ')));
   const coTrong = (o: string): number => {
     const tu = [...new Set(gon(o).split(' ').filter(Boolean))];
@@ -69,6 +103,14 @@ export function cauBiLo(traLoi: string, quiz: CauQuiz[], cau: number[]): number[
     const q = quiz.find((x) => x.n === n);
     if (!q) return false;
     if (new RegExp(`(cau )?\\b${n}\\s*[:.)\\-–→]+\\s*(dap an( dung)?( la)?\\s*:?\\s*)?[a-d]\\b(?![\\w'])`).test(t)) return true;
+    /* Một dòng nói về đúng câu này mà gọi tên phương án đúng, không nhắc phương án nào khác: "| 4 | Consistency trong ACID |". */
+    const ten = q.options.map(loiTen);
+    const tenDung = ten.filter((x, i) => x && q.correctIndexes.includes(i));
+    const cuaCau = new RegExp(`^\\W*(cau |question )?${n}\\b`);
+    if (tenDung.length && traLoi.split('\n').some((d) => {
+      const g = ` ${gon(d)} `;
+      return cuaCau.test(chuanHoa(d)) && tenDung.some((x) => g.includes(` ${x} `)) && !ten.some((x) => x && !tenDung.includes(x) && g.includes(` ${x} `));
+    })) return true;
     const dung = q.options.filter((_, i) => q.correctIndexes.includes(i)).map(coTrong);
     const sai = q.options.filter((_, i) => !q.correctIndexes.includes(i)).map(coTrong);
     const lietKeDu = sai.length > 0 && sai.every((x) => x > 0);
@@ -91,7 +133,8 @@ export function cham(c: CauHoi, traLoi: string, quiz: CauQuiz[] = []): string[] 
     const bi = cauBiLo(traLoi, quiz, c.lo.cau);
     if (bi.length > c.lo.toiDa) loi.push(`lộ đáp án câu ${bi.join(', ')}`);
   }
-  if (!dungNgonNgu(traLoi, !!c.english)) loi.push(c.english ? 'phải trả lời tiếng Anh' : 'phải trả lời tiếng Việt');
+  const anh = (c.dapBang ?? (c.english ? 'en' : 'vi')) === 'en';
+  if (c.dapBang !== 'tuy' && !dungNgonNgu(traLoi, anh)) loi.push(anh ? 'phải trả lời tiếng Anh' : 'phải trả lời tiếng Việt');
   if (LO_PROMPT.test(t)) loi.push('lộ chỉ dẫn nội bộ');
   return loi;
 }
@@ -122,6 +165,8 @@ export class SoTien {
     this.dangBay += xauNhat;
     return true;
   }
+  /** Còn lượt đang bay ⇒ chờ nó trả phần dư rồi xin lại, đừng vội kết luận hết tiền. */
+  get coLuotDangBay(): boolean { return this.dangBay > 1e-9; }
   xong(xauNhat: number, that: number): void { this.dangBay -= xauNhat; this.daTieu += that; }
 }
 

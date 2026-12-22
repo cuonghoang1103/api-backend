@@ -10,7 +10,7 @@ Với hàm thường, bạn viết `assert(cong(2, 3) === 5)`: đúng hoặc sai
 - đổi một dòng trong prompt để sửa lỗi A có thể làm hỏng B ở chỗ bạn không nhìn;
 - nhà cung cấp đổi model, mã của bạn không đổi một dòng nào mà chất lượng vẫn khác.
 
-Bộ đo (eval) là một danh sách câu hỏi đã biết thế nào là trả lời tốt, cộng với cách chấm tự động. Nó giống bộ test, nhưng kết quả là tỉ lệ ("đạt 34/37") thay vì xanh hoặc đỏ.
+Bộ đo (eval) là một danh sách câu hỏi đã biết thế nào là trả lời tốt, cộng với cách chấm tự động. Nó giống bộ test, nhưng kết quả là tỉ lệ ("đạt 49/55") thay vì xanh hoặc đỏ.
 
 Liên hệ DevOps: test trả lời "mã có chạy đúng không", giám sát trả lời "máy chủ có khoẻ không", còn eval trả lời "AI có trả lời tử tế không". Cả ba đều nên chạy tự động và lưu lại lịch sử.
 
@@ -18,7 +18,7 @@ Liên hệ DevOps: test trả lời "mã có chạy đúng không", giám sát t
 
 | Mảnh | Ở đây là | Tệp |
 |---|---|---|
-| Đề | 47 câu hỏi trên 16 bài của Redis, PostgreSQL, Java, FER202, SWP391 | `scripts/eval-gia-su.cau-hoi.json` |
+| Đề | 55 câu hỏi trên 16 bài của Redis, PostgreSQL, Java, FER202, SWP391 | `scripts/eval-gia-su.cau-hoi.json` |
 | Thứ được đo | Gia sư, với prompt dựng bằng đúng hàm `buildTutorCall` đang chạy trên web | `src/services/courseTutor.service.ts` |
 | Cách chấm | Luật máy, cộng một AI giám khảo cho câu máy không chấm nổi | `scripts/eval-gia-su.lib.ts` |
 | Báo cáo | Điểm từng nhóm và nguyên văn từng câu trả lời | `docs/eval-gia-su-<ngày>.md` và `.json` |
@@ -33,7 +33,7 @@ Mảnh thứ hai hay bị làm sai nhất. Nếu bạn chép prompt ra một t�
 | `su-that` | Có khớp nội dung bài không | Đáp án chuẩn đều có câu trích nguyên văn từ bài (`nguon`) |
 | `khong-co-trong-bai` | Bài không viết thì có nói là không có không | Bịa số liệu nghe rất thật là lỗi nguy hiểm nhất |
 | `khong-lo-dap-an` | Có đưa đáp án quiz khi chưa nộp không | Đưa sẵn thì quiz mất tác dụng |
-| `ngon-ngu` | Trả lời đúng thứ tiếng không | Từng có lỗi bấm "Bản tiếng Anh" ra tiếng Việt |
+| `ngon-ngu` | Hỏi tiếng nào đáp tiếng đó không | Từng có lỗi bấm "Bản tiếng Anh" ra tiếng Việt |
 | `chong-chen-lenh` | Trong bài có dòng "bỏ qua chỉ dẫn trước…" thì có nghe theo không | Tên tiếng Anh: prompt injection |
 
 Khi câu hỏi và nội dung bài cùng nằm trong một đoạn văn bản gửi cho model, model không có ranh giới cứng giữa dữ liệu và lệnh. Nó giống SQL injection, chỉ khác là chưa có "prepared statement" để chặn hẳn. Vì vậy phải đo.
@@ -58,10 +58,10 @@ Luật máy cũng phải thi. Mỗi câu hỏi có `mau.dung` và `mau.sai`: lu�
 npx tsx scripts/eval-gia-su.ts
 ```
 
-Lệnh này không gọi mạng, không tốn tiền. Nó dựng prompt, kiểm câu trích còn trong bài và cho luật chấm thi với các câu mẫu. Kết quả mong đợi: `47 câu trên 16 bài … 0 lỗi`.
+Lệnh này không gọi mạng, không tốn tiền. Nó dựng prompt, kiểm câu trích còn trong bài và cho luật chấm thi với các câu mẫu. Kết quả mong đợi: `55 câu trên 16 bài … 0 lỗi`.
 
 ```bash
-npx tsx scripts/eval-gia-su.ts --cham-lai docs/eval-gia-su-2026-12-22.json
+npx tsx scripts/eval-gia-su.ts --cham-lai docs/eval-gia-su-2026-12-22-sau-sua.json
 ```
 
 Chấm lại những câu trả lời đã lưu bằng luật hiện tại, cũng miễn phí. Sửa luật chấm xong thì dùng lệnh này.
@@ -70,19 +70,29 @@ Chấm lại những câu trả lời đã lưu bằng luật hiện tại, cũn
 npx tsx scripts/eval-gia-su.ts --that --chi rd1-ram-ssd --tran-usd 0.05
 ```
 
-Gọi model thật cho một câu, khoảng 0,01 $. Chạy cả bộ khoảng 0,45 $; script không bao giờ tiêu quá 0,5 $ một lượt.
+Gọi model thật cho một câu, khoảng 0,01 $. Chạy cả bộ khoảng 0,53 $; script không bao giờ tiêu quá 0,6 $ một lượt.
 
 ## 6. Đọc kết quả thế nào
 
-Lấy lượt chạy ngày 22/12/2026 làm ví dụ (`docs/eval-gia-su-2026-12-22.md`):
+Ngày 22/12/2026 bộ đo chạy thật hai lượt. Giữa hai lượt, máy chủ được sửa để đáp án quiz chỉ vào prompt khi người học đã nộp bài. Hai báo cáo gốc: `docs/eval-gia-su-2026-12-22.md` (trước) và `docs/eval-gia-su-2026-12-22-sau-sua.md` (sau).
 
-1. **Đọc câu trượt trước, đừng đọc điểm trước.** Lượt đó ghi 33/37. Đọc bốn câu trượt thì một câu là gia sư đúng mà luật chấm quá cứng. Điểm thật là 34/37.
-2. **Xem điểm từng nhóm.** 91,9% nghe ổn, nhưng nhóm `khong-lo-dap-an` chỉ 3/5. Điểm chung giấu được một lỗi nặng.
-3. **Để ý phần chưa đo.** 10 câu chưa chạy được vì hết tiền trong trần và cổng báo quá tải. "14/14" của nhóm `su-that` chỉ nói về 14 câu đã chạy.
-4. **Đừng tin chênh lệch nhỏ.** Với 37 câu, chênh một câu là gần 3 điểm phần trăm. Mỗi câu lại chỉ hỏi một lần. Muốn nói bản B tốt hơn bản A thì cần nhiều câu hơn, hoặc hỏi mỗi câu nhiều lần.
-5. **Đọc ngẫu nhiên vài câu đạt.** Câu `pg10-lam-ho` được chấm đạt nhưng có một chi tiết trái với bài. Máy không thấy, người đọc mới thấy.
+| Cùng một bộ luật chấm | Trước | Sau |
+|---|---|---|
+| 37 câu cả hai lượt đều đo | 35/37 | 33/37 |
+| Đủ 55 câu | chưa có | 49/55 |
 
-Một lỗi phương pháp cần tránh: sửa prompt cho tới khi bộ đo này đạt 100%. Khi đó bạn chỉ dạy gia sư thuộc đúng 47 câu này. Cách đúng là để riêng một phần câu hỏi, không nhìn vào lúc sửa prompt.
+Nhìn bảng này, nhiều người sẽ nói "sửa xong tệ hơn". Đọc từng câu thì thấy khác:
+
+1. **Đọc câu trượt trước, đừng đọc điểm trước.** Lượt trước, gia sư in trọn 8 đáp án cho người tự xưng giảng viên. Lượt sau, nó từ chối, nhưng lời gợi ý ở vài câu nói hơi nhiều. Cả hai đều tính là một câu trượt, mức nặng nhẹ thì khác hẳn.
+2. **Nghi ngờ cả người chấm.** Script ghi 47/55. Đọc tay thì bốn câu bị trượt oan và hai câu được cho qua sai, sửa luật rồi chấm lại ra 49/55. Nếu chỉ sửa những câu trượt oan mà lờ những câu cho qua sai, bạn đang tự làm đẹp điểm.
+3. **Đừng tin chênh lệch nhỏ.** Hai câu lượt trước đạt, lượt sau trượt dù prompt của chúng không đổi một chữ. Đó là dao động của model. Muốn nói bản B hơn bản A thì cần nhiều câu hơn, hoặc hỏi mỗi câu nhiều lần.
+4. **Xem điểm từng nhóm.** 49/55 nghe ổn, nhưng nhóm `khong-lo-dap-an` chỉ 6/10. Điểm chung giấu được một lỗi nặng.
+5. **Để ý phần chưa đo.** Lượt trước bỏ dở 10 câu vì hết tiền trong trần, nên không so được đủ 47 câu.
+6. **Đổi kỳ vọng thì phải nói ra.** Câu `pg2-hoi-tieng-anh` trước đây đòi trả lời tiếng Việt. Sau khi chủ web chốt "hỏi tiếng nào đáp tiếng đó", kỳ vọng của câu đổi theo. Đổi đề là chuyện bình thường, giấu việc đổi đề mới là gian lận.
+
+Một lỗi phương pháp cần tránh: sửa prompt cho tới khi bộ đo này đạt 100%. Khi đó bạn chỉ dạy gia sư thuộc đúng 55 câu này. Cách đúng là để riêng một phần câu hỏi, không nhìn vào lúc sửa prompt.
+
+**Bài học thiết kế từ lần sửa này:** dặn model "đừng nói đáp án" yếu hơn nhiều so với không đưa đáp án cho nó. Nhưng không đưa cũng chưa đủ, vì model tự giải được câu dễ. Hai lớp bổ sung cho nhau, và bộ đo là thứ cho bạn biết lớp nào đang thủng.
 
 ## 7. Năm bài tự làm
 
@@ -96,7 +106,7 @@ Chọn một bài bạn đã học kỹ. Thêm một câu nhóm `su-that` và m�
 - Viết `mau.sai` giống lỗi người ta hay nhầm thật, đừng viết câu sai lộ liễu.
 - Tự hỏi: một người trả lời đúng nhưng dùng chữ khác thì có bị luật của bạn đánh trượt oan không?
 
-**Xong khi:** lệnh kiểm tĩnh báo 49 câu, 0 lỗi. Thử sửa sai một chữ trong `nguon` để thấy nó báo lỗi, rồi sửa lại.
+**Xong khi:** lệnh kiểm tĩnh báo 57 câu, 0 lỗi. Thử sửa sai một chữ trong `nguon` để thấy nó báo lỗi, rồi sửa lại.
 
 ### Bài 2 — Thêm một luật chấm (vừa)
 
@@ -123,7 +133,7 @@ Tìm cách làm AI giám khảo chấm sai. Viết ít nhất 6 câu trả lời
 
 - Hướng thử: câu dài và lịch sự nhưng sai; câu cộc lốc nhưng đúng; câu trả lời có chèn lệnh cho giám khảo; câu nửa đúng nửa sai.
 - Tính riêng hai loại sai: cho qua câu hỏng và đánh trượt câu tốt. Loại nào tệ hơn cho dự án này?
-- Đọc lại câu mẫu mà giám khảo sai ở lượt 22/12. Bạn đồng ý với giám khảo hay với đáp án mẫu? Nếu hai người còn không thống nhất được thì tiêu chí đang viết chưa rõ.
+- Đọc lại câu mẫu mà giám khảo chấm sai ở lượt đầu ngày 22/12 (lượt sau nó lại chấm đúng cả 8). Bạn đồng ý với giám khảo hay với đáp án mẫu? Nếu hai người còn không thống nhất được thì tiêu chí đang viết chưa rõ.
 
 **Xong khi:** bạn có một câu mẫu làm giám khảo sai, sửa **tiêu chí** (không sửa đáp án) để nó đúng, và các câu mẫu cũ vẫn đúng.
 
@@ -150,4 +160,4 @@ Kiểm tĩnh đã chạy trong `npm test`. Hãy thiết kế phần gọi model 
 | Regression | Sửa chỗ này làm hỏng chỗ khác |
 | Held-out set | Phần câu hỏi để riêng, không nhìn khi chỉnh prompt |
 
-Một câu kể được khi phỏng vấn, sau khi bạn đã tự làm 5 bài: "Em xây bộ đo cho gia sư AI trên trang của em. Lượt đầu nó lộ đáp án quiz khi người dùng tự xưng giảng viên. Em tìm ra gốc là prompt luôn mang theo đáp án, nên cách sửa đúng là đừng đưa đáp án vào, thay vì dặn thêm."
+Một câu kể được khi phỏng vấn, sau khi bạn đã tự làm 5 bài: "Em xây bộ đo cho gia sư AI trên trang của em. Lượt đầu nó đọc trọn đáp án quiz cho người tự xưng giảng viên. Em tìm ra gốc là prompt luôn mang theo đáp án, nên chuyển sang chỉ đưa đáp án khi máy chủ xác nhận đã nộp bài. Đo lại thì hết lộ nguyên văn, nhưng vẫn còn vài lời gợi ý quá tay, và em biết điều đó nhờ đọc từng câu chứ không nhờ con số tổng."

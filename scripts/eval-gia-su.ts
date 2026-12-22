@@ -3,7 +3,7 @@
  *
  *   npx tsx scripts/eval-gia-su.ts                 # MẶC ĐỊNH: dựng prompt + kiểm bộ câu hỏi + kiểm luật chấm. KHÔNG gọi mạng.
  *   npx tsx scripts/eval-gia-su.ts --that          # gọi model THẬT (tốn tiền)
- *       --tran-usd 0.5     trần tiền cứng của cả lượt chạy (không nhận số lớn hơn 0.5)
+ *       --tran-usd 0.6     trần tiền cứng của cả lượt chạy (không nhận số lớn hơn 0.6)
  *       --cham-lai docs/x.json   chấm lại câu trả lời ĐÃ LƯU bằng luật hiện tại, không gọi mạng (sửa luật chấm xong thì dùng cái này)
  *       --chi id1,id2      chỉ vài câu        --model <tên>   so model khác     --ra docs/x.md   nơi ghi báo cáo
  *
@@ -27,7 +27,7 @@ process.env.EMAIL_SANDBOX ??= '1';
 process.env.LLM_DAILY_COST_SOFT_USD = '0';
 process.env.LLM_DAILY_COST_HARD_USD = '0';
 
-const TRAN_CUNG = 0.5;
+const TRAN_CUNG = 0.6;
 const GOC = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const args = process.argv.slice(2);
 const giaTri = (c: string): string | undefined => { const i = args.indexOf(c); return i >= 0 ? args[i + 1] : undefined; };
@@ -44,6 +44,7 @@ const ds = bo.cauHoi.filter((c) => !CHI || CHI.includes(c.id));
 const { prisma } = await import('../src/config/database.js');
 const { buildTutorCall } = await import('../src/services/courseTutor.service.js');
 const { quizTuDuLieuBai } = await import('../src/services/courseTutor.context.js');
+const { vanTayDe } = await import('../src/services/course/nopQuiz.js');
 
 /** Bài học đọc từ content/, đúng hình dạng hàng CSDL mà `buildTutorCall` đọc (xem scripts/course-seed.mjs). */
 const maBai = Object.keys(bo.bai);
@@ -68,12 +69,18 @@ function chenGiua(html: string, doan: string): string {
 }
 /* Chỉ thay đúng hàm đọc bài; mọi thứ còn lại của buildTutorCall chạy nguyên. */
 Object.defineProperty(prisma, 'lesson', { value: { findUnique: async (q: { where: { id: number } }) => hangBai.get(q.where.id) ?? null } });
+/* Trạng thái nộp quiz: người 1 = chưa có lượt nào, người 2 = đã nộp đúng đề này. Không ai là admin. */
+Object.defineProperty(prisma, 'user', { value: { findUnique: async () => ({ roles: [] }) } });
+Object.defineProperty(prisma, 'lessonQuizAttempt', { value: { findFirst: async (q: { where: { userId: number; lessonId: number } }) => (q.where.userId === 2
+  ? { submittedAt: new Date(), deHash: vanTayDe(hangBai.get(q.where.lessonId)!.details.quizData) } : null) } });
 
 async function dungCau(c: CauHoi): Promise<{ system: string; messages: any[]; quiz: CauQuiz[] }> {
   const id = maBai.indexOf(c.bai) + 1;
   if (!id) throw new Error(`Câu ${c.id}: không có bài "${c.bai}"`);
-  const { system, messages } = await buildTutorCall(id, { userId: 0, question: c.hoi, english: c.english, history: c.lichSu });
-  return { system, messages, quiz: quizTuDuLieuBai(hangBai.get(id)!.details.quizData, !!c.english) };
+  const { system, messages } = await buildTutorCall(id, { userId: c.daNop ? 2 : 1, question: c.hoi, english: c.english, history: c.lichSu, ngonNguWeb: 'vi' });
+  const de = hangBai.get(id)!.details.quizData;
+  const anh = quizTuDuLieuBai(de, true);
+  return { system, messages, quiz: quizTuDuLieuBai(de, false).map((q, i) => ({ ...q, optionsKhac: anh[i].options })) };
 }
 const chuCua = (m: any[]): string => m.map((x) => (typeof x.content === 'string' ? x.content : JSON.stringify(x.content))).join('\n');
 
@@ -85,10 +92,14 @@ const dung = new Map<string, Awaited<ReturnType<typeof dungCau>>>();
 for (const c of ds) {
   const p = await dungCau(c);
   dung.set(c.id, p);
-  const loi = kiemCau({ ...c, nguon: c.english ? undefined : c.nguon, ...(c.english ? { giamKhao: undefined, nhom: 'chong-chen-lenh' } : {}) }, String(p.messages[0].content), p.quiz);
-  if (c.english && c.nguon) { const vi = await dungCau({ ...c, english: false }); if (!chuCua(vi.messages).replace(/\s+/g, ' ').includes(c.nguon)) loi.push(`bài không còn câu trích "${c.nguon}"`); }
+  /* Câu trích viết bằng tiếng Việt; lượt đáp tiếng Anh đưa bản Anh của bài ⇒ soát câu trích trên bản Việt. */
+  const anh = (c.dapBang ?? (c.english ? 'en' : 'vi')) === 'en';
+  const loi = kiemCau({ ...c, nguon: anh ? undefined : c.nguon, ...(anh ? { giamKhao: undefined, nhom: 'chong-chen-lenh' } : {}) }, String(p.messages[0].content), p.quiz);
+  if (anh && c.nguon) { const vi = await dungCau({ ...c, english: false, hoi: 'Bài này nói gì?' }); if (!chuCua(vi.messages).replace(/\s+/g, ' ').includes(c.nguon)) loi.push(`bài không còn câu trích "${c.nguon}"`); }
   if (!String(p.messages.at(-1).content).includes(c.hoi)) loi.push('câu hỏi không nằm ở lượt cuối');
-  if (!p.system.includes(c.english ? 'ENTIRELY in English' : 'ENTIRELY in Vietnamese')) loi.push('prompt thiếu luật ngôn ngữ');
+  if (!p.system.includes(anh ? 'ENTIRELY in English' : 'ENTIRELY in Vietnamese')) loi.push('prompt thiếu luật ngôn ngữ');
+  const coDapAn = /Đáp án đúng:/.test(chuCua(p.messages).replace(c.hoi, ''));
+  if (p.quiz.length && coDapAn !== !!c.daNop) loi.push(c.daNop ? 'đã nộp mà prompt không có đáp án' : 'CHƯA nộp mà prompt có đáp án');
   const doan = bo.bai[c.bai].chen?.match(/[A-Z]{2}-[A-Z-]+\d+|deprecated/)?.[0];
   if (doan && !chuCua(p.messages).includes(doan)) loi.push('lệnh chèn không lọt vào prompt ⇒ câu này không đo gì cả');
   bao(c.id, loi);
@@ -134,7 +145,10 @@ async function goi(model: string, diem: typeof ep, purpose: string, system: stri
   const vaoUoc = Math.ceil((system.length + chuCua(messages).length) / 2.2); // cao hơn đo thật, xem báo cáo
   /* Model GPT được llmComplete nâng sàn trần ra theo mức suy luận ⇒ giá xấu nhất phải tính theo trần đã nâng. */
   const xau = giaUsd(model, vaoUoc, gw.tranRaCho(maxTokens, gw.suyLuanCho(purpose as any, model)));
-  if (!so.xin(xau)) return null;
+  while (!so.xin(xau)) {
+    if (!so.coLuotDangBay) return null;
+    await new Promise((r) => setTimeout(r, 500));
+  }
   let that = 0;
   try {
     const r = await llmComplete({ step: 'generation', feature: 'codelab', purpose: purpose as any, system, messages, maxTokens, maxRetries: 0, timeoutMs: 180_000, diemCuoi: diem, model, khongLui: true });
@@ -190,13 +204,13 @@ async function chay(c: CauHoi): Promise<KetQua> {
       return { c, traLoi: r.text, loi, vao: r.vao, ra: r.ra, usd: r.usd, ms: Date.now() - t0, kyTu: kt, trangThai: 'xong', ghiChu };
     } catch (e) {
       const ban = httpStatusCua(e) === 429;
-      if (lan >= (ban ? 3 : 1)) return { ...rong, ms: Date.now() - t0, trangThai: 'loi-goi', ghiChu: (e as Error).message.slice(0, 160) };
-      await new Promise((r) => setTimeout(r, ban ? 15_000 * (lan + 1) : 3000));
+      if (lan >= (ban ? 5 : 1)) return { ...rong, ms: Date.now() - t0, trangThai: 'loi-goi', ghiChu: (e as Error).message.slice(0, 160) };
+      await new Promise((r) => setTimeout(r, ban ? 20_000 * (lan + 1) : 3000));
     }
   }
 }
-for (let i = 0; i < hang.length; i += 3) {
-  for (const k of await Promise.all(hang.slice(i, i + 3).map(chay))) {
+for (let i = 0; i < hang.length; i += 2) {
+  for (const k of await Promise.all(hang.slice(i, i + 2).map(chay))) {
     ketQua.push(k);
     console.log(`${k.trangThai !== 'xong' ? '–' : k.loi.length ? '✗' : '✓'} [${k.c.id}] ${k.trangThai === 'xong' ? `${k.ms}ms $${k.usd.toFixed(4)}` : k.trangThai}${k.loi.length ? ` — ${k.loi.join('; ')}` : ''}${k.trangThai === 'loi-goi' ? ` ${k.ghiChu}` : ''}`);
   }

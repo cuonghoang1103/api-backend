@@ -193,6 +193,9 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
       const toan = chuMa(e);
       const ten = dauDam && (dauDam.tagName === 'strong' || dauDam.tagName === 'b') && toan.startsWith(chuMa(dauDam)) ? chuMa(dauDam) : '';
       const than = toan.slice(ten.length).replace(/^\s*[:—–.→]\s*/, '').trim();
+      // "Chuyện đã xảy ra thật" phải là chuyện có ngày tháng; góc kẻ xấu còn hay liệt kê cách tấn công, đó không phải chuyện.
+      if (loai === 'hacker' && !/\b(?:19|20)\d\d\b/.test(`${ten} ${haiBaCau(than, 480)}`)) continue;
+      if (chuyenThat.some((c) => c.ten === ten.replace(/[:.]$/, '').trim())) continue; // một mục khớp cả hai tiêu đề
       if (!ten || than.length < 40 || (loai === 'hacker' && /^(?:Nếu|If|What if|Luật|Legal)\b|\?$/i.test(ten))) continue;
       chuyenThat.push({ loai, ten: ten.replace(/[:.]$/, '').trim(), chu: hoaDau(haiBaCau(than, 480)) });
       so2 += 1;

@@ -94,3 +94,8 @@ test('chữ rút ra viết hoa đầu câu, tên lệnh thì giữ nguyên', () 
   assert.deepEqual(r.chuyenThat.map((c) => c.chu.slice(0, 12)), ['Deploy xong ', '`journalctl`']);
   assert.deepEqual(r.lenh.map((l) => l.ten), ['Mức: -p', 'grep cho nhanh']);
 });
+
+test('chuyện thật phải có ngày tháng, và một chuyện không hiện hai lần', () => {
+  const r = rutXemTruoc('<h3>Góc kẻ xấu, và ở công ty làm thế nào</h3><p><strong>Thử dấu nháy đơn.</strong> Nhập một dấu nháy vào ô tìm kiếm rồi xem máy chủ trả gì.</p><p><strong>Cloudflare, 2022.</strong> Vận hành Kafka với hơn một nghìn tỉ tin nhắn giữa các dịch vụ.</p>');
+  assert.deepEqual(r.chuyenThat.map((c) => [c.loai, c.ten]), [['hacker', 'Cloudflare, 2022'], ['di-lam', 'Thử dấu nháy đơn']]);
+});

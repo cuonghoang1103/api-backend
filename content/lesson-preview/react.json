@@ -1,0 +1,191 @@
+{
+ "khoa": "react",
+ "bai": {
+  "rx-2-1-use-state": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Component là một hàm, React gọi nó để lấy JSX. Muốn màn hình đổi, bạn phải cho React một lý do để gọi lại và một chỗ giữ giá trị giữa các lần gọi. Chỗ đó là `useState`.",
+    "moXe": {
+     "nhan": "Đọc mã",
+     "tieuDe": "Một nút cộng ba mà chỉ ra một",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Viết sai",
+         "mau": "setSoLuot(soLuot + 1);\nsetSoLuot(soLuot + 1);\nsetSoLuot(soLuot + 1);\nconsole.log('ngay sau ba lần set, soLuot =', soLuot);",
+         "truong": [
+          {
+           "v": "",
+           "t": "setSoLuot(soLuot + 1)",
+           "nghia": "`soLuot` trong lần render này luôn là 0, nên ba dòng đều xin \"lần sau dùng 1\"."
+          },
+          {
+           "v": "",
+           "t": "console.log",
+           "nghia": "Vẫn in 0. Gọi hàm set không đổi biến bạn đang cầm."
+          }
+         ],
+         "ma": "tsx"
+        },
+        {
+         "ten": "Theo hàm",
+         "mau": "setSoLuot((n) => n + 1);\nsetSoLuot((n) => n + 1);\nsetSoLuot((n) => n + 1);",
+         "truong": [
+          {
+           "v": "",
+           "t": "(n) => n + 1",
+           "nghia": "React xếp hàm vào hàng đợi và đưa cho mỗi hàm kết quả của hàm trước."
+          },
+          {
+           "v": "",
+           "t": "setSoLuot",
+           "nghia": "Chỉ xin một lần render trong tương lai. React gom cả ba lời gọi."
+          }
+         ],
+         "ma": "tsx"
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hàng đợi chạy thế nào",
+     "gioiThieu": "Bấm nút \"+3 (theo hàm)\" một lần. Nhìn n được chuyền tay.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "nut",
+         "ten": "Nút bấm",
+         "phu": "onClick"
+        },
+        {
+         "id": "hang",
+         "ten": "Hàng đợi",
+         "phu": "của React"
+        },
+        {
+         "id": "man",
+         "ten": "Màn hình",
+         "phu": "render sau",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "nut",
+         "den": "hang",
+         "nhan": "xếp 1",
+         "dong": "setSoLuot((n) => n + 1);"
+        },
+        {
+         "tu": "nut",
+         "den": "hang",
+         "nhan": "xếp 2",
+         "dong": "setSoLuot((n) => n + 1);"
+        },
+        {
+         "tu": "nut",
+         "den": "hang",
+         "nhan": "xếp 3",
+         "dong": "setSoLuot((n) => n + 1);"
+        },
+        {
+         "tu": "hang",
+         "den": "man",
+         "nhan": "lần lượt",
+         "ketQua": "duoc",
+         "dong": "n → n + 1 ba lần: 0 → 1 → 2 → 3"
+        }
+       ],
+       "trong": "Bấm Chạy để xem hàng đợi.",
+       "ketLuan": "Giá trị sau phụ thuộc giá trị trước thì đưa cho hàm set một hàm. Đưa một giá trị thì cả ba lần đều dùng cùng một ảnh chụp."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đo chứ không kể",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "nhan": "Bấm nút viết sai một lần",
+       "sac": "xa",
+       "lenh": "setSoLuot(soLuot + 1);",
+       "ma": "tsx",
+       "tinh": true,
+       "ketQua": [
+        [
+         "[snapshot] sau nut sai: Số lượt: 1 | console: [ 'ngay sau ba lần set, soLuot = 0' ]"
+        ]
+       ],
+       "giaiThich": "Một cú bấm ra 1, không phải 3, và console vẫn in 0."
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "Rồi bấm nút theo hàm",
+       "sac": "ok",
+       "lenh": "setSoLuot((n) => n + 1);",
+       "ma": "tsx",
+       "tinh": true,
+       "ketQua": [
+        [
+         "[snapshot] sau nut theo ham: Số lượt: 4"
+        ]
+       ],
+       "giaiThich": "Từ 1 lên 4: cộng đủ 3."
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "Biến thường, bấm ba lần",
+       "sac": "xa",
+       "lenh": "let soLuot = 0;",
+       "ma": "tsx",
+       "tinh": true,
+       "ketQua": [
+        [
+         "[bien thuong] man hinh: Đã đặt 0 lượt | console: [ 'soLuot = 1', 'soLuot = 2', 'soLuot = 3' ]"
+        ]
+       ],
+       "giaiThich": "Biến có đổi, nhưng React không hề được báo nên màn hình đứng yên."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao đổi một biến `let` không làm màn hình đổi?",
+      "dapAn": [
+       "Vì React không nhìn thấy việc đó, và mỗi lần gọi hàm nó về lại 0",
+       "Vì thiếu async",
+       "Vì phải dùng var"
+      ],
+      "dung": 0,
+      "vi": "Gọi hàm set mới là báo React gọi lại component."
+     },
+     {
+      "hoi": "State là object có tên và tuổi. Gọi `setX({ ten: 'An' })` thì tuổi ra sao?",
+      "dapAn": [
+       "Giữ nguyên",
+       "Biến mất",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Hàm set của hook thay cả object, không gộp."
+     },
+     {
+      "hoi": "\"Render lại\" có nghĩa là DOM đã đổi không?",
+      "dapAn": [
+       "Có, luôn luôn",
+       "Không, React so JSX mới với cũ rồi chỉ sửa chỗ khác",
+       "Chỉ ở chế độ dev"
+      ],
+      "dung": 1,
+      "vi": "Một component có thể render và trả đúng JSX cũ."
+     }
+    ]
+   }
+  }
+ }
+}

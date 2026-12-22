@@ -1,0 +1,237 @@
+{
+ "khoa": "docker",
+ "bai": {
+  "dk-7-2-volume": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một volume là một thư mục trên máy chủ do Docker quản hộ, cộng thêm một cái tên. Biết nó nằm ở đâu và `inspect` nói gì thì dữ liệu hết bí ẩn.",
+    "moXe": {
+     "nhan": "Đọc inspect",
+     "tieuDe": "Đọc docker volume inspect",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "blog-uploads",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"CreatedAt\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"2026-08-22T09:14:03Z\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Driver\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"local\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Labels\""
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "\"app\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"blog\""
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "\"env\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"prod\""
+          },
+          {
+           "v": "",
+           "t": " },\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Mountpoint\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "\"/var/lib/docker/volumes/blog-uploads/_data\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Name\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"blog-uploads\""
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"CreatedAt\"",
+           "nghia": "Tạo lúc nào. Manh mối tốt nhất khi gặp một volume không tên sau vài tháng."
+          },
+          {
+           "v": "ca",
+           "t": "\"Driver\"",
+           "nghia": "Ai cất giữ byte. `local` là một thư mục trên máy này."
+          },
+          {
+           "v": "ca",
+           "t": "\"Labels\"",
+           "nghia": "Nhãn của bạn. Có nhãn thì sau này mới lọc và dọn an toàn được."
+          },
+          {
+           "v": "ca",
+           "t": "\"Mountpoint\"",
+           "nghia": "Thư mục thật. Trên Docker Desktop nó nằm trong máy ảo Linux, Finder không mở được."
+          },
+          {
+           "v": "ca",
+           "t": "\"Name\"",
+           "nghia": "Cái tên dùng ở mọi lệnh khác. Volume vô danh thì là 64 ký tự hex."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nhìn vào trong, đừng thò tay vào",
+     "gioiThieu": "Đọc volume qua một container thì chạy giống nhau trên Linux, Mac và Windows.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ls -la /var/lib/docker/volumes/blog-uploads/_data",
+       "ketQua": [
+        [
+         "ls: cannot access '/var/lib/docker/volumes/blog-uploads/_data': Permission denied"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Mở thẳng thư mục",
+       "sac": "xa",
+       "giaiThich": "Người dùng thường không đọc được. Trên Mac thì đường dẫn đó còn không tồn tại."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --rm -v blog-uploads:/d:ro alpine:3.20 ls -la /d",
+       "ketQua": [
+        []
+       ],
+       "tinh": true,
+       "nhan": "Qua một container",
+       "sac": "ok",
+       "giaiThich": "Gắn volume theo tên. `:ro` là chỉ đọc nên không làm hỏng dữ liệu được."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Volume nào ăn hết đĩa",
+       "moTa": "`docker system df -v`, tính bằng GB. Cột LINKS là số container đang tham chiếu.",
+       "nhom": [
+        {
+         "ten": "pg-data",
+         "ghiChu": "1 link",
+         "so": 3.107
+        },
+        {
+         "ten": "8c1d4e9f2a7b3c6d5e8f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c",
+         "ghiChu": "0 link, không ai nhận ra",
+         "so": 7.663
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`dangling=true` có nghĩa là xoá được không?",
+      "dapAn": [
+       "Có, không ai dùng nữa",
+       "Không, chỉ là hiện không gắn với container nào",
+       "Có, nếu quá 7 ngày"
+      ],
+      "dung": 1,
+      "vi": "Container đã xoá mà bạn sắp dựng lại vẫn để volume có tên ở trạng thái đó, và nó đang ôm cơ sở dữ liệu của bạn."
+     },
+     {
+      "hoi": "Trên Mac, `Mountpoint` trỏ tới một đường dẫn không tồn tại. Vì sao?",
+      "dapAn": [
+       "Volume hỏng",
+       "Nó nằm trong máy ảo Linux của Docker Desktop",
+       "Thiếu quyền sudo"
+      ],
+      "dung": 1,
+      "vi": "Đi tới dữ liệu qua một container, không qua Finder."
+     },
+     {
+      "hoi": "Ai thuộc nhóm `docker` thì đọc được gì trên máy Linux?",
+      "dapAn": [
+       "Chỉ volume của mình",
+       "Mọi thứ root đọc được, qua một container",
+       "Không gì cả nếu thiếu sudo"
+      ],
+      "dung": 1,
+      "vi": "Đó là ý nghĩa của việc thuộc nhóm `docker`, không phải lỗi của volume."
+     }
+    ]
+   }
+  }
+ }
+}

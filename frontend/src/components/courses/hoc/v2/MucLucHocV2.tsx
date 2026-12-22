@@ -26,6 +26,7 @@ import {
   type LoaiBaiHocV2,
   type NgonNgu,
 } from './chuHocV2';
+import { gioPhut } from '@/lib/thoiLuongKhoa';
 
 export interface MucLucHocV2Props {
   sections: CourseSection[];
@@ -39,6 +40,7 @@ export interface MucLucHocV2Props {
   xemThu?: boolean;
   isCompleted: (lessonId: number) => boolean;
   lessonDuration: (lesson: { id: number; videoDurationSeconds?: number }) => number;
+  sectionDuration: (section: { totalDurationSeconds?: number }) => number;
   expandedSections: Set<number>;
   toggleSection: (id: number) => void;
   onChonBai: (lesson: LessonDto) => void;
@@ -60,6 +62,7 @@ export function MucLucHocV2({
   xemThu = false,
   isCompleted,
   lessonDuration,
+  sectionDuration,
   expandedSections,
   toggleSection,
   onChonBai,
@@ -83,7 +86,7 @@ export function MucLucHocV2({
     container.scrollTop = Math.max(0, el.offsetTop - container.clientHeight / 3);
   }, [currentLessonId, expandedSections, khungCuonRef]);
 
-  const nhanKieuBai = (kieu: LoaiBaiHocV2): string => {
+  const nhanKieuBai = (kieu: LoaiBaiHocV2, thamKhao?: boolean): string => {
     switch (kieu) {
       case 'quiz':
         return h.loaiTracNghiem;
@@ -94,7 +97,7 @@ export function MucLucHocV2({
       case 'lab':
         return h.loaiThucHanh;
       case 'video':
-        return h.loaiVideo;
+        return thamKhao ? h.loaiVideoThamKhao : h.loaiVideo;
       case 'doc':
       default:
         return h.loaiBaiDoc;
@@ -144,7 +147,7 @@ export function MucLucHocV2({
     return (
       <>
         <Icon size={16} aria-hidden="true" className={mau} />
-        <span className="sr-only">{nhanKieuBai(kieu)}</span>
+        <span className="sr-only">{nhanKieuBai(kieu, lesson.chiThamKhao)}</span>
       </>
     );
   };
@@ -206,6 +209,7 @@ export function MucLucHocV2({
             const tenChuongGoc = giaiMa(pickLang(section.title, locale));
             const { so, ten } = tachSoChuong(tenChuongGoc);
             const soHienThi = so ?? idx + 1;
+            const gioChuong = gioPhut(sectionDuration(section), nn);
 
             return (
               <li key={section.id}>
@@ -237,8 +241,11 @@ export function MucLucHocV2({
                     <span className="flex min-w-0 flex-1 flex-col">
                       {/* 12/12/2026: chương và bài từng cùng cỡ chữ, cùng màu ⇒ khó phân biệt. Chương: nhãn
                           "CHƯƠNG n" màu nhấn + tên đậm, đậm màu; bài: chữ nhỏ hơn, nhạt hơn, thụt vào sau một vạch dọc. */}
-                      <span className="text-xs font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
-                        {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                      <span className="flex flex-wrap items-baseline gap-x-2 text-xs">
+                        <span className="font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
+                          {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                        </span>
+                        {gioChuong && <span className="tabular-nums text-ct-text-3">{gioChuong}</span>}
                       </span>
                       <span className="break-words text-ct-sm font-semibold leading-snug text-ct-text">
                         {ten}
@@ -265,7 +272,7 @@ export function MucLucHocV2({
                       const dangMo = currentLessonId === lesson.id;
                       const tenBai = giaiMa(pickLang(lesson.title, locale));
                       const giay = lessonDuration(lesson);
-                      const nhanThoiLuong = giay >= 60 ? thoiLuongVideo(giay, nn) : '';
+                      const nhanThoiLuong = giay > 0 ? thoiLuongVideo(giay, nn) : '';
 
                       return (
                         <li key={lesson.id}>

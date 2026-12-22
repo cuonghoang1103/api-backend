@@ -22,6 +22,7 @@ import {
   Clock,
   GraduationCap,
   Hourglass,
+  Layers,
   Star,
 } from 'lucide-react';
 import { toast } from 'sonner';
@@ -64,7 +65,6 @@ import {
   goMaHoaKep,
   soKyAcademy,
   thangCapNhat,
-  thoiLuongGio,
   type BoChuKhoaV2,
 } from './chuKhoaV2';
 import { DuAnKhoaV2 } from './DuAnKhoaV2';
@@ -74,6 +74,7 @@ import { LuyenPhongVanV2 } from './LuyenPhongVanV2';
 import { ThanhCtaMobileV2 } from './ThanhCtaMobileV2';
 import { TheDangKyV2 } from './TheDangKyV2';
 import v2s from './v2.module.css';
+import { chuTachVideo, chuThieuDo, chuTongVideo } from '@/lib/thoiLuongKhoa';
 
 export interface TrangKhoaV2Props {
   course: Course;
@@ -364,9 +365,11 @@ export default function TrangKhoaV2({
           : '',
       ].filter(Boolean);
 
-  const gioHero = thoiLuongGio(giayVideo, nn);
+  const thoiLuong = course.thoiLuong ?? { giay: giayVideo, giayVi: giayVideo, giayEn: 0, soVideo: 0, soDaDo: 0 };
+  const gioHero = sapRaMat ? '' : chuTongVideo(thoiLuong, nn);
+  const tachHero = [chuTachVideo(thoiLuong, nn), course.isAdmin ? chuThieuDo(thoiLuong, nn) : ''].filter(Boolean).join(' · ');
   const thangHero = thangCapNhat((course as { updatedAt?: string }).updatedAt, nn);
-  const metaHero: Array<{ key: string; icon: ReactNode; chu: string }> = [
+  const metaHero: Array<{ key: string; icon: ReactNode; chu: string; moTa?: string }> = [
     ...(course.level
       ? [
           {
@@ -376,6 +379,7 @@ export default function TrangKhoaV2({
           },
         ]
       : []),
+    ...(soChuong > 0 ? [{ key: 'chapters', icon: <Layers size={16} />, chu: t.soChuong(soChuong) }] : []),
     ...(soBai > 0
       ? [
           {
@@ -390,7 +394,8 @@ export default function TrangKhoaV2({
           {
             key: 'video',
             icon: <Clock size={16} />,
-            chu: t.videoDai(gioHero),
+            chu: gioHero,
+            moTa: tachHero,
           },
         ]
       : []),
@@ -496,7 +501,7 @@ export default function TrangKhoaV2({
                         ·
                       </span>
                     )}
-                    <span className="inline-flex items-center gap-1.5">
+                    <span className="inline-flex items-center gap-1.5" title={m.moTa || undefined}>
                       <span aria-hidden="true" className="shrink-0 text-ct-text-3">
                         {m.icon}
                       </span>

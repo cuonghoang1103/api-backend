@@ -13,7 +13,7 @@ export default {
     'lgc-1-4-du-lieu-docker': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-04-du-lieu-docker-e0cbe03b.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-1-5-readme': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-05-readme-9120313b.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-1-6-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-06-lab-3031493e.mp4' }, defaultVideoTrack: 'VI'},
-    'lgc-2-1-ban-do-thu-muc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-01-ban-do-thu-muc-eb8a527a.mp4' }, defaultVideoTrack: 'VI'},
+    'lgc-2-1-ban-do-thu-muc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-01-ban-do-thu-muc-26c18cc8.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-2-2-lan-request': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-02-lan-request-4d682360.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-2-3-schema-sp': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-03-schema-sp-6b5fa532.mp4' }, defaultVideoTrack: 'VI'},
     'lgc-2-4-lich-su': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-04-lich-su-7be9f885.mp4' }, defaultVideoTrack: 'VI'},

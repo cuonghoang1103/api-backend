@@ -7,12 +7,13 @@ import { Badge } from '@/components/ui/Badge';
 import HuyHieuDu100 from '@/components/ui/HuyHieuDu100';
 import { useSoDone } from '@/hooks/useSoDone';
 import { cn, pickLang } from '@/lib/utils';
+import { gioThe } from '@/lib/thoiLuongKhoa';
 import { AnhBia } from '../KhoaHoc';
 import { tenNganh, type BoChu, type NgonNgu } from '../chu';
 import v2s from './v2.module.css';
 
-function gioHopLe(giay: number, c: BoChu): string {
-  return giay >= 3600 ? c.gio(giay) : '';
+function gioHopLe(m: MonChuongTrinh, c: BoChu, nn: NgonNgu): string {
+  return gioThe(c.gio(m.totalDurationSeconds), m.thoiLuongThieu, nn);
 }
 
 function useCoTrangThaiKhoa(m: MonChuongTrinh): boolean {
@@ -127,7 +128,7 @@ export function HangKhoaV2({
 }) {
   const ten = pickLang(m.title, nn);
   const moTa = pickLang(m.shortDescription, nn);
-  const gio = gioHopLe(m.totalDurationSeconds, c);
+  const gio = gioHopLe(m, c, nn);
   const nganh = tenNganh(m.categorySlug, m.categoryName, nn);
   const cap = c.capDo[m.level] ?? m.level;
   const soDone = useSoDone();
@@ -233,7 +234,7 @@ export function TheKhoaV2({
 }) {
   const ten = pickLang(m.title, nn);
   const moTa = pickLang(m.shortDescription, nn);
-  const gio = gioHopLe(m.totalDurationSeconds, c);
+  const gio = gioHopLe(m, c, nn);
   const nganh = tenNganh(m.categorySlug, m.categoryName, nn);
   const cap = c.capDo[m.level] ?? m.level;
   const soDone = useSoDone();

@@ -86,7 +86,7 @@ export async function thuVien(userId: number, nn?: NnVideo) {
       lessonId: true, videoId: true, soCau: true, soTu: true,
       lesson: {
         select: {
-          title: true, videoDurationSeconds: true,
+          title: true,
           section: {
             select: {
               course: {
@@ -116,6 +116,7 @@ export async function thuVien(userId: number, nn?: NnVideo) {
     soVideo: number; video: Video[];
   };
 
+  const giay = await giayTheoPhuDe(ds.map((d) => d.lessonId));
   const gom = new Map<number, Khoa>();
   for (const d of ds) {
     const c = d.lesson?.section?.course;
@@ -139,7 +140,7 @@ export async function thuVien(userId: number, nn?: NnVideo) {
       videoId: d.videoId,
       tieuDe: t.en,
       tieuDeVi: t.vi,
-      giay: d.lesson.videoDurationSeconds || null,
+      giay: giay.get(d.lessonId) ?? null,
       soCau: d.soCau,
       soTu: d.soTu,
     });
@@ -215,16 +216,29 @@ export async function thuVien(userId: number, nn?: NnVideo) {
   return { nhomLon, nhom, khoa, cuaToi, yeuThich };
 }
 
+/**
+ * Độ dài video YouTube của thư viện, lấy từ mốc câu phụ đề CUỐI (sát độ dài thật, không gồm phần đuôi không lời). Không đọc
+ * `lessons.video_duration_seconds`: cột đó từ 22/12/2026 chỉ là giờ video MÌNH LÀM, còn đây là video YouTube.
+ */
+async function giayTheoPhuDe(lessonIds: number[]): Promise<Map<number, number>> {
+  if (!lessonIds.length) return new Map();
+  const ds = await prisma.$queryRaw<Array<{ id: number; giay: number | null }>>`
+    SELECT lesson_id AS id, CASE WHEN jsonb_typeof(cues) = 'array' THEN ((cues->-1)->>'t')::float8 END AS giay
+    FROM lesson_transcripts WHERE lesson_id = ANY(${lessonIds}::int[])`;
+  return new Map(ds.filter((d) => (d.giay ?? 0) > 0).map((d) => [d.id, Math.round(d.giay!)]));
+}
+
 /** Danh sách video trong một khoá. */
 export async function videoCuaKhoa(courseId: number) {
   const ds = await prisma.lessonTranscript.findMany({
     where: { lesson: { section: { courseId } } },
     select: {
       lessonId: true, videoId: true, soCau: true, soTu: true,
-      lesson: { select: { title: true, videoDurationSeconds: true } },
+      lesson: { select: { title: true } },
     },
     orderBy: { lessonId: 'asc' },
   });
+  const giay = await giayTheoPhuDe(ds.map((d) => d.lessonId));
   return ds.map((d: (typeof ds)[number]) => {
     const t = tachTieuDe(d.lesson.title);
     return {
@@ -232,7 +246,7 @@ export async function videoCuaKhoa(courseId: number) {
       videoId: d.videoId,
       tieuDe: t.en,
       tieuDeVi: t.vi,
-      giay: d.lesson.videoDurationSeconds || null,
+      giay: giay.get(d.lessonId) ?? null,
       soCau: d.soCau,
       soTu: d.soTu,
     };

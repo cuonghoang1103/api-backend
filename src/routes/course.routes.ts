@@ -29,7 +29,7 @@ import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
-import { coVideo, giayTin, tongGiayTin, tongGiayTinTheoKhoa } from '../services/course/thoiLuongVideo.js';
+import { chiThamKhao, chotThoiLuong, coVideo, giayTiengAnh, giayTin, tongThoiLuong, tongThoiLuongTheoKhoa, type BaiVideo, type TongThoiLuong } from '../services/course/thoiLuongVideo.js';
 import { courseSuggestionRouter } from './courseSuggestion.routes.js';
 import { courseProjectRouter } from './courseProject.routes.js';
 
@@ -278,7 +278,9 @@ function resolveVideoTracks(
   detail: LessonDetailVideoFields | null | undefined,
   lessonVideoUrl?: string | null,
 ): Array<{ track: VideoTrackKey; url: string; platform: string; credit?: string | null }> {
-  const legacyUrl = detail?.videoUrl ?? lessonVideoUrl ?? null;
+  // Cột cũ chép theo track mặc định: bài chỉ có EX thì nó chính là link EN, không phải thêm một video VN.
+  const cot = detail?.videoUrl ?? lessonVideoUrl ?? null;
+  const legacyUrl = cot && cot === detail?.videoUrlEn ? null : cot;
   const legacyPlatform = detail?.videoPlatform ?? (isYouTubeUrl(legacyUrl) ? 'EMBED' : 'DIRECT');
   const legacyIsYouTube = isYouTubeUrl(legacyUrl);
 
@@ -387,6 +389,17 @@ function normalizePublishedAt(status: string, currentPublishedAt?: Date | null):
   return null;
 }
 
+/** Trường thời lượng của một bài trong mọi mục lục. App đã phát hành đọc `videoDurationSeconds` ⇒ giữ tên. */
+function truongThoiLuong(bai: BaiVideo) {
+  const en = giayTiengAnh(bai);
+  return {
+    videoDurationSeconds: giayTin(bai),
+    coVideo: coVideo(bai),
+    ...(en ? { giayTiengAnh: en } : {}),
+    ...(chiThamKhao(bai) ? { chiThamKhao: true } : {}),
+  };
+}
+
 async function syncCourseStats(courseId: number) {
   const sections = await prisma.courseSection.findMany({
     where: { courseId },
@@ -394,10 +407,7 @@ async function syncCourseStats(courseId: number) {
   });
 
   const totalLessons = sections.reduce((sum, section) => sum + section.lessons.length, 0);
-  const totalDurationSeconds = sections.reduce(
-    (sum, section) => sum + section.lessons.reduce((lessonSum, lesson) => lessonSum + lesson.videoDurationSeconds, 0),
-    0,
-  );
+  const totalDurationSeconds = (await tongThoiLuongTheoKhoa([courseId])).get(courseId)?.giay ?? 0;
 
   await prisma.course.update({
     where: { id: courseId },
@@ -469,8 +479,6 @@ async function serializeCourse(
   // empty field and a subsequent save wipes the uploaded video. Students
   // still get the redacted URL + a signed one at play time.
   const isAdminView = Boolean(options?.includeDraftLessons);
-  // MÀN SOẠN (/courses/admin/*, không có userId) nhận thời lượng GỐC: trả số đã lọc thì lần lưu bài kế tiếp ghi đè 0 vào cột.
-  const manSoan = isAdminView && !options?.userId;
   const hocThu = await baiHocThuCuaKhoa(courseId); // luật duy nhất: services/course/hocThu.ts
 
   const totalPublishedLessons = course.sections.reduce(
@@ -481,6 +489,7 @@ async function serializeCourse(
   const enrollmentProgress = totalPublishedLessons > 0
     ? Math.round((completedLessons / totalPublishedLessons) * 100)
     : 0;
+  const thoiLuong = tongThoiLuong(course.sections.flatMap((s) => s.lessons));
 
   return {
     id: course.id,
@@ -505,7 +514,8 @@ async function serializeCourse(
     isFeatured: course.isFeatured,
     isPublished: course.isPublished,
     publishedAt: course.publishedAt,
-    totalDurationSeconds: tongGiayTin(course.sections.flatMap((s) => s.lessons)),
+    totalDurationSeconds: thoiLuong.giay,
+    thoiLuong,
     totalLessons: course.totalLessons,
     // Real enrollment count (accurate on every load) instead of the
     // drifting totalStudents counter — the counter wasn't incremented on
@@ -543,7 +553,7 @@ async function serializeCourse(
       sortOrder: section.sortOrder,
       isLocked: section.isLocked,
       lessonCount: section.lessons.length,
-      totalDurationSeconds: tongGiayTin(section.lessons),
+      totalDurationSeconds: tongThoiLuong(section.lessons).giay,
       createdAt: section.createdAt,
       updatedAt: section.updatedAt,
       lessons: section.lessons.map((lesson) => {
@@ -556,8 +566,7 @@ async function serializeCourse(
           slug: lesson.slug,
           description: lesson.description,
           lessonType: lesson.lessonType,
-          videoDurationSeconds: manSoan ? lesson.videoDurationSeconds : giayTin(lesson),
-          coVideo: coVideo(lesson),
+          ...truongThoiLuong(lesson),
           thumbnailUrl: lesson.thumbnailUrl,
           // Màn soạn của admin nhận cờ GỐC trong CSDL (lưu lại không được làm đổi dữ liệu); mọi nơi khác theo luật học thử.
           isFreePreview: isAdminView || options?.coGocHocThu ? lesson.isFreePreview : hocThu.has(lesson.id),
@@ -697,14 +706,14 @@ const CHON_THE_KHOA = {
 type HangTheKhoa = Prisma.CourseGetPayload<{ select: typeof CHON_THE_KHOA }>;
 
 /** Một thẻ khoá trong `GET /courses` — cùng tên trường với `serializeCourse`, bỏ phần nội dung. */
-export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean, cfg: CauHinhQuyen, giay: number) {
+export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean, cfg: CauHinhQuyen, thoiLuong?: TongThoiLuong) {
   const { _count, category, instructor, semester, avgRating, ...con } = c;
   return {
     ...con,
     // Giá + nhãn miễn phí/Pro/trả phí theo chế độ ĐANG HIỆU LỰC (admin đặt), đè ba cột CSDL.
     // ⚠️ Số phải là Number (truongQuyen đã đổi) — Decimal ra JSON là CHUỖI, app iOS khai Double ⇒ giải mã hỏng câm.
     ...truongQuyen(c, cfg),
-    totalDurationSeconds: giay, // cột của khoá cộng từ số sai (WEB-30) — 0 thì thẻ khoá ẩn giờ
+    ...truongTongGio(thoiLuong),
     avgRating: Number(avgRating),
     // Đếm thật, không lấy cột `totalStudents` — cột đó trôi vì không phải lối ghi danh nào cũng cộng vào.
     totalStudents: _count.enrollments,
@@ -718,6 +727,11 @@ export function dongGoiTheKhoa(c: HangTheKhoa, isEnrolled: boolean, cfg: CauHinh
     semesterOrdinal: semester?.ordinal,
     isEnrolled,
   };
+}
+
+/** Tổng giờ trên thẻ khoá — cùng nguồn với trang khoá. `thoiLuongThieu` = còn video chưa đo ⇒ giao diện ghi "hơn …". */
+function truongTongGio(t?: TongThoiLuong) {
+  return { totalDurationSeconds: t?.giay ?? 0, ...(t && t.soDaDo < t.soVideo ? { thoiLuongThieu: true } : {}) };
 }
 
 /**
@@ -813,7 +827,7 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
     const cfg = await cauHinhQuyen();
     const [vaoHocDuoc, giay] = await Promise.all([
       khoaVaoHocDuoc(req.userId, danhSach, gon, cfg),
-      tongGiayTinTheoKhoa(danhSach.map((c) => c.id)),
+      tongThoiLuongTheoKhoa(danhSach.map((c) => c.id)),
     ]);
 
     // Có người đăng nhập ⇒ phản hồi mang isEnrolled riêng của họ ⇒ KHÔNG cho tầng cache chung giữ (22/10/2026).
@@ -821,7 +835,7 @@ router.get('/', optionalAuth, async (req, res: Response<ApiResponse>, next) => {
     else if (gon) res.set('Cache-Control', 'public, max-age=120, stale-while-revalidate=600');
     res.json({
       success: true,
-      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id), cfg, giay.get(c.id) ?? 0)),
+      data: danhSach.map((c) => dongGoiTheKhoa(c, vaoHocDuoc.has(c.id), cfg, giay.get(c.id))),
       pagination: { page: Number(page), limit: Number(size), total, totalPages: Math.ceil(total / Number(size)) },
     });
   } catch (error) { next(error); }
@@ -934,7 +948,7 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
       }
     }
 
-    const giay = await tongGiayTinTheoKhoa(ds.map((c) => c.id));
+    const giay = await tongThoiLuongTheoKhoa(ds.map((c) => c.id));
     const ghiDanh = new Map<number, { soBaiXong: number }>();
     if (req.userId && ds.length > 0) {
       const rows = await prisma.enrollment.findMany({
@@ -952,7 +966,7 @@ router.get('/chuong-trinh', optionalAuth, async (req, res: Response<ApiResponse>
       ...dongGoiMonChuongTrinh(c, ghiDanh.get(c.id)),
       ...theoCheDo(c),
       dangSoan: laDangSoan(soan.get(c.id)),
-      totalDurationSeconds: giay.get(c.id) ?? 0, // cột của khoá cộng từ số sai (WEB-30) — 0 thì thẻ khoá ẩn giờ
+      ...truongTongGio(giay.get(c.id)),
     }));
     const { nam, chuaXep } = xepChuongTrinh(mon);
     const sapRaMat = nhomSapRaMat(sapRa.map((c) => ({
@@ -1428,7 +1442,6 @@ router.post('/lessons', authenticate, requireAdmin('ROLE_ADMIN'), async (req, re
         content: toNullableString(req.body.content),
         lessonType: normalizeLessonType(req.body.lessonType),
         videoUrl: toNullableString(req.body.videoUrl),
-        videoDurationSeconds: toOptionalNumber(req.body.videoDurationSeconds) ?? 0,
         thumbnailUrl: toNullableString(req.body.thumbnailUrl),
         isFreePreview: Boolean(req.body.isFreePreview),
         isPublished: Boolean(req.body.isPublished),
@@ -1452,6 +1465,7 @@ router.post('/lessons', authenticate, requireAdmin('ROLE_ADMIN'), async (req, re
     });
 
     await syncLegacyVideoColumns(created.id);
+    await chotThoiLuong(created.id, null, toOptionalNumber(req.body.videoDurationSeconds));
 
     const courseId = (await prisma.courseSection.findUnique({ where: { id: sectionId }, select: { courseId: true } }))?.courseId;
     if (courseId) await syncCourseStats(courseId);
@@ -1471,7 +1485,7 @@ router.post('/lessons', authenticate, requireAdmin('ROLE_ADMIN'), async (req, re
 router.put('/lessons/:id', authenticate, requireAdmin('ROLE_ADMIN'), async (req, res: Response<ApiResponse>, next) => {
   try {
     const id = parseInt(req.params.id, 10);
-    const existing = await prisma.lesson.findUnique({ where: { id }, include: { section: true } });
+    const existing = await prisma.lesson.findUnique({ where: { id }, include: { section: true, details: true } });
     if (!existing) throw new AppError('Lesson not found', 404);
 
     const nextTitle = req.body.title !== undefined ? String(req.body.title).trim() : existing.title;
@@ -1489,7 +1503,6 @@ router.put('/lessons/:id', authenticate, requireAdmin('ROLE_ADMIN'), async (req,
         ...(req.body.content !== undefined ? { content: toNullableString(req.body.content) } : {}),
         ...(req.body.lessonType !== undefined ? { lessonType: normalizeLessonType(req.body.lessonType) } : {}),
         ...(req.body.videoUrl !== undefined ? { videoUrl: toNullableString(req.body.videoUrl) } : {}),
-        ...(req.body.videoDurationSeconds !== undefined ? { videoDurationSeconds: Number(req.body.videoDurationSeconds) } : {}),
         ...(req.body.thumbnailUrl !== undefined ? { thumbnailUrl: toNullableString(req.body.thumbnailUrl) } : {}),
         ...(req.body.isFreePreview !== undefined ? { isFreePreview: Boolean(req.body.isFreePreview) } : {}),
         ...(req.body.isPublished !== undefined ? { isPublished: Boolean(req.body.isPublished) } : {}),
@@ -1534,6 +1547,7 @@ router.put('/lessons/:id', authenticate, requireAdmin('ROLE_ADMIN'), async (req,
       // `videoUrl` edit (the old single-video form) must stay authoritative.
       if (Object.keys(trackPatch).length > 0) await syncLegacyVideoColumns(id);
     }
+    await chotThoiLuong(id, existing, toOptionalNumber(req.body.videoDurationSeconds));
 
     const courseId = (await prisma.courseSection.findUnique({ where: { id: updated.sectionId }, select: { courseId: true } }))?.courseId;
     if (courseId) await syncCourseStats(courseId);
@@ -1580,6 +1594,7 @@ router.put('/lessons/:lessonId/detail', authenticate, requireAdmin('ROLE_ADMIN')
   try {
     const lessonId = parseInt(req.params.lessonId, 10);
     const trackPatch = videoTrackWritePatch(req.body);
+    const truoc = await prisma.lesson.findUnique({ where: { id: lessonId }, include: { details: true } });
     await prisma.lessonDetail.upsert({
       where: { lessonId },
       create: {
@@ -1601,6 +1616,7 @@ router.put('/lessons/:lessonId/detail', authenticate, requireAdmin('ROLE_ADMIN')
       },
     });
     if (Object.keys(trackPatch).length > 0) await syncLegacyVideoColumns(lessonId);
+    await chotThoiLuong(lessonId, truoc);
     const detail = await prisma.lessonDetail.findUnique({ where: { lessonId } });
     res.json({ success: true, data: {
       ...detail,
@@ -1965,7 +1981,7 @@ router.get('/:slug', optionalAuthConHan, async (req, res: Response<ApiResponse>,
         instructor: { select: { id: true, username: true, avatarUrl: true, bio: true } },
         sections: {
           // `details` (chỉ cột liên kết video) để đếm đúng bài có video.
-          include: { lessons: { where: { isPublished: true }, orderBy: { sortOrder: 'asc' }, include: { details: { select: { videoUrl: true, videoUrlVi: true, videoUrlEn: true, videoUrlYt: true, defaultVideoTrack: true } } } } },
+          include: { lessons: { where: { isPublished: true }, orderBy: { sortOrder: 'asc' }, include: { details: { select: { videoUrl: true, videoUrlVi: true, videoUrlEn: true, videoUrlYt: true, videoViSeconds: true, videoEnSeconds: true } } } } },
           orderBy: { sortOrder: 'asc' },
         },
         reviews: { where: { isApproved: true }, take: 10, orderBy: { createdAt: 'desc' } },
@@ -2142,8 +2158,7 @@ router.get('/:id/curriculum', optionalAuthConHan, async (req, res: Response<ApiR
               slug: lesson.slug,
               description: lesson.description,
               lessonType: lesson.lessonType,
-              videoDurationSeconds: giayTin(lesson),
-              coVideo: coVideo(lesson),
+              ...truongThoiLuong(lesson),
               thumbnailUrl: lesson.thumbnailUrl,
               isFreePreview: access.isAdmin ? lesson.isFreePreview : hocThu.has(lesson.id),
               sortOrder: lesson.sortOrder,
@@ -2161,8 +2176,7 @@ router.get('/:id/curriculum', optionalAuthConHan, async (req, res: Response<ApiR
             slug: lesson.slug,
             description: lesson.description,
             lessonType: lesson.lessonType,
-            videoDurationSeconds: giayTin(lesson),
-            coVideo: coVideo(lesson),
+            ...truongThoiLuong(lesson),
             thumbnailUrl: lesson.thumbnailUrl,
             isFreePreview: hocThu.has(lesson.id),
             sortOrder: lesson.sortOrder,
@@ -2195,40 +2209,16 @@ router.get('/:id/progress', authenticate, async (req, res: Response<ApiResponse>
   } catch (error) { next(error); }
 });
 
-// Report a lesson's real video duration (measured client-side once the
-// video's metadata loads — works for BOTH uploaded R2 videos and YouTube
-// embeds via the IFrame API). We only fill in when the stored value is 0
-// (unknown), so the first accurate reading wins and no authed user can
-// overwrite an admin-set duration. Re-syncs the course/section totals.
-//
-// 22/12/2026: chỉ nhận số của ĐÚNG track mặc định (`track` trong body). Trước đó track nào đang phát cũng ghi được, nên
-// bài postgresql 0.2 mang 15574 giây (4h20 — video YouTube cả khoá) trong khi video chính dài vài phút.
+// App và bản web cũ vẫn gửi thời lượng đo ở máy người xem về đây. Từ 22/12/2026 KHÔNG ghi gì nữa: số do ffprobe đo lúc gắn
+// video (scripts/do-thoi-luong-video.mjs → thoi-luong-seed.mjs) hoặc lúc admin tải lên. Trước đó người xem đầu tiên quyết định
+// con số, nên bài postgresql 0.2 mang 15574 giây (4h20 — video YouTube cả khoá). Giữ đường này để máy khách cũ không nhận 404.
 router.post('/lessons/:lessonId/duration', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const lessonId = parseInt(req.params.lessonId, 10);
     if (isNaN(lessonId)) throw new AppError('Invalid lesson ID', 400);
-    const seconds = Math.round(Number(req.body?.seconds));
-    if (!Number.isFinite(seconds) || seconds <= 0 || seconds > 24 * 3600) {
-      throw new AppError('Invalid duration', 400);
-    }
-    const lesson = await prisma.lesson.findUnique({
-      where: { id: lessonId },
-      select: { id: true, videoUrl: true, videoDurationSeconds: true, details: true, section: { select: { courseId: true } } },
-    });
+    const lesson = await prisma.lesson.findUnique({ where: { id: lessonId }, select: { videoUrl: true, details: true } });
     if (!lesson) throw new AppError('Lesson not found', 404);
-
-    const tracks = resolveVideoTracks(lesson.details, lesson.videoUrl);
-    // Client cũ không gửi `track`: chỉ tin khi bài có đúng một video.
-    const dungTrack = req.body?.track
-      ? normalizeVideoTrack(req.body.track) === resolveDefaultVideoTrack(tracks, lesson.details)
-      : tracks.length <= 1;
-    let value = lesson.videoDurationSeconds;
-    if (lesson.videoDurationSeconds === 0 && dungTrack) {
-      await prisma.lesson.update({ where: { id: lessonId }, data: { videoDurationSeconds: seconds } });
-      value = seconds;
-      if (lesson.section?.courseId) await syncCourseStats(lesson.section.courseId);
-    }
-    res.json({ success: true, data: { lessonId, videoDurationSeconds: value } });
+    res.json({ success: true, data: { lessonId, videoDurationSeconds: giayTin(lesson) } });
   } catch (error) { next(error); }
 });
 
@@ -2732,6 +2722,7 @@ router.post(
       const publicUrl = r2BuildPublicUrl(key);
       const dur = Number(durationSeconds);
       const hasDur = Number.isFinite(dur) && dur > 0;
+      const giayMoi = hasDur ? Math.round(dur) : null; // trình duyệt của admin đo từ tệp gốc; thiếu ⇒ để trống, không giữ số cũ
 
       // Remember the OLD DIRECT video so we can delete it from R2 after we
       // swap in the new one — no orphaned/duplicated objects on replace.
@@ -2748,10 +2739,10 @@ router.post(
       const oldWasPrivateDirect = isPrivateDirectVideo(oldPlatform ?? undefined, oldUrl) && oldUrl !== publicUrl;
 
       const trackData = track === 'EN'
-        ? { videoUrlEn: publicUrl, videoPlatformEn: 'DIRECT' }
+        ? { videoUrlEn: publicUrl, videoPlatformEn: 'DIRECT', videoEnSeconds: giayMoi }
         : track === 'VI'
-          ? { videoUrlVi: publicUrl, videoPlatformVi: 'DIRECT' }
-          : { videoPlatform: 'DIRECT', videoUrl: publicUrl };
+          ? { videoUrlVi: publicUrl, videoPlatformVi: 'DIRECT', videoViSeconds: giayMoi }
+          : { videoPlatform: 'DIRECT', videoUrl: publicUrl, ...(lesson.details?.videoUrlVi ? {} : { videoViSeconds: giayMoi }) };
 
       await prisma.lesson.update({
         where: { id: lessonId },
@@ -2759,7 +2750,6 @@ router.post(
           // A track upload leaves the lesson-level URL to syncLegacyVideoColumns,
           // which points it at whichever track is the default.
           ...(track ? {} : { videoUrl: publicUrl }),
-          ...(hasDur ? { videoDurationSeconds: Math.round(dur) } : {}),
           details: {
             upsert: {
               create: { videoPlatform: 'DIRECT', ...(track ? {} : { videoUrl: publicUrl }), ...trackData },
@@ -2769,6 +2759,7 @@ router.post(
         },
       });
       if (track) await syncLegacyVideoColumns(lessonId);
+      await chotThoiLuong(lessonId);
 
       // Fire-and-forget delete of the previous R2 object (never block the
       // response; a failed delete just leaves one object the sweep can catch).
@@ -2776,8 +2767,8 @@ router.post(
         deleteByUrl(oldUrl).catch((err) => logger.warn(`[video] old object delete failed: ${err?.message || err}`));
       }
 
-      // Keep course aggregates (totalDuration) in sync when we learned a duration.
-      if (hasDur) {
+      // Keep course aggregates (totalDuration) in sync.
+      {
         const sectionCourse = await prisma.lesson.findUnique({
           where: { id: lessonId },
           select: { section: { select: { courseId: true } } },
@@ -2869,6 +2860,7 @@ router.delete(
           await prisma.lesson.update({ where: { id: lessonId }, data: { videoUrl: null } });
         }
         await syncLegacyVideoColumns(lessonId);
+        await chotThoiLuong(lessonId, lesson);
         if (found && isPrivateDirectVideo(found.platform, found.url)) {
           deleteByUrl(found.url).catch((err) => logger.warn(`[video] delete failed: ${err?.message || err}`));
         }
@@ -2886,6 +2878,8 @@ router.delete(
           details: { upsert: { create: { videoPlatform: 'EMBED', videoUrl: null }, update: { videoPlatform: 'EMBED', videoUrl: null } } },
         },
       });
+
+      await chotThoiLuong(lessonId, lesson);
 
       if (wasPrivateDirect && oldUrl) {
         deleteByUrl(oldUrl).catch((err) => logger.warn(`[video] delete failed: ${err?.message || err}`));

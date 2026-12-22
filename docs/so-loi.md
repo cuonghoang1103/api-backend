@@ -5,6 +5,20 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (video bài giảng) — 42 video trên web không phát được: 41 tệp mp4 bị cắt giữa chừng, 1 tệp 0 byte (MP4CUT2212)
+- **Triệu chứng:** đo thời lượng 4.500 tệp bằng ffprobe thì 42 tệp báo `Invalid data found when processing input`; mở bài đó trên web là khung video đứng im. Nhiều nhất: operating-systems 10, postgresql 9, nodejs 5, testing 5.
+- **Nguyên nhân:** tệp trên R2 có `ftyp` + `mdat` nhưng KHÔNG có `moov`, kích thước là bội của 256 KB + 48 byte ⇒ lệnh nén bản web bị ngắt giữa chừng mà bước đẩy vẫn lấy tệp dở (tên mang mã băm của tệp dở; `da39a3ee` = băm của tệp rỗng). Chưa truy được lượt nén nào bị ngắt và vì sao. Mọi bước kiểm sau đó chỉ hỏi "URL có trả 200 không".
+- **Cách sửa:** nén + đẩy lại từ bản gốc `video.mp4` trên máy nhà (cả 42 bản gốc đọc được). Đợt này gắn 13 tệp mới, độ dài khớp bản gốc; 29 tệp còn lại đang nén, gắn ở đợt sau. Đã có chốt phát hiện: `scripts/do-thoi-luong-video.mjs` liệt kê tệp hỏng, `gan-web.mts` tự gọi sau mỗi lần gắn, `deploy-nha.sh` nhắc trước khi deploy.
+- **Ảnh hưởng:** 42 tệp ở 14 khoá (vài tệp gắn cho hơn một bài); tổng giờ của các khoá đó hiện "hơn … giờ" cho tới khi đẩy lại.
+- **Bài học:** HTTP 200 không có nghĩa là video phát được. Kiểm tệp media phải MỞ nó (ffprobe), và phải kiểm TRƯỚC khi đẩy lên kho.
+
+### 22/12/2026 — Web (khoá học) — thời lượng bài/khoá sai: bài 9 phút ghi 12 giờ, 2.137 bài có video ghi 0 phút (THOILUONG2212)
+- **Triệu chứng:** thẻ khoá và đầu trang khoá hiện tổng giờ vô lý hoặc không hiện; vd PRO192 0.1 ghi 12:00:00 (thật 11:54). Trong 974 bài công khai có số để so, 692 bài lệch.
+- **Nguyên nhân:** cột `lessons.video_duration_seconds` do TRÌNH PHÁT của người xem đầu tiên ghi (`POST /courses/lessons/:id/duration`), track nào đang phát cũng ghi được, kể cả video YouTube cả khoá; bài chưa ai mở thì 0. `course-seed.mjs` còn đặt lại 0 mỗi lần deploy cho bài khai `video:` YouTube.
+- **Cách sửa:** đo một lần bằng ffprobe ⇒ `content/course-videos/_thoi-luong.json`; hai cột mới `lesson_details.video_vi_seconds` / `video_en_seconds` (số đi CÙNG link, đổi link mà chưa đo thì null); `scripts/thoi-luong-seed.mjs` ghi vào CSDL lúc deploy; tổng = bài giảng Việt + video tiếng Anh tự quay, YouTube không tính, một tệp gắn nhiều bài chỉ tính một lần (`services/course/thoiLuongVideo.ts`). Đường báo thời lượng cũ vẫn trả lời nhưng không ghi.
+- **Ảnh hưởng:** không đụng tiến độ học. Tên trường API giữ nguyên cho app đã phát hành. Bài chỉ có YouTube nay ghi "Video tham khảo", không ghi phút.
+- **Bài học:** số liệu của mình thì đo ở nguồn, đừng để máy khách của người dùng quyết định; và số phải lưu cạnh đúng thứ nó mô tả (từng video), không lưu ở bài rồi đoán nó của video nào.
+
 ### 22/12/2026 — Phòng thi (đề tự soạn) — đáp án đúng dồn vào một chữ cái, chọn toàn A cũng đạt (DEVITRI2212)
 - **Triệu chứng:** 20 đề tự soạn có một chữ cái chiếm ≥ 50% đáp án đúng; 11 đề là 100% A (NEXTJS ×7, NODEJS FE-4, MAE101 Đề 10, WF ×2). Chọn A hết là đúng mọi câu một đáp án.
 - **Nguyên nhân:** người soạn viết đáp án đúng trước rồi mới thêm đáp án nhiễu, không có bước xáo; `scripts/exam-check.mjs` không đếm vị trí. Xáo lại không đơn giản: `exam_attempts.answers` và `feedback.perQuestion[].selected` lưu CHỈ SỐ, còn `exam.service.ts › buildReview` đọc phương án đang có ⇒ đổi thứ tự là bài cũ hiện sai.

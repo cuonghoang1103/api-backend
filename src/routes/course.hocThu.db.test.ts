@@ -265,13 +265,13 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
     assert.match((await call(p)).cache, /public/);
   });
 
-  it('thời lượng: màn soạn của admin nhận số GỐC, nơi khác nhận số đã lọc', async () => {
+  it('thời lượng: cột cũ (người xem ghi) không lọt ra nơi nào, kể cả màn soạn của admin', async () => {
     const k = khoa.code!;
     await prisma.lesson.update({ where: { id: k.thu2 }, data: { videoDurationSeconds: 15574 } });
     await prisma.lessonDetail.update({ where: { lessonId: k.thu2 }, data: { videoUrlVi: 'https://x.test/b.mp4', videoPlatformVi: 'DIRECT', defaultVideoTrack: 'VI' } });
     const lay = (r: any) => r.body.data.sections.flatMap((s: any) => s.lessons).find((l: any) => l.id === k.thu2);
     const soan = await call(`${C}/admin/${k.id}`, 'admin');
-    assert.equal(lay(soan).videoDurationSeconds, 15574);
+    assert.equal(lay(soan).videoDurationSeconds, 0);
     for (const ai of ['khach', 'admin'] as const) {
       const l = lay(await call(`${C}/${k.slug}?gon=1`, ai));
       assert.deepEqual([l.videoDurationSeconds, l.coVideo], [0, true], ai);
@@ -293,14 +293,13 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
     assert.equal((await call(p, 'khach', undefined, 'hong.hong.hong')).status, 200);
   });
 
-  it('báo thời lượng: chỉ nhận số của track mặc định', async () => {
+  it('báo thời lượng từ trình phát của người xem: nhận lời gọi (app cũ) nhưng không ghi gì', async () => {
     const k = khoa.free!;
     await prisma.lessonDetail.update({ where: { lessonId: k.thu1 }, data: { videoUrlVi: 'https://x.test/a.mp4', videoPlatformVi: 'DIRECT', defaultVideoTrack: 'VI' } });
     const doc = async () => (await prisma.lesson.findUniqueOrThrow({ where: { id: k.thu1 } })).videoDurationSeconds;
     await call(`${C}/lessons/${k.thu1}/duration`, 'thuong', { seconds: 15574, track: 'YT' });
     await call(`${C}/lessons/${k.thu1}/duration`, 'thuong', { seconds: 15574 });
-    assert.equal(await doc(), 0);
-    await call(`${C}/lessons/${k.thu1}/duration`, 'thuong', { seconds: 420, track: 'VI' });
-    assert.equal(await doc(), 420);
+    const r = await call(`${C}/lessons/${k.thu1}/duration`, 'thuong', { seconds: 420, track: 'VI' });
+    assert.deepEqual([r.status, r.body.data.videoDurationSeconds, await doc()], [200, 0, 0]);
   });
 });

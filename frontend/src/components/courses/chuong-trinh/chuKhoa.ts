@@ -42,6 +42,7 @@ export const CHU_KHOA = {
     khoa: 'Đã khoá',
     hocThu: 'Học thử',
     videoNgan: 'Video',
+    videoThamKhao: 'Video tham khảo',
     quizNgan: 'Bài kiểm tra',
     baiDoc: 'Bài đọc',
     canDangNhap: 'Đăng nhập để ghi danh và lưu tiến độ học của bạn.',
@@ -59,7 +60,6 @@ export const CHU_KHOA = {
     soChuong: (n: number) => `${n} chương`,
     soBai: (n: number) => `${n.toLocaleString('vi-VN')} bài`,
     soBaiDuKien: (n: number) => `${n.toLocaleString('vi-VN')} bài dự kiến`,
-    videoDai: (d: string) => `${d} video`,
     hocVien: (n: number) => `${n.toLocaleString('vi-VN')} học viên`,
     ngonNgu: {
       Vietnamese: 'Tiếng Việt', English: 'Tiếng Anh', vi: 'Tiếng Việt', en: 'Tiếng Anh',
@@ -108,6 +108,7 @@ export const CHU_KHOA = {
     khoa: 'Locked',
     hocThu: 'Preview',
     videoNgan: 'Video',
+    videoThamKhao: 'Reference video',
     quizNgan: 'Quiz',
     baiDoc: 'Reading',
     canDangNhap: 'Sign in to enrol and keep your progress.',
@@ -125,7 +126,6 @@ export const CHU_KHOA = {
     soChuong: (n: number) => `${n} ${n === 1 ? 'chapter' : 'chapters'}`,
     soBai: (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'lesson' : 'lessons'}`,
     soBaiDuKien: (n: number) => `${n.toLocaleString('en-US')} planned lessons`,
-    videoDai: (d: string) => `${d} of video`,
     hocVien: (n: number) => `${n.toLocaleString('en-US')} ${n === 1 ? 'learner' : 'learners'}`,
     ngonNgu: {
       Vietnamese: 'Vietnamese', English: 'English', vi: 'Vietnamese', en: 'English',

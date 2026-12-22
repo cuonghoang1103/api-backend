@@ -570,6 +570,10 @@ export interface LessonDto {
   videoDurationSeconds: number;
   /** Bài có video (đọc từ liên kết, không từ thời lượng — thời lượng 0 nghĩa là chưa biết). */
   coVideo?: boolean;
+  /** Phần video tiếng Anh tự quay nằm trong `videoDurationSeconds` (vắng = 0). */
+  giayTiengAnh?: number;
+  /** Bài chỉ có video YouTube tham khảo — không vào tổng giờ của khoá. */
+  chiThamKhao?: boolean;
   thumbnailUrl?: string;
   isFreePreview: boolean;
   isPublished: boolean;
@@ -596,6 +600,15 @@ export interface CourseDocument {
   fileType?: string;
   downloadCount: number;
   createdAt?: string;
+}
+
+/** Giờ video MÌNH LÀM (Việt + tiếng Anh tự quay), phần đã đo. Backend `services/course/thoiLuongVideo.ts`. */
+export interface TongThoiLuong {
+  giay: number;
+  giayVi: number;
+  giayEn: number;
+  soVideo: number;
+  soDaDo: number;
 }
 
 export interface CourseSection {
@@ -635,6 +648,10 @@ export interface Course {
   isPublished: boolean;
   publishedAt?: string;
   totalDurationSeconds: number;
+  /** Danh sách khoá: còn video chưa đo ⇒ ghi "hơn …". */
+  thoiLuongThieu?: boolean;
+  /** Trang khoá: tổng ghi tách Việt / Anh. Máy chủ cũ không có ⇒ undefined. */
+  thoiLuong?: TongThoiLuong;
   totalLessons: number;
   totalStudents: number;
   totalReviews: number;
@@ -1568,6 +1585,8 @@ export interface MonChuongTrinh {
   language: string;
   totalLessons: number;
   totalDurationSeconds: number;
+  /** Còn video chưa đo ⇒ thẻ ghi "hơn …". */
+  thoiLuongThieu?: boolean;
   totalStudents: number;
   avgRating: number;
   totalReviews: number;

@@ -64,9 +64,7 @@ export interface TrangHocV2Props {
   setExpandedSections: Dispatch<SetStateAction<Set<number>>>;
   toggleSection: (id: number) => void;
   lessonDuration: (lesson: { id: number; videoDurationSeconds?: number }) => number;
-  sectionDuration: (section: {
-    lessons?: Array<{ id: number; videoDurationSeconds?: number }>;
-  }) => number;
+  sectionDuration: (section: { totalDurationSeconds?: number }) => number;
   videoTracks: LessonVideoTrack[];
   activeTrack: VideoTrackKey | null;
   activeVideo: LessonVideoTrack | null;
@@ -75,7 +73,6 @@ export interface TrangHocV2Props {
   resumeAt: number;
   dangKyPlayer: (h: BoDieuKhienVideoV2) => () => void;
   savePosition: (seconds: number, force?: boolean) => void;
-  reportDuration: (lessonId: number, seconds: number) => void;
   layGiayVideo: () => number | null;
   tuaToiMoc: (giay: number, track: VideoTrackKey | null) => void;
   khungVideoRef: RefObject<HTMLDivElement>;
@@ -128,6 +125,7 @@ export default function TrangHocV2({
   expandedSections,
   toggleSection,
   lessonDuration,
+  sectionDuration,
   videoTracks,
   activeTrack,
   activeVideo,
@@ -136,7 +134,6 @@ export default function TrangHocV2({
   resumeAt,
   dangKyPlayer,
   savePosition,
-  reportDuration,
   layGiayVideo,
   tuaToiMoc,
   khungVideoRef,
@@ -439,6 +436,7 @@ export default function TrangHocV2({
               xemThu={xemThu}
               isCompleted={isCompleted}
               lessonDuration={lessonDuration}
+              sectionDuration={sectionDuration}
               expandedSections={expandedSections}
               toggleSection={toggleSection}
               onChonBai={chonBaiV2}
@@ -478,7 +476,6 @@ export default function TrangHocV2({
             resumeAt={resumeAt}
             dangKyPlayer={dangKyPlayer}
             savePosition={savePosition}
-            reportDuration={reportDuration}
             layGiayVideo={layGiayVideo}
             tuaToiMoc={tuaToiMoc}
             khungVideoRef={khungVideoRef}
@@ -558,6 +555,7 @@ export default function TrangHocV2({
                 xemThu={xemThu}
                 isCompleted={isCompleted}
                 lessonDuration={lessonDuration}
+                sectionDuration={sectionDuration}
                 expandedSections={expandedSections}
                 toggleSection={toggleSection}
                 onChonBai={chonBaiV2}

@@ -36,10 +36,10 @@ export default {
     'ctw-09-giang-vien-lop-hoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-afeaf35e.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 4 — Khách hàng (cổng khách) ── */
-    'ctw-10-cong-khach-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-10fd83d3.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-10-cong-khach-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-6c6aeeb4.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 5 — Nâng cao: AI, agent, tích hợp ── */
     'ctw-11-ai-agent-tich-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-11-ai-agent-tich-hop-b6b82e63.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-12-app-may-tinh-dien-thoai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-93cbc1c3.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-12-app-may-tinh-dien-thoai': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/05-nang-cao-ai-tich-hop/05-12-app-may-tinh-dien-thoai-747c1dd2.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

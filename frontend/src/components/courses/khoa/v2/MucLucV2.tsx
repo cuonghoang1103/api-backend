@@ -25,12 +25,11 @@ import type { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
 import {
   giaiMa,
   tachSoChuong,
-  thoiLuongChuong,
-  thoiLuongGio,
   thoiLuongVideo,
   type BoChuKhoaV2,
 } from './chuKhoaV2';
 import v2s from './v2.module.css';
+import { chuTongVideo, gioPhut } from '@/lib/thoiLuongKhoa';
 
 export interface MucLucV2Props {
   course: Course;
@@ -119,7 +118,7 @@ export function MucLucV2({
   const soTuTieuDe = sections.map((sec) => tachSoChuong(giaiMa(pickLang(sec.title, locale))).so);
   const moiChuongCoSo = soTuTieuDe.every((so) => so != null);
   const batDauTu = soTuTieuDe[0] === 0 ? 0 : 1;
-  const gioSub = thoiLuongGio(giayVideo, nn);
+  const gioSub = sapRaMat ? '' : chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, nn);
   const soDaXong =
     baiXong.size > 0
       ? baiXong.size
@@ -130,7 +129,7 @@ export function MucLucV2({
   const dongPhu = [
     soChuong > 0 ? t.soChuong(soChuong) : '',
     soBai > 0 ? (sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai)) : '',
-    gioSub ? t.videoDai(gioSub) : '',
+    gioSub,
     course.isEnrolled && !sapRaMat && soBai > 0 ? c.daXongTrenTong(soDaXong, soBai) : '',
   ]
     .filter(Boolean)
@@ -257,7 +256,7 @@ export function MucLucV2({
             const giayChuong =
               section.totalDurationSeconds ||
               baiChuong.reduce((tg, l) => tg + (l.videoDurationSeconds || 0), 0);
-            const tlChuong = !sapRaMat ? thoiLuongChuong(giayChuong, nn) : '';
+            const tlChuong = !sapRaMat ? gioPhut(giayChuong, nn) : '';
             const locked = Boolean(section.isLocked && !course.hasPaidAccess && !course.isAdmin);
             const panelId = `chuong-v2-${section.id}`;
 
@@ -296,7 +295,7 @@ export function MucLucV2({
                       {ten}
                     </span>
 
-                    <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-ct-xs tabular-nums text-ct-text-3">
+                    <span className="flex shrink-0 flex-wrap items-center justify-end gap-x-1 whitespace-nowrap text-ct-xs tabular-nums text-ct-text-3 max-sm:max-w-[6.5rem]">
                       {soBaiChuong > 0 && (
                         <span>
                           {course.isEnrolled && !sapRaMat && baiChuong.length > 0
@@ -305,8 +304,9 @@ export function MucLucV2({
                         </span>
                       )}
                       {tlChuong && (
-                        <span className="hidden sm:inline">
-                          {soBaiChuong > 0 ? `· ${tlChuong}` : tlChuong}
+                        <span>
+                          {soBaiChuong > 0 && <span className="hidden sm:inline">· </span>}
+                          {tlChuong}
                         </span>
                       )}
                       {locked && (
@@ -341,9 +341,13 @@ export function MucLucV2({
                       const hocThu = Boolean(!sapRaMat && lesson.isFreePreview && !course.isEnrolled);
                       const moDuoc = (coQuyenHoc && !locked && !sapRaMat) || hocThu;
                       const thoiLuongBai =
-                        !sapRaMat && lesson.videoDurationSeconds >= 60
-                          ? thoiLuongVideo(lesson.videoDurationSeconds, nn)
-                          : '';
+                        sapRaMat
+                          ? ''
+                          : lesson.videoDurationSeconds > 0
+                            ? thoiLuongVideo(lesson.videoDurationSeconds, nn)
+                            : lesson.chiThamKhao && lesson.lessonType !== 'QUIZ'
+                              ? t.videoThamKhao
+                              : '';
 
                       const noiDung = (
                         <>

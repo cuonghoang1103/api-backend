@@ -18,10 +18,11 @@ import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
 import { AnhBia } from '@/components/courses/chuong-trinh/KhoaHoc';
-import { dinhGio, type BoChu, type NgonNgu } from '@/components/courses/chuong-trinh/chu';
+import { type BoChu, type NgonNgu } from '@/components/courses/chuong-trinh/chu';
 import type { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
 import { dinhGiaVnd, type BoChuKhoaV2 } from './chuKhoaV2';
 import v2s from './v2.module.css';
+import { chuTachVideo, chuThieuDo, chuTongVideo } from '@/lib/thoiLuongKhoa';
 
 const BAN_KINH_VONG = 24;
 const CHU_VI_VONG = 2 * Math.PI * BAN_KINH_VONG;
@@ -125,13 +126,15 @@ export function TheDangKyV2({
   const hienFormMa = !sapRaMat && !coQuyenHoc && (isPaidCourse || isCodeCourse || canNhapLaiMa);
   const laNutChinhMa = isCodeCourse || canNhapLaiMa || !COURSE_PAYMENT_ENABLED;
 
-  const thoiLuongGom = giayVideo >= 60 ? dinhGio(giayVideo, nn) : '';
-  const mucBaoGom: Array<{ key: string; icon: ReactNode; chu: string }> = [
+  const thoiLuong = course.thoiLuong ?? { giay: giayVideo, giayVi: giayVideo, giayEn: 0, soVideo: 0, soDaDo: 0 };
+  const thoiLuongGom = sapRaMat ? '' : chuTongVideo(thoiLuong, nn);
+  const tachGom = [chuTachVideo(thoiLuong, nn), course.isAdmin ? chuThieuDo(thoiLuong, nn) : ''].filter(Boolean).join(' · ');
+  const mucBaoGom: Array<{ key: string; icon: ReactNode; chu: string; phu?: string }> = [
     ...(soChuong > 0 || soBai > 0
       ? [{ key: 'cb', icon: <Layers size={16} />, chu: k.gomChuongBai(soChuong, soBai, sapRaMat) }]
       : []),
     ...(thoiLuongGom
-      ? [{ key: 'vid', icon: <PlayCircle size={16} />, chu: t.videoDai(thoiLuongGom) }]
+      ? [{ key: 'vid', icon: <PlayCircle size={16} />, chu: thoiLuongGom, phu: tachGom }]
       : []),
     ...(bg && bg.soBaiSlide > 0
       ? [{ key: 'slide', icon: <Presentation size={16} />, chu: k.gomSlide(bg.soBaiSlide) }]
@@ -341,7 +344,10 @@ export function TheDangKyV2({
                   <span aria-hidden="true" className="shrink-0 text-ct-text-3">
                     {muc.icon}
                   </span>
-                  <span className="min-w-0 break-words">{muc.chu}</span>
+                  <span className="min-w-0 break-words">
+                    {muc.chu}
+                    {muc.phu && <span className="block text-ct-xs text-ct-text-3">{muc.phu}</span>}
+                  </span>
                 </li>
               ))}
             </ul>

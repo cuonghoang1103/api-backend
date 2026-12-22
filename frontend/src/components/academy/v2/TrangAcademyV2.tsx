@@ -66,6 +66,7 @@ function sangMonChuongTrinh(course: Course, pct: number): MonChuongTrinh {
     language: course.language,
     totalLessons: course.totalLessons || 0,
     totalDurationSeconds: course.totalDurationSeconds || 0,
+    thoiLuongThieu: course.thoiLuongThieu,
     totalStudents: course.totalStudents || 0,
     avgRating: course.avgRating || 0,
     totalReviews: course.totalReviews || 0,

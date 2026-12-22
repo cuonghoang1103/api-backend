@@ -276,10 +276,6 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   // Document id currently being resolved for in-browser preview (spinner on
   // its "Xem" button while we fetch the signed URL for the office viewer).
   const [previewingDocId, setPreviewingDocId] = useState<number | null>(null);
-  // Durations measured client-side this session (lessonId → seconds).
-  // Overlays the stored videoDurationSeconds so section/lesson labels
-  // update in real time as each video's metadata loads — no reload.
-  const [durationOverrides, setDurationOverrides] = useState<Record<number, number>>({});
   // Certificate (earned at 100%) + the 10%-off code redeemed from it.
   const [certificate, setCertificate] = useState<{ id: number; certificateNumber: string } | null>(null);
   const [redeemCode, setRedeemCode] = useState<{ code: string; expiresAt: string | null } | null>(null);
@@ -528,27 +524,10 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       .catch(() => { /* best-effort — never block playback */ });
   }, [course, currentLesson]);
 
-  // Effective duration = this session's measured value (if any) else the
-  // stored one. Used for the sidebar labels + section totals.
-  const lessonDuration = (lesson: { id: number; videoDurationSeconds?: number }) =>
-    durationOverrides[lesson.id] ?? lesson.videoDurationSeconds ?? 0;
-  const sectionDuration = (section: { lessons?: Array<{ id: number; videoDurationSeconds?: number }> }) =>
-    (section.lessons || []).reduce((sum, l) => sum + lessonDuration(l), 0);
-
-  // Record a lesson's measured duration once per session, and persist it
-  // server-side (the API only fills in when the stored value is 0).
-  // Chỉ tính khi đang phát track MẶC ĐỊNH của bài: thời lượng của video YouTube kèm thêm không phải thời lượng bài.
-  const reportedDurRef = useRef<Set<number>>(new Set());
-  const trackDoRef = useRef<{ track: VideoTrackKey | null; laMacDinh: boolean; guiDuoc: boolean }>({ track: null, laMacDinh: false, guiDuoc: false });
-  const reportDuration = useCallback((lessonId: number, seconds: number) => {
-    const secs = Math.round(seconds);
-    if (!Number.isFinite(secs) || secs <= 0 || reportedDurRef.current.has(lessonId)) return;
-    const { track, laMacDinh, guiDuoc } = trackDoRef.current;
-    if (!laMacDinh || !track) return;
-    reportedDurRef.current.add(lessonId);
-    setDurationOverrides(prev => ({ ...prev, [lessonId]: secs }));
-    if (guiDuoc) coursesApi.reportLessonDuration(lessonId, secs, track).catch(() => { /* best-effort */ });
-  }, []);
+  // Thời lượng do máy chủ trả (đo từ tệp lúc gắn video) — trình phát ở đây KHÔNG đo lại: track đang phát có thể là video
+  // YouTube tham khảo, thứ không tính vào giờ của khoá.
+  const lessonDuration = (lesson: { videoDurationSeconds?: number }) => lesson.videoDurationSeconds ?? 0;
+  const sectionDuration = (section: { totalDurationSeconds?: number }) => section.totalDurationSeconds ?? 0;
 
   // Once every lesson is complete the backend has issued a certificate
   // (auto-issued by the progress endpoint). Fetch it so we can show the
@@ -619,7 +598,6 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     ?? null;
   const activeVideo = videoTracks.find(t => t.track === activeTrack) ?? null;
   const trackMacDinh = videoTracks.find(t => t.track === currentLesson?.defaultVideoTrack)?.track ?? videoTracks[0]?.track ?? null;
-  trackDoRef.current = { track: activeTrack, laMacDinh: activeTrack === trackMacDinh, guiDuoc: !xemThu };
 
   // Restore the learner's sticky track preference once, on mount.
   useEffect(() => {
@@ -808,7 +786,6 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     resumeAt,
     dangKyPlayer,
     savePosition,
-    reportDuration,
     layGiayVideo,
     tuaToiMoc,
     khungVideoRef,
@@ -987,7 +964,8 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                                 {lesson.lessonType === 'QUIZ' ? '📝 Trắc nghiệm'
                                   : lesson.lessonType === 'EXERCISE' ? '📄 Bài tập'
                                   : lesson.lessonType === 'SOLUTION' ? '✅ Đáp án'
-                                  : formatDuration(lessonDuration(lesson))}
+                                  : lesson.chiThamKhao ? (locale === 'en' ? 'Reference video' : 'Video tham khảo')
+                                  : lessonDuration(lesson) > 0 ? formatDuration(lessonDuration(lesson)) : ''}
                               </span>
                             </div>
                           </div>
@@ -1184,7 +1162,6 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                             startAt={resumeAt}
                             dangKy={dangKyPlayer}
                             onProgressTick={savePosition}
-                            onDuration={(secs) => { if (lessonDuration(currentLesson) === 0) reportDuration(currentLesson.id, secs); }}
                             onEnded={() => {
                               // Native video fires a real 'ended' — this is
                               // genuine completion (unlike the old YouTube
@@ -1211,7 +1188,6 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                             videoId={videoId}
                             title={currentLesson.title}
                             dangKy={dangKyPlayer}
-                            onDuration={(secs) => { if (lessonDuration(currentLesson) === 0) reportDuration(currentLesson.id, secs); }}
                             onEnded={() => {
                               if (!isCompleted(currentLesson.id)) markComplete();
                               if (nextLesson) {

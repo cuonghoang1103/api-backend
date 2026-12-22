@@ -1703,6 +1703,9 @@ model LessonDetail {
   videoPlatformVi String? @map("video_platform_vi") @db.VarChar(30)
   videoUrlEn      String? @map("video_url_en") @db.VarChar(500)
   videoPlatformEn String? @map("video_platform_en") @db.VarChar(30)
+  // Giây THẬT của từng video mình làm (ffprobe lúc gắn / lúc admin tải lên). null = chưa đo. YouTube không đo, không tính.
+  videoViSeconds  Int?    @map("video_vi_seconds")
+  videoEnSeconds  Int?    @map("video_en_seconds")
 
   // YT: a curated third-party lecture. Always an EMBED (YouTube), and always
   // credited — `videoYtCredit` holds "Channel — Video title" so the player

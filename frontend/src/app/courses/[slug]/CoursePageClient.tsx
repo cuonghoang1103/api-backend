@@ -36,6 +36,7 @@ import { useUiV2 } from '@/lib/useUiV2';
 import TrangKhoaV2, { type TrangKhoaV2Props } from '@/components/courses/khoa/v2/TrangKhoaV2';
 import { KhongThayKhoaV2, KhungChoKhoaV2 } from '@/components/courses/khoa/v2/KhungChoKhoaV2';
 import s from '@/components/courses/chuong-trinh/chuongTrinh.module.css';
+import { chuTongVideo } from '@/lib/thoiLuongKhoa';
 
 /** "2 giờ 15 phút" / "2h 15m" — dưới 1 phút trả chuỗi rỗng: KHÔNG BAO GIỜ in "0 min" (trước 01/11 trang in
  *  "0 min · 0 students" cho mọi khoá chưa có video, trông như khoá chết). */
@@ -674,17 +675,17 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
   const metaHero: Array<{ icon: React.ReactNode; chu: string }> = [
     ...(soChuong > 0 ? [{ icon: <Layers3 className="h-4 w-4" />, chu: t.soChuong(soChuong) }] : []),
     ...(soBai > 0 ? [{ icon: <BookOpen className="h-4 w-4" />, chu: sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai) }] : []),
-    ...(giayVideo >= 60 ? [{ icon: <Clock className="h-4 w-4" />, chu: t.videoDai(formatDuration(giayVideo, en)) }] : []),
+    ...(giayVideo >= 60 ? [{ icon: <Clock className="h-4 w-4" />, chu: chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, en ? 'en' : 'vi') }] : []),
     ...(course.totalStudents > 0 ? [{ icon: <Users className="h-4 w-4" />, chu: t.hocVien(course.totalStudents) }] : []),
   ];
 
   const ngonNgu = t.ngonNgu[course.language as keyof typeof t.ngonNgu] ?? course.language;
 
-  const kieuBai = (l: { lessonType: string; videoDurationSeconds: number; coVideo?: boolean }) =>
+  const kieuBai = (l: { lessonType: string; videoDurationSeconds: number; coVideo?: boolean; chiThamKhao?: boolean }) =>
     l.lessonType === 'QUIZ'
       ? { icon: <ListChecks className="h-4 w-4" />, nhan: t.quizNgan }
       : l.coVideo ?? l.videoDurationSeconds > 0
-        ? { icon: <PlayCircle className="h-4 w-4" />, nhan: t.videoNgan }
+        ? { icon: <PlayCircle className="h-4 w-4" />, nhan: l.chiThamKhao ? t.videoThamKhao : t.videoNgan }
         : { icon: <FileText className="h-4 w-4" />, nhan: t.baiDoc };
 
   if (uiV2) {
@@ -1071,7 +1072,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                     {t.mucLuc}
                   </h2>
                   <p className={`${s.so} mt-1 text-sm text-[var(--k-ink-3)]`}>
-                    {[t.soChuong(soChuong), sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai), giayVideo >= 60 ? t.videoDai(formatDuration(giayVideo, en)) : '']
+                    {[t.soChuong(soChuong), sapRaMat ? t.soBaiDuKien(soBai) : t.soBai(soBai), chuTongVideo(course.thoiLuong ?? { giay: giayVideo, soVideo: 0, soDaDo: 0 }, en ? 'en' : 'vi')]
                       .filter(Boolean).join(' · ')}
                   </p>
                 </div>
@@ -1130,7 +1131,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
                                   <span className="block text-sm leading-snug text-[var(--k-ink)]">{pickLang(lesson.title, locale)}</span>
                                   <span className="mt-0.5 flex flex-wrap items-center gap-x-2.5 text-xs text-[var(--k-ink-3)]">
                                     {!sapRaMat && <span>{kieu.nhan}</span>}
-                                    {!sapRaMat && lesson.videoDurationSeconds >= 60 && <span className={s.so}>{formatDuration(lesson.videoDurationSeconds, en)}</span>}
+                                    {!sapRaMat && lesson.videoDurationSeconds > 0 && <span className={s.so}>{formatDuration(lesson.videoDurationSeconds, en)}</span>}
                                     {lesson.isFreePreview && !course.isEnrolled && <span className="font-semibold text-[var(--k-green)]">{t.hocThu}</span>}
                                   </span>
                                 </span>

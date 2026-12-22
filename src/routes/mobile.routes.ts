@@ -1,5 +1,5 @@
 import { cauHinhQuyen, truongQuyen } from '../services/course/cheDoQuyen.js';
-import { tongGiayTinTheoKhoa } from '../services/course/thoiLuongVideo.js';
+import { tongThoiLuongTheoKhoa } from '../services/course/thoiLuongVideo.js';
 import { Router, type Response } from 'express';
 import { prisma } from '../config/database.js';
 import type { ApiResponse } from '../types/index.js';
@@ -70,7 +70,7 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
     ]);
 
     // Serialize courses
-    const [cfg, giay] = await Promise.all([cauHinhQuyen(), tongGiayTinTheoKhoa(featuredCourses.map((c) => c.id))]);
+    const [cfg, giay] = await Promise.all([cauHinhQuyen(), tongThoiLuongTheoKhoa(featuredCourses.map((c) => c.id))]);
     const courses = featuredCourses.map((c) => ({
       id: c.id,
       title: c.title,
@@ -79,7 +79,7 @@ router.get('/home', async (req, res: Response<ApiResponse>, next) => {
       thumbnailUrl: c.thumbnailUrl,
       ...truongQuyen(c, cfg),
       totalLessons: c.totalLessons,
-      totalDurationSeconds: giay.get(c.id) ?? 0,
+      totalDurationSeconds: giay.get(c.id)?.giay ?? 0,
       avgRating: Number(c.avgRating),
       instructorName: c.instructor?.username,
       instructorAvatar: c.instructor?.avatarUrl,
@@ -192,7 +192,7 @@ router.get('/semester/:id/courses', async (req, res: Response<ApiResponse>, next
       },
     });
 
-    const [cfg, giay] = await Promise.all([cauHinhQuyen(), tongGiayTinTheoKhoa(courses.map((c) => c.id))]);
+    const [cfg, giay] = await Promise.all([cauHinhQuyen(), tongThoiLuongTheoKhoa(courses.map((c) => c.id))]);
     const result = courses.map((c) => ({
       id: c.id,
       title: c.title,
@@ -202,7 +202,7 @@ router.get('/semester/:id/courses', async (req, res: Response<ApiResponse>, next
       ...truongQuyen(c, cfg),
       level: c.level,
       totalLessons: c.totalLessons,
-      totalDurationSeconds: giay.get(c.id) ?? 0,
+      totalDurationSeconds: giay.get(c.id)?.giay ?? 0,
       avgRating: Number(c.avgRating),
       totalStudents: c.totalStudents,
       instructorName: c.instructor?.username,

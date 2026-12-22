@@ -9,6 +9,7 @@ import type { MonChuongTrinh } from '@/types';
 import { pickLang } from '@/lib/utils';
 import type { BoChu, NgonNgu } from './chu';
 import s from './chuongTrinh.module.css';
+import { gioThe } from '@/lib/thoiLuongKhoa';
 
 /** Ảnh bìa khoá — thiếu hoặc hỏng (404) thì về `BiaDuPhong` (bìa dựng bằng CSS cùng kiểu ảnh bìa thật, mang mã + tên
  *  ngắn), không bao giờ ô vỡ. Ảnh là trang trí: tên khoá nằm ngay dưới trong cùng liên kết, nên `alt=""`.
@@ -122,7 +123,7 @@ export function TheKhoa({ m, nn, c, thuTu, hienKy }: {
 }) {
   const ten = pickLang(m.title, nn);
   const moTa = pickLang(m.shortDescription, nn);
-  const gio = c.gio(m.totalDurationSeconds);
+  const gio = gioThe(c.gio(m.totalDurationSeconds), m.thoiLuongThieu, nn);
   const xong = m.progress != null && m.progress >= 100;
   return (
     <li className="min-w-0">

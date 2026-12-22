@@ -2110,11 +2110,6 @@ export const coursesApi = {
   /** Hiện khoá nào miễn phí / cần Pro — cấu hình ở /admin/quyen-khoa-hoc. */
   quyenHoc: () => api.get<{ data: { proMoThemKhoa: boolean } }>('/courses/quyen-hoc'),
 
-  // Report a lesson's measured video duration (0-fill only, server-side).
-  // `track` bắt buộc đúng track mặc định của bài — xem chú thích ở máy chủ.
-  reportLessonDuration: (lessonId: number, seconds: number, track: string) =>
-    api.post(`/courses/lessons/${lessonId}/duration`, { seconds, track }),
-
   getFeatured: (limit = 6) =>
     api.get('/courses/featured', { params: { limit } }),
 

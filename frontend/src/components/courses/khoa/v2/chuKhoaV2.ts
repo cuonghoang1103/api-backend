@@ -53,29 +53,6 @@ export function thoiLuongVideo(giay: number, _nn?: NgonNgu): string {
   return `${m}:${String(s).padStart(2, '0')}`;
 }
 
-/** Chỉ hiện khi ≥ 1 giờ: "32 giờ" / "32 h"; dưới 1 giờ trả chuỗi rỗng. */
-export function thoiLuongGio(giay: number, nn: NgonNgu): string {
-  if (!giay || giay < 3600) return '';
-  const h = Math.round((giay / 3600) * 10) / 10;
-  return nn === 'en' ? `${h.toLocaleString('en-US')} h` : `${h.toLocaleString('vi-VN')} giờ`;
-}
-
-/** "1 giờ 20 phút" / "1 h 20 min" hoặc "45 phút" / "45 min" cho dòng tóm tắt chương (≥ 60 giây). */
-export function thoiLuongChuong(giay: number, nn: NgonNgu): string {
-  if (!giay || giay < 60) return '';
-  let h = Math.floor(giay / 3600);
-  let m = Math.round((giay % 3600) / 60);
-  if (m === 60) {
-    h += 1;
-    m = 0;
-  }
-  if (h > 0) {
-    if (nn === 'en') return m > 0 ? `${h} h ${m} min` : `${h} h`;
-    return m > 0 ? `${h} giờ ${m} phút` : `${h} giờ`;
-  }
-  return nn === 'en' ? `${m} min` : `${m} phút`;
-}
-
 const THANG_EN = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 
 /** "12/2026" (vi) hoặc "Dec 2026" (en). */

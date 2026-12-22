@@ -129,7 +129,6 @@ export interface NoiDungBaiV2Props {
   resumeAt: number;
   dangKyPlayer: (h: BoDieuKhienVideoV2) => () => void;
   savePosition: (seconds: number, force?: boolean) => void;
-  reportDuration: (lessonId: number, seconds: number) => void;
   layGiayVideo: () => number | null;
   tuaToiMoc: (giay: number, track: VideoTrackKey | null) => void;
   khungVideoRef: RefObject<HTMLDivElement>;
@@ -219,7 +218,6 @@ export function NoiDungBaiV2({
   resumeAt,
   dangKyPlayer,
   savePosition,
-  reportDuration,
   layGiayVideo,
   tuaToiMoc,
   khungVideoRef,
@@ -301,12 +299,14 @@ export function NoiDungBaiV2({
           : kieu === 'lab'
             ? h.loaiThucHanh
             : kieu === 'video'
-              ? h.loaiVideo
+              ? currentLesson.chiThamKhao
+                ? h.loaiVideoThamKhao
+                : h.loaiVideo
               : h.loaiBaiDoc;
 
   const thoiLuongHoacDoc =
     videoTracks.length > 0 || kieu === 'video'
-      ? giayBai >= 60
+      ? giayBai > 0
         ? thoiLuongVideo(giayBai, nn)
         : ''
       : (kieu === 'doc' || kieu === 'lab') && currentLesson.content
@@ -609,11 +609,6 @@ export function NoiDungBaiV2({
                     startAt={resumeAt}
                     dangKy={dangKyPlayer}
                     onProgressTick={savePosition}
-                    onDuration={(secs) => {
-                      if (lessonDuration(currentLesson) === 0) {
-                        reportDuration(currentLesson.id, secs);
-                      }
-                    }}
                     onEnded={onKetThucVideo}
                   />
                 );
@@ -627,11 +622,6 @@ export function NoiDungBaiV2({
                     videoId={videoId}
                     title={tenBai}
                     dangKy={dangKyPlayer}
-                    onDuration={(secs) => {
-                      if (lessonDuration(currentLesson) === 0) {
-                        reportDuration(currentLesson.id, secs);
-                      }
-                    }}
                     onEnded={onKetThucVideo}
                   />
                 );

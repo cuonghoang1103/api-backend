@@ -309,7 +309,8 @@ if (course) {
         lessonType: normType(l.type), isFreePreview: l.isFreePreview ?? false, isPublished: l.isPublished ?? true,
         // Only set when present: re-seeding a lesson whose video has not been
         // rendered yet must NOT wipe a video attached in an earlier pass.
-        ...(headlineVideo ? { videoUrl: headlineVideo.url, videoDurationSeconds: headlineVideo.durationSeconds } : {}),
+        // Thời lượng do scripts/thoi-luong-seed.mjs ghi (ffprobe) — ở đây mà đặt 0 thì mỗi lần deploy số của bài nhảy về 0.
+        ...(headlineVideo ? { videoUrl: headlineVideo.url } : {}),
       };
       // LessonDetail carries the teaching notes (the on-camera script), the
       // quiz payload and the video pointer. All optional and patched, never

@@ -46,7 +46,7 @@ export async function exportUserData(userId: number): Promise<unknown> {
   });
   if (!user) throw new AppError('User not found', 404, 'USER_NOT_FOUND');
 
-  const [shopOrders, courseOrders] = await Promise.all([
+  const [shopOrders, courseOrders, certificates] = await Promise.all([
     prisma.shopOrder.findMany({
       where: { userId },
       select: {
@@ -60,6 +60,11 @@ export async function exportUserData(userId: number): Promise<unknown> {
       select: { orderCode: true, courseId: true, status: true, paymentMethod: true, createdAt: true },
       orderBy: { id: 'desc' },
     }),
+    prisma.certificate.findMany({
+      where: { userId },
+      select: { certificateNumber: true, issuedAt: true, loai: true, tenNguoiHoc: true, tenKhoa: true, soBai: true, diem: true, hienThi: true, thuHoiLuc: true },
+      orderBy: { id: 'desc' },
+    }),
   ]);
 
   return {
@@ -68,6 +73,7 @@ export async function exportUserData(userId: number): Promise<unknown> {
     profile: user,
     shopOrders,
     courseOrders,
+    certificates,
   };
 }
 
@@ -123,6 +129,8 @@ export async function anonymizeAccount(userId: number): Promise<{ anonymized: tr
     // Vòng quay may mắn: lịch sử lượt quay + quà.
     prisma.ctlVongQuay.deleteMany({ where: { userId } }),
     prisma.ctLanguageProfile.deleteMany({ where: { userId } }),
+    // Chứng nhận: tờ giữ BẢN CHỤP họ tên lúc cấp, xoá tên ở users thôi thì trang kiểm tra công khai vẫn hiện tên.
+    prisma.certificate.updateMany({ where: { userId }, data: { tenNguoiHoc: null, hienThi: 'RIENG_TU', choTimKiem: false } }),
     // Nhận xét học tập hằng tuần (tiếng Anh): báo cáo chứa số liệu học + chữ nhận xét về chính người đó.
     prisma.ieltsNhanXetTuan.deleteMany({ where: { userId } }),
     prisma.ieltsNhanXetCaiDat.deleteMany({ where: { userId } }),

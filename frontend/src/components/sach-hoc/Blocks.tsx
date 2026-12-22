@@ -9,7 +9,7 @@ import { useBanNho } from './nhoBaiLam';
 import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
-import { ChuHan, CongThuc, OBangTrung } from './vo/khoiTrung';
+import { ChuHan, CongThuc, OBangTrung, useTrungMoi } from './vo/khoiTrung';
 import { cauDocDuoc, coSoRieng, tachBoSung } from './vo/chuBoSung';
 import s from './course.module.css';
 
@@ -41,9 +41,13 @@ function SpeakBtn({ text, label }: { text: string; label?: string }) {
 const KJ_RUN = /([\u4e00-\u9fff\u3400-\u4dbf])/;
 /** Cụm không có dấu cách mà chứa ký hiệu phiên âm ("/ɪz/", "[ˈkɒment]") — bọc riêng để cả cụm dùng MỘT phông (phông tiêu đề của vỏ bài mới thiếu các ký hiệu này). */
 const IPA_RUN = /([^\s,;()“”"]*[ɪʊʌɒɔɑɜɛθʃʒɡŋðəˈˌː][^\s,;()“”"]*)/;
+/** Vỏ mới của tiếng Trung: cả cụm chữ Hán kèm dấu câu toàn khổ là một mảnh, để dấu câu to bằng chữ. */
+const CUM_TRUNG = /([\u3400-\u9fff，。！？、：；（）]+)/;
 export function Kj({ text }: { text: string }) {
+  const trung = useTrungMoi();
   if (IPA_RUN.test(text)) return <>{text.split(IPA_RUN).map((p, i) => (i % 2 ? <span key={i} data-ipa>{p}</span> : p ? <Kj key={i} text={p} /> : null))}</>;
-  if (!KJ_RUN.test(text)) return <>{text}</>;
+  if (!(trung ? CUM_TRUNG : KJ_RUN).test(text)) return <>{text}</>;
+  if (trung) return <>{text.split(CUM_TRUNG).map((p, i) => (i % 2 ? <span key={i} data-kj={p}>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
   return <>{text.split(KJ_RUN).map((p, i) => (i % 2 ? <span key={i} data-kj={p}>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
 }
 
@@ -292,7 +296,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
             <div className={s.qText}>
               {!(voMoi && coSoRieng(it.q)) && <span className={s.qNum}>{i + 1}</span>}
               <Inline text={it.q} />
-              {b.kind === 'fill' && it.hint && <span className={s.qHint}> ({it.hint})</span>}
+              {b.kind === 'fill' && it.hint && <span className={s.qHint}> (<ChuHan text={it.hint} />)</span>}
               {(b.kind === 'translate' || b.grammar) && (it.hint || b.grammar) && (
                 <button type="button" className={s.hintBtn} onClick={() => setHints({ ...hints, [i]: !hints[i] })}>
                   <Lightbulb size={13} /> Gợi ý
@@ -679,14 +683,14 @@ function renderBlock(b: Block, i: number) {
             return (
               <div key={i} className={s.tableWrap}>
                 {b.caption && <div className={s.caption}><ChuBoSung text={b.caption} /></div>}
-                <table className={`${s.table} ${stack ? s.cardTable : ''}`}>
+                <table className={`${s.table} ${stack ? s.cardTable : ''}`} data-cot={b.head.length}>
                   <thead><tr>{b.head.map((h, j) => <th key={j}><Inline text={h} /></th>)}</tr></thead>
                   <tbody>
                     {b.rows.map((r, ri) => (
                       <tr key={ri}>
                         {r.map((c, ci) => (
-                          <td key={ci} className={`${s.cell} ${ci === 0 ? s.cellFirst : ''}`} data-label={stack && ci > 0 ? b.head[ci].replace(/\*\*|==|~~/g, '') : undefined}>
-                            {looksLikeFormula(c) ? <span className={s.formula}><Formula text={c} /></span> : <OBangTrung text={c}><OBang c={c} /></OBangTrung>}
+                          <td key={ci} className={`${s.cell} ${ci === 0 ? s.cellFirst : ''}`} data-label={stack && ci > 0 ? b.head[ci].replace(/\*\*|==|~~/g, '') : undefined} data-nhan={b.head[ci]?.replace(/\*\*|==|~~/g, '').replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1')}>
+                            {looksLikeFormula(c) ? <span className={s.formula}><CongThuc text={c}><Formula text={c} /></CongThuc></span> : <OBangTrung text={c}><OBang c={c} /></OBangTrung>}
                           </td>
                         ))}
                       </tr>
@@ -771,7 +775,7 @@ function renderBlock(b: Block, i: number) {
                     {g.letters.map((x) => (
                       <button key={x.l} type="button" className={s.letter} onClick={() => play(x.doc ? { text: x.doc } : { text: x.l, kieu: 'danhvan' })} aria-label={`Nghe chữ ${x.l}`}>
                         <span className={s.letterL}>{x.l}</span>
-                        <span className={s.letterIpa}>{x.ipa}</span>
+                        <span className={s.letterIpa}><ChuHan text={x.ipa} /></span>
                       </button>
                     ))}
                   </div>

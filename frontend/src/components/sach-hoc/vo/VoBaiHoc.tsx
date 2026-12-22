@@ -16,6 +16,7 @@ import { inKhung } from '../inKhung';
 import { chiaCot, chiaTrang, trangCuaBaiTap } from './chiaTrang';
 import { HaiCot } from './HaiCot';
 import { CaNgay } from './CaNgay';
+import { ChuHan } from './khoiTrung';
 import type { Ao, VoBaiProps } from './kieu';
 import { NenKhungCanh } from './khung-canh/NenKhungCanh';
 import { NutKhungCanh } from './khung-canh/NutKhungCanh';
@@ -190,9 +191,9 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
               {lesson && (
                 <>
                   <header className={s.dauBai} hidden={!trai && mo > 0}>
-                    <p className={s.nhom}>{ngoai ? course.title : `${course.badgeWord} ${course.dayNum(day.n)} · ${course.en(lesson.kind)}`}</p>
+                    <p className={s.nhom}>{ngoai ? course.title : <ChuHan text={`${course.badgeWord} ${course.dayNum(day.n)} · ${course.en(lesson.kind)}`} />}</p>
                     <h1>{lesson.title}</h1>
-                    <p className={s.dich}><b>Mục tiêu (Aims):</b> {lesson.goal} <span className={s.phut}>~{lesson.minutes} phút</span></p>
+                    <p className={s.dich}><b>Mục tiêu (Aims):</b> <ChuHan text={lesson.goal} /> <span className={s.phut}>~{lesson.minutes} phút</span></p>
                     {p.dauBai}
                   </header>
                   {full ? trang.map((t, i) => (

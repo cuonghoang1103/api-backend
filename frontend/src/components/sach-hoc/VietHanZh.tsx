@@ -65,7 +65,7 @@ export default function VietHanZh({ b }: { b: Extract<Block, { t: 'write' }> }) 
   return (
     <div className={s.quiz}>
       <div className={s.quizTitle}>✍️ <ChuHan text={b.title} /></div>
-      <div className={s.quizSub}>{b.note ?? 'Bấm “Xem nét” để xem thứ tự nét, “Tô theo” để viết đè lên chữ mờ, rồi “Tự viết” — viết không nhìn, máy báo nét sai. Dùng chuột, bút cảm ứng hoặc ngón tay.'}</div>
+      <div className={s.quizSub}><ChuHan text={b.note ?? 'Bấm “Xem nét” để xem thứ tự nét, “Tô theo” để viết đè lên chữ mờ, rồi “Tự viết” — viết không nhìn, máy báo nét sai. Dùng chuột, bút cảm ứng hoặc ngón tay.'} /></div>
       <div className={s.vhLuoi}>{b.chars.map((c) => <MotChu key={c} c={c} />)}</div>
     </div>
   );

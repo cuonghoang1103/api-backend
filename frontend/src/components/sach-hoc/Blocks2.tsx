@@ -182,7 +182,7 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
           <div className={s.listenLabel}>🎧 Bài nghe</div>
           <div className={s.listenTitle}><ChuHan text={b.title} /></div>
           <div className={s.quizSub}>
-            {b.note ?? 'Nghe trước, làm bài bên dưới, rồi mới mở lời thoại để kiểm tra.'}
+            <ChuHan text={b.note ?? 'Nghe trước, làm bài bên dưới, rồi mới mở lời thoại để kiểm tra.'} />
             {plays > 0 && ` · Đã nghe ${plays} lần`}
           </div>
         </div>
@@ -437,6 +437,7 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
   // (07/12/2026 — Whisper 'ja' + chấm /10 theo trình độ sơ cấp). Tiếng Trung chưa có máy chấm ⇒ chỉ ghi âm & nghe lại.
   const nn = useNgoaiNgu();
   const khongCham = nn === 'zh';
+  const trung = useTrungMoi();
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -475,7 +476,7 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
   return (
     <div className={s.speakQ}>
       <div className={s.speakRow}>
-        <Avatar role="examiner" size={34} />
+        {trung ? <ConDau who="Giám khảo" phai={false} /> : <Avatar role="examiner" size={34} />}
         <button type="button" className={s.dText} style={{ flex: 1 }} onClick={() => play({ text: q, voice: nn ? `${nn}-nam` : 'uk-nam' })}>
           <Volume2 size={14} className="inline" style={{ marginRight: 6, opacity: 0.6 }} /><ChuHan text={q} />
         </button>
@@ -543,7 +544,7 @@ function BuildItem({ it, n, cu, onDoi, onDone }: { it: Extract<Block, { t: 'buil
   };
   return (
     <div className={s.qItem}>
-      <div className={s.qText}><span className={s.qNum}>{n}</span>{it.vi}</div>
+      <div className={s.qText}><span className={s.qNum}>{n}</span><ChuHan text={it.vi} /></div>
       <div className={s.buildLine} aria-label="Câu bạn ghép">
         {picked.length ? picked.map((i, k) => (
           <button key={k} type="button" className={`${s.chipJa} ${s.chipOn}`} onClick={() => dat(picked.filter((_, x) => x !== k), null)}>
@@ -591,13 +592,11 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
           n={i + 1}
           cu={cu.xep?.[i]}
           onDoi={(x) => setXep((m) => ({ ...m, [i]: x }))}
-          onDone={(ok) => setDone((d) => {
-            const next = { ...d, [i]: ok };
-            if (Object.keys(next).length === b.items.length) {
-              tutor.report(b.id, Math.round((Object.values(next).filter(Boolean).length / b.items.length) * 100));
-            }
-            return next;
-          })}
+          onDone={(ok) => {
+            const next = { ...done, [i]: ok };
+            setDone(next);
+            if (Object.keys(next).length === b.items.length) tutor.report(b.id, Math.round((Object.values(next).filter(Boolean).length / b.items.length) * 100));
+          }}
         />
       ))}
       {Object.keys(done).length > 0 && <div className={s.quizFoot}><span className={s.score}>Đã làm {Object.keys(done).length}/{b.items.length} câu · đúng {right}</span></div>}
@@ -635,7 +634,7 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
       <div className={s.quizTitle}>🈶 <ChuHan text={b.title} /></div>
-      <div className={s.quizSub}>{b.note ?? 'Giống đề thi: chữ Hán KHÔNG có furigana. Đọc to trước, rồi bấm "Xem cách đọc" để kiểm tra. Câu chưa đọc được sẽ quay lại cuối lượt.'}</div>
+      <div className={s.quizSub}><ChuHan text={b.note ?? 'Giống đề thi: chữ Hán KHÔNG có furigana. Đọc to trước, rồi bấm "Xem cách đọc" để kiểm tra. Câu chưa đọc được sẽ quay lại cuối lượt.'} /></div>
       {doneAll ? (
         <div className={s.qItem}>
           <div className={s.score} style={{ display: 'inline-block' }}>Lần đầu đọc đúng {right}/{b.items.length} câu</div>

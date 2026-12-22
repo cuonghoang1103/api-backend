@@ -40,7 +40,7 @@ export function OBangTrung({ text, children }: { text: string; children: ReactNo
   if (!doc) return <>{children}</>;
   return (
     <span className={s.o}>
-      <button type="button" className={s.loa} aria-label={`Nghe: ${doc}`} onClick={() => void play({ text: doc })}><Loa /></button>
+      <button type="button" className={s.nutLoa} aria-label={`Nghe: ${doc}`} onClick={() => void play({ text: doc })}><Loa /></button>
       <span>{children}</span>
     </span>
   );
@@ -49,14 +49,14 @@ export function OBangTrung({ text, children }: { text: string; children: ReactNo
 /** Đoạn bài đọc: loa đầu đoạn. */
 export function LoaDoan({ text }: { text: string }) {
   if (!useTrungMoi()) return null;
-  return <button type="button" className={s.loaDoan} aria-label="Nghe đoạn này" onClick={() => void play({ text })}><Loa /></button>;
+  return <button type="button" className={s.docDoan} aria-label="Nghe đoạn này" onClick={() => void play({ text })}><Loa /></button>;
 }
 
 /** Người nói: con dấu khắc chữ cuối của tên (李老师 → 师, "Giám khảo" → 考). */
 export function ConDau({ who, phai }: { who: string; phai: boolean }) {
   const han = who.match(/[\u3400-\u9fff]+/)?.[0];
   const chu = han ? han[han.length - 1] : /khảo/i.test(who) ? '考' : /sinh/i.test(who) ? '生' : who.trim()[0]?.toUpperCase();
-  return <b className={`${s.dau} ${phai ? s.dauDen : ''}`} aria-hidden>{chu}</b>;
+  return <b className={`${s.anDau} ${phai ? s.anDen : ''}`} aria-hidden>{chu}</b>;
 }
 
 export const Loa = () => (

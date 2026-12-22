@@ -94,3 +94,21 @@ test('chữ rút ra viết hoa đầu câu, tên lệnh thì giữ nguyên', () 
   assert.deepEqual(r.chuyenThat.map((c) => c.chu.slice(0, 12)), ['Deploy xong ', '`journalctl`']);
   assert.deepEqual(r.lenh.map((l) => l.ten), ['Mức: -p', 'grep cho nhanh']);
 });
+
+test('chuyện thật phải có ngày tháng, và một chuyện không hiện hai lần', () => {
+  const r = rutXemTruoc('<h3>Góc kẻ xấu, và ở công ty làm thế nào</h3><p><strong>Thử dấu nháy đơn.</strong> Nhập một dấu nháy vào ô tìm kiếm rồi xem máy chủ trả gì.</p><p><strong>Cloudflare, 2022.</strong> Vận hành Kafka với hơn một nghìn tỉ tin nhắn giữa các dịch vụ.</p>');
+  assert.deepEqual(r.chuyenThat.map((c) => [c.loai, c.ten]), [['hacker', 'Cloudflare, 2022'], ['di-lam', 'Thử dấu nháy đơn']]);
+});
+
+test('bản tiếng Anh: bỏ chua nghĩa Việt trong ngoặc, bỏ phần bài chỉ có tiếng Việt, giữ tên người', () => {
+  const r = rutXemTruoc(`<p class="lead">An index signature (chữ ký chỉ mục) lets Bình book a lab in Hà Nội without naming every key first.</p>
+    <h3>Summary</h3><ul><li>Unicode code points and UTF-8</li><li>Mã điểm Unicode và cách mã hoá</li></ul>
+    <h3>Glossary</h3><div class="kv"><span class="k">closure (bao đóng)</span><span class="v">A function plus what it captured.</span></div><div class="kv"><span class="k">scope</span><span class="v">phạm vi, vùng code nơi biến tồn tại</span></div>`, { ngonNgu: 'en' });
+  assert.equal(r.cauHoi, 'An index signature lets Bình book a lab in Hà Nội without naming every key first.');
+  assert.deepEqual(r.namDuoc, ['Unicode code points and UTF-8']);
+  assert.deepEqual(r.khaiNiem, [{ ten: 'closure', nghia: 'A function plus what it captured.' }]);
+});
+test('dấu ngược có sẵn trong bài không nuốt đoạn mã đứng sau', () => {
+  const r = rutXemTruoc('<p class="lead">Bấm Alt+` để mở menu, rồi gõ <code>git log</code> trong cửa sổ dòng lệnh bên dưới.</p>');
+  assert.equal(r.cauHoi, 'Bấm Alt+\u02cb để mở menu, rồi gõ `git log` trong cửa sổ dòng lệnh bên dưới.');
+});

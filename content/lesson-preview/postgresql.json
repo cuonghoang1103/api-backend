@@ -258,6 +258,262 @@
       "vi": "Khoá giữ tới khi A commit. `pg_blocking_pids` cho biết ai đang chặn."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "Readers never block writers, but writers do block writers. Reading a balance, computing in your code and writing it back is the concurrency bug that loses money without showing a single error.",
+    "lienTuong": {
+     "ten": "the class kitty",
+     "chu": "An reads 100 and writes 90. Binh has also read 100 and writes 80. They spent 30, yet the book says 80: An's 10 has vanished. Each worked from their own copy and wrote down their own result."
+    },
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "An computes from his own copy",
+       "mau": "UPDATE accounts SET balance = 100 - 10 WHERE id='A';"
+      },
+      {
+       "cau": "Binh overwrites it with a stale number",
+       "mau": "UPDATE accounts SET balance = 100 - 20 WHERE id='A';"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the SQL",
+     "tieuDe": "Two statements that differ in one spot",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Loses money",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "UPDATE"
+          },
+          {
+           "v": "",
+           "t": " accounts "
+          },
+          {
+           "v": "ca",
+           "t": "SET"
+          },
+          {
+           "v": "",
+           "t": " balance = "
+          },
+          {
+           "v": "xa",
+           "t": "100 - 20"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "WHERE"
+          },
+          {
+           "v": "",
+           "t": " id="
+          },
+          {
+           "v": "gv",
+           "t": "'A'"
+          },
+          {
+           "v": "",
+           "t": ";"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "100 - 20",
+           "nghia": "The 100 was read earlier by the application. By the time you write, it may be out of date."
+          },
+          {
+           "v": "ca",
+           "t": "UPDATE",
+           "nghia": "Takes an exclusive lock on the row and holds it until the transaction ends, not until the statement ends."
+          }
+         ]
+        },
+        {
+         "ten": "Correct",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "UPDATE"
+          },
+          {
+           "v": "",
+           "t": " accounts "
+          },
+          {
+           "v": "ca",
+           "t": "SET"
+          },
+          {
+           "v": "",
+           "t": " balance = "
+          },
+          {
+           "v": "ok",
+           "t": "balance - 20"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "WHERE"
+          },
+          {
+           "v": "",
+           "t": " id="
+          },
+          {
+           "v": "gv",
+           "t": "'A'"
+          },
+          {
+           "v": "",
+           "t": ";"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "balance - 20",
+           "nghia": "The database reads and writes in one statement, under a row lock. Nobody can slip in between."
+          },
+          {
+           "v": "gv",
+           "t": "'A'",
+           "nghia": "The row is locked. Anyone else changing it has to wait."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Two withdrawals, one of them vanishes",
+     "gioiThieu": "The balance starts at 100.00. A takes 10, B takes 20. It should end at 70.00.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Session A",
+         "phu": "takes 10"
+        },
+        {
+         "id": "b",
+         "ten": "Session B",
+         "phu": "takes 20"
+        },
+        {
+         "id": "db",
+         "ten": "Row A",
+         "phu": "balance",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "db",
+         "nhan": "read",
+         "ketQua": "duoc",
+         "dong": "A│ SELECT balance FROM accounts WHERE id='A';   →  100.00"
+        },
+        {
+         "tu": "b",
+         "den": "db",
+         "nhan": "read",
+         "ketQua": "duoc",
+         "dong": "B│ SELECT balance FROM accounts WHERE id='A';   →  100.00"
+        },
+        {
+         "tu": "a",
+         "den": "db",
+         "nhan": "write 90",
+         "ketQua": "duoc",
+         "dong": "A│ UPDATE accounts SET balance = 100 - 10 WHERE id='A';"
+        },
+        {
+         "tu": "b",
+         "den": "db",
+         "nhan": "write 80",
+         "ketQua": "hong",
+         "dong": "B│ UPDATE accounts SET balance = 100 - 20 WHERE id='A';"
+        },
+        {
+         "tu": "a",
+         "den": "db",
+         "nhan": "COMMIT",
+         "ketQua": "duoc",
+         "dong": "A│ COMMIT;"
+        },
+        {
+         "tu": "b",
+         "den": "db",
+         "nhan": "COMMIT",
+         "ketQua": "duoc",
+         "dong": "B│ COMMIT;"
+        },
+        {
+         "tu": "b",
+         "den": "db",
+         "nhan": "remaining",
+         "ketQua": "hong",
+         "dong": "80.00",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "The final balance is 80.00, not 70.00. No error, no warning, and both transactions report success."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does testing alone never reveal a lost update?",
+      "dapAn": [
+       "PostgreSQL repairs it",
+       "Two sessions must read the same old value and then both write",
+       "Tests run in RAM"
+      ],
+      "dung": 1,
+      "vi": "Between the read and the write lies a trip through the application. You only lose money when somebody else slips into that gap."
+     },
+     {
+      "hoi": "What is the neatest fix for subtracting money?",
+      "dapAn": [
+       "Read twice to be sure",
+       "Write `balance = balance - 10` in a single UPDATE",
+       "Add a sleep"
+      ],
+      "dung": 1,
+      "vi": "Let the database do the arithmetic in one statement, under a row lock."
+     },
+     {
+      "hoi": "B's UPDATE sits there and prints nothing. What is going on?",
+      "dapAn": [
+       "B has a syntax error",
+       "B is waiting for a row lock that A has not released",
+       "The server crashed"
+      ],
+      "dung": 1,
+      "vi": "The lock is held until A commits. `pg_blocking_pids` tells you who is blocking."
+     }
+    ]
    }
   }
  }

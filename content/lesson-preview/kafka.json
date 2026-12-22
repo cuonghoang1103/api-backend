@@ -1,0 +1,110 @@
+{
+ "khoa": "kafka",
+ "bai": {
+  "kafka-1-1-topic-partition": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Topic là tên sổ, partition là quyển tách ra để nhiều người ghi song song, còn offset là số dòng trong một quyển. Thứ tự chỉ được bảo đảm trong từng quyển, không phải cả topic.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Tên của một loại sổ giao ca",
+       "mau": "labflow.bookings"
+      },
+      {
+       "cau": "Tách thành nhiều quyển để viết song song",
+       "mau": "P0, P1, P2"
+      },
+      {
+       "cau": "Số dòng, chỉ viết thêm vào cuối",
+       "mau": "0, 1, 2, …"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hai sự kiện của cùng một lượt đặt phải đúng thứ tự. Làm sao?",
+      "dapAn": [
+       "Gửi cách nhau một giây",
+       "Dùng cùng một key",
+       "Tăng số partition"
+      ],
+      "dung": 1,
+      "vi": "Cùng key thì vào cùng một partition, chừng nào số partition không đổi."
+     },
+     {
+      "hoi": "Topic có 3 partition, nhóm có 5 consumer. Mấy cái có việc?",
+      "dapAn": [
+       "5",
+       "3",
+       "1"
+      ],
+      "dung": 1,
+      "vi": "Mỗi partition chỉ một consumer trong nhóm đọc. Hai cái còn lại ngồi chờ."
+     },
+     {
+      "hoi": "Offset 0 của P0 và offset 0 của P1 là gì của nhau?",
+      "dapAn": [
+       "Cùng một bản ghi",
+       "Hai bản ghi hoàn toàn khác nhau",
+       "Bản sao của nhau"
+      ],
+      "dung": 1,
+      "vi": "Mỗi partition có dãy số riêng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A topic is the title of a logbook, partitions are the separate volumes that let many people write at once, and an offset is the line number inside one volume. Order is guaranteed within a volume, never across the whole topic.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The title of one kind of logbook",
+       "mau": "labflow.bookings"
+      },
+      {
+       "cau": "Split into volumes so people can write in parallel",
+       "mau": "P0, P1, P2"
+      },
+      {
+       "cau": "Line numbers, only ever added at the end",
+       "mau": "0, 1, 2, …"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Two events about the same booking must stay in order. How?",
+      "dapAn": [
+       "Send them a second apart",
+       "Give them the same key",
+       "Add more partitions"
+      ],
+      "dung": 1,
+      "vi": "The same key goes to the same partition, as long as the number of partitions does not change."
+     },
+     {
+      "hoi": "A topic has 3 partitions and the group has 5 consumers. How many have work to do?",
+      "dapAn": [
+       "5",
+       "3",
+       "1"
+      ],
+      "dung": 1,
+      "vi": "Each partition is read by only one consumer in a group. The other two sit idle."
+     },
+     {
+      "hoi": "How are offset 0 of P0 and offset 0 of P1 related?",
+      "dapAn": [
+       "They are the same record",
+       "They are two completely different records",
+       "One is a copy of the other"
+      ],
+      "dung": 1,
+      "vi": "Every partition has its own numbering."
+     }
+    ]
+   }
+  }
+ }
+}

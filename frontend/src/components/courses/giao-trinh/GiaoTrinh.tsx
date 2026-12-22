@@ -16,14 +16,14 @@ const CHU = {
     tThat: 'Chuyện đã xảy ra thật', tDiLam: 'Khi đi làm', tNho: (n: number) => `Nhớ ${n} điều`, tThuatNgu: 'Thuật ngữ', tThu: 'Tự kiểm tra', tNguon: 'Nguồn học', thucHanh: 'Thực hành',
     phut: (n: number) => `Thực hành ${n} phút`, dat: 'Đạt khi', cau: (i: number, n: number) => `Câu ${i} trên ${n}`, sau: 'Câu tiếp', xem: 'Xem kết quả', lamLai: 'Làm lại',
     het: (d: number, n: number, bai: string | null) => (d === n ? `Đúng cả ${n} câu.${bai ? ` Sang bài ${bai} được rồi.` : ''}` : `Đúng ${d} trên ${n} câu. Xem lại các phần ở trên rồi thử lần nữa.`),
-    khoa: 'Đăng nhập để chạy mô phỏng và các lệnh của bài này.', khoaTra: 'Mô phỏng và các lệnh mở khi bạn đã ghi danh khoá học.', dangNhap: 'Đăng nhập', hinhDung: 'Hình dung bằng chuyện thường ngày', tiengViet: 'Nội dung tiếng Việt',
+    khoa: 'Đăng nhập để chạy mô phỏng và các lệnh của bài này.', khoaTra: 'Mô phỏng và các lệnh mở khi bạn đã ghi danh khoá học.', dangNhap: 'Đăng nhập', hinhDung: 'Hình dung bằng chuyện thường ngày', tiengViet: 'Nội dung tiếng Việt', dung: 'Đúng.', sai: 'Chưa đúng.',
   },
   en: {
     phan: 'Sections', hinh: 'Picture it', moXe: 'Read it piece by piece', moPhong: 'Simulation', lenh: 'Commands', that: 'Real cases', nho: 'Remember', thu: 'Check yourself', nguon: 'Sources',
-    tThat: 'What really happened', tDiLam: 'At work', tNho: (n: number) => `Remember ${n} things`, tThuatNgu: 'Key terms', tThu: 'Check yourself', tNguon: 'Where to read more', thucHanh: 'Practice',
-    phut: (n: number) => `${n} minutes of practice`, dat: 'You pass when', cau: (i: number, n: number) => `Question ${i} of ${n}`, sau: 'Next question', xem: 'See the result', lamLai: 'Try again',
+    tThat: 'What really happened', tDiLam: 'At work', tNho: (n: number) => `${n} things to remember`, tThuatNgu: 'Key terms', tThu: 'Check yourself', tNguon: 'Where to read more', thucHanh: 'Practice',
+    phut: (n: number) => `${n} ${n === 1 ? 'minute' : 'minutes'} of practice`, dat: 'You are done when', cau: (i: number, n: number) => `Question ${i} of ${n}`, sau: 'Next question', xem: 'See the result', lamLai: 'Try again',
     het: (d: number, n: number, bai: string | null) => (d === n ? `All ${n} correct.${bai ? ` You are ready for lesson ${bai}.` : ''}` : `${d} of ${n} correct. Go back over the sections above and try again.`),
-    khoa: 'Sign in to run this lesson’s simulation and commands.', khoaTra: 'The simulation and commands open once you enrol in the course.', dangNhap: 'Sign in', hinhDung: 'An everyday picture', tiengViet: 'Vietnamese content',
+    khoa: 'Sign in to run this lesson’s simulation and commands.', khoaTra: 'The simulation and commands open once you enrol in the course.', dangNhap: 'Sign in', hinhDung: 'An everyday picture', tiengViet: 'This lesson is only available in Vietnamese for now.', dung: 'Correct.', sai: 'Not quite.',
   },
 };
 
@@ -43,6 +43,7 @@ function TuKiemTra({ cau, ngon, baiSau }: { cau: NonNullable<GiaoTrinhBai['cauHo
       ))}
       <div aria-live="polite">
         {daChon && <>
+          <span className="sr-only">{st.chon === h.dung ? c.dung : c.sai}</span>
           {h.vi && <p style={{ marginTop: 12 }} dangerouslySetInnerHTML={{ __html: h.vi }} />}
           <div className={s.dk}><button type="button" className={s.chinh} onClick={() => setSt((x) => ({ ...x, i: x.i + 1, chon: -1 }))}>{st.i === cau.length - 1 ? c.xem : c.sau}</button></div>
         </>}
@@ -152,7 +153,7 @@ export default function GiaoTrinh({ bai: b, ngon = 'vi', duongVe, daDangNhap = f
       {!!(b.cauHoi3?.length || b.thucHanh) && (
         <>
           <h3 {...id('thu')}>{b.cauHoi3?.length ? c.tThu : c.thucHanh}</h3>
-          {!!b.cauHoi3?.length && <TuKiemTra key={b.id} cau={b.cauHoi3} ngon={ngon} baiSau={b.baiSau?.so ?? null} />}
+          {!!b.cauHoi3?.length && <TuKiemTra key={`${b.id}-${b.ngonNgu}`} cau={b.cauHoi3} ngon={ngon} baiSau={b.baiSau?.so ?? null} />}
           {b.thucHanh && <>
             {(!!b.cauHoi3?.length || b.thucHanh.phut) && <h4>{b.thucHanh.ten ?? (b.thucHanh.phut ? c.phut(b.thucHanh.phut) : c.thucHanh)}</h4>}
             {!!b.thucHanh.de.length && <ol className={s.so}>{b.thucHanh.de.map((x, i) => <H key={i} the="li" h={x} />)}</ol>}

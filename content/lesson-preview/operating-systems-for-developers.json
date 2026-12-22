@@ -225,6 +225,229 @@
       "vi": "Không nhả thì bên kia vẫn kẹt. Lùi ngẫu nhiên để hai bên không đụng nhau lần nữa."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "Two transfers run in opposite directions, and each needs a lock on both accounts. The program stops: no crash, no error, no CPU. Each thread holds exactly what the other one needs.",
+    "moXe": {
+     "nhan": "Read ps",
+     "tieuDe": "Looking at a stuck process",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ps",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "PID     LWP STAT %CPU WCHAN            COMMAND"
+          },
+          {
+           "v": "",
+           "t": "\n     27      29 "
+          },
+          {
+           "v": "xa",
+           "t": "Sl"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "gv",
+           "t": "0.0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "futex_do_wait"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "ai",
+           "t": "dl"
+          },
+          {
+           "v": "",
+           "t": "\n     27      30 "
+          },
+          {
+           "v": "xa",
+           "t": "Sl"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "gv",
+           "t": "0.0"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "futex_do_wait"
+          },
+          {
+           "v": "",
+           "t": "    "
+          },
+          {
+           "v": "ai",
+           "t": "dl"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Sl",
+           "nghia": "Asleep. If it were busy in a loop this would be R."
+          },
+          {
+           "v": "gv",
+           "t": "0.0",
+           "nghia": "No CPU at all: it is not slow, it is standing still."
+          },
+          {
+           "v": "xa",
+           "t": "futex_do_wait",
+           "nghia": "Waiting for a lock in the kernel. When every thread sits here, suspect a deadlock."
+          },
+          {
+           "v": "ai",
+           "t": "dl",
+           "nghia": "The name of the program."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Four steps to a standstill",
+     "gioiThieu": "T1 moves money from A to B and T2 from B to A, in `naive` mode.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "t1",
+         "ten": "Thread T1",
+         "phu": "A→B"
+        },
+        {
+         "id": "t2",
+         "ten": "Thread T2",
+         "phu": "B→A"
+        },
+        {
+         "id": "b",
+         "ten": "Lock B",
+         "phu": "account 2"
+        },
+        {
+         "id": "a",
+         "ten": "Lock A",
+         "phu": "account 1"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "t1",
+         "den": "a",
+         "nhan": "locked",
+         "ketQua": "duoc",
+         "dong": "pthread_mutex_lock(&from->m);"
+        },
+        {
+         "tu": "t2",
+         "den": "b",
+         "nhan": "locked",
+         "ketQua": "duoc",
+         "dong": "pthread_mutex_lock(&from->m);"
+        },
+        {
+         "tu": "t1",
+         "den": "b",
+         "nhan": "waits",
+         "ketQua": "hong",
+         "dong": "pthread_mutex_lock(&to->m);"
+        },
+        {
+         "tu": "t2",
+         "den": "a",
+         "nhan": "waits",
+         "ketQua": "hong",
+         "dong": "pthread_mutex_lock(&to->m);",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "T1 holds A and waits for B. T2 holds B and waits for A. If everyone locks the account with the smaller id first, this circle cannot form."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Make it happen",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "timeout 5 ./dl naive; echo \"exit=$?\"",
+       "ketQua": [
+        [
+         "pid 22, mode naive: T1 moves A->B, T2 moves B->A, 5000 transfers each",
+         "exit=124"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Locking in from → to order",
+       "sac": "xa",
+       "giaiThich": "Exit code 124 means `timeout` had to kill it: five seconds were not enough."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A service hangs at 0% CPU with every thread in `futex_do_wait`. What do you suspect first?",
+      "dapAn": [
+       "An infinite loop",
+       "A deadlock",
+       "A full disk"
+      ],
+      "dung": 1,
+      "vi": "An infinite loop burns CPU. Standing still while waiting for a lock is the mark of a deadlock."
+     },
+     {
+      "hoi": "What is the neatest prevention when you need two locks?",
+      "dapAn": [
+       "Lock them in one fixed order",
+       "Add a sleep",
+       "Add more threads"
+      ],
+      "dung": 0,
+      "vi": "If everyone locks the smaller id first, nobody holds something the other side should have taken earlier."
+     },
+     {
+      "hoi": "You wait with a time limit and then back off. What happens to the locks you hold?",
+      "dapAn": [
+       "Keep them",
+       "Release them all and retry after a random delay",
+       "Take them once more"
+      ],
+      "dung": 1,
+      "vi": "If you do not let go, the other side stays stuck. A random delay keeps the two from colliding again."
+     }
+    ]
    }
   }
  }

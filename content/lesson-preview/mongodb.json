@@ -316,6 +316,324 @@
       "vi": "MongoDB luôn tự tạo index cho `_id`."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "With 50 test documents every query is instant, so nobody notices a missing index. With a million, the order history page takes a third of a second, every single time.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Reading all 600 pages to find one word",
+       "mau": "ke_hoach: 'COLLSCAN',"
+      },
+      {
+       "cau": "Looking it up in the index at the back and turning straight to the page",
+       "mau": "ke_hoach: 'FETCH ← IXSCAN',"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read explain",
+     "tieuDe": "Reading five numbers from explain",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No index",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "ke_hoach"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "'COLLSCAN'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "nTraVe"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "ms"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "269"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'COLLSCAN'",
+           "nghia": "A scan of the whole collection: nothing says where this customer's orders are."
+          },
+          {
+           "v": "ca",
+           "t": "nTraVe",
+           "nghia": "How many documents came back."
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaXet",
+           "nghia": "How many documents had to be read. Reading a million to return 23 is the mark of a missing index."
+          }
+         ]
+        },
+        {
+         "ten": "With an index",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "ke_hoach"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "'FETCH ← IXSCAN'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "chiSo"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "'khach_1'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoang"
+          },
+          {
+           "v": "",
+           "t": ": { khach: [ '[\"KH01234\", \"KH01234\"]' ] },\n"
+          },
+          {
+           "v": "ca",
+           "t": "nTraVe"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "ms"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'FETCH ← IXSCAN'",
+           "nghia": "Walk the index to find the keys, then read exactly those documents."
+          },
+          {
+           "v": "tu",
+           "t": "'khach_1'",
+           "nghia": "Which index was used."
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaXet",
+           "nghia": "How many keys were examined. Equal to the number returned is the ideal ratio."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The same question twenty times",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Time for 20 lookups, in milliseconds",
+       "moTa": "Run on a million orders. The factor varies by machine, the order of magnitude does not.",
+       "nhom": [
+        {
+         "ten": "coIndex_ms_20_lan",
+         "ghiChu": "with index",
+         "so": 29
+        },
+        {
+         "ten": "quetHet_ms_20_lan",
+         "ghiChu": "full scan",
+         "so": 5438
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "Create the index",
+       "sac": "ok",
+       "ma": "javascript",
+       "tinh": true,
+       "lenh": "db.don.createIndex({ khach: 1 })",
+       "ketQua": [
+        [
+         "index created in 1226 ms"
+        ]
+       ],
+       "giaiThich": "A cost you pay once for a million documents."
+      }
+     ],
+     "gioiThieu": "The lab prints this output in Vietnamese; it is translated here."
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Explain says 23 returned and a million documents examined. What do you conclude?",
+      "dapAn": [
+       "The query has a syntax error",
+       "The field you filter on has no index",
+       "The server is out of RAM"
+      ],
+      "dung": 1,
+      "vi": "COLLSCAN: the server has to look at every order, one by one."
+     },
+     {
+      "hoi": "The data grows tenfold. What happens to a COLLSCAN query?",
+      "dapAn": [
+       "Nothing changes",
+       "It gets about ten times slower",
+       "It gets faster thanks to the cache"
+      ],
+      "dung": 1,
+      "vi": "The cost grows with the size of the collection."
+     },
+     {
+      "hoi": "Which index does a brand-new collection already have?",
+      "dapAn": [
+       "None",
+       "`_id_`",
+       "One on every field"
+      ],
+      "dung": 1,
+      "vi": "MongoDB always creates an index on `_id` by itself."
+     }
+    ],
+    "dichTu": {
+     "index created in 1226 ms": "tạo index mất 1226 ms"
+    }
    }
   }
  }

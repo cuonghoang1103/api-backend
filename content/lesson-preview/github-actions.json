@@ -255,6 +255,264 @@
       "vi": "Lint bị huỷ giữa chừng thì không sao. Tải lên ba trên năm tệp rồi dừng thì có."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "Two workflows in the same repository set the same key to opposite values, and both are right. One question decides it: does this job have a side effect that must run to completion?",
+    "moXe": {
+     "nhan": "Read the config",
+     "tieuDe": "Two opposite declarations",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "deploy",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "# deploy-ghcr.yml"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "concurrency"
+          },
+          {
+           "v": "",
+           "t": ":\n  "
+          },
+          {
+           "v": "ca",
+           "t": "group"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "deploy-ghcr"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "cancel-in-progress"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "group",
+           "nghia": "The group name is just a string. Every run that produces the same string is in the same group."
+          },
+          {
+           "v": "gv",
+           "t": "true",
+           "nghia": "A deploy that has been overtaken should stop: only the latest commit matters."
+          }
+         ]
+        },
+        {
+         "ten": "release",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "# desktop-release.yml"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "concurrency"
+          },
+          {
+           "v": "",
+           "t": ":\n  "
+          },
+          {
+           "v": "ca",
+           "t": "group"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "desktop-release"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "cancel-in-progress"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "desktop-release",
+           "nghia": "A different group, so it never touches the deploy."
+          },
+          {
+           "v": "gv",
+           "t": "false",
+           "nghia": "Stop it halfway through an upload and you leave a half-finished release behind."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "They queued, and still overwrote each other",
+     "gioiThieu": "The true story of installer 0.5.40, on 19-20 August 2026. The original notes are in Vietnamese; they are translated here.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Run A",
+         "phu": "v0.5.40"
+        },
+        {
+         "id": "b",
+         "ten": "Run B",
+         "phu": "v0.5.40"
+        },
+        {
+         "id": "r",
+         "ten": "The release",
+         "phu": "v0.5.40",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "publish",
+         "ketQua": "duoc",
+         "dong": "run A: published at 18:08:17"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "wait for A",
+         "dong": "Run B waits for run A to finish, then starts"
+        },
+        {
+         "tu": "b",
+         "den": "r",
+         "nhan": "overwrite",
+         "ketQua": "hong",
+         "dong": "run B: done at 18:15:37, and OVERWRITES that very release",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "`concurrency` only guarantees that two runs do not overlap in time. \"Does this version already exist?\" is a question about state, and it needs a check of its own."
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Measuring three pushes",
+     "tieuDe": "Three settings, three outcomes",
+     "gioiThieu": "Three commits pushed 23 seconds apart. Each run fakes a deploy made of two 40-second steps.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "How long until the last commit is live, in seconds",
+       "moTa": "`true` is the fastest but cuts two runs short. `false` drops the middle commit without telling you. `queue: max` runs all three.",
+       "nhom": [
+        {
+         "ten": "cancel-in-progress: true",
+         "ghiChu": "2 runs cut short",
+         "so": 154
+        },
+        {
+         "ten": "cancel-in-progress: false",
+         "ghiChu": "commit 2 dropped",
+         "so": 183
+        },
+        {
+         "ten": "queue: max",
+         "ghiChu": "all 3 commits",
+         "so": 274
+        }
+       ]
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "Cancelled runs still clean up",
+       "chu": "Later steps are `skipped`, not `failed`. Steps with `if: always()` and `if: cancelled()` still run: that is where you delete partial files and release locks."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does `cancel-in-progress: false` mean every commit gets deployed?",
+      "dapAn": [
+       "Yes",
+       "No, a waiting run is replaced by the newest one",
+       "Only with a matrix"
+      ],
+      "dung": 1,
+      "vi": "By default a group keeps at most one run waiting. Everything in between is dropped."
+     },
+     {
+      "hoi": "CI runs from different PRs keep cancelling each other. What do you suspect?",
+      "dapAn": [
+       "The group name is too broad, for example `group: ci`",
+       "Missing secrets",
+       "A broken runner"
+      ],
+      "dung": 0,
+      "vi": "With `${{ github.workflow }}-${{ github.ref }}`, two different PRs never collide."
+     },
+     {
+      "hoi": "Why should you not use `true` when publishing an installer?",
+      "dapAn": [
+       "It is slower",
+       "A cancelled run stops between two steps and leaves a half-finished release",
+       "It costs more"
+      ],
+      "dung": 1,
+      "vi": "A lint run cancelled halfway does no harm. Uploading three files out of five and then stopping does."
+     }
+    ],
+    "dichTu": {
+     "run A: published at 18:08:17": "luot A: cong bo luc 18:08:17",
+     "Run B waits for run A to finish, then starts": "Luot B cho luot A xong roi moi chay",
+     "run B: done at 18:15:37, and OVERWRITES that very release": "luot B: xong luc 18:15:37, va TAI DE len dung release do"
+    }
    }
   }
  }

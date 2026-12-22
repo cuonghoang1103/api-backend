@@ -82,6 +82,13 @@
 - **Ảnh hưởng:** 45.735 khối ở gần như mọi khoá, từ ngày có lớp `.out`. Chữ không mất, chép ra vẫn đúng dòng; nhìn thì gần như không đọc được.
 - **Bài học:** kiểm nội dung bằng `textContent` hay đếm khối thì thấy đủ mà mắt vẫn không đọc nổi. Lớp chứa chữ dán từ terminal phải khai `white-space` ngay lúc đặt ra nó.
 
+### 22/12/2026 — Web (trang giáo trình) — bản tiếng Anh còn lẫn chữ Việt, có dấu và không dấu (VIETLOTEN2212)
+- **Triệu chứng:** bản EN của bài 8.3 hiện "Colours keep one meaning: ai, where from…"; khoảng 11.000 đoạn ở 3.072 bài EN còn tiếng Việt; lời giải câu hỏi mở bằng "EN:" / "VI:".
+- **Nguyên nhân:** bài có nhánh `ml-en` nhưng thuật ngữ, thẻ liên kết, khung bài mới chỉ viết tiếng Việt, bộ rút lấy nguyên; phép quét chỉ tìm chữ CÓ DẤU nên "ai", "cho", "theo" lọt; quiz giữ nhãn dành cho người soạn.
+- **Cách sửa:** `chiTiengAnh` trong `services/course/xemTruoc/rut.ts` bỏ phần chỉ có tiếng Việt; `scripts/chu-viet-khong-dau.mjs` bắt chữ không dấu và nhãn y hệt ở hai thứ tiếng; bài soạn thiếu bản EN thì `kiem-giao-trinh.mjs` đỏ. Commit `882b0fdab`, `fde07fe89`.
+- **Ảnh hưởng:** chưa lên web, bắt được trước khi gộp.
+- **Bài học:** "không còn dấu tiếng Việt" không có nghĩa là "không còn tiếng Việt". So hai bản với nhau, chỗ nào giống hệt thì xem lại.
+
 ### 22/12/2026 — Web (sơ đồ khoá) — "Cần biết trước" bịa ra bài liền trước cho 95/97 khoá (BIETTRUOC2212)
 - **Triệu chứng:** bài 7.5 ghi "Học xong bài trước: 7.4" và kết hợp với hai bài kế, trong khi bài thật sự dựa trên 7.2, 7.4 và dùng lại ở 13.1. Ngăn chi tiết trống, báo "đang được soạn" ở bài đã viết xong.
 - **Nguyên nhân:** `GET /courses/:slug/roadmap` đọc tệp soạn tay, chỉ có 2 khoá; `roadmapKhoa.ts` thiếu dữ liệu thì tự điền bài liền trước như thể đó là kiến thức cần có.

@@ -31,6 +31,9 @@ export async function chepVao(chu: string): Promise<boolean> {
   }
 }
 
+/** Tiếng Anh: "1 time", "7 times". */
+export const donVi = (d: string, n: number, ngon: Ngon) => (ngon === 'en' && n === 1 ? d.replace(/s$/, '') : d);
+
 function MoPhongBuoc({ k, ngon }: { k: KhoiBuocRa; ngon: Ngon }) {
   const c = CHU[ngon];
   const n = k.buoc.length;
@@ -89,7 +92,7 @@ function MoPhongBuoc({ k, ngon }: { k: KhoiBuocRa; ngon: Ngon }) {
         <button type="button" className={s.chinh} onClick={bamChay}>{chay ? c.dung : st.b >= n ? c.chayLai : c.chay}</button>
         <button type="button" className={s.phu} onClick={buocTay} disabled={st.b >= n}>{c.tungBuoc}</button>
         <button type="button" className={s.phu} onClick={lai}>{c.lamLai}</button>
-        {k.dem && <span className={s.demSo}>{k.dem.nhan} <span className={k.dem.ketQua === 'duoc' ? 'mau-duoc' : 'mau-loi'} data-dem>{demKhop(k.buoc, cho, k.dem)}</span> {k.dem.donVi ?? c.lan}</span>}
+        {k.dem && <span className={s.demSo}>{k.dem.nhan} <span className={k.dem.ketQua === 'duoc' ? 'mau-duoc' : 'mau-loi'} data-dem>{demKhop(k.buoc, cho, k.dem)}</span> {donVi(k.dem.donVi ?? c.lan, demKhop(k.buoc, cho, k.dem), ngon)}</span>}
       </div>
       <pre className={cn(s.nhatKy, 'mau-nen-toi')} aria-live="polite" aria-label={c.ketQua}>
         {!cho && <span className="mau-phu">{k.trong ?? c.trong}</span>}
@@ -150,7 +153,7 @@ function MoXe({ k, ngon }: { k: KhoiMoXeRa; ngon: Ngon }) {
   );
 }
 
-function Dem({ k }: { k: KhoiDemRa }) {
+function Dem({ k, ngon }: { k: KhoiDemRa; ngon: Ngon }) {
   const lon = Math.max(...k.nhom.map((x) => x.so), 1);
   // Số nhỏ và nguyên thì đếm bằng chấm (nhìn là thấy); số lớn thì thanh dài ngắn kèm con số.
   const cham = lon <= 8 && k.nhom.every((x) => Number.isInteger(x.so));
@@ -162,7 +165,7 @@ function Dem({ k }: { k: KhoiDemRa }) {
         {k.nhom.map((x) => (
           <div key={x.ten}><b>{x.ten}</b>{x.ghiChu && <small>{x.ghiChu}</small>}
             {cham ? <span role="img" aria-label={String(x.so)}>{Array.from({ length: x.so }, (_, i) => <i key={i} />)}</span>
-              : <><span className="mau-giatri" style={{ fontWeight: 600 }}>{x.so.toLocaleString('vi-VN')}</span><span className={s.thanh} style={{ width: `${(x.so / lon) * 100}%` }} /></>}
+              : <><span className="mau-giatri" style={{ fontWeight: 600 }}>{x.so.toLocaleString(ngon === 'en' ? 'en-GB' : 'vi-VN')}</span>{x.so > 0 && <span className={s.thanh} style={{ width: `${(x.so / lon) * 100}%` }} />}</>}
           </div>
         ))}
       </div>
@@ -176,7 +179,7 @@ export default function KhoiGiaoTrinh({ k, ngon }: { k: KhoiRa; ngon: Ngon }) {
     case 'lenh': return <KhoiLenh k={k} ngon={ngon} />;
     case 'mo-xe': return <MoXe k={k} ngon={ngon} />;
     case 'truong': return <BangTruong muc={k.muc} />;
-    case 'dem': return <Dem k={k} />;
+    case 'dem': return <Dem k={k} ngon={ngon} />;
     case 'chu': return <>{k.tieuDe && <h4>{k.tieuDe}</h4>}{k.chu && <H the="p" h={k.chu} />}</>;
     default: return null;
   }

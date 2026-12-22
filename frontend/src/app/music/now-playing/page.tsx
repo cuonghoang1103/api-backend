@@ -33,14 +33,14 @@ export default function NowPlayingPage() {
 
   return (
     // `overflow-clip`, không `overflow-hidden`: hidden vẫn cho cuộn bằng mã nên cả trang bị đẩy lệch khi mở bảng (MUS-04).
-    <div className="relative min-h-screen overflow-clip" style={{ background: 'linear-gradient(135deg,#0f172a,#1e1b4b 45%,#0f172a)', color: '#f8fafc' }}>
+    <div className="nhac-toi-luon relative min-h-screen overflow-clip" style={{ background: 'linear-gradient(135deg,#0f172a,#1e1b4b 45%,#0f172a)', color: '#f8fafc' }}>
       {bia && <div aria-hidden className="absolute inset-0 opacity-45" style={{ backgroundImage: `linear-gradient(rgba(11,16,32,.35),rgba(11,16,32,.95)),url("${encodeURI(bia)}")`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'blur(70px)' }} />}
 
       <div className="relative z-10 flex min-h-screen flex-col pt-16">
         <header className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-2 px-4 py-4 sm:px-6">
-          <Link href="/music" className="nhac-nut-toi"><ArrowLeft className="h-4 w-4" aria-hidden /> Về thư viện</Link>
+          <Link href="/music" className="nhac-nut-toi"><ArrowLeft className="h-4 w-4" aria-hidden /> <span className="sr-only sm:not-sr-only">Về thư viện</span></Link>
           {bai && (
-            <div className="ml-auto flex flex-wrap items-center gap-2">
+            <div className="contents sm:ml-auto sm:flex sm:flex-wrap sm:items-center sm:gap-2">
               <ListenTogether onOpen={() => setBang(null)} />
               <button type="button" className="nhac-nut-toi" onClick={() => doi('loi')}>Lời</button>
               <button type="button" className="nhac-nut-toi" onClick={() => doi('chia-se')}>Chia sẻ</button>

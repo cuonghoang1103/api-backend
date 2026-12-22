@@ -231,7 +231,7 @@ export default function CyberMusicPage() {
               {/* Thường ↔ Remix */}
               <nav
                 aria-label="Chọn thư viện"
-                className="inline-flex items-center gap-1 p-1 rounded-xl shrink-0 md:ml-2"
+                className="order-1 inline-flex items-center gap-1 p-1 rounded-xl shrink-0 md:order-none md:ml-2"
                 style={{ background: 'var(--nhac-phu)', border: '1px solid var(--nhac-vien-nhe)' }}
               >
                 <span
@@ -286,7 +286,7 @@ export default function CyberMusicPage() {
               </div>
 
               {/* Ô tìm — rộng, chiếm hết phần giữa; xuống dòng riêng trên điện thoại */}
-              <div className="w-full md:w-auto md:flex-1 md:max-w-xl md:mx-auto">
+              <div className="order-2 w-full md:order-none md:w-auto md:flex-1 md:max-w-xl md:mx-auto">
                 <CyberSearch localTracks={storeTracks} />
               </div>
             </div>

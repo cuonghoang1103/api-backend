@@ -34,7 +34,9 @@
   --nhac-phu-anh: rgba(255, 255, 255, 0.9);
   --nhac-man: rgba(15, 23, 42, 0.45);
 }
-html.theme-dark {
+/* .nhac-toi-luon: trang toàn màn hình luôn nền tối, kể cả khi web đang ở chế độ sáng. */
+html.theme-dark,
+.nhac-toi-luon {
   --nhac-nen: linear-gradient(135deg, #0f172a 0%, #1e1b4b 40%, #0f172a 100%);
   --nhac-chu: #f8fafc;
   --nhac-chu-2: #94a3b8;

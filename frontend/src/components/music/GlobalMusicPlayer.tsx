@@ -118,7 +118,7 @@ function SeekBar({
       onPointerMove={handlePointerMove}
       onPointerUp={handlePointerUp}
       onPointerCancel={handlePointerUp}
-      className="relative h-2 flex-1 bg-darkborder rounded-full cursor-pointer group/seek select-none touch-none"
+      className="relative h-2 flex-1 bg-[var(--bg-surface)] rounded-full cursor-pointer group/seek select-none touch-none"
       role="slider"
       aria-label="Vị trí bài hát"
       aria-valuemin={0}
@@ -176,11 +176,11 @@ function QueuePopover({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 10, scale: 0.98 }}
       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-      className="absolute bottom-full left-0 right-0 mb-2 mx-3 max-w-3xl sm:left-auto sm:right-6 sm:mx-0 bg-darkcard/95 backdrop-blur-md border border-darkborder rounded-2xl shadow-2xl z-[65] overflow-hidden"
+      className="absolute bottom-full left-0 right-0 mb-2 mx-3 max-w-3xl sm:left-auto sm:right-6 sm:mx-0 bg-[var(--bg-card)] backdrop-blur-md border border-[var(--border-color)] rounded-2xl shadow-2xl z-[65] overflow-hidden"
       role="dialog"
       aria-label="Hàng đợi"
     >
-      <div className="flex items-center justify-between p-3 border-b border-darkborder">
+      <div className="flex items-center justify-between p-3 border-b border-[var(--border-color)]">
         <div className="flex items-center gap-2">
           <ListMusic className="w-4 h-4 text-neon-violet" />
           <span className="text-xs font-mono font-bold uppercase tracking-wider text-text-primary">
@@ -277,7 +277,7 @@ function SortableQueueItem({ track, onRemove }: { track: Track; onRemove: () => 
       >
         <GripVertical className="w-3.5 h-3.5" />
       </button>
-      <div className="relative w-8 h-8 rounded-md overflow-hidden shrink-0 bg-darkborder">
+      <div className="relative w-8 h-8 rounded-md overflow-hidden shrink-0 bg-[var(--bg-surface)]">
         {track.coverImage ? (
           // eslint-disable-next-line @next/next/no-img-element
           <img src={track.coverImage} alt="" className="w-full h-full object-cover" />
@@ -334,7 +334,7 @@ function SpeedMenu({ onClose }: { onClose: () => void }) {
       animate={{ opacity: 1, y: 0, scale: 1 }}
       exit={{ opacity: 0, y: 8, scale: 0.97 }}
       transition={{ type: 'spring', stiffness: 320, damping: 28 }}
-      className="absolute bottom-full mb-2 right-0 bg-darkcard/95 backdrop-blur-md border border-darkborder rounded-xl shadow-xl z-[65] py-1 min-w-[120px]"
+      className="absolute bottom-full mb-2 right-0 bg-[var(--bg-card)] backdrop-blur-md border border-[var(--border-color)] rounded-xl shadow-xl z-[65] py-1 min-w-[120px]"
       role="menu"
       aria-label="Tốc độ phát"
     >
@@ -414,7 +414,8 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 20, opacity: 0 }}
       transition={{ duration: 0.25 }}
-      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] bg-darkbg/95 border-t border-darkborder shadow-2xl"
+      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] border-t shadow-2xl"
+      style={{ background: 'var(--bg-overlay)', borderColor: 'var(--border-color)' }}
     >
       {/* Invisible activity tracker — stopPropagation prevents clicks from
           bubbling to the motion wrapper and accidentally triggering
@@ -511,7 +512,7 @@ function ExpandedPlayer({ onCollapse, onClose, onActivity }: {
                 // the mute toggle.
                 <span className="text-[10px] text-text-muted whitespace-nowrap">Phím âm lượng máy</span>
               ) : (
-                <div className="relative h-2 flex-1 bg-darkborder rounded-full cursor-pointer group/vol">
+                <div className="relative h-2 flex-1 bg-[var(--bg-surface)] rounded-full cursor-pointer group/vol">
                   <div
                     className="absolute top-0 left-0 h-full bg-neon-violet/70 rounded-full"
                     style={{ width: `${isMuted ? 0 : volume * 100}%` }}
@@ -603,7 +604,8 @@ function MiniBar({ onExpand, onClose }: { onExpand: () => void; onClose: () => v
       initial={{ y: 80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       exit={{ y: 80, opacity: 0 }}
-      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] bg-darkbg/95 border-t border-darkborder/50"
+      className="music-bar-fixed fixed bottom-0 left-0 right-0 z-[60] border-t"
+      style={{ background: 'var(--bg-overlay)', borderColor: 'var(--border-color)' }}
     >
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center gap-3 py-2.5">

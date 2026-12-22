@@ -11660,6 +11660,3532 @@
      "wallet = 0 · bookings = 5": "ví = 0 · lượt đặt = 5"
     }
    }
+  },
+  "sb-5-4-validation-group": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Người dùng gửi `{\"note\":null}` để xoá ghi chú. Máy trả 200, và ghi chú vẫn còn đó. Vì máy không phân biệt được \"xoá đi\" với \"tôi không nhắc tới\".",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Không gửi, gửi null, gửi giá trị",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ba trạng thái",
+         "mau": [
+          {
+           "v": "",
+           "t": "{}             class:  note = "
+          },
+          {
+           "v": "tu",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": " (không gửi)\n{\"note\":null}  class:  note = "
+          },
+          {
+           "v": "xa",
+           "t": "Optional.empty()"
+          },
+          {
+           "v": "",
+           "t": " (gửi null)\n{\"note\":\"x\"}   class:  note = "
+          },
+          {
+           "v": "ok",
+           "t": "Optional[x]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "null",
+           "nghia": "Không nhắc tới: giữ nguyên. Chỉ lớp có setter mới phân biệt được; với record, trường vắng mặt cũng thành `Optional.empty()` và ghi chú bị xoá nhầm."
+          },
+          {
+           "v": "xa",
+           "t": "Optional.empty()",
+           "nghia": "Nói rõ là bỏ: xoá đi."
+          },
+          {
+           "v": "ok",
+           "t": "Optional[x]",
+           "nghia": "Có giá trị: ghi vào."
+          }
+         ]
+        },
+        {
+         "ten": "Bẫy của group",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"field\":\"id\",\"message\":\""
+          },
+          {
+           "v": "ok",
+           "t": "must be null"
+          },
+          {
+           "v": "",
+           "t": "\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "must be null",
+           "nghia": "Group chặn đúng `id` khi tạo mới. Nhưng những luật không ghi group thì bị bỏ qua, nên mã rỗng vẫn lọt."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Nên dùng một DTO với group, hay mỗi thao tác một DTO?",
+      "dapAn": [
+       "Mỗi thao tác một DTO",
+       "Một DTO, cho gọn",
+       "Dùng thẳng entity"
+      ],
+      "dung": 0,
+      "vi": "Trường nào không được gửi thì không có mặt luôn."
+     },
+     {
+      "hoi": "Form gửi `owner.role=ADMIN` và thành ADMIN thật. Vì sao?",
+      "dapAn": [
+       "Trình duyệt tự thêm quyền khi form có trường lạ",
+       "Spring gán được xuyên qua các getter và setter lồng nhau",
+       "Lỗi trình duyệt"
+      ],
+      "dung": 1,
+      "vi": "Nhận dữ liệu bằng một record chỉ có đúng những trường cần."
+     },
+     {
+      "hoi": "PUT khác PATCH ở đâu?",
+      "dapAn": [
+       "PATCH nhanh hơn",
+       "PUT thay cả đối tượng, PATCH chỉ sửa phần gửi lên",
+       "PUT để tạo mới, còn PATCH thì xoá rồi tạo lại đối tượng"
+      ],
+      "dung": 1,
+      "vi": "Nên PUT thiếu trường thì phải báo lỗi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A user sends `{\"note\":null}` to clear a note. The server says 200 and the note is still there, because it cannot tell \"clear it\" from \"I did not mention it\".",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Absent, null, or a value",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Three states",
+         "mau": [
+          {
+           "v": "",
+           "t": "{}             class:  note = "
+          },
+          {
+           "v": "tu",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": " (not sent)\n{\"note\":null}  class:  note = "
+          },
+          {
+           "v": "xa",
+           "t": "Optional.empty()"
+          },
+          {
+           "v": "",
+           "t": " (sent null)\n{\"note\":\"x\"}   class:  note = "
+          },
+          {
+           "v": "ok",
+           "t": "Optional[x]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "null",
+           "nghia": "Not mentioned: keep it. Only a class with setters can tell: in a record a missing field also becomes `Optional.empty()`, and the note is wiped by mistake."
+          },
+          {
+           "v": "xa",
+           "t": "Optional.empty()",
+           "nghia": "Explicitly nothing: clear it."
+          },
+          {
+           "v": "ok",
+           "t": "Optional[x]",
+           "nghia": "A value: write it."
+          }
+         ]
+        },
+        {
+         "ten": "The group trap",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"field\":\"id\",\"message\":\""
+          },
+          {
+           "v": "ok",
+           "t": "must be null"
+          },
+          {
+           "v": "",
+           "t": "\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "must be null",
+           "nghia": "The group stops an `id` on create. Rules with no group are skipped, though, so an empty code still gets in."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "One DTO with groups, or one per operation?",
+      "dapAn": [
+       "One per operation",
+       "One, it is shorter",
+       "The entity itself"
+      ],
+      "dung": 0,
+      "vi": "A field that must not be sent simply is not there."
+     },
+     {
+      "hoi": "A form sends `owner.role=ADMIN` and it works. Why?",
+      "dapAn": [
+       "The browser adds rights when a form has unknown fields",
+       "Spring binds right through nested getters and setters",
+       "A browser bug"
+      ],
+      "dung": 1,
+      "vi": "Take input in a record with only the fields you need."
+     },
+     {
+      "hoi": "How does PUT differ from PATCH?",
+      "dapAn": [
+       "PATCH is faster",
+       "PUT replaces the whole thing, PATCH changes only what is sent",
+       "PUT creates a new thing, while PATCH deletes it and creates it again"
+      ],
+      "dung": 1,
+      "vi": "So a PUT with missing fields must be refused."
+     }
+    ],
+    "dichTu": {
+     "{}             class:  note = null (not sent)": "{}             class:  note = null (không gửi)",
+     "{\"note\":null}  class:  note = Optional.empty() (sent null)": "{\"note\":null}  class:  note = Optional.empty() (gửi null)"
+    }
+   }
+  },
+  "sb-6-3-quan-he-jpa": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Xoá một dòng góp ý, và cả phòng lab biến mất theo. Không ai viết lệnh xoá phòng. Chỉ có một chữ `cascade` đặt nhầm phía.",
+    "moXe": {
+     "nhan": "Đọc SQL",
+     "tieuDe": "Đọc SQL mà Hibernate gửi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Xoá lan",
+         "mau": [
+          {
+           "v": "",
+           "t": "delete from "
+          },
+          {
+           "v": "gv",
+           "t": "feedback"
+          },
+          {
+           "v": "",
+           "t": " where id=?\ndelete from "
+          },
+          {
+           "v": "xa",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": " where id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "feedback",
+           "nghia": "Bạn yêu cầu dòng này."
+          },
+          {
+           "v": "xa",
+           "t": "labs",
+           "nghia": "Dòng này thì không. `cascade ALL` nằm ở phía con nên lan ngược lên cha."
+          }
+         ]
+        },
+        {
+         "ten": "Ghi hai lần",
+         "mau": [
+          {
+           "v": "",
+           "t": "insert into notes (text) values (?)\n"
+          },
+          {
+           "v": "xa",
+           "t": "update"
+          },
+          {
+           "v": "",
+           "t": " notes set lab_id=? where id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "update",
+           "nghia": "Quan hệ một chiều từ phía cha: chèn trước, rồi mới gán phòng. Mỗi dòng con tốn hai câu."
+          }
+         ]
+        },
+        {
+         "ten": "Lộ dữ liệu",
+         "mau": [
+          {
+           "v": "",
+           "t": "[{\"student\":{\"email\":\"an@fpt.edu.vn\",\""
+          },
+          {
+           "v": "xa",
+           "t": "phone"
+          },
+          {
+           "v": "",
+           "t": "\":\"0901234567\",\"id\":1},\"startAt\":\"2026-12-01T08:00:00\",\"id\":1}]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "phone",
+           "nghia": "Trả thẳng entity, và quan hệ kéo theo cả số điện thoại. Hãy trả DTO."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong lượt đặt và phòng, bên nào là phía sở hữu?",
+      "dapAn": [
+       "Phòng, nơi giữ danh sách lượt đặt",
+       "Lượt đặt, nơi có cột `lab_id`",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Hibernate chỉ ghi theo phía này."
+     },
+     {
+      "hoi": "Quan hệ không khai `orphanRemoval`. Gỡ lượt đặt khỏi danh sách của phòng mà cơ sở dữ liệu không đổi. Vì sao?",
+      "dapAn": [
+       "Danh sách là phía nghịch đảo, phải `setLab(null)`",
+       "Lỗi Hibernate",
+       "Hibernate chỉ ghi khi gọi `save` cho từng phần tử của danh sách"
+      ],
+      "dung": 0,
+      "vi": "Viết một hàm nhỏ sửa cả hai phía. Còn nếu khai `orphanRemoval = true` thì gỡ khỏi danh sách là xoá luôn dòng đó."
+     },
+     {
+      "hoi": "`@ManyToMany` nên dùng `List` hay `Set`?",
+      "dapAn": [
+       "List",
+       "Set",
+       "Như nhau"
+      ],
+      "dung": 1,
+      "vi": "Với List, bỏ một phần tử thì Hibernate xoá hết rồi chèn lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You delete one line of feedback and the whole lab goes with it. Nobody wrote that. Somebody put `cascade` on the wrong side.",
+    "moXe": {
+     "nhan": "Read the SQL",
+     "tieuDe": "Read what Hibernate sends",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "A delete that spreads",
+         "mau": [
+          {
+           "v": "",
+           "t": "delete from "
+          },
+          {
+           "v": "gv",
+           "t": "feedback"
+          },
+          {
+           "v": "",
+           "t": " where id=?\ndelete from "
+          },
+          {
+           "v": "xa",
+           "t": "labs"
+          },
+          {
+           "v": "",
+           "t": " where id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "feedback",
+           "nghia": "This is what you asked for."
+          },
+          {
+           "v": "xa",
+           "t": "labs",
+           "nghia": "Not this. `cascade ALL` sits on the child, so it spreads up to the parent."
+          }
+         ]
+        },
+        {
+         "ten": "Writing twice",
+         "mau": [
+          {
+           "v": "",
+           "t": "insert into notes (text) values (?)\n"
+          },
+          {
+           "v": "xa",
+           "t": "update"
+          },
+          {
+           "v": "",
+           "t": " notes set lab_id=? where id=?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "update",
+           "nghia": "A one-way link from the parent: insert first, attach later. Two statements per child."
+          }
+         ]
+        },
+        {
+         "ten": "Leaking data",
+         "mau": [
+          {
+           "v": "",
+           "t": "[{\"student\":{\"email\":\"an@fpt.edu.vn\",\""
+          },
+          {
+           "v": "xa",
+           "t": "phone"
+          },
+          {
+           "v": "",
+           "t": "\":\"0901234567\",\"id\":1},\"startAt\":\"2026-12-01T08:00:00\",\"id\":1}]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "phone",
+           "nghia": "The entity went straight out and its relation brought the phone number along. Return a DTO."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Between a booking and its lab, which side owns the link?",
+      "dapAn": [
+       "The lab, it holds the list",
+       "The booking, where `lab_id` is",
+       "Both"
+      ],
+      "dung": 1,
+      "vi": "Hibernate only writes from this side."
+     },
+     {
+      "hoi": "The relation has no `orphanRemoval`. You remove a booking from the lab's list and nothing changes in the database. Why?",
+      "dapAn": [
+       "The list is the inverse side, you must call `setLab(null)`",
+       "A Hibernate bug",
+       "Hibernate only writes when you `save` each item of the list again"
+      ],
+      "dung": 0,
+      "vi": "Write a small method that updates both sides. With `orphanRemoval = true`, taking it off the list deletes the row."
+     },
+     {
+      "hoi": "`@ManyToMany`: `List` or `Set`?",
+      "dapAn": [
+       "List",
+       "Set",
+       "No difference"
+      ],
+      "dung": 1,
+      "vi": "With a List, removing one item deletes them all and inserts the rest again."
+     }
+    ]
+   }
+  },
+  "sb-6-4-jpql-query": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"JPQL thì không bị SQL injection.\" Bài này gửi một địa chỉ email giả, và lấy được lượt đặt của mọi người. Chỗ hỏng không nằm ở JPQL mà ở dấu cộng.",
+    "moXe": {
+     "nhan": "Đọc truy vấn",
+     "tieuDe": "Truy vấn thật sự gửi đi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chỉ lấy ba cột",
+         "mau": [
+          {
+           "v": "",
+           "t": "select "
+          },
+          {
+           "v": "ok",
+           "t": "b1_0.id,l1_0.code,b1_0.start_at"
+          },
+          {
+           "v": "",
+           "t": " from bookings b1_0 join labs l1_0 on l1_0.id=b1_0.lab_id where b1_0.status="
+          },
+          {
+           "v": "tu",
+           "t": "?"
+          },
+          {
+           "v": "",
+           "t": " order by b1_0.start_at"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "b1_0.id,l1_0.code,b1_0.start_at",
+           "nghia": "Dùng record thì chỉ chọn đúng cột cần."
+          },
+          {
+           "v": "tu",
+           "t": "?",
+           "nghia": "Giá trị đi riêng, không trộn vào câu lệnh."
+          }
+         ]
+        },
+        {
+         "ten": "Kẻ xấu gửi",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ curl -s 'localhost:41880/bookings/cua-toi?email=x'%20"
+          },
+          {
+           "v": "xa",
+           "t": "or%20'1'='1"
+          },
+          {
+           "v": "",
+           "t": "'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "or%20'1'='1",
+           "nghia": "Một điều kiện luôn đúng, gõ thẳng vào địa chỉ. Câu truy vấn nối bằng dấu cộng nên tin nó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lướt trang mà có dòng hiện hai lần, có dòng không thấy. Vì sao?",
+      "dapAn": [
+       "Sắp xếp theo cột có nhiều giá trị trùng",
+       "Trang quá nhỏ",
+       "Hai trang được lấy trong cùng một giao dịch"
+      ],
+      "dung": 0,
+      "vi": "Thêm `id` vào cuối phần sắp xếp."
+     },
+     {
+      "hoi": "`Page` khác `Slice` ở đâu?",
+      "dapAn": [
+       "`Page` đếm thêm tổng số, `Slice` chỉ biết còn trang sau hay không",
+       "`Slice` lấy hết",
+       "Tên gọi"
+      ],
+      "dung": 0,
+      "vi": "Bảng to thì câu đếm có khi đắt hơn câu lấy dữ liệu."
+     },
+     {
+      "hoi": "Cập nhật hàng loạt bằng `@Modifying` rồi đọc lại entity, thấy giá trị cũ. Vì sao?",
+      "dapAn": [
+       "Câu lệnh đi vòng qua persistence context",
+       "Chưa lưu",
+       "Lệnh sửa hàng loạt chỉ chạy khi ứng dụng tắt"
+      ],
+      "dung": 0,
+      "vi": "Xoá context rồi đọc lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"JPQL is safe from injection.\" This lesson sends a fake e-mail address and gets everybody's bookings. The weak spot is not JPQL but a plus sign.",
+    "moXe": {
+     "nhan": "Read the query",
+     "tieuDe": "What really gets sent",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Three columns only",
+         "mau": [
+          {
+           "v": "",
+           "t": "select "
+          },
+          {
+           "v": "ok",
+           "t": "b1_0.id,l1_0.code,b1_0.start_at"
+          },
+          {
+           "v": "",
+           "t": " from bookings b1_0 join labs l1_0 on l1_0.id=b1_0.lab_id where b1_0.status="
+          },
+          {
+           "v": "tu",
+           "t": "?"
+          },
+          {
+           "v": "",
+           "t": " order by b1_0.start_at"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "b1_0.id,l1_0.code,b1_0.start_at",
+           "nghia": "With a record only the needed columns are read."
+          },
+          {
+           "v": "tu",
+           "t": "?",
+           "nghia": "The value travels apart from the statement."
+          }
+         ]
+        },
+        {
+         "ten": "What an attacker sends",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ curl -s 'localhost:41880/bookings/cua-toi?email=x'%20"
+          },
+          {
+           "v": "xa",
+           "t": "or%20'1'='1"
+          },
+          {
+           "v": "",
+           "t": "'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "or%20'1'='1",
+           "nghia": "A condition that is always true, typed into the address. A query built with a plus sign believes it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Paging shows one row twice and misses another. Why?",
+      "dapAn": [
+       "The sort column has many equal values",
+       "The page is too small",
+       "Both pages come from the same transaction"
+      ],
+      "dung": 0,
+      "vi": "Add `id` at the end of the sort."
+     },
+     {
+      "hoi": "`Page` or `Slice`: what differs?",
+      "dapAn": [
+       "`Page` also counts the total, `Slice` only knows if there is more",
+       "`Slice` loads everything",
+       "The name"
+      ],
+      "dung": 0,
+      "vi": "On a big table the count can cost more than the data."
+     },
+     {
+      "hoi": "A bulk `@Modifying` update, then you read the entity and see the old value. Why?",
+      "dapAn": [
+       "The statement bypasses the persistence context",
+       "It was not saved",
+       "A bulk update only runs when the application stops"
+      ],
+      "dung": 0,
+      "vi": "Clear the context and read again."
+     }
+    ]
+   }
+  },
+  "sb-7-4-isolation": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai người cùng kiểm \"phòng còn trống\", cả hai thấy trống, cả hai đặt. Mỗi giao dịch đều làm đúng. Gộp lại thì sai. Mức cô lập quyết định chuyện đó có lọt được không.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng việc, ba mức",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "READ COMMITTED",
+         "mau": [
+          {
+           "v": "",
+           "t": "  B │ lần 1 đọc points = "
+          },
+          {
+           "v": "gv",
+           "t": "500"
+          },
+          {
+           "v": "",
+           "t": "\n  A │ update points = 400, COMMIT\n  B │ lần 2 đọc points = "
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "500",
+           "nghia": "Nhìn lần đầu."
+          },
+          {
+           "v": "xa",
+           "t": "400",
+           "nghia": "Nhìn lần hai đã khác, trong cùng một giao dịch. Đây là mức mặc định."
+          }
+         ]
+        },
+        {
+         "ten": "REPEATABLE READ",
+         "mau": [
+          {
+           "v": "",
+           "t": "  A │ COMMIT\n  B │ COMMIT\n  CSDL: số lượt trùng khung giờ đó = "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Mỗi người ghi một dòng khác nhau nên không ai đụng ai, và phòng bị đặt hai lần."
+          }
+         ]
+        },
+        {
+         "ten": "SERIALIZABLE",
+         "mau": [
+          {
+           "v": "",
+           "t": "  B │ COMMIT ⇒ LỖI SQLState "
+          },
+          {
+           "v": "ca",
+           "t": "40001"
+          },
+          {
+           "v": "",
+           "t": ": ERROR: "
+          },
+          {
+           "v": "ok",
+           "t": "could not serialize access"
+          },
+          {
+           "v": "",
+           "t": "\n  CSDL: số lượt trùng khung giờ đó = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "40001",
+           "nghia": "Mã \"hãy thử lại\"."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Người thứ hai bị từ chối lúc commit."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "PostgreSQL ở READ UNCOMMITTED có đọc được dữ liệu chưa commit không?",
+      "dapAn": [
+       "Có",
+       "Không",
+       "Thỉnh thoảng"
+      ],
+      "dung": 1,
+      "vi": "PostgreSQL coi mức đó như READ COMMITTED."
+     },
+     {
+      "hoi": "Chọn SERIALIZABLE thì phải kèm gì?",
+      "dapAn": [
+       "Vòng thử lại, nằm ngoài giao dịch",
+       "Một ổ khoá trên cả bảng cho mỗi giao dịch",
+       "Không gì cả"
+      ],
+      "dung": 0,
+      "vi": "Trong bài, không thử lại thì chín trên mười người nhận lỗi."
+     },
+     {
+      "hoi": "Còn cách nào chặn hai lượt đặt trùng mà không cần SERIALIZABLE?",
+      "dapAn": [
+       "Không có cách nào",
+       "Kiểm hai lần trong Java trước khi ghi",
+       "Một ràng buộc trong cơ sở dữ liệu"
+      ],
+      "dung": 2,
+      "vi": "Ràng buộc không quan tâm ai tới trước."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two people check that a room is free, both see that it is, both book. Each transaction is correct and together they are wrong. The isolation level decides whether that can happen.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Same work, three levels",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "READ COMMITTED",
+         "mau": [
+          {
+           "v": "",
+           "t": "  B │ read 1: points = "
+          },
+          {
+           "v": "gv",
+           "t": "500"
+          },
+          {
+           "v": "",
+           "t": "\n  A │ update points = 400, COMMIT\n  B │ read 2: points = "
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "500",
+           "nghia": "First look."
+          },
+          {
+           "v": "xa",
+           "t": "400",
+           "nghia": "The second look differs, inside one transaction. This is the default."
+          }
+         ]
+        },
+        {
+         "ten": "REPEATABLE READ",
+         "mau": [
+          {
+           "v": "",
+           "t": "  A │ COMMIT\n  B │ COMMIT\n  database: bookings in that slot = "
+          },
+          {
+           "v": "xa",
+           "t": "2"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "2",
+           "nghia": "Each writes a different row, so nobody clashes and the room is booked twice."
+          }
+         ]
+        },
+        {
+         "ten": "SERIALIZABLE",
+         "mau": [
+          {
+           "v": "",
+           "t": "  B │ COMMIT ⇒ SQLState "
+          },
+          {
+           "v": "ca",
+           "t": "40001"
+          },
+          {
+           "v": "",
+           "t": ": ERROR: "
+          },
+          {
+           "v": "ok",
+           "t": "could not serialize access"
+          },
+          {
+           "v": "",
+           "t": "\n  database: bookings in that slot = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "40001",
+           "nghia": "The \"please retry\" code."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "The second one is refused at commit."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "In PostgreSQL, does READ UNCOMMITTED show uncommitted data?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "Sometimes"
+      ],
+      "dung": 1,
+      "vi": "PostgreSQL treats it as READ COMMITTED."
+     },
+     {
+      "hoi": "What must come with SERIALIZABLE?",
+      "dapAn": [
+       "A retry loop outside the transaction",
+       "A lock on the whole table every time",
+       "Nothing"
+      ],
+      "dung": 0,
+      "vi": "In the lesson nine out of ten get an error without it."
+     },
+     {
+      "hoi": "What else stops a double booking, without SERIALIZABLE?",
+      "dapAn": [
+       "Nothing",
+       "Check twice in Java before writing",
+       "A constraint in the database"
+      ],
+      "dung": 2,
+      "vi": "A constraint does not care who came first."
+     }
+    ],
+    "dichTu": {
+     "B │ read 1: points = 500": "B │ lần 1 đọc points = 500",
+     "B │ read 2: points = 400": "B │ lần 2 đọc points = 400",
+     "database: bookings in that slot = 2": "CSDL: số lượt trùng khung giờ đó = 2",
+     "database: bookings in that slot = 1": "CSDL: số lượt trùng khung giờ đó = 1",
+     "B │ COMMIT ⇒ SQLState 40001: ERROR: could not serialize access": "B │ COMMIT ⇒ LỖI SQLState 40001: ERROR: could not serialize access"
+    }
+   }
+  },
+  "sb-8-1-vi-sao-flyway": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn đổi tên `capacity` thành `seats` trong mã. Hibernate đang để ở chế độ update nên tự sửa bảng giúp: thêm cột `seats` trống trơn, để nguyên cột cũ. Dữ liệu còn, mà ứng dụng thì không thấy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khi để Hibernate tự sửa bảng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Dữ liệu mồ côi",
+         "mau": [
+          {
+           "v": "",
+           "t": " id | capacity |  code  | seats \n----+----------+--------+-------\n  1 |       "
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": " | IOT-01 |      \n  2 |       "
+          },
+          {
+           "v": "gv",
+           "t": "24"
+          },
+          {
+           "v": "",
+           "t": " | NET-02 |      "
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "30",
+           "nghia": "Số chỗ thật vẫn nằm ở cột cũ. Cột `seats` trống, và ứng dụng đọc cột trống."
+          }
+         ]
+        },
+        {
+         "ten": "Lỗi bị bỏ qua",
+         "mau": [
+          {
+           "v": "",
+           "t": "WARN  ExceptionHandlerLoggedImpl : GenerationTarget encountered exception accepting command : Error executing DDL\nCaused by: org.postgresql.util.PSQLException: ERROR: column \""
+          },
+          {
+           "v": "ca",
+           "t": "building"
+          },
+          {
+           "v": "",
+           "t": "\" of relation \"labs\" "
+          },
+          {
+           "v": "xa",
+           "t": "contains null values"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "building",
+           "nghia": "Cột bắt buộc, mà các dòng cũ chưa có giá trị."
+          },
+          {
+           "v": "xa",
+           "t": "contains null values",
+           "nghia": "Chỉ là một dòng WARN rồi chạy tiếp, và chết ở câu truy vấn đầu tiên."
+          }
+         ]
+        },
+        {
+         "ten": "Flyway",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  DbMigrate : Current version of schema \"public\": << Empty Schema >>\nINFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "ok",
+           "t": "1 - create labs"
+          },
+          {
+           "v": "",
+           "t": "\"\nINFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "ok",
+           "t": "2 - create bookings"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1 - create labs",
+           "nghia": "Từng bước có số, do bạn viết, máy nào cũng chạy y như nhau."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trên máy thật, `ddl-auto` nên để gì?",
+      "dapAn": [
+       "update",
+       "create",
+       "validate"
+      ],
+      "dung": 2,
+      "vi": "Nó chỉ so, lệch thì không chịu khởi động."
+     },
+     {
+      "hoi": "Tài khoản của ứng dụng có nên được phép `drop table` không?",
+      "dapAn": [
+       "Không, chỉ Flyway dùng tài khoản đó",
+       "Nên, vì Hibernate cần quyền đó mới chạy được",
+       "Tuỳ"
+      ],
+      "dung": 0,
+      "vi": "Lỡ bị tiêm SQL thì bảng vẫn còn."
+     },
+     {
+      "hoi": "Bảng không được tạo mà log không báo gì về Flyway. Thiếu gì?",
+      "dapAn": [
+       "Mật khẩu",
+       "Thư mục",
+       "`spring-boot-starter-flyway`"
+      ],
+      "dung": 2,
+      "vi": "Boot 4 tách phần này ra riêng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You rename `capacity` to `seats` in the code. Hibernate, set to update, helps by adding an empty `seats` column and leaving the old one. The data is there and the app cannot see it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "When Hibernate edits the table",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Orphaned data",
+         "mau": [
+          {
+           "v": "",
+           "t": " id | capacity |  code  | seats \n----+----------+--------+-------\n  1 |       "
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": " | IOT-01 |      \n  2 |       "
+          },
+          {
+           "v": "gv",
+           "t": "24"
+          },
+          {
+           "v": "",
+           "t": " | NET-02 |      "
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "30",
+           "nghia": "The real numbers are in the old column. `seats` is empty, and that is what the app reads."
+          }
+         ]
+        },
+        {
+         "ten": "A skipped error",
+         "mau": [
+          {
+           "v": "",
+           "t": "WARN  ExceptionHandlerLoggedImpl : GenerationTarget encountered exception accepting command : Error executing DDL\nCaused by: org.postgresql.util.PSQLException: ERROR: column \""
+          },
+          {
+           "v": "ca",
+           "t": "building"
+          },
+          {
+           "v": "",
+           "t": "\" of relation \"labs\" "
+          },
+          {
+           "v": "xa",
+           "t": "contains null values"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "building",
+           "nghia": "A required column and the old rows have no value for it."
+          },
+          {
+           "v": "xa",
+           "t": "contains null values",
+           "nghia": "Just a WARN and it carries on, to die at the first query."
+          }
+         ]
+        },
+        {
+         "ten": "Flyway",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  DbMigrate : Current version of schema \"public\": << Empty Schema >>\nINFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "ok",
+           "t": "1 - create labs"
+          },
+          {
+           "v": "",
+           "t": "\"\nINFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "ok",
+           "t": "2 - create bookings"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1 - create labs",
+           "nghia": "Numbered steps you wrote yourself, the same on every machine."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What should `ddl-auto` be in production?",
+      "dapAn": [
+       "update",
+       "create",
+       "validate"
+      ],
+      "dung": 2,
+      "vi": "It only compares, and refuses to start on a mismatch."
+     },
+     {
+      "hoi": "Should the app's account be allowed to `drop table`?",
+      "dapAn": [
+       "No, only Flyway uses such an account",
+       "Yes, Hibernate cannot run without that right",
+       "It depends"
+      ],
+      "dung": 0,
+      "vi": "If SQL is ever injected, the tables survive."
+     },
+     {
+      "hoi": "No tables, and not a word about Flyway in the log. What is missing?",
+      "dapAn": [
+       "The password",
+       "A folder",
+       "`spring-boot-starter-flyway`"
+      ],
+      "dung": 2,
+      "vi": "Boot 4 split this part out."
+     }
+    ]
+   }
+  },
+  "sb-8-2-viet-migration": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn chỉ thêm một dòng chú thích vào `V1`, và ứng dụng không khởi động nữa. Còn tệp viết thiếu một dấu gạch dưới thì bị bỏ qua mà không có lỗi nào. Flyway chặt ở chỗ này và lặng lẽ ở chỗ kia.",
+    "moXe": {
+     "nhan": "Đọc thông báo",
+     "tieuDe": "Ba thông báo của Flyway",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đã sửa tệp cũ",
+         "mau": [
+          {
+           "v": "",
+           "t": "Migration checksum mismatch for migration version "
+          },
+          {
+           "v": "ca",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n-> Applied to database : "
+          },
+          {
+           "v": "gv",
+           "t": "-74141479"
+          },
+          {
+           "v": "",
+           "t": "\n-> Resolved locally    : "
+          },
+          {
+           "v": "xa",
+           "t": "635141799"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "1",
+           "nghia": "Phiên bản bị sửa."
+          },
+          {
+           "v": "gv",
+           "t": "-74141479",
+           "nghia": "Dấu vân tay lúc đã chạy."
+          },
+          {
+           "v": "xa",
+           "t": "635141799",
+           "nghia": "Dấu vân tay bây giờ. Trả tệp về như cũ rồi viết V mới."
+          }
+         ]
+        },
+        {
+         "ten": "Sai tên",
+         "mau": [
+          {
+           "v": "",
+           "t": "Invalid versioned migration name format: "
+          },
+          {
+           "v": "xa",
+           "t": "V3_add_building.sql"
+          },
+          {
+           "v": "",
+           "t": " (could not recognise version number 3_add_building)\nUnrecognised migration name format: "
+          },
+          {
+           "v": "xa",
+           "t": "v4__add_floor.sql"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "V3_add_building.sql",
+           "nghia": "Thiếu một dấu gạch dưới."
+          },
+          {
+           "v": "xa",
+           "t": "v4__add_floor.sql",
+           "nghia": "Chữ `v` thường. Mặc định cả hai bị bỏ qua, chỉ có một dòng INFO không nói tệp nào. Bật kiểm tên thì mới thấy tên tệp."
+          }
+         ]
+        },
+        {
+         "ten": "Hỏng giữa chừng",
+         "mau": [
+          {
+           "v": "",
+           "t": "ERROR DbMigrate : Migration of schema \"public\" to version \"4 - lab types\" failed! "
+          },
+          {
+           "v": "ok",
+           "t": "Changes successfully rolled back."
+          },
+          {
+           "v": "",
+           "t": "\nMessage    : ERROR: column \""
+          },
+          {
+           "v": "xa",
+           "t": "cod"
+          },
+          {
+           "v": "",
+           "t": "\" does not exist\nLine       : "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Changes successfully rolled back.",
+           "nghia": "PostgreSQL quay lại được cả lệnh tạo bảng."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Đúng dòng cần sửa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Migration đã chạy trên máy thật có một lỗi nhỏ. Sửa thế nào?",
+      "dapAn": [
+       "Viết một tệp mới với số tiếp theo",
+       "Sửa thẳng tệp đó",
+       "Sửa tệp cũ rồi chạy `repair` cho khớp"
+      ],
+      "dung": 0,
+      "vi": "Lịch sử chỉ thêm, không sửa."
+     },
+     {
+      "hoi": "Hai nhánh cùng tạo V3. Chuyện gì xảy ra khi gộp?",
+      "dapAn": [
+       "Cả hai chạy lần lượt theo thứ tự chữ cái của tên",
+       "Flyway báo trùng, một người phải đổi số",
+       "Lấy tệp mới hơn"
+      ],
+      "dung": 1,
+      "vi": "Nhiều nhóm dùng ngày giờ làm số để đỡ đụng nhau."
+     },
+     {
+      "hoi": "Lệnh nào xoá sạch cơ sở dữ liệu và phải bị khoá?",
+      "dapAn": [
+       "validate",
+       "clean",
+       "migrate"
+      ],
+      "dung": 1,
+      "vi": "Mặc định đã khoá. Đừng mở nó trong cấu hình chung."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You add one comment to `V1` and the app no longer starts. Miss one underscore in a file name and it is skipped without an error. Flyway is strict here and silent there.",
+    "moXe": {
+     "nhan": "Read the message",
+     "tieuDe": "Three Flyway messages",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "An old file changed",
+         "mau": [
+          {
+           "v": "",
+           "t": "Migration checksum mismatch for migration version "
+          },
+          {
+           "v": "ca",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n-> Applied to database : "
+          },
+          {
+           "v": "gv",
+           "t": "-74141479"
+          },
+          {
+           "v": "",
+           "t": "\n-> Resolved locally    : "
+          },
+          {
+           "v": "xa",
+           "t": "635141799"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "1",
+           "nghia": "The version that changed."
+          },
+          {
+           "v": "gv",
+           "t": "-74141479",
+           "nghia": "The fingerprint when it ran."
+          },
+          {
+           "v": "xa",
+           "t": "635141799",
+           "nghia": "The fingerprint now. Put the file back and write a new V."
+          }
+         ]
+        },
+        {
+         "ten": "A wrong name",
+         "mau": [
+          {
+           "v": "",
+           "t": "Invalid versioned migration name format: "
+          },
+          {
+           "v": "xa",
+           "t": "V3_add_building.sql"
+          },
+          {
+           "v": "",
+           "t": " (could not recognise version number 3_add_building)\nUnrecognised migration name format: "
+          },
+          {
+           "v": "xa",
+           "t": "v4__add_floor.sql"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "V3_add_building.sql",
+           "nghia": "One underscore short."
+          },
+          {
+           "v": "xa",
+           "t": "v4__add_floor.sql",
+           "nghia": "A small `v`. By default both are skipped with one INFO line that does not name the file. Turn name checking on to see which."
+          }
+         ]
+        },
+        {
+         "ten": "Failed half-way",
+         "mau": [
+          {
+           "v": "",
+           "t": "ERROR DbMigrate : Migration of schema \"public\" to version \"4 - lab types\" failed! "
+          },
+          {
+           "v": "ok",
+           "t": "Changes successfully rolled back."
+          },
+          {
+           "v": "",
+           "t": "\nMessage    : ERROR: column \""
+          },
+          {
+           "v": "xa",
+           "t": "cod"
+          },
+          {
+           "v": "",
+           "t": "\" does not exist\nLine       : "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Changes successfully rolled back.",
+           "nghia": "PostgreSQL can undo even a create table."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "The line to fix."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A migration already in production has a small mistake. How do you fix it?",
+      "dapAn": [
+       "Write a new file with the next number",
+       "Edit that file",
+       "Edit the old file, then run `repair`"
+      ],
+      "dung": 0,
+      "vi": "History is added to, never edited."
+     },
+     {
+      "hoi": "Two branches both create V3. What happens on merge?",
+      "dapAn": [
+       "Both run, in the alphabetical order of their names",
+       "Flyway reports a clash and one person renumbers",
+       "The newer one wins"
+      ],
+      "dung": 1,
+      "vi": "Many teams use a timestamp as the number."
+     },
+     {
+      "hoi": "Which command wipes the database and must stay disabled?",
+      "dapAn": [
+       "validate",
+       "clean",
+       "migrate"
+      ],
+      "dung": 1,
+      "vi": "It is disabled by default. Never enable it in shared settings."
+     }
+    ]
+   }
+  },
+  "sb-8-3-seed-data": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn đánh số tệp dữ liệu mẫu là `V9000` cho nó chạy sau cùng. Tuần sau đồng đội thêm `V6`, và máy của cả nhóm không khởi động được nữa.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Dữ liệu nào để ở đâu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bẫy V9000",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "xa",
+           "t": "9000"
+          },
+          {
+           "v": "",
+           "t": " - dev bookings\"\nDetected resolved migration not applied to database: "
+          },
+          {
+           "v": "gv",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "9000",
+           "nghia": "Phiên bản hiện tại nhảy lên đây."
+          },
+          {
+           "v": "gv",
+           "t": "6",
+           "nghia": "Thấp hơn hiện tại, nên mặc định bị từ chối."
+          }
+         ]
+        },
+        {
+         "ten": "Dùng R__",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  DbMigrate : Migrating schema \"public\" with "
+          },
+          {
+           "v": "ok",
+           "t": "repeatable"
+          },
+          {
+           "v": "",
+           "t": " migration \"dev bookings\"\nINFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": " - add room floor\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "repeatable",
+           "nghia": "Không có số, chạy sau cùng trong mỗi lần khởi động, và chạy lại mỗi khi nội dung đổi. Hai dòng ở đây là hai lần khởi động khác nhau."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "Migration thật vẫn vào được."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Danh sách trạng thái đặt phòng, mọi môi trường đều cần. Để đâu?",
+      "dapAn": [
+       "Migration có số",
+       "Tệp dữ liệu mẫu",
+       "Gõ tay"
+      ],
+      "dung": 0,
+      "vi": "Nó là một phần của lược đồ."
+     },
+     {
+      "hoi": "Tài khoản admin với mật khẩu mẫu nằm trong migration chung. Nguy ở đâu?",
+      "dapAn": [
+       "Không sao",
+       "Máy thật cũng có tài khoản đó",
+       "Mật khẩu mẫu làm migration chạy chậm"
+      ],
+      "dung": 1,
+      "vi": "Và ai đọc được mã nguồn cũng biết mật khẩu."
+     },
+     {
+      "hoi": "Một migration có số dùng placeholder. Đổi giá trị rồi khởi động lại, dữ liệu cũ có đổi không?",
+      "dapAn": [
+       "Có, Flyway chạy lại tệp có giá trị mới",
+       "Báo lỗi",
+       "Không, migration đó đã chạy rồi"
+      ],
+      "dung": 2,
+      "vi": "Với tệp V, checksum tính trên tệp gốc nên Flyway thấy không có gì mới. Tệp R thì khác: checksum tính sau khi thay giá trị, nên nó chạy lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You number the sample data `V9000` so that it runs last. Next week a teammate adds `V6` and nobody's machine will start.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Which data goes where",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The V9000 trap",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "xa",
+           "t": "9000"
+          },
+          {
+           "v": "",
+           "t": " - dev bookings\"\nDetected resolved migration not applied to database: "
+          },
+          {
+           "v": "gv",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": "."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "9000",
+           "nghia": "The current version jumps here."
+          },
+          {
+           "v": "gv",
+           "t": "6",
+           "nghia": "Lower than the current one, so by default it is refused."
+          }
+         ]
+        },
+        {
+         "ten": "Use R__",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  DbMigrate : Migrating schema \"public\" with "
+          },
+          {
+           "v": "ok",
+           "t": "repeatable"
+          },
+          {
+           "v": "",
+           "t": " migration \"dev bookings\"\nINFO  DbMigrate : Migrating schema \"public\" to version \""
+          },
+          {
+           "v": "ok",
+           "t": "6"
+          },
+          {
+           "v": "",
+           "t": " - add room floor\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "repeatable",
+           "nghia": "No number, runs last within each start, and runs again whenever it changes. The two lines here come from two separate starts."
+          },
+          {
+           "v": "ok",
+           "t": "6",
+           "nghia": "Real migrations still get in."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The list of booking statuses, needed everywhere. Where does it go?",
+      "dapAn": [
+       "A numbered migration",
+       "The sample data",
+       "Typed by hand"
+      ],
+      "dung": 0,
+      "vi": "It is part of the schema."
+     },
+     {
+      "hoi": "An admin account with a sample password sits in a shared migration. What is the danger?",
+      "dapAn": [
+       "None",
+       "Production gets that account too",
+       "The password slows the migration"
+      ],
+      "dung": 1,
+      "vi": "And anyone who can read the code knows the password."
+     },
+     {
+      "hoi": "A numbered migration uses a placeholder. You change the value and restart. Does the old data change?",
+      "dapAn": [
+       "Yes, Flyway runs the changed file again",
+       "An error",
+       "No, that migration has already run"
+      ],
+      "dung": 2,
+      "vi": "For a V file the checksum is taken from the raw file, so Flyway sees nothing new. An R file is different: its checksum is taken after the value is filled in, so it runs again."
+     }
+    ]
+   }
+  },
+  "sb-9-1-security-filter-chain": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Thêm một dòng phụ thuộc, và mọi địa chỉ đều đòi đăng nhập. Rồi POST với đúng mật khẩu vẫn bị 401. Muốn hiểu, hãy đi theo yêu cầu qua từng lớp gác.",
+    "moPhong": {
+     "tieuDe": "Yêu cầu đi qua các lớp gác",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Client",
+         "phu": "curl"
+        },
+        {
+         "id": "s",
+         "ten": "Csrf",
+         "phu": "gác 1"
+        },
+        {
+         "id": "a",
+         "ten": "Auth",
+         "phu": "ai đây?"
+        },
+        {
+         "id": "r",
+         "ten": "Rules",
+         "phu": "được làm?"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "POST",
+         "dong": "Securing POST /labs"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "403",
+         "ketQua": "hong",
+         "dong": "Invalid CSRF token found for http://localhost:8080/labs"
+        },
+        {
+         "tu": "c",
+         "den": "a",
+         "nhan": "GET",
+         "dong": "$ curl localhost:8080/bookings"
+        },
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "anonymous",
+         "dong": "AnonymousAuthenticationToken anonymousUser [ROLE_ANONYMOUS]"
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "401",
+         "ketQua": "hong",
+         "dong": "HTTP 401"
+        },
+        {
+         "tu": "c",
+         "den": "a",
+         "nhan": "GET",
+         "dong": "$ curl localhost:8080/labs"
+        },
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "anonymous",
+         "dong": "AnonymousAuthenticationToken anonymousUser [ROLE_ANONYMOUS]"
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "[\"IOT-01\",\"NET-02\",\"AI-03\"]"
+        }
+       ],
+       "ketLuan": "Bị chặn ở lớp nào thì các lớp sau không hề biết. Muốn tìm lỗi, hãy hỏi: nó dừng ở đâu? Chưa đăng nhập vẫn qua được lớp Auth với tên ẩn danh, tới lớp luật mới bị chặn."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đăng nhập đúng nhưng không có quyền. Mã nào?",
+      "dapAn": [
+       "404",
+       "401",
+       "403"
+      ],
+      "dung": 2,
+      "vi": "401 là \"bạn là ai?\", 403 là \"tôi biết bạn, nhưng không\"."
+     },
+     {
+      "hoi": "Lỗi thật là 403 mà người dùng lại thấy 401. Vì sao?",
+      "dapAn": [
+       "Trình duyệt sai",
+       "Mật khẩu của tài khoản đã hết hạn",
+       "Trang `/error` cũng đang bị khoá"
+      ],
+      "dung": 2,
+      "vi": "Cho `/error` vào `permitAll()`."
+     },
+     {
+      "hoi": "Luật nào nên đứng cuối cùng?",
+      "dapAn": [
+       "`anyRequest()`",
+       "`permitAll()`",
+       "Tuỳ ý"
+      ],
+      "dung": 0,
+      "vi": "Luật nào khớp trước thì thắng, nên luật chung phải đứng sau."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You add one dependency and every address wants a login. Then a POST with the right password still gets 401. To see why, follow the request past each guard.",
+    "moPhong": {
+     "tieuDe": "A request past the guards",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "c",
+         "ten": "Client",
+         "phu": "curl"
+        },
+        {
+         "id": "s",
+         "ten": "Csrf",
+         "phu": "guard 1"
+        },
+        {
+         "id": "a",
+         "ten": "Auth",
+         "phu": "who?"
+        },
+        {
+         "id": "r",
+         "ten": "Rules",
+         "phu": "allowed?"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "c",
+         "den": "s",
+         "nhan": "POST",
+         "dong": "Securing POST /labs"
+        },
+        {
+         "tu": "s",
+         "den": "c",
+         "nhan": "403",
+         "ketQua": "hong",
+         "dong": "Invalid CSRF token found for http://localhost:8080/labs"
+        },
+        {
+         "tu": "c",
+         "den": "a",
+         "nhan": "GET",
+         "dong": "$ curl localhost:8080/bookings"
+        },
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "anonymous",
+         "dong": "AnonymousAuthenticationToken anonymousUser [ROLE_ANONYMOUS]"
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "401",
+         "ketQua": "hong",
+         "dong": "HTTP 401"
+        },
+        {
+         "tu": "c",
+         "den": "a",
+         "nhan": "GET",
+         "dong": "$ curl localhost:8080/labs"
+        },
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "anonymous",
+         "dong": "AnonymousAuthenticationToken anonymousUser [ROLE_ANONYMOUS]"
+        },
+        {
+         "tu": "r",
+         "den": "c",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "[\"IOT-01\",\"NET-02\",\"AI-03\"]"
+        }
+       ],
+       "ketLuan": "Whoever stops the request, the guards behind never hear of it. To find a fault, ask where it stopped. Without a login you still pass the Auth guard as anonymous, and the rules stop you."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Logged in, but not allowed. Which code?",
+      "dapAn": [
+       "404",
+       "401",
+       "403"
+      ],
+      "dung": 2,
+      "vi": "401 asks who you are. 403 knows who you are and says no."
+     },
+     {
+      "hoi": "The real error is 403 but users see 401. Why?",
+      "dapAn": [
+       "The browser is wrong",
+       "The password of the account has expired",
+       "The `/error` page is locked too"
+      ],
+      "dung": 2,
+      "vi": "Put `/error` in `permitAll()`."
+     },
+     {
+      "hoi": "Which rule goes last?",
+      "dapAn": [
+       "`anyRequest()`",
+       "`permitAll()`",
+       "Any"
+      ],
+      "dung": 0,
+      "vi": "The first match wins, so the general rule comes last."
+     }
+    ]
+   }
+  },
+  "sb-9-2-password-encoder": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Kiểm một mật khẩu mất 60 mili giây, và người ta cố ý làm nó chậm. Người dùng không để ý. Kẻ đoán hàng tỉ mật khẩu thì có.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đồng hồ cũng nói",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bản lộ tên",
+         "mau": [
+          {
+           "v": "",
+           "t": "/auth/login-ngay-tho   tên CÓ, sai mật khẩu   "
+          },
+          {
+           "v": "gv",
+           "t": "0.061705"
+          },
+          {
+           "v": "",
+           "t": "\n/auth/login-ngay-tho   tên KHÔNG có              "
+          },
+          {
+           "v": "xa",
+           "t": "0.002884"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0.061705",
+           "nghia": "Có tài khoản: phải băm rồi mới so."
+          },
+          {
+           "v": "xa",
+           "t": "0.002884",
+           "nghia": "Không có: trả lời ngay. Chỉ cần bấm giờ là biết ai có tài khoản."
+          }
+         ]
+        },
+        {
+         "ten": "Bản kín",
+         "mau": [
+          {
+           "v": "",
+           "t": "/auth/login            tên CÓ, sai mật khẩu   "
+          },
+          {
+           "v": "ok",
+           "t": "0.061073"
+          },
+          {
+           "v": "",
+           "t": "\n/auth/login            tên KHÔNG có              "
+          },
+          {
+           "v": "ok",
+           "t": "0.060451"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.060451",
+           "nghia": "Vẫn băm cho đủ thời gian dù không có tài khoản nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thêm một bậc, chậm gấp đôi",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho một lần băm",
+       "moTa": "Máy mỗi năm một nhanh, nên con số này phải tăng theo.",
+       "nhom": [
+        {
+         "ten": "cost 10",
+         "ghiChu": "1024 vòng",
+         "so": 59
+        },
+        {
+         "ten": "cost 12",
+         "ghiChu": "4096 vòng",
+         "so": 240
+        },
+        {
+         "ten": "cost 14",
+         "ghiChu": "16384 vòng",
+         "so": 945
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hai người cùng một mật khẩu thì chuỗi băm có giống nhau không?",
+      "dapAn": [
+       "Giống, cùng đầu vào thì cùng kết quả băm",
+       "Khác, vì mỗi lần thêm một chuỗi ngẫu nhiên",
+       "Tuỳ độ dài"
+      ],
+      "dung": 1,
+      "vi": "Nên không dò được bằng bảng tính sẵn."
+     },
+     {
+      "hoi": "Vì sao không dùng SHA-256 cho mật khẩu?",
+      "dapAn": [
+       "Vì nó đã bị phá",
+       "Vì nó quá nhanh",
+       "Vì chuỗi quá dài"
+      ],
+      "dung": 1,
+      "vi": "Nhanh là tốt cho kiểm tệp, và tốt cho cả kẻ đoán."
+     },
+     {
+      "hoi": "Tiền tố `{bcrypt}` trước chuỗi băm để làm gì?",
+      "dapAn": [
+       "Để máy chủ biết khoá nào dùng khi giải mã lại mật khẩu gốc",
+       "Trang trí",
+       "Biết đã băm bằng gì, để sau này đổi thuật toán dần dần"
+      ],
+      "dung": 2,
+      "vi": "Khai thêm một `UserDetailsPasswordService` thì lần đăng nhập tới Spring băm lại bằng cách mới. Không khai thì hash cũ nằm nguyên."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Checking one password takes 60 milliseconds, slow on purpose. A user will not notice. Someone guessing billions will.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The clock talks too",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The leaky version",
+         "mau": [
+          {
+           "v": "",
+           "t": "/auth/login-ngay-tho   name EXISTS, wrong password   "
+          },
+          {
+           "v": "gv",
+           "t": "0.061705"
+          },
+          {
+           "v": "",
+           "t": "\n/auth/login-ngay-tho   name does NOT exist           "
+          },
+          {
+           "v": "xa",
+           "t": "0.002884"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "0.061705",
+           "nghia": "The account exists, so a hash is computed."
+          },
+          {
+           "v": "xa",
+           "t": "0.002884",
+           "nghia": "It does not, so the answer is instant. A stopwatch reveals who has an account."
+          }
+         ]
+        },
+        {
+         "ten": "The quiet version",
+         "mau": [
+          {
+           "v": "",
+           "t": "/auth/login            name EXISTS, wrong password   "
+          },
+          {
+           "v": "ok",
+           "t": "0.061073"
+          },
+          {
+           "v": "",
+           "t": "\n/auth/login            name does NOT exist           "
+          },
+          {
+           "v": "ok",
+           "t": "0.060451"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.060451",
+           "nghia": "It hashes anyway, account or not."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "One step up, twice as slow",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds per hash",
+       "moTa": "Machines get faster every year, so this number has to grow.",
+       "nhom": [
+        {
+         "ten": "cost 10",
+         "ghiChu": "1024 rounds",
+         "so": 59
+        },
+        {
+         "ten": "cost 12",
+         "ghiChu": "4096 rounds",
+         "so": 240
+        },
+        {
+         "ten": "cost 14",
+         "ghiChu": "16384 rounds",
+         "so": 945
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Two people share a password. Are the hashes the same?",
+      "dapAn": [
+       "Yes, same input and same hash",
+       "No, each gets a random salt",
+       "It depends on length"
+      ],
+      "dung": 1,
+      "vi": "So precomputed tables are useless."
+     },
+     {
+      "hoi": "Why not SHA-256 for passwords?",
+      "dapAn": [
+       "It is broken",
+       "It is too fast",
+       "The result is too long"
+      ],
+      "dung": 1,
+      "vi": "Speed is good for checking files, and for guessing."
+     },
+     {
+      "hoi": "What is the `{bcrypt}` prefix for?",
+      "dapAn": [
+       "It tells the server which key to use to decrypt the password again",
+       "Decoration",
+       "It says which algorithm was used, so you can move on gradually"
+      ],
+      "dung": 2,
+      "vi": "Declare a `UserDetailsPasswordService` and Spring hashes again the new way at the next login. Without it the old hash stays."
+     }
+    ],
+    "dichTu": {
+     "/auth/login-ngay-tho   name EXISTS, wrong password   0.061705": "/auth/login-ngay-tho   tên CÓ, sai mật khẩu   0.061705",
+     "/auth/login-ngay-tho   name does NOT exist           0.002884": "/auth/login-ngay-tho   tên KHÔNG có              0.002884",
+     "/auth/login            name EXISTS, wrong password   0.061073": "/auth/login            tên CÓ, sai mật khẩu   0.061073",
+     "/auth/login            name does NOT exist           0.060451": "/auth/login            tên KHÔNG có              0.060451"
+    }
+   }
+  },
+  "sb-9-3-dang-nhap-jwt": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Token đăng nhập trông như mật mã, nhưng ai cũng đọc được. Nó an toàn nhờ chữ ký chứ không nhờ giấu: đọc thì được, sửa thì lộ.",
+    "moXe": {
+     "nhan": "Đọc token",
+     "tieuDe": "Tháo rời một token",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Phần đầu",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"alg\":\""
+          },
+          {
+           "v": "tu",
+           "t": "HS256"
+          },
+          {
+           "v": "",
+           "t": "\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "HS256",
+           "nghia": "Cách ký. Máy chủ phải tự quyết định cách này, đừng tin token nói gì."
+          }
+         ]
+        },
+        {
+         "ten": "Nội dung",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"iss\":\"labflow\",\"sub\":\""
+          },
+          {
+           "v": "tu",
+           "t": "lan"
+          },
+          {
+           "v": "",
+           "t": "\",\"exp\":"
+          },
+          {
+           "v": "gv",
+           "t": "1795142109"
+          },
+          {
+           "v": "",
+           "t": ",\"iat\":1795141209,\"roles\":[\""
+          },
+          {
+           "v": "ca",
+           "t": "STUDENT"
+          },
+          {
+           "v": "",
+           "t": "\"]}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "lan",
+           "nghia": "Người dùng nào."
+          },
+          {
+           "v": "gv",
+           "t": "1795142109",
+           "nghia": "Lúc hết hạn, tính bằng giây."
+          },
+          {
+           "v": "ca",
+           "t": "STUDENT",
+           "nghia": "Vai trò. Ai cầm token cũng đọc được, nên đừng để gì bí mật ở đây."
+          }
+         ]
+        },
+        {
+         "ten": "Khi đăng nhập",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"token_type\":\"Bearer\",\""
+          },
+          {
+           "v": "gv",
+           "t": "expires_in"
+          },
+          {
+           "v": "",
+           "t": "\":900"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "expires_in",
+           "nghia": "Mười lăm phút. Ngắn, vì token đã phát ra thì không đòi lại được."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đăng ký kèm `\"role\":\"ADMIN\"` mà vẫn chỉ thành STUDENT. Nhờ gì?",
+      "dapAn": [
+       "Nhờ may",
+       "Nhờ JWT tự bỏ mọi vai trò được gửi lên",
+       "Nhờ record nhận dữ liệu không có trường đó"
+      ],
+      "dung": 2,
+      "vi": "Thứ không khai thì không lọt vào được."
+     },
+     {
+      "hoi": "Bí mật HS256 bị lộ thì sao?",
+      "dapAn": [
+       "Ai cũng đúc được token cho bất kỳ ai",
+       "Không sao",
+       "Token hết hạn"
+      ],
+      "dung": 0,
+      "vi": "Để nó ngoài Git, và đổi ngay khi nghi ngờ."
+     },
+     {
+      "hoi": "Khi nào nên dùng RS256?",
+      "dapAn": [
+       "Khi nhiều dịch vụ cần kiểm mà chỉ một nơi được ký",
+       "Luôn luôn",
+       "Khi muốn token ngắn hơn và ký nhanh hơn trên mọi máy chủ"
+      ],
+      "dung": 0,
+      "vi": "Khoá công khai thì đưa ai cũng được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A login token looks encrypted, yet anyone can read it. What protects it is a signature, not secrecy: reading is easy, and any change shows.",
+    "moXe": {
+     "nhan": "Read a token",
+     "tieuDe": "Take a token apart",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Header",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"alg\":\""
+          },
+          {
+           "v": "tu",
+           "t": "HS256"
+          },
+          {
+           "v": "",
+           "t": "\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "HS256",
+           "nghia": "How it is signed. The server must decide this itself and never trust the token's word."
+          }
+         ]
+        },
+        {
+         "ten": "Payload",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"iss\":\"labflow\",\"sub\":\""
+          },
+          {
+           "v": "tu",
+           "t": "lan"
+          },
+          {
+           "v": "",
+           "t": "\",\"exp\":"
+          },
+          {
+           "v": "gv",
+           "t": "1795142109"
+          },
+          {
+           "v": "",
+           "t": ",\"iat\":1795141209,\"roles\":[\""
+          },
+          {
+           "v": "ca",
+           "t": "STUDENT"
+          },
+          {
+           "v": "",
+           "t": "\"]}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "lan",
+           "nghia": "Which user."
+          },
+          {
+           "v": "gv",
+           "t": "1795142109",
+           "nghia": "When it expires, in seconds."
+          },
+          {
+           "v": "ca",
+           "t": "STUDENT",
+           "nghia": "The role. Whoever holds the token can read this, so keep secrets out."
+          }
+         ]
+        },
+        {
+         "ten": "At login",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"token_type\":\"Bearer\",\""
+          },
+          {
+           "v": "gv",
+           "t": "expires_in"
+          },
+          {
+           "v": "",
+           "t": "\":900"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "expires_in",
+           "nghia": "Fifteen minutes. Short, since a token once issued cannot be taken back."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Someone signs up with `\"role\":\"ADMIN\"` and still becomes a STUDENT. Why?",
+      "dapAn": [
+       "Luck",
+       "JWT drops any role that is sent in",
+       "The input record has no such field"
+      ],
+      "dung": 2,
+      "vi": "What is not declared cannot get in."
+     },
+     {
+      "hoi": "The HS256 secret leaks. What now?",
+      "dapAn": [
+       "Anyone can make a token for anybody",
+       "Nothing",
+       "Tokens expire"
+      ],
+      "dung": 0,
+      "vi": "Keep it out of Git and change it at the first doubt."
+     },
+     {
+      "hoi": "When is RS256 the better choice?",
+      "dapAn": [
+       "When many services verify and only one may sign",
+       "Always",
+       "When you want shorter tokens and faster signing"
+      ],
+      "dung": 0,
+      "vi": "A public key can go to anyone."
+     }
+    ],
+    "dichTu": {
+     "lan": "lan"
+    }
+   }
+  },
+  "sb-9-4-jwt-filter": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Token hết hạn đã 2 giây mà máy chủ vẫn nhận. Không phải lỗi: có một phút dung sai cho đồng hồ lệch. Còn người dùng vừa bị khoá tài khoản thì máy chủ không hề biết.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Token được kiểm thế nào",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Có dung sai",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ "
+          },
+          {
+           "v": "gv",
+           "t": "sleep 5"
+          },
+          {
+           "v": "",
+           "t": "; curl -i -H \"Authorization: Bearer $AT\" localhost:8080/me\n"
+          },
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "sleep 5",
+           "nghia": "Token chỉ sống 3 giây, và ta đợi 5."
+          },
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 200",
+           "nghia": "Vẫn được: mặc định cho lệch 60 giây."
+          }
+         ]
+        },
+        {
+         "ten": "Không dung sai",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "HTTP/1.1 401"
+          },
+          {
+           "v": "",
+           "t": "\nWWW-Authenticate: Bearer error=\""
+          },
+          {
+           "v": "xa",
+           "t": "invalid_token"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "HTTP/1.1 401",
+           "nghia": "Đặt dung sai bằng 0 thì đúng từng giây. Hợp cho test."
+          },
+          {
+           "v": "xa",
+           "t": "invalid_token",
+           "nghia": "Token hỏng hoặc hết hạn. Thiếu quyền thì là `insufficient_scope`, kèm 403."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Máy chủ có hỏi cơ sở dữ liệu khi kiểm token không?",
+      "dapAn": [
+       "Có, mỗi lần đều đọc lại bảng người dùng",
+       "Lần đầu thôi",
+       "Không, chỉ kiểm chữ ký và hạn"
+      ],
+      "dung": 2,
+      "vi": "Nhanh, và cũng vì thế mà không biết người dùng đã đăng xuất."
+     },
+     {
+      "hoi": "Kẻ xấu sửa vai trò trong token thành ADMIN. Kết quả?",
+      "dapAn": [
+       "Máy chủ sập",
+       "401",
+       "Thành ADMIN"
+      ],
+      "dung": 1,
+      "vi": "Chữ ký không còn khớp."
+     },
+     {
+      "hoi": "Có nên ghi nguyên token vào log không?",
+      "dapAn": [
+       "Chỉ trên máy thật",
+       "Nên, token đã ký thì lộ cũng không sao",
+       "Không, ai đọc log cũng đăng nhập được"
+      ],
+      "dung": 2,
+      "vi": "Ghi `sub` là đủ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The token expired two seconds ago and the server still accepts it. That is no bug: there is a minute of slack for clocks that disagree. A user whose account was just locked is something the server knows nothing about.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "How a token is checked",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "With slack",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ "
+          },
+          {
+           "v": "gv",
+           "t": "sleep 5"
+          },
+          {
+           "v": "",
+           "t": "; curl -i -H \"Authorization: Bearer $AT\" localhost:8080/me\n"
+          },
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "sleep 5",
+           "nghia": "The token lives 3 seconds and we wait 5."
+          },
+          {
+           "v": "xa",
+           "t": "HTTP/1.1 200",
+           "nghia": "Still fine: 60 seconds of slack by default."
+          }
+         ]
+        },
+        {
+         "ten": "No slack",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "HTTP/1.1 401"
+          },
+          {
+           "v": "",
+           "t": "\nWWW-Authenticate: Bearer error=\""
+          },
+          {
+           "v": "xa",
+           "t": "invalid_token"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "HTTP/1.1 401",
+           "nghia": "With the slack at 0 it is exact to the second. Good for tests."
+          },
+          {
+           "v": "xa",
+           "t": "invalid_token",
+           "nghia": "Broken or expired. Missing rights give `insufficient_scope` with a 403."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does the server ask the database when it checks a token?",
+      "dapAn": [
+       "Yes, it reads the users table each time",
+       "Only the first time",
+       "No, only the signature and the dates"
+      ],
+      "dung": 2,
+      "vi": "That is why it is fast, and why it cannot know you logged out."
+     },
+     {
+      "hoi": "Someone edits the role in the token to ADMIN. Result?",
+      "dapAn": [
+       "The server crashes",
+       "401",
+       "They are ADMIN"
+      ],
+      "dung": 1,
+      "vi": "The signature no longer matches."
+     },
+     {
+      "hoi": "Should you log whole tokens?",
+      "dapAn": [
+       "Only in production",
+       "Yes, a signed token is harmless if it leaks",
+       "No, anyone reading the log could log in"
+      ],
+      "dung": 2,
+      "vi": "Log the `sub` and no more."
+     }
+    ]
+   }
+  },
+  "sb-9-5-refresh-token": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Token bị trộm, và cả kẻ trộm lẫn chủ thật cùng dùng được suốt bảy ngày. Đổi token mới ở mỗi lần dùng thì vụ trộm lộ ra ngay khi người thứ hai dùng token cũ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Trộm im lặng, trộm bị lộ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không xoay",
+         "mau": [
+          {
+           "v": "",
+           "t": "chủ thật refresh bằng RT1 ⇒ "
+          },
+          {
+           "v": "gv",
+           "t": "HTTP 200"
+          },
+          {
+           "v": "",
+           "t": "\nkẻ gian refresh bằng RT1 ⇒ "
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "HTTP 200",
+           "nghia": "Chủ thật vẫn vào được nên không nghi gì."
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200",
+           "nghia": "Kẻ gian cũng vậy, tới khi token hết hạn."
+          }
+         ]
+        },
+        {
+         "ten": "Có xoay",
+         "mau": [
+          {
+           "v": "",
+           "t": "[refresh] token đã xoay bị "
+          },
+          {
+           "v": "xa",
+           "t": "DÙNG LẠI"
+          },
+          {
+           "v": "",
+           "t": " (user lan) ⇒ "
+          },
+          {
+           "v": "ok",
+           "t": "thu hồi cả họ"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "DÙNG LẠI",
+           "nghia": "Mỗi token chỉ dùng một lần. Thấy lần hai là biết có hai người cầm."
+          },
+          {
+           "v": "ok",
+           "t": "thu hồi cả họ",
+           "nghia": "Không biết ai là chủ thật, nên bắt cả hai đăng nhập lại."
+          }
+         ]
+        },
+        {
+         "ten": "Thu hồi hụt",
+         "mau": [
+          {
+           "v": "",
+           "t": " id | da_dung | thu_hoi \n----+---------+---------\n  1 | t       | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          },
+          {
+           "v": "",
+           "t": "\n  2 | f       | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "f",
+           "nghia": "Log ghi đã thu hồi mà bảng thì không. Ném exception ngay trong giao dịch nên mọi thay đổi bị quay lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Refresh token nên để ở đâu trong trình duyệt?",
+      "dapAn": [
+       "Trong địa chỉ",
+       "Cookie HttpOnly",
+       "localStorage"
+      ],
+      "dung": 1,
+      "vi": "JavaScript không đọc được nên mã lạ chèn vào trang không lấy mang đi được. Nó vẫn có thể gọi API thay bạn, nên vẫn phải chặn mã lạ."
+     },
+     {
+      "hoi": "Bấm đăng xuất rồi, access token cũ còn dùng được không?",
+      "dapAn": [
+       "Mãi mãi",
+       "Không, đăng xuất là huỷ ngay",
+       "Còn, tới khi hết hạn"
+      ],
+      "dung": 2,
+      "vi": "Vì thế nó chỉ nên sống vài phút."
+     },
+     {
+      "hoi": "Trong bảng nên lưu refresh token thế nào?",
+      "dapAn": [
+       "Dạng băm",
+       "Nguyên văn",
+       "Không lưu"
+      ],
+      "dung": 0,
+      "vi": "Lộ bảng thì cũng không dùng được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A token is stolen, and thief and owner both use it for seven days. Issue a new one on every use and the theft shows the moment the second person uses the old one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Silent theft, caught theft",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No rotation",
+         "mau": [
+          {
+           "v": "",
+           "t": "owner refreshes with RT1 ⇒ "
+          },
+          {
+           "v": "gv",
+           "t": "HTTP 200"
+          },
+          {
+           "v": "",
+           "t": "\nthief refreshes with RT1 ⇒ "
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "HTTP 200",
+           "nghia": "The owner still gets in and suspects nothing."
+          },
+          {
+           "v": "xa",
+           "t": "HTTP 200",
+           "nghia": "So does the thief, until the token expires."
+          }
+         ]
+        },
+        {
+         "ten": "With rotation",
+         "mau": [
+          {
+           "v": "",
+           "t": "[refresh] a rotated token was "
+          },
+          {
+           "v": "xa",
+           "t": "REUSED"
+          },
+          {
+           "v": "",
+           "t": " (user lan) ⇒ "
+          },
+          {
+           "v": "ok",
+           "t": "the whole family is revoked"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "REUSED",
+           "nghia": "Each token works once. A second use means two people have it."
+          },
+          {
+           "v": "ok",
+           "t": "the whole family is revoked",
+           "nghia": "There is no telling who is who, so both must log in again."
+          }
+         ]
+        },
+        {
+         "ten": "A revoke undone",
+         "mau": [
+          {
+           "v": "",
+           "t": " id | da_dung | thu_hoi \n----+---------+---------\n  1 | t       | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          },
+          {
+           "v": "",
+           "t": "\n  2 | f       | "
+          },
+          {
+           "v": "xa",
+           "t": "f"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "f",
+           "nghia": "The log says revoked and the table says not. Throwing inside the transaction undid the work."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Where does a refresh token belong in the browser?",
+      "dapAn": [
+       "In the address",
+       "An HttpOnly cookie",
+       "localStorage"
+      ],
+      "dung": 1,
+      "vi": "JavaScript cannot read it, so injected code cannot carry it away. It can still call the API as you, so you must keep such code out as well."
+     },
+     {
+      "hoi": "After logging out, does the old access token still work?",
+      "dapAn": [
+       "For ever",
+       "No, it is cancelled at once",
+       "Yes, until it expires"
+      ],
+      "dung": 2,
+      "vi": "Which is why it should live for minutes."
+     },
+     {
+      "hoi": "How should the table store refresh tokens?",
+      "dapAn": [
+       "Hashed",
+       "As they are",
+       "Not at all"
+      ],
+      "dung": 0,
+      "vi": "A leaked table is then of no use."
+     }
+    ],
+    "dichTu": {
+     "owner refreshes with RT1 ⇒ HTTP 200": "chủ thật refresh bằng RT1 ⇒ HTTP 200",
+     "(user lan) ⇒": "(user lan) ⇒",
+     "thief refreshes with RT1 ⇒ HTTP 200": "kẻ gian refresh bằng RT1 ⇒ HTTP 200",
+     "[refresh] a rotated token was REUSED (user lan) ⇒ the whole family is revoked": "[refresh] token đã xoay bị DÙNG LẠI (user lan) ⇒ thu hồi cả họ"
+    }
+   }
+  },
+  "sb-9-6-phan-quyen-role": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Binh đăng nhập đàng hoàng, rồi huỷ lượt đặt của Lan bằng cách đổi một con số trong địa chỉ. \"Đã đăng nhập\" không có nghĩa là \"được phép\". Và ổ khoá `@PreAuthorize` chỉ là hình vẽ nếu bạn quên bật nó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai được làm gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bản có lỗ",
+         "mau": [
+          {
+           "v": "",
+           "t": "binh   PATCH /v0/bookings/"
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "/cancel\n{\"id\":1,\"owner\":\""
+          },
+          {
+           "v": "ca",
+           "t": "lan"
+          },
+          {
+           "v": "",
+           "t": "\",\"labCode\":\"IOT-01\",\"status\":\""
+          },
+          {
+           "v": "xa",
+           "t": "CANCELLED"
+          },
+          {
+           "v": "",
+           "t": "\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "Con số người ta tự gõ."
+          },
+          {
+           "v": "ca",
+           "t": "lan",
+           "nghia": "Lượt đặt của người khác."
+          },
+          {
+           "v": "xa",
+           "t": "CANCELLED",
+           "nghia": "Đã huỷ mất."
+          }
+         ]
+        },
+        {
+         "ten": "Hỏi thêm một câu",
+         "mau": [
+          {
+           "v": "",
+           "t": "@PreAuthorize(\""
+          },
+          {
+           "v": "tu",
+           "t": "@quyen.chuHoacAdmin"
+          },
+          {
+           "v": "",
+           "t": "(#id, authentication)\")\nbinh   PATCH /bookings/1/cancel"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "@quyen.chuHoacAdmin",
+           "nghia": "\"Có phải chủ, hoặc admin không?\" Sai thì 403 trước khi mã của bạn chạy. Phải đặt `@EnableMethodSecurity` trên một lớp cấu hình: thiếu nó thì annotation này bị bỏ qua, không báo gì."
+          }
+         ]
+        },
+        {
+         "ten": "Tên quyền",
+         "mau": [
+          {
+           "v": "",
+           "t": "hasAuthority('"
+          },
+          {
+           "v": "xa",
+           "t": "ADMIN"
+          },
+          {
+           "v": "",
+           "t": "')          ⇒   HTTP 403\nhasAuthority('"
+          },
+          {
+           "v": "ok",
+           "t": "ROLE_ADMIN"
+          },
+          {
+           "v": "",
+           "t": "')"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ADMIN",
+           "nghia": "Thiếu tiền tố nên không khớp gì."
+          },
+          {
+           "v": "ok",
+           "t": "ROLE_ADMIN",
+           "nghia": "Tên thật. Dùng `hasRole` thì Spring tự thêm tiền tố."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Ẩn nút \"Huỷ\" trên giao diện với người không có quyền. Đủ chưa?",
+      "dapAn": [
+       "Đủ nếu là app",
+       "Đủ, không có nút thì không ai gọi được",
+       "Chưa, họ gọi thẳng API"
+      ],
+      "dung": 2,
+      "vi": "Ẩn nút là cho gọn. Kiểm quyền phải ở máy chủ, và phải thử: gọi API bằng một tài khoản không đủ quyền, đúng thì ra 403."
+     },
+     {
+      "hoi": "Lượt đặt không tồn tại mà cũng trả 403 cho người lạ. Vì sao?",
+      "dapAn": [
+       "Vì Spring không phân biệt được hai trường hợp",
+       "Để họ không dò được mã nào có thật",
+       "Lỗi"
+      ],
+      "dung": 1,
+      "vi": "404 cho cái này và 403 cho cái kia là đã nói ra rồi."
+     },
+     {
+      "hoi": "Gọi hàm có `@PreAuthorize` từ chính lớp đó thì sao?",
+      "dapAn": [
+       "Vẫn kiểm",
+       "Báo lỗi",
+       "Không kiểm"
+      ],
+      "dung": 2,
+      "vi": "Lời gọi không đi qua proxy, giống bẫy của giao dịch."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Binh logs in properly, then cancels Lan's booking by changing a number in the address. \"Logged in\" does not mean \"allowed\". And the `@PreAuthorize` lock is only a drawing if you forget to switch it on.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who may do what",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "With a hole",
+         "mau": [
+          {
+           "v": "",
+           "t": "binh   PATCH /v0/bookings/"
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "/cancel\n{\"id\":1,\"owner\":\""
+          },
+          {
+           "v": "ca",
+           "t": "lan"
+          },
+          {
+           "v": "",
+           "t": "\",\"labCode\":\"IOT-01\",\"status\":\""
+          },
+          {
+           "v": "xa",
+           "t": "CANCELLED"
+          },
+          {
+           "v": "",
+           "t": "\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "A number anyone can type."
+          },
+          {
+           "v": "ca",
+           "t": "lan",
+           "nghia": "Somebody else's booking."
+          },
+          {
+           "v": "xa",
+           "t": "CANCELLED",
+           "nghia": "And it is gone."
+          }
+         ]
+        },
+        {
+         "ten": "One more question",
+         "mau": [
+          {
+           "v": "",
+           "t": "@PreAuthorize(\""
+          },
+          {
+           "v": "tu",
+           "t": "@quyen.chuHoacAdmin"
+          },
+          {
+           "v": "",
+           "t": "(#id, authentication)\")\nbinh   PATCH /bookings/1/cancel"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "@quyen.chuHoacAdmin",
+           "nghia": "\"Owner, or admin?\" If not, 403 before your code runs. Put `@EnableMethodSecurity` on a configuration class: without it this annotation is ignored and nothing warns you."
+          }
+         ]
+        },
+        {
+         "ten": "The name",
+         "mau": [
+          {
+           "v": "",
+           "t": "hasAuthority('"
+          },
+          {
+           "v": "xa",
+           "t": "ADMIN"
+          },
+          {
+           "v": "",
+           "t": "')          ⇒   HTTP 403\nhasAuthority('"
+          },
+          {
+           "v": "ok",
+           "t": "ROLE_ADMIN"
+          },
+          {
+           "v": "",
+           "t": "')"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ADMIN",
+           "nghia": "No prefix, so it matches nothing."
+          },
+          {
+           "v": "ok",
+           "t": "ROLE_ADMIN",
+           "nghia": "The real name. With `hasRole` Spring adds the prefix for you."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You hide the Cancel button from people without the right. Enough?",
+      "dapAn": [
+       "Yes in an app",
+       "Yes, no button means no call",
+       "No, they can call the API"
+      ],
+      "dung": 2,
+      "vi": "Hiding is for tidiness. The check belongs on the server, and it has to be tried: call the API with an account that lacks the right and expect a 403."
+     },
+     {
+      "hoi": "A booking that does not exist also returns 403 to strangers. Why?",
+      "dapAn": [
+       "Spring cannot tell the two cases apart from each other",
+       "So that they cannot find out which ids exist",
+       "A bug"
+      ],
+      "dung": 1,
+      "vi": "404 for one and 403 for another gives it away."
+     },
+     {
+      "hoi": "You call a `@PreAuthorize` method from the same class. What happens?",
+      "dapAn": [
+       "It is checked",
+       "An error",
+       "It is not checked"
+      ],
+      "dung": 2,
+      "vi": "The call skips the proxy, the same trap as with transactions."
+     }
+    ],
+    "dichTu": {
+     "lan": "lan"
+    }
+   }
   }
  }
 }

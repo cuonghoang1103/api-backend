@@ -13772,6 +13772,1438 @@
      }
     ]
    }
+  },
+  "jvc-12-2-jfr-jmc": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Máy bay có hộp đen, JVM cũng có. Bật sẵn trên máy chủ thật, tốn thêm vài phần trăm, và khi có chuyện thì bạn đã có sẵn bản ghi. Chỉ cần nhớ rằng trong đó có cả mật khẩu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc một bản ghi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bật",
+         "mau": [
+          {
+           "v": "",
+           "t": "=== JFR.check ===\nRecording 1: name=prod-diag "
+          },
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "running"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB",
+           "nghia": "Đầy thì bỏ đoạn cũ, không bao giờ làm đầy đĩa."
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m",
+           "nghia": "Giữ nhiều nhất mười phút gần đây. Nếu 50 MB đầy trước thì còn ít hơn, nên chọn hai số cho khớp nhau."
+          }
+         ]
+        },
+        {
+         "ten": "Sự kiện của bạn",
+         "mau": [
+          {
+           "v": "",
+           "t": "[LIVE STREAM ALERT] #6 "
+          },
+          {
+           "v": "tu",
+           "t": "GET"
+          },
+          {
+           "v": "",
+           "t": " key=report:monthly-2026 hit="
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " bytes="
+          },
+          {
+           "v": "gv",
+           "t": "32768"
+          },
+          {
+           "v": "",
+           "t": " duration="
+          },
+          {
+           "v": "gv",
+           "t": "29 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "GET",
+           "nghia": "Tự khai một loại sự kiện cho ứng dụng của mình."
+          },
+          {
+           "v": "gv",
+           "t": "29 ms",
+           "nghia": "Thời gian được đo sẵn."
+          }
+         ]
+        },
+        {
+         "ten": "Lộ bí mật",
+         "mau": [
+          {
+           "v": "",
+           "t": "jdk.InitialSystemProperty {\n  key = \""
+          },
+          {
+           "v": "xa",
+           "t": "db.password"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "db.password",
+           "nghia": "Tham số khởi động nằm nguyên trong tệp. `jfr scrub` phải kèm `--exclude-events` cho cả bốn loại: InitialEnvironmentVariable, InitialSystemProperty, JVMInformation, SystemProcess. Chạy trần thì không xoá gì. Xong mở ra kiểm lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bật thì tốn bao nhiêu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây trung bình",
+       "moTa": "Cùng một vòng lặp cấp phát, năm lần chạy.",
+       "nhom": [
+        {
+         "ten": "jfr-off",
+         "ghiChu": "tắt",
+         "so": 481
+        },
+        {
+         "ten": "jfr-default",
+         "ghiChu": "mặc định",
+         "so": 497.6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Mở bản ghi ra, xem gì trước?",
+      "dapAn": [
+       "`jfr summary`",
+       "Từng sự kiện một",
+       "Mã nguồn"
+      ],
+      "dung": 0,
+      "vi": "Loại sự kiện nào nhiều bất thường thì đi tiếp vào đó."
+     },
+     {
+      "hoi": "Vì sao nên bật từ trước thay vì đợi có sự cố?",
+      "dapAn": [
+       "JVM chỉ cho bật JFR lúc khởi động, sau đó là không được",
+       "Lúc sự cố xảy ra thì khoảnh khắc đó đã qua",
+       "Đỡ gõ lệnh"
+      ],
+      "dung": 1,
+      "vi": "Bản ghi giữ lại những phút ngay trước đó."
+     },
+     {
+      "hoi": "Method đứng đầu danh sách nóng có chắc là thủ phạm không?",
+      "dapAn": [
+       "Chắc, danh sách đã xếp theo mức độ lỗi",
+       "Không bao giờ",
+       "Chưa, phải nhìn ai gọi nó"
+      ],
+      "dung": 2,
+      "vi": "Hàm của JDK nóng thường vì mã của bạn gọi nó quá nhiều."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Planes carry a black box and so does the JVM. Leave it on in production for a few percent of overhead, and when something goes wrong the recording is already there. Just remember that it holds your passwords too.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading a recording",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Start",
+         "mau": [
+          {
+           "v": "",
+           "t": "=== JFR.check ===\nRecording 1: name=prod-diag "
+          },
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m"
+          },
+          {
+           "v": "",
+           "t": " ("
+          },
+          {
+           "v": "ok",
+           "t": "running"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "maxsize=50.0MB",
+           "nghia": "When full, the oldest part goes, so the disk never fills."
+          },
+          {
+           "v": "ok",
+           "t": "maxage=10m",
+           "nghia": "Keeps ten minutes at most. If the 50 MB fill up first you have less, so choose the two numbers together."
+          }
+         ]
+        },
+        {
+         "ten": "Your own events",
+         "mau": [
+          {
+           "v": "",
+           "t": "[LIVE STREAM ALERT] #6 "
+          },
+          {
+           "v": "tu",
+           "t": "GET"
+          },
+          {
+           "v": "",
+           "t": " key=report:monthly-2026 hit="
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " bytes="
+          },
+          {
+           "v": "gv",
+           "t": "32768"
+          },
+          {
+           "v": "",
+           "t": " duration="
+          },
+          {
+           "v": "gv",
+           "t": "29 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "GET",
+           "nghia": "You define an event type for your own app."
+          },
+          {
+           "v": "gv",
+           "t": "29 ms",
+           "nghia": "The duration is measured for you."
+          }
+         ]
+        },
+        {
+         "ten": "Leaked secrets",
+         "mau": [
+          {
+           "v": "",
+           "t": "jdk.InitialSystemProperty {\n  key = \""
+          },
+          {
+           "v": "xa",
+           "t": "db.password"
+          },
+          {
+           "v": "",
+           "t": "\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "db.password",
+           "nghia": "Startup settings sit in the file as they are. `jfr scrub` needs `--exclude-events` with all four: InitialEnvironmentVariable, InitialSystemProperty, JVMInformation, SystemProcess. On its own it removes nothing. Then check the result."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What it costs",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Average milliseconds",
+       "moTa": "The same allocation loop, five runs.",
+       "nhom": [
+        {
+         "ten": "jfr-off",
+         "ghiChu": "off",
+         "so": 481
+        },
+        {
+         "ten": "jfr-default",
+         "ghiChu": "default",
+         "so": 497.6
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You open a recording. What do you look at first?",
+      "dapAn": [
+       "`jfr summary`",
+       "Every event in turn",
+       "The source code"
+      ],
+      "dung": 0,
+      "vi": "Whichever event count looks odd is where you go next."
+     },
+     {
+      "hoi": "Why switch it on beforehand rather than wait for trouble?",
+      "dapAn": [
+       "The JVM only allows JFR at start-up and never later",
+       "By the time you react, the moment is gone",
+       "Less typing"
+      ],
+      "dung": 1,
+      "vi": "The recording keeps the minutes just before."
+     },
+     {
+      "hoi": "Is the top hot method always the culprit?",
+      "dapAn": [
+       "Yes, the list is sorted by blame",
+       "Never",
+       "Not yet, look at who calls it"
+      ],
+      "dung": 2,
+      "vi": "A JDK method is usually hot because your code calls it too often."
+     }
+    ]
+   }
+  },
+  "jvc-12-3-thread-dump-cpu": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "CPU 100 %, hoặc ngược lại: CPU rảnh mà không ai được phục vụ. Cả hai đều đọc ra được từ vài tấm ảnh chụp các luồng, không cần tắt máy.",
+    "moXe": {
+     "nhan": "Đọc thread dump",
+     "tieuDe": "Ba sự cố, ba dấu vết",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "CPU cao",
+         "mau": [
+          {
+           "v": "",
+           "t": "\""
+          },
+          {
+           "v": "tu",
+           "t": "key-validator"
+          },
+          {
+           "v": "",
+           "t": "\" #21 ["
+          },
+          {
+           "v": "gv",
+           "t": "27"
+          },
+          {
+           "v": "",
+           "t": "] daemon prio=5 os_prio=0 cpu="
+          },
+          {
+           "v": "xa",
+           "t": "6406.36ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "6.41s"
+          },
+          {
+           "v": "",
+           "t": "\n   java.lang.Thread.State: RUNNABLE\n\tat java.util.regex."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match"
+          },
+          {
+           "v": "",
+           "t": "(java.base@21.0.13/Unknown Source)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6406.36ms",
+           "nghia": "CPU đã dùng gần bằng cả đời luồng: nó chưa nghỉ giây nào."
+          },
+          {
+           "v": "ca",
+           "t": "6.41s",
+           "nghia": "Tuổi của luồng."
+          },
+          {
+           "v": "gv",
+           "t": "27",
+           "nghia": "Đúng con số `top -H` chỉ ra. JDK 21 in số thường, JDK 17 in hệ 16."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match",
+           "nghia": "Một regex quay mãi."
+          }
+         ]
+        },
+        {
+         "ten": "Treo mà rảnh",
+         "mau": [
+          {
+           "v": "",
+           "t": "\"http-exec-1\" #29 [41731] daemon prio=5 os_prio=31 cpu="
+          },
+          {
+           "v": "gv",
+           "t": "1.13ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "10.08s"
+          },
+          {
+           "v": "",
+           "t": "\nactive=4 queued="
+          },
+          {
+           "v": "xa",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " completed=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1.13ms",
+           "nghia": "Mười giây tuổi mà gần như chưa làm gì: đang chờ máy khác trả lời."
+          },
+          {
+           "v": "xa",
+           "t": "16",
+           "nghia": "Người dùng đang xếp hàng. Dump không cho thấy họ."
+          }
+         ]
+        },
+        {
+         "ten": "Giành khoá",
+         "mau": [
+          {
+           "v": "",
+           "t": "   java.lang.Thread.State: "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": " (on object monitor)\n\t- waiting to lock <"
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8"
+          },
+          {
+           "v": "",
+           "t": ">"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Đứng ngoài cửa."
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8",
+           "nghia": "Tìm địa chỉ này sau chữ `locked` để biết ai đang ở trong."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao chụp ba dump chứ không phải một?",
+      "dapAn": [
+       "JVM yêu cầu",
+       "Để thấy cái gì không đổi giữa các lần",
+       "Để lấy trung bình cộng của ba lần cho chính xác"
+      ],
+      "dung": 1,
+      "vi": "Một tấm ảnh không cho biết ai đang đứng yên."
+     },
+     {
+      "hoi": "Luồng ghi `RUNNABLE` thì chắc chắn đang chạy?",
+      "dapAn": [
+       "Chỉ trên Linux",
+       "Chắc, đang chờ thì phải ghi là `WAITING`",
+       "Không, chờ mạng cũng hiện như vậy"
+      ],
+      "dung": 2,
+      "vi": "Nhìn con số `cpu=` mới biết."
+     },
+     {
+      "hoi": "Dịch vụ treo vì máy kia im lặng. Sửa tận gốc thế nào?",
+      "dapAn": [
+       "Tăng số luồng lên gấp đôi",
+       "Khởi động lại",
+       "Đặt hạn chờ cho lời gọi"
+      ],
+      "dung": 2,
+      "vi": "Hạn chờ biến \"mãi mãi\" thành một lỗi xử lý được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "CPU at 100 %, or the opposite: an idle CPU and nobody being served. Both can be read from a few snapshots of the threads, with nothing switched off.",
+    "moXe": {
+     "nhan": "Read the thread dump",
+     "tieuDe": "Three faults, three traces",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "High CPU",
+         "mau": [
+          {
+           "v": "",
+           "t": "\""
+          },
+          {
+           "v": "tu",
+           "t": "key-validator"
+          },
+          {
+           "v": "",
+           "t": "\" #21 ["
+          },
+          {
+           "v": "gv",
+           "t": "27"
+          },
+          {
+           "v": "",
+           "t": "] daemon prio=5 os_prio=0 cpu="
+          },
+          {
+           "v": "xa",
+           "t": "6406.36ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "6.41s"
+          },
+          {
+           "v": "",
+           "t": "\n   java.lang.Thread.State: RUNNABLE\n\tat java.util.regex."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match"
+          },
+          {
+           "v": "",
+           "t": "(java.base@21.0.13/Unknown Source)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "6406.36ms",
+           "nghia": "CPU used is almost its whole life: it never rested."
+          },
+          {
+           "v": "ca",
+           "t": "6.41s",
+           "nghia": "The age of the thread."
+          },
+          {
+           "v": "gv",
+           "t": "27",
+           "nghia": "The number `top -H` showed. JDK 21 prints decimal, JDK 17 hex."
+          },
+          {
+           "v": "xa",
+           "t": "Pattern$Loop.match",
+           "nghia": "A regex going round and round."
+          }
+         ]
+        },
+        {
+         "ten": "Hung but idle",
+         "mau": [
+          {
+           "v": "",
+           "t": "\"http-exec-1\" #29 [41731] daemon prio=5 os_prio=31 cpu="
+          },
+          {
+           "v": "gv",
+           "t": "1.13ms"
+          },
+          {
+           "v": "",
+           "t": " elapsed="
+          },
+          {
+           "v": "ca",
+           "t": "10.08s"
+          },
+          {
+           "v": "",
+           "t": "\nactive=4 queued="
+          },
+          {
+           "v": "xa",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " completed=0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1.13ms",
+           "nghia": "Ten seconds old and it has done almost nothing: it is waiting for another machine."
+          },
+          {
+           "v": "xa",
+           "t": "16",
+           "nghia": "Users in the queue. The dump does not show them."
+          }
+         ]
+        },
+        {
+         "ten": "Fighting for a lock",
+         "mau": [
+          {
+           "v": "",
+           "t": "   java.lang.Thread.State: "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": " (on object monitor)\n\t- waiting to lock <"
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8"
+          },
+          {
+           "v": "",
+           "t": ">"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Standing outside."
+          },
+          {
+           "v": "ca",
+           "t": "0x000000701fd338d8",
+           "nghia": "Look for this address after `locked` to see who is inside."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why three dumps and not one?",
+      "dapAn": [
+       "The JVM requires it",
+       "To see what does not change between them",
+       "To take the average of the three numbers"
+      ],
+      "dung": 1,
+      "vi": "One photo cannot tell you who is standing still."
+     },
+     {
+      "hoi": "A thread says `RUNNABLE`. Is it certainly working?",
+      "dapAn": [
+       "Only on Linux",
+       "Yes, a waiting thread would say `WAITING`",
+       "No, waiting on the network looks the same"
+      ],
+      "dung": 2,
+      "vi": "The `cpu=` figure tells you."
+     },
+     {
+      "hoi": "A service hangs because the other side went quiet. What is the real fix?",
+      "dapAn": [
+       "Double the number of threads",
+       "Restart",
+       "Put a timeout on the call"
+      ],
+      "dung": 2,
+      "vi": "A timeout turns \"forever\" into an error you can handle."
+     }
+    ]
+   }
+  },
+  "jvc-12-4-heap-dump-ro-ri": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Java có bộ dọn rác, sao vẫn rò rỉ? Vì có người còn cầm đầu dây. Heap dump cho bạn đi ngược sợi dây ấy tới đúng tên biến.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Lần theo sợi dây",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Có rò không?",
+         "mau": [
+          {
+           "v": "",
+           "t": "round 1: entries=5000  used after GC="
+          },
+          {
+           "v": "ok",
+           "t": "14 MiB"
+          },
+          {
+           "v": "",
+           "t": "\nround 6: entries=30000  used after GC="
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "14 MiB",
+           "nghia": "Còn lại sau khi dọn, vòng đầu."
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB",
+           "nghia": "Dọn rồi mà đáy vẫn dâng mãi, dù việc không tăng: nghi rò rỉ. Heap nhỏ thì đáy đứng yên."
+          }
+         ]
+        },
+        {
+         "ten": "Ai đang giữ?",
+         "mau": [
+          {
+           "v": "",
+           "t": "byte[2000]\nbody : ChainLeak$AuditRecord\nelementData : java.util.ArrayList Size: "
+          },
+          {
+           "v": "gv",
+           "t": "20000"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG"
+          },
+          {
+           "v": "",
+           "t": " : java.lang.Class Class Name: "
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "20000",
+           "nghia": "Danh sách đã có hai vạn phần tử."
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG",
+           "nghia": "Thủ phạm: một biến static chỉ thêm mà không bớt."
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak",
+           "nghia": "Lớp chứa nó. Mở đúng tệp này."
+          }
+         ]
+        },
+        {
+         "ten": "Dump bị mất",
+         "mau": [
+          {
+           "v": "",
+           "t": "java.lang.OutOfMemoryError: Java heap space\nDumping heap to twice.hprof ...\n"
+          },
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists",
+           "nghia": "Tệp cũ còn đó thì JVM không ghi đè. Trỏ `HeapDumpPath` vào một thư mục để tên có số PID. Trong container PID thường trùng nhau, nên phải dời tệp cũ đi trước khi khởi động lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nhẹ mà giữ nặng",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Byte được giải phóng nếu bỏ nó đi",
+       "moTa": "Bản thân `cache` chỉ 48 byte. Đó là shallow. Con số dưới là retained.",
+       "nhom": [
+        {
+         "ten": "cache",
+         "ghiChu": "retained",
+         "so": 30112
+        },
+        {
+         "ten": "entryB",
+         "ghiChu": "retained",
+         "so": 20032
+        },
+        {
+         "ten": "entryA",
+         "ghiChu": "retained",
+         "so": 10032
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`OutOfMemoryError` rồi tăng heap lên gấp đôi, có hết rò rỉ không?",
+      "dapAn": [
+       "Hết",
+       "Không, chỉ chết muộn hơn",
+       "Tuỳ máy"
+      ],
+      "dung": 1,
+      "vi": "Nhìn đáy sau GC trước đã."
+     },
+     {
+      "hoi": "Vì sao không gửi heap dump lên nhóm chat?",
+      "dapAn": [
+       "Trong đó có mật khẩu và dữ liệu khách",
+       "Nhóm chat không mở được tệp nhị phân",
+       "Sai định dạng"
+      ],
+      "dung": 0,
+      "vi": "Nó là toàn bộ bộ nhớ ở dạng đọc được."
+     },
+     {
+      "hoi": "Dữ liệu của một người dùng cũ còn dính trong luồng của pool. Thiếu gì?",
+      "dapAn": [
+       "ThreadLocal.remove()",
+       "final",
+       "System.gc()"
+      ],
+      "dung": 0,
+      "vi": "Luồng của pool không chết, nên thứ dính vào nó cũng không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Java collects its own garbage, so how can it leak? Because somebody still holds the string. A heap dump lets you follow that string back to a variable name.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Follow the string",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Is it leaking?",
+         "mau": [
+          {
+           "v": "",
+           "t": "round 1: entries=5000  used after GC="
+          },
+          {
+           "v": "ok",
+           "t": "14 MiB"
+          },
+          {
+           "v": "",
+           "t": "\nround 6: entries=30000  used after GC="
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "14 MiB",
+           "nghia": "What stays after a clean-up, first round."
+          },
+          {
+           "v": "xa",
+           "t": "64 MiB",
+           "nghia": "The floor keeps rising after every clean-up while the load stays the same: suspect a leak. A small heap has a flat floor."
+          }
+         ]
+        },
+        {
+         "ten": "Who holds it?",
+         "mau": [
+          {
+           "v": "",
+           "t": "byte[2000]\nbody : ChainLeak$AuditRecord\nelementData : java.util.ArrayList Size: "
+          },
+          {
+           "v": "gv",
+           "t": "20000"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG"
+          },
+          {
+           "v": "",
+           "t": " : java.lang.Class Class Name: "
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "20000",
+           "nghia": "The list has twenty thousand entries."
+          },
+          {
+           "v": "xa",
+           "t": "AUDIT_LOG",
+           "nghia": "The culprit: a static field that only grows."
+          },
+          {
+           "v": "ca",
+           "t": "ChainLeak",
+           "nghia": "The class it lives in. Open this file."
+          }
+         ]
+        },
+        {
+         "ten": "A lost dump",
+         "mau": [
+          {
+           "v": "",
+           "t": "java.lang.OutOfMemoryError: Java heap space\nDumping heap to twice.hprof ...\n"
+          },
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Unable to create twice.hprof: File exists",
+           "nghia": "The JVM never overwrites. Point `HeapDumpPath` at a folder so the name carries the PID. In a container the PID is usually the same each time, so move the old file away before restarting."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Light but holding a lot",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Bytes freed if it goes",
+       "moTa": "The `cache` itself is only 48 bytes. That is shallow size. Below is retained size.",
+       "nhom": [
+        {
+         "ten": "cache",
+         "ghiChu": "retained",
+         "so": 30112
+        },
+        {
+         "ten": "entryB",
+         "ghiChu": "retained",
+         "so": 20032
+        },
+        {
+         "ten": "entryA",
+         "ghiChu": "retained",
+         "so": 10032
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`OutOfMemoryError`, so you double the heap. Is the leak gone?",
+      "dapAn": [
+       "Yes",
+       "No, it just dies later",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "Look at the floor after GC first."
+     },
+     {
+      "hoi": "Why never post a heap dump in a group chat?",
+      "dapAn": [
+       "It holds passwords and customer data",
+       "A chat app cannot open a binary file",
+       "Wrong format"
+      ],
+      "dung": 0,
+      "vi": "It is all of memory in readable form."
+     },
+     {
+      "hoi": "Data from an old user is stuck to a pool thread. What was forgotten?",
+      "dapAn": [
+       "ThreadLocal.remove()",
+       "final",
+       "System.gc()"
+      ],
+      "dung": 0,
+      "vi": "Pool threads never die, and neither does what clings to them."
+     }
+    ]
+   }
+  },
+  "jvc-12-5-toi-uu-thuong-gap": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn tối ưu xong đoạn dựng chuỗi, nhanh gấp mười. Người dùng không thấy gì, vì đoạn đó chỉ chiếm 0,2 % thời gian. Tối ưu bắt đầu từ phép chia này.",
+    "moXe": {
+     "nhan": "Đọc số đo",
+     "tieuDe": "Đo rồi mới sửa",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chỗ nào chiếm?",
+         "mau": [
+          {
+           "v": "",
+           "t": "query (waiting)    :  6.18 ms/request  "
+          },
+          {
+           "v": "xa",
+           "t": "99.8%"
+          },
+          {
+           "v": "",
+           "t": " of total\nbuild (50 formats) :  0.02 ms/request   "
+          },
+          {
+           "v": "gv",
+           "t": "0.2%"
+          },
+          {
+           "v": "",
+           "t": " of total"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99.8%",
+           "nghia": "Sửa ở đây mới có ích."
+          },
+          {
+           "v": "gv",
+           "t": "0.2%",
+           "nghia": "Xoá hẳn đi cũng không ai biết."
+          }
+         ]
+        },
+        {
+         "ten": "Regex",
+         "mau": [
+          {
+           "v": "",
+           "t": "s.matches(regex)           result=750000  1680 bytes/op   "
+          },
+          {
+           "v": "xa",
+           "t": "133 ns/op"
+          },
+          {
+           "v": "",
+           "t": "\nKEY.matcher(s).matches()   result=750000   208 bytes/op    "
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "133 ns/op",
+           "nghia": "Dịch lại mẫu ở mỗi lần gọi."
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op",
+           "nghia": "Dịch một lần, để trong `static final`. Đổi một dòng."
+          }
+         ]
+        },
+        {
+         "ten": "Log",
+         "mau": [
+          {
+           "v": "",
+           "t": "fine(\"put \" + E)               toString= "
+          },
+          {
+           "v": "xa",
+           "t": "500000"
+          },
+          {
+           "v": "",
+           "t": "    120 bytes/call     19 ns/call\nfine(() -> \"put \" + E)         toString=      "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "      0 bytes/call      4 ns/call"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "500000",
+           "nghia": "Log đang tắt mà chuỗi vẫn được ghép đủ nửa triệu lần."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Đưa vào lambda thì chỉ ghép khi cần."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Dùng exception để kiểm dữ liệu người dùng gõ, khi nào đắt?",
+      "dapAn": [
+       "Khi dữ liệu đúng gần hết",
+       "Luôn luôn",
+       "Khi dữ liệu sai nhiều"
+      ],
+      "dung": 2,
+      "vi": "Và người quyết định tỉ lệ sai là người gửi, có thể là kẻ xấu."
+     },
+     {
+      "hoi": "`new ArrayList<>(1000)` \"cho chắc\" cho mười nghìn danh sách hai phần tử?",
+      "dapAn": [
+       "Tốn bộ nhớ gấp gần năm mươi lần",
+       "Không khác",
+       "Nhanh hơn vì không phải nới mảng lần nào"
+      ],
+      "dung": 0,
+      "vi": "Chỉ đặt trước khi biết số thật."
+     },
+     {
+      "hoi": "Viết lại cho nhanh, kết quả đo bằng nhau. Đã an toàn chưa?",
+      "dapAn": [
+       "Chỉ cần nhanh",
+       "Chưa, hãy thử cả đầu vào lạ",
+       "Rồi, đo giống nhau là đúng"
+      ],
+      "dung": 1,
+      "vi": "Trong bài, hai bản chỉ giống nhau ở một trong tám đầu vào."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You make the string building ten times faster. Nobody notices, because it was 0.2 % of the time. Tuning starts with this one division.",
+    "moXe": {
+     "nhan": "Read the numbers",
+     "tieuDe": "Measure, then change",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Where does it go?",
+         "mau": [
+          {
+           "v": "",
+           "t": "query (waiting)    :  6.18 ms/request  "
+          },
+          {
+           "v": "xa",
+           "t": "99.8%"
+          },
+          {
+           "v": "",
+           "t": " of total\nbuild (50 formats) :  0.02 ms/request   "
+          },
+          {
+           "v": "gv",
+           "t": "0.2%"
+          },
+          {
+           "v": "",
+           "t": " of total"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "99.8%",
+           "nghia": "Only a fix here matters."
+          },
+          {
+           "v": "gv",
+           "t": "0.2%",
+           "nghia": "Remove it entirely and nobody could tell."
+          }
+         ]
+        },
+        {
+         "ten": "Regex",
+         "mau": [
+          {
+           "v": "",
+           "t": "s.matches(regex)           result=750000  1680 bytes/op   "
+          },
+          {
+           "v": "xa",
+           "t": "133 ns/op"
+          },
+          {
+           "v": "",
+           "t": "\nKEY.matcher(s).matches()   result=750000   208 bytes/op    "
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "133 ns/op",
+           "nghia": "Compiles the pattern every time."
+          },
+          {
+           "v": "ok",
+           "t": "35 ns/op",
+           "nghia": "Compile once into a `static final`. A one-line change."
+          }
+         ]
+        },
+        {
+         "ten": "Logging",
+         "mau": [
+          {
+           "v": "",
+           "t": "fine(\"put \" + E)               toString= "
+          },
+          {
+           "v": "xa",
+           "t": "500000"
+          },
+          {
+           "v": "",
+           "t": "    120 bytes/call     19 ns/call\nfine(() -> \"put \" + E)         toString=      "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "      0 bytes/call      4 ns/call"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "500000",
+           "nghia": "Logging is off, yet the text is built half a million times."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Inside a lambda it is built only when needed."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Using exceptions to check what users type. When is it expensive?",
+      "dapAn": [
+       "When most of it is right",
+       "Always",
+       "When much of it is wrong"
+      ],
+      "dung": 2,
+      "vi": "And the sender decides how much is wrong, which may be an attacker."
+     },
+     {
+      "hoi": "`new ArrayList<>(1000)` \"to be safe\", for ten thousand lists of two items?",
+      "dapAn": [
+       "Almost fifty times the memory",
+       "No difference",
+       "Faster, because no array has to grow"
+      ],
+      "dung": 0,
+      "vi": "Presize only when you know the number."
+     },
+     {
+      "hoi": "You rewrite it for speed and the benchmark output matches. Safe?",
+      "dapAn": [
+       "Speed is all that counts",
+       "Not yet, try odd input too",
+       "Yes, equal results prove it"
+      ],
+      "dung": 1,
+      "vi": "In the lesson the two agree on one input out of eight."
+     }
+    ]
+   }
   }
  }
 }

@@ -73,7 +73,7 @@ ${run('c102-health-after', 'for i', 1)}
 ${run('c103-tunnel', 'curl', 1)}
 <p><strong>R4</strong> — a dead upstream yields <code>502</code> (the proxy could not connect to any backend); a slow backend against a 1 s timeout yields <code>504</code>:</p>
 ${run('c104-codes', 'curl', 2)}
-<p>Map: <code>502</code> = backend broken/absent to connect to, <code>504</code> = backend up but too slow, <code>503</code> = no healthy backend, <code>524</code> = Cloudflare's ~100 s edge timeout.</p>
+<p>Map: <code>502</code> = backend broken/absent to connect to, <code>504</code> = backend up but too slow, <code>503</code> = no healthy backend, <code>524</code> = Cloudflare's edge timeout, 125 s by default.</p>
 
 <h3>Going further</h3>
 <ul>
@@ -137,7 +137,7 @@ ${run('c102-health-after', 'for i', 1)}
 ${run('c103-tunnel', 'curl', 1)}
 <p><strong>R4</strong> — một upstream chết cho <code>502</code> (proxy không nối được tới backend nào); một backend chậm so với một timeout 1 giây cho <code>504</code>:</p>
 ${run('c104-codes', 'curl', 2)}
-<p>Ánh xạ: <code>502</code> = backend hỏng/vắng để nối tới, <code>504</code> = backend chạy nhưng quá chậm, <code>503</code> = không backend khoẻ, <code>524</code> = timeout biên ~100 giây của Cloudflare.</p>
+<p>Ánh xạ: <code>502</code> = backend hỏng/vắng để nối tới, <code>504</code> = backend chạy nhưng quá chậm, <code>503</code> = không backend khoẻ, <code>524</code> = timeout biên của Cloudflare, mặc định 125 giây.</p>
 
 <h3>Đi xa hơn</h3>
 <ul>

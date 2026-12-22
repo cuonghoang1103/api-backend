@@ -69,7 +69,7 @@ ${run('c81-expire', 'curl', 4)}
 ${run('c82-key', 'curl', 3)}
 <p><strong>R3</strong> — the origin sends a correct <code>max-age=3600</code>; the broken edge returns <code>no-store</code> for the identical file. The cause is <code>proxy_hide_header Cache-Control;</code> + <code>add_header Cache-Control "no-store";</code> — the last layer to touch the header wins:</p>
 ${run('c83-nuot', 'curl', 2)}
-<p><strong>R4</strong> — the slow origin (3 s) exceeds the edge's 1 s read timeout and returns <code>504</code> (Cloudflare does this at ~100 s as <code>524</code>); a 2 MB body over a 1 MB cap returns <code>413</code>:</p>
+<p><strong>R4</strong> — the slow origin (3 s) exceeds the edge's 1 s read timeout and returns <code>504</code> (Cloudflare does this at 125 s by default as <code>524</code>); a 2 MB body over a 1 MB cap returns <code>413</code>:</p>
 ${run('c84-limit', 'curl', 1)}
 ${run('c84-limit', 'head', 1)}
 <p><strong>The redesigns:</strong> the report endpoint should return <code>202 Accepted</code> + a status URL and run in a background worker, with the client polling for the result — never held open past the edge timeout. The upload endpoint should hand the browser a <strong>presigned URL</strong> so the file goes straight to R2, and only small JSON touches the origin. Raising the timeout and <code>client_max_body_size</code> only moves the wall.</p>
@@ -132,7 +132,7 @@ ${run('c81-expire', 'curl', 4)}
 ${run('c82-key', 'curl', 3)}
 <p><strong>R3</strong> — origin gửi một <code>max-age=3600</code> đúng; biên hỏng trả <code>no-store</code> cho đúng tệp đó. Nguyên nhân là <code>proxy_hide_header Cache-Control;</code> + <code>add_header Cache-Control "no-store";</code> — tầng cuối chạm vào header thắng:</p>
 ${run('c83-nuot', 'curl', 2)}
-<p><strong>R4</strong> — origin chậm (3 giây) vượt timeout đọc 1 giây của biên và trả <code>504</code> (Cloudflare làm vậy ở ~100 giây là <code>524</code>); một thân 2 MB qua trần 1 MB trả <code>413</code>:</p>
+<p><strong>R4</strong> — origin chậm (3 giây) vượt timeout đọc 1 giây của biên và trả <code>504</code> (Cloudflare làm vậy ở mốc mặc định 125 giây là <code>524</code>); một thân 2 MB qua trần 1 MB trả <code>413</code>:</p>
 ${run('c84-limit', 'curl', 1)}
 ${run('c84-limit', 'head', 1)}
 <p><strong>Các cách thiết kế lại:</strong> điểm cuối báo cáo nên trả <code>202 Accepted</code> + một URL trạng thái và chạy trong một worker nền, với client hỏi lại kết quả — không bao giờ giữ mở quá timeout của biên. Điểm cuối upload nên trao trình duyệt một <strong>presigned URL</strong> để tệp đi thẳng tới R2, và chỉ JSON nhỏ chạm origin. Nâng timeout và <code>client_max_body_size</code> chỉ dời tường.</p>

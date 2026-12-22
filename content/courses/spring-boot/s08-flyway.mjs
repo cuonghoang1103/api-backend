@@ -574,7 +574,7 @@ const L83_EN = `
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.3</span>
 <h2>Seeding reference data</h2>
-<p class="lead">Some rows are part of the system, not of its users: lab types, booking statuses, the three real rooms of Building Alpha. They must exist on every database — empty or ten years old — exactly once. Other rows are only for development: test students, sample bookings. They must <em>never</em> reach production. This lesson seeds both kinds with Flyway, shows a repeatable migration rerunning when its file changes, and measures two traps: a "run last" dev migration that blocks every later version, and a placeholder whose new value silently never arrives.</p>
+<p class="lead">Some rows are part of the system, not of its users: lab types, booking statuses, the three real rooms of Building Alpha. They must exist on every database — empty or ten years old — exactly once. Other rows are only for development: test students, sample bookings. They must <em>never</em> reach production. This lesson seeds both kinds with Flyway, shows a repeatable migration rerunning when its file changes, and measures two traps: a "run last" dev migration that blocks every later version, and a placeholder whose new value silently never reaches a versioned migration.</p>
 
 <h3>In everyday life first</h3>
 <p>When Building Alpha opens, the room signs (IOT-01, NET-02, AI-03) and the list of allowed booking statuses are printed once and nailed to the wall — the same in every building. The demo bookings that the training staff use to rehearse are written on a whiteboard in the training room and wiped every morning. Nobody should ever find the whiteboard in the real reception binder.</p>
@@ -607,7 +607,7 @@ ${OUT83_DEV2}
 ${MA83_PH}
 <p>Flyway replaces <code>&#36;{support_email}</code> with <code>spring.flyway.placeholders.support_email</code> before running the script. We changed the value and restarted:</p>
 ${OUT83_PH}
-<p>Two measurements worth remembering. The checksum is computed from the file <em>before</em> substitution, so a new value does not change anything and is <strong>never applied</strong> — the database still says <code>lab@fpt.edu.vn</code>. And a missing value is a startup error, which is good. Use placeholders for things that differ per environment but are fixed at creation time (a schema name, a tablespace); keep values that change in a table the application can update.</p>
+<p>Two measurements worth remembering. For a <strong>versioned</strong> file such as <code>V4</code> the checksum is computed from the file <em>before</em> substitution, so a new value does not change anything and is <strong>never applied</strong> — the database still says <code>lab@fpt.edu.vn</code>. A <strong>repeatable</strong> <code>R__</code> file is the opposite: its checksum is taken after substitution, so a new value makes it run again (checked on 23/12/2026 with Flyway 12.4.0). And a missing value is a startup error, which is good. Use placeholders for things that differ per environment but are fixed at creation time (a schema name, a tablespace); keep values that change in a table the application can update.</p>
 
 <h3>🕵️ Hacker corner — seed data that opens the door</h3>
 <p>In September 2017, days after the main Equifax breach, KrebsOnSecurity reported that an Equifax employee portal in Argentina could be opened with the username <code>admin</code> and the password <code>admin</code>. Behind it were employee accounts and the names and national ID numbers of thousands of people who had filed complaints. A default account created at setup and never changed is the classic way seed data becomes a breach.</p>
@@ -648,7 +648,7 @@ ${OUT83_TH}
   <div class="kv"><span class="k">Idempotent</span><span class="v">Running the script again leaves the same result instead of failing or duplicating.</span></div>
   <div class="kv"><span class="k">Repeatable migration</span><span class="v"><code>R__name.sql</code>, no version, rerun whenever its checksum changes, after all versioned ones.</span></div>
   <div class="kv"><span class="k">Location</span><span class="v">A folder Flyway scans (<code>spring.flyway.locations</code>); profiles can add more.</span></div>
-  <div class="kv"><span class="k">Placeholder</span><span class="v"><code>&#36;{name}</code> in a script, replaced from configuration; not part of the checksum.</span></div>
+  <div class="kv"><span class="k">Placeholder</span><span class="v"><code>&#36;{name}</code> in a script, replaced from configuration. Not part of the checksum of a V file; part of the checksum of an R__ file.</span></div>
   <div class="kv"><span class="k">Seed script</span><span class="v">Code outside the migration history that fills a development database (Prisma: <code>prisma db seed</code>).</span></div>
 </div>
 
@@ -657,7 +657,7 @@ ${OUT83_TH}
   <li>Reference data in migrations, idempotent with <code>on conflict do nothing</code>.</li>
   <li><code>R__</code> reran when its content changed (new history row, version null); <code>create or replace view</code> only adds columns at the end.</li>
   <li>A dev migration numbered V9000 blocked V6 on every dev database; a dev-only repeatable did not.</li>
-  <li>Changing a placeholder value did not change the checksum and was never applied; a missing value stops startup.</li>
+  <li>Changing a placeholder value never reached a versioned file that had already run (an <code>R__</code> file does run again); a missing value stops startup.</li>
   <li>Never seed passwords; seed roles, create the first admin with a secret from the environment.</li>
 </ul>
 
@@ -678,7 +678,7 @@ const L83_VI = `
 <div class="ml-vi">
 <span class="eyebrow">Chương 8 · Bài 8.3</span>
 <h2>Nạp dữ liệu tham chiếu ban đầu</h2>
-<p class="lead">Có những dòng thuộc về hệ thống chứ không thuộc về người dùng: loại phòng, trạng thái lượt đặt, ba phòng có thật của toà Alpha. Chúng phải có mặt ở mọi CSDL — trống hay đã mười năm tuổi — đúng một lần. Có những dòng chỉ để phát triển: sinh viên thử, lượt đặt mẫu. Chúng <em>không bao giờ</em> được lọt lên production. Bài này nạp cả hai loại bằng Flyway, cho thấy một migration lặp lại tự chạy lại khi tệp đổi, và đo hai cái bẫy: một migration dev "luôn chạy cuối" chặn mọi phiên bản sau nó, và một placeholder có giá trị mới mà không bao giờ tới nơi.</p>
+<p class="lead">Có những dòng thuộc về hệ thống chứ không thuộc về người dùng: loại phòng, trạng thái lượt đặt, ba phòng có thật của toà Alpha. Chúng phải có mặt ở mọi CSDL — trống hay đã mười năm tuổi — đúng một lần. Có những dòng chỉ để phát triển: sinh viên thử, lượt đặt mẫu. Chúng <em>không bao giờ</em> được lọt lên production. Bài này nạp cả hai loại bằng Flyway, cho thấy một migration lặp lại tự chạy lại khi tệp đổi, và đo hai cái bẫy: một migration dev "luôn chạy cuối" chặn mọi phiên bản sau nó, và một placeholder có giá trị mới mà không bao giờ tới được migration có số.</p>
 
 <h3>Đời thường trước đã</h3>
 <p>Khi toà Alpha khai trương, biển tên phòng (IOT-01, NET-02, AI-03) và danh sách trạng thái đặt phòng hợp lệ được in một lần và đóng lên tường — giống nhau ở mọi toà. Còn những lượt đặt mẫu mà nhân viên đào tạo dùng để tập thì viết trên bảng trắng ở phòng tập huấn và xoá mỗi sáng. Không ai được phép thấy cái bảng trắng đó trong tập hồ sơ thật ở quầy lễ tân.</p>
@@ -711,7 +711,7 @@ ${OUT83_DEV2}
 ${MA83_PH}
 <p>Flyway thay <code>&#36;{support_email}</code> bằng <code>spring.flyway.placeholders.support_email</code> trước khi chạy script. Chúng tôi đổi giá trị rồi khởi động lại:</p>
 ${OUT83_PH}
-<p>Hai phép đo đáng nhớ. Checksum được tính từ tệp <em>trước</em> khi thay, nên giá trị mới không làm đổi gì và <strong>không bao giờ được áp</strong> — CSDL vẫn ghi <code>lab@fpt.edu.vn</code>. Còn thiếu giá trị thì thành lỗi khởi động, tốt. Dùng placeholder cho thứ khác nhau theo môi trường nhưng cố định từ lúc tạo (tên schema, tablespace); giá trị hay đổi thì để trong một bảng mà ứng dụng cập nhật được.</p>
+<p>Hai phép đo đáng nhớ. Với tệp <strong>có số</strong> như <code>V4</code>, checksum được tính từ tệp <em>trước</em> khi thay, nên giá trị mới không làm đổi gì và <strong>không bao giờ được áp</strong> — CSDL vẫn ghi <code>lab@fpt.edu.vn</code>. Tệp <strong>lặp lại</strong> <code>R__</code> thì ngược lại: checksum tính sau khi thay, nên giá trị mới làm nó chạy lại (kiểm ngày 23/12/2026 với Flyway 12.4.0). Còn thiếu giá trị thì thành lỗi khởi động, tốt. Dùng placeholder cho thứ khác nhau theo môi trường nhưng cố định từ lúc tạo (tên schema, tablespace); giá trị hay đổi thì để trong một bảng mà ứng dụng cập nhật được.</p>
 
 <h3>🕵️ Góc hacker — dữ liệu nạp sẵn mở toang cửa</h3>
 <p>Tháng 9/2017, vài ngày sau vụ lộ dữ liệu lớn của Equifax, KrebsOnSecurity cho biết một cổng nhân viên của Equifax tại Argentina mở được bằng tên đăng nhập <code>admin</code> và mật khẩu <code>admin</code>. Đằng sau là tài khoản nhân viên cùng tên và số căn cước của hàng nghìn người đã gửi khiếu nại. Một tài khoản mặc định tạo lúc cài đặt rồi không ai đổi là con đường kinh điển biến dữ liệu nạp sẵn thành một vụ lộ.</p>
@@ -752,7 +752,7 @@ ${OUT83_TH}
   <div class="kv"><span class="k">Idempotent</span><span class="v">Chạy lại script vẫn ra cùng kết quả, thay vì lỗi hay nhân đôi.</span></div>
   <div class="kv"><span class="k">Migration lặp lại</span><span class="v"><code>R__tên.sql</code>, không phiên bản, chạy lại mỗi khi checksum đổi, sau mọi tệp có phiên bản.</span></div>
   <div class="kv"><span class="k">Location</span><span class="v">Thư mục Flyway quét (<code>spring.flyway.locations</code>); profile có thể thêm thư mục.</span></div>
-  <div class="kv"><span class="k">Placeholder</span><span class="v"><code>&#36;{tên}</code> trong script, thay bằng giá trị cấu hình; không nằm trong checksum.</span></div>
+  <div class="kv"><span class="k">Placeholder</span><span class="v"><code>&#36;{tên}</code> trong script, thay bằng giá trị cấu hình. Không nằm trong checksum của tệp V, nhưng có trong checksum của tệp R__.</span></div>
   <div class="kv"><span class="k">Seed script</span><span class="v">Mã nằm ngoài lịch sử migration dùng để nạp CSDL phát triển (Prisma: <code>prisma db seed</code>).</span></div>
 </div>
 
@@ -761,7 +761,7 @@ ${OUT83_TH}
   <li>Dữ liệu tham chiếu nằm trong migration, idempotent bằng <code>on conflict do nothing</code>.</li>
   <li><code>R__</code> chạy lại khi nội dung đổi (thêm dòng lịch sử, version null); <code>create or replace view</code> chỉ thêm cột ở cuối.</li>
   <li>Migration dev đánh số V9000 chặn V6 trên mọi CSDL dev; tệp lặp lại chỉ-dev thì không.</li>
-  <li>Đổi giá trị placeholder không đổi checksum và không bao giờ được áp; thiếu giá trị thì không khởi động được.</li>
+  <li>Đổi giá trị placeholder thì tệp có số đã chạy rồi không bao giờ nhận được (tệp <code>R__</code> thì chạy lại); thiếu giá trị thì không khởi động được.</li>
   <li>Không bao giờ nạp mật khẩu; nạp vai trò, tạo admin đầu tiên bằng bí mật từ môi trường.</li>
 </ul>
 
@@ -1362,7 +1362,7 @@ export default {
       'Đọc log khởi động Flyway và flyway_schema_history; sửa V1 ⇒ checksum mismatch (CRLF không tính, chú thích có tính), repair; tên sai bị bỏ qua lặng lẽ, validate-migration-naming; out-of-order; DDL trong giao dịch của PostgreSQL; clean bị tắt; Salesforce Pardot 2019; Prisma deploy không thấy migration bị sửa.',
       L82_EN + L82_VI),
     L(3, 'sb-8-3-seed-data', 'Seeding reference data', 'Nạp dữ liệu tham chiếu ban đầu',
-      'Dữ liệu tham chiếu idempotent (on conflict), R__ chạy lại khi đổi nội dung, dữ liệu dev V9000 chặn V6 còn R__ chỉ-dev thì không, placeholder đổi giá trị không bao giờ được áp; Equifax Argentina 2017 admin/admin; prisma db seed.',
+      'Dữ liệu tham chiếu idempotent (on conflict), R__ chạy lại khi đổi nội dung, dữ liệu dev V9000 chặn V6 còn R__ chỉ-dev thì không, placeholder đổi giá trị không tới được tệp có số đã chạy (tệp R__ thì chạy lại); Equifax Argentina 2017 admin/admin; prisma db seed.',
       L83_EN + L83_VI),
     L(4, 'sb-8-4-flyway-ci', 'Flyway in CI and zero-downtime changes', 'Flyway trong CI và đổi schema không downtime',
       'flyway:info/validate (bỏ qua pending) trong CI; hàng chờ khoá: SELECT đứng 13 giây sau một ALTER, lock_timeout 2 giây cứu trang; CREATE INDEX CONCURRENTLY treo vì khoá giao dịch của Flyway; migration ngoài giao dịch hỏng nửa chừng; expand/contract với hai phiên bản chạy thật; Knight Capital 2012.',

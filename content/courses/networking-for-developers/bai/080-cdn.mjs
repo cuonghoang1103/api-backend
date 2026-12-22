@@ -120,7 +120,7 @@ ${L('https://www.rfc-editor.org/rfc/rfc9111.html', '📄', 'RFC 9111 — HTTP Ca
 <li><strong>Đọc trạng thái cache</strong> của bất kỳ câu trả lời nào — <code>HIT</code>, <code>MISS</code>, <code>EXPIRED</code>, <code>BYPASS</code> — từ <code>cf-cache-status</code> / <code>X-Cache</code> và <code>Age</code>.</li>
 <li><strong>Cache cho đúng</strong>: tên tệp bất biến có mã băm, TTL, <code>stale-while-revalidate</code>, purge theo URL/tag, và vì sao một cookie hay một query string âm thầm phá tỷ lệ trúng cache.</li>
 <li><strong>Gỡ cuộc tranh tầng</strong> — sự cố thật nơi nginx ghi đè <code>Cache-Control</code> mà Next.js đặt, nên cache không bao giờ có hiệu lực.</li>
-<li><strong>Tôn trọng giới hạn của biên</strong>: timeout ~100 giây (lỗi 524), trần kích thước thân, và đưa việc dài cùng upload lớn đi VÒNG qua CDN thay vì XUYÊN qua nó.</li>
+<li><strong>Tôn trọng giới hạn của biên</strong>: timeout 125 giây (lỗi 524), trần kích thước thân, và đưa việc dài cùng upload lớn đi VÒNG qua CDN thay vì XUYÊN qua nó.</li>
 </ul>
 <p><strong>Vì sao lập trình viên cần:</strong> "deploy chưa lên", "ảnh bị cũ", "site chậm ở một vùng", "upload trên 100 MB hỏng", "báo cáo dài timeout ở 524" đều là vấn đề cache/CDN bạn <em>đọc</em> được một khi thấy trạng thái ở mỗi chặng. Mọi thứ trong chương đo trên một CDN thu nhỏ — một nginx biên cache từ một nginx origin — trên lab cơ bản.</p>
 </div>

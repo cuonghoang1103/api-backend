@@ -13,7 +13,7 @@ export default {
   slug: 'netdev-8-4-gioi-han-cdn',
   type: 'LESSON',
   isFreePreview: true,
-  description: 'Biên có giới hạn: timeout yêu cầu (~100s ⇒ Cloudflare 524; lab hiện 504 ở 1s), trần kích thước thân (⇒ 413), và nội dung động/dòng không hợp với biên. Cách đi VÒNG: việc dài ⇒ 202 + chạy nền + hỏi lại; upload lớn ⇒ presigned URL thẳng R2/S3. Phân biệt 502/503/504/524 (ai phát, nghĩa gì). Đo thật 504 và 413 trên lab.',
+  description: 'Biên có giới hạn: timeout yêu cầu (125 giây ⇒ Cloudflare 524; lab hiện 504 ở 1s), trần kích thước thân (⇒ 413), và nội dung động/dòng không hợp với biên. Cách đi VÒNG: việc dài ⇒ 202 + chạy nền + hỏi lại; upload lớn ⇒ presigned URL thẳng R2/S3. Phân biệt 502/503/504/524 (ai phát, nghĩa gì). Đo thật 504 và 413 trên lab.',
   content: `${G}
 <div class="ml-en">
 <span class="eyebrow">Chapter 8 · Lesson 8.4</span>
@@ -27,10 +27,10 @@ ${run('c84-limit', 'curl', 1)}
 
 <h3>502, 503, 504, 524 — read the right one</h3>
 ${kv([
-  ['502 Bad Gateway', 'The proxy reached the origin but got a broken/empty reply.'],
+  ['502 Bad Gateway', 'The proxy could not connect to the origin, or it connected and got a broken/empty reply.'],
   ['503 Service Unavailable', 'The proxy has no healthy origin to send to (down/overloaded).'],
   ['504 Gateway Timeout', 'The origin did not answer within the proxy’s read timeout.'],
-  ['524 (Cloudflare)', 'Cloudflare-specific 504: origin connected but silent past ~100 s.'],
+  ['524 (Cloudflare)', 'Cloudflare-specific 504: origin connected but silent past 125 s, the current default (older documents say about 100 s; only Enterprise plans can raise it).'],
 ])}
 <p>All of these come from <strong>the proxy or edge</strong>, describing the origin — not from your application code. Reading the right one tells you whether the origin is broken (502), missing (503) or merely too slow (504/524). Chapter 10 covers them in full; here the point is that the timeout ones (504/524) are a signal to <strong>change the shape of the request</strong>, not to raise a number.</p>
 
@@ -42,7 +42,7 @@ ${kv([
 <li>The client <strong>polls</strong> the status URL (or uses SSE/WebSocket — next chapter) until done, then downloads the result.</li>
 </ol>
 <p>This is Cloudflare's own documented advice for long processes: "implement status polling of large HTTP processes." The request that <em>starts</em> the report is fast and never hits 524; the report itself takes as long as it needs, out of band.</p>
-${cauNoi('en', { ...API, bai: 'api-10-1-hang-doi', so: '10.1', ten: 'Asynchronous APIs: 202 Accepted, job resources and polling', giong: 'returning 202 and polling for the result of a long job', khac: 'the API course designs the job-resource contract (status URL, states, estimates)', them: 'why you are forced into it here — the edge’s ~100 s timeout (524) that kills any request held open longer' })}
+${cauNoi('en', { ...API, bai: 'api-10-1-hang-doi', so: '10.1', ten: 'Asynchronous APIs: 202 Accepted, job resources and polling', giong: 'returning 202 and polling for the result of a long job', khac: 'the API course designs the job-resource contract (status URL, states, estimates)', them: 'why you are forced into it here — the edge’s 125 s timeout (524) that kills any request held open longer' })}
 
 <h3>Body-size limits</h3>
 <p>The edge also caps how big a request body may be. The lab uses <code>client_max_body_size 1m</code>; push 2 MB through it:</p>
@@ -78,7 +78,7 @@ ${run('c84-limit', 'head', 1)}
 
 <h3>🗂 Key terms</h3>
 ${kv([
-  ['524', 'Cloudflare timeout: origin connected but silent past ~100 s.'],
+  ['524', 'Cloudflare timeout: origin connected but silent past 125 s (default).'],
   ['504 / 502 / 503', 'Gateway timeout / bad gateway / no healthy origin — from the proxy.'],
   ['202 Accepted', 'Start the job, return now with a status URL; finish in the background.'],
   ['Polling', 'Client repeatedly checks the status URL until the job is done.'],
@@ -88,13 +88,13 @@ ${kv([
 
 <h3>📌 Summary</h3>
 <ul>
-<li>The edge has a <strong>request timeout</strong> (~100 s on Cloudflare → <code>524</code>; the lab shows <code>504</code> at 1 s) — long requests are doomed.</li>
+<li>The edge has a <strong>request timeout</strong> (125 s by default on Cloudflare → <code>524</code>; the lab shows <code>504</code> at 1 s) — long requests are doomed.</li>
 <li><code>502/503/504</code> come from the proxy about the origin (broken / missing / too slow); <code>524</code> is Cloudflare's.</li>
 <li>Long work ⇒ <code>202</code> + background + poll — never hold the HTTP request open.</li>
 <li>The edge caps body size (<code>413</code>); big uploads ⇒ a <strong>presigned URL</strong> straight to R2/S3.</li>
 <li>The edge is for many <strong>short</strong> requests; route long/huge/streaming work <em>around</em> it, not through it.</li>
 </ul>
-${L('https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/', '📘', 'Cloudflare — Error 524 (timeout)', 'Why 524 happens (~100 s) and the advice to poll long HTTP processes.', 'Open')}
+${L('https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/', '📘', 'Cloudflare — Error 524 (timeout)', 'Why 524 happens (125 s by default) and the advice to poll long HTTP processes.', 'Open')}
 ${L('https://developer.mozilla.org/docs/Web/HTTP/Status/413', '📘', 'MDN — 413 Payload Too Large', 'The body-size status, and how a proxy enforces the cap.', 'Open')}
 ${L('https://developers.cloudflare.com/r2/api/s3/presigned-urls/', '📘', 'Cloudflare R2 — Presigned URLs', 'Upload/download straight to object storage, bypassing your origin.', 'Open')}
 </div>
@@ -111,10 +111,10 @@ ${run('c84-limit', 'curl', 1)}
 
 <h3>502, 503, 504, 524 — đọc đúng cái</h3>
 ${kv([
-  ['502 Bad Gateway', 'Proxy tới được origin nhưng nhận một trả lời hỏng/rỗng.'],
+  ['502 Bad Gateway', 'Proxy không nối được tới origin, hoặc nối được mà nhận trả lời hỏng/rỗng.'],
   ['503 Service Unavailable', 'Proxy không có origin khoẻ nào để gửi tới (sập/quá tải).'],
   ['504 Gateway Timeout', 'Origin không trả lời trong timeout đọc của proxy.'],
-  ['524 (Cloudflare)', '504 riêng của Cloudflare: origin nối được nhưng im quá ~100 giây.'],
+  ['524 (Cloudflare)', '504 riêng của Cloudflare: origin nối được nhưng im quá 125 giây, mức mặc định hiện nay (tài liệu cũ ghi khoảng 100; chỉ gói Enterprise tăng được).'],
 ])}
 <p>Tất cả đến từ <strong>proxy hay biên</strong>, mô tả origin — không từ mã ứng dụng của bạn. Đọc đúng cái cho bạn biết origin hỏng (502), thiếu (503) hay chỉ quá chậm (504/524). Chương 10 nói trọn; ở đây điểm là các mã timeout (504/524) là tín hiệu để <strong>đổi dáng của yêu cầu</strong>, không phải nâng một con số.</p>
 
@@ -126,7 +126,7 @@ ${kv([
 <li>Client <strong>hỏi lại</strong> URL trạng thái (hoặc dùng SSE/WebSocket — chương sau) tới khi xong, rồi tải kết quả.</li>
 </ol>
 <p>Đây là lời khuyên có tài liệu của chính Cloudflare cho tiến trình dài: "hiện thực hỏi-lại trạng thái cho các tiến trình HTTP lớn." Yêu cầu <em>bắt đầu</em> báo cáo thì nhanh và không bao giờ đụng 524; bản thân báo cáo mất bao lâu tuỳ nó, ngoài luồng.</p>
-${cauNoi('vi', { ...API, bai: 'api-10-1-hang-doi', so: '10.1', ten: 'API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại', giong: 'trả 202 và hỏi lại kết quả của một việc dài', khac: 'khoá API thiết kế hợp đồng tài nguyên công việc (URL trạng thái, các trạng thái, ước lượng)', them: 'vì sao ở đây bạn BUỘC phải dùng nó — timeout ~100 giây của biên (524) giết mọi yêu cầu giữ mở lâu hơn' })}
+${cauNoi('vi', { ...API, bai: 'api-10-1-hang-doi', so: '10.1', ten: 'API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại', giong: 'trả 202 và hỏi lại kết quả của một việc dài', khac: 'khoá API thiết kế hợp đồng tài nguyên công việc (URL trạng thái, các trạng thái, ước lượng)', them: 'vì sao ở đây bạn BUỘC phải dùng nó — timeout 125 giây của biên (524) giết mọi yêu cầu giữ mở lâu hơn' })}
 
 <h3>Giới hạn kích thước thân</h3>
 <p>Biên cũng chặn thân yêu cầu to tới đâu. Lab dùng <code>client_max_body_size 1m</code>; đẩy 2 MB qua nó:</p>
@@ -162,7 +162,7 @@ ${run('c84-limit', 'head', 1)}
 
 <h3>🗂 Thuật ngữ trong bài</h3>
 ${kv([
-  ['524', 'Timeout Cloudflare: origin nối được nhưng im quá ~100 giây.'],
+  ['524', 'Timeout Cloudflare: origin nối được nhưng im quá 125 giây (mặc định).'],
   ['504 / 502 / 503', 'Gateway timeout / bad gateway / không có origin khoẻ — từ proxy.'],
   ['202 Accepted', 'Bắt đầu việc, trả về ngay với một URL trạng thái; làm xong ở nền.'],
   ['Polling (hỏi lại)', 'Client kiểm URL trạng thái lặp lại tới khi việc xong.'],
@@ -172,13 +172,13 @@ ${kv([
 
 <h3>📌 Tóm tắt</h3>
 <ul>
-<li>Biên có một <strong>timeout yêu cầu</strong> (~100 giây trên Cloudflare → <code>524</code>; lab hiện <code>504</code> ở 1 giây) — yêu cầu dài chết.</li>
+<li>Biên có một <strong>timeout yêu cầu</strong> (mặc định 125 giây trên Cloudflare → <code>524</code>; lab hiện <code>504</code> ở 1 giây) — yêu cầu dài chết.</li>
 <li><code>502/503/504</code> đến từ proxy về origin (hỏng / thiếu / quá chậm); <code>524</code> là của Cloudflare.</li>
 <li>Việc dài ⇒ <code>202</code> + chạy nền + hỏi lại — không bao giờ giữ yêu cầu HTTP mở.</li>
 <li>Biên chặn kích thước thân (<code>413</code>); upload lớn ⇒ một <strong>presigned URL</strong> thẳng tới R2/S3.</li>
 <li>Biên dành cho nhiều yêu cầu <strong>ngắn</strong>; đưa việc dài/khổng lồ/phát dòng đi <em>vòng</em> qua nó, không xuyên qua.</li>
 </ul>
-${L('https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/', '📘', 'Cloudflare — Lỗi 524 (timeout)', 'Vì sao 524 xảy ra (~100 giây) và lời khuyên hỏi-lại cho tiến trình HTTP dài.', 'Mở')}
+${L('https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/error-524/', '📘', 'Cloudflare — Lỗi 524 (timeout)', 'Vì sao 524 xảy ra (mặc định 125 giây) và lời khuyên hỏi-lại cho tiến trình HTTP dài.', 'Mở')}
 ${L('https://developer.mozilla.org/docs/Web/HTTP/Status/413', '📘', 'MDN — 413 Payload Too Large', 'Mã kích thước thân, và cách một proxy thi hành trần.', 'Mở')}
 ${L('https://developers.cloudflare.com/r2/api/s3/presigned-urls/', '📘', 'Cloudflare R2 — Presigned URL', 'Upload/download thẳng tới kho đối tượng, đi vòng qua origin.', 'Mở')}
 </div>

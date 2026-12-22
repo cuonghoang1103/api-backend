@@ -118,7 +118,7 @@ export default {
 </ol>
 
 <h3>💼 On the job</h3>
-<p>In an outsourcing project the token is often issued by the client's identity server (Keycloak, Azure AD, Cognito), not by your Nest app. Then you verify with their <em>public</em> key (RS256, fetched from a JWKS URL) and never hold a signing secret at all — the guard code stays the same, only <code>verifyOptions</code> change. Ask on day one: "who issues tokens, which algorithm, which audience is ours?"</p>
+<p>In an outsourcing project the token is often issued by the client's identity server (Keycloak, Microsoft Entra ID, Cognito), not by your Nest app. Then you verify with their <em>public</em> key (RS256, fetched from a JWKS URL) and never hold a signing secret at all — the guard code stays the same, only <code>verifyOptions</code> change. Ask on day one: "who issues tokens, which algorithm, which audience is ours?"</p>
 
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
@@ -216,7 +216,7 @@ ${NGUON}
 </ol>
 
 <h3>💼 Tình huống đi làm</h3>
-<p>Ở dự án outsourcing, token thường do máy chủ định danh của khách hàng cấp (Keycloak, Azure AD, Cognito), không phải ứng dụng Nest của bạn. Khi đó bạn kiểm bằng khoá <em>công khai</em> của họ (RS256, lấy từ một URL JWKS) và không hề giữ khoá ký nào — mã guard giữ nguyên, chỉ <code>verifyOptions</code> đổi. Hỏi ngay ngày đầu: "ai cấp token, thuật toán gì, audience của mình là gì?"</p>
+<p>Ở dự án outsourcing, token thường do máy chủ định danh của khách hàng cấp (Keycloak, Microsoft Entra ID, Cognito), không phải ứng dụng Nest của bạn. Khi đó bạn kiểm bằng khoá <em>công khai</em> của họ (RS256, lấy từ một URL JWKS) và không hề giữ khoá ký nào — mã guard giữ nguyên, chỉ <code>verifyOptions</code> đổi. Hỏi ngay ngày đầu: "ai cấp token, thuật toán gì, audience của mình là gì?"</p>
 
 <h3>🗂 Thuật ngữ</h3>
 <div class="kv-grid">

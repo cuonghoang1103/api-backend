@@ -86,7 +86,7 @@ export const dbd = {
   attachNeedIssue: 'Enter the issue number first',
   attached: '{file} attached to issue #{n}',
   attachFailed: 'Could not attach the file',
-  about_sqlserver: 'T-SQL for SQL Server 2016+ (SSMS, Azure Data Studio, sqlcmd -I). NVARCHAR + N\'…\' for Vietnamese; the file is saved with a BOM so SSMS reads accents correctly.',
+  about_sqlserver: 'T-SQL for SQL Server 2016+ (SSMS, VS Code mssql, sqlcmd -I). NVARCHAR + N\'…\' for Vietnamese; the file is saved with a BOM so SSMS reads accents correctly.',
   about_postgres: 'PostgreSQL 13+: IDENTITY columns, NUMERIC for money, BOOLEAN, partial indexes for filtered UNIQUE, COMMENT ON. Run with psql -f.',
   about_mysql: 'MySQL 8.0.16+ / 8.4 (InnoDB, utf8mb4). CHECK constraints are enforced; filtered unique indexes become functional UNIQUE indexes.',
   about_sqlite: 'SQLite 3.x: INTEGER PRIMARY KEY AUTOINCREMENT, partial indexes, GLOB patterns. Turn PRAGMA foreign_keys on in every connection.',

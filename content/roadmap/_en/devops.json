@@ -547,7 +547,7 @@
  },
  "CI/CD › Jenkins nâng cao": {
   "ten": "Advanced Jenkins",
-  "moTa": "Go deep on Jenkins: Jenkinsfile scripted and declarative syntax, distributed builds with agents, shared libraries, the Blue Ocean UI, and pipeline as code. Jenkins is flexible but needs careful configuration to run well."
+  "moTa": "Go deep on Jenkins: Jenkinsfile scripted and declarative syntax, distributed builds with agents, shared libraries, the Pipeline Graph View plugin (it replaces the deprecated Blue Ocean UI), and pipeline as code. Jenkins is flexible but needs careful configuration to run well."
  },
  "CI/CD › CircleCI nâng cao": {
   "ten": "Advanced CircleCI",
@@ -719,7 +719,7 @@
  },
  "Container Orchestration › Azure Kubernetes Service (AKS)": {
   "ten": "Azure Kubernetes Service (AKS)",
-  "moTa": "AKS is Azure's managed Kubernetes service, integrated well with Azure AD, Azure Monitor, and Azure Policy for enterprise workloads."
+  "moTa": "AKS is Azure's managed Kubernetes service, integrated well with Microsoft Entra ID (formerly Azure AD), Azure Monitor, and Azure Policy for enterprise workloads."
  },
  "Container Orchestration › AWS ECS / Fargate": {
   "ten": "AWS ECS / Fargate",
@@ -875,7 +875,7 @@
  },
  "Tiếp tục học › Khám phá chuyên sâu DevOps": {
   "ten": "Going Deeper in DevOps",
-  "moTa": "DevOps is a broad field that keeps changing. Follow the CNCF Landscape, read cloud vendors' blogs, join communities on Reddit and GitHub, and practice in labs on platforms such as KillerCoda and Play with Docker to reinforce what you know."
+  "moTa": "DevOps is a broad field that keeps changing. Follow the CNCF Landscape, read cloud vendors' blogs, join communities on Reddit and GitHub, and practice in labs on platforms such as KillerCoda and GitHub Codespaces to reinforce what you know."
  },
  "Tiếp tục học › Phương pháp tiếp cận công cụ mới": {
   "ten": "How to Approach New Tools",

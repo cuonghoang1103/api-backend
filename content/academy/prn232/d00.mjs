@@ -535,7 +535,7 @@ curl -k https://localhost:&lt;https-port&gt;/api/ping</code></pre>
 <ol>
   <li>On your machine, verify your installed SDKs with <code>dotnet --list-sdks</code> (confirm an <code>8.0.x</code> SDK is present).</li>
   <li>Create <code>FirstGymApi</code> using Visual Studio 2022 (<em>ASP.NET Core Web API</em>, .NET 8, <em>Use controllers</em>) or <code>dotnet new webapi --use-controllers -n FirstGymApi</code>.</li>
-  <li>Add <code>Controllers/PingController.cs</code> and the <code>ConnectionStrings:MyCnn</code> block in <code>appsettings.json</code> (use <code>Server=localhost,1433</code> if running SQL Server in Docker on macOS), and verify your SQL Server login in SSMS or Azure Data Studio.</li>
+  <li>Add <code>Controllers/PingController.cs</code> and the <code>ConnectionStrings:MyCnn</code> block in <code>appsettings.json</code> (use <code>Server=localhost,1433</code> if running SQL Server in Docker on macOS), and verify your SQL Server login in SSMS (Windows) or VS Code with the "SQL Server (mssql)" extension (macOS, Linux).</li>
   <li>Start the app, read the real port from <code>Now listening on</code> (or <code>Properties/launchSettings.json</code>), call <code>GET /api/ping</code> via Swagger UI, <code>smoke-test.http</code>, or <code>curl http://localhost:&lt;http-port&gt;/api/ping</code>, and confirm you receive HTTP <code>200 OK</code> with JSON.</li>
   <li>Pick one of the 6 suggested term project topics (or draft your own 3–4 table schema with 1-to-many foreign keys) and note down the 4 tables and one <code>COUNT</code> + one <code>SUM</code> statistic you want to build.</li>
 </ol>
@@ -1130,7 +1130,7 @@ curl -k https://localhost:&lt;https-port&gt;/api/ping</code></pre>
 <ol>
   <li>Mở Terminal/PowerShell trên máy bạn và gõ <code>dotnet --list-sdks</code> để kiểm tra đã cài bản SDK <code>8.0.x</code> hay chưa.</li>
   <li>Tạo project <code>FirstGymApi</code> bằng Visual Studio 2022 (chọn <em>ASP.NET Core Web API</em>, .NET 8, tích <em>Use controllers</em>) hoặc chạy lệnh <code>dotnet new webapi --use-controllers -n FirstGymApi</code>.</li>
-  <li>Thêm tệp <code>Controllers/PingController.cs</code> và khối <code>ConnectionStrings:MyCnn</code> vào <code>appsettings.json</code> (trên macOS dùng Docker thì ghi <code>Server=localhost,1433</code>), rồi thử đăng nhập SQL Server bằng SSMS hoặc Azure Data Studio.</li>
+  <li>Thêm tệp <code>Controllers/PingController.cs</code> và khối <code>ConnectionStrings:MyCnn</code> vào <code>appsettings.json</code> (trên macOS dùng Docker thì ghi <code>Server=localhost,1433</code>), rồi thử đăng nhập SQL Server bằng SSMS (Windows) hoặc VS Code với tiện ích "SQL Server (mssql)" (macOS, Linux).</li>
   <li>Chạy ứng dụng, lấy đúng cổng thật từ dòng <code>Now listening on</code> (hoặc <code>Properties/launchSettings.json</code>), gọi <code>GET /api/ping</code> bằng Swagger UI, tệp <code>smoke-test.http</code> hoặc <code>curl http://localhost:&lt;http-port&gt;/api/ping</code> và kiểm tra phản hồi trả về HTTP <code>200 OK</code> kèm JSON.</li>
   <li>Chọn một trong 6 đề tài dự án xuyên suốt ở trên (hoặc tự phác thảo sơ đồ 3–4 bảng có quan hệ 1-n của riêng bạn), ghi lại tên 4 bảng cùng một thống kê <code>COUNT</code> và một thống kê <code>SUM</code> bạn dự định làm.</li>
 </ol>

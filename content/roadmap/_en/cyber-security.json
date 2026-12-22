@@ -1215,7 +1215,7 @@
  },
  "Vận hành An ninh (SecOps) › Microsoft Azure": {
   "ten": "Microsoft Azure",
-  "moTa": "Azure integrates deeply with Active Directory, Microsoft 365, and enterprise services. Understanding Azure AD, RBAC, network security groups, and Defender for Cloud is the basis for securing hybrid enterprise environments."
+  "moTa": "Azure integrates deeply with Active Directory, Microsoft 365, and enterprise services. Understanding Microsoft Entra ID (formerly Azure AD), RBAC, network security groups, and Defender for Cloud is the basis for securing hybrid enterprise environments."
  },
  "Vận hành An ninh (SecOps) › Runbook — Quy trình vận hành có kịch bản": {
   "ten": "Runbooks: Scripted Operating Procedures",

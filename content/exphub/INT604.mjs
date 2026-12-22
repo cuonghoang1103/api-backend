@@ -78,11 +78,11 @@ docker stop helpdesk-db && docker rm helpdesk-db`,
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 
-<h3>🅑 IntelliJ IDEA Community — IDE cho backend</h3>
-<p>Bản Community miễn phí là đủ. Nó hiểu Maven, Spring, Lombok và có debugger tốt — rất hữu ích khi bạn muốn đặt breakpoint và quan sát race condition ở Mục 4.</p>
+<h3>🅑 IntelliJ IDEA — IDE cho backend</h3>
+<p>Từ bản 2025.3 chỉ còn một bản tải; phần lõi miễn phí (bản Community cũ) là đủ. Nó hiểu Maven, Spring, Lombok và có debugger tốt — rất hữu ích khi bạn muốn đặt breakpoint và quan sát race condition ở Mục 4.</p>
 <a class="link-card dl" href="https://www.jetbrains.com/idea/download/" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
-  <span class="lc-body"><span class="lc-title">Tải IntelliJ IDEA (Community)</span><span class="lc-sub">jetbrains.com — kéo xuống mục "Community Edition" (miễn phí).</span></span>
+  <span class="lc-body"><span class="lc-title">Tải IntelliJ IDEA</span><span class="lc-sub">jetbrains.com — một bản tải duy nhất, dùng phần lõi miễn phí.</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 

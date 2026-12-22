@@ -518,7 +518,7 @@ ${slide('dk-14', 9, 'Tám dịch vụ, tám lệnh — mỗi cái ăn bao nhiêu
 docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=matkhau -e MYSQL_DATABASE=phongkham -p 127.0.0.1:3306:3306 -v mysqldata:/var/lib/mysql mysql:8.0
 docker run -d --name mongo -e MONGO_INITDB_ROOT_USERNAME=root -e MONGO_INITDB_ROOT_PASSWORD=matkhau -p 127.0.0.1:27017:27017 -v mongodata:/data/db mongo:7
 docker run -d --name redis -p 127.0.0.1:6379:6379 redis:7-alpine redis-server --appendonly yes
-docker run -d --name minio -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=matkhau123 -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 -v minio:/data quay.io/minio/minio server /data --console-address :9001
+docker run -d --name minio -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=matkhau123 -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 -v minio:/data cgr.dev/chainguard/minio server /data --console-address :9001
 docker run -d --name mail  -p 127.0.0.1:8025:8025 -p 127.0.0.1:1025:1025 axllent/mailpit:v1.31
 docker run -d --name rabbit --hostname rabbit -p 127.0.0.1:15672:15672 rabbitmq:4.3-management-alpine
 docker run -d --name adminer -p 127.0.0.1:8080:8080 adminer:6.1.0</code></pre>
@@ -529,7 +529,7 @@ docker run -d --name adminer -p 127.0.0.1:8080:8080 adminer:6.1.0</code></pre>
 <tr><td>MySQL</td><td><code>mysql:8.0</code></td><td>368 MiB</td><td>8 s</td><td><code>mysql -uroot -p… -h127.0.0.1 -e "select 1"</code></td></tr>
 <tr><td>MongoDB</td><td><code>mongo:7</code></td><td>87 MiB</td><td>6 s</td><td><code>mongosh --eval "db.runCommand({ping:1}).ok"</code></td></tr>
 <tr><td>Redis</td><td><code>redis:7-alpine</code></td><td>5 MiB</td><td>~1 s</td><td><code>redis-cli ping</code> → <code>PONG</code></td></tr>
-<tr><td>MinIO (S3)</td><td><code>quay.io/minio/minio</code></td><td>167 MiB</td><td>~3 s</td><td><code>curl …:9000/minio/health/live</code> → 200</td></tr>
+<tr><td>MinIO (S3)</td><td><code>cgr.dev/chainguard/minio</code></td><td>167 MiB (measured in 09/2026 with the old <code>quay.io</code> image)</td><td>~3 s</td><td><code>curl …:9000/minio/health/live</code> → 200</td></tr>
 <tr><td>Mailpit</td><td><code>axllent/mailpit:v1.31</code></td><td>20 MiB</td><td>~1 s</td><td>has its own healthcheck: <code>(healthy)</code> in <code>docker ps</code></td></tr>
 <tr><td>RabbitMQ</td><td><code>rabbitmq:4.3-management-alpine</code></td><td>103 MiB</td><td>2.6 s (from its log)</td><td><code>rabbitmq-diagnostics -q ping</code></td></tr>
 <tr><td>Adminer</td><td><code>adminer:6.1.0</code></td><td>53 MiB</td><td>~1 s</td><td>open the page: <code>&lt;title&gt;Login - Adminer&lt;/title&gt;</code></td></tr>
@@ -642,12 +642,12 @@ r ls s3:anh-benh-nhan</code></pre>
 
 <h3>An image can disappear: MinIO, 2025–2026</h3>
 ${slide('dk-14', 14, 'Ảnh của bên thứ ba có thể biến mất: chuyện MinIO')}
-<p>Notice that the MinIO command above uses <code>quay.io/minio/minio</code>, not the <code>minio/minio</code> every tutorial shows. On 24 September 2026, on the course Mac:</p>
+<p>Notice that the MinIO command above uses <code>cgr.dev/chainguard/minio</code>, an image built from the MinIO source by Chainguard, not the <code>minio/minio</code> every tutorial shows. On 24 September 2026, on the course Mac:</p>
 <pre><code class="language-bash">docker pull minio/minio:latest
 docker logs minio | grep Version</code></pre>
 <div class="out">Error response from daemon: pull access denied for minio/minio, repository does not exist or may require 'docker login'
 Version: RELEASE.2025-09-07T16-13-09Z (go1.24.6 linux/arm64)</div>
-<p>What happened, as far as can be checked today: MinIO stopped publishing prebuilt binaries and images for the community edition — its README now says the community edition "is now distributed as source code only" and that the legacy binaries "will not receive updates"; the GitHub repository was archived on 25 April 2026; the <code>minio/minio</code> repository is no longer pullable from Docker Hub; the copy on <code>quay.io</code> still exists, with the last release from September 2025 plus a few hotfix tags. Chapter 3 told a similar story about Bitnami in 2025. The pattern is the same: an image name belongs to somebody, and they can change the rules.</p>
+<p>What happened, as far as can be checked today: MinIO stopped publishing prebuilt binaries and images for the community edition — its README now says the community edition "is now distributed as source code only" and that the legacy binaries "will not receive updates"; the GitHub repository was archived on 25 April 2026; the <code>minio/minio</code> repository is no longer pullable from Docker Hub; the copy on <code>quay.io</code> still existed that day, with the last release from September 2025 plus a few hotfix tags. The story did not stop there: by 13 November 2026 <code>docker pull quay.io/minio/minio</code> answered <code>401 Unauthorized</code> too, even for a pinned tag (still so on 23 December), so the first version of this lesson, which used that copy, broke within two months. The command now uses <code>cgr.dev/chainguard/minio</code>, run for real on 23 December 2026: <code>/minio/health/live</code> returned 200 and so did the console on port 9001. (The video, recorded that November, switches to RustFS, another server that speaks the same S3 API.) Chapter 3 told a similar story about Bitnami in 2025. The pattern is the same: an image name belongs to somebody, and they can change the rules.</p>
 <ul>
 <li><strong>Pin tags</strong>, so you know exactly which version you depend on and can find it again.</li>
 <li><strong>Prefer Docker Official Images</strong> (<code>postgres</code>, <code>redis</code>, <code>mysql</code>, <code>mongo</code>, <code>rabbitmq</code>, <code>adminer</code>, <code>caddy</code>…) for common infrastructure: they are maintained in the open and do not depend on one company's business model.</li>
@@ -765,7 +765,7 @@ ${slide('dk-14', 9, 'Tám dịch vụ, tám lệnh — mỗi cái ăn bao nhiêu
 docker run -d --name mysql -e MYSQL_ROOT_PASSWORD=matkhau -e MYSQL_DATABASE=phongkham -p 127.0.0.1:3306:3306 -v mysqldata:/var/lib/mysql mysql:8.0
 docker run -d --name mongo -e MONGO_INITDB_ROOT_USERNAME=root -e MONGO_INITDB_ROOT_PASSWORD=matkhau -p 127.0.0.1:27017:27017 -v mongodata:/data/db mongo:7
 docker run -d --name redis -p 127.0.0.1:6379:6379 redis:7-alpine redis-server --appendonly yes
-docker run -d --name minio -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=matkhau123 -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 -v minio:/data quay.io/minio/minio server /data --console-address :9001
+docker run -d --name minio -e MINIO_ROOT_USER=admin -e MINIO_ROOT_PASSWORD=matkhau123 -p 127.0.0.1:9000:9000 -p 127.0.0.1:9001:9001 -v minio:/data cgr.dev/chainguard/minio server /data --console-address :9001
 docker run -d --name mail  -p 127.0.0.1:8025:8025 -p 127.0.0.1:1025:1025 axllent/mailpit:v1.31
 docker run -d --name rabbit --hostname rabbit -p 127.0.0.1:15672:15672 rabbitmq:4.3-management-alpine
 docker run -d --name adminer -p 127.0.0.1:8080:8080 adminer:6.1.0</code></pre>
@@ -776,7 +776,7 @@ docker run -d --name adminer -p 127.0.0.1:8080:8080 adminer:6.1.0</code></pre>
 <tr><td>MySQL</td><td><code>mysql:8.0</code></td><td>368 MiB</td><td>8 giây</td><td><code>mysql -uroot -p… -h127.0.0.1 -e "select 1"</code></td></tr>
 <tr><td>MongoDB</td><td><code>mongo:7</code></td><td>87 MiB</td><td>6 giây</td><td><code>mongosh --eval "db.runCommand({ping:1}).ok"</code></td></tr>
 <tr><td>Redis</td><td><code>redis:7-alpine</code></td><td>5 MiB</td><td>~1 giây</td><td><code>redis-cli ping</code> → <code>PONG</code></td></tr>
-<tr><td>MinIO (S3)</td><td><code>quay.io/minio/minio</code></td><td>167 MiB</td><td>~3 giây</td><td><code>curl …:9000/minio/health/live</code> → 200</td></tr>
+<tr><td>MinIO (S3)</td><td><code>cgr.dev/chainguard/minio</code></td><td>167 MiB (đo 09/2026 với ảnh cũ trên <code>quay.io</code>)</td><td>~3 giây</td><td><code>curl …:9000/minio/health/live</code> → 200</td></tr>
 <tr><td>Mailpit</td><td><code>axllent/mailpit:v1.31</code></td><td>20 MiB</td><td>~1 giây</td><td>có sẵn healthcheck: <code>(healthy)</code> trong <code>docker ps</code></td></tr>
 <tr><td>RabbitMQ</td><td><code>rabbitmq:4.3-management-alpine</code></td><td>103 MiB</td><td>2,6 giây (theo log của nó)</td><td><code>rabbitmq-diagnostics -q ping</code></td></tr>
 <tr><td>Adminer</td><td><code>adminer:6.1.0</code></td><td>53 MiB</td><td>~1 giây</td><td>mở trang: <code>&lt;title&gt;Login - Adminer&lt;/title&gt;</code></td></tr>
@@ -889,12 +889,12 @@ r ls s3:anh-benh-nhan</code></pre>
 
 <h3>Một ảnh có thể biến mất: chuyện MinIO 2025–2026</h3>
 ${slide('dk-14', 14, 'Ảnh của bên thứ ba có thể biến mất: chuyện MinIO')}
-<p>Để ý lệnh MinIO ở trên dùng <code>quay.io/minio/minio</code>, không phải <code>minio/minio</code> mà mọi bài hướng dẫn vẫn in. Ngày 24/09/2026, trên máy Mac của khoá:</p>
+<p>Để ý lệnh MinIO ở trên dùng <code>cgr.dev/chainguard/minio</code>, ảnh do Chainguard dựng từ mã nguồn MinIO, không phải <code>minio/minio</code> mà mọi bài hướng dẫn vẫn in. Ngày 24/09/2026, trên máy Mac của khoá:</p>
 <pre><code class="language-bash">docker pull minio/minio:latest
 docker logs minio | grep Version</code></pre>
 <div class="out">Error response from daemon: pull access denied for minio/minio, repository does not exist or may require 'docker login'
 Version: RELEASE.2025-09-07T16-13-09Z (go1.24.6 linux/arm64)</div>
-<p>Chuyện gì đã xảy ra, trong phạm vi kiểm được hôm nay: MinIO ngừng phát hành bản dựng sẵn (binary và ảnh) cho bản cộng đồng — README của họ giờ ghi bản cộng đồng "is now distributed as source code only" (chỉ còn phát hành dạng mã nguồn) và các bản cũ "will not receive updates" (không còn được cập nhật); kho GitHub bị lưu trữ (archived) ngày 25/04/2026; kho <code>minio/minio</code> trên Docker Hub không kéo được nữa; bản trên <code>quay.io</code> vẫn còn, với bản phát hành cuối từ tháng 9/2025 cộng vài tag vá lỗi. Chương 3 đã kể một chuyện tương tự với Bitnami năm 2025. Khuôn mẫu giống hệt: một tên ảnh thuộc về ai đó, và họ có quyền đổi luật chơi.</p>
+<p>Chuyện gì đã xảy ra, trong phạm vi kiểm được hôm nay: MinIO ngừng phát hành bản dựng sẵn (binary và ảnh) cho bản cộng đồng — README của họ giờ ghi bản cộng đồng "is now distributed as source code only" (chỉ còn phát hành dạng mã nguồn) và các bản cũ "will not receive updates" (không còn được cập nhật); kho GitHub bị lưu trữ (archived) ngày 25/04/2026; kho <code>minio/minio</code> trên Docker Hub không kéo được nữa; bản trên <code>quay.io</code> hôm đó vẫn còn, với bản phát hành cuối từ tháng 9/2025 cộng vài tag vá lỗi. Chuyện chưa dừng ở đó: tới 13/11/2026, <code>docker pull quay.io/minio/minio</code> cũng trả <code>401 Unauthorized</code>, kể cả với tag đã ghim (23/12 đo lại vẫn vậy), nên bản đầu của bài này, vốn dùng bản sao ấy, hỏng chưa đầy hai tháng sau. Lệnh trong bài nay dùng <code>cgr.dev/chainguard/minio</code>, đã chạy thật ngày 23/12/2026: <code>/minio/health/live</code> trả 200, trang quản trị ở cổng 9001 cũng vậy. (Video quay hồi tháng 11 đổi sang RustFS, một máy chủ khác cũng nói S3 API.) Chương 3 đã kể một chuyện tương tự với Bitnami năm 2025. Khuôn mẫu giống hệt: một tên ảnh thuộc về ai đó, và họ có quyền đổi luật chơi.</p>
 <ul>
 <li><strong>Ghim tag</strong>, để biết chính xác mình phụ thuộc vào phiên bản nào và còn tìm lại được nó.</li>
 <li><strong>Ưu tiên Docker Official Image</strong> (ảnh chính thức: <code>postgres</code>, <code>redis</code>, <code>mysql</code>, <code>mongo</code>, <code>rabbitmq</code>, <code>adminer</code>, <code>caddy</code>…) cho hạ tầng phổ biến: chúng được duy trì công khai và không phụ thuộc mô hình kinh doanh của một công ty.</li>
@@ -2057,7 +2057,7 @@ ${slide('dk-14', 28, 'Bảng tra nhanh Chương 14')}
               'The name needs the docker.io/library/ prefix for third-party images since Compose v5|||Từ Compose v5, ảnh của bên thứ ba phải có tiền tố docker.io/library/ trong tên',
             ],
             correctIndex: 1, points: 1,
-            explanation: 'EN: Measured on 24/09/2026: minio/minio can no longer be pulled from Docker Hub; the community edition is source-only, the GitHub repo was archived on 25/04/2026, and quay.io/minio/minio still has frozen 2025 releases. A rate limit gives a different error ("toomanyrequests"), a wrong architecture gives "no matching manifest", and library/ is only for Official Images.|||VI: Đo ngày 24/09/2026: minio/minio không còn kéo được từ Docker Hub; bản cộng đồng chỉ còn mã nguồn, kho GitHub bị lưu trữ ngày 25/04/2026, còn quay.io/minio/minio vẫn giữ các bản 2025 đã đóng băng. Giới hạn tốc độ cho ra lỗi khác ("toomanyrequests"), sai kiến trúc cho ra "no matching manifest", còn library/ chỉ dành cho ảnh chính thức.',
+            explanation: 'EN: Measured on 24/09/2026: minio/minio can no longer be pulled from Docker Hub; the community edition is source-only, the GitHub repo was archived on 25/04/2026, and since 11/2026 quay.io/minio/minio refuses anonymous pulls as well (401); cgr.dev/chainguard/minio works. A rate limit gives a different error ("toomanyrequests"), a wrong architecture gives "no matching manifest", and library/ is only for Official Images.|||VI: Đo ngày 24/09/2026: minio/minio không còn kéo được từ Docker Hub; bản cộng đồng chỉ còn mã nguồn, kho GitHub bị lưu trữ ngày 25/04/2026, và từ 11/2026 quay.io/minio/minio cũng từ chối kéo ẩn danh (401); cgr.dev/chainguard/minio thì dùng được. Giới hạn tốc độ cho ra lỗi khác ("toomanyrequests"), sai kiến trúc cho ra "no matching manifest", còn library/ chỉ dành cho ảnh chính thức.',
           },
           {
             question: 'Caddy with "tls internal" logs "certificate installed properly in linux trusts" and "certificate obtained successfully", yet "curl https://vault.localhost:18140/" on your Mac fails with error 60 and the browser shows a warning. Why?|||Caddy với "tls internal" ghi log "certificate installed properly in linux trusts" và "certificate obtained successfully", thế mà "curl https://vault.localhost:18140/" trên Mac vẫn lỗi 60 và trình duyệt hiện cảnh báo. Vì sao?',

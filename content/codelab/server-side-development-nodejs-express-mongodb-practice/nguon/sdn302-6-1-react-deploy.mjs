@@ -14,7 +14,7 @@ const E1 = cs({
     q('d2', ['What does the 12-factor config rule say?', 'Luật cấu hình 12-factor nói gì?'],
       ['The same code runs everywhere; only environment variables differ between local and production', 'Each environment needs its own branch of the code', 'Config files must be committed so the host can read them', 'Ports and URLs should be hard-coded for speed'],
       ['Local Mongo vs Atlas, dev secret vs prod secret: the code reads <code>process.env</code> and never changes.', 'Mongo cục bộ vs Atlas, secret dev vs secret prod: mã đọc <code>process.env</code> và không bao giờ đổi.']),
-    q('d3', ['When does a BaaS (Firebase, Supabase, Atlas App Services) make sense?', 'Khi nào BaaS (Firebase, Supabase, Atlas App Services) hợp lý?'],
+    q('d3', ['When does a BaaS (Firebase, Supabase) make sense?', 'Khi nào BaaS (Firebase, Supabase) hợp lý?'],
       ['A small app where speed matters more than control: ready-made auth, database and storage, no server to build', 'Whenever you need custom business rules that must run on your own server', 'Only for apps without users', 'Never — BaaS cannot do authentication'],
       ['BaaS handles secure client–server communication for you; the trade-off is control (rules live in the vendor\'s console).', 'BaaS lo giao tiếp client–server an toàn cho bạn; cái giá là quyền kiểm soát (luật nằm trong console của nhà cung cấp).']),
     qn('d4', ['The React app on <code>https://myapp.vercel.app</code> calls the API on Render. What must be configured? (choose all)', 'App React ở <code>https://myapp.vercel.app</code> gọi API trên Render. Phải cấu hình gì? (chọn hết)'],

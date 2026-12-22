@@ -847,7 +847,7 @@ javac 21.0.9</code></pre>
 <li>New projects: <strong>File → New Project → Java with Ant → Java Application</strong> — the same project type as the lab's NetBeans 8.2, so a project opens in both.</li>
 </ol>
 <p><strong>In the lab: NetBeans 8.2 or later on JDK 8.</strong> The menus are the same (lesson 1.C walks through NetBeans 8.0.2 screenshots). NetBeans 8.2 itself only runs well on JDK 8 — which is one reason the lab still has it.</p>
-<div class="callout">🧭 <strong>Go further — IntelliJ IDEA</strong>: many companies (and many Spring Boot tutorials) use IntelliJ IDEA Community Edition. It works for PRO192 too (File → Project Structure → SDK: 1.8, Language level: 8), but practise the PE in NetBeans — that is what the exam PC has.</div>`,
+<div class="callout">🧭 <strong>Go further — IntelliJ IDEA</strong>: many companies (and many Spring Boot tutorials) use IntelliJ IDEA. Since version 2025.3 there is one download; its free core, the former Community Edition, is enough. It works for PRO192 too (File → Project Structure → SDK: 1.8, Language level: 8), but practise the PE in NetBeans — that is what the exam PC has.</div>`,
     `<h2>4. NetBeans — ở nhà và ở phòng lab</h2>
 <p><strong>Ở nhà: NetBeans 31</strong> (ra ngày 10/08/2026; chạy trên JDK 21, 25 hoặc 26). Từ netbeans.apache.org → Download, chọn một bộ cài cho Windows hoặc macOS (do Codelerity hoặc Friends of Apache NetBeans phát hành; có bản kèm sẵn Temurin JDK), hoặc bản zip độc lập nền tảng. Rồi dạy nó biết JDK 8 một lần:</p>
 <ol>
@@ -856,7 +856,7 @@ javac 21.0.9</code></pre>
 <li>Project mới: <strong>File → New Project → Java with Ant → Java Application</strong> — cùng loại project với NetBeans 8.2 của phòng lab, nên project mở được ở cả hai nơi.</li>
 </ol>
 <p><strong>Ở phòng lab: NetBeans 8.2 trở lên trên JDK 8.</strong> Menu y như nhau (bài 1.C đi qua ảnh chụp NetBeans 8.0.2). Bản thân NetBeans 8.2 chỉ chạy ổn trên JDK 8 — đó là một lý do phòng lab vẫn giữ nó.</p>
-<div class="callout">🧭 <strong>Đi tiếp — IntelliJ IDEA</strong>: nhiều công ty (và nhiều hướng dẫn Spring Boot) dùng IntelliJ IDEA Community Edition. Nó dùng cho PRO192 cũng được (File → Project Structure → SDK: 1.8, Language level: 8), nhưng hãy luyện PE trong NetBeans — máy phòng thi có thứ đó.</div>`),
+<div class="callout">🧭 <strong>Đi tiếp — IntelliJ IDEA</strong>: nhiều công ty (và nhiều hướng dẫn Spring Boot) dùng IntelliJ IDEA. Từ bản 2025.3 chỉ còn một bản tải; phần lõi miễn phí, tức bản Community cũ, là đủ. Nó dùng cho PRO192 cũng được (File → Project Structure → SDK: 1.8, Language level: 8), nhưng hãy luyện PE trong NetBeans — máy phòng thi có thứ đó.</div>`),
     bi(`<h2>5. The version errors you WILL meet — produced for real on JDK 8</h2>
 <p>If your project is set to JDK 21 at home and you take the code to the lab, three things go wrong. Here they are, run on a real JDK 8 so you recognise them in two seconds:</p>
 <pre class="trich"><code class="language-java">public static void main(String[] args) throws Exception {

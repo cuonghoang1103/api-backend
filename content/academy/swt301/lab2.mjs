@@ -1062,7 +1062,7 @@ ${JV(35)}
 <tr><td>1</td><td>Monday: you read the DD of <code>updateStatus</code> and write 9 UTCID columns.</td><td>1 Create PCL · before coding, reviewed by expert + leader</td></tr>
 <tr><td>2</td><td>You insert 3 rows into a test schema and write a <code>main</code>/JUnit class that calls the method.</td><td>2 Prepare · test data + test driver</td></tr>
 <tr><td>3</td><td>While coding you notice the DD has a branch “status = 9” you forgot in the PCL.</td><td>3 Code · add the case to the PCL, re-review with the leader</td></tr>
-<tr><td>4</td><td>SonarLint flags an unclosed <code>ResultSet</code>.</td><td>4 Static testing · fix, look for similar leaks, report evidence</td></tr>
+<tr><td>4</td><td>SonarQube for IDE (formerly SonarLint) flags an unclosed <code>ResultSet</code>.</td><td>4 Static testing · fix, look for similar leaks, report evidence</td></tr>
 <tr><td>5</td><td>UTCID04 fails: the method returns 1 instead of 0.</td><td>5 Dynamic testing · record in the Bug List, debug, re-run related cases</td></tr>
 <tr><td>6</td><td>After the fix you re-run all 10 cases; JaCoCo shows 100 % lines, 95 % branches.</td><td>5 Dynamic · regression done, but C1 &lt; 100 % → add a case</td></tr>
 <tr><td>7</td><td>Coverage 100 %, 0 open bugs, 0 high-priority violations: you send the report.</td><td>6 Evaluation · exit criteria (a)–(d) met, leader judges counts</td></tr>
@@ -1084,7 +1084,7 @@ ${JV(35)}
 <tr><td>1</td><td>Thứ Hai: bạn đọc DD của <code>updateStatus</code> và viết 9 cột UTCID.</td><td>1 Tạo PCL · trước khi code, được chuyên gia + leader review</td></tr>
 <tr><td>2</td><td>Bạn chèn 3 dòng vào schema test và viết một lớp <code>main</code>/JUnit để gọi method.</td><td>2 Chuẩn bị · dữ liệu test + test driver</td></tr>
 <tr><td>3</td><td>Đang code thì thấy DD có nhánh “status = 9” mà PCL quên mất.</td><td>3 Code · thêm ca vào PCL, cho leader review lại</td></tr>
-<tr><td>4</td><td>SonarLint báo một <code>ResultSet</code> không được đóng.</td><td>4 Test tĩnh · sửa, tìm các chỗ rò rỉ tương tự, nộp bằng chứng</td></tr>
+<tr><td>4</td><td>SonarQube for IDE (tên cũ SonarLint) báo một <code>ResultSet</code> không được đóng.</td><td>4 Test tĩnh · sửa, tìm các chỗ rò rỉ tương tự, nộp bằng chứng</td></tr>
 <tr><td>5</td><td>UTCID04 fail: method trả về 1 thay vì 0.</td><td>5 Test động · ghi vào Bug List, debug, chạy lại các ca liên quan</td></tr>
 <tr><td>6</td><td>Sửa xong bạn chạy lại cả 10 ca; JaCoCo báo 100 % dòng, 95 % nhánh.</td><td>5 Test động · đã regression, nhưng C1 &lt; 100 % → thêm ca</td></tr>
 <tr><td>7</td><td>Coverage 100 %, 0 bug mở, 0 vi phạm mức cao: bạn gửi báo cáo.</td><td>6 Đánh giá · đạt exit criteria (a)–(d), leader xét các con số</td></tr>
@@ -3184,7 +3184,7 @@ const L25 = {
 <li><strong>Code coverage tool</strong> — djUnit.</li>
 <li><strong>Static checking tools</strong> — CheckStyle, FindBugs, SonarLint.</li>
 </ul>
-<p class="ghi-chu">Today's equivalents: JaCoCo or IntelliJ coverage, SpotBugs (successor of FindBugs), SonarLint.</p>`,
+<p class="ghi-chu">Today's equivalents: JaCoCo or IntelliJ coverage, SpotBugs (successor of FindBugs), SonarQube for IDE (the new name of SonarLint).</p>`,
         `<p class="y-chinh">🎯 Đầu vào của pha UT: thiết kế, bộ quan điểm của Hitachi, các checklist, coding convention và công cụ.</p>
 <ul>
 <li><strong>Tài liệu detailed design.</strong></li>
@@ -3195,7 +3195,7 @@ const L25 = {
 <li><strong>Công cụ coverage</strong> — djUnit.</li>
 <li><strong>Công cụ kiểm tĩnh</strong> — CheckStyle, FindBugs, SonarLint.</li>
 </ul>
-<p class="ghi-chu">Tương đương ngày nay: JaCoCo hoặc coverage của IntelliJ, SpotBugs (kế thừa FindBugs), SonarLint.</p>`],
+<p class="ghi-chu">Tương đương ngày nay: JaCoCo hoặc coverage của IntelliJ, SpotBugs (kế thừa FindBugs), SonarQube for IDE (tên mới của SonarLint).</p>`],
       [27, 'Unit test flow — output',
         `<p class="y-chinh">🎯 Outputs of the UT phase = the ISTQB “test work products” (LO-1.4.3) for one level.</p>
 <ol class="hai-cot">

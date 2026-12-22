@@ -3411,7 +3411,7 @@ const L_on_ch2 = {
 <ol>
 <li>Copy the three tables below on paper. For each exercise, hide the solution, write the expression, and compute the result table by hand.</li>
 <li>Then compare step by step with the tables here — and read the trap: it is the wrong answer you were about to give.</li>
-<li>Finally type the SQL yourself (SSMS or Azure Data Studio for SQL Server, psql or DBeaver for PostgreSQL) and see the same rows appear.</li>
+<li>Finally type the SQL yourself (SSMS, or VS Code with the "SQL Server (mssql)" extension, for SQL Server, psql or DBeaver for PostgreSQL) and see the same rows appear.</li>
 </ol>
 <p>Exercises 1–5 use the set algebra of lessons 2.A–2.B (school slides "Chapter 2"); 6–8 use the bag and extended operators of lessons 2.C–2.D (school slides "Chapter 5").</p></div>
 <h3>The database used in every exercise (illustrative data)</h3>
@@ -3476,7 +3476,7 @@ SELECT * FROM Enroll;</code></pre>
 <ol>
 <li>Chép ba bảng bên dưới ra giấy. Với mỗi bài, che lời giải, viết biểu thức, và tự tính bảng kết quả bằng tay.</li>
 <li>Rồi so từng bước với các bảng ở đây — và đọc cái bẫy: đó là đáp án sai mà bạn suýt đưa ra.</li>
-<li>Cuối cùng tự gõ câu SQL (SSMS hoặc Azure Data Studio cho SQL Server, psql hoặc DBeaver cho PostgreSQL) và xem đúng các dòng đó hiện ra.</li>
+<li>Cuối cùng tự gõ câu SQL (SSMS, hoặc VS Code với tiện ích "SQL Server (mssql)", cho SQL Server, psql hoặc DBeaver cho PostgreSQL) và xem đúng các dòng đó hiện ra.</li>
 </ol>
 <p>Bài 1–5 dùng đại số trên tập của bài 2.A–2.B (slide "Chapter 2" của trường); bài 6–8 dùng các phép trên túi và phép mở rộng của bài 2.C–2.D (slide "Chapter 5" của trường).</p></div>
 <h3>CSDL dùng cho mọi bài (dữ liệu minh hoạ)</h3>

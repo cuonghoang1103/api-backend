@@ -7,6 +7,27 @@
 
 
 
+### 23/12/2026 — Khoá học — bài còn dạy cài Azure SQL Edge và Azure Data Studio đã ngừng (CONGCUCU2312)
+- **Triệu chứng:** bài cài đặt DBI202 bảo Mac chip Apple chạy `azure-sql-edge`; đề luyện "cài đặt" chấm đúng cho đáp án đó, 49 đề T-SQL in lệnh `docker run … azure-sql-edge`. DBI202 chương 2 và 6, PRJ301, CSI106, PRN232, lộ trình Backend, màn SQL của CT Work khuyên Azure Data Studio.
+- **Nguyên nhân:** Microsoft ngừng SQL Edge 30/09/2025 và Data Studio 28/02/2026; bài soạn từ bản nháp cũ, chỉ `prj301/sec0` cập nhật.
+- **Cách sửa:** đổi sang `mssql/server:2022-latest` kèm Rosetta và `--platform linux/amd64`, công cụ là VS Code + tiện ích mssql. Sửa cả nguồn sinh (`flm-nguon/_repo`, `nguon/_chung.mjs`) rồi sinh lại JSON. Số đo từ máy Edge giữ nguyên, thêm câu "đã ngừng".
+- **Ảnh hưởng:** người học dùng Mac chip Apple. Không đổi câu hỏi đề thi nào.
+- **Bài học:** sửa một công cụ thì tìm tên nó trong cả `content/`, `src/`, `frontend/src` và nguồn sinh, không chỉ bài đang mở.
+
+### 23/12/2026 — Khoá Docker, Next.js — lệnh chạy MinIO trong bài không kéo được ảnh (MINIO2312)
+- **Triệu chứng:** `docker run … quay.io/minio/minio` (Docker 14.2) trả `401 Unauthorized`, `minio/minio` (Next.js 16.4) trả `pull access denied`. Người làm theo dừng ngay lệnh đầu. Bài Docker còn ghi "bản trên quay.io vẫn còn".
+- **Nguyên nhân:** MinIO bỏ ảnh dựng sẵn; quay.io đóng nốt trong tháng 11. Video 14.2 đã phát hiện hôm 13/11 nhưng chữ của bài không được sửa theo.
+- **Cách sửa:** đổi sang `cgr.dev/chainguard/minio`, chạy thật trên máy nhà (live và console đều 200).
+- **Ảnh hưởng:** từ khoảng 13/11 (Docker), từ 24/09 trở về trước (Next.js).
+- **Bài học:** lúc làm video thấy lệnh trong bài hỏng thì sửa bài ngay lượt đó, không chỉ nói trong video.
+
+### 23/12/2026 — Khoá học, lộ trình — dạy công cụ hết vòng đời như còn dùng (CONGCUCU2-2312)
+- **Triệu chứng:** Promtail được khuyên cho máy mới (Observability 2.3, Node.js 15.3, Web Security 9, lộ trình DevOps và Kubernetes); lộ trình cài PostgreSQL bằng chart Bitnami; SDN302 kể Atlas App Services là BaaS đang chạy; bài cài IntelliJ bảo tìm bản "Community" không còn trên trang tải; Kaniko, ingress-nginx, Blue Ocean, Play with Docker, Docker Content Trust không ghi đã ngừng.
+- **Nguyên nhân:** không có đợt rà công cụ theo trang chính thức; tên công cụ nằm rải trong chữ nên không ai thấy lúc hãng đổi.
+- **Cách sửa:** đối chiếu trang của từng hãng rồi đổi sang Grafana Alloy, chart còn bảo trì, một bản tải IntelliJ, BuildKit rootless, Gateway API, cosign. Tên mới của SonarLint, Azure AD, OWASP ZAP ghi kèm tên cũ. Lab còn dùng Promtail thì giữ, thêm ô nhắc.
+- **Ảnh hưởng:** chữ của khoảng 20 khoá. Video chưa sửa, xem `docs/video-cong-cu-cu.md`.
+- **Bài học:** mỗi quý rà lại danh sách công cụ trong `content/bo-cong-cu/cong-cu.json` với trang chính thức.
+
 ### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
 - **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
 - **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.

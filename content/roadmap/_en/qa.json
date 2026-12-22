@@ -615,7 +615,7 @@
  },
  "Security Testing › Vulnerability Scanning": {
   "ten": "Vulnerability Scanning",
-  "moTa": "Vulnerability scanners such as OWASP ZAP, Nessus, and OpenVAS automatically find known CVEs, server misconfigurations, and outdated services. QA uses a scanner to quickly screen the whole application, then manually confirms false positives and assesses real severity."
+  "moTa": "Vulnerability scanners such as ZAP (formerly OWASP ZAP), Nessus, and OpenVAS automatically find known CVEs, server misconfigurations, and outdated services. QA uses a scanner to quickly screen the whole application, then manually confirms false positives and assesses real severity."
  },
  "Security Testing › Secrets Management": {
   "ten": "Secrets Management",

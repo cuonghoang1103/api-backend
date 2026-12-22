@@ -50,7 +50,7 @@ const E2 = cs({
       ['Anyone holding the token can decode the payload.', 'Ai cầm token cũng giải mã được payload.']),
     q('b5', ['CLO7 — What does a BaaS provide?', 'CLO7 — BaaS cung cấp gì?'],
       ['Ready-made auth, database and storage instead of your own server', 'A faster drop-in replacement for the Express framework', 'A React component library for building admin pages', 'A way to run a full MongoDB server inside the browser'],
-      ['Firebase, Supabase, Atlas App Services.', 'Firebase, Supabase, Atlas App Services.']),
+      ['Examples: Firebase, Supabase. Atlas App Services, named on older slides, was shut down on 30 September 2025.', 'Ví dụ: Firebase, Supabase. Atlas App Services trong slide cũ đã đóng từ 30/09/2025.']),
     q('b6', ['CLO8 — Which template output is safe for text typed by users?', 'CLO8 — Đầu ra template nào an toàn cho chữ người dùng gõ?'],
       ['EJS <code>&lt;%= text %&gt;</code> or Handlebars <code>{{text}}</code>', 'EJS <code>&lt;%- text %&gt;</code>', 'Handlebars <code>{{{text}}}</code>', 'String concatenation into res.send'],
       ['The escaping forms; raw forms are for server-made HTML only.', 'Các dạng có thoát; dạng thô chỉ cho HTML do server tạo.']),

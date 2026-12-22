@@ -1,0 +1,1096 @@
+{
+ "_chang": {
+  "1 · Giao tiếp hằng ngày": {
+   "tenNgan": "Giao tiếp hằng ngày"
+  },
+  "2 · Viết trong công việc": {
+   "tenNgan": "Viết trong công việc"
+  },
+  "3 · Họp, trình bày, góp ý": {
+   "tenNgan": "Họp & góp ý"
+  },
+  "4 · Quản lý việc và thời gian": {
+   "tenNgan": "Quản lý việc"
+  },
+  "5 · Tiếng Anh kỹ thuật": {
+   "tenNgan": "Tiếng Anh kỹ thuật"
+  },
+  "6 · Tìm việc và phỏng vấn": {
+   "tenNgan": "Tìm việc & phỏng vấn"
+  }
+ },
+ "1 · Giao tiếp hằng ngày › Báo tiến độ ngắn gọn": {
+  "body": "**Vì sao cần:** Người quản lý lo nhất là im lặng. Ba câu mỗi ngày giúp bạn được tin tưởng.\n\n### Ý chính\n\n- Đã xong gì, đang làm gì, vướng gì\n- Nói kết quả trước, chi tiết sau\n- Trễ thì nói sớm kèm phương án\n\n### Lỗi hay gặp\n\n- \"Em vẫn đang làm ạ\"\n- Kể lại cả ngày thay vì kết quả\n\n### Làm ngay (20 phút)\n\nViết bản cập nhật cho hôm nay trong 60 giây đọc, rồi cắt còn một nửa.\n\n**Đạt khi:** Người không cùng nhóm đọc xong biết bạn cần giúp gì.\n\n### Tự kiểm tra\n\n1. Câu nào bỏ đi vẫn không mất thông tin?\n2. Vướng mắc của bạn cần ai xử lý?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-1-standup",
+    "ten": "6.1 — Standup 10 phút",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-1-standup",
+    "ten": "6.1 — Standup 60 giây: hôm qua, hôm nay, vướng gì",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-3-bao-cao",
+    "ten": "6.3 — Báo cáo tiến độ và rủi ro",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-3-bao-cao-rag-dashboard",
+    "ten": "3.3 — Báo cáo trạng thái kiểu công ty: RAG, % xong theo Req/màn, burndown/velocity/CFD trên CT Work",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 3",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Báo tiến độ trong một phút, có kết quả và vướng mắc rõ."
+  }
+ },
+ "1 · Giao tiếp hằng ngày › Hỏi và nhờ giúp đúng cách": {
+  "body": "**Vì sao cần:** Hỏi quá sớm thì phiền, quá muộn thì trễ cả nhóm. Có một mức ở giữa.\n\n### Ý chính\n\n- Tự thử có thời hạn, ví dụ 30 đến 45 phút\n- Gửi: mục tiêu, đã thử, kết quả, câu hỏi\n- Báo lại khi giải được để người sau đỡ mất công\n\n### Lỗi hay gặp\n\n- Nhắn \"anh ơi\" rồi chờ trả lời\n- Hỏi cùng câu hai lần vì không ghi lại\n\n### Làm ngay (20 phút)\n\nViết một câu hỏi thật theo mẫu bốn dòng và gửi vào kênh chung thay vì nhắn riêng.\n\n**Đạt khi:** Nhận được câu trả lời dùng được mà không bị hỏi ngược.\n\n### Tự kiểm tra\n\n1. Giới hạn thời gian tự thử của bạn là bao lâu?\n2. Vì sao nên hỏi ở kênh chung?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-2-hoi",
+    "ten": "8.2 — Hỏi câu hỏi tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-2-5-tra-cuu",
+    "ten": "2.5 — Tra cứu lỗi cho đúng: docs, issue, Stack Overflow, AI",
+    "nguon": "Debugging Methodically · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-2-hoi-lai",
+    "ten": "4.2 — Hỏi lại cho rõ yêu cầu",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Đặt câu hỏi giúp người khác trả lời ngay."
+  }
+ },
+ "1 · Giao tiếp hằng ngày › Làm việc bất đồng bộ": {
+  "body": "**Vì sao cần:** Nhóm ở nhiều nơi, nhiều múi giờ sống nhờ chữ viết. Tin nhắn tự đủ ý tiết kiệm nửa ngày chờ.\n\n### Ý chính\n\n- Một tin nhắn đủ bối cảnh, câu hỏi, hạn trả lời\n- Quyết định ghi vào nơi tìm lại được, không để trôi trong chat\n- Chọn kênh theo độ gấp\n\n### Lỗi hay gặp\n\n- Chốt việc quan trọng trong tin nhắn riêng\n\n### Làm ngay (25 phút)\n\nLấy một quyết định gần đây chỉ nằm trong chat, viết lại thành 5 dòng ở tài liệu chung: bối cảnh, chốt gì, ai làm, hạn.\n\n**Đạt khi:** Người nghỉ hôm đó đọc 5 dòng là hiểu.\n\n### Tự kiểm tra\n\n1. Việc nào thật sự cần gọi ngay?\n2. Nhóm bạn tìm quyết định cũ ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-4-tu-xa",
+    "ten": "6.4 — Giao tiếp từ xa và bất đồng bộ",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-5-chat",
+    "ten": "4.5 — Tin nhắn Slack/Teams tự đủ ý, và phép lịch sự khi làm bất đồng bộ",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-11-3-mui-gio-hop",
+    "ten": "11.3 — Múi giờ, biên bản họp và xác nhận bằng văn bản",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Viết tin nhắn tự đủ ý và ghi lại quyết định đúng chỗ."
+  }
+ },
+ "1 · Giao tiếp hằng ngày › Dự án: một tuần giao tiếp có đo": {
+  "body": "**Vì sao cần:** Đo thử mới biết tin nhắn của mình có rõ không.\n\n### Ý chính\n\n- Đếm số lần bị hỏi ngược\n- Sửa mẫu câu theo chỗ hay bị hỏi\n- Xin một người nhận xét\n\n### Lỗi hay gặp\n\n- Tự thấy rõ ràng rồi thôi\n\n### Làm ngay (60 phút)\n\nTrong 5 ngày, gửi cập nhật hằng ngày và ghi số lần người khác phải hỏi lại. Cuối tuần sửa mẫu của bạn.\n\n**Đạt khi:** Số lần hỏi lại giảm so với ngày đầu, có mẫu tin nhắn của riêng bạn.\n\n### Tự kiểm tra\n\n1. Thông tin nào bạn hay thiếu?\n2. Người nhận góp ý gì?\n\n### Biết khi nào là đủ\n\nNghỉ một ngày mà việc của bạn vẫn chạy, vì mọi thứ cần biết đã được viết ra.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-6-lab",
+    "ten": "6.6 — Lab: bộ giao tiếp của LabFlow",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có mẫu giao tiếp riêng đã kiểm trong một tuần thật.",
+   "canTruoc": [
+    "1 · Giao tiếp hằng ngày › Báo tiến độ ngắn gọn",
+    "1 · Giao tiếp hằng ngày › Hỏi và nhờ giúp đúng cách"
+   ]
+  }
+ },
+ "2 · Viết trong công việc › Email và tin nhắn công việc": {
+  "body": "**Vì sao cần:** Email rõ ràng được trả lời nhanh. Đây là ấn tượng đầu với khách và nhà tuyển dụng.\n\n### Ý chính\n\n- Tiêu đề nói việc và hạn\n- Dòng đầu là điều bạn cần\n- Mỗi email một mục đích\n\n### Lỗi hay gặp\n\n- Mở đầu ba câu xã giao rồi mới tới việc\n- Trả lời tất cả khi chỉ cần một người\n\n### Làm ngay (25 phút)\n\nViết email xin lùi hạn nộp 2 ngày: lý do, ảnh hưởng, kế hoạch mới. Không quá 120 chữ.\n\n**Đạt khi:** Người nhận trả lời được bằng một chữ \"đồng ý\".\n\n### Tự kiểm tra\n\n1. Tiêu đề của bạn có nói rõ việc cần làm không?\n2. Câu nào thừa?",
+  "lessons": [
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-b4-l18-email-thu",
+    "ten": "B4.5 — Email & thư công việc (21 slide)",
+    "nguon": "Communication and In-Group Working Skills · Buổi 4",
+    "kieu": "slide",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-1-cau-truc",
+    "ten": "4.1 — Cấu trúc email công việc: tiêu đề, mở đầu, ý chính, đề nghị, kết",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-4-3-bao-tre",
+    "ten": "4.3 — Báo trễ hạn: lý do, ảnh hưởng, kế hoạch mới, cần hỗ trợ gì",
+    "nguon": "Technical English at Work · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Viết email ngắn, rõ việc cần làm và hạn."
+  }
+ },
+ "2 · Viết trong công việc › Ticket và báo lỗi": {
+  "body": "**Vì sao cần:** Ticket tốt giúp người khác làm được khi bạn không ở đó.\n\n### Ý chính\n\n- Bối cảnh, việc cần làm, tiêu chí xong\n- Báo lỗi: bước tái hiện, mong đợi, thực tế, môi trường\n- Đính kèm log hoặc ảnh đúng chỗ\n\n### Lỗi hay gặp\n\n- Tiêu đề \"Lỗi đăng nhập\"\n- Mong đợi và thực tế viết lẫn nhau\n\n### Làm ngay (30 phút)\n\nViết lại hai ticket kém trong dự án của bạn theo mẫu.\n\n**Đạt khi:** Bạn khác tái hiện được lỗi trong 3 phút chỉ từ ticket.\n\n### Tự kiểm tra\n\n1. Tiêu chí xong của bạn đo được không?\n2. Thiếu môi trường nào?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-1-ticket",
+    "ten": "2.1 — Viết ticket ai cũng nhận làm được",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-11-1-bug-report",
+    "ten": "11.1 — Bug report người khác làm được ngay",
+    "nguon": "Debugging Methodically · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-2-2-bug-report",
+    "ten": "2.2 — Bug report: bước tái hiện, mong đợi và thực tế, môi trường, mức độ",
+    "nguon": "Technical English at Work · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/swt301-practice",
+    "ten": "SWT301 — Luyện tập",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Viết ticket và báo lỗi người khác làm được ngay."
+  }
+ },
+ "2 · Viết trong công việc › Commit, PR và README": {
+  "body": "**Vì sao cần:** Đây là chữ viết mà đồng nghiệp đọc nhiều nhất, và nhà tuyển dụng cũng đọc.\n\n### Ý chính\n\n- Commit nói vì sao, không chỉ nói gì\n- PR: bối cảnh, thay đổi, cách kiểm, ảnh nếu có giao diện\n- README: dự án làm gì, chạy thế nào, cần gì\n\n### Lỗi hay gặp\n\n- \"fix bug\", \"update\", \"final 2\"\n\n### Làm ngay (30 phút)\n\nChấm README của một dự án cũ bằng bài Code Lab, rồi sửa README của chính bạn.\n\n**Đạt khi:** Người lạ chạy được dự án trong 10 phút theo README.\n\n### Tự kiểm tra\n\n1. Commit gần nhất của bạn trả lời được \"vì sao\" không?\n2. README thiếu bước nào?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-1-commit",
+    "ten": "3.1 — Commit message: thể mệnh lệnh, quy tắc 50/72, Conventional Commits",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-2-pr",
+    "ten": "3.2 — Mô tả pull request: tóm tắt, vì sao, đã kiểm thế nào, ảnh chụp, rủi ro",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-1-readme",
+    "ten": "5.1 — README giúp người khác chạy được ngay",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/docs-1-audit-a-bad-readme",
+    "ten": "Soát một README tệ",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/docs-3-pick-the-commit-message-conventional-commits",
+    "ten": "Chọn lời commit đúng",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Viết commit, PR và README mà người lạ hiểu được."
+  }
+ },
+ "2 · Viết trong công việc › Viết tài liệu kỹ thuật ngắn": {
+  "body": "**Vì sao cần:** Người viết được đề xuất một trang thường là người được quyết định.\n\n### Ý chính\n\n- Kết luận trước, lý do sau\n- Câu đo được: có số, có đơn vị\n- Một ý một đoạn, dùng danh sách và bảng khi so sánh\n\n### Lỗi hay gặp\n\n- Viết theo thứ tự mình nghĩ ra thay vì thứ tự người đọc cần\n\n### Làm ngay (40 phút)\n\nViết đề xuất một trang chọn giữa hai cách làm trong dự án, có bảng so sánh và khuyến nghị.\n\n**Đạt khi:** Người đọc nắm khuyến nghị trong 20 giây đầu.\n\n### Tự kiểm tra\n\n1. Câu nào chưa có số đo?\n2. Bạn đã nêu nhược điểm của phương án mình chọn chưa?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-3-rfc",
+    "ten": "5.3 — Tài liệu thiết kế và RFC",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-2-adr",
+    "ten": "5.2 — Ghi quyết định kiến trúc (ADR)",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/writing-3-bottom-line-up-front-choose-the-first-sentence",
+    "ten": "Kết luận đặt lên đầu",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Viết đề xuất kỹ thuật một trang có khuyến nghị rõ.",
+   "canTruoc": [
+    "2 · Viết trong công việc › Email và tin nhắn công việc"
+   ]
+  }
+ },
+ "2 · Viết trong công việc › Dự án: gói tài liệu cho một dự án thật": {
+  "body": "**Vì sao cần:** Gom mọi kỹ năng viết vào một chỗ có người dùng thật.\n\n### Ý chính\n\n- README, một ADR, hướng dẫn góp code, sổ sự cố\n- Mỗi tệp dưới hai trang\n- Có người ngoài đọc thử\n\n### Lỗi hay gặp\n\n- Viết dài cho đủ\n\n### Làm ngay (150 phút)\n\nLàm gói tài liệu 4 tệp cho dự án của bạn, nhờ một người chưa biết dự án đọc và ghi chỗ họ khựng lại.\n\n**Đạt khi:** Sửa hết các chỗ khựng, người thứ hai đọc không khựng nữa.\n\n### Tự kiểm tra\n\n1. Tệp nào được mở nhiều nhất?\n2. Bạn đã xoá bao nhiêu chữ?\n\n### Biết khi nào là đủ\n\nĐồng nghiệp gửi tài liệu của bạn cho người khác thay vì tự giải thích lại.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-5-lab",
+    "ten": "5.5 — Lab: bộ tài liệu của LabFlow",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/linter-2-lintreport-the-whole-report-linter",
+    "ten": "Bộ soát báo cáo",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 150,
+   "batBuoc": true,
+   "lamDuoc": "Có bộ tài liệu dự án mà người mới dùng được.",
+   "canTruoc": [
+    "2 · Viết trong công việc › Viết tài liệu kỹ thuật ngắn",
+    "2 · Viết trong công việc › Commit, PR và README"
+   ]
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Họp ra được việc": {
+  "body": "**Vì sao cần:** Cuộc họp không có người ghi lại việc cần làm thì gần như chưa họp.\n\n### Ý chính\n\n- Trước họp: mục đích và câu hỏi cần chốt\n- Trong họp: giữ giờ, ghi quyết định\n- Sau họp: ai, làm gì, hạn nào, gửi trong ngày\n\n### Lỗi hay gặp\n\n- Mời mười người cho việc hai người quyết\n\n### Làm ngay (25 phút)\n\nViết chương trình cho buổi họp nhóm tới trong 5 dòng và biên bản mẫu 6 dòng.\n\n**Đạt khi:** Sau họp mọi việc đều có tên người và ngày.\n\n### Tự kiểm tra\n\n1. Buổi họp nào có thể thay bằng một tin nhắn?\n2. Ai không cần dự?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-2-planning-retro",
+    "ten": "6.2 — Planning và retro thay đổi được điều gì đó",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-6-hop-bien-ban-action-item",
+    "ten": "3.6 — Họp như công ty: planning, review/demo, retro, biên bản và action item (phiên bản một người)",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-b4-l16-cuoc-hop",
+    "ten": "B4.3 — Nhóm và cuộc họp (21 slide)",
+    "nguon": "Communication and In-Group Working Skills · Buổi 4",
+    "kieu": "slide",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-3-hop",
+    "ten": "6.3 — Họp: xin nhắc lại, xác nhận, không đồng ý lịch sự, chốt việc",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Chuẩn bị, dẫn và chốt được một cuộc họp ngắn."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Nhận góp ý mà không tự ái": {
+  "body": "**Vì sao cần:** Review code là góp ý mỗi ngày. Ai nhận tốt thì tiến nhanh.\n\n### Ý chính\n\n- Nghe hết, hỏi lại ví dụ cụ thể\n- Tách code khỏi bản thân\n- Chọn làm hay không, nhưng luôn trả lời\n\n### Lỗi hay gặp\n\n- Giải thích ngay lập tức vì sao mình đúng\n- Sửa im lặng, không phản hồi\n\n### Làm ngay (25 phút)\n\nXin một người góp ý một thứ cụ thể: \"Đoạn nào trong PR này khó đọc nhất?\". Ghi lại và trả lời từng ý.\n\n**Đạt khi:** Mỗi ý có trạng thái: đã sửa, không sửa kèm lý do, hoặc cần hỏi thêm.\n\n### Tự kiểm tra\n\n1. Góp ý nào làm bạn khó chịu, vì sao?\n2. Có gì đúng trong đó?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-3-nhan-review",
+    "ten": "4.3 — Nhận góp ý cho tốt",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-4-phat-trien",
+    "ten": "8.4 — Phát triển: phản hồi, 1:1 và sự nghiệp",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-2-review",
+    "ten": "6.2 — Review: cho và nhận phản hồi",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Nhận góp ý, xử lý từng ý và phản hồi lịch sự."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Góp ý cho người khác": {
+  "body": "**Vì sao cần:** Góp ý đúng cách giúp nhóm giỏi lên mà không mất lòng.\n\n### Ý chính\n\n- Nói về hành vi hoặc code, không nói về con người\n- Nêu ảnh hưởng và đề xuất\n- Phân biệt \"phải sửa\" với \"gợi ý\"\n\n### Lỗi hay gặp\n\n- \"Code gì mà khó hiểu vậy\"\n- Khen chung chung\n\n### Làm ngay (25 phút)\n\nViết lại 3 nhận xét gay gắt thành nhận xét có ích theo mẫu: thấy gì, ảnh hưởng gì, đề xuất gì.\n\n**Đạt khi:** Người nhận biết chính xác phải làm gì tiếp.\n\n### Tự kiểm tra\n\n1. Ý nào là sở thích cá nhân của bạn?\n2. Bạn đã nói điều tốt cụ thể nào?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-2-viet-review",
+    "ten": "4.2 — Viết nhận xét review có ích",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-3-review",
+    "ten": "3.3 — Bình luận review lịch sự và rõ ràng: gợi ý, câu hỏi, nit, chấp thuận",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-4-1-xung-dot",
+    "ten": "4.1 — Hiểu & giải quyết xung đột",
+    "nguon": "Communication and In-Group Working Skills · Chương 4",
+    "kieu": "video",
+    "academy": true,
+    "ma": "SSG104"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Viết nhận xét cụ thể, tôn trọng và làm theo được."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Trình bày ba phút": {
+  "body": "**Vì sao cần:** Demo, báo cáo đồ án, họp với khách đều cần nói ngắn mà rõ.\n\n### Ý chính\n\n- Mở bằng vấn đề hoặc con số, không mở bằng \"em xin phép\"\n- Mỗi slide một ý, tiêu đề là kết luận\n- Tập có bấm giờ, chuẩn bị khi demo hỏng\n\n### Lỗi hay gặp\n\n- Đọc slide\n- Demo lần đầu trên sân khấu\n\n### Làm ngay (45 phút)\n\nViết kịch bản 3 phút về dự án của bạn, quay video, xem lại và cắt 20%.\n\n**Đạt khi:** Đúng 3 phút, người ngoài ngành nói lại được bạn giải quyết vấn đề gì.\n\n### Tự kiểm tra\n\n1. Câu mở đầu có làm người nghe muốn nghe tiếp không?\n2. Nếu mạng hỏng, bạn demo thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-b4-l15-thuyet-phuc",
+    "ten": "B4.2 — Thuyết trình thuyết phục (20 slide)",
+    "nguon": "Communication and In-Group Working Skills · Buổi 4",
+    "kieu": "slide",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-2-demo",
+    "ten": "6.2 — Demo cho khách: kịch bản, lời dẫn, xử lý câu hỏi",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/talk-1-order-the-blocks-of-a-3-minute-technical-talk",
+    "ten": "Sắp xếp bài nói 3 phút",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/team-4-when-the-demo-goes-wrong",
+    "ten": "Khi demo hỏng",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Trình bày dự án trong ba phút, có demo dự phòng."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Xử lý bất đồng trong nhóm": {
+  "body": "**Vì sao cần:** Nhóm nào cũng có lúc trễ, im lặng, cãi nhau. Có cách nói thì không phải chịu đựng.\n\n### Ý chính\n\n- Nói sớm, nói riêng, nói về việc\n- Tìm lý do phía sau ý kiến\n- Chốt bằng tiêu chí hoặc thử nghiệm nhỏ\n\n### Lỗi hay gặp\n\n- Chịu đựng tới tuần cuối rồi nổ\n- Biểu quyết khi chưa nghe hết\n\n### Làm ngay (30 phút)\n\nViết kịch bản 5 câu nói chuyện với một thành viên trễ việc lần thứ hai.\n\n**Đạt khi:** Có một câu hỏi thật lòng, một ảnh hưởng cụ thể và một đề xuất có hạn.\n\n### Tự kiểm tra\n\n1. Bạn giả định gì về người kia?\n2. Khi nào cần báo giảng viên hoặc quản lý?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-5-thanh-vien",
+    "ten": "6.5 — Khi một thành viên trễ, im lặng hoặc xung đột",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-b3-l12-xung-dot",
+    "ten": "B3.3 — Xung đột và gắn kết trong nhóm (24 slide)",
+    "nguon": "Communication and In-Group Working Skills · Buổi 3",
+    "kieu": "slide",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-2-1",
+    "ten": "2.1 — Lợi ích, lập trường và vấn đề",
+    "nguon": "Negotiation · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-1-nhom",
+    "ten": "3.1 — Câu hỏi về làm nhóm và xung đột: bất đồng đúng cách, cam kết, và giữ quan hệ",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Nói được chuyện khó mà vẫn giữ được việc và quan hệ."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Dự án: demo cho người ngoài nhóm": {
+  "body": "**Vì sao cần:** Người ngoài cho bạn biết phần nào thật sự dễ hiểu.\n\n### Ý chính\n\n- Mời 3 người, 15 phút\n- Hỏi họ hiểu gì trước khi giải thích\n- Ghi góp ý và trả lời từng ý\n\n### Lỗi hay gặp\n\n- Vừa demo vừa xin lỗi\n\n### Làm ngay (90 phút)\n\nTổ chức một buổi demo 15 phút: 3 phút nói, 5 phút demo, 7 phút hỏi đáp. Ghi lại mọi câu hỏi.\n\n**Đạt khi:** Có danh sách câu hỏi, câu trả lời và ít nhất 2 thay đổi rút ra.\n\n### Tự kiểm tra\n\n1. Câu nào bạn không trả lời được?\n2. Bạn nói \"em chưa biết\" thế nào?\n\n### Biết khi nào là đủ\n\nBạn dẫn được một buổi họp 20 phút có quyết định, và không né tránh góp ý khó.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-3-ket-thuc",
+    "ten": "12.3 — Review, retro và báo cáo",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/ky-nang-practice/defence-3-i-dont-know-said-honestly-and-usefully",
+    "ten": "Nói \"em chưa biết\" cho đúng",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Tự tổ chức được một buổi demo và dùng góp ý để cải thiện.",
+   "canTruoc": [
+    "3 · Họp, trình bày, góp ý › Trình bày ba phút",
+    "3 · Họp, trình bày, góp ý › Nhận góp ý mà không tự ái"
+   ]
+  }
+ },
+ "4 · Quản lý việc và thời gian › Chia việc và ước lượng": {
+  "body": "**Vì sao cần:** Ước lượng sai thì ai cũng sai. Người giỏi sai ít hơn và báo sớm hơn.\n\n### Ý chính\n\n- Chia tới mức một ngày\n- Đưa khoảng, không đưa một con số\n- So với thực tế rồi điều chỉnh\n\n### Lỗi hay gặp\n\n- Ước lượng để làm vui lòng người hỏi\n- Quên thời gian review, test, triển khai\n\n### Làm ngay (35 phút)\n\nƯớc lượng 5 việc tuần này bằng ba con số: tốt nhất, thường, xấu nhất. Cuối tuần ghi số thật.\n\n**Đạt khi:** Ít nhất 3 việc rơi trong khoảng của bạn, việc lệch có lý do.\n\n### Tự kiểm tra\n\n1. Loại việc nào bạn luôn ước thiếu?\n2. Bạn chừa bao nhiêu cho việc phát sinh?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-2-3-uoc-luong",
+    "ten": "2.3 — Ước lượng: story point và planning poker",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-6-uoc-luong-man-day",
+    "ten": "9.6 — Ước lượng bằng man-day: WBS, dự phòng, ước lượng ba điểm và rủi ro",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-2-3-uoc-luong-lich",
+    "ten": "2.3 — Ước lượng & lập lịch: 3 iteration, gate, đường găng và dự phòng",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 2",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Ước lượng bằng khoảng và học từ sai lệch."
+  }
+ },
+ "4 · Quản lý việc và thời gian › Ưu tiên khi quá nhiều việc": {
+  "body": "**Vì sao cần:** Làm nhanh việc không quan trọng vẫn là trễ việc quan trọng.\n\n### Ý chính\n\n- Hỏi hạn thật và ảnh hưởng nếu trễ\n- Một việc chính mỗi ngày\n- Nói không kèm lựa chọn: \"Em làm A thì B lùi tới thứ Năm, anh chọn giúp em\"\n\n### Lỗi hay gặp\n\n- Việc nào kêu to thì làm trước\n\n### Làm ngay (25 phút)\n\nLiệt kê mọi việc đang có, chia bốn ô khẩn và quan trọng, chọn một việc bỏ hẳn.\n\n**Đạt khi:** Có đúng một việc chính cho ngày mai và một việc đã bỏ.\n\n### Tự kiểm tra\n\n1. Ai quyết định thứ tự này?\n2. Việc nào trễ mà không ai sao?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-1-3-kanban",
+    "ten": "1.3 — Kanban và dòng chảy công việc",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-3-1-nhip-ngay",
+    "ten": "3.1 — Nhịp ngày: daily với chính mình, cập nhật thẻ, log work và xử lý blocked",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-2-ap-luc",
+    "ten": "3.2 — Áp lực, hạn chót và sai lầm: chọn ưu tiên, báo sớm, và đừng làm tình hình tệ thêm",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Chọn được việc quan trọng nhất và từ chối có phương án."
+  }
+ },
+ "4 · Quản lý việc và thời gian › Tập trung sâu và chăm sức khoẻ": {
+  "body": "**Vì sao cần:** Nghề này ngồi nhiều, nghĩ nhiều. Không giữ sức thì không đi đường dài được.\n\n### Ý chính\n\n- Khối 60 đến 90 phút không thông báo\n- Ngủ đủ và đứng dậy thường xuyên\n- Thấy kiệt sức, mất ngủ, chán kéo dài thì nói với người tin cậy hoặc chuyên gia\n\n### Lỗi hay gặp\n\n- Thức trắng trước hạn rồi mất ba ngày hồi phục\n\n### Làm ngay (25 phút)\n\nĐặt hai khối tập trung cho ngày mai, tắt thông báo, ghi lại bạn làm xong gì.\n\n**Đạt khi:** Giữ được ít nhất một khối trọn vẹn và biết điều gì đã cắt ngang.\n\n### Tự kiểm tra\n\n1. Giờ nào bạn tỉnh nhất?\n2. Dấu hiệu mệt của bạn là gì?\n\n> Bước này không thay lời khuyên y tế. Khi căng thẳng ảnh hưởng tới sinh hoạt, hãy gặp bác sĩ hoặc phòng tư vấn tâm lý của trường.",
+  "lessons": [
+   {
+    "href": "/courses/communication-and-in-group-working-skills/learn?lessonSlug=ssg104-b3-l13-cang-thang",
+    "ten": "B3.4 — Xử lý căng thẳng trong nhóm (22 slide)",
+    "nguon": "Communication and In-Group Working Skills · Buổi 3",
+    "kieu": "slide",
+    "academy": true,
+    "ma": "SSG104"
+   },
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-0-4-cach-hoc",
+    "ten": "0.4 — Cách học khoá này (và không bỏ cuộc)",
+    "nguon": "Nền tảng Lập trình Web · Mục 0",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 25,
+   "batBuoc": true,
+   "lamDuoc": "Có khối thời gian tập trung và nhịp làm việc giữ được lâu."
+  }
+ },
+ "4 · Quản lý việc và thời gian › Giữ bí mật và an toàn thông tin": {
+  "body": "**Vì sao cần:** Một lần chụp màn hình khoe việc có thể vi phạm hợp đồng. Lỗi này khó gỡ hơn lỗi code.\n\n### Ý chính\n\n- Không đưa code, dữ liệu khách ra ngoài, kể cả vào công cụ AI chưa được phép\n- Trình quản lý mật khẩu và xác thực hai lớp\n- Nghi ngờ link lạ, báo ngay khi lỡ bấm\n\n### Lỗi hay gặp\n\n- Đẩy code công ty lên GitHub cá nhân\n\n### Làm ngay (30 phút)\n\nTự kiểm tra an ninh cá nhân theo lab: mật khẩu, hai lớp, khoá SSH, quyền ứng dụng.\n\n**Đạt khi:** Tài khoản email và GitHub đều có hai lớp và không còn mật khẩu dùng chung.\n\n### Tự kiểm tra\n\n1. Bạn kể về dự án công ty trong CV tới mức nào?\n2. Lỡ bấm link lạ thì báo ai?",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-1-nda",
+    "ten": "10.1 — NDA và những gì được nói: mạng xã hội, CV, GitHub, phỏng vấn",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-3-du-lieu-khach",
+    "ten": "10.3 — Dữ liệu và mã của khách: không mang ra, không repo cá nhân, không AI công cộng",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-6-lua-dao",
+    "ten": "10.6 — Lừa đảo và tấn công phi kỹ thuật nhắm vào lập trình viên",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-8-lab",
+    "ten": "10.8 — Lab: Tự kiểm tra an ninh cá nhân",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Giữ đúng cam kết bảo mật và bảo vệ được tài khoản của mình."
+  }
+ },
+ "4 · Quản lý việc và thời gian › Dự án: hai tuần làm việc có nhật ký": {
+  "body": "**Vì sao cần:** Nhật ký công việc là nguyên liệu cho đánh giá cuối kỳ, CV và phỏng vấn.\n\n### Ý chính\n\n- Mỗi ngày 3 dòng: xong gì, học gì, vướng gì\n- Cuối tuần tổng kết ước lượng và thực tế\n- Giữ kết quả có số\n\n### Lỗi hay gặp\n\n- Viết khi nhớ ra\n\n### Làm ngay (90 phút)\n\nGhi nhật ký 10 ngày làm việc hoặc học, cuối kỳ viết một trang tổng kết 3 kết quả đáng kể.\n\n**Đạt khi:** Ba kết quả có số hoặc bằng chứng, dùng được ngay cho CV.\n\n### Tự kiểm tra\n\n1. Bạn dành thời gian nhiều nhất cho việc gì?\n2. Kết quả nào đáng kể khi phỏng vấn?\n\n### Biết khi nào là đủ\n\nKhi được hỏi \"tuần này thế nào\", bạn trả lời bằng kết quả và số, không phải bằng cảm giác bận.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-7-bao-cao-hourensou",
+    "ten": "9.7 — Báo cáo ngày/tuần và hourensou (báo cáo, liên lạc, thảo luận) — và xử lý khi trễ",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-5-lab",
+    "ten": "8.5 — Lab: hai tuần đầu, có kiểm",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có nhật ký công việc và ba kết quả kể được.",
+   "canTruoc": [
+    "4 · Quản lý việc và thời gian › Chia việc và ước lượng",
+    "4 · Quản lý việc và thời gian › Ưu tiên khi quá nhiều việc"
+   ]
+  }
+ },
+ "5 · Tiếng Anh kỹ thuật › Đọc tài liệu và thông báo lỗi": {
+  "body": "**Vì sao cần:** Đọc là kỹ năng tiếng Anh cho lợi ích nhanh nhất trong nghề này.\n\n### Ý chính\n\n- Đọc lướt tiêu đề và ví dụ trước\n- Bám vào động từ và danh từ kỹ thuật\n- Ghi cụm từ kèm câu gốc\n\n### Lỗi hay gặp\n\n- Dịch cả trang rồi không nhớ từ nào\n\n### Làm ngay (20 phút)\n\nĐọc release note của một thư viện bạn dùng, tìm 3 thay đổi ảnh hưởng tới bạn.\n\n**Đạt khi:** Tóm tắt bằng 3 câu tiếng Anh đơn giản và một câu tiếng Việt.\n\n### Tự kiểm tra\n\n1. \"Breaking change\" nằm ở mục nào?\n2. Từ nào xuất hiện nhiều nhất?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-1-tai-lieu",
+    "ten": "1.1 — Đọc tài liệu: cấu trúc, đọc lướt, tutorial và reference",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-2-loi-issue",
+    "ten": "1.2 — Thông báo lỗi, log, issue GitHub, release notes và changelog",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-3-spec",
+    "ten": "1.3 — Spec và yêu cầu bằng tiếng Anh: từ của RFC 2119, tiêu chí chấp nhận, chỗ mơ hồ",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/language",
+    "ten": "Khoá ngoại ngữ",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Tìm được thông tin cần trong tài liệu tiếng Anh."
+  }
+ },
+ "5 · Tiếng Anh kỹ thuật › Viết tiếng Anh ngắn mà đúng": {
+  "body": "**Vì sao cần:** Commit, PR, ticket, email bằng tiếng Anh chỉ cần câu ngắn và đúng nghĩa.\n\n### Ý chính\n\n- Câu chủ động, một ý\n- Mẫu câu dùng lại được cho các tình huống quen\n- Dùng công cụ sửa lỗi, nhưng tự hiểu vì sao sửa\n\n### Lỗi hay gặp\n\n- Dịch từng chữ từ câu tiếng Việt dài\n\n### Làm ngay (30 phút)\n\nViết một mô tả PR và một báo lỗi bằng tiếng Anh, mỗi cái dưới 100 từ.\n\n**Đạt khi:** Người đọc không biết tiếng Việt hiểu đúng việc cần làm.\n\n### Tự kiểm tra\n\n1. Câu nào của bạn dài quá 20 từ?\n2. Động từ mở đầu commit là gì?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-1-commit",
+    "ten": "3.1 — Commit message: thể mệnh lệnh, quy tắc 50/72, Conventional Commits",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-4-lab",
+    "ten": "3.4 — Lab: một PR trọn vẹn bằng tiếng Anh",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-2-2-bug-report",
+    "ten": "2.2 — Bug report: bước tái hiện, mong đợi và thực tế, môi trường, mức độ",
+    "nguon": "Technical English at Work · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-7-3-mau-cau",
+    "ten": "7.3 — 100 mẫu câu cho tình huống làm việc hằng ngày",
+    "nguon": "Technical English at Work · Chương 7",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Viết được PR, ticket và email ngắn bằng tiếng Anh."
+  }
+ },
+ "5 · Tiếng Anh kỹ thuật › Nói trong standup, demo, phỏng vấn": {
+  "body": "**Vì sao cần:** Không cần giọng hay, cần người nghe hiểu và bạn không im lặng khi chưa hiểu.\n\n### Ý chính\n\n- Chuẩn bị 5 câu cứu nguy: xin nhắc lại, nói chậm, xác nhận lại\n- Nói câu ngắn\n- Ghi âm và nghe lại\n\n### Lỗi hay gặp\n\n- Gật đầu khi chưa hiểu\n\n### Làm ngay (30 phút)\n\nGhi âm một standup 60 giây và một đoạn giới thiệu dự án 90 giây.\n\n**Đạt khi:** Nghe lại hiểu hết, sửa được 3 từ phát âm sai.\n\n### Tự kiểm tra\n\n1. Câu xin nhắc lại của bạn là gì?\n2. Từ nào bạn né vì sợ sai?",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-1-standup",
+    "ten": "6.1 — Standup 60 giây: hôm qua, hôm nay, vướng gì",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-3-hop",
+    "ten": "6.3 — Họp: xin nhắc lại, xác nhận, không đồng ý lịch sự, chốt việc",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-7-2-phat-am",
+    "ten": "7.2 — Thuật ngữ người Việt hay phát âm sai",
+    "nguon": "Technical English at Work · Chương 7",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-8-4-khi-khong-hieu",
+    "ten": "8.4 — Khi không hiểu câu hỏi: xin nhắc lại, diễn đạt lại để xác nhận, mua thời gian, nói \"em chưa biết, nhưng…\"",
+    "nguon": "IT Interview Prep · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Nói được phần việc của mình và hỏi lại khi chưa hiểu.",
+   "canTruoc": [
+    "5 · Tiếng Anh kỹ thuật › Viết tiếng Anh ngắn mà đúng"
+   ]
+  }
+ },
+ "5 · Tiếng Anh kỹ thuật › Dự án: một ngày làm việc bằng tiếng Anh": {
+  "body": "**Vì sao cần:** Dùng thật một ngày đáng giá hơn một tháng học mẹo.\n\n### Ý chính\n\n- Commit, PR, ticket, cập nhật, ghi chú đều bằng tiếng Anh\n- Giữ danh sách cụm từ bí\n- Nhờ một người đọc lại\n\n### Lỗi hay gặp\n\n- Nhờ AI viết hết rồi gửi\n\n### Làm ngay (120 phút)\n\nChọn một ngày, viết mọi thứ liên quan tới dự án bằng tiếng Anh. Tối đó tra lại các cụm đã bí.\n\n**Đạt khi:** Có ít nhất 6 đoạn viết và 15 cụm từ mới dùng được.\n\n### Tự kiểm tra\n\n1. Tình huống nào bí nhất?\n2. Mẫu câu nào sẽ dùng lại mai?\n\n### Biết khi nào là đủ\n\nBạn nhận một ticket tiếng Anh, hỏi lại chỗ chưa rõ và gửi PR mà không cần ai dịch hộ.",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-8-2-tuan-mo-phong",
+    "ten": "8.2 — Dự án cuối khoá: một tuần làm việc mô phỏng bằng tiếng Anh",
+    "nguon": "Technical English at Work · Chương 8",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-8-3-tu-cham",
+    "ten": "8.3 — Tự chấm, nhận phản hồi và kế hoạch luyện 3 tháng tới",
+    "nguon": "Technical English at Work · Chương 8",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 120,
+   "batBuoc": true,
+   "lamDuoc": "Làm trọn một ngày việc kỹ thuật bằng tiếng Anh.",
+   "canTruoc": [
+    "5 · Tiếng Anh kỹ thuật › Đọc tài liệu và thông báo lỗi",
+    "5 · Tiếng Anh kỹ thuật › Nói trong standup, demo, phỏng vấn"
+   ]
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › Đọc tin tuyển dụng và chọn chỗ": {
+  "body": "**Vì sao cần:** Biết chỗ nào hợp thì nộp 10 đơn đáng giá hơn 100 đơn.\n\n### Ý chính\n\n- Tách bắt buộc và cộng điểm\n- Tìm dấu hiệu tốt: người hướng dẫn, quy trình review, sản phẩm thật\n- Dấu hiệu xấu: thu phí, giữ giấy tờ gốc, mô tả mù mờ\n\n### Lỗi hay gặp\n\n- Không nộp vì thiếu một dòng trong mười\n\n### Làm ngay (30 phút)\n\nChấm 5 tin tuyển theo bảng: hợp kỹ năng, học được gì, điều kiện, dấu hiệu lạ.\n\n**Đạt khi:** Chọn được 2 tin và nói rõ vì sao bỏ 3 tin kia.\n\n### Tự kiểm tra\n\n1. Tin nào cần kiểm tra thêm về công ty?\n2. Bạn thiếu kỹ năng bắt buộc nào?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-1-tim-viec",
+    "ten": "0.1 — Tìm việc ở đâu, đọc tin tuyển dụng thế nào, và nhận ra tin lừa đảo",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-0-2-ban-do-ky-nang",
+    "ten": "0.2 — Đối chiếu kỹ năng với tin tuyển dụng: ma trận kỹ năng có bằng chứng",
+    "nguon": "IT Interview Prep · Mục 0",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Đọc tin tuyển dụng và chọn nơi nộp có lý do."
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › CV và hồ sơ có bằng chứng": {
+  "body": "**Vì sao cần:** Mỗi dòng CV là một lời mời hỏi sâu. Chỉ viết dòng bạn muốn được hỏi.\n\n### Ý chính\n\n- Một trang, kết quả có số\n- Chỉnh theo từng tin tuyển\n- Liên kết tới sản phẩm chạy thật\n\n### Lỗi hay gặp\n\n- Liệt kê 25 công nghệ\n\n### Làm ngay (60 phút)\n\nViết lại 3 dòng dự án theo khuôn: làm gì, bằng cách nào, kết quả ra sao.\n\n**Đạt khi:** Mỗi dòng trả lời được hai câu hỏi \"vì sao\" và \"bằng chứng đâu\".\n\n### Tự kiểm tra\n\n1. Dòng nào có thể bỏ?\n2. Số liệu này bạn đo thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-1-cv",
+    "ten": "1.1 — CV kỹ thuật một trang được đọc tới cuối: cấu trúc, gạch đầu dòng, con số, ATS",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-2-du-an-cv",
+    "ten": "1.2 — Viết dự án trong CV: vai trò, quyết định, sự cố, kết quả",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-4-linkedin",
+    "ten": "1.4 — LinkedIn cho sinh viên: hồ sơ recruiter tìm thấy, kết nối, và xin giới thiệu nội bộ",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/cv",
+    "ten": "Trình tạo CV",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Có CV một trang mà mọi dòng đều chứng minh được."
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › Phỏng vấn hành vi bằng câu chuyện thật": {
+  "body": "**Vì sao cần:** Người phỏng vấn đoán tương lai từ việc bạn đã làm. Chuẩn bị chuyện thật thì không sợ câu lạ.\n\n### Ý chính\n\n- Năm câu chuyện dùng cho nhiều câu hỏi\n- STAR: tình huống, việc, hành động, kết quả\n- Kể cả thất bại và điều đã đổi\n\n### Lỗi hay gặp\n\n- Nói \"bọn em\" suốt nên không ai biết bạn làm gì\n\n### Làm ngay (45 phút)\n\nViết 2 câu chuyện, kể thành tiếng, mỗi chuyện dưới 2 phút. Dùng phần luyện phỏng vấn trên web để được hỏi vặn.\n\n**Đạt khi:** Trả lời được 2 câu hỏi vặn cho mỗi chuyện.\n\n### Tự kiểm tra\n\n1. Trong chuyện này bạn đã quyết định điều gì?\n2. Kết quả đo bằng gì?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-2-star",
+    "ten": "2.2 — Câu chuyện STAR từ dự án của bạn: cấu trúc, \"em\" chứ không phải \"nhóm\", và con số",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-2-3-su-co",
+    "ten": "2.3 — Kể về thất bại và sự cố: nhận trách nhiệm, sửa, phòng lại, không đổ lỗi",
+    "nguon": "IT Interview Prep · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-3-4-ngan-hang",
+    "ten": "3.4 — Ngân hàng 30 câu hỏi hành vi, mỗi câu có khung trả lời và câu chuyện nên dùng",
+    "nguon": "IT Interview Prep · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/interview",
+    "ten": "Luyện phỏng vấn với AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Kể được các câu chuyện thật gọn, rõ phần mình làm.",
+   "canTruoc": [
+    "6 · Tìm việc và phỏng vấn › CV và hồ sơ có bằng chứng"
+   ]
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › Đàm phán và đọc offer": {
+  "body": "**Vì sao cần:** Một cuộc nói chuyện mười phút có thể đổi cả năm. Hỏi lịch sự không làm mất offer.\n\n### Ý chính\n\n- Biết mức chung và phương án khác của mình\n- Hỏi cả: người hướng dẫn, thử việc, giờ làm, bảo hiểm, cam kết đào tạo\n- Xin thời gian đọc trước khi trả lời\n\n### Lỗi hay gặp\n\n- Nói con số trước khi biết công việc\n- Ký ngay vì ngại\n\n### Làm ngay (40 phút)\n\nViết 5 câu hỏi cho một offer giả định và một câu đề nghị có lý do.\n\n**Đạt khi:** Câu đề nghị nêu giá trị bạn mang lại và con số hoặc điều kiện cụ thể.\n\n### Tự kiểm tra\n\n1. Phương án thay thế tốt nhất của bạn là gì?\n2. Điều khoản nào bắt buộc phải có bằng văn bản?",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-3-offer",
+    "ten": "9.3 — Đọc và thương lượng offer: trợ cấp vs lương, gross vs net, thử việc, hợp đồng, NDA",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-2-2",
+    "ten": "2.2 — BATNA và điểm giới hạn",
+    "nguon": "Negotiation · Chương 2",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-3-1",
+    "ten": "3.1 — Neo giá và đề nghị đầu tiên",
+    "nguon": "Negotiation · Chương 3",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   },
+   {
+    "href": "/courses/ssn302-negotiation/learn?lessonSlug=ssn302-ts-8-3",
+    "ten": "8.3 — Ứng dụng: lương, sự nghiệp và thương vụ",
+    "nguon": "Negotiation · Chương 8",
+    "kieu": "bai-doc",
+    "academy": true,
+    "ma": "SSN302"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Đọc hiểu offer và đề nghị điều chỉnh lịch sự."
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › Dự án cuối: chiến dịch tìm việc ba tuần": {
+  "body": "**Vì sao cần:** Gom mọi kỹ năng vào một mục tiêu có kết quả thật.\n\n### Ý chính\n\n- Bảng theo dõi, 15 đơn chọn lọc, 3 buổi phỏng vấn thử\n- Mỗi tuần đổi một thứ theo số liệu\n- Cảm ơn và hỏi góp ý sau mỗi vòng\n\n### Lỗi hay gặp\n\n- Dừng lại chờ kết quả một nơi\n\n### Làm ngay (600 phút)\n\nChạy chiến dịch 3 tuần với mục tiêu số đơn, số buổi thử, số người góp ý.\n\n**Đạt khi:** Có ít nhất một buổi phỏng vấn thật hoặc một thay đổi rõ ràng rút ra từ dữ liệu.\n\n### Tự kiểm tra\n\n1. Tỉ lệ phản hồi thay đổi thế nào sau khi sửa CV?\n2. Vòng nào cần luyện nhất?\n\n### Biết khi nào là đủ\n\nBạn biết chính xác mình yếu ở khâu nào của việc tìm việc và đang sửa khâu đó.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-10-1-de-bai",
+    "ten": "10.1 — Đề bài dự án cuối khoá: tám sản phẩm, hạn chót thật, rubric 100 điểm",
+    "nguon": "IT Interview Prep · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-2-sau-phong-van",
+    "ten": "9.2 — Sau phỏng vấn: email cảm ơn, hỏi tiếp, xin góp ý, và đối diện lời từ chối",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-1-phong-van-thu",
+    "ten": "9.1 — Phỏng vấn thử: kịch bản backend/DevOps 45 phút, phiếu chấm, và cách tự quay",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/phong-van",
+    "ten": "Bài code phỏng vấn mỗi ngày",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Tự chạy được một chiến dịch tìm việc có số liệu.",
+   "canTruoc": [
+    "6 · Tìm việc và phỏng vấn › Đọc tin tuyển dụng và chọn chỗ",
+    "6 · Tìm việc và phỏng vấn › Phỏng vấn hành vi bằng câu chuyện thật"
+   ]
+  }
+ },
+ "1 · Giao tiếp hằng ngày › Kiểm tra chặng: Giao tiếp hằng ngày": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.7 — Kiểm tra Chương 6 (Software Teamwork: Agile, Scrum & Code Review)\n- 8.6 — Kiểm tra Chương 8 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Câu nào bỏ đi vẫn không mất thông tin?\n2. Giới hạn thời gian tự thử của bạn là bao lâu?\n3. Việc nào thật sự cần gọi ngay?\n4. Thông tin nào bạn hay thiếu?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-6-7-quiz",
+    "ten": "6.7 — Kiểm tra Chương 6",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-8-6-quiz",
+    "ten": "8.6 — Kiểm tra Chương 8",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Giao tiếp hằng ngày đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Viết trong công việc › Kiểm tra chặng: Viết trong công việc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5 (Software Teamwork: Agile, Scrum & Code Review)\n- 3.5 — Kiểm tra Chương 3 (Technical English at Work)\n\n### Tự trả lời\n\n1. Tiêu đề của bạn có nói rõ việc cần làm không?\n2. Tiêu chí xong của bạn đo được không?\n3. Commit gần nhất của bạn trả lời được \"vì sao\" không?\n4. Câu nào chưa có số đo?\n5. Tệp nào được mở nhiều nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-3-5-quiz",
+    "ten": "3.5 — Kiểm tra Chương 3",
+    "nguon": "Technical English at Work · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Viết trong công việc đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Họp, trình bày, góp ý › Kiểm tra chặng: Họp & góp ý": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Software Teamwork: Agile, Scrum & Code Review)\n- 6.6 — Kiểm tra Chương 6 (Technical English at Work)\n\n### Tự trả lời\n\n1. Buổi họp nào có thể thay bằng một tin nhắn?\n2. Góp ý nào làm bạn khó chịu, vì sao?\n3. Ý nào là sở thích cá nhân của bạn?\n4. Câu mở đầu có làm người nghe muốn nghe tiếp không?\n5. Bạn giả định gì về người kia?\n6. Câu nào bạn không trả lời được?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "Technical English at Work · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Họp & góp ý đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Quản lý việc và thời gian › Kiểm tra chặng: Quản lý việc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.9 — Kiểm tra Chương 10 (Software Teamwork: Agile, Scrum & Code Review)\n- 9.9 — Kiểm tra Chương 9 (Software Teamwork: Agile, Scrum & Code Review)\n\n### Tự trả lời\n\n1. Loại việc nào bạn luôn ước thiếu?\n2. Ai quyết định thứ tự này?\n3. Giờ nào bạn tỉnh nhất?\n4. Bạn kể về dự án công ty trong CV tới mức nào?\n5. Bạn dành thời gian nhiều nhất cho việc gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-10-9-quiz",
+    "ten": "10.9 — Kiểm tra Chương 10",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/agile-teamwork/learn?lessonSlug=agl-9-9-quiz",
+    "ten": "9.9 — Kiểm tra Chương 9",
+    "nguon": "Software Teamwork: Agile, Scrum & Code Review · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Quản lý việc đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Tiếng Anh kỹ thuật › Kiểm tra chặng: Tiếng Anh kỹ thuật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (Technical English at Work)\n- 8.4 — Kiểm tra tổng kết (Technical English at Work)\n\n### Tự trả lời\n\n1. \"Breaking change\" nằm ở mục nào?\n2. Câu nào của bạn dài quá 20 từ?\n3. Câu xin nhắc lại của bạn là gì?\n4. Tình huống nào bí nhất?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-1-5-quiz",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "Technical English at Work · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/tieng-anh-ky-thuat-di-lam/learn?lessonSlug=tak-8-4-tong-ket",
+    "ten": "8.4 — Kiểm tra tổng kết",
+    "nguon": "Technical English at Work · Chương 8",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tiếng Anh kỹ thuật đã nắm, phần nào cần học lại."
+  }
+ },
+ "6 · Tìm việc và phỏng vấn › Kiểm tra chặng: Tìm việc & phỏng vấn": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (IT Interview Prep)\n- 9.6 — Kiểm tra Chương 9 (IT Interview Prep)\n\n### Tự trả lời\n\n1. Tin nào cần kiểm tra thêm về công ty?\n2. Dòng nào có thể bỏ?\n3. Trong chuyện này bạn đã quyết định điều gì?\n4. Phương án thay thế tốt nhất của bạn là gì?\n5. Tỉ lệ phản hồi thay đổi thế nào sau khi sửa CV?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "IT Interview Prep · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/interview-prep/learn?lessonSlug=pv-9-6-quiz",
+    "ten": "9.6 — Kiểm tra Chương 9",
+    "nguon": "IT Interview Prep · Chương 9",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Tìm việc & phỏng vấn đã nắm, phần nào cần học lại."
+  }
+ }
+}

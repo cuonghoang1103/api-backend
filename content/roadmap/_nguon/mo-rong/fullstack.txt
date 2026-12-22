@@ -1,0 +1,92 @@
+@slug fullstack
+# Phần nối giữa hai đầu | Phần nối hai đầu
+## Bản đồ: cái gì học ở lộ trình nào | Map: what to learn where | hoc | 20
+vi: Lộ trình này cố ý ngắn. Full Stack là Frontend cộng Backend cộng phần nối. Chiều sâu từng bên nằm ở hai lộ trình riêng.
+y: Mới bắt đầu: đi hết lộ trình này để có một sản phẩm chạy được ;; Muốn sâu giao diện: sang Frontend ;; Muốn sâu máy chủ: sang Backend ;; Chặng này dạy đúng chỗ hai bên chạm nhau
+loi: Học cả ba lộ trình cùng lúc
+lam: Mở hai lộ trình Frontend và Backend, đánh dấu 10 bước bạn yếu nhất ở mỗi bên. Chọn một bên để đi sâu trước.
+dat: Có danh sách 20 bước và một câu nói vì sao chọn bên đó trước.
+hoi: Việc gần nhất của bạn cần bên nào hơn? ;; Bên còn lại cần tới mức nào là đủ?
+hoc: trang:/roadmap/frontend=Lộ_trình_Frontend trang:/roadmap/backend=Lộ_trình_Backend wf:10.5
+duoc: Biết đi sâu bên nào trước và học tiếp ở đâu.
+## Hợp đồng API giữa hai bên | The API contract | hoc | 45
+vi: Phần lớn lỗi ghép nối là do hai bên hiểu khác nhau về cùng một trường dữ liệu.
+y: Viết hợp đồng trước khi code ;; Lỗi cũng có dạng cố định ;; Đổi hợp đồng thì thêm, không bỏ ngay
+loi: Giao diện đoán tên trường ;; Mỗi API trả lỗi một kiểu
+lam: Viết OpenAPI cho 4 đường dẫn của một tính năng, dựng máy chủ giả từ đó, làm giao diện chạy trên máy chủ giả.
+dat: Thay máy chủ giả bằng thật mà giao diện không phải sửa.
+hoi: Ai được đổi hợp đồng? ;; Trường có thể rỗng ghi thế nào?
+hoc: api:7.6 api:1.5 nd:6.1
+nguon: *OpenAPI Specification => https://spec.openapis.org/oas/latest.html
+duoc: Hai bên làm song song trên cùng một hợp đồng.
+## Kiểu dùng chung từ máy chủ tới giao diện | End-to-end types | thuc-hanh | 45
+vi: Đổi tên một trường mà trình biên dịch chỉ ra mọi chỗ hỏng thì ngủ ngon hơn.
+y: Một schema sinh ra kiểu và phép kiểm ;; Kiểm lúc chạy ở biên ;; Không gửi thẳng bản ghi cơ sở dữ liệu ra ngoài
+loi: Ép kiểu `as` cho dữ liệu từ API
+lam: Viết schema bằng Zod, dùng cho cả kiểm đầu vào ở máy chủ và form ở giao diện. Đổi tên một trường.
+dat: Trình biên dịch báo ở cả hai phía sau khi đổi tên.
+hoi: Vì sao kiểu không thay được phép kiểm lúc chạy? ;; Trường nào không được lộ ra?
+hoc: ts:typescript-13-6-lab-schema-nguon-su-that ts:13.2 ts:11.3
+nguon: *Zod => https://zod.dev/
+duoc: Dùng một schema cho cả hai phía.
+## Đăng nhập xuyên hai phía | Auth across the stack | hoc | 60
+vi: Đăng nhập chạm cả cookie, CORS, máy chủ và giao diện. Làm đúng một lần, dùng lại mãi.
+y: Cookie HttpOnly, SameSite, Secure ;; Hết hạn thì làm mới một lần rồi thử lại ;; Quyền kiểm ở máy chủ, giao diện chỉ ẩn nút
+loi: Lưu token ở localStorage ;; Chỉ ẩn nút mà không chặn API
+lam: Làm đăng nhập với giao diện và API khác cổng. Thử: hết hạn, đăng xuất ở tab khác, gọi API trực tiếp khi không có quyền.
+dat: Ba ca đều đúng, ca cuối trả 403.
+hoi: CORS bảo vệ ai? ;; Vì sao ẩn nút không phải bảo mật?
+hoc: wf:7.5 nd:8.1 auth:auth-3-7-lab-phien-cookie
+nguon: *OWASP: Session Management => https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html ;; *MDN: CORS => https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS
+duoc: Làm đăng nhập đúng khi giao diện và API tách nhau.
+## Dữ liệu máy chủ trong giao diện | Server state in the UI | thuc-hanh | 50
+vi: Hiện dữ liệu cũ, bấm hai lần, mất mạng: ba lỗi người dùng thấy đầu tiên.
+y: Đủ bốn trạng thái: tải, rỗng, lỗi, có dữ liệu ;; Cập nhật lạc quan có hoàn tác ;; Bỏ kết quả của yêu cầu cũ
+loi: Chép dữ liệu máy chủ vào state rồi quên làm mới
+lam: Làm danh sách có tìm kiếm và nút thích cập nhật ngay. Làm chậm và làm hỏng API để thử.
+dat: API hỏng thì nút trở lại như cũ, gõ nhanh không hiện kết quả sai thứ tự.
+hoi: Khi nào không nên cập nhật lạc quan? ;; Cache nào phải xoá sau khi thêm?
+hoc: rx:6.1 rx:6.2 rx:8.1
+nguon: *TanStack Query => https://tanstack.com/query/latest/docs/framework/react/overview
+duoc: Giao diện đúng cả khi mạng chậm và API lỗi.
+## Tải tệp từ trình duyệt tới kho lưu trữ | File upload end to end | thuc-hanh | 50
+vi: Gần như ứng dụng nào cũng có ảnh, và đây là cửa tấn công quen thuộc.
+y: Địa chỉ ký sẵn, tải thẳng lên kho ;; Kiểm loại và kích thước ở máy chủ ;; Tên tệp do mình đặt
+loi: Tin phần mở rộng của tệp ;; Đẩy tệp lớn qua API
+lam: Làm tải ảnh đại diện: xem trước, tiến độ, giới hạn 2 MB. Thử đổi đuôi một tệp không phải ảnh.
+dat: Tệp giả bị từ chối ở máy chủ, tải dở không để rác mãi.
+hoi: Ai dọn tệp mồ côi? ;; Vì sao không phục vụ tệp người dùng từ cùng tên miền?
+hoc: aws:2.4 nd:10.1 ws:6.2
+nguon: *OWASP: File Upload => https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html
+duoc: Làm tải tệp an toàn từ đầu tới cuối.
+## Test đi xuyên hai phía | End-to-end testing | thuc-hanh | 60
+vi: Test từng nửa đều xanh mà ghép lại vẫn hỏng là chuyện thường.
+y: Ít test đầu cuối, chọn luồng ra tiền hoặc mất dữ liệu ;; Dữ liệu riêng cho mỗi lần chạy ;; Không chờ bằng số giây
+loi: Viết 200 test đầu cuối
+lam: Viết 3 test Playwright: đăng ký, luồng chính, một ca bị từ chối. Chạy trong CI với cơ sở dữ liệu thật.
+dat: Chạy 10 lần liên tiếp đều xanh.
+hoi: Luồng nào đáng test nhất? ;; Test chập chờn thì làm gì?
+hoc: tst:7.1 tst:7.2 tst:4.1
+nguon: *Playwright: Best Practices => https://playwright.dev/docs/best-practices
+duoc: Có vài test chặn đúng lỗi ghép nối.
+## Đưa cả hai lên cùng một tên miền | Ship both behind one domain | thuc-hanh | 60
+vi: Chạy ở localhost che mất CORS, cookie, biến môi trường và thứ tự triển khai.
+y: Một proxy, hai đường ;; Migration trước, code sau, và code cũ vẫn chạy được ;; Khoá bí mật không vào gói giao diện
+loi: Khoá API nằm trong biến lộ ra trình duyệt ;; Đổi cơ sở dữ liệu làm hỏng bản đang chạy
+lam: Triển khai cả hai sau nginx có HTTPS. Đổi tên một cột theo hai bước mà không ngừng dịch vụ.
+dat: Trong lúc đổi, vòng lặp gọi API không thấy lỗi nào.
+hoi: Triển khai giao diện trước hay API trước? ;; Quay lui thì cơ sở dữ liệu ra sao?
+hoc: dep:bat-dau-tai-day nd:17.1 wf:14.2 doc:10.5
+nguon: *nginx: Reverse Proxy => https://docs.nginx.com/nginx/admin-guide/web-server/reverse-proxy/
+duoc: Triển khai cả hai phía không làm gián đoạn.
+## Mốc: một tính năng dọc hoàn chỉnh | Milestone: one vertical slice | du-an | 180
+vi: Một tính năng đi trọn từ nút bấm tới cơ sở dữ liệu, có test và đang chạy, đáng giá hơn mười tính năng dở.
+y: Hợp đồng, kiểu, giao diện, API, dữ liệu, test, triển khai ;; Làm trọn một lát trước khi mở rộng
+loi: Làm xong toàn bộ API rồi mới làm giao diện
+lam: Chọn một tính năng, ví dụ đặt phòng, làm trọn lát dọc trong một tuần.
+dat: Người lạ dùng được trên địa chỉ công khai, và bạn kể được đường đi của dữ liệu qua từng tệp.
+hoi: Chỗ nào hai bên hiểu nhầm nhau? ;; Lát tiếp theo nhanh hơn vì đã có gì?
+hoc: trang:/courses/fullstack-project=Khoá_Dự_án_Full-stack wf:wf-bao-ve-du-an
+nguon: Vertical slice (Agile Alliance) => https://www.agilealliance.org/glossary/
+truoc: Hợp đồng API giữa hai bên;;Test đi xuyên hai phía
+duoc: Làm trọn một tính năng từ giao diện tới triển khai.

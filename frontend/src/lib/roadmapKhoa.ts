@@ -8,10 +8,13 @@
  * Nguồn:
  *   • `sections` của khoá (API `/courses/:slug`) — id thật để nút "Vào học" mở đúng bài (`?lessonId=`);
  *   • `meta` từ `GET /courses/:slug/roadmap` (content/roadmap-khoa/<slug>.json) — 4 ý: học gì · cần biết trước ·
- *     học xong làm được gì · kết hợp với. Thiếu ⇒ lùi về mô tả bài + bài liền trước + lab/quiz cùng chương.
+ *     học xong làm được gì · kết hợp với. Thiếu ⇒ chỉ còn mô tả bài; không suy đoán bài liên quan (KH-06).
  *
  * Hàm thuần (không React) ⇒ test được (`npx tsx --test frontend/src/lib/roadmapKhoa.test.ts`) và app dùng lại được.
  */
+
+import { catTu, chuSach, danhSoBai } from './soDoHoc';
+import { laChuongDeCuong } from './hocNhanh';
 
 export type LoaiNut =
   | 'bat-dau' // ⭐ Bắt đầu tại đây / giới thiệu / cài đặt
@@ -32,19 +35,21 @@ export interface BaiVao {
   id: number; slug?: string | null; title: string; description?: string | null; lessonType?: string | null;
   videoDurationSeconds?: number | null; sortOrder?: number; isFreePreview?: boolean;
 }
-export interface ChuongVao { id: number; title: string; description?: string | null; sortOrder?: number; lessons?: BaiVao[] }
+export interface ChuongVao { id: number; title: string; tenNgan?: string | null; description?: string | null; sortOrder?: number; lessons?: BaiVao[] }
 
 export interface MoTaBai {
   hoc: string; canBiet: string; lamDuoc: string; ketHop: string;
   canBietBai?: string[]; ketHopBai?: string[]; ketHopKhoa?: string[];
-  /** Từ 22/12/2026 (bảng lesson_previews). */
-  ngonNgu?: 'vi' | 'en'; dangSoan?: boolean; namDuoc?: string[]; khaiNiem?: { ten: string; nghia: string }[]; thucHanh?: { phut: number | null } | null;
-  nguon?: { ten: string; deLam: string; url: string; trong?: boolean }[]; nenHocTruoc?: number[]; dungLaiO?: number[];
+  /** Dữ liệu giáo trình (bảng `lesson_previews`, tuỳ chọn). Thiếu phần nào thì bảng chi tiết ẩn phần đó. */
+  cauHoi?: string; namDuoc?: string[]; khaiNiem?: { ten: string; nghia: string }[];
+  thucHanh?: { phut: number | null; de?: string[]; dat?: string | null } | null;
+  nguon?: { ten: string; deLam?: string; url: string; trong?: boolean }[]; ngonNgu?: 'vi' | 'en';
+  nenHocTruoc?: number[]; dungLaiO?: number[]; dangSoan?: boolean;
 }
 export interface MetaRoadmap {
   khoa?: string;
   chuong?: Record<string, { hoc?: string; lamDuoc?: string }>;
-  bai?: Record<string, MoTaBai>;
+  bai?: Record<string, Partial<MoTaBai>>;
   khoaTen?: Record<string, string>;
 }
 
@@ -60,10 +65,12 @@ export interface NutRoadmap {
   canBietBai: LienKetBai[]; ketHopBai: LienKetBai[]; ketHopKhoa: LienKetKhoa[];
   /** true = 4 ý do biên soạn (meta); false = lùi về mô tả sẵn có. */
   coMoTa: boolean;
+  moTa: string;
+  xemTruoc: Pick<MoTaBai, 'cauHoi' | 'namDuoc' | 'khaiNiem' | 'thucHanh' | 'nguon'>;
 }
 export interface ChangRoadmap {
   id: number; so: number; ten: string; nhan: string; moTa: string; hoc: string; lamDuoc: string;
-  nut: NutRoadmap[]; tong: number; xong: number; thoiLuong: number; trangThai: TrangThai;
+  tenNgan: string | null; nut: NutRoadmap[]; tong: number; xong: number; thoiLuong: number; trangThai: TrangThai;
 }
 export interface RoadmapDung {
   chang: ChangRoadmap[]; tongNut: number; soXong: number; soCoMoTa: number; nutHienTai: number | null;
@@ -71,9 +78,8 @@ export interface RoadmapDung {
 
 /** Tách "EN|||VI" theo ngôn ngữ (giống pickLang của web, nhưng không kéo cả utils vào). */
 export const chonNgu = (s: string | null | undefined, lang: 'vi' | 'en' = 'vi') => {
-  const p = String(s ?? '').split('|||');
-  if (p.length < 2) return p[0].trim();
-  return (lang === 'en' ? p[0] : p[1]).trim() || p[0].trim();
+  const p = String(s ?? '').split('|||').map(chuSach);
+  return (lang === 'en' ? p[0] : p[1]) || p[0] || p[1] || '';
 };
 
 /** Đoán loại nút từ slug / tiêu đề / lessonType (quét thật 14 khoá đủ chuẩn, 28/11/2026). */
@@ -103,12 +109,12 @@ export const LOAI_PHAI: ReadonlySet<LoaiNut> = new Set<LoaiNut>(['lab', 'code-la
 
 /** "3.2 — Khoá ngoại…" ⇒ số "3.2" + tên "Khoá ngoại…". "Lab 1 — CT Shop…" ⇒ "Lab 1". */
 export function tachSo(ten: string): { so: string | null; ten: string } {
-  const m = /^\s*((?:\d+(?:\.\d+)*[a-z]?|[A-Z]\.?\d*|\d+\.[A-Z]|Lab\s*\d+|PE\d+|FE\d+|PT\d+))\s*[—–:-]\s*(.+)$/u.exec(ten);
+  const m = /^\s*((?:\d+(?:\.\d+)*[a-z]?|KĐ\.\d+|[A-Z]\.?\d*|\d+\.[A-Z]|Lab\s*\d+|PE\d+|FE\d+|PT\d+))\s*[—–:-]\s*(.+)$/u.exec(ten);
   if (m && m[2].trim()) return { so: m[1].replace(/\s+/g, ' '), ten: m[2].trim() };
   return { so: null, ten: ten.trim() };
 }
 
-const cat = (s: string, n = 260) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s);
+const cat = (s: string, n = 260) => catTu(s, n);
 
 /**
  * Dựng sơ đồ. `xong(id)` = bài đã học xong; `hienTai` = id bài đang học (trang learn) hoặc null ⇒ tự lấy bài
@@ -130,8 +136,10 @@ export function dungRoadmap(
   const phang: Array<{ b: BaiVao; ci: number }> = chuongDs.flatMap((c, ci) => c.lessons.map((b) => ({ b, ci })));
   const theoSlug = new Map<string, BaiVao>();
   phang.forEach(({ b }) => { if (b.slug) theoSlug.set(b.slug, b); });
-  const lk = (slug: string): LienKetBai | null => {
-    const b = theoSlug.get(slug);
+  const theoId = new Map(phang.map(({ b }) => [b.id, b]));
+  const lk = (slug: string) => doiLk(theoSlug.get(slug));
+  const lkId = (id: number) => doiLk(theoId.get(id));
+  const doiLk = (b: BaiVao | undefined): LienKetBai | null => {
     return b ? { id: b.id, ten: tachSo(chonNgu(b.title, lang)).ten, loai: loaiBai(b) } : null;
   };
 
@@ -143,32 +151,34 @@ export function dungRoadmap(
     const tenDu = chonNgu(c.title, lang);
     // "Chương 3 — Bảng, ràng buộc…" ⇒ nhãn "Chương 3" + tên "Bảng, ràng buộc…"
     const m = /^\s*((?:Chương|Chapter|Section|Mục|Phần|Part)\s*[\dA-Z]+|⭐\s*\S+)\s*[—–:-]\s*(.+)$/iu.exec(tenDu);
-    const nhan = m ? m[1] : `Chặng ${ci + 1}`;
+    const nhan = laChuongDeCuong(c.lessons) ? (lang === 'en' ? 'Syllabus' : 'Đề cương') : m ? m[1] : `${lang === 'en' ? 'Part' : 'Chặng'} ${ci + 1}`;
     const ten = m ? m[2] : tenDu;
     const dau = c.lessons[0]?.slug ?? '';
     const mc = (dau && meta?.chuong?.[dau]) || {};
+    const tach = c.lessons.map((b) => tachSo(chonNgu(b.title, lang)));
+    const soBai = danhSoBai(tenDu, tach.map((x) => x.so));
     const nut: NutRoadmap[] = c.lessons.map((b, bi) => {
       const loai = loaiBai(b);
-      const { so, ten: tenBai } = tachSo(chonNgu(b.title, lang));
+      const so = soBai[bi];
+      // "Lab 8 — Có kẻ thử SSH…" ở chương đánh số 8.x ⇒ số 8.6, chữ "Lab 8" giữ trong tên.
+      const tenBai = so !== tach[bi].so && tach[bi].so ? `${tach[bi].so} — ${tach[bi].ten}` : tach[bi].ten;
       const md = b.slug ? meta?.bai?.[b.slug] : undefined;
-      const truoc = bi > 0 ? c.lessons[bi - 1] : (ci > 0 ? chuongDs[ci - 1].lessons[chuongDs[ci - 1].lessons.length - 1] : undefined);
-      const cungChuongThucHanh = c.lessons.filter((x) => x.id !== b.id && LOAI_PHAI.has(loaiBai(x))).slice(0, 2);
       const trangThai: TrangThai = xong(b.id) ? 'xong' : b.id === nutHienTai ? 'dang' : 'chua';
-      const coMoTa = Boolean(md && !md.dangSoan);
-      if (coMoTa) soCoMoTa++;
-      const moTa = cat(chonNgu(b.description, lang));
+      if (md && !md.dangSoan) soCoMoTa++;
+      const moTa = cat(chonNgu(b.description, lang), 900);
       const nutMoi: NutRoadmap = {
         id: b.id, slug: b.slug ?? String(b.id), ten: tenBai, so, loai, ben: LOAI_PHAI.has(loai) ? 'phai' : 'trai',
         thoiLuong: Math.max(0, Number(b.videoDurationSeconds) || 0), trangThai, hocThu: Boolean(b.isFreePreview), thuTu: thuTu++,
-        hoc: md?.hoc || moTa,
-        canBiet: md && !md.canBiet && md.ngonNgu ? '' : md?.canBiet || (truoc ? `Học xong bài trước: ${tachSo(chonNgu(truoc.title, lang)).ten}.` : 'Không cần nền trước — đây là điểm bắt đầu của khoá.'),
-        lamDuoc: md?.lamDuoc || '',
-        // Không có mô tả biên soạn ⇒ KHÔNG tự viết câu; ngăn chi tiết chỉ hiện link lab/quiz cùng chương (dữ liệu thật).
+        hoc: chuSach(md?.hoc) || moTa, moTa,
+        // KH-06: không có dữ liệu thật thì để trống (bảng chi tiết ẩn mục), KHÔNG lấy bài liền trước/liền sau thay vào.
+        canBiet: chuSach(md?.canBiet),
+        lamDuoc: chuSach(md?.lamDuoc),
         ketHop: md?.ketHop || '',
-        canBietBai: (md ? (md.canBietBai ?? []).map(lk) : [truoc?.slug ? lk(truoc.slug) : null]).filter((x): x is LienKetBai => Boolean(x)),
-        ketHopBai: (md ? (md.ketHopBai ?? []).map(lk) : cungChuongThucHanh.map((x) => (x.slug ? lk(x.slug) : null))).filter((x): x is LienKetBai => Boolean(x)),
+        canBietBai: md?.nenHocTruoc?.length ? md.nenHocTruoc.map(lkId).filter((x): x is LienKetBai => Boolean(x)) : (md?.canBietBai ?? []).map(lk).filter((x): x is LienKetBai => Boolean(x)),
+        ketHopBai: md?.dungLaiO?.length ? md.dungLaiO.map(lkId).filter((x): x is LienKetBai => Boolean(x)) : (md?.ketHopBai ?? []).map(lk).filter((x): x is LienKetBai => Boolean(x)),
         ketHopKhoa: (md?.ketHopKhoa ?? []).map((s) => ({ slug: s, ten: meta?.khoaTen?.[s] ?? s })),
-        coMoTa,
+        coMoTa: Boolean(md && !md.dangSoan),
+        xemTruoc: { cauHoi: md?.cauHoi, namDuoc: md?.namDuoc?.map(chuSach), khaiNiem: md?.khaiNiem?.map((k) => ({ ten: chuSach(k.ten), nghia: chuSach(k.nghia) })), thucHanh: md?.thucHanh, nguon: md?.nguon },
       };
       return nutMoi;
     });
@@ -176,8 +186,8 @@ export function dungRoadmap(
     const soXong = nut.filter((n) => n.trangThai === 'xong').length;
     return {
       id: c.id, so: ci, ten, nhan, moTa: cat(chonNgu(c.description, lang), 320),
-      hoc: mc.hoc || cat(chonNgu(c.description, lang), 320), lamDuoc: mc.lamDuoc || '',
-      nut, tong: nut.length, xong: soXong, thoiLuong: nut.reduce((t, n) => t + n.thoiLuong, 0),
+      hoc: mc.hoc || cat(chonNgu(c.description, lang), 900), lamDuoc: mc.lamDuoc || '',
+      tenNgan: c.tenNgan?.trim() || null, nut, tong: nut.length, xong: soXong, thoiLuong: nut.reduce((t, n) => t + n.thoiLuong, 0),
       // KH-01: "đang học" = chương chứa bài đang mở, KHÔNG phải "có ít nhất một bài đã học".
       trangThai: soXong === nut.length ? 'xong' : nut.some((n) => n.id === nutHienTai) ? 'dang' : 'chua',
     };

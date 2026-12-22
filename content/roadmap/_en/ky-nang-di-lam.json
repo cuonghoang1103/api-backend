@@ -1,0 +1,172 @@
+{
+ "_": {
+  "ten": "Workplace Skills for Software People",
+  "moTa": "The part outside the code that decides what work you are given: communication, writing, meetings, taking feedback, estimation, technical English, information security, job search and interviews. Every step has something to do right away."
+ },
+ "_chang": {
+  "1 · Giao tiếp hằng ngày": {
+   "ten": "1 · Everyday Communication",
+   "tenNgan": "Everyday Communication"
+  },
+  "2 · Viết trong công việc": {
+   "ten": "2 · Writing at Work",
+   "tenNgan": "Writing at Work"
+  },
+  "3 · Họp, trình bày, góp ý": {
+   "ten": "3 · Meetings, Talks, Feedback",
+   "tenNgan": "Meetings, Talks, Feedback"
+  },
+  "4 · Quản lý việc và thời gian": {
+   "ten": "4 · Managing Tasks and Time",
+   "tenNgan": "Managing Tasks and Time"
+  },
+  "5 · Tiếng Anh kỹ thuật": {
+   "ten": "5 · Technical English",
+   "tenNgan": "Technical English"
+  },
+  "6 · Tìm việc và phỏng vấn": {
+   "ten": "6 · Job Search and Interviews",
+   "tenNgan": "Job Search and Interviews"
+  }
+ },
+ "1 · Giao tiếp hằng ngày › Báo tiến độ ngắn gọn": {
+  "ten": "Status Updates People Read",
+  "moTa": "You can report progress in one minute, with results and blockers clear."
+ },
+ "1 · Giao tiếp hằng ngày › Hỏi và nhờ giúp đúng cách": {
+  "ten": "Asking for Help",
+  "moTa": "You ask questions people can answer right away."
+ },
+ "1 · Giao tiếp hằng ngày › Làm việc bất đồng bộ": {
+  "ten": "Async and Remote Work",
+  "moTa": "You write self-contained messages and record decisions in the right place."
+ },
+ "1 · Giao tiếp hằng ngày › Dự án: một tuần giao tiếp có đo": {
+  "ten": "Project: A Measured Week",
+  "moTa": "You have a communication template tested over a real week."
+ },
+ "1 · Giao tiếp hằng ngày › Kiểm tra chặng: Giao tiếp hằng ngày": {
+  "ten": "Stage Check: Everyday Communication",
+  "moTa": "You know which parts of \"Everyday Communication\" you have mastered and which to revisit."
+ },
+ "2 · Viết trong công việc › Email và tin nhắn công việc": {
+  "ten": "Work Email",
+  "moTa": "You can write short emails with a clear request and deadline."
+ },
+ "2 · Viết trong công việc › Ticket và báo lỗi": {
+  "ten": "Tickets and Bug Reports",
+  "moTa": "You can write tickets and bug reports others can act on immediately."
+ },
+ "2 · Viết trong công việc › Commit, PR và README": {
+  "ten": "Commits, PRs and READMEs",
+  "moTa": "You write commits, PRs and READMEs a stranger can follow."
+ },
+ "2 · Viết trong công việc › Viết tài liệu kỹ thuật ngắn": {
+  "ten": "Short Technical Documents",
+  "moTa": "You can write a one-page technical proposal with a clear recommendation."
+ },
+ "2 · Viết trong công việc › Dự án: gói tài liệu cho một dự án thật": {
+  "ten": "Project: A Doc Pack",
+  "moTa": "You have project docs a newcomer can use."
+ },
+ "2 · Viết trong công việc › Kiểm tra chặng: Viết trong công việc": {
+  "ten": "Stage Check: Writing at Work",
+  "moTa": "You know which parts of \"Writing at Work\" you have mastered and which to revisit."
+ },
+ "3 · Họp, trình bày, góp ý › Họp ra được việc": {
+  "ten": "Meetings with Outcomes",
+  "moTa": "You can prepare, run and close a short meeting."
+ },
+ "3 · Họp, trình bày, góp ý › Nhận góp ý mà không tự ái": {
+  "ten": "Receiving Feedback",
+  "moTa": "You can take feedback, work through each point and reply politely."
+ },
+ "3 · Họp, trình bày, góp ý › Góp ý cho người khác": {
+  "ten": "Giving Feedback",
+  "moTa": "You can give specific, respectful, actionable comments."
+ },
+ "3 · Họp, trình bày, góp ý › Trình bày ba phút": {
+  "ten": "A Three-Minute Talk",
+  "moTa": "You can present a project in three minutes, with a backup demo."
+ },
+ "3 · Họp, trình bày, góp ý › Xử lý bất đồng trong nhóm": {
+  "ten": "Handling Disagreement",
+  "moTa": "You can raise hard topics and still protect the work and the relationship."
+ },
+ "3 · Họp, trình bày, góp ý › Dự án: demo cho người ngoài nhóm": {
+  "ten": "Project: Demo to Outsiders",
+  "moTa": "You can run a demo session and use the feedback to improve."
+ },
+ "3 · Họp, trình bày, góp ý › Kiểm tra chặng: Họp & góp ý": {
+  "ten": "Stage Check: Meetings, Talks, Feedback",
+  "moTa": "You know which parts of \"Meetings, Talks, Feedback\" you have mastered and which to revisit."
+ },
+ "4 · Quản lý việc và thời gian › Chia việc và ước lượng": {
+  "ten": "Breaking Down and Estimating",
+  "moTa": "You estimate in ranges and learn from the misses."
+ },
+ "4 · Quản lý việc và thời gian › Ưu tiên khi quá nhiều việc": {
+  "ten": "Prioritizing",
+  "moTa": "You can pick the most important task and say no with an alternative."
+ },
+ "4 · Quản lý việc và thời gian › Tập trung sâu và chăm sức khoẻ": {
+  "ten": "Focus and Sustainable Pace",
+  "moTa": "You have focus blocks and a pace you can sustain."
+ },
+ "4 · Quản lý việc và thời gian › Giữ bí mật và an toàn thông tin": {
+  "ten": "Confidentiality and Security",
+  "moTa": "You keep confidentiality commitments and protect your accounts."
+ },
+ "4 · Quản lý việc và thời gian › Dự án: hai tuần làm việc có nhật ký": {
+  "ten": "Project: A Two-Week Work log",
+  "moTa": "You have a work log and three results you can talk about."
+ },
+ "4 · Quản lý việc và thời gian › Kiểm tra chặng: Quản lý việc": {
+  "ten": "Stage Check: Managing Tasks and Time",
+  "moTa": "You know which parts of \"Managing Tasks and Time\" you have mastered and which to revisit."
+ },
+ "5 · Tiếng Anh kỹ thuật › Đọc tài liệu và thông báo lỗi": {
+  "ten": "Reading Docs and Errors",
+  "moTa": "You can find what you need in English documentation."
+ },
+ "5 · Tiếng Anh kỹ thuật › Viết tiếng Anh ngắn mà đúng": {
+  "ten": "Writing Simple English",
+  "moTa": "You can write short PRs, tickets and emails in English."
+ },
+ "5 · Tiếng Anh kỹ thuật › Nói trong standup, demo, phỏng vấn": {
+  "ten": "Speaking at Work",
+  "moTa": "You can describe your part of the work and ask when you don't understand."
+ },
+ "5 · Tiếng Anh kỹ thuật › Dự án: một ngày làm việc bằng tiếng Anh": {
+  "ten": "Project: One Workday in English",
+  "moTa": "You can do a full day of technical work in English."
+ },
+ "5 · Tiếng Anh kỹ thuật › Kiểm tra chặng: Tiếng Anh kỹ thuật": {
+  "ten": "Stage Check: Technical English",
+  "moTa": "You know which parts of \"Technical English\" you have mastered and which to revisit."
+ },
+ "6 · Tìm việc và phỏng vấn › Đọc tin tuyển dụng và chọn chỗ": {
+  "ten": "Reading Job Posts",
+  "moTa": "You can read job posts and choose where to apply, with reasons."
+ },
+ "6 · Tìm việc và phỏng vấn › CV và hồ sơ có bằng chứng": {
+  "ten": "CV with Evidence",
+  "moTa": "You have a one-page CV where every line can be proven."
+ },
+ "6 · Tìm việc và phỏng vấn › Phỏng vấn hành vi bằng câu chuyện thật": {
+  "ten": "Behavioral Interviews",
+  "moTa": "You can tell true stories concisely and make your part clear."
+ },
+ "6 · Tìm việc và phỏng vấn › Đàm phán và đọc offer": {
+  "ten": "Offers and Negotiation",
+  "moTa": "You can understand an offer and ask politely for changes."
+ },
+ "6 · Tìm việc và phỏng vấn › Dự án cuối: chiến dịch tìm việc ba tuần": {
+  "ten": "Capstone: A Three-Week Job Search",
+  "moTa": "You can run a job search with your own numbers."
+ },
+ "6 · Tìm việc và phỏng vấn › Kiểm tra chặng: Tìm việc & phỏng vấn": {
+  "ten": "Stage Check: Job Search and Interviews",
+  "moTa": "You know which parts of \"Job Search and Interviews\" you have mastered and which to revisit."
+ }
+}

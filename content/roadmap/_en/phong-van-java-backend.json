@@ -1,0 +1,300 @@
+{
+ "_": {
+  "ten": "Java Backend Interviews",
+  "moTa": "Prepare for Java backend interviews from internship to three or four years of experience: Java Core and multithreading, Spring Boot, SQL with indexes and partitioning, NoSQL, Redis and sharding, Kafka, microservices and system design, cloud, DSA, project stories and trade-offs, using AI, English and behavioral interviews. Each step has common questions with sample answers and lessons on this site."
+ },
+ "_chang": {
+  "1 · Java Core": {
+   "ten": "1 · Java Core",
+   "tenNgan": "Java Core"
+  },
+  "2 · Đa luồng Java": {
+   "ten": "2 · Java Multithreading",
+   "tenNgan": "Java Multithreading"
+  },
+  "3 · Spring Boot": {
+   "ten": "3 · Spring Boot",
+   "tenNgan": "Spring Boot"
+  },
+  "4 · SQL & PostgreSQL": {
+   "ten": "4 · SQL & PostgreSQL",
+   "tenNgan": "SQL & PostgreSQL"
+  },
+  "5 · NoSQL, Redis & sharding": {
+   "ten": "5 · NoSQL, Redis & Sharding",
+   "tenNgan": "NoSQL, Redis & Sharding"
+  },
+  "6 · Kafka & messaging": {
+   "ten": "6 · Kafka & Messaging",
+   "tenNgan": "Kafka & Messaging"
+  },
+  "7 · Microservice & system design": {
+   "ten": "7 · Microservice & System Design",
+   "tenNgan": "Microservice & System Design"
+  },
+  "8 · Cloud & DevOps": {
+   "ten": "8 · Cloud & DevOps",
+   "tenNgan": "Cloud & DevOps"
+  },
+  "9 · DSA & coding": {
+   "ten": "9 · DSA & Coding",
+   "tenNgan": "DSA & Coding"
+  },
+  "10 · Kể dự án": {
+   "ten": "10 · Talking About Your Projects",
+   "tenNgan": "Project Stories"
+  },
+  "11 · Dùng AI khi code": {
+   "ten": "11 · Using AI to Code",
+   "tenNgan": "Using AI to Code"
+  },
+  "12 · Tiếng Anh & phỏng vấn hành vi": {
+   "ten": "12 · English & Behavioral Interviews",
+   "tenNgan": "English & Behavioral"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "1 · Java Core › JVM, bộ nhớ và thu gom rác": {
+  "ten": "The JVM, Memory and Garbage Collection",
+  "moTa": "Stack, heap and Metaspace, generational GC, G1 vs ZGC, the JVM in containers, diagnosing OOM. Interviewers use this to see whether you can handle a production incident."
+ },
+ "1 · Java Core › Kiểu dữ liệu, String và equals/hashCode": {
+  "ten": "Data Types, String and equals/hashCode",
+  "moTa": "== vs equals, the Integer cache, immutable String, StringBuilder, the equals/hashCode contract, BigDecimal for money, pass-by-value."
+ },
+ "1 · Java Core › Collections bên trong: ArrayList, HashMap, ConcurrentHashMap": {
+  "ten": "Inside Collections: ArrayList, HashMap, ConcurrentHashMap",
+  "moTa": "How HashMap hashes, resizes and treeifies; ConcurrentHashMap in Java 8; TreeMap; LinkedHashMap as an LRU cache; fail-fast iterators."
+ },
+ "1 · Java Core › Generics, exception và I/O": {
+  "ten": "Generics, Exceptions and I/O",
+  "moTa": "Type erasure, PECS, checked vs unchecked, try-with-resources, finally, I/O vs NIO, deserialization risks."
+ },
+ "1 · Java Core › Lambda, Stream và Optional": {
+  "ten": "Lambdas, Streams and Optional",
+  "moTa": "Functional interfaces, lazy streams, map/flatMap, toMap with duplicate keys, parallel streams, and where Optional belongs."
+ },
+ "1 · Java Core › Java 8 → 21/25: tính năng và nâng cấp": {
+  "ten": "Java 8 to 21/25: Features and Upgrades",
+  "moTa": "LTS releases, records, sealed classes, pattern matching, virtual threads, upgrading 8 → 17 → 21 and javax → jakarta."
+ },
+ "1 · Java Core › Thực hành chặng: Java Core": {
+  "ten": "Stage Practice: Java Core",
+  "moTa": "You can do the main work of the \"Java Core\" stage on your own."
+ },
+ "1 · Java Core › Kiểm tra chặng: Java Core": {
+  "ten": "Stage Check: Java Core",
+  "moTa": "You know which parts of \"Java Core\" you have mastered and which to revisit."
+ },
+ "2 · Đa luồng Java › Thread, synchronized, volatile và JMM": {
+  "ten": "Threads, Synchronized, Volatile and the JMM",
+  "moTa": "Thread lifecycle, happens-before, synchronized vs volatile, double-checked locking, wait/notify, interruption."
+ },
+ "2 · Đa luồng Java › Lock, atomic và CAS": {
+  "ten": "Locks, Atomics and CAS",
+  "moTa": "ReentrantLock vs synchronized, ReadWriteLock, StampedLock, CAS, ABA, LongAdder, AQS."
+ },
+ "2 · Đa luồng Java › ExecutorService, ThreadPoolExecutor và CompletableFuture": {
+  "ten": "ExecutorService, ThreadPoolExecutor and CompletableFuture",
+  "moTa": "The seven pool parameters, the order tasks are accepted, rejection policies, pool sizing, and composing work and handling errors with CompletableFuture."
+ },
+ "2 · Đa luồng Java › Deadlock, ThreadLocal và virtual thread": {
+  "ten": "Deadlock, ThreadLocal and Virtual Threads",
+  "moTa": "The four deadlock conditions, finding one with jstack, ThreadLocal leaks in pools, virtual threads and pinning."
+ },
+ "2 · Đa luồng Java › Thực hành chặng: Đa luồng Java": {
+  "ten": "Stage Practice: Java Multithreading",
+  "moTa": "You can do the main work of the \"Java Multithreading\" stage on your own."
+ },
+ "2 · Đa luồng Java › Kiểm tra chặng: Đa luồng Java": {
+  "ten": "Stage Check: Java Multithreading",
+  "moTa": "You know which parts of \"Java Multithreading\" you have mastered and which to revisit."
+ },
+ "3 · Spring Boot › IoC, DI, bean và proxy": {
+  "ten": "IoC, DI, Beans and Proxies",
+  "moTa": "Constructor injection, scopes, the bean lifecycle, auto-configuration, and why @Transactional does nothing when called from the same class."
+ },
+ "3 · Spring Boot › REST API, validation và xử lý lỗi": {
+  "ten": "REST APIs, Validation and Error Handling",
+  "moTa": "The path of a request, DTOs, status codes, idempotency, Bean Validation, ProblemDetail."
+ },
+ "3 · Spring Boot › JPA/Hibernate và giao dịch": {
+  "ten": "JPA/Hibernate and Transactions",
+  "moTa": "N+1, lazy vs eager, the persistence context, propagation, isolation, optimistic and pessimistic locking, connection pools."
+ },
+ "3 · Spring Boot › Spring Security, JWT và bảo mật API": {
+  "ten": "Spring Security, JWT and API Security",
+  "moTa": "The filter chain, BCrypt, JWT, sessions vs tokens, CORS/CSRF, IDOR."
+ },
+ "3 · Spring Boot › Test, cache, việc nền và quan sát": {
+  "ten": "Testing, Caching, Background Jobs and Observability",
+  "moTa": "Unit vs integration tests, Testcontainers, @Cacheable with Redis, @Async, outbox, Actuator, Micrometer, tracing."
+ },
+ "3 · Spring Boot › Thực hành chặng: Spring Boot": {
+  "ten": "Stage Practice: Spring Boot",
+  "moTa": "You can do the main work of the \"Spring Boot\" stage on your own."
+ },
+ "3 · Spring Boot › Kiểm tra chặng: Spring Boot": {
+  "ten": "Stage Check: Spring Boot",
+  "moTa": "You know which parts of \"Spring Boot\" you have mastered and which to revisit."
+ },
+ "4 · SQL & PostgreSQL › Index và EXPLAIN": {
+  "ten": "Indexes and EXPLAIN",
+  "moTa": "B-trees, composite indexes and column order, when an index is not used, covering and partial indexes, reading EXPLAIN ANALYZE."
+ },
+ "4 · SQL & PostgreSQL › Giao dịch, mức cô lập và khoá": {
+  "ten": "Transactions, Isolation Levels and Locking",
+  "moTa": "ACID, read phenomena, MVCC, lost updates, database deadlocks, long transactions."
+ },
+ "4 · SQL & PostgreSQL › Partition, nhân bản, pool kết nối và migration": {
+  "ten": "Partitioning, Replication, Connection Pools and Migrations",
+  "moTa": "Partitioning vs sharding, read replicas, PgBouncer, backup/PITR, zero-downtime schema changes."
+ },
+ "4 · SQL & PostgreSQL › Thực hành chặng: SQL & PostgreSQL": {
+  "ten": "Stage Practice: SQL & PostgreSQL",
+  "moTa": "You can do the main work of the \"SQL & PostgreSQL\" stage on your own."
+ },
+ "4 · SQL & PostgreSQL › Kiểm tra chặng: SQL & PostgreSQL": {
+  "ten": "Stage Check: SQL & PostgreSQL",
+  "moTa": "You know which parts of \"SQL & PostgreSQL\" you have mastered and which to revisit."
+ },
+ "5 · NoSQL, Redis & sharding › Redis làm cache cho đúng": {
+  "ten": "Redis as a Cache, Done Right",
+  "moTa": "Why Redis is fast, data structures, cache-aside, stampede/penetration/avalanche, eviction, distributed locks."
+ },
+ "5 · NoSQL, Redis & sharding › Redis bền vững, nhân bản và Cluster": {
+  "ten": "Redis Persistence, Replication and Cluster",
+  "moTa": "RDB vs AOF, asynchronous replication, Sentinel, Cluster with 16384 slots."
+ },
+ "5 · NoSQL, Redis & sharding › MongoDB và sharding": {
+  "ten": "MongoDB and Sharding",
+  "moTa": "When to choose NoSQL, embed or reference, the ESR index rule, transactions, shard keys, and sharding in general."
+ },
+ "5 · NoSQL, Redis & sharding › Thực hành chặng: NoSQL, Redis & sharding": {
+  "ten": "Stage Practice: NoSQL, Redis & Sharding",
+  "moTa": "You can do the main work of the \"NoSQL, Redis & Sharding\" stage on your own."
+ },
+ "5 · NoSQL, Redis & sharding › Kiểm tra chặng: NoSQL, Redis & sharding": {
+  "ten": "Stage Check: NoSQL, Redis & Sharding",
+  "moTa": "You know which parts of \"NoSQL, Redis & Sharding\" you have mastered and which to revisit."
+ },
+ "6 · Kafka & messaging › Kafka: topic, partition, consumer group, giao nhận": {
+  "ten": "Kafka: Topics, Partitions, Consumer Groups, Delivery",
+  "moTa": "Partitions and ordering, consumer groups, acks/ISR, at-least-once vs exactly-once, committing offsets, Kafka vs RabbitMQ."
+ },
+ "6 · Kafka & messaging › Thực hành chặng: Kafka & messaging": {
+  "ten": "Stage Practice: Kafka & Messaging",
+  "moTa": "You can do the main work of the \"Kafka & Messaging\" stage on your own."
+ },
+ "6 · Kafka & messaging › Kiểm tra chặng: Kafka & messaging": {
+  "ten": "Stage Check: Kafka & Messaging",
+  "moTa": "You know which parts of \"Kafka & Messaging\" you have mastered and which to revisit."
+ },
+ "7 · Microservice & system design › Microservice: ranh giới, giao tiếp và nhất quán": {
+  "ten": "Microservices: Boundaries, Communication and Consistency",
+  "moTa": "Monolith vs microservices, synchronous vs asynchronous, saga, outbox, timeouts/retries/circuit breakers, tracing."
+ },
+ "7 · Microservice & system design › System design trong phỏng vấn": {
+  "ten": "System Design in Interviews",
+  "moTa": "A four-step framework, estimation, URL shortener, rate limiter, cache/CDN/replica/queue, CAP, ID generation."
+ },
+ "7 · Microservice & system design › Thực hành chặng: Microservice & system design": {
+  "ten": "Stage Practice: Microservice & System Design",
+  "moTa": "You can do the main work of the \"Microservice & System Design\" stage on your own."
+ },
+ "7 · Microservice & system design › Kiểm tra chặng: Microservice & system design": {
+  "ten": "Stage Check: Microservice & System Design",
+  "moTa": "You know which parts of \"Microservice & System Design\" you have mastered and which to revisit."
+ },
+ "8 · Cloud & DevOps › Docker cho ứng dụng Java": {
+  "ten": "Docker for Java Applications",
+  "moTa": "Multi-stage builds, layer caching, running as non-root, the JVM in containers, exit 137, graceful shutdown."
+ },
+ "8 · Cloud & DevOps › AWS cơ bản cho backend Java": {
+  "ten": "AWS Basics for Java Backends",
+  "moTa": "Least-privilege IAM, regions and AZs, ECS Fargate vs EC2 vs Lambda, Java Lambda and SnapStart, SQS with a DLQ."
+ },
+ "8 · Cloud & DevOps › CI/CD và đưa lên production": {
+  "ten": "CI/CD and Shipping to Production",
+  "moTa": "A build, test, package and deploy pipeline, secrets, rollback, smoke tests."
+ },
+ "8 · Cloud & DevOps › Thực hành chặng: Cloud & DevOps": {
+  "ten": "Stage Practice: Cloud & DevOps",
+  "moTa": "You can do the main work of the \"Cloud & DevOps\" stage on your own."
+ },
+ "8 · Cloud & DevOps › Kiểm tra chặng: Cloud & DevOps": {
+  "ten": "Stage Check: Cloud & DevOps",
+  "moTa": "You know which parts of \"Cloud & DevOps\" you have mastered and which to revisit."
+ },
+ "9 · DSA & coding › Vòng coding: mẫu bài và cách thể hiện": {
+  "ten": "The Coding Round: Patterns and How to Present",
+  "moTa": "Big-O, hash maps, two pointers, sliding window, binary search, trees/graphs, heaps, dynamic programming, and talking through your solution."
+ },
+ "9 · DSA & coding › Bài code đặc trưng Java": {
+  "ten": "Typical Java Coding Questions",
+  "moTa": "LRU cache, bounded blocking queue, two threads printing in turn, thread-safe singleton, token bucket."
+ },
+ "9 · DSA & coding › Thực hành chặng: DSA & coding": {
+  "ten": "Stage Practice: DSA & Coding",
+  "moTa": "You can do the main work of the \"DSA & Coding\" stage on your own."
+ },
+ "9 · DSA & coding › Kiểm tra chặng: DSA & coding": {
+  "ten": "Stage Check: DSA & Coding",
+  "moTa": "You know which parts of \"DSA & Coding\" you have mastered and which to revisit."
+ },
+ "10 · Kể dự án › Dự án trong CV và câu chuyện STAR": {
+  "ten": "CV Projects and STAR Stories",
+  "moTa": "Your role, your decisions and measurable results. In STAR, say \"I\", not \"we\"."
+ },
+ "10 · Kể dự án › Đánh đổi, sự cố và nâng cấp hệ thống": {
+  "ten": "Trade-Offs, Incidents and System Upgrades",
+  "moTa": "Tell one decision with a trade-off, one production incident and one migration or upgrade."
+ },
+ "10 · Kể dự án › Thực hành chặng: Kể dự án": {
+  "ten": "Stage Practice: Project Stories",
+  "moTa": "You can do the main work of the \"Project Stories\" stage on your own."
+ },
+ "10 · Kể dự án › Kiểm tra chặng: Kể dự án": {
+  "ten": "Stage Check: Project Stories",
+  "moTa": "You know which parts of \"Project Stories\" you have mastered and which to revisit."
+ },
+ "11 · Dùng AI khi code › AI coding: dùng giỏi và kiểm chứng được": {
+  "ten": "AI Coding: Use It Well and Verify It",
+  "moTa": "Answer \"how do you use AI?\" honestly, verify AI-written code, and know the security and licensing risks."
+ },
+ "11 · Dùng AI khi code › Thực hành chặng: Dùng AI khi code": {
+  "ten": "Stage Practice: Using AI to Code",
+  "moTa": "You can do the main work of the \"Using AI to Code\" stage on your own."
+ },
+ "11 · Dùng AI khi code › Kiểm tra chặng: Dùng AI khi code": {
+  "ten": "Stage Check: Using AI to Code",
+  "moTa": "You know which parts of \"Using AI to Code\" you have mastered and which to revisit."
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Tiếng Anh trong phỏng vấn kỹ thuật": {
+  "ten": "English in Technical Interviews",
+  "moTa": "Introduce yourself, explain a project, use technical vocabulary, and recover when you don't understand a question."
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Phỏng vấn hành vi và phỏng vấn thử": {
+  "ten": "Behavioral and Mock Interviews",
+  "moTa": "Teamwork, conflict, pressure and learning, plus a full mock interview with a scorecard."
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Thực hành chặng: Tiếng Anh & phỏng vấn hành vi": {
+  "ten": "Stage Practice: English & Behavioral",
+  "moTa": "You can do the main work of the \"English & Behavioral\" stage on your own."
+ },
+ "12 · Tiếng Anh & phỏng vấn hành vi › Kiểm tra chặng: Tiếng Anh & phỏng vấn hành vi": {
+  "ten": "Stage Check: English & Behavioral",
+  "moTa": "You know which parts of \"English & Behavioral\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: buổi phỏng vấn thử trọn vẹn 90 phút": {
+  "ten": "Project: A Full 90-minute Mock Interview",
+  "moTa": "You have been through a full mock interview and know what to fix."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

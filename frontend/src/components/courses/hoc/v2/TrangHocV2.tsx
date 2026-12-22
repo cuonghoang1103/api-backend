@@ -111,6 +111,7 @@ export default function TrangHocV2({
   course,
   currentLesson,
   lessonDetail,
+  progress,
   isCompleted,
   daXongBai,
   overallProgress,
@@ -360,6 +361,14 @@ export default function TrangHocV2({
   );
 
   const sections = useMemo(() => course.sections ?? [], [course.sections]);
+  // Chỗ đang dừng của từng bài cho thẻ "Bạn đang ở đây"; bài đang mở lấy giây thật của trình phát.
+  const giayDangO = useCallback(
+    (id: number) => {
+      const luu = progress.find((p) => p.lessonId === id && !p.isCompleted)?.lastPositionSeconds ?? 0;
+      return id === currentLesson?.id ? (layGiayVideo() || luu) : luu;
+    },
+    [progress, currentLesson?.id, layGiayVideo],
+  );
   const tenKhoa = giaiMa(pickLang(course.title, locale));
   const soBaiXong = useMemo(
     () => flatLessons.filter((f) => isCompleted(f.lesson.id)).length,
@@ -582,12 +591,13 @@ export default function TrangHocV2({
           lang={nn}
           yeuCau={yeuCauSoDo}
           hocDuoc={hocDuocSoDo}
-          moToanMan
+          tenKhoa={tenKhoa}
+          giayDang={giayDangO}
           onDong={() => setMoSoDo(false)}
           onVaoHoc={(id) => {
             setMoSoDo(false);
             const f = flatLessons.find((x) => x.lesson.id === id);
-            if (f) chonBaiV2(f.lesson);
+            if (f && id !== currentLesson?.id) chonBaiV2(f.lesson);
           }}
         />
       )}

@@ -1,0 +1,217 @@
+@slug cloud-architect
+# Nền tảng Cloud | Nền tảng Cloud
+## Tài khoản an toàn và trần chi phí | Safe account and budgets | thuc-hanh | 40
+vi: Sự cố đầu tiên của người học cloud thường là hoá đơn.
+y: Khoá tài khoản gốc bằng MFA ;; Cảnh báo ngân sách trước khi tạo gì ;; Xoá tài nguyên sau mỗi buổi
+loi: Dùng khoá truy cập của tài khoản gốc
+lam: Bật MFA, tạo ngân sách 5 USD với ba mức cảnh báo, tạo người dùng riêng để học.
+dat: Nhận được thư cảnh báo thử, tài khoản gốc không có khoá truy cập.
+hoi: Cảnh báo có tự dừng tài nguyên không? ;; Thứ gì hay bị quên nhất?
+hoc: aws:0.1 aws:13.5
+nguon: *AWS Budgets => https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html
+duoc: Có tài khoản học tập không sợ hoá đơn bất ngờ.
+luuy: Mức miễn phí và giá thay đổi theo thời gian. Xem trang giá trước khi tạo tài nguyên.
+## Máy ảo và ổ đĩa | Compute and block storage | thuc-hanh | 60
+vi: Hiểu một máy ảo thì mới hiểu dịch vụ quản lý đang làm hộ bạn điều gì.
+y: Loại máy theo CPU, bộ nhớ ;; Khởi tạo bằng user data ;; Ổ sống lâu hơn máy
+loi: Cấu hình bằng tay rồi chụp ảnh máy
+lam: Làm lab chương 4 của khoá AWS: máy tự cài ứng dụng khi khởi động, đọc metadata qua IMDSv2.
+dat: Xoá máy, tạo lại, ứng dụng chạy mà không cần đăng nhập vào.
+hoi: Dữ liệu nào mất khi tắt máy? ;; Vì sao IMDSv2?
+hoc: aws:4.1 aws:4.2 aws:4.3 aws:4.4 aws:4.7
+nguon: *Amazon EC2 User Guide => https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/concepts.html
+duoc: Dựng máy ảo không cần cấu hình tay.
+## Kho đối tượng và chọn chỗ lưu | Storage choices | hoc | 45
+vi: Khối, tệp, đối tượng: chọn sai làm tiền và độ trễ tăng cùng lúc.
+y: Đối tượng cho tệp lớn, rẻ ;; Khối cho cơ sở dữ liệu ;; Lớp lưu trữ và vòng đời
+loi: Bucket công khai
+lam: Đặt vòng đời cho bucket log: 30 ngày chuyển lớp lạnh, 180 ngày xoá. Tính tiền trước và sau với 1 TB.
+dat: Bảng tính có đơn giá, ngày xem giá.
+hoi: Lấy từ lớp lạnh tốn gì? ;; Ai đọc được bucket này?
+hoc: aws:2.1 aws:2.3 aws:2.5 aws:2.6
+nguon: *Amazon S3: Storage classes => https://docs.aws.amazon.com/AmazonS3/latest/userguide/storage-class-intro.html
+duoc: Chọn được nơi lưu theo cách dùng và chi phí.
+## Cơ sở dữ liệu quản lý sẵn | Managed databases | hoc | 45
+vi: Dữ liệu là phần khó thay nhất của kiến trúc.
+y: Quan hệ hay key-value theo cách truy vấn ;; Dự phòng nhiều vùng khác bản đọc ;; Sao lưu phải thử khôi phục
+loi: Dùng bản đọc làm dự phòng rồi mất dữ liệu
+lam: Làm lab chương 6: dựng RDS, sao lưu, khôi phục về một thời điểm.
+dat: Biết khôi phục mất bao nhiêu phút và mất bao nhiêu dữ liệu.
+hoi: Khi nào DynamoDB hợp hơn? ;; Kết nối từ Lambda vướng gì?
+hoc: aws:6.1 aws:6.2 aws:6.4 aws:6.5 aws:6.6
+nguon: *Amazon RDS: Backup and restore => https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/CHAP_CommonTasks.BackupRestore.html
+duoc: Chọn và khôi phục được cơ sở dữ liệu trên cloud.
+# Thiết kế theo Well-Architected | Well-Architected
+## Từ yêu cầu tới quyết định | Requirements to decisions | hoc | 45
+vi: Kiến trúc sư được trả tiền để hỏi đúng, trước khi vẽ.
+y: Chuyển lời nói thành số: tải, trễ, mất bao lâu ;; Ràng buộc: tiền, người, luật ;; Ghi ADR
+loi: Vẽ sơ đồ trước khi biết số người dùng
+lam: Với yêu cầu "hệ thống không được chết", viết 8 câu hỏi và chuyển thành mục tiêu có số.
+dat: Mỗi mục tiêu đo được và có giá tiền kèm theo.
+hoi: 99,9% cho phép hỏng bao lâu một tháng? ;; Ai trả cho 99,99%?
+hoc: cloud-architecture:1.1 cloud-architecture:1.2
+nguon: *AWS Well-Architected => https://docs.aws.amazon.com/wellarchitected/latest/framework/welcome.html
+duoc: Biến yêu cầu mơ hồ thành mục tiêu kiến trúc.
+## Tự co giãn và cân bằng tải | Autoscaling and load balancing | thuc-hanh | 60
+vi: Tải tăng gấp mười trong một giờ là chuyện có thật vào ngày bán hàng.
+y: Máy không giữ trạng thái ;; Co giãn theo chỉ số gần với tải ;; Khởi động chậm thì co giãn vô ích
+loi: Co giãn theo CPU cho việc chờ mạng
+lam: Làm lab chương 5: nhóm tự co giãn sau ALB, bắn tải, tắt một máy.
+dat: Có biểu đồ số máy theo tải và số request lỗi khi mất máy.
+hoi: Cơ sở dữ liệu có chịu được khi web co giãn không? ;; Thu nhỏ quá nhanh thì sao?
+hoc: aws:5.1 aws:5.2 aws:5.6
+nguon: *EC2 Auto Scaling => https://docs.aws.amazon.com/autoscaling/ec2/userguide/what-is-amazon-ec2-auto-scaling.html
+duoc: Dựng được tầng ứng dụng tự co giãn.
+## Tách rời bằng hàng đợi và sự kiện | Decouple with queues and events | thuc-hanh | 60
+vi: Bên nhận chết mà bên gửi vẫn sống là dấu hiệu kiến trúc tốt.
+y: Hàng đợi hấp thụ đỉnh tải ;; Hàng chờ thư chết ;; Xử lý trùng phải an toàn
+loi: Không ai nhìn hàng chờ thư chết
+lam: Làm lab chương 9: tải ảnh lên S3 kích hoạt Lambda xử lý, có hàng chờ thư chết.
+dat: Ảnh hỏng vào hàng chờ thư chết và có cảnh báo.
+hoi: Tin đến hai lần thì sao? ;; Khi nào sự kiện làm hệ thống khó hiểu hơn?
+hoc: aws:9.1 aws:9.2 aws:9.3 aws:9.5
+nguon: *Amazon SQS: Dead-letter queues => https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html
+duoc: Tách hai dịch vụ để lỗi không lan.
+## Container trên cloud | Containers in the cloud | thuc-hanh | 60
+vi: Phần lớn ứng dụng mới chạy bằng container. Chọn nơi chạy là quyết định tốn kém nếu đổi sau.
+y: ECS, EKS, App Runner khác nhau ở phần bạn phải lo ;; Quyền cho từng tác vụ ;; Ảnh ký và quét
+loi: Chọn EKS cho một dịch vụ
+lam: Làm lab chương 7: chạy API trên Fargate sau ALB.
+dat: Triển khai bản mới không rớt request, có bảng so ba lựa chọn cho dự án của bạn.
+hoi: Nhóm hai người nên chọn gì? ;; Chi phí nền của từng cách?
+hoc: aws:7.2 aws:7.3 aws:7.4 aws:7.5
+nguon: *Amazon ECS => https://docs.aws.amazon.com/AmazonECS/latest/developerguide/Welcome.html
+duoc: Chạy container trên cloud và bảo vệ được lựa chọn.
+## Dự án: chạy một buổi đánh giá kiến trúc | Project: run an architecture review | du-an | 120
+vi: Đánh giá hệ thống có sẵn là việc kiến trúc sư làm nhiều hơn vẽ mới.
+y: Sáu trụ cột, câu hỏi theo rủi ro ;; Xếp việc theo ảnh hưởng ;; Không quá năm đề xuất
+loi: Danh sách 60 việc không ai làm
+lam: Đánh giá dự án của bạn hoặc LabFlow theo khung, viết báo cáo hai trang.
+dat: Năm đề xuất, mỗi cái có rủi ro, công sức và cách kiểm đã xong.
+hoi: Rủi ro nào bạn chấp nhận? ;; Ai quyết định chấp nhận?
+hoc: cloud-architecture:1.3 aws:13.3 aws:13.6
+nguon: *AWS Well-Architected Tool => https://docs.aws.amazon.com/wellarchitected/latest/userguide/intro.html
+duoc: Dẫn được một buổi đánh giá kiến trúc.
+# Mạng, Danh tính & Bảo mật | Mạng & bảo mật
+## Dựng VPC ba tầng | Build a three-tier VPC | thuc-hanh | 75
+vi: Mạng sai từ đầu rất khó sửa khi đã có dữ liệu.
+y: Tầng công khai, ứng dụng, dữ liệu ;; Bảng định tuyến quyết định công khai hay riêng ;; NAT tốn tiền, endpoint tiết kiệm
+loi: Đặt cơ sở dữ liệu ở subnet công khai
+lam: Làm lab chương 3: VPC hai vùng, ba tầng, vào máy riêng bằng SSM.
+dat: Không có máy ứng dụng nào có địa chỉ công khai, vẫn vào quản trị được.
+hoi: Security group khác NACL thế nào? ;; Dải địa chỉ có chồng mạng công ty không?
+hoc: aws:3.1 aws:3.2 aws:3.3 aws:3.4 aws:3.6 aws:3.7
+nguon: *Amazon VPC => https://docs.aws.amazon.com/vpc/latest/userguide/what-is-amazon-vpc.html
+duoc: Dựng được mạng ba tầng đúng ranh giới.
+## Viết và thu hẹp chính sách IAM | Write least-privilege policies | thuc-hanh | 60
+vi: Phần lớn vụ lộ dữ liệu trên cloud là do quyền, không phải do phá mã.
+y: Hành động, tài nguyên, điều kiện ;; Role tạm thời thay khoá dài hạn ;; OIDC cho CI
+loi: `"Action": "*"` tạm rồi quên
+lam: Làm lab chương 1: viết chính sách cho một ứng dụng, thử hành động bị cấm, cho GitHub Actions vào bằng OIDC.
+dat: CI triển khai được mà không có khoá nào trong kho mã.
+hoi: Từ chối rõ ràng thắng gì? ;; Tìm quyền thừa bằng cách nào?
+hoc: aws:1.2 aws:1.3 aws:1.5 aws:1.6 aws:1.8
+nguon: *IAM: Best practices => https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html
+duoc: Viết được quyền tối thiểu và bỏ khoá dài hạn.
+## Mã hoá, bí mật, phát hiện | Encryption, secrets, detection | hoc | 45
+vi: Giả định sẽ có lúc bị lọt. Bạn cần biết sớm và giới hạn thiệt hại.
+y: Khoá mã hoá có quyền riêng ;; Bí mật xoay vòng ;; Nhật ký gọi API bật mọi vùng
+loi: Bí mật trong biến môi trường hiện trên bảng điều khiển
+lam: Chuyển bí mật của ứng dụng sang Secrets Manager. Viết kịch bản: khoá bị lộ lúc 3 giờ sáng, làm gì trong 30 phút đầu.
+dat: Kịch bản có lệnh thật, đã chạy thử với khoá giả.
+hoi: Nhật ký lưu ở đâu để kẻ vào được không xoá? ;; Ai nhận cảnh báo?
+hoc: aws:6.3 aws:10.4 aws:13.4 aws:1.7
+nguon: *AWS CloudTrail => https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-user-guide.html
+duoc: Có kế hoạch phát hiện và xử lý khi lộ khoá.
+## Dự án: nền tài khoản cho một công ty nhỏ | Project: a small landing zone | du-an | 150
+vi: Tách môi trường bằng tài khoản là ranh giới chắc nhất trên cloud.
+y: Tài khoản riêng cho thử và thật ;; Luật chặn ở mức tổ chức ;; Nhật ký về một nơi
+loi: Một tài khoản cho mọi thứ
+lam: Thiết kế và dựng bằng Terraform (hoặc trình bày kế hoạch `plan`) cho ba tài khoản, có luật cấm tắt nhật ký.
+dat: Thử tắt nhật ký từ tài khoản con bị từ chối.
+hoi: Người mới vào công ty nhận quyền thế nào? ;; Người nghỉ việc thì sao?
+hoc: cloud-architecture:0.2 cloud-architecture:14.2 cloud-architecture:10.3
+nguon: *AWS Control Tower => https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html
+duoc: Dựng được nền nhiều tài khoản có luật chặn.
+# Hạ tầng bằng code và vận hành | IaC & vận hành
+## Terraform cho hạ tầng cloud | Terraform on the cloud | thuc-hanh | 75
+vi: Không có code thì không ai biết hệ thống đang thế nào, kể cả bạn.
+y: `plan` đọc kỹ trước `apply` ;; State để xa, có khoá ;; Module cho phần lặp
+loi: Sửa tay trên bảng điều khiển rồi quên
+lam: Làm lab chương 11: dựng VPC và ứng dụng bằng Terraform, sửa tay một thứ rồi phát hiện lệch.
+dat: `plan` chỉ ra đúng chỗ lệch, xoá dựng lại ra hệ thống giống hệt.
+hoi: State chứa bí mật không? ;; Đổi tên tài nguyên thì sao?
+hoc: aws:11.2 aws:11.3 aws:11.4 aws:11.5 iac:1.6
+nguon: *Terraform: AWS tutorials => https://developer.hashicorp.com/terraform/tutorials/aws-get-started
+duoc: Quản lý hạ tầng cloud bằng code.
+## Đường ống triển khai | Delivery pipeline | thuc-hanh | 60
+vi: Kiến trúc tốt là kiến trúc thay đổi được mỗi ngày.
+y: Kế hoạch hạ tầng trên PR ;; Triển khai cuốn chiếu hoặc xanh lam ;; Quay lui một lệnh
+loi: Cho CI quyền quản trị
+lam: Làm lab chương 12: đẩy ảnh, triển khai ECS, `plan` trên PR.
+dat: Bản hỏng không nhận tải thật và tự quay lui.
+hoi: Kiểm sức khoẻ của bạn bắt được lỗi nào? ;; Ai duyệt thay đổi hạ tầng?
+hoc: aws:12.1 aws:12.2 aws:12.3 aws:12.4 cl:github-actions
+nguon: *GitHub: OIDC in AWS => https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws
+duoc: Có đường ống triển khai an toàn lên cloud.
+## Quan sát và cảnh báo | Observability on the cloud | thuc-hanh | 50
+vi: Không đo thì lời hứa về độ sẵn sàng chỉ là lời hứa.
+y: Log, chỉ số, truy vết ;; Cảnh báo theo điều người dùng thấy ;; Chi phí log cũng là chi phí
+loi: 40 cảnh báo CPU
+lam: Làm lab chương 10: bảng theo dõi, ba cảnh báo có ích, truy vết một request chậm.
+dat: Gây lỗi cố ý, cảnh báo tới trong dưới 5 phút.
+hoi: Cảnh báo nào nên xoá? ;; Giữ log bao lâu?
+hoc: aws:10.1 aws:10.2 aws:10.3 aws:10.5 obs:9.1
+nguon: *Google SRE Workbook: Alerting on SLOs => https://sre.google/workbook/alerting-on-slos/
+duoc: Biết hệ thống hỏng trước khi người dùng gọi.
+## Diễn tập khôi phục thảm hoạ | Disaster recovery drill | du-an | 120
+vi: Kế hoạch chưa diễn tập là giấy.
+y: Sao lưu, chờ sẵn tối thiểu, chờ nóng ;; Đo thời gian và dữ liệu mất thật ;; Người, không chỉ máy
+loi: Sao lưu cùng vùng, cùng tài khoản
+lam: Theo bài diễn tập của khoá Kiến trúc cloud: xoá tầng dữ liệu trong môi trường tập, khôi phục, bấm giờ.
+dat: Có số đo so với mục tiêu và ba việc sửa sau diễn tập.
+hoi: Bước nào chờ một người cụ thể? ;; Lần tới diễn tập khi nào?
+hoc: cloud-architecture:14.4 aws:6.2 aws:16.3
+nguon: *AWS: Disaster recovery options => https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html
+duoc: Chứng minh được thời gian khôi phục bằng số.
+# Chi phí, Đa cloud & Chứng chỉ | Chi phí & chứng chỉ
+## Đọc và cắt hoá đơn | Read and cut the bill | thuc-hanh | 45
+vi: Kiến trúc sư không nói được tiền thì đề xuất không qua cửa.
+y: Gắn thẻ mọi thứ ;; Ba khoản lớn nhất trước ;; Tiền truyền dữ liệu hay bị quên
+loi: Mua cam kết ba năm khi chưa ổn định
+lam: Ước tính chi phí hệ thống LabFlow bằng công cụ tính giá, rồi giảm 30% mà không giảm độ sẵn sàng.
+dat: Bảng trước, sau, đánh đổi và ngày xem giá.
+hoi: Khoản nào tăng theo người dùng? ;; Tắt ban đêm được không?
+hoc: aws:13.1 aws:13.2 aws:14.1 aws:4.5
+nguon: *AWS Pricing Calculator => https://calculator.aws/ ;; *FinOps Framework => https://www.finops.org/framework/
+duoc: Giải thích và giảm được chi phí một hệ thống.
+## Di chuyển lên cloud | Cloud migration | hoc | 50
+vi: Phần lớn việc thật là đưa hệ thống cũ lên, không phải xây mới.
+y: Bảy cách: từ bỏ tới viết lại ;; Vẽ phụ thuộc trước ;; Dữ liệu di chuyển cuối và khó nhất
+loi: Bê nguyên lên rồi trả tiền gấp đôi
+lam: Lập kế hoạch ba đợt cho một công ty có 6 ứng dụng, ghi lý do chọn cách cho từng cái.
+dat: Mỗi đợt có điều kiện quay lui.
+hoi: Ứng dụng nào nên bỏ? ;; Hai bên chạy song song bao lâu?
+hoc: cloud-architecture:12.1 cloud-architecture:12.2 cloud-architecture:12.3 cloud-architecture:12.4
+nguon: *AWS Prescriptive Guidance: 7 Rs => https://docs.aws.amazon.com/prescriptive-guidance/latest/large-migration-guide/migration-strategies.html
+duoc: Lập được kế hoạch di chuyển theo đợt.
+## Ôn thi có đề thử | Exam prep with mocks | kiem-tra | 180 | tuychon
+vi: Chứng chỉ giúp qua vòng hồ sơ. Đề thử cho biết đã sẵn sàng chưa.
+y: Học theo domain ;; Ghi lý do loại từng đáp án ;; Chỉ đi thi khi đề thử ổn định
+loi: Học thuộc đề rò rỉ
+lam: Làm đề thử trong khoá AWS, bấm giờ, phân loại câu sai theo domain, học lại hai domain yếu nhất.
+dat: Hai đề thử liên tiếp trên 80%.
+hoi: Câu sai do không biết hay do đọc vội? ;; Lệ phí và lịch thi hiện tại là bao nhiêu?
+hoc: aws:16.1 aws:16.6 aws:15.4 cloud-architecture:13.1
+nguon: *AWS Certified Solutions Architect – Associate => https://aws.amazon.com/certification/certified-solutions-architect-associate/
+duoc: Biết mình sẵn sàng thi hay chưa bằng điểm đề thử.
+## Phỏng vấn kiến trúc cloud | Cloud architecture interviews | hoc | 45
+vi: Người hỏi xem bạn đánh đổi thế nào khi thiếu thông tin.
+y: Hỏi trước, vẽ sau ;; Nói phương án đã loại ;; Kết bằng chi phí và rủi ro
+loi: Nhét mọi dịch vụ vào một sơ đồ
+lam: Trình bày 30 phút thiết kế hệ thống đặt vé cho 50.000 người cùng lúc, có người phản biện.
+dat: Người nghe nhắc lại được hai đánh đổi chính của bạn.
+hoi: Phần nào bạn cắt nếu ngân sách giảm nửa? ;; Bạn đo thành công bằng gì?
+hoc: cloud-architecture:13.4 cloud-architecture:14.5 sysd:9.5
+nguon: *AWS Architecture Center => https://aws.amazon.com/architecture/
+duoc: Bảo vệ được một thiết kế cloud trước người phản biện.

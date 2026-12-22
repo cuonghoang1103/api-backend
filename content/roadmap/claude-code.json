@@ -388,15 +388,7 @@
   "body": "Plan Mode là chế độ trong đó Claude chỉ khảo sát và đề xuất kế hoạch, **không sửa file, không chạy lệnh thay đổi hệ thống** cho tới khi bạn duyệt. Giống kiến trúc sư đưa bản vẽ cho chủ nhà xem trước khi thợ động tay.\n\n### Vì sao cần biết\nVới việc lớn hoặc codebase lạ, hướng đi sai tốn nhiều hơn một kế hoạch tồi. Đọc kế hoạch chỉ mất vài phút, còn revert một thay đổi lan rộng thì lâu hơn nhiều.\n\n### Cách dùng\n- Vào Plan Mode bằng phím Shift+Tab (xoay qua các chế độ) hoặc khởi động với `claude --permission-mode plan`.\n- Nhập yêu cầu, ví dụ: \"Lên kế hoạch thêm đăng nhập bằng Google. Nêu file sẽ sửa và rủi ro.\"\n- Đọc kế hoạch, phản biện, chỉnh. Khi ưng ý, chấp nhận để Claude chuyển sang thực thi.\n\n### Ý chính\n- Dùng cho: tính năng nhiều file, refactor, di trú, bug khó tìm nguyên nhân.\n- Bỏ qua cho: sửa typo, đổi một dòng.\n- Có thể kết hợp với model mạnh cho phần plan (xem bước Opusplan).\n\n### Lỗi hay gặp\n- Duyệt kế hoạch mà không đọc kỹ.\n- Kế hoạch quá chung chung — hãy yêu cầu liệt kê file cụ thể và cách kiểm chứng."
  },
  "Claude Workflow › Manage Sessions": {
-  "body": "Mỗi lần chạy `claude` là một phiên (session) có lịch sử hội thoại riêng. Quản lý phiên tốt giúp bạn giữ được mạch việc dài ngày mà không phải giải thích lại từ đầu.\n\n### Ý chính\n- Claude Code lưu hội thoại cục bộ; bạn có thể nối lại sau (xem bước Resume).\n- `claude -c` (continue) mở lại phiên gần nhất trong thư mục hiện tại.\n- Dùng `/clear` để bắt đầu sạch khi chuyển sang việc khác; dùng `/compact` để nén khi vẫn cần giữ mạch.\n- Đặt tên/nhãn cho phiên (nếu phiên bản của bạn hỗ trợ, như lệnh `/rename`) để dễ tìm lại.\n- Mỗi việc độc lập nên một phiên riêng; nhiều việc song song thì dùng nhiều phiên kết hợp git worktree.\n\n### Lỗi hay gặp\n- Một phiên \"xuyên suốt\" cả tuần — ngữ cảnh phình to, chất lượng giảm, chi phí tăng.\n- Quên rằng quyết định quan trọng nên được ghi vào `CLAUDE.md` hay tài liệu, không chỉ nằm trong lịch sử hội thoại.\n\nChi tiết lệnh có thể thay đổi theo phiên bản; kiểm tra tài liệu CLI reference.",
-  "lessons": [
-   {
-    "href": "/courses/git/learn?lessonSlug=git-13-2-quy-trinh-that",
-    "ten": "13.2 — Git trong quy trình thật, và bảng tra nhanh",
-    "nguon": "Git & GitHub · Chương 13",
-    "kieu": "video"
-   }
-  ]
+  "body": "Mỗi lần chạy `claude` là một phiên (session) có lịch sử hội thoại riêng. Quản lý phiên tốt giúp bạn giữ được mạch việc dài ngày mà không phải giải thích lại từ đầu.\n\n### Ý chính\n- Claude Code lưu hội thoại cục bộ; bạn có thể nối lại sau (xem bước Resume).\n- `claude -c` (continue) mở lại phiên gần nhất trong thư mục hiện tại.\n- Dùng `/clear` để bắt đầu sạch khi chuyển sang việc khác; dùng `/compact` để nén khi vẫn cần giữ mạch.\n- Đặt tên/nhãn cho phiên (nếu phiên bản của bạn hỗ trợ, như lệnh `/rename`) để dễ tìm lại.\n- Mỗi việc độc lập nên một phiên riêng; nhiều việc song song thì dùng nhiều phiên kết hợp git worktree.\n\n### Lỗi hay gặp\n- Một phiên \"xuyên suốt\" cả tuần — ngữ cảnh phình to, chất lượng giảm, chi phí tăng.\n- Quên rằng quyết định quan trọng nên được ghi vào `CLAUDE.md` hay tài liệu, không chỉ nằm trong lịch sử hội thoại.\n\nChi tiết lệnh có thể thay đổi theo phiên bản; kiểm tra tài liệu CLI reference."
  },
  "Claude Workflow › Resume": {
   "body": "Resume cho phép quay lại một phiên cũ và làm tiếp với toàn bộ hội thoại trước đó. Giống mở lại cuốn sổ ghi việc dở dang thay vì viết lại từ trang đầu.\n\n### Cách dùng\n- `claude --continue` (hoặc `-c`): tiếp tục phiên gần nhất trong thư mục hiện tại.\n- `claude --resume` (hoặc `-r`): mở danh sách để chọn phiên; có thể truyền thẳng ID hoặc tên phiên.\n- Trong một phiên đang chạy có lệnh `/resume` để chuyển sang phiên khác.\n\n### Khi nào dùng\n- Hôm qua làm dở một tính năng, hôm nay tiếp tục.\n- Bị ngắt giữa chừng (đóng terminal, mất mạng).\n- Muốn quay lại hỏi thêm về một việc đã xong.\n\n### Lưu ý\n- Phiên được lưu theo thư mục dự án.\n- Resume nạp lại cả lịch sử cũ, nên nếu phiên đã rất dài hãy cân nhắc `/compact` hoặc bắt đầu phiên mới kèm tóm tắt.\n- Trạng thái file có thể đã đổi từ lúc đó (bạn hoặc git đã sửa) — nhắc Claude đọc lại file thay vì tin trí nhớ."
@@ -405,15 +397,7 @@
   "body": "Rewind là tính năng \"hoàn tác\": đưa phiên về một điểm trước đó. Claude Code tạo checkpoint trước các lần sửa file của nó, nên khi nó đi lạc hướng bạn có thể lùi lại thay vì sửa tay từng chỗ.\n\n### Cách dùng\n- Gõ `/rewind`, hoặc nhấn Esc hai lần (theo tài liệu hiện hành), rồi chọn điểm muốn quay về.\n- Tuỳ phiên bản, bạn có thể chọn khôi phục chỉ hội thoại, chỉ code, hoặc cả hai.\n\n### Ý chính\n- Rất hợp để thử nhanh: \"thử cách A\", không ưng thì rewind rồi thử cách B.\n- Rewind không thay thế git: thay đổi do lệnh shell (ví dụ `rm`, `mv`) hoặc do bạn sửa ngoài Claude có thể không được checkpoint theo dõi.\n- Vẫn nên commit thường xuyên; git là lưới an toàn thật sự.\n\n### Lỗi hay gặp\n- Tưởng rewind hoàn tác được cả tác động ra ngoài như gọi API, ghi database, chạy migration.\n- Kiểm tra tài liệu hiện hành vì phím tắt và phạm vi checkpoint có thể thay đổi."
  },
  "Claude Workflow › Usage Best Practices": {
-  "body": "Phần lớn khác biệt giữa người dùng Claude Code \"ra kết quả tốt\" và \"toàn phải sửa lại\" nằm ở cách làm việc, không phải ở model.\n\n### Ý chính\n- **Prompt cụ thể**: nêu file, hành vi mong muốn, ràng buộc. \"Sửa lỗi đăng nhập trong `auth/login.ts`, test `login.test.ts` đang fail ở case token hết hạn\" tốt hơn \"sửa login\".\n- **Cho cách tự kiểm tra**: test, build, lint, ảnh chụp màn hình mong đợi.\n- **Khảo sát trước, code sau**: dùng Plan Mode cho việc lớn.\n- **Chia nhỏ**: mỗi lần một mục tiêu; commit thường xuyên.\n- **Quản lý ngữ cảnh**: `/clear` giữa các việc, `/compact` khi dài, đẩy việc tra cứu lớn sang subagent.\n- **Ghi quy ước vào CLAUDE.md**: lệnh build/test, phong cách code, điều cấm.\n- **Đọc diff**: coi Claude như đồng nghiệp junior rất nhanh — vẫn cần review.\n- **Tự động hoá cái lặp lại** bằng hook, skill, slash command riêng.\n\n### Lỗi hay gặp\n- Cho quyền quá rộng cho tiện rồi gặp sự cố.\n- Không bao giờ dọn ngữ cảnh.\n- Tin kết quả mà không chạy thử.\n\nTham khảo bài best practices của Anthropic ở phần tài liệu đi kèm; nội dung này được cập nhật theo thời gian.",
-  "lessons": [
-   {
-    "href": "/courses/git/learn?lessonSlug=git-13-2-quy-trinh-that",
-    "ten": "13.2 — Git trong quy trình thật, và bảng tra nhanh",
-    "nguon": "Git & GitHub · Chương 13",
-    "kieu": "video"
-   }
-  ]
+  "body": "Phần lớn khác biệt giữa người dùng Claude Code \"ra kết quả tốt\" và \"toàn phải sửa lại\" nằm ở cách làm việc, không phải ở model.\n\n### Ý chính\n- **Prompt cụ thể**: nêu file, hành vi mong muốn, ràng buộc. \"Sửa lỗi đăng nhập trong `auth/login.ts`, test `login.test.ts` đang fail ở case token hết hạn\" tốt hơn \"sửa login\".\n- **Cho cách tự kiểm tra**: test, build, lint, ảnh chụp màn hình mong đợi.\n- **Khảo sát trước, code sau**: dùng Plan Mode cho việc lớn.\n- **Chia nhỏ**: mỗi lần một mục tiêu; commit thường xuyên.\n- **Quản lý ngữ cảnh**: `/clear` giữa các việc, `/compact` khi dài, đẩy việc tra cứu lớn sang subagent.\n- **Ghi quy ước vào CLAUDE.md**: lệnh build/test, phong cách code, điều cấm.\n- **Đọc diff**: coi Claude như đồng nghiệp junior rất nhanh — vẫn cần review.\n- **Tự động hoá cái lặp lại** bằng hook, skill, slash command riêng.\n\n### Lỗi hay gặp\n- Cho quyền quá rộng cho tiện rồi gặp sự cố.\n- Không bao giờ dọn ngữ cảnh.\n- Tin kết quả mà không chạy thử.\n\nTham khảo bài best practices của Anthropic ở phần tài liệu đi kèm; nội dung này được cập nhật theo thời gian."
  },
  "CLAUDE.md chi tiết › How to Structure": {
   "body": "`CLAUDE.md` là file Markdown Claude Code tự đọc vào đầu mỗi phiên để biết \"luật chơi\" của dự án — giống tờ hướng dẫn cho nhân viên mới. Nó không có cấu trúc bắt buộc, nhưng bố cục rõ ràng giúp Claude làm đúng hơn.\n\n### Khung gợi ý\n- **Tổng quan**: dự án làm gì, stack, thư mục chính.\n- **Lệnh thường dùng**: build, test, lint, chạy local (chép nguyên lệnh chạy được).\n- **Quy ước code**: đặt tên, cấu trúc module, thư viện ưu tiên.\n- **Điều cấm / cẩn thận**: ví dụ không chạy migration trên production, không commit `.env`.\n- **Lỗi từng gặp**: những bẫy riêng của repo để không lặp lại.\n\n```markdown\n## Lệnh\n- Test: `npm test`   - Type-check: `npx tsc --noEmit`\n## Quy ước\n- Dùng named export, không dùng default export.\n## Cấm\n- Không sửa file trong `migrations/` đã deploy.\n```\n\n### Ý chính\n- Ngắn và cụ thể; mỗi dòng nên trả lời \"thiếu dòng này Claude có làm sai không?\".\n- Có thể tạo nhanh bản nháp bằng `/init`, rồi chỉnh tay.\n- Có thể import file khác bằng cú pháp `@đường/dẫn` để tách nội dung dài.\n\n### Lỗi hay gặp\n- Nhồi cả tài liệu dài vào: tốn ngữ cảnh mỗi phiên và dễ bị bỏ qua.\n- Nội dung lỗi thời, mâu thuẫn với code thật — cần bảo trì như code."
@@ -613,7 +597,7 @@
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-cs10-on",
     "ten": "⭐ CS.10 — 🧪 Bài tập: 22 bài phỏng vấn chọn lọc phủ 14 mẫu + lộ trình luyện 4 tuần",
-    "nguon": "Data Structures and Algorithms · ⭐ Chuyên sâu — Thuật toán phỏng vấn: tìm",
+    "nguon": "Data Structures and Algorithms · Chuyên sâu",
     "kieu": "lab",
     "academy": true,
     "ma": "CSD201"
@@ -682,5 +666,509 @@
     "ma": "GAI401"
    }
   ]
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Cài đặt Claude**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu."
+  }
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Lệnh nào kiểm tra tình trạng cài đặt?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu › Thực hành chặng: Giới thiệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu, phần nào cần học lại."
+  }
+ },
+ "Cách dùng Claude › Thực hành chặng: Cách dùng Claude": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Claude CLI**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cách dùng Claude."
+  }
+ },
+ "Cách dùng Claude › Kiểm tra chặng: Cách dùng Claude": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khác biệt giữa `claude` và `claude -p` là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cách dùng Claude › Thực hành chặng: Cách dùng Claude"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cách dùng Claude, phần nào cần học lại."
+  }
+ },
+ "Phím tắt & tiền tố › Thực hành chặng: Phím tắt & tiền tố": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Phím tắt & tiền tố."
+  }
+ },
+ "Phím tắt & tiền tố › Kiểm tra chặng: Phím tắt & tiền tố": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Phím tắt & tiền tố › Thực hành chặng: Phím tắt & tiền tố"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Phím tắt & tiền tố, phần nào cần học lại."
+  }
+ },
+ "Lệnh claude (CLI) › Thực hành chặng: Lệnh claude": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Lệnh claude."
+  }
+ },
+ "Lệnh claude (CLI) › Kiểm tra chặng: Lệnh claude": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Lệnh claude (CLI) › Thực hành chặng: Lệnh claude"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Lệnh claude, phần nào cần học lại."
+  }
+ },
+ "Lệnh phiên (Session) › Thực hành chặng: Lệnh phiên": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Lệnh phiên."
+  }
+ },
+ "Lệnh phiên (Session) › Kiểm tra chặng: Lệnh phiên": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Lệnh phiên (Session) › Thực hành chặng: Lệnh phiên"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Lệnh phiên, phần nào cần học lại."
+  }
+ },
+ "Ngữ cảnh & Bộ nhớ › Thực hành chặng: Ngữ cảnh & Bộ nhớ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ngữ cảnh & Bộ nhớ."
+  }
+ },
+ "Ngữ cảnh & Bộ nhớ › Kiểm tra chặng: Ngữ cảnh & Bộ nhớ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ngữ cảnh & Bộ nhớ › Thực hành chặng: Ngữ cảnh & Bộ nhớ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ngữ cảnh & Bộ nhớ, phần nào cần học lại."
+  }
+ },
+ "Cấu hình › Thực hành chặng: Cấu hình": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cấu hình."
+  }
+ },
+ "Cấu hình › Kiểm tra chặng: Cấu hình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cấu hình › Thực hành chặng: Cấu hình"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cấu hình, phần nào cần học lại."
+  }
+ },
+ "Hiểu các khái niệm › Thực hành chặng: Hiểu các khái niệm": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **5.4 — Ví dụ thực hành: tool tra cứu thời tiết/cơ sở dữ liệu**: Ráp hoàn chỉnh tính năng tool calling cho LabFlow trên Node.js: gọi HTTP API thời tiết có nén gọn payload 90% và xử lý lỗi 503/timeout, truy vấn CSDL SQLite thật bằng prepared statement + chọn cột an toàn, ghép hai tool.\n- **5.5 — Lab 5: Cổng Vận hành Tool Calling LabFlow + Mốc dự án 5**: Bài Lab tổng hợp Chương 5 và Mốc dự án 5: dựng Cổng Vận hành Tool Calling cho xưởng Phòng Sạch & In 3D LabFlow trên Express 5 gồm vòng lặp đa bước có trần, Tool Registry lọc theo vai trò JWT với JSON Schema strict, Tường.\n- **1.5 — Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + Mốc dự án 1**: Bài Lab tổng hợp Chương 1 và Mốc dự án 1: nâng cấp LabFlow AI Gateway thành lõi chat Express 5 với lịch sử phía server + rolling summary, bảng tham số cố định, adapter hoán đổi SDK/fetch chống SSRF, cầu dao failover 401/.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-4-vi-du-tool",
+    "ten": "5.4 — Ví dụ thực hành: tool tra cứu thời tiết/cơ sở dữ liệu",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-5-lab",
+    "ten": "5.5 — 🧪 Lab 5: Cổng Vận hành Tool Calling LabFlow + 🛠 Mốc dự án 5",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + 🛠 Mốc dự án 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hiểu các khái niệm."
+  }
+ },
+ "Hiểu các khái niệm › Kiểm tra chặng: Hiểu các khái niệm": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.6 — Kiểm tra Chương 5 (Building AI Apps with LLMs)\n- 1.6 — Kiểm tra Chương 1 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Vì sao nên commit CLAUDE.md?\n2. MCP khác một lệnh bash thông thường ở điểm nào?\n3. Khi nào nên viết skill thay vì ghi vào CLAUDE.md?\n4. Plugin khác một skill đơn lẻ ở chỗ nào?\n5. Vì sao dùng hook tốt hơn là nhắc trong CLAUDE.md \"luôn chạy formatter\"?\n6. Lợi ích chính của ngữ cảnh riêng là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-5-6-quiz",
+    "ten": "5.6 — Kiểm tra Chương 5",
+    "nguon": "Building AI Apps with LLMs · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hiểu các khái niệm › Thực hành chặng: Hiểu các khái niệm"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hiểu các khái niệm, phần nào cần học lại."
+  }
+ },
+ "Chọn model › Thực hành chặng: Chọn model": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chọn model."
+  }
+ },
+ "Chọn model › Kiểm tra chặng: Chọn model": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chọn model › Thực hành chặng: Chọn model"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chọn model, phần nào cần học lại."
+  }
+ },
+ "Claude Workflow › Thực hành chặng: Claude Workflow": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Claude Workflow**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Claude Workflow."
+  }
+ },
+ "Claude Workflow › Kiểm tra chặng: Claude Workflow": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao bước verify nên có lệnh chạy được thay vì \"nhìn thấy ổn\"?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Claude Workflow › Thực hành chặng: Claude Workflow"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Claude Workflow, phần nào cần học lại."
+  }
+ },
+ "CLAUDE.md chi tiết › Thực hành chặng: CLAUDE.md chi tiết": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CLAUDE.md chi tiết."
+  }
+ },
+ "CLAUDE.md chi tiết › Kiểm tra chặng: CLAUDE.md chi tiết": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CLAUDE.md chi tiết › Thực hành chặng: CLAUDE.md chi tiết"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CLAUDE.md chi tiết, phần nào cần học lại."
+  }
+ },
+ "Skills › Thực hành chặng: Skills": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Skills**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Skills."
+  }
+ },
+ "Skills › Kiểm tra chặng: Skills": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Skill khác CLAUDE.md ở điểm nào về cách nạp vào ngữ cảnh?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Skills › Thực hành chặng: Skills"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Skills, phần nào cần học lại."
+  }
+ },
+ "Subagents › Thực hành chặng: Subagents": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Subagents**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Subagents."
+  }
+ },
+ "Subagents › Kiểm tra chặng: Subagents": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Subagent khác gì việc Claude tự làm trong cùng phiên về mặt ngữ cảnh?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Subagents › Thực hành chặng: Subagents"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Subagents, phần nào cần học lại."
+  }
+ },
+ "Hooks › Thực hành chặng: Hooks": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Lan can: hook dùng chung và commit có chữ ký**: Mốc dự án 13 (sau Chương 12): Lan can: hook dùng chung và commit có chữ ký — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Lan can: hook dùng chung và commit có chữ ký",
+    "nguon": "Git & GitHub · Chương 12",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hooks."
+  }
+ },
+ "Hooks › Kiểm tra chặng: Hooks": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 12.4 — Kiểm tra Chương 12 (Git & GitHub)\n\n### Tự trả lời\n\n1. Vì sao \"chặn xoá file .env\" nên làm bằng hook thay vì chỉ dặn trong CLAUDE.md?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-12-3-quiz",
+    "ten": "12.4 — Kiểm tra Chương 12",
+    "nguon": "Git & GitHub · Chương 12",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hooks › Thực hành chặng: Hooks"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hooks, phần nào cần học lại."
+  }
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Thực hành chặng: Vòng lặp & Quản lý ngữ cảnh": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Manage Context**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Vòng lặp & Quản lý ngữ cảnh."
+  }
+ },
+ "Vòng lặp & Quản lý ngữ cảnh › Kiểm tra chặng: Vòng lặp & Quản lý ngữ cảnh": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khi nào dùng `/clear`, khi nào dùng `/compact`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Vòng lặp & Quản lý ngữ cảnh › Thực hành chặng: Vòng lặp & Quản lý ngữ cảnh"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Vòng lặp & Quản lý ngữ cảnh, phần nào cần học lại."
+  }
+ },
+ "Advanced Claude Code › Thực hành chặng: Advanced Claude Code": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân**: Mốc dự án 11 (sau Chương 10): Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Advanced Claude Code."
+  }
+ },
+ "Advanced Claude Code › Kiểm tra chặng: Advanced Claude Code": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.4 — Kiểm tra Chương 10 (Git & GitHub)\n\n### Tự trả lời\n\n1. MCP server khác một skill ở điểm nào?\n2. Plugin có thể gói những loại thành phần nào?\n3. Vì sao headless phải khai báo trước tool được phép?\n4. Worktree khác gì việc clone repo ra hai thư mục?\n5. Khi nào nhiều subagent tốt hơn một agent làm tất cả?\n6. Prompt injection là gì và vì sao nó đặc biệt nguy hiểm với agent có tool?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-10-4-quiz",
+    "ten": "10.4 — Kiểm tra Chương 10",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Advanced Claude Code › Thực hành chặng: Advanced Claude Code"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Advanced Claude Code, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 6 — Remote cho đúng: nhánh theo dõi, tag và một GitHub gọn gàng**: Mốc dự án 6 (sau Chương 5): Remote cho đúng: nhánh theo dõi, tag và một GitHub gọn gàng — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ**: Mốc dự án 7 (sau Chương 6): Pull request và code review thật, sau một main được bảo vệ — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-6",
+    "ten": "🛠 Mốc dự án 6 — Remote cho đúng: nhánh theo dõi, tag và một GitHub gọn gàng",
+    "nguon": "Git & GitHub · Chương 5",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-7",
+    "ten": "🛠 Mốc dự án 7 — Pull request và code review thật, sau một main được bảo vệ",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 5.5 — Kiểm tra Chương 5 (Git & GitHub)\n- 6.5 — Kiểm tra Chương 6 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Git & GitHub · Chương 5",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-5-quiz",
+    "ten": "6.5 — Kiểm tra Chương 6",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: biến một repo thật thành nơi AI làm việc được": {
+  "body": "**Vì sao cần:** Cấu hình tốt chỉ lộ giá trị trên code thật, nơi có luật riêng và có thứ không được đụng.\n\n### Yêu cầu\n\n- Một CLAUDE.md ngắn, đúng và có lệnh kiểm\n- Một skill hoặc lệnh riêng cho việc lặp lại\n- Một hook chặn điều nguy hiểm\n- Ba thay đổi làm bằng AI, đều qua test và có người soát\n\n### Làm từng bước\n\n1. Viết CLAUDE.md dưới 100 dòng rồi xoá câu nào AI không cần\n2. Giao một việc nhỏ, ghi chỗ AI hiểu sai, sửa tài liệu\n3. Thêm hook chạy test hoặc chặn sửa tệp bí mật\n4. Làm thêm hai việc, so thời gian và số lần phải sửa\n\n**Đạt khi:** ba PR đều xanh, hook chặn được một lần thử cố ý, và bạn nói được dòng nào trong CLAUDE.md có ích nhất.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-12-1-hooks",
+    "ten": "12.1 — Hook: bắt lỗi trước khi nó tồn tại",
+    "nguon": "Git & GitHub · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-6-1-giai-phau-pr",
+    "ten": "6.1 — Giải phẫu một pull request thật sự được review",
+    "nguon": "Git & GitHub · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-9-3-bat-buoc",
+    "ten": "9.3 — Check bắt buộc và bảo vệ nhánh",
+    "nguon": "Testing · Chương 9",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 600,
+   "batBuoc": true,
+   "lamDuoc": "Có một repo được cấu hình để AI làm việc an toàn, có số liệu trước và sau."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Luật nào nên để trong CLAUDE.md, luật nào nên để hook ép?\n2. Khi nào bạn dừng và tự viết?\n3. Làm sao biết AI không sửa thêm chỗ khác?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: biến một repo thật thành nơi AI làm việc được"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

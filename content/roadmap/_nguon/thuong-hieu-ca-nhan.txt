@@ -1,0 +1,272 @@
+@slug thuong-hieu-ca-nhan
+@title Thương hiệu cá nhân của lập trình viên
+@type skill
+@icon Globe
+@color #7e22ce
+@mota Làm việc thật rồi để người khác nhìn thấy: GitHub, portfolio, bài viết, LinkedIn, video và nói trước đám đông. Không khoe số đếm, không giả chuyên gia; mỗi chặng để lại một thứ có ích cho người khác.
+# 1 · Nền: bạn muốn được nhớ vì điều gì | Định vị bản thân
+## Thương hiệu cá nhân là gì và không là gì | What a personal brand really is | hoc | 25
+vi: Đó là điều người khác nói về công việc của bạn khi bạn không có mặt. Bạn không tạo ra nó bằng khẩu hiệu.
+y: Làm việc tốt, kể lại rõ, đều đặn ;; Trung thực về mức độ: đang học thì nói đang học ;; Lợi ích thật: việc làm, cộng tác, người góp ý
+loi: Tự gọi mình là chuyên gia ;; Khoe số người theo dõi
+lam: Hỏi 3 người từng làm việc với bạn: "Bạn nhớ mình làm tốt việc gì?". Ghi nguyên văn.
+dat: Có 3 câu trả lời và một điểm chung hoặc một điều bất ngờ.
+hoi: Bạn muốn được nhớ vì điều gì sau một năm? ;; Bằng chứng hiện có là gì?
+hoc: cr:1.4 pv:3.3
+duoc: Biết người khác đang nhớ mình vì điều gì.
+nguon: swyx — Learn In Public => https://www.swyx.io/learn-in-public
+## Chọn một góc hẹp | Pick a narrow angle | thuc-hanh | 30
+vi: "Lập trình viên" thì có hàng triệu. "Người kể lại sự cố triển khai của đồ án sinh viên" thì ít hơn nhiều.
+y: Giao của: việc đang làm, điều thích, điều người khác cần ;; Đủ hẹp để nhớ, đủ rộng để làm một năm ;; Đổi được, không cần đúng ngay
+loi: Viết về mọi công nghệ mới ra
+lam: Viết 3 câu dạng "Mình giúp [ai] làm [việc gì] bằng cách [kể lại điều gì]". Chọn một câu dùng trong 3 tháng.
+dat: Liệt kê được 15 chủ đề nhỏ thuộc góc đó trong 10 phút.
+hoi: Ai sẽ đọc thứ này? ;; Bạn có việc thật nào để kể?
+hoc: cr:1.3 cr:2.3
+truoc: Thương hiệu cá nhân là gì và không là gì
+duoc: Có góc nội dung và danh sách chủ đề cho ba tháng.
+nguon: Austin Kleon — Show Your Work! => https://austinkleon.com/show-your-work/
+## An toàn và ranh giới khi công khai | Safety and boundaries | hoc | 30
+vi: Thứ đã lên mạng rất khó gỡ hết. Đặt ranh giới trước khi đăng.
+y: Không đăng địa chỉ, lịch trình, giấy tờ, ảnh người khác khi chưa hỏi ;; Không kể bí mật công ty, khách hàng ;; Hai lớp xác thực cho mọi tài khoản ;; Biết cách chặn, báo cáo, và nghỉ
+loi: Chụp màn hình có khoá bí mật hoặc tên khách
+lam: Soát 20 bài gần nhất và ảnh đại diện của bạn, gỡ thứ lộ thông tin riêng, bật hai lớp cho 3 tài khoản chính.
+dat: Tìm tên bạn trên Google ở cửa sổ ẩn danh không thấy thông tin bạn không muốn lộ.
+hoi: Thông tin nào của bạn đang công khai? ;; Bạn xử lý bình luận ác ý thế nào?
+hoc: agl:10.1 agl:10.5 agl:10.8 ite:3.1
+duoc: Có ranh giới rõ và tài khoản an toàn trước khi xuất hiện nhiều hơn.
+nguon: *CISA — Secure Our World => https://www.cisa.gov/secure-our-world
+## Dự án: trang giới thiệu một câu | Project: a one-line bio everywhere | du-an | 45
+vi: Mọi nơi nói cùng một điều thì người ta mới nhớ.
+y: Một câu, một ảnh rõ mặt hoặc hình đại diện thống nhất, một liên kết ;; Dùng chung cho GitHub, LinkedIn, trang cá nhân
+loi: Mỗi nơi một nghề khác nhau
+lam: Viết một câu giới thiệu dưới 20 chữ, đặt ở 3 nơi, liên kết chúng với nhau.
+dat: Người lạ vào từ nơi nào cũng tìm được hai nơi còn lại.
+hoi: Câu đó có nói bạn làm được gì không? ;; Chữ nào ai cũng dùng được thì bỏ?
+hoc: cr:1.4 git:15.1
+truoc: Chọn một góc hẹp;;An toàn và ranh giới khi công khai
+duoc: Có nhận diện thống nhất trên các kênh chính.
+du: Ba người lạ đọc phần giới thiệu và nói đúng bạn làm gì. Chưa cần logo hay bộ nhận diện.
+# 2 · GitHub và portfolio | GitHub & portfolio
+## Hồ sơ GitHub dễ đọc | A readable GitHub profile | thuc-hanh | 45
+vi: Đây là nơi người tuyển kỹ thuật mở đầu tiên.
+y: README hồ sơ ngắn, ghim 3 đến 6 repo tốt nhất ;; Repo dang dở thì để riêng tư hoặc ghi rõ ;; Lịch commit xanh không phải mục tiêu
+loi: Ghim 6 repo chép từ hướng dẫn
+lam: Dọn hồ sơ: ghim lại, viết README hồ sơ 10 dòng, sửa mô tả từng repo thành một câu.
+dat: Người lạ tìm được dự án tốt nhất của bạn trong 15 giây.
+hoi: Repo nào bạn không muốn bị hỏi tới? ;; Repo nào thể hiện đúng góc bạn chọn?
+hoc: git:15.1 pv:1.3 agl:5.1
+duoc: Có hồ sơ GitHub gọn, dẫn thẳng tới việc tốt nhất.
+nguon: *GitHub — Managing your profile README => https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme
+## Kể dự án như một câu chuyện | Case studies | thuc-hanh | 90
+vi: Ảnh chụp màn hình không nói bạn nghĩ thế nào. Bài kể dự án thì có.
+y: Vấn đề, ràng buộc, lựa chọn, kết quả có số, điều sẽ làm khác ;; Nói rõ phần mình làm trong dự án nhóm ;; Sơ đồ nhỏ và liên kết chạy thật
+loi: Liệt kê công nghệ thay cho kết quả
+lam: Viết bài 500 đến 700 chữ về dự án tốt nhất theo khung trên.
+dat: Người đọc hỏi lại được một câu về quyết định kỹ thuật của bạn.
+hoi: Con số nào chứng minh kết quả? ;; Bạn đã sai ở đâu?
+hoc: pv:1.2 agl:5.2 jg:11.3
+duoc: Viết được bài kể dự án có quyết định và kết quả.
+nguon: *Google — Technical Writing => https://developers.google.com/tech-writing/overview
+## Trang portfolio nhanh và đơn giản | A fast, simple portfolio | thuc-hanh | 180
+vi: Trang của bạn là nơi duy nhất bạn kiểm soát hoàn toàn.
+y: Trang chủ một màn hình: là ai, làm gì, 3 dự án, liên hệ ;; Tải nhanh, đọc được trên điện thoại, dùng được bằng bàn phím ;; Tên miền riêng nếu có điều kiện, không bắt buộc
+loi: Hiệu ứng nặng che mất nội dung ;; Thanh phần trăm kỹ năng
+lam: Dựng trang bằng công nghệ bạn thạo, triển khai lên GitHub Pages hoặc dịch vụ miễn phí.
+dat: Đọc được nội dung chính khi tắt JavaScript; người lạ tìm ra cách liên hệ trong 10 giây.
+hoi: Phần nào người xem bỏ qua? ;; Trang nặng bao nhiêu?
+hoc: git:15.2 wf:14.3 wf:3.5 wf:2.5
+truoc: Kể dự án như một câu chuyện
+duoc: Có portfolio riêng, nhanh, dễ liên hệ.
+nguon: *GitHub Pages — Quickstart => https://docs.github.com/en/pages/quickstart
+## Đóng góp mã nguồn mở | Open source contributions | thuc-hanh | 120
+vi: Một PR được gộp vào dự án người khác là lời giới thiệu có chữ ký.
+y: Bắt đầu từ dự án bạn đang dùng ;; Đọc hướng dẫn góp code, sửa tài liệu hoặc lỗi nhỏ trước ;; Kiên nhẫn và lịch sự khi chờ review
+loi: Gửi PR sửa một dấu phẩy để lấy số ;; Gửi PR do AI viết mà không hiểu
+lam: Tìm một issue phù hợp, bình luận xin nhận, gửi một PR nhỏ có mô tả rõ.
+dat: PR được phản hồi. Bị từ chối kèm lý do vẫn là đạt.
+hoi: Dự án yêu cầu test thế nào? ;; Bạn học được gì từ review?
+hoc: git:15.4 git:5.4 tak:3.2
+duoc: Đóng góp được vào một dự án mã nguồn mở đúng quy trình.
+nguon: *Open Source Guides — How to Contribute => https://opensource.guide/how-to-contribute/
+## Dự án: hồ sơ kỹ thuật hoàn chỉnh | Project: a complete technical profile | du-an | 240
+vi: Gom lại thành một bộ mà bạn dám gửi cho bất kỳ ai.
+y: GitHub, portfolio, một bài kể dự án, một PR bên ngoài ;; Nhờ 3 người xem và ghi chỗ khó hiểu ;; Sửa rồi đóng băng 3 tháng
+loi: Sửa giao diện mãi không công bố
+lam: Hoàn thiện bộ hồ sơ, gửi cho 3 người đi làm và xin một điều cần sửa nhất.
+dat: Đã sửa ít nhất 3 góp ý và gửi được liên kết mà không phải giải thích thêm.
+hoi: Góp ý nào lặp lại? ;; Bạn bỏ dự án nào đi?
+hoc: pv:10.2 pv:1.3
+truoc: Hồ sơ GitHub dễ đọc;;Trang portfolio nhanh và đơn giản;;Đóng góp mã nguồn mở
+duoc: Có bộ hồ sơ kỹ thuật công khai sẵn sàng gửi đi.
+du: Khi ai đó hỏi "bạn làm được gì", bạn gửi một liên kết là đủ.
+# 3 · Viết và chia sẻ | Viết & chia sẻ
+## Học công khai | Learn in public | thuc-hanh | 30
+vi: Ghi lại điều vừa học giúp chính bạn nhớ, và giúp người đi sau một bước.
+y: Viết cho bạn của tháng trước ;; Ngắn, một ý, có ví dụ chạy được ;; Sai thì sửa công khai, không xoá im lặng
+loi: Đợi giỏi rồi mới viết
+lam: Viết một ghi chú 150 đến 250 chữ về một lỗi bạn vừa sửa: triệu chứng, nguyên nhân, cách sửa.
+dat: Người gặp cùng lỗi làm theo được.
+hoi: Bạn đã kiểm lại điều mình viết chưa? ;; Có điều gì chưa chắc cần ghi rõ?
+hoc: wf:10.4 dbg:11.2 cr:2.1
+duoc: Biến điều vừa học thành ghi chú có ích cho người khác.
+nguon: swyx — Learn In Public => https://www.swyx.io/learn-in-public
+## Viết bài kỹ thuật đáng đọc | Technical articles | thuc-hanh | 120
+vi: Một bài có số đo thật được tìm thấy nhiều năm sau.
+y: Tiêu đề nói rõ kết quả ;; Đoạn đầu trả lời luôn ;; Code chạy được, có phiên bản, có nguồn ;; Đọc to để bắt câu lủng củng
+loi: Dịch bài người khác mà không ghi nguồn ;; Đăng bản AI viết nguyên văn
+lam: Viết một bài 800 đến 1.200 chữ về vấn đề bạn đã tự giải, có số trước và sau.
+dat: Một người trong nghề đọc và không tìm ra lỗi kỹ thuật lớn.
+hoi: Người đọc làm được gì sau khi đọc? ;; Đoạn nào chỉ để khoe?
+hoc: agl:5.3 tak:1.1 cl:ky-nang-practice/writing-3-bottom-line-up-front-choose-the-first-sentence=Kết_luận_đặt_lên_đầu
+truoc: Học công khai
+duoc: Viết được bài kỹ thuật có số liệu và làm theo được.
+nguon: *MDN — Writing style guide => https://developer.mozilla.org/en-US/docs/MDN/Writing_guidelines/Writing_style_guide
+## LinkedIn không sáo rỗng | LinkedIn without clichés | thuc-hanh | 60
+vi: Người tuyển tìm ở đây. Hồ sơ rõ ràng quan trọng hơn đăng bài mỗi ngày.
+y: Dòng tiêu đề nói việc bạn làm được ;; Mô tả dự án có kết quả ;; Kết nối kèm lời nhắn thật ;; Bình luận có ích trước khi đăng bài
+loi: Bài kể khổ có mười dòng xuống hàng ;; Nhận kỹ năng mình chưa làm
+lam: Viết lại tiêu đề và phần giới thiệu, thêm 2 dự án, gửi 5 lời kết nối có lý do.
+dat: Ít nhất 2 người trả lời, hồ sơ khớp với CV.
+hoi: Từ khoá nào người tuyển dùng để tìm bạn? ;; Lời nhắn của bạn nói gì về họ?
+hoc: pv:1.4 tak:4.5
+duoc: Có hồ sơ LinkedIn rõ và biết kết nối tử tế.
+nguon: *LinkedIn Help — Profile => https://www.linkedin.com/help/linkedin/answer/a554351
+## Bản quyền và ghi nguồn | Copyright and credit | hoc | 30
+vi: Dùng ảnh, nhạc, code của người khác mà không phép có thể bị gỡ hoặc kiện, và mất uy tín.
+y: Kiểm giấy phép trước khi dùng ;; Creative Commons có nhiều loại, đọc điều kiện ;; Ghi nguồn không thay thế cho xin phép
+loi: "Ảnh trên Google là miễn phí"
+lam: Soát 5 ảnh hoặc đoạn code bạn từng đăng: của ai, giấy phép gì, đã làm đúng điều kiện chưa.
+dat: Mỗi mục có kết luận: giữ, thêm ghi nguồn, hoặc thay.
+hoi: CC BY và CC BY-NC khác nhau thế nào? ;; Code không có tệp LICENSE thì được dùng không?
+hoc: cr:24.4 epl:7.1 epl:7.3 ite:5.4
+luuy: Luật Sở hữu trí tuệ được sửa đổi bởi Luật 131/2025/QH15, hiệu lực từ 01/4/2026. Trường hợp tranh chấp hãy hỏi luật sư.
+duoc: Dùng nội dung của người khác đúng giấy phép.
+nguon: *Creative Commons — About CC Licenses => https://creativecommons.org/share-your-work/cclicenses/ ;; *Choose a License => https://choosealicense.com/
+## Chọn một kênh chính | Pick one main channel | hoc | 25
+vi: Có mặt ở sáu nơi thì nơi nào cũng nửa vời. Một kênh chính, các kênh khác dẫn về.
+y: Chọn theo người bạn muốn gặp và cách bạn thích kể: chữ, hình, nói ;; Trang riêng của bạn luôn là bản gốc ;; Dùng lại nội dung, không chép y nguyên
+loi: Mở kênh mới mỗi khi chán kênh cũ
+lam: So 4 kênh theo ba tiêu chí: người xem, sức bạn bỏ ra mỗi tuần, thời gian nội dung còn được tìm thấy. Chọn một cho 3 tháng.
+dat: Nói được lý do chọn và lý do bỏ ba kênh còn lại.
+hoi: Ba tháng tới bạn sẽ không làm kênh nào? ;; Nội dung gốc của bạn nằm ở đâu?
+hoc: cr:1.1 cr:2.4 dme:4.2
+duoc: Có một kênh chính và biết dùng lại nội dung cho kênh khác.
+nguon: IndieWeb — POSSE => https://indieweb.org/POSSE
+## Kể bằng tiếng Anh khi đã sẵn sàng | Share in English when ready | thuc-hanh | 60 | tuychon
+vi: Bài kỹ thuật tiếng Anh đơn giản mở thêm người đọc và cơ hội làm với đội nước ngoài.
+y: Bắt đầu bằng README và mô tả PR ;; Viết câu ngắn, nhờ công cụ sửa, tự hiểu vì sao sửa ;; Không dịch từng chữ
+loi: Đợi tiếng Anh hoàn hảo
+lam: Viết lại một ghi chú 150 chữ của bạn bằng tiếng Anh đơn giản và nhờ một người đọc.
+dat: Người không biết tiếng Việt hiểu đúng ý chính.
+hoi: Câu nào phải viết lại vì dịch từng chữ? ;; Từ kỹ thuật nào nên giữ nguyên?
+hoc: tak:3.1 tak:7.3 cr:23.2 cr:23.1
+truoc: Học công khai
+duoc: Viết được ghi chú kỹ thuật ngắn bằng tiếng Anh.
+nguon: *Google — Technical Writing One => https://developers.google.com/tech-writing/one
+## Dự án: tám tuần, tám bài | Project: eight weeks, eight posts | du-an | 960
+vi: Đều đặn tám tuần đủ để bạn biết mình thích kể gì và người ta cần gì.
+y: Một bài mỗi tuần, dài ngắn tuỳ ý ;; Kho ý tưởng lấy từ việc đang làm ;; Cuối kỳ gom bài tốt nhất vào portfolio
+loi: Đăng 5 bài tuần đầu rồi dừng
+lam: Viết và đăng 8 bài theo góc đã chọn, ghi mỗi bài một câu phản hồi đáng nhớ.
+dat: Đủ 8 bài, có ít nhất một phản hồi từ người lạ.
+hoi: Bài nào dễ viết nhất? ;; Bài nào được hỏi nhiều nhất?
+hoc: cr:2.3 cr:26.2
+truoc: Viết bài kỹ thuật đáng đọc;;Bản quyền và ghi nguồn
+duoc: Có thói quen viết và một tập bài thật.
+du: Có người lạ nhắn cảm ơn hoặc hỏi tiếp vì một bài bạn viết.
+# 4 · Video và nói trước đám đông | Video & nói trước người
+## Quay video đầu tiên bằng điện thoại | Your first phone video | thuc-hanh | 90
+vi: Thiết bị không phải rào cản. Tiếng rõ quan trọng hơn hình đẹp.
+y: Ngồi cạnh cửa sổ, đặt máy ngang mắt ;; Micro gần miệng hoặc phòng ít vang ;; Nói theo 3 ý, không đọc nguyên văn
+loi: Mua máy trước khi quay ;; Quay lại 30 lần cho hoàn hảo
+lam: Quay 60 giây giải thích một khái niệm bạn vừa học, xem lại, quay lần hai rồi dừng.
+dat: Nghe rõ từng chữ bằng loa điện thoại, một ý duy nhất.
+hoi: Bạn dùng từ đệm nào nhiều nhất? ;; Ý chính nằm ở giây thứ mấy?
+hoc: cr:3.4 cr:8.2 cr:9.1 cr:0.2
+duoc: Quay được video ngắn nghe rõ, một ý.
+nguon: *YouTube Creators => https://www.youtube.com/creators/
+## Quay màn hình và hướng dẫn | Screencasts and tutorials | thuc-hanh | 120
+vi: Đây là loại video lập trình viên làm tốt nhất: cho xem code đang chạy.
+y: Chữ to, ẩn thông báo, ẩn khoá bí mật ;; Chuẩn bị sẵn trạng thái, cắt đoạn chờ ;; Kết quả trước, cách làm sau
+loi: Gõ sai 5 phút không cắt ;; Lộ token trên màn hình
+lam: Quay hướng dẫn 3 đến 5 phút cho một việc nhỏ, có phụ đề.
+dat: Một người làm theo thành công mà không hỏi.
+hoi: Bạn đã che thông tin nào? ;; Đoạn nào nên cắt?
+hoc: cr:22.1 cr:22.2 cr:16.3 cr:12.2
+truoc: Quay video đầu tiên bằng điện thoại
+duoc: Làm được video hướng dẫn rõ ràng, an toàn thông tin.
+nguon: *OBS Studio — Knowledge Base => https://obsproject.com/kb
+## Nói trước nhóm nhỏ | Speaking to a small group | thuc-hanh | 60
+vi: Bắt đầu với 5 người quen, không phải 500 người lạ.
+y: Một thông điệp, ba ý, một ví dụ ;; Tập đứng, nói ra tiếng, có bấm giờ ;; Chuẩn bị 3 câu hỏi khó nhất
+loi: Chép chữ lên slide để đọc
+lam: Nói 5 phút cho nhóm học về một lỗi bạn đã sửa. Nhờ một người ghi nhận xét.
+dat: Đúng giờ và người nghe nói lại được thông điệp chính.
+hoi: Lúc nào người nghe mất tập trung? ;; Câu hỏi nào bạn chưa trả lời được?
+hoc: ssg:5.1 ssg:B4.1 cl:ky-nang-practice/talk-2-pick-the-strongest-opening-line=Chọn_câu_mở_đầu_mạnh
+duoc: Nói được 5 phút trước nhóm nhỏ, đúng giờ, rõ ý.
+nguon: *MIT — How to Speak (Patrick Winston) => https://ocw.mit.edu/courses/res-tll-005-how-to-speak-january-iap-2018/
+## Tham gia và tổ chức cộng đồng | Community and meetups | thuc-hanh | 90
+vi: Cơ hội tốt thường đến từ người đã thấy bạn làm việc.
+y: Đi nghe, đặt một câu hỏi, chào một người ;; Nhận việc nhỏ của ban tổ chức ;; Đăng ký nói chủ đề nhỏ mình làm thật
+loi: Chỉ đi để phát CV
+lam: Tham gia một buổi của CLB trường hoặc cộng đồng kỹ thuật, nói chuyện với 2 người và nhắn lại hôm sau.
+dat: Có một cuộc trò chuyện tiếp diễn sau sự kiện.
+hoi: Bạn giúp được gì cho nhóm đó? ;; Chủ đề nào bạn nói được 10 phút?
+hoc: agl:6.4 ssg:2.1
+duoc: Có mạng lưới nhỏ những người biết việc bạn làm.
+nguon: *Google Developer Groups => https://developers.google.com/community/gdg
+## Dự án: một buổi chia sẻ thật | Project: give a real talk | du-an | 480
+vi: Nội dung một buổi nói dùng lại được thành bài viết, video và slide.
+y: 10 đến 15 phút, có demo và phương án khi demo hỏng ;; Tập trước 3 người ;; Ghi hình, viết lại thành bài
+loi: Làm slide trước khi biết thông điệp
+lam: Nói ở lớp, CLB hoặc họp nhóm trực tuyến, rồi đăng slide và bài viết.
+dat: Có bản ghi, ít nhất 3 câu hỏi từ người nghe và một bài viết rút ra.
+hoi: Câu hỏi nào cho bạn chủ đề tiếp theo? ;; Lần sau bạn cắt phần nào?
+hoc: cr:2.4 cl:ky-nang-practice/talk-4-close-strongly-and-handle-the-clock=Kết_mạnh_và_giữ_giờ
+truoc: Nói trước nhóm nhỏ;;Quay màn hình và hướng dẫn
+duoc: Có một buổi nói hoàn chỉnh và nội dung dùng lại nhiều nơi.
+du: Có người mời bạn nói hoặc viết lần nữa.
+# 5 · Giữ được lâu dài | Giữ lâu dài
+## Nhịp làm bền | A sustainable rhythm | thuc-hanh | 30
+vi: Người ta nhớ người đều đặn, không nhớ người bùng nổ một tháng.
+y: Lịch nhỏ hơn sức của bạn ;; Làm sẵn hai bài dự phòng ;; Có tuần nghỉ, báo trước
+loi: Đăng mỗi ngày rồi kiệt sức trước kỳ thi
+lam: Lập lịch 12 tuần có 2 tuần nghỉ, gắn với lịch thi và đồ án.
+dat: Lịch tốn không quá 3 giờ mỗi tuần.
+hoi: Tuần nào bạn chắc chắn bận? ;; Việc gì gom làm một lần được?
+hoc: cr:26.2 cr:2.3 cr:21.4
+duoc: Có lịch chia sẻ hợp với việc học và sức khoẻ.
+nguon: Austin Kleon — Keep Going => https://austinkleon.com/keepgoing/
+## Người hướng dẫn và giúp lại người sau | Mentors and paying it forward | thuc-hanh | 45
+vi: Một người đi trước chỉ cho bạn chỗ sắp vấp. Giúp người đi sau khiến bạn hiểu kỹ hơn.
+y: Xin lời khuyên cho một câu hỏi cụ thể, không xin "làm mentor" ;; Báo lại kết quả sau khi làm theo ;; Trả lời một câu hỏi của người mới mỗi tuần
+loi: Nhắn tin dài kể cả cuộc đời ;; Biến mất sau khi được giúp
+lam: Gửi một câu hỏi cụ thể cho một người đi trước và trả lời kỹ một câu hỏi của người mới.
+dat: Có câu trả lời hoặc lời cảm ơn, và bạn đã báo lại kết quả.
+hoi: Câu hỏi của bạn trả lời được trong 5 phút không? ;; Bạn học được gì khi giải thích?
+hoc: agl:8.4 agl:8.2 ssg:2.1
+duoc: Biết xin lời khuyên đúng cách và giúp lại người khác.
+nguon: *Stack Overflow — How do I ask a good question? => https://stackoverflow.com/help/how-to-ask
+## Đọc phản hồi, không đuổi số | Feedback over vanity metrics | hoc | 30
+vi: Số lượt xem dao động vì nhiều lý do. Câu hỏi và cơ hội mới cho biết bạn đang có ích.
+y: Đếm: câu hỏi thật, lời mời, người quay lại ;; Xem số theo tháng, không theo giờ ;; Phản hồi xấu: tách phần đúng ra khỏi cách nói
+loi: Xoá bài vì ít lượt thích
+lam: Ghi 5 phản hồi đáng giá nhất tháng qua và việc bạn sẽ đổi vì chúng.
+dat: Có ít nhất một thay đổi cụ thể cho tháng tới.
+hoi: Con số nào làm bạn buồn mà không giúp gì? ;; Ai là người bạn muốn phục vụ?
+hoc: cr:26.1 cr:25.4 agl:4.3
+duoc: Dùng phản hồi để cải thiện mà không bị số liệu dẫn dắt.
+nguon: *YouTube Help — Analytics basics => https://support.google.com/youtube/answer/9002587
+## Dự án cuối: hồ sơ công khai sau sáu tháng | Capstone: your six-month body of work | du-an | 1200
+vi: Sáu tháng làm thật tạo thành thứ không ai chép được.
+y: 3 dự án, 12 bài, 1 buổi nói, 1 đóng góp mã nguồn mở ;; Trang tổng hợp dẫn tới tất cả ;; Viết lại điều đã học và hướng tiếp theo
+loi: Đợi đủ hoàn hảo mới gom lại
+lam: Làm trang tổng hợp sáu tháng, gửi cho 10 người bạn muốn học hỏi hoặc làm việc cùng.
+dat: Có ít nhất 2 cuộc trò chuyện hoặc cơ hội đến từ trang này.
+hoi: Thứ nào có ích cho người khác nhất? ;; Sáu tháng tới bạn bỏ gì, giữ gì?
+hoc: pv:10.2 cr:27.4 cr:1.4
+truoc: Dự án: hồ sơ kỹ thuật hoàn chỉnh;;Dự án: tám tuần, tám bài;;Nhịp làm bền
+duoc: Có một tập công việc công khai kể đúng con người và năng lực của bạn.
+du: Cơ hội bắt đầu tự tìm tới, và người mới gặp đã biết bạn làm gì.

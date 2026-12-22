@@ -5,6 +5,15 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+
+
+### 22/12/2026 — Web (trang học) — API góp ý trả rỗng là cả trang học trắng (GOPY2212)
+- **Triệu chứng:** chạy trang học với API giả trả `data: null` ở `/courses/<slug>/suggestions` thì cả trang vỡ, không chỉ khối góp ý.
+- **Nguyên nhân:** `GopYNhanhBai.tsx` có `try/catch`, nhưng `d.items` nằm TRONG hàm cập nhật của `setDs(...)`. React chạy hàm đó lúc vẽ, ngoài tầm `catch`, nên lỗi bung lên tận gốc trang.
+- **Cách sửa:** `docTrangGopY()` kiểm dữ liệu trước khi gọi `setState` (có test); hỏng ở trang đầu thì ẩn khối góp ý. Trang `/gop-y` của khoá dùng chung hàm này.
+- **Ảnh hưởng:** chưa thấy xảy ra trên web thật, vì API thật luôn trả đủ trường.
+- **Bài học:** `try/catch` quanh `setState(fn)` không bắt được lỗi trong `fn`. Kiểm dữ liệu trước rồi mới đưa vào state.
+
 ### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
 - **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
 - **Nguyên nhân:** test nạp `ielts/data.ts` ở tiến trình con; Node 22 (CI) qua tsx coi `.ts` là CommonJS nên `DAYS` nằm trong `default`, Node 26 trên Mac cho thẳng.

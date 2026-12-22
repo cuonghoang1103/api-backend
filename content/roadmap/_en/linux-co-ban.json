@@ -1,0 +1,136 @@
+{
+ "_": {
+  "ten": "Linux and the Command Line",
+  "moTa": "From your first prompt to a server you built yourself, running services you can diagnose when they break. Works on macOS, WSL2 or a virtual machine. Every step has commands to type and a clear pass mark."
+ },
+ "_chang": {
+  "1 · Dấu nhắc và hệ thống tệp": {
+   "ten": "1 · The Prompt and the Filesystem",
+   "tenNgan": "Prompt & Files"
+  },
+  "2 · Ống dẫn và xử lý văn bản": {
+   "ten": "2 · Pipes and Text Processing",
+   "tenNgan": "Pipes and Text Processing"
+  },
+  "3 · Quyền, người dùng, tiến trình": {
+   "ten": "3 · Permissions, Users, Processes",
+   "tenNgan": "Permissions & Processes"
+  },
+  "4 · Viết script Bash": {
+   "ten": "4 · Bash Scripting",
+   "tenNgan": "Bash Scripting"
+  },
+  "5 · Mạng, dịch vụ, vận hành": {
+   "ten": "5 · Networking, Services, Operations",
+   "tenNgan": "Services & Operations"
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Có một shell Linux thật để tập": {
+  "ten": "Get a Real Linux Shell",
+  "moTa": "You have a Linux environment you can practice in without fear."
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Đi lại trong cây thư mục": {
+  "ten": "Navigate the Filesystem",
+  "moTa": "You know where you are and can find what you need."
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Tạo, chép, chuyển, xoá an toàn": {
+  "ten": "Create, Copy, Move, Delete Safely",
+  "moTa": "You can work on files in bulk without losing data."
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Tìm bằng find và grep": {
+  "ten": "Find Things with find and grep",
+  "moTa": "You can find files and content on an unfamiliar machine."
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Dự án: sửa gói bàn giao lộn xộn": {
+  "ten": "Project: Fix a Messy Handover",
+  "moTa": "You can clean up an unfamiliar folder without losing anything."
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Kiểm tra chặng: Dấu nhắc & tệp": {
+  "ten": "Stage Check: Prompt & Files",
+  "moTa": "You know which parts of \"Prompt & Files\" you have mastered and which to revisit."
+ },
+ "2 · Ống dẫn và xử lý văn bản › Ba dòng chuẩn và chuyển hướng": {
+  "ten": "Standard Streams",
+  "moTa": "You control where output and errors go."
+ },
+ "2 · Ống dẫn và xử lý văn bản › Ghép lệnh bằng ống dẫn": {
+  "ten": "Compose with Pipes",
+  "moTa": "You can answer a question about text data with one command line."
+ },
+ "2 · Ống dẫn và xử lý văn bản › sed và awk vừa đủ dùng": {
+  "ten": "Just Enough sed and awk",
+  "moTa": "You can edit and summarize text without opening an editor."
+ },
+ "2 · Ống dẫn và xử lý văn bản › Dự án: điều tra một sự cố bằng log": {
+  "ten": "Project: Investigate from Logs",
+  "moTa": "You can find the cause of an incident from log files on the command line."
+ },
+ "2 · Ống dẫn và xử lý văn bản › Kiểm tra chặng: Ống dẫn & văn bản": {
+  "ten": "Stage Check: Pipes and Text Processing",
+  "moTa": "You know which parts of \"Pipes and Text Processing\" you have mastered and which to revisit."
+ },
+ "3 · Quyền, người dùng, tiến trình › Đọc và đổi quyền": {
+  "ten": "Read and Change Permissions",
+  "moTa": "You can set the right permissions for shared files."
+ },
+ "3 · Quyền, người dùng, tiến trình › Người dùng, nhóm và sudo": {
+  "ten": "Users, Groups and Sudo",
+  "moTa": "You can grant exactly the admin rights that are needed."
+ },
+ "3 · Quyền, người dùng, tiến trình › Tiến trình và tín hiệu": {
+  "ten": "Processes and Signals",
+  "moTa": "You can stop a process properly and explain how."
+ },
+ "3 · Quyền, người dùng, tiến trình › Dự án: máy nhiều người dùng": {
+  "ten": "Project: A Shared Machine",
+  "moTa": "You can set up a shared machine with correct permissions."
+ },
+ "3 · Quyền, người dùng, tiến trình › Kiểm tra chặng: Quyền & tiến trình": {
+  "ten": "Stage Check: Permissions & Processes",
+  "moTa": "You know which parts of \"Permissions & Processes\" you have mastered and which to revisit."
+ },
+ "4 · Viết script Bash › Biến, dấu nháy, điều kiện": {
+  "ten": "Variables, Quoting, Conditions",
+  "moTa": "You can write small scripts that don't break on odd data."
+ },
+ "4 · Viết script Bash › Vòng lặp, hàm và tham số": {
+  "ten": "Loops, Functions, Arguments",
+  "moTa": "You can write scripts with arguments and a dry run."
+ },
+ "4 · Viết script Bash › Script chịu được lỗi": {
+  "ten": "Scripts That Fail Safely",
+  "moTa": "You can write scripts that clean up and report when they fail."
+ },
+ "4 · Viết script Bash › Dự án: script sao lưu có kiểm chứng": {
+  "ten": "Project: A Verified Backup Script",
+  "moTa": "You have a backup script that proves itself by restoring."
+ },
+ "4 · Viết script Bash › Kiểm tra chặng: Script Bash": {
+  "ten": "Stage Check: Bash Scripting",
+  "moTa": "You know which parts of \"Bash Scripting\" you have mastered and which to revisit."
+ },
+ "5 · Mạng, dịch vụ, vận hành › SSH và chuyển tệp": {
+  "ten": "SSH and File Transfer",
+  "moTa": "You can log in to servers and transfer files safely."
+ },
+ "5 · Mạng, dịch vụ, vận hành › Gói phần mềm, đĩa và log": {
+  "ten": "Packages, Disk and Logs",
+  "moTa": "You can find what fills the disk and read service logs."
+ },
+ "5 · Mạng, dịch vụ, vận hành › Chạy ứng dụng bằng systemd": {
+  "ten": "Run an App with systemd",
+  "moTa": "You can turn a program into a service that recovers by itself."
+ },
+ "5 · Mạng, dịch vụ, vận hành › Chẩn đoán một máy chủ lạ": {
+  "ten": "Diagnose an Unfamiliar Server",
+  "moTa": "You can diagnose an unfamiliar server in a fixed order."
+ },
+ "5 · Mạng, dịch vụ, vận hành › Dự án: máy chủ từ số 0": {
+  "ten": "Project: A Server from Scratch",
+  "moTa": "You can build and run a Linux server yourself."
+ },
+ "5 · Mạng, dịch vụ, vận hành › Kiểm tra chặng: Dịch vụ & vận hành": {
+  "ten": "Stage Check: Services & Operations",
+  "moTa": "You know which parts of \"Services & Operations\" you have mastered and which to revisit."
+ }
+}

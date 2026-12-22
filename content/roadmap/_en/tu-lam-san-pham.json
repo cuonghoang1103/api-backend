@@ -1,0 +1,164 @@
+{
+ "_": {
+  "ten": "Build Your Own Product: Idea to Revenue",
+  "moTa": "For people who can code and want to bring a small product to life: find a real problem, interview users, validate before coding, cut an MVP, set a price, launch, keep users, support them and run it alone. No revenue promises; each stage has a stopping point where you decide to go on or drop it."
+ },
+ "_chang": {
+  "1 · Tìm vấn đề đáng giải": {
+   "ten": "1 · Find a Problem Worth Solving",
+   "tenNgan": "A Problem Worth Solving"
+  },
+  "2 · Kiểm chứng trước khi code": {
+   "ten": "2 · Validate Before You Code",
+   "tenNgan": "Validate Before You Code"
+  },
+  "3 · Làm MVP": {
+   "ten": "3 · Build the MVP",
+   "tenNgan": "Build the MVP"
+  },
+  "4 · Giá và doanh thu": {
+   "ten": "4 · Pricing and Revenue",
+   "tenNgan": "Pricing and Revenue"
+  },
+  "5 · Ra mắt và tăng trưởng": {
+   "ten": "5 · Launch and Growth",
+   "tenNgan": "Launch and Growth"
+  },
+  "6 · Vận hành một mình": {
+   "ten": "6 · Running It Solo",
+   "tenNgan": "Running It Solo"
+  }
+ },
+ "1 · Tìm vấn đề đáng giải › Vấn đề trước, ý tưởng sau": {
+  "ten": "Problems Before Ideas",
+  "moTa": "You have a ranked list of real problems tied to real people."
+ },
+ "1 · Tìm vấn đề đáng giải › Phỏng vấn người dùng đúng cách": {
+  "ten": "Talking to Users",
+  "moTa": "You can interview users and draw out evidence of behavior."
+ },
+ "1 · Tìm vấn đề đáng giải › Nhìn đối thủ và cách đang dùng": {
+  "ten": "Alternatives and Competitors",
+  "moTa": "You know what alternatives users have and where the gap is."
+ },
+ "1 · Tìm vấn đề đáng giải › Dự án: hồ sơ vấn đề một trang": {
+  "ten": "Project: A One-Page Problem Brief",
+  "moTa": "You have an evidence-based problem brief for deciding whether to build or drop it."
+ },
+ "1 · Tìm vấn đề đáng giải › Kiểm tra chặng: Tìm vấn đề": {
+  "ten": "Stage Check: A Problem Worth Solving",
+  "moTa": "You know which parts of \"A Problem Worth Solving\" you have mastered and which to revisit."
+ },
+ "2 · Kiểm chứng trước khi code › Giả định rủi ro nhất": {
+  "ten": "Riskiest Assumption",
+  "moTa": "You can choose what to test first and set a decision threshold."
+ },
+ "2 · Kiểm chứng trước khi code › Trang đích thử nhu cầu": {
+  "ten": "A Smoke-Test Landing Page",
+  "moTa": "You can measure interest with an honest landing page."
+ },
+ "2 · Kiểm chứng trước khi code › Bán trước hoặc làm tay trước": {
+  "ten": "Presell or Do It by Hand",
+  "moTa": "You have evidence of payment, or specific reasons for refusal."
+ },
+ "2 · Kiểm chứng trước khi code › Dự án: quyết định đi tiếp hay dừng": {
+  "ten": "Project: Go / No-go",
+  "moTa": "You can decide on evidence and stop at the right time."
+ },
+ "2 · Kiểm chứng trước khi code › Kiểm tra chặng: Kiểm chứng": {
+  "ten": "Stage Check: Validate Before You Code",
+  "moTa": "You know which parts of \"Validate Before You Code\" you have mastered and which to revisit."
+ },
+ "3 · Làm MVP › Cắt phạm vi tới bản dùng được": {
+  "ten": "Scoping the MVP",
+  "moTa": "You can fix the scope of a first version that takes a few weeks."
+ },
+ "3 · Làm MVP › Chọn công nghệ bạn đã thạo": {
+  "ten": "Boring Technology",
+  "moTa": "You can choose a cheap, familiar stack that one person can run."
+ },
+ "3 · Làm MVP › Giao diện đủ rõ để không cần hỏi": {
+  "ten": "Usable Enough UI",
+  "moTa": "You have a main flow strangers can use on their own."
+ },
+ "3 · Làm MVP › Nền tối thiểu phải đúng": {
+  "ten": "Non-Negotiables",
+  "moTa": "You know and can check what the first version must never get wrong."
+ },
+ "3 · Làm MVP › Dự án: bản đầu có người dùng thật": {
+  "ten": "Project: MVP with Real Users",
+  "moTa": "You have a live product with its first users."
+ },
+ "3 · Làm MVP › Kiểm tra chặng: Làm MVP": {
+  "ten": "Stage Check: Build the MVP",
+  "moTa": "You know which parts of \"Build the MVP\" you have mastered and which to revisit."
+ },
+ "4 · Giá và doanh thu › Mô hình doanh thu": {
+  "ten": "Revenue Models",
+  "moTa": "You can choose a revenue model that fits the product."
+ },
+ "4 · Giá và doanh thu › Định giá và thử giá": {
+  "ten": "Pricing",
+  "moTa": "You can set a justified price and have tested it with real people."
+ },
+ "4 · Giá và doanh thu › Kinh tế trên mỗi khách": {
+  "ten": "Unit Economics",
+  "moTa": "You know whether each customer makes or loses money, and why."
+ },
+ "4 · Giá và doanh thu › Dự án: đồng doanh thu đầu tiên": {
+  "ten": "Project: Your First Paid Customer",
+  "moTa": "You can sell to your first customer and serve them fully."
+ },
+ "4 · Giá và doanh thu › Kiểm tra chặng: Giá & doanh thu": {
+  "ten": "Stage Check: Pricing and Revenue",
+  "moTa": "You know which parts of \"Pricing and Revenue\" you have mastered and which to revisit."
+ },
+ "5 · Ra mắt và tăng trưởng › Chuẩn bị ra mắt": {
+  "ten": "Launch Preparation",
+  "moTa": "You have launch materials and a list of suitable places to post."
+ },
+ "5 · Ra mắt và tăng trưởng › Chọn một kênh và làm tới nơi": {
+  "ten": "One Channel at a Time",
+  "moTa": "You can choose one growth channel and test it with discipline."
+ },
+ "5 · Ra mắt và tăng trưởng › Giữ chân trước khi kéo thêm": {
+  "ten": "Retention First",
+  "moTa": "You can read a retention table and know what to fix."
+ },
+ "5 · Ra mắt và tăng trưởng › Vài con số đáng nhìn mỗi tuần": {
+  "ten": "A Weekly Metrics Habit",
+  "moTa": "You have a weekly numbers habit that leads to action."
+ },
+ "5 · Ra mắt và tăng trưởng › Dự án: một vòng tăng trưởng 30 ngày": {
+  "ten": "Project: A 30-day Growth Loop",
+  "moTa": "You can run a growth experiment loop with data."
+ },
+ "5 · Ra mắt và tăng trưởng › Kiểm tra chặng: Ra mắt & tăng trưởng": {
+  "ten": "Stage Check: Launch and Growth",
+  "moTa": "You know which parts of \"Launch and Growth\" you have mastered and which to revisit."
+ },
+ "6 · Vận hành một mình › Hỗ trợ khách mà không kiệt sức": {
+  "ten": "Support That Scales to One Person",
+  "moTa": "You have a lean support process for one person."
+ },
+ "6 · Vận hành một mình › Tự động hoá việc lặp lại": {
+  "ten": "Automate the Boring Parts",
+  "moTa": "You can remove repetitive work and still know when the automation breaks."
+ },
+ "6 · Vận hành một mình › Khi bạn nghỉ, sản phẩm vẫn sống": {
+  "ten": "Staying up While You Sleep",
+  "moTa": "You have monitoring, backups and a runbook, so you can take a few days off."
+ },
+ "6 · Vận hành một mình › Khi nào nên dừng hoặc bán lại": {
+  "ten": "When to Stop",
+  "moTa": "You have stopping conditions and a decent way to close a product."
+ },
+ "6 · Vận hành một mình › Dự án cuối: ba tháng vận hành thật": {
+  "ten": "Capstone: Run It for a Quarter",
+  "moTa": "You have run a real product for a quarter with complete numbers."
+ },
+ "6 · Vận hành một mình › Kiểm tra chặng: Vận hành một mình": {
+  "ten": "Stage Check: Running It Solo",
+  "moTa": "You know which parts of \"Running It Solo\" you have mastered and which to revisit."
+ }
+}

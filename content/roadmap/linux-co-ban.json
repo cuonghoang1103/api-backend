@@ -1,0 +1,736 @@
+{
+ "_chang": {
+  "1 · Dấu nhắc và hệ thống tệp": {
+   "tenNgan": "Dấu nhắc & tệp"
+  },
+  "2 · Ống dẫn và xử lý văn bản": {
+   "tenNgan": "Ống dẫn & văn bản"
+  },
+  "3 · Quyền, người dùng, tiến trình": {
+   "tenNgan": "Quyền & tiến trình"
+  },
+  "4 · Viết script Bash": {
+   "tenNgan": "Script Bash"
+  },
+  "5 · Mạng, dịch vụ, vận hành": {
+   "tenNgan": "Dịch vụ & vận hành"
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Có một shell Linux thật để tập": {
+  "body": "**Vì sao cần:** Đọc về Linux mà không gõ thì sau một tuần là quên. Một chỗ tập phá được giúp bạn dám thử.\n\n### Ý chính\n\n- Kernel, shell và terminal là ba thứ khác nhau\n- Windows dùng WSL2, macOS dùng máy ảo hoặc container Ubuntu\n- Chỗ tập phải xoá đi dựng lại được\n\n### Lỗi hay gặp\n\n- Tập lệnh xoá trên thư mục thật\n- Tưởng Terminal chính là Linux\n\n### Làm ngay (40 phút)\n\nDựng một Ubuntu bằng WSL2, máy ảo hoặc container. Chạy `uname -a`, `echo $SHELL`, `cat /etc/os-release` rồi ghi mỗi lệnh nói gì.\n\n**Đạt khi:** Bạn xoá và dựng lại được chỗ tập trong dưới 10 phút.\n\n### Tự kiểm tra\n\n1. Shell làm gì khi bạn nhấn Enter?\n2. Vì sao cùng một lệnh cho kết quả khác trên macOS?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-0-2-kernel-shell-terminal",
+    "ten": "0.2 — Kernel, shell, terminal: ba thứ người ta hay lẫn",
+    "nguon": "Linux & Bash · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-0-3-cai-dat",
+    "ten": "0.3 — Có một shell Linux thật trên mọi loại máy",
+    "nguon": "Linux & Bash · Mục 0",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-15-3-windows-wsl2",
+    "ten": "15.3 — Windows: WSL2, Git Bash, và lỗi CRLF từ đầu tới cuối",
+    "nguon": "Linux & Bash · Chương 15",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Có một môi trường Linux để tập mà không sợ hỏng."
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Đi lại trong cây thư mục": {
+  "body": "**Vì sao cần:** Gần nửa số lỗi của người mới là đứng nhầm thư mục.\n\n### Ý chính\n\n- Đường dẫn tuyệt đối bắt đầu bằng `/`, tương đối tính từ chỗ đang đứng\n- `/etc` là cấu hình, `/var` là dữ liệu thay đổi, `/home` là của người dùng\n- `ls -l` cho biết loại, quyền, chủ và kích thước\n\n### Lỗi hay gặp\n\n- Gõ `cd /home` khi muốn về thư mục của mình\n\n### Làm ngay (40 phút)\n\nKhông dùng chuột, tìm tệp cấu hình SSH, tệp log mới nhất và thư mục nhà của bạn. Ghi đường dẫn tuyệt đối của ba thứ.\n\n**Đạt khi:** Từ bất kỳ đâu, bạn về đúng ba chỗ đó bằng một lệnh.\n\n### Tự kiểm tra\n\n1. `.` và `..` là gì?\n2. Vì sao log nằm trong `/var`?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-1-1-dau-nhac-ba-lenh",
+    "ten": "1.1 — Dấu nhắc, và ba lệnh đầu tiên của bạn",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-1-2-duong-dan",
+    "ten": "1.2 — Đường dẫn: tuyệt đối, tương đối, và các lối tắt",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-1-3-cay-thu-muc",
+    "ten": "1.3 — Cây thư mục: mỗi thư mục gốc để làm gì",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-1-4-nhin-ky-mot-file",
+    "ten": "1.4 — Nhìn cho kỹ: ls -l, file, stat",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Biết mình đang ở đâu và tìm được thứ cần tìm."
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Tạo, chép, chuyển, xoá an toàn": {
+  "body": "**Vì sao cần:** `rm` không có thùng rác. Thói quen đúng từ đầu rẻ hơn khôi phục dữ liệu.\n\n### Ý chính\n\n- Shell khai triển `*` trước khi lệnh chạy\n- Thử bằng `ls` hoặc `echo` rồi mới đổi thành `rm`\n- Luôn để tên có dấu cách trong nháy kép\n\n### Lỗi hay gặp\n\n- `rm -rf $THU_MUC/` khi biến rỗng\n- Chép đè mà không dùng `-i`\n\n### Làm ngay (40 phút)\n\nTạo 30 tệp có tên lộn xộn, cả dấu cách. Chuyển tệp `.log` vào một thư mục, xoá tệp `.tmp`, không đụng tệp khác.\n\n**Đạt khi:** Trước mỗi lần xoá bạn đã in ra danh sách sẽ bị xoá.\n\n### Tự kiểm tra\n\n1. Ai khai triển dấu `*`?\n2. Vì sao `rm *` gặp tệp tên `-i` lại lạ?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-2-1-tao-chep-chuyen-xoa",
+    "ten": "2.1 — Tạo, chép, chuyển, xoá — một cách an toàn",
+    "nguon": "Linux & Bash · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-2-2-glob-ky-tu-dai-dien",
+    "ten": "2.2 — Glob: shell khai triển, lệnh không bao giờ thấy dấu sao",
+    "nguon": "Linux & Bash · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "linux-bash",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Thao tác hàng loạt với tệp mà không mất dữ liệu.",
+   "canTruoc": [
+    "1 · Dấu nhắc và hệ thống tệp › Đi lại trong cây thư mục"
+   ]
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Tìm bằng find và grep": {
+  "body": "**Vì sao cần:** Trên máy chủ không có ô tìm kiếm. Hai lệnh này trả lời \"tệp ở đâu\" và \"chữ này nằm trong tệp nào\".\n\n### Ý chính\n\n- `find` tìm theo tên, tuổi, kích thước\n- `grep -rn` tìm theo nội dung\n- `-exec … +` hoặc `xargs -0` để làm việc với kết quả\n\n### Lỗi hay gặp\n\n- Quên nháy mẫu tên nên shell khai triển trước\n- Tìm từ `/` rồi chìm trong lỗi quyền\n\n### Làm ngay (45 phút)\n\nTrong `/etc` và `/var/log`: tìm 5 tệp lớn nhất, tệp sửa trong 24 giờ qua, và mọi dòng có chữ `error` không phân biệt hoa thường.\n\n**Đạt khi:** Ba câu trả lời, mỗi câu một lệnh, không sửa bằng tay.\n\n### Tự kiểm tra\n\n1. `find . -name *.log` sai ở đâu?\n2. Khi nào dùng `-print0`?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-2-3-find",
+    "ten": "2.3 — find: một cỗ máy tìm kiếm thật sự cho hệ thống file",
+    "nguon": "Linux & Bash · Chương 2",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-3-grep-regex",
+    "ten": "3.3 — grep, và vừa đủ biểu thức chính quy",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tìm được tệp và nội dung trên máy lạ."
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Dự án: sửa gói bàn giao lộn xộn": {
+  "body": "**Vì sao cần:** Việc thật thường bắt đầu bằng một thư mục người khác để lại.\n\n### Ý chính\n\n- Kiểm kê trước khi sửa\n- Giữ bản gốc\n- Ghi lại mọi lệnh đã chạy\n\n### Lỗi hay gặp\n\n- Sửa ngay trên bản duy nhất\n\n### Làm ngay (60 phút)\n\nLàm lab chương 1 của khoá Linux: kiểm toán và sửa gói bàn giao LabFlow. Lưu lịch sử lệnh thành tệp ghi chú.\n\n**Đạt khi:** Bộ kiểm của lab xanh, và ghi chú đủ để người khác làm lại.\n\n### Tự kiểm tra\n\n1. Lệnh nào nguy hiểm nhất bạn đã chạy?\n2. Làm sao chứng minh không mất tệp nào?\n\n### Biết khi nào là đủ\n\nBạn làm việc với tệp trong terminal nhanh hơn dùng chuột, và luôn xem trước khi xoá.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-lab-1",
+    "ten": "🧪 Lab 1 — Kiểm toán và sửa gói bàn giao dự án LabFlow",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dọn được một thư mục lạ mà không làm mất gì."
+  }
+ },
+ "2 · Ống dẫn và xử lý văn bản › Ba dòng chuẩn và chuyển hướng": {
+  "body": "**Vì sao cần:** Hiểu stdout và stderr là hiểu vì sao log mất, vì sao script im lặng.\n\n### Ý chính\n\n- 0 là vào, 1 là ra, 2 là lỗi\n- `>` ghi đè, `>>` nối thêm\n- Thứ tự `2>&1` quan trọng\n\n### Lỗi hay gặp\n\n- `lệnh 2>&1 > tệp` rồi thắc mắc vì sao lỗi vẫn ra màn hình\n\n### Làm ngay (35 phút)\n\nChạy một lệnh vừa có kết quả vừa có lỗi. Tách thành hai tệp, rồi gộp thành một tệp.\n\n**Đạt khi:** Bạn đoán đúng nội dung từng tệp trước khi mở.\n\n### Tự kiểm tra\n\n1. Vì sao lỗi nên đi ra stderr?\n2. `/dev/null` để làm gì?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-1-dong-chuan-chuyen-huong",
+    "ten": "3.1 — Ba dòng chuẩn, và mọi cách chuyển hướng chúng",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 35,
+   "batBuoc": true,
+   "lamDuoc": "Điều khiển được kết quả và lỗi đi đâu."
+  }
+ },
+ "2 · Ống dẫn và xử lý văn bản › Ghép lệnh bằng ống dẫn": {
+  "body": "**Vì sao cần:** Mỗi lệnh làm một việc, ghép lại thành công cụ bạn cần ngay lúc đó.\n\n### Ý chính\n\n- `sort | uniq -c | sort -rn` đếm tần suất\n- `cut`, `tr`, `wc`, `head` cho việc nhỏ\n- Xây từng chặng, xem kết quả rồi nối tiếp\n\n### Lỗi hay gặp\n\n- Viết một dòng dài rồi mới chạy lần đầu\n- `uniq` khi chưa `sort`\n\n### Làm ngay (45 phút)\n\nTừ một tệp log truy cập web, lấy 10 địa chỉ gọi nhiều nhất và số lần mỗi mã trạng thái.\n\n**Đạt khi:** Kết quả khớp khi đếm tay trên 20 dòng đầu.\n\n### Tự kiểm tra\n\n1. Hai lệnh trong ống chạy lần lượt hay cùng lúc?\n2. Mã thoát của ống là của lệnh nào?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-2-ong-dan",
+    "ten": "3.2 — Ống dẫn: hai chương trình, chạy cùng một lúc",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-4-bo-cong-cu-nho",
+    "ten": "3.4 — Bộ công cụ nhỏ: cut, sort, uniq, tr, wc và họ hàng",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "linux-bash",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Trả lời câu hỏi về dữ liệu văn bản bằng một dòng lệnh.",
+   "canTruoc": [
+    "2 · Ống dẫn và xử lý văn bản › Ba dòng chuẩn và chuyển hướng"
+   ]
+  }
+ },
+ "2 · Ống dẫn và xử lý văn bản › sed và awk vừa đủ dùng": {
+  "body": "**Vì sao cần:** Sửa hàng loạt và cộng cột là hai việc gặp suốt khi đọc log và cấu hình.\n\n### Ý chính\n\n- `sed 's/cũ/mới/g'` xem trước, `-i` mới ghi\n- `awk '{s+=$3} END {print s}'` cộng cột\n- Phức tạp hơn 3 dòng thì chuyển sang Python\n\n### Lỗi hay gặp\n\n- Dùng `sed -i` ngay lần đầu\n- Quên rằng `sed -i` trên macOS cần thêm tham số\n\n### Làm ngay (50 phút)\n\nĐổi cổng trong một bản sao tệp cấu hình bằng `sed`, rồi tính tổng dung lượng trả về theo từng mã trạng thái bằng `awk`.\n\n**Đạt khi:** `diff` cho thấy đúng một dòng đổi, và tổng của bạn khớp với cách tính khác.\n\n### Tự kiểm tra\n\n1. `$1` trong awk là gì?\n2. Khi nào nên bỏ awk?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-5-sed",
+    "ten": "3.5 — sed: sửa một dòng dữ liệu mà bạn không hề mở ra",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-6-awk",
+    "ten": "3.6 — awk: cả một ngôn ngữ gói trong một dòng",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Sửa và tổng hợp văn bản không cần mở trình soạn thảo."
+  }
+ },
+ "2 · Ống dẫn và xử lý văn bản › Dự án: điều tra một sự cố bằng log": {
+  "body": "**Vì sao cần:** Đây là cảnh hay gặp nhất khi đi làm: có một tệp log và một câu \"sao lúc 2 giờ nó chậm?\".\n\n### Ý chính\n\n- Đặt câu hỏi trước, chọn lệnh sau\n- Khoanh thời gian\n- Bằng chứng là dòng log, không phải cảm giác\n\n### Lỗi hay gặp\n\n- Cuộn log bằng mắt\n\n### Làm ngay (75 phút)\n\nLàm Lab 3 của khoá Linux. Viết báo cáo 10 dòng: chuyện gì, lúc nào, bằng chứng, việc cần làm.\n\n**Đạt khi:** Bộ kiểm xanh, mỗi kết luận kèm lệnh đã dùng.\n\n### Tự kiểm tra\n\n1. Kết luận nào bạn chưa chắc?\n2. Thiếu thông tin gì trong log?\n\n### Biết khi nào là đủ\n\nCó một câu hỏi về tệp văn bản, bạn nghĩ ra ống dẫn trong đầu trước khi gõ.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-lab-3",
+    "ten": "🧪 Lab 3 — Điều tra sự cố, ống dẫn log và xử lý văn bản cho LabFlow",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/log-tu-a-den-z/learn?lessonSlug=log-3-8-lab",
+    "ten": "3.8 — Lab 3 — Vì sao máy tôi khởi động lại đêm qua? Trả lời chỉ bằng Event Viewer",
+    "nguon": "Reading & Mastering Logs A–Z · Chương 3",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 75,
+   "batBuoc": true,
+   "lamDuoc": "Tìm ra nguyên nhân sự cố từ tệp log bằng dòng lệnh."
+  }
+ },
+ "3 · Quyền, người dùng, tiến trình › Đọc và đổi quyền": {
+  "body": "**Vì sao cần:** \"Permission denied\" có lý do rõ ràng. `chmod 777` là cách tạo lỗ hổng, không phải cách sửa.\n\n### Ý chính\n\n- Ba nhóm: chủ, nhóm, người khác\n- `x` trên thư mục nghĩa là được đi vào\n- `umask` quyết định quyền mặc định\n\n### Lỗi hay gặp\n\n- Đặt 777 cho chạy được\n- Quên quyền của thư mục cha\n\n### Làm ngay (45 phút)\n\nTạo hai người dùng và một nhóm. Làm một thư mục cả hai cùng ghi được, người thứ ba không đọc được.\n\n**Đạt khi:** Kiểm bằng `sudo -u` cho cả ba người, đúng như thiết kế.\n\n### Tự kiểm tra\n\n1. 640 nghĩa là gì?\n2. Vì sao xoá tệp cần quyền trên thư mục?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-1-mo-hinh-quyen",
+    "ten": "4.1 — Mô hình quyền, và rwx nghĩa là gì trên một thư mục",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-2-chmod-chown-umask",
+    "ten": "4.2 — chmod, chown và umask: đổi thứ bạn vừa đọc ra",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-3-bit-dac-biet",
+    "ten": "4.3 — setuid, setgid và bit dính",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Đặt đúng quyền cho tệp dùng chung."
+  }
+ },
+ "3 · Quyền, người dùng, tiến trình › Người dùng, nhóm và sudo": {
+  "body": "**Vì sao cần:** Chạy mọi thứ bằng root thì một lỗi nhỏ thành mất cả máy.\n\n### Ý chính\n\n- Mỗi dịch vụ một người dùng riêng\n- `sudo` để lại dấu vết\n- Sửa sudoers bằng `visudo`\n\n### Lỗi hay gặp\n\n- Cho ứng dụng web chạy bằng root\n\n### Làm ngay (30 phút)\n\nTạo người dùng chỉ được `sudo` khởi động lại đúng một dịch vụ.\n\n**Đạt khi:** Lệnh được phép chạy được, lệnh khác bị từ chối và có trong log.\n\n### Tự kiểm tra\n\n1. Vì sao không đăng nhập thẳng bằng root?\n2. `su` khác `sudo` thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-4-nguoi-dung-nhom-sudo",
+    "ten": "4.4 — Người dùng, nhóm và sudo",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-5-chan-doan-permission-denied",
+    "ten": "4.5 — Chẩn đoán \"Permission denied\" thay vì vớ lấy sudo",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 30,
+   "batBuoc": true,
+   "lamDuoc": "Cấp đúng quyền quản trị cần thiết.",
+   "canTruoc": [
+    "3 · Quyền, người dùng, tiến trình › Đọc và đổi quyền"
+   ]
+  }
+ },
+ "3 · Quyền, người dùng, tiến trình › Tiến trình và tín hiệu": {
+  "body": "**Vì sao cần:** Cần biết cái gì đang chạy, ăn gì, và dừng nó sao cho không hỏng dữ liệu.\n\n### Ý chính\n\n- `ps`, `top` để nhìn\n- SIGTERM xin dừng, SIGKILL giết ngay\n- Tiến trình con, zombie, chạy nền\n\n### Lỗi hay gặp\n\n- Phản xạ `kill -9`\n- Giết nhầm vì khớp tên\n\n### Làm ngay (45 phút)\n\nViết script bắt SIGTERM để dọn tệp tạm. Dừng nó bằng SIGTERM rồi bằng SIGKILL, so sánh.\n\n**Đạt khi:** Chỉ ra được tệp tạm còn lại trong trường hợp nào và vì sao.\n\n### Tự kiểm tra\n\n1. Ctrl-C gửi tín hiệu gì?\n2. Vì sao zombie không giết được?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-1-tien-trinh-la-gi",
+    "ten": "5.1 — Tiến trình là gì, và nhìn vào nó bằng cách nào",
+    "nguon": "Linux & Bash · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-2-top-tai-bo-nho",
+    "ten": "5.2 — Nhìn một hệ thống đang chạy: top, tải trung bình và bộ nhớ",
+    "nguon": "Linux & Bash · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-3-tin-hieu",
+    "ten": "5.3 — Tín hiệu: Ctrl-C thật ra gửi cái gì",
+    "nguon": "Linux & Bash · Chương 5",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-4-job-chay-nen",
+    "ten": "5.4 — Job, chạy nền, và sống sót khi terminal đóng lại",
+    "nguon": "Linux & Bash · Chương 5",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Dừng một tiến trình đúng cách và giải thích được."
+  }
+ },
+ "3 · Quyền, người dùng, tiến trình › Dự án: máy nhiều người dùng": {
+  "body": "**Vì sao cần:** Ghép quyền, nhóm và tiến trình vào một tình huống có người thật dùng chung.\n\n### Ý chính\n\n- Thiết kế trên giấy trước\n- Kiểm cả ca không được phép\n- Ghi lại để dựng lại được\n\n### Lỗi hay gặp\n\n- Chỉ thử ca được phép\n\n### Làm ngay (60 phút)\n\nDựng máy cho nhóm 4 người: thư mục chung, thư mục riêng, một người vận hành dịch vụ. Viết script kiểm 8 ca quyền.\n\n**Đạt khi:** Script kiểm báo đủ 8 ca đúng, dựng lại trên máy sạch vẫn đúng.\n\n### Tự kiểm tra\n\n1. Ai đọc được bí mật của ai?\n2. Thêm người thứ năm mất mấy lệnh?\n\n### Biết khi nào là đủ\n\nGặp \"Permission denied\" bạn đi kiểm từng lớp thay vì đổi quyền bừa.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-5-chan-doan-permission-denied",
+    "ten": "4.5 — Chẩn đoán \"Permission denied\" thay vì vớ lấy sudo",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-14-4-bao-mat-sau",
+    "ten": "14.4 — Bảo mật sâu: khoá SSH, nftables, fail2ban, SELinux, sudo hẹp, lynis",
+    "nguon": "Linux & Bash · Chương 14",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Dựng được một máy dùng chung có phân quyền đúng."
+  }
+ },
+ "4 · Viết script Bash › Biến, dấu nháy, điều kiện": {
+  "body": "**Vì sao cần:** Dấu nháy sai là nguồn lỗi số một của script.\n\n### Ý chính\n\n- Luôn viết `\"$bien\"`\n- Mã thoát 0 là thành công\n- `[[ ]]` cho điều kiện trong Bash\n\n### Lỗi hay gặp\n\n- Đặt khoảng trắng quanh dấu `=`\n- So sánh số bằng `>`\n\n### Làm ngay (50 phút)\n\nViết script nhận tên thư mục, báo số tệp và dung lượng. Thử với tên có dấu cách, tên rỗng, thư mục không tồn tại.\n\n**Đạt khi:** Ba ca lỗi đều có thông báo rõ và mã thoát khác 0.\n\n### Tự kiểm tra\n\n1. `$?` là gì?\n2. Nháy đơn khác nháy kép ở đâu?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-1-bien-thay-the-lenh",
+    "ten": "6.1 — Biến, thay thế lệnh và số học",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-2-dau-nhay",
+    "ten": "6.2 — Dấu nháy: luật duy nhất làm script thôi vỡ",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-4-ma-thoat-dieu-kien",
+    "ten": "6.4 — Mã thoát, điều kiện và case",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Viết được script nhỏ không vỡ khi gặp dữ liệu lạ."
+  }
+ },
+ "4 · Viết script Bash › Vòng lặp, hàm và tham số": {
+  "body": "**Vì sao cần:** Việc lặp lại quá ba lần thì nên thành script có tham số.\n\n### Ý chính\n\n- Lặp qua tệp bằng glob, không bằng `ls`\n- Hàm dùng `local`\n- `getopts` hoặc `case` để đọc tuỳ chọn\n\n### Lỗi hay gặp\n\n- `for f in $(ls)` vỡ với tên có dấu cách\n\n### Làm ngay (45 phút)\n\nViết script đổi tên ảnh hàng loạt theo ngày, có `--dry-run` và `--help`.\n\n**Đạt khi:** `--dry-run` không đổi gì, chạy thật hai lần không hỏng tên.\n\n### Tự kiểm tra\n\n1. Vì sao cần `--dry-run`?\n2. `\"$@\"` khác `$*` thế nào?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-5-vong-lap-ham",
+    "ten": "6.5 — Vòng lặp và hàm",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-2-tham-so-kiem-tra",
+    "ten": "7.2 — Tham số, tuỳ chọn và kiểm tính hợp lệ",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/code-lab/linux-bash",
+    "ten": "linux-bash",
+    "nguon": "Code Lab · có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Viết script có tham số, chạy thử được trước.",
+   "canTruoc": [
+    "4 · Viết script Bash › Biến, dấu nháy, điều kiện"
+   ]
+  }
+ },
+ "4 · Viết script Bash › Script chịu được lỗi": {
+  "body": "**Vì sao cần:** Script chạy lúc 2 giờ sáng không có ai nhìn. Nó phải tự dừng đúng lúc và tự dọn.\n\n### Ý chính\n\n- `set -euo pipefail` và giới hạn của nó\n- `trap` để dọn tệp tạm\n- Khoá để không chạy chồng\n\n### Lỗi hay gặp\n\n- Bỏ qua lỗi bằng `|| true` khắp nơi\n\n### Làm ngay (50 phút)\n\nLấy script ở bước trước, thêm chế độ nghiêm ngặt, `trap`, khoá. Chạy ShellCheck tới khi sạch.\n\n**Đạt khi:** Ngắt giữa chừng không để lại tệp tạm, chạy hai bản cùng lúc thì bản sau thoát.\n\n### Tự kiểm tra\n\n1. `set -e` không bắt được trường hợp nào?\n2. Vì sao cần `mktemp`?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-1-khung-script",
+    "ten": "7.1 — Bộ khung: shebang, chế độ nghiêm ngặt, và những cái bẫy của nó",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-3-trap-don-dep",
+    "ten": "7.3 — trap, file tạm và khoá: dọn dẹp bất kể chuyện gì xảy ra",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-4-go-loi-script",
+    "ten": "7.4 — Gỡ lỗi một script mà không phải rắc echo khắp nơi",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 50,
+   "batBuoc": true,
+   "lamDuoc": "Viết script tự dọn và tự báo khi hỏng."
+  }
+ },
+ "4 · Viết script Bash › Dự án: script sao lưu có kiểm chứng": {
+  "body": "**Vì sao cần:** Bản sao lưu chưa thử khôi phục thì chưa phải bản sao lưu.\n\n### Ý chính\n\n- Nén, đặt tên theo ngày, giữ N bản\n- Kiểm mã băm\n- Thử khôi phục tự động\n\n### Lỗi hay gặp\n\n- Báo thành công khi tệp rỗng\n- Lưu cùng ổ với dữ liệu gốc\n\n### Làm ngay (90 phút)\n\nViết script sao lưu một thư mục, giữ 7 bản, kiểm được bằng cách khôi phục vào chỗ tạm rồi so.\n\n**Đạt khi:** Cố ý làm hỏng một bản nén, script báo lỗi và mã thoát khác 0.\n\n### Tự kiểm tra\n\n1. Đĩa đầy giữa chừng thì sao?\n2. Làm sao biết nó đã không chạy ba ngày?\n\n### Biết khi nào là đủ\n\nScript của bạn qua ShellCheck, có `--help`, và bạn dám để nó tự chạy.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-5-script-hoan-chinh",
+    "ten": "7.5 — Một script hoàn chỉnh, và khi nào bash là công cụ sai",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-3-tu-dong-hoa-giam-sat",
+    "ten": "16.3 — Tự động hoá và giám sát: sao lưu, xoay vòng log, cảnh báo và báo cáo buổi sáng",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 90,
+   "batBuoc": true,
+   "lamDuoc": "Có script sao lưu tự kiểm được bằng khôi phục."
+  }
+ },
+ "5 · Mạng, dịch vụ, vận hành › SSH và chuyển tệp": {
+  "body": "**Vì sao cần:** SSH là cửa vào mọi máy chủ. Khoá đúng cách vừa nhanh vừa an toàn hơn mật khẩu.\n\n### Ý chính\n\n- Khoá riêng không rời máy bạn\n- `~/.ssh/config` đặt tên cho máy\n- `rsync` chỉ gửi phần đổi\n\n### Lỗi hay gặp\n\n- Quyền của `~/.ssh` quá rộng\n- Bỏ qua cảnh báo khoá máy chủ đổi\n\n### Làm ngay (45 phút)\n\nVào máy ảo bằng khoá, đặt tên ngắn trong config, đồng bộ một thư mục bằng `rsync` hai lần.\n\n**Đạt khi:** Lần đồng bộ thứ hai gần như không gửi gì, đăng nhập mật khẩu đã tắt mà bạn vẫn vào được.\n\n### Tự kiểm tra\n\n1. Mất khoá riêng thì làm gì?\n2. Dấu `/` cuối đường dẫn trong rsync đổi gì?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-3-ssh",
+    "ten": "9.3 — SSH: khoá, file cấu hình và đường hầm",
+    "nguon": "Linux & Bash · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-9-4-scp-rsync",
+    "ten": "9.4 — Chuyển file: scp, rsync và dấu gạch chéo cuối",
+    "nguon": "Linux & Bash · Chương 9",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-14-3-ssh-cong-bi-chan",
+    "ten": "14.3 — SSH khi cổng 22 bị chặn: cửa phụ, config tự chọn cổng, đường hầm -L/-R/-D",
+    "nguon": "Networking for Developers · Chương 14",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Vào máy chủ và chuyển tệp an toàn."
+  }
+ },
+ "5 · Mạng, dịch vụ, vận hành › Gói phần mềm, đĩa và log": {
+  "body": "**Vì sao cần:** Ba thứ này gây phần lớn sự cố máy chủ nhỏ, đĩa đầy đứng đầu.\n\n### Ý chính\n\n- `df` nhìn ổ, `du` nhìn thư mục\n- `apt` quản lý gói và khoá ký\n- `journalctl -u` theo dịch vụ\n\n### Lỗi hay gặp\n\n- Xoá log đang mở rồi thấy đĩa không trống ra\n- Cài bằng cách dán script lạ vào shell\n\n### Làm ngay (40 phút)\n\nTạo tệp 1 GB rồi giả vờ không biết, truy ra nó bằng `df` và `du`.\n\n**Đạt khi:** Tìm ra trong dưới 3 phút bằng lệnh, ghi lại đường đi.\n\n### Tự kiểm tra\n\n1. Vì sao `df` và `du` lệch nhau?\n2. inode hết thì báo gì?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-1-dia-day",
+    "ten": "10.1 — Đĩa đầy: tìm ra cái gì làm nó đầy",
+    "nguon": "Linux & Bash · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-2-goi-phan-mem",
+    "ten": "10.2 — Gói phần mềm: apt, dnf, và thứ không nên cài toàn cục",
+    "nguon": "Linux & Bash · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-3-log-journalctl",
+    "ten": "10.3 — Log: journalctl, /var/log và việc xoay vòng",
+    "nguon": "Linux & Bash · Chương 10",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 40,
+   "batBuoc": true,
+   "lamDuoc": "Tìm ra thứ làm đầy đĩa và đọc log dịch vụ."
+  }
+ },
+ "5 · Mạng, dịch vụ, vận hành › Chạy ứng dụng bằng systemd": {
+  "body": "**Vì sao cần:** Ứng dụng phải tự lên khi máy khởi động lại và tự sống lại khi chết.\n\n### Ý chính\n\n- Unit khai người dùng, lệnh, chính sách restart\n- `daemon-reload` sau khi sửa\n- Timer thay cron khi cần log và bắt kịp\n\n### Lỗi hay gặp\n\n- Chạy bằng `nohup` rồi quên\n- Ghi bí mật vào unit ai cũng đọc được\n\n### Làm ngay (60 phút)\n\nĐưa một API nhỏ vào unit, chạy bằng người dùng riêng. Giết tiến trình, rồi khởi động lại máy.\n\n**Đạt khi:** Dịch vụ sống lại trong cả hai ca, log đọc được bằng `journalctl`.\n\n### Tự kiểm tra\n\n1. `enable` khác `start` thế nào?\n2. Restart liên tục thì systemd làm gì?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-1-systemd-unit",
+    "ten": "11.1 — Unit của systemd: chạy ứng dụng của bạn như một dịch vụ",
+    "nguon": "Linux & Bash · Chương 11",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
+    "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
+    "nguon": "Linux & Bash · Chương 11",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Biến một chương trình thành dịch vụ tự phục hồi."
+  }
+ },
+ "5 · Mạng, dịch vụ, vận hành › Chẩn đoán một máy chủ lạ": {
+  "body": "**Vì sao cần:** Có phương pháp thì năm phút đầu không hoảng.\n\n### Ý chính\n\n- Hỏi: cái gì đổi, từ bao giờ\n- Nhìn CPU, bộ nhớ, đĩa, mạng theo thứ tự\n- Chỉ đọc trước, sửa sau\n\n### Lỗi hay gặp\n\n- Khởi động lại trước khi thu bằng chứng\n\n### Làm ngay (60 phút)\n\nNhờ bạn hoặc AI viết script làm hỏng máy tập theo một trong ba cách: đĩa đầy, cổng bị chiếm, quyền sai. Tìm ra không xem script.\n\n**Đạt khi:** Tìm đúng nguyên nhân trong 15 phút, có nhật ký từng bước.\n\n### Tự kiểm tra\n\n1. Load average 8 trên máy 4 nhân nói gì?\n2. Khi nào khởi động lại là đúng?",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-12-1-phuong-phap",
+    "ten": "12.1 — Một phương pháp cho cái máy bạn chưa từng thấy",
+    "nguon": "Linux & Bash · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-12-2-no-chet",
+    "ten": "12.2 — Sách công thức: nó chết",
+    "nguon": "Linux & Bash · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-12-3-no-cham",
+    "ten": "12.3 — Sách công thức: nó chậm",
+    "nguon": "Linux & Bash · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-14-2-hieu-nang",
+    "ten": "14.2 — Hiệu năng theo phương pháp USE: CPU, bộ nhớ, đĩa và mạng, xuống tới từng hàm",
+    "nguon": "Linux & Bash · Chương 14",
+    "kieu": "video"
+   }
+  ],
+  "soDo": {
+   "loai": "hoc",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Chẩn đoán máy chủ lạ theo một trình tự cố định."
+  }
+ },
+ "5 · Mạng, dịch vụ, vận hành › Dự án: máy chủ từ số 0": {
+  "body": "**Vì sao cần:** Ghép cả lộ trình: dựng, khoá cửa, chạy dịch vụ, sao lưu, theo dõi, rồi cứu khi hỏng.\n\n### Ý chính\n\n- Script dựng chạy lại được\n- Tường lửa chỉ mở cổng cần\n- Có sao lưu và cảnh báo đĩa\n\n### Lỗi hay gặp\n\n- Bấm tay rồi không nhớ đã làm gì\n\n### Làm ngay (240 phút)\n\nTheo chương 16 của khoá Linux: dựng máy bằng script, chạy một API sau nginx, đặt sao lưu, rồi xử lý tám sự cố của \"tuần đầu\".\n\n**Đạt khi:** Xoá máy và dựng lại bằng script trong dưới 30 phút, bài thi cuối khoá đạt từ 80%.\n\n### Tự kiểm tra\n\n1. Bước nào còn làm tay?\n2. Ai vào được máy này?\n\n### Biết khi nào là đủ\n\nBạn xoá máy chủ tập không tiếc vì dựng lại được. Học tiếp Mạng, rồi Docker.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-1-dung-may",
+    "ten": "16.1 — Ngày 1: dựng VPS mới bằng một script bootstrap chạy lại không hỏng",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-2-deploy-script",
+    "ten": "16.2 — Script deploy mức production, và unit systemd chạy app",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-4-su-co-tuan-dau",
+    "ten": "16.4 — Tuần đầu trên production: tám sự cố kinh điển, dựng lại thật",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-5-kiem-tra-cuoi-khoa",
+    "ten": "16.5 — Bài thi cuối khoá",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 240,
+   "batBuoc": true,
+   "lamDuoc": "Tự dựng và vận hành được một máy chủ Linux."
+  }
+ },
+ "1 · Dấu nhắc và hệ thống tệp › Kiểm tra chặng: Dấu nhắc & tệp": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.5 — Kiểm tra Chương 1 (Linux & Bash)\n- 2.5 — Kiểm tra Chương 2 (Linux & Bash)\n\n### Tự trả lời\n\n1. Shell làm gì khi bạn nhấn Enter?\n2. `.` và `..` là gì?\n3. Ai khai triển dấu `*`?\n4. `find . -name *.log` sai ở đâu?\n5. Lệnh nào nguy hiểm nhất bạn đã chạy?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-1-5-quiz",
+    "ten": "1.5 — Kiểm tra Chương 1",
+    "nguon": "Linux & Bash · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-2-5-quiz",
+    "ten": "2.5 — Kiểm tra Chương 2",
+    "nguon": "Linux & Bash · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dấu nhắc & tệp đã nắm, phần nào cần học lại."
+  }
+ },
+ "2 · Ống dẫn và xử lý văn bản › Kiểm tra chặng: Ống dẫn & văn bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 3.7 — Kiểm tra Chương 3 (Linux & Bash)\n\n### Tự trả lời\n\n1. Vì sao lỗi nên đi ra stderr?\n2. Hai lệnh trong ống chạy lần lượt hay cùng lúc?\n3. `$1` trong awk là gì?\n4. Kết luận nào bạn chưa chắc?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-7-quiz",
+    "ten": "3.7 — Kiểm tra Chương 3",
+    "nguon": "Linux & Bash · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Ống dẫn & văn bản đã nắm, phần nào cần học lại."
+  }
+ },
+ "3 · Quyền, người dùng, tiến trình › Kiểm tra chặng: Quyền & tiến trình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Linux & Bash)\n- 5.5 — Kiểm tra Chương 5 (Linux & Bash)\n\n### Tự trả lời\n\n1. 640 nghĩa là gì?\n2. Vì sao không đăng nhập thẳng bằng root?\n3. Ctrl-C gửi tín hiệu gì?\n4. Ai đọc được bí mật của ai?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Linux & Bash · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Linux & Bash · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Quyền & tiến trình đã nắm, phần nào cần học lại."
+  }
+ },
+ "4 · Viết script Bash › Kiểm tra chặng: Script Bash": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (Linux & Bash)\n- 6.6 — Kiểm tra Chương 6 (Linux & Bash)\n\n### Tự trả lời\n\n1. `$?` là gì?\n2. Vì sao cần `--dry-run`?\n3. `set -e` không bắt được trường hợp nào?\n4. Đĩa đầy giữa chừng thì sao?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Linux & Bash · Chương 7",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "Linux & Bash · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Script Bash đã nắm, phần nào cần học lại."
+  }
+ },
+ "5 · Mạng, dịch vụ, vận hành › Kiểm tra chặng: Dịch vụ & vận hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem lại bài cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 16.5 — Bài thi cuối khoá (Linux & Bash)\n- 10.4 — Kiểm tra Chương 10 (Linux & Bash)\n\n### Tự trả lời\n\n1. Mất khoá riêng thì làm gì?\n2. Vì sao `df` và `du` lệch nhau?\n3. `enable` khác `start` thế nào?\n4. Load average 8 trên máy 4 nhân nói gì?\n5. Bước nào còn làm tay?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên bằng ví dụ của chính bạn, không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-16-5-kiem-tra-cuoi-khoa",
+    "ten": "16.5 — Bài thi cuối khoá",
+    "nguon": "Linux & Bash · Chương 16",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/linux-bash/learn?lessonSlug=lnx-10-4-quiz",
+    "ten": "10.4 — Kiểm tra Chương 10",
+    "nguon": "Linux & Bash · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "lamDuoc": "Biết chắc phần nào của chặng Dịch vụ & vận hành đã nắm, phần nào cần học lại."
+  }
+ }
+}

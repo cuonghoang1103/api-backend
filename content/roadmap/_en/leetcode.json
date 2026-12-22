@@ -1,0 +1,312 @@
+{
+ "_": {
+  "ten": "LeetCode & Coding Interviews",
+  "moTa": "A detailed path for coding interviews: complexity, data structures and about 18 core patterns (arrays and hashing, two pointers, sliding window, binary search, trees, tries, heaps, backtracking, graphs, 1-D and 2-D DP, greedy, intervals, bits), following the NeetCode roadmap, with Blind 75 and NeetCode 150 problem sets and interview skills. Practice visually on the Algorithms page."
+ },
+ "_chang": {
+  "Nền tảng": {
+   "ten": "Foundations",
+   "tenNgan": "Foundations"
+  },
+  "Arrays & Hashing": {
+   "ten": "Arrays & Hashing",
+   "tenNgan": "Arrays & Hashing"
+  },
+  "Sliding Window & Stack": {
+   "ten": "Sliding Window & Stack",
+   "tenNgan": "Sliding Window & Stack"
+  },
+  "Tìm kiếm & Linked List": {
+   "ten": "Search & Linked Lists",
+   "tenNgan": "Search & Linked Lists"
+  },
+  "Cây (Trees)": {
+   "ten": "Trees",
+   "tenNgan": "Trees"
+  },
+  "Heap & Backtracking": {
+   "ten": "Heap & Backtracking",
+   "tenNgan": "Heap & Backtracking"
+  },
+  "Đồ thị (Graphs)": {
+   "ten": "Graphs",
+   "tenNgan": "Graphs"
+  },
+  "Quy hoạch động (DP)": {
+   "ten": "Dynamic Programming (DP)",
+   "tenNgan": "Dynamic Programming"
+  },
+  "Pattern khác": {
+   "ten": "Other Patterns",
+   "tenNgan": "Other Patterns"
+  },
+  "Bộ đề & luyện tập": {
+   "ten": "Problem Sets & Practice",
+   "tenNgan": "Problem Sets & Practice"
+  },
+  "Kỹ năng phỏng vấn": {
+   "ten": "Interview Skills",
+   "tenNgan": "Interview Skills"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  }
+ },
+ "Nền tảng › Độ phức tạp Big-O": {
+  "ten": "Big-O Complexity",
+  "moTa": "Time and memory: O(1)/O(log n)/O(n)/O(n log n)/O(n²)/O(2ⁿ). This is how you grade and compare solutions."
+ },
+ "Nền tảng › Cấu trúc dữ liệu cốt lõi": {
+  "ten": "Core Data Structures",
+  "moTa": "Arrays, hashes, linked lists, stacks/queues, trees, heaps, and graphs. You know how to pick the right data structure for each problem."
+ },
+ "Nền tảng › Học theo pattern (NeetCode Roadmap)": {
+  "ten": "Learn by Pattern (NeetCode Roadmap)",
+  "moTa": "Learn by pattern instead of grinding at random: recognize the type of problem, then apply the template."
+ },
+ "Nền tảng › Ngôn ngữ & môi trường luyện": {
+  "ten": "Practice Language and Environment",
+  "moTa": "Pick one language (Python/Java/C++/JS), get comfortable with its syntax and standard library, and practice a little every day."
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "ten": "Stage Practice: Foundations",
+  "moTa": "You can do the main work of the \"Foundations\" stage on your own."
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "ten": "Stage Check: Foundations",
+  "moTa": "You know which parts of \"Foundations\" you have mastered and which to revisit."
+ },
+ "Arrays & Hashing › Arrays & Hashing": {
+  "ten": "Arrays & Hashing",
+  "moTa": "HashMap/HashSet lookups and counting in O(1): Two Sum, group anagrams, top-K, frequency counting."
+ },
+ "Arrays & Hashing › Prefix Sum": {
+  "ten": "Prefix Sum",
+  "moTa": "Prefix sums for O(1) range-sum queries; subarray sum equals k with a hashmap."
+ },
+ "Arrays & Hashing › Two Pointers": {
+  "ten": "Two Pointers",
+  "moTa": "Two pointers on a sorted array: pair sums, reversing, removing duplicates, container with most water."
+ },
+ "Arrays & Hashing › Thực hành chặng: Arrays & Hashing": {
+  "ten": "Stage Practice: Arrays & Hashing",
+  "moTa": "You can do the main work of the \"Arrays & Hashing\" stage on your own."
+ },
+ "Arrays & Hashing › Kiểm tra chặng: Arrays & Hashing": {
+  "ten": "Stage Check: Arrays & Hashing",
+  "moTa": "You know which parts of \"Arrays & Hashing\" you have mastered and which to revisit."
+ },
+ "Sliding Window & Stack › Sliding Window": {
+  "ten": "Sliding Window",
+  "moTa": "A sliding window for optimal substrings or subarrays: longest substring, minimum window, max sum."
+ },
+ "Sliding Window & Stack › Stack": {
+  "ten": "Stack",
+  "moTa": "Valid parentheses, reversal, expression evaluation, min-stack."
+ },
+ "Sliding Window & Stack › Monotonic Stack": {
+  "ten": "Monotonic Stack",
+  "moTa": "A monotonic stack: next greater element, daily temperatures, largest rectangle."
+ },
+ "Sliding Window & Stack › Thực hành chặng: Sliding Window & Stack": {
+  "ten": "Stage Practice: Sliding Window & Stack",
+  "moTa": "You can do the main work of the \"Sliding Window & Stack\" stage on your own."
+ },
+ "Sliding Window & Stack › Kiểm tra chặng: Sliding Window & Stack": {
+  "ten": "Stage Check: Sliding Window & Stack",
+  "moTa": "You know which parts of \"Sliding Window & Stack\" you have mastered and which to revisit."
+ },
+ "Tìm kiếm & Linked List › Binary Search": {
+  "ten": "Binary Search",
+  "moTa": "Binary search on a sorted array; rotated arrays; finding the left and right boundary."
+ },
+ "Tìm kiếm & Linked List › Binary Search on Answer": {
+  "ten": "Binary Search on Answer",
+  "moTa": "Binary search over the answer space: Koko eating bananas, ship within days, split array."
+ },
+ "Tìm kiếm & Linked List › Linked List & Fast/Slow": {
+  "ten": "Linked List & Fast/Slow",
+  "moTa": "Reversal, cycle detection (Floyd), finding the middle, merging, LRU cache."
+ },
+ "Tìm kiếm & Linked List › Thực hành chặng: Tìm kiếm & Linked List": {
+  "ten": "Stage Practice: Search & Linked Lists",
+  "moTa": "You can do the main work of the \"Search & Linked Lists\" stage on your own."
+ },
+ "Tìm kiếm & Linked List › Kiểm tra chặng: Tìm kiếm & Linked List": {
+  "ten": "Stage Check: Search & Linked Lists",
+  "moTa": "You know which parts of \"Search & Linked Lists\" you have mastered and which to revisit."
+ },
+ "Cây (Trees) › Trees & Traversal (DFS/BFS)": {
+  "ten": "Trees & Traversal (DFS/BFS)",
+  "moTa": "Preorder/inorder/postorder traversal, level order, depth, paths, invert, LCA."
+ },
+ "Cây (Trees) › Binary Search Tree": {
+  "ten": "Binary Search Tree",
+  "moTa": "BST: insert, delete, search, validate BST, kth smallest, and the property that inorder traversal is increasing."
+ },
+ "Cây (Trees) › Trie (cây tiền tố)": {
+  "ten": "Trie (Prefix Tree)",
+  "moTa": "Prefix search and autocomplete, word search, and designing a dictionary."
+ },
+ "Cây (Trees) › Segment Tree / BIT": {
+  "ten": "Segment Tree / BIT",
+  "moTa": "Range queries and updates in O(log n). It is advanced and rare, but powerful."
+ },
+ "Cây (Trees) › Thực hành chặng: Cây": {
+  "ten": "Stage Practice: Trees",
+  "moTa": "You can do the main work of the \"Trees\" stage on your own."
+ },
+ "Cây (Trees) › Kiểm tra chặng: Cây": {
+  "ten": "Stage Check: Trees",
+  "moTa": "You know which parts of \"Trees\" you have mastered and which to revisit."
+ },
+ "Heap & Backtracking › Heap / Priority Queue": {
+  "ten": "Heap / Priority Queue",
+  "moTa": "Top-K, merge k lists, running median, task scheduler."
+ },
+ "Heap & Backtracking › Backtracking": {
+  "ten": "Backtracking",
+  "moTa": "Generate permutations, combinations, and subsets: combination sum, word search, N-Queens."
+ },
+ "Heap & Backtracking › Subsets & Permutations": {
+  "ten": "Subsets & Permutations",
+  "moTa": "The template for generating every subset or permutation. It underlies many backtracking problems."
+ },
+ "Heap & Backtracking › Thực hành chặng: Heap & Backtracking": {
+  "ten": "Stage Practice: Heap & Backtracking",
+  "moTa": "You can do the main work of the \"Heap & Backtracking\" stage on your own."
+ },
+ "Heap & Backtracking › Kiểm tra chặng: Heap & Backtracking": {
+  "ten": "Stage Check: Heap & Backtracking",
+  "moTa": "You know which parts of \"Heap & Backtracking\" you have mastered and which to revisit."
+ },
+ "Đồ thị (Graphs) › Graph BFS / DFS": {
+  "ten": "Graph BFS / DFS",
+  "moTa": "Traverse graphs and matrices: number of islands, regions, clone graph, distance matrices."
+ },
+ "Đồ thị (Graphs) › Topological Sort": {
+  "ten": "Topological Sort",
+  "moTa": "Order dependencies (course schedule) and detect cycles in a directed graph."
+ },
+ "Đồ thị (Graphs) › Union-Find (DSU)": {
+  "ten": "Union-Find (DSU)",
+  "moTa": "Disjoint set: number of connected components, redundant connection, Kruskal."
+ },
+ "Đồ thị (Graphs) › Advanced Graphs (Dijkstra/MST)": {
+  "ten": "Advanced Graphs (Dijkstra/MST)",
+  "moTa": "Weighted shortest paths (Dijkstra), minimum spanning trees (Prim/Kruskal), Bellman-Ford."
+ },
+ "Đồ thị (Graphs) › Thực hành chặng: Đồ thị": {
+  "ten": "Stage Practice: Graphs",
+  "moTa": "You can do the main work of the \"Graphs\" stage on your own."
+ },
+ "Đồ thị (Graphs) › Kiểm tra chặng: Đồ thị": {
+  "ten": "Stage Check: Graphs",
+  "moTa": "You know which parts of \"Graphs\" you have mastered and which to revisit."
+ },
+ "Quy hoạch động (DP) › DP nhập môn (tư duy)": {
+  "ten": "Intro to DP (the Mindset)",
+  "moTa": "Overlapping subproblems and optimal substructure; memoization (top-down) vs tabulation (bottom-up)."
+ },
+ "Quy hoạch động (DP) › 1-D DP": {
+  "ten": "1-D DP",
+  "moTa": "Climbing stairs, house robber, coin change, LIS, decode ways."
+ },
+ "Quy hoạch động (DP) › 2-D DP": {
+  "ten": "2-D DP",
+  "moTa": "Knapsack, LCS, edit distance, unique paths, grid DP."
+ },
+ "Quy hoạch động (DP) › Greedy": {
+  "ten": "Greedy",
+  "moTa": "Choose the locally optimal option: jump game, gas station, partition labels. Know when greedy is correct."
+ },
+ "Quy hoạch động (DP) › Thực hành chặng: Quy hoạch động": {
+  "ten": "Stage Practice: Dynamic Programming",
+  "moTa": "You can do the main work of the \"Dynamic Programming\" stage on your own."
+ },
+ "Quy hoạch động (DP) › Kiểm tra chặng: Quy hoạch động": {
+  "ten": "Stage Check: Dynamic Programming",
+  "moTa": "You know which parts of \"Dynamic Programming\" you have mastered and which to revisit."
+ },
+ "Pattern khác › Intervals": {
+  "ten": "Intervals",
+  "moTa": "Merge and insert intervals, schedule meeting rooms, non-overlapping intervals."
+ },
+ "Pattern khác › Math & Geometry": {
+  "ten": "Math & Geometry",
+  "moTa": "Rotate matrix, spiral order, happy number, GCD/LCM, prime numbers."
+ },
+ "Pattern khác › Bit Manipulation": {
+  "ten": "Bit Manipulation",
+  "moTa": "XOR, masks, counting bits, single number, sum without +."
+ },
+ "Pattern khác › Thực hành chặng: Pattern khác": {
+  "ten": "Stage Practice: Other Patterns",
+  "moTa": "You can do the main work of the \"Other Patterns\" stage on your own."
+ },
+ "Pattern khác › Kiểm tra chặng: Pattern khác": {
+  "ten": "Stage Check: Other Patterns",
+  "moTa": "You know which parts of \"Other Patterns\" you have mastered and which to revisit."
+ },
+ "Bộ đề & luyện tập › Blind 75": {
+  "ten": "Blind 75",
+  "moTa": "A set of 75 classic problems covering every pattern. It is the standard starting point for interviews."
+ },
+ "Bộ đề & luyện tập › NeetCode 150": {
+  "ten": "NeetCode 150",
+  "moTa": "Blind 75 expanded to 150 problems: deeper coverage of each pattern, with video solutions."
+ },
+ "Bộ đề & luyện tập › LeetCode Study Plans": {
+  "ten": "LeetCode Study Plans",
+  "moTa": "Top Interview 150 / LeetCode 75: the official practice schedules on LeetCode."
+ },
+ "Bộ đề & luyện tập › Luyện trực quan (Algorithms)": {
+  "ten": "Visual Practice (Algorithms)",
+  "moTa": "Watch algorithms run step by step on the Algorithms page. Understand the mechanism before you code."
+ },
+ "Bộ đề & luyện tập › DSA track (Code Lab)": {
+  "ten": "DSA Track (Code Lab)",
+  "moTa": "DSA exercises with automatic grading in Code Lab."
+ },
+ "Bộ đề & luyện tập › Thực hành chặng: Bộ đề & luyện tập": {
+  "ten": "Stage Practice: Problem Sets & Practice",
+  "moTa": "You can do the main work of the \"Problem Sets & Practice\" stage on your own."
+ },
+ "Bộ đề & luyện tập › Kiểm tra chặng: Bộ đề & luyện tập": {
+  "ten": "Stage Check: Problem Sets & Practice",
+  "moTa": "You know which parts of \"Problem Sets & Practice\" you have mastered and which to revisit."
+ },
+ "Kỹ năng phỏng vấn › Khung tiếp cận 1 bài (UMPIRE)": {
+  "ten": "A Framework for Approaching a Problem (UMPIRE)",
+  "moTa": "Understand, Match, Plan, Implement, Review, Evaluate: a disciplined process for solving problems."
+ },
+ "Kỹ năng phỏng vấn › Nói to suy nghĩ & làm rõ đề": {
+  "ten": "Think Out Loud and Clarify the Problem",
+  "moTa": "Ask about constraints, give examples, analyze Big-O, and communicate clearly. These earn a lot of credit in interviews."
+ },
+ "Kỹ năng phỏng vấn › Behavioral interview": {
+  "ten": "Behavioral Interview",
+  "moTa": "Tell stories with STAR, answer behavioral questions, and avoid red flags. The no-code round also decides the outcome."
+ },
+ "Kỹ năng phỏng vấn › System Design nhập môn": {
+  "ten": "Intro to System Design",
+  "moTa": "Mid-level and above roles usually have a system design round. See the System Design roadmap."
+ },
+ "Kỹ năng phỏng vấn › Thực hành chặng: Kỹ năng phỏng vấn": {
+  "ten": "Stage Practice: Interview Skills",
+  "moTa": "You can do the main work of the \"Interview Skills\" stage on your own."
+ },
+ "Kỹ năng phỏng vấn › Kiểm tra chặng: Kỹ năng phỏng vấn": {
+  "ten": "Stage Check: Interview Skills",
+  "moTa": "You know which parts of \"Interview Skills\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: bốn tuần luyện có số liệu và ba buổi phỏng vấn thử": {
+  "ten": "Project: Four Weeks of Practice with Metrics and Three Mock Interviews",
+  "moTa": "You are ready for the coding round, backed by your own numbers."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ }
+}

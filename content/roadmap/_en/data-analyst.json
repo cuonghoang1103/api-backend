@@ -1,0 +1,588 @@
+{
+ "_": {
+  "ten": "Data Analyst",
+  "moTa": "The full path for data analysts: types of analysis, Excel, programming languages and libraries, collecting and cleaning data, descriptive statistics, visualization, machine learning basics, and an introduction to big data and deep learning."
+ },
+ "_chang": {
+  "Các loại phân tích dữ liệu": {
+   "ten": "Types of Data Analysis",
+   "tenNgan": "Types of Data Analysis"
+  },
+  "Excel": {
+   "ten": "Excel",
+   "tenNgan": "Excel"
+  },
+  "Ngôn ngữ lập trình": {
+   "ten": "Programming Languages",
+   "tenNgan": "Programming Languages"
+  },
+  "Thu thập & Làm sạch Dữ liệu": {
+   "ten": "Data Collection & Cleaning",
+   "tenNgan": "Data Collection & Cleaning"
+  },
+  "Phân tích Thống kê Mô tả": {
+   "ten": "Descriptive Statistics",
+   "tenNgan": "Descriptive Statistics"
+  },
+  "Trực quan hoá Dữ liệu": {
+   "ten": "Data Visualization",
+   "tenNgan": "Data Visualization"
+  },
+  "Machine Learning cơ bản": {
+   "ten": "Machine Learning Basics",
+   "tenNgan": "Machine Learning Basics"
+  },
+  "Big Data & Deep Learning (nâng cao)": {
+   "ten": "Big Data & Deep Learning (Advanced)",
+   "tenNgan": "Big Data & Deep Learning"
+  },
+  "Dự án tổng hợp": {
+   "ten": "Capstone Project",
+   "tenNgan": "Capstone Project"
+  },
+  "Tiếp tục học": {
+   "ten": "Keep Learning",
+   "tenNgan": "Keep Learning"
+  }
+ },
+ "Các loại phân tích dữ liệu › Descriptive & Diagnostic Analytics": {
+  "ten": "Descriptive & Diagnostic Analytics",
+  "moTa": "Descriptive: what happened. Diagnostic: why it happened."
+ },
+ "Các loại phân tích dữ liệu › Predictive & Prescriptive Analytics": {
+  "ten": "Predictive & Prescriptive Analytics",
+  "moTa": "Predictive: what will happen. Prescriptive: what to do next."
+ },
+ "Các loại phân tích dữ liệu › Các loại Data Analytics": {
+  "ten": "Types of Data Analytics",
+  "moTa": "Understand the 4 types of data analysis (descriptive, diagnostic, predictive, prescriptive) and how they differ in goals, methods, and the value they bring in practice."
+ },
+ "Các loại phân tích dữ liệu › Descriptive Analytics": {
+  "ten": "Descriptive Analytics",
+  "moTa": "Learn to summarize historical data with measures such as totals, averages, and rates to answer \"What happened?\" It is the first foundation of every business report."
+ },
+ "Các loại phân tích dữ liệu › Diagnostic Analytics": {
+  "ten": "Diagnostic Analytics",
+  "moTa": "Analyze event sequences, variance, and comparisons to answer \"Why did it happen?\" and pinpoint the root cause behind a business problem."
+ },
+ "Các loại phân tích dữ liệu › Predictive Analytics": {
+  "ten": "Predictive Analytics",
+  "moTa": "Use statistical models, regression, and machine learning to predict future trends and answer \"What might happen?\" with a quantifiable level of confidence."
+ },
+ "Các loại phân tích dữ liệu › Prescriptive Analytics": {
+  "ten": "Prescriptive Analytics",
+  "moTa": "Combine optimization and simulation to recommend specific actions and answer \"What should we do?\" It is the most complex kind of analysis but brings the highest business value."
+ },
+ "Các loại phân tích dữ liệu › Thực hành chặng: Các loại phân tích dữ liệu": {
+  "ten": "Stage Practice: Types of Data Analysis",
+  "moTa": "You can do the main work of the \"Types of Data Analysis\" stage on your own."
+ },
+ "Các loại phân tích dữ liệu › Kiểm tra chặng: Các loại phân tích dữ liệu": {
+  "ten": "Stage Check: Types of Data Analysis",
+  "moTa": "You know which parts of \"Types of Data Analysis\" you have mastered and which to revisit."
+ },
+ "Excel › Hàm cơ bản (VLOOKUP/IF/SUM)": {
+  "ten": "Basic Functions (VLOOKUP/IF/SUM)",
+  "moTa": "VLOOKUP/HLOOKUP, IF, and text functions (TRIM/CONCAT/UPPER): the most widely used analysis tool in the world."
+ },
+ "Excel › Pivot Tables & Charting": {
+  "ten": "Pivot Tables & Charting",
+  "moTa": "Summarize data quickly without code and visualize it right in Excel."
+ },
+ "Excel › Phân tích & Báo cáo bằng Excel": {
+  "ten": "Analysis and Reporting in Excel",
+  "moTa": "Apply all your Excel skills to a complete analysis workflow: import data, clean it, calculate, visualize, and write the report, simulating a real data analyst project."
+ },
+ "Excel › Hàm IF và ứng dụng lồng ghép": {
+  "ten": "The IF Function and Nesting",
+  "moTa": "Master IF and IFS, and nesting IF with AND/OR, to build logic that classifies, scores, and groups data under several complex conditions. It is a foundation for every conditional report."
+ },
+ "Excel › Hàm DATEDIF": {
+  "ten": "The DATEDIF Function",
+  "moTa": "Use DATEDIF to calculate the difference in years, months, and days between two dates, for reports on customer tenure, order processing time, and time-based cycle analysis."
+ },
+ "Excel › Hàm VLOOKUP / HLOOKUP": {
+  "ten": "The VLOOKUP / HLOOKUP Functions",
+  "moTa": "Use VLOOKUP and HLOOKUP to look up and return values from a lookup table. You need this skill whenever you merge data from several sources in one sheet or across sheets."
+ },
+ "Excel › Hàm REPLACE / SUBSTITUTE": {
+  "ten": "The REPLACE / SUBSTITUTE Functions",
+  "moTa": "Use REPLACE and SUBSTITUTE to handle text strings: replace characters, remove extra spaces, and standardize text data in the cleaning step before analysis."
+ },
+ "Excel › Hàm UPPER / LOWER / PROPER": {
+  "ten": "The UPPER / LOWER / PROPER Functions",
+  "moTa": "Make the case of text data consistent with UPPER, LOWER, and PROPER. This is an important preparation step to avoid lookup errors caused by case differences between data sources."
+ },
+ "Excel › Hàm CONCAT / TEXTJOIN": {
+  "ten": "The CONCAT / TEXTJOIN Functions",
+  "moTa": "Combine several text columns into one string with CONCAT or TEXTJOIN (which can add a delimiter), to create identifiers, join first and last names, or build report labels."
+ },
+ "Excel › Hàm TRIM": {
+  "ten": "The TRIM Function",
+  "moTa": "Use TRIM to remove leading, trailing, and in-between extra spaces. This is the most common cause of wrong VLOOKUP results and it hurts the accuracy of your analysis."
+ },
+ "Excel › Hàm AVERAGE, COUNT, SUM": {
+  "ten": "The AVERAGE, COUNT, and SUM Functions",
+  "moTa": "Get solid on AVERAGE, COUNT, COUNTA, and SUM: the three most basic summary functions in Excel and the base for building overview metrics for descriptive reports."
+ },
+ "Excel › Hàm MIN / MAX trong Excel": {
+  "ten": "The MIN / MAX Functions in Excel",
+  "moTa": "Use MIN and MAX to find the boundaries of the values in a dataset. This is a quick way to get a rough sense of the data's range before deeper analysis."
+ },
+ "Excel › Thực hành chặng: Excel": {
+  "ten": "Stage Practice: Excel",
+  "moTa": "You can do the main work of the \"Excel\" stage on your own."
+ },
+ "Excel › Kiểm tra chặng: Excel": {
+  "ten": "Stage Check: Excel",
+  "moTa": "You know which parts of \"Excel\" you have mastered and which to revisit."
+ },
+ "Ngôn ngữ lập trình › Python (Pandas)": {
+  "ten": "Python (Pandas)",
+  "moTa": "Syntax, DataFrames, filtering, grouping, and merging: the most popular language for data analysis."
+ },
+ "Ngôn ngữ lập trình › R (Dplyr/Ggplot2)": {
+  "ten": "R (Dplyr/Ggplot2)",
+  "moTa": "A language built for statistics, strong in academic and research analysis."
+ },
+ "Ngôn ngữ lập trình › SQL cho phân tích": {
+  "ten": "SQL for Analysis",
+  "moTa": "SELECT, JOIN, GROUP BY, and window functions: retrieve and aggregate data from a database."
+ },
+ "Ngôn ngữ lập trình › Jupyter Notebook": {
+  "ten": "Jupyter Notebook",
+  "moTa": "An interactive analysis environment that mixes code, charts, and notes."
+ },
+ "Ngôn ngữ lập trình › Python cho phân tích dữ liệu (Pandas)": {
+  "ten": "Python for Data Analysis (Pandas)",
+  "moTa": "Pandas provides the DataFrame, a data structure that lets you filter, group, calculate, and transform tabular data intuitively. It is the most popular Python library for structured data."
+ },
+ "Ngôn ngữ lập trình › Học ngôn ngữ lập trình (Python)": {
+  "ten": "Learn a Programming Language (Python)",
+  "moTa": "Before using Pandas, get solid on the basic programming concepts: variables, data types, control flow (if/for/while), and functions. This foundation lets you read and write analysis code with understanding instead of copy-pasting."
+ },
+ "Ngôn ngữ lập trình › R cho phân tích dữ liệu (Dplyr)": {
+  "ten": "R for Data Analysis (Dplyr)",
+  "moTa": "dplyr offers verb-style syntax (filter, select, mutate, summarize, arrange) that makes data manipulation clear and readable. It is the standard library in R for every data analyst who uses R."
+ },
+ "Ngôn ngữ lập trình › Python & Pandas — Thay thế cho R": {
+  "ten": "Python and Pandas: The Alternative to R",
+  "moTa": "If you are not yet comfortable with Python, start by learning basic Python syntax and then move to Pandas. Python has a broader ecosystem for data analysis, machine learning, and automation."
+ },
+ "Ngôn ngữ lập trình › R & Dplyr — Thay thế cho Python": {
+  "ten": "R and Dplyr: The Alternative to Python",
+  "moTa": "If you put statistical analysis and high-quality charts first, choose R. dplyr offers intuitive syntax for data manipulation, and ggplot2 makes beautiful charts consistently."
+ },
+ "Ngôn ngữ lập trình › Học một ngôn ngữ lập trình": {
+  "ten": "Learn a Programming Language",
+  "moTa": "Pick one language as your foundation. Python is the most common choice in data thanks to its rich library ecosystem and large community. R fits when the work leans toward statistics and research."
+ },
+ "Ngôn ngữ lập trình › Thư viện thao tác dữ liệu": {
+  "ten": "Data Manipulation Libraries",
+  "moTa": "Use pandas (Python) or dplyr (R) to read, filter, group, aggregate, and transform data. These are the core libraries a data analyst uses every day."
+ },
+ "Ngôn ngữ lập trình › Thực hành chặng: Ngôn ngữ lập trình": {
+  "ten": "Stage Practice: Programming Languages",
+  "moTa": "You can do the main work of the \"Programming Languages\" stage on your own."
+ },
+ "Ngôn ngữ lập trình › Kiểm tra chặng: Ngôn ngữ lập trình": {
+  "ten": "Stage Check: Programming Languages",
+  "moTa": "You know which parts of \"Programming Languages\" you have mastered and which to revisit."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Data Collection (CSV/API/DB/Web Scraping)": {
+  "ten": "Data Collection (CSV/API/DB/Web Scraping)",
+  "moTa": "Real data sources: files, APIs, databases, or scraping the web."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Handling Missing Data & Duplicates": {
+  "ten": "Handling Missing Data & Duplicates",
+  "moTa": "Fill in or drop missing values and delete duplicate records: the most time-consuming step in practice."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Finding Outliers & Data Transformation": {
+  "ten": "Finding Outliers & Data Transformation",
+  "moTa": "Detect unusual values and transform the data (normalization, log transform) before analysis."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Thu thập dữ liệu (Collection)": {
+  "ten": "Data Collection",
+  "moTa": "Collect data from many sources: import files (CSV, Excel), connect to SQL databases, call APIs, or scrape the web. Each source has its own format and handling that you need to master."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Làm sạch dữ liệu (Cleanup)": {
+  "ten": "Data Cleaning",
+  "moTa": "Handle messy data: remove duplicates, standardize date and text formats, and detect and fix common data entry errors to ensure quality analysis."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Khám phá dữ liệu (Exploration)": {
+  "ten": "Data Exploration",
+  "moTa": "Use quick operations such as viewing distributions, summary statistics (describe), and checking data types to understand the structure, spot anomalies, and choose a suitable direction for analysis."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Đọc và xử lý file CSV": {
+  "ten": "Read and Process CSV Files",
+  "moTa": "CSV (comma-separated values) is the most common data exchange format. Knowing how to read it, parse its structure, and handle common issues such as delimiters, encoding, and blank lines is a foundation skill for every data analyst."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Thu thập dữ liệu từ API": {
+  "ten": "Collect Data from an API",
+  "moTa": "An API (application programming interface) lets you fetch data from web services automatically. Skills in sending HTTP requests, authenticating, and parsing responses let you work with real-time data from many sources."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Cơ sở dữ liệu (Database)": {
+  "ten": "Databases",
+  "moTa": "Understanding how data is organized in a database (tables, rows, columns, relationships) helps you query it efficiently and convert it into an analyzable format. It is the base for working with any enterprise data storage system."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Thu thập dữ liệu bằng Web Scraping": {
+  "ten": "Collect Data by Web Scraping",
+  "moTa": "Use web scraping when the data you need has no API. It lets you extract information from web pages automatically by parsing the HTML structure, for analysis projects where the data exists only on a web interface."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Xử lý giá trị thiếu và dữ liệu trùng lặp": {
+  "ten": "Handle Missing Values and Duplicates",
+  "moTa": "Real data always has missing values (NA/NaN) and duplicate records. Knowing how to detect, fill, or remove missing values and drop duplicates is a required step before any analysis so the results are not skewed."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Phát hiện ngoại lai và biến đổi dữ liệu": {
+  "ten": "Detect Outliers and Transform Data",
+  "moTa": "Outliers are unusual data points that can distort statistics. Data transformation (normalization, log, binning) reshapes the data toward a distribution better suited for analysis and models."
+ },
+ "Thu thập & Làm sạch Dữ liệu › API (Application Programming Interface)": {
+  "ten": "API (Application Programming Interface)",
+  "moTa": "An API lets you talk to a server to get data through HTTP requests and responses. Use it when you need real-time data from web services (weather, finance, social media)."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Data Cleanup": {
+  "ten": "Data Cleanup",
+  "moTa": "Beyond missing values and duplicates, you need to validate data, convert data types (string to date to numeric), split and merge columns, and standardize formats (datetime, currency) before analysis."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Loại bỏ dữ liệu trùng lặp (Removing Duplicates)": {
+  "ten": "Remove Duplicates",
+  "moTa": "Detect duplicate records based on one or more columns (a unique key). Use drop_duplicates() in pandas or Excel's Remove Duplicates feature so the data you analyze is not skewed."
+ },
+ "Thu thập & Làm sạch Dữ liệu › APIs (REST API / GraphQL)": {
+  "ten": "APIs (REST API / GraphQL)",
+  "moTa": "An API is how programs talk to each other. Data analysts use REST APIs to fetch data from web services automatically instead of downloading each file by hand."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Thực hành chặng: Thu thập & Làm sạch Dữ liệu": {
+  "ten": "Stage Practice: Data Collection & Cleaning",
+  "moTa": "You can do the main work of the \"Data Collection & Cleaning\" stage on your own."
+ },
+ "Thu thập & Làm sạch Dữ liệu › Kiểm tra chặng: Thu thập & Làm sạch Dữ liệu": {
+  "ten": "Stage Check: Data Collection & Cleaning",
+  "moTa": "You know which parts of \"Data Collection & Cleaning\" you have mastered and which to revisit."
+ },
+ "Phân tích Thống kê Mô tả › Central Tendency & Dispersion": {
+  "ten": "Central Tendency & Dispersion",
+  "moTa": "Mean/median/mode and range/variance/standard deviation: describe the basic characteristics of the data."
+ },
+ "Phân tích Thống kê Mô tả › Correlation Analysis & Regression": {
+  "ten": "Correlation Analysis & Regression",
+  "moTa": "Measure the relationship between 2 variables; regression predicts a value from other variables."
+ },
+ "Phân tích Thống kê Mô tả › Hypothesis Testing": {
+  "ten": "Hypothesis Testing",
+  "moTa": "p-value and significance level: test whether an observed difference is statistically significant."
+ },
+ "Phân tích Thống kê Mô tả › Phân tích thống kê (Statistical Analysis)": {
+  "ten": "Statistical Analysis",
+  "moTa": "Apply t-tests, chi-square, ANOVA, and other statistical inference methods to confirm or reject hypotheses and reach rigorous, statistically meaningful conclusions."
+ },
+ "Phân tích Thống kê Mô tả › Phân tích mô tả (Descriptive Analysis)": {
+  "ten": "Descriptive Analysis",
+  "moTa": "Descriptive analysis uses statistical measures (mean, median, standard deviation, and so on) and charts to summarize the main features of a dataset. It is the first step to understand the data before going deeper into analysis or modeling."
+ },
+ "Phân tích Thống kê Mô tả › Độ phân tán (Dispersion)": {
+  "ten": "Dispersion",
+  "moTa": "Variance and standard deviation measure how much the data fluctuates around the central value. Understanding dispersion helps you judge how reliable the data is and compare groups accurately."
+ },
+ "Phân tích Thống kê Mô tả › Hình dạng phân phối (Distribution Shape)": {
+  "ten": "Distribution Shape",
+  "moTa": "Skewness and kurtosis describe the shape of a data distribution: symmetric or skewed, thin-tailed or heavy-tailed. Recognizing the shape decides which measure of center and which analysis method fit."
+ },
+ "Phân tích Thống kê Mô tả › Trung bình (Mean)": {
+  "ten": "Mean",
+  "moTa": "The mean is the sum of the values divided by the number of items. It is the most common measure of central tendency, but it is sensitive to outliers, so use it together with the median when the data has extreme values."
+ },
+ "Phân tích Thống kê Mô tả › Trung vị (Median)": {
+  "ten": "Median",
+  "moTa": "The median is the value that splits a sorted dataset in half. Unlike the mean, it is not affected by outliers, so it is especially useful for income data, house prices, and other skewed variables."
+ },
+ "Phân tích Thống kê Mô tả › Yếu vị (Mode)": {
+  "ten": "Mode",
+  "moTa": "The mode is the value that appears most often in a dataset. It is the only measure of central tendency that works for both quantitative and qualitative data, and it is useful for finding the most common value."
+ },
+ "Phân tích Thống kê Mô tả › Khoảng biến thiên (Range)": {
+  "ten": "Range",
+  "moTa": "Range = MAX - MIN, the distance between the two extreme values. Although simple, it quickly shows how spread out the data is and flags cases that need an outlier check."
+ },
+ "Phân tích Thống kê Mô tả › Phương sai (Variance)": {
+  "ten": "Variance",
+  "moTa": "Variance measures the average squared deviation of the observations from the mean. It shows how much the data fluctuates around the central value and is the basis for understanding the other measures of spread."
+ },
+ "Phân tích Thống kê Mô tả › Độ lệch chuẩn (Standard Deviation)": {
+  "ten": "Standard Deviation",
+  "moTa": "The standard deviation is the square root of the variance, which brings the unit back to that of the original data. It is the most widely used measure of spread in data analysis for judging variability."
+ },
+ "Phân tích Thống kê Mô tả › Độ nghiêng (Skewness)": {
+  "ten": "Skewness",
+  "moTa": "Skewness measures how asymmetric a data distribution is. A distribution can be right-skewed (mean > median), left-skewed (mean < median), or symmetric. Understanding skewness helps you choose a suitable measure of central tendency and detect anomalies."
+ },
+ "Phân tích Thống kê Mô tả › Độ nhọn (Kurtosis)": {
+  "ten": "Kurtosis",
+  "moTa": "Kurtosis measures how peaked or flat a distribution is compared with the normal distribution. A distribution with high kurtosis (leptokurtic) has heavier tails and more outliers; low kurtosis (platykurtic) is flatter and more evenly spread."
+ },
+ "Phân tích Thống kê Mô tả › Kiểm định giả thuyết (Hypothesis Testing)": {
+  "ten": "Hypothesis Testing",
+  "moTa": "Hypothesis testing uses the p-value and the significance level (alpha) to decide whether to reject the null hypothesis. You need to understand Type I errors (false positives) and Type II errors (false negatives) to judge how reliable a result is."
+ },
+ "Phân tích Thống kê Mô tả › Phân tích Tương quan (Correlation Analysis)": {
+  "ten": "Correlation Analysis",
+  "moTa": "Correlation analysis measures the strength and direction of the linear relationship between two variables using the Pearson or Spearman coefficient. Tell correlation apart from causation to avoid misreading your analysis."
+ },
+ "Phân tích Thống kê Mô tả › Hồi quy (Regression)": {
+  "ten": "Regression",
+  "moTa": "Regression builds a mathematical model to predict a dependent variable from one or more independent variables. Linear regression is the foundation; understand R-squared and residual analysis to judge the quality of the model."
+ },
+ "Phân tích Thống kê Mô tả › Thực hành chặng: Phân tích Thống kê Mô tả": {
+  "ten": "Stage Practice: Descriptive Statistics",
+  "moTa": "You can do the main work of the \"Descriptive Statistics\" stage on your own."
+ },
+ "Phân tích Thống kê Mô tả › Kiểm tra chặng: Phân tích Thống kê Mô tả": {
+  "ten": "Stage Check: Descriptive Statistics",
+  "moTa": "You know which parts of \"Descriptive Statistics\" you have mastered and which to revisit."
+ },
+ "Trực quan hoá Dữ liệu › Matplotlib / Seaborn / ggplot2": {
+  "ten": "Matplotlib / Seaborn / Ggplot2",
+  "moTa": "Libraries for drawing charts in code: fine-grained control and reproducible results."
+ },
+ "Trực quan hoá Dữ liệu › Power BI / Tableau": {
+  "ten": "Power BI / Tableau",
+  "moTa": "Drag-and-drop BI tools: enterprise dashboards and self-service without code."
+ },
+ "Trực quan hoá Dữ liệu › Chọn đúng loại biểu đồ": {
+  "ten": "Choose the Right Chart Type",
+  "moTa": "Bar, line, scatter, histogram, heatmap: each tells a different data story."
+ },
+ "Trực quan hoá Dữ liệu › Trực quan hoá dữ liệu (Visualisation)": {
+  "ten": "Data Visualization",
+  "moTa": "Create charts and dashboards to communicate information effectively. Using the right chart for the context helps you find patterns, compare, and present analysis results visually."
+ },
+ "Trực quan hoá Dữ liệu › Tableau": {
+  "ten": "Tableau",
+  "moTa": "Tableau is a business intelligence tool that connects to many data sources and builds interactive dashboards. It is an alternative to Power BI, widely used in companies for its fast, attractive visualization."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ cột (Bar Charts)": {
+  "ten": "Bar Charts",
+  "moTa": "A bar chart uses vertical or horizontal bars to compare values between groups. It is the most basic chart type and suits comparing a few groups with discrete values."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ đường (Line Charts)": {
+  "ten": "Line Charts",
+  "moTa": "A line chart connects data points with straight lines and is mainly used to show trends over time. It is the standard chart for time series data in business reports."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ phân tán (Scatter Plot)": {
+  "ten": "Scatter Plots",
+  "moTa": "A scatter plot draws each data point on an x and a y axis to find relationships, trends, or outliers. It is the first tool for visualizing the correlation between two continuous variables."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ phễu (Funnel Charts)": {
+  "ten": "Funnel Charts",
+  "moTa": "A funnel chart shows a process that narrows from input to final result. It is common in conversion, sales, and marketing analysis, and it helps you see which step loses the most people."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ tần suất (Histograms)": {
+  "ten": "Histograms",
+  "moTa": "A histogram splits data into bins and shows each bin's frequency with adjacent bars. Unlike a bar chart, a histogram is for continuous data and its bars have no gaps, which makes the distribution of the data clear."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ thanh chồng (Stacked Charts)": {
+  "ten": "Stacked Charts",
+  "moTa": "A stacked chart stacks the parts inside each bar, so you can compare totals between groups and still see the components inside. It suits cases where the parts add up to 100%."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ nhiệt (Heatmap)": {
+  "ten": "Heatmaps",
+  "moTa": "A heatmap uses color to show values in a two-dimensional matrix, so you can spot patterns, correlations, and anomalies quickly by eye. It is used for covariance matrices, correlation matrices, and user behavior."
+ },
+ "Trực quan hoá Dữ liệu › Biểu đồ tròn (Pie Charts)": {
+  "ten": "Pie Charts",
+  "moTa": "A pie chart splits a circle into parts proportional to shares. Use it to show the composition of a whole with fewer than 6 components. Avoid it when there are many small slices, because it is hard to read."
+ },
+ "Trực quan hoá Dữ liệu › Trực quan hoá phân bố (Visualizing Distributions)": {
+  "ten": "Visualizing Distributions",
+  "moTa": "Beyond histograms, learn box plots to show quartiles and outliers, violin plots that combine density, and KDE to estimate the density of a distribution. Combining several chart types describes a distribution more fully."
+ },
+ "Trực quan hoá Dữ liệu › Thư viện trực quan hoá dữ liệu": {
+  "ten": "Data Visualization Libraries",
+  "moTa": "Know the main libraries: Matplotlib and Seaborn for Python, ggplot2 for R, and drag-and-drop tools such as Power BI and Tableau. Each tool suits a different context, from quick analysis to enterprise dashboards."
+ },
+ "Trực quan hoá Dữ liệu › Thực hành chặng: Trực quan hoá Dữ liệu": {
+  "ten": "Stage Practice: Data Visualization",
+  "moTa": "You can do the main work of the \"Data Visualization\" stage on your own."
+ },
+ "Trực quan hoá Dữ liệu › Kiểm tra chặng: Trực quan hoá Dữ liệu": {
+  "ten": "Stage Check: Data Visualization",
+  "moTa": "You know which parts of \"Data Visualization\" you have mastered and which to revisit."
+ },
+ "Machine Learning cơ bản › Supervised vs Unsupervised Learning": {
+  "ten": "Supervised vs Unsupervised Learning",
+  "moTa": "Labeled (prediction/classification) vs unlabeled (clustering/finding hidden patterns)."
+ },
+ "Machine Learning cơ bản › Decision Trees / KNN / K-Means": {
+  "ten": "Decision Trees / KNN / K-Means",
+  "moTa": "The classic ML algorithms that are easiest to approach for a data analyst who wants to learn some ML."
+ },
+ "Machine Learning cơ bản › Model Evaluation Techniques": {
+  "ten": "Model Evaluation Techniques",
+  "moTa": "Accuracy, precision, and recall: judge whether a model really predicts well."
+ },
+ "Machine Learning cơ bản › Machine Learning cơ bản": {
+  "ten": "Machine Learning Basics",
+  "moTa": "Understand how to bring machine learning algorithms into the analysis workflow to automate prediction and clustering, extending your analysis beyond traditional statistical methods."
+ },
+ "Machine Learning cơ bản › Machine Learning - Tổng quan": {
+  "ten": "Machine Learning Overview",
+  "moTa": "Machine learning divides into supervised, unsupervised, and reinforcement learning. Knowing the type of problem (classification, regression, clustering, dimensionality reduction) decides whether you choose the right algorithm and judge results accurately."
+ },
+ "Machine Learning cơ bản › Supervised Learning": {
+  "ten": "Supervised Learning",
+  "moTa": "Supervised learning trains a model on labeled data. Classification is for categorical variables (spam/not spam) and regression for continuous variables (price prediction). Split the data into train and test sets and use cross-validation to avoid overfitting."
+ },
+ "Machine Learning cơ bản › Unsupervised Learning": {
+  "ten": "Unsupervised Learning",
+  "moTa": "Unsupervised learning finds hidden structure in unlabeled data. Clustering (K-Means, DBSCAN) groups similar observations; dimensionality reduction (PCA) reduces the number of dimensions to visualize and speed up models."
+ },
+ "Machine Learning cơ bản › Đánh giá mô hình (Model Evaluation)": {
+  "ten": "Model Evaluation",
+  "moTa": "Each metric suits a different problem: accuracy for balanced data, precision and recall for imbalanced data, F1 to balance both, and ROC-AUC to evaluate a model across thresholds. Choose the right metric to evaluate fairly."
+ },
+ "Machine Learning cơ bản › Feature Engineering": {
+  "ten": "Feature Engineering",
+  "moTa": "Feature engineering creates new variables from raw data to give the model more signal. It includes encoding categorical variables, binning, polynomial features, and aggregation. The quality of the features often decides model performance more than the algorithm does."
+ },
+ "Machine Learning cơ bản › Hồi quy logistic (Logistic Regression)": {
+  "ten": "Logistic Regression",
+  "moTa": "A binary classification algorithm that uses the sigmoid function to estimate the probability of belonging to a class. It matters because many real problems need a yes/no prediction, such as predicting customer churn or fraud."
+ },
+ "Machine Learning cơ bản › Naive Bayes": {
+  "ten": "Naive Bayes",
+  "moTa": "A classification algorithm based on Bayes' theorem, assuming the features are independent. It is especially effective for text classification and spam detection."
+ },
+ "Machine Learning cơ bản › K-Means Clustering": {
+  "ten": "K-Means Clustering",
+  "moTa": "An unsupervised clustering algorithm that splits data into K groups based on similarity. Use it to discover natural structure in unlabeled data, for example customer segmentation and product grouping."
+ },
+ "Machine Learning cơ bản › Thực hành chặng: Machine Learning cơ bản": {
+  "ten": "Stage Practice: Machine Learning Basics",
+  "moTa": "You can do the main work of the \"Machine Learning Basics\" stage on your own."
+ },
+ "Machine Learning cơ bản › Kiểm tra chặng: Machine Learning cơ bản": {
+  "ten": "Stage Check: Machine Learning Basics",
+  "moTa": "You know which parts of \"Machine Learning Basics\" you have mastered and which to revisit."
+ },
+ "Big Data & Deep Learning (nâng cao) › Hadoop / Spark (Big Data)": {
+  "ten": "Hadoop / Spark (Big Data)",
+  "moTa": "Large-scale distributed data processing when Excel and Pandas are no longer enough."
+ },
+ "Big Data & Deep Learning (nâng cao) › Deep Learning (TensorFlow/PyTorch) — tuỳ chọn": {
+  "ten": "Deep Learning (TensorFlow/PyTorch), Optional",
+  "moTa": "You only need it when the problem calls for neural networks (images, NLP). It is not required for an ordinary data analyst."
+ },
+ "Big Data & Deep Learning (nâng cao) › Reinforcement Learning": {
+  "ten": "Reinforcement Learning",
+  "moTa": "Reinforcement learning trains an agent to make decisions by trial and error, maximizing cumulative reward. It differs from supervised learning in that there are no labels, only a reward signal. Applications: robotics, game AI, and recommendation systems."
+ },
+ "Big Data & Deep Learning (nâng cao) › Khái niệm Big Data (3V, Batch vs Stream)": {
+  "ten": "Big Data Concepts (3V, Batch vs Stream)",
+  "moTa": "Understand the 3V model (volume, velocity, variety) and the batch and streaming kinds of processing. You need this to judge when big data tools are called for instead of ordinary analysis tools."
+ },
+ "Big Data & Deep Learning (nâng cao) › Xử lý song song (Parallel Processing)": {
+  "ten": "Parallel Processing",
+  "moTa": "Learn the principle of parallel processing: running many tasks at once across multiple CPU cores or servers. It is key to understanding how Hadoop and Spark distribute data."
+ },
+ "Big Data & Deep Learning (nâng cao) › Hadoop": {
+  "ten": "Hadoop",
+  "moTa": "Learn the HDFS architecture for distributed storage and MapReduce for parallel processing on a cluster. It is the starting foundation of the big data ecosystem."
+ },
+ "Big Data & Deep Learning (nâng cao) › Spark": {
+  "ten": "Spark",
+  "moTa": "Learn Apache Spark with the DataFrame API and RDDs. In-memory processing is far faster than MapReduce. It suits machine learning and streaming."
+ },
+ "Big Data & Deep Learning (nâng cao) › MapReduce": {
+  "ten": "MapReduce",
+  "moTa": "Learn the MapReduce model: split a problem into a map step and a reduce step (aggregation). It is the foundational principle used in Hadoop and many distributed systems."
+ },
+ "Big Data & Deep Learning (nâng cao) › MPI (Message Passing Interface)": {
+  "ten": "MPI (Message Passing Interface)",
+  "moTa": "Learn MPI, the standard for communication between processes in high-performance computing (HPC). It broadens your understanding of distributed computing."
+ },
+ "Big Data & Deep Learning (nâng cao) › Deep Learning (Neural Networks)": {
+  "ten": "Deep Learning (Neural Networks)",
+  "moTa": "Understand the architecture of a neural network: input layer, hidden layers, activation functions, and backpropagation. It is the stepping stone to CNNs, RNNs, and specialized deep learning models."
+ },
+ "Big Data & Deep Learning (nâng cao) › CNN (Convolutional Neural Networks)": {
+  "ten": "CNN (Convolutional Neural Networks)",
+  "moTa": "Learn how a CNN slides filters over an image to extract features layer by layer, from edges and corners to complex components. It is the foundation of computer vision."
+ },
+ "Big Data & Deep Learning (nâng cao) › RNN (Recurrent Neural Networks)": {
+  "ten": "RNN (Recurrent Neural Networks)",
+  "moTa": "Understand RNNs, which process sequence data thanks to a state memory (hidden state). They suit time-based data, text, and any problem where order matters."
+ },
+ "Big Data & Deep Learning (nâng cao) › TensorFlow": {
+  "ten": "TensorFlow",
+  "moTa": "Practice building and training neural networks with TensorFlow and the Keras API. It computes derivatives automatically, supports GPU/TPU, and is widely used in production."
+ },
+ "Big Data & Deep Learning (nâng cao) › PyTorch": {
+  "ten": "PyTorch",
+  "moTa": "Learn PyTorch, whose dynamic computation graph lets you debug directly in plain Python. It is especially popular in research and the AI community."
+ },
+ "Big Data & Deep Learning (nâng cao) › Image Recognition": {
+  "ten": "Image Recognition",
+  "moTa": "Apply CNNs to recognize objects in images: classification, object detection, and segmentation. Real applications include healthcare, self-driving cars, and manufacturing."
+ },
+ "Big Data & Deep Learning (nâng cao) › Xử lý ngôn ngữ tự nhiên (NLP)": {
+  "ten": "Natural Language Processing (NLP)",
+  "moTa": "Learn the NLP techniques: tokenization, sentiment analysis, named entity recognition, word embeddings, and transformers. It is the foundation for chatbots, translation, and search."
+ },
+ "Big Data & Deep Learning (nâng cao) › Công nghệ Big Data (Big Data Technologies)": {
+  "ten": "Big Data Technologies",
+  "moTa": "An overview of big data processing technologies: Hadoop (HDFS, MapReduce), Apache Spark (faster processing than MapReduce), and MPI (Message Passing Interface for high-performance parallel computing)."
+ },
+ "Big Data & Deep Learning (nâng cao) › CNNs (Convolutional Neural Networks)": {
+  "ten": "CNNs (Convolutional Neural Networks)",
+  "moTa": "A CNN uses filters to extract features from images layer by layer, from edges and corners to complex patterns. Applications: image classification, face recognition, and object detection."
+ },
+ "Big Data & Deep Learning (nâng cao) › Học tăng cường (Reinforcement Learning)": {
+  "ten": "Reinforcement Learning",
+  "moTa": "An agent learns to make optimal decisions by experimenting and receiving rewards. Applications: autonomous robots, automated trading systems, and process optimization. It is for people who want to go deep in AI."
+ },
+ "Big Data & Deep Learning (nâng cao) › Thực hành chặng: Big Data & Deep Learning": {
+  "ten": "Stage Practice: Big Data & Deep Learning",
+  "moTa": "You can do the main work of the \"Big Data & Deep Learning\" stage on your own."
+ },
+ "Big Data & Deep Learning (nâng cao) › Kiểm tra chặng: Big Data & Deep Learning": {
+  "ten": "Stage Check: Big Data & Deep Learning",
+  "moTa": "You know which parts of \"Big Data & Deep Learning\" you have mastered and which to revisit."
+ },
+ "Dự án tổng hợp › Dự án: một báo cáo khiến người đọc ra quyết định": {
+  "ten": "Project: A Report That Gets Readers to Decide",
+  "moTa": "You complete an analysis from raw data to a recommendation."
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "ten": "Final Self-Check",
+  "moTa": "You can grade yourself on the whole roadmap and know what to learn next."
+ },
+ "Tiếp tục học › Tiếp: Data Scientist / AI Engineer": {
+  "ten": "Next: Data Scientist / AI Engineer",
+  "moTa": "Want to go deeper into ML and statistics? See the Data Scientist or AI Engineer roadmap."
+ },
+ "Tiếp tục học › Giới thiệu Data Analyst": {
+  "ten": "Introduction to Data Analyst",
+  "moTa": "Learn the role, responsibilities, required skill set, and career path of a data analyst so you can direct your learning properly."
+ },
+ "Tiếp tục học › Data Analytics là gì": {
+  "ten": "What Data Analytics Is",
+  "moTa": "Understand data analytics: the process of turning raw data into meaningful information for decision making. It bridges data and business action."
+ },
+ "Tiếp tục học › Các khái niệm cốt lõi về Dữ liệu": {
+  "ten": "Core Data Concepts",
+  "moTa": "Tell quantitative from qualitative data, structured from unstructured data, and the nominal, ordinal, interval, and ratio scales. This is the base for choosing the right analysis method for each type of data."
+ },
+ "Tiếp tục học › Giải pháp lưu trữ dữ liệu": {
+  "ten": "Data Storage Solutions",
+  "moTa": "Tell the storage models apart: relational databases (OLTP), data warehouses for analysis (OLAP), data lakes, and the lakehouse architecture. Choosing the right place to store data directly affects query performance."
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "ten": "Stage Practice: Keep Learning",
+  "moTa": "You can do the main work of the \"Keep Learning\" stage on your own."
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "ten": "Stage Check: Keep Learning",
+  "moTa": "You know which parts of \"Keep Learning\" you have mastered and which to revisit."
+ }
+}

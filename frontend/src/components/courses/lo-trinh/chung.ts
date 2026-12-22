@@ -1,5 +1,6 @@
 'use client';
 
+import { duongHocTiep } from '@/lib/hocTiep';
 import { useEffect, useState } from 'react';
 import { useReducedMotion } from 'framer-motion';
 import { coursesApi } from '@/lib/api';
@@ -11,6 +12,9 @@ import { KHOA, type BuocHoc } from '../roadmapData';
 export interface TienDoKhoa {
   pct: number;
   baiGanNhat?: string;
+  /** Chỗ đang dừng (giây) và đường vào thẳng bài mở gần nhất. */
+  giay?: number;
+  duong?: string;
   truyCap?: string;
   tenKhoa: string;
 }
@@ -76,6 +80,8 @@ export function useTienDo() {
           map[e.courseSlug] = {
             pct: Math.max(0, Math.min(100, Math.round(e.progressPercent || 0))),
             baiGanNhat: e.lastLessonTitle || undefined,
+            giay: e.lastPositionSeconds || undefined,
+            duong: duongHocTiep(e),
             truyCap: e.lastAccessedAt || e.enrolledAt,
             tenKhoa: e.courseTitle,
           };

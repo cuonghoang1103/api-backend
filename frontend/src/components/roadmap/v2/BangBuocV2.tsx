@@ -33,6 +33,7 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { cn } from '@/lib/utils';
+import { coChuViet } from '@/lib/soDoHoc';
 import { LESSON_KIND, RES_KIND, type Lang, type Strings } from '../roadmapUi';
 import { linkCu, type BoChuMotLoTrinhV2 } from './chuMotLoTrinhV2';
 import s from './motLoTrinhV2.module.css';
@@ -85,6 +86,13 @@ export interface BangBuocV2Props {
   onSelectStepId: (nodeId: number) => void;
   prevId: number | null;
   nextId: number | null;
+  /** 'cot' = cột bên phải của sơ đồ (không phủ trang, không khoá cuộn, Esc do sơ đồ lo). Mặc định: ngăn trượt / tấm dưới. */
+  cheDo?: 'ngan' | 'cot';
+  /** Bước nên xong trước / bước dùng lại bước này (từ `canTruoc`). */
+  canTruoc?: RoadmapNodeT[];
+  dungLai?: RoadmapNodeT[];
+  /** "Học xong làm được gì" (soạn tay); thiếu thì ẩn. */
+  lamDuoc?: string | null;
 }
 
 /*
@@ -193,11 +201,11 @@ function HangBaiHoc({
             </Badge>
           )}
         </span>
-        <span className="mt-0.5 line-clamp-2 text-ct-sm font-medium text-ct-text">
+        <span title={l.ten} className="mt-0.5 line-clamp-2 break-words text-ct-sm font-medium text-ct-text">
           {l.ten}
         </span>
         {l.nguon && (
-          <span className="mt-0.5 block truncate text-ct-caption text-ct-text-3">
+          <span title={l.nguon} className="mt-0.5 block truncate text-ct-caption text-ct-text-3">
             {l.nguon}
           </span>
         )}
@@ -293,7 +301,12 @@ export default function BangBuocV2({
   onSelectStepId,
   prevId,
   nextId,
+  cheDo = 'ngan',
+  canTruoc,
+  dungLai,
+  lamDuoc,
 }: BangBuocV2Props) {
+  const cot = cheDo === 'cot';
   const headingId = useId();
   const router = useRouter();
   const panelRef = useRef<HTMLDivElement | null>(null);
@@ -360,6 +373,7 @@ export default function BangBuocV2({
 
   // Body scroll lock, Escape close, Tab trap, ArrowLeft/ArrowRight navigation, and focus restoration.
   useEffect(() => {
+    if (cot) return undefined;
     if (!dangMo) {
       if (wasOpenRef.current) {
         wasOpenRef.current = false;
@@ -440,7 +454,7 @@ export default function BangBuocV2({
       document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
-  }, [dangMo, onClose, onSelectStepId, prevId, nextId, triggerRef]);
+  }, [cot, dangMo, onClose, onSelectStepId, prevId, nextId, triggerRef]);
 
   // Focus the drawer heading on initial open and when moving to previous/next step.
   useEffect(() => {
@@ -520,9 +534,13 @@ export default function BangBuocV2({
   const isDone = done.has(node.id);
   const isCurrent = !isDone && currentId === node.id;
   const lessons = node.lessons ?? [];
+  // Bài học chia theo việc: học, làm thử, tự kiểm tra — đúng ba loại đang có trong dữ liệu.
+  const baiThu = lessons.filter((l) => l.kieu === 'lab' || l.kieu === 'code-lab' || l.kieu === 'mo-phong');
+  const baiKiem = lessons.filter((l) => l.kieu === 'quiz');
+  const baiHoc = lessons.filter((l) => !baiThu.includes(l) && !baiKiem.includes(l));
   const cu = linkCu(node, oldStrings);
   const trungCu = Boolean(cu && lessons.some((l) => l.href === cu.href));
-  const coMucHocNgay = lessons.length > 0 || Boolean(cu && !trungCu);
+  const coMucHocNgay = baiHoc.length > 0 || Boolean(cu && !trungCu);
 
   const resources = node.resources ?? [];
   const free = resources.filter((r) => !r.premium);
@@ -540,41 +558,48 @@ export default function BangBuocV2({
   const coHuyHieu =
     isDone || isCurrent || node.kind === 'alternative' || node.kind === 'info';
 
-  return createPortal(
-    /* `cm-duoi-chat` + `right: --cm-ben`: khi panel CuongMini mở (≥1024px) khung bước lùi sang trái và nằm DƯỚI khung
-       chat (globals.css) — vừa đọc bước vừa hỏi được. Biến không có ⇒ 0px, bố cục y như cũ. */
-    <div className="cm-duoi-chat fixed inset-0 z-[200]" style={{ right: 'var(--cm-ben, 0px)' }}>
-      <div
-        aria-hidden="true"
-        onClick={onClose}
-        className={cn(s.manChe, sheetHien && s.manCheMo, 'absolute inset-0 bg-ct-overlay')}
-      />
+  const nhomBuoc = (tieuDe: string, ds: RoadmapNodeT[] | undefined, mau: string) =>
+    ds && ds.length > 0 ? (
+      <section>
+        <h3 className="text-ct-h4 font-semibold text-ct-text">{tieuDe}</h3>
+        <ul className="mt-1.5">
+          {ds.map((n) => (
+            <li key={n.id}>
+              <button
+                type="button"
+                onClick={() => onSelectStepId(n.id)}
+                className="ct-focus flex min-h-10 w-full items-center gap-2 rounded-ct-sm text-left text-ct-sm text-ct-text hover:underline"
+              >
+                {done.has(n.id) ? (
+                  <Check size={15} aria-label={c.daXong} className="shrink-0 text-ct-success" />
+                ) : (
+                  <ArrowRight size={15} aria-hidden="true" className={cn('shrink-0', mau)} />
+                )}
+                <span>{n.title}</span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ) : null;
 
-      <div
-        ref={panelRef}
-        role="dialog"
-        aria-modal="true"
-        aria-labelledby={headingId}
-        style={{ right: 'var(--cm-ben, 0px)' }}
-        className={cn(
-          s.nganBuoc,
-          sheetHien && s.nganBuocMo,
-          'fixed inset-x-0 bottom-0 flex max-h-[92dvh] w-full flex-col rounded-t-ct-xl border-t border-ct-border bg-ct-surface text-ct-text shadow-ct-3 sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:max-h-none sm:max-w-[680px] sm:rounded-none sm:border-l sm:border-t-0',
-        )}
-      >
+  const ruot = (
+    <>
         {/* Mobile grab handle */}
-        <div
-          aria-hidden="true"
-          className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-ct-border-strong sm:hidden"
-        />
+        {!cot && (
+          <div
+            aria-hidden="true"
+            className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-ct-border-strong sm:hidden"
+          />
+        )}
 
         {/* Sticky drawer header */}
         <header className="shrink-0 border-b border-ct-border px-4 pb-4 pt-2.5 sm:px-6 sm:pt-4">
           <div className="flex items-center justify-between gap-3">
-            <p className="min-w-0 truncate text-ct-caption tabular-nums text-ct-text-3">
-              <span>{c.changSo(stageNo, stageLabel)}</span>
-              <span aria-hidden="true"> · </span>
+            <p title={`${c.changSo(stageNo, stageLabel)} · ${c.buocViTri(stepIndex + 1, totalSteps)}`} className="min-w-0 truncate text-ct-caption tabular-nums text-ct-text-3">
               <span>{c.buocViTri(stepIndex + 1, totalSteps)}</span>
+              <span aria-hidden="true"> · </span>
+              <span>{c.changSo(stageNo, stageLabel)}</span>
             </p>
 
             <div className="flex shrink-0 items-center gap-0.5">
@@ -621,7 +646,7 @@ export default function BangBuocV2({
             id={headingId}
             ref={headingRef}
             tabIndex={-1}
-            className="mt-2 font-ct-heading text-ct-h2 font-semibold text-ct-text focus:outline-none"
+            className="mt-2 break-words font-ct-heading text-ct-h2 font-semibold text-ct-text [overflow-wrap:anywhere] focus:outline-none"
           >
             {node.title}
           </h2>
@@ -665,8 +690,8 @@ export default function BangBuocV2({
             <section>
               <h3 className="text-ct-h4 font-semibold text-ct-text">{c.hocNgayTieuDe}</h3>
               <p className="mt-0.5 text-ct-sm text-ct-text-2">{c.hocNgayPhu}</p>
-              <div className="mt-3 grid gap-2">
-                {lessons.map((l, idx) => (
+              <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
+                {baiHoc.map((l, idx) => (
                   <HangBaiHoc
                     key={l.href}
                     l={l}
@@ -680,12 +705,21 @@ export default function BangBuocV2({
                     l={cu}
                     lang={lang}
                     c={c}
-                    featured={lessons.length === 0}
+                    featured={baiHoc.length === 0}
                   />
                 )}
               </div>
             </section>
           )}
+
+          {lamDuoc && (
+            <section>
+              <h3 className="text-ct-h4 font-semibold text-ct-text">{c.lamDuocTieuDe}</h3>
+              <p className="mt-1.5 text-ct-body text-ct-text">{lamDuoc}</p>
+            </section>
+          )}
+
+          {nhomBuoc(c.canTruocTieuDe, canTruoc, 'text-ct-info')}
 
           {/* 2. Explained */}
           <section>
@@ -694,7 +728,14 @@ export default function BangBuocV2({
               {dangTai ? (
                 <KhungChoBaiDoc />
               ) : body ? (
-                <BaiDocBuocV2 content={body} />
+                <>
+                  {lang === 'en' && coChuViet(body) && (
+                    <p className="mb-3 text-ct-sm text-ct-text-2">This reading is currently available in Vietnamese only.</p>
+                  )}
+                  <div lang={coChuViet(body) ? 'vi' : lang}>
+                    <BaiDocBuocV2 content={body} />
+                  </div>
+                </>
               ) : (
                 <>
                   {node.description && (
@@ -707,6 +748,19 @@ export default function BangBuocV2({
               )}
             </div>
           </section>
+
+          {([[c.thucHanhTieuDe, baiThu], [c.tuKiemTraTieuDe, baiKiem]] as const).map(([tieuDe, ds]) => ds.length > 0 && (
+            <section key={tieuDe}>
+              <h3 className="text-ct-h4 font-semibold text-ct-text">{tieuDe}</h3>
+              <div className="mt-3 grid grid-cols-[minmax(0,1fr)] gap-2">
+                {ds.map((l) => (
+                  <HangBaiHoc key={l.href} l={l} lang={lang} c={c} featured={false} />
+                ))}
+              </div>
+            </section>
+          ))}
+
+          {nhomBuoc(c.dungLaiTieuDe, dungLai, 'text-ct-warning')}
 
           {/* 3. Further reading */}
           {resources.length > 0 && (
@@ -734,7 +788,7 @@ export default function BangBuocV2({
 
         {/* Sticky drawer footer */}
         <footer className="shrink-0 border-t border-ct-border bg-ct-surface px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 sm:px-6">
-          <div className="flex items-center gap-2">
+          <div className="flex min-w-0 items-center gap-2">
             <Button
               variant="secondary"
               size="md"
@@ -760,7 +814,8 @@ export default function BangBuocV2({
               aria-label={c.hoiCuongMiniNhan}
               onClick={hoiCuongMiniVeBuoc}
             >
-              <span className="hidden sm:inline">{c.hoiCuongMini}</span>
+              {/* Cột 400 px của sơ đồ: chỉ còn biểu tượng (tên đầy đủ ở aria-label), không thì nút "Bước tiếp" bị đẩy ra ngoài. */}
+              <span className={cot ? 'sr-only' : 'hidden sm:inline'}>{c.hoiCuongMini}</span>
             </Button>
 
             {hienTai.nextId !== null && (
@@ -783,6 +838,44 @@ export default function BangBuocV2({
             </p>
           )}
         </footer>
+    </>
+  );
+
+  if (cot) {
+    return (
+      <aside
+        ref={panelRef}
+        aria-labelledby={headingId}
+        className="flex min-h-0 min-w-0 flex-col border-l border-ct-border-strong bg-ct-surface text-ct-text"
+      >
+        {ruot}
+      </aside>
+    );
+  }
+
+  return createPortal(
+    /* `cm-duoi-chat` + `right: --cm-ben`: khi panel CuongMini mở (≥1024px) khung bước lùi sang trái và nằm DƯỚI khung
+       chat (globals.css) — vừa đọc bước vừa hỏi được. Biến không có ⇒ 0px, bố cục y như cũ. */
+    <div className="cm-duoi-chat fixed inset-0 z-[200]" style={{ right: 'var(--cm-ben, 0px)' }}>
+      <div
+        aria-hidden="true"
+        onClick={onClose}
+        className={cn(s.manChe, sheetHien && s.manCheMo, 'absolute inset-0 bg-ct-overlay')}
+      />
+
+      <div
+        ref={panelRef}
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby={headingId}
+        style={{ right: 'var(--cm-ben, 0px)' }}
+        className={cn(
+          s.nganBuoc,
+          sheetHien && s.nganBuocMo,
+          'fixed inset-x-0 bottom-0 flex max-h-[92dvh] w-full flex-col rounded-t-ct-xl border-t border-ct-border bg-ct-surface text-ct-text shadow-ct-3 sm:inset-y-0 sm:left-auto sm:right-0 sm:h-full sm:max-h-none sm:max-w-[680px] sm:rounded-none sm:border-l sm:border-t-0',
+        )}
+      >
+        {ruot}
       </div>
     </div>,
     document.body,

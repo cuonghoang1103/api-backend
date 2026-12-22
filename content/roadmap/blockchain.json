@@ -757,7 +757,7 @@
   "body": "**ZK rollup** gom nhiều giao dịch, thực thi ngoài L1, rồi gửi lên L1 kèm một **bằng chứng mật mã (validity proof)** chứng minh toàn bộ lô đã được tính đúng. L1 chỉ cần kiểm tra bằng chứng nhỏ này mà không phải chạy lại từng giao dịch. Khác optimistic rollup, tính đúng đắn được **chứng minh ngay**, không cần đợi ai khiếu nại.\n\n### Zero-knowledge proof là gì\nLà kỹ thuật cho phép một bên (prover) thuyết phục bên kia (verifier) rằng một phát biểu là đúng mà không tiết lộ thông tin thừa. Ví dụ kinh điển: chứng minh bạn biết mật khẩu mà không gửi mật khẩu. Trong rollup, thuộc tính quan trọng nhất thường là **tính gọn (succinctness)**: kiểm tra bằng chứng rẻ hơn rất nhiều so với tự tính lại, còn tính \"không tiết lộ\" có thể dùng hoặc không tuỳ thiết kế.\n\n### SNARK và STARK\n- **SNARK**: bằng chứng rất nhỏ, kiểm tra nhanh; nhiều hệ cần *trusted setup* (bước khởi tạo tham số mà nếu bị lộ bí mật thì có thể làm giả bằng chứng).\n- **STARK**: không cần trusted setup, được cho là chống được máy tính lượng tử, nhưng bằng chứng thường lớn hơn.\n\n### Ý chính\n- Thời gian chốt (finality) về L1 nhanh hơn optimistic rollup vì không có cửa sổ thử thách; thay vào đó là thời gian **sinh bằng chứng**, tốn tính toán nặng.\n- Dữ liệu giao dịch (hoặc phần chênh lệch trạng thái) vẫn được đăng lên L1, nên ai cũng tái dựng được trạng thái.\n- Thách thức: dựng zkEVM tương thích hoàn toàn EVM khó và phức tạp hơn nhiều so với optimistic rollup.\n\n### Lỗi hay gặp\n- Hiểu \"ZK\" luôn đồng nghĩa với \"riêng tư\": phần lớn ZK rollup dùng ZK để nén và kiểm chứng, không phải để giấu giao dịch.\n- Tin tuyệt đối vào bằng chứng mà quên rằng lỗi ở mạch (circuit) hoặc prover vẫn có thể gây hậu quả.\n\n### Tự kiểm tra\n- Vì sao kiểm tra một bằng chứng rẻ hơn thực thi lại cả lô giao dịch?\n- Optimistic rollup và ZK rollup khác nhau ở điểm nào về cách bảo đảm tính đúng?"
  },
  "Các Blockchain phổ biến › Validium": {
-  "body": "**Validium** giống ZK rollup ở chỗ dùng **bằng chứng hợp lệ (validity proof)** để L1 xác nhận kết quả tính toán đúng, nhưng khác ở chỗ **dữ liệu giao dịch không đăng lên L1**. Dữ liệu được lưu ở ngoài chuỗi, thường do một ủy ban hoặc dịch vụ *data availability* giữ.\n\n### Ý chính\n- Vì không phải trả phí lưu dữ liệu trên L1, chi phí rất thấp và thông lượng cao.\n- Bằng chứng bảo đảm *trạng thái mới tính đúng*, nhưng không bảo đảm *bạn có thể lấy được dữ liệu* để chứng minh số dư của mình.\n- Nếu bên giữ dữ liệu ngừng hoạt động hoặc giữ lại dữ liệu, người dùng có thể **không dựng lại được trạng thái** và có nguy cơ không rút được tiền. Đây gọi là rủi ro **data availability**.\n- Vì thế validium nằm giữa rollup (an toàn nhờ dữ liệu trên L1) và sidechain (bảo mật độc lập): tin cậy thêm một bên giữ dữ liệu để đổi lấy phí rẻ.\n\n### Dùng ở đâu\nHợp với ứng dụng cần giao dịch rất nhiều và giá trị mỗi giao dịch nhỏ, ví dụ trò chơi hoặc sàn giao dịch, nơi chấp nhận đánh đổi về giả định tin cậy.\n\n### Lỗi hay gặp\n- Gọi mọi giải pháp dùng ZK là \"ZK rollup\": nếu dữ liệu không lên L1 thì đó là validium (hoặc volition nếu cho người dùng chọn).\n- Bỏ qua câu hỏi \"ai giữ dữ liệu, và có bao nhiêu bên phải đồng ý mới khôi phục được?\"."
+  "body": "**Validium** giống ZK rollup ở chỗ dùng **bằng chứng hợp lệ (validity proof)** để L1 xác nhận kết quả tính toán đúng, nhưng khác ở chỗ **dữ liệu giao dịch không đăng lên L1**. Dữ liệu được lưu ở ngoài chuỗi, thường do một uỷ ban hoặc dịch vụ *data availability* giữ.\n\n### Ý chính\n- Vì không phải trả phí lưu dữ liệu trên L1, chi phí rất thấp và thông lượng cao.\n- Bằng chứng bảo đảm *trạng thái mới tính đúng*, nhưng không bảo đảm *bạn có thể lấy được dữ liệu* để chứng minh số dư của mình.\n- Nếu bên giữ dữ liệu ngừng hoạt động hoặc giữ lại dữ liệu, người dùng có thể **không dựng lại được trạng thái** và có nguy cơ không rút được tiền. Đây gọi là rủi ro **data availability**.\n- Vì thế validium nằm giữa rollup (an toàn nhờ dữ liệu trên L1) và sidechain (bảo mật độc lập): tin cậy thêm một bên giữ dữ liệu để đổi lấy phí rẻ.\n\n### Dùng ở đâu\nHợp với ứng dụng cần giao dịch rất nhiều và giá trị mỗi giao dịch nhỏ, ví dụ trò chơi hoặc sàn giao dịch, nơi chấp nhận đánh đổi về giả định tin cậy.\n\n### Lỗi hay gặp\n- Gọi mọi giải pháp dùng ZK là \"ZK rollup\": nếu dữ liệu không lên L1 thì đó là validium (hoặc volition nếu cho người dùng chọn).\n- Bỏ qua câu hỏi \"ai giữ dữ liệu, và có bao nhiêu bên phải đồng ý mới khôi phục được?\"."
  },
  "Các Blockchain phổ biến › Plasma": {
   "body": "**Plasma** là một khung ý tưởng (đề xuất năm 2017) để dựng các **child chain** gắn vào Ethereum. Child chain xử lý giao dịch riêng, chỉ định kỳ gửi **Merkle root** (mã băm đại diện cho cả khối giao dịch) lên chain mẹ. Nhờ đó chain mẹ không phải lưu từng giao dịch.\n\n### Ý chính\n- Bảo vệ người dùng bằng **exit game**: nếu người vận hành child chain gian lận hoặc ngừng hoạt động, người dùng có thể \"thoát\" về chain mẹ bằng cách nộp bằng chứng (Merkle proof) rằng mình sở hữu tài sản.\n- Khi có thoát gian lận, người khác có thể thử thách bằng **fraud proof** trong một khoảng thời gian.\n- Hạn chế lớn: **data availability**. Vì dữ liệu giao dịch không nằm trên chain mẹ, người dùng phải tự lưu bằng chứng sở hữu, và nếu người vận hành giấu dữ liệu khối thì rất khó thử thách.\n- **Mass exit**: nếu nhiều người cùng thoát một lúc, chain mẹ có thể bị tắc nghẽn.\n- Khó hỗ trợ hợp đồng thông minh tổng quát, nên Plasma hợp với thanh toán đơn giản.\n\n### Vị trí trong lịch sử\nPlasma là bước đệm dẫn tới rollup: rollup khắc phục điểm yếu chính của Plasma bằng cách **đăng dữ liệu giao dịch lên L1**. Hiện nay phần lớn hệ sinh thái chuyển sang hướng rollup.\n\n### Lỗi hay gặp\n- Nhầm Plasma với rollup: khác nhau ở chỗ dữ liệu có lên chain mẹ hay không.\n- Giả định người dùng bình thường luôn kịp theo dõi và thử thách trong thời hạn."
@@ -932,7 +932,10 @@
     "academy": true,
     "ma": "SWP391"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "thuc-hanh"
+  }
  },
  "Smart Contract Frameworks › Bitbucket": {
   "body": "**Bitbucket** là nền tảng lưu kho Git của Atlassian, tích hợp sâu với **Jira** và **Confluence**. Các doanh nghiệp đã dùng bộ công cụ Atlassian thường chọn nó để liên kết commit và PR với ticket công việc.\n\n### Ý chính\n- **Bitbucket Pipelines** chạy CI/CD khai báo trong `bitbucket-pipelines.yml`.\n- Có pull request, branch permission và tích hợp tự động cập nhật trạng thái ticket Jira khi merge.\n- Phù hợp đội làm trong doanh nghiệp, nơi quy trình quản lý công việc đã nằm trên Jira.\n\nVới dự án blockchain, quy tắc không đổi dù dùng nền tảng nào: review bắt buộc, CI chạy test, không đưa khoá riêng vào kho mã."
@@ -1219,7 +1222,7 @@
   "body": "Ethereum chính (L1) bảo mật cao nhưng thông lượng thấp và phí biến động. **Rollup** là giải pháp mở rộng (Layer 2): thực thi giao dịch ngoài L1, rồi đăng dữ liệu và bằng chứng lên L1 để thừa hưởng bảo mật của nó. **ZK rollup** dùng **bằng chứng không tiết lộ tri thức** (zero-knowledge proof, dạng SNARK/STARK) để chứng minh rằng loạt giao dịch được xử lý đúng.\n\n### Ý chính\n- Bộ sắp xếp (sequencer) gom nhiều giao dịch thành một batch; bộ chứng minh (prover) tạo **validity proof**; hợp đồng trên L1 chỉ cần kiểm tra bằng chứng gọn rồi chấp nhận trạng thái mới, không phải chạy lại từng giao dịch.\n- Khác **optimistic rollup**: loại này giả định batch đúng và cho một khoảng thời gian thách thức gian lận; ZK rollup chứng minh tính đúng ngay từ đầu nên rút tiền về L1 thường nhanh hơn.\n- Ví dụ các dự án ZK: zkSync, StarkNet, Polygon zkEVM. Việc tạo proof tốn tính toán, nên có kỹ thuật như proof đệ quy để gộp nhiều proof.\n- Mức độ tương thích EVM khác nhau giữa các dự án.\n\nĐây là mô tả công nghệ; chi tiết thay đổi nhanh nên xem tài liệu hiện hành của từng mạng."
  },
  "Ứng dụng thực tế › DAOs": {
-  "body": "DAO là cách tổ chức mà luật vận hành và quỹ chung được mã hoá thành smart contract, thay vì phụ thuộc vào ban lãnh đạo hay công ty đứng tên. Quyết định đến từ bỏ phiếu của thành viên, kết quả được thực thi tự động bởi hợp đồng.\n\n### Vì sao cần biết\nDAO là thử nghiệm quản trị lớn nhất của web3: giao thức DeFi, quỹ đầu tư cộng đồng và dự án mã nguồn mở dùng nó để chia quyền quyết định nâng cấp, chi tiêu quỹ, đổi tham số.\n\n### Ý chính\n- **Token quản trị** (hoặc NFT) đại diện quyền biểu quyết; có thể là một token một phiếu, có thể ủy quyền (delegation) cho người khác.\n- **Vòng đời đề xuất**: soạn đề xuất, thảo luận (thường off-chain trên diễn đàn), bỏ phiếu (có thể off-chain kiểu Snapshot hoặc on-chain), thực thi qua hợp đồng như Governor; nhiều nơi có **timelock** giữa lúc thông qua và thực thi.\n- **Treasury** thường nằm ở ví multisig hoặc hợp đồng do DAO điều khiển.\n- Khung tham khảo: Governor của OpenZeppelin.\n\n### Hạn chế và rủi ro\n- Quyền lực dồn vào ít ví lớn, tỷ lệ tham gia bỏ phiếu thấp.\n- Tấn công quản trị (mượn token tạm thời để bỏ phiếu) nếu không có snapshot số dư.\n- Lỗi hợp đồng quản trị; vấn đề pháp lý còn khác nhau theo quốc gia.\n\n### Tự kiểm tra\n1. Timelock giải quyết vấn đề gì?\n2. Vì sao cần chụp số dư (snapshot) trước khi bỏ phiếu?"
+  "body": "DAO là cách tổ chức mà luật vận hành và quỹ chung được mã hoá thành smart contract, thay vì phụ thuộc vào ban lãnh đạo hay công ty đứng tên. Quyết định đến từ bỏ phiếu của thành viên, kết quả được thực thi tự động bởi hợp đồng.\n\n### Vì sao cần biết\nDAO là thử nghiệm quản trị lớn nhất của web3: giao thức DeFi, quỹ đầu tư cộng đồng và dự án mã nguồn mở dùng nó để chia quyền quyết định nâng cấp, chi tiêu quỹ, đổi tham số.\n\n### Ý chính\n- **Token quản trị** (hoặc NFT) đại diện quyền biểu quyết; có thể là một token một phiếu, có thể uỷ quyền (delegation) cho người khác.\n- **Vòng đời đề xuất**: soạn đề xuất, thảo luận (thường off-chain trên diễn đàn), bỏ phiếu (có thể off-chain kiểu Snapshot hoặc on-chain), thực thi qua hợp đồng như Governor; nhiều nơi có **timelock** giữa lúc thông qua và thực thi.\n- **Treasury** thường nằm ở ví multisig hoặc hợp đồng do DAO điều khiển.\n- Khung tham khảo: Governor của OpenZeppelin.\n\n### Hạn chế và rủi ro\n- Quyền lực dồn vào ít ví lớn, tỷ lệ tham gia bỏ phiếu thấp.\n- Tấn công quản trị (mượn token tạm thời để bỏ phiếu) nếu không có snapshot số dư.\n- Lỗi hợp đồng quản trị; vấn đề pháp lý còn khác nhau theo quốc gia.\n\n### Tự kiểm tra\n1. Timelock giải quyết vấn đề gì?\n2. Vì sao cần chụp số dư (snapshot) trước khi bỏ phiếu?"
  },
  "Ứng dụng thực tế › NFTs": {
   "body": "NFT là token **không thể thay thế**: mỗi token có định danh riêng nên không đổi ngang được như tiền. Nó ghi trên blockchain *ai là chủ sở hữu* một mục, theo chuẩn **ERC-721** (mỗi hợp đồng nhiều token, mỗi token một `tokenId`) hoặc **ERC-1155** (nhiều loại trong một hợp đồng, cả thay thế được lẫn không).\n\n### Ý chính\n- **Minting**: gọi hàm của hợp đồng để tạo token mới và gán chủ sở hữu; hàm `_safeMint` của OpenZeppelin kiểm tra người nhận có thể nhận NFT.\n- **Metadata**: `tokenURI(tokenId)` trả về địa chỉ JSON (tên, mô tả, ảnh, thuộc tính theo chuẩn thường dùng). Đặt file trên **IPFS** (địa chỉ theo nội dung, khó bị đổi) bền hơn một URL máy chủ riêng; lưu hoàn toàn on-chain thì đắt.\n- **Chuyển nhượng và phê duyệt**: `transferFrom`, `approve`, `setApprovalForAll` cho phép chợ giao dịch thay chủ.\n- **Phí bản quyền (EIP-2981)** chỉ là thông tin gợi ý, chợ có thể không tuân theo.\n\n```solidity\nimport \"@openzeppelin/contracts/token/ERC721/ERC721.sol\";\ncontract Art is ERC721 {\n    uint256 private _next;\n    constructor() ERC721(\"Art\", \"ART\") {}\n    function mint() external { _safeMint(msg.sender, _next++); }\n}\n```\n(Ví dụ tối giản, chưa có kiểm soát quyền mint.)\n\n### Lỗi hay gặp\n- Hàm mint không giới hạn hoặc không kiểm soát quyền.\n- Metadata trỏ tới máy chủ có thể ngừng hoạt động.\n- Cho rằng sở hữu NFT đồng nghĩa với bản quyền nội dung.\n- `setApprovalForAll` cho hợp đồng lạ có thể bị lợi dụng để rút NFT.\n\n### Tự kiểm tra\n1. ERC-721 và ERC-1155 khác nhau ở điểm nào?\n2. Vì sao nên dùng IPFS cho metadata thay vì URL thường?"
@@ -1297,5 +1300,357 @@
     "ma": "DTF201c"
    }
   ]
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Học trên cuongthai.com."
+  }
+ },
+ "📚 Học trên cuongthai.com (theo thứ tự) › Kiểm tra chặng: Học trên cuongthai.com": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 4 — Bitcoin như mạng thanh toán (Payments, Crypto currencies and blockchain)\n- Quiz 6 — Băm & MAC (Cryptography and Applied Cryptography)\n\n### Tự trả lời\n\n1. Vì sao đổi một ký tự trong block cũ lại làm hỏng toàn bộ các block sau nó?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ftp301-payments-crypto-currencies-and-blockchain/learn?lessonSlug=ftp301-quiz-4",
+    "ten": "Quiz 4 — Bitcoin như mạng thanh toán",
+    "nguon": "Payments, Crypto currencies and blockchain · Chapter 4",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "FTP301"
+   },
+   {
+    "href": "/courses/cac301-cryptography-and-applied-cryptography/learn?lessonSlug=cac301-quiz-6",
+    "ten": "Quiz 6 — Băm & MAC",
+    "nguon": "Cryptography and Applied Cryptography · Chapter 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CAC301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "📚 Học trên cuongthai.com (theo thứ tự) › Thực hành chặng: Học trên cuongthai.com"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Học trên cuongthai.com, phần nào cần học lại."
+  }
+ },
+ "Kiến thức Blockchain cơ bản › Thực hành chặng: Kiến thức Blockchain cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Basic Blockchain Operations**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Giới thiệu Blockchain (Blockchain Introduction)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Cấu trúc Blockchain (Blockchain Structure)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến thức Blockchain cơ bản."
+  }
+ },
+ "Kiến thức Blockchain cơ bản › Kiểm tra chặng: Kiến thức Blockchain cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 6 — Blockchain & tài sản số (Digital Transformation in Financial Services)\n- Quiz 7 — Chữ ký & PKI (Cryptography and Applied Cryptography)\n\n### Tự trả lời\n\n1. Giao dịch nằm ở đâu trước khi vào khối?\n2. Vấn đề \"chi tiêu hai lần\" là gì?\n3. Một node nhận khối có chữ ký sai sẽ làm gì?\n4. Vì sao biết địa chỉ không suy ra được khoá riêng?\n5. Vì sao tìm nonce khó nhưng kiểm tra lại dễ?\n6. Nêu ba thứ bạn vẫn phải tin khi dùng một blockchain công khai.\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dtf201c-digital-transformation-in-finance-services/learn?lessonSlug=dtf201c-quiz-6",
+    "ten": "Quiz 6 — Blockchain & tài sản số",
+    "nguon": "Digital Transformation in Financial Services · Chapter 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DTF201c"
+   },
+   {
+    "href": "/courses/cac301-cryptography-and-applied-cryptography/learn?lessonSlug=cac301-quiz-7",
+    "ten": "Quiz 7 — Chữ ký & PKI",
+    "nguon": "Cryptography and Applied Cryptography · Chapter 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CAC301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến thức Blockchain cơ bản › Thực hành chặng: Kiến thức Blockchain cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến thức Blockchain cơ bản, phần nào cần học lại."
+  }
+ },
+ "Kiến thức Blockchain nâng cao › Thực hành chặng: Kiến thức Blockchain nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Cryptography & Mining**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Blockchain Forking & Interoperability**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Cryptocurrencies & Crypto Wallets**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến thức Blockchain nâng cao."
+  }
+ },
+ "Kiến thức Blockchain nâng cao › Kiểm tra chặng: Kiến thức Blockchain nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 5 — Khoá công khai (Cryptography and Applied Cryptography)\n- Quiz 5 — Stablecoin & dòng tiền doanh nghiệp (Payments, Crypto currencies and blockchain)\n\n### Tự trả lời\n\n1. Nếu khoá riêng bị lộ thì khai thác có bảo vệ được tài sản không? Vì sao?\n2. Vì sao soft fork vẫn cần đa số hash power ủng hộ?\n3. Khi mất điện thoại chứa ví, bạn khôi phục bằng gì?\n4. Ba ngân hàng muốn chia sẻ sổ cái quyết toán: nên chọn loại nào và vì sao?\n5. Optimistic và ZK rollup khác nhau ở cách nào chứng minh tính đúng?\n6. EVM equivalence mang lại lợi ích gì cho nhà phát triển?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/cac301-cryptography-and-applied-cryptography/learn?lessonSlug=cac301-quiz-5",
+    "ten": "Quiz 5 — Khoá công khai",
+    "nguon": "Cryptography and Applied Cryptography · Chapter 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "CAC301"
+   },
+   {
+    "href": "/courses/ftp301-payments-crypto-currencies-and-blockchain/learn?lessonSlug=ftp301-quiz-5",
+    "ten": "Quiz 5 — Stablecoin & dòng tiền doanh nghiệp",
+    "nguon": "Payments, Crypto currencies and blockchain · Chapter 5",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "FTP301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến thức Blockchain nâng cao › Thực hành chặng: Kiến thức Blockchain nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến thức Blockchain nâng cao, phần nào cần học lại."
+  }
+ },
+ "Các Blockchain phổ biến › Thực hành chặng: Các Blockchain phổ biến": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Ethereum & EVM-based (Polygon/BNB/Avalanche)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Layer 2 (Optimistic/ZK Rollups)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Ethereum**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Các Blockchain phổ biến."
+  }
+ },
+ "Các Blockchain phổ biến › Kiểm tra chặng: Các Blockchain phổ biến": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 3 — Sổ cái phân tán cho quyết toán (Payments, Crypto currencies and blockchain)\n\n### Tự trả lời\n\n1. Vì sao cùng một mã Solidity có thể chạy trên nhiều chain nhưng với chi phí khác nhau?\n2. Vì sao rút từ optimistic rollup chậm hơn ZK rollup?\n3. Gas dùng để làm gì và vì sao cần có?\n4. Sidechain khác rollup ở chỗ nào về mô hình bảo mật?\n5. Những gì cần kiểm tra khi chuyển một hợp đồng sang chain EVM khác?\n6. Vì sao khai báo trước tài khoản giúp chạy song song?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ftp301-payments-crypto-currencies-and-blockchain/learn?lessonSlug=ftp301-quiz-3",
+    "ten": "Quiz 3 — Sổ cái phân tán cho quyết toán",
+    "nguon": "Payments, Crypto currencies and blockchain · Chapter 3",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "FTP301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Các Blockchain phổ biến › Thực hành chặng: Các Blockchain phổ biến"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Các Blockchain phổ biến, phần nào cần học lại."
+  }
+ },
+ "Smart Contract › Thực hành chặng: Smart Contract": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Solidity**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Smart Contract & Solidity**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Smart Contracts**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Smart Contract."
+  }
+ },
+ "Smart Contract › Kiểm tra chặng: Smart Contract": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 6 — Blockchain & tài sản số (Digital Transformation in Financial Services)\n\n### Tự trả lời\n\n1. Khác biệt giữa `view` và `pure`?\n2. Vì sao contract không tự gọi API bên ngoài được?\n3. Vì sao trạng thái chung nhiều người dùng khó hơn trong mô hình UTXO?\n4. Khác nhau giữa provider và signer?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/dtf201c-digital-transformation-in-finance-services/learn?lessonSlug=dtf201c-quiz-6",
+    "ten": "Quiz 6 — Blockchain & tài sản số",
+    "nguon": "Digital Transformation in Financial Services · Chapter 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "DTF201c"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Smart Contract › Thực hành chặng: Smart Contract"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Smart Contract, phần nào cần học lại."
+  }
+ },
+ "Smart Contract Frameworks › Thực hành chặng: Smart Contract Frameworks": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Hardhat / Foundry**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Unit/Integration Tests & Code Coverage**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Git**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Smart Contract Frameworks."
+  }
+ },
+ "Smart Contract Frameworks › Kiểm tra chặng: Smart Contract Frameworks": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Foundry và Hardhat khác nhau ở ngôn ngữ viết test như thế nào?\n2. Vì sao kiểm thử quan trọng hơn ở smart contract so với ứng dụng web thường?\n3. Vì sao xoá một file chứa khoá riêng trong commit mới vẫn chưa an toàn?\n4. Vì sao nên bật branch protection cho nhánh chính của dự án chứa contract?\n5. Hardhat Network khác mạng thật ở điểm nào?\n6. Fuzz test khác unit test thông thường thế nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Smart Contract Frameworks › Thực hành chặng: Smart Contract Frameworks"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Smart Contract Frameworks, phần nào cần học lại."
+  }
+ },
+ "Bảo mật Smart Contract › Thực hành chặng: Bảo mật Smart Contract": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Common Threat Vectors**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **OpenZeppelin (Audited Contracts)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Unit Tests**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật Smart Contract."
+  }
+ },
+ "Bảo mật Smart Contract › Kiểm tra chặng: Bảo mật Smart Contract": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Mẫu checks-effects-interactions bảo vệ khỏi lỗi nào?\n2. Mock dùng để làm gì trong test contract?\n3. Coverage 95% nhưng thiếu assert thì có ý nghĩa gì?\n4. Vì sao event là nguồn dữ liệu tiện cho việc giám sát?\n5. Phân tích tĩnh khác fuzzing ở điểm nào?\n6. Vì sao `block.timestamp` không phải nguồn ngẫu nhiên an toàn?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật Smart Contract › Thực hành chặng: Bảo mật Smart Contract"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật Smart Contract, phần nào cần học lại."
+  }
+ },
+ "Oracles › Thực hành chặng: Oracles": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Chainlink**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Oracles**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Hybrid Smart Contracts**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Oracles."
+  }
+ },
+ "Oracles › Kiểm tra chặng: Oracles": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao price feed tổng hợp từ nhiều nút an toàn hơn một nguồn?\n2. Phát biểu \"oracle problem\" bằng lời của bạn.\n3. Vì sao smart contract không thể tự gọi một API HTTP?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Oracles › Thực hành chặng: Oracles"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Oracles, phần nào cần học lại."
+  }
+ },
+ "dApps & Client Libraries › Thực hành chặng: dApps & Client Libraries": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: React**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/react",
+    "ten": "Code Lab: React",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng dApps & Client Libraries."
+  }
+ },
+ "dApps & Client Libraries › Kiểm tra chặng: dApps & Client Libraries": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khác biệt giữa gọi hàm view và gửi giao dịch về chi phí và về ví?\n2. Khi nào cần signer, khi nào chỉ cần provider?\n3. Ký thông điệp khác ký giao dịch ở điểm nào?\n4. Kể ba thành phần của một dApp và vai trò từng cái.\n5. Khi nào dùng `FallbackProvider`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "dApps & Client Libraries › Thực hành chặng: dApps & Client Libraries"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng dApps & Client Libraries, phần nào cần học lại."
+  }
+ },
+ "Triển khai & Token Standards › Thực hành chặng: Triển khai & Token Standards": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Deploy Testnet/Mainnet**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Crypto Wallets**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **Maintenance & Upgrades**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Triển khai & Token Standards."
+  }
+ },
+ "Triển khai & Token Standards › Kiểm tra chặng: Triển khai & Token Standards": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Faucet dùng để làm gì?\n2. Khác biệt giữa EOA và contract account?\n3. Vì sao dùng `initialize` thay vì constructor với proxy?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Triển khai & Token Standards › Thực hành chặng: Triển khai & Token Standards"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Triển khai & Token Standards, phần nào cần học lại."
+  }
+ },
+ "Ứng dụng thực tế › Thực hành chặng: Ứng dụng thực tế": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **DeFi (AMM/Lending)**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **DeFi, NFTs & DAOs**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n- **DAOs**: đóng bài đọc, làm lại ví dụ từ đầu, rồi đổi một yêu cầu và làm lần nữa.\n\n**Đạt khi:** làm lại được một ví dụ không nhìn bài, và giải thích được vì sao kết quả đổi khi bạn đổi yêu cầu.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ứng dụng thực tế."
+  }
+ },
+ "Ứng dụng thực tế › Kiểm tra chặng: Ứng dụng thực tế": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 6 — Crypto xuyên biên giới (Payments, Crypto currencies and blockchain)\n\n### Tự trả lời\n\n1. Vì sao khoản vay DeFi thường phải thế chấp vượt giá trị?\n2. AMM định giá token thế nào mà không cần sổ lệnh?\n3. Timelock giải quyết vấn đề gì?\n4. ERC-721 và ERC-1155 khác nhau ở điểm nào?\n5. Vì sao stablecoin hay được dùng cho thanh toán?\n6. Khác biệt giữa bảo hiểm mutual và parametric?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/ftp301-payments-crypto-currencies-and-blockchain/learn?lessonSlug=ftp301-quiz-6",
+    "ten": "Quiz 6 — Crypto xuyên biên giới",
+    "nguon": "Payments, Crypto currencies and blockchain · Chapter 6",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "FTP301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ứng dụng thực tế › Thực hành chặng: Ứng dụng thực tế"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ứng dụng thực tế, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: hợp đồng thông minh có test và soát lỗi": {
+  "body": "**Vì sao cần:** Code trên chuỗi khó sửa sau khi lên. Test và soát là phần chính của nghề.\n\n### Yêu cầu\n\n- Hợp đồng gây quỹ hoặc token đơn giản\n- Test cả ca tấn công\n- Triển khai lên mạng thử\n- Trang giao diện tối giản\n\n### Làm từng bước\n\n1. Viết yêu cầu và bất biến\n2. Cài đặt, test\n3. Thử tấn công reentrancy và quyền\n4. Triển khai testnet\n5. Viết báo cáo soát\n\n**Đạt khi:** mọi bất biến có test, không dùng tiền thật.\n\n> Chỉ dùng mạng thử. Khoá Smart Contracts trên web: sắp có; trong lúc chờ dùng tài liệu Foundry và Solidity ở các bước trước. Đây không phải lời khuyên đầu tư.\n\n*Dự án mẫu trên web: sắp có.*",
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1800,
+   "batBuoc": true,
+   "lamDuoc": "Có hợp đồng thông minh đã test và soát trên mạng thử."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Ai được gọi hàm nào?\n2. Điều gì xảy ra khi lời gọi ngoài thất bại?\n3. Vì sao cần chuỗi khối ở đây?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: hợp đồng thông minh có test và soát lỗi"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

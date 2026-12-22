@@ -1,5 +1,8 @@
 'use client';
 
+import { laChuongDeCuong } from '@/lib/hocNhanh';
+import { tachSo } from '@/lib/roadmapKhoa';
+import { danhSoBai } from '@/lib/soDoHoc';
 import { useEffect, useId, useRef, type RefObject } from 'react';
 import {
   Check,
@@ -209,8 +212,12 @@ export function MucLucHocV2({
 
             const tenChuongGoc = giaiMa(pickLang(section.title, locale));
             const { so, ten } = tachSoChuong(tenChuongGoc);
-            const soHienThi = so ?? idx + 1;
+            const deCuong = laChuongDeCuong(baiChuong);
+            const soHienThi = deCuong ? '–' : so ?? idx + 1;
             const gioChuong = gioPhut(sectionDuration(section), nn);
+            // KH-16: bài quên ghi số lấy số theo vị trí (cùng hàm với sơ đồ khoá) — đủ chắc mới đánh, không thì để nguyên.
+            const soGoc = mo ? baiChuong.map((l) => tachSo(giaiMa(pickLang(l.title, locale))).so) : [];
+            const soBai = mo ? danhSoBai(tenChuongGoc, soGoc) : [];
 
             return (
               <li key={section.id}>
@@ -244,7 +251,7 @@ export function MucLucHocV2({
                           "CHƯƠNG n" màu nhấn + tên đậm, đậm màu; bài: chữ nhỏ hơn, nhạt hơn, thụt vào sau một vạch dọc. */}
                       <span className="flex flex-wrap items-baseline gap-x-2 text-xs">
                         <span className="font-semibold uppercase tracking-[0.08em] text-ct-accent-text">
-                          {nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
+                          {deCuong ? (nn === 'en' ? 'Syllabus' : 'Đề cương') : nn === 'en' ? `Chapter ${soHienThi}` : `Chương ${soHienThi}`}
                         </span>
                         {gioChuong && <span className="tabular-nums text-ct-text-3">{gioChuong}</span>}
                       </span>
@@ -269,7 +276,7 @@ export function MucLucHocV2({
 
                 {mo && baiChuong.length > 0 && (
                   <ol id={panelId} className="relative pb-1 before:absolute before:bottom-2 before:left-[29px] before:top-0 before:w-px before:bg-ct-border-strong before:content-['']">
-                    {baiChuong.map((lesson) => {
+                    {baiChuong.map((lesson, viTriBai) => {
                       const dangMo = currentLessonId === lesson.id;
                       const tenBai = giaiMa(pickLang(lesson.title, locale));
                       const giay = lessonDuration(lesson);
@@ -297,7 +304,7 @@ export function MucLucHocV2({
                                 dangMo ? 'font-semibold text-ct-accent' : 'font-normal text-ct-text-2',
                               )}
                             >
-                              {tenBai}
+                              {soBai[viTriBai] && soBai[viTriBai] !== soGoc[viTriBai] ? `${soBai[viTriBai]} — ${tenBai}` : tenBai}
                             </span>
 
                             {nhanThoiLuong && (

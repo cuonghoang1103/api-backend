@@ -658,6 +658,12 @@
   "body": "Debug cùng AI hiệu quả khi bạn cung cấp **đủ dữ kiện** để nó khoanh vùng đúng chỗ, thay vì nói \"không chạy\". Một báo cáo lỗi tốt cho AI cũng là một báo cáo lỗi tốt cho đồng nghiệp.\n\n### Vì sao cần biết\nLỗi là phần chiếm nhiều thời gian nhất của lập trình. AI mạnh ở việc đọc nhanh nhiều code và đối chiếu thông báo lỗi; nhưng nếu thiếu thông tin nó sẽ đoán, và đoán sai tốn thời gian của bạn.\n\n### Dữ kiện nên đưa\n1. **Hiện tượng**: mong đợi gì, thực tế thấy gì.\n2. **Bước tái hiện** ngắn nhất.\n3. **Thông báo lỗi và stack trace** nguyên văn.\n4. **Log** quanh thời điểm lỗi.\n5. **Môi trường**: phiên bản, hệ điều hành, thay đổi gần đây.\n6. **Đã thử gì** và kết quả.\n\n### Quy trình gợi ý\n- Tái hiện được lỗi trước (tốt nhất bằng một test).\n- Nhờ AI khoanh vùng và nêu **giả thuyết** kèm cách kiểm, chưa vội sửa.\n- Kiểm từng giả thuyết; sửa khi đã có bằng chứng.\n- Chạy lại các test, xem diff để chắc nó không sửa lan sang chỗ khác.\n\n### Ví dụ\n```text\nKhi bấm \"Lưu\" với ô tên trống, trang trắng. Console báo:\nTypeError: Cannot read properties of undefined (reading 'trim') at handleSave (Form.tsx:42)\nTôi vừa đổi schema form hôm qua. Hãy giải thích nguyên nhân khả dĩ và cách kiểm trước khi sửa.\n```\n\n### Lỗi hay gặp\n- Mô tả mơ hồ, không có lỗi gốc.\n- Chấp nhận bản vá che triệu chứng (bọc try/catch nuốt lỗi) thay vì sửa nguyên nhân.\n- Để AI sửa nhiều chỗ cùng lúc nên không biết thay đổi nào có tác dụng.\n\n### Tự kiểm tra\n1. Ba dữ kiện quan trọng nhất khi báo lỗi cho AI?\n2. Vì sao nên nhờ AI nêu giả thuyết trước khi sửa?\n3. Làm sao nhận ra bản vá chỉ che triệu chứng?",
   "lessons": [
    {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-1-quy-trinh",
+    "ten": "1.1 — Vòng lặp: tái hiện, khoanh vùng, giả thuyết, kiểm, sửa, chặn tái phát",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "video"
+   },
+   {
     "href": "/courses/web-foundations/learn?lessonSlug=wf-10-0-slides",
     "ten": "10.0 — Slide bài giảng: tư duy & gỡ lỗi trong 12 slide",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
@@ -675,14 +681,14 @@
   "body": "Thông báo lỗi và stack trace thường chứa phần lớn thông tin AI cần: loại lỗi, file, dòng, chuỗi gọi hàm. Hãy sao chép **nguyên văn**, đừng diễn đạt lại bằng lời.\n\n### Ý chính\n- Dán đủ phần đầu (loại lỗi, thông điệp) và các dòng stack thuộc code của bạn.\n- Nếu stack quá dài, giữ đầu và cuối, giữ mọi dòng nhắc tới file của dự án.\n- Kèm đoạn code quanh dòng bị lỗi và hành động gây ra lỗi.\n- Che các thông tin nhạy cảm (khoá, token, dữ liệu người dùng) trước khi dán.\n- Nếu công cụ chạy lệnh được, để agent tự chạy và đọc lỗi trực tiếp.\n\n### Lỗi hay gặp\nChỉ viết \"bị lỗi 500\"; dán ảnh chụp một phần thông báo; dán log hàng nghìn dòng không lọc.",
   "lessons": [
    {
-    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-2-reading-errors-debugging",
-    "ten": "10.2 — Đọc lỗi & vòng lặp gỡ lỗi",
-    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-4-gia-thuyet",
+    "ten": "1.4 — Giả thuyết, đọc kỹ thông báo lỗi trước, và biết lúc nào nên hỏi",
+    "nguon": "Debugging Methodically · Chương 1",
     "kieu": "video"
    },
    {
-    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-4-keep-learning",
-    "ten": "10.4 — Cách tiếp tục học",
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-2-reading-errors-debugging",
+    "ten": "10.2 — Đọc lỗi & vòng lặp gỡ lỗi",
     "nguon": "Nền tảng Lập trình Web · Chương 10",
     "kieu": "video"
    }
@@ -925,5 +931,566 @@
     "ma": "CSD201"
    }
   ]
+ },
+ "Nền tảng › Thực hành chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 10 — Làm như một nhóm: nhánh, lỗi, review**: Mốc dự án 10/15 — áp kiến thức Chương 10 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Nền tảng Web — Luyện tập**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-10",
+    "ten": "🛠 Mốc dự án 10 — Làm như một nhóm: nhánh, lỗi, review",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/web-foundations-practice",
+    "ten": "Code Lab: Nền tảng Web — Luyện tập",
+    "nguon": "428 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng."
+  }
+ },
+ "Nền tảng › Kiểm tra chặng: Nền tảng": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.6 — Kiểm tra chương 10 (khép khoá) (Nền tảng Lập trình Web)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-10-6-quiz",
+    "ten": "10.6 — Kiểm tra chương 10 (khép khoá)",
+    "nguon": "Nền tảng Lập trình Web · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng › Thực hành chặng: Nền tảng"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng, phần nào cần học lại."
+  }
+ },
+ "Công cụ — Agent terminal (CLI) › Thực hành chặng: Công cụ — Agent terminal": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Claude Code**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **OpenAI Codex**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **Gemini CLI**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Công cụ — Agent terminal."
+  }
+ },
+ "Công cụ — Agent terminal (CLI) › Kiểm tra chặng: Công cụ — Agent terminal": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Agent khác chatbot ở điểm nào?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Công cụ — Agent terminal (CLI) › Thực hành chặng: Công cụ — Agent terminal"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Công cụ — Agent terminal, phần nào cần học lại."
+  }
+ },
+ "Công cụ — AI trong IDE › Thực hành chặng: Công cụ — AI trong IDE": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Cursor**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **GitHub Copilot**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **Windsurf**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Công cụ — AI trong IDE."
+  }
+ },
+ "Công cụ — AI trong IDE › Kiểm tra chặng: Công cụ — AI trong IDE": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Cursor: nó giải quyết việc gì, và khi nào không nên dùng?\n2. GitHub Copilot: nó giải quyết việc gì, và khi nào không nên dùng?\n3. Windsurf: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Công cụ — AI trong IDE › Thực hành chặng: Công cụ — AI trong IDE"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Công cụ — AI trong IDE, phần nào cần học lại."
+  }
+ },
+ "Công cụ — App builder (mô tả → app) › Thực hành chặng: Công cụ — App builder": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Lovable**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **Bolt.new**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n- **v0 by Vercel**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Công cụ — App builder."
+  }
+ },
+ "Công cụ — App builder (mô tả → app) › Kiểm tra chặng: Công cụ — App builder": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Lovable: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Bolt.new: nó giải quyết việc gì, và khi nào không nên dùng?\n3. v0 by Vercel: nó giải quyết việc gì, và khi nào không nên dùng?\n4. Replit Agent: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Công cụ — App builder (mô tả → app) › Thực hành chặng: Công cụ — App builder"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Công cụ — App builder, phần nào cần học lại."
+  }
+ },
+ "Lập kế hoạch trước khi code › Thực hành chặng: Lập kế hoạch trước khi code": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n- **Lập kế hoạch trước khi code**: dùng nó cho một việc thật trong repo của bạn, rồi ghi kết quả trước và sau.\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Lập kế hoạch trước khi code."
+  }
+ },
+ "Lập kế hoạch trước khi code › Kiểm tra chặng: Lập kế hoạch trước khi code": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao nên để AI hỏi lại bạn trước khi lập kế hoạch?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Lập kế hoạch trước khi code › Thực hành chặng: Lập kế hoạch trước khi code"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Lập kế hoạch trước khi code, phần nào cần học lại."
+  }
+ },
+ "Viết prompt hiệu quả › Thực hành chặng: Viết prompt hiệu quả": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **2.5 — Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + Mốc dự án 2**: Bài Lab tổng hợp Chương 2 và Mốc dự án 2: xây Bộ máy Prompt trên Express 5 có phiên bản SHA-256, kho few-shot tĩnh/động đã kiểm toán, định tuyến CoT + Leak Guard, Golden Dataset 3 tầng, Cổng Phát hành CI và Canary A/B kè.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-5-lab",
+    "ten": "2.5 — 🧪 Lab 2: Bộ máy Prompt & Cổng Eval LabFlow + 🛠 Mốc dự án 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Viết prompt hiệu quả."
+  }
+ },
+ "Viết prompt hiệu quả › Kiểm tra chặng: Viết prompt hiệu quả": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 2.6 — Kiểm tra Chương 2 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. Năm yếu tố của một prompt tốt là gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Building AI Apps with LLMs · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Viết prompt hiệu quả › Thực hành chặng: Viết prompt hiệu quả"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Viết prompt hiệu quả, phần nào cần học lại."
+  }
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Thực hành chặng: Ngữ cảnh & bộ nhớ dự án": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.5 — Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + Mốc dự án 1**: Bài Lab tổng hợp Chương 1 và Mốc dự án 1: nâng cấp LabFlow AI Gateway thành lõi chat Express 5 với lịch sử phía server + rolling summary, bảng tham số cố định, adapter hoán đổi SDK/fetch chống SSRF, cầu dao failover 401/.\n- **6.5 — Lab 6: Cổng CostOps & Định tuyến LabFlow + Mốc dự án 6**: Bài Lab tổng hợp Chương 6 và Mốc dự án 6: dựng Cổng Điều hành Chi phí, Rate Limit & Định tuyến Model cho Xưởng Mạng & IoT LabFlow trên Express 5 gồm cổng chặn token UTF-8 trước khi gọi, ngân sách microdollar BigInt đặt c.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-5-lab",
+    "ten": "1.5 — 🧪 Lab 1: Lõi Chat LabFlow chuẩn sản phẩm + 🛠 Mốc dự án 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-5-lab",
+    "ten": "6.5 — 🧪 Lab 6: Cổng CostOps & Định tuyến LabFlow + 🛠 Mốc dự án 6",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Ngữ cảnh & bộ nhớ dự án."
+  }
+ },
+ "Ngữ cảnh & bộ nhớ dự án › Kiểm tra chặng: Ngữ cảnh & bộ nhớ dự án": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Building AI Apps with LLMs)\n- 6.6 — Kiểm tra Chương 6 (Building AI Apps with LLMs)\n\n### Tự trả lời\n\n1. File ngữ cảnh giải quyết vấn đề gì so với việc lặp lại trong prompt?\n2. MCP giải quyết vấn đề gì?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Building AI Apps with LLMs · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/llm-apps/learn?lessonSlug=llm-6-6-quiz",
+    "ten": "6.6 — Kiểm tra Chương 6",
+    "nguon": "Building AI Apps with LLMs · Chương 6",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Ngữ cảnh & bộ nhớ dự án › Thực hành chặng: Ngữ cảnh & bộ nhớ dự án"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Ngữ cảnh & bộ nhớ dự án, phần nào cần học lại."
+  }
+ },
+ "Quy trình làm việc (workflow) › Thực hành chặng: Quy trình làm việc": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 11 — Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân**: Mốc dự án 11 (sau Chương 10): Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-11",
+    "ten": "🛠 Mốc dự án 11 — Cấu trúc để lớn lên: worktree, quyết định bố cục repo, tài nguyên nhị phân",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Quy trình làm việc."
+  }
+ },
+ "Quy trình làm việc (workflow) › Kiểm tra chặng: Quy trình làm việc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 10.4 — Kiểm tra Chương 10 (Git & GitHub)\n\n### Tự trả lời\n\n1. Thế nào là một bước \"đủ nhỏ\"?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-10-4-quiz",
+    "ten": "10.4 — Kiểm tra Chương 10",
+    "nguon": "Git & GitHub · Chương 10",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Quy trình làm việc (workflow) › Thực hành chặng: Quy trình làm việc"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Quy trình làm việc, phần nào cần học lại."
+  }
+ },
+ "Version control với AI › Thực hành chặng: Version control với AI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 5 — Hoàn tác không sợ: UNDO.md cho nhóm, chứng minh bằng một buổi diễn tập**: Mốc dự án 5 (sau Chương 4): Hoàn tác không sợ: UNDO.md cho nhóm, chứng minh bằng một buổi diễn tập — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử**: Mốc dự án 2 (sau Chương 1): Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật**: Mốc dự án 12 (sau Chương 11): Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-5",
+    "ten": "🛠 Mốc dự án 5 — Hoàn tác không sợ: UNDO.md cho nhóm, chứng minh bằng một buổi diễn tập",
+    "nguon": "Git & GitHub · Chương 4",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-2",
+    "ten": "🛠 Mốc dự án 2 — Commit sạch: file ignore bảo vệ bạn, và lời nhắn nguyên tử",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Version control với AI."
+  }
+ },
+ "Version control với AI › Kiểm tra chặng: Version control với AI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra Chương 4 (Git & GitHub)\n- 1.6 — Kiểm tra Chương 1 (Git & GitHub)\n\n### Tự trả lời\n\n1. Vì sao Git đặc biệt quan trọng khi dùng AI?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-4-6-quiz",
+    "ten": "4.6 — Kiểm tra Chương 4",
+    "nguon": "Git & GitHub · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Git & GitHub · Chương 1",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Version control với AI › Thực hành chặng: Version control với AI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Version control với AI, phần nào cần học lại."
+  }
+ },
+ "Kiểm thử (testing) › Thực hành chặng: Kiểm thử": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Lab 10 — Tính năng viết test trước, code cũ được ghim, refactor an toàn: từ 1/8 tới 8/8**: Lab Chương 10, thang chấm 10 điểm, hai việc cùng lúc như trong một nhóm thật: ghim hành vi của hàm báo giá cũ clubFee (không test, đọc đồng hồ thật, bug LF-212 giá cuối tuần theo ngày báo giá, NaN cho toà nhà lạ) bằng te.\n- **Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server**: Lab Chương 7, thang chấm 10 điểm: viết e2e/dang-nhap.spec.js và e2e/dat-phong.spec.js bằng Playwright; script dot-bien-7.mjs cài 8 bug ở chỗ nối mà không unit test nào chạm tới (nhầm vai trò, đăng xuất không xoá phiên, t.\n- **Code Lab: Testing — Luyện viết test, chấm bằng đột biến**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-5-lab-tdd-code-cu",
+    "ten": "Lab 10 — Tính năng viết test trước, code cũ được ghim, refactor an toàn: từ 1/8 tới 8/8",
+    "nguon": "Testing · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-5-lab-e2e",
+    "ten": "Lab 7 — Hành trình đầu-cuối: diệt 8 đột biến trong app, form đăng nhập và server",
+    "nguon": "Testing · Chương 7",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/testing-practice",
+    "ten": "Code Lab: Testing — Luyện viết test, chấm bằng đột biến",
+    "nguon": "55 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiểm thử."
+  }
+ },
+ "Kiểm thử (testing) › Kiểm tra chặng: Kiểm thử": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Kiểm tra Chương 10 — 10 câu tình huống (Testing)\n- Kiểm tra Chương 7 — 10 câu tình huống (Testing)\n\n### Tự trả lời\n\n1. Test đóng hai vai trò nào khi dùng AI?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-6-quiz",
+    "ten": "Kiểm tra Chương 10 — 10 câu tình huống",
+    "nguon": "Testing · Chương 10",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-7-6-quiz",
+    "ten": "Kiểm tra Chương 7 — 10 câu tình huống",
+    "nguon": "Testing · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiểm thử (testing) › Thực hành chặng: Kiểm thử"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiểm thử, phần nào cần học lại."
+  }
+ },
+ "Debug với AI › Thực hành chặng: Debug với AI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **1.5 — Lab: Năm lỗi nhỏ, mỗi lỗi một nhật ký gỡ lỗi**: Năm lỗi JavaScript cài sẵn (phân trang lệch một, sort theo chuỗi, tiền số thực, mảng mặc định dùng chung, tháng đếm từ 0) với bộ test node:test đỏ 5/5 chạy thật; chỉ dùng phương pháp, không debugger; mỗi lỗi một nhật ký.\n- **Mốc dự án 3 — Đọc lịch sử của chính bạn: năm câu hỏi trả lời bằng lệnh**: Mốc dự án 3 (sau Chương 2): Đọc lịch sử của chính bạn: năm câu hỏi trả lời bằng lệnh — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-5-lab",
+    "ten": "1.5 — Lab: Năm lỗi nhỏ, mỗi lỗi một nhật ký gỡ lỗi",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-3",
+    "ten": "🛠 Mốc dự án 3 — Đọc lịch sử của chính bạn: năm câu hỏi trả lời bằng lệnh",
+    "nguon": "Git & GitHub · Chương 2",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Debug với AI."
+  }
+ },
+ "Debug với AI › Kiểm tra chặng: Debug với AI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 1.6 — Kiểm tra Chương 1 (Debugging Methodically)\n- 2.6 — Kiểm tra Chương 2 (Git & GitHub)\n\n### Tự trả lời\n\n1. Ba dữ kiện quan trọng nhất khi báo lỗi cho AI?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/debug-co-phuong-phap/learn?lessonSlug=dbg-1-6-quiz",
+    "ten": "1.6 — Kiểm tra Chương 1",
+    "nguon": "Debugging Methodically · Chương 1",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-2-6-quiz",
+    "ten": "2.6 — Kiểm tra Chương 2",
+    "nguon": "Git & GitHub · Chương 2",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Debug với AI › Thực hành chặng: Debug với AI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Debug với AI, phần nào cần học lại."
+  }
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Thực hành chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **10.5 — Lab chương 10: Rà soát bảo mật trước phát hành + Mốc dự án 10**: Thực hành tổng hợp trọn quy trình Chương 10 trên ứng dụng thử StudyMart (checklist 12 mục, lọc SARIF 2.1.0, rà soát luồng dữ liệu, vá tận gốc, khoá CI bằng node:test và bảo vệ theo R-E-F-T), kèm Mốc dự án 10.\n- **7.5 — Lab 7: Bí mật, Git, Docker/CI & Frontend + Mốc dự án 7**: Thực hành tổng hợp phá, vá và chấm điểm tự động 10/10 cho 4 trụ cột Chương 7 (quản lý .env/Secret Vault/xoay hai pha, quét lịch sử Git & pre-commit, tầng ảnh Docker/BuildKit/che log CI & audit GitHub Actions, biên giới t.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-10-5-lab",
+    "ten": "10.5 — 🧪 Lab chương 10: Rà soát bảo mật trước phát hành + 🛠 Mốc dự án 10",
+    "nguon": "Web Security · Chương 10",
+    "kieu": "lab"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-7-5-lab",
+    "ten": "7.5 — 🧪 Lab 7: Bí mật, Git, Docker/CI & Frontend + 🛠 Mốc dự án 7",
+    "nguon": "Web Security · Chương 7",
+    "kieu": "lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Bảo mật."
+  }
+ },
+ "Bảo mật (đừng tạo rác nguy hiểm) › Kiểm tra chặng: Bảo mật": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 7.6 — Kiểm tra Chương 7 (Web Security)\n\n### Tự trả lời\n\n1. Vì sao ẩn nút trên giao diện không phải là phân quyền?\n2. Năm điều cần soi trong một diff do AI tạo?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-7-6-quiz",
+    "ten": "7.6 — Kiểm tra Chương 7",
+    "nguon": "Web Security · Chương 7",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Bảo mật (đừng tạo rác nguy hiểm) › Thực hành chặng: Bảo mật"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Bảo mật, phần nào cần học lại."
+  }
+ },
+ "Giới hạn & khi nào tự viết › Thực hành chặng: Giới hạn & khi nào tự viết": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\nLab trên web cho chặng này: sắp có. Trong lúc chờ, tự làm một trong các việc sau:\n\n\n\n**Đạt khi:** chỉ ra được thứ đã nhanh hơn hoặc đúng hơn, và một chỗ công cụ làm sai mà bạn bắt được.",
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 45,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới hạn & khi nào tự viết."
+  }
+ },
+ "Giới hạn & khi nào tự viết › Kiểm tra chặng: Giới hạn & khi nào tự viết": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới hạn & khi nào tự viết › Thực hành chặng: Giới hạn & khi nào tự viết"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới hạn & khi nào tự viết, phần nào cần học lại."
+  }
+ },
+ "Tiếp tục học › Thực hành chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 13 — Kiểm thử và tích hợp liên tục**: Mốc dự án 13/15 — áp kiến thức Chương 13 vào đề tài đã đăng ký: yêu cầu, nâng cao, đạt khi, gợi ý theo tầng, ví dụ chạy thật, nộp bài.\n- **Code Lab: Data Structures & Algorithms**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/web-foundations/learn?lessonSlug=wf-moc-13",
+    "ten": "🛠 Mốc dự án 13 — Kiểm thử và tích hợp liên tục",
+    "nguon": "Nền tảng Lập trình Web · Chương 13",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/data-structures-algorithms",
+    "ten": "Code Lab: Data Structures & Algorithms",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Tiếp tục học."
+  }
+ },
+ "Tiếp tục học › Kiểm tra chặng: Tiếp tục học": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Tiếp tục học › Thực hành chặng: Tiếp tục học"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Tiếp tục học, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: một ứng dụng nhỏ xây cùng AI mà bạn giải thích được từng phần": {
+  "body": "**Vì sao cần:** Làm ra nhanh thì dễ, giữ được và giải thích được mới khó.\n\n### Yêu cầu\n\n- Ứng dụng 3 đến 5 màn hình có lưu dữ liệu\n- Yêu cầu và test viết trước\n- Mỗi bước một commit\n- Checklist bảo mật đã chạy\n\n### Làm từng bước\n\n1. Viết yêu cầu một trang\n2. Chia thành 6 đến 10 lượt giao cho AI\n3. Soát diff mỗi lượt, chạy test\n4. Triển khai và nhờ 3 người dùng thử\n\n**Đạt khi:** bạn chỉ vào bất kỳ tệp nào và giải thích được nó làm gì, không có khoá bí mật trong repo.",
+  "lessons": [
+   {
+    "href": "/courses/testing/learn?lessonSlug=tst-10-1-tdd",
+    "ten": "10.1 — TDD trong thực tế: đỏ, xanh, refactor",
+    "nguon": "Testing · Chương 10",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/du-an-mot-minh-5-vai/learn?lessonSlug=dm5-6-5-tu-review-code-ai",
+    "ten": "6.5 — Tự review code như người khác viết: checklist, đọc diff hôm sau & AI review không viết hộ",
+    "nguon": "Solo Team Project: Run a 5-Role Software Project like a Company · Chương 6",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/web-security/learn?lessonSlug=sec-10-1-checklist",
+    "ten": "10.1 — Checklist bảo mật cho ứng dụng Node + Next.js",
+    "nguon": "Web Security · Chương 10",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/roadmap/nguoi-kiem-soat-ai",
+    "ten": "Lộ trình Người kiểm soát AI",
+    "nguon": "Công cụ trên CuongThai",
+    "kieu": "trang"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1200,
+   "batBuoc": true,
+   "lamDuoc": "Xây được một ứng dụng cùng AI mà vẫn làm chủ code."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Đoạn nào AI viết mà bạn phải làm lại?\n2. Bạn đã kiểm quyền truy cập bằng cách nào?\n3. Nếu mai AI ngừng chạy, bạn sửa tiếp được không?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: một ứng dụng nhỏ xây cùng AI mà bạn giải thích được từng phần"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

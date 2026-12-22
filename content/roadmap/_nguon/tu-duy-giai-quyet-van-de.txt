@@ -1,0 +1,298 @@
+@slug tu-duy-giai-quyet-van-de
+@title Tư duy giải quyết vấn đề
+@type skill
+@icon Puzzle
+@color #0f766e
+@mota Lộ trình ngắn để rèn cách nghĩ trước khi viết code: đọc đề, chia nhỏ, ước lượng, truy vết từng dòng, chọn cách giải, gỡ lỗi có phương pháp, đặt câu hỏi và học chủ động. Mỗi bước có một bài tập 15 đến 30 phút làm ngay trên web.
+# 1 · Hiểu bài toán | Hiểu bài toán
+## Đọc đề: đầu vào, đầu ra, ràng buộc | Read the problem precisely | hoc | 20
+vi: Nhiều bài sai không phải vì thuật toán khó mà vì hiểu nhầm đề. Hai phút đọc kỹ tiết kiệm nửa giờ sửa.
+y: Gạch dưới ba thứ: cho cái gì, hỏi cái gì, giới hạn bao nhiêu ;; Viết lại đề bằng một câu của mình ;; Ràng buộc nói cho bạn biết cách nào đủ nhanh
+loi: Vừa đọc xong câu đầu đã gõ code ;; Bỏ qua dòng "nếu không có thì trả về…"
+lam: Mở bài "The first student who scans twice". Chưa code. Viết ra giấy: đầu vào kiểu gì, đầu ra kiểu gì, trường hợp không có ai quét hai lần thì trả gì.
+dat: Ba dòng của bạn khớp với ví dụ trong đề, kể cả ca đặc biệt.
+hoi: Đề cho tối đa bao nhiêu phần tử? ;; Câu nào trong đề dễ hiểu nhầm nhất?
+hoc: dsa:0.2 cl:dsa-interview-practice/lab-check-in-the-first-student-who-scans-twice=Lab_check-in:_sinh_viên_đầu_tiên_quét_hai_lần wf:10.1
+duoc: Viết lại được một đề bài bằng lời mình, đủ đầu vào, đầu ra và ràng buộc.
+nguon: How to Solve It (George Pólya) — tóm tắt => https://en.wikipedia.org/wiki/How_to_Solve_It
+## Làm tay một ví dụ nhỏ | Work a small example by hand | thuc-hanh | 15
+vi: Nếu không làm được bằng tay thì chưa thể bảo máy làm. Ví dụ nhỏ lộ ra quy luật.
+y: Chọn dữ liệu 3 đến 6 phần tử ;; Ghi từng bước tay làm, không nhảy cóc ;; Để ý chỗ bạn "nhìn là thấy": máy không nhìn được, phải nói rõ cách tìm
+loi: Chọn ví dụ quá đẹp nên không lộ ca khó
+lam: Với mảng [3, 1, 4, 1, 5], tìm hai số có tổng bằng 6 bằng tay. Ghi mọi phép so sánh bạn làm.
+dat: Người khác đọc ghi chép và làm lại y hệt trên mảng khác được.
+hoi: Bạn đã so sánh bao nhiêu lần? ;; Có lần nào thừa không?
+hoc: dsa:1.1 trang:/algorithms=Trực_quan_thuật_toán
+duoc: Biến một lời giải "thấy ngay" thành các bước rõ ràng.
+truoc: Đọc đề: đầu vào, đầu ra, ràng buộc
+## Tìm ca biên trước khi code | Find edge cases first | thuc-hanh | 20
+vi: Rỗng, một phần tử, trùng nhau, rất lớn, số âm. Phần lớn lỗi nằm ở đây.
+y: Hỏi năm câu: rỗng? một? trùng? cực lớn? âm hoặc bằng không? ;; Viết ca biên cùng kết quả mong đợi ;; Ca biên thường quyết định cách viết điều kiện
+loi: Chỉ thử đúng ví dụ trong đề
+lam: Mở bài học về phân vùng và giá trị biên. Viết 6 ca biên cho hàm "tính tiền phạt trả sách trễ: miễn phí 3 ngày đầu, sau đó 2.000 đồng một ngày, tối đa 50.000 đồng".
+dat: Có ca ngày thứ 3, thứ 4 và đúng ngày chạm trần, mỗi ca ghi số tiền.
+hoi: Ngày thứ mấy chạm mức tối đa? ;; Trả sớm thì sao?
+hoc: tst:1.4 swt:4.2 swt:4.3
+duoc: Liệt kê được ca biên kèm kết quả mong đợi trước khi viết code.
+truoc: Đọc đề: đầu vào, đầu ra, ràng buộc
+## Hỏi lại cho rõ | Ask clarifying questions | hoc | 20
+vi: Đề bài thật luôn thiếu. Người giỏi hỏi ba câu đúng trước khi bắt tay.
+y: Hỏi bằng ví dụ: "Nếu A thì kết quả là B phải không?" ;; Nêu giả định của mình kèm câu hỏi ;; Ghi lại câu trả lời ở nơi cả nhóm thấy
+loi: Hỏi "làm thế nào ạ?" ;; Đoán rồi làm luôn
+lam: Yêu cầu: "Làm chức năng tìm phòng trống". Viết 5 câu hỏi có kèm phương án trả lời để người kia chỉ cần chọn.
+dat: Mỗi câu trả lời khác nhau dẫn tới code khác nhau.
+hoi: Câu nào nếu đoán sai sẽ phải làm lại nhiều nhất? ;; Bạn hỏi ai?
+hoc: agl:8.2 dm5:4.1 tak:4.2
+duoc: Đặt được câu hỏi làm rõ có kèm giả định.
+nguon: The XY Problem => https://xyproblem.info/
+## Dự án: phiếu phân tích đề của riêng bạn | Project: your problem sheet | du-an | 40
+vi: Một phiếu dùng lại được giúp bạn không quên bước khi căng thẳng, nhất là lúc thi và phỏng vấn.
+y: Phiếu gồm: đề bằng lời mình, vào, ra, ràng buộc, ví dụ tay, ca biên, câu hỏi ;; Vừa một trang giấy ;; Sửa phiếu sau mỗi lần dùng
+loi: Phiếu dài hai trang nên không bao giờ dùng
+lam: Tạo phiếu, dùng nó cho 3 bài Easy liên tiếp. Chỉ điền phiếu, chưa code.
+dat: Ba phiếu điền xong, mỗi phiếu dưới 7 phút, và bạn sửa phiếu ít nhất một lần.
+hoi: Ô nào bạn hay bỏ trống? ;; Ô nào giúp nhiều nhất?
+hoc: dsa:0.2 cl:dsa-interview-practice=Chọn_ba_bài_Easy
+truoc: Làm tay một ví dụ nhỏ;;Tìm ca biên trước khi code;;Hỏi lại cho rõ
+duoc: Có phiếu phân tích đề dùng được cho mọi bài toán.
+du: Bạn không gõ dòng code nào trước khi có ví dụ tay và ít nhất ba ca biên, kể cả khi đang vội.
+# 2 · Chia nhỏ và ước lượng | Chia nhỏ & ước lượng
+## Chia bài toán thành phần nhỏ | Decompose the problem | hoc | 25
+vi: Bài lớn làm người ta đứng hình. Chia tới khi mỗi mảnh làm được trong 15 phút thì hết sợ.
+y: Chia theo dòng chảy: nhận dữ liệu, xử lý, trả kết quả ;; Mỗi mảnh có đầu vào, đầu ra và cách kiểm riêng ;; Làm mảnh rủi ro nhất trước
+loi: Chia theo tệp hoặc theo màn hình thay vì theo việc ;; Mảnh chia ra không kiểm được riêng
+lam: Chia bài "báo cáo tổng thời gian phòng lab được đặt trong ngày, các lượt có thể chồng nhau" thành 4 bước nhỏ, mỗi bước ghi vào và ra.
+dat: Đưa bước 2 cho người khác, họ viết được mà không cần đọc bước 1.
+hoi: Bước nào khó nhất? ;; Bước nào có thể dùng lại ở bài khác?
+hoc: agl:2.2 dsa:6.3 cl:dsa-interview-practice/lab-usage-report-total-minutes-the-room-was-booked=Tổng_số_phút_phòng_lab_được_đặt
+duoc: Cắt được bài toán thành các mảnh có đầu vào, đầu ra và cách kiểm.
+## Viết mã giả | Write pseudocode | thuc-hanh | 20
+vi: Mã giả tách việc nghĩ khỏi việc nhớ cú pháp. Sửa một dòng mã giả rẻ hơn sửa hai mươi dòng code.
+y: Mỗi dòng một ý, dùng tiếng Việt cũng được ;; Đủ rõ để đếm số lần lặp ;; Không viết chi tiết ngôn ngữ
+loi: Viết code thật rồi gọi là mã giả ;; Ghi "xử lý dữ liệu" mà không nói xử lý thế nào
+lam: Viết mã giả 6 đến 10 dòng cho bài tổng số phút phòng lab, rồi mới code và nộp.
+dat: Code cuối cùng khớp mã giả từng dòng, qua máy chấm.
+hoi: Dòng nào trong mã giả lặp nhiều nhất? ;; Bạn có phải thêm dòng nào lúc code không?
+hoc: mad:3.2 cl:dsa-interview-practice/lab-usage-report-total-minutes-the-room-was-booked=Tổng_số_phút_phòng_lab_được_đặt
+truoc: Chia bài toán thành phần nhỏ
+duoc: Viết mã giả đủ rõ để chuyển thẳng thành code.
+## Ước lượng độ lớn và thời gian | Estimate size and time | hoc | 25
+vi: Biết cỡ của bài toán thì loại được cách giải quá chậm trước khi viết.
+y: Hai vòng lặp trên 100.000 phần tử là 10 tỷ bước, quá chậm; một vòng thì ổn ;; Ước lượng thô bằng luỹ thừa của 10 ;; Ước lượng công việc: chia nhỏ, cộng lại, chừa phần cho điều chưa biết
+loi: Tối ưu khi dữ liệu chỉ có 50 dòng ;; Ước lượng một con số duy nhất và coi là lời hứa
+lam: Trường có 20.000 sinh viên, mỗi người quét thẻ 4 lần một ngày, giữ 5 năm. Ước lượng số dòng và dung lượng nếu mỗi dòng 100 byte.
+dat: Bài làm có phép tính từng bước, sai số trong khoảng 2 lần so với tính máy.
+hoi: Con số nào trong bài bạn không chắc nhất? ;; Kết quả đổi thế nào nếu nó gấp đôi?
+hoc: dsa:0.1 sysd:1.1 agl:2.3
+duoc: Ước lượng được cỡ dữ liệu, số bước chạy và thời gian làm.
+## Nhận ra dạng bài quen | Recognise patterns | thuc-hanh | 30
+vi: Người giải nhanh không nghĩ từ đầu, họ nhận ra "bài này giống bài kia".
+y: Cần tìm nhanh theo khoá: bảng băm ;; Dãy đã sắp xếp: hai con trỏ hoặc tìm nhị phân ;; Đoạn liên tiếp dài nhất hoặc ngắn nhất: cửa sổ trượt ;; Quan hệ, đường đi: đồ thị
+loi: Ép mọi bài vào dạng mới học ;; Học tên dạng mà không biết dấu hiệu
+lam: Đọc đề 6 bài bất kỳ trong bộ luyện 1 và 2, không giải. Ghi mỗi bài một dòng: dạng gì, dấu hiệu nào.
+dat: Mở lời giải kiểm tra, đúng ít nhất 4 trên 6.
+hoi: Dấu hiệu nào làm bạn nhầm? ;; Bài nào có hai cách giải?
+hoc: dsa:1.5 dsa:2.1 dsa:2.2
+truoc: Ước lượng độ lớn và thời gian
+duoc: Nhìn đề đoán được dạng bài và nói ra dấu hiệu.
+nguon: NeetCode — Roadmap => https://neetcode.io/roadmap
+## Dự án: giải một bài theo đủ bốn bước | Project: solve one end to end | du-an | 45
+vi: Hiểu, lập kế hoạch, làm, nhìn lại. Làm trọn một lần để thấy từng bước đáng giá thế nào.
+y: Dùng phiếu của chặng 1, rồi chia nhỏ, mã giả, ước lượng, code ;; Bấm giờ từng bước ;; Xong thì viết 3 dòng nhìn lại
+loi: Bỏ bước nhìn lại vì đã qua máy chấm
+lam: Giải bài "tìm giờ trống chung cho nhóm SWP391" theo đủ bốn bước và ghi thời gian mỗi bước.
+dat: Qua máy chấm và có 3 dòng: điều gì tốn thời gian nhất, lần sau đổi gì.
+hoi: Bao nhiêu phần trăm thời gian là gõ code? ;; Có cách nào đơn giản hơn không?
+hoc: dsa:6.3 cl:dsa-interview-practice/swp391-team-find-common-free-slots-for-a-meeting=Tìm_giờ_trống_chung_cho_nhóm
+truoc: Viết mã giả;;Nhận ra dạng bài quen;;Dự án: phiếu phân tích đề của riêng bạn
+duoc: Giải trọn một bài mức trung bình theo quy trình, có số đo thời gian.
+du: Trước mỗi bài bạn nói được: chia thành mấy phần, phần nào khó, dữ liệu cỡ này thì cách nào kịp.
+# 3 · Truy vết và giải thuật nền | Truy vết & giải thuật
+## Truy vết từng dòng bằng bảng | Trace code line by line | thuc-hanh | 20
+vi: Đọc code và đoán đúng giá trị biến là kỹ năng gốc của gỡ lỗi. Đề thi PRF192 và phỏng vấn đều kiểm phần này.
+y: Mỗi biến một cột, mỗi dòng chạy một hàng ;; Ghi giá trị sau khi dòng đó chạy ;; Với hàm gọi hàm, vẽ khung riêng cho mỗi lần gọi
+loi: Ghi giá trị mình muốn thay vì giá trị thật ;; Bỏ qua lần kiểm tra điều kiện cuối cùng
+lam: Lấy một vòng lặp có if và biến đếm trong bài học về vòng lặp. Truy vết 5 lượt trên giấy rồi chạy thật bằng debugger để so.
+dat: Bảng của bạn khớp debugger ở mọi hàng.
+hoi: Lệch ở hàng nào, vì sao? ;; Biến nào đổi giá trị hai lần trong một lượt?
+hoc: wf:4.2 dbg:3.3 cl:pro192-practice/reference-or-copy-fix-the-aliasing-bug=Tham_chiếu_hay_bản_sao?
+duoc: Đoán đúng giá trị biến sau từng dòng mà không chạy.
+nguon: Python Tutor — xem code chạy từng bước => https://pythontutor.com/
+## Bất biến của vòng lặp | Loop invariants | hoc | 25
+vi: Câu "sau mỗi lượt, điều gì luôn đúng?" giúp viết vòng lặp đúng ngay lần đầu.
+y: Bất biến đúng trước vòng lặp, giữ sau mỗi lượt, và khi dừng thì cho ra đáp án ;; Với tìm lớn nhất: "max là lớn nhất trong phần đã xem" ;; Với tìm nhị phân: "đáp án nếu có thì nằm trong đoạn [trái, phải]"
+loi: Khởi tạo max bằng 0 khi dữ liệu có số âm
+lam: Viết câu bất biến cho tìm nhị phân "vị trí đầu tiên lớn hơn hoặc bằng x", rồi code theo đúng câu đó.
+dat: Qua máy chấm và giải thích được vì sao vòng lặp chắc chắn dừng.
+hoi: Đoạn tìm kiếm luôn nhỏ đi ở dòng nào? ;; Bất biến đúng lúc bắt đầu vì sao?
+hoc: dsa:4.1 cl:dsa-interview-practice/exam-results-how-many-students-reached-at-least-x=Bao_nhiêu_sinh_viên_đạt_từ_x_điểm
+truoc: Truy vết từng dòng bằng bảng
+duoc: Viết vòng lặp có lý do đúng, không thử cộng trừ một cho tới khi chạy.
+## Duyệt hết trước, tối ưu sau | Brute force first | thuc-hanh | 25
+vi: Cách chậm mà đúng cho bạn điểm tựa: để hiểu bài và để kiểm cách nhanh.
+y: Viết cách duyệt hết, chạy đúng với dữ liệu nhỏ ;; Tìm chỗ lặp lại công việc ;; Dùng cách chậm làm trọng tài cho cách nhanh
+loi: Kẹt 40 phút vì muốn nghĩ ra cách nhanh ngay
+lam: Giải bài "cặp món vừa khít voucher" bằng hai vòng lặp, rồi bằng bảng băm. Sinh 200 bộ dữ liệu ngẫu nhiên nhỏ và so hai kết quả.
+dat: 200 trên 200 khớp nhau, cách nhanh qua máy chấm.
+hoi: Cách chậm lặp lại việc gì? ;; Bộ dữ liệu nào làm lộ lỗi đầu tiên?
+hoc: dsa:1.1 cl:dsa-interview-practice/voucher-pairs-how-many-item-pairs-hit-the-exact-total=Cặp_món_vừa_khít_voucher
+truoc: Bất biến của vòng lặp
+duoc: Đi từ cách đúng mà chậm tới cách nhanh, có cách tự kiểm.
+## Đệ quy: tin vào lời gọi con | Recursion without fear | hoc | 30
+vi: Cây thư mục, bình luận lồng nhau, sơ đồ tổ chức đều là đệ quy. Nghĩ đúng cách thì ngắn gọn.
+y: Hỏi: ca nhỏ nhất trả gì? ca lớn dùng kết quả ca nhỏ thế nào? ;; Tin rằng lời gọi con trả đúng, chỉ lo ghép ;; Mỗi lần gọi phải nhỏ đi
+loi: Quên ca dừng ;; Cố lần theo mọi tầng gọi trong đầu
+lam: Giải bài "thay mỗi phòng ban bằng tổng số người của nó và các phòng con".
+dat: Hàm dưới 12 dòng, qua máy chấm, và bạn nói được "hàm trả gì cho cha".
+hoi: Ca dừng của bạn là gì? ;; Điều gì xảy ra nếu cây sâu 100.000 tầng?
+hoc: dsa:5.2 mad:5.5 cl:dsa-interview-practice/department-headcount-replace-every-node-by-its-subtree-total=Đếm_người_từng_phòng_ban
+truoc: Truy vết từng dòng bằng bảng
+duoc: Viết được hàm đệ quy và nói rõ nó trả gì.
+## Kiểm chứng lời giải của mình | Check your own answer | kiem-tra | 25
+vi: Tự kiểm trước khi nói "xong" là thói quen phân biệt người đi làm được.
+y: Đọc lại code như đọc của người khác ;; Chạy tay một ca biên ;; Hỏi: làm sao để code này sai?
+loi: Bấm nộp để máy tìm lỗi hộ
+lam: Làm bài quiz của mục tự test, rồi lấy một lời giải cũ của bạn và tìm một ca làm nó sai trong 10 phút.
+dat: Quiz đạt từ 8 trên 10; ghi lại ca đã tìm hoặc lý do không tìm được.
+hoi: Ca nào làm code bạn sai? ;; Bạn hay sai kiểu nào nhất?
+hoc: dsa:10.3 dsa:10.5 dsa:1.6
+truoc: Duyệt hết trước, tối ưu sau
+duoc: Tự tìm lỗi trong lời giải trước khi nộp.
+## Dự án: sổ mười bài đã hiểu | Project: ten problems you own | du-an | 90
+vi: Mười bài hiểu tới gốc có ích hơn một trăm bài đã qua máy chấm.
+y: Mỗi bài một trang: dạng, dấu hiệu, ý chính, lỗi mình mắc ;; Không chép code ;; Ôn lại sau 1 ngày, 1 tuần
+loi: Chép lời giải đẹp mà không ghi mình đã sai gì
+lam: Chọn 10 bài đã làm, viết mỗi bài 5 dòng. Một tuần sau làm lại 3 bài bất kỳ không nhìn sổ.
+dat: Ba bài làm lại đều qua trong thời gian ngắn hơn lần đầu.
+hoi: Dạng nào xuất hiện nhiều nhất trong sổ? ;; Dạng nào còn thiếu?
+hoc: dsa:11.1 trang:/code-lab/phong-van=Bài_mỗi_ngày
+truoc: Kiểm chứng lời giải của mình;;Đệ quy: tin vào lời gọi con
+duoc: Có sổ mười dạng bài của riêng mình và giải lại được khi cần.
+du: Bạn giải thích được vì sao code của mình đúng, không chỉ vì máy chấm xanh.
+# 4 · Gỡ lỗi như làm khoa học | Gỡ lỗi khoa học
+## Tái hiện lỗi | Reproduce it | thuc-hanh | 25
+vi: Lỗi không tái hiện được thì không biết đã sửa hay chưa.
+y: Ghi đúng các bước, dữ liệu, môi trường ;; Thu nhỏ tới bản ngắn nhất vẫn lỗi ;; Biến nó thành một test
+loi: Sửa theo cảm giác rồi nhờ người báo lỗi thử lại
+lam: Mở lab "Năm lỗi nhỏ". Với lỗi đầu tiên, viết các bước tái hiện và rút gọn dữ liệu xuống mức nhỏ nhất.
+dat: Người khác làm theo ghi chép thấy đúng lỗi đó trong 2 phút.
+hoi: Bỏ dữ liệu nào thì lỗi biến mất? ;; Lỗi xảy ra mọi lần hay thỉnh thoảng?
+hoc: dbg:1.2 dbg:1.5
+duoc: Tái hiện được lỗi bằng các bước ngắn nhất.
+nguon: *Stack Overflow — Minimal, Reproducible Example => https://stackoverflow.com/help/minimal-reproducible-example
+## Giả thuyết và phép thử | Hypothesis and test | hoc | 25
+vi: Gỡ lỗi là đoán có kiểm chứng. Mỗi lần thử phải loại được một nửa khả năng.
+y: Viết giả thuyết thành câu có thể sai ;; Chọn phép thử phân biệt được đúng và sai ;; Đổi một thứ mỗi lần, ghi kết quả
+loi: Thêm log khắp nơi mà không biết đang tìm gì ;; Sửa ba thứ rồi mừng vì hết lỗi
+lam: Với một lỗi trong lab, viết 3 giả thuyết, xếp theo khả năng, và phép thử cho mỗi cái.
+dat: Nhật ký có ít nhất một giả thuyết bị bác bỏ bằng bằng chứng.
+hoi: Phép thử nào rẻ nhất? ;; Kết quả nào làm bạn đổi ý?
+hoc: dbg:1.1 dbg:1.4
+truoc: Tái hiện lỗi
+duoc: Gỡ lỗi bằng giả thuyết và bằng chứng, có nhật ký.
+## Chia đôi để khoanh vùng | Bisect the search space | thuc-hanh | 25
+vi: Một nghìn dòng chỉ cần khoảng mười lần chia đôi. Cùng ý tưởng với tìm nhị phân.
+y: Chia theo tầng: giao diện, mạng, máy chủ, dữ liệu ;; Chia theo code: giữa hàm dữ liệu còn đúng không ;; Chia theo lịch sử: git bisect tìm ra commit gây lỗi
+loi: Đọc code từ dòng đầu tới dòng cuối
+lam: Làm phần git bisect: tìm commit gây lỗi trong kho mẫu của bài học.
+dat: Chỉ ra đúng commit, số lần thử không quá log2 của số commit cộng một.
+hoi: 200 commit cần tối đa mấy lần thử? ;; Khi nào bisect không dùng được?
+hoc: dbg:1.3 dbg:9.1 git:2.4
+truoc: Giả thuyết và phép thử
+duoc: Khoanh được vùng lỗi bằng cách chia đôi.
+nguon: *Git — git-bisect => https://git-scm.com/docs/git-bisect
+## Dùng debugger thay vì in lung tung | Use a real debugger | thuc-hanh | 30
+vi: Dừng đúng chỗ và nhìn mọi biến nhanh hơn thêm hai mươi dòng in.
+y: Đặt điểm dừng trước chỗ nghi ;; Step over, into, out và xem ngăn xếp gọi ;; Điểm dừng có điều kiện cho lỗi ở lượt thứ một nghìn
+loi: Bấm step hàng trăm lần thay vì đặt điều kiện
+lam: Làm một trong bốn lỗi của lab debugger, không được dùng lệnh in.
+dat: Tìm ra lỗi chỉ bằng debugger và ghi biến nào sai ở dòng nào.
+hoi: Step over khác step into thế nào? ;; Bạn đặt điều kiện gì?
+hoc: dbg:3.2 dbg:3.6 dbg:4.2
+truoc: Giả thuyết và phép thử
+duoc: Dùng debugger để thấy đúng thời điểm dữ liệu sai.
+nguon: *VS Code — Debugging => https://code.visualstudio.com/docs/debugtest/debugging
+## Tìm nguyên nhân gốc và viết lại | Root cause and write-up | hoc | 25
+vi: Sửa triệu chứng thì lỗi quay lại. Hỏi "vì sao" vài lần để tới chỗ đáng sửa.
+y: Năm lần hỏi vì sao, dừng ở chỗ mình thay đổi được ;; Tìm chỗ khác có cùng lỗi ;; Thêm test để nó không quay lại
+loi: Kết luận "do người dùng nhập sai"
+lam: Làm bài Code Lab "5 whys" về sự cố 502 kéo dài bảy phút của chính web này.
+dat: Chuỗi nguyên nhân dừng ở một thay đổi quy trình cụ thể, qua máy chấm.
+hoi: Nguyên nhân gốc và nguyên nhân trực tiếp khác nhau thế nào? ;; Biện pháp nào giúp phát hiện sớm hơn?
+hoc: dbg:11.2 dbg:11.3 cl:ky-nang-practice/post-mortem-2-5-whys-of-the-502-that-lasted-seven-minutes=5_Whys_của_sự_cố_502
+truoc: Chia đôi để khoanh vùng
+duoc: Tìm được nguyên nhân gốc và viết lại để người khác tránh.
+nguon: *Google SRE — Postmortem culture => https://sre.google/sre-book/postmortem-culture/
+## Dự án: nhật ký ba lỗi thật | Project: a three-bug journal | du-an | 90
+vi: Nhật ký lỗi là thứ kể được khi phỏng vấn và là bằng chứng bạn làm có phương pháp.
+y: Lấy lỗi thật trong đồ án hoặc lab ;; Mỗi lỗi: triệu chứng, tái hiện, giả thuyết, nguyên nhân, cách sửa, test ;; Ghi thời gian từng phần
+loi: Chỉ ghi cách sửa cuối cùng
+lam: Gỡ 3 lỗi theo đúng quy trình và viết nhật ký, mỗi lỗi không quá nửa trang.
+dat: Bạn khác đọc nhật ký và giải thích lại được nguyên nhân của cả ba lỗi.
+hoi: Phần nào tốn thời gian nhất? ;; Lỗi nào đáng lẽ test đã bắt được?
+hoc: dbg:12.2 cl:ky-nang-practice/post-mortem-4-blameless-summaries-and-impact-statements=Viết_tóm_tắt_sự_cố
+truoc: Dùng debugger thay vì in lung tung;;Tìm nguyên nhân gốc và viết lại
+duoc: Có nhật ký ba lỗi làm bằng chứng cho cách gỡ lỗi của mình.
+du: Khi gặp lỗi, phản xạ đầu tiên là tái hiện và viết giả thuyết, không phải sửa thử.
+# 5 · Hỏi, ghi chép và học chủ động | Hỏi, ghi & tự học
+## Đặt câu hỏi để được trả lời | Ask questions that get answers | thuc-hanh | 20
+vi: Câu hỏi tốt thường tự lộ ra đáp án khi bạn viết nó.
+y: Mục tiêu, đã thử gì, kết quả thật, mong đợi gì, câu hỏi cụ thể ;; Kèm code ngắn chạy được và nguyên văn lỗi ;; Hỏi về vấn đề gốc, không hỏi về cách chữa cháy mình đang thử
+loi: "Code em lỗi, cứu em" kèm ảnh chụp màn hình mờ
+lam: Viết lại một câu hỏi bạn từng gửi theo mẫu trên. Đọc lại sau 10 phút.
+dat: Người đọc không cần hỏi thêm câu nào để bắt đầu giúp.
+hoi: Bạn có tự tìm ra đáp án khi viết không? ;; Vấn đề gốc của bạn là gì?
+hoc: agl:8.2 dbg:2.5 cl:ky-nang-practice/writing-2-measurable-vague-opinion-or-blame=Câu_đo_được_hay_mơ_hồ?
+duoc: Viết được câu hỏi kỹ thuật mà người bận cũng muốn trả lời.
+nguon: *Stack Overflow — How do I ask a good question? => https://stackoverflow.com/help/how-to-ask
+## Ghi chép để dùng lại | Notes you will reuse | thuc-hanh | 20
+vi: Ghi chép tốt trả lời cho bạn của ba tháng sau, không phải chép lại slide.
+y: Viết bằng lời mình, kèm một ví dụ ;; Tiêu đề là câu hỏi, nội dung là câu trả lời ;; Ghi cả điều đã hiểu sai
+loi: Tô màu cả trang ;; Chụp ảnh slide rồi không mở lại
+lam: Lấy một khái niệm vừa học (ví dụ bất biến vòng lặp), viết ghi chú 8 dòng dạng hỏi đáp và một ví dụ của riêng bạn.
+dat: Một tuần sau đọc lại 30 giây là nhớ, không cần mở bài học.
+hoi: Tiêu đề ghi chú có phải là câu hỏi không? ;; Ví dụ có khác ví dụ trong bài không?
+hoc: wf:0.4 trang:/projects/labflow-ai=Xem_cách_ghi_quyết_định_của_LabFlow
+duoc: Có cách ghi chép tìm lại được và đọc lại hiểu ngay.
+nguon: *Cornell — Note taking system => https://lsc.cornell.edu/how-to-study/taking-notes/cornell-note-taking-system/
+## Tự nhớ lại và giải thích lại | Recall and explain | kiem-tra | 20
+vi: Đọc hiểu và nói lại được cách nhau rất xa. Giải thích cho người khác lộ ra chỗ hổng.
+y: Gấp tài liệu, viết lại từ trí nhớ ;; Giải thích như cho bạn năm nhất, không dùng từ khó ;; Chỗ nào ấp úng là chỗ cần học lại
+loi: Đọc lại lần thứ ba và tưởng đã thuộc
+lam: Làm một quiz trong khoá đang học mà không mở bài. Chọn câu sai, giải thích lại bằng lời trong 60 giây và ghi âm.
+dat: Bản ghi âm không dùng thuật ngữ chưa giải thích, làm lại quiz đúng hết.
+hoi: Từ nào bạn không giải thích được? ;; Khi nào ôn lại lần tới?
+hoc: dbg:1.6 dsa:0.3 wf:10.4
+duoc: Tự kiểm được mình đã hiểu tới đâu.
+nguon: The Learning Scientists — Retrieval practice => https://www.learningscientists.org/blog/2016/6/23-1
+truoc: Ghi chép để dùng lại
+## Dùng AI để nghĩ sâu hơn, không nghĩ hộ | Use AI to think, not instead of thinking | hoc | 20
+vi: AI cho đáp án ngay thì bạn mất phần luyện quan trọng nhất. Hỏi nó như hỏi người hướng dẫn.
+y: Tự làm 20 phút trước khi hỏi ;; Hỏi gợi ý hoặc nhờ tìm chỗ sai, không hỏi đáp án ;; Kiểm lại mọi khẳng định bằng cách chạy thử
+loi: Dán đề vào rồi chép đáp án ;; Tin câu trả lời nghe trôi chảy
+lam: Lấy một bài đang kẹt. Nhờ AI chỉ hỏi ngược bạn 5 câu để dẫn tới lời giải, cấm đưa code.
+dat: Bạn tự viết ra lời giải và chỉ được câu hỏi nào đã mở nút.
+hoi: AI nói sai ở đâu? ;; Lần sau bạn tự hỏi mình câu gì?
+hoc: ide:2.6 trang:/roadmap/nguoi-kiem-soat-ai=Lộ_trình_Người_kiểm_soát_AI
+duoc: Dùng AI làm người hỏi ngược thay vì máy trả đáp án.
+## Nhịp luyện ba mươi phút mỗi ngày | A 30-minute daily loop | thuc-hanh | 30
+vi: Tư duy lên nhờ đều đặn. Ba mươi phút mỗi ngày trong tám tuần đáng tin hơn một cuối tuần cày.
+y: 5 phút nhớ lại hôm qua, 20 phút một bài mới, 5 phút ghi lại ;; Đánh dấu ngày đã làm ;; Lỡ một ngày thì làm lại ngay hôm sau, không bù gấp đôi
+loi: Đặt mục tiêu hai giờ mỗi ngày rồi bỏ sau một tuần
+lam: Đặt lịch 7 ngày tới, chọn sẵn 7 bài: 3 bài giải thuật, 2 bài truy vết hoặc gỡ lỗi, 2 bài viết hoặc giải thích.
+dat: Sau 7 ngày làm được từ 5 buổi trở lên, mỗi buổi có một dòng ghi lại.
+hoi: Giờ nào trong ngày bạn dễ giữ nhất? ;; Điều gì khiến bạn bỏ buổi?
+hoc: trang:/code-lab/phong-van=Bài_code_mỗi_ngày dsa:11.1
+truoc: Tự nhớ lại và giải thích lại
+duoc: Có nhịp luyện hằng ngày giữ được trên một tuần.
+## Dự án cuối: giải một vấn đề thật quanh bạn | Final project: a real problem | du-an | 180
+vi: Vấn đề thật không có đáp án sẵn. Đây là lúc ghép mọi kỹ năng của lộ trình.
+y: Chọn việc nhỏ đang làm phiền bạn hoặc bạn cùng lớp ;; Hỏi, chia nhỏ, ước lượng, làm bản đơn giản nhất, kiểm chứng ;; Viết lại quá trình, kể cả chỗ sai
+loi: Chọn vấn đề quá to ;; Làm công cụ mà không ai cần
+lam: Ví dụ: gộp lịch thi của nhóm, nhắc hạn nộp bài, thống kê chi tiêu từ tệp CSV. Làm bản chạy được bằng ngôn ngữ bạn biết.
+dat: Ít nhất một người khác dùng nó, và bạn có một trang kể: vấn đề, cách chia, chỗ sai, kết quả.
+hoi: Bạn đã bỏ phần nào để làm kịp? ;; Người dùng thử nói gì?
+hoc: dsa:dsa-du-an-cuoi-khoa dbg:12.1 agl:5.1
+truoc: Dự án: giải một bài theo đủ bốn bước;;Dự án: nhật ký ba lỗi thật;;Đặt câu hỏi để được trả lời
+duoc: Tự giải một vấn đề thật từ lúc mơ hồ tới lúc có người dùng.
+du: Gặp bài toán lạ, bạn biết bước đầu tiên phải làm gì và không cần ai đưa đáp án.

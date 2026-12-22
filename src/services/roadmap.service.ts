@@ -10,9 +10,10 @@ import { NotFoundError } from '../middleware/errorHandler.js';
 import { ROADMAP_SEED } from './roadmap.seed.js';
 import { docNoiDung, khoaBuoc, type BaiHocLienKet } from './roadmap.noiDung.js';
 import { demBuoc, LUAT_LO_TRINH, nhomLoTrinh, quyXong } from './roadmap.nhom.js';
-import { docHinh, docSoDo, soDoCacBuoc, tenNganChang, toanCanh, tongPhut, type BuocVao, type NhomLoTrinhId, type SoDoBuocDto } from './roadmap.soDo.js';
+import { baiDocEn, baiEn, buocEn, docEn, taiNguyenEn } from './roadmap.en.js';
+import { docHinh, docSoDo, soDoCacBuoc, tenNganChang, TOAN_CANH, toanCanh, tongPhut, type BuocVao, type NhomLoTrinhId, type SoDoBuocDto } from './roadmap.soDo.js';
 
-export interface ResourceItem { type: string; title: string; url: string; premium?: boolean; }
+export interface ResourceItem { type: string; title: string; titleEn?: string; url: string; premium?: boolean; }
 export interface RoadmapNodeDto extends SoDoBuocDto {
   id: number; stage: number; stageLabel: string; order: number; side: string; kind: string;
   title: string; subtitle: string | null; icon: string | null; description: string | null;
@@ -21,13 +22,15 @@ export interface RoadmapNodeDto extends SoDoBuocDto {
   lessons: BaiHocLienKet[] | null;
   /** Có bài đọc tự đủ không — bài đọc tải riêng khi mở bước (GET /:slug/nodes/:id). */
   hasBody: boolean;
+  /** Bản tiếng Anh (content/roadmap/_en) — null khi chưa dịch. */
+  titleEn: string | null; descriptionEn: string | null; lamDuocEn: string | null;
   /** Nhóm "chọn MỘT": các bước cùng khoá này tính chung 1 bước, xong một là xong nhóm. */
   nhomChon: string | null;
 }
-export interface RoadmapNodeBodyDto { id: number; body: string | null; lessons: BaiHocLienKet[] | null; resources: ResourceItem[] | null; }
-export interface RoadmapStageDto { stage: number; stageLabel: string; /** Tên ngắn (≤ 28 ký tự) cho sơ đồ. */ tenNgan: string; nodes: RoadmapNodeDto[]; }
+export interface RoadmapNodeBodyDto { id: number; body: string | null; /** Bài đọc tiếng Anh; null = chưa dịch. */ bodyEn: string | null; lessons: BaiHocLienKet[] | null; resources: ResourceItem[] | null; }
+export interface RoadmapStageDto { stage: number; stageLabel: string; /** Tên ngắn (≤ 28 ký tự) cho sơ đồ. */ tenNgan: string; stageLabelEn: string | null; tenNganEn: string | null; nodes: RoadmapNodeDto[]; }
 export interface RoadmapListItem {
-  slug: string; title: string; type: string; description: string | null;
+  slug: string; title: string; type: string; description: string | null; titleEn: string | null; descriptionEn: string | null;
   icon: string | null; color: string | null; nodeCount: number;
   /** Số chặng · số bước có chỗ học ngay trên web · số bước có bài đọc tự đủ. */
   stageCount: number; linkedCount: number; bodyCount: number;
@@ -39,7 +42,8 @@ export interface RoadmapListItem {
   bia?: unknown;
 }
 export interface RoadmapDetailDto {
-  slug: string; title: string; type: string; description: string | null; icon: string | null; color: string | null;
+  slug: string; title: string; type: string; description: string | null; titleEn: string | null; descriptionEn: string | null;
+  icon: string | null; color: string | null;
   stages: RoadmapStageDto[]; doneNodeIds: number[]; total: number;
 }
 
@@ -47,12 +51,12 @@ function nodeDto(n: {
   id: number; stage: number; stageLabel: string; order: number; side: string; kind: string;
   title: string; subtitle: string | null; icon: string | null; description: string | null;
   linkType: string | null; linkRef: string | null; resources: unknown; lessons: unknown; hasBody: boolean; nhomChon: string | null;
-}, sd: SoDoBuocDto): RoadmapNodeDto {
+}, sd: SoDoBuocDto, en: ReturnType<typeof docEn>): RoadmapNodeDto {
   return { id: n.id, stage: n.stage, stageLabel: n.stageLabel, order: n.order, side: n.side, kind: n.kind,
     title: n.title, subtitle: n.subtitle, icon: n.icon, description: n.description, linkType: n.linkType, linkRef: n.linkRef,
-    resources: Array.isArray(n.resources) ? (n.resources as ResourceItem[]) : null,
-    lessons: Array.isArray(n.lessons) && n.lessons.length ? (n.lessons as BaiHocLienKet[]) : null,
-    hasBody: n.hasBody, nhomChon: n.nhomChon, ...sd };
+    resources: taiNguyenEn(Array.isArray(n.resources) ? (n.resources as ResourceItem[]) : null),
+    lessons: baiEn(Array.isArray(n.lessons) && n.lessons.length ? (n.lessons as BaiHocLienKet[]) : null),
+    hasBody: n.hasBody, nhomChon: n.nhomChon, ...sd, ...buocEn(en, n.stageLabel, n.title, sd.lamDuoc) };
 }
 
 /** Gộp danh sách của bước giữ lại với các bước trùng, bỏ mục lặp. */
@@ -137,11 +141,14 @@ export async function listRoadmaps(userId?: number): Promise<{ role: RoadmapList
     return tongPhut(vao, soDoCacBuoc(vao, docSoDo(r.slug)));
   };
   const coThat = new Set(rows.map((r) => r.slug));
+  // Thứ tự trong nhóm = thứ tự khai ở TOAN_CANH (nên học trước đứng trước); lộ trình chưa khai xếp cuối theo sortOrder.
+  const thuTu = new Map(Object.keys(TOAN_CANH).map((k, i) => [k, i]));
+  rows.sort((a, b) => (thuTu.get(a.slug) ?? 999) - (thuTu.get(b.slug) ?? 999));
   const map = (r: (typeof rows)[number]): RoadmapListItem => {
     const l = demLai.get(r.id);
     const d = theoId.get(r.id);
     return {
-      slug: r.slug, title: r.title, type: r.type, description: r.description, icon: r.icon, color: r.color, nodeCount: l?.buoc ?? r._count.nodes,
+      slug: r.slug, title: r.title, type: r.type, description: r.description, titleEn: docEn(r.slug).ten, descriptionEn: docEn(r.slug).moTa, icon: r.icon, color: r.color, nodeCount: l?.buoc ?? r._count.nodes,
       stageCount: Number(d?.chang ?? 0), linkedCount: l?.coBai ?? Number(d?.co_bai ?? 0), bodyCount: l?.coDoc ?? Number(d?.co_doc ?? 0),
       doneCount: l?.xong ?? xong.get(r.id) ?? 0,
       ...toanCanh(r.slug, r.type, coThat), tongPhut: phut(r),
@@ -183,18 +190,20 @@ export async function getRoadmap(slug: string, userId?: number): Promise<Roadmap
     coBaiWeb: Array.isArray(n.lessons) && n.lessons.length > 0, nhomChon: nhom.nhom.get(n.id) ?? null,
   })), tepSoDo);
 
+  const en = docEn(roadmap.slug);
   const stages: RoadmapStageDto[] = [];
   for (const n of hien) {
     const trung = trungCua(n.id);
     let s = stages.find((x) => x.stage === n.stage);
-    if (!s) { s = { stage: n.stage, stageLabel: n.stageLabel, tenNgan: tepSoDo.chang[n.stageLabel]?.tenNgan ?? tenNganChang(n.stageLabel), nodes: [] }; stages.push(s); }
+    if (!s) { s = { stage: n.stage, stageLabel: n.stageLabel, tenNgan: tepSoDo.chang[n.stageLabel]?.tenNgan ?? tenNganChang(n.stageLabel),
+      stageLabelEn: en.chang[n.stageLabel]?.ten ?? null, tenNganEn: en.chang[n.stageLabel]?.tenNgan ?? null, nodes: [] }; stages.push(s); }
     s.nodes.push(nodeDto({
       ...n,
       lessons: gopDanhSach<BaiHocLienKet>([n.lessons, ...trung.map((x) => x.lessons)], (x) => x.href),
       resources: gopDanhSach<ResourceItem>([n.resources, ...trung.map((x) => x.resources)], (x) => x.url),
       hasBody: [n, ...trung].some((x) => coBodySet.has(x.id)),
       nhomChon: nhom.nhom.get(n.id) ?? null,
-    }, soDo.get(n.id)!));
+    }, soDo.get(n.id)!, en));
   }
 
   let doneNodeIds: number[] = [];
@@ -207,7 +216,7 @@ export async function getRoadmap(slug: string, userId?: number): Promise<Roadmap
   }
 
   return {
-    slug: roadmap.slug, title: roadmap.title, type: roadmap.type, description: roadmap.description,
+    slug: roadmap.slug, title: roadmap.title, type: roadmap.type, description: roadmap.description, titleEn: en.ten, descriptionEn: en.moTa,
     icon: roadmap.icon, color: roadmap.color, stages, doneNodeIds, total: demBuoc(nodes.map((n) => n.id), nhom),
     ...(docHinh(roadmap.slug) ? { hinh: docHinh(roadmap.slug)! } : {}),
   };
@@ -216,12 +225,13 @@ export async function getRoadmap(slug: string, userId?: number): Promise<Roadmap
 /** Public: bài đọc + chỗ học của MỘT bước (tải khi người học mở bước). */
 export async function getNodeBody(slug: string, nodeId: number): Promise<RoadmapNodeBodyDto> {
   const cum = await cumBuoc(nodeId, String(slug || '').trim());
-  const ds = await prisma.roadmapNode.findMany({ where: { id: { in: cum } }, select: { id: true, body: true, lessons: true, resources: true } });
+  const ds = await prisma.roadmapNode.findMany({ where: { id: { in: cum } }, select: { id: true, body: true, lessons: true, resources: true, stageLabel: true, title: true, roadmap: { select: { slug: true } } } });
   ds.sort((a, b) => cum.indexOf(a.id) - cum.indexOf(b.id)); // bước giữ lại trước
+  const coBai = ds.find((n) => n.body);
   return {
-    id: cum[0], body: ds.find((n) => n.body)?.body ?? null,
-    lessons: gopDanhSach<BaiHocLienKet>(ds.map((n) => n.lessons), (x) => x.href),
-    resources: gopDanhSach<ResourceItem>(ds.map((n) => n.resources), (x) => x.url),
+    id: cum[0], body: coBai?.body ?? null, bodyEn: coBai ? baiDocEn(coBai.roadmap.slug, coBai.stageLabel, coBai.title) : null,
+    lessons: baiEn(gopDanhSach<BaiHocLienKet>(ds.map((n) => n.lessons), (x) => x.href)),
+    resources: taiNguyenEn(gopDanhSach<ResourceItem>(ds.map((n) => n.resources), (x) => x.url)),
   };
 }
 

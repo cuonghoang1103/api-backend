@@ -27,8 +27,8 @@ it('backend: học đúng MỘT ngôn ngữ + mọi bước khác ⇒ 100%', () 
   const tong = demBuoc(ids, n);
   const ngonNguKhac = new Set([...n.nhom.keys()].slice(1));
   const xong = quyXong(ids.filter((id) => !ngonNguKhac.has(id) && !n.ve.has(id)), n.ve);
-  assert.equal(b.length, 213);
-  assert.equal(tong, 213 - 10 - 7); // 10 bước trùng, nhóm 8 ngôn ngữ tính 1
+  assert.equal(b.length, 257); // 213 bước học + 2 bước mỗi chặng (21) + chặng dự án tổng hợp (2)
+  assert.equal(tong, 257 - 10 - 7); // 10 bước trùng, nhóm 8 ngôn ngữ tính 1
   assert.equal(demBuoc(ids, n, xong), tong);
 });
 
@@ -42,6 +42,6 @@ it('dấu "đã xong" ở bước trùng cũ chuyển về bước giữ lại, 
 });
 
 it('lộ trình không có luật ⇒ đếm như cũ', () => {
-  const b = buocCua('docker');
-  assert.equal(demBuoc(b.map((x) => x.id), nhomLoTrinh('docker', b)), b.length);
+  const b = buocCua('java');
+  assert.equal(demBuoc(b.map((x) => x.id), nhomLoTrinh('java', b)), b.length);
 });

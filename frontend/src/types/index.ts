@@ -723,6 +723,8 @@ export interface Enrollment {
   lastLessonSlug?: string | null;
   /** Song ngữ `EN|||VI` — in qua `pickLang`. */
   lastLessonTitle?: string;
+  /** Giây đang dừng ở bài mở gần nhất (bài chưa xong). */
+  lastPositionSeconds?: number;
   lastAccessedAt?: string;
   certificateId?: number;
   certificateNumber?: string;

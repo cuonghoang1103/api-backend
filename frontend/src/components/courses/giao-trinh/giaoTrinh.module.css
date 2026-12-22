@@ -71,7 +71,7 @@
 .goiDi { transition: left 0.55s cubic-bezier(0.4, 0, 0.3, 1), top 0.55s cubic-bezier(0.4, 0, 0.3, 1); }
 .dk { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin: 12px 0; }
 .goc .chinh { min-height: 44px; padding: 0 18px; border-radius: 9px; background: var(--nut); color: #fff; font-weight: 600; display: inline-flex; align-items: center; text-decoration: none; }
-.goc .chinh:hover { filter: brightness(1.1); }
+.goc .chinh:hover { filter: brightness(0.92); }
 .goc .phu { min-height: 44px; padding: 0 15px; border-radius: 9px; box-shadow: 0 0 0 1.5px var(--v) inset; font-weight: 600; }
 .goc .phu:hover { background: var(--m2); }
 .demSo { margin-left: auto; font-weight: 600; font-variant-numeric: tabular-nums; }
@@ -82,13 +82,14 @@
 .goc .ket { margin-top: 10px; padding: 14px 18px; border-radius: 11px; background: var(--m2); font-weight: 500; }
 .goc .loiGiai { margin-top: 10px; }
 
-/* Ô lệnh */
+/* Ô lệnh. Nhãn nằm đè lên khối tối nhưng là anh em của nó, nên phải tự mang nền tối: không thì khối tối vẽ chậm hay bị đổi
+   màu là chữ sáng đứng trên nền trang sáng. */
 .lenh { position: relative; margin-top: 12px; }
 .goc .cop { position: absolute; right: 8px; top: 8px; min-height: 32px; padding: 0 10px; border-radius: 7px; background: #23262f; color: #c3c7d3; font-size: 13px; font-weight: 500; }
 .goc .cop:hover { background: #30343f; }
 .goc .cop + .cop { right: 74px; }
 .goc .lenh pre { padding-top: 48px; }
-.ten { position: absolute; left: 18px; top: 13px; right: 150px; font-size: 13px; line-height: 1.4; font-weight: 600; color: #8f95a6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ten { position: absolute; left: 18px; top: 13px; right: 150px; font-size: 13px; line-height: 1.4; font-weight: 600; color: #8f95a6; background: var(--den); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
 /* Đếm */
 .o4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 14px 0; }

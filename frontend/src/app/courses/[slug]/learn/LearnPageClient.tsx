@@ -28,6 +28,7 @@ import LenhTrongVideo from '@/components/academy/giaSu/LenhTrongVideo';
 import { useNutHoiSlide } from '@/components/academy/giaSu/nutHoiSlide';
 import LuyenTapCodeLab from '@/components/courses/LuyenTapCodeLab';
 import { KhoiTaiLieuBen, ThuVienTaiLieu } from '@/components/courses/tai-lieu/TaiLieuKhoa';
+import { baiHocDau } from '@/lib/hocNhanh';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
 import DuAnTrongBai from '@/components/courses/du-an/DuAnTrongBai';
 import LessonQuizPlayer, { type QuizData } from './LessonQuizPlayer';
@@ -397,7 +398,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           || (requestedSlug && allLessons.find(l => l.slug === requestedSlug))
           || theoTienTo
           || (thu ? baiHocThu[0] : undefined)
-          || allLessons[0];
+          || baiHocDau(allLessons);
         const chiTiet = target && (!thu || target.isFreePreview) ? coursesApi.getLesson(data.id, target.id, true).then((r) => r?.data?.data ?? null).catch(() => null) : null;
         setProgress(await tienDo);
         if (target) {
@@ -863,31 +864,22 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
       </header>
 
       {soDoMo && (
-        <div className="fixed inset-0 z-[80] overflow-y-auto bg-black/55 p-2 backdrop-blur-[2px] sm:p-6" role="dialog" aria-modal="true"
-          aria-label={locale === 'en' ? 'Course roadmap' : 'Lộ trình khoá học'}
-          onKeyDown={(e) => { if (e.key === 'Escape' && !document.querySelector('[aria-modal="true"][role="dialog"] aside')) setSoDoMo(false); }}
-          onClick={(e) => { if (e.target === e.currentTarget) setSoDoMo(false); }}>
-          <div className="relative mx-auto max-w-[1240px]">
-            <button type="button" onClick={() => setSoDoMo(false)} aria-label={locale === 'en' ? 'Close' : 'Đóng'}
-              className="absolute -top-1 right-0 z-10 rounded-full bg-black/50 p-2 text-white hover:bg-black/70 sm:-right-3 sm:-top-3">
-              <X className="h-4 w-4" />
-            </button>
-            <SoDoKhoa
-              slug={slug}
-              sections={course.sections}
-              xong={daXongBai}
-              hienTai={currentLesson?.id ?? null}
-              lang={locale === 'en' ? 'en' : 'vi'}
-              yeuCau={course.requirements ? course.requirements.split(/\n+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
-              hocDuoc={course.whatYouLearn ? course.whatYouLearn.split(/\n+|;\s+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
-              onVaoHoc={(id) => {
-                const f = flatLessons.find(x => x.lesson.id === id);
-                setSoDoMo(false);
-                if (f) { void selectLesson(f.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-              }}
-            />
-          </div>
-        </div>
+        <SoDoKhoa
+          slug={slug}
+          tenKhoa={pickLang(course.title, locale)}
+          sections={course.sections}
+          xong={daXongBai}
+          hienTai={currentLesson?.id ?? null}
+          lang={locale === 'en' ? 'en' : 'vi'}
+          yeuCau={course.requirements ? course.requirements.split(/\n+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
+          hocDuoc={course.whatYouLearn ? course.whatYouLearn.split(/\n+|;\s+|•/).map(x => x.replace(/^[-*\s]+/, '').trim()).filter(x => x.length > 3).slice(0, 4) : undefined}
+          onDong={() => setSoDoMo(false)}
+          onVaoHoc={(id) => {
+            const f = flatLessons.find(x => x.lesson.id === id);
+            setSoDoMo(false);
+            if (f && id !== currentLesson?.id) { void selectLesson(f.lesson); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+          }}
+        />
       )}
 
       <ThuVienTaiLieu

@@ -1,0 +1,144 @@
+{
+ "_": {
+  "ten": "Programming Basics",
+  "moTa": "From your first line of code to a small program with a data file, tidy functions and tests. Uses C to show how the machine works, with parallel Python and JavaScript lessons. Afterwards, move on to Problem Solving, Git, DSA or a job track."
+ },
+ "_chang": {
+  "1 · Chương trình đầu tiên": {
+   "ten": "1 · Your First Program",
+   "tenNgan": "Your First Program"
+  },
+  "2 · Điều khiển luồng": {
+   "ten": "2 · Control Flow",
+   "tenNgan": "Control Flow"
+  },
+  "3 · Hàm và cách tổ chức": {
+   "ten": "3 · Functions and Organization",
+   "tenNgan": "Functions & Organization"
+  },
+  "4 · Dữ liệu và bộ nhớ": {
+   "ten": "4 · Data and Memory",
+   "tenNgan": "Data and Memory"
+  },
+  "5 · Tệp, thư viện, dự án thật": {
+   "ten": "5 · Files, Libraries, a Real Project",
+   "tenNgan": "Files & First Project"
+  }
+ },
+ "1 · Chương trình đầu tiên › Lập trình là gì, máy chạy code ra sao": {
+  "ten": "What Programming Is",
+  "moTa": "You can write, run and read the errors of your first program."
+ },
+ "1 · Chương trình đầu tiên › Dựng môi trường viết code": {
+  "ten": "Set up Your Tools",
+  "moTa": "You have a place to write, run and debug code."
+ },
+ "1 · Chương trình đầu tiên › Biến, kiểu và nhập xuất": {
+  "ten": "Variables, Types, I/O",
+  "moTa": "You can read input, compute and print with the right types."
+ },
+ "1 · Chương trình đầu tiên › Toán tử và biểu thức": {
+  "ten": "Operators and Expressions",
+  "moTa": "You can write conditions that hold at the boundaries."
+ },
+ "1 · Chương trình đầu tiên › Dự án: máy tính hoá đơn": {
+  "ten": "Project: Bill Calculator",
+  "moTa": "You have a billing program that is correct at the boundaries."
+ },
+ "1 · Chương trình đầu tiên › Kiểm tra chặng: Chương trình đầu tiên": {
+  "ten": "Stage Check: Your First Program",
+  "moTa": "You know which parts of \"Your First Program\" you have mastered and which to revisit."
+ },
+ "2 · Điều khiển luồng › Rẽ nhánh": {
+  "ten": "Branching",
+  "moTa": "You can write branches that cover every case."
+ },
+ "2 · Điều khiển luồng › Vòng lặp": {
+  "ten": "Loops",
+  "moTa": "You can write loops that are correct at both ends."
+ },
+ "2 · Điều khiển luồng › Vòng lặp lồng nhau": {
+  "ten": "Nested Loops",
+  "moTa": "You can use nested loops and estimate the number of steps."
+ },
+ "2 · Điều khiển luồng › Truy vết bằng tay và gỡ lỗi": {
+  "ten": "Trace and Debug",
+  "moTa": "You find bugs by tracing instead of guessing."
+ },
+ "2 · Điều khiển luồng › Dự án: trò chơi đoán số": {
+  "ten": "Project: Number Guessing Game",
+  "moTa": "You have a small game that survives bad input."
+ },
+ "2 · Điều khiển luồng › Kiểm tra chặng: Điều khiển luồng": {
+  "ten": "Stage Check: Control Flow",
+  "moTa": "You know which parts of \"Control Flow\" you have mastered and which to revisit."
+ },
+ "3 · Hàm và cách tổ chức › Viết và gọi hàm": {
+  "ten": "Write and Call Functions",
+  "moTa": "You can split a program into functions with clear jobs."
+ },
+ "3 · Hàm và cách tổ chức › Phạm vi biến và ngăn xếp lời gọi": {
+  "ten": "Scope and the Call Stack",
+  "moTa": "You can explain where each variable lives and for how long."
+ },
+ "3 · Hàm và cách tổ chức › Kiểm thử hàm của mình": {
+  "ten": "Test Your Own Functions",
+  "moTa": "You have a small test suite for your own functions."
+ },
+ "3 · Hàm và cách tổ chức › Đệ quy nhập môn": {
+  "ten": "Intro to Recursion",
+  "moTa": "You can write a recursive function with a correct base case."
+ },
+ "3 · Hàm và cách tổ chức › Dự án: chương trình có menu": {
+  "ten": "Project: A Menu Program",
+  "moTa": "You can organize a program with several features."
+ },
+ "3 · Hàm và cách tổ chức › Kiểm tra chặng: Hàm & tổ chức": {
+  "ten": "Stage Check: Functions & Organization",
+  "moTa": "You know which parts of \"Functions & Organization\" you have mastered and which to revisit."
+ },
+ "4 · Dữ liệu và bộ nhớ › Mảng và các mẫu duyệt": {
+  "ten": "Arrays and Traversal Patterns",
+  "moTa": "You are fluent in five array traversal patterns."
+ },
+ "4 · Dữ liệu và bộ nhớ › Chuỗi ký tự": {
+  "ten": "Strings",
+  "moTa": "You can process and validate text."
+ },
+ "4 · Dữ liệu và bộ nhớ › Con trỏ và bộ nhớ": {
+  "ten": "Pointers and Memory",
+  "moTa": "You can explain addresses, references and allocation."
+ },
+ "4 · Dữ liệu và bộ nhớ › Gộp dữ liệu bằng struct và object": {
+  "ten": "Structs and Objects",
+  "moTa": "You can model a real-world thing as data."
+ },
+ "4 · Dữ liệu và bộ nhớ › Dự án: quản lý danh sách trong bộ nhớ": {
+  "ten": "Project: In-Memory List Manager",
+  "moTa": "You have a manager program that can add, list, edit, delete and search."
+ },
+ "4 · Dữ liệu và bộ nhớ › Kiểm tra chặng: Dữ liệu & bộ nhớ": {
+  "ten": "Stage Check: Data and Memory",
+  "moTa": "You know which parts of \"Data and Memory\" you have mastered and which to revisit."
+ },
+ "5 · Tệp, thư viện, dự án thật › Đọc và ghi tệp": {
+  "ten": "Read and Write Files",
+  "moTa": "You can save and load data from files and survive broken lines."
+ },
+ "5 · Tệp, thư viện, dự án thật › Đọc tài liệu và dùng thư viện": {
+  "ten": "Read Docs, Use Libraries",
+  "moTa": "You can learn a new function from the official docs."
+ },
+ "5 · Tệp, thư viện, dự án thật › Viết code cho người khác đọc": {
+  "ten": "Write Readable Code",
+  "moTa": "You can write code others understand quickly."
+ },
+ "5 · Tệp, thư viện, dự án thật › Dự án: sổ theo dõi có lưu tệp": {
+  "ten": "Project: A Tracker with File Storage",
+  "moTa": "You have a program of your own that you use and keep on GitHub."
+ },
+ "5 · Tệp, thư viện, dự án thật › Kiểm tra chặng: Tệp & dự án đầu tay": {
+  "ten": "Stage Check: Files & First Project",
+  "moTa": "You know which parts of \"Files & First Project\" you have mastered and which to revisit."
+ }
+}

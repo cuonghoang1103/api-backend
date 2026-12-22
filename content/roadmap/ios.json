@@ -28,7 +28,10 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Chọn ngôn ngữ › MVVM-C (Coordinators)": {
   "body": "MVVM-C là MVVM cộng thêm **Coordinator**: một đối tượng chuyên lo luồng điều hướng (push, present, pop, đổi tab) thay vì để từng `ViewController` tự tạo và hiển thị màn tiếp theo.\n\n### Vấn đề nó giải quyết\nKhi `ListViewController` tự khởi tạo `DetailViewController` rồi `push`, hai màn bị dính chặt nhau: khó tái sử dụng, khó đổi luồng (ví dụ cần thêm màn đăng nhập chen vào), và khó test.\n\n### Cách hoạt động\n- Mỗi luồng (đăng nhập, mua hàng, onboarding…) có một Coordinator.\n- ViewController báo sự kiện ra ngoài qua `delegate` hoặc closure (\"người dùng chọn item X\").\n- Coordinator quyết định làm gì: tạo ViewModel, tạo ViewController tiếp theo, rồi điều hướng.\n- Coordinator cha tạo và giữ các Coordinator con.\n\n```swift\nprotocol Coordinator: AnyObject {\n    var navigationController: UINavigationController { get }\n    func start()\n}\n\nfinal class ListCoordinator: Coordinator {\n    let navigationController: UINavigationController\n    init(nav: UINavigationController) { navigationController = nav }\n    func start() {\n        let vc = ListViewController()\n        vc.onSelect = { [weak self] item in self?.showDetail(item) }\n        navigationController.pushViewController(vc, animated: false)\n    }\n    private func showDetail(_ item: Item) { /* tạo Detail và push */ }\n}\n```\n\n### Lỗi hay gặp\n- Quên giữ tham chiếu mạnh tới Coordinator con nên nó bị giải phóng giữa chừng.\n- Closure tham chiếu `self` mạnh gây retain cycle — dùng `[weak self]`.\n- Dùng Coordinator cho app chỉ có 3 màn hình: thừa."
@@ -637,13 +640,16 @@
     "academy": true,
     "ma": "PRM392"
    }
-  ]
+  ],
+  "soDo": {
+   "loai": "kiem-tra"
+  }
  },
  "Kiến trúc › VIPER / TCA": {
   "body": "Khi app lớn, nhiều nhóm cùng làm, người ta dùng kiến trúc chia lớp chặt hơn.\n\n**VIPER** gồm *View – Interactor – Presenter – Entity – Router*. View hiển thị; Presenter xử lý trình bày; Interactor chứa nghiệp vụ; Entity là dữ liệu; Router lo điều hướng. Mỗi màn hình có một \"module\" riêng, trách nhiệm rất rõ và test từng lớp dễ, nhưng lượng file/boilerplate rất lớn.\n\n**TCA** (The Composable Architecture, thư viện của Point-Free) theo hướng một chiều kiểu Redux: toàn bộ trạng thái màn hình nằm trong một `State`, mọi sự kiện là `Action`, `Reducer` là hàm thuần biến (State, Action) thành State mới và trả về các **Effect** (gọi mạng, timer). `Store` kết nối với View. Ưu điểm: dễ dự đoán, dễ test, ghép các màn nhỏ thành lớn.\n\n### Ý chính\n- Cả hai đánh đổi: nhiều khuôn mẫu để có tính nhất quán và khả năng test.\n- Không cần cho app nhỏ; MVVM thường đủ.\n- TCA cần học khái niệm riêng (reducer, effect, dependency) và phụ thuộc thư viện bên thứ ba.\n\n### Khi nào chọn\nTeam lớn, vòng đời dài, yêu cầu test cao. Với dự án mới, đừng bắt đầu bằng kiến trúc nặng nhất; tách dần khi đau thật."
  },
  "Kiến trúc › Implement Delegate Pattern": {
-  "body": "**Delegate** là mẫu thiết kế nền tảng của iOS: một đối tượng **ủy quyền** một phần hành vi cho đối tượng khác thông qua một **protocol**. Bàn giao như vậy cho phép hai bên giao tiếp mà không biết lớp cụ thể của nhau (không coupling chặt). Ví dụ `UITableView` không biết dữ liệu của bạn là gì; nó hỏi \"delegate/dataSource\" của mình.\n\n### Vì sao cần biết\nHầu như mọi API UIKit dùng delegate: `UITableViewDelegate`, `UITextFieldDelegate`, `CLLocationManagerDelegate`... Và bạn tự dùng nó để gửi kết quả ngược từ màn con về màn cha.\n\n### Ý chính\nBa mảnh ghép:\n1. **Protocol** định nghĩa hợp đồng (các hàm delegate có thể gọi).\n2. Đối tượng **ủy quyền** giữ thuộc tính `weak var delegate`.\n3. Đối tượng **nhận** tuân theo protocol và tự đặt mình làm delegate.\n\n```swift\nprotocol ColorPickerDelegate: AnyObject {\n    func colorPicker(_ picker: ColorPickerViewController, didSelect color: UIColor)\n}\n\nfinal class ColorPickerViewController: UIViewController {\n    weak var delegate: ColorPickerDelegate?      // weak để tránh retain cycle\n    func confirm(_ c: UIColor) {\n        delegate?.colorPicker(self, didSelect: c)\n        dismiss(animated: true)\n    }\n}\n\nfinal class SettingsViewController: UIViewController, ColorPickerDelegate {\n    func openPicker() {\n        let vc = ColorPickerViewController()\n        vc.delegate = self\n        present(vc, animated: true)\n    }\n    func colorPicker(_ picker: ColorPickerViewController, didSelect color: UIColor) {\n        view.backgroundColor = color\n    }\n}\n```\n\n- Protocol cần ràng buộc `AnyObject` (class-only) để dùng được `weak`.\n- Hàm tuỳ chọn: dùng extension cài đặt mặc định (hoặc `@objc optional`).\n- Quy ước tên: truyền chính đối tượng gọi làm tham số đầu.\n\n### Lỗi hay gặp\n- Khai báo delegate mạnh (không `weak`) ⇒ **retain cycle**, màn hình không bao giờ giải phóng.\n- Quên gán `delegate = self` nên callback không bao giờ chạy.\n- Nhồi quá nhiều hàm vào một protocol.\n\n### Tự kiểm tra\n1. Vì sao delegate phải `weak`?\n2. Delegate khác closure callback khi nào bạn nên chọn cái nào?",
+  "body": "**Delegate** là mẫu thiết kế nền tảng của iOS: một đối tượng **uỷ quyền** một phần hành vi cho đối tượng khác thông qua một **protocol**. Bàn giao như vậy cho phép hai bên giao tiếp mà không biết lớp cụ thể của nhau (không coupling chặt). Ví dụ `UITableView` không biết dữ liệu của bạn là gì; nó hỏi \"delegate/dataSource\" của mình.\n\n### Vì sao cần biết\nHầu như mọi API UIKit dùng delegate: `UITableViewDelegate`, `UITextFieldDelegate`, `CLLocationManagerDelegate`... Và bạn tự dùng nó để gửi kết quả ngược từ màn con về màn cha.\n\n### Ý chính\nBa mảnh ghép:\n1. **Protocol** định nghĩa hợp đồng (các hàm delegate có thể gọi).\n2. Đối tượng **uỷ quyền** giữ thuộc tính `weak var delegate`.\n3. Đối tượng **nhận** tuân theo protocol và tự đặt mình làm delegate.\n\n```swift\nprotocol ColorPickerDelegate: AnyObject {\n    func colorPicker(_ picker: ColorPickerViewController, didSelect color: UIColor)\n}\n\nfinal class ColorPickerViewController: UIViewController {\n    weak var delegate: ColorPickerDelegate?      // weak để tránh retain cycle\n    func confirm(_ c: UIColor) {\n        delegate?.colorPicker(self, didSelect: c)\n        dismiss(animated: true)\n    }\n}\n\nfinal class SettingsViewController: UIViewController, ColorPickerDelegate {\n    func openPicker() {\n        let vc = ColorPickerViewController()\n        vc.delegate = self\n        present(vc, animated: true)\n    }\n    func colorPicker(_ picker: ColorPickerViewController, didSelect color: UIColor) {\n        view.backgroundColor = color\n    }\n}\n```\n\n- Protocol cần ràng buộc `AnyObject` (class-only) để dùng được `weak`.\n- Hàm tuỳ chọn: dùng extension cài đặt mặc định (hoặc `@objc optional`).\n- Quy ước tên: truyền chính đối tượng gọi làm tham số đầu.\n\n### Lỗi hay gặp\n- Khai báo delegate mạnh (không `weak`) ⇒ **retain cycle**, màn hình không bao giờ giải phóng.\n- Quên gán `delegate = self` nên callback không bao giờ chạy.\n- Nhồi quá nhiều hàm vào một protocol.\n\n### Tự kiểm tra\n1. Vì sao delegate phải `weak`?\n2. Delegate khác closure callback khi nào bạn nên chọn cái nào?",
   "lessons": [
    {
     "href": "/code-lab/swiftui-ios",
@@ -738,7 +744,7 @@
   "body": "Kết hợp **RxSwift với MVVM**: ViewModel biến **đầu vào** (sự kiện của View) thành **đầu ra** (dữ liệu để hiển thị), toàn bằng Observable. View chỉ **bind**, không chứa logic.\n\n### Ý chính\n- Mẫu \"Input/Output\": struct `Input` chứa các Observable từ View (text đổi, nút bấm), struct `Output` chứa Observable/Driver để View hiển thị; hàm `transform(input:) -> Output` là nơi viết logic.\n- Trạng thái giữ trong `BehaviorRelay` (thay `Variable` cũ). Output nên là `Driver` để chạy trên main và không lỗi.\n- Binding bằng RxCocoa: `textField.rx.text.orEmpty`, `button.rx.tap`, `output.isEnabled.drive(button.rx.isEnabled)`.\n- Test dễ: dùng `TestScheduler` của RxTest hoặc truyền Observable giả.\n- ViewModel không biết `UIKit`.\n\n```swift\nstruct LoginViewModel {\n    struct Input { let email: Observable<String>; let password: Observable<String> }\n    struct Output { let isValid: Driver<Bool> }\n    func transform(_ input: Input) -> Output {\n        let valid = Observable.combineLatest(input.email, input.password) {\n            $0.contains(\"@\") && $1.count >= 8\n        }\n        return Output(isValid: valid.asDriver(onErrorJustReturn: false))\n    }\n}\n// Trong ViewController\nlet out = vm.transform(.init(email: emailField.rx.text.orEmpty.asObservable(),\n                             password: passField.rx.text.orEmpty.asObservable()))\nout.isValid.drive(loginButton.rx.isEnabled).disposed(by: bag)\n```\n\n### Lỗi hay gặp\n- Để lộ `BehaviorRelay` public cho View ghi lung tung.\n- Quên `disposed(by:)`.\n- Dùng `bind` thay `drive` nên lỗi trong luồng làm crash.\n\n### Vì sao cần biết\nMẫu Input/Output giúp ViewModel thuần Rx, không biết UIKit, nên viết test bằng `TestScheduler` mà không cần dựng màn hình. Đây là kiến trúc quen thuộc trong nhiều app lớn dùng RxSwift.\n\n### Tự kiểm tra\n1. Vì sao output nên là `Driver`?\n2. `Variable` bị thay bằng gì?"
  },
  "Reactive Programming › Mô hình Delegate (Delegate Pattern)": {
-  "body": "**Delegate pattern** là cách một đối tượng **ủy thác** một phần hành vi hoặc thông báo sự kiện cho đối tượng khác qua một protocol. Đối tượng cần ủy quyền giữ tham chiếu tới \"delegate\"; khi có việc, nó gọi hàm của protocol thay vì biết cụ thể ai đang nghe.\n\n### Vì sao cần biết\nHầu hết API UIKit/Foundation dựa vào delegate: bảng hỏi dữ liệu, ô nhập báo bạn gõ xong, `CLLocationManager` báo vị trí mới. Muốn dùng bất kỳ framework nào của Apple, bạn phải thạo mẫu này.\n\n### Ý chính\n- Thiết lập: (1) viết protocol (nên `AnyObject`), (2) lớp ủy quyền có `weak var delegate`, (3) lớp nhận tuân thủ protocol, gán `x.delegate = self`.\n- Delegate thường là **1-1** (khác `NotificationCenter` là 1-nhiều).\n- Có thể trả về giá trị (`numberOfRowsInSection` trả số dòng) — khác closure callback chỉ báo.\n- Hàm tuỳ chọn: cung cấp cài đặt mặc định bằng extension protocol.\n- Chọn delegate khi có **nhiều sự kiện liên quan** hoặc cần trả giá trị; chọn closure khi chỉ một callback đơn giản.\n\n```swift\nfinal class Downloader {\n    weak var delegate: DownloaderDelegate?\n    func start() { delegate?.downloader(self, didUpdate: 0.5) }\n}\nprotocol DownloaderDelegate: AnyObject {\n    func downloader(_ d: Downloader, didUpdate progress: Double)\n}\n```\n\n### Lỗi hay gặp\n- Delegate giữ mạnh ⇒ retain cycle.\n- Quên gán delegate, callback im lặng.\n- Gọi hàm delegate không kiểm `nil`.\n\n### Tự kiểm tra\n1. Vì sao delegate thường khai báo `weak`?\n2. Khi nào chọn delegate thay vì closure?\n3. Cho ví dụ delegate trả về giá trị trong UIKit.",
+  "body": "**Delegate pattern** là cách một đối tượng **uỷ thác** một phần hành vi hoặc thông báo sự kiện cho đối tượng khác qua một protocol. Đối tượng cần uỷ quyền giữ tham chiếu tới \"delegate\"; khi có việc, nó gọi hàm của protocol thay vì biết cụ thể ai đang nghe.\n\n### Vì sao cần biết\nHầu hết API UIKit/Foundation dựa vào delegate: bảng hỏi dữ liệu, ô nhập báo bạn gõ xong, `CLLocationManager` báo vị trí mới. Muốn dùng bất kỳ framework nào của Apple, bạn phải thạo mẫu này.\n\n### Ý chính\n- Thiết lập: (1) viết protocol (nên `AnyObject`), (2) lớp uỷ quyền có `weak var delegate`, (3) lớp nhận tuân thủ protocol, gán `x.delegate = self`.\n- Delegate thường là **1-1** (khác `NotificationCenter` là 1-nhiều).\n- Có thể trả về giá trị (`numberOfRowsInSection` trả số dòng) — khác closure callback chỉ báo.\n- Hàm tuỳ chọn: cung cấp cài đặt mặc định bằng extension protocol.\n- Chọn delegate khi có **nhiều sự kiện liên quan** hoặc cần trả giá trị; chọn closure khi chỉ một callback đơn giản.\n\n```swift\nfinal class Downloader {\n    weak var delegate: DownloaderDelegate?\n    func start() { delegate?.downloader(self, didUpdate: 0.5) }\n}\nprotocol DownloaderDelegate: AnyObject {\n    func downloader(_ d: Downloader, didUpdate progress: Double)\n}\n```\n\n### Lỗi hay gặp\n- Delegate giữ mạnh ⇒ retain cycle.\n- Quên gán delegate, callback im lặng.\n- Gọi hàm delegate không kiểm `nil`.\n\n### Tự kiểm tra\n1. Vì sao delegate thường khai báo `weak`?\n2. Khi nào chọn delegate thay vì closure?\n3. Cho ví dụ delegate trả về giá trị trong UIKit.",
   "lessons": [
    {
     "href": "/code-lab/swiftui-ios",
@@ -1284,5 +1290,430 @@
  },
  "CI/CD & Phát hành › App Store Optimization (ASO)": {
   "body": "App Store Optimization (ASO) là việc tối ưu trang app để người dùng tìm thấy bạn khi tìm kiếm và bấm tải khi nhìn thấy trang của bạn. Có thể coi nó là SEO cho kho ứng dụng.\n\n### Vì sao cần biết\nPhần lớn lượt tải tự nhiên đến từ tìm kiếm trong App Store. Một app tốt mà không ai tìm thấy thì như không có.\n\n### Ý chính\n- **Tên app** (tối đa 30 ký tự) và **phụ đề** (tối đa 30 ký tự): có trọng số cao trong tìm kiếm; chứa từ khoá tự nhiên, không nhồi nhét.\n- **Trường từ khoá** (tối đa 100 ký tự, ngăn cách bằng dấu phẩy, người dùng không thấy): không lặp lại từ đã có trong tên/phụ đề, không cần số nhiều.\n- **Ảnh chụp màn hình** và **video xem trước**: yếu tố quyết định chuyển đổi; ảnh đầu tiên phải nói rõ lợi ích.\n- **Biểu tượng**: đơn giản, nhận ra được ở cỡ nhỏ.\n- **Đánh giá và xếp hạng**: nhiều đánh giá tốt cải thiện cả thứ hạng lẫn tỉ lệ tải; hỏi đúng lúc bằng `SKStoreReviewController`/`requestReview`.\n- Apple cho phép *custom product pages* và *product page optimization* (thử A/B) trong App Store Connect.\n- Đo bằng App Analytics: hiển thị, lượt xem trang, tỉ lệ chuyển đổi; thay đổi từng thứ một để biết cái nào hiệu quả.\n\n### Lỗi hay gặp\n- Nhồi từ khoá hoặc dùng tên đối thủ, có thể bị từ chối duyệt.\n- Dùng ảnh chụp không phản ánh app thật.\n- Đổi cùng lúc nhiều thứ rồi không biết cái gì có tác dụng."
+ },
+ "Chọn ngôn ngữ › Thực hành chặng: Chọn ngôn ngữ": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Chọn ngôn ngữ."
+  }
+ },
+ "Chọn ngôn ngữ › Kiểm tra chặng: Chọn ngôn ngữ": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Optional giải quyết vấn đề gì so với con trỏ null?\n2. Khác nhau giữa `-` và `+` trước tên phương thức?\n3. Khi nào dùng `guard` thay vì `if`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Chọn ngôn ngữ › Thực hành chặng: Chọn ngôn ngữ"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Chọn ngôn ngữ, phần nào cần học lại."
+  }
+ },
+ "Nền tảng lập trình › Thực hành chặng: Nền tảng lập trình": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Nền tảng lập trình."
+  }
+ },
+ "Nền tảng lập trình › Kiểm tra chặng: Nền tảng lập trình": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Đa hình giúp bạn tránh dùng cấu trúc `if/switch` kiểu nào?\n2. Vì sao `@try/@catch` của Objective-C không phải cách xử lý lỗi thông thường?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Nền tảng lập trình › Thực hành chặng: Nền tảng lập trình"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Nền tảng lập trình, phần nào cần học lại."
+  }
+ },
+ "Version Control & Xcode › Thực hành chặng: Version Control & Xcode": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Git**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/git",
+    "ten": "Code Lab: Git",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Version Control & Xcode."
+  }
+ },
+ "Version Control & Xcode › Kiểm tra chặng: Version Control & Xcode": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao không nên commit thư mục `DerivedData`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Version Control & Xcode › Thực hành chặng: Version Control & Xcode"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Version Control & Xcode, phần nào cần học lại."
+  }
+ },
+ "UIKit & SwiftUI › Thực hành chặng: UIKit & SwiftUI": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng UIKit & SwiftUI."
+  }
+ },
+ "UIKit & SwiftUI › Kiểm tra chặng: UIKit & SwiftUI": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 7 — Tương tác & chuyển động (Mobility Applications Design 1)\n- Quiz 8 — Accessibility & bàn giao (Mobility Applications Design 1)\n\n### Tự trả lời\n\n1. XIB khác storyboard ở điểm nào, khi nào nên chọn XIB?\n2. `@ViewBuilder` giải quyết vấn đề gì?\n3. Khác biệt `VStack` và `LazyVStack`?\n4. Vì sao mỗi tab thường chứa một navigation controller riêng?\n5. `state` của gesture nhận những giá trị nào cho pan?\n6. Vì sao tái sử dụng ô lại quan trọng?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/adh301-mobility-applications-design-1/learn?lessonSlug=adh301-quiz-7",
+    "ten": "Quiz 7 — Tương tác & chuyển động",
+    "nguon": "Mobility Applications Design 1 · Chapter 7",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "ADH301"
+   },
+   {
+    "href": "/courses/adh301-mobility-applications-design-1/learn?lessonSlug=adh301-quiz-8",
+    "ten": "Quiz 8 — Accessibility & bàn giao",
+    "nguon": "Mobility Applications Design 1 · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "ADH301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "UIKit & SwiftUI › Thực hành chặng: UIKit & SwiftUI"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng UIKit & SwiftUI, phần nào cần học lại."
+  }
+ },
+ "Kiến trúc › Thực hành chặng: Kiến trúc": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Kiến trúc."
+  }
+ },
+ "Kiến trúc › Kiểm tra chặng: Kiến trúc": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. ViewModel khác Presenter của MVP ở điểm nào?\n2. Vì sao delegate phải `weak`?\n3. Khi nào chọn `weak`, khi nào `unowned`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Kiến trúc › Thực hành chặng: Kiến trúc"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Kiến trúc, phần nào cần học lại."
+  }
+ },
+ "Reactive Programming › Thực hành chặng: Reactive Programming": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Reactive Programming."
+  }
+ },
+ "Reactive Programming › Kiểm tra chặng: Reactive Programming": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Ba thành phần cốt lõi của Combine là gì?\n2. Vì sao dùng `assign(to: &$prop)` thay `assign(to:on:)` cho `@Published`?\n3. Ba loại sự kiện của Observable là gì?\n4. `BehaviorSubject` khác `PublishSubject` ở điểm nào?\n5. `subscribe(on:)` và `observe(on:)` khác nhau thế nào?\n6. Vì sao output nên là `Driver`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Reactive Programming › Thực hành chặng: Reactive Programming"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Reactive Programming, phần nào cần học lại."
+  }
+ },
+ "Data Persistence › Thực hành chặng: Data Persistence": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Data Persistence."
+  }
+ },
+ "Data Persistence › Kiểm tra chặng: Data Persistence": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao token không nên để trong UserDefaults?\n2. Vì sao token đăng nhập không nên lưu bằng `UserDefaults`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Data Persistence › Thực hành chặng: Data Persistence"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Data Persistence, phần nào cần học lại."
+  }
+ },
+ "Networking › Thực hành chặng: Networking": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Networking."
+  }
+ },
+ "Networking › Kiểm tra chặng: Networking": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Server trả 500 thì `try await session.data(for:)` có ném lỗi không? Vì sao?\n2. Khi nào GraphQL giải quyết được vấn đề \"thừa/thiếu dữ liệu\" của REST?\n3. Khác nhau giữa 401 và 403?\n4. Khi nào cần `CodingKeys`, khi nào dùng `convertFromSnakeCase`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Networking › Thực hành chặng: Networking"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Networking, phần nào cần học lại."
+  }
+ },
+ "Dependency Manager › Thực hành chặng: Dependency Manager": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Dependency Manager."
+  }
+ },
+ "Dependency Manager › Kiểm tra chặng: Dependency Manager": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Swift Package Manager (SPM): nó giải quyết việc gì, và khi nào không nên dùng?\n2. Dependency Manager trong iOS: nó giải quyết việc gì, và khi nào không nên dùng?\n3. CocoaPods: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dependency Manager › Thực hành chặng: Dependency Manager"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Dependency Manager, phần nào cần học lại."
+  }
+ },
+ "Framework & Accessibility › Thực hành chặng: Framework & Accessibility": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Framework & Accessibility."
+  }
+ },
+ "Framework & Accessibility › Kiểm tra chặng: Framework & Accessibility": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- Quiz 8 — Accessibility & bàn giao (Mobility Applications Design 1)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/adh301-mobility-applications-design-1/learn?lessonSlug=adh301-quiz-8",
+    "ten": "Quiz 8 — Accessibility & bàn giao",
+    "nguon": "Mobility Applications Design 1 · Chapter 8",
+    "kieu": "quiz",
+    "academy": true,
+    "ma": "ADH301"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Framework & Accessibility › Thực hành chặng: Framework & Accessibility"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Framework & Accessibility, phần nào cần học lại."
+  }
+ },
+ "Testing, Code Quality & Debug › Thực hành chặng: Testing, Code Quality & Debug": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Testing, Code Quality & Debug."
+  }
+ },
+ "Testing, Code Quality & Debug › Kiểm tra chặng: Testing, Code Quality & Debug": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. XCTest / XCUITest: nó giải quyết việc gì, và khi nào không nên dùng?\n2. Xcode Debugger & Instruments: nó giải quyết việc gì, và khi nào không nên dùng?\n3. Breakpoints, Debug Navigator & Stepping: nó giải quyết việc gì, và khi nào không nên dùng?\n4. SwiftLint: nó giải quyết việc gì, và khi nào không nên dùng?\n5. Profiling với Instruments: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Testing, Code Quality & Debug › Thực hành chặng: Testing, Code Quality & Debug"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Testing, Code Quality & Debug, phần nào cần học lại."
+  }
+ },
+ "CI/CD & Phát hành › Thực hành chặng: CI/CD & Phát hành": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật**: Mốc dự án 12 (sau Chương 11): Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật — yêu cầu, tiêu chí đạt, gợi ý theo tầng và một lượt chạy mẫu thật.\n- **Code Lab: SwiftUI (iOS)**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/courses/git/learn?lessonSlug=git-moc-12",
+    "ten": "🛠 Mốc dự án 12 — Vận hành trên GitHub: issue, bảng việc, CI là kiểm tra bắt buộc, bật bảo mật",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "lab"
+   },
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CI/CD & Phát hành."
+  }
+ },
+ "CI/CD & Phát hành › Kiểm tra chặng: CI/CD & Phát hành": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 0.7 — Kiểm tra Mục 0 (GitHub Actions)\n- 11.4 — Kiểm tra Chương 11 (Git & GitHub)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/github-actions/learn?lessonSlug=ga-0-7-kiem-tra",
+    "ten": "0.7 — Kiểm tra Mục 0",
+    "nguon": "GitHub Actions · Mục 0",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/git/learn?lessonSlug=git-11-3-quiz",
+    "ten": "11.4 — Kiểm tra Chương 11",
+    "nguon": "Git & GitHub · Chương 11",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CI/CD & Phát hành › Thực hành chặng: CI/CD & Phát hành"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CI/CD & Phát hành, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: ứng dụng iOS đưa lên TestFlight": {
+  "body": "**Vì sao cần:** Có người khác cài trên máy họ thì mới biết ứng dụng thật sự chạy.\n\n### Yêu cầu\n\n- SwiftUI, điều hướng, lưu cục bộ\n- Gọi API bằng async/await\n- Hỗ trợ cỡ chữ lớn và VoiceOver\n- Bản TestFlight\n\n### Làm từng bước\n\n1. Vẽ màn hình\n2. Dựng mô hình và lưu trữ\n3. Thêm mạng\n4. Kiểm khả năng tiếp cận\n5. Đưa lên TestFlight\n\n**Đạt khi:** 3 người cài và dùng xong việc chính, VoiceOver đọc đúng các nút.\n\n> Đưa lên TestFlight cần tài khoản Apple Developer trả phí. Chưa có thì cài trực tiếp lên máy của bạn và máy bạn bè.",
+  "lessons": [
+   {
+    "href": "/code-lab/swiftui-ios",
+    "ten": "Code Lab: SwiftUI (iOS)",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 2400,
+   "batBuoc": true,
+   "lamDuoc": "Có ứng dụng iOS người khác cài được."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. State, Binding, Observable khác nhau thế nào?\n2. Tác vụ bị huỷ khi nào?\n3. Vòng giữ bộ nhớ hay xảy ra ở đâu?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: ứng dụng iOS đưa lên TestFlight"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

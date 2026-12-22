@@ -1977,7 +1977,7 @@ ${details('Xem toàn bộ lab8-solution.sh', code(SOL, 'bash'))}
 `;
 
 export default {
-  title: 'Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming|||Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica',
+  title: 'Lab 8 — CT Shop: backups that restore, a read-only account, a streaming replica|||Lab 8 — CT Shop: sao lưu khôi phục được, tài khoản chỉ đọc, bản sao streaming',
   slug: 'postgresql-lab-8-sao-luu-nhan-ban-ct-shop',
   type: 'LESSON',
   description: 'Lab 8 sau Chương 15: role nhóm report_ro + tài khoản kế toán ketoan chỉ đọc (ma trận has_table_privilege, mặc định không phải bức tường, ALTER DEFAULT PRIVILEGES cả FOR ROLE của app), pg_dump -Fc + globals khôi phục ở máy thứ hai và đối soát bằng dấu vân tay md5 + diff, sự cố xoá nhầm 78 đánh giá lấy lại đúng dòng (pg_restore -f -, OVERRIDING SYSTEM VALUE), script sao lưu ngây thơ báo ✅ với tệp 20 byte vs script pipefail/gzip -t/dump complete, bản sao streaming 2 container (pg_basebackup -R -C --checkpoint=fast), độ trễ byte/ms dưới pgbench và khi nhập 500.000 dòng, bẫy giây-từ-commit-cuối, read-your-writes đo bằng Node + Prisma read replicas, slot giữ WAL khi bản sao chết + max_slot_wal_keep_size, failover pg_promote. Output thật PostgreSQL 17.11.',

@@ -1475,15 +1475,7 @@
   ]
  },
  "Modules & Tooling › go mod (Modules & Dependencies)": {
-  "body": "**Go modules** là hệ thống quản lý phiên bản và phụ thuộc chuẩn của Go (từ Go 1.11, mặc định từ 1.16). Một *module* là tập các package được phát hành cùng nhau, định danh bằng một **module path** (thường là địa chỉ repo như `github.com/ban/duan`) và mô tả trong tệp `go.mod` ở thư mục gốc.\n\n### Vì sao cần biết\nMọi dự án Go hiện đại đều dùng modules. Chúng cho build tái lập được: cùng `go.mod` + `go.sum` thì mọi máy lấy đúng cùng phiên bản thư viện, không còn \"máy tôi chạy được\".\n\n### Ý chính\n- Tạo module: `go mod init github.com/ban/duan` sinh `go.mod`.\n- `go.mod` chứa: dòng `module`, phiên bản Go (`go 1.22`), các `require` kèm phiên bản, có thể có `replace`, `exclude`, `retract`.\n- `go.sum` lưu mã băm (checksum) của từng phiên bản phụ thuộc để phát hiện thay đổi trái phép — **commit cả hai** tệp vào git.\n- Phiên bản theo **semantic versioning** (`v1.4.2`). Từ `v2` trở lên, module path phải có hậu tố `/v2`.\n- Go chọn phiên bản bằng **Minimal Version Selection**: dùng phiên bản *thấp nhất* thoả mọi yêu cầu, nên build ổn định và dự đoán được (khác với \"lấy mới nhất\" của một số công cụ).\n- Thêm phụ thuộc: chỉ cần `import` trong code rồi `go mod tidy`, hoặc `go get github.com/x/y@v1.2.3`.\n\n```text\nmodule github.com/ban/duan\n\ngo 1.22\n\nrequire (\n    github.com/google/uuid v1.6.0\n    golang.org/x/sync v0.7.0\n)\n```\n\n### Lỗi hay gặp\n- Không commit `go.sum`.\n- Lẫn module path với tên thư mục; path import phải khớp `module`.\n- Quên hậu tố `/v2` khi dùng thư viện đã lên v2.\n\nBài Semver và lockfile bên dưới dạy ý tưởng tương ứng ở hệ npm: ký hiệu phiên bản, lockfile giữ build lặp lại được. Go khác ở chỗ dùng Minimal Version Selection và `go.sum`.",
-  "lessons": [
-   {
-    "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
-    "ten": "4.2 — Semver và lockfile",
-    "nguon": "Node.js · Chương 4",
-    "kieu": "video"
-   }
-  ]
+  "body": "**Go modules** là hệ thống quản lý phiên bản và phụ thuộc chuẩn của Go (từ Go 1.11, mặc định từ 1.16). Một *module* là tập các package được phát hành cùng nhau, định danh bằng một **module path** (thường là địa chỉ repo như `github.com/ban/duan`) và mô tả trong tệp `go.mod` ở thư mục gốc.\n\n### Vì sao cần biết\nMọi dự án Go hiện đại đều dùng modules. Chúng cho build tái lập được: cùng `go.mod` + `go.sum` thì mọi máy lấy đúng cùng phiên bản thư viện, không còn \"máy tôi chạy được\".\n\n### Ý chính\n- Tạo module: `go mod init github.com/ban/duan` sinh `go.mod`.\n- `go.mod` chứa: dòng `module`, phiên bản Go (`go 1.22`), các `require` kèm phiên bản, có thể có `replace`, `exclude`, `retract`.\n- `go.sum` lưu mã băm (checksum) của từng phiên bản phụ thuộc để phát hiện thay đổi trái phép — **commit cả hai** tệp vào git.\n- Phiên bản theo **semantic versioning** (`v1.4.2`). Từ `v2` trở lên, module path phải có hậu tố `/v2`.\n- Go chọn phiên bản bằng **Minimal Version Selection**: dùng phiên bản *thấp nhất* thoả mọi yêu cầu, nên build ổn định và dự đoán được (khác với \"lấy mới nhất\" của một số công cụ).\n- Thêm phụ thuộc: chỉ cần `import` trong code rồi `go mod tidy`, hoặc `go get github.com/x/y@v1.2.3`.\n\n```text\nmodule github.com/ban/duan\n\ngo 1.22\n\nrequire (\n    github.com/google/uuid v1.6.0\n    golang.org/x/sync v0.7.0\n)\n```\n\n### Lỗi hay gặp\n- Không commit `go.sum`.\n- Lẫn module path với tên thư mục; path import phải khớp `module`.\n- Quên hậu tố `/v2` khi dùng thư viện đã lên v2.\n\nBài Semver và lockfile bên dưới dạy ý tưởng tương ứng ở hệ npm: ký hiệu phiên bản, lockfile giữ build lặp lại được. Go khác ở chỗ dùng Minimal Version Selection và `go.sum`."
  },
  "Modules & Tooling › go fmt / go vet / golangci-lint": {
   "body": "Ba lớp công cụ giữ code Go sạch: **`go fmt`** định dạng tự động, **`go vet`** bắt lỗi tĩnh mà trình biên dịch bỏ qua, và **`golangci-lint`** chạy gộp nhiều linter cùng lúc theo cấu hình của dự án.\n\n### Ý chính\n- `gofmt`/`go fmt` quyết định *toàn bộ* kiểu trình bày (thụt dòng bằng tab, khoảng trắng, xuống dòng). Cả cộng đồng dùng chung một kiểu nên không có tranh luận phong cách trong review.\n- `go vet ./...` tìm các lỗi đáng ngờ: sai định dạng `Printf`, sao chép khoá, struct tag hỏng, `cancel` bị quên.\n- `golangci-lint run` chạy `govet`, `staticcheck`, `errcheck`, `gosec`... song song, cấu hình bằng `.golangci.yml`, có cache nên chạy lại nhanh.\n- Quy trình gợi ý: định dạng khi lưu (trong editor), `go vet` + lint trong CI, chặn merge khi đỏ.\n- Với dự án cũ có nhiều cảnh báo, `golangci-lint` hỗ trợ chỉ xét phần code mới (`--new-from-rev`).\n\n```bash\ngo fmt ./...\ngo vet ./...\ngolangci-lint run\n```\n\n### Lỗi hay gặp\n- Bật mọi linter cùng lúc rồi bị ngập cảnh báo; bắt đầu với bộ nhỏ (`govet`, `staticcheck`, `errcheck`, `unused`).\n- Dùng `//nolint` tràn lan, không kèm lý do.\n- Không ghim phiên bản linter nên CI đổi kết quả khi có bản mới.\n\nBài phân tích tĩnh của môn Kiểm thử phần mềm bên dưới giới thiệu khái niệm và các công cụ tương tự cho Java/JavaScript (PMD, SonarQube, ESLint); ý tưởng \"máy đọc code tìm lỗi mà không chạy\" giống hệt.",
@@ -1491,7 +1483,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab1-static-analysis",
     "ten": "Lab 1.9 — Công cụ phân tích tĩnh: PVS-Studio, SonarQube, ESLint, PMD, FindBugs/SpotBugs",
-    "nguon": "Software Testing · Lab 1 (tài liệu FLM) — Review code & phâ",
+    "nguon": "Software Testing · Lab 1",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"
@@ -1680,7 +1672,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab1-static-analysis",
     "ten": "Lab 1.9 — Công cụ phân tích tĩnh: PVS-Studio, SonarQube, ESLint, PMD, FindBugs/SpotBugs",
-    "nguon": "Software Testing · Lab 1 (tài liệu FLM) — Review code & phâ",
+    "nguon": "Software Testing · Lab 1",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"
@@ -1693,7 +1685,7 @@
    {
     "href": "/courses/software-testing/learn?lessonSlug=swt301-lab1-static-analysis",
     "ten": "Lab 1.9 — Công cụ phân tích tĩnh: PVS-Studio, SonarQube, ESLint, PMD, FindBugs/SpotBugs",
-    "nguon": "Software Testing · Lab 1 (tài liệu FLM) — Review code & phâ",
+    "nguon": "Software Testing · Lab 1",
     "kieu": "lab",
     "academy": true,
     "ma": "SWT301"
@@ -1709,12 +1701,6 @@
  "Modules & Tooling › Sử dụng package bên thứ ba": {
   "body": "Phần lớn dự án thật không tự viết mọi thứ: bạn dùng router, logger, driver cơ sở dữ liệu do cộng đồng làm. Go quản lý chúng bằng **module**: mỗi thư viện là một module có phiên bản, và dự án của bạn ghi lại nó trong `go.mod`.\n\n### Quy trình thông thường\n1. Thêm `import \"github.com/gin-gonic/gin\"` vào code (hoặc chạy trực tiếp `go get`).\n2. `go get github.com/gin-gonic/gin@latest` tải module, ghi dòng `require` vào `go.mod` và băm kiểm tra vào `go.sum`.\n3. `go mod tidy` đồng bộ lại: thêm module còn thiếu mà code đang import, xoá module không còn dùng.\n\n```bash\ngo get go.uber.org/zap@v1.27.0   # ghim đúng phiên bản\ngo get -u ./...                  # nâng cấp các phụ thuộc lên bản nhỏ/vá mới nhất\ngo mod tidy                      # dọn dẹp\ngo list -m all                   # xem toàn bộ cây phụ thuộc\n```\n\n### Ý chính\n- `go.mod` ghi **phiên bản tối thiểu** cần dùng (Go chọn bản thấp nhất thoả mọi yêu cầu, gọi là minimal version selection). Khác với npm, không có lockfile riêng vì `go.mod` kiêm luôn vai trò đó.\n- `go.sum` chứa mã băm của từng module; nó bảo vệ bạn khỏi việc nội dung một phiên bản bị đổi âm thầm. Hãy commit cả hai file.\n- Phiên bản theo semver: `v1.2.3`. Module từ `v2` trở lên phải có hậu tố `/v2` trong import path.\n- Công cụ dòng lệnh (không import vào code) thì cài bằng `go install pkg@version`, không dùng `go get`.\n\n### Lỗi hay gặp\n- Sửa `go.mod` bằng tay rồi quên `go mod tidy`, khiến `go.sum` thiếu dòng.\n- Không commit `go.sum`; máy khác hoặc CI sẽ báo \"missing go.sum entry\".\n- Nâng cấp hàng loạt bằng `-u` rồi bị vỡ vì một phụ thuộc đổi API; nên nâng từng cái và chạy test.\n- Dùng `replace` trỏ vào đường dẫn máy cá nhân rồi lỡ commit.\n\nLưu ý: web hiện chưa có bài riêng về Go modules; bài đi kèm là bài về semver và lockfile của npm (Node.js) — cùng ý tưởng ràng buộc phiên bản, nhưng cơ chế của Go khác như trên.\n\n### Tự kiểm tra\n1. `go.sum` bảo vệ bạn khỏi điều gì?\n2. Khi nào nên chạy `go mod tidy`?",
   "lessons": [
-   {
-    "href": "/courses/nodejs/learn?lessonSlug=nodejs-4-2-semver-lockfile",
-    "ten": "4.2 — Semver và lockfile",
-    "nguon": "Node.js · Chương 4",
-    "kieu": "video"
-   },
    {
     "href": "/simulation?scenario=nodejs-semver",
     "ten": "Semver và lockfile",
@@ -1781,12 +1767,6 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-1-ket-noi-va-pool",
     "ten": "7.1 — Vì sao cần cơ sở dữ liệu, và một kết nối thật sự tốn gì",
     "nguon": "Node.js · Chương 7",
-    "kieu": "video"
-   },
-   {
-    "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
-    "ten": "9.4 — Connection pool, tính bằng số học",
-    "nguon": "Prisma ORM · Chương 9",
     "kieu": "video"
    }
   ]
@@ -1946,15 +1926,7 @@
   ]
  },
  "Web & Database › ORMs & DB Access": {
-  "body": "Trong Go, bạn có một dải lựa chọn truy cập cơ sở dữ liệu, từ SQL thuần tới ORM đầy đủ. Không có đáp án duy nhất, chỉ có đánh đổi giữa kiểm soát và tiện lợi.\n\n### Các lựa chọn\n- **`database/sql` + driver (pgx...)**: tự viết SQL, tự `Scan`; nhiều mã lặp nhưng rõ ràng, dễ tối ưu.\n- **sqlx**: mở rộng `database/sql`, tự ánh xạ hàng vào struct (`db.Select(&users, query)`), vẫn là SQL thuần.\n- **sqlc**: bạn viết file `.sql`, công cụ **sinh code Go** có kiểu an toàn; sai SQL bị bắt lúc sinh code.\n- **GORM**: ORM đầy đủ, migration, quan hệ, hook; tiện nhất, nhưng che giấu SQL.\n- **ent**: sinh code từ lược đồ khai báo bằng Go, truy vấn có kiểu mạnh, đồ thị quan hệ.\n\n### Chọn thế nào\n- Truy vấn phức tạp, hiệu năng quan trọng: sqlc hoặc pgx thuần.\n- CRUD nhiều bảng, ra sản phẩm nhanh: GORM hoặc ent.\n- Dù chọn gì, hãy nắm SQL bên dưới, theo dõi số truy vấn mỗi request (tránh N+1), dùng transaction đúng chỗ và quản lý migration có phiên bản.\n\nBài về pool kết nối bên dưới áp dụng cho mọi lựa chọn.",
-  "lessons": [
-   {
-    "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
-    "ten": "9.4 — Connection pool, tính bằng số học",
-    "nguon": "Prisma ORM · Chương 9",
-    "kieu": "video"
-   }
-  ]
+  "body": "Trong Go, bạn có một dải lựa chọn truy cập cơ sở dữ liệu, từ SQL thuần tới ORM đầy đủ. Không có đáp án duy nhất, chỉ có đánh đổi giữa kiểm soát và tiện lợi.\n\n### Các lựa chọn\n- **`database/sql` + driver (pgx...)**: tự viết SQL, tự `Scan`; nhiều mã lặp nhưng rõ ràng, dễ tối ưu.\n- **sqlx**: mở rộng `database/sql`, tự ánh xạ hàng vào struct (`db.Select(&users, query)`), vẫn là SQL thuần.\n- **sqlc**: bạn viết file `.sql`, công cụ **sinh code Go** có kiểu an toàn; sai SQL bị bắt lúc sinh code.\n- **GORM**: ORM đầy đủ, migration, quan hệ, hook; tiện nhất, nhưng che giấu SQL.\n- **ent**: sinh code từ lược đồ khai báo bằng Go, truy vấn có kiểu mạnh, đồ thị quan hệ.\n\n### Chọn thế nào\n- Truy vấn phức tạp, hiệu năng quan trọng: sqlc hoặc pgx thuần.\n- CRUD nhiều bảng, ra sản phẩm nhanh: GORM hoặc ent.\n- Dù chọn gì, hãy nắm SQL bên dưới, theo dõi số truy vấn mỗi request (tránh N+1), dùng transaction đúng chỗ và quản lý migration có phiên bản.\n\nBài về pool kết nối bên dưới áp dụng cho mọi lựa chọn."
  },
  "Web & Database › Realtime Communication": {
   "body": "Có ba kỹ thuật chính để dữ liệu đến người dùng ngay khi phát sinh, và chọn đúng loại giúp tiết kiệm công sức đáng kể.\n\n### So sánh\n- **Polling**: client hỏi đi hỏi lại. Dễ nhất, tốn lời gọi, trễ theo chu kỳ hỏi.\n- **Server-Sent Events (SSE)**: một chiều server → client trên HTTP thường, tự nối lại, dùng được qua proxy dễ dàng. Hợp thông báo, tiến độ, luồng chữ.\n- **WebSocket**: hai chiều, kết nối bền. Hợp chat, cộng tác, trò chơi.\n\nSSE trong Go khá đơn giản: đặt `Content-Type: text/event-stream`, ghi `data: ...\n\n` rồi gọi `Flush()` qua `http.Flusher`, và dừng khi `r.Context().Done()`.\n\n### Ý chính khi triển khai\n- Mỗi kết nối bền tốn một goroutine hoặc hơn; Go chịu được hàng chục nghìn, nhưng phải dọn khi client rời.\n- Nhiều bản server cần bus chung (Redis Pub/Sub, NATS) hoặc dịch vụ như Centrifugo.\n- Đặt heartbeat để phát hiện kết nối chết và để proxy không cắt kết nối nhàn rỗi.\n- Có kế hoạch cho việc nối lại và lấy phần tin bị lỡ.\n\nBài bên dưới so sánh polling, SSE và WebSocket ở mức hợp đồng API.",
@@ -2183,5 +2155,343 @@
  },
  "Triển khai › Plugins & Dynamic Loading": {
   "body": "Package `plugin` của Go cho phép dựng một package thành **shared object** (`.so`) rồi nạp động lúc chạy, để mở rộng chương trình mà không cần dựng lại chương trình chính.\n\n```go\n// plugin/hello.go\npackage main\nimport \"fmt\"\nfunc Chao(ten string) { fmt.Println(\"xin chào\", ten) }\nvar Phienban = \"1.0\"\n```\n```bash\ngo build -buildmode=plugin -o hello.so ./plugin\n```\n```go\np, err := plugin.Open(\"hello.so\")\nif err != nil { log.Fatal(err) }\nsym, _ := p.Lookup(\"Chao\")\nsym.(func(string))(\"An\")\n```\n\n### Hạn chế quan trọng\n- Chỉ hỗ trợ Linux, FreeBSD và macOS; không có Windows.\n- Cần bật cgo, nên mất lợi thế binary tĩnh.\n- Plugin và chương trình chính phải dựng **cùng phiên bản Go, cùng cờ và cùng phiên bản mọi package chung**; lệch là lỗi lúc nạp.\n- Không thể gỡ (unload) plugin khỏi tiến trình.\n- Khó dùng với cross-compile.\n\n### Các lựa chọn thay thế\nVì những giới hạn trên, nhiều dự án dùng cách khác: giao tiếp qua **tiến trình riêng** bằng gRPC (mô hình của HashiCorp go-plugin), WebAssembly (ví dụ chạy module wasm bằng wazero), hoặc đơn giản dùng interface và đăng ký lúc biên dịch. Hãy cân nhắc kỹ trước khi chọn `plugin`."
+ },
+ "Giới thiệu › Thực hành chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Giới thiệu."
+  }
+ },
+ "Giới thiệu › Kiểm tra chặng: Giới thiệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao một chương trình Go dễ triển khai hơn một chương trình Node.js cần cài môi trường?\n2. Vì sao `fmt.Println` nhận được mọi kiểu?\n3. Vì sao `case nil` cần riêng?\n4. Vì sao `Stack[int]` phải ghi rõ `int`?\n5. Vì sao nên dùng `bufio.Scanner` cho tệp lớn?\n6. Vì sao nên cài `gopls`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Giới thiệu › Thực hành chặng: Giới thiệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Giới thiệu, phần nào cần học lại."
+  }
+ },
+ "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Cú pháp cơ bản."
+  }
+ },
+ "Cú pháp cơ bản › Kiểm tra chặng: Cú pháp cơ bản": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. `./...` nghĩa là gì?\n2. Làm sao đưa dấu backtick vào raw string?\n3. Hai dạng ép kiểu nào sao chép, dạng nào chia sẻ dữ liệu?\n4. Nhúng khác kế thừa ở điểm nào?\n5. Header của slice gồm những gì?\n6. Biến `i` trong `for i, r := range s` là gì?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Cú pháp cơ bản › Thực hành chặng: Cú pháp cơ bản"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Cú pháp cơ bản, phần nào cần học lại."
+  }
+ },
+ "Hàm & Cấu trúc dữ liệu › Thực hành chặng: Hàm & Cấu trúc dữ liệu": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Hàm & Cấu trúc dữ liệu."
+  }
+ },
+ "Hàm & Cấu trúc dữ liệu › Kiểm tra chặng: Hàm & Cấu trúc dữ liệu": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Vì sao interface định nghĩa ở nơi dùng?\n2. `rune` là kiểu gì thực chất?\n3. Vì sao độ dài array là một phần của kiểu?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Hàm & Cấu trúc dữ liệu › Thực hành chặng: Hàm & Cấu trúc dữ liệu"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Hàm & Cấu trúc dữ liệu, phần nào cần học lại."
+  }
+ },
+ "Error Handling › Thực hành chặng: Error Handling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Error Handling."
+  }
+ },
+ "Error Handling › Kiểm tra chặng: Error Handling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. error là giá trị (không phải exception): nó giải quyết việc gì, và khi nào không nên dùng?\n2. panic / recover: nó giải quyết việc gì, và khi nào không nên dùng?\n3. Error Handling Basics (Xử lý lỗi cơ bản): nó giải quyết việc gì, và khi nào không nên dùng?\n4. Sentinel Errors (errors.New): nó giải quyết việc gì, và khi nào không nên dùng?\n5. Stack Traces & Debugging: nó giải quyết việc gì, và khi nào không nên dùng?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Error Handling › Thực hành chặng: Error Handling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Error Handling, phần nào cần học lại."
+  }
+ },
+ "Concurrency › Thực hành chặng: Concurrency": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Concurrency."
+  }
+ },
+ "Concurrency › Kiểm tra chặng: Concurrency": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.9 — Kiểm tra Chương 4 (Operating Systems for Developers)\n- 5.5 — Kiểm tra Chương 5 (Operating Systems for Developers)\n\n**Đạt khi:** quiz đúng từ 80% trở lên.",
+  "lessons": [
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-4-9-quiz",
+    "ten": "4.9 — Kiểm tra Chương 4",
+    "nguon": "Operating Systems for Developers · Chương 4",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-5-5-quiz",
+    "ten": "5.5 — Kiểm tra Chương 5",
+    "nguon": "Operating Systems for Developers · Chương 5",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Concurrency › Thực hành chặng: Concurrency"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Concurrency, phần nào cần học lại."
+  }
+ },
+ "Modules & Tooling › Thực hành chặng: Modules & Tooling": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Modules & Tooling."
+  }
+ },
+ "Modules & Tooling › Kiểm tra chặng: Modules & Tooling": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 4.6 — Kiểm tra: viết Dockerfile (Docker)\n\n### Tự trả lời\n\n1. Module path khác tên thư mục dự án như thế nào?\n2. `go.sum` bảo vệ bạn khỏi điều gì?\n3. Khác biệt giữa `t.Errorf` và `t.Fatalf`?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-4-6-quiz",
+    "ten": "4.6 — Kiểm tra: viết Dockerfile",
+    "nguon": "Docker · Chương 4",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Modules & Tooling › Thực hành chặng: Modules & Tooling"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Modules & Tooling, phần nào cần học lại."
+  }
+ },
+ "Web & Database › Thực hành chặng: Web & Database": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Web & Database."
+  }
+ },
+ "Web & Database › Kiểm tra chặng: Web & Database": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Handler trong Go được định nghĩa bằng giao diện nào?\n2. Vì sao `sql.Open` thành công chưa chắc kết nối được?\n3. WebSocket bắt đầu từ HTTP như thế nào?\n4. Vì sao dùng `pgxpool` thay vì một kết nối đơn `pgx.Conn` trong dịch vụ web?\n5. `Preload` giải quyết vấn đề gì?\n6. Điều gì xảy ra nếu bạn viết `log.Info().Str(\"a\",\"b\")` mà không có `.Msg()`?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Web & Database › Thực hành chặng: Web & Database"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Web & Database, phần nào cần học lại."
+  }
+ },
+ "CLI & Nâng cao › Thực hành chặng: CLI & Nâng cao": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Go**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng CLI & Nâng cao."
+  }
+ },
+ "CLI & Nâng cao › Kiểm tra chặng: CLI & Nâng cao": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\nQuiz trên web cho chặng này: sắp có. Trong lúc chờ, trả lời các câu dưới đây bằng lời của bạn, mỗi câu dưới một phút.\n\n### Tự trả lời\n\n1. Khi nào nên chuyển từ `flag` sang Cobra?\n2. Subtest giúp gì khi một ca hỏng?\n3. Vì sao nên truyền cả router vào `ServeHTTP` thay vì gọi riêng handler?\n4. `b.N` do ai quyết định?\n5. Độ phủ 100% có nghĩa là không còn lỗi không?\n6. Vì sao phải truyền con trỏ khi muốn ghi vào field bằng reflection?\n\n**Đạt khi:** trả lời được các câu trên mà không mở lại bài.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "CLI & Nâng cao › Thực hành chặng: CLI & Nâng cao"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng CLI & Nâng cao, phần nào cần học lại."
+  }
+ },
+ "Triển khai › Thực hành chặng: Triển khai": {
+  "body": "**Vì sao cần:** Đọc hiểu chưa đủ. Chặng này chỉ chắc khi bạn tự làm ra được kết quả và biết mình kẹt ở đâu.\n\n### Làm gì\n\n- **Code Lab: Docker**: chọn 3 bài đúng chủ đề của chặng, từ dễ đến vừa.\n\nLab riêng cho chặng này trên web: sắp có. Trong lúc chờ, luyện bằng Code Lab ở trên.\n\n**Đạt khi:** xong ít nhất một mục mà không nhìn lời giải, chạy lại được từ đầu, và ghi 3 dòng: kẹt ở đâu, sửa thế nào, lần sau làm gì khác.",
+  "lessons": [
+   {
+    "href": "/code-lab/docker",
+    "ten": "Code Lab: Docker",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   }
+  ],
+  "soDo": {
+   "loai": "thuc-hanh",
+   "phut": 60,
+   "batBuoc": true,
+   "lamDuoc": "Tự làm được phần việc chính của chặng Triển khai."
+  }
+ },
+ "Triển khai › Kiểm tra chặng: Triển khai": {
+  "body": "**Vì sao cần:** Tự trả lời trước khi xem đáp án cho biết bạn hiểu tới đâu. Sai câu nào, quay lại đúng bước đó.\n\n### Làm quiz\n\n- 6.6 — Trắc nghiệm: ảnh nhỏ, ảnh an toàn (Docker)\n- 3.6 — Kiểm tra: image & registry (Docker)\n\n### Tự trả lời\n\n1. Khác biệt giữa `flat` và `cum`?\n2. Khi nào nên dùng `go tool trace` thay vì pprof?\n3. Hai biến môi trường nào chọn đích dựng?\n4. Vì sao write barrier cần thiết khi đánh dấu đồng thời?\n\n**Đạt khi:** quiz đúng từ 80% trở lên, và trả lời được các câu trên mà không mở lại bài.",
+  "lessons": [
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-6-6-quiz",
+    "ten": "6.6 — Trắc nghiệm: ảnh nhỏ, ảnh an toàn",
+    "nguon": "Docker · Chương 6",
+    "kieu": "quiz"
+   },
+   {
+    "href": "/courses/docker/learn?lessonSlug=dk-3-6-quiz",
+    "ten": "3.6 — Kiểm tra: image & registry",
+    "nguon": "Docker · Chương 3",
+    "kieu": "quiz"
+   }
+  ],
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 20,
+   "batBuoc": true,
+   "canTruoc": [
+    "Triển khai › Thực hành chặng: Triển khai"
+   ],
+   "lamDuoc": "Biết chắc mình đã nắm phần nào của chặng Triển khai, phần nào cần học lại."
+  }
+ },
+ "Dự án tổng hợp › Dự án: dịch vụ rút gọn liên kết bằng Go": {
+  "body": "**Vì sao cần:** Đủ nhỏ để làm xong, đủ thật để gặp đồng thời, lỗi và triển khai.\n\n### Yêu cầu\n\n- API tạo và chuyển hướng\n- Lưu bền, đếm lượt bấm không mất\n- Test có -race\n- Một tệp chạy hoặc ảnh nhỏ\n\n### Làm từng bước\n\n1. Thiết kế gói và giao diện\n2. Viết xử lý HTTP và lưu trữ\n3. Đếm lượt bằng goroutine an toàn\n4. Test, đo, đóng gói\n\n**Đạt khi:** go test -race sạch, tắt dịch vụ không mất lượt đếm.",
+  "lessons": [
+   {
+    "href": "/code-lab/go",
+    "ten": "Code Lab: Go",
+    "nguon": "160 bài có máy chấm",
+    "kieu": "code-lab"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-4-2-sinh-ma",
+    "ten": "4.2 — Sinh mã ngắn không trùng trên nhiều máy chủ",
+    "nguon": "System Design in Practice · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-4-3-doc-nhanh",
+    "ten": "4.3 — Chuyển hướng nhanh: cache, biên và link nóng",
+    "nguon": "System Design in Practice · Chương 4",
+    "kieu": "bai-doc"
+   }
+  ],
+  "soDo": {
+   "loai": "du-an",
+   "phut": 1500,
+   "batBuoc": true,
+   "lamDuoc": "Có một dịch vụ Go chạy thật."
+  }
+ },
+ "Dự án tổng hợp › Kiểm tra cuối lộ trình": {
+  "body": "**Vì sao cần:** Một lộ trình xong khi bạn nói và làm được, không phải khi mọi ô đều xanh.\n\n### Tự chấm\n\n1. Khi nào dùng channel, khi nào dùng mutex?\n2. Lỗi được gói thế nào?\n3. context dùng để làm gì?\n\n**Đạt khi:** trả lời được mọi câu bằng ví dụ từ dự án của chính bạn. Câu nào phải nói chung chung thì quay lại chặng đó.",
+  "soDo": {
+   "loai": "kiem-tra",
+   "phut": 30,
+   "batBuoc": true,
+   "canTruoc": [
+    "Dự án tổng hợp › Dự án: dịch vụ rút gọn liên kết bằng Go"
+   ],
+   "lamDuoc": "Tự chấm được mức nắm cả lộ trình và biết học gì tiếp."
+  }
  }
 }

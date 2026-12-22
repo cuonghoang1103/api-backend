@@ -616,12 +616,12 @@ export default {
             'A service is repeatedly OOM-killed under load. Its unit has:' +
             code('[Service]\n' +
                  'Restart=always\n' +
-                 'MemoryMax=512M'),
+                 'MemoryMax=512M') +
             'Which change makes the machine behave better under the same load, and why?',
             'Một dịch vụ liên tục bị OOM giết khi có tải. Unit của nó có:' +
             code('[Service]\n' +
                  'Restart=always\n' +
-                 'MemoryMax=512M'),
+                 'MemoryMax=512M') +
             'Thay đổi nào làm cái máy hành xử TỐT HƠN dưới cùng mức tải ấy, và vì sao?',
           ),
           options: [
@@ -783,11 +783,11 @@ export default {
           prompt: B(
             'A cheap VPS. The application is slow, the CPU graph shows plenty of idle, and nothing in the application has changed. One field of <code>/proc/stat</code> is at 14%:' +
             code('cpu  122445 0 42571 43650101 4373 0 33630 0 0 0\n' +
-                 '     user nice system idle iowait irq softirq steal guest guest_nice'),
+                 '     user nice system idle iowait irq softirq steal guest guest_nice') +
             'Which field is worth reading here, and what does a persistently high value mean for you?',
             'Một cái VPS rẻ tiền. Ứng dụng chậm, đồ thị CPU vẫn còn đầy phần rảnh, và chẳng có gì trong ứng dụng thay đổi cả. Một trường của <code>/proc/stat</code> đang ở mức 14%:' +
             code('cpu  122445 0 42571 43650101 4373 0 33630 0 0 0\n' +
-                 '     user nice system idle iowait irq softirq steal guest guest_nice'),
+                 '     user nice system idle iowait irq softirq steal guest guest_nice') +
             'Trường nào đáng đọc ở đây, và một giá trị cao dai dẳng có nghĩa gì với bạn?',
           ),
           options: [
@@ -1318,13 +1318,13 @@ export default {
             code('15 3 * * * /usr/local/bin/sao-luu.sh >> /var/log/sao-luu.log 2>&1\n\n' +
                  'nice -n 19 ionice -c3 pg_dump -Fc -d thu -f "$TEP.tam"\n' +
                  'mv -f "$TEP.tam" "$TEP"\n' +
-                 'ls -1t "$DICH"/thu-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f'),
+                 'ls -1t "$DICH"/thu-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f') +
             'What is the <code>.tam</code> rename for, and which step is deliberately still missing from this script?',
             'Một mục cron sao lưu, kèm hai chi tiết mà người ta hay bỏ:' +
             code('15 3 * * * /usr/local/bin/sao-luu.sh >> /var/log/sao-luu.log 2>&1\n\n' +
                  'nice -n 19 ionice -c3 pg_dump -Fc -d thu -f "$TEP.tam"\n' +
                  'mv -f "$TEP.tam" "$TEP"\n' +
-                 'ls -1t "$DICH"/thu-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f'),
+                 'ls -1t "$DICH"/thu-*.dump 2>/dev/null | tail -n +15 | xargs -r rm -f') +
             'Cái đuôi <code>.tam</code> rồi đổi tên dùng để làm gì, và bước nào CỐ Ý vẫn còn thiếu trong script này?',
           ),
           options: [
@@ -1390,11 +1390,11 @@ export default {
           prompt: B(
             'One command from the front door, run at the start of an incident:' +
             code("curl -s -o /dev/null -w 'ma=%{http_code} tong=%{time_total}s\\n' \\\n" +
-                 '     --max-time 10 https://vidu.com/'),
+                 '     --max-time 10 https://vidu.com/') +
             'It separates three different investigations. Which classification is complete, and which row is the one people forget?',
             'Một câu lệnh gọi từ cửa trước, chạy ngay đầu một sự cố:' +
             code("curl -s -o /dev/null -w 'ma=%{http_code} tong=%{time_total}s\\n' \\\n" +
-                 '     --max-time 10 https://vidu.com/'),
+                 '     --max-time 10 https://vidu.com/') +
             'Nó tách ra ba cuộc điều tra khác nhau. Cách phân loại nào là ĐẦY ĐỦ, và dòng nào là dòng người ta hay quên?',
           ),
           options: [
@@ -1508,12 +1508,12 @@ export default {
             'A deploy reported success and nothing changed. Three commands, and four possible readings:' +
             code('curl -s http://cua-truoc/ban              # nguoi dung thay ban nao\n' +
                  'basename "$(readlink -f /srv/app/hien-tai)"  # symlink tro dau\n' +
-                 "ss -ltnp | grep ':3391 '                  # tien trinh nao giu cong"),
+                 "ss -ltnp | grep ':3391 '                  # tien trinh nao giu cong") +
             'Match the four readings to their causes. Which set is right?',
             'Một lần deploy báo thành công mà chẳng có gì thay đổi. Ba câu lệnh, và bốn cách đọc khả dĩ:' +
             code('curl -s http://cua-truoc/ban              # nguoi dung thay ban nao\n' +
                  'basename "$(readlink -f /srv/app/hien-tai)"  # symlink tro dau\n' +
-                 "ss -ltnp | grep ':3391 '                  # tien trinh nao giu cong"),
+                 "ss -ltnp | grep ':3391 '                  # tien trinh nao giu cong") +
             'Hãy ghép bốn cách đọc với nguyên nhân của chúng. Bộ nào đúng?',
           ),
           options: [

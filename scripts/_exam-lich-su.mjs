@@ -44,7 +44,9 @@ const conBong = (cu, moi) => cu.length > 0 && cu.filter((t) => moi.some((m) => g
 export function soSanhCau(cu, moi) {
   if (cu.kind !== moi.kind) return 0;
   if (cu.kind !== 'MCQ') return giong(cu.prompt, moi.prompt) >= 0.5 ? null : 0;
-  if (giong(cu.prompt, moi.prompt) < 0.6) return 0;
+  // Đề cũ còn NGUYÊN trong đề mới và phương án y hệt: chỉ là chép thêm phần đề bị thiếu (WEB-52).
+  const boSung = cu.prompt.length > 40 && chuanHoa(moi.prompt).includes(chuanHoa(cu.prompt)) && JSON.stringify(cu.options) === JSON.stringify(moi.options);
+  if (!boSung && giong(cu.prompt, moi.prompt) < 0.6) return 0;
   const ax = anhXaPhuongAn(cu.options, moi.options);
   if (!ax) return conBong(cu.options, moi.options) ? 'p' : 0;
   const doiKey = (k) => [...k].sort((x, y) => x - y).join();

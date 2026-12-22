@@ -12,6 +12,27 @@
 - **Ảnh hưởng:** `report.overallScore` vẫn trả số cũ vì app cũ hiện null thành 0. App iOS và desktop bản cũ còn thấy số tổng này tới khi cập nhật. Đường có AI chấm không đổi.
 - **Bài học:** vá lần thứ ba cùng một chỗ là dấu hiệu phép đo sai loại, không phải thiếu luật. Không đo được thì đừng in số.
 
+### 22/12/2026 — Phòng thi — đề tiếng Việt ghi "như trên" mà phía trên trống; 11 câu mất hẳn bản Việt (WEB-52, WEB52THIEU2212)
+- **Triệu chứng:** /exam/112: "(i)-(iv) như trên", "(M),(N) như trên", chỉ bản Anh có công thức. Đề Deploy VPS: bản Anh cụt câu hỏi, bản "Việt" là câu hỏi tiếng Anh.
+- **Nguyên nhân:** bản dịch viết tắt khi soạn, coi như người đọc thấy cả hai bản. Đề VPS: `B(en, vi)` bị gọi với BỐN tham số (dấu phẩy thay cho dấu +), JavaScript bỏ im hai tham số cuối.
+- **Cách sửa (commit cùng mục này):** chép dữ kiện từ bản Anh vào 85 câu của 15 đề (MAD101-PT 46, SSL101c 9, CSD201 7, DBI202 6, VPS 11, Git/Linux/PostgreSQL/Tailwind 6), 1 câu PRO192 trỏ rõ về Câu 2. `soSanhCau` coi đề được CHÉP THÊM phần thiếu là vẫn câu đó.
+- **Ảnh hưởng:** không đổi đáp án, mã câu, lượt thi cũ.
+- **Bài học:** `scripts/exam-noi-dung.test.mjs` chặn cả hai kiểu ở mọi đề. Hàm nhận đúng hai tham số thì nên ném lỗi khi thừa.
+
+### 22/12/2026 — Phòng thi — chữ cái phương án lệch ảnh; 6 đề gắn ảnh của câu KHÁC (WEB-52, WEB52ANH2212)
+- **Triệu chứng:** /exam/112 câu 1: ảnh B = (iv), E = (ii), web ngược lại, trong khi trang nói "khớp ảnh đề". Rà tiếp: cả 50 câu MAE101 đề 5 hiện ảnh của câu khác.
+- **Nguyên nhân:** KHÔNG phải do đợt xếp lại đáp án 22/12: đợt đó đổi 664 câu, 0 câu có ảnh. Hai câu chép sai thứ tự từ ngày soạn. Ảnh lệch vì đánh số ảnh theo thứ tự chụp, còn câu theo thứ tự khác (thiếu, trùng, hoặc bỏ một ảnh là lệch cả dãy).
+- **Cách sửa (commit cùng mục này):** đọc chữ trong ảnh bằng Vision của macOS rồi so với đề. Xếp lại 2 câu (MAD101 PT1-D6 câu 1, MAE101 D29 câu 50); đổi 202 đường dẫn ảnh về đúng câu ở MAE101 đề 5 (50), MAD101 đề 2 (12), ITE302c FE7 (28), MMA301 FE1 (12), PRO192 D31 (49), SWR302 FE19 (51).
+- **Ảnh hưởng:** seed tự đổi chỉ số lượt thi cũ; thử trên CSDL tạm: lượt trước, giữa và sau đợt 22/12 đều hiện đúng phương án đã chọn, điểm không đổi, seed lần hai không đổi gì (`exam.anhGoc.db.test.ts`). Đã soi đủ 1.274 câu MAD101/MAE101 (đề thật) và 40 câu mỗi môn còn lại; các môn đó có thể còn đề lệch ảnh.
+- **Bài học:** "nghi do lần sửa gần nhất" phải kiểm bằng git trước khi trả lại. Ảnh và câu nối nhau bằng số thứ tự thì phải có phép so nội dung.
+
+### 22/12/2026 — Phòng thi — rê chuột lên phương án trông như đã chọn (WEB-52)
+- **Triệu chứng:** viền tím khi rê giống hệt viền tím khi chọn; trên điện thoại, phương án vừa chạm rồi bỏ vẫn tím.
+- **Nguyên nhân:** `exam.css › .exam-opt:hover` dùng `--exam-accent`, cùng màu với `[data-selected]`; màn cảm ứng giữ `:hover` sau khi chạm.
+- **Cách sửa (commit cùng mục này):** rê chỉ đậm viền xám, đặt trong `@media (hover: hover) and (pointer: fine)`, không áp cho phương án đã chọn.
+- **Ảnh hưởng:** chỉ phòng thi; trang xem lại đã sửa ở WEB-47.
+- **Bài học:** một màu một nghĩa: màu "đã chọn" không dùng cho "đang trỏ vào".
+
 ### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
 - **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
 - **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.

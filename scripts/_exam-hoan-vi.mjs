@@ -13,6 +13,9 @@ const MO_DAU = '> Thứ tự phương án của câu này đã được xếp l�
 const RE_GHI_CHU = /> Thứ tự phương án của câu này đã được xếp lại\.[^\n]*mới: ([^\n]*)\.\n\n/;
 const RE_TRA_LOI = '**CuongMini trả lời:**\n';
 
+/** Câu có ẢNH ĐỀ GỐC (kể cả ảnh nằm trong đề bài hay phương án): chữ cái phải khớp ảnh ⇒ không bao giờ được xáo (WEB-52). */
+export const coAnhDe = (q) => !!q.imageUrl || /<img/i.test(`${q.prompt ?? ''}${JSON.stringify(q.options ?? '')}`);
+
 const chuoi = (o) => (Array.isArray(o) ? o.map((x) => String(x?.text ?? '')) : null);
 
 /** `anhXa[chỉ số cũ] = chỉ số mới`, hoặc null khi không phải "cùng bộ chữ, khác thứ tự". */

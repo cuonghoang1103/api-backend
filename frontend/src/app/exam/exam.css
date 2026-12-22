@@ -101,7 +101,10 @@ html.theme-dark .exam-badge-real { color: #fcd34d; }
   cursor: pointer; transition: border-color .12s ease, background .12s ease, transform .08s ease;
   min-height: 44px;
 }
-.exam-opt:hover { border-color: var(--exam-accent); background: var(--bg-surface-hover); }
+/* Rê chuột chỉ đậm viền trung tính, KHÔNG dùng tím: tím là "đã chọn" (WEB-52). Màn cảm ứng giữ :hover sau khi chạm nên không áp. */
+@media (hover: hover) and (pointer: fine) {
+  .exam-opt:not([data-selected="true"]):hover { border-color: var(--text-muted); }
+}
 .exam-opt[data-selected="true"] { border-color: var(--exam-accent); background: rgba(99,102,241,.1); }
 .exam-opt:active { transform: scale(.995); }
 /* Trang xem lại: phương án không bấm được, nên rê chuột không đổi gì — trước đây viền tím khi rê trông như đã chọn (WEB-47). */

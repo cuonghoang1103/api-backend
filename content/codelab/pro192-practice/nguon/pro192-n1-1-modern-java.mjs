@@ -21,7 +21,7 @@ const de1 = deJava({
 <p>${c('Main')} cho sẵn không ép kiểu lần nào: ${c('int code = codes.take()')} biên dịch được chỉ vì trình biên dịch biết T là ${c('Integer')}.</p>`,
   },
   yeuCau: { en: ['Do not change Main.java.', 'One class for every type: no Object field, no cast in Box.java.'], vi: ['Không sửa Main.java.', 'Một lớp cho mọi kiểu: không có trường kiểu Object, không ép kiểu trong Box.java.'] },
-  dauVao: { en: 'Commands: note &lt;text&gt;, code &lt;number&gt;, ticket &lt;seat&gt; &lt;price&gt;, look, open.', vi: 'Các lệnh: note &lt;chữ&gt;, code &lt;số&gt;, ticket &lt;ghế&gt; &lt;giá&gt;, look, open.' },
+  dauVao: { en: 'Commands: note <text>, code <number>, ticket <seat> <price>, look, open.', vi: 'Các lệnh: note <chữ>, code <số>, ticket <ghế> <giá>, look, open.' },
   dauRa: { en: 'One line per command.', vi: 'Mỗi lệnh một dòng.' },
   main: 'Main',
   quyTac: [{ id: 'R1', en: 'Box is really generic: no Object in Box.java', vi: 'Box thật sự generic: không có Object trong Box.java', re: String.raw`\bObject\b`, file: '^Box\\.java$' }],
@@ -115,7 +115,7 @@ public class Box<T> {
   ],
   loiHayGap: [
     { en: 'Using a field of type Object and casting in get(): it compiles, but a wrong type is discovered only at run time with ClassCastException.', vi: 'Dùng trường kiểu Object rồi ép kiểu trong get(): vẫn biên dịch, nhưng sai kiểu chỉ lộ ra lúc chạy bằng ClassCastException.' },
-    { en: 'Writing Box without <T> in the caller (a raw type): the compiler stops checking and prints an "unchecked" note.', vi: 'Viết Box không có <T> ở nơi gọi (kiểu thô): trình biên dịch thôi kiểm tra và in ghi chú "unchecked".' },
+    { en: 'Writing Box without &lt;T&gt; in the caller (a raw type): the compiler stops checking and prints an "unchecked" note.', vi: 'Viết Box không có &lt;T&gt; ở nơi gọi (kiểu thô): trình biên dịch thôi kiểm tra và in ghi chú "unchecked".' },
   ],
   giaiThich: { en: '<p>One source file serves three types. For <code>Box&lt;Integer&gt;</code> the compiler knows that <code>take()</code> returns an <code>Integer</code>, so <code>codes.take() + 1</code> is allowed; <code>codes.set("abc")</code> would not compile. That check happens before the program runs, which is the whole point of generics.</p>', vi: '<p>Một tệp mã phục vụ ba kiểu. Với <code>Box&lt;Integer&gt;</code>, trình biên dịch biết <code>take()</code> trả về <code>Integer</code> nên cho phép <code>codes.take() + 1</code>; còn <code>codes.set("abc")</code> sẽ không biên dịch. Việc kiểm đó diễn ra trước khi chương trình chạy, và đó chính là lợi ích của generics.</p>' },
 });
@@ -255,7 +255,7 @@ public class Pair<A, B> {
   ],
   loiHayGap: [
     { en: 'Swapping inside the same object: the fields have types A and B, so "first = second" does not compile. A new object of another type is the answer.', vi: 'Đổi chỗ ngay trong đối tượng: hai trường có kiểu A và B nên "first = second" không biên dịch. Phải tạo đối tượng mới thuộc kiểu khác.' },
-    { en: 'Declaring withSecond without <C>: the compiler reports "cannot find symbol class C".', vi: 'Khai báo withSecond mà thiếu <C>: trình biên dịch báo "cannot find symbol class C".' },
+    { en: 'Declaring withSecond without &lt;C&gt;: the compiler reports "cannot find symbol class C".', vi: 'Khai báo withSecond mà thiếu &lt;C&gt;: trình biên dịch báo "cannot find symbol class C".' },
   ],
   giaiThich: { en: '<p>The type of the result follows the values: <code>swap()</code> on <code>Pair&lt;String, Integer&gt;</code> returns <code>Pair&lt;Integer, String&gt;</code>, so <code>int shelf = label.getFirst()</code> needs no cast. Because every method builds a new pair, the original <code>place</code> prints the same text at the end.</p>', vi: '<p>Kiểu của kết quả đi theo giá trị: <code>swap()</code> trên <code>Pair&lt;String, Integer&gt;</code> trả <code>Pair&lt;Integer, String&gt;</code> nên <code>int shelf = label.getFirst()</code> không cần ép kiểu. Vì mọi phương thức đều tạo cặp mới, <code>place</code> ban đầu in ra y như cũ ở dòng cuối.</p>' },
 });

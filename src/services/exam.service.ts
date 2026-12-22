@@ -19,7 +19,8 @@ import { baiDaLuu, thongKeDeThat, xemLaiMoPhong, MODE_STANDARD } from './exam/mo
 import { cauHinhMon, MO_PHONG_MON } from './exam/moPhongConfig.js';
 import { thoiGianLamGiay } from './exam/thoiGianLam.js';
 import { chupDe, dungAnhChup, ghepLuotCu, lichSuDe, type KetQuaCau } from './exam/ghepLuotCu.js';
-import { chuanCauAnh, chuanDeAnh, kieuDe, laCauAnh, soPhaiChon, tinhDapAn } from './exam/deAnh.js';
+import './exam/anhDe.js';
+import { chuanCauAnh, chuanDeAnh, duDeCham, kieuDe, laCauAnh, soPhaiChon, tinhDapAn } from './exam/deAnh.js';
 import { biAn, deHien } from './exam/deAn.js';
 import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, nhanDe } from './exam/loaiDe.js';
 
@@ -60,7 +61,7 @@ function examHeader(e: {
 function questionForTaking(q: {
   id: number; kind: string; sortOrder: number; points: unknown; prompt: string;
   imageUrl: string | null; options: unknown; correctIndexes: number[]; language: string | null;
-  starterCode: string | null; expectedOutput: string | null; speakingPrompts: unknown; cheAnh?: [number, number, number, number] | null;
+  starterCode: string | null; expectedOutput: string | null; speakingPrompts: unknown; anhChe?: string | null;
 }, phaiChon = 0) {
   const options = Array.isArray(q.options)
     ? (q.options as Array<{ text?: string }>).map((o) => ({ text: String(o?.text ?? '') }))
@@ -73,9 +74,9 @@ function questionForTaking(q: {
   const selectCount = dapAn || phaiChon || 1;
   return {
     id: q.id, kind: q.kind as QuestionKind, sortOrder: q.sortOrder,
-    points: num(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
+    points: num(q.points), prompt: q.prompt, imageUrl: q.anhChe ?? q.imageUrl,
     options, selectCount, multiSelect: selectCount > 1 || (chiAnh && !dapAn && !phaiChon),
-    chiAnh, ...(chiAnh && q.cheAnh ? { cheAnh: q.cheAnh } : {}), coDapAn: q.kind !== 'MCQ' || dapAn > 0,
+    chiAnh, coDapAn: q.kind !== 'MCQ' || dapAn > 0,
     language: q.language, starterCode: q.starterCode,
     expectedOutput: q.expectedOutput,
     speakingPrompts: Array.isArray(q.speakingPrompts) ? q.speakingPrompts : null,
@@ -217,10 +218,12 @@ export async function chotLuotHetGio(attemptId: number, userId: number): Promise
 }
 
 /** Đề trắc nghiệm chưa có đáp án nào thì chỉ cho luyện (không đồng hồ, không điểm). */
-function dapAnDe(exam: { kind: string; questions: Array<{ kind: string; correctIndexes: number[] }> }) {
+export function dapAnDe(exam: { kind: string; questions: Array<{ kind: string; prompt: string; correctIndexes: number[] }> }) {
   const mcq = exam.kind === 'FE' ? exam.questions.filter((q) => q.kind === 'MCQ') : [];
-  const coDapAn = mcq.length ? tinhDapAn(mcq.filter((q) => q.correctIndexes?.length).length, mcq.length) : 'DU';
-  return { coDapAn, chiLuyen: mcq.length > 0 && mcq.length === exam.questions.length && coDapAn === 'KHONG' };
+  const co = mcq.filter((q) => q.correctIndexes?.length);
+  const coDapAn = mcq.length ? tinhDapAn(co.length, mcq.length) : 'DU';
+  // thamKhao: đáp án đọc tự động từ trang đề gốc, chưa có người soát ⇒ điểm không được dùng để cấp chứng nhận.
+  return { coDapAn, soDapAn: exam.questions.length - mcq.length + co.length, thamKhao: co.some(laCauAnh), chiLuyen: mcq.length > 0 && mcq.length === exam.questions.length && coDapAn === 'KHONG' };
 }
 
 // ── Attempts ──────────────────────────────────────────────────────────
@@ -406,8 +409,8 @@ export async function submitFinalExam(
   const mcqResults = perQuestion.filter((p) => p.kind !== 'CODE' && !p.ungraded);
   const chuaCoDapAn = perQuestion.filter((p) => p.kind !== 'CODE' && p.ungraded).length;
   const totalPoints = num(attempt.exam.totalPoints) || 10;
-  // Không câu nào chấm được ⇒ không có điểm (null), không phải 0 điểm.
-  const score = maxRaw ? Math.round((raw / maxRaw) * totalPoints * 100) / 100 : null;
+  // Không câu nào chấm được, hoặc chưa tới một nửa ⇒ không có điểm (null), không phải 0 điểm.
+  const score = maxRaw && duDeCham(perQuestion.length - chuaCoDapAn, perQuestion.length) ? Math.round((raw / maxRaw) * totalPoints * 100) / 100 : null;
   const passed = score == null ? null : score >= diemDat(totalPoints);
 
   const updated = await prisma.examAttempt.update({
@@ -465,7 +468,7 @@ export async function buildReview(attemptId: number, userId: number) {
 
   const questions = ds.map(({ q, banCu, conCau }, i) => ({
     id: q.id, kind: q.kind as QuestionKind, sortOrder: q.sortOrder,
-    points: num(q.points), prompt: q.prompt, imageUrl: q.imageUrl,
+    points: num(q.points), prompt: q.prompt, imageUrl: daNop ? q.imageUrl : (q as { anhChe?: string | null }).anhChe ?? q.imageUrl,
     options: Array.isArray(q.options) ? q.options : null,
     correctIndexes: daNop && Array.isArray(q.correctIndexes) ? q.correctIndexes : [],
     explanation: daNop ? q.explanation : null,
@@ -512,6 +515,7 @@ export async function buildReview(attemptId: number, userId: number) {
     course: attempt.exam.course ? { courseCode: attempt.exam.course.courseCode, slug: attempt.exam.course.slug } : null,
     exam: {
       ...examHeader(attempt.exam, attempt.exam.course?.courseCode, attempt.exam.questions.length),
+      thamKhao: dapAnDe(attempt.exam).thamKhao,
       kind: attempt.exam.kind as ExamKind, peType: (attempt.exam.peType || null) as PeType | null,
       passMark: diemDatCuaLuot(num(attempt.exam.totalPoints), attempt.score == null ? null : num(attempt.score), attempt.passed),
     },

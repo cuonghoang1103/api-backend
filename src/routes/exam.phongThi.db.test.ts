@@ -28,7 +28,7 @@ type U = { id: number; token: string };
 
 describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
   let base = ''; let server: ReturnType<express.Express['listen']>;
-  let u: U; let khac: U; let admin: U; let courseId = 0; let webId = 0;
+  let u: U; let khac: U; let ba: U; let admin: U; let courseId = 0; let webId = 0;
   const de: Record<string, number> = {};
 
   const mk = async (ten: string, quyen?: string): Promise<U> => {
@@ -56,16 +56,18 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
     const app = express(); app.use(express.json());
     app.use('/api/v1/exams/mock', mock); app.use('/api/v1/exams', exam); app.use(errorHandler);
     server = app.listen(0); base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
-    u = await mk('u'); khac = await mk('o'); admin = await mk('ad', 'ROLE_ADMIN');
+    u = await mk('u'); khac = await mk('o'); ba = await mk('b'); admin = await mk('ad', 'ROLE_ADMIN');
     courseId = (await prisma.course.create({ data: { title: 'React Test', slug: `${tag}-fpt`, courseCode: MA, academyType: 'FPT' } })).id;
     webId = (await prisma.course.create({ data: { title: 'Docker thử|||Docker thử', slug: `${tag}-web`, academyType: 'GENERAL' } })).id;
     datKhoDeAnh({
-      [`${MA}|SU26-FE`]: { pa: '4445444444', chon: '1121111111', dap: ['C', 'D', 'AC', 'E', 'A', 'B', 'B', 'B', 'B', 'B'] },
-      [`${MA}|SU26-FE-RE`]: { pa: '4444444444', chon: '1112111111', dap: Array(10).fill('') },
-      [`${MA}|SU26-FE-B5`]: { pa: '4444444444', chon: '1111111111', dap: ['A', 'A', ...Array(8).fill('')] },
+      [`${MA}|SU26-FE`]: { pa: '4445444444', chon: '1121111111', dap: ['C', 'D', 'AC', 'E', 'A', 'B', 'B', 'B', 'B', 'B'], che: { 3: [[0.04, 0.9, 0.12, 0.04]] }, chuPa: { 4: ['x < 1', 'Hai', 'Ba', 'Bốn'] } },
+      [`${MA}|SP26-FE-RE`]: { pa: '000', chon: '000', dap: ['', '', ''] },
+      [`${MA}|SU26-FE-RE`]: { pa: '4444444444', chon: '1112111111', dap: ['', 'A', ...Array(8).fill('')] },
+      [`${MA}|SU26-FE-B5`]: { pa: '4444444444', chon: '1111111111', dap: ['A', 'A', 'B', 'B', 'A', ...Array(5).fill('')] },
     });
     de.coDap = await taoAnh('SU26-FE', 10); de.khongDap = await taoAnh('SU26-FE-RE', 10); de.motPhan = await taoAnh('SU26-FE-B5', 10);
     de.viet = await taoAnh('SU26-FE-W', 1); de.pe = await taoAnh('SU26-PE-NO1', 3);
+    de.nhieu = await taoAnh('SP26-FE-RE', 3);
     const fe = await prisma.exam.create({ data: { courseId, kind: 'FE', code: 'FE1-SP26', title: `${MA} — Final Exam Đề 1 (SP26)|||${MA} — Đề thi cuối kỳ số 1 (SP26)`, isPublished: true, passMark: 4 } });
     de.chu = fe.id;
     await prisma.examQuestion.createMany({ data: Array.from({ length: 10 }, (_, i) => ({ examId: fe.id, kind: 'MCQ', sortOrder: i, prompt: `câu ${i}`, options: [{ text: 'a' }, { text: 'b' }], correctIndexes: [0], explanation: 'vì' })) });
@@ -75,7 +77,7 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
   });
   after(async () => {
     datKhoDeAnh(null);
-    const ids = [u.id, khac.id, admin.id];
+    const ids = [u.id, khac.id, ba.id, admin.id];
     await prisma.examAttempt.deleteMany({ where: { userId: { in: ids } } });
     await prisma.course.deleteMany({ where: { id: { in: [courseId, webId] } } });
     await prisma.appSetting.deleteMany({ where: { key: 'exam_an' } });
@@ -89,10 +91,14 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
     const kieu = (id: number) => { const e = ds.find((x: any) => x.id === id); return `${e.kind}/${e.peType}/${e.loai}`; };
     assert.equal(kieu(de.coDap), 'FE/null/FE');
     assert.equal(kieu(de.viet), 'PE/WRITE/FE');
+    assert.equal(kieu(de.nhieu), 'PE/WRITE/FE', 'mỗi trang nhiều câu: gõ bài, không có hàng nút A–D');
+    await prisma.exam.update({ where: { id: de.nhieu }, data: { kind: 'FE', peType: null } }); // sau khi chạy script sửa loại
+    const sau = (await goi(null, '/')).data.find((e: any) => e.id === de.nhieu); assert.equal(`${sau.kind}/${sau.peType}/${sau.loai}`, 'PE/WRITE/FE');
+    const lv = await goi(ba, `/${de.nhieu}/attempts`, 'POST', {}); assert.equal((await goi(ba, `/attempts/${lv.data.attemptId}/phong`)).data.kieu, 'VIET');
     assert.equal(kieu(de.pe), 'PE/WRITE/PE');
     assert.ok(ds.every((e: any) => e.passMark === 5), 'EX-07');
     const ov = (await goi(u, `/mock/${MA}/overview`)).data;
-    assert.deepEqual(ov.dePe.map((e: any) => e.id).sort(), [de.viet, de.pe].sort());
+    assert.deepEqual(ov.dePe.map((e: any) => e.id).sort(), [de.viet, de.pe, de.nhieu].sort());
     assert.ok(ov.deFe.some((e: any) => e.id === de.coDap));
     assert.equal((await goi(u, `/mock/${MA}/pe`, 'POST', { examId: de.coDap })).status, 400);
   });
@@ -121,6 +127,31 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
     assert.deepEqual(n.data.questions[2].correctIndexes, [0, 2]);
   });
 
+  it('ảnh in sẵn đáp án: trước khi nộp chỉ có đường ảnh đã xoá đáp án, nộp rồi mới thấy ảnh gốc', async () => {
+    const goc = /example\.invalid/; const sach = /\/api\/v1\/exams\/anh\/\d+-[0-9a-f]{24}\.webp$/;
+    const het = (ds: any[], re: RegExp) => ds.length === 10 && ds.every((q) => re.test(q.imageUrl));
+    const t = (await goi(ba, `/${de.coDap}/take`)).data;
+    assert.ok(het(t.questions, sach), 'cả đề, kể cả trang không in đáp án: đường ảnh gốc đánh số liền nhau');
+    assert.deepEqual([t.thamKhao, t.soDapAn], [true, 10]);
+    assert.deepEqual(t.questions[4].options.map((o: any) => o.text), ['x &lt; 1', 'Hai', 'Ba', 'Bốn'], 'trang in đậm đáp án: phương án in bằng chữ');
+    assert.equal(t.questions[3].options[0].text, 'A');
+    const s = await goi(ba, `/${de.coDap}/attempts`, 'POST', {});
+    assert.ok(het((await goi(ba, `/attempts/${s.data.attemptId}/phong`)).data.cau, sach));
+    assert.ok(het((await goi(ba, `/attempts/${s.data.attemptId}`)).data.questions, sach), 'mở trang kết quả khi chưa nộp');
+    const n = await goi(ba, `/attempts/${s.data.attemptId}/submit-fe`, 'POST', { answers: { [t.questions[0].id]: [2] } });
+    assert.ok(het(n.data.questions, goc)); assert.equal(n.data.exam.thamKhao, true);
+    // Luyện từng câu: câu đã kiểm mới trả ảnh gốc.
+    const l = await goi(ba, `/mock/${MA}/fe`, 'POST', { deId: de.coDap, cheDo: 'luyen' });
+    const p = (await goi(ba, `/attempts/${l.data.attemptId}/phong`)).data;
+    assert.ok(het(p.cau, sach)); assert.equal(p.de.thamKhao, true);
+    await goi(ba, `/attempts/${l.data.attemptId}/phong/kiem`, 'POST', { cauId: p.cau[0].id, chon: [0] });
+    assert.deepEqual((await goi(ba, `/attempts/${l.data.attemptId}/phong`)).data.cau.map((q: any) => goc.test(q.imageUrl)), [true, ...Array(9).fill(false)]);
+    assert.ok(het((await goi(ba, `/attempts/${l.data.attemptId}`)).data.questions, sach));
+    assert.equal((await goi(null, `/anh/${t.questions[0].id}-${'0'.repeat(24)}.webp`)).status, 404, 'sai chữ ký');
+    assert.ok(het((await goi(ba, `/${de.motPhan}/take`)).data.questions, goc), 'đề không in đáp án thì dùng thẳng ảnh gốc');
+    assert.deepEqual([(await goi(ba, `/${de.motPhan}/take`)).data.soDapAn, (await goi(ba, `/${de.chu}/take`)).data.thamKhao], [5, false]);
+  });
+
   it('đề chưa có đáp án: chỉ luyện, không đồng hồ, nộp không ra 0 điểm', async () => {
     const t = await goi(u, `/${de.khongDap}/take`);
     assert.deepEqual([t.data.coDapAn, t.data.chiLuyen], ['KHONG', true]);
@@ -134,8 +165,8 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
     const t2 = await goi(u, `/${de.motPhan}/take`);
     const s2 = await goi(u, `/${de.motPhan}/attempts`, 'POST', {});
     const n2 = await goi(u, `/attempts/${s2.data.attemptId}/submit-fe`, 'POST', { answers: { [t2.data.questions[0].id]: [0], [t2.data.questions[1].id]: [1], [t2.data.questions[5].id]: [1] } });
-    assert.equal(n2.data.attempt.score, 5);
-    assert.deepEqual([n2.data.attempt.feedback.total, n2.data.attempt.feedback.chuaCoDapAn], [2, 8]);
+    assert.equal(n2.data.attempt.score, 2);
+    assert.deepEqual([n2.data.attempt.feedback.total, n2.data.attempt.feedback.chuaCoDapAn], [5, 5]);
   });
 
   it('luyện từng câu trên đề ảnh', async () => {
@@ -146,7 +177,7 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
     assert.equal(g.data.questions[0].prompt, LOI_DAN_ANH);
     const k = await goi(u, `/mock/attempts/${s.data.attemptId}/fe/check`, 'POST', { questionId: g.data.questions[0].id, selected: [0] });
     assert.equal(k.data.correct, true);
-    const k2 = await goi(u, `/mock/attempts/${s.data.attemptId}/fe/check`, 'POST', { questionId: g.data.questions[4].id, selected: [0] });
+    const k2 = await goi(u, `/mock/attempts/${s.data.attemptId}/fe/check`, 'POST', { questionId: g.data.questions[7].id, selected: [0] });
     assert.deepEqual([k2.data.correct, k2.data.coDapAn], [null, false]);
   });
 
@@ -184,7 +215,7 @@ describe('phòng thi mới', { skip: RUN ? false : 'cần CSDL tạm' }, () => {
 
   it('EX-12: danh sách môn gọn, danh sách đề theo môn có điểm và lượt dở của mình', async () => {
     const m = (await goi(null, '/subjects')).data.find((x: any) => x.ma === MA);
-    assert.deepEqual([m.fe, m.pe, m.pt, m.web], [5, 1, 0, false]);
+    assert.deepEqual([m.fe, m.pe, m.pt, m.web], [6, 1, 0, false]);
     assert.ok(m.kys.includes('SP26'));
     const w = (await goi(null, '/subjects')).data.find((x: any) => x.ma === `${tag}-web`);
     assert.equal(w.web, true);

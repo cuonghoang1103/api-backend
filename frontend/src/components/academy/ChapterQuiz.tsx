@@ -705,7 +705,7 @@ export function ChapterQuiz({ sectionId, sectionTitle, count, courseCode, varian
                   <PenLine className="h-4 w-4" /> {moPE ? 'Ẩn bài thực hành' : 'Mở bài thực hành'}
                 </button>
                 {courseCode && (
-                  <a href={`/exam?course=${encodeURIComponent(courseCode)}&section=${sectionId}`}
+                  <a href={`/exam/${encodeURIComponent(courseCode)}?the=chuong&chuong=${sectionId}`}
                     className="inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-opacity hover:opacity-80"
                     style={{ color: 'var(--accent-color, #8b5cf6)' }}>
                     Mở trên Phòng Thi <ExternalLink className="h-3.5 w-3.5" />

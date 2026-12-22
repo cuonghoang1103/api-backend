@@ -12,6 +12,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { kyNangDe, laFeLuuNhamPe, type DeTho } from './loaiDe.js';
 
+/** [x, y, rộng, cao] theo phần của ảnh; số thứ năm (ở `manh`, `dai`) = 1 là phương án vốn được làm nổi. */
+export type Hop = [number, number, number, number, number?];
 export interface TrangDeAnh {
   /** Mỗi ký tự là số phương án của một trang; 0 = trang không phải trắc nghiệm hoặc không đọc được. */
   pa: string;
@@ -21,12 +23,28 @@ export interface TrangDeAnh {
   dap: string[];
   /** Nguồn đáp án từng trang: T đọc tay · I in sẵn trên trang đề · G ghép từ câu cùng môn · - chưa có. */
   nguon?: string;
-  /** Chỗ in sẵn đáp án trên ảnh [x, y, rộng, cao] theo phần của ảnh: phòng thi che lại tới khi nộp. */
-  che?: Record<string, [number, number, number, number]>;
+  /** Chỗ in sẵn đáp án trên ảnh [x, y, rộng, cao] theo phần của ảnh: máy chủ xoá đi trong ảnh trả cho người đang thi (anhDe.ts). */
+  che?: Record<string, Hop[]>;
+  /** Trang có phương án in đậm: ô của MỌI phương án, để vẽ lại tất cả bằng cùng một nét. */
+  manh?: Record<string, Hop[]>;
+  /** Trang có dải tô xanh (kiểu thẻ xanh có hình): ô của MỌI hàng, để dựng lại tất cả. */
+  dai?: Record<string, Hop[]>;
+  /**
+   * Chữ của mọi phương án, cho trang có phương án in đậm hoặc dải xanh: vùng phương án bị cắt khỏi ảnh (nằm trong `che`) và in bằng chữ
+   * trên nút. Vẽ lại kiểu gì máy vẫn đoán được đáp án từ hình thức. Trang không đọc chắc chữ thì có `manh`/`dai` và không tính điểm.
+   */
+  chuPa?: Record<string, string[]>;
 }
 
 export const LOI_DAN_ANH = 'Pick the answer shown on the original page.|||Chọn đáp án theo trang đề gốc.';
 const PA_KHI_KHONG_RO = 6;
+const thoat = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+/** Trang có chữ phương án (`chuPa`) thì trả chữ, còn lại chỉ có chữ cái và người học nhìn ảnh. */
+const phuongAn = (t: TrangDeAnh | null, i: number, n: number) => t?.chuPa?.[i]?.map((x) => ({ text: thoat(x) })) ?? Array.from({ length: n }, (_, k) => ({ text: String.fromCharCode(65 + k) }));
+
+let taoDuongChe: (id: number) => string | null = () => null;
+/** anhDe.ts đăng ký vào đây để tệp này không phải nạp sharp và CSDL. */
+export const datDuongChe = (f: (id: number) => string) => { taoDuongChe = f; };
 
 let kho: Record<string, TrangDeAnh> | null = null;
 export function trangDeAnh(courseCode: string | null | undefined, code: string | null | undefined): TrangDeAnh | null {
@@ -50,15 +68,22 @@ export function laTracNghiemAnh(e: CoMa, courseCode: string | null | undefined, 
 }
 
 /** `kind`/`peType` để trả ra ngoài cho một đề chưa nạp câu (chỉ biết số câu). */
+/** Đề ảnh cuối kỳ không trả lời được bằng nút A–D: phần Viết, hoặc mỗi trang chụp nhiều câu. Dù CSDL ghi FE vẫn mở phòng viết bài. */
+const laVietAnh = (e: CoMa, courseCode: string | null | undefined, soTrang: number) =>
+  e.kind === 'FE' && !e.peType && laFeLuuNhamPe({ ...e, kind: 'PE', peType: 'WRITE' }) && !laTracNghiemAnh(e, courseCode, soTrang);
+
 export function kieuDe(e: CoMa, courseCode: string | null | undefined, soCau: number): { kind: 'FE' | 'PE'; peType: string | null } {
   if (e.kind === 'PE' && laFeLuuNhamPe(e) && laTracNghiemAnh(e, courseCode, soCau)) return { kind: 'FE', peType: null };
+  if (trangDeAnh(courseCode, e.code)?.pa.length === soCau && laVietAnh(e, courseCode, soCau)) return { kind: 'PE', peType: 'WRITE' };
   return { kind: e.kind as 'FE' | 'PE', peType: e.peType || null };
 }
 
 export type DapAn = 'DU' | 'MOT_PHAN' | 'KHONG';
-export const tinhDapAn = (co: number, tong: number): DapAn => (!tong || !co ? 'KHONG' : co >= tong ? 'DU' : 'MOT_PHAN');
+/** Dưới một nửa số câu có đáp án thì chưa đủ để cho điểm: đề chỉ để luyện, câu nào có đáp án vẫn kiểm tra được. */
+export const duDeCham = (co: number, tong: number) => co > 0 && co * 2 >= tong;
+export const tinhDapAn = (co: number, tong: number): DapAn => (!duDeCham(co, tong) ? 'KHONG' : co >= tong ? 'DU' : 'MOT_PHAN');
 
-export interface CauTho { kind: string; prompt: string; imageUrl: string | null; options: unknown; correctIndexes: number[]; rubric?: unknown; cheAnh?: [number, number, number, number] | null }
+export interface CauTho { kind: string; prompt: string; imageUrl: string | null; options: unknown; correctIndexes: number[]; rubric?: unknown; id?: number; anhChe?: string | null }
 
 const chiSo = (dap: string) => [...dap].map((c) => c.charCodeAt(0) - 65).filter((i) => i >= 0 && i < 8);
 
@@ -71,16 +96,20 @@ export const laTrangAnh = (q: CauTho) => q.kind === 'WRITE' && !!q.imageUrl;
  */
 export function chuanDeAnh<Q extends CauTho, E extends CoMa & { questions: Q[] }>(exam: E, courseCode: string | null | undefined): E {
   const qs = exam.questions;
-  if (!qs.length || !qs.every(laTrangAnh) || !laTracNghiemAnh(exam, courseCode, qs.length)) return exam;
+  if (!qs.length || !qs.every(laTrangAnh)) return exam;
+  if (laVietAnh(exam, courseCode, qs.length)) return { ...exam, kind: 'PE', peType: 'WRITE' };
+  if (!laTracNghiemAnh(exam, courseCode, qs.length)) return exam;
   const t0 = trangDeAnh(courseCode, exam.code);
   const t = t0 && t0.pa.length === qs.length ? t0 : null;
+  // Một trang có in đáp án là cả đề trả ảnh đã xoá: đường ảnh gốc đánh số liền nhau, lộ một trang là đoán ra trang khác.
+  const coChe = !!(t?.che || t?.manh || t?.dai);
   const questions = qs.map((q, i): Q => {
     const n = Number(t?.pa[i] ?? 0) || PA_KHI_KHONG_RO;
     const dung = chiSo(t?.dap[i] ?? '').filter((x) => x < n);
     return {
       ...q, kind: 'MCQ', prompt: LOI_DAN_ANH, rubric: null,
-      options: Array.from({ length: n }, (_, k) => ({ text: String.fromCharCode(65 + k) })),
-      correctIndexes: dung, cheAnh: t?.che?.[i] ?? null,
+      options: phuongAn(t, i, n),
+      correctIndexes: dung, anhChe: coChe && q.id ? taoDuongChe(q.id) : null,
     };
   });
   return { ...exam, kind: 'FE', peType: null, questions, instructions: null };
@@ -107,7 +136,6 @@ export function chuTrongAnh(courseCode: string | null | undefined, code: string 
   }
   return m[code]?.[viTri] || null;
 }
-const thoat = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export function kemChuTrongAnh<Q extends CauTho>(q: Q, courseCode: string | null | undefined, code: string | null | undefined, viTri: number): Q {
   if (!laCauAnh(q)) return q;
   const chu = chuTrongAnh(courseCode, code, viTri);
@@ -121,6 +149,6 @@ export function chuanCauAnh<Q extends CauTho & { sortOrder: number }>(q: Q, exam
   const n = Number(t.pa[q.sortOrder] ?? 0) || PA_KHI_KHONG_RO;
   return {
     ...q, kind: 'MCQ', prompt: LOI_DAN_ANH, rubric: null, chiAnh: true,
-    options: Array.from({ length: n }, (_, k) => ({ text: String.fromCharCode(65 + k) })), correctIndexes: chiSo(t.dap[q.sortOrder] ?? '').filter((x) => x < n),
+    options: phuongAn(t, q.sortOrder, n), correctIndexes: chiSo(t.dap[q.sortOrder] ?? '').filter((x) => x < n),
   };
 }

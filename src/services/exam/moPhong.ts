@@ -10,6 +10,7 @@
  *  - Đề trộn được CHỤP vào `exam_attempts.paper` (câu + đáp án + chương/CLO) ⇒ xem lại được mãi,
  *    không phụ thuộc lần seed đề sau.
  */
+import { duDeCham } from './deAnh.js';
 
 export type NguonCau = 'DE_THAT' | 'QUIZ';
 export type NguonNganHang = 'mix' | 'real' | 'quiz';
@@ -43,7 +44,8 @@ export interface CauPaper extends CauNganHang {
   /** Câu ảnh chưa có đáp án: số đáp án phải chọn đọc từ ảnh (0 = không rõ). */
   phaiChon?: number;
   /** Chỗ in sẵn đáp án trên ảnh, che tới khi nộp hoặc kiểm tra câu. */
-  cheAnh?: [number, number, number, number] | null;
+  /** Ảnh đã xoá đáp án, dùng thay `imageUrl` tới khi nộp hoặc kiểm câu này. */
+  anhChe?: string | null;
 }
 
 export interface PaperFe {
@@ -271,8 +273,8 @@ export function chamPaperFe(paper: PaperFe, traLoi: Record<string, number[]>) {
     if (correct) raw += c.points;
     return { questionId: c.id, points: c.points, correct, selected };
   });
-  const score = max ? Math.round((raw / max) * paper.thangDiem * 100) / 100 : null;
   const cham = perQuestion.filter((p) => !('ungraded' in p));
+  const score = max && duDeCham(cham.length, perQuestion.length) ? Math.round((raw / max) * paper.thangDiem * 100) / 100 : null;
   return {
     perQuestion,
     correctCount: cham.filter((p) => 'correct' in p && p.correct).length,

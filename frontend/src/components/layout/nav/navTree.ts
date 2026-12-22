@@ -25,7 +25,6 @@ import { Target } from '@phosphor-icons/react/dist/csr/Target';
 import { MapTrifold } from '@phosphor-icons/react/dist/csr/MapTrifold';
 import { PlayCircle } from '@phosphor-icons/react/dist/csr/PlayCircle';
 import { Exam } from '@phosphor-icons/react/dist/csr/Exam';
-import { Timer } from '@phosphor-icons/react/dist/csr/Timer';
 import { Books } from '@phosphor-icons/react/dist/csr/Books';
 import { Certificate } from '@phosphor-icons/react/dist/csr/Certificate';
 import { Code } from '@phosphor-icons/react/dist/csr/Code';
@@ -218,8 +217,8 @@ export const NAV_TREE: NavMenu[] = [
         items: [
           { href: '/exam', icon: Exam,
             title: { en: 'Exam Room', vi: 'Phòng thi' },
-            desc: { en: 'Real past FE and PE papers, graded automatically and by AI.', vi: 'Đề FE và PE thật, chấm tự động và bằng AI.' },
-            keywords: 'phong thi de thi' },
+            desc: { en: 'Real FE and PE papers by course, mock exams, practice by chapter.', vi: 'Đề FE và PE thật theo môn, thi thử có đồng hồ, luyện theo chương.' },
+            keywords: 'phong thi de thi pea eos mo phong mock exam fe pe pt luyen thi thi thu' },
           { href: '/books', icon: Books,
             title: { en: 'Library', vi: 'Thư viện sách' },
             desc: { en: 'Practical books on technology, thinking and people skills.', vi: 'Sách thực hành về công nghệ, tư duy và kỹ năng làm việc.' },
@@ -267,10 +266,6 @@ export const NAV_TREE: NavMenu[] = [
             title: { en: 'Code Lab', vi: 'Code Lab' },
             desc: { en: 'Coding exercises lesson by lesson, many graded in the browser.', vi: 'Bài tập theo từng bài học, nhiều bài chấm ngay trong trình duyệt.' },
             keywords: 'bai tap exercises' },
-          { href: '/exam/mo-phong', icon: Timer,
-            title: { en: 'PEA + EOS', vi: 'PEA + EOS' },
-            desc: { en: 'FE · PE practice by course.', vi: 'Thi thử FE · PE theo môn.' },
-            keywords: 'pea eos phong thi mo phong mock exam fe pe luyen thi' },
           { href: '/algorithms', icon: Binary,
             title: { en: 'Algorithms', vi: 'Thuật toán' },
             desc: { en: 'Watch sorting and searching run step by step, then edit the code.', vi: 'Xem sắp xếp, tìm kiếm chạy từng bước rồi tự sửa code.' } },

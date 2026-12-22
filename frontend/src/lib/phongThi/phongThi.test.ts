@@ -1,6 +1,9 @@
 /** cd frontend && npx tsx --test src/lib/phongThi/phongThi.test.ts */
 import assert from 'node:assert/strict';
 import { it } from 'node:test';
+import { duongCu } from './duongCu';
+import { bangGio, docTraLoi } from './luot';
+import { conNgay, ngayVn } from './ngayThi';
 import { maTrongLoiGiai } from './maTrongLoiGiai';
 import { chuoiTim, goiYMa, khop, tachTu } from './timMon';
 
@@ -40,4 +43,22 @@ it('EX-13: lời giải không còn thẻ thô', () => {
   assert.equal(maTrongLoiGiai('<code>a`b`</code> &lt;b&gt;'), '<code>a`b`</code> &lt;b&gt;');
   assert.equal(maTrongLoiGiai('&lt;code&gt;&lt;Route&gt;&lt;/code&gt;'), '<code>&lt;Route&gt;</code>');
   assert.equal(maTrongLoiGiai('<pre>x = `1`</pre> `y`'), '<pre>x = `1`</pre> <code>y</code>');
+});
+it('đường cũ của hai trang phòng thi chuyển sang trang môn', () => {
+  assert.equal(duongCu({ course: 'CSD201' }), '/exam/CSD201');
+  assert.equal(duongCu({ course: 'FER202', tab: 'pe' }), '/exam/FER202?the=pe');
+  assert.equal(duongCu({ course: 'JPD113', kind: 'READING' }), '/exam/JPD113?the=fe');
+  assert.equal(duongCu({ course: 'FER202', section: '259' }), '/exam/FER202?the=chuong&chuong=259');
+  assert.equal(duongCu({}), null);
+  assert.equal(duongCu({ course: '//evil.com' }), null);
+  assert.equal(duongCu({ course: '123' }), null);
+});
+it('đồng hồ, bài đã lưu, đếm ngày thi', () => {
+  assert.equal(bangGio(3_661_000), '1:01:01');
+  assert.equal(bangGio(2_465_000), '41:05');
+  assert.equal(bangGio(400), '00:01');
+  assert.equal(bangGio(-5), '00:00');
+  assert.deepEqual(docTraLoi({ 1: [0, 2], 2: 'mã', 3: null }), { chon: { 1: [0, 2] }, code: { 2: 'mã' } });
+  assert.equal(conNgay('2026-12-23', '2027-01-01'), 9);
+  assert.equal(ngayVn(new Date('2026-12-22T18:00:00Z')), '2026-12-23');
 });

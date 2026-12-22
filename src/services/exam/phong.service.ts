@@ -3,7 +3,7 @@
  * Trả một hình dạng duy nhất cho component `KhungThi` ở web. Hợp đồng: docs/phong-thi-khung.md.
  */
 import { AppError } from '../../middleware/errorHandler.js';
-import { chotLuotHetGio, loadOwnedAttempt, submitFinalExam, traDeChoNguoiLam } from '../exam.service.js';
+import { chotLuotHetGio, dapAnDe, loadOwnedAttempt, submitFinalExam, traDeChoNguoiLam } from '../exam.service.js';
 import { revealAnswer } from '../examTutor.service.js';
 import { baiDaLuu, kiemCauLuyen, layDeFe, nopFe, MODE_LUYEN, MODE_STANDARD } from './moPhong.service.js';
 import { diemDat, nhanDe } from './loaiDe.js';
@@ -22,14 +22,14 @@ export async function layPhong(attemptId: number, userId: number) {
   const ketQua = `/exam/attempt/${a.id}`;
 
   if (a.mode !== MODE_STANDARD) {
-    const p = a.paper as { loai?: string; deThat?: { title: string; nhan?: string }; cau?: unknown[] } | null;
-    if (p?.loai === 'PE') return { kieu: 'ZIP' as KieuPhong, trangThai: a.status, duongKetQua: ketQua, duongThoat: duongMon(ma) };
+    const p = a.paper as { loai?: string; nguon?: string; title?: string; code?: string | null; deThat?: { title: string; nhan?: string }; cau?: unknown[] } | null;
+    if (p?.loai === 'PE') return { kieu: 'ZIP' as KieuPhong, trangThai: a.status, duongKetQua: ketQua, duongThoat: duongMon(ma), tenDe: p.nguon === 'EXAM' ? nhanDe({ kind: 'PE', code: p.code ?? null, title: p.title ?? '' }) : p.title ?? '', ma };
     const d = await layDeFe(attemptId, userId);
     const luyen = d.attempt.mode === MODE_LUYEN;
     return {
       kieu: 'FE' as KieuPhong, trangThai: d.attempt.status, duongKetQua: ketQua, duongThoat: duongMon(ma),
       luot: { id: a.id, cheDo: (a.aiAssisted ? 'cuongmini' : luyen ? 'luyen' : 'thi') as CheDoPhong, batDau: d.attempt.startedAt, hetHan: d.attempt.expiresAt, gioMayChu: d.attempt.serverNow },
-      de: { id: a.examId, ma, ten: p?.deThat ? p.deThat.nhan ?? p.deThat.title : `mixed paper, ${d.questions.length} questions|||đề trộn ${d.questions.length} câu`, thangDiem: d.paper.thangDiem, diemDat: d.paper.diemDat, given: null },
+      de: { id: a.examId, ma, ten: p?.deThat ? p.deThat.nhan ?? p.deThat.title : `mixed paper, ${d.questions.length} questions|||đề trộn ${d.questions.length} câu`, thangDiem: d.paper.thangDiem, diemDat: d.paper.diemDat, given: null, soDapAn: d.questions.filter((q) => q.coDapAn).length, thamKhao: d.questions.some((q) => q.chiAnh && q.coDapAn) },
       cau: d.questions.map((q) => ({ ...q, kind: 'MCQ' as const, nhom: q.nhomTen, points: 1, language: null, starterCode: null, expectedOutput: null })),
       traLoi: d.answers as Record<string, unknown>, co: d.progress.flags, viTri: d.progress.idx,
     };
@@ -53,6 +53,7 @@ export async function layPhong(attemptId: number, userId: number) {
     de: {
       id: a.examId, ma, ten: nhanDe(a.exam), thangDiem: thang, diemDat: diemDat(thang),
       given: a.exam.attachmentUrl ? { url: a.exam.attachmentUrl, ten: a.exam.attachmentName ?? '' } : null,
+      soDapAn: dapAnDe(a.exam).soDapAn, thamKhao: dapAnDe(a.exam).thamKhao,
     },
     cau, traLoi: luu.answers, co: luu.flags, viTri: luu.idx,
   };

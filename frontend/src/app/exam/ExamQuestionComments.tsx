@@ -73,7 +73,7 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
     <NgonNgu.Provider value={vi}>
     <div className="mt-4 rounded-xl border" style={{ borderColor: 'var(--border-color)' }}>
       <button type="button" onClick={() => setOpen((v) => !v)}
-        className="flex w-full items-center gap-2 px-4 py-3 text-sm font-semibold"
+        className="flex min-h-[44px] w-full items-center gap-2 px-4 py-3 text-sm font-semibold"
         style={{ color: 'var(--text-secondary)' }}>
         <MessageSquare className="h-4 w-4" /> {vi ? 'Bình luận' : 'Comments'}{total > 0 && !open ? ` (${total})` : ''}
       </button>
@@ -87,14 +87,14 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
                 className="flex-1 resize-y rounded-lg border px-3 py-2 text-sm outline-none"
                 style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }} />
               <button onClick={() => post(draft, null, () => setDraft(''))} disabled={posting || !draft.trim()}
-                className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-lg px-3 py-2 text-sm font-semibold text-white disabled:opacity-50"
-                style={{ background: '#8b5cf6' }}>
+                className="inline-flex shrink-0 items-center gap-1.5 self-end rounded-lg px-3 py-2 text-sm font-semibold text-[var(--bg-card)] disabled:opacity-50"
+                style={{ background: 'var(--text-primary)' }}>
                 {posting ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />} {vi ? 'Gửi' : 'Send'}
               </button>
             </div>
           ) : (
             <div className="mb-5 rounded-lg border px-3 py-2 text-sm" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-              <Link href="/login" className="underline" style={{ color: '#8b5cf6' }}>{vi ? 'Đăng nhập' : 'Log in'}</Link> {vi ? 'để bình luận.' : 'to comment.'}
+              <Link href="/login" className="underline" style={{ color: 'var(--text-primary)' }}>{vi ? 'Đăng nhập' : 'Log in'}</Link> {vi ? 'để bình luận.' : 'to comment.'}
             </div>
           )}
 
@@ -119,7 +119,7 @@ export default function ExamQuestionComments({ questionId, vi = true }: { questi
 function Avatar({ author, isAi }: { author: ExamQuestionComment['author']; isAi: boolean }) {
   if (isAi) {
     return (
-      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}>
+      <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[var(--bg-card)]" style={{ background: 'var(--text-primary)' }}>
         <Sparkles className="h-4 w-4" />
       </div>
     );
@@ -128,7 +128,7 @@ function Avatar({ author, isAi }: { author: ExamQuestionComment['author']; isAi:
     // eslint-disable-next-line @next/next/no-img-element
     <img src={author.avatarUrl} alt={name(author)} className="h-8 w-8 shrink-0 rounded-full object-cover" />
   ) : (
-    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-white" style={{ background: 'var(--bg-surface-active, #6366f1)' }}>
+    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-bold text-[var(--text-primary)]" style={{ background: 'var(--bg-surface-hover, var(--border-color))' }}>
       {name(author).slice(0, 1).toUpperCase()}
     </div>
   );
@@ -176,7 +176,7 @@ function CollapsibleContent({ content, fadeTo }: { content: string; fadeTo: stri
           type="button"
           onClick={() => setExpanded((v) => !v)}
           className="mt-1.5 inline-flex items-center gap-1 text-xs font-semibold hover:underline"
-          style={{ color: '#8b5cf6' }}
+          style={{ color: 'var(--text-primary)' }}
         >
           {expanded ? <>{vi ? 'Thu gọn' : 'Show less'} <ChevronUp className="h-3 w-3" /></> : <>{vi ? 'Xem thêm' : 'Show more'} <ChevronDown className="h-3 w-3" /></>}
         </button>
@@ -226,7 +226,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
           <div className="flex flex-wrap items-center gap-1.5">
             <span className="text-sm font-semibold" style={{ color: 'var(--text-primary)' }}>{comment.isAi ? 'CuongMini' : name(comment.author)}</span>
             {comment.isAi && (
-              <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase text-white" style={{ background: 'linear-gradient(90deg,#8b5cf6,#6366f1)' }}>AI</span>
+              <span className="rounded-full px-1.5 py-0.5 text-[10px] font-bold uppercase text-[var(--bg-card)]" style={{ background: 'var(--text-primary)' }}>AI</span>
             )}
             <span className="text-[11px]" style={{ color: 'var(--text-muted)' }}>{timeAgo(comment.createdAt, vi)}{comment.isEdited ? (vi ? ' · đã sửa' : ' · edited') : ''}</span>
           </div>
@@ -236,7 +236,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
                 className="flex-1 resize-y rounded-lg border px-2.5 py-1.5 text-sm outline-none"
                 style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)', color: 'var(--text-primary)' }} />
               <div className="flex flex-col gap-1">
-                <button onClick={saveEdit} className="rounded-lg p-1.5" style={{ background: 'rgba(139,92,246,.15)', color: '#8b5cf6' }}><Send className="h-3.5 w-3.5" /></button>
+                <button onClick={saveEdit} className="rounded-lg p-1.5" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}><Send className="h-3.5 w-3.5" /></button>
                 <button onClick={() => { setEditing(false); setEditText(comment.content); }} className="rounded-lg p-1.5" style={{ color: 'var(--text-muted)' }}><X className="h-3.5 w-3.5" /></button>
               </div>
             </div>
@@ -269,7 +269,7 @@ function CommentItem({ comment, myId, isAuthed, onChanged, onReply, posting }: {
             <button onClick={() => onReply(replyText, comment.id, () => { setReplyText(''); setReplying(false); })}
               disabled={posting || !replyText.trim()}
               className="shrink-0 rounded-lg px-3 py-2 text-xs font-semibold disabled:opacity-50"
-              style={{ background: 'rgba(139,92,246,.15)', color: '#8b5cf6' }}>
+              style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
               {vi ? 'Gửi' : 'Send'}
             </button>
           </div>

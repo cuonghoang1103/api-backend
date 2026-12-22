@@ -2,5 +2,7 @@
   "FER202|SU26-FE": {
     "ghiChu": "Claude đọc 50 trang ngày 23/12/2026, đối chiếu đề FE11-SU26 (cùng đề, bản chữ). Câu 37: trang đề ghi chọn 3 đáp án.",
     "dap": ["C","D","C","A","C","A","A","C","A","C","C","ACD","B","A","A","A","C","ABD","D","B","C","B","A","B","B","B","B","C","B","B","A","C","A","C","C","B","ABD","C","C","C","B","C","B","D","B","B","C","C","AC","B"]
-  }
+  },
+  "ENM402|SU26-LISTENING-B5-RE-L": { "ghiChu": "Câu ghép cặp, đáp án in ngay trên trang. Số trang ⇒ ô phải xoá.", "che": { "1": [[0.085, 0.185, 0.6, 0.055]] } },
+  "CHI121|SP26-FE-FER": { "che": { "1": [[0.005, 0.112, 0.2, 0.195]] } }
 }

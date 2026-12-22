@@ -142,6 +142,7 @@ const CHU_CAY: ReadonlyArray<readonly [string, ComponentType]> = [
   ['/os-lab', PhongLabWebPage],
   ['/net-lab', PhongLabWebPage],
   ['/exam/mo-phong', MoPhongWebPage],
+  ['/exam/phong', MoPhongWebPage],
   /* Học viện + Courses — cả cây là trang web (08/11/2026): `/academy/so-do-mon-hoc`, `/courses/:slug/learn`… */
   ['/academy', HocVienWebPage],
   ['/courses', HocVienWebPage],
@@ -158,7 +159,8 @@ export function nativePageFor(path: string): ComponentType | undefined {
   /* Phòng thi là màn NATIVE (không thuộc cây web) nhưng có trang con:
      `/exam/:id` (đề / đang thi) và `/exam/attempt/:id` (kết quả) — 04/10/2026.
      `PhongThiPage` tự rẽ theo `route`. */
-  // …trừ `/exam/mo-phong/**` (Phòng thi mô phỏng) — cây web, xem MoPhongWebPage.
+  // …trừ `/exam/mo-phong/**`, `/exam/phong/**` và trang môn `/exam/<mã môn>` (bắt đầu bằng chữ) — cây web, xem MoPhongWebPage.
+  if (/^\/exam\/(?!attempt\/)[A-Za-z]/.test(path) && !thuocCayWeb(path)) return MoPhongWebPage;
   if (path.startsWith('/exam/') && !thuocCayWeb(path)) return PhongThiPage;
   /* `/games/<slug>` — chơi một game (TroChoiPage tự rẽ theo route), 05/10/2026. */
   if (path.startsWith('/games/')) return TroChoiPage;

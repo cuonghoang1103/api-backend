@@ -6,11 +6,10 @@
 // truyền vào. Bấm một bài → nhảy tới bài đó (dùng lại selectLesson của trang).
 
 import { useEffect, useMemo, useState } from 'react';
-import { CheckCircle2, Circle, ChevronDown, ChevronRight, Map as MapIcon, Target, PenLine, Timer } from 'lucide-react';
+import { CheckCircle2, Circle, ChevronDown, ChevronRight, Map as MapIcon, Target, PenLine } from 'lucide-react';
 import type { CourseSection, LessonDto } from '@/types';
 import { ChapterQuiz } from './ChapterQuiz';
 import { pickLang } from '@/lib/utils';
-import { coMoPhong, duongMoPhong, TEN_PHONG } from '@/lib/examMoPhong';
 import { useTranslation } from '@/context/LocaleContext';
 
 type Goal = 'pass' | 'good';
@@ -128,19 +127,10 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
         {/* Luyện đề cả môn — mở Phòng Thi lọc đúng khoá này. */}
         {courseCode && (
           <a
-            href={`/exam?course=${encodeURIComponent(courseCode)}`}
+            href={`/exam/${encodeURIComponent(courseCode)}`}
             className="mt-3 inline-flex items-center gap-1.5 rounded-lg bg-neon-indigo/15 px-3 py-1.5 text-xs font-semibold text-tone-indigo transition-colors hover:bg-neon-indigo/25"
           >
             <PenLine className="w-3.5 h-3.5" /> Luyện đề {courseCode} trên Phòng Thi
-          </a>
-        )}
-        {/* PEA + EOS (Exam Room › /exam/mo-phong) — mọi môn (23/11/2026). */}
-        {courseCode && coMoPhong(courseCode) && (
-          <a
-            href={duongMoPhong(courseCode)}
-            className="mt-3 ml-2 inline-flex items-center gap-1.5 rounded-lg border border-neon-indigo/40 px-3 py-1.5 text-xs font-semibold text-tone-indigo transition-colors hover:bg-neon-indigo/15"
-          >
-            <Timer className="w-3.5 h-3.5" /> {TEN_PHONG} · {courseCode}
           </a>
         )}
       </div>
@@ -224,7 +214,7 @@ export function CourseRoadmap({ sections, isCompleted, currentLessonId, overallP
                   {/* Mở nguyên Phòng Thi lọc đúng chương này (đề thực hành PE đầy đủ). */}
                   {courseCode && counts[section.id] > 0 && (
                     <a
-                      href={`/exam?course=${encodeURIComponent(courseCode)}&section=${section.id}`}
+                      href={`/exam/${encodeURIComponent(courseCode)}?the=chuong&chuong=${section.id}`}
                       className="ml-2 mt-1 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium text-tone-indigo transition-colors hover:bg-neon-indigo/10"
                     >
                       <PenLine className="w-3.5 h-3.5" /> Mở đề chương này trên Phòng Thi

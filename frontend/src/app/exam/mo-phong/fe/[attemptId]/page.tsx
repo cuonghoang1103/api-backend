@@ -1,11 +1,8 @@
-import { cookies } from 'next/headers';
-import { redirect } from 'next/navigation';
-import ThiFeClient from './ThiFeClient';
+import { permanentRedirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
-export default function ThiFePage({ params }: { params: { attemptId: string } }) {
-  const token = cookies().get('backend_token')?.value;
-  if (!token) redirect(`/login?callbackUrl=${encodeURIComponent(`/exam/mo-phong/fe/${params.attemptId}`)}`);
-  return <ThiFeClient attemptId={Number(params.attemptId)} />;
+/** Lượt mở từ liên kết cũ: cùng một phòng thi. */
+export default function LuotCu({ params }: { params: { attemptId: string } }) {
+  permanentRedirect(`/exam/phong/${encodeURIComponent(params.attemptId)}`);
 }

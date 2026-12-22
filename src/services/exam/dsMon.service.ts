@@ -67,7 +67,7 @@ export interface DeCuaMon {
   id: number; nguon: 'EXAM' | 'CODELAB'; loai: LoaiDe; ma: string | null; ky: string | null; nam: number | null; nhan: string; soCau: number | null; phut: number;
   /** CHU = bản chữ · ANH = chỉ có ảnh trang đề · CHU_ANH = bản chữ kèm ảnh gốc. */
   dang: 'CHU' | 'ANH' | 'CHU_ANH';
-  kind: 'FE' | 'PE'; peType: string | null; coDapAn: DapAn; coGiven: boolean; coMayCham: boolean; that: boolean; luu: boolean;
+  kind: 'FE' | 'PE'; peType: string | null; coDapAn: DapAn; /** Đáp án đọc tự động, chưa có người soát. */ thamKhao: boolean; coGiven: boolean; coMayCham: boolean; that: boolean; luu: boolean;
   /** PE làm ở phòng nộp .zip (tự chấm theo tiêu chí) thay vì gõ bài trên trang. */
   peZip: boolean;
   my: { diem: number | null; thang: number; dat: boolean | null; luot: number | null; dangDo: { duong: string; daLam: number; soCau: number } | null } | null;
@@ -109,6 +109,7 @@ export async function deCuaMon(ma: string, userId?: number) {
       id: e.id, nguon: 'EXAM', loai: loaiDe(e), ma: e.code, ky: ky?.ky ?? null, nam: ky?.nam ?? null, nhan: nhanDe(e), soCau: e._count.questions, phut: e.durationMinutes,
       dang: chiAnh ? 'ANH' : a?.co_anh ? 'CHU_ANH' : 'CHU', kind: k.kind, peType: k.peType,
       coDapAn: k.kind === 'PE' ? 'DU' : chiAnh ? tinhDapAn(t && t.pa.length === e._count.questions ? t.dap.filter(Boolean).length : 0, e._count.questions) : tinhDapAn(a?.mcq_dap ?? 0, a?.mcq ?? 0) === 'KHONG' && a?.mcq ? 'KHONG' : 'DU',
+      thamKhao: !!t && t.pa.length === e._count.questions && t.dap.some(Boolean),
       coGiven: !!e.attachmentUrl, coMayCham: false, that: e.source !== 'SAMPLE', luu: luu.has(e.id),
       peZip: k.kind === 'PE' && loaiDe(e) === 'PE' && (k.peType === 'CODE' || rieng),
       my: nop || doDang ? { diem: xong?.diem ?? null, thang: xong?.thang ?? 10, dat: xong?.dat ?? null, luot: nop?.id ?? null, dangDo: doDang ? { duong: doDang.duong, daLam: doDang.daLam, soCau: doDang.soCau } : null } : null,
@@ -120,7 +121,7 @@ export async function deCuaMon(ma: string, userId?: number) {
   const so = (d: DeCuaMon) => (d.nam ? d.nam * 10 + { SP: 1, SU: 2, FA: 3 }[d.ky!.slice(0, 2) as 'SP' | 'SU' | 'FA'] : 0);
   de.sort((a, b) => so(b) - so(a) || Number(a.dang === 'ANH') - Number(b.dang === 'ANH') || a.nhan.split('|||')[1].localeCompare(b.nhan.split('|||')[1], 'vi', { numeric: true }) || a.id - b.id);
   for (const e of lab) {
-    de.push({ id: e.id, nguon: 'CODELAB', loai: 'PE', ma: null, ky: null, nam: null, nhan: e.title.includes('|||') ? e.title : `${e.title}|||${e.title}`, soCau: null, phut: e.estimatedMinutes || 85, dang: 'CHU', kind: 'PE', peType: 'CODE', coDapAn: 'DU', coGiven: true, coMayCham: coMayChamTrinhDuyet(e.testsJson, e.gradeKind), that: false, luu: false, peZip: true, my: null });
+    de.push({ id: e.id, nguon: 'CODELAB', loai: 'PE', ma: null, ky: null, nam: null, nhan: e.title.includes('|||') ? e.title : `${e.title}|||${e.title}`, soCau: null, phut: e.estimatedMinutes || 85, dang: 'CHU', kind: 'PE', peType: 'CODE', coDapAn: 'DU', thamKhao: false, coGiven: true, coMayCham: coMayChamTrinhDuyet(e.testsJson, e.gradeKind), that: false, luu: false, peZip: true, my: null });
   }
   const tt = thongTinMon(mon.ma, mon.title);
   return {

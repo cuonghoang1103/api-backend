@@ -28,14 +28,14 @@ interface Turn {
   cached?: boolean;
 }
 
-const QUICK: { mode: Mode; label: string }[] = [
-  { mode: 'how_to_solve', label: 'Câu này làm như nào?' },
-  { mode: 'how_to_remember', label: 'Câu này nhớ như nào?' },
-  { mode: 'knowledge', label: 'Câu này kiến thức là gì?' },
-  { mode: 'why_others_wrong', label: 'Vì sao các đáp án khác sai?' },
-  { mode: 'similar_example', label: 'Cho ví dụ tương tự để luyện thêm' },
-  { mode: 'common_mistakes', label: 'Lỗi hay gặp khi làm câu này?' },
-  { mode: 'summary_rule', label: 'Tóm tắt công thức/quy tắc liên quan' },
+const QUICK: { mode: Mode; label: string; en: string }[] = [
+  { mode: 'how_to_solve', label: 'Câu này làm như nào?', en: 'How do I solve this?' },
+  { mode: 'how_to_remember', label: 'Câu này nhớ như nào?', en: 'How do I remember this?' },
+  { mode: 'knowledge', label: 'Câu này kiến thức là gì?', en: 'What does this test?' },
+  { mode: 'why_others_wrong', label: 'Vì sao các đáp án khác sai?', en: 'Why are the other options wrong?' },
+  { mode: 'similar_example', label: 'Cho ví dụ tương tự để luyện thêm', en: 'Give me a similar example' },
+  { mode: 'common_mistakes', label: 'Lỗi hay gặp khi làm câu này?', en: 'Common mistakes here?' },
+  { mode: 'summary_rule', label: 'Tóm tắt công thức/quy tắc liên quan', en: 'Sum up the rule or formula' },
 ];
 
 function getToken(): string {
@@ -46,14 +46,19 @@ function getToken(): string {
 
 const toMsg = (t: Turn) => ({ role: t.role, content: t.content });
 
-export default function CuongMiniPanel({ examId, attemptId, questionId, questionLabel, isVi }: {
+export default function CuongMiniPanel({ examId, attemptId, questionId, questionLabel, isVi, mo, datMo }: {
   examId: number;
   attemptId: number;
   questionId: number;
   questionLabel: string; // "Câu 5"
   isVi: boolean;
+  /** Truyền cả hai thì nơi gọi tự đặt nút mở (phòng thi mới); không truyền thì panel tự có nút nổi. */
+  mo?: boolean;
+  datMo?: (v: boolean) => void;
 }) {
-  const [open, setOpen] = useState(false);
+  const [tuMo, setTuMo] = useState(false);
+  const open = mo ?? tuMo;
+  const setOpen = datMo ?? setTuMo;
   const [turns, setTurns] = useState<Turn[]>([]);
   const [question, setQuestion] = useState('');
   const [asking, setAsking] = useState(false);
@@ -139,10 +144,10 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
         const status = (e as { response?: { status?: number } })?.response?.status;
         setTurns((t) => t.slice(0, showUser ? -2 : -1));
         if (showUser) setQuestion(q);
-        toast.error(status === 403 ? 'CuongMini là tính năng Pro.' : 'CuongMini chưa trả lời được. Thử lại nhé.');
+        toast.error(status === 403 ? (isVi ? 'Hỏi CuongMini là tính năng Pro.' : 'Asking CuongMini is a Pro feature.') : (isVi ? 'CuongMini chưa trả lời được. Thử lại nhé.' : 'CuongMini could not answer. Please try again.'));
       }
     } finally { setAsking(false); }
-  }, [asking, turns, runStream, attemptId, questionId, provider]);
+  }, [asking, turns, runStream, attemptId, questionId, provider, isVi]);
 
   const doReveal = useCallback(async () => {
     try {
@@ -150,29 +155,29 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
       setReveal(r.data.data);
     } catch (e: unknown) {
       const status = (e as { response?: { status?: number } })?.response?.status;
-      toast.error(status === 403 ? 'CuongMini là tính năng Pro.' : 'Không lấy được đáp án.');
+      toast.error(status === 403 ? (isVi ? 'CuongMini là tính năng Pro.' : 'CuongMini is a Pro feature.') : (isVi ? 'Chưa lấy được đáp án.' : 'Could not load the answer.'));
     }
-  }, [attemptId, questionId]);
+  }, [attemptId, questionId, isVi]);
 
   return (
     <>
-      <button type="button" onClick={() => setOpen(true)}
-        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full px-4 py-3 font-semibold text-white shadow-lg transition-transform active:scale-95"
-        style={{ background: 'linear-gradient(135deg,#8b5cf6,#6366f1)' }}
-        aria-label="Hỏi CuongMini">
+      {!datMo && <button type="button" onClick={() => setOpen(true)}
+        className="fixed bottom-5 right-5 z-40 flex items-center gap-2 rounded-full px-4 py-3 font-semibold shadow-lg transition-transform active:scale-95"
+        style={{ background: 'var(--text-primary)', color: 'var(--bg-card)' }}
+        aria-label={isVi ? 'Hỏi CuongMini' : 'Ask CuongMini'}>
         <Bot className="h-5 w-5" /> {isVi ? 'Hỏi CuongMini' : 'Ask CuongMini'}
-      </button>
+      </button>}
 
       {open && (
-        <div className="fixed inset-0 z-50 flex justify-end">
-          <button type="button" aria-label="Đóng" className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
+        <div className="fixed inset-0 z-[95] flex justify-end">
+          <button type="button" aria-label={isVi ? 'Đóng' : 'Close'} className="absolute inset-0 bg-black/40" onClick={() => setOpen(false)} />
           <div className="relative flex h-full w-full max-w-md flex-col shadow-2xl"
             style={{ background: 'var(--bg-card)', color: 'var(--text-primary)' }}>
             <div className="flex items-center justify-between border-b px-4 py-3" style={{ borderColor: 'var(--border-color)' }}>
               <div className="flex items-center gap-2 font-bold">
-                <Sparkles className="h-4 w-4" style={{ color: '#8b5cf6' }} /> CuongMini · {questionLabel}
+                <Sparkles className="h-4 w-4" style={{ color: 'var(--text-primary)' }} /> CuongMini · {questionLabel}
               </div>
-              <button type="button" onClick={() => setOpen(false)} className="rounded-lg p-1.5 hover:bg-[var(--bg-surface)]"><X className="h-4 w-4" /></button>
+              <button type="button" onClick={() => setOpen(false)} aria-label={isVi ? 'Đóng' : 'Close'} className="flex h-11 w-11 items-center justify-center rounded-lg hover:bg-[var(--bg-surface)]"><X className="h-4 w-4" /></button>
             </div>
 
             <div className="flex items-center gap-1.5 border-b px-4 py-2 text-[11px]" style={{ borderColor: 'var(--border-color)' }}>
@@ -181,9 +186,9 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                 <button key={p ?? 'auto'} type="button" onClick={() => setProvider(p)}
                   className="rounded-full border px-2 py-0.5 font-semibold"
                   style={{
-                    borderColor: provider === p ? '#8b5cf6' : 'var(--border-color)',
-                    background: provider === p ? 'rgba(139,92,246,.12)' : 'transparent',
-                    color: provider === p ? '#8b5cf6' : 'var(--text-secondary)',
+                    borderColor: provider === p ? 'var(--text-primary)' : 'var(--border-color)',
+                    background: provider === p ? 'var(--bg-surface)' : 'transparent',
+                    color: provider === p ? 'var(--text-primary)' : 'var(--text-secondary)',
                   }}>
                   {/* 18/10/2026: chỉ tên CuongMini — không hiện tên model thật. */}
                   {p === undefined ? (isVi ? 'Tự động' : 'Auto') : p === 'opus' ? (isVi ? 'CuongMini Gia sư' : 'CuongMini Tutor') : 'CuongMini Max'}
@@ -195,14 +200,14 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
               <Link href={`${relatedLesson.url}&fromExam=${examId}`} target="_blank"
                 className="flex items-center gap-2 border-b px-4 py-2 text-xs hover:bg-[var(--bg-surface)]"
                 style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
-                <BookOpen className="h-3.5 w-3.5 shrink-0" style={{ color: '#8b5cf6' }} />
+                <BookOpen className="h-3.5 w-3.5 shrink-0" style={{ color: 'var(--text-primary)' }} />
                 <span className="min-w-0 flex-1 truncate">
                   {isVi ? 'Bài học liên quan: ' : 'Related lesson: '}
                   <b style={{ color: 'var(--text-primary)' }}>{pickLang(relatedLesson.lessonTitle, isVi ? 'vi' : 'en')}</b>
                   {' — '}{pickLang(relatedLesson.sectionTitle, isVi ? 'vi' : 'en')}
                   {' · '}{pickLang(relatedLesson.courseTitle, isVi ? 'vi' : 'en')}
                 </span>
-                <span className="shrink-0 font-semibold" style={{ color: '#8b5cf6' }}>{isVi ? 'Mở →' : 'Open →'}</span>
+                <span className="shrink-0 font-semibold" style={{ color: 'var(--text-primary)' }}>{isVi ? 'Mở →' : 'Open →'}</span>
               </Link>
             )}
 
@@ -214,7 +219,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
               )}
               {turns.map((t, i) => (
                 <div key={i} className="rounded-lg px-3 py-2 text-sm"
-                  style={{ background: t.role === 'user' ? 'var(--bg-surface)' : 'rgba(139,92,246,.08)' }}>
+                  style={{ background: t.role === 'user' ? 'var(--bg-surface)' : 'var(--bg-surface)' }}>
                   {t.role === 'user'
                     ? <span className="whitespace-pre-wrap">{t.content}</span>
                     : (t.streaming && !t.content)
@@ -223,7 +228,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                         <>
                           <ChatMarkdown content={t.content} renderMath={!t.streaming} />
                           {t.cached && !t.streaming && (
-                            <span className="mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: 'var(--bg-surface)', color: '#8b5cf6' }}>
+                            <span className="mt-1 inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-primary)' }}>
                               ⚡ {isVi ? 'Có sẵn — từng hỏi trước đó' : 'Cached — asked before'}
                             </span>
                           )}
@@ -235,8 +240,8 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
 
               {reveal && reveal.kind === 'MCQ' && (
                 <div className="rounded-lg border px-3 py-2 text-sm" style={{ borderColor: '#f59e0b', background: 'rgba(245,158,11,.08)' }}>
-                  <div className="mb-1 font-bold">{isVi ? 'Đáp án đúng' : 'Correct answer'}: {reveal.correctIndexes.map((i) => String.fromCharCode(65 + i)).join(', ')}</div>
-                  {reveal.explanation && <ExamRichContent html={reveal.explanation} L={isVi ? 'vi' : 'en'} />}
+                  <div className="mb-1 font-bold">{isVi ? 'Đáp án đúng' : 'Correct answer'}: {reveal.correctIndexes.map((i) => String.fromCharCode(65 + i)).join(', ') || (isVi ? 'câu này chưa có đáp án' : 'no answer key yet')}</div>
+                  {reveal.explanation && <ExamRichContent html={reveal.explanation} L={isVi ? 'vi' : 'en'} loiGiai />}
                 </div>
               )}
               {reveal && reveal.kind !== 'MCQ' && (
@@ -246,7 +251,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                       <div className="mb-1 font-bold">{isVi ? 'Tiêu chí chấm' : 'Grading rubric'}</div>
                       <ul className="list-disc space-y-0.5 pl-4">
                         {reveal.rubric.map((r, i) => (
-                          <li key={i}>{giaiMaThucThe(pickLang(r.criterion || '', isVi ? 'vi' : 'en'))}{r.maxScore != null ? ` — ${r.maxScore}đ` : ''}</li>
+                          <li key={i}>{giaiMaThucThe(pickLang(r.criterion || '', isVi ? 'vi' : 'en'))}{r.maxScore != null ? ` (${r.maxScore}${isVi ? ' điểm' : ' marks'})` : ''}</li>
                         ))}
                       </ul>
                     </div>
@@ -257,7 +262,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                       <ChatMarkdown content={'```\n' + giaiMaThucThe(reveal.sampleSolution) + '\n```'} />
                     </div>
                   )}
-                  {reveal.explanation && <ExamRichContent html={reveal.explanation} L={isVi ? 'vi' : 'en'} />}
+                  {reveal.explanation && <ExamRichContent html={reveal.explanation} L={isVi ? 'vi' : 'en'} loiGiai />}
                   {!reveal.sampleSolution && !reveal.explanation && (!reveal.rubric || !reveal.rubric.length) && (
                     <p style={{ color: 'var(--text-secondary)' }}>{isVi ? 'Câu này chưa có đáp án mẫu — hỏi CuongMini để được gợi ý.' : 'No sample answer for this one yet — ask CuongMini for hints.'}</p>
                   )}
@@ -272,7 +277,7 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                     <button key={s.mode} type="button" onClick={() => void ask(s.mode)} disabled={asking}
                       className="rounded-full border px-2.5 py-1 text-xs disabled:opacity-40"
                       style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>
-                      {s.label}
+                      {isVi ? s.label : s.en}
                     </button>
                   ))}
                 </div>
@@ -288,8 +293,8 @@ export default function CuongMiniPanel({ examId, attemptId, questionId, question
                   style={{ borderColor: 'var(--border-color)', background: 'var(--bg-surface)', color: 'var(--text-primary)' }}
                 />
                 <button onClick={() => void ask('free_qa', question)} disabled={asking || !question.trim()}
-                  className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
-                  style={{ background: '#8b5cf6' }}>
+                  className="inline-flex items-center gap-1 rounded-lg px-3 py-2 text-sm font-semibold disabled:opacity-40" aria-label={isVi ? 'Gửi câu hỏi' : 'Send'}
+                  style={{ background: 'var(--text-primary)', color: 'var(--bg-card)' }}>
                   {asking ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <Send className="h-3.5 w-3.5" />}
                 </button>
               </div>

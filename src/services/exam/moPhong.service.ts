@@ -18,6 +18,7 @@ import { AppError } from '../../middleware/errorHandler.js';
 import { chuanHoaKetQuaClient, coMayChamTrinhDuyet, testsDayDu, tinhDiem } from '../codeLab.cham.js';
 import { nhanXetTinhPe, NHAN_XET_TINH_TRAN_MA } from '../exam.grading.service.js';
 import { deHien } from './deAn.js';
+import './anhDe.js';
 import { chuanDeAnh, kieuDe, laCauAnh, soPhaiChon } from './deAnh.js';
 import { diemDat, diemDatCuaLuot, hocKyDe, loaiDe, nhanDe } from './loaiDe.js';
 import { cauHinhMon, MO_PHONG_MON } from './moPhongConfig.js';
@@ -268,13 +269,13 @@ export async function batDauFe(userId: number, courseCode: string, o: TuyChonFe,
     const de = tho && chuanDeAnh(tho, cfg.courseCode);
     if (!de || de.kind !== 'FE') throw new AppError('Không tìm thấy đề FE', 404);
     const theoId = new Map(nh.cauThat.map((c) => [c.id, c]));
-    const cauDe: Array<CauNganHang & Pick<CauPaper, 'chiAnh' | 'phaiChon' | 'cheAnh'>> = de.questions.flatMap((q, i) => {
+    const cauDe: Array<CauNganHang & Pick<CauPaper, 'chiAnh' | 'phaiChon' | 'anhChe'>> = de.questions.flatMap((q, i) => {
       if (q.kind !== 'MCQ') return [];
       if (!laCauAnh(q)) { const c = theoId.get(q.id); return c ? [c] : []; }
       return [{
         id: q.id, nguon: 'DE_THAT' as const, prompt: q.prompt, imageUrl: q.imageUrl, options: q.options as Array<{ text: string }>, correctIndexes: q.correctIndexes,
         explanation: q.explanation, nhom: NHOM_KHAC, nhomTen: 'Not sorted into a chapter yet|||Chưa phân chương', chuong: null, thuTu: 9999, deId: de.id,
-        chiAnh: true, cheAnh: (q as { cheAnh?: CauPaper['cheAnh'] }).cheAnh ?? null, phaiChon: soPhaiChon(cfg.courseCode, de.code, i, de.questions.length),
+        chiAnh: true, anhChe: (q as { anhChe?: string | null }).anhChe ?? null, phaiChon: soPhaiChon(cfg.courseCode, de.code, i, de.questions.length),
       }];
     });
     if (!cauDe.length) throw new AppError('Đề này chưa có câu trắc nghiệm', 400);
@@ -327,10 +328,10 @@ type Progress = { flags?: number[]; idx?: number; daKiem?: number[]; [k: string]
 /** Câu cho lúc làm bài: ẩn đáp án (luyện: câu đã kiểm thì kèm đáp án + giải thích). */
 function cauDeLam(paper: PaperFe, daKiem: Set<number>) {
   return paper.cau.map((c) => ({
-    id: c.id, prompt: c.prompt, imageUrl: c.imageUrl, options: c.options,
+    id: c.id, prompt: c.prompt, imageUrl: daKiem.has(c.id) ? c.imageUrl : c.anhChe ?? c.imageUrl, options: c.options,
     selectCount: c.correctIndexes.length || c.phaiChon || 1,
     multiSelect: c.correctIndexes.length > 1 || (!c.correctIndexes.length && c.phaiChon !== 1),
-    chiAnh: !!c.chiAnh, coDapAn: c.correctIndexes.length > 0, ...(c.cheAnh && !daKiem.has(c.id) ? { cheAnh: c.cheAnh } : {}),
+    chiAnh: !!c.chiAnh, coDapAn: c.correctIndexes.length > 0,
     nhomTen: c.nhomTen, chuong: c.chuong,
     ...(daKiem.has(c.id) ? { daKiem: true, correctIndexes: c.correctIndexes, explanation: c.explanation } : {}),
   }));
@@ -488,10 +489,10 @@ export function xemLaiMoPhong(attempt: {
   if (paper.loai === 'FE') {
     return {
       ...base,
-      exam: { ...examHeader, code: paper.deThat?.code ?? null, title: paper.deThat?.title ?? `${paper.courseCode}: mixed paper, ${paper.cau.length} questions|||${paper.courseCode}: đề trộn ${paper.cau.length} câu`, nhan: paper.deThat?.nhan ?? null, deThatId: paper.deThat?.id ?? null, totalPoints: paper.thangDiem, passMark: diemDatCuaLuot(paper.thangDiem, base.attempt.score, attempt.passed), kind: 'FE', peType: null },
+      exam: { ...examHeader, code: paper.deThat?.code ?? null, title: paper.deThat?.title ?? `${paper.courseCode}: mixed paper, ${paper.cau.length} questions|||${paper.courseCode}: đề trộn ${paper.cau.length} câu`, nhan: paper.deThat?.nhan ?? null, deThatId: paper.deThat?.id ?? null, thamKhao: paper.cau.some((c) => c.chiAnh && c.correctIndexes.length > 0), totalPoints: paper.thangDiem, passMark: diemDatCuaLuot(paper.thangDiem, base.attempt.score, attempt.passed), kind: 'FE', peType: null },
       chapterStats: (feedback.thongKe as unknown) ?? null,
       questions: paper.cau.map((c, i) => ({
-        id: c.id, kind: 'MCQ', sortOrder: i, points: c.points, prompt: c.prompt, imageUrl: c.imageUrl,
+        id: c.id, kind: 'MCQ', sortOrder: i, points: c.points, prompt: c.prompt, imageUrl: daNop ? c.imageUrl : c.anhChe ?? c.imageUrl,
         options: c.options,
         correctIndexes: daNop ? c.correctIndexes : [],
         explanation: daNop ? c.explanation : null,

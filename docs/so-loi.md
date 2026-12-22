@@ -13,11 +13,11 @@
 - **Bài học:** đừng mượn một loại dữ liệu khác chỉ để dùng đường xử lý của nó; thiếu cách chấm thì thêm cờ, không đổi loại.
 
 ### 23/12/2026 — Web (phòng thi) — ảnh trang đề in sẵn đáp án, vào thi là thấy (EX-ANH2312)
-- **Triệu chứng:** khoảng 200 đề ảnh có dòng "Đáp án: C" ngay trên trang đề, người thi tính giờ nhìn thấy hết.
+- **Triệu chứng:** hơn 200 đề ảnh lộ đáp án ngay trên trang: dòng "Đáp án: C", chấm tròn tô xanh, phương án in đậm, hoặc cả dải tô xanh.
 - **Nguyên nhân:** ảnh tải về từ nguồn đã chèn đáp án tham khảo; bộ nhập không đọc nội dung ảnh nên không ai biết.
-- **Cách sửa:** đọc chữ mọi trang bằng Vision trên máy, lưu toạ độ dòng đáp án; phòng thi che đúng chỗ đó tới khi nộp hoặc bấm Kiểm tra.
-- **Ảnh hưởng:** các đề ảnh từ tháng 11. Đường dẫn ảnh vẫn công khai nên người cố ý mở ảnh riêng vẫn xem được.
-- **Bài học:** nhập nội dung dạng ảnh thì phải đọc nó một lần rồi mới cho lên web.
+- **Cách sửa:** đọc chữ, đo nét và màu của 25.113 trang trên máy (`scripts/exam-de-anh`), lưu chỗ phải xoá; khi đang thi máy chủ chỉ trả ảnh đã xoá đáp án (`services/exam/anhDe.ts`, `/exams/anh/<mã có chữ ký>`), nộp rồi mới trả đường ảnh gốc. Riêng 721 trang in đậm hoặc tô dải xanh: vẽ lại nét kiểu gì máy vẫn đoán trúng 37–93% (đoán bừa 25%), nên cắt vùng phương án và in bằng chữ (367 trang), trang không đọc chắc chữ thì không tính điểm.
+- **Ảnh hưởng:** các đề ảnh từ tháng 11. Tệp gốc vẫn ở kho công khai, ai từng giữ đường dẫn thì vẫn mở được.
+- **Bài học:** che bằng CSS không phải là giấu: tệp gốc vẫn tải được. Và một kiểu lộ thường có họ hàng: tìm ra "Đáp án:" rồi vẫn còn chữ đậm và màu, phải nhìn mẫu ngẫu nhiên sau khi xoá.
 
 ### 23/12/2026 — Web (phòng thi) — môn có đuôi "c" mở phòng luyện báo không tìm thấy (EX-17)
 - **Triệu chứng:** AET102c, WED201c… bấm từ danh sách mo-phong ra lỗi 404.

@@ -1860,6 +1860,8 @@ export interface ExamHeader {
   coDapAn?: 'DU' | 'MOT_PHAN' | 'KHONG';
   /** Đề chưa có đáp án nào: chỉ luyện, không đồng hồ, không điểm. */
   chiLuyen?: boolean;
+  /** Số câu có đáp án để chấm; `thamKhao` = đáp án đọc tự động từ ảnh trang đề, chưa có người soát. */
+  soDapAn?: number; thamKhao?: boolean;
   course?: { courseCode: string | null; title: string; slug: string } | null;
 }
 export interface ExamOption { text: string }

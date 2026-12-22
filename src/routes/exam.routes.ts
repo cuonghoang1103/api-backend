@@ -29,6 +29,7 @@ import { deHien, docDeAn, doiAn } from '../services/exam/deAn.js';
 import { kieuDe } from '../services/exam/deAnh.js';
 import { datNgayThi, deCuaMon, dsMon, monCuaToi, quenDsMon } from '../services/exam/dsMon.service.js';
 import { lichSuThi } from '../services/exam/lichSu.js';
+import { anhDangThi } from '../services/exam/anhDe.js';
 import { kiemPhong, layPhong, nopPhong } from '../services/exam/phong.service.js';
 import { diemDat, hocKyDe, loaiDe, nhanDe } from '../services/exam/loaiDe.js';
 
@@ -90,6 +91,14 @@ router.get('/', async (_req, res: Response<ApiResponse>, next) => {
 });
 
 // Trang chọn môn: một dòng tổng hợp mỗi môn (EX-12). Phần riêng của người học tách ra để danh sách chung cache được.
+// Ảnh trang đề đã xoá đáp án, cho lúc đang thi. Công khai vì thẻ <img> không gửi token; mã trong đường dẫn có chữ ký.
+router.get('/anh/:ma', async (req, res, next) => {
+  try {
+    const b = await anhDangThi(req.params.ma);
+    res.set({ 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800', 'Cross-Origin-Resource-Policy': 'cross-origin' }).send(b);
+  } catch (e) { next(e); }
+});
+
 router.get('/subjects', async (_req, res: Response<ApiResponse>, next) => {
   try {
     const data = await dsMon();

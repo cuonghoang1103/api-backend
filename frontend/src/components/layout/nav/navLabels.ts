@@ -144,19 +144,17 @@ export const OPEN_PALETTE_EVENT = 'ct:open-palette';
  * checks every tree href resolves to its own menu here).
  */
 export const MENU_PREFIXES: Record<MenuId, string[]> = {
-  learn: ['/academy', '/courses', '/roadmap', '/hoc-tap', '/exam', '/books', '/tu-dien-lenh', '/kham-pha', '/my-courses', '/certificates'],
-  // `/exam/mo-phong` (Phòng thi mô phỏng) nằm ở menu Luyện tập dù là trang con của `/exam` (Học) —
-  // menuForPath chọn tiền tố DÀI NHẤT nên nó thắng `/exam`.
-  practice: ['/code-lab', '/exam/mo-phong', '/algorithms', '/simulation', '/maker-lab', '/interview', '/cv', '/language'],
+  learn: ['/academy', '/courses', '/roadmap', '/hoc-tap', '/bang-hoc', '/exam', '/books', '/tu-dien-lenh', '/kham-pha', '/my-courses', '/certificates'],
+  practice: ['/code-lab', '/algorithms', '/simulation', '/maker-lab', '/interview', '/cv', '/language'],
   // `/language/app` (trang chủ app CT Language) nằm ở "Gói & cửa hàng" của menu AI & Công cụ dù là trang con của
-  // `/language` (Luyện tập) — tiền tố dài hơn thắng, giống `/exam/mo-phong`.
+  // `/language` (Luyện tập) — tiền tố dài hơn thắng.
   tools: ['/chat', '/voice-mini', '/ai-templates', '/ai-code', '/cli', '/llm-key', '/kiem-tra-key', '/work', '/notes', '/finance', '/music', '/games', '/toc-do-mang', '/pro', '/shop', '/download', '/language/app', '/ct-work', '/ct-courses'],
   community: ['/feed', '/tech-trends', '/forum', '/friends', '/messages', '/gop-y', '/projects', '/repos', '/exp-hub', '/hub'],
   about: ['/about'],
 };
 export function menuForPath(pathname: string | null): MenuId | null {
   if (!pathname) return null;
-  // Tiền tố khớp DÀI NHẤT thắng (vd `/exam/mo-phong` ⇒ practice, `/exam` ⇒ learn).
+  // Tiền tố khớp DÀI NHẤT thắng (vd `/language/app` ⇒ tools, `/language` ⇒ practice).
   let best: { id: MenuId; len: number } | null = null;
   for (const id of MENU_ORDER) {
     for (const p of MENU_PREFIXES[id]) {

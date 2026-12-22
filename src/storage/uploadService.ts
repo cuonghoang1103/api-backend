@@ -31,7 +31,7 @@ import {
   StoredObject,
   contentTypeFromKey,
 } from './StorageProvider.js';
-import { buildKey, buildAudioKey, buildChatAttachmentKey, buildNotificationSoundKey, StorageCategory } from './keys.js';
+import { buildKey, buildAudioKey, buildMusicKey, buildChatAttachmentKey, buildNotificationSoundKey, StorageCategory } from './keys.js';
 import { optimizeImage, ImageOptimizationError, formatSavings } from './imageOptimizer.js';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
@@ -131,7 +131,7 @@ export async function uploadImage(
 
 export async function uploadAudio(
   input: UploadInput,
-  options: { userId?: number; kind?: 'songs' | 'notifications' } = {},
+  options: { userId?: number; kind?: 'songs' | 'notifications' | 'nhac' } = {},
 ): Promise<UploadResult> {
   if (input.size === 0) {
     throw new UploadError('Empty file', 'EMPTY_FILE', 400);
@@ -154,6 +154,8 @@ export async function uploadAudio(
   const key =
     options.kind === 'notifications'
       ? buildNotificationSoundKey(input.originalName)
+      : options.kind === 'nhac'
+      ? buildMusicKey(input.originalName, options)
       : buildAudioKey(input.originalName, options);
 
   const stored = await getStorageProvider().put(key, input.buffer, input.mimetype);

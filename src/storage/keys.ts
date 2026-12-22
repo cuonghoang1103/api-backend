@@ -71,6 +71,7 @@ export type StorageCategory =
   | 'images/playlist-covers'
   | 'images/thumbnails'
   | 'audio/songs'
+  | 'nhac-rieng'
   | 'audio/notifications'
   | 'video'
   | 'videos/lesson'
@@ -92,6 +93,17 @@ export function buildAudioKey(originalName: string, options: { userId?: number }
   // bài — DELETE /music/tracks/:id/audio cho chính người đó gỡ bản R2 của mình.
   const u = Number.isInteger(options.userId) && (options.userId as number) > 0 ? `u${options.userId}/` : '';
   return normalize(`audio/songs/${u}${stamp}-${suffix}${ext}`);
+}
+
+/**
+ * Khoá cho tệp của TRANG NHẠC (22/12/2026). Tách khỏi `audio/songs/` vì tiền tố đó còn chứa tiếng bài nghe ngoại ngữ, vốn
+ * phải mở công khai. `nhac-rieng/` không chỗ nào trong web dùng link công khai ⇒ chủ máy chặn được cả tiền tố bằng một luật
+ * Cloudflare, và 24 ký tự ngẫu nhiên khiến không đoán được đường dẫn kể cả khi chưa chặn.
+ */
+export function buildMusicKey(originalName: string, options: { userId?: number } = {}): string {
+  const ext = path.extname(originalName).toLowerCase().slice(0, 16) || '.mp3';
+  const u = Number.isInteger(options.userId) && (options.userId as number) > 0 ? `u${options.userId}/` : '';
+  return normalize(`nhac-rieng/${u}${randomBytes(12).toString('hex')}${ext}`);
 }
 
 /** Helper for notification sounds — small files, fixed prefix. */

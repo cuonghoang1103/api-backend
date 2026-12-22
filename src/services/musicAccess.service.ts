@@ -11,6 +11,7 @@
 
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { phienConHieuLuc } from './phienDangNhap.js';
 
 export type MusicAccessMode = 'ADMIN_ONLY' | 'SPECIFIC' | 'EVERYONE';
 
@@ -39,25 +40,46 @@ export async function setMusicAccessMode(mode: MusicAccessMode): Promise<MusicAc
   return mode;
 }
 
-/** Whether the given viewer (userId + token roles) can see the music page. */
-export async function canAccessMusic(
-  userId: number | undefined | null,
-  roles: string[] | undefined | null,
-): Promise<boolean> {
+export interface NguoiNghe {
+  /** null = khách chưa đăng nhập. */
+  userId: number | null;
+  /** Được dùng trang nhạc theo cài đặt hiện tại của chủ máy. */
+  duoc: boolean;
+  /** Quản trị (chủ trang nhạc) — thấy thêm khoá tệp, tải từ YouTube, duyệt. */
+  laChu: boolean;
+}
+
+/**
+ * MỘT hàm kiểm quyền cho MỌI API nhạc (MUS-14, 22/12/2026): danh sách, phát, lời, playlist, lịch sử, tìm, nghe chung,
+ * nhạc gắn bài viết, robot. Đọc vai trò + Pro + khoá tài khoản từ CSDL ở mỗi lần gọi (không tin vai trò trong JWT) nên
+ * hết hạn Pro / đổi mức / khoá tài khoản có hiệu lực ngay ở lần tải kế tiếp.
+ */
+export async function quyenNhac(userId: number | undefined | null, roleVersion?: number): Promise<NguoiNghe> {
   const mode = await getMusicAccessMode();
-  if (mode === 'EVERYONE') return true;
-  if (!userId) return false;
-  if (isAdminRoles(roles)) return true;
-  // Pro members always have access, regardless of mode (a Pro perk). The
-  // existing admin per-user grant (musicAccess) is untouched.
-  const u = await prisma.user.findUnique({
-    where: { id: userId },
-    select: { musicAccess: true, isPro: true, proExpiresAt: true },
-  });
-  if (u && u.isPro && (!u.proExpiresAt || u.proExpiresAt > new Date())) return true;
-  if (mode === 'ADMIN_ONLY') return false;
-  // SPECIFIC — check the per-user flag.
-  return !!u?.musicAccess;
+  const u = userId
+    ? await prisma.user.findUnique({
+        where: { id: userId },
+        select: {
+          enabled: true, accountNonLocked: true, kind: true, musicAccess: true, isPro: true, proExpiresAt: true, roleVersion: true,
+          roles: { select: { role: { select: { name: true } } } },
+        },
+      })
+    : null;
+  // Phiên đã bị thu hồi (đổi mật khẩu, đăng xuất mọi thiết bị) ⇒ coi như khách.
+  const phienChet = !!u && roleVersion !== undefined && !phienConHieuLuc(roleVersion, u.roleVersion);
+  if (!u || phienChet || !u.enabled || !u.accountNonLocked || u.kind === 'AGENT') {
+    return { userId: null, duoc: mode === 'EVERYONE', laChu: false };
+  }
+  const laChu = isAdminRoles(u.roles.map((r) => r.role.name));
+  const laPro = u.isPro && (!u.proExpiresAt || u.proExpiresAt > new Date());
+  // Pro vào được ở mọi mức (quyền lợi của gói); SPECIFIC thêm người được cấp riêng (musicAccess).
+  const duoc = laChu || mode === 'EVERYONE' || laPro || (mode === 'SPECIFIC' && u.musicAccess);
+  return { userId: userId!, duoc, laChu };
+}
+
+/** Whether the given viewer can use the music page (kept for older callers — `quyenNhac` is the real gate). */
+export async function canAccessMusic(userId: number | undefined | null, _roles?: string[] | null): Promise<boolean> {
+  return (await quyenNhac(userId)).duoc;
 }
 
 export async function setUserMusicAccess(userId: number, allowed: boolean) {

@@ -28,6 +28,9 @@
 import { spawn } from 'child_process';
 import { prisma } from '../../config/database.js';
 import { logger } from '../../utils/logger.js';
+import { getStorageProvider } from '../../storage/StorageProvider.js';
+import { quyenNhac } from '../musicAccess.service.js';
+import { nguonPhat } from '../nhac/nguonPhat.js';
 import { PCM_SAMPLE_RATE } from './audio.js';
 import { dungHangDoi, hieuYeuCau, type BaiTrongKho } from './musicTim.js';
 
@@ -70,6 +73,8 @@ function absolute(u: string): string {
  * về đĩa. Mất 1-2 giây, và chỉ tốn khi bài đó thật sự là link YouTube.
  */
 async function giaiLinkYoutube(url: string): Promise<string> {
+  // `kho:<khoá R2>` — bài trong kho riêng: xin link ký sẵn 15 phút ngay trước khi phát, không dựa vào link công khai.
+  if (url.startsWith('kho:')) return getStorageProvider().signedUrl(url.slice(4), 900);
   if (!/(?:youtube\.com|youtu\.be)/i.test(url)) return url;
 
   return new Promise((resolve) => {
@@ -188,13 +193,15 @@ let _kho: { den: number; ds: BaiTrongKho[] } | null = null;
 async function khoNhac(): Promise<BaiTrongKho[]> {
   if (_kho && _kho.den > Date.now()) return _kho.ds;
   const rows = await prisma.musicTrack.findMany({
-    where: { active: true, audioUrl: { not: null } },
-    select: { id: true, title: true, artist: true, audioUrl: true, durationSeconds: true, category: true, language: true },
+    where: { active: true, OR: [{ audioUrl: { not: null } }, { localPath: { not: null } }] },
+    select: { id: true, title: true, artist: true, audioUrl: true, localPath: true, durationSeconds: true, category: true, language: true },
   });
-  const ds = rows.map((r) => ({
-    id: r.id, title: r.title, artist: r.artist, url: absolute(r.audioUrl!), durationSeconds: r.durationSeconds,
-    category: r.category, language: r.language,
-  }));
+  const ds: BaiTrongKho[] = [];
+  for (const r of rows) {
+    const n = nguonPhat(r);
+    const url = n?.loai === 'r2' ? `kho:${n.khoa}` : n?.loai === 'youtube' || n?.loai === 'ngoai' ? n.url : n ? absolute(n.duong) : null;
+    if (url) ds.push({ id: r.id, title: r.title, artist: r.artist, url, durationSeconds: r.durationSeconds, category: r.category, language: r.language });
+  }
   _kho = { den: Date.now() + 5 * 60_000, ds };
   return ds;
 }
@@ -247,6 +254,11 @@ export async function playMusicOn(
   query: string,
   opts: { allowFetch?: boolean; ownerId?: number; truocKhiPhat?: (cau: string) => Promise<unknown> } = {},
 ): Promise<string> {
+  // Cùng một cổng với trang nhạc (MUS-14): xét theo CHỦ của robot.
+  const chuId = opts.ownerId ?? (await prisma.makerDevice.findUnique({ where: { id: deviceId }, select: { ownerId: true } }))?.ownerId ?? null;
+  const nguoi = await quyenNhac(chuId);
+  if (!nguoi.duoc) return 'Trang nhạc chưa mở cho tài khoản của bạn nên mình chưa bật nhạc được.';
+
   if (query === '__tiep__' || query === '__lai__') {
     const dang = sessions.get(deviceId);
     const cuoi = _hangCuoi.get(deviceId);
@@ -265,9 +277,9 @@ export async function playMusicOn(
   let { hang, theo } = dungHangDoi(kho, yc);
 
   // Không có trong thư viện ⇒ đi tìm ngoài YouTube, tải về R2, thêm vào thư viện rồi phát.
-  if (!hang.length && yc.kieu === 'tim' && opts.allowFetch !== false) {
+  if (!hang.length && yc.kieu === 'tim' && opts.allowFetch !== false && nguoi.laChu) {
     try {
-      const t = await fetchFromYoutube(query, opts.ownerId);
+      const t = await fetchFromYoutube(query, chuId ?? undefined);
       if (t) {
         _kho = null;
         hang = [{ id: t.id, title: t.title, artist: t.artist, url: t.url, durationSeconds: t.durationSeconds, category: 'NORMAL', language: null }];
@@ -305,7 +317,7 @@ export async function playMusicOn(
 
 /**
  * Không có trong thư viện thì đi tìm ngoài YouTube, tải về R2, thêm
- * vào thư viện, rồi phát.
+ * vào thư viện, rồi phát. CHỈ robot của chủ trang nhạc (22/12/2026) — playMusicOn chặn người khác.
  *
  * Lần sau gọi lại bài đó là có sẵn ngay — nên mỗi lần bạn nhờ robot
  * tìm một bài mới, thư viện trang /music cũng dày thêm một bài. Hai
@@ -367,15 +379,18 @@ export async function fetchFromYoutube(
 
   // ── Thêm vào thư viện, để lần sau khỏi tải lại ──
   const row = await prisma.musicTrack.create({
-    data: { title, artist, audioUrl: absolute(key), category: 'NORMAL', active: true },
-    select: { id: true, title: true, artist: true, audioUrl: true, durationSeconds: true },
+    data: {
+      title, artist, localPath: key, fileSize: BigInt(Math.max(0, Math.floor(Number(size) || 0))),
+      publicId: `https://www.youtube.com/watch?v=${videoId}`, category: 'NORMAL', active: true,
+    },
+    select: { id: true, title: true, artist: true, durationSeconds: true },
   });
 
   return {
     id: row.id,
     title: row.title,
     artist: row.artist,
-    url: absolute(row.audioUrl ?? key),
+    url: `kho:${key}`,
     durationSeconds: row.durationSeconds,
   };
 }

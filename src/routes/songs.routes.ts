@@ -16,12 +16,20 @@
  */
 
 import { Router, type Response } from 'express';
-import { authenticate, requireAdmin } from '../middleware/auth.js';
+import { authenticate, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';
+import { loiKhongQuyenNhac } from '../middleware/congNhac.js';
+import { quyenNhac } from '../services/musicAccess.service.js';
+import { musicService } from '../services/music.service.js';
+import { guiLuongNhac } from '../services/nhac/guiLuong.js';
+import { nguonPhat } from '../services/nhac/nguonPhat.js';
+import { locSongs, songThuocThuVien, type DongSong } from '../services/nhac/nhacBaiViet.js';
+import { kiemVe } from '../services/nhac/veNghe.js';
 import { AppError } from '../middleware/errorHandler.js';
 import {
   createSong,
   listAllSongsForAdmin,
   getFeed,
+  getSongById,
   getSongForPlayback,
   updateSong,
   setActive,
@@ -63,9 +71,11 @@ router.get('/', authenticate, async (req: any, res: Response<ApiResponse>, next)
       where.id = { lt: cursor };
     }
 
-    const items = await getFeed({ cursor: cursor ?? undefined, limit, q });
+    const tho = (await getFeed({ cursor: cursor ?? undefined, limit, q })) as DongSong[];
+    // Bài chép từ trang nhạc chỉ hiện với người được nghe; link mp3 đổi thành link có vé.
+    const items = await locSongs(tho, req.userId);
 
-    const nextCursor = items.length === limit ? (items as { id: number }[])[items.length - 1].id : null;
+    const nextCursor = tho.length === limit ? tho[tho.length - 1]!.id : null;
     res.json({
       success: true,
       data: { items, nextCursor },
@@ -85,11 +95,39 @@ router.post('/from-music-track', authenticate, async (req: any, res: Response<Ap
     if (!Number.isInteger(musicTrackId) || musicTrackId <= 0) {
       throw new AppError('musicTrackId khong hop le', 400, 'INVALID_ID');
     }
-    const song = await resolveSongFromMusicTrack(musicTrackId, req.user.userId);
-    res.json({ success: true, data: song });
+    if (!(await quyenNhac(req.userId, req.user?.roleVersion ?? 0)).duoc) throw loiKhongQuyenNhac(true);
+    const song = (await resolveSongFromMusicTrack(musicTrackId, req.user.userId)) as DongSong;
+    res.json({ success: true, data: (await locSongs([song], req.userId))[0] });
   } catch (err) {
     next(err);
   }
+});
+
+/** GET /api/v1/songs/:id/phat?ve=… — phát nhạc gắn bài viết. Vé chỉ mở ĐÚNG bài này; bài thuộc trang nhạc còn hỏi lại quyền. */
+router.get('/:id/phat', async (req, res, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) throw new AppError('id khong hop le', 400, 'INVALID_ID');
+    const ve = kiemVe(String(req.query.ve ?? ''), `s${id}`, id);
+    if (!ve.ok) throw new AppError('Link nghe đã hết hạn', 401, ve.lyDo === 'het-han' ? 'VE_HET_HAN' : 'VE_SAI');
+    const song = (await getSongById(id)) as DongSong;
+    if ((await songThuocThuVien([song])).has(id) && !(await quyenNhac(ve.userId)).duoc) throw loiKhongQuyenNhac(!!ve.userId);
+    const range = req.headers.range;
+    const kq = await musicService.moLuong(nguonPhat({ audioUrl: song.audioUrl }), range);
+    guiLuongNhac(req, res, kq, song.title, range !== undefined);
+  } catch (err) { next(err); }
+});
+
+/** GET /api/v1/songs/:id/ve — xin link phát mới khi vé cũ hết hạn (khách cũng gọi được cho nhạc của bảng tin). */
+router.get('/:id/ve', optionalAuthConHan, async (req: any, res: Response<ApiResponse>, next) => {
+  try {
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) throw new AppError('id khong hop le', 400, 'INVALID_ID');
+    const [bai] = await locSongs([(await getSongById(id)) as DongSong], req.userId ?? null);
+    if (!bai) throw loiKhongQuyenNhac(!!req.userId);
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ success: true, data: { audioUrl: bai.audioUrl } });
+  } catch (err) { next(err); }
 });
 
 /** GET /api/v1/songs/:id — single song for the composer's
@@ -102,8 +140,10 @@ router.get('/:id', authenticate, async (req: any, res: Response<ApiResponse>, ne
     if (!Number.isInteger(id) || id <= 0) {
       throw new AppError('id khong hop le', 400, 'INVALID_ID');
     }
-    const song = await getSongForPlayback(id);
-    res.json({ success: true, data: song });
+    const song = (await getSongForPlayback(id)) as DongSong;
+    const [duoc] = await locSongs([song], req.userId);
+    if (!duoc) throw loiKhongQuyenNhac(true);
+    res.json({ success: true, data: duoc });
   } catch (err) {
     next(err);
   }

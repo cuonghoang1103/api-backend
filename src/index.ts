@@ -99,17 +99,8 @@ const shopRoutes = (await import(path.join(__dirname, 'routes', 'shop.routes.js'
 const { songRoutes, songAdminRoutes } = await import(
   path.join(__dirname, 'routes', 'songs.routes.js')
 );
-const musicRoutes = (await import(path.join(__dirname, 'routes', 'music.routes.js'))).default;
-const musicAdminRoutes = (await import(path.join(__dirname, 'routes', 'music-admin.routes.js'))).default;
-const musicHistoryRoutes = (await import(path.join(__dirname, 'routes', 'music-history.routes.js'))).default;
-// Cyber-music Phase 1: persistent play queue (idempotent upsert, sparse-float positions).
-const musicQueueRoutes = (await import(path.join(__dirname, 'routes', 'music-queue.routes.js'))).default;
-// Cyber-music Phase 2a: per-user likes + per-user play counts.
-const musicLikesRoutes = (await import(path.join(__dirname, 'routes', 'music-likes.routes.js'))).default;
-const musicPlayCountsRoutes = (await import(path.join(__dirname, 'routes', 'music-play-counts.routes.js'))).default;
-// Cyber-music Phase 2b: synced karaoke lyrics (per-track, idempotent upsert).
-const musicLyricsRoutes = (await import(path.join(__dirname, 'routes', 'music-lyrics.routes.js'))).default;
-const musicChartsRoutes = (await import(path.join(__dirname, 'routes', 'music-charts.routes.js'))).default;
+// Trang nhạc: mọi router nằm sau MỘT cổng quyền — xem routes/music.mount.ts + middleware/congNhac.ts.
+const musicMount = (await import(path.join(__dirname, 'routes', 'music.mount.js'))).default;
 const aiRoutesModule = await import(path.join(__dirname, 'routes', 'ai.routes.js'));
 const aiRoutes = aiRoutesModule.default;
 // Agent lập trình của app desktop — giao thức gọi tool nhiều lượt, khác hẳn
@@ -629,18 +620,7 @@ app.use('/api/v1/course-categories', courseCategoryRoutes);
 app.use('/api/v1/shop', shopRoutes);
 app.use('/api/v1/songs', songRoutes);
 app.use('/api/v1/admin/songs', songAdminRoutes);
-app.use('/api/v1/music', musicRoutes);
-app.use('/api/v1/music/admin', musicAdminRoutes);
-app.use('/api/v1/music/history', musicHistoryRoutes);
-// Cyber-music Phase 1 — per-user play queue (Spotify-style hybrid).
-app.use('/api/v1/music/queue', musicQueueRoutes);
-// Cyber-music Phase 2a — likes + most-played.
-app.use('/api/v1/music/likes', musicLikesRoutes);
-app.use('/api/v1/music/play-counts', musicPlayCountsRoutes);
-// Bảng xếp hạng: Top 100 VN (Apple RSS) + Thịnh hành YouTube, cập nhật mỗi sáng.
-app.use('/api/v1/music/charts', musicChartsRoutes);
-// Cyber-music Phase 2b — synced karaoke lyrics (/tracks/:id/lyrics).
-app.use('/api/v1/music', musicLyricsRoutes);
+app.use('/api/v1/music', musicMount);
 app.use('/api/v1/ai', aiRoutes);
 app.use('/api/v1/agent', agentRoutes);
 app.use('/api/v1/xuong-remix', xuongRemixRoutes);

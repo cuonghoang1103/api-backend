@@ -113,7 +113,7 @@ export interface StorageProvider {
   readStream(
     key: string,
     options?: ReadStreamOptions,
-  ): Promise<{ stream: Readable; size: number; contentType: string }>;
+  ): Promise<{ stream: Readable; size: number; contentType: string; /** Cỡ CẢ tệp khi trả một khoảng Range. */ tong?: number }>;
 }
 
 // ─── Local implementation ──────────────────────────────────
@@ -192,7 +192,7 @@ class LocalStorageProvider implements StorageProvider {
   async readStream(
     key: string,
     options?: ReadStreamOptions,
-  ): Promise<{ stream: Readable; size: number; contentType: string }> {
+  ): Promise<{ stream: Readable; size: number; contentType: string; tong?: number }> {
     const fullPath = path.join(config.uploadDir, key);
     if (!existsSync(fullPath)) {
       throw new Error(`Local file not found: ${key}`);
@@ -213,10 +213,11 @@ class LocalStorageProvider implements StorageProvider {
           stream: createReadStream(fullPath, { start, end, autoClose: true }),
           size,
           contentType: mime,
+          tong: size,
         };
       }
     }
-    return { stream: createReadStream(fullPath), size, contentType: mime };
+    return { stream: createReadStream(fullPath), size, contentType: mime, tong: size };
   }
 }
 
@@ -296,7 +297,7 @@ class R2StorageProvider implements StorageProvider {
   async readStream(
     key: string,
     options?: ReadStreamOptions,
-  ): Promise<{ stream: Readable; size: number; contentType: string }> {
+  ): Promise<{ stream: Readable; size: number; contentType: string; tong?: number }> {
     // For R2 we don't have a "size" without a HEAD call. The
     // music stream endpoint only uses the stream itself, so we
     // return -1 and let the HTTP layer figure out Content-Length
@@ -331,7 +332,8 @@ class R2StorageProvider implements StorageProvider {
     const stream = res.Body as unknown as Readable;
     const size = typeof res.ContentLength === 'number' ? res.ContentLength : -1;
     const contentType = res.ContentType ?? 'application/octet-stream';
-    return { stream, size, contentType };
+    const tong = Number(/\/(\d+)$/.exec(res.ContentRange ?? '')?.[1] ?? NaN);
+    return { stream, size, contentType, ...(Number.isFinite(tong) ? { tong } : {}) };
   }
 }
 

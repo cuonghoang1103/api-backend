@@ -45,6 +45,7 @@ import { prisma } from '../config/database.js';
 import { config } from '../config/env.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { logger } from '../utils/logger.js';
+import { nguonPhat, type NguonPhat } from './nhac/nguonPhat.js';
 
 // ─── Types ────────────────────────────────────────────────────
 
@@ -557,16 +558,18 @@ export class MusicService {
     range?: string,
   ): Promise<{
     track: Awaited<ReturnType<MusicService['getTrackById']>>;
-    streamResult?: StreamResult;
-    redirect?: string;
+    streamResult: StreamResult;
   }> {
     const track = await this.getTrackById(id);
 
-    // Ưu tiên: localPath → audioUrl → error
-    const filePath = (track as Record<string, unknown>).localPath as string | null
-      ?? (track as Record<string, unknown>).audioUrl as string | null;
+    const nguon = nguonPhat(track as { localPath?: string | null; audioUrl?: string | null });
+    const coTepDb = Number((track as Record<string, unknown>).fileSize ?? 0);
+    return { track, streamResult: await this.moLuong(nguon, range, coTepDb) };
+  }
 
-    if (!filePath) {
+  /** Mở luồng tiếng của một nguồn (khoá R2 hoặc tệp cục bộ), cắt đúng khoảng Range. Dùng chung cho bài thư viện và nhạc bài viết. */
+  async moLuong(nguon: NguonPhat, range: string | undefined, dbFileSize = 0): Promise<StreamResult> {
+    if (!nguon) {
       throw new AppError(
         'No audio file available for this track',
         404,
@@ -574,24 +577,18 @@ export class MusicService {
       );
     }
 
-    // External (http/https) audio sources — YouTube tracks, remote
-    // URLs registered via /tracks/remote — are NOT streamable through
-    // this backend. The frontend plays them via the YouTube IFrame
-    // Player API, which talks directly to YouTube. Returning 500
-    // ("NoSuchKey") was masking the real cause and broke any tooling
-    // that probed /stream/:id. Reject early with a clear 400.
-    if (/^https?:\/\//i.test(filePath)) {
+    // YouTube và link ngoài KHÔNG phát qua đây: YouTube phát bằng trình phát IFrame chính thức.
+    if (nguon.loai === 'youtube' || nguon.loai === 'ngoai') {
       throw new AppError(
         'External audio is not streamable via this endpoint',
         400,
         'EXTERNAL_AUDIO',
       );
     }
+    const filePath = nguon.loai === 'r2' ? nguon.khoa : nguon.duong;
 
     // R2 path: bucket key (e.g. "audio/songs/1234-abcd.mp3").
-    // We don't have a leading slash, so the leading-slash test
-    // discriminates R2 keys from legacy local paths.
-    if (!filePath.startsWith('/') && !filePath.startsWith('uploads/')) {
+    if (nguon.loai === 'r2') {
       // Why we proxy here (instead of redirecting to a signed R2 URL):
       //
       // The audio element in MusicAudioController is created with
@@ -639,7 +636,6 @@ export class MusicService {
       // Validate Range against DB fileSize BEFORE hitting R2.
       // R2's Content-Length reflects only the bytes returned (not the full
       // file size), so we must use the DB record which was set at upload time.
-      const dbFileSize = Number((track as Record<string, unknown>).fileSize ?? 0);
 
       if (range) {
         // Extract start from Range header without full parsing
@@ -660,13 +656,15 @@ export class MusicService {
 
       const { getStorageProvider } = await import('../storage/StorageProvider.js');
       const provider = getStorageProvider();
-      const { stream, size, contentType } = await provider.readStream(
+      const { stream, size, contentType, tong } = await provider.readStream(
         filePath,
         range ? { range } : undefined,
       );
 
       // total is R2's returned byte count (may be full file or partial chunk)
       const total = size >= 0 ? size : 0;
+      // Bài cũ không ghi `fileSize` ⇒ lấy cỡ thật kho báo về; thiếu nó thì tua luôn rơi về đầu bài.
+      const coTep = dbFileSize > 0 ? dbFileSize : (tong ?? 0);
       let start = 0;
       let end = total > 0 ? total - 1 : 0;
       let isPartial = false;
@@ -674,10 +672,10 @@ export class MusicService {
       if (range && total > 0) {
         try {
           // Parse using DB fileSize so parseRangeHeader can validate correctly
-          const parsed = parseRangeHeader(range, dbFileSize);
+          const parsed = parseRangeHeader(range, coTep);
           start = parsed.start;
-          end = Math.min(parsed.end, dbFileSize - 1);
-          isPartial = start !== 0 || end !== dbFileSize - 1;
+          end = Math.min(parsed.end, coTep - 1);
+          isPartial = start !== 0 || end !== coTep - 1;
         } catch (rangeErr) {
           // Unparseable Range header → return full file
           isPartial = false;
@@ -689,38 +687,30 @@ export class MusicService {
       // the seek bar to the correct duration. Using the partial chunk size
       // (total) breaks the progress bar — it would max out after N bytes
       // while the disc shows the track near the end.
-      const fullFileTotal = dbFileSize > 0 ? dbFileSize : (total > 0 ? total : 0);
+      const fullFileTotal = coTep > 0 ? coTep : (total > 0 ? total : 0);
       const contentRange = isPartial
         ? `bytes ${start}-${end}/${fullFileTotal}`
         : `bytes 0-${total > 0 ? total - 1 : 0}/${total}`;
 
       return {
-        track,
-        streamResult: {
-          // Cast — `readStream` returns a generic Readable, which is
-          // structurally compatible with the Readable StreamResult
-          // expects. We typed it as `fs.ReadStream` historically,
-          // but the route handler just calls `.pipe(res)` on it
-          // which is identical for both.
-          stream: stream as unknown as StreamResult['stream'],
-          contentLength,
-          start,
-          end,
-          contentRange,
-          acceptRanges: 'bytes',
-          contentType,
-        },
+        // Cast — `readStream` returns a generic Readable, which is
+        // structurally compatible with the Readable StreamResult
+        // expects. We typed it as `fs.ReadStream` historically,
+        // but the route handler just calls `.pipe(res)` on it
+        // which is identical for both.
+        stream: stream as unknown as StreamResult['stream'],
+        contentLength,
+        start,
+        end,
+        contentRange,
+        acceptRanges: 'bytes',
+        contentType,
       };
     }
 
     // Local path: build the legacy range stream.
     const mimeType = detectMimeType(filePath);
-    const streamResult = createRangeStream({
-      range,
-      filePath,
-      contentType: mimeType,
-    });
-    return { track, streamResult };
+    return createRangeStream({ range, filePath, contentType: mimeType });
   }
 
   // ─── Find track by audioUrl (for de-duplication of remote tracks) ───

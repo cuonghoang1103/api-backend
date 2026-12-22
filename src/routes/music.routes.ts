@@ -34,13 +34,16 @@ import multer from 'multer';
 
 import { musicService } from '../services/music.service.js';
 import { normalizeAudio, isFFmpegAvailable } from '../services/ffmpeg.service.js';
-import { canAccessMusic, getMusicAccessMode } from '../services/musicAccess.service.js';
-import { optionalAuth, authenticate, requireRole } from '../middleware/auth.js';
+import { getMusicAccessMode, quyenNhac } from '../services/musicAccess.service.js';
+import { optionalAuth, optionalAuthConHan, authenticate, requireRole } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { uploadAudio, uploadImage, UploadError, keyBelongsToUser } from '../storage/uploadService.js';
 import { config } from '../config/env.js';
 import { logger } from '../utils/logger.js';
 import type { ApiResponse } from '../types/index.js';
+import { guiLuongNhac } from '../services/nhac/guiLuong.js';
+import { loiKhongQuyenNhac } from '../middleware/congNhac.js';
+import { VE_SONG_GIAY, kiemVe, nguoiTuAppCu, taoVe } from '../services/nhac/veNghe.js';
 import { damBaoMfaAdmin } from '../services/mfa/adminMfa.js';
 import { layIdVideoYouTube, layIdPlaylistYouTube } from '../utils/linkYouTube.js';
 
@@ -84,17 +87,30 @@ const uploadMiddleware = multer({
 // ════════════════════════════════════════════════════════════════
 router.get(
   '/access',
-  optionalAuth,
+  optionalAuthConHan,
   async (req: any, res: Response<ApiResponse>, next) => {
     try {
-      const hasAccess = await canAccessMusic(req.userId, req.user?.roles);
-      const mode = await getMusicAccessMode();
-      res.json({ success: true, data: { hasAccess, mode } });
+      const [nguoi, mode] = await Promise.all([quyenNhac(req.userId, req.user?.roleVersion ?? 0), getMusicAccessMode()]);
+      res.set('Cache-Control', 'private, no-store');
+      res.json({ success: true, data: { hasAccess: nguoi.duoc, mode, laChu: nguoi.laChu } });
     } catch (err) {
       next(err);
     }
   },
 );
+
+// ════════════════════════════════════════════════════════════════
+// GET /api/v1/music/ve — vé nghe 10 phút của người đang gọi (cổng nhạc đã kiểm quyền).
+// Trình phát giữ một vé tươi và gắn vào link phát lúc bấm, nên bấm là phát ngay trong cử chỉ chạm (iPhone cần vậy).
+// ════════════════════════════════════════════════════════════════
+router.get('/ve', optionalAuth, async (req: any, res: Response<ApiResponse>, next) => {
+  try {
+    const nguoi = req.nguoiNghe ?? (await quyenNhac(req.userId, req.user?.roleVersion ?? 0));
+    if (!nguoi.duoc) throw loiKhongQuyenNhac(!!req.userId);
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ success: true, data: { ve: taoVe(nguoi.userId), songGiay: VE_SONG_GIAY } });
+  } catch (error) { next(error); }
+});
 
 // ════════════════════════════════════════════════════════════════
 // GET /api/v1/music/tracks
@@ -132,7 +148,6 @@ router.get(
         totalPages: Number(pag.totalPages),
       };
 
-      res.set('Cache-Control', 'public, max-age=60, stale-while-revalidate=300');
       res.json({
         success: true,
         data: serializedData,
@@ -208,6 +223,7 @@ router.get(
       }
       // Serialize BigInt fields
       const serializedTrack = { ...track };
+      delete serializedTrack.playlists; // tên playlist riêng tư của người khác — không ai cần ở đây
       if (serializedTrack.fileSize !== undefined) serializedTrack.fileSize = Number(serializedTrack.fileSize);
       if (serializedTrack.playCount !== undefined) serializedTrack.playCount = Number(serializedTrack.playCount);
       if (serializedTrack.id !== undefined) serializedTrack.id = Number(serializedTrack.id);
@@ -288,73 +304,31 @@ router.get('/stream/:id', optionalAuth, async (req: any, res: Response, next) =>
       return;
     }
 
+    // ─── Step 1b: Quyền nghe ──────────────────────────────
+    // Vé trong link (thẻ <audio>) → tài khoản đăng nhập (app tải về) → app desktop cũ gọi không vé.
+    let nguoiId: number | null = req.userId ?? null;
+    let roleVersion: number | undefined = req.user?.roleVersion ?? 0;
+    if (typeof req.query.ve === 'string') {
+      const kq = kiemVe(req.query.ve, 'n', trackId);
+      if (!kq.ok) {
+        throw new AppError(kq.lyDo === 'het-han' ? 'Link nghe đã hết hạn' : 'Link nghe không hợp lệ', 401, kq.lyDo === 'het-han' ? 'VE_HET_HAN' : 'VE_SAI');
+      }
+      nguoiId = kq.userId;
+      roleVersion = undefined;
+    } else if (!nguoiId) {
+      nguoiId = nguoiTuAppCu(req);
+      roleVersion = undefined;
+    }
+    if (!(await quyenNhac(nguoiId, roleVersion)).duoc) throw loiKhongQuyenNhac(!!nguoiId);
+
     // ─── Step 2: Lấy Range header từ trình duyệt ───────
     // Browser gửi: Range: bytes=0-102400
     // Browser seek:  Range: bytes=5000000-6000000
     const rangeHeader = req.headers.range as string | undefined;
 
     // ─── Step 3: Get stream options từ service ───────────
-    const { streamResult, track, redirect } = await musicService.getStreamOptions(
-      trackId,
-      rangeHeader,
-    );
-
-    // R2 path: hand the browser a 302 to a signed R2 URL. The
-    // CDN serves the audio with native Range support, and the
-    // response headers (Content-Type, Accept-Ranges, etc.)
-    // come from R2 — so we don't need to set them here.
-    if (redirect) {
-      return res.redirect(302, redirect);
-    }
-
-    // Local path: keep the legacy pipe-the-stream behaviour.
-    if (!streamResult) {
-      // Should never happen — getStreamOptions throws when
-      // there's no playable file. Defensive 500 just in case.
-      return res.status(500).json({ success: false, message: 'No stream available' });
-    }
-
-    // ─── Step 4: Set HTTP headers ─────────────────────────
-    // HTTP 206 Partial Content khi có Range header
-    // HTTP 200 OK khi không có Range header (hoặc Range không satisfiable)
-    const isPartialContent = rangeHeader !== undefined;
-
-    if (isPartialContent) {
-      res.status(206); // Partial Content
-    } else {
-      res.status(200); // OK
-    }
-
-    // Thiết lập headers cho streaming response
-    res.set({
-      'Content-Type': streamResult.contentType,
-      'Content-Length': streamResult.contentLength,
-      'Accept-Ranges': streamResult.acceptRanges,
-      'Content-Range': streamResult.contentRange,
-      'Cache-Control': 'public, max-age=3600',
-      'Content-Disposition': `inline; filename="${encodeURIComponent((track as Record<string, unknown>).title as string ?? 'audio')}.mp3"`,
-      'X-Accel-Buffering': 'no',
-      'Access-Control-Expose-Headers': 'Content-Range,Accept-Ranges,Content-Length',
-    });
-
-    // ─── Step 5: Pipe stream về browser ──────────────────
-    streamResult.stream.pipe(res);
-
-    // ─── Step 6: Error handling cho stream ────────────────
-    streamResult.stream.on('error', (err: Error) => {
-      logger.error('MusicStream stream error', { trackId, error: err.message });
-      if (!res.headersSent) {
-        res.status(500).json({ success: false, message: 'Audio streaming error' });
-      }
-      if (!res.writableEnded) {
-        res.end();
-      }
-    });
-
-    // ─── Step 8: Handle client disconnect ─────────────────
-    req.on('close', () => {
-      streamResult.stream.destroy();
-    });
+    const { streamResult, track } = await musicService.getStreamOptions(trackId, rangeHeader);
+    guiLuongNhac(req, res, streamResult, String((track as { title?: string }).title ?? 'audio'), rangeHeader !== undefined);
   } catch (error) {
     next(error);
   }
@@ -408,7 +382,7 @@ router.post(
           mimetype: audioFile.mimetype,
           size: audioFile.size,
         };
-        const initial = await uploadAudio(input, { userId: req.userId, kind: 'songs' });
+        const initial = await uploadAudio(input, { userId: req.userId, kind: 'nhac' });
         audioKey = initial.key;
         audioFileSize = initial.size;
 
@@ -617,15 +591,11 @@ router.delete(
 // Extract a YouTube track's audio to R2 so it plays via <audio>
 // (background + lock-screen on mobile) instead of the YouTube iframe.
 //
-// 05/10/2026: MỞ cho mọi tài khoản đã đăng nhập (trước chỉ ADMIN — và ADMIN còn
-// phải qua step-up MFA mà phiên app desktop không có ⇒ chính admin cũng bị 403).
-// Đổi lại có trần: mỗi bài ≤ 30 MB (+ chặn sớm bài > 20 phút), tài khoản thường
-// ≤ 20 lần/ngày. Máy chủ vẫn chỉ chạy MỘT lần rút một lúc (youtubeAudio.service).
+// 22/12/2026: chỉ CHỦ TRANG NHẠC (quản trị, không đòi step-up MFA vì phiên app desktop không có). Mỗi bài ≤ 30 MB,
+// chặn sớm bài > 20 phút. Máy chủ chỉ chạy MỘT lần rút một lúc (youtubeAudio.service).
 // ════════════════════════════════════════════════════════════════
 const RUT_TOI_DA_BYTE = 30 * 1024 * 1024;
 const RUT_TOI_DA_GIAY = 20 * 60;
-const RUT_LUOT_NGAY = 20;
-const daRut = new Map<string, number>();
 
 /** BigInt → number cho JSON (fileSize/playCount/…); bỏ quan hệ playlists nặng. */
 function serializeTrack(raw: unknown): Record<string, unknown> {
@@ -697,17 +667,16 @@ router.post(
       if (isNaN(id) || id <= 0) {
         throw new AppError('Invalid track ID', 400, 'INVALID_ID');
       }
-      const laAdmin = (req.user?.roles ?? []).some((r: string) => /^(ROLE_)?ADMIN$/i.test(r));
-      const khoaNgay = `${req.user?.userId}:${new Date().toISOString().slice(0, 10)}`;
-      if (!laAdmin && (daRut.get(khoaNgay) ?? 0) >= RUT_LUOT_NGAY) {
-        throw new AppError(`Hôm nay bạn đã rút ${RUT_LUOT_NGAY} bài — mai rút tiếp nhé.`, 429, 'EXTRACT_DAILY_LIMIT');
+      // 22/12/2026: tải âm thanh từ YouTube là luồng RIÊNG của chủ trang nhạc (trước mở cho mọi tài khoản từ 05/10).
+      // Không đòi step-up MFA vì phiên app desktop không có — vai trò đọc từ CSDL.
+      if (!(await quyenNhac(req.userId, req.user?.roleVersion ?? 0)).laChu) {
+        throw new AppError('Bài này nghe qua trình phát YouTube. Tải về máy chủ chỉ dành cho chủ trang nhạc.', 403, 'CHI_CHU_TRANG_NHAC');
       }
       const kq = await rutBaiVeR2(id, req.user?.userId);
       if (kq.daCo) {
         res.json({ success: true, message: 'Đã tải về site rồi', data: kq.track });
         return;
       }
-      if (!laAdmin) { daRut.set(khoaNgay, (daRut.get(khoaNgay) ?? 0) + 1); if (daRut.size > 5000) daRut.clear(); }
       res.json({ success: true, message: 'Đã tải nhạc về site', data: kq.track });
     } catch (error) {
       next(error);
@@ -949,8 +918,6 @@ router.get(
     try {
       const playlists = await musicService.getPlaylists(req.userId);
       const serialized = serializePlaylists(playlists);
-      // Danh sách theo NGƯỜI XEM (của mình + được chia sẻ) ⇒ không cho bộ đệm chung giữ (05/10/2026).
-      res.set('Cache-Control', req.userId ? 'private, no-store' : 'public, max-age=60, stale-while-revalidate=300');
       res.json({ success: true, data: serialized });
     } catch (error) {
       next(error);
@@ -983,8 +950,6 @@ router.get(
       }
 
       const serialized = serializePlaylist(playlist);
-      // Riêng tư theo người xem ⇒ KHÔNG cho bộ đệm chung giữ (trước là public 60s).
-      res.set('Cache-Control', (playlist as { isPublic?: boolean }).isPublic ? 'public, max-age=60, stale-while-revalidate=300' : 'private, no-store');
       res.json({ success: true, data: serialized });
     } catch (error) {
       next(error);
@@ -1147,7 +1112,7 @@ const chuHoacAdmin = async (req: any, id: number) => {
   if (!p) throw new AppError('Playlist not found', 404, 'PLAYLIST_NOT_FOUND');
   const isOwner = p.userId === req.userId;
   const isAdmin = (req.user?.roles ?? []).some((r: string) => /^(ROLE_)?ADMIN$/i.test(r));
-  if (!isOwner && !isAdmin) throw new AppError('Chỉ chủ playlist mới chia sẻ được', 403, 'FORBIDDEN');
+  if (!isOwner && !isAdmin) throw new AppError('Chỉ chủ playlist mới sửa hoặc chia sẻ được', 403, 'FORBIDDEN');
   if (!isOwner) await damBaoMfaAdmin(req.userId!, req.user);
   return p;
 };
@@ -1303,6 +1268,7 @@ router.post(
         throw new AppError('Valid trackId is required', 400, 'INVALID_TRACK_ID');
       }
 
+      await chuHoacAdmin(req, playlistId); // trước 22/12 ai đăng nhập cũng sửa được playlist người khác
       await musicService.addTrackToPlaylist(
         playlistId,
         parseInt(trackId as string, 10),
@@ -1339,6 +1305,7 @@ router.delete(
         throw new AppError('Invalid IDs', 400, 'INVALID_ID');
       }
 
+      await chuHoacAdmin(req, playlistId); // trước 22/12 ai đăng nhập cũng sửa được playlist người khác
       await musicService.removeTrackFromPlaylist(playlistId, trackId);
 
       // Return full updated playlist so frontend can update its store
@@ -1375,6 +1342,7 @@ router.put(
         throw new AppError('trackIds array is required', 400, 'INVALID_TRACK_IDS');
       }
 
+      await chuHoacAdmin(req, playlistId); // trước 22/12 ai đăng nhập cũng sửa được playlist người khác
       await musicService.reorderPlaylistTracks(
         playlistId,
         trackIds.map((id: string | number) => parseInt(String(id), 10)),

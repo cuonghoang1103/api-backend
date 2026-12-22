@@ -191,7 +191,7 @@ export async function extractYoutubeAudioToR2(
         mimetype: 'audio/mpeg',
         size: buffer.length,
       },
-      { userId: options.userId, kind: 'songs' },
+      { userId: options.userId, kind: 'nhac' },
     );
 
     logger.info(`[ytdl] extracted ${youtubeUrl} → R2 ${stored.key} (${buffer.length}B)`);

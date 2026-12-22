@@ -139,11 +139,12 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
     n.childNodes = n.childNodes.filter((c) => !('tagName' in c) || !bo(c));
     for (const c of conThe(n)) tia(c);
   };
-  // Tên ngắn là khái niệm; tên là cả một câu, hay câu nói sai trong ngoặc kép đang được đính chính, là điều cần nhớ.
-  const tenNgan = (t: string, toiDa = 4) => t.split(' ').length <= toiDa && !/^["“«](?:\S+\s+){3}/.test(t);
+  // "“MongoDB không có giao dịch”": cả câu trong ngoặc kép là điều đang được đính chính, không phải tên khái niệm.
+  const cauTrich = (t: string) => /^["“«](?:\S+\s+){3}/.test(t);
+  const tenNgan = (t: string) => t.split(' ').length <= 4 && !cauTrich(t);
   // Tính trên cả hai thứ tiếng để bản Việt và bản Anh của một bài luôn ra cùng một mục.
   const tenKv = moiThe(cay, (e) => coLop(e, 'kv')).map((e) => chu(moiThe(e, (x) => coLop(x, 'k'))[0])).filter(Boolean);
-  const kvLaKhaiNiem = tenKv.filter((t) => tenNgan(t)).length * 2 >= tenKv.length;
+  const kvLaKhaiNiem = tenKv.filter(tenNgan).length * 2 >= tenKv.length || moiThe(cay, (e) => LA_DAU.has(e.tagName)).some((h) => RE.thuatNgu.test(chu(h)) && chu(h).length < 140);
   tia(cay);
 
   const dau = moiThe(cay, (e) => LA_DAU.has(e.tagName));
@@ -173,26 +174,31 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
   let khaiNiem = kv(trong(phanTn, (e) => coLop(e, 'kv')));
   if (!khaiNiem.length) khaiNiem = trong(phanTn, (e) => e.tagName === 'tr').map((r) => conThe(r)).filter((c) => c.length > 1 && c[0]!.tagName !== 'th').map((c) => ({ ten: chu(c[0]), nghia: c.slice(1).map(chuMa).join('. ') }));
   if (!khaiNiem.length) khaiNiem = trong(phanTn, (e) => e.tagName === 'li').map((e) => tachHai(chuMa(e))).filter((x): x is KhaiNiem => !!x).map((x) => ({ ...x, ten: boNhay(x.ten) }));
-  // Không có mục Thuật ngữ: lưới .kv rời chỉ là khái niệm khi tên ngắn; tên là cả một câu thì đó là các điều cần nhớ.
-  let dieuNho: string[] = [];
-  if (!khaiNiem.length) {
-    const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia);
-    if (kvLaKhaiNiem) khaiNiem = roi.filter((x) => tenNgan(x.ten, ngonNgu === 'vi' ? 7 : 5)); else dieuNho = roi.map((x) => `${x.ten}: ${haiBaCau(x.nghia, 120)}`);
-  }
-  const thay = new Set<string>();
-  khaiNiem = khaiNiem.filter((k) => {
-    const id = k.ten.toLowerCase();
-    if (!k.ten || !k.nghia || k.ten.length >= 60 || thay.has(id)) return false;
-    thay.add(id);
-    return true;
-  }).slice(0, 24);
-
   // 2. Tóm tắt ⇒ "Học xong bạn nắm được". Khung đang soạn ⇒ "Bài sẽ dạy".
   const hSeDay = tim(RE.seDay);
   const dangSoan = !!hSeDay;
   const hTt = dangSoan ? hSeDay : dau.filter((h) => RE.tomTat.test(chuDau.get(h)!)).pop();
   const tomTat = dong(sau(hTt)).filter((s) => s.length > 8);
-  const namDuoc = (tomTat.length ? tomTat : dieuNho).slice(0, 6);
+
+  // Không có mục Thuật ngữ: lưới .kv rời chỉ là khái niệm khi tên ngắn; tên là cả một câu thì đó là các điều cần nhớ.
+  // Loại nào cũng giữ đủ mục: tên dài không phải lý do để bỏ.
+  let dieuNho: string[] = [];
+  if (!khaiNiem.length) {
+    const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia);
+    const nho = (x: KhaiNiem) => `${x.ten}: ${haiBaCau(x.nghia, 120)}`;
+    if (!kvLaKhaiNiem) dieuNho = roi.map(nho);
+    else if (tomTat.length) khaiNiem = roi;
+    else { khaiNiem = roi.filter((x) => !cauTrich(x.ten)); dieuNho = roi.filter((x) => cauTrich(x.ten)).map(nho); }
+  }
+  const thay = new Set<string>();
+  khaiNiem = khaiNiem.filter((k) => {
+    const id = k.ten.toLowerCase();
+    if (!k.ten || !k.nghia || k.ten.length >= 90 || thay.has(id)) return false;
+    thay.add(id);
+    return true;
+  }).slice(0, 24);
+
+  const namDuoc = tomTat.length ? tomTat.slice(0, 6) : dieuNho.slice(0, 12);
 
   // 3. Thực hành: số phút, đề, tiêu chí đạt.
   // Bài có hai mục giống nhau ("Bài tập phỏng vấn", rồi "Thực hành (20 phút)") ⇒ lấy mục có ghi số phút.

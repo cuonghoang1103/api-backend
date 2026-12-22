@@ -4262,8 +4262,8 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Bài học:** tên thuộc tính phải đối chiếu `spring-configuration-metadata.json` của đúng phiên bản, rồi chạy thử: Boot bỏ qua tên lạ mà không báo.
 
 ## 23/12/2026 — Bảng xem trước của bài: mất dấu cách trước ".class", bản Việt và bản Anh ra hai mục khác nhau (RUTKHAINIEM2312)
-- **Triệu chứng:** thẻ thuật ngữ ghi "nằm trong tệp.class", "Khoá:limiter"; PostgreSQL 17.4 bản Việt có "Nhớ 4 điều" còn bản Anh có "Key terms" với hai mục lạc.
-- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` (`gon`) xoá khoảng trắng trước mọi dấu chấm và hai chấm, kể cả khi dấu đó mở đầu một tên; `rut.ts` xếp lưới `.kv` rời vào khái niệm hay điều cần nhớ theo số chữ của riêng từng thứ tiếng, mà tên tiếng Việt thường dài hơn.
-- **Cách sửa:** chỉ xoá khoảng trắng khi sau dấu không phải chữ hay số; xếp mục một lần, tính trên cả hai thứ tiếng; hai test mới trong `rut.test.ts`.
-- **Ảnh hưởng:** so trước và sau trên 6.598 bài: 416 bài đổi, trong đó 66 bài đổi danh sách mục, còn lại chỉ đổi dấu cách. Cần chạy lại bước đổ bảng xem trước khi deploy.
-- **Bài học:** đổi bộ rút thì so kết quả trên cả kho theo từng cặp VI/EN; test vài bài mẫu không thấy được lệch giữa hai bản.
+- **Triệu chứng:** thẻ thuật ngữ ghi "nằm trong tệp.class", "Khoá:limiter"; PostgreSQL 17.4 bản Việt có "Nhớ 4 điều" còn bản Anh có "Key terms" với hai mục lạc; nhiều thuật ngữ tên dài không hiện.
+- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` (`gon`) xoá khoảng trắng trước mọi dấu chấm và hai chấm, kể cả khi dấu đó mở đầu một tên; `rut.ts` bỏ hẳn tên quá 4 từ hoặc từ 60 ký tự và tự chọn loại mục theo từng thứ tiếng. Bản sửa đầu (20ba837f0) còn làm hụt mục ở 13 bản vì mình chưa so bài quiz.
+- **Cách sửa:** chỉ xoá khoảng trắng khi sau dấu không phải chữ hay số; chọn loại mục một lần cho cả hai thứ tiếng; tên dài thì giữ; bốn test trong `rut.test.ts`, có hai bài thật.
+- **Ảnh hưởng:** so trước và sau trên 7.332 bài gồm cả quiz: 527 lượt tăng mục, 0 lượt giảm; số bài lệch loại VI/EN từ 120 còn 74. Cần chạy lại bước đổ bảng xem trước khi deploy.
+- **Bài học:** đổi bộ rút thì so cả kho theo số mục từng bài, gồm quiz; điều kiện "không bài nào ít mục hơn" phải là con số in ra, không phải cảm giác từ mẫu.

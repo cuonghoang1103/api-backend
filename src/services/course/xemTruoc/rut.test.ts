@@ -126,3 +126,22 @@ test('lưới .kv rời: bản Việt và bản Anh của một bài ra cùng m�
   const loi = hai([['“MongoDB, because no schema is faster”', 'Then you write joins by hand.'], ['Copying a famous company', 'Their scale is not yours.'], ['Three databases for two people', 'Each one needs backups.']], [['“MongoDB vì không lược đồ thì nhanh hơn”', 'Rồi tự viết lại phép nối.'], ['Bắt chước công ty nổi tiếng', 'Quy mô của họ không phải của bạn.'], ['Ba cơ sở dữ liệu cho hai người', 'Cái nào cũng cần sao lưu.']]);
   assert.deepEqual(loi.map((r) => [r.khaiNiem.length, r.namDuoc.length]), [[0, 3], [0, 3]]);
 });
+
+test('không bỏ mục nào vì tên dài; bản Việt và bản Anh đủ như nhau', async () => {
+  const bai = async (tep: string, slug: string) => {
+    const m = await import(new URL(`../../../../content/courses/${tep}.mjs`, import.meta.url).href) as { default: { sections: { lessons: { slug: string; content?: string }[] }[] } };
+    return m.default.sections.flatMap((x) => x.lessons).find((l) => l.slug === slug)!.content!;
+  };
+  for (const [tep, slug, so] of [['background-jobs', 'job-4-6-quiz', 17], ['java-core-chuyen-sau', 'jvc-11-4-quiz', 6]] as const) {
+    const h = await bai(tep, slug);
+    for (const ngonNgu of ['vi', 'en'] as const) assert.equal(rutXemTruoc(h, { ngonNgu }).khaiNiem.length, so, `${slug} ${ngonNgu}`);
+  }
+  const dai = 'Confused Deputy / Indirect Prompt Injection (Phó tướng bị lừa / tiêm chỉ dẫn gián tiếp)';
+  assert.equal(rutXemTruoc(`<h3>Thuật ngữ</h3><ul><li><strong>${dai}</strong>: lệnh độc giấu trong dữ liệu.</li></ul>`).khaiNiem[0]?.ten, dai);
+});
+
+test('câu nói sai trong ngoặc kép là điều cần nhớ, không phải thuật ngữ', () => {
+  const kv = (k: string, v: string) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`;
+  const r = rutXemTruoc(kv('MySQL', 'Máy chủ SQL phổ biến.') + kv('MongoDB', 'Kho document.') + kv('“MongoDB không có giao dịch”', 'Có từ bản 4.0.'));
+  assert.deepEqual([r.khaiNiem.length, r.namDuoc], [2, ['“MongoDB không có giao dịch”: Có từ bản 4.0.']]);
+});

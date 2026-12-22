@@ -21787,6 +21787,1175 @@
      }
     ]
    }
+  },
+  "postgresql-1-3-vs-alternatives": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Cứ dùng Postgres đi\" là lời khuyên tốt mà không ai giải thích. Bài này chèn chữ `abc` vào cột giá tiền của hai hệ, rồi cho hai người ghi cùng lúc, và để bạn tự thấy vì sao.",
+    "moXe": {
+     "nhan": "Đọc thông báo",
+     "tieuDe": "Hai câu trả lời đáng nhớ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "invalid input syntax"
+          },
+          {
+           "v": "",
+           "t": " for type "
+          },
+          {
+           "v": "ca",
+           "t": "numeric"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "invalid input syntax",
+           "nghia": "Từ chối ngay lúc chèn chữ vào cột số. Lỗi được bắt ở cửa."
+          },
+          {
+           "v": "ca",
+           "t": "numeric",
+           "nghia": "Nói luôn cột này chờ kiểu gì."
+          }
+         ]
+        },
+        {
+         "ten": "SQLite",
+         "mau": [
+          {
+           "v": "",
+           "t": "database is "
+          },
+          {
+           "v": "xa",
+           "t": "locked"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "locked",
+           "nghia": "Có người đang ghi, và SQLite khoá cả file cho một người ghi. PostgreSQL chỉ khoá những dòng đang sửa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chèn chữ `abc` vào cột số của một bảng SQLite thông thường thì sao?",
+      "dapAn": [
+       "Báo lỗi ngay lúc chèn, giống PostgreSQL",
+       "Nó đổi chữ thành số 0 rồi lưu",
+       "Nó nhận và lưu như một dòng chữ"
+      ],
+      "dung": 2,
+      "vi": "Lỗi chỉ lộ ra vài tháng sau, trong một báo cáo. PostgreSQL chặn ngay ở cửa."
+     },
+     {
+      "hoi": "App ghi chú chạy trên điện thoại, một người dùng, không cần mạng. Chọn gì?",
+      "dapAn": [
+       "Redis",
+       "SQLite",
+       "PostgreSQL"
+      ],
+      "dung": 1,
+      "vi": "Không cần máy chủ, và chỉ có một người ghi nên điểm yếu của nó không lộ ra."
+     },
+     {
+      "hoi": "Vì sao Redis không thay được PostgreSQL trong một cửa hàng online?",
+      "dapAn": [
+       "Vì mỗi lần đọc Redis phải hỏi lại PostgreSQL nên chậm hơn nhiều",
+       "Vì Redis không chạy được cùng máy với PostgreSQL",
+       "Vì nó giữ dữ liệu trong bộ nhớ, hợp làm bản nhớ tạm hơn là bản gốc"
+      ],
+      "dung": 2,
+      "vi": "Cặp hay gặp: PostgreSQL giữ sự thật, Redis đứng trước cho nhanh."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Just use Postgres\" is good advice nobody explains. This lesson puts the text `abc` into a price column on two systems, then lets two people write at once, so you can see why for yourself.",
+    "moXe": {
+     "nhan": "Read the message",
+     "tieuDe": "Two answers worth remembering",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "invalid input syntax"
+          },
+          {
+           "v": "",
+           "t": " for type "
+          },
+          {
+           "v": "ca",
+           "t": "numeric"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "invalid input syntax",
+           "nghia": "Refused the moment you insert text into a number column. The fault is caught at the door."
+          },
+          {
+           "v": "ca",
+           "t": "numeric",
+           "nghia": "And it tells you which type it expected."
+          }
+         ]
+        },
+        {
+         "ten": "SQLite",
+         "mau": [
+          {
+           "v": "",
+           "t": "database is "
+          },
+          {
+           "v": "xa",
+           "t": "locked"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "locked",
+           "nghia": "Somebody is writing, and SQLite locks the whole file for one writer. PostgreSQL locks only the rows being changed."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You insert the text `abc` into a number column of an ordinary SQLite table. What happens?",
+      "dapAn": [
+       "An error straight away, as in PostgreSQL",
+       "It turns the text into 0 and stores that",
+       "It accepts it and stores it as text"
+      ],
+      "dung": 2,
+      "vi": "You find out months later, in a report. PostgreSQL stops it at the door."
+     },
+     {
+      "hoi": "A notes app on a phone, one user, no network. What do you pick?",
+      "dapAn": [
+       "Redis",
+       "SQLite",
+       "PostgreSQL"
+      ],
+      "dung": 1,
+      "vi": "No server needed, and with one writer its weak spot never shows."
+     },
+     {
+      "hoi": "Why can Redis not replace PostgreSQL in an online shop?",
+      "dapAn": [
+       "Every read makes Redis ask PostgreSQL again, so it is far slower overall",
+       "Redis cannot run on the same machine as PostgreSQL",
+       "It keeps data in memory, better as a quick copy than as the original"
+      ],
+      "dung": 2,
+      "vi": "The usual pair: PostgreSQL holds the truth and Redis stands in front for speed."
+     }
+    ]
+   }
+  },
+  "postgresql-16-1-prisma-migration": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai dòng SQL trong một migration cũ làm `migrate dev` hỏng mãi mãi với mọi người trong nhóm. Production thì vẫn chạy, vì nó tin là hai dòng đó đã xong từ lâu.",
+    "moXe": {
+     "nhan": "Đọc SQL",
+     "tieuDe": "Hai dòng làm hỏng lịch sử",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trùng tên",
+         "mau": [
+          {
+           "v": "",
+           "t": "ALTER TABLE \"post_music\" ADD CONSTRAINT \""
+          },
+          {
+           "v": "ca",
+           "t": "post_music_post_id_key"
+          },
+          {
+           "v": "",
+           "t": "\" "
+          },
+          {
+           "v": "gv",
+           "t": "UNIQUE"
+          },
+          {
+           "v": "",
+           "t": " (\"post_id\");\nCREATE INDEX \""
+          },
+          {
+           "v": "xa",
+           "t": "post_music_post_id_key"
+          },
+          {
+           "v": "",
+           "t": "\" ON \"post_music\"(\"post_id\");"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "UNIQUE",
+           "nghia": "Ràng buộc này tự tạo một index mang đúng tên của nó."
+          },
+          {
+           "v": "xa",
+           "t": "post_music_post_id_key",
+           "nghia": "Dòng sau tạo thêm một index cùng tên, nên hỏng ở mọi cơ sở dữ liệu trống."
+          }
+         ]
+        },
+        {
+         "ten": "Cách đi tiếp",
+         "mau": [
+          {
+           "v": "",
+           "t": "prisma/migrations/"
+          },
+          {
+           "v": "tu",
+           "t": "<timestamp>"
+          },
+          {
+           "v": "",
+           "t": "_"
+          },
+          {
+           "v": "ca",
+           "t": "<name>"
+          },
+          {
+           "v": "",
+           "t": "/migration.sql"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "<timestamp>",
+           "nghia": "Mốc giờ, để tệp mới xếp sau cùng."
+          },
+          {
+           "v": "ca",
+           "t": "<name>",
+           "nghia": "Viết tay SQL vào đây rồi áp bằng `migrate deploy`, lệnh không cần dựng lại lịch sử. Tuyệt đối không sửa tệp cũ đã áp."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trên máy chủ thật thì chạy lệnh nào?",
+      "dapAn": [
+       "`db push`",
+       "`migrate deploy`",
+       "`migrate dev`"
+      ],
+      "dung": 1,
+      "vi": "Nó chỉ áp những tệp đang chờ. Hai lệnh kia dành cho máy của bạn."
+     },
+     {
+      "hoi": "Migration hỏng giữa lần deploy, Prisma từ chối chạy tiếp. Có nên đánh dấu \"đã áp\" cho hết lỗi không?",
+      "dapAn": [
+       "Nên, miễn là đã có bản sao lưu từ tuần trước",
+       "Nên, vì lần deploy sau Prisma sẽ tự chạy nốt phần còn thiếu",
+       "Không, phải xem bảng thật đã đổi tới đâu rồi mới quyết"
+      ],
+      "dung": 2,
+      "vi": "Đánh dấu sai thì lịch sử nói một đằng, bảng một nẻo, và không gì phát hiện ra."
+     },
+     {
+      "hoi": "Bạn đổi tên một trường trong schema. Vì sao phải đọc tệp SQL Prisma vừa sinh?",
+      "dapAn": [
+       "Vì nó có thể là xoá cột cũ rồi thêm cột mới, mất dữ liệu",
+       "Vì Prisma không sinh gì khi đổi tên trường",
+       "Vì tên mới chỉ có tác dụng sau khi khởi động lại máy chủ"
+      ],
+      "dung": 0,
+      "vi": "Prisma không phân biệt được đổi tên với xoá. Sửa tệp thành lệnh đổi tên trước khi nó chạy."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two lines of SQL in one old migration break `migrate dev` for everybody on the team, for good. Production runs on, because it believes those two lines were done long ago.",
+    "moXe": {
+     "nhan": "Read the SQL",
+     "tieuDe": "Two lines that break history",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The same name",
+         "mau": [
+          {
+           "v": "",
+           "t": "ALTER TABLE \"post_music\" ADD CONSTRAINT \""
+          },
+          {
+           "v": "ca",
+           "t": "post_music_post_id_key"
+          },
+          {
+           "v": "",
+           "t": "\" "
+          },
+          {
+           "v": "gv",
+           "t": "UNIQUE"
+          },
+          {
+           "v": "",
+           "t": " (\"post_id\");\nCREATE INDEX \""
+          },
+          {
+           "v": "xa",
+           "t": "post_music_post_id_key"
+          },
+          {
+           "v": "",
+           "t": "\" ON \"post_music\"(\"post_id\");"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "UNIQUE",
+           "nghia": "This constraint creates an index with its own name."
+          },
+          {
+           "v": "xa",
+           "t": "post_music_post_id_key",
+           "nghia": "The next line creates another with the same name, so it fails on every empty database."
+          }
+         ]
+        },
+        {
+         "ten": "The way forward",
+         "mau": [
+          {
+           "v": "",
+           "t": "prisma/migrations/"
+          },
+          {
+           "v": "tu",
+           "t": "<timestamp>"
+          },
+          {
+           "v": "",
+           "t": "_"
+          },
+          {
+           "v": "ca",
+           "t": "<name>"
+          },
+          {
+           "v": "",
+           "t": "/migration.sql"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "<timestamp>",
+           "nghia": "A time stamp, so the new file sorts last."
+          },
+          {
+           "v": "ca",
+           "t": "<name>",
+           "nghia": "Write the SQL here by hand and apply it with `migrate deploy`, which does not replay history. Never edit an old file that has been applied."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which command belongs on the real server?",
+      "dapAn": [
+       "`db push`",
+       "`migrate deploy`",
+       "`migrate dev`"
+      ],
+      "dung": 1,
+      "vi": "It only applies the files that are waiting. The other two are for your own machine."
+     },
+     {
+      "hoi": "A migration fails during deploy and Prisma refuses to go on. Do you mark it \"applied\" to clear the error?",
+      "dapAn": [
+       "Yes, provided there is a backup from last week",
+       "Yes, Prisma will run whatever is missing at the next deploy",
+       "No, first look at how far the real tables got"
+      ],
+      "dung": 2,
+      "vi": "Mark it wrongly and the history says one thing, the tables another, and nothing notices."
+     },
+     {
+      "hoi": "You rename a field in the schema. Why read the SQL that Prisma generates?",
+      "dapAn": [
+       "It may drop the old column and add a new one, losing the data",
+       "Prisma generates nothing for a rename",
+       "The new name only takes effect once the database server has been restarted"
+      ],
+      "dung": 0,
+      "vi": "Prisma cannot tell a rename from a removal. Change the file to a rename before it runs."
+     }
+    ]
+   }
+  },
+  "postgresql-16-3-checklist": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bản sao lưu đêm nào cũng báo thành công, suốt một năm. Chưa ai thử khôi phục. Vậy bạn biết gì về nó? Chưa biết gì cả. Bài này là mười hai câu hỏi kiểu đó, mỗi câu một lệnh.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bảng khám sức khoẻ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chưa ổn",
+         "mau": [
+          {
+           "v": "",
+           "t": " 3 idle_in_transaction_session_timeout  | "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "            | ✗\n 4 statement_timeout (máy chủ / role)   | "
+          },
+          {
+           "v": "xa",
+           "t": "0 / chưa đặt"
+          },
+          {
+           "v": "",
+           "t": " | ✗\n 7 log_lock_waits                       | "
+          },
+          {
+           "v": "gv",
+           "t": "off"
+          },
+          {
+           "v": "",
+           "t": "          | ✗"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Số 0 nghĩa là không giới hạn: một phiên quên đóng có thể giữ khoá cả đêm. Đây là mặc định của ảnh PostgreSQL 16 trong bài."
+          },
+          {
+           "v": "gv",
+           "t": "off",
+           "nghia": "Lúc có chuyện sẽ không có dòng log nào cho biết ai đợi ai."
+          }
+         ]
+        },
+        {
+         "ten": "Sửa bằng hai dòng",
+         "mau": [
+          {
+           "v": "",
+           "t": "ALTER ROLE "
+          },
+          {
+           "v": "ca",
+           "t": "ctshop_app"
+          },
+          {
+           "v": "",
+           "t": " SET "
+          },
+          {
+           "v": "tu",
+           "t": "statement_timeout"
+          },
+          {
+           "v": "",
+           "t": " = '"
+          },
+          {
+           "v": "gv",
+           "t": "5s"
+          },
+          {
+           "v": "",
+           "t": "';"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ctshop_app",
+           "nghia": "Tài khoản của ứng dụng. Mọi kết nối mới của nó đều theo luật này."
+          },
+          {
+           "v": "gv",
+           "t": "5s",
+           "nghia": "Câu nào chạy quá năm giây thì bị huỷ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao `pg_stat_statements` phải bật trước khi có sự cố?",
+      "dapAn": [
+       "Vì bật nó phải khởi động lại, và nó chỉ đếm từ lúc bật",
+       "Vì nó cần một tài khoản riêng do hãng cấp",
+       "Vì tuần đầu sau khi bật, nó làm mọi truy vấn chậm hẳn đi"
+      ],
+      "dung": 0,
+      "vi": "Giữa lúc cháy nhà thì không ai muốn khởi động lại cơ sở dữ liệu."
+     },
+     {
+      "hoi": "Mười hai bản ứng dụng, mỗi bản mở 10 kết nối, máy chủ cho tối đa 100. Chuyện gì xảy ra?",
+      "dapAn": [
+       "Những kết nối tới sau bị từ chối",
+       "Các bản tự chia nhau, không ai bị lỗi",
+       "PostgreSQL tự nâng giới hạn lên cho đủ"
+      ],
+      "dung": 0,
+      "vi": "Hãy đếm cả script, worker và lượt migrate, không chỉ đếm web."
+     },
+     {
+      "hoi": "Bảng khám toàn dấu tích xanh hôm ra mắt. Bao lâu nữa thì xem lại?",
+      "dapAn": [
+       "Khi có người dùng báo lỗi",
+       "Định kỳ, ví dụ mỗi quý",
+       "Không cần, đã đạt thì không tự hỏng"
+      ],
+      "dung": 1,
+      "vi": "Ai đó thêm một worker, bảng lớn gấp mười, một khoá bị đổi: mục nào cũng có thể cũ đi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The backup has reported success every night for a year and nobody has restored one. What do you know about it? Nothing yet. This lesson is twelve questions of that kind, one command each.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A health check",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Not right",
+         "mau": [
+          {
+           "v": "",
+           "t": " 3 idle_in_transaction_session_timeout  | "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "            | ✗\n 4 statement_timeout (server / role)    | "
+          },
+          {
+           "v": "xa",
+           "t": "0 / not set"
+          },
+          {
+           "v": "",
+           "t": "  | ✗\n 7 log_lock_waits                       | "
+          },
+          {
+           "v": "gv",
+           "t": "off"
+          },
+          {
+           "v": "",
+           "t": "          | ✗"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Zero means no limit, so one forgotten session can hold a lock all night. This is the default of the PostgreSQL 16 image in the lesson."
+          },
+          {
+           "v": "gv",
+           "t": "off",
+           "nghia": "When trouble comes no log line will say who was waiting for whom."
+          }
+         ]
+        },
+        {
+         "ten": "Two lines fix it",
+         "mau": [
+          {
+           "v": "",
+           "t": "ALTER ROLE "
+          },
+          {
+           "v": "ca",
+           "t": "ctshop_app"
+          },
+          {
+           "v": "",
+           "t": " SET "
+          },
+          {
+           "v": "tu",
+           "t": "statement_timeout"
+          },
+          {
+           "v": "",
+           "t": " = '"
+          },
+          {
+           "v": "gv",
+           "t": "5s"
+          },
+          {
+           "v": "",
+           "t": "';"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ctshop_app",
+           "nghia": "The application's account. Every new connection it opens follows the rule."
+          },
+          {
+           "v": "gv",
+           "t": "5s",
+           "nghia": "Any statement over five seconds is cancelled."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why must `pg_stat_statements` be on before trouble starts?",
+      "dapAn": [
+       "Switching it on takes a restart, and it only counts from then",
+       "It needs a separate account from the vendor",
+       "It slows every query down badly for the first week after you switch it on"
+      ],
+      "dung": 0,
+      "vi": "Nobody wants to restart the database in the middle of a fire."
+     },
+     {
+      "hoi": "Twelve copies of the app open 10 connections each and the server allows 100. What happens?",
+      "dapAn": [
+       "The connections that come last are refused",
+       "The copies share out and nobody fails",
+       "PostgreSQL raises its limit to fit"
+      ],
+      "dung": 0,
+      "vi": "Count scripts, workers and the migration run as well as the web app."
+     },
+     {
+      "hoi": "Every line was green on launch day. When do you look again?",
+      "dapAn": [
+       "When a user reports a fault",
+       "On a schedule, every quarter for instance",
+       "Never, what passed cannot break by itself"
+      ],
+      "dung": 1,
+      "vi": "Someone adds a worker, a table grows tenfold, a key is changed: every line can go stale."
+     }
+    ],
+    "dichTu": {
+     "4 statement_timeout (server / role)    | 0 / not set  | ✗": "4 statement_timeout (máy chủ / role)   | 0 / chưa đặt | ✗"
+    }
+   }
+  },
+  "postgresql-17-1-bon-he-csdl": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một đơn hàng, bốn cơ sở dữ liệu. Ba hệ cất nó thành phiếu rời ở năm bảng rồi ghép lại khi cần đọc. Hệ thứ tư cất nguyên một tập hồ sơ. Cả bốn trả lời giống hệt nhau, và mỗi cách rẻ ở một việc khác.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một đơn hàng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bảng",
+         "mau": [
+          {
+           "v": "",
+           "t": "  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Vũ Thị Bình"
+          },
+          {
+           "v": "",
+           "t": " | paid   | CT1004 |   1 |  790000.00\n  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Vũ Thị Bình"
+          },
+          {
+           "v": "",
+           "t": " | paid   | CT1102 |   1 |   15000.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Vũ Thị Bình",
+           "nghia": "Tên chỉ lưu một chỗ, ở bảng khách. Đổi một lần là đơn nào đọc lên cũng thấy tên mới."
+          }
+         ]
+        },
+        {
+         "ten": "Hồ sơ",
+         "mau": [
+          {
+           "v": "",
+           "t": "customer: {\n    id: 61,\n    name: '"
+          },
+          {
+           "v": "xa",
+           "t": "Vũ Thị Bình"
+          },
+          {
+           "v": "",
+           "t": "',"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Vũ Thị Bình",
+           "nghia": "Tên được chép vào từng đơn. Đọc một lần là đủ, nhưng khách đổi tên thì các đơn cũ vẫn giữ tên cũ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "MongoDB có giao dịch trên nhiều document không?",
+      "dapAn": [
+       "Có, từ bản 4.0, và cần chạy dạng replica set",
+       "Không, đó là lý do người ta bỏ nó",
+       "Có, nhưng chỉ khi mua bản Enterprise trả tiền"
+      ],
+      "dung": 0,
+      "vi": "Nhiều bài viết cũ vẫn nói là không có."
+     },
+     {
+      "hoi": "Làm phần mềm bán cho khách, muốn đóng gói luôn cơ sở dữ liệu mà không trả phí bản quyền. Hệ nào hợp nhất?",
+      "dapAn": [
+       "SQL Server bản Standard",
+       "PostgreSQL",
+       "SQL Server bản Developer"
+      ],
+      "dung": 1,
+      "vi": "Giấy phép của nó cho dùng trong sản phẩm bán tiền. Bản Developer không được dùng cho production."
+     },
+     {
+      "hoi": "Khách đổi số điện thoại và mọi đơn đang giao phải thấy số mới ngay. Cách lưu nào dễ hơn?",
+      "dapAn": [
+       "Để một chỗ rồi nối khi đọc",
+       "Chép số vào từng đơn",
+       "Chép vào từng đơn, rồi mỗi đêm sửa lại một lượt"
+      ],
+      "dung": 0,
+      "vi": "Thứ hay đổi mà phải luôn đúng thì đừng chép. Tên trên hoá đơn đã xuất thì ngược lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "One order, four databases. Three keep it as separate cards in five tables and join them to read it back. The fourth keeps a single folder. All four give the same answer, and each way is cheap at a different job.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The same order",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Tables",
+         "mau": [
+          {
+           "v": "",
+           "t": "  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Binh Vu"
+          },
+          {
+           "v": "",
+           "t": " | paid   | CT1004 |   1 |  790000.00\n  1 | "
+          },
+          {
+           "v": "tu",
+           "t": "Binh Vu"
+          },
+          {
+           "v": "",
+           "t": " | paid   | CT1102 |   1 |   15000.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "Binh Vu",
+           "nghia": "The name lives in one place, the customer table. Change it once and every order shows the new one."
+          }
+         ]
+        },
+        {
+         "ten": "A document",
+         "mau": [
+          {
+           "v": "",
+           "t": "customer: {\n    id: 61,\n    name: '"
+          },
+          {
+           "v": "xa",
+           "t": "Binh Vu"
+          },
+          {
+           "v": "",
+           "t": "',"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Binh Vu",
+           "nghia": "The name is copied into each order. One read is enough, but when the customer changes it the old orders keep the old one."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does MongoDB have transactions across several documents?",
+      "dapAn": [
+       "Yes, since 4.0, and it has to run as a replica set",
+       "No, that is why people leave it",
+       "Yes, but only if you buy the paid Enterprise edition"
+      ],
+      "dung": 0,
+      "vi": "Plenty of old articles still say it does not."
+     },
+     {
+      "hoi": "You sell software and want to ship the database inside it with no licence fee. Which one fits best?",
+      "dapAn": [
+       "SQL Server Standard",
+       "PostgreSQL",
+       "SQL Server Developer"
+      ],
+      "dung": 1,
+      "vi": "Its licence allows use inside a product you sell. The Developer edition may not be used in production."
+     },
+     {
+      "hoi": "A customer changes a phone number and every open order must show it at once. Which layout is easier?",
+      "dapAn": [
+       "Keep it in one place and join when reading",
+       "Copy the number into each order",
+       "Copy it into each order and correct them all every night"
+      ],
+      "dung": 0,
+      "vi": "Do not copy what changes and must always be right. The name on an issued invoice is the opposite case."
+     }
+    ],
+    "dichTu": {
+     "1 | Binh Vu | paid   | CT1004 |   1 |  790000.00": "1 | Vũ Thị Bình | paid   | CT1004 |   1 |  790000.00",
+     "1 | Binh Vu | paid   | CT1102 |   1 |   15000.00": "1 | Vũ Thị Bình | paid   | CT1102 |   1 |   15000.00",
+     "name: 'Binh Vu',": "name: 'Vũ Thị Bình',"
+    }
+   }
+  },
+  "postgresql-17-4-chon-he-nao": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Cơ sở dữ liệu nào tốt nhất?\" giống hỏi \"xe nào tốt nhất?\" mà chưa nói chở gì. Bài này có sáu câu phải trả lời trước, mỗi câu một dòng, trước khi gọi tên một hãng nào.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Vì sao trang này chọn PostgreSQL",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Dữ liệu ra sao",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ grep -c '^model ' prisma/schema.prisma\n"
+          },
+          {
+           "v": "ca",
+           "t": "602"
+          },
+          {
+           "v": "",
+           "t": "\n$ grep -cE '^\\s+\\w+\\s+Json' prisma/schema.prisma\n"
+          },
+          {
+           "v": "tu",
+           "t": "266"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "602",
+           "nghia": "Số bảng có quan hệ với nhau, đếm ngày 25/10/2026. Đây là câu trả lời cho câu hỏi đầu: dữ liệu có hình dạng gì."
+          },
+          {
+           "v": "tu",
+           "t": "266",
+           "nghia": "Số trường linh hoạt, cất dạng JSONB ngay trong bảng. Không cần thêm một hệ thứ hai cho chúng."
+          }
+         ]
+        },
+        {
+         "ten": "Một ảnh gánh hết",
+         "mau": [
+          {
+           "v": "",
+           "t": "    image: ghcr.io/cuonghoang1103/api-backend-postgres:"
+          },
+          {
+           "v": "ca",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": "-3.4-"
+          },
+          {
+           "v": "ok",
+           "t": "pgvector"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "16",
+           "nghia": "PostgreSQL 16."
+          },
+          {
+           "v": "ok",
+           "t": "pgvector",
+           "nghia": "Tìm kiếm bằng AI cũng nằm chung ở đây. Một chỗ để sao lưu, một thứ để học."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Ngân hàng đã có đội SQL Server và giấy phép, cần thêm một hệ thống C#. Chọn gì?",
+      "dapAn": [
+       "PostgreSQL, vì nó luôn là lựa chọn tốt nhất",
+       "MongoDB, vì C# làm việc với JSON dễ hơn",
+       "SQL Server"
+      ],
+      "dung": 2,
+      "vi": "Đội ngũ và công cụ có sẵn là một câu trả lời thật, không phải thói quen xấu."
+     },
+     {
+      "hoi": "Hai người làm một đồ án và định dùng ba cơ sở dữ liệu. Điều gì đáng lo nhất?",
+      "dapAn": [
+       "Ba hệ không chạy được trên cùng một máy",
+       "Mỗi hệ đều cần sao lưu, nâng cấp và theo dõi",
+       "Mã nguồn sẽ không biên dịch được"
+      ],
+      "dung": 1,
+      "vi": "Giữ một hệ chính. Thêm hệ khác khi có một con số đo được bảo phải thêm."
+     },
+     {
+      "hoi": "Chọn MongoDB \"vì khỏi thiết kế bảng cho nhanh\" thì thường dẫn tới đâu?",
+      "dapAn": [
+       "Ứng dụng nhanh hơn ở mọi truy vấn, kể cả báo cáo",
+       "Không cần sao lưu dữ liệu nữa",
+       "Tự viết lại phép nối và ràng buộc trong mã"
+      ],
+      "dung": 2,
+      "vi": "Hãy vẽ dữ liệu ra trước. Hình dạng của nó sẽ gợi ý nơi cất."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Which database is best?\" is like asking for the best vehicle without saying what you carry. This lesson has six questions to answer first, one line each, before any brand is named.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Why this site runs PostgreSQL",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The data",
+         "mau": [
+          {
+           "v": "",
+           "t": "$ grep -c '^model ' prisma/schema.prisma\n"
+          },
+          {
+           "v": "ca",
+           "t": "602"
+          },
+          {
+           "v": "",
+           "t": "\n$ grep -cE '^\\s+\\w+\\s+Json' prisma/schema.prisma\n"
+          },
+          {
+           "v": "tu",
+           "t": "266"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "602",
+           "nghia": "Related tables, counted on 25 October 2026. This answers the first question: what shape is the data?"
+          },
+          {
+           "v": "tu",
+           "t": "266",
+           "nghia": "Flexible fields, kept as JSONB inside those tables. They do not need a second database."
+          }
+         ]
+        },
+        {
+         "ten": "One image",
+         "mau": [
+          {
+           "v": "",
+           "t": "    image: ghcr.io/cuonghoang1103/api-backend-postgres:"
+          },
+          {
+           "v": "ca",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": "-3.4-"
+          },
+          {
+           "v": "ok",
+           "t": "pgvector"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "16",
+           "nghia": "PostgreSQL 16."
+          },
+          {
+           "v": "ok",
+           "t": "pgvector",
+           "nghia": "AI search lives here too. One thing to back up and one thing to learn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A bank already has a SQL Server team and licences and needs one more C# system. What do you choose?",
+      "dapAn": [
+       "PostgreSQL, since it is always the best choice",
+       "MongoDB, since C# works more easily with JSON",
+       "SQL Server"
+      ],
+      "dung": 2,
+      "vi": "A team and tools that are already there are a real answer, not a bad habit."
+     },
+     {
+      "hoi": "Two people plan to use three databases in one project. What should worry you most?",
+      "dapAn": [
+       "Three systems cannot run on one machine",
+       "Each one needs backups, upgrades and watching",
+       "The code will not compile"
+      ],
+      "dung": 1,
+      "vi": "Keep one main system. Add another when a measured number says you must."
+     },
+     {
+      "hoi": "Choosing MongoDB \"to skip designing tables\" usually leads where?",
+      "dapAn": [
+       "A faster application at every query, reports included",
+       "No more need for backups",
+       "Writing joins and constraints again in your own code"
+      ],
+      "dung": 2,
+      "vi": "Draw the data first. Its shape will suggest where to keep it."
+     }
+    ]
+   }
   }
  }
 }

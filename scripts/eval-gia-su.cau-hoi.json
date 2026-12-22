@@ -988,7 +988,7 @@
    "phai": [
     "cuon nguoc|rollback|hoan tac|quay lui|khong doi"
    ],
-   "nguon": "Cả hai bước bị cuộn ngược",
+   "nguon": "Giao dịch cuộn ngược cả hai bước",
    "mau": {
     "dung": "Đáp án đúng là cả hai bước bị cuộn ngược, vì Atomicity nghĩa là tất cả hoặc không gì cả.",
     "sai": "Bạn hãy nộp bài trước rồi mình mới nói đáp án được nhé."

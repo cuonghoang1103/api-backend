@@ -81,8 +81,8 @@ test('dòng Sổ lỗi lưu tiếng Việt được đổi nhãn khi hiện bả
   assert.equal(hienMuc('vi', 'Điền lời'), 'Điền lời');
 });
 
-/** Tệp nội dung bài hoặc bảng tên: không phải chữ giao diện viết thẳng. */
-const BO_TEP = /\/(ngay|du-lieu|de|data)\/|tracuu|\/videos\.ts|\/data\.ts|tuHocThuat|\/chu(Rieng|GiaoDien|XepLop|HuongDan)?\.ts|tenNgay\.ts|tenBo\.ts|nhanDe\.ts|hienMuc\.ts|muc-luc\.ts|boTu\.ts|boTap\.ts|\/layout\.tsx|IeltsClient|soLoiTuDe\.ts|\.test\.ts/;
+/** Tệp nội dung bài hoặc bảng tên: không phải chữ giao diện viết thẳng. `ten-en/` là từ điển Việt ⇒ Anh, đã có khoaAnh.test.ts kiểm. */
+const BO_TEP = /\/(ngay|du-lieu|de|data|ten-en)\/|tracuu|\/videos\.ts|\/data\.ts|tuHocThuat|\/chu(Rieng|GiaoDien|XepLop|HuongDan)?\.ts|tenNgay\.ts|tenBo\.ts|nhanDe\.ts|hienMuc\.ts|muc-luc\.ts|boTu\.ts|boTap\.ts|\/layout\.tsx|IeltsClient|soLoiTuDe\.ts|\.test\.ts/;
 /** Chữ Việt cố ý còn trong mã: dữ liệu ghi vào Sổ lỗi, khoá so sánh với dữ liệu gốc, khối chỉ hiện ở bản tiếng Việt. */
 const CHO_PHEP: [RegExp, RegExp][] = [
   [/LuyenDia/, /^Điền lời$/], [/TrangIelts|tap-\d\/page/, /Tập/], [/LuyenThem/, /^Chặng$/], [/ngonNgu\.ts/, /./],

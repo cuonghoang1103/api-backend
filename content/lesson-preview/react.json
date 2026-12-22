@@ -157,31 +157,31 @@
      {
       "hoi": "Vì sao đổi một biến `let` không làm màn hình đổi?",
       "dapAn": [
+       "Vì phải dùng var",
        "Vì React không nhìn thấy việc đó, và mỗi lần gọi hàm nó về lại 0",
-       "Vì thiếu async",
-       "Vì phải dùng var"
+       "Vì `let` trong hàm là hằng số, phải đổi sang `var` thì React mới theo dõi"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Gọi hàm set mới là báo React gọi lại component."
      },
      {
       "hoi": "State là object có tên và tuổi. Gọi `setX({ ten: 'An' })` thì tuổi ra sao?",
       "dapAn": [
        "Giữ nguyên",
-       "Biến mất",
-       "Báo lỗi"
+       "Báo lỗi",
+       "Biến mất"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Hàm set của hook thay cả object, không gộp."
      },
      {
       "hoi": "\"Render lại\" có nghĩa là DOM đã đổi không?",
       "dapAn": [
-       "Có, luôn luôn",
        "Không, React so JSX mới với cũ rồi chỉ sửa chỗ khác",
+       "Có, mỗi lần render React dựng lại toàn bộ DOM của trang",
        "Chỉ ở chế độ dev"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Một component có thể render và trả đúng JSX cũ."
      }
     ]
@@ -341,31 +341,31 @@
      {
       "hoi": "Why does changing a `let` variable not change the screen?",
       "dapAn": [
+       "You have to use var",
        "React never sees it, and every call resets the variable to 0",
-       "It needs async",
-       "You have to use var"
+       "A `let` inside a function is constant, so React can only follow `var`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Only calling the setter tells React to call the component again."
      },
      {
       "hoi": "State is an object with a name and an age. You call `setX({ ten: 'An' })`, where `ten` is the name. What happens to the age?",
       "dapAn": [
        "It stays",
-       "It is gone",
-       "You get an error"
+       "You get an error",
+       "It is gone"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A hook's setter replaces the whole object. It does not merge."
      },
      {
       "hoi": "Does \"re-rendered\" mean the DOM has changed?",
       "dapAn": [
-       "Yes, always",
        "No, React compares the new JSX with the old and only touches what differs",
+       "Yes, on every render React throws the page away and builds the whole DOM again",
        "Only in dev mode"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A component can render and return exactly the same JSX."
      }
     ],

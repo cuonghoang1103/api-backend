@@ -228,9 +228,9 @@
      {
       "hoi": "Hai bản ứng dụng, mỗi bản cho 3 yêu cầu mỗi phút. Khách thật sự được mấy?",
       "dapAn": [
-       "3",
+       "Không giới hạn",
        "6",
-       "Không giới hạn"
+       "3"
       ],
       "dung": 1,
       "vi": "Kho đếm mặc định nằm trong từng tiến trình. Muốn đếm chung thì dùng Redis."
@@ -238,21 +238,21 @@
      {
       "hoi": "Botnet dò mật khẩu, mỗi IP thử vài lần. Đếm theo gì?",
       "dapAn": [
-       "IP",
        "Email của tài khoản bị dò",
+       "IP, vì mỗi máy có một địa chỉ",
        "Trình duyệt"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Đếm theo IP thì cả bảy lần đoán đều lọt. Cái giá: chủ tài khoản cũng có thể bị khoá."
      },
      {
       "hoi": "Đặt `trust proxy` là `true` cho ứng dụng mở ra Internet. Hỏng ở đâu?",
       "dapAn": [
-       "Chậm hơn",
-       "Kẻ tấn công tự viết `X-Forwarded-For` và lọt hết",
-       "Mất cookie"
+       "Mất cookie",
+       "Nginx không còn ghi được địa chỉ khách vào log",
+       "Kẻ tấn công tự viết `X-Forwarded-For` và lọt hết"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Mục bên trái nhất do khách tự ghi, không tin được."
      }
     ]
@@ -482,9 +482,9 @@
      {
       "hoi": "Two copies of the app each allow 3 requests a minute. How many does a client really get?",
       "dapAn": [
-       "3",
+       "No limit",
        "6",
-       "No limit"
+       "3"
       ],
       "dung": 1,
       "vi": "By default each process keeps its own counters. To count together, use Redis."
@@ -492,21 +492,21 @@
      {
       "hoi": "A botnet guesses passwords, a few tries per IP. What do you count by?",
       "dapAn": [
-       "IP",
        "The email of the account under attack",
+       "The IP, since every machine has its own",
        "The browser"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Counting by IP lets all seven guesses through. The price: the account's real owner can get locked out too."
      },
      {
       "hoi": "`trust proxy` is `true` on an application open to the Internet. What goes wrong?",
       "dapAn": [
-       "It is slower",
-       "The attacker writes `X-Forwarded-For` themselves and is never blocked",
-       "Cookies are lost"
+       "Cookies are lost",
+       "Nginx can no longer write the client address into its logs",
+       "The attacker writes `X-Forwarded-For` themselves and is never blocked"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The leftmost entry is written by the client, so you cannot trust it."
      }
     ],

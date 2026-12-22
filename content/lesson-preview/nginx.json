@@ -202,18 +202,18 @@
       "hoi": "Kéo một khối tiền tố lên đầu tệp thì đổi gì?",
       "dapAn": [
        "Nó được ưu tiên hơn",
-       "Không đổi gì",
-       "Nginx báo lỗi"
+       "Nginx báo lỗi",
+       "Không đổi gì"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Tiền tố so bằng độ dài, không phải vị trí. Thứ tự trong tệp chỉ có nghĩa với regex."
      },
      {
       "hoi": "`location /api` có vớ luôn `/api-docs` không?",
       "dapAn": [
        "Có",
-       "Không, vì khác đoạn đường dẫn",
-       "Chỉ khi có dấu ~"
+       "Chỉ khi có dấu ~",
+       "Không, vì khác đoạn đường dẫn"
       ],
       "dung": 0,
       "vi": "Tiền tố nghĩa là \"bắt đầu bằng\", không dừng ở dấu gạch chéo."
@@ -429,18 +429,18 @@
       "hoi": "You move a prefix block to the top of the file. What changes?",
       "dapAn": [
        "It gets priority",
-       "Nothing",
-       "Nginx reports an error"
+       "Nginx reports an error",
+       "Nothing"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Prefixes compete on length, not position. File order matters only for regexes."
      },
      {
       "hoi": "Does `location /api` also catch `/api-docs`?",
       "dapAn": [
        "Yes",
-       "No, it is a different path segment",
-       "Only with a ~"
+       "Only with a ~",
+       "No, it is a different path segment"
       ],
       "dung": 0,
       "vi": "A prefix means \"starts with\". It does not stop at a slash."

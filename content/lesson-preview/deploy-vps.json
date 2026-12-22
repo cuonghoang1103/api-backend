@@ -189,27 +189,27 @@
      {
       "hoi": "Cổng đã mở theo `ss -ltn`. Chuyển khách sang được chưa?",
       "dapAn": [
-       "Được",
        "Chưa, phải `/health` trả 200",
-       "Chờ thêm một giây rồi chuyển"
+       "Được",
+       "Được, cổng mở là app đã sẵn sàng"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "App mở cổng nhưng còn lạnh vẫn trả 500."
      },
      {
       "hoi": "Vì sao phải chờ một chút sau reload rồi mới dừng bản cũ?",
       "dapAn": [
-       "Cho đẹp",
-       "Worker Nginx cũ còn chuyển yêu cầu tới bản cũ",
-       "Để ghi log"
+       "Để ghi log",
+       "Nginx cần thời gian để ghi hết log xuống đĩa rồi mới dừng",
+       "Worker Nginx cũ còn chuyển yêu cầu tới bản cũ"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lệnh reload trả về trước khi cú chuyển hoàn tất."
      },
      {
       "hoi": "`proxy_next_upstream` làm gì?",
       "dapAn": [
-       "Tăng tốc",
+       "Gửi mỗi yêu cầu tới hai máy cùng lúc, máy nào nhanh thì lấy",
        "Thử lại yêu cầu ở máy khác khi máy được chọn hỏng",
        "Chặn IP"
       ],
@@ -405,27 +405,27 @@
      {
       "hoi": "`ss -ltn` shows the port is open. Can you switch the traffic now?",
       "dapAn": [
-       "Yes",
        "No, wait until `/health` returns 200",
-       "Wait one more second, then switch"
+       "Yes",
+       "Yes, an open port means the app is ready"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "An app with its port open can still be cold and answer 500."
      },
      {
       "hoi": "Why wait a moment after the reload before stopping the old version?",
       "dapAn": [
-       "It looks tidier",
-       "Old Nginx workers are still sending requests to the old version",
-       "To give the log time to flush"
+       "To give the log time to flush",
+       "Nginx needs that short time to flush all of its log files to disk",
+       "Old Nginx workers are still sending requests to the old version"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "The reload command returns before the switch has finished."
      },
      {
       "hoi": "What does `proxy_next_upstream` do?",
       "dapAn": [
-       "It speeds things up",
+       "It sends every request to two servers and keeps the faster answer",
        "It retries a request on another server when the chosen one fails",
        "It blocks IPs"
       ],

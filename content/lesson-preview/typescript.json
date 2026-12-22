@@ -124,19 +124,19 @@
      {
       "hoi": "Vì sao không dùng năm cờ `boolean` thay cho nhãn?",
       "dapAn": [
-       "Vì chậm hơn",
-       "Vì cờ cho phép những tổ hợp vô nghĩa, và tsc không biết dữ liệu nào đi kèm",
-       "Vì TypeScript cấm"
+       "Vì TypeScript không thu hẹp kiểu được khi điều kiện là một biến `boolean` thường",
+       "Vì TypeScript cấm",
+       "Vì cờ cho phép những tổ hợp vô nghĩa, và tsc không biết dữ liệu nào đi kèm"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Nhãn bảo đảm mỗi lúc chỉ ở đúng một trạng thái, kèm đúng dữ liệu của nó."
      },
      {
       "hoi": "Hàm trả về `state is ActiveState` viết sai điều kiện. tsc báo gì?",
       "dapAn": [
-       "Lỗi biên dịch",
+       "Cảnh báo",
        "Không báo gì, sập lúc chạy",
-       "Cảnh báo"
+       "Lỗi biên dịch, vì tsc kiểm cả thân hàm"
       ],
       "dung": 1,
       "vi": "Type predicate là một lời hứa, tsc tin chứ không kiểm thân hàm."
@@ -144,11 +144,11 @@
      {
       "hoi": "Gặp TS2339 khi đọc `state.record`. Sửa thế nào?",
       "dapAn": [
-       "Ép kiểu bằng `as any`",
        "Thử `state.step` trước rồi mới đọc",
-       "Thêm dấu ?"
+       "Thêm dấu ?",
+       "Ép kiểu bằng `as any` rồi đọc tiếp"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Thu hẹp về thành viên có trường đó."
      }
     ]
@@ -274,19 +274,19 @@
      {
       "hoi": "Why not use five `boolean` flags instead of a tag?",
       "dapAn": [
-       "They are slower",
-       "Flags allow nonsense combinations, and tsc cannot tell which data goes with them",
-       "TypeScript forbids it"
+       "TypeScript can never narrow a type when the condition is an ordinary `boolean` variable",
+       "TypeScript forbids it",
+       "Flags allow nonsense combinations, and tsc cannot tell which data goes with them"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A tag guarantees exactly one state at a time, with exactly its own data."
      },
      {
       "hoi": "A function returns `state is ActiveState` but its condition is wrong. What does tsc say?",
       "dapAn": [
-       "A compile error",
+       "A warning",
        "Nothing, it crashes at run time",
-       "A warning"
+       "A compile error, as tsc checks the function body"
       ],
       "dung": 1,
       "vi": "A type predicate is a promise. tsc believes it and never checks the function body."
@@ -294,11 +294,11 @@
      {
       "hoi": "You get TS2339 when reading `state.record`. How do you fix it?",
       "dapAn": [
-       "Cast it with `as any`",
        "Test `state.step` first, then read",
-       "Add a ?"
+       "Add a ?",
+       "Cast it with `as any`, and read on"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Narrow down to a member that has the field."
      }
     ]

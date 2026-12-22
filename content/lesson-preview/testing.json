@@ -181,7 +181,7 @@
      {
       "hoi": "Lưu thêm một cột, người dùng không thấy gì khác mà test đỏ. Test đó sai ở đâu?",
       "dapAn": [
-       "Thiếu mock",
+       "Nó phải kiểm thêm từng cột trong cơ sở dữ liệu nữa",
        "Nó kiểm cách gọi từng tham số, không kiểm kết quả",
        "Chạy chậm"
       ],
@@ -192,20 +192,20 @@
       "hoi": "Nên thay cái gì bằng fake?",
       "dapAn": [
        "Mọi hàm",
-       "Thứ nằm ngoài hệ thống, như máy gửi thư",
-       "Luật nghiệp vụ"
+       "Các luật nghiệp vụ, vì chúng hay thay đổi nhất",
+       "Thứ nằm ngoài hệ thống, như máy gửi thư"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Giữ luật nghiệp vụ chạy thật, đó là thứ cần kiểm."
      },
      {
       "hoi": "Làm sao biết một bộ test có giá trị?",
       "dapAn": [
-       "Đếm số test",
        "Cài thử một bug xem nó có đỏ không",
-       "Xem độ phủ"
+       "Đếm số test",
+       "Xem độ phủ có vượt tám mươi phần trăm không"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Bộ test không đỏ khi mã sai thì không bảo vệ gì cả."
      }
     ]
@@ -388,7 +388,7 @@
      {
       "hoi": "You store one more column, users notice nothing, and a test goes red. What is wrong with that test?",
       "dapAn": [
-       "It needs a mock",
+       "It should have checked every column of the table too",
        "It checks how each argument is passed, not the result",
        "It is slow"
       ],
@@ -399,20 +399,20 @@
       "hoi": "What should you replace with a fake?",
       "dapAn": [
        "Every function",
-       "Things outside your system, such as the mail server",
-       "The business rules"
+       "The business rules, since they change the most often",
+       "Things outside your system, such as the mail server"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Let the business rules run for real. They are what you want to check."
      },
      {
       "hoi": "How do you know whether a test suite is worth anything?",
       "dapAn": [
-       "Count the tests",
        "Plant a bug and see whether it goes red",
-       "Look at the coverage"
+       "Count the tests",
+       "Check that the coverage is above eighty percent"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "A suite that stays green when the code is wrong protects nothing."
      }
     ]

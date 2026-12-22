@@ -189,7 +189,7 @@
        "tinh": true,
        "nhan": "Khoá theo thứ tự từ → tới",
        "sac": "xa",
-       "giaiThich": "Mã thoát 124 là `timeout` phải giết nó: năm giây chưa xong nổi một lượt chuyển."
+       "giaiThich": "Mã thoát 124 là `timeout` phải giết nó: năm giây vẫn chưa xong vì đã kẹt."
       }
      ]
     },
@@ -197,27 +197,27 @@
      {
       "hoi": "Dịch vụ đứng im, CPU 0%, mọi luồng ở `futex_do_wait`. Nghi gì trước?",
       "dapAn": [
-       "Vòng lặp vô hạn",
        "Deadlock",
-       "Hết đĩa"
+       "Hết đĩa",
+       "Vòng lặp vô hạn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Vòng lặp vô hạn thì CPU đầy. Đứng yên chờ khoá là dấu hiệu của deadlock."
      },
      {
       "hoi": "Cách phòng gọn nhất khi cần hai khoá?",
       "dapAn": [
-       "Khoá theo một thứ tự cố định",
-       "Thêm sleep",
-       "Tăng số luồng"
+       "Tăng số luồng",
+       "Thử khoá, không được thì chờ lâu hơn",
+       "Khoá theo một thứ tự cố định"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Mọi bên cùng khoá id nhỏ trước thì không ai giữ thứ người kia đang đòi trước."
      },
      {
       "hoi": "Chờ có hạn rồi lùi thì phải làm gì với khoá đang giữ?",
       "dapAn": [
-       "Giữ tiếp",
+       "Giữ nguyên khoá cũ và chờ thêm một khoảng ngẫu nhiên",
        "Nhả hết rồi thử lại sau một khoảng ngẫu nhiên",
        "Khoá thêm lần nữa"
       ],
@@ -420,27 +420,27 @@
      {
       "hoi": "A service hangs at 0% CPU with every thread in `futex_do_wait`. What do you suspect first?",
       "dapAn": [
-       "An infinite loop",
        "A deadlock",
-       "A full disk"
+       "A full disk",
+       "An infinite loop"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "An infinite loop burns CPU. Standing still while waiting for a lock is the mark of a deadlock."
      },
      {
       "hoi": "What is the neatest prevention when you need two locks?",
       "dapAn": [
-       "Lock them in one fixed order",
-       "Add a sleep",
-       "Add more threads"
+       "Add more threads",
+       "Try to lock, and wait longer if it fails",
+       "Lock them in one fixed order"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "If everyone locks the smaller id first, nobody holds something the other side should have taken earlier."
      },
      {
       "hoi": "You wait with a time limit and then back off. What happens to the locks you hold?",
       "dapAn": [
-       "Keep them",
+       "Keep what you hold and wait for another random delay",
        "Release them all and retry after a random delay",
        "Take them once more"
       ],

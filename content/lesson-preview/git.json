@@ -185,7 +185,7 @@
      {
       "hoi": "Bạn rẽ nhánh, làm hai commit, `main` chưa có gì mới. `git merge` làm gì?",
       "dapAn": [
-       "Tạo commit hợp nhất",
+       "Tạo một commit hợp nhất có hai commit cha trên main",
        "Chỉ dời con trỏ main tới commit cuối của nhánh",
        "Báo xung đột"
       ],
@@ -195,18 +195,18 @@
      {
       "hoi": "\"Ba\" trong hợp nhất ba chiều là những gì?",
       "dapAn": [
-       "Ba nhánh",
        "Hai đầu nhánh cộng tổ tiên chung",
-       "Ba người review"
+       "Ba người review",
+       "Nhánh của bạn, nhánh main và nhánh release"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Git so mỗi đầu nhánh với tổ tiên chung để biết bên nào thêm, bên nào xoá."
      },
      {
       "hoi": "Muốn `git pull` báo lỗi thay vì âm thầm tạo commit hợp nhất?",
       "dapAn": [
-       "--squash",
        "--no-ff",
+       "--squash",
        "--ff-only"
       ],
       "dung": 2,
@@ -396,7 +396,7 @@
      {
       "hoi": "You branch off, make two commits, and `main` has nothing new. What does `git merge` do?",
       "dapAn": [
-       "Create a merge commit",
+       "Create a new merge commit on main with two parent commits",
        "Just move the main pointer to the branch's last commit",
        "Report a conflict"
       ],
@@ -406,18 +406,18 @@
      {
       "hoi": "What are the \"three\" in a three-way merge?",
       "dapAn": [
-       "Three branches",
        "The two branch tips plus their common ancestor",
-       "Three reviewers"
+       "Three reviewers",
+       "Your own branch, the main branch and the release branch"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Git compares each tip with the common ancestor to learn which side added and which side removed."
      },
      {
       "hoi": "You want `git pull` to fail rather than quietly create a merge commit. Which option?",
       "dapAn": [
-       "--squash",
        "--no-ff",
+       "--squash",
        "--ff-only"
       ],
       "dung": 2,

@@ -18,7 +18,7 @@ export default {
 <p class="lead">In Chapter 1 you put the line items <em>inside</em> each order — one read returns the whole order. The price of that design is that you must query inside arrays correctly. MongoDB's array rules are generous ("does any element match?"), and that generosity produces the most common wrong report in MongoDB projects: conditions that are satisfied by <em>two different elements</em>. You will see it happen on real data, then fix it.</p>
 
 <h3>An everyday picture: the shopping receipt</h3>
-<p>Your manager asks: "how many receipts contain an item that costs at least 10 million <em>and</em> was bought in quantity 3 or more?" — think bulk laptop purchases. A receipt with one laptop at 19 million (×1) and a pack of cables at 610 thousand (×3) has "something ≥ 10 million" and "something ×3" — but not <em>one line</em> that is both. A human reading the receipt sees this instantly. A query has to be told.</p>
+<p>Your manager asks: "how many receipts contain an item that costs at least 10 million <em>and</em> was bought in quantity 3 or more?" — think bulk laptop purchases. A receipt with one laptop at 19 million (×1) and an online course at 610 thousand (×3) has "something ≥ 10 million" and "something ×3" — but not <em>one line</em> that is both. A human reading the receipt sees this instantly. A query has to be told.</p>
 
 <h3>Dot notation into arrays</h3>
 ${lenh('s02-3-arr', 0)}
@@ -130,7 +130,7 @@ ${kv([
 <p class="lead">Ở Chương 1 bạn đặt các dòng món hàng <em>bên trong</em> mỗi đơn — một lần đọc trả về trọn đơn hàng. Cái giá của thiết kế đó là bạn phải truy vấn bên trong mảng cho đúng. Luật về mảng của MongoDB rất "hào phóng" ("có phần tử nào khớp không?"), và chính sự hào phóng đó sinh ra báo cáo sai phổ biến nhất trong các dự án MongoDB: điều kiện được thoả bởi <em>hai phần tử khác nhau</em>. Bạn sẽ thấy nó xảy ra trên dữ liệu thật, rồi sửa nó.</p>
 
 <h3>Hình ảnh đời thường: tờ hoá đơn siêu thị</h3>
-<p>Sếp hỏi bạn: "có bao nhiêu hoá đơn chứa một món giá từ 10 triệu trở lên <em>và</em> mua số lượng từ 3 trở lên?" — tức là mua laptop số lượng lớn. Một hoá đơn có một laptop 19 triệu (×1) và một gói cáp 610 nghìn (×3) thì có "món ≥ 10 triệu" và có "món ×3" — nhưng không có <em>một dòng</em> nào thoả cả hai. Người đọc hoá đơn nhìn là thấy ngay. Truy vấn thì phải được dặn.</p>
+<p>Sếp hỏi bạn: "có bao nhiêu hoá đơn chứa một món giá từ 10 triệu trở lên <em>và</em> mua số lượng từ 3 trở lên?" — tức là mua laptop số lượng lớn. Một hoá đơn có một laptop 19 triệu (×1) và một khoá học trực tuyến 610 nghìn (×3) thì có "món ≥ 10 triệu" và có "món ×3" — nhưng không có <em>một dòng</em> nào thoả cả hai. Người đọc hoá đơn nhìn là thấy ngay. Truy vấn thì phải được dặn.</p>
 
 <h3>Dấu chấm đi vào mảng</h3>
 ${lenh('s02-3-arr', 0)}

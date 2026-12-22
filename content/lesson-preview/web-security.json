@@ -122,9 +122,9 @@
      {
       "hoi": "Vì sao dấu nháy đơn nguy hiểm khi nối chuỗi SQL?",
       "dapAn": [
-       "Vì nó làm tràn bộ nhớ",
+       "Vì trình duyệt cấm",
        "Vì nó đóng chuỗi sớm, phần sau thành cú pháp SQL",
-       "Vì trình duyệt cấm"
+       "Vì PostgreSQL coi mọi dấu nháy là bắt đầu một chú thích"
       ],
       "dung": 1,
       "vi": "Dữ liệu vượt ranh giới và được đọc như câu lệnh."
@@ -132,21 +132,21 @@
      {
       "hoi": "Cột kiểu số, không có dấu nháy bao quanh. Có bị SQLi không?",
       "dapAn": [
-       "Không, vì không có nháy để đóng",
        "Có, nối thẳng vào vẫn chèn được",
+       "Không, vì phải có dấu nháy để đóng thì mới chèn được",
        "Chỉ trên MySQL"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "`WHERE id = ` rồi nối thẳng giá trị người dùng thì họ viết tiếp được cả điều kiện."
      },
      {
       "hoi": "Cách sửa tận gốc?",
       "dapAn": [
-       "Lọc bỏ dấu nháy",
-       "Truy vấn tham số hoá",
-       "Giấu thông báo lỗi"
+       "Lọc bỏ hết mọi dấu nháy",
+       "Giấu thông báo lỗi",
+       "Truy vấn tham số hoá"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Lệnh và dữ liệu đi hai đường riêng. Lọc ký tự thì luôn sót."
      }
     ]
@@ -270,9 +270,9 @@
      {
       "hoi": "Why is a single quote dangerous when you build SQL by joining strings?",
       "dapAn": [
-       "It overflows memory",
+       "The browser forbids it",
        "It closes the string early, and the rest becomes SQL syntax",
-       "The browser forbids it"
+       "It starts a comment, and everything that follows it is ignored"
       ],
       "dung": 1,
       "vi": "The data crosses the line and is read as a command."
@@ -280,21 +280,21 @@
      {
       "hoi": "The column is numeric, with no quotes around the value. Is SQL injection still possible?",
       "dapAn": [
-       "No, there is no quote to close",
        "Yes, gluing the value in still lets people inject",
+       "No, there is no quote to close, so nothing can be injected",
        "Only on MySQL"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Glue user input straight after `WHERE id = ` and they can go on writing the condition."
      },
      {
       "hoi": "What is the real fix?",
       "dapAn": [
-       "Strip out the quotes",
-       "Parameterised queries",
-       "Hide the error messages"
+       "Strip every quote out",
+       "Hide the error messages",
+       "Parameterised queries"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Commands and data travel separately. Filtering characters always misses something."
      }
     ]

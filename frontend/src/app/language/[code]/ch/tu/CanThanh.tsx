@@ -3,6 +3,7 @@
 /** Cân thanh điệu: đĩa cân lên xuống theo cao độ đo từ giọng người bản xứ, người học đặt đúng quả cân. Nguồn tiếng: am/NGUON.md. */
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react';
 import { phanDaPhat, play } from '@/components/sach-hoc/audio';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import { ANH } from './anh';
 import { DAU, duongCaoDo, gocCan, KE, LUOT, type KhoThanh } from './thanh';
 import s from './luyen.module.css';
@@ -21,6 +22,7 @@ export function CanThanh({ xong }: { xong: { ten: string; mo: () => void } }) {
   const tieuDe = useRef<HTMLHeadingElement>(null);
   const [chu, am, thanh, nghia] = LUOT[i];
   const dung = chon === thanh;
+  const im = useIm();
 
   useEffect(() => {
     let con = true;
@@ -35,6 +37,7 @@ export function CanThanh({ xong }: { xong: { ten: string; mo: () => void } }) {
     url.current[k] ??= URL.createObjectURL(new Blob([Uint8Array.from(atob(kho[k].am), (c) => c.charCodeAt(0))], { type: 'audio/mpeg' }));
     void play({ text: '', sfx: url.current[k] }, () => { setChay(null); setGiay(0); setDaNghe(true); });
     setChay(k);
+    keu('canDong', { truocGiong: true });
   }, [kho]);
 
   /* Theo tiếng đang phát: giây hiện tại → góc đòn cân + đường mực. Tắt chuyển động thì cân đứng yên, đường mực hiện đủ khi đọc xong. */
@@ -65,7 +68,7 @@ export function CanThanh({ xong }: { xong: { ten: string; mo: () => void } }) {
           <span className={s.qua} style={{ '--u': dung ? 0.75 + thanh * 0.33 : 1.15 } as CSSProperties}><img src={ANH.qua} alt="" width={260} height={360} /><b>{dung ? thanh : '?'}</b></span>
           <span className={s.dia}><img src={ANH.diaCan} alt="" width={520} height={780} /><span className={s.khoi} lang="zh"><span>{chu}</span></span></span>
         </div>
-        <div className={s.bonQua} role="group" aria-label="Chọn thanh">
+        <div className={s.bonQua} {...im} role="group" aria-label="Chọn thanh">
           {[1, 2, 3, 4].map((k) => (
             <button key={k} type="button" disabled={dung || !!chay || !kho} data-chon={chon === k || undefined} aria-label={`Thanh ${k}, ${DAU[am][k - 1]}`} onClick={() => { setChon(k); nghe(`${am}${k}`); }}>
               <img src={ANH.qua} alt="" width={260} height={360} /><b>{DAU[am][k - 1]}</b><small>thanh {k}</small>
@@ -92,7 +95,7 @@ export function CanThanh({ xong }: { xong: { ten: string; mo: () => void } }) {
         <div className={s.viec}>
           {hong ? <button type="button" className={s.the} onClick={() => setLan((x) => x + 1)}>Tải lại</button>
             : <button type="button" className={`${s.the} ${dung ? '' : s.son}`} disabled={!kho || !!chay} onClick={() => nghe(kDung)}>{!kho ? 'Đang tải tiếng…' : chay ? 'Đang cân…' : daNghe ? 'Nghe lại' : 'Đặt chữ lên cân'}</button>}
-          {dung && !chay && (i < LUOT.length - 1 ? <button type="button" className={`${s.the} ${s.son}`} onClick={tiep}>Cân chữ khác</button> : <button type="button" className={`${s.the} ${s.son}`} onClick={xong.mo}>{xong.ten}</button>)}
+          {dung && !chay && (i < LUOT.length - 1 ? <button type="button" className={`${s.the} ${s.son}`} onClick={tiep}>Cân chữ khác</button> : <button type="button" className={`${s.the} ${s.son}`} {...im} onClick={() => { keu('chieng'); xong.mo(); }}>{xong.ten}</button>)}
         </div>
         <p className={s.nguon}>Người bản xứ đọc, bộ Audio-CMN của Chen Wang, Yue Tan, Hugo Lopez (<a href="https://github.com/hugolpz/audio-cmn" target="_blank" rel="noreferrer">nguồn</a>, CC BY-SA 4.0).</p>
       </div>

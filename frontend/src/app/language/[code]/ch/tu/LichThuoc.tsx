@@ -2,6 +2,7 @@
 
 /** "Mỗi ngày một thang": bảy gói thuốc là bảy ngày trong tuần. Đổi xong phải bấm Lưu mới ghi vào lịch chung của khoá. */
 import { useEffect, useState } from 'react';
+import { keu, useIm } from '@/lib/amThanhHoc';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
 import { buildIcs, fmtDate, lichGoiY, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
 import { ANH } from './anh';
@@ -21,6 +22,7 @@ export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn,
   const lich = hien && p.days.length && p.start ? schedule(p, n) : [];
   const nayI = xongNgay.indexOf(false);
   const tre = plan && !nhap && nayI >= 0 && lich[nayI] < homNay;
+  const im = useIm();
   const doi = (x: Partial<Plan>) => setNhap({ ...p, ...x });
   const tai = () => {
     const ics = buildIcs(p, course.days.map((d) => ({ n: d.n, title: d.lessons.map((l) => bo(l.title)).join(' · ') })), `${window.location.origin}${window.location.pathname}`, course.title, course.stage);
@@ -35,11 +37,11 @@ export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn,
         <h2>Mỗi ngày một thang</h2>
         <p>{!hien ? 'Bấm vào gói để chọn ngày học trong tuần.' : !p.days.length ? 'Chọn lại ít nhất một gói để có lịch.' : tre ? 'Bạn đang trễ lịch. Không sao, học tiếp hôm nay là được.' : `${p.days.length} buổi mỗi tuần, ngăn cuối đầy vào ${fmtDate(lich[n - 1])}.`}</p>
       </div>
-      <div className={s.cacGoi} role="group" aria-label="Học vào các thứ">
+      <div className={s.cacGoi} {...im} role="group" aria-label="Học vào các thứ">
         {[1, 2, 3, 4, 5, 6, 0].map((d) => {
           const bat = hien && p.days.includes(d);
           return (
-            <button key={d} type="button" aria-pressed={bat} disabled={!hien} aria-label={d ? `Thứ ${d + 1}` : 'Chủ nhật'} onClick={() => doi({ days: bat ? p.days.filter((x) => x !== d) : [...p.days, d].sort() })}>
+            <button key={d} type="button" aria-pressed={bat} disabled={!hien} aria-label={d ? `Thứ ${d + 1}` : 'Chủ nhật'} onClick={() => { keu('goiThuoc'); doi({ days: bat ? p.days.filter((x) => x !== d) : [...p.days, d].sort() }); }}>
               <img src={ANH.goi} alt="" width={420} height={440} loading="lazy" /><span aria-hidden>{WEEKDAYS[d]}</span><small aria-hidden>{!hien ? '\u00a0' : bat ? 'học' : 'nghỉ'}</small>
             </button>
           );
@@ -49,7 +51,7 @@ export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn,
         <div className={s.gio}>
           <label>Bắt đầu <input type="date" value={hien ? p.start : ''} disabled={!hien} onChange={(e) => doi({ start: e.target.value })} /></label>
           <label>Giờ học <input type="time" value={p.time} disabled={!hien} onChange={(e) => doi({ time: e.target.value })} /></label>
-          {hien && (nhap || !plan) && <button type="button" className={`${s.the} ${s.son}`} disabled={!p.days.length || !p.start} onClick={() => { savePlan(p); setNhap(null); }}>Lưu lịch này</button>}
+          {hien && (nhap || !plan) && <button type="button" className={`${s.the} ${s.son}`} {...im} disabled={!p.days.length || !p.start} onClick={() => { keu('canDong'); savePlan(p); setNhap(null); }}>Lưu lịch này</button>}
           {hien && nhap && plan && <button type="button" className={s.the} onClick={() => setNhap(null)}>Bỏ thay đổi</button>}
         </div>
         <ol>

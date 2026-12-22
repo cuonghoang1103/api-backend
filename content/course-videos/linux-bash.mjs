@@ -151,5 +151,6 @@ export default {
     'lnx-16-4-su-co-tuan-dau': { yt: '9YFjQdkz9iM', credit: "DevLinux — How to Find Logs and Troubleshoot Common Problems on a Linux Server", vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/16-du-an-cuoi-khoa/16-05-su-co-tuan-dau-b865245d.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-17-2-bang-tra-nhanh': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc-tra-cuu/17-02-bang-tra-nhanh-eaf74c9a.mp4' }, defaultVideoTrack: 'VI'},
     'lnx-17-3-hoc-lenh-moi-5-phut': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-03-hoc-lenh-moi-5-phut-2096a804.mp4' }, defaultVideoTrack: 'VI'},
+    'lnx-17-1-tam-lenh-con-thieu': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/linux-bash/17-phu-luc/17-01-tam-lenh-con-thieu-a8b2329e.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

@@ -77,5 +77,6 @@ export default {
     'agl-2-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-05-lab-backlog-iteration-1-85807857.mp4' }, defaultVideoTrack: 'VI'},
     'agl-5-2-adr': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-02-ghi-quyet-dinh-kien-truc-adr-6ba04bb7.mp4' }, defaultVideoTrack: 'VI'},
     'agl-7-5-lab': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-05-lab-mot-tuan-voi-bon-vai-73594f0a.mp4' }, defaultVideoTrack: 'VI'},
+    'agl-9-5-de-thi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-05-de-thi-co-gio-dan-sprint-4-2a91fb3c.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

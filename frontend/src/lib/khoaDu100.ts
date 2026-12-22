@@ -15,9 +15,7 @@
  * 15/12/2026 soát lại: 45 khoá đỏ (đủ video giọng mới). GỠ web-development-project (thêm 13 bài nội dung chưa video). Chưa gắn:
  * discrete-mathematics (31 bài chương 1–8 chưa video), multiplatform-mobile-app-development (10), programming-fundamentals (9.0a).
  * 23/12/2026 soát lại, tính cả bài CHỮ chưa có video: thêm java-core-chuyen-sau, linux-bash, operating-systems, prisma-orm, programming-fundamentals, software-testing.
- * 23/12/2026 lên XANH 13 khoá (đếm trên web thật: video giọng mới đủ, mọi chương nội dung có quiz và Code Lab, có đề thi). Còn đỏ vì thiếu:
- * object-oriented-programming (Code Lab 2 chương nâng cao), operating-systems (Code Lab chương 8–12 + chuyên sâu), testing (Code Lab chương 10B),
- * api-design (chưa có đề thi).
+ * 23/12/2026 lên XANH 13 khoá (đếm trên web thật: video giọng mới đủ, mọi chương nội dung có quiz và Code Lab, có đề thi). Cùng ngày thêm object-oriented-programming, testing, api-design (bổ sung Code Lab và đề thi, soát độc lập hai lượt).
  * GỠ prn212 (bài 8.1 EF Core chưa video). Chưa gắn: discrete-mathematics (còn 29 bài), multiplatform-mobile-app-development (3), web-development-project (2).
  */
 export type MauDone = 'xanh' | 'do';
@@ -47,10 +45,12 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'software-testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '95/95 bài có video giọng mới · SWT301 · Code Lab 77 bài · quiz 19 · 25 đề FE, 32 đề PE' },
   'typescript': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '86/86 bài có video giọng mới · Code Lab 83 bài · quiz 17 chương · đề FE/PE/PT' },
   'web-foundations': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · Code Lab 67 bài · quiz 16 · đề FE/PE/PT' },
+  'object-oriented-programming': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '23/12 bài có video giọng mới · PRO192 · Code Lab 52 bài, 155 đề · quiz 21 · 37 đề FE, 28 đề PE' },
+  'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '23/12 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },
+  'api-design': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '23/12 bài có video giọng mới · Code Lab 78 bài · quiz 13 chương · đề FE/PE/PT' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
-  'api-design': { mau: 'do', ngay: '23/12/2026', ghiChu: '77/77 bài giảng có video giọng mới' },
   'cloud-aws': { mau: 'do', ngay: '23/12/2026', ghiChu: '88/88 bài giảng có video giọng mới' },
   'communication-and-in-group-working-skills': { mau: 'do', ngay: '23/12/2026', ghiChu: '31/31 bài giảng có video giọng mới' },
   'computer-organization-and-architecture': { mau: 'do', ngay: '23/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
@@ -72,7 +72,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'nextjs': { mau: 'do', ngay: '23/12/2026', ghiChu: '103/103 bài giảng có video giọng mới' },
   'nginx': { mau: 'do', ngay: '23/12/2026', ghiChu: '60/60 bài giảng có video giọng mới' },
   'nwc204-computer-networking': { mau: 'do', ngay: '23/12/2026', ghiChu: '47/47 bài giảng có video giọng mới' },
-  'object-oriented-programming': { mau: 'do', ngay: '23/12/2026', ghiChu: '92/92 bài giảng có video giọng mới' },
   'object-storage': { mau: 'do', ngay: '23/12/2026', ghiChu: '29/29 bài giảng có video giọng mới' },
   'observability-monitoring': { mau: 'do', ngay: '23/12/2026', ghiChu: '59/59 bài giảng có video giọng mới' },
   'operating-systems': { mau: 'do', ngay: '23/12/2026', ghiChu: '94/94 bài giảng có video giọng mới' },
@@ -87,7 +86,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'spring-boot': { mau: 'do', ngay: '23/12/2026', ghiChu: '122/122 bài giảng có video giọng mới' },
   'tailwind-css': { mau: 'do', ngay: '23/12/2026', ghiChu: '55/55 bài giảng có video giọng mới' },
   'tieng-anh-ky-thuat-di-lam': { mau: 'do', ngay: '23/12/2026', ghiChu: '38/38 bài giảng có video giọng mới' },
-  'testing': { mau: 'do', ngay: '23/12/2026', ghiChu: '68/68 bài giảng có video giọng mới' },
 });
 
 export function khoaDu100(slug: string | null | undefined): KhoaDu100 | null {

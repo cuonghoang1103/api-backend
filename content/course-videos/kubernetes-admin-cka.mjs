@@ -30,7 +30,7 @@ export default {
     'cka-10-4-mang-hong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/10-go-loi-cum/10-04-mang-hong-347dfbee.mp4' }, defaultVideoTrack: 'VI'},
     'cka-11-1-addon-helm-kustomize': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-01-addon-helm-kustomize-5426dfca.mp4' }, defaultVideoTrack: 'VI'},
     'cka-11-2-crd-operator': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-02-crd-operator-84367bea.mp4' }, defaultVideoTrack: 'VI'},
-    'cka-11-3-admission': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-e2053d27.mp4' }, defaultVideoTrack: 'VI'},
+    'cka-11-3-admission': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/11-mo-rong-cum/11-03-admission-1b44518c.mp4' }, defaultVideoTrack: 'VI'},
     'cka-12-1-de-cuong': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/12-thi-cka-va-phong-van/12-01-de-cuong-935e86d9.mp4' }, defaultVideoTrack: 'VI'},
     'cka-12-2-meo-thi': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/12-thi-cka-va-phong-van/12-02-meo-thi-e1969007.mp4' }, defaultVideoTrack: 'VI'},
     'cka-12-4-cka-ckad-cks': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/kubernetes-admin-cka/12-thi-cka-va-phong-van/12-04-cka-ckad-cks-1c251391.mp4' }, defaultVideoTrack: 'VI'},

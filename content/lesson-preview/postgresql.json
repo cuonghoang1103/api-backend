@@ -10294,6 +10294,1813 @@
      "Lan   |": "Lan   |"
     }
    }
+  },
+  "postgresql-7-1-subquery": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Ghi chú nào có lượt xem trên trung bình?\" Muốn trả lời phải biết trung bình trước. Truy vấn con làm hai bước đó trong một câu.",
+    "moXe": {
+     "nhan": "Đọc câu lệnh",
+     "tieuDe": "Câu hỏi nằm trong câu hỏi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Một giá trị",
+         "mau": [
+          {
+           "v": "",
+           "t": "SELECT title, views FROM note\nWHERE views > "
+          },
+          {
+           "v": "tu",
+           "t": "(SELECT avg(views) FROM note)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "(SELECT avg(views) FROM note)",
+           "nghia": "Chạy một lần, cho ra 51.7, rồi câu ngoài dùng con số đó."
+          }
+         ]
+        },
+        {
+         "ten": "Một danh sách",
+         "mau": [
+          {
+           "v": "",
+           "t": "WHERE user_id IN "
+          },
+          {
+           "v": "tu",
+           "t": "(SELECT id FROM app_user WHERE city='Hanoi')"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "(SELECT id FROM app_user WHERE city='Hanoi')",
+           "nghia": "Cho ra các id ở Hà Nội. Thêm người mới thì danh sách tự đổi."
+          }
+         ]
+        },
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "",
+           "t": " Intro to SQL |   "
+          },
+          {
+           "v": "ok",
+           "t": "120"
+          },
+          {
+           "v": "",
+           "t": "\n Indexes      |    "
+          },
+          {
+           "v": "ok",
+           "t": "90"
+          },
+          {
+           "v": "",
+           "t": "\n Window funcs |    "
+          },
+          {
+           "v": "ok",
+           "t": "60"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "60",
+           "nghia": "Trên 51.7 nên được giữ. Không có con số nào gõ cứng trong câu lệnh."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`NOT IN` với danh sách có một NULL thì ra gì?",
+      "dapAn": [
+       "Các dòng không khớp",
+       "Không dòng nào",
+       "Lỗi"
+      ],
+      "dung": 1,
+      "vi": "Dùng `NOT EXISTS` thì không dính bẫy này."
+     },
+     {
+      "hoi": "Truy vấn con trong SELECT trả hai dòng thì sao?",
+      "dapAn": [
+       "Lấy dòng đầu",
+       "Báo lỗi lúc chạy",
+       "Ghép lại"
+      ],
+      "dung": 1,
+      "vi": "Chỗ đó chỉ vừa một giá trị."
+     },
+     {
+      "hoi": "Dạng nào có thể chạy lại cho từng dòng bên ngoài?",
+      "dapAn": [
+       "Trong FROM",
+       "Trong SELECT, có nhắc tới dòng ngoài",
+       "Không dạng nào"
+      ],
+      "dung": 1,
+      "vi": "Bảng lớn thì đó là chỗ chậm đầu tiên cần nhìn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Which notes have more views than average?\" You need the average first. A subquery does both steps in one statement.",
+    "moXe": {
+     "nhan": "Read the statement",
+     "tieuDe": "A question inside a question",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "One value",
+         "mau": [
+          {
+           "v": "",
+           "t": "SELECT title, views FROM note\nWHERE views > "
+          },
+          {
+           "v": "tu",
+           "t": "(SELECT avg(views) FROM note)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "(SELECT avg(views) FROM note)",
+           "nghia": "Runs once, gives 51.7, and the outer query uses it."
+          }
+         ]
+        },
+        {
+         "ten": "A list",
+         "mau": [
+          {
+           "v": "",
+           "t": "WHERE user_id IN "
+          },
+          {
+           "v": "tu",
+           "t": "(SELECT id FROM app_user WHERE city='Hanoi')"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "(SELECT id FROM app_user WHERE city='Hanoi')",
+           "nghia": "Gives the ids of people in Hanoi. Add a person and the list updates itself."
+          }
+         ]
+        },
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "",
+           "t": " Intro to SQL |   "
+          },
+          {
+           "v": "ok",
+           "t": "120"
+          },
+          {
+           "v": "",
+           "t": "\n Indexes      |    "
+          },
+          {
+           "v": "ok",
+           "t": "90"
+          },
+          {
+           "v": "",
+           "t": "\n Window funcs |    "
+          },
+          {
+           "v": "ok",
+           "t": "60"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "60",
+           "nghia": "Above 51.7, so it stays. No number is hard-coded."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`NOT IN` with a NULL in the list returns what?",
+      "dapAn": [
+       "The rows that do not match",
+       "No rows at all",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "`NOT EXISTS` does not have this trap."
+     },
+     {
+      "hoi": "A subquery in SELECT returns two rows. What happens?",
+      "dapAn": [
+       "The first is used",
+       "An error at run time",
+       "They are joined"
+      ],
+      "dung": 1,
+      "vi": "There is only room for one value."
+     },
+     {
+      "hoi": "Which kind may run again for every outer row?",
+      "dapAn": [
+       "In FROM",
+       "In SELECT, when it refers to the outer row",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "On big tables this is the first place to look for slowness."
+     }
+    ]
+   }
+  },
+  "postgresql-7-3-cte": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Truy vấn dài kín màn hình, ngoặc lồng ba tầng, không ai dám sửa. `WITH` đặt tên cho từng bước, và cũng là cách gọn nhất để tổng không bị nhân lên.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Tổng sai và tổng đúng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Sai",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong |         "
+          },
+          {
+           "v": "xa",
+           "t": "240"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |          "
+          },
+          {
+           "v": "xa",
+           "t": "45"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "240",
+           "nghia": "Ghi chú 120 lượt xem có hai bình luận nên bị cộng hai lần."
+          },
+          {
+           "v": "xa",
+           "t": "45",
+           "nghia": "Ghi chú kia của Lan không có bình luận nên rơi mất."
+          }
+         ]
+        },
+        {
+         "ten": "Đúng",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong |         "
+          },
+          {
+           "v": "ok",
+           "t": "210"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |         "
+          },
+          {
+           "v": "ok",
+           "t": "105"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "  |          "
+          },
+          {
+           "v": "ok",
+           "t": "42"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "210",
+           "nghia": "120 cộng 90. Bình luận đã gom về một dòng mỗi ghi chú trước khi ghép."
+          },
+          {
+           "v": "tu",
+           "t": "Minh",
+           "nghia": "Trở lại danh sách, với 0 bình luận."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Gom trước, ghép sau",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "WITH note_comments AS (\n  SELECT note_id, count(*) AS comments\n  FROM comment GROUP BY note_id\n)",
+       "ketQua": [],
+       "tinh": true,
+       "nhan": "WITH",
+       "sac": "ok",
+       "giaiThich": "Bước này có tên riêng. Câu chính bên dưới dùng `note_comments` như một bảng bình thường."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "CTE có làm truy vấn nhanh hơn không?",
+      "dapAn": [
+       "Có",
+       "Không, nó để đọc cho dễ",
+       "Luôn chậm hơn"
+      ],
+      "dung": 1,
+      "vi": "Từ bản 12, PostgreSQL thường gộp nó vào câu chính."
+     },
+     {
+      "hoi": "Cần dùng cùng một kết quả trung gian hai lần thì sao?",
+      "dapAn": [
+       "Chép truy vấn con hai chỗ",
+       "Đặt vào một CTE rồi gọi tên hai lần",
+       "Chạy hai truy vấn"
+      ],
+      "dung": 1,
+      "vi": "Sửa một chỗ, hai nơi cùng đúng."
+     },
+     {
+      "hoi": "Khi nào nên nghĩ ngay tới \"gom trước, ghép sau\"?",
+      "dapAn": [
+       "Khi bảng nhỏ",
+       "Khi vừa ghép một nhiều vừa cộng tổng",
+       "Khi dùng ORDER BY"
+      ],
+      "dung": 1,
+      "vi": "Đó là lúc số dòng bị nhân lên."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A query that fills the screen, three levels of brackets, and nobody dares touch it. `WITH` names each step, and it is also the cleanest way to stop sums from multiplying.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The wrong sum and the right one",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Wrong",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong |         "
+          },
+          {
+           "v": "xa",
+           "t": "240"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |          "
+          },
+          {
+           "v": "xa",
+           "t": "45"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "240",
+           "nghia": "The note with 120 views has two comments, so it was added twice."
+          },
+          {
+           "v": "xa",
+           "t": "45",
+           "nghia": "Her other note has no comments, so it fell out."
+          }
+         ]
+        },
+        {
+         "ten": "Right",
+         "mau": [
+          {
+           "v": "",
+           "t": " Cuong |         "
+          },
+          {
+           "v": "ok",
+           "t": "210"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "\n Lan   |         "
+          },
+          {
+           "v": "ok",
+           "t": "105"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "Minh"
+          },
+          {
+           "v": "",
+           "t": "  |          "
+          },
+          {
+           "v": "ok",
+           "t": "42"
+          },
+          {
+           "v": "",
+           "t": " |        "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "210",
+           "nghia": "120 plus 90. Comments were reduced to one row per note before joining."
+          },
+          {
+           "v": "tu",
+           "t": "Minh",
+           "nghia": "Back on the list, with 0 comments."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Aggregate first, join second",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "sql",
+       "lenh": "WITH note_comments AS (\n  SELECT note_id, count(*) AS comments\n  FROM comment GROUP BY note_id\n)",
+       "ketQua": [],
+       "tinh": true,
+       "nhan": "WITH",
+       "sac": "ok",
+       "giaiThich": "This step has its own name. The main query below uses `note_comments` like an ordinary table."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does a CTE make a query faster?",
+      "dapAn": [
+       "Yes",
+       "No, it is there for readability",
+       "It is always slower"
+      ],
+      "dung": 1,
+      "vi": "Since version 12 PostgreSQL usually folds it into the main query."
+     },
+     {
+      "hoi": "You need the same intermediate result twice. What do you do?",
+      "dapAn": [
+       "Copy the subquery",
+       "Put it in a CTE and use the name twice",
+       "Run two queries"
+      ],
+      "dung": 1,
+      "vi": "Fix it once and both uses are right."
+     },
+     {
+      "hoi": "When should \"aggregate first, join second\" come to mind?",
+      "dapAn": [
+       "On small tables",
+       "When a one-to-many join meets a sum",
+       "With ORDER BY"
+      ],
+      "dung": 1,
+      "vi": "That is when rows multiply."
+     }
+    ],
+    "dichTu": {
+     "Lan   |": "Lan   |"
+    }
+   }
+  },
+  "postgresql-8-1-window-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn muốn thấy từng giao dịch, và cạnh nó là tổng của cả vùng. `GROUP BY` cho tổng nhưng nuốt mất từng giao dịch. Hàm cửa sổ cho cả hai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Giữ mọi dòng, thêm một cột",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "PARTITION BY",
+         "mau": [
+          {
+           "v": "",
+           "t": " North  | Alice  | "
+          },
+          {
+           "v": "tu",
+           "t": "100.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "600.00"
+          },
+          {
+           "v": "",
+           "t": "\n North  | Bob    | "
+          },
+          {
+           "v": "tu",
+           "t": "200.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "600.00"
+          },
+          {
+           "v": "",
+           "t": "\n South  | Carol  | "
+          },
+          {
+           "v": "tu",
+           "t": "300.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ca",
+           "t": "950.00"
+          },
+          {
+           "v": "",
+           "t": "\n South  | Dave   | "
+          },
+          {
+           "v": "tu",
+           "t": "220.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ca",
+           "t": "950.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "100.00",
+           "nghia": "Từng giao dịch vẫn còn nguyên."
+          },
+          {
+           "v": "ok",
+           "t": "600.00",
+           "nghia": "Tổng của vùng North, nhắc lại trên mỗi dòng."
+          },
+          {
+           "v": "ca",
+           "t": "950.00",
+           "nghia": "Sang vùng South thì tính lại từ đầu."
+          }
+         ]
+        },
+        {
+         "ten": "OVER ()",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | 100.00 |     "
+          },
+          {
+           "v": "ok",
+           "t": "1550.00"
+          },
+          {
+           "v": "",
+           "t": " |          "
+          },
+          {
+           "v": "gv",
+           "t": "6.5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1550.00",
+           "nghia": "Ngoặc rỗng: cửa sổ là cả bảng."
+          },
+          {
+           "v": "gv",
+           "t": "6.5",
+           "nghia": "Phần trăm của dòng này trong tổng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tám giao dịch, `PARTITION BY region`. Kết quả mấy dòng?",
+      "dapAn": [
+       "Hai",
+       "Tám",
+       "Mười"
+      ],
+      "dung": 1,
+      "vi": "Nó chia nhóm để tính, không gộp dòng."
+     },
+     {
+      "hoi": "Vì sao không đặt hàm cửa sổ trong WHERE được?",
+      "dapAn": [
+       "Vì chậm",
+       "Vì WHERE chạy trước khi cửa sổ được tính",
+       "Vì sai kiểu"
+      ],
+      "dung": 1,
+      "vi": "Bọc nó trong một truy vấn con rồi lọc ở ngoài."
+     },
+     {
+      "hoi": "Chỉ cần một bảng tóm tắt mỗi vùng một dòng thì dùng gì?",
+      "dapAn": [
+       "GROUP BY",
+       "OVER",
+       "DISTINCT"
+      ],
+      "dung": 0,
+      "vi": "Cửa sổ là để giữ chi tiết."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You want every sale, with its region's total beside it. `GROUP BY` gives the total and swallows the sales. A window function gives you both.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Keep every row, add a column",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "PARTITION BY",
+         "mau": [
+          {
+           "v": "",
+           "t": " North  | Alice  | "
+          },
+          {
+           "v": "tu",
+           "t": "100.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "600.00"
+          },
+          {
+           "v": "",
+           "t": "\n North  | Bob    | "
+          },
+          {
+           "v": "tu",
+           "t": "200.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ok",
+           "t": "600.00"
+          },
+          {
+           "v": "",
+           "t": "\n South  | Carol  | "
+          },
+          {
+           "v": "tu",
+           "t": "300.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ca",
+           "t": "950.00"
+          },
+          {
+           "v": "",
+           "t": "\n South  | Dave   | "
+          },
+          {
+           "v": "tu",
+           "t": "220.00"
+          },
+          {
+           "v": "",
+           "t": " |       "
+          },
+          {
+           "v": "ca",
+           "t": "950.00"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "100.00",
+           "nghia": "Each sale is still there."
+          },
+          {
+           "v": "ok",
+           "t": "600.00",
+           "nghia": "The North total, repeated on every row."
+          },
+          {
+           "v": "ca",
+           "t": "950.00",
+           "nghia": "In South it starts again."
+          }
+         ]
+        },
+        {
+         "ten": "OVER ()",
+         "mau": [
+          {
+           "v": "",
+           "t": " Alice  | 100.00 |     "
+          },
+          {
+           "v": "ok",
+           "t": "1550.00"
+          },
+          {
+           "v": "",
+           "t": " |          "
+          },
+          {
+           "v": "gv",
+           "t": "6.5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1550.00",
+           "nghia": "Empty brackets: the window is the whole table."
+          },
+          {
+           "v": "gv",
+           "t": "6.5",
+           "nghia": "This row as a share of the total."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Eight sales, `PARTITION BY region`. How many rows come out?",
+      "dapAn": [
+       "Two",
+       "Eight",
+       "Ten"
+      ],
+      "dung": 1,
+      "vi": "It splits into groups to calculate, without merging rows."
+     },
+     {
+      "hoi": "Why can a window function not go in WHERE?",
+      "dapAn": [
+       "It is slow",
+       "WHERE runs before the window is calculated",
+       "The type is wrong"
+      ],
+      "dung": 1,
+      "vi": "Wrap it in a subquery and filter outside."
+     },
+     {
+      "hoi": "You only need one summary row per region. What do you use?",
+      "dapAn": [
+       "GROUP BY",
+       "OVER",
+       "DISTINCT"
+      ],
+      "dung": 0,
+      "vi": "Windows are for keeping the detail."
+     }
+    ]
+   }
+  },
+  "postgresql-9-1-chi-muc-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tìm một email trong 500.000 dòng: 43 mili giây. Thêm một dòng `CREATE INDEX`: 0,041 mili giây. Không đổi truy vấn, không đổi máy.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Hai kế hoạch cho cùng một câu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Chưa có index",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on event  (cost=0.00..14187.00 rows=1 width=87) (actual time=21.812..43.624 rows=1 loops=1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "Filter"
+          },
+          {
+           "v": "",
+           "t": ": (email = 'user250000@example.com'::text)\n  Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "499999"
+          },
+          {
+           "v": "",
+           "t": "\nExecution Time: "
+          },
+          {
+           "v": "gv",
+           "t": "43.636 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Seq Scan",
+           "nghia": "Đọc bảng từ dòng đầu tới dòng cuối."
+          },
+          {
+           "v": "xa",
+           "t": "499999",
+           "nghia": "Đọc ngần ấy dòng rồi vứt đi, để lấy một."
+          },
+          {
+           "v": "ca",
+           "t": "Filter",
+           "nghia": "Điều kiện được kiểm sau khi đã đọc."
+          }
+         ]
+        },
+        {
+         "ten": "Có index",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "Index Scan"
+          },
+          {
+           "v": "",
+           "t": " using "
+          },
+          {
+           "v": "tu",
+           "t": "idx_event_email"
+          },
+          {
+           "v": "",
+           "t": " on event  (cost=0.42..8.44 rows=1 width=87) (actual time=0.031..0.031 rows=1 loops=1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "Index Cond"
+          },
+          {
+           "v": "",
+           "t": ": (email = 'user250000@example.com'::text)\nExecution Time: "
+          },
+          {
+           "v": "ok",
+           "t": "0.041 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Index Scan",
+           "nghia": "Đi thẳng tới dòng cần tìm."
+          },
+          {
+           "v": "ca",
+           "t": "Index Cond",
+           "nghia": "Điều kiện nằm trong index, không phải kiểm từng dòng nữa."
+          },
+          {
+           "v": "ok",
+           "t": "0.041 ms",
+           "nghia": "Nhanh hơn chừng một nghìn lần."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Thêm index rồi mà vẫn Seq Scan. Có phải lỗi không?",
+      "dapAn": [
+       "Phải",
+       "Không chắc: bảng nhỏ hoặc lấy quá nhiều dòng thì đọc hết nhanh hơn",
+       "Phải khởi động lại"
+      ],
+      "dung": 1,
+      "vi": "Bộ lập kế hoạch chọn theo ước lượng chi phí."
+     },
+     {
+      "hoi": "Khoá chính có cần tạo index riêng không?",
+      "dapAn": [
+       "Cần",
+       "Không, có sẵn rồi",
+       "Chỉ với uuid"
+      ],
+      "dung": 1,
+      "vi": "Nhưng khoá ngoại ở bảng con thì không có sẵn."
+     },
+     {
+      "hoi": "Sao không đánh index mọi cột?",
+      "dapAn": [
+       "Không được phép",
+       "Mỗi lần ghi phải cập nhật mọi index",
+       "Index chỉ dùng cho số"
+      ],
+      "dung": 1,
+      "vi": "Index là đổi tốc độ ghi và chỗ chứa lấy tốc độ đọc."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Finding one email in 500,000 rows: 43 milliseconds. Add one `CREATE INDEX`: 0.041 milliseconds. Same query, same machine.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "Two plans for one query",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No index",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on event  (cost=0.00..14187.00 rows=1 width=87) (actual time=21.812..43.624 rows=1 loops=1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "Filter"
+          },
+          {
+           "v": "",
+           "t": ": (email = 'user250000@example.com'::text)\n  Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "499999"
+          },
+          {
+           "v": "",
+           "t": "\nExecution Time: "
+          },
+          {
+           "v": "gv",
+           "t": "43.636 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Seq Scan",
+           "nghia": "Read the table from the first row to the last."
+          },
+          {
+           "v": "xa",
+           "t": "499999",
+           "nghia": "That many rows read and thrown away, to keep one."
+          },
+          {
+           "v": "ca",
+           "t": "Filter",
+           "nghia": "The condition is checked after reading."
+          }
+         ]
+        },
+        {
+         "ten": "With index",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "Index Scan"
+          },
+          {
+           "v": "",
+           "t": " using "
+          },
+          {
+           "v": "tu",
+           "t": "idx_event_email"
+          },
+          {
+           "v": "",
+           "t": " on event  (cost=0.42..8.44 rows=1 width=87) (actual time=0.031..0.031 rows=1 loops=1)\n  "
+          },
+          {
+           "v": "ca",
+           "t": "Index Cond"
+          },
+          {
+           "v": "",
+           "t": ": (email = 'user250000@example.com'::text)\nExecution Time: "
+          },
+          {
+           "v": "ok",
+           "t": "0.041 ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Index Scan",
+           "nghia": "Straight to the row you need."
+          },
+          {
+           "v": "ca",
+           "t": "Index Cond",
+           "nghia": "The condition is answered by the index, not row by row."
+          },
+          {
+           "v": "ok",
+           "t": "0.041 ms",
+           "nghia": "About a thousand times faster."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You added an index and still get a Seq Scan. Is that a bug?",
+      "dapAn": [
+       "Yes",
+       "Not necessarily: on small tables, or for many rows, reading it all is faster",
+       "You must restart"
+      ],
+      "dung": 1,
+      "vi": "The planner chooses by estimated cost."
+     },
+     {
+      "hoi": "Does a primary key need its own index?",
+      "dapAn": [
+       "Yes",
+       "No, it already has one",
+       "Only for uuid"
+      ],
+      "dung": 1,
+      "vi": "A foreign key in the child table does not."
+     },
+     {
+      "hoi": "Why not index every column?",
+      "dapAn": [
+       "It is not allowed",
+       "Every write has to update every index",
+       "Indexes are only for numbers"
+      ],
+      "dung": 1,
+      "vi": "An index trades write speed and space for read speed."
+     }
+    ]
+   }
+  },
+  "postgresql-9-2-to-hop-covering": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Danh bạ xếp theo họ rồi tới tên. Tìm mọi người họ Nguyễn thì nhanh, tìm mọi người tên An thì phải lật cả cuốn. Index nhiều cột giống hệt vậy.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Đúng thứ tự và sai thứ tự",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Có cột đầu",
+         "mau": [
+          {
+           "v": "",
+           "t": "Limit (actual time=0.034..0.038 rows=5 loops=1)\n  ->  "
+          },
+          {
+           "v": "ok",
+           "t": "Index Scan Backward"
+          },
+          {
+           "v": "",
+           "t": " using idx_event_user_created on event (actual time=0.033..0.037 rows=5 loops=1)\n        Index Cond: ("
+          },
+          {
+           "v": "tu",
+           "t": "user_id = 42"
+          },
+          {
+           "v": "",
+           "t": ")\n        Buffers: shared hit="
+          },
+          {
+           "v": "ok",
+           "t": "8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "user_id = 42",
+           "nghia": "Cột đầu tiên của index, nên nhảy thẳng tới được."
+          },
+          {
+           "v": "ok",
+           "t": "Index Scan Backward",
+           "nghia": "Đi ngược từ cuối: mới nhất trước, khỏi phải sắp."
+          },
+          {
+           "v": "ok",
+           "t": "8",
+           "nghia": "Chỉ đọc 8 trang."
+          }
+         ]
+        },
+        {
+         "ten": "Thiếu cột đầu",
+         "mau": [
+          {
+           "v": "",
+           "t": "Index Scan using idx_event_user_created on event (actual time=0.089..27.371 rows=1 loops=1)\n  Index Cond: ("
+          },
+          {
+           "v": "xa",
+           "t": "created_at"
+          },
+          {
+           "v": "",
+           "t": " = '2024-06-22 14:40:00+00'::timestamp with time zone)\n  Buffers: shared hit=7 read="
+          },
+          {
+           "v": "xa",
+           "t": "1914"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "created_at",
+           "nghia": "Cột thứ hai đứng một mình."
+          },
+          {
+           "v": "xa",
+           "t": "1914",
+           "nghia": "Vẫn ghi là Index Scan, nhưng phải đi hết cả index."
+          }
+         ]
+        },
+        {
+         "ten": "INCLUDE",
+         "mau": [
+          {
+           "v": "",
+           "t": "      Index Cond: (user_id = 42)\n      "
+          },
+          {
+           "v": "ca",
+           "t": "Heap Fetches"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Heap Fetches",
+           "nghia": "Số lần phải mở bảng."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Không lần nào: cột cần tính đã nằm sẵn trong index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Năm sự kiện mới nhất của một người",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây",
+       "moTa": "Cùng truy vấn, trước và sau index hai cột.",
+       "nhom": [
+        {
+         "ten": "Seq Scan",
+         "ghiChu": "đọc hết rồi sắp",
+         "so": 21.846
+        },
+        {
+         "ten": "Index Scan",
+         "ghiChu": "(user_id, created_at)",
+         "so": 0.044
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lọc theo user, sắp theo ngày. Index nên là gì?",
+      "dapAn": [
+       "`(created_at, user_id)`",
+       "`(user_id, created_at)`",
+       "Hai index riêng"
+      ],
+      "dung": 1,
+      "vi": "Cột so bằng đứng trước, cột sắp đứng sau."
+     },
+     {
+      "hoi": "Đã có index `(user_id, created_at)`. Có cần thêm index `(user_id)` không?",
+      "dapAn": [
+       "Cần",
+       "Thường không, cột đầu đã dùng được một mình",
+       "Tuỳ kiểu cột"
+      ],
+      "dung": 1,
+      "vi": "Bỏ bớt một index là ghi nhanh hơn."
+     },
+     {
+      "hoi": "Thấy chữ Index Scan là yên tâm chưa?",
+      "dapAn": [
+       "Rồi",
+       "Chưa, xem thêm số trang đã đọc",
+       "Phải là Seq Scan mới tốt"
+      ],
+      "dung": 1,
+      "vi": "Thêm `BUFFERS` vào EXPLAIN để thấy con số đó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A phone book sorted by surname, then first name. Everyone called Nguyen is quick to find. Everyone called An means turning every page. A multi-column index is just like that.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "The right order and the wrong one",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "First column given",
+         "mau": [
+          {
+           "v": "",
+           "t": "Limit (actual time=0.034..0.038 rows=5 loops=1)\n  ->  "
+          },
+          {
+           "v": "ok",
+           "t": "Index Scan Backward"
+          },
+          {
+           "v": "",
+           "t": " using idx_event_user_created on event (actual time=0.033..0.037 rows=5 loops=1)\n        Index Cond: ("
+          },
+          {
+           "v": "tu",
+           "t": "user_id = 42"
+          },
+          {
+           "v": "",
+           "t": ")\n        Buffers: shared hit="
+          },
+          {
+           "v": "ok",
+           "t": "8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "user_id = 42",
+           "nghia": "The first column of the index, so it can jump straight there."
+          },
+          {
+           "v": "ok",
+           "t": "Index Scan Backward",
+           "nghia": "Walks backwards from the end: newest first, no sorting."
+          },
+          {
+           "v": "ok",
+           "t": "8",
+           "nghia": "Only 8 pages read."
+          }
+         ]
+        },
+        {
+         "ten": "First column missing",
+         "mau": [
+          {
+           "v": "",
+           "t": "Index Scan using idx_event_user_created on event (actual time=0.089..27.371 rows=1 loops=1)\n  Index Cond: ("
+          },
+          {
+           "v": "xa",
+           "t": "created_at"
+          },
+          {
+           "v": "",
+           "t": " = '2024-06-22 14:40:00+00'::timestamp with time zone)\n  Buffers: shared hit=7 read="
+          },
+          {
+           "v": "xa",
+           "t": "1914"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "created_at",
+           "nghia": "The second column on its own."
+          },
+          {
+           "v": "xa",
+           "t": "1914",
+           "nghia": "It still says Index Scan, but it walked the entire index."
+          }
+         ]
+        },
+        {
+         "ten": "INCLUDE",
+         "mau": [
+          {
+           "v": "",
+           "t": "      Index Cond: (user_id = 42)\n      "
+          },
+          {
+           "v": "ca",
+           "t": "Heap Fetches"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Heap Fetches",
+           "nghia": "How often the table was opened."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Never: the column being summed is already in the index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "One user's five latest events",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds",
+       "moTa": "The same query before and after the two-column index.",
+       "nhom": [
+        {
+         "ten": "Seq Scan",
+         "ghiChu": "read all, then sort",
+         "so": 21.846
+        },
+        {
+         "ten": "Index Scan",
+         "ghiChu": "(user_id, created_at)",
+         "so": 0.044
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Filter by user, sort by date. Which index?",
+      "dapAn": [
+       "`(created_at, user_id)`",
+       "`(user_id, created_at)`",
+       "Two separate indexes"
+      ],
+      "dung": 1,
+      "vi": "Equality columns first, sort columns after."
+     },
+     {
+      "hoi": "You have `(user_id, created_at)`. Do you also need `(user_id)`?",
+      "dapAn": [
+       "Yes",
+       "Usually not, the first column works on its own",
+       "It depends on the type"
+      ],
+      "dung": 1,
+      "vi": "One index fewer means faster writes."
+     },
+     {
+      "hoi": "You see Index Scan. Can you relax?",
+      "dapAn": [
+       "Yes",
+       "Not yet, look at the pages read",
+       "Seq Scan is better"
+      ],
+      "dung": 1,
+      "vi": "Add `BUFFERS` to EXPLAIN to see that number."
+     }
+    ]
+   }
+  },
+  "postgresql-10-1-doc-explain": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trang chạy chậm và ai cũng có một phỏng đoán. `EXPLAIN ANALYZE` kết thúc cuộc tranh luận trong mười giây, nếu bạn biết nhìn vào hai con số nào.",
+    "moXe": {
+     "nhan": "Đọc kế hoạch",
+     "tieuDe": "Đoán và thật, đặt cạnh nhau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "EXPLAIN ANALYZE",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "ca",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on ord  (cost=0.00..9927.00 rows="
+          },
+          {
+           "v": "ai",
+           "t": "9700"
+          },
+          {
+           "v": "",
+           "t": " width=6) (actual time=0.008..22.892 rows="
+          },
+          {
+           "v": "ok",
+           "t": "10000"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "loops=1"
+          },
+          {
+           "v": "",
+           "t": ")\n      Filter: (status = 'refunded'::text)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "490000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "9700",
+           "nghia": "Số dòng nó đoán."
+          },
+          {
+           "v": "ok",
+           "t": "10000",
+           "nghia": "Số dòng thật. Hai số gần nhau nghĩa là nó hiểu dữ liệu của bạn."
+          },
+          {
+           "v": "tu",
+           "t": "loops=1",
+           "nghia": "Nút này chạy mấy lần. Thời gian hiện ra là của một lần."
+          },
+          {
+           "v": "xa",
+           "t": "490000",
+           "nghia": "Đọc rồi bỏ. Ứng viên cho một index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đoán 5 dòng, thật ra 500.000. Làm gì trước?",
+      "dapAn": [
+       "Thêm RAM",
+       "Chạy `ANALYZE` để cập nhật thống kê",
+       "Viết lại truy vấn"
+      ],
+      "dung": 1,
+      "vi": "Đoán sai thì mọi lựa chọn phía sau đều sai theo."
+     },
+     {
+      "hoi": "Một nút có `loops` rất lớn mà thời gian ghi rất nhỏ. Nên hiểu thế nào?",
+      "dapAn": [
+       "Nó nhanh, bỏ qua",
+       "Thời gian đó là của một vòng, phải nhân lên",
+       "Số đo bị sai"
+      ],
+      "dung": 1,
+      "vi": "Nhiều truy vấn chậm trốn ở đúng chỗ này."
+     },
+     {
+      "hoi": "Đọc kế hoạch từ đâu?",
+      "dapAn": [
+       "Dòng đầu tiên",
+       "Dòng thụt vào sâu nhất",
+       "Dòng cuối"
+      ],
+      "dung": 1,
+      "vi": "Trong cùng chạy trước, rồi đưa dòng ra ngoài."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The page is slow and everybody has a theory. `EXPLAIN ANALYZE` ends the debate in ten seconds, if you know which two numbers to compare.",
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "The guess and the truth, side by side",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "EXPLAIN ANALYZE",
+         "mau": [
+          {
+           "v": "",
+           "t": "->  "
+          },
+          {
+           "v": "ca",
+           "t": "Seq Scan"
+          },
+          {
+           "v": "",
+           "t": " on ord  (cost=0.00..9927.00 rows="
+          },
+          {
+           "v": "ai",
+           "t": "9700"
+          },
+          {
+           "v": "",
+           "t": " width=6) (actual time=0.008..22.892 rows="
+          },
+          {
+           "v": "ok",
+           "t": "10000"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "loops=1"
+          },
+          {
+           "v": "",
+           "t": ")\n      Filter: (status = 'refunded'::text)\n      Rows Removed by Filter: "
+          },
+          {
+           "v": "xa",
+           "t": "490000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "9700",
+           "nghia": "The rows it expected."
+          },
+          {
+           "v": "ok",
+           "t": "10000",
+           "nghia": "The rows it got. Close together means it understands your data."
+          },
+          {
+           "v": "tu",
+           "t": "loops=1",
+           "nghia": "How many times this step ran. The time shown is for one of them."
+          },
+          {
+           "v": "xa",
+           "t": "490000",
+           "nghia": "Read and discarded. A candidate for an index."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "It expected 5 rows and got 500,000. What first?",
+      "dapAn": [
+       "Add RAM",
+       "Run `ANALYZE` to refresh the statistics",
+       "Rewrite the query"
+      ],
+      "dung": 1,
+      "vi": "A wrong guess ruins every choice after it."
+     },
+     {
+      "hoi": "A step has a huge `loops` and a tiny time. How do you read it?",
+      "dapAn": [
+       "It is fast, move on",
+       "That is the time of one loop, so multiply",
+       "The measurement is wrong"
+      ],
+      "dung": 1,
+      "vi": "Many slow queries hide right here."
+     },
+     {
+      "hoi": "Where do you start reading a plan?",
+      "dapAn": [
+       "The first line",
+       "The most indented line",
+       "The last line"
+      ],
+      "dung": 1,
+      "vi": "The innermost step runs first and passes its rows outwards."
+     }
+    ]
+   }
   }
  }
 }

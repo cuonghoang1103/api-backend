@@ -5283,6 +5283,4048 @@
      "get-1-same-bin   : TERMINATED": "get-1-cung-ngan  : TERMINATED"
     }
    }
+  },
+  "jvc-4-1-generics-chuyen-sau": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lỗi nổ ở dòng khai báo lớp, chỗ không có lệnh nào của bạn. Thủ phạm là một phương thức mà trình biên dịch lén viết thêm. Bài này cho bạn nhìn thấy nó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Phương thức bạn không viết",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "compareTo",
+         "mau": [
+          {
+           "v": "",
+           "t": "public int Ten.compareTo("
+          },
+          {
+           "v": "ok",
+           "t": "Ten"
+          },
+          {
+           "v": "",
+           "t": ")  bridge="
+          },
+          {
+           "v": "nh",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " synthetic=false\npublic int Ten.compareTo("
+          },
+          {
+           "v": "xa",
+           "t": "java.lang.Object"
+          },
+          {
+           "v": "",
+           "t": ")  bridge="
+          },
+          {
+           "v": "ca",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": " synthetic=true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Ten",
+           "nghia": "Bản bạn viết."
+          },
+          {
+           "v": "xa",
+           "t": "java.lang.Object",
+           "nghia": "Bản do javac thêm. Lúc chạy, `Comparable` chỉ còn biết tới Object."
+          },
+          {
+           "v": "ca",
+           "t": "true",
+           "nghia": "Cầu nối: nhận Object, ép kiểu, rồi gọi bản của bạn."
+          }
+         ]
+        },
+        {
+         "ten": "Bên trong cầu nối",
+         "mau": [
+          {
+           "v": "",
+           "t": "2: "
+          },
+          {
+           "v": "xa",
+           "t": "checkcast"
+          },
+          {
+           "v": "",
+           "t": "     #8                  // class "
+          },
+          {
+           "v": "ok",
+           "t": "Ten"
+          },
+          {
+           "v": "",
+           "t": "\n5: "
+          },
+          {
+           "v": "tu",
+           "t": "invokevirtual"
+          },
+          {
+           "v": "",
+           "t": " #19"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "checkcast",
+           "nghia": "Truyền sai kiểu thì nổ ở đây, nên lỗi chỉ vào dòng khai báo lớp."
+          },
+          {
+           "v": "tu",
+           "t": "invokevirtual",
+           "nghia": "Đúng kiểu thì gọi sang bản thật."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao `new T[3]` không biên dịch được?",
+      "dapAn": [
+       "Vì mảng không chứa được kiểu lạ",
+       "Mảng phải biết kiểu lúc chạy, mà lúc đó T đã mất",
+       "Thiếu import"
+      ],
+      "dung": 1,
+      "vi": "Truyền vào `Class<T>` hoặc hàm tạo mảng."
+     },
+     {
+      "hoi": "Nhét chuỗi vào `Integer[]` và vào `List<Integer>` (dùng kiểu thô), bên nào báo lỗi ngay?",
+      "dapAn": [
+       "Mảng",
+       "List",
+       "Cả hai"
+      ],
+      "dung": 0,
+      "vi": "List chỉ nổ khi bạn lấy ra ở một nơi khác."
+     },
+     {
+      "hoi": "Muốn bắt đúng chỗ đang nhét sai kiểu vào danh sách?",
+      "dapAn": [
+       "`Collections.checkedList`",
+       "`Collections.emptyList`",
+       "`instanceof`"
+      ],
+      "dung": 0,
+      "vi": "Bật tạm lúc điều tra là lỗi hiện ngay chỗ thêm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The error points at the line that declares your class, where you wrote no code. The culprit is a method the compiler added in secret. This lesson makes it visible.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The method you did not write",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "compareTo",
+         "mau": [
+          {
+           "v": "",
+           "t": "public int Ten.compareTo("
+          },
+          {
+           "v": "ok",
+           "t": "Ten"
+          },
+          {
+           "v": "",
+           "t": ")  bridge="
+          },
+          {
+           "v": "nh",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": " synthetic=false\npublic int Ten.compareTo("
+          },
+          {
+           "v": "xa",
+           "t": "java.lang.Object"
+          },
+          {
+           "v": "",
+           "t": ")  bridge="
+          },
+          {
+           "v": "ca",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": " synthetic=true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Ten",
+           "nghia": "The one you wrote."
+          },
+          {
+           "v": "xa",
+           "t": "java.lang.Object",
+           "nghia": "The one javac added. At run time `Comparable` only knows Object."
+          },
+          {
+           "v": "ca",
+           "t": "true",
+           "nghia": "A bridge: takes an Object, casts it, calls yours."
+          }
+         ]
+        },
+        {
+         "ten": "Inside the bridge",
+         "mau": [
+          {
+           "v": "",
+           "t": "2: "
+          },
+          {
+           "v": "xa",
+           "t": "checkcast"
+          },
+          {
+           "v": "",
+           "t": "     #8                  // class "
+          },
+          {
+           "v": "ok",
+           "t": "Ten"
+          },
+          {
+           "v": "",
+           "t": "\n5: "
+          },
+          {
+           "v": "tu",
+           "t": "invokevirtual"
+          },
+          {
+           "v": "",
+           "t": " #19"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "checkcast",
+           "nghia": "Pass the wrong type and it blows up here, which is why the error points at the class line."
+          },
+          {
+           "v": "tu",
+           "t": "invokevirtual",
+           "nghia": "The right type goes on to the real method."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does `new T[3]` not compile?",
+      "dapAn": [
+       "Arrays reject unknown types",
+       "An array must know its type at run time, and T is gone by then",
+       "A missing import"
+      ],
+      "dung": 1,
+      "vi": "Pass in a `Class<T>` or an array constructor."
+     },
+     {
+      "hoi": "Put a string into an `Integer[]` and into a raw `List<Integer>`. Which one complains at once?",
+      "dapAn": [
+       "The array",
+       "The list",
+       "Both"
+      ],
+      "dung": 0,
+      "vi": "The list only fails later, when you read it somewhere else."
+     },
+     {
+      "hoi": "You want to catch the exact place that adds the wrong type. How?",
+      "dapAn": [
+       "`Collections.checkedList`",
+       "`Collections.emptyList`",
+       "`instanceof`"
+      ],
+      "dung": 0,
+      "vi": "Use it while investigating and the error shows up at the add."
+     }
+    ]
+   }
+  },
+  "jvc-4-2-reflection-methodhandle": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Spring gọi được hàm của bạn dù không hề biết trước tên nó. Đó là reflection. Nó chậm hơn bao nhiêu, và vì sao có lúc bị từ chối dù bạn đã `setAccessible`?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai lời từ chối hay gặp",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Module đóng",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Unable to make field"
+          },
+          {
+           "v": "",
+           "t": " transient java.lang.Object[] java.util.ArrayList."
+          },
+          {
+           "v": "tu",
+           "t": "elementData"
+          },
+          {
+           "v": "",
+           "t": " accessible: module java.base does not "
+          },
+          {
+           "v": "ca",
+           "t": "\"opens java.util\""
+          },
+          {
+           "v": "",
+           "t": " to "
+          },
+          {
+           "v": "gv",
+           "t": "unnamed module"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "elementData",
+           "nghia": "Trường private bạn muốn đọc."
+          },
+          {
+           "v": "ca",
+           "t": "\"opens java.util\"",
+           "nghia": "JDK không mở gói này ra cho ai."
+          },
+          {
+           "v": "gv",
+           "t": "unnamed module",
+           "nghia": "Là bạn: mọi thứ trên classpath."
+          }
+         ]
+        },
+        {
+         "ten": "Sai kiểu tham số",
+         "mau": [
+          {
+           "v": "",
+           "t": "1. getMethod("
+          },
+          {
+           "v": "xa",
+           "t": "Integer.class"
+          },
+          {
+           "v": "",
+           "t": "): NoSuchMethodException Bay.chao(java.lang.Integer)\n1. getMethod("
+          },
+          {
+           "v": "ok",
+           "t": "int.class"
+          },
+          {
+           "v": "",
+           "t": "): chao 5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Integer.class",
+           "nghia": "Với reflection, Integer và int là hai kiểu khác nhau."
+          },
+          {
+           "v": "ok",
+           "t": "int.class",
+           "nghia": "Hàm khai báo `int` thì phải hỏi bằng `int.class`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba cách gọi cùng một hàm",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Nano giây mỗi lần gọi",
+       "moTa": "Tra tên hàm ở mỗi lần gọi mới là phần đắt. Giữ lại đối tượng `Method` thì rẻ.",
+       "nhom": [
+        {
+         "ten": "D.tang(i)",
+         "ghiChu": "gọi thẳng",
+         "so": 0.64
+        },
+        {
+         "ten": "Method.invoke",
+         "ghiChu": "có cất lại",
+         "so": 3.51
+        },
+        {
+         "ten": "getDeclaredMethod",
+         "ghiChu": "tra mỗi lần",
+         "so": 31.47
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hàm được gọi qua reflection ném lỗi. Bạn bắt được lỗi gì?",
+      "dapAn": [
+       "Đúng lỗi đó",
+       "`InvocationTargetException`, lỗi thật nằm trong `getCause()`",
+       "Không lỗi nào"
+      ],
+      "dung": 1,
+      "vi": "Quên mở bọc là log chỉ còn một cái tên vô nghĩa."
+     },
+     {
+      "hoi": "`getFields()` có trả về trường private không?",
+      "dapAn": [
+       "Có",
+       "Không, muốn vậy thì dùng `getDeclaredFields()`",
+       "Chỉ của lớp cha"
+      ],
+      "dung": 1,
+      "vi": "Đổi lại, hàm sau không trả trường của lớp cha."
+     },
+     {
+      "hoi": "Khi nào nên tự viết reflection?",
+      "dapAn": [
+       "Khi muốn gọi hàm private cho nhanh",
+       "Khi làm khung chung cho nhiều lớp chưa biết trước",
+       "Luôn luôn"
+      ],
+      "dung": 1,
+      "vi": "Mã nghiệp vụ thường không cần tới nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Spring calls your method without knowing its name in advance. That is reflection. How much slower is it, and why is it sometimes refused even after `setAccessible`?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two common refusals",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "A closed module",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Unable to make field"
+          },
+          {
+           "v": "",
+           "t": " transient java.lang.Object[] java.util.ArrayList."
+          },
+          {
+           "v": "tu",
+           "t": "elementData"
+          },
+          {
+           "v": "",
+           "t": " accessible: module java.base does not "
+          },
+          {
+           "v": "ca",
+           "t": "\"opens java.util\""
+          },
+          {
+           "v": "",
+           "t": " to "
+          },
+          {
+           "v": "gv",
+           "t": "unnamed module"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "elementData",
+           "nghia": "The private field you want."
+          },
+          {
+           "v": "ca",
+           "t": "\"opens java.util\"",
+           "nghia": "The JDK does not open this package."
+          },
+          {
+           "v": "gv",
+           "t": "unnamed module",
+           "nghia": "That is you: everything on the classpath."
+          }
+         ]
+        },
+        {
+         "ten": "Wrong parameter type",
+         "mau": [
+          {
+           "v": "",
+           "t": "1. getMethod("
+          },
+          {
+           "v": "xa",
+           "t": "Integer.class"
+          },
+          {
+           "v": "",
+           "t": "): NoSuchMethodException Bay.chao(java.lang.Integer)\n1. getMethod("
+          },
+          {
+           "v": "ok",
+           "t": "int.class"
+          },
+          {
+           "v": "",
+           "t": "): chao 5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Integer.class",
+           "nghia": "To reflection, Integer and int are two different types."
+          },
+          {
+           "v": "ok",
+           "t": "int.class",
+           "nghia": "The method takes an `int`, so ask with `int.class`."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three ways to call the same method",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Nanoseconds per call",
+       "moTa": "Looking the name up every time is the costly part. Keep the `Method` object and it is cheap.",
+       "nhom": [
+        {
+         "ten": "D.tang(i)",
+         "ghiChu": "a direct call",
+         "so": 0.64
+        },
+        {
+         "ten": "Method.invoke",
+         "ghiChu": "kept",
+         "so": 3.51
+        },
+        {
+         "ten": "getDeclaredMethod",
+         "ghiChu": "looked up each time",
+         "so": 31.47
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A method called through reflection throws. What do you catch?",
+      "dapAn": [
+       "That exception",
+       "`InvocationTargetException`, with the real one in `getCause()`",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "Forget to unwrap it and your log shows a meaningless name."
+     },
+     {
+      "hoi": "Does `getFields()` return private fields?",
+      "dapAn": [
+       "Yes",
+       "No, use `getDeclaredFields()` for those",
+       "Only from the parent"
+      ],
+      "dung": 1,
+      "vi": "That one, in return, leaves out inherited fields."
+     },
+     {
+      "hoi": "When should you write reflection yourself?",
+      "dapAn": [
+       "To call private methods quickly",
+       "When building something general for classes you do not know yet",
+       "Always"
+      ],
+      "dung": 1,
+      "vi": "Business code rarely needs it."
+     }
+    ]
+   }
+  },
+  "jvc-4-3-annotation-proxy": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`@Transactional` chỉ là một cái nhãn, không chứa dòng lệnh nào. Vậy ai mở giao dịch? Bài này tự viết một bản `@Transactional` nhỏ để thấy từ đầu tới cuối.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đối tượng đứng thay",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lớp bọc",
+         "mau": [
+          {
+           "v": "",
+           "t": "class        = "
+          },
+          {
+           "v": "ca",
+           "t": "$Proxy0"
+          },
+          {
+           "v": "",
+           "t": "\nisProxyClass = "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nsuperclass   = java.lang.reflect.Proxy\ninterfaces   = [interface "
+          },
+          {
+           "v": "tu",
+           "t": "HocPhan"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "$Proxy0",
+           "nghia": "Lớp này không có trong mã nguồn của ai. JDK sinh ra lúc chạy."
+          },
+          {
+           "v": "tu",
+           "t": "HocPhan",
+           "nghia": "Nó cài đúng interface bạn đưa, nên người dùng không nhận ra."
+          }
+         ]
+        },
+        {
+         "ten": "Hàm trong ném lỗi",
+         "mau": [
+          {
+           "v": "",
+           "t": "BEGIN\nINSERT e=7\nINSERT g=8\nINSERT h="
+          },
+          {
+           "v": "xa",
+           "t": "-5"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-5",
+           "nghia": "Lệnh thứ ba hỏng."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "Cả ba bị huỷ, vì chung một giao dịch."
+          }
+         ]
+        },
+        {
+         "ten": "Nhãn không tìm thấy",
+         "mau": [
+          {
+           "v": "",
+           "t": "INSERT m=-1   ("
+          },
+          {
+           "v": "xa",
+           "t": "khong co giao dich"
+          },
+          {
+           "v": "",
+           "t": " -> ghi luon)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "khong co giao dich",
+           "nghia": "Tra nhãn trên hàm của interface thay vì của lớp thật. Không thấy nhãn nên không mở giao dịch, và cũng không báo gì."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Nhãn tự viết mà reflection đọc ra null. Thường thiếu gì?",
+      "dapAn": [
+       "`@Target`",
+       "`@Retention`",
+       "`@Inherited`"
+      ],
+      "dung": 1,
+      "vi": "Mặc định nhãn nằm trong tệp class nhưng JVM không đưa ra lúc chạy."
+     },
+     {
+      "hoi": "Proxy của JDK bọc được lớp không có interface không?",
+      "dapAn": [
+       "Được",
+       "Không, khi đó phải sinh lớp con như CGLIB",
+       "Chỉ khi final"
+      ],
+      "dung": 1,
+      "vi": "Spring Boot mặc định dùng cách sinh lớp con."
+     },
+     {
+      "hoi": "Một annotation tự nó làm được gì?",
+      "dapAn": [
+       "Chạy code",
+       "Không gì cả, phải có ai đó đọc nó",
+       "Mở kết nối"
+      ],
+      "dung": 1,
+      "vi": "Người đọc có thể là trình biên dịch, Spring, hay JUnit."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`@Transactional` is only a label with no code inside. So who opens the transaction? This lesson builds a small one so you see it from end to end.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The stand-in object",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The proxy",
+         "mau": [
+          {
+           "v": "",
+           "t": "class        = "
+          },
+          {
+           "v": "ca",
+           "t": "$Proxy0"
+          },
+          {
+           "v": "",
+           "t": "\nisProxyClass = "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nsuperclass   = java.lang.reflect.Proxy\ninterfaces   = [interface "
+          },
+          {
+           "v": "tu",
+           "t": "HocPhan"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "$Proxy0",
+           "nghia": "Nobody wrote this class. The JDK made it at run time."
+          },
+          {
+           "v": "tu",
+           "t": "HocPhan",
+           "nghia": "It implements the interface you gave, so callers cannot tell."
+          }
+         ]
+        },
+        {
+         "ten": "The inner one throws",
+         "mau": [
+          {
+           "v": "",
+           "t": "BEGIN\nINSERT e=7\nINSERT g=8\nINSERT h="
+          },
+          {
+           "v": "xa",
+           "t": "-5"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-5",
+           "nghia": "The third one fails."
+          },
+          {
+           "v": "ok",
+           "t": "ROLLBACK",
+           "nghia": "All three are undone, since they share one transaction."
+          }
+         ]
+        },
+        {
+         "ten": "Label not found",
+         "mau": [
+          {
+           "v": "",
+           "t": "INSERT m=-1   ("
+          },
+          {
+           "v": "xa",
+           "t": "no transaction"
+          },
+          {
+           "v": "",
+           "t": " -> written at once)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "no transaction",
+           "nghia": "The label was looked up on the interface method instead of the real class. No label, no transaction, and no warning."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You wrote an annotation and reflection returns null. What is usually missing?",
+      "dapAn": [
+       "`@Target`",
+       "`@Retention`",
+       "`@Inherited`"
+      ],
+      "dung": 1,
+      "vi": "By default it stays in the class file and the JVM does not expose it at run time."
+     },
+     {
+      "hoi": "Can a JDK proxy wrap a class without an interface?",
+      "dapAn": [
+       "Yes",
+       "No, then you need a generated subclass, like CGLIB",
+       "Only if final"
+      ],
+      "dung": 1,
+      "vi": "Spring Boot uses the subclass way by default."
+     },
+     {
+      "hoi": "What can an annotation do on its own?",
+      "dapAn": [
+       "Run code",
+       "Nothing, somebody has to read it",
+       "Open connections"
+      ],
+      "dung": 1,
+      "vi": "The reader may be the compiler, Spring or JUnit."
+     }
+    ],
+    "dichTu": {
+     "INSERT m=-1   (no transaction -> written at once)": "INSERT m=-1   (khong co giao dich -> ghi luon)"
+    }
+   }
+  },
+  "jvc-5-2-io-serialization": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Đọc tệp 2 MB từng byte mất hơn một giây. Bọc thêm một lớp đệm còn 33 mili giây. Còn đọc một đối tượng Java từ người lạ thì có thể mất luôn máy chủ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mã chạy trước khi bạn kịp kiểm",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không lọc",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Bat duoc ClassCastException"
+          },
+          {
+           "v": "",
+           "t": ": class GadgetVaBoLoc$GadgetMoPhong cannot be cast to class GadgetVaBoLoc$PhienHopLe\nNhung gadgetDaChay = "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": " (DA QUA MUON!)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Mã trong dữ liệu đã chạy xong. Phép ép kiểu chỉ phát hiện sau đó."
+          }
+         ]
+        },
+        {
+         "ten": "Có lọc",
+         "mau": [
+          {
+           "v": "",
+           "t": "InvalidClassException: filter status: "
+          },
+          {
+           "v": "ok",
+           "t": "REJECTED"
+          },
+          {
+           "v": "",
+           "t": "\ngadgetDaChay = "
+          },
+          {
+           "v": "ok",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "REJECTED",
+           "nghia": "Lớp không có trong danh sách cho phép thì bị chặn trước khi tạo."
+          },
+          {
+           "v": "ok",
+           "t": "false",
+           "nghia": "Không dòng nào của kẻ gian được chạy."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đọc 2 MB bằng ba cách",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây",
+       "moTa": "Mỗi lần `read()` không đệm là một lần gọi xuống hệ điều hành.",
+       "nhom": [
+        {
+         "ten": "FileInputStream.read()",
+         "ghiChu": "từng byte",
+         "so": 1082.61
+        },
+        {
+         "ten": "BufferedInputStream",
+         "ghiChu": "đệm 8 KB",
+         "so": 33.59
+        },
+        {
+         "ten": "read(byte[65536])",
+         "ghiChu": "đọc cả khối",
+         "so": 7.0
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trao đổi dữ liệu với bên ngoài nên dùng gì?",
+      "dapAn": [
+       "Java serialization",
+       "JSON hoặc một định dạng chỉ chứa dữ liệu",
+       "Tệp .class"
+      ],
+      "dung": 1,
+      "vi": "Định dạng chỉ có dữ liệu thì không có gì để chạy."
+     },
+     {
+      "hoi": "Ghi xong mà tệp trống. Quên gì?",
+      "dapAn": [
+       "Đóng luồng ngoài cùng",
+       "Tạo thư mục",
+       "Đặt mã hoá"
+      ],
+      "dung": 0,
+      "vi": "Dữ liệu còn nằm trong đệm. Dùng try-with-resources."
+     },
+     {
+      "hoi": "Tên tệp do người dùng gửi có chứa `../`. Làm gì?",
+      "dapAn": [
+       "Xoá dấu chấm",
+       "Ghép đường dẫn, chuẩn hoá, rồi kiểm nó còn nằm trong thư mục cho phép",
+       "Không cần làm gì"
+      ],
+      "dung": 1,
+      "vi": "Lọc chữ thì luôn sót một cách viết khác."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Reading a 2 MB file byte by byte takes over a second. Add a buffer and it takes 33 milliseconds. Read a Java object from a stranger and you may lose the server.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Code that runs before you can check",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No filter",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Caught ClassCastException"
+          },
+          {
+           "v": "",
+           "t": ": class GadgetVaBoLoc$GadgetMoPhong cannot be cast to class GadgetVaBoLoc$PhienHopLe\nBut gadgetDaChay = "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": " (TOO LATE!)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "The code hidden in the data has already run. The cast only notices afterwards."
+          }
+         ]
+        },
+        {
+         "ten": "With a filter",
+         "mau": [
+          {
+           "v": "",
+           "t": "InvalidClassException: filter status: "
+          },
+          {
+           "v": "ok",
+           "t": "REJECTED"
+          },
+          {
+           "v": "",
+           "t": "\ngadgetDaChay = "
+          },
+          {
+           "v": "ok",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "REJECTED",
+           "nghia": "Classes that are not on the allow list are stopped before they are created."
+          },
+          {
+           "v": "ok",
+           "t": "false",
+           "nghia": "Not one line of the attacker's code ran."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Reading 2 MB three ways",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds",
+       "moTa": "Every unbuffered `read()` is a call to the operating system.",
+       "nhom": [
+        {
+         "ten": "FileInputStream.read()",
+         "ghiChu": "one byte at a time",
+         "so": 1082.61
+        },
+        {
+         "ten": "BufferedInputStream",
+         "ghiChu": "8 KB buffer",
+         "so": 33.59
+        },
+        {
+         "ten": "read(byte[65536])",
+         "ghiChu": "a whole block",
+         "so": 7.0
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What should you use to exchange data with the outside?",
+      "dapAn": [
+       "Java serialization",
+       "JSON, or another format that holds only data",
+       ".class files"
+      ],
+      "dung": 1,
+      "vi": "If it only holds data, there is nothing to run."
+     },
+     {
+      "hoi": "You wrote a file and it is empty. What did you forget?",
+      "dapAn": [
+       "Closing the outermost stream",
+       "Creating the folder",
+       "The encoding"
+      ],
+      "dung": 0,
+      "vi": "The data is still in the buffer. Use try-with-resources."
+     },
+     {
+      "hoi": "A user sends a file name with `../` in it. What do you do?",
+      "dapAn": [
+       "Remove the dots",
+       "Resolve, normalise, then check it is still inside the allowed folder",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "Filtering text always misses some other spelling."
+     }
+    ],
+    "dichTu": {
+     "Caught ClassCastException: class GadgetVaBoLoc$GadgetMoPhong cannot be cast to class GadgetVaBoLoc$PhienHopLe": "Bat duoc ClassCastException: class GadgetVaBoLoc$GadgetMoPhong cannot be cast to class GadgetVaBoLoc$PhienHopLe",
+     "But gadgetDaChay = true (TOO LATE!)": "Nhung gadgetDaChay = true (DA QUA MUON!)"
+    }
+   }
+  },
+  "jvc-5-3-nio-selector": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai mươi khách, mỗi người chậm 80 mili giây. Phục vụ lần lượt mất gần hai giây. Một luồng duy nhất với Selector, hoặc virtual thread, chỉ mất bằng một người.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc trạng thái của một ByteBuffer",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "flip",
+         "mau": [
+          {
+           "v": "",
+           "t": "Sau put(\"CTCache!\") [8B]       -> pos= "
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": ", lim=16, cap=16, remaining= 8\nSau flip() [chuyen sang doc]   -> pos= "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", lim= "
+          },
+          {
+           "v": "ca",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": ", cap=16, remaining= 8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "8",
+           "nghia": "Con trỏ đứng sau byte vừa ghi."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "`flip()` đưa con trỏ về đầu để đọc."
+          },
+          {
+           "v": "ca",
+           "t": "8",
+           "nghia": "Và chặn lại đúng chỗ hết dữ liệu."
+          }
+         ]
+        },
+        {
+         "ten": "Hết bộ nhớ ngoài heap",
+         "mau": [
+          {
+           "v": "",
+           "t": "OutOfMemoryError: Cannot reserve 1048576 bytes of "
+          },
+          {
+           "v": "ca",
+           "t": "direct buffer memory"
+          },
+          {
+           "v": "",
+           "t": " (allocated: 3153920, limit: "
+          },
+          {
+           "v": "xa",
+           "t": "4194304"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "direct buffer memory",
+           "nghia": "Vùng nhớ nằm ngoài heap, `-Xmx` không quản."
+          },
+          {
+           "v": "xa",
+           "t": "4194304",
+           "nghia": "Trần của riêng nó. Lúc này heap còn trống gần hết."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai mươi kết nối chậm",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để phục vụ hết",
+       "moTa": "Cùng kiểu code dễ đọc, chỉ khác loại luồng.",
+       "nhom": [
+        {
+         "ten": "BIO",
+         "ghiChu": "từng người một",
+         "so": 1727
+        },
+        {
+         "ten": "BIO + Virtual Threads",
+         "ghiChu": "mỗi người một luồng",
+         "so": 91
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Quên `flip()` trước khi đọc thì sao?",
+      "dapAn": [
+       "Báo lỗi",
+       "Đọc nhầm vùng trống sau dữ liệu",
+       "Không sao"
+      ],
+      "dung": 1,
+      "vi": "Lỗi im lặng, dữ liệu gửi đi là rác."
+     },
+     {
+      "hoi": "Một lần đọc từ mạng có chắc được trọn một thông điệp không?",
+      "dapAn": [
+       "Có",
+       "Không, có thể nửa cái hoặc hai cái dính nhau",
+       "Chỉ với tệp lớn"
+      ],
+      "dung": 1,
+      "vi": "Phải tự đánh dấu chỗ kết thúc, ví dụ gửi độ dài trước."
+     },
+     {
+      "hoi": "Dự án mới trên Java 21, cần nhiều kết nối chờ. Chọn gì trước?",
+      "dapAn": [
+       "Selector",
+       "Virtual thread với code thường",
+       "AIO"
+      ],
+      "dung": 1,
+      "vi": "Dễ đọc hơn hẳn, và nhanh tương đương ở phần lớn việc."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Twenty clients, each 80 milliseconds slow. Serve them one by one and it takes almost two seconds. A single thread with a Selector, or virtual threads, needs about as long as one of them.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading a ByteBuffer",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "flip",
+         "mau": [
+          {
+           "v": "",
+           "t": "After put(\"CTCache!\") [8B]     -> pos= "
+          },
+          {
+           "v": "gv",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": ", lim=16, cap=16, remaining= 8\nAfter flip() [switch to reading] -> pos= "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", lim= "
+          },
+          {
+           "v": "ca",
+           "t": "8"
+          },
+          {
+           "v": "",
+           "t": ", cap=16, remaining= 8"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "8",
+           "nghia": "The pointer sits after the last byte written."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "`flip()` moves it back to the start for reading."
+          },
+          {
+           "v": "ca",
+           "t": "8",
+           "nghia": "And marks where the data ends."
+          }
+         ]
+        },
+        {
+         "ten": "Out of memory off the heap",
+         "mau": [
+          {
+           "v": "",
+           "t": "OutOfMemoryError: Cannot reserve 1048576 bytes of "
+          },
+          {
+           "v": "ca",
+           "t": "direct buffer memory"
+          },
+          {
+           "v": "",
+           "t": " (allocated: 3153920, limit: "
+          },
+          {
+           "v": "xa",
+           "t": "4194304"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "direct buffer memory",
+           "nghia": "Memory outside the heap, which `-Xmx` does not control."
+          },
+          {
+           "v": "xa",
+           "t": "4194304",
+           "nghia": "Its own limit. The heap was almost empty at that moment."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Twenty slow connections",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to serve them all",
+       "moTa": "The same easy style of code with a different kind of thread.",
+       "nhom": [
+        {
+         "ten": "BIO",
+         "ghiChu": "one at a time",
+         "so": 1727
+        },
+        {
+         "ten": "BIO + Virtual Threads",
+         "ghiChu": "one thread each",
+         "so": 91
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What if you forget `flip()` before reading?",
+      "dapAn": [
+       "An error",
+       "You read the empty part after your data",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "A silent bug: you send garbage."
+     },
+     {
+      "hoi": "Does one network read always give you a whole message?",
+      "dapAn": [
+       "Yes",
+       "No, it may be half of one or two stuck together",
+       "Only for large files"
+      ],
+      "dung": 1,
+      "vi": "Mark the end yourself, for example by sending the length first."
+     },
+     {
+      "hoi": "A new project on Java 21 with many waiting connections. What do you try first?",
+      "dapAn": [
+       "Selector",
+       "Virtual threads with ordinary code",
+       "AIO"
+      ],
+      "dung": 1,
+      "vi": "Much easier to read, and just as fast for most jobs."
+     }
+    ],
+    "dichTu": {
+     "After put(\"CTCache!\") [8B]     -> pos= 8, lim=16, cap=16, remaining= 8": "Sau put(\"CTCache!\") [8B]       -> pos= 8, lim=16, cap=16, remaining= 8",
+     "After flip() [switch to reading] -> pos= 0, lim= 8, cap=16, remaining= 8": "Sau flip() [chuyen sang doc]   -> pos= 0, lim= 8, cap=16, remaining= 8"
+    }
+   }
+  },
+  "jvc-6-1-lambda-ben-trong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Lambda không phải lớp ẩn danh viết gọn. `this` trong hai thứ đó là hai người khác nhau, và một trong hai có thể giữ cả đối tượng 4 MB sống mãi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Chữ this trỏ tới ai",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "this",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Anonymous"
+          },
+          {
+           "v": "",
+           "t": " this.getClass() = "
+          },
+          {
+           "v": "xa",
+           "t": "ThisVaRoRi$1"
+          },
+          {
+           "v": "",
+           "t": "\nAnonymous this.tenDichVu  = AnonymousShadow\n"
+          },
+          {
+           "v": "ok",
+           "t": "Lambda"
+          },
+          {
+           "v": "",
+           "t": "    this.getClass() = "
+          },
+          {
+           "v": "ok",
+           "t": "ThisVaRoRi"
+          },
+          {
+           "v": "",
+           "t": "\nLambda    this.tenDichVu  = OrderWorker"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ThisVaRoRi$1",
+           "nghia": "Lớp ẩn danh có `this` của riêng nó."
+          },
+          {
+           "v": "ok",
+           "t": "ThisVaRoRi",
+           "nghia": "Lambda dùng luôn `this` của lớp bao ngoài."
+          }
+         ]
+        },
+        {
+         "ten": "Dùng lại",
+         "mau": [
+          {
+           "v": "",
+           "t": "khong bat bien        : a1 == a2 -> "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nbat bien cuc bo (cung5): b1 == b2 -> "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\nbat this              : t1 == t2 -> "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Không bắt biến nào thì JVM chỉ tạo một đối tượng, dùng mãi."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Có bắt biến thì mỗi lần chạy qua là một đối tượng mới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`chuoiNull::length` và `() -> chuoiNull.length()` khác nhau thế nào?",
+      "dapAn": [
+       "Như nhau",
+       "Cách đầu nổ ngay lúc tạo, cách sau nổ lúc gọi",
+       "Cách đầu không bao giờ nổ"
+      ],
+      "dung": 1,
+      "vi": "Cách đầu cũng giữ luôn đối tượng lúc đó, sau này đổi biến không có tác dụng."
+     },
+     {
+      "hoi": "Trong stack trace thấy `lambda$xuLyLoBangLambda$0` nghĩa là gì?",
+      "dapAn": [
+       "Lỗi của JDK",
+       "Lambda đầu tiên trong hàm xuLyLoBangLambda",
+       "Một lớp lạ"
+      ],
+      "dung": 1,
+      "vi": "Đặt tên bằng một hàm riêng thì log dễ đọc hơn."
+     },
+     {
+      "hoi": "Lambda có `Serializable` bắt một khoá bí mật rồi được ghi ra ngoài. Chuyện gì xảy ra?",
+      "dapAn": [
+       "Khoá được mã hoá",
+       "Khoá nằm nguyên trong dữ liệu",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Truyền dữ liệu, đừng truyền hành vi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A lambda is not a shorter anonymous class. `this` means two different people in them, and one of the two can keep a 4 MB object alive forever.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who this refers to",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "this",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Anonymous"
+          },
+          {
+           "v": "",
+           "t": " this.getClass() = "
+          },
+          {
+           "v": "xa",
+           "t": "ThisVaRoRi$1"
+          },
+          {
+           "v": "",
+           "t": "\nAnonymous this.tenDichVu  = AnonymousShadow\n"
+          },
+          {
+           "v": "ok",
+           "t": "Lambda"
+          },
+          {
+           "v": "",
+           "t": "    this.getClass() = "
+          },
+          {
+           "v": "ok",
+           "t": "ThisVaRoRi"
+          },
+          {
+           "v": "",
+           "t": "\nLambda    this.tenDichVu  = OrderWorker"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ThisVaRoRi$1",
+           "nghia": "An anonymous class has its own `this`."
+          },
+          {
+           "v": "ok",
+           "t": "ThisVaRoRi",
+           "nghia": "A lambda uses the `this` of the class around it."
+          }
+         ]
+        },
+        {
+         "ten": "Reuse",
+         "mau": [
+          {
+           "v": "",
+           "t": "captures nothing      : a1 == a2 -> "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\ncaptures a local (5)  : b1 == b2 -> "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\ncaptures this         : t1 == t2 -> "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "With nothing captured the JVM makes one object and reuses it."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Capture something and every pass creates a new object."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`chuoiNull` holds null. How do `chuoiNull::length` and `() -> chuoiNull.length()` differ?",
+      "dapAn": [
+       "They do not",
+       "The first fails when created, the second when called",
+       "The first never fails"
+      ],
+      "dung": 1,
+      "vi": "The first also keeps the object from that moment, so reassigning later has no effect."
+     },
+     {
+      "hoi": "A stack trace shows `lambda$xuLyLoBangLambda$0`. What is it?",
+      "dapAn": [
+       "A JDK bug",
+       "The first lambda inside the method xuLyLoBangLambda",
+       "A foreign class"
+      ],
+      "dung": 1,
+      "vi": "Give it a name by moving it to a method, and the log reads better."
+     },
+     {
+      "hoi": "A serializable lambda captures a secret key and is written out. What happens?",
+      "dapAn": [
+       "The key is encrypted",
+       "The key sits in the data as it is",
+       "It fails"
+      ],
+      "dung": 1,
+      "vi": "Send data, never behaviour."
+     }
+    ],
+    "dichTu": {
+     "captures nothing      : a1 == a2 -> true": "khong bat bien        : a1 == a2 -> true",
+     "captures a local (5)  : b1 == b2 -> false": "bat bien cuc bo (cung5): b1 == b2 -> false",
+     "captures this         : t1 == t2 -> false": "bat this              : t1 == t2 -> false"
+    }
+   }
+  },
+  "jvc-6-2-stream-ben-trong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai danh sách giống hệt nhau, chạy song song một bên nhanh gấp bốn, một bên còn chậm hơn chạy thường. Khác nhau ở chỗ chia đôi dữ liệu dễ hay khó.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba cách ra danh sách",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "toList",
+         "mau": [
+          {
+           "v": "",
+           "t": "Stream.toList()               -> class=java.util."
+          },
+          {
+           "v": "ca",
+           "t": "ImmutableCollections$ListN"
+          },
+          {
+           "v": "",
+           "t": " | elements=[cache:a, "
+          },
+          {
+           "v": "tu",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": ", cache:b]\nCollectors.toList()           -> class=java.util."
+          },
+          {
+           "v": "ok",
+           "t": "ArrayList"
+          },
+          {
+           "v": "",
+           "t": " | after add=[cache:a, null, cache:b, cache:c]\nCollectors.toUnmodifiableList() with null -> "
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ImmutableCollections$ListN",
+           "nghia": "Không sửa được. Gọi `add` là lỗi."
+          },
+          {
+           "v": "tu",
+           "t": "null",
+           "nghia": "Nhưng vẫn cho phép null."
+          },
+          {
+           "v": "ok",
+           "t": "ArrayList",
+           "nghia": "Hôm nay sửa được, nhưng tài liệu không hứa điều đó."
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException",
+           "nghia": "Bản nghiêm nhất: không sửa, không null."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Song song có lợi khi chia được đều",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho 2 triệu phần tử",
+       "moTa": "ArrayList cắt đôi trong một bước. `iterate` thì phải đi từng số một mới biết số sau.",
+       "nhom": [
+        {
+         "ten": "sequential",
+         "ghiChu": "chạy thường",
+         "so": 68
+        },
+        {
+         "ten": "ArrayList",
+         "ghiChu": "chia đều",
+         "so": 17
+        },
+        {
+         "ten": "iterate",
+         "ghiChu": "khó chia",
+         "so": 148
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`peek` rồi `count()` mà không thấy in gì. Vì sao?",
+      "dapAn": [
+       "Lỗi của stream",
+       "Đã biết sẵn số phần tử nên không cần đi qua chúng",
+       "Danh sách rỗng"
+      ],
+      "dung": 1,
+      "vi": "Đừng để việc quan trọng trong `peek`."
+     },
+     {
+      "hoi": "Parallel stream dùng luồng nào?",
+      "dapAn": [
+       "Mỗi stream một nhóm riêng",
+       "Một nhóm chung cho cả JVM",
+       "Luồng của Tomcat"
+      ],
+      "dung": 1,
+      "vi": "Một chỗ gọi mạng chậm trong đó là mọi nơi khác cùng chậm."
+     },
+     {
+      "hoi": "Khi nào mới nên thêm `.parallel()`?",
+      "dapAn": [
+       "Luôn luôn",
+       "Dữ liệu lớn, tính nặng CPU, và đã đo thấy nhanh hơn",
+       "Khi code chậm"
+      ],
+      "dung": 1,
+      "vi": "Danh sách vài trăm phần tử thì chỉ thêm chi phí."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Two identical sets of numbers. In parallel one runs four times faster, the other is slower than doing it normally. The difference is how easily the data splits in half.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three ways to end with a list",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "toList",
+         "mau": [
+          {
+           "v": "",
+           "t": "Stream.toList()               -> class=java.util."
+          },
+          {
+           "v": "ca",
+           "t": "ImmutableCollections$ListN"
+          },
+          {
+           "v": "",
+           "t": " | elements=[cache:a, "
+          },
+          {
+           "v": "tu",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": ", cache:b]\nCollectors.toList()           -> class=java.util."
+          },
+          {
+           "v": "ok",
+           "t": "ArrayList"
+          },
+          {
+           "v": "",
+           "t": " | after add=[cache:a, null, cache:b, cache:c]\nCollectors.toUnmodifiableList() with null -> "
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ImmutableCollections$ListN",
+           "nghia": "Cannot be changed. Calling `add` fails."
+          },
+          {
+           "v": "tu",
+           "t": "null",
+           "nghia": "But it does allow null."
+          },
+          {
+           "v": "ok",
+           "t": "ArrayList",
+           "nghia": "Editable today, though the documentation does not promise it."
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException",
+           "nghia": "The strictest: no changes, no nulls."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Parallel pays when the data splits evenly",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for 2 million elements",
+       "moTa": "ArrayList splits in one step. `iterate` must walk number by number to know the next.",
+       "nhom": [
+        {
+         "ten": "sequential",
+         "ghiChu": "normal",
+         "so": 68
+        },
+        {
+         "ten": "ArrayList",
+         "ghiChu": "splits evenly",
+         "so": 17
+        },
+        {
+         "ten": "iterate",
+         "ghiChu": "hard to split",
+         "so": 148
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`peek` followed by `count()` prints nothing. Why?",
+      "dapAn": [
+       "A stream bug",
+       "The size is already known, so the elements are never visited",
+       "The list is empty"
+      ],
+      "dung": 1,
+      "vi": "Never put real work in `peek`."
+     },
+     {
+      "hoi": "Which threads does a parallel stream use?",
+      "dapAn": [
+       "Its own",
+       "One pool shared by the whole JVM",
+       "Tomcat threads"
+      ],
+      "dung": 1,
+      "vi": "One slow network call in there slows everyone."
+     },
+     {
+      "hoi": "When is `.parallel()` worth adding?",
+      "dapAn": [
+       "Always",
+       "Large data, CPU-heavy work, and a measurement that shows it helps",
+       "When code is slow"
+      ],
+      "dung": 1,
+      "vi": "For a few hundred elements it only adds overhead."
+     }
+    ]
+   }
+  },
+  "jvc-8-1-thread-vong-doi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bấm tắt, nhưng một luồng cứ chạy thêm mấy vòng nữa. Có người đã bắt `InterruptedException` rồi bỏ qua, và như thế là xoá mất lời nhắn dừng lại.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Luồng đang làm gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "getState",
+         "mau": [
+          {
+           "v": "",
+           "t": "ct-runnable-io             -> "
+          },
+          {
+           "v": "tu",
+           "t": "RUNNABLE"
+          },
+          {
+           "v": "",
+           "t": "\nct-blocked-monitor         -> "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "\nct-waiting-monitor         -> "
+          },
+          {
+           "v": "ca",
+           "t": "WAITING"
+          },
+          {
+           "v": "",
+           "t": "\nct-timed-sleep             -> "
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "RUNNABLE",
+           "nghia": "Đang chạy, hoặc đang chờ mạng. Java không phân biệt hai việc đó."
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Đứng ngoài một khối `synchronized` có người ở trong."
+          },
+          {
+           "v": "ca",
+           "t": "WAITING",
+           "nghia": "Chờ người khác gọi dậy, không có hạn."
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING",
+           "nghia": "Chờ có hạn, như `sleep`."
+          }
+         ]
+        },
+        {
+         "ten": "sleep / wait",
+         "mau": [
+          {
+           "v": "",
+           "t": "sleeper="
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING"
+          },
+          {
+           "v": "",
+           "t": ", contender1="
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "\nwaiter="
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "`sleep` ngủ mà vẫn ôm khoá, nên người khác phải đứng chờ."
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING",
+           "nghia": "`wait` cũng ngủ, nhưng trả khoá ra trước."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Lời nhắn dừng bị nuốt mất",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "m",
+         "ten": "main",
+         "phu": "muốn dừng"
+        },
+        {
+         "id": "w",
+         "ten": "worker",
+         "phu": "đang ngủ"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "m",
+         "den": "w",
+         "nhan": "interrupt",
+         "dong": "[SAI] Bat InterruptedException, isInterrupted()=false -> quen khoi phuc co!"
+        },
+        {
+         "tu": "w",
+         "den": "m",
+         "nhan": "chạy tiếp",
+         "ketQua": "hong",
+         "dong": "[SAI] Ket thuc sau 3 vong (le ra phai dung ngay o vong 1)",
+         "nhanManh": true
+        },
+        {
+         "tu": "w",
+         "den": "m",
+         "nhan": "dừng ngay",
+         "ketQua": "duoc",
+         "dong": "[DUNG] Thoat sach sau 1 vong, co cuoi=true"
+        }
+       ],
+       "ketLuan": "Bắt được `InterruptedException` thì gọi lại `Thread.currentThread().interrupt()` để người gọi phía trên còn biết."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Gọi `run()` thay cho `start()` thì sao?",
+      "dapAn": [
+       "Như nhau",
+       "Chạy ngay trên luồng hiện tại, không có luồng mới",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Chương trình vẫn đúng, chỉ là không có gì song song."
+     },
+     {
+      "hoi": "Luồng daemon đang ghi tệp dở thì main kết thúc. Khối `finally` có chạy không?",
+      "dapAn": [
+       "Có",
+       "Không",
+       "Tuỳ"
+      ],
+      "dung": 1,
+      "vi": "Việc quan trọng thì đừng giao cho luồng daemon."
+     },
+     {
+      "hoi": "Dừng một luồng đúng cách bằng gì?",
+      "dapAn": [
+       "`stop()`",
+       "`interrupt()` và luồng đó tự kiểm cờ",
+       "Tắt máy"
+      ],
+      "dung": 1,
+      "vi": "Trên JDK 21, `stop()` chỉ ném lỗi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You press stop and one thread keeps going for a few more rounds. Someone caught `InterruptedException` and ignored it, which erased the request to stop.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What a thread is doing",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "getState",
+         "mau": [
+          {
+           "v": "",
+           "t": "ct-runnable-io             -> "
+          },
+          {
+           "v": "tu",
+           "t": "RUNNABLE"
+          },
+          {
+           "v": "",
+           "t": "\nct-blocked-monitor         -> "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "\nct-waiting-monitor         -> "
+          },
+          {
+           "v": "ca",
+           "t": "WAITING"
+          },
+          {
+           "v": "",
+           "t": "\nct-timed-sleep             -> "
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "RUNNABLE",
+           "nghia": "Running, or waiting for the network. Java does not tell them apart."
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Standing outside a `synchronized` block someone is using."
+          },
+          {
+           "v": "ca",
+           "t": "WAITING",
+           "nghia": "Waiting to be woken, with no time limit."
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING",
+           "nghia": "Waiting with a limit, such as `sleep`."
+          }
+         ]
+        },
+        {
+         "ten": "sleep / wait",
+         "mau": [
+          {
+           "v": "",
+           "t": "sleeper="
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING"
+          },
+          {
+           "v": "",
+           "t": ", contender1="
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "\nwaiter="
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "`sleep` keeps the lock, so others must wait outside."
+          },
+          {
+           "v": "gv",
+           "t": "TIMED_WAITING",
+           "nghia": "`wait` sleeps too, but gives the lock back first."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "The stop request that got swallowed",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "m",
+         "ten": "main",
+         "phu": "wants a stop"
+        },
+        {
+         "id": "w",
+         "ten": "worker",
+         "phu": "asleep"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "m",
+         "den": "w",
+         "nhan": "interrupt",
+         "dong": "[WRONG] Caught InterruptedException, isInterrupted()=false -> forgot to restore the flag!"
+        },
+        {
+         "tu": "w",
+         "den": "m",
+         "nhan": "keeps going",
+         "ketQua": "hong",
+         "dong": "[WRONG] Finished after 3 rounds (it should have stopped in round 1)",
+         "nhanManh": true
+        },
+        {
+         "tu": "w",
+         "den": "m",
+         "nhan": "stops",
+         "ketQua": "duoc",
+         "dong": "[RIGHT] Clean exit after 1 round, final flag=true"
+        }
+       ],
+       "ketLuan": "When you catch `InterruptedException`, call `Thread.currentThread().interrupt()` so the callers above still know."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What if you call `run()` instead of `start()`?",
+      "dapAn": [
+       "The same",
+       "It runs on the current thread, with no new thread",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "The program still works, only nothing is parallel."
+     },
+     {
+      "hoi": "A daemon thread is writing a file when main ends. Does its `finally` run?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "Sometimes"
+      ],
+      "dung": 1,
+      "vi": "Do not give important work to a daemon thread."
+     },
+     {
+      "hoi": "What is the right way to stop a thread?",
+      "dapAn": [
+       "`stop()`",
+       "`interrupt()`, with the thread checking the flag",
+       "Power off"
+      ],
+      "dung": 1,
+      "vi": "On JDK 21 `stop()` just throws."
+     }
+    ],
+    "dichTu": {
+     "[WRONG] Caught InterruptedException, isInterrupted()=false -> forgot to restore the flag!": "[SAI] Bat InterruptedException, isInterrupted()=false -> quen khoi phuc co!",
+     "[WRONG] Finished after 3 rounds (it should have stopped in round 1)": "[SAI] Ket thuc sau 3 vong (le ra phai dung ngay o vong 1)",
+     "[RIGHT] Clean exit after 1 round, final flag=true": "[DUNG] Thoat sach sau 1 vong, co cuoi=true"
+    }
+   }
+  },
+  "jvc-8-2-jmm-happens-before": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Kho có 10.000 mã giảm giá, hệ thống phát ra 17.665 mã. Biến đếm đã là `volatile`. Đây là chỗ mà \"thấy đúng giá trị\" không có nghĩa là \"làm đúng việc\".",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Kết quả không thể xảy ra, mà vẫn xảy ra",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đảo thứ tự",
+         "mau": [
+          {
+           "v": "",
+           "t": "Run 1: "
+          },
+          {
+           "v": "xa",
+           "t": "plain"
+          },
+          {
+           "v": "",
+           "t": " (r1==0 && r2==0) =  "
+          },
+          {
+           "v": "xa",
+           "t": "22143"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "volatile"
+          },
+          {
+           "v": "",
+           "t": " (r1==0 && r2==0) = "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nRun 2: plain (r1==0 && r2==0) =  "
+          },
+          {
+           "v": "xa",
+           "t": "35706"
+          },
+          {
+           "v": "",
+           "t": " | volatile (r1==0 && r2==0) = "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "22143",
+           "nghia": "Mỗi luồng ghi trước rồi mới đọc, vậy mà cả hai cùng đọc ra 0. CPU đã đổi thứ tự."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Thêm `volatile`, trong 200.000 vòng không còn lần nào."
+          }
+         ]
+        },
+        {
+         "ten": "Phát lố",
+         "mau": [
+          {
+           "v": "",
+           "t": "volatile int  -> granted = "
+          },
+          {
+           "v": "xa",
+           "t": "17665"
+          },
+          {
+           "v": "",
+           "t": ", remaining = 0 (OVER-GRANTED!)\nAtomicInteger -> granted = "
+          },
+          {
+           "v": "ok",
+           "t": "10000"
+          },
+          {
+           "v": "",
+           "t": ", remaining = 0 (EXACT)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "17665",
+           "nghia": "Nhiều luồng cùng thấy \"còn 1\" và cùng phát."
+          },
+          {
+           "v": "ok",
+           "t": "10000",
+           "nghia": "Kiểm và trừ trong một bước."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`volatile` bảo đảm điều gì?",
+      "dapAn": [
+       "Chỉ một luồng được vào",
+       "Luồng khác thấy giá trị mới, và những gì ghi trước đó",
+       "Nhanh hơn"
+      ],
+      "dung": 1,
+      "vi": "Nó không khoá gì cả."
+     },
+     {
+      "hoi": "Vì sao không nên đưa `this` ra ngoài khi constructor chưa xong?",
+      "dapAn": [
+       "Vì chậm",
+       "Người khác có thể thấy trường final vẫn là null",
+       "Không biên dịch được"
+      ],
+      "dung": 1,
+      "vi": "Đăng ký sự kiện sau khi đã tạo xong."
+     },
+     {
+      "hoi": "Cách tạo singleton lười đơn giản mà đúng?",
+      "dapAn": [
+       "Kiểm null hai lần, không volatile",
+       "Lớp Holder static hoặc enum",
+       "Biến static thường"
+      ],
+      "dung": 1,
+      "vi": "JVM đã bảo đảm một lớp chỉ khởi tạo một lần."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "There were 10,000 vouchers and the system handed out 17,665. The counter was `volatile`. This is where seeing the right value does not mean doing the right thing.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The impossible result that happens",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Reordering",
+         "mau": [
+          {
+           "v": "",
+           "t": "Run 1: "
+          },
+          {
+           "v": "xa",
+           "t": "plain"
+          },
+          {
+           "v": "",
+           "t": " (r1==0 && r2==0) =  "
+          },
+          {
+           "v": "xa",
+           "t": "22143"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ok",
+           "t": "volatile"
+          },
+          {
+           "v": "",
+           "t": " (r1==0 && r2==0) = "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nRun 2: plain (r1==0 && r2==0) =  "
+          },
+          {
+           "v": "xa",
+           "t": "35706"
+          },
+          {
+           "v": "",
+           "t": " | volatile (r1==0 && r2==0) = "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "22143",
+           "nghia": "Each thread writes first and then reads, yet both read 0. The CPU changed the order."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Add `volatile` and in 200,000 rounds it never happens."
+          }
+         ]
+        },
+        {
+         "ten": "Over-granted",
+         "mau": [
+          {
+           "v": "",
+           "t": "volatile int  -> granted = "
+          },
+          {
+           "v": "xa",
+           "t": "17665"
+          },
+          {
+           "v": "",
+           "t": ", remaining = 0 (OVER-GRANTED!)\nAtomicInteger -> granted = "
+          },
+          {
+           "v": "ok",
+           "t": "10000"
+          },
+          {
+           "v": "",
+           "t": ", remaining = 0 (EXACT)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "17665",
+           "nghia": "Several threads all saw \"1 left\" and all gave it out."
+          },
+          {
+           "v": "ok",
+           "t": "10000",
+           "nghia": "Checked and subtracted in one step."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `volatile` guarantee?",
+      "dapAn": [
+       "Only one thread enters",
+       "Other threads see the new value and everything written before it",
+       "It is faster"
+      ],
+      "dung": 1,
+      "vi": "It locks nothing."
+     },
+     {
+      "hoi": "Why not hand out `this` before the constructor ends?",
+      "dapAn": [
+       "It is slow",
+       "Others may see final fields still null",
+       "It does not compile"
+      ],
+      "dung": 1,
+      "vi": "Register listeners after the object is complete."
+     },
+     {
+      "hoi": "What is a simple, correct lazy singleton?",
+      "dapAn": [
+       "Double-checked locking without volatile",
+       "A static Holder class, or an enum",
+       "A plain static variable"
+      ],
+      "dung": 1,
+      "vi": "The JVM already guarantees a class is initialised once."
+     }
+    ]
+   }
+  },
+  "jvc-8-3-synchronized-ben-trong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`notify()` thay cho `notifyAll()`, chương trình chạy tốt trên máy bạn rồi đứng im trên máy thật. Bốn luồng cùng ngủ, không ai gọi ai dậy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đánh thức nhầm người",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "notify",
+         "mau": [
+          {
+           "v": "",
+           "t": "notify()    -> "
+          },
+          {
+           "v": "xa",
+           "t": "STUCK"
+          },
+          {
+           "v": "",
+           "t": " (lost signal / wrong-role wakeup)! consumed="
+          },
+          {
+           "v": "xa",
+           "t": "2/400"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ca",
+           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "STUCK",
+           "nghia": "Kẹt vĩnh viễn."
+          },
+          {
+           "v": "xa",
+           "t": "2/400",
+           "nghia": "Mới làm được 2 trong 400 việc."
+          },
+          {
+           "v": "ca",
+           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING",
+           "nghia": "Người giao gọi trúng một người giao khác, và người nhận thì không ai gọi."
+          }
+         ]
+        },
+        {
+         "ten": "if / while",
+         "mau": [
+          {
+           "v": "",
+           "t": "mode="
+          },
+          {
+           "v": "xa",
+           "t": "if"
+          },
+          {
+           "v": "",
+           "t": "    -> consumed=400/400, empty-queue wakeups before close="
+          },
+          {
+           "v": "xa",
+           "t": "55"
+          },
+          {
+           "v": "",
+           "t": "\nmode="
+          },
+          {
+           "v": "ok",
+           "t": "while"
+          },
+          {
+           "v": "",
+           "t": " -> consumed=400/400, empty-queue wakeups before close="
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "55",
+           "nghia": "55 lần tỉnh dậy mà hàng đợi trống. Với `if` là lấy luôn, hỏng."
+          },
+          {
+           "v": "ok",
+           "t": "while",
+           "nghia": "Tỉnh dậy thì kiểm lại từ đầu. Luôn viết như vậy."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ngủ trong synchronized trên JDK 21",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây cho 8 virtual thread, 2 luồng thật",
+       "moTa": "Trong `synchronized` thì virtual thread ghim luôn luồng thật, nên phải đi bốn đợt.",
+       "nhom": [
+        {
+         "ten": "synchronized",
+         "ghiChu": "bị ghim",
+         "so": 256
+        },
+        {
+         "ten": "ReentrantLock",
+         "ghiChu": "nhường chỗ",
+         "so": 66
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Một lỗi ném ra giữa khối `synchronized`. Khoá có được nhả không?",
+      "dapAn": [
+       "Không",
+       "Có, trình biên dịch đã thêm phần nhả",
+       "Chỉ khi có finally"
+      ],
+      "dung": 1,
+      "vi": "Với `ReentrantLock` thì bạn phải tự viết `finally`."
+     },
+     {
+      "hoi": "Vì sao không khoá trên một `Integer` hay một chuỗi hằng?",
+      "dapAn": [
+       "Vì chậm",
+       "Nơi khác có thể đang dùng đúng đối tượng đó",
+       "Không biên dịch được"
+      ],
+      "dung": 1,
+      "vi": "Dùng `private final Object lock = new Object();`."
+     },
+     {
+      "hoi": "Luồng đang BLOCKED có tỉnh dậy khi bị `interrupt()` không?",
+      "dapAn": [
+       "Có",
+       "Không, nó vẫn chờ khoá",
+       "Bị giết"
+      ],
+      "dung": 1,
+      "vi": "Cần chờ có hạn thì dùng `tryLock` với thời gian."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`notify()` instead of `notifyAll()`: it works on your laptop and freezes in production. Four threads asleep and nobody to wake anybody.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Waking the wrong one",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "notify",
+         "mau": [
+          {
+           "v": "",
+           "t": "notify()    -> "
+          },
+          {
+           "v": "xa",
+           "t": "STUCK"
+          },
+          {
+           "v": "",
+           "t": " (lost signal / wrong-role wakeup)! consumed="
+          },
+          {
+           "v": "xa",
+           "t": "2/400"
+          },
+          {
+           "v": "",
+           "t": " | "
+          },
+          {
+           "v": "ca",
+           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "STUCK",
+           "nghia": "Stuck forever."
+          },
+          {
+           "v": "xa",
+           "t": "2/400",
+           "nghia": "2 of 400 jobs done."
+          },
+          {
+           "v": "ca",
+           "t": "P0=WAITING, P1=WAITING, C0=WAITING, C1=WAITING",
+           "nghia": "A producer woke another producer, and no consumer was ever called."
+          }
+         ]
+        },
+        {
+         "ten": "if / while",
+         "mau": [
+          {
+           "v": "",
+           "t": "mode="
+          },
+          {
+           "v": "xa",
+           "t": "if"
+          },
+          {
+           "v": "",
+           "t": "    -> consumed=400/400, empty-queue wakeups before close="
+          },
+          {
+           "v": "xa",
+           "t": "55"
+          },
+          {
+           "v": "",
+           "t": "\nmode="
+          },
+          {
+           "v": "ok",
+           "t": "while"
+          },
+          {
+           "v": "",
+           "t": " -> consumed=400/400, empty-queue wakeups before close="
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "55",
+           "nghia": "55 times a thread woke to an empty queue. With `if` it grabs anyway and breaks."
+          },
+          {
+           "v": "ok",
+           "t": "while",
+           "nghia": "Check again after waking. Always write it this way."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Sleeping inside synchronized on JDK 21",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for 8 virtual threads on 2 real ones",
+       "moTa": "Inside `synchronized` it pins the real thread, so it takes four waves.",
+       "nhom": [
+        {
+         "ten": "synchronized",
+         "ghiChu": "pinned",
+         "so": 256
+        },
+        {
+         "ten": "ReentrantLock",
+         "ghiChu": "steps aside",
+         "so": 66
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An exception leaves a `synchronized` block. Is the lock released?",
+      "dapAn": [
+       "No",
+       "Yes, the compiler adds the release",
+       "Only with finally"
+      ],
+      "dung": 1,
+      "vi": "With `ReentrantLock` you write the `finally` yourself."
+     },
+     {
+      "hoi": "Why not lock on an `Integer` or a string literal?",
+      "dapAn": [
+       "It is slow",
+       "Some other code may be using that very object",
+       "It does not compile"
+      ],
+      "dung": 1,
+      "vi": "Use `private final Object lock = new Object();`."
+     },
+     {
+      "hoi": "Does a BLOCKED thread wake up on `interrupt()`?",
+      "dapAn": [
+       "Yes",
+       "No, it keeps waiting for the lock",
+       "It is killed"
+      ],
+      "dung": 1,
+      "vi": "For a wait with a limit, use `tryLock` with a timeout."
+     }
+    ]
+   }
+  },
+  "jvc-8-5-atomic-cas": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Không khoá ai mà vẫn đếm đúng. Bí quyết là một câu hỏi: \"giá trị có còn như tôi vừa thấy không?\" Còn thì ghi, không thì thử lại.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Thử lại, và cái giá của nó",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Vòng CAS",
+         "mau": [
+          {
+           "v": "",
+           "t": "threads=1  claimed="
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "  remaining=0  casRetries="
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nthreads=8  claimed="
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "  remaining=0  casRetries="
+          },
+          {
+           "v": "xa",
+           "t": "70787"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "100000",
+           "nghia": "Lúc nào cũng phát đúng 100.000."
+          },
+          {
+           "v": "xa",
+           "t": "70787",
+           "nghia": "Tám người tranh nhau thì có ngần ấy lần thấy giá trị đã đổi và phải làm lại."
+          }
+         ]
+        },
+        {
+         "ten": "Hàm bị gọi lại",
+         "mau": [
+          {
+           "v": "",
+           "t": "expectedUpdates=400000  actualCounter="
+          },
+          {
+           "v": "ok",
+           "t": "400000"
+          },
+          {
+           "v": "",
+           "t": "  lambdaInvocations="
+          },
+          {
+           "v": "xa",
+           "t": "959004"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "400000",
+           "nghia": "Kết quả đúng."
+          },
+          {
+           "v": "xa",
+           "t": "959004",
+           "nghia": "Nhưng hàm của bạn chạy hơn gấp đôi. Đừng gửi email ở trong đó."
+          }
+         ]
+        },
+        {
+         "ten": "ABA",
+         "mau": [
+          {
+           "v": "",
+           "t": "CAS(A -> B) returned "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nstack is "
+          },
+          {
+           "v": "xa",
+           "t": "CORRUPTED"
+          },
+          {
+           "v": "",
+           "t": ": [B-DETACHED-CORRUPT] (C vanished!)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "Giá trị vẫn là A, nên CAS tưởng chưa có gì xảy ra."
+          },
+          {
+           "v": "xa",
+           "t": "CORRUPTED",
+           "nghia": "Thật ra A đã đi rồi quay lại. Thêm số phiên bản thì phát hiện được."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bộ đếm có rất nhiều luồng cùng tăng, thỉnh thoảng mới đọc. Dùng gì?",
+      "dapAn": [
+       "AtomicLong",
+       "LongAdder",
+       "synchronized"
+      ],
+      "dung": 1,
+      "vi": "Nó chia ra nhiều ô nên ít ai tranh nhau, lúc đọc mới cộng lại."
+     },
+     {
+      "hoi": "Hai trường liên quan phải đổi cùng lúc. Hai biến atomic có đủ không?",
+      "dapAn": [
+       "Đủ",
+       "Không, có lúc người khác thấy cái mới cái cũ",
+       "Tuỳ kiểu"
+      ],
+      "dung": 1,
+      "vi": "Gói vào một record rồi dùng một `AtomicReference`."
+     },
+     {
+      "hoi": "Không khoá thì luôn nhanh hơn khoá?",
+      "dapAn": [
+       "Luôn luôn",
+       "Không, tranh nhau nhiều thì thử lại còn tốn hơn",
+       "Luôn chậm hơn"
+      ],
+      "dung": 1,
+      "vi": "Bài này đo được một ngăn xếp có khoá chạy nhanh hơn bản không khoá."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Counting correctly without locking anyone. The trick is one question: \"is the value still what I just saw?\" If yes, write. If not, try again.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Trying again, and what it costs",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The CAS loop",
+         "mau": [
+          {
+           "v": "",
+           "t": "threads=1  claimed="
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "  remaining=0  casRetries="
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nthreads=8  claimed="
+          },
+          {
+           "v": "ok",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": "  remaining=0  casRetries="
+          },
+          {
+           "v": "xa",
+           "t": "70787"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "100000",
+           "nghia": "Always exactly 100,000 handed out."
+          },
+          {
+           "v": "xa",
+           "t": "70787",
+           "nghia": "With eight in the race, that many times the value had changed and the work was redone."
+          }
+         ]
+        },
+        {
+         "ten": "Called again",
+         "mau": [
+          {
+           "v": "",
+           "t": "expectedUpdates=400000  actualCounter="
+          },
+          {
+           "v": "ok",
+           "t": "400000"
+          },
+          {
+           "v": "",
+           "t": "  lambdaInvocations="
+          },
+          {
+           "v": "xa",
+           "t": "959004"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "400000",
+           "nghia": "The result is right."
+          },
+          {
+           "v": "xa",
+           "t": "959004",
+           "nghia": "But your function ran more than twice as often. Do not send e-mail in there."
+          }
+         ]
+        },
+        {
+         "ten": "ABA",
+         "mau": [
+          {
+           "v": "",
+           "t": "CAS(A -> B) returned "
+          },
+          {
+           "v": "xa",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\nstack is "
+          },
+          {
+           "v": "xa",
+           "t": "CORRUPTED"
+          },
+          {
+           "v": "",
+           "t": ": [B-DETACHED-CORRUPT] (C vanished!)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "true",
+           "nghia": "The value is still A, so CAS thinks nothing happened."
+          },
+          {
+           "v": "xa",
+           "t": "CORRUPTED",
+           "nghia": "In fact A left and came back. A version number catches it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Many threads increment a counter that is rarely read. What do you use?",
+      "dapAn": [
+       "AtomicLong",
+       "LongAdder",
+       "synchronized"
+      ],
+      "dung": 1,
+      "vi": "It spreads over several cells so few collide, and adds them up on reading."
+     },
+     {
+      "hoi": "Two related fields must change together. Are two atomics enough?",
+      "dapAn": [
+       "Yes",
+       "No, someone can see one new and one old",
+       "It depends on the type"
+      ],
+      "dung": 1,
+      "vi": "Put both in a record behind one `AtomicReference`."
+     },
+     {
+      "hoi": "Is lock-free always faster than locking?",
+      "dapAn": [
+       "Always",
+       "No, under heavy contention retries can cost more",
+       "Always slower"
+      ],
+      "dung": 1,
+      "vi": "In this lesson a locked stack beat the lock-free one."
+     }
+    ]
+   }
+  },
+  "jvc-9-1-threadpoolexecutor": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bể có tối đa 4 luồng, vậy mà việc thứ ba lại đứng chờ khi mới có 2 luồng chạy. Đó là luật của `ThreadPoolExecutor`: đầy hàng đợi rồi mới thuê thêm người.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Tám việc vào bể",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "submit",
+         "mau": [
+          {
+           "v": "",
+           "t": "After submit task-2: poolSize="
+          },
+          {
+           "v": "tu",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " active=2 queue=0\nAfter submit task-3: poolSize="
+          },
+          {
+           "v": "tu",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " active=2 queue="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nAfter submit task-5: poolSize=2 active=2 queue="
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\nAfter submit task-6: poolSize="
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " active=3 queue=3\nAfter submit task-8: "
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED"
+          },
+          {
+           "v": "",
+           "t": " (RejectedExecutionException)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "2",
+           "nghia": "Đủ số luồng cố định."
+          },
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "Việc thứ ba vào hàng đợi, không có luồng mới."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "Hàng đợi đầy 3 chỗ rồi mới tạo thêm luồng."
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED",
+           "nghia": "Hết luồng, hết chỗ chờ."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bao nhiêu luồng là vừa",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Việc tính toán, máy 10 nhân, mili giây",
+       "moTa": "Quá số nhân thì thêm luồng không nhanh hơn.",
+       "nhom": [
+        {
+         "ten": "threads=1",
+         "ghiChu": "một luồng",
+         "so": 514
+        },
+        {
+         "ten": "threads=10",
+         "ghiChu": "bằng số nhân",
+         "so": 64
+        },
+        {
+         "ten": "threads=256",
+         "ghiChu": "quá nhiều",
+         "so": 67
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Việc ngồi chờ mạng, mili giây",
+       "moTa": "Luồng nào cũng ngồi chờ thì nhiều luồng lại có ích.",
+       "nhom": [
+        {
+         "ten": "threads=10",
+         "ghiChu": "bằng số nhân",
+         "so": 439
+        },
+        {
+         "ten": "threads=120",
+         "ghiChu": "mỗi việc một luồng",
+         "so": 41
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`CallerRunsPolicy` làm gì khi quá tải?",
+      "dapAn": [
+       "Bỏ việc",
+       "Người gửi việc phải tự làm, nên gửi chậm lại",
+       "Tạo thêm luồng"
+      ],
+      "dung": 1,
+      "vi": "Một cách hãm tốc tự nhiên."
+     },
+     {
+      "hoi": "Dùng `submit()` mà việc ném lỗi, sao log không có gì?",
+      "dapAn": [
+       "Lỗi bị mất hẳn",
+       "Nó nằm trong Future, phải gọi `get()` mới thấy",
+       "Luồng đã chết"
+      ],
+      "dung": 1,
+      "vi": "Hoặc tự bắt và ghi log ngay trong việc đó."
+     },
+     {
+      "hoi": "Vì sao hàng đợi không giới hạn thì `maximumPoolSize` vô nghĩa?",
+      "dapAn": [
+       "Vì hàng đợi không bao giờ đầy",
+       "Vì luồng quá nhanh",
+       "Không đúng, vẫn có nghĩa"
+      ],
+      "dung": 0,
+      "vi": "Việc cứ xếp hàng cho tới khi hết bộ nhớ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The pool allows 4 threads, yet the third job waits while only 2 are running. That is the rule of `ThreadPoolExecutor`: it fills the queue before it hires more people.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Eight jobs enter the pool",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "submit",
+         "mau": [
+          {
+           "v": "",
+           "t": "After submit task-2: poolSize="
+          },
+          {
+           "v": "tu",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " active=2 queue=0\nAfter submit task-3: poolSize="
+          },
+          {
+           "v": "tu",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " active=2 queue="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\nAfter submit task-5: poolSize=2 active=2 queue="
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "\nAfter submit task-6: poolSize="
+          },
+          {
+           "v": "ca",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " active=3 queue=3\nAfter submit task-8: "
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED"
+          },
+          {
+           "v": "",
+           "t": " (RejectedExecutionException)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "2",
+           "nghia": "The core size is reached."
+          },
+          {
+           "v": "gv",
+           "t": "1",
+           "nghia": "The third job goes to the queue, no new thread."
+          },
+          {
+           "v": "ca",
+           "t": "3",
+           "nghia": "Only when the queue of 3 is full does it add a thread."
+          },
+          {
+           "v": "xa",
+           "t": "REJECTED",
+           "nghia": "No threads and no room left."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "How many threads are enough",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "CPU work on 10 cores, milliseconds",
+       "moTa": "Past the number of cores, more threads do not help.",
+       "nhom": [
+        {
+         "ten": "threads=1",
+         "ghiChu": "one thread",
+         "so": 514
+        },
+        {
+         "ten": "threads=10",
+         "ghiChu": "one per core",
+         "so": 64
+        },
+        {
+         "ten": "threads=256",
+         "ghiChu": "far too many",
+         "so": 67
+        }
+       ]
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Waiting on the network, milliseconds",
+       "moTa": "When threads mostly wait, more of them does help.",
+       "nhom": [
+        {
+         "ten": "threads=10",
+         "ghiChu": "one per core",
+         "so": 439
+        },
+        {
+         "ten": "threads=120",
+         "ghiChu": "one per job",
+         "so": 41
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `CallerRunsPolicy` do when overloaded?",
+      "dapAn": [
+       "Drops the job",
+       "The sender does the job itself, which slows it down",
+       "Adds a thread"
+      ],
+      "dung": 1,
+      "vi": "A natural way to apply the brakes."
+     },
+     {
+      "hoi": "A job sent with `submit()` throws and the log is empty. Why?",
+      "dapAn": [
+       "The error is lost",
+       "It is in the Future, and `get()` reveals it",
+       "The thread died"
+      ],
+      "dung": 1,
+      "vi": "Or catch and log it inside the job."
+     },
+     {
+      "hoi": "Why is `maximumPoolSize` pointless with an unlimited queue?",
+      "dapAn": [
+       "The queue never fills",
+       "The threads are too fast",
+       "It is not"
+      ],
+      "dung": 0,
+      "vi": "Jobs pile up until memory runs out."
+     }
+    ]
+   }
+  },
+  "jvc-9-3-completablefuture": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ba lời gọi nối nhau mất 470 mili giây, xếp lại cho chạy cùng lúc còn 289. Phần khó không phải viết cho chạy, mà là biết ai đang chạy nó và lỗi đi đâu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai chạy bước tiếp theo",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Luồng",
+         "mau": [
+          {
+           "v": "",
+           "t": "B1. supplyAsync(poolA)                  -> "
+          },
+          {
+           "v": "ok",
+           "t": "pool-A-1"
+          },
+          {
+           "v": "",
+           "t": "\nC. thenApplyAsync() defaultExecutor     -> "
+          },
+          {
+           "v": "xa",
+           "t": "ForkJoinPool.commonPool-worker-1"
+          },
+          {
+           "v": "",
+           "t": "\nD. thenApplyAsync(poolB)                -> "
+          },
+          {
+           "v": "ok",
+           "t": "pool-B-1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "pool-A-1",
+           "nghia": "Bạn chỉ định bể nào thì chạy ở bể đó."
+          },
+          {
+           "v": "xa",
+           "t": "ForkJoinPool.commonPool-worker-1",
+           "nghia": "Không chỉ định thì rơi vào bể chung của cả JVM."
+          }
+         ]
+        },
+        {
+         "ten": "Huỷ",
+         "mau": [
+          {
+           "v": "",
+           "t": "CompletableFuture.cancel(true) -> cancelled=true, isCancelled=true, workerSawInterrupt="
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\nExecutorService Future.cancel(true) -> cancelled=true, workerSawInterrupt="
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Bạn không chờ nữa, nhưng việc vẫn chạy tới cùng."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Loại Future này mới thật sự nhắn cho luồng dừng lại."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hoá đơn: nối tiếp hay chồng lên nhau",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây",
+       "moTa": "Hai nhánh chạy cùng lúc, chỉ chờ nhánh dài nhất.",
+       "nhom": [
+        {
+         "ten": "nối đuôi",
+         "ghiChu": "làm lần lượt",
+         "so": 470
+        },
+        {
+         "ten": "thenCombine",
+         "ghiChu": "ghép hai nhánh",
+         "so": 289
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`thenApply` và `thenCompose` khác nhau ở đâu?",
+      "dapAn": [
+       "Không khác",
+       "Bước sau trả về một future nữa thì dùng `thenCompose`",
+       "`thenCompose` chạy song song"
+      ],
+      "dung": 1,
+      "vi": "Dùng nhầm thì ra future lồng trong future."
+     },
+     {
+      "hoi": "`allOf` có dừng ngay khi một nhánh lỗi không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chờ mọi nhánh xong",
+       "Tuỳ bể"
+      ],
+      "dung": 1,
+      "vi": "Khác với Promise.all của JavaScript."
+     },
+     {
+      "hoi": "Gọi mạng trong `supplyAsync` mà không đưa executor thì sao?",
+      "dapAn": [
+       "Tốt",
+       "Chiếm chỗ của bể chung, nơi khác chậm theo",
+       "Không chạy"
+      ],
+      "dung": 1,
+      "vi": "Luôn đưa một executor riêng cho việc ngồi chờ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Three calls in a row take 470 milliseconds. Arranged to overlap they take 289. The hard part is not making it run but knowing which thread runs it and where the errors go.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who runs the next step",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Threads",
+         "mau": [
+          {
+           "v": "",
+           "t": "B1. supplyAsync(poolA)                  -> "
+          },
+          {
+           "v": "ok",
+           "t": "pool-A-1"
+          },
+          {
+           "v": "",
+           "t": "\nC. thenApplyAsync() defaultExecutor     -> "
+          },
+          {
+           "v": "xa",
+           "t": "ForkJoinPool.commonPool-worker-1"
+          },
+          {
+           "v": "",
+           "t": "\nD. thenApplyAsync(poolB)                -> "
+          },
+          {
+           "v": "ok",
+           "t": "pool-B-1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "pool-A-1",
+           "nghia": "Name a pool and it runs there."
+          },
+          {
+           "v": "xa",
+           "t": "ForkJoinPool.commonPool-worker-1",
+           "nghia": "Name none and it lands in the pool shared by the whole JVM."
+          }
+         ]
+        },
+        {
+         "ten": "Cancelling",
+         "mau": [
+          {
+           "v": "",
+           "t": "CompletableFuture.cancel(true) -> cancelled=true, isCancelled=true, workerSawInterrupt="
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\nExecutorService Future.cancel(true) -> cancelled=true, workerSawInterrupt="
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "You stop waiting, but the work runs to the end."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "This kind really does tell the thread to stop."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "An invoice: in a row or overlapping",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds",
+       "moTa": "Two branches at once, waiting only for the longer one.",
+       "nhom": [
+        {
+         "ten": "sequential",
+         "ghiChu": "one after another",
+         "so": 470
+        },
+        {
+         "ten": "thenCombine",
+         "ghiChu": "two branches combined",
+         "so": 289
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How do `thenApply` and `thenCompose` differ?",
+      "dapAn": [
+       "They do not",
+       "Use `thenCompose` when the next step returns another future",
+       "`thenCompose` runs in parallel"
+      ],
+      "dung": 1,
+      "vi": "Mix them up and you get a future inside a future."
+     },
+     {
+      "hoi": "Does `allOf` stop as soon as one branch fails?",
+      "dapAn": [
+       "Yes",
+       "No, it waits for all of them",
+       "It depends on the pool"
+      ],
+      "dung": 1,
+      "vi": "Unlike Promise.all in JavaScript."
+     },
+     {
+      "hoi": "You call the network in `supplyAsync` without an executor. What happens?",
+      "dapAn": [
+       "Fine",
+       "It occupies the shared pool and slows everything else",
+       "It does not run"
+      ],
+      "dung": 1,
+      "vi": "Always pass your own executor for work that waits."
+     }
+    ]
+   }
   }
  }
 }

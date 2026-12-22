@@ -7385,6 +7385,734 @@
      }
     ]
    }
+  },
+  "mgo-3-3-pattern-1": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trang sản phẩm hiện ba đánh giá mới nhất và điểm trung bình. Tính lại từ hơn nghìn đánh giá ở mỗi lần mở trang thì phí. Bài này chỉ cách để sẵn, và cách biết khi nào con số để sẵn bị sai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Con số để sẵn bị lệch",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đối soát",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: 'SP002', "
+          },
+          {
+           "v": "ca",
+           "t": "goc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1597"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "giuSan"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "1596"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1597",
+           "nghia": "Đếm lại từ các đánh giá thật."
+          },
+          {
+           "v": "xa",
+           "t": "1596",
+           "nghia": "Con số để sẵn. Có người nhập một đánh giá bằng tệp CSV mà quên cộng."
+          }
+         ]
+        },
+        {
+         "ten": "Thuộc tính",
+         "mau": [
+          {
+           "v": "",
+           "t": "attrs: [\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ramGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 8 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ssdGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 256 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'cpu', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 'i5' }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "k",
+           "nghia": "Tên thuộc tính."
+          },
+          {
+           "v": "gv",
+           "t": "v",
+           "nghia": "Giá trị. Một index trên k và v là lọc được mọi thuộc tính, kể cả loại hàng chưa bán."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bản chép cần có index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Tài liệu phải xem để tìm đơn của một khách",
+       "moTa": "Tên khách đã chép vào đơn, nhưng thiếu index thì vẫn phải đọc hết.",
+       "nhom": [
+        {
+         "ten": "Không có index",
+         "ghiChu": "đọc hết",
+         "so": 2000
+        },
+        {
+         "ten": "có index",
+         "ghiChu": "customer._id",
+         "so": 20
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chép tên khách vào đơn hàng. Khi khách đổi tên thì sao?",
+      "dapAn": [
+       "MongoDB tự sửa",
+       "Bạn phải tự cập nhật những đơn còn mở",
+       "Không ai cần sửa"
+      ],
+      "dung": 1,
+      "vi": "Đơn đã xong thì giữ nguyên tên lúc mua."
+     },
+     {
+      "hoi": "Vì sao chỉ nhúng ba đánh giá mới nhất?",
+      "dapAn": [
+       "Vì giới hạn của MongoDB",
+       "Vì trang chỉ hiện ba cái, phần còn lại để ở collection riêng",
+       "Cho đẹp"
+      ],
+      "dung": 1,
+      "vi": "Phần nóng ở trong, phần nguội ở ngoài."
+     },
+     {
+      "hoi": "Con số tính sẵn cần đi kèm việc gì?",
+      "dapAn": [
+       "Một bản sao lưu",
+       "Một phép đếm lại định kỳ để bắt sai lệch",
+       "Một index text"
+      ],
+      "dung": 1,
+      "vi": "Rồi sẽ có một đường ghi nào đó quên cập nhật nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A product page shows the three latest reviews and the average score. Working that out from over a thousand reviews on every visit is waste. This lesson shows how to keep it ready, and how to notice when it goes wrong.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A stored number drifts",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Reconcile",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ { _id: 'SP002', "
+          },
+          {
+           "v": "ca",
+           "t": "goc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1597"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "giuSan"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "1596"
+          },
+          {
+           "v": "",
+           "t": " } ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1597",
+           "nghia": "Counted again from the real reviews (`goc`: the source)."
+          },
+          {
+           "v": "xa",
+           "t": "1596",
+           "nghia": "The stored number (`giuSan`: kept ready). Someone imported a review from a CSV and forgot to add it."
+          }
+         ]
+        },
+        {
+         "ten": "Attributes",
+         "mau": [
+          {
+           "v": "",
+           "t": "attrs: [\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ramGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 8 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'ssdGB', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 256 },\n  { "
+          },
+          {
+           "v": "tu",
+           "t": "k"
+          },
+          {
+           "v": "",
+           "t": ": 'cpu', "
+          },
+          {
+           "v": "gv",
+           "t": "v"
+          },
+          {
+           "v": "",
+           "t": ": 'i5' }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "k",
+           "nghia": "The attribute name."
+          },
+          {
+           "v": "gv",
+           "t": "v",
+           "nghia": "The value. One index on k and v can filter every attribute, even for products you do not sell yet."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A copy needs an index",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Documents examined to find one customer's orders",
+       "moTa": "The customer is copied into each order, but without an index everything is still read.",
+       "nhom": [
+        {
+         "ten": "without the index",
+         "ghiChu": "reads all",
+         "so": 2000
+        },
+        {
+         "ten": "with it",
+         "ghiChu": "customer._id",
+         "so": 20
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The customer name is copied into orders. What if they change it?",
+      "dapAn": [
+       "MongoDB fixes it",
+       "You update the open orders yourself",
+       "Nobody has to"
+      ],
+      "dung": 1,
+      "vi": "Finished orders keep the name from the time of purchase."
+     },
+     {
+      "hoi": "Why embed only the three newest reviews?",
+      "dapAn": [
+       "A MongoDB limit",
+       "The page shows three, the rest stay in their own collection",
+       "It looks better"
+      ],
+      "dung": 1,
+      "vi": "Hot data inside, cold data outside."
+     },
+     {
+      "hoi": "What must come with every stored total?",
+      "dapAn": [
+       "A backup",
+       "A regular recount that catches drift",
+       "A text index"
+      ],
+      "dung": 1,
+      "vi": "Sooner or later some write path forgets to update it."
+     }
+    ]
+   }
+  },
+  "mgo-4-5-covered-chi-phi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Sáu index trên một collection, ba cái chưa từng được dùng. Mỗi lần ghi vẫn phải cập nhật đủ sáu. Bài này cho biết cách tìm ra và bỏ chúng mà không sợ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai đang ngồi không",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$indexStats",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ name: '_id_', ops: Long("
+          },
+          {
+           "v": "ok",
+           "t": "'150000'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'khach_1', ops: Long("
+          },
+          {
+           "v": "ai",
+           "t": "'2'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'ngay_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'tinh_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'150000'",
+           "nghia": "Số lần index này được dùng."
+          },
+          {
+           "v": "xa",
+           "t": "'0'",
+           "nghia": "Chưa lần nào kể từ khi máy chủ khởi động. Khởi động hôm qua thì chưa kết luận được."
+          }
+         ]
+        },
+        {
+         "ten": "Không mở tài liệu",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'"
+          },
+          {
+           "v": "",
+           "t": ", n: "
+          },
+          {
+           "v": "gv",
+           "t": "14"
+          },
+          {
+           "v": "",
+           "t": ", docs: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'",
+           "nghia": "Đếm ngay trên index."
+          },
+          {
+           "v": "gv",
+           "t": "14",
+           "nghia": "Kết quả."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Không phải mở tài liệu nào."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cái giá lúc sửa",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để sửa 50.000 tài liệu",
+       "moTa": "Trường khách nằm trong cả năm index của c5. Mỗi lần đổi là xoá và chèn lại năm khoá.",
+       "nhom": [
+        {
+         "ten": "c1",
+         "ghiChu": "một index",
+         "so": 1756
+        },
+        {
+         "ten": "c5",
+         "ghiChu": "năm index",
+         "so": 2965
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Thế nào là truy vấn được phủ?",
+      "dapAn": [
+       "Có mật khẩu",
+       "Mọi trường cần thiết đã có trong index",
+       "Trả ít dòng"
+      ],
+      "dung": 1,
+      "vi": "Nhớ bỏ `_id` ra khỏi kết quả nếu index không có nó."
+     },
+     {
+      "hoi": "Muốn bỏ một index mà sợ có ai đang cần?",
+      "dapAn": [
+       "Bỏ luôn",
+       "Ẩn nó đi trước, theo dõi, rồi mới bỏ",
+       "Để đó"
+      ],
+      "dung": 1,
+      "vi": "Hiện lại thì tức thì, còn dựng lại trên collection lớn thì rất lâu."
+     },
+     {
+      "hoi": "Có `{ khach: 1, ngay: -1, tong: 1 }` rồi thì `{ khach: 1 }` có thừa không?",
+      "dapAn": [
+       "Không",
+       "Thường là thừa",
+       "Tuỳ phiên bản"
+      ],
+      "dung": 1,
+      "vi": "Phần đầu của index lớn làm được việc của index nhỏ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Six indexes on one collection, three never used. Every write still updates all six. This lesson shows how to find them and drop them without fear.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who is doing nothing",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$indexStats",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ name: '_id_', ops: Long("
+          },
+          {
+           "v": "ok",
+           "t": "'150000'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'khach_1', ops: Long("
+          },
+          {
+           "v": "ai",
+           "t": "'2'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'ngay_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") },\n{ name: 'tinh_1_khach_1', ops: Long("
+          },
+          {
+           "v": "xa",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ") }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'150000'",
+           "nghia": "How many times this index was used."
+          },
+          {
+           "v": "xa",
+           "t": "'0'",
+           "nghia": "Never since the server started. If it started yesterday, that proves nothing yet."
+          }
+         ]
+        },
+        {
+         "ten": "No documents opened",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ stage: "
+          },
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'"
+          },
+          {
+           "v": "",
+           "t": ", n: "
+          },
+          {
+           "v": "gv",
+           "t": "14"
+          },
+          {
+           "v": "",
+           "t": ", docs: "
+          },
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'COUNT ← COUNT_SCAN'",
+           "nghia": "Counts on the index itself."
+          },
+          {
+           "v": "gv",
+           "t": "14",
+           "nghia": "The answer."
+          },
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "Not one document opened."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The price when you update",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to update 50,000 documents",
+       "moTa": "The customer field is in all five indexes of c5. Each change removes and inserts five keys.",
+       "nhom": [
+        {
+         "ten": "c1",
+         "ghiChu": "one index",
+         "so": 1756
+        },
+        {
+         "ten": "c5",
+         "ghiChu": "five indexes",
+         "so": 2965
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What is a covered query?",
+      "dapAn": [
+       "One with a password",
+       "Every field it needs is already in the index",
+       "One with few results"
+      ],
+      "dung": 1,
+      "vi": "Remember to leave out `_id` if the index does not contain it."
+     },
+     {
+      "hoi": "You want to drop an index but someone may need it. What do you do?",
+      "dapAn": [
+       "Drop it",
+       "Hide it first, watch, then drop",
+       "Leave it"
+      ],
+      "dung": 1,
+      "vi": "Unhiding is instant, while rebuilding on a big collection takes ages."
+     },
+     {
+      "hoi": "With `{ khach: 1, ngay: -1, tong: 1 }` in place, is `{ khach: 1 }` redundant?",
+      "dapAn": [
+       "No",
+       "Usually yes",
+       "It depends on the version"
+      ],
+      "dung": 1,
+      "vi": "The front of the larger index does the small one's job."
+     }
+    ]
+   }
   }
  }
 }

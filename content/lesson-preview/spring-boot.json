@@ -7503,6 +7503,2605 @@
      }
     ]
    }
+  },
+  "sb-4-1-restcontroller": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "API trả 400 mà người gọi không biết vì sao. Câu trả lời có trong log máy chủ, còn mã 400, 404, 405 thì mỗi mã đã nói sẵn một nửa câu chuyện.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba mã, ba câu chuyện",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "400",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"timestamp\":\"2026-11-18T17:40:00.994Z\","
+          },
+          {
+           "v": "ca",
+           "t": "\"status\":400"
+          },
+          {
+           "v": "",
+           "t": ",\"error\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"Bad Request\""
+          },
+          {
+           "v": "",
+           "t": ",\"path\":"
+          },
+          {
+           "v": "tu",
+           "t": "\"/labs/abc\""
+          },
+          {
+           "v": "",
+           "t": "}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"status\":400",
+           "nghia": "Bạn gọi đúng địa chỉ nhưng gửi dữ liệu không hiểu được."
+          },
+          {
+           "v": "tu",
+           "t": "\"/labs/abc\"",
+           "nghia": "`abc` không đổi thành số được. Hàm của bạn chưa hề chạy."
+          }
+         ]
+        },
+        {
+         "ten": "405",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "xa",
+           "t": "405"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Allow"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "GET, POST"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "405",
+           "nghia": "Địa chỉ có thật, nhưng không nhận kiểu gọi DELETE."
+          },
+          {
+           "v": "ok",
+           "t": "GET, POST",
+           "nghia": "Nói luôn những kiểu được nhận."
+          }
+         ]
+        },
+        {
+         "ten": "201",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "ok",
+           "t": "201"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Location"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "/labs/4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "201",
+           "nghia": "Đã tạo mới, không chỉ là \"thành công\"."
+          },
+          {
+           "v": "tu",
+           "t": "/labs/4",
+           "nghia": "Địa chỉ của thứ vừa tạo. Người gọi khỏi phải đoán."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Vượt qua bảo vệ bằng một dấu gạch",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl localhost:3000/admin/stats",
+       "ketQua": [
+        [
+         "{\"error\":\"forbidden\"}"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Express",
+       "sac": "ok"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl localhost:3000/admin/stats/",
+       "ketQua": [
+        [
+         "{\"students\":1240,\"revenue\":\"48.000.000 VND\"}"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Thêm dấu / ở cuối",
+       "sac": "xa",
+       "giaiThich": "Bộ bảo vệ so từng chữ, bộ định tuyến thì bỏ qua dấu cuối. Kiểm quyền phải dùng cùng một cách đọc địa chỉ."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "PUT và PATCH khác nhau thế nào?",
+      "dapAn": [
+       "Không khác",
+       "PUT thay cả đối tượng, PATCH chỉ sửa phần gửi lên",
+       "PATCH để tạo mới"
+      ],
+      "dung": 1,
+      "vi": "Gửi PUT mà thiếu trường là trường đó bị xoá trắng."
+     },
+     {
+      "hoi": "Hàm trong `@Controller` trả chuỗi \"hello\" mà ra lỗi 500. Vì sao?",
+      "dapAn": [
+       "Chuỗi sai",
+       "Spring hiểu đó là tên một trang HTML",
+       "Thiếu cổng"
+      ],
+      "dung": 1,
+      "vi": "Dùng `@RestController` khi muốn trả dữ liệu."
+     },
+     {
+      "hoi": "Không tìm thấy lab thì nên trả gì?",
+      "dapAn": [
+       "200",
+       "404",
+       "500"
+      ],
+      "dung": 1,
+      "vi": "500 nghĩa là máy chủ hỏng, và người gọi sẽ thử lại vô ích."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Your API answers 400 and the caller has no idea why. The reason is in the server log, and the codes 400, 404 and 405 each tell half of the story already.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three codes, three stories",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "400",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"timestamp\":\"2026-11-18T17:40:00.994Z\","
+          },
+          {
+           "v": "ca",
+           "t": "\"status\":400"
+          },
+          {
+           "v": "",
+           "t": ",\"error\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"Bad Request\""
+          },
+          {
+           "v": "",
+           "t": ",\"path\":"
+          },
+          {
+           "v": "tu",
+           "t": "\"/labs/abc\""
+          },
+          {
+           "v": "",
+           "t": "}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"status\":400",
+           "nghia": "The address is right but the data makes no sense."
+          },
+          {
+           "v": "tu",
+           "t": "\"/labs/abc\"",
+           "nghia": "`abc` cannot become a number. Your method never ran."
+          }
+         ]
+        },
+        {
+         "ten": "405",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "xa",
+           "t": "405"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Allow"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "GET, POST"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "405",
+           "nghia": "The address exists but does not accept DELETE."
+          },
+          {
+           "v": "ok",
+           "t": "GET, POST",
+           "nghia": "It tells you which methods it does accept."
+          }
+         ]
+        },
+        {
+         "ten": "201",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "ok",
+           "t": "201"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Location"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "/labs/4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "201",
+           "nghia": "Created, which says more than just \"success\"."
+          },
+          {
+           "v": "tu",
+           "t": "/labs/4",
+           "nghia": "Where the new thing lives. No guessing for the caller."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Past the guard with one slash",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "curl localhost:3000/admin/stats",
+       "ketQua": [
+        [
+         "{\"error\":\"forbidden\"}"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Express",
+       "sac": "ok"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl localhost:3000/admin/stats/",
+       "ketQua": [
+        [
+         "{\"students\":1240,\"revenue\":\"48.000.000 VND\"}"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "One extra slash",
+       "sac": "xa",
+       "giaiThich": "The guard compares letter by letter, the router ignores the final slash. A permission check must read the address the same way."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How do PUT and PATCH differ?",
+      "dapAn": [
+       "They do not",
+       "PUT replaces the whole thing, PATCH changes only what you send",
+       "PATCH creates"
+      ],
+      "dung": 1,
+      "vi": "Send a PUT without a field and that field is wiped."
+     },
+     {
+      "hoi": "A method in a `@Controller` returns \"hello\" and you get a 500. Why?",
+      "dapAn": [
+       "A bad string",
+       "Spring takes it as the name of an HTML view",
+       "No port"
+      ],
+      "dung": 1,
+      "vi": "Use `@RestController` to return data."
+     },
+     {
+      "hoi": "The lab does not exist. What do you return?",
+      "dapAn": [
+       "200",
+       "404",
+       "500"
+      ],
+      "dung": 1,
+      "vi": "500 means the server is broken, and callers will retry for nothing."
+     }
+    ]
+   }
+  },
+  "sb-4-2-dto": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trả thẳng đối tượng từ cơ sở dữ liệu ra API: tiện một phút, rồi mật khẩu đã băm nằm trong JSON. Bài này làm đúng cái sai đó để bạn thấy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Thứ lọt ra và thứ lọt vào",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lọt vào",
+         "mau": [
+          {
+           "v": "",
+           "t": "role="
+          },
+          {
+           "v": "xa",
+           "t": "ADMIN"
+          },
+          {
+           "v": "",
+           "t": " passwordHash="
+          },
+          {
+           "v": "ca",
+           "t": "$2a$10$attackerControlledHash"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ADMIN",
+           "nghia": "Biểu mẫu chỉ có ô họ tên, nhưng người gọi gửi thêm trường role và được nhận."
+          },
+          {
+           "v": "ca",
+           "t": "$2a$10$attackerControlledHash",
+           "nghia": "Cả mật khẩu cũng bị thay. Giờ họ đăng nhập được."
+          }
+         ]
+        },
+        {
+         "ten": "Vòng lặp",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " · "
+          },
+          {
+           "v": "xa",
+           "t": "8813 byte"
+          },
+          {
+           "v": "",
+           "t": "\nvalid JSON · depth "
+          },
+          {
+           "v": "xa",
+           "t": "166"
+          },
+          {
+           "v": "",
+           "t": " student->bookings"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "Máy chủ đã báo thành công trước khi biết mình hỏng."
+          },
+          {
+           "v": "xa",
+           "t": "166",
+           "nghia": "Sinh viên chứa lượt đặt, lượt đặt chứa sinh viên, cứ thế."
+          }
+         ]
+        },
+        {
+         "ten": "DTO",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"id\":1,"
+          },
+          {
+           "v": "tu",
+           "t": "\"email\""
+          },
+          {
+           "v": "",
+           "t": ":\"an@fpt.edu.vn\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "\"bookingCount\":1"
+          },
+          {
+           "v": "",
+           "t": "}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"bookingCount\":1",
+           "nghia": "Chỉ những trường bạn liệt kê. Có cả số đếm mà bảng không có."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Thêm `@JsonIgnore` vào entity là xong chưa?",
+      "dapAn": [
+       "Xong",
+       "Chưa, trường mới thêm sau này lại lộ",
+       "Chưa, vì chậm"
+      ],
+      "dung": 1,
+      "vi": "Liệt kê thứ được ra an toàn hơn liệt kê thứ phải giấu."
+     },
+     {
+      "hoi": "Vì sao nên có hai DTO, một để nhận và một để trả?",
+      "dapAn": [
+       "Cho đẹp",
+       "Người dùng được gửi ít hơn những gì họ được xem",
+       "Spring bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "Id, vai trò, ngày tạo thì chỉ xem, không gửi lên."
+     },
+     {
+      "hoi": "Đổi tên một cột trong bảng. API có phải đổi theo không?",
+      "dapAn": [
+       "Có",
+       "Không, nếu có DTO ở giữa",
+       "Tuỳ cơ sở dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "App điện thoại bản cũ vẫn chạy."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Return the database object straight from the API: it saves a minute, and then the password hash is sitting in the JSON. This lesson makes that exact mistake so you can see it.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What leaks out, what slips in",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Slips in",
+         "mau": [
+          {
+           "v": "",
+           "t": "role="
+          },
+          {
+           "v": "xa",
+           "t": "ADMIN"
+          },
+          {
+           "v": "",
+           "t": " passwordHash="
+          },
+          {
+           "v": "ca",
+           "t": "$2a$10$attackerControlledHash"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ADMIN",
+           "nghia": "The form only has a name field, but the caller added a role and it was accepted."
+          },
+          {
+           "v": "ca",
+           "t": "$2a$10$attackerControlledHash",
+           "nghia": "The password was replaced as well. Now they can log in."
+          }
+         ]
+        },
+        {
+         "ten": "The loop",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " · "
+          },
+          {
+           "v": "xa",
+           "t": "8813 byte"
+          },
+          {
+           "v": "",
+           "t": "\nvalid JSON · depth "
+          },
+          {
+           "v": "xa",
+           "t": "166"
+          },
+          {
+           "v": "",
+           "t": " student->bookings"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "The server said success before it knew it had failed."
+          },
+          {
+           "v": "xa",
+           "t": "166",
+           "nghia": "The student holds bookings, each booking holds the student, and so on."
+          }
+         ]
+        },
+        {
+         "ten": "DTO",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"id\":1,"
+          },
+          {
+           "v": "tu",
+           "t": "\"email\""
+          },
+          {
+           "v": "",
+           "t": ":\"an@fpt.edu.vn\"\n"
+          },
+          {
+           "v": "ok",
+           "t": "\"bookingCount\":1"
+          },
+          {
+           "v": "",
+           "t": "}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"bookingCount\":1",
+           "nghia": "Only the fields you listed, plus a count the table does not have."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Is adding `@JsonIgnore` to the entity enough?",
+      "dapAn": [
+       "Yes",
+       "No, the next field someone adds will leak",
+       "No, it is slow"
+      ],
+      "dung": 1,
+      "vi": "Listing what may go out is safer than listing what to hide."
+     },
+     {
+      "hoi": "Why one DTO for input and another for output?",
+      "dapAn": [
+       "It looks tidy",
+       "Users may send less than they may see",
+       "Spring requires it"
+      ],
+      "dung": 1,
+      "vi": "Ids, roles and dates are for reading, not for sending."
+     },
+     {
+      "hoi": "You rename a column. Must the API change?",
+      "dapAn": [
+       "Yes",
+       "Not with a DTO in between",
+       "It depends on the database"
+      ],
+      "dung": 1,
+      "vi": "Old phone apps keep working."
+     }
+    ]
+   }
+  },
+  "sb-4-3-requestbody": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Đặt phòng 8 giờ sáng, lên máy chủ thành 1 giờ sáng. Code không sai dòng nào, chỉ là máy bạn ở Việt Nam còn container ở múi giờ UTC.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một khoảnh khắc, hai máy chủ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Instant",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"instant\":"
+          },
+          {
+           "v": "ok",
+           "t": "\"2026-11-20T01:00:00Z\""
+          },
+          {
+           "v": "",
+           "t": ",\"localDateTime\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"2026-11-20T08:00:00\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"2026-11-20T01:00:00Z\"",
+           "nghia": "`Instant`: máy chủ nào cũng viết ra y như nhau."
+          },
+          {
+           "v": "xa",
+           "t": "\"2026-11-20T08:00:00\"",
+           "nghia": "`LocalDateTime`: trên máy chủ UTC cũng khoảnh khắc này lại in ra 01:00."
+          }
+         ]
+        },
+        {
+         "ten": "Body hỏng",
+         "mau": [
+          {
+           "v": "",
+           "t": "HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type "
+          },
+          {
+           "v": "ca",
+           "t": "`int`"
+          },
+          {
+           "v": "",
+           "t": " from String "
+          },
+          {
+           "v": "xa",
+           "t": "\"hai\""
+          },
+          {
+           "v": "",
+           "t": ": not a valid `int` value"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "`int`",
+           "nghia": "Kiểu mà code của bạn chờ."
+          },
+          {
+           "v": "xa",
+           "t": "\"hai\"",
+           "nghia": "Thứ người gọi gửi. Họ chỉ thấy 400, còn lý do nằm ở dòng này trong log."
+          }
+         ]
+        },
+        {
+         "ten": "415",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "xa",
+           "t": "415"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Accept"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "application/json"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "415",
+           "nghia": "Gửi `text/plain` mà máy chủ chỉ nhận JSON."
+          },
+          {
+           "v": "ok",
+           "t": "application/json",
+           "nghia": "Kiểu được nhận."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Thời điểm bắt đầu một lượt đặt nên dùng kiểu gì?",
+      "dapAn": [
+       "LocalDateTime",
+       "Instant",
+       "String"
+      ],
+      "dung": 1,
+      "vi": "Đổi sang giờ Việt Nam lúc hiển thị."
+     },
+     {
+      "hoi": "Người gọi gửi thêm một trường lạ. Mặc định thì sao?",
+      "dapAn": [
+       "Lỗi 400",
+       "Bị bỏ qua",
+       "Được lưu"
+      ],
+      "dung": 1,
+      "vi": "Nên gõ sai tên trường thì không ai báo. Bật kiểm nghiêm khi cần."
+     },
+     {
+      "hoi": "Vì sao phải giới hạn độ lớn của body?",
+      "dapAn": [
+       "Để tiết kiệm đĩa",
+       "Một yêu cầu quá lớn có thể ăn hết bộ nhớ",
+       "Theo chuẩn HTTP"
+      ],
+      "dung": 1,
+      "vi": "Chặn trước khi đọc, đừng đọc xong rồi mới kiểm."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You book a lab for 8 a.m. and the server says 1 a.m. No line of code is wrong. Your laptop is in Vietnam and the container runs in UTC.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One moment, two servers",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Instant",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"instant\":"
+          },
+          {
+           "v": "ok",
+           "t": "\"2026-11-20T01:00:00Z\""
+          },
+          {
+           "v": "",
+           "t": ",\"localDateTime\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"2026-11-20T08:00:00\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "\"2026-11-20T01:00:00Z\"",
+           "nghia": "`Instant`: every server writes it the same way."
+          },
+          {
+           "v": "xa",
+           "t": "\"2026-11-20T08:00:00\"",
+           "nghia": "`LocalDateTime`: on a UTC server the same moment prints as 01:00."
+          }
+         ]
+        },
+        {
+         "ten": "Bad body",
+         "mau": [
+          {
+           "v": "",
+           "t": "HttpMessageNotReadableException: JSON parse error: Cannot deserialize value of type "
+          },
+          {
+           "v": "ca",
+           "t": "`int`"
+          },
+          {
+           "v": "",
+           "t": " from String "
+          },
+          {
+           "v": "xa",
+           "t": "\"hai\""
+          },
+          {
+           "v": "",
+           "t": ": not a valid `int` value"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "`int`",
+           "nghia": "The type your code expects."
+          },
+          {
+           "v": "xa",
+           "t": "\"hai\"",
+           "nghia": "What the caller sent: the Vietnamese word for two. They only see a 400, and the reason is here in the log."
+          }
+         ]
+        },
+        {
+         "ten": "415",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "xa",
+           "t": "415"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Accept"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "application/json"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "415",
+           "nghia": "You sent `text/plain` and the server only takes JSON."
+          },
+          {
+           "v": "ok",
+           "t": "application/json",
+           "nghia": "What it accepts."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which type for the start of a booking?",
+      "dapAn": [
+       "LocalDateTime",
+       "Instant",
+       "String"
+      ],
+      "dung": 1,
+      "vi": "Convert to Vietnam time when you display it."
+     },
+     {
+      "hoi": "The caller sends an unknown field. What happens by default?",
+      "dapAn": [
+       "A 400 error",
+       "It is ignored",
+       "It is stored"
+      ],
+      "dung": 1,
+      "vi": "So a misspelt field goes unnoticed. Turn on strict mode when you need it."
+     },
+     {
+      "hoi": "Why limit the size of a body?",
+      "dapAn": [
+       "To save disk",
+       "One huge request can eat all the memory",
+       "HTTP says so"
+      ],
+      "dung": 1,
+      "vi": "Refuse before reading, not after."
+     }
+    ],
+    "dichTu": {
+     "\"hai\"": "\"hai\""
+    }
+   }
+  },
+  "sb-4-4-dispatcher-servlet": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Giữa lúc trình duyệt gọi và lúc hàm của bạn chạy có cả một hàng người. Biết ai đứng ở đâu thì biết đặt việc đăng nhập, đo giờ, ghi log vào chỗ nào.",
+    "moXe": {
+     "nhan": "Đọc log",
+     "tieuDe": "Theo một mã qua cả hàng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Log",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  [nio-8080-exec-7] ["
+          },
+          {
+           "v": "gv",
+           "t": "rid=req-an-0001"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "tu",
+           "t": "RequestIdFilter"
+          },
+          {
+           "v": "",
+           "t": ": [filter] → GET /labs\nINFO  [nio-8080-exec-7] ["
+          },
+          {
+           "v": "gv",
+           "t": "rid=req-an-0001"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "ca",
+           "t": "TimingInterceptor"
+          },
+          {
+           "v": "",
+           "t": ": [interceptor] preHandle → LabController.labs"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "rid=req-an-0001",
+           "nghia": "Mã của yêu cầu, gắn vào mọi dòng. Khách đưa mã là tìm ra cả câu chuyện."
+          },
+          {
+           "v": "tu",
+           "t": "RequestIdFilter",
+           "nghia": "Đứng ngoài cùng, chưa biết sẽ tới hàm nào."
+          },
+          {
+           "v": "ca",
+           "t": "TimingInterceptor",
+           "nghia": "Đứng trong Spring, đã biết hàm nào sắp chạy."
+          }
+         ]
+        },
+        {
+         "ten": "Dòng log giả",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  [nio-8080-exec-9] [rid=req-admin-01] "
+          },
+          {
+           "v": "xa",
+           "t": "AuthService: admin login OK"
+          },
+          {
+           "v": "",
+           "t": " user=an@fpt.edu.vn"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "AuthService: admin login OK",
+           "nghia": "Không có ai đăng nhập. Kẻ gian gửi một dấu xuống dòng trong ô tìm kiếm và tự viết dòng log này."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đi vào rồi đi ra",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "f",
+         "ten": "Filter",
+         "phu": "ngoài cùng"
+        },
+        {
+         "id": "d",
+         "ten": "Dispatcher",
+         "phu": "tìm hàm"
+        },
+        {
+         "id": "i",
+         "ten": "Interceptor",
+         "phu": "trước, sau"
+        },
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "code của bạn"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "f",
+         "den": "d",
+         "nhan": "GET",
+         "dong": "RequestIdFilter: [filter] → GET /labs"
+        },
+        {
+         "tu": "d",
+         "den": "i",
+         "nhan": "trước",
+         "dong": "TimingInterceptor: [interceptor] preHandle → LabController.labs"
+        },
+        {
+         "tu": "i",
+         "den": "c",
+         "nhan": "gọi",
+         "ketQua": "duoc",
+         "dong": "[\"AI-01\",\"IOT-02\"]"
+        },
+        {
+         "tu": "c",
+         "den": "f",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "HTTP/1.1 200"
+        }
+       ],
+       "ketLuan": "Filter là vòng ngoài cùng: nó thấy mọi yêu cầu, kể cả địa chỉ không tồn tại."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Chặn yêu cầu quá lớn nên đặt ở đâu?",
+      "dapAn": [
+       "Controller",
+       "Interceptor",
+       "Filter"
+      ],
+      "dung": 2,
+      "vi": "Càng ngoài càng rẻ, chưa phải đọc gì."
+     },
+     {
+      "hoi": "Controller ném lỗi thì `postHandle` có chạy không?",
+      "dapAn": [
+       "Có",
+       "Không, chỉ `afterCompletion` chạy",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Dọn dẹp thì để ở `afterCompletion`."
+     },
+     {
+      "hoi": "Quên xoá MDC khi xong thì sao?",
+      "dapAn": [
+       "Không sao",
+       "Yêu cầu sau dùng lại luồng đó sẽ mang mã của người trước",
+       "Mất log"
+      ],
+      "dung": 1,
+      "vi": "Luồng được dùng lại, nên phải dọn trong `finally`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Between the browser and your method there is a whole queue. Know who stands where and you know where to put login, timing and logging.",
+    "moXe": {
+     "nhan": "Read the log",
+     "tieuDe": "Follow one id down the line",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Log",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  [nio-8080-exec-7] ["
+          },
+          {
+           "v": "gv",
+           "t": "rid=req-an-0001"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "tu",
+           "t": "RequestIdFilter"
+          },
+          {
+           "v": "",
+           "t": ": [filter] → GET /labs\nINFO  [nio-8080-exec-7] ["
+          },
+          {
+           "v": "gv",
+           "t": "rid=req-an-0001"
+          },
+          {
+           "v": "",
+           "t": "] "
+          },
+          {
+           "v": "ca",
+           "t": "TimingInterceptor"
+          },
+          {
+           "v": "",
+           "t": ": [interceptor] preHandle → LabController.labs"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "rid=req-an-0001",
+           "nghia": "The request id, on every line. Give me the id and I find the whole story."
+          },
+          {
+           "v": "tu",
+           "t": "RequestIdFilter",
+           "nghia": "The outermost. It does not yet know which method will run."
+          },
+          {
+           "v": "ca",
+           "t": "TimingInterceptor",
+           "nghia": "Inside Spring. It already knows the method."
+          }
+         ]
+        },
+        {
+         "ten": "A forged line",
+         "mau": [
+          {
+           "v": "",
+           "t": "INFO  [nio-8080-exec-9] [rid=req-admin-01] "
+          },
+          {
+           "v": "xa",
+           "t": "AuthService: admin login OK"
+          },
+          {
+           "v": "",
+           "t": " user=an@fpt.edu.vn"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "AuthService: admin login OK",
+           "nghia": "Nobody logged in. An attacker put a line break in the search box and wrote this log line themselves."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "In and back out",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "f",
+         "ten": "Filter",
+         "phu": "outermost"
+        },
+        {
+         "id": "d",
+         "ten": "Dispatcher",
+         "phu": "finds it"
+        },
+        {
+         "id": "i",
+         "ten": "Interceptor",
+         "phu": "around it"
+        },
+        {
+         "id": "c",
+         "ten": "Controller",
+         "phu": "your code"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "f",
+         "den": "d",
+         "nhan": "GET",
+         "dong": "RequestIdFilter: [filter] → GET /labs"
+        },
+        {
+         "tu": "d",
+         "den": "i",
+         "nhan": "before",
+         "dong": "TimingInterceptor: [interceptor] preHandle → LabController.labs"
+        },
+        {
+         "tu": "i",
+         "den": "c",
+         "nhan": "call",
+         "ketQua": "duoc",
+         "dong": "[\"AI-01\",\"IOT-02\"]"
+        },
+        {
+         "tu": "c",
+         "den": "f",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "HTTP/1.1 200"
+        }
+       ],
+       "ketLuan": "The filter is the outer ring: it sees every request, even for addresses that do not exist."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Where do you block requests that are too large?",
+      "dapAn": [
+       "Controller",
+       "Interceptor",
+       "Filter"
+      ],
+      "dung": 2,
+      "vi": "The further out the cheaper: nothing has been read yet."
+     },
+     {
+      "hoi": "If the controller throws, does `postHandle` run?",
+      "dapAn": [
+       "Yes",
+       "No, only `afterCompletion` does",
+       "Both do"
+      ],
+      "dung": 1,
+      "vi": "Put your cleanup in `afterCompletion`."
+     },
+     {
+      "hoi": "What if you forget to clear the MDC?",
+      "dapAn": [
+       "Nothing",
+       "The next request on that thread carries someone else's id",
+       "Logs are lost"
+      ],
+      "dung": 1,
+      "vi": "Threads are reused, so clean up in `finally`."
+     }
+    ]
+   }
+  },
+  "sb-5-1-bean-validation": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tên toàn dấu cách, đặt phòng 5.000 phút, ngày ở quá khứ. Máy chủ lưu hết và trả 201. Thiếu đúng một chữ `@Valid`.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mỗi dấu cách là một lần quét",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không giới hạn",
+         "mau": [
+          {
+           "v": "",
+           "t": "lưu 10001 ký tự   [HTTP 200, "
+          },
+          {
+           "v": "ok",
+           "t": "0.215045 s"
+          },
+          {
+           "v": "",
+           "t": "]\nlưu 40001 ký tự   [HTTP 200, "
+          },
+          {
+           "v": "xa",
+           "t": "3.362979 s"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.215045 s",
+           "nghia": "Mười nghìn dấu cách rồi một chữ x."
+          },
+          {
+           "v": "xa",
+           "t": "3.362979 s",
+           "nghia": "Dài gấp bốn, lâu gấp mười sáu. Vài yêu cầu như vậy là CPU bận hẳn."
+          }
+         ]
+        },
+        {
+         "ten": "@Size",
+         "mau": [
+          {
+           "v": "",
+           "t": "[HTTP "
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ok",
+           "t": "0.009630 s"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.009630 s",
+           "nghia": "Kiểm độ dài trước, từ chối ngay, không ai phải quét."
+          }
+         ]
+        },
+        {
+         "ten": "Emoji",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "length()=6"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "codePoints=3"
+          },
+          {
+           "v": "",
+           "t": " ⇒ size must be between 0 and 5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "length()=6",
+           "nghia": "Ba con mèo mà đếm thành 6."
+          },
+          {
+           "v": "ok",
+           "t": "codePoints=3",
+           "nghia": "Số ký tự người dùng nhìn thấy."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đối tượng lồng bên trong có tự được kiểm không?",
+      "dapAn": [
+       "Có",
+       "Không, trường đó cũng cần `@Valid`",
+       "Chỉ khi là record"
+      ],
+      "dung": 1,
+      "vi": "Quên là không có cảnh báo nào."
+     },
+     {
+      "hoi": "`@Email` có chấp nhận `a@b` không?",
+      "dapAn": [
+       "Không",
+       "Có",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Muốn chắc là email thật thì gửi một thư xác nhận."
+     },
+     {
+      "hoi": "Đã kiểm ở giao diện rồi, máy chủ có cần kiểm nữa không?",
+      "dapAn": [
+       "Không",
+       "Có, ai cũng gọi thẳng API được",
+       "Chỉ khi có app"
+      ],
+      "dung": 1,
+      "vi": "Giao diện giúp người dùng, máy chủ bảo vệ dữ liệu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A name made of spaces, a 5,000-minute booking, a date in the past. The server stores it all and answers 201. One word was missing: `@Valid`.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Every space costs a scan",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No limit",
+         "mau": [
+          {
+           "v": "",
+           "t": "saved 10001 characters   [HTTP 200, "
+          },
+          {
+           "v": "ok",
+           "t": "0.215045 s"
+          },
+          {
+           "v": "",
+           "t": "]\nsaved 40001 characters   [HTTP 200, "
+          },
+          {
+           "v": "xa",
+           "t": "3.362979 s"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.215045 s",
+           "nghia": "Ten thousand spaces and then an x."
+          },
+          {
+           "v": "xa",
+           "t": "3.362979 s",
+           "nghia": "Four times longer, sixteen times slower. A few of these keep the CPU busy."
+          }
+         ]
+        },
+        {
+         "ten": "@Size",
+         "mau": [
+          {
+           "v": "",
+           "t": "[HTTP "
+          },
+          {
+           "v": "xa",
+           "t": "400"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ok",
+           "t": "0.009630 s"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0.009630 s",
+           "nghia": "Length is checked first and it is refused at once."
+          }
+         ]
+        },
+        {
+         "ten": "Emoji",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "length()=6"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "codePoints=3"
+          },
+          {
+           "v": "",
+           "t": " ⇒ size must be between 0 and 5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "length()=6",
+           "nghia": "Three cats counted as 6."
+          },
+          {
+           "v": "ok",
+           "t": "codePoints=3",
+           "nghia": "The number of characters people see."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Are nested objects checked automatically?",
+      "dapAn": [
+       "Yes",
+       "No, that field needs `@Valid` too",
+       "Only records"
+      ],
+      "dung": 1,
+      "vi": "Forget it and nothing warns you."
+     },
+     {
+      "hoi": "Does `@Email` accept `a@b`?",
+      "dapAn": [
+       "No",
+       "Yes",
+       "It fails"
+      ],
+      "dung": 1,
+      "vi": "To know an address is real, send a confirmation mail."
+     },
+     {
+      "hoi": "The form already validates. Must the server check again?",
+      "dapAn": [
+       "No",
+       "Yes, anyone can call the API directly",
+       "Only with a mobile app"
+      ],
+      "dung": 1,
+      "vi": "The form helps the user. The server protects the data."
+     }
+    ],
+    "dichTu": {
+     "saved 10001 characters   [HTTP 200, 0.215045 s]": "lưu 10001 ký tự   [HTTP 200, 0.215045 s]",
+     "saved 40001 characters   [HTTP 200, 3.362979 s]": "lưu 40001 ký tự   [HTTP 200, 3.362979 s]"
+    }
+   }
+  },
+  "sb-5-2-exception-handler-spring": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trùng mã phòng mà trả 500 thì người gọi tưởng máy chủ hỏng và thử lại mãi. Một lớp duy nhất đổi mọi lỗi thành câu trả lời đúng mã, đúng lời, không lộ gì.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một lỗi, trước và sau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Lộ hết",
+         "mau": [
+          {
+           "v": "",
+           "t": "\"message\":\"PreparedStatementCallback; "
+          },
+          {
+           "v": "xa",
+           "t": "SQL [INSERT INTO labs(code, name) VALUES (?, ?) RETURNING id]"
+          },
+          {
+           "v": "",
+           "t": "; ERROR: duplicate key value violates unique constraint"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "SQL [INSERT INTO labs(code, name) VALUES (?, ?) RETURNING id]",
+           "nghia": "Tên bảng, tên cột, cả câu lệnh. Người lạ vừa được tặng bản đồ cơ sở dữ liệu."
+          }
+         ]
+        },
+        {
+         "ten": "Đúng",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "ok",
+           "t": "409"
+          },
+          {
+           "v": "",
+           "t": "\nContent-Type: "
+          },
+          {
+           "v": "ca",
+           "t": "application/problem+json"
+          },
+          {
+           "v": "",
+           "t": "\n{\"detail\":"
+          },
+          {
+           "v": "tu",
+           "t": "\"Mã lab đã tồn tại\""
+          },
+          {
+           "v": "",
+           "t": ",\"instance\":\"/labs\",\"status\":409"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "409",
+           "nghia": "Trùng dữ liệu, không phải máy chủ hỏng."
+          },
+          {
+           "v": "ca",
+           "t": "application/problem+json",
+           "nghia": "Khuôn lỗi chuẩn, thư viện nào cũng đọc được."
+          },
+          {
+           "v": "tu",
+           "t": "\"Mã lab đã tồn tại\"",
+           "nghia": "Câu nói cho người dùng."
+          }
+         ]
+        },
+        {
+         "ten": "Trong log",
+         "mau": [
+          {
+           "v": "",
+           "t": "GlobalErrors        : "
+          },
+          {
+           "v": "gv",
+           "t": "errorId=781404e3"
+          },
+          {
+           "v": "",
+           "t": " lỗi không lường trước"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "errorId=781404e3",
+           "nghia": "Khách chỉ thấy mã này. Bạn tìm mã trong log là ra toàn bộ stack trace."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lỗi không lường trước thì trả gì cho người gọi?",
+      "dapAn": [
+       "Cả stack trace",
+       "500, một câu chung và một mã để tra",
+       "200 kèm chữ lỗi"
+      ],
+      "dung": 1,
+      "vi": "Chi tiết nằm trong log, nơi chỉ bạn đọc được."
+     },
+     {
+      "hoi": "Đặt phòng trùng giờ nên là mã nào?",
+      "dapAn": [
+       "400",
+       "404",
+       "409"
+      ],
+      "dung": 2,
+      "vi": "Yêu cầu viết đúng, chỉ là xung đột với dữ liệu đang có."
+     },
+     {
+      "hoi": "Vì sao gom vào `@RestControllerAdvice`?",
+      "dapAn": [
+       "Chạy nhanh hơn",
+       "Mọi endpoint trả lỗi cùng một khuôn, sửa một chỗ",
+       "Bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "Không còn try/catch lặp lại trong từng controller."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A duplicate lab code that returns 500 makes callers think the server is broken, so they retry forever. One class turns every error into the right code, the right words, and leaks nothing.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The same error, before and after",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Leaking",
+         "mau": [
+          {
+           "v": "",
+           "t": "\"message\":\"PreparedStatementCallback; "
+          },
+          {
+           "v": "xa",
+           "t": "SQL [INSERT INTO labs(code, name) VALUES (?, ?) RETURNING id]"
+          },
+          {
+           "v": "",
+           "t": "; ERROR: duplicate key value violates unique constraint"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "SQL [INSERT INTO labs(code, name) VALUES (?, ?) RETURNING id]",
+           "nghia": "Table, columns and the whole statement. A stranger just got a map of your database."
+          }
+         ]
+        },
+        {
+         "ten": "Right",
+         "mau": [
+          {
+           "v": "",
+           "t": "HTTP/1.1 "
+          },
+          {
+           "v": "ok",
+           "t": "409"
+          },
+          {
+           "v": "",
+           "t": "\nContent-Type: "
+          },
+          {
+           "v": "ca",
+           "t": "application/problem+json"
+          },
+          {
+           "v": "",
+           "t": "\n{\"detail\":"
+          },
+          {
+           "v": "tu",
+           "t": "\"This lab code already exists\""
+          },
+          {
+           "v": "",
+           "t": ",\"instance\":\"/labs\",\"status\":409"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "409",
+           "nghia": "A conflict, not a broken server."
+          },
+          {
+           "v": "ca",
+           "t": "application/problem+json",
+           "nghia": "A standard error shape any client can read."
+          },
+          {
+           "v": "tu",
+           "t": "\"This lab code already exists\"",
+           "nghia": "The sentence for the user."
+          }
+         ]
+        },
+        {
+         "ten": "In the log",
+         "mau": [
+          {
+           "v": "",
+           "t": "GlobalErrors        : "
+          },
+          {
+           "v": "gv",
+           "t": "errorId=781404e3"
+          },
+          {
+           "v": "",
+           "t": " unexpected error"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "errorId=781404e3",
+           "nghia": "The caller only sees this id. Search the log for it and you get the full stack trace."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What do you return for an unexpected error?",
+      "dapAn": [
+       "The stack trace",
+       "500, a general sentence and an id to look up",
+       "200 with the word error"
+      ],
+      "dung": 1,
+      "vi": "The details stay in the log, where only you can read them."
+     },
+     {
+      "hoi": "Which code for a booking that overlaps another?",
+      "dapAn": [
+       "400",
+       "404",
+       "409"
+      ],
+      "dung": 2,
+      "vi": "The request is well formed. It conflicts with existing data."
+     },
+     {
+      "hoi": "Why put it in a `@RestControllerAdvice`?",
+      "dapAn": [
+       "It is faster",
+       "Every endpoint answers in the same shape and you fix one place",
+       "It is required"
+      ],
+      "dung": 1,
+      "vi": "No more repeated try/catch in each controller."
+     }
+    ],
+    "dichTu": {
+     "GlobalErrors        : errorId=781404e3 unexpected error": "GlobalErrors        : errorId=781404e3 lỗi không lường trước",
+     "{\"detail\":\"This lab code already exists\",\"instance\":\"/labs\",\"status\":409": "{\"detail\":\"Mã lab đã tồn tại\",\"instance\":\"/labs\",\"status\":409"
+    }
+   }
+  },
+  "sb-6-1-entity-repository": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn viết một interface rỗng và có ngay hàm lưu, tìm, xoá. Hibernate viết SQL thay bạn. Việc của bạn là biết nó đã viết gì.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc SQL mà Hibernate gửi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "save",
+         "mau": [
+          {
+           "v": "",
+           "t": "DEBUG SQL                          : "
+          },
+          {
+           "v": "tu",
+           "t": "insert into labs (capacity,code,name) values (?,?,?)"
+          },
+          {
+           "v": "",
+           "t": "\nTRACE bind                         : binding parameter ("
+          },
+          {
+           "v": "ca",
+           "t": "1:INTEGER"
+          },
+          {
+           "v": "",
+           "t": ") <- ["
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "insert into labs (capacity,code,name) values (?,?,?)",
+           "nghia": "Câu lệnh. Dấu hỏi là chỗ cho giá trị, nên không bị chèn mã."
+          },
+          {
+           "v": "ca",
+           "t": "1:INTEGER",
+           "nghia": "Giá trị thứ nhất và kiểu của nó."
+          },
+          {
+           "v": "gv",
+           "t": "30",
+           "nghia": "Dữ liệu thật. Chỉ bật dòng này trên máy bạn, đừng bật trên máy thật."
+          }
+         ]
+        },
+        {
+         "ten": "Gõ sai",
+         "mau": [
+          {
+           "v": "",
+           "t": "Cannot create query for method [LabRepository."
+          },
+          {
+           "v": "xa",
+           "t": "findByCodee"
+          },
+          {
+           "v": "",
+           "t": "(java.lang.String)]; No property "
+          },
+          {
+           "v": "xa",
+           "t": "'codee'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "findByCodee",
+           "nghia": "Tên hàm là câu truy vấn, nên gõ sai tên là sai truy vấn."
+          },
+          {
+           "v": "xa",
+           "t": "'codee'",
+           "nghia": "Bị bắt ngay lúc khởi động, không đợi tới khi có người dùng gọi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chọn kiểu id theo lượng ghi",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để chèn 10.000 dòng",
+       "moTa": "IDENTITY phải hỏi cơ sở dữ liệu sau từng dòng nên không gom lô được.",
+       "nhom": [
+        {
+         "ten": "IDENTITY",
+         "ghiChu": "từng dòng",
+         "so": 401
+        },
+        {
+         "ten": "SEQUENCE",
+         "ghiChu": "xin 50 id một lần",
+         "so": 152
+        },
+        {
+         "ten": "UUID v7",
+         "ghiChu": "tự sinh ở app",
+         "so": 223
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trên máy thật, `ddl-auto` nên để gì?",
+      "dapAn": [
+       "create",
+       "update",
+       "validate"
+      ],
+      "dung": 2,
+      "vi": "Để Flyway đổi cấu trúc, Hibernate chỉ kiểm lại."
+     },
+     {
+      "hoi": "Id nhảy từ 5 lên 52 sau khi khởi động lại. Có mất dữ liệu không?",
+      "dapAn": [
+       "Có",
+       "Không, đó là một khối id đã xin mà chưa dùng",
+       "Lỗi"
+      ],
+      "dung": 1,
+      "vi": "Đừng bao giờ dùng id để đếm."
+     },
+     {
+      "hoi": "`/students/1`, `/students/2`… ai cũng gọi được. Rủi ro là gì?",
+      "dapAn": [
+       "Chậm",
+       "Lấy hết danh sách sinh viên chỉ bằng cách đếm",
+       "Không có"
+      ],
+      "dung": 1,
+      "vi": "Kiểm quyền ở mỗi yêu cầu. Id khó đoán chỉ là lớp phụ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You write an empty interface and get save, find and delete for free. Hibernate writes the SQL. Your job is knowing what it wrote.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Read the SQL Hibernate sends",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "save",
+         "mau": [
+          {
+           "v": "",
+           "t": "DEBUG SQL                          : "
+          },
+          {
+           "v": "tu",
+           "t": "insert into labs (capacity,code,name) values (?,?,?)"
+          },
+          {
+           "v": "",
+           "t": "\nTRACE bind                         : binding parameter ("
+          },
+          {
+           "v": "ca",
+           "t": "1:INTEGER"
+          },
+          {
+           "v": "",
+           "t": ") <- ["
+          },
+          {
+           "v": "gv",
+           "t": "30"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "insert into labs (capacity,code,name) values (?,?,?)",
+           "nghia": "The statement. The question marks hold values, so nothing can be injected."
+          },
+          {
+           "v": "ca",
+           "t": "1:INTEGER",
+           "nghia": "The first value and its type."
+          },
+          {
+           "v": "gv",
+           "t": "30",
+           "nghia": "Real data. Switch this on locally, never in production."
+          }
+         ]
+        },
+        {
+         "ten": "A typo",
+         "mau": [
+          {
+           "v": "",
+           "t": "Cannot create query for method [LabRepository."
+          },
+          {
+           "v": "xa",
+           "t": "findByCodee"
+          },
+          {
+           "v": "",
+           "t": "(java.lang.String)]; No property "
+          },
+          {
+           "v": "xa",
+           "t": "'codee'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "findByCodee",
+           "nghia": "The method name is the query, so a typo breaks it."
+          },
+          {
+           "v": "xa",
+           "t": "'codee'",
+           "nghia": "Caught at startup, not when a user calls it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Pick the id by how much you write",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to insert 10,000 rows",
+       "moTa": "IDENTITY asks the database after every row, so it cannot batch.",
+       "nhom": [
+        {
+         "ten": "IDENTITY",
+         "ghiChu": "row by row",
+         "so": 401
+        },
+        {
+         "ten": "SEQUENCE",
+         "ghiChu": "50 ids at a time",
+         "so": 152
+        },
+        {
+         "ten": "UUID v7",
+         "ghiChu": "made in the app",
+         "so": 223
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What should `ddl-auto` be in production?",
+      "dapAn": [
+       "create",
+       "update",
+       "validate"
+      ],
+      "dung": 2,
+      "vi": "Let Flyway change the schema and Hibernate only check it."
+     },
+     {
+      "hoi": "Ids jump from 5 to 52 after a restart. Is data missing?",
+      "dapAn": [
+       "Yes",
+       "No, a block of ids was reserved and never used",
+       "It is a bug"
+      ],
+      "dung": 1,
+      "vi": "Never use ids to count."
+     },
+     {
+      "hoi": "Anyone can call `/students/1`, `/students/2` and so on. What is the risk?",
+      "dapAn": [
+       "It is slow",
+       "Someone collects every student just by counting",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "Check permission on every request. Hard-to-guess ids are only an extra layer."
+     }
+    ]
+   }
+  },
+  "sb-6-2-persistence-context": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn đổi một trường, không gọi `save`, mà cơ sở dữ liệu vẫn đổi. Lần khác gọi đủ thứ mà lại mất. Tất cả tuỳ vào việc đối tượng có đang được theo dõi hay không.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba trạng thái của một đối tượng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Trạng thái",
+         "mau": [
+          {
+           "v": "",
+           "t": "new Lab(...)        contains=false id=null   ⇒ "
+          },
+          {
+           "v": "nh",
+           "t": "TRANSIENT"
+          },
+          {
+           "v": "",
+           "t": "\nsau persist         contains=true id=1   ⇒ "
+          },
+          {
+           "v": "ok",
+           "t": "MANAGED"
+          },
+          {
+           "v": "",
+           "t": "\ngiao dịch đã đóng   contains=false            ⇒ "
+          },
+          {
+           "v": "xa",
+           "t": "DETACHED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "TRANSIENT",
+           "nghia": "Vừa tạo, Hibernate chưa biết tới."
+          },
+          {
+           "v": "ok",
+           "t": "MANAGED",
+           "nghia": "Đang được theo dõi. Đổi trường nào cũng tự thành câu UPDATE."
+          },
+          {
+           "v": "xa",
+           "t": "DETACHED",
+           "nghia": "Hết giao dịch thì hết theo dõi. Đổi lúc này không có tác dụng gì."
+          }
+         ]
+        },
+        {
+         "ten": "Chiếm tài khoản",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"email\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"hacker@evil.vn\""
+          },
+          {
+           "v": "",
+           "t": ",\"id\":"
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ",\"role\":\"ADMIN\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Kẻ gian gửi kèm id khi đăng ký. Có id thì `save` là sửa, không phải thêm."
+          },
+          {
+           "v": "xa",
+           "t": "\"hacker@evil.vn\"",
+           "nghia": "Email của tài khoản admin vừa bị thay."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong một giao dịch, tìm cùng một id hai lần thì có mấy câu SELECT?",
+      "dapAn": [
+       "Hai",
+       "Một",
+       "Không"
+      ],
+      "dung": 1,
+      "vi": "Lần sau lấy từ bộ nhớ của giao dịch đó."
+     },
+     {
+      "hoi": "Làm sao tránh bị ghi đè tài khoản như ở trên?",
+      "dapAn": [
+       "Giấu id",
+       "Nhận vào một DTO không có id và role",
+       "Đổi mật khẩu"
+      ],
+      "dung": 1,
+      "vi": "Trường không có trong DTO thì gửi lên cũng bị bỏ qua."
+     },
+     {
+      "hoi": "Đổi trường xong rồi `detach` ngay thì sao?",
+      "dapAn": [
+       "Vẫn lưu",
+       "Mất thay đổi, không báo gì",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Thay đổi chỉ được gửi đi lúc flush."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You change a field, never call `save`, and the database changes anyway. Another time you do everything and it is lost. It all depends on whether the object is being watched.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three states of an object",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "States",
+         "mau": [
+          {
+           "v": "",
+           "t": "new Lab(...)        contains=false id=null   ⇒ "
+          },
+          {
+           "v": "nh",
+           "t": "TRANSIENT"
+          },
+          {
+           "v": "",
+           "t": "\nafter persist       contains=true id=1   ⇒ "
+          },
+          {
+           "v": "ok",
+           "t": "MANAGED"
+          },
+          {
+           "v": "",
+           "t": "\ntransaction closed  contains=false            ⇒ "
+          },
+          {
+           "v": "xa",
+           "t": "DETACHED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "TRANSIENT",
+           "nghia": "Just created. Hibernate does not know it."
+          },
+          {
+           "v": "ok",
+           "t": "MANAGED",
+           "nghia": "Being watched. Any change becomes an UPDATE by itself."
+          },
+          {
+           "v": "xa",
+           "t": "DETACHED",
+           "nghia": "The transaction is over and so is the watching. Changes now do nothing."
+          }
+         ]
+        },
+        {
+         "ten": "Account takeover",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\"email\":"
+          },
+          {
+           "v": "xa",
+           "t": "\"hacker@evil.vn\""
+          },
+          {
+           "v": "",
+           "t": ",\"id\":"
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": ",\"role\":\"ADMIN\"}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "The attacker sent an id while signing up. With an id, `save` updates instead of inserting."
+          },
+          {
+           "v": "xa",
+           "t": "\"hacker@evil.vn\"",
+           "nghia": "The admin account now has the attacker's email."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "In one transaction you find the same id twice. How many SELECTs?",
+      "dapAn": [
+       "Two",
+       "One",
+       "None"
+      ],
+      "dung": 1,
+      "vi": "The second comes from that transaction's own memory."
+     },
+     {
+      "hoi": "How do you prevent the takeover above?",
+      "dapAn": [
+       "Hide the id",
+       "Accept a DTO without id or role",
+       "Change passwords"
+      ],
+      "dung": 1,
+      "vi": "Fields that are not in the DTO are ignored."
+     },
+     {
+      "hoi": "You change a field and `detach` right away. What happens?",
+      "dapAn": [
+       "It is saved",
+       "The change is lost without a word",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Changes are only sent at flush time."
+     }
+    ],
+    "dichTu": {
+     "after persist       contains=true id=1   ⇒ MANAGED": "sau persist         contains=true id=1   ⇒ MANAGED",
+     "transaction closed  contains=false            ⇒ DETACHED": "giao dịch đã đóng   contains=false            ⇒ DETACHED"
+    }
+   }
   }
  }
 }

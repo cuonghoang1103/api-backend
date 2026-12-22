@@ -29,6 +29,8 @@ import { MoTrenWeb } from '../../components/MoTrenWeb';
 // HAI thứ tiếng, bảng trơn (ảnh người dùng 08/11/2026). Nạp ở khung chung của
 // mọi trang web dựng lại để trang nào dùng `.rich-content` cũng có.
 import '../academy/noiDungBai';
+// Tám màu nghĩa của lệnh, log, mã: máy chủ gắn sẵn lớp `mau-*` vào thân bài (22/12/2026), thiếu tệp này thì mã trắng trơn.
+import '@/app/mau-lenh.css';
 import { Component, Suspense, lazy, useEffect, useMemo, useState,
   type ComponentType, type ReactNode } from 'react';
 import { Loader2 } from 'lucide-react';

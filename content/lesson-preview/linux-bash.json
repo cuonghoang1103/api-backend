@@ -1,0 +1,482 @@
+{
+ "khoa": "linux-bash",
+ "bai": {
+  "lnx-4-1-mo-hinh-quyen": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Quyền trên Linux chỉ có ba lớp người dùng, mỗi lớp ba quyền. Thứ làm nó rắc rối là `r`, `w`, `x` trên thư mục mang nghĩa khác hẳn trên tệp, và gần như không ai được dạy điều đó.",
+    "moXe": {
+     "nhan": "Đọc quyền",
+     "tieuDe": "Đọc mười ký tự",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Một tệp",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "-"
+          },
+          {
+           "v": "ok",
+           "t": "rwx"
+          },
+          {
+           "v": "gv",
+           "t": "r-x"
+          },
+          {
+           "v": "nh",
+           "t": "r--"
+          },
+          {
+           "v": "",
+           "t": "  1 "
+          },
+          {
+           "v": "ai",
+           "t": "deploy"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "tu",
+           "t": "developers"
+          },
+          {
+           "v": "",
+           "t": "  2048 Aug 22 10:14 deploy.sh"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "rwx",
+           "nghia": "Chủ sở hữu, ở đây là deploy: đọc, ghi, chạy đủ cả ba."
+          },
+          {
+           "v": "gv",
+           "t": "r-x",
+           "nghia": "Thành viên nhóm developers: đọc và chạy, không ghi."
+          },
+          {
+           "v": "nh",
+           "t": "r--",
+           "nghia": "Mọi người còn lại: chỉ đọc."
+          },
+          {
+           "v": "ai",
+           "t": "deploy",
+           "nghia": "Chủ sở hữu."
+          },
+          {
+           "v": "tu",
+           "t": "developers",
+           "nghia": "Nhóm."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "ok",
+           "t": "chủ"
+          },
+          {
+           "v": "gv",
+           "t": "nhóm"
+          },
+          {
+           "v": "nh",
+           "t": "người khác"
+          }
+         ]
+        },
+        {
+         "ten": "Một thư mục",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "d"
+          },
+          {
+           "v": "xa",
+           "t": "--x------"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "d",
+           "nghia": "Đây là thư mục."
+          },
+          {
+           "v": "xa",
+           "t": "--x------",
+           "nghia": "Vào được, không liệt kê được. Biết sẵn tên tệp thì vẫn đọc được nó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Nhân quyết định thế nào",
+     "gioiThieu": "Người dùng `an` làm chủ tệp `note.txt` mang quyền `r--rwxrwx`, rồi thử ghi vào.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "an",
+         "ten": "an",
+         "phu": "chủ tệp"
+        },
+        {
+         "id": "nhan",
+         "ten": "Nhân Linux",
+         "phu": "kernel"
+        },
+        {
+         "id": "tep",
+         "ten": "note.txt",
+         "phu": "r--rwxrwx",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "an",
+         "den": "nhan",
+         "nhan": "ghi thêm",
+         "dong": "echo more >> note.txt"
+        },
+        {
+         "tu": "nhan",
+         "den": "tep",
+         "nhan": "EUID = 0?",
+         "dong": "EUID = 0?"
+        },
+        {
+         "tu": "nhan",
+         "den": "tep",
+         "nhan": "là chủ?",
+         "dong": "EUID = UID chủ file?"
+        },
+        {
+         "tu": "nhan",
+         "den": "an",
+         "nhan": "từ chối",
+         "ketQua": "hong",
+         "dong": "bash: note.txt: Permission denied",
+         "nhanManh": true
+        }
+       ],
+       "trong": "Bấm Chạy để xem từng câu nhân tự hỏi.",
+       "ketLuan": "Là chủ thì chỉ bộ ba của chủ được xét, rồi dừng. Hai bộ kia rộng tới đâu cũng không cộng dồn vào."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thử trên máy bạn",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "echo hi > note.txt && chmod 477 note.txt",
+       "ketQua": [
+        []
+       ],
+       "tinh": true,
+       "nhan": "Tự làm mình mất quyền ghi",
+       "giaiThich": "Chủ tệp giờ chỉ còn `r--`, dù nhóm và người khác có đủ."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "rm notes.txt",
+       "ketQua": [
+        [
+         "rm: remove write-protected regular file 'notes.txt'? y"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Tệp chỉ đọc vẫn xoá được",
+       "giaiThich": "Xoá cần `w` trên thư mục chứa nó, không phải trên tệp."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn `cd` vào một thư mục thì cần quyền nào trên nó?",
+      "dapAn": [
+       "r",
+       "w",
+       "x"
+      ],
+      "dung": 2,
+      "vi": "`x` trên thư mục là đi xuyên qua. `r` chỉ để liệt kê tên."
+     },
+     {
+      "hoi": "Tệp chỉ đọc, của root, nằm trong thư mục của bạn. Bạn xoá được không?",
+      "dapAn": [
+       "Không, vì tệp của root",
+       "Được, vì xoá là quyền trên thư mục",
+       "Chỉ khi có sudo"
+      ],
+      "dung": 1,
+      "vi": "Xoá tệp là sửa danh sách tên trong thư mục."
+     },
+     {
+      "hoi": "Bạn là chủ tệp mang `r--rwxrwx`. Ghi được không?",
+      "dapAn": [
+       "Được, vì nhóm có w",
+       "Không, chỉ bộ ba của chủ được xét",
+       "Được, vì mọi người đều có w"
+      ],
+      "dung": 1,
+      "vi": "Quyền không cộng dồn, và lớp rộng rãi nhất không thắng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Linux permissions have just three classes of user with three rights each. What makes them tricky is that `r`, `w` and `x` mean something quite different on a directory than on a file, and almost nobody gets taught that.",
+    "moXe": {
+     "nhan": "Read permissions",
+     "tieuDe": "Reading ten characters",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "A file",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "-"
+          },
+          {
+           "v": "ok",
+           "t": "rwx"
+          },
+          {
+           "v": "gv",
+           "t": "r-x"
+          },
+          {
+           "v": "nh",
+           "t": "r--"
+          },
+          {
+           "v": "",
+           "t": "  1 "
+          },
+          {
+           "v": "ai",
+           "t": "deploy"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "tu",
+           "t": "developers"
+          },
+          {
+           "v": "",
+           "t": "  2048 Aug 22 10:14 deploy.sh"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "rwx",
+           "nghia": "The owner, here deploy: may read, write and execute."
+          },
+          {
+           "v": "gv",
+           "t": "r-x",
+           "nghia": "Members of the developers group: may read and execute, not write."
+          },
+          {
+           "v": "nh",
+           "t": "r--",
+           "nghia": "Everybody else: read only."
+          },
+          {
+           "v": "ai",
+           "t": "deploy",
+           "nghia": "The owner."
+          },
+          {
+           "v": "tu",
+           "t": "developers",
+           "nghia": "The group."
+          }
+         ],
+         "chuGiai": [
+          {
+           "v": "ok",
+           "t": "owner"
+          },
+          {
+           "v": "gv",
+           "t": "group"
+          },
+          {
+           "v": "nh",
+           "t": "others"
+          }
+         ]
+        },
+        {
+         "ten": "A directory",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "d"
+          },
+          {
+           "v": "xa",
+           "t": "--x------"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "d",
+           "nghia": "This is a directory."
+          },
+          {
+           "v": "xa",
+           "t": "--x------",
+           "nghia": "You can go in but not list it. If you already know a file's name, you can still read it."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "How the kernel decides",
+     "gioiThieu": "The user `an` owns the file `note.txt` with the permissions `r--rwxrwx`, and tries to write to it.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "an",
+         "ten": "an",
+         "phu": "owns the file"
+        },
+        {
+         "id": "nhan",
+         "ten": "Linux kernel",
+         "phu": "kernel"
+        },
+        {
+         "id": "tep",
+         "ten": "note.txt",
+         "phu": "r--rwxrwx",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "an",
+         "den": "nhan",
+         "nhan": "append",
+         "dong": "echo more >> note.txt"
+        },
+        {
+         "tu": "nhan",
+         "den": "tep",
+         "nhan": "EUID = 0?",
+         "dong": "EUID = 0?"
+        },
+        {
+         "tu": "nhan",
+         "den": "tep",
+         "nhan": "the owner?",
+         "dong": "EUID = the file's owner UID?"
+        },
+        {
+         "tu": "nhan",
+         "den": "an",
+         "nhan": "denied",
+         "ketQua": "hong",
+         "dong": "bash: note.txt: Permission denied",
+         "nhanManh": true
+        }
+       ],
+       "trong": "Press Run to see each question the kernel asks itself.",
+       "ketLuan": "If you are the owner, only the owner's triplet counts, and the check stops there. However generous the other two are, they are never added."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Try it on your machine",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "echo hi > note.txt && chmod 477 note.txt",
+       "ketQua": [
+        []
+       ],
+       "tinh": true,
+       "nhan": "Locking yourself out of your own file",
+       "giaiThich": "The owner is left with `r--`, even though group and others have everything."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "rm notes.txt",
+       "ketQua": [
+        [
+         "rm: remove write-protected regular file 'notes.txt'? y"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "A read-only file can still be deleted",
+       "giaiThich": "Deleting needs `w` on the directory that holds the file, not on the file itself."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which right on a directory do you need to `cd` into it?",
+      "dapAn": [
+       "r",
+       "w",
+       "x"
+      ],
+      "dung": 2,
+      "vi": "On a directory, `x` means passing through. `r` only lets you list the names."
+     },
+     {
+      "hoi": "A read-only file owned by root sits in your directory. Can you delete it?",
+      "dapAn": [
+       "No, it belongs to root",
+       "Yes, deleting is a right on the directory",
+       "Only with sudo"
+      ],
+      "dung": 1,
+      "vi": "Deleting a file means editing the list of names in its directory."
+     },
+     {
+      "hoi": "You own a file with `r--rwxrwx`. Can you write to it?",
+      "dapAn": [
+       "Yes, the group has w",
+       "No, only the owner's triplet is checked",
+       "Yes, everybody has w"
+      ],
+      "dung": 1,
+      "vi": "Rights are not added up, and the most generous class does not win."
+     }
+    ]
+   }
+  }
+ }
+}

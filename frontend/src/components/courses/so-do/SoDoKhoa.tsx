@@ -22,6 +22,7 @@ import {
 } from 'lucide-react';
 import { createPortal } from 'react-dom';
 import { coursesApi } from '@/lib/api';
+import BangGiaoTrinh from '@/components/courses/giao-trinh/BangGiaoTrinh';
 import {
   dungRoadmap, NHAN_LOAI_NUT, thoiLuongChu, type ChangRoadmap, type ChuongVao, type LoaiNut, type MetaRoadmap,
   type NutRoadmap, type TrangThai,
@@ -54,7 +55,7 @@ const RONG = 1160; // bề ngang canvas (px, chưa thu phóng)
 const T = {
   vi: {
     tieuDe: 'Lộ trình khoá học', phu: 'Sơ đồ tổng quan — bấm một ô để xem học gì, cần biết gì trước và vào học ngay',
-    chang: 'chương', bai: 'bài', xong: 'đã học', coMoTa: 'có mô tả chi tiết', thuGon: 'Thu gọn', moRong: 'Mở sơ đồ',
+    chang: 'chương', bai: 'bài', xong: 'đã học', coMoTa: 'có mô tả chi tiết', thuGon: 'Thu gọn', moRong: 'Mở sơ đồ', moRongBang: 'Mở rộng',
     batDau: 'Bắt đầu', ketThuc: 'Hoàn thành khoá', canTruoc: 'Cần biết trước khi học', hocXong: 'Học xong khoá này',
     lyThuyet: 'Bài học', thucHanh: 'Thực hành & kiểm tra', vuaKhung: 'Vừa khung', toanMan: 'Toàn màn hình', thoat: 'Thu nhỏ',
     hoc: 'Học gì', canBiet: 'Cần biết trước', lamDuoc: 'Học xong làm được gì', ketHop: 'Kết hợp với', vaoHoc: 'Vào học',
@@ -65,7 +66,7 @@ const T = {
   },
   en: {
     tieuDe: 'Course roadmap', phu: 'The whole course at a glance — click a box to see what it covers, what you need first, and jump in',
-    chang: 'chapters', bai: 'lessons', xong: 'done', coMoTa: 'with detailed notes', thuGon: 'Collapse', moRong: 'Open roadmap',
+    chang: 'chapters', bai: 'lessons', xong: 'done', coMoTa: 'with detailed notes', thuGon: 'Collapse', moRong: 'Open roadmap', moRongBang: 'Expand',
     batDau: 'Start', ketThuc: 'Course complete', canTruoc: 'Before you start', hocXong: 'After this course',
     lyThuyet: 'Lessons', thucHanh: 'Practice & checks', vuaKhung: 'Fit', toanMan: 'Full screen', thoat: 'Exit full screen',
     hoc: 'What you learn', canBiet: 'Know first', lamDuoc: 'You will be able to', ketHop: 'Pairs well with', vaoHoc: 'Start lesson',
@@ -388,8 +389,8 @@ function SoDoDienThoai({ chang, lang, chonId, onChon, toanMan }: { toanMan: bool
   );
 }
 
-function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
-  n: NutRoadmap; c: ChangRoadmap | undefined; lang: Lang; tatCa: NutRoadmap[]; onChon: (n: NutRoadmap) => void;
+function NganChiTiet({ slugKhoa, n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
+  slugKhoa: string; n: NutRoadmap; c: ChangRoadmap | undefined; lang: Lang; tatCa: NutRoadmap[]; onChon: (n: NutRoadmap) => void;
   onDong: () => void; onVaoHoc: (id: number) => void; nhanVao?: string;
 }) {
   const s = T[lang];
@@ -399,7 +400,11 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
   const truoc = tatCa[n.thuTu - 1];
   const sau = tatCa[n.thuTu + 1];
   const hopRef = useRef<HTMLDivElement>(null);
-  useEffect(() => { hopRef.current?.focus(); }, [n.id]);
+  const thanRef = useRef<HTMLDivElement>(null);
+  // Trang giáo trình của bài: bảng 440 px, bấm "Mở rộng" thành 860 px (ruột tự đổi bố cục).
+  const [rong, setRong] = useState(false);
+  const [coGiaoTrinh, setCoGiaoTrinh] = useState(false);
+  useEffect(() => { hopRef.current?.focus(); thanRef.current?.scrollTo({ top: 0 }); }, [n.id]);
   useEffect(() => {
     const f = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onDong();
@@ -437,7 +442,7 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
     <>
       <button type="button" aria-label={s.dong} onClick={onDong} className="fixed inset-0 z-[94] cursor-default bg-black/40 sm:bg-black/25" />
       <aside ref={hopRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label={n.ten}
-        className="fixed inset-x-0 bottom-0 z-[95] flex max-h-[86vh] flex-col overflow-hidden rounded-t-3xl border shadow-2xl outline-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:w-[440px] sm:rounded-none sm:rounded-l-3xl"
+        className={`fixed inset-x-0 bottom-0 z-[95] flex max-h-[86vh] flex-col overflow-hidden rounded-t-3xl border shadow-2xl outline-none sm:inset-y-0 sm:left-auto sm:right-0 sm:max-h-none sm:rounded-none sm:rounded-l-3xl ${rong ? 'sm:w-[min(900px,100vw)]' : 'sm:w-[440px]'}`}
         style={{ background: 'var(--bg-primary)', borderColor: 'var(--border-color)' }}>
         <div className="shrink-0 border-b px-5 pb-4 pt-4" style={{ borderColor: 'var(--border-color)', background: `var(--sd-ngan-dau, linear-gradient(180deg, color-mix(in srgb, ${mau} 14%, var(--bg-card)), var(--bg-card)))` }}>
           <div className="mx-auto mb-2 h-1 w-10 rounded-full sm:hidden" style={{ background: 'var(--border-color)' }} />
@@ -449,6 +454,11 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
                 {n.so && <span className="mr-1.5 tabular-nums" style={{ color: mauLoai }}>{n.so}</span>}{n.ten}
               </h3>
             </div>
+            {coGiaoTrinh && (
+              <button type="button" onClick={() => setRong((v) => !v)} aria-pressed={rong} className="hidden min-h-9 items-center gap-1.5 rounded-xl border px-2.5 text-xs font-semibold transition hover:opacity-80 sm:inline-flex" style={{ borderColor: 'var(--border-color)', color: 'var(--text-secondary)' }}>
+                {rong ? <Minimize2 className="h-3.5 w-3.5" aria-hidden /> : <Maximize2 className="h-3.5 w-3.5" aria-hidden />} {rong ? s.thuGon : s.moRongBang}
+              </button>
+            )}
             <button type="button" onClick={onDong} aria-label={s.dong} className="rounded-xl p-1.5 transition hover:opacity-70" style={{ color: 'var(--text-secondary)' }}><X className="h-5 w-5" /></button>
           </div>
           <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[length:var(--sd-fs-nho,11px)] font-semibold">
@@ -460,7 +470,8 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
             {n.hocThu && <span className="rounded-full px-2 py-0.5" style={{ background: 'var(--sd-hoc-thu-nen, #22c55e22)', color: 'var(--sd-xong, #16a34a)' }}>{s.hocThu}</span>}
           </div>
         </div>
-        <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4 thin-scroll">
+        <div ref={thanRef} className="flex-1 overflow-y-auto px-5 pb-4 thin-scroll" style={{ ['--gt-nen' as string]: 'var(--bg-primary)' }}>
+          <BangGiaoTrinh khoa={slugKhoa} bai={n.id} ngon={lang} onCo={setCoGiaoTrinh} duPhong={<div className="space-y-3 pt-4">
           {!n.coMoTa && (
             <p className="flex items-start gap-2 rounded-xl px-3 py-2 text-xs" style={{ background: 'var(--bg-surface)', color: 'var(--text-secondary)' }}>
               <Sparkles className="mt-0.5 h-3.5 w-3.5 shrink-0" /> {s.dangSoan}
@@ -481,6 +492,7 @@ function NganChiTiet({ n, c, lang, tatCa, onChon, onDong, onVaoHoc, nhanVao }: {
               ))}
             </>
           ) : undefined)}
+          </div>} />
         </div>
         <div className="flex shrink-0 items-center gap-2 border-t px-5 py-3" style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)' }}>
           <button type="button" disabled={!truoc} onClick={() => truoc && onChon(truoc)} aria-label={s.truoc}
@@ -537,7 +549,7 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
   useEffect(() => {
     if (!mo || daTai) return;
     let song = true;
-    coursesApi.getCourseRoadmap(slug)
+    coursesApi.getCourseRoadmap(slug, lang)
       .then((r) => { if (song) setMeta((r.data?.data as MetaRoadmap | null) ?? null); })
       .catch(() => { /* không có mô tả ⇒ sơ đồ vẫn vẽ từ chương/bài */ })
       .finally(() => { if (song) setDaTai(true); });
@@ -577,7 +589,7 @@ export default function SoDoKhoa({ slug, sections, xong, hienTai, onVaoHoc, lang
   // Ngăn chi tiết + chế độ toàn màn hình đi qua PORTAL ra <body>: trang giới thiệu bọc nội dung trong `relative z-10`
   // (một stacking context) ⇒ `fixed` bên trong bị kẹt DƯỚI thanh điều hướng (z-40) dù z-index cao hơn (đo 28/11).
   const ngan = chon && typeof document !== 'undefined' ? createPortal(
-    <NganChiTiet n={chon} c={chuongChon} lang={lang} tatCa={tatCa} onChon={onChon} onDong={onDong} nhanVao={typeof nhanVao === 'function' ? nhanVao(chon.id) : nhanVao}
+    <NganChiTiet slugKhoa={slug} n={chon} c={chuongChon} lang={lang} tatCa={tatCa} onChon={onChon} onDong={onDong} nhanVao={typeof nhanVao === 'function' ? nhanVao(chon.id) : nhanVao}
       onVaoHoc={(id) => { setChonId(null); thoatToanMan(); onVaoHoc(id); }} />,
     document.body,
   ) : null;

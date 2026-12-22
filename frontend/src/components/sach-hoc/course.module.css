@@ -2404,8 +2404,18 @@
 }
 @container thanhkhoa (max-width: 480px) {
   .barTitle { display: none; } /* tên khoá đã có ở đầu trang */
-  .phongCachNut, .doiNgonNgu { flex: 1 0 auto; }
-  .barInner { column-gap: 6px; }
+  /* Điện thoại: MỘT hàng vuốt ngang, "Ngôn ngữ" đứng đầu rồi tới mục lục; nút gia sư ghim mép phải, dải mờ bên trái nó cho biết còn nút. */
+  .barInner { flex-wrap: nowrap; column-gap: 6px; padding-right: 10px !important; overflow-x: auto; scroll-padding-right: 96px; scrollbar-width: none; }
+  .barInner::-webkit-scrollbar { display: none; }
+  .barInner::before { display: none; }
+  .barInner > .iconBtn:not(.phongCachNut, .doiNgonNgu) { flex: none !important; min-width: 44px; }
+  .tocBtn { order: -4; }
+  .phongCachNut { order: 1; }
+  .rateGroup { order: 2; }
+  .barInner > .tutorBtn { position: sticky; right: 10px; z-index: 1; order: 3; flex: none !important; margin-left: 28px; min-width: 50px; justify-content: center; border-radius: 10px; }
+  .barInner > .tutorBtn::before, .barInner > .tutorBtn::after { content: ''; position: absolute; top: 0; bottom: 0; pointer-events: none; }
+  .barInner > .tutorBtn::before { right: 100%; width: 34px; background: linear-gradient(90deg, transparent, var(--lh-bg) 85%); }
+  .barInner > .tutorBtn::after { left: 100%; width: 10px; background: var(--lh-bg); }
 }
 /* Nút "Phong cách học": luôn có chữ và viền để không ai phải đi tìm. */
 .iconBtn:is(.phongCachNut, .doiNgonNgu) { min-height: 36px; padding: 0 12px; border: 1px solid var(--lh-accent); color: var(--lh-accent); font-weight: 650; }

@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Web (/language) — ban đêm người mới thấy ba tiệm tối om như đóng cửa, robot đè lời gấu ở điện thoại (PHODEM2312)
+- **Triệu chứng:** khách chưa học mở trang buổi tối: cả ba tiệm gần như đen, nút "Vào học" chìm vào nền. Ở 390px nút robot CuongMini nằm đè lên chữ trong bong bóng của gấu.
+- **Nguyên nhân:** `pho.module.css` chỉ bật lớp đèn khi có thẻ đến hạn, mà người mới thì không bao giờ có. Bong bóng gấu kéo tới sát mép phải, đúng cột của nút robot.
+- **Cách sửa:** ban đêm tiệm nào cũng lên đèn mức vừa; đang học hoặc có thẻ đến hạn thì sáng rực, có thêm chi tiết động. Nút Vào học ban đêm nền sáng, viền vàng. Lòng đường chừa 74px bên phải ở điện thoại.
+- **Ảnh hưởng:** mọi khách và người mới mở trang buổi tối, từ khi có con phố.
+- **Bài học:** xem thử trang phải có đủ ca "người mới, chưa có dữ liệu" × "ban đêm"; dữ liệu mẫu lúc nào cũng đẹp hơn người thật.
+
 ### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
 - **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.
 - **Nguyên nhân:** dưới 820px `.side` (`nhan-xet-tuan/nhanXet.module.css`) chuyển sang hàng ngang để vuốt các tuần, nhưng nút, ô chọn và đoạn ghi chú cũng là con trực tiếp của nó.

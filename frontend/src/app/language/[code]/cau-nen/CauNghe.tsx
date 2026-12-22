@@ -14,18 +14,20 @@ import { useMicro } from '@/components/sach-hoc/useMicro';
 import { useLangUser } from '@/components/language/primitives';
 import { Chu } from './Chu';
 import s from './caunen.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chuGiaoDien';
 
 export const GIONG: Voice = 'us-nu';
 
 type Tu = { tu: string; diem: number; loi: string };
 type KetQua = { diem: { chinhXac: number; troiChay: number; dayDu: number; tong: number }; ngheRa: string; tu: Tu[] };
-const LOI: Record<string, string> = {
-  chua_co_khoa: 'Máy chấm phát âm chưa được bật trên máy chủ.',
-  het_luot_ngay: 'Hôm nay bạn đã chấm hết lượt — mai luyện tiếp nhé.',
-  het_luot_thang: 'Máy chấm phát âm đã hết lượt của tháng này.',
-  khong_nghe_thay: 'Chưa nghe rõ — đọc to, gần micro hơn và đọc đúng câu mẫu.',
-  loi_may_cham: 'Máy chấm đang trục trặc, thử lại sau ít phút.',
-};
+const LOI = (lg: Lg): Record<string, string> => ({
+  chua_co_khoa: CHU[lg].eChuaBat,
+  het_luot_ngay: CHU[lg].eHetNgay,
+  het_luot_thang: CHU[lg].eHetThang,
+  khong_nghe_thay: CHU[lg].eKhongNghe,
+  loi_may_cham: CHU[lg].eLoi,
+});
 const mauDiem = (d: number) => (d >= 80 ? s.paG : d >= 60 ? s.paW : s.paB);
 const mauTu = (d: number) => (d >= 80 ? s.paWordG : d >= 60 ? s.paWordW : s.paWordB);
 
@@ -36,6 +38,7 @@ export function doc(text: string, cham = false, onEnd?: () => void, voice: Voice
 
 /** Bảng "Nói theo": ghi âm ⇒ chấm ⇒ tô màu từng từ. Gọi `onDiem` khi có điểm (để cộng XP / đánh dấu đã nhắc). */
 export function NoiTheo({ text, onDiem }: { text: string; onDiem?: (d: number) => void }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const { isAuthenticated } = useLangUser();
   const [busy, setBusy] = useState(false);
   const [kq, setKq] = useState<KetQua | null>(null);
@@ -53,51 +56,51 @@ export function NoiTheo({ text, onDiem }: { text: string; onDiem?: (d: number) =
       fd.append('giong', 'us');
       const r = await api.post('/ielts/ai/cham-phat-am', fd, { headers: { 'Content-Type': 'multipart/form-data' }, ...AI_TIMEOUT });
       const d = r.data?.data as { ketQua: KetQua | null; lyDo?: string };
-      if (d?.ketQua) { setKq(d.ketQua); onDiem?.(d.ketQua.diem.tong); } else setErr(LOI[d?.lyDo ?? ''] ?? 'Chưa chấm được, thử lại nhé.');
+      if (d?.ketQua) { setKq(d.ketQua); onDiem?.(d.ketQua.diem.tong); } else setErr(LOI(lg)[d?.lyDo ?? ''] ?? tx.chuaCham);
     } catch (e) {
       const m = (e as { response?: { status?: number; data?: { message?: string } } })?.response;
-      setErr(m?.status === 401 ? 'Đăng nhập để được chấm phát âm.' : m?.data?.message || 'Không gửi được bản ghi. Thử lại nhé.');
+      setErr(m?.status === 401 ? tx.dangNhapPa : m?.data?.message || tx.loiGuiGhi);
     } finally { setBusy(false); }
   };
   const mic = useMicro({
     toiDaMs: 15_000,
     tuDung: { imMs: 1200 },
     onXong: (blob, { coTieng }) => {
-      if (!coTieng) { setErr('Mình chưa nghe thấy bạn nói. Bấm "Nói theo" rồi đọc to câu nhé.'); return; }
+      if (!coTieng) { setErr(tx.chuaNghe); return; }
       setUrl(URL.createObjectURL(blob));
       void cham(blob);
     },
   });
 
-  if (!isAuthenticated) return <div className={s.pa}>🔒 Đăng nhập để ghi âm và được chấm phát âm từng từ.</div>;
+  if (!isAuthenticated) return <div className={s.pa}>{tx.khachGhi}</div>;
   const that = (kq?.tu ?? []).filter((w) => w.loi !== 'Insertion');
   const yeu = [...that].sort((a, b) => a.diem - b.diem)[0];
   return (
     <div className={s.pa}>
       <div className={s.paTop}>
         {mic.trangThai === 'ghi' ? (
-          <button type="button" className={`${s.chipBtn} ${s.chipRec}`} onClick={mic.dung}><Square size={13} /> Xong</button>
+          <button type="button" className={`${s.chipBtn} ${s.chipRec}`} onClick={mic.dung}><Square size={13} />{' '}{tx.xong}</button>
         ) : (
           <button type="button" className={s.chipBtn} disabled={busy || mic.trangThai === 'mo'} onClick={() => { setKq(null); setErr(''); setUrl(null); void mic.batDau(); }}>
-            <Mic size={14} /> {mic.trangThai === 'mo' ? 'Đang mở micro…' : busy ? 'Đang chấm…' : kq ? 'Nói lại' : 'Bắt đầu nói'}
+            <Mic size={14} /> {mic.trangThai === 'mo' ? tx.moMic : busy ? tx.dangCham : kq ? tx.noiLai : tx.batDauNoi}
           </button>
         )}
-        {mic.trangThai === 'ghi' && <span className={s.muted}>Đang nghe… nói xong tự dừng <span className={s.meter}><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span></span>}
+        {mic.trangThai === 'ghi' && <span className={s.muted}>{tx.dangNghe}{' '}<span className={s.meter}><i style={{ width: `${Math.round(mic.muc * 100)}%` }} /></span></span>}
         {kq && <span className={`${s.paScore} ${mauDiem(kq.diem.tong)}`}>{kq.diem.tong}</span>}
-        {kq && <span className={s.muted}>Chính xác {kq.diem.chinhXac} · Trôi chảy {kq.diem.troiChay} · Đủ từ {kq.diem.dayDu}</span>}
+        {kq && <span className={s.muted}>{tx.diemPa(kq.diem.chinhXac, kq.diem.troiChay, kq.diem.dayDu)}</span>}
       </div>
       {(err || mic.loi) && <div className={s.loi} style={{ color: 'var(--lh-bad)' }}>{err || mic.loi}</div>}
       {kq && (
         <>
           <div className={s.paWords}>
             {kq.tu.map((w, i) => (
-              <span key={i} className={`${s.paWord} ${w.loi === 'Omission' ? s.paWordB : mauTu(w.diem)}`} title={w.loi === 'Omission' ? 'Đọc thiếu' : `${w.diem} điểm`}>
-                {w.tu}{w.loi === 'Omission' ? ' (thiếu)' : ''}
+              <span key={i} className={`${s.paWord} ${w.loi === 'Omission' ? s.paWordB : mauTu(w.diem)}`} title={w.loi === 'Omission' ? tx.docThieu : tx.diem(w.diem)}>
+                {w.tu}{w.loi === 'Omission' ? tx.thieuSau : ''}
               </span>
             ))}
           </div>
-          {yeu && yeu.diem < 75 && <div className={s.loi}>Từ cần sửa nhất: <b>{yeu.tu}</b> ({yeu.diem} điểm) — bấm 🐢 nghe chậm, để ý âm cuối của từ (người Việt hay nuốt âm cuối), rồi nói lại.</div>}
-          {kq.ngheRa && <div className={s.muted}>Máy nghe ra: “{kq.ngheRa}”</div>}
+          {yeu && yeu.diem < 75 && <div className={s.loi}>{tx.tuCanSua}{' '}<b>{yeu.tu}</b>{' '}{tx.tuCanSuaMo(yeu.diem)}</div>}
+          {kq.ngheRa && <div className={s.muted}>{tx.mayNghe(kq.ngheRa)}</div>}
           {url && <audio src={url} controls style={{ marginTop: 8, width: '100%', maxWidth: 360 }} />}
         </>
       )}
@@ -112,19 +115,20 @@ export function CauNghe({ en, vi, phu, voice, an, onNghe, onDiem, them }: {
   an?: boolean;
   onNghe?: () => void; onDiem?: (d: number) => void; them?: ReactNode;
 }) {
+  const tx = CHU[useTranslation().locale];
   const [on, setOn] = useState(false);
   const [noi, setNoi] = useState(false);
   const nghe = (cham = false) => { doc(en, cham, () => setOn(false), voice ?? GIONG); setOn(true); onNghe?.(); };
   return (
     <div className={`${s.cau} ${on ? s.cauOn : ''}`}>
-      <button type="button" className={`${s.cauNut} ${on ? s.cauNutOn : ''}`} aria-label={`Nghe: ${en}`} onClick={() => nghe()}><Volume2 size={17} /></button>
+      <button type="button" className={`${s.cauNut} ${on ? s.cauNutOn : ''}`} aria-label={tx.ngheCau(en)} onClick={() => nghe()}><Volume2 size={17} /></button>
       <div className={s.cauBody}>
         <button type="button" className={s.cauEn} onClick={() => nghe()} style={an ? { filter: 'blur(7px)' } : undefined}>{en}</button>
         {vi && <div className={s.cauVi}><Chu text={vi} /></div>}
         {phu && <div className={s.cauMeta}>{phu}</div>}
         <div className={s.cauTools}>
-          <button type="button" className={s.chipBtn} onClick={() => nghe(true)}><Snail size={14} /> Chậm</button>
-          <button type="button" className={s.chipBtn} onClick={() => setNoi((x) => !x)}><Mic size={14} /> Nói theo</button>
+          <button type="button" className={s.chipBtn} onClick={() => nghe(true)}><Snail size={14} />{' '}{tx.cham}</button>
+          <button type="button" className={s.chipBtn} onClick={() => setNoi((x) => !x)}><Mic size={14} />{' '}{tx.noiTheo}</button>
           {them}
         </div>
         {noi && <NoiTheo text={en} onDiem={onDiem} />}

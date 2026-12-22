@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Backend — nhiều nơi kiểm IP của link rồi để `fetch` hỏi DNS lần nữa (REBIND2312)
+- **Triệu chứng:** người soát nêu; thử bằng DNS giả: tên miền trả IP công khai lúc kiểm, 127.0.0.1 lúc nối là vào được mạng nội bộ. Dính `doc_web`, webhook, Resources, Hub, bìa nhạc. GitLab tự host chỉ xét TÊN, không xét IP, nên tên miền trỏ thẳng vào trong cũng lọt.
+- **Nguyên nhân:** kiểm và nối là hai lần hỏi DNS. Ngoài ra link bài hát của tài khoản bất kỳ (`/music/tracks/remote`) được đưa nguyên cho ffmpeg của robot và yt-dlp; ffmpeg làm ảnh bìa video nhận cả danh sách phát m3u8 đội lốt .mp4.
+- **Cách sửa:** `linkNgoai/ghimIp.ts` nhận thêm POST, HEAD, trần thân; mọi nơi trên nối đúng IP vừa kiểm. YouTube dựng lại link từ mã video, link nhạc lạ tải có rào về tệp tạm, ffmpeg chỉ nhận định dạng video thật. Ba danh sách dải IP gom về `utils/diaChiMang.ts`.
+- **Ảnh hưởng:** chưa thấy ai khai thác. Test: `linkNgoai/moiNoiTai.test.ts`.
+- **Bài học:** URL người dùng đưa vào thì gọi `taiCongKhai` hoặc `ipCongKhai` + `goiMotChang`, không `fetch` thẳng. Chương trình con (ffmpeg, yt-dlp) cũng là một nơi tải.
+
 ### 23/12/2026 — Web (tiếng Anh) — trang Nhận xét tuần trên điện thoại: nút và ghi chú bị ép thành cột một chữ một dòng (NXTUAN390)
 - **Triệu chứng:** /language/en/nhan-xet-tuan ở 390px: "+ Tuần đang học", ô gửi email và ghi chú đứng cạnh nhau thành các cột rất hẹp, cao gần nửa màn hình.
 - **Nguyên nhân:** dưới 820px `.side` (`nhan-xet-tuan/nhanXet.module.css`) chuyển sang hàng ngang để vuốt các tuần, nhưng nút, ô chọn và đoạn ghi chú cũng là con trực tiếp của nó.

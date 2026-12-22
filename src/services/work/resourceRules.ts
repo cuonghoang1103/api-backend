@@ -13,7 +13,7 @@
  */
 
 import { isIP } from 'node:net';
-import { ipBiCam } from '../agent/webTool.js';
+import { laIpNoiBo } from '../../utils/diaChiMang.js';
 import { foldVi } from './fold.js';
 
 export const RESOURCE_URL_MAX = 2000;
@@ -439,46 +439,8 @@ export function matchesQuery(r: { title: string; description?: string | null; ur
 
 // ─── Chống SSRF ──────────────────────────────────────────────────
 
-/**
- * Địa chỉ IP thuộc dải KHÔNG được gọi (nội bộ, loopback, link-local + metadata đám mây, CGNAT, multicast).
- * Dùng `ipBiCam` của agent (một danh sách cho cả web) + vá đường vòng IPv4 ánh xạ IPv6 dạng HEX
- * (`[::ffff:7f00:1]` — WHATWG URL viết lại `::ffff:127.0.0.1` thành dạng này) và NAT64 (64:ff9b::/96).
- */
-export function blockedAddress(ip: string): boolean {
-  const s = ip.toLowerCase().replace(/^\[|\]$/g, '').split('%')[0];
-  if (isIP(s) === 6) {
-    const g = expandIpv6(s);
-    if (!g) return true;
-    const v4 = (hi: number, lo: number) => `${hi >> 8}.${hi & 255}.${lo >> 8}.${lo & 255}`;
-    const zeros = (n: number) => g.slice(0, n).every((x) => x === 0);
-    // ::ffff:a.b.c.d (ánh xạ) · ::a.b.c.d (tương thích, cũ) · 64:ff9b::a.b.c.d (NAT64) ⇒ soi phần IPv4 bên trong.
-    if (zeros(5) && g[5] === 0xffff) return ipBiCam(v4(g[6], g[7]));
-    if (zeros(6) && (g[6] !== 0 || g[7] > 1)) return ipBiCam(v4(g[6], g[7]));
-    if (g[0] === 0x64 && g[1] === 0xff9b && g.slice(2, 6).every((x) => x === 0)) return ipBiCam(v4(g[6], g[7]));
-  }
-  return ipBiCam(s);
-}
-
-/** "::ffff:7f00:1" ⇒ 8 nhóm số 16-bit (nhận cả đuôi IPv4 chấm). Sai dạng ⇒ null. */
-export function expandIpv6(s: string): number[] | null {
-  let str = s;
-  const dotted = /(\d+\.\d+\.\d+\.\d+)$/.exec(str);
-  if (dotted) {
-    const p = dotted[1].split('.').map(Number);
-    if (p.some((n) => n > 255)) return null;
-    str = str.slice(0, dotted.index) + `${((p[0] << 8) | p[1]).toString(16)}:${((p[2] << 8) | p[3]).toString(16)}`;
-  }
-  const halves = str.split('::');
-  if (halves.length > 2) return null;
-  const part = (x: string) => (x ? x.split(':') : []);
-  const head = part(halves[0]);
-  const tail = halves.length === 2 ? part(halves[1]) : [];
-  const fill = 8 - head.length - tail.length;
-  if ((halves.length === 1 && fill !== 0) || fill < 0) return null;
-  const all = [...head, ...Array(halves.length === 2 ? fill : 0).fill('0'), ...tail];
-  if (all.length !== 8 || all.some((x) => !/^[0-9a-f]{1,4}$/.test(x))) return null;
-  return all.map((x) => parseInt(x, 16));
-}
+/** Địa chỉ IP KHÔNG được gọi (nội bộ, loopback, link-local + metadata đám mây, CGNAT, multicast, dành riêng) — một danh sách cho cả web. */
+export const blockedAddress = laIpNoiBo;
 
 /** Tên host luôn bị chặn trước cả khi phân giải (rẻ hơn, và rõ ràng trong thông báo lỗi). */
 export function blockedHostname(host: string): boolean {

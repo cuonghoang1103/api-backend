@@ -26,6 +26,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { AppError, BadRequestError, ForbiddenError, NotFoundError } from '../../middleware/errorHandler.js';
 import { logger } from '../../utils/logger.js';
+import { goiGhimIp, type GoiGhim } from '../linkNgoai/ghimIp.js';
 import { auditProject } from './audit.js';
 import { displayName } from './common.js';
 import type { ResourceVisibility } from './constants.js';
@@ -443,7 +444,7 @@ export class OutboundError extends Error {
 }
 
 interface TestHooks {
-  fetch?: (url: string, init: RequestInit) => Promise<Response>;
+  fetch?: (url: string, init: GoiGhim) => Promise<Response>;
   lookup?: (host: string) => Promise<Array<{ address: string }>>;
 }
 let hooks: TestHooks = {};
@@ -455,15 +456,15 @@ export function _setResourceNetForTests(h: TestHooks | null): void {
 
 const ALLOWED_PORTS = new Set(['', '80', '443', '8080', '8443']);
 
-/** Kiểm MỘT chặng: giao thức, cổng, tên host, mọi IP mà tên miền trỏ tới. */
-async function checkTarget(u: URL): Promise<void> {
+/** Kiểm MỘT chặng: giao thức, cổng, tên host, mọi IP mà tên miền trỏ tới. Trả các IP đó: chỉ được nối tới chúng. */
+async function checkTarget(u: URL): Promise<string[]> {
   if (u.protocol !== 'http:' && u.protocol !== 'https:') throw new OutboundError('BLOCKED', 'Only http(s) links can be fetched');
   if (!ALLOWED_PORTS.has(u.port)) throw new OutboundError('BLOCKED', `Port ${u.port} is not allowed`);
   const host = u.hostname.replace(/^\[|\]$/g, '');
   if (blockedHostname(host)) throw new OutboundError('BLOCKED', 'Internal addresses cannot be fetched');
   if (isIP(host)) {
     if (blockedAddress(host)) throw new OutboundError('BLOCKED', 'Internal addresses cannot be fetched');
-    return;
+    return [host];
   }
   let addrs: Array<{ address: string }>;
   try {
@@ -474,10 +475,11 @@ async function checkTarget(u: URL): Promise<void> {
   if (!addrs.length) throw new OutboundError('DNS', `The domain ${host} does not resolve`);
   // MỌI địa chỉ phải sạch — không chọn được bản ghi nào sẽ được dùng.
   if (addrs.some((a) => blockedAddress(a.address))) throw new OutboundError('BLOCKED', 'This domain points to an internal address');
+  return addrs.map((a) => a.address);
 }
 
 /**
- * fetch an toàn: kiểm từng chặng (redirect: manual, tối đa 4 lần), timeout, trần byte đọc thân. Trả status cuối +
+ * fetch an toàn: kiểm từng chặng (không tự theo redirect, tối đa 4 lần) rồi nối ĐÚNG IP vừa kiểm (chống DNS rebinding), timeout, trần byte đọc thân. Trả status cuối +
  * thân (chữ) nếu `readBody`. Lỗi mạng ⇒ OutboundError (DNS/TIMEOUT/NETWORK/BLOCKED).
  */
 export async function safeFetch(raw: string, opts: { method?: 'GET' | 'HEAD'; timeoutMs?: number; maxBytes?: number; headers?: Record<string, string>; readBody?: boolean } = {}) {
@@ -488,13 +490,13 @@ export async function safeFetch(raw: string, opts: { method?: 'GET' | 'HEAD'; ti
   try {
     let res: Response | null = null;
     for (let hop = 0; hop <= 4; hop++) {
-      await checkTarget(u);
-      const init: RequestInit = {
-        method: opts.method ?? 'GET', redirect: 'manual', signal: ctl.signal,
+      const ips = await checkTarget(u);
+      const init: GoiGhim = {
+        method: opts.method ?? 'GET', ips, signal: ctl.signal,
         headers: { 'User-Agent': 'CTWork-LinkCheck/1.0 (+https://cuongthai.com/work)', Accept: 'text/html,application/xhtml+xml,application/json;q=0.9,*/*;q=0.5', ...(opts.headers ?? {}) },
       };
       try {
-        res = hooks.fetch ? await hooks.fetch(u.toString(), init) : await fetch(u.toString(), init);
+        res = await (hooks.fetch ?? goiGhimIp)(u.toString(), init);
       } catch (err) {
         if ((err as Error).name === 'AbortError') throw new OutboundError('TIMEOUT', 'The site took too long to answer');
         throw new OutboundError('NETWORK', 'Could not reach the site');

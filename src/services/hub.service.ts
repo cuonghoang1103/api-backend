@@ -13,7 +13,7 @@
 
 import { prisma } from '../config/database.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { phanGiaiCongKhai } from '../utils/diaChiMang.js';
+import { goiMotChang, ipCongKhai, LoiTai } from './linkNgoai/taiAnToan.js';
 import { nanoid } from 'nanoid';
 
 // ─── Folder CRUD ────────────────────────────────────────────
@@ -824,19 +824,12 @@ export async function scrapeUrl(_userId: number, rawUrl: string): Promise<Scrape
   if (parsed.protocol !== 'http:' && parsed.protocol !== 'https:') {
     throw new AppError('url phai la http hoac https', 400, 'INVALID_PROTOCOL');
   }
-  // SSRF block — resolve DNS and reject loopback/private/metadata targets.
-  // Re-checked on every redirect hop inside fetchWithCap.
-  try {
-    await assertPublicHost(parsed.hostname);
-  } catch {
-    throw new AppError('url khong duoc tro vao mang noi bo', 400, 'PRIVATE_HOST');
-  }
-
   let html: string;
   let finalUrl: string;
   try {
     ({ html, finalUrl } = await fetchWithCap(url, SCRAPE_TIMEOUT_MS, SCRAPE_MAX_BYTES, MAX_REDIRECTS));
   } catch (err) {
+    if (err instanceof LoiTai && err.ma === 'CAM') throw new AppError('url khong duoc tro vao mang noi bo', 400, 'PRIVATE_HOST');
     const message = err instanceof Error ? err.message : 'fetch failed';
     throw new AppError(`Khong the doc noi dung trang: ${message}`, 502, 'SCRAPE_FAILED');
   }
@@ -1124,22 +1117,11 @@ function decodeHtmlEntities(s: string): string {
 }
 
 /**
- * SSRF guard. Throws if `hostname` is (or resolves to) a private/internal
- * address. Ranges and DNS rules live in utils/diaChiMang.ts (shared with the
- * dubbing station).
- * Note: a determined attacker could still race DNS between this check and
- * fetch()'s own resolution (TOCTOU) — fully closing that needs IP pinning
- * via a custom dispatcher; tracked as a follow-up.
- */
-export async function assertPublicHost(hostname: string): Promise<void> {
-  await phanGiaiCongKhai(hostname);
-}
-
-/**
  * Fetch a URL with:
- *  - AbortController-based timeout
+ *  - AbortController-based timeout (per hop, body included)
  *  - Manual byte cap (we read chunks and abort once we exceed SCRAPE_MAX_BYTES)
- *  - Bounded manual redirect chain (we re-validate the host on each hop)
+ *  - Bounded manual redirect chain; each hop connects to exactly the IPs just
+ *    validated (ipCongKhai), so DNS rebinding cannot reach the inside
  */
 async function fetchWithCap(
   startUrl: string,
@@ -1149,41 +1131,35 @@ async function fetchWithCap(
 ): Promise<{ html: string; finalUrl: string }> {
   let currentUrl = startUrl;
   for (let i = 0; i <= maxRedirects; i++) {
-    await assertPublicHost(new URL(currentUrl).hostname);
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), timeoutMs);
-    let res: Response;
-    try {
-      res = await fetch(currentUrl, {
-        method: 'GET',
-        redirect: 'manual',
-        signal: controller.signal,
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
-            '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
-          Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-          'Accept-Language': 'en-US,en;q=0.5',
-        },
-      });
-    } finally {
-      clearTimeout(timer);
-    }
+    const u = new URL(currentUrl);
+    const res = await goiMotChang(currentUrl, {
+      redirect: 'manual',
+      ips: await ipCongKhai(u),
+      signal: AbortSignal.timeout(timeoutMs),
+      headers: {
+        'User-Agent':
+          'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 ' +
+          '(KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+        Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+        'Accept-Language': 'en-US,en;q=0.5',
+      },
+    });
+    const boThan = () => void res.body?.cancel().catch(() => undefined);
 
     if (res.status >= 300 && res.status < 400) {
+      boThan();
       const location = res.headers.get('location');
       if (!location) throw new Error('redirect without Location');
-      const next = new URL(location, currentUrl).toString();
-      // Consume body to free the connection before following.
-      try { await res.arrayBuffer(); } catch { /* ignore */ }
-      currentUrl = next;
+      currentUrl = new URL(location, currentUrl).toString();
       continue;
     }
     if (!res.ok) {
+      boThan();
       throw new Error(`HTTP ${res.status}`);
     }
     const contentType = res.headers.get('content-type') ?? '';
     if (!/text\/html|application\/xhtml/i.test(contentType)) {
+      boThan();
       throw new Error('not an HTML page');
     }
     if (!res.body) {

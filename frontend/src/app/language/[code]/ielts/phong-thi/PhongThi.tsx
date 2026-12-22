@@ -31,6 +31,7 @@ import { isCorrect } from '@/app/tech-trends/ielts/check';
 import type { Figure } from '@/app/tech-trends/ielts/data/types';
 import { BAND_STAGES } from '@/app/tech-trends/ielts/data/roadmap';
 import cs from '@/components/sach-hoc/course.module.css';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import s from './thi.module.css';
 
 /* ── Hình dạng dữ liệu máy chủ trả về (payload kho nội dung) ─────────── */
@@ -361,6 +362,7 @@ export default function PhongThi() {
     <div className={cs.root}>
       <div className={s.wrap}>
         <div className={s.top}>
+          <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
           <Link href="/language/en/ielts" className={s.back}><ArrowLeft size={16} /> Khoá IELTS</Link>
           {l && l.phase !== 'ketqua' && (
             <div className={s.bar}>

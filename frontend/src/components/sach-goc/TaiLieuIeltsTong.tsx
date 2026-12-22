@@ -7,6 +7,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import cs from '@/components/sach-hoc/course.module.css';
 import { IELTS } from '@/app/language/[code]/ielts/data';
 import { IELTS_T2 } from '@/app/language/[code]/ielts/tap-2/data';
@@ -54,7 +55,8 @@ export default function TaiLieuIeltsTong() {
   return (
     <div className={cs.root}>
       <div style={{ maxWidth: 980, margin: '0 auto', padding: '16px 16px 80px' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+          <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
           <Link href="/language/en/ielts" className={cs.iconBtn} aria-label="Về khoá IELTS"><ArrowLeft size={18} /></Link>
           <h1 style={{ fontSize: 20, fontWeight: 700, margin: 0 }}>🔒 Tài liệu riêng IELTS</h1>
         </div>

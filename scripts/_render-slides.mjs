@@ -8,6 +8,7 @@ import sharp from 'sharp';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { doBia } from './_do-bia.mjs';
 
 const args = process.argv.slice(2);
 const val = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
@@ -119,6 +120,10 @@ let n = 0;
 for (const [i, s] of slides.entries()) {
   await page.setContent(page_html(s, i), { waitUntil: 'load' });
   await page.waitForTimeout(120);
+  if (i === 0) {
+    const { de, ra } = await page.evaluate(doBia);
+    if (de.length || ra.length) { console.error(`\n✗ bìa ${deck.key}: ${[...de, ...ra.map((t) => `«${t}» lọt ra ngoài khung`)].join(' ; ')}. Rút tiêu đề hoặc xem scripts/slides-src/_bia-voi.mjs`); process.exitCode = 1; }
+  }
   const png = await page.screenshot({ type: 'png' });
   const file = path.join(outDir, String(i + 1).padStart(3, '0') + '.webp');
   await sharp(png).resize(W, H).webp({ quality: 92 }).toFile(file);

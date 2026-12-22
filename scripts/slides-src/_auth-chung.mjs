@@ -50,6 +50,7 @@
  *   6. Quy trình đi kèm (render → ghép 4 ảnh soát → upload R2 → giảng EN/VI → video): ~/Documents/video-bai-giang/_PROMPT-AGENT-PG.md.
  */
 import hljs from 'highlight.js';
+import { NE_VOI } from './_bia-voi.mjs';
 
 export const CSS = `<style>
 .pg{position:fixed;inset:0;z-index:50;background:#fff;font-family:Arial,"Helvetica Neue","Arial Unicode MS",sans-serif;
@@ -144,8 +145,6 @@ export const CSS = `<style>
 .pg.bia .phu{font-size:27px;color:#666;line-height:1.35}
 .pg.bia .gach{width:140px;height:6px;background:#e08a1e;border-radius:3px}
 .pg.bia .voi{position:absolute;right:110px;top:170px;font-size:150px;opacity:.95}
-/* { voiCao: true } — biểu tượng lên trên hẳn tiêu đề: dùng khi dòng đầu của tiêu đề bìa dài tới sát mép phải (23/12/2026: ổ khoá đè chữ ở 6.2, 6.4, 11.1, Lab 10) */
-.pg.bia .voi.cao{top:22px;right:70px}
 .pg.bia .dai{position:absolute;bottom:0;left:0;right:0;height:62px;background:#b85a2b;border-top:9px solid #e08a1e;
   display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px;letter-spacing:.8px;text-transform:uppercase}
 </style>`;
@@ -274,10 +273,10 @@ const FIT = `<script>(function(){var nd=document.currentScript.parentElement;fun
 
 /** Một slide. */
 export function pg({ t, body = '', topic, bai = '', page, cover = false, sub = '', nhan = '', giua = false, to = false,
-  khoa = 'Authentication', duong = 'courses/authentication', bieuTuong = '🔐', khau = 'from zero to login you can run in production', fit = true, voiCao = false }) {
+  khoa = 'Authentication', duong = 'courses/authentication', bieuTuong = '🔐', khau = 'from zero to login you can run in production', fit = true }) {
   if (cover) {
     return `${CSS}<div class="pg bia">${LOGO}<div class="khoi">${nhan ? `<span class="nhan">${nhan}</span>` : ''}` +
-      `<h1>${t}</h1><div class="gach"></div>${sub ? `<div class="phu">${sub}</div>` : ''}</div><div class="voi${voiCao ? ' cao' : ''}">${bieuTuong}</div>` +
+      `<h1>${t}</h1><div class="gach"></div>${sub ? `<div class="phu">${sub}</div>` : ''}</div><div class="voi">${bieuTuong}</div>${NE_VOI}` +
       `<div class="dai">${khoa} — ${khau} · cuongthai.com</div></div>`;
   }
   return `${CSS}<div class="pg">${LOGO}${bai ? `<span class="bai">${bai}</span>` : ''}<h2>${t}</h2><hr>` +

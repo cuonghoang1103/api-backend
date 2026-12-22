@@ -16,7 +16,7 @@
  */
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/NFD';
 // v2 (01/11/2026): cả 10 deck dựng lại sau phép kiểm lấp đầy/tràn ngang (_kiem-lap-day-slide.mjs). Deck mới ⇒ ghi vào đây.
-const VER = Object.fromEntries(['nfd-00-a', 'nfd-00-b', 'nfd-00-1', 'nfd-00-2', 'nfd-01-1', 'nfd-01-2', 'nfd-01-3', 'nfd-01-4', 'nfd-01-5', 'nfd-lab-1', 'nfd-04-4', 'nfd-07-3'].map((d) => [d, 'v2']));
+const VER = Object.fromEntries(['nfd-00-a', 'nfd-00-b', 'nfd-00-1', 'nfd-00-2', 'nfd-01-1', 'nfd-01-2', 'nfd-01-3', 'nfd-01-4', 'nfd-01-5', 'nfd-lab-1', 'nfd-04-4', 'nfd-07-3', 'nfd-07-5', 'nfd-09-1', 'nfd-10-3', 'nfd-11-2', 'nfd-11-4', 'nfd-12-1', 'nfd-12-2', 'nfd-13-1', 'nfd-13-3', 'nfd-13-4', 'nfd-lab-10', 'nfd-lab-4', 'nfd-lab-8', 'nfd-lab-9'].map((d) => [d, 'v2']));   // 23/12/2026: 14 bìa cuối bị biểu tượng che chữ ⇒ dựng lại trang 1
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;

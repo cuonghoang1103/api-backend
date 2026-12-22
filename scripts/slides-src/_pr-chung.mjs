@@ -9,8 +9,8 @@
  *   cd ~/Downloads/api-backend && node scripts/_render-slides.mjs --deck <đường dẫn tuyệt đối deck> --out <tmp>
  * Hoặc: bash ~/Documents/video-bai-giang/scratchpad/prisma/dung-slide.sh <id>:<deck>
  */
-import * as G from '/Users/admin/Downloads/api-backend/scripts/slides-src/_ts-chung.mjs';
-export * from '/Users/admin/Downloads/api-backend/scripts/slides-src/_ts-chung.mjs';
+import * as G from './_ts-chung.mjs';
+export * from './_ts-chung.mjs';
 
 export const MOI_TRUONG = 'Node 26.8.1 · Prisma 6.19.3 · PostgreSQL 16.14';
 const MAC_DINH = { khoa: 'Prisma ORM', duong: 'courses/prisma-orm', bieuTuong: '🗃️', khau: 'from one schema file to production' };
@@ -146,4 +146,4 @@ export function tiers(items, opts = {}) {
     if (i < items.length - 1) s += `<line x1="${w / 2}" y1="${y + th + 2}" x2="${w / 2}" y2="${y + th + gap - 4}" stroke="#b85a2b" stroke-width="3" marker-end="url(#mtt)"/>`; });
   return s + '</svg>';
 }
-export { flow, vsd } from '/Users/admin/Downloads/api-backend/scripts/slides-src/_ts-chung.mjs';
+export { flow, vsd } from './_ts-chung.mjs';

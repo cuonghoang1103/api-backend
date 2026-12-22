@@ -7,7 +7,7 @@ const GR = CODE.grader10.split('\n');
 const GR_T4 = clip(GR.slice(GR.findIndex((l) => l.includes('T4 a real user who mistypes')), GR.findIndex((l) => l.includes('T5 a clean login'))).join('\n').trim(), 60);
 export const deck = { key: 'auth-lab-10', code: 'AUTH Lab 10', title: 'Defend credential stuffing without locking real users', sub: 'Machine-graded: allow / challenge / block, pass 7/10' };
 export const slides = lamDeck({ chuong: 'Chapter 10 — The attacks, in order of frequency', bai: 'Lab 10' }, [
-  { cover: true, voiCao: true, t: 'Lab 10 — defend credential stuffing<br>without locking real users', sub: 'Chapter 10 · 30–60 min — allow / challenge / block, and never a DoS' },
+  { cover: true, t: 'Lab 10 — defend credential stuffing<br>without locking real users', sub: 'Chapter 10 · 30–60 min — allow / challenge / block, and never a DoS' },
   { t: 'What you build', to: true, giua: true, body: `<ul>
     <li><b>decide(signal)</b> ⇒ 'allow' | 'challenge' | 'block'</li>
     <li>signal = { accountFails, ipFails, ipAccounts, breached, solvedChallenge }</li>

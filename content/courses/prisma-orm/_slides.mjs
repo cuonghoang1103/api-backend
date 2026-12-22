@@ -17,7 +17,8 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/PR';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'pr-01-1': 'v2' }. */
-const VER = { 'pr-03-5': 'v2', 'pr-05-4': 'v2', 'pr-06-3': 'v2', 'pr-06-4': 'v2', 'pr-06-5': 'v2', 'pr-07-2': 'v2', 'pr-07-5': 'v2' };  // 12/11: slide 12 đính chính @@map (A/B theo tên model)
+const VER = { 'pr-03-5': 'v2', 'pr-05-4': 'v2', 'pr-06-3': 'v2', 'pr-06-4': 'v3', 'pr-06-5': 'v2', 'pr-07-2': 'v2', 'pr-07-5': 'v2', 'pr-07-4': 'v2', 'pr-08-1': 'v2', 'pr-08-2': 'v2', 'pr-09-1': 'v2', 'pr-09-3': 'v2', 'pr-09-5': 'v2', 'pr-10-1': 'v2', 'pr-10-2': 'v2', 'pr-10-4': 'v2', 'pr-11-2': 'v2', 'pr-11-4': 'v2', 'pr-12-2': 'v2', 'pr-12-4': 'v2', 'pr-12-5': 'v2' };  // 12/11: slide 12 đính chính @@map (A/B theo tên model)
+// 23/12/2026: pr-06-4, pr-07-4, pr-08-1, pr-08-2, pr-09-1, pr-09-3, pr-09-5, pr-10-1, pr-10-2, pr-10-4, pr-11-2, pr-11-4, pr-12-2, pr-12-4, pr-12-5: bìa bị biểu tượng che chữ ⇒ dựng lại trang 1
 
 const pad = (n) => String(n).padStart(3, '0');
 const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');

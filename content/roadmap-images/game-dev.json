@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/game-dev/bia-ff0393f286.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/game-dev/bia-ff0393f286-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn cờ tự làm trên thảm sáng với đường đi bằng ô gỗ, vài quân cờ gỗ hình thú, một ngọn núi nhỏ bằng đất nặn.",
+   "en": "A home-made board game on a light rug with a path of wooden squares, animal-shaped pieces and a small clay mountain."
+  },
+  "chuThich": {
+   "vi": "Luật rõ, thử thách vừa sức, có gì đó chờ ở cuối đường. Làm game bắt đầu từ trò chơi hay, rồi mới tới đồ hoạ.",
+   "en": "Clear rules, a fair challenge, something waiting at the end. Game making starts with a good game, graphics come after."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn cờ tự làm trên thảm sáng với đường đi bằng ô gỗ, vài quân cờ gỗ hình thú, một ngọn núi nhỏ bằng đất nặn.\nVật chính: bàn cờ tự làm với các quân gỗ. Chỉ một điểm nhấn màu đỏ ở quân cờ đang đi đầu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "759eecd703"
+ }
+}

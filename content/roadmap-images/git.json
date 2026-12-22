@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/git/bia-6cfcef15d4.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/git/bia-6cfcef15d4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một thân cây lớn ngoài công viên ban ngày tách thành nhiều nhánh rồi hai nhánh lại đan vào nhau, nhìn từ dưới lên.",
+   "en": "A large tree in a park by day splitting into branches, two of which grow back together, seen from below."
+  },
+  "chuThich": {
+   "vi": "Mỗi ý tưởng một nhánh, làm xong thì nhập lại vào thân. Git giữ được cả đường đi lẫn đường quay về.",
+   "en": "One branch per idea, joined back to the trunk when done. Git keeps both the way forward and the way back."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một thân cây lớn ngoài công viên ban ngày tách thành nhiều nhánh rồi hai nhánh lại đan vào nhau, nhìn từ dưới lên.\nVật chính: cây có hai nhánh đan vào nhau. Chỉ một điểm nhấn màu đỏ ở dải ruy băng buộc chỗ hai nhánh gặp nhau.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "33716c94e8"
+ }
+}

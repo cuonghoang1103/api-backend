@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/frontend/bia-ba9d65060d.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/frontend/bia-ba9d65060d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mặt tiền một tiệm hoa nhỏ buổi sáng, cửa kính trong veo, kệ hoa bày gọn theo màu, cánh cửa gỗ mở sẵn mời khách vào.",
+   "en": "The front of a small flower shop in the morning, clear glass, flowers arranged by colour, a wooden door open to welcome visitors."
+  },
+  "chuThich": {
+   "vi": "Khách quyết định bước vào hay đi qua chỉ trong vài giây. Frontend là mặt tiền đó: dễ nhìn, dễ hiểu, dễ bấm.",
+   "en": "People decide in seconds whether to walk in. The frontend is that shopfront: easy to see, to understand and to use."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mặt tiền một tiệm hoa nhỏ buổi sáng, cửa kính trong veo, kệ hoa bày gọn theo màu, cánh cửa gỗ mở sẵn mời khách vào.\nVật chính: mặt tiền tiệm hoa ngăn nắp. Chỉ một điểm nhấn màu đỏ ở một bó hoa trên kệ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b0f7c4d054"
+ }
+}

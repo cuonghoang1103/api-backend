@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/dsa/bia-f6d6285f5f.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/dsa/bia-f6d6285f5f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mặt bàn trắng có một mê cung gỗ nhỏ với viên bi, bên cạnh là các khối gỗ xếp thứ tự từ thấp đến cao.",
+   "en": "A small wooden marble maze on a white table with wooden blocks lined up from short to tall beside it."
+  },
+  "chuThich": {
+   "vi": "Có nhiều đường ra, nhưng có đường ngắn hơn hẳn. Thuật toán là chọn đường, cấu trúc dữ liệu là cách bày các khối.",
+   "en": "There are many ways out but one is far shorter. Algorithms choose the path, data structures arrange the blocks."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mặt bàn trắng có một mê cung gỗ nhỏ với viên bi, bên cạnh là các khối gỗ xếp thứ tự từ thấp đến cao.\nVật chính: mê cung gỗ và dãy khối xếp thứ tự. Chỉ một điểm nhấn màu đỏ ở viên bi trong mê cung.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "798d094ce5"
+ }
+}

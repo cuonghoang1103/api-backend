@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/qa/bia-afa0f1009e.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/qa/bia-afa0f1009e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Xưởng làm ghế gỗ ban ngày: một chiếc ghế đặt trên bàn thử có bao cát nặng đè lên mặt ghế, các ghế khác xếp phía sau.",
+   "en": "A chair workshop by day with one wooden chair on a test stand under a heavy sandbag, other chairs lined up behind."
+  },
+  "chuThich": {
+   "vi": "Thử cho gãy ở xưởng thì khách không bị ngã ở nhà. QA tìm lỗi trước khi người dùng gặp.",
+   "en": "Break it in the workshop so nobody falls at home. QA finds the failure before users do."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Xưởng làm ghế gỗ ban ngày: một chiếc ghế đặt trên bàn thử có bao cát nặng đè lên mặt ghế, các ghế khác xếp phía sau.\nVật chính: chiếc ghế đang chịu bao cát thử tải. Chỉ một điểm nhấn màu đỏ ở dây buộc miệng bao cát.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c985f0d1a2"
+ }
+}

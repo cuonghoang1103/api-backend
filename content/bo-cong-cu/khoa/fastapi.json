@@ -1,0 +1,46 @@
+{
+  "khoa": "fastapi",
+  "ngayKiem": "2026-12-23",
+  "sau": "fa-0-9-bat-dau-khi-khong-co",
+  "caiDat": "fa-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "python",
+      "muc": "ngay",
+      "soBai": 4
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 54
+    },
+    {
+      "id": "uv",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "fa-10-4-checkpoint-deploy",
+      "soBai": 4
+    }
+  ],
+  "nhomVideo": [
+    "tool-14-1",
+    "tool-7-1",
+    "tool-1-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Python: dùng Google Colab, chạy ngay trong trình duyệt và có sẵn numpy, pandas.",
+      "en": "No Python yet: use Google Colab in the browser, with numpy and pandas ready.",
+      "link": "https://colab.research.google.com/"
+    },
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "khoa": "internet-of-things",
+  "ma": "IOT102",
+  "ngayKiem": "2026-12-23",
+  "sau": "iot102-gioi-thieu",
+  "congCu": [
+    {
+      "id": "arduino-ide",
+      "muc": "toi",
+      "bai": "iot102-cong-cu",
+      "soBai": 4
+    }
+  ],
+  "nhomVideo": [
+    "tool-16-1"
+  ]
+}

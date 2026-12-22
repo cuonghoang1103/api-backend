@@ -1,0 +1,23 @@
+{
+  "khoa": "prj302-java-web-application-development",
+  "ma": "PRJ302",
+  "ngayKiem": "2026-12-23",
+  "sau": "prj302-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "17",
+      "soBai": 6,
+      "phu": true
+    },
+    {
+      "id": "tomcat",
+      "muc": "ngay",
+      "soBai": 2
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1"
+  ]
+}

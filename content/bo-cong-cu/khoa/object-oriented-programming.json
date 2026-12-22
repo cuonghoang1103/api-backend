@@ -1,0 +1,36 @@
+{
+  "khoa": "object-oriented-programming",
+  "ma": "PRO192",
+  "ngayKiem": "2026-12-23",
+  "sau": "pro192-hoc-the-nao",
+  "caiDat": "pro192-cai-moi-truong",
+  "congCu": [
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "phienBan": "21",
+      "soBai": 24
+    },
+    {
+      "id": "netbeans",
+      "muc": "ngay",
+      "soBai": 62
+    },
+    {
+      "id": "python",
+      "muc": "toi",
+      "bai": "pro192-lab-1-danh-muc-sach",
+      "soBai": 17
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "pro192-lab-1-danh-muc-sach",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-6-1",
+    "tool-14-1"
+  ]
+}

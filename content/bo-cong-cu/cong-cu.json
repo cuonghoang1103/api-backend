@@ -1,0 +1,2955 @@
+{
+  "ngayKiem": "2026-12-23",
+  "nhom": [
+    {
+      "id": "soan-ma",
+      "vi": "Soạn mã",
+      "en": "Code editors"
+    },
+    {
+      "id": "ma-nguon",
+      "vi": "Quản lý mã nguồn",
+      "en": "Version control"
+    },
+    {
+      "id": "nen-chay",
+      "vi": "Nền chạy mã",
+      "en": "Runtimes and compilers"
+    },
+    {
+      "id": "terminal",
+      "vi": "Terminal và máy ảo",
+      "en": "Terminal and virtual machines"
+    },
+    {
+      "id": "container",
+      "vi": "Container và Kubernetes",
+      "en": "Containers and Kubernetes"
+    },
+    {
+      "id": "co-so-du-lieu",
+      "vi": "Cơ sở dữ liệu và hàng đợi",
+      "en": "Databases and queues"
+    },
+    {
+      "id": "api",
+      "vi": "Thử API",
+      "en": "API testing"
+    },
+    {
+      "id": "trinh-duyet",
+      "vi": "Trình duyệt",
+      "en": "Browser"
+    },
+    {
+      "id": "ha-tang",
+      "vi": "Cloud, hạ tầng, giám sát",
+      "en": "Cloud, infrastructure, monitoring"
+    },
+    {
+      "id": "mang",
+      "vi": "Mạng và bảo mật",
+      "en": "Networking and security"
+    },
+    {
+      "id": "thiet-ke",
+      "vi": "Thiết kế, sơ đồ, nội dung",
+      "en": "Design, diagrams, media"
+    },
+    {
+      "id": "nhung",
+      "vi": "Nhúng và IoT",
+      "en": "Embedded and IoT"
+    }
+  ],
+  "congCu": [
+    {
+      "id": "vscode",
+      "ten": "Visual Studio Code",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Trình soạn mã nhẹ cho JavaScript, TypeScript, React, Python, Docker, SQL. Có sẵn terminal và Git bên trong.",
+        "en": "A light code editor for JavaScript, TypeScript, React, Python, Docker and SQL. Terminal and Git are built in."
+      },
+      "tai": {
+        "windows": "https://code.visualstudio.com/docs/setup/windows",
+        "macos": "https://code.visualstudio.com/docs/setup/mac",
+        "linux": "https://code.visualstudio.com/docs/setup/linux",
+        "chung": "https://code.visualstudio.com/download"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Microsoft.VisualStudioCode",
+        "macos": "brew install --cask visual-studio-code"
+      },
+      "phienBan": "1.151",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 340,
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí, kể cả khi đi làm.",
+        "en": "Free, including at work."
+      },
+      "lenhKiem": "code --version",
+      "loi": [
+        {
+          "vi": "macOS báo \"command not found: code\": mở VS Code, bấm Cmd+Shift+P, chạy \"Shell Command: Install 'code' command in PATH\", rồi mở terminal mới.",
+          "en": "macOS says \"command not found: code\": open VS Code, press Cmd+Shift+P, run \"Shell Command: Install 'code' command in PATH\", then open a new terminal."
+        }
+      ],
+      "hocKy": {
+        "khoa": "ide-va-do-nghe-dev",
+        "bai": "ide-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "intellij",
+      "ten": "IntelliJ IDEA",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE cho Java và Spring Boot: gợi ý mã, sửa lỗi, chạy và gỡ lỗi từng dòng. Có sẵn Maven và Git.",
+        "en": "The IDE for Java and Spring Boot: completion, fixes, run and step-by-step debugging. Maven and Git are bundled."
+      },
+      "tai": {
+        "chung": "https://www.jetbrains.com/idea/download/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id JetBrains.Toolbox",
+        "macos": "brew install --cask jetbrains-toolbox"
+      },
+      "phienBan": "2026.3",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 1600,
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Từ bản 2025.3 chỉ còn một bản cài: phần lõi miễn phí, phần Ultimate cần gói trả tiền. Sinh viên xin được giấy phép Ultimate miễn phí tại jetbrains.com/academy/student-pack.",
+        "en": "Since 2025.3 there is one installer: the core is free, the Ultimate features need a subscription. Students can get a free Ultimate licence at jetbrains.com/academy/student-pack."
+      },
+      "kiemBangMat": {
+        "vi": "Mở IntelliJ, chọn New Project, mục JDK phải thấy bản 21.",
+        "en": "Open IntelliJ, choose New Project; the JDK list must show version 21."
+      },
+      "yeuCau": {
+        "vi": "RAM 8 GB trở lên, trống 10 GB ổ đĩa.",
+        "en": "8 GB RAM or more and 10 GB of free disk."
+      },
+      "loi": [
+        {
+          "vi": "Dự án báo đỏ toàn bộ dù mã đúng: chưa chọn JDK. Vào File, Project Structure, Project SDK và chọn 21.",
+          "en": "Everything is red though the code is fine: no JDK is selected. Go to File, Project Structure, Project SDK and pick 21."
+        }
+      ],
+      "hocKy": {
+        "khoa": "ide-va-do-nghe-dev",
+        "bai": "ide-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "netbeans",
+      "ten": "Apache NetBeans",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE Java mà phòng lab FPT hay dùng cho PRO192, LAB211 và PRJ301.",
+        "en": "The Java IDE most FPT labs use for PRO192, LAB211 and PRJ301."
+      },
+      "tai": {
+        "chung": "https://netbeans.apache.org/front/main/download/"
+      },
+      "phienBan": "32",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 500,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở NetBeans, vào Help, About: dòng Java phải ghi 17 hoặc 21.",
+        "en": "Open NetBeans, Help, About: the Java line must read 17 or 21."
+      },
+      "loi": [
+        {
+          "vi": "NetBeans không mở được: máy chưa có JDK, hoặc đang trỏ vào JDK đã gỡ. Cài JDK trước rồi mới cài NetBeans.",
+          "en": "NetBeans does not start: there is no JDK, or it points at one you removed. Install the JDK first, then NetBeans."
+        }
+      ],
+      "hocKy": {
+        "khoa": "java-web-application-development",
+        "bai": "prj301-cai-moi-truong"
+      }
+    },
+    {
+      "id": "eclipse",
+      "ten": "Eclipse IDE",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE Java dùng trong một số môn ở trường (CSD201) và nhiều công ty lâu năm.",
+        "en": "A Java IDE used in some school subjects (CSD201) and many long-lived companies."
+      },
+      "tai": {
+        "chung": "https://www.eclipse.org/downloads/packages/"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask eclipse-java"
+      },
+      "phienBan": "4.42",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 360,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (EPL 2.0).",
+        "en": "Free and open source (EPL 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở Eclipse, vào Settings, Java, Installed JREs: phải thấy JDK bạn vừa cài.",
+        "en": "Open Eclipse, Settings, Java, Installed JREs: your JDK must be listed."
+      }
+    },
+    {
+      "id": "visual-studio",
+      "ten": "Visual Studio Community",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE cho C# và .NET trên Windows. Khác hẳn VS Code: đây là bộ công cụ nặng, đủ mọi thứ.",
+        "en": "The IDE for C# and .NET on Windows. Not the same as VS Code: this is the heavy, all-in-one tool."
+      },
+      "tai": {
+        "windows": "https://visualstudio.microsoft.com/vs/community/"
+      },
+      "phienBan": "2026",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí cho cá nhân, lớp học và dự án mã nguồn mở. Công ty lớn (trên 250 máy hoặc doanh thu trên 1 triệu USD) phải mua bản khác.",
+        "en": "Free for individuals, classrooms and open source. Large companies (over 250 PCs or over 1 million USD revenue) need a paid edition."
+      },
+      "kiemBangMat": {
+        "vi": "Mở Visual Studio Installer: phải thấy hai mục \"ASP.NET and web development\" và \".NET desktop development\" đã được chọn.",
+        "en": "Open Visual Studio Installer: \"ASP.NET and web development\" and \".NET desktop development\" must be ticked."
+      },
+      "loi": [
+        {
+          "vi": "Tạo project không thấy mẫu ASP.NET: bạn quên chọn workload. Mở Visual Studio Installer, bấm Modify rồi chọn thêm.",
+          "en": "No ASP.NET template when creating a project: the workload was not selected. Open Visual Studio Installer, choose Modify and add it."
+        }
+      ],
+      "thayO": {
+        "macos": {
+          "vi": "Chỉ có trên Windows. Dùng VS Code hoặc JetBrains Rider.",
+          "en": "Windows only. Use VS Code or JetBrains Rider."
+        },
+        "linux": {
+          "vi": "Chỉ có trên Windows. Dùng VS Code hoặc JetBrains Rider.",
+          "en": "Windows only. Use VS Code or JetBrains Rider."
+        }
+      }
+    },
+    {
+      "id": "rider",
+      "ten": "JetBrains Rider",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE cho C# và .NET chạy được trên cả Windows, macOS, Linux. Lựa chọn thay Visual Studio cho máy Mac.",
+        "en": "An IDE for C# and .NET on Windows, macOS and Linux. The alternative to Visual Studio on a Mac."
+      },
+      "tai": {
+        "chung": "https://www.jetbrains.com/rider/download/"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask rider"
+      },
+      "phienBan": "2026.3",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 2200,
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí khi dùng phi thương mại, gồm cả việc học. Dùng để kiếm tiền thì phải mua.",
+        "en": "Free for non-commercial use, including learning. Commercial work needs a licence."
+      },
+      "kiemBangMat": {
+        "vi": "Mở Rider, New Solution: mục SDK phải hiện .NET 10.",
+        "en": "Open Rider, New Solution: the SDK list must show .NET 10."
+      }
+    },
+    {
+      "id": "android-studio",
+      "ten": "Android Studio",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE làm app Android, kèm máy ảo điện thoại để chạy thử.",
+        "en": "The IDE for Android apps, with a phone emulator for testing."
+      },
+      "tai": {
+        "chung": "https://developer.android.com/studio"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask android-studio"
+      },
+      "phienBan": "2026.2",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 1450,
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí.",
+        "en": "Free."
+      },
+      "kiemBangMat": {
+        "vi": "Mở Device Manager và bật được một máy ảo.",
+        "en": "Open Device Manager and start one virtual device."
+      },
+      "loi": [
+        {
+          "vi": "Máy ảo chạy rất chậm hoặc không bật: chưa bật ảo hoá trong BIOS/UEFI (Windows).",
+          "en": "The emulator is very slow or will not start: virtualisation is off in BIOS/UEFI (Windows)."
+        }
+      ]
+    },
+    {
+      "id": "xcode",
+      "ten": "Xcode",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Bắt buộc nếu muốn chạy app iOS trên máy ảo iPhone. Chỉ có trên macOS.",
+        "en": "Needed to run an iOS app in the iPhone simulator. macOS only."
+      },
+      "tai": {
+        "macos": "https://developer.apple.com/xcode/"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí. Đưa app lên App Store cần tài khoản nhà phát triển trả phí.",
+        "en": "Free. Publishing to the App Store needs a paid developer account."
+      },
+      "lenhKiem": "xcodebuild -version",
+      "loi": [
+        {
+          "vi": "Terminal báo \"xcrun: error\": chạy xcode-select --install rồi mở lại terminal.",
+          "en": "The terminal says \"xcrun: error\": run xcode-select --install and reopen the terminal."
+        }
+      ],
+      "thayO": {
+        "windows": {
+          "vi": "Chỉ có trên macOS. Chạy app iOS bằng Expo Go trên iPhone thật, hoặc dùng máy ảo Android.",
+          "en": "macOS only. Run the iOS app in Expo Go on a real iPhone, or use an Android emulator."
+        },
+        "linux": {
+          "vi": "Chỉ có trên macOS. Chạy app iOS bằng Expo Go trên iPhone thật, hoặc dùng máy ảo Android.",
+          "en": "macOS only. Run the iOS app in Expo Go on a real iPhone, or use an Android emulator."
+        }
+      }
+    },
+    {
+      "id": "codeblocks",
+      "ten": "Code::Blocks + MinGW",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE nhẹ để học C. Bản \"mingw-setup\" có sẵn trình biên dịch GCC, cài một lần là chạy.",
+        "en": "A light IDE for learning C. The \"mingw-setup\" build bundles the GCC compiler, so one install is enough."
+      },
+      "tai": {
+        "windows": "https://www.codeblocks.org/downloads/binaries/",
+        "linux": "https://www.codeblocks.org/downloads/binaries/"
+      },
+      "phienBan": "25.03",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL).",
+        "en": "Free and open source (GPL)."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo project Console, bấm F9: cửa sổ đen hiện \"Hello world!\".",
+        "en": "Create a Console project and press F9: a window prints \"Hello world!\"."
+      },
+      "loi": [
+        {
+          "vi": "Báo \"Can't find compiler executable\": bạn tải nhầm bản không có MinGW. Tải lại tệp có chữ \"mingw-setup\".",
+          "en": "\"Can't find compiler executable\": you downloaded the build without MinGW. Get the file with \"mingw-setup\" in its name."
+        }
+      ],
+      "thayO": {
+        "macos": {
+          "vi": "Không có bản mới cho macOS. Dùng VS Code và gcc.",
+          "en": "No current macOS version. Use VS Code and gcc."
+        }
+      }
+    },
+    {
+      "id": "devcpp",
+      "ten": "Dev-C++",
+      "nhom": "soan-ma",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "IDE C cũ mà nhiều phòng lab PRF192 còn cài. Bản mới nhất ra từ năm 2021.",
+        "en": "The old C IDE many PRF192 labs still have. Its last release was in 2021."
+      },
+      "tai": {
+        "windows": "https://github.com/Embarcadero/Dev-Cpp/releases"
+      },
+      "phienBan": "6.3",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL).",
+        "en": "Free and open source (GPL)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở tệp .c, bấm F11: chương trình biên dịch và chạy.",
+        "en": "Open a .c file and press F11: it compiles and runs."
+      },
+      "thayO": {
+        "macos": {
+          "vi": "Chỉ có trên Windows. Dùng VS Code và gcc.",
+          "en": "Windows only. Use VS Code and gcc."
+        },
+        "linux": {
+          "vi": "Chỉ có trên Windows. Dùng VS Code và gcc.",
+          "en": "Windows only. Use VS Code and gcc."
+        }
+      }
+    },
+    {
+      "id": "git",
+      "ten": "Git",
+      "nhom": "ma-nguon",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Lưu lịch sử mã nguồn, chia nhánh, làm chung với nhóm.",
+        "en": "Keeps the history of your code, branches, and teamwork."
+      },
+      "tai": {
+        "windows": "https://git-scm.com/install/windows",
+        "macos": "https://git-scm.com/install/mac",
+        "linux": "https://git-scm.com/install/linux"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Git.Git",
+        "macos": "xcode-select --install",
+        "linux": "sudo apt install git"
+      },
+      "phienBan": "2.56",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 71,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v2).",
+        "en": "Free and open source (GPL v2)."
+      },
+      "lenhKiem": "git --version",
+      "loi": [
+        {
+          "vi": "Vừa cài xong mà terminal báo không có lệnh git: đóng terminal cũ, mở cửa sổ mới.",
+          "en": "git is \"not found\" right after installing: close the old terminal and open a new one."
+        }
+      ],
+      "hocKy": {
+        "khoa": "git",
+        "bai": "git-0-3-cai-dat-cau-hinh"
+      }
+    },
+    {
+      "id": "github-desktop",
+      "ten": "GitHub Desktop",
+      "nhom": "ma-nguon",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Nhìn thấy thay đổi, commit, đổi nhánh và đẩy lên GitHub bằng nút bấm.",
+        "en": "See changes, commit, switch branches and push to GitHub with buttons."
+      },
+      "tai": {
+        "windows": "https://desktop.github.com/download/",
+        "macos": "https://desktop.github.com/download/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id GitHub.GitHubDesktop",
+        "macos": "brew install --cask github"
+      },
+      "phienBan": "4.0",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 530,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "kiemBangMat": {
+        "vi": "Đăng nhập GitHub rồi clone được một kho về máy.",
+        "en": "Sign in to GitHub and clone one repository."
+      },
+      "hocKy": {
+        "khoa": "git",
+        "bai": "git-0-3-cai-dat-cau-hinh"
+      },
+      "thayO": {
+        "linux": {
+          "vi": "Chưa có bản cho Linux. Dùng Source Control trong VS Code.",
+          "en": "No Linux version. Use Source Control in VS Code."
+        }
+      }
+    },
+    {
+      "id": "gitkraken",
+      "ten": "GitKraken Desktop",
+      "nhom": "ma-nguon",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Vẽ cây nhánh Git rất rõ, kéo thả để gộp nhánh.",
+        "en": "Draws the Git branch graph clearly; merge by drag and drop."
+      },
+      "tai": {
+        "chung": "https://www.gitkraken.com/download"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask gitkraken"
+      },
+      "phienBan": "12.8",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 230,
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Bản miễn phí chỉ mở kho trên máy và kho công khai. Kho riêng tư cần gói Pro.",
+        "en": "The free plan opens local and public repositories only. Private ones need Pro."
+      },
+      "kiemBangMat": {
+        "vi": "Mở một kho công khai và thấy cây nhánh.",
+        "en": "Open a public repository and see the branch graph."
+      }
+    },
+    {
+      "id": "gh",
+      "ten": "GitHub CLI",
+      "nhom": "ma-nguon",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Làm việc với GitHub ngay trong terminal: tạo kho, mở pull request, xem Actions.",
+        "en": "Use GitHub from the terminal: create repositories, open pull requests, watch Actions."
+      },
+      "tai": {
+        "chung": "https://cli.github.com/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id GitHub.cli",
+        "macos": "brew install gh"
+      },
+      "phienBan": "2.108",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "lenhKiem": "gh --version",
+      "hocKy": {
+        "khoa": "github-actions"
+      }
+    },
+    {
+      "id": "nodejs",
+      "ten": "Node.js",
+      "nhom": "nen-chay",
+      "loai": "nen",
+      "lam": {
+        "vi": "Chạy JavaScript ngoài trình duyệt. Đi kèm npm để cài thư viện.",
+        "en": "Runs JavaScript outside the browser. Ships with npm to install packages."
+      },
+      "tai": {
+        "chung": "https://nodejs.org/en/download"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Schniz.fnm",
+        "macos": "brew install fnm"
+      },
+      "phienBan": "26 LTS",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 85,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "lenhKiem": "node -v",
+      "yeuCau": {
+        "vi": "Lệnh bên dưới cài fnm, trình quản lý phiên bản Node. Cài xong chạy fnm install 22 rồi fnm use 22, để mỗi dự án dùng đúng bản của nó.",
+        "en": "The command below installs fnm, a Node version manager. Then run fnm install 22 and fnm use 22, so each project gets its own version."
+      },
+      "loi": [
+        {
+          "vi": "Cài fnm rồi mà vẫn không có lệnh node: chưa thêm fnm vào shell. Làm theo trang github.com/Schniz/fnm, mục Shell Setup, rồi mở terminal mới.",
+          "en": "node is still missing after installing fnm: the shell is not set up. Follow Shell Setup at github.com/Schniz/fnm, then open a new terminal."
+        },
+        {
+          "vi": "Windows báo \"running scripts is disabled\" khi gõ npm: mở PowerShell, chạy Set-ExecutionPolicy -Scope CurrentUser RemoteSigned.",
+          "en": "Windows says \"running scripts is disabled\" for npm: in PowerShell run Set-ExecutionPolicy -Scope CurrentUser RemoteSigned."
+        }
+      ],
+      "hocKy": {
+        "khoa": "nodejs",
+        "bai": "nodejs-0-3-cai-dat"
+      }
+    },
+    {
+      "id": "jdk",
+      "ten": "JDK 21 (Eclipse Temurin)",
+      "nhom": "nen-chay",
+      "loai": "nen",
+      "lam": {
+        "vi": "Biên dịch và chạy Java. JRE chỉ chạy được, JDK vừa biên dịch vừa chạy.",
+        "en": "Compiles and runs Java. A JRE only runs; the JDK does both."
+      },
+      "tai": {
+        "chung": "https://adoptium.net/temurin/releases/?version=21"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id EclipseAdoptium.Temurin.21.JDK",
+        "macos": "brew install --cask temurin@21",
+        "linux": "sudo apt install openjdk-21-jdk"
+      },
+      "phienBan": "21 LTS",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 190,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v2 + Classpath). Dùng thương mại được.",
+        "en": "Free and open source (GPL v2 + Classpath). Commercial use is allowed."
+      },
+      "lenhKiem": "java -version",
+      "loi": [
+        {
+          "vi": "java -version vẫn in 1.8: một bản Java cũ đứng trước trong PATH. Gỡ nó, hoặc đưa thư mục bin của Temurin lên đầu.",
+          "en": "java -version still prints 1.8: an older Java comes first in PATH. Remove it, or move the Temurin bin folder up."
+        },
+        {
+          "vi": "Maven báo sai JAVA_HOME: phải trỏ vào thư mục gốc của JDK, không trỏ vào thư mục bin.",
+          "en": "Maven complains about JAVA_HOME: point it at the JDK root, not at the bin folder."
+        }
+      ],
+      "hocKy": {
+        "khoa": "spring-boot",
+        "bai": "sb-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "maven",
+      "ten": "Apache Maven",
+      "nhom": "nen-chay",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Tải thư viện, biên dịch, chạy test và đóng gói dự án Java. Dự án có sẵn tệp mvnw thì không cần cài.",
+        "en": "Downloads libraries, compiles, tests and packages Java projects. Not needed when the project ships an mvnw file."
+      },
+      "tai": {
+        "chung": "https://maven.apache.org/download.cgi"
+      },
+      "lenhCai": {
+        "macos": "brew install maven",
+        "linux": "sudo apt install maven"
+      },
+      "phienBan": "3.10",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 10,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "mvn -v",
+      "hocKy": {
+        "khoa": "spring-boot",
+        "bai": "sb-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "tomcat",
+      "ten": "Apache Tomcat",
+      "nhom": "nen-chay",
+      "loai": "nen",
+      "lam": {
+        "vi": "Máy chủ chạy Servlet/JSP: môn PRJ301 và các hệ thống Java đời cũ.",
+        "en": "The server that runs Servlet/JSP: PRJ301 and older Java systems."
+      },
+      "tai": {
+        "chung": "https://tomcat.apache.org/download-10.cgi"
+      },
+      "phienBan": "10.1",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 15,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Bật Tomcat rồi mở http://localhost:8080: thấy trang chào của Tomcat.",
+        "en": "Start Tomcat and open http://localhost:8080: the Tomcat welcome page appears."
+      },
+      "loi": [
+        {
+          "vi": "Bài dùng jakarta.servlet mà chạy trên Tomcat 9 thì lỗi: Tomcat 9 dùng javax, từ Tomcat 10 trở lên dùng jakarta.",
+          "en": "Code using jakarta.servlet fails on Tomcat 9: version 9 uses javax, version 10 and later use jakarta."
+        },
+        {
+          "vi": "\"Port 8080 already in use\": có chương trình khác đang giữ cổng. Tắt nó, hoặc đổi cổng trong server.xml.",
+          "en": "\"Port 8080 already in use\": another program holds the port. Stop it, or change the port in server.xml."
+        }
+      ],
+      "hocKy": {
+        "khoa": "java-web-application-development",
+        "bai": "prj301-cai-moi-truong"
+      }
+    },
+    {
+      "id": "dotnet",
+      "ten": ".NET SDK",
+      "nhom": "nen-chay",
+      "loai": "nen",
+      "lam": {
+        "vi": "Biên dịch và chạy C#. Cài Visual Studio là đã có sẵn.",
+        "en": "Compiles and runs C#. It comes with Visual Studio."
+      },
+      "tai": {
+        "chung": "https://dotnet.microsoft.com/en-us/download"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Microsoft.DotNet.SDK.10"
+      },
+      "phienBan": "10 LTS",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "lenhKiem": "dotnet --version",
+      "loi": [
+        {
+          "vi": "Tài liệu cũ viết cho .NET 8, bản này hết hỗ trợ từ 10/11/2026. Dùng .NET 10 vẫn học được: đổi TargetFramework trong tệp .csproj thành net10.0.",
+          "en": "Older material targets .NET 8, whose support ended on 10 November 2026. .NET 10 works: set TargetFramework in the .csproj file to net10.0."
+        }
+      ]
+    },
+    {
+      "id": "python",
+      "ten": "Python",
+      "nhom": "nen-chay",
+      "loai": "nen",
+      "lam": {
+        "vi": "Chạy mã Python: dữ liệu, AI, tự động hoá, kịch bản nhỏ.",
+        "en": "Runs Python code: data, AI, automation, small scripts."
+      },
+      "tai": {
+        "chung": "https://www.python.org/downloads/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Python.Python.3.13",
+        "macos": "brew install python@3.13",
+        "linux": "sudo apt install python3 python3-venv"
+      },
+      "phienBan": "3.13",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (PSF).",
+        "en": "Free and open source (PSF)."
+      },
+      "lenhKiem": "python3 --version",
+      "loi": [
+        {
+          "vi": "Windows gõ python lại mở Microsoft Store: cài lại từ python.org và tick \"Add python.exe to PATH\".",
+          "en": "Typing python on Windows opens Microsoft Store: reinstall from python.org and tick \"Add python.exe to PATH\"."
+        }
+      ],
+      "hocKy": {
+        "khoa": "python",
+        "bai": "py-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "uv",
+      "ten": "uv",
+      "nhom": "nen-chay",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Tạo môi trường Python riêng cho từng dự án và cài thư viện rất nhanh.",
+        "en": "Creates one Python environment per project and installs packages very fast."
+      },
+      "tai": {
+        "chung": "https://docs.astral.sh/uv/getting-started/installation/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id astral-sh.uv",
+        "macos": "brew install uv",
+        "linux": "curl -LsSf https://astral.sh/uv/install.sh | sh"
+      },
+      "phienBan": "0.14",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0/MIT).",
+        "en": "Free and open source (Apache 2.0/MIT)."
+      },
+      "lenhKiem": "uv --version",
+      "hocKy": {
+        "khoa": "python",
+        "bai": "py-6-1-uv"
+      }
+    },
+    {
+      "id": "jupyter",
+      "ten": "JupyterLab",
+      "nhom": "nen-chay",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Viết Python theo từng ô và thấy ngay bảng, biểu đồ. Hợp để học dữ liệu và ML.",
+        "en": "Write Python in cells and see tables and charts at once. Good for data and ML."
+      },
+      "tai": {
+        "chung": "https://jupyter.org/install"
+      },
+      "lenhCai": {
+        "windows": "uv tool install jupyterlab",
+        "macos": "uv tool install jupyterlab",
+        "linux": "uv tool install jupyterlab"
+      },
+      "phienBan": "4.6",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (BSD).",
+        "en": "Free and open source (BSD)."
+      },
+      "lenhKiem": "jupyter lab --version"
+    },
+    {
+      "id": "colab",
+      "ten": "Google Colab",
+      "nhom": "nen-chay",
+      "loai": "online",
+      "lam": {
+        "vi": "Chạy Python trên trình duyệt, có GPU miễn phí theo giờ. Không phải cài gì.",
+        "en": "Runs Python in the browser with some free GPU time. Nothing to install."
+      },
+      "tai": {
+        "chung": "https://colab.research.google.com/"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Miễn phí, GPU có giới hạn và không được đảm bảo. Gói trả phí cho thêm giờ máy.",
+        "en": "Free; GPU time is limited and not guaranteed. Paid plans add more."
+      },
+      "kiemBangMat": {
+        "vi": "Mở sổ mới, chạy print(\"xin chao\").",
+        "en": "Open a new notebook and run print(\"hello\")."
+      }
+    },
+    {
+      "id": "gcc",
+      "ten": "GCC",
+      "nhom": "nen-chay",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Trình biên dịch C/C++. Trên Windows cài qua MSYS2, trên Mac dùng clang có sẵn của Apple.",
+        "en": "The C/C++ compiler. On Windows install it through MSYS2; on a Mac use the clang Apple provides."
+      },
+      "tai": {
+        "windows": "https://www.msys2.org/",
+        "macos": "https://developer.apple.com/xcode/resources/",
+        "linux": "https://gcc.gnu.org/install/binaries.html"
+      },
+      "lenhCai": {
+        "windows": "pacman -S mingw-w64-ucrt-x86_64-gcc",
+        "macos": "xcode-select --install",
+        "linux": "sudo apt install build-essential"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v3).",
+        "en": "Free and open source (GPL v3)."
+      },
+      "lenhKiem": "gcc --version",
+      "loi": [
+        {
+          "vi": "Windows: lệnh pacman chạy trong cửa sổ \"MSYS2 UCRT64\", không chạy trong PowerShell. Sau đó thêm C:\\msys64\\ucrt64\\bin vào PATH.",
+          "en": "Windows: run pacman inside the \"MSYS2 UCRT64\" window, not PowerShell. Then add C:\\msys64\\ucrt64\\bin to PATH."
+        }
+      ],
+      "hocKy": {
+        "khoa": "operating-systems-for-developers",
+        "bai": "os-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "expo-go",
+      "ten": "Expo Go",
+      "nhom": "nen-chay",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "App trên điện thoại để chạy thử app React Native: quét mã QR là thấy.",
+        "en": "A phone app to try your React Native app: scan the QR code."
+      },
+      "tai": {
+        "chung": "https://expo.dev/go"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí.",
+        "en": "Free."
+      },
+      "kiemBangMat": {
+        "vi": "Chạy npx expo start, quét mã QR bằng điện thoại cùng Wi-Fi.",
+        "en": "Run npx expo start and scan the QR code with a phone on the same Wi-Fi."
+      },
+      "loi": [
+        {
+          "vi": "Quét mã mà app xoay mãi: điện thoại và máy tính khác mạng, hoặc Wi-Fi trường chặn thiết bị nói chuyện với nhau. Chạy npx expo start --tunnel.",
+          "en": "The app spins after scanning: phone and computer are on different networks, or the school Wi-Fi isolates devices. Run npx expo start --tunnel."
+        }
+      ],
+      "hocKy": {
+        "khoa": "multiplatform-mobile-app-development",
+        "bai": "mma301-d1-4-moi-truong-expo"
+      }
+    },
+    {
+      "id": "foundry",
+      "ten": "Foundry",
+      "nhom": "nen-chay",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Viết, test và chạy thử hợp đồng thông minh Solidity trên máy mình.",
+        "en": "Write, test and run Solidity smart contracts on your machine."
+      },
+      "tai": {
+        "chung": "https://getfoundry.sh/introduction/installation"
+      },
+      "lenhCai": {
+        "macos": "curl -L https://foundry.paradigm.xyz | bash",
+        "linux": "curl -L https://foundry.paradigm.xyz | bash"
+      },
+      "phienBan": "1.11",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT/Apache 2.0).",
+        "en": "Free and open source (MIT/Apache 2.0)."
+      },
+      "lenhKiem": "forge --version",
+      "loi": [
+        {
+          "vi": "Windows: chạy trong WSL hoặc Git Bash. Cài xong phải gõ thêm foundryup.",
+          "en": "Windows: use WSL or Git Bash. After installing, run foundryup."
+        }
+      ]
+    },
+    {
+      "id": "unity",
+      "ten": "Unity Hub",
+      "nhom": "nen-chay",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Cài Unity và làm game bằng C#.",
+        "en": "Installs Unity for making games in C#."
+      },
+      "tai": {
+        "chung": "https://docs.unity3d.com/hub/manual/InstallHub.html"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Gói Personal miễn phí dưới một ngưỡng doanh thu Unity công bố.",
+        "en": "The Personal plan is free below a revenue threshold set by Unity."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo project 2D và bấm Play.",
+        "en": "Create a 2D project and press Play."
+      }
+    },
+    {
+      "id": "wsl",
+      "ten": "WSL 2 (Ubuntu)",
+      "nhom": "terminal",
+      "loai": "nen",
+      "lam": {
+        "vi": "Có một máy Linux thật ngay trong Windows. Nhờ nó mọi lệnh trong khoá chạy y hệt bài giảng.",
+        "en": "A real Linux inside Windows, so every command in the course behaves exactly as shown."
+      },
+      "tai": {
+        "windows": "https://learn.microsoft.com/en-us/windows/wsl/install"
+      },
+      "lenhCai": {
+        "windows": "wsl --install"
+      },
+      "phienBan": "3.0",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "lenhKiem": "wsl --version",
+      "loi": [
+        {
+          "vi": "Báo lỗi 0x80370102: chưa bật ảo hoá. Vào BIOS/UEFI bật Intel VT-x hoặc AMD-V (SVM).",
+          "en": "Error 0x80370102: virtualisation is off. Enable Intel VT-x or AMD-V (SVM) in BIOS/UEFI."
+        }
+      ],
+      "hocKy": {
+        "khoa": "linux-bash",
+        "bai": "lnx-0-3-cai-dat"
+      },
+      "thayO": {
+        "macos": {
+          "vi": "Không cần. Terminal của máy Mac chạy được các lệnh này.",
+          "en": "Not needed. The Mac terminal already runs these commands."
+        },
+        "linux": {
+          "vi": "Không cần. Máy bạn đã là Linux.",
+          "en": "Not needed. Your computer already runs Linux."
+        }
+      }
+    },
+    {
+      "id": "virtualbox",
+      "ten": "VirtualBox",
+      "nhom": "terminal",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Tạo máy ảo Linux hoặc Windows riêng để thử mà không sợ hỏng máy thật.",
+        "en": "Creates separate Linux or Windows virtual machines, so experiments cannot break your computer."
+      },
+      "tai": {
+        "chung": "https://www.virtualbox.org/wiki/Downloads"
+      },
+      "phienBan": "7.2",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 150,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v3). Gói mở rộng Extension Pack có giấy phép riêng.",
+        "en": "Free and open source (GPL v3). The Extension Pack has its own licence."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo và bật được một máy ảo Ubuntu.",
+        "en": "Create and start one Ubuntu virtual machine."
+      }
+    },
+    {
+      "id": "multipass",
+      "ten": "Multipass",
+      "nhom": "terminal",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Tạo máy ảo Ubuntu bằng một dòng lệnh. Hợp để dựng cụm nhiều máy.",
+        "en": "Creates Ubuntu virtual machines with one command. Handy for multi-node labs."
+      },
+      "tai": {
+        "chung": "https://canonical.com/multipass/install"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Canonical.Multipass",
+        "macos": "brew install --cask multipass",
+        "linux": "sudo snap install multipass"
+      },
+      "phienBan": "1.17",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 155,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v3).",
+        "en": "Free and open source (GPL v3)."
+      },
+      "lenhKiem": "multipass version",
+      "hocKy": {
+        "khoa": "infrastructure-as-code",
+        "bai": "iac-0-1-lab"
+      }
+    },
+    {
+      "id": "docker-desktop",
+      "ten": "Docker Desktop",
+      "nhom": "container",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Chạy cơ sở dữ liệu, Redis, Kafka… trong hộp riêng, không cài thẳng lên máy. Có cửa sổ xem container, log và ổ dữ liệu.",
+        "en": "Runs databases, Redis, Kafka and more in separate boxes instead of on your machine. Its window shows containers, logs and volumes."
+      },
+      "tai": {
+        "windows": "https://docs.docker.com/desktop/setup/install/windows-install/",
+        "macos": "https://docs.docker.com/desktop/setup/install/mac-install/",
+        "linux": "https://docs.docker.com/desktop/setup/install/linux/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Docker.DockerDesktop",
+        "macos": "brew install --cask docker-desktop"
+      },
+      "phienBan": "4.103",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 550,
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí cho cá nhân, việc học, dự án mã nguồn mở phi thương mại và công ty dưới 250 người có doanh thu dưới 10 triệu USD/năm. Công ty lớn hơn phải mua gói.",
+        "en": "Free for personal use, education, non-commercial open source, and companies under 250 people and under 10 million USD a year. Larger companies need a subscription."
+      },
+      "lenhKiem": "docker run hello-world",
+      "yeuCau": {
+        "vi": "Windows cần WSL 2 và 8 GB RAM. macOS cần 4 GB RAM. Máy Linux cài Docker Engine là đủ. Thích ứng dụng khác thì OrbStack, Podman Desktop hoặc Rancher Desktop cũng chạy được các lệnh docker trong khoá.",
+        "en": "Windows needs WSL 2 and 8 GB RAM. macOS needs 4 GB RAM. On Linux, Docker Engine is enough. OrbStack, Podman Desktop and Rancher Desktop also run the docker commands in this course."
+      },
+      "loi": [
+        {
+          "vi": "\"Cannot connect to the Docker daemon\": ứng dụng Docker Desktop chưa mở. Mở nó và chờ góc dưới trái báo Engine running.",
+          "en": "\"Cannot connect to the Docker daemon\": the Docker Desktop app is not running. Open it and wait for \"Engine running\" at the bottom left."
+        },
+        {
+          "vi": "Windows báo thiếu WSL: mở PowerShell quyền quản trị, chạy wsl --update rồi khởi động lại máy.",
+          "en": "Windows says WSL is missing: in an administrator PowerShell run wsl --update, then restart."
+        }
+      ],
+      "hocKy": {
+        "khoa": "docker",
+        "bai": "dk-0-2-cai-dat"
+      }
+    },
+    {
+      "id": "docker-engine",
+      "ten": "Docker Engine",
+      "nhom": "container",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Bản Docker cho Linux và máy chủ thật, chỉ có dòng lệnh.",
+        "en": "Docker for Linux and real servers, command line only."
+      },
+      "tai": {
+        "linux": "https://docs.docker.com/engine/install/"
+      },
+      "phienBan": "29.10",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "docker version",
+      "loi": [
+        {
+          "vi": "\"permission denied\" khi gõ docker: thêm mình vào nhóm bằng sudo usermod -aG docker $USER rồi đăng xuất, đăng nhập lại.",
+          "en": "\"permission denied\" with docker: run sudo usermod -aG docker $USER, then log out and in again."
+        }
+      ],
+      "hocKy": {
+        "khoa": "docker",
+        "bai": "dk-0-2-cai-dat"
+      },
+      "thayO": {
+        "windows": {
+          "vi": "Đã nằm sẵn trong Docker Desktop.",
+          "en": "Already included in Docker Desktop."
+        },
+        "macos": {
+          "vi": "Đã nằm sẵn trong Docker Desktop.",
+          "en": "Already included in Docker Desktop."
+        }
+      }
+    },
+    {
+      "id": "orbstack",
+      "ten": "OrbStack",
+      "nhom": "container",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Chạy Docker trên máy Mac, nhẹ và khởi động nhanh. Thay được Docker Desktop.",
+        "en": "Runs Docker on a Mac, light and quick to start. Can replace Docker Desktop."
+      },
+      "tai": {
+        "macos": "https://orbstack.dev/download"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask orbstack"
+      },
+      "phienBan": "2.2",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 450,
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí khi dùng cá nhân và học tập. Dùng cho công việc kiếm tiền phải mua.",
+        "en": "Free for personal and educational use. Commercial work needs a licence."
+      },
+      "lenhKiem": "docker run hello-world",
+      "hocKy": {
+        "khoa": "docker",
+        "bai": "dk-0-2-cai-dat"
+      },
+      "thayO": {
+        "windows": {
+          "vi": "Chỉ có trên macOS. Dùng Docker Desktop.",
+          "en": "macOS only. Use Docker Desktop."
+        },
+        "linux": {
+          "vi": "Chỉ có trên macOS. Dùng Docker Engine.",
+          "en": "macOS only. Use Docker Engine."
+        }
+      }
+    },
+    {
+      "id": "podman-desktop",
+      "ten": "Podman Desktop",
+      "nhom": "container",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Lựa chọn mã nguồn mở thay Docker Desktop, không có điều kiện bản quyền theo cỡ công ty.",
+        "en": "The open source alternative to Docker Desktop, with no company-size licence condition."
+      },
+      "tai": {
+        "chung": "https://podman-desktop.io/downloads"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id RedHat.Podman-Desktop",
+        "macos": "brew install --cask podman-desktop"
+      },
+      "phienBan": "1.31",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 230,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "podman run hello-world",
+      "hocKy": {
+        "khoa": "docker",
+        "bai": "dk-0-2-cai-dat"
+      }
+    },
+    {
+      "id": "kubectl",
+      "ten": "kubectl",
+      "nhom": "container",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Lệnh điều khiển Kubernetes.",
+        "en": "The command that drives Kubernetes."
+      },
+      "tai": {
+        "windows": "https://kubernetes.io/docs/tasks/tools/install-kubectl-windows/",
+        "macos": "https://kubernetes.io/docs/tasks/tools/install-kubectl-macos/",
+        "linux": "https://kubernetes.io/docs/tasks/tools/install-kubectl-linux/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Kubernetes.kubectl",
+        "macos": "brew install kubernetes-cli"
+      },
+      "phienBan": "1.38",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "kubectl version --client",
+      "hocKy": {
+        "khoa": "kubernetes",
+        "bai": "k8s-0-3-lab"
+      }
+    },
+    {
+      "id": "kind",
+      "ten": "kind",
+      "nhom": "container",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Dựng một cụm Kubernetes thật ngay trong Docker trên máy bạn.",
+        "en": "Builds a real Kubernetes cluster inside Docker on your machine."
+      },
+      "tai": {
+        "chung": "https://kind.sigs.k8s.io/docs/user/quick-start/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Kubernetes.kind",
+        "macos": "brew install kind"
+      },
+      "phienBan": "0.33",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "kind version",
+      "hocKy": {
+        "khoa": "kubernetes",
+        "bai": "k8s-0-3-lab"
+      }
+    },
+    {
+      "id": "helm",
+      "ten": "Helm",
+      "nhom": "container",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Cài phần mềm vào Kubernetes theo gói đóng sẵn.",
+        "en": "Installs software into Kubernetes from ready-made packages."
+      },
+      "tai": {
+        "chung": "https://helm.sh/docs/intro/install/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Helm.Helm",
+        "macos": "brew install helm"
+      },
+      "phienBan": "4.3",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "helm version",
+      "hocKy": {
+        "khoa": "kubernetes"
+      }
+    },
+    {
+      "id": "headlamp",
+      "ten": "Headlamp",
+      "nhom": "container",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Cửa sổ xem cụm Kubernetes: pod nào chạy, pod nào lỗi, log ra sao. Dự án thuộc cộng đồng Kubernetes.",
+        "en": "A window onto your Kubernetes cluster: which pods run, which fail, and their logs. A Kubernetes community project."
+      },
+      "tai": {
+        "chung": "https://headlamp.dev/docs/latest/installation/desktop/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Headlamp.Headlamp",
+        "macos": "brew install --cask headlamp"
+      },
+      "phienBan": "0.47",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 150,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở Headlamp, chọn cụm kind, vào Workloads thấy các pod.",
+        "en": "Open Headlamp, pick the kind cluster, open Workloads and see the pods."
+      }
+    },
+    {
+      "id": "k9s",
+      "ten": "k9s",
+      "nhom": "container",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Xem và điều khiển Kubernetes trong terminal bằng phím tắt, không phải gõ lệnh dài.",
+        "en": "Watch and drive Kubernetes inside the terminal with shortcuts instead of long commands."
+      },
+      "tai": {
+        "chung": "https://k9scli.io/topics/install/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Derailed.k9s",
+        "macos": "brew install k9s"
+      },
+      "phienBan": "0.60",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "k9s version"
+    },
+    {
+      "id": "lens",
+      "ten": "Lens",
+      "nhom": "container",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Ứng dụng xem Kubernetes nhiều công ty dùng.",
+        "en": "A Kubernetes desktop app many companies use."
+      },
+      "tai": {
+        "chung": "https://lenshq.io/download"
+      },
+      "phienBan": "2026.12",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 230,
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Gói Personal miễn phí cho sinh viên và công ty nhỏ. Tổ chức có doanh thu hoặc vốn trên 10 triệu USD phải mua.",
+        "en": "The Personal plan is free for students and small companies. Organisations above 10 million USD in revenue or funding must pay."
+      },
+      "kiemBangMat": {
+        "vi": "Mở Lens, chọn cụm từ kubeconfig.",
+        "en": "Open Lens and pick the cluster from your kubeconfig."
+      }
+    },
+    {
+      "id": "postgresql",
+      "ten": "PostgreSQL",
+      "nhom": "co-so-du-lieu",
+      "loai": "nen",
+      "lam": {
+        "vi": "Máy chủ cơ sở dữ liệu quan hệ. Chạy bằng Docker là gọn nhất; cài thẳng cũng được.",
+        "en": "The relational database server. Docker is the tidiest way to run it; a native install works too."
+      },
+      "tai": {
+        "windows": "https://www.postgresql.org/download/windows/",
+        "macos": "https://www.postgresql.org/download/macosx/",
+        "linux": "https://www.postgresql.org/download/linux/"
+      },
+      "lenhCai": {
+        "windows": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17",
+        "macos": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17",
+        "linux": "docker run -d --name pg-hoc -e POSTGRES_PASSWORD=hoc123 -p 5432:5432 -v pg-hoc:/var/lib/postgresql/data postgres:17"
+      },
+      "phienBan": "19",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (PostgreSQL License).",
+        "en": "Free and open source (PostgreSQL License)."
+      },
+      "lenhKiem": "docker exec pg-hoc psql -U postgres -c \"select version()\"",
+      "loi": [
+        {
+          "vi": "\"port is already allocated\": máy đã có một PostgreSQL khác giữ cổng 5432. Đổi thành -p 5433:5432.",
+          "en": "\"port is already allocated\": another PostgreSQL holds port 5432. Use -p 5433:5432 instead."
+        }
+      ],
+      "hocKy": {
+        "khoa": "postgresql",
+        "bai": "postgresql-0-3-cai-dat"
+      }
+    },
+    {
+      "id": "dbeaver",
+      "ten": "DBeaver Community",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Một ứng dụng mở được gần như mọi cơ sở dữ liệu quan hệ: PostgreSQL, SQL Server, MySQL, SQLite. Tạo bảng, xem dữ liệu, vẽ sơ đồ ER.",
+        "en": "One app for almost every relational database: PostgreSQL, SQL Server, MySQL, SQLite. Create tables, browse data, draw ER diagrams."
+      },
+      "tai": {
+        "chung": "https://dbeaver.io/download/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id DBeaver.DBeaver.Community",
+        "macos": "brew install --cask dbeaver-community"
+      },
+      "phienBan": "26.3",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 125,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "New Database Connection, PostgreSQL, bấm Test Connection và thấy \"Connected\".",
+        "en": "New Database Connection, PostgreSQL, press Test Connection and read \"Connected\"."
+      },
+      "loi": [
+        {
+          "vi": "Lần đầu kết nối nó hỏi tải driver: bấm Download, cần có mạng.",
+          "en": "The first connection asks to download a driver: press Download; it needs the internet."
+        }
+      ],
+      "hocKy": {
+        "khoa": "postgresql",
+        "bai": "postgresql-0-3-cai-dat"
+      }
+    },
+    {
+      "id": "pgadmin",
+      "ten": "pgAdmin 4",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Ứng dụng dành riêng cho PostgreSQL, vẽ kế hoạch truy vấn thành hình.",
+        "en": "The dedicated PostgreSQL app; it draws query plans as pictures."
+      },
+      "tai": {
+        "windows": "https://www.pgadmin.org/download/pgadmin-4-windows/",
+        "macos": "https://www.pgadmin.org/download/pgadmin-4-macos/",
+        "linux": "https://www.pgadmin.org/download/pgadmin-4-apt/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id PostgreSQL.pgAdmin",
+        "macos": "brew install --cask pgadmin4"
+      },
+      "phienBan": "9.20",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (PostgreSQL License).",
+        "en": "Free and open source (PostgreSQL License)."
+      },
+      "kiemBangMat": {
+        "vi": "Register Server, điền localhost, cổng 5432, user postgres: mở được cây Databases.",
+        "en": "Register Server with localhost, port 5432, user postgres: the Databases tree opens."
+      },
+      "hocKy": {
+        "khoa": "postgresql",
+        "bai": "postgresql-0-3-cai-dat"
+      }
+    },
+    {
+      "id": "sql-server",
+      "ten": "SQL Server Developer",
+      "nhom": "co-so-du-lieu",
+      "loai": "nen",
+      "lam": {
+        "vi": "Máy chủ cơ sở dữ liệu của môn DBI202 và PRJ301. Bản Developer đủ tính năng.",
+        "en": "The database server for DBI202 and PRJ301. The Developer edition has every feature."
+      },
+      "tai": {
+        "windows": "https://www.microsoft.com/en-us/sql-server/sql-server-downloads",
+        "linux": "https://learn.microsoft.com/en-us/sql/linux/install-upgrade/quickstart-install-docker",
+        "macos": "https://learn.microsoft.com/en-us/sql/linux/install-upgrade/quickstart-install-docker"
+      },
+      "phienBan": "2025",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí, chỉ được dùng để học, viết và kiểm thử; không được chạy hệ thống thật. Bản Express cũng miễn phí và được chạy thật, có giới hạn dung lượng.",
+        "en": "Free for learning, development and testing only, not for production. Express is free too and allowed in production, with size limits."
+      },
+      "lenhKiem": "sqlcmd -S localhost -E -Q \"SELECT @@VERSION\"",
+      "yeuCau": {
+        "vi": "Chỉ chạy trên máy Intel/AMD 64-bit, cần tối thiểu 6 GB trống. Windows 10 trở lên.",
+        "en": "Intel/AMD 64-bit only, at least 6 GB free. Windows 10 or later."
+      },
+      "loi": [
+        {
+          "vi": "Lệnh kiểm báo \"Login failed for user sa\" ngay sau khi chạy container: lần đầu SQL Server cần 1 đến 2 phút để dựng dữ liệu. Đợi rồi chạy lại.",
+          "en": "The check says \"Login failed for user sa\" right after starting the container: the first start needs 1 to 2 minutes. Wait and run it again."
+        },
+        {
+          "vi": "Máy Mac chip Apple: Microsoft ghi rõ không thử và không hỗ trợ chạy SQL Server qua lớp giả lập, nên có thể hỏng bất chợt. Cách chắc hơn: luyện trên Code Lab hoặc dùng máy Windows.",
+          "en": "Apple silicon Macs: Microsoft states that running SQL Server under emulation is not tested or supported, so it can break. Safer: practise on Code Lab or use a Windows machine."
+        },
+        {
+          "vi": "Không kết nối được: tên máy chủ là localhost với bản Developer, là .\\SQLEXPRESS với bản Express.",
+          "en": "Cannot connect: the server name is localhost for Developer and .\\SQLEXPRESS for Express."
+        }
+      ],
+      "hocKy": {
+        "khoa": "introduction-to-databases",
+        "bai": "dbi202-cai-dat"
+      },
+      "lenhCai": {
+        "macos": "docker run -d --name sql-hoc --platform linux/amd64 -e \"ACCEPT_EULA=Y\" -e \"MSSQL_SA_PASSWORD=Hoc123456\" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest",
+        "linux": "docker run -d --name sql-hoc --platform linux/amd64 -e \"ACCEPT_EULA=Y\" -e \"MSSQL_SA_PASSWORD=Hoc123456\" -p 1433:1433 mcr.microsoft.com/mssql/server:2022-latest"
+      },
+      "lenhKiemO": {
+        "macos": "docker exec sql-hoc /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Hoc123456 -C -Q \"SELECT @@VERSION\"",
+        "linux": "docker exec sql-hoc /opt/mssql-tools18/bin/sqlcmd -S localhost -U sa -P Hoc123456 -C -Q \"SELECT @@VERSION\""
+      },
+      "luuYO": {
+        "macos": {
+          "vi": "Microsoft không làm bộ cài cho macOS nên chạy bằng Docker, cần 2 GB RAM trống. Mac chip Intel chạy thẳng. Mac chip Apple (M1 trở lên): mở Docker Desktop, Settings, General, bật mục Use Rosetta trước. Cách này đủ để học nhưng Microsoft không hỗ trợ; trước ngày thi hãy luyện trên máy Windows của trường.",
+          "en": "Microsoft has no macOS installer, so it runs in Docker and needs 2 GB of free RAM. Intel Macs run it directly. On Apple chips (M1 and later), open Docker Desktop, Settings, General and turn on Use Rosetta first. This is enough for learning but Microsoft does not support it; practise on a school Windows machine before the exam."
+        },
+        "linux": {
+          "vi": "Chạy bằng Docker, cần máy Intel hoặc AMD và 2 GB RAM trống.",
+          "en": "Runs in Docker and needs an Intel or AMD machine with 2 GB of free RAM."
+        }
+      }
+    },
+    {
+      "id": "ssms",
+      "ten": "SQL Server Management Studio (SSMS)",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Ứng dụng chính thức để tạo database, viết truy vấn và vẽ sơ đồ cho SQL Server. Phòng máy của trường dùng nó.",
+        "en": "The official app to create databases, write queries and draw diagrams for SQL Server. School labs use it."
+      },
+      "tai": {
+        "windows": "https://learn.microsoft.com/en-us/ssms/install/install"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Microsoft.SQLServerManagementStudio.22"
+      },
+      "phienBan": "22",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí.",
+        "en": "Free."
+      },
+      "kiemBangMat": {
+        "vi": "Connect tới localhost, chuột phải Databases thấy mục \"New Database…\".",
+        "en": "Connect to localhost, right-click Databases and see \"New Database…\"."
+      },
+      "yeuCau": {
+        "vi": "Chỉ có trên Windows, cần ít nhất 4 GB trống. SSMS 22 cần Windows 11; máy Windows 10 dùng VS Code với phần mở rộng MSSQL.",
+        "en": "Windows only, at least 4 GB free. SSMS 22 needs Windows 11; on Windows 10 use VS Code with the MSSQL extension."
+      },
+      "loi": [
+        {
+          "vi": "Báo \"certificate chain was issued by an authority that is not trusted\": tick \"Trust server certificate\" (chỉ làm vậy với máy của mình).",
+          "en": "\"certificate chain was issued by an authority that is not trusted\": tick \"Trust server certificate\" (only for your own machine)."
+        }
+      ],
+      "hocKy": {
+        "khoa": "introduction-to-databases",
+        "bai": "dbi202-cai-dat"
+      },
+      "thayO": {
+        "macos": {
+          "vi": "Chỉ có trên Windows. Dùng VS Code MSSQL hoặc DBeaver, nối vào cùng SQL Server.",
+          "en": "Windows only. Use VS Code MSSQL or DBeaver with the same SQL Server."
+        },
+        "linux": {
+          "vi": "Chỉ có trên Windows. Dùng VS Code MSSQL hoặc DBeaver, nối vào cùng SQL Server.",
+          "en": "Windows only. Use VS Code MSSQL or DBeaver with the same SQL Server."
+        }
+      }
+    },
+    {
+      "id": "vscode-mssql",
+      "ten": "VS Code MSSQL",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Phần mở rộng chính thức của Microsoft để làm việc với SQL Server trong VS Code. Thay cho Azure Data Studio đã ngừng từ 28/02/2026.",
+        "en": "Microsoft's official VS Code extension for SQL Server. It replaces Azure Data Studio, retired on 28 February 2026."
+      },
+      "tai": {
+        "chung": "https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql"
+      },
+      "lenhCai": {
+        "windows": "code --install-extension ms-mssql.mssql",
+        "macos": "code --install-extension ms-mssql.mssql",
+        "linux": "code --install-extension ms-mssql.mssql"
+      },
+      "phienBan": "1.48",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí.",
+        "en": "Free."
+      },
+      "kiemBangMat": {
+        "vi": "Bấm biểu tượng SQL Server ở thanh trái, Add Connection tới localhost.",
+        "en": "Click the SQL Server icon on the left bar and add a connection to localhost."
+      },
+      "hocKy": {
+        "khoa": "introduction-to-databases",
+        "bai": "dbi202-cai-dat"
+      }
+    },
+    {
+      "id": "mysql",
+      "ten": "MySQL",
+      "nhom": "co-so-du-lieu",
+      "loai": "nen",
+      "lam": {
+        "vi": "Cơ sở dữ liệu quan hệ phổ biến trong web PHP/Java và một số đồ án.",
+        "en": "A relational database common in PHP/Java web apps and some projects."
+      },
+      "tai": {
+        "chung": "https://dev.mysql.com/downloads/mysql/"
+      },
+      "lenhCai": {
+        "windows": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 3306:3306 mysql:8.4",
+        "macos": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 3306:3306 mysql:8.4",
+        "linux": "docker run -d --name mysql-hoc -e MYSQL_ROOT_PASSWORD=hoc123 -p 3306:3306 mysql:8.4"
+      },
+      "phienBan": "8.4 LTS",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v2).",
+        "en": "Free and open source (GPL v2)."
+      },
+      "lenhKiem": "docker exec -it mysql-hoc mysql -uroot -p -e \"select version()\""
+    },
+    {
+      "id": "mongodb",
+      "ten": "MongoDB Community",
+      "nhom": "co-so-du-lieu",
+      "loai": "nen",
+      "lam": {
+        "vi": "Máy chủ cơ sở dữ liệu dạng tài liệu.",
+        "en": "The document database server."
+      },
+      "tai": {
+        "chung": "https://www.mongodb.com/try/download/community"
+      },
+      "lenhCai": {
+        "windows": "docker run -d --name mongo-hoc -p 27017:27017 -v mongo-hoc:/data/db mongo:8.0",
+        "macos": "docker run -d --name mongo-hoc -p 27017:27017 -v mongo-hoc:/data/db mongo:8.0",
+        "linux": "docker run -d --name mongo-hoc -p 27017:27017 -v mongo-hoc:/data/db mongo:8.0"
+      },
+      "phienBan": "9.0",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí theo giấy phép SSPL. Chỉ người bán MongoDB như một dịch vụ mới bị ràng buộc.",
+        "en": "Free under the SSPL licence. Only those selling MongoDB as a service are restricted."
+      },
+      "lenhKiem": "docker exec mongo-hoc mongosh --quiet --eval \"db.version()\"",
+      "hocKy": {
+        "khoa": "mongodb",
+        "bai": "mgo-0-2-moi-truong-lab"
+      }
+    },
+    {
+      "id": "compass",
+      "ten": "MongoDB Compass",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Ứng dụng chính thức của MongoDB: bấm để tạo database, xem và sửa tài liệu, dựng truy vấn.",
+        "en": "MongoDB's official app: click to create a database, browse and edit documents, build queries."
+      },
+      "tai": {
+        "chung": "https://www.mongodb.com/try/download/compass"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id MongoDB.Compass.Full",
+        "macos": "brew install --cask mongodb-compass"
+      },
+      "phienBan": "1.54",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 195,
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí, mã nguồn xem được.",
+        "en": "Free to use, source available."
+      },
+      "kiemBangMat": {
+        "vi": "Dán chuỗi kết nối, bấm Connect, thấy danh sách database bên trái.",
+        "en": "Paste the connection string, press Connect and see the database list on the left."
+      },
+      "yeuCau": {
+        "vi": "Windows 10, macOS 11 hoặc Ubuntu 20.04 trở lên.",
+        "en": "Windows 10, macOS 11 or Ubuntu 20.04 and later."
+      },
+      "loi": [
+        {
+          "vi": "Kết nối treo rồi báo ECONNREFUSED 127.0.0.1:27017: thêm ?directConnection=true vào cuối chuỗi kết nối.",
+          "en": "It hangs and then reports ECONNREFUSED 127.0.0.1:27017: add ?directConnection=true to the connection string."
+        }
+      ],
+      "hocKy": {
+        "khoa": "mongodb",
+        "bai": "mgo-0-2-moi-truong-lab"
+      },
+      "chep": {
+        "nhan": {
+          "vi": "Chuỗi kết nối",
+          "en": "Connection string"
+        },
+        "giaTri": "mongodb://localhost:27017"
+      }
+    },
+    {
+      "id": "mongosh",
+      "ten": "mongosh",
+      "nhom": "co-so-du-lieu",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Vỏ lệnh của MongoDB. Có sẵn trong ảnh Docker mongo nên không bắt buộc cài riêng.",
+        "en": "The MongoDB shell. The mongo Docker image already includes it, so a separate install is optional."
+      },
+      "tai": {
+        "chung": "https://www.mongodb.com/try/download/shell"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id MongoDB.Shell",
+        "macos": "brew install mongosh"
+      },
+      "phienBan": "2.14",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "mongosh --version",
+      "hocKy": {
+        "khoa": "mongodb",
+        "bai": "mgo-0-2-moi-truong-lab"
+      }
+    },
+    {
+      "id": "atlas",
+      "ten": "MongoDB Atlas M0",
+      "nhom": "co-so-du-lieu",
+      "loai": "online",
+      "lam": {
+        "vi": "MongoDB chạy sẵn trên mạng. Dùng khi máy yếu, không cài được Docker, hoặc khi đưa đồ án lên mạng.",
+        "en": "MongoDB hosted for you. Use it when your computer cannot run Docker, or when your project goes online."
+      },
+      "tai": {
+        "chung": "https://www.mongodb.com/cloud/atlas/register"
+      },
+      "phienBan": "8.0",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Gói M0 giá 0 đồng: 512 MB, mỗi project một cụm. Gói lớn hơn tính tiền.",
+        "en": "The M0 tier costs nothing: 512 MB, one cluster per project. Larger tiers are paid."
+      },
+      "kiemBangMat": {
+        "vi": "Bấm Connect, chép chuỗi mongodb+srv:// vào Compass.",
+        "en": "Press Connect and paste the mongodb+srv:// string into Compass."
+      },
+      "loi": [
+        {
+          "vi": "Không kết nối được: Atlas chặn mọi địa chỉ lạ. Vào Network Access, thêm địa chỉ IP hiện tại của bạn. Đừng mở 0.0.0.0/0 cho dữ liệu thật.",
+          "en": "Cannot connect: Atlas blocks unknown addresses. Add your current IP under Network Access. Never open 0.0.0.0/0 for real data."
+        }
+      ],
+      "hocKy": {
+        "khoa": "mongodb",
+        "bai": "mgo-0-2-moi-truong-lab"
+      }
+    },
+    {
+      "id": "redis",
+      "ten": "Redis",
+      "nhom": "co-so-du-lieu",
+      "loai": "nen",
+      "lam": {
+        "vi": "Kho dữ liệu trong bộ nhớ: cache, hàng đợi, đếm.",
+        "en": "An in-memory data store for caches, queues and counters."
+      },
+      "tai": {
+        "chung": "https://redis.io/docs/latest/operate/oss_and_stack/install/"
+      },
+      "lenhCai": {
+        "windows": "docker run -d --name redis-hoc -p 6379:6379 redis:7.4-alpine",
+        "macos": "docker run -d --name redis-hoc -p 6379:6379 redis:7.4-alpine",
+        "linux": "docker run -d --name redis-hoc -p 6379:6379 redis:7.4-alpine"
+      },
+      "phienBan": "8",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí. Từ bản 8 có thể chọn giấy phép AGPLv3; bản 7.4 dùng RSALv2/SSPL.",
+        "en": "Free. Version 8 can be used under AGPLv3; version 7.4 uses RSALv2/SSPL."
+      },
+      "lenhKiem": "docker exec redis-hoc redis-cli ping",
+      "loi": [
+        {
+          "vi": "Không tìm thấy bộ cài Redis cho Windows: Redis chạy trên Windows qua Docker hoặc WSL.",
+          "en": "No Redis installer for Windows: on Windows it runs through Docker or WSL."
+        }
+      ],
+      "hocKy": {
+        "khoa": "redis",
+        "bai": "rd-0-2-cai-dat"
+      }
+    },
+    {
+      "id": "redis-insight",
+      "ten": "Redis Insight",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Ứng dụng chính thức để nhìn các khoá trong Redis, thời hạn sống và bộ nhớ chúng chiếm.",
+        "en": "The official app to see your Redis keys, their time to live and the memory they use."
+      },
+      "tai": {
+        "chung": "https://redis.io/insight/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id RedisInsight.RedisInsight",
+        "macos": "brew install --cask redis-insight"
+      },
+      "phienBan": "3.12",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 145,
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí, mã nguồn xem được.",
+        "en": "Free, source available."
+      },
+      "kiemBangMat": {
+        "vi": "Add Redis database, localhost cổng 6379: thấy danh sách khoá.",
+        "en": "Add Redis database, localhost port 6379: the key list appears."
+      },
+      "chep": {
+        "nhan": {
+          "vi": "Địa chỉ kết nối",
+          "en": "Connection URL"
+        },
+        "giaTri": "redis://localhost:6379"
+      }
+    },
+    {
+      "id": "kafka",
+      "ten": "Apache Kafka",
+      "nhom": "co-so-du-lieu",
+      "loai": "nen",
+      "lam": {
+        "vi": "Hệ thống truyền sự kiện, chạy bằng ảnh Docker chính thức apache/kafka.",
+        "en": "The event streaming system, run from the official apache/kafka Docker image."
+      },
+      "tai": {
+        "chung": "https://kafka.apache.org/community/downloads/"
+      },
+      "lenhCai": {
+        "windows": "docker run -d --name kafka-hoc -p 9092:9092 apache/kafka:4.4.0",
+        "macos": "docker run -d --name kafka-hoc -p 9092:9092 apache/kafka:4.4.0",
+        "linux": "docker run -d --name kafka-hoc -p 9092:9092 apache/kafka:4.4.0"
+      },
+      "phienBan": "4.4",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "docker exec kafka-hoc /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --list",
+      "hocKy": {
+        "khoa": "kafka",
+        "bai": "kafka-0-2-cai-dat"
+      }
+    },
+    {
+      "id": "kafka-ui",
+      "ten": "Kafbat UI",
+      "nhom": "co-so-du-lieu",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Trang web chạy trên máy bạn để nhìn topic, partition, tin nhắn và consumer của Kafka.",
+        "en": "A web page on your machine that shows Kafka topics, partitions, messages and consumers."
+      },
+      "tai": {
+        "chung": "https://github.com/kafbat/kafka-ui"
+      },
+      "phienBan": "1.5",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở http://localhost:8080 thấy cụm Kafka và danh sách topic.",
+        "en": "Open http://localhost:8080 and see the cluster and its topics."
+      },
+      "loi": [
+        {
+          "vi": "Nhiều bài cũ chỉ tới provectus/kafka-ui. Bản đó không ra bản mới từ 04/2024; kafbat/kafka-ui là nhánh được phát triển tiếp.",
+          "en": "Old guides point to provectus/kafka-ui, which has had no release since April 2024; kafbat/kafka-ui is the maintained fork."
+        }
+      ]
+    },
+    {
+      "id": "postman",
+      "ten": "Postman",
+      "nhom": "api",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Gửi thử request tới API, lưu thành bộ, chạy kiểm tra tự động.",
+        "en": "Sends API requests, saves them as collections and runs automated checks."
+      },
+      "tai": {
+        "chung": "https://www.postman.com/downloads/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Postman.Postman",
+        "macos": "brew install --cask postman"
+      },
+      "phienBan": "12.42",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Gói miễn phí cho một người dùng. Làm chung nhóm cần gói trả phí.",
+        "en": "The free plan covers one user. Team work needs a paid plan."
+      },
+      "kiemBangMat": {
+        "vi": "Gửi GET https://postman-echo.com/get và nhận mã 200.",
+        "en": "Send GET https://postman-echo.com/get and receive status 200."
+      },
+      "loi": [
+        {
+          "vi": "Gọi http://localhost từ bản web của Postman bị lỗi: dùng bản cài trên máy.",
+          "en": "Calling http://localhost from the Postman website fails: use the desktop app."
+        }
+      ],
+      "hocKy": {
+        "khoa": "api-design",
+        "bai": "api-0-2-bo-cong-cu"
+      }
+    },
+    {
+      "id": "bruno",
+      "ten": "Bruno",
+      "nhom": "api",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Giống Postman nhưng lưu request thành tệp trong dự án, nên cả nhóm dùng chung qua Git.",
+        "en": "Like Postman, but requests are files inside your project, so the team shares them through Git."
+      },
+      "tai": {
+        "chung": "https://www.usebruno.com/downloads"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Bruno.Bruno",
+        "macos": "brew install --cask bruno"
+      },
+      "phienBan": "4.4",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 175,
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Bản lõi mã nguồn mở (MIT), miễn phí. Có gói trả phí cho tính năng nâng cao.",
+        "en": "The core is open source (MIT) and free. Advanced features are paid."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo collection, gửi một GET và nhận mã 200.",
+        "en": "Create a collection, send one GET and receive status 200."
+      },
+      "hocKy": {
+        "khoa": "api-design",
+        "bai": "api-0-2-bo-cong-cu"
+      }
+    },
+    {
+      "id": "curl",
+      "ten": "curl",
+      "nhom": "api",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Gửi request bằng một dòng lệnh. Windows 10/11, macOS và hầu hết Linux có sẵn.",
+        "en": "Sends requests with one command. Already present on Windows 10/11, macOS and most Linux systems."
+      },
+      "tai": {
+        "chung": "https://curl.se/download.html"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (curl licence).",
+        "en": "Free and open source (curl licence)."
+      },
+      "lenhKiem": "curl --version",
+      "loi": [
+        {
+          "vi": "PowerShell bản cũ coi curl là tên khác của Invoke-WebRequest nên báo lỗi tham số: gõ curl.exe.",
+          "en": "Older PowerShell treats curl as Invoke-WebRequest and rejects the options: type curl.exe."
+        }
+      ],
+      "hocKy": {
+        "khoa": "api-design",
+        "bai": "api-0-2-bo-cong-cu"
+      }
+    },
+    {
+      "id": "react-devtools",
+      "ten": "React Developer Tools",
+      "nhom": "trinh-duyet",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Tiện ích trình duyệt để nhìn cây component, props và state đang chạy.",
+        "en": "A browser extension that shows the live component tree, props and state."
+      },
+      "tai": {
+        "chung": "https://react.dev/learn/react-developer-tools"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở trang React, bấm F12: có thêm thẻ Components.",
+        "en": "Open a React page and press F12: a Components tab appears."
+      }
+    },
+    {
+      "id": "chrome",
+      "ten": "Google Chrome (DevTools)",
+      "nhom": "trinh-duyet",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Trình duyệt kèm bộ công cụ F12: xem HTML, CSS, request, lỗi JavaScript.",
+        "en": "A browser with the F12 tools: inspect HTML, CSS, requests and JavaScript errors."
+      },
+      "tai": {
+        "chung": "https://www.google.com/chrome/"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "mien-phi",
+        "vi": "Miễn phí. Edge và Brave có cùng bộ DevTools.",
+        "en": "Free. Edge and Brave include the same DevTools."
+      },
+      "kiemBangMat": {
+        "vi": "Bấm F12, mở thẻ Console, gõ 1 + 1.",
+        "en": "Press F12, open Console and type 1 + 1."
+      },
+      "hocKy": {
+        "khoa": "web-foundations",
+        "bai": "wf-0-3-cai-dat-may"
+      }
+    },
+    {
+      "id": "stackblitz",
+      "ten": "StackBlitz",
+      "nhom": "trinh-duyet",
+      "loai": "online",
+      "lam": {
+        "vi": "Viết và chạy React, Node.js ngay trong trình duyệt, không cài gì.",
+        "en": "Write and run React and Node.js inside the browser; nothing to install."
+      },
+      "tai": {
+        "chung": "https://stackblitz.com/"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Miễn phí cho dự án công khai. Có gói trả phí.",
+        "en": "Free for public projects. Paid plans exist."
+      },
+      "kiemBangMat": {
+        "vi": "Bấm New Project, chọn React: trang chạy bên phải.",
+        "en": "Choose New Project, React: the page runs on the right."
+      }
+    },
+    {
+      "id": "awscli",
+      "ten": "AWS CLI v2",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Điều khiển AWS bằng lệnh. Việc bấm trên Console gần như đều có lệnh tương ứng.",
+        "en": "Drives AWS by command. Almost every Console click has a matching command."
+      },
+      "tai": {
+        "chung": "https://docs.aws.amazon.com/cli/latest/userguide/getting-started-install.html"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Amazon.AWSCLI",
+        "macos": "brew install awscli"
+      },
+      "phienBan": "2.44",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "aws --version",
+      "loi": [
+        {
+          "vi": "Tài khoản AWS có thể bị tính tiền thật. Đặt ngân sách và cảnh báo trước khi làm lab đầu tiên.",
+          "en": "An AWS account can cost real money. Set a budget and alert before the first lab."
+        }
+      ],
+      "hocKy": {
+        "khoa": "cloud-aws",
+        "bai": "aws-0-4-cong-cu"
+      }
+    },
+    {
+      "id": "azure-cli",
+      "ten": "Azure CLI",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Điều khiển Azure bằng lệnh az.",
+        "en": "Drives Azure with the az command."
+      },
+      "tai": {
+        "chung": "https://learn.microsoft.com/en-us/cli/azure/install-azure-cli"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Microsoft.AzureCLI"
+      },
+      "phienBan": "2",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "lenhKiem": "az version",
+      "hocKy": {
+        "khoa": "azure-devops",
+        "bai": "azd-0-1-lab"
+      }
+    },
+    {
+      "id": "terraform",
+      "ten": "Terraform",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Viết hạ tầng thành mã rồi tạo máy chủ, mạng, DNS bằng một lệnh.",
+        "en": "Write infrastructure as code, then create servers, networks and DNS with one command."
+      },
+      "tai": {
+        "chung": "https://developer.hashicorp.com/terraform/install"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Hashicorp.Terraform",
+        "macos": "brew install hashicorp/tap/terraform"
+      },
+      "phienBan": "1.17",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí để học và dùng nội bộ (giấy phép BSL). Không được dùng để dựng sản phẩm cạnh tranh với HashiCorp.",
+        "en": "Free for learning and internal use (BSL licence). You may not build a product that competes with HashiCorp."
+      },
+      "lenhKiem": "terraform version",
+      "hocKy": {
+        "khoa": "infrastructure-as-code",
+        "bai": "iac-0-1-lab"
+      }
+    },
+    {
+      "id": "opentofu",
+      "ten": "OpenTofu",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Nhánh mã nguồn mở của Terraform, cùng cú pháp và gần như cùng lệnh.",
+        "en": "The open source fork of Terraform, with the same syntax and nearly the same commands."
+      },
+      "tai": {
+        "chung": "https://opentofu.org/docs/intro/install/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id OpenTofu.Tofu",
+        "macos": "brew install opentofu"
+      },
+      "phienBan": "1.13",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MPL 2.0).",
+        "en": "Free and open source (MPL 2.0)."
+      },
+      "lenhKiem": "tofu version",
+      "hocKy": {
+        "khoa": "infrastructure-as-code",
+        "bai": "iac-0-1-lab"
+      }
+    },
+    {
+      "id": "ansible",
+      "ten": "Ansible",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Cấu hình nhiều máy chủ cùng lúc qua SSH.",
+        "en": "Configures many servers at once over SSH."
+      },
+      "tai": {
+        "chung": "https://docs.ansible.com/ansible/latest/installation_guide/intro_installation.html"
+      },
+      "lenhCai": {
+        "macos": "brew install ansible",
+        "linux": "uv tool install --with-executables-from ansible-core ansible"
+      },
+      "phienBan": "15",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v3).",
+        "en": "Free and open source (GPL v3)."
+      },
+      "lenhKiem": "ansible --version",
+      "loi": [
+        {
+          "vi": "Windows không chạy Ansible trực tiếp được: chạy nó trong WSL.",
+          "en": "Windows cannot run Ansible directly: use WSL."
+        }
+      ],
+      "hocKy": {
+        "khoa": "infrastructure-as-code",
+        "bai": "iac-0-1-lab"
+      }
+    },
+    {
+      "id": "jenkins",
+      "ten": "Jenkins",
+      "nhom": "ha-tang",
+      "loai": "nen",
+      "lam": {
+        "vi": "Máy chủ CI/CD có trang web để xem từng bước build.",
+        "en": "A CI/CD server with a web page showing every build step."
+      },
+      "tai": {
+        "chung": "https://www.jenkins.io/download/"
+      },
+      "phienBan": "LTS",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (MIT).",
+        "en": "Free and open source (MIT)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở http://localhost:8080, nhập mật khẩu lần đầu và thấy trang Dashboard.",
+        "en": "Open http://localhost:8080, enter the first password and see the Dashboard."
+      },
+      "hocKy": {
+        "khoa": "jenkins-gitlab-ci",
+        "bai": "jgc-0-1-lab"
+      }
+    },
+    {
+      "id": "grafana",
+      "ten": "Grafana",
+      "nhom": "ha-tang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Vẽ biểu đồ từ số liệu và log: CPU, số request, lỗi theo thời gian.",
+        "en": "Draws charts from metrics and logs: CPU, requests and errors over time."
+      },
+      "tai": {
+        "chung": "https://grafana.com/grafana/download?edition=oss"
+      },
+      "phienBan": "13.4",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (AGPL v3).",
+        "en": "Free and open source (AGPL v3)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở http://localhost:3000, đăng nhập admin/admin rồi đổi mật khẩu.",
+        "en": "Open http://localhost:3000, sign in as admin/admin and change the password."
+      },
+      "hocKy": {
+        "khoa": "observability-monitoring",
+        "bai": "obs-0-3-dung-moi-truong"
+      }
+    },
+    {
+      "id": "lnav",
+      "ten": "lnav",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Đọc tệp log trong terminal có tô màu, lọc lỗi và chạy SQL trên log.",
+        "en": "Reads log files in the terminal with colours, error filters and SQL."
+      },
+      "tai": {
+        "chung": "https://lnav.org/downloads"
+      },
+      "lenhCai": {
+        "macos": "brew install lnav",
+        "linux": "sudo apt install lnav"
+      },
+      "phienBan": "0.14",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (BSD).",
+        "en": "Free and open source (BSD)."
+      },
+      "lenhKiem": "lnav -V",
+      "hocKy": {
+        "khoa": "log-tu-a-den-z",
+        "bai": "log-2-6-cong-cu-khac"
+      }
+    },
+    {
+      "id": "k6",
+      "ten": "k6",
+      "nhom": "ha-tang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Giả lập hàng trăm người dùng gọi API cùng lúc để đo sức chịu tải.",
+        "en": "Simulates hundreds of users calling your API to measure load."
+      },
+      "tai": {
+        "chung": "https://grafana.com/docs/k6/latest/set-up/install-k6/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id GrafanaLabs.k6",
+        "macos": "brew install k6"
+      },
+      "phienBan": "2.4",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (AGPL v3).",
+        "en": "Free and open source (AGPL v3)."
+      },
+      "lenhKiem": "k6 version",
+      "hocKy": {
+        "khoa": "performance-load-testing",
+        "bai": "perf-0-3-cai-lab"
+      }
+    },
+    {
+      "id": "jmeter",
+      "ten": "Apache JMeter",
+      "nhom": "ha-tang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Đo tải bằng giao diện, nhiều đội kiểm thử dùng.",
+        "en": "Load testing with a graphical editor; many testing teams use it."
+      },
+      "tai": {
+        "chung": "https://jmeter.apache.org/download_jmeter.cgi"
+      },
+      "lenhCai": {
+        "macos": "brew install jmeter"
+      },
+      "phienBan": "5.6",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "jmeter -v",
+      "yeuCau": {
+        "vi": "Cần có JDK trước.",
+        "en": "Needs a JDK first."
+      },
+      "hocKy": {
+        "khoa": "performance-load-testing",
+        "bai": "perf-0-3-cai-lab"
+      }
+    },
+    {
+      "id": "wireshark",
+      "ten": "Wireshark",
+      "nhom": "mang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Nhìn từng gói tin đi qua card mạng, giải nghĩa từng tầng TCP/IP.",
+        "en": "Shows every packet on your network card and explains each TCP/IP layer."
+      },
+      "tai": {
+        "chung": "https://www.wireshark.org/download.html"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id WiresharkFoundation.Wireshark",
+        "macos": "brew install --cask wireshark-app"
+      },
+      "phienBan": "5.0",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 145,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v2).",
+        "en": "Free and open source (GPL v2)."
+      },
+      "kiemBangMat": {
+        "vi": "Chọn card mạng, bấm vây cá mập xanh, mở một trang web: gói tin chạy ra.",
+        "en": "Pick the network card, press the blue fin, open a web page: packets appear."
+      },
+      "loi": [
+        {
+          "vi": "Không thấy card mạng nào: Windows thiếu Npcap (tick khi cài), macOS chưa cài ChmodBPF đi kèm.",
+          "en": "No network cards listed: Windows lacks Npcap (tick it in setup); macOS lacks the bundled ChmodBPF."
+        }
+      ],
+      "hocKy": {
+        "khoa": "networking-for-developers",
+        "bai": "netdev-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "packet-tracer",
+      "ten": "Cisco Packet Tracer",
+      "nhom": "mang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Mô phỏng router, switch và máy tính để luyện mạng mà không cần thiết bị thật.",
+        "en": "Simulates routers, switches and PCs so you can practise networking without hardware."
+      },
+      "tai": {
+        "chung": "https://www.netacad.com/cisco-packet-tracer"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí cho người có tài khoản Cisco Networking Academy (đăng ký miễn phí).",
+        "en": "Free for Cisco Networking Academy learners (the account is free)."
+      },
+      "kiemBangMat": {
+        "vi": "Đặt hai máy tính, nối dây, đặt IP cùng mạng: ping được nhau.",
+        "en": "Place two PCs, connect them, give them IPs in one network: they can ping each other."
+      },
+      "hocKy": {
+        "khoa": "networking-for-developers",
+        "bai": "netdev-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "nmap",
+      "ten": "Nmap",
+      "nhom": "mang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Xem một máy đang mở cổng nào. Chỉ quét máy của mình hoặc máy được cho phép.",
+        "en": "Shows which ports a machine has open. Scan only machines you own or are allowed to test."
+      },
+      "tai": {
+        "chung": "https://nmap.org/download.html"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Insecure.Nmap",
+        "macos": "brew install nmap",
+        "linux": "sudo apt install nmap"
+      },
+      "phienBan": "7.99",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Miễn phí để dùng (giấy phép NPSL). Muốn gắn vào sản phẩm bán ra thì phải xin phép.",
+        "en": "Free to use (NPSL licence). Bundling it in a commercial product needs permission."
+      },
+      "lenhKiem": "nmap --version"
+    },
+    {
+      "id": "zap",
+      "ten": "ZAP",
+      "nhom": "mang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Quét lỗ hổng web phổ biến. Chỉ quét ứng dụng của mình.",
+        "en": "Scans for common web vulnerabilities. Scan only your own applications."
+      },
+      "tai": {
+        "chung": "https://www.zaproxy.org/download/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id ZAP.ZAP",
+        "macos": "brew install --cask zap"
+      },
+      "phienBan": "2.17",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 275,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Quick Start, Automated Scan tới http://localhost của bạn.",
+        "en": "Quick Start, Automated Scan on your own http://localhost."
+      },
+      "hocKy": {
+        "khoa": "web-security",
+        "bai": "sec-10-2-cong-cu"
+      }
+    },
+    {
+      "id": "burp",
+      "ten": "Burp Suite Community",
+      "nhom": "mang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Chặn và sửa request giữa trình duyệt và máy chủ để hiểu lỗ hổng web.",
+        "en": "Intercepts and edits requests between browser and server to study web flaws."
+      },
+      "tai": {
+        "chung": "https://portswigger.net/burp/communitydownload"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Bản Community miễn phí, ít tính năng tự động. Bản Professional trả tiền.",
+        "en": "The Community edition is free with fewer automatic features. Professional is paid."
+      },
+      "kiemBangMat": {
+        "vi": "Proxy, Open browser, vào một trang: request hiện trong HTTP history.",
+        "en": "Proxy, Open browser, visit a page: the request shows in HTTP history."
+      },
+      "hocKy": {
+        "khoa": "web-security"
+      }
+    },
+    {
+      "id": "openssl",
+      "ten": "OpenSSL",
+      "nhom": "mang",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Tạo khoá, chứng chỉ, băm và kiểm tra TLS bằng lệnh.",
+        "en": "Creates keys, certificates and hashes, and checks TLS from the command line."
+      },
+      "tai": {
+        "chung": "https://openssl-library.org/source/"
+      },
+      "lenhCai": {
+        "macos": "brew install openssl@3",
+        "linux": "sudo apt install openssl"
+      },
+      "phienBan": "3.5 LTS",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "openssl version",
+      "loi": [
+        {
+          "vi": "Trang chính thức chỉ có mã nguồn. Trên Windows, cách gọn nhất là dùng openssl có sẵn trong Git Bash hoặc WSL.",
+          "en": "The official site ships source only. On Windows the easy way is the openssl inside Git Bash or WSL."
+        }
+      ],
+      "hocKy": {
+        "khoa": "applied-cryptography"
+      }
+    },
+    {
+      "id": "ghidra",
+      "ten": "Ghidra",
+      "nhom": "mang",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Dịch ngược tệp chạy thành mã giả để đọc hiểu.",
+        "en": "Turns a compiled program back into readable pseudo-code."
+      },
+      "tai": {
+        "chung": "https://github.com/NationalSecurityAgency/ghidra/releases"
+      },
+      "phienBan": "12.2",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo project, kéo một tệp chạy vào, bấm Analyze.",
+        "en": "Create a project, drop in a binary and press Analyze."
+      },
+      "yeuCau": {
+        "vi": "Cần JDK 21.",
+        "en": "Needs JDK 21."
+      }
+    },
+    {
+      "id": "figma",
+      "ten": "Figma",
+      "nhom": "thiet-ke",
+      "loai": "online",
+      "lam": {
+        "vi": "Vẽ giao diện, tạo bản mẫu bấm được, chạy trên trình duyệt.",
+        "en": "Draw interfaces and clickable prototypes in the browser."
+      },
+      "tai": {
+        "chung": "https://www.figma.com/downloads/"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Gói Starter miễn phí. Sinh viên xin được gói Education.",
+        "en": "The Starter plan is free. Students can apply for the Education plan."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo tệp mới, vẽ một Frame.",
+        "en": "Create a new file and draw a Frame."
+      },
+      "hocKy": {
+        "khoa": "ux-ui-for-developers",
+        "bai": "uxui-0-1-cai-dat"
+      }
+    },
+    {
+      "id": "drawio",
+      "ten": "draw.io",
+      "nhom": "thiet-ke",
+      "loai": "online",
+      "lam": {
+        "vi": "Vẽ sơ đồ ER, luồng, kiến trúc, UML. Dùng trên web hoặc cài về máy.",
+        "en": "Draw ER, flow, architecture and UML diagrams. Use it on the web or install it."
+      },
+      "tai": {
+        "chung": "https://www.drawio.com/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id JGraph.Draw",
+        "macos": "brew install --cask drawio"
+      },
+      "phienBan": "33",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 150,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở app.diagrams.net, tạo sơ đồ trống.",
+        "en": "Open app.diagrams.net and create a blank diagram."
+      },
+      "hocKy": {
+        "khoa": "software-architecture",
+        "bai": "swarch-0-3-cai-dat"
+      }
+    },
+    {
+      "id": "staruml",
+      "ten": "StarUML",
+      "nhom": "thiet-ke",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Vẽ sơ đồ UML: lớp, tuần tự, use case.",
+        "en": "Draws UML diagrams: class, sequence, use case."
+      },
+      "tai": {
+        "chung": "https://staruml.io/download/"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask staruml"
+      },
+      "phienBan": "6.3",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 125,
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Tải về dùng thử miễn phí. Muốn dùng lâu dài và bỏ dấu bản dùng thử thì phải mua.",
+        "en": "The download is a free evaluation. Long-term use without the evaluation marks needs a licence."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo Class Diagram với hai lớp.",
+        "en": "Create a Class Diagram with two classes."
+      }
+    },
+    {
+      "id": "visual-paradigm",
+      "ten": "Visual Paradigm Community",
+      "nhom": "thiet-ke",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Vẽ UML đủ loại sơ đồ.",
+        "en": "Draws every kind of UML diagram."
+      },
+      "tai": {
+        "chung": "https://www.visual-paradigm.com/download/community.jsp"
+      },
+      "lenhCai": {
+        "macos": "brew install --cask visual-paradigm-ce"
+      },
+      "phienBan": "18.1",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 820,
+      "giayPhep": {
+        "loai": "co-dieu-kien",
+        "vi": "Bản Community chỉ miễn phí cho mục đích phi thương mại.",
+        "en": "The Community edition is free for non-commercial use only."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo Use Case Diagram với một Actor.",
+        "en": "Create a Use Case Diagram with one Actor."
+      }
+    },
+    {
+      "id": "davinci",
+      "ten": "DaVinci Resolve",
+      "nhom": "thiet-ke",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Dựng video, chỉnh màu, âm thanh.",
+        "en": "Edits video, colour and sound."
+      },
+      "tai": {
+        "chung": "https://www.blackmagicdesign.com/products/davinciresolve"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Bản thường miễn phí. Bản Studio trả tiền.",
+        "en": "The standard version is free. Studio is paid."
+      },
+      "kiemBangMat": {
+        "vi": "Tạo project, kéo một clip xuống timeline.",
+        "en": "Create a project and drop a clip on the timeline."
+      },
+      "hocKy": {
+        "khoa": "content-creator",
+        "bai": "cr-11-3-chon-phan-mem-dung"
+      }
+    },
+    {
+      "id": "obs",
+      "ten": "OBS Studio",
+      "nhom": "thiet-ke",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Quay màn hình và phát trực tiếp.",
+        "en": "Records your screen and streams live."
+      },
+      "tai": {
+        "chung": "https://obsproject.com/download"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id OBSProject.OBSStudio",
+        "macos": "brew install --cask obs"
+      },
+      "phienBan": "33",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 200,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (GPL v2).",
+        "en": "Free and open source (GPL v2)."
+      },
+      "kiemBangMat": {
+        "vi": "Thêm nguồn Display Capture, bấm Start Recording.",
+        "en": "Add a Display Capture source and press Start Recording."
+      }
+    },
+    {
+      "id": "ffmpeg",
+      "ten": "FFmpeg",
+      "nhom": "thiet-ke",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Cắt, đổi định dạng, nén video và âm thanh bằng lệnh.",
+        "en": "Cuts, converts and compresses video and audio from the command line."
+      },
+      "tai": {
+        "chung": "https://ffmpeg.org/download.html"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id Gyan.FFmpeg",
+        "macos": "brew install ffmpeg",
+        "linux": "sudo apt install ffmpeg"
+      },
+      "phienBan": "9.1",
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (LGPL/GPL).",
+        "en": "Free and open source (LGPL/GPL)."
+      },
+      "lenhKiem": "ffmpeg -version",
+      "hocKy": {
+        "khoa": "media-processing"
+      }
+    },
+    {
+      "id": "excel",
+      "ten": "Excel, Google Sheets",
+      "nhom": "thiet-ke",
+      "loai": "online",
+      "lam": {
+        "vi": "Bảng tính cho báo cáo, số liệu, ước lượng. Google Sheets chạy ngay trên trình duyệt.",
+        "en": "Spreadsheets for reports, numbers and estimates. Google Sheets runs in the browser."
+      },
+      "tai": {
+        "chung": "https://workspace.google.com/products/sheets/"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "co-ban-tra-phi",
+        "vi": "Google Sheets miễn phí. Excel cần Microsoft 365, nhiều trường cấp sẵn cho sinh viên.",
+        "en": "Google Sheets is free. Excel needs Microsoft 365, which many schools give students."
+      },
+      "kiemBangMat": {
+        "vi": "Mở một bảng mới, gõ =SUM(1,2).",
+        "en": "Open a new sheet and type =SUM(1,2)."
+      }
+    },
+    {
+      "id": "arduino-ide",
+      "ten": "Arduino IDE",
+      "nhom": "nhung",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Viết và nạp chương trình cho Arduino, ESP32. Có cửa sổ xem dữ liệu gửi về.",
+        "en": "Writes and uploads programs to Arduino and ESP32 boards, with a serial monitor."
+      },
+      "tai": {
+        "chung": "https://www.arduino.cc/en/software/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id ArduinoSA.IDE.stable",
+        "macos": "brew install --cask arduino-ide"
+      },
+      "phienBan": "2.3",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 190,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (AGPL v3).",
+        "en": "Free and open source (AGPL v3)."
+      },
+      "kiemBangMat": {
+        "vi": "Mở ví dụ Blink, nạp vào bo: đèn nháy.",
+        "en": "Open the Blink example and upload it: the light blinks."
+      },
+      "loi": [
+        {
+          "vi": "Không thấy cổng COM: bo dùng chip CH340 hoặc CP2102 cần driver, hoặc dây USB chỉ sạc không truyền dữ liệu.",
+          "en": "No COM port: boards with CH340 or CP2102 need a driver, or your USB cable only charges."
+        }
+      ]
+    },
+    {
+      "id": "esp-idf",
+      "ten": "ESP-IDF",
+      "nhom": "nhung",
+      "loai": "terminal",
+      "lam": {
+        "vi": "Bộ phát triển chính thức cho ESP32: biên dịch, nạp, xem log.",
+        "en": "The official toolkit for ESP32: build, flash and monitor."
+      },
+      "tai": {
+        "chung": "https://docs.espressif.com/projects/esp-idf/en/stable/esp32/get-started/index.html"
+      },
+      "ngayKiem": "2026-12-23",
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "idf.py --version"
+    },
+    {
+      "id": "rancher-desktop",
+      "ten": "Rancher Desktop",
+      "nhom": "container",
+      "loai": "giao-dien",
+      "lam": {
+        "vi": "Chạy Docker và Kubernetes trên máy, mã nguồn mở. Thêm một lựa chọn thay Docker Desktop.",
+        "en": "Runs Docker and Kubernetes locally; open source. Another alternative to Docker Desktop."
+      },
+      "tai": {
+        "chung": "https://rancherdesktop.io/"
+      },
+      "lenhCai": {
+        "windows": "winget install -e --id SUSE.RancherDesktop",
+        "macos": "brew install --cask rancher"
+      },
+      "phienBan": "1.25",
+      "ngayKiem": "2026-12-23",
+      "taiMB": 640,
+      "giayPhep": {
+        "loai": "ma-nguon-mo",
+        "vi": "Miễn phí, mã nguồn mở (Apache 2.0).",
+        "en": "Free and open source (Apache 2.0)."
+      },
+      "lenhKiem": "docker run hello-world"
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "khoa": "fullstack-project",
+  "ngayKiem": "2026-12-23",
+  "sau": "fp-0-9-bat-dau-khi-khong-co",
+  "caiDat": "fp-1-3-dung-khung",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 6
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 11
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 6
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "18",
+      "bai": "fp-2-2-prisma-ket-noi",
+      "soBai": 9
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "bai": "fp-7-3-ket-noi-that-bai",
+      "soBai": 1
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "fp-6-2-auth-frontend",
+      "soBai": 8
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-8-1",
+    "tool-7-1",
+    "tool-1-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

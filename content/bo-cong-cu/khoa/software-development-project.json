@@ -1,0 +1,100 @@
+{
+  "khoa": "software-development-project",
+  "ma": "SWP391",
+  "ngayKiem": "2026-12-23",
+  "sau": "swp391-chuan-dau-ra",
+  "caiDat": "swp391-tai-lieu-cong-cu",
+  "congCu": [
+    {
+      "id": "git",
+      "muc": "ngay",
+      "soBai": 6
+    },
+    {
+      "id": "jdk",
+      "muc": "ngay",
+      "soBai": 40,
+      "phu": true
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "canO": [
+        "macos",
+        "linux"
+      ],
+      "ghiChu": {
+        "vi": "Chạy SQL Server trong một hộp riêng. macOS bắt buộc vì SQL Server không có bản cài cho máy Mac; Linux dùng cách này là gọn nhất. Windows cài thẳng cơ sở dữ liệu lên máy thì không cần.",
+        "en": "Runs SQL Server in its own box. Required on macOS, because SQL Server has no Mac installer, and the tidiest way on Linux. Not needed on Windows if you install the databases directly."
+      }
+    },
+    {
+      "id": "sql-server",
+      "muc": "ngay",
+      "soBai": 15
+    },
+    {
+      "id": "netbeans",
+      "muc": "ngay",
+      "soBai": 20
+    },
+    {
+      "id": "tomcat",
+      "muc": "toi",
+      "bai": "swp391-6-3-deploy-java-web-mailtrap",
+      "soBai": 13
+    },
+    {
+      "id": "drawio",
+      "muc": "toi",
+      "bai": "swp391-2-ai-ba-prompts",
+      "soBai": 11
+    },
+    {
+      "id": "mysql",
+      "muc": "toi",
+      "bai": "swp391-3-2-mvc-api",
+      "soBai": 14
+    },
+    {
+      "id": "figma",
+      "muc": "toi",
+      "bai": "swp391-2-3-business-rules-prototyping",
+      "soBai": 2
+    },
+    {
+      "id": "staruml",
+      "muc": "toi",
+      "bai": "swp391-2-1-elicitation-srs",
+      "soBai": 2
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "swp391-5-2-system-test-template3",
+      "soBai": 4
+    },
+    {
+      "id": "jmeter",
+      "muc": "toi",
+      "bai": "swp391-5-1-testing-bug-tracking",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-8-1",
+    "tool-6-1",
+    "tool-1-1",
+    "tool-7-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

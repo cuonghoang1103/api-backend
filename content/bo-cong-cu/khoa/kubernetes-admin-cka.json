@@ -1,0 +1,98 @@
+{
+  "khoa": "kubernetes-admin-cka",
+  "ngayKiem": "2026-12-23",
+  "sau": "cka-0-9-bat-dau-khi-khong-co",
+  "caiDat": "cka-0-1-lab",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 8
+    },
+    {
+      "id": "kubectl",
+      "muc": "ngay",
+      "phienBan": "1.37",
+      "soBai": 72
+    },
+    {
+      "id": "kind",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "multipass",
+      "muc": "ngay",
+      "soBai": 8
+    },
+    {
+      "id": "helm",
+      "muc": "toi",
+      "bai": "cka-6-5-ingress-gateway-van-hanh",
+      "soBai": 6
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "cka-1-6-lab",
+      "soBai": 27
+    },
+    {
+      "id": "openssl",
+      "muc": "toi",
+      "bai": "cka-1-6-lab",
+      "soBai": 14
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "cka-6-4-service-endpoint",
+      "soBai": 13
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "cka-2-6-lab",
+      "soBai": 10
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "cka-4-2-snapshot",
+      "soBai": 1
+    },
+    {
+      "id": "virtualbox",
+      "muc": "nangcao",
+      "bai": "cka-0-1-lab",
+      "soBai": 4,
+      "ghiChu": {
+        "vi": "Dựng ba máy ảo bằng Vagrant thay Multipass, cho máy chip Intel.",
+        "en": "Builds the three VMs with Vagrant instead of Multipass, on Intel machines."
+      }
+    },
+    {
+      "id": "grafana",
+      "muc": "nangcao",
+      "bai": "cka-10-5-log-chi-so-cum",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Xem chỉ số của từng thành phần trong cụm theo thời gian.",
+        "en": "Shows metrics of each cluster component over time."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-9-1",
+    "tool-7-1",
+    "tool-15-1",
+    "tool-13-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

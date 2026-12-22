@@ -1,0 +1,35 @@
+{
+  "khoa": "cloud-architecture",
+  "ngayKiem": "2026-12-23",
+  "sau": "cloudarch-0-9-bat-dau-lo-trinh",
+  "caiDat": "cloudarch-0-2-cai-dat",
+  "congCu": [
+    {
+      "id": "awscli",
+      "muc": "ngay",
+      "soBai": 16
+    },
+    {
+      "id": "drawio",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "opentofu",
+      "muc": "toi",
+      "bai": "cloudarch-0-2-cai-dat",
+      "soBai": 1
+    }
+  ],
+  "nhomVideo": [
+    "tool-10-1",
+    "tool-17-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Không muốn cài: draw.io chạy ngay trong trình duyệt và lưu về máy bạn.",
+      "en": "Prefer not to install: draw.io runs in the browser and saves to your computer.",
+      "link": "https://app.diagrams.net/"
+    }
+  ]
+}

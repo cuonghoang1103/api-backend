@@ -1,0 +1,36 @@
+{
+  "khoa": "prn212-basis-cross-platform-application-programming-with-net",
+  "ma": "PRN212",
+  "ngayKiem": "2026-12-23",
+  "sau": "prn212-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "dotnet",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "visual-studio",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Viết C# trên máy Mac và Linux, thay Visual Studio. Cài thêm tiện ích C# Dev Kit.",
+        "en": "Write C# on Mac and Linux instead of Visual Studio. Add the C# Dev Kit extension."
+      },
+      "chiO": [
+        "macos",
+        "linux"
+      ],
+      "phu": true
+    }
+  ],
+  "nhomVideo": [
+    "tool-12-1",
+    "tool-5-1"
+  ]
+}

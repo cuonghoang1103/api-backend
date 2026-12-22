@@ -89,7 +89,8 @@ export async function tongThoiLuongTheoKhoa(courseIds: number[]): Promise<Map<nu
         ('VI', COALESCE(NULLIF(d.video_url_vi, ''), CASE WHEN x.cu IS DISTINCT FROM x.en THEN x.cu END), COALESCE(d.video_vi_seconds, 0)),
         ('EN', x.en, COALESCE(d.video_en_seconds, 0))
       ) AS v(loai, url, giay)
-      WHERE l.is_published = true AND cs.course_id IN (${Prisma.join(courseIds)})
+      WHERE l.is_published = true AND l.lesson_type <> 'TOOLKIT' -- video Bộ công cụ dùng chung mọi khoá, không phải giờ học của khoá
+        AND cs.course_id IN (${Prisma.join(courseIds)})
         AND v.url IS NOT NULL AND v.url !~* 'youtu[.]?be'
       GROUP BY 1, 2, 3
     )

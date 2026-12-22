@@ -1,0 +1,102 @@
+{
+  "khoa": "prn232-building-cross-platform-back-end-application-with-net",
+  "ma": "PRN232",
+  "ngayKiem": "2026-12-23",
+  "sau": "prn232-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "dotnet",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "canO": [
+        "macos",
+        "linux"
+      ],
+      "ghiChu": {
+        "vi": "Chạy SQL Server trong một hộp riêng. macOS bắt buộc vì SQL Server không có bản cài cho máy Mac; Linux dùng cách này là gọn nhất. Windows cài thẳng cơ sở dữ liệu lên máy thì không cần.",
+        "en": "Runs SQL Server in its own box. Required on macOS, because SQL Server has no Mac installer, and the tidiest way on Linux. Not needed on Windows if you install the databases directly."
+      }
+    },
+    {
+      "id": "sql-server",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "visual-studio",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Viết C# trên máy Mac và Linux, thay Visual Studio. Cài thêm tiện ích C# Dev Kit.",
+        "en": "Write C# on Mac and Linux instead of Visual Studio. Add the C# Dev Kit extension."
+      },
+      "chiO": [
+        "macos",
+        "linux"
+      ],
+      "phu": true
+    },
+    {
+      "id": "ssms",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "postman",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "vscode-mssql",
+      "muc": "ngay",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Nối vào SQL Server trong VS Code: tạo bảng, viết truy vấn. Cài VS Code trước.",
+        "en": "Connect to SQL Server inside VS Code: create tables and write queries. Install VS Code first."
+      },
+      "tuyChon": true,
+      "phu": true
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "prn232-d0-5-bat-dau-tai-day",
+      "soBai": 1
+    },
+    {
+      "id": "rider",
+      "muc": "nangcao",
+      "bai": "prn232-d0-5-bat-dau-tai-day",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Viết Web API trên máy Mac, có trình gỡ lỗi mạnh hơn VS Code.",
+        "en": "Write Web APIs on a Mac with a stronger debugger than VS Code."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-1-1",
+    "tool-12-1",
+    "tool-4-1",
+    "tool-5-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

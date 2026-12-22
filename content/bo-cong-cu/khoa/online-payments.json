@@ -1,0 +1,28 @@
+{
+  "khoa": "online-payments",
+  "ngayKiem": "2026-12-23",
+  "sau": "pay-0-9-bat-dau-hoc-xong",
+  "caiDat": "pay-0-1-cai-dat",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 49
+    }
+  ],
+  "nhomVideo": [
+    "tool-7-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

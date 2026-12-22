@@ -1,5 +1,6 @@
 'use client';
 
+import { boBaiCongCu, laBaiCongCu } from '@/lib/boCongCu';
 import { useEffect, useRef, useState, type Dispatch, type ReactNode, type SetStateAction } from 'react';
 import Link from 'next/link';
 import {
@@ -99,7 +100,7 @@ export function MucLucV2({
 
     daMoChuongTiepRef.current = course.id;
     const chuongTiep = sections.find((sec) =>
-      (sec.lessons ?? []).some((l) => !baiXong.has(l.id)),
+      (sec.lessons ?? []).some((l) => !laBaiCongCu(l) && !baiXong.has(l.id)),
     );
     if (!chuongTiep) return;
     setExpandedSections((prev) => {
@@ -253,7 +254,8 @@ export function MucLucV2({
           {sections.map((section, idx) => {
             const mo = expandedSections.has(section.id);
             const baiChuong = section.lessons ?? [];
-            const soBaiChuong = baiChuong.length || section.lessonCount || 0;
+            const baiTinh = baiChuong.filter((l) => !laBaiCongCu(l));
+            const soBaiChuong = baiTinh.length || section.lessonCount || 0;
             const giayChuong =
               section.totalDurationSeconds ||
               baiChuong.reduce((tg, l) => tg + (l.videoDurationSeconds || 0), 0);
@@ -265,9 +267,9 @@ export function MucLucV2({
             const { so, ten } = tachSoChuong(tenGoc);
             const soHienThi = moiChuongCoSo && so != null ? so : idx + batDauTu;
 
-            const soXongChuong = baiChuong.filter((l) => baiXong.has(l.id)).length;
+            const soXongChuong = baiTinh.filter((l) => baiXong.has(l.id)).length;
             const xongChuong = Boolean(
-              course.isEnrolled && !sapRaMat && baiChuong.length > 0 && soXongChuong === baiChuong.length,
+              course.isEnrolled && !sapRaMat && baiTinh.length > 0 && soXongChuong === baiTinh.length,
             );
 
             return (
@@ -439,7 +441,7 @@ export function MucLucV2({
       {moSoDo && !sapRaMat && sections.length > 0 && (
         <SoDoKhoa
           slug={course.slug}
-          sections={sections}
+          sections={boBaiCongCu(sections)}
           xong={laBaiXong}
           lang={nn}
           yeuCau={requirementsList}

@@ -1,5 +1,6 @@
 'use client';
 
+import { laBaiCongCu } from '@/lib/boCongCu';
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
@@ -608,7 +609,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
 
   // ── Số liệu thật — số 0 KHÔNG hiện ("0 phút · 0 học viên" trông như khoá chết).
   const sections = course.sections ?? [];
-  const allLessons = sections.flatMap((sec) => sec.lessons ?? []);
+  const allLessons = sections.flatMap((sec) => sec.lessons ?? []).filter((l) => !laBaiCongCu(l)); // bài Bộ công cụ không tính vào số bài, tiến độ
   const firstLesson = baiHocDau(allLessons); // KH-13: bỏ qua bài đề cương
   const bg = course.baoGom ?? null;
   const soChuong = sapRaMat ? (khungSRM.soChuongDuKien ?? sections.length) : sections.length;

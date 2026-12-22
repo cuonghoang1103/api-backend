@@ -1,0 +1,126 @@
+{
+  "khoa": "kubernetes",
+  "ngayKiem": "2026-12-23",
+  "sau": "k8s-0-9-bat-dau-khi-khong-co",
+  "caiDat": "k8s-0-1-cum-cuc-bo",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 19
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 30
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 14
+    },
+    {
+      "id": "kubectl",
+      "muc": "ngay",
+      "soBai": 60
+    },
+    {
+      "id": "kind",
+      "muc": "ngay",
+      "soBai": 11
+    },
+    {
+      "id": "k9s",
+      "muc": "ngay",
+      "soBai": 5,
+      "ghiChu": {
+        "vi": "Xem cả cụm trong terminal. Bài lab Chương 0 mở nó ở chế độ chỉ đọc.",
+        "en": "Watch the whole cluster in the terminal. The Chapter 0 lab opens it read-only."
+      },
+      "tuyChon": true
+    },
+    {
+      "id": "helm",
+      "muc": "toi",
+      "bai": "k8s-7-1-helm",
+      "soBai": 7
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "17",
+      "bai": "k8s-5-5-lab",
+      "soBai": 18
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "bai": "k8s-3-5-lab",
+      "soBai": 13
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "k8s-1-2-kubectl",
+      "soBai": 12
+    },
+    {
+      "id": "openssl",
+      "muc": "toi",
+      "bai": "k8s-3-3-ingress",
+      "soBai": 6
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "k8s-7-2-gitops",
+      "soBai": 3
+    },
+    {
+      "id": "gh",
+      "muc": "toi",
+      "bai": "k8s-7-3-cicd",
+      "soBai": 2
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "k8s-9-2-log-metrics",
+      "soBai": 2
+    },
+    {
+      "id": "azure-cli",
+      "muc": "nangcao",
+      "bai": "k8s-10-1-managed",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Lấy quyền truy cập và tắt bật cụm AKS trên Azure.",
+        "en": "Gets access to an AKS cluster on Azure and stops or starts it."
+      }
+    },
+    {
+      "id": "awscli",
+      "muc": "nangcao",
+      "bai": "k8s-10-1-managed",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Lấy quyền truy cập cụm EKS trên AWS.",
+        "en": "Gets access to an EKS cluster on AWS."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-9-1",
+    "tool-15-1",
+    "tool-7-1",
+    "tool-1-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

@@ -43,18 +43,18 @@ SELECT * FROM Student;`,
   <span class="lc-body"><span class="lc-title">SQL Server (Developer / Express)</span><span class="lc-sub">microsoft.com · miễn phí, chọn Developer hoặc Express</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
-<div class="pitfall">Máy Mac không cài trực tiếp SQL Server được — dùng <strong>Docker</strong> (image <code>mcr.microsoft.com/mssql/server</code>) hoặc máy ảo Windows. Azure Data Studio thay SSMS trên macOS.</div>
+<div class="pitfall">Máy Mac không cài trực tiếp SQL Server được — dùng <strong>Docker</strong> (image <code>mcr.microsoft.com/mssql/server</code>) hoặc máy ảo Windows. Microsoft không thử và không hỗ trợ chạy image này trên chip Apple, nên có thể hỏng bất chợt. Trên macOS dùng VS Code với tiện ích MSSQL thay SSMS.</div>
 
 <h3>🅑 Bước 2 — Cài SSMS</h3>
-<p>SQL Server Management Studio là công cụ chính để viết truy vấn, xem bảng và vẽ sơ đồ.</p>
+<p>SQL Server Management Studio là công cụ chính để viết truy vấn, xem bảng và vẽ sơ đồ. Bản SSMS 22 cần Windows 11; máy Windows 10 dùng tiện ích MSSQL ở ô bên dưới.</p>
 <a class="link-card dl" href="https://learn.microsoft.com/en-us/ssms/download-sql-server-management-studio-ssms" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
   <span class="lc-body"><span class="lc-title">SQL Server Management Studio (SSMS)</span><span class="lc-sub">learn.microsoft.com · miễn phí</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
-<a class="link-card dl" href="https://azure.microsoft.com/en-us/products/data-studio" target="_blank" rel="noopener">
+<a class="link-card dl" href="https://marketplace.visualstudio.com/items?itemName=ms-mssql.mssql" target="_blank" rel="noopener">
   <span class="lc-ico">⬇️</span>
-  <span class="lc-body"><span class="lc-title">Azure Data Studio (macOS/Linux)</span><span class="lc-sub">azure.microsoft.com · thay SSMS trên Mac</span></span>
+  <span class="lc-body"><span class="lc-title">Tiện ích MSSQL cho VS Code (macOS/Linux/Windows 10)</span><span class="lc-sub">marketplace.visualstudio.com · thay Azure Data Studio đã ngừng từ 28/02/2026</span></span>
   <span class="lc-cta">TẢI VỀ →</span>
 </a>
 

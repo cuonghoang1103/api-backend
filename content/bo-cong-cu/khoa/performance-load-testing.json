@@ -1,0 +1,71 @@
+{
+  "khoa": "performance-load-testing",
+  "ngayKiem": "2026-12-23",
+  "sau": "perf-0-9-bat-dau-hoc-xong",
+  "caiDat": "perf-0-3-cai-lab",
+  "congCu": [
+    {
+      "id": "wsl",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 6
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 2
+    },
+    {
+      "id": "k6",
+      "muc": "ngay",
+      "soBai": 37
+    },
+    {
+      "id": "jmeter",
+      "muc": "ngay",
+      "soBai": 10
+    },
+    {
+      "id": "grafana",
+      "muc": "toi",
+      "bai": "perf-3-1-gioi-thieu",
+      "soBai": 31
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "bai": "perf-1-4-use-red",
+      "soBai": 5
+    },
+    {
+      "id": "redis",
+      "muc": "toi",
+      "bai": "perf-1-4-use-red",
+      "soBai": 1
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "perf-11-2-lab-field",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-11-1",
+    "tool-5-1",
+    "tool-15-1",
+    "tool-7-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "khoa": "postgresql",
+  "ngayKiem": "2026-12-23",
+  "sau": "postgresql-0-2-cach-hoc",
+  "caiDat": "postgresql-0-3-cai-dat",
+  "congCu": [
+    {
+      "id": "docker-desktop",
+      "muc": "ngay",
+      "soBai": 6,
+      "ghiChu": {
+        "vi": "Chạy máy chủ PostgreSQL của khoá bằng một lệnh, xoá đi là máy sạch.",
+        "en": "Runs the course PostgreSQL server with one command; remove it and your machine is clean."
+      }
+    },
+    {
+      "id": "postgresql",
+      "muc": "ngay",
+      "phienBan": "17",
+      "soBai": 16,
+      "ghiChu": {
+        "vi": "Bài 0.3 chạy ảnh postgres:17 ở cổng 5444. psql có sẵn bên trong.",
+        "en": "Lesson 0.3 runs the postgres:17 image on port 5444. psql is included."
+      },
+      "sanCo": true
+    },
+    {
+      "id": "dbeaver",
+      "muc": "ngay",
+      "soBai": 3,
+      "ghiChu": {
+        "vi": "Nhìn bảng bằng cửa sổ. Kết nối tới localhost, cổng 5444, user postgres. Khoá dạy psql trước.",
+        "en": "See the tables in a window. Connect to localhost, port 5444, user postgres. The course teaches psql first."
+      },
+      "tuyChon": true
+    },
+    {
+      "id": "pgadmin",
+      "muc": "ngay",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Lựa chọn khác thay DBeaver, vẽ được kế hoạch truy vấn. Cài một trong hai là đủ.",
+        "en": "An alternative to DBeaver that draws query plans. One of the two is enough."
+      },
+      "tuyChon": true
+    },
+    {
+      "id": "sql-server",
+      "muc": "toi",
+      "bai": "postgresql-2-1-so",
+      "soBai": 48
+    },
+    {
+      "id": "ssms",
+      "muc": "toi",
+      "bai": "postgresql-17-1-bon-he-csdl",
+      "soBai": 4
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "postgresql-lab-9-capstone-node-prisma-ct-shop",
+      "soBai": 2
+    },
+    {
+      "id": "grafana",
+      "muc": "nangcao",
+      "bai": "postgresql-14-4-giam-sat",
+      "soBai": 1,
+      "ghiChu": {
+        "vi": "Vẽ chỉ số của máy chủ PostgreSQL và đặt năm cảnh báo.",
+        "en": "Charts PostgreSQL server metrics and holds the five alerts."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-1-1",
+    "tool-7-1"
+  ],
+  "oTruong": [
+    {
+      "truong": {
+        "vi": "SQL Server và SSMS (môn DBI202)",
+        "en": "SQL Server and SSMS (DBI202)"
+      },
+      "oDay": {
+        "vi": "PostgreSQL và psql, hoặc DBeaver nếu muốn nhìn bảng",
+        "en": "PostgreSQL and psql, or DBeaver to see the tables"
+      }
+    }
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/postgresql-practice"
+    },
+    {
+      "vi": "Máy yếu hoặc không cài được Docker: mở GitHub Codespaces, một máy Linux có sẵn Docker trong trình duyệt. Tài khoản miễn phí có 120 giờ-nhân mỗi tháng.",
+      "en": "Weak computer or no Docker: open GitHub Codespaces, a Linux machine with Docker in the browser. Free accounts get 120 core-hours a month.",
+      "link": "https://github.com/features/codespaces"
+    }
+  ]
+}

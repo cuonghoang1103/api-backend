@@ -1,0 +1,39 @@
+{
+  "khoa": "react-native",
+  "ngayKiem": "2026-12-23",
+  "sau": "rn-0-9-bat-dau-khi-khong-co",
+  "caiDat": "rn-0-1-cai-dat-expo",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "soBai": 0,
+      "phu": true
+    },
+    {
+      "id": "android-studio",
+      "muc": "ngay",
+      "soBai": 3
+    },
+    {
+      "id": "xcode",
+      "muc": "ngay",
+      "soBai": 3
+    },
+    {
+      "id": "expo-go",
+      "muc": "ngay",
+      "soBai": 6
+    }
+  ],
+  "nhomVideo": [
+    "tool-18-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

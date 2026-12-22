@@ -1,0 +1,72 @@
+{
+  "khoa": "authentication",
+  "ngayKiem": "2026-12-23",
+  "sau": "auth-0-9-bat-dau-su-co",
+  "congCu": [
+    {
+      "id": "nodejs",
+      "muc": "ngay",
+      "phienBan": "22",
+      "soBai": 11
+    },
+    {
+      "id": "vscode",
+      "muc": "ngay",
+      "soBai": 0,
+      "phu": true
+    },
+    {
+      "id": "postgresql",
+      "muc": "toi",
+      "phienBan": "17",
+      "bai": "auth-2-1-da-co-csdl",
+      "soBai": 1
+    },
+    {
+      "id": "chrome",
+      "muc": "toi",
+      "bai": "auth-3-2-thuoc-tinh-cookie",
+      "soBai": 1
+    },
+    {
+      "id": "postman",
+      "muc": "toi",
+      "bai": "auth-12-2-tam-hinh-dang",
+      "soBai": 2
+    },
+    {
+      "id": "curl",
+      "muc": "toi",
+      "bai": "auth-1-5-bi-mat-ro-o-dau",
+      "soBai": 1
+    },
+    {
+      "id": "docker-desktop",
+      "muc": "toi",
+      "bai": "auth-2-1-da-co-csdl",
+      "soBai": 0,
+      "tuyChon": true,
+      "phu": true,
+      "ghiChu": {
+        "vi": "Để chạy lệnh dựng PostgreSQL trong một hộp riêng. Cài thẳng PostgreSQL lên máy thì không cần Docker.",
+        "en": "Runs PostgreSQL in its own box with one command. If you install PostgreSQL directly, you do not need Docker."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-4-1"
+  ],
+  "khongCai": [
+    {
+      "vi": "Luyện ngay trên web, không cần cài gì: Code Lab của khoá này.",
+      "en": "Practise on this site with nothing to install: the Code Lab for this course.",
+      "link": "/code-lab/authentication-practice"
+    },
+    {
+      "vi": "Chưa cài được Node.js: mở StackBlitz, chọn mẫu React hoặc Node.js và gõ ngay trong trình duyệt.",
+      "en": "No Node.js yet: open StackBlitz, choose the React or Node.js template and type in the browser.",
+      "link": "https://stackblitz.com/"
+    }
+  ]
+}

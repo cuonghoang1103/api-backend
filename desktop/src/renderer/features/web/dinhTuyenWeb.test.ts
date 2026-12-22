@@ -366,7 +366,8 @@ describe('khopTuyenWeb', () => {
     // 01/12/2026: +1 Tiếng Anh từ số 0 — Nền tảng A0 (/language/:code/nen-tang).
     // 22/12/2026: +1 trang bài kiểu giáo trình (/courses/:slug/giao-trinh/:bai).
     // 23/12/2026: +1 Luyện phỏng vấn (/code-lab/phong-van).
-    expect(thay.size).toBe(257);
+    // 23/12/2026: +1 🧰 Bộ công cụ (/bo-cong-cu).
+    expect(thay.size).toBe(258);
   });
 });
 

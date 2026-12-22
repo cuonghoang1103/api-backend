@@ -1,0 +1,78 @@
+{
+  "khoa": "swe202c-introduction-to-software-engineering",
+  "ma": "SWE202c",
+  "ngayKiem": "2026-12-23",
+  "sau": "swe202c-0-0-tai-lieu",
+  "congCu": [
+    {
+      "id": "vscode",
+      "muc": "toi",
+      "bai": "swe202c-d1-3-sdlc-tu-so-0",
+      "soBai": 29
+    },
+    {
+      "id": "nodejs",
+      "muc": "toi",
+      "bai": "swe202c-d1-7-ai-rui-ro-chuyen-doi-so",
+      "soBai": 11
+    },
+    {
+      "id": "jdk",
+      "muc": "toi",
+      "bai": "swe202c-d1-6-ai-test-debug-docs",
+      "soBai": 4
+    },
+    {
+      "id": "drawio",
+      "muc": "toi",
+      "bai": "swe202c-d2-4-mo-hinh-hoa-uml",
+      "soBai": 4
+    },
+    {
+      "id": "git",
+      "muc": "toi",
+      "bai": "swe202c-d3-5-debug-cau-hinh",
+      "soBai": 2
+    },
+    {
+      "id": "visual-paradigm",
+      "muc": "toi",
+      "bai": "swe202c-d2-4-mo-hinh-hoa-uml",
+      "soBai": 3
+    },
+    {
+      "id": "staruml",
+      "muc": "toi",
+      "bai": "swe202c-d2-4-mo-hinh-hoa-uml",
+      "soBai": 2
+    },
+    {
+      "id": "postman",
+      "muc": "toi",
+      "bai": "swe202c-d4-1-phan-tich-thiet-ke",
+      "soBai": 2
+    },
+    {
+      "id": "excel",
+      "muc": "toi",
+      "bai": "swe202c-d1-3-sdlc-tu-so-0",
+      "soBai": 5
+    },
+    {
+      "id": "k6",
+      "muc": "nangcao",
+      "bai": "swe202c-d2-10-phi-chuc-nang",
+      "soBai": 2,
+      "ghiChu": {
+        "vi": "Đo yêu cầu phi chức năng \"95% yêu cầu dưới 2 giây\".",
+        "en": "Measures a non-functional requirement such as \"95% of requests under 2 seconds\"."
+      }
+    }
+  ],
+  "nhomVideo": [
+    "tool-5-1",
+    "tool-17-1",
+    "tool-6-1",
+    "tool-8-1"
+  ]
+}

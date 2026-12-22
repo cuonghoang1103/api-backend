@@ -1,0 +1,27 @@
+{
+  "khoa": "network-security",
+  "ngayKiem": "2026-12-23",
+  "sau": "netsec-0-9-bat-dau-hoc-xong",
+  "caiDat": "netsec-0-3-cai-lab",
+  "congCu": [
+    {
+      "id": "virtualbox",
+      "muc": "ngay",
+      "soBai": 1
+    },
+    {
+      "id": "nmap",
+      "muc": "ngay",
+      "soBai": 4
+    },
+    {
+      "id": "wireshark",
+      "muc": "ngay",
+      "soBai": 3
+    }
+  ],
+  "nhomVideo": [
+    "tool-13-1",
+    "tool-15-1"
+  ]
+}

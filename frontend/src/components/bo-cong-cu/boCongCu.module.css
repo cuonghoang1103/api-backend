@@ -1,0 +1,105 @@
+/* 🧰 Bộ công cụ — dùng chung cho bài học, ngăn Tài liệu và trang /bo-cong-cu. Chỉ dùng token --c-* (đúng cả sáng lẫn tối). */
+.goc { color: var(--c-text); font-size: 0.9375rem; line-height: 1.6; }
+.goc p { margin: 0; }
+.goc a { color: var(--c-accent-text); text-underline-offset: 3px; }
+.goc a:hover { text-decoration: underline; }
+.goc :focus-visible { outline: 2px solid var(--c-focus); outline-offset: 2px; border-radius: 4px; }
+.dan { color: var(--c-text-2); font-size: 1.0625rem; max-width: 65ch; }
+.dan + .dan { margin-top: 0.5rem; font-size: 0.9375rem; }
+
+/* Hàng chọn máy + số liệu */
+.thanhMay { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin-top: 1.5rem; }
+.chonMay { display: inline-flex; border: 1px solid var(--c-border-strong); border-radius: 10px; overflow: hidden; }
+.chonMay button { min-height: 44px; padding: 0 1rem; font-weight: 600; font-size: 0.875rem; color: var(--c-text-2); background: var(--c-surface); border-left: 1px solid var(--c-border); }
+.chonMay button:first-child { border-left: 0; }
+.chonMay button[aria-pressed='true'] { background: var(--c-accent); color: var(--c-on-accent); }
+.chonMay button:focus-visible { outline-offset: -3px; }
+.soLieu { color: var(--c-text-2); font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.soLieu b { color: var(--c-text); font-weight: 600; }
+
+.muc { margin-top: 2.5rem; }
+.muc > h2 { font-size: 1.25rem; line-height: 1.35; font-weight: 650; margin: 0; letter-spacing: -0.01em; }
+.muc > h2 + p { margin-top: 0.25rem; color: var(--c-text-2); }
+
+/* Danh sách công cụ: hàng ngăn bằng đường kẻ, không thẻ lồng thẻ */
+.ds { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--c-border); }
+.hang { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 0 0.5rem; padding: 1rem 0; border-bottom: 1px solid var(--c-border); }
+.o { width: 44px; height: 44px; margin: -8px 0 0 -10px; display: grid; place-items: center; cursor: pointer; }
+.o input { position: absolute; opacity: 0; width: 44px; height: 44px; margin: 0; cursor: pointer; }
+.o span { width: 22px; height: 22px; border: 2px solid var(--c-text-3); border-radius: 6px; display: grid; place-items: center; color: transparent; background: var(--c-surface); }
+.o input:checked + span { background: var(--c-success); border-color: var(--c-success); color: var(--c-surface); }
+.o input:focus-visible + span { outline: 2px solid var(--c-focus); outline-offset: 3px; }
+.dauHang { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.125rem 0.625rem; }
+.ten { font-weight: 650; font-size: 1.0625rem; }
+.nhan { font-size: 0.8125rem; color: var(--c-text-3); }
+.goc .lam { color: var(--c-text-2); margin-top: 0.125rem; max-width: 65ch; }
+.goc .kiemMat { color: var(--c-text-2); margin-top: 0.75rem; max-width: 65ch; }
+.goc .luuY { margin-top: 0.5rem; padding: 0.625rem 0.875rem; border-radius: 10px; background: var(--c-surface-2); color: var(--c-text); font-size: 0.875rem; max-width: 65ch; }
+.mayKhac { margin-top: 1.5rem; }
+.mayKhac h3 { margin: 0; font-size: 0.9375rem; font-weight: 600; }
+.mayKhac ul { margin-top: 0.5rem; }
+.san { width: 24px; height: 24px; display: grid; place-items: center; color: var(--c-success); }
+.goc .nho { font-size: 0.8125rem; color: var(--c-text-3); margin-top: 0.25rem; font-variant-numeric: tabular-nums; }
+.goc .daO { color: var(--c-success); }
+.viec { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.75rem; align-items: stretch; }
+.nut { display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem; min-height: 44px; padding: 0 1rem; border-radius: 10px; border: 1px solid var(--c-border-strong); background: var(--c-surface); color: var(--c-text) !important; font-weight: 600; font-size: 0.875rem; text-decoration: none !important; }
+.nut:hover { background: var(--c-surface-2); }
+.lenh { display: flex; align-items: stretch; min-width: 0; max-width: 100%; border-radius: 10px; background: var(--c-code-bg); border: 1px solid var(--c-code-border); color: var(--c-code-text); overflow: hidden; }
+.lenh > span { flex: none; align-self: center; padding-left: 0.875rem; font-size: 0.75rem; color: #a3a8b8; }
+.lenh code { flex: 1; min-width: 0; align-self: center; padding: 0.5rem 0.75rem; font-family: var(--font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 0.8125rem; line-height: 1.5; overflow-wrap: anywhere; background: none; color: inherit; border: 0; }
+.lenh button { flex: none; width: 44px; min-height: 44px; display: grid; place-items: center; color: #c4c8d6; border-left: 1px solid rgba(255, 255, 255, 0.12); }
+.lenh button:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+.lenh button:focus-visible { outline-offset: -3px; outline-color: #a598ff; }
+.them { margin-top: 0.25rem; }
+.them > summary { display: inline-flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 0.875rem; font-weight: 500; color: var(--c-text-2); list-style: none; gap: 0.375rem; }
+.them > summary::-webkit-details-marker { display: none; }
+.them > summary::before { content: '+'; width: 1ch; color: var(--c-text-3); }
+.them[open] > summary::before { content: '–'; }
+.them dl { margin: 0 0 0.5rem; display: grid; gap: 0.5rem; font-size: 0.875rem; }
+.them dt { font-weight: 600; }
+.them dd { margin: 0; color: var(--c-text-2); max-width: 65ch; }
+.them dd + dd { margin-top: 0.375rem; }
+
+/* Danh sách gọn: dùng tới sau, nâng cao, chỗ khác */
+.gon { list-style: none; margin: 1rem 0 0; padding: 0; border-top: 1px solid var(--c-border); }
+.gon > li { padding: 0.75rem 0; border-bottom: 1px solid var(--c-border); display: grid; grid-template-columns: minmax(0, 11rem) minmax(0, 1fr); gap: 0.125rem 1.25rem; }
+.gon b { font-weight: 600; }
+.gon p { color: var(--c-text-2); }
+.bang { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.9375rem; }
+.bang th { text-align: left; font-weight: 600; font-size: 0.875rem; color: var(--c-text-2); padding: 0 1rem 0.5rem 0; }
+.bang td { vertical-align: top; padding: 0.75rem 1rem 0.75rem 0; border-top: 1px solid var(--c-border); width: 50%; }
+
+/* Một việc, hai cách */
+.chonNhom { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+.chonNhom button { min-height: 44px; padding: 0.375rem 0.875rem; border: 1px solid var(--c-border-strong); border-radius: 10px; font-size: 0.875rem; font-weight: 500; color: var(--c-text-2); background: var(--c-surface); text-align: left; }
+.chonNhom button[aria-pressed='true'] { border-color: var(--c-accent); color: var(--c-accent-text); background: var(--c-accent-soft); font-weight: 600; }
+.haiCot { display: grid; gap: 1.5rem; margin-top: 1rem; }
+.haiCot h3 { font-size: 1rem; font-weight: 650; margin: 0 0 0.5rem; }
+.haiCot ol { margin: 0; padding-left: 1.25rem; list-style: decimal; display: grid; gap: 0.5rem; color: var(--c-text-2); }
+.haiCot ol::marker, .haiCot li::marker { color: var(--c-text-3); font-variant-numeric: tabular-nums; }
+.phien > :global(.out), .phien > pre { margin: 0; }
+.goc .phien > :global(.out) { background: var(--c-surface-2); border: 1px solid var(--c-border); color: var(--c-text); font-size: 0.8125rem; line-height: 1.75; }
+/* Nút chép cao 44px như mọi nút trên trang: thanh nhãn cao theo. */
+.goc .phien > :global(.out.khoi-code) { padding-top: 3.75rem; }
+.goc .phien :global(.khoi-code-chep) { min-height: 44px; padding-inline: 0.875rem; }
+.phien > pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.ra + .ma { margin-top: 0.25rem; }
+.soSanh { margin: 1.25rem 0 0; display: grid; gap: 0.75rem; }
+.soSanh dt { font-weight: 600; }
+.soSanh dd { margin: 0; color: var(--c-text-2); max-width: 65ch; }
+.phim { margin-top: 1rem; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; display: block; }
+
+/* Dải ở bài đầu khoá + khối trong ngăn Tài liệu */
+.dai { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1rem; padding: 0.75rem 1rem; border: 1px solid var(--c-border); border-radius: 12px; background: var(--c-surface); margin-top: 1.5rem; }
+.dai > div { flex: 1 1 14rem; min-width: 0; }
+.dai b { font-weight: 650; }
+.dai p { color: var(--c-text-2); font-size: 0.875rem; }
+
+@media (max-width: 720px) {
+  .haiCot { grid-template-columns: minmax(0, 1fr); }
+  .gon > li { grid-template-columns: minmax(0, 1fr); }
+  .chonMay { display: flex; width: 100%; }
+  .chonMay button { flex: 1; padding: 0 0.5rem; }
+  .viec > * { flex: 1 1 100%; }
+}
+@media (forced-colors: active) { .o input:checked + span { background: Highlight; } }

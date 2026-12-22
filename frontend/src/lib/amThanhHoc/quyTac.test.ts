@@ -1,25 +1,27 @@
 /** npx tsx --test frontend/src/lib/amThanhHoc/quyTac.test.ts */
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { docMuc, doanPhat, duocKeu, heSo, KHOA_MUC, luocRay } from './quyTac';
+import { docCaiDat, doanPhat, duocKeu, heSo, KHOA, luocRay, tenMuc, VUA } from './quyTac';
 
 const kho = (o: Record<string, string>) => ({ length: Object.keys(o).length, key: (i: number) => Object.keys(o)[i] ?? null, getItem: (k: string) => o[k] ?? null });
 
-test('mức: lần đầu là Nhỏ, người từng tắt Âm báo hoặc tắt tiếng cả web vẫn tắt', () => {
-  assert.equal(docMuc(kho({})), 'nho');
-  assert.equal(docMuc(kho({ 'dekiru:am-bao': '1' })), 'nho');
-  assert.equal(docMuc(kho({ 'dekiru:am-bao': '0' })), 'tat');
-  assert.equal(docMuc(kho({}), true), 'tat');
-  assert.equal(docMuc(kho({ 'dekiru:am-bao': '0', [KHOA_MUC]: 'vua' })), 'vua', 'đã chọn ở nút loa mới thì theo nút mới');
-  assert.equal(docMuc(kho({ [KHOA_MUC]: 'hỏng' })), 'nho');
+test('mặc định bật, mức Vừa; người từng tắt Âm báo hoặc tắt tiếng cả web vẫn tắt', () => {
+  assert.deepEqual(docCaiDat(kho({})), { bat: true, to: VUA, nen: {} });
+  assert.equal(docCaiDat(kho({ 'dekiru:am-bao': '1' })).bat, true);
+  assert.equal(docCaiDat(kho({ 'dekiru:am-bao': '0' })).bat, false);
+  assert.equal(docCaiDat(kho({}), true).bat, false);
+  assert.deepEqual(docCaiDat(kho({ 'dekiru:am-bao': '0', [KHOA]: '{"bat":true,"to":85,"nen":{"trongToa":30}}' })), { bat: true, to: 85, nen: { trongToa: 30 } }, 'đã chỉnh ở chỗ mới thì theo chỗ mới');
+  assert.deepEqual(docCaiDat(kho({ [KHOA]: '{"bat":true,"to":900,"nen":{"x":"y"}}' })), { bat: true, to: 100, nen: { x: 0 } });
+  assert.equal(docCaiDat(kho({ [KHOA]: 'hỏng' })).to, VUA);
 });
-test('tự nhỏ: giọng đọc còn 1/5; thu âm, ẩn tab, bài có giờ im hẳn', () => {
-  assert.equal(heSo({ muc: 'vua' }), 1);
-  assert.equal(heSo({ muc: 'vua', giong: true }), 0.2);
-  assert.ok(heSo({ muc: 'nho' }) < heSo({ muc: 'vua' }));
-  for (const x of [{ ghiAm: true }, { an: true }, { im: true }]) assert.equal(heSo({ muc: 'vua', giong: true, ...x }), 0);
-  assert.equal(heSo({ muc: 'tat' }), 0);
+test('tự nhỏ: giọng đọc còn 1/5; tắt, thu âm, ẩn tab, bài có giờ im hẳn', () => {
+  assert.equal(heSo({ bat: true, to: VUA }), 1);
+  assert.equal(heSo({ bat: true, to: VUA, giong: true }), 0.2);
+  assert.ok(heSo({ bat: true, to: 100 }) > 1 && heSo({ bat: true, to: 5 }) > 0);
+  assert.equal(heSo({ bat: true, to: 0 }), 0);
+  for (const x of [{ ghiAm: true }, { an: true }, { im: true }, { bat: false }]) assert.equal(heSo({ bat: true, to: 100, giong: true, ...x }), 0);
 });
+test('tên mức', () => assert.deepEqual([0, 20, VUA, 100].map(tenMuc), ['im', 'nho', 'vua', 'to']));
 test('chống dồn', () => {
   assert.ok(duocKeu(1, undefined, 0.1));
   assert.ok(!duocKeu(1.05, 1, 0.1));

@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage, { type TongQuanProps, type VoBai } from '@/components/sach-hoc/CoursePage';
 import coDien from '@/components/sach-hoc/coDien.module.css';
+import { MucAmThanh } from '@/components/language/vo/MucAmThanh';
 import { NutLoa } from '@/components/language/vo/NutLoa';
 import { BaoDoiPhongCach, NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { NutVoGiaoDien } from '@/components/language/vo/NutVoGiaoDien';
@@ -49,7 +50,8 @@ export default function ChPage() {
       tran={moi}
       voBai={moi ? VO_BAI : undefined}
       nutVo={<NutVoGiaoDien khoa="trung" vo={vo} />}
-      nutPhongCach={(lop) => <>{moi && <NutLoa lop={lop} thu="nganGo" san={SAN} nen={AM} />}<NutPhongCach khoa="trung" vo={vo} lop={lop} bieuTuong={!moi} /></>}
+      mucAmThanh={moi && <MucAmThanh thu="nganGo" nen={AM} />}
+      nutPhongCach={(lop) => <>{moi && <NutLoa lop={lop} thu="nganGo" san={SAN} nen={AM.ma} />}<NutPhongCach khoa="trung" vo={vo} lop={lop} bieuTuong={!moi} /></>}
     />
     </>
   );

@@ -5,6 +5,7 @@ import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import CoursePage, { type TongQuanProps } from '@/components/sach-hoc/CoursePage';
+import { MucAmThanh } from '@/components/language/vo/MucAmThanh';
 import { NutLoa } from '@/components/language/vo/NutLoa';
 import { BaoDoiPhongCach, NutPhongCach } from '@/components/language/vo/NutPhongCach';
 import { NutVoGiaoDien } from '@/components/language/vo/NutVoGiaoDien';
@@ -49,7 +50,8 @@ export default function DekiruPage() {
       tongQuan={moi ? veTongQuan : undefined}
       tracNghiem={moi ? SoatVe : null}
       nutVo={<NutVoGiaoDien khoa="nhat" vo={vo} />}
-      nutPhongCach={(lop) => <>{moi && <NutLoa lop={lop} thu="lenTau" san={SAN} nen={TOA} />}<NutPhongCach khoa="nhat" vo={vo} lop={lop} /></>}
+      mucAmThanh={moi && <MucAmThanh thu="lenTau" nen={TOA} />}
+      nutPhongCach={(lop) => <>{moi && <NutLoa lop={lop} thu="lenTau" san={SAN} nen={TOA.ma} />}<NutPhongCach khoa="nhat" vo={vo} lop={lop} /></>}
       // 📷 Sách gốc: thẻ đầu mỗi bài, chỉ tài khoản được phép thấy. Buổi n = Bài n − 1.
       lessonExtra={(l, dayN) => (<><NutSachGoc lesson={l} bai={dayN ? dayN - 1 : undefined} /><NutTaiLieuGoc lessonId={l.id} /></>)}
     />

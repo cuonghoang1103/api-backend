@@ -7,7 +7,7 @@ import { dangGhiAm, ngheGhiAm } from '@/components/sach-hoc/useMicro';
 import { doanPhat, duocKeu, heSo } from './quyTac';
 import { tepTinh } from '@/components/sach-hoc/moiTruong';
 import { gotTep, ketXuat, TIENG, type TenTieng } from './tieng';
-import { dangIm, mucDang, type LuaKeu } from './index';
+import { dangIm, layCaiDat, type LuaKeu } from './index';
 
 type Dang = { ten: TenTieng; s: AudioBufferSourceNode; g: GainNode; mo?: boolean };
 const kho = new Map<string, Promise<AudioBuffer>>();
@@ -58,14 +58,14 @@ const coVideo = () => {
   // Khung YouTube không cho biết đang chạy hay dừng: người học vừa bấm vào khung thì coi như đang xem.
   return document.activeElement?.tagName === 'IFRAME';
 };
-const mucLuc = (giong: boolean) => heSo({ muc: mucDang(), an: document.hidden, ghiAm: dangGhiAm(), im: dangIm(), giong });
+const mucLuc = (giong: boolean, to = layCaiDat().to) => heSo({ bat: layCaiDat().bat, to, an: document.hidden, ghiAm: dangGhiAm(), im: dangIm(), giong });
 const dich = [-1, -1];
 function chinh(gap = false) {
   if (!ac || !tong || !tongNen) return;
   const v = coVideo(), t = ac.currentTime;
   // Đặt kim, bụi đĩa: chỉ nhường lúc giọng đang cất lên. Còn lại nhường suốt lượt đọc, kể cả quãng nghỉ của bài nghe.
   const mot = mucLuc(v || (dang.some((d) => d.mo) ? dangPhatTieng() : dangCoLuotPhat()));
-  const nenTo = mucLuc(v || (nen?.ten === 'buiDia' ? dangPhatTieng() : dangCoLuotPhat()));
+  const nenTo = nen?.ten === 'buiDia' ? mucLuc(v || dangPhatTieng()) : mucLuc(v || dangCoLuotPhat(), (nen && layCaiDat().nen[nen.ten]) ?? 0);
   [mot, nenTo].forEach((m, i) => {
     const g = (i ? tongNen : tong)!.gain;
     if (!gap && m === dich[i]) return;

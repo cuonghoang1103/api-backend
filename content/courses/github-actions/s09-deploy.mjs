@@ -795,7 +795,7 @@ ${slide('ga-09', 14, 'Hai đường deploy, hai khoá không biết nhau')}
       title: '9.3 — Rollback, the branch you never take is the branch that is broken|||9.3 — Rollback, cái nhánh bạn không bao giờ đi là cái nhánh đang hỏng',
       slug: 'ga-9-3-rollback',
       type: 'VIDEO',
-      description: 'Rollback là cái điều kiện SIT ưa dí vào giữa đêm. Nếu nó chưa từng được đi qua thì nó không hoạt động, chấm hết. Bài này đo cái phương pháp DUY NHẤT khiến rollback đáng tin: cố ý gọi tới nó, ở dev, một cách định kỳ.',
+      description: 'Rollback là nhánh lệnh bạn chỉ rẽ vào lúc nửa đêm, khi production đang hỏng. Nếu nó chưa từng được chạy thử thì hãy coi như nó không hoạt động. Bài này đo cách DUY NHẤT khiến rollback đáng tin: cố ý gọi nó ở dev, một cách định kỳ.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 9 · Lesson 9.3</span>

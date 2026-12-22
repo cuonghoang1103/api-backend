@@ -1117,7 +1117,7 @@ db0:keys=7,expires=1,avg_ttl=27412</div>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">The data types you just tried, driven from ioredis with their memory cost measured.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">The data types you just tried, driven from ioredis with their memory cost measured.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1125,7 +1125,7 @@ db0:keys=7,expires=1,avg_ttl=27412</div>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Các kiểu dữ liệu bạn vừa thử, điều khiển bằng ioredis và đo luôn chi phí bộ nhớ.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Các kiểu dữ liệu bạn vừa thử, điều khiển bằng ioredis và đo luôn chi phí bộ nhớ.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

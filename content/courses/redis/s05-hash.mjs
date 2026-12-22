@@ -295,7 +295,7 @@ redis-cli HEXISTS cfg nothing</code></pre>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Hashes for objects, measured from Node against the alternatives.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Hashes for objects, measured from Node against the alternatives.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -303,7 +303,7 @@ redis-cli HEXISTS cfg nothing</code></pre>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Hash cho đối tượng, đo từ Node so với các cách khác.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Hash cho đối tượng, đo từ Node so với các cách khác.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>
@@ -821,7 +821,7 @@ redis-cli MEMORY USAGE user:1042</code></pre>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Hash or JSON string for an object: the RAM difference measured from Node.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Hash or JSON string for an object: the RAM difference measured from Node.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -829,7 +829,7 @@ redis-cli MEMORY USAGE user:1042</code></pre>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Hash hay chuỗi JSON cho một đối tượng: chênh lệch RAM đo từ Node.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Hash hay chuỗi JSON cho một đối tượng: chênh lệch RAM đo từ Node.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>
@@ -1130,7 +1130,7 @@ redis-cli HEXPIREAT flags 1756512000 FIELDS 1 new-editor</code></pre>
 <h3>🔗 Connected lessons</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Hashes and expiry inside a Node application.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Hashes and expiry inside a Node application.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1138,7 +1138,7 @@ redis-cli HEXPIREAT flags 1756512000 FIELDS 1 new-editor</code></pre>
 <h3>🔗 Bài liên quan</h3>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Hash và hết hạn bên trong một ứng dụng Node.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Hash và hết hạn bên trong một ứng dụng Node.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>
@@ -1482,7 +1482,7 @@ await sub.pSubscribe('__keyspace@0__:config:app', () =&gt; loadConfig());</code>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 95× the RAM</span><span class="lc-sub">Hashes, sets and sorted sets built in complete Node code, with real RAM measurements.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Picking the right structure is worth 254× the RAM</span><span class="lc-sub">Hashes, sets and sorted sets built in complete Node code, with real RAM measurements.</span></span>
   <span class="lc-cta">OPEN LESSON →</span>
 </a>
 </div>
@@ -1495,7 +1495,7 @@ await sub.pSubscribe('__keyspace@0__:config:app', () =&gt; loadConfig());</code>
 </a>
 <a class="link-card lien-ket-cheo" href="/courses/nodejs/learn?lessonSlug=nodejs-12-3-cau-truc-du-lieu" target="_blank" rel="noopener">
   <span class="lc-ico">🔗</span>
-  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</span><span class="lc-sub">Hash, set và sorted set dựng bằng mã Node đầy đủ, có đo RAM thật.</span></span>
+  <span class="lc-body"><span class="lc-title">Node.js · 12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</span><span class="lc-sub">Hash, set và sorted set dựng bằng mã Node đầy đủ, có đo RAM thật.</span></span>
   <span class="lc-cta">MỞ BÀI →</span>
 </a>
 </div>

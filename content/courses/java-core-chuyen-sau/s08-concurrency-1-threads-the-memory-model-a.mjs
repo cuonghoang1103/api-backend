@@ -1993,7 +1993,7 @@ Luong main van song binh thuong! (main state=RUNNABLE)</div>
       slug: "jvc-8-2-jmm-happens-before",
       type: "LESSON",
       isFreePreview: true,
-      description: "Mô hình bộ nhớ Java (JMM — JLS §17.4, §17.5, §17.7) qua thí nghiệm chạy thật trên JDK 21: tái hiện đảo thứ tự lệnh store-buffering bằng Java thuần, 9 quy tắc happens-before cùng data race/DRF-SC và kỹ thuật piggybacking trong mã nguồn CopyOnWriteArrayList, cờ ACC_VOLATILE và lỗi volatile cấp vượt hạn mức quota, đóng băng trường final + lỗi this-escape + benign data race trong String.java, công bố an toàn, bytecode Double-Checked Locking hỏng và bản sửa volatile + biến cục bộ, cùng Singleton Holder (cùng cơ chế khởi tạo lớp lười như IntegerCache) và enum chống reflection & deserialization.",
+      description: "Mô hình bộ nhớ Java (JMM — JLS §17.4, §17.5, §17.7) qua thí nghiệm chạy thật trên JDK 21: tái hiện đảo thứ tự lệnh store-buffering bằng Java thuần, 9 quy tắc happens-before cùng data race/DRF-SC và kỹ thuật piggybacking trong mã nguồn CopyOnWriteArrayList, cờ ACC_VOLATILE và lỗi chỉ dùng volatile cho biến đếm nên hai luồng cùng trừ, voucher bị phát quá hạn mức, đóng băng trường final + lỗi this-escape + benign data race trong String.java, công bố an toàn, bytecode Double-Checked Locking hỏng và bản sửa volatile + biến cục bộ, cùng Singleton Holder (cùng cơ chế khởi tạo lớp lười như IntegerCache) và enum chống reflection & deserialization.",
       // tiêu đề Gemini đề xuất (chưa dùng): 8.2 — Java Memory Model: happens-before, volatile, final, safe publication & DCL|||8.2 — Mô hình bộ nhớ Java: happens-before, volatile, final, công bố an toàn & DCL
       content: `
 <div class="ml-en">

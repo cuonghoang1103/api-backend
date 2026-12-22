@@ -16,7 +16,7 @@ const REF = '?ref=%2Fcourses%2Fnodejs%2Flearn&reflabel=Node.js';
 
 export default {
   title: 'Chapter 12 — Redis: caching, TTL and atomicity|||Chương 12 — Redis: cache, TTL và tính nguyên tử',
-  description: 'Vì sao một vòng đi-về đắt hơn chính công việc, cache-aside và bốn cách nó phản chủ, chọn cấu trúc dữ liệu tiết kiệm 95 lần RAM, giới hạn tần suất và khoá phân tán làm cho ĐÚNG, rồi những lệnh khiến Redis đứng hình.',
+  description: 'Vì sao một vòng đi-về đắt hơn chính công việc, cache-aside và bốn cách nó phản chủ, chọn cấu trúc dữ liệu tiết kiệm 254 lần RAM, giới hạn tần suất và khoá phân tán làm cho ĐÚNG, rồi những lệnh khiến Redis đứng hình.',
   lessons: [
     /* ─────────────────────────── 12.1 ─────────────────────────── */
     {
@@ -43,7 +43,7 @@ export default {
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-t">In RAM</span><span class="lz-d">reads and writes cost nanoseconds, not disk seeks. It also means the dataset must FIT in RAM, and that RAM is the resource you run out of</span></div>
   <div class="lz-layer"><span class="lz-t">Single-threaded for commands</span><span class="lz-d">one command runs at a time, start to finish. That gives you atomicity for free — and means one slow command freezes every other client (lesson 12.6)</span></div>
-  <div class="lz-layer"><span class="lz-t">Data structures, not just strings</span><span class="lz-d">hashes, sets, sorted sets, bitmaps, streams. Choosing the right one is worth 95× the RAM (lesson 12.3)</span></div>
+  <div class="lz-layer"><span class="lz-t">Data structures, not just strings</span><span class="lz-d">hashes, sets, sorted sets, bitmaps, streams. Choosing the right one is worth 254× the RAM (lesson 12.3)</span></div>
   <div class="lz-layer"><span class="lz-t">Over the network</span><span class="lz-d">every command is a round trip. This is the cost that dominates, and the one beginners never see</span></div>
 </div>
 
@@ -165,7 +165,7 @@ export function getRedis() {
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-t">Nằm trong RAM</span><span class="lz-d">đọc và ghi tốn nano-giây chứ không phải một cú quay đầu đọc đĩa. Đổi lại, toàn bộ dữ liệu PHẢI vừa trong RAM, và RAM chính là thứ bạn sẽ hết</span></div>
   <div class="lz-layer"><span class="lz-t">Một luồng cho mọi lệnh</span><span class="lz-d">mỗi lúc chỉ một lệnh chạy, từ đầu tới cuối. Điều đó cho bạn tính nguyên tử miễn phí — và cũng có nghĩa MỘT lệnh chậm làm đông cứng mọi client khác (bài 12.6)</span></div>
-  <div class="lz-layer"><span class="lz-t">Cấu trúc dữ liệu chứ không chỉ chuỗi</span><span class="lz-d">hash, set, sorted set, bitmap, stream. Chọn đúng kiểu đáng giá 95 lần RAM (bài 12.3)</span></div>
+  <div class="lz-layer"><span class="lz-t">Cấu trúc dữ liệu chứ không chỉ chuỗi</span><span class="lz-d">hash, set, sorted set, bitmap, stream. Chọn đúng kiểu đáng giá 254 lần RAM (bài 12.3)</span></div>
   <div class="lz-layer"><span class="lz-t">Đi qua mạng</span><span class="lz-d">mỗi lệnh là một vòng đi-về. Đây là chi phí chiếm ưu thế, và là thứ người mới không bao giờ nhìn thấy</span></div>
 </div>
 
@@ -611,15 +611,15 @@ if (got) {
     },
     /* ─────────────────────────── 12.3 ─────────────────────────── */
     {
-      title: '12.3 — Picking the right structure is worth 95× the RAM|||12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM',
+      title: '12.3 — Picking the right structure is worth 254× the RAM|||12.3 — Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM',
       slug: 'nodejs-12-3-cau-truc-du-lieu',
       type: 'VIDEO',
-      description: 'Cùng một bài toán, ba cách lưu, RAM chênh nhau 2 lần. Đếm 100.000 người dùng duy nhất: Set 3,53MB, HyperLogLog 0,04MB. Và cú nhảy đáng sợ: thêm ĐÚNG MỘT trường thứ 513 làm RAM tăng 3,6 lần.',
+      description: 'Cùng một bài toán, ba cách lưu, RAM chênh nhau 2 lần. Đếm 100.000 người dùng duy nhất: Set 3,68MB, HyperLogLog 14,5KB, nhỏ hơn 254 lần. Và cú nhảy đáng sợ: thêm ĐÚNG MỘT trường thứ 513 làm RAM tăng 3,6 lần.',
       content: `${G123}
 
 <div class="ml-en">
 <span class="eyebrow">Chapter 12 · Lesson 12.3</span>
-<h2>Picking the right structure is worth 95× the RAM</h2>
+<h2>Picking the right structure is worth 254× the RAM</h2>
 <p class="lead">Redis is not a key-value store with strings in it. It is a small library of data structures that happen to live on a server, and the difference between knowing three of them and knowing eight is measured in gigabytes of RAM you did not have to buy. Every number below is <code>used_memory</code> read from <code>INFO</code> before and after loading exactly the same information.</p>
 
 <h3>The same 100.000 sessions, three ways</h3>
@@ -652,7 +652,7 @@ hash-max-listpack-entries = 512</div>
 [5] HyperLogLog: PFADD 100k id                    0,04MB  (     1 khoá, 30,65ms)
     Set đếm CHÍNH XÁC 100000 | HLL ước lượng 100165 (lệch 0,17%)
     HLL nhỏ hơn Set 95× — đổi độ chính xác lấy RAM</div>
-<p><strong>95× smaller, 0,17% wrong.</strong> A HyperLogLog is a fixed 12 KB no matter how many items you add — one million or one billion, still 12 KB. The trade is absolute: you can ask <em>how many</em> (<code>PFCOUNT</code>) and you can merge two of them (<code>PFMERGE</code>, which is how "unique visitors this week" works), but you can <strong>never</strong> ask whether a specific user is in it. If you need <code>SISMEMBER</code>, you need a Set. <em>(Measured again with exact accounting — INFO used_memory before and after, Redis 7.4.9 — the Set took 3,68 MB and the HyperLogLog 14,5 KB: about 254× smaller. The 0,04 MB above includes measurement overhead; a dense HyperLogLog is ~12 KB of registers plus a small header. Whichever ruler you use, the gap is hundreds of times.)</em></p>
+<p><strong>Hundreds of times smaller, 0,17% wrong.</strong> A HyperLogLog is a fixed 12 KB no matter how many items you add — one million or one billion, still 12 KB. The trade is absolute: you can ask <em>how many</em> (<code>PFCOUNT</code>) and you can merge two of them (<code>PFMERGE</code>, which is how "unique visitors this week" works), but you can <strong>never</strong> ask whether a specific user is in it. If you need <code>SISMEMBER</code>, you need a Set. <em>(Measured again with exact accounting — INFO used_memory before and after, Redis 7.4.9 — the Set took 3,68 MB and the HyperLogLog 14,5 KB: about 254× smaller. The run above printed 95× because its 0,04 MB includes measurement overhead; a dense HyperLogLog is ~12 KB of registers plus a small header. Whichever ruler you use, the gap is hundreds of times.)</em></p>
 
 <h3>Membership over a dense id space: bitmaps</h3>
 <div class="out">[6] Bitmap: SETBIT cho 1.000.000 user             0,15MB  (     1 khoá, 800,00ms)
@@ -736,7 +736,7 @@ hash-max-listpack-entries = 512</div>
 
 <div class="ml-vi">
 <span class="eyebrow">Chương 12 · Bài 12.3</span>
-<h2>Chọn đúng cấu trúc dữ liệu đáng giá 95 lần RAM</h2>
+<h2>Chọn đúng cấu trúc dữ liệu đáng giá 254 lần RAM</h2>
 <p class="lead">Redis không phải một kho khoá-giá trị chứa toàn chuỗi. Nó là một thư viện nhỏ các cấu trúc dữ liệu tình cờ sống trên máy chủ, và khoảng cách giữa việc biết ba cái với việc biết tám cái được đo bằng số gigabyte RAM bạn không phải bỏ tiền mua. Mọi con số dưới đây là <code>used_memory</code> đọc từ <code>INFO</code> trước và sau khi nạp đúng cùng một lượng thông tin.</p>
 
 <h3>Cùng 100.000 phiên đăng nhập, ba cách lưu</h3>
@@ -769,7 +769,7 @@ hash-max-listpack-entries = 512</div>
 [5] HyperLogLog: PFADD 100k id                    0,04MB  (     1 khoá, 30,65ms)
     Set đếm CHÍNH XÁC 100000 | HLL ước lượng 100165 (lệch 0,17%)
     HLL nhỏ hơn Set 95× — đổi độ chính xác lấy RAM</div>
-<p><strong>Nhỏ hơn 95 lần, sai 0,17%.</strong> Một HyperLogLog luôn là 12 KB cố định bất kể bạn nhét vào bao nhiêu — một triệu hay một tỉ, vẫn 12 KB. Cuộc đánh đổi thì tuyệt đối: bạn hỏi được <em>có bao nhiêu</em> (<code>PFCOUNT</code>) và trộn được hai cái lại (<code>PFMERGE</code>, đó chính là cách tính "số người duy nhất trong tuần"), nhưng bạn <strong>không bao giờ</strong> hỏi được một người cụ thể có nằm trong đó hay không. Nếu bạn cần <code>SISMEMBER</code> thì bạn cần Set. <em>(Đo lại cho chính xác — INFO used_memory trước và sau, Redis 7.4.9 — Set tốn 3,68 MB, HyperLogLog 14,5 KB: nhỏ hơn khoảng 254 lần. Con số 0,04 MB ở trên gồm cả phần phụ của lần đo; một HyperLogLog dày đặc là ~12 KB thanh ghi cộng một phần đầu nhỏ. Thước đo nào thì khoảng cách cũng là hàng trăm lần.)</em></p>
+<p><strong>Nhỏ hơn hàng trăm lần, sai 0,17%.</strong> Một HyperLogLog luôn là 12 KB cố định bất kể bạn nhét vào bao nhiêu — một triệu hay một tỉ, vẫn 12 KB. Cuộc đánh đổi thì tuyệt đối: bạn hỏi được <em>có bao nhiêu</em> (<code>PFCOUNT</code>) và trộn được hai cái lại (<code>PFMERGE</code>, đó chính là cách tính "số người duy nhất trong tuần"), nhưng bạn <strong>không bao giờ</strong> hỏi được một người cụ thể có nằm trong đó hay không. Nếu bạn cần <code>SISMEMBER</code> thì bạn cần Set. <em>(Đo lại cho chính xác — INFO used_memory trước và sau, Redis 7.4.9 — Set tốn 3,68 MB, HyperLogLog 14,5 KB: nhỏ hơn khoảng 254 lần. Lần chạy ở trên in ra 95 lần vì con số 0,04 MB của nó gồm cả phần phụ của lần đo; một HyperLogLog dày đặc là ~12 KB thanh ghi cộng một phần đầu nhỏ. Thước đo nào thì khoảng cách cũng là hàng trăm lần.)</em></p>
 
 <h3>Kiểm tra thành viên trên dải id dày đặc: bitmap</h3>
 <div class="out">[6] Bitmap: SETBIT cho 1.000.000 user             0,15MB  (     1 khoá, 800,00ms)

@@ -279,6 +279,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
   const [previewingDocId, setPreviewingDocId] = useState<number | null>(null);
   // Certificate (earned at 100%) + the 10%-off code redeemed from it.
   const [certificate, setCertificate] = useState<{ id: number; certificateNumber: string } | null>(null);
+  // Đủ bài mà máy chủ chưa cấp chứng nhận (còn quiz dưới 80%) ⇒ nói rõ, không để người học chờ một tờ không tới.
+  const [thieuQuiz, setThieuQuiz] = useState(false);
+  const [lanHoiCn, setLanHoiCn] = useState(0);
   const [redeemCode, setRedeemCode] = useState<{ code: string; expiresAt: string | null } | null>(null);
   const [redeeming, setRedeeming] = useState(false);
 
@@ -542,9 +545,15 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           const c = res.data?.data as { id: number; certificateNumber: string } | undefined;
           if (c?.id) setCertificate({ id: c.id, certificateNumber: c.certificateNumber });
         })
-        .catch(() => { /* not issued yet / race — the effect re-runs on next progress change */ });
+        .catch((e) => { if ((e as { response?: { status?: number } })?.response?.status === 404) setThieuQuiz(true); });
     }
-  }, [progress, course, certificate]);
+  }, [progress, course, certificate, lanHoiCn]);
+  // Nộp quiz xong mà máy chủ vừa cấp tờ ⇒ LessonQuizPlayer báo qua sự kiện này, hỏi lại ngay.
+  useEffect(() => {
+    const nghe = () => setLanHoiCn((n) => n + 1);
+    window.addEventListener('ct:chung-nhan', nghe);
+    return () => window.removeEventListener('ct:chung-nhan', nghe);
+  }, []);
 
   const handleRedeem = async () => {
     if (!certificate || redeeming) return;
@@ -794,6 +803,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     daDangNhap,
     xemThu,
     certificate,
+    thieuQuiz: thieuQuiz && !certificate,
     redeemCode,
     redeeming,
     handleRedeem,

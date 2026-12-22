@@ -6,7 +6,7 @@ import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js'
 import { AppError } from '../middleware/errorHandler.js';
 import { ipKhach } from '../middleware/gioiHanChung.js';
 import { taoChongDo } from '../services/chungNhan/chongDo.js';
-import { banCongKhai, banCuaChu, boThuHoi, cuaNguoi, datCv, docCuaToi, docTo, raNgoai, suaTo, thuHoi, xinCap } from '../services/chungNhan/dichVu.js';
+import { banCongKhai, banCuaChu, boThuHoi, capNeuDu, cuaNguoi, datCv, docCuaToi, docTo, raNgoai, suaTo, thuHoi, xinCap } from '../services/chungNhan/dichVu.js';
 import * as ngoai from '../services/chungNhan/ngoai.js';
 import { tongQuan } from '../services/chungNhan/tongQuan.js';
 import { laNN, type NN } from '../services/chungNhan/chu.js';
@@ -22,7 +22,7 @@ router.get('/my', authenticate, async (req: any, res: Response<ApiResponse>, nex
   try {
     const ds = await cuaNguoi(req.userId);
     // `course` giữ cho app và trang cũ.
-    res.json({ success: true, data: ds.map((c) => ({ id: c.id, trangThai: c.tt, ...raNgoai(c.to), course: { id: c.hang.course.id, title: c.hang.course.title, thumbnailUrl: c.hang.course.thumbnailUrl } })) });
+    res.json({ success: true, data: ds.map((c) => ({ id: c.id, trangThai: c.tt, ...raNgoai(c.to), course: c.hang.course && { id: c.hang.course.id, title: c.hang.course.title, thumbnailUrl: c.hang.course.thumbnailUrl } })) });
   } catch (error) { next(error); }
 });
 
@@ -153,6 +153,8 @@ router.delete('/admin/:number/thu-hoi', authenticate, requireAdmin(), async (req
 router.get('/course/:courseId', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const courseId = idDuong(req.params.courseId);
+    // Đủ điều kiện từ trước mà chưa có tờ (lần cấp trước hỏng giữa chừng): cấp ở đây, gọi lại vẫn chỉ một tờ.
+    await capNeuDu(req.userId, courseId, nnCua(req));
     const cert = await prisma.certificate.findUnique({
       where: { userId_courseId: { userId: req.userId, courseId } },
       include: { course: { select: { id: true, title: true, thumbnailUrl: true } } },

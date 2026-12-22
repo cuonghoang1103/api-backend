@@ -102,8 +102,11 @@ if (sd && sd.length > 500) {
   console.error(`  ✗ shortDescription ${sd.length} ký tự > 500 (VarChar(500)) — rút ngắn trước khi seed.`);
   process.exit(1);
 }
-if (spec.course.title && spec.course.title.includes('|||')) {
-  console.error('  ✗ course.title phải là tên tiếng Anh NGẮN, KHÔNG "|||" (hiện ở SEO/admin dạng thô).');
+// Tên khoá: "EN" hoặc "EN|||VI" ĐỦ hai vế (23/12/2026 — trang khoá, SEO, sơ đồ đã đọc bằng pickLang). Trước đó chốt này từ chối
+// mọi "|||" ⇒ 4 khoá vừa đổi sang tên hai thứ tiếng (content-creator, deploy-vps, observability-monitoring, web-foundations)
+// thoát mã 1 và giữ nội dung cũ sau mỗi deploy.
+if (spec.course.title?.includes('|||') && (spec.course.title.split('|||').length !== 2 || spec.course.title.split('|||').some((x) => !x.trim()))) {
+  console.error('  ✗ course.title có "|||" thì phải đủ đúng hai vế "EN|||VI".');
   process.exit(1);
 }
 

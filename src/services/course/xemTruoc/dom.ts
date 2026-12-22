@@ -50,7 +50,8 @@ function gom(n: Nut | { childNodes: Nut[] }, ma: boolean): string {
   const s = n.childNodes.map((c) => gom(c, ma)).join('');
   return 'tagName' in n && KHOI.has(n.tagName) ? ` ${s} ` : s;
 }
-const gon = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').replace(/ ([,.;:!?)])/g, '$1').trim();
+// "tệp .class", "mục :root": dấu chấm hay hai chấm mở đầu một tên thì khoảng trắng trước nó là của bài.
+const gon = (s: string) => s.replace(/[\s\u00a0]+/g, ' ').replace(/ ([,;!?)]|[.:](?![\p{L}\p{N}_]))/gu, '$1').trim();
 /** Chữ một dòng, không đánh dấu mã. */
 export const chu = (n: The | { childNodes: Nut[] } | null | undefined): string => (n ? gon(gom(n, false)) : '');
 /** Chữ một dòng, mã trong câu nằm giữa hai dấu `…`. */

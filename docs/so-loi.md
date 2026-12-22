@@ -4260,3 +4260,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** đổi sang `spring.web.error.include-stacktrace|include-message`, ghi kèm tên cũ của Boot 3, cả VI và EN. Bảo mật web chương 11 nói rõ Boot 3 nên giữ nguyên.
 - **Ảnh hưởng:** chỉ nội dung; mặc định `never` vẫn an toàn, nhưng người rà cấu hình bằng `git grep` theo bài sẽ tìm nhầm tên.
 - **Bài học:** tên thuộc tính phải đối chiếu `spring-configuration-metadata.json` của đúng phiên bản, rồi chạy thử: Boot bỏ qua tên lạ mà không báo.
+
+## 23/12/2026 — Bảng xem trước của bài: mất dấu cách trước ".class", bản Việt và bản Anh ra hai mục khác nhau (RUTKHAINIEM2312)
+- **Triệu chứng:** thẻ thuật ngữ ghi "nằm trong tệp.class", "Khoá:limiter"; PostgreSQL 17.4 bản Việt có "Nhớ 4 điều" còn bản Anh có "Key terms" với hai mục lạc.
+- **Nguyên nhân:** `src/services/course/xemTruoc/dom.ts` (`gon`) xoá khoảng trắng trước mọi dấu chấm và hai chấm, kể cả khi dấu đó mở đầu một tên; `rut.ts` xếp lưới `.kv` rời vào khái niệm hay điều cần nhớ theo số chữ của riêng từng thứ tiếng, mà tên tiếng Việt thường dài hơn.
+- **Cách sửa:** chỉ xoá khoảng trắng khi sau dấu không phải chữ hay số; xếp mục một lần, tính trên cả hai thứ tiếng; hai test mới trong `rut.test.ts`.
+- **Ảnh hưởng:** so trước và sau trên 6.598 bài: 416 bài đổi, trong đó 66 bài đổi danh sách mục, còn lại chỉ đổi dấu cách. Cần chạy lại bước đổ bảng xem trước khi deploy.
+- **Bài học:** đổi bộ rút thì so kết quả trên cả kho theo từng cặp VI/EN; test vài bài mẫu không thấy được lệch giữa hai bản.

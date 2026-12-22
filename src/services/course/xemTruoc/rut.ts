@@ -139,6 +139,11 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
     n.childNodes = n.childNodes.filter((c) => !('tagName' in c) || !bo(c));
     for (const c of conThe(n)) tia(c);
   };
+  // Tên ngắn là khái niệm; tên là cả một câu, hay câu nói sai trong ngoặc kép đang được đính chính, là điều cần nhớ.
+  const tenNgan = (t: string, toiDa = 4) => t.split(' ').length <= toiDa && !/^["“«](?:\S+\s+){3}/.test(t);
+  // Tính trên cả hai thứ tiếng để bản Việt và bản Anh của một bài luôn ra cùng một mục.
+  const tenKv = moiThe(cay, (e) => coLop(e, 'kv')).map((e) => chu(moiThe(e, (x) => coLop(x, 'k'))[0])).filter(Boolean);
+  const kvLaKhaiNiem = tenKv.filter((t) => tenNgan(t)).length * 2 >= tenKv.length;
   tia(cay);
 
   const dau = moiThe(cay, (e) => LA_DAU.has(e.tagName));
@@ -172,8 +177,7 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
   let dieuNho: string[] = [];
   if (!khaiNiem.length) {
     const roi = kv(moiThe(cay, (e) => coLop(e, 'kv'))).filter((x) => x.ten && x.nghia);
-    const ngan = roi.filter((x) => x.ten.split(' ').length <= 4);
-    if (ngan.length * 2 >= roi.length) khaiNiem = ngan; else dieuNho = roi.map((x) => `${x.ten}: ${haiBaCau(x.nghia, 120)}`);
+    if (kvLaKhaiNiem) khaiNiem = roi.filter((x) => tenNgan(x.ten, ngonNgu === 'vi' ? 7 : 5)); else dieuNho = roi.map((x) => `${x.ten}: ${haiBaCau(x.nghia, 120)}`);
   }
   const thay = new Set<string>();
   khaiNiem = khaiNiem.filter((k) => {

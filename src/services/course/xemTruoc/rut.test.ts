@@ -112,3 +112,17 @@ test('dấu ngược có sẵn trong bài không nuốt đoạn mã đứng sau'
   const r = rutXemTruoc('<p class="lead">Bấm Alt+` để mở menu, rồi gõ <code>git log</code> trong cửa sổ dòng lệnh bên dưới.</p>');
   assert.equal(r.cauHoi, 'Bấm Alt+\u02cb để mở menu, rồi gõ `git log` trong cửa sổ dòng lệnh bên dưới.');
 });
+
+test('khoảng trắng trước tên mở đầu bằng dấu chấm hay hai chấm là của bài', () => {
+  const r = rutXemTruoc('<h3>Thuật ngữ</h3><ul><li><strong>Bytecode</strong>: lệnh cho JVM, nằm trong tệp .class .</li><li><strong>Root</strong>: biến đặt ở :root , dùng cho cả trang .</li></ul>');
+  assert.deepEqual(r.khaiNiem.map((k) => k.nghia.toLowerCase()), ['lệnh cho jvm, nằm trong tệp .class.', 'biến đặt ở :root, dùng cho cả trang.']);
+});
+
+test('lưới .kv rời: bản Việt và bản Anh của một bài ra cùng một mục', () => {
+  const kv = (ds: string[][]) => ds.map(([k, v]) => `<div class="kv"><span class="k">${k}</span><span class="v">${v}</span></div>`).join('');
+  const hai = (en: string[][], vi: string[][]) => { const h = `<div class="ml-en">${kv(en)}</div><div class="ml-vi">${kv(vi)}</div>`; return (['vi', 'en'] as const).map((ngonNgu) => rutXemTruoc(h, { ngonNgu })); };
+  const kho = hai([['SQLite', 'A library that reads one file.'], ['Key-value / cache (Redis)', 'Fast lookups by key.']], [['SQLite', 'Một thư viện đọc một file.'], ['Khoá-giá trị / cache (Redis)', 'Tra theo khoá, rất nhanh.']]);
+  assert.deepEqual(kho.map((r) => [r.khaiNiem.length, r.namDuoc.length]), [[2, 0], [2, 0]]);
+  const loi = hai([['“MongoDB, because no schema is faster”', 'Then you write joins by hand.'], ['Copying a famous company', 'Their scale is not yours.'], ['Three databases for two people', 'Each one needs backups.']], [['“MongoDB vì không lược đồ thì nhanh hơn”', 'Rồi tự viết lại phép nối.'], ['Bắt chước công ty nổi tiếng', 'Quy mô của họ không phải của bạn.'], ['Ba cơ sở dữ liệu cho hai người', 'Cái nào cũng cần sao lưu.']]);
+  assert.deepEqual(loi.map((r) => [r.khaiNiem.length, r.namDuoc.length]), [[0, 3], [0, 3]]);
+});

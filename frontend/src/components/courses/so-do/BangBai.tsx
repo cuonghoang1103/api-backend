@@ -43,6 +43,30 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
     setKn(0); cuonRef.current?.scrollTo({ top: 0 });
     if (layConTro) dauRef.current?.focus({ preventScroll: true });
   }, [n.id, layConTro]);
+  // Đổi VI/EN khi đang đọc: ruột tải lại bản kia nên khung bị kéo về đầu. Nhớ tiêu đề gần nhất phía trên + khoảng lệch, có chữ mới
+  // thì đưa về đúng tiêu đề đó (hai bản cùng khung nên cùng số thứ tự tiêu đề).
+  const cho = useRef<{ thu: number; lech: number; so: number } | null>(null);
+  const nguTruoc = useRef(lang);
+  const nhoCho = () => {
+    const k = cuonRef.current; if (!k || nguTruoc.current !== lang) return;
+    const tren = k.getBoundingClientRect().top; const h = [...k.querySelectorAll('h2,h3')];
+    let thu = -1; h.forEach((e, i) => { if (e.getBoundingClientRect().top <= tren + 90) thu = i; });
+    cho.current = thu < 0 ? null : { thu, lech: h[thu].getBoundingClientRect().top - tren, so: h.length };
+  };
+  useEffect(() => { cho.current = null; }, [n.id]);
+  useEffect(() => {
+    if (nguTruoc.current === lang) return;
+    const c = cho.current; const k = cuonRef.current;
+    if (!c || !k) { nguTruoc.current = lang; return; }
+    const ve = () => {
+      const h = k.querySelectorAll('h2,h3'); if (h.length < c.so) return false;
+      k.scrollTop += h[c.thu].getBoundingClientRect().top - k.getBoundingClientRect().top - c.lech; nguTruoc.current = lang; return true;
+    };
+    if (ve()) return;
+    const mo = new MutationObserver(() => { if (ve()) mo.disconnect(); }); mo.observe(k, { childList: true, subtree: true });
+    const het = window.setTimeout(() => { mo.disconnect(); nguTruoc.current = lang; }, 4000);
+    return () => { mo.disconnect(); window.clearTimeout(het); };
+  }, [lang]);
   const x = n.xemTruoc;
   // KH-15: web tiếng Anh mà nội dung chưa có bản dịch ⇒ nói rõ một nhãn, không để lẫn ngôn ngữ không giải thích.
   const chuaDich = lang === 'en' && coChuViet([n.hoc, n.lamDuoc, ...(x.namDuoc ?? [])].join(' '));
@@ -63,7 +87,7 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
   );
   return (
     <aside className={cn(s.phai, rong && coGiaoTrinh && s.phaiRong)} aria-label={t.aria}>
-      <div className={s.cuon} ref={cuonRef}>
+      <div className={s.cuon} ref={cuonRef} onScroll={nhoCho}>
         <button type="button" className={s.dongBang} onClick={onDong}>{t.dong}</button>
         {coGiaoTrinh && <button type="button" className={s.dongBang} aria-pressed={rong} onClick={() => setRong((v) => !v)}>{rong ? t.thuNho : t.moRong}</button>}
         <p className={s.mo}>{meta}</p>

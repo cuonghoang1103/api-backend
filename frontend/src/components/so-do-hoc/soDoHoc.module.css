@@ -212,7 +212,7 @@ button.chuong:hover { border-color: var(--n2); }
 /* ── Khung hẹp ≤ 820 px: một cột, chương gập mở, bảng trượt từ dưới lên ── */
 .hep .than { grid-template-columns: minmax(0, 1fr); }
 .hep .dau { flex-wrap: wrap; gap: 6px 8px; padding: 8px 12px; }
-.hep .ten { flex: 1; font-size: 15px; }
+.hep .ten { flex: 1; font-size: 15px; white-space: normal; }
 /* Điện thoại: nút đầu trang chỉ còn biểu tượng, nhường chỗ cho tên lộ trình. */
 .hep .chuNut { display: none; }
 .hep .tim { order: 5; width: 100%; }

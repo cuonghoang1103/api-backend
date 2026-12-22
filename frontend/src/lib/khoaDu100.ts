@@ -48,6 +48,7 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'object-oriented-programming': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '92/92 bài có video giọng mới · PRO192 · Code Lab 52 bài, 155 đề · quiz 21 · 37 đề FE, 28 đề PE' },
   'testing': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '68/68 bài có video giọng mới · Code Lab 60 bài · quiz 13 chương · đề FE/PE/PT' },
   'api-design': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '77/77 bài có video giọng mới · Code Lab 78 bài · quiz 13 chương · đề FE/PE/PT' },
+  'operating-systems': { mau: 'xanh', ngay: '23/12/2026', ghiChu: '94/94 bài có video giọng mới · OSG202 · Code Lab 56 bài, 208 đề · quiz 23 · 29 đề FE, 4 đề PE' },
   // ── 🔴 Đủ video giọng mới + slide, còn bổ sung bài tập / đề (soát lại toàn bộ 23/12/2026 bằng kiem-done-khoa.mjs + kiểm bài chữ) ──
   'academic-skills-for-university-success': { mau: 'do', ngay: '23/12/2026', ghiChu: '30/30 bài giảng có video giọng mới' },
   'agile-teamwork': { mau: 'do', ngay: '23/12/2026', ghiChu: '71/71 bài giảng có video giọng mới (đề thi có giờ để sau)' },
@@ -74,7 +75,6 @@ export const KHOA_DU_100: Readonly<Record<string, KhoaDu100>> = Object.freeze({
   'nwc204-computer-networking': { mau: 'do', ngay: '23/12/2026', ghiChu: '47/47 bài giảng có video giọng mới' },
   'object-storage': { mau: 'do', ngay: '23/12/2026', ghiChu: '29/29 bài giảng có video giọng mới' },
   'observability-monitoring': { mau: 'do', ngay: '23/12/2026', ghiChu: '59/59 bài giảng có video giọng mới' },
-  'operating-systems': { mau: 'do', ngay: '23/12/2026', ghiChu: '94/94 bài giảng có video giọng mới' },
   'operating-systems-for-developers': { mau: 'do', ngay: '23/12/2026', ghiChu: '100/100 bài giảng có video giọng mới' },
   'prisma-orm': { mau: 'do', ngay: '23/12/2026', ghiChu: '65/65 bài giảng có video giọng mới' },
   'programming-fundamentals': { mau: 'do', ngay: '23/12/2026', ghiChu: '59/59 bài giảng có video giọng mới' },

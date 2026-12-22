@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft, Pause, Play, Repeat, Repeat1, Shuffle, SkipBack, SkipForward, Volume2, VolumeX } from 'lucide-react';
 import { useMusicStore } from '@/store/musicStore';
@@ -11,6 +11,7 @@ import GhiCong from '@/components/music/GhiCong';
 import KhungLoi from '@/components/music/KhungLoi';
 import ListenTogether from '@/components/music/ListenTogether';
 import NutCaiDatNghe from '@/components/music/NutCaiDatNghe';
+import OYouTube from '@/components/music/OYouTube';
 import ShareTrackModal from '@/components/music/ShareTrackModal';
 import ThanhTruot from '@/components/music/ThanhTruot';
 
@@ -23,6 +24,9 @@ export default function NowPlayingPage() {
   const [biaHong, setBiaHong] = useState<string | null>(null);
   const bai = s.currentTrack;
   const bia = bai?.coverImage?.startsWith('http') && biaHong !== bai.id ? bai.coverImage : '';
+  const oThongTin = useRef<HTMLDListElement>(null);
+  // Bảng nằm dưới hàng nút ⇒ mở ra thì kéo tới, không thì bấm xong như không có gì xảy ra.
+  useEffect(() => { if (bang === 'thong-tin') oThongTin.current?.scrollIntoView({ block: 'center', behavior: 'smooth' }); }, [bang]);
   const doi = (b: typeof bang) => setBang((v) => (v === b ? null : b));
   const RepeatIcon = s.repeatMode === 'one' ? Repeat1 : Repeat;
   const lap = { none: 'Lặp: tắt', all: 'Lặp cả danh sách', one: 'Lặp một bài' }[s.repeatMode];
@@ -53,7 +57,7 @@ export default function NowPlayingPage() {
             </div>
           ) : (
             <>
-              {laBaiYouTube(bai) ? <div data-cho-youtube className="aspect-video w-full max-w-xl rounded-2xl bg-black/40" />
+              {laBaiYouTube(bai) ? <OYouTube className="w-full max-w-xl" />
                 : bia ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={bia} alt="" className="nhac-bia aspect-square w-[min(300px,70vw)] rounded-3xl object-cover shadow-2xl" onError={() => setBiaHong(bai.id)} />
@@ -86,7 +90,7 @@ export default function NowPlayingPage() {
               </div>
 
               {bang === 'thong-tin' && (
-                <dl className="w-full max-w-lg divide-y divide-white/10 rounded-2xl bg-black/30 px-4 text-sm">
+                <dl ref={oThongTin} className="w-full max-w-lg divide-y divide-white/10 rounded-2xl bg-black/30 px-4 text-sm">
                   {([['Tên bài', bai.title], ['Ca sĩ', bai.artist], ['Thời lượng', gio(s.duration || bai.durationSeconds || 0)], ['Vị trí trong danh sách', `${s.currentIndex + 1} trên ${s.tracks.length}`],
                     ['Đường phát', laBaiYouTube(bai) ? 'Trình phát YouTube' : 'Tệp trên máy chủ, nghe nền được'], ...(typeof bai.lufs === 'number' ? [['Độ to', `${bai.lufs.toFixed(1).replace('.', ',')} LUFS`]] : [])] as string[][]).map(([k, v]) => (
                     <div key={k} className="flex justify-between gap-4 py-2.5"><dt className="shrink-0 text-slate-400">{k}</dt><dd className="min-w-0 break-words text-right">{v}</dd></div>

@@ -712,6 +712,7 @@ export default function GlobalMusicPlayer() {
 
   // Always show player on any page when there's a current track
   if (!currentTrack || tracks.length === 0) return null;
+  if (pathname === '/music/now-playing') return null; // trang này đã đủ nút, thanh nhỏ chỉ che mất hàng âm lượng
   if (hidden) return null;
 
   return (

@@ -58,12 +58,15 @@ interface RawTrack {
  * Normalize a raw backend track to the frontend Track format.
  * Converts numeric IDs to strings and builds a valid audioUrl.
  */
+/** Tên lấy từ YouTube từng lưu cả mã HTML (“&amp;”, “&#39;”). */
+const boMaHtml = (s?: string | null) => (s ?? '').replace(/&(amp|quot|#0?39|apos|lt|gt);/g, (_m, k: string) => ({ amp: '&', quot: '"', lt: '<', gt: '>' } as Record<string, string>)[k] ?? "'").trim();
+
 export function normalizeTrack(raw: RawTrack): Track {
   const audioUrl = buildPlaybackUrl(raw);
   return {
     id: String(raw.id),
-    title: raw.title ?? 'Unknown',
-    artist: raw.artist ?? 'Unknown Artist',
+    title: boMaHtml(raw.title) || 'Chưa có tên',
+    artist: boMaHtml(raw.artist) || 'Không rõ ca sĩ',
     // Chưa biết thời lượng ⇒ để TRỐNG (giao diện ẩn), không hiện "0:00" như bài hỏng (08/12/2026).
     // Trình phát nạp xong file sẽ biết số thật và báo lên máy chủ (useBaoThoiLuong).
     duration: raw.durationSeconds ? formatDuration(raw.durationSeconds) : '',

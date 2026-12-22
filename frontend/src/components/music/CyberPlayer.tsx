@@ -12,6 +12,7 @@ import CyberAudioVisualizer from './CyberAudioVisualizer';
 import ShareTrackModal from './ShareTrackModal';
 import HangChoKeoTha from './HangChoKeoTha';
 import GhiCong from './GhiCong';
+import OYouTube from './OYouTube';
 import NutCaiDatNghe from './NutCaiDatNghe';
 import ThanhTruot from './ThanhTruot';
 import { useSuaBai } from './SuaBaiModal';
@@ -409,7 +410,7 @@ export default function CyberPlayer() {
         <div className="flex flex-col sm:flex-row gap-5 items-center sm:items-center mb-6 text-center sm:text-left">
           {laBaiYouTube(currentTrack)
             // Trình phát YouTube phải nhìn thấy được ⇒ đứng vào chỗ đĩa than (KhungYouTube.tsx dời khung tới ô này).
-            ? <div data-cho-youtube className="aspect-video w-full max-w-[356px] shrink-0 rounded-2xl nhac-bg-phu" style={{ minHeight: 200 }} />
+            ? <OYouTube className="w-full max-w-[356px] shrink-0" />
             : <VinylDisc coverImage={currentTrack.coverImage} title={currentTrack.title} isPlaying={isPlaying} />}
 
           <div className="flex-1 min-w-0">

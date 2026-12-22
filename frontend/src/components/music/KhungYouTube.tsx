@@ -11,7 +11,9 @@ import { useEffect } from 'react';
 import { useMusicStore } from '@/store/musicStore';
 import { isYouTubeUrl } from '@/lib/youtube-player';
 
-const RONG = 256; const CAO = 200; const LE = 12; const THANH_PHAT = 92;
+const RONG = 256; const CAO = 200; const THANH_PHAT = 92;
+/** Chừa cột nút trợ lý ở góc phải: YouTube không cho vật khác đè lên khung. */
+const LE = 84;
 const cat = (a: DOMRect, b: DOMRect) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
 
 export default function KhungYouTube() {

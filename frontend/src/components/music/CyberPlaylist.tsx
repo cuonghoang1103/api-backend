@@ -299,7 +299,7 @@ export default function CyberPlaylist() {
         </div>
 
         {/* Thanh tab */}
-        <div className="-mx-1 mb-4 flex gap-1.5 overflow-x-auto px-1 pb-1" role="tablist" aria-label="Chọn danh sách">
+        <div className="-mx-1 mb-4 flex gap-1.5 overflow-x-auto px-1 pb-1 md:flex-wrap md:overflow-visible" role="tablist" aria-label="Chọn danh sách">
           {TABS.map(({ key, label, icon: Icon }) => {
             const isActive = activeTab === key;
             return (

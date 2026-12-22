@@ -59,8 +59,37 @@
 .tiem > a { position: absolute; inset: 0; display: block; color: #fff; }
 .nha, .den { position: absolute; inset: 0; background-size: 100% 100%; }
 .den { mix-blend-mode: screen; opacity: 0; transition: opacity 0.5s; }
-.tiem[data-den] .den, .tiem > a:is(:hover, :focus-visible) .den { opacity: 1; }
-.trang[data-dem='khong'] .tiem[data-den] .den { opacity: 0.85; }
+/* Đêm: tiệm nào cũng lên đèn, để người mới không thấy ba tiệm đóng cửa. Tiệm đang học hay có thẻ đến hạn ("ruc") thì sáng rực. */
+.trang[data-dem='co'] .den { opacity: 0.62; }
+.trang[data-dem='co'] .nha { filter: brightness(1.6); }
+.trang[data-dem='khong'] .tiem[data-den='ruc'] .den { opacity: 0.85; }
+.trang[data-dem='co'] .tiem[data-den='ruc'] .den, .trang .tiem > a:is(:hover, :focus-visible) .den { opacity: 1; }
+.trang[data-dem='co'] .tiem[data-den='ruc'] .nha { filter: brightness(1.8); }
+
+/* Chi tiết sống của tiệm sáng rực, chỉ ban đêm: vệt đèn trên vỉa hè, nốt nhạc, đèn tàu lướt, đèn lồng thở. */
+.song { display: none; }
+.trang[data-dem='co'] .song { position: absolute; inset: 0; display: block; overflow: hidden; pointer-events: none; }
+.song::before { content: ''; position: absolute; left: 0; right: 0; bottom: -5%; height: 20%; background: radial-gradient(closest-side, rgba(255, 190, 96, 0.6), transparent); mix-blend-mode: screen; }
+.song i { position: absolute; font-style: normal; }
+[data-tiem='en'] .song i { left: 18%; top: 66%; color: #ffd98a; font: 700 7cqw/1 'Be Vietnam Pro', 'Segoe UI Symbol', 'Apple Symbols', sans-serif; text-shadow: 0 0 2.5cqw rgba(255, 180, 70, 0.9); }
+[data-tiem='en'] .song i::before { content: '\266A'; }
+[data-tiem='en'] .song i:nth-child(2) { left: 28%; top: 61%; font-size: 8.5cqw; }
+[data-tiem='en'] .song i:nth-child(2)::before { content: '\266B'; }
+[data-tiem='en'] .song i:nth-child(3) { left: 40%; top: 65%; }
+[data-tiem='en'] .song[data-chay] i { animation: not-bay 5.4s ease-in-out infinite; }
+[data-tiem='ja'] .song i { display: none; }
+[data-tiem='ja'] .song i:first-child { display: block; left: 4.5%; right: 34.5%; top: 45%; bottom: 13%; background: linear-gradient(100deg, transparent 30%, rgba(255, 250, 222, 0.5) 46%, rgba(255, 250, 222, 0.5) 54%, transparent 70%) 50% 0/60% 100% no-repeat; mix-blend-mode: soft-light; }
+[data-tiem='ja'] .song[data-chay] i:first-child { animation: tau-luot 6.5s ease-in-out infinite; }
+[data-tiem='zh'] .song i { top: 58.6%; width: 46cqw; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(closest-side, rgba(255, 96, 44, 0.62), rgba(255, 120, 40, 0.2) 48%, transparent); mix-blend-mode: screen; transform: translate(-50%, -50%); }
+[data-tiem='zh'] .song i:nth-child(1) { left: 14.4%; }
+[data-tiem='zh'] .song i:nth-child(2) { left: 85.4%; }
+[data-tiem='zh'] .song i:nth-child(3) { left: 50%; top: 28%; width: 24cqw; background: radial-gradient(closest-side, rgba(255, 196, 110, 0.5), transparent); }
+[data-tiem='zh'] .song[data-chay] i { animation: den-tho 4.2s ease-in-out infinite; }
+.song i:nth-child(2) { animation-delay: -1.8s !important; }
+.song i:nth-child(3) { animation-delay: -3.4s !important; }
+@keyframes not-bay { 0% { transform: translate(0, 30%); opacity: 0; } 25%, 60% { opacity: 1; } 100% { transform: translate(22%, -170%) rotate(10deg); opacity: 0; } }
+@keyframes tau-luot { 0%, 20% { background-position: -160% 0; } 80%, 100% { background-position: 260% 0; } }
+@keyframes den-tho { 50% { opacity: 0.55; } }
 .trang[data-dem='khong'] [data-tiem='en'] .nha { background-image: url(./anh/tiem-anh-ngay.webp); }
 .trang[data-dem='khong'] [data-tiem='ja'] .nha { background-image: url(./anh/tiem-nhat-ngay.webp); }
 .trang[data-dem='khong'] [data-tiem='zh'] .nha { background-image: url(./anh/tiem-trung-ngay.webp); }
@@ -93,11 +122,13 @@
 [data-tiem='en'] .bang strong { color: #a32309; }
 [data-tiem='ja'] .bang { left: 9%; right: 34%; top: 56.6%; background: #10130f; color: #ffc65a; border: 0.6cqw solid #3a423c; border-radius: 1cqw; }
 [data-tiem='ja'] .bang strong { color: #b6e36a; }
-[data-tiem='zh'] .bang { left: 27%; right: 27%; top: 76.8%; background: #b3261c; color: #ffe9b8; box-shadow: 0 0 0 0.5cqw #d9a441 inset, 0 2px 5px rgba(0, 0, 0, 0.4); }
+[data-tiem='zh'] .bang { left: 22%; right: 22%; bottom: max(16.4%, calc(1.4% + 50px)); /* neo từ dưới để nút Vào học không che dòng thẻ cần ôn */ background: #b3261c; color: #ffe9b8; box-shadow: 0 0 0 0.5cqw #d9a441 inset, 0 2px 5px rgba(0, 0, 0, 0.4); }
 [data-tiem='zh'] .bang strong { color: #fff; }
 .vao { position: absolute; left: 50%; bottom: 1.4%; display: grid; place-items: center; min-height: 44px; min-width: 34cqw; padding: 0 5cqw; background: #17110f; color: #fbf3e4; border-radius: 3px; font-size: max(16px, 4.2cqw); font-weight: 800; transform: translateX(-50%); box-shadow: 0 2px 0 #000, 0 6px 12px rgba(0, 0, 0, 0.35); }
 .vao[data-tiep] { background: #b92a0f; color: #fff; box-shadow: 0 2px 0 #7c1a07, 0 6px 12px rgba(0, 0, 0, 0.35); }
-.tiem > a:hover .vao { background: #ffd23e; color: #17110f; }
+.trang[data-dem='co'] .vao { background: #ffe7b0; color: #221812; box-shadow: 0 0 0 2px #ffc94d, 0 0 30px 4px rgba(255, 196, 92, 0.5), 0 6px 12px rgba(0, 0, 0, 0.45); }
+.trang[data-dem='co'] .vao[data-tiep] { background: #b92a0f; color: #fff; }
+.trang .tiem > a:hover .vao { background: #ffd23e; color: #17110f; }
 .dongHo { position: absolute; left: 50%; top: 19.3%; width: 14.6%; transform: translate(-50%, -50%); }
 .dongHo path { stroke: #26332d; stroke-linecap: round; }
 .dongHo circle { fill: #be2e1c; }
@@ -174,6 +205,7 @@
   .tiem:last-child { margin-right: 11vw; }
   .pho::after { height: 20vw; max-height: 74px; }
   .troi .nhaXa { height: 300px; }
+  .duong { padding-right: 74px; } /* chừa cột mép phải cho nút robot CuongMini, để không đè lời gấu */
   .trongQuay { padding: 12px 0 44px; }
   .quayDau { padding: 0 16px; }
   .chonTieng { width: 100%; }
@@ -186,4 +218,4 @@
   .haiBen { grid-template-columns: minmax(0, 1fr); }
   .duoi { padding: 32px 16px 30px; }
 }
-@media (prefers-reduced-motion: reduce) { .den, .ke img { transition: none; } .ke a:hover img { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .song i { animation: none !important; } .den, .ke img { transition: none; } .ke a:hover img { transform: none; } }

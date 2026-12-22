@@ -5,6 +5,7 @@ import { useParams } from 'next/navigation';
 import { KhoaPhu } from '@/components/language/vo/KhoaPhu';
 import khung from '../dekiru/ga/khung.module.css';
 import { JP } from './data';
+import { JP_EN } from './tenEn';
 import { useChu } from '@/app/language/chu/chung';
 import { CHU_KHOA_PHU } from '@/app/language/chu/khoaPhu';
 
@@ -18,5 +19,5 @@ export default function JpPage() {
       </div>
     );
   }
-  return <KhoaPhu course={JP} khoa="nhat" mau={khung.khung} />;
+  return <KhoaPhu course={JP} en={JP_EN} khoa="nhat" mau={khung.khung} />;
 }

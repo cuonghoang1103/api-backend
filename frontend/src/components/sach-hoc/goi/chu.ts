@@ -28,7 +28,7 @@ const CHU = {
   chuDeKhac: ['Chủ đề khác', 'Other topics'],
   boCauBai: ['Câu của bài đang mở', 'Sentences from this lesson'],
   boCauCoBan: ['Bộ câu cơ bản', 'Starter set'],
-  phuDe: ['Phụ đề tiếng Việt', 'Vietnamese subtitles'],
+  phuDe: ['Phụ đề tiếng Việt', 'Subtitles'],
   tocDo: ['Tốc độ nói', 'Speaking speed'],
   cham: ['Chậm', 'Slow'],
   vua: ['Vừa', 'Normal'],

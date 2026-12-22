@@ -19,13 +19,13 @@ import type { TrangMotLoTrinhV2Props } from '../v2/TrangMotLoTrinhV2';
 
 const T = {
   vi: {
-    tim: 'Tìm trong lộ trình', ve: 'Tất cả lộ trình', kieuCu: 'Dạng danh sách', gioiThieu: 'Lộ trình này', khoa: 'Học trọn bằng khoá trên web', phu: (n: number) => `phủ ${n} bước`,
-    mo: 'Mở bước này', xong: 'Đánh dấu xong', viTri: (a: number, b: number, g: string) => `Xong ${a} trên ${b} bước${g ? `, còn ${g}` : ''}`, tong: (b: number, g: string) => `${b} bước${g ? `, khoảng ${g}` : ''}`,
+    tim: 'Tìm trong lộ trình', ve: 'Tất cả lộ trình', kieuCu: 'Dạng danh sách', gioiThieu: 'Lộ trình này', khoa: 'Học trọn bằng khoá trên web', phu: (n: number) => `phủ ${n}\u00a0bước`,
+    mo: 'Mở bước này', xong: 'Đánh dấu xong', viTri: (a: number, b: number, g: string) => `Xong ${a} trên ${b}\u00a0bước${g ? `, còn ${g}` : ''}`, tong: (b: number, g: string) => `${b}\u00a0bước${g ? `, khoảng ${g}` : ''}`,
     dangNhap: 'Đăng nhập để lưu tiến độ', dangTai: 'Đang tải lộ trình', loai: { hoc: 'Bước học', 'thuc-hanh': 'Thực hành', 'kiem-tra': 'Kiểm tra', 'du-an': 'Dự án' },
   },
   en: {
-    tim: 'Search this roadmap', ve: 'All roadmaps', kieuCu: 'List view', gioiThieu: 'About this roadmap', khoa: 'Courses here that cover it', phu: (n: number) => `covers ${n} ${soNhieu(n, 'step')}`,
-    mo: 'Open this step', xong: 'Mark as done', viTri: (a: number, b: number, g: string) => `${a} of ${b} ${soNhieu(b, 'step')} done${g ? `, ${g} left` : ''}`, tong: (b: number, g: string) => `${b} ${soNhieu(b, 'step')}${g ? `, about ${g}` : ''}`,
+    tim: 'Search this roadmap', ve: 'All roadmaps', kieuCu: 'List view', gioiThieu: 'About this roadmap', khoa: 'Courses here that cover it', phu: (n: number) => `covers ${n}\u00a0${soNhieu(n, 'step')}`,
+    mo: 'Open this step', xong: 'Mark as done', viTri: (a: number, b: number, g: string) => `${a} of ${b}\u00a0${soNhieu(b, 'step')} done${g ? `, ${g} left` : ''}`, tong: (b: number, g: string) => `${b}\u00a0${soNhieu(b, 'step')}${g ? `, about ${g}` : ''}`,
     dangNhap: 'Sign in to save your progress', dangTai: 'Loading roadmap', loai: { hoc: 'Learn', 'thuc-hanh': 'Practice', 'kiem-tra': 'Check', 'du-an': 'Project' },
   },
 };

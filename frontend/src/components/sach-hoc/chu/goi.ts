@@ -84,7 +84,7 @@ const en: typeof vi = {
   dangGoi: 'Calling CuongMini…',
   miniNoiNgat: 'CuongMini is speaking. Tap to cut in',
   moMicDoi: 'Opening the microphone… wait for the waves, then speak',
-  ngheTuGui: 'Listening. Pause when you finish and it sends by itself',
+  ngheTuGui: 'Listening. Pause, and it sends by itself',
   ngheTuCham: 'Listening. Read the model aloud; scoring starts when you stop',
   dangCham: 'Scoring…',
   dangNghi: 'CuongMini is thinking…',

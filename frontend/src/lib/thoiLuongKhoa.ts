@@ -15,7 +15,7 @@ export function gioPhut(giay: number | null | undefined, nn: NgonNgu): string {
   const h = Math.floor(phut / 60);
   const m = phut % 60;
   const [gio, ph] = nn === 'en' ? ['h', 'min'] : ['giờ', 'phút'];
-  return [h ? `${h} ${gio}` : '', m ? `${m} ${ph}` : ''].filter(Boolean).join(' ');
+  return [h ? `${h}\u00a0${gio}` : '', m ? `${m}\u00a0${ph}` : ''].filter(Boolean).join(' ');
 }
 
 const hon = (chu: string, nn: NgonNgu) => (nn === 'en' ? `over ${chu}` : `hơn ${chu}`);

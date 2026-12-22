@@ -76,8 +76,8 @@ test('số nhiều, tên ngôn ngữ, tên chủ đề, câu báo lỗi', () => 
 // ─── Quét mã nguồn ────────────────────────────────────────────────────────────────────────────────────────────────
 
 const GOC = 'frontend/src/';
-/** Không thuộc nhóm trang luyện: có từ điển riêng, là dữ liệu bài học, hay trang giới thiệu app. */
-const BO = /\/(tro-choi|cau-nen|ielts|dekiru|ch|ngay|bai|app|chu|linh-vat)\/|\/(data|videos|layout)\.tsx?$|\/language\/layout\.tsx$|\.test\.ts$/;
+/** Không thuộc nhóm trang luyện: có từ điển riêng, là dữ liệu bài học, hay trang giới thiệu app (chu/noiDung.test.ts kiểm). */
+const BO = /\/(tro-choi|cau-nen|ielts|dekiru|ch|ngay|bai|app|chu)\/|\/(data|videos|layout|tenEn)\.tsx?$|\/language\/layout\.tsx$|\.test\.ts$/;
 /** Chữ Việt được phép, từng tệp, kèm lý do. */
 const CHO_PHEP: Record<string, { chu: RegExp; vi: string }> = {
   '[code]/alphabet/page.tsx': { chu: /^(Ký hiệu|ghép|đặc biệt)$/, vi: 'nhận dạng tên nhóm máy chủ trả' },
@@ -91,6 +91,8 @@ const CHO_PHEP: Record<string, { chu: RegExp; vi: string }> = {
   'mascot/giongGau.ts': { chu: /./, vi: 'câu mẫu nghe thử giọng, không hiện ra' },
   '[code]/nhan-xet-tuan/page.tsx': { chu: /^Thu$/, vi: 'Thursday viết tắt' },
   'vo/VoMoi.tsx': { chu: /^\[phong cách học\]/, vi: 'dòng log cho người sửa web' },
+  'linh-vat/page.tsx': { chu: /^Gấu CT/, vi: 'metadata dựng tĩnh, tiêu đề tab EN ở tieuDeTabEn.ts' },
+  'linh-vat/chu.ts': { chu: /./, vi: 'từ điển hai thứ tiếng' },
   'language/page.tsx': { chu: /^Học mọi lúc/, vi: 'có cặp en' },
 };
 /** Hộp { vi: …, en: … } hay h('…', '…') viết ngay tại chỗ thì đã có hai thứ tiếng. */

@@ -23,7 +23,7 @@ const CHU = {
     daHoc: 'Đã học', dangHoc: 'Đang học', chuaHoc: 'Chưa học', tuyChon: 'Tuỳ chọn', oDay: 'Bạn đang ở đây', xemTruoc: 'Xem trước',
     ve: (d: string) => `Về ${d} đang học`, batDau: 'Bắt đầu', dong: 'Đóng', nho: 'Thu nhỏ', to: 'Phóng to', ve100: 'Về 100%', vua: 'Vừa khung',
     khongCo: (q: string) => `Không có gì nhắc tới "${q}".`, canTruoc: 'cần biết trước', dungLai: 'dùng lại ở đây', chonMot: 'Chọn một', chonMotXong: 'Chọn một, đã xong',
-    toiChang: 'Tới từng chương', phan: (a: number, b: number) => `phần ${a}/${b}`, moHet: 'Mở hết', gonHet: 'Gọn lại', soHoc: (n: number) => `${n} bước học`, soLam: (n: number) => `${n} bước thực hành, kiểm tra`, soTuy: (n: number) => `${n} bước tuỳ chọn`, ketThuc: 'Hoàn thành', kq: (n: number) => `${n} kết quả`,
+    toiChang: 'Tới từng chương', phan: (a: number, b: number) => `phần ${a}/${b}`, moHet: 'Mở hết', gonHet: 'Gọn lại', soHoc: (n: number) => `${n}\u00a0bước học`, soLam: (n: number) => `${n}\u00a0bước thực hành, kiểm tra`, soTuy: (n: number) => `${n}\u00a0bước tuỳ chọn`, ketThuc: 'Hoàn thành', kq: (n: number) => `${n} kết quả`,
   },
   en: {
     daHoc: 'Done', dangHoc: 'In progress', chuaHoc: 'Not started', tuyChon: 'Optional', oDay: 'You are here', xemTruoc: 'Preview',
@@ -96,7 +96,7 @@ function duaRaGiua(khung: HTMLElement | null, el: HTMLElement | null | undefined
 }
 
 function nutNguoi(c: ChangSoDo, lang: NguSoDo, donVi: SoDoHocProps['donVi']) {
-  return [`${c.xong}/${c.tong} ${donVi(c.tong)}`, gioChu(c.phut, lang)].filter(Boolean).join(', ');
+  return [`${c.xong}/${c.tong}\u00a0${donVi(c.tong)}`, gioChu(c.phut, lang)].filter(Boolean).join(', ');
 }
 
 // Đo chữ bằng canvas (nhớ kết quả) để cắt tên ở ranh giới từ. Phông về sau lần vẽ đầu ⇒ `useDoChu` cho vẽ lại đúng một lần.
@@ -473,7 +473,7 @@ export default function SoDoHoc({
         <div className={s.trai}>
           <nav className={s.dai} aria-label={t.toiChang}>
             {chang.map((c) => (
-              <button key={c.id} type="button" lang={nguCua(c.ten, lang)} className={c.id === changDang ? s.doanDang : undefined} title={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}`} aria-label={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong} ${donVi(c.tong)}`}
+              <button key={c.id} type="button" lang={nguCua(c.ten, lang)} className={c.id === changDang ? s.doanDang : undefined} title={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}`} aria-label={`${c.nhan}: ${c.ten}, ${c.xong}/${c.tong}\u00a0${donVi(c.tong)}`}
                 onClick={() => moVaToi(c.id, `[data-chang="${c.id}"] .${CSS.escape(s.chuong)}`)}>
                 <i><u style={{ width: `${c.tong ? (100 * c.xong) / c.tong : 0}%` }} /></i>{c.so}
               </button>

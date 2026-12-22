@@ -14,6 +14,7 @@
  *
  * Ảnh KHÔNG được lưu: nhận base64 trong thân JSON, gửi thẳng cho cổng, xong.
  */
+import { docGiaoDien, theoGiaoDien } from './giaoDienEn.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
 import { isAiAvailable, llmComplete } from '../interview/llm/index.js';
 import { visionComplete, type VisionImage } from '../docTools/vision.js';
@@ -55,7 +56,7 @@ const XEM_CHU_SYSTEM = [
   'Dòng CUỐI CÙNG phải đúng dạng `ĐIỂM: NN` (0–100, chấm độ đúng + dễ đọc của cả trang, người mới viết được rõ ràng là 70+).',
 ].join('\n');
 
-export async function xemChuViet(userId: number, b: { image?: unknown; chars?: unknown; lang?: unknown }) {
+export async function xemChuViet(userId: number, b: { image?: unknown; chars?: unknown; lang?: unknown; giaoDien?: unknown }) {
   const img = anh(b.image, 'chữ viết');
   const chars = (Array.isArray(b.chars) ? b.chars : [])
     // Mục là chữ đơn hoặc TỪ (khối `write` nhận từ nhiều chữ từ 15/10/2026) — trần 12 ký tự.
@@ -65,7 +66,7 @@ export async function xemChuViet(userId: number, b: { image?: unknown; chars?: u
   if (!chars.length) throw new BadRequestError('Thiếu danh sách chữ mục tiêu');
 
   const kq = await visionComplete({
-    system: XEM_CHU_SYSTEM,
+    system: theoGiaoDien(XEM_CHU_SYSTEM, docGiaoDien(b.giaoDien)),
     userText: `Ngôn ngữ: ${b.lang === 'ja' ? 'tiếng Nhật' : String(b.lang ?? 'tiếng Nhật').slice(0, 20)}.\nChữ mục tiêu theo hàng:\n`
       + chars.map((c, i) => `Hàng ${i + 1}: ${c}`).join('\n'),
     images: [img],
@@ -92,7 +93,7 @@ const CHEP_SYSTEM = [
   'If there is no handwriting at all, output exactly: (EMPTY)',
 ].join('\n');
 
-export async function chamVietTay(userId: number, b: { pages?: unknown; de?: unknown; task?: unknown }) {
+export async function chamVietTay(userId: number, b: { pages?: unknown; de?: unknown; task?: unknown; giaoDien?: unknown }) {
   const raw = Array.isArray(b.pages) ? b.pages : [];
   if (!raw.length) throw new BadRequestError('Chưa có trang nào');
   if (raw.length > MAX_TRANG) throw new BadRequestError(`Tối đa ${MAX_TRANG} trang`);
@@ -118,9 +119,9 @@ export async function chamVietTay(userId: number, b: { pages?: unknown; de?: unk
     feature: 'chat',
     userId,
     maxTokens: 1400,
-    system: IELTS_WRITING_RUBRIC
+    system: theoGiaoDien(IELTS_WRITING_RUBRIC
       + '\nBài này học viên VIẾT TAY, máy đã chép lại nguyên văn (giữ lỗi). `[?]` = chữ máy không đọc được — '
-      + 'đừng trừ điểm vì [?]; nếu có nhiều [?], nhắc học viên viết rõ hơn (giám khảo thật không đọc được thì cũng không chấm được).',
+      + 'đừng trừ điểm vì [?]; nếu có nhiều [?], nhắc học viên viết rõ hơn (giám khảo thật không đọc được thì cũng không chấm được).', docGiaoDien(b.giaoDien)),
     messages: [{
       role: 'user',
       content: `Đề (${task}): ${de || '(không có đề)'}\n\nBài của học viên (chép từ bản viết tay):\n${chep.slice(0, 8000)}`,

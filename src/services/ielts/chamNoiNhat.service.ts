@@ -11,6 +11,7 @@
  *
  * ⚠️ AUDIO KHÔNG BAO GIỜ ĐƯỢC LƯU — đi thẳng từ RAM sang Whisper rồi bỏ (như chamNoi.service.ts).
  */
+import { docGiaoDien, theoGiaoDien } from './giaoDienEn.js';
 import { transcribeWithGroq } from '../interview/voice/stt.js';
 import { checkTokenQuota, isAiAvailable, llmComplete } from '../interview/llm/index.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
@@ -49,7 +50,7 @@ export async function chamNoiNhat(
   userId: number,
   input: {
     audio?: Buffer; filename?: string; mimetype?: string;
-    traLoi?: string; cauHoi?: string; viHoi?: string; mau?: string[]; tranh?: string; bai?: number;
+    traLoi?: string; cauHoi?: string; viHoi?: string; mau?: string[]; tranh?: string; bai?: number; giaoDien?: unknown;
   },
 ): Promise<KetQuaApiNhat> {
   const cauHoi = String(input.cauHoi ?? '').trim().slice(0, 400);
@@ -81,6 +82,7 @@ export async function chamNoiNhat(
   if (!isAiAvailable()) return { chu, tuGo: !!go, cham: null, ketQua: null, lyDo: 'ai_unavailable' };
   if (!(await checkTokenQuota(userId))) return { chu, tuGo: !!go, cham: null, ketQua: null, lyDo: 'het_han_muc' };
 
+  const giaoDien = docGiaoDien(input.giaoDien);
   const { system, user } = deBaiChamNhat({
     cauHoi, viHoi: input.viHoi, mau: input.mau, tranh: input.tranh, bai: input.bai, traLoi: chu, tuGo: !!go,
   });
@@ -89,7 +91,7 @@ export async function chamNoiNhat(
     raw = (await llmComplete({
       step: 'generation', purpose: 'language_tutor', feature: 'language', userId,
       maxTokens: 900, maxRetries: 1, timeoutMs: 45_000,
-      system, messages: [{ role: 'user', content: user }],
+      system: theoGiaoDien(system, giaoDien), messages: [{ role: 'user', content: user }],
     })).text ?? '';
   } catch (e) {
     const code = (e as { code?: string }).code;
@@ -98,5 +100,5 @@ export async function chamNoiNhat(
   }
   const cham = docChamNhat(raw);
   if (!cham) return { chu, tuGo: !!go, cham: null, ketQua: null, lyDo: 'loi_ai' };
-  return { chu, tuGo: !!go, cham, ketQua: markdownChamNhat(cham) };
+  return { chu, tuGo: !!go, cham, ketQua: markdownChamNhat(cham, giaoDien) };
 }

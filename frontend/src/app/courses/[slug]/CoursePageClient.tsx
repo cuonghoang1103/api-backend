@@ -47,8 +47,8 @@ function formatDuration(seconds: number, en = false): string {
   if (!seconds || seconds < 60) return '';
   const h = Math.floor(seconds / 3600);
   const m = Math.round((seconds % 3600) / 60);
-  if (h > 0) return en ? `${h}h${m ? ` ${m}m` : ''}` : `${h} giờ${m ? ` ${m} phút` : ''}`;
-  return en ? `${m} min` : `${m} phút`;
+  if (h > 0) return en ? `${h}h${m ? ` ${m}m` : ''}` : `${h}\u00a0giờ${m ? ` ${m}\u00a0phút` : ''}`;
+  return en ? `${m}\u00a0min` : `${m}\u00a0phút`;
 }
 
 function formatPrice(price: number, isFree: boolean, en = false): string {
@@ -908,7 +908,7 @@ export default function CourseDetailPage({ initialCourse = null }: { initialCour
               aria-label={en ? 'Course introduction film' : 'Phim giới thiệu khoá học'}
             />
             <figcaption className="flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs text-gray-400">
-              <span>🎬 {en ? `Course film · ${phimKhoa(course.slug)!.phut} min` : `Phim giới thiệu khoá · ${phimKhoa(course.slug)!.phut} phút`}</span>
+              <span>🎬 {en ? `Course film · ${phimKhoa(course.slug)!.phut}\u00a0min` : `Phim giới thiệu khoá · ${phimKhoa(course.slug)!.phut}\u00a0phút`}</span>
               <span>{en ? 'Real measurements · AI-illustrated scenes' : 'Số liệu đo thật · cảnh minh hoạ bằng AI'}</span>
             </figcaption>
           </figure>

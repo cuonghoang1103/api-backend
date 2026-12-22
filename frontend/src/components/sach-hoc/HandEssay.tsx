@@ -16,6 +16,7 @@ import HandCanvas, { InkTools, b64, loadInk, renderInk, useInkSaver, type HandCa
 import { useCourse } from './tutorContext';
 import s from './course.module.css';
 import { AI_TIMEOUT } from './audio';
+import { useNgonNgu } from './chu/nen';
 import { useChu } from './chu/useChu';
 
 const ASPECT = 1.36;
@@ -42,6 +43,7 @@ const paper: Painter = (ctx, w, h, o) => {
 type Saved = { v: 1; pages: Stroke[][] };
 
 export default function HandEssay({ id, de, task }: { id: string; de: string; task: string }) {
+  const giaoDien = useNgonNgu();
   const cx = useChu();
   const course = useCourse();
   const key = `${course?.storageKey ?? 'sach'}:ink:${id}`;
@@ -101,7 +103,7 @@ export default function HandEssay({ id, de, task }: { id: string; de: string; ta
     try {
       // 1600px, JPEG 0.85 — một trang chữ viết ~150–400KB, đủ nét cho model đọc.
       const imgs = filled.map((p) => b64(renderInk(p, 1600, ASPECT, paper).toDataURL('image/jpeg', 0.85)));
-      const r = await api.post('/ielts/ai/cham-viet-tay', { pages: imgs, de, task }, AI_TIMEOUT);
+      const r = await api.post('/ielts/ai/cham-viet-tay', { pages: imgs, de, task, giaoDien }, AI_TIMEOUT);
       const d = r.data?.data as { chep?: string; ketQua: string | null; lyDo?: string };
       if (d?.chep || d?.ketQua) setOut({ chep: d.chep ?? '', ketQua: d.ketQua });
       if (!d?.ketQua) {

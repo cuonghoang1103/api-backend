@@ -9,6 +9,7 @@
  */
 import { isAiAvailable, llmComplete } from '../interview/llm/index.js';
 import { BadRequestError } from '../../middleware/errorHandler.js';
+import { docGiaoDien, theoGiaoDien, type GiaoDien } from './giaoDienEn.js';
 
 export type KetQuaChamDich = { dung: boolean; nhanXet: string; cauSua?: string };
 
@@ -22,7 +23,7 @@ const HE_THONG = [
 ].join('\n');
 
 /** Đọc JSON trong câu trả lời của model (có thể bọc ```json … ``` hoặc dính chữ thừa). */
-export function docKetQua(text: string): KetQuaChamDich | null {
+export function docKetQua(text: string, giaoDien: GiaoDien = 'vi'): KetQuaChamDich | null {
   const t = (text ?? '').trim();
   const a = t.indexOf('{');
   const b = t.lastIndexOf('}');
@@ -32,7 +33,7 @@ export function docKetQua(text: string): KetQuaChamDich | null {
     if (typeof o.dung !== 'boolean') return null;
     const nhanXet = String(o.nhanXet ?? '').trim().slice(0, 800);
     const cauSua = typeof o.cauSua === 'string' && o.cauSua.trim() ? o.cauSua.trim().slice(0, 300) : undefined;
-    return { dung: o.dung, nhanXet: nhanXet || (o.dung ? 'Câu của bạn đúng.' : 'Câu này chưa đúng.'), ...(cauSua ? { cauSua } : {}) };
+    return { dung: o.dung, nhanXet: nhanXet || (giaoDien === 'en' ? (o.dung ? 'Your sentence is correct.' : 'This sentence is not right yet.') : o.dung ? 'Câu của bạn đúng.' : 'Câu này chưa đúng.'), ...(cauSua ? { cauSua } : {}) };
   } catch {
     return null;
   }
@@ -40,7 +41,7 @@ export function docKetQua(text: string): KetQuaChamDich | null {
 
 export async function chamDich(
   userId: number,
-  b: { huong?: unknown; vi?: unknown; mau?: unknown; bai?: unknown; khung?: unknown },
+  b: { huong?: unknown; vi?: unknown; mau?: unknown; bai?: unknown; khung?: unknown; giaoDien?: unknown },
 ): Promise<{ ketQua: KetQuaChamDich | null; lyDo?: 'ai_unavailable' | 'khong_doc_duoc' }> {
   const huong = b.huong === 'en-vi' ? 'en-vi' : 'vi-en';
   const vi = String(b.vi ?? '').trim().slice(0, 300);
@@ -62,9 +63,9 @@ export async function chamDich(
     feature: 'chat',
     userId,
     maxTokens: 400,
-    system: HE_THONG,
+    system: theoGiaoDien(HE_THONG, docGiaoDien(b.giaoDien)),
     messages: [{ role: 'user', content: de }],
   });
-  const ketQua = docKetQua(kq?.text ?? '');
+  const ketQua = docKetQua(kq?.text ?? '', docGiaoDien(b.giaoDien));
   return ketQua ? { ketQua } : { ketQua: null, lyDo: 'khong_doc_duoc' };
 }

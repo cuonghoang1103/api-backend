@@ -658,7 +658,8 @@
       "hoTu": [
         "amount (n/v)"
       ],
-      "ghiChu": "Lỗi hay gặp: ✗ \"the amount of people\" → ✓ \"the number of people\"."
+      "ghiChu": "Lỗi hay gặp: ✗ \"the amount of people\" → ✓ \"the number of people\".",
+      "anh": "ai-tu-luong-99d7"
     },
     {
       "chu": "the figure for",
@@ -1242,7 +1243,8 @@
       "hoTu": [
         "estimate (v/n)",
         "estimation (n)"
-      ]
+      ],
+      "anh": "ai-tu-uoc-tinh-5412"
     },
     {
       "chu": "median",

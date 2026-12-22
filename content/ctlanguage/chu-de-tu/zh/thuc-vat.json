@@ -65,7 +65,7 @@
     {"chu":"种花","doc":"zhòng huā","nghia":"trồng hoa","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"奶奶喜欢在阳台上种花。","viDuNghia":"Bà thích trồng hoa ở ban công."},
     {"chu":"种地","doc":"zhòngdì","nghia":"làm ruộng","loai":"v","cap":"HSK3","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"我爷爷年轻的时候在家乡种地。","viDuNghia":"Khi còn trẻ, ông tôi làm ruộng ở quê."},
     {"chu":"种植","doc":"zhòngzhí","nghia":"trồng trọt","loai":"v","cap":"HSK4","nhom":"Trồng trọt & làm vườn","viDu":"农民在这里种植各种花卉。","viDuNghia":"Nông dân trồng nhiều loại hoa ở đây."},
-    {"chu":"播种","doc":"bōzhǒng","nghia":"gieo hạt","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"春天是播种的好季节。","viDuNghia":"Mùa xuân là mùa tốt nhất để gieo hạt."},
+    {"chu":"播种","doc":"bōzhǒng","nghia":"gieo hạt","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"春天是播种的好季节。","viDuNghia":"Mùa xuân là mùa tốt nhất để gieo hạt.","anh":"ai-tu-gieo-hat-8ddb"},
     {"chu":"发芽","doc":"fā yá","nghia":"nảy mầm","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"种子在适宜的温度下会发芽。","viDuNghia":"Hạt giống sẽ nảy mầm khi ở nhiệt độ thích hợp.","anh":"seedling"},
     {"chu":"松土","doc":"sōng tǔ","nghia":"xới đất","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"春天要松土才能播种。","viDuNghia":"Mùa xuân cần xới đất mới gieo trồng được."},
     {"chu":"除草","doc":"chúcǎo","nghia":"làm cỏ","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Trồng trọt & làm vườn","viDu":"农民每天都要到田里除草。","viDuNghia":"Nông dân mỗi ngày phải đi làm cỏ ngoài ruộng."},

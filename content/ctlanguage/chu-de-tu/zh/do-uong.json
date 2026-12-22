@@ -61,7 +61,7 @@
     {"chu":"菜单","doc":"càidān","nghia":"thực đơn","loai":"n","cap":"HSK2","nhom":"Gọi đồ uống & quán","viDu":"请给我看看菜单。","viDuNghia":"Cho tôi xem thực đơn.","anh":"ai-tu-thuc-don-e202"},
     {"chu":"好喝","doc":"hǎohē","nghia":"ngon, dễ uống","loai":"adj","cap":"HSK2","capUoc":true,"nhom":"Gọi đồ uống & quán","viDu":"这个茶很好喝。","viDuNghia":"Trà này rất ngon."},
     {"chu":"甜","doc":"tián","nghia":"ngọt","loai":"adj","cap":"HSK3","nhom":"Gọi đồ uống & quán","viDu":"这个蛋糕太甜了。","viDuNghia":"Cái bánh này ngọt quá.","anh":"ai-tu-ngot-848c"},
-    {"chu":"口味","doc":"kǒuwèi","nghia":"hương vị","loai":"n","cap":"HSK6","nhom":"Gọi đồ uống & quán","viDu":"这家饭馆的口味很特别。","viDuNghia":"Hương vị của nhà hàng này rất đặc biệt."},
+    {"chu":"口味","doc":"kǒuwèi","nghia":"hương vị","loai":"n","cap":"HSK6","nhom":"Gọi đồ uống & quán","viDu":"这家饭馆的口味很特别。","viDuNghia":"Hương vị của nhà hàng này rất đặc biệt.","anh":"ai-tu-huong-vi-b409"},
     {"chu":"推荐","doc":"tuījiàn","nghia":"giới thiệu, đề xuất","loai":"v","cap":"HSK6","nhom":"Gọi đồ uống & quán","viDu":"你能给我们推荐一道不辣的菜吗？","viDuNghia":"Bạn có thể giới thiệu cho chúng tôi một món không cay không?"},
     {"chu":"买单","doc":"mǎi dān","nghia":"tính tiền","loai":"v","cap":"HSK2","capUoc":true,"nhom":"Gọi đồ uống & quán","viDu":"服务员，我们买单。","viDuNghia":"Nhân viên phục vụ ơi, chúng tôi thanh toán.","anh":"receipt"},
     {"chu":"杯","doc":"bēi","nghia":"cốc, ly (lượng từ)","loai":"mw","cap":"HSK1","nhom":"Gọi đồ uống & quán","viDu":"我要两杯茶。","viDuNghia":"Tôi muốn hai cốc trà.","anh":"tumbler-glass"},

@@ -457,7 +457,7 @@ export function xemLaiMoPhong(attempt: {
       id: attempt.id, examId: attempt.examId, status: attempt.status,
       startedAt: attempt.startedAt, submittedAt: attempt.submittedAt, timeSpentSeconds: attempt.timeSpentSeconds,
       score: attempt.score == null ? null : num(attempt.score), maxScore: attempt.maxScore == null ? null : num(attempt.maxScore),
-      passed: attempt.passed, gradingMode: attempt.gradingMode, feedback,
+      passed: attempt.passed, gradingMode: attempt.gradingMode, feedback: daNop ? feedback : {},
     },
     mock: { mode: attempt.mode, loai: paper.loai, courseCode: paper.courseCode, cloTen: cfg?.cloTen ?? {} },
     examBookmarked: false,
@@ -487,7 +487,7 @@ export function xemLaiMoPhong(attempt: {
     questions: paper.cau.map((c, i) => ({
       id: c.id, kind: 'CODE', sortOrder: i, points: c.points, prompt: c.prompt, imageUrl: c.imageUrl,
       options: null, correctIndexes: [], explanation: null, language: 'javascript', starterCode: null,
-      sampleSolution: daNop ? c.sampleSolution : null, expectedOutput: null, rubric: c.rubric, speakingPrompts: null,
+      sampleSolution: daNop ? c.sampleSolution : null, expectedOutput: null, rubric: daNop ? c.rubric : null, speakingPrompts: null,
       myAnswer: null, bookmarked: false, bookmarkNote: null, canSave: false,
     })),
   };

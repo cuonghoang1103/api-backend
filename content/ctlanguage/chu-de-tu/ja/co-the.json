@@ -14,7 +14,7 @@
     {"chu":"おでこ","doc":"おでこ","nghia":"trán","loai":"n","cap":"N5","capUoc":true,"nhom":"Đầu & khuôn mặt","viDu":"おでこが熱いです。","viDuDoc":"おでこがあついです。","viDuNghia":"Trán nóng.","anh":"ai-tu-tran-c5ca"},
     {"chu":"あご","doc":"あご","nghia":"cằm","loai":"n","cap":"N5","capUoc":true,"nhom":"Đầu & khuôn mặt","viDu":"あごが痛い。","viDuDoc":"あごがいたい。","viDuNghia":"Cằm tôi bị đau.","anh":"ai-tu-cam-1c36"},
     {"chu":"まゆげ","doc":"まゆげ","nghia":"lông mày","loai":"n","cap":"N5","capUoc":true,"nhom":"Đầu & khuôn mặt","viDu":"彼のまゆげは太いです。","viDuDoc":"かれのまゆげはふといです。","viDuNghia":"Lông mày của anh ấy rậm.","anh":"ai-tu-long-may-74b8"},
-    {"chu":"まつ毛","doc":"まつげ","nghia":"lông mi","loai":"n","cap":"N3","capUoc":true,"nhom":"Đầu & khuôn mặt","viDu":"まつ毛が長いです。","viDuDoc":"まつげがながいです。","viDuNghia":"lông mi dài."},
+    {"chu":"まつ毛","doc":"まつげ","nghia":"lông mi","loai":"n","cap":"N3","capUoc":true,"nhom":"Đầu & khuôn mặt","viDu":"まつ毛が長いです。","viDuDoc":"まつげがながいです。","viDuNghia":"lông mi dài.","anh":"ai-tu-long-mi-5115"},
     {"chu":"まぶた","doc":"まぶた","nghia":"mí mắt","loai":"n","cap":"N2","nhom":"Đầu & khuôn mặt","viDu":"まぶたが重いです。","viDuDoc":"まぶたがおもいです。","viDuNghia":"mí mắt nặng trĩu."},
     {"chu":"ひげ","doc":"ひげ","nghia":"râu","loai":"n","cap":"N5","nhom":"Đầu & khuôn mặt","viDu":"父は毎朝ひげをそります。","viDuDoc":"ちちはまいあさひげをそります。","viDuNghia":"Bố tôi cạo râu mỗi sáng.","anh":"person-beard"},
     {"chu":"涙","doc":"なみだ","nghia":"nước mắt","loai":"n","cap":"N3","nhom":"Đầu & khuôn mặt","viDu":"目から涙が出ました。","viDuDoc":"めからなみだがでました。","viDuNghia":"Nước mắt đã chảy ra từ mắt.","anh":"loudly-crying-face"},

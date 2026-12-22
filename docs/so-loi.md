@@ -12,6 +12,20 @@
 - **Ảnh hưởng:** khoá tiếng Trung bị y như vậy (hai nút pinyin), đã sửa cùng cách ở `.ja .barInner`. IELTS không có hai nút đó nên vừa màn hình, giữ nguyên.
 - **Bài học:** trang không cuộn ngang chưa chắc là vừa màn hình; đo mép phải của từng nút. Trần chống lặp phải suy từ đầu vào.
 
+### 22/12/2026 — API Phòng thi — đang thi mà gọi thẳng API xem lại là thấy hết đáp án (WEB47DAPAN2212)
+- **Triệu chứng:** `GET /exams/attempts/:id` của bài chưa nộp trả đủ đáp án đúng, lời giải, bài mẫu, tiêu chí chấm. Lượt PE mô phỏng lộ tiêu chí chấm qua cùng đường.
+- **Nguyên nhân:** `buildReview` dùng chung cho mọi trạng thái, chú thích của tuyến còn ghi "or in-progress"; `xemLaiMoPhong` đã ẩn đáp án FE nhưng quên `rubric` và `feedback`.
+- **Cách sửa:** chưa nộp thì trả mảng rỗng và null (giữ kiểu dữ liệu cho app cũ), không kèm `feedback`, thống kê. Trang xem lại của web và app desktop gặp bài chưa nộp thì về đúng phòng thi. Test ở `exam.xemLai.db.test.ts`.
+- **Ảnh hưởng:** không client nào dùng đường này lúc đang thi (tiếp tục bài đi qua `POST /:examId/attempts`). Phòng CuongMini và chế độ luyện vẫn xem đáp án từng câu như cũ.
+- **Bài học:** đường trả đáp án phải hỏi "đã nộp chưa" ở máy chủ, không dựa vào việc giao diện không gọi tới.
+
+### 22/12/2026 — Web (Phòng thi) — ghép lại lượt cũ vẫn có lúc gán lựa chọn sang câu khác (WEB47GHEP2212)
+- **Triệu chứng:** bắt được lúc soát, chưa lên web. Câu bị thay hẳn mà còn giữ mã: hiện lựa chọn cũ dưới câu mới. Bỏ một câu ở đầu đề: câu sau bị báo "bỏ trống" dù đã chọn. Lượt hết giờ chưa nộp thì không soát gì.
+- **Nguyên nhân:** lượt còn khớp mã câu chỉ được đối chiếu với lịch sử đề, không so vân tay; mọi câu bỏ trống được coi là chắc chắn; bài chưa chấm đi đường tắt; đề bài sửa chính tả cùng lúc đổi thứ tự phương án thì seed không đổi chỉ số mà trang xem lại lại tưởng đã đổi.
+- **Cách sửa:** `ghepLuotCu.ts` so vân tay theo nội dung cho cả lượt còn mã, chỉ giữ "bỏ trống" khi vẫn là câu đó (mã `p` mới trong lịch sử đề), soát cả lượt hết giờ, và lượt hết giờ từ nay cũng lưu ảnh chụp đề. Seed dùng chung phép so `soSanhCau` với lịch sử; ghép câu theo cặp giống nhất nên vừa chèn vừa sửa không xoá nhầm câu cũ (mất dấu trang).
+- **Ảnh hưởng:** chỉ phần xem lại và mã câu khi seed; điểm và đáp án đã lưu không đổi.
+- **Bài học:** hai nơi cùng quyết định "đây có còn là câu đó không" thì phải dùng chung một hàm.
+
 ### 22/12/2026 — Web (Phòng thi) — xem lại bài thi cũ không thấy mình đã chọn gì (WEB-47)
 - **Triệu chứng:** lượt thi 7/30 điểm nhưng trang xem lại không đánh dấu câu nào; 6 trong 40 lượt của một tài khoản như vậy.
 - **Nguyên nhân:** tới 09/11/2026 `academy-seed-exam.mjs` xoá rồi tạo lại câu mỗi deploy nên mã câu đổi, còn `answers` và `feedback.perQuestion` giữ mã cũ; `buildReview` tra theo mã nên ra null. Sau 09/11 seed ghép theo vị trí: chèn một câu ở đầu là mọi mã phía sau trỏ sang câu khác.
@@ -3823,3 +3837,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `/courses/:slug([^/.]+)`; test biên dịch matcher bằng chính `getMiddlewareMatchers` của Next.
 - **Ảnh hưởng:** chỉ SEO; trang vẫn hiện "Course not found" kèm noindex.
 - **Bài học:** test cấu hình của framework phải chạy qua đúng bộ biên dịch của framework; luôn xem `middleware-manifest.json` trên bản dựng thật.
+
+## 22/12/2026 — Backend mở thẳng cổng 3001 ra Internet (CONG30012212)
+- **Triệu chứng:** từ ngoài nối được thẳng tới cổng 3001 của VPS, bỏ qua nginx.
+- **Nguyên nhân:** `docker-compose.yml:200` khai `"3001:3001"` ⇒ docker-proxy nghe 0.0.0.0; Docker tự chèn luật iptables nên ufw không chặn. 5432/6379 cũng khai kiểu này nhưng đã có luật DROP trong DOCKER-USER (đã thử từ ngoài: đóng).
+- **Cách sửa:** `"127.0.0.1:3001:3001"`, áp khi tạo lại container backend. Tệp compose trên VPS phải sửa riêng vì `deploy-nha.sh` không đồng bộ nó.
+- **Ảnh hưởng:** né được giới hạn tốc độ và header của nginx; chưa thấy kết nối ngoài nào lúc kiểm.
+- **Bài học:** cổng chỉ dùng nội bộ thì ghi rõ 127.0.0.1; kiểm bằng cách nối TỪ NGOÀI, đừng tin ufw.

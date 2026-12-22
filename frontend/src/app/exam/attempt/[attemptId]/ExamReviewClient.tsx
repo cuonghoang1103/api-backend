@@ -68,6 +68,8 @@ export default function ExamReviewClient({ attemptId }: { attemptId: number }) {
       .then((r) => {
         if (!alive) return;
         const d = r.data.data as ReviewData;
+        // Chưa nộp thì chưa có gì để xem lại (máy chủ cũng không trả đáp án) ⇒ về đúng phòng đang thi.
+        if (d.attempt.status === 'IN_PROGRESS') { router.replace(d.mock ? `/exam/mo-phong/${d.mock.loai.toLowerCase()}/${attemptId}` : `/exam/${d.exam.id}`); return; }
         setData(d);
         setExamBm(!!d.examBookmarked);
         const init: Record<number, { on: boolean; note: string }> = {};

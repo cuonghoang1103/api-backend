@@ -197,7 +197,9 @@ services:
       - uploads_data:/app/uploads
     dns: [8.8.8.8, 8.8.4.4]
     ports:
-      - "3001:3001"
+      # Chỉ nghe loopback (22/12/2026): Docker mở cổng vượt mặt ufw, "3001:3001" cho cả Internet gọi thẳng backend,
+      # bỏ qua nginx (giới hạn tốc độ, header, chặn đường nội bộ). nginx + frontend gọi backend:3001 qua mạng Docker.
+      - "127.0.0.1:3001:3001"
     depends_on:
       postgres:
         condition: service_healthy

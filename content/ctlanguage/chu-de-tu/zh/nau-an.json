@@ -57,7 +57,7 @@
     {"chu":"好吃","doc":"hǎochī","nghia":"ngon","loai":"adj","cap":"HSK1","nhom":"Mùi vị & độ chín","viDu":"妈妈做的菜最好吃。","viDuNghia":"Món mẹ nấu là ngon nhất.","anh":"face-savoring-food"},
     {"chu":"甜","doc":"tián","nghia":"ngọt","loai":"adj","cap":"HSK3","nhom":"Mùi vị & độ chín","viDu":"这个蛋糕太甜了。","viDuNghia":"Cái bánh này ngọt quá.","anh":"ai-tu-ngot-848c"},
     {"chu":"味道","doc":"wèidao","nghia":"mùi vị","loai":"n","cap":"HSK2","nhom":"Mùi vị & độ chín","viDu":"这个菜的味道很好。","viDuNghia":"Món này có hương vị rất ngon."},
-    {"chu":"口味","doc":"kǒuwèi","nghia":"hương vị; khẩu vị","loai":"n","cap":"HSK6","nhom":"Mùi vị & độ chín","viDu":"这家饭馆的口味很特别。","viDuNghia":"Hương vị của nhà hàng này rất đặc biệt."},
+    {"chu":"口味","doc":"kǒuwèi","nghia":"hương vị; khẩu vị","loai":"n","cap":"HSK6","nhom":"Mùi vị & độ chín","viDu":"这家饭馆的口味很特别。","viDuNghia":"Hương vị của nhà hàng này rất đặc biệt.","anh":"ai-tu-huong-vi-b409"},
     {"chu":"熟","doc":"shú","nghia":"chín","loai":"adj","cap":"HSK2","nhom":"Mùi vị & độ chín","viDu":"鸡肉还没熟，不能吃。","viDuNghia":"Thịt gà vẫn chưa chín, không thể ăn.","anh":"ai-tu-chin-1903"},
     {"chu":"辣","doc":"là","nghia":"cay","loai":"adj","cap":"HSK4","nhom":"Mùi vị & độ chín","viDu":"这道菜太辣了。","viDuNghia":"Món này cay quá.","anh":"hot-pepper"},
     {"chu":"咸","doc":"xián","nghia":"mặn","loai":"adj","cap":"HSK4","nhom":"Mùi vị & độ chín","viDu":"汤有点咸。","viDuNghia":"Canh hơi mặn.","anh":"salt"},

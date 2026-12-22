@@ -549,7 +549,8 @@
         "承认错误",
         "不得不承认",
         "公开承认"
-      ]
+      ],
+      "anh": "ai-tu-thua-nhan-608f"
     },
     {
       "chu": "承受",
@@ -1619,7 +1620,8 @@
         "受到称赞",
         "称赞不已"
       ],
-      "ghiChu": "Xem 赞美. 称 ở đây đọc chēng."
+      "ghiChu": "Xem 赞美. 称 ở đây đọc chēng.",
+      "anh": "ai-tu-khen-ngoi-bdfc"
     },
     {
       "chu": "达到",

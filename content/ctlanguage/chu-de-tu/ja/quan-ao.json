@@ -44,7 +44,7 @@
     {"chu":"パンプス","doc":"パンプス","nghia":"giày cao gót kiểu kín mũi","loai":"n","cap":"N5","capUoc":true,"nhom":"Giày dép","viDu":"パンプスを履いて会社へ行きます。","viDuDoc":"パンプスをはいてかいしゃへいきます。","viDuNghia":"Tôi mang giày cao gót đi làm.","anh":"high-heeled-shoe"},
     {"chu":"長靴","doc":"ながぐつ","nghia":"ủng","loai":"n","cap":"N4","capUoc":true,"nhom":"Giày dép","viDu":"雨の日は長靴を履く。","viDuDoc":"あめのひはながぐつをはく。","viDuNghia":"Ngày mưa tôi đi ủng.","anh":"womans-boot"},
     {"chu":"ローファー","doc":"ローファー","nghia":"giày lười","loai":"n","cap":"N3","capUoc":true,"nhom":"Giày dép","anh":"mans-shoe"},
-    {"chu":"靴底","doc":"くつぞこ","nghia":"đế giày","loai":"n","cap":"N3","capUoc":true,"nhom":"Giày dép","viDu":"靴底がすり減った。","viDuDoc":"くつぞこがすりへった。","viDuNghia":"Đế giày bị mòn rồi."},
+    {"chu":"靴底","doc":"くつぞこ","nghia":"đế giày","loai":"n","cap":"N3","capUoc":true,"nhom":"Giày dép","viDu":"靴底がすり減った。","viDuDoc":"くつぞこがすりへった。","viDuNghia":"Đế giày bị mòn rồi.","anh":"ai-tu-de-giay-708b"},
     {"chu":"帽子","doc":"ぼうし","nghia":"mũ","loai":"n","cap":"N5","nhom":"Phụ kiện","viDu":"夏場に帽子をかぶります。","viDuDoc":"なつばにぼうしをかぶります。","viDuNghia":"Vào mùa hè tôi đội mũ.","anh":"womans-hat"},
     {"chu":"バッグ","doc":"バッグ","nghia":"túi xách","loai":"n","cap":"N3","nhom":"Phụ kiện","viDu":"新しいバッグを買いました。","viDuDoc":"あたらしいバッグをかいました。","viDuNghia":"Tôi đã mua chiếc túi xách mới.","anh":"handbag"},
     {"chu":"めがね","doc":"めがね","nghia":"kính mắt","loai":"n","cap":"N5","capUoc":true,"nhom":"Phụ kiện","viDu":"めがねは新しいですか？","viDuDoc":"めがねはあたらしいですか？","viDuNghia":"Kính của bạn có mới không?","anh":"glasses"},

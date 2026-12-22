@@ -443,7 +443,7 @@ router.put('/attempts/:attemptId/progress', authenticate, async (req, res: Respo
   } catch (e) { next(e); }
 });
 
-// Review a finished (or in-progress) attempt — includes keys/explanations.
+// Review an attempt. Keys/explanations/rubric only once it is submitted (buildReview strips them while IN_PROGRESS).
 router.get('/attempts/:attemptId', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try {
     const data = await examSvc.buildReview(Number(req.params.attemptId), req.userId!);

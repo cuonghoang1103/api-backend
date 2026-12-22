@@ -69,7 +69,7 @@
     {"chu":"梯子","doc":"tīzi","nghia":"thang","loai":"n","cap":"HSK6","nhom":"Dụng cụ & đồ sửa chữa","viDu":"小心扶好梯子。","viDuNghia":"Cẩn thận giữ chắc thang.","anh":"ladder"},
     {"chu":"锁","doc":"suǒ","nghia":"ổ khóa","loai":"n","cap":"HSK5","nhom":"Dụng cụ & đồ sửa chữa","viDu":"出门前请把门锁好。","viDuNghia":"Trước khi ra ngoài, hãy khóa cửa cẩn thận.","anh":"locked"},
     {"chu":"刷子","doc":"shuāzi","nghia":"bàn chải cọ rửa","loai":"n","cap":"HSK4","nhom":"Dụng cụ & đồ sửa chữa","viDu":"我用刷子刷衣服。","viDuNghia":"Tôi dùng bàn chải chải quần áo."},
-    {"chu":"卷尺","doc":"juǎnchǐ","nghia":"thước dây","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"用卷尺量一下长度。","viDuNghia":"Dùng thước dây đo chiều dài."},
+    {"chu":"卷尺","doc":"juǎnchǐ","nghia":"thước dây","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa","viDu":"用卷尺量一下长度。","viDuNghia":"Dùng thước dây đo chiều dài.","anh":"ai-tu-thuoc-day-48d1"},
     {"chu":"钉子","doc":"dīngzi","nghia":"đinh","loai":"n","cap":"HSK6","nhom":"Dụng cụ & đồ sửa chữa","anh":"ai-tu-dinh-6c5b"},
     {"chu":"螺丝","doc":"luósī","nghia":"ốc vít","loai":"n","cap":"HSK6","nhom":"Dụng cụ & đồ sửa chữa","viDu":"这颗螺丝松了。","viDuNghia":"Con ốc vít này bị lỏng.","anh":"nut-and-bolt"},
     {"chu":"美工刀","doc":"měigōngdāo","nghia":"dao rọc giấy","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Dụng cụ & đồ sửa chữa"},

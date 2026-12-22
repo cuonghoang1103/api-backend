@@ -45,6 +45,13 @@
 - **Ảnh hưởng:** phát hiện lúc làm, chưa lên web.
 - **Bài học:** "0 kết quả" và "không hỏi được" phải là hai câu trả lời khác nhau; đọc tiêu đề giới hạn của API trước khi thiết kế số lần gọi.
 
+### 23/12/2026 — Web (Chứng nhận) — ai cũng gom được mã và tên đăng nhập của người học (CC-03, CC-04)
+- **Triệu chứng:** gọi `/api/v1/certificates/enrollment/1, 2, 3…` khi chưa đăng nhập là ra mã của từng người; tra mã thì tên đăng nhập hiện ra nếu người đó chưa khai tên thật. Link dán vào Zalo, Facebook hiện ảnh chung của web.
+- **Nguyên nhân:** `src/routes/certificate.routes.ts` để tuyến theo số ghi danh ở `optionalAuth` mà không so chủ; `userName: fullName || username`. Trang `/certificates/[number]` chỉ chạy ở trình duyệt nên máy chủ gửi thẻ mô tả mặc định.
+- **Cách sửa:** tuyến ghi danh chỉ chủ xem được; tên lấy từ `tenHienThi` (không bao giờ là email hay tên đăng nhập); 30 lượt tra sai mỗi 10 phút thì chặn; trang dựng ở máy chủ, có tiêu đề, mô tả, ảnh 1200 × 630 riêng từng tờ và `noindex`.
+- **Ảnh hưởng:** mọi chứng nhận đã cấp. Mã và đường dẫn cũ giữ nguyên.
+- **Bài học:** tuyến trả dữ liệu theo số thứ tự thì phải so chủ, kể cả khi trang web không gọi tới nó.
+
 ### 22/12/2026 — CI — test vỏ bài học đỏ trên GitHub dù xanh ở máy (CI-NODE22-2212)
 - **Triệu chứng:** sau khi đẩy lượt sáu, "Unit tests" trên GitHub đỏ 12 bài của `vo.test.ts`: `Cannot read properties of undefined (reading '0')`.
 - **Nguyên nhân:** test nạp `ielts/data.ts` ở tiến trình con; Node 22 (CI) qua tsx coi `.ts` là CommonJS nên `DAYS` nằm trong `default`, Node 26 trên Mac cho thẳng.

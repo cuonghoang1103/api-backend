@@ -1,50 +1,64 @@
-import { Router, type Response } from 'express';
+import { Router, type Request, type Response } from 'express';
+import rateLimit from 'express-rate-limit';
 import { prisma } from '../config/database.js';
-import { authenticate, optionalAuth } from '../middleware/auth.js';
+import { authenticate } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
+import { ipKhach } from '../middleware/gioiHanChung.js';
+import { cuaNguoi, docTo } from '../services/chungNhan/dichVu.js';
+import { laNN, type NN, type ToGiay } from '../services/chungNhan/chu.js';
+import { veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
+import { vePdf } from '../services/chungNhan/pdf.js';
 import { saveUserCode } from './savedCodes.routes.js';
 import type { ApiResponse } from '../types/index.js';
 
 const router = Router();
 
+/** Trường công khai của một tờ. `certificateNumber/issuedAt/courseTitle/userName` là tên cũ mà app đang đọc. */
+const raNgoai = (t: ToGiay) => ({
+  certificateNumber: t.ma, issuedAt: t.ngayCap, courseTitle: t.khoa, userName: t.ten,
+  loai: t.loai, soBai: t.soBai, diem: t.diem, hang: t.hang, theoMonFptu: t.theoMonFptu,
+});
+
 // ─── GET /api/v1/certificates/my ──────────────────────
 router.get('/my', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
-    const certificates = await prisma.certificate.findMany({
-      where: { userId: req.userId },
-      include: {
-        course: { select: { id: true, title: true, thumbnailUrl: true } },
-      },
-      orderBy: { issuedAt: 'desc' },
-    });
-    res.json({ success: true, data: certificates });
+    const ds = await cuaNguoi(req.userId);
+    // `course` giữ cho app và trang cũ.
+    res.json({ success: true, data: ds.map((c) => ({ id: c.id, ...raNgoai(c.to), course: c.course })) });
   } catch (error) { next(error); }
 });
 
+// Chống dò mã: chỉ đếm lượt tra KHÔNG ra tờ nào. Người tra đúng mã, hay cả lớp cùng mở một tờ, không bị chặn.
+const chongDoMa = rateLimit({
+  windowMs: 10 * 60_000, max: 30, skipSuccessfulRequests: true, standardHeaders: true, legacyHeaders: false, keyGenerator: ipKhach,
+  handler: (_req, res) => { res.status(429).json({ success: false, code: 'CERT_LOOKUP_LIMITED', message: 'Bạn tra sai mã quá nhiều lần, thử lại sau ít phút. / Too many wrong numbers. Try again in a few minutes.' }); },
+});
+const KHONG_CO = () => new AppError('Không có chứng nhận nào mang mã này. / No certificate has this number.', 404, 'CERT_NOT_FOUND');
+
 // ─── GET /api/v1/certificates/verify/:number ──────────
-router.get('/verify/:number', async (req, res: Response<ApiResponse>, next) => {
+// Công khai: chỉ tên người học, tên khoá, ngày cấp, loại.
+router.get('/verify/:number', chongDoMa, async (req, res: Response<ApiResponse>, next) => {
   try {
-    const cert = await prisma.certificate.findUnique({
-      where: { certificateNumber: req.params.number },
-      include: {
-        course: { select: { id: true, title: true } },
-        user: { select: { fullName: true, username: true } },
-      },
-    });
+    const c = await docTo(req.params.number); if (!c) throw KHONG_CO();
+    res.json({ success: true, data: raNgoai(c.to) });
+  } catch (error) { next(error); }
+});
 
-    if (!cert) {
-      throw new AppError('Certificate not found', 404);
-    }
-
-    res.json({
-      success: true,
-      data: {
-        certificateNumber: cert.certificateNumber,
-        issuedAt: cert.issuedAt,
-        courseTitle: cert.course.title,
-        userName: cert.user.fullName || cert.user.username,
-      },
-    });
+// ─── Ảnh và PDF dựng ở máy chủ ────────────────────────
+// Kết quả chỉ phụ thuộc nội dung tờ ⇒ cho trình duyệt nhớ; services/chungNhan/anh.ts nhớ lại ở máy chủ và xếp hàng khi đông.
+const TEP = {
+  'hoa-van.webp': ['image/webp', veHoaVan], 'chia-se.png': ['image/png', veChiaSe], 'to.png': ['image/png', veTo], 'to.pdf': ['application/pdf', vePdf],
+} as const;
+router.get('/tep/:number/:tep', chongDoMa, async (req: Request, res: Response, next) => {
+  try {
+    const muc = Object.hasOwn(TEP, req.params.tep!) ? TEP[req.params.tep as keyof typeof TEP] : null; if (!muc) throw KHONG_CO();
+    const c = await docTo(req.params.number); if (!c) throw KHONG_CO();
+    const nn: NN = laNN(req.query.nn) ? req.query.nn : 'vi';
+    const b = await muc[1](c.to, nn);
+    res.setHeader('Content-Type', muc[0]);
+    res.setHeader('Cache-Control', 'public, max-age=600');
+    if (req.query.tai === '1') res.setHeader('Content-Disposition', `attachment; filename="CuongThai-${c.to.ma}.${req.params.tep!.split('.')[1]}"`);
+    res.send(b);
   } catch (error) { next(error); }
 });
 
@@ -76,7 +90,7 @@ router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiRespo
 
     const cert = await prisma.certificate.findUnique({ where: { id } });
     if (!cert) throw new AppError('Certificate not found', 404);
-    if (cert.userId !== req.userId) throw new AppError('Không có quyền với chứng chỉ này', 403);
+    if (cert.userId !== req.userId) throw new AppError('Không có quyền với chứng nhận này', 403);
 
     const code = `CERT10-${cert.id}`;
 
@@ -102,7 +116,7 @@ router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiRespo
         usedCount: 0,
         active: true,
         expiresAt,
-        description: `Ưu đãi hoàn thành khoá học (chứng chỉ ${cert.certificateNumber})`,
+        description: `Ưu đãi hoàn thành khoá học (chứng nhận ${cert.certificateNumber})`,
       },
     });
 
@@ -124,7 +138,8 @@ router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiRespo
 });
 
 // ─── GET /api/v1/certificates/enrollment/:id ───────────
-router.get('/enrollment/:id', optionalAuth, async (req: any, res: Response<ApiResponse>, next) => {
+// Chỉ chủ ghi danh: trước 22/12/2026 ai cũng đi từng số một mà gom được mã của mọi người.
+router.get('/enrollment/:id', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const cert = await prisma.certificate.findUnique({
       where: { enrollmentId: parseInt(req.params.id, 10) },
@@ -133,7 +148,7 @@ router.get('/enrollment/:id', optionalAuth, async (req: any, res: Response<ApiRe
       },
     });
 
-    if (!cert) {
+    if (!cert || cert.userId !== req.userId) {
       throw new AppError('Certificate not found for this enrollment', 404);
     }
 

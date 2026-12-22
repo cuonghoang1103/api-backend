@@ -147,8 +147,8 @@ export const CHU_HOC_V2 = {
 
     chucMungHoanThanh: 'Chúc mừng! Bạn đã hoàn thành khoá học',
     moTaChungChi:
-      'Chứng chỉ đã được cấp. Xem chứng chỉ hoặc đổi mã giảm 10% cho khoá học tiếp theo.',
-    xemChungChi: 'Xem chứng chỉ',
+      'Chứng nhận đã được cấp. Xem chứng nhận hoặc đổi mã giảm 10% cho khoá học tiếp theo.',
+    xemChungChi: 'Xem chứng nhận',
     doiMaGiam: 'Đổi mã giảm 10%',
     saoChepMa: 'Sao chép mã giảm giá',
     daSaoChepMa: 'Đã sao chép mã',

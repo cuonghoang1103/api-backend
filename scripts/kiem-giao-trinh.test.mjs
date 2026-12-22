@@ -73,6 +73,9 @@ test('đáp án đúng được rải đều ba chỗ, hai thứ tiếng xếp g
     if (i === 2) { assert.equal(v.dapAn[2], 'Cả hai'); assert.equal(e.dapAn[2], 'Both'); }
   }
   const truoc = JSON.stringify(bai); xepKhoa(bai); assert.equal(JSON.stringify(bai), truoc);
+  // Thêm bài mới: chỉ bài mới đổi chỗ.
+  const moi = { ...JSON.parse(truoc), m: { trangThai: 'da-soat', vi: { cauHoi3: [0, 1, 2].map((i) => cau(i, 'vi')) }, en: { cauHoi3: [0, 1, 2].map((i) => cau(i, 'en')) } } };
+  assert.deepEqual(xepKhoa(moi, ['m']), [11, 11, 11]); const { m, ...cu } = moi; assert.equal(JSON.stringify(cu), truoc);
 });
 test('đáp án đúng cứ dài nhất thì bị nhắc', () => {
   const bai = Object.fromEntries([0, 1, 2, 3].map((b) => [`b${b}`, { trangThai: 'da-soat', vi: { cauHoi3: [0, 1, 2].map((i) => ({ hoi: 'h', dapAn: ['a', 'b', 'c'].map((x, j) => (j === i ? 'câu đúng dài hẳn' : x)), dung: i, vi: 'v' })) } }]));

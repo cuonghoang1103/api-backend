@@ -20079,6 +20079,1714 @@
      }
     ]
    }
+  },
+  "postgresql-12-1-ham": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng một hàm gọi với một đối số cố định: khai VOLATILE thì chạy 5 lần, khai IMMUTABLE thì chạy 1 lần. Khai sai thì nhanh thật, và ra kết quả sai.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Một lời hứa với bộ lập kế hoạch",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "VOLATILE",
+         "mau": [
+          {
+           "v": "",
+           "t": "số lần in \"goi VOLATILE\":   "
+          },
+          {
+           "v": "xa",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "5",
+           "nghia": "Mặc định. \"Mỗi lần gọi có thể ra khác\", nên gọi cho từng dòng."
+          }
+         ]
+        },
+        {
+         "ten": "IMMUTABLE",
+         "mau": [
+          {
+           "v": "",
+           "t": "số lần in \"goi IMMUTABLE\":  "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "\"Cùng đầu vào, mãi mãi cùng đầu ra\", nên tính một lần rồi dùng lại."
+          }
+         ]
+        },
+        {
+         "ten": "Dùng hàm",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "popular"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "gv",
+           "t": "198"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "seen"
+          },
+          {
+           "v": "",
+           "t": "    |   "
+          },
+          {
+           "v": "gv",
+           "t": "194"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "viral"
+          },
+          {
+           "v": "",
+           "t": "   |   104\n unread  |     4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "popular",
+           "nghia": "Luật xếp hạng nằm trong một hàm, mọi truy vấn dùng chung."
+          },
+          {
+           "v": "gv",
+           "t": "198",
+           "nghia": "Gọi nó như một cột bình thường."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hàm chỉ đọc bảng, không ghi. Khai gì để nhanh mà vẫn đúng?",
+      "dapAn": [
+       "STABLE",
+       "VOLATILE",
+       "IMMUTABLE"
+      ],
+      "dung": 0,
+      "vi": "Cùng đối số thì trong một câu lệnh kết quả không đổi, sang câu sau có thể đổi."
+     },
+     {
+      "hoi": "Muốn đánh index trên kết quả của hàm thì hàm phải thế nào?",
+      "dapAn": [
+       "STABLE",
+       "VOLATILE",
+       "IMMUTABLE"
+      ],
+      "dung": 2,
+      "vi": "Index cất sẵn kết quả, nên kết quả không được đổi."
+     },
+     {
+      "hoi": "`BEGIN … END` trong PL/pgSQL có phải là giao dịch không?",
+      "dapAn": [
+       "Phải, tới `END` là tự commit luôn",
+       "Không, chỉ là một khối lệnh",
+       "Tuỳ cấu hình"
+      ],
+      "dung": 1,
+      "vi": "Hàm chạy trong giao dịch của câu gọi nó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The same function called with a fixed argument: declared VOLATILE it runs 5 times, declared IMMUTABLE it runs once. Declare it wrongly and it is fast, and wrong.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A promise to the planner",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "VOLATILE",
+         "mau": [
+          {
+           "v": "",
+           "t": "times it printed \"goi VOLATILE\":   "
+          },
+          {
+           "v": "xa",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "5",
+           "nghia": "The default. \"It may differ each time\", so it is called for every row."
+          }
+         ]
+        },
+        {
+         "ten": "IMMUTABLE",
+         "mau": [
+          {
+           "v": "",
+           "t": "times it printed \"goi IMMUTABLE\":  "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "\"Same input, same output, for ever\", so once is enough."
+          }
+         ]
+        },
+        {
+         "ten": "Using one",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "tu",
+           "t": "popular"
+          },
+          {
+           "v": "",
+           "t": " |   "
+          },
+          {
+           "v": "gv",
+           "t": "198"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "seen"
+          },
+          {
+           "v": "",
+           "t": "    |   "
+          },
+          {
+           "v": "gv",
+           "t": "194"
+          },
+          {
+           "v": "",
+           "t": "\n "
+          },
+          {
+           "v": "tu",
+           "t": "viral"
+          },
+          {
+           "v": "",
+           "t": "   |   104\n unread  |     4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "popular",
+           "nghia": "The ranking rule lives in one function that every query shares."
+          },
+          {
+           "v": "gv",
+           "t": "198",
+           "nghia": "You call it like any column."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A function reads a table and writes nothing. Which label is fast and still correct?",
+      "dapAn": [
+       "STABLE",
+       "VOLATILE",
+       "IMMUTABLE"
+      ],
+      "dung": 0,
+      "vi": "For the same arguments it stays put within a statement and may change in the next."
+     },
+     {
+      "hoi": "You want an index on a function's result. What must the function be?",
+      "dapAn": [
+       "STABLE",
+       "VOLATILE",
+       "IMMUTABLE"
+      ],
+      "dung": 2,
+      "vi": "The index stores the result, so it must never change."
+     },
+     {
+      "hoi": "Is `BEGIN … END` in PL/pgSQL a transaction?",
+      "dapAn": [
+       "Yes, it commits when it reaches `END`",
+       "No, just a block of statements",
+       "It depends"
+      ],
+      "dung": 1,
+      "vi": "A function runs in the caller's transaction."
+     }
+    ],
+    "dichTu": {
+     "times it printed \"goi VOLATILE\":   5": "số lần in \"goi VOLATILE\":   5",
+     "times it printed \"goi IMMUTABLE\":  1": "số lần in \"goi IMMUTABLE\":  1"
+    }
+   }
+  },
+  "postgresql-15-1-pg-dump": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn chạy `pg_dump` mỗi đêm. Đã bao giờ thử khôi phục chưa? Một bản sao lưu chưa từng khôi phục mới chỉ là hy vọng.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Kích thước và lúc chụp",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ba định dạng",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "16M"
+          },
+          {
+           "v": "",
+           "t": "\tplain.sql\n"
+          },
+          {
+           "v": "ok",
+           "t": "3.9M"
+          },
+          {
+           "v": "",
+           "t": "\tcustom.dump\n3.9M\tdir"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "16M",
+           "nghia": "Chữ SQL thường, mở ra đọc được."
+          },
+          {
+           "v": "ok",
+           "t": "3.9M",
+           "nghia": "Đã nén. Khôi phục được từng bảng, chạy song song được."
+          }
+         ]
+        },
+        {
+         "ten": "Khôi phục",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "1001"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "1000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1001",
+           "nghia": "Bảng thật lúc này."
+          },
+          {
+           "v": "ok",
+           "t": "1000",
+           "nghia": "Bản dump: đúng như lúc nó bắt đầu. Dòng thêm vào sau đó không có."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nhanh hay gọn",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Giây để xuất",
+       "moTa": "Bản plain nhanh hơn vì không nén, và to hơn khoảng bốn lần.",
+       "nhom": [
+        {
+         "ten": "plain.sql",
+         "ghiChu": "plain",
+         "so": 0.264
+        },
+        {
+         "ten": "custom.dump",
+         "ghiChu": "custom",
+         "so": 0.595
+        },
+        {
+         "ten": "dir",
+         "ghiChu": "directory",
+         "so": 0.655
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Trong lúc dump chạy, người khác ghi thì bản dump có lẫn lộn không?",
+      "dapAn": [
+       "Không, nó thấy đúng một thời điểm",
+       "Có, bảng nào dump sau thì có dòng mới hơn",
+       "Dump bị huỷ"
+      ],
+      "dung": 0,
+      "vi": "Nhờ MVCC của chương trước."
+     },
+     {
+      "hoi": "Sập lúc chiều, bản dump từ nửa đêm. Mất gì?",
+      "dapAn": [
+       "Không mất gì, PostgreSQL tự ghi bù vào dump",
+       "Mọi thứ từ nửa đêm tới lúc sập",
+       "Mất hết"
+      ],
+      "dung": 1,
+      "vi": "Muốn về đúng phút trước khi sập thì cần WAL, ở bài sau."
+     },
+     {
+      "hoi": "Bản sao lưu nên để ở đâu?",
+      "dapAn": [
+       "Trong Git",
+       "Một nơi khác hẳn",
+       "Cùng máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Ổ đĩa hỏng thì bản sao nằm cùng ổ cũng mất."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You run `pg_dump` every night. Have you ever restored one? A backup you have never restored is only a hope.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Size and moment",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Three formats",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "16M"
+          },
+          {
+           "v": "",
+           "t": "\tplain.sql\n"
+          },
+          {
+           "v": "ok",
+           "t": "3.9M"
+          },
+          {
+           "v": "",
+           "t": "\tcustom.dump\n3.9M\tdir"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "16M",
+           "nghia": "Plain SQL you can open and read."
+          },
+          {
+           "v": "ok",
+           "t": "3.9M",
+           "nghia": "Compressed. You can restore single tables and run in parallel."
+          }
+         ]
+        },
+        {
+         "ten": "Restore",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "1001"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "1000"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "1001",
+           "nghia": "The live table now."
+          },
+          {
+           "v": "ok",
+           "t": "1000",
+           "nghia": "The dump: exactly as it was when it began. The row added since is not there."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Fast or small",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Seconds to export",
+       "moTa": "Plain is faster because it does not compress, and about four times bigger.",
+       "nhom": [
+        {
+         "ten": "plain.sql",
+         "ghiChu": "plain",
+         "so": 0.264
+        },
+        {
+         "ten": "custom.dump",
+         "ghiChu": "custom",
+         "so": 0.595
+        },
+        {
+         "ten": "dir",
+         "ghiChu": "directory",
+         "so": 0.655
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Someone writes while the dump runs. Is the dump a mix?",
+      "dapAn": [
+       "No, it sees one moment in time",
+       "Yes, tables dumped later have newer rows",
+       "The dump is cancelled"
+      ],
+      "dung": 0,
+      "vi": "Thanks to MVCC."
+     },
+     {
+      "hoi": "It crashes in the afternoon and the dump is from midnight. What is lost?",
+      "dapAn": [
+       "Nothing, PostgreSQL adds new rows to the dump",
+       "Everything from midnight until the crash",
+       "Everything"
+      ],
+      "dung": 1,
+      "vi": "To return to the minute before you need WAL, in the next lesson."
+     },
+     {
+      "hoi": "Where should backups live?",
+      "dapAn": [
+       "In Git",
+       "Somewhere else entirely",
+       "On the same server"
+      ],
+      "dung": 1,
+      "vi": "If the disk dies, a copy on it dies too."
+     }
+    ]
+   }
+  },
+  "postgresql-15-2-wal-pitr": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Trước khi sửa dữ liệu, PostgreSQL viết vào nhật ký. Giữ lại cuốn nhật ký đó cùng một bản sao gốc thì quay về được đúng một phút trước lúc ai đó gõ nhầm `DELETE`.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc cuốn nhật ký",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đang ở đâu",
+         "mau": [
+          {
+           "v": "",
+           "t": " pg_current_wal_lsn |     pg_walfile_name\n--------------------+--------------------------\n "
+          },
+          {
+           "v": "tu",
+           "t": "0/20000A0"
+          },
+          {
+           "v": "",
+           "t": "          | "
+          },
+          {
+           "v": "ca",
+           "t": "000000010000000000000002"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "0/20000A0",
+           "nghia": "Vị trí trong nhật ký, tính bằng byte. Chỉ tăng, không giảm."
+          },
+          {
+           "v": "ca",
+           "t": "000000010000000000000002",
+           "nghia": "Tệp đang viết."
+          }
+         ]
+        },
+        {
+         "ten": "Trên đĩa",
+         "mau": [
+          {
+           "v": "",
+           "t": "-rw------- 1 postgres postgres "
+          },
+          {
+           "v": "gv",
+           "t": "16777216"
+          },
+          {
+           "v": "",
+           "t": " Oct 26 02:13 000000010000000000000002\ndrwx------ 2 postgres postgres     4096 Oct 26 02:12 "
+          },
+          {
+           "v": "tu",
+           "t": "archive_status"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "16777216",
+           "nghia": "Mặc định mỗi tệp đúng 16 MB, dùng xong thì quay vòng."
+          },
+          {
+           "v": "tu",
+           "t": "archive_status",
+           "nghia": "Chỗ đánh dấu tệp nào đã được chép đi nơi khác."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao ghi nhật ký trước rồi mới ghi dữ liệu?",
+      "dapAn": [
+       "Vì nhật ký nằm trên ổ đĩa nhanh hơn ổ chứa dữ liệu",
+       "Mất điện giữa chừng thì còn chỗ để làm lại",
+       "Cho đẹp"
+      ],
+      "dung": 1,
+      "vi": "Mặc định COMMIT chỉ đợi nhật ký xuống đĩa, không đợi bảng."
+     },
+     {
+      "hoi": "Muốn quay về một thời điểm thì cần gì?",
+      "dapAn": [
+       "Một bản sao gốc, cộng nhật ký từ đó tới lúc ấy",
+       "Chỉ nhật ký, vì nó ghi mọi thứ từ đầu tới giờ rồi",
+       "Chỉ pg_dump"
+      ],
+      "dung": 0,
+      "vi": "Thiếu một tệp ở giữa là dừng ở đó."
+     },
+     {
+      "hoi": "Có nên tự viết script lưu trữ WAL không?",
+      "dapAn": [
+       "Nên, dễ mà",
+       "Không cần sao lưu",
+       "Dùng công cụ sẵn có thì hơn"
+      ],
+      "dung": 2,
+      "vi": "Chép thiếu mà không ai biết là lỗi đắt nhất."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Before touching the data, PostgreSQL writes in a journal. Keep that journal together with a base backup and you can go back to the minute before somebody typed the wrong `DELETE`.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Read the journal",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Where it stands",
+         "mau": [
+          {
+           "v": "",
+           "t": " pg_current_wal_lsn |     pg_walfile_name\n--------------------+--------------------------\n "
+          },
+          {
+           "v": "tu",
+           "t": "0/20000A0"
+          },
+          {
+           "v": "",
+           "t": "          | "
+          },
+          {
+           "v": "ca",
+           "t": "000000010000000000000002"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "0/20000A0",
+           "nghia": "A position in the journal, in bytes. It only goes up."
+          },
+          {
+           "v": "ca",
+           "t": "000000010000000000000002",
+           "nghia": "The file being written."
+          }
+         ]
+        },
+        {
+         "ten": "On disk",
+         "mau": [
+          {
+           "v": "",
+           "t": "-rw------- 1 postgres postgres "
+          },
+          {
+           "v": "gv",
+           "t": "16777216"
+          },
+          {
+           "v": "",
+           "t": " Oct 26 02:13 000000010000000000000002\ndrwx------ 2 postgres postgres     4096 Oct 26 02:12 "
+          },
+          {
+           "v": "tu",
+           "t": "archive_status"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "16777216",
+           "nghia": "By default every file is exactly 16 MB and is reused in turn."
+          },
+          {
+           "v": "tu",
+           "t": "archive_status",
+           "nghia": "Notes which files have been copied elsewhere."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why write the journal before the data?",
+      "dapAn": [
+       "The journal always sits on a faster disk than the data",
+       "After a power cut there is something to redo from",
+       "For neatness"
+      ],
+      "dung": 1,
+      "vi": "By default COMMIT waits for the journal to reach the disk, not the table."
+     },
+     {
+      "hoi": "What do you need to go back to a moment?",
+      "dapAn": [
+       "A base backup plus the journal from then on",
+       "Only the journal, it has everything since day one",
+       "Only pg_dump"
+      ],
+      "dung": 0,
+      "vi": "Miss one file in the middle and you stop there."
+     },
+     {
+      "hoi": "Should you write your own WAL archiving script?",
+      "dapAn": [
+       "Yes, it is easy",
+       "No backup needed",
+       "Better to use an existing tool"
+      ],
+      "dung": 2,
+      "vi": "A copy that quietly failed is the costliest kind."
+     }
+    ]
+   }
+  },
+  "postgresql-15-3-nhan-ban": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một máy chủ thứ hai luôn chép theo máy đầu, trong bài này trễ chưa tới 4 mili giây. Đọc ở đó được, ghi thì bị từ chối. Và nó không thay cho sao lưu: xoá nhầm cũng được chép theo ngay.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Máy theo sau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Từ chối ghi",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot execute INSERT in a "
+          },
+          {
+           "v": "ca",
+           "t": "read-only transaction"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ERROR",
+           "nghia": "Bản sao giống máy chính tới từng byte, nên không thể có thay đổi riêng."
+          }
+         ]
+        },
+        {
+         "ten": "Trễ bao nhiêu",
+         "mau": [
+          {
+           "v": "",
+           "t": "state            | "
+          },
+          {
+           "v": "ok",
+           "t": "streaming"
+          },
+          {
+           "v": "",
+           "t": "\nsent_lsn         | "
+          },
+          {
+           "v": "tu",
+           "t": "0/3005660"
+          },
+          {
+           "v": "",
+           "t": "\nreplay_lsn       | "
+          },
+          {
+           "v": "tu",
+           "t": "0/3005660"
+          },
+          {
+           "v": "",
+           "t": "\nreplay_lag       | "
+          },
+          {
+           "v": "gv",
+           "t": "00:00:00.003628"
+          },
+          {
+           "v": "",
+           "t": "\nsync_state       | "
+          },
+          {
+           "v": "ca",
+           "t": "async"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "streaming",
+           "nghia": "Đang chép liên tục."
+          },
+          {
+           "v": "tu",
+           "t": "0/3005660",
+           "nghia": "Hai vị trí bằng nhau: đã theo kịp."
+          },
+          {
+           "v": "gv",
+           "t": "00:00:00.003628",
+           "nghia": "Trễ chưa tới 4 mili giây."
+          },
+          {
+           "v": "ca",
+           "t": "async",
+           "nghia": "Máy chính không đợi bản sao. Máy chính chết đột ngột thì có thể mất vài giao dịch cuối."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một dòng đi sang máy kia",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Ứng dụng"
+        },
+        {
+         "id": "p",
+         "ten": "primary",
+         "phu": "nhận ghi"
+        },
+        {
+         "id": "r",
+         "ten": "Bản sao",
+         "phu": "chỉ đọc"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "INSERT",
+         "dong": "INSERT INTO note (title, body) VALUES"
+        },
+        {
+         "tu": "p",
+         "den": "r",
+         "nhan": "WAL",
+         "dong": "state            | streaming"
+        },
+        {
+         "tu": "r",
+         "den": "a",
+         "nhan": "1001",
+         "ketQua": "duoc",
+         "dong": "bản sao:  1001 dòng"
+        },
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "INSERT",
+         "ketQua": "hong",
+         "dong": "ERROR:  cannot execute INSERT in a read-only transaction"
+        }
+       ],
+       "ketLuan": "Ghi một nơi, đọc nhiều nơi. Vừa ghi xong mà đọc ngay thì hỏi máy chính."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vừa đổi tên xong, tải lại trang vẫn thấy tên cũ. Vì sao?",
+      "dapAn": [
+       "Trang đọc từ bản sao còn trễ",
+       "Lệnh UPDATE chưa được máy chính ghi xuống",
+       "Trình duyệt hỏng"
+      ],
+      "dung": 0,
+      "vi": "Đọc ngay sau khi ghi thì nên hỏi máy chính."
+     },
+     {
+      "hoi": "Ai đó gõ nhầm lệnh xoá. Bản sao có cứu được không?",
+      "dapAn": [
+       "Không, nó cũng đã xoá",
+       "Có, bản sao luôn giữ dữ liệu cũ",
+       "Tuỳ may"
+      ],
+      "dung": 0,
+      "vi": "Cần cả bản sao lẫn sao lưu."
+     },
+     {
+      "hoi": "Truy vấn chậm vì thiếu index. Thêm bản sao có đỡ không?",
+      "dapAn": [
+       "Đỡ hẳn",
+       "Không, nó cũng thiếu index đó",
+       "Đỡ một nửa"
+      ],
+      "dung": 1,
+      "vi": "Sửa truy vấn trước, thêm máy sau."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A second server follows the first, less than 4 milliseconds behind in this lesson. You can read there but not write. And it is no backup: a wrong delete is copied at once.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "The follower",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No writing",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  cannot execute INSERT in a "
+          },
+          {
+           "v": "ca",
+           "t": "read-only transaction"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "ERROR",
+           "nghia": "The copy matches byte for byte, so it cannot have changes of its own."
+          }
+         ]
+        },
+        {
+         "ten": "How far behind",
+         "mau": [
+          {
+           "v": "",
+           "t": "state            | "
+          },
+          {
+           "v": "ok",
+           "t": "streaming"
+          },
+          {
+           "v": "",
+           "t": "\nsent_lsn         | "
+          },
+          {
+           "v": "tu",
+           "t": "0/3005660"
+          },
+          {
+           "v": "",
+           "t": "\nreplay_lsn       | "
+          },
+          {
+           "v": "tu",
+           "t": "0/3005660"
+          },
+          {
+           "v": "",
+           "t": "\nreplay_lag       | "
+          },
+          {
+           "v": "gv",
+           "t": "00:00:00.003628"
+          },
+          {
+           "v": "",
+           "t": "\nsync_state       | "
+          },
+          {
+           "v": "ca",
+           "t": "async"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "streaming",
+           "nghia": "Copying all the time."
+          },
+          {
+           "v": "tu",
+           "t": "0/3005660",
+           "nghia": "Both positions match: it has caught up."
+          },
+          {
+           "v": "gv",
+           "t": "00:00:00.003628",
+           "nghia": "Less than 4 milliseconds behind."
+          },
+          {
+           "v": "ca",
+           "t": "async",
+           "nghia": "The primary does not wait. If it dies suddenly, the last few transactions may be lost."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "One row crosses over",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "App"
+        },
+        {
+         "id": "p",
+         "ten": "primary",
+         "phu": "writes"
+        },
+        {
+         "id": "r",
+         "ten": "Replica",
+         "phu": "read only"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "INSERT",
+         "dong": "INSERT INTO note (title, body) VALUES"
+        },
+        {
+         "tu": "p",
+         "den": "r",
+         "nhan": "WAL",
+         "dong": "state            | streaming"
+        },
+        {
+         "tu": "r",
+         "den": "a",
+         "nhan": "1001",
+         "ketQua": "duoc",
+         "dong": "standby:  1001 rows"
+        },
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "INSERT",
+         "ketQua": "hong",
+         "dong": "ERROR:  cannot execute INSERT in a read-only transaction"
+        }
+       ],
+       "ketLuan": "Write in one place, read in many. Right after a write, ask the primary."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You change your name, reload, and still see the old one. Why?",
+      "dapAn": [
+       "The page read from a replica that was behind",
+       "The UPDATE was not yet written by the primary",
+       "A broken browser"
+      ],
+      "dung": 0,
+      "vi": "Right after a write, read from the primary."
+     },
+     {
+      "hoi": "Somebody runs the wrong delete. Does the replica save you?",
+      "dapAn": [
+       "No, it deleted them too",
+       "Yes, it keeps the old rows",
+       "With luck"
+      ],
+      "dung": 0,
+      "vi": "You need a replica and a backup."
+     },
+     {
+      "hoi": "Queries are slow for lack of an index. Will a replica help?",
+      "dapAn": [
+       "A great deal",
+       "No, it lacks the same index",
+       "By half"
+      ],
+      "dung": 1,
+      "vi": "Fix the query first, add machines later."
+     }
+    ],
+    "dichTu": {
+     "standby:  1001 rows": "bản sao:  1001 dòng"
+    }
+   }
+  },
+  "postgresql-16-2-luoc-do-that": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "602 bảng, và không ai chỉ cho bạn. Ngày đầu đi làm thường như vậy. Đừng đọc từ trên xuống: hãy tìm bảng được nhiều nơi trỏ tới nhất.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Tìm tâm của lược đồ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bao nhiêu",
+         "mau": [
+          {
+           "v": "",
+           "t": "số model           : "
+          },
+          {
+           "v": "gv",
+           "t": "602"
+          },
+          {
+           "v": "",
+           "t": "\nsố migration       : "
+          },
+          {
+           "v": "tu",
+           "t": "236"
+          },
+          {
+           "v": "",
+           "t": "\nsố @@index         : "
+          },
+          {
+           "v": "ca",
+           "t": "807"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "602",
+           "nghia": "Lược đồ của chính trang này."
+          },
+          {
+           "v": "tu",
+           "t": "236",
+           "nghia": "Lịch sử thay đổi, đọc được từng bước."
+          }
+         ]
+        },
+        {
+         "ten": "Ai được trỏ tới",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "users"
+          },
+          {
+           "v": "",
+           "t": "         |                   "
+          },
+          {
+           "v": "xa",
+           "t": "241"
+          },
+          {
+           "v": "",
+           "t": "\n work_projects |                   "
+          },
+          {
+           "v": "gv",
+           "t": "115"
+          },
+          {
+           "v": "",
+           "t": "\n work_issues   |                    38"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "241",
+           "nghia": "Nhiều khoá ngoại trỏ vào đây nhất, hơn gấp đôi bảng đứng sau. Bắt đầu đọc từ đây."
+          },
+          {
+           "v": "gv",
+           "t": "115",
+           "nghia": "Tâm thứ hai: phần quản lý công việc."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vào dự án lạ, đọc lược đồ thế nào?",
+      "dapAn": [
+       "Đọc hết một lượt",
+       "Từ bảng có nhiều dòng dữ liệu nhất",
+       "Từ vài bảng được trỏ tới nhiều nhất"
+      ],
+      "dung": 2,
+      "vi": "Rồi đi theo khoá ngoại ra ngoài."
+     },
+     {
+      "hoi": "Xoá một người dùng thì cần nghĩ tới gì?",
+      "dapAn": [
+       "Chỉ cần xoá mật khẩu và email, các bảng khác PostgreSQL tự lo",
+       "Không gì",
+       "Mọi khoá ngoại trỏ tới: xoá theo, để trống hay chặn"
+      ],
+      "dung": 2,
+      "vi": "Đó là lý do ON DELETE phải được chọn có chủ ý."
+     },
+     {
+      "hoi": "Nên tin gì hơn: tài liệu cũ hay chính cơ sở dữ liệu?",
+      "dapAn": [
+       "Cơ sở dữ liệu",
+       "Tài liệu",
+       "Như nhau"
+      ],
+      "dung": 0,
+      "vi": "Hỏi thẳng nó bằng vài truy vấn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "602 tables and nobody to explain them. First days at work are often like that. Do not read from the top: find the table most others point at.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Find the centre",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "How many",
+         "mau": [
+          {
+           "v": "",
+           "t": "models             : "
+          },
+          {
+           "v": "gv",
+           "t": "602"
+          },
+          {
+           "v": "",
+           "t": "\nmigrations         : "
+          },
+          {
+           "v": "tu",
+           "t": "236"
+          },
+          {
+           "v": "",
+           "t": "\n@@index            : "
+          },
+          {
+           "v": "ca",
+           "t": "807"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "602",
+           "nghia": "The schema of this very site."
+          },
+          {
+           "v": "tu",
+           "t": "236",
+           "nghia": "The history of changes, step by step."
+          }
+         ]
+        },
+        {
+         "ten": "Who gets pointed at",
+         "mau": [
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "xa",
+           "t": "users"
+          },
+          {
+           "v": "",
+           "t": "         |                   "
+          },
+          {
+           "v": "xa",
+           "t": "241"
+          },
+          {
+           "v": "",
+           "t": "\n work_projects |                   "
+          },
+          {
+           "v": "gv",
+           "t": "115"
+          },
+          {
+           "v": "",
+           "t": "\n work_issues   |                    38"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "241",
+           "nghia": "More foreign keys point here than anywhere else, over twice the next table. Start here."
+          },
+          {
+           "v": "gv",
+           "t": "115",
+           "nghia": "A second centre: the work tracker."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "How do you read a schema you do not know?",
+      "dapAn": [
+       "All of it at once",
+       "From the table that has most rows",
+       "From the few tables most referenced"
+      ],
+      "dung": 2,
+      "vi": "Then follow the foreign keys outwards."
+     },
+     {
+      "hoi": "What do you consider before deleting a user?",
+      "dapAn": [
+       "Only the password and e-mail, PostgreSQL sorts out the other tables",
+       "Nothing",
+       "Every key that points there: cascade, set null or refuse"
+      ],
+      "dung": 2,
+      "vi": "This is why ON DELETE is a decision."
+     },
+     {
+      "hoi": "Which do you trust more: old documents or the database itself?",
+      "dapAn": [
+       "The database",
+       "The documents",
+       "Both equally"
+      ],
+      "dung": 0,
+      "vi": "Ask it directly with a few queries."
+     }
+    ],
+    "dichTu": {
+     "models             : 602": "số model           : 602",
+     "migrations         : 236": "số migration       : 236",
+     "@@index            : 807": "số @@index         : 807"
+    }
+   }
+  },
+  "postgresql-17-2-cung-truy-van-ba-he": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng báo cáo doanh thu, ba hệ ra đúng một kết quả. Nhưng đang giao dịch mà tạo bảng rồi quay lại, thì một hệ đã lỡ lưu mất rồi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Chỗ ba hệ không giống nhau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Tạo bảng rồi quay lại",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nERROR:  relation \""
+          },
+          {
+           "v": "tu",
+           "t": "t_ddl"
+          },
+          {
+           "v": "",
+           "t": "\" does not exist"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "PostgreSQL: quay lại sạch, cả dòng nhật ký lẫn bảng."
+          },
+          {
+           "v": "tu",
+           "t": "t_ddl",
+           "nghia": "Trong MySQL thì bảng này vẫn còn, và dòng nhật ký cũng vậy."
+          }
+         ]
+        },
+        {
+         "ten": "Đọc khi người khác đang ghi",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Msg 1222"
+          },
+          {
+           "v": "",
+           "t": ", Level 16, State 51, Server c2538cdfdc92, Line 2\nLock request time out period exceeded."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Msg 1222",
+           "nghia": "SQL Server mặc định bắt người đọc đứng đợi. PostgreSQL và MySQL cho đọc ngay bản cũ."
+          }
+         ]
+        },
+        {
+         "ten": "Số tự tăng",
+         "mau": [
+          {
+           "v": "",
+           "t": " id | name | hits\n----+------+------\n  1 | sql  |    3\n  "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " | json |    1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Nhảy từ 1 sang 4 vì upsert vẫn lấy số mới. Đừng tin rằng id liền nhau."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Migration trên MySQL hỏng ở giữa thì sao?",
+      "dapAn": [
+       "Mọi thứ tự quay lại như trước khi chạy",
+       "Phần trước đã được lưu, phải dọn tay",
+       "Không thể hỏng"
+      ],
+      "dung": 1,
+      "vi": "Nên chia nhỏ, mỗi tệp một thay đổi."
+     },
+     {
+      "hoi": "Bốn năm học SQL Server ở trường rồi đi làm PostgreSQL. Mất bao nhiêu?",
+      "dapAn": [
+       "Không khác gì",
+       "Gần hết, vì mỗi hệ có một thứ SQL riêng",
+       "Ít thôi, phần lớn câu lệnh giống nhau"
+      ],
+      "dung": 2,
+      "vi": "Phần cần học là những chỗ trong bài này."
+     },
+     {
+      "hoi": "Chuyển dự án sang hệ khác, thứ dễ sót nhất là gì?",
+      "dapAn": [
+       "Màu của công cụ",
+       "Tên bảng",
+       "Hành vi: mức cô lập, giao dịch, múi giờ"
+      ],
+      "dung": 2,
+      "vi": "Cú pháp sai thì báo ngay. Hành vi khác thì im lặng."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The same revenue report gives the same answer on three systems. But create a table inside a transaction and roll back, and one of them has already saved your work.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Where the three disagree",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Create, then roll back",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nERROR:  relation \""
+          },
+          {
+           "v": "tu",
+           "t": "t_ddl"
+          },
+          {
+           "v": "",
+           "t": "\" does not exist"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "0",
+           "nghia": "PostgreSQL: everything is undone, the log row and the table."
+          },
+          {
+           "v": "tu",
+           "t": "t_ddl",
+           "nghia": "In MySQL this table still exists, and so does the log row."
+          }
+         ]
+        },
+        {
+         "ten": "Reading while another writes",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "Msg 1222"
+          },
+          {
+           "v": "",
+           "t": ", Level 16, State 51, Server c2538cdfdc92, Line 2\nLock request time out period exceeded."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Msg 1222",
+           "nghia": "SQL Server makes readers wait by default. PostgreSQL and MySQL show the old version at once."
+          }
+         ]
+        },
+        {
+         "ten": "Auto numbers",
+         "mau": [
+          {
+           "v": "",
+           "t": " id | name | hits\n----+------+------\n  1 | sql  |    3\n  "
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " | json |    1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "It jumps from 1 to 4, since an upsert still takes a number. Never count on ids without gaps."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A MySQL migration fails half-way. What then?",
+      "dapAn": [
+       "Everything rolls back to where it was before",
+       "The first part is saved and you clean up by hand",
+       "It cannot fail"
+      ],
+      "dung": 1,
+      "vi": "So keep each file to one change."
+     },
+     {
+      "hoi": "You learned SQL Server at school and the job uses PostgreSQL. How much is lost?",
+      "dapAn": [
+       "Nothing at all",
+       "Most of it, every system has its own SQL",
+       "Little, most of it is the same"
+      ],
+      "dung": 2,
+      "vi": "What you need to learn is in this lesson."
+     },
+     {
+      "hoi": "Moving to another system, what is easiest to miss?",
+      "dapAn": [
+       "The colours of the tool",
+       "Table names",
+       "Behaviour: isolation, transactions, time zones"
+      ],
+      "dung": 2,
+      "vi": "Bad syntax fails at once. Different behaviour is silent."
+     }
+    ]
+   }
   }
  }
 }

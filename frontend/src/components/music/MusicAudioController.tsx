@@ -10,7 +10,7 @@ import { coBanMay, laBaiMay, linkTepMay } from '@/lib/nhac/khoMay';
 import { setAudioAnalyser } from '@/hooks/useAudioAnalyser';
 import { loadYouTubeAPI, isYouTubeUrl } from '@/lib/youtube-player';
 import { getMediaUrl } from '@/lib/utils';
-import { boVe, giuVeTuoi, laLinkPhat, linkCoVe, veConHan, xinVe } from '@/lib/veNhac';
+import { boVe, giuVeTuoi, laLinkPhat, linkCoVe, veConHan, xinVe, veBiTuChoi } from '@/lib/veNhac';
 
 // Declare the YouTube IFrame API global
 declare global {
@@ -350,6 +350,7 @@ export default function MusicAudioController() {
     stopYouTubePolling();
     let dungTu = 0;
     ytPollingRef.current = setInterval(() => {
+      if (!ytYeuCau) return; // đã sang bài phát bằng tệp: đừng đè giây và độ dài của nó
       try {
         const state = player.getPlayerState?.() ?? -1;
         // Đứng hình quá 8 giây (mạng yếu) ⇒ tự nạp lại đúng chỗ.
@@ -654,7 +655,11 @@ export default function MusicAudioController() {
         try {
           if (cho) await new Promise((r) => setTimeout(r, cho));
           if (laLinkPhat(link) && !(await xinVe())) {
-            if (conBai()) { useMusicStore.getState().pause(); toast.error('Trang nhạc chưa mở cho tài khoản này, hoặc mất kết nối.'); }
+            if (!conBai()) return;
+            if (veBiTuChoi()) { useMusicStore.getState().pause(); toast.error('Trang nhạc chưa mở cho tài khoản này.'); return; }
+            // Mất mạng (vào thang máy, đổi Wi-Fi): giữ nguyên chỗ đang nghe, có mạng lại thì tự phát tiếp.
+            if (!navigator.onLine) { soLan = 0; window.addEventListener('online', () => { if (conBai() && useMusicStore.getState().isPlaying) void phucHoi(); }, { once: true }); toast('Mất mạng. Có mạng lại sẽ tự phát tiếp.'); return; }
+            setTimeout(() => { if (conBai() && useMusicStore.getState().isPlaying) void phucHoi(); }, 0);
             return;
           }
           if (!conBai()) return;
@@ -733,7 +738,7 @@ export default function MusicAudioController() {
       diaRef.current.forEach((d, i) => { if (i !== chinhRef.current) { d.el.pause(); d.muc = 1; } });
     };
     const imTep = () => { dungNoi(); const d = diaRef.current[chinhRef.current]; if (d) { d.el.pause(); d.el.removeAttribute('src'); d.el.load(); d.baiId = null; } };
-    const imYouTube = () => { ytYeuCau = null; try { ytPlayerInstance?.pauseVideo(); } catch { /* bỏ qua */ } };
+    const imYouTube = () => { ytYeuCau = null; stopYouTubePolling(); try { ytPlayerInstance?.pauseVideo(); } catch { /* bỏ qua */ } };
 
     const phatTep = (link: string) => {
       imYouTube();
@@ -752,7 +757,8 @@ export default function MusicAudioController() {
         const mo = noi > 0 && !cu.el.paused && conCu > 0.5 && conCu <= noi + 0.6 && st().isPlaying;
         du.muc = mo ? 0 : 1; datAm(du);
         if (st().isPlaying) { ensureAnalyser(); void du.el.play().catch(() => { /* cú bấm kế tiếp */ }); }
-        const tat = () => { cu.el.pause(); cu.el.removeAttribute('src'); cu.el.load(); cu.baiId = null; cu.muc = 1; datAm(cu); noiRef.current = null; };
+        let xong = false;
+        const tat = () => { if (xong) return; xong = true; cu.el.pause(); cu.el.removeAttribute('src'); cu.el.load(); cu.baiId = null; cu.muc = 1; datAm(cu); noiRef.current = null; };
         if (!mo) { tat(); return; }
         const dau = performance.now(); const lau = Math.min(noi, conCu) * 1000;
         const buoc = () => {
@@ -762,7 +768,7 @@ export default function MusicAudioController() {
         };
         noiRef.current = requestAnimationFrame(buoc);
         // Tab ẩn thì requestAnimationFrame đứng ⇒ chốt bằng hẹn giờ.
-        setTimeout(() => { if (cu.muc !== 1 || cu.baiId) { if (noiRef.current !== null) cancelAnimationFrame(noiRef.current); du.muc = 1; datAm(du); if (audioRef.current === du.el) tat(); } }, lau + 400);
+        setTimeout(() => { if (!xong && noiRef.current !== null) { if (noiRef.current !== null) cancelAnimationFrame(noiRef.current); du.muc = 1; datAm(du); if (audioRef.current === du.el) tat(); } }, lau + 400);
         return;
       }
 
@@ -825,7 +831,7 @@ export default function MusicAudioController() {
     if (isYT) phatYT(videoId); else phatTep(link);
     return () => { bo = true; };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentTrack?.id, currentTrack?.audioUrl, lan, ensureAnalyser, handleYouTubeTrack, datAm, setDuration]);
+  }, [currentTrack?.id, currentTrack?.audioUrl, lan, ensureAnalyser, handleYouTubeTrack, stopYouTubePolling, datAm, setDuration]);
 
   // ── Phát / dừng ───────────────────────────────────────────────────
   useEffect(() => {

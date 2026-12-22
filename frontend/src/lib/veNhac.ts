@@ -9,6 +9,10 @@ const CON_IT_MS = 3 * 60_000;
 
 let ve: { ma: string; het: number } | null = null;
 let dangXin: Promise<string | null> | null = null;
+let biTuChoi = false;
+
+/** Lần xin vé gần nhất hỏng vì máy chủ TỪ CHỐI (401/403), không phải vì mất mạng. */
+export const veBiTuChoi = (): boolean => biTuChoi;
 
 export function laLinkPhat(url: string | null | undefined): boolean {
   return /\/api\/v1\/music\/(stream\/\d+|nguon-mo\/phat\/[^/?]+)/.test(url ?? '');
@@ -37,9 +41,10 @@ export function xinVe(): Promise<string | null> {
     .then(({ api }) => api.get<{ data: { ve: string; songGiay: number } }>('/music/ve'))
     .then((r) => {
       ve = { ma: r.data.data.ve, het: Date.now() + r.data.data.songGiay * 1000 };
+      biTuChoi = false;
       return ve.ma;
     })
-    .catch(() => null)
+    .catch((e: { status?: number; response?: { status?: number } }) => { const ma = e?.response?.status ?? e?.status; biTuChoi = ma === 401 || ma === 403; return null; })
     .finally(() => { dangXin = null; });
   return dangXin;
 }

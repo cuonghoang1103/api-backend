@@ -189,7 +189,7 @@
        "tinh": true,
        "nhan": "Khoá theo thứ tự từ → tới",
        "sac": "xa",
-       "giaiThich": "Mã thoát 124 là `timeout` phải giết nó: năm giây chưa xong nổi một lượt chuyển."
+       "giaiThich": "Mã thoát 124 là `timeout` phải giết nó: năm giây vẫn chưa xong vì đã kẹt."
       }
      ]
     },

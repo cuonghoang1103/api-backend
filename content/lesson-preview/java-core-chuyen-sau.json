@@ -802,7 +802,7 @@
       "hoi": "Muốn biết \"Java có đảm bảo điều này không?\", tra ở đâu?",
       "dapAn": [
        "Blog nhiều người đọc",
-       "Đặc tả JLS hoặc JVMS",
+       "Đặc tả: JLS, JVMS, hoặc Javadoc của API",
        "Mã nguồn của một bản JDK"
       ],
       "dung": 1,
@@ -1011,7 +1011,7 @@
       "hoi": "Where do you look for \"does Java guarantee this?\"",
       "dapAn": [
        "A popular blog",
-       "The JLS or JVMS specification",
+       "The specification: JLS, JVMS or the API Javadoc",
        "The source of one JDK release"
       ],
       "dung": 1,
@@ -1823,7 +1823,7 @@
   "jvc-1-3-vung-nho-doi-tuong": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Đặt `-Xmx512m` mà tiến trình chiếm 651 MB. Không phải rò rỉ. Heap chỉ là một trong nhiều vùng nhớ, và bài này hỏi thẳng JVM xem phần còn lại ở đâu.",
+    "cauHoi": "Đặt `-Xmx512m` mà JVM xin tới 651 MB. Không phải rò rỉ. Heap chỉ là một trong nhiều vùng nhớ, và bài này hỏi thẳng JVM xem phần còn lại ở đâu.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Hỏi JVM đang dùng gì",
@@ -1904,7 +1904,7 @@
           {
            "v": "xa",
            "t": "651MB",
-           "nghia": "committed: phần đã được cấp thật. Đây là số cần nhìn."
+           "nghia": "committed: phần JVM đã xin hệ điều hành cam kết. Dùng để biết vùng nào lớn. RAM thật đang chiếm là RSS, thường nhỏ hơn: xem bằng lệnh ps."
           },
           {
            "v": "ok",
@@ -2017,7 +2017,7 @@
        "Như nhau"
       ],
       "dung": 1,
-      "vi": "Con trỏ từ 4 byte thành 8 byte, mọi đối tượng cùng phình ra."
+      "vi": "Con trỏ từ 4 byte thành 8 byte, nên mọi đối tượng có trường trỏ tới đối tượng khác đều phình ra."
      },
      {
       "hoi": "Trường static nằm ở đâu?",
@@ -2032,7 +2032,7 @@
     ]
    },
    "en": {
-    "cauHoi": "You set `-Xmx512m` and the process takes 651 MB. It is not a leak. The heap is only one of several areas, and this lesson asks the JVM where the rest went.",
+    "cauHoi": "You set `-Xmx512m` and the JVM asks for 651 MB. It is not a leak. The heap is only one of several areas, and this lesson asks the JVM where the rest went.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "Ask the JVM what it uses",
@@ -2113,7 +2113,7 @@
           {
            "v": "xa",
            "t": "651MB",
-           "nghia": "committed: what was really allocated. This is the number to watch."
+           "nghia": "committed: what the JVM asked the system to back. Use it to see which area is large. The RAM really in use is the RSS, usually lower: check it with ps."
           },
           {
            "v": "ok",
@@ -2226,7 +2226,7 @@
        "The same"
       ],
       "dung": 1,
-      "vi": "Pointers go from 4 to 8 bytes and every object swells."
+      "vi": "Pointers go from 4 to 8 bytes, so every object that points to others swells."
      },
      {
       "hoi": "Where does a static field live?",
@@ -3020,7 +3020,7 @@
   "jvc-2-1-primitive-wrapper": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "`127 == 127` đúng, `128 == 128` sai. `0.1 + 0.2` không bằng `0.3`. Không phải Java hỏng. Đây là ba cái bẫy về số mà ai cũng dính, và cách tránh từng cái.",
+    "cauHoi": "Hai biến `Integer` cùng bằng 127 thì `==` đúng, cùng bằng 128 thì `==` sai. `0.1 + 0.2` không bằng `0.3`. Không phải Java hỏng. Đây là ba cái bẫy về số mà ai cũng dính, và cách tránh từng cái.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Ba lần số nói dối bạn",
@@ -3236,7 +3236,7 @@
     ]
    },
    "en": {
-    "cauHoi": "`127 == 127` is true and `128 == 128` is false. `0.1 + 0.2` is not `0.3`. Java is not broken. These are number traps everybody falls into, and here is how to avoid each one.",
+    "cauHoi": "Two `Integer` variables holding 127 are `==`, two holding 128 are not. `0.1 + 0.2` is not `0.3`. Java is not broken. These are number traps everybody falls into, and here is how to avoid each one.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "Three times numbers lie to you",
@@ -3637,7 +3637,7 @@
       "hoi": "Nhiều luồng cùng `append` vào một StringBuilder thì sao?",
       "dapAn": [
        "Vẫn đúng",
-       "Mất ký tự, không báo lỗi",
+       "Mất ký tự, thường không báo lỗi",
        "Luôn báo lỗi"
       ],
       "dung": 1,
@@ -3828,7 +3828,7 @@
       "hoi": "Several threads append to one StringBuilder. What happens?",
       "dapAn": [
        "It is fine",
-       "Characters go missing, with no error",
+       "Characters go missing, usually with no error",
        "It always throws"
       ],
       "dung": 1,
@@ -6593,7 +6593,7 @@
       {
        "kieu": "dem",
        "tieuDe": "Mili giây để phục vụ hết",
-       "moTa": "Cùng kiểu code dễ đọc, chỉ khác loại luồng.",
+       "moTa": "Một bên một luồng làm lần lượt, một bên mỗi kết nối một luồng. Với 20 kết nối thì luồng thường cũng làm được; virtual thread có ích khi có hàng nghìn.",
        "nhom": [
         {
          "ten": "BIO",
@@ -6748,7 +6748,7 @@
       {
        "kieu": "dem",
        "tieuDe": "Milliseconds to serve them all",
-       "moTa": "The same easy style of code with a different kind of thread.",
+       "moTa": "One side uses a single thread in turn, the other one thread per connection. For 20 connections ordinary threads would do too. Virtual threads pay off with thousands.",
        "nhom": [
         {
          "ten": "BIO",
@@ -6922,11 +6922,11 @@
       "hoi": "Trong stack trace thấy `lambda$xuLyLoBangLambda$0` nghĩa là gì?",
       "dapAn": [
        "Lỗi của JDK",
-       "Lambda đầu tiên trong hàm xuLyLoBangLambda",
+       "Một lambda nằm trong hàm xuLyLoBangLambda",
        "Một lớp lạ"
       ],
       "dung": 1,
-      "vi": "Đặt tên bằng một hàm riêng thì log dễ đọc hơn."
+      "vi": "Trên JDK 21 con số đếm theo cả lớp, nên hãy tin tên hàm và số dòng. Tách ra một hàm có tên thì log dễ đọc hơn."
      },
      {
       "hoi": "Lambda có `Serializable` bắt một khoá bí mật rồi được ghi ra ngoài. Chuyện gì xảy ra?",
@@ -7058,11 +7058,11 @@
       "hoi": "A stack trace shows `lambda$xuLyLoBangLambda$0`. What is it?",
       "dapAn": [
        "A JDK bug",
-       "The first lambda inside the method xuLyLoBangLambda",
+       "A lambda inside the method xuLyLoBangLambda",
        "A foreign class"
       ],
       "dung": 1,
-      "vi": "Give it a name by moving it to a method, and the log reads better."
+      "vi": "On JDK 21 the number counts across the whole class, so trust the method name and the line. Move it to a named method and the log reads better."
      },
      {
       "hoi": "A serializable lambda captures a secret key and is written out. What happens?",
@@ -7520,14 +7520,14 @@
       "vi": "Chương trình vẫn đúng, chỉ là không có gì song song."
      },
      {
-      "hoi": "Luồng daemon đang ghi tệp dở thì main kết thúc. Khối `finally` có chạy không?",
+      "hoi": "Luồng daemon đang ghi tệp dở thì luồng thường cuối cùng kết thúc. Khối `finally` của nó có chạy không?",
       "dapAn": [
-       "Có",
+       "Có, luôn luôn chạy",
        "Không",
-       "Tuỳ"
+       "Có, nhưng chậm"
       ],
       "dung": 1,
-      "vi": "Việc quan trọng thì đừng giao cho luồng daemon."
+      "vi": "JVM thoát ngay lúc đó. Còn một luồng thường khác thì JVM chưa thoát. Việc quan trọng thì đừng giao cho luồng daemon."
      },
      {
       "hoi": "Dừng một luồng đúng cách bằng gì?",
@@ -7710,14 +7710,14 @@
       "vi": "The program still works, only nothing is parallel."
      },
      {
-      "hoi": "A daemon thread is writing a file when main ends. Does its `finally` run?",
+      "hoi": "A daemon thread is writing a file when the last ordinary thread ends. Does its `finally` run?",
       "dapAn": [
-       "Yes",
+       "Yes, always",
        "No",
-       "Sometimes"
+       "Yes, but late"
       ],
       "dung": 1,
-      "vi": "Do not give important work to a daemon thread."
+      "vi": "The JVM exits at that moment. While any ordinary thread is alive it does not. Never give important work to a daemon thread."
      },
      {
       "hoi": "What is the right way to stop a thread?",
@@ -9369,7 +9369,7 @@
           {
            "v": "gv",
            "t": "6204",
-           "nghia": "Từ lần này JVM ném một đối tượng lỗi dựng sẵn, không có dấu vết."
+           "nghia": "Lần đầu tiên JVM ném đối tượng dựng sẵn, không có dấu vết. Sau đó có lúc có lại."
           },
           {
            "v": "ok",
@@ -9524,7 +9524,7 @@
           {
            "v": "gv",
            "t": "6204",
-           "nghia": "From here on the JVM throws a ready-made exception with no trail."
+           "nghia": "The first time the JVM throws a ready-made exception with no trail. The trail may come back later."
           },
           {
            "v": "ok",
@@ -10921,7 +10921,7 @@
   "jvc-10-1-deadlock-livelock": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "CPU 100% mà không việc nào xong. Không phải deadlock: hai luồng lịch sự nhường nhau mãi. Còn khi CPU gần 0 và mọi thứ đứng im thì mới là deadlock.",
+    "cauHoi": "CPU 100% mà không việc nào xong. Không phải deadlock: hai luồng lịch sự nhường nhau mãi. Còn khi CPU gần 0 và mọi thứ đứng im thì mới nghi deadlock.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Ai đang giữ khoá của ai",
@@ -11102,7 +11102,7 @@
     ]
    },
    "en": {
-    "cauHoi": "CPU at 100% and nothing gets done. That is not a deadlock: two polite threads keep stepping aside for each other. A deadlock is when the CPU is near zero and everything stands still.",
+    "cauHoi": "CPU at 100% and nothing gets done. That is not a deadlock: two polite threads keep stepping aside for each other. Suspect a deadlock when the CPU is near zero and everything stands still.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "Who holds whose lock",

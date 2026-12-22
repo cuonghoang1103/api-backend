@@ -3520,7 +3520,7 @@
           {
            "v": "gv",
            "t": "1880",
-           "nghia": "PID của tiến trình backend."
+           "nghia": "PID của tiến trình viết dòng này, ở đây là checkpointer."
           },
           {
            "v": "ca",
@@ -4009,7 +4009,7 @@
           {
            "v": "gv",
            "t": "1880",
-           "nghia": "The PID of the backend process."
+           "nghia": "The PID of the process that wrote this line, here the checkpointer."
           },
           {
            "v": "ca",

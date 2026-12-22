@@ -3043,7 +3043,7 @@
       {
        "kieu": "dem",
        "tieuDe": "Số phần tử còn lại, đáng lẽ 100.000",
-       "moTa": "`forEach(shared::add)` mất dữ liệu mà không báo lỗi, mỗi lần chạy một số khác. `toList()` thì đủ.",
+       "moTa": "`forEach(shared::add)` mất dữ liệu mà thường không báo lỗi, mỗi lần chạy một số khác. `toList()` thì đủ.",
        "nhom": [
         {
          "ten": "run 1",
@@ -3203,7 +3203,7 @@
       {
        "kieu": "dem",
        "tieuDe": "Elements left, out of 100,000 expected",
-       "moTa": "`forEach(shared::add)` loses data silently, a different amount each run. `toList()` keeps everything.",
+       "moTa": "`forEach(shared::add)` loses data, usually without an error, a different amount each run. `toList()` keeps everything.",
        "nhom": [
         {
          "ten": "run 1",
@@ -4705,7 +4705,7 @@
       {
        "kieu": "dem",
        "tieuDe": "Trễ thêm tệ nhất của một yêu cầu 1 ms",
-       "moTa": "Tính bằng mili giây, cùng chương trình, heap 1 GB.",
+       "moTa": "Tính bằng mili giây, cùng chương trình, heap 1 GB. Container 1 CPU trên Java 21 thì JVM tự chọn Serial: muốn G1 phải đặt cờ.",
        "nhom": [
         {
          "ten": "Serial",
@@ -4719,7 +4719,7 @@
         },
         {
          "ten": "G1",
-         "ghiChu": "mặc định",
+         "ghiChu": "mặc định khi có từ 2 CPU",
          "so": 8.9
         },
         {
@@ -4873,7 +4873,7 @@
       {
        "kieu": "dem",
        "tieuDe": "Worst extra delay for a 1 ms request",
-       "moTa": "In milliseconds, same program, 1 GB heap.",
+       "moTa": "In milliseconds, same program, 1 GB heap. In a 1-CPU container Java 21 picks Serial by itself: set the flag if you want G1.",
        "nhom": [
         {
          "ten": "Serial",
@@ -4887,7 +4887,7 @@
         },
         {
          "ten": "G1",
-         "ghiChu": "the default",
+         "ghiChu": "default with 2+ CPUs",
          "so": 8.9
         },
         {
@@ -6633,11 +6633,11 @@
       "hoi": "Làm sao biết một bean có lớp bọc hay không?",
       "dapAn": [
        "Không biết được",
-       "In tên lớp, thấy `$$SpringCGLIB$$`",
+       "In tên lớp, thấy `$$SpringCGLIB$$` hoặc `$Proxy`",
        "Xem trong pom.xml"
       ],
       "dung": 1,
-      "vi": "Không thấy nghĩa là annotation chưa có tác dụng gì."
+      "vi": "Bọc theo lớp thì có `$$SpringCGLIB$$`, bọc theo interface thì có `$Proxy`. Không thấy cả hai nghĩa là annotation chưa có tác dụng gì."
      }
     ]
    },
@@ -6853,11 +6853,11 @@
       "hoi": "How do you know whether a bean is proxied?",
       "dapAn": [
        "You cannot",
-       "Print the class name and look for `$$SpringCGLIB$$`",
+       "Print the class name and look for `$$SpringCGLIB$$` or `$Proxy`",
        "Look in pom.xml"
       ],
       "dung": 1,
-      "vi": "If it is missing, the annotation is doing nothing."
+      "vi": "Wrapped by class it says `$$SpringCGLIB$$`, wrapped by interface it says `$Proxy`. If neither shows, the annotation is doing nothing."
      }
     ]
    }
@@ -7672,7 +7672,7 @@
        "tinh": true,
        "nhan": "Thêm dấu / ở cuối",
        "sac": "xa",
-       "giaiThich": "Bộ bảo vệ so từng chữ, bộ định tuyến thì bỏ qua dấu cuối. Kiểm quyền phải dùng cùng một cách đọc địa chỉ."
+       "giaiThich": "Đây là app Express: bộ bảo vệ so từng chữ, còn bộ định tuyến của Express bỏ qua dấu cuối. Spring từ bản 6 thì trả 404 cho địa chỉ thừa dấu cuối. Ở đâu cũng vậy, kiểm quyền phải đọc địa chỉ giống hệt bộ định tuyến."
       }
      ]
     },
@@ -7875,7 +7875,7 @@
        "tinh": true,
        "nhan": "One extra slash",
        "sac": "xa",
-       "giaiThich": "The guard compares letter by letter, the router ignores the final slash. A permission check must read the address the same way."
+       "giaiThich": "This is an Express app: the guard compares letter by letter while Express ignores the final slash. Spring, from version 6, answers 404 to the extra slash. Either way, a permission check must read the address exactly as the router does."
       }
      ]
     },
@@ -9259,7 +9259,7 @@
           {
            "v": "xa",
            "t": "SQL [INSERT INTO labs(code, name) VALUES (?, ?) RETURNING id]",
-           "nghia": "Tên bảng, tên cột, cả câu lệnh. Người lạ vừa được tặng bản đồ cơ sở dữ liệu."
+           "nghia": "Khi bật `include-message=always` là lộ tên bảng, tên cột, cả câu lệnh. Người lạ vừa được tặng bản đồ cơ sở dữ liệu."
           }
          ]
         },
@@ -9403,7 +9403,7 @@
           {
            "v": "xa",
            "t": "SQL [INSERT INTO labs(code, name) VALUES (?, ?) RETURNING id]",
-           "nghia": "Table, columns and the whole statement. A stranger just got a map of your database."
+           "nghia": "With `include-message=always` on, out come the table, the columns and the whole statement. A stranger just got a map of your database."
           }
          ]
         },
@@ -9891,7 +9891,7 @@
           {
            "v": "xa",
            "t": "DETACHED",
-           "nghia": "Hết giao dịch thì hết theo dõi. Đổi lúc này không có tác dụng gì."
+           "nghia": "Phiên JPA đã đóng thì hết theo dõi, đổi trường không có tác dụng gì. Ở đây nó đóng cùng giao dịch. Trong app web, mặc định open-in-view giữ phiên tới hết yêu cầu."
           }
          ]
         },
@@ -10020,7 +10020,7 @@
           {
            "v": "xa",
            "t": "DETACHED",
-           "nghia": "The transaction is over and so is the watching. Changes now do nothing."
+           "nghia": "Once the JPA session closes, nothing is watched and changes do nothing. Here it closes with the transaction. In a web app, open-in-view keeps it open until the request ends, and that is the default."
           }
          ]
         },

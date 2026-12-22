@@ -3229,14 +3229,14 @@
       "vi": "So với NULL luôn ra \"không rõ\". Dùng `IS NULL`."
      },
      {
-      "hoi": "`BETWEEN '2026-03-01' AND '2026-03-31'` có lấy ngày 31 không?",
+      "hoi": "Cột kiểu `date`. `BETWEEN '2026-03-01' AND '2026-03-31'` có lấy ngày 31 không?",
       "dapAn": [
        "Có, nó gồm cả hai đầu",
        "Không",
-       "Tuỳ kiểu cột"
+       "Chỉ lấy ngày 31"
       ],
       "dung": 0,
-      "vi": "Với cột có giờ thì cẩn thận: đầu sau dừng ở nửa đêm."
+      "vi": "Cột có cả giờ thì khác: đầu sau dừng ở 0 giờ ngày 31, mất gần cả ngày. Khi đó hãy viết từ ngày 1 tháng này tới trước ngày 1 tháng sau."
      },
      {
       "hoi": "Vì sao nên tránh `SELECT *` trong mã app?",
@@ -3414,14 +3414,14 @@
       "vi": "Comparing with NULL is always unknown. Use `IS NULL`."
      },
      {
-      "hoi": "Does `BETWEEN '2026-03-01' AND '2026-03-31'` include the 31st?",
+      "hoi": "The column is a `date`. Does `BETWEEN '2026-03-01' AND '2026-03-31'` include the 31st?",
       "dapAn": [
        "Yes, both ends are included",
        "No",
-       "It depends"
+       "Only the 31st"
       ],
       "dung": 0,
-      "vi": "Careful with columns that hold a time: the upper end stops at midnight."
+      "vi": "A column that also holds a time is different: the upper end stops at 00:00 on the 31st and nearly the whole day is lost. There, ask for everything from the 1st up to, but not including, the 1st of next month."
      },
      {
       "hoi": "Why avoid `SELECT *` in application code?",
@@ -3568,7 +3568,7 @@
          "dong": "ROLLBACK;"
         }
        ],
-       "ketLuan": "Bảng thật chưa từng bị đụng. Thấy đúng thì gõ COMMIT, thấy sai thì ROLLBACK."
+       "ketLuan": "Chưa COMMIT thì người khác chưa thấy gì. Thấy đúng thì gõ COMMIT, thấy sai thì ROLLBACK. Nhưng các dòng đó bị khoá tới lúc bạn kết thúc, nên đừng để lâu."
       }
      ]
     },
@@ -3767,7 +3767,7 @@
          "dong": "ROLLBACK;"
         }
        ],
-       "ketLuan": "The real table was never touched. If it looks right, COMMIT. If not, ROLLBACK."
+       "ketLuan": "Until you COMMIT, nobody else sees a thing. If it looks right, COMMIT. If not, ROLLBACK. The rows stay locked until you finish, so do not linger."
       }
      ]
     },
@@ -4280,7 +4280,7 @@
          ]
         },
         {
-         "ten": "jsonb",
+         "ten": "Kiểu dữ liệu",
          "mau": [
           {
            "v": "",
@@ -4475,7 +4475,7 @@
          ]
         },
         {
-         "ten": "jsonb",
+         "ten": "Types",
          "mau": [
           {
            "v": "",
@@ -8580,14 +8580,14 @@
       "vi": "Nhìn các dòng thô là thấy ngay dòng nào bị lặp."
      },
      {
-      "hoi": "Điều kiện của bảng bên phải trong LEFT JOIN đặt ở đâu?",
+      "hoi": "Muốn giữ mọi người và chỉ ghép những ghi chú có thẻ sql. Điều kiện về thẻ đặt ở đâu?",
       "dapAn": [
        "WHERE",
        "ON",
        "HAVING"
       ],
       "dung": 1,
-      "vi": "Đặt trong WHERE là biến nó thành INNER JOIN."
+      "vi": "Đặt trong WHERE thì người không có ghi chú sql bị loại, như INNER JOIN. Ngoại lệ: điều kiện \"id là NULL\" để tìm người chưa có gì thì phải ở WHERE."
      },
      {
       "hoi": "Khi nào CROSS JOIN là đúng?",
@@ -8775,14 +8775,14 @@
       "vi": "Look at the raw rows and the repeats are obvious."
      },
      {
-      "hoi": "In a LEFT JOIN, where does a condition on the right table go?",
+      "hoi": "Keep everyone and attach only their sql notes. Where does the condition on the tag go?",
       "dapAn": [
        "WHERE",
        "ON",
        "HAVING"
       ],
       "dung": 1,
-      "vi": "In WHERE it turns into an INNER JOIN."
+      "vi": "In WHERE it drops people without an sql note, like an INNER JOIN. The exception is the \"id is NULL\" test that finds people with nothing: that one belongs in WHERE."
      },
      {
       "hoi": "When is CROSS JOIN right?",
@@ -10669,7 +10669,7 @@
       {
        "kieu": "lenh",
        "ma": "sql",
-       "lenh": "WITH note_comments AS (\n  SELECT note_id, count(*) AS comments\n  FROM comment GROUP BY note_id\n)",
+       "lenh": "WITH note_comments AS (\n  SELECT note_id, count(*) AS comments\n  FROM comment GROUP BY note_id\n)\nSELECT u.name,\n       sum(n.views)                 AS total_views,\n       coalesce(sum(nc.comments),0) AS comments\nFROM app_user u\nJOIN note n ON n.user_id = u.id\nLEFT JOIN note_comments nc ON nc.note_id = n.id\nGROUP BY u.name ORDER BY u.name;",
        "ketQua": [],
        "tinh": true,
        "nhan": "WITH",
@@ -10836,7 +10836,7 @@
       {
        "kieu": "lenh",
        "ma": "sql",
-       "lenh": "WITH note_comments AS (\n  SELECT note_id, count(*) AS comments\n  FROM comment GROUP BY note_id\n)",
+       "lenh": "WITH note_comments AS (\n  SELECT note_id, count(*) AS comments\n  FROM comment GROUP BY note_id\n)\nSELECT u.name,\n       sum(n.views)                 AS total_views,\n       coalesce(sum(nc.comments),0) AS comments\nFROM app_user u\nJOIN note n ON n.user_id = u.id\nLEFT JOIN note_comments nc ON nc.note_id = n.id\nGROUP BY u.name ORDER BY u.name;",
        "ketQua": [],
        "tinh": true,
        "nhan": "WITH",
@@ -12510,14 +12510,14 @@
     },
     "cauHoi3": [
      {
-      "hoi": "A quản lý B, B quản lý A. Truy vấn sẽ ra sao?",
+      "hoi": "A quản lý B, B quản lý A, và truy vấn bắt đầu từ A. Chuyện gì xảy ra?",
       "dapAn": [
        "Bỏ qua",
        "Chạy mãi không dừng",
        "Báo lỗi ngay"
       ],
       "dung": 1,
-      "vi": "Giữ danh sách đã đi qua, hoặc chặn độ sâu."
+      "vi": "Giữ danh sách đã đi qua, hoặc chặn độ sâu. Nếu bắt đầu từ người không có quản lý thì ngược lại: A và B lặng lẽ biến mất khỏi kết quả."
      },
      {
       "hoi": "Một CTE đệ quy có hai phần nào?",
@@ -12658,14 +12658,14 @@
     },
     "cauHoi3": [
      {
-      "hoi": "A manages B and B manages A. What happens?",
+      "hoi": "A manages B, B manages A, and the query starts from A. What happens?",
       "dapAn": [
        "It skips them",
        "It never ends",
        "It fails at once"
       ],
       "dung": 1,
-      "vi": "Keep a list of visited rows or cap the depth."
+      "vi": "Keep a list of visited rows or cap the depth. Start from the person with no manager instead and the opposite happens: A and B quietly vanish from the result."
      },
      {
       "hoi": "What are the two parts of a recursive CTE?",
@@ -14958,7 +14958,7 @@
        "Lỗi"
       ],
       "dung": 1,
-      "vi": "Chỉ `VACUUM FULL` trả chỗ về cho hệ điều hành, và nó khoá bảng."
+      "vi": "`VACUUM` thường chỉ trả được phần trống ở cuối tệp. Muốn thu gọn hẳn thì `VACUUM FULL`, và nó khoá bảng."
      },
      {
       "hoi": "Một giao dịch quên đóng suốt đêm gây hại gì?",
@@ -15165,7 +15165,7 @@
        "It is a bug"
       ],
       "dung": 1,
-      "vi": "Only `VACUUM FULL` gives space back, and it locks the table."
+      "vi": "Plain `VACUUM` can only return empty space at the end of the file. To shrink it fully use `VACUUM FULL`, which locks the table."
      },
      {
       "hoi": "What harm does a transaction left open all night do?",
@@ -15519,7 +15519,7 @@
   "postgresql-12-2-trigger": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Một trigger viết thiếu một dòng, và mọi lệnh INSERT biến mất mà không có lỗi nào. Trigger mạnh ở chỗ không ai quên được nó, và nguy hiểm cũng ở đó.",
+    "cauHoi": "Một trigger chạy trước trả về NULL thay vì NEW, và mọi lệnh INSERT biến mất mà không có lỗi nào. Trigger mạnh ở chỗ không ai quên được nó, và nguy hiểm cũng ở đó.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Nhật ký và cái bẫy",
@@ -15656,7 +15656,7 @@
     ]
    },
    "en": {
-    "cauHoi": "A trigger with one missing line, and every INSERT vanishes without an error. Triggers are strong because nobody can forget them, and dangerous for the same reason.",
+    "cauHoi": "A before trigger returns NULL instead of NEW, and every INSERT vanishes without an error. Triggers are strong because nobody can forget them, and dangerous for the same reason.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "A log and a trap",
@@ -16151,7 +16151,7 @@
           {
            "v": "xa",
            "t": "\"Acme\"",
-           "nghia": "`->` trả về JSON, nên còn dấu ngoặc kép. So với chữ Acme là không khớp."
+           "nghia": "`->` trả về JSON, nên còn dấu ngoặc kép. So thẳng với chữ Acme thì PostgreSQL báo lỗi: đó không phải JSON hợp lệ."
           },
           {
            "v": "ok",
@@ -16258,14 +16258,14 @@
       "vi": "Đánh index được và không phải đọc lại chữ mỗi lần."
      },
      {
-      "hoi": "Lọc theo một khoá trong jsonb mà ra rỗng. Nghi gì?",
+      "hoi": "Lọc theo một khoá trong jsonb mà ra rỗng, không có lỗi nào. Nghi gì?",
       "dapAn": [
        "Mất dữ liệu",
-       "Gõ sai tên khoá, hoặc dùng `->` thay cho `->>`",
+       "Gõ sai tên khoá, kể cả sai chữ hoa thường",
        "Thiếu quyền"
       ],
       "dung": 1,
-      "vi": "Cả hai đều im lặng."
+      "vi": "Khoá không có thì `->>` trả NULL, không báo gì. Dùng nhầm `->` để so với chữ thì khác: PostgreSQL báo lỗi ngay."
      },
      {
       "hoi": "Giá bán nên nằm trong jsonb không?",
@@ -16316,7 +16316,7 @@
           {
            "v": "xa",
            "t": "\"Acme\"",
-           "nghia": "`->` returns JSON, quotes included. Compare it with the text Acme and nothing matches."
+           "nghia": "`->` returns JSON, quotes included. Compare it with the text Acme and PostgreSQL raises an error, because that is not valid JSON."
           },
           {
            "v": "ok",
@@ -16423,14 +16423,14 @@
       "vi": "It can be indexed and is not re-parsed on every read."
      },
      {
-      "hoi": "You filter on a jsonb key and get nothing. What do you suspect?",
+      "hoi": "You filter on a jsonb key and get nothing, with no error. What do you suspect?",
       "dapAn": [
        "Lost data",
-       "A misspelt key, or `->` instead of `->>`",
+       "A misspelt key, wrong case included",
        "Permissions"
       ],
       "dung": 1,
-      "vi": "Both are silent."
+      "vi": "A missing key makes `->>` return NULL without a word. Using `->` to compare with text is different: PostgreSQL raises an error."
      },
      {
       "hoi": "Should the price live in jsonb?",
@@ -16448,7 +16448,7 @@
   "postgresql-13-3-full-text-search": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Gõ \"index\" phải ra cả bài viết \"indexes\" và \"indexing\". `LIKE` không làm được. PostgreSQL có sẵn bộ tìm kiếm hiểu chuyện đó, khỏi cần thêm một máy chủ nữa.",
+    "cauHoi": "Gõ \"indexes\" phải ra cả bài viết \"indexing\". `LIKE` không làm được, vì nó chỉ so từng chữ cái. PostgreSQL có sẵn bộ tìm kiếm hiểu chuyện đó, khỏi cần thêm một máy chủ nữa.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Câu văn biến thành từ khoá",
@@ -16595,7 +16595,7 @@
     ]
    },
    "en": {
-    "cauHoi": "Searching \"index\" should find \"indexes\" and \"indexing\" too. `LIKE` cannot. PostgreSQL has a search engine built in that understands this, with no extra server.",
+    "cauHoi": "Searching for \"indexes\" should also find \"indexing\". `LIKE` cannot do it, because it only compares letters. PostgreSQL has a search engine built in that understands this, with no extra server.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "A sentence becomes keywords",

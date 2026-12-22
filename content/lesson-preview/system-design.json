@@ -8,7 +8,7 @@
      "ten": "cuốn sổ nợ của tiệm tạp hoá",
      "chu": "Cô chủ tiệm tạp hoá không bao giờ lấy bút xoá tẩy con số tổng nợ hôm qua rồi viết đè số mới lên. Lỡ ghi nhầm 500.000đ thay vì 50.000đ, cô ghi một dòng điều chỉnh mới ngay bên dưới trừ lại 450.000đ. Cuối tháng đối chiếu, cả hai bên đều nhìn thấy rõ sai ở đâu."
     },
-    "cauHoi": "Tiền không được mất, không được tự sinh ra, không được tiêu hai lần. Một cột `balance` cộng trừ trực tiếp gãy ở cả ba điều đó. Sổ cái bút toán kép hơn 500 năm tuổi thì không.",
+    "cauHoi": "Tiền không được mất, không được tự sinh ra, không được tiêu hai lần. Một cột `balance` cộng trừ trực tiếp gãy ở cả ba điều đó. Sổ cái bút toán kép, hơn 500 năm tuổi, cộng một chiếc khoá đúng chỗ thì không.",
     "noiLienTuong": {
      "cau": [
       {
@@ -200,7 +200,7 @@
          "nhanManh": true
         }
        ],
-       "ketLuan": "Lần ghi sau đè lên lần ghi trước: hai lần trừ mà số dư chỉ giảm một lần. Sổ cái tránh được vì mỗi lần rút là một dòng mới, không ghi đè số cũ."
+       "ketLuan": "Lần ghi sau đè lên lần ghi trước: hai lần trừ mà số dư chỉ giảm một lần. Sổ cái giữ đủ cả hai dòng nên không mất dấu. Muốn chặn rút quá số dư thì vẫn phải khoá dòng số dư bằng `SELECT ... FOR UPDATE` rồi mới kiểm."
       }
      ]
     },
@@ -232,7 +232,7 @@
      "ten": "the corner shop's credit book",
      "chu": "The shopkeeper never takes correction fluid to yesterday's total and writes a new number over it. If she puts down 500,000 VND instead of 50,000 VND by mistake, she adds a correcting line right below that takes 450,000 VND off. When they settle up at the end of the month, both sides can see exactly what went wrong."
     },
-    "cauHoi": "Money must not vanish, must not appear out of nowhere, and must not be spent twice. A `balance` column that you add to and subtract from fails on all three. Double-entry ledgers, more than 500 years old, do not.",
+    "cauHoi": "Money must not vanish, must not appear out of nowhere, and must not be spent twice. A `balance` column that you add to and subtract from fails on all three. A double-entry ledger, an idea more than 500 years old, with a lock in the right place does not.",
     "noiLienTuong": {
      "cau": [
       {
@@ -424,7 +424,7 @@
          "nhanManh": true
         }
        ],
-       "ketLuan": "The later write covers the earlier one: two withdrawals, but the balance only drops once. A ledger avoids this because each withdrawal is a new row and no old number is overwritten."
+       "ketLuan": "The later write covers the earlier one: two withdrawals, but the balance only drops once. A ledger keeps both rows, so nothing is lost from sight. To stop overspending you still have to lock the balance row with `SELECT ... FOR UPDATE` before checking it."
       }
      ]
     },

@@ -806,12 +806,12 @@
           {
            "v": "xa",
            "t": "502",
-           "nghia": "Proxy tới được backend nhưng nhận trả lời hỏng hoặc rỗng."
+           "nghia": "Proxy không nối được tới backend, hoặc nối được mà nhận trả lời hỏng hay rỗng."
           },
           {
            "v": "xa",
            "t": "503",
-           "nghia": "Không có backend khoẻ nào để gửi tới."
+           "nghia": "Tạm thời không phục vụ: quá tải, đang bảo trì, hoặc bộ cân tải không còn máy khoẻ nào. Riêng nginx hết máy khoẻ thì trả 502."
           },
           {
            "v": "xa",
@@ -821,7 +821,7 @@
           {
            "v": "xa",
            "t": "524",
-           "nghia": "Riêng Cloudflare: máy gốc im quá khoảng 100 giây."
+           "nghia": "Riêng Cloudflare: máy gốc im quá lâu, mặc định 125 giây."
           }
          ]
         }
@@ -1029,12 +1029,12 @@
           {
            "v": "xa",
            "t": "502",
-           "nghia": "The proxy reached the backend but got a broken or empty reply."
+           "nghia": "The proxy could not connect to the backend, or it connected and got a broken or empty reply."
           },
           {
            "v": "xa",
            "t": "503",
-           "nghia": "There is no healthy backend to send the request to."
+           "nghia": "Temporarily unavailable: overloaded, in maintenance, or a load balancer with no healthy server left. nginx itself answers 502 in that last case."
           },
           {
            "v": "xa",
@@ -1044,7 +1044,7 @@
           {
            "v": "xa",
            "t": "524",
-           "nghia": "Cloudflare only: the origin stayed silent for more than about 100 seconds."
+           "nghia": "Cloudflare only: the origin stayed silent too long, 125 seconds by default."
           }
          ]
         }

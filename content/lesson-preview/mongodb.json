@@ -4153,7 +4153,7 @@
   "mgo-2-3-mang-long": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Hỏi \"hoá đơn nào có món từ 10 triệu và mua từ 3 chiếc\" mà MongoDB trả về cả hoá đơn có một laptop và ba gói cáp. Nó trả lời đúng câu bạn viết, chỉ là không phải câu bạn định hỏi.",
+    "cauHoi": "Hỏi \"hoá đơn nào có món từ 10 triệu và mua từ 3 chiếc\" mà MongoDB trả về cả hoá đơn có một laptop và ba khoá học giá rẻ. Nó trả lời đúng câu bạn viết, chỉ là không phải câu bạn định hỏi.",
     "moXe": {
      "nhan": "Đọc đơn hàng",
      "tieuDe": "Một đơn lọt lưới",
@@ -5110,14 +5110,14 @@
          "den": "k",
          "nhan": "ghi 0",
          "ketQua": "duoc",
-         "dong": "{ $inc: { stock: -1 } }"
+         "dong": "$set stock − 1"
         },
         {
          "tu": "b",
          "den": "k",
          "nhan": "ghi 0",
          "ketQua": "hong",
-         "dong": "{ $inc: { stock: -1 } }",
+         "dong": "$set stock − 1",
          "nhanManh": true
         }
        ],
@@ -5299,14 +5299,14 @@
          "den": "k",
          "nhan": "write 0",
          "ketQua": "duoc",
-         "dong": "{ $inc: { stock: -1 } }"
+         "dong": "$set stock − 1"
         },
         {
          "tu": "b",
          "den": "k",
          "nhan": "write 0",
          "ketQua": "hong",
-         "dong": "{ $inc: { stock: -1 } }",
+         "dong": "$set stock − 1",
          "nhanManh": true
         }
        ],
@@ -7772,7 +7772,7 @@
   "mgo-4-5-covered-chi-phi": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Sáu index trên một collection, ba cái chưa từng được dùng. Mỗi lần ghi vẫn phải cập nhật đủ sáu. Bài này cho biết cách tìm ra và bỏ chúng mà không sợ.",
+    "cauHoi": "Sáu index trên một collection, ba cái chưa từng được dùng. Mỗi lần chèn vẫn phải cập nhật đủ sáu. Bài này cho biết cách tìm ra và bỏ chúng mà không sợ.",
     "moXe": {
      "nhan": "Đọc kết quả",
      "tieuDe": "Ai đang ngồi không",
@@ -7943,7 +7943,7 @@
     ]
    },
    "en": {
-    "cauHoi": "Six indexes on one collection, three never used. Every write still updates all six. This lesson shows how to find them and drop them without fear.",
+    "cauHoi": "Six indexes on one collection, three never used. Every insert still updates all six. This lesson shows how to find them and drop them without fear.",
     "moXe": {
      "nhan": "Read the output",
      "tieuDe": "Who is doing nothing",

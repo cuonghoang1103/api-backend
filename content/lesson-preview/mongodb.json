@@ -635,6 +635,5195 @@
      "index created in 1226 ms": "tạo index mất 1226 ms"
     }
    }
+  },
+  "mgo-0-1-mongo-hay-postgres": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Dùng MongoDB đi, nhanh hơn mà khỏi phải thiết kế database.\" Cả hai nửa câu đó đều sai. Bài này cho bạn chạy cùng hai đơn hàng lỗi ở hai bên để thấy bên nào nhận, bên nào từ chối.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Tủ quần áo: mỗi hộp đựng trọn một bộ, lấy là mặc",
+       "mau": "tags: [ 'career', 'advanced' ]"
+      },
+      {
+       "cau": "Tủ hồ sơ: từ chối tấm thẻ ghi áo số 99 khi không có áo đó",
+       "mau": "violates foreign key constraint"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng một lỗi, hai câu trả lời",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "MongoDB",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: "
+          },
+          {
+           "v": "gv",
+           "t": "9002"
+          },
+          {
+           "v": "",
+           "t": ", customerId: 'KH0001', "
+          },
+          {
+           "v": "xa",
+           "t": "stauts"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'PAID'"
+          },
+          {
+           "v": "",
+           "t": ", total: "
+          },
+          {
+           "v": "ai",
+           "t": "120000"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "stauts",
+           "nghia": "Gõ nhầm tên trường. MongoDB vẫn nhận, không báo gì."
+          },
+          {
+           "v": "ai",
+           "t": "120000",
+           "nghia": "Số thường, trong khi mọi đơn khác dùng Decimal128."
+          },
+          {
+           "v": "gv",
+           "t": "9002",
+           "nghia": "Đơn này vô hình với mọi truy vấn lọc theo `status`."
+          }
+         ]
+        },
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  insert or update on table "
+          },
+          {
+           "v": "tu",
+           "t": "\"orders\""
+          },
+          {
+           "v": "",
+           "t": " violates "
+          },
+          {
+           "v": "ca",
+           "t": "foreign key constraint"
+          },
+          {
+           "v": "",
+           "t": " \"orders_customer_id_fkey\"\n"
+          },
+          {
+           "v": "ca",
+           "t": "DETAIL"
+          },
+          {
+           "v": "",
+           "t": ":  Key (customer_id)=("
+          },
+          {
+           "v": "gv",
+           "t": "KH9999"
+          },
+          {
+           "v": "",
+           "t": ") is not present in table "
+          },
+          {
+           "v": "tu",
+           "t": "\"customers\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "foreign key constraint",
+           "nghia": "Luật \"khách phải có thật\" do chính cơ sở dữ liệu giữ."
+          },
+          {
+           "v": "gv",
+           "t": "KH9999",
+           "nghia": "Giá trị bị từ chối, nói rõ ngay lúc ghi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Đếm lại số đơn đã trả tiền",
+     "gioiThieu": "Vừa chèn hai đơn đã trả tiền, 9001 và 9002. Trước đó có 903 đơn.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.orders.countDocuments({ status: 'PAID' })",
+       "ketQua": [
+        [
+         "904"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "mongosh",
+       "sac": "xa",
+       "giaiThich": "Đáng lẽ 905. Không lỗi, không cảnh báo, chỉ là báo cáo doanh thu thiếu một đơn."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Validator `$jsonSchema` có chặn được đơn của khách không tồn tại không?",
+      "dapAn": [
+       "Có",
+       "Không, nó chỉ kiểm hình dạng của một tài liệu",
+       "Có, nếu bật strict"
+      ],
+      "dung": 1,
+      "vi": "Nó không nhìn sang collection khác được. Khoá ngoại của SQL thì có."
+     },
+     {
+      "hoi": "Dự án nào hợp với MongoDB hơn?",
+      "dapAn": [
+       "Sổ cái tiền phải khớp từng đồng",
+       "Danh mục sản phẩm mỗi loại một bộ thuộc tính",
+       "Lịch học nối sinh viên, lớp, phòng, giảng viên"
+      ],
+      "dung": 1,
+      "vi": "Mỗi sản phẩm được đọc trọn một khối, và hình dạng khác nhau là chuyện thường."
+     },
+     {
+      "hoi": "\"Chọn MongoDB để khỏi thiết kế database\" sai ở đâu?",
+      "dapAn": [
+       "MongoDB tốn tiền",
+       "Nó cần thiết kế nhiều hơn từ đầu, vì schema đi theo truy vấn",
+       "Không sai"
+      ],
+      "dung": 1,
+      "vi": "Bỏ qua thiết kế thì lỗi `stauts` sẽ lặp lại ở quy mô lớn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Use MongoDB, it is faster and you can skip designing the database.\" Both halves are wrong. This lesson runs the same two broken orders on both sides so you can see which one lets them in.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A wardrobe: each box holds a full outfit, ready to wear",
+       "mau": "tags: [ 'career', 'advanced' ]"
+      },
+      {
+       "cau": "A filing cabinet: it refuses a card for shirt 99 when there is no such shirt",
+       "mau": "violates foreign key constraint"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "One mistake, two answers",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "MongoDB",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ _id: "
+          },
+          {
+           "v": "gv",
+           "t": "9002"
+          },
+          {
+           "v": "",
+           "t": ", customerId: 'KH0001', "
+          },
+          {
+           "v": "xa",
+           "t": "stauts"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'PAID'"
+          },
+          {
+           "v": "",
+           "t": ", total: "
+          },
+          {
+           "v": "ai",
+           "t": "120000"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "stauts",
+           "nghia": "A misspelt field name. MongoDB stores it without a word."
+          },
+          {
+           "v": "ai",
+           "t": "120000",
+           "nghia": "A plain number, while every other order uses Decimal128."
+          },
+          {
+           "v": "gv",
+           "t": "9002",
+           "nghia": "This order is invisible to every query that filters on `status`."
+          }
+         ]
+        },
+        {
+         "ten": "PostgreSQL",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ERROR"
+          },
+          {
+           "v": "",
+           "t": ":  insert or update on table "
+          },
+          {
+           "v": "tu",
+           "t": "\"orders\""
+          },
+          {
+           "v": "",
+           "t": " violates "
+          },
+          {
+           "v": "ca",
+           "t": "foreign key constraint"
+          },
+          {
+           "v": "",
+           "t": " \"orders_customer_id_fkey\"\n"
+          },
+          {
+           "v": "ca",
+           "t": "DETAIL"
+          },
+          {
+           "v": "",
+           "t": ":  Key (customer_id)=("
+          },
+          {
+           "v": "gv",
+           "t": "KH9999"
+          },
+          {
+           "v": "",
+           "t": ") is not present in table "
+          },
+          {
+           "v": "tu",
+           "t": "\"customers\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "foreign key constraint",
+           "nghia": "The rule \"the customer must exist\" is kept by the database itself."
+          },
+          {
+           "v": "gv",
+           "t": "KH9999",
+           "nghia": "The rejected value, named at the moment of writing."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Count the paid orders again",
+     "gioiThieu": "Two paid orders were just inserted, 9001 and 9002. There were 903 before.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.orders.countDocuments({ status: 'PAID' })",
+       "ketQua": [
+        [
+         "904"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "mongosh",
+       "sac": "xa",
+       "giaiThich": "It should be 905. No error and no warning, only a sales report that is one order short."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Can a `$jsonSchema` validator stop an order from a customer who does not exist?",
+      "dapAn": [
+       "Yes",
+       "No, it only checks the shape of one document",
+       "Yes, with strict turned on"
+      ],
+      "dung": 1,
+      "vi": "It cannot look into another collection. A SQL foreign key can."
+     },
+     {
+      "hoi": "Which project suits MongoDB better?",
+      "dapAn": [
+       "A money ledger that must balance to the last coin",
+       "A product catalogue where every category has its own attributes",
+       "A timetable linking students, classes, rooms and lecturers"
+      ],
+      "dung": 1,
+      "vi": "Each product is read as one block, and different shapes are normal."
+     },
+     {
+      "hoi": "What is wrong with \"pick MongoDB to skip database design\"?",
+      "dapAn": [
+       "MongoDB costs money",
+       "It needs more design up front, because the schema follows your queries",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "Skip the design and the `stauts` mistake comes back at scale."
+     }
+    ]
+   }
+  },
+  "mgo-0-2-moi-truong-lab": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cả khoá chạy trên cùng một lab để con số của bạn khớp con số trong bài. Dựng mất năm phút. Hiểu từng dòng thì lâu hơn một chút, và chính sự hiểu đó giữ cho cơ sở dữ liệu không bị mở ra ngoài.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc dòng docker compose ps",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ps",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "NAME      IMAGE       STATUS                   PORTS"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ai",
+           "t": "mgo-lab"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "le",
+           "t": "mongo:8.0"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "ok",
+           "t": "Up 6 seconds (healthy)"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "tu",
+           "t": "127.0.0.1:47017"
+          },
+          {
+           "v": "",
+           "t": "->"
+          },
+          {
+           "v": "gv",
+           "t": "27017"
+          },
+          {
+           "v": "",
+           "t": "/tcp"
+          }
+         ],
+         "truong": [
+          {
+           "v": "le",
+           "t": "mongo:8.0",
+           "nghia": "Ảnh ghim ở dòng 8.0. Đừng dùng `latest` cho cơ sở dữ liệu: nâng cấp phải là quyết định của bạn."
+          },
+          {
+           "v": "ok",
+           "t": "(healthy)",
+           "nghia": "Replica set đã khởi tạo xong và sẵn sàng nhận ghi."
+          },
+          {
+           "v": "tu",
+           "t": "127.0.0.1:47017",
+           "nghia": "Chỉ nghe trên máy bạn. Máy khác trong mạng không chạm tới được."
+          },
+          {
+           "v": "gv",
+           "t": "27017",
+           "nghia": "Cổng thật bên trong container."
+          }
+         ]
+        },
+        {
+         "ten": "Hỏi máy chủ",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "setName"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'rs0'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "isWritablePrimary"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "maxBsonObjectSize"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "16777216"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "setName",
+           "nghia": "Tên replica set. Có nó thì transaction mới chạy được, dù chỉ một thành viên."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Thành viên này đang nhận ghi."
+          },
+          {
+           "v": "gv",
+           "t": "16777216",
+           "nghia": "Giới hạn 16 MB cho mỗi tài liệu, tính bằng byte."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Vì sao app báo ECONNREFUSED",
+     "gioiThieu": "App chạy trên máy thật và chuỗi kết nối nói \"đây là replica set rs0\".",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Ứng dụng",
+         "phu": "máy thật"
+        },
+        {
+         "id": "m",
+         "ten": "mgo-lab",
+         "phu": "127.0.0.1:47017"
+        },
+        {
+         "id": "x",
+         "ten": "Cổng trống",
+         "phu": "127.0.0.1:27017",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "m",
+         "nhan": "nối",
+         "ketQua": "duoc",
+         "dong": "mongodb://127.0.0.1:47017/?replicaSet=rs0"
+        },
+        {
+         "tu": "m",
+         "den": "a",
+         "nhan": "tên thành viên",
+         "dong": "localhost:27017"
+        },
+        {
+         "tu": "a",
+         "den": "x",
+         "nhan": "nối lại",
+         "ketQua": "hong",
+         "dong": "connect ECONNREFUSED 127.0.0.1:27017",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "`localhost:27017` chỉ đúng khi đứng trong container. Thêm `directConnection=true` để driver nói chuyện đúng với địa chỉ bạn đưa."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bỏ `127.0.0.1:` khỏi dòng `ports` thì sao?",
+      "dapAn": [
+       "Chạy nhanh hơn",
+       "Cơ sở dữ liệu không mật khẩu mở ra cả mạng",
+       "Container không lên"
+      ],
+      "dung": 1,
+      "vi": "Mặc định Docker mở trên mọi giao diện. Đó là cách nhiều cơ sở dữ liệu bị xoá sạch."
+     },
+     {
+      "hoi": "`docker compose -p mgo down` xong `up -d` lại. Dữ liệu còn không?",
+      "dapAn": [
+       "Mất",
+       "Còn, vì nằm trong volume có tên",
+       "Còn một nửa"
+      ],
+      "dung": 1,
+      "vi": "Chỉ `down -v` mới xoá volume."
+     },
+     {
+      "hoi": "Một máy thôi, sao vẫn chạy replica set?",
+      "dapAn": [
+       "Cho nhanh",
+       "Vì transaction và change stream cần nó",
+       "Vì Docker bắt buộc"
+      ],
+      "dung": 1,
+      "vi": "Bật từ đầu thì lab không phải dựng lại khi tới các chương đó."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The whole course runs on one lab, so your numbers match the ones in the lessons. Setting it up takes five minutes. Understanding every line takes a little longer, and that is what keeps your database off the public Internet.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading docker compose ps",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ps",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "NAME      IMAGE       STATUS                   PORTS"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ai",
+           "t": "mgo-lab"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "le",
+           "t": "mongo:8.0"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "ok",
+           "t": "Up 6 seconds (healthy)"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "tu",
+           "t": "127.0.0.1:47017"
+          },
+          {
+           "v": "",
+           "t": "->"
+          },
+          {
+           "v": "gv",
+           "t": "27017"
+          },
+          {
+           "v": "",
+           "t": "/tcp"
+          }
+         ],
+         "truong": [
+          {
+           "v": "le",
+           "t": "mongo:8.0",
+           "nghia": "The image is pinned to 8.0. Never use `latest` for a database: upgrading should be your decision."
+          },
+          {
+           "v": "ok",
+           "t": "(healthy)",
+           "nghia": "The replica set is initialised and ready for writes."
+          },
+          {
+           "v": "tu",
+           "t": "127.0.0.1:47017",
+           "nghia": "Listens on your machine only. Nobody else on the network can reach it."
+          },
+          {
+           "v": "gv",
+           "t": "27017",
+           "nghia": "The real port inside the container."
+          }
+         ]
+        },
+        {
+         "ten": "Ask the server",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "setName"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'rs0'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "isWritablePrimary"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "maxBsonObjectSize"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "16777216"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "setName",
+           "nghia": "The replica set name. Transactions need one, even with a single member."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "This member accepts writes."
+          },
+          {
+           "v": "gv",
+           "t": "16777216",
+           "nghia": "The 16 MB limit per document, in bytes."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Why your app says ECONNREFUSED",
+     "gioiThieu": "The app runs on the host and its connection string says \"this is replica set rs0\".",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Your app",
+         "phu": "the host"
+        },
+        {
+         "id": "m",
+         "ten": "mgo-lab",
+         "phu": "127.0.0.1:47017"
+        },
+        {
+         "id": "x",
+         "ten": "Empty port",
+         "phu": "127.0.0.1:27017",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "m",
+         "nhan": "connect",
+         "ketQua": "duoc",
+         "dong": "mongodb://127.0.0.1:47017/?replicaSet=rs0"
+        },
+        {
+         "tu": "m",
+         "den": "a",
+         "nhan": "member name",
+         "dong": "localhost:27017"
+        },
+        {
+         "tu": "a",
+         "den": "x",
+         "nhan": "reconnect",
+         "ketQua": "hong",
+         "dong": "connect ECONNREFUSED 127.0.0.1:27017",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "`localhost:27017` is only right from inside the container. Add `directConnection=true` and the driver talks to exactly the address you gave it."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What if you drop `127.0.0.1:` from the `ports` line?",
+      "dapAn": [
+       "It runs faster",
+       "A database with no password is open to the whole network",
+       "The container will not start"
+      ],
+      "dung": 1,
+      "vi": "By default Docker publishes on every interface. That is how many databases got wiped."
+     },
+     {
+      "hoi": "You run `docker compose -p mgo down`, then `up -d` again. Is the data still there?",
+      "dapAn": [
+       "Gone",
+       "Yes, it lives in a named volume",
+       "Half of it"
+      ],
+      "dung": 1,
+      "vi": "Only `down -v` removes the volume."
+     },
+     {
+      "hoi": "Why run a replica set with a single machine?",
+      "dapAn": [
+       "For speed",
+       "Transactions and change streams need it",
+       "Docker requires it"
+      ],
+      "dung": 1,
+      "vi": "Turn it on now and you never rebuild the lab for those chapters."
+     }
+    ]
+   }
+  },
+  "mgo-1-1-tai-lieu-collection": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bốn tầng của một máy chủ MongoDB, một tài liệu trông thế nào khi mở ra, và vì sao tài liệu nào cũng có `_id`, thứ âm thầm nói ra nhiều hơn bạn tưởng.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Toà nhà lưu trữ",
+       "mau": "mongod"
+      },
+      {
+       "cau": "Một phòng trong toà nhà",
+       "mau": "ctshop"
+      },
+      {
+       "cau": "Tủ có dán nhãn, tự hiện ra khi bỏ tập hồ sơ đầu tiên",
+       "mau": "db.getCollectionNames()"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Giải mã một ObjectId",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ObjectId",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ "
+          },
+          {
+           "v": "ca",
+           "t": "ISODate"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "'2025-11-24T07:41:52.000Z'"
+          },
+          {
+           "v": "",
+           "t": "), "
+          },
+          {
+           "v": "tu",
+           "t": "'69240c40'"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ai",
+           "t": "1763970112"
+          },
+          {
+           "v": "",
+           "t": " ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "'69240c40'",
+           "nghia": "Tám ký tự đầu của id: bốn byte thời gian."
+          },
+          {
+           "v": "ai",
+           "t": "1763970112",
+           "nghia": "Cùng con số đó ở hệ mười, tính bằng giây từ năm 1970."
+          },
+          {
+           "v": "gv",
+           "t": "'2025-11-24T07:41:52.000Z'",
+           "nghia": "Lúc tài liệu được tạo. Ai có id cũng đọc ra được."
+          }
+         ]
+        },
+        {
+         "ten": "E11000",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "MongoServerError"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "E11000"
+          },
+          {
+           "v": "",
+           "t": " duplicate key error collection: "
+          },
+          {
+           "v": "tu",
+           "t": "ch1.notes"
+          },
+          {
+           "v": "",
+           "t": " index: "
+          },
+          {
+           "v": "ai",
+           "t": "_id_"
+          },
+          {
+           "v": "",
+           "t": " dup key: { _id: "
+          },
+          {
+           "v": "gv",
+           "t": "\"KH0001\""
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "E11000",
+           "nghia": "Trùng khoá. Lỗi bạn sẽ gặp nhiều nhất trong nghề."
+          },
+          {
+           "v": "tu",
+           "t": "ch1.notes",
+           "nghia": "Database rồi tới collection."
+          },
+          {
+           "v": "ai",
+           "t": "_id_",
+           "nghia": "Tên index đã từ chối."
+          },
+          {
+           "v": "gv",
+           "t": "\"KH0001\"",
+           "nghia": "Giá trị bị trùng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Mảng cứ lớn mãi thì chạm trần",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Phần tử 1 MB trong mảng log",
+       "moTa": "Lần đẩy thứ 16 bị từ chối: tài liệu vượt 16777216 byte.",
+       "nhom": [
+        {
+         "ten": "soPhanTu",
+         "ghiChu": "đã nằm trong mảng",
+         "so": 15
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Gõ nhầm `db.oders.insertOne(…)`. Chuyện gì xảy ra?",
+      "dapAn": [
+       "Báo lỗi không có collection",
+       "Lặng lẽ tạo collection thứ hai tên oders",
+       "Tự sửa thành orders"
+      ],
+      "dung": 1,
+      "vi": "Lần ghi đầu tiên tạo ra collection. Tiện, và cũng nguy hiểm."
+     },
+     {
+      "hoi": "Lấy số điện thoại làm `_id` có nên không?",
+      "dapAn": [
+       "Nên, vì không trùng",
+       "Không, `_id` không sửa được mà người ta đổi số",
+       "Nên, vì ngắn"
+      ],
+      "dung": 1,
+      "vi": "Muốn \"đổi\" thì phải chèn bản sao với id mới rồi xoá bản cũ."
+     },
+     {
+      "hoi": "Đường link hoá đơn chứa ObjectId. Có coi đó là bí mật được không?",
+      "dapAn": [
+       "Được, nó dài 12 byte",
+       "Không, nó lộ thời điểm tạo và các id gần nhau rất giống nhau",
+       "Được nếu dùng HTTPS"
+      ],
+      "dung": 1,
+      "vi": "Vẫn phải kiểm người xem có quyền hay không."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The four levels of a MongoDB server, what a document looks like inside, and why every document has an `_id` that quietly gives away more than you think.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The archive building",
+       "mau": "mongod"
+      },
+      {
+       "cau": "A room in the building",
+       "mau": "ctshop"
+      },
+      {
+       "cau": "A labelled cabinet that appears with the first file",
+       "mau": "db.getCollectionNames()"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Decoding an ObjectId",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "ObjectId",
+         "mau": [
+          {
+           "v": "",
+           "t": "[ "
+          },
+          {
+           "v": "ca",
+           "t": "ISODate"
+          },
+          {
+           "v": "",
+           "t": "("
+          },
+          {
+           "v": "gv",
+           "t": "'2025-11-24T07:41:52.000Z'"
+          },
+          {
+           "v": "",
+           "t": "), "
+          },
+          {
+           "v": "tu",
+           "t": "'69240c40'"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ai",
+           "t": "1763970112"
+          },
+          {
+           "v": "",
+           "t": " ]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "'69240c40'",
+           "nghia": "The first eight characters of the id: four bytes of time."
+          },
+          {
+           "v": "ai",
+           "t": "1763970112",
+           "nghia": "The same number in decimal, in seconds since 1970."
+          },
+          {
+           "v": "gv",
+           "t": "'2025-11-24T07:41:52.000Z'",
+           "nghia": "When the document was created. Anyone with the id can read it."
+          }
+         ]
+        },
+        {
+         "ten": "E11000",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "MongoServerError"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "E11000"
+          },
+          {
+           "v": "",
+           "t": " duplicate key error collection: "
+          },
+          {
+           "v": "tu",
+           "t": "ch1.notes"
+          },
+          {
+           "v": "",
+           "t": " index: "
+          },
+          {
+           "v": "ai",
+           "t": "_id_"
+          },
+          {
+           "v": "",
+           "t": " dup key: { _id: "
+          },
+          {
+           "v": "gv",
+           "t": "\"KH0001\""
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "E11000",
+           "nghia": "Duplicate key. The error you will meet most often."
+          },
+          {
+           "v": "tu",
+           "t": "ch1.notes",
+           "nghia": "Database, then collection."
+          },
+          {
+           "v": "ai",
+           "t": "_id_",
+           "nghia": "The index that refused."
+          },
+          {
+           "v": "gv",
+           "t": "\"KH0001\"",
+           "nghia": "The value that already exists."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "An array that keeps growing hits the ceiling",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "1 MB items in the log array",
+       "moTa": "The 16th push is refused: the document would pass 16777216 bytes.",
+       "nhom": [
+        {
+         "ten": "soPhanTu",
+         "ghiChu": "already in the array",
+         "so": 15
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You mistype `db.oders.insertOne(…)`. What happens?",
+      "dapAn": [
+       "An error: no such collection",
+       "A second collection called oders quietly appears",
+       "It is corrected to orders"
+      ],
+      "dung": 1,
+      "vi": "The first write creates a collection. Handy, and risky."
+     },
+     {
+      "hoi": "Is a phone number a good `_id`?",
+      "dapAn": [
+       "Yes, it is unique",
+       "No, `_id` cannot be changed and people change numbers",
+       "Yes, it is short"
+      ],
+      "dung": 1,
+      "vi": "To \"change\" it you insert a copy with a new id and delete the old one."
+     },
+     {
+      "hoi": "An invoice link contains an ObjectId. Can you treat it as a secret?",
+      "dapAn": [
+       "Yes, it is 12 bytes long",
+       "No, it reveals its creation time and nearby ids look alike",
+       "Yes, over HTTPS"
+      ],
+      "dung": 1,
+      "vi": "You still have to check that the viewer has permission."
+     }
+    ]
+   }
+  },
+  "mgo-1-2-bson-kieu-du-lieu": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "MongoDB không có cột nhưng giá trị nào cũng có kiểu, và kiểu do bên ghi quyết định. Sai kiểu thì tiền lệch, tìm không ra, mà không có dòng lỗi nào.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Két tiền: đếm chính xác từng đồng",
+       "mau": "Decimal128('0.3')"
+      },
+      {
+       "cau": "Máy tính bỏ túi: làm việc với số gần đúng",
+       "mau": "0.30000000000000004"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Tám cách viết số 5",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$type",
+         "mau": [
+          {
+           "v": "",
+           "t": "a: "
+          },
+          {
+           "v": "gv",
+           "t": "'int'"
+          },
+          {
+           "v": "",
+           "t": ",\nc: "
+          },
+          {
+           "v": "xa",
+           "t": "'int'"
+          },
+          {
+           "v": "",
+           "t": ",\ne: "
+          },
+          {
+           "v": "gv",
+           "t": "'long'"
+          },
+          {
+           "v": "",
+           "t": ",\nf: "
+          },
+          {
+           "v": "gv",
+           "t": "'double'"
+          },
+          {
+           "v": "",
+           "t": ",\ng: "
+          },
+          {
+           "v": "ok",
+           "t": "'decimal'"
+          },
+          {
+           "v": "",
+           "t": ",\ns: "
+          },
+          {
+           "v": "ai",
+           "t": "'string'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'int'",
+           "nghia": "Bạn viết `5.0` ở trường c mà vẫn thành số nguyên: JavaScript chỉ có một kiểu số."
+          },
+          {
+           "v": "ok",
+           "t": "'decimal'",
+           "nghia": "Chính xác theo cơ số 10. Dùng cho tiền."
+          },
+          {
+           "v": "ai",
+           "t": "'string'",
+           "nghia": "Chuỗi '5' không bao giờ bằng số 5 khi tìm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cộng 0,1 một triệu lần",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "let s = 0; for (let i = 0; i < 1000000; i++) s += 0.1; s",
+       "ketQua": [
+        [
+         "100000.00000133288"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "double",
+       "sac": "xa",
+       "giaiThich": "Đáng lẽ đúng 100000. Mỗi lần lệch một chút, cộng dồn thì kế toán mất cả ngày đi tìm."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Cùng ngày 14/10, hai câu trả lời",
+       "moTa": "Đếm đơn theo ranh giới UTC và theo giờ Việt Nam.",
+       "nhom": [
+        {
+         "ten": "ngay14_10_theoUTC",
+         "ghiChu": "nửa đêm UTC",
+         "so": 6
+        },
+        {
+         "ten": "ngay14_10_theoGioVN",
+         "ghiChu": "nửa đêm +07:00",
+         "so": 9
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Giá sản phẩm nên lưu kiểu gì?",
+      "dapAn": [
+       "double",
+       "Decimal128",
+       "chuỗi"
+      ],
+      "dung": 1,
+      "vi": "Double lệch khi cộng dồn, còn chuỗi thì không so lớn bé được."
+     },
+     {
+      "hoi": "`{ s: { $gt: 3 } }` trên trường chứa '5' trả về gì?",
+      "dapAn": [
+       "Tài liệu đó",
+       "Rỗng, không báo lỗi",
+       "Báo lỗi kiểu"
+      ],
+      "dung": 1,
+      "vi": "So bằng số thì chỉ nhìn các giá trị số."
+     },
+     {
+      "hoi": "8 giờ sáng ở Hà Nội được lưu thành mấy giờ?",
+      "dapAn": [
+       "08:00 kèm múi giờ",
+       "01:00 UTC, không kèm múi giờ",
+       "Tuỳ máy chủ"
+      ],
+      "dung": 1,
+      "vi": "Date chỉ là một thời điểm. Đổi múi giờ là việc của lúc hiển thị và lúc lọc."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "MongoDB has no columns, but every value has a type, and the writer decides it. Get it wrong and money drifts or searches come back empty, with no error at all.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A cash register: exact to the last coin",
+       "mau": "Decimal128('0.3')"
+      },
+      {
+       "cau": "A pocket calculator: works with approximations",
+       "mau": "0.30000000000000004"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Eight ways to write 5",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$type",
+         "mau": [
+          {
+           "v": "",
+           "t": "a: "
+          },
+          {
+           "v": "gv",
+           "t": "'int'"
+          },
+          {
+           "v": "",
+           "t": ",\nc: "
+          },
+          {
+           "v": "xa",
+           "t": "'int'"
+          },
+          {
+           "v": "",
+           "t": ",\ne: "
+          },
+          {
+           "v": "gv",
+           "t": "'long'"
+          },
+          {
+           "v": "",
+           "t": ",\nf: "
+          },
+          {
+           "v": "gv",
+           "t": "'double'"
+          },
+          {
+           "v": "",
+           "t": ",\ng: "
+          },
+          {
+           "v": "ok",
+           "t": "'decimal'"
+          },
+          {
+           "v": "",
+           "t": ",\ns: "
+          },
+          {
+           "v": "ai",
+           "t": "'string'"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'int'",
+           "nghia": "You wrote `5.0` for field c and still got an integer: JavaScript has a single number type."
+          },
+          {
+           "v": "ok",
+           "t": "'decimal'",
+           "nghia": "Exact in base 10. Use it for money."
+          },
+          {
+           "v": "ai",
+           "t": "'string'",
+           "nghia": "The string '5' never equals the number 5 in a query."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Add 0.1 a million times",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "let s = 0; for (let i = 0; i < 1000000; i++) s += 0.1; s",
+       "ketQua": [
+        [
+         "100000.00000133288"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "double",
+       "sac": "xa",
+       "giaiThich": "It should be exactly 100000. Each step is off by a hair, and the sum costs an accountant a whole day."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "One day, 14 October, two answers",
+       "moTa": "Orders counted by UTC boundaries and by Vietnam time.",
+       "nhom": [
+        {
+         "ten": "ngay14_10_theoUTC",
+         "ghiChu": "UTC midnight",
+         "so": 6
+        },
+        {
+         "ten": "ngay14_10_theoGioVN",
+         "ghiChu": "midnight +07:00",
+         "so": 9
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Which type should a price use?",
+      "dapAn": [
+       "double",
+       "Decimal128",
+       "string"
+      ],
+      "dung": 1,
+      "vi": "Doubles drift as you add, and strings cannot be compared by size."
+     },
+     {
+      "hoi": "What does `{ s: { $gt: 3 } }` return on a field that holds '5'?",
+      "dapAn": [
+       "That document",
+       "Nothing, and no error",
+       "A type error"
+      ],
+      "dung": 1,
+      "vi": "A numeric comparison only looks at numeric values."
+     },
+     {
+      "hoi": "What is stored for 8 a.m. in Hanoi?",
+      "dapAn": [
+       "08:00 with a timezone",
+       "01:00 UTC, with no timezone",
+       "It depends on the server"
+      ],
+      "dung": 1,
+      "vi": "A Date is only an instant. Timezones matter when you display or filter."
+     }
+    ]
+   }
+  },
+  "mgo-1-3-schema-validation": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ứng dụng nào cũng có schema. Câu hỏi là nó nằm ở một chỗ do cơ sở dữ liệu ép, hay rải trong mọi đoạn mã có ghi dữ liệu. `$jsonSchema` đưa nó về một chỗ.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Ô bắt buộc trên tờ khai phải điền",
+       "mau": "required: ['customerId', 'status', 'items', 'total', 'createdAt']"
+      },
+      {
+       "cau": "Chỉ được chọn một trong bốn câu trả lời",
+       "mau": "enum: ['PENDING', 'PAID', 'SHIPPED', 'CANCELLED']"
+      },
+      {
+       "cau": "Cán bộ không gọi đi nơi khác để xác minh",
+       "mau": "customerId: 'KH9999'"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc luật",
+     "tieuDe": "Đọc luật của một đơn hàng",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$jsonSchema",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "customerId"
+          },
+          {
+           "v": "",
+           "t": ": { bsonType: 'string', "
+          },
+          {
+           "v": "ai",
+           "t": "pattern"
+          },
+          {
+           "v": "",
+           "t": ": '^KH[0-9]{4}$' },\n"
+          },
+          {
+           "v": "ca",
+           "t": "items"
+          },
+          {
+           "v": "",
+           "t": ": { bsonType: 'array', "
+          },
+          {
+           "v": "ai",
+           "t": "minItems"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", items: {\n"
+          },
+          {
+           "v": "ca",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { bsonType: "
+          },
+          {
+           "v": "gv",
+           "t": "'decimal'"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ai",
+           "t": "minimum"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " },"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "pattern",
+           "nghia": "Chuỗi phải khớp mẫu này: KH rồi bốn chữ số."
+          },
+          {
+           "v": "ai",
+           "t": "minItems",
+           "nghia": "Đơn hàng không được rỗng."
+          },
+          {
+           "v": "gv",
+           "t": "'decimal'",
+           "nghia": "Số thường bị từ chối, tránh lệch tiền."
+          },
+          {
+           "v": "ai",
+           "t": "minimum",
+           "nghia": "Tổng tiền không được âm."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đưa luật vào một collection đang chạy",
+     "gioiThieu": "Bật ngay chế độ từ chối là làm gãy những dịch vụ đang ghi sai. Đi từng bước thì không.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "Bạn",
+         "phu": "collMod"
+        },
+        {
+         "id": "o",
+         "ten": "orders",
+         "phu": "validator"
+        },
+        {
+         "id": "s",
+         "ten": "Dịch vụ lỗi",
+         "phu": "stauts"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "tìm",
+         "dong": "db.orders.find({ $nor: [schemaDon] }"
+        },
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "warn",
+         "ketQua": "duoc",
+         "dong": "validationAction: 'warn'"
+        },
+        {
+         "tu": "s",
+         "den": "o",
+         "nhan": "ghi sai",
+         "ketQua": "hong",
+         "dong": "Document would fail validation"
+        },
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "dọn",
+         "dong": "db.orders.deleteMany({ _id: { $in: [9002, 9003, 9004] } })"
+        },
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "error",
+         "ketQua": "duoc",
+         "dong": "validationAction: 'error'"
+        },
+        {
+         "tu": "s",
+         "den": "o",
+         "nhan": "ghi sai",
+         "ketQua": "hong",
+         "dong": "Document failed validation"
+        }
+       ],
+       "ketLuan": "Tìm tài liệu phạm luật, cảnh báo vài ngày để gom chỗ ghi sai, dọn, rồi mới từ chối."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Đơn có `customerId: 'KH9999'` mà khách đó không tồn tại. Validator nói gì?",
+      "dapAn": [
+       "Từ chối",
+       "Cho qua, vì nó khớp mẫu",
+       "Cảnh báo"
+      ],
+      "dung": 1,
+      "vi": "Nó kiểm hình dạng, không kiểm sự thật."
+     },
+     {
+      "hoi": "Khác nhau giữa `warn` và `error`?",
+      "dapAn": [
+       "`warn` vẫn nhận và ghi log, `error` thì từ chối",
+       "Không khác",
+       "`error` chậm hơn"
+      ],
+      "dung": 0,
+      "vi": "Vì vậy bật `warn` trước để biết ai đang ghi sai."
+     },
+     {
+      "hoi": "`moderate` để yên loại tài liệu nào?",
+      "dapAn": [
+       "Tài liệu mới chèn",
+       "Tài liệu cũ vốn đã sai luật",
+       "Mọi tài liệu"
+      ],
+      "dung": 1,
+      "vi": "Nhờ vậy dữ liệu cũ vẫn sửa được trong lúc bạn dọn dần."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Every application has a schema. The question is whether the database enforces it in one place or it is scattered through every piece of code that writes. `$jsonSchema` puts it in one place.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Required boxes on the form must be filled in",
+       "mau": "required: ['customerId', 'status', 'items', 'total', 'createdAt']"
+      },
+      {
+       "cau": "Only one of four answers is allowed",
+       "mau": "enum: ['PENDING', 'PAID', 'SHIPPED', 'CANCELLED']"
+      },
+      {
+       "cau": "The clerk does not phone anyone to verify",
+       "mau": "customerId: 'KH9999'"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the rules",
+     "tieuDe": "Reading the rules for an order",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "$jsonSchema",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "customerId"
+          },
+          {
+           "v": "",
+           "t": ": { bsonType: 'string', "
+          },
+          {
+           "v": "ai",
+           "t": "pattern"
+          },
+          {
+           "v": "",
+           "t": ": '^KH[0-9]{4}$' },\n"
+          },
+          {
+           "v": "ca",
+           "t": "items"
+          },
+          {
+           "v": "",
+           "t": ": { bsonType: 'array', "
+          },
+          {
+           "v": "ai",
+           "t": "minItems"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ", items: {\n"
+          },
+          {
+           "v": "ca",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { bsonType: "
+          },
+          {
+           "v": "gv",
+           "t": "'decimal'"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ai",
+           "t": "minimum"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " },"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ai",
+           "t": "pattern",
+           "nghia": "The string must match this pattern: KH and four digits."
+          },
+          {
+           "v": "ai",
+           "t": "minItems",
+           "nghia": "An order cannot be empty."
+          },
+          {
+           "v": "gv",
+           "t": "'decimal'",
+           "nghia": "Plain numbers are refused, which keeps money exact."
+          },
+          {
+           "v": "ai",
+           "t": "minimum",
+           "nghia": "The total cannot be negative."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Adding rules to a live collection",
+     "gioiThieu": "Switch straight to rejecting and you break every service that writes bad data. Go step by step instead.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "You",
+         "phu": "collMod"
+        },
+        {
+         "id": "o",
+         "ten": "orders",
+         "phu": "validator"
+        },
+        {
+         "id": "s",
+         "ten": "Buggy service",
+         "phu": "stauts"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "find",
+         "dong": "db.orders.find({ $nor: [schemaDon] }"
+        },
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "warn",
+         "ketQua": "duoc",
+         "dong": "validationAction: 'warn'"
+        },
+        {
+         "tu": "s",
+         "den": "o",
+         "nhan": "bad write",
+         "ketQua": "hong",
+         "dong": "Document would fail validation"
+        },
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "clean up",
+         "dong": "db.orders.deleteMany({ _id: { $in: [9002, 9003, 9004] } })"
+        },
+        {
+         "tu": "b",
+         "den": "o",
+         "nhan": "error",
+         "ketQua": "duoc",
+         "dong": "validationAction: 'error'"
+        },
+        {
+         "tu": "s",
+         "den": "o",
+         "nhan": "bad write",
+         "ketQua": "hong",
+         "dong": "Document failed validation"
+        }
+       ],
+       "ketLuan": "Find the documents that break the rules, warn for a few days to collect bad writers, clean up, and only then reject."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An order has `customerId: 'KH9999'` but no such customer exists. What does the validator say?",
+      "dapAn": [
+       "Rejected",
+       "Accepted, it matches the pattern",
+       "A warning"
+      ],
+      "dung": 1,
+      "vi": "It checks shape, not truth."
+     },
+     {
+      "hoi": "What is the difference between `warn` and `error`?",
+      "dapAn": [
+       "`warn` accepts and logs, `error` rejects",
+       "None",
+       "`error` is slower"
+      ],
+      "dung": 0,
+      "vi": "That is why you turn on `warn` first to learn who writes badly."
+     },
+     {
+      "hoi": "Which documents does `moderate` leave alone?",
+      "dapAn": [
+       "Newly inserted ones",
+       "Old ones that already break the rules",
+       "All of them"
+      ],
+      "dung": 1,
+      "vi": "So old data can still be edited while you clean it up."
+     }
+    ]
+   }
+  },
+  "mgo-1-4-wiredtiger": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Từ lúc `insertOne` trả về tới lúc các byte nằm an toàn trên đĩa có gì xảy ra? Biết điều đó là hiểu vì sao MongoDB chiếm nhiều RAM, và vì sao rút điện vẫn không mất đơn hàng.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Nguyên liệu đang dùng bày sẵn trên bàn bếp",
+       "mau": "maximum bytes configured"
+      },
+      {
+       "cau": "Phiếu kẹp trên thanh, ghi theo thứ tự, không viết lại",
+       "mau": "WiredTigerLog.0000000001"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc kích thước bộ đệm",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không giới hạn",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ "
+          },
+          {
+           "v": "ca",
+           "t": "ramMayMB"
+          },
+          {
+           "v": "",
+           "t": ": Long("
+          },
+          {
+           "v": "gv",
+           "t": "'31915'"
+          },
+          {
+           "v": "",
+           "t": "), "
+          },
+          {
+           "v": "ca",
+           "t": "cacheToiDaMB"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "15445"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "dangDungMB"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "63"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ramMayMB",
+           "nghia": "RAM mà mongod nhìn thấy, tính bằng MB. Container không giới hạn thì thấy cả máy."
+          },
+          {
+           "v": "xa",
+           "t": "15445",
+           "nghia": "Bộ đệm được phép phình tới đây: nửa của RAM trừ 1 GB."
+          },
+          {
+           "v": "ok",
+           "t": "63",
+           "nghia": "Phần đang thật sự dùng."
+          }
+         ]
+        },
+        {
+         "ten": "Sau khi bị giết",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"Startup from clean shutdown?\""
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Startup from clean shutdown?\""
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Lần đầu: container mới, tắt mở bình thường."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Lần sau: máy chủ biết nó vừa sập, nên mở checkpoint gần nhất và chạy lại journal."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Giết máy chủ, đơn hàng vẫn còn",
+     "gioiThieu": "Một đơn được ghi với `j: true`, rồi container bị giết đột ngột.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Ứng dụng",
+         "phu": "insertOne"
+        },
+        {
+         "id": "m",
+         "ten": "mongod",
+         "phu": "bộ đệm RAM"
+        },
+        {
+         "id": "j",
+         "ten": "Journal",
+         "phu": "trên đĩa"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "m",
+         "nhan": "ghi",
+         "dong": "{ writeConcern: { w: 1, j: true } }"
+        },
+        {
+         "tu": "m",
+         "den": "j",
+         "nhan": "nối vào",
+         "ketQua": "duoc",
+         "dong": "WiredTigerLog.0000000001"
+        },
+        {
+         "tu": "j",
+         "den": "a",
+         "nhan": "xác nhận",
+         "ketQua": "duoc",
+         "dong": "{ acknowledged: true, insertedId: 1 }"
+        },
+        {
+         "tu": "a",
+         "den": "m",
+         "nhan": "SIGKILL",
+         "ketQua": "hong",
+         "dong": "docker kill --signal KILL mgo-wt"
+        },
+        {
+         "tu": "j",
+         "den": "m",
+         "nhan": "chạy lại",
+         "ketQua": "duoc",
+         "dong": "{ _id: 1, tien: Decimal128('500000') }"
+        }
+       ],
+       "ketLuan": "Câu trả lời chỉ tới sau khi journal đã nằm trên đĩa, nên thứ đã được xác nhận thì không mất."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng dữ liệu, ba kích thước",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB trên đĩa cho 7.90 MB dữ liệu log",
+       "moTa": "Mặc định là snappy. zstd gọn hơn và tốn CPU hơn một chút.",
+       "nhom": [
+        {
+         "ten": "none",
+         "ghiChu": "không nén",
+         "so": 8.3
+        },
+        {
+         "ten": "snappy",
+         "ghiChu": "mặc định",
+         "so": 1.72
+        },
+        {
+         "ten": "zstd",
+         "ghiChu": "nén mạnh",
+         "so": 0.87
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Container mongo ăn hết RAM máy ảo. Kiểm gì trước?",
+      "dapAn": [
+       "Có bị rò rỉ bộ nhớ không",
+       "Kích thước bộ đệm được phép và giới hạn của container",
+       "Phiên bản Docker"
+      ],
+      "dung": 1,
+      "vi": "Không đặt giới hạn thì nó tính theo RAM của cả máy."
+     },
+     {
+      "hoi": "Ghi với `j: false` rồi mất điện ngay. Có thể mất gì?",
+      "dapAn": [
+       "Không mất gì",
+       "Lệnh ghi trong khoảng tới 100 ms cuối",
+       "Cả cơ sở dữ liệu"
+      ],
+      "dung": 1,
+      "vi": "Journal được đẩy xuống đĩa theo chu kỳ đó."
+     },
+     {
+      "hoi": "Vì sao `cp -r /data/db` lúc máy chủ đang chạy không phải bản sao lưu?",
+      "dapAn": [
+       "Vì thiếu quyền",
+       "Vì các tệp được chép ở những thời điểm khác nhau",
+       "Vì tệp bị nén"
+      ],
+      "dung": 1,
+      "vi": "Dữ liệu, index và journal không khớp nhau thì không mở lại được."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "What happens between `insertOne` returning and the bytes being safe on disk? Know that and you understand why MongoDB takes so much RAM, and why pulling the plug does not lose an order.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Ingredients in use, laid out on the counter",
+       "mau": "maximum bytes configured"
+      },
+      {
+       "cau": "Tickets on the rail, in order, never rewritten",
+       "mau": "WiredTigerLog.0000000001"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the cache size",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "No limit",
+         "mau": [
+          {
+           "v": "",
+           "t": "{ "
+          },
+          {
+           "v": "ca",
+           "t": "ramMayMB"
+          },
+          {
+           "v": "",
+           "t": ": Long("
+          },
+          {
+           "v": "gv",
+           "t": "'31915'"
+          },
+          {
+           "v": "",
+           "t": "), "
+          },
+          {
+           "v": "ca",
+           "t": "cacheToiDaMB"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "15445"
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "dangDungMB"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "63"
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "ramMayMB",
+           "nghia": "RAM that mongod can see, in MB. A container without a limit sees the whole machine."
+          },
+          {
+           "v": "xa",
+           "t": "15445",
+           "nghia": "How far the cache may grow: half of the RAM minus 1 GB."
+          },
+          {
+           "v": "ok",
+           "t": "63",
+           "nghia": "What is actually in use."
+          }
+         ]
+        },
+        {
+         "ten": "After being killed",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"Startup from clean shutdown?\""
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Startup from clean shutdown?\""
+          },
+          {
+           "v": "",
+           "t": ":"
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "First start: a new container, nothing unusual."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Second start: the server knows it crashed, so it opens the last checkpoint and replays the journal."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Kill the server, keep the order",
+     "gioiThieu": "An order is written with `j: true`, then the container is killed without warning.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Your app",
+         "phu": "insertOne"
+        },
+        {
+         "id": "m",
+         "ten": "mongod",
+         "phu": "RAM cache"
+        },
+        {
+         "id": "j",
+         "ten": "Journal",
+         "phu": "on disk"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "m",
+         "nhan": "write",
+         "dong": "{ writeConcern: { w: 1, j: true } }"
+        },
+        {
+         "tu": "m",
+         "den": "j",
+         "nhan": "append",
+         "ketQua": "duoc",
+         "dong": "WiredTigerLog.0000000001"
+        },
+        {
+         "tu": "j",
+         "den": "a",
+         "nhan": "confirm",
+         "ketQua": "duoc",
+         "dong": "{ acknowledged: true, insertedId: 1 }"
+        },
+        {
+         "tu": "a",
+         "den": "m",
+         "nhan": "SIGKILL",
+         "ketQua": "hong",
+         "dong": "docker kill --signal KILL mgo-wt"
+        },
+        {
+         "tu": "j",
+         "den": "m",
+         "nhan": "replay",
+         "ketQua": "duoc",
+         "dong": "{ _id: 1, tien: Decimal128('500000') }"
+        }
+       ],
+       "ketLuan": "The reply only comes once the journal is on disk, so whatever was confirmed is not lost."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Same data, three sizes",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "MB on disk for 7.90 MB of log data",
+       "moTa": "snappy is the default. zstd is smaller and costs a little more CPU.",
+       "nhom": [
+        {
+         "ten": "none",
+         "ghiChu": "uncompressed",
+         "so": 8.3
+        },
+        {
+         "ten": "snappy",
+         "ghiChu": "default",
+         "so": 1.72
+        },
+        {
+         "ten": "zstd",
+         "ghiChu": "stronger",
+         "so": 0.87
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A mongo container eats all the RAM of a VM. What do you check first?",
+      "dapAn": [
+       "Whether it leaks memory",
+       "The allowed cache size and the container limit",
+       "The Docker version"
+      ],
+      "dung": 1,
+      "vi": "Without a limit it calculates from the RAM of the whole machine."
+     },
+     {
+      "hoi": "You write with `j: false` and the power goes. What can you lose?",
+      "dapAn": [
+       "Nothing",
+       "Writes from up to the last 100 ms",
+       "The whole database"
+      ],
+      "dung": 1,
+      "vi": "That is how often the journal goes to disk."
+     },
+     {
+      "hoi": "Why is `cp -r /data/db` on a running server not a backup?",
+      "dapAn": [
+       "Missing permissions",
+       "The files are copied at different moments",
+       "The files are compressed"
+      ],
+      "dung": 1,
+      "vi": "Data, indexes and journal that do not match cannot be opened again."
+     }
+    ]
+   }
+  },
+  "mgo-2-1-insert": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Ghi dữ liệu trông như phần dễ nhất. Thật ra phần lớn lỗi dữ liệu bắt đầu ở đây: bấm Đăng ký hai lần ra hai tài khoản, một lô nhập dừng giữa chừng mà không ai hay.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Bưu điện đóng dấu biên nhận",
+       "mau": "acknowledged: true"
+      },
+      {
+       "cau": "Gửi mà không lấy biên nhận, chỉ biết hy vọng",
+       "mau": "acknowledged: false"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc biên nhận của lệnh ghi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Được nhận",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\n  "
+          },
+          {
+           "v": "ca",
+           "t": "acknowledged"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ",\n  "
+          },
+          {
+           "v": "ca",
+           "t": "insertedIds"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ai",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'n1'"
+          },
+          {
+           "v": "",
+           "t": ", '1': 'n2', '2': 'n3' }\n}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Máy chủ xác nhận đã ghi."
+          },
+          {
+           "v": "ai",
+           "t": "'0'",
+           "nghia": "Vị trí trong mảng bạn gửi. Khi lô có lỗi, lỗi cũng báo theo vị trí này."
+          },
+          {
+           "v": "gv",
+           "t": "'n1'",
+           "nghia": "Id mà tài liệu đó nhận được."
+          }
+         ]
+        },
+        {
+         "ten": "Trùng",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "MongoServerError"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "E11000"
+          },
+          {
+           "v": "",
+           "t": " duplicate key error collection: "
+          },
+          {
+           "v": "tu",
+           "t": "ch2.users"
+          },
+          {
+           "v": "",
+           "t": " index: "
+          },
+          {
+           "v": "ai",
+           "t": "email_1"
+          },
+          {
+           "v": "",
+           "t": " dup key: { email: "
+          },
+          {
+           "v": "gv",
+           "t": "\"an@example.com\""
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "E11000",
+           "nghia": "Trùng khoá. API nên bắt mã này và trả 409, không phải 500."
+          },
+          {
+           "v": "ai",
+           "t": "email_1",
+           "nghia": "Index unique trên email. Không có nó thì hai cú bấm là hai tài khoản."
+          },
+          {
+           "v": "gv",
+           "t": "\"an@example.com\"",
+           "nghia": "Giá trị đã có người dùng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng năm mã giảm giá, hai chế độ",
+     "gioiThieu": "Lô có năm mã, trong đó GIAM10 và GIAM20 bị lặp.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số mã chèn được",
+       "moTa": "Có thứ tự thì dừng ở lỗi đầu tiên, bỏ cả FREESHIP hợp lệ. Không thứ tự thì thử hết.",
+       "nhom": [
+        {
+         "ten": "ordered: true",
+         "ghiChu": "dừng ở chỉ số 2",
+         "so": 2
+        },
+        {
+         "ten": "ordered: false",
+         "ghiChu": "chỉ bỏ hai mã trùng",
+         "so": 3
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.users.insertOne({ _id: 99, email: 'an@example.com' }, { writeConcern: { w: 0 } })",
+       "ketQua": [
+        [
+         "{ acknowledged: false, insertedId: 99 }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "w: 0",
+       "sac": "xa",
+       "giaiThich": "Lệnh này trùng email nên bị từ chối, nhưng bạn không hề biết: `w: 0` là không chờ câu trả lời."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Job nhập dữ liệu có thể chạy lại nhiều lần. Chọn cách nào?",
+      "dapAn": [
+       "Mỗi dòng một `_id` tất định, `ordered: false`, coi E11000 là \"đã có\"",
+       "Xoá hết rồi nhập lại",
+       "Để MongoDB tự sinh id"
+      ],
+      "dung": 0,
+      "vi": "Chạy lại bao nhiêu lần cũng ra cùng một kết quả."
+     },
+     {
+      "hoi": "Index unique trên email có chặn `An@Example.com` khi đã có `an@example.com` không?",
+      "dapAn": [
+       "Có",
+       "Không, nó so từng byte nên khác hoa thường là khác",
+       "Tuỳ phiên bản"
+      ],
+      "dung": 1,
+      "vi": "Chuẩn hoá email về chữ thường trước khi ghi."
+     },
+     {
+      "hoi": "Trong Node.js, vòng lặp chèn cùng một object ba lần. Lần hai ra sao?",
+      "dapAn": [
+       "Chèn bình thường",
+       "E11000, vì driver đã ghi `_id` vào chính object đó",
+       "Bị bỏ qua"
+      ],
+      "dung": 1,
+      "vi": "Mỗi lần chèn hãy dùng một object mới."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Writing looks like the easy part. In fact most data problems start here: a double click on Sign up makes two accounts, or an import stops halfway and nobody notices.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The post office stamps your receipt",
+       "mau": "acknowledged: true"
+      },
+      {
+       "cau": "Sent without a receipt, you can only hope",
+       "mau": "acknowledged: false"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the receipt of a write",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Accepted",
+         "mau": [
+          {
+           "v": "",
+           "t": "{\n  "
+          },
+          {
+           "v": "ca",
+           "t": "acknowledged"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": ",\n  "
+          },
+          {
+           "v": "ca",
+           "t": "insertedIds"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ai",
+           "t": "'0'"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "'n1'"
+          },
+          {
+           "v": "",
+           "t": ", '1': 'n2', '2': 'n3' }\n}"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "The server confirms the write."
+          },
+          {
+           "v": "ai",
+           "t": "'0'",
+           "nghia": "The position in the array you sent. When a batch fails, errors use this position too."
+          },
+          {
+           "v": "gv",
+           "t": "'n1'",
+           "nghia": "The id that document received."
+          }
+         ]
+        },
+        {
+         "ten": "Duplicate",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "MongoServerError"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ca",
+           "t": "E11000"
+          },
+          {
+           "v": "",
+           "t": " duplicate key error collection: "
+          },
+          {
+           "v": "tu",
+           "t": "ch2.users"
+          },
+          {
+           "v": "",
+           "t": " index: "
+          },
+          {
+           "v": "ai",
+           "t": "email_1"
+          },
+          {
+           "v": "",
+           "t": " dup key: { email: "
+          },
+          {
+           "v": "gv",
+           "t": "\"an@example.com\""
+          },
+          {
+           "v": "",
+           "t": " }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "E11000",
+           "nghia": "Duplicate key. Your API should catch it and answer 409, not 500."
+          },
+          {
+           "v": "ai",
+           "t": "email_1",
+           "nghia": "The unique index on email. Without it, two clicks make two accounts."
+          },
+          {
+           "v": "gv",
+           "t": "\"an@example.com\"",
+           "nghia": "The value somebody already has."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The same five coupons, two modes",
+     "gioiThieu": "The batch has five codes, with GIAM10 and GIAM20 repeated.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Codes inserted",
+       "moTa": "Ordered stops at the first error and drops the valid FREESHIP too. Unordered tries them all.",
+       "nhom": [
+        {
+         "ten": "ordered: true",
+         "ghiChu": "stops at index 2",
+         "so": 2
+        },
+        {
+         "ten": "ordered: false",
+         "ghiChu": "skips only the two repeats",
+         "so": 3
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.users.insertOne({ _id: 99, email: 'an@example.com' }, { writeConcern: { w: 0 } })",
+       "ketQua": [
+        [
+         "{ acknowledged: false, insertedId: 99 }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "w: 0",
+       "sac": "xa",
+       "giaiThich": "This write was refused for a duplicate email, and you never hear about it: `w: 0` means not waiting for an answer."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "An import job may run more than once. What do you choose?",
+      "dapAn": [
+       "A deterministic `_id` per row, `ordered: false`, and treat E11000 as \"already there\"",
+       "Delete everything and import again",
+       "Let MongoDB generate the ids"
+      ],
+      "dung": 0,
+      "vi": "However often it runs, the result is the same."
+     },
+     {
+      "hoi": "Does a unique index stop `An@Example.com` when `an@example.com` exists?",
+      "dapAn": [
+       "Yes",
+       "No, it compares byte by byte, so case matters",
+       "It depends on the version"
+      ],
+      "dung": 1,
+      "vi": "Lower-case the email before you write it."
+     },
+     {
+      "hoi": "In Node.js a loop inserts the same object three times. What happens the second time?",
+      "dapAn": [
+       "It inserts normally",
+       "E11000, because the driver put an `_id` on that very object",
+       "It is skipped"
+      ],
+      "dung": 1,
+      "vi": "Use a new object for every insert."
+     }
+    ]
+   }
+  },
+  "mgo-2-2-truy-van": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bộ lọc là một tài liệu mô tả thứ bạn muốn lấy. Dễ, cho tới khi bạn so số với chuỗi, viết một khoá hai lần, hoặc dùng `$ne` mà quên những đơn thiếu trường.",
+    "moXe": {
+     "nhan": "Đọc bộ lọc",
+     "tieuDe": "Bộ lọc bị nuốt mất một nửa",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Viết sai",
+         "mau": [
+          {
+           "v": "",
+           "t": "const loc = { "
+          },
+          {
+           "v": "xa",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "$gte"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'20000000'"
+          },
+          {
+           "v": "",
+           "t": ") }, "
+          },
+          {
+           "v": "xa",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "$lt"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'25000000'"
+          },
+          {
+           "v": "",
+           "t": ") } }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "total",
+           "nghia": "Khoá này viết hai lần. JavaScript lặng lẽ giữ cái sau, vứt cái trước."
+          },
+          {
+           "v": "ca",
+           "t": "$gte",
+           "nghia": "Từ 20 triệu trở lên. Điều kiện này đã biến mất."
+          },
+          {
+           "v": "ca",
+           "t": "$lt",
+           "nghia": "Dưới 25 triệu. Chỉ còn mỗi điều kiện này."
+          }
+         ]
+        },
+        {
+         "ten": "Viết đúng",
+         "mau": [
+          {
+           "v": "",
+           "t": "db.orders.countDocuments({ "
+          },
+          {
+           "v": "ok",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "$gte"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'20000000'"
+          },
+          {
+           "v": "",
+           "t": "), "
+          },
+          {
+           "v": "ca",
+           "t": "$lt"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'25000000'"
+          },
+          {
+           "v": "",
+           "t": ") } })"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "total",
+           "nghia": "Một khoá, hai toán tử trong cùng một tài liệu con."
+          },
+          {
+           "v": "ca",
+           "t": "$gte",
+           "nghia": "Đầu dưới, tính cả nó."
+          },
+          {
+           "v": "ca",
+           "t": "$lt",
+           "nghia": "Đầu trên, không tính nó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai lỗi không ai báo cho bạn",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Đơn từ 20 tới 25 triệu",
+       "moTa": "Cùng ý định, hai cách viết ở trên.",
+       "nhom": [
+        {
+         "ten": "1525",
+         "ghiChu": "khoá viết hai lần",
+         "so": 1525
+        },
+        {
+         "ten": "74",
+         "ghiChu": "viết đúng",
+         "so": 74
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.orders.countDocuments({ total: { $gte: '20000000' } })",
+       "ketQua": [
+        [
+         "0"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "So số với chuỗi",
+       "sac": "xa",
+       "giaiThich": "Cùng câu này viết bằng số cho 549 đơn. So khác nhóm kiểu thì chỉ ra 0, không có lỗi."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`{ status: { $ne: 'PAID' } }` có lấy cả đơn không có trường status không?",
+      "dapAn": [
+       "Có",
+       "Không",
+       "Báo lỗi"
+      ],
+      "dung": 0,
+      "vi": "Thiếu trường thì cũng \"không phải PAID\". Job hoàn tiền chạy theo điều kiện này là nguy hiểm."
+     },
+     {
+      "hoi": "`{ phone: null }` khớp những khách nào?",
+      "dapAn": [
+       "Chỉ người có phone bằng null",
+       "Cả người có null lẫn người không có trường phone",
+       "Không ai"
+      ],
+      "dung": 1,
+      "vi": "Muốn chỉ lấy null tường minh thì dùng `{ $type: 'null' }`."
+     },
+     {
+      "hoi": "Trang danh sách đơn không hiện món hàng. Nên thêm gì vào `find`?",
+      "dapAn": [
+       "Projection `{ items: 0 }`",
+       "Một vòng lặp xoá items ở app",
+       "Không cần gì"
+      ],
+      "dung": 0,
+      "vi": "Bớt dữ liệu đi qua mạng, không phải sửa gì khác."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A filter is a document that describes what you want. Easy, until you compare numbers with strings, write a key twice, or use `$ne` and forget the orders that lack the field.",
+    "moXe": {
+     "nhan": "Read the filter",
+     "tieuDe": "A filter that lost half of itself",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Wrong",
+         "mau": [
+          {
+           "v": "",
+           "t": "const loc = { "
+          },
+          {
+           "v": "xa",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "$gte"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'20000000'"
+          },
+          {
+           "v": "",
+           "t": ") }, "
+          },
+          {
+           "v": "xa",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "$lt"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'25000000'"
+          },
+          {
+           "v": "",
+           "t": ") } }"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "total",
+           "nghia": "This key appears twice. JavaScript quietly keeps the second and throws the first away."
+          },
+          {
+           "v": "ca",
+           "t": "$gte",
+           "nghia": "20 million or more. This condition is gone."
+          },
+          {
+           "v": "ca",
+           "t": "$lt",
+           "nghia": "Under 25 million. The only condition left."
+          }
+         ]
+        },
+        {
+         "ten": "Right",
+         "mau": [
+          {
+           "v": "",
+           "t": "db.orders.countDocuments({ "
+          },
+          {
+           "v": "ok",
+           "t": "total"
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "$gte"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'20000000'"
+          },
+          {
+           "v": "",
+           "t": "), "
+          },
+          {
+           "v": "ca",
+           "t": "$lt"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "gv",
+           "t": "'25000000'"
+          },
+          {
+           "v": "",
+           "t": ") } })"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "total",
+           "nghia": "One key, with both operators in the same sub-document."
+          },
+          {
+           "v": "ca",
+           "t": "$gte",
+           "nghia": "The lower end, included."
+          },
+          {
+           "v": "ca",
+           "t": "$lt",
+           "nghia": "The upper end, excluded."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Two mistakes nobody reports",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Orders from 20 to 25 million",
+       "moTa": "Same intention, the two filters above.",
+       "nhom": [
+        {
+         "ten": "1525",
+         "ghiChu": "key written twice",
+         "so": 1525
+        },
+        {
+         "ten": "74",
+         "ghiChu": "written correctly",
+         "so": 74
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.orders.countDocuments({ total: { $gte: '20000000' } })",
+       "ketQua": [
+        [
+         "0"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "A number against a string",
+       "sac": "xa",
+       "giaiThich": "The same query with a number finds 549 orders. Compare across types and you just get 0, with no error."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does `{ status: { $ne: 'PAID' } }` include orders with no status field?",
+      "dapAn": [
+       "Yes",
+       "No",
+       "It fails"
+      ],
+      "dung": 0,
+      "vi": "A missing field is also \"not PAID\". A refund job built on this is dangerous."
+     },
+     {
+      "hoi": "Which customers does `{ phone: null }` match?",
+      "dapAn": [
+       "Only those whose phone is null",
+       "Those with null and those with no phone field",
+       "Nobody"
+      ],
+      "dung": 1,
+      "vi": "For an explicit null only, use `{ $type: 'null' }`."
+     },
+     {
+      "hoi": "The order list does not show items. What should you add to `find`?",
+      "dapAn": [
+       "The projection `{ items: 0 }`",
+       "A loop in the app that deletes items",
+       "Nothing"
+      ],
+      "dung": 0,
+      "vi": "Less data crosses the network, and nothing else changes."
+     }
+    ]
+   }
+  },
+  "mgo-2-3-mang-long": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hỏi \"hoá đơn nào có món từ 10 triệu và mua từ 3 chiếc\" mà MongoDB trả về cả hoá đơn có một laptop và ba gói cáp. Nó trả lời đúng câu bạn viết, chỉ là không phải câu bạn định hỏi.",
+    "moXe": {
+     "nhan": "Đọc đơn hàng",
+     "tieuDe": "Một đơn lọt lưới",
+     "gioiThieu": "Hai điều kiện được thoả bởi hai món khác nhau.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đơn số 1",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "price"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "ok",
+           "t": "'19008000'"
+          },
+          {
+           "v": "",
+           "t": "),\n"
+          },
+          {
+           "v": "ca",
+           "t": "qty"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "nh",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "price"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "nh",
+           "t": "'610000'"
+          },
+          {
+           "v": "",
+           "t": "),\n"
+          },
+          {
+           "v": "ca",
+           "t": "qty"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'19008000'",
+           "nghia": "Laptop: thoả điều kiện giá, nhưng chỉ mua một chiếc."
+          },
+          {
+           "v": "ok",
+           "t": "3",
+           "nghia": "Khoá học: thoả điều kiện số lượng, nhưng giá 610000."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai cách hỏi, hai con số",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số đơn tìm được",
+       "moTa": "153 đơn chênh lệch là những đơn vào báo cáo mà không đáng vào.",
+       "nhom": [
+        {
+         "ten": "357",
+         "ghiChu": "hai điều kiện dấu chấm rời nhau",
+         "so": 357
+        },
+        {
+         "ten": "204",
+         "ghiChu": "$elemMatch",
+         "so": 204
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.orders.countDocuments({ items: { $elemMatch: { qty: { $gte: 3 }, price: { $gte: Decimal128('10000000') } } } })",
+       "ketQua": [
+        [
+         "204"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Cùng một món",
+       "sac": "ok",
+       "giaiThich": "`$elemMatch`: một phần tử phải thoả mọi điều kiện bên trong."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Khi nào cần `$elemMatch`?",
+      "dapAn": [
+       "Khi có từ hai điều kiện trên cùng một phần tử mảng",
+       "Mỗi khi truy vấn mảng",
+       "Khi mảng rỗng"
+      ],
+      "dung": 0,
+      "vi": "Một điều kiện thì dấu chấm là đủ."
+     },
+     {
+      "hoi": "Tìm đơn có ít nhất 4 món. Viết thế nào?",
+      "dapAn": [
+       "`{ items: { $size: { $gte: 4 } } }`",
+       "`{ 'items.3': { $exists: true } }`",
+       "`{ items: 4 }`"
+      ],
+      "dung": 1,
+      "vi": "`$size` chỉ nhận một con số. Phần tử ở chỉ số 3 có tồn tại nghĩa là có ít nhất 4."
+     },
+     {
+      "hoi": "`{ 'variants.size': 'M', 'variants.stock': { $lt: 10 } }` có đúng là áo cỡ M sắp hết không?",
+      "dapAn": [
+       "Đúng",
+       "Không, có thể cỡ khác mới là cỡ sắp hết",
+       "Chỉ đúng khi có index"
+      ],
+      "dung": 1,
+      "vi": "Truy vấn này trả ba áo, trong khi chỉ một áo thật sự sắp hết cỡ M."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Ask for \"orders with an item over 10 million bought 3 at a time\" and MongoDB also returns an order with one laptop and three cheap courses. It answered what you wrote, not what you meant.",
+    "moXe": {
+     "nhan": "Read the order",
+     "tieuDe": "An order that slipped through",
+     "gioiThieu": "The two conditions are met by two different items.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Order 1",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "price"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "ok",
+           "t": "'19008000'"
+          },
+          {
+           "v": "",
+           "t": "),\n"
+          },
+          {
+           "v": "ca",
+           "t": "qty"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "nh",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "price"
+          },
+          {
+           "v": "",
+           "t": ": Decimal128("
+          },
+          {
+           "v": "nh",
+           "t": "'610000'"
+          },
+          {
+           "v": "",
+           "t": "),\n"
+          },
+          {
+           "v": "ca",
+           "t": "qty"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'19008000'",
+           "nghia": "A laptop: passes the price test, but only one was bought."
+          },
+          {
+           "v": "ok",
+           "t": "3",
+           "nghia": "A course: passes the quantity test, but costs 610000."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Two ways to ask, two numbers",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Orders found",
+       "moTa": "The 153 in between would end up in your report by mistake.",
+       "nhom": [
+        {
+         "ten": "357",
+         "ghiChu": "two separate dotted conditions",
+         "so": 357
+        },
+        {
+         "ten": "204",
+         "ghiChu": "$elemMatch",
+         "so": 204
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.orders.countDocuments({ items: { $elemMatch: { qty: { $gte: 3 }, price: { $gte: Decimal128('10000000') } } } })",
+       "ketQua": [
+        [
+         "204"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "The same item",
+       "sac": "ok",
+       "giaiThich": "`$elemMatch`: a single element must meet every condition inside."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "When do you need `$elemMatch`?",
+      "dapAn": [
+       "When two or more conditions apply to the same array element",
+       "For every query on an array",
+       "When the array is empty"
+      ],
+      "dung": 0,
+      "vi": "With a single condition, dot notation is enough."
+     },
+     {
+      "hoi": "Find orders with at least 4 items. How?",
+      "dapAn": [
+       "`{ items: { $size: { $gte: 4 } } }`",
+       "`{ 'items.3': { $exists: true } }`",
+       "`{ items: 4 }`"
+      ],
+      "dung": 1,
+      "vi": "`$size` only takes a number. If the element at index 3 exists, there are at least 4."
+     },
+     {
+      "hoi": "Does `{ 'variants.size': 'M', 'variants.stock': { $lt: 10 } }` mean size M is running out?",
+      "dapAn": [
+       "Yes",
+       "No, it may be another size that is running out",
+       "Only with an index"
+      ],
+      "dung": 1,
+      "vi": "It returns three shirts, but only one is really short of size M."
+     }
+    ]
+   }
+  },
+  "mgo-2-4-cap-nhat": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Đọc ra, sửa trong ứng dụng, lưu lại\" chạy được trên laptop và làm mất dữ liệu khi có hai người cùng sửa. MongoDB có cách khác: nói cho máy chủ biết cần đổi gì.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Mang cả trang sổ mới tới thay trang cũ",
+       "mau": "db.sp.replaceOne({ _id: 'SP017' }, { price: Decimal128('149000') })"
+      },
+      {
+       "cau": "Chỉ nói \"bớt hai chiếc\"",
+       "mau": "$inc: { stock: -2"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba kết quả, ba ý nghĩa",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Đã đổi",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "upsertedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "matchedCount",
+           "nghia": "Bộ lọc tìm thấy bao nhiêu tài liệu."
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount",
+           "nghia": "Bao nhiêu tài liệu thật sự thay đổi."
+          },
+          {
+           "v": "ca",
+           "t": "upsertedCount",
+           "nghia": "Bao nhiêu tài liệu được tạo mới vì chưa có."
+          }
+         ]
+        },
+        {
+         "ten": "Vẫn như cũ",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ai",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Có tìm thấy."
+          },
+          {
+           "v": "ai",
+           "t": "0",
+           "nghia": "Giá trị mới trùng giá trị cũ nên không ghi lại. Không phải lỗi."
+          }
+         ]
+        },
+        {
+         "ten": "Không tìm thấy",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "matchedCount",
+           "nghia": "Id không có thật. MongoDB không báo lỗi: chính bạn phải kiểm số này rồi trả 404."
+          },
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Không tài liệu nào bị đụng tới."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Thêm hai lần, còn một lần",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.sp.updateOne({ _id: 'SP009' }, { $push: { tags: 'mongodb' } })",
+       "ketQua": [
+        [
+         "{ _id: 'SP009', tags: [ 'career', 'advanced', 'mongodb', 'mongodb' ] }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "$push",
+       "sac": "xa",
+       "giaiThich": "`$push` thêm bất chấp, nên thẻ bị trùng. `$addToSet` thì chỉ thêm khi chưa có."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.sp.replaceOne({ _id: 'SP017' }, { price: Decimal128('149000') })",
+       "ketQua": [
+        [
+         "{ _id: 'SP017', price: Decimal128('149000') }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "replaceOne",
+       "sac": "xa",
+       "giaiThich": "Cả sản phẩm chỉ còn mỗi giá. Muốn đổi một trường thì dùng `$set`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "PATCH một sản phẩm trả `matchedCount: 1, modifiedCount: 0`. API nên trả gì?",
+      "dapAn": [
+       "404",
+       "Thành công, vì sản phẩm có thật và đã đúng giá trị",
+       "500"
+      ],
+      "dung": 1,
+      "vi": "404 là khi `matchedCount` bằng 0."
+     },
+     {
+      "hoi": "Trừ 2 vào tồn kho an toàn nhất là cách nào?",
+      "dapAn": [
+       "Đọc tồn, trừ trong app, ghi lại",
+       "`$inc: { stock: -2 }`",
+       "Đọc hai lần cho chắc"
+      ],
+      "dung": 1,
+      "vi": "Máy chủ cộng trừ trên giá trị hiện tại, không ai chen vào giữa."
+     },
+     {
+      "hoi": "`$setOnInsert` chạy khi nào?",
+      "dapAn": [
+       "Mọi lần cập nhật",
+       "Chỉ khi upsert tạo tài liệu mới",
+       "Khi có lỗi"
+      ],
+      "dung": 1,
+      "vi": "Hợp cho `createdAt`: đặt một lần, sau này không đổi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Read it, change it in the app, save it back\" works on your laptop and loses data as soon as two people edit at once. MongoDB offers another way: tell the server what to change.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Bringing a whole new page to replace the old one",
+       "mau": "db.sp.replaceOne({ _id: 'SP017' }, { price: Decimal128('149000') })"
+      },
+      {
+       "cau": "Just saying \"take two off\"",
+       "mau": "$inc: { stock: -2"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three results, three meanings",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Changed",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "upsertedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "matchedCount",
+           "nghia": "How many documents the filter found."
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount",
+           "nghia": "How many really changed."
+          },
+          {
+           "v": "ca",
+           "t": "upsertedCount",
+           "nghia": "How many were created because none existed."
+          }
+         ]
+        },
+        {
+         "ten": "Same as before",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ai",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "It was found."
+          },
+          {
+           "v": "ai",
+           "t": "0",
+           "nghia": "The new value equals the old one, so nothing was written. Not an error."
+          }
+         ]
+        },
+        {
+         "ten": "Not found",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "matchedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "modifiedCount"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "matchedCount",
+           "nghia": "The id does not exist. MongoDB raises no error: you have to check this number and answer 404."
+          },
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "No document was touched."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Added twice, there once",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.sp.updateOne({ _id: 'SP009' }, { $push: { tags: 'mongodb' } })",
+       "ketQua": [
+        [
+         "{ _id: 'SP009', tags: [ 'career', 'advanced', 'mongodb', 'mongodb' ] }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "$push",
+       "sac": "xa",
+       "giaiThich": "`$push` adds no matter what, so the tag repeats. `$addToSet` adds only what is missing."
+      },
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.sp.replaceOne({ _id: 'SP017' }, { price: Decimal128('149000') })",
+       "ketQua": [
+        [
+         "{ _id: 'SP017', price: Decimal128('149000') }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "replaceOne",
+       "sac": "xa",
+       "giaiThich": "The whole product is reduced to its price. To change one field, use `$set`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A PATCH on a product returns `matchedCount: 1, modifiedCount: 0`. What should the API answer?",
+      "dapAn": [
+       "404",
+       "Success: the product exists and already has that value",
+       "500"
+      ],
+      "dung": 1,
+      "vi": "404 is for `matchedCount` equal to 0."
+     },
+     {
+      "hoi": "What is the safest way to take 2 off the stock?",
+      "dapAn": [
+       "Read the stock, subtract in the app, write it back",
+       "`$inc: { stock: -2 }`",
+       "Read twice to be sure"
+      ],
+      "dung": 1,
+      "vi": "The server works on the current value, and nobody can slip in between."
+     },
+     {
+      "hoi": "When does `$setOnInsert` apply?",
+      "dapAn": [
+       "On every update",
+       "Only when the upsert creates a new document",
+       "When something fails"
+      ],
+      "dung": 1,
+      "vi": "Good for `createdAt`: set once, never changed again."
+     }
+    ]
+   }
+  },
+  "mgo-2-5-xoa-nguyen-tu": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Còn năm vé, hai nhân viên cùng nhìn màn hình và mỗi người bán năm. Bài này biến việc kiểm và việc lấy thành một hành động, để tồn kho không bao giờ âm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Bốn tiến trình cùng tranh năm chiếc",
+     "gioiThieu": "Cả hai bên đều còn tồn 0, nên nhìn tồn kho thì không thấy gì sai.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Kết quả",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "NGAY-THO"
+          },
+          {
+           "v": "",
+           "t": ": tồn "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", đã bán "
+          },
+          {
+           "v": "xa",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "NGUYEN-TU"
+          },
+          {
+           "v": "",
+           "t": ": tồn "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", đã bán "
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "NGAY-THO",
+           "nghia": "Đọc tồn kho, thấy còn, rồi mới ghi. Giữa hai việc có một khe hở."
+          },
+          {
+           "v": "xa",
+           "t": "7",
+           "nghia": "Bán bảy chiếc trong khi chỉ có năm. Con số đổi theo mỗi lần chạy."
+          },
+          {
+           "v": "ok",
+           "t": "NGUYEN-TU",
+           "nghia": "Điều kiện \"còn hàng\" nằm ngay trong lệnh ghi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Khe hở giữa đọc và ghi",
+     "gioiThieu": "Còn đúng một chiếc. Hai yêu cầu tới gần như cùng lúc.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Khách A",
+         "phu": "ngây thơ"
+        },
+        {
+         "id": "b",
+         "ten": "Khách B",
+         "phu": "ngây thơ"
+        },
+        {
+         "id": "k",
+         "ten": "Kho",
+         "phu": "stock",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "k",
+         "den": "a",
+         "nhan": "còn 1",
+         "dong": "tồn 1"
+        },
+        {
+         "tu": "k",
+         "den": "b",
+         "nhan": "còn 1",
+         "dong": "tồn 1"
+        },
+        {
+         "tu": "a",
+         "den": "k",
+         "nhan": "ghi 0",
+         "ketQua": "duoc",
+         "dong": "{ $inc: { stock: -1 } }"
+        },
+        {
+         "tu": "b",
+         "den": "k",
+         "nhan": "ghi 0",
+         "ketQua": "hong",
+         "dong": "{ $inc: { stock: -1 } }",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Bán hai chiếc trong khi còn một. Đưa `stock: { $gte: 1 }` vào bộ lọc của `updateOne` thì khách B nhận `modifiedCount` bằng 0 và biết là hết hàng."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Lệnh xoá lặng lẽ không làm gì",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.sp.deleteMany({ categry: 'accessory' })",
+       "ketQua": [
+        [
+         "{ acknowledged: true, deletedCount: 0 }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Gõ nhầm tên trường",
+       "sac": "xa",
+       "giaiThich": "Không báo lỗi. Hãy đếm bằng cùng bộ lọc trước khi xoá, và luôn đọc `deletedCount`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lấy số hoá đơn tiếp theo bằng `findOneAndUpdate` mà quên một tuỳ chọn thì hoá đơn bị lệch một số. Tuỳ chọn nào?",
+      "dapAn": [
+       "`upsert: true`",
+       "`returnDocument: 'after'`",
+       "`sort`"
+      ],
+      "dung": 1,
+      "vi": "Mặc định nó trả về tài liệu trước khi đổi."
+     },
+     {
+      "hoi": "Vì sao hai worker không bao giờ nhận trùng một việc?",
+      "dapAn": [
+       "Vì chúng chạy lệch giờ",
+       "Vì tìm và đánh dấu là một thao tác nguyên tử",
+       "Vì có khoá cả collection"
+      ],
+      "dung": 1,
+      "vi": "Worker tới sau thấy việc đó không còn ở trạng thái chờ nữa."
+     },
+     {
+      "hoi": "Xoá mềm thì phải nhớ điều gì ở mọi truy vấn?",
+      "dapAn": [
+       "Thêm `xoaLuc: null`",
+       "Sắp theo `_id`",
+       "Dùng transaction"
+      ],
+      "dung": 0,
+      "vi": "Quên một chỗ là bình luận đã xoá hiện lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Five tickets left, two clerks look at the same screen, and each sells five. This lesson turns checking and taking into one action, so stock never goes below zero.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Four processes fighting over five items",
+     "gioiThieu": "Both end with a stock of 0, so the stock alone shows nothing wrong.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Result",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "NAIVE"
+          },
+          {
+           "v": "",
+           "t": ": stock "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", sold "
+          },
+          {
+           "v": "xa",
+           "t": "7"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ok",
+           "t": "ATOMIC"
+          },
+          {
+           "v": "",
+           "t": ": stock "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ", sold "
+          },
+          {
+           "v": "ok",
+           "t": "5"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "NAIVE",
+           "nghia": "Reads the stock, sees some left, then writes. There is a gap in between."
+          },
+          {
+           "v": "xa",
+           "t": "7",
+           "nghia": "Seven sold when there were only five. The number changes from run to run."
+          },
+          {
+           "v": "ok",
+           "t": "ATOMIC",
+           "nghia": "The \"still in stock\" condition is part of the write itself."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "The gap between read and write",
+     "gioiThieu": "Exactly one item left. Two requests arrive almost together.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Customer A",
+         "phu": "naive"
+        },
+        {
+         "id": "b",
+         "ten": "Customer B",
+         "phu": "naive"
+        },
+        {
+         "id": "k",
+         "ten": "Stock",
+         "phu": "stock",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "k",
+         "den": "a",
+         "nhan": "1 left",
+         "dong": "stock 1"
+        },
+        {
+         "tu": "k",
+         "den": "b",
+         "nhan": "1 left",
+         "dong": "stock 1"
+        },
+        {
+         "tu": "a",
+         "den": "k",
+         "nhan": "write 0",
+         "ketQua": "duoc",
+         "dong": "{ $inc: { stock: -1 } }"
+        },
+        {
+         "tu": "b",
+         "den": "k",
+         "nhan": "write 0",
+         "ketQua": "hong",
+         "dong": "{ $inc: { stock: -1 } }",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Two sold with one left. Put `stock: { $gte: 1 }` in the `updateOne` filter and customer B gets a `modifiedCount` of 0 and knows it is sold out."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "A delete that quietly does nothing",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "ma": "javascript",
+       "lenh": "db.sp.deleteMany({ categry: 'accessory' })",
+       "ketQua": [
+        [
+         "{ acknowledged: true, deletedCount: 0 }"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "A misspelt field",
+       "sac": "xa",
+       "giaiThich": "No error at all. Count with the same filter before you delete, and always read `deletedCount`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You take the next invoice number with `findOneAndUpdate` and it is off by one. Which option did you forget?",
+      "dapAn": [
+       "`upsert: true`",
+       "`returnDocument: 'after'`",
+       "`sort`"
+      ],
+      "dung": 1,
+      "vi": "By default it returns the document as it was before the change."
+     },
+     {
+      "hoi": "Why do two workers never get the same job?",
+      "dapAn": [
+       "They run at different times",
+       "Finding and marking are a single atomic operation",
+       "The whole collection is locked"
+      ],
+      "dung": 1,
+      "vi": "The later worker finds the job is no longer waiting."
+     },
+     {
+      "hoi": "With soft delete, what must every query remember?",
+      "dapAn": [
+       "To add `xoaLuc: null` (`xoaLuc` is the deletion time)",
+       "To sort by `_id`",
+       "To use a transaction"
+      ],
+      "dung": 0,
+      "vi": "Forget it once and deleted comments come back."
+     }
+    ],
+    "dichTu": {
+     "NAIVE: stock 0, sold 7": "NGAY-THO: tồn 0, đã bán 7",
+     "ATOMIC: stock 0, sold 5": "NGUYEN-TU: tồn 0, đã bán 5",
+     "stock 1": "tồn 1"
+    }
+   }
+  },
+  "mgo-2-6-sap-xep-phan-trang": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Danh sách nào cũng sắp xếp và phân trang. Hai thứ hay hỏng ở dự án Việt Nam: họ Đặng nằm tận cuối, và trang thứ năm nghìn mất cả giây.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc cái giá của skip",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "skip",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "skip"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaQuet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "100020"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaDoc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "ms"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "27"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "khoaDaQuet",
+           "nghia": "Số khoá index phải đi qua để tới đúng trang."
+          },
+          {
+           "v": "xa",
+           "t": "100020",
+           "nghia": "Đi qua một trăm nghìn khoá rồi vứt đi, chỉ để lấy 20."
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaDoc",
+           "nghia": "Số tài liệu thật sự được đọc, lúc nào cũng 20."
+          }
+         ]
+        },
+        {
+         "ten": "keyset",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "cach"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "'keyset _id > 199960'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaQuet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaDoc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "'keyset _id > 199960'",
+           "nghia": "\"20 tài liệu sau id này\", thay cho số trang."
+          },
+          {
+           "v": "ok",
+           "t": "20",
+           "nghia": "Trang cuối mà rẻ như trang 1."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Càng về sau càng đắt",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Khoá index phải quét để trả 20 tài liệu",
+       "moTa": "Đo trên 200.000 tài liệu.",
+       "nhom": [
+        {
+         "ten": "skip: 1000",
+         "ghiChu": "đầu danh sách",
+         "so": 1020
+        },
+        {
+         "ten": "skip: 100000",
+         "ghiChu": "giữa danh sách",
+         "so": 100020
+        },
+        {
+         "ten": "skip: 199980",
+         "ghiChu": "trang cuối",
+         "so": 200000
+        },
+        {
+         "ten": "keyset",
+         "ghiChu": "trang cuối",
+         "so": 20
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Sắp theo `luc` mà nhiều bình luận trùng thời điểm. Trang 2 có thể bị gì?",
+      "dapAn": [
+       "Không sao",
+       "Một bình luận hiện hai lần hoặc biến mất",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Thêm `_id` làm tiêu chí phá hoà thì thứ tự mới xác định."
+     },
+     {
+      "hoi": "Muốn tên người Việt sắp đúng bảng chữ cái?",
+      "dapAn": [
+       "`.collation({ locale: 'vi' })`",
+       "Sắp trong app sau khi phân trang",
+       "Lưu tên không dấu rồi sắp"
+      ],
+      "dung": 0,
+      "vi": "Sắp sau khi phân trang thì mỗi trang đúng nhưng cả danh sách sai."
+     },
+     {
+      "hoi": "Phân trang keyset đánh đổi điều gì?",
+      "dapAn": [
+       "Không nhảy thẳng tới một số trang bất kỳ được",
+       "Chậm hơn skip",
+       "Không sắp xếp được"
+      ],
+      "dung": 0,
+      "vi": "Đổi lại, trang nào cũng nhanh như trang đầu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Every list sorts and pages. Two things break in projects with Vietnamese data: names starting with a crossed D sink to the very end, and page five thousand takes forever.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading the cost of skip",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "skip",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "skip"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "100000"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaQuet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "100020"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaDoc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "ms"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "27"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "khoaDaQuet",
+           "nghia": "`khoaDaQuet`: index keys walked just to reach the page."
+          },
+          {
+           "v": "xa",
+           "t": "100020",
+           "nghia": "A hundred thousand keys walked and thrown away to return 20."
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaDoc",
+           "nghia": "`taiLieuDaDoc`: documents actually read, always 20."
+          }
+         ]
+        },
+        {
+         "ten": "keyset",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "cach"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "'keyset _id > 199960'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaQuet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaDoc"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "20"
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "'keyset _id > 199960'",
+           "nghia": "\"20 documents after this id\" instead of a page number."
+          },
+          {
+           "v": "ok",
+           "t": "20",
+           "nghia": "The last page costs the same as page 1."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The further you go, the more it costs",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Index keys scanned to return 20 documents",
+       "moTa": "Measured on 200,000 documents.",
+       "nhom": [
+        {
+         "ten": "skip: 1000",
+         "ghiChu": "near the start",
+         "so": 1020
+        },
+        {
+         "ten": "skip: 100000",
+         "ghiChu": "in the middle",
+         "so": 100020
+        },
+        {
+         "ten": "skip: 199980",
+         "ghiChu": "the last page",
+         "so": 200000
+        },
+        {
+         "ten": "keyset",
+         "ghiChu": "the last page",
+         "so": 20
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You sort by `luc` (the time) and many comments share it. What can go wrong on page 2?",
+      "dapAn": [
+       "Nothing",
+       "A comment shows twice or disappears",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Add `_id` as a tie-breaker and the order is fixed."
+     },
+     {
+      "hoi": "How do you sort Vietnamese names correctly?",
+      "dapAn": [
+       "`.collation({ locale: 'vi' })`",
+       "Sort in the app after paging",
+       "Store names without accents and sort those"
+      ],
+      "dung": 0,
+      "vi": "Sort after paging and each page is right while the list as a whole is wrong."
+     },
+     {
+      "hoi": "What do you give up with keyset paging?",
+      "dapAn": [
+       "You cannot jump straight to any page number",
+       "It is slower than skip",
+       "You cannot sort"
+      ],
+      "dung": 0,
+      "vi": "In return, every page is as fast as the first."
+     }
+    ]
+   }
   }
  }
 }

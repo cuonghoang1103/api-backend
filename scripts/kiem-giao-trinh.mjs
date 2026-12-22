@@ -74,7 +74,8 @@ export function kiemBai(d, html, ngon = null) {
   const toanNen = nen(toan);
   // Số liền dấu chấm ("10.10.2.10.80", "8.3") tính cả từng phần: cổng 80 viết dính sau địa chỉ vẫn là có trong bài.
   const so = new Set([...toan.matchAll(/\d+(?:[.,]\d+)*/g)].flatMap((m) => [m[0], ...m[0].split(/[.,]/)]));
-  const coSo = (x) => so.has(x) || so.has(x.replace(/[.,](?=\d{3}\b)/g, '')) || so.has(x.replace('.', ',')) || so.has(x.replace(',', '.'));
+  const soThapPhan = new Set([...so].filter((x) => /^\d+\.\d+$/.test(x)).map(Number)); // bài ghi 8.30, biểu đồ nhận 8.3
+  const coSo = (x) => (/^\d+\.\d+$/.test(x) && soThapPhan.has(Number(x))) || so.has(x) || so.has(x.replace(/[.,](?=\d{3}\b)/g, '')) || so.has(x.replace('.', ',')) || so.has(x.replace(',', '.'));
   const coDong = (cho, cau, suyTu) => {
     const c = cau.replace(/…/g, ' ').trim();
     const goc = d.dichTu?.[c];

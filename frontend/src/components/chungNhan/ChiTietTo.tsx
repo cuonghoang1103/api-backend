@@ -35,7 +35,7 @@ export default function ChiTietTo({ to, nnDau }: { to: To; nnDau: NN }) {
             <i><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" strokeWidth="3" aria-hidden="true"><path d="M4 11.5 9 16.5 18 6" /></svg></i>
             <div><h1 style={{ fontSize: 26 }}>{g.that}</h1><p className="phu">{g.thatPhu(to.userName || TREN_TO[nn].an, ngay(to.issuedAt, nn))}</p></div>
           </div>
-          <div className="ben"><section><h2>{g.kiem}</h2><div className="qr"><div className="o" role="img" aria-label={g.qr}><QRCodeSVG value={url} level="M" /></div><div style={{ minWidth: 0 }}><span className="ma">{ma}</span><p className="phu" style={{ marginTop: 4 }}>{g.kiemPhu} <span style={{ overflowWrap: 'anywhere' }}>cuongthai.com/certificates/{ma}</span></p></div></div></section></div>
+          <div className="ben"><section><h2>{g.kiem}</h2><div className="qr"><div className="o" role="img" aria-label={g.qr}><QRCodeSVG value={url} level="M" /></div><div style={{ minWidth: 0 }}><span className="ma">{ma}</span><p className="phu" style={{ marginTop: 4 }}>{g.kiemPhu} <span>cuongthai.com/<wbr />certificates/<wbr />{ma}</span></p></div></div></section></div>
         </div>
         <p className="luu">{mienTru(to.theoMonFptu, nn)}</p>
       </div>

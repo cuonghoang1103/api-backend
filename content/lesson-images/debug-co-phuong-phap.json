@@ -1,0 +1,18 @@
+{
+ "dbg-2-1-giai-phau": {
+  "url": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-1-giai-phau-e32b9858c6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/debug-co-phuong-phap/dbg-2-1-giai-phau-e32b9858c6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chồng đĩa sứ trắng cao đặt trên quầy bếp nhà hàng bằng thép, chiếc đĩa trên cùng hơi lệch ra và có một vết nứt rõ.",
+   "en": "A tall stack of white porcelain plates on a restaurant kitchen counter, the top plate slightly shifted and visibly cracked."
+  },
+  "chuThich": {
+   "vi": "Đĩa đặt sau cùng nằm trên cùng. Stack trace cũng vậy: hàm gọi sau cùng ở trên cùng, và lỗi nổ ra ở đó.",
+   "en": "The last plate placed is on top. A stack trace is the same: the last function called is at the top, and that is where it broke."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chồng đĩa sứ trắng cao đặt trên quầy bếp nhà hàng bằng thép, chiếc đĩa trên cùng hơi lệch ra và có một vết nứt rõ.\nVật chính: chồng đĩa sứ trắng. Chỉ một điểm nhấn màu đỏ ở chiếc đĩa có viền màu ở trên cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "61143d8fd9"
+ }
+}

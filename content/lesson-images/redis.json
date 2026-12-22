@@ -1,0 +1,18 @@
+{
+ "rd-lab-2": {
+  "url": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-2-c1ec85d173.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/redis/rd-lab-2-c1ec85d173-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc tủ lạnh nhỏ mở cửa đặt ngay cạnh bếp, bên trong là các hộp đựng đồ ăn trong suốt xếp ngăn nắp theo từng ngăn, mỗi hộp dán một miếng nhãn màu trơn, phía xa mờ là kho lương thực lớn.",
+   "en": "A small open fridge right beside a stove, neatly stacked food boxes with plain coloured stickers inside, a large pantry blurred in the distance."
+  },
+  "chuThich": {
+   "vi": "Redis như tủ lạnh nhỏ cạnh bếp: lấy rất nhanh nhưng chứa có hạn, nên hộp nào cũng cần nhãn (tiền tố khoá) và hạn dùng (TTL).",
+   "en": "Redis is the small fridge beside the stove: quick to reach but limited, so every box needs a label (key prefix) and a use-by date (TTL)."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc tủ lạnh nhỏ mở cửa đặt ngay cạnh bếp, bên trong là các hộp đựng đồ ăn trong suốt xếp ngăn nắp theo từng ngăn, mỗi hộp dán một miếng nhãn màu trơn, phía xa mờ là kho lương thực lớn.\nVật chính: tủ lạnh nhỏ mở cửa với các hộp dán nhãn trơn. Chỉ một điểm nhấn màu đỏ ở nắp của một hộp đồ ăn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "13ee426fd8"
+ }
+}

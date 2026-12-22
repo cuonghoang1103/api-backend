@@ -1,0 +1,66 @@
+{
+ "log-15-5-canh-bao": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-5-canh-bao-8c49f4fb29.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-15-5-canh-bao-8c49f4fb29-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một máy báo khói tròn màu trắng gắn dưới trần bếp gỗ, bên dưới trên mặt bếp có chiếc máy nướng bánh mì với hai lát bánh cháy sém bốc một làn khói mỏng.",
+   "en": "A round white smoke detector on a kitchen ceiling above a toaster with two burnt slices giving off a thin wisp of smoke."
+  },
+  "chuThich": {
+   "vi": "Máy kêu mỗi lần nướng bánh sẽ bị tháo pin. Cảnh báo log kêu nhầm quá nhiều cũng bị bỏ qua, đúng lúc có cháy thật.",
+   "en": "A detector that beeps at every slice of toast loses its battery. An alert that cries wolf gets ignored too, right when the real fire comes."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một máy báo khói tròn màu trắng gắn dưới trần bếp gỗ, bên dưới trên mặt bếp có chiếc máy nướng bánh mì với hai lát bánh cháy sém bốc một làn khói mỏng.\nVật chính: máy báo khói màu trắng và làn khói từ máy nướng bánh. Chỉ một điểm nhấn màu đỏ ở đèn nhỏ đang sáng trên máy báo khói.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5074b657b2"
+ },
+ "log-2-3-awk-sort-uniq": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-3-awk-sort-uniq-3956989985.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-2-3-awk-sort-uniq-3956989985-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Những lá phiếu giấy trắng gấp đôi được chia thành bốn chồng cao thấp khác nhau xếp thành hàng từ cao xuống thấp trên bàn gỗ, phía sau là một hộp phiếu bằng gỗ mở nắp.",
+   "en": "White paper ballots sorted into four piles from tallest to shortest on a wooden table, an open wooden ballot box behind them."
+  },
+  "chuThich": {
+   "vi": "Rút từng lá phiếu, chia chồng, đếm, rồi xếp từ cao xuống thấp: đúng thứ tự của awk, sort, uniq -c và sort -rn.",
+   "en": "Draw each ballot, sort into piles, count, then order from tallest: exactly what awk, sort, uniq -c and sort -rn do."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Những lá phiếu giấy trắng gấp đôi được chia thành bốn chồng cao thấp khác nhau xếp thành hàng từ cao xuống thấp trên bàn gỗ, phía sau là một hộp phiếu bằng gỗ mở nắp.\nVật chính: bốn chồng phiếu giấy xếp từ cao xuống thấp. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp giấy trên chồng phiếu cao nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "763d1bae6b"
+ },
+ "log-3-5-kich-thuoc-luu-tru": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-5-kich-thuoc-luu-tru-153601d5ac.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-3-5-kich-thuoc-luu-tru-153601d5ac-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc camera hành trình nhỏ màu đen đặt trên bàn gỗ, khe thẻ mở, một thẻ nhớ trơn không nhãn cắm nửa chừng, bên cạnh là hộp nhỏ đựng vài thẻ nhớ cũ.",
+   "en": "A small black dash camera on a wooden desk with a plain memory card half inserted, next to a small case holding older cards."
+  },
+  "chuThich": {
+   "vi": "Thẻ đầy thì camera ghi đè đoạn cũ nhất. Log Windows cũng quay vòng như thế, nên cần tăng dung lượng hoặc cất thẻ cũ trước khi mất.",
+   "en": "When the card is full the camera overwrites the oldest clip. Windows logs wrap the same way, so enlarge them or archive before the old part is gone."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc camera hành trình nhỏ màu đen đặt trên bàn gỗ, khe thẻ mở, một thẻ nhớ trơn không nhãn cắm nửa chừng, bên cạnh là hộp nhỏ đựng vài thẻ nhớ cũ.\nVật chính: camera hành trình và thẻ nhớ đang cắm nửa chừng. Chỉ một điểm nhấn màu đỏ ở chiếc thẻ nhớ đang cắm trong khe.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d20a128f6c"
+ },
+ "log-8-3-auth-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-3-auth-log-e21e12602b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/log-tu-a-den-z/log-8-3-auth-log-e21e12602b-800.webp",
+  "rong": 1600,
+  "cao": 860,
+  "alt": {
+   "vi": "Cuốn sổ trực cổng mở trên bàn. Bốn dòng ghi tay, dòng 08:20 Vẫn người đó, có thẻ, cho vào được khoanh đỏ.",
+   "en": "A gate duty book open on a desk with four handwritten Vietnamese entries, the 08:20 entry, same person, has a badge, let in, circled in red."
+  },
+  "chuThich": {
+   "vi": "Sổ trực của bác bảo vệ. Từng dòng đều bình thường. Đọc cả trang mới thấy người bị từ chối hai lần đã quay lại và vào được.",
+   "en": "The guard's duty book. Every line looks normal. Only the whole page shows that the person refused twice came back and got in."
+  },
+  "loiNhac": "Hình mẫu dựng 3D (App), không vẽ bằng Gemini.",
+  "bamMoTa": "e21e12602b"
+ }
+}

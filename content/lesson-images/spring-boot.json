@@ -1,0 +1,18 @@
+{
+ "sb-1-5-collections": {
+  "url": "https://media.cuongthai.com/lesson-hinh/spring-boot/sb-1-5-collections-9bf2785f97.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/spring-boot/sb-1-5-collections-9bf2785f97-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bức tường gồm nhiều hộc thư bằng gỗ vuông vức, hầu hết trống, vài hộc có một hai phong bì trắng, riêng một hộc nhét rất nhiều phong bì chen chúc.",
+   "en": "A wall of square wooden mail cubbyholes, most holding one or two white envelopes, one of them crammed with many."
+  },
+  "chuThich": {
+   "vi": "hashCode đưa bạn thẳng tới đúng hộc, equals dò từng lá trong hộc đó. Dồn hết thư vào một hộc thì tìm lại chậm.",
+   "en": "hashCode takes you straight to the right box, equals checks each letter inside it. Cram everything into one box and lookup is slow again."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Bức tường gồm nhiều hộc thư bằng gỗ vuông vức, hầu hết trống, vài hộc có một hai phong bì trắng, riêng một hộc nhét rất nhiều phong bì chen chúc.\nVật chính: bức tường hộc thư bằng gỗ. Chỉ một điểm nhấn màu đỏ ở một phong bì trong hộc đông thư nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f7145f78c3"
+ }
+}

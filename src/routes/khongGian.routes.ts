@@ -8,7 +8,7 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import { authenticate } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
-import { canAccessMusic } from '../services/musicAccess.service.js';
+import { quyenNhac } from '../services/musicAccess.service.js';
 import * as kg from '../services/khongGian/khongGian.service.js';
 
 const router = Router();
@@ -27,10 +27,10 @@ router.get('/', chay((req, uid) => {
 router.put('/', chay((req, uid) => kg.luuKhongGian(uid, req.body?.duLieu)));
 router.post('/phien', chay((req, uid) => kg.ghiPhien(uid, req.body)));
 
-/** Một chỗ hỏi quyền trang nhạc. Nhánh web/nhac-2212 gộp vào thì đổi dòng canAccessMusic sang `quyenNhac(...).duoc`. */
+/** Cùng hàm quyền với trang nhạc: mọi người / Pro / chỉ chủ trang. */
 router.use('/podcast', async (req, _res, next) => {
   try {
-    if (!(await canAccessMusic(req.userId, req.user?.roles))) throw new AppError('Mục này nằm trong trang nhạc, tài khoản của bạn chưa vào được', 403, 'KHONG_QUYEN_NHAC');
+    if (!(await quyenNhac(req.userId, req.user?.roleVersion ?? 0)).duoc) throw new AppError('Mục này nằm trong trang nhạc, tài khoản của bạn chưa vào được', 403, 'KHONG_QUYEN_NHAC');
     next();
   } catch (e) { next(e); }
 });

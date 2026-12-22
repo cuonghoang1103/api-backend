@@ -27,9 +27,11 @@ describe('Không gian', { skip: process.env.WORK_DB_TEST !== '1' }, () => {
     return { status: r.status, data: j.data, code: j.code };
   };
 
+  const datCheDo = (value: string) => prisma.appSetting.upsert({ where: { key: 'music_access_mode' }, create: { key: 'music_access_mode', value }, update: { value } });
+
   before(async () => {
     cheDo = (await prisma.appSetting.findUnique({ where: { key: 'music_access_mode' } }))?.value;
-    await prisma.appSetting.deleteMany({ where: { key: 'music_access_mode' } }); // không đặt ⇒ ADMIN_ONLY
+    await datCheDo('PRO');
     const app = express();
     app.use(express.json());
     app.use('/api/v1/khong-gian', (await import('./khongGian.routes.js')).default);
@@ -45,6 +47,7 @@ describe('Không gian', { skip: process.env.WORK_DB_TEST !== '1' }, () => {
   after(async () => {
     __datMangChoTest(null);
     await prisma.user.deleteMany({ where: { id: { in: Object.values(uid) } } });
+    await prisma.appSetting.deleteMany({ where: { key: 'music_access_mode' } });
     if (cheDo !== undefined) await prisma.appSetting.create({ data: { key: 'music_access_mode', value: cheDo } });
     server?.close();
     await prisma.$disconnect();
@@ -83,6 +86,16 @@ describe('Không gian', { skip: process.env.WORK_DB_TEST !== '1' }, () => {
     assert.deepEqual((await goi('GET', '/podcast', 'pro2')).data, { tap: [], kenh: [] });
     assert.equal((await goi('DELETE', `/podcast/tap/${t.data.id}`, 'pro')).status, 200);
     assert.equal((await goi('GET', '/podcast/kenh/abc', 'pro')).status, 404);
+  });
+
+  it('podcast theo ba mức của trang nhạc; cài đặt và phiên tập trung thì mức nào cũng dùng được', async () => {
+    await datCheDo('ADMIN_ONLY');
+    assert.equal((await goi('GET', '/podcast', 'pro')).code, 'KHONG_QUYEN_NHAC');
+    assert.equal((await goi('GET', '/', 'thuong')).status, 200);
+    await datCheDo('EVERYONE');
+    assert.equal((await goi('GET', '/podcast', 'thuong')).status, 200);
+    await datCheDo('PRO');
+    assert.equal((await goi('GET', '/podcast', 'thuong')).code, 'KHONG_QUYEN_NHAC');
   });
 
   it('RSS: chặn địa chỉ nội bộ kể cả khi chuyển hướng tới; không gửi thông tin người dùng', async () => {

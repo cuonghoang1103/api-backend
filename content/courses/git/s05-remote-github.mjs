@@ -176,7 +176,7 @@ From github.com:cuonghoang1103/api-backend
 git log --oneline main..origin/main     <span class="tok-comment"># what did they add?</span>
 git diff main...origin/main --stat      <span class="tok-comment"># how big is it? (three dots: only their side, lesson 2.2)</span>
 git log --oneline origin/main..main     <span class="tok-comment"># what do I have that they do not?</span></code></pre>
-<div class="callout ok"><code>git fetch</code> is the only network command in Git that cannot possibly cause a problem. Run it whenever you want to know what is going on — before starting work, before pushing, before deciding whether to rebase. Some people run it on a timer.</div>
+<div class="callout ok"><code>git fetch</code> is always safe to run: it downloads commits and moves <code>origin/…</code>, and it leaves your branches and your files alone. Run it whenever you want to know what is going on — before starting work, before pushing, before deciding whether to rebase. Some people run it on a timer.</div>
 
 <h3>pull — fetch, then integrate</h3>
 ${slide('git-05', 6, 'pull: merge hay rebase')}
@@ -297,7 +297,7 @@ From github.com:cuonghoang1103/api-backend
 git log --oneline main..origin/main     <span class="tok-comment"># họ đã thêm gì?</span>
 git diff main...origin/main --stat      <span class="tok-comment"># nó to cỡ nào? (ba chấm: chỉ phần của họ, bài 2.2)</span>
 git log --oneline origin/main..main     <span class="tok-comment"># tôi có gì mà họ chưa có?</span></code></pre>
-<div class="callout ok"><code>git fetch</code> là lệnh mạng DUY NHẤT trong Git không thể gây ra vấn đề gì. Hãy chạy nó bất cứ khi nào bạn muốn biết chuyện gì đang diễn ra — trước khi bắt đầu làm việc, trước khi push, trước khi quyết định có rebase hay không. Có người còn đặt hẹn giờ chạy nó.</div>
+<div class="callout ok"><code>git fetch</code> lúc nào cũng chạy được mà không lo: nó tải commit về và dời <code>origin/…</code>, còn nhánh và file của bạn thì để nguyên. Hãy chạy nó bất cứ khi nào bạn muốn biết chuyện gì đang diễn ra — trước khi bắt đầu làm việc, trước khi push, trước khi quyết định có rebase hay không. Có người còn đặt hẹn giờ chạy nó.</div>
 
 <h3>pull — fetch, rồi tích hợp</h3>
 ${slide('git-05', 6, 'pull: merge hay rebase')}

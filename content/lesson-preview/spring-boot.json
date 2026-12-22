@@ -4409,11 +4409,11 @@
      {
       "hoi": "Bật virtual thread, mà cơ sở dữ liệu chỉ có 10 kết nối. Nhanh hơn không?",
       "dapAn": [
-       "Nhanh hơn nhiều, mỗi luồng ảo tự có một kết nối",
        "Không, mọi người vẫn xếp hàng chờ 10 kết nối",
+       "Nhanh hơn nhiều, mỗi luồng ảo tự có một kết nối",
        "Chậm hơn hẳn"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Nút thắt chỉ dời từ luồng sang kho kết nối."
      },
      {
@@ -4430,10 +4430,10 @@
       "hoi": "Có cần tạo bể virtual thread để dùng lại không?",
       "dapAn": [
        "Chỉ khi ít việc",
-       "Không, mỗi việc tạo một cái mới",
-       "Cần, vì tạo luồng nào cũng tốn 1 MB"
+       "Cần, vì tạo luồng nào cũng tốn 1 MB",
+       "Không, mỗi việc tạo một cái mới"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Muốn giới hạn số việc cùng lúc thì dùng `Semaphore`."
      }
     ]
@@ -4564,11 +4564,11 @@
      {
       "hoi": "You enable virtual threads but the database pool has 10 connections. Is it faster?",
       "dapAn": [
-       "Much faster, as each virtual thread has its own link",
        "No, everyone still queues for 10 connections",
+       "Much faster, as each virtual thread has its own link",
        "Much slower"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "The bottleneck just moves from threads to the pool."
      },
      {
@@ -4585,10 +4585,10 @@
       "hoi": "Should you pool virtual threads for reuse?",
       "dapAn": [
        "Only with few tasks",
-       "No, create a new one per task",
-       "Yes, every thread costs 1 MB to create"
+       "Yes, every thread costs 1 MB to create",
+       "No, create a new one per task"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "To limit how many run at once, use a `Semaphore`."
      }
     ]
@@ -10972,21 +10972,21 @@
      {
       "hoi": "Tắt open-in-view xong gặp `LazyInitializationException`. Sửa ở đâu?",
       "dapAn": [
-       "Đổi hết quan hệ sang EAGER để luôn có sẵn dữ liệu",
        "Lấy đủ dữ liệu trong service, trả về DTO",
+       "Đổi hết quan hệ sang EAGER để luôn có sẵn dữ liệu",
        "Tăng cỡ kho kết nối"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Lỗi đó chỉ đúng chỗ truy vấn còn thiếu."
      },
      {
       "hoi": "Muốn lấy lượt đặt kèm phòng trong một câu?",
       "dapAn": [
        "Vòng lặp",
-       "`join fetch`",
-       "EAGER"
+       "EAGER",
+       "`join fetch`"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Quyết định ở từng truy vấn, không quyết định trên entity."
      }
     ]
@@ -11101,21 +11101,21 @@
      {
       "hoi": "You turn off open-in-view and get `LazyInitializationException`. Where is the fix?",
       "dapAn": [
-       "Make every relation EAGER so that the data is always there",
        "Load what you need in the service and return a DTO",
+       "Make every relation EAGER so that the data is always there",
        "Make the connection pool bigger"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "That error points at the query you forgot."
      },
      {
       "hoi": "You want bookings with their labs in one query?",
       "dapAn": [
        "A loop",
-       "`join fetch`",
-       "EAGER"
+       "EAGER",
+       "`join fetch`"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Decide per query, not on the entity."
      }
     ]
@@ -12245,11 +12245,11 @@
      {
       "hoi": "Lướt trang mà có dòng hiện hai lần, có dòng không thấy. Vì sao?",
       "dapAn": [
-       "Sắp xếp theo cột có nhiều giá trị trùng",
        "Trang quá nhỏ",
-       "Hai trang được lấy trong cùng một giao dịch"
+       "Hai trang được lấy trong cùng một giao dịch",
+       "Sắp xếp theo cột có nhiều giá trị trùng"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Thêm `id` vào cuối phần sắp xếp."
      },
      {
@@ -12265,11 +12265,11 @@
      {
       "hoi": "Cập nhật hàng loạt bằng `@Modifying` rồi đọc lại entity, thấy giá trị cũ. Vì sao?",
       "dapAn": [
-       "Câu lệnh đi vòng qua persistence context",
        "Chưa lưu",
+       "Câu lệnh đi vòng qua persistence context",
        "Lệnh sửa hàng loạt chỉ chạy khi ứng dụng tắt"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Xoá context rồi đọc lại."
      }
     ]
@@ -12352,11 +12352,11 @@
      {
       "hoi": "Paging shows one row twice and misses another. Why?",
       "dapAn": [
-       "The sort column has many equal values",
        "The page is too small",
-       "Both pages come from the same transaction"
+       "Both pages come from the same transaction",
+       "The sort column has many equal values"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Add `id` at the end of the sort."
      },
      {
@@ -12372,11 +12372,11 @@
      {
       "hoi": "A bulk `@Modifying` update, then you read the entity and see the old value. Why?",
       "dapAn": [
-       "The statement bypasses the persistence context",
        "It was not saved",
+       "The statement bypasses the persistence context",
        "A bulk update only runs when the application stops"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Clear the context and read again."
      }
     ]

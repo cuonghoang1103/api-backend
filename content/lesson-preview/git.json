@@ -425,6 +425,1785 @@
      }
     ]
    }
+  },
+  "git-1-1-ba-cai-cay": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`git status` liệt kê `a.txt` hai lần, một lần ở mục sẽ commit, một lần ở mục chưa. Không phải lỗi. Lúc này tệp đó đang có ba bản khác nhau.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai chữ cái, hai câu hỏi",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "--short",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "M"
+          },
+          {
+           "v": "xa",
+           "t": "M"
+          },
+          {
+           "v": "",
+           "t": " a.txt\n"
+          },
+          {
+           "v": "gv",
+           "t": "??"
+          },
+          {
+           "v": "",
+           "t": " b.txt"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "M",
+           "nghia": "Cột trái: bản nháp của commit khác commit gần nhất. Phần này sẽ được ghi lại."
+          },
+          {
+           "v": "xa",
+           "t": "M",
+           "nghia": "Cột phải: tệp trên đĩa khác bản nháp đó. Phần này sẽ bị bỏ lại."
+          },
+          {
+           "v": "gv",
+           "t": "??",
+           "nghia": "Git chưa từng được cho biết tệp này."
+          }
+         ]
+        },
+        {
+         "ten": "Bản đầy đủ",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "Changes to be committed:"
+          },
+          {
+           "v": "",
+           "t": "\n        modified:   a.txt\n"
+          },
+          {
+           "v": "xa",
+           "t": "Changes not staged for commit:"
+          },
+          {
+           "v": "",
+           "t": "\n        modified:   a.txt"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Changes to be committed",
+           "nghia": "Khác nhau giữa HEAD và index."
+          },
+          {
+           "v": "xa",
+           "t": "Changes not staged for commit",
+           "nghia": "Khác nhau giữa index và thư mục làm việc."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một dòng chữ đi qua ba nơi",
+     "gioiThieu": "Theo một thay đổi từ lúc gõ tới lúc được giữ lại.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "w",
+         "ten": "Thư mục làm việc",
+         "phu": "trên đĩa"
+        },
+        {
+         "id": "i",
+         "ten": "Index",
+         "phu": "bản nháp"
+        },
+        {
+         "id": "h",
+         "ten": "HEAD",
+         "phu": "đã commit",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "w",
+         "den": "w",
+         "nhan": "sửa",
+         "dong": "Bạn sửa một file trong trình soạn thảo. Git chưa biết gì."
+        },
+        {
+         "tu": "w",
+         "den": "i",
+         "nhan": "git add",
+         "ketQua": "duoc",
+         "dong": "Nội dung được chép vào index."
+        },
+        {
+         "tu": "w",
+         "den": "w",
+         "nhan": "sửa tiếp",
+         "dong": "MM a.txt"
+        },
+        {
+         "tu": "i",
+         "den": "h",
+         "nhan": "git commit",
+         "ketQua": "duoc",
+         "dong": "Index trở thành một ảnh chụp vĩnh viễn; HEAD dời tới nó."
+        }
+       ],
+       "trong": "Bấm Chạy để theo dòng chữ đó.",
+       "ketLuan": "Commit chụp bản nháp, không chụp đĩa. Lần sửa thứ hai vẫn nằm ngoài, cho tới khi bạn `git add` lần nữa."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn tạo tệp mới `b.txt` rồi chạy `git commit -a`. Tệp đó có trong commit không?",
+      "dapAn": [
+       "Không, `git commit` không nhận cờ `-a`",
+       "Không, `-a` chỉ lấy tệp đã được theo dõi",
+       "Có, `-a` nghĩa là lấy hết mọi thay đổi trong thư mục"
+      ],
+      "dung": 1,
+      "vi": "Tệp mới phải được `git add` ít nhất một lần."
+     },
+     {
+      "hoi": "Muốn xem đúng những gì commit sắp tới sẽ ghi lại. Lệnh nào?",
+      "dapAn": [
+       "`git diff`",
+       "`git status`",
+       "`git diff --staged`"
+      ],
+      "dung": 2,
+      "vi": "`git diff` trần thì ngược lại: nó hiện phần chưa đưa vào."
+     },
+     {
+      "hoi": "Bước `git add` ở giữa có ích gì?",
+      "dapAn": [
+       "Nó cho bạn chia việc thành nhiều commit gọn",
+       "Nó chép dự phòng tệp lên máy chủ",
+       "Nó kiểm tra lỗi cú pháp của tệp trước khi commit"
+      ],
+      "dung": 0,
+      "vi": "Sau này cần bỏ riêng bản sửa lỗi thì bỏ được, phần đổi tên vẫn còn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`git status` lists `a.txt` twice, once under what will be committed and once under what will not. It is not a bug. Right now that file exists in three versions.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two letters, two questions",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "--short",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "M"
+          },
+          {
+           "v": "xa",
+           "t": "M"
+          },
+          {
+           "v": "",
+           "t": " a.txt\n"
+          },
+          {
+           "v": "gv",
+           "t": "??"
+          },
+          {
+           "v": "",
+           "t": " b.txt"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "M",
+           "nghia": "Left column: the draft of your next commit differs from the last commit. This part will be recorded."
+          },
+          {
+           "v": "xa",
+           "t": "M",
+           "nghia": "Right column: the file on disk differs from that draft. This part will be left behind."
+          },
+          {
+           "v": "gv",
+           "t": "??",
+           "nghia": "Git has never been told about this file."
+          }
+         ]
+        },
+        {
+         "ten": "The long form",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "Changes to be committed:"
+          },
+          {
+           "v": "",
+           "t": "\n        modified:   a.txt\n"
+          },
+          {
+           "v": "xa",
+           "t": "Changes not staged for commit:"
+          },
+          {
+           "v": "",
+           "t": "\n        modified:   a.txt"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "Changes to be committed",
+           "nghia": "The difference between HEAD and the index."
+          },
+          {
+           "v": "xa",
+           "t": "Changes not staged for commit",
+           "nghia": "The difference between the index and the working directory."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "One line travels through three places",
+     "gioiThieu": "Follow one change from the keyboard to the point where it is kept.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "w",
+         "ten": "Working folder",
+         "phu": "on disk"
+        },
+        {
+         "id": "i",
+         "ten": "Index",
+         "phu": "the draft"
+        },
+        {
+         "id": "h",
+         "ten": "HEAD",
+         "phu": "committed",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "w",
+         "den": "w",
+         "nhan": "edit",
+         "dong": "You change a file in your editor. Git knows nothing yet."
+        },
+        {
+         "tu": "w",
+         "den": "i",
+         "nhan": "git add",
+         "ketQua": "duoc",
+         "dong": "Content is copied into the index."
+        },
+        {
+         "tu": "w",
+         "den": "w",
+         "nhan": "edit again",
+         "dong": "MM a.txt"
+        },
+        {
+         "tu": "i",
+         "den": "h",
+         "nhan": "git commit",
+         "ketQua": "duoc",
+         "dong": "The index becomes a permanent snapshot; HEAD moves to it."
+        }
+       ],
+       "trong": "Press Run to follow the line.",
+       "ketLuan": "A commit records the draft and not the disk. Your second edit stays outside until you `git add` again."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You create a new file `b.txt` and run `git commit -a`. Is it in the commit?",
+      "dapAn": [
+       "No, `git commit` has no `-a` flag",
+       "No, `-a` only takes tracked files",
+       "Yes, `-a` takes every change there is"
+      ],
+      "dung": 1,
+      "vi": "A new file needs `git add` at least once."
+     },
+     {
+      "hoi": "You want to see exactly what the next commit will record. Which command?",
+      "dapAn": [
+       "`git diff`",
+       "`git status`",
+       "`git diff --staged`"
+      ],
+      "dung": 2,
+      "vi": "Plain `git diff` shows the opposite: what has not been added yet."
+     },
+     {
+      "hoi": "What is the `git add` step in the middle good for?",
+      "dapAn": [
+       "It lets you split an afternoon into tidy commits",
+       "It backs your files up to the server",
+       "It checks the files for syntax errors before a commit"
+      ],
+      "dung": 0,
+      "vi": "Later you can undo the bug fix alone and keep the rename."
+     }
+    ]
+   }
+  },
+  "git-1-2-commit-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn chỉ sửa một chữ trong lời nhắn commit, không đụng tới dòng mã nào. Mã băm đổi hẳn, và nếu commit đó đã đẩy lên thì đồng nghiệp gặp rắc rối. Vì sao?",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Mở một commit ra xem",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "cat-file",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "tree"
+          },
+          {
+           "v": "",
+           "t": " 35851ad2cd574d3202c81cf9d9f6a2724be2498d\n"
+          },
+          {
+           "v": "gv",
+           "t": "parent"
+          },
+          {
+           "v": "",
+           "t": " 4196002e673c428eedaefcdc60e0ca1525f9ce7e\n"
+          },
+          {
+           "v": "ok",
+           "t": "author"
+          },
+          {
+           "v": "",
+           "t": " Nguyen Van An <an@example.com> 1755820800 +0700\ncommitter Nguyen Van An <an@example.com> 1755820800 +0700\n\n"
+          },
+          {
+           "v": "tu",
+           "t": "commit number 10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "tree",
+           "nghia": "Toàn bộ cây thư mục lúc đó. Commit là ảnh chụp, không phải danh sách dòng đã sửa."
+          },
+          {
+           "v": "gv",
+           "t": "parent",
+           "nghia": "Commit đứng trước, gọi bằng mã băm."
+          },
+          {
+           "v": "ok",
+           "t": "author",
+           "nghia": "Ai viết. Người commit có thể là người khác, chẳng hạn sau khi rebase."
+          },
+          {
+           "v": "tu",
+           "t": "commit number 10",
+           "nghia": "Lời nhắn cũng nằm trong này, nên sửa nó là ra một commit khác."
+          }
+         ]
+        },
+        {
+         "ten": "Mã băm",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "ce013625030ba8dba906f756967f9e9ca394464a"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "ce013625030ba8dba906f756967f9e9ca394464a",
+           "nghia": "Mã của đúng chữ \"hello\" kèm một dấu xuống dòng. Máy nào cũng ra số này, vì nó tính từ nội dung. Kho mới mặc định dùng SHA-1; kho tạo với SHA-256 thì ra số khác."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chỉ vào một commit",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git show HEAD~1",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Lùi một đời, theo cha thứ nhất. `HEAD~3` là lùi ba đời."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git show HEAD^2",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Cha thứ hai, chỉ commit hợp nhất mới có. Ở commit thường thì Git báo lỗi."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Hai commit có cây thư mục giống hệt nhau, chỉ khác cha. Mã băm của chúng thế nào?",
+      "dapAn": [
+       "Giống nhau, vì nội dung tệp giống nhau",
+       "Khác nhau, vì cha cũng nằm trong commit",
+       "Khác nhau, nhưng chỉ ở vài ký tự cuối cùng"
+      ],
+      "dung": 1,
+      "vi": "Mã băm tính trên cả commit. Đổi bất cứ phần nào cũng ra mã khác hẳn."
+     },
+     {
+      "hoi": "`HEAD~2` và `HEAD^2` khác nhau chỗ nào?",
+      "dapAn": [
+       "Một cái tính từ đầu dự án, một cái tính từ cuối",
+       "Không khác gì, hai cách viết cho cùng một commit",
+       "Một cái là ông nội, một cái là cha thứ hai"
+      ],
+      "dung": 2,
+      "vi": "Dấu `~` đi lùi theo đời, dấu `^` chọn cha nào."
+     },
+     {
+      "hoi": "Bạn sửa một tệp trong một dự án lớn rồi commit. Git lưu gì cho những tệp không đổi?",
+      "dapAn": [
+       "Trỏ lại đúng nội dung đã có",
+       "Không ghi gì, commit chỉ biết tệp vừa sửa",
+       "Chép lại tất cả vào commit mới"
+      ],
+      "dung": 0,
+      "vi": "Cây thư mục mới vẫn gọi tên đủ mọi tệp, nên mở commit nào ra cũng thấy cả dự án."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You fix one word in a commit message and touch no code. The hash changes completely, and if that commit was already pushed, your teammates are in trouble. Why?",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Open up a commit",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "cat-file",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "tree"
+          },
+          {
+           "v": "",
+           "t": " 35851ad2cd574d3202c81cf9d9f6a2724be2498d\n"
+          },
+          {
+           "v": "gv",
+           "t": "parent"
+          },
+          {
+           "v": "",
+           "t": " 4196002e673c428eedaefcdc60e0ca1525f9ce7e\n"
+          },
+          {
+           "v": "ok",
+           "t": "author"
+          },
+          {
+           "v": "",
+           "t": " Nguyen Van An <an@example.com> 1755820800 +0700\ncommitter Nguyen Van An <an@example.com> 1755820800 +0700\n\n"
+          },
+          {
+           "v": "tu",
+           "t": "commit number 10"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "tree",
+           "nghia": "The whole folder tree at that moment. A commit is a snapshot and not a list of edits."
+          },
+          {
+           "v": "gv",
+           "t": "parent",
+           "nghia": "The commit before it, named by its hash."
+          },
+          {
+           "v": "ok",
+           "t": "author",
+           "nghia": "Who wrote it. The committer can be somebody else, after a rebase for example."
+          },
+          {
+           "v": "tu",
+           "t": "commit number 10",
+           "nghia": "The message is in here too, so changing it makes a different commit."
+          }
+         ]
+        },
+        {
+         "ten": "The hash",
+         "mau": [
+          {
+           "v": "ok",
+           "t": "ce013625030ba8dba906f756967f9e9ca394464a"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "ce013625030ba8dba906f756967f9e9ca394464a",
+           "nghia": "The hash of the word \"hello\" plus a line break. Every machine gets the same one, because it comes from the content. New repositories use SHA-1 by default, and one created with SHA-256 gives a different value."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Pointing at a commit",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git show HEAD~1",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "One generation back, along the first parent. `HEAD~3` goes back three."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git show HEAD^2",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "The second parent, which only a merge commit has. On an ordinary commit Git reports an error."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Two commits have identical folder trees and differ only in their parent. What about their hashes?",
+      "dapAn": [
+       "The same, because the files are the same",
+       "Different, because the parent is part of it",
+       "Different, but only in the last few characters"
+      ],
+      "dung": 1,
+      "vi": "The hash covers the whole commit. Change any part of it and you get a completely different one."
+     },
+     {
+      "hoi": "How do `HEAD~2` and `HEAD^2` differ?",
+      "dapAn": [
+       "One counts from the start of the project, one from the end",
+       "They do not, they are two spellings of one commit",
+       "One is the grandparent, one the second parent"
+      ],
+      "dung": 2,
+      "vi": "`~` walks back through generations, `^` picks a parent."
+     },
+     {
+      "hoi": "You change one file in a large project and commit. What does Git store for the files that did not change?",
+      "dapAn": [
+       "It points to the content it already has",
+       "Nothing, the commit only knows the changed file",
+       "It copies them all into the new commit"
+      ],
+      "dung": 0,
+      "vi": "The new tree still names every file, so any commit gives you the full project."
+     }
+    ]
+   }
+  },
+  "git-1-3-vong-lap-hang-ngay": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn sửa một lỗi bảo mật, tiện tay đổi tên một biến. Gộp cả hai vào một commit thì sau này không gỡ riêng được. Git cho bạn chọn từng đoạn trong cùng một tệp.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc một đoạn khác biệt",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "git diff",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "@@ -12,7 +12,7 @@"
+          },
+          {
+           "v": "",
+           "t": " async function login(email, password) {\n   const user = await findUser(email);\n   if (!user) return null;\n"
+          },
+          {
+           "v": "xa",
+           "t": "-  if (user.password === password)"
+          },
+          {
+           "v": "",
+           "t": " {\n"
+          },
+          {
+           "v": "ok",
+           "t": "+  if (await bcrypt.compare(password, user.passwordHash))"
+          },
+          {
+           "v": "",
+           "t": " {"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@@ -12,7 +12,7 @@",
+           "nghia": "Cả bản cũ lẫn bản mới đều hiện 7 dòng, bắt đầu từ dòng 12."
+          },
+          {
+           "v": "xa",
+           "t": "-",
+           "nghia": "Dòng bị bỏ."
+          },
+          {
+           "v": "ok",
+           "t": "+",
+           "nghia": "Dòng thêm vào. Sửa một dòng luôn hiện thành một cặp bỏ và thêm."
+          }
+         ]
+        },
+        {
+         "ten": "git add -p",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "(1/2)"
+          },
+          {
+           "v": "",
+           "t": " Stage this hunk ["
+          },
+          {
+           "v": "ok",
+           "t": "y"
+          },
+          {
+           "v": "",
+           "t": ","
+          },
+          {
+           "v": "ok",
+           "t": "n"
+          },
+          {
+           "v": "",
+           "t": ",q,a,d,j,J,g,/,"
+          },
+          {
+           "v": "ca",
+           "t": "s"
+          },
+          {
+           "v": "",
+           "t": ",e,?]?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "(1/2)",
+           "nghia": "Đoạn thứ nhất trong hai đoạn của tệp này."
+          },
+          {
+           "v": "ok",
+           "t": "y",
+           "nghia": "Lấy đoạn này vào commit. Gõ `n` là để nó lại."
+          },
+          {
+           "v": "ca",
+           "t": "s",
+           "nghia": "Chẻ nhỏ hơn nữa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba câu hỏi, ba lệnh",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git diff",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Tôi đã sửa gì mà chưa đưa vào?"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git diff --staged",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Commit sắp tới sẽ có đúng những gì? Nên xem lệnh này trước mỗi lần commit."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git diff HEAD",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "Tổng cộng, từ commit gần nhất tới giờ tôi đã đổi gì?"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn `git add` hết rồi gõ `git diff` và không thấy gì. Vì sao?",
+      "dapAn": [
+       "Các thay đổi đó đã bị mất",
+       "Git đã tự commit các thay đổi đó cho bạn rồi",
+       "`git diff` chỉ hiện phần chưa đưa vào"
+      ],
+      "dung": 2,
+      "vi": "Thêm `--staged` là thấy lại đủ."
+     },
+     {
+      "hoi": "`git restore src/auth.js` làm gì với những dòng bạn vừa gõ mà chưa `git add`?",
+      "dapAn": [
+       "Xoá luôn, Git không giữ bản nào",
+       "Đưa chúng ra khỏi commit sắp tới, tệp vẫn giữ nguyên",
+       "Cất tạm vào stash để lấy lại sau"
+      ],
+      "dung": 0,
+      "vi": "Chỉ muốn đưa chúng ra khỏi commit sắp tới thì thêm `--staged`. Lỡ xoá rồi thì may ra trình soạn thảo còn nhớ."
+     },
+     {
+      "hoi": "Bạn đứng trong thư mục `src/` và gõ `git add .`. Tệp mới ở thư mục gốc có được đưa vào không?",
+      "dapAn": [
+       "Không, `git add .` bỏ qua mọi tệp mới",
+       "Không, chỉ từ thư mục đang đứng trở xuống",
+       "Có, lệnh này lấy mọi tệp mới trong cả kho"
+      ],
+      "dung": 1,
+      "vi": "Muốn lấy cả kho thì dùng `git add -A`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You fix a security bug and rename a variable while you are there. Put both in one commit and nobody can undo just one later. Git lets you choose piece by piece, even inside a single file.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading a diff",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "git diff",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "@@ -12,7 +12,7 @@"
+          },
+          {
+           "v": "",
+           "t": " async function login(email, password) {\n   const user = await findUser(email);\n   if (!user) return null;\n"
+          },
+          {
+           "v": "xa",
+           "t": "-  if (user.password === password)"
+          },
+          {
+           "v": "",
+           "t": " {\n"
+          },
+          {
+           "v": "ok",
+           "t": "+  if (await bcrypt.compare(password, user.passwordHash))"
+          },
+          {
+           "v": "",
+           "t": " {"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "@@ -12,7 +12,7 @@",
+           "nghia": "Both the old and the new side show 7 lines, starting at line 12."
+          },
+          {
+           "v": "xa",
+           "t": "-",
+           "nghia": "A line taken out."
+          },
+          {
+           "v": "ok",
+           "t": "+",
+           "nghia": "A line put in. An edited line always shows up as one of each."
+          }
+         ]
+        },
+        {
+         "ten": "git add -p",
+         "mau": [
+          {
+           "v": "gv",
+           "t": "(1/2)"
+          },
+          {
+           "v": "",
+           "t": " Stage this hunk ["
+          },
+          {
+           "v": "ok",
+           "t": "y"
+          },
+          {
+           "v": "",
+           "t": ","
+          },
+          {
+           "v": "ok",
+           "t": "n"
+          },
+          {
+           "v": "",
+           "t": ",q,a,d,j,J,g,/,"
+          },
+          {
+           "v": "ca",
+           "t": "s"
+          },
+          {
+           "v": "",
+           "t": ",e,?]?"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "(1/2)",
+           "nghia": "The first of two pieces in this file."
+          },
+          {
+           "v": "ok",
+           "t": "y",
+           "nghia": "Take this piece into the commit. Type `n` to leave it out."
+          },
+          {
+           "v": "ca",
+           "t": "s",
+           "nghia": "Split it into smaller ones."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three questions, three commands",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git diff",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "What have I changed and not added yet?"
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git diff --staged",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "What exactly will the next commit hold? Worth a look before every commit."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git diff HEAD",
+       "ketQua": [],
+       "tinh": true,
+       "giaiThich": "All in all, what is different since the last commit?"
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You `git add` everything, type `git diff`, and see nothing. Why?",
+      "dapAn": [
+       "The changes have been lost",
+       "Git has already committed those changes for you",
+       "`git diff` only shows what is not added yet"
+      ],
+      "dung": 2,
+      "vi": "Add `--staged` and they are all there."
+     },
+     {
+      "hoi": "What does `git restore src/auth.js` do to lines you typed and never added?",
+      "dapAn": [
+       "Deletes them, and Git keeps no copy",
+       "Takes them out of the next commit and leaves the file alone",
+       "Puts them in the stash for later"
+      ],
+      "dung": 0,
+      "vi": "To take them out of the next commit only, add `--staged`. If they are gone, your editor may still remember the text."
+     },
+     {
+      "hoi": "You are in the `src/` folder and type `git add .`. Is a new file in the project root added?",
+      "dapAn": [
+       "No, `git add .` skips every new file",
+       "No, only from the current folder down",
+       "Yes, the command covers the whole repository"
+      ],
+      "dung": 1,
+      "vi": "For the whole repository, use `git add -A`."
+     }
+    ]
+   }
+  },
+  "git-3-1-nhanh-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Dự án có hàng nghìn tệp, tạo một nhánh mới mất chưa tới một phần nghìn giây. Vì không tệp nào được chép cả: Git chỉ ghi lại một mã băm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai tệp nhỏ xíu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "refs/heads",
+         "mau": [
+          {
+           "v": "",
+           "t": "cat .git/refs/heads/feature/login\n"
+          },
+          {
+           "v": "gv",
+           "t": "3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "3f8a1c9…",
+           "nghia": "Toàn bộ nội dung của một nhánh: tên một commit. Sau khi Git dọn kho, dòng này có thể nằm trong `.git/packed-refs`, và nhánh vẫn chạy như cũ."
+          }
+         ]
+        },
+        {
+         "ten": "HEAD",
+         "mau": [
+          {
+           "v": "",
+           "t": "cat .git/HEAD\nref: "
+          },
+          {
+           "v": "ok",
+           "t": "refs/heads/main"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "refs/heads/main",
+           "nghia": "Bạn đang đứng trên nhánh này. Commit mới sẽ dời đúng nó."
+          }
+         ]
+        },
+        {
+         "ten": "Lìa cành",
+         "mau": [
+          {
+           "v": "",
+           "t": "git switch --detach HEAD~3\ncat .git/HEAD\n"
+          },
+          {
+           "v": "xa",
+           "t": "3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3f8a1c9…",
+           "nghia": "HEAD giữ thẳng một commit, không qua nhánh nào. Xem thì vô hại, commit ở đây thì phải đặt cho nó một nhánh."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Một commit mới dời cái gì",
+     "gioiThieu": "Bạn đang đứng trên `main`.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "Bạn",
+         "phu": "git commit"
+        },
+        {
+         "id": "h",
+         "ten": "HEAD",
+         "phu": "main"
+        },
+        {
+         "id": "m",
+         "ten": "main",
+         "phu": "con trỏ"
+        },
+        {
+         "id": "l",
+         "ten": "Nhánh khác",
+         "phu": "login"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "h",
+         "nhan": "đang ở đâu?",
+         "dong": "ref: refs/heads/main"
+        },
+        {
+         "tu": "h",
+         "den": "m",
+         "nhan": "dời nhánh này",
+         "ketQua": "duoc",
+         "dong": "File nhánh được ghi lại"
+        },
+        {
+         "tu": "m",
+         "den": "l",
+         "nhan": "để yên",
+         "dong": "Các nhánh khác không bị đụng tới."
+        }
+       ],
+       "trong": "Bấm Chạy để commit.",
+       "ketLuan": "\"Đứng trên một nhánh\" chỉ có nghĩa là: commit tới sẽ dời nhánh đó."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Tạo, chuyển, xoá",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git switch -c feature/login",
+       "ketQua": [
+        [
+         "Switched to a new branch 'feature/login'"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Tạo và bước sang luôn. Trên mạng hay thấy `git checkout -b feature/login`, cùng một việc."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git branch -d thu/nhanh",
+       "ketQua": [
+        [
+         "error: the branch 'thu/nhanh' is not fully merged"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "nhan": "Còn việc chưa gộp",
+       "giaiThich": "Git từ chối, vì nhánh còn commit chưa có ở nơi nó so: nhánh trên máy chủ mà nó theo dõi, không có thì chỗ bạn đang đứng. Gõ `-D` là bạn chấp nhận bỏ chúng."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Bạn đang ở `feature/login`, tạo một commit. `main` thay đổi thế nào?",
+      "dapAn": [
+       "Có thêm một commit hợp nhất",
+       "Không đổi gì",
+       "Tiến lên theo, vì nó là nhánh chính"
+      ],
+      "dung": 1,
+      "vi": "Commit chỉ dời nhánh mà HEAD đang gọi tên."
+     },
+     {
+      "hoi": "Bạn lỡ commit hai lần lúc HEAD lìa cành. Làm gì trước khi chuyển đi?",
+      "dapAn": [
+       "Chạy `git switch -c` kèm một cái tên",
+       "Xoá thư mục rồi clone lại",
+       "Chạy `git switch main` ngay để thoát ra"
+      ],
+      "dung": 0,
+      "vi": "Nhánh mới trỏ vào chúng, nên chúng không bị bỏ quên. Lỡ đi rồi thì `git reflog` còn nhớ, mặc định 30 ngày."
+     },
+     {
+      "hoi": "Vì sao kho có nhánh `feature` thì không tạo được `feature/login`?",
+      "dapAn": [
+       "Hai nhánh không được bắt đầu bằng cùng một chữ",
+       "Tên nhánh không được có dấu gạch chéo",
+       "`feature` không thể vừa là tệp vừa là thư mục"
+      ],
+      "dung": 2,
+      "vi": "Tên nhánh được lưu như một đường dẫn trong `refs/heads/`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A project with thousands of files, and a new branch takes under a millisecond. Nothing was copied. Git just wrote down one hash.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two tiny files",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "refs/heads",
+         "mau": [
+          {
+           "v": "",
+           "t": "cat .git/refs/heads/feature/login\n"
+          },
+          {
+           "v": "gv",
+           "t": "3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "3f8a1c9…",
+           "nghia": "All there is to a branch: the name of one commit. After Git tidies the repository, this line may sit in `.git/packed-refs`, and the branch works just the same."
+          }
+         ]
+        },
+        {
+         "ten": "HEAD",
+         "mau": [
+          {
+           "v": "",
+           "t": "cat .git/HEAD\nref: "
+          },
+          {
+           "v": "ok",
+           "t": "refs/heads/main"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "refs/heads/main",
+           "nghia": "The branch you are on. A new commit moves this one and no other."
+          }
+         ]
+        },
+        {
+         "ten": "Detached",
+         "mau": [
+          {
+           "v": "",
+           "t": "git switch --detach HEAD~3\ncat .git/HEAD\n"
+          },
+          {
+           "v": "xa",
+           "t": "3f8a1c9d2e5b7a4c6f8e0a2b4d6c8e0f2a4b6c8d"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "3f8a1c9…",
+           "nghia": "HEAD names a commit directly, with no branch in between. Fine for looking around. If you commit here, give it a branch."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "What a new commit moves",
+     "gioiThieu": "You are on `main`.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "b",
+         "ten": "You",
+         "phu": "git commit"
+        },
+        {
+         "id": "h",
+         "ten": "HEAD",
+         "phu": "main"
+        },
+        {
+         "id": "m",
+         "ten": "main",
+         "phu": "a pointer"
+        },
+        {
+         "id": "l",
+         "ten": "Other",
+         "phu": "login"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "b",
+         "den": "h",
+         "nhan": "where am I?",
+         "dong": "ref: refs/heads/main"
+        },
+        {
+         "tu": "h",
+         "den": "m",
+         "nhan": "move this one",
+         "ketQua": "duoc",
+         "dong": "The branch file is rewritten"
+        },
+        {
+         "tu": "m",
+         "den": "l",
+         "nhan": "left alone",
+         "dong": "Other branches are untouched."
+        }
+       ],
+       "trong": "Press Run to commit.",
+       "ketLuan": "\"Being on a branch\" means just this: the next commit moves it."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Create, switch, delete",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "git switch -c feature/login",
+       "ketQua": [
+        [
+         "Switched to a new branch 'feature/login'"
+        ]
+       ],
+       "tinh": true,
+       "giaiThich": "Create it and step onto it. Older guides write `git checkout -b feature/login`, which does the same."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "git branch -d thu/nhanh",
+       "ketQua": [
+        [
+         "error: the branch 'thu/nhanh' is not fully merged"
+        ]
+       ],
+       "tinh": true,
+       "sac": "hong",
+       "nhan": "Work not merged yet",
+       "giaiThich": "Git refuses because some commits are missing from where it looks: the server branch this one tracks, or, without one, where you are now. `-D` says you accept losing them."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "You are on `feature/login` and make a commit. What happens to `main`?",
+      "dapAn": [
+       "It gains a merge commit",
+       "Nothing at all",
+       "It moves along, since it is the main branch"
+      ],
+      "dung": 1,
+      "vi": "A commit only moves the branch that HEAD names."
+     },
+     {
+      "hoi": "You made two commits with a detached HEAD. What do you do before leaving?",
+      "dapAn": [
+       "Run `git switch -c` with a name",
+       "Delete the folder and clone again",
+       "Run `git switch main` at once to get out"
+      ],
+      "dung": 0,
+      "vi": "The new branch points at them, so they are not left behind. Already gone? `git reflog` remembers them, 30 days by default."
+     },
+     {
+      "hoi": "Why can a repository with a branch called `feature` not have `feature/login`?",
+      "dapAn": [
+       "Two branches cannot begin with the same word",
+       "Branch names cannot contain a slash",
+       "`feature` cannot be a file and a folder at once"
+      ],
+      "dung": 2,
+      "vi": "Branch names are stored like paths under `refs/heads/`."
+     }
+    ]
+   }
+  },
+  "git-5-1-remote-fetch-pull": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`git status` bảo bạn đã cập nhật, trong khi An vừa đẩy commit mới lên năm phút trước. Git không nói dối. Nó chỉ chưa hỏi máy chủ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Git biết gì về máy chủ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "fetch",
+         "mau": [
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "gv",
+           "t": "7b3e9d1..5f7a9c2"
+          },
+          {
+           "v": "",
+           "t": "  main       -> "
+          },
+          {
+           "v": "ok",
+           "t": "origin/main"
+          },
+          {
+           "v": "",
+           "t": "\n * "
+          },
+          {
+           "v": "ca",
+           "t": "[new branch]"
+          },
+          {
+           "v": "",
+           "t": "      feature/feed -> origin/feature/feed"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7b3e9d1..5f7a9c2",
+           "nghia": "Trên máy chủ, main đã đi từ commit này tới commit kia."
+          },
+          {
+           "v": "ok",
+           "t": "origin/main",
+           "nghia": "Bản ghi trên máy bạn, giờ mới được cập nhật. Nhánh main của bạn chưa đổi gì."
+          },
+          {
+           "v": "ca",
+           "t": "[new branch]",
+           "nghia": "Có người vừa đẩy một nhánh mới."
+          }
+         ]
+        },
+        {
+         "ten": "Lệch nhau",
+         "mau": [
+          {
+           "v": "",
+           "t": "Your branch and 'origin/main' have diverged,\nand have "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " and "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " different commits each, respectively."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2",
+           "nghia": "Commit bạn có mà máy chủ chưa có."
+          },
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "Commit máy chủ có mà bạn chưa có. Phải gộp lại thì mới đẩy lên được."
+          }
+         ]
+        },
+        {
+         "ten": "Pull trần",
+         "mau": [
+          {
+           "v": "",
+           "t": "hint: You have divergent branches and need to specify how to reconcile them.\n"
+          },
+          {
+           "v": "xa",
+           "t": "fatal:"
+          },
+          {
+           "v": "",
+           "t": " Need to specify how to reconcile divergent branches."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "fatal",
+           "nghia": "Hai bên cùng có commit mới và bạn chưa chọn cách gộp, nên Git dừng lại hỏi. Git đời cũ thì âm thầm tạo commit hợp nhất."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hỏi trước, gộp sau",
+     "gioiThieu": "`git pull` là hai bước này đi liền nhau.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "s",
+         "ten": "Máy chủ",
+         "phu": "main"
+        },
+        {
+         "id": "o",
+         "ten": "origin/main",
+         "phu": "bản ghi"
+        },
+        {
+         "id": "m",
+         "ten": "main",
+         "phu": "của bạn",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "s",
+         "den": "o",
+         "nhan": "git fetch",
+         "ketQua": "duoc",
+         "dong": "Tải về và dời origin/main. An toàn."
+        },
+        {
+         "tu": "o",
+         "den": "m",
+         "nhan": "xem thử",
+         "dong": "git log --oneline main..origin/main"
+        },
+        {
+         "tu": "o",
+         "den": "m",
+         "nhan": "git merge",
+         "dong": "git merge origin/main"
+        }
+       ],
+       "trong": "Bấm Chạy để đi từng bước.",
+       "ketLuan": "Xung đột chỉ có thể xảy ra ở bước cuối. Dừng lại sau `git fetch` là bạn được xem trước."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`git log origin/main` trên máy bạn cho thấy gì?",
+      "dapAn": [
+       "Máy chủ ở lần cuối bạn nói chuyện với nó",
+       "Đúng những gì đang có trên máy chủ lúc này",
+       "Những commit bạn chưa đẩy lên"
+      ],
+      "dung": 0,
+      "vi": "Lệnh này không ra mạng. Chạy `git fetch` trước đã."
+     },
+     {
+      "hoi": "Bạn đang sửa dở vài tệp. Chạy `git fetch` lúc này có sao không?",
+      "dapAn": [
+       "Không nên, nó có thể ghi đè lên tệp đang sửa",
+       "Chỉ được nếu đã commit hết",
+       "Không sao, nó không đụng tới tệp của bạn"
+      ],
+      "dung": 2,
+      "vi": "Phần gộp mới đụng tới tệp, và `git fetch` không gộp."
+     },
+     {
+      "hoi": "Đặt `pull.ff only`, hai bên cùng có commit mới. `git pull` làm gì?",
+      "dapAn": [
+       "Bỏ commit của bạn và lấy bản máy chủ",
+       "Dừng lại để bạn tự chọn cách gộp",
+       "Tạo một commit hợp nhất"
+      ],
+      "dung": 1,
+      "vi": "Khi đó bạn gõ `--rebase` hoặc `--no-rebase`, một cách có chủ ý."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`git status` says you are up to date, while An pushed new commits five minutes ago. Git is not lying. It just has not asked the server.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "What Git knows about the server",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "fetch",
+         "mau": [
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "gv",
+           "t": "7b3e9d1..5f7a9c2"
+          },
+          {
+           "v": "",
+           "t": "  main       -> "
+          },
+          {
+           "v": "ok",
+           "t": "origin/main"
+          },
+          {
+           "v": "",
+           "t": "\n * "
+          },
+          {
+           "v": "ca",
+           "t": "[new branch]"
+          },
+          {
+           "v": "",
+           "t": "      feature/feed -> origin/feature/feed"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "7b3e9d1..5f7a9c2",
+           "nghia": "On the server, main went from this commit to that one."
+          },
+          {
+           "v": "ok",
+           "t": "origin/main",
+           "nghia": "Your local note about it, updated only now. Your own main has not moved."
+          },
+          {
+           "v": "ca",
+           "t": "[new branch]",
+           "nghia": "Somebody pushed a new branch."
+          }
+         ]
+        },
+        {
+         "ten": "Diverged",
+         "mau": [
+          {
+           "v": "",
+           "t": "Your branch and 'origin/main' have diverged,\nand have "
+          },
+          {
+           "v": "ok",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": " and "
+          },
+          {
+           "v": "xa",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": " different commits each, respectively."
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "2",
+           "nghia": "Commits you have and the server does not."
+          },
+          {
+           "v": "xa",
+           "t": "3",
+           "nghia": "Commits the server has and you do not. Bring them together before you can push."
+          }
+         ]
+        },
+        {
+         "ten": "Plain pull",
+         "mau": [
+          {
+           "v": "",
+           "t": "hint: You have divergent branches and need to specify how to reconcile them.\n"
+          },
+          {
+           "v": "xa",
+           "t": "fatal:"
+          },
+          {
+           "v": "",
+           "t": " Need to specify how to reconcile divergent branches."
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "fatal",
+           "nghia": "Both sides have new commits and you have not said how to combine them, so Git stops and asks. Older versions quietly made a merge commit."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Ask first, combine after",
+     "gioiThieu": "`git pull` is these two steps in one go.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "s",
+         "ten": "Server",
+         "phu": "main"
+        },
+        {
+         "id": "o",
+         "ten": "origin/main",
+         "phu": "your note"
+        },
+        {
+         "id": "m",
+         "ten": "main",
+         "phu": "yours",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "s",
+         "den": "o",
+         "nhan": "git fetch",
+         "ketQua": "duoc",
+         "dong": "Download and move origin/main. Safe."
+        },
+        {
+         "tu": "o",
+         "den": "m",
+         "nhan": "look first",
+         "dong": "git log --oneline main..origin/main"
+        },
+        {
+         "tu": "o",
+         "den": "m",
+         "nhan": "git merge",
+         "dong": "git merge origin/main"
+        }
+       ],
+       "trong": "Press Run to take it step by step.",
+       "ketLuan": "A conflict can only happen in the last step. Stop after `git fetch` and you get to look first."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What does `git log origin/main` show on your machine?",
+      "dapAn": [
+       "The server as of the last time you talked to it",
+       "Exactly what is on the server at this moment",
+       "The commits you have not pushed"
+      ],
+      "dung": 0,
+      "vi": "The command never touches the network. Run `git fetch` first."
+     },
+     {
+      "hoi": "You are halfway through editing some files. Is it safe to run `git fetch`?",
+      "dapAn": [
+       "Better not, it may overwrite the files you are editing",
+       "Only once everything is committed",
+       "Yes, it does not touch your files"
+      ],
+      "dung": 2,
+      "vi": "Combining is what touches files, and `git fetch` does not combine."
+     },
+     {
+      "hoi": "You set `pull.ff only`, and both sides have new commits. What does `git pull` do?",
+      "dapAn": [
+       "It drops your commits and takes the server's",
+       "It stops and leaves the choice to you",
+       "It creates a merge commit"
+      ],
+      "dung": 1,
+      "vi": "You then type `--rebase` or `--no-rebase`, on purpose."
+     }
+    ]
+   }
   }
  }
 }

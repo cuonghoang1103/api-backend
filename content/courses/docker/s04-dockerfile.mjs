@@ -220,6 +220,7 @@ node_modules
 .git
 .env
 .env.*
+.next
 dist
 build
 coverage
@@ -240,9 +241,9 @@ docker build -t demo:1.0 . 2&gt;&amp;1 | grep -E 'transferring context|FINISHED'
   <div class="kv"><span class="k">Security</span><span class="v">Excluding <code>.env</code> and <code>.git</code> means a careless <code>COPY . .</code> cannot bake your credentials or your entire commit history into a published image. This is the reason <code>.dockerignore</code> is not optional.</span></div>
   <div class="kv"><span class="k">Cache stability</span><span class="v">Files in the context that change constantly — logs, editor state, build output — invalidate the <code>COPY</code> layer even when your source did not change. Excluding them keeps the cache warm (Chapter 5).</span></div>
   <div class="kv"><span class="k">Correctness</span><span class="v">A host <code>node_modules</code> built on macOS contains macOS-native binaries. If it leaked into a Linux image, you would get the <code>sharp</code> error from Lesson 0.1 — inside the container this time.</span></div>
-  <div class="kv"><span class="k">Syntax</span><span class="v">Same pattern rules as <code>.gitignore</code>, with one addition: <code>!pattern</code> re-includes something excluded by an earlier line, so <code>*</code> then <code>!src</code> is a valid allow-list strategy.</span></div>
+  <div class="kv"><span class="k">Syntax</span><span class="v">Looks like <code>.gitignore</code>, with one difference that bites: a pattern is matched from the root of the context. <code>node_modules</code> or <code>.env</code> excludes only the one at the root. In a repository with sub-projects write <code>**/node_modules</code> and <code>**/.env</code>. <code>!pattern</code> re-includes something excluded by an earlier line, so <code>*</code> then <code>!src</code> is a valid allow-list strategy.</span></div>
 </div>
-<div class="callout ok"><strong>Write <code>.dockerignore</code> before you write the Dockerfile.</strong> It is a two-minute file that speeds up every build you will ever run in that repository and closes the most common accidental-secret leak. Start from your <code>.gitignore</code> and add <code>.git</code> itself — which <code>.gitignore</code> obviously never mentions and which is often the biggest single directory in the context.</div>
+<div class="callout ok"><strong>Write <code>.dockerignore</code> before you write the Dockerfile.</strong> It is a two-minute file that speeds up every build you will ever run in that repository and closes the most common accidental-secret leak. Start from your <code>.gitignore</code>, put <code>**/</code> in front of anything that also lives in subfolders, and add <code>.git</code> itself — which <code>.gitignore</code> obviously never mentions and which is often the biggest single directory in the context.</div>
 
 <h3>Reading the build output</h3>
 <pre><code class="language-bash">docker build -t demo:1.1 --progress=plain . 2&gt;&amp;1 | head -14</code></pre>
@@ -290,7 +291,7 @@ src</div>
   <div class="kv"><span class="k">Dockerfile</span><span class="v">A text file of instructions, read top to bottom, that describes how to build an image.</span></div>
   <div class="kv"><span class="k">Instruction</span><span class="v">One line keyword such as <code>FROM</code>, <code>RUN</code>, <code>COPY</code>; the file-changing ones produce a layer.</span></div>
   <div class="kv"><span class="k">Build context</span><span class="v">The directory given as the last argument of <code>docker build</code>; the only files <code>COPY</code> and <code>ADD</code> can read.</span></div>
-  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns of files that are never sent to the builder, with the same syntax as <code>.gitignore</code>.</span></div>
+  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns of files that are never sent to the builder. Similar to <code>.gitignore</code>, but matched from the root of the context.</span></div>
   <div class="kv"><span class="k">BuildKit</span><span class="v">The builder inside Docker that runs the steps, caches them and requests context files; the default since Engine 23.</span></div>
   <div class="kv"><span class="k">Tag</span><span class="v">The human name of an image, <code>name:version</code>, set with <code>-t</code>.</span></div>
   <div class="kv"><span class="k">Base image</span><span class="v">The image named in <code>FROM</code>: the starting filesystem your instructions build on.</span></div>
@@ -483,6 +484,7 @@ node_modules
 .git
 .env
 .env.*
+.next
 dist
 build
 coverage
@@ -503,9 +505,9 @@ docker build -t demo:1.0 . 2&gt;&amp;1 | grep -E 'transferring context|FINISHED'
   <div class="kv"><span class="k">An ninh</span><span class="v">Loại trừ <code>.env</code> và <code>.git</code> nghĩa là một lệnh <code>COPY . .</code> cẩu thả KHÔNG THỂ nướng thông tin đăng nhập hay toàn bộ lịch sử commit của bạn vào một cái ảnh đã công bố. Đây là lý do <code>.dockerignore</code> không phải tuỳ chọn.</span></div>
   <div class="kv"><span class="k">Cache ổn định</span><span class="v">Những file trong ngữ cảnh mà đổi liên tục — log, trạng thái trình soạn thảo, kết quả build — sẽ vô hiệu hoá tầng <code>COPY</code> ngay cả khi mã nguồn không đổi. Loại chúng ra giữ cho cache còn ấm (Chương 5).</span></div>
   <div class="kv"><span class="k">Tính đúng đắn</span><span class="v">Một <code>node_modules</code> của máy chủ được dựng trên macOS thì chứa các chương trình native của macOS. Nếu nó rò vào một cái ảnh Linux thì bạn sẽ nhận đúng cái lỗi <code>sharp</code> của Bài 0.1 — lần này là BÊN TRONG container.</span></div>
-  <div class="kv"><span class="k">Cú pháp</span><span class="v">Cùng luật mẫu với <code>.gitignore</code>, cộng một điểm: <code>!mẫu</code> nhận lại thứ đã bị một dòng trước loại ra, nên <code>*</code> rồi <code>!src</code> là một chiến lược danh-sách-cho-phép hợp lệ.</span></div>
+  <div class="kv"><span class="k">Cú pháp</span><span class="v">Trông giống <code>.gitignore</code>, nhưng khác một điểm dễ dính: mẫu được so từ gốc của ngữ cảnh. <code>node_modules</code> hay <code>.env</code> chỉ loại cái nằm ngay ở gốc. Kho mã có nhiều dự án con thì viết <code>**/node_modules</code> và <code>**/.env</code>. <code>!mẫu</code> nhận lại thứ đã bị một dòng trước loại ra, nên <code>*</code> rồi <code>!src</code> là một chiến lược danh-sách-cho-phép hợp lệ.</span></div>
 </div>
-<div class="callout ok"><strong>Hãy viết <code>.dockerignore</code> TRƯỚC khi viết Dockerfile.</strong> Nó là một cái file hai phút, làm nhanh mọi lượt dựng bạn sẽ chạy trong kho mã đó và bịt lại chỗ rò bí mật vô tình phổ biến nhất. Hãy bắt đầu từ <code>.gitignore</code> của bạn rồi thêm chính <code>.git</code> vào — thứ mà <code>.gitignore</code> hiển nhiên không bao giờ nhắc tới và thường là thư mục đơn lẻ lớn nhất trong ngữ cảnh.</div>
+<div class="callout ok"><strong>Hãy viết <code>.dockerignore</code> TRƯỚC khi viết Dockerfile.</strong> Nó là một cái file hai phút, làm nhanh mọi lượt dựng bạn sẽ chạy trong kho mã đó và bịt lại chỗ rò bí mật vô tình phổ biến nhất. Hãy bắt đầu từ <code>.gitignore</code> của bạn, thêm <code>**/</code> trước những thứ còn nằm cả trong thư mục con, rồi thêm chính <code>.git</code> vào — thứ mà <code>.gitignore</code> hiển nhiên không bao giờ nhắc tới và thường là thư mục đơn lẻ lớn nhất trong ngữ cảnh.</div>
 
 <h3>Đọc output lúc dựng</h3>
 <pre><code class="language-bash">docker build -t demo:1.1 --progress=plain . 2&gt;&amp;1 | head -14</code></pre>
@@ -553,7 +555,7 @@ src</div>
   <div class="kv"><span class="k">Dockerfile (công thức dựng ảnh)</span><span class="v">File chữ chứa các chỉ thị, đọc từ trên xuống, mô tả cách dựng ra một ảnh.</span></div>
   <div class="kv"><span class="k">Instruction (chỉ thị)</span><span class="v">Từ khoá đầu dòng như <code>FROM</code>, <code>RUN</code>, <code>COPY</code>; những cái làm đổi file thì sinh ra một tầng.</span></div>
   <div class="kv"><span class="k">Build context (ngữ cảnh dựng)</span><span class="v">Thư mục ở tham số cuối của <code>docker build</code>; là những file DUY NHẤT mà <code>COPY</code> và <code>ADD</code> đọc được.</span></div>
-  <div class="kv"><span class="k">.dockerignore (danh sách bỏ qua)</span><span class="v">Các mẫu file không bao giờ được gửi tới bộ dựng, cú pháp giống <code>.gitignore</code>.</span></div>
+  <div class="kv"><span class="k">.dockerignore (danh sách bỏ qua)</span><span class="v">Các mẫu file không bao giờ được gửi tới bộ dựng. Gần giống <code>.gitignore</code>, nhưng so từ gốc của ngữ cảnh.</span></div>
   <div class="kv"><span class="k">BuildKit (bộ dựng)</span><span class="v">Phần bên trong Docker chạy các bước, lưu đệm chúng và xin file ngữ cảnh; mặc định từ Engine 23.</span></div>
   <div class="kv"><span class="k">Tag (nhãn ảnh)</span><span class="v">Tên người đọc được của một ảnh, dạng <code>tên:phiên-bản</code>, đặt bằng <code>-t</code>.</span></div>
   <div class="kv"><span class="k">Base image (ảnh nền)</span><span class="v">Ảnh ghi ở dòng <code>FROM</code>: hệ thống file khởi điểm mà các chỉ thị của bạn xây lên trên.</span></div>

@@ -122,7 +122,7 @@ The following locations have been searched:
   /app/node_modules/@prisma/client
   /private/tmp/…/phongkham/api/node_modules/@prisma/client</div>
 <p>Read it in order. <code>COPY . .</code> carried the Mac's <code>node_modules</code> into the image. <code>npm install</code> looked at it, found every package already present, printed <code>up to date</code> in four seconds and installed nothing. So the Prisma client inside the image is the one generated on macOS, with a query engine compiled for <code>darwin-arm64</code> — a macOS library that a Linux process cannot load. The last line even leaks the absolute path on the laptop that built it.</p>
-<p>The fix is a <code>.dockerignore</code> next to the Dockerfile. It works like <code>.gitignore</code> but for the build context — the files Docker sends to the builder:</p>
+<p>The fix is a <code>.dockerignore</code> next to the Dockerfile. It looks like <code>.gitignore</code> but applies to the build context, the files Docker sends to the builder. Patterns are matched from the root of that folder, which is enough here because each app is built from its own folder:</p>
 <pre><code>node_modules      <span class="tok-comment"># installed INSIDE the image, for the image's OS</span>
 dist              <span class="tok-comment"># built INSIDE the image</span>
 .env*             <span class="tok-comment"># secrets never go into a layer (Lesson 1.2)</span>
@@ -273,7 +273,7 @@ SIGTERM — đóng server</div>
 <h3>🗂 Key terms</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Build context</span><span class="v">The files Docker sends to the builder; <code>COPY</code> can only see these.</span></div>
-  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns excluded from the build context, like <code>.gitignore</code> for images.</span></div>
+  <div class="kv"><span class="k">.dockerignore</span><span class="v">Patterns excluded from the build context, matched from its root (<code>**/</code> covers subfolders).</span></div>
   <div class="kv"><span class="k">Multi-stage build</span><span class="v">Several <code>FROM</code>s in one Dockerfile; only the last (or <code>--target</code>) stage becomes the image you ship.</span></div>
   <div class="kv"><span class="k">Query engine / binaryTargets</span><span class="v">Prisma's native library, compiled per OS, libc and OpenSSL; the list of extra platforms to download it for.</span></div>
   <div class="kv"><span class="k">libc (musl / glibc)</span><span class="v">The C library every native program links against; Alpine uses musl, Debian and Ubuntu use glibc.</span></div>
@@ -374,7 +374,7 @@ The following locations have been searched:
   /app/node_modules/@prisma/client
   /private/tmp/…/phongkham/api/node_modules/@prisma/client</div>
 <p>Đọc theo thứ tự. <code>COPY . .</code> chở <code>node_modules</code> của máy Mac vào ảnh. <code>npm install</code> nhìn vào đó, thấy gói nào cũng có sẵn, in <code>up to date</code> sau bốn giây và không cài gì cả. Nên Prisma client bên trong ảnh là bản đã sinh trên macOS, với query engine (bộ máy truy vấn) biên dịch cho <code>darwin-arm64</code> — một thư viện của macOS mà tiến trình Linux không nạp được. Dòng cuối còn để lộ cả đường dẫn tuyệt đối trên chiếc laptop đã build nó.</p>
-<p>Cách chữa là một file <code>.dockerignore</code> đặt cạnh Dockerfile. Nó giống <code>.gitignore</code> nhưng áp cho build context (ngữ cảnh dựng) — tập file Docker gửi sang cho bộ dựng:</p>
+<p>Cách chữa là một file <code>.dockerignore</code> đặt cạnh Dockerfile. Nó trông giống <code>.gitignore</code> nhưng áp cho build context (ngữ cảnh dựng), tức tập file Docker gửi sang cho bộ dựng. Mẫu được so từ gốc của thư mục đó, và ở đây vậy là đủ vì mỗi app được dựng từ thư mục riêng:</p>
 <pre><code>node_modules      <span class="tok-comment"># cài BÊN TRONG ảnh, cho đúng hệ điều hành của ảnh</span>
 dist              <span class="tok-comment"># dựng BÊN TRONG ảnh</span>
 .env*             <span class="tok-comment"># bí mật không bao giờ được vào một tầng ảnh (Bài 1.2)</span>
@@ -525,7 +525,7 @@ SIGTERM — đóng server</div>
 <h3>🗂 Thuật ngữ trong bài</h3>
 <div class="kv-grid">
   <div class="kv"><span class="k">Build context (ngữ cảnh dựng)</span><span class="v">Tập file Docker gửi cho bộ dựng; <code>COPY</code> chỉ nhìn thấy những file này.</span></div>
-  <div class="kv"><span class="k">.dockerignore (file bỏ qua)</span><span class="v">Các mẫu tên bị loại khỏi ngữ cảnh dựng, như <code>.gitignore</code> nhưng cho ảnh.</span></div>
+  <div class="kv"><span class="k">.dockerignore (file bỏ qua)</span><span class="v">Các mẫu tên bị loại khỏi ngữ cảnh dựng, so từ gốc của nó (<code>**/</code> là tính cả thư mục con).</span></div>
   <div class="kv"><span class="k">Multi-stage build (dựng nhiều stage)</span><span class="v">Nhiều <code>FROM</code> trong một Dockerfile; chỉ stage cuối (hoặc stage chọn bằng <code>--target</code>) thành ảnh đem đi.</span></div>
   <div class="kv"><span class="k">Query engine / binaryTargets (bộ máy truy vấn / các đích nhị phân)</span><span class="v">Thư viện mã máy của Prisma, biên dịch riêng theo hệ điều hành, libc và OpenSSL; danh sách nền tảng tải thêm engine.</span></div>
   <div class="kv"><span class="k">libc — musl / glibc (thư viện C)</span><span class="v">Thư viện C mọi chương trình mã máy đều liên kết tới; Alpine dùng musl, Debian và Ubuntu dùng glibc.</span></div>

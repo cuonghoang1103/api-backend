@@ -221,7 +221,7 @@ OOMKilled=true ExitCode=137</div>
 ${slide('dk-01', 8, 'Ranh giới mỏng ở bốn chỗ')}
 <div class="kv-grid">
   <div class="kv"><span class="k">The kernel itself</span><span class="v">A kernel vulnerability is a container-escape vulnerability. This is the fundamental reason a container is a weaker boundary than a VM, and why multi-tenant platforms add gVisor, Kata Containers or a real VM per tenant.</span></div>
-  <div class="kv"><span class="k">The clock</span><span class="v">The <code>time</code> namespace exists but Docker does not use it. Container time is host time, which is why a skewed host clock breaks TLS inside every container at once.</span></div>
+  <div class="kv"><span class="k">The clock</span><span class="v">Even where Docker gives the container its own <code>time</code> namespace (Docker 29 does, see above), that namespace cannot shift the time of day. Container time is host time, which is why a skewed host clock breaks TLS inside every container at once.</span></div>
   <div class="kv"><span class="k">User IDs, by default</span><span class="v">UID 0 in the container is UID 0 on the host. A file written by a root process in a container is owned by root on a bind-mounted host directory — Chapter 7's most annoying practical problem.</span></div>
   <div class="kv"><span class="k">Anything you explicitly share</span><span class="v"><code>--net=host</code> removes the network namespace. <code>--pid=host</code> removes the process one. <code>-v /var/run/docker.sock:/var/run/docker.sock</code> hands the container control of the whole daemon. Each is legitimate and each dissolves part of the boundary.</span></div>
   <div class="kv"><span class="k">Kernel modules, most of /sys, and most capabilities</span><span class="v">Docker drops most Linux capabilities by default and applies a seccomp filter blocking about 44 syscalls. That default is a big part of the safety — Chapter 6 covers what <code>--privileged</code> throws away.</span></div>
@@ -457,7 +457,7 @@ OOMKilled=true ExitCode=137</div>
 ${slide('dk-01', 8, 'Ranh giới mỏng ở bốn chỗ')}
 <div class="kv-grid">
   <div class="kv"><span class="k">Chính cái nhân</span><span class="v">Một lỗ hổng của nhân là một lỗ hổng thoát container. Đây là lý do căn bản khiến container là một ranh giới yếu hơn máy ảo, và là lý do các nền tảng nhiều khách hàng phải thêm gVisor, Kata Containers hoặc một máy ảo thật cho mỗi khách.</span></div>
-  <div class="kv"><span class="k">Cái đồng hồ</span><span class="v">Namespace <code>time</code> có tồn tại nhưng Docker không dùng. Giờ trong container là giờ của máy chủ, đó là lý do một cái đồng hồ máy chủ bị lệch làm hỏng TLS trong MỌI container cùng một lúc.</span></div>
+  <div class="kv"><span class="k">Cái đồng hồ</span><span class="v">Kể cả khi Docker cấp namespace <code>time</code> riêng (Docker 29 có, xem phần trên), namespace đó không dịch được giờ trong ngày. Giờ trong container là giờ của máy chủ, đó là lý do một cái đồng hồ máy chủ bị lệch làm hỏng TLS trong MỌI container cùng một lúc.</span></div>
   <div class="kv"><span class="k">Định danh người dùng, theo mặc định</span><span class="v">UID 0 trong container là UID 0 trên máy chủ. Một file do tiến trình root trong container ghi ra sẽ thuộc sở hữu root trên một thư mục máy chủ được bind mount — bài toán thực tế khó chịu nhất của Chương 7.</span></div>
   <div class="kv"><span class="k">Bất cứ thứ gì bạn CHỦ ĐỘNG chia sẻ</span><span class="v"><code>--net=host</code> bỏ namespace mạng. <code>--pid=host</code> bỏ namespace tiến trình. <code>-v /var/run/docker.sock:/var/run/docker.sock</code> trao cho container quyền điều khiển toàn bộ tiến trình nền. Mỗi cái đều chính đáng và mỗi cái đều làm tan một phần ranh giới.</span></div>
   <div class="kv"><span class="k">Mô-đun nhân, phần lớn /sys, và phần lớn capability</span><span class="v">Docker mặc định bỏ đi phần lớn capability của Linux và áp một bộ lọc seccomp chặn khoảng 44 lời gọi hệ thống. Mức mặc định đó là một phần lớn của sự an toàn — Chương 6 nói <code>--privileged</code> vứt đi những gì.</span></div>
@@ -598,7 +598,7 @@ b8f2c1a4e9d3   3 weeks ago   CMD ["node"]                                    0B 
 &lt;missing&gt;      6 weeks ago   ADD alpine-minirootfs-3.20.3-x86_64.tar.gz /…   8.83MB    buildkit.dockerfile.v0</div>
 <p>Read it bottom to top and you are reading the Dockerfile that produced it. Alpine's root filesystem goes down first (8.83MB), then Node is installed (167MB — this is where the size lives), then yarn, then an entrypoint script, then metadata. Two things are worth noticing immediately:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Instructions that add no files are 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>WORKDIR</code>, <code>LABEL</code> and <code>EXPOSE</code> only change the config JSON. They are still cache steps, but they add nothing to the download.</span></div>
+  <div class="kv"><span class="k">Instructions that add no files are 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>LABEL</code> and <code>EXPOSE</code> only change the config JSON. They are still cache steps, but they add nothing to the download. <code>WORKDIR</code> looks like one of them, yet it creates the folder when it is missing, so it leaves a tiny layer.</span></div>
   <div class="kv"><span class="k">&lt;missing&gt; is not an error</span><span class="v">Intermediate images have no local ID unless you built them yourself. Only the final image gets an ID. Nothing is broken and nothing is missing.</span></div>
   <div class="kv"><span class="k">One RUN dominates</span><span class="v">167MB in a single step. Chapter 5 is largely about arranging for that step to stay cached, and Chapter 6 about making it smaller.</span></div>
   <div class="kv"><span class="k">Order equals cost</span><span class="v">A change to the last instruction rebuilds one layer. A change to the first rebuilds everything above it. This one sentence is worth a whole chapter, and gets one.</span></div>
@@ -637,16 +637,14 @@ docker image inspect node:22-alpine --format '{{.Id}}'</code></pre>
 "sha256:113c868d88add51aa5c6427b11bb578161ee73557ae501571e0ca3699d229dae"]
 sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32</div>
 <p class="note-ct">Output from the course's Mac (Docker Desktop 4.91, arm64) — an earlier version of this lesson showed made-up digests here. Your digests will differ: they are hashes of the exact bytes of <em>your</em> copy of the image, which depends on its version and CPU architecture.</p>
-<p>Every layer is identified by the SHA-256 of its contents. That is what makes the whole system work: if two images contain a byte-identical layer, it is <em>the same layer</em>, stored once on disk and downloaded once. Pull <code>node:22-alpine</code> and then <code>nginx:1.27-alpine</code> and the shared Alpine base is fetched only the first time.</p>
-<pre><code class="language-bash">docker images node --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker images nginx --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker system df</code></pre>
-<div class="out">node:22-alpine 185MB
-node:20-alpine 178MB
-nginx:1.27-alpine 52.5MB
-TYPE      TOTAL   ACTIVE   SIZE      RECLAIMABLE
-Images    3       0        281.6MB   281.6MB (100%)</div>
-<div class="callout ok"><strong>185 + 178 + 52.5 = 415.5MB of images occupying 281.6MB of disk.</strong> The <code>SIZE</code> column in <code>docker images</code> is the <em>logical</em> size of each image on its own — shared layers are counted in every image that uses them. <code>docker system df</code> reports what the disk actually holds. Whenever those two numbers disagree, layer sharing is the reason, and the bigger the gap the better your base-image discipline is.</div>
+<p>Every layer is identified by the SHA-256 of its contents. That is what makes the whole system work: if two images contain a byte-identical layer, it is <em>the same layer</em>, stored once on disk and downloaded once. Pull two images built on exactly the same base and that base is fetched only the first time.</p>
+<p>You can check this without pulling anything. These are the layers of four images as Docker Hub listed them on 23/12/2026 (linux/amd64, compressed sizes):</p>
+<div class="out">alpine:latest       da0a1c98e295  3.87MB
+node:22-alpine      da0a1c98e295  3.87MB   25ad975b7712  56.41MB   34f7e5454db8  1.26MB   b010ad9adf5f  443B
+node:20-alpine      6a0ac1617861  3.86MB   4feea04c1543  43.23MB   b2cbbfe903b0  1.26MB   fff4e2c1b189  445B
+nginx:1.27-alpine   f18232174bc9  3.64MB   … 7 more layers</div>
+<div class="callout ok"><strong><code>node:22-alpine</code> starts with the very same layer as <code>alpine:latest</code>, so whoever has one downloads 3.87MB less for the other.</strong> The other two share nothing with it that day: they were built on different Alpine releases, and "both are Alpine" is not enough. Sharing needs <em>the same bytes</em>. The size <code>docker images</code> prints counts a shared layer in every image that uses it, while <code>docker system df</code> counts what the disk really holds, so the total can be smaller than the sum.</div>
+<p class="note-ct">An earlier version of this lesson claimed that these node and nginx images saved 134MB by sharing layers. They do not share that much, and the figure has been removed.</p>
 
 <h3>Docker 29 changed the numbers: DISK USAGE and CONTENT SIZE</h3>
 <p>Since Docker Engine 29.0, a fresh install stores images in the <strong>containerd image store</strong> instead of the old <code>overlay2</code> graph driver; an upgraded install keeps <code>overlay2</code> until you switch (docs.docker.com, checked 09/2026). Docker Desktop on the course's Mac uses the containerd store too. Check yours:</p>
@@ -713,7 +711,7 @@ C /usr/local
 C /usr/local/bin
 C /usr/local/bin/docker-entrypoint.sh
 n1 32.8kB (virtual 170MB)</div>
-<p>Appending two bytes to a 388-byte file copied the whole file up into the writable layer — <code>C</code> for changed. Reading needs no copy; the first <em>write</em> to any file copies it up first, whatever its size. That is why editing a 2GB file inside a container briefly costs 2GB of disk, and why <code>docker ps -s</code> shows two numbers: the container's own writable bytes, and the shared image behind it.</p>
+<p>Appending three bytes (<code>hi</code> plus a newline) to a 388-byte file copied the whole file up into the writable layer — <code>C</code> for changed. Reading needs no copy; the first <em>write</em> to any file copies it up first, whatever its size. That is why editing a 2GB file inside a container briefly costs 2GB of disk, and why <code>docker ps -s</code> shows two numbers: the container's own writable bytes, and the shared image behind it.</p>
 <p class="note-ct">Output from the course's Mac (Docker Desktop 4.91); an earlier version of this lesson had two stray lines in it. The container's size is the real disk space of its writable layer, rounded to disk blocks and counting the directories that were copied up with the file — so it is larger than the 391 bytes of the file and differs between machines (32.8kB on the Mac, 4.1kB on the Linux machine).</p>
 
 <h3>Deleting does not shrink — and this matters for secrets</h3>
@@ -827,7 +825,7 @@ DB_PASS=bimat123</div>
 </a>
 <a class="link-card codelab" href="/code-lab/docker${REF}" target="_blank" rel="noopener">
   <span class="lc-ico">🧪</span>
-  <span class="lc-body"><span class="lc-title">Practice: read the stack</span><span class="lc-sub">Graded exercises: reconstruct a Dockerfile from <code>docker history</code>, explain why three images totalling 415MB occupy 281MB, and extract a "deleted" file from a published image's layers.</span></span>
+  <span class="lc-body"><span class="lc-title">Practice: read the stack</span><span class="lc-sub">Graded exercises: reconstruct a Dockerfile from <code>docker history</code>, explain why the sizes of several images do not add up to the disk they use, and extract a "deleted" file from a published image's layers.</span></span>
 </a>
 
 <p class="note-ct"><strong>Three things to remember.</strong> An image is an ordered stack of content-addressed read-only layers plus a config — which is why identical layers are stored and transferred exactly once, and why <code>docker images</code> and <code>docker system df</code> disagree. A container adds one writable layer on top, and copy-on-write means the first write to any file copies the whole file up. And nothing is ever removed from a lower layer: a deletion is a whiteout marker, so a secret you added and then deleted is still shipped to everyone who pulls the image.</p>
@@ -853,7 +851,7 @@ b8f2c1a4e9d3   3 weeks ago   CMD ["node"]                                    0B 
 &lt;missing&gt;      6 weeks ago   ADD alpine-minirootfs-3.20.3-x86_64.tar.gz /…   8.83MB    buildkit.dockerfile.v0</div>
 <p>Đọc từ dưới lên là bạn đang đọc chính cái Dockerfile đã tạo ra nó. Hệ thống file gốc của Alpine xuống trước (8,83MB), rồi Node được cài (167MB — kích thước nằm ở đây), rồi yarn, rồi một script entrypoint, rồi siêu dữ liệu. Có hai điều đáng để ý ngay:</p>
 <div class="kv-grid">
-  <div class="kv"><span class="k">Chỉ thị không thêm file nào thì 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>WORKDIR</code>, <code>LABEL</code> và <code>EXPOSE</code> chỉ đổi cái JSON cấu hình. Chúng vẫn là bước cache, nhưng không thêm gì vào phần phải tải về.</span></div>
+  <div class="kv"><span class="k">Chỉ thị không thêm file nào thì 0B</span><span class="v"><code>ENV</code>, <code>CMD</code>, <code>ENTRYPOINT</code>, <code>LABEL</code> và <code>EXPOSE</code> chỉ đổi cái JSON cấu hình. Chúng vẫn là bước cache, nhưng không thêm gì vào phần phải tải về. <code>WORKDIR</code> trông giống vậy nhưng nó tạo thư mục khi chưa có, nên để lại một tầng rất nhỏ.</span></div>
   <div class="kv"><span class="k">&lt;missing&gt; KHÔNG phải lỗi</span><span class="v">Các ảnh trung gian không có ID cục bộ trừ khi chính bạn dựng chúng. Chỉ ảnh cuối cùng mới có ID. Không có gì hỏng và không có gì thiếu.</span></div>
   <div class="kv"><span class="k">Một dòng RUN áp đảo</span><span class="v">167MB trong đúng một bước. Chương 5 phần lớn là về việc thu xếp cho bước đó nằm yên trong cache, còn Chương 6 là về việc làm nó nhỏ đi.</span></div>
   <div class="kv"><span class="k">Thứ tự chính là chi phí</span><span class="v">Đổi chỉ thị CUỐI thì dựng lại một tầng. Đổi chỉ thị ĐẦU thì dựng lại mọi thứ nằm trên nó. Riêng câu này đáng giá cả một chương, và nó được một chương.</span></div>
@@ -892,16 +890,14 @@ docker image inspect node:22-alpine --format '{{.Id}}'</code></pre>
 "sha256:113c868d88add51aa5c6427b11bb578161ee73557ae501571e0ca3699d229dae"]
 sha256:c610fcdfb1d5b4740dd70c284ed3cb16bb857e0f7166196e36a5501df7a3aa32</div>
 <p class="note-ct">Output thật trên máy Mac của khoá (Docker Desktop 4.91, arm64) — bản cũ của bài này in ở đây những mã băm bịa ra. Mã băm trên máy bạn sẽ khác: chúng là băm của đúng từng byte trong bản ảnh CỦA BẠN, mà bản đó phụ thuộc phiên bản và kiến trúc CPU.</p>
-<p>Mỗi tầng được định danh bằng SHA-256 của chính nội dung nó. Đó là thứ khiến cả hệ thống chạy được: nếu hai ảnh chứa một tầng giống nhau tới từng byte thì đó là <em>CÙNG MỘT TẦNG</em>, lưu một lần trên đĩa và tải một lần. Kéo <code>node:22-alpine</code> rồi kéo <code>nginx:1.27-alpine</code> thì phần nền Alpine dùng chung chỉ được tải ở lần đầu.</p>
-<pre><code class="language-bash">docker images node --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker images nginx --format '{{.Repository}}:{{.Tag}} {{.Size}}'
-docker system df</code></pre>
-<div class="out">node:22-alpine 185MB
-node:20-alpine 178MB
-nginx:1.27-alpine 52.5MB
-TYPE      TOTAL   ACTIVE   SIZE      RECLAIMABLE
-Images    3       0        281.6MB   281.6MB (100%)</div>
-<div class="callout ok"><strong>185 + 178 + 52,5 = 415,5MB ảnh nhưng chỉ chiếm 281,6MB đĩa.</strong> Cột <code>SIZE</code> trong <code>docker images</code> là kích thước <em>LOGIC</em> của từng ảnh khi đứng một mình — tầng dùng chung bị tính vào MỌI ảnh dùng nó. <code>docker system df</code> báo cái đĩa thật sự chứa bao nhiêu. Mỗi khi hai con số đó lệch nhau thì lý do là việc dùng chung tầng, và khoảng lệch càng lớn thì kỷ luật chọn ảnh nền của bạn càng tốt.</div>
+<p>Mỗi tầng được định danh bằng SHA-256 của chính nội dung nó. Đó là thứ khiến cả hệ thống chạy được: nếu hai ảnh chứa một tầng giống nhau tới từng byte thì đó là <em>CÙNG MỘT TẦNG</em>, lưu một lần trên đĩa và tải một lần. Kéo hai ảnh dựng trên đúng cùng một ảnh nền thì phần nền chỉ được tải ở lần đầu.</p>
+<p>Kiểm được chuyện này mà không cần kéo gì về. Đây là các tầng của bốn ảnh như Docker Hub liệt kê ngày 23/12/2026 (linux/amd64, kích thước nén):</p>
+<div class="out">alpine:latest       da0a1c98e295  3.87MB
+node:22-alpine      da0a1c98e295  3.87MB   25ad975b7712  56.41MB   34f7e5454db8  1.26MB   b010ad9adf5f  443B
+node:20-alpine      6a0ac1617861  3.86MB   4feea04c1543  43.23MB   b2cbbfe903b0  1.26MB   fff4e2c1b189  445B
+nginx:1.27-alpine   f18232174bc9  3.64MB   … 7 tầng nữa</div>
+<div class="callout ok"><strong><code>node:22-alpine</code> bắt đầu bằng đúng tầng của <code>alpine:latest</code>, nên ai đã có ảnh này thì tải ảnh kia bớt được 3,87MB.</strong> Hai ảnh còn lại hôm đó không chung gì với nó: chúng dựng trên bản Alpine khác, và "đều là Alpine" thì chưa đủ. Muốn dùng chung phải <em>giống nhau từng byte</em>. Kích thước mà <code>docker images</code> in ra tính tầng dùng chung vào MỌI ảnh dùng nó, còn <code>docker system df</code> tính thứ đĩa thật sự chứa, nên tổng thật có thể nhỏ hơn phép cộng.</div>
+<p class="note-ct">Bản cũ của bài nói mấy ảnh node và nginx này nhờ dùng chung tầng mà đỡ được 134MB. Chúng không dùng chung nhiều như vậy, nên con số đó đã bỏ.</p>
 
 <h3>Docker 29 đổi cách đếm: DISK USAGE và CONTENT SIZE</h3>
 <p>Từ Docker Engine 29.0, một bản cài MỚI lưu ảnh bằng <strong>kho ảnh containerd</strong> (containerd image store) thay cho trình lưu trữ <code>overlay2</code> cũ; bản cài được NÂNG CẤP lên thì vẫn giữ <code>overlay2</code> cho tới khi bạn tự chuyển (docs.docker.com, kiểm 09/2026). Docker Desktop trên máy Mac của khoá cũng dùng kho containerd. Kiểm máy của bạn:</p>
@@ -968,7 +964,7 @@ C /usr/local
 C /usr/local/bin
 C /usr/local/bin/docker-entrypoint.sh
 n1 32.8kB (virtual 170MB)</div>
-<p>Nối thêm hai byte vào một file 388 byte đã chép TRỌN cái file lên tầng ghi được — <code>C</code> nghĩa là changed. Đọc thì không cần chép; lần <em>GHI</em> đầu tiên vào bất kỳ file nào cũng chép nó lên trước, dù nó lớn cỡ nào. Đó là lý do sửa một file 2GB bên trong container tạm thời ngốn 2GB đĩa, và là lý do <code>docker ps -s</code> hiện ra hai con số: số byte ghi được của riêng container, và cái ảnh dùng chung nằm sau nó.</p>
+<p>Nối thêm ba byte (<code>hi</code> cộng một dấu xuống dòng) vào một file 388 byte đã chép TRỌN cái file lên tầng ghi được — <code>C</code> nghĩa là changed. Đọc thì không cần chép; lần <em>GHI</em> đầu tiên vào bất kỳ file nào cũng chép nó lên trước, dù nó lớn cỡ nào. Đó là lý do sửa một file 2GB bên trong container tạm thời ngốn 2GB đĩa, và là lý do <code>docker ps -s</code> hiện ra hai con số: số byte ghi được của riêng container, và cái ảnh dùng chung nằm sau nó.</p>
 <p class="note-ct">Output thật trên máy Mac của khoá (Docker Desktop 4.91); bản cũ của bài có hai dòng lạc vào output. Kích thước của container là dung lượng đĩa thật của tầng ghi, làm tròn theo khối đĩa và tính cả các thư mục bị chép lên cùng file — nên nó lớn hơn 391 byte của file và khác nhau giữa các máy (32.8kB trên Mac, 4.1kB trên máy Linux).</p>
 
 <h3>Xoá KHÔNG làm nhỏ đi — và điều này quan trọng với bí mật</h3>
@@ -1082,7 +1078,7 @@ DB_PASS=bimat123</div>
 </a>
 <a class="link-card codelab" href="/code-lab/docker${REF}" target="_blank" rel="noopener">
   <span class="lc-ico">🧪</span>
-  <span class="lc-body"><span class="lc-title">Luyện: đọc cái chồng tầng</span><span class="lc-sub">Bài chấm điểm: dựng lại một Dockerfile từ <code>docker history</code>, giải thích vì sao ba ảnh cộng lại 415MB mà chỉ chiếm 281MB, và moi một file "đã xoá" ra từ các tầng của một ảnh đã công bố.</span></span>
+  <span class="lc-body"><span class="lc-title">Luyện: đọc cái chồng tầng</span><span class="lc-sub">Bài chấm điểm: dựng lại một Dockerfile từ <code>docker history</code>, giải thích vì sao cộng kích thước các ảnh lại không ra số đĩa thật sự dùng, và moi một file "đã xoá" ra từ các tầng của một ảnh đã công bố.</span></span>
 </a>
 
 <p class="note-ct"><strong>Ba thứ cần nhớ.</strong> Một image là một chồng CÓ THỨ TỰ các tầng chỉ-đọc được định danh theo nội dung, cộng một cấu hình — đó là lý do những tầng giống nhau chỉ được lưu và truyền đúng một lần, và là lý do <code>docker images</code> với <code>docker system df</code> nói hai con số khác nhau. Một container thêm MỘT tầng ghi được lên trên, và sao chép-khi-ghi nghĩa là lần ghi đầu tiên vào bất kỳ file nào cũng chép trọn cái file lên. Và KHÔNG BAO GIỜ có thứ gì bị gỡ khỏi một tầng dưới: xoá chỉ là một dấu whiteout, nên một bí mật bạn thêm vào rồi xoá đi vẫn được đem tới tay mọi người kéo cái ảnh đó về.</p>

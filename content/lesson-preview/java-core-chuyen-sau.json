@@ -1585,11 +1585,11 @@
      {
       "hoi": "Log ghi `Could not initialize class`. Tệp class có thiếu không?",
       "dapAn": [
-       "Không, khối static của nó đã nổ từ trước",
        "Sai tên gói",
-       "Có, tệp jar thiếu mất lớp đó lúc đóng gói"
+       "Có, tệp jar thiếu mất lớp đó lúc đóng gói",
+       "Không, khối static của nó đã nổ từ trước"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Kéo log ngược lên tìm `ExceptionInInitializerError` đầu tiên."
      },
      {
@@ -1605,11 +1605,11 @@
      {
       "hoi": "Deploy lại nhiều lần thì `OutOfMemoryError: Metaspace`. Nghi gì trước?",
       "dapAn": [
-       "Có thứ còn giữ bộ nạp lớp cũ",
        "Heap nhỏ quá, tăng `-Xmx` lên là đủ",
+       "Có thứ còn giữ bộ nạp lớp cũ",
        "Quá nhiều String"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Lớp chỉ được dỡ khi bộ nạp của nó không còn ai giữ."
      }
     ]
@@ -1790,11 +1790,11 @@
      {
       "hoi": "The log says `Could not initialize class`. Is the class file missing?",
       "dapAn": [
-       "No, its static block blew up earlier",
        "The package name is wrong",
-       "Yes, the class was left out of the jar file"
+       "Yes, the class was left out of the jar file",
+       "No, its static block blew up earlier"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Scroll up and find the first `ExceptionInInitializerError`."
      },
      {
@@ -1810,11 +1810,11 @@
      {
       "hoi": "After many redeploys you get `OutOfMemoryError: Metaspace`. What do you suspect?",
       "dapAn": [
-       "Something still holds the old class loader",
        "The heap is too small, so just raise `-Xmx`",
+       "Something still holds the old class loader",
        "Too many strings"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Classes are unloaded only when nobody holds their loader."
      }
     ]
@@ -6922,20 +6922,20 @@
       "hoi": "Trong stack trace thấy `lambda$xuLyLoBangLambda$0` nghĩa là gì?",
       "dapAn": [
        "Một lớp lạ",
-       "Lỗi của JDK",
-       "Một lambda nằm trong hàm xuLyLoBangLambda"
+       "Một lambda nằm trong hàm xuLyLoBangLambda",
+       "Lỗi của JDK"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "Trên JDK 21 con số đếm theo cả lớp, nên hãy tin tên hàm và số dòng. Tách ra một hàm có tên thì log dễ đọc hơn."
      },
      {
       "hoi": "Lambda có `Serializable` bắt một khoá bí mật rồi được ghi ra ngoài. Chuyện gì xảy ra?",
       "dapAn": [
+       "Khoá nằm nguyên trong dữ liệu",
        "Khoá được mã hoá",
-       "Báo lỗi",
-       "Khoá nằm nguyên trong dữ liệu"
+       "Báo lỗi"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Truyền dữ liệu, đừng truyền hành vi."
      }
     ]
@@ -7058,20 +7058,20 @@
       "hoi": "A stack trace shows `lambda$xuLyLoBangLambda$0`. What is it?",
       "dapAn": [
        "A foreign class",
-       "A JDK bug",
-       "A lambda inside the method xuLyLoBangLambda"
+       "A lambda inside the method xuLyLoBangLambda",
+       "A JDK bug"
       ],
-      "dung": 2,
+      "dung": 1,
       "vi": "On JDK 21 the number counts across the whole class, so trust the method name and the line. Move it to a named method and the log reads better."
      },
      {
       "hoi": "A serializable lambda captures a secret key and is written out. What happens?",
       "dapAn": [
+       "The key sits in the data as it is",
        "The key is encrypted",
-       "It fails",
-       "The key sits in the data as it is"
+       "It fails"
       ],
-      "dung": 2,
+      "dung": 0,
       "vi": "Send data, never behaviour."
      }
     ],
@@ -12104,21 +12104,21 @@
      {
       "hoi": "Vì sao nên dùng JMH thay cho tự viết vòng lặp?",
       "dapAn": [
-       "Vì tự viết vòng lặp thì JVM không cho phép đo thời gian",
        "Nó lo làm nóng, chống xoá mã và chạy JVM riêng",
+       "Vì tự viết vòng lặp thì JVM không cho phép đo thời gian",
        "Vì bắt buộc"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Mỗi thứ đó đều đã làm sai một phép đo trong bài này."
      },
      {
       "hoi": "Đồng nghiệp báo \"nhanh hơn 1%\". Hỏi gì?",
       "dapAn": [
        "Máy gì",
-       "Dao động giữa các lần đo là bao nhiêu",
-       "Bao giờ deploy"
+       "Bao giờ deploy",
+       "Dao động giữa các lần đo là bao nhiêu"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "Chênh lệch nhỏ hơn độ dao động thì chưa nói lên gì."
      },
      {
@@ -12292,21 +12292,21 @@
      {
       "hoi": "Why JMH and not your own loop?",
       "dapAn": [
-       "The JVM does not allow timing in ordinary loops",
        "It handles warm-up, dead code and separate JVMs",
+       "The JVM does not allow timing in ordinary loops",
        "It is required"
       ],
-      "dung": 1,
+      "dung": 0,
       "vi": "Each of those spoiled a measurement in this lesson."
      },
      {
       "hoi": "A colleague reports \"1% faster\". What do you ask?",
       "dapAn": [
        "Which machine",
-       "How much the runs vary",
-       "When it ships"
+       "When it ships",
+       "How much the runs vary"
       ],
-      "dung": 1,
+      "dung": 2,
       "vi": "A difference smaller than the noise says nothing."
      },
      {
@@ -12743,21 +12743,21 @@
      {
       "hoi": "Muốn chờ khoá tối đa một giây rồi bỏ. Dùng gì?",
       "dapAn": [
-       "`tryLock`",
        "`volatile`",
+       "`tryLock`",
        "`synchronized`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "Nó cũng là cách phá deadlock: không lấy được thì nhả cái đang giữ."
      },
      {
       "hoi": "Khi nào cứ dùng `synchronized`?",
       "dapAn": [
-       "Khối ngắn, không cần hạn giờ hay huỷ chờ",
        "Khi cần chờ khoá tối đa vài giây rồi thôi",
-       "Không bao giờ"
+       "Không bao giờ",
+       "Khối ngắn, không cần hạn giờ hay huỷ chờ"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "Nó tự nhả khoá, không quên được."
      },
      {
@@ -12884,21 +12884,21 @@
      {
       "hoi": "You want to wait at most a second for a lock. What do you use?",
       "dapAn": [
-       "`tryLock`",
        "`volatile`",
+       "`tryLock`",
        "`synchronized`"
       ],
-      "dung": 0,
+      "dung": 1,
       "vi": "It also breaks deadlocks: if you cannot get one, let go of the other."
      },
      {
       "hoi": "When is plain `synchronized` enough?",
       "dapAn": [
-       "A short block with no timeout or cancelling",
        "When you want to give up after a few seconds",
-       "Never"
+       "Never",
+       "A short block with no timeout or cancelling"
       ],
-      "dung": 0,
+      "dung": 2,
       "vi": "It always releases by itself."
      },
      {

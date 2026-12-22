@@ -146,7 +146,7 @@ Tiện ích chung: `_chung.mjs` (dùng lại bộ tô màu của khoá spring-bo
 
 **Repo lab** `lab/legacy-thu-vien/` (nguồn, commit cuối) + `lab/_tao-lich-su.py` (dựng lịch sử 13 commit 2016–2019, mã băm cố định
 — output git trong bài khớp khi dựng lại). Gói zip: `python3 lab/_tao-lich-su.py lab/legacy-thu-vien /tmp/x/legacy-thu-vien && (cd /tmp/x && zip -qr legacy-thu-vien-v1.zip legacy-thu-vien)`
-⇒ **CHƯA đẩy R2**: đường trong bài là `ZIP_LAB` (`files/courses/doc-code-cu-va-refactor/legacy-thu-vien-v1.zip`).
+⇒ Đã đẩy R2; từ 23/12/2026 bài dùng `legacy-thu-vien-v2.zip` (cổng chỉ mở ở 127.0.0.1, HEAD `0f8de0d`, 12 commit đầu giữ mã băm). Đổi gói thì đặt tên mới, không ghi đè.
 Lỗi THẬT của lab dùng làm bài (đừng "sửa" trong nguồn lab): javax.xml.bind (JDK 11+), maven-war-plugin 2.2 (JDK mới), POM thiếu
 sourceEncoding, header.jsp thiếu pageEncoding (menu lỗi font — tự lộ ra khi chạy), `dangMuon > max` (SV mượn 4), CASCADE loans→readers,
 phí trong sp_overdue_report ≠ Java, available sách 7 lệch sẵn trong dump, commit `4780c81` "refactor" đổi hành vi tìm kiếm trống,
@@ -154,7 +154,7 @@ phí trong sp_overdue_report ≠ Java, available sách 7 lệch sẵn trong dump
 Repo `lab/legacy-express` (soạn 24/11 cùng Ch3): API Express 4.17 kiểu callback, Node 14 (`.nvmrc`), moment 2.24, Jest 26 + supertest 4, lockfile v1
 (npm 6) — dùng tiếp cho 7.4. Lỗi THẬT cố ý: `Math.ceil` ngày lẻ (Node 20.000 ≠ Java 18.000 cho phiếu 1 lúc 10:00 24/11/2026), `==` so id,
 `lib/kho.js` try/catch bọc cả callback (callback gọi hai lần ⇒ "loi doc du lieu"), Express in stack trace khi NODE_ENV≠production.
-⇒ **CHƯA đẩy R2**: `ZIP_EXPRESS` (`files/courses/doc-code-cu-va-refactor/legacy-express-v1.zip`), gói: `(cd lab && zip -qr /tmp/legacy-express-v1.zip legacy-express -x 'legacy-express/node_modules/*')`.
+⇒ Đã đẩy R2 23/12/2026: `ZIP_EXPRESS` (`files/courses/doc-code-cu-va-refactor/legacy-express-v1.zip`), gói: `(cd lab && zip -qr /tmp/legacy-express-v1.zip legacy-express -x 'legacy-express/node_modules/*')`.
 Lời giải Ch3: `lab/loi-giai/ch3/` (README trong đó). Phát hiện mới từ Ch3 (dùng cho Ch5–8): trả cùng phiếu hai lần vẫn "thành công" và cộng bản sách ma;
 `readerId` không phải số in lỗi SQL thô (mã 200); `bookId` lạ ⇒ "Illegal operation on empty result set"; ExportServlet ghi tệp tên `C:\thuvien\export\books.csv`
 và CSV đổi theo `file.encoding`; dump không có `DROP PROCEDURE` (nạp lần 2 lỗi 1304); nạp fixture bằng client `mysql` phải `--default-character-set=utf8mb4`;
@@ -206,7 +206,7 @@ Còn lại cho Ch7–8: TV-96 cookie giả (bí mật "thuvien2016" trong TokenU
 
 **Chương 7 (24/11):** nhánh `ch7` (từ `ch6`) — Java 7 commit (49 test giữ nguyên), Node 3 commit (21 test). Nhánh phụ: `ch7-rewrite` (Java, output
 OpenRewrite nguyên văn + sửa), `thu-express5` (Node). **Repo lab MỚI `lab/legacy-spring-api`** (Spring Boot 2.5.15, Java 8, H2, 8 test MockMvc;
-1 commit, dựng lại bằng `lab/_tao-git-spring.sh` ⇒ mã băm `644975a` như trong bài) ⇒ **CẦN gói + đẩy R2 `legacy-spring-api-v1.zip`**
+1 commit, dựng lại bằng `lab/_tao-git-spring.sh` ⇒ mã băm `644975a` như trong bài) ⇒ Đã đẩy R2 23/12/2026 `legacy-spring-api-v1.zip`
 (`ZIP_SPRING` khai trong s07): `bash lab/_tao-git-spring.sh lab/legacy-spring-api /tmp/x/legacy-spring-api && (cd /tmp/x && zip -qr legacy-spring-api-v1.zip legacy-spring-api)`.
 Lời giải `lab/loi-giai/ch7/` (README trong đó). KHÔNG đổi nguồn `lab/legacy-thu-vien` / `lab/legacy-express` (zip như Ch4).
 Cấu trúc sau Ch7 (Ch8–9 dựa vào): Java 17 (`maven.compiler.release` 17 + enforcer [17,)), compiler 3.13.0, war 3.4.0, surefire 3.5.2, sourceEncoding UTF-8;

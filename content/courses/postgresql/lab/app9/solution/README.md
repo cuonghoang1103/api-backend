@@ -10,7 +10,7 @@ are on the lab page: **Lab 9 — CT Shop: an API for the mobile app** (after Cha
 ## 0 · What you need / Cần có
 - **Node.js 22** (`node -v` ⇒ v22.x) — <https://nodejs.org> (Windows: the installer; macOS: `brew install node@22`; Linux: nvm or your distro).
 - **Docker** with the PostgreSQL 17 container of lesson 0.3, published on port **5444**, password **123456**:
-  `docker run -d --name pgdemo -e POSTGRES_PASSWORD=123456 -p 5444:5432 postgres:17`
+  `docker run -d --name pgdemo -e POSTGRES_PASSWORD=123456 -p 127.0.0.1:5444:5432 postgres:17`
   (your container of lesson 0.3 may be called `pg17` — then write `pg17` wherever this file says `pgdemo`).
 - `lab9-start.sql` from the lab page (the standard CT Shop + 2023–2024 history: 302.000 orders).
 

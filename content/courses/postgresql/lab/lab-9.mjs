@@ -7,12 +7,14 @@
  * migrate resolve --applied), directUrl, ALTER DEFAULT PRIVILEGES, Prisma cursor, P2024/P2028/P2034/P2022, autocannon, node:test.
  * Mọi output = chạy THẬT: container nháp postgres:17 (17.11) cổng 5444 như máy người học, DB ctlab9 (lab9-start.sql) + ctlab9_test (dựng từ migration),
  * Node 22.23.3, npm ci từ package-lock.json của app9/. O / F SINH TỰ ĐỘNG từ output thật + mã app9/ (scratchpad lab9/mk9.mjs) — không gõ tay.
- * Mã app: lab/app9/{starter,solution}/ (zip tất định bằng app9/dong-goi.py ⇒ R2 PG/labs/v1/lab9-*.zip).
+ * Mã app: lab/app9/{starter,solution}/ (zip tất định bằng app9/dong-goi.py ⇒ R2 PG/labs/v2/lab9-*.zip).
  * LUẬT escaping như các tệp chương: không backtick trần, ${ trong mã → \${, < > trong mã → esc().
  */
 import G from '../giang/pg-lab-9.mjs';
 
 const F_URL = 'https://media.cuongthai.com/files/academy/PG/labs/v1';
+/** Gói app đóng lại 23/12/2026: lệnh docker trong README chỉ mở cổng ở 127.0.0.1. Tên tệp trong zip không đổi. */
+const F_ZIP = 'https://media.cuongthai.com/files/academy/PG/labs/v2';
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const code = (s, lang = 'sql') => `<pre><code class="language-${lang}">${esc(s).split('\n').map((l) => l.replace(lang === 'sql' ? /(--.*)$/ : lang === 'bash' ? /(\s#\s.*)$/ : /(\/\/.*)$/, '<span class="tok-comment">$1</span>')).join('\n')}</code></pre>`;
 const out = (s) => `<div class="out">${esc(s)}</div>`;
@@ -1190,8 +1192,8 @@ diff before.txt after.txt   # Windows PowerShell: Compare-Object (Get-Content be
 
 const FILES = (vi) => [
   [`${F_URL}/lab9-start.sql`, '🧩', 'lab9-start.sql', vi ? 'CT Shop chuẩn (lược đồ + dữ liệu như Lab 1–8) + lịch sử 2023–2024 từ hệ thống cũ: 302.000 đơn, 605.000 dòng đơn, 277.376 thanh toán (tất định, ~15 giây, ~120 MB) + danh sách việc C1–C9' : 'The standard CT Shop (schema + data as in Labs 1–8) + 2023–2024 history from the old system: 302.000 orders, 605.000 order lines, 277.376 payments (deterministic, ~15 s, ~120 MB) + the C1–C9 to-do list'],
-  [`${F_URL}/lab9-starter.zip`, '📦', 'lab9-starter.zip', vi ? 'App khởi đầu: Express 5 + Prisma 5.22 chạy được ngay, các chỗ TODO đánh số C1–C9, script đo (N+1, hai người mua, thử tải), 8 test tích hợp là "người chấm", README lệnh cho macOS / Linux / Windows' : 'The starter app: Express 5 + Prisma 5.22, runs as is, TODOs numbered C1–C9, measuring scripts (N+1, two buyers, load test), 8 integration tests as the grader, a README with macOS / Linux / Windows commands'],
-  [`${F_URL}/lab9-solution.zip`, '🔑', 'lab9-solution.zip', vi ? 'Đáp án đầy đủ: roles.sql, 5 migration (baseline 0_init sửa tay, expand, contract, 2 chỉ mục CONCURRENTLY), checkout + thử lại, thanh toán, báo cáo — mở sau khi tự làm' : 'The full solution: roles.sql, 5 migrations (hand-completed 0_init baseline, expand, contract, 2 CONCURRENTLY indexes), checkout + retry, payment, report — open after your own attempt'],
+  [`${F_ZIP}/lab9-starter.zip`, '📦', 'lab9-starter.zip', vi ? 'App khởi đầu: Express 5 + Prisma 5.22 chạy được ngay, các chỗ TODO đánh số C1–C9, script đo (N+1, hai người mua, thử tải), 8 test tích hợp là "người chấm", README lệnh cho macOS / Linux / Windows' : 'The starter app: Express 5 + Prisma 5.22, runs as is, TODOs numbered C1–C9, measuring scripts (N+1, two buyers, load test), 8 integration tests as the grader, a README with macOS / Linux / Windows commands'],
+  [`${F_ZIP}/lab9-solution.zip`, '🔑', 'lab9-solution.zip', vi ? 'Đáp án đầy đủ: roles.sql, 5 migration (baseline 0_init sửa tay, expand, contract, 2 chỉ mục CONCURRENTLY), checkout + thử lại, thanh toán, báo cáo — mở sau khi tự làm' : 'The full solution: roles.sql, 5 migrations (hand-completed 0_init baseline, expand, contract, 2 CONCURRENTLY indexes), checkout + retry, payment, report — open after your own attempt'],
 ].map(([h, i, t, s]) => card(h, i, t, s, vi ? 'TẢI VỀ →' : 'DOWNLOAD →')).join('\n');
 
 const ans = (lang, k, html) => details(lang === 'en' ? `Answer — ${k}` : `Đáp án — ${k}`, html);

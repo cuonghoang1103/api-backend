@@ -13,7 +13,7 @@
  */
 export { java, xml, sql, bash, props, yml, out, tl, giai, esc, js } from '../spring-boot/_chung.mjs';
 
-export const ZIP_LAB = 'https://media.cuongthai.com/files/courses/doc-code-cu-va-refactor/legacy-thu-vien-v1.zip';
+export const ZIP_LAB = 'https://media.cuongthai.com/files/courses/doc-code-cu-va-refactor/legacy-thu-vien-v2.zip';
 
 /** Repo Node cũ (soạn 24/11/2026 cùng Chương 3): ./lab/legacy-express — API Express 4 kiểu callback, Node 14, moment, Jest 26.
  *  Gói: (cd lab && zip -qr /tmp/legacy-express-v1.zip legacy-express -x 'legacy-express/node_modules/*') rồi đẩy R2 đúng đường dưới. */

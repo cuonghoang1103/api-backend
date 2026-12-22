@@ -25,7 +25,7 @@ export default function DongHoNho({ lang }: { lang: 'vi' | 'en' }) {
         <button type="button" className={s.tron} aria-label={t.datLai} title={t.datLai} onClick={dhLai}><RotateCcw size={17} aria-hidden /></button>
         <button type="button" className={s.chinh} onClick={() => { if (!KIEU.includes(dh.kieu)) dhKieu('tap'); dhBam(); }}>{chay ? <Pause size={17} aria-hidden /> : <Play size={17} aria-hidden />}{chay ? t.tamDung : dh.nghi ? t.batDauNghi : dh.batDau !== null || dh.bamCong > 0 ? t.tiepTuc : t.batDau}</button>
       </div>
-      <p className={s.ghi}>{t.tong(homNay.phien, homNay.phut)}</p>
+      <p className={s.ghi}>{homNay.phien ? t.homNayNgan(homNay.phien, homNay.phut) : t.tong(0, 0)}</p>
     </section>
   );
 }

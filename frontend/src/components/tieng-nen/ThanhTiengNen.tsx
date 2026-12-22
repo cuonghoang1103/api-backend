@@ -29,7 +29,7 @@ export default function ThanhTiengNen() {
     return () => window.removeEventListener('ct-kg:hoi', bao);
   }, [bat, dh]);
   useEffect(() => (bat ? theoDoiGiong() : undefined), [bat]);
-  useEffect(() => (trongCanh ? undefined : ngheHetGio((k) => { toast.success(k.viec === 'tap' ? t.hetTap(k.phut, k.nghiPhut) : k.viec === 'nghi' ? t.hetNghi : t.hetDem, { duration: 12_000 }); })), [trongCanh, t]);
+  useEffect(() => (trongCanh ? undefined : ngheHetGio((k) => { toast.success(k.viec === 'tap' ? t.hetTap(k.phut, k.nghiPhut) : k.viec === 'nghi' ? t.hetNghi : t.hetDem, { id: 'kg-het-gio', duration: 12_000 }); })), [trongCanh, t]);
   if (trongCanh || coNut || (!bat && !dh && !mo)) return null;
   return (
     <div className={s.nho}>

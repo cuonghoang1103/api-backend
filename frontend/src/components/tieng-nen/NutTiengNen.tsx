@@ -20,9 +20,10 @@ export default function NutTiengNen({ lang, className, nhan, coGiong, coIcon = 1
   // App desktop không dùng layout của web ⇒ không có phần chạy toàn trang; nút tự mang theo, và rời trang thì tắt tiếng (không còn chỗ bấm tắt).
   const [tuCho, setTuCho] = useState(false);
   useEffect(() => {
-    if (document.documentElement.dataset.kgCho) return;
-    setTuCho(true);
-    return () => { if (document.documentElement.dataset.kgKho) void import('@/lib/khongGian/kho').then((m) => m.useKhongGian.getState().tatTieng()); };
+    // Layout gắn phần của nó sau nút này một nhịp ⇒ đợi rồi mới kết luận là không có.
+    let minh = false;
+    const h = setTimeout(() => { if (!document.documentElement.dataset.kgCho) { minh = true; setTuCho(true); } }, 1000);
+    return () => { clearTimeout(h); if (minh && document.documentElement.dataset.kgKho) void import('@/lib/khongGian/kho').then((m) => m.useKhongGian.getState().tatTieng()); };
   }, []);
   // Kho tải rồi (đã từng bấm) thì nó báo trạng thái qua sự kiện; nút tự nó không kéo kho vào trang.
   useEffect(() => {

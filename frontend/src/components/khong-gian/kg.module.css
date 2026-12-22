@@ -116,6 +116,7 @@ li[data-xong] .viec span{text-decoration:line-through;color:#b9a88f}
 
 .soan label{display:block;margin:14px 0 0;font-weight:600}
 .soan label>*{margin-top:6px;font-weight:400}
+.thu{margin-top:14px}
 .soan>p{margin-top:8px}
 .soan .hang{margin-top:16px}
 .podDau{display:flex;align-items:center;gap:12px;margin:14px 0 6px}

@@ -618,6 +618,4671 @@
      "HashMap.newHashMap(1000): 2048 (at size=1)": "HashMap.newHashMap(1000): 2048 (ở size=1)"
     }
    }
+  },
+  "jvc-0-1-doc-ma-nguon-jdk": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"HashMap nở khi đầy 75%\", \"ArrayList tạo sẵn 10 ô\". Ai cũng nói, mỗi nơi nói một kiểu. Bài này dạy bạn tự phân xử bằng chính mã nguồn JDK và vài dòng code chạy được.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hai câu ai cũng nói, đo thật",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "HashMap",
+         "mau": [
+          {
+           "v": "",
+           "t": "vua new: table="
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " threshold=0\nsau put thu "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ": table 0 -> "
+          },
+          {
+           "v": "ok",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": ", threshold="
+          },
+          {
+           "v": "ca",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\nsau put thu "
+          },
+          {
+           "v": "gv",
+           "t": "13"
+          },
+          {
+           "v": "",
+           "t": ": table 16 -> "
+          },
+          {
+           "v": "ok",
+           "t": "32"
+          },
+          {
+           "v": "",
+           "t": ", threshold="
+          },
+          {
+           "v": "ca",
+           "t": "24"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Vừa `new` thì chưa có ngăn nào, chưa phải 16."
+          },
+          {
+           "v": "ok",
+           "t": "16",
+           "nghia": "16 ngăn chỉ xuất hiện ở lần put đầu tiên."
+          },
+          {
+           "v": "ca",
+           "t": "12",
+           "nghia": "Ngưỡng: 16 nhân 0.75."
+          },
+          {
+           "v": "gv",
+           "t": "13",
+           "nghia": "Nở khi phần tử thứ 13 vào, tức là vượt ngưỡng chứ không phải chạm ngưỡng."
+          }
+         ]
+        },
+        {
+         "ten": "ArrayList",
+         "mau": [
+          {
+           "v": "",
+           "t": "vua new, size=0: elementData.length = "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nsau add thu 1: 0 -> "
+          },
+          {
+           "v": "ok",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": "\nsau add thu 11: 10 -> "
+          },
+          {
+           "v": "ok",
+           "t": "15"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Vừa `new` thì mảng dài 0."
+          },
+          {
+           "v": "ok",
+           "t": "10",
+           "nghia": "10 ô được cấp ở lần add đầu."
+          },
+          {
+           "v": "ok",
+           "t": "15",
+           "nghia": "Rồi tăng thêm một nửa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Khi nào hai Integer bằng nhau",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java 05c-valueof.java",
+       "ketQua": [
+        [
+         "valueOf(127)  == valueOf(127)  : true"
+        ],
+        [
+         "valueOf(128)  == valueOf(128)  : false"
+        ]
+       ],
+       "nhan": "Mặc định",
+       "giaiThich": "Javadoc hứa luôn cache từ −128 tới 127. Ngoài khoảng đó không hứa gì."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "java -XX:AutoBoxCacheMax=1000 05c-valueof.java",
+       "ketQua": [
+        [
+         "valueOf(128)  == valueOf(128)  : true"
+        ],
+        [
+         "valueOf(1000) == valueOf(1000) : true"
+        ]
+       ],
+       "nhan": "Thêm một cờ",
+       "sac": "xa",
+       "giaiThich": "Cùng mã, khác cờ, khác kết quả. Vì thế luôn so bằng `equals`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Muốn biết \"Java có đảm bảo điều này không?\", tra ở đâu?",
+      "dapAn": [
+       "Blog nhiều người đọc",
+       "Đặc tả JLS hoặc JVMS",
+       "Mã nguồn của một bản JDK"
+      ],
+      "dung": 1,
+      "vi": "Mã nguồn cho biết bản đó làm thế nào, đặc tả mới là lời hứa cho mọi bản."
+     },
+     {
+      "hoi": "Thí nghiệm chạy đúng trên máy bạn. Kết luận được gì?",
+      "dapAn": [
+       "Đúng cho mọi bản Java",
+       "Đúng cho bản JDK bạn vừa chạy",
+       "Không kết luận được gì"
+      ],
+      "dung": 1,
+      "vi": "Nhưng một phản ví dụ thì đủ để bác bỏ một câu nói chung."
+     },
+     {
+      "hoi": "JEP ghi một tính năng ở trạng thái preview. Đưa lên production được không?",
+      "dapAn": [
+       "Được",
+       "Không nên: phải bật cờ riêng và có thể bị đổi hoặc bỏ",
+       "Được nếu biên dịch xong"
+      ],
+      "dung": 1,
+      "vi": "Tệp class dùng preview bị JVM từ chối khi thiếu `--enable-preview`."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"HashMap grows at 75% full\", \"ArrayList starts with 10 slots\". Everybody says it, and nobody agrees on the details. This lesson teaches you to settle it yourself with the JDK source and a few lines you can run.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Two things everybody says, measured",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "HashMap",
+         "mau": [
+          {
+           "v": "",
+           "t": "just created: table="
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": " threshold=0\nafter put "
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": ": table 0 -> "
+          },
+          {
+           "v": "ok",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": ", threshold="
+          },
+          {
+           "v": "ca",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\nafter put "
+          },
+          {
+           "v": "gv",
+           "t": "13"
+          },
+          {
+           "v": "",
+           "t": ": table 16 -> "
+          },
+          {
+           "v": "ok",
+           "t": "32"
+          },
+          {
+           "v": "",
+           "t": ", threshold="
+          },
+          {
+           "v": "ca",
+           "t": "24"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Right after `new` there are no buckets at all, not 16."
+          },
+          {
+           "v": "ok",
+           "t": "16",
+           "nghia": "The 16 buckets only appear on the first put."
+          },
+          {
+           "v": "ca",
+           "t": "12",
+           "nghia": "The threshold: 16 times 0.75."
+          },
+          {
+           "v": "gv",
+           "t": "13",
+           "nghia": "It grows as the 13th entry goes in: past the threshold, not at it."
+          }
+         ]
+        },
+        {
+         "ten": "ArrayList",
+         "mau": [
+          {
+           "v": "",
+           "t": "just created, size=0: elementData.length = "
+          },
+          {
+           "v": "xa",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": "\nafter add 1: 0 -> "
+          },
+          {
+           "v": "ok",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": "\nafter add 11: 10 -> "
+          },
+          {
+           "v": "ok",
+           "t": "15"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "0",
+           "nghia": "Right after `new` the array has length 0."
+          },
+          {
+           "v": "ok",
+           "t": "10",
+           "nghia": "10 slots are allocated on the first add."
+          },
+          {
+           "v": "ok",
+           "t": "15",
+           "nghia": "Then it grows by half."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "When two Integers are equal",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java 05c-valueof.java",
+       "ketQua": [
+        [
+         "valueOf(127)  == valueOf(127)  : true"
+        ],
+        [
+         "valueOf(128)  == valueOf(128)  : false"
+        ]
+       ],
+       "nhan": "Default",
+       "giaiThich": "The Javadoc promises to cache −128 to 127. Beyond that it promises nothing."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "java -XX:AutoBoxCacheMax=1000 05c-valueof.java",
+       "ketQua": [
+        [
+         "valueOf(128)  == valueOf(128)  : true"
+        ],
+        [
+         "valueOf(1000) == valueOf(1000) : true"
+        ]
+       ],
+       "nhan": "One flag later",
+       "sac": "xa",
+       "giaiThich": "Same code, one flag, a different answer. That is why you compare with `equals`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Where do you look for \"does Java guarantee this?\"",
+      "dapAn": [
+       "A popular blog",
+       "The JLS or JVMS specification",
+       "The source of one JDK release"
+      ],
+      "dung": 1,
+      "vi": "Source tells you what one release does. The specification is the promise for all of them."
+     },
+     {
+      "hoi": "Your experiment works on your machine. What have you shown?",
+      "dapAn": [
+       "It holds for every Java version",
+       "It holds for the JDK you just ran",
+       "Nothing"
+      ],
+      "dung": 1,
+      "vi": "One counterexample, though, is enough to sink a general claim."
+     },
+     {
+      "hoi": "A JEP says a feature is in preview. Can it go to production?",
+      "dapAn": [
+       "Yes",
+       "Better not: it needs a flag and may change or disappear",
+       "Yes, if it compiles"
+      ],
+      "dung": 1,
+      "vi": "The JVM refuses preview class files unless you pass `--enable-preview`."
+     }
+    ],
+    "dichTu": {
+     "just created: table=0 threshold=0": "vua new: table=0 threshold=0",
+     "after put 1: table 0 -> 16, threshold=12": "sau put thu 1: table 0 -> 16, threshold=12",
+     "after put 13: table 16 -> 32, threshold=24": "sau put thu 13: table 16 -> 32, threshold=24",
+     "just created, size=0: elementData.length = 0": "vua new, size=0: elementData.length = 0",
+     "after add 1: 0 -> 10": "sau add thu 1: 0 -> 10",
+     "after add 11: 10 -> 15": "sau add thu 11: 10 -> 15"
+    }
+   }
+  },
+  "jvc-1-1-bytecode-javap": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`int i = 5; i = i++;` xong thì i bằng mấy? Đoán thì cãi nhau cả buổi. Mở bytecode ra, bạn thấy câu trả lời trong bảy dòng.",
+    "moXe": {
+     "nhan": "Đọc bytecode",
+     "tieuDe": "Vì sao i vẫn là 5",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "i = i++",
+         "mau": [
+          {
+           "v": "",
+           "t": "2: "
+          },
+          {
+           "v": "tu",
+           "t": "iload_0"
+          },
+          {
+           "v": "",
+           "t": "\n3: "
+          },
+          {
+           "v": "xa",
+           "t": "iinc"
+          },
+          {
+           "v": "",
+           "t": "          0, 1\n6: "
+          },
+          {
+           "v": "ok",
+           "t": "istore_0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "iload_0",
+           "nghia": "Đặt giá trị cũ, số 5, lên ngăn xếp."
+          },
+          {
+           "v": "xa",
+           "t": "iinc",
+           "nghia": "Tăng biến lên 6, ngay trong ô biến."
+          },
+          {
+           "v": "ok",
+           "t": "istore_0",
+           "nghia": "Lấy số 5 trên ngăn xếp ghi đè lên biến. Số 6 biến mất."
+          }
+         ]
+        },
+        {
+         "ten": "cong(3, 4)",
+         "mau": [
+          {
+           "v": "",
+           "t": "0: "
+          },
+          {
+           "v": "tu",
+           "t": "iload_1"
+          },
+          {
+           "v": "",
+           "t": "\n1: "
+          },
+          {
+           "v": "tu",
+           "t": "iload_2"
+          },
+          {
+           "v": "",
+           "t": "\n2: "
+          },
+          {
+           "v": "ca",
+           "t": "iadd"
+          },
+          {
+           "v": "",
+           "t": "\n3: "
+          },
+          {
+           "v": "ok",
+           "t": "istore_3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "iload_1",
+           "nghia": "Đặt a lên ngăn xếp. Ô 0 dành cho `this`."
+          },
+          {
+           "v": "ca",
+           "t": "iadd",
+           "nghia": "Lấy hai số trên cùng, cộng lại, đặt kết quả về chỗ cũ."
+          },
+          {
+           "v": "ok",
+           "t": "istore_3",
+           "nghia": "Cất vào biến c."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Chạy trên máy tôi được, lên VPS thì chết",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số phiên bản trong tệp class",
+       "moTa": "Bằng 44 cộng số bản Java. JVM cũ gặp số lớn hơn thì từ chối bằng `UnsupportedClassVersionError`.",
+       "nhom": [
+        {
+         "ten": "--release 8",
+         "ghiChu": "Java 8",
+         "so": 52
+        },
+        {
+         "ten": "--release 11",
+         "ghiChu": "Java 11",
+         "so": 55
+        },
+        {
+         "ten": "--release 17",
+         "ghiChu": "Java 17",
+         "so": 61
+        },
+        {
+         "ten": "--release 21",
+         "ghiChu": "Java 21",
+         "so": 65
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Lỗi ghi \"class file version 65.0\" mà máy chủ chỉ chạy tới 61. Chuyện gì?",
+      "dapAn": [
+       "Tệp class bị hỏng",
+       "Biên dịch bằng Java 21, chạy trên Java 17",
+       "Thiếu thư viện"
+      ],
+      "dung": 1,
+      "vi": "Nâng Java trên máy chủ, hoặc biên dịch với `--release 17`."
+     },
+     {
+      "hoi": "Đổi hằng `static final int` ở thư viện, chỉ biên dịch lại thư viện. App thấy giá trị nào?",
+      "dapAn": [
+       "Giá trị mới",
+       "Giá trị cũ",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "javac đã chép thẳng giá trị vào class của app. Phải biên dịch lại cả hai."
+     },
+     {
+      "hoi": "Mật khẩu viết thẳng trong mã, chỉ giao tệp .class. Có kín không?",
+      "dapAn": [
+       "Kín, vì đã biên dịch",
+       "Không, chuỗi nằm nguyên trong tệp",
+       "Kín nếu lớp là private"
+      ],
+      "dung": 1,
+      "vi": "`grep` thường cũng tìm thấy."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`int i = 5; i = i++;` What is i now? You can argue all afternoon, or open the bytecode and see the answer in seven lines.",
+    "moXe": {
+     "nhan": "Read the bytecode",
+     "tieuDe": "Why i is still 5",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "i = i++",
+         "mau": [
+          {
+           "v": "",
+           "t": "2: "
+          },
+          {
+           "v": "tu",
+           "t": "iload_0"
+          },
+          {
+           "v": "",
+           "t": "\n3: "
+          },
+          {
+           "v": "xa",
+           "t": "iinc"
+          },
+          {
+           "v": "",
+           "t": "          0, 1\n6: "
+          },
+          {
+           "v": "ok",
+           "t": "istore_0"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "iload_0",
+           "nghia": "Push the old value, 5, onto the stack."
+          },
+          {
+           "v": "xa",
+           "t": "iinc",
+           "nghia": "Raise the variable itself to 6."
+          },
+          {
+           "v": "ok",
+           "t": "istore_0",
+           "nghia": "Take the 5 off the stack and write it over the variable. The 6 is gone."
+          }
+         ]
+        },
+        {
+         "ten": "cong(3, 4)",
+         "mau": [
+          {
+           "v": "",
+           "t": "0: "
+          },
+          {
+           "v": "tu",
+           "t": "iload_1"
+          },
+          {
+           "v": "",
+           "t": "\n1: "
+          },
+          {
+           "v": "tu",
+           "t": "iload_2"
+          },
+          {
+           "v": "",
+           "t": "\n2: "
+          },
+          {
+           "v": "ca",
+           "t": "iadd"
+          },
+          {
+           "v": "",
+           "t": "\n3: "
+          },
+          {
+           "v": "ok",
+           "t": "istore_3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "iload_1",
+           "nghia": "Push a. Slot 0 is taken by `this`."
+          },
+          {
+           "v": "ca",
+           "t": "iadd",
+           "nghia": "Pop the top two, add them, push the result."
+          },
+          {
+           "v": "ok",
+           "t": "istore_3",
+           "nghia": "Store it in c."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Works on my machine, dies on the server",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "The version number inside a class file",
+       "moTa": "44 plus the Java release. An older JVM that meets a bigger number refuses with `UnsupportedClassVersionError`.",
+       "nhom": [
+        {
+         "ten": "--release 8",
+         "ghiChu": "Java 8",
+         "so": 52
+        },
+        {
+         "ten": "--release 11",
+         "ghiChu": "Java 11",
+         "so": 55
+        },
+        {
+         "ten": "--release 17",
+         "ghiChu": "Java 17",
+         "so": 61
+        },
+        {
+         "ten": "--release 21",
+         "ghiChu": "Java 21",
+         "so": 65
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The error says class file version 65.0 but the server only accepts 61. What happened?",
+      "dapAn": [
+       "The class file is damaged",
+       "Compiled with Java 21, run on Java 17",
+       "A library is missing"
+      ],
+      "dung": 1,
+      "vi": "Upgrade the server, or compile with `--release 17`."
+     },
+     {
+      "hoi": "You change a `static final int` in a library and recompile only the library. What does the app see?",
+      "dapAn": [
+       "The new value",
+       "The old value",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "javac copied the value into the app's class. Recompile both."
+     },
+     {
+      "hoi": "A password sits in the code and you ship only the .class file. Is it hidden?",
+      "dapAn": [
+       "Yes, it is compiled",
+       "No, the string is in the file as it is",
+       "Yes, if the class is private"
+      ],
+      "dung": 1,
+      "vi": "Plain `grep` finds it."
+     }
+    ]
+   }
+  },
+  "jvc-1-2-classloader": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"class Tien cannot be cast to class Tien\". Cùng tên, cùng mã, mà JVM nói là hai lớp khác nhau. Hiểu ai nạp lớp thì câu này hết vô lý.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ai nạp lớp nào",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Ba bộ nạp",
+         "mau": [
+          {
+           "v": "le",
+           "t": "String"
+          },
+          {
+           "v": "",
+           "t": "           -> null ("
+          },
+          {
+           "v": "ca",
+           "t": "bootstrap"
+          },
+          {
+           "v": "",
+           "t": ")\n"
+          },
+          {
+           "v": "le",
+           "t": "java.sql.Date"
+          },
+          {
+           "v": "",
+           "t": "    -> jdk.internal.loader.ClassLoaders$PlatformClassLoader ["
+          },
+          {
+           "v": "ca",
+           "t": "platform"
+          },
+          {
+           "v": "",
+           "t": "]\n"
+          },
+          {
+           "v": "le",
+           "t": "BaBoNap"
+          },
+          {
+           "v": "",
+           "t": "          -> jdk.internal.loader.ClassLoaders$AppClassLoader ["
+          },
+          {
+           "v": "ca",
+           "t": "app"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "bootstrap",
+           "nghia": "Lõi JDK. Viết bằng mã máy nên Java thấy là null."
+          },
+          {
+           "v": "ca",
+           "t": "platform",
+           "nghia": "Các module JDK ngoài lõi, ví dụ java.sql."
+          },
+          {
+           "v": "ca",
+           "t": "app",
+           "nghia": "Mã của bạn và mọi thư viện trên classpath."
+          }
+         ]
+        },
+        {
+         "ten": "ClassCastException",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ClassCastException"
+          },
+          {
+           "v": "",
+           "t": ": class Tien cannot be cast to class Tien (Tien is in unnamed module of loader "
+          },
+          {
+           "v": "tu",
+           "t": "'con-truoc'"
+          },
+          {
+           "v": "",
+           "t": " @23fc625e; Tien is in unnamed module of loader "
+          },
+          {
+           "v": "ok",
+           "t": "'app'"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "'con-truoc'",
+           "nghia": "Bộ nạp tự viết đã nạp một bản Tien riêng."
+          },
+          {
+           "v": "ok",
+           "t": "'app'",
+           "nghia": "Bộ nạp thường nạp bản kia. Với JVM, một lớp là tên cộng với bộ nạp."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Hỏi cha trước, tự làm sau",
+     "gioiThieu": "Mã của bạn cần lớp `String`.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "app",
+         "phu": "bộ nạp của bạn"
+        },
+        {
+         "id": "p",
+         "ten": "platform",
+         "phu": "cha"
+        },
+        {
+         "id": "b",
+         "ten": "bootstrap",
+         "phu": "gốc"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "có chưa?",
+         "dong": "java.lang.String"
+        },
+        {
+         "tu": "p",
+         "den": "b",
+         "nhan": "có chưa?",
+         "dong": "java.lang.String"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "có rồi",
+         "ketQua": "duoc",
+         "dong": "String           -> null (bootstrap)"
+        }
+       ],
+       "ketLuan": "Nhờ hỏi cha trước mà không ai cài được một lớp `String` giả vào ứng dụng của bạn."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Log ghi `Could not initialize class`. Tệp class có thiếu không?",
+      "dapAn": [
+       "Có",
+       "Không, khối static của nó đã nổ từ trước",
+       "Sai tên gói"
+      ],
+      "dung": 1,
+      "vi": "Kéo log ngược lên tìm `ExceptionInInitializerError` đầu tiên."
+     },
+     {
+      "hoi": "Đọc hằng `Mon.HANG = 7` có chạy khối static của Mon không?",
+      "dapAn": [
+       "Có",
+       "Không, giá trị đã được chép lúc biên dịch",
+       "Tuỳ lúc"
+      ],
+      "dung": 1,
+      "vi": "Đọc trường static thường thì mới khởi tạo lớp."
+     },
+     {
+      "hoi": "Deploy lại nhiều lần thì `OutOfMemoryError: Metaspace`. Nghi gì trước?",
+      "dapAn": [
+       "Heap nhỏ",
+       "Có thứ còn giữ bộ nạp lớp cũ",
+       "Quá nhiều String"
+      ],
+      "dung": 1,
+      "vi": "Lớp chỉ được dỡ khi bộ nạp của nó không còn ai giữ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"class Tien cannot be cast to class Tien\". Same name, same code, and the JVM insists they are two classes. Once you know who loaded each one, it stops being absurd.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Who loaded which class",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Three loaders",
+         "mau": [
+          {
+           "v": "le",
+           "t": "String"
+          },
+          {
+           "v": "",
+           "t": "           -> null ("
+          },
+          {
+           "v": "ca",
+           "t": "bootstrap"
+          },
+          {
+           "v": "",
+           "t": ")\n"
+          },
+          {
+           "v": "le",
+           "t": "java.sql.Date"
+          },
+          {
+           "v": "",
+           "t": "    -> jdk.internal.loader.ClassLoaders$PlatformClassLoader ["
+          },
+          {
+           "v": "ca",
+           "t": "platform"
+          },
+          {
+           "v": "",
+           "t": "]\n"
+          },
+          {
+           "v": "le",
+           "t": "BaBoNap"
+          },
+          {
+           "v": "",
+           "t": "          -> jdk.internal.loader.ClassLoaders$AppClassLoader ["
+          },
+          {
+           "v": "ca",
+           "t": "app"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "bootstrap",
+           "nghia": "The JDK core. It is native code, so Java sees null."
+          },
+          {
+           "v": "ca",
+           "t": "platform",
+           "nghia": "JDK modules outside the core, such as java.sql."
+          },
+          {
+           "v": "ca",
+           "t": "app",
+           "nghia": "Your code and every library on the classpath."
+          }
+         ]
+        },
+        {
+         "ten": "ClassCastException",
+         "mau": [
+          {
+           "v": "xa",
+           "t": "ClassCastException"
+          },
+          {
+           "v": "",
+           "t": ": class Tien cannot be cast to class Tien (Tien is in unnamed module of loader "
+          },
+          {
+           "v": "tu",
+           "t": "'con-truoc'"
+          },
+          {
+           "v": "",
+           "t": " @23fc625e; Tien is in unnamed module of loader "
+          },
+          {
+           "v": "ok",
+           "t": "'app'"
+          },
+          {
+           "v": "",
+           "t": ")"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "'con-truoc'",
+           "nghia": "A hand-written child-first loader loaded its own copy of Tien."
+          },
+          {
+           "v": "ok",
+           "t": "'app'",
+           "nghia": "The normal loader loaded the other. To the JVM a class is its name plus its loader."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Ask the parent first",
+     "gioiThieu": "Your code needs the `String` class.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "app",
+         "phu": "your loader"
+        },
+        {
+         "id": "p",
+         "ten": "platform",
+         "phu": "parent"
+        },
+        {
+         "id": "b",
+         "ten": "bootstrap",
+         "phu": "the root"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "p",
+         "nhan": "have it?",
+         "dong": "java.lang.String"
+        },
+        {
+         "tu": "p",
+         "den": "b",
+         "nhan": "have it?",
+         "dong": "java.lang.String"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "yes",
+         "ketQua": "duoc",
+         "dong": "String           -> null (bootstrap)"
+        }
+       ],
+       "ketLuan": "Because parents are asked first, nobody can slip a fake `String` into your app."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The log says `Could not initialize class`. Is the class file missing?",
+      "dapAn": [
+       "Yes",
+       "No, its static block blew up earlier",
+       "The package name is wrong"
+      ],
+      "dung": 1,
+      "vi": "Scroll up and find the first `ExceptionInInitializerError`."
+     },
+     {
+      "hoi": "Does reading the constant `Mon.HANG = 7` run the static block of Mon?",
+      "dapAn": [
+       "Yes",
+       "No, the value was copied at compile time",
+       "Sometimes"
+      ],
+      "dung": 1,
+      "vi": "Reading an ordinary static field is what initialises the class."
+     },
+     {
+      "hoi": "After many redeploys you get `OutOfMemoryError: Metaspace`. What do you suspect?",
+      "dapAn": [
+       "A small heap",
+       "Something still holds the old class loader",
+       "Too many strings"
+      ],
+      "dung": 1,
+      "vi": "Classes are unloaded only when nobody holds their loader."
+     }
+    ]
+   }
+  },
+  "jvc-1-3-vung-nho-doi-tuong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Đặt `-Xmx512m` mà tiến trình chiếm 651 MB. Không phải rò rỉ. Heap chỉ là một trong nhiều vùng nhớ, và bài này hỏi thẳng JVM xem phần còn lại ở đâu.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Hỏi JVM đang dùng gì",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "NMT",
+         "mau": [
+          {
+           "v": "",
+           "t": "Total: reserved="
+          },
+          {
+           "v": "nh",
+           "t": "2232MB"
+          },
+          {
+           "v": "",
+           "t": ", committed="
+          },
+          {
+           "v": "xa",
+           "t": "651MB"
+          },
+          {
+           "v": "",
+           "t": "\n-                 "
+          },
+          {
+           "v": "ca",
+           "t": "Java Heap"
+          },
+          {
+           "v": "",
+           "t": " (reserved=520MB, committed="
+          },
+          {
+           "v": "ok",
+           "t": "258MB"
+          },
+          {
+           "v": "",
+           "t": ")\n-                    "
+          },
+          {
+           "v": "ca",
+           "t": "Thread"
+          },
+          {
+           "v": "",
+           "t": " (reserved=252MB, committed="
+          },
+          {
+           "v": "ai",
+           "t": "252MB"
+          },
+          {
+           "v": "",
+           "t": ")\n-                        "
+          },
+          {
+           "v": "ca",
+           "t": "GC"
+          },
+          {
+           "v": "",
+           "t": " (reserved=61MB, committed=56MB)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "2232MB",
+           "nghia": "reserved: địa chỉ đã giữ chỗ, chưa tốn RAM."
+          },
+          {
+           "v": "xa",
+           "t": "651MB",
+           "nghia": "committed: phần đã được cấp thật. Đây là số cần nhìn."
+          },
+          {
+           "v": "ok",
+           "t": "258MB",
+           "nghia": "Heap chưa tới một nửa tổng số."
+          },
+          {
+           "v": "ai",
+           "t": "252MB",
+           "nghia": "100 luồng, mỗi luồng một stack riêng."
+          }
+         ]
+        },
+        {
+         "ten": "Một đối tượng",
+         "mau": [
+          {
+           "v": "",
+           "t": "MotByte      cỡ="
+          },
+          {
+           "v": "ok",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " byte | trường: "
+          },
+          {
+           "v": "tu",
+           "t": "a@12"
+          },
+          {
+           "v": "",
+           "t": "\nMotLong      cỡ="
+          },
+          {
+           "v": "xa",
+           "t": "24"
+          },
+          {
+           "v": "",
+           "t": " byte | trường: "
+          },
+          {
+           "v": "tu",
+           "t": "a@16"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "a@12",
+           "nghia": "Trường đầu bắt đầu ở byte 12: trước nó là 12 byte thẻ tên."
+          },
+          {
+           "v": "ok",
+           "t": "16",
+           "nghia": "Một byte dữ liệu mà tốn 16, vì cỡ làm tròn lên bội của 8."
+          },
+          {
+           "v": "xa",
+           "t": "24",
+           "nghia": "long phải nằm ở địa chỉ chia hết cho 8 nên nhảy tới byte 16."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Cùng 512 KB stack, sâu khác nhau",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số lời gọi lồng nhau trước khi tràn",
+       "moTa": "Hàm càng nhiều tham số thì mỗi khung càng to.",
+       "nhom": [
+        {
+         "ten": "hàm nhẹ",
+         "ghiChu": "không tham số",
+         "so": 4201
+        },
+        {
+         "ten": "hàm nặng",
+         "ghiChu": "8 tham số long",
+         "so": 1799
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Container giới hạn 512 MB, đặt `-Xmx512m`. Ổn không?",
+      "dapAn": [
+       "Ổn",
+       "Không, luồng, GC và Metaspace nằm ngoài heap sẽ làm nó bị giết",
+       "Chỉ chậm hơn"
+      ],
+      "dung": 1,
+      "vi": "Chừa chỗ cho phần ngoài heap."
+     },
+     {
+      "hoi": "Heap 31 GB và 32 GB, bên nào chứa được nhiều đối tượng nhỏ hơn?",
+      "dapAn": [
+       "32 GB",
+       "Có thể là 31 GB, vì từ 32 GB con trỏ không nén được nữa",
+       "Như nhau"
+      ],
+      "dung": 1,
+      "vi": "Con trỏ từ 4 byte thành 8 byte, mọi đối tượng cùng phình ra."
+     },
+     {
+      "hoi": "Trường static nằm ở đâu?",
+      "dapAn": [
+       "Trên stack",
+       "Trong đối tượng Class, trên heap",
+       "Trong Metaspace"
+      ],
+      "dung": 1,
+      "vi": "Metaspace giữ mô tả của lớp, không giữ giá trị static."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You set `-Xmx512m` and the process takes 651 MB. It is not a leak. The heap is only one of several areas, and this lesson asks the JVM where the rest went.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Ask the JVM what it uses",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "NMT",
+         "mau": [
+          {
+           "v": "",
+           "t": "Total: reserved="
+          },
+          {
+           "v": "nh",
+           "t": "2232MB"
+          },
+          {
+           "v": "",
+           "t": ", committed="
+          },
+          {
+           "v": "xa",
+           "t": "651MB"
+          },
+          {
+           "v": "",
+           "t": "\n-                 "
+          },
+          {
+           "v": "ca",
+           "t": "Java Heap"
+          },
+          {
+           "v": "",
+           "t": " (reserved=520MB, committed="
+          },
+          {
+           "v": "ok",
+           "t": "258MB"
+          },
+          {
+           "v": "",
+           "t": ")\n-                    "
+          },
+          {
+           "v": "ca",
+           "t": "Thread"
+          },
+          {
+           "v": "",
+           "t": " (reserved=252MB, committed="
+          },
+          {
+           "v": "ai",
+           "t": "252MB"
+          },
+          {
+           "v": "",
+           "t": ")\n-                        "
+          },
+          {
+           "v": "ca",
+           "t": "GC"
+          },
+          {
+           "v": "",
+           "t": " (reserved=61MB, committed=56MB)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "2232MB",
+           "nghia": "reserved: addresses set aside, not RAM yet."
+          },
+          {
+           "v": "xa",
+           "t": "651MB",
+           "nghia": "committed: what was really allocated. This is the number to watch."
+          },
+          {
+           "v": "ok",
+           "t": "258MB",
+           "nghia": "The heap is less than half of the total."
+          },
+          {
+           "v": "ai",
+           "t": "252MB",
+           "nghia": "100 threads, each with its own stack."
+          }
+         ]
+        },
+        {
+         "ten": "One object",
+         "mau": [
+          {
+           "v": "",
+           "t": "MotByte      size="
+          },
+          {
+           "v": "ok",
+           "t": "16"
+          },
+          {
+           "v": "",
+           "t": " byte | fields: "
+          },
+          {
+           "v": "tu",
+           "t": "a@12"
+          },
+          {
+           "v": "",
+           "t": "\nMotLong      size="
+          },
+          {
+           "v": "xa",
+           "t": "24"
+          },
+          {
+           "v": "",
+           "t": " byte | fields: "
+          },
+          {
+           "v": "tu",
+           "t": "a@16"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "a@12",
+           "nghia": "The first field starts at byte 12, after 12 bytes of header."
+          },
+          {
+           "v": "ok",
+           "t": "16",
+           "nghia": "One byte of data costs 16, because sizes round up to a multiple of 8."
+          },
+          {
+           "v": "xa",
+           "t": "24",
+           "nghia": "A long must sit on a multiple of 8, so it moves to byte 16."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Same 512 KB stack, different depth",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Nested calls before it overflows",
+       "moTa": "More parameters mean a bigger frame.",
+       "nhom": [
+        {
+         "ten": "light",
+         "ghiChu": "no parameters",
+         "so": 4201
+        },
+        {
+         "ten": "heavy",
+         "ghiChu": "8 long parameters",
+         "so": 1799
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A container is limited to 512 MB and you set `-Xmx512m`. Is that fine?",
+      "dapAn": [
+       "Yes",
+       "No, threads, GC and Metaspace live outside the heap and will get it killed",
+       "It is just slower"
+      ],
+      "dung": 1,
+      "vi": "Leave room for everything outside the heap."
+     },
+     {
+      "hoi": "A 31 GB heap or a 32 GB heap: which holds more small objects?",
+      "dapAn": [
+       "32 GB",
+       "Possibly 31 GB, because at 32 GB pointers are no longer compressed",
+       "The same"
+      ],
+      "dung": 1,
+      "vi": "Pointers go from 4 to 8 bytes and every object swells."
+     },
+     {
+      "hoi": "Where does a static field live?",
+      "dapAn": [
+       "On the stack",
+       "Inside the Class object, on the heap",
+       "In Metaspace"
+      ],
+      "dung": 1,
+      "vi": "Metaspace holds the description of the class, not static values."
+     }
+    ],
+    "dichTu": {
+     "MotByte size=16 byte | fields: a@12": "MotByte      cỡ=16 byte | trường: a@12",
+     "MotLong size=24 byte | fields: a@16": "MotLong      cỡ=24 byte | trường: a@16",
+     "MotByte      size=16 byte | fields: a@12": "MotByte      cỡ=16 byte | trường: a@12",
+     "MotLong      size=24 byte | fields: a@16": "MotLong      cỡ=24 byte | trường: a@16"
+    }
+   }
+  },
+  "jvc-1-4-gc-chuyen-sau": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Dịch vụ thỉnh thoảng khựng lại một nhịp. Log GC cho biết lúc nào, dừng bao lâu, dọn được bao nhiêu. Đọc được một dòng là đọc được cả tệp.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc một dòng log GC",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Khoẻ",
+         "mau": [
+          {
+           "v": "",
+           "t": "["
+          },
+          {
+           "v": "nh",
+           "t": "0.347s"
+          },
+          {
+           "v": "",
+           "t": "][info][gc] "
+          },
+          {
+           "v": "tu",
+           "t": "GC(3)"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "Pause Young"
+          },
+          {
+           "v": "",
+           "t": " (Normal) (G1 Evacuation Pause) "
+          },
+          {
+           "v": "gv",
+           "t": "62M"
+          },
+          {
+           "v": "",
+           "t": "->"
+          },
+          {
+           "v": "ok",
+           "t": "6M"
+          },
+          {
+           "v": "",
+           "t": "(96M) "
+          },
+          {
+           "v": "ai",
+           "t": "0.849ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Pause Young",
+           "nghia": "Dừng ứng dụng để dọn phần đối tượng mới sinh."
+          },
+          {
+           "v": "gv",
+           "t": "62M",
+           "nghia": "Heap đang dùng trước khi dọn."
+          },
+          {
+           "v": "ok",
+           "t": "6M",
+           "nghia": "Còn lại sau khi dọn. Phần lớn là rác, đúng như mong đợi."
+          },
+          {
+           "v": "ai",
+           "t": "0.849ms",
+           "nghia": "Ứng dụng đứng yên bấy lâu."
+          }
+         ]
+        },
+        {
+         "ten": "Hấp hối",
+         "mau": [
+          {
+           "v": "",
+           "t": "[0.418s][info][gc] "
+          },
+          {
+           "v": "tu",
+           "t": "GC(20)"
+          },
+          {
+           "v": "",
+           "t": " Pause Young (Normal) (G1 Evacuation Pause) ("
+          },
+          {
+           "v": "xa",
+           "t": "Evacuation Failure"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "gv",
+           "t": "96M"
+          },
+          {
+           "v": "",
+           "t": "->"
+          },
+          {
+           "v": "xa",
+           "t": "96M"
+          },
+          {
+           "v": "",
+           "t": "(96M) 1.460ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Evacuation Failure",
+           "nghia": "Không còn chỗ để chép những đối tượng còn sống."
+          },
+          {
+           "v": "gv",
+           "t": "96M",
+           "nghia": "Đầy."
+          },
+          {
+           "v": "xa",
+           "t": "96M",
+           "nghia": "Dọn xong vẫn đầy. Lần sau sẽ là Full GC."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Ba bộ thu gom, lần dừng lâu nhất",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Lần dừng lâu nhất, mili giây",
+       "moTa": "Cùng một khối lượng việc trong 6 giây. ZGC không dừng để dời đối tượng.",
+       "nhom": [
+        {
+         "ten": "G1",
+         "ghiChu": "mặc định",
+         "so": 17.657
+        },
+        {
+         "ten": "Shenandoah",
+         "ghiChu": "dời khi đang chạy",
+         "so": 0.22
+        },
+        {
+         "ten": "ZGC",
+         "ghiChu": "dời khi đang chạy",
+         "so": 0.013
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Log liên tục có dạng 93M->92M(96M). Nghĩa là gì?",
+      "dapAn": [
+       "GC chạy tốt",
+       "Gần như mọi thứ còn sống: heap nhỏ hoặc rò rỉ",
+       "Cần nhiều CPU hơn"
+      ],
+      "dung": 1,
+      "vi": "Dọn mãi không ra chỗ trống thì bước tiếp theo là hết bộ nhớ."
+     },
+     {
+      "hoi": "Đặt `MaxGCPauseMillis` là 5 thì chắc chắn không dừng quá 5 ms?",
+      "dapAn": [
+       "Chắc chắn",
+       "Không, đó là mục tiêu chứ không phải cam kết",
+       "Chỉ đúng với ZGC"
+      ],
+      "dung": 1,
+      "vi": "Đặt quá thấp thì nó dừng nhiều lần hơn và tổng thời gian dừng tăng lên."
+     },
+     {
+      "hoi": "Dùng WeakHashMap làm cache có ổn không?",
+      "dapAn": [
+       "Ổn",
+       "Không, mục có thể biến mất bất cứ lúc nào",
+       "Ổn nếu khoá là String"
+      ],
+      "dung": 1,
+      "vi": "Nó dọn theo việc còn ai giữ khoá hay không, không theo độ cũ."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A service freezes for a beat now and then. The GC log says when, for how long, and how much was freed. Read one line and you can read the whole file.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading one GC line",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Healthy",
+         "mau": [
+          {
+           "v": "",
+           "t": "["
+          },
+          {
+           "v": "nh",
+           "t": "0.347s"
+          },
+          {
+           "v": "",
+           "t": "][info][gc] "
+          },
+          {
+           "v": "tu",
+           "t": "GC(3)"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "Pause Young"
+          },
+          {
+           "v": "",
+           "t": " (Normal) (G1 Evacuation Pause) "
+          },
+          {
+           "v": "gv",
+           "t": "62M"
+          },
+          {
+           "v": "",
+           "t": "->"
+          },
+          {
+           "v": "ok",
+           "t": "6M"
+          },
+          {
+           "v": "",
+           "t": "(96M) "
+          },
+          {
+           "v": "ai",
+           "t": "0.849ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "Pause Young",
+           "nghia": "The app stops while newborn objects are cleaned up."
+          },
+          {
+           "v": "gv",
+           "t": "62M",
+           "nghia": "Heap in use before."
+          },
+          {
+           "v": "ok",
+           "t": "6M",
+           "nghia": "What is left. Most of it was garbage, as it should be."
+          },
+          {
+           "v": "ai",
+           "t": "0.849ms",
+           "nghia": "How long the app stood still."
+          }
+         ]
+        },
+        {
+         "ten": "Dying",
+         "mau": [
+          {
+           "v": "",
+           "t": "[0.418s][info][gc] "
+          },
+          {
+           "v": "tu",
+           "t": "GC(20)"
+          },
+          {
+           "v": "",
+           "t": " Pause Young (Normal) (G1 Evacuation Pause) ("
+          },
+          {
+           "v": "xa",
+           "t": "Evacuation Failure"
+          },
+          {
+           "v": "",
+           "t": ") "
+          },
+          {
+           "v": "gv",
+           "t": "96M"
+          },
+          {
+           "v": "",
+           "t": "->"
+          },
+          {
+           "v": "xa",
+           "t": "96M"
+          },
+          {
+           "v": "",
+           "t": "(96M) 1.460ms"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "Evacuation Failure",
+           "nghia": "No room left to copy the survivors."
+          },
+          {
+           "v": "gv",
+           "t": "96M",
+           "nghia": "Full."
+          },
+          {
+           "v": "xa",
+           "t": "96M",
+           "nghia": "Still full afterwards. A Full GC comes next."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Three collectors, longest pause",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Longest pause, milliseconds",
+       "moTa": "The same work for 6 seconds. ZGC does not stop to move objects.",
+       "nhom": [
+        {
+         "ten": "G1",
+         "ghiChu": "the default",
+         "so": 17.657
+        },
+        {
+         "ten": "Shenandoah",
+         "ghiChu": "moves while running",
+         "so": 0.22
+        },
+        {
+         "ten": "ZGC",
+         "ghiChu": "moves while running",
+         "so": 0.013
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The log keeps showing 93M->92M(96M). What does it mean?",
+      "dapAn": [
+       "The GC is doing well",
+       "Nearly everything is alive: the heap is small or something leaks",
+       "It needs more CPU"
+      ],
+      "dung": 1,
+      "vi": "When cleaning frees nothing, running out of memory is next."
+     },
+     {
+      "hoi": "With `MaxGCPauseMillis` set to 5, will it never pause longer than 5 ms?",
+      "dapAn": [
+       "Never",
+       "No, it is a goal and not a promise",
+       "Only with ZGC"
+      ],
+      "dung": 1,
+      "vi": "Set it too low and it stops more often, and the total goes up."
+     },
+     {
+      "hoi": "Is WeakHashMap a good cache?",
+      "dapAn": [
+       "Yes",
+       "No, entries can vanish at any moment",
+       "Yes, with String keys"
+      ],
+      "dung": 1,
+      "vi": "It drops entries when nobody holds the key, not when they are old."
+     }
+    ]
+   }
+  },
+  "jvc-1-5-jit": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Cùng một hàm, vòng đầu mất 26 ns mỗi lần gọi, vài mili giây sau chỉ còn hơn 2 ns. Không ai sửa code. JVM đã tự biên dịch lại nó lúc đang chạy.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Đọc PrintCompilation",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Một hàm nóng dần",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "315"
+          },
+          {
+           "v": "",
+           "t": " 1288       "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "       "
+          },
+          {
+           "v": "tu",
+           "t": "NongLen::binhPhuongLe"
+          },
+          {
+           "v": "",
+           "t": " (8 bytes)\n"
+          },
+          {
+           "v": "nh",
+           "t": "329"
+          },
+          {
+           "v": "",
+           "t": " 1331       "
+          },
+          {
+           "v": "ok",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": "       "
+          },
+          {
+           "v": "tu",
+           "t": "NongLen::binhPhuongLe"
+          },
+          {
+           "v": "",
+           "t": " (8 bytes)\n"
+          },
+          {
+           "v": "nh",
+           "t": "329"
+          },
+          {
+           "v": "",
+           "t": " 1288       "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "       "
+          },
+          {
+           "v": "tu",
+           "t": "NongLen::binhPhuongLe"
+          },
+          {
+           "v": "",
+           "t": " (8 bytes)   "
+          },
+          {
+           "v": "xa",
+           "t": "made not entrant"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "315",
+           "nghia": "Mili giây từ lúc JVM khởi động."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "Tầng thấp: biên dịch nhanh, mã chạy vừa."
+          },
+          {
+           "v": "ok",
+           "t": "4",
+           "nghia": "Tầng cao nhất, C2: biên dịch lâu, mã nhanh nhất."
+          },
+          {
+           "v": "xa",
+           "t": "made not entrant",
+           "nghia": "Bản cũ bị bỏ, từ giờ không ai gọi vào nữa."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Khoá JVM ở từng tầng rồi đo",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Tổng thời gian 6 vòng, mili giây",
+       "moTa": "Cùng một vòng lặp. `-Xint` là chỉ thông dịch, không biên dịch.",
+       "nhom": [
+        {
+         "ten": "mặc định",
+         "ghiChu": "java",
+         "so": 361
+        },
+        {
+         "ten": "C1",
+         "ghiChu": "TieredStopAtLevel=1",
+         "so": 460
+        },
+        {
+         "ten": "-Xint",
+         "ghiChu": "chỉ thông dịch",
+         "so": 4513
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao yêu cầu đầu tiên sau khi deploy thường chậm?",
+      "dapAn": [
+       "Mạng chậm",
+       "Mã chưa được biên dịch, mọi thứ nóng lại từ đầu",
+       "Cache trình duyệt"
+      ],
+      "dung": 1,
+      "vi": "Mã máy chỉ nằm trong RAM, tắt JVM là mất. Hãy làm nóng trước khi nhận tải."
+     },
+     {
+      "hoi": "Vòng lặp đo tốc độ của bạn cho 0,02 ns mỗi phép. Tin được không?",
+      "dapAn": [
+       "Tin, máy mạnh",
+       "Không, JIT đã xoá phép tính vì kết quả không ai dùng",
+       "Tin nếu chạy nhiều lần"
+      ],
+      "dung": 1,
+      "vi": "Dùng JMH để đo cho đúng."
+     },
+     {
+      "hoi": "Hàm rất dài thì JIT làm gì?",
+      "dapAn": [
+       "Biên dịch kỹ hơn",
+       "Có thể không chèn được, thậm chí không biên dịch",
+       "Tự tách nhỏ"
+      ],
+      "dung": 1,
+      "vi": "Hàm ngắn vừa dễ đọc vừa nhanh hơn."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "The same method takes 26 ns per call at first and just over 2 ns a few milliseconds later. Nobody touched the code. The JVM recompiled it while it was running.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Reading PrintCompilation",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "A method warming up",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "315"
+          },
+          {
+           "v": "",
+           "t": " 1288       "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "       "
+          },
+          {
+           "v": "tu",
+           "t": "NongLen::binhPhuongLe"
+          },
+          {
+           "v": "",
+           "t": " (8 bytes)\n"
+          },
+          {
+           "v": "nh",
+           "t": "329"
+          },
+          {
+           "v": "",
+           "t": " 1331       "
+          },
+          {
+           "v": "ok",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": "       "
+          },
+          {
+           "v": "tu",
+           "t": "NongLen::binhPhuongLe"
+          },
+          {
+           "v": "",
+           "t": " (8 bytes)\n"
+          },
+          {
+           "v": "nh",
+           "t": "329"
+          },
+          {
+           "v": "",
+           "t": " 1288       "
+          },
+          {
+           "v": "gv",
+           "t": "2"
+          },
+          {
+           "v": "",
+           "t": "       "
+          },
+          {
+           "v": "tu",
+           "t": "NongLen::binhPhuongLe"
+          },
+          {
+           "v": "",
+           "t": " (8 bytes)   "
+          },
+          {
+           "v": "xa",
+           "t": "made not entrant"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "315",
+           "nghia": "Milliseconds since the JVM started."
+          },
+          {
+           "v": "gv",
+           "t": "2",
+           "nghia": "A low tier: quick to compile, decent code."
+          },
+          {
+           "v": "ok",
+           "t": "4",
+           "nghia": "The top tier, C2: slow to compile, the fastest code."
+          },
+          {
+           "v": "xa",
+           "t": "made not entrant",
+           "nghia": "The old version is retired. Nobody enters it from now on."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Lock the JVM at each tier and measure",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Total for 6 rounds, milliseconds",
+       "moTa": "The same loop. `-Xint` means interpret only, never compile.",
+       "nhom": [
+        {
+         "ten": "default",
+         "ghiChu": "java",
+         "so": 361
+        },
+        {
+         "ten": "C1",
+         "ghiChu": "TieredStopAtLevel=1",
+         "so": 460
+        },
+        {
+         "ten": "-Xint",
+         "ghiChu": "interpreter only",
+         "so": 4513
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why is the first request after a deploy often slow?",
+      "dapAn": [
+       "The network",
+       "Nothing is compiled yet, so it all warms up again",
+       "The browser cache"
+      ],
+      "dung": 1,
+      "vi": "Compiled code lives in RAM and dies with the JVM. Warm up before taking traffic."
+     },
+     {
+      "hoi": "Your benchmark loop reports 0.02 ns per operation. Do you believe it?",
+      "dapAn": [
+       "Yes, a fast machine",
+       "No, the JIT deleted work whose result nobody uses",
+       "Yes, if repeated"
+      ],
+      "dung": 1,
+      "vi": "Use JMH to measure properly."
+     },
+     {
+      "hoi": "What does the JIT do with a very long method?",
+      "dapAn": [
+       "Compiles it more carefully",
+       "It may refuse to inline it, or even to compile it",
+       "Splits it up"
+      ],
+      "dung": 1,
+      "vi": "Short methods are easier to read and faster too."
+     }
+    ]
+   }
+  },
+  "jvc-2-1-primitive-wrapper": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "`127 == 127` đúng, `128 == 128` sai. `0.1 + 0.2` không bằng `0.3`. Không phải Java hỏng. Đây là ba cái bẫy về số mà ai cũng dính, và cách tránh từng cái.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba lần số nói dối bạn",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Integer",
+         "mau": [
+          {
+           "v": "",
+           "t": "127 == 127 : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n128 == 128 : "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\n128 "
+          },
+          {
+           "v": "ca",
+           "t": "equals"
+          },
+          {
+           "v": "",
+           "t": " 128 : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Từ −128 tới 127 Java dùng lại cùng một đối tượng."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Ngoài khoảng đó là hai đối tượng khác nhau, và `==` so địa chỉ."
+          },
+          {
+           "v": "ca",
+           "t": "equals",
+           "nghia": "So giá trị. Luôn dùng cái này cho Integer."
+          }
+         ]
+        },
+        {
+         "ten": "Tràn số",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "MAX_VALUE + 1"
+          },
+          {
+           "v": "",
+           "t": "        = "
+          },
+          {
+           "v": "xa",
+           "t": "-2147483648"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Math.abs(MIN_VALUE)"
+          },
+          {
+           "v": "",
+           "t": "  = "
+          },
+          {
+           "v": "xa",
+           "t": "-2147483648"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-2147483648",
+           "nghia": "Quay vòng như công tơ mét, không báo lỗi gì."
+          },
+          {
+           "v": "ca",
+           "t": "Math.abs(MIN_VALUE)",
+           "nghia": "Trị tuyệt đối mà vẫn âm, vì int không có số dương tương ứng."
+          }
+         ]
+        },
+        {
+         "ten": "Unboxing",
+         "mau": [
+          {
+           "v": "",
+           "t": "A  int n = kho.get("
+          },
+          {
+           "v": "gv",
+           "t": "\"quan\""
+          },
+          {
+           "v": "",
+           "t": ") -> "
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          },
+          {
+           "v": "",
+           "t": ": Cannot invoke "
+          },
+          {
+           "v": "ca",
+           "t": "\"java.lang.Integer.intValue()\""
+          },
+          {
+           "v": "",
+           "t": " because "
+          },
+          {
+           "v": "ok",
+           "t": "the return value of \"java.util.Map.get(Object)\" is null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"java.lang.Integer.intValue()\"",
+           "nghia": "Bạn không gọi hàm này. Trình biên dịch tự chèn để đổi Integer thành int."
+          },
+          {
+           "v": "ok",
+           "t": "the return value of \"java.util.Map.get(Object)\" is null",
+           "nghia": "Phần đáng đọc nhất: map không có khoá đó."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Giá của việc bỏ số vào phong bì",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Byte cấp phát khi cộng 10 triệu số",
+       "moTa": "Cùng kết quả. Khác mỗi chữ hoa ở `Long`.",
+       "nhom": [
+        {
+         "ten": "long sum",
+         "ghiChu": "nguyên thuỷ",
+         "so": 0
+        },
+        {
+         "ten": "Long sum",
+         "ghiChu": "lớp bao",
+         "so": 119999808
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Tính tiền nên dùng gì?",
+      "dapAn": [
+       "`double`",
+       "`new BigDecimal(0.1)`",
+       "`new BigDecimal(\"0.1\")`"
+      ],
+      "dung": 2,
+      "vi": "Tạo từ chuỗi. Tạo từ double là mang luôn phần sai vào."
+     },
+     {
+      "hoi": "2.0 và 2.00 dạng BigDecimal, `equals` trả về gì?",
+      "dapAn": [
+       "true",
+       "false",
+       "lỗi"
+      ],
+      "dung": 1,
+      "vi": "Nó so cả số chữ số thập phân. Muốn so giá trị thì dùng `compareTo`."
+     },
+     {
+      "hoi": "Muốn cộng tràn thì báo lỗi ngay?",
+      "dapAn": [
+       "`a + b`",
+       "`Math.addExact`",
+       "Ép kết quả sang `long`"
+      ],
+      "dung": 1,
+      "vi": "Cách thứ ba vẫn sai: phép cộng đã tràn trước khi ép kiểu."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "`127 == 127` is true and `128 == 128` is false. `0.1 + 0.2` is not `0.3`. Java is not broken. These are number traps everybody falls into, and here is how to avoid each one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three times numbers lie to you",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Integer",
+         "mau": [
+          {
+           "v": "",
+           "t": "127 == 127 : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n128 == 128 : "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "\n128 "
+          },
+          {
+           "v": "ca",
+           "t": "equals"
+          },
+          {
+           "v": "",
+           "t": " 128 : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "From −128 to 127 Java reuses the same object."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "Beyond that they are two objects, and `==` compares addresses."
+          },
+          {
+           "v": "ca",
+           "t": "equals",
+           "nghia": "Compares values. Always use this for Integer."
+          }
+         ]
+        },
+        {
+         "ten": "Overflow",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "MAX_VALUE + 1"
+          },
+          {
+           "v": "",
+           "t": "        = "
+          },
+          {
+           "v": "xa",
+           "t": "-2147483648"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "Math.abs(MIN_VALUE)"
+          },
+          {
+           "v": "",
+           "t": "  = "
+          },
+          {
+           "v": "xa",
+           "t": "-2147483648"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-2147483648",
+           "nghia": "It wraps around like an odometer, with no error."
+          },
+          {
+           "v": "ca",
+           "t": "Math.abs(MIN_VALUE)",
+           "nghia": "An absolute value that is still negative: int has no matching positive."
+          }
+         ]
+        },
+        {
+         "ten": "Unboxing",
+         "mau": [
+          {
+           "v": "",
+           "t": "A  int n = kho.get("
+          },
+          {
+           "v": "gv",
+           "t": "\"quan\""
+          },
+          {
+           "v": "",
+           "t": ") -> "
+          },
+          {
+           "v": "xa",
+           "t": "NullPointerException"
+          },
+          {
+           "v": "",
+           "t": ": Cannot invoke "
+          },
+          {
+           "v": "ca",
+           "t": "\"java.lang.Integer.intValue()\""
+          },
+          {
+           "v": "",
+           "t": " because "
+          },
+          {
+           "v": "ok",
+           "t": "the return value of \"java.util.Map.get(Object)\" is null"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"java.lang.Integer.intValue()\"",
+           "nghia": "You never called this. The compiler inserted it to turn Integer into int."
+          },
+          {
+           "v": "ok",
+           "t": "the return value of \"java.util.Map.get(Object)\" is null",
+           "nghia": "The part worth reading: the map has no such key."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "The price of boxing a number",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Bytes allocated to add 10 million numbers",
+       "moTa": "Same result. The only change is the capital L in `Long`.",
+       "nhom": [
+        {
+         "ten": "long sum",
+         "ghiChu": "primitive",
+         "so": 0
+        },
+        {
+         "ten": "Long sum",
+         "ghiChu": "wrapper",
+         "so": 119999808
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What should you use for money?",
+      "dapAn": [
+       "`double`",
+       "`new BigDecimal(0.1)`",
+       "`new BigDecimal(\"0.1\")`"
+      ],
+      "dung": 2,
+      "vi": "Build it from a string. Build it from a double and you bring the error along."
+     },
+     {
+      "hoi": "For the BigDecimals 2.0 and 2.00, what does `equals` return?",
+      "dapAn": [
+       "true",
+       "false",
+       "an error"
+      ],
+      "dung": 1,
+      "vi": "It also compares the number of decimals. Use `compareTo` for the value."
+     },
+     {
+      "hoi": "You want overflow to fail loudly?",
+      "dapAn": [
+       "`a + b`",
+       "`Math.addExact`",
+       "Cast the result to `long`"
+      ],
+      "dung": 1,
+      "vi": "The third is still wrong: the sum overflows before the cast."
+     }
+    ]
+   }
+  },
+  "jvc-2-2-string-ben-trong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Một String là hai đối tượng, không sửa được, và `length()` của một mặt cười là 2. Mở nắp nó ra, bạn sẽ hiểu vì sao nối chuỗi trong vòng lặp lại chậm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Cùng nội dung, có cùng đối tượng không",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "==",
+         "mau": [
+          {
+           "v": "",
+           "t": "a == b            : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "   (hai literal cung noi dung -> cung 1 doi tuong trong pool)\na == c            : "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "  (new String luon tao doi tuong MOI tren heap)\na."
+          },
+          {
+           "v": "ca",
+           "t": "equals"
+          },
+          {
+           "v": "",
+           "t": "(c)       : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Chuỗi viết thẳng trong mã được dùng chung một bản."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "`new String` ép tạo bản riêng, nên địa chỉ khác nhau."
+          },
+          {
+           "v": "ca",
+           "t": "equals",
+           "nghia": "So nội dung. Đây mới là câu bạn định hỏi."
+          }
+         ]
+        },
+        {
+         "ten": "Độ dài",
+         "mau": [
+          {
+           "v": "",
+           "t": "smiley U+1F600         "
+          },
+          {
+           "v": "xa",
+           "t": "length()=2"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ai",
+           "t": "codePointCount=1"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ok",
+           "t": "graphemes=1"
+          },
+          {
+           "v": "",
+           "t": "  UTF-8 bytes="
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "length()=2",
+           "nghia": "Đếm đơn vị 16 bit, không đếm chữ."
+          },
+          {
+           "v": "ai",
+           "t": "codePointCount=1",
+           "nghia": "Một ký hiệu Unicode."
+          },
+          {
+           "v": "ok",
+           "t": "graphemes=1",
+           "nghia": "Một \"chữ\" theo mắt người."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Số byte khi ghi ra tệp hoặc gửi đi."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Nối chuỗi trong vòng lặp",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây để nối n lần bằng +=",
+       "moTa": "Mỗi vòng chép lại cả chuỗi cũ. `StringBuilder` làm cùng việc đó trong 0 ms.",
+       "nhom": [
+        {
+         "ten": "n=20000",
+         "ghiChu": "+=",
+         "so": 19
+        },
+        {
+         "ten": "n=40000",
+         "ghiChu": "+=",
+         "so": 51
+        },
+        {
+         "ten": "n=80000",
+         "ghiChu": "+=",
+         "so": 185
+        },
+        {
+         "ten": "n=160000",
+         "ghiChu": "+=",
+         "so": 597
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao một chữ \"ệ\" làm cả chuỗi tốn gấp đôi bộ nhớ?",
+      "dapAn": [
+       "Vì nó là hai ký tự",
+       "Vì cả chuỗi phải chuyển sang 2 byte mỗi ký tự",
+       "Không đúng"
+      ],
+      "dung": 1,
+      "vi": "Chuỗi chỉ gồm chữ Latin-1 thì 1 byte mỗi ký tự."
+     },
+     {
+      "hoi": "`1 + 2 + \"3\"` cho gì?",
+      "dapAn": [
+       "123",
+       "33",
+       "6"
+      ],
+      "dung": 1,
+      "vi": "Cộng từ trái sang: 1 + 2 là 3, rồi mới nối \"3\"."
+     },
+     {
+      "hoi": "Nhiều luồng cùng `append` vào một StringBuilder thì sao?",
+      "dapAn": [
+       "Vẫn đúng",
+       "Mất ký tự, không báo lỗi",
+       "Luôn báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Mỗi luồng một StringBuilder riêng rồi ghép lại."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "A String is two objects, nothing can change it, and a smiley has a `length()` of 2. Open it up and you will see why joining strings in a loop is slow.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Same text, same object?",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "==",
+         "mau": [
+          {
+           "v": "",
+           "t": "a == b            : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "   (two literals with the same text -> 1 object in the pool)\na == c            : "
+          },
+          {
+           "v": "xa",
+           "t": "false"
+          },
+          {
+           "v": "",
+           "t": "  (new String always makes a NEW object on the heap)\na."
+          },
+          {
+           "v": "ca",
+           "t": "equals"
+          },
+          {
+           "v": "",
+           "t": "(c)       : "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Strings written in the code share one copy."
+          },
+          {
+           "v": "xa",
+           "t": "false",
+           "nghia": "`new String` forces a separate copy, so the address differs."
+          },
+          {
+           "v": "ca",
+           "t": "equals",
+           "nghia": "Compares the text. This is the question you meant to ask."
+          }
+         ]
+        },
+        {
+         "ten": "Length",
+         "mau": [
+          {
+           "v": "",
+           "t": "smiley U+1F600         "
+          },
+          {
+           "v": "xa",
+           "t": "length()=2"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ai",
+           "t": "codePointCount=1"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ok",
+           "t": "graphemes=1"
+          },
+          {
+           "v": "",
+           "t": "  UTF-8 bytes="
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "length()=2",
+           "nghia": "Counts 16-bit units, not characters."
+          },
+          {
+           "v": "ai",
+           "t": "codePointCount=1",
+           "nghia": "One Unicode symbol."
+          },
+          {
+           "v": "ok",
+           "t": "graphemes=1",
+           "nghia": "One character as people see it."
+          },
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Bytes when written to a file or sent."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Joining strings in a loop",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds to append n times with +=",
+       "moTa": "Every round copies the whole string again. `StringBuilder` does the same work in 0 ms.",
+       "nhom": [
+        {
+         "ten": "n=20000",
+         "ghiChu": "+=",
+         "so": 19
+        },
+        {
+         "ten": "n=40000",
+         "ghiChu": "+=",
+         "so": 51
+        },
+        {
+         "ten": "n=80000",
+         "ghiChu": "+=",
+         "so": 185
+        },
+        {
+         "ten": "n=160000",
+         "ghiChu": "+=",
+         "so": 597
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does one Vietnamese letter with two accents double the memory of a string?",
+      "dapAn": [
+       "It is two characters",
+       "The whole string switches to 2 bytes per character",
+       "It does not"
+      ],
+      "dung": 1,
+      "vi": "A string with only Latin-1 characters takes 1 byte each."
+     },
+     {
+      "hoi": "What does `1 + 2 + \"3\"` give?",
+      "dapAn": [
+       "123",
+       "33",
+       "6"
+      ],
+      "dung": 1,
+      "vi": "It works left to right: 1 + 2 is 3, then \"3\" is joined on."
+     },
+     {
+      "hoi": "Several threads append to one StringBuilder. What happens?",
+      "dapAn": [
+       "It is fine",
+       "Characters go missing, with no error",
+       "It always throws"
+      ],
+      "dung": 1,
+      "vi": "Give each thread its own and join them at the end."
+     }
+    ],
+    "dichTu": {
+     "a == b            : true   (two literals with the same text -> 1 object in the pool)": "a == b            : true   (hai literal cung noi dung -> cung 1 doi tuong trong pool)",
+     "a == c            : false  (new String always makes a NEW object on the heap)": "a == c            : false  (new String luon tao doi tuong MOI tren heap)"
+    }
+   }
+  },
+  "jvc-2-3-hop-dong-doi-tuong": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Bạn vừa `put` xong, đổi một chút ở khoá, rồi `get` ra null. Dữ liệu vẫn nằm trong map nhưng không ai tìm được nữa. Bài này mở map ra để thấy nó kẹt ở đâu.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Nhìn mã phiếu để biết tới dãy tủ nào",
+       "mau": "835862677"
+      },
+      {
+       "cau": "Đổi số phiếu thì thủ thư đi nhầm tủ",
+       "mau": "-940409748"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khoá bị sửa sau khi cất",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "HashMap",
+         "mau": [
+          {
+           "v": "",
+           "t": "hash cu = "
+          },
+          {
+           "v": "gv",
+           "t": "835862677"
+          },
+          {
+           "v": "",
+           "t": ", hash moi cua khoa = "
+          },
+          {
+           "v": "xa",
+           "t": "-940409748"
+          },
+          {
+           "v": "",
+           "t": " -> ngan moi (n=16) = "
+          },
+          {
+           "v": "xa",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\nget(chinh bo)            = "
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": "\nremove(chinh bo)         = null, size = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "835862677",
+           "nghia": "Hash lúc cất. Nút nằm ở ngăn 5 theo số này."
+          },
+          {
+           "v": "xa",
+           "t": "12",
+           "nghia": "Khoá đã đổi nên giờ map đi tìm ở ngăn 12."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "Dữ liệu vẫn còn, mà lấy không ra, xoá cũng không được."
+          }
+         ]
+        },
+        {
+         "ten": "BigDecimal",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "HashSet"
+          },
+          {
+           "v": "",
+           "t": " size = "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "ca",
+           "t": "TreeSet"
+          },
+          {
+           "v": "",
+           "t": " size = "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "19.90, 19.9 và 19.900 khác nhau theo `equals`."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "TreeSet chỉ hỏi `compareTo`: bằng nhau, nên bỏ hai giá sau."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Java truyền gì vào hàm",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java 04-pass-by-value.java",
+       "ketQua": [
+        [
+         "doiRuot : Hop(99)"
+        ],
+        [
+         "doiHop  : Hop(3)"
+        ]
+       ],
+       "nhan": "Sửa ruột, đổi hộp",
+       "giaiThich": "Hàm nhận bản sao của địa chỉ. Sửa đối tượng qua địa chỉ đó thì bên ngoài thấy. Gán đối tượng khác thì chỉ đổi bản sao."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Khoá của map nên là lớp thế nào?",
+      "dapAn": [
+       "Lớp nào cũng được",
+       "Lớp bất biến, có equals và hashCode đúng",
+       "Lớp có nhiều trường"
+      ],
+      "dung": 1,
+      "vi": "String, Integer, enum, record toàn trường bất biến đều tốt."
+     },
+     {
+      "hoi": "Comparator chỉ so điểm. Hai sinh viên cùng điểm vào TreeSet thì sao?",
+      "dapAn": [
+       "Cả hai vào",
+       "Mất một người",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "So thêm mã sinh viên để phân biệt."
+     },
+     {
+      "hoi": "Mọi trường đều `final`, không có setter. Lớp đã bất biến chưa?",
+      "dapAn": [
+       "Rồi",
+       "Chưa, nếu trường là List hay mảng mà bạn giữ thẳng tham chiếu",
+       "Rồi nếu là record"
+      ],
+      "dung": 1,
+      "vi": "Chép khi nhận vào, và đừng trả bản gốc ra ngoài."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "You `put` a value, change the key a little, and `get` returns null. The data is still in the map and nobody can find it. This lesson opens the map to show where it is stuck.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Read the slip number to know which row",
+       "mau": "835862677"
+      },
+      {
+       "cau": "Change the number and the librarian goes to the wrong row",
+       "mau": "-940409748"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "A key changed after it was stored",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "HashMap",
+         "mau": [
+          {
+           "v": "",
+           "t": "old hash = "
+          },
+          {
+           "v": "gv",
+           "t": "835862677"
+          },
+          {
+           "v": "",
+           "t": ", new hash of the key = "
+          },
+          {
+           "v": "xa",
+           "t": "-940409748"
+          },
+          {
+           "v": "",
+           "t": " -> new bucket (n=16) = "
+          },
+          {
+           "v": "xa",
+           "t": "12"
+          },
+          {
+           "v": "",
+           "t": "\nget(the same key)        = "
+          },
+          {
+           "v": "xa",
+           "t": "null"
+          },
+          {
+           "v": "",
+           "t": "\nremove(the same key)     = null, size = "
+          },
+          {
+           "v": "ok",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "835862677",
+           "nghia": "The hash when it was stored. The node sits in bucket 5 because of it."
+          },
+          {
+           "v": "xa",
+           "t": "12",
+           "nghia": "The key changed, so now the map looks in bucket 12."
+          },
+          {
+           "v": "ok",
+           "t": "1",
+           "nghia": "The data is still there. You cannot read it or remove it."
+          }
+         ]
+        },
+        {
+         "ten": "BigDecimal",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "HashSet"
+          },
+          {
+           "v": "",
+           "t": " size = "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "ca",
+           "t": "TreeSet"
+          },
+          {
+           "v": "",
+           "t": " size = "
+          },
+          {
+           "v": "xa",
+           "t": "1"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "3",
+           "nghia": "19.90, 19.9 and 19.900 differ according to `equals`."
+          },
+          {
+           "v": "xa",
+           "t": "1",
+           "nghia": "TreeSet only asks `compareTo`: equal, so it drops the last two."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What Java passes to a method",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "java 04-pass-by-value.java",
+       "ketQua": [
+        [
+         "doiRuot : Hop(99)"
+        ],
+        [
+         "doiHop  : Hop(3)"
+        ]
+       ],
+       "nhan": "Content or box",
+       "giaiThich": "The method gets a copy of the address. Change the object through it and the caller sees it. Assign another object and only the copy changes."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What makes a good map key?",
+      "dapAn": [
+       "Any class",
+       "An immutable class with correct equals and hashCode",
+       "A class with many fields"
+      ],
+      "dung": 1,
+      "vi": "String, Integer, enums and records of immutable fields are all good."
+     },
+     {
+      "hoi": "A comparator only looks at the score. Two students with the same score go into a TreeSet. What happens?",
+      "dapAn": [
+       "Both go in",
+       "One is lost",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Compare the student id as well to tell them apart."
+     },
+     {
+      "hoi": "Every field is `final` and there are no setters. Is the class immutable?",
+      "dapAn": [
+       "Yes",
+       "Not if a field is a List or an array you kept by reference",
+       "Yes if it is a record"
+      ],
+      "dung": 1,
+      "vi": "Copy on the way in and never hand out the original."
+     }
+    ],
+    "dichTu": {
+     "old hash = 835862677, new hash of the key = -940409748 -> new bucket (n=16) = 12": "hash cu = 835862677, hash moi cua khoa = -940409748 -> ngan moi (n=16) = 12",
+     "get(the same key)        = null": "get(chinh bo)            = null",
+     "remove(the same key)     = null, size = 1": "remove(chinh bo)         = null, size = 1"
+    }
+   }
+  },
+  "jvc-3-1-arraylist-iterator": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Xoá phần tử trong vòng for-each: có khi nổ `ConcurrentModificationException`, có khi im lặng bỏ sót một phần tử. Im lặng mới là cái đáng sợ.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Xoá ai thì nổ",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Nổ",
+         "mau": [
+          {
+           "v": "",
+           "t": "for-each, remove("
+          },
+          {
+           "v": "gv",
+           "t": "don1"
+          },
+          {
+           "v": "",
+           "t": ") (phần tử đầu)       "
+          },
+          {
+           "v": "ok",
+           "t": "ném ConcurrentModificationException"
+          },
+          {
+           "v": "",
+           "t": ". Còn lại: [don2, don3, don4, don5]  | "
+          },
+          {
+           "v": "ca",
+           "t": "đã duyệt"
+          },
+          {
+           "v": "",
+           "t": ": [don1]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "don1",
+           "nghia": "Xoá phần tử đầu tiên."
+          },
+          {
+           "v": "ok",
+           "t": "ném ConcurrentModificationException",
+           "nghia": "Vòng lặp thấy danh sách bị sửa sau lưng nó và dừng ngay. Đây là điều tốt."
+          }
+         ]
+        },
+        {
+         "ten": "Im lặng",
+         "mau": [
+          {
+           "v": "",
+           "t": "for-each, remove("
+          },
+          {
+           "v": "gv",
+           "t": "don4"
+          },
+          {
+           "v": "",
+           "t": ") (áp chót)           "
+          },
+          {
+           "v": "xa",
+           "t": "KHÔNG ném lỗi"
+          },
+          {
+           "v": "",
+           "t": ". Còn lại: [don1, don2, don3, don5]  | "
+          },
+          {
+           "v": "ca",
+           "t": "đã duyệt"
+          },
+          {
+           "v": "",
+           "t": ": [don1, don2, don3, don4]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "don4",
+           "nghia": "Phần tử áp chót."
+          },
+          {
+           "v": "xa",
+           "t": "KHÔNG ném lỗi",
+           "nghia": "Không có gì báo cho bạn biết."
+          },
+          {
+           "v": "ca",
+           "t": "đã duyệt",
+           "nghia": "don5 chưa từng được xử lý. Đơn hàng cuối cùng bị bỏ quên."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Bốn cách xoá số chẵn",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Mili giây với 200.000 phần tử",
+       "moTa": "Mỗi lần `remove(i)` phải dời phần đuôi. `removeIf` dời một lần cho tất cả.",
+       "nhom": [
+        {
+         "ten": "Iterator",
+         "ghiChu": "it.remove()",
+         "so": 942.42
+        },
+        {
+         "ten": "for",
+         "ghiChu": "remove(i)",
+         "so": 468.32
+        },
+        {
+         "ten": "removeIf",
+         "ghiChu": "một dòng",
+         "so": 0.52
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`list.remove(1)` trên List<Integer> [10, 20, 30, 1] xoá gì?",
+      "dapAn": [
+       "Số 1",
+       "Số 20, ở vị trí 1",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Muốn xoá giá trị thì `remove(Integer.valueOf(1))`."
+     },
+     {
+      "hoi": "`new ArrayList<>(10)` rồi `set(0, \"x\")` thì sao?",
+      "dapAn": [
+       "Chạy được",
+       "Lỗi, vì size vẫn là 0",
+       "Tạo 10 phần tử null"
+      ],
+      "dung": 1,
+      "vi": "10 là sức chứa, không phải số phần tử."
+     },
+     {
+      "hoi": "Ngăn xếp và hàng đợi nên dùng lớp nào?",
+      "dapAn": [
+       "Stack",
+       "LinkedList",
+       "ArrayDeque"
+      ],
+      "dung": 2,
+      "vi": "Không khoá thừa như Stack, không tốn nút như LinkedList."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Remove an element inside a for-each. Sometimes it throws `ConcurrentModificationException`, sometimes it silently skips one. The silent case is the scary one.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Which removal blows up",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "It throws",
+         "mau": [
+          {
+           "v": "",
+           "t": "for-each, remove("
+          },
+          {
+           "v": "gv",
+           "t": "don1"
+          },
+          {
+           "v": "",
+           "t": ") (first element)       "
+          },
+          {
+           "v": "ok",
+           "t": "throws ConcurrentModificationException"
+          },
+          {
+           "v": "",
+           "t": ". Left: [don2, don3, don4, don5]  | "
+          },
+          {
+           "v": "ca",
+           "t": "visited"
+          },
+          {
+           "v": "",
+           "t": ": [don1]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "don1",
+           "nghia": "The first element is removed."
+          },
+          {
+           "v": "ok",
+           "t": "throws ConcurrentModificationException",
+           "nghia": "The loop sees the list changed behind its back and stops at once. That is a good thing."
+          }
+         ]
+        },
+        {
+         "ten": "It says nothing",
+         "mau": [
+          {
+           "v": "",
+           "t": "for-each, remove("
+          },
+          {
+           "v": "gv",
+           "t": "don4"
+          },
+          {
+           "v": "",
+           "t": ") (next to last)        "
+          },
+          {
+           "v": "xa",
+           "t": "does NOT throw"
+          },
+          {
+           "v": "",
+           "t": ". Left: [don1, don2, don3, don5]  | "
+          },
+          {
+           "v": "ca",
+           "t": "visited"
+          },
+          {
+           "v": "",
+           "t": ": [don1, don2, don3, don4]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "don4",
+           "nghia": "The next-to-last element."
+          },
+          {
+           "v": "xa",
+           "t": "does NOT throw",
+           "nghia": "Nothing tells you."
+          },
+          {
+           "v": "ca",
+           "t": "visited",
+           "nghia": "don5 was never processed. The last order was forgotten."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Four ways to remove the even numbers",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Milliseconds for 200,000 elements",
+       "moTa": "Each `remove(i)` shifts the tail. `removeIf` shifts once for all of them.",
+       "nhom": [
+        {
+         "ten": "Iterator",
+         "ghiChu": "it.remove()",
+         "so": 942.42
+        },
+        {
+         "ten": "for",
+         "ghiChu": "remove(i)",
+         "so": 468.32
+        },
+        {
+         "ten": "removeIf",
+         "ghiChu": "one line",
+         "so": 0.52
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "On the List<Integer> [10, 20, 30, 1], what does `list.remove(1)` delete?",
+      "dapAn": [
+       "The number 1",
+       "The 20, at position 1",
+       "Both"
+      ],
+      "dung": 1,
+      "vi": "To remove the value, call `remove(Integer.valueOf(1))`."
+     },
+     {
+      "hoi": "`new ArrayList<>(10)`, then `set(0, \"x\")`. What happens?",
+      "dapAn": [
+       "It works",
+       "It fails, because the size is still 0",
+       "You get 10 nulls"
+      ],
+      "dung": 1,
+      "vi": "10 is the capacity, not the number of elements."
+     },
+     {
+      "hoi": "Which class for a stack or a queue?",
+      "dapAn": [
+       "Stack",
+       "LinkedList",
+       "ArrayDeque"
+      ],
+      "dung": 2,
+      "vi": "No needless locks like Stack, no node per item like LinkedList."
+     }
+    ],
+    "dichTu": {
+     "for-each, remove(don1) (first element)       throws ConcurrentModificationException. Left: [don2, don3, don4, don5]  | visited: [don1]": "for-each, remove(don1) (phần tử đầu)       ném ConcurrentModificationException. Còn lại: [don2, don3, don4, don5]  | đã duyệt: [don1]",
+     "for-each, remove(don4) (next to last)        does NOT throw. Left: [don1, don2, don3, don5]  | visited: [don1, don2, don3, don4]": "for-each, remove(don4) (áp chót)           KHÔNG ném lỗi. Còn lại: [don1, don2, don3, don5]  | đã duyệt: [don1, don2, don3, don4]"
+    }
+   }
+  },
+  "jvc-3-3-linkedhashmap-treemap": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "\"Cái nào lâu nhất không ai đụng tới?\" \"Ngưỡng điểm nào ngay dưới 6,7?\" HashMap không trả lời được hai câu này. JDK có sẵn hai lớp trả lời trong một lời gọi.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Ba map, ba thứ tự",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Duyệt",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "HashMap"
+          },
+          {
+           "v": "",
+           "t": "       [PRJ301, PRO192, LAB211, CSD201, SWP391]\n"
+          },
+          {
+           "v": "tu",
+           "t": "LinkedHashMap"
+          },
+          {
+           "v": "",
+           "t": " ["
+          },
+          {
+           "v": "ok",
+           "t": "SWP391"
+          },
+          {
+           "v": "",
+           "t": ", PRO192, LAB211, CSD201, PRJ301]\n"
+          },
+          {
+           "v": "ca",
+           "t": "TreeMap"
+          },
+          {
+           "v": "",
+           "t": "       ["
+          },
+          {
+           "v": "ok",
+           "t": "CSD201"
+          },
+          {
+           "v": "",
+           "t": ", LAB211, PRJ301, PRO192, SWP391]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "HashMap",
+           "nghia": "Không hứa thứ tự nào. Đừng dựa vào."
+          },
+          {
+           "v": "tu",
+           "t": "LinkedHashMap",
+           "nghia": "Theo thứ tự đưa vào."
+          },
+          {
+           "v": "ca",
+           "t": "TreeMap",
+           "nghia": "Theo thứ tự khoá, ở đây là bảng chữ cái."
+          }
+         ]
+        },
+        {
+         "ten": "LRU",
+         "mau": [
+          {
+           "v": "",
+           "t": "put D (khoá mới, vượt 3 -> đuổi phần tử cũ nhất):\nremoveEldestEntry("
+          },
+          {
+           "v": "xa",
+           "t": "C"
+          },
+          {
+           "v": "",
+           "t": ") size="
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " -> "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n[A, B, "
+          },
+          {
+           "v": "ok",
+           "t": "D"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Vượt sức chứa 3."
+          },
+          {
+           "v": "xa",
+           "t": "C",
+           "nghia": "Người lâu nhất không ai đụng tới, vì A và B vừa được dùng."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Bạn trả true thì map tự đuổi C ra."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Vì sao nên đuổi người lâu không dùng",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Số lần trúng cache trên 100.000 lần hỏi",
+       "moTa": "Sức chứa 50. FIFO đuổi cả khoá đang nóng, chỉ vì nó vào sớm.",
+       "nhom": [
+        {
+         "ten": "FIFO",
+         "ghiChu": "vào trước ra trước",
+         "so": 70432
+        },
+        {
+         "ten": "LRU",
+         "ghiChu": "lâu không dùng thì ra",
+         "so": 80240
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Điểm 6,7 xếp loại gì, với các ngưỡng lưu trong TreeMap?",
+      "dapAn": [
+       "`get`",
+       "`floorEntry`",
+       "`containsKey`"
+      ],
+      "dung": 1,
+      "vi": "Lấy ngưỡng lớn nhất không vượt quá 6,7."
+     },
+     {
+      "hoi": "Cache LRU bằng LinkedHashMap, nhiều luồng chỉ gọi `get`. Có an toàn không?",
+      "dapAn": [
+       "An toàn, chỉ đọc mà",
+       "Không, get cũng sửa thứ tự nên làm hỏng dây xích",
+       "An toàn nếu map nhỏ"
+      ],
+      "dung": 1,
+      "vi": "Bọc bằng `Collections.synchronizedMap` hoặc dùng thư viện cache."
+     },
+     {
+      "hoi": "In PriorityQueue ra có đúng thứ tự không?",
+      "dapAn": [
+       "Có",
+       "Không, chỉ phần tử đầu là chắc chắn nhỏ nhất",
+       "Ngược lại"
+      ],
+      "dung": 1,
+      "vi": "Muốn đúng thứ tự thì `poll` lần lượt."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "\"Which one has gone unused the longest?\" \"Which grade boundary sits just below 6.7?\" HashMap cannot answer either. The JDK has two classes that answer each in one call.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Three maps, three orders",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Iterating",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "HashMap"
+          },
+          {
+           "v": "",
+           "t": "       [PRJ301, PRO192, LAB211, CSD201, SWP391]\n"
+          },
+          {
+           "v": "tu",
+           "t": "LinkedHashMap"
+          },
+          {
+           "v": "",
+           "t": " ["
+          },
+          {
+           "v": "ok",
+           "t": "SWP391"
+          },
+          {
+           "v": "",
+           "t": ", PRO192, LAB211, CSD201, PRJ301]\n"
+          },
+          {
+           "v": "ca",
+           "t": "TreeMap"
+          },
+          {
+           "v": "",
+           "t": "       ["
+          },
+          {
+           "v": "ok",
+           "t": "CSD201"
+          },
+          {
+           "v": "",
+           "t": ", LAB211, PRJ301, PRO192, SWP391]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "HashMap",
+           "nghia": "Promises no order. Do not rely on it."
+          },
+          {
+           "v": "tu",
+           "t": "LinkedHashMap",
+           "nghia": "The order you put them in."
+          },
+          {
+           "v": "ca",
+           "t": "TreeMap",
+           "nghia": "By key, alphabetical here."
+          }
+         ]
+        },
+        {
+         "ten": "LRU",
+         "mau": [
+          {
+           "v": "",
+           "t": "put D (new key, past 3 -> evict the eldest):\nremoveEldestEntry("
+          },
+          {
+           "v": "xa",
+           "t": "C"
+          },
+          {
+           "v": "",
+           "t": ") size="
+          },
+          {
+           "v": "gv",
+           "t": "4"
+          },
+          {
+           "v": "",
+           "t": " -> "
+          },
+          {
+           "v": "ok",
+           "t": "true"
+          },
+          {
+           "v": "",
+           "t": "\n[A, B, "
+          },
+          {
+           "v": "ok",
+           "t": "D"
+          },
+          {
+           "v": "",
+           "t": "]"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "4",
+           "nghia": "Past the capacity of 3."
+          },
+          {
+           "v": "xa",
+           "t": "C",
+           "nghia": "The one unused the longest, since A and B were just touched."
+          },
+          {
+           "v": "ok",
+           "t": "true",
+           "nghia": "Return true and the map evicts C by itself."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Why evict the least recently used",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Cache hits out of 100,000 lookups",
+       "moTa": "Capacity 50. FIFO evicts hot keys just because they came early.",
+       "nhom": [
+        {
+         "ten": "FIFO",
+         "ghiChu": "first in, first out",
+         "so": 70432
+        },
+        {
+         "ten": "LRU",
+         "ghiChu": "least recently used",
+         "so": 80240
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "What grade is 6.7, with the boundaries in a TreeMap?",
+      "dapAn": [
+       "`get`",
+       "`floorEntry`",
+       "`containsKey`"
+      ],
+      "dung": 1,
+      "vi": "It takes the highest boundary that is not above 6.7."
+     },
+     {
+      "hoi": "An LRU cache on LinkedHashMap, and threads only call `get`. Is that safe?",
+      "dapAn": [
+       "Yes, it only reads",
+       "No, get also reorders and corrupts the chain",
+       "Yes, if small"
+      ],
+      "dung": 1,
+      "vi": "Wrap it in `Collections.synchronizedMap`, or use a cache library."
+     },
+     {
+      "hoi": "Does printing a PriorityQueue show the right order?",
+      "dapAn": [
+       "Yes",
+       "No, only the first one is sure to be the smallest",
+       "In reverse"
+      ],
+      "dung": 1,
+      "vi": "Call `poll` repeatedly to get them in order."
+     }
+    ],
+    "dichTu": {
+     "put D (new key, past 3 -> evict the eldest):": "put D (khoá mới, vượt 3 -> đuổi phần tử cũ nhất):"
+    }
+   }
+  },
+  "jvc-3-4-concurrenthashmap": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Tám người cùng hỏi một khoá chưa có trong cache, và cơ sở dữ liệu nhận tám truy vấn giống hệt nhau. ConcurrentHashMap chặn được, nếu bạn gọi đúng hàm.",
+    "moXe": {
+     "nhan": "Đọc kết quả",
+     "tieuDe": "Khoá nằm ở đâu",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "put",
+         "mau": [
+          {
+           "v": "",
+           "t": "put-17-cung-ngan : "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "  — chờ khoá của java.util.concurrent."
+          },
+          {
+           "v": "ca",
+           "t": "ConcurrentHashMap$Node"
+          },
+          {
+           "v": "",
+           "t": ", chủ khoá = giu-khoa\nput-2-ngan-khac  : "
+          },
+          {
+           "v": "ok",
+           "t": "TERMINATED"
+          },
+          {
+           "v": "",
+           "t": "\nget-1-cung-ngan  : "
+          },
+          {
+           "v": "ok",
+           "t": "TERMINATED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Khoá 17 rơi vào cùng ngăn với khoá đang bị giữ nên phải chờ."
+          },
+          {
+           "v": "ca",
+           "t": "ConcurrentHashMap$Node",
+           "nghia": "Cái khoá chính là nút đầu của ngăn đó, không phải cả bảng."
+          },
+          {
+           "v": "ok",
+           "t": "TERMINATED",
+           "nghia": "Ghi ngăn khác và đọc cùng ngăn đều chạy xong ngay."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Kiểm rồi mới làm, trễ một nhịp",
+     "gioiThieu": "Hai luồng cùng xin khoá `user:42` khi cache còn trống.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Luồng 1",
+         "phu": "cache"
+        },
+        {
+         "id": "b",
+         "ten": "Luồng 2",
+         "phu": "cache"
+        },
+        {
+         "id": "d",
+         "ten": "Cơ sở dữ liệu",
+         "phu": "user:42",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "d",
+         "nhan": "tải",
+         "ketQua": "duoc",
+         "dong": "user:42"
+        },
+        {
+         "tu": "b",
+         "den": "d",
+         "nhan": "tải",
+         "ketQua": "hong",
+         "dong": "user:42",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Hai lần tải cho một khoá. Với tám luồng là tám lần. `computeIfAbsent` gộp kiểm và làm thành một, nên chỉ tải đúng 1 lần."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Số lần hỏi cơ sở dữ liệu",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "8 luồng, một khoá",
+       "moTa": "Cùng một cache rỗng, khác mỗi cách viết.",
+       "nhom": [
+        {
+         "ten": "containsKey + put",
+         "ghiChu": "hai bước rời",
+         "so": 8
+        },
+        {
+         "ten": "computeIfAbsent",
+         "ghiChu": "một bước",
+         "so": 1
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Vì sao map này cấm null?",
+      "dapAn": [
+       "Để tiết kiệm bộ nhớ",
+       "Để get trả null chỉ có một nghĩa: không có",
+       "Do lịch sử"
+      ],
+      "dung": 1,
+      "vi": "Nhiều luồng cùng sửa thì không thể hỏi lại bằng containsKey cho chắc."
+     },
+     {
+      "hoi": "Gọi API chậm bên trong `compute` thì sao?",
+      "dapAn": [
+       "Không sao",
+       "Ngăn đó bị khoá suốt, ai ghi cùng ngăn đều chờ",
+       "Báo lỗi"
+      ],
+      "dung": 1,
+      "vi": "Cất một `CompletableFuture` vào map và làm việc nặng ở ngoài."
+     },
+     {
+      "hoi": "`size()` lúc đang có người ghi thì chính xác tới đâu?",
+      "dapAn": [
+       "Chính xác tuyệt đối",
+       "Là ước lượng tại một khoảnh khắc",
+       "Luôn bằng 0"
+      ],
+      "dung": 1,
+      "vi": "Nó cộng nhiều ô đếm lại, trong lúc các ô vẫn đang đổi."
+     }
+    ]
+   },
+   "en": {
+    "cauHoi": "Eight people ask for the same missing key and the database gets eight identical queries. ConcurrentHashMap can stop that, if you call the right method.",
+    "moXe": {
+     "nhan": "Read the output",
+     "tieuDe": "Where the lock is",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "put",
+         "mau": [
+          {
+           "v": "",
+           "t": "put-17-same-bin  : "
+          },
+          {
+           "v": "xa",
+           "t": "BLOCKED"
+          },
+          {
+           "v": "",
+           "t": "  — waiting for the lock of java.util.concurrent."
+          },
+          {
+           "v": "ca",
+           "t": "ConcurrentHashMap$Node"
+          },
+          {
+           "v": "",
+           "t": ", owner = lock-holder\nput-2-other-bin  : "
+          },
+          {
+           "v": "ok",
+           "t": "TERMINATED"
+          },
+          {
+           "v": "",
+           "t": "\nget-1-same-bin   : "
+          },
+          {
+           "v": "ok",
+           "t": "TERMINATED"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "BLOCKED",
+           "nghia": "Key 17 falls into the locked bin, so it waits."
+          },
+          {
+           "v": "ca",
+           "t": "ConcurrentHashMap$Node",
+           "nghia": "The lock is the first node of that bin, not the whole table."
+          },
+          {
+           "v": "ok",
+           "t": "TERMINATED",
+           "nghia": "Writing to another bin and reading the same bin both finish at once."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Check, then act, one beat too late",
+     "gioiThieu": "Two threads ask for `user:42` while the cache is empty.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Thread 1",
+         "phu": "cache"
+        },
+        {
+         "id": "b",
+         "ten": "Thread 2",
+         "phu": "cache"
+        },
+        {
+         "id": "d",
+         "ten": "Database",
+         "phu": "user:42",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "d",
+         "nhan": "load",
+         "ketQua": "duoc",
+         "dong": "user:42"
+        },
+        {
+         "tu": "b",
+         "den": "d",
+         "nhan": "load",
+         "ketQua": "hong",
+         "dong": "user:42",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "Two loads for one key. With eight threads, eight. `computeIfAbsent` joins the check and the action, so it loads exactly once."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "How often the database is asked",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "8 threads, one key",
+       "moTa": "The same empty cache, two ways to write it.",
+       "nhom": [
+        {
+         "ten": "containsKey + put",
+         "ghiChu": "two separate steps",
+         "so": 8
+        },
+        {
+         "ten": "computeIfAbsent",
+         "ghiChu": "one step",
+         "so": 1
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Why does this map refuse null?",
+      "dapAn": [
+       "To save memory",
+       "So that null from get means one thing: not there",
+       "For historical reasons"
+      ],
+      "dung": 1,
+      "vi": "With other threads writing, a second containsKey proves nothing."
+     },
+     {
+      "hoi": "You call a slow API inside `compute`. What happens?",
+      "dapAn": [
+       "Nothing",
+       "That bin stays locked and every writer to it waits",
+       "An error"
+      ],
+      "dung": 1,
+      "vi": "Store a `CompletableFuture` and do the heavy work outside."
+     },
+     {
+      "hoi": "How exact is `size()` while others are writing?",
+      "dapAn": [
+       "Exact",
+       "An estimate at one moment",
+       "Always 0"
+      ],
+      "dung": 1,
+      "vi": "It adds up several counters that keep changing."
+     }
+    ],
+    "dichTu": {
+     "put-17-same-bin  : BLOCKED  — waiting for the lock of java.util.concurrent.ConcurrentHashMap$Node, owner = lock-holder": "put-17-cung-ngan : BLOCKED  — chờ khoá của java.util.concurrent.ConcurrentHashMap$Node, chủ khoá = giu-khoa",
+     "put-2-other-bin  : TERMINATED": "put-2-ngan-khac  : TERMINATED",
+     "get-1-same-bin   : TERMINATED": "get-1-cung-ngan  : TERMINATED"
+    }
+   }
   }
  }
 }

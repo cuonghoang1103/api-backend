@@ -17,6 +17,7 @@ import type { AlphabetItem } from '@/types/language';
 import { getImageUrl } from '@/lib/utils';
 import { KanaStudyPanel } from './KanaStudyPanel';
 import { useChu } from '@/app/language/chu/chung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_CHU_CAI } from '@/app/language/chu/chuCai';
 
 export type KanaMode = 'gojuon' | 'yoon' | 'flat';
@@ -128,6 +129,7 @@ function KanaCell({
   code?: string;
 }) {
   const tx = useChu(CHU_CHU_CAI);
+  const nd = useNoiDung('chuCai');
   const speakable = speakableOf(item, code);
   // The corner SpeakerButton owns the actual TTS/audio; the cell forwards to it.
   const wrapRef = useRef<HTMLSpanElement>(null);
@@ -173,8 +175,8 @@ function KanaCell({
             setOpen(true);
           }
         }}
-        title={item.note ?? undefined}
-        aria-label={tx.chuNhanNghe(item.character, item.romanization ? ` (${item.romanization})` : '')}
+        title={item.note ? nd(item.note) : undefined}
+        aria-label={tx.chuNhanNghe(nd(item.character), item.romanization ? ` (${nd(item.romanization)})` : '')}
         className={`card group relative flex cursor-pointer select-none flex-col items-center justify-center gap-1 rounded-xl transition hover:border-ao-nhan/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 ${
           isLong ? 'min-h-[6rem] p-2' : 'aspect-square p-1'
         }`}
@@ -184,16 +186,16 @@ function KanaCell({
             item.character ?? '',
           )}`}
         >
-          {item.character}
+          {nd(item.character)}
         </span>
         {!hideRomaji && item.romanization && (
           <span className="line-clamp-2 max-w-full break-words text-center text-[11px] font-medium leading-tight text-text-muted">
-            {item.romanization}
+            {nd(item.romanization)}
           </span>
         )}
         {showNote && item.note && (
           <span className={`max-w-full text-center text-[9px] leading-tight text-text-muted ${isLong ? 'line-clamp-2' : 'line-clamp-1'}`}>
-            {item.note}
+            {nd(item.note)}
           </span>
         )}
         {speakable && (
@@ -235,6 +237,7 @@ function KanaCellDetail({
   code?: string;
 }) {
   const tx = useChu(CHU_CHU_CAI);
+  const nd = useNoiDung('chuCai');
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') onClose();
@@ -255,7 +258,7 @@ function KanaCellDetail({
       onClick={onClose}
       role="dialog"
       aria-modal
-      aria-label={item.character}
+      aria-label={nd(item.character)}
     >
       <div className="absolute inset-0 bg-black/60 backdrop-blur-sm" />
       <motion.div
@@ -276,10 +279,10 @@ function KanaCellDetail({
         </button>
 
         <div className="mb-3 break-words font-heading text-5xl font-bold leading-tight text-text-primary">
-          {item.character}
+          {nd(item.character)}
         </div>
         {item.romanization && (
-          <div className="mb-4 break-words text-lg font-medium text-ao-nhan">{item.romanization}</div>
+          <div className="mb-4 break-words text-lg font-medium text-ao-nhan">{nd(item.romanization)}</div>
         )}
         {speakable && (
           <div className="mb-4 flex justify-center">
@@ -296,13 +299,13 @@ function KanaCellDetail({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={getImageUrl(item.imageUrl ?? undefined)}
-            alt={item.character}
+            alt={nd(item.character)}
             className="mx-auto mb-4 max-h-48 w-auto rounded-xl object-contain"
           />
         )}
         {item.note && (
           <p className="whitespace-pre-wrap break-words text-left text-sm leading-relaxed text-text-secondary">
-            {item.note}
+            {nd(item.note)}
           </p>
         )}
 

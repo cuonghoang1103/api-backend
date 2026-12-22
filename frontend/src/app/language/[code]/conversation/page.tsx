@@ -24,6 +24,7 @@ import { usePro } from '@/hooks/usePro';
 import { PronounceButton, PronunciationTrainer } from '@/components/language/PronunciationTrainer';
 import { getImageUrl, getMediaUrl } from '@/lib/utils';
 import { useChu, useMoiNhat } from '@/app/language/chu/chung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
 
 // ─── Mini play/pause audio (admin voice) ───────────────────────────
@@ -224,6 +225,7 @@ function ConversationCard({
   onImage: (url: string) => void;
 }) {
   const tx = useChu(CHU_NGHE_DOC);
+  const nd = useNoiDung('hoiThoai');
   const router = useRouter();
   const { isPro } = usePro();
   const [showMeaning, setShowMeaning] = useState(false);
@@ -258,7 +260,7 @@ function ConversationCard({
       {/* Question bubble (left) */}
       <div className="flex flex-col items-start">
         <div className="max-w-[85%] rounded-2xl rounded-tl-sm bg-[var(--bg-surface)] px-3.5 py-2 ring-1 ring-[var(--border-color)]">
-          <p className="break-words text-sm text-text-primary">{item.question}</p>
+          <p className="break-words text-sm text-text-primary">{nd(item.question)}</p>
         </div>
         <div className="mt-1 flex min-w-0 flex-wrap items-center gap-2 pl-1">
           {item.questionPronunciation && (
@@ -271,7 +273,7 @@ function ConversationCard({
       {/* Answer bubble (right) */}
       <div className="mt-3 flex flex-col items-end">
         <div className="max-w-[85%] rounded-2xl rounded-tr-sm bg-ao-nhan/20 px-3.5 py-2 ring-1 ring-ao-nhan/30">
-          <p className="break-words text-sm text-text-primary">{item.answer}</p>
+          <p className="break-words text-sm text-text-primary">{nd(item.answer ?? '')}</p>
         </div>
         <div className="mt-1 flex min-w-0 flex-wrap items-center justify-end gap-2 pr-1">
           {item.answerPronunciation && (
@@ -317,7 +319,7 @@ function ConversationCard({
         </div>
       )}
 
-      {item.note && <p className="mt-2 text-[11px] text-text-muted">{item.note}</p>}
+      {item.note && <p className="mt-2 text-[11px] text-text-muted">{nd(item.note)}</p>}
     </div>
   );
 }

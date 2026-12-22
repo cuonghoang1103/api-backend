@@ -544,8 +544,12 @@ const EN: Record<string, string> = {
 /** Mảnh không cần dịch: mã cấp, số, chữ không dấu ("HSK 1", "A1", "SQL"). */
 const LA_MA = /^[\x00-\x7f\u2013\u2192]+$/;
 
-function manh(s: string): string | null {
-  if (EN[s]) return EN[s];
+function manh(s: string, them?: Readonly<Record<string, string>>): string | null {
+  const co = them?.[s] ?? EN[s];
+  if (co) return co;
+  // "1. Dữ liệu và máy tính": bộ từ theo môn đánh số phần
+  const so = /^(\d+\. )(.+)$/.exec(s), sau = so && (them?.[so[2]] ?? EN[so[2]]);
+  if (so && sau) return so[1] + sau;
   const ngay = /^Ngày (\d+)([–-]\d+)?$/.exec(s);
   if (ngay) return `${ngay[2] ? 'Days' : 'Day'} ${ngay[1]}${ngay[2] ?? ''}`;
   const cap = /^(.+) (A1|A2|B1|B2|C1|C2)$/.exec(s);
@@ -563,10 +567,11 @@ function manh(s: string): string | null {
 /** Cho bài kiểm quét chữ Việt sót. */
 export const BANG_TEN_EN: Readonly<Record<string, string>> = EN;
 
-/** "A1 · Gia đình & con người" ⇒ "A1 · Family & people"; "Ngày 3 · Động từ nền tảng A1" ⇒ "Day 3 · Core verbs A1". */
-export function tenNoiDung(ten: string, nn: Tieng): string {
+/** `them`: bảng riêng của trang (chu/noiDung), tra trước bảng chung. "A1 · Gia đình & con người" ⇒ "A1 · Family & people"; "Ngày 3 · Động từ nền tảng A1" ⇒ "Day 3 · Core verbs A1". */
+export function tenNoiDung(ten: string, nn: Tieng, them?: Readonly<Record<string, string>>): string {
   if (nn === 'vi' || !ten) return ten;
-  if (EN[ten]) return EN[ten];
-  const ds = ten.split(' · ').map(manh);
+  const co = them?.[ten] ?? EN[ten];
+  if (co) return co;
+  const ds = ten.split(' · ').map((x) => manh(x, them));
   return ds.every((x) => x !== null) ? ds.join(' · ') : ten;
 }

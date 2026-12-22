@@ -2515,7 +2515,7 @@ ${OUT_LAB_NOSHOW}
 `;
 
 /* ═══════════════════════════ 1.7 — Quiz ═══════════════════════════ */
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ1 = [
   Q('Which members does the compiler generate for record Lab(long id, String name)?|||Trình biên dịch sinh những thành viên nào cho record Lab(long id, String name)?', [
     'Getters getId()/getName() and setters|||Getter getId()/getName() và setter',

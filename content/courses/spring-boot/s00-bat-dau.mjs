@@ -1624,7 +1624,7 @@ ${tl('https://docs.spring.io/spring-boot/reference/using/structuring-your-code.h
 `;
 
 /* ═══════════════════════════ 0.3 — Quiz ═══════════════════════════ */
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ0 = [
   Q('What is the relationship between Spring Framework and Spring Boot?|||Spring Framework và Spring Boot quan hệ với nhau thế nào?', [
     'Boot is a newer framework that replaces Spring|||Boot là framework mới thay thế Spring',

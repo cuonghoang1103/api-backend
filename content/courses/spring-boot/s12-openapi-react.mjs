@@ -1193,7 +1193,7 @@ ${OUT125_BAY}
 </div>
 `;
 
-const Q = (question, options, correctIndex) => ({ question, options, correctIndex, points: 1 });
+const Q = (question, options, correctIndex, explanation) => ({ question, options, correctIndex, points: 1, ...(explanation ? { explanation } : {}) });
 const QUIZ12 = [
   Q('springdoc generates the contract of LabFlow with no documentation annotations. What does POST /api/v1/bookings declare as responses?|||springdoc sinh hợp đồng LabFlow khi chưa có annotation tài liệu nào. POST /api/v1/bookings khai những phản hồi gì?', [
     'Every status the code can return, read from the exception handlers|||Mọi mã trạng thái mà mã có thể trả, đọc từ các exception handler',

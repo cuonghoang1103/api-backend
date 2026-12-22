@@ -1387,10 +1387,10 @@ ${MA_CONGI}
 // Viết đáp án đúng ở vị trí 1 cho dễ soát, rồi đặt lại vị trí theo XEP để đáp án không lộ quy luật.
 const XEP = [2, 0, 3, 1, 0, 2, 3, 1, 2, 0];
 let qi = 0;
-const Q = (question, options, correctIndex) => {
+const Q = (question, options, correctIndex, explanation) => {
   const t = XEP[qi++ % XEP.length], opts = [...options], [dung] = opts.splice(correctIndex, 1);
   opts.splice(t, 0, dung);
-  return { question, options: opts, correctIndex: t, points: 1 };
+  return { question, options: opts, correctIndex: t, points: 1, ...(explanation ? { explanation } : {}) };
 };
 const QUIZ10 = [
   Q('Right after create-log-group, describe-log-groups shows retentionInDays = null. What does that mean?|||Ngay sau create-log-group, describe-log-groups cho retentionInDays = null. Nghĩa là gì?', [

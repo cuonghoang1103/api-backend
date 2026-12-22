@@ -145,3 +145,12 @@ test('câu nói sai trong ngoặc kép là điều cần nhớ, không phải th
   const r = rutXemTruoc(kv('MySQL', 'Máy chủ SQL phổ biến.') + kv('MongoDB', 'Kho document.') + kv('“MongoDB không có giao dịch”', 'Có từ bản 4.0.'));
   assert.deepEqual([r.khaiNiem.length, r.namDuoc], [2, ['“MongoDB không có giao dịch”: Có từ bản 4.0.']]);
 });
+
+test('bài lab: dòng điểm bị bỏ, mục đánh số chỉ thành điều cần nhớ; tiêu đề "Lab 1 summary" là tóm tắt', () => {
+  const kv = (ds: string[]) => ds.map((k) => `<div class="kv"><span class="k">${k}</span><span class="v">Giải thích của mục này.</span></div>`).join('');
+  const lab = rutXemTruoc(kv(['Hạn mức', 'Phòng', '1 · tuần tự', '2 · hai bản', 'Đúng — 6 điểm', '1 điểm', 'Cursor — 2']));
+  assert.deepEqual([lab.khaiNiem.map((k) => k.ten), lab.namDuoc.length], [['Hạn mức', 'Phòng'], 0]);
+  const nhac = rutXemTruoc(kv(['1 · Kết nối vượt 80% của max_connections', '2 · idle in transaction quá 60 giây', '3 · Đĩa trống xuống dưới 20%']));
+  assert.deepEqual([nhac.khaiNiem.length, nhac.namDuoc.map((x) => x.split(':')[0])], [0, ['Kết nối vượt 80% của max_connections', 'Idle in transaction quá 60 giây', 'Đĩa trống xuống dưới 20%']]);
+  assert.deepEqual(rutXemTruoc('<h3>📌 Lab 1 summary</h3><ul><li>A process owns its memory.</li></ul>', { ngonNgu: 'en' }).namDuoc, ['A process owns its memory.']);
+});

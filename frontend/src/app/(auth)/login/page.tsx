@@ -19,6 +19,7 @@ import { CHU_DANG_NHAP, cauLoi, loiTuMayChu } from '@/components/auth/chuDangNha
 import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
 import { useTranslation } from '@/context/LocaleContext';
 import type { AuthResponse } from '@/types';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const loginSchema = z.object({
   username: z.string().min(1, 'tenTrong'),
@@ -393,6 +394,7 @@ function LoginFallback() {
 }
 
 export default function LoginPage() {
+  useTieuDeTab('Đăng nhập', 'Login');
   return (
     <Suspense fallback={<LoginFallback />}>
       <LoginForm />

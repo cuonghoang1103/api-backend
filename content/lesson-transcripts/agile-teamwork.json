@@ -2,7 +2,7 @@
   "courseSlug": "agile-teamwork",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "agl-0-1-vai-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-03-vai-tro-0efdb9d4.mp4","durationSec":1226.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-0-1-vai-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-03-vai-tro-0efdb9d4.mp4","durationSec":1226.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2cf6cd39c6febf5d","etag":"a4600ec2605e766e0d50e178970bd9d8","kichThuoc":122058738,"giay":1231,"goc":1795880425010,"noiDung":"de29bd4ab8feb1a8"},
       "parts": [
         {"t":0,"den":120.07,"ten":"Mở đầu · vào bài 0.1 · Ngày đầu đi làm và nhóm sinh viên"},
         {"t":120.07,"den":249.63,"ten":"Các vai trò (1/3): Dev, Tester và Designer"},
@@ -169,7 +169,7 @@
         {"t":1215.5,"vi":"Bài sau, không chấm hai: bộ công cụ gồm Git, GitHub, CT Work hay Jira và kênh chat. Hẹn gặp bạn."}
       ]
     },
-    "agl-0-2-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-04-bo-cong-cu-04352b5a.mp4","durationSec":1237.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-0-2-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-04-bo-cong-cu-04352b5a.mp4","durationSec":1237.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"354a786e747e3f0c","etag":"f07d1396cc9bfc874e148428fb23e739","kichThuoc":109773483,"giay":1243,"goc":1795882530071,"noiDung":"32593dd103df8ee9"},
       "parts": [
         {"t":0,"den":80.05,"ten":"Mở đầu · vào bài 0.2 · Nhóm chat không giữ được mọi thứ"},
         {"t":80.05,"den":184.67,"ten":"Mô phỏng: sổ order của quán ăn"},
@@ -336,7 +336,7 @@
         {"t":1228.51,"vi":"Bài sau sang Chương một, bài một chấm một: giá trị Agile, không sáo rỗng. Hẹn gặp bạn."}
       ]
     },
-    "agl-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-01-bat-dau-tai-day-1-3be4b9fd.mp4","durationSec":1336.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-01-bat-dau-tai-day-1-3be4b9fd.mp4","durationSec":1336.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9ec404be4802c745","etag":"1b54465af5a48fc0a094d42c07f5fdfe","kichThuoc":126106966,"giay":1342,"goc":1795877375637,"noiDung":"6fda814d86e07aa0"},
       "parts": [
         {"t":0,"den":104.37,"ten":"Chào mừng tới khoá Agile & Teamwork"},
         {"t":104.37,"den":245.22,"ten":"Gỡ rối: Agile, Scrum, Kanban, Teamwork"},
@@ -518,7 +518,7 @@
         {"t":1326.91,"vi":"Bài tiếp theo là Bắt đầu tại đây hai trên hai: đội hỏng ra sao qua những sự cố thật. Hẹn gặp bạn."}
       ]
     },
-    "agl-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-02-bat-dau-tai-day-2-9b4aebff.mp4","durationSec":1091.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/00-lam-viec-trong-doi/00-02-bat-dau-tai-day-2-9b4aebff.mp4","durationSec":1091.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9c7122aee02c4ae1","etag":"6eb13544002b9c9f6eb2f7e61fc45d6a","kichThuoc":107835904,"giay":1096,"goc":1795879983282,"noiDung":"725338d487bf7958"},
       "parts": [
         {"t":0,"den":116.04,"ten":"Ôn bài trước · nối sang bài mới"},
         {"t":116.04,"den":207.26,"ten":"Sự cố 1: Knight Capital (2012)"},
@@ -681,7 +681,7 @@
         {"t":1079.14,"vi":"Bài tiếp theo là bài không chấm một: vai trò của dev, tester, BA, PM, PO và Scrum Master. Hẹn gặp bạn."}
       ]
     },
-    "agl-1-1-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-01-gia-tri-agile-f0315504.mp4","durationSec":1271.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-1-1-agile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-01-gia-tri-agile-f0315504.mp4","durationSec":1271.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dbaeb8fe7bfb31f5","etag":"16f60e6d92989bde34309035c64251c3","kichThuoc":119977998,"giay":1277,"goc":1795882992674,"noiDung":"4d53a3637fa61c46"},
       "parts": [
         {"t":0,"den":79.83,"ten":"Mở đầu · sang Chương 1 · Agile không phải bốn câu sáo rỗng"},
         {"t":79.84,"den":166.93,"ten":"Mô phỏng: nấu cỗ cho đám giỗ"},
@@ -855,7 +855,7 @@
         {"t":1263.66,"vi":"Bài sau, một chấm hai: sự kiện và sản phẩm của Scrum. Hẹn gặp bạn."}
       ]
     },
-    "agl-1-2-scrum": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-02-su-kien-san-pham-scrum-1ab99022.mp4","durationSec":1409.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-1-2-scrum": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-02-su-kien-san-pham-scrum-1ab99022.mp4","durationSec":1409.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b64417a6c9ea4ce1","etag":"35aa838ee5259e06a6a5426a26cc499e","kichThuoc":131494112,"giay":1415,"goc":1795893244373,"noiDung":"e3d916126e3951fb"},
       "parts": [
         {"t":0,"den":118.68,"ten":"Mở đầu · ôn bài 1.1 · Scrum Guide gói gọn trong 13 trang"},
         {"t":118.68,"den":265.33,"ten":"Nền móng: ba trụ và năm giá trị"},
@@ -1054,7 +1054,7 @@
         {"t":1400.95,"vi":"Bài sau, một chấm ba: Kanban và dòng chảy công việc. Hẹn gặp bạn."}
       ]
     },
-    "agl-1-3-kanban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-03-kanban-dong-chay-447c38cc.mp4","durationSec":1241.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-1-3-kanban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-03-kanban-dong-chay-447c38cc.mp4","durationSec":1241.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"36135640312ef987","etag":"c69294cfb5d50b4dd74cdd0031ca84ef","kichThuoc":122834869,"giay":1246,"goc":1795894776424,"noiDung":"9c0d168f456fd3c6"},
       "parts": [
         {"t":0,"den":115.79,"ten":"Mở đầu · ôn bài 1.2 · Kanban hỏi câu khác Scrum"},
         {"t":115.79,"den":237.24,"ten":"Từ đâu ra: Toyota tới phần mềm"},
@@ -1244,7 +1244,7 @@
         {"t":1232.04,"vi":"Bài sau, một chấm bốn: chọn Scrum, Kanban hay kết hợp cho đội của bạn. Hẹn gặp bạn."}
       ]
     },
-    "agl-1-4-chon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-04-chon-cho-doi-cua-ban-96c6f4e4.mp4","durationSec":1295.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-1-4-chon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-04-chon-cho-doi-cua-ban-96c6f4e4.mp4","durationSec":1295.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9632ba0365f664d7","etag":"d63057cf3b83e026d98a99db9e33495f","kichThuoc":120943094,"giay":1301,"goc":1795895916188,"noiDung":"8b497e6fe7700823"},
       "parts": [
         {"t":0,"den":83.68,"ten":"Mở đầu · ôn bài 1.3 · Câu hỏi sai và câu hỏi đúng"},
         {"t":83.68,"den":207.84,"ten":"Mô phỏng: nhà mình nấu ăn kiểu gì"},
@@ -1432,7 +1432,7 @@
         {"t":1287.19,"vi":"Bài sau, một chấm năm: Lab Sprint không cho dự án LabFlow. Hẹn gặp bạn."}
       ]
     },
-    "agl-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-05-lab-sprint-0-labflow-d85f29a8.mp4","durationSec":1264.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-1-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/01-agile-scrum-kanban/01-05-lab-sprint-0-labflow-d85f29a8.mp4","durationSec":1264.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ce736d35bbeeb1dd","etag":"be86b46748cfd72542e5cdcc210994b0","kichThuoc":118308693,"giay":1270,"goc":1795897331092,"noiDung":"3356f41325108d3b"},
       "parts": [
         {"t":0,"den":80.66,"ten":"Mở đầu · ôn bài 1.4 · Nhập vai trưởng nhóm & Sprint 0"},
         {"t":80.66,"den":163.86,"ten":"Mô phỏng: chuyến đi phượt 5 người"},
@@ -1614,7 +1614,7 @@
         {"t":1255.78,"vi":"Bài sau mở Chương hai, hai chấm một: viết ticket ai cũng nhận làm được. Hẹn gặp bạn."}
       ]
     },
-    "agl-10-1-nda": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-01-nda-ddc540bb.mp4","durationSec":1099.81,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-1-nda": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-01-nda-ddc540bb.mp4","durationSec":1099.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"81d9b2a56a9584d9","etag":"8c2bcb8906dce6e29931f7ae6e0d2839","kichThuoc":171371263,"giay":1105,"goc":1795594339535,"noiDung":"b126858da176a3c9"},
       "parts": [
         {"t":0,"den":159.87,"ten":"Mở đầu · bài này học gì"},
         {"t":159.87,"den":337.82,"ten":"Đầu tiên là định nghĩa thông tin mật"},
@@ -1813,7 +1813,7 @@
         {"t":1090.17,"vi":"Bài sau, mười chấm hai: ISMS và ISO hai bảy nghìn không trăm linh một cho nhân viên. Hẹn gặp bạn."}
       ]
     },
-    "agl-10-2-isms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-02-isms-7b8920cd.mp4","durationSec":895.7,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-2-isms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-02-isms-7b8920cd.mp4","durationSec":895.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2a0f03eea0ebf10a","etag":"2ee50968c6d0cfd1d7bca81f5d731b7c","kichThuoc":147542597,"giay":901,"goc":1795593350924,"noiDung":"22d12a79c6594e32"},
       "parts": [
         {"t":0,"den":183.51,"ten":"Mở đầu · bài này học gì"},
         {"t":183.51,"den":362.34,"ten":"Sẵn sàng: bác sĩ cấp cứu mở được…"},
@@ -1977,7 +1977,7 @@
         {"t":892.76,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-10-3-du-lieu-khach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-03-du-lieu-khach-44c3beaa.mp4","durationSec":972.68,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-3-du-lieu-khach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-03-du-lieu-khach-44c3beaa.mp4","durationSec":972.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d05dee1f4e4a41ce","etag":"2d7d94e156843048b8a7833de1288a6e","kichThuoc":163935879,"giay":978,"goc":1795590693049,"noiDung":"1143c65281d37e0d"},
       "parts": [
         {"t":0,"den":180.12,"ten":"Mở đầu · bài này học gì"},
         {"t":180.12,"den":330.23,"ten":"Chuyện thật. Tháng tư năm hai nghìn không…"},
@@ -2154,7 +2154,7 @@
         {"t":969.53,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-10-4-thiet-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-04-thiet-bi-ccbca00c.mp4","durationSec":1034.06,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-4-thiet-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-04-thiet-bi-ccbca00c.mp4","durationSec":1034.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"74271ebb2fcec5c9","etag":"85b11bc52a8400fefdb7ac3b514d4fe6","kichThuoc":166632611,"giay":1039,"goc":1795592563044,"noiDung":"296140c584ff5668"},
       "parts": [
         {"t":0,"den":183.61,"ten":"Mở đầu · bài này học gì"},
         {"t":183.61,"den":262.89,"ten":"Cần chuyển dữ liệu thì xin kênh được…"},
@@ -2339,7 +2339,7 @@
         {"t":1031.11,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-10-5-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-05-tai-khoan-b5cb0f6c.mp4","durationSec":1025.82,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-5-tai-khoan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-05-tai-khoan-b5cb0f6c.mp4","durationSec":1025.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b160f724249d01e5","etag":"dbd7a57b6308ba88e69d9adce8e2052c","kichThuoc":162990804,"giay":1031,"goc":1795590829251,"noiDung":"e76100d1ed2d124e"},
       "parts": [
         {"t":0,"den":180.23,"ten":"Mở đầu · bài này học gì"},
         {"t":180.23,"den":357.85,"ten":"Xác thực hai yếu tố"},
@@ -2513,7 +2513,7 @@
         {"t":1022.85,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-10-6-lua-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-06-lua-dao-297b0cc0.mp4","durationSec":1137.22,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-6-lua-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-06-lua-dao-297b0cc0.mp4","durationSec":1137.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6d4651e385bb17b1","etag":"3a104d4c0426ea5c8cf0c474bd6749e8","kichThuoc":193142886,"giay":1142,"goc":1795594482467,"noiDung":"c0737c3e840bd860"},
       "parts": [
         {"t":0,"den":181.18,"ten":"Mở đầu · bài này học gì"},
         {"t":181.18,"den":258.92,"ten":"Tên hiển thị"},
@@ -2718,7 +2718,7 @@
         {"t":1134.23,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-10-7-su-co-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-07-su-co-that-aa1361e9.mp4","durationSec":1069.02,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-7-su-co-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-07-su-co-that-aa1361e9.mp4","durationSec":1069.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3f7b9eea62881978","etag":"ffccc1f42c41c91ce144ecee33b22d95","kichThuoc":159954337,"giay":1074,"goc":1795596277803,"noiDung":"36c17274f976e9b4"},
       "parts": [
         {"t":0,"den":183.35,"ten":"Mở đầu · bài này học gì"},
         {"t":183.35,"den":260.6,"ten":"Toyota không loại trừ được việc dữ liệu…"},
@@ -2922,7 +2922,7 @@
         {"t":1066.02,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-10-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-08-lab-e825a5af.mp4","durationSec":1257.2,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-10-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/10-an-ninh-thong-tin/10-08-lab-e825a5af.mp4","durationSec":1257.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd63396cf8fff90a","etag":"a9f9b9c5c746e1be411abe4dc14811bc","kichThuoc":181039546,"giay":1262,"goc":1795596170022,"noiDung":"f22e26f7b6674b3b"},
       "parts": [
         {"t":0,"den":86.1,"ten":"Mở đầu · bài này học gì"},
         {"t":86.1,"den":171.54,"ten":"Vì sao đúng sáu mục này?"},
@@ -3161,7 +3161,7 @@
         {"t":1254.16,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-11-1-khach-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-01-khach-nhat-46f7bb07.mp4","durationSec":1338.24,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-11-1-khach-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-01-khach-nhat-46f7bb07.mp4","durationSec":1338.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7886f29ed4d6c26f","etag":"81b17d5572cad4bd36cb585208300f1e","kichThuoc":194603032,"giay":1344,"goc":1795596031882,"noiDung":"42d7fbfe8b4912f9"},
       "parts": [
         {"t":0,"den":123.7,"ten":"Mở đầu · bài này học gì"},
         {"t":123.7,"den":300.84,"ten":"Vì sao lại có lời từ chối gián…"},
@@ -3402,7 +3402,7 @@
         {"t":1335.31,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-11-2-khach-my": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-02-khach-my-f9ff14c9.mp4","durationSec":1302.55,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-11-2-khach-my": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-02-khach-my-f9ff14c9.mp4","durationSec":1302.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8258ed57b0143f48","etag":"1c6fe06396d9fb1c6f441671e4770679","kichThuoc":186157264,"giay":1308,"goc":1795598896684,"noiDung":"426e21c16266786b"},
       "parts": [
         {"t":0,"den":141.77,"ten":"Mở đầu · bài này học gì"},
         {"t":141.77,"den":318.89,"ten":"Thứ hai, đặt câu hỏi"},
@@ -3635,7 +3635,7 @@
         {"t":1293.29,"vi":"Bài sau: múi giờ, biên bản họp, và xác nhận bằng văn bản. Hẹn gặp bạn."}
       ]
     },
-    "agl-11-3-mui-gio-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-03-mui-gio-hop-ccc685d2.mp4","durationSec":1318.45,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-11-3-mui-gio-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-03-mui-gio-hop-ccc685d2.mp4","durationSec":1318.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a1409679ce7c5b39","etag":"832aa747222c10cf3ba09e933847c009","kichThuoc":187392760,"giay":1324,"goc":1795601516449,"noiDung":"55aa4eb9d1064642"},
       "parts": [
         {"t":0,"den":182.68,"ten":"Mở đầu · bài này học gì"},
         {"t":182.68,"den":265.92,"ten":"Phần khó, giờ mùa hè, Intl lo hết"},
@@ -3886,7 +3886,7 @@
         {"t":1315.46,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-11-4-tinh-huong-kho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-04-tinh-huong-kho-c17a297b.mp4","durationSec":1299.41,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-11-4-tinh-huong-kho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-04-tinh-huong-kho-c17a297b.mp4","durationSec":1299.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"40e0f61b7c40a4fd","etag":"44ea2358d5c2a3515a6fcd643c83b1e5","kichThuoc":176493317,"giay":1305,"goc":1796449294867,"noiDung":"8d9c47d351b94b34"},
       "parts": [
         {"t":0,"den":108.21,"ten":"Mở đầu · bài này học gì"},
         {"t":108.21,"den":192.12,"ten":"Thứ Năm, chạy test mới thấy một test…"},
@@ -4151,7 +4151,7 @@
         {"t":1296.47,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-11-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-05-lab-1a9bf426.mp4","durationSec":989.68,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-11-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/11-khach-nhat-my/11-05-lab-1a9bf426.mp4","durationSec":989.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4f974b24f9671061","etag":"799ecc4cd3d5f06c7ddff88ade422176","kichThuoc":132321292,"giay":995,"goc":1795598597073,"noiDung":"6d041904d5af7958"},
       "parts": [
         {"t":0,"den":179.66,"ten":"Mở đầu · bài này học gì"},
         {"t":179.66,"den":357.74,"ten":"Việc ba: tìm thêm lỗi mà script chưa…"},
@@ -4336,7 +4336,7 @@
         {"t":986.74,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-2-1-ticket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-01-viet-ticket-799517f2.mp4","durationSec":1296.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-2-1-ticket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-01-viet-ticket-799517f2.mp4","durationSec":1296.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"73701013031038ce","etag":"e7ad0c23121a3b2e899ad30e35cc932e","kichThuoc":125435749,"giay":1302,"goc":1795938450228,"noiDung":"f0b9bb9b0a60d0fc"},
       "parts": [
         {"t":0,"den":119.97,"ten":"Mở đầu · sang Chương 2 · Ticket là một hợp đồng nhỏ"},
         {"t":119.97,"den":257.64,"ten":"Sáu loại ticket và ai viết · Giải phẫu một ticket đáng nhận"},
@@ -4521,7 +4521,7 @@
         {"t":1288.16,"vi":"Bài sau, hai chấm hai: chia nhỏ công việc theo lát dọc và theo màn hình. Hẹn gặp bạn."}
       ]
     },
-    "agl-2-2-chia-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-02-chia-nho-6390a468.mp4","durationSec":1214.77,"nguonCau":"srt","nguonPhan":"canh",
+    "agl-2-2-chia-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-02-chia-nho-6390a468.mp4","durationSec":1214.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"647fd19e23020a7a","etag":"5b7828c1bf6cec24453f585edd25e525","kichThuoc":112945904,"giay":1220,"goc":1796563160814,"noiDung":"69a405ad04309075"},
       "parts": [
         {"t":0,"den":129.74,"ten":"Mở đầu · ôn bài 2.1 · Chia theo tầng hay theo màn hình?"},
         {"t":129.74,"den":243.99,"ten":"Thứ bậc: Epic, Story và Sub-task · Tầng ngang và lát cắt dọc"},
@@ -4697,7 +4697,7 @@
         {"t":1211.52,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-2-3-uoc-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-03-uoc-luong-d6f301ee.mp4","durationSec":1273.24,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-2-3-uoc-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-03-uoc-luong-d6f301ee.mp4","durationSec":1273.24,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e4db714c83bf6454","etag":"09a67bd6eb9b6e5f5e7e44ac09f3487c","kichThuoc":120178608,"giay":1279,"goc":1795915072751,"noiDung":"a2f4158cfd9f74b1"},
       "parts": [
         {"t":0,"den":104.23,"ten":"Mở đầu · ôn bài 2.2 · Vì sao vẫn phải ước lượng?"},
         {"t":104.23,"den":218.29,"ten":"Vì sao không ước bằng giờ? · Thang điểm và ba story mốc"},
@@ -4883,7 +4883,7 @@
         {"t":1264.64,"vi":"Bài sau, hai chấm bốn: vận hành toàn bộ quy trình trên CT Work. Hẹn gặp bạn."}
       ]
     },
-    "agl-2-4-ct-work": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-04-ct-work-35ba6b01.mp4","durationSec":1288.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-2-4-ct-work": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-04-ct-work-35ba6b01.mp4","durationSec":1288.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c3b060d03b56b200","etag":"237d16136083f00d139c4599c9d0e7d9","kichThuoc":121478778,"giay":1293,"goc":1795924578478,"noiDung":"72ad1c886e2ba8b6"},
       "parts": [
         {"t":0,"den":81.37,"ten":"Mở đầu · ôn bài 2.3 · Từ tệp rời sang một chỗ chung"},
         {"t":81.37,"den":182.23,"ten":"Mô phỏng: tờ lịch gia đình dán tủ lạnh"},
@@ -5061,7 +5061,7 @@
         {"t":1278.09,"vi":"Bài sau, hai chấm năm: bài lab dựng trọn backlog iteration một cho dự án LabFlow. Hẹn gặp bạn."}
       ]
     },
-    "agl-2-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-05-lab-backlog-iteration-1-85807857.mp4","durationSec":1145.88,"nguonCau":"srt","nguonPhan":"canh",
+    "agl-2-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/02-ticket-uoc-luong/02-05-lab-backlog-iteration-1-85807857.mp4","durationSec":1145.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"10dbb8525700bb69","etag":"4b2d35aaa3fe044994622a585c78ab99","kichThuoc":109910735,"giay":1151,"goc":1796563046762,"noiDung":"5de6360237171a92"},
       "parts": [
         {"t":0,"den":86.47,"ten":"Mở đầu · ghép trọn Chương 2 · Mốc dự án Chương 2 và 6 bước"},
         {"t":86.47,"den":171.87,"ten":"Liên tưởng: 5 bạn mở 15 quầy hội chợ"},
@@ -5233,7 +5233,7 @@
         {"t":1135.19,"vi":"Bài sau, hai chấm sáu là kiểm tra chương hai, rồi sang chương ba về nhánh, commit và pull request. Hẹn gặp bạn."}
       ]
     },
-    "agl-3-1-quy-uoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-01-quy-uoc-doi-nhanh-va-commit-c47b2cad.mp4","durationSec":1205.53,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-3-1-quy-uoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-01-quy-uoc-doi-nhanh-va-commit-c47b2cad.mp4","durationSec":1205.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"58788e148bb1a755","etag":"b7e65c1853d1b99b75cfb09cb10e8533","kichThuoc":118089710,"giay":1211,"goc":1795885318418,"noiDung":"72f456d01b3270be"},
       "parts": [
         {"t":0,"den":82.73,"ten":"Mở đầu · sang Chương 3 · Phần chỉ trưởng nhóm làm được"},
         {"t":82.73,"den":178.1,"ten":"Mô phỏng: mã vận đơn trên bưu kiện"},
@@ -5399,7 +5399,7 @@
         {"t":1196.21,"vi":"Bài sau, ba chấm hai: cách mở một pull request gọn gàng và dễ review. Hẹn gặp bạn."}
       ]
     },
-    "agl-3-2-pr-tot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-02-mo-pr-de-review-a346eb4a.mp4","durationSec":1101.69,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-3-2-pr-tot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-02-mo-pr-de-review-a346eb4a.mp4","durationSec":1101.69,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3404c9949811f749","etag":"42765a3ff45f6f026d246cc3b2fd86de","kichThuoc":108122883,"giay":1107,"goc":1795885705003,"noiDung":"5eb92dd1ae1e4303"},
       "parts": [
         {"t":0,"den":112.64,"ten":"Mở đầu · ôn bài 3.1 · PR là lời xin thời gian"},
         {"t":112.64,"den":209.66,"ten":"Luật nhóm LabFlow (1–4) · Luật nhóm (5–7) & xoay vòng review"},
@@ -5562,7 +5562,7 @@
         {"t":1094.2,"vi":"Bài sau, ba chấm ba: CI như một đồng đội. Hẹn gặp bạn."}
       ]
     },
-    "agl-3-3-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-03-ci-nhu-mot-dong-doi-d997f2d5.mp4","durationSec":1202.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-3-3-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-03-ci-nhu-mot-dong-doi-d997f2d5.mp4","durationSec":1202.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6fbeda03ec7c089d","etag":"b296dbae6236f542215da0f2413ab64f","kichThuoc":108092702,"giay":1208,"goc":1795917524532,"noiDung":"0a230c4dd45d0164"},
       "parts": [
         {"t":0,"den":79.62,"ten":"Mở đầu · ôn bài 3.2 · Thành viên thứ sáu của nhóm"},
         {"t":79.62,"den":172.88,"ten":"Mô phỏng: cái cân quầy check-in · Bốn bước CI của LabFlow"},
@@ -5739,7 +5739,7 @@
         {"t":1194.66,"vi":"Bài sau, ba chấm bốn: merge và cùng giải xung đột. Hẹn gặp bạn."}
       ]
     },
-    "agl-3-4-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-04-merge-va-giai-xung-dot-1fb224ce.mp4","durationSec":1289.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-3-4-merge": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-04-merge-va-giai-xung-dot-1fb224ce.mp4","durationSec":1289.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5d1ada0fe1fc4781","etag":"df7268bd14ee9c81e0bb04b2be8a4532","kichThuoc":127874610,"giay":1294,"goc":1795913316640,"noiDung":"0dcede09eded4162"},
       "parts": [
         {"t":0,"den":80.46,"ten":"Mở đầu · ôn bài 3.3 · Ba thứ trưởng nhóm cần thêm"},
         {"t":80.46,"den":159.04,"ten":"Mô phỏng: danh sách đi chợ"},
@@ -5929,7 +5929,7 @@
         {"t":1280.57,"vi":"Bài sau, ba chấm năm: lab một ngày pull request của LabFlow. Hẹn gặp bạn."}
       ]
     },
-    "agl-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-05-lab-mot-ngay-pull-request-66f6763c.mp4","durationSec":1176.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/03-nhanh-commit-pr/03-05-lab-mot-ngay-pull-request-66f6763c.mp4","durationSec":1176.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"23f334250d002840","etag":"a8e4e80a7f512918c7cbcf509f3c58c7","kichThuoc":107053310,"giay":1182,"goc":1795898299027,"noiDung":"03f35c23401a43a5"},
       "parts": [
         {"t":0,"den":81.31,"ten":"Mở đầu · mốc dự án Chương 3"},
         {"t":81.31,"den":174.39,"ten":"Mô phỏng: vì sao phải diễn tập"},
@@ -6091,7 +6091,7 @@
         {"t":1166.9,"vi":"Tiếp theo là bài ba chấm sáu kiểm tra chương ba, rồi sang chương bốn về nghệ thuật review mã. Hẹn gặp bạn."}
       ]
     },
-    "agl-4-1-muc-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-01-code-review-de-lam-gi-03f5e6a7.mp4","durationSec":1251.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-4-1-muc-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-01-code-review-de-lam-gi-03f5e6a7.mp4","durationSec":1251.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fa68576991857a47","etag":"e817f7ac32e805e5b070bece037e29bd","kichThuoc":129624960,"giay":1256,"goc":1795900144962,"noiDung":"abeae9e498039a33"},
       "parts": [
         {"t":0,"den":96.55,"ten":"Mở đầu · sang Chương 4"},
         {"t":96.55,"den":197.91,"ten":"Mô phỏng: đọc chéo báo cáo nhóm"},
@@ -6265,7 +6265,7 @@
         {"t":1241.15,"vi":"Bài sau, bốn chấm hai: cách viết nhận xét review có ích để đồng đội muốn đọc và muốn sửa. Hẹn gặp bạn."}
       ]
     },
-    "agl-4-2-viet-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-02-viet-nhan-xet-review-c9a16e0e.mp4","durationSec":1219.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-4-2-viet-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-02-viet-nhan-xet-review-c9a16e0e.mp4","durationSec":1219.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"65fb76951b919dfe","etag":"dd6a9bb75360eedcbfcc8e144d7b2215","kichThuoc":130439311,"giay":1225,"goc":1795901088183,"noiDung":"153fc12ab80b7d2f"},
       "parts": [
         {"t":0,"den":80.29,"ten":"Mở đầu · ôn bài 4.1 · Vì sao nhận xét review hay hỏng"},
         {"t":80.29,"den":185.48,"ten":"Mô phỏng: thầy dạy lái xe · Nhãn Conventional Comments (1/2)"},
@@ -6432,7 +6432,7 @@
         {"t":1212.02,"vi":"Bài sau, bốn chấm ba: nhận góp ý cho tốt. Hẹn gặp bạn."}
       ]
     },
-    "agl-4-3-nhan-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-03-nhan-gop-y-cho-tot-1b838f23.mp4","durationSec":1100.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-4-3-nhan-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-03-nhan-gop-y-cho-tot-1b838f23.mp4","durationSec":1100.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dcf41e9f56679287","etag":"f8abd3b27d4c3435b5dc1abbf96bc240","kichThuoc":111047116,"giay":1106,"goc":1795918562190,"noiDung":"06a89e7af4e2929f"},
       "parts": [
         {"t":0,"den":109.27,"ten":"Mở đầu · nối từ bài 4.2 · Bảy nhận xét, ba cái chặn"},
         {"t":109.27,"den":213.53,"ten":"Quy trình trả lời: bước 1 đến 3"},
@@ -6594,7 +6594,7 @@
         {"t":1092.98,"vi":"Bài sau, bốn chấm bốn: checklist review. Hẹn gặp bạn."}
       ]
     },
-    "agl-4-4-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-04-checklist-review-66ae3312.mp4","durationSec":1266.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-4-4-checklist": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-04-checklist-review-66ae3312.mp4","durationSec":1266.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"77d9c0ef082f8444","etag":"8056b05157bfa90239d990708cf4fb3d","kichThuoc":131452059,"giay":1272,"goc":1795919021897,"noiDung":"d736e1ecd8e326d6"},
       "parts": [
         {"t":0,"den":115.28,"ten":"Mở đầu · ôn bài 4.3 · Vì sao review hay bỏ sót lỗi?"},
         {"t":115.28,"den":220.92,"ten":"Thứ tự ưu tiên 8 mục + bỏ văn phong"},
@@ -6769,7 +6769,7 @@
         {"t":1258.76,"vi":"Bài sau, bốn chấm năm: Lab một ngày review của LabFlow. Hẹn gặp bạn."}
       ]
     },
-    "agl-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-05-lab-mot-ngay-review-772e0e8b.mp4","durationSec":1241.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/04-code-review/04-05-lab-mot-ngay-review-772e0e8b.mp4","durationSec":1241.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3c6dffd7433bec6e","etag":"8d4fa2f1f3710a329644f08e23357711","kichThuoc":122476311,"giay":1247,"goc":1795919976442,"noiDung":"69d4da3ce44fd06f"},
       "parts": [
         {"t":0,"den":118.59,"ten":"Mở đầu · ôn bài 4.4 · Ba vai trong một ngày của LabFlow"},
         {"t":118.59,"den":207.58,"ten":"Mốc dự án Chương 4 trong LabFlow"},
@@ -6941,7 +6941,7 @@
         {"t":1231.6,"vi":"Bài sau, bốn chấm sáu là kiểm tra chương bốn, rồi chương năm học viết ADR và postmortem. Hẹn gặp bạn."}
       ]
     },
-    "agl-5-1-readme": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-01-readme-bbbeaa03.mp4","durationSec":1201.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-5-1-readme": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-01-readme-bbbeaa03.mp4","durationSec":1201.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1fedf4d033d9c3f2","etag":"edf641a6d60a2ff515fd927f11927243","kichThuoc":113920778,"giay":1207,"goc":1795921741765,"noiDung":"aee1fb57aae2bb42"},
       "parts": [
         {"t":0,"den":90.15,"ten":"Mở đầu · sang Chương 5 · Vì sao README nhóm hay hỏng"},
         {"t":90.15,"den":173.26,"ten":"Mô phỏng: công thức nấu ăn cho bạn cùng phòng"},
@@ -7119,7 +7119,7 @@
         {"t":1193.99,"vi":"Bài sau, năm chấm hai: ghi quyết định kiến trúc ADR. Hẹn gặp bạn."}
       ]
     },
-    "agl-5-2-adr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-02-ghi-quyet-dinh-kien-truc-adr-6ba04bb7.mp4","durationSec":1241.51,"nguonCau":"srt","nguonPhan":"canh",
+    "agl-5-2-adr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-02-ghi-quyet-dinh-kien-truc-adr-6ba04bb7.mp4","durationSec":1241.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d35bcb66408d0094","etag":"9a6a209910ff1bb6a12caf00522200f2","kichThuoc":122023191,"giay":1247,"goc":1796559435076,"noiDung":"a7311cc1bd5fd94a"},
       "parts": [
         {"t":0,"den":94.09,"ten":"Mở đầu · ôn bài 5.1 · Câu hỏi khó nhất ở buổi bảo vệ"},
         {"t":94.09,"den":187.24,"ten":"Mô phỏng: buổi họp quỹ lớp · ADR từ đâu ra"},
@@ -7300,7 +7300,7 @@
         {"t":1238.27,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-5-3-rfc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-03-tai-lieu-thiet-ke-va-rfc-513458e7.mp4","durationSec":1302.47,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-5-3-rfc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-03-tai-lieu-thiet-ke-va-rfc-513458e7.mp4","durationSec":1302.47,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0d3300f90cf9a6dc","etag":"7cac403089d173939d34703edfd2c990","kichThuoc":124720583,"giay":1308,"goc":1795939265736,"noiDung":"eb545d3c62a7745d"},
       "parts": [
         {"t":0,"den":83.77,"ten":"Mở đầu · ôn bài 5.2 · Viết trước khi làm để sửa lúc còn rẻ"},
         {"t":83.77,"den":182.39,"ten":"Mô phỏng: lên kế hoạch đi chơi cả lớp"},
@@ -7475,7 +7475,7 @@
         {"t":1292.9,"vi":"Bài sau, năm chấm bốn: báo cáo sau sự cố, postmortem. Hẹn gặp bạn."}
       ]
     },
-    "agl-5-4-postmortem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-04-bao-cao-sau-su-co-postmortem-7060777c.mp4","durationSec":1358.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-5-4-postmortem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-04-bao-cao-sau-su-co-postmortem-7060777c.mp4","durationSec":1358.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5157cfd75237e0be","etag":"df4e3b8ada51044b08105abef3d26cd4","kichThuoc":130324256,"giay":1364,"goc":1795939966084,"noiDung":"d40c2d9d49da88d3"},
       "parts": [
         {"t":0,"den":88.82,"ten":"Mở đầu · ôn bài 5.3 · 48 giờ quyết định đội học hay giấu"},
         {"t":88.82,"den":177.85,"ten":"Mô phỏng: nồi cơm cháy ở phòng trọ"},
@@ -7656,7 +7656,7 @@
         {"t":1350.18,"vi":"Bài sau, năm chấm năm: lab tổng hợp bộ tài liệu của LabFlow. Hẹn gặp bạn."}
       ]
     },
-    "agl-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-05-lab-bo-tai-lieu-labflow-af0bf884.mp4","durationSec":1159.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-5-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/05-viet-tai-lieu/05-05-lab-bo-tai-lieu-labflow-af0bf884.mp4","durationSec":1159.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ba4c7e00074a3d10","etag":"7581005aaed4195e7ee551b636ab3da7","kichThuoc":109888942,"giay":1165,"goc":1796451492798,"noiDung":"7caa0d407bf68724"},
       "parts": [
         {"t":0,"den":88.08,"ten":"Mở đầu · ghép bốn mảnh Chương 5"},
         {"t":88.07,"den":181.16,"ten":"Mô phỏng: bảng kiểm trước khi xuất bến"},
@@ -7811,7 +7811,7 @@
         {"t":1149.64,"vi":"Xong bài kiểm tra Chương năm, mình sang Chương sáu bài sáu chấm một: standup mười phút. Hẹn gặp bạn."}
       ]
     },
-    "agl-6-1-standup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-01-standup-10-phut-b0f739cd.mp4","durationSec":1206.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-6-1-standup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-01-standup-10-phut-b0f739cd.mp4","durationSec":1206.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da658d79bf2b1380","etag":"ad45c903a6f280562ed3cf9c15aad1e8","kichThuoc":119554771,"giay":1211,"goc":1795972281921,"noiDung":"544cfcefd7eb24f0"},
       "parts": [
         {"t":0,"den":90.99,"ten":"Mở đầu · sang Chương 6 · Vì sao standup hay kéo dài 40 phút"},
         {"t":90.99,"den":180.2,"ten":"Scrum Guide 2020 thật sự nói gì"},
@@ -7981,7 +7981,7 @@
         {"t":1197.2,"vi":"Bài sau, sáu chấm hai: planning và retro thay đổi được điều gì đó. Hẹn gặp bạn."}
       ]
     },
-    "agl-6-2-planning-retro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-02-planning-va-retro-ada3461b.mp4","durationSec":1352.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-6-2-planning-retro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-02-planning-va-retro-ada3461b.mp4","durationSec":1352.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7dd948821684ba5c","etag":"d4367a8d6dc5332e890dd8afd5add897","kichThuoc":124933067,"giay":1358,"goc":1795972880856,"noiDung":"2658b6eef1176106"},
       "parts": [
         {"t":0,"den":86.82,"ten":"Mở đầu · ôn bài 6.1 · Hai buổi họp giữ sprint trung thực"},
         {"t":86.82,"den":175.14,"ten":"Mô phỏng: xếp vali đi du lịch"},
@@ -8169,7 +8169,7 @@
         {"t":1345.12,"vi":"Bài sau, sáu chấm ba: báo cáo tiến độ và rủi ro. Hẹn gặp bạn."}
       ]
     },
-    "agl-6-3-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-03-bao-cao-tien-do-rui-ro-711777f8.mp4","durationSec":1228.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-6-3-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-03-bao-cao-tien-do-rui-ro-711777f8.mp4","durationSec":1228.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6e4c0e1bbf73aa9d","etag":"7bd0c25956c02a80a3a67797f332d307","kichThuoc":115423481,"giay":1234,"goc":1796189714284,"noiDung":"d3e5c102e108b593"},
       "parts": [
         {"t":0,"den":113.53,"ten":"Mở đầu · ôn bài 6.2 · Ba việc của báo cáo tuần tốt"},
         {"t":113.53,"den":233.02,"ten":"Mô phỏng 3D: báo cáo dưa hấu & luật RAG"},
@@ -8342,7 +8342,7 @@
         {"t":1220.92,"vi":"Bài sau, sáu chấm tư: giao tiếp từ xa và bất đồng bộ. Hẹn gặp bạn."}
       ]
     },
-    "agl-6-4-tu-xa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-04-giao-tiep-tu-xa-bat-dong-bo-ed25f258.mp4","durationSec":1201.3,"nguonCau":"srt","nguonPhan":"canh",
+    "agl-6-4-tu-xa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-04-giao-tiep-tu-xa-bat-dong-bo-ed25f258.mp4","durationSec":1201.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d283197bd7f3a6a5","etag":"a19ab4750222896f8644cf479e841a3e","kichThuoc":115295513,"giay":1207,"goc":1796478989643,"noiDung":"c885e44d414963cd"},
       "parts": [
         {"t":0,"den":117.52,"ten":"Mở đầu · ôn bài 6.3 · Nhóm sinh viên là đội làm từ xa"},
         {"t":117.52,"den":206.7,"ten":"Đồng bộ hay bất đồng bộ? · Mô phỏng: làm từ xa tạo ốc đảo"},
@@ -8523,7 +8523,7 @@
         {"t":1192.36,"vi":"Bài sau, sáu chấm năm: khi một thành viên trễ, im lặng hoặc xung đột. Hẹn gặp bạn."}
       ]
     },
-    "agl-6-5-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-05-thanh-vien-tre-im-lang-xung-dot-9c8d17e7.mp4","durationSec":1212.92,"nguonCau":"srt","nguonPhan":"canh",
+    "agl-6-5-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-05-thanh-vien-tre-im-lang-xung-dot-9c8d17e7.mp4","durationSec":1212.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a184b78183af18da","etag":"f9498b02686f0960aeb974ef2c1ec5fa","kichThuoc":114065971,"giay":1218,"goc":1796475012677,"noiDung":"65e8e57f3430b8ce"},
       "parts": [
         {"t":0,"den":83.99,"ten":"Mở đầu · ôn bài 6.4 · Hai cách tệ và cách thứ ba"},
         {"t":83.99,"den":178.48,"ten":"Mô phỏng: bốn giai đoạn của Tuckman"},
@@ -8708,7 +8708,7 @@
         {"t":1209.63,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-6-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-06-lab-bo-giao-tiep-labflow-031abdc1.mp4","durationSec":1123.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-6-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/06-hop-giao-tiep/06-06-lab-bo-giao-tiep-labflow-031abdc1.mp4","durationSec":1123.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8822a8305245c1f8","etag":"a38ee0120a0acabb1a12f35963bdfb92","kichThuoc":107368309,"giay":1129,"goc":1796189616581,"noiDung":"ce1b295898a0927c"},
       "parts": [
         {"t":0,"den":82.82,"ten":"Mở đầu · ôn bài 6.5"},
         {"t":82.82,"den":180.44,"ten":"Liên tưởng đời thường: bảng kiểm phi công"},
@@ -8864,7 +8864,7 @@
         {"t":1112.92,"vi":"Bài sau, sáu chấm bảy: Kiểm tra Chương sáu, rồi chạy trọn bộ này ở dự án cuối khoá bài mười hai chấm hai. Hẹn gặp bạn."}
       ]
     },
-    "agl-7-1-tester": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-01-lap-trinh-vien-va-tester-3433ae13.mp4","durationSec":1258.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-7-1-tester": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-01-lap-trinh-vien-va-tester-3433ae13.mp4","durationSec":1258.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d4bc2631137e4075","etag":"a22b2ef6f21dbef94dbb920219b89062","kichThuoc":116773943,"giay":1264,"goc":1795917353832,"noiDung":"a4e643621dc88f05"},
       "parts": [
         {"t":0,"den":80.26,"ten":"Mở đầu · sang Chương 7 · Tester là thông tin miễn phí"},
         {"t":80.26,"den":172.89,"ten":"Mô phỏng: người nếm canh thứ hai · Mỗi bên cần gì ở bên kia"},
@@ -9046,7 +9046,7 @@
         {"t":1250.02,"vi":"Bài sau, bảy chấm hai: lập trình viên, BA và PO. Hẹn gặp bạn."}
       ]
     },
-    "agl-7-2-ba-po": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-02-lap-trinh-vien-ba-va-po-2426e363.mp4","durationSec":1326.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-7-2-ba-po": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-02-lap-trinh-vien-ba-va-po-2426e363.mp4","durationSec":1326.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9213c6c33ab2188b","etag":"3c41076574d619827cc569ac11167233","kichThuoc":133538563,"giay":1331,"goc":1795924821894,"noiDung":"548c2241c147b90a"},
       "parts": [
         {"t":0,"den":80.35,"ten":"Mở đầu · ôn bài 7.1"},
         {"t":80.35,"den":186.41,"ten":"Mô phỏng: \"cắt ngắn đi một chút\""},
@@ -9235,7 +9235,7 @@
         {"t":1318.52,"vi":"Bài sau, bảy chấm ba: lập trình viên và designer. Hẹn gặp bạn."}
       ]
     },
-    "agl-7-3-designer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-03-lap-trinh-vien-va-designer-b84e1fb6.mp4","durationSec":1277.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-7-3-designer": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-03-lap-trinh-vien-va-designer-b84e1fb6.mp4","durationSec":1277.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8ff802ce12fdcfe3","etag":"c372f68be6340976a930af305f43e6d1","kichThuoc":128190360,"giay":1282,"goc":1795921294328,"noiDung":"6763ec48dc5ae825"},
       "parts": [
         {"t":0,"den":124.02,"ten":"Mở đầu · ôn bài 7.2 · Hai thái cực sai với tệp thiết kế"},
         {"t":124.02,"den":219.64,"ten":"Đọc thiết kế như đặc tả (1–3)"},
@@ -9422,7 +9422,7 @@
         {"t":1268.71,"vi":"Bài sau, bảy chấm bốn: nói chuyện với khách hàng và các bên liên quan. Hẹn gặp bạn."}
       ]
     },
-    "agl-7-4-khach-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-04-khach-hang-ben-lien-quan-66366800.mp4","durationSec":1176.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-7-4-khach-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-04-khach-hang-ben-lien-quan-66366800.mp4","durationSec":1176.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8510ac6814a597f5","etag":"2445949a86f18c97a6518106e80c7eff","kichThuoc":112173098,"giay":1182,"goc":1795921822458,"noiDung":"c42adea1717742d8"},
       "parts": [
         {"t":0,"den":117.91,"ten":"Mở đầu · ôn Chương 7 · Khách mua niềm tin, không mua mã"},
         {"t":117.91,"den":206.66,"ten":"Lưới quyền lực và mức quan tâm"},
@@ -9599,7 +9599,7 @@
         {"t":1167.43,"vi":"Bài sau, bảy chấm năm: lab một tuần làm việc với đủ bốn vai trò trong đội. Hẹn gặp bạn."}
       ]
     },
-    "agl-7-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-05-lab-mot-tuan-voi-bon-vai-73594f0a.mp4","durationSec":1220.33,"nguonCau":"srt","nguonPhan":"canh",
+    "agl-7-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/07-vai-tro-khac/07-05-lab-mot-tuan-voi-bon-vai-73594f0a.mp4","durationSec":1220.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1088ed72634c5295","etag":"4ae873d4db09d2236bad69119db5c18d","kichThuoc":112533258,"giay":1226,"goc":1796559787134,"noiDung":"5f7e21f8133e8c4f"},
       "parts": [
         {"t":0,"den":84.36,"ten":"Mở đầu · ôn bài 7.4"},
         {"t":84.36,"den":182.6,"ten":"Liên tưởng đời thường: trạm đăng kiểm bốn cửa"},
@@ -9769,7 +9769,7 @@
         {"t":1217.09,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-8-1-onboarding": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-01-lam-quen-doc-codebase-lon-8f451f3c.mp4","durationSec":1150.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-8-1-onboarding": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-01-lam-quen-doc-codebase-lon-8f451f3c.mp4","durationSec":1150.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5a2683f8fca0f3ad","etag":"46eba924a4705712366dfdcdc64a1358","kichThuoc":118927136,"giay":1155,"goc":1795921986349,"noiDung":"ba57706aafa32150"},
       "parts": [
         {"t":0,"den":114.31,"ten":"Mở đầu · sang Chương 8 · Hai tuần đầu được đánh giá thế nào"},
         {"t":114.31,"den":232.63,"ten":"Thứ tự 5 ngày: chạy, bản đồ, người, PR"},
@@ -9931,7 +9931,7 @@
         {"t":1143.03,"vi":"Bài sau, tám chấm hai: hỏi câu hỏi tốt. Hẹn gặp bạn."}
       ]
     },
-    "agl-8-2-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-02-hoi-cau-hoi-tot-98474adf.mp4","durationSec":1258.59,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-8-2-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-02-hoi-cau-hoi-tot-98474adf.mp4","durationSec":1258.59,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"751bb6cab9824e18","etag":"e56d8fdaa1c8a2e068030f4502f7781e","kichThuoc":116456022,"giay":1264,"goc":1796451680798,"noiDung":"83638bf5a0d0f54f"},
       "parts": [
         {"t":0,"den":112.06,"ten":"Mở đầu · ôn bài 8.1 · Câu hỏi rẻ để trả lời"},
         {"t":112.06,"den":217.34,"ten":"Tám thứ người giúp cần (1–4) · Tám thứ người giúp cần (5–8)"},
@@ -10112,7 +10112,7 @@
         {"t":1251.24,"vi":"Bài sau, tám chấm ba: những ticket đầu tiên. Hẹn gặp bạn."}
       ]
     },
-    "agl-8-3-viec-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-03-nhung-ticket-dau-tien-932e50e2.mp4","durationSec":1140.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-8-3-viec-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-03-nhung-ticket-dau-tien-932e50e2.mp4","durationSec":1140.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6cea16da96f1c306","etag":"7deea16e1fd5c5ffe5b2b3a4b1d92e20","kichThuoc":121090296,"giay":1145,"goc":1795922618208,"noiDung":"ac847fcf1f33864a"},
       "parts": [
         {"t":0,"den":104.52,"ten":"Mở đầu · ôn bài 8.2 · Ticket nhỏ là có chủ ý"},
         {"t":104.52,"den":196.81,"ten":"Trước khi viết mã: bốn câu hỏi"},
@@ -10281,7 +10281,7 @@
         {"t":1131.12,"vi":"Bài sau, tám chấm bốn: phát triển qua phản hồi, buổi một một và sự nghiệp. Hẹn gặp bạn."}
       ]
     },
-    "agl-8-4-phat-trien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-04-phat-trien-phan-hoi-1-1-su-nghiep-daa18bf7.mp4","durationSec":1187.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-8-4-phat-trien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-04-phat-trien-phan-hoi-1-1-su-nghiep-daa18bf7.mp4","durationSec":1187.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"166985c2a22fff8c","etag":"9e2698662b2a159b1a029a62cac75ca7","kichThuoc":110394734,"giay":1193,"goc":1795924578458,"noiDung":"58733b6a901a87bf"},
       "parts": [
         {"t":0,"den":82.99,"ten":"Mở đầu · ôn bài 8.3 · Hai nửa của phát triển"},
         {"t":82.99,"den":166.26,"ten":"Mô phỏng: học lái xe · Xin phản hồi dùng được"},
@@ -10448,7 +10448,7 @@
         {"t":1179.42,"vi":"Bài sau, tám chấm năm: lab hai tuần đầu có kiểm tự động. Hẹn gặp bạn."}
       ]
     },
-    "agl-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-05-lab-hai-tuan-dau-84419251.mp4","durationSec":1053.88,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/08-90-ngay-dau/08-05-lab-hai-tuan-dau-84419251.mp4","durationSec":1053.88,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b5baf41eedc6ae8c","etag":"c9fd849ddd72f999da1c8c4c1ca0d2e8","kichThuoc":99375395,"giay":1059,"goc":1795923132800,"noiDung":"3baac5c1c62219b7"},
       "parts": [
         {"t":0,"den":114.63,"ten":"Mở đầu · gom bốn bài Chương 8 · Mười giây cuối tuần thứ hai"},
         {"t":114.63,"den":212.45,"ten":"Bước 1: cấu trúc thư mục ho-so"},
@@ -10602,7 +10602,7 @@
         {"t":1043.76,"vi":"Tiếp theo là bài tám chấm sáu kiểm tra Chương tám, rồi Chương chín bài chín chấm một về dự án outsourcing. Hẹn gặp bạn."}
       ]
     },
-    "agl-9-1-chuan-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-01-backlog-muc-tieu-sprint-planning-b631e9c9.mp4","durationSec":1224.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-9-1-chuan-bi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-01-backlog-muc-tieu-sprint-planning-b631e9c9.mp4","durationSec":1224.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a586e8fc0abcc88e","etag":"f23a83dcd31058917cae48346a72bd19","kichThuoc":122516196,"giay":1230,"goc":1795940674308,"noiDung":"17ff04fec96b0c62"},
       "parts": [
         {"t":0,"den":83.27,"ten":"Mở đầu · vào Chương 12 · Dự án cuối khoá: điều hành sprint 3"},
         {"t":83.27,"den":186.25,"ten":"Mô phỏng: năm người đi du lịch"},
@@ -10773,7 +10773,7 @@
         {"t":1214.45,"vi":"Bài sau, mười hai chấm hai: công việc hằng ngày với pull request, review và standup. Hẹn gặp bạn."}
       ]
     },
-    "agl-9-1-mo-hinh-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-01-mo-hinh-hop-dong-87aedc29.mp4","durationSec":1043.35,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-1-mo-hinh-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-01-mo-hinh-hop-dong-87aedc29.mp4","durationSec":1043.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ddb6617b85a4ba91","etag":"cd17677dfcb4dd6d68bb61da58552518","kichThuoc":167144899,"giay":1049,"goc":1795593722749,"noiDung":"c746d9ffa7a73de2"},
       "parts": [
         {"t":0,"den":179.99,"ten":"Mở đầu · bài này học gì"},
         {"t":179.99,"den":357.4,"ten":"Hợp đồng Nhật gọi kiểu này là ukeoi"},
@@ -10962,7 +10962,7 @@
         {"t":1040.36,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-2-thuc-hien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-02-cong-viec-hang-ngay-pr-review-standup-44d10b67.mp4","durationSec":1289.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-9-2-thuc-hien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-02-cong-viec-hang-ngay-pr-review-standup-44d10b67.mp4","durationSec":1289.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d4352b7c18e94049","etag":"f645cd8604783a73baf468ed2404b6e5","kichThuoc":133178433,"giay":1295,"goc":1795924051751,"noiDung":"ca674e70ded76e1b"},
       "parts": [
         {"t":0,"den":87.35,"ten":"Mở đầu · ôn bài 12.1 · Mười lăm ngày cố ý nhàm chán"},
         {"t":87.35,"den":178.64,"ten":"Mô phỏng: bếp nhà hàng · Hai mươi phút mỗi tối & nhật ký git"},
@@ -11138,7 +11138,7 @@
         {"t":1279.97,"vi":"Bài sau, mười hai chấm ba: review, retro và báo cáo kết thúc sprint. Hẹn gặp bạn."}
       ]
     },
-    "agl-9-2-vong-doi-v-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-02-vong-doi-v-model-bbface13.mp4","durationSec":915.72,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-2-vong-doi-v-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-02-vong-doi-v-model-bbface13.mp4","durationSec":915.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c6f63df147e99590","etag":"d7049cc37309cebabf9aeaa9077d7c8f","kichThuoc":143814197,"giay":921,"goc":1795589872073,"noiDung":"b02fbfbb7091bef9"},
       "parts": [
         {"t":0,"den":155.09,"ten":"Mở đầu · bài này học gì"},
         {"t":155.09,"den":239.63,"ten":"Đầu tiên là định nghĩa yêu cầu"},
@@ -11299,7 +11299,7 @@
         {"t":912.77,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-3-ket-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-03-review-retro-bao-cao-c29e1fef.mp4","durationSec":1406.79,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-9-3-ket-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-03-review-retro-bao-cao-c29e1fef.mp4","durationSec":1406.79,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2a1469b7b1527af9","etag":"168289715b9245a9e3fb74597fb7ef5f","kichThuoc":129605074,"giay":1412,"goc":1795941661129,"noiDung":"55d950388b8edcef"},
       "parts": [
         {"t":0,"den":89.06,"ten":"Mở đầu · ôn bài 12.2 · Tối thứ Sáu 26/03: một luật chung"},
         {"t":89.06,"den":181.82,"ten":"Mô phỏng: sau trận đấu bóng đá"},
@@ -11487,7 +11487,7 @@
         {"t":1397.51,"vi":"Bài sau, mười hai chấm tư: checklist và câu chuyện phỏng vấn để khép trọn khoá học. Hẹn gặp bạn."}
       ]
     },
-    "agl-9-3-tai-lieu-bd-dd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-03-tai-lieu-bd-dd-7daa35eb.mp4","durationSec":1079.19,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-3-tai-lieu-bd-dd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-03-tai-lieu-bd-dd-7daa35eb.mp4","durationSec":1079.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f9c247e82df65f23","etag":"387e969e9fb72414618c6851a672fc43","kichThuoc":174223041,"giay":1084,"goc":1795584940341,"noiDung":"7dd44f5a844413ff"},
       "parts": [
         {"t":0,"den":166.38,"ten":"Mở đầu · bài này học gì"},
         {"t":166.38,"den":244.87,"ten":"Cuối cùng là định nghĩa bảng"},
@@ -11696,7 +11696,7 @@
         {"t":1076.28,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-4-test-spec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-04-test-spec-7bf9c0db.mp4","durationSec":986.32,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-4-test-spec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-04-test-spec-7bf9c0db.mp4","durationSec":986.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"097f73f08888d17b","etag":"57c1d0e1543a207e238add1633caab4a","kichThuoc":159279359,"giay":992,"goc":1795585430159,"noiDung":"88ed64dfb49e0237"},
       "parts": [
         {"t":0,"den":182.15,"ten":"Mở đầu · bài này học gì"},
         {"t":182.15,"den":359.6,"ten":"Fail luôn đi kèm mã bug"},
@@ -11887,7 +11887,7 @@
         {"t":983.31,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-04-checklist-va-cau-chuyen-phong-van-62144161.mp4","durationSec":1265.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "agl-9-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/12-du-an-cuoi/12-04-checklist-va-cau-chuyen-phong-van-62144161.mp4","durationSec":1265.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3275cf54c7590d90","etag":"af866b8e3da8390c0619ab1efd5d690e","kichThuoc":126529620,"giay":1270,"goc":1795965656050,"noiDung":"0d67b6093c392b5f"},
       "parts": [
         {"t":0,"den":122.58,"ten":"Mở đầu · ôn bài 12.3 · Hai thứ còn lại sau một sprint"},
         {"t":122.58,"den":229.01,"ten":"Tổng quan: bảy cổng của kiem-sprint"},
@@ -12066,7 +12066,7 @@
         {"t":1255.99,"vi":"Bài sau, mười hai chấm năm: đề thi có giờ, tự tay dẫn sprint bốn. Hẹn gặp bạn."}
       ]
     },
-    "agl-9-5-qa-cr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-05-qa-cr-1d2b1a55.mp4","durationSec":821.81,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-5-qa-cr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-05-qa-cr-1d2b1a55.mp4","durationSec":821.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bdce21fb2bdf7a41","etag":"34b9e0f939a6b2eaa8e5f682340a49a2","kichThuoc":134771741,"giay":827,"goc":1795587339885,"noiDung":"5d6e209b3f0eed92"},
       "parts": [
         {"t":0,"den":183.31,"ten":"Mở đầu · bài này học gì"},
         {"t":183.31,"den":313.37,"ten":"Đây là dòng mình sẽ gặp lại trong…"},
@@ -12225,7 +12225,7 @@
         {"t":818.86,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-6-uoc-luong-man-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-06-uoc-luong-man-day-fd7621cf.mp4","durationSec":879.01,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-6-uoc-luong-man-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-06-uoc-luong-man-day-fd7621cf.mp4","durationSec":879.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0201d4d8ffdf3413","etag":"8a243e54fa6e6e60c304fc0c9e5907cb","kichThuoc":133404982,"giay":884,"goc":1795589756530,"noiDung":"68fa67341f6cd265"},
       "parts": [
         {"t":0,"den":140.07,"ten":"Mở đầu · bài này học gì"},
         {"t":140.07,"den":254.9,"ten":"Bước một là WBS"},
@@ -12398,7 +12398,7 @@
         {"t":876.06,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-7-bao-cao-hourensou": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-07-bao-cao-hourensou-e768c4d3.mp4","durationSec":834.95,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-7-bao-cao-hourensou": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-07-bao-cao-hourensou-e768c4d3.mp4","durationSec":834.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1855a153e229d5b3","etag":"e2e53f12ff2aa273600d1e378211ced7","kichThuoc":126690844,"giay":840,"goc":1796450836446,"noiDung":"8a96a68bf4bf5062"},
       "parts": [
         {"t":0,"den":180.59,"ten":"Mở đầu · bài này học gì"},
         {"t":180.59,"den":354.92,"ten":"Im lặng tới ngày bốn"},
@@ -12552,7 +12552,7 @@
         {"t":832.05,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "agl-9-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-08-lab-51628f63.mp4","durationSec":653.89,"nguonCau":"srt","nguonPhan":"cau",
+    "agl-9-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/agile-teamwork/09-quy-trinh-outsourcing/09-08-lab-51628f63.mp4","durationSec":653.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3b63d30f12e481ea","etag":"e49811c0ecfd52268db283265692b924","kichThuoc":93892325,"giay":659,"goc":1795586725459,"noiDung":"adbd8090fb779d82"},
       "parts": [
         {"t":0,"den":85.26,"ten":"Mở đầu · bài này học gì"},
         {"t":85.26,"den":259.39,"ten":"Câu hỏi đã gửi đi"},

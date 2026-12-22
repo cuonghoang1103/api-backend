@@ -2140,6 +2140,11 @@ export const coursesApi = {
   getProgress: (courseId: number) =>
     api.get(`/courses/${courseId}/progress`),
 
+  /** Máy chủ ghi lượt làm quiz trong bài: gia sư chỉ giảng kèm đáp án khi lượt mới nhất ĐÃ NỘP. */
+  startLessonQuiz: (lessonId: number) => api.post(`/courses/lessons/${lessonId}/quiz/start`),
+  submitLessonQuiz: (lessonId: number, answers: Record<string, number[]>) =>
+    api.post(`/courses/lessons/${lessonId}/quiz/submit`, { answers }),
+
   updateProgress: (courseId: number, data: {
     lessonId: number;
     isCompleted?: boolean;

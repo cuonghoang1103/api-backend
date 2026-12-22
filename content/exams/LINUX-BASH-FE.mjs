@@ -72,7 +72,12 @@ export default {
               '$ type ls\n' +
               'ls is /usr/bin/ls',
             ),
-            'Trên một máy Linux, hai lệnh này in ra đúng như vậy. Vì sao <code>cd</code> không thể là một chương trình nằm trong <code>/usr/bin</code> giống <code>ls</code>?',
+            'Trên một máy Linux, hai lệnh này in ra đúng như vậy. Vì sao <code>cd</code> không thể là một chương trình nằm trong <code>/usr/bin</code> giống <code>ls</code>?' + code(
+              '$ type cd\n' +
+              'cd is a shell builtin\n' +
+              '$ type ls\n' +
+              'ls is /usr/bin/ls',
+            ),
           ),
           options: [
             B('Because <code>cd</code> is too small to be worth a separate file, so the shell authors inlined it as an optimisation', 'Vì <code>cd</code> quá nhỏ, không đáng để thành một file riêng, nên tác giả shell nhét thẳng nó vào cho nhanh'),

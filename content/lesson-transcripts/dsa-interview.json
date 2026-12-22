@@ -2,7 +2,7 @@
   "courseSlug": "dsa-interview",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "dsa-0-1-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-03-big-o-e9671524.mp4","durationSec":1275.92,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-0-1-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-03-big-o-e9671524.mp4","durationSec":1275.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"06811986bb1d5561","etag":"044406c88cca4ee1fd153c2d22ffa3fb","kichThuoc":101314682,"giay":1281,"goc":1794972815035,"noiDung":"82b5401dfc6692ca"},
       "parts": [
         {"t":0,"den":184.96,"ten":"Mở đầu · bài này học gì"},
         {"t":184.96,"den":264,"ten":"Thêm hai từ vựng"},
@@ -224,7 +224,7 @@
         {"t":1273.21,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-0-2-khung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-04-khung-giai-moi-de-8238b7f6.mp4","durationSec":1053.26,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-0-2-khung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-04-khung-giai-moi-de-8238b7f6.mp4","durationSec":1053.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c95df009991f5a5d","etag":"9f4fc519635460096c9c295dc709a795","kichThuoc":83843371,"giay":1059,"goc":1794956412177,"noiDung":"ef9f61c4f8d03afb"},
       "parts": [
         {"t":0,"den":82.36,"ten":"Mở đầu · bài này học gì"},
         {"t":82.36,"den":170.26,"ten":"Bước một, hiểu và hỏi làm rõ, ba…"},
@@ -408,7 +408,7 @@
         {"t":1050.54,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-01-bat-dau-tai-day-1-efa7c2e6.mp4","durationSec":1107.11,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-01-bat-dau-tai-day-1-efa7c2e6.mp4","durationSec":1107.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"77b012b72996d7f6","etag":"c7b13f24dad0a48518218ba7cd7a2526","kichThuoc":93782805,"giay":1112,"goc":1796296692126,"noiDung":"473e55c128347fa5"},
       "parts": [
         {"t":0,"den":184.51,"ten":"Mở đầu · bài này học gì"},
         {"t":184.51,"den":361.58,"ten":"Chương mười luyện nói"},
@@ -584,7 +584,7 @@
         {"t":1104.42,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-02-bat-dau-tai-day-2-d1141c2f.mp4","durationSec":1083.1,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/00-vong-phong-van-coding/00-02-bat-dau-tai-day-2-d1141c2f.mp4","durationSec":1083.1,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e5104a478fa6a3f3","etag":"fca17a4ce5f025d76feb46f30fc33277","kichThuoc":83922444,"giay":1088,"goc":1794970695561,"noiDung":"6a2180884b48f72f"},
       "parts": [
         {"t":0,"den":181.76,"ten":"Mở đầu · bài này học gì"},
         {"t":181.76,"den":327.6,"ten":"Bài 10.4 đo được"},
@@ -771,7 +771,7 @@
         {"t":1080.43,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-1-1-hash-map": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-01-hash-map-41189ed6.mp4","durationSec":1443.06,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-1-1-hash-map": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-01-hash-map-41189ed6.mp4","durationSec":1443.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"df04775ea81ee73f","etag":"62b916f9674b1b946acf93325a603426","kichThuoc":122895689,"giay":1448,"goc":1794972148523,"noiDung":"f6ac41dc3d07ce0d"},
       "parts": [
         {"t":0,"den":179.17,"ten":"Mở đầu · bài này học gì"},
         {"t":179.17,"den":345.08,"ten":"Cho mảng nums và số target"},
@@ -1041,7 +1041,7 @@
         {"t":1440.34,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-1-2-prefix-sum": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-02-prefix-sum-d1075be9.mp4","durationSec":1829.7,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-1-2-prefix-sum": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-02-prefix-sum-d1075be9.mp4","durationSec":1829.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d4af634592cceb05","etag":"fc15815d9e7e700995e6475a6184916d","kichThuoc":165240039,"giay":1835,"goc":1794977365587,"noiDung":"bcaaf03d39f0550a"},
       "parts": [
         {"t":0,"den":104.4,"ten":"Mở đầu · bài này học gì"},
         {"t":104.4,"den":212.4,"ten":"Bước ba, lật ngược"},
@@ -1348,7 +1348,7 @@
         {"t":1827.08,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-1-3-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-03-sap-xep-f8c6bafe.mp4","durationSec":2021.39,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-1-3-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-03-sap-xep-f8c6bafe.mp4","durationSec":2021.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4cd6a4231a4cedd0","etag":"aaa4388f312deeb10a0fa3cf0d61ae2e","kichThuoc":186734167,"giay":2027,"goc":1794977784142,"noiDung":"e8fc46dc188b0b33"},
       "parts": [
         {"t":0,"den":125.05,"ten":"Mở đầu · bài này học gì"},
         {"t":125.05,"den":230.05,"ten":"Cái giá: O của n log n thời…"},
@@ -1696,7 +1696,7 @@
         {"t":2018.68,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-1-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-05-luyen-3fa5048a.mp4","durationSec":2015.68,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-1-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-05-luyen-3fa5048a.mp4","durationSec":2015.68,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"84754669642cc7d8","etag":"7da47e824a5079a8d775c871a2482a49","kichThuoc":189323652,"giay":2021,"goc":1794981498970,"noiDung":"8dcc8ea5cf9e34fa"},
       "parts": [
         {"t":0,"den":181.68,"ten":"Mở đầu · bài này học gì"},
         {"t":181.68,"den":301.91,"ten":"Nó biến câu đã hiểu thành viết ra…"},
@@ -2054,7 +2054,7 @@
         {"t":2013.01,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-1-5-bit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-04-bit-c2cceb81.mp4","durationSec":2069.43,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-1-5-bit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/01-mang-va-bam/01-04-bit-c2cceb81.mp4","durationSec":2069.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"72ceabd73b2fab7a","etag":"69288ec3e692b5dc8b4e0b06b95f1961","kichThuoc":176053156,"giay":2075,"goc":1794982101350,"noiDung":"2b167b053722f345"},
       "parts": [
         {"t":0,"den":180.27,"ten":"Mở đầu · bài này học gì"},
         {"t":180.27,"den":354.29,"ten":"Kết quả là tám"},
@@ -2411,7 +2411,7 @@
         {"t":2066.58,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-10-1-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-01-noi-85cb635f.mp4","durationSec":1816.94,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-10-1-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-01-noi-85cb635f.mp4","durationSec":1816.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4a4a822cdd6ff72c","etag":"39064296e2123a5d44c03bb56f54da51","kichThuoc":163167872,"giay":1822,"goc":1795122900488,"noiDung":"4ecd15edf3a7abff"},
       "parts": [
         {"t":0,"den":181.33,"ten":"Mở đầu · bài này học gì"},
         {"t":181.33,"den":270.97,"ten":"Vì sao nhỏ hơn chứ không phải nhỏ…"},
@@ -2752,7 +2752,7 @@
         {"t":1814.21,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-10-2-code-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-02-code-sach-63e6aa10.mp4","durationSec":2153.53,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-10-2-code-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-02-code-sach-63e6aa10.mp4","durationSec":2153.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9d20fd7a174076e8","etag":"c900223cb54f954fa6d4c1353e480bd2","kichThuoc":182559762,"giay":2159,"goc":1795123996254,"noiDung":"f38af6c5e784ec62"},
       "parts": [
         {"t":0,"den":183.46,"ten":"Mở đầu · bài này học gì"},
         {"t":183.46,"den":357.07,"ten":"Lồng từ ba tầng trở lên"},
@@ -3142,7 +3142,7 @@
         {"t":2150.83,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-10-3-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-03-test-a0369267.mp4","durationSec":1847.9,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-10-3-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-03-test-a0369267.mp4","durationSec":1847.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"488ff04b12b86775","etag":"00cf5428a77ef6758d5fa0ae94a035b2","kichThuoc":153042502,"giay":1853,"goc":1795123754325,"noiDung":"e19193e43f8c0f6d"},
       "parts": [
         {"t":0,"den":184.98,"ten":"Mở đầu · bài này học gì"},
         {"t":184.98,"den":283.34,"ten":"Dựng ví dụ sớm là để có sẵn…"},
@@ -3478,7 +3478,7 @@
         {"t":1845.12,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-10-4-online": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-04-online-cb6691c7.mp4","durationSec":2089.75,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-10-4-online": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/10-the-hien-trong-phong-van/10-04-online-cb6691c7.mp4","durationSec":2089.75,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ed2bfed58b24312c","etag":"01f7dcfc5705cb42e171cf2dcfb705f7","kichThuoc":194714682,"giay":2095,"goc":1795126508611,"noiDung":"075aaaab6dfed313"},
       "parts": [
         {"t":0,"den":183.58,"ten":"Mở đầu · bài này học gì"},
         {"t":183.58,"den":359.66,"ten":"HackerRank công bố môi trường chạy của họ"},
@@ -3854,7 +3854,7 @@
         {"t":2086.49,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-11-1-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-01-lo-trinh-b5681180.mp4","durationSec":1731.21,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-11-1-lo-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-01-lo-trinh-b5681180.mp4","durationSec":1731.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"99d024c3d9f5f042","etag":"da901392b10cdf4a64033a07a4577069","kichThuoc":160891677,"giay":1736,"goc":1795128317054,"noiDung":"20706650ffd81a2e"},
       "parts": [
         {"t":0,"den":178.5,"ten":"Mở đầu · bài này học gì"},
         {"t":178.5,"den":314.81,"ten":"Mười phút ôn"},
@@ -4162,7 +4162,7 @@
         {"t":1728.49,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-11-2-thu-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-02-thu-1-9d37aeff.mp4","durationSec":1951.64,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-11-2-thu-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-02-thu-1-9d37aeff.mp4","durationSec":1951.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fafb68c0a5b288c9","etag":"8df474f816c08405f3386e9c9dbc92b6","kichThuoc":164247638,"giay":1957,"goc":1795128752903,"noiDung":"82d966ad1d31e684"},
       "parts": [
         {"t":0,"den":184.65,"ten":"Mở đầu · bài này học gì"},
         {"t":184.65,"den":357.68,"ten":"Phút mười bảy tới bốn mươi hai là…"},
@@ -4502,7 +4502,7 @@
         {"t":1948.9,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-11-3-thu-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-03-thu-2-3946302c.mp4","durationSec":1575.38,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-11-3-thu-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-03-thu-2-3946302c.mp4","durationSec":1575.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fa948ccd01427c32","etag":"eed2750e2b525401ce639834f828b328","kichThuoc":134262256,"giay":1581,"goc":1795133844666,"noiDung":"344b1157589db08c"},
       "parts": [
         {"t":0,"den":92.01,"ten":"Mở đầu · bài này học gì"},
         {"t":92.01,"den":266.6,"ten":"Ví dụ: em sẽ chạy tay hai ca…"},
@@ -4775,7 +4775,7 @@
         {"t":1565.25,"vi":"Bài sau là 11.4, phỏng vấn thử ba, một đề Medium và một đề Hard, buổi tổng duyệt. Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-11-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-05-tong-ket-65351ee9.mp4","durationSec":1371.53,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-11-4-tong-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-05-tong-ket-65351ee9.mp4","durationSec":1371.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1ffd2202ca1125ca","etag":"21490f844bfd5f69d125ad6d3879c5ae","kichThuoc":113313940,"giay":1377,"goc":1795135217334,"noiDung":"0db7352970d98b20"},
       "parts": [
         {"t":0,"den":183.4,"ten":"Mở đầu · bài này học gì"},
         {"t":183.4,"den":294.68,"ten":"Điện thoại im lặng, để trong balo"},
@@ -5013,7 +5013,7 @@
         {"t":1368.54,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-11-5-thu-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-04-thu-3-d841e9f7.mp4","durationSec":1589.89,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-11-5-thu-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/11-phong-van-thu-lo-trinh/11-04-thu-3-d841e9f7.mp4","durationSec":1589.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"903d15e22da5c6fd","etag":"05a53d88d69e4ba1ffc6d442cb510fcf","kichThuoc":149577295,"giay":1595,"goc":1795139214203,"noiDung":"538f1eaf7fa8b980"},
       "parts": [
         {"t":0,"den":183.31,"ten":"Mở đầu · bài này học gì"},
         {"t":183.31,"den":351.95,"ten":"Nói kế hoạch ngay từ đầu"},
@@ -5291,7 +5291,7 @@
         {"t":1587.14,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dsa-2-1-hai-con-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-01-hai-con-tro-aa7199f7.mp4","durationSec":2109.44,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-2-1-hai-con-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-01-hai-con-tro-aa7199f7.mp4","durationSec":2109.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8bf395c98af7e4b0","etag":"33c90efdd9c8b812d88ed81eab2d4a30","kichThuoc":181339802,"giay":2115,"goc":1794986682448,"noiDung":"357f30480cb1de14"},
       "parts": [
         {"t":0,"den":179.3,"ten":"Mở đầu · bài này học gì"},
         {"t":179.3,"den":353.03,"ten":"Dùng để lọc tại chỗ"},
@@ -5671,7 +5671,7 @@
         {"t":2106.74,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-2-2-cua-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-02-cua-so-truot-5570da8d.mp4","durationSec":2004.44,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-2-2-cua-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-02-cua-so-truot-5570da8d.mp4","durationSec":2004.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"75fc08c3a4ef0ff7","etag":"3bf4e6ccfd94b5047de45553431f3eaf","kichThuoc":178448103,"giay":2010,"goc":1794988518846,"noiDung":"b2a68340c236ca53"},
       "parts": [
         {"t":0,"den":139.84,"ten":"Mở đầu · bài này học gì"},
         {"t":139.84,"den":316.6,"ten":"Ví dụ: không có ký tự lặp"},
@@ -6050,7 +6050,7 @@
         {"t":1996.32,"vi":"Bài sau, 2.3: con trỏ nhanh chậm, rùa và thỏ trên vòng. Hẹn gặp bạn."}
       ]
     },
-    "dsa-2-3-nhanh-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-03-nhanh-cham-e3e4b202.mp4","durationSec":2029.03,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-2-3-nhanh-cham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-03-nhanh-cham-e3e4b202.mp4","durationSec":2029.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"aa036728e37f9d5b","etag":"e522f2dba24a785cd45c7890acc0b85f","kichThuoc":178331410,"giay":2034,"goc":1794990489523,"noiDung":"ce4bad2c0e624343"},
       "parts": [
         {"t":0,"den":183.85,"ten":"Mở đầu · bài này học gì"},
         {"t":183.85,"den":363.38,"ten":"Thuật toán Floyd trong bốn nước đi"},
@@ -6425,7 +6425,7 @@
         {"t":2026.26,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-2-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-04-luyen-1c4fbca7.mp4","durationSec":2071.7,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-2-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/02-hai-con-tro-cua-so-truot/02-04-luyen-1c4fbca7.mp4","durationSec":2071.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"58faa2975c9604df","etag":"96124be39633887a4e530e71b39bfb06","kichThuoc":186808572,"giay":2077,"goc":1794995578521,"noiDung":"968e8eb35bb7c570"},
       "parts": [
         {"t":0,"den":89.14,"ten":"Mở đầu · bài này học gì"},
         {"t":89.14,"den":266.38,"ten":"Ví dụ: cửa sổ dài nhất"},
@@ -6801,7 +6801,7 @@
         {"t":2069.11,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-3-1-stack": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-01-stack-507483d2.mp4","durationSec":2383.46,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-3-1-stack": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-01-stack-507483d2.mp4","durationSec":2383.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cb938d1e204521b8","etag":"f8148c5f03d5afd5c071fc30a5871722","kichThuoc":204377890,"giay":2389,"goc":1795004875642,"noiDung":"944ffbbf81dbb38d"},
       "parts": [
         {"t":0,"den":181.83,"ten":"Mở đầu · bài này học gì"},
         {"t":181.83,"den":275,"ten":"Một: lồng nhau hay khớp cặp"},
@@ -7264,7 +7264,7 @@
         {"t":2380.76,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-3-2-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-02-queue-7bfb1e77.mp4","durationSec":2181.19,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-3-2-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-02-queue-7bfb1e77.mp4","durationSec":2181.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1dfe6260da17dc81","etag":"950dc1173d9412b68de680802b5cd7fd","kichThuoc":201921607,"giay":2186,"goc":1795004905455,"noiDung":"a992852944fabaa2"},
       "parts": [
         {"t":0,"den":184.28,"ten":"Mở đầu · bài này học gì"},
         {"t":184.28,"den":284.85,"ten":"Sáu dấu hiệu cho thấy đáp án là…"},
@@ -7681,7 +7681,7 @@
         {"t":2178.44,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-3-3-linked-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-03-linked-list-1169fd8d.mp4","durationSec":2023.17,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-3-3-linked-list": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-03-linked-list-1169fd8d.mp4","durationSec":2023.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b5cc9030c1219af8","etag":"2cc70a5b570683c45eb13a529b312b35","kichThuoc":182930494,"giay":2028,"goc":1795014996527,"noiDung":"4961c61e85d7a157"},
       "parts": [
         {"t":0,"den":181.7,"ten":"Mở đầu · bài này học gì"},
         {"t":181.7,"den":356.74,"ten":"Java có một cái bẫy nổi tiếng hơn"},
@@ -8092,7 +8092,7 @@
         {"t":2013.04,"vi":"Bài sau, 3.4, là bộ luyện chương 3: tám đề có lời giải từng bước, và lab của chương. Hẹn gặp bạn."}
       ]
     },
-    "dsa-3-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-04-luyen-fc823338.mp4","durationSec":2033.11,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-3-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/03-stack-queue-danh-sach-lien-ket/03-04-luyen-fc823338.mp4","durationSec":2033.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2869a38c6561fabc","etag":"b7304574d74d12e666895b655f8611da","kichThuoc":185597747,"giay":2038,"goc":1795009664557,"noiDung":"2db62a6766f9f484"},
       "parts": [
         {"t":0,"den":111.35,"ten":"Mở đầu · bài này học gì"},
         {"t":111.35,"den":247.29,"ten":"Trước khi giải"},
@@ -8474,7 +8474,7 @@
         {"t":2030.39,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-4-1-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-01-co-ban-ffed2961.mp4","durationSec":2318.25,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-4-1-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-01-co-ban-ffed2961.mp4","durationSec":2318.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a7e5c0bd94fd8c14","etag":"399b53b36c1094acb7fd5a57386c570a","kichThuoc":193443969,"giay":2324,"goc":1795125969494,"noiDung":"3417ca71a7c625eb"},
       "parts": [
         {"t":0,"den":141.67,"ten":"Mở đầu · bài này học gì"},
         {"t":141.67,"den":314.75,"ten":"Câu hỏi là phần tử này đã lớn…"},
@@ -8915,7 +8915,7 @@
         {"t":2315.54,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-4-2-xoay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-02-xoay-9f51736c.mp4","durationSec":2108.8,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-4-2-xoay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-02-xoay-9f51736c.mp4","durationSec":2108.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e3e4d6348c750b60","etag":"0152f6671dc94501a1093906fb7e8a08","kichThuoc":189262991,"giay":2114,"goc":1796190046654,"noiDung":"1a55d7d4346afc06"},
       "parts": [
         {"t":0,"den":173.17,"ten":"Mở đầu · bài này học gì"},
         {"t":173.17,"den":283.66,"ten":"Phần hai, slide mười ba và mười bốn,…"},
@@ -9294,7 +9294,7 @@
         {"t":2106.12,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-4-3-khong-gian-dap-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-03-khong-gian-dap-an-bcf669be.mp4","durationSec":2303.07,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-4-3-khong-gian-dap-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-03-khong-gian-dap-an-bcf669be.mp4","durationSec":2303.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25bac2192aa1562e","etag":"0302d0ff6d9163d57dd0af3ac6e3873e","kichThuoc":216126773,"giay":2308,"goc":1795049293503,"noiDung":"c0e6a4014a71beeb"},
       "parts": [
         {"t":0,"den":184.91,"ten":"Mở đầu · bài này học gì"},
         {"t":184.91,"den":282.54,"ten":"Ở đó có căn bậc hai nguyên"},
@@ -9719,7 +9719,7 @@
         {"t":2292.82,"vi":"Bài sau là Bộ luyện 4: tám đề tìm nhị phân có lời giải từng bước, và bài lab của chương. Hẹn gặp bạn."}
       ]
     },
-    "dsa-4-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-04-luyen-5caba4f7.mp4","durationSec":1990.38,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-4-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/04-tim-kiem-nhi-phan/04-04-luyen-5caba4f7.mp4","durationSec":1990.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"efe7bc7b64fe1306","etag":"d5558e128a54efd19e9c9cf3c5eeafdc","kichThuoc":182248390,"giay":1996,"goc":1795037128464,"noiDung":"51f57986d4b1454f"},
       "parts": [
         {"t":0,"den":137.51,"ten":"Mở đầu · bài này học gì"},
         {"t":137.51,"den":272.15,"ten":"Trước khi giải"},
@@ -10076,7 +10076,7 @@
         {"t":1986.1,"vi":"Chương năm là cây. Hẹn gặp bạn."}
       ]
     },
-    "dsa-5-1-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-01-duyet-ccb71cdc.mp4","durationSec":2272.06,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-5-1-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-01-duyet-ccb71cdc.mp4","durationSec":2272.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2744b37f433634fd","etag":"52d020a8482e1af61390497a8828eff3","kichThuoc":202744239,"giay":2277,"goc":1795970952752,"noiDung":"443be323a8e362eb"},
       "parts": [
         {"t":0,"den":180.53,"ten":"Mở đầu · bài này học gì"},
         {"t":180.53,"den":347.25,"ten":"Ôn nhanh một câu"},
@@ -10494,7 +10494,7 @@
         {"t":2263.61,"vi":"Bài sau, 5.2: đệ quy trên cây, câu hỏi hàm trả gì cho cha. Hẹn gặp bạn."}
       ]
     },
-    "dsa-5-2-de-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-02-de-quy-24a91818.mp4","durationSec":2258.01,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-5-2-de-quy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-02-de-quy-24a91818.mp4","durationSec":2258.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b48849470e1ed81c","etag":"3f58b81b09eb22ed22d30ac84e7d543b","kichThuoc":202411137,"giay":2263,"goc":1795045689230,"noiDung":"5e9ec94373c20c4a"},
       "parts": [
         {"t":0,"den":184.68,"ten":"Mở đầu · bài này học gì"},
         {"t":184.68,"den":362.45,"ten":"Bốn, hoặc truyền xuống"},
@@ -10922,7 +10922,7 @@
         {"t":2255.32,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-5-3-bst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-03-bst-7e4fde05.mp4","durationSec":2242.81,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-5-3-bst": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-03-bst-7e4fde05.mp4","durationSec":2242.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"655586d949ced0fe","etag":"fc95e8b52e847bf72097de2baad1540d","kichThuoc":205844032,"giay":2248,"goc":1795405705716,"noiDung":"c727f41d9ce829b2"},
       "parts": [
         {"t":0,"den":178.83,"ten":"Mở đầu · bài này học gì"},
         {"t":178.83,"den":280.56,"ten":"Đi in-order ra hai"},
@@ -11311,7 +11311,7 @@
         {"t":2240.16,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-5-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-05-luyen-0516263c.mp4","durationSec":1889.29,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-5-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-05-luyen-0516263c.mp4","durationSec":1889.29,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a56c169b57593c0b","etag":"7d1c818f240f89ea8127daa5c253daaa","kichThuoc":172264308,"giay":1895,"goc":1795055474313,"noiDung":"fb20a20535e2c6d3"},
       "parts": [
         {"t":0,"den":131.1,"ten":"Mở đầu · bài này học gì"},
         {"t":131.1,"den":270.64,"ten":"Trước khi giải"},
@@ -11666,7 +11666,7 @@
         {"t":1885.09,"vi":"Chương sáu là heap. Hẹn gặp bạn."}
       ]
     },
-    "dsa-5-5-trie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-04-trie-243f5fd9.mp4","durationSec":2212.85,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-5-5-trie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/05-cay/05-04-trie-243f5fd9.mp4","durationSec":2212.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"587d4c384de418f2","etag":"7180783d1717749c868b6b905bc85c78","kichThuoc":198899522,"giay":2218,"goc":1795052397507,"noiDung":"e7a12b47eba43841"},
       "parts": [
         {"t":0,"den":181.18,"ten":"Mở đầu · bài này học gì"},
         {"t":181.18,"den":268.34,"ten":"Dùng trie, hoặc mảng sắp xếp cộng nhị…"},
@@ -12087,7 +12087,7 @@
         {"t":2210.19,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-6-1-heap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-01-heap-1cf2a52b.mp4","durationSec":2475.74,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-6-1-heap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-01-heap-1cf2a52b.mp4","durationSec":2475.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5893327163d31efb","etag":"528a07621bff612e286890cf851f3ab1","kichThuoc":227365505,"giay":2481,"goc":1795057862881,"noiDung":"5cf0adaddc2b57af"},
       "parts": [
         {"t":0,"den":184.18,"ten":"Mở đầu · bài này học gì"},
         {"t":184.18,"den":363.17,"ten":"Luật không nói gì về con trái so…"},
@@ -12538,7 +12538,7 @@
         {"t":2473.11,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-6-2-trung-vi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-02-trung-vi-bba42190.mp4","durationSec":2060.37,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-6-2-trung-vi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-02-trung-vi-bba42190.mp4","durationSec":2060.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"243333a6946f6286","etag":"c5d56c774306955201f58b686bb5f942","kichThuoc":185012350,"giay":2066,"goc":1795060610878,"noiDung":"2a63041904cb9dab"},
       "parts": [
         {"t":0,"den":101.56,"ten":"Mở đầu · bài này học gì"},
         {"t":101.56,"den":238.33,"ten":"Vì sao lại là trung vị mà không…"},
@@ -12907,7 +12907,7 @@
         {"t":2057.78,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-6-3-khoang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-03-khoang-d8c6c840.mp4","durationSec":2129.43,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-6-3-khoang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-03-khoang-d8c6c840.mp4","durationSec":2129.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4773565a57f3f135","etag":"f0ee7c4efe38f6ea7ed437f78465b1ac","kichThuoc":195081334,"giay":2135,"goc":1795062860989,"noiDung":"870ca3673ffdeedb"},
       "parts": [
         {"t":0,"den":181.65,"ten":"Mở đầu · bài này học gì"},
         {"t":181.65,"den":343.02,"ten":"Họ bốn, hai danh sách đã sắp"},
@@ -13311,7 +13311,7 @@
         {"t":2120.09,"vi":"Bài sau, 6.4: bộ luyện chương sáu, có Meeting Rooms III. Hẹn gặp bạn."}
       ]
     },
-    "dsa-6-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-04-luyen-977c4cf5.mp4","durationSec":1969.34,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-6-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/06-heap-va-khoang/06-04-luyen-977c4cf5.mp4","durationSec":1969.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1234e8ce70ca26dd","etag":"01a94e72f2be9560e4f772752169ee97","kichThuoc":178601210,"giay":1975,"goc":1795063556767,"noiDung":"e9417a5383d3f47b"},
       "parts": [
         {"t":0,"den":142.13,"ten":"Mở đầu · bài này học gì"},
         {"t":142.13,"den":267.2,"ten":"Trước khi giải"},
@@ -13700,7 +13700,7 @@
         {"t":1965.06,"vi":"Chương bảy là đồ thị. Hẹn gặp bạn."}
       ]
     },
-    "dsa-7-1-bieu-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-01-bieu-dien-1980682c.mp4","durationSec":2378.31,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-7-1-bieu-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-01-bieu-dien-1980682c.mp4","durationSec":2378.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3436f0ba5fbd3174","etag":"9df86850f31043904879e1923141faef","kichThuoc":211243384,"giay":2384,"goc":1795066660721,"noiDung":"b1371ed2c38f9042"},
       "parts": [
         {"t":0,"den":183.05,"ten":"Mở đầu · bài này học gì"},
         {"t":183.05,"den":358.98,"ten":"Ở CSD201 bài 5.2"},
@@ -14142,7 +14142,7 @@
         {"t":2375.7,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-7-2-bfs-dfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-02-bfs-dfs-47312862.mp4","durationSec":2221.93,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-7-2-bfs-dfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-02-bfs-dfs-47312862.mp4","durationSec":2221.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ddcaa369afc4d943","etag":"4ca00f0b4f3fa9cf2deaca84dbef47a2","kichThuoc":207420327,"giay":2227,"goc":1795068380939,"noiDung":"1c09a5884737cde2"},
       "parts": [
         {"t":0,"den":183.61,"ten":"Mở đầu · bài này học gì"},
         {"t":183.61,"den":361.24,"ten":"Đọc đề thế nào để chọn đúng?"},
@@ -14567,7 +14567,7 @@
         {"t":2219.2,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-7-3-topo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-03-topo-a7c57476.mp4","durationSec":2339.08,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-7-3-topo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-03-topo-a7c57476.mp4","durationSec":2339.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f5f39c62e3f877ef","etag":"2590d64ea033487c330f8d315b745a5b","kichThuoc":213746163,"giay":2344,"goc":1795065700975,"noiDung":"05b33140583cda4f"},
       "parts": [
         {"t":0,"den":132.91,"ten":"Mở đầu · bài này học gì"},
         {"t":132.91,"den":310.69,"ten":"Từ một đỉnh bất kỳ"},
@@ -15016,7 +15016,7 @@
         {"t":2336.45,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-7-4-dijkstra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-04-dijkstra-fd73db81.mp4","durationSec":2461.35,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-7-4-dijkstra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-04-dijkstra-fd73db81.mp4","durationSec":2461.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"04ff444953c663b5","etag":"5af00e1c3364a6156a6f8a5fe4ac8e7c","kichThuoc":230887902,"giay":2467,"goc":1795068323130,"noiDung":"1d6f7ecf76af35da"},
       "parts": [
         {"t":0,"den":179.93,"ten":"Mở đầu · bài này học gì"},
         {"t":179.93,"den":278.82,"ten":"Dùng BFS của bài 7.2"},
@@ -15481,7 +15481,7 @@
         {"t":2458.74,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-7-5-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-05-luyen-488b58cb.mp4","durationSec":2140.79,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-7-5-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/07-do-thi/07-05-luyen-488b58cb.mp4","durationSec":2140.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"830aeadded58bffc","etag":"bfd796798354c3ff3e7fe6db2a3f6abd","kichThuoc":199889099,"giay":2146,"goc":1795067714543,"noiDung":"92724e64fc82e13e"},
       "parts": [
         {"t":0,"den":148.24,"ten":"Mở đầu · bài này học gì"},
         {"t":148.24,"den":243.2,"ten":"Trước khi giải"},
@@ -15889,7 +15889,7 @@
         {"t":2136.27,"vi":"Chương tám là quay lui. Hẹn gặp bạn."}
       ]
     },
-    "dsa-8-1-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-01-mau-ab0ad56a.mp4","durationSec":2062.61,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-8-1-mau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-01-mau-ab0ad56a.mp4","durationSec":2062.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6e52fe017d64abc5","etag":"d256965bfdfc14d34e5c32c5cecbf1d9","kichThuoc":185041162,"giay":2068,"goc":1795068457997,"noiDung":"24772190b9afe110"},
       "parts": [
         {"t":0,"den":183.67,"ten":"Mở đầu · bài này học gì"},
         {"t":183.67,"den":356.99,"ten":"Path thì không nằm trong khung riêng nào"},
@@ -16305,7 +16305,7 @@
         {"t":2053.32,"vi":"Bài sau: tổ hợp, combination sum, và cách khử đáp án trùng. Hẹn gặp lại."}
       ]
     },
-    "dsa-8-2-to-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-02-to-hop-9a68f7f1.mp4","durationSec":2254.49,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-8-2-to-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-02-to-hop-9a68f7f1.mp4","durationSec":2254.49,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7e4ff0b297f1cedd","etag":"91327cfa46f57ee69e9aeb9d78d06b36","kichThuoc":197082404,"giay":2260,"goc":1795091945217,"noiDung":"c3c765cd9029dd6c"},
       "parts": [
         {"t":0,"den":109.97,"ten":"Mở đầu · bài này học gì"},
         {"t":109.97,"den":286.32,"ten":"Giờ tới căng-tin"},
@@ -16733,7 +16733,7 @@
         {"t":2245.46,"vi":"Bài sau: cắt nhánh với N-Queens, Word Search và Sudoku. Hẹn gặp lại."}
       ]
     },
-    "dsa-8-3-cat-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-03-cat-nhanh-7f1eb258.mp4","durationSec":2070.03,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-8-3-cat-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-03-cat-nhanh-7f1eb258.mp4","durationSec":2070.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0d23a8bfbcbde1ba","etag":"c284c8048fd95999ec2be74398797a49","kichThuoc":178293271,"giay":2075,"goc":1795096063562,"noiDung":"bdd9750a2b955bd8"},
       "parts": [
         {"t":0,"den":184.19,"ten":"Mở đầu · bài này học gì"},
         {"t":184.19,"den":275.62,"ten":"Một: đề nói đặt"},
@@ -17118,7 +17118,7 @@
         {"t":2061.06,"vi":"Bài sau: bộ luyện tám đề quay lui, có lời giải chạy thật. Hẹn gặp lại."}
       ]
     },
-    "dsa-8-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-04-luyen-2c6ac341.mp4","durationSec":2053.39,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-8-4-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/08-quay-lui/08-04-luyen-2c6ac341.mp4","durationSec":2053.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ecdced9498cfad09","etag":"babcde246fc078451999edc555662973","kichThuoc":186131533,"giay":2059,"goc":1795112781123,"noiDung":"3793638cf85fcfbd"},
       "parts": [
         {"t":0,"den":181.3,"ten":"Mở đầu · bài này học gì"},
         {"t":181.3,"den":277.74,"ten":"Đề một, LeetCode một nghìn tám trăm sáu…"},
@@ -17532,7 +17532,7 @@
         {"t":2050.72,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "dsa-9-1-nhap-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-01-nhap-mon-043fdf69.mp4","durationSec":2146.97,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-9-1-nhap-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-01-nhap-mon-043fdf69.mp4","durationSec":2146.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a921db305f9cea2a","etag":"9656fc022dcf371fe290194526c91011","kichThuoc":177770684,"giay":2152,"goc":1795112924464,"noiDung":"3684d60ee2f97eef"},
       "parts": [
         {"t":0,"den":184.87,"ten":"Mở đầu · bài này học gì"},
         {"t":184.87,"den":348.88,"ten":"Theo tự truyện của ông"},
@@ -17952,7 +17952,7 @@
         {"t":2144.26,"vi":"Hẹn gặp lại."}
       ]
     },
-    "dsa-9-2-mot-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-02-mot-chieu-fc4afe39.mp4","durationSec":2780.04,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-9-2-mot-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-02-mot-chieu-fc4afe39.mp4","durationSec":2780.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1c5e5ea395bf4973","etag":"c71bcf9c9802bb2d9c2d55546df4df17","kichThuoc":236238478,"giay":2785,"goc":1795115826549,"noiDung":"04e4f9b80b89d5bf"},
       "parts": [
         {"t":0,"den":180.54,"ten":"Mở đầu · bài này học gì"},
         {"t":180.54,"den":315.3,"ten":"LIS O của n log n viết bằng…"},
@@ -18487,7 +18487,7 @@
         {"t":2777.34,"vi":"Hẹn gặp lại."}
       ]
     },
-    "dsa-9-3-hai-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-03-hai-chieu-05326061.mp4","durationSec":2512.84,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-9-3-hai-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-03-hai-chieu-05326061.mp4","durationSec":2512.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"843ae70b25e4795a","etag":"fb44c05227c35ae46537a2271c0734a8","kichThuoc":219266953,"giay":2518,"goc":1795114825045,"noiDung":"551b9206fed3a68e"},
       "parts": [
         {"t":0,"den":153.26,"ten":"Mở đầu · bài này học gì"},
         {"t":153.26,"den":325.68,"ten":"Phần hai có lưới"},
@@ -18960,7 +18960,7 @@
         {"t":2510.21,"vi":"Hẹn gặp lại."}
       ]
     },
-    "dsa-9-4-nhan-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-04-nhan-dien-8e6c8112.mp4","durationSec":2073.21,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-9-4-nhan-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-04-nhan-dien-8e6c8112.mp4","durationSec":2073.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"22ba933ba5730b1f","etag":"f4a46de0dcb7341c9bba661be2a32ea8","kichThuoc":176273668,"giay":2078,"goc":1795118489219,"noiDung":"5443a0f0e180796e"},
       "parts": [
         {"t":0,"den":129.95,"ten":"Mở đầu · bài này học gì"},
         {"t":129.95,"den":227.52,"ten":"Câu hỏi để kiểm"},
@@ -19351,7 +19351,7 @@
         {"t":2062.72,"vi":"Bài sau: tham lam, khi nào chọn tốt nhất trước mắt là tốt nhất cả bài, và khi nào không. Hẹn gặp lại."}
       ]
     },
-    "dsa-9-5-greedy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-05-greedy-e889ae2d.mp4","durationSec":1914.08,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-9-5-greedy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-05-greedy-e889ae2d.mp4","durationSec":1914.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"98546603e6dda8a0","etag":"b6fd27d6e70a0db61543f3199bc99b86","kichThuoc":157649769,"giay":1919,"goc":1795125183509,"noiDung":"dbce56eceecc3ee0"},
       "parts": [
         {"t":0,"den":184.29,"ten":"Mở đầu · bài này học gì"},
         {"t":184.29,"den":294.35,"ten":"Bạn đã gặp ở CSD201"},
@@ -19699,7 +19699,7 @@
         {"t":1904.2,"vi":"Bài sau: bộ luyện chương 9, tám đề quy hoạch động và tham lam có lời giải từng bước. Hẹn gặp lại."}
       ]
     },
-    "dsa-9-6-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-06-luyen-ee34bf0d.mp4","durationSec":2193.64,"nguonCau":"srt","nguonPhan":"cau",
+    "dsa-9-6-luyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/dsa-interview/09-quy-hoach-dong/09-06-luyen-ee34bf0d.mp4","durationSec":2193.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"54f9d47267cb40ab","etag":"d21f4c35f49083c49ce8c37271f43e62","kichThuoc":219604067,"giay":2199,"goc":1795121113162,"noiDung":"b7ff07bc865a9932"},
       "parts": [
         {"t":0,"den":182.97,"ten":"Mở đầu · bài này học gì"},
         {"t":182.97,"den":360.1,"ten":"Một ô không bao giờ tính lại gì"},

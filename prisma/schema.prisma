@@ -188,6 +188,7 @@ model User {
   classSchedules          ClassSchedule[]
   classAttendances        ClassAttendance[]
   lessonTutorAsks         LessonTutorAsk[]
+  lessonQuizAttempts      LessonQuizAttempt[]
   codeExerciseTutorAsks   CodeExerciseTutorAsk[]
   hocKy                   HocKy[]
   lichThi                 LichThi[]
@@ -1444,6 +1445,7 @@ model Lesson {
   lessonProgress LessonProgress[]
   aiAnswers      LessonAiAnswer[]
   tutorAsks      LessonTutorAsk[]
+  quizAttempts   LessonQuizAttempt[]
   phuDe          LessonTranscript?
   phuDeRieng     LessonOwnTranscript[]
   lenhVideo      LessonVideoCommand[]
@@ -1676,6 +1678,30 @@ model LessonTutorAsk {
   @@index([lessonId, createdAt], map: "idx_lesson_tutor_ask_lesson")
   @@index([userId], map: "idx_lesson_tutor_ask_user")
   @@map("lesson_tutor_asks")
+}
+
+/// Lượt làm quiz TRONG BÀI HỌC (`LessonDetail.quizData`). Máy chủ ghi khi bắt đầu và khi nộp; gia sư chỉ được thấy đáp án
+/// khi lượt MỚI NHẤT của chính người hỏi đã nộp và đề chưa đổi (QUIZLO2212) — xem services/course/nopQuiz.ts.
+model LessonQuizAttempt {
+  id       Int @id @default(autoincrement())
+  lessonId Int @map("lesson_id")
+  userId   Int @map("user_id")
+
+  /// Vân tay của đề lúc làm: đề đổi ⇒ lượt cũ không còn mở đáp án của đề mới.
+  deHash      String    @map("de_hash") @db.VarChar(16)
+  startedAt   DateTime  @default(now()) @map("started_at")
+  submittedAt DateTime? @map("submitted_at")
+  /// `{ [mã câu]: chỉ số gốc đã chọn[] }` — chỉ câu trắc nghiệm.
+  answers     Json?
+  /// Máy chủ tự chấm từ `quizData`, không nhận điểm từ trình duyệt.
+  correct     Int?
+  total       Int?
+
+  lesson Lesson @relation(fields: [lessonId], references: [id], onDelete: Cascade)
+  user   User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, lessonId, id(sort: Desc)], map: "idx_lesson_quiz_attempt_user_lesson")
+  @@map("lesson_quiz_attempts")
 }
 
 model LessonDetail {

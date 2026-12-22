@@ -18,6 +18,7 @@ import { Button, Card, Input } from '@/components/ui';
 import { CHU_DANG_NHAP, cauLoi, loiTuMayChu } from '@/components/auth/chuDangNhap';
 import { duongQuayVe, kemQuayVe } from '@/lib/duongQuayVe';
 import { useTranslation } from '@/context/LocaleContext';
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 
 const registerSchema = z
   .object({
@@ -46,6 +47,7 @@ const registerSchema = z
 type RegisterForm = z.infer<typeof registerSchema>;
 
 export default function RegisterPage() {
+  useTieuDeTab('Đăng ký', 'Register');
   const router = useRouter();
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);

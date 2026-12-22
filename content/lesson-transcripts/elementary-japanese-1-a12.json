@@ -2,7 +2,7 @@
   "courseSlug": "elementary-japanese-1-a12",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "jpd123-bang-chia-the-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-04-the-te-ba-nhom-dong-tu-118410a4.mp4","durationSec":788.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-bang-chia-the-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-04-the-te-ba-nhom-dong-tu-118410a4.mp4","durationSec":788.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da647100ad4bc68b","etag":"8860b0ce2dee7a60eca618d194fd6189","kichThuoc":63081028,"giay":794,"goc":1796627149108,"noiDung":"125600b5ba4be033"},
       "parts": [
         {"t":0,"den":107.84,"ten":"Chào bạn · ôn nhanh bài 9.3 · Rửa thành aratte?"},
         {"t":107.84,"den":189.67,"ten":"Nhóm 2 và nhóm 3: dễ nhất"},
@@ -78,7 +78,7 @@
         {"t":773.08,"vi":"Giờ bạn làm ngay phần luyện chia thể te trong mục Ngữ pháp Bài 7, mười hai câu, rồi phần chia thể te trong mục Bài tập Bài 7, ba mươi câu gõ tay. Tất cả đều là quy tắc của hôm nay, sai câu nào thì hát lại đúng dòng đó nhé."}
       ]
     },
-    "jpd123-cau-hoi-so-sanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-06-diem-53-56-nhat-hon-chon-mot-trong-hai-1e88fed3.mp4","durationSec":742.18,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-cau-hoi-so-sanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-06-diem-53-56-nhat-hon-chon-mot-trong-hai-1e88fed3.mp4","durationSec":742.18,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6b1853dc79089c1d","etag":"103662e9ca3a70ec0fc0958e67c7ca2c","kichThuoc":95887309,"giay":747,"goc":1796625177287,"noiDung":"808e460e25be220e"},
       "parts": [
         {"t":0,"den":175.03,"ten":"Chào bạn · ôn nhanh bài 8.5 · Hai thứ hay nhiều thứ?"},
         {"t":175.03,"den":268.87,"ten":"Hỏi đáp: thích gì nhất"},
@@ -144,7 +144,7 @@
         {"t":726.47,"vi":"Giờ bạn làm phần chọn trợ từ đúng trong mục Bài tập Bài 6, câu bảy đến mười hai, rồi phần ghép câu cuối bài ngữ pháp, câu tám đến mười một. Xong thì mở đề luyện kiểm tra Bài 6 và 7, làm phần ngữ pháp câu năm đến tám nhé."}
       ]
     },
-    "jpd123-dem-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-05-diem-50-52-co-hen-su-kien-may-ve-2a7dbc95.mp4","durationSec":818.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-dem-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-05-diem-50-52-co-hen-su-kien-may-ve-2a7dbc95.mp4","durationSec":818.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8a1a2904f6f85cb3","etag":"976ad4c5543ea8d4cfdab04f2e17299d","kichThuoc":104275259,"giay":824,"goc":1796624701267,"noiDung":"7252ae3c4eaa1a7b"},
       "parts": [
         {"t":0,"den":133.69,"ten":"Chào bạn · ôn nhanh bài 8.4 · Ba nghĩa mới của arimasu"},
         {"t":133.69,"den":220.4,"ten":"Hỏi đáp: mai có làm thêm không"},
@@ -218,7 +218,7 @@
         {"t":803.38,"vi":"Giờ bạn làm phần chọn trợ từ đúng trong mục Bài tập Bài 6, câu một đến sáu. Từ câu bảy là so sánh và hẹn, học ở các video sau. Làm thêm câu ba đến năm của phần chọn câu trả lời đúng nhé."}
       ]
     },
-    "jpd123-dong-tu-masu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-04-bang-chia-qua-khu-4-loai-tu-5ca3605c.mp4","durationSec":602.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-dong-tu-masu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-04-bang-chia-qua-khu-4-loai-tu-5ca3605c.mp4","durationSec":602.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"11d4ef584f18f838","etag":"a74a0af7af24adbc346c6b0a5415b14a","kichThuoc":50496620,"giay":607,"goc":1796587569890,"noiDung":"4bbd05957baa2cf1"},
       "parts": [
         {"t":0,"den":105.09,"ten":"Chào bạn · ôn nhanh bài 7.3 · Đã vui nói thế nào?"},
         {"t":105.09,"den":205.72,"ten":"Động từ: mashita, masen deshita"},
@@ -278,7 +278,7 @@
         {"t":589.29,"vi":"Giờ bạn làm ngay phần chia quá khứ trong mục Bài tập Bài 5, ngay dưới video. Có ba câu về muốn làm và đi để làm, thì để dành sau video ngữ pháp kế tiếp nhé."}
       ]
     },
-    "jpd123-kanji": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-08-chu-han-lop-bai-5-c40d2643.mp4","durationSec":820.4,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-kanji": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-08-chu-han-lop-bai-5-c40d2643.mp4","durationSec":820.4,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ffe29b1ce0f6d179","etag":"4f44211775495919e9dc5974c9efa7fc","kichThuoc":62993835,"giay":826,"goc":1796593545089,"noiDung":"cfe5897425f18081"},
       "parts": [
         {"t":0,"den":79.64,"ten":"Chào bạn · ôn nhanh điểm 44–47"},
         {"t":79.64,"den":164.08,"ten":"Chữ tiên · trước, đi trước · Chữ chu · tuần"},
@@ -364,7 +364,7 @@
         {"t":809.06,"vi":"Giờ bạn làm ngay bài luyện ngay dưới video: viết mười hai chữ Hán đúng thứ tự nét, rồi đọc mười hai câu không có furigana, cho chắc rồi hẵng sang bài mới nhé."}
       ]
     },
-    "jpd123-lien-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-07-diem-32-36-the-nao-va-nhung-nhi-9784eabe.mp4","durationSec":583.17,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-lien-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-07-diem-32-36-the-nao-va-nhung-nhi-9784eabe.mp4","durationSec":583.17,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"defd3451234941b9","etag":"b823cb4c9b1759686f5385f8d55dd68e","kichThuoc":48216493,"giay":588,"goc":1796577881042,"noiDung":"48a7bce2ec7afa23"},
       "parts": [
         {"t":0,"den":145.1,"ten":"Chào bạn · ôn nhanh điểm 28–31"},
         {"t":145.1,"den":233.72,"ten":"Điểm 33: thấy thế nào"},
@@ -419,7 +419,7 @@
         {"t":573.72,"vi":"Giờ bạn làm ngay bài kiểm tra nhanh ngữ pháp Bài 4 ngay dưới video, mười lăm câu trắc nghiệm, cho chắc tay rồi hẵng sang bài mới nhé."}
       ]
     },
-    "jpd123-moi-ru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-04-diem-48-49-ru-nhan-loi-tu-choi-c2c5ec16.mp4","durationSec":704.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-moi-ru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-04-diem-48-49-ru-nhan-loi-tu-choi-c2c5ec16.mp4","durationSec":704.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a9f0d5bcba4bf58e","etag":"3f4cfb2fab482434531e2b4f2713b7bb","kichThuoc":76245003,"giay":710,"goc":1796624215241,"noiDung":"ee013d5bbf050da1"},
       "parts": [
         {"t":0,"den":125.63,"ten":"Chào bạn · ôn nhanh bài 8.3 · Hai câu chỉ khác hai chữ"},
         {"t":125.63,"den":242.38,"ten":"Luyện nhanh: đổi sang lời rủ · Rủ đi đâu để làm gì"},
@@ -481,7 +481,7 @@
         {"t":689.35,"vi":"Giờ bạn làm phần đổi dạng trong mục Bài tập Bài 6, câu một đến mười. Hai câu cuối hỏi đã làm chưa, thuộc điểm 57, để dành sau nhé. Làm thêm câu một và hai của phần chọn câu trả lời đúng."}
       ]
     },
-    "jpd123-mong-muon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-06-diem-39-43-thich-muon-di-de-lam-65654606.mp4","durationSec":737.48,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-mong-muon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-06-diem-39-43-thich-muon-di-de-lam-65654606.mp4","durationSec":737.48,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"616985804760dc98","etag":"7f9343ccaebd940eb4eb7a0fe9d322bb","kichThuoc":76475926,"giay":743,"goc":1796603454324,"noiDung":"77f6447306e62cbb"},
       "parts": [
         {"t":0,"den":158.09,"ten":"Chào bạn · ôn nhanh điểm 37–38 · Kỳ nghỉ tới bạn muốn gì?"},
         {"t":158.09,"den":238.26,"ten":"Điểm 40: muốn có"},
@@ -543,7 +543,7 @@
         {"t":725.85,"vi":"Giờ bạn làm ngay phần ghép câu ở cuối mục ngữ pháp Bài 5, ngay dưới video: câu một đến câu chín. Năm câu cuối để dành sau video tới nhé."}
       ]
     },
-    "jpd123-qua-khu-ly-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-05-diem-37-38-da-lam-gi-the-nao-231bd763.mp4","durationSec":626.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-qua-khu-ly-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/07-bai-5/07-05-diem-37-38-da-lam-gi-the-nao-231bd763.mp4","durationSec":626.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7fd733caac0ec3d5","etag":"e7ec7489fafce6f5c937aa02deb36051","kichThuoc":68770471,"giay":631,"goc":1796596806793,"noiDung":"2df43c99df4a43b2"},
       "parts": [
         {"t":0,"den":124.95,"ten":"Chào bạn · ôn nhanh bảng chia · Hai câu hỏi của sáng thứ Hai"},
         {"t":124.95,"den":233.81,"ten":"Hỏi: đã làm gì?"},
@@ -598,7 +598,7 @@
         {"t":617.24,"vi":"Giờ bạn làm ngay phần chọn dạng đúng trong mục Bài tập Bài 5. Hai câu về muốn làm thì để dành sau video tới nhé."}
       ]
     },
-    "jpd123-sac-thai-hoi-thoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-07-diem-57-60-da-chua-goi-y-ne-yo-4b694852.mp4","durationSec":642.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-sac-thai-hoi-thoai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/08-bai-6/08-07-diem-57-60-da-chua-goi-y-ne-yo-4b694852.mp4","durationSec":642.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"92a47be2dfa408f5","etag":"aa90f823d4986c096c3f367790f52091","kichThuoc":72219269,"giay":648,"goc":1796626471651,"noiDung":"115d29cbd09dd9fe"},
       "parts": [
         {"t":0,"den":142.23,"ten":"Chào bạn · ôn nhanh bài 8.6 · Chưa, nói sao cho đúng?"},
         {"t":142.23,"den":240.54,"ten":"Hỏi đáp: chưa thì rủ luôn"},
@@ -658,7 +658,7 @@
         {"t":626.62,"vi":"Giờ bạn làm phần kiểm tra nhanh ngữ pháp Bài 6, câu mười một đến mười bốn, và phần chọn câu trả lời đúng trong mục Bài tập, câu tám đến mười. Xong thì mở đề luyện kiểm tra Bài 6 và 7, làm phần ngữ pháp câu một và hai nhé."}
       ]
     },
-    "jpd123-teimasu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-07-diem-64-65-dang-lam-de-toi-giup-c934cac8.mp4","durationSec":539.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-teimasu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-07-diem-64-65-dang-lam-de-toi-giup-c934cac8.mp4","durationSec":539.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a70d7f70bc1ced5d","etag":"4bc8c858fa203c1b8487bebf52a11eaa","kichThuoc":50085109,"giay":544,"goc":1796629378952,"noiDung":"5403c1741c9d0c7d"},
       "parts": [
         {"t":0,"den":150.1,"ten":"Chào bạn · ôn nhanh bài 9.6 · Đang làm gì đấy?"},
         {"t":150.09,"den":245.55,"ten":"Bữa tiệc: ai đang làm gì"},
@@ -711,7 +711,7 @@
         {"t":524.17,"vi":"Giờ bạn làm trong mục Bài tập Bài 7: phần đổi dạng câu năm đến mười một, phần dịch câu mười lăm đến mười tám, phần chọn trợ từ câu hai và mười bốn. Rồi sang mục Ngữ pháp, làm phần ghép câu từ câu một đến chín nhé."}
       ]
     },
-    "jpd123-the-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-06-diem-63-66-71-nho-cach-lam-bang-gi-b01bfdb5.mp4","durationSec":669.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-the-te": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-06-diem-63-66-71-nho-cach-lam-bang-gi-b01bfdb5.mp4","durationSec":669.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2c3a95c32c2f59e7","etag":"a981eacd690b9043814367fe8fbbd300","kichThuoc":60870820,"giay":675,"goc":1796628773031,"noiDung":"adac887ba361f7c0"},
       "parts": [
         {"t":0,"den":166.63,"ten":"Chào bạn · ôn nhanh bài 9.5 · Ba câu trong căn bếp"},
         {"t":166.63,"den":243.38,"ten":"Chỉ chỗ đặt và lời mời"},
@@ -777,7 +777,7 @@
         {"t":657.7,"vi":"Giờ bạn làm trong mục Bài tập Bài 7: phần đổi dạng câu một đến bốn và mười hai đến mười bốn, phần dịch câu chín đến mười bốn, phần chọn trợ từ câu sáu đến mười nhé."}
       ]
     },
-    "jpd123-tinh-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-0cf9e971.mp4","durationSec":667.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-tinh-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-0cf9e971.mp4","durationSec":667.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e8e705d95958a2a5","etag":"f758a3d8a01992ff7a45b8dc6802af22","kichThuoc":56434598,"giay":673,"goc":1796575007768,"noiDung":"88decb73bf086254"},
       "parts": [
         {"t":0,"den":156.1,"ten":"Chào bạn · ôn nhanh bảng chia · Thành phố đẹp nói thế nào"},
         {"t":156.1,"den":244.51,"ten":"Điểm 25: tính từ trước danh từ"},
@@ -846,7 +846,7 @@
         {"t":655.51,"vi":"Giờ bạn làm ngay phần chọn câu đúng ngay dưới video, những câu về tính từ và mức độ. Câu nào có chữ có, chữ ở, để dành sau video tới nhé."}
       ]
     },
-    "jpd123-tinh-tu-chia-4-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-04-bang-chia-tinh-tu-i-na-7f8d6692.mp4","durationSec":484.5,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-tinh-tu-chia-4-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-04-bang-chia-tinh-tu-i-na-7f8d6692.mp4","durationSec":484.5,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"329997ce260927da","etag":"05df63a6b427a345aaad4b22613e27d9","kichThuoc":42585058,"giay":490,"goc":1796565653628,"noiDung":"4b7c14c5fa211aae"},
       "parts": [
         {"t":0,"den":86.47,"ten":"Chào bạn · ôn nhanh bài 6.3 · Một chữ sai, ngược cả nghĩa"},
         {"t":86.47,"den":176.4,"ten":"Đuôi -i: cắt rồi gắn"},
@@ -895,7 +895,7 @@
         {"t":474.4,"vi":"Giờ bạn làm ngay mười câu chia tính từ ở cuối trang ngữ pháp này, ngay dưới video, rồi mười hai câu chia tính từ trong mục Bài tập Bài 4 nhé."}
       ]
     },
-    "jpd123-ton-tai-dung-cu-cach-lam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-05-diem-61-62-o-dau-o-do-co-gi-8b16b273.mp4","durationSec":547.94,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-ton-tai-dung-cu-cach-lam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/09-bai-7/09-05-diem-61-62-o-dau-o-do-co-gi-8b16b273.mp4","durationSec":547.94,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3214edd8d1cb7e0c","etag":"a470a6610ef300210c537380f06a0825","kichThuoc":47205410,"giay":553,"goc":1796627437472,"noiDung":"b2b358cc8ff9bfe8"},
       "parts": [
         {"t":0,"den":91.81,"ten":"Chào bạn · ôn nhanh bài 9.4 · Hai câu hỏi, hai trợ từ"},
         {"t":91.81,"den":205.49,"ten":"Điểm 61: cái đó ở đâu"},
@@ -952,7 +952,7 @@
         {"t":531.77,"vi":"Giờ bạn làm trong mục Bài tập Bài 7: phần dịch câu một đến bảy, phần chọn trợ từ câu một, ba, bốn, năm và mười lăm, phần chọn câu trả lời đúng câu một và hai. Các câu còn lại thuộc điểm ngữ pháp sau, để dành nhé."}
       ]
     },
-    "jpd123-tu-chi-muc-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-0cf9e971.mp4","durationSec":667.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "jpd123-tu-chi-muc-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/tieng-nhat-dekiru/06-bai-4/06-05-diem-24-27-ta-noi-chon-mua-muc-do-0cf9e971.mp4","durationSec":667.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e8e705d95958a2a5","etag":"f758a3d8a01992ff7a45b8dc6802af22","kichThuoc":56434598,"giay":673,"goc":1796575007768,"noiDung":"88decb73bf086254"},
       "parts": [
         {"t":0,"den":156.1,"ten":"Chào bạn · ôn nhanh bảng chia · Thành phố đẹp nói thế nào"},
         {"t":156.1,"den":244.51,"ten":"Điểm 25: tính từ trước danh từ"},

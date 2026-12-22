@@ -2,7 +2,7 @@
   "courseSlug": "introduction-to-databases",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "dbi202-bao-dong-tim-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-06-armstrong-bao-dong-tim-khoa-a878ca32.mp4","durationSec":551.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-bao-dong-tim-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-06-armstrong-bao-dong-tim-khoa-a878ca32.mp4","durationSec":551.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"016b77e5858cb5f3","etag":"34ba62960fb72e9c6504a7de1ca21058","kichThuoc":33841466,"giay":557,"goc":1795948566480,"noiDung":"6010980bf65ec285"},
       "parts": [
         {"t":0,"den":115.25,"ten":"Chào bạn · DBI202 Bài 4.2 · Thám tử suy luận"},
         {"t":115.25,"den":216.63,"ten":"Thuật toán bao đóng · Tính bao đóng từng vòng"},
@@ -61,7 +61,7 @@
         {"t":543.72,"vi":"Giờ bạn tự giải lại ba câu FE vừa xem ra giấy, mỗi câu không quá sáu mươi giây nhé."}
       ]
     },
-    "dbi202-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-database-la-gi-68a22205.mp4","durationSec":666.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-database-la-gi-68a22205.mp4","durationSec":666.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c3f18360aa3e367b","etag":"f1e553a6715a1dd2b4241fc3a703cb11","kichThuoc":46632802,"giay":671,"goc":1796063345138,"noiDung":"e93b854094399cfd"},
       "parts": [
         {"t":0,"den":113.67,"ten":"Chào bạn · DBI202 · Bạn dùng database mỗi ngày"},
         {"t":113.67,"den":188.98,"ten":"Sổ tay, Excel, rồi database"},
@@ -128,7 +128,7 @@
         {"t":655.47,"vi":"Giờ bạn kéo xuống dưới video, đọc lại bảng mười hai thuật ngữ Anh Việt, che cột nghĩa để tự kiểm, rồi hẵng sang bài cài đặt nhé."}
       ]
     },
-    "dbi202-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-03-buoi-thuc-hanh-dau-tien-tron-f0e10820.mp4","durationSec":1100.03,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-03-buoi-thuc-hanh-dau-tien-tron-f0e10820.mp4","durationSec":1100.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c33277ea2e1efc65","etag":"204d861eb2b7490177f732e9a6688a83","kichThuoc":93690343,"giay":1100,"goc":1796091085818,"tron":true,"noiDung":"1fdc307d24827c48"},
       "parts": [
         {"t":5.1,"den":140.16,"ten":"Phần 1 · Chào bạn · DBI202 Bài 0.3 · Sổ lớp thành hai bảng"},
         {"t":140.16,"den":221.94,"ten":"Phần 1 · Bước 2: hai bảng, đọc từng dòng"},
@@ -292,7 +292,7 @@
         {"t":1080.12,"vi":"Giờ bạn làm phần Thực hành ngay dưới video: tự gõ lại ba bài vừa rồi, rồi vào Code Lab luyện các bài thêm, sửa, xoá từ dễ đến khó, rồi hẵng sang bài mới nhé."}
       ]
     },
-    "dbi202-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-266e741e.mp4","durationSec":921.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-266e741e.mp4","durationSec":921.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"28b0379f1e0dd5c0","etag":"43f4373fcd28ca7d10686e4d37ab9ba0","kichThuoc":74800940,"giay":927,"goc":1796151191000,"noiDung":"13667806f034fecb"},
       "parts": [
         {"t":0,"den":137.18,"ten":"Chào bạn · DBI202 Mục 0 · Đích đến: hai dòng chữ thật"},
         {"t":137.18,"den":259.58,"ten":"Ô Server name: gõ gì cho đúng"},
@@ -390,7 +390,7 @@
         {"t":910.25,"vi":"Giờ bạn làm phần Thực hành ngay dưới video: chạy được hai câu kiểm phiên bản trên máy mình, chụp lại, rồi hẵng sang bài tiếp theo nhé."}
       ]
     },
-    "dbi202-cai-dat-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-266e741e.mp4","durationSec":921.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-cai-dat-ket-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-02-cai-dat-ket-noi-sql-server-postgresql-266e741e.mp4","durationSec":921.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"28b0379f1e0dd5c0","etag":"43f4373fcd28ca7d10686e4d37ab9ba0","kichThuoc":74800940,"giay":927,"goc":1796151191000,"noiDung":"13667806f034fecb"},
       "parts": [
         {"t":0,"den":137.18,"ten":"Chào bạn · DBI202 Mục 0 · Đích đến: hai dòng chữ thật"},
         {"t":137.18,"den":259.58,"ten":"Ô Server name: gõ gì cho đúng"},
@@ -488,7 +488,7 @@
         {"t":910.25,"vi":"Giờ bạn làm phần Thực hành ngay dưới video: chạy được hai câu kiểm phiên bản trên máy mình, chụp lại, rồi hẵng sang bài tiếp theo nhé."}
       ]
     },
-    "dbi202-cap-nhat-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-08-insert-update-delete-an-toan-2f62e2c8.mp4","durationSec":398.21,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-cap-nhat-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-08-insert-update-delete-an-toan-2f62e2c8.mp4","durationSec":398.21,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"370e824777189ccb","etag":"fa2dcfbafd1b17d04d02275be7fe4939","kichThuoc":30060422,"giay":403,"goc":1795655576587,"noiDung":"1c31410f2b2ebc33"},
       "parts": [
         {"t":0,"den":98.75,"ten":"Chào bạn · DBI202 Bài 6.5 · Đo hai lần, cắt một lần"},
         {"t":98.75,"den":198.6,"ten":"UPDATE có JOIN và nghi thức an toàn · DELETE thiếu WHERE"},
@@ -532,7 +532,7 @@
         {"t":388.76,"vi":"Giờ bạn tự thử: DELETE thiếu WHERE trong một giao dịch, rồi ROLLBACK để cứu lại bảng nhé."}
       ]
     },
-    "dbi202-cau-noi-di-lam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-09-cau-noi-di-lam-tron-c9a5a3b4.mp4","durationSec":1024.26,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cau-noi-di-lam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-09-cau-noi-di-lam-tron-c9a5a3b4.mp4","durationSec":1024.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b63fb647af86300e","etag":"e422579b25b6ebcbbdf8a89ff61d3b05","kichThuoc":77967575,"giay":1024,"goc":1796120687977,"tron":true,"noiDung":"d57fc5869524154d"},
       "parts": [
         {"t":5.1,"den":140.96,"ten":"Phần 1 · Chào bạn · cầu nối sau DBI202"},
         {"t":140.96,"den":216.78,"ten":"Phần 1 · 2. Phần chủ yếu để thi"},
@@ -667,7 +667,7 @@
         {"t":1015.43,"vi":"Hẹn gặp bạn ở đó nhé."}
       ]
     },
-    "dbi202-chi-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-03-chi-muc-va-ke-hoach-thuc-thi-365cf209.mp4","durationSec":437.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-chi-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-03-chi-muc-va-ke-hoach-thuc-thi-365cf209.mp4","durationSec":437.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d3a0595d150a4434","etag":"b0f29f2e38b727b07837f90d3c153ad7","kichThuoc":29793393,"giay":442,"goc":1795651867317,"noiDung":"cd907c9e6b891eb7"},
       "parts": [
         {"t":0,"den":90.78,"ten":"Chào bạn · DBI202 Bài 8.2 · Cây B-tree: gốc, nhánh, lá"},
         {"t":90.78,"den":198.31,"ten":"Chưa có chỉ mục: quét cả bảng"},
@@ -713,7 +713,7 @@
         {"t":427.8,"vi":"Giờ bạn tự thử: tạo một bảng lớn, đo số trang đọc trước và sau khi thêm một chỉ mục phủ nhé."}
       ]
     },
-    "dbi202-chuan-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-01-slide-chapter-3-phu-thuoc-ham-bao-dong-tron-c07cc037.mp4","durationSec":1251.8,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-chuan-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-01-slide-chapter-3-phu-thuoc-ham-bao-dong-tron-c07cc037.mp4","durationSec":1251.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7ca0503f5b383dae","etag":"29b34cc9d5a15bd2d82e30f0970233cc","kichThuoc":134419881,"giay":1252,"goc":1796098164998,"tron":true,"noiDung":"5d3fba37d2465e45"},
       "parts": [
         {"t":5.1,"den":114.88,"ten":"Phần 1 · Chào bạn · DBI202 Bài 4.A · Biết mã sinh viên là biết họ tên"},
         {"t":114.88,"den":233.54,"ten":"Phần 1 · Slide 4: định nghĩa phụ thuộc hàm"},
@@ -911,7 +911,7 @@
         {"t":1235.87,"vi":"Giờ bạn kéo xuống dưới video, tự làm lại slide mười một và slide mười chín trên giấy, rồi luyện tìm khoá ở bài 4.2 nhé."}
       ]
     },
-    "dbi202-chuan-hoa-vi-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-08-chuan-hoa-mot-bang-don-hang-3f5fb989.mp4","durationSec":417.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-chuan-hoa-vi-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-08-chuan-hoa-mot-bang-don-hang-3f5fb989.mp4","durationSec":417.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d58279030fd8bf56","etag":"dd833f3760ac0c8995ab68a2a2bbcbe6","kichThuoc":30731887,"giay":423,"goc":1795962313962,"noiDung":"cc1c5330c616d044"},
       "parts": [
         {"t":0,"den":91.53,"ten":"Chào bạn · DBI202 Bài 4.4 · Bảng xuất phát và ba bất thường"},
         {"t":91.53,"den":199.31,"ten":"Bước 1: lên 1NF · Bước 2: lên 2NF"},
@@ -960,7 +960,7 @@
         {"t":409.44,"vi":"Giờ bạn tự chuẩn hoá lại bảng đơn hàng này ra giấy theo khuôn bốn dòng, rồi so với video nhé."}
       ]
     },
-    "dbi202-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-01-tap-cs1-on-7-bai-561c22f8.mp4","durationSec":693.74,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-01-tap-cs1-on-7-bai-561c22f8.mp4","durationSec":693.74,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"97418f9aa29cb43e","etag":"443d0c44610fa5274bc4cbedaa6511ad","kichThuoc":49780669,"giay":699,"goc":1795796872229,"noiDung":"0141dff0316880ec"},
       "parts": [
         {"t":0,"den":109.68,"ten":"Chào bạn · bài tập CS.1 · Bài 1: đây là mô hình dữ liệu nào?"},
         {"t":109.68,"den":186.07,"ten":"Bài 2: sắp lại dòng thời gian"},
@@ -1026,7 +1026,7 @@
         {"t":681.5,"vi":"Bài cuối: trả lời trong sáu mươi giây câu vì sao đồ án của em dùng PostgreSQL, còn môn học dùng SQL Server. Nói to như đang phỏng vấn nhé."}
       ]
     },
-    "dbi202-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-02-tap-cs2-on-tron-271336b4.mp4","durationSec":801.47,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-02-tap-cs2-on-tron-271336b4.mp4","durationSec":801.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6fb852ec398f5224","etag":"8f4109b828a79d5845bf8bcba8fb428c","kichThuoc":66357470,"giay":801,"goc":1796108626218,"tron":true,"noiDung":"d23b5ac50a73c41e"},
       "parts": [
         {"t":5.1,"den":145.29,"ten":"Phần 1 · Chào bạn · bài tập CS.2"},
         {"t":145.29,"den":249.38,"ten":"Phần 1 · Bài 2: seek theo khoá hay quét cả bảng?"},
@@ -1134,7 +1134,7 @@
         {"t":783.07,"vi":"Giờ bạn làm quiz mười câu của CS hai để tự kiểm, rồi sang deck Chuyên sâu ba: chỉ mục, nơi các trang B-tree giúp bộ máy seek thay vì quét nhé."}
       ]
     },
-    "dbi202-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-03-tap-cs3-on-tron-312fcec0.mp4","durationSec":1213.18,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-03-tap-cs3-on-tron-312fcec0.mp4","durationSec":1213.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e930f1e732a16cb4","etag":"6f7b91a0fbef7494b050ab6dc0664f82","kichThuoc":101518151,"giay":1213,"goc":1796111303526,"tron":true,"noiDung":"94d1ddc53f282468"},
       "parts": [
         {"t":5.1,"den":180.6,"ten":"Phần 1 · Chào bạn · bài tập CS.3 · Bài 1: cây cao bao nhiêu?"},
         {"t":180.6,"den":304.12,"ten":"Phần 1 · Bài 2: một index cho ba truy vấn"},
@@ -1288,7 +1288,7 @@
         {"t":1204.15,"vi":"Hẹn gặp ở deck tiếp theo."}
       ]
     },
-    "dbi202-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-04-tap-cs4-on-tron-804d3297.mp4","durationSec":950.87,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-04-tap-cs4-on-tron-804d3297.mp4","durationSec":950.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5ff35d2f35f16f9e","etag":"cbe20e6c52b6628227088ee630060471","kichThuoc":77483195,"giay":951,"goc":1796112501665,"tron":true,"noiDung":"66712ae41d4e9e74"},
       "parts": [
         {"t":5.1,"den":101.92,"ten":"Phần 1 · Chào bạn · bài tập CS.4 · Bài 1: gọi tên bất thường"},
         {"t":101.92,"den":184.45,"ten":"Phần 1 · Bài 1: đáp án · Bài 2: rút tiền mà không mất cập nhật"},
@@ -1411,7 +1411,7 @@
         {"t":938.17,"vi":"Deck sau, chuyên sâu năm, là SQL nâng cao cho đi làm và phỏng vấn."}
       ]
     },
-    "dbi202-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-05-tap-cs5-on-tron-4abc4b82.mp4","durationSec":861.74,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-05-tap-cs5-on-tron-4abc4b82.mp4","durationSec":861.74,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"86a4f071cb323aa5","etag":"d87d639495f410ef6cd7ba4e0ed29af9","kichThuoc":77520181,"giay":862,"goc":1796114667359,"tron":true,"noiDung":"c4ccbee73eeeb132"},
       "parts": [
         {"t":5.1,"den":139.05,"ten":"Phần 1 · Chào bạn · bài tập CS.5 · Bài 1: xếp hạng trong phòng"},
         {"t":139.05,"den":219.36,"ten":"Phần 1 · Bài 2: những tháng tăng trưởng · Bài 2: lời giải"},
@@ -1533,7 +1533,7 @@
         {"t":853.02,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "dbi202-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-06-tap-cs6-on-tron-333eb01f.mp4","durationSec":1201.07,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-06-tap-cs6-on-tron-333eb01f.mp4","durationSec":1201.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1d229a7ab0e2ec24","etag":"e6c841d78db7aa49e9362737bcaec3fc","kichThuoc":102675683,"giay":1201,"goc":1796116911785,"tron":true,"noiDung":"5e11222178f03e4f"},
       "parts": [
         {"t":5.1,"den":139.11,"ten":"Phần 1 · Chào bạn · bài tập CS.6 · Bài 1: từ đề tới bảng — LMS nhỏ"},
         {"t":139.11,"den":291.86,"ten":"Phần 1 · Bài 1: chạy thật — phá ba quy tắc"},
@@ -1701,7 +1701,7 @@
         {"t":1183.75,"vi":"Việc cuối: chạy checklist mười câu cho lược đồ đồ án của bạn, sửa bằng một migration mới, và đọc migration.sql trước khi commit."}
       ]
     },
-    "dbi202-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-07-tap-cs7-on-tron-e9720920.mp4","durationSec":1054.51,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-07-tap-cs7-on-tron-e9720920.mp4","durationSec":1054.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2eae08dd0bbeb21","etag":"7a9f297bea71f9238d436307b7e8f334","kichThuoc":94871044,"giay":1055,"goc":1796118478636,"tron":true,"noiDung":"f379f5e06888679a"},
       "parts": [
         {"t":5.1,"den":139.51,"ten":"Phần 1 · Chào bạn · bài tập CS.7 · Bài 1: ô tìm kiếm sản phẩm"},
         {"t":139.51,"den":287.51,"ten":"Phần 1 · Bài 1: kẻ tấn công dò số cột — chạy thật"},
@@ -1846,7 +1846,7 @@
         {"t":1038.67,"vi":"Việc cuối: chọn một câu chậm nhất trong đồ án của bạn, đo số lần đọc, thêm đúng một chỉ mục, rồi đo lại."}
       ]
     },
-    "dbi202-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-08-tap-cs8-on-33-bai-fecee3a4.mp4","durationSec":468.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-08-tap-cs8-on-33-bai-fecee3a4.mp4","durationSec":468.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ae0f7d1dfb0bf3bd","etag":"3a65bf36d729838f61d695d8a95dca14","kichThuoc":37443576,"giay":474,"goc":1795793127747,"noiDung":"74ab83d63688cb0f"},
       "parts": [
         {"t":0,"den":84.07,"ten":"Chào bạn · CS.8 bài tập · Luyện thế nào để nhớ thật"},
         {"t":84.07,"den":161.37,"ten":"Bài 8: top 2 mỗi danh mục, có đồng hạng (chạy thật)"},
@@ -1891,7 +1891,7 @@
         {"t":454.08,"vi":"Giờ bạn mở trang bài tập, tuần này làm mỗi khuôn một bài: một, ba, sáu, chín, mười ba, mười chín và mười tám, không nhìn lời giải trước nhé."}
       ]
     },
-    "dbi202-csdl-dbms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-01-slide-chapter-1-the-gioi-csdl-tron-131e4016.mp4","durationSec":1215.38,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-csdl-dbms": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-01-slide-chapter-1-the-gioi-csdl-tron-131e4016.mp4","durationSec":1215.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f45aa26ffc0ee8fc","etag":"86b87393a547ad8944112929aed0f760","kichThuoc":146735587,"giay":1215,"goc":1796091384025,"tron":true,"noiDung":"693b8ef3d4d482c3"},
       "parts": [
         {"t":5.1,"den":85.84,"ten":"Phần 1 · Chào bạn · DBI202 Bài 1.A"},
         {"t":85.84,"den":206.14,"ten":"Phần 1 · Slide 4: dữ liệu khác thông tin"},
@@ -2047,7 +2047,7 @@
         {"t":1199.73,"vi":"Giờ bạn làm bài quiz Chương 1 ngay dưới video, rồi chạy thử lệnh SHOWPLAN và EXPLAIN trên máy mình trước khi sang bài tiếp nhé."}
       ]
     },
-    "dbi202-dai-so-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-07-dai-so-quan-he-bang-hinh-va-phep-chia-d4df99b8.mp4","durationSec":750.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-dai-so-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-07-dai-so-quan-he-bang-hinh-va-phep-chia-d4df99b8.mp4","durationSec":750.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f8cc48b2634d736","etag":"7934ca59fd1fe2054cddaf2248e0eb9f","kichThuoc":56326107,"giay":755,"goc":1796063505176,"noiDung":"4550bf6a2509d826"},
       "parts": [
         {"t":0,"den":79.89,"ten":"Chào bạn · DBI202 Bài 2.3"},
         {"t":79.89,"den":183.13,"ten":"Mỗi phép là một cái máy · Chọn σ và chiếu π"},
@@ -2128,7 +2128,7 @@
         {"t":739.72,"vi":"Giờ bạn tự viết phép chia cho câu hỏi: ai học tất cả các môn mà SE02 học, rồi chạy thử trên máy mình nhé."}
       ]
     },
-    "dbi202-dai-so-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-07-dai-so-quan-he-bang-hinh-va-phep-chia-d4df99b8.mp4","durationSec":750.23,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-dai-so-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-07-dai-so-quan-he-bang-hinh-va-phep-chia-d4df99b8.mp4","durationSec":750.23,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f8cc48b2634d736","etag":"7934ca59fd1fe2054cddaf2248e0eb9f","kichThuoc":56326107,"giay":755,"goc":1796063505176,"noiDung":"4550bf6a2509d826"},
       "parts": [
         {"t":0,"den":79.89,"ten":"Chào bạn · DBI202 Bài 2.3"},
         {"t":79.89,"den":183.13,"ten":"Mỗi phép là một cái máy · Chọn σ và chiếu π"},
@@ -2209,7 +2209,7 @@
         {"t":739.72,"vi":"Giờ bạn tự viết phép chia cho câu hỏi: ai học tất cả các môn mà SE02 học, rồi chạy thử trên máy mình nhé."}
       ]
     },
-    "dbi202-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4","durationSec":414.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4","durationSec":414.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da39d00686b77503","etag":"eda957ba58b7c8eef20529f8f7a40521","kichThuoc":43553310,"giay":420,"goc":1796055623878,"noiDung":"a7ae89bf1364ed01"},
       "parts": [
         {"t":0,"den":84.72,"ten":"Chào bạn · DBI202 Bài 0.A · Slide 1: tên môn và bản đồ môn"},
         {"t":84.72,"den":210.02,"ten":"Slide 2: bảy mục tiêu, bảy chuẩn đầu ra"},
@@ -2254,7 +2254,7 @@
         {"t":403.04,"vi":"Giờ bạn kéo xuống dưới video, chụp lại bảng đối chiếu chương của trường với chương trên web, giữ nó cả học kỳ, rồi hẵng sang Chương 1 nhé."}
       ]
     },
-    "dbi202-er-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-07-ve-erd-tu-mot-doan-de-e67cd4bb.mp4","durationSec":435.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-er-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-07-ve-erd-tu-mot-doan-de-e67cd4bb.mp4","durationSec":435.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b8a8fa24524e3d43","etag":"fbe21fae20b2e6adddde01cddc3e48b1","kichThuoc":33322812,"giay":440,"goc":1795960937544,"noiDung":"5e1adb684e2d5af3"},
       "parts": [
         {"t":0,"den":108.76,"ten":"Chào bạn · DBI202 Bài 3.1 · Bản vẽ trước khi xây"},
         {"t":108.75,"den":206.87,"ten":"Đề: quán trà sữa nhận đơn · Bước 1: thực thể"},
@@ -2305,7 +2305,7 @@
         {"t":425.65,"vi":"Giờ bạn gập máy lại, tự vẽ lại sơ đồ quán trà sữa ra giấy trong mười phút, rồi so với bài web nhé."}
       ]
     },
-    "dbi202-er-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-08-thuc-the-yeu-ba-ngoi-da-tri-f0970a29.mp4","durationSec":415.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-er-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-08-thuc-the-yeu-ba-ngoi-da-tri-f0970a29.mp4","durationSec":415.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b62cdbcebebb96f4","etag":"ffbfaea4e999ceeca744f5a4f9889813","kichThuoc":31838229,"giay":420,"goc":1795983383352,"noiDung":"097cea2278fd7dd3"},
       "parts": [
         {"t":0,"den":120.53,"ten":"Chào bạn · DBI202 Bài 3.2"},
         {"t":120.53,"den":198.2,"ten":"Bản số và ràng buộc tham gia · Liên kết ba ngôi"},
@@ -2354,7 +2354,7 @@
         {"t":406.68,"vi":"Giờ bạn tự chạy lại ví dụ toà nhà và phòng trên máy mình, thử chèn trùng và thử xoá toà nhé."}
       ]
     },
-    "dbi202-er-subclass": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-09-lop-con-isa-ba-cach-luu-xuong-bang-43c2e072.mp4","durationSec":509.15,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-er-subclass": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-09-lop-con-isa-ba-cach-luu-xuong-bang-43c2e072.mp4","durationSec":509.15,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5e8cbd7d76715b4c","etag":"34beea0645ca8b39a857c01f6d577a13","kichThuoc":46304413,"giay":514,"goc":1795961570237,"noiDung":"c69cdcfc9e78544b"},
       "parts": [
         {"t":0,"den":103.11,"ten":"Chào bạn · DBI202 Bài 3.3 · Một người, hai vai"},
         {"t":103.11,"den":203.79,"ten":"Cách 1: mỗi lớp một bảng (kiểu E/R)"},
@@ -2415,7 +2415,7 @@
         {"t":496.03,"vi":"Giờ bạn kéo xuống dưới video, chạy lại cả ba cách với bốn người An, Bình, Chi, Dũng, rồi tự giải thích vì sao chị Chi chỉ vừa với cách một nhé."}
       ]
     },
-    "dbi202-er-to-relation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-10-erd-sang-luoc-do-bay-quy-tac-3043dcbc.mp4","durationSec":448.62,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-er-to-relation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-10-erd-sang-luoc-do-bay-quy-tac-3043dcbc.mp4","durationSec":448.62,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"759c913918b3bd5c","etag":"0a7f978e38ef74a24770caa237f5d70c","kichThuoc":35466368,"giay":454,"goc":1795961213617,"noiDung":"7352a6f3b0821068"},
       "parts": [
         {"t":0,"den":91.65,"ten":"Chào bạn · DBI202 Bài 3.4 · Một phép chuyển máy móc"},
         {"t":91.65,"den":246.85,"ten":"R3 liên kết 1:N, R4 liên kết 1:1"},
@@ -2469,7 +2469,7 @@
         {"t":439.06,"vi":"Giờ bạn chép bảy quy tắc ra một tờ giấy dán cạnh bàn, rồi tự chuyển lại sơ đồ thư viện mà không nhìn video nhé."}
       ]
     },
-    "dbi202-execution-plan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-03-chi-muc-va-ke-hoach-thuc-thi-365cf209.mp4","durationSec":437.04,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-execution-plan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-03-chi-muc-va-ke-hoach-thuc-thi-365cf209.mp4","durationSec":437.04,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d3a0595d150a4434","etag":"b0f29f2e38b727b07837f90d3c153ad7","kichThuoc":29793393,"giay":442,"goc":1795651867317,"noiDung":"cd907c9e6b891eb7"},
       "parts": [
         {"t":0,"den":90.78,"ten":"Chào bạn · DBI202 Bài 8.2 · Cây B-tree: gốc, nhánh, lá"},
         {"t":90.78,"den":198.31,"ten":"Chưa có chỉ mục: quét cả bảng"},
@@ -2515,7 +2515,7 @@
         {"t":427.8,"vi":"Giờ bạn tự thử: tạo một bảng lớn, đo số trang đọc trước và sau khi thêm một chỉ mục phủ nhé."}
       ]
     },
-    "dbi202-fe3-fa25-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/09-fe3-fa25-tron-9c7ca800.mp4","durationSec":3032.38,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-fe3-fa25-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/09-fe3-fa25-tron-9c7ca800.mp4","durationSec":3032.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"008dfbb100b68318","etag":"a9c7b4139b4a6778e03e1541e39a34dd","kichThuoc":324519333,"giay":3032,"goc":1796125424005,"tron":true,"noiDung":"b24cd2a0f0e64ab5"},
       "parts": [
         {"t":5.1,"den":87.57,"ten":"Phần 1 · Cách học loạt chữa đề"},
         {"t":87.57,"den":197.88,"ten":"Phần 1 · Câu 1 · Nhóm lệnh SQL: DML, DDL, DCL, TCL"},
@@ -3003,7 +3003,7 @@
         {"t":3024.26,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "dbi202-fe31-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/01-fe31-sp26-tron-7c67f39a.mp4","durationSec":3472.06,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-fe31-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/01-fe31-sp26-tron-7c67f39a.mp4","durationSec":3472.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0247a5a4f0dda123","etag":"e7089f678c3e5b24f87f5dd56d833682","kichThuoc":358825984,"giay":3472,"goc":1796123326946,"tron":true,"noiDung":"e51878404da1fe64"},
       "parts": [
         {"t":5.1,"den":94.61,"ten":"Phần 1 · Cách học loạt chữa đề"},
         {"t":94.61,"den":224.63,"ten":"Phần 1 · Câu 1 · Toàn vẹn dữ liệu (data integrity)"},
@@ -3529,7 +3529,7 @@
         {"t":3464.04,"vi":"Chúc bạn thi tốt!"}
       ]
     },
-    "dbi202-fe32-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/05-fe32-sp26-tron-9806529b.mp4","durationSec":3502.49,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-fe32-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/13-chua-tron-de-fe/05-fe32-sp26-tron-9806529b.mp4","durationSec":3502.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe89cd8bd74f0cd3","etag":"d7125aedf0af54cb91466390950f2361","kichThuoc":373457802,"giay":3502,"goc":1796124500052,"tron":true,"noiDung":"fe04cf4f19803723"},
       "parts": [
         {"t":5.1,"den":90.87,"ten":"Phần 1 · Cách học loạt chữa đề"},
         {"t":90.87,"den":227.53,"ten":"Phần 1 · Câu 1 · Bộ biên dịch truy vấn: khâu chọn kế hoạch tốt nhất"},
@@ -4070,7 +4070,7 @@
         {"t":3485.58,"vi":"Giờ bạn vào Phòng thi trên cuongthai.com, làm lại đề này bấm giờ sáu mươi phút, rồi sang đề FE số ba, FA25. Chúc bạn thi tốt!"}
       ]
     },
-    "dbi202-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/11-thi-cuoi-ky/11-01-fe-thi-cuoi-ky-60-phut-tron-a9a14ecd.mp4","durationSec":1099.24,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/11-thi-cuoi-ky/11-01-fe-thi-cuoi-ky-60-phut-tron-a9a14ecd.mp4","durationSec":1099.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4004746a99c8a16a","etag":"5e2770c91cd163f8791eda7c45fda2ee","kichThuoc":90390429,"giay":1099,"goc":1796121030987,"tron":true,"noiDung":"9469f6d2e2e22f20"},
       "parts": [
         {"t":5.1,"den":108.38,"ten":"Phần 1 · Chào bạn · DBI202 Thi cuối kỳ FE · Trung bình 7,2 vẫn trượt"},
         {"t":108.38,"den":283.42,"ten":"Phần 1 · Đề thật: 50 câu, 72 giây một câu · Lộ trình ôn theo 7 CLO"},
@@ -4221,7 +4221,7 @@
         {"t":1083.1,"vi":"Giờ bạn vào Phòng thi, làm trọn một đề FE DBI202 trong sáu mươi phút, rồi mở video chữa trọn đề để soát từng câu nhé."}
       ]
     },
-    "dbi202-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/10-on-thi-lab-pe-fe/10-01-thi-thuc-hanh-85-phut-cam-nang-cf69c46b.mp4","durationSec":505.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/10-on-thi-lab-pe-fe/10-01-thi-thuc-hanh-85-phut-cam-nang-cf69c46b.mp4","durationSec":505.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"838c1c4d05d7c1af","etag":"92b9936144ed90201084ffc8fbc710c2","kichThuoc":34211620,"giay":511,"goc":1795652874231,"noiDung":"dc4f0d758a7760b4"},
       "parts": [
         {"t":0,"den":138.1,"ten":"Chào bạn · DBI202 Bài 9.1 · PE chiếm 30% điểm môn"},
         {"t":138.1,"den":246.68,"ten":"Năm luật nộp bài: sai một là 0 điểm · Chia 85 phút"},
@@ -4267,7 +4267,7 @@
         {"t":494.64,"vi":"Giờ bạn tự thử: vào Phòng thi, mở đề DBI202 PE một, làm đúng tám mươi lăm phút, mỗi câu một tệp nhé."}
       ]
     },
-    "dbi202-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4","durationSec":414.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4","durationSec":414.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da39d00686b77503","etag":"eda957ba58b7c8eef20529f8f7a40521","kichThuoc":43553310,"giay":420,"goc":1796055623878,"noiDung":"a7ae89bf1364ed01"},
       "parts": [
         {"t":0,"den":84.72,"ten":"Chào bạn · DBI202 Bài 0.A · Slide 1: tên môn và bản đồ môn"},
         {"t":84.72,"den":210.02,"ten":"Slide 2: bảy mục tiêu, bảy chuẩn đầu ra"},
@@ -4312,7 +4312,7 @@
         {"t":403.04,"vi":"Giờ bạn kéo xuống dưới video, chụp lại bảng đối chiếu chương của trường với chương trên web, giữ nó cả học kỳ, rồi hẵng sang Chương 1 nhé."}
       ]
     },
-    "dbi202-group-by-subquery": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-06-group-by-bang-hinh-a92c39b7.mp4","durationSec":382.47,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-group-by-subquery": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-06-group-by-bang-hinh-a92c39b7.mp4","durationSec":382.47,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"067b89879e363542","etag":"f7b4b16d1ef36748b0f874dadfa7c82a","kichThuoc":30392791,"giay":388,"goc":1796068424394,"noiDung":"80681564804abf1f"},
       "parts": [
         {"t":0,"den":88.11,"ten":"Chào bạn · DBI202 Bài 6.3 · Chín phiếu sinh viên"},
         {"t":88.11,"den":172.8,"ten":"HAVING: đậy nắp rổ không đạt"},
@@ -4359,7 +4359,7 @@
         {"t":375.7,"vi":"Giờ bạn tự tạo bảng chín sinh viên này và thử đủ các câu vừa rồi nhé."}
       ]
     },
-    "dbi202-join-day-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-05-join-bang-hinh-0ea8c449.mp4","durationSec":435.35,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-join-day-du": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-05-join-bang-hinh-0ea8c449.mp4","durationSec":435.35,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"929fc03b77e34eb1","etag":"6a61d4702658db3919f8bbff04109942","kichThuoc":33533481,"giay":441,"goc":1795963562963,"noiDung":"7f3ccc3084efab0d"},
       "parts": [
         {"t":0,"den":91.35,"ten":"Chào bạn · DBI202 Bài 6.2"},
         {"t":91.35,"den":168.28,"ten":"LEFT JOIN: giữ hết bảng bên trái"},
@@ -4412,7 +4412,7 @@
         {"t":427.93,"vi":"Giờ bạn tự tạo hai bảng tí hon này trên máy, và chạy đủ sáu kiểu nối nhé."}
       ]
     },
-    "dbi202-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-04-kieu-du-lieu-chon-sai-tra-gia-9483cf60.mp4","durationSec":480.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-04-kieu-du-lieu-chon-sai-tra-gia-9483cf60.mp4","durationSec":480.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4b2e74842c4cf010","etag":"f193c3211f53b3df7080070d63347a23","kichThuoc":36926986,"giay":486,"goc":1796068553671,"noiDung":"1373e493e3734659"},
       "parts": [
         {"t":0,"den":91.22,"ten":"Chào bạn · DBI202 Bài 5.2 · Kiểu dữ liệu là cái hộp"},
         {"t":91.22,"den":200.1,"ten":"Chạy thật: chữ \"Nguyễn\" mất dấu"},
@@ -4465,7 +4465,7 @@
         {"t":473.42,"vi":"Giờ bạn tự chạy lại thí nghiệm chữ Nguyễn có và không có chữ N trên máy mình nhé."}
       ]
     },
-    "dbi202-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-01-slide-chapter-2-mo-hinh-quan-he-59b73128.mp4","durationSec":678.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-01-slide-chapter-2-mo-hinh-quan-he-59b73128.mp4","durationSec":678.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fa7f2d4277ec8509","etag":"abbe0fb78867bf86046949b7b08d3e46","kichThuoc":75708516,"giay":684,"goc":1795960001120,"noiDung":"8cdadea0b1f965e3"},
       "parts": [
         {"t":0,"den":124.14,"ten":"Chào bạn · DBI202 Bài 2.A · Cái bảng bạn đã quen"},
         {"t":124.14,"den":244.24,"ten":"Slide 4: mô hình dữ liệu có ba phần"},
@@ -4532,7 +4532,7 @@
         {"t":664.64,"vi":"Giờ bạn kéo xuống dưới video, chạy lại bảng Student và ba bảng câu lạc bộ thuyền, thử cả hai lỗi 2627 và 547, rồi hẵng sang phần sau nhé."}
       ]
     },
-    "dbi202-ngan-hang-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/10-on-thi-lab-pe-fe/10-02-ngan-hang-cau-hoi-van-dap-97c3117b.mp4","durationSec":707.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-ngan-hang-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/10-on-thi-lab-pe-fe/10-02-ngan-hang-cau-hoi-van-dap-97c3117b.mp4","durationSec":707.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"54fd57d56c1b898c","etag":"21f415d9e79ddc84b22a04cd75ac7e5f","kichThuoc":47219788,"giay":713,"goc":1795964309321,"noiDung":"bfe421ce12051b69"},
       "parts": [
         {"t":0,"den":112.83,"ten":"Chào bạn · DBI202 Bài 9.2 · CLO1 — Khái niệm cơ sở dữ liệu"},
         {"t":112.83,"den":288.06,"ten":"CLO2 — Mô hình quan hệ và đại số"},
@@ -4608,7 +4608,7 @@
         {"t":696.46,"vi":"Giờ bạn tự thử: xem lại video này, nhưng bấm dừng ở mỗi câu hỏi và nói to câu trả lời của mình trước khi nghe đáp án nhé."}
       ]
     },
-    "dbi202-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-02-thuc-hanh-cq1-csdl-dbms-a087f9ec.mp4","durationSec":608.47,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-02-thuc-hanh-cq1-csdl-dbms-a087f9ec.mp4","durationSec":608.47,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"976c25d5b028919d","etag":"982b75cc3bf1ebfe1601dc4c745dd752","kichThuoc":46056980,"giay":614,"goc":1796063309366,"noiDung":"b52249b291e6e5fa"},
       "parts": [
         {"t":0,"den":159.99,"ten":"Chào bạn · Bài 1.2 thực hành · Cách dùng bài này"},
         {"t":159.99,"den":259.37,"ten":"Bài 2: các giai đoạn phát triển"},
@@ -4671,7 +4671,7 @@
         {"t":597.47,"vi":"Giờ bạn làm quiz Chương 1 ngay dưới video, rồi đọc lại bảng mười tám thuật ngữ, che cột nghĩa để tự kiểm, rồi hẵng sang Chương 2 nhé."}
       ]
     },
-    "dbi202-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-09-thuc-hanh-dai-so-quan-he-tron-eb2445fe.mp4","durationSec":852.84,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-09-thuc-hanh-dai-so-quan-he-tron-eb2445fe.mp4","durationSec":852.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9bfcf45a228b59e8","etag":"48a5c1533cb16c9f5b5d0f5f83ed4bb4","kichThuoc":59950064,"giay":853,"goc":1796093222781,"tron":true,"noiDung":"7ce0a883aff763ab"},
       "parts": [
         {"t":5.1,"den":109.75,"ten":"Phần 1 · Chào bạn · DBI202 Bài 2.5 🧪 · Cách dùng bài này"},
         {"t":109.75,"den":202.11,"ten":"Phần 1 · Bài 2 (giải đủ): một cây biểu thức"},
@@ -4802,7 +4802,7 @@
         {"t":837.73,"vi":"Giờ bạn làm bài quiz Chương 2 ngay dưới video, rồi tự gõ lại bài tám với COUNT sao để thấy tận mắt cái bẫy nhé."}
       ]
     },
-    "dbi202-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-12-thuc-hanh-erd-kieu-pe-tron-a54c1ae4.mp4","durationSec":895.94,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-12-thuc-hanh-erd-kieu-pe-tron-a54c1ae4.mp4","durationSec":895.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b7b6cdb8cef63b04","etag":"e06a3a4aa8e5ef6da96cc9a70dee1bb0","kichThuoc":71213651,"giay":896,"goc":1796097837995,"tron":true,"noiDung":"c9389634f0641da6"},
       "parts": [
         {"t":5.1,"den":81.49,"ten":"Phần 1 · Chào bạn · DBI202 Bài 3.5 🧪"},
         {"t":81.49,"den":186.01,"ten":"Phần 1 · Bài 1 (giải đủ): đăng ký học"},
@@ -4933,7 +4933,7 @@
         {"t":881.84,"vi":"Giờ bạn làm bài quiz Chương 3 ngay dưới video, rồi tự làm lại đề phòng khám trong hai mươi lăm phút nhé."}
       ]
     },
-    "dbi202-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-09-thuc-hanh-chuan-hoa-tron-8ac26f65.mp4","durationSec":972.54,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-09-thuc-hanh-chuan-hoa-tron-8ac26f65.mp4","durationSec":972.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f29c9ec68d162f22","etag":"aa148f894d66959081b4ccebf4e62f56","kichThuoc":70053533,"giay":973,"goc":1796099947394,"tron":true,"noiDung":"ffff8f4268b93c7e"},
       "parts": [
         {"t":5.1,"den":185.47,"ten":"Phần 1 · Chào bạn · DBI202 Bài 4.5 🧪 · Quy trình 6 bước"},
         {"t":185.47,"den":339.19,"ten":"Phần 1 · Bài 2 (khung): tìm mọi khoá · Bài 3 (giải đủ): phủ tối thiểu"},
@@ -5077,7 +5077,7 @@
         {"t":958.26,"vi":"Giờ bạn làm Quiz 2 về ERD và chuẩn hoá, rồi tự làm lại bài năm và bài bảy ra giấy nhé."}
       ]
     },
-    "dbi202-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-06-thuc-hanh-ddl-kieu-pe-tron-a7626724.mp4","durationSec":867.71,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-06-thuc-hanh-ddl-kieu-pe-tron-a7626724.mp4","durationSec":867.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"64120747cc4931eb","etag":"1bdf0a240f736df343eff12115340620","kichThuoc":79357443,"giay":868,"goc":1796100778691,"tron":true,"noiDung":"4bad4b460952d3f1"},
       "parts": [
         {"t":5.1,"den":127.03,"ten":"Phần 1 · Chào bạn · DBI202 Bài 5.4 phần 1 · Năm thói quen khi thi PE"},
         {"t":127.03,"den":204.6,"ten":"Phần 1 · Bài 1 — ERD rồi lược đồ · Bài 1 — Bốn câu CREATE TABLE"},
@@ -5207,7 +5207,7 @@
         {"t":854.8,"vi":"Trước khi sang chương mới, hãy tự làm lại Bài 7 trên máy mình mà không nhìn lời giải."}
       ]
     },
-    "dbi202-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-09-thuc-hanh-truy-van-kieu-pe-tron-d47f47c0.mp4","durationSec":767.25,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-09-thuc-hanh-truy-van-kieu-pe-tron-d47f47c0.mp4","durationSec":767.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98b60b25d9af9e63","etag":"8744a62edc97c8af7a062bf481aba3b3","kichThuoc":60561017,"giay":767,"goc":1796103309025,"tron":true,"noiDung":"b23679a496ad6b96"},
       "parts": [
         {"t":5.1,"den":89.3,"ten":"Phần 1 · Chào bạn · DBI202 Bài 6.6 phần 1"},
         {"t":89.3,"den":164.91,"ten":"Phần 1 · Bài 1 — Lọc và sắp xếp · Bài 1 trên PostgreSQL"},
@@ -5321,7 +5321,7 @@
         {"t":754.01,"vi":"Trước khi sang chương mới, hãy tự làm lại cả tám bài trên FUHCompany mà không nhìn lời giải."}
       ]
     },
-    "dbi202-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-07-thuc-hanh-lap-trinh-kieu-pe-tron-86a3ea1b.mp4","durationSec":940.37,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-07-thuc-hanh-lap-trinh-kieu-pe-tron-86a3ea1b.mp4","durationSec":940.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d2040b58b00cf7f8","etag":"2bb978c30ee3a8d1cdfc38e7fa079e78","kichThuoc":75700836,"giay":940,"goc":1796104752213,"tron":true,"noiDung":"6c6e6c26e74d3d95"},
       "parts": [
         {"t":5.1,"den":87.13,"ten":"Phần 1 · Chào bạn · DBI202 Bài 7.5 phần 1"},
         {"t":87.13,"den":171.86,"ten":"Phần 1 · Bài 1 — Thủ tục OUTPUT: tổng lương một phòng"},
@@ -5451,7 +5451,7 @@
         {"t":924.03,"vi":"Giờ bạn tự thử: viết trigger bài năm theo bản đầu, chạy phép thử đổi địa chỉ, rồi tự sửa bằng UPDATE của cột nhé."}
       ]
     },
-    "dbi202-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-05-thuc-hanh-giao-dich-chi-muc-tron-bfe8f18f.mp4","durationSec":671.81,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-05-thuc-hanh-giao-dich-chi-muc-tron-bfe8f18f.mp4","durationSec":671.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3184f69c35d762b2","etag":"a7253c3961732f14e1f9302503a1b8d5","kichThuoc":52689172,"giay":672,"goc":1796106441519,"tron":true,"noiDung":"f90e107a3483b533"},
       "parts": [
         {"t":5.1,"den":140.79,"ten":"Phần 1 · Chào bạn · DBI202 Bài 8.4 phần 1"},
         {"t":140.79,"den":227.47,"ten":"Phần 1 · Bài 2 — Chọn và chứng minh một chỉ mục"},
@@ -5545,7 +5545,7 @@
         {"t":655.38,"vi":"Giờ bạn tự thử: tạo một view nối hai bảng, sửa một cột qua nó, rồi thử chèn một dòng để tự thấy lỗi bốn nghìn bốn trăm linh năm nhé."}
       ]
     },
-    "dbi202-on-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/10-on-thi-lab-pe-fe/10-01-thi-thuc-hanh-85-phut-cam-nang-cf69c46b.mp4","durationSec":505.36,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-on-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/10-on-thi-lab-pe-fe/10-01-thi-thuc-hanh-85-phut-cam-nang-cf69c46b.mp4","durationSec":505.36,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"838c1c4d05d7c1af","etag":"92b9936144ed90201084ffc8fbc710c2","kichThuoc":34211620,"giay":511,"goc":1795652874231,"noiDung":"dc4f0d758a7760b4"},
       "parts": [
         {"t":0,"den":138.1,"ten":"Chào bạn · DBI202 Bài 9.1 · PE chiếm 30% điểm môn"},
         {"t":138.1,"den":246.68,"ten":"Năm luật nộp bài: sai một là 0 điểm · Chia 85 phút"},
@@ -5591,7 +5591,7 @@
         {"t":494.64,"vi":"Giờ bạn tự thử: vào Phòng thi, mở đề DBI202 PE một, làm đúng tám mươi lăm phút, mỗi câu một tệp nhé."}
       ]
     },
-    "dbi202-pe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/12-chua-tron-de-pe/01-pe1-sp26-tron-451921cc.mp4","durationSec":1739.09,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-pe1-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/12-chua-tron-de-pe/01-pe1-sp26-tron-451921cc.mp4","durationSec":1739.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3a043278a579497c","etag":"4cc46c3ff54ec8eaadb0cd381a607d2f","kichThuoc":148668058,"giay":1739,"goc":1796121362344,"tron":true,"noiDung":"8cb81fcdf90c0cb6"},
       "parts": [
         {"t":5.1,"den":122.62,"ten":"Phần 1 · Chào bạn · Đề PE1 SP26 · Mười câu, mười điểm"},
         {"t":122.62,"den":217.52,"ten":"Phần 1 · Database của đề: sáu bảng nhân sự · Câu 1 — ERD thành bảng"},
@@ -5847,7 +5847,7 @@
         {"t":1719.32,"vi":"Giờ bạn vào Phòng thi trên web, làm lại cả đề PE1 trong tám mươi lăm phút mà không xem video, rồi so với lời giải mẫu. Đề tiếp theo là đề PE2, cơ sở dữ liệu nghe nhạc."}
       ]
     },
-    "dbi202-pe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/12-chua-tron-de-pe/06-pe2-sp26-tron-1aff760f.mp4","durationSec":1710.12,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-pe2-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/12-chua-tron-de-pe/06-pe2-sp26-tron-1aff760f.mp4","durationSec":1710.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6599f94ea4eee5ab","etag":"990e16859c71eada6571f106e86d4afd","kichThuoc":168181425,"giay":1710,"goc":1796121919341,"tron":true,"noiDung":"09cfd3035a58cfa6"},
       "parts": [
         {"t":5.1,"den":107.53,"ten":"Phần 1 · Chào bạn · Đề PE2 SP26 · Mười câu, luật nộp bài như cũ"},
         {"t":107.53,"den":191.36,"ten":"Phần 1 · Câu 1 — ERD có lớp con và thuộc tính đa trị · Câu 2 và câu 3"},
@@ -6083,7 +6083,7 @@
         {"t":1696.33,"vi":"Đề tiếp theo là PE3, Paper số tám, cùng database nghe nhạc nhưng sáu câu khác hẳn."}
       ]
     },
-    "dbi202-pe3-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/12-chua-tron-de-pe/11-pe3-sp26-tron-e2a15942.mp4","durationSec":1748.72,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-pe3-sp26-chua-tron-de": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/12-chua-tron-de-pe/11-pe3-sp26-tron-e2a15942.mp4","durationSec":1748.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3642cac00823ae53","etag":"5e5e11a510f2c4ee7e5dd1849931567c","kichThuoc":169037708,"giay":1749,"goc":1796122583338,"tron":true,"noiDung":"9e06599e79a22e3a"},
       "parts": [
         {"t":5.1,"den":108.64,"ten":"Phần 1 · Chào bạn · Đề PE3 SP26 · Mười câu, luật nộp bài như cũ"},
         {"t":108.64,"den":192.32,"ten":"Phần 1 · Câu 1 — ERD có lớp con và thuộc tính đa trị · Câu 2 và câu 3"},
@@ -6305,7 +6305,7 @@
         {"t":1737.35,"vi":"Phần tiếp theo của loạt này là chữa trọn các đề trắc nghiệm FE."}
       ]
     },
-    "dbi202-phan-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-07-phan-ra-khong-mat-mat-bao-toan-phu-thuoc-881c4004.mp4","durationSec":465.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-phan-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-07-phan-ra-khong-mat-mat-bao-toan-phu-thuoc-881c4004.mp4","durationSec":465.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c6e2c91a235e9582","etag":"48077419b038c044a8f63581881d4ed4","kichThuoc":32869251,"giay":471,"goc":1795948617178,"noiDung":"2b09ad811f5f86d2"},
       "parts": [
         {"t":0,"den":116.74,"ten":"Chào bạn · DBI202 Bài 4.3 · Xé tờ giấy rồi dán lại"},
         {"t":116.74,"den":208.22,"ten":"Phép kiểm: phần chung phải là khoá · Bảng chase"},
@@ -6359,7 +6359,7 @@
         {"t":457.55,"vi":"Giờ bạn tự chạy chase cho hai cách tách trong bài ra giấy, rồi so với màn hình nhé."}
       ]
     },
-    "dbi202-plsql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-02-slide-chapter-8-procedure-function-tron-00c91685.mp4","durationSec":1184.53,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-plsql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-02-slide-chapter-8-procedure-function-tron-00c91685.mp4","durationSec":1184.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a7ac54891764324","etag":"facef2bf25ac860203aee39e4928663f","kichThuoc":126970928,"giay":1185,"goc":1796103963733,"tron":true,"noiDung":"a8a5f1de9097acba"},
       "parts": [
         {"t":5.1,"den":134.73,"ten":"Phần 1 · Chào bạn · DBI202 Bài 7.B · Nhà hàng ba tầng và nút bấm"},
         {"t":134.73,"den":253.62,"ten":"Phần 1 · Slide 21: sơ đồ ba tầng · Slide 22: tầng web"},
@@ -6538,7 +6538,7 @@
         {"t":1168.42,"vi":"Giờ bạn kéo xuống dưới video, tự viết hàm inline trả nhân viên theo phòng, rồi JOIN nó với bảng phân công như trong bài nhé."}
       ]
     },
-    "dbi202-proc-function": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-05-procedure-function-cau-8-pe-e80c41d5.mp4","durationSec":424.68,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-proc-function": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-05-procedure-function-cau-8-pe-e80c41d5.mp4","durationSec":424.68,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3cbacb87074c749d","etag":"6e6ff7d0ef18bf64aeb74d18d154759d","kichThuoc":32354520,"giay":430,"goc":1796068590281,"noiDung":"93447042234d334c"},
       "parts": [
         {"t":0,"den":103.78,"ten":"Chào bạn · DBI202 Bài 7.3 · Chạy ngay tại chỗ dữ liệu nằm"},
         {"t":103.78,"den":195.78,"ten":"Gọi thủ tục, ba tình huống · Khuôn câu 8 đề PE"},
@@ -6585,7 +6585,7 @@
         {"t":412.41,"vi":"Giờ bạn tự thử: viết một thủ tục đếm có OUTPUT, rồi gọi nó hai lần, một lần quên chữ OUTPUT, để tự thấy cái NULL đó nhé."}
       ]
     },
-    "dbi202-rang-buoc-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-08-khoa-va-toan-ven-tham-chieu-c124a5ad.mp4","durationSec":555.41,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-rang-buoc-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-08-khoa-va-toan-ven-tham-chieu-c124a5ad.mp4","durationSec":555.41,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"db6ecc93c5dd501b","etag":"6e520b3e84220e63ebb4c2f301e1b4a3","kichThuoc":43467967,"giay":561,"goc":1796063318218,"noiDung":"b8649386c21b5ef3"},
       "parts": [
         {"t":0,"den":125.27,"ten":"Chào bạn · DBI202 Bài 2.4"},
         {"t":125.27,"den":251.26,"ten":"Siêu khoá, khoá dự tuyển, khoá chính"},
@@ -6650,7 +6650,7 @@
         {"t":545.16,"vi":"Giờ bạn tự chạy hai câu phá khoá ngoại trên máy mình, đọc to từng phần của lỗi năm trăm bốn mươi bảy, rồi sang bài thực hành nhé."}
       ]
     },
-    "dbi202-rang-buoc-sql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-05-rang-buoc-va-alter-tren-bang-co-du-lieu-b71c8a22.mp4","durationSec":502.39,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-rang-buoc-sql": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-05-rang-buoc-va-alter-tren-bang-co-du-lieu-b71c8a22.mp4","durationSec":502.39,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"6414061144ce0549","etag":"68423544bc42bf6396667dec63f099a8","kichThuoc":44230091,"giay":508,"goc":1796068549342,"noiDung":"d16e217dc12b090e"},
       "parts": [
         {"t":0,"den":122.4,"ten":"Chào bạn · DBI202 Bài 5.3 · Năm người gác cổng"},
         {"t":122.4,"den":220.62,"ten":"Chạy thật: phá từng người gác · Đặt tên để lỗi đọc được"},
@@ -6704,7 +6704,7 @@
         {"t":494.49,"vi":"Bài tiếp theo là phần thực hành: bảy bài đúng dạng câu một và hai của đề PE."}
       ]
     },
-    "dbi202-select-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-01-slide-chapter-6-dml-select-tron-cbc936fc.mp4","durationSec":1139.63,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-select-join": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-01-slide-chapter-6-dml-select-tron-cbc936fc.mp4","durationSec":1139.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bb3c8063c4ed03df","etag":"f3d2ea00ce34dd0b5e709b45bab79fd8","kichThuoc":131386649,"giay":1140,"goc":1796101157248,"tron":true,"noiDung":"6338f74c053152bb"},
       "parts": [
         {"t":5.1,"den":89.98,"ten":"Phần 1 · Chào bạn · DBI202 Bài 6.A · Thứ tự viết khác thứ tự chạy"},
         {"t":89.98,"den":213.28,"ten":"Phần 1 · Slide 22: INSERT ba dạng · Slide 23: UPDATE"},
@@ -6882,7 +6882,7 @@
         {"t":1122.55,"vi":"Giờ bạn kéo xuống dưới video, viết lại ví dụ bảy bằng JOIN kèm ON, thử bỏ điều kiện nối xem ra bao nhiêu dòng, rồi hẵng sang bài 6.B nhé."}
       ]
     },
-    "dbi202-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-01-slide-cs1-1-lich-su-tron-2aa2249a.mp4","durationSec":1128.94,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-01-slide-cs1-1-lich-su-tron-2aa2249a.mp4","durationSec":1128.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"468ea15403198411","etag":"258bd27bdc38927372386c78047df4c2","kichThuoc":119651110,"giay":1129,"goc":1796106625523,"tron":true,"noiDung":"51e214170ea00d5a"},
       "parts": [
         {"t":5.1,"den":92.66,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.1"},
         {"t":92.66,"den":254.64,"ten":"Phần 1 · Slide 2: trước 1970 — dữ liệu nằm trong file"},
@@ -7023,7 +7023,7 @@
         {"t":1114.84,"vi":"Giờ bạn thử vẽ lại cây gia phả này ra giấy, không nhìn màn hình, ghi kèm năm của từng nhánh nhé."}
       ]
     },
-    "dbi202-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-01-slide-cs1-2-he-sinh-thai-tron-77cc5955.mp4","durationSec":1324.2,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-01-slide-cs1-2-he-sinh-thai-tron-77cc5955.mp4","durationSec":1324.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2033d04706c3684e","etag":"60783eaeefc373706e918bea122dcaf9","kichThuoc":129794818,"giay":1324,"goc":1796106982911,"tron":true,"noiDung":"d6563b9dd0f812dd"},
       "parts": [
         {"t":5.1,"den":106.72,"ten":"Phần 1 · Chào bạn · CS.1 phần 2 · Slide 14: một ngôn ngữ, nhiều chuẩn"},
         {"t":106.72,"den":195.71,"ten":"Phần 1 · 🐘 Chuẩn và hai hệ của môn"},
@@ -7199,7 +7199,7 @@
         {"t":1304.95,"vi":"Giờ bạn mở SSMS và psql, tự chạy hai câu hỏi phiên bản, rồi thử TOP với LIMIT trên một cột có NULL, để tận mắt thấy cái bẫy đó nhé."}
       ]
     },
-    "dbi202-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-02-slide-cs2-1-ben-trong-tron-abd22b7a.mp4","durationSec":2067.11,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-02-slide-cs2-1-ben-trong-tron-abd22b7a.mp4","durationSec":2067.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6fd763fc376cc17a","etag":"bb91fec01002cf8b0cc084d5d7c69d42","kichThuoc":211040374,"giay":2067,"goc":1796107418580,"tron":true,"noiDung":"e7528593909299da"},
       "parts": [
         {"t":5.1,"den":128.46,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.2 · Slide 1: mở hộp đen DBMS"},
         {"t":128.46,"den":306.18,"ten":"Phần 1 · Slide 2: vì sao phải mở hộp đen · Slide 3: kiến trúc hai nửa"},
@@ -7480,7 +7480,7 @@
         {"t":2050.43,"vi":"Giờ bạn đo một bảng thật của mình trên hai hệ, rồi thử đảo thứ tự cột bigint và smallint trên PostgreSQL xem tiết kiệm được bao nhiêu trang nhé."}
       ]
     },
-    "dbi202-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-02-slide-cs2-2-ben-trong-e-tron-3d773a43.mp4","durationSec":1488.49,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-02-slide-cs2-2-ben-trong-e-tron-3d773a43.mp4","durationSec":1488.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1557fdc02ad8a921","etag":"ca30a5ac5ce45d218142ca73ae3713a0","kichThuoc":149168105,"giay":1488,"goc":1796108121313,"tron":true,"noiDung":"5361b377e16f9da3"},
       "parts": [
         {"t":5.1,"den":120.14,"ten":"Phần 1 · Chào bạn · CS.2 phần 2"},
         {"t":120.14,"den":245.91,"ten":"Phần 1 · Slide 16: SQL Server — SET STATISTICS IO ON"},
@@ -7682,7 +7682,7 @@
         {"t":1472.57,"vi":"Giờ bạn mở trang bài tập CS.2, viết dự đoán ra giấy cho bài một: một trang chứa bao nhiêu dòng, rồi hẵng xem lời giải nhé."}
       ]
     },
-    "dbi202-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-03-slide-cs3-1-chi-muc-tron-4f6530d8.mp4","durationSec":1707.54,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-03-slide-cs3-1-chi-muc-tron-4f6530d8.mp4","durationSec":1707.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c700bc437228e5b","etag":"f8c19ce9973270b56ed43768b4295222","kichThuoc":164669238,"giay":1708,"goc":1796109169264,"tron":true,"noiDung":"519ff4ef0ada8d1b"},
       "parts": [
         {"t":5.1,"den":116.51,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.3"},
         {"t":116.51,"den":220.29,"ten":"Phần 1 · Slide 2: vì sao quét cả bảng chậm"},
@@ -7904,7 +7904,7 @@
         {"t":1692.19,"vi":"Giờ bạn tự tìm điểm bùng phát trên bảng thử của mình: tăng dần khoảng ngày, xem kế hoạch đổi từ seek sang scan ở đâu nhé."}
       ]
     },
-    "dbi202-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-03-slide-cs3-2-chi-muc-e-tron-daa1151b.mp4","durationSec":2410.35,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-03-slide-cs3-2-chi-muc-e-tron-daa1151b.mp4","durationSec":2410.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c42317d47fbe7d4e","etag":"e2ca81478047989eb09a32d59d60f7c8","kichThuoc":264650979,"giay":2410,"goc":1796110191883,"tron":true,"noiDung":"6bc2763520975d7f"},
       "parts": [
         {"t":5.1,"den":158.42,"ten":"Phần 1 · Chào bạn · CS.3 phần 2"},
         {"t":158.42,"den":269.36,"ten":"Phần 1 · Slide 14: thứ tự cột — so bằng trước, so khoảng sau"},
@@ -8232,7 +8232,7 @@
         {"t":2395.28,"vi":"Giờ bạn lấy truy vấn chậm nhất của đồ án, chạy đủ sáu bước trên cả hai hệ, và ghi lại con số trước sau nhé."}
       ]
     },
-    "dbi202-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-04-slide-cs4-1-dong-thoi-tron-d81849b6.mp4","durationSec":1954.37,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-04-slide-cs4-1-dong-thoi-tron-d81849b6.mp4","durationSec":1954.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7541709abf4ad5b5","etag":"ee3a934419e544d043efef8440b53bb0","kichThuoc":195046579,"giay":1954,"goc":1797105640384,"tron":true,"noiDung":"cdaaee6b81cdff42"},
       "parts": [
         {"t":5.1,"den":95.38,"ten":"Phần 1 · Chào bạn · mở deck CS4 · Slide 1: đồng thời là gì"},
         {"t":95.38,"den":250.44,"ten":"Phần 1 · Slide 2: Chương 7 dạy gì — deck này đi sâu gì"},
@@ -8505,7 +8505,7 @@
         {"t":1938.34,"vi":"Giờ bạn mở ba cửa sổ: UPDATE một dòng mà không commit, rồi soi khoá bằng sys.dm_tran_locks hoặc pg_locks nhé."}
       ]
     },
-    "dbi202-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-04-slide-cs4-2-dong-thoi-e-tron-0bb6d862.mp4","durationSec":1527.64,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-04-slide-cs4-2-dong-thoi-e-tron-0bb6d862.mp4","durationSec":1527.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f29b1e933bbfe740","etag":"9360df40708f4635522f194926e893a7","kichThuoc":167922655,"giay":1528,"goc":1796111763196,"tron":true,"noiDung":"401739998de459e7"},
       "parts": [
         {"t":5.1,"den":135.13,"ten":"Phần 1 · Chào bạn · phần 2: nhiều phiên bản"},
         {"t":135.13,"den":221.2,"ten":"Phần 1 · Slide 14: mặt trái MVCC — VACUUM và giao dịch ngồi lì"},
@@ -8713,7 +8713,7 @@
         {"t":1514.79,"vi":"Giờ bạn mở hai cửa sổ, và dự đoán trước kết quả từng bài trước khi chạy nhé."}
       ]
     },
-    "dbi202-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-05-slide-cs5-1-sql-nang-cao-tron-07a96987.mp4","durationSec":1511.77,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-05-slide-cs5-1-sql-nang-cao-tron-07a96987.mp4","durationSec":1511.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d6f78eca5f83c67","etag":"e2b6a98161304f2cf6abbd4e60f6476c","kichThuoc":185815053,"giay":1512,"goc":1796113129080,"tron":true,"noiDung":"7ec45fb5da4e17d2"},
       "parts": [
         {"t":5.1,"den":155.19,"ten":"Phần 1 · Chào bạn · mở deck CS5 · Slide 1: SQL nâng cao"},
         {"t":155.19,"den":232.18,"ten":"Phần 1 · Slide 3: GROUP BY gộp dòng — OVER giữ dòng"},
@@ -8910,7 +8910,7 @@
         {"t":1498.3,"vi":"Giờ bạn thử đếm tất cả cấp dưới của từng quản lý trong FUHCompany bằng CTE đệ quy nhé."}
       ]
     },
-    "dbi202-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-05-slide-cs5-2-sql-nang-cao-d-tron-625c3618.mp4","durationSec":1960.68,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-05-slide-cs5-2-sql-nang-cao-d-tron-625c3618.mp4","durationSec":1960.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"77813378b36ac0da","etag":"a273c702d34a1ed2e6b661498f962b5a","kichThuoc":225739178,"giay":1961,"goc":1796113913744,"tron":true,"noiDung":"ea00f08b364e9a76"},
       "parts": [
         {"t":5.1,"den":103.44,"ten":"Phần 1 · Chào bạn · mở phần 2 · Slide 13: top-N mỗi nhóm — 3 cách"},
         {"t":103.44,"den":230.1,"ten":"Phần 1 · Slide 13: 🐘 LATERAL · Slide 14: khi có đồng hạng"},
@@ -9169,7 +9169,7 @@
         {"t":1948.09,"vi":"Giờ bạn ôn lại chuỗi bảy bước của deck, rồi mở bài tập ra làm thử nhé."}
       ]
     },
-    "dbi202-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-06-slide-cs6-1-thiet-ke-tron-41bf3d74.mp4","durationSec":1949.85,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-06-slide-cs6-1-thiet-ke-tron-41bf3d74.mp4","durationSec":1949.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25ed8d4787aa1211","etag":"0f9d892fec8ea7ea57cade1c195ba5d3","kichThuoc":233450850,"giay":1950,"goc":1796114956039,"tron":true,"noiDung":"ee8acfed3a3dd9a9"},
       "parts": [
         {"t":5.1,"den":112.97,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.6"},
         {"t":112.97,"den":218.2,"ten":"Phần 1 · Slide 2: bốn tầng thiết kế"},
@@ -9451,7 +9451,7 @@
         {"t":1940.79,"vi":"Sửa ngay khi còn rẻ nhé."}
       ]
     },
-    "dbi202-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-06-slide-cs6-2-thiet-ke-tron-fc5b36a0.mp4","durationSec":2216.43,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-06-slide-cs6-2-thiet-ke-tron-fc5b36a0.mp4","durationSec":2216.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"35b006ebd4e577a6","etag":"4e9a83b589bb36cfb2e19dda44904695","kichThuoc":259050511,"giay":2216,"goc":1796115661691,"tron":true,"noiDung":"1b12670a6872960b"},
       "parts": [
         {"t":5.1,"den":119.39,"ten":"Phần 1 · Chào bạn · CS.6 phần 2 · Slide 13: created_at và updated_at"},
         {"t":119.39,"den":245.05,"ten":"Phần 1 · 🐘 PostgreSQL: hàm trigger BEFORE UPDATE"},
@@ -9755,7 +9755,7 @@
         {"t":2199.4,"vi":"Giờ bạn vẽ ERD đồ án của mình, đi từ bảng trung tâm ra ngoài, nói một câu vì cho mỗi đường nối, rồi soát đủ mười câu checklist nhé."}
       ]
     },
-    "dbi202-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-07-slide-cs7-1-bao-mat-van-hanh-tron-7150b00c.mp4","durationSec":1431.17,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-07-slide-cs7-1-bao-mat-van-hanh-tron-7150b00c.mp4","durationSec":1431.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"88eedaf627424891","etag":"afa0b630386401191ee2d4ce669d3cdb","kichThuoc":153053474,"giay":1431,"goc":1796117319061,"tron":true,"noiDung":"845c66651e2fa1e6"},
       "parts": [
         {"t":5.1,"den":83.38,"ten":"Phần 1 · Chào bạn · mở deck CS7 · Slide 1: Bảo mật và vận hành CSDL"},
         {"t":83.38,"den":219.75,"ten":"Phần 1 · Slide 2: vì sao chương này quan trọng"},
@@ -9962,7 +9962,7 @@
         {"t":1415.29,"vi":"Giờ bạn thử tạo một tài khoản riêng cho ứng dụng đồ án, chỉ cấp những bảng nó dùng, rồi đổi chuỗi kết nối sang tài khoản đó nhé."}
       ]
     },
-    "dbi202-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-07-slide-cs7-2-bao-mat-van-hanh-tron-feebdf1b.mp4","durationSec":1849.39,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-07-slide-cs7-2-bao-mat-van-hanh-tron-feebdf1b.mp4","durationSec":1849.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"173e41c175a1f3bf","etag":"4b3dacf83818bc0a4f50fd3036305dda","kichThuoc":203082754,"giay":1849,"goc":1796117796508,"tron":true,"noiDung":"5bc3015702aa637a"},
       "parts": [
         {"t":5.1,"den":107.41,"ten":"Phần 1 · Chào bạn · mở phần 2"},
         {"t":107.41,"den":240.87,"ten":"Phần 1 · Slide 14: hai điều nên biết thêm — chạy thật"},
@@ -10231,7 +10231,7 @@
         {"t":1836.09,"vi":"Giờ bạn chạy năm câu checklist trên đồ án của mình, và ghi lại câu nào chưa đạt nhé."}
       ]
     },
-    "dbi202-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-08-slide-cs8-1-phong-van-tron-520e2c2d.mp4","durationSec":2438.91,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-08-slide-cs8-1-phong-van-tron-520e2c2d.mp4","durationSec":2438.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f8741a62387ad03a","etag":"d671a82e357731ca16967d90d3a29ae4","kichThuoc":273367153,"giay":2439,"goc":1796118805424,"tron":true,"noiDung":"f21151ee0064df9a"},
       "parts": [
         {"t":5.1,"den":89.95,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu CS.8 · Slide 1: deck ôn tổng cả môn"},
         {"t":89.95,"den":233.1,"ten":"Phần 1 · Slide 2: bốn loại câu hỏi · Slide 3: khung trả lời 3 bước"},
@@ -10548,7 +10548,7 @@
         {"t":2422.08,"vi":"Bài sau chuyển sang ba mươi ba bài SQL kinh điển và câu hỏi thiết kế, bạn mở bài web và tự nói to câu bốn mươi tám đến sáu mươi sáu trước nhé."}
       ]
     },
-    "dbi202-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-08-slide-cs8-2-sql-truc-tiep-tron-bc1dd4f1.mp4","durationSec":1321.09,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/09-chuyen-sau-ngoai-giao-trinh/09-08-slide-cs8-2-sql-truc-tiep-tron-bc1dd4f1.mp4","durationSec":1321.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9a51865707ebefa9","etag":"f34c751a931650134543938803be2bd3","kichThuoc":143882323,"giay":1321,"goc":1796120140003,"tron":true,"noiDung":"90adf1ac37702bc6"},
       "parts": [
         {"t":5.1,"den":97.19,"ten":"Phần 1 · Chào bạn · CS.8 phần 2 · Slide 13: 33 bài, 9 khuôn mẫu"},
         {"t":97.19,"den":255.8,"ten":"Phần 1 · Slide 14: lương cao thứ N và bẫy đồng hạng (chạy thật)"},
@@ -10721,7 +10721,7 @@
         {"t":1305.3,"vi":"Giờ bạn bấm giờ mười lăm phút, tự thiết kế Grab mini trên giấy theo sáu bước, rồi so với gợi ý trong bài tập Chuyên sâu tám nhé."}
       ]
     },
-    "dbi202-slide-dbi1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4","durationSec":414.45,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-slide-dbi1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/00-gioi-thieu-huong-dan-hoc/00-04-slide-gioi-thieu-mon-hoc-f5f4122a.mp4","durationSec":414.45,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da39d00686b77503","etag":"eda957ba58b7c8eef20529f8f7a40521","kichThuoc":43553310,"giay":420,"goc":1796055623878,"noiDung":"a7ae89bf1364ed01"},
       "parts": [
         {"t":0,"den":84.72,"ten":"Chào bạn · DBI202 Bài 0.A · Slide 1: tên môn và bản đồ môn"},
         {"t":84.72,"den":210.02,"ten":"Slide 2: bảy mục tiêu, bảy chuẩn đầu ra"},
@@ -10766,7 +10766,7 @@
         {"t":403.04,"vi":"Giờ bạn kéo xuống dưới video, chụp lại bảng đối chiếu chương của trường với chương trên web, giữ nó cả học kỳ, rồi hẵng sang Chương 1 nhé."}
       ]
     },
-    "dbi202-slide-dbi2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-01-slide-chapter-1-the-gioi-csdl-tron-131e4016.mp4","durationSec":1215.38,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/01-csdl-va-dbms/01-01-slide-chapter-1-the-gioi-csdl-tron-131e4016.mp4","durationSec":1215.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f45aa26ffc0ee8fc","etag":"86b87393a547ad8944112929aed0f760","kichThuoc":146735587,"giay":1215,"goc":1796091384025,"tron":true,"noiDung":"693b8ef3d4d482c3"},
       "parts": [
         {"t":5.1,"den":85.84,"ten":"Phần 1 · Chào bạn · DBI202 Bài 1.A"},
         {"t":85.84,"den":206.14,"ten":"Phần 1 · Slide 4: dữ liệu khác thông tin"},
@@ -10922,7 +10922,7 @@
         {"t":1199.73,"vi":"Giờ bạn làm bài quiz Chương 1 ngay dưới video, rồi chạy thử lệnh SHOWPLAN và EXPLAIN trên máy mình trước khi sang bài tiếp nhé."}
       ]
     },
-    "dbi202-slide-dbi3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-01-slide-chapter-2-mo-hinh-quan-he-59b73128.mp4","durationSec":678.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-slide-dbi3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-01-slide-chapter-2-mo-hinh-quan-he-59b73128.mp4","durationSec":678.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fa7f2d4277ec8509","etag":"abbe0fb78867bf86046949b7b08d3e46","kichThuoc":75708516,"giay":684,"goc":1795960001120,"noiDung":"8cdadea0b1f965e3"},
       "parts": [
         {"t":0,"den":124.14,"ten":"Chào bạn · DBI202 Bài 2.A · Cái bảng bạn đã quen"},
         {"t":124.14,"den":244.24,"ten":"Slide 4: mô hình dữ liệu có ba phần"},
@@ -10989,7 +10989,7 @@
         {"t":664.64,"vi":"Giờ bạn kéo xuống dưới video, chạy lại bảng Student và ba bảng câu lạc bộ thuyền, thử cả hai lỗi 2627 và 547, rồi hẵng sang phần sau nhé."}
       ]
     },
-    "dbi202-slide-dbi3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-02-slide-chapter-2-dai-so-tron-828fb348.mp4","durationSec":1099.24,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-02-slide-chapter-2-dai-so-tron-828fb348.mp4","durationSec":1099.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"50a4e2bdb0a1c174","etag":"7fb1aa86bfbf2f3a7a066d0e38e6abde","kichThuoc":115509889,"giay":1099,"goc":1796092282000,"tron":true,"noiDung":"3b15f7ca99c90e66"},
       "parts": [
         {"t":5.1,"den":148.52,"ten":"Phần 1 · Chào bạn · Bài 2.B phần 1 · Mỗi phép là một cái máy"},
         {"t":148.52,"den":269.95,"ten":"Phần 1 · Slide 13–14: ví dụ hợp, giao, hiệu"},
@@ -11143,7 +11143,7 @@
         {"t":1079.74,"vi":"Giờ bạn kéo xuống dưới video, tự giải cả năm câu PC, Laptop, Printer, vẽ cây trước rồi mới viết SQL, đối chiếu đáp số rồi hẵng sang bài tiếp nhé."}
       ]
     },
-    "dbi202-slide-dbi4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-01-slide-chapter-3-phu-thuoc-ham-bao-dong-tron-c07cc037.mp4","durationSec":1251.8,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-01-slide-chapter-3-phu-thuoc-ham-bao-dong-tron-c07cc037.mp4","durationSec":1251.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7ca0503f5b383dae","etag":"29b34cc9d5a15bd2d82e30f0970233cc","kichThuoc":134419881,"giay":1252,"goc":1796098164998,"tron":true,"noiDung":"5d3fba37d2465e45"},
       "parts": [
         {"t":5.1,"den":114.88,"ten":"Phần 1 · Chào bạn · DBI202 Bài 4.A · Biết mã sinh viên là biết họ tên"},
         {"t":114.88,"den":233.54,"ten":"Phần 1 · Slide 4: định nghĩa phụ thuộc hàm"},
@@ -11341,7 +11341,7 @@
         {"t":1235.87,"vi":"Giờ bạn kéo xuống dưới video, tự làm lại slide mười một và slide mười chín trên giấy, rồi luyện tìm khoá ở bài 4.2 nhé."}
       ]
     },
-    "dbi202-slide-dbi4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-02-slide-chapter-3-bat-thuong-phan-ra-tron-11d7a590.mp4","durationSec":1120.98,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-02-slide-chapter-3-bat-thuong-phan-ra-tron-11d7a590.mp4","durationSec":1120.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3000e739dea20b1b","etag":"51ddf9913e5da3e49dbabd1bb1bd64fa","kichThuoc":139399393,"giay":1121,"goc":1796098682008,"tron":true,"noiDung":"503729b5519fa282"},
       "parts": [
         {"t":5.1,"den":137.91,"ten":"Phần 1 · Chào bạn · DBI202 Bài 4.B"},
         {"t":137.91,"den":228.23,"ten":"Phần 1 · Slide 22: định nghĩa phân rã"},
@@ -11516,7 +11516,7 @@
         {"t":1104.96,"vi":"Giờ bạn kéo xuống dưới video, tự tách bảng hoá đơn phẳng của dự án nhà trọ ra giấy, rồi chạy script để so với đáp án nhé."}
       ]
     },
-    "dbi202-slide-dbi4-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-03-slide-chapter-3-dua-ve-2nf-3nf-tron-69580583.mp4","durationSec":1063.57,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi4-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-03-slide-chapter-3-dua-ve-2nf-3nf-tron-69580583.mp4","durationSec":1063.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7c10443ec4b8c2e5","etag":"66c17451e3420fb9d8fbefe8c025efe1","kichThuoc":128989961,"giay":1064,"goc":1796099209865,"tron":true,"noiDung":"e9244dd23e9339d5"},
       "parts": [
         {"t":5.1,"den":83.32,"ten":"Phần 1 · Chào bạn · DBI202 Bài 4.C"},
         {"t":83.32,"den":195.2,"ten":"Phần 1 · Slide 39: bước một, bảng STUDENT"},
@@ -11669,7 +11669,7 @@
         {"t":1048.46,"vi":"Giờ bạn kéo xuống dưới video, chạy lại câu sơn nhà Bob để thấy bất thường tận mắt, rồi hẵng sang bài 4.D nhé."}
       ]
     },
-    "dbi202-slide-dbi4-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-04-slide-chapter-3-3nf-bcnf-phan-ra-tron-0cb5ef96.mp4","durationSec":1060.84,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi4-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/04-phu-thuoc-ham-chuan-hoa/04-04-slide-chapter-3-3nf-bcnf-phan-ra-tron-0cb5ef96.mp4","durationSec":1060.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d4f39a6dd6abd06","etag":"1149d4dff868bdb33f90ee6f46968db1","kichThuoc":108559675,"giay":1061,"goc":1796099569416,"tron":true,"noiDung":"0d70a126d28bbc7d"},
       "parts": [
         {"t":5.1,"den":116.06,"ten":"Phần 1 · Chào bạn · DBI202 Bài 4.D · Slide 59: cắt HouseColor ra"},
         {"t":116.06,"den":236.38,"ten":"Phần 1 · Slide 61: sơn lại nhà chỉ một dòng"},
@@ -11813,7 +11813,7 @@
         {"t":1043.96,"vi":"Giờ bạn kéo xuống dưới video, tự phân rã bảng sinh viên bằng cả hai thuật toán trên giấy, rồi sang các bài 4.2 đến 4.5 để luyện thêm nhé."}
       ]
     },
-    "dbi202-slide-dbi5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-01-slide-chapter-4-mo-hinh-er-tron-725b54e4.mp4","durationSec":1066.94,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-01-slide-chapter-4-mo-hinh-er-tron-725b54e4.mp4","durationSec":1066.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83bdfc75f80b4e96","etag":"47a505c8e68d00bd208aa5f1f28cd010","kichThuoc":120953519,"giay":1067,"goc":1796093497151,"tron":true,"noiDung":"6d796242a340106d"},
       "parts": [
         {"t":5.1,"den":83.9,"ten":"Phần 1 · Chào bạn · DBI202 Bài 3.A"},
         {"t":83.9,"den":170.89,"ten":"Phần 1 · Slide 1–3: tên chương, mục tiêu, mục lục"},
@@ -11974,7 +11974,7 @@
         {"t":1051.89,"vi":"Giờ bạn kéo xuống dưới video, che lời giải, tự vẽ lại ERD công ty rồi chạy năm câu CREATE TABLE nhé."}
       ]
     },
-    "dbi202-slide-dbi5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-02-slide-chapter-4-er-sang-quan-he-tron-f1f0cc58.mp4","durationSec":1138.58,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-02-slide-chapter-4-er-sang-quan-he-tron-f1f0cc58.mp4","durationSec":1138.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ed9092c94ce40a37","etag":"16faddd9bd4d98f67792b36e0a103b1c","kichThuoc":134655369,"giay":1139,"goc":1796093922825,"tron":true,"noiDung":"caa20141761be03a"},
       "parts": [
         {"t":5.1,"den":120.35,"ten":"Phần 1 · Chào bạn · DBI202 Bài 3.B"},
         {"t":120.35,"den":227.14,"ten":"Phần 1 · Chạy thật và hai câu thầy hay hỏi"},
@@ -12153,7 +12153,7 @@
         {"t":1121.11,"vi":"Giờ bạn kéo xuống dưới video, tự chuyển ERD công ty của bài 3.A thành năm câu CREATE TABLE, chạy thật, rồi hẵng sang bài 3.C nhé."}
       ]
     },
-    "dbi202-slide-dbi5-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-03-slide-chapter-4-lop-con-va-uml-tron-e4148d97.mp4","durationSec":1196.01,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi5-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-03-slide-chapter-4-lop-con-va-uml-tron-e4148d97.mp4","durationSec":1196.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d3a0908e3324b281","etag":"ee48c7776b0c3712344af0bcd6d1d40b","kichThuoc":136000535,"giay":1196,"goc":1796094784731,"tron":true,"noiDung":"c6072a181cef6863"},
       "parts": [
         {"t":5.1,"den":85.58,"ten":"Phần 1 · Chào bạn · DBI202 Bài 3.C · Ba cách cất một kho phim"},
         {"t":85.58,"den":182,"ten":"Phần 1 · Slide 33–34: cây lớp con cần chuyển"},
@@ -12335,7 +12335,7 @@
         {"t":1179.1,"vi":"Giờ bạn kéo xuống dưới video, chạy lại bảng Presidents và Movies, thử thêm một chủ tịch thứ hai cho Disney để xem UNIQUE làm gì nhé."}
       ]
     },
-    "dbi202-slide-dbi6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-03-slide-chapter-5-dai-so-tren-tui-b13b0a57.mp4","durationSec":676.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-slide-dbi6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-03-slide-chapter-5-dai-so-tren-tui-b13b0a57.mp4","durationSec":676.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ae6fe5d52a1f19b4","etag":"9ac281b3212ff860fda10b3ce56dce7d","kichThuoc":71207835,"giay":681,"goc":1795960426380,"noiDung":"90354be624254d5b"},
       "parts": [
         {"t":0,"den":121.23,"ten":"Chào bạn · DBI202 Bài 2.C · Tập và túi: menu và hoá đơn"},
         {"t":121.23,"den":214.51,"ten":"Slide 4: một bộ xuất hiện ba lần"},
@@ -12412,7 +12412,7 @@
         {"t":663.64,"vi":"Giờ bạn kéo xuống dưới video, tự lập bảng đếm cho hai túi R và S rồi chạy lại các câu UNION ALL, ROW_NUMBER, trước khi sang bài 2.D nhé."}
       ]
     },
-    "dbi202-slide-dbi6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-04-slide-chapter-5-phep-mo-rong-tron-67f742bc.mp4","durationSec":1105.11,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/02-mo-hinh-quan-he-dai-so/02-04-slide-chapter-5-phep-mo-rong-tron-67f742bc.mp4","durationSec":1105.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7684ad498b0bcdf9","etag":"e380c7f12bdda50dbbc16ed160782f26","kichThuoc":123780534,"giay":1105,"goc":1796092758429,"tron":true,"noiDung":"5474a293c5a5cf9e"},
       "parts": [
         {"t":5.1,"den":110.37,"ten":"Phần 1 · Chào bạn · Bài 2.D phần 1"},
         {"t":110.37,"den":218.38,"ten":"Phần 1 · Slide 17: loại trùng δ = DISTINCT · Slide 18: năm phép gộp"},
@@ -12577,7 +12577,7 @@
         {"t":1087.84,"vi":"Giờ bạn kéo xuống dưới video, làm bài thực hành 2.5, luyện mọi phép trên một cơ sở dữ liệu trường học nhỏ, kiểm từng đáp án bằng SQL nhé."}
       ]
     },
-    "dbi202-slide-dbi7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-01-slide-chapter-6-rang-buoc-so-sanh-chuoi-tron-ce3d2465.mp4","durationSec":1150.4,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-01-slide-chapter-6-rang-buoc-so-sanh-chuoi-tron-ce3d2465.mp4","durationSec":1150.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0f3efa35a1e1b0d8","etag":"c63562e7a27b9f7166cd03ed24af63ab","kichThuoc":126263308,"giay":1150,"goc":1796100247419,"tron":true,"noiDung":"a2b472f1bf859fd8"},
       "parts": [
         {"t":5.1,"den":143.86,"ten":"Phần 1 · Chào bạn · DBI202 Bài 5.A · Bốn trạm gác ở cổng dữ liệu"},
         {"t":143.86,"den":227.96,"ten":"Phần 1 · Slide 4: từ thiết kế trên giấy tới DBMS"},
@@ -12757,7 +12757,7 @@
         {"t":1137.31,"vi":"Giờ bạn tự viết mẫu LIKE cho email và số điện thoại, rồi chạy thử trên máy nhé."}
       ]
     },
-    "dbi202-slide-dbi7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-02-slide-chapter-6-create-alter-drop-fuhcompany-229b91ef.mp4","durationSec":697.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-slide-dbi7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-02-slide-chapter-6-create-alter-drop-fuhcompany-229b91ef.mp4","durationSec":697.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ebbe4c76ff70613","etag":"a2455dc1439ba7df5bd7e128dab2cbd4","kichThuoc":77289523,"giay":703,"goc":1796069371312,"noiDung":"e8b030006afc4f03"},
       "parts": [
         {"t":0,"den":112.96,"ten":"Chào bạn · DBI202 Bài 5.B · Bản vẽ, xây, sửa, phá"},
         {"t":112.96,"den":274.65,"ten":"Slide 16: CREATE và hai chỗ viết ràng buộc"},
@@ -12833,7 +12833,7 @@
         {"t":687.78,"vi":"Giờ bạn tự gõ lại script FUHCompany đủ bảy bảng, đặt tên mọi ràng buộc theo quy ước, rồi thử xoá đúng thứ tự nhé."}
       ]
     },
-    "dbi202-slide-dbi7-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-01-slide-chapter-6-dml-select-tron-cbc936fc.mp4","durationSec":1139.63,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi7-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-01-slide-chapter-6-dml-select-tron-cbc936fc.mp4","durationSec":1139.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bb3c8063c4ed03df","etag":"f3d2ea00ce34dd0b5e709b45bab79fd8","kichThuoc":131386649,"giay":1140,"goc":1796101157248,"tron":true,"noiDung":"6338f74c053152bb"},
       "parts": [
         {"t":5.1,"den":89.98,"ten":"Phần 1 · Chào bạn · DBI202 Bài 6.A · Thứ tự viết khác thứ tự chạy"},
         {"t":89.98,"den":213.28,"ten":"Phần 1 · Slide 22: INSERT ba dạng · Slide 23: UPDATE"},
@@ -13011,7 +13011,7 @@
         {"t":1122.55,"vi":"Giờ bạn kéo xuống dưới video, viết lại ví dụ bảy bằng JOIN kèm ON, thử bỏ điều kiện nối xem ra bao nhiêu dòng, rồi hẵng sang bài 6.B nhé."}
       ]
     },
-    "dbi202-slide-dbi7-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-02-slide-chapter-6-tu-noi-tap-hop-tron-f905749c.mp4","durationSec":1115.35,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi7-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-02-slide-chapter-6-tu-noi-tap-hop-tron-f905749c.mp4","durationSec":1115.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"482506799321e5d1","etag":"f5d9522ae2d1e48c3cd4db1ce6f046d8","kichThuoc":119997336,"giay":1115,"goc":1796101690073,"tron":true,"noiDung":"6c5657a91ae66046"},
       "parts": [
         {"t":5.1,"den":115.77,"ten":"Phần 1 · Chào bạn · DBI202 Bài 6.B · Một bảng, hai bản"},
         {"t":115.77,"den":233.21,"ten":"Phần 1 · Slide 38: Ví dụ 8, DISTINCT qua bảng nối"},
@@ -13181,7 +13181,7 @@
         {"t":1096.23,"vi":"Giờ bạn kéo xuống dưới video, viết ví dụ mười một đủ ba cách, rồi thử đổi sang một phòng không tồn tại để xem ALL và ANY trả về gì, rồi hẵng sang bài 6.C nhé."}
       ]
     },
-    "dbi202-slide-dbi7-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-03-slide-chapter-6-tuong-quan-join-tron-016347f7.mp4","durationSec":1125.59,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi7-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-03-slide-chapter-6-tuong-quan-join-tron-016347f7.mp4","durationSec":1125.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"878a67043efbcb0c","etag":"c0d0a72b10255e3a202a94dd39c8d5b2","kichThuoc":119405279,"giay":1126,"goc":1796102385790,"tron":true,"noiDung":"efacbd86cabe748e"},
       "parts": [
         {"t":5.1,"den":107.72,"ten":"Phần 1 · Chào bạn · Bài 6.C phần 1"},
         {"t":107.72,"den":222.88,"ten":"Phần 1 · Slide 54: truy vấn con tương quan"},
@@ -13363,7 +13363,7 @@
         {"t":1107.26,"vi":"Giờ bạn kéo xuống dưới video, chạy ví dụ mười bảy chấm hai với điều kiện địa điểm ở ON rồi ở WHERE, đếm số dòng mỗi lần, rồi hẵng sang bài 6.D nhé."}
       ]
     },
-    "dbi202-slide-dbi7-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-04-slide-chapter-6-gom-nhom-having-tron-e62d3fc7.mp4","durationSec":1172.1,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi7-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-04-slide-chapter-6-gom-nhom-having-tron-e62d3fc7.mp4","durationSec":1172.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"09462bc8af5072e2","etag":"64568b18140ca4328054b608b189ba43","kichThuoc":129991017,"giay":1172,"goc":1796102931220,"tron":true,"noiDung":"c544761e1d216ea5"},
       "parts": [
         {"t":5.1,"den":134.85,"ten":"Phần 1 · Chào bạn · Bài 6.D phần 1 · Gom hoá đơn vào rổ theo tháng"},
         {"t":134.85,"den":247.29,"ten":"Phần 1 · Slide 69: gom nhóm và hàm gộp · Slide 70: năm hàm gộp"},
@@ -13546,7 +13546,7 @@
         {"t":1153.35,"vi":"Giờ bạn kéo xuống dưới video, viết lại câu đủ sáu mệnh đề trên FUHCompany, đổi điều kiện giữa WHERE và HAVING xem chỗ nào báo lỗi, rồi hẵng sang tập chuyên đề nhé."}
       ]
     },
-    "dbi202-slide-dbi8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-01-slide-chapter-7-giao-dich-tron-cd9bed1a.mp4","durationSec":1154.6,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-01-slide-chapter-7-giao-dich-tron-cd9bed1a.mp4","durationSec":1154.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa99d36b9974876f","etag":"19cd7a6218421e6ba91932f55a834fed","kichThuoc":122144101,"giay":1155,"goc":1796105110135,"tron":true,"noiDung":"2a323ddef80897bd"},
       "parts": [
         {"t":5.1,"den":125.74,"ten":"Phần 1 · Chào bạn · DBI202 Chương 8"},
         {"t":125.74,"den":224.74,"ten":"Phần 1 · Slide 4–5: một người dùng và hàng trăm người dùng"},
@@ -13719,7 +13719,7 @@
         {"t":1137.76,"vi":"Giờ bạn kéo xuống dưới video, viết lại khuôn chuyển tiền có TRY CATCH, chạy cả nhánh thành công lẫn nhánh lỗi, rồi hẵng sang bài 8.B nhé."}
       ]
     },
-    "dbi202-slide-dbi8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-02-slide-chapter-7-chi-muc-view-tron-b46da292.mp4","durationSec":1198.1,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-02-slide-chapter-7-chi-muc-view-tron-b46da292.mp4","durationSec":1198.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db2effcd402ac624","etag":"34c469ab5fcdc7ac2cb697e9426c9dab","kichThuoc":138169339,"giay":1198,"goc":1796105787015,"tron":true,"noiDung":"c7d514e02e9283e7"},
       "parts": [
         {"t":5.1,"den":124.11,"ten":"Phần 1 · Chào bạn · DBI202 Bài 8.B · Mục lục cuối sách"},
         {"t":124.11,"den":230.87,"ten":"Phần 1 · Slide 23: clustered và nonclustered"},
@@ -13898,7 +13898,7 @@
         {"t":1179.08,"vi":"Giờ bạn kéo xuống dưới video, tạo một view có và một view không có WITH CHECK OPTION, chèn thử một nhân viên sai phòng vào cả hai, rồi hẵng sang tập chuyên đề nhé."}
       ]
     },
-    "dbi202-slide-dbi9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-01-slide-chapter-8-tsql-tron-3909171f.mp4","durationSec":1305.79,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-01-slide-chapter-8-tsql-tron-3909171f.mp4","durationSec":1305.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b84cc52164e57c1c","etag":"1d6cd44f81f8b406c0999a92ab8bd0f8","kichThuoc":153938952,"giay":1306,"goc":1796103533946,"tron":true,"noiDung":"4c1b5666c84a0397"},
       "parts": [
         {"t":5.1,"den":96.3,"ten":"Phần 1 · Chào bạn · DBI202 Bài 7.A · Vì sao lập trình trong CSDL"},
         {"t":96.3,"den":185.52,"ten":"Phần 1 · Slide 1–3: mục tiêu và nội dung · Slide 4: sơ đồ FUHCompany"},
@@ -14087,7 +14087,7 @@
         {"t":1287.84,"vi":"Giờ bạn kéo xuống dưới video, tự viết một khối TRY CATCH chèn hai phòng trong cùng một giao dịch, cố ý cho lần hai trùng khoá, rồi kiểm xem bảng còn gì nhé."}
       ]
     },
-    "dbi202-slide-dbi9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-02-slide-chapter-8-procedure-function-tron-00c91685.mp4","durationSec":1184.53,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-02-slide-chapter-8-procedure-function-tron-00c91685.mp4","durationSec":1184.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1a7ac54891764324","etag":"facef2bf25ac860203aee39e4928663f","kichThuoc":126970928,"giay":1185,"goc":1796103963733,"tron":true,"noiDung":"a8a5f1de9097acba"},
       "parts": [
         {"t":5.1,"den":134.73,"ten":"Phần 1 · Chào bạn · DBI202 Bài 7.B · Nhà hàng ba tầng và nút bấm"},
         {"t":134.73,"den":253.62,"ten":"Phần 1 · Slide 21: sơ đồ ba tầng · Slide 22: tầng web"},
@@ -14266,7 +14266,7 @@
         {"t":1168.42,"vi":"Giờ bạn kéo xuống dưới video, tự viết hàm inline trả nhân viên theo phòng, rồi JOIN nó với bảng phân công như trong bài nhé."}
       ]
     },
-    "dbi202-slide-dbi9-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-03-slide-chapter-8-trigger-cursor-tron-b0d1a7d0.mp4","durationSec":1319.23,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-slide-dbi9-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-03-slide-chapter-8-trigger-cursor-tron-b0d1a7d0.mp4","durationSec":1319.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"292ac7110e70bb3b","etag":"59c6cc971d0a103cd22b459f3c0d0fdd","kichThuoc":154471589,"giay":1319,"goc":1796104324162,"tron":true,"noiDung":"5f3aec28b5310c7f"},
       "parts": [
         {"t":5.1,"den":83.6,"ten":"Phần 1 · Chào bạn · DBI202 Bài 7.C · Chuông báo ở cửa"},
         {"t":83.6,"den":203.44,"ten":"Phần 1 · Slide 35: trigger khác ràng buộc thế nào"},
@@ -14457,7 +14457,7 @@
         {"t":1300.46,"vi":"Giờ bạn kéo xuống dưới video, viết lại trigger chặn dưới mười tám tuổi bằng IF EXISTS, thử chèn hai dòng một lúc, và viết một vòng cursor, rồi hẵng sang bài tiếp nhé."}
       ]
     },
-    "dbi202-sql-ddl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-02-slide-chapter-6-create-alter-drop-fuhcompany-229b91ef.mp4","durationSec":697.91,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-sql-ddl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/05-sql-ddl-dinh-nghia-du-lieu/05-02-slide-chapter-6-create-alter-drop-fuhcompany-229b91ef.mp4","durationSec":697.91,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ebbe4c76ff70613","etag":"a2455dc1439ba7df5bd7e128dab2cbd4","kichThuoc":77289523,"giay":703,"goc":1796069371312,"noiDung":"e8b030006afc4f03"},
       "parts": [
         {"t":0,"den":112.96,"ten":"Chào bạn · DBI202 Bài 5.B · Bản vẽ, xây, sửa, phá"},
         {"t":112.96,"den":274.65,"ten":"Slide 16: CREATE và hai chỗ viết ràng buộc"},
@@ -14533,7 +14533,7 @@
         {"t":687.78,"vi":"Giờ bạn tự gõ lại script FUHCompany đủ bảy bảng, đặt tên mọi ràng buộc theo quy ước, rồi thử xoá đúng thứ tự nhé."}
       ]
     },
-    "dbi202-transaction-acid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-04-giao-dich-acid-khoa-chet-06f24a57.mp4","durationSec":485.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-transaction-acid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/08-chi-muc-toi-uu/08-04-giao-dich-acid-khoa-chet-06f24a57.mp4","durationSec":485.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ccf8101211411475","etag":"850a3f23519465a8d9702affa02d7275","kichThuoc":31882735,"giay":491,"goc":1795653123984,"noiDung":"800f86a6ac323266"},
       "parts": [
         {"t":0,"den":89.69,"ten":"Chào bạn · DBI202 Bài 8.3 · Chuyển khoản: hai câu như một"},
         {"t":89.69,"den":164.75,"ten":"Hai người, một chỗ ngồi cuối cùng"},
@@ -14583,7 +14583,7 @@
         {"t":475.13,"vi":"Giờ bạn tự thử: mở hai cửa sổ SSMS và dựng lại khoá chết, xem phiên nào bị chọn làm nạn nhân nhé."}
       ]
     },
-    "dbi202-trigger-cursor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-06-trigger-cursor-cau-9-pe-50aa48b2.mp4","durationSec":418.49,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-trigger-cursor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-06-trigger-cursor-cau-9-pe-50aa48b2.mp4","durationSec":418.49,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"46a21bd8f2354eb7","etag":"9b8dcd8d2c855c9017b12184203fb685","kichThuoc":32244974,"giay":424,"goc":1795650651286,"noiDung":"f4043e4fc3c061da"},
       "parts": [
         {"t":0,"den":103.96,"ten":"Chào bạn · DBI202 Bài 7.4 · Hai bảng ảo inserted và deleted"},
         {"t":103.95,"den":183.27,"ten":"Bẫy: trigger chạy một lần mỗi câu lệnh · Khuôn câu 9 đề PE"},
@@ -14628,7 +14628,7 @@
         {"t":408.91,"vi":"Giờ bạn tự thử: viết trigger nhật ký, rồi sửa nhiều dòng một lúc để chắc nó ghi đủ tất cả nhé."}
       ]
     },
-    "dbi202-truy-van-long": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-07-truy-van-long-894c7222.mp4","durationSec":424.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-truy-van-long": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/06-truy-van-sql/06-07-truy-van-long-894c7222.mp4","durationSec":424.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e8dd3b8e47ea2804","etag":"b10ff32f350a00f08c75feaf20c0db89","kichThuoc":32630474,"giay":430,"goc":1795963936581,"noiDung":"377d7c5cd8a3211a"},
       "parts": [
         {"t":0,"den":112.98,"ten":"Chào bạn · DBI202 Bài 6.4"},
         {"t":112.98,"den":189.74,"ten":"Cái bẫy NOT IN gặp NULL · Hai cách chữa"},
@@ -14676,7 +14676,7 @@
         {"t":416.92,"vi":"Giờ bạn tự chạy lại cái bẫy NOT IN trên máy, rồi chữa nó bằng cả hai cách nhé."}
       ]
     },
-    "dbi202-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-04-view-bang-ao-43b3829d.mp4","durationSec":411.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "dbi202-view": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/07-lap-trinh-view-procedure-trigger/07-04-view-bang-ao-43b3829d.mp4","durationSec":411.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7d1e01d7ec69fb8a","etag":"dd9a54c2cbd08e84f4f76e210325fe5c","kichThuoc":30850187,"giay":417,"goc":1795650197496,"noiDung":"e75264dabfe02775"},
       "parts": [
         {"t":0,"den":85.69,"ten":"Chào bạn · DBI202 Bài 7.2 · Cửa sổ nhìn vào kho"},
         {"t":85.69,"den":179.54,"ten":"Ba lý do view tồn tại · Khi nào UPDATE được qua view?"},
@@ -14722,7 +14722,7 @@
         {"t":401.92,"vi":"Giờ bạn tự thử: tạo một view có WITH CHECK OPTION rồi cố đẩy một dòng ra ngoài nó nhé."}
       ]
     },
-    "dbi202-xuong-erd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-11-xuong-erd-tron-65a9fed3.mp4","durationSec":3026.92,"nguonCau":"srt","nguonPhan":"canh",
+    "dbi202-xuong-erd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-databases/03-mo-hinh-er/03-11-xuong-erd-tron-65a9fed3.mp4","durationSec":3026.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"044d463079f68e8a","etag":"146fe97588763e9304c23648ae1ee55c","kichThuoc":297733924,"giay":3027,"goc":1796095813782,"tron":true,"noiDung":"a27116eacefe0660"},
       "parts": [
         {"t":5.1,"den":133.12,"ten":"Phần 1 · Chào bạn · Xưởng ERD phần 1 · Mười đề, mỗi đề một ý mới"},
         {"t":133.12,"den":228.75,"ten":"Phần 1 · Ba bộ ký hiệu, một sự thật · Đề 1 · Thư viện: đọc đề"},

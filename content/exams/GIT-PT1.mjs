@@ -405,7 +405,9 @@ export default {
             'Your repository has a branch named <code>auth</code> and a directory named <code>auth/</code>. What does the <code>--</code> do here, and what happens without it?' + code(
               'git log --oneline -- auth',
             ),
-            'Kho của bạn có một nhánh tên <code>auth</code> và một thư mục tên <code>auth/</code>. Dấu <code>--</code> ở đây làm gì, và không có nó thì sao?',
+            'Kho của bạn có một nhánh tên <code>auth</code> và một thư mục tên <code>auth/</code>. Dấu <code>--</code> ở đây làm gì, và không có nó thì sao?' + code(
+              'git log --oneline -- auth',
+            ),
           ),
           options: [
             B('It tells Git that everything after it is a PATH, not a revision; without it <code>auth</code> is ambiguous and Git cannot know whether you meant the branch or the directory', 'Nó nói với Git rằng mọi thứ phía sau là ĐƯỜNG DẪN, không phải một tham chiếu; thiếu nó thì <code>auth</code> nhập nhằng và Git không biết bạn muốn nói nhánh hay thư mục'),

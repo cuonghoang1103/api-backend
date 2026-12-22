@@ -2,7 +2,7 @@
   "courseSlug": "introduction-to-computer-science",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "csi104-0-5-bat-dau-tu-so-0": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-05-hanh-trinh-3d-vao-may-tinh-acb9795a.mp4","durationSec":215.52,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-0-5-bat-dau-tu-so-0": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-05-hanh-trinh-3d-vao-may-tinh-acb9795a.mp4","durationSec":215.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"44383f5f0b21baf3","etag":"1d6426f630168cb7a91fb19472ae6c61","kichThuoc":124581874,"giay":221,"goc":1793376409960,"noiDung":"9ea59bb7ebafff34"},
       "parts": [
         {"t":0,"den":55.86,"ten":"Chiếc máy trên bàn · Bo mạch chủ"},
         {"t":55.86,"den":116.35,"ten":"Bên trong con chip · Một lõi CPU"},
@@ -48,7 +48,7 @@
         {"t":206.9,"vi":"Tự bay qua từng lớp ở trang Hành trình 3D trên cuongthai.com nhé."}
       ]
     },
-    "csi104-1-1-von-neumann": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-01-von-neumann-cd655c21.mp4","durationSec":667.25,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-1-1-von-neumann": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-01-von-neumann-cd655c21.mp4","durationSec":667.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2801432138409228","etag":"f9bbd777818335042583a1ec3fc81661","kichThuoc":64263195,"giay":673,"goc":1796767374399,"noiDung":"415d4cb590ba5728"},
       "parts": [
         {"t":0,"den":81.79,"ten":"Ôn nhanh · hôm nay · Máy tính là gì? Một hộp, trăm việc"},
         {"t":81.79,"den":196.13,"ten":"Mô hình Von Neumann & bốn phân hệ · Ba trụ cột của mô hình"},
@@ -145,7 +145,7 @@
         {"t":657.8,"vi":"Bài sau là 1.2: các thế hệ máy tính từ đèn chân không tới vi mạch, và đi sâu hơn vào từng phân hệ."}
       ]
     },
-    "csi104-1-2-the-he-phan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-02-the-he-phan-he-aa4c6a32.mp4","durationSec":620.18,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-1-2-the-he-phan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-02-the-he-phan-he-aa4c6a32.mp4","durationSec":620.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e2fb75f09a403562","etag":"068408f7097eb67c994ce200ffddf1fc","kichThuoc":60219667,"giay":625,"goc":1796809880123,"noiDung":"2c957e0ec1858934"},
       "parts": [
         {"t":0,"den":117.77,"ten":"Ôn nhanh · hôm nay · Từ căn phòng tới túi quần"},
         {"t":117.77,"den":209.28,"ten":"Thế hệ 4 & 5: vi xử lý tới di động"},
@@ -232,7 +232,7 @@
         {"t":610.45,"vi":"Bài sau là 1.3: vào bên trong CPU xem chu trình nạp, giải mã và thực thi lệnh chạy từng bước thế nào."}
       ]
     },
-    "csi104-1-3-cpu-cycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-03-cpu-cycle-42b3b0d7.mp4","durationSec":623.78,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-1-3-cpu-cycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-03-cpu-cycle-42b3b0d7.mp4","durationSec":623.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0f2a114abcc64eb5","etag":"beb3a3b6c5eaf5068730f35c60efd909","kichThuoc":62489896,"giay":629,"goc":1796803667474,"noiDung":"2bc85180d4b937b8"},
       "parts": [
         {"t":0,"den":88.96,"ten":"Ôn nhanh · hôm nay · Ba tỷ nhịp mỗi giây chạy gì?"},
         {"t":88.96,"den":191.85,"ten":"Bên trong CPU: CU, ALU & Thanh ghi · Chu trình lệnh bốn bước"},
@@ -325,7 +325,7 @@
         {"t":613.02,"vi":"Bài sau là 1.4: Bộ nhớ chính, bộ nhớ đệm cache và phân cấp bộ nhớ, giải đáp vì sao CPU cần nhiều tầng nhớ."}
       ]
     },
-    "csi104-1-4-memory-hierarchy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-04-memory-hierarchy-afa6c7ec.mp4","durationSec":607.66,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-1-4-memory-hierarchy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-04-memory-hierarchy-afa6c7ec.mp4","durationSec":607.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"105f063df1981a12","etag":"1b6dc7ca3323d9b7728576e867c6eb67","kichThuoc":58393821,"giay":613,"goc":1797224407217,"noiDung":"0730bcca9e230085"},
       "parts": [
         {"t":0,"den":138.51,"ten":"Ôn nhanh · hôm nay · Hai câu hỏi từ đời thường"},
         {"t":138.51,"den":231.17,"ten":"Bay hơi, bền vững & mở nhanh lần hai"},
@@ -414,7 +414,7 @@
         {"t":598.48,"vi":"Bài sau là 1.5: Nhập Xuất và các kiến trúc máy tính khác nhau, xem dữ liệu đi ra vào máy thế nào."}
       ]
     },
-    "csi104-1-5-io-architectures": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-05-io-architectures-c6b38314.mp4","durationSec":756.87,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-1-5-io-architectures": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/01-to-chuc-may-tinh-mo-hinh-von-neumann/01-05-io-architectures-c6b38314.mp4","durationSec":756.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cb24a49be02fbe1f","etag":"8380afca990bd3a7c665ca0a09d6851b","kichThuoc":75250182,"giay":762,"goc":1796807559723,"noiDung":"239263ea02364526"},
       "parts": [
         {"t":0,"den":83.02,"ten":"Ôn nhanh · hôm nay · Chênh lệch tốc độ & phân hệ I/O"},
         {"t":83.02,"den":191.53,"ten":"Cách 1: Programmed I/O (hỏi vòng)"},
@@ -519,7 +519,7 @@
         {"t":746.49,"vi":"Bài sau mình sang Chương 2, bài 2.1: hệ đếm vị trí và lý do vì sao máy tính chỉ dùng đúng hai chữ số không và một."}
       ]
     },
-    "csi104-10-1-text-binary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/10-cau-truc-tep/10-01-text-binary-6f25b384.mp4","durationSec":660.94,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-10-1-text-binary": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/10-cau-truc-tep/10-01-text-binary-6f25b384.mp4","durationSec":660.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"360bdf495a9da17f","etag":"a27bac65342e4b1f6b4a90ac4f9e39e3","kichThuoc":66091974,"giay":666,"goc":1796826656849,"noiDung":"cc38bfa8fdc1d8ee"},
       "parts": [
         {"t":0,"den":136.58,"ten":"Ôn nhanh · hôm nay · Tệp là gì? RAM vs đĩa"},
         {"t":136.58,"den":236.53,"ten":"Mô phỏng: số 1000 trong text vs binary"},
@@ -612,7 +612,7 @@
         {"t":651.19,"vi":"Bài sau là 10.2: phương thức truy cập tệp, khám phá cách máy tính đọc tuần tự hay nhảy thẳng tới vị trí cần tìm."}
       ]
     },
-    "csi104-10-2-truy-cap-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/10-cau-truc-tep/10-02-truy-cap-tep-49d11d0e.mp4","durationSec":658.09,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-10-2-truy-cap-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/10-cau-truc-tep/10-02-truy-cap-tep-49d11d0e.mp4","durationSec":658.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"688c3d75c04ccd8f","etag":"09696fc8037b15d244b2fa92255aaf47","kichThuoc":65641439,"giay":663,"goc":1796672590095,"noiDung":"103890734c208010"},
       "parts": [
         {"t":0,"den":120.19,"ten":"Ôn nhanh · hôm nay · Bài toán tìm một bản ghi"},
         {"t":120.19,"den":231.11,"ten":"Mô phỏng 3D: Truy cập theo chỉ mục · Mô phỏng: Truy cập băm"},
@@ -710,7 +710,7 @@
         {"t":646.85,"vi":"Bài sau ta sang Chương 11, bài 11.1: Cơ sở dữ liệu là gì và kiến trúc cơ sở dữ liệu, nơi chỉ mục phát huy toàn lực."}
       ]
     },
-    "csi104-11-1-csdl-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/11-co-so-du-lieu/11-01-csdl-la-gi-707d8ef5.mp4","durationSec":602.05,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-11-1-csdl-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/11-co-so-du-lieu/11-01-csdl-la-gi-707d8ef5.mp4","durationSec":602.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9f5ed2883466243f","etag":"3b0fdbf8b393423a7f38f5899e224515","kichThuoc":58792849,"giay":607,"goc":1796667803050,"noiDung":"87fcd91d85919e73"},
       "parts": [
         {"t":0,"den":81.7,"ten":"Ôn nhanh · hôm nay · Vì sao tệp rời thành mớ hỗn độn?"},
         {"t":81.7,"den":193.76,"ten":"Cơ sở dữ liệu & bác thủ thư DBMS · Bốn lợi ích lớn của DBMS"},
@@ -799,7 +799,7 @@
         {"t":590.43,"vi":"Bài sau là 11.2: mô hình quan hệ và thiết kế cơ sở dữ liệu — cách tổ chức bảng, khoá chính và khoá ngoại cho chuẩn."}
       ]
     },
-    "csi104-11-2-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/11-co-so-du-lieu/11-02-mo-hinh-quan-he-b02c298c.mp4","durationSec":607.58,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-11-2-mo-hinh-quan-he": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/11-co-so-du-lieu/11-02-mo-hinh-quan-he-b02c298c.mp4","durationSec":607.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9cad04617b41a2bd","etag":"75fa49d5a0bd0db8942663fc64295a5e","kichThuoc":58511304,"giay":613,"goc":1796670463266,"noiDung":"f6ca2b057f4437c7"},
       "parts": [
         {"t":0,"den":102.86,"ten":"Ôn nhanh · hôm nay · Tình huống: bảng tính bị vỡ"},
         {"t":102.86,"den":208.08,"ten":"Khoá chính & khoá ngoại nối bảng"},
@@ -891,7 +891,7 @@
         {"t":597.55,"vi":"Sau khi làm xong bài trắc nghiệm Chương 11, bài 12.1 sẽ mở ra Chương 12 về bảo mật với bộ ba mục tiêu CIA."}
       ]
     },
-    "csi104-12-1-cia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/12-bao-mat-dao-duc/12-01-cia-f65e5b72.mp4","durationSec":673.04,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-12-1-cia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/12-bao-mat-dao-duc/12-01-cia-f65e5b72.mp4","durationSec":673.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb94237f45055d26","etag":"4abce9c63f7fd8e7a9e787b00d485fc3","kichThuoc":70979488,"giay":678,"goc":1796670589523,"noiDung":"c8f08cc7409d44b2"},
       "parts": [
         {"t":0,"den":93.47,"ten":"Ôn nhanh · hôm nay · Đời thường: tài khoản ngân hàng"},
         {"t":93.47,"den":190.84,"ten":"Chữ C — Confidentiality (Bảo mật)"},
@@ -994,7 +994,7 @@
         {"t":662.37,"vi":"Bài sau, 12.2, mình sẽ mở hộp đen công cụ bảo vệ chữ C: mã hoá đối xứng và bất đối xứng hoạt động ra sao."}
       ]
     },
-    "csi104-12-2-ma-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/12-bao-mat-dao-duc/12-02-ma-hoa-e9d6debb.mp4","durationSec":664.7,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-12-2-ma-hoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/12-bao-mat-dao-duc/12-02-ma-hoa-e9d6debb.mp4","durationSec":664.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1cfe7dcbf9ceced7","etag":"0eb0815935642198416189b98ffd3d3a","kichThuoc":71390074,"giay":670,"goc":1796695060553,"noiDung":"bc87ff9b6f78d6a9"},
       "parts": [
         {"t":0,"den":99.17,"ten":"Ôn nhanh · hôm nay · Đời thường: thẻ ngân hàng qua Wi-Fi"},
         {"t":99.17,"den":203.2,"ten":"Mã hoá khoá đối xứng · Mã hoá khoá bất đối xứng"},
@@ -1090,7 +1090,7 @@
         {"t":654.71,"vi":"Bài sau, 12.3, ta sang phần cuối chương: quyền riêng tư, đạo đức nghề nghiệp và phân biệt các nhóm hacker."}
       ]
     },
-    "csi104-12-3-dao-duc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/12-bao-mat-dao-duc/12-03-dao-duc-2e501b7a.mp4","durationSec":699.86,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-12-3-dao-duc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/12-bao-mat-dao-duc/12-03-dao-duc-2e501b7a.mp4","durationSec":699.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aff32ca20701891b","etag":"2a202dcf0c177b5e395c6022a51d92e6","kichThuoc":74314267,"giay":705,"goc":1796701965453,"noiDung":"433f36bd7b6a3bc2"},
       "parts": [
         {"t":0,"den":124.49,"ten":"Ôn nhanh · hôm nay · Đời thường: đèn pin đòi đọc danh bạ"},
         {"t":124.49,"den":227.14,"ten":"Ba loại hacker: Trắng · Xám · Đen"},
@@ -1190,7 +1190,7 @@
         {"t":689.02,"vi":"Tiếp theo ở phần nâng cao mở rộng, bài N1.1 sẽ đưa bạn đi sâu vào logic Boole, cổng logic và cách xây bộ cộng."}
       ]
     },
-    "csi104-2-1-he-vi-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/02-he-dem/02-01-he-vi-tri-aa3700ab.mp4","durationSec":661.89,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-2-1-he-vi-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/02-he-dem/02-01-he-vi-tri-aa3700ab.mp4","durationSec":661.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"afbba88755828e73","etag":"664696357fa3b9d11da94b0788d9bac7","kichThuoc":62186523,"giay":667,"goc":1796695064321,"noiDung":"3397f2a78eb7f46f"},
       "parts": [
         {"t":0,"den":123.4,"ten":"Ôn nhanh · mở đầu Chương 2 · Liên tưởng: tờ tiền & vị trí"},
         {"t":123.4,"den":224.85,"ten":"Bốn hệ đếm trong tin học · Vì sao máy tính dùng nhị phân?"},
@@ -1286,7 +1286,7 @@
         {"t":652.2,"vi":"Bài sau là 2.2: chuyển đổi qua lại giữa thập phân, nhị phân, bát phân và hex chỉ trong vài bước tính nhanh."}
       ]
     },
-    "csi104-2-2-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/02-he-dem/02-02-chuyen-doi-ec0a6890.mp4","durationSec":695.19,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-2-2-chuyen-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/02-he-dem/02-02-chuyen-doi-ec0a6890.mp4","durationSec":695.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"418f6068ee3b7907","etag":"33f7187d61c311fe424a3dddf412648d","kichThuoc":63722284,"giay":700,"goc":1796696059962,"noiDung":"e3a75ccad81c9f86"},
       "parts": [
         {"t":0,"den":129.39,"ten":"Ôn nhanh · hôm nay · Bốn bộ áo cho một con số"},
         {"t":129.39,"den":260.3,"ten":"② Thập phân → Hệ bất kỳ · ③ Gom nhóm bit: 2 ↔ 8 ↔ 16"},
@@ -1394,7 +1394,7 @@
         {"t":685.77,"vi":"Bài sau là 2.3: Số học nhị phân, học cách máy tính cộng trừ các dãy bit và xử lý bit nhớ ra sao."}
       ]
     },
-    "csi104-2-3-so-hoc-nhi-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/02-he-dem/02-03-so-hoc-nhi-phan-e8b8fa36.mp4","durationSec":589.79,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-2-3-so-hoc-nhi-phan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/02-he-dem/02-03-so-hoc-nhi-phan-e8b8fa36.mp4","durationSec":589.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0ba1b37b660d8ace","etag":"bfea696ad559ce0831a936b65f8e0110","kichThuoc":55073322,"giay":595,"goc":1796697445981,"noiDung":"46cd036bc8a7bbd2"},
       "parts": [
         {"t":0,"den":122.39,"ten":"Ôn nhanh · hôm nay · Tại sao 255 cộng 1 lại bằng 0?"},
         {"t":122.39,"den":226.76,"ten":"Mô phỏng: nhân nhị phân bằng dịch và cộng"},
@@ -1483,7 +1483,7 @@
         {"t":579.86,"vi":"Bài sau là bài 3.1, Lưu số: ta sẽ đào sâu số nguyên bù hai và cách máy tính lưu số thực có dấu phẩy động."}
       ]
     },
-    "csi104-3-1-luu-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-01-luu-so-e16f3933.mp4","durationSec":715.56,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-3-1-luu-so": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-01-luu-so-e16f3933.mp4","durationSec":715.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9f0df152a724d063","etag":"30d2035ba7fbcd8859ad81cc0df41528","kichThuoc":67823103,"giay":721,"goc":1796697573538,"noiDung":"005502f822102fcb"},
       "parts": [
         {"t":0,"den":116.43,"ten":"Ôn nhanh · hôm nay · Cùng bit, khác nghĩa"},
         {"t":116.43,"den":192.6,"ten":"② Số nguyên có dấu: bù hai"},
@@ -1595,7 +1595,7 @@
         {"t":705.03,"vi":"Bài sau là 3.2: lưu chữ, ảnh, âm thanh và video — xem mọi thứ quanh ta hoá thành bit ra sao."}
       ]
     },
-    "csi104-3-2-luu-media": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-02-luu-media-93637585.mp4","durationSec":753.04,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-3-2-luu-media": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-02-luu-media-93637585.mp4","durationSec":753.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d40c0792e9ef67e","etag":"5df3a412eee16fbff1d74ac6b84a8ce1","kichThuoc":76011788,"giay":758,"goc":1796688928670,"noiDung":"6dc15d59711006b0"},
       "parts": [
         {"t":0,"den":128.04,"ten":"Ôn nhanh · hôm nay · Mọi thứ đều là bit"},
         {"t":128.04,"den":236.75,"ten":"★ Ngoài giáo trình: Unicode & UTF-8"},
@@ -1700,7 +1700,7 @@
         {"t":740.59,"vi":"Bài sau là 3.3: phép toán logic trên bit — xem máy dùng AND, OR, NOT và XOR thao tác trực tiếp lên từng bit ra sao."}
       ]
     },
-    "csi104-3-3-phep-logic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-03-phep-logic-c0ceb1f3.mp4","durationSec":718.44,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-3-3-phep-logic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-03-phep-logic-c0ceb1f3.mp4","durationSec":718.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25fe8a93fe563f53","etag":"b3fd176548c4fe68a0cf62ff219b1689","kichThuoc":68367371,"giay":724,"goc":1796690371989,"noiDung":"70040d8d1288090a"},
       "parts": [
         {"t":0,"den":119.69,"ten":"Ôn nhanh · hôm nay · Một con số cất cả bộ quyền?"},
         {"t":119.69,"den":227.7,"ten":"Bốn phép toán logic & bảng chân trị"},
@@ -1800,7 +1800,7 @@
         {"t":709.09,"vi":"Bài sau là 3.4: phép dịch bit và phép số học, xem dịch trái một bit nhân đôi con số nhanh ra sao."}
       ]
     },
-    "csi104-3-4-phep-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-04-phep-dich-fa967a03.mp4","durationSec":626.13,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-3-4-phep-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/03-luu-tru-thao-tac-du-lieu/03-04-phep-dich-fa967a03.mp4","durationSec":626.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19041d5cef6b6872","etag":"618f6d8f78c3197b49bd6f59e88faec9","kichThuoc":58651068,"giay":631,"goc":1797080537453,"noiDung":"cfcce75a4b2ac121"},
       "parts": [
         {"t":0,"den":113.51,"ten":"Ôn nhanh · hôm nay · Ẩn dụ: thêm một số không"},
         {"t":113.51,"den":226.36,"ten":"Ba dạng phép dịch (buổi 16)"},
@@ -1899,7 +1899,7 @@
         {"t":616.08,"vi":"Bài sau mình bước sang Chương 4, bài 4.1: tìm hiểu mạng LAN, mạng WAN và các hình trạng mạng máy tính."}
       ]
     },
-    "csi104-4-1-lan-wan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/04-mang-may-tinh-internet/04-01-lan-wan-2fcbeeaa.mp4","durationSec":660.21,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-4-1-lan-wan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/04-mang-may-tinh-internet/04-01-lan-wan-2fcbeeaa.mp4","durationSec":660.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fa318fad7995f6ca","etag":"65a459b4e6b498e95c72e13533df97b4","kichThuoc":65985191,"giay":665,"goc":1796691476723,"noiDung":"8ae537594fef6f79"},
       "parts": [
         {"t":0,"den":126.29,"ten":"Ôn nhanh · hôm nay · Mạng là gì? Ẩn dụ giao thông"},
         {"t":126.29,"den":226.32,"ten":"Điểm thi CQ6.1: LAN vs WAN & Internet"},
@@ -1998,7 +1998,7 @@
         {"t":650.04,"vi":"Bài sau là 4.2: mình học mô hình phân tầng TCP/IP xem các máy tính nói chung ngôn ngữ trên mạng ra sao."}
       ]
     },
-    "csi104-4-2-tcp-ip": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/04-mang-may-tinh-internet/04-02-tcp-ip-054cff0d.mp4","durationSec":653.29,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-4-2-tcp-ip": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/04-mang-may-tinh-internet/04-02-tcp-ip-054cff0d.mp4","durationSec":653.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7d0d5622e316e4fb","etag":"42130270c4d15a9e176b4fd8d14bcacc","kichThuoc":62060046,"giay":659,"goc":1796692618373,"noiDung":"47ae278490b164aa"},
       "parts": [
         {"t":0,"den":122.35,"ten":"Ôn nhanh · hôm nay · Vì sao mạng phải phân tầng?"},
         {"t":122.35,"den":253.06,"ten":"Tầng 5 Ứng dụng & Tầng 4 Giao vận"},
@@ -2093,7 +2093,7 @@
         {"t":643.28,"vi":"Bài sau là 4.3: dữ liệu đi khắp Internet ra sao, theo chân một gói tin đi từ máy bạn sang nửa kia địa cầu."}
       ]
     },
-    "csi104-4-3-du-lieu-di": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/04-mang-may-tinh-internet/04-03-du-lieu-di-9c392a8d.mp4","durationSec":665.16,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-4-3-du-lieu-di": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/04-mang-may-tinh-internet/04-03-du-lieu-di-9c392a8d.mp4","durationSec":665.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3be753b46aeda070","etag":"003ae56f535eef361793d0c9455ca7b4","kichThuoc":65370592,"giay":670,"goc":1796698395576,"noiDung":"d33859d2a45c5b33"},
       "parts": [
         {"t":0,"den":103.05,"ten":"Ôn nhanh · hôm nay · Một cú nhấn Enter"},
         {"t":103.05,"den":202.12,"ten":"Gói tin (packet): cắt nhỏ và ghép lại"},
@@ -2186,7 +2186,7 @@
         {"t":656.17,"vi":"Bài sau là 5.1, sang Chương 5 Hệ điều hành, xem hệ điều hành là gì và đã tiến hoá ra sao."}
       ]
     },
-    "csi104-5-1-os-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/05-he-dieu-hanh/05-01-os-la-gi-3d99956b.mp4","durationSec":548.07,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-5-1-os-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/05-he-dieu-hanh/05-01-os-la-gi-3d99956b.mp4","durationSec":548.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"81ec77b6ed135050","etag":"54188b7b1a4d00d4bb15fabd66174fe7","kichThuoc":54810264,"giay":553,"goc":1796692641653,"noiDung":"31f24b576aaf57a7"},
       "parts": [
         {"t":0,"den":113.42,"ten":"Ôn nhanh · hôm nay · Ví dụ đời thường: quản lý nhà hàng"},
         {"t":113.42,"den":192.51,"ten":"Giao diện thống nhất giấu mớ phần cứng"},
@@ -2274,7 +2274,7 @@
         {"t":537.44,"vi":"Bài sau là 5.2: mở nắp hộp hệ điều hành xem bốn người quản lý bộ nhớ, tiến trình, thiết bị và tệp làm việc ra sao."}
       ]
     },
-    "csi104-5-2-bon-quan-ly": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/05-he-dieu-hanh/05-02-bon-quan-ly-43aa7900.mp4","durationSec":624,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-5-2-bon-quan-ly": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/05-he-dieu-hanh/05-02-bon-quan-ly-43aa7900.mp4","durationSec":624,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"53667ce3c43fd09e","etag":"1c6698d5d6acdf4fa220f4dae6b33356","kichThuoc":60202138,"giay":629,"goc":1796685601341,"noiDung":"727e7cecebdcd042"},
       "parts": [
         {"t":0,"den":108.81,"ten":"Ôn nhanh · hôm nay · Tình huống: mở 20 ứng dụng cùng lúc"},
         {"t":108.81,"den":190.67,"ten":"Chương trình vs Tiến trình · Quản lý CPU và ảo giác đa nhiệm"},
@@ -2374,7 +2374,7 @@
         {"t":614.39,"vi":"Xong bài trắc nghiệm Chương 5, hẹn gặp bạn ở bài 6.1: Thuật toán là gì và ba cấu trúc điều khiển cơ bản."}
       ]
     },
-    "csi104-6-1-thuat-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-01-thuat-toan-c32e50e9.mp4","durationSec":638.84,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-6-1-thuat-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-01-thuat-toan-c32e50e9.mp4","durationSec":638.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c29fcade5ab3e4a6","etag":"d0644f7083452bdcdced4a7218cbab7e","kichThuoc":60609842,"giay":644,"goc":1796686817140,"noiDung":"5c8dd0993d6b8afc"},
       "parts": [
         {"t":0,"den":136.3,"ten":"Ôn nhanh · hôm nay · Ví dụ đời thường: công thức nấu ăn"},
         {"t":136.3,"den":246.03,"ten":"Ba cấu trúc cơ bản (CQ9.1)"},
@@ -2466,7 +2466,7 @@
         {"t":629.18,"vi":"Bài sau là 6.2: cách trình bày thuật toán cho cả nhóm cùng đọc bằng lưu đồ, mã giả và biểu đồ UML."}
       ]
     },
-    "csi104-6-2-bieu-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-02-bieu-dien-3d2dfe45.mp4","durationSec":554.6,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-6-2-bieu-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-02-bieu-dien-3d2dfe45.mp4","durationSec":554.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b5851881e836707d","etag":"29ce6585771fbfffff78068ff42f485e","kichThuoc":52072365,"giay":560,"goc":1797226847691,"noiDung":"cb1dd0fe72dd8cb0"},
       "parts": [
         {"t":0,"den":120.4,"ten":"Ôn nhanh · hôm nay · Bản vẽ trước khi xây nhà"},
         {"t":120.4,"den":217.46,"ten":"Mã giả (Pseudocode) · Một mã giả, mọi ngôn ngữ"},
@@ -2560,7 +2560,7 @@
         {"t":544.89,"vi":"Bài sau là 6.3: thuật toán tìm kiếm tuyến tính và tìm kiếm nhị phân, áp dụng ngay mã giả và lưu đồ vừa học."}
       ]
     },
-    "csi104-6-3-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-03-tim-kiem-a0e7444a.mp4","durationSec":575.81,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-6-3-tim-kiem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-03-tim-kiem-a0e7444a.mp4","durationSec":575.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a8d323abbaf8cabf","etag":"3089c6078b616a8731688ffa2b33e992","kichThuoc":53459019,"giay":581,"goc":1796693632210,"noiDung":"ca29df16b37501c5"},
       "parts": [
         {"t":0,"den":107.36,"ten":"Ôn nhanh · hôm nay · Tình huống: lật sách hay mở giữa?"},
         {"t":107.36,"den":206.48,"ten":"Mô phỏng: tìm nhị phân · Sức mạnh của việc cắt đôi"},
@@ -2651,7 +2651,7 @@
         {"t":565.94,"vi":"Bài sau là 6.4, Sắp xếp cơ bản: chính là bước chuẩn bị giúp dữ liệu vào hàng lối cho tìm nhị phân toả sáng."}
       ]
     },
-    "csi104-6-4-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-04-sap-xep-06e27cfc.mp4","durationSec":625.02,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-6-4-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/06-thuat-toan/06-04-sap-xep-06e27cfc.mp4","durationSec":625.02,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2bfe5a696043bccb","etag":"81b665673c1dea5b6635faca875fac23","kichThuoc":57418095,"giay":630,"goc":1796682638493,"noiDung":"fd2429983896863b"},
       "parts": [
         {"t":0,"den":121.75,"ten":"Ôn nhanh · hôm nay · Vì sao phải sắp xếp?"},
         {"t":121.75,"den":214.78,"ten":"Mô phỏng: Sắp xếp nổi bọt · Viết thành mã: Chọn & Nổi bọt"},
@@ -2742,7 +2742,7 @@
         {"t":614.44,"vi":"Bài sau, 7.1, ta sang Chương 7 học cách dịch ngôn ngữ bậc cao sang mã máy, và nhớ xem thêm bài N2 về Big-O."}
       ]
     },
-    "csi104-7-1-dich-chuong-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/07-ngon-ngu-lap-trinh/07-01-dich-chuong-trinh-43f88bd5.mp4","durationSec":586.4,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-7-1-dich-chuong-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/07-ngon-ngu-lap-trinh/07-01-dich-chuong-trinh-43f88bd5.mp4","durationSec":586.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aab98e9c5fa2abfc","etag":"e03c36716e87600c14f550f731a71b67","kichThuoc":58246179,"giay":592,"goc":1796483970949,"noiDung":"478a822308e90076"},
       "parts": [
         {"t":0,"den":123.81,"ten":"Ôn nhanh · hôm nay"},
         {"t":123.81,"den":214.95,"ten":"Từ một dòng mã tới CPU thực thi · Biên dịch vs thông dịch"},
@@ -2831,7 +2831,7 @@
         {"t":576.57,"vi":"Bài sau là 7.2: các mô hình lập trình, hay paradigm, xem những cách tư duy tổ chức chương trình khác nhau."}
       ]
     },
-    "csi104-7-2-paradigm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/07-ngon-ngu-lap-trinh/07-02-paradigm-a22f9003.mp4","durationSec":624.84,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-7-2-paradigm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/07-ngon-ngu-lap-trinh/07-02-paradigm-a22f9003.mp4","durationSec":624.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"632c99dff41b9f48","etag":"91e9a7e28c41edc73b8334cf3db709cb","kichThuoc":59694236,"giay":630,"goc":1796484265947,"noiDung":"d7dbd7fac9b79981"},
       "parts": [
         {"t":0,"den":122.28,"ten":"Ôn nhanh · hôm nay · Ví dụ đời thường: cùng một bát phở"},
         {"t":122.28,"den":216.21,"ten":"Thủ tục vs hướng đối tượng (CQ 11.4)"},
@@ -2919,7 +2919,7 @@
         {"t":614.03,"vi":"Bài sau mình bước sang Chương 8, bài 8.1 về vòng đời phần mềm SDLC, xem một sản phẩm thật được xây qua những giai đoạn nào."}
       ]
     },
-    "csi104-8-1-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/08-cong-nghe-phan-mem/08-01-vong-doi-1d85584d.mp4","durationSec":607.41,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-8-1-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/08-cong-nghe-phan-mem/08-01-vong-doi-1d85584d.mp4","durationSec":607.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"365413c914d7eb69","etag":"97770dd3e5f361ebe89f4cb2c7fa682f","kichThuoc":63327872,"giay":613,"goc":1796804646976,"noiDung":"564fda39e29972b3"},
       "parts": [
         {"t":0,"den":129.1,"ten":"Ôn nhanh · hôm nay · Ví dụ đời thường: xây một ngôi nhà"},
         {"t":129.1,"den":223.27,"ten":"Minh hoạ có màu: hiện vật từng giai đoạn"},
@@ -3007,7 +3007,7 @@
         {"t":598.39,"vi":"Bài sau là 8.2, mình sẽ đi sâu từng giai đoạn phân tích, thiết kế, cài đặt và kiểm thử."}
       ]
     },
-    "csi104-8-2-cac-giai-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/08-cong-nghe-phan-mem/08-02-cac-giai-doan-8d3d6467.mp4","durationSec":647.51,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-8-2-cac-giai-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/08-cong-nghe-phan-mem/08-02-cac-giai-doan-8d3d6467.mp4","durationSec":647.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b5cf1f67b0355bf7","etag":"dec6bc63bad2eda9a681edc746595fc2","kichThuoc":63696649,"giay":653,"goc":1796683022790,"noiDung":"c2ba4d9a75252102"},
       "parts": [
         {"t":0,"den":130.29,"ten":"Ôn nhanh · hôm nay · Ẩn dụ đời thường: xây một ngôi nhà"},
         {"t":130.29,"den":237.92,"ten":"Giai đoạn 2 · Thiết kế — \"thế nào?\""},
@@ -3103,7 +3103,7 @@
         {"t":637.97,"vi":"Bài sau, mình bước sang Chương 9, bài 9.1 về mảng và bản ghi, cánh cửa đầu tiên vào cấu trúc dữ liệu."}
       ]
     },
-    "csi104-9-1-mang-ban-ghi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-01-mang-ban-ghi-2879584b.mp4","durationSec":591.43,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-9-1-mang-ban-ghi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-01-mang-ban-ghi-2879584b.mp4","durationSec":591.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a8c4913a218ece3b","etag":"5268a4876c1fcad09cc3a36cdac57d42","kichThuoc":61007634,"giay":597,"goc":1796701999445,"noiDung":"ba195add89b4caa1"},
       "parts": [
         {"t":0,"den":118.52,"ten":"Ôn nhanh · hôm nay · Tổ chức dữ liệu & Ẩn dụ đời thường"},
         {"t":118.52,"den":213.39,"ten":"Điểm mạnh & điểm yếu của mảng"},
@@ -3190,7 +3190,7 @@
         {"t":580.24,"vi":"Bài sau, 9.2, mình học danh sách liên kết giúp giảm nỗi đau kích thước cố định và chèn giữa, đổi lại truy cập theo vị trí chậm hơn."}
       ]
     },
-    "csi104-9-2-danh-sach-lien-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-02-danh-sach-lien-ket-f8d61086.mp4","durationSec":604.5,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-9-2-danh-sach-lien-ket": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-02-danh-sach-lien-ket-f8d61086.mp4","durationSec":604.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"32d5d1b34d958ba2","etag":"aef52e783465f67122c3ddcafce383ee","kichThuoc":62120468,"giay":610,"goc":1797081513109,"noiDung":"96beda5115104b5b"},
       "parts": [
         {"t":0,"den":116.83,"ten":"Ôn nhanh · hôm nay · Ẩn dụ đoàn tàu & Định nghĩa (CQ14.1)"},
         {"t":116.83,"den":215.98,"ten":"Trong RAM 3D: Khối liền vs Nút rải rác"},
@@ -3277,7 +3277,7 @@
         {"t":594.34,"vi":"Bài sau, 9.3, mình học ngăn xếp và hàng đợi: hai cấu trúc dựng trên mảng hoặc danh sách với luật vào ra rất hay."}
       ]
     },
-    "csi104-9-3-stack-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-03-stack-queue-fe5d1fbe.mp4","durationSec":706.44,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-9-3-stack-queue": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-03-stack-queue-fe5d1fbe.mp4","durationSec":706.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f82f1b63333b26c5","etag":"936f50f209da52f9ca3509eedfad45fe","kichThuoc":75989279,"giay":712,"goc":1796703669824,"noiDung":"39e6f930c4164d7c"},
       "parts": [
         {"t":0,"den":122.26,"ten":"Ôn nhanh · hôm nay · Kiểu dữ liệu trừu tượng (ADT)"},
         {"t":122.26,"den":216.58,"ten":"Ngăn xếp chạy ở đâu hằng ngày?"},
@@ -3373,7 +3373,7 @@
         {"t":696.65,"vi":"Bài sau, 9.4, mình rời khỏi dữ liệu thẳng hàng để bước sang hai cấu trúc phân nhánh mạnh mẽ là cây và đồ thị."}
       ]
     },
-    "csi104-9-4-cay-do-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-04-cay-do-thi-ef272943.mp4","durationSec":613.84,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-9-4-cay-do-thi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/09-cau-truc-du-lieu/09-04-cay-do-thi-ef272943.mp4","durationSec":613.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f938eeed31355d7a","etag":"f5aa49c1b8326f987faf6832f221b873","kichThuoc":61416865,"giay":619,"goc":1796705382096,"noiDung":"0b53524f146c6d22"},
       "parts": [
         {"t":0,"den":118.95,"ten":"Ôn nhanh · hôm nay · Tuyến tính vs phi tuyến"},
         {"t":118.95,"den":226.38,"ten":"Cây nhị phân & cây tìm kiếm nhị phân"},
@@ -3464,7 +3464,7 @@
         {"t":604,"vi":"Làm thêm Quiz chương 9 để chắc kiến thức, rồi hẹn gặp bạn ở bài 10.1: so sánh tệp văn bản và tệp nhị phân."}
       ]
     },
-    "csi104-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-03-chuan-dau-ra-906a242e.mp4","durationSec":695.12,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-03-chuan-dau-ra-906a242e.mp4","durationSec":695.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96c5d3d759a71864","etag":"0023e73c391711e10681f04afa830196","kichThuoc":65384647,"giay":700,"goc":1796551564580,"noiDung":"974970cc576eeaba"},
       "parts": [
         {"t":0,"den":115.31,"ten":"Ôn nhanh · hôm nay · CLO là gì và vì sao cần?"},
         {"t":115.31,"den":220.94,"ten":"CLO1 đến CLO3: máy tính, hệ đếm và bit"},
@@ -3563,7 +3563,7 @@
         {"t":685.87,"vi":"Bài sau là 0.4, Tài liệu và cách học, xem giáo trình chính cùng cách đọc tài liệu tiếng Anh không bị ngợp."}
       ]
     },
-    "csi104-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-c3f23183.mp4","durationSec":764.47,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-01-gioi-thieu-c3f23183.mp4","durationSec":764.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e2f91b6fafce6b26","etag":"cd61374503421d9361cece2c94d2e1e9","kichThuoc":76421928,"giay":770,"goc":1796486948559,"noiDung":"974b78ad12630103"},
       "parts": [
         {"t":0,"den":89.43,"ten":"Chào mừng tới CSI104 · Hiểu trước khi gõ: 3 câu hỏi mở màn"},
         {"t":89.43,"den":188.2,"ten":"Minh hoạ: cùng tám bit, hai ý nghĩa"},
@@ -3677,7 +3677,7 @@
         {"t":755.22,"vi":"Xem nhanh mục tài liệu trên trang học, rồi sang bài 0.5 Bắt đầu từ số không để chui vào máy tính ba chiều nhé."}
       ]
     },
-    "csi104-n1-1-cong-logic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/13-logic-boole-cong-logic/13-01-n1-1-cong-logic-fe6ba4a4.mp4","durationSec":670.35,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-n1-1-cong-logic": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/13-logic-boole-cong-logic/13-01-n1-1-cong-logic-fe6ba4a4.mp4","durationSec":670.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bcbf689387b7da0a","etag":"18058fb55d4dad1cba1066d2fa6dab8e","kichThuoc":69105427,"giay":676,"goc":1796707559007,"noiDung":"dbad172da0fba00b"},
       "parts": [
         {"t":0,"den":118.89,"ten":"Ôn nhanh · hôm nay · Cầu nối từ vật lý tới tính toán"},
         {"t":118.89,"den":218.07,"ten":"Mô phỏng: bộ nửa cộng (half-adder)"},
@@ -3768,7 +3768,7 @@
         {"t":659.1,"vi":"Bài nâng cao tiếp theo là N2.1: đo tốc độ thuật toán bằng Big-O, xem vì sao hai cách giải cùng đúng mà tốc độ chênh hàng nghìn lần."}
       ]
     },
-    "csi104-n2-1-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/14-big-o-hieu-qua-thuat-toan/14-01-n2-1-big-o-1e1fca93.mp4","durationSec":477.54,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-n2-1-big-o": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/14-big-o-hieu-qua-thuat-toan/14-01-n2-1-big-o-1e1fca93.mp4","durationSec":477.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a85759c9eb90b94","etag":"7001c047bfb5bd4dde9ee964b831ae3b","kichThuoc":47524558,"giay":483,"goc":1796706590747,"noiDung":"e66cf3928a02a95f"},
       "parts": [
         {"t":0,"den":93.87,"ten":"Ôn nhanh · hôm nay · Mở bài: tra từ điển một triệu từ"},
         {"t":93.87,"den":191.32,"ten":"Bảng năm bậc Big-O kinh điển · Nhìn mã nhận nhanh bậc Big-O"},
@@ -3848,7 +3848,7 @@
         {"t":468.27,"vi":"Bài sau là N3.1, Đường ống biên dịch, theo dõi hành trình từ mã nguồn thành chương trình đang chạy trong máy."}
       ]
     },
-    "csi104-n3-1-duong-ong-bien-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/15-tu-ma-nguon-toi-chuong-trinh-dang-chay/15-01-n3-1-duong-ong-bien-dich-abfbf193.mp4","durationSec":653.18,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-n3-1-duong-ong-bien-dich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/15-tu-ma-nguon-toi-chuong-trinh-dang-chay/15-01-n3-1-duong-ong-bien-dich-abfbf193.mp4","durationSec":653.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dd8e934e9c723c90","etag":"70b1b058d02a6aff45d7bf1f249db83c","kichThuoc":67351645,"giay":658,"goc":1796707624629,"noiDung":"a90f1c58c8dd5e0a"},
       "parts": [
         {"t":0,"den":102.85,"ten":"Ôn nhanh · hôm nay · Một cú bấm chạy: ẩn dụ dây chuyền"},
         {"t":102.85,"den":213.51,"ten":"Bước 1 & 2: tiền xử lý và biên dịch"},
@@ -3942,7 +3942,7 @@
         {"t":642.49,"vi":"Bài sau là N4.1: cả bản đồ máy tính mở rộng tới hôm nay ra sao, từ ảo hoá, đám mây cho tới trí tuệ nhân tạo."}
       ]
     },
-    "csi104-n4-1-may-tinh-hien-dai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/16-may-tinh-hien-dai-ao-hoa-dam-may-ai/16-01-n4-1-may-tinh-hien-dai-3e1f858d.mp4","durationSec":666.83,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-n4-1-may-tinh-hien-dai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/16-may-tinh-hien-dai-ao-hoa-dam-may-ai/16-01-n4-1-may-tinh-hien-dai-3e1f858d.mp4","durationSec":666.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"671480e97c95cdc0","etag":"97778c0be9cb07c178a7be36b83cfd77","kichThuoc":70515107,"giay":672,"goc":1796708975961,"noiDung":"a712645f150b2c52"},
       "parts": [
         {"t":0,"den":115.38,"ten":"Ôn nhanh · hôm nay · Cùng ý tưởng, quy mô hành tinh"},
         {"t":115.38,"den":215.52,"ten":"Container & Docker: nhẹ và chạy mọi nơi"},
@@ -4034,7 +4034,7 @@
         {"t":652.9,"vi":"Hẹn gặp lại bạn ở chặng tiếp theo với PRO192, OSG202, NWC203c và DBI202 để đào sâu từng vùng đất mới nhé."}
       ]
     },
-    "csi104-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-04-tai-lieu-da552ed8.mp4","durationSec":580.07,"nguonCau":"srt","nguonPhan":"canh",
+    "csi104-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/introduction-to-computer-science/00-gioi-thieu-huong-dan-hoc/00-04-tai-lieu-da552ed8.mp4","durationSec":580.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e14fb4d032662af2","etag":"620f831668d879d75782905836ea208f","kichThuoc":56172366,"giay":585,"goc":1796481754510,"noiDung":"4c5d0331ff1be0ac"},
       "parts": [
         {"t":0,"den":142.58,"ten":"Ôn nhanh · hôm nay · Vì sao môn này dễ quên?"},
         {"t":142.58,"den":263.65,"ten":"Công cụ 1 & 2: cơ số và CPU · Công cụ 3: draw.io & Exp Hub"},

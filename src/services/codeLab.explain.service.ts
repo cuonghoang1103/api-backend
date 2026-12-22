@@ -18,6 +18,7 @@
  * service that trusts its caller for entitlement is one refactor away from
  * being free for everyone.
  */
+import { motThucThe, RE_THUC_THE } from '../utils/boTheHtml.js';
 import { Prisma } from '@prisma/client';
 import { prisma } from '../config/database.js';
 import { BadRequestError, ForbiddenError, NotFoundError } from '../middleware/errorHandler.js';
@@ -80,10 +81,7 @@ function plain(html: string | null | undefined, cap = 16000): string {
     .replace(/<br\s*\/?>/gi, '\n')
     .replace(/<\/(p|li|h[1-6]|tr|pre)>/gi, '\n')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+    .replace(RE_THUC_THE, motThucThe)
     .replace(/[ \t]+/g, ' ')
     .replace(/\n{3,}/g, '\n\n')
     .trim()

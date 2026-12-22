@@ -2,7 +2,7 @@
   "courseSlug": "java-web-application-development",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "prj301-ai-prompt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-05-prompt-engineering-java-web-d96d7509.mp4","durationSec":826.52,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ai-prompt": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-05-prompt-engineering-java-web-d96d7509.mp4","durationSec":826.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cf2094ff81de3558","etag":"dc82983dea39e0bfbe11f4ff6d5b1cd2","kichThuoc":78739836,"giay":832,"goc":1794865404479,"noiDung":"e522844f33d8c8c8"},
       "parts": [
         {"t":0,"den":183.69,"ten":"Mở đầu · bài này học gì"},
         {"t":183.69,"den":328,"ten":"Dòng 21: mở kết nối"},
@@ -179,7 +179,7 @@
         {"t":821.22,"vi":"Bài sau: 10.2, gọi LLM từ một servlet."}
       ]
     },
-    "prj301-ai-s15": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-03-tai-lieu-buoi-15-query-agent-1a5fbb82.mp4","durationSec":1020.6,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ai-s15": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-03-tai-lieu-buoi-15-query-agent-1a5fbb82.mp4","durationSec":1020.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e447c87cd32e0aac","etag":"814f82797b8729166f1fb3e0a1c7a161","kichThuoc":111163992,"giay":1026,"goc":1794859837834,"noiDung":"4fccea89ed9e35f1"},
       "parts": [
         {"t":0,"den":178.35,"ten":"Mở đầu · bài này học gì"},
         {"t":178.35,"den":356.95,"ten":"Bạn vừa thấy"},
@@ -385,7 +385,7 @@
         {"t":1014.38,"vi":"Bài sau: tài liệu buổi 51, AI agent viết mã trong servlet."}
       ]
     },
-    "prj301-ai-s3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-01-tai-lieu-buoi-3-prompt-ec1ea451.mp4","durationSec":951.44,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ai-s3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-01-tai-lieu-buoi-3-prompt-ec1ea451.mp4","durationSec":951.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fa07537c227537ed","etag":"8e42254b9cea472d1371a92531869361","kichThuoc":92083247,"giay":957,"goc":1794856636857,"noiDung":"3f9c96d20b746589"},
       "parts": [
         {"t":0,"den":139.02,"ten":"Mở đầu · bài này học gì"},
         {"t":139.02,"den":303.77,"ten":"Chạy thật: lục chuỗi trong tệp class"},
@@ -565,7 +565,7 @@
         {"t":945.51,"vi":"Bài sau: tài liệu buổi 8, trợ lý Jeddict AI trong NetBeans."}
       ]
     },
-    "prj301-ai-s51": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-04-tai-lieu-buoi-51-code-agent-8cdb2d71.mp4","durationSec":796.43,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ai-s51": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-04-tai-lieu-buoi-51-code-agent-8cdb2d71.mp4","durationSec":796.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a0aeb2f05ff381ec","etag":"efd2dad56e60235a2078f96fb3a5e186","kichThuoc":80816636,"giay":802,"goc":1794862141749,"noiDung":"b18e7fa58747c1a7"},
       "parts": [
         {"t":0,"den":145.04,"ten":"Mở đầu · bài này học gì"},
         {"t":145.04,"den":264.16,"ten":"Bước bốn: gỡ lỗi và kiểm thử"},
@@ -732,7 +732,7 @@
         {"t":790.33,"vi":"Bài sau: 10.1, prompt engineering cho công việc Java web."}
       ]
     },
-    "prj301-ai-s8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-02-tai-lieu-buoi-8-jeddict-e8b957a0.mp4","durationSec":778.13,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ai-s8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-02-tai-lieu-buoi-8-jeddict-e8b957a0.mp4","durationSec":778.13,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4f53c998289fa240","etag":"8ce132fc4b56bc349792f606b2c5eb2f","kichThuoc":65695656,"giay":783,"goc":1794857500882,"noiDung":"3beb2e7f4cb9d7aa"},
       "parts": [
         {"t":0,"den":112.02,"ten":"Mở đầu · bài này học gì"},
         {"t":112.02,"den":204.9,"ten":"Bước một: cài plugin. Có hai cách"},
@@ -885,7 +885,7 @@
         {"t":771.05,"vi":"Bài sau: tài liệu buổi 15, Database Query Agent, lỗ hổng và rào chắn."}
       ]
     },
-    "prj301-ai-servlet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-06-goi-llm-tu-servlet-a701cbb4.mp4","durationSec":906.64,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ai-servlet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-06-goi-llm-tu-servlet-a701cbb4.mp4","durationSec":906.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a2b27410a90ad1e1","etag":"2e10cf5986e2db2ebb68e5306b7ba0c0","kichThuoc":87290750,"giay":912,"goc":1794868323872,"noiDung":"d4c873b6d55c6067"},
       "parts": [
         {"t":0,"den":136.28,"ten":"Mở đầu · bài này học gì"},
         {"t":136.28,"den":314.2,"ten":"Cuối cùng extractText bóc phần chữ trong JSON…"},
@@ -1083,7 +1083,7 @@
         {"t":902.36,"vi":"Bài sau: 10.3, thực hành Chương 10."}
       ]
     },
-    "prj301-ajax-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/09-ghep-front-end-back-end/09-02-ajax-json-67b858ab.mp4","durationSec":576.12,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-ajax-json": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/09-ghep-front-end-back-end/09-02-ajax-json-67b858ab.mp4","durationSec":576.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"43d40245eacf8301","etag":"459cb802595166665c98b3db6ff8f213","kichThuoc":52797054,"giay":581,"goc":1795633746525,"noiDung":"eaa8e2c3b343a13f"},
       "parts": [
         {"t":0,"den":95.08,"ten":"Mở đầu · bài này học gì"},
         {"t":95.08,"den":197.87,"ten":"Cuối cùng ghi thẳng một chuỗi JSON vào…"},
@@ -1188,7 +1188,7 @@
         {"t":567.83,"vi":"Bài sau mở đầu Chương 10: AI trong ứng dụng Java web, bắt đầu với prompt engineering."}
       ]
     },
-    "prj301-application-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-04-pham-vi-application-servletcontext-9c8da14e.mp4","durationSec":323.06,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-application-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-04-pham-vi-application-servletcontext-9c8da14e.mp4","durationSec":323.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"674f570fde125898","etag":"a42d7648462b3e6dca4cf14caa90fed4","kichThuoc":26059918,"giay":328,"goc":1796385061154,"noiDung":"d50a7d81a05669c7"},
       "parts": [
         {"t":0,"den":86.41,"ten":"Ôn nhanh · hôm nay · Một đối tượng mọi người chia sẻ"},
         {"t":86.41,"den":171.67,"ten":"Công dụng 2: bộ đếm toàn site"},
@@ -1256,7 +1256,7 @@
         {"t":317.08,"vi":"Bạn làm phần thực hành, rồi sang bài 4.4: thực hành Chương 4."}
       ]
     },
-    "prj301-asm-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-01-asm-doc-de-tac-nhan-90a49c30.mp4","durationSec":1149.29,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-01-asm-doc-de-tac-nhan-90a49c30.mp4","durationSec":1149.29,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e97586533184f87f","etag":"aaf0943b2b6c0ba0bd36498825703eb0","kichThuoc":100167333,"giay":1155,"goc":1794870468303,"noiDung":"0f922aeec9389d28"},
       "parts": [
         {"t":0,"den":123.97,"ten":"Mở đầu · bài này học gì"},
         {"t":123.97,"den":302.8,"ten":"Phần hai là báo cáo"},
@@ -1484,7 +1484,7 @@
         {"t":1141.29,"vi":"Bài sau, ASM.2: thiết kế cơ sở dữ liệu SQL Server và khung project MVC."}
       ]
     },
-    "prj301-asm-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-02-asm-csdl-khung-mvc-2e96ff56.mp4","durationSec":1316.19,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-02-asm-csdl-khung-mvc-2e96ff56.mp4","durationSec":1316.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"97e3f22f08382f83","etag":"f101143692285956ca7b09541e5904e9","kichThuoc":134280862,"giay":1321,"goc":1794875913791,"noiDung":"4eb56620e3aa06b1"},
       "parts": [
         {"t":0,"den":144.37,"ten":"Mở đầu · bài này học gì"},
         {"t":144.37,"den":319.62,"ten":"Ví dụ phòng khám và chuyên khoa của…"},
@@ -1737,7 +1737,7 @@
         {"t":1311.23,"vi":"Bài sau: vẽ wireframe từng trang trước khi viết JSP."}
       ]
     },
-    "prj301-asm-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-04-asm-chuc-nang-loi-59c53ed7.mp4","durationSec":1366.25,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-04-asm-chuc-nang-loi-59c53ed7.mp4","durationSec":1366.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9beebc5f6bfa6296","etag":"d28feb9e475e5422f565c03e07feab82","kichThuoc":148328550,"giay":1372,"goc":1794878731252,"noiDung":"b98d8154a04a16da"},
       "parts": [
         {"t":0,"den":160.09,"ten":"Mở đầu · bài này học gì"},
         {"t":160.09,"den":241.4,"ten":"Chạy thật: tải tệp từ CDN"},
@@ -2015,7 +2015,7 @@
         {"t":1358.85,"vi":"Bài sau: ASM.4, thay lối tắt tạm bằng đăng nhập thật, vai trò, và Filter."}
       ]
     },
-    "prj301-asm-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-05-asm-dang-nhap-phan-quyen-0b0ea00f.mp4","durationSec":1257.19,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-05-asm-dang-nhap-phan-quyen-0b0ea00f.mp4","durationSec":1257.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e050392ca47bc359","etag":"91e93706cb73bc0f7d3f27232944f547","kichThuoc":135725544,"giay":1262,"goc":1794880644123,"noiDung":"5ec69b454d1c5bf1"},
       "parts": [
         {"t":0,"den":87.96,"ten":"Mở đầu · bài này học gì"},
         {"t":87.96,"den":171.33,"ten":"Bước một: trang công khai như trang chủ"},
@@ -2252,7 +2252,7 @@
         {"t":1251.21,"vi":"Bài sau, ASM.5, mình nối thanh toán sandbox VNPay."}
       ]
     },
-    "prj301-asm-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-06-asm-thanh-toan-vnpay-b942d234.mp4","durationSec":1473.31,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-06-asm-thanh-toan-vnpay-b942d234.mp4","durationSec":1473.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e3bd903bddc5c246","etag":"322e8f0ba05b6b72fd31f1d762304aaa","kichThuoc":170314028,"giay":1479,"goc":1794882440048,"noiDung":"a7d3382161cfb3f1"},
       "parts": [
         {"t":0,"den":99.2,"ten":"Mở đầu · bài này học gì"},
         {"t":99.2,"den":271.88,"ten":"Bước một: bệnh nhân bấm nút"},
@@ -2550,7 +2550,7 @@
         {"t":1466.93,"vi":"Bài sau, ASM.6, mình hoàn thiện báo cáo và chuẩn bị bảo vệ."}
       ]
     },
-    "prj301-asm-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-07-asm-bao-cao-bao-ve-813046c4.mp4","durationSec":1426.62,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-07-asm-bao-cao-bao-ve-813046c4.mp4","durationSec":1426.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7c4c3212a5a35ba6","etag":"aed226509e5b10bb900f67502b0b6a22","kichThuoc":131620426,"giay":1432,"goc":1794884819101,"noiDung":"483181a2c3be31d8"},
       "parts": [
         {"t":0,"den":169.52,"ten":"Mở đầu · bài này học gì"},
         {"t":169.52,"den":254.75,"ten":"Là AdminReportController, gắn vào đường dẫn admin reports"},
@@ -2837,7 +2837,7 @@
         {"t":1420.44,"vi":"Bài sau là phần Nâng cao: bảo mật web, vận hành, và Spring Boot."}
       ]
     },
-    "prj301-asm-wireframe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-03-asm-wireframe-7d8be15c.mp4","durationSec":1177.92,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-asm-wireframe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/11-assignment-a-z/11-03-asm-wireframe-7d8be15c.mp4","durationSec":1177.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"47da560ccd5da85e","etag":"f82e9b1fd6751852fed066fa27ded02e","kichThuoc":115915589,"giay":1183,"goc":1794874691492,"noiDung":"332c8f99d3e85774"},
       "parts": [
         {"t":0,"den":105.79,"ten":"Mở đầu · bài này học gì"},
         {"t":105.79,"den":212.19,"ten":"Ví dụ hôm nay cố ý không phải…"},
@@ -3074,7 +3074,7 @@
         {"t":1169.06,"vi":"Bài sau: ASM.3, dựng các chức năng lõi của phòng khám bằng Bootstrap 5, CRUD, và phân trang."}
       ]
     },
-    "prj301-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-4be99c3e.mp4","durationSec":939.9,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-4be99c3e.mp4","durationSec":939.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"24e0387e22fe71a3","etag":"ba9142ae6f7b0ca305f30d9df2c90bbe","kichThuoc":78208590,"giay":945,"goc":1796380995418,"noiDung":"1b9c3c3e40fbbacd"},
       "parts": [
         {"t":0,"den":105.65,"ten":"Chào môn PRJ301 · Bấm \"Đăng nhập\" thì chuyện gì xảy ra?"},
         {"t":105.65,"den":249.55,"ten":"PRJ301 trong một bức tranh"},
@@ -3222,7 +3222,7 @@
         {"t":929.67,"vi":"Bạn làm phần thực hành và quiz ngay dưới video này, rồi sang bài Bắt đầu tại đây phần hai: học PRJ301 thế nào cho khỏi nản."}
       ]
     },
-    "prj301-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-05-buoi-thuc-hanh-dau-tien-2ba14fc7.mp4","durationSec":682.4,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-05-buoi-thuc-hanh-dau-tien-2ba14fc7.mp4","durationSec":682.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"49ece8130ded84c3","etag":"d108a5e2fdd72c56c8a9769cc0a3a1d9","kichThuoc":53812061,"giay":688,"goc":1796171180996,"noiDung":"ee90928f88b33a7b"},
       "parts": [
         {"t":0,"den":119.44,"ten":"Chào bạn · Mục 0 PRJ301 · \"Hello world\" mà có ích"},
         {"t":119.44,"den":213.35,"ten":"Bước 1 — Tạo project kiểu Ant · Bước 2 — Form: index.jsp"},
@@ -3339,7 +3339,7 @@
         {"t":671.48,"vi":"Giờ bạn làm phần Thực hành ngay dưới video, làm đủ ba bài tập nhỏ và đóng thử một file WAR, rồi hẵng sang Chương 1 nhé."}
       ]
     },
-    "prj301-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-jdk-tomcat-netbeans-tron-ce9a8b69.mp4","durationSec":1460.61,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-jdk-tomcat-netbeans-tron-ce9a8b69.mp4","durationSec":1460.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c7d122d8c5acfc6","etag":"d1d3c8b8b4bf3c5e41d712fa2b084ecd","kichThuoc":117941081,"giay":1461,"goc":1797100687320,"tron":true,"noiDung":"55e361927eec448e"},
       "parts": [
         {"t":5.1,"den":83.04,"ten":"Phần 1 · Chào bạn · Mục 0 PRJ301"},
         {"t":83.04,"den":169.78,"ten":"Phần 1 · Bạn đang cài những gì"},
@@ -3565,7 +3565,7 @@
         {"t":1444.06,"vi":"Giờ bạn làm phần Thực hành ngay dưới video: chạy phép thử ba file cho tới khi thấy ba tên sinh viên, rồi hẵng sang bài tiếp theo nhé."}
       ]
     },
-    "prj301-cai-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-jdk-tomcat-netbeans-tron-ce9a8b69.mp4","durationSec":1460.61,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-cai-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-jdk-tomcat-netbeans-tron-ce9a8b69.mp4","durationSec":1460.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c7d122d8c5acfc6","etag":"d1d3c8b8b4bf3c5e41d712fa2b084ecd","kichThuoc":117941081,"giay":1461,"goc":1797100687320,"tron":true,"noiDung":"55e361927eec448e"},
       "parts": [
         {"t":5.1,"den":83.04,"ten":"Phần 1 · Chào bạn · Mục 0 PRJ301"},
         {"t":83.04,"den":169.78,"ten":"Phần 1 · Bạn đang cài những gì"},
@@ -3791,7 +3791,7 @@
         {"t":1444.06,"vi":"Giờ bạn làm phần Thực hành ngay dưới video: chạy phép thử ba file cho tới khi thấy ba tên sinh viên, rồi hẵng sang bài tiếp theo nhé."}
       ]
     },
-    "prj301-cau-truc-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-03-cau-truc-du-an-web-xml-trien-khai-3a316412.mp4","durationSec":505.96,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-cau-truc-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-03-cau-truc-du-an-web-xml-trien-khai-3a316412.mp4","durationSec":505.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"665ea606889c5354","etag":"53092cf536c7778314334da1a74ffc3d","kichThuoc":41184262,"giay":511,"goc":1796382492394,"noiDung":"2575ac792618c93f"},
       "parts": [
         {"t":0,"den":112.56,"ten":"Ôn nhanh · hôm nay · Vì sao phải đúng bố cục"},
         {"t":112.56,"den":204.81,"ten":"WEB-INF: trình duyệt không vào được · web.xml ↔ annotation"},
@@ -3880,7 +3880,7 @@
         {"t":497.89,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 1.3: thực hành, thuật ngữ và tóm tắt chương một."}
       ]
     },
-    "prj301-cookie-session": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-03-cookie-session-thuc-te-cc6bdb09.mp4","durationSec":312.81,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-cookie-session": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-03-cookie-session-thuc-te-cc6bdb09.mp4","durationSec":312.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6c47f2e7c82c3a6","etag":"10516e57a3dda423a073e24638d3bdc2","kichThuoc":24152531,"giay":318,"goc":1796222546376,"noiDung":"50644ccc4d23d55c"},
       "parts": [
         {"t":0,"den":94.44,"ten":"Ôn nhanh · hôm nay"},
         {"t":94.44,"den":174.69,"ten":"maxAge quyết định tất cả · Cookie ↔ session"},
@@ -3941,7 +3941,7 @@
         {"t":305.12,"vi":"Bạn làm phần thực hành, rồi sang bài 4.3: phạm vi application và ServletContext."}
       ]
     },
-    "prj301-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-03-cs1-on-bai-tap-7c319116.mp4","durationSec":1041.77,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-03-cs1-on-bai-tap-7c319116.mp4","durationSec":1041.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9eb8b609b6731d61","etag":"f06daa0f639342e825f5e14fae036b0c","kichThuoc":100979719,"giay":1047,"goc":1794896321045,"noiDung":"9778f525e7b88d79"},
       "parts": [
         {"t":0,"den":184.09,"ten":"Mở đầu · bài này học gì"},
         {"t":184.09,"den":355.99,"ten":"Jackson biến nó thành JSON"},
@@ -4170,7 +4170,7 @@
         {"t":1032.19,"vi":"Dưới video có quiz CS.1. Bài sau, CS.2: Spring MVC, DispatcherServlet và Thymeleaf."}
       ]
     },
-    "prj301-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-07-cs2-on-bai-tap-21fe09a9.mp4","durationSec":1093.2,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-07-cs2-on-bai-tap-21fe09a9.mp4","durationSec":1093.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"942e60009ad7c615","etag":"529309f5974aa7ed9c91367ca99f0382","kichThuoc":104589406,"giay":1098,"goc":1794905973208,"noiDung":"9b6f9c067e9a6919"},
       "parts": [
         {"t":0,"den":183.65,"ten":"Mở đầu · bài này học gì"},
         {"t":183.65,"den":361.78,"ten":"POST có Valid RequestBody"},
@@ -4391,7 +4391,7 @@
         {"t":1083.89,"vi":"Dưới video có quiz CS.2. Bài sau, CS.3: dữ liệu với HikariCP, Flyway và JdbcTemplate."}
       ]
     },
-    "prj301-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-11-cs3-on-bai-tap-fd9c5a2c.mp4","durationSec":1215.85,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-11-cs3-on-bai-tap-fd9c5a2c.mp4","durationSec":1215.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"32c3447b50a8e9b4","etag":"1ae41bf0d8d2855eae7e1a44046faf35","kichThuoc":116270931,"giay":1221,"goc":1794933520756,"noiDung":"4c408f4865868899"},
       "parts": [
         {"t":0,"den":164.2,"ten":"Mở đầu · bài này học gì"},
         {"t":164.2,"den":340.99,"ten":"Cuối cùng là optional"},
@@ -4641,7 +4641,7 @@
         {"t":1208.05,"vi":"Dưới video có quiz CS.3. Bài sau, CS.4: bảo mật với Spring Security."}
       ]
     },
-    "prj301-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-15-cs4-on-bai-tap-1a568afb.mp4","durationSec":1411.61,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-15-cs4-on-bai-tap-1a568afb.mp4","durationSec":1411.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2a45cee0695b3702","etag":"23ea13ff221e3030fe46d31344c87219","kichThuoc":140431784,"giay":1417,"goc":1794934755063,"noiDung":"dd6d5bee146050ed"},
       "parts": [
         {"t":0,"den":94.84,"ten":"Mở đầu · bài này học gì"},
         {"t":94.84,"den":195.61,"ten":"Trước khi gửi request"},
@@ -4921,7 +4921,7 @@
         {"t":1403.83,"vi":"Dưới video có quiz CS.4. Bài sau, CS.5: kiến trúc một ứng dụng Spring Boot."}
       ]
     },
-    "prj301-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-19-cs5-on-bai-tap-5e87a208.mp4","durationSec":1183.38,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-19-cs5-on-bai-tap-5e87a208.mp4","durationSec":1183.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9422ab956a985067","etag":"71e748d0e5a6927b25e6f4087b259152","kichThuoc":114996705,"giay":1189,"goc":1794937425615,"noiDung":"d31733323b30afd5"},
       "parts": [
         {"t":0,"den":83.31,"ten":"Mở đầu · bài này học gì"},
         {"t":83.31,"den":170.8,"ten":"Trước khi gửi request"},
@@ -5171,7 +5171,7 @@
         {"t":1175.43,"vi":"Dưới video có quiz CS.5. Bài sau, CS.6: viết test cho ứng dụng Spring Boot."}
       ]
     },
-    "prj301-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-23-cs6-on-bai-tap-de490c41.mp4","durationSec":1315.18,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-23-cs6-on-bai-tap-de490c41.mp4","durationSec":1315.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"46e7e8365c3e0957","etag":"a036debdb966e97b8617d9f41521b036","kichThuoc":130601308,"giay":1320,"goc":1794938045591,"noiDung":"69f2eadfcd7e616c"},
       "parts": [
         {"t":0,"den":155.87,"ten":"Mở đầu · bài này học gì"},
         {"t":155.87,"den":298.77,"ten":"Cuối cùng lấy số nhỏ hơn"},
@@ -5440,7 +5440,7 @@
         {"t":1306.03,"vi":"Dưới video có quiz CS.6. Bài sau, CS.7: capstone, đưa đồ án phòng khám lên Spring Boot."}
       ]
     },
-    "prj301-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-27-cs7-on-bai-tap-4ee49422.mp4","durationSec":1235.52,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-27-cs7-on-bai-tap-4ee49422.mp4","durationSec":1235.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5aa083b691aabadb","etag":"888067ede16401cef5e7f4355e4a6011","kichThuoc":123730994,"giay":1241,"goc":1795017495684,"noiDung":"de17d9d5791c80a3"},
       "parts": [
         {"t":0,"den":126.43,"ten":"Mở đầu · bài này học gì"},
         {"t":126.43,"den":217.94,"ten":"Cuối cùng, cho sáu luồng cùng đặt một…"},
@@ -5700,7 +5700,7 @@
         {"t":1227.14,"vi":"Dưới video có quiz CS.7. Bài sau là phần thi cuối kỳ, bắt đầu với PE, bài thi thực hành."}
       ]
     },
-    "prj301-custom-tag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-11-custom-tag-tag-file-530da949.mp4","durationSec":285.53,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-custom-tag": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-11-custom-tag-tag-file-530da949.mp4","durationSec":285.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8dc57887d50fa14d","etag":"db217b50e23301eab5ab6265af605f28","kichThuoc":21546045,"giay":291,"goc":1796383277659,"noiDung":"3d25ce52301a725b"},
       "parts": [
         {"t":0,"den":82.04,"ten":"Ôn nhanh · hôm nay · Khi copy-paste trong View thành vấn đề"},
         {"t":82.04,"den":163,"ten":"Chạy thật: thẻ sản phẩm · Đường đầy đủ: SimpleTagSupport"},
@@ -5755,7 +5755,7 @@
         {"t":279.54,"vi":"Bạn làm phần thực hành, rồi sang bài 3.6: thực hành cả Chương 3."}
       ]
     },
-    "prj301-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-07-dieu-kien-qua-mon-b721fe11.mp4","durationSec":381.61,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-07-dieu-kien-qua-mon-b721fe11.mp4","durationSec":381.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b6079b119f8a7ee","etag":"1730373f789d9a853f5f388ff7682cc6","kichThuoc":28953667,"giay":387,"goc":1796381217928,"noiDung":"d1c159173fc90300"},
       "parts": [
         {"t":0,"den":123.43,"ten":"Ôn nhanh · hôm nay · Các con số của môn"},
         {"t":123.43,"den":208.04,"ten":"Trung bình 5 chưa phải toàn bộ luật"},
@@ -5825,7 +5825,7 @@
         {"t":375.32,"vi":"Bài sau là Chương một: học theo từng slide bộ prj1 của trường."}
       ]
     },
-    "prj301-el": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-09-expression-language-day-du-d93d0458.mp4","durationSec":346.89,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-el": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-09-expression-language-day-du-d93d0458.mp4","durationSec":346.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f3b51bb2998d8add","etag":"a119a0135e31b56a47fce0df9a51e765","kichThuoc":29849853,"giay":352,"goc":1796384478672,"noiDung":"24bcf73efac36b7c"},
       "parts": [
         {"t":0,"den":92.81,"ten":"Ôn nhanh · hôm nay · dollar user chấm name thực sự làm gì"},
         {"t":92.81,"den":191.09,"ten":"Các toán tử · Đối tượng ngầm định"},
@@ -5895,7 +5895,7 @@
         {"t":336.8,"vi":"Đối tượng thiếu thì in rỗng, thuộc tính sai thì lỗi 500. Bài sau là 3.4: JSTL core, định dạng và hàm."}
       ]
     },
-    "prj301-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-03-filter-1b9fde71.mp4","durationSec":557.3,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-filter": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-03-filter-1b9fde71.mp4","durationSec":557.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0dbc831a7fcdd35b","etag":"405a52418bcac3e19d42ceb1137141ff","kichThuoc":53074370,"giay":563,"goc":1795638776986,"noiDung":"ebd290230bbc407a"},
       "parts": [
         {"t":0,"den":108.31,"ten":"Mở đầu · bài này học gì"},
         {"t":108.31,"den":284.02,"ten":"Chạy thật trên Tomcat 10.1"},
@@ -5998,7 +5998,7 @@
         {"t":550.54,"vi":"Bài sau, 8.2: Listener, phản ứng với sự kiện của container."}
       ]
     },
-    "prj301-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-02-fe-thi-trac-nghiem-8188d453.mp4","durationSec":686.65,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-final-exam-fe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-02-fe-thi-trac-nghiem-8188d453.mp4","durationSec":686.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f36179ad9cdb7ae9","etag":"9f7d046dbaa4ad9f2c4cd8ad9dc4f0e0","kichThuoc":57811324,"giay":692,"goc":1794939670924,"noiDung":"e788e26a09e8dfa9"},
       "parts": [
         {"t":0,"den":104.41,"ten":"Mở đầu · bài này học gì"},
         {"t":104.41,"den":240.55,"ten":"Ví dụ, nếu đề có bốn mươi câu…"},
@@ -6159,7 +6159,7 @@
         {"t":681.84,"vi":"Bài sau là Luyện PE một, đề mô phỏng tám mươi lăm phút."}
       ]
     },
-    "prj301-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-01-pe-thi-thuc-hanh-218ce879.mp4","durationSec":532.15,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-01-pe-thi-thuc-hanh-218ce879.mp4","durationSec":532.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6fef8882f6de6de1","etag":"e87f817cba6c4a2ebce35acae893ae7e","kichThuoc":48452793,"giay":537,"goc":1794939111890,"noiDung":"8c31f091363d1ac9"},
       "parts": [
         {"t":0,"den":179.61,"ten":"Mở đầu · bài này học gì"},
         {"t":179.61,"den":261.03,"ten":"Tới phút bốn mươi"},
@@ -6272,7 +6272,7 @@
         {"t":528.17,"vi":"Bài sau là FE, thi trắc nghiệm cuối kỳ."}
       ]
     },
-    "prj301-front-controller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-03-front-controller-thuc-chien-bcb788d9.mp4","durationSec":341.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-front-controller": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-03-front-controller-thuc-chien-bcb788d9.mp4","durationSec":341.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"462beec48f1d3951","etag":"b7f5a96aca5b2683886b5681107bba0b","kichThuoc":27650406,"giay":346,"goc":1795621283000,"noiDung":"6c8f856cb8257ce5"},
       "parts": [
         {"t":0,"den":99.12,"ten":"Ôn nhanh · hôm nay · Mười hai servlet, hay một?"},
         {"t":99.12,"den":169.56,"ten":"Một handler làm đầy đủ · Bố cục người chấm mong đợi"},
@@ -6325,7 +6325,7 @@
         {"t":335.18,"vi":"Bạn làm phần thực hành, rồi sang bài 6.3: thực hành Chương 6."}
       ]
     },
-    "prj301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-06-gioi-thieu-ban-do-mon-f41ed298.mp4","durationSec":364.95,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-06-gioi-thieu-ban-do-mon-f41ed298.mp4","durationSec":364.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"02469dc87c4209d8","etag":"6ab95a7540076a56f55b470ca5d467b9","kichThuoc":27331905,"giay":370,"goc":1796380234385,"noiDung":"0257f50be0215291"},
       "parts": [
         {"t":0,"den":138.12,"ten":"Ôn nhanh · hôm nay · Nơi mọi thứ hội tụ"},
         {"t":138.12,"den":217.43,"ten":"Bản đồ môn học"},
@@ -6389,7 +6389,7 @@
         {"t":357.27,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 0.2: điều kiện qua môn và cấu trúc điểm."}
       ]
     },
-    "prj301-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-02-hoc-prj301-the-nao-ed2d7131.mp4","durationSec":713.1,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/00-gioi-thieu-huong-dan-hoc/00-02-hoc-prj301-the-nao-ed2d7131.mp4","durationSec":713.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"704a9d19df586753","etag":"3294de4efd98c049196af496ee14ad2c","kichThuoc":53621998,"giay":718,"goc":1796380927360,"noiDung":"b415d785edeeb816"},
       "parts": [
         {"t":0,"den":86.98,"ten":"Ôn nhanh · hôm nay · Môn làm, không phải môn đọc"},
         {"t":86.98,"den":162.65,"ten":"Điểm nằm ở đâu · PE làm một mình"},
@@ -6507,7 +6507,7 @@
         {"t":705.09,"vi":"Bạn làm phần thực hành ngay dưới video, rồi sang bài Cài môi trường để có Tomcat chạy trên máy của mình."}
       ]
     },
-    "prj301-http-servlet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-02-http-servlet-dau-tien-b0fdc7cc.mp4","durationSec":436.99,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-http-servlet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-02-http-servlet-dau-tien-b0fdc7cc.mp4","durationSec":436.99,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7064f025c5a6f474","etag":"a4b5454fee4e72d5ff975634c57657ae","kichThuoc":34358255,"giay":442,"goc":1796382442463,"noiDung":"99b4744d6746e305"},
       "parts": [
         {"t":0,"den":128.59,"ten":"Ôn nhanh · hôm nay · Một trang web đến với bạn thế nào"},
         {"t":128.59,"den":237.99,"ten":"Mã trạng thái: 200, 404, 500, 302"},
@@ -6589,7 +6589,7 @@
         {"t":427.85,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 1.2: cấu trúc dự án, web.xml và triển khai."}
       ]
     },
-    "prj301-init-context-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-05-init-param-servletcontext-validate-21ae010a.mp4","durationSec":451.92,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-init-context-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-05-init-param-servletcontext-validate-21ae010a.mp4","durationSec":451.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b544175d6e4ab8de","etag":"2fa7e30722f7a489e38c85173041542a","kichThuoc":39759580,"giay":457,"goc":1796383790588,"noiDung":"cb859b75726a6d15"},
       "parts": [
         {"t":0,"den":96.1,"ten":"Ôn nhanh · hôm nay · Cấu hình viết cứng trong mã"},
         {"t":96.1,"den":185.02,"ten":"Chạy thật: đọc cấu hình trong init"},
@@ -6677,7 +6677,7 @@
         {"t":446.03,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài ôn tập chương hai."}
       ]
     },
-    "prj301-jdbc-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-05-statement-resultset-crud-ad44b2bb.mp4","durationSec":369.08,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-jdbc-crud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-05-statement-resultset-crud-ad44b2bb.mp4","durationSec":369.08,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"196cad6304cd01a0","etag":"d4979c59fa0baff3eb67b21bb4f064bf","kichThuoc":29139319,"giay":374,"goc":1795628384909,"noiDung":"7df233345dfd911a"},
       "parts": [
         {"t":0,"den":89.29,"ten":"Ôn nhanh · hôm nay · Ba loại statement"},
         {"t":89.29,"den":192.74,"ten":"Một DAO đầy đủ · Sửa, xoá: con số cho biết có khớp không"},
@@ -6736,7 +6736,7 @@
         {"t":362.28,"vi":"Bạn làm phần thực hành, rồi sang bài 5.4: giao dịch và connection pool."}
       ]
     },
-    "prj301-jdbc-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-03-ket-noi-csdl-an-toan-c26742d8.mp4","durationSec":304.81,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-jdbc-dao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-03-ket-noi-csdl-an-toan-c26742d8.mp4","durationSec":304.81,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4eb44aee5e6c3bc1","etag":"2f3d9b048ffd52f2f554291081ce9ab0","kichThuoc":24704492,"giay":310,"goc":1795620301324,"noiDung":"0cf16cdc4aedec8a"},
       "parts": [
         {"t":0,"den":99.33,"ten":"Ôn nhanh · hôm nay · Năm bước trong một khối"},
         {"t":99.32,"den":169.34,"ten":"Luôn PreparedStatement · Đòn phá dữ liệu: DROP TABLE"},
@@ -6785,7 +6785,7 @@
         {"t":296.27,"vi":"Bạn làm phần thực hành, rồi sang bài 5.2: driver JDBC và kết nối SQL Server."}
       ]
     },
-    "prj301-jdbc-driver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-04-driver-jdbc-ket-noi-sql-server-9050e64f.mp4","durationSec":386.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-jdbc-driver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-04-driver-jdbc-ket-noi-sql-server-9050e64f.mp4","durationSec":386.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7660917ab1e5464e","etag":"e6e7c383abfbaf92961eafda3415e193","kichThuoc":30338946,"giay":392,"goc":1796458913066,"noiDung":"60ca8847935c6a3d"},
       "parts": [
         {"t":0,"den":104.37,"ten":"Ôn nhanh · hôm nay · Bốn loại driver: một xu hướng"},
         {"t":104.37,"den":207.34,"ten":"Giải mã chuỗi kết nối"},
@@ -6840,7 +6840,7 @@
         {"t":379.04,"vi":"Bạn làm phần thực hành, rồi sang bài 5.3: Statement, ResultSet và CRUD."}
       ]
     },
-    "prj301-jpa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-02-entity-entitymanager-5126a839.mp4","durationSec":360.07,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-jpa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-02-entity-entitymanager-5126a839.mp4","durationSec":360.07,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7db432cc705c7d6f","etag":"943d9513ec79bd6960f9899ef0c03e6c","kichThuoc":30944863,"giay":365,"goc":1795626111209,"noiDung":"5d4efccc2c11b384"},
       "parts": [
         {"t":0,"den":93.39,"ten":"Ôn nhanh · hôm nay · Thôi viết SQL bằng tay"},
         {"t":93.39,"den":188.1,"ten":"find — chọn theo khoá chính · persist — thêm"},
@@ -6896,7 +6896,7 @@
         {"t":352.56,"vi":"Bài sau, 7.2: persistence.xml, JPQL và quan hệ."}
       ]
     },
-    "prj301-jpa-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-03-persistence-jpql-quan-he-ea8c2c33.mp4","durationSec":497.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-jpa-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-03-persistence-jpql-quan-he-ea8c2c33.mp4","durationSec":497.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"322a8d996feb81a7","etag":"a4b28d2d25ead779e6c0a2776e7501cf","kichThuoc":45510701,"giay":503,"goc":1795626606467,"noiDung":"d63634d6c1733d82"},
       "parts": [
         {"t":0,"den":100.93,"ten":"Ôn nhanh · hôm nay · persistence.xml"},
         {"t":100.93,"den":178.82,"ten":"Đừng để nó xoá bảng · Vòng đời EntityManager"},
@@ -6964,7 +6964,7 @@
         {"t":492.75,"vi":"Bài sau, 7.3: thực hành Chương 7."}
       ]
     },
-    "prj301-jsp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-07-jsp-lam-view-el-jstl-53a3f4ec.mp4","durationSec":293.06,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-jsp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-07-jsp-lam-view-el-jstl-53a3f4ec.mp4","durationSec":293.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2a33317141abde7","etag":"0d7a73972d0b7129dc0d7158400e3b80","kichThuoc":21969850,"giay":298,"goc":1796384458377,"noiDung":"d359cc98033d14f0"},
       "parts": [
         {"t":0,"den":97.34,"ten":"Ôn nhanh · hôm nay · Vì sao không nhồi HTML vào servlet"},
         {"t":97.34,"den":169.25,"ten":"EL: dollar user chấm name · JSTL: c:forEach, c:if"},
@@ -7018,7 +7018,7 @@
         {"t":282.97,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 3.2: bên trong một JSP, chỉ thị, scriptlet và đối tượng ngầm định."}
       ]
     },
-    "prj301-jsp-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-08-ben-trong-mot-jsp-b7cf1b97.mp4","durationSec":355.95,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-jsp-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-08-ben-trong-mot-jsp-b7cf1b97.mp4","durationSec":355.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6a814d99904d4ac","etag":"2bf4e63eb38db4bee55d2010f3ae706f","kichThuoc":27719124,"giay":361,"goc":1796384175924,"noiDung":"06d8b10d736ad3ec"},
       "parts": [
         {"t":0,"den":101.25,"ten":"Ôn nhanh · hôm nay · JSP là một servlet trá hình"},
         {"t":101.25,"den":191.09,"ten":"Bốn loại thẻ JSP · Chín đối tượng ngầm định"},
@@ -7084,7 +7084,7 @@
         {"t":350.67,"vi":"Bài sau là 3.3: Expression Language đầy đủ."}
       ]
     },
-    "prj301-jstl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-10-jstl-core-dinh-dang-ham-7f08536d.mp4","durationSec":298.88,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-jstl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-10-jstl-core-dinh-dang-ham-7f08536d.mp4","durationSec":298.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ae05931120bb88f0","etag":"9ef661ecbbc54577d9a10141dec1fb3c","kichThuoc":24187041,"giay":304,"goc":1796383118781,"noiDung":"d7c2e67c69308b8a"},
       "parts": [
         {"t":0,"den":72.83,"ten":"Ôn nhanh · hôm nay · Khai taglib và jar"},
         {"t":72.83,"den":138.36,"ten":"Thẻ core bạn thật sự dùng · Định dạng số, tiền, ngày"},
@@ -7140,7 +7140,7 @@
         {"t":292.34,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 3.5: custom tag."}
       ]
     },
-    "prj301-listener": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-04-listener-d9968434.mp4","durationSec":544.64,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-listener": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-04-listener-d9968434.mp4","durationSec":544.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8bcb99aa9fd7d59f","etag":"8aa74a5e305e356b77819f92d83d6ea0","kichThuoc":49285005,"giay":550,"goc":1795633068980,"noiDung":"7e016a72ab1386d3"},
       "parts": [
         {"t":0,"den":135.55,"ten":"Mở đầu · bài này học gì"},
         {"t":135.55,"den":212.78,"ten":"Chạy thật: vừa triển khai"},
@@ -7244,7 +7244,7 @@
         {"t":536.96,"vi":"Bài sau, 8.3: thực hành filter và listener, cùng thuật ngữ và tóm tắt chương."}
       ]
     },
-    "prj301-luyen-pe-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-03-luyen-pe-1-thu-vien-1e7c3ab8.mp4","durationSec":1493.93,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-luyen-pe-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-03-luyen-pe-1-thu-vien-1e7c3ab8.mp4","durationSec":1493.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c2693dfee3bab773","etag":"b145f2271780c7d46b05747a9ba588ef","kichThuoc":154380747,"giay":1499,"goc":1795018621325,"noiDung":"181d4d3ab0ce389d"},
       "parts": [
         {"t":0,"den":176.55,"ten":"Mở đầu · bài này học gì"},
         {"t":176.55,"den":355.58,"ten":"Câu cuối rất quan trọng"},
@@ -7569,7 +7569,7 @@
         {"t":1489.83,"vi":"Bài sau là Luyện PE hai, đặt phòng khách sạn."}
       ]
     },
-    "prj301-luyen-pe-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-04-luyen-pe-2-khach-san-ee044b61.mp4","durationSec":1475.13,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-luyen-pe-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-04-luyen-pe-2-khach-san-ee044b61.mp4","durationSec":1475.13,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"91fd51d339041f5b","etag":"7293847700ec0b1b70d73ad0c396cba2","kichThuoc":159888674,"giay":1480,"goc":1794943336006,"noiDung":"0f86f84380e2e842"},
       "parts": [
         {"t":0,"den":183.22,"ten":"Mở đầu · bài này học gì"},
         {"t":183.22,"den":363.17,"ten":"Tầng từ một tới hai mươi"},
@@ -7893,7 +7893,7 @@
         {"t":1471.18,"vi":"Bài sau là Luyện PE ba, điểm sinh viên."}
       ]
     },
-    "prj301-luyen-pe-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-05-luyen-pe-3-diem-sinh-vien-bfd04697.mp4","durationSec":1563.33,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-luyen-pe-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/14-thi-cuoi-ky/14-05-luyen-pe-3-diem-sinh-vien-bfd04697.mp4","durationSec":1563.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"206fec942ef1534b","etag":"b583aa2705fd1590c63b0213d2a00a56","kichThuoc":162882551,"giay":1569,"goc":1794950321485,"noiDung":"4c84e2bc3def7d92"},
       "parts": [
         {"t":0,"den":183.9,"ten":"Mở đầu · bài này học gì"},
         {"t":183.9,"den":362.01,"ten":"Câu ba, hai điểm rưỡi"},
@@ -8213,7 +8213,7 @@
         {"t":1561.33,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "prj301-mvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-02-model-view-controller-phoi-hop-94b04bd2.mp4","durationSec":295.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-mvc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-02-model-view-controller-phoi-hop-94b04bd2.mp4","durationSec":295.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"63c0e4f4ef8f1d6a","etag":"bded06dfc0adbb0d8d85dc070064643d","kichThuoc":23701115,"giay":300,"goc":1795620454118,"noiDung":"1a80b2cc9535a993"},
       "parts": [
         {"t":0,"den":100.34,"ten":"Ôn nhanh · hôm nay · Ba vai trò, mỗi cái một việc"},
         {"t":100.34,"den":168.3,"ten":"Forward sau POST: F5 thì sao? · View được bảo vệ"},
@@ -8261,7 +8261,7 @@
         {"t":288.31,"vi":"Bạn làm phần thực hành, rồi sang bài 6.2: front controller trong thực chiến."}
       ]
     },
-    "prj301-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/12-nang-cao-bao-mat-spring/12-01-bao-mat-van-hanh-spring-df6b2cba.mp4","durationSec":1121.93,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/12-nang-cao-bao-mat-spring/12-01-bao-mat-van-hanh-spring-df6b2cba.mp4","durationSec":1121.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bd4714098f759d17","etag":"0afbc4abf05769558c8682f9be55cd17","kichThuoc":100674459,"giay":1127,"goc":1794888107445,"noiDung":"8e3b0b322ebe238b"},
       "parts": [
         {"t":0,"den":85.27,"ten":"Mở đầu · bài này học gì"},
         {"t":85.27,"den":263.68,"ten":"Phần hai, vận hành"},
@@ -8521,7 +8521,7 @@
         {"t":1117.03,"vi":"Bài sau là loạt Chuyên sâu, từ Tomcat tới Spring."}
       ]
     },
-    "prj301-nt-0-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-01-de-bai-tac-nhan-use-case-c11bcd8d.mp4","durationSec":742.7,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-0-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-01-de-bai-tac-nhan-use-case-c11bcd8d.mp4","durationSec":742.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2de8439a3eeba57","etag":"f1463c069298cc07c5d2c1ae9e3f7a99","kichThuoc":58625671,"giay":748,"goc":1796171190817,"noiDung":"8efde18c78354e8c"},
       "parts": [
         {"t":0,"den":167.34,"ten":"Chào bạn · Dự án Nhà trọ SV · Vì sao đọc đề trước khi code"},
         {"t":167.34,"den":332.28,"ten":"Yêu cầu 1.1 — bốn tác nhân · Yêu cầu 1.2 — mười lăm use case"},
@@ -8645,7 +8645,7 @@
         {"t":730.48,"vi":"Giờ bạn mở CT Work, vào trang Phân tích của dự án, đọc kỹ use case của chính mình và tự viết luật cho từng cái, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-0-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-02-ban-do-mot-request-4e7845c3.mp4","durationSec":660.8,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-0-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-02-ban-do-mot-request-4e7845c3.mp4","durationSec":660.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"079fd5b43223d20d","etag":"20f6c583bb5aa3ca1b21cd4bc91a3822","kichThuoc":57454395,"giay":666,"goc":1796189036174,"noiDung":"bad3ddddc6175653"},
       "parts": [
         {"t":0,"den":186.08,"ten":"Chào bạn · Dự án Nhà trọ SV · Hộp đen ở giữa"},
         {"t":186.08,"den":338.45,"ten":"Cùng bức tranh đó, gọi theo MVC · Cây thư mục bản Ant"},
@@ -8748,7 +8748,7 @@
         {"t":649.07,"vi":"Giờ bạn mở bảng URL trên CT Work, tìm mọi dòng mang tên mình, và tự kể lại đường đi của từng dòng, rồi hẵng sang bài tiếp theo nhé."}
       ]
     },
-    "prj301-nt-0-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-03-doc-loi-log-tomcat-404-500-4da56f23.mp4","durationSec":655.43,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-0-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-03-doc-loi-log-tomcat-404-500-4da56f23.mp4","durationSec":655.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"619eda8519720841","etag":"20f6eb30ed0f5b7821b6d7396c724b9d","kichThuoc":53905037,"giay":661,"goc":1796171178748,"noiDung":"92e3ed4eab4a81c3"},
       "parts": [
         {"t":0,"den":120.15,"ten":"Chào bạn · Dự án Nhà trọ SV · Ba mươi phút hay ba mươi giây"},
         {"t":120.15,"den":266.65,"ten":"Lỗi thật nằm ở đâu · Mổ một dòng log thật"},
@@ -8858,7 +8858,7 @@
         {"t":647.31,"vi":"Sửa lại cho chạy, ghi hai dòng log vào sổ tay, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-0-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-04-git-mot-the-mot-nhanh-mot-pr-bdbbf17d.mp4","durationSec":572.44,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-0-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/90-du-an-nha-tro-khoi-dong/90-04-git-mot-the-mot-nhanh-mot-pr-bdbbf17d.mp4","durationSec":572.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f36af59e6f87e577","etag":"22f7be184d49e81084a1b354758be15e","kichThuoc":50971327,"giay":578,"goc":1796171099327,"noiDung":"666485f8a474f3b8"},
       "parts": [
         {"t":0,"den":83.5,"ten":"Chào bạn · Dự án Nhà trọ SV · Vì sao nhóm bắt buộc dùng Git"},
         {"t":83.5,"den":179.48,"ten":"Một thẻ, một nhánh, một Pull Request"},
@@ -8959,7 +8959,7 @@
         {"t":561.07,"vi":"Giờ bạn mở thẻ luyện Git của mình trên CT Work, làm đủ năm bước của bài luyện, chụp màn hình gửi vào thẻ, rồi hẵng sang chương tiếp theo nhé."}
       ]
     },
-    "prj301-nt-k-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-03-nt24-layout-chung-26cc0d3d.mp4","durationSec":589.63,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-k-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-03-nt24-layout-chung-26cc0d3d.mp4","durationSec":589.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c09eef64078e1f4","etag":"22b58c4a928cd637d27b1dfe863e7869","kichThuoc":45837765,"giay":595,"goc":1796171245084,"noiDung":"7b5e3f01c63576be"},
       "parts": [
         {"t":0,"den":139.41,"ten":"Chào bạn · Đổi vai sang Khoa · Thẻ NT-24 và nhánh mới"},
         {"t":139.41,"den":289.78,"ten":"Flash và Web: đồ nghề cho mọi servlet sau này"},
@@ -9048,7 +9048,7 @@
         {"t":579.37,"vi":"Giờ bạn mở thẻ của mình trên CT Work, làm trang thử với ba mảnh và một thông báo flash, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-k-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-04-nt30-dang-ky-1-bam-mat-khau-transaction-4ff32eb1.mp4","durationSec":579.62,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-k-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-04-nt30-dang-ky-1-bam-mat-khau-transaction-4ff32eb1.mp4","durationSec":579.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2701802324cc7392","etag":"45ef8fdcea43ed2c7490980e42df118a","kichThuoc":47439594,"giay":585,"goc":1796171374937,"noiDung":"b09bde57acf6637c"},
       "parts": [
         {"t":0,"den":83.03,"ten":"Chào bạn · Đăng ký người thuê, phần 1"},
         {"t":83.03,"den":227.21,"ten":"Băm mật khẩu: máy xay chỉ quay một chiều · Gõ PasswordHasher"},
@@ -9144,7 +9144,7 @@
         {"t":569.42,"vi":"Giờ bạn mở thẻ của mình trên CT Work, tự chạy PasswordHasher và phép thử rollback, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-k-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-05-nt30-dang-ky-2-kiem-server-prg-bfaf5673.mp4","durationSec":554.92,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-k-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-05-nt30-dang-ky-2-kiem-server-prg-bfaf5673.mp4","durationSec":554.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d59324a8c6ceae65","etag":"4e8ee67771ad78510b94153584875038","kichThuoc":53206107,"giay":560,"goc":1796171334672,"noiDung":"11986fb603f3b749"},
       "parts": [
         {"t":0,"den":85.53,"ten":"Chào bạn · Đăng ký người thuê, phần 2"},
         {"t":85.53,"den":175.17,"ten":"AuthService.register: mọi kiểm tra ở server"},
@@ -9239,7 +9239,7 @@
         {"t":545.03,"vi":"Giờ bạn mở thẻ của mình trên CT Work, viết sáu kịch bản curl cho form của bạn, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-l-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-01-nt21-tao-repo-tu-khung-93440d27.mp4","durationSec":593.91,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-l-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-01-nt21-tao-repo-tu-khung-93440d27.mp4","durationSec":593.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"17e6591d4a4c11fd","etag":"9d4bb9b1d02726ea090965e3a8049f8d","kichThuoc":48152008,"giay":599,"goc":1796187441362,"noiDung":"6bc17f3eb8620682"},
       "parts": [
         {"t":0,"den":89.9,"ten":"Chào bạn · Loạt nhập vai bắt đầu · Một file zip, ba cái máy"},
         {"t":89.9,"den":203.58,"ten":"Thẻ NT-21: đọc \"Xong khi\" trước"},
@@ -9324,7 +9324,7 @@
         {"t":584.11,"vi":"Giờ bạn mở thẻ của mình trên CT Work, làm lại đúng các bước này trên repo nháp, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-l-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-02-nt22-setup-sql-pr-dau-tien-9fedea26.mp4","durationSec":599.7,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-l-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-02-nt22-setup-sql-pr-dau-tien-9fedea26.mp4","durationSec":599.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b67dd1ab54dbe6de","etag":"1422223399075e30d5b6797819932acf","kichThuoc":49493410,"giay":605,"goc":1796174652902,"noiDung":"a9d29a28f3c0374d"},
       "parts": [
         {"t":0,"den":112.99,"ten":"Chào bạn · Pull Request đầu tiên"},
         {"t":112.99,"den":248.77,"ten":"Vì sao setup.sql chạy lại được · Bốn luật không bao giờ phá"},
@@ -9417,7 +9417,7 @@
         {"t":588.71,"vi":"Giờ bạn mở thẻ của mình trên CT Work, chạy setup.sql và mười bốn phép thử trên máy bạn, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-t-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-06-nt31-dang-nhap-1-mot-cau-bao-loi-dde56e1b.mp4","durationSec":549.04,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-t-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-06-nt31-dang-nhap-1-mot-cau-bao-loi-dde56e1b.mp4","durationSec":549.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dc9729b1483b0267","etag":"7621b4a19cbbac39bf16a7eeeeb94ef7","kichThuoc":46685371,"giay":554,"goc":1796176083533,"noiDung":"03102415130b160c"},
       "parts": [
         {"t":0,"den":128.21,"ten":"Chào bạn · Đổi vai sang Tú"},
         {"t":128.21,"den":273.73,"ten":"AccountDAO: Tú viết thêm vào file của Khoa"},
@@ -9514,7 +9514,7 @@
         {"t":539.23,"vi":"Giờ bạn mở thẻ của mình trên CT Work, đo thời gian đăng nhập sai trên bản của bạn, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-t-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-07-nt31-dang-nhap-2-session-moi-dang-xuat-7ac49c0c.mp4","durationSec":487.05,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-t-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-07-nt31-dang-nhap-2-session-moi-dang-xuat-7ac49c0c.mp4","durationSec":487.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b24a79823d44ba8","etag":"7ff2c4b2db9cb6a4fb2928410ce42b5d","kichThuoc":42104778,"giay":492,"goc":1796187321711,"noiDung":"76970953283cce31"},
       "parts": [
         {"t":0,"den":126.86,"ten":"Chào bạn · Sáu dòng nguy hiểm nhất"},
         {"t":126.86,"den":202.37,"ten":"Open redirect: chỉ quay về đường dẫn nội bộ"},
@@ -9591,7 +9591,7 @@
         {"t":476.6,"vi":"Giờ bạn mở thẻ của mình trên CT Work, thử mã phiên và bốn giá trị next trên bản của bạn, rồi hẵng sang tập tiếp theo nhé."}
       ]
     },
-    "prj301-nt-t-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-08-nt41-authorization-filter-d2285b83.mp4","durationSec":603.23,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-nt-t-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/91-nhap-vai-1-khung-csdl-tai-khoan/91-08-nt41-authorization-filter-d2285b83.mp4","durationSec":603.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3a4a2ca15c4cf562","etag":"7171fa33293db1e2df8c4215bff600dd","kichThuoc":54680572,"giay":608,"goc":1796187583618,"noiDung":"e2f8abdfac521e70"},
       "parts": [
         {"t":0,"den":84.41,"ten":"Chào bạn · Người gác cửa"},
         {"t":84.41,"den":254.93,"ten":"Vẽ trước: một người gác, ba câu hỏi · Gõ AuthorizationFilter"},
@@ -9686,7 +9686,7 @@
         {"t":592.74,"vi":"Giờ bạn mở thẻ của mình trên CT Work, thêm thử khu staff vào filter trên bản nháp, rồi hẵng sang chương tiếp theo nhé."}
       ]
     },
-    "prj301-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-04-thuc-hanh-chuong-1-dbe069ea.mp4","durationSec":610.97,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-04-thuc-hanh-chuong-1-dbe069ea.mp4","durationSec":610.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"64d8f849ff4606ae","etag":"f4aafb7cca1b06911d57c4319823124a","kichThuoc":49851948,"giay":616,"goc":1796381988932,"noiDung":"6c40e998acfc4843"},
       "parts": [
         {"t":0,"den":105.06,"ten":"Ôn nhanh · hôm nay · Bài 1 · Gọi tên từng dòng"},
         {"t":105.06,"den":258.07,"ten":"Bài 2 · Trang động biết kiểm tra dữ liệu"},
@@ -9796,7 +9796,7 @@
         {"t":601.07,"vi":"Chương 2 đi sâu vào servlet: vòng đời, tham số, forward và redirect, bắt đầu từ bộ slide prj1 phần hai."}
       ]
     },
-    "prj301-on-ch10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-07-thuc-hanh-chuong-10-9bf117a2.mp4","durationSec":926.61,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-on-ch10": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/10-ai-trong-java-web/10-07-thuc-hanh-chuong-10-9bf117a2.mp4","durationSec":926.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"03a59e28f6e7589a","etag":"2dae4bcc3dfb03022eabdb52c1107ed9","kichThuoc":85416348,"giay":932,"goc":1794867899323,"noiDung":"c4b73960af8ab2fe"},
       "parts": [
         {"t":0,"den":120.88,"ten":"Mở đầu · bài này học gì"},
         {"t":120.88,"den":235.09,"ten":"Chạy thật trên Chromium"},
@@ -9985,7 +9985,7 @@
         {"t":918.5,"vi":"Sau đó là ba đề luyện PE, mỗi đề 85 phút, rồi tới thi cuối kỳ. Chúc bạn học tốt."}
       ]
     },
-    "prj301-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-06-thuc-hanh-chuong-2-14f770be.mp4","durationSec":668.1,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-06-thuc-hanh-chuong-2-14f770be.mp4","durationSec":668.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"54caaaa76e66b4cc","etag":"71928be79df31c3b03c48724b87e4765","kichThuoc":58942469,"giay":673,"goc":1796384057294,"noiDung":"70ca765583fdb526"},
       "parts": [
         {"t":0,"den":105.01,"ten":"Ôn nhanh · hôm nay · Bài 1 · Servlet nào trả lời?"},
         {"t":105.01,"den":237.16,"ten":"Bài 2 · Bộ đếm có cấu hình, vòng đời gọn"},
@@ -10106,7 +10106,7 @@
         {"t":659.84,"vi":"Chương 3 chuyển sang JSP, EL và JSTL, bắt đầu từ bộ slide prj3 phần một."}
       ]
     },
-    "prj301-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-12-thuc-hanh-chuong-3-3e7daf01.mp4","durationSec":574.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-12-thuc-hanh-chuong-3-3e7daf01.mp4","durationSec":574.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"64e1d25461f87e63","etag":"f395008d9e2e0850f9dcea6a53dfbef3","kichThuoc":50626642,"giay":580,"goc":1795620961897,"noiDung":"2f45197a3b8e7e4a"},
       "parts": [
         {"t":0,"den":97.97,"ten":"Ôn nhanh · hôm nay · Bài 1 · Danh sách xe nhóm theo loại"},
         {"t":97.97,"den":205,"ten":"Bài 2 · Form đặt xe giữ giá trị"},
@@ -10188,7 +10188,7 @@
         {"t":566.22,"vi":"Chương 4 là bốn phạm vi, session và cookie: cách web ghi nhớ người dùng giữa các request."}
       ]
     },
-    "prj301-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-05-thuc-hanh-chuong-4-52438872.mp4","durationSec":525.71,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-05-thuc-hanh-chuong-4-52438872.mp4","durationSec":525.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"757435ce22a5e79b","etag":"8b0bd53b6b8963d65682dc2eadd4270e","kichThuoc":50178692,"giay":531,"goc":1796385689629,"noiDung":"c35e39f2c4a07d75"},
       "parts": [
         {"t":0,"den":89.42,"ten":"Ôn nhanh · hôm nay"},
         {"t":89.42,"den":203.14,"ten":"Bài 2 · Giỏ hàng trong session"},
@@ -10284,7 +10284,7 @@
         {"t":517.04,"vi":"Chương 5 là JDBC: nối ứng dụng với cơ sở dữ liệu thật, thay cho Catalog viết cứng hôm nay."}
       ]
     },
-    "prj301-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-07-thuc-hanh-chuong-5-2ed6fc05.mp4","durationSec":493.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-07-thuc-hanh-chuong-5-2ed6fc05.mp4","durationSec":493.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aa79f4026a4a3d26","etag":"7cebe72325107f56390edc614c114b84","kichThuoc":41978448,"giay":498,"goc":1795620921620,"noiDung":"48acbca57d4d4c22"},
       "parts": [
         {"t":0,"den":82.16,"ten":"Ôn nhanh · hôm nay · Bài 1 · Sửa chuỗi kết nối"},
         {"t":82.16,"den":158.93,"ten":"Bài 2 · Statement hay PreparedStatement?"},
@@ -10356,7 +10356,7 @@
         {"t":484.51,"vi":"Chương 6 là kiến trúc MVC: ghép controller, DAO và JSP thành một ứng dụng hoàn chỉnh."}
       ]
     },
-    "prj301-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-05-thuc-hanh-chuong-6-4d303fda.mp4","durationSec":500.3,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-05-thuc-hanh-chuong-6-4d303fda.mp4","durationSec":500.3,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7b513691557f1390","etag":"305ad3e6ce415a9d29e606387b6fc6e2","kichThuoc":43346312,"giay":506,"goc":1795626212912,"noiDung":"87f0c9170e3ba4c6"},
       "parts": [
         {"t":0,"den":83.71,"ten":"Ôn nhanh · hôm nay · Bài 1 · Dòng này thuộc về đâu?"},
         {"t":83.71,"den":178.2,"ten":"Bài 2 · Tách một servlet ôm hết"},
@@ -10426,7 +10426,7 @@
         {"t":492.23,"vi":"Chương 7 là JPA: để framework ánh xạ đối tượng và bảng, thay cho JDBC viết tay."}
       ]
     },
-    "prj301-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-04-thuc-hanh-chuong-7-e5c3a53f.mp4","durationSec":573.5,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-04-thuc-hanh-chuong-7-e5c3a53f.mp4","durationSec":573.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f1bc00aceeea3b51","etag":"f1d82ea3c93bd8c2175b15ef8c593020","kichThuoc":53454084,"giay":579,"goc":1795627310937,"noiDung":"15b4a550f529eaed"},
       "parts": [
         {"t":0,"den":81.2,"ten":"Mở đầu · bài này học gì"},
         {"t":81.2,"den":172.74,"ten":"Chạy thật: mười một thiết bị kèm tên…"},
@@ -10526,7 +10526,7 @@
         {"t":564.35,"vi":"Chương 8 là Filter và Listener: mã chạy trước mọi request, và mã phản ứng với sự kiện của Tomcat."}
       ]
     },
-    "prj301-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-05-thuc-hanh-chuong-8-f9f9b020.mp4","durationSec":657,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-05-thuc-hanh-chuong-8-f9f9b020.mp4","durationSec":657,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"677f1730048f81ba","etag":"32d8c4c6f0f5f5b48b224e4f9e1ef002","kichThuoc":63619126,"giay":662,"goc":1795633694151,"noiDung":"d43198dec9657487"},
       "parts": [
         {"t":0,"den":114.09,"ten":"Mở đầu · bài này học gì"},
         {"t":114.09,"den":208,"ten":"Chạy thật: curl bỏ cuộc sau năm mươi…"},
@@ -10643,7 +10643,7 @@
         {"t":649.71,"vi":"Chương 9 ghép front-end với back-end, mở đầu bằng tải tệp lên với MultipartConfig."}
       ]
     },
-    "prj301-pagination": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-04-tim-kiem-sap-xep-phan-trang-221aac68.mp4","durationSec":324.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-pagination": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-04-tim-kiem-sap-xep-phan-trang-221aac68.mp4","durationSec":324.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cbb65653b47250c7","etag":"7a7aab3436abdd73d1871f33ef6fc36b","kichThuoc":26968123,"giay":329,"goc":1795621280191,"noiDung":"bfc7c7c6114934d2"},
       "parts": [
         {"t":0,"den":98.57,"ten":"Ôn nhanh · hôm nay"},
         {"t":98.57,"den":166.67,"ten":"Controller: đừng bao giờ tin URL"},
@@ -10694,7 +10694,7 @@
         {"t":318.12,"vi":"Bạn làm phần thực hành, rồi sang bài 6.4: thực hành Chương 6."}
       ]
     },
-    "prj301-request-response": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-04-request-response-chuyen-sau-3d19e594.mp4","durationSec":408.98,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-request-response": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-04-request-response-chuyen-sau-3d19e594.mp4","durationSec":408.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9762f8dc04b7d393","etag":"3d5c24fef070675c83b43d916e337c85","kichThuoc":31816385,"giay":414,"goc":1796382964738,"noiDung":"08e18922d9329d08"},
       "parts": [
         {"t":0,"den":111.62,"ten":"Ôn nhanh · hôm nay · Bốn phương thức đọc dữ liệu vào"},
         {"t":111.62,"den":226.12,"ten":"GET và POST ở mức mã · Điều khiển response"},
@@ -10770,7 +10770,7 @@
         {"t":399.78,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 2.3: tham số khởi tạo, ServletContext và kiểm tra form."}
       ]
     },
-    "prj301-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-02-bon-pham-vi-cbbe1d7f.mp4","durationSec":258.56,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-02-bon-pham-vi-cbbe1d7f.mp4","durationSec":258.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"740f5423b9a64593","etag":"66926577982f112fc236ea842c54ad27","kichThuoc":19513715,"giay":264,"goc":1796385374212,"noiDung":"f3bc5b5ff4753a42"},
       "parts": [
         {"t":0,"den":64.75,"ten":"Ôn nhanh · hôm nay · Bốn phạm vi"},
         {"t":64.75,"den":117.74,"ten":"Chạy thật: bốn bộ đếm · Đăng nhập dùng session"},
@@ -10824,7 +10824,7 @@
         {"t":251.5,"vi":"Bạn làm phần thực hành, rồi sang bài 4.2: cookie và session trong thực tế."}
       ]
     },
-    "prj301-servlet-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-03-vong-doi-tham-so-forward-redirect-c62ab405.mp4","durationSec":408.61,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-servlet-sau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-03-vong-doi-tham-so-forward-redirect-c62ab405.mp4","durationSec":408.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a76bf3fa4f58a975","etag":"e05889c6e285d23a2f3b04b2b1ce51e2","kichThuoc":31804812,"giay":414,"goc":1796382246544,"noiDung":"ff6c9d32d490d844"},
       "parts": [
         {"t":0,"den":111.26,"ten":"Ôn nhanh · hôm nay · Vòng đời và một đối tượng dùng chung"},
         {"t":111.26,"den":190.79,"ten":"Đọc tham số từ form"},
@@ -10901,7 +10901,7 @@
         {"t":400.44,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 2.2: đối tượng request và response chuyên sâu."}
       ]
     },
-    "prj301-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-01-slide-cs1-1-tomcat-spring-3328b50e.mp4","durationSec":1133.6,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-01-slide-cs1-1-tomcat-spring-3328b50e.mp4","durationSec":1133.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9ae71ca0213560ca","etag":"300947f6fdbfe64838ff02d46dcec4b1","kichThuoc":121688778,"giay":1139,"goc":1794890564925,"noiDung":"544687acf1e332b4"},
       "parts": [
         {"t":0,"den":183.43,"ten":"Mở đầu · bài này học gì"},
         {"t":183.43,"den":361.96,"ten":"Slide ba: bên trong Tomcat là một cây…"},
@@ -11119,7 +11119,7 @@
         {"t":1125.68,"vi":"Bài sau, phần hai của CS.1: starter, tự cấu hình, và Tomcat nằm trong tệp jar."}
       ]
     },
-    "prj301-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-02-slide-cs1-2-tomcat-spring-18c8a535.mp4","durationSec":1549.28,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-02-slide-cs1-2-tomcat-spring-18c8a535.mp4","durationSec":1549.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7b26da2afa74a03d","etag":"bd368037779e5714b2b4c0dca45af5d2","kichThuoc":160062480,"giay":1555,"goc":1794902092566,"noiDung":"9e447611be78b5d6"},
       "parts": [
         {"t":0,"den":90.41,"ten":"Mở đầu · bài này học gì"},
         {"t":90.41,"den":227.14,"ten":"Ví dụ: nếu có lớp A trên classpath"},
@@ -11406,7 +11406,7 @@
         {"t":1538.97,"vi":"Bài sau là bài tập CS.1: tự chuyển HelloServlet, dời cấu hình sang YAML, sửa lỗi hai bean, và đổi bean bằng profile."}
       ]
     },
-    "prj301-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-05-slide-cs2-1-spring-mvc-a14a11c7.mp4","durationSec":1222.65,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-05-slide-cs2-1-spring-mvc-a14a11c7.mp4","durationSec":1222.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6a6131e7c192c908","etag":"869131d9a6dd38914f7ff06d3fda5a59","kichThuoc":134675759,"giay":1228,"goc":1794900235035,"noiDung":"46fea375262e192f"},
       "parts": [
         {"t":0,"den":182.8,"ten":"Mở đầu · bài này học gì"},
         {"t":182.8,"den":355.82,"ten":"Giờ chạy thật bản Spring Boot"},
@@ -11650,7 +11650,7 @@
         {"t":1214.51,"vi":"Bài sau là phần hai: PRG với flash, trang lỗi, mã trạng thái REST và ProblemDetail."}
       ]
     },
-    "prj301-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-06-slide-cs2-2-spring-mvc-499dc890.mp4","durationSec":1243.88,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-06-slide-cs2-2-spring-mvc-499dc890.mp4","durationSec":1243.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a8a98e2dfc9bf8cd","etag":"69384baef54cf0871a24e2faa39e2bba","kichThuoc":137544942,"giay":1249,"goc":1794918795543,"noiDung":"1e1aabc9833665ca"},
       "parts": [
         {"t":0,"den":129.52,"ten":"Mở đầu · bài này học gì"},
         {"t":129.52,"den":208.28,"ten":"Chạy thật. Đây là DeviceService của bản Boot"},
@@ -11904,7 +11904,7 @@
         {"t":1235.3,"vi":"Bài sau là phần bài tập của CS.2: tự làm mã trạng thái REST, PRG, và interceptor."}
       ]
     },
-    "prj301-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-09-slide-cs3-1-du-lieu-6651d996.mp4","durationSec":1339.99,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-09-slide-cs3-1-du-lieu-6651d996.mp4","durationSec":1339.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"57822c14bb6adc8b","etag":"3a67a095e7627ca4ec1ad27dbd9f5c84","kichThuoc":148816107,"giay":1345,"goc":1796293869268,"noiDung":"375765e4362a7808"},
       "parts": [
         {"t":0,"den":174.86,"ten":"Mở đầu · bài này học gì"},
         {"t":174.86,"den":273.57,"ten":"Cách một, JDBC thuần"},
@@ -12155,7 +12155,7 @@
         {"t":1331.21,"vi":"Bài sau là phần hai của deck: N cộng một, Transactional, open-in-view, và ddl-auto."}
       ]
     },
-    "prj301-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-10-slide-cs3-2-du-lieu-03557478.mp4","durationSec":1341.76,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-10-slide-cs3-2-du-lieu-03557478.mp4","durationSec":1341.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2e279434a6583e01","etag":"770dc620adc8c8b460eb17b74f4e9c50","kichThuoc":144004614,"giay":1347,"goc":1794918957600,"noiDung":"0070e2283a496d87"},
       "parts": [
         {"t":0,"den":110.48,"ten":"Mở đầu · bài này học gì"},
         {"t":110.48,"den":230.6,"ten":"Vì sao ba mà không phải tám?"},
@@ -12422,7 +12422,7 @@
         {"t":1332.51,"vi":"Bài sau là bài tập của deck Chuyên sâu ba: DAO bằng JdbcClient, sửa N cộng một, thêm migration, sửa lỗi tự gọi."}
       ]
     },
-    "prj301-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-13-slide-cs4-1-bao-mat-012b4eae.mp4","durationSec":1531.52,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-13-slide-cs4-1-bao-mat-012b4eae.mp4","durationSec":1531.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f5bac7ea21b3402f","etag":"7418a7c9155609d584eac815f4e8045f","kichThuoc":159782637,"giay":1537,"goc":1794934691324,"noiDung":"179b9812dbed215f"},
       "parts": [
         {"t":0,"den":97.98,"ten":"Mở đầu · bài này học gì"},
         {"t":97.98,"den":225.74,"ten":"Phần hai chuyển sang API cho React"},
@@ -12721,7 +12721,7 @@
         {"t":1529.34,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-14-slide-cs4-2-bao-mat-08cca574.mp4","durationSec":2053.3,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-14-slide-cs4-2-bao-mat-08cca574.mp4","durationSec":2053.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4b50d16a70ac6419","etag":"5f67bf1325ebe44e59104432cadc0913","kichThuoc":213024749,"giay":2059,"goc":1794936553076,"noiDung":"fea7a82f04d3c283"},
       "parts": [
         {"t":0,"den":181.4,"ten":"Mở đầu · bài này học gì"},
         {"t":181.4,"den":328.39,"ten":"Chạy thật trên ứng dụng phong-lab-sec của phần…"},
@@ -13105,7 +13105,7 @@
         {"t":2041.54,"vi":"Bài sau là bài tập của CS bốn: nâng cấp mật khẩu, IDOR, CORS, filter JWT và CSRF. Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-17-slide-cs5-1-kien-truc-de878aa6.mp4","durationSec":1376.18,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-17-slide-cs5-1-kien-truc-de878aa6.mp4","durationSec":1376.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4b4a0b7fe038de73","etag":"43da34e77ec88912f12ef297ceec13f2","kichThuoc":143226407,"giay":1381,"goc":1794934549388,"noiDung":"cd68dbc7cb2e8255"},
       "parts": [
         {"t":0,"den":168.73,"ten":"Mở đầu · bài này học gì"},
         {"t":168.73,"den":247.67,"ten":"Chạy thật. Ta khởi động lf-tinh-nang trong container"},
@@ -13374,7 +13374,7 @@
         {"t":1373.98,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-18-slide-cs5-2-kien-truc-e44a31e5.mp4","durationSec":1445.62,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-18-slide-cs5-2-kien-truc-e44a31e5.mp4","durationSec":1445.62,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"31a1846dca1b7263","etag":"3efae1d5e1ae85ea89e21d745c24a44e","kichThuoc":139959857,"giay":1451,"goc":1794934928860,"noiDung":"75c96d9082eb6287"},
       "parts": [
         {"t":0,"den":124.59,"ten":"Mở đầu · bài này học gì"},
         {"t":124.59,"den":225.48,"ten":"Chạy thật. Ta khởi động lf-tinh-nang với profile…"},
@@ -13654,7 +13654,7 @@
         {"t":1443.53,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-21-slide-cs6-1-test-1fe01ef1.mp4","durationSec":1359.77,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-21-slide-cs6-1-test-1fe01ef1.mp4","durationSec":1359.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c63a110b7aa8fe14","etag":"aad14d87fa56cf608c10565484032039","kichThuoc":139598037,"giay":1365,"goc":1794935099832,"noiDung":"575bda025142bc6a"},
       "parts": [
         {"t":0,"den":166.8,"ten":"Mở đầu · bài này học gì"},
         {"t":166.8,"den":247.6,"ten":"Trước khi viết test"},
@@ -13927,7 +13927,7 @@
         {"t":1357.62,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-22-slide-cs6-2-dong-goi-eaf6c28e.mp4","durationSec":1220.38,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-22-slide-cs6-2-dong-goi-eaf6c28e.mp4","durationSec":1220.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"973f72ae62f1cbe0","etag":"c12a582539075d69185324bf04bfacb5","kichThuoc":125255348,"giay":1226,"goc":1794937723091,"noiDung":"2a81630f74e5b84d"},
       "parts": [
         {"t":0,"den":146.58,"ten":"Mở đầu · bài này học gì"},
         {"t":146.58,"den":326.44,"ten":"Chạy thật. Bên trái là WAR của servlet…"},
@@ -14173,7 +14173,7 @@
         {"t":1209.4,"vi":"Bài sau là bài tập CS sáu: giá trị biên, Mockito, một Dockerfile cho production, và một job deploy. Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-25-slide-cs7-1-capstone-2fe4b4e4.mp4","durationSec":1622.63,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-25-slide-cs7-1-capstone-2fe4b4e4.mp4","durationSec":1622.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"35ed0a7048dfebbb","etag":"67b2c0832aecd94cff60eb31fe6dea45","kichThuoc":171652949,"giay":1628,"goc":1794940762895,"noiDung":"a658c8454c751686"},
       "parts": [
         {"t":0,"den":122.93,"ten":"Mở đầu · bài này học gì"},
         {"t":122.93,"den":296.37,"ten":"Phần hai làm phần khó"},
@@ -14453,7 +14453,7 @@
         {"t":1620.57,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-26-slide-cs7-2-capstone-847ae945.mp4","durationSec":1576.41,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/13-chuyen-sau-servlet-spring-boot/13-26-slide-cs7-2-capstone-847ae945.mp4","durationSec":1576.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4d3b4d0d0b99ee7e","etag":"e39d083887c20c7773179f49ad3cd275","kichThuoc":179644109,"giay":1582,"goc":1794942290025,"noiDung":"bbe806c09ff3d44d"},
       "parts": [
         {"t":0,"den":184.58,"ten":"Mở đầu · bài này học gì"},
         {"t":184.58,"den":289.58,"ten":"Tám luồng chờ ở vạch CountDownLatch"},
@@ -14751,7 +14751,7 @@
         {"t":1566.47,"vi":"Bài sau là bài tập của deck bảy: lỗi ràng buộc, IPN đua, ngày báo cáo, sort và chữ ký. Hẹn gặp lại."}
       ]
     },
-    "prj301-slide-prj1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-01-slide-prj1-1-web-hoat-dong-529e3952.mp4","durationSec":1080.79,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/01-web-hoat-dong-ra-sao/01-01-slide-prj1-1-web-hoat-dong-529e3952.mp4","durationSec":1080.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ceca85bb19d37e7","etag":"b089d89bff1982e9b915d858bfa997e8","kichThuoc":100437930,"giay":1086,"goc":1796383054844,"noiDung":"a7508d69664afbed"},
       "parts": [
         {"t":0,"den":99.85,"ten":"Ôn nhanh · hôm nay · Slide 1 · Session 1"},
         {"t":99.85,"den":186.72,"ten":"Slide 3 · What is HTML? · Slide 4 · HTML Tags"},
@@ -14933,7 +14933,7 @@
         {"t":1070.89,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 1.1: HTTP, request, response và servlet đầu tiên."}
       ]
     },
-    "prj301-slide-prj1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-01-slide-prj1-2-servlet-vong-doi-form-10a22e02.mp4","durationSec":732.92,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-01-slide-prj1-2-servlet-vong-doi-form-10a22e02.mp4","durationSec":732.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d8b42802ac9500cc","etag":"c6d6c25452579891587c5373df47fd18","kichThuoc":71008009,"giay":738,"goc":1796383619567,"noiDung":"6ae7347fd8abf454"},
       "parts": [
         {"t":0,"den":123.21,"ten":"Ôn nhanh · hôm nay · Slide 17 · A Simple Servlet"},
         {"t":123.21,"den":239.73,"ten":"Slide 19 · The Servlet Life Cycle"},
@@ -15064,7 +15064,7 @@
         {"t":723.56,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 2.B: cấu trúc ứng dụng web, web.xml và WAR."}
       ]
     },
-    "prj301-slide-prj1-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-02-slide-prj1-3-web-xml-war-3fadd29c.mp4","durationSec":598.98,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj1-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/02-servlet-chuyen-sau/02-02-slide-prj1-3-web-xml-war-3fadd29c.mp4","durationSec":598.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ac4e5df64ed03901","etag":"c8fefb04db1b74321c0888370b1fb8c8","kichThuoc":55489656,"giay":604,"goc":1796382407695,"noiDung":"10252f5d3290565a"},
       "parts": [
         {"t":0,"den":87.71,"ten":"Ôn nhanh · hôm nay · Slide 32 · Web application"},
         {"t":87.71,"den":181.94,"ten":"Slide 34 · Thư mục đặc biệt dưới context root"},
@@ -15159,7 +15159,7 @@
         {"t":589.96,"vi":"Bạn làm phần thực hành dưới video, rồi sang bài 2.1: vòng đời, tham số, forward và redirect."}
       ]
     },
-    "prj301-slide-prj10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-01-slide-prj10-1-filter-5979d25b.mp4","durationSec":974.77,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-prj10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-01-slide-prj10-1-filter-5979d25b.mp4","durationSec":974.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f32f6c046775516d","etag":"9eb283c0c70362c76a67d32fd3be890c","kichThuoc":93030736,"giay":980,"goc":1795631917874,"noiDung":"889d98117125d154"},
       "parts": [
         {"t":0,"den":113.92,"ten":"Mở đầu · bài này học gì"},
         {"t":113.92,"den":284.69,"ten":"Chạy thật một filter tên GateFilter"},
@@ -15327,7 +15327,7 @@
         {"t":965.48,"vi":"Bài sau, 8.B: event listener, những sự kiện của ứng dụng, session và request."}
       ]
     },
-    "prj301-slide-prj11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-02-slide-prj11-1-listener-341e3ccb.mp4","durationSec":1108.35,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-slide-prj11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/08-filter-listener/08-02-slide-prj11-1-listener-341e3ccb.mp4","durationSec":1108.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6b91086930df9ab8","etag":"98b4b016228249397b03cb01168baaa6","kichThuoc":119667672,"giay":1114,"goc":1795632651695,"noiDung":"b41fe31e11f2b917"},
       "parts": [
         {"t":0,"den":180.2,"ten":"Mở đầu · bài này học gì"},
         {"t":180.2,"den":359.68,"ten":"Trong sessionDestroyed thì giải phóng thứ session đang…"},
@@ -15518,7 +15518,7 @@
         {"t":1101.54,"vi":"Bài sau, 8.1: filter trong thực tế, mã chạy trước mọi request."}
       ]
     },
-    "prj301-slide-prj2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-01-slide-prj2-1-jdbc-driver-9c67c18b.mp4","durationSec":594.63,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-01-slide-prj2-1-jdbc-driver-9c67c18b.mp4","durationSec":594.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f64d2bad7fb79d62","etag":"655fe561795eff1859f348f56b453b87","kichThuoc":65144925,"giay":600,"goc":1796387097964,"noiDung":"44501938caa655ee"},
       "parts": [
         {"t":0,"den":85.49,"ten":"Ôn nhanh · hôm nay"},
         {"t":85.49,"den":169.73,"ten":"Slide 3–4 · Mục tiêu · Nội dung · Slide 5 · Database và DBMS"},
@@ -15619,7 +15619,7 @@
         {"t":585.87,"vi":"Bài sau, 5.B: năm bước JDBC thành mã chạy thật, PreparedStatement, và ResultSet."}
       ]
     },
-    "prj301-slide-prj2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-02-slide-prj2-2-nam-buoc-jdbc-cafb0180.mp4","durationSec":769.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-slide-prj2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-02-slide-prj2-2-nam-buoc-jdbc-cafb0180.mp4","durationSec":769.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"78aff8ea44e6a452","etag":"1e520bd84f27afb819f2db42b088b25e","kichThuoc":94065637,"giay":774,"goc":1795621668792,"noiDung":"c6c734f7c582267a"},
       "parts": [
         {"t":0,"den":95.89,"ten":"Ôn nhanh · hôm nay · Slide 18 · Tải driver Type 4"},
         {"t":95.89,"den":203.02,"ten":"Slide 21 · Năm bước · Slide 22 · Cách Type 1 (để so sánh)"},
@@ -15721,7 +15721,7 @@
         {"t":763.69,"vi":"Bài sau, 5.1: kết nối cơ sở dữ liệu an toàn."}
       ]
     },
-    "prj301-slide-prj3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-01-slide-prj3-1-jsp-dich-sang-servlet-19944f8a.mp4","durationSec":932,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-01-slide-prj3-1-jsp-dich-sang-servlet-19944f8a.mp4","durationSec":932,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c83447671aea3bf2","etag":"8cfb6d55f4888fb0add008c9f0f7b0a7","kichThuoc":85998577,"giay":937,"goc":1796385261515,"noiDung":"509f1fdd93e68a3e"},
       "parts": [
         {"t":0,"den":102.55,"ten":"Ôn nhanh · hôm nay · Slide 1 · JavaServer Pages (JSP)"},
         {"t":102.55,"den":209.91,"ten":"Slide 3 · Objectives (2) · Slide 4 · What JSP technology is"},
@@ -15886,7 +15886,7 @@
         {"t":923.82,"vi":"Bài sau là 3.B: slide hai mươi tới ba mươi bảy, về chỉ thị, include và forward."}
       ]
     },
-    "prj301-slide-prj3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-02-slide-prj3-2-chi-thi-include-forward-94adcea5.mp4","durationSec":904.39,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-02-slide-prj3-2-chi-thi-include-forward-94adcea5.mp4","durationSec":904.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d64a6194aae62f2","etag":"624ce5f909d221afac7704b40d1c0849","kichThuoc":88018638,"giay":910,"goc":1796226969122,"noiDung":"ed269d43c6a1299f"},
       "parts": [
         {"t":0,"den":104.97,"ten":"Ôn nhanh · hôm nay · Slide 20 · JSP Directives"},
         {"t":104.97,"den":186.94,"ten":"Slide 22 · import attribute"},
@@ -16051,7 +16051,7 @@
         {"t":897.37,"vi":"Bài sau là 3.C: Expression Language, cách viết trang không cần scriptlet."}
       ]
     },
-    "prj301-slide-prj4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-01-slide-prj4-1-mvc-c99e2263.mp4","durationSec":588.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-slide-prj4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/06-kien-truc-mvc/06-01-slide-prj4-1-mvc-c99e2263.mp4","durationSec":588.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8bd2776633215099","etag":"d3c62c6d58d23627627da037757d6570","kichThuoc":59379334,"giay":594,"goc":1795621214445,"noiDung":"26a66ebc2ebcad2b"},
       "parts": [
         {"t":0,"den":86.48,"ten":"Ôn nhanh · hôm nay · Slide 1–2 · MVC Architecture · Mục tiêu"},
         {"t":86.48,"den":164.8,"ten":"Slide 4 · Model 1 và Model 2 · Slide 5 · The Model"},
@@ -16128,7 +16128,7 @@
         {"t":581.52,"vi":"Bài sau, 6.1: model, view, controller phối hợp với nhau."}
       ]
     },
-    "prj301-slide-prj5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-01-slide-prj5-1-quan-ly-phien-0d5b5dfb.mp4","durationSec":453.65,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/04-bon-pham-vi-scope/04-01-slide-prj5-1-quan-ly-phien-0d5b5dfb.mp4","durationSec":453.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"141912d140380603","etag":"72125ac31db5ff00eb6791eb7dd87ea3","kichThuoc":47768482,"giay":459,"goc":1796385405312,"noiDung":"a317aafb6d63b4c1"},
       "parts": [
         {"t":0,"den":109.41,"ten":"Ôn nhanh · hôm nay"},
         {"t":109.41,"den":185.02,"ten":"Slide 6–8 · ServletContext · Slide 9–11 · context-param"},
@@ -16206,7 +16206,7 @@
         {"t":445.82,"vi":"Bài sau là 4.1: bốn phạm vi page, request, session và application."}
       ]
     },
-    "prj301-slide-prj6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-03-slide-prj6-1-expression-language-1955abcd.mp4","durationSec":876.5,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-03-slide-prj6-1-expression-language-1955abcd.mp4","durationSec":876.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8b24b38ee587a93c","etag":"1c50eadefc456e0585afa013699f3d24","kichThuoc":80977364,"giay":882,"goc":1796385803149,"noiDung":"d6c0cafd94267bf8"},
       "parts": [
         {"t":0,"den":96.42,"ten":"Ôn nhanh · hôm nay · Slide 1 · Expression Language"},
         {"t":96.42,"den":189.5,"ten":"Slide 3 · What is Unified EL? · Slide 4 · History of the EL"},
@@ -16356,7 +16356,7 @@
         {"t":867.54,"vi":"Bài sau là 3.D: JSTL, thư viện thẻ chuẩn, nơi c:if và c:forEach thay scriptlet."}
       ]
     },
-    "prj301-slide-prj7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-04-slide-prj7-1-jstl-core-c9b79f1e.mp4","durationSec":634.85,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-04-slide-prj7-1-jstl-core-c9b79f1e.mp4","durationSec":634.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"33d23e9f3627e11b","etag":"57ef298f0cf9463bb43f561b226b783a","kichThuoc":58991422,"giay":640,"goc":1797603221091,"noiDung":"cbf93c7c9ac10ce4"},
       "parts": [
         {"t":0,"den":84.66,"ten":"Ôn nhanh · hôm nay · Slide 1 · JSP Standard Tag Library"},
         {"t":84.66,"den":175.1,"ten":"Slide 3 · What JSTL is · Slide 4 · What JSTL offers"},
@@ -16469,7 +16469,7 @@
         {"t":625.1,"vi":"Bài sau là 3.E: phần còn lại của JSTL, gồm url, fmt, sql và các hàm fn."}
       ]
     },
-    "prj301-slide-prj7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-05-slide-prj7-2-jstl-url-fmt-fn-431799ae.mp4","durationSec":542.45,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-05-slide-prj7-2-jstl-url-fmt-fn-431799ae.mp4","durationSec":542.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2912a022616a8aa2","etag":"dcb4f9d1bd803ba92c2969182aea2cf3","kichThuoc":48734977,"giay":548,"goc":1796384985719,"noiDung":"e9b395dde6444037"},
       "parts": [
         {"t":0,"den":95.81,"ten":"Ôn nhanh · hôm nay · Slide 17 · c:import"},
         {"t":95.81,"den":185.64,"ten":"Slide 19 · cú pháp c:import · Slide 20 · c:url"},
@@ -16564,7 +16564,7 @@
         {"t":536.58,"vi":"Bài sau là 3.F: tự viết thẻ của riêng bạn, custom tag."}
       ]
     },
-    "prj301-slide-prj8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-01-slide-prj8-1-jpa-e600a066.mp4","durationSec":764.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-slide-prj8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/07-jpa-anh-xa-doi-tuong/07-01-slide-prj8-1-jpa-e600a066.mp4","durationSec":764.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7e315432e05b6f7e","etag":"1d0c1b875957a0aeb7fb565666938fa1","kichThuoc":78704985,"giay":770,"goc":1795629101738,"noiDung":"0ab966309d1236a2"},
       "parts": [
         {"t":0,"den":94.26,"ten":"Ôn nhanh · hôm nay · Slide 1–2 · JPA · Mục tiêu"},
         {"t":94.26,"den":190.38,"ten":"Slide 4 · Ánh xạ ORM · Slide 5 · Vì sao dùng JPA"},
@@ -16661,7 +16661,7 @@
         {"t":759.35,"vi":"Bài sau, 7.1: entity và EntityManager."}
       ]
     },
-    "prj301-slide-prj9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-06-slide-prj9-1-custom-tag-e4f3d2a5.mp4","durationSec":445.69,"nguonCau":"srt","nguonPhan":"canh",
+    "prj301-slide-prj9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/03-jsp-el-jstl/03-06-slide-prj9-1-custom-tag-e4f3d2a5.mp4","durationSec":445.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"45fd91b20a663b91","etag":"8d8fe5167141129d7bd7dc1576da7cb7","kichThuoc":38803838,"giay":451,"goc":1796384313143,"noiDung":"472a16a7a637f585"},
       "parts": [
         {"t":0,"den":94.75,"ten":"Ôn nhanh · hôm nay · Slide 1–2 · Custom Tags · Objectives"},
         {"t":94.75,"den":195.23,"ten":"Slide 5–6 · Custom Tags · Slide 7 · Development process"},
@@ -16734,7 +16734,7 @@
         {"t":436.16,"vi":"Bài sau là 3.1: JSP làm view với EL và JSTL, gộp mọi thứ của chương vào một khuôn MVC."}
       ]
     },
-    "prj301-transaction-pool": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-06-giao-dich-connection-pool-1cd52898.mp4","durationSec":349.19,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prj301-transaction-pool": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/05-jdbc-mau-dao/05-06-giao-dich-connection-pool-1cd52898.mp4","durationSec":349.19,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7954e4198056d48e","etag":"3e32cc4d95d4ab2e63692ae3e252ba07","kichThuoc":28458726,"giay":354,"goc":1795620527119,"noiDung":"64fcaa31a98037cd"},
       "parts": [
         {"t":0,"den":91.47,"ten":"Ôn nhanh · hôm nay · Hai câu cập nhật không được nửa vời"},
         {"t":91.47,"den":187.25,"ten":"Chi tiết quyết định: cùng một Connection"},
@@ -16791,7 +16791,7 @@
         {"t":343.21,"vi":"Bạn làm phần thực hành, rồi sang bài 5.5: thực hành Chương 5."}
       ]
     },
-    "prj301-upload": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/09-ghep-front-end-back-end/09-01-upload-d798014c.mp4","durationSec":651.24,"nguonCau":"srt","nguonPhan":"cau",
+    "prj301-upload": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/java-web-application-development/09-ghep-front-end-back-end/09-01-upload-d798014c.mp4","durationSec":651.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3f9586dd64a3d2a7","etag":"adbe84eff54402dfb4d69af03f8a064c","kichThuoc":64364546,"giay":657,"goc":1795633654380,"noiDung":"3d4466aea88a79bf"},
       "parts": [
         {"t":0,"den":114.09,"ten":"Mở đầu · bài này học gì"},
         {"t":114.09,"den":195.69,"ten":"Bẫy thứ nhất, phổ biến nhất"},

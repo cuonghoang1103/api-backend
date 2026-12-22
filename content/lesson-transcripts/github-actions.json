@@ -2,7 +2,7 @@
   "courseSlug": "github-actions",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "ga-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-03-slide-muc-0-0189e043.mp4","durationSec":1110.94,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-0-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-03-slide-muc-0-0189e043.mp4","durationSec":1110.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5a3393afe938d9c5","etag":"8cf1884cd6b40e863b4b6b9ec4e6153b","kichThuoc":174998978,"giay":1116,"goc":1795026596204,"noiDung":"dbabbc291f8027cd"},
       "parts": [
         {"t":0,"den":183.2,"ten":"Mở đầu · bài này học gì"},
         {"t":183.2,"den":362.22,"ten":"Tháng 11, miễn phí cho kho công khai"},
@@ -222,7 +222,7 @@
         {"t":1101.88,"vi":"Bài kế là 0.1: máy tôi chạy được không phải một lời khẳng định kiểm chứng được. Hẹn gặp bạn."}
       ]
     },
-    "ga-0-1-may-toi-chay-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-04-may-toi-chay-duoc-0007551b.mp4","durationSec":646.29,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-0-1-may-toi-chay-duoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-04-may-toi-chay-duoc-0007551b.mp4","durationSec":646.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d94816261e245d3","etag":"bcde7761781b22d90f67aa36023e46bc","kichThuoc":69208819,"giay":652,"goc":1796201555867,"noiDung":"b1bd0e3df09f45d6"},
       "parts": [
         {"t":0,"den":98.09,"ten":"Ôn nhanh · hôm nay · Cú hỏng: runner không giống máy bạn"},
         {"t":98.09,"den":240.92,"ten":"Mô phỏng: hai cái máy, một commit"},
@@ -331,7 +331,7 @@
         {"t":638.95,"vi":"Bài sau, 0.2: workflow, job, bước, runner."}
       ]
     },
-    "ga-0-2-bon-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-05-bon-tang-09dbfb8c.mp4","durationSec":655.53,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-0-2-bon-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-05-bon-tang-09dbfb8c.mp4","durationSec":655.53,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b0b15af6627d9b6c","etag":"dff3bcdd0c5a4dd4c084f0c0587ff631","kichThuoc":69726054,"giay":661,"goc":1795603794467,"noiDung":"8466275375577e6e"},
       "parts": [
         {"t":0,"den":87.47,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn ranh giới thật"},
         {"t":87.47,"den":186.22,"ten":"Bốn ranh giới: sự kiện, workflow, job, bước"},
@@ -417,7 +417,7 @@
         {"t":644.51,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 0.3: đọc một workflow thật, từng dòng một."}
       ]
     },
-    "ga-0-3-doc-mot-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-06-doc-mot-workflow-c73eb1ca.mp4","durationSec":668.69,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-0-3-doc-mot-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-06-doc-mot-workflow-c73eb1ca.mp4","durationSec":668.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"15ffe8fcd2cad79a","etag":"94f34628dfd2d1481c31187f37df6bd7","kichThuoc":72028091,"giay":674,"goc":1796201710404,"noiDung":"ac70d09a60014cce"},
       "parts": [
         {"t":0,"den":83.09,"ten":"Ôn nhanh · hôm nay · Khối kích hoạt"},
         {"t":83.09,"den":161.04,"ten":"Ba bộ kích hoạt, ba câu hỏi · timeout-minutes: hãy tự đặt"},
@@ -546,7 +546,7 @@
         {"t":661.58,"vi":"Bài sau, 0.4: khoá này đo cái gì, và theo thứ tự nào."}
       ]
     },
-    "ga-0-4-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-07-ban-do-199d2bd4.mp4","durationSec":699.89,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-0-4-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-07-ban-do-199d2bd4.mp4","durationSec":699.89,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7ce9fa2ca75e6030","etag":"f77d6a7bab1677519d3ac71916f9fefe","kichThuoc":68139948,"giay":705,"goc":1795604505826,"noiDung":"289f30b165bd6841"},
       "parts": [
         {"t":0,"den":100.74,"ten":"Ôn nhanh · hôm nay · Bản đồ 15 chương"},
         {"t":100.74,"den":184.2,"ten":"Mười sáu chặng · Khoá này không phải gì · khoá bên cạnh"},
@@ -638,7 +638,7 @@
         {"t":686.31,"vi":"Xong Mục 0, bạn làm phần Thực hành ngay dưới video, rồi làm quiz Mục 0. Chương sau: tệp workflow, và những cái bẫy tới từ YAML."}
       ]
     },
-    "ga-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-01-bat-dau-tai-day-016c1ac8.mp4","durationSec":1002.4,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-0-5-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-01-bat-dau-tai-day-016c1ac8.mp4","durationSec":1002.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"27d25adcb8ad96ee","etag":"bb7090254b8cfd69a16e06f39085d79e","kichThuoc":114765727,"giay":1008,"goc":1796202428527,"noiDung":"3b0e65db2b9a8677"},
       "parts": [
         {"t":0,"den":99.92,"ten":"Chào khoá · bài mở cửa · Mô phỏng: bếp trưởng nếm mọi món"},
         {"t":99.92,"den":179.53,"ten":"CI giống bếp trưởng nếm mọi món"},
@@ -796,7 +796,7 @@
         {"t":994.97,"vi":"Bài sau, Bắt đầu tại đây phần hai: sự cố thật khi không có CI."}
       ]
     },
-    "ga-0-6-bat-dau-khi-khong-co-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-02-bat-dau-khi-khong-co-ci-5f9ea02a.mp4","durationSec":832.72,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-0-6-bat-dau-khi-khong-co-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/00-ci-giai-quyet-gi/00-02-bat-dau-khi-khong-co-ci-5f9ea02a.mp4","durationSec":832.72,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"356bd93b96b3ed03","etag":"5c29024a4c4f83fedfecf86d817eb71c","kichThuoc":95351658,"giay":838,"goc":1795605177429,"noiDung":"5ec33b88e9b095d0"},
       "parts": [
         {"t":0,"den":128.27,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tám máy, một lần chép tay"},
         {"t":128.27,"den":226.99,"ten":"tj-actions, tháng 3 năm 2025"},
@@ -908,7 +908,7 @@
         {"t":821.33,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 0.1: máy tôi chạy được không phải lời khẳng định kiểm chứng được."}
       ]
     },
-    "ga-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-01-slide-chuong-1-169ba826.mp4","durationSec":918.13,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-1-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-01-slide-chuong-1-169ba826.mp4","durationSec":918.13,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dcf4bf762aad04df","etag":"03efca6ac1adfdd3b13833728fbe7cd8","kichThuoc":164504695,"giay":923,"goc":1795022148295,"noiDung":"0a48792b13a3a6cf"},
       "parts": [
         {"t":0,"den":179.8,"ten":"Mở đầu · bài này học gì"},
         {"t":179.8,"den":341.62,"ten":"Dấu lớn hơn gập dòng thành dấu cách"},
@@ -1090,7 +1090,7 @@
         {"t":914.66,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-1-1-la-yaml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-02-la-yaml-b7c0615f.mp4","durationSec":781.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-1-1-la-yaml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-02-la-yaml-b7c0615f.mp4","durationSec":781.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a80a5c2956b97f49","etag":"41c5dae1e775e55f043b2e7f390bcf6f","kichThuoc":88446517,"giay":787,"goc":1795605850083,"noiDung":"2f2cf3287e0f6ab9"},
       "parts": [
         {"t":0,"den":112.62,"ten":"Ôn nhanh · hôm nay · Giải phẫu: tám khoá đọc mọi tệp"},
         {"t":112.61,"den":201.3,"ten":"Mô phỏng: một cú push đi qua sáu chặng"},
@@ -1186,7 +1186,7 @@
         {"t":771.3,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 1.2: cái gì khởi động một lần chạy."}
       ]
     },
-    "ga-1-2-kich-hoat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-03-kich-hoat-52405bb2.mp4","durationSec":648.93,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-1-2-kich-hoat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-03-kich-hoat-52405bb2.mp4","durationSec":648.93,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fcbe98df81edb948","etag":"1a66e87ad33d344e7965c4a0793ac18d","kichThuoc":69026761,"giay":654,"goc":1796201650715,"noiDung":"dadfbff55d8d65eb"},
       "parts": [
         {"t":0,"den":98.59,"ten":"Ôn nhanh · hôm nay · 14 workflow, chỉ 1 chạy khi push"},
         {"t":98.59,"den":182.56,"ten":"Mô phỏng: sự kiện gõ cửa, khối on: quyết định"},
@@ -1297,7 +1297,7 @@
         {"t":642.05,"vi":"Bài sau, 1.3: schedule, và nó thật sự trễ tới đâu."}
       ]
     },
-    "ga-1-3-lich-cron": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-04-lich-cron-560ebb11.mp4","durationSec":544.26,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-1-3-lich-cron": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-04-lich-cron-560ebb11.mp4","durationSec":544.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0f7f4ec265412eb0","etag":"bb573c245336834365960f6cab5e3be6","kichThuoc":60421500,"giay":550,"goc":1796201550634,"noiDung":"1895348027fd3da7"},
       "parts": [
         {"t":0,"den":110.68,"ten":"Ôn nhanh · hôm nay"},
         {"t":110.68,"den":193.83,"ten":"Chạy thật: đo lại độ trễ hôm nay"},
@@ -1404,7 +1404,7 @@
         {"t":536.54,"vi":"Bài sau, 1.4: pull_request chạy trên một commit không nằm trên nhánh bạn."}
       ]
     },
-    "ga-1-4-merge-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-05-merge-commit-6239d3a8.mp4","durationSec":513.26,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-1-4-merge-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-05-merge-commit-6239d3a8.mp4","durationSec":513.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"24156b5e9779cce5","etag":"0a09a00ef7a517aabe7798542febdd8f","kichThuoc":62512219,"giay":519,"goc":1796201680517,"noiDung":"3003ba65d7478261"},
       "parts": [
         {"t":0,"den":107.24,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba ứng viên commit"},
         {"t":107.24,"den":184.22,"ten":"Liên kết chéo · Chạy thật: hai nhánh xanh, bản gộp đỏ"},
@@ -1497,7 +1497,7 @@
         {"t":504.46,"vi":"Bài sau, 1.5: bộ lọc, và bảy mươi ba phẩy năm phần trăm commit không chạy CI nào."}
       ]
     },
-    "ga-1-5-bo-loc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-06-bo-loc-b082b1ac.mp4","durationSec":550.23,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-1-5-bo-loc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/01-tep-workflow/01-06-bo-loc-b082b1ac.mp4","durationSec":550.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a610d8e353bd0780","etag":"632f3202584a8b080b2cc4d25b489242","kichThuoc":57387769,"giay":555,"goc":1796201673946,"noiDung":"a40481f545cf3ebc"},
       "parts": [
         {"t":0,"den":104.2,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái sàng paths"},
         {"t":104.2,"den":189.33,"ten":"branches lọc nhánh đích"},
@@ -1596,7 +1596,7 @@
         {"t":536.8,"vi":"Xong Chương 1, bạn làm phần Thực hành ngay dưới video, rồi làm quiz Chương 1. Chương sau: job, runner, và những cỗ máy ngồi chờ."}
       ]
     },
-    "ga-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-01-slide-chuong-10-da1dac6c.mp4","durationSec":804.02,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-10-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-01-slide-chuong-10-da1dac6c.mp4","durationSec":804.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dee88cea4d165738","etag":"63354ef89553fa86e77bf95afc5ccbc5","kichThuoc":166006092,"giay":809,"goc":1795022635360,"noiDung":"d0a4fe14842d116a"},
       "parts": [
         {"t":0,"den":179.79,"ten":"Mở đầu · bài này học gì"},
         {"t":179.79,"den":349.94,"ten":"Healthcheck hỏi một route"},
@@ -1759,7 +1759,7 @@
         {"t":800.55,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-10-1-build-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-02-build-cu-af5fb7d9.mp4","durationSec":603.85,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-10-1-build-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-02-build-cu-af5fb7d9.mp4","durationSec":603.85,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7a93bbb677678599","etag":"b06dfbf63c75b10fe0beab3a9b95b83d","kichThuoc":75718229,"giay":609,"goc":1795605109282,"noiDung":"d59d56c571672035"},
       "parts": [
         {"t":0,"den":106.2,"ten":"Ôn nhanh · hôm nay · Năm sự cố trong 60 ngày"},
         {"t":106.2,"den":181.56,"ten":"Hồ sơ 10.1: GIF chết, tin nhắn biến mất"},
@@ -1841,7 +1841,7 @@
         {"t":592.39,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 10.2: cái seed qua sạch checklist và vỡ ở prod."}
       ]
     },
-    "ga-10-2-seed-vo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-03-seed-vo-48f35a72.mp4","durationSec":590.37,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-10-2-seed-vo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-03-seed-vo-48f35a72.mp4","durationSec":590.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cc04e8df38f403f5","etag":"7cf63b63205eeb148992860f4716d796","kichThuoc":70428047,"giay":596,"goc":1796201790307,"noiDung":"33c64454a447dccc"},
       "parts": [
         {"t":0,"den":82.43,"ten":"Ôn nhanh · hôm nay · Hồ sơ 10.2: đổi tên một giá trị enum"},
         {"t":82.43,"den":185.88,"ten":"Mô phỏng: sổ công thức chép tay trong kho"},
@@ -1947,7 +1947,7 @@
         {"t":583.96,"vi":"Bài sau, 10.3: cái smoke test không phát khói được."}
       ]
     },
-    "ga-10-3-checker-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-04-checker-hong-97ea554a.mp4","durationSec":542.71,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-10-3-checker-hong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-04-checker-hong-97ea554a.mp4","durationSec":542.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25ea8c61e4350149","etag":"5dec67ad54a6f0cc5b819e09e61f70f0","kichThuoc":60774408,"giay":548,"goc":1796201804896,"noiDung":"50d14b139e9e0476"},
       "parts": [
         {"t":0,"den":105.31,"ten":"Ôn nhanh · hôm nay"},
         {"t":105.31,"den":214.41,"ten":"Vòng thử cạn trong im lặng: 25 giây"},
@@ -2049,7 +2049,7 @@
         {"t":536.02,"vi":"Bài sau, 10.4: diệt theo tên trượt, hãy diệt theo cổng."}
       ]
     },
-    "ga-10-4-diet-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-05-diet-cong-6a3f2dcd.mp4","durationSec":969.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-10-4-diet-cong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-05-diet-cong-6a3f2dcd.mp4","durationSec":969.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"85f9dc5f3af59fb8","etag":"3f417542985f3e58ffefcd746c3c47f5","kichThuoc":103050077,"giay":975,"goc":1795606623844,"noiDung":"5569ad0b8ca1fca1"},
       "parts": [
         {"t":0,"den":101.81,"ten":"Ôn nhanh · hôm nay · Hồ sơ 10.4: sân chơi kẹt màn hình tải"},
         {"t":101.81,"den":195.19,"ten":"Mô phỏng: thực đơn chép lúc mở cửa"},
@@ -2168,7 +2168,7 @@
         {"t":957.18,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 10.5: cú migration nửa vời, và câu resolve bạn không được chạy."}
       ]
     },
-    "ga-10-5-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-06-migration-80eb6c78.mp4","durationSec":1179.44,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-10-5-migration": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/10-chan-doan-ca-that/10-06-migration-80eb6c78.mp4","durationSec":1179.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fce2ee6c6a345c38","etag":"10104e027d333272e5d1ccf804854fd2","kichThuoc":148701664,"giay":1185,"goc":1796203709724,"noiDung":"46c21aa52db76e9c"},
       "parts": [
         {"t":0,"den":100.27,"ten":"Ôn nhanh · hôm nay · Hồ sơ 10.5: P3018 rồi P3009"},
         {"t":100.27,"den":211.47,"ten":"Mô phỏng: hai người cùng bày một kệ"},
@@ -2359,7 +2359,7 @@
         {"t":1171.42,"vi":"Bài sau, 11.1: những gì sống sót qua đo đạc, nửa khoá đầu trong một bài."}
       ]
     },
-    "ga-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/11-on-tong-giua-khoa/11-02-slide-chuong-11-7973d1d8.mp4","durationSec":808.32,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-11-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/11-on-tong-giua-khoa/11-02-slide-chuong-11-7973d1d8.mp4","durationSec":808.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fb1503588401e38d","etag":"30b6c0a49bb37df32d9cefbe7061e47e","kichThuoc":150051739,"giay":814,"goc":1795023115105,"noiDung":"bbacfdd2f0b242ea"},
       "parts": [
         {"t":0,"den":181.46,"ten":"Mở đầu · bài này học gì"},
         {"t":181.46,"den":266.69,"ten":"Nhãn runs-on gõ sai thì xếp hàng mãi"},
@@ -2528,7 +2528,7 @@
         {"t":798.82,"vi":"Bài kế là 11.1: cái sống sót qua đo đạc, nửa khoá đầu trong một bài. Hẹn gặp bạn."}
       ]
     },
-    "ga-11-1-chot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/11-on-tong-giua-khoa/11-01-chot-3aa78e14.mp4","durationSec":1325.4,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-11-1-chot": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/11-on-tong-giua-khoa/11-01-chot-3aa78e14.mp4","durationSec":1325.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8f01579d5176c54a","etag":"2ec62c9669dceec66189a6f047f4e132","kichThuoc":225733415,"giay":1331,"goc":1796203143724,"noiDung":"1261379e597d2895"},
       "parts": [
         {"t":0,"den":80.62,"ten":"Ôn nhanh · hôm nay · Nửa khoá đầu là năm năng lực"},
         {"t":80.62,"den":185.42,"ten":"Mô phỏng: một lần chạy đi qua tám ô"},
@@ -2763,7 +2763,7 @@
         {"t":1320,"vi":"Bài sau, 12.1: workflow dùng lại."}
       ]
     },
-    "ga-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-01-slide-chuong-12-7a730b83.mp4","durationSec":811.51,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-12-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-01-slide-chuong-12-7a730b83.mp4","durationSec":811.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fad316613ce54299","etag":"dcdfacb9a8216814a095ec553678da2d","kichThuoc":156897238,"giay":817,"goc":1795023236786,"noiDung":"aefba3f515f6adac"},
       "parts": [
         {"t":0,"den":180.92,"ten":"Mở đầu · bài này học gì"},
         {"t":180.92,"den":355.05,"ten":"Là cửa rò cho kẻ chiếm được một…"},
@@ -2926,7 +2926,7 @@
         {"t":807.95,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-12-1-reusable-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-02-reusable-workflow-15f542bd.mp4","durationSec":932.23,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-12-1-reusable-workflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-02-reusable-workflow-15f542bd.mp4","durationSec":932.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"713c6ba3bda65930","etag":"d2fb6f9ed2709c14548c6f443d3deb68","kichThuoc":111366697,"giay":937,"goc":1796202549988,"noiDung":"5be9c1c5a8299f04"},
       "parts": [
         {"t":0,"den":95.26,"ten":"Ôn nhanh · hôm nay"},
         {"t":95.26,"den":218.17,"ten":"Gọi một workflow = thêm một job"},
@@ -3090,7 +3090,7 @@
         {"t":923.21,"vi":"Bài sau, 12.2: composite action, một bước trong mắt GitHub, nhiều bước trong log."}
       ]
     },
-    "ga-12-2-composite-action": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-03-composite-action-5146e1dd.mp4","durationSec":821.14,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-12-2-composite-action": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-03-composite-action-5146e1dd.mp4","durationSec":821.14,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1d21245a455cc477","etag":"88d9df14f8610458af820d27c1ba6d61","kichThuoc":100027276,"giay":826,"goc":1795606049577,"noiDung":"e251969fc2131af4"},
       "parts": [
         {"t":0,"den":84.01,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một hộp cơm, nhiều ngăn"},
         {"t":84.01,"den":196.21,"ten":"MỘT bước trong mắt GitHub, nhiều bước trong log"},
@@ -3189,7 +3189,7 @@
         {"t":808.2,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 12.3: action JavaScript và Docker, dựng, test, phát hành."}
       ]
     },
-    "ga-12-3-action-js-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-04-action-js-docker-ccd7afac.mp4","durationSec":907.75,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-12-3-action-js-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-04-action-js-docker-ccd7afac.mp4","durationSec":907.75,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"041aab5f6ddc5fc5","etag":"84beee40363e71dee15663fb263e36a2","kichThuoc":110239385,"giay":913,"goc":1795606710915,"noiDung":"25cfb01cd6c256b7"},
       "parts": [
         {"t":0,"den":98.21,"ten":"Ôn nhanh · hôm nay · Mô phỏng: runner chỉ mở đúng một vali"},
         {"t":98.21,"den":222.88,"ten":"JavaScript action: src/ → ncc → MỘT tệp dist/"},
@@ -3293,7 +3293,7 @@
         {"t":896.56,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 12.4: mẫu cho tổ chức, và hoá đơn bảo trì."}
       ]
     },
-    "ga-12-4-mau-cho-to-chuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-05-mau-cho-to-chuc-27f420d3.mp4","durationSec":790.34,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-12-4-mau-cho-to-chuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/12-tai-su-dung/12-05-mau-cho-to-chuc-27f420d3.mp4","durationSec":790.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6660be0519c58020","etag":"fc00b4179430e685a46e266de98100e5","kichThuoc":92353263,"giay":796,"goc":1796202519325,"noiDung":"23a4a10ea6319583"},
       "parts": [
         {"t":0,"den":83.5,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.5,"den":209.14,"ten":"Năm cỡ tái sử dụng — chọn cỡ NHỎ NHẤT đủ dùng"},
@@ -3430,7 +3430,7 @@
         {"t":778.12,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm quiz Chương 12. Bài sau, 13.1: runner làm việc thế nào."}
       ]
     },
-    "ga-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-01-slide-chuong-13-ebae53e3.mp4","durationSec":856.4,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-13-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-01-slide-chuong-13-ebae53e3.mp4","durationSec":856.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"27de2ace23362b42","etag":"5a1b5642f4dc992c737802d89a3bc242","kichThuoc":165587023,"giay":862,"goc":1794987495746,"noiDung":"525531829e917c53"},
       "parts": [
         {"t":0,"den":184.71,"ten":"Mở đầu · bài này học gì"},
         {"t":184.71,"den":364.3,"ten":"Bù lại cache ấm sẵn"},
@@ -3601,7 +3601,7 @@
         {"t":847.53,"vi":"Bài kế là 13.1: runner làm việc thế nào, và cái giá. Hẹn gặp bạn."}
       ]
     },
-    "ga-13-1-runner-hoat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-02-runner-hoat-dong-262f9232.mp4","durationSec":830.7,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-13-1-runner-hoat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-02-runner-hoat-dong-262f9232.mp4","durationSec":830.7,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bb60c7c253d37b82","etag":"0f9a59fade40cf10e5558714e08cc53a","kichThuoc":109796677,"giay":836,"goc":1795606251198,"noiDung":"11bd4c1185a263d4"},
       "parts": [
         {"t":0,"den":146.23,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tài xế tự hỏi tổng đài"},
         {"t":146.23,"den":263.92,"ten":"Chạy thật: một mô hình thu nhỏ của chính mình"},
@@ -3699,7 +3699,7 @@
         {"t":817.34,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 13.2: tự dựng runner ephemeral, trong container, cho đúng một job."}
       ]
     },
-    "ga-13-2-tu-dung-runner": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-03-tu-dung-runner-17b115ec.mp4","durationSec":840.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-13-2-tu-dung-runner": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-03-tu-dung-runner-17b115ec.mp4","durationSec":840.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1dd152aea1e5e079","etag":"94979f49e5347e79fc5bc405bb960d74","kichThuoc":105208616,"giay":846,"goc":1795606555674,"noiDung":"b17b60c34a83b484"},
       "parts": [
         {"t":0,"den":86.33,"ten":"Ôn nhanh · hôm nay"},
         {"t":86.33,"den":214.85,"ten":"Runner ephemeral: đăng ký → ĐÚNG MỘT job → biến mất"},
@@ -3793,7 +3793,7 @@
         {"t":827.22,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 13.3: bảo mật self-hosted, container job và service container."}
       ]
     },
-    "ga-13-3-bao-mat-self-hosted": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-04-bao-mat-self-hosted-6e65aec2.mp4","durationSec":787.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-13-3-bao-mat-self-hosted": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-04-bao-mat-self-hosted-6e65aec2.mp4","durationSec":787.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a873326709556c6f","etag":"2d94311b1338ef08a704c5a488bbdf5c","kichThuoc":94646406,"giay":793,"goc":1795606402624,"noiDung":"8f99f3a890ff8b17"},
       "parts": [
         {"t":0,"den":90.29,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mã của người lạ vào máy bạn"},
         {"t":90.29,"den":198.73,"ten":"Kho PUBLIC + self-hosted = máy bạn chạy mã người lạ"},
@@ -3883,7 +3883,7 @@
         {"t":773.97,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 13.4: mở rộng runner, ARC, tự co giãn, và máy build ở nhà."}
       ]
     },
-    "ga-13-4-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-05-mo-rong-fd6f6cab.mp4","durationSec":726.09,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-13-4-mo-rong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/13-runner-rieng/13-05-mo-rong-fd6f6cab.mp4","durationSec":726.09,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"571b759f3cb04840","etag":"84357fd5a06c9301b365f26ee7e76f81","kichThuoc":82047378,"giay":731,"goc":1795605972049,"noiDung":"a408d512ba8b6c84"},
       "parts": [
         {"t":0,"den":84.62,"ten":"Ôn nhanh · hôm nay · Mô phỏng: một ngày của đàn runner"},
         {"t":84.62,"den":181.03,"ten":"Tự co giãn phải giải bài toán gì"},
@@ -3967,7 +3967,7 @@
         {"t":714.61,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm quiz Chương 13. Bài sau, 14.1: cổng chất lượng."}
       ]
     },
-    "ga-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-01-slide-chuong-14-b5809c0b.mp4","durationSec":923.52,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-14-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-01-slide-chuong-14-b5809c0b.mp4","durationSec":923.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4305f7f756e94fec","etag":"bb5c5d02892238cea382556f4cba0af3","kichThuoc":194207783,"giay":929,"goc":1795028815783,"noiDung":"78ac72a45691b4fd"},
       "parts": [
         {"t":0,"den":183.94,"ten":"Mở đầu · bài này học gì"},
         {"t":183.94,"den":363.57,"ten":"Branch protection, ruleset, và merge queue, theo tháng…"},
@@ -4147,7 +4147,7 @@
         {"t":920.09,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-14-1-cong-chat-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-02-cong-chat-luong-a67095a8.mp4","durationSec":741.86,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-14-1-cong-chat-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-02-cong-chat-luong-a67095a8.mp4","durationSec":741.86,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"900a5f2417c07f51","etag":"44883e386a847d4a9eecd0724b2b5d84","kichThuoc":93004692,"giay":747,"goc":1795606325174,"noiDung":"d3081cb7bfbb5936"},
       "parts": [
         {"t":0,"den":133.65,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cổng soát vé chỉ đọc tên"},
         {"t":133.65,"den":240.23,"ten":"Job tổng hợp thiếu always() bị SKIP — skip = ĐẠT"},
@@ -4230,7 +4230,7 @@
         {"t":731.85,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 14.2: bảo mật chuỗi cung ứng."}
       ]
     },
-    "ga-14-2-bao-mat-chuoi-cung-ung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-03-bao-mat-chuoi-cung-ung-3b846940.mp4","durationSec":725.63,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-14-2-bao-mat-chuoi-cung-ung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-03-bao-mat-chuoi-cung-ung-3b846940.mp4","durationSec":725.63,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a6f0ca96a68ab081","etag":"47b5d576cdc2b5a6f66e1c5431cfcf4b","kichThuoc":103521540,"giay":731,"goc":1795606479318,"noiDung":"cbe1f80d5ebcd134"},
       "parts": [
         {"t":0,"den":137.55,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bốn đường ống vào bếp"},
         {"t":137.55,"den":218.71,"ten":"Tiêm lệnh qua tiêu đề PR — dựng lại VÔ HẠI"},
@@ -4316,7 +4316,7 @@
         {"t":716.26,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 14.3: phát hành."}
       ]
     },
-    "ga-14-3-phat-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-04-phat-hanh-748aaf52.mp4","durationSec":753.99,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-14-3-phat-hanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-04-phat-hanh-748aaf52.mp4","durationSec":753.99,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ef63af3cdfe74a17","etag":"26c4087e024af7d1216ea8ce4ba1e771","kichThuoc":97257828,"giay":759,"goc":1795612441508,"noiDung":"5aab45d601ff2c60"},
       "parts": [
         {"t":0,"den":120.5,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai máy đánh số bản"},
         {"t":120.5,"den":244.24,"ten":"Tạo release từ một job: gh release create"},
@@ -4401,7 +4401,7 @@
         {"t":743.68,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 14.4: CI cho monorepo."}
       ]
     },
-    "ga-14-4-monorepo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-05-monorepo-ff7cf403.mp4","durationSec":636.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-14-4-monorepo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/14-chat-luong-phat-hanh/14-05-monorepo-ff7cf403.mp4","durationSec":636.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0a14b75dafa059e2","etag":"9ee417aa1d15967e126c89fb17a856f1","kichThuoc":77473309,"giay":642,"goc":1795606175945,"noiDung":"6aaefda1c177b32d"},
       "parts": [
         {"t":0,"den":136.11,"ten":"Ôn nhanh · hôm nay · Mô phỏng: toà nhà ba căn hộ"},
         {"t":136.11,"den":232.91,"ten":"Năm push: paths-filter nói \"đổi hết\", git diff nói đúng gói"},
@@ -4477,7 +4477,7 @@
         {"t":624.51,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm quiz Chương 14. Bài sau, 15.1: dự án cuối khoá bắt đầu."}
       ]
     },
-    "ga-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-01-slide-chuong-15-8d3b9941.mp4","durationSec":955.42,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-15-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-01-slide-chuong-15-8d3b9941.mp4","durationSec":955.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9559dc145043e014","etag":"4ad8c4c35247ea48a754bb02b0af7cc6","kichThuoc":190679638,"giay":961,"goc":1795025439415,"noiDung":"b5eeb96c1c79bfc4"},
       "parts": [
         {"t":0,"den":185.08,"ten":"Mở đầu · bài này học gì"},
         {"t":185.08,"den":364.44,"ten":"Đo trước khi thêm"},
@@ -4667,7 +4667,7 @@
         {"t":945.15,"vi":"Bài kế là 15.1: CI cho pull request, bốn job, một Postgres thật. Hẹn gặp bạn."}
       ]
     },
-    "ga-15-1-ci-cho-pr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-02-ci-cho-pr-009b6ae8.mp4","durationSec":805.52,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-15-1-ci-cho-pr": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-02-ci-cho-pr-009b6ae8.mp4","durationSec":805.52,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"5f6af3fcc47b44e8","etag":"5778fb55f995de7744f592200a47b15c","kichThuoc":91847565,"giay":811,"goc":1795606788350,"noiDung":"c208c5b0a68348c2"},
       "parts": [
         {"t":0,"den":83.77,"ten":"Ôn nhanh · hôm nay"},
         {"t":83.77,"den":203.73,"ten":"Một push = một run: CI → dựng ảnh MỘT lần → deploy ảnh đó"},
@@ -4758,7 +4758,7 @@
         {"t":792.73,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 15.2: dựng ảnh Docker một lần, hai kiến trúc, đẩy GHCR."}
       ]
     },
-    "ga-15-2-build-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-03-build-anh-45c356b7.mp4","durationSec":797.3,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-15-2-build-anh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-03-build-anh-45c356b7.mp4","durationSec":797.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4883fa979920512","etag":"5466bc21138ca8a623fa9320d9db1718","kichThuoc":103687140,"giay":803,"goc":1796202533719,"noiDung":"3fa3ad05a31c2e57"},
       "parts": [
         {"t":0,"den":86.33,"ten":"Ôn nhanh · hôm nay"},
         {"t":86.33,"den":176.65,"ten":"Dockerfile hai tầng: tầng chạy chỉ có thứ production cần"},
@@ -4892,7 +4892,7 @@
         {"t":789.44,"vi":"Bài sau, 15.3: deploy an toàn, smoke test và tự quay lui."}
       ]
     },
-    "ga-15-3-deploy-an-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-04-deploy-an-toan-8d8e5287.mp4","durationSec":883.44,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-15-3-deploy-an-toan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-04-deploy-an-toan-8d8e5287.mp4","durationSec":883.44,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2de65be7d4f46413","etag":"6aa53f18b57007349ba3313a4ce3b07c","kichThuoc":122719062,"giay":889,"goc":1795607967835,"noiDung":"6f0718d1d78337ee"},
       "parts": [
         {"t":0,"den":81.54,"ten":"Ôn nhanh · hôm nay"},
         {"t":81.54,"den":187.03,"ten":"Mô phỏng: SSH vào một “VPS” là container ngay trong job"},
@@ -4990,7 +4990,7 @@
         {"t":872.78,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 15.4: vận hành pipeline khi nó đỏ."}
       ]
     },
-    "ga-15-4-van-hanh-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-05-van-hanh-pipeline-6b910d85.mp4","durationSec":756.13,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-15-4-van-hanh-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/15-du-an-cuoi-khoa/15-05-van-hanh-pipeline-6b910d85.mp4","durationSec":756.13,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"3d88a039baff98dc","etag":"0a9a418960bfc66760660c9a841321da","kichThuoc":96846591,"giay":761,"goc":1795607815469,"noiDung":"0a72fb476a4fe5aa"},
       "parts": [
         {"t":0,"den":124.64,"ten":"Ôn nhanh · hôm nay"},
         {"t":124.64,"den":213.24,"ten":"Chạy thật: ba lớp đầu của run đỏ, đọc qua REST"},
@@ -5081,7 +5081,7 @@
         {"t":745.21,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Tiếp theo là bài thi cuối khoá. Chúc bạn làm thật tốt!"}
       ]
     },
-    "ga-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-01-slide-chuong-2-60a4d550.mp4","durationSec":813.07,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-2-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-01-slide-chuong-2-60a4d550.mp4","durationSec":813.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3c4d7fb70a7d25d4","etag":"d9314b845a189527c303cec94ca9c54c","kichThuoc":145887774,"giay":818,"goc":1795021968371,"noiDung":"6afb489e49dd6a29"},
       "parts": [
         {"t":0,"den":123.26,"ten":"Mở đầu · bài này học gì"},
         {"t":123.26,"den":301.76,"ten":"Cuối cùng chốt và báo về"},
@@ -5251,7 +5251,7 @@
         {"t":803.7,"vi":"Bài kế là 2.1: một job là cả một cỗ máy, mỗi lần một cái mới. Hẹn gặp bạn."}
       ]
     },
-    "ga-2-1-may-moi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-02-may-moi-38c8b274.mp4","durationSec":603.93,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-2-1-may-moi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-02-may-moi-38c8b274.mp4","durationSec":603.93,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7151080e8c9db1df","etag":"311b52bf339ccc2e382bce9ef2245702","kichThuoc":66910023,"giay":609,"goc":1795608080623,"noiDung":"5ff59a58df0003c0"},
       "parts": [
         {"t":0,"den":80.33,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mỗi job một phòng thuê"},
         {"t":80.33,"den":164.58,"ten":"Hai job nối nhau, hai cỗ máy"},
@@ -5333,7 +5333,7 @@
         {"t":590.82,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 2.2: needs, và năm phút mười hai giây máy dựng xong sớm."}
       ]
     },
-    "ga-2-2-needs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-03-needs-63b13724.mp4","durationSec":536.63,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-2-2-needs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-03-needs-63b13724.mp4","durationSec":536.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e755270c92d017b9","etag":"0e1cb418329611406cafea8eda0cc1e0","kichThuoc":64877132,"giay":542,"goc":1796202514504,"noiDung":"1a847ef78304c4ab"},
       "parts": [
         {"t":0,"den":102.36,"ten":"Ôn nhanh · hôm nay"},
         {"t":102.36,"den":199.02,"ten":"Mỗi cạnh needs tốn ~3 giây · Bốn kênh qua ranh giới job"},
@@ -5442,7 +5442,7 @@
         {"t":530.54,"vi":"Bài sau, 2.3: cùng một lệnh trên ba nền tảng."}
       ]
     },
-    "ga-2-3-ba-nen-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-04-ba-nen-tang-cdbed5a2.mp4","durationSec":590.07,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-2-3-ba-nen-tang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-04-ba-nen-tang-cdbed5a2.mp4","durationSec":590.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a3ffa1d8f1fd377f","etag":"41fc677acb1ec693f64d74165e37030d","kichThuoc":72231335,"giay":595,"goc":1796202402470,"noiDung":"8296c4dde0886583"},
       "parts": [
         {"t":0,"den":86.14,"ten":"Ôn nhanh · hôm nay · Mô phỏng: mỗi nền tảng một hồ sơ"},
         {"t":86.14,"den":164.75,"ten":"Giá mỗi phút: macOS ~10× Linux · Ba shell mặc định"},
@@ -5557,7 +5557,7 @@
         {"t":582.46,"vi":"Bài sau, 2.4: bước, mã thoát, và một bước hỏng mà vẫn xanh."}
       ]
     },
-    "ga-2-4-buoc-ma-thoat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-05-buoc-ma-thoat-f68fa440.mp4","durationSec":490.57,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-2-4-buoc-ma-thoat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-05-buoc-ma-thoat-f68fa440.mp4","durationSec":490.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d2b80a6723e0d178","etag":"842ce6b40feb3a2648f812b34ef28dfa","kichThuoc":53750700,"giay":496,"goc":1796202464019,"noiDung":"5e1bcb201d0c0688"},
       "parts": [
         {"t":0,"den":101.75,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đường ống chỉ báo trạm cuối"},
         {"t":101.75,"den":195.47,"ten":"Chạy thật: pipefail, và set -e yếu hơn vẻ ngoài"},
@@ -5652,7 +5652,7 @@
         {"t":483.48,"vi":"Bài sau, 2.5: ma trận, và cái giá của fail-fast."}
       ]
     },
-    "ga-2-5-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-06-ma-tran-971dea3d.mp4","durationSec":527.17,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-2-5-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/02-job-runner/02-06-ma-tran-971dea3d.mp4","durationSec":527.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f623cc188b4c0e8","etag":"06d70d13df46fd75ab14928178dd925e","kichThuoc":56723511,"giay":532,"goc":1796202388479,"noiDung":"c0095c65b2626ac4"},
       "parts": [
         {"t":0,"den":111.03,"ten":"Ôn nhanh · hôm nay · Ba job khai báo, năm job chạy"},
         {"t":111.03,"den":213.98,"ten":"Ma trận nở: include / exclude"},
@@ -5752,7 +5752,7 @@
         {"t":522.13,"vi":"Sau đó là bài kiểm tra chương 2 trên web."}
       ]
     },
-    "ga-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-01-slide-chuong-3-1db73e4c.mp4","durationSec":821.14,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-3-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-01-slide-chuong-3-1db73e4c.mp4","durationSec":821.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e627043b1519a21a","etag":"834ff0400e1298963b931d9304f660ed","kichThuoc":150760848,"giay":826,"goc":1795022007924,"noiDung":"f89a9333fbcf882b"},
       "parts": [
         {"t":0,"den":173.84,"ten":"Mở đầu · bài này học gì"},
         {"t":173.84,"den":351.43,"ten":"Tháng 12 năm 2024"},
@@ -5920,7 +5920,7 @@
         {"t":817.7,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-3-1-ranh-gioi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-02-ranh-gioi-14f7e2f2.mp4","durationSec":553.57,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-3-1-ranh-gioi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-02-ranh-gioi-14f7e2f2.mp4","durationSec":553.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e37bff34c5dbed39","etag":"e751cc83352c0c7ead4283cb245627ee","kichThuoc":75869005,"giay":559,"goc":1796202435540,"noiDung":"bdd90dc0821c7779"},
       "parts": [
         {"t":0,"den":116.86,"ten":"Ôn nhanh · hôm nay"},
         {"t":116.86,"den":222.74,"ten":"Bằng chứng: tên bước mang giá trị bước trước"},
@@ -6024,7 +6024,7 @@
         {"t":546.77,"vi":"Bài sau, 3.2: context, và lúc nào cái nào tồn tại."}
       ]
     },
-    "ga-3-2-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-03-context-21794aa1.mp4","durationSec":454.06,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-3-2-context": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-03-context-21794aa1.mp4","durationSec":454.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68fd22e4a2285a36","etag":"46c402d3ca70183824d2c1fb6e75430e","kichThuoc":59441376,"giay":459,"goc":1796202366476,"noiDung":"d0f0d6382c1d6ab3"},
       "parts": [
         {"t":0,"den":97.2,"ten":"Ôn nhanh · hôm nay · api-backend: 94 biểu thức"},
         {"t":97.2,"den":201.02,"ten":"Bảng Context availability · Liên kết chéo"},
@@ -6114,7 +6114,7 @@
         {"t":446.29,"vi":"Bài sau, 3.3: toán tử, ép kiểu, và điều kiện hỏng theo hướng mở."}
       ]
     },
-    "ga-3-3-ep-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-04-ep-kieu-407ae3ac.mp4","durationSec":427.75,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-3-3-ep-kieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-04-ep-kieu-407ae3ac.mp4","durationSec":427.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"809b0ebfb87d1f57","etag":"fa6f7b51b93448aba928d858a99ff789","kichThuoc":51475280,"giay":433,"goc":1796202892696,"noiDung":"91561cd1d01c69cb"},
       "parts": [
         {"t":0,"den":103.54,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cân hai đĩa đổi ra số"},
         {"t":103.54,"den":182.44,"ten":"Chỉ năm giá trị là SAI · 17 cách viết if:"},
@@ -6198,7 +6198,7 @@
         {"t":420.62,"vi":"Bài sau, 3.4: hàm, và hashFiles tái lập khớp chính xác."}
       ]
     },
-    "ga-3-4-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-05-ham-375d881e.mp4","durationSec":453.35,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-3-4-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-05-ham-375d881e.mp4","durationSec":453.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c4f26b1054aa0c4e","etag":"ce61baa0e5980ecb7941a28e6a3e7822","kichThuoc":54762375,"giay":459,"goc":1796202995815,"noiDung":"cb12a92666aa4c16"},
       "parts": [
         {"t":0,"den":103.03,"ten":"Ôn nhanh · hôm nay · Bảng hàm với kết quả thật"},
         {"t":103.03,"den":178.57,"ten":"Mô phỏng: máy băm hai tầng"},
@@ -6293,7 +6293,7 @@
         {"t":445.85,"vi":"Bài sau, 3.5: điều kiện trong thực tế, và những cái không bao giờ nổ."}
       ]
     },
-    "ga-3-5-dieu-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-06-dieu-kien-5a27fe8c.mp4","durationSec":456.45,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-3-5-dieu-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/03-bieu-thuc-context/03-06-dieu-kien-5a27fe8c.mp4","durationSec":456.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fcf917e59243b297","etag":"942a51bdc302763e32e0c0753dcfb976","kichThuoc":54858331,"giay":462,"goc":1796202962243,"noiDung":"5915f5d5227f632e"},
       "parts": [
         {"t":0,"den":90.75,"ten":"Ôn nhanh · hôm nay · Chạy thật: kho thật có bao nhiêu if:"},
         {"t":90.75,"den":190.48,"ten":"Sau một bước hỏng: mỗi hàm trạng thái làm gì"},
@@ -6387,7 +6387,7 @@
         {"t":447.54,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm bài kiểm tra chương 3 trên web."}
       ]
     },
-    "ga-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-01-slide-chuong-4-1c4755fc.mp4","durationSec":883.55,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-4-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-01-slide-chuong-4-1c4755fc.mp4","durationSec":883.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5fefd8fcbd000e90","etag":"076fda758ba4672e2f7e0939ae8e55ca","kichThuoc":159619116,"giay":889,"goc":1795023841112,"noiDung":"19d6b12ebc25ad02"},
       "parts": [
         {"t":0,"den":184.27,"ten":"Mở đầu · bài này học gì"},
         {"t":184.27,"den":364.25,"ten":"Bước vẫn xanh"},
@@ -6568,7 +6568,7 @@
         {"t":874.64,"vi":"Bài kế là 4.1: action là cái gì, và nó làm được gì. Hẹn gặp bạn."}
       ]
     },
-    "ga-4-1-action-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-02-action-la-gi-4ac807e3.mp4","durationSec":510.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-4-1-action-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-02-action-la-gi-4ac807e3.mp4","durationSec":510.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"aa47ad1b52d9c5b3","etag":"0beedec955b8309b446a2f663d2cb6ac","kichThuoc":71352823,"giay":516,"goc":1795607881473,"noiDung":"58e25b716477d6f2"},
       "parts": [
         {"t":0,"den":80.73,"ten":"Ôn nhanh · hôm nay · Một dòng uses: đi qua 5 chặng"},
         {"t":80.73,"den":162.39,"ten":"Log Set up job: tải về đâu, thành SHA nào · Ba loại action"},
@@ -6642,7 +6642,7 @@
         {"t":498.61,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 4.2: a vê bốn là một con trỏ, không phải một phiên bản."}
       ]
     },
-    "ga-4-2-ghim": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-03-ghim-50a87cdf.mp4","durationSec":455.25,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-4-2-ghim": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-03-ghim-50a87cdf.mp4","durationSec":455.25,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bb8c1ee606f0787c","etag":"1926c9c9152d67e9a8569200e8730131","kichThuoc":59421591,"giay":461,"goc":1795607741669,"noiDung":"44e551c763a67ce0"},
       "parts": [
         {"t":0,"den":89.41,"ten":"Ôn nhanh · hôm nay · api-backend: 21 lượt uses:, 0 ghim SHA"},
         {"t":89.41,"den":171.82,"ten":"Mô phỏng: biển chỉ đường v4 · @v4: 15 bản, một chữ"},
@@ -6708,7 +6708,7 @@
         {"t":443.15,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 4.3: checkout, và cú clone nông gần như không tiết kiệm gì."}
       ]
     },
-    "ga-4-3-checkout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-04-checkout-ed6c1630.mp4","durationSec":454.11,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-4-3-checkout": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-04-checkout-ed6c1630.mp4","durationSec":454.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"291c4313e543145a","etag":"b6292998f22ee3fbdf0d5a9c5d557dbd","kichThuoc":58355250,"giay":459,"goc":1796203020969,"noiDung":"0edbb9a427f1462c"},
       "parts": [
         {"t":0,"den":105.64,"ten":"Ôn nhanh · hôm nay · Một lần checkout đi qua những chặng nào"},
         {"t":105.64,"den":193.81,"ten":"Liên kết chéo · Chạy thật: lặp lại đúng lệnh của checkout"},
@@ -6791,7 +6791,7 @@
         {"t":446.27,"vi":"Bài sau, 4.4: các action setup, và cái khoá cache hoá ra vẫn tính được."}
       ]
     },
-    "ga-4-4-setup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-05-setup-b294d514.mp4","durationSec":445.85,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-4-4-setup": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-05-setup-b294d514.mp4","durationSec":445.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5fef90773447c2eb","etag":"7ad9c57fb9f67e84cdb20ff92f2b0fd1","kichThuoc":56824149,"giay":451,"goc":1796203006620,"noiDung":"3131e6b69ab1b6d9"},
       "parts": [
         {"t":0,"den":82.34,"ten":"Ôn nhanh · hôm nay · Mô phỏng: kệ dụng cụ đặt sẵn"},
         {"t":82.34,"den":212.7,"ten":"setup-node: có sẵn 1 giây, phải tải 4–5 giây"},
@@ -6869,7 +6869,7 @@
         {"t":438.98,"vi":"Bài sau, 4.5: tự viết lấy, và cú trôi dạt đo được."}
       ]
     },
-    "ga-4-5-tu-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-06-tu-viet-9bf71de2.mp4","durationSec":422.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-4-5-tu-viet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/04-action/04-06-tu-viet-9bf71de2.mp4","durationSec":422.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"36ffbe70b3215b34","etag":"5775a95d0adf5a44916da9ae33e34c62","kichThuoc":49548227,"giay":428,"goc":1795607678469,"noiDung":"a18f822041cd0e56"},
       "parts": [
         {"t":0,"den":104.62,"ten":"Ôn nhanh · hôm nay · Mô phỏng: chín tờ công thức chép tay"},
         {"t":104.62,"den":207.82,"ten":"Chạy thật: đếm lại cú trôi dạt hôm nay"},
@@ -6932,7 +6932,7 @@
         {"t":413.19,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm bài kiểm tra chương 4 trên web."}
       ]
     },
-    "ga-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-01-slide-chuong-5-111d6577.mp4","durationSec":758.18,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-5-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-01-slide-chuong-5-111d6577.mp4","durationSec":758.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0bf38abfef9470ca","etag":"a2d7c9c9c278ba77378efa5626dd216f","kichThuoc":144154662,"giay":763,"goc":1794983116560,"noiDung":"35ef5c1cb0f1320b"},
       "parts": [
         {"t":0,"den":165.34,"ten":"Mở đầu · bài này học gì"},
         {"t":165.34,"den":340.15,"ten":"Trước khi thêm cache"},
@@ -7080,7 +7080,7 @@
         {"t":754.69,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-5-1-cache-mua-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-02-cache-mua-gi-8726149b.mp4","durationSec":425.71,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-5-1-cache-mua-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-02-cache-mua-gi-8726149b.mp4","durationSec":425.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"140c92d21c2ae924","etag":"dde68d079719b49c28e3eada249c8f75","kichThuoc":51035614,"giay":431,"goc":1796202982617,"noiDung":"d3e3cafc8ebae6b1"},
       "parts": [
         {"t":0,"den":98.23,"ten":"Ôn nhanh · hôm nay"},
         {"t":98.23,"den":205.96,"ten":"Mô phỏng: tủ nguyên liệu hay tủ món đã nấu"},
@@ -7161,7 +7161,7 @@
         {"t":418.31,"vi":"Bài sau, 5.2: khoá, restore-keys, và tính bất biến."}
       ]
     },
-    "ga-5-2-khoa-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-03-khoa-cache-fc6b184d.mp4","durationSec":416.61,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-5-2-khoa-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-03-khoa-cache-fc6b184d.mp4","durationSec":416.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"011b4c428060bb7e","etag":"e61c5434a7a5ed950213458b33ff59d9","kichThuoc":56571584,"giay":422,"goc":1796203044351,"noiDung":"84731e1fb0ffd486"},
       "parts": [
         {"t":0,"den":88.02,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tủ gửi đồ khắc tên"},
         {"t":88.02,"den":191.58,"ten":"Khoá hằng đông cứng ở lần chạy đầu"},
@@ -7239,7 +7239,7 @@
         {"t":409.81,"vi":"Bài sau, 5.3: một cái cache chết, và cách nó chết."}
       ]
     },
-    "ga-5-3-cache-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-04-cache-chet-c0ea051c.mp4","durationSec":483.34,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-5-3-cache-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-04-cache-chet-c0ea051c.mp4","durationSec":483.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe562c7733bb98f1","etag":"ac58bb1365bb10e935ac7d35db510f48","kichThuoc":61372609,"giay":489,"goc":1796203127574,"noiDung":"7b1ddee8af4f1ab8"},
       "parts": [
         {"t":0,"den":96.33,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tủ lạnh không cắm điện"},
         {"t":96.33,"den":203.17,"ten":"Chạy thật: ba phép kiểm trên kho của khoá"},
@@ -7337,7 +7337,7 @@
         {"t":476.36,"vi":"Bài sau, 5.4: artifact, và con số phải đo hai lần."}
       ]
     },
-    "ga-5-4-artifact": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-05-artifact-afcea72e.mp4","durationSec":429.42,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-5-4-artifact": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-05-artifact-afcea72e.mp4","durationSec":429.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"06cf59e88f502e9b","etag":"4615ae7d9e4a2ed99e298f7f2b5aaf22","kichThuoc":57711727,"giay":435,"goc":1796203072643,"noiDung":"8f32ebb5cfe77968"},
       "parts": [
         {"t":0,"den":93.9,"ten":"Ôn nhanh · hôm nay · Cache và artifact: hai lời hứa"},
         {"t":93.9,"den":195.69,"ten":"Hình dạng quyết định giá"},
@@ -7420,7 +7420,7 @@
         {"t":422.4,"vi":"Bài sau, 5.5: giới hạn, thu hồi, và điểm hoà vốn."}
       ]
     },
-    "ga-5-5-hoa-von": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-06-hoa-von-480c49f1.mp4","durationSec":423.66,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-5-5-hoa-von": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/05-cache-artifact/05-06-hoa-von-480c49f1.mp4","durationSec":423.66,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"07006036a6a5c6f8","etag":"6687948e1eeba422420e7b1b868dd364","kichThuoc":56087385,"giay":429,"goc":1796203064751,"noiDung":"a4d5a305ce98169f"},
       "parts": [
         {"t":0,"den":92.53,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cán cân hoà vốn"},
         {"t":92.53,"den":195.36,"ten":"Chạy thật: tính tỉ lệ trúng tối thiểu · Bảng quyết định"},
@@ -7503,7 +7503,7 @@
         {"t":414.75,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm bài kiểm tra chương 5 trên web."}
       ]
     },
-    "ga-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-01-slide-chuong-6-081436bb.mp4","durationSec":869.3,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-6-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-01-slide-chuong-6-081436bb.mp4","durationSec":869.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"09b7a2e7682baca2","etag":"0f416549eb4c02925a35ec03d72fbe7a","kichThuoc":161974508,"giay":875,"goc":1795022313358,"noiDung":"a1d91f71a9a7803e"},
       "parts": [
         {"t":0,"den":184.31,"ten":"Mở đầu · bài này học gì"},
         {"t":184.31,"den":357.49,"ten":"Thêm một dòng chặn với dấu hai chấm…"},
@@ -7673,7 +7673,7 @@
         {"t":859.99,"vi":"Bài kế là 6.1: che bí mật phủ đúng chuỗi đã lưu, không phủ gì khác. Hẹn gặp bạn."}
       ]
     },
-    "ga-6-1-che-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-02-che-bi-mat-f8e0b157.mp4","durationSec":443.59,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-6-1-che-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-02-che-bi-mat-f8e0b157.mp4","durationSec":443.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8def15c878305de1","etag":"56cf35ac0e015db0c11e469f0f9d1451","kichThuoc":58740249,"giay":449,"goc":1796203432986,"noiDung":"4df111f69beed601"},
       "parts": [
         {"t":0,"den":106.09,"ten":"Ôn nhanh · hôm nay · Mô phỏng: tấm lưới lọc dòng log"},
         {"t":106.09,"den":196.39,"ten":"add-mask nhiều dòng: chỉ dòng ĐẦU được đăng ký"},
@@ -7762,7 +7762,7 @@
         {"t":435.99,"vi":"Bài sau, 6.2: GITHUB_TOKEN, và cái ranh giới nó không vượt được."}
       ]
     },
-    "ga-6-2-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-03-token-3613aa2e.mp4","durationSec":426.28,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-6-2-token": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-03-token-3613aa2e.mp4","durationSec":426.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3ea396b66f5b0d98","etag":"306d0d9f524fea97d7bbd0ecae84477a","kichThuoc":56597625,"giay":432,"goc":1796203476854,"noiDung":"184b823b06188b23"},
       "parts": [
         {"t":0,"den":91.31,"ten":"Ôn nhanh · hôm nay · Mô phỏng: thẻ phòng khách sạn"},
         {"t":91.31,"den":167.16,"ten":"Khối GITHUB_TOKEN Permissions, sáu cách khai"},
@@ -7844,7 +7844,7 @@
         {"t":418.81,"vi":"Bài sau, 6.3: OIDC, và cái bí mật bạn thôi phải lưu."}
       ]
     },
-    "ga-6-3-oidc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-04-oidc-86a4f40e.mp4","durationSec":459.04,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-6-3-oidc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-04-oidc-86a4f40e.mp4","durationSec":459.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3148268d3f7c8134","etag":"43c6253c6c2556a1b3a00f0e42cb7c79","kichThuoc":61060628,"giay":464,"goc":1796203516956,"noiDung":"99c40f679c9d8ce2"},
       "parts": [
         {"t":0,"den":103.63,"ten":"Ôn nhanh · hôm nay"},
         {"t":103.63,"den":208.25,"ten":"Chạy thật: bước Kiểm, tự làm trên máy"},
@@ -7930,7 +7930,7 @@
         {"t":451.78,"vi":"Bài sau, 6.4: toàn bộ bề mặt tấn công, gói trong một trang."}
       ]
     },
-    "ga-6-4-be-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-05-be-mat-8e7795c6.mp4","durationSec":448.43,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-6-4-be-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-05-be-mat-8e7795c6.mp4","durationSec":448.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6faec771865daec5","etag":"8710ee70331f687d97db9af99063eb22","kichThuoc":57142121,"giay":454,"goc":1796203502169,"noiDung":"afc60cfcb0b5ed32"},
       "parts": [
         {"t":0,"den":95.66,"ten":"Ôn nhanh · hôm nay · Mô phỏng: toà nhà ba lối vào"},
         {"t":95.66,"den":188.76,"ten":"Bốn cách hàng một thành hàng hai"},
@@ -8012,7 +8012,7 @@
         {"t":441.67,"vi":"Bài sau, 6.5: một script soát cả kho bằng một câu lệnh."}
       ]
     },
-    "ga-6-5-soat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-06-soat-2de02df2.mp4","durationSec":465.25,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-6-5-soat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/06-bi-mat-quyen-token/06-06-soat-2de02df2.mp4","durationSec":465.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6a9884563256d813","etag":"f28203f76c21a8fcb65d0a9044d68551","kichThuoc":52489511,"giay":471,"goc":1796203528760,"noiDung":"12338f453aff8ec1"},
       "parts": [
         {"t":0,"den":95.49,"ten":"Ôn nhanh · hôm nay · Mô phỏng: đầu báo khói có nút thử"},
         {"t":95.49,"den":182.79,"ten":"Cùng script, hai hệ điều hành"},
@@ -8111,7 +8111,7 @@
         {"t":461.07,"vi":"Chương 7 bắt đầu từ đường tới hạn."}
       ]
     },
-    "ga-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-01-slide-chuong-7-73539319.mp4","durationSec":724.24,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-7-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-01-slide-chuong-7-73539319.mp4","durationSec":724.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"02d9741f2ccfddef","etag":"76e64e019e086dfe5ade13d1bdfc8239","kichThuoc":139593257,"giay":730,"goc":1795522564572,"noiDung":"75bf3014f20314f3"},
       "parts": [
         {"t":0,"den":182.68,"ten":"Mở đầu · bài này học gì"},
         {"t":182.68,"den":357.13,"ten":"Đồng hồ lớn hơn nhiều thì vấn đề…"},
@@ -8258,7 +8258,7 @@
         {"t":715.28,"vi":"Bài kế là 7.1: đường tới hạn, và cái job vốn đã ngồi chờ. Hẹn gặp bạn."}
       ]
     },
-    "ga-7-1-duong-toi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-02-duong-toi-han-7135bd99.mp4","durationSec":600.9,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-7-1-duong-toi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-02-duong-toi-han-7135bd99.mp4","durationSec":600.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4581e887251afeb0","etag":"bf1043a6635058f9af16c50c54a5cdce","kichThuoc":71637573,"giay":606,"goc":1796203671430,"noiDung":"6a8415530d17be8e"},
       "parts": [
         {"t":0,"den":83.27,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba bếp, một mâm cơm"},
         {"t":83.27,"den":158.52,"ten":"Ba con số của một lần chạy"},
@@ -8378,7 +8378,7 @@
         {"t":593.45,"vi":"Bài sau, 7.2: concurrency, và hai thiết lập ngược nhau đều đúng."}
       ]
     },
-    "ga-7-2-concurrency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-03-concurrency-f4355bcb.mp4","durationSec":640.95,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-7-2-concurrency": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-03-concurrency-f4355bcb.mp4","durationSec":640.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7cb2c317e74d3954","etag":"086b77049b377a1a612902a5120cc7f9","kichThuoc":85346866,"giay":646,"goc":1796203791891,"noiDung":"2ba0cf131aea0776"},
       "parts": [
         {"t":0,"den":123.09,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cây cầu một làn"},
         {"t":123.09,"den":207.99,"ten":"Chọn group và cancel-in-progress theo việc"},
@@ -8497,7 +8497,7 @@
         {"t":633.01,"vi":"Bài sau, 7.3: cùng một workflow, một trăm giây và một trăm sáu mươi giây."}
       ]
     },
-    "ga-7-3-phuong-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-04-phuong-sai-c287015a.mp4","durationSec":505.96,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-7-3-phuong-sai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-04-phuong-sai-c287015a.mp4","durationSec":505.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eb8b58b8e2826c70","etag":"5a8fa20b46067156004c5a607741230f","kichThuoc":60293111,"giay":511,"goc":1796203600557,"noiDung":"482c472af9668d47"},
       "parts": [
         {"t":0,"den":110.14,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai đám chấm trước và sau"},
         {"t":110.14,"den":213.11,"ten":"Thời lượng là tín hiệu phân loại"},
@@ -8598,7 +8598,7 @@
         {"t":498.82,"vi":"Bài sau, 7.4: mọi phép tăng tốc khoá này đã đo, xếp hạng."}
       ]
     },
-    "ga-7-4-xep-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-05-xep-hang-3b7a7a5a.mp4","durationSec":503.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-7-4-xep-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-05-xep-hang-3b7a7a5a.mp4","durationSec":503.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"707190af858bb6bb","etag":"db4888219e93906debdf51a26601da8d","kichThuoc":59312706,"giay":509,"goc":1795608019160,"noiDung":"d001c8fc65343382"},
       "parts": [
         {"t":0,"den":111.18,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cây cột dài nhất quyết định"},
         {"t":111.18,"den":193.62,"ten":"Chạy thật: Amdahl trên đồ thị job"},
@@ -8672,7 +8672,7 @@
         {"t":492.64,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 7.5: CI tốn gì, và nó đáng gì."}
       ]
     },
-    "ga-7-5-gia-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-06-gia-tri-c3931f53.mp4","durationSec":473.04,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-7-5-gia-tri": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/07-toc-do-concurrency/07-06-gia-tri-c3931f53.mp4","durationSec":473.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"765821532641182b","etag":"c9309c880ce68057bd065185e4b4ebfc","kichThuoc":50683020,"giay":478,"goc":1796203599687,"noiDung":"582cdd8958ae4f80"},
       "parts": [
         {"t":0,"den":97.37,"ten":"Ôn nhanh · hôm nay · Mô phỏng: những chiếc ly một phút"},
         {"t":97.37,"den":197.91,"ten":"Nếu kho riêng tư: 76% tiền ở workflow phát hành"},
@@ -8762,7 +8762,7 @@
         {"t":461.04,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi làm quiz Chương 7. Chương sau, 8.1: mã thoát, đo chứ không tra."}
       ]
     },
-    "ga-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-01-slide-chuong-8-fe09f958.mp4","durationSec":797.97,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-8-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-01-slide-chuong-8-fe09f958.mp4","durationSec":797.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fc3ea277f8e39c33","etag":"a43db2ea166debb15126dc0014c2e711","kichThuoc":150507678,"giay":803,"goc":1795023289942,"noiDung":"1391fd23f6ae9ec8"},
       "parts": [
         {"t":0,"den":184.74,"ten":"Mở đầu · bài này học gì"},
         {"t":184.74,"den":360.12,"ten":"Không một dòng nào"},
@@ -8925,7 +8925,7 @@
         {"t":794.59,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-8-1-ma-thoat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-02-ma-thoat-efd5554d.mp4","durationSec":600.26,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-8-1-ma-thoat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-02-ma-thoat-efd5554d.mp4","durationSec":600.26,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"095c97c3daa6f87a","etag":"e72ae4e093cbceae3c09c683ba1357d2","kichThuoc":72895377,"giay":606,"goc":1796399548341,"noiDung":"9a6aa1cafb06eedd"},
       "parts": [
         {"t":0,"den":112.97,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cây thước mã thoát"},
         {"t":112.97,"den":211.32,"ten":"Chạy thật: đẻ bảng bằng cách chạy từng ca"},
@@ -9006,7 +9006,7 @@
         {"t":589.16,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 8.2: flake hay hỏng thật, quyết bằng số học."}
       ]
     },
-    "ga-8-2-flake": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-03-flake-e9415e43.mp4","durationSec":628.48,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-8-2-flake": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-03-flake-e9415e43.mp4","durationSec":628.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"25d8465c52f2a1cc","etag":"5bf96ec8101a8b1fd09dd1e6f1379fcb","kichThuoc":79578215,"giay":634,"goc":1796203818070,"noiDung":"c9c1ab1e7d70b6d4"},
       "parts": [
         {"t":0,"den":109.53,"ten":"Ôn nhanh · hôm nay · Mô phỏng: ba hàng đèn đỏ"},
         {"t":109.53,"den":194.81,"ten":"Chạy thật: đếm đỏ bằng vòng lặp"},
@@ -9137,7 +9137,7 @@
         {"t":621.04,"vi":"Bài sau, 8.3: tái lập nó, và cái phỏng đoán bị phép đo bác bỏ."}
       ]
     },
-    "ga-8-3-tai-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-04-tai-lap-ef2f04eb.mp4","durationSec":552.22,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-8-3-tai-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-04-tai-lap-ef2f04eb.mp4","durationSec":552.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7121770a90ae0b45","etag":"e790b1c3656f57cad2466ae9d0ca1eb6","kichThuoc":67811975,"giay":557,"goc":1796203730963,"noiDung":"d37e0275ad1e408e"},
       "parts": [
         {"t":0,"den":115.55,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai cỗ máy và cái núm vặn"},
         {"t":115.55,"den":228.67,"ten":"Hỏi máy trước khi đoán"},
@@ -9240,7 +9240,7 @@
         {"t":545.66,"vi":"Bài sau, 8.4: đọc một lần chạy theo thứ tự phân loại."}
       ]
     },
-    "ga-8-4-thu-tu-doc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-05-thu-tu-doc-6a89c082.mp4","durationSec":579.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "ga-8-4-thu-tu-doc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-05-thu-tu-doc-6a89c082.mp4","durationSec":579.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7259a9f4682d9b18","etag":"bbfeecb70e8a30e7f643b0a2e739527b","kichThuoc":66167112,"giay":585,"goc":1795608281648,"noiDung":"2c6995bd3da86b61"},
       "parts": [
         {"t":0,"den":123.04,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái phễu sáu tầng"},
         {"t":123.04,"den":231.19,"ten":"Đồ thị job: chỗ đỏ SỚM nhất"},
@@ -9316,7 +9316,7 @@
         {"t":568.42,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video. Bài sau, 8.5: kiểm chứng bản vá, và bài nghiệm thu cứu bạn."}
       ]
     },
-    "ga-8-5-kiem-ban-va": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-06-kiem-ban-va-e3edc05d.mp4","durationSec":497.86,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-8-5-kiem-ban-va": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/08-khi-ci-do/08-06-kiem-ban-va-e3edc05d.mp4","durationSec":497.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b2ae1d7049ff2e5","etag":"20f6a7d8a92311f5e435c87cc040219f","kichThuoc":58895360,"giay":503,"goc":1796203962894,"noiDung":"485f51b581e45ee8"},
       "parts": [
         {"t":0,"den":103.38,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái cặp bằng chứng"},
         {"t":103.38,"den":183.94,"ten":"Ba lần chạy của một bản vá"},
@@ -9413,7 +9413,7 @@
         {"t":484.48,"vi":"Học xong bài này, bạn làm phần Thực hành ngay dưới video, rồi quiz Chương 8. Chương sau, 9.1: push để deploy, và hai sự cố đã kết liễu nó."}
       ]
     },
-    "ga-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-01-slide-chuong-9-fb338389.mp4","durationSec":815.2,"nguonCau":"srt","nguonPhan":"cau",
+    "ga-9-0-slides": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-01-slide-chuong-9-fb338389.mp4","durationSec":815.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6130c402b63b890f","etag":"5d9d3e509f7690e9750cf93392b9fa70","kichThuoc":157900315,"giay":820,"goc":1795022379681,"noiDung":"eeed0fb993b18ae4"},
       "parts": [
         {"t":0,"den":178.33,"ten":"Mở đầu · bài này học gì"},
         {"t":178.33,"den":357,"ten":"Nên thuộc tính đầu tiên là đúng một…"},
@@ -9579,7 +9579,7 @@
         {"t":811.7,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "ga-9-1-push-de-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-02-push-de-deploy-6ae8c3cf.mp4","durationSec":536.07,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-9-1-push-de-deploy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-02-push-de-deploy-6ae8c3cf.mp4","durationSec":536.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"46d6b02c6c1ff8a9","etag":"92a1e03d8df46ae5339ee5a0d1ba9cf6","kichThuoc":67876389,"giay":541,"goc":1796204095610,"noiDung":"69932617a35eaa3d"},
       "parts": [
         {"t":0,"den":96.01,"ten":"Ôn nhanh · hôm nay · Mô phỏng: hai đầu bếp, một bàn"},
         {"t":96.01,"den":195.62,"ten":"paths trùng nhau ⇒ hai deploy luôn chạy cùng lúc"},
@@ -9682,7 +9682,7 @@
         {"t":529.79,"vi":"Bài sau, 9.2: dựng ở đây, ship ở kia."}
       ]
     },
-    "ga-9-2-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-03-o-dau-c8f2c9ce.mp4","durationSec":699.52,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-9-2-o-dau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-03-o-dau-c8f2c9ce.mp4","durationSec":699.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"676e2f0f16bb2999","etag":"1b1c0d881acdd728e0aa1f886fec7e38","kichThuoc":81907165,"giay":705,"goc":1796204176119,"noiDung":"c8a8d6599ca92ee1"},
       "parts": [
         {"t":0,"den":93.43,"ten":"Ôn nhanh · hôm nay"},
         {"t":93.43,"den":172.59,"ten":"Chọn cái nào: đếm người, đếm máy, đếm số lần deploy"},
@@ -9815,7 +9815,7 @@
         {"t":694.61,"vi":"Bài sau, 9.3: rollback."}
       ]
     },
-    "ga-9-3-rollback": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-04-rollback-df64d9d9.mp4","durationSec":573.69,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-9-3-rollback": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-04-rollback-df64d9d9.mp4","durationSec":573.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b0b9064faa7141e","etag":"f66f79dea3bbbda74ad9bc0ef2ce3450","kichThuoc":72670978,"giay":579,"goc":1796204113234,"noiDung":"98dd892336e8744a"},
       "parts": [
         {"t":0,"den":103.31,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bình chữa cháy chưa từng bóp"},
         {"t":103.31,"den":191.52,"ten":"Bốn mươi giây, và bốn điều kiện"},
@@ -9919,7 +9919,7 @@
         {"t":567.86,"vi":"Bài sau, 9.4: environment và người duyệt."}
       ]
     },
-    "ga-9-4-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-05-moi-truong-6bb2aff2.mp4","durationSec":571.92,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-9-4-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-05-moi-truong-6bb2aff2.mp4","durationSec":571.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"07f6317f7fb0fdc9","etag":"2fb276094e5179f5ed700e538112d64e","kichThuoc":63524220,"giay":577,"goc":1796204106150,"noiDung":"dd5d1bc51fd96175"},
       "parts": [
         {"t":0,"den":105.03,"ten":"Ôn nhanh · hôm nay · Mô phỏng: bếp trưởng ký phiếu"},
         {"t":105.03,"den":205.05,"ten":"Bốn luật của một environment"},
@@ -10031,7 +10031,7 @@
         {"t":567.12,"vi":"Bài sau, 9.5: thông báo."}
       ]
     },
-    "ga-9-5-thong-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-06-thong-bao-932f23c8.mp4","durationSec":588.96,"nguonCau":"srt","nguonPhan":"canh",
+    "ga-9-5-thong-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/github-actions/09-deploy-tu-ci/09-06-thong-bao-932f23c8.mp4","durationSec":588.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc60617b1070bd26","etag":"027414d11b31df37e0a48aa372759bcb","kichThuoc":63994599,"giay":594,"goc":1796204178047,"noiDung":"63ce9f23016c4aeb"},
       "parts": [
         {"t":0,"den":80.64,"ten":"Ôn nhanh · hôm nay · Mô phỏng: cái chuông reo mỗi đĩa"},
         {"t":80.64,"den":163.71,"ten":"Gửi gì, cho ai, qua đâu · Mẫu tin nhắn đơn lẻ"},

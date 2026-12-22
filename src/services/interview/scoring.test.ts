@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { describe, it } from 'node:test';
 import { deterministicScore, KEYWORD_LIST_CAP, NGUOC_DAP_AN_CAP, selfAssessmentScore, withLanguagePairs } from './scoring.js';
 import { neuY, nguocThuTu, tachTu } from './khopY.js';
-import { daTuCham, kieuDiem } from './kieuDiem.js';
+import { boSoCuaMay, daTuCham, diemTuCham, kieuDiem, loiKhuyenDoTu } from './kieuDiem.js';
 import { DO_MOI, DO_SAU, TAI_LAP, type CauDo } from './__data__/bo-thu-cham-luot4.js';
 import { BO_KIEM_CHEO, BO_THU, TU_DUNG, type CauThu } from './__data__/bo-thu-cham.js';
 
@@ -112,6 +112,11 @@ describe('lượt bốn: ba câu của phiên 52 và bộ đo mới', () => {
   });
 });
 
+it('"đống nhỏ nhất" là min-heap, không phải max-heap', () => {
+  assert.ok(co('Node giữ timer trong một đống nhỏ nhất theo thời điểm hết hạn', 'min-heap'));
+  assert.ok(!co('Node giữ timer trong một đống lớn nhất', 'min-heap'));
+});
+
 describe('báo cáo nói đúng những gì máy biết', () => {
   it('chưa tự chấm thì không có điểm, chấm một phần thì tính phần đã chấm', () => {
     const r = [{ id: 'a', criterion: 'A', weight: 50 }, { id: 'b', criterion: 'B', weight: 50 }];
@@ -128,5 +133,14 @@ describe('báo cáo nói đúng những gì máy biết', () => {
     assert.equal(kieuDiem([t('CONCEPTUAL', 80), t('MCQ', null)]), 'CHAM');
     assert.equal(kieuDiem([t('CONCEPTUAL', 80), t('CONCEPTUAL', null)]), 'PHU_Y');
     assert.equal(kieuDiem([t('CONCEPTUAL', 80), t('CONCEPTUAL', null, null)]), 'CHAM');
+  });
+  it('câu chỉ dò từ mất số của máy, giữ danh sách ý; câu AI chấm và trắc nghiệm giữ nguyên', () => {
+    const det = { score: 85, grade: 'B', mustHit: ['microtask'] };
+    const t = (type: string, final?: number) => ({ userAnswer: 'x', turnScore: final == null ? null : { final }, question: { type } });
+    assert.deepEqual(boSoCuaMay(t('CONCEPTUAL'), det, { deterministic: 85, self: 50, divergence: -35 }), { det: { ...det, score: null, grade: null }, ts: { deterministic: null, self: 50, divergence: null } });
+    assert.deepEqual(boSoCuaMay(t('CONCEPTUAL', 70), det, null), { det, ts: null });
+    assert.deepEqual(boSoCuaMay(t('MCQ'), det, null), { det, ts: null });
+    assert.equal(diemTuCham([{ ...t('CONCEPTUAL'), selfScore: { ratings: { a: 2 }, score: 50 } }, { ...t('CONCEPTUAL'), selfScore: { ratings: {}, score: 0 } }, { ...t('MCQ'), selfScore: { score: 100 } }]), 50);
+    for (const en of [true, false]) assert.doesNotMatch(loiKhuyenDoTu(en, 2, 3), /%|\/100/);
   });
 });

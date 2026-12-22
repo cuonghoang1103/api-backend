@@ -2,7 +2,7 @@
   "courseSlug": "doc-code-cu-va-refactor",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "lgc-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/00-bao-tri-la-cong-viec-that/00-03-moi-truong-lab-5486be6d.mp4","durationSec":899.98,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/00-bao-tri-la-cong-viec-that/00-03-moi-truong-lab-5486be6d.mp4","durationSec":899.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c96a7645f57d4a0c","etag":"2584f4586ca68a0f8f8d5d0a17a59e9f","kichThuoc":123254059,"giay":905,"goc":1796461441427,"noiDung":"a633f41a5b879503"},
       "parts": [
         {"t":0,"den":107.13,"ten":"Mở đầu · bài này học gì"},
         {"t":107.13,"den":248.28,"ten":"Bước một là tải về và nhìn"},
@@ -162,7 +162,7 @@
         {"t":888.22,"vi":"Bài sau: công cụ build cũ, Ant, POM Maven đời đầu, tệp WAR, và Tomcat javax với jakarta."}
       ]
     },
-    "lgc-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/00-bao-tri-la-cong-viec-that/00-01-bat-dau-tai-day-fea99c3c.mp4","durationSec":721.48,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/00-bao-tri-la-cong-viec-that/00-01-bat-dau-tai-day-fea99c3c.mp4","durationSec":721.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0918cf1d4444bc1b","etag":"6bdc52aff9b73e02ec9bd3e5999ede90","kichThuoc":101144473,"giay":727,"goc":1795519070327,"noiDung":"ea8001502ad41054"},
       "parts": [
         {"t":0,"den":183.96,"ten":"Mở đầu · bài này học gì"},
         {"t":183.96,"den":281.23,"ten":"Thử dây, đánh dấu những gì đã thấy,…"},
@@ -287,7 +287,7 @@
         {"t":712.24,"vi":"Bài sau: sửa mù, sửa một chỗ mà hỏng ba chỗ, và vì sao lưới an toàn phải có trước."}
       ]
     },
-    "lgc-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/00-bao-tri-la-cong-viec-that/00-02-bat-dau-khi-khong-co-94202a9a.mp4","durationSec":778.02,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/00-bao-tri-la-cong-viec-that/00-02-bat-dau-khi-khong-co-94202a9a.mp4","durationSec":778.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"59feb38d162b81ec","etag":"9bffcbbf5804815165046d1abb657ae1","kichThuoc":105608270,"giay":783,"goc":1795519326786,"noiDung":"05d75171b5e2504d"},
       "parts": [
         {"t":0,"den":184.07,"ten":"Mở đầu · bài này học gì"},
         {"t":184.07,"den":316.96,"ten":"Chuyển logic mà không test lại"},
@@ -422,7 +422,7 @@
         {"t":767.21,"vi":"Bài sau: dựng môi trường lab, ứng dụng Java tám Servlet và JSP cũ, cùng một API Express cũ."}
       ]
     },
-    "lgc-1-1-build-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-01-build-cu-05d5ac64.mp4","durationSec":912,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-1-1-build-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-01-build-cu-05d5ac64.mp4","durationSec":912,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cfaabb7e0b2e1e4f","etag":"7399f5c1a267f6759b9ffcaf1c6ef1f1","kichThuoc":116544731,"giay":917,"goc":1796461656385,"noiDung":"5693616bb12babd2"},
       "parts": [
         {"t":0,"den":177.64,"ten":"Mở đầu · bài này học gì"},
         {"t":177.64,"den":308.72,"ten":"Mỗi plugin ghim bản cũ là một ứng…"},
@@ -590,7 +590,7 @@
         {"t":902.95,"vi":"Bài sau: địa ngục phiên bản, JDK tám và mười bảy, Node cũ, và module native."}
       ]
     },
-    "lgc-1-2-jdk-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-02-jdk-node-294c46df.mp4","durationSec":1088.17,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-1-2-jdk-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-02-jdk-node-294c46df.mp4","durationSec":1088.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8e97db6f73f0ad37","etag":"04a08da98a86342ed06b0be7d68af85e","kichThuoc":146489011,"giay":1093,"goc":1795523518783,"noiDung":"7e669767e0b0aed3"},
       "parts": [
         {"t":0,"den":135.31,"ten":"Mở đầu · bài này học gì"},
         {"t":135.31,"den":253.22,"ten":"Giờ tới lối tắt hấp dẫn"},
@@ -783,7 +783,7 @@
         {"t":1078.58,"vi":"Bài sau: Maven trong dự án thật, nhiều module, xung đột phụ thuộc, và kho nội bộ."}
       ]
     },
-    "lgc-1-3-maven-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-03-maven-that-0baa102d.mp4","durationSec":1048.39,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-1-3-maven-that": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-03-maven-that-0baa102d.mp4","durationSec":1048.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"98cc3637770565ea","etag":"66e7ee0b3de3f872c3ab516e6bf491f1","kichThuoc":144210652,"giay":1054,"goc":1796461940823,"noiDung":"e33f2f3cb003a76a"},
       "parts": [
         {"t":0,"den":145.84,"ten":"Mở đầu · bài này học gì"},
         {"t":145.84,"den":269.83,"ten":"Giờ tới xung đột"},
@@ -965,7 +965,7 @@
         {"t":1038.87,"vi":"Bài sau: dump cơ sở dữ liệu, dữ liệu mẫu, và Docker Compose cho stack cũ."}
       ]
     },
-    "lgc-1-4-du-lieu-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-04-du-lieu-docker-e0cbe03b.mp4","durationSec":1193.37,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-1-4-du-lieu-docker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-04-du-lieu-docker-e0cbe03b.mp4","durationSec":1193.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0c9d37ab58db479a","etag":"64305ec605fca99d9de2961273984cfd","kichThuoc":175484039,"giay":1199,"goc":1795580916961,"noiDung":"bccfa48bf7e52771"},
       "parts": [
         {"t":0,"den":179.64,"ten":"Mở đầu · bài này học gì"},
         {"t":179.64,"den":355.28,"ten":"Quản trị viên tạo tài khoản thuvien"},
@@ -1164,7 +1164,7 @@
         {"t":1187.33,"vi":"Bài sau: viết README mà bạn ước đã có sẵn."}
       ]
     },
-    "lgc-1-5-readme": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-05-readme-9120313b.mp4","durationSec":850.34,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-1-5-readme": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-05-readme-9120313b.mp4","durationSec":850.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f566098b3e41b8a1","etag":"a01e8f4a8e01487098f570be89cb9691","kichThuoc":106536009,"giay":856,"goc":1795581218373,"noiDung":"40618f40a41cd1ec"},
       "parts": [
         {"t":0,"den":180.89,"ten":"Mở đầu · bài này học gì"},
         {"t":180.89,"den":274.45,"ten":"Dòng đầu là một câu và stack"},
@@ -1326,7 +1326,7 @@
         {"t":842.95,"vi":"Bài sau là lab của chương: từ clone tới trang đăng nhập trong dưới hai giờ."}
       ]
     },
-    "lgc-1-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-06-lab-3031493e.mp4","durationSec":855.2,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-1-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/01-dung-chay-du-an-cu/01-06-lab-3031493e.mp4","durationSec":855.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"123aa9efe30fcd43","etag":"b18cc3b6aaabd49ddae68abcbd9527ed","kichThuoc":107147604,"giay":860,"goc":1795580677377,"noiDung":"c68ff13aa4d63c42"},
       "parts": [
         {"t":0,"den":178.32,"ten":"Mở đầu · bài này học gì"},
         {"t":178.32,"den":357.56,"ten":"Bên trong có thư mục git"},
@@ -1489,7 +1489,7 @@
         {"t":847.31,"vi":"Bài sau mở Chương hai: hình dáng repo, thư mục, tầng và điểm vào."}
       ]
     },
-    "lgc-2-1-ban-do-thu-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-01-ban-do-thu-muc-26c18cc8.mp4","durationSec":902.51,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-2-1-ban-do-thu-muc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-01-ban-do-thu-muc-26c18cc8.mp4","durationSec":902.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b3730bba7e39ed10","etag":"94258ccd598840733862caed99b14ffa","kichThuoc":110580787,"giay":908,"goc":1795581500392,"noiDung":"70231af0ab187f0d"},
       "parts": [
         {"t":0,"den":184.18,"ten":"Mở đầu · bài này học gì"},
         {"t":184.18,"den":309.5,"ten":"Chỗ thứ hai là annotation trong mã Java"},
@@ -1659,7 +1659,7 @@
         {"t":895.27,"vi":"Bài sau: lần theo một request bằng Find Usages và Call Hierarchy."}
       ]
     },
-    "lgc-2-2-lan-request": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-02-lan-request-4d682360.mp4","durationSec":1028.79,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-2-2-lan-request": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-02-lan-request-4d682360.mp4","durationSec":1028.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1fe1b618c55fbb0f","etag":"f58fd2f39aab7076039b4ab3b647001b","kichThuoc":136171836,"giay":1034,"goc":1795590926242,"noiDung":"e9b977129a294a97"},
       "parts": [
         {"t":0,"den":112.88,"ten":"Mở đầu · bài này học gì"},
         {"t":112.88,"den":292.84,"ten":"Cuối cùng grep doGet và doPost"},
@@ -1855,7 +1855,7 @@
         {"t":1019.09,"vi":"Bài sau: đọc cơ sở dữ liệu, schema, khoá ngoại, stored procedure và trigger."}
       ]
     },
-    "lgc-2-3-schema-sp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-03-schema-sp-6b5fa532.mp4","durationSec":922.34,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-2-3-schema-sp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-03-schema-sp-6b5fa532.mp4","durationSec":922.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b8672ba65703e1ff","etag":"3147384ba5dd309208d6146d1a8c65e7","kichThuoc":133869598,"giay":928,"goc":1795583698120,"noiDung":"1cf49c6833109a7e"},
       "parts": [
         {"t":0,"den":182.29,"ten":"Mở đầu · bài này học gì"},
         {"t":182.29,"den":326.38,"ten":"Hai chỗ bắt ngoại lệ trong ReaderServlet đều…"},
@@ -2036,7 +2036,7 @@
         {"t":914.29,"vi":"Bài sau: đọc lịch sử để hiểu vì sao, bằng git log, blame và ticket cũ."}
       ]
     },
-    "lgc-2-4-lich-su": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-04-lich-su-7be9f885.mp4","durationSec":874.49,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-2-4-lich-su": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-04-lich-su-7be9f885.mp4","durationSec":874.49,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"619debe9be246a4d","etag":"d786aa56cb3d7b32dc8b47ece8aff044","kichThuoc":119992700,"giay":880,"goc":1795583940364,"noiDung":"3dbb05bd9e86693f"},
       "parts": [
         {"t":0,"den":102.27,"ten":"Mở đầu · bài này học gì"},
         {"t":102.27,"den":278.68,"ten":"Câu hỏi một"},
@@ -2208,7 +2208,7 @@
         {"t":867.08,"vi":"Bài sau: vẽ lại điều đã hiểu bằng sơ đồ C4 và sơ đồ tuần tự."}
       ]
     },
-    "lgc-2-5-so-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-05-so-do-ee9b8e6a.mp4","durationSec":911.85,"nguonCau":"srt","nguonPhan":"cau",
+    "lgc-2-5-so-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-05-so-do-ee9b8e6a.mp4","durationSec":911.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f0678a36914906f3","etag":"2cacc8b0e0367198973edd9915984f8f","kichThuoc":112746376,"giay":917,"goc":1795584317546,"noiDung":"3c9a2d275eaa0fd0"},
       "parts": [
         {"t":0,"den":179.93,"ten":"Mở đầu · bài này học gì"},
         {"t":179.93,"den":357.19,"ten":"Bảng users có đúng hai vai trò"},
@@ -2384,7 +2384,7 @@
         {"t":905.2,"vi":"Bài sau là lab: bản đồ một trang của ứng dụng thư viện cũ."}
       ]
     },
-    "lgc-2-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-06-lab-25133f7b.mp4","durationSec":836.21,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-2-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/02-ban-do-codebase-la/02-06-lab-25133f7b.mp4","durationSec":836.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"76afdd6a58694463","etag":"15481a25da632fd99456afc7f9163108","kichThuoc":81763827,"giay":841,"goc":1796001614984,"noiDung":"ab25289cc76e9148"},
       "parts": [
         {"t":0,"den":113.93,"ten":"Ôn bài trước · mở bài Lab Chương 2"},
         {"t":113.93,"den":224.29,"ten":"Phần 1 và 5: Cửa vào và Điểm nóng"},
@@ -2505,7 +2505,7 @@
         {"t":826.13,"vi":"Hẹn gặp bạn ở Chương ba, bài ba chấm một: viết characterization test trên ứng dụng Java và Node cũ thật."}
       ]
     },
-    "lgc-3-1-characterization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-01-characterization-1f751b03.mp4","durationSec":1055.25,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-3-1-characterization": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-01-characterization-1f751b03.mp4","durationSec":1055.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be0cfec678264d39","etag":"9a4be9ca03b54ba351aee638f65deee6","kichThuoc":109837224,"giay":1061,"goc":1796003013463,"noiDung":"596fab9b10ea9ff7"},
       "parts": [
         {"t":0,"den":96.77,"ten":"Ôn Chương 2 · mở Chương 3 · Cây bút thử điện cho nhà cũ"},
         {"t":96.77,"den":208.42,"ten":"Công thức bốn bước của Feathers"},
@@ -2656,7 +2656,7 @@
         {"t":1045.29,"vi":"Bài sau là bài ba chấm hai: Golden master và approval test cho báo cáo, HTML và tệp xuất."}
       ]
     },
-    "lgc-3-2-golden-master": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-02-golden-master-e8017581.mp4","durationSec":1092.6,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-3-2-golden-master": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-02-golden-master-e8017581.mp4","durationSec":1092.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1e9dac1d0d7d6f15","etag":"a2cf1e0f4c567f849d669ecf749e48e8","kichThuoc":108076621,"giay":1098,"goc":1796004445230,"noiDung":"b2213ae1fa6ba0e7"},
       "parts": [
         {"t":0,"den":83.24,"ten":"Ôn bài 3.1 · hôm nay là Golden master"},
         {"t":83.24,"den":208.36,"ten":"Ba luật của một golden master dùng được"},
@@ -2800,7 +2800,7 @@
         {"t":1083.41,"vi":"Bài sau là bài ba chấm ba: Seam và cắt phụ thuộc bằng cách tách giao diện, sprout và wrap."}
       ]
     },
-    "lgc-3-3-seam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-03-seam-70e3ff78.mp4","durationSec":950.83,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-3-3-seam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-03-seam-70e3ff78.mp4","durationSec":950.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"04ba906b0d426a9e","etag":"2bddd6f4429d176ae20c7b85ac7767ea","kichThuoc":100356047,"giay":956,"goc":1796164675036,"noiDung":"6e2612d7262224e8"},
       "parts": [
         {"t":0,"den":97.2,"ten":"Ôn bài trước · hôm nay cắt phụ thuộc bằng seam"},
         {"t":97.2,"den":186.7,"ten":"Kỹ thuật 1: Extract and Override Call — đóng băng đồng hồ"},
@@ -2946,7 +2946,7 @@
         {"t":940.59,"vi":"Bài sau: khi không tách được gì cả, ta test thẳng qua HTTP với cơ sở dữ liệu thật bằng Testcontainers."}
       ]
     },
-    "lgc-3-4-test-qua-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-04-test-qua-http-76c097ec.mp4","durationSec":931.59,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-3-4-test-qua-http": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-04-test-qua-http-76c097ec.mp4","durationSec":931.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef1e204865e4c5e5","etag":"e0ab4a12d62481650d202680959f3e7f","kichThuoc":93725201,"giay":937,"goc":1796005497194,"noiDung":"4383f91604900c40"},
       "parts": [
         {"t":0,"den":80.49,"ten":"Ôn bài trước · hôm nay test hộp đen qua HTTP"},
         {"t":80.49,"den":156.25,"ten":"Vì sao đặt trong một module Java 17 riêng"},
@@ -3082,7 +3082,7 @@
         {"t":921.88,"vi":"Bài sau là Lab ba chấm năm: ghép cả bốn kỹ thuật Chương ba để khoá chặt hành vi chức năng mượn sách trước khi refactor."}
       ]
     },
-    "lgc-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-05-lab-8e08b1a3.mp4","durationSec":861.45,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-3-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/03-luoi-an-toan/03-05-lab-8e08b1a3.mp4","durationSec":861.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c5a1451e034f462a","etag":"6ea4bda7c2d672f4c1d5d9282288b9d6","kichThuoc":85113680,"giay":867,"goc":1796005388944,"noiDung":"2718cc3ef463a6de"},
       "parts": [
         {"t":0,"den":122.45,"ten":"Ôn bài trước · hôm nay là lab khoá hành vi"},
         {"t":122.45,"den":237.08,"ten":"Tám bước làm lab theo khung thời gian"},
@@ -3212,7 +3212,7 @@
         {"t":851.79,"vi":"Bài sau mở sang Chương bốn: gọi tên các mùi khó chịu trong hàm như hàm dài, nhiều tham số và số ma thuật."}
       ]
     },
-    "lgc-4-1-smell-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-01-smell-ham-105c7acc.mp4","durationSec":1305.12,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-4-1-smell-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-01-smell-ham-105c7acc.mp4","durationSec":1305.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6c08d56a3b7e02c2","etag":"49fc8547fbf277a5cb9e63ce5211ba6d","kichThuoc":148345737,"giay":1310,"goc":1796165579604,"noiDung":"3f0ab8d96107a362"},
       "parts": [
         {"t":0,"den":118.49,"ten":"Ôn Chương 3 · mở Chương 4"},
         {"t":118.49,"den":208.9,"ten":"Liên kết chéo: nguyên lý SOLID ở SWD392"},
@@ -3422,7 +3422,7 @@
         {"t":1294.85,"vi":"Bài sau, bốn chấm hai, mình nhận diện smell giữa các lớp: God Servlet, Feature Envy và Data Clumps."}
       ]
     },
-    "lgc-4-2-smell-lop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-02-smell-lop-0b42bca2.mp4","durationSec":1042.19,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-4-2-smell-lop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-02-smell-lop-0b42bca2.mp4","durationSec":1042.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b36128c18accb95","etag":"74a829d9ff7f5c7e3717b3bac4e4b9e4","kichThuoc":105374353,"giay":1047,"goc":1796044358013,"noiDung":"3c50f682c6a334ec"},
       "parts": [
         {"t":0,"den":127.2,"ten":"Ôn bài trước · hôm nay xem smell giữa các lớp"},
         {"t":127.2,"den":209.72,"ten":"Liên kết chéo: MVC ở PRJ301"},
@@ -3584,7 +3584,7 @@
         {"t":1031.04,"vi":"Bài sau mình sang bốn chấm ba: smell khi thay đổi, gồm mã lặp, Shotgun Surgery, Divergent Change và switch theo loại."}
       ]
     },
-    "lgc-4-3-smell-thay-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-03-smell-thay-doi-4f35e8c0.mp4","durationSec":1006.79,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-4-3-smell-thay-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-03-smell-thay-doi-4f35e8c0.mp4","durationSec":1006.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c5274a8858be0d3","etag":"88fb1f8d23806ba90aada15ce2c5e0ee","kichThuoc":105990349,"giay":1012,"goc":1796033235914,"noiDung":"b6897597b7960f86"},
       "parts": [
         {"t":0,"den":126.29,"ten":"Ôn bài trước · hôm nay xem smell khi thay đổi"},
         {"t":126.29,"den":264.92,"ten":"Demo thật: jscpd bên Node và cách chọn ngưỡng"},
@@ -3731,7 +3731,7 @@
         {"t":995.78,"vi":"Bài sau bốn chấm bốn: công cụ ngửi smell tự động với inspection IDE, SonarLint, ESLint và độ phức tạp mã nguồn."}
       ]
     },
-    "lgc-4-4-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-04-cong-cu-c19f4081.mp4","durationSec":1086.59,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-4-4-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-04-cong-cu-c19f4081.mp4","durationSec":1086.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c925c540c25aab7","etag":"ee5a4dd34169c640e826a6d64b6f2237","kichThuoc":110816803,"giay":1092,"goc":1796033121531,"noiDung":"cbff769deddffa2d"},
       "parts": [
         {"t":0,"den":149.01,"ten":"Ôn bài trước · hôm nay gắn công cụ ngửi smell"},
         {"t":149.01,"den":228.09,"ten":"Bảng đối chiếu tên luật khi duyệt mã"},
@@ -3886,7 +3886,7 @@
         {"t":1077.71,"vi":"Bài sau bốn chấm năm: bài lab dựng báo cáo smell đầy đủ cho ứng dụng cũ và xếp hạng theo rủi ro."}
       ]
     },
-    "lgc-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-05-lab-6742593b.mp4","durationSec":876.67,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-4-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/04-code-smell/04-05-lab-6742593b.mp4","durationSec":876.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6b4d4a472f7c8bb0","etag":"7e2f2188d469efd10bb2d15197852cce","kichThuoc":83812333,"giay":882,"goc":1796035629193,"noiDung":"122066fc1fd2ef29"},
       "parts": [
         {"t":0,"den":133.18,"ten":"Ôn bài trước · hôm nay lập báo cáo smell"},
         {"t":133.18,"den":228.94,"ten":"Ba bậc gợi ý và công thức xếp hạng"},
@@ -4014,7 +4014,7 @@
         {"t":866.47,"vi":"Bài sau mở Chương năm: các bước refactor cơ bản như đổi tên, tách biến, tách hàm và đổi chữ ký hàm."}
       ]
     },
-    "lgc-5-1-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-01-co-ban-958a73ce.mp4","durationSec":1140.48,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-5-1-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-01-co-ban-958a73ce.mp4","durationSec":1140.48,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a6cf1b7cad573733","etag":"e7c9af978463c6e9f5a6c35f49c5c68e","kichThuoc":109143454,"giay":1146,"goc":1797191217856,"noiDung":"22afe26e675167c9"},
       "parts": [
         {"t":0,"den":101.43,"ten":"Ôn chương trước · hôm nay bắt đầu chữa mùi"},
         {"t":101.43,"den":245.04,"ten":"Ba thứ không phải refactor · hành vi quan sát được"},
@@ -4194,7 +4194,7 @@
         {"t":1131.24,"vi":"Bài sau, năm chấm hai: đơn giản hoá điều kiện bằng guard clause và dùng đa hình thay cho khối switch dài."}
       ]
     },
-    "lgc-5-2-dieu-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-02-dieu-kien-14b270b8.mp4","durationSec":1100.56,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-5-2-dieu-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-02-dieu-kien-14b270b8.mp4","durationSec":1100.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8f9b50e54a4296ad","etag":"6589efe5d1c80da610b7d2287a50d8b2","kichThuoc":107688975,"giay":1106,"goc":1796034229186,"noiDung":"513cc44b7561da52"},
       "parts": [
         {"t":0,"den":81.14,"ten":"Ôn bài trước · hôm nay đơn giản hoá điều kiện"},
         {"t":81.14,"den":196.66,"ten":"LoginServlet: bốn tầng lồng nhau chưa có test"},
@@ -4356,7 +4356,7 @@
         {"t":1091.06,"vi":"Bài sau là bài năm chấm ba: di chuyển trách nhiệm, chuyển hàm và trường, tách lớp, gom tham số thành đối tượng."}
       ]
     },
-    "lgc-5-3-di-chuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-03-di-chuyen-518cad16.mp4","durationSec":944.15,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-5-3-di-chuyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-03-di-chuyen-518cad16.mp4","durationSec":944.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"577c69b0264279e9","etag":"ad92754c70350d968e4b4d510b15210c","kichThuoc":98171957,"giay":949,"goc":1796035781488,"noiDung":"77cc3de913fec0d9"},
       "parts": [
         {"t":0,"den":124.63,"ten":"Ôn bài 5.2 · hôm nay di chuyển trách nhiệm"},
         {"t":124.63,"den":243.39,"ten":"Kiến thức liên quan ở các bài khác"},
@@ -4497,7 +4497,7 @@
         {"t":934.02,"vi":"Bài sau, năm chấm bốn: tổ chức dữ liệu, khử số ma thuật, biến kiểu nguyên thuỷ thành đối tượng và đóng gói tập hợp."}
       ]
     },
-    "lgc-5-4-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-04-du-lieu-c32ef370.mp4","durationSec":709.35,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-5-4-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-04-du-lieu-c32ef370.mp4","durationSec":709.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"77b7584f3656aa92","etag":"d638c7e735b7e5751a004d4ee1cd75d2","kichThuoc":76291217,"giay":715,"goc":1796033874162,"noiDung":"19e7d73308ed2420"},
       "parts": [
         {"t":0,"den":99,"ten":"Ôn bài trước · hôm nay tổ chức lại dữ liệu"},
         {"t":99,"den":211.59,"ten":"Demo thật: vì sao double sai cho tiền"},
@@ -4608,7 +4608,7 @@
         {"t":699.99,"vi":"Bài sau năm chấm năm: nhịp và kỷ luật, không trộn refactor với đổi hành vi và kỹ thuật refactor dọn đường."}
       ]
     },
-    "lgc-5-5-nhip-refactor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-05-nhip-refactor-99f09979.mp4","durationSec":858.57,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-5-5-nhip-refactor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-05-nhip-refactor-99f09979.mp4","durationSec":858.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f1989f70d8d8748a","etag":"9e0a85059be6033e63088739b5ebc763","kichThuoc":83197101,"giay":864,"goc":1796033315994,"noiDung":"b8c43d6eb6322319"},
       "parts": [
         {"t":0,"den":99.31,"ten":"Ôn bài trước · hôm nay giữ nhịp refactor"},
         {"t":99.31,"den":186.11,"ten":"Demo thật: commit trộn trông thế nào"},
@@ -4734,7 +4734,7 @@
         {"t":849.32,"vi":"Bài sau là bài lab năm chấm sáu: refactor mô-đun mượn trả từ God Servlet thành mã phân tầng hoàn chỉnh."}
       ]
     },
-    "lgc-5-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-06-lab-2db65b55.mp4","durationSec":1097.09,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-5-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/05-refactor-bang-ide/05-06-lab-2db65b55.mp4","durationSec":1097.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9ebdb35f7b00c1e2","etag":"d8d1cfb1e484c93d5377a3dfdb39ffbb","kichThuoc":120215524,"giay":1102,"goc":1796027886480,"noiDung":"992cb6c2dbfa3816"},
       "parts": [
         {"t":0,"den":150.95,"ten":"Ôn bài trước · hôm nay là lab Chương 5"},
         {"t":150.95,"den":294.73,"ten":"Cấu trúc đích: kiến trúc phân tầng"},
@@ -4896,7 +4896,7 @@
         {"t":1090.87,"vi":"Bài sau là sáu chấm một: tìm và xoá mã chết an toàn."}
       ]
     },
-    "lgc-6-1-code-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-01-code-chet-a7dc98f0.mp4","durationSec":1054.73,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-6-1-code-chet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-01-code-chet-a7dc98f0.mp4","durationSec":1054.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d31cde2455c2a4fd","etag":"d0010084992e73f8a7fad967a77a7593","kichThuoc":114163041,"giay":1060,"goc":1796166408713,"noiDung":"8e8957160a8cf6f9"},
       "parts": [
         {"t":0,"den":142.29,"ten":"Ôn Chương 5 · mở đầu Chương 6"},
         {"t":142.29,"den":263.17,"ten":"Knight Capital 2012 và góc kẻ xấu"},
@@ -5054,7 +5054,7 @@
         {"t":1043.3,"vi":"Bài sau sáu chấm hai: kiểm tra thư viện cũ bằng npm audit, Maven versions plugin và OWASP Dependency-Check."}
       ]
     },
-    "lgc-6-2-thu-vien-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-02-thu-vien-cu-cccabf4c.mp4","durationSec":1020.37,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-6-2-thu-vien-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-02-thu-vien-cu-cccabf4c.mp4","durationSec":1020.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db485f41452ffaac","etag":"4c001dde640e4f8ef53669969557316b","kichThuoc":101494996,"giay":1026,"goc":1796463786026,"noiDung":"c08f4f09160b4b6c"},
       "parts": [
         {"t":0,"den":109.9,"ten":"Ôn bài trước · hôm nay kiểm thư viện"},
         {"t":109.9,"den":215.43,"ten":"Góc hacker: sự cố Equifax năm 2017"},
@@ -5225,7 +5225,7 @@
         {"t":1009.39,"vi":"Bài sau, sáu chấm ba: góc hacker trong mã cũ, từ SQL nối chuỗi, JSP không thoát ký tự tới mật khẩu lưu thô."}
       ]
     },
-    "lgc-6-3-lo-hong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-03-lo-hong-cu-f664a0d6.mp4","durationSec":1174.43,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-6-3-lo-hong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-03-lo-hong-cu-f664a0d6.mp4","durationSec":1174.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"70a1185d4856e416","etag":"cd0214ef23bae050e35490425e7fa85d","kichThuoc":117234601,"giay":1180,"goc":1796033752460,"noiDung":"029fb3c0cd382eef"},
       "parts": [
         {"t":0,"den":125.26,"ten":"Ôn bài trước · hôm nay soi lỗ hổng bên trong"},
         {"t":125.26,"den":224.62,"ten":"Demo thật: Đòn 1 và Đòn 2 qua tan-cong.sh"},
@@ -5420,7 +5420,7 @@
         {"t":1163.95,"vi":"Bài sau là bài sáu chấm bốn: lab tổng hợp Chương sáu — xoá mã chết, vá hai thư viện cũ và sửa một lỗi injection."}
       ]
     },
-    "lgc-6-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-04-lab-ae66fb58.mp4","durationSec":931,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-6-4-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/06-code-chet-thu-vien-cu/06-04-lab-ae66fb58.mp4","durationSec":931,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3097ed49ac5035e5","etag":"f63a44ad7509fef47230790458a52ccc","kichThuoc":97503439,"giay":936,"goc":1796035818716,"noiDung":"26f06d661934703f"},
       "parts": [
         {"t":0,"den":132.82,"ten":"Ôn bài trước · hôm nay là lab Chương 6"},
         {"t":132.82,"den":230.33,"ten":"Góc kẻ xấu: ba sự cố thật có tên và năm"},
@@ -5553,7 +5553,7 @@
         {"t":920.83,"vi":"Chương sau mình bước sang nâng cấp chính nền tảng: Java mười bảy, Tomcat mười với jakarta, và Node hai mươi."}
       ]
     },
-    "lgc-7-1-java-8-17": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-01-java-8-17-e8733de5.mp4","durationSec":1322.63,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-7-1-java-8-17": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-01-java-8-17-e8733de5.mp4","durationSec":1322.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ac4b29fc8af8ce17","etag":"e4d9b2d9e0e56d1d2111379527d303d7","kichThuoc":140632214,"giay":1328,"goc":1796033920926,"noiDung":"98d3b40041741c49"},
       "parts": [
         {"t":0,"den":155.19,"ten":"Ôn Chương sáu · mở đầu Chương bảy"},
         {"t":155.19,"den":231.05,"ten":"Bước không: kiểm kê bằng jdeps"},
@@ -5745,7 +5745,7 @@
         {"t":1310.8,"vi":"Bài sau là bài bảy chấm hai: nâng Spring Boot hai lên ba, chuyển javax sang jakarta, Spring Security sáu và công cụ chuyển cấu hình."}
       ]
     },
-    "lgc-7-2-spring-boot-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-02-spring-boot-3-245279e8.mp4","durationSec":1033.88,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-7-2-spring-boot-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-02-spring-boot-3-245279e8.mp4","durationSec":1033.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f77d7a4b7173e141","etag":"1e4e0577c976080abb4de525bd7f8376","kichThuoc":104006769,"giay":1039,"goc":1796462872697,"noiDung":"330f1a6a80509a60"},
       "parts": [
         {"t":0,"den":118.51,"ten":"Ôn bài trước · hôm nay nâng Spring Boot"},
         {"t":118.51,"den":219.01,"ten":"Demo thật: bảng hỗ trợ chính thức"},
@@ -5892,7 +5892,7 @@
         {"t":1024.4,"vi":"Bài sau là bảy chấm ba: tự động hoá di trú bằng công thức OpenRewrite, và xem chỗ nào nó làm hỏng bảo mật."}
       ]
     },
-    "lgc-7-3-openrewrite": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-03-openrewrite-b42a8c01.mp4","durationSec":904.09,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-7-3-openrewrite": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-03-openrewrite-b42a8c01.mp4","durationSec":904.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0c1d2fdc2c80a73a","etag":"d583bed074b7b518a6c4978a347a9588","kichThuoc":89263488,"giay":909,"goc":1796464354408,"noiDung":"b830eda564492186"},
       "parts": [
         {"t":0,"den":107.81,"ten":"Ôn bài trước · hôm nay tự động hoá di trú"},
         {"t":107.81,"den":217.57,"ten":"Liên tưởng đời thường: tìm và thay trong hợp đồng"},
@@ -6016,7 +6016,7 @@
         {"t":892.75,"vi":"Bài sau, bảy chấm bốn: nâng Node mười bốn lên hai mươi và hai mươi hai, xử lý mô-đun, OpenSSL ba và tệp khoá phiên bản ba."}
       ]
     },
-    "lgc-7-4-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-04-node-a2e964ae.mp4","durationSec":1123.3,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-7-4-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-04-node-a2e964ae.mp4","durationSec":1123.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"15ded9e6dcdfd77b","etag":"f8a3872b7f8768ab03035faabbc67666","kichThuoc":110162262,"giay":1129,"goc":1796464416525,"noiDung":"9576093914b8475f"},
       "parts": [
         {"t":0,"den":119.2,"ten":"Ôn bài trước · hôm nay nâng Node"},
         {"t":119.2,"den":228.23,"ten":"Bước không: ma trận bảy bản Node"},
@@ -6177,7 +6177,7 @@
         {"t":1113.44,"vi":"Bài sau là bài lab bảy chấm năm: nâng ứng dụng thư viện cũ lên Java mười bảy và Tomcat mười, test vẫn xanh."}
       ]
     },
-    "lgc-7-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-05-lab-a14a5427.mp4","durationSec":1043.83,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-7-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/07-nang-cap-an-toan/07-05-lab-a14a5427.mp4","durationSec":1043.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"686a4463cb78ec3c","etag":"8a7ca32da5aba0d75a92594181f2f86f","kichThuoc":106269919,"giay":1049,"goc":1796037438493,"noiDung":"868f929c4fab4a10"},
       "parts": [
         {"t":0,"den":86.74,"ten":"Ôn bài trước · hôm nay là lab Chương 7"},
         {"t":86.74,"den":213.2,"ten":"Mốc 1 và Mốc 2: dựng nền Java 17 sạch"},
@@ -6321,7 +6321,7 @@
         {"t":1034.83,"vi":"Bài sau là bài bảy chấm sáu kiểm tra Chương bảy, rồi mình bước sang Chương tám: sửa lỗi trong mã của người khác."}
       ]
     },
-    "lgc-8-1-quy-uoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-01-quy-uoc-dce2cb33.mp4","durationSec":1179.85,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-8-1-quy-uoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-01-quy-uoc-dce2cb33.mp4","durationSec":1179.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1c2a8387cad05ca5","etag":"5e1348a614022e4182db88d861ec5fc4","kichThuoc":118464508,"giay":1185,"goc":1796036148634,"noiDung":"e75a4a3d65d87845"},
       "parts": [
         {"t":0,"den":114.7,"ten":"Ôn Chương 7 · mở Chương 8"},
         {"t":114.7,"den":220.15,"ten":"Demo thật: đo quy ước trên API Node"},
@@ -6508,7 +6508,7 @@
         {"t":1170.19,"vi":"Bài sau tám chấm hai: bản sửa tối thiểu — viết test trước, thay đổi nhỏ nhất, và tách riêng PR dọn dẹp."}
       ]
     },
-    "lgc-8-2-sua-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-02-sua-toi-thieu-7f399e47.mp4","durationSec":878.35,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-8-2-sua-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-02-sua-toi-thieu-7f399e47.mp4","durationSec":878.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0bb60483f695f395","etag":"758a202d0dd308656292ced51368c96b","kichThuoc":82391118,"giay":884,"goc":1796035627934,"noiDung":"32c2ccfd6a5003da"},
       "parts": [
         {"t":0,"den":126.58,"ten":"Ôn bài trước · hôm nay sửa lỗi tối thiểu"},
         {"t":126.58,"den":212.55,"ten":"Bước 1: test đỏ chính là đặc tả"},
@@ -6655,7 +6655,7 @@
         {"t":869.08,"vi":"Bài sau, tám chấm ba: cách viết mô tả PR thuyết phục và review hiệu quả cho công việc bảo trì."}
       ]
     },
-    "lgc-8-3-pr-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-03-pr-review-cadb00f8.mp4","durationSec":966.11,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-8-3-pr-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-03-pr-review-cadb00f8.mp4","durationSec":966.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e93affa8a355a754","etag":"83bf31065402db0783d979265ed805e8","kichThuoc":102703238,"giay":971,"goc":1796022768497,"noiDung":"a6b1d980f600d747"},
       "parts": [
         {"t":0,"den":118.3,"ten":"Ôn bài trước · hôm nay viết mô tả PR và review"},
         {"t":118.3,"den":235.18,"ten":"Demo thật: phân tích ảnh hưởng phía mã"},
@@ -6804,7 +6804,7 @@
         {"t":955.88,"vi":"Bài sau mình sang bài tám chấm tư: khi người viết cũ đã nghỉ việc, hỏi ai, và cách ghi lại quyết định bằng ADR."}
       ]
     },
-    "lgc-8-4-nguoi-viet-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-04-nguoi-viet-cu-0ed8d2b7.mp4","durationSec":1059.95,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-8-4-nguoi-viet-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-04-nguoi-viet-cu-0ed8d2b7.mp4","durationSec":1059.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"abd593eb00e7d925","etag":"2f81f820fc2a09d66e0b9ecab51de714","kichThuoc":105317066,"giay":1065,"goc":1796464587228,"noiDung":"7de4f63b4b8bf4d7"},
       "parts": [
         {"t":0,"den":123.52,"ten":"Ôn bài trước · hôm nay khi người viết đã nghỉ"},
         {"t":123.52,"den":250.35,"ten":"Demo thật: chạy bản đồ tri thức trên dự án thư viện"},
@@ -6962,7 +6962,7 @@
         {"t":1050.03,"vi":"Bài sau là bài tám chấm năm, bài lab Chương tám: xử lý ba ticket thật trong ứng dụng cũ bằng ba PR nhỏ gọn."}
       ]
     },
-    "lgc-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-05-lab-d1dd7229.mp4","durationSec":992.31,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-8-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/08-sua-loi-code-nguoi-khac/08-05-lab-d1dd7229.mp4","durationSec":992.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3db3e9d1a630146f","etag":"dad9803264b3bab3a36c72718169926f","kichThuoc":107740768,"giay":998,"goc":1796044395396,"noiDung":"fd2e9d7793c3e743"},
       "parts": [
         {"t":0,"den":82.28,"ten":"Ôn bài trước · hôm nay là lab chương"},
         {"t":82.28,"den":192.15,"ten":"Luật chơi: sáu điều kiện đạt"},
@@ -7106,7 +7106,7 @@
         {"t":985.04,"vi":"Sau đó bạn làm bài kiểm tra Chương tám trước khi bước sang dự án cuối khoá Chương chín."}
       ]
     },
-    "lgc-9-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-01-de-bai-fe2c6a88.mp4","durationSec":1038.72,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-9-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-01-de-bai-fe2c6a88.mp4","durationSec":1038.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ddfe248b7c7bba6f","etag":"f19a1dd398f5910a51d089ba5176eb03","kichThuoc":96940728,"giay":1044,"goc":1796006626466,"noiDung":"e5371eb186f1f84c"},
       "parts": [
         {"t":0,"den":137.62,"ten":"Ôn Chương 8 · mở dự án cuối khoá"},
         {"t":137.62,"den":291.17,"ten":"Gói bàn giao và đo cái nền ngày một"},
@@ -7261,7 +7261,7 @@
         {"t":1027.8,"vi":"Bài sau, chín chấm hai: bắt tay làm thật cả tám ticket, vẽ bản đồ, khoá hành vi, thay đổi và chứng minh không hồi quy."}
       ]
     },
-    "lgc-9-2-thuc-hien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-02-thuc-hien-89ccfdbb.mp4","durationSec":1109.84,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-9-2-thuc-hien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-02-thuc-hien-89ccfdbb.mp4","durationSec":1109.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"477150538740d2af","etag":"f16b995719e009e91d276866822032a7","kichThuoc":106162423,"giay":1115,"goc":1796008208889,"noiDung":"9560357b1854412b"},
       "parts": [
         {"t":0,"den":114.99,"ten":"Ôn bài trước · hôm nay thực hiện sprint"},
         {"t":114.99,"den":196,"ten":"Demo thật: git worktree chứng minh đỏ trước"},
@@ -7420,7 +7420,7 @@
         {"t":1099.98,"vi":"Bài sau chín chấm ba, mình làm gói bàn giao: README mới, bản đồ, ghi chú nâng cấp và rủi ro còn lại."}
       ]
     },
-    "lgc-9-3-ban-giao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-03-ban-giao-844eac35.mp4","durationSec":944.49,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-9-3-ban-giao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-03-ban-giao-844eac35.mp4","durationSec":944.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e128c81d0f9ca3e0","etag":"e14f4ee7e828dbbdaea12c8dde2d9978","kichThuoc":93725928,"giay":950,"goc":1796018919021,"noiDung":"77e5e3e393445818"},
       "parts": [
         {"t":0,"den":136.5,"ten":"Ôn bài trước · hôm nay bàn giao dự án"},
         {"t":136.5,"den":263.94,"ten":"Tài liệu một: README theo đúng thứ tự người mới cần"},
@@ -7556,7 +7556,7 @@
         {"t":935.67,"vi":"Bài sau chín chấm bốn: tổng hợp các câu hỏi phỏng vấn hay gặp nhất về đọc hiểu mã cũ và refactor."}
       ]
     },
-    "lgc-9-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-04-phong-van-b5b9ae51.mp4","durationSec":1081.04,"nguonCau":"srt","nguonPhan":"canh",
+    "lgc-9-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/doc-code-cu-va-refactor/09-du-an-cuoi-khoa/09-04-phong-van-b5b9ae51.mp4","durationSec":1081.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eb605a96a6e029eb","etag":"55efe27cef7702ac292b0c4be98d1cd5","kichThuoc":99543770,"giay":1086,"goc":1796019032342,"noiDung":"d0341e00153342bb"},
       "parts": [
         {"t":0,"den":83.27,"ten":"Ôn bài trước · biến sprint thành câu trả lời"},
         {"t":83.27,"den":221.26,"ten":"Câu 1 và 2: Tiếp cận kho mã lạ và định nghĩa mã cũ"},

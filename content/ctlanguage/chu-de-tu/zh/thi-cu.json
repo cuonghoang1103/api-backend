@@ -13,7 +13,7 @@
     {"chu":"准考证","doc":"zhǔnkǎozhèng","nghia":"giấy báo dự thi","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Kỳ thi"},
     {"chu":"监考","doc":"jiānkǎo","nghia":"coi thi","loai":"v","cap":"HSK5","capUoc":true,"nhom":"Kỳ thi"},
     {"chu":"交卷","doc":"jiāojuàn","nghia":"nộp bài thi","loai":"v","cap":"HSK4","capUoc":true,"nhom":"Kỳ thi","viDu":"时间到了，请交卷。","viDuNghia":"hết giờ rồi, hãy nộp bài"},
-    {"chu":"成绩","doc":"chéngjì","nghia":"kết quả học tập","loai":"n","cap":"HSK2","nhom":"Điểm số & kết quả","viDu":"这次考试的成绩很好。","viDuNghia":"Điểm số của kỳ thi lần này rất tốt."},
+    {"chu":"成绩","doc":"chéngjì","nghia":"kết quả học tập","loai":"n","cap":"HSK2","nhom":"Điểm số & kết quả","viDu":"这次考试的成绩很好。","viDuNghia":"Điểm số của kỳ thi lần này rất tốt.","anh":"ai-tu-ket-qua-hoc-tap-e8bd"},
     {"chu":"分数","doc":"fēnshù","nghia":"điểm số","loai":"n","cap":"HSK2","nhom":"Điểm số & kết quả","viDu":"这次考试你得了多少分？","viDuNghia":"Lần này em được bao nhiêu điểm?","anh":"ai-tu-diem-so-639a"},
     {"chu":"得分","doc":"défēn","nghia":"đạt được điểm","loai":"v","cap":"HSK3","nhom":"Điểm số & kết quả","viDu":"她这次得分很高。","viDuNghia":"lần này cô ấy được điểm cao"},
     {"chu":"满分","doc":"mǎnfēn","nghia":"điểm tối đa","loai":"n","cap":"HSK4","capUoc":true,"nhom":"Điểm số & kết quả","viDu":"这道题满分十分。","viDuNghia":"câu này tối đa mười điểm","anh":"hundred-points"},
@@ -68,7 +68,7 @@
     {"chu":"留学生","doc":"liúxuéshēng","nghia":"du học sinh","loai":"n","cap":"HSK2","nhom":"Học bổng & du học","viDu":"她是中国的留学生。","viDuNghia":"cô ấy là du học sinh ở Trung Quốc","anh":"student"},
     {"chu":"出国","doc":"chūguó","nghia":"ra nước ngoài","loai":"v","cap":"HSK2","nhom":"Học bổng & du học","viDu":"他计划明年出国。","viDuNghia":"anh ấy dự định ra nước ngoài năm sau"},
     {"chu":"申请","doc":"shēnqǐng","nghia":"nộp đơn xin","loai":"v","cap":"HSK4","nhom":"Học bổng & du học","viDu":"我想申请奖学金。","viDuNghia":"tôi muốn xin học bổng","anh":"ai-tu-nop-don-xin-fc83"},
-    {"chu":"推荐信","doc":"tuījiànxìn","nghia":"thư giới thiệu","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Học bổng & du học"},
+    {"chu":"推荐信","doc":"tuījiànxìn","nghia":"thư giới thiệu","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Học bổng & du học","anh":"ai-tu-thu-gioi-thieu-7921"},
     {"chu":"学历","doc":"xué lì","nghia":"trình độ học vấn","loai":"n","cap":"HSK6","nhom":"Học bổng & du học","viDu":"这个工作要求大学学历。","viDuNghia":"Công việc này yêu cầu trình độ đại học."},
     {"chu":"证书","doc":"zhèngshū","nghia":"chứng chỉ","loai":"n","cap":"HSK5","nhom":"Học bổng & du học","viDu":"拿到毕业证书后，我就可以找工作了。","viDuNghia":"Sau khi lấy được bằng tốt nghiệp, tôi có thể tìm việc làm.","anh":"ai-tu-chung-chi-2035"},
     {"chu":"签证","doc":"qiānzhèng","nghia":"thị thực","loai":"n","cap":"HSK5","nhom":"Học bổng & du học","viDu":"我的签证办好了。","viDuNghia":"thị thực của tôi đã làm xong","anh":"ai-tu-thi-thuc-5cb9"},
@@ -76,6 +76,6 @@
     {"chu":"录取通知书","doc":"lùqǔ tōngzhīshū","nghia":"giấy báo trúng tuyển","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Học bổng & du học","viDu":"她收到了录取通知书。","viDuNghia":"cô ấy đã nhận giấy báo trúng tuyển"},
     {"chu":"报到","doc":"bàodào","nghia":"đến làm thủ tục nhập học","loai":"v","cap":"HSK3","nhom":"Học bổng & du học","viDu":"新生明天要到学校报到。","viDuNghia":"Sinh viên mới ngày mai phải đến trường đăng ký nhập học."},
     {"chu":"交换生","doc":"jiāohuànshēng","nghia":"sinh viên trao đổi","loai":"n","cap":"HSK5","capUoc":true,"nhom":"Học bổng & du học","anh":"ai-tu-sinh-vien-trao-doi-0b52"},
-    {"chu":"生活费","doc":"shēnghuófèi","nghia":"chi phí sinh hoạt","loai":"n","cap":"HSK6","nhom":"Học bổng & du học","viDu":"这里的生活费很高。","viDuNghia":"chi phí sinh hoạt ở đây rất cao"},
+    {"chu":"生活费","doc":"shēnghuófèi","nghia":"chi phí sinh hoạt","loai":"n","cap":"HSK6","nhom":"Học bổng & du học","viDu":"这里的生活费很高。","viDuNghia":"chi phí sinh hoạt ở đây rất cao","anh":"ai-tu-chi-phi-sinh-hoat-e70c"},
     {"chu":"资助","doc":"zīzhù","nghia":"tài trợ chi phí học tập","loai":"v","cap":"HSK5","nhom":"Học bổng & du học"}
   ]}

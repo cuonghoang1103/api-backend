@@ -2,7 +2,7 @@
   "courseSlug": "software-architecture-and-design",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "swd392-1-1-design-concepts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-09-khai-niem-thiet-ke-cot-loi-250cb764.mp4","durationSec":945.58,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-1-1-design-concepts": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-09-khai-niem-thiet-ke-cot-loi-250cb764.mp4","durationSec":945.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cb3b2ee1ea93d486","etag":"32cf569efa47ea72c3a9814d022894d0","kichThuoc":90449204,"giay":951,"goc":1794980739850,"noiDung":"86f3a7078863c447"},
       "parts": [
         {"t":0,"den":102.47,"ten":"Mở đầu · bài này học gì"},
         {"t":102.47,"den":253.67,"ten":"Ví dụ một interface"},
@@ -195,7 +195,7 @@
         {"t":942.22,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-1-2-uml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-10-cac-so-do-uml-7231f9fc.mp4","durationSec":847.76,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-1-2-uml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-10-cac-so-do-uml-7231f9fc.mp4","durationSec":847.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3f381433671aa2cb","etag":"692132589aa93c1cf526bf27e2a13850","kichThuoc":77254681,"giay":853,"goc":1794983640575,"noiDung":"07c99ea4e2428b24"},
       "parts": [
         {"t":0,"den":155.33,"ten":"Mở đầu · bài này học gì"},
         {"t":155.33,"den":276.74,"ten":"Giờ mình chạy thật trong container JDK 17"},
@@ -361,7 +361,7 @@
         {"t":844.22,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-2-1-use-cases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-22-mo-hinh-use-case-571b12ee.mp4","durationSec":1010.27,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-2-1-use-cases": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-22-mo-hinh-use-case-571b12ee.mp4","durationSec":1010.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"be1acdf1ad2bdd23","etag":"9187b04c1640d9f8722ee0485a4592ef","kichThuoc":87641346,"giay":1016,"goc":1795010266990,"noiDung":"bc2c5fb06ebe4b16"},
       "parts": [
         {"t":0,"den":147.18,"ten":"Mở đầu · bài này học gì"},
         {"t":147.18,"den":248.46,"ten":"Bẫy hay gặp"},
@@ -555,7 +555,7 @@
         {"t":998.45,"vi":"Muốn luyện viết use case kỹ hơn, xem môn SWR302. Bài sau là 2.2: mô hình phân tích với lớp và statechart."}
       ]
     },
-    "swd392-2-2-analysis-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-23-mo-hinh-phan-tich-329a405d.mp4","durationSec":1110.45,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-2-2-analysis-model": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-23-mo-hinh-phan-tich-329a405d.mp4","durationSec":1110.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c8e303de08ba84ae","etag":"e4c26ab8ee8041b41fcefd31d7a616ed","kichThuoc":104894245,"giay":1116,"goc":1795009968468,"noiDung":"fb3bc28aa2835601"},
       "parts": [
         {"t":0,"den":137.04,"ten":"Mở đầu · bài này học gì"},
         {"t":137.04,"den":310.5,"ten":"Ví dụ PlaceOrderController điều phối việc đặt hàng"},
@@ -784,7 +784,7 @@
         {"t":1098.34,"vi":"Slide trường của phần này nằm ở 2.I tới 2.M, và 2.P tới 2.S. Bài sau là 2.3, ôn cả Chương 2 trên một ca."}
       ]
     },
-    "swd392-3-1-architecture-styles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-20-cac-kieu-kien-truc-7eff46f6.mp4","durationSec":1148.84,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-3-1-architecture-styles": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-20-cac-kieu-kien-truc-7eff46f6.mp4","durationSec":1148.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"06dbc5d812ab5ffb","etag":"a6e866b1a449b4c3bc239cbb3b09dcf6","kichThuoc":101917392,"giay":1154,"goc":1795057770935,"noiDung":"d5547c259547f848"},
       "parts": [
         {"t":0,"den":161.79,"ten":"Mở đầu · bài này học gì"},
         {"t":161.79,"den":340.93,"ten":"Ví dụ máy hiện sóng số bảy"},
@@ -1005,7 +1005,7 @@
         {"t":1145.36,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-3-2-quality-attributes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-21-quality-attributes-284bd2d7.mp4","durationSec":1188.52,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-3-2-quality-attributes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-21-quality-attributes-284bd2d7.mp4","durationSec":1188.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1738cdbeb38c804e","etag":"67bcfa940d727cce5c992148d79062eb","kichThuoc":106784459,"giay":1194,"goc":1795058069906,"noiDung":"873f161ced842751"},
       "parts": [
         {"t":0,"den":82.98,"ten":"Mở đầu · bài này học gì"},
         {"t":82.98,"den":260.68,"ten":"Ví dụ: sinh viên đặt được một thiết…"},
@@ -1251,7 +1251,7 @@
         {"t":1178.85,"vi":"Bài sau là 3.3: ôn tập Chương 3 với tám bài tập trên hệ bãi đỗ xe thông minh. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-4-1-creational": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-07-pattern-va-nhom-creational-313c3fed.mp4","durationSec":905.69,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-4-1-creational": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-07-pattern-va-nhom-creational-313c3fed.mp4","durationSec":905.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4448d1242233a615","etag":"1b172b0026400b6cba55e4d435ba3dcf","kichThuoc":92890946,"giay":911,"goc":1796034812688,"noiDung":"b3db017e398fdb2f"},
       "parts": [
         {"t":0,"den":93.11,"ten":"Chào bạn · ôn 4.F và bản đồ Chương 4"},
         {"t":93.11,"den":204.08,"ten":"Design pattern là gì? Bộ 23 mẫu GoF"},
@@ -1382,7 +1382,7 @@
         {"t":896.5,"vi":"Bài sau, chúng ta sang bài 4.2 để tìm hiểu hai nhóm còn lại là structural và behavioral."}
       ]
     },
-    "swd392-4-2-structural-behavioral": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-08-structural-behavioral-54f11f9c.mp4","durationSec":841.33,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-4-2-structural-behavioral": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-08-structural-behavioral-54f11f9c.mp4","durationSec":841.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b36f6bf70603426","etag":"bafd6e0c07c0640ca85d680650032459","kichThuoc":80519567,"giay":847,"goc":1796043879876,"noiDung":"41080587890842dd"},
       "parts": [
         {"t":0,"den":87.23,"ten":"Chào bạn · nối từ 4.1 sang 4.2"},
         {"t":87.23,"den":186.19,"ten":"Bức tranh lớn: Structural và Behavioral"},
@@ -1510,7 +1510,7 @@
         {"t":831.57,"vi":"Bài sau là 4.3: ôn tập và thực hành trọn Chương 4, luyện gọi tên, chọn và biện minh mẫu thiết kế."}
       ]
     },
-    "swd392-5-1-database-design": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-02-thiet-ke-quan-he-tu-mo-hinh-184b1b51.mp4","durationSec":885.23,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-5-1-database-design": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-02-thiet-ke-quan-he-tu-mo-hinh-184b1b51.mp4","durationSec":885.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"58b5eb0d9ffc542d","etag":"24da3f62af7b5ceff182fd9691b78a3f","kichThuoc":83364387,"giay":890,"goc":1796036667100,"noiDung":"a0b95e65ea16828d"},
       "parts": [
         {"t":0,"den":92.25,"ten":"Chào bạn · vị trí bài 5.1 · Ca OJT thật: làm ngược từ bảng"},
         {"t":92.25,"den":202.02,"ten":"5 luật ánh xạ từ lớp tới bảng"},
@@ -1650,7 +1650,7 @@
         {"t":874.55,"vi":"Bài sau, 5.2, mình tìm hiểu các công cụ AI hỗ trợ thiết kế kiến trúc, và cách dùng chúng mà vẫn làm chủ mọi quyết định."}
       ]
     },
-    "swd392-5-2-ai-tools": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-03-cong-cu-ai-kien-truc-thiet-ke-8616cbaf.mp4","durationSec":662.96,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-5-2-ai-tools": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-03-cong-cu-ai-kien-truc-thiet-ke-8616cbaf.mp4","durationSec":662.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9fecd2594f2b4851","etag":"29387cdc42d46b667a7401fb95abe7fe","kichThuoc":64433710,"giay":668,"goc":1796039644720,"noiDung":"0487062a50b24a2f"},
       "parts": [
         {"t":0,"den":118.5,"ten":"Chào bạn · AI trên bản đồ SWD392"},
         {"t":118.5,"den":200.45,"ten":"ChatGPT: phác use case rồi tinh chỉnh"},
@@ -1751,7 +1751,7 @@
         {"t":653.37,"vi":"Bài sau, mình sang bài 5.3: thực hành tổng hợp, từ điển thuật ngữ và tóm tắt toàn bộ Chương 5."}
       ]
     },
-    "swd392-6-1-defense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-01-checklist-project-van-dap-ee8eab42.mp4","durationSec":924,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-6-1-defense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-01-checklist-project-van-dap-ee8eab42.mp4","durationSec":924,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"78cfeb3266e3c013","etag":"a58a46dde8d90bda1db02a38636f9ee6","kichThuoc":87784933,"giay":929,"goc":1796040107931,"noiDung":"02a8282e29952a38"},
       "parts": [
         {"t":0,"den":101.74,"ten":"Chào bạn · bước vào Chương 6"},
         {"t":101.74,"den":228.37,"ten":"Bản đồ Checklist 6 mục ánh xạ CLO"},
@@ -1895,7 +1895,7 @@
         {"t":913.76,"vi":"Bài sau, 6.2, mình cùng luyện ngân hàng câu hỏi ôn thi Lý thuyết, Thực hành và ánh xạ chuẩn đầu ra CLO."}
       ]
     },
-    "swd392-6-2-exam-question-bank": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-02-on-thi-ngan-hang-cau-hoi-clo-e546501e.mp4","durationSec":1081.97,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-6-2-exam-question-bank": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/06-project-van-dap-on-thi/06-02-on-thi-ngan-hang-cau-hoi-clo-e546501e.mp4","durationSec":1081.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9b3c6057756095ee","etag":"dfd2e67c6c17a09319104ed18a629f3a","kichThuoc":102125407,"giay":1087,"goc":1796044040543,"noiDung":"c1290b30d15972e2"},
       "parts": [
         {"t":0,"den":87.78,"ten":"Chào bạn · từ đồ án sang hai kỳ thi"},
         {"t":87.78,"den":213.62,"ten":"Chiến lược: 60 phút Theory và 85 phút Practical"},
@@ -2055,7 +2055,7 @@
         {"t":1074.05,"vi":"Bài sau mình sang Chương 7 nâng cao: nguyên lý SOLID và các anti-pattern hay gặp."}
       ]
     },
-    "swd392-7-1-solid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/07-solid-kien-truc-hien-dai/07-01-solid-2570fb67.mp4","durationSec":1017.67,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-7-1-solid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/07-solid-kien-truc-hien-dai/07-01-solid-2570fb67.mp4","durationSec":1017.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"db6c6134affa652a","etag":"0ebba3678c89141fd57ab50290c49712","kichThuoc":98799478,"giay":1023,"goc":1797187379000,"noiDung":"1d685e443afaa440"},
       "parts": [
         {"t":0,"den":135.09,"ten":"Chào bạn · mở Chương 7 · Vì sao thiết kế mục ruỗng?"},
         {"t":135.09,"den":261.49,"ten":"S — Single Responsibility (SRP) · O — Open/Closed (OCP)"},
@@ -2196,7 +2196,7 @@
         {"t":1007.43,"vi":"Bài sau là 7.2: kiến trúc hiện đại với Clean Architecture, thiết kế hướng miền DDD và microservices."}
       ]
     },
-    "swd392-7-2-modern-arch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/07-solid-kien-truc-hien-dai/07-02-kien-truc-hien-dai-1bd4fe44.mp4","durationSec":845.46,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-7-2-modern-arch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/07-solid-kien-truc-hien-dai/07-02-kien-truc-hien-dai-1bd4fe44.mp4","durationSec":845.46,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f19879c10c81374c","etag":"2defdea9a59242bb2f4d0d3f4880bf99","kichThuoc":82660880,"giay":851,"goc":1796038407339,"noiDung":"fcd8b5d392a20c25"},
       "parts": [
         {"t":0,"den":92.98,"ten":"Chào bạn · ôn 7.1 & nối sang 7.2"},
         {"t":92.98,"den":210.12,"ten":"Clean & Hexagonal Architecture"},
@@ -2317,7 +2317,7 @@
         {"t":833.41,"vi":"Chương 7 tới đây là xong. Bài sau mình sang loạt chuyên sâu CS.1: lịch sử thiết kế phần mềm từ năm 1968 tới nay."}
       ]
     },
-    "swd392-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-swd392-3ae32e87.mp4","durationSec":990.09,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-swd392-3ae32e87.mp4","durationSec":990.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"420ad84b4f670182","etag":"136a552d7f9f943ee0827e1c4feaf9cd","kichThuoc":82946733,"giay":995,"goc":1794951065436,"noiDung":"684a3882e958eb64"},
       "parts": [
         {"t":0,"den":113.1,"ten":"Mở đầu · bài này học gì"},
         {"t":113.1,"den":227.58,"ten":"Ví dụ LabFlow"},
@@ -2486,7 +2486,7 @@
         {"t":979.72,"vi":"Bài sau, phần hai của Bắt đầu tại đây: học SWD392 thế nào cho khỏi đuối, với bản đồ sáu mươi buổi."}
       ]
     },
-    "swd392-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-04-buoi-thuc-hanh-dau-tien-e55ed05d.mp4","durationSec":1248.05,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-04-buoi-thuc-hanh-dau-tien-e55ed05d.mp4","durationSec":1248.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6569f5a6b6f8fdbc","etag":"acdcc2decb25153a2d4ac8d5f47012ec","kichThuoc":113176325,"giay":1253,"goc":1794954139302,"noiDung":"0ea1d25a18784ac2"},
       "parts": [
         {"t":0,"den":123.92,"ten":"Mở đầu · bài này học gì"},
         {"t":123.92,"den":233.88,"ten":"Bước một, tìm tác nhân, tiếng Anh là…"},
@@ -2706,7 +2706,7 @@
         {"t":1239.99,"vi":"Bài sau, 0.A, mở bộ slide Chapter 0 của trường và giảng từng slide."}
       ]
     },
-    "swd392-cai-cong-cu-uml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-03-cai-cong-cu-uml-0bc33d10.mp4","durationSec":942.91,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-cai-cong-cu-uml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-03-cai-cong-cu-uml-0bc33d10.mp4","durationSec":942.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"21e93fecfebdf3b3","etag":"9a941b341e420f6ffd91e5b4f6aaf3fe","kichThuoc":79242651,"giay":948,"goc":1794950634847,"noiDung":"734bc8ec1b4004f7"},
       "parts": [
         {"t":0,"den":94.82,"ten":"Mở đầu · bài này học gì"},
         {"t":94.82,"den":189.56,"ten":"Trước khi cài"},
@@ -2873,7 +2873,7 @@
         {"t":932.99,"vi":"Bài sau là buổi thực hành đầu tiên: vẽ use case diagram và class diagram đầu tiên của bạn cho LabFlow."}
       ]
     },
-    "swd392-chong-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-11-chong-mat-diem-2d7a1b57.mp4","durationSec":670.37,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-chong-mat-diem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-11-chong-mat-diem-2d7a1b57.mp4","durationSec":670.37,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cf175a9bd9fa2993","etag":"48fef531c317179bbabf2fa209bf3021","kichThuoc":54170957,"giay":676,"goc":1794970959473,"noiDung":"5c402a99213286a0"},
       "parts": [
         {"t":0,"den":185.08,"ten":"Mở đầu · bài này học gì"},
         {"t":185.08,"den":348.94,"ten":"Ở bài 0.1"},
@@ -3000,7 +3000,7 @@
         {"t":657.75,"vi":"Mục 0 tới đây là xong. Bài sau, mình mở slide Chương 1 của trường: mô hình, UML, kiến trúc và COMET."}
       ]
     },
-    "swd392-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-08-chuan-dau-ra-d3300f03.mp4","durationSec":773.03,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-08-chuan-dau-ra-d3300f03.mp4","durationSec":773.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0423f18c43b4b980","etag":"8ffe5de9265081f1d21f483bed115f84","kichThuoc":71124280,"giay":778,"goc":1796445543875,"noiDung":"2b5859f38f463e89"},
       "parts": [
         {"t":0,"den":101.56,"ten":"Chào bạn · vì sao cần đọc CLO"},
         {"t":101.56,"den":208.26,"ten":"CLO1 và CLO2: nền tảng & đường đi COMET"},
@@ -3114,7 +3114,7 @@
         {"t":763,"vi":"Tiếp theo, bạn xem qua tài liệu, công cụ nộp bài, rồi sang bài 0.5 để chọn đề tài đồ án thật khéo nhé."}
       ]
     },
-    "swd392-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-09-cong-cu-mo-hinh-uml-a508ff87.mp4","durationSec":756.61,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-09-cong-cu-mo-hinh-uml-a508ff87.mp4","durationSec":756.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e0cbafda9b6869fe","etag":"7df6b5e02de8593bb3c9e1dfeca6e757","kichThuoc":69107678,"giay":762,"goc":1796446760361,"noiDung":"7f321276c5e40fa0"},
       "parts": [
         {"t":0,"den":87.38,"ten":"Chào bạn · bộ công cụ mô hình UML"},
         {"t":87.38,"den":210.44,"ten":"Bốn nhóm công cụ trong bộ đồ nghề"},
@@ -3232,7 +3232,7 @@
         {"t":746.32,"vi":"Bài sau, bài 0.5, mình sẽ xem ngân hàng đề tài đồ án môn học và cách chọn đề tài vừa sức để đạt điểm cao."}
       ]
     },
-    "swd392-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-03-cs1-bai-tap-lich-su-thiet-ke-2856a4e4.mp4","durationSec":1256.22,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-03-cs1-bai-tap-lich-su-thiet-ke-2856a4e4.mp4","durationSec":1256.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4b86d73f7144a8c2","etag":"cbb66f51595cafebdeccefb63f57b698","kichThuoc":127224917,"giay":1261,"goc":1796045388575,"noiDung":"365b4480cd6328e6"},
       "parts": [
         {"t":0,"den":91.71,"ten":"Chào bạn · ôn CS.1 & cách học bài tập"},
         {"t":91.71,"den":188.52,"ten":"Bài 1a: Dòng thời gian 1968 → 2011"},
@@ -3419,7 +3419,7 @@
         {"t":1244.84,"vi":"Bài sau, mình bước sang chuyên sâu hai: chuyển trực tiếp từ class diagram sang mã Java, ánh xạ JPA và bảng cơ sở dữ liệu."}
       ]
     },
-    "swd392-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-07-cs2-on-5d96c4dc.mp4","durationSec":1196.73,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-07-cs2-on-5d96c4dc.mp4","durationSec":1196.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1606c86298bf71a6","etag":"43660ff8098f1dd9f687243d59c36242","kichThuoc":119979237,"giay":1202,"goc":1796447472939,"noiDung":"e0c1520d8a8aaa6a"},
       "parts": [
         {"t":0,"den":89.37,"ten":"Chào bạn · luyện tập CS.2 · Cách dùng & bản đồ 6 bài tập"},
         {"t":89.37,"den":205.45,"ten":"Bài 1 (a): Sơ đồ phiếu bảo trì"},
@@ -3583,7 +3583,7 @@
         {"t":1186.14,"vi":"Bài sau ta sang chuyên sâu ba phần một: biến sequence diagram thành mã nguồn, Spring event và kiểm thử tự động."}
       ]
     },
-    "swd392-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-11-cs3-bai-tap-sequence-state-ad02e8ec.mp4","durationSec":1254.56,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-11-cs3-bai-tap-sequence-state-ad02e8ec.mp4","durationSec":1254.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"118f579c48b33a31","etag":"3bc9d03f2cb0f6c234c4fa2dfb187d0e","kichThuoc":137336013,"giay":1260,"goc":1797198550538,"noiDung":"4f1ffc2d177c5583"},
       "parts": [
         {"t":0,"den":139.68,"ten":"Chào bạn · ôn CS.3 & cách học 7 bài tập"},
         {"t":139.68,"den":271.58,"ten":"Bài tập 1 · Sơ đồ động & 3 kịch bản thật"},
@@ -3771,7 +3771,7 @@
         {"t":1244.41,"vi":"Bài sau, chuyên sâu bốn: đưa mô hình COMET sang kiến trúc Spring Boot chuẩn phân tầng và kiểm luật phụ thuộc."}
       ]
     },
-    "swd392-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-15-cs4-bai-tap-4c520ddc.mp4","durationSec":1234.17,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-15-cs4-bai-tap-4c520ddc.mp4","durationSec":1234.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3319bd311cadc0ca","etag":"c6bf57ae5637225dc7964323acc9ec11","kichThuoc":142137175,"giay":1239,"goc":1796044393439,"noiDung":"990868fefaa64505"},
       "parts": [
         {"t":0,"den":100.61,"ten":"Chào bạn · ôn nhanh CS.4 & cách học"},
         {"t":100.61,"den":221.13,"ten":"Bài 1: Trả thiết bị — sơ đồ robustness"},
@@ -3951,7 +3951,7 @@
         {"t":1223.67,"vi":"Bài sau, mình sang chuyên sâu năm: cách đặt sơ đồ vào báo cáo đồ án tốt nghiệp và chuẩn bị câu hỏi phỏng vấn Java."}
       ]
     },
-    "swd392-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-19-cs5-bai-tap-do-an-phong-van-435ba9e7.mp4","durationSec":1349.89,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-19-cs5-bai-tap-do-an-phong-van-435ba9e7.mp4","durationSec":1349.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"80a14c63ddf16504","etag":"751a79fa1839c1c842e513f332741e28","kichThuoc":154351317,"giay":1355,"goc":1797202338976,"noiDung":"6eccc70f865c7dba"},
       "parts": [
         {"t":0,"den":171.35,"ten":"Chào bạn · ôn CS.5 & 7 bài tập"},
         {"t":171.35,"den":312.17,"ten":"Bài 2 · Soát 7 lỗi đặc tả UC-31"},
@@ -4143,7 +4143,7 @@
         {"t":1339.83,"vi":"Hãy luyện lại bảy bài tập ngay dưới video, rồi sang bài Luyện thi PE tám mươi lăm phút với đề Campus Clinic nhé."}
       ]
     },
-    "swd392-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-06-gioi-thieu-swd392-626af353.mp4","durationSec":726.47,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-06-gioi-thieu-swd392-626af353.mp4","durationSec":726.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"15dba76274a54076","etag":"6a738c071fc92bb75f974fb46aef58e4","kichThuoc":63795689,"giay":732,"goc":1794971018568,"noiDung":"29d9391a4ae01a83"},
       "parts": [
         {"t":0,"den":95.51,"ten":"Mở đầu · bài này học gì"},
         {"t":95.51,"den":270.32,"ten":"Câu hỏi là"},
@@ -4283,7 +4283,7 @@
         {"t":713.83,"vi":"Bài sau, mình mở slide Chương 1 của trường: mô hình, UML, kiến trúc, COMET và mô hình bốn cộng một góc nhìn."}
       ]
     },
-    "swd392-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-02-hoc-swd392-the-nao-29aa6365.mp4","durationSec":938.03,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-02-hoc-swd392-the-nao-29aa6365.mp4","durationSec":938.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3520f1c9c14895d0","etag":"f2918a371aba3f3402d062f8def85e63","kichThuoc":81967212,"giay":943,"goc":1794948785501,"noiDung":"cca4ca1448380402"},
       "parts": [
         {"t":0,"den":184.5,"ten":"Mở đầu · bài này học gì"},
         {"t":184.5,"den":271.68,"ten":"Nên cách làm tốt nhất là xong bài…"},
@@ -4453,7 +4453,7 @@
         {"t":925.54,"vi":"Bài sau: cài công cụ UML từng bước, gồm PlantUML, draw.io, Visual Paradigm, StarUML, và cách sửa lỗi hay gặp."}
       ]
     },
-    "swd392-luyen-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/09-thi-cuoi-ky/09-02-luyen-pe-phong-kham-truong-110c88d5.mp4","durationSec":1172.68,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-luyen-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/09-thi-cuoi-ky/09-02-luyen-pe-phong-kham-truong-110c88d5.mp4","durationSec":1172.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f0f3ea366ee00bc1","etag":"eca7e03ec72b05f2457fdb3f4a10cac5","kichThuoc":119611005,"giay":1178,"goc":1796045936197,"noiDung":"5dc6e566fdc36405"},
       "parts": [
         {"t":0,"den":89.06,"ten":"Chào bạn · bản đồ đề PE 85 phút"},
         {"t":89.06,"den":221.73,"ten":"Đề Phòng khám trường & 5 phút gạch từ khoá"},
@@ -4618,7 +4618,7 @@
         {"t":1163.07,"vi":"Hãy làm lại đề Phòng khám trường, rồi luyện thêm đề Thư viện và đề Rạp phim ở bài 2.3 cho chắc tay nhé."}
       ]
     },
-    "swd392-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-10-ngan-hang-de-tai-55041eb5.mp4","durationSec":718.86,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-ngan-hang-de-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-10-ngan-hang-de-tai-55041eb5.mp4","durationSec":718.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"30b2f7784680fee1","etag":"ac3de1437c3cca66a6349ea5af454539","kichThuoc":64004015,"giay":724,"goc":1796296729884,"noiDung":"2cf04f7ade0c165f"},
       "parts": [
         {"t":0,"den":88.35,"ten":"Mở đầu · bài này học gì"},
         {"t":88.35,"den":262.96,"ten":"Trước khi cam kết với một đề tài"},
@@ -4761,7 +4761,7 @@
         {"t":710.66,"vi":"Bài sau là bài 0.6: vì sao sinh viên mất điểm, và công thức để đạt điểm cao."}
       ]
     },
-    "swd392-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-11-thuc-hanh-thuat-ngu-tom-tat-f459cab0.mp4","durationSec":900.48,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-11-thuc-hanh-thuat-ngu-tom-tat-f459cab0.mp4","durationSec":900.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9920fb16681bd993","etag":"d2bf3fdd2b6a2411bdc34dcc226f1082","kichThuoc":82365076,"giay":906,"goc":1794981536884,"noiDung":"5cc36a6e708bf9e1"},
       "parts": [
         {"t":0,"den":134.76,"ten":"Mở đầu · bài này học gì"},
         {"t":134.76,"den":279.68,"ten":"Ví dụ đường đời đứt nét"},
@@ -4941,7 +4941,7 @@
         {"t":897.07,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-24-thuc-hanh-thuat-ngu-tom-tat-76361e59.mp4","durationSec":1119.42,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-24-thuc-hanh-thuat-ngu-tom-tat-76361e59.mp4","durationSec":1119.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"59728bca366ea3d4","etag":"dc21890983b2cd2bae43f7f58cf8be9c","kichThuoc":104857533,"giay":1125,"goc":1795016075102,"noiDung":"76f6945622381074"},
       "parts": [
         {"t":0,"den":124.91,"ten":"Mở đầu · bài này học gì"},
         {"t":124.91,"den":214.34,"ten":"Là sơ đồ tuần tự"},
@@ -5171,7 +5171,7 @@
         {"t":1115.83,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-22-thuc-hanh-thuat-ngu-tom-tat-cd5a44f8.mp4","durationSec":1388.44,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-22-thuc-hanh-thuat-ngu-tom-tat-cd5a44f8.mp4","durationSec":1388.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4c8289ebf53a4454","etag":"b2f0fe9e14453699e9cc4fc3a8671b86","kichThuoc":128270230,"giay":1394,"goc":1795057374946,"noiDung":"921cbf29f95dfa90"},
       "parts": [
         {"t":0,"den":184.3,"ten":"Mở đầu · bài này học gì"},
         {"t":184.3,"den":311.68,"ten":"Trước hết, soi bản nháp này"},
@@ -5444,7 +5444,7 @@
         {"t":1385.08,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-09-thuc-hanh-on-tap-chuong-4-eeb3705d.mp4","durationSec":1653.88,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-09-thuc-hanh-on-tap-chuong-4-eeb3705d.mp4","durationSec":1653.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"447e6314616c173c","etag":"f9023b4c0b53c425f2bc1a47ba4f6bac","kichThuoc":178900929,"giay":1659,"goc":1797207942466,"noiDung":"e2d3b80c25315334"},
       "parts": [
         {"t":0,"den":99.73,"ten":"Chào bạn · ôn Chương 4 & mục tiêu bài 4.3"},
         {"t":99.73,"den":192.54,"ten":"Bài 1 (a, b): Decorator & Adapter trong mã thật"},
@@ -5664,7 +5664,7 @@
         {"t":1641.97,"vi":"Hẹn gặp bạn ở bài sau, 5.A mở đầu Chương 5: ứng dụng công cụ AI như ChatGPT, PlantUML và Copilot vào thiết kế có kiểm chứng."}
       ]
     },
-    "swd392-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-04-on-ch5-thiet-ke-cung-ai-bay-ban-nhap-8b3c47db.mp4","durationSec":1276.38,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-04-on-ch5-thiet-ke-cung-ai-bay-ban-nhap-8b3c47db.mp4","durationSec":1276.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9b8d115a31c45b12","etag":"2c1e37ebb48559e26c5b67cd7e5c2fc5","kichThuoc":135804431,"giay":1282,"goc":1797205057541,"noiDung":"baa17583fe03bb3b"},
       "parts": [
         {"t":0,"den":136.95,"ten":"Chào bạn · Chương 5 & bốn tiêu chí chấm AI"},
         {"t":136.95,"den":218.48,"ten":"Bài 1 · Use case: bắt sáu lỗi bản nháp AI"},
@@ -5834,7 +5834,7 @@
         {"t":1267.21,"vi":"Bài sau mình bước sang Chương 6, bài 6.1: checklist đồ án và ngân hàng câu hỏi bảo vệ."}
       ]
     },
-    "swd392-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-01-lich-su-thiet-ke-1-28edb05b.mp4","durationSec":1745.53,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-01-lich-su-thiet-ke-1-28edb05b.mp4","durationSec":1745.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ed329a7c292cf238","etag":"8d4729a97d8c002249a3d25e9d5f27ca","kichThuoc":183460613,"giay":1751,"goc":1796449780653,"noiDung":"ba504861a17caf39"},
       "parts": [
         {"t":0,"den":91.15,"ten":"Chào bạn · vì sao học lịch sử thiết kế"},
         {"t":91.15,"den":182.44,"ten":"Slide 1–2 · 5 giai đoạn chồng lớp (1968–nay)"},
@@ -6075,7 +6075,7 @@
         {"t":1731.54,"vi":"Bài sau là phần hai, từ slide 13 tới 22: mình nối dòng thời gian tới RUP, GoF, COMET, Agile, sơ đồ dạng mã, C4 và ADR."}
       ]
     },
-    "swd392-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-02-lich-su-thiet-ke-2-ac6c7033.mp4","durationSec":1456.85,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-02-lich-su-thiet-ke-2-ac6c7033.mp4","durationSec":1456.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b43aaa3bed436bb","etag":"e2233671df5b30dae53537b4c21a9544","kichThuoc":141377217,"giay":1462,"goc":1796046361689,"noiDung":"82d5745cb29fbdb8"},
       "parts": [
         {"t":0,"den":175.57,"ten":"Chào bạn · Từ UML tới C4 và ADR"},
         {"t":175.57,"den":269.88,"ten":"Slide 14 · GoF 1994: 23 mẫu thiết kế"},
@@ -6257,7 +6257,7 @@
         {"t":1445.4,"vi":"Xong phần hai rồi, bạn bấm vào bài tập ngay dưới bài giảng để luyện C4 và ADR, rồi sang bài tập tổng hợp chuyên sâu một nhé."}
       ]
     },
-    "swd392-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-05-class-java-jpa-bang-1-a1785b98.mp4","durationSec":1544.83,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-05-class-java-jpa-bang-1-a1785b98.mp4","durationSec":1544.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60424f990d2f7d8b","etag":"65a3cc07f217984d0e4ad4c8fc8d4193","kichThuoc":159222133,"giay":1550,"goc":1797205361587,"noiDung":"0245f56d297d4016"},
       "parts": [
         {"t":0,"den":95.8,"ten":"Chào bạn · ⭐ CS.2 phần 1/2 & cách đọc mã"},
         {"t":95.8,"den":188.41,"ten":"Slide 1 · Một quan hệ đi qua 4 tầng"},
@@ -6469,7 +6469,7 @@
         {"t":1530.32,"vi":"Bài sau là phần hai, từ slide 13 tới 24: mình chạy thoi trên PostgreSQL, đi qua kế thừa ba chiến lược, nhiều nhiều, qualifier và Flyway."}
       ]
     },
-    "swd392-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-06-slide-cs2-2-9109a5b8.mp4","durationSec":1566.4,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-06-slide-cs2-2-9109a5b8.mp4","durationSec":1566.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ae97fccceade0a99","etag":"505ba5d39a66d65af0b118be0cecfb15","kichThuoc":184638920,"giay":1572,"goc":1797202669078,"noiDung":"5d909678b4635b07"},
       "parts": [
         {"t":0,"den":140.92,"ten":"Chào bạn · bản đồ phần 2"},
         {"t":140.92,"den":219.66,"ten":"Slide 13: chạy thật PostgreSQL và hai tầng xoá"},
@@ -6707,7 +6707,7 @@
         {"t":1559.63,"vi":"Hẹn gặp bạn ở tập chữa bài tập thực hành CS chấm 2 tiếp theo."}
       ]
     },
-    "swd392-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-09-sequence-to-code-test-1-937115c1.mp4","durationSec":1380.16,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-09-sequence-to-code-test-1-937115c1.mp4","durationSec":1380.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"31c8336a8015d36e","etag":"74fe08f770729ceed1c9b684dd62a0e6","kichThuoc":156162957,"giay":1385,"goc":1797208530789,"noiDung":"b7d68911582ff566"},
       "parts": [
         {"t":0,"den":147.19,"ten":"Mở bài · Slide 1–2 · Ba góc nhìn và lộ trình"},
         {"t":147.19,"den":285.25,"ten":"Slide 4 · Sơ đồ mức thiết kế: Create Reservation"},
@@ -6888,7 +6888,7 @@
         {"t":1370.61,"vi":"Bài sau ta sang slide mười sáu tới hai mươi bốn: cài đặt và kiểm thử máy trạng thái Reservation theo ba cách."}
       ]
     },
-    "swd392-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-10-may-trang-thai-ba-cach-moi-cap-d8197674.mp4","durationSec":1299.07,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-10-may-trang-thai-ba-cach-moi-cap-d8197674.mp4","durationSec":1299.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf2970ae3cdd18b5","etag":"ff395523dd91a915f8d3d415da9478c9","kichThuoc":174356791,"giay":1304,"goc":1796041796742,"noiDung":"2b105eb1f53498a2"},
       "parts": [
         {"t":0,"den":108.1,"ten":"Chào bạn · ôn CS.3 phần 1 · bản đồ bài"},
         {"t":108.1,"den":191.79,"ten":"Slide 16 · Máy trạng thái Reservation đầy đủ"},
@@ -7088,7 +7088,7 @@
         {"t":1288.44,"vi":"Bài sau mình chữa trọn bộ bài tập CS.3: đối chiếu mã với sequence, đồng bộ hay bất đồng bộ và máy waitlist."}
       ]
     },
-    "swd392-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-13-slide-cs4-1-comet-toi-spring-boot-1-98fb8fd7.mp4","durationSec":1555.39,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-13-slide-cs4-1-comet-toi-spring-boot-1-98fb8fd7.mp4","durationSec":1555.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f4f1eba28d51cd4","etag":"20eade17490ee5c2d9ca348420c8069c","kichThuoc":159043219,"giay":1561,"goc":1797210873858,"noiDung":"7ea70c021fcc7f5b"},
       "parts": [
         {"t":0,"den":97.96,"ten":"Chào bạn · cây cầu tới Spring Boot"},
         {"t":97.96,"den":267.07,"ten":"Slide 2 · Lộ trình 24 slide và tài liệu"},
@@ -7293,7 +7293,7 @@
         {"t":1544.01,"vi":"Bài sau, phần hai từ slide mười lăm tới hai mươi bốn: đo coupling, cohesion bằng số, kiểm luật tầng và lát cắt Reservation."}
       ]
     },
-    "swd392-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-14-slide-cs4-2-comet-toi-spring-boot-2-72be0ffa.mp4","durationSec":1513.59,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-14-slide-cs4-2-comet-toi-spring-boot-2-72be0ffa.mp4","durationSec":1513.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"240ee0b90cf13b6b","etag":"8661331393af7082ed81a942bcc21931","kichThuoc":170850537,"giay":1519,"goc":1797212501841,"noiDung":"e628a94b6c3575f7"},
       "parts": [
         {"t":0,"den":173.94,"ten":"Chào bạn · từ lời nói tới con số"},
         {"t":173.94,"den":277.38,"ten":"Slide 16 · Đo cohesion: LCOM và LCOM sao"},
@@ -7502,7 +7502,7 @@
         {"t":1501.63,"vi":"Bài sau là phần bài tập thực hành tổng hợp chuyên sâu bốn: rèn phản xạ từ robustness sang Spring, soi vi phạm luật tầng và tính chỉ số."}
       ]
     },
-    "swd392-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-17-do-an-phong-van-1-6156101f.mp4","durationSec":1698.16,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-17-do-an-phong-van-1-6156101f.mp4","durationSec":1698.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d81ffd39ac5df50","etag":"0bdf5a14cea696f3779fbe3f094a78ef","kichThuoc":171985591,"giay":1703,"goc":1796044692535,"noiDung":"dba811eb90dac43c"},
       "parts": [
         {"t":0,"den":138.55,"ten":"Chào bạn · ôn CS.4 & mở CS.5 (1/2)"},
         {"t":138.55,"den":238.02,"ten":"Slide 3 · Bộ 7 báo cáo SEP490 & nhịp iteration"},
@@ -7729,7 +7729,7 @@
         {"t":1687.54,"vi":"Bài sau, chuyên sâu năm phần hai: thiết kế đặt sân thể thao trong mười lăm phút và ba mươi sáu câu phỏng vấn fresher Java."}
       ]
     },
-    "swd392-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-18-slide-cs5-2-thiet-ke-15-phut-36-cau-phong-van-0a123bd6.mp4","durationSec":2002.2,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/08-chuyen-sau-spring-boot/08-18-slide-cs5-2-thiet-ke-15-phut-36-cau-phong-van-0a123bd6.mp4","durationSec":2002.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5244f37bfe1fa700","etag":"547b5c14d9aab1e0aea727ca65a41887","kichThuoc":232055460,"giay":2007,"goc":1797215562930,"noiDung":"069eb3796e5b558d"},
       "parts": [
         {"t":0,"den":159.71,"ten":"Chào bạn · thiết kế 15 phút & 36 câu phỏng vấn"},
         {"t":159.71,"den":241.86,"ten":"Slide 13 · Bước ①: làm rõ yêu cầu (2 phút)"},
@@ -8022,7 +8022,7 @@
         {"t":1993.05,"vi":"Bấm vào bài tập ngay dưới video để luyện tập rồi sang bài tiếp theo là bộ bài tập thực hành chuyên sâu năm nhé."}
       ]
     },
-    "swd392-slide-swd1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-05-slide-chapter-0-gioi-thieu-mon-f3ef7245.mp4","durationSec":941.98,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/00-gioi-thieu-mon-hoc/00-05-slide-chapter-0-gioi-thieu-mon-f3ef7245.mp4","durationSec":941.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ea18ae66e234264c","etag":"85de5d2b7906c1be68ea9569320e6dc4","kichThuoc":91023909,"giay":947,"goc":1794970704972,"noiDung":"bb0cb3b6fe0080d2"},
       "parts": [
         {"t":0,"den":98.36,"ten":"Mở đầu · bài này học gì"},
         {"t":98.36,"den":224.29,"ten":"Trước khi đi tiếp"},
@@ -8191,7 +8191,7 @@
         {"t":938.49,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-09-slide-chapter-8-structuring-1-1ea322db.mp4","durationSec":1053.35,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-09-slide-chapter-8-structuring-1-1ea322db.mp4","durationSec":1053.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"123a122d49dc1143","etag":"1063aa46d10e2f67010f6b80b0e240b5","kichThuoc":116242772,"giay":1059,"goc":1794990448502,"noiDung":"2d644a1b41673275"},
       "parts": [
         {"t":0,"den":90.69,"ten":"Mở đầu · bài này học gì"},
         {"t":90.69,"den":182.39,"ten":"Ý thứ hai là Object Identification"},
@@ -8397,7 +8397,7 @@
         {"t":1044.22,"vi":"Bài sau là 2.J: bốn nhóm lớp và lớp bên ngoài, từ slide tám. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-10-slide-chapter-8-structuring-2-4bbb7eba.mp4","durationSec":1214.09,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-10-slide-chapter-8-structuring-2-4bbb7eba.mp4","durationSec":1214.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4d08717b8ca76e61","etag":"b5a4be60c5c1775e3a07374f921b102d","kichThuoc":141435854,"giay":1219,"goc":1794992648180,"noiDung":"5ba568a58159764b"},
       "parts": [
         {"t":0,"den":111.36,"ten":"Mở đầu · bài này học gì"},
         {"t":111.36,"den":207.95,"ten":"Ví dụ trên slide"},
@@ -8624,7 +8624,7 @@
         {"t":1204.54,"vi":"Bài sau là 2.K: các loại lớp biên và lớp thực thể, từ slide mười tám. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd10-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-11-slide-chapter-8-structuring-3-9fb81ba2.mp4","durationSec":1133.74,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd10-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-11-slide-chapter-8-structuring-3-9fb81ba2.mp4","durationSec":1133.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d9855b3b064150ab","etag":"e42c2915c02748e82b568d9de1e467d7","kichThuoc":126642787,"giay":1139,"goc":1795001423103,"noiDung":"c2f524a77f1758dc"},
       "parts": [
         {"t":0,"den":131.99,"ten":"Mở đầu · bài này học gì"},
         {"t":131.99,"den":306.49,"ten":"Chạy thật Hình 8.2"},
@@ -8842,7 +8842,7 @@
         {"t":1123.75,"vi":"Bài sau là 2.L: lớp điều khiển và lớp logic ứng dụng, từ slide hai mươi tám. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd10-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-12-slide-chapter-8-structuring-4-bfc5f285.mp4","durationSec":1184.97,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd10-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-12-slide-chapter-8-structuring-4-bfc5f285.mp4","durationSec":1184.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f2496568f74d4015","etag":"289e6298724d3cf0c836d96b6b87f6a1","kichThuoc":140648638,"giay":1190,"goc":1795381400101,"noiDung":"07d29b256e9c361f"},
       "parts": [
         {"t":0,"den":84.76,"ten":"Mở đầu · bài này học gì"},
         {"t":84.76,"den":180.86,"ten":"Ví dụ trên slide"},
@@ -9073,7 +9073,7 @@
         {"t":1174.98,"vi":"Bài sau là 2.M: sáu bước tìm lớp từ use case, phần cuối của Chapter 8. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd10-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-13-slide-chapter-8-structuring-5-4b6be13b.mp4","durationSec":1428.24,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd10-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-13-slide-chapter-8-structuring-5-4b6be13b.mp4","durationSec":1428.24,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4cdd972aff2a6b2b","etag":"b2a99b250e57a78c0dfe86fa0c96e988","kichThuoc":173783319,"giay":1434,"goc":1794996932445,"noiDung":"accc82ccee84dc32"},
       "parts": [
         {"t":0,"den":122.45,"ten":"Mở đầu · bài này học gì"},
         {"t":122.45,"den":211.15,"ten":"Bước hai: tìm danh từ và cụm danh…"},
@@ -9343,7 +9343,7 @@
         {"t":1424.92,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-14-slide-chapter-9-interaction-1-91404a8f.mp4","durationSec":1224.61,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-14-slide-chapter-9-interaction-1-91404a8f.mp4","durationSec":1224.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c319af23eeda3a55","etag":"f283e6f9a250fbd8535d960b44b9b7a2","kichThuoc":137753543,"giay":1230,"goc":1794999677608,"noiDung":"f810a4225ae7b7fb"},
       "parts": [
         {"t":0,"den":87.72,"ten":"Mở đầu · bài này học gì"},
         {"t":87.72,"den":220.05,"ten":"Câu hỏi ở đây là"},
@@ -9577,7 +9577,7 @@
         {"t":1221.2,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd11-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-15-slide-chapter-9-interaction-2-8891dc30.mp4","durationSec":1261.11,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd11-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-15-slide-chapter-9-interaction-2-8891dc30.mp4","durationSec":1261.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"196216d00ecd4877","etag":"0cf95e63c8eca217183407652de050b9","kichThuoc":136838156,"giay":1266,"goc":1794997511223,"noiDung":"8c7f3be48880f39d"},
       "parts": [
         {"t":0,"den":158.4,"ten":"Mở đầu · bài này học gì"},
         {"t":158.4,"den":337.41,"ten":"Bước một: xây mô hình use case"},
@@ -9810,7 +9810,7 @@
         {"t":1252.63,"vi":"Bài sau là 2.P: máy trạng thái hữu hạn, Chapter 10. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-16-slide-chapter-10-fsm-1-638b0000.mp4","durationSec":1126.07,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-16-slide-chapter-10-fsm-1-638b0000.mp4","durationSec":1126.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e283d93d63cb0187","etag":"530626e9591babc2448f5135e379225d","kichThuoc":114745576,"giay":1131,"goc":1794996856038,"noiDung":"f144edc91e7ea506"},
       "parts": [
         {"t":0,"den":146.89,"ten":"Mở đầu · bài này học gì"},
         {"t":146.89,"den":322.46,"ten":"Ví dụ xuyên suốt là máy ATM"},
@@ -10026,7 +10026,7 @@
         {"t":1117.27,"vi":"Bài sau là 2.Q: sự kiện, điều kiện canh, và hành động. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd12-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-17-slide-chapter-10-fsm-2-eced3602.mp4","durationSec":1289.26,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd12-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-17-slide-chapter-10-fsm-2-eced3602.mp4","durationSec":1289.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"91769b974ac85994","etag":"c8e7786b3b636a8f3322af7234ea860d","kichThuoc":136615275,"giay":1295,"goc":1794999862176,"noiDung":"065e9600b8a0257b"},
       "parts": [
         {"t":0,"den":94.37,"ten":"Mở đầu · bài này học gì"},
         {"t":94.37,"den":236.94,"ten":"Câu hỏi đúng sai gắn trên mũi tên…"},
@@ -10286,7 +10286,7 @@
         {"t":1280.16,"vi":"Bài sau là 2.R: statechart phân cấp, gộp nhiều mũi tên làm một. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd12-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-18-slide-chapter-10-fsm-3-2756e0eb.mp4","durationSec":1226.52,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd12-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-18-slide-chapter-10-fsm-3-2756e0eb.mp4","durationSec":1226.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8a8d4f97506d92cb","etag":"9021a0d7b3270f28910150f8a749a4cc","kichThuoc":131538447,"giay":1232,"goc":1794999993659,"noiDung":"9849eb1bcbac8e37"},
       "parts": [
         {"t":0,"den":179.16,"ten":"Mở đầu · bài này học gì"},
         {"t":179.16,"den":334.22,"ten":"Dòng hai: khi hệ thống ở trong trạng…"},
@@ -10533,7 +10533,7 @@
         {"t":1223.21,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd12-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-19-slide-chapter-10-fsm-4-75311cc1.mp4","durationSec":1347.45,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd12-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-19-slide-chapter-10-fsm-4-75311cc1.mp4","durationSec":1347.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"583b47a9c4b0bbbe","etag":"d45387651a76f81cb6bfb36d3d0a02e5","kichThuoc":148233817,"giay":1353,"goc":1795004710918,"noiDung":"62047c5195ed37e9"},
       "parts": [
         {"t":0,"den":177.78,"ten":"Mở đầu · bài này học gì"},
         {"t":177.78,"den":352.36,"ten":"Extract the sequence of external events"},
@@ -10785,7 +10785,7 @@
         {"t":1344.05,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd13-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-20-slide-chapter-11-sdi-1-23947f70.mp4","durationSec":1279.6,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd13-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-20-slide-chapter-11-sdi-1-23947f70.mp4","durationSec":1279.6,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cc35af719a1313d1","etag":"dd259fddb3271c2f2283b3e9b4472bdf","kichThuoc":144249482,"giay":1285,"goc":1795009763693,"noiDung":"d2c17de22aa90fdb"},
       "parts": [
         {"t":0,"den":177.66,"ten":"Mở đầu · bài này học gì"},
         {"t":177.66,"den":356.22,"ten":"Especially useful where behavior depends on previously occurred…"},
@@ -11018,7 +11018,7 @@
         {"t":1269.42,"vi":"Bài sau là 2.U: đọc từng lifeline của Hình 11.2, và vẽ đủ ba nhánh. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd13-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-21-slide-chapter-11-sdi-2-9ad719cd.mp4","durationSec":1639.78,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd13-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-21-slide-chapter-11-sdi-2-9ad719cd.mp4","durationSec":1639.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"61c5f458360587ca","etag":"2afee17a1fecb83d9590b6405bb7863e","kichThuoc":185667045,"giay":1645,"goc":1795014951497,"noiDung":"4911f2a6ac19791e"},
       "parts": [
         {"t":0,"den":183.8,"ten":"Mở đầu · bài này học gì"},
         {"t":183.8,"den":359.67,"ten":"Tám slide tiếp theo dùng lại đúng hình…"},
@@ -11292,7 +11292,7 @@
         {"t":1636.41,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd14-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-01-slide-design-patterns-1-57c857db.mp4","durationSec":1535.57,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd14-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-01-slide-design-patterns-1-57c857db.mp4","durationSec":1535.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"af28541fdb83dcdb","etag":"70903caa1afb0cd888d1646b11056cb3","kichThuoc":162193631,"giay":1541,"goc":1795058293025,"noiDung":"a200bdd734b36623"},
       "parts": [
         {"t":0,"den":114.55,"ten":"Mở đầu · bài này học gì"},
         {"t":114.55,"den":294.06,"ten":"Ví dụ, bạn chỉ cần nói \"chỗ này…"},
@@ -11569,7 +11569,7 @@
         {"t":1532.12,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd14-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-02-slide-design-patterns-2-7264522e.mp4","durationSec":1670.14,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd14-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-02-slide-design-patterns-2-7264522e.mp4","durationSec":1670.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b702e8c2546d72cc","etag":"e9c3ab3a578e955eac290e9ac63e78fa","kichThuoc":186970347,"giay":1675,"goc":1795059193034,"noiDung":"7fc040269faa6070"},
       "parts": [
         {"t":0,"den":184.49,"ten":"Mở đầu · bài này học gì"},
         {"t":184.49,"den":356.52,"ten":"Vì một factory chỉ tạo một họ"},
@@ -11859,7 +11859,7 @@
         {"t":1660.67,"vi":"Bài sau là 4.C: Builder, Prototype, Adapter và Bridge. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd14-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-03-slide-design-patterns-3-b4c0eb6b.mp4","durationSec":1763.5,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd14-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-03-slide-design-patterns-3-b4c0eb6b.mp4","durationSec":1763.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"241d98cc30cd4382","etag":"5189eb370a07e8efb43210e23fda5389","kichThuoc":181623487,"giay":1769,"goc":1795063892566,"noiDung":"ada35a8098661bcb"},
       "parts": [
         {"t":0,"den":130.91,"ten":"Mở đầu · bài này học gì"},
         {"t":130.91,"den":309.87,"ten":"Ví dụ ASCII là chữ trơn"},
@@ -12197,7 +12197,7 @@
         {"t":1760.12,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd14-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-04-slide-design-patterns-4-aaec141c.mp4","durationSec":1777.23,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd14-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-04-slide-design-patterns-4-aaec141c.mp4","durationSec":1777.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8b5a189ec626561b","etag":"0ac50043a61241f80dd281624b6590df","kichThuoc":194809227,"giay":1782,"goc":1795059670197,"noiDung":"fa81fa432a4037b4"},
       "parts": [
         {"t":0,"den":91.61,"ten":"Mở đầu · bài này học gì"},
         {"t":91.61,"den":270.13,"ten":"Ví dụ đầu tiên là JDBC"},
@@ -12549,7 +12549,7 @@
         {"t":1773.79,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd14-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-05-slide-design-patterns-5-22427aad.mp4","durationSec":2692.83,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd14-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-05-slide-design-patterns-5-22427aad.mp4","durationSec":2692.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"592cb7474548e69b","etag":"e9fe1d3dfb95c8d5c08dec8d6c1cd604","kichThuoc":308637961,"giay":2698,"goc":1795607625505,"noiDung":"7e8aa73ad23cfafa"},
       "parts": [
         {"t":0,"den":140.37,"ten":"Mở đầu · bài này học gì"},
         {"t":140.37,"den":226.12,"ten":"Câu hỏi quên mật khẩu"},
@@ -13059,7 +13059,7 @@
         {"t":2689.41,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd15-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-06-slide-solid-fd272768.mp4","durationSec":1487.82,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-swd15-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/04-design-patterns-gof/04-06-slide-solid-fd272768.mp4","durationSec":1487.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aaea01d4021dfb7d","etag":"12cfba47490ff99376fc4cf93fe7b0c3","kichThuoc":159687717,"giay":1493,"goc":1797189882528,"noiDung":"779ea129b95b1d4a"},
       "parts": [
         {"t":0,"den":127.11,"ten":"Chào bạn · năm nguyên tắc SOLID"},
         {"t":127.11,"den":218.3,"ten":"Mô phỏng: bốn triệu chứng thiết kế mục ruỗng"},
@@ -13346,7 +13346,7 @@
         {"t":1484.44,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd16-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-02-slide-chapter-12-overview-architecture-1-876dbbb4.mp4","durationSec":1346.18,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd16-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-02-slide-chapter-12-overview-architecture-1-876dbbb4.mp4","durationSec":1346.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0f5acfc75cb1d19f","etag":"1fd8f3675a7d87fe3b6d2640a3ebd7ef","kichThuoc":147411764,"giay":1351,"goc":1795032224008,"noiDung":"a742e2ed2c49fb50"},
       "parts": [
         {"t":0,"den":114.58,"ten":"Mở đầu · bài này học gì"},
         {"t":114.58,"den":283.92,"ten":"Giờ ta gom các lớp đã tìm được…"},
@@ -13584,7 +13584,7 @@
         {"t":1342.63,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd16-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-03-slide-chapter-12-overview-architecture-2-8989c5a5.mp4","durationSec":1476.11,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd16-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-03-slide-chapter-12-overview-architecture-2-8989c5a5.mp4","durationSec":1476.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cdfd4cb44748cf2c","etag":"5855046be1b8022487bbe0670d255495","kichThuoc":169384876,"giay":1481,"goc":1795031978072,"noiDung":"2956aef8d4ce93df"},
       "parts": [
         {"t":0,"den":179,"ten":"Mở đầu · bài này học gì"},
         {"t":179,"den":300.82,"ten":"Phân tầng nghiêm, strict hierarchy"},
@@ -13852,7 +13852,7 @@
         {"t":1472.72,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd17-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-04-slide-chapter-13-subsystem-design-1-5b82ca48.mp4","durationSec":1336.82,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd17-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-04-slide-chapter-13-subsystem-design-1-5b82ca48.mp4","durationSec":1336.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5feb2612a935bddc","etag":"9fbfec4d87de4c614171a6250b74ebc7","kichThuoc":161494921,"giay":1342,"goc":1795032888529,"noiDung":"8bbafda9c6ef7a12"},
       "parts": [
         {"t":0,"den":178.11,"ten":"Mở đầu · bài này học gì"},
         {"t":178.11,"den":352.21,"ten":"Ba: khi interface giữa các subsystem đã được…"},
@@ -14089,7 +14089,7 @@
         {"t":1333.35,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd17-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-05-slide-chapter-13-subsystem-design-2-21e4d1e6.mp4","durationSec":1059.64,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd17-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-05-slide-chapter-13-subsystem-design-2-21e4d1e6.mp4","durationSec":1059.64,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ba45c3c2c4416f6e","etag":"78bcd697f21ce83068f1df6bb525072d","kichThuoc":129952383,"giay":1065,"goc":1795033861011,"noiDung":"1c39c412a6ec4fd0"},
       "parts": [
         {"t":0,"den":126.76,"ten":"Mở đầu · bài này học gì"},
         {"t":126.76,"den":203.28,"ten":"Ví dụ, vừa là vào ra, vừa là…"},
@@ -14281,7 +14281,7 @@
         {"t":1056.26,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd18-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-06-slide-chapter-14-oo-architectures-1-c18dc475.mp4","durationSec":1182.51,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd18-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-06-slide-chapter-14-oo-architectures-1-c18dc475.mp4","durationSec":1182.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d21a5f9401875075","etag":"cc9e33b827070072b94b73602f363095","kichThuoc":137528280,"giay":1188,"goc":1795034714268,"noiDung":"a79ed6fbd3602d61"},
       "parts": [
         {"t":0,"den":178.3,"ten":"Mở đầu · bài này học gì"},
         {"t":178.3,"den":358.19,"ten":"Người thiết kế lớp phải quyết định"},
@@ -14489,7 +14489,7 @@
         {"t":1179,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd18-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-07-slide-chapter-14-oo-architectures-2-cef7eb20.mp4","durationSec":1182.56,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd18-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-07-slide-chapter-14-oo-architectures-2-cef7eb20.mp4","durationSec":1182.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"eb9fc1943ea374c6","etag":"a5b1f8f33514313b16675918757a2a35","kichThuoc":134299533,"giay":1188,"goc":1795035686029,"noiDung":"6bc26ea26e599790"},
       "parts": [
         {"t":0,"den":178.22,"ten":"Mở đầu · bài này học gì"},
         {"t":178.22,"den":256.39,"ten":"Chạy thật. Lớp ATMCard bằng Java có write…"},
@@ -14700,7 +14700,7 @@
         {"t":1179.13,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd19-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-08-slide-chapter-15-client-server-1-1e7b979e.mp4","durationSec":1410.18,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd19-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-08-slide-chapter-15-client-server-1-1e7b979e.mp4","durationSec":1410.18,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2051891166d1a121","etag":"a681063339ec51156ad5d3ccd22699d6","kichThuoc":175226750,"giay":1415,"goc":1795037256991,"noiDung":"436305fa68cd71e2"},
       "parts": [
         {"t":0,"den":101.34,"ten":"Mở đầu · bài này học gì"},
         {"t":101.34,"den":189.55,"ten":"Trước khi vào hình của sách"},
@@ -14958,7 +14958,7 @@
         {"t":1406.69,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd19-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-09-slide-chapter-15-client-server-2-7adb04a2.mp4","durationSec":1402.41,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd19-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-09-slide-chapter-15-client-server-2-7adb04a2.mp4","durationSec":1402.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cbdc51c17dc854f1","etag":"bf4796b14c58df89f58fee85edba7521","kichThuoc":165075875,"giay":1408,"goc":1795046519060,"noiDung":"a1c1bed726abe933"},
       "parts": [
         {"t":0,"den":80.54,"ten":"Mở đầu · bài này học gì"},
         {"t":80.54,"den":250.57,"ten":"Chạy thật một lớp bọc"},
@@ -15213,7 +15213,7 @@
         {"t":1398.91,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-01-slide-chapter-1-gioi-thieu-66304323.mp4","durationSec":1522.92,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-01-slide-chapter-1-gioi-thieu-66304323.mp4","durationSec":1522.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fe471a23092ed543","etag":"4bfbc6064ba90256c05f01d065c40161","kichThuoc":185233420,"giay":1528,"goc":1794976223331,"noiDung":"a977d099156184a4"},
       "parts": [
         {"t":0,"den":168.2,"ten":"Mở đầu · bài này học gì"},
         {"t":168.2,"den":345.65,"ten":"Vẽ ba bản vẽ"},
@@ -15482,7 +15482,7 @@
         {"t":1519.51,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd20-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-10-slide-chapter-21-banking-1-d42f5a4f.mp4","durationSec":1703.54,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd20-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-10-slide-chapter-21-banking-1-d42f5a4f.mp4","durationSec":1703.54,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3b9ab60676d2eb42","etag":"190507df3b3c1f26d602eada8a4db9d5","kichThuoc":207711794,"giay":1709,"goc":1795403031254,"noiDung":"af13111a2aed127e"},
       "parts": [
         {"t":0,"den":135.72,"ten":"Mở đầu · bài này học gì"},
         {"t":135.72,"den":221.7,"ten":"Là chia hệ thống thành hệ con"},
@@ -15780,7 +15780,7 @@
         {"t":1700.05,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd20-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-11-slide-chapter-21-banking-2-01a1837e.mp4","durationSec":1762.16,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd20-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-11-slide-chapter-21-banking-2-01a1837e.mp4","durationSec":1762.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"82ad584d87106404","etag":"912267727dc783d7abc4514d3f7288a0","kichThuoc":208325759,"giay":1767,"goc":1795046909286,"noiDung":"c185e8e9b2cc99d7"},
       "parts": [
         {"t":0,"den":182.34,"ten":"Mở đầu · bài này học gì"},
         {"t":182.34,"den":360.34,"ten":"Câu chữ phía trên bị hình che mất…"},
@@ -16084,7 +16084,7 @@
         {"t":1753.73,"vi":"Bài sau là 3.L: kiến trúc hướng dịch vụ, SOA. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd21-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-12-slide-chapter-16-soa-1-7335f62b.mp4","durationSec":1525.91,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd21-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-12-slide-chapter-16-soa-1-7335f62b.mp4","durationSec":1525.91,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6553667fe8a19816","etag":"cf9b591dc83b410a97ae57c44bc5150f","kichThuoc":172956549,"giay":1531,"goc":1795047388325,"noiDung":"ce5cda4f40c1d920"},
       "parts": [
         {"t":0,"den":97.58,"ten":"Mở đầu · bài này học gì"},
         {"t":97.58,"den":268.15,"ten":"Trước khi đọc định nghĩa"},
@@ -16351,7 +16351,7 @@
         {"t":1516.54,"vi":"Bài sau là 3.M: giao dịch, thương lượng, và điều phối các service. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd21-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-13-slide-chapter-16-soa-2-9fc4eae6.mp4","durationSec":1744.44,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd21-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-13-slide-chapter-16-soa-2-9fc4eae6.mp4","durationSec":1744.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"03ebdb335017377b","etag":"f9538a1f22b6219725716c4b77a6ddd3","kichThuoc":185423098,"giay":1750,"goc":1795048486357,"noiDung":"95dc066b9d3e05fc"},
       "parts": [
         {"t":0,"den":116.3,"ten":"Mở đầu · bài này học gì"},
         {"t":116.3,"den":216.64,"ten":"Chạy thật để thấy vì sao cần ACID"},
@@ -16676,7 +16676,7 @@
         {"t":1732.17,"vi":"Hết Chapter 16. Bài sau là 3.N: ca nghiên cứu Online Shopping System, thiết kế trọn theo SOA. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd22-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-14-slide-chapter-22-online-shopping-b521a779.mp4","durationSec":1729.99,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd22-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-14-slide-chapter-22-online-shopping-b521a779.mp4","durationSec":1729.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8c0a03c354f0c184","etag":"86d014376ce233c7fbaccd6ccb4e2662","kichThuoc":201272099,"giay":1735,"goc":1795052948904,"noiDung":"9bdd847bf11ab38c"},
       "parts": [
         {"t":0,"den":111.45,"ten":"Mở đầu · bài này học gì"},
         {"t":111.45,"den":287.12,"ten":"Trước khi đọc đề"},
@@ -16998,7 +16998,7 @@
         {"t":1726.43,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd23-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-15-slide-chapter-17-component-based-1d198d10.mp4","durationSec":1805.43,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd23-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-15-slide-chapter-17-component-based-1d198d10.mp4","durationSec":1805.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"361d1c2d29056dae","etag":"10d1af3e0156fd9cfa62e42a800787b0","kichThuoc":214624631,"giay":1811,"goc":1795057401448,"noiDung":"779ae5d890097357"},
       "parts": [
         {"t":0,"den":180.4,"ten":"Mở đầu · bài này học gì"},
         {"t":180.4,"den":313.98,"ten":"Bước một: thiết kế kiến trúc phân tán"},
@@ -17337,7 +17337,7 @@
         {"t":1801.95,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd24-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-16-slide-chapter-23-emergency-monitoring-d9feb3f3.mp4","durationSec":1826.32,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd24-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-16-slide-chapter-23-emergency-monitoring-d9feb3f3.mp4","durationSec":1826.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"22b710675c6cb894","etag":"c14eaf3de542633eecec63f748031d7a","kichThuoc":216256718,"giay":1832,"goc":1795058911875,"noiDung":"144e6e6cea49a404"},
       "parts": [
         {"t":0,"den":103.7,"ten":"Mở đầu · bài này học gì"},
         {"t":103.7,"den":283.01,"ten":"Trước khi đọc đề"},
@@ -17691,7 +17691,7 @@
         {"t":1822.87,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd25-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-17-slide-chapter-18-concurrent-real-time-1-7e88d97b.mp4","durationSec":1715.93,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd25-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-17-slide-chapter-18-concurrent-real-time-1-7e88d97b.mp4","durationSec":1715.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3d1296e67de1e23e","etag":"beca77b2bdd98e09b84ee90f71b9cd60","kichThuoc":190228913,"giay":1721,"goc":1795059501934,"noiDung":"341071923e499e84"},
       "parts": [
         {"t":0,"den":149.77,"ten":"Mở đầu · bài này học gì"},
         {"t":149.77,"den":257.97,"ten":"Vì sao phải chia task?"},
@@ -17993,7 +17993,7 @@
         {"t":1704.75,"vi":"Bài sau là 3.R: task nội bộ, cách các task gửi thông điệp và đồng bộ, rồi cài bằng Java. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd25-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-18-slide-chapter-18-concurrent-real-time-2-1e371081.mp4","durationSec":1935.05,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd25-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-18-slide-chapter-18-concurrent-real-time-2-1e371081.mp4","durationSec":1935.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1ef8f1a88638aba2","etag":"6820c2502d22d6c0c4d7f187fd3ec658","kichThuoc":229694787,"giay":1940,"goc":1795062103417,"noiDung":"55501c82067f9b8a"},
       "parts": [
         {"t":0,"den":92.1,"ten":"Mở đầu · bài này học gì"},
         {"t":92.1,"den":202.57,"ten":"Chạy thật bằng Java"},
@@ -18329,7 +18329,7 @@
         {"t":1931.63,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd26-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-19-slide-chapter-24-agv-case-study-3016e71e.mp4","durationSec":1628.52,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd26-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-19-slide-chapter-24-agv-case-study-3016e71e.mp4","durationSec":1628.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b87dd8f3d1ef9698","etag":"ea06725498c91ea5f278e7640a45df75","kichThuoc":181729336,"giay":1634,"goc":1795057017287,"noiDung":"ec7fb10faa313b9a"},
       "parts": [
         {"t":0,"den":103.93,"ten":"Mở đầu · bài này học gì"},
         {"t":103.93,"den":275.02,"ten":"Trước khi đọc đề"},
@@ -18599,7 +18599,7 @@
         {"t":1619.64,"vi":"Bài sau là 3.1: các kiểu kiến trúc, nhìn lại toàn bộ chương ba. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd27-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-01-slide-swd27-1-dung-ai-thiet-ke-f84975c2.mp4","durationSec":1655.75,"nguonCau":"srt","nguonPhan":"canh",
+    "swd392-slide-swd27-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/05-csdl-quan-he-cong-cu-ai/05-01-slide-swd27-1-dung-ai-thiet-ke-f84975c2.mp4","durationSec":1655.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aa0d2c7eb2d8eaa3","etag":"3d73669ebb1e6ef043d4cc8a9d5f8ca7","kichThuoc":167940516,"giay":1661,"goc":1796448723144,"noiDung":"41fdbd3e3217fe28"},
       "parts": [
         {"t":0,"den":82.48,"ten":"Chào bạn · AI là trợ lý, không thay bạn"},
         {"t":82.48,"den":227.16,"ten":"Slide 3: ChatGPT, PlantUML và Copilot"},
@@ -18854,7 +18854,7 @@
         {"t":1645.41,"vi":"Bạn cũng có thể xem lại bài 5.1 về thiết kế cơ sở dữ liệu và bài 5.2 tổng quan công cụ AI trong chương này."}
       ]
     },
-    "swd392-slide-swd3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-02-slide-chapter-2-ky-hieu-uml-1-8efc39b2.mp4","durationSec":1380.45,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-02-slide-chapter-2-ky-hieu-uml-1-8efc39b2.mp4","durationSec":1380.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"51b7eb1bb850d960","etag":"1240fd3a6b41978afa2a6e2ecedc1084","kichThuoc":129955535,"giay":1386,"goc":1794977575893,"noiDung":"e42a565632497347"},
       "parts": [
         {"t":0,"den":98.73,"ten":"Mở đầu · bài này học gì"},
         {"t":98.73,"den":233.51,"ten":"Là sơ đồ triển khai"},
@@ -19119,7 +19119,7 @@
         {"t":1377.01,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-03-slide-chapter-2-ky-hieu-uml-2-590097b9.mp4","durationSec":1158.92,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-03-slide-chapter-2-ky-hieu-uml-2-590097b9.mp4","durationSec":1158.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"26f78e8f2614c0da","etag":"6e3bafd768b39950a8f4a4b9a532308e","kichThuoc":121832068,"giay":1164,"goc":1794974966556,"noiDung":"a8138be6a0b34c7a"},
       "parts": [
         {"t":0,"den":180.34,"ten":"Mở đầu · bài này học gì"},
         {"t":180.34,"den":290.15,"ten":"Lượt hai chỉ có một kiện mười lăm…"},
@@ -19341,7 +19341,7 @@
         {"t":1155.33,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-04-slide-chapter-3-vong-doi-1-aaa45271.mp4","durationSec":1019.93,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-04-slide-chapter-3-vong-doi-1-aaa45271.mp4","durationSec":1019.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"dd084d1fe5bcc601","etag":"5e5a43475ca4fa07902c945238b0e90c","kichThuoc":108683616,"giay":1025,"goc":1794979165845,"noiDung":"49d352332b4a0730"},
       "parts": [
         {"t":0,"den":81.88,"ten":"Mở đầu · bài này học gì"},
         {"t":81.88,"den":259.52,"ten":"Phần bốn là kiểm thử"},
@@ -19543,7 +19543,7 @@
         {"t":1016.18,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-05-slide-chapter-3-vong-doi-2-0e9d5d94.mp4","durationSec":1158.26,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-05-slide-chapter-3-vong-doi-2-0e9d5d94.mp4","durationSec":1158.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"04dce62d93526631","etag":"ea768589801af62f246c9d9c0f31f06d","kichThuoc":127830996,"giay":1164,"goc":1794981169394,"noiDung":"5ed6c3b27d9d24e6"},
       "parts": [
         {"t":0,"den":88.84,"ten":"Mở đầu · bài này học gì"},
         {"t":88.84,"den":202.62,"ten":"Ví dụ artifact"},
@@ -19764,7 +19764,7 @@
         {"t":1154.81,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-06-slide-chapter-4-khai-niem-1-48c26ad3.mp4","durationSec":1243.76,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-06-slide-chapter-4-khai-niem-1-48c26ad3.mp4","durationSec":1243.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1f837e995e83b35f","etag":"c8fea3f1bcd3546eeffaee8c550c9ae3","kichThuoc":130199560,"giay":1249,"goc":1794981238241,"noiDung":"97ed5598e86483e0"},
       "parts": [
         {"t":0,"den":184.68,"ten":"Mở đầu · bài này học gì"},
         {"t":184.68,"den":351.12,"ten":"Mỗi object có giá trị riêng"},
@@ -20003,7 +20003,7 @@
         {"t":1232.85,"vi":"Bài sau là 1.G, nửa sau Chapter 4: đồng thời, mẫu thiết kế, kiến trúc, chất lượng. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-07-slide-chapter-4-khai-niem-2-9a64dcc0.mp4","durationSec":1383.27,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-07-slide-chapter-4-khai-niem-2-9a64dcc0.mp4","durationSec":1383.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d4553526d0e568b4","etag":"026298aa9239e51dc455fbd4bf01b6da","kichThuoc":159709507,"giay":1389,"goc":1795019241160,"noiDung":"374edb3cd7508845"},
       "parts": [
         {"t":0,"den":128.82,"ten":"Mở đầu · bài này học gì"},
         {"t":128.82,"den":304.9,"ten":"Ví dụ của slide là chương trình tính…"},
@@ -20271,7 +20271,7 @@
         {"t":1379.78,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-08-slide-chapter-5-comet-3f18cb7c.mp4","durationSec":1036.53,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/01-nen-tang-thiet-ke-uml/01-08-slide-chapter-5-comet-3f18cb7c.mp4","durationSec":1036.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3a301ee957459deb","etag":"d969f6cd2ea25cbff716762d074b580c","kichThuoc":107501450,"giay":1042,"goc":1794980963810,"noiDung":"14da4df37a7006b7"},
       "parts": [
         {"t":0,"den":181.93,"ten":"Mở đầu · bài này học gì"},
         {"t":181.93,"den":270.62,"ten":"Hình 5.1 vẽ vòng đời đó"},
@@ -20467,7 +20467,7 @@
         {"t":1033.14,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-01-slide-chapter-6-use-case-1-97c393db.mp4","durationSec":1239.98,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-01-slide-chapter-6-use-case-1-97c393db.mp4","durationSec":1239.98,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"95b1e4d31ac4287a","etag":"a75a8eb02ed8c326d58edf4d0a888e15","kichThuoc":131426726,"giay":1245,"goc":1794983054709,"noiDung":"f2d139e16f1b15e6"},
       "parts": [
         {"t":0,"den":183.06,"ten":"Mở đầu · bài này học gì"},
         {"t":183.06,"den":267.13,"ten":"Với hệ thống đang có"},
@@ -20708,7 +20708,7 @@
         {"t":1236.45,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-02-slide-chapter-6-use-case-2-0011102f.mp4","durationSec":1347.39,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-02-slide-chapter-6-use-case-2-0011102f.mp4","durationSec":1347.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9eefcca93020e279","etag":"ca02ab06b8909c4dcab0f18d5578a5d5","kichThuoc":146875452,"giay":1353,"goc":1795019683310,"noiDung":"e371059a772fbe27"},
       "parts": [
         {"t":0,"den":183.97,"ten":"Mở đầu · bài này học gì"},
         {"t":183.97,"den":343.57,"ten":"Ý thứ ba"},
@@ -20962,7 +20962,7 @@
         {"t":1343.93,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd7-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-03-slide-chapter-6-use-case-3-9dc6a117.mp4","durationSec":1255.76,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd7-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-03-slide-chapter-6-use-case-3-9dc6a117.mp4","durationSec":1255.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"46c95d2729fb2b73","etag":"4b25ad7659edea10e05277ebc8f67de7","kichThuoc":160621600,"giay":1261,"goc":1795024171283,"noiDung":"63cd215f304768d0"},
       "parts": [
         {"t":0,"den":138.17,"ten":"Mở đầu · bài này học gì"},
         {"t":138.17,"den":315,"ten":"Ví dụ bên phải"},
@@ -21201,7 +21201,7 @@
         {"t":1252.31,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-01-slide-chapter-20-quality-attributes-d98f9b67.mp4","durationSec":1576.22,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/03-kien-truc-quality-attributes/03-01-slide-chapter-20-quality-attributes-d98f9b67.mp4","durationSec":1576.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"70687bce9e3b18c4","etag":"b1dbd9f3fd6b17e5a29c4abb38074844","kichThuoc":164349580,"giay":1581,"goc":1795035079926,"noiDung":"a7a0216337998024"},
       "parts": [
         {"t":0,"den":180.35,"ten":"Mở đầu · bài này học gì"},
         {"t":180.35,"den":297.27,"ten":"Mười thuộc tính ngoài"},
@@ -21498,7 +21498,7 @@
         {"t":1566.9,"vi":"Bài sau là 3.B: tổng quan kiến trúc phần mềm, thành phần và ba góc nhìn. Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-04-slide-chapter-7-static-1-c3699bdc.mp4","durationSec":1179.06,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-04-slide-chapter-7-static-1-c3699bdc.mp4","durationSec":1179.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"341ea3286435fb03","etag":"92ec47f7e2b0d7fa9eb8562d96af5f57","kichThuoc":122894115,"giay":1184,"goc":1794986347705,"noiDung":"1a3e960d415c5ad5"},
       "parts": [
         {"t":0,"den":182.45,"ten":"Mở đầu · bài này học gì"},
         {"t":182.45,"den":359.14,"ten":"Sơ đồ lớp giống bản vẽ khuôn"},
@@ -21717,7 +21717,7 @@
         {"t":1175.54,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-05-slide-chapter-7-static-2-a07901ac.mp4","durationSec":1140.63,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd9-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-05-slide-chapter-7-static-2-a07901ac.mp4","durationSec":1140.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"6f8ea23053c375d1","etag":"f09141f581c9dff9fbb81e841ae8ecfb","kichThuoc":123694323,"giay":1146,"goc":1795019584373,"noiDung":"410799dc8de10c39"},
       "parts": [
         {"t":0,"den":91.98,"ten":"Mở đầu · bài này học gì"},
         {"t":91.98,"den":188.33,"ten":"Câu hỏi tự nhiên"},
@@ -21945,7 +21945,7 @@
         {"t":1137.12,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd9-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-06-slide-chapter-7-static-3-e40ced7c.mp4","durationSec":1211.71,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd9-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-06-slide-chapter-7-static-3-e40ced7c.mp4","durationSec":1211.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1c085a63fe7bc9de","etag":"fdf3ba4c43c14c549c243d8d9808b073","kichThuoc":128946326,"giay":1217,"goc":1794990451752,"noiDung":"c2b02e16f7455c3e"},
       "parts": [
         {"t":0,"den":154.29,"ten":"Mở đầu · bài này học gì"},
         {"t":154.29,"den":315.21,"ten":"Ví dụ ngược"},
@@ -22196,7 +22196,7 @@
         {"t":1208.24,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd9-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-07-slide-chapter-7-static-4-b146ae3e.mp4","durationSec":1180.72,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd9-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-07-slide-chapter-7-static-4-b146ae3e.mp4","durationSec":1180.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c8ee542e0b7d9645","etag":"38284dac3e848f03813f1ca9740419c8","kichThuoc":136626740,"giay":1186,"goc":1794994182128,"noiDung":"37a483d4ee0c58a7"},
       "parts": [
         {"t":0,"den":179.23,"ten":"Mở đầu · bài này học gì"},
         {"t":179.23,"den":319.2,"ten":"Slide bốn mươi vẫn là ngân hàng đó"},
@@ -22425,7 +22425,7 @@
         {"t":1177.23,"vi":"Hẹn gặp bạn ở đó."}
       ]
     },
-    "swd392-slide-swd9-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-08-slide-chapter-7-static-5-1a5f6b35.mp4","durationSec":1065.83,"nguonCau":"srt","nguonPhan":"cau",
+    "swd392-slide-swd9-5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/software-architecture-and-design/02-yeu-cau-phan-tich-comet/02-08-slide-chapter-7-static-5-1a5f6b35.mp4","durationSec":1065.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"047582011a936b6a","etag":"59d9e02c1a833dba12fea2bfffcc278f","kichThuoc":112983828,"giay":1071,"goc":1794989444140,"noiDung":"3eaf198fabea8a72"},
       "parts": [
         {"t":0,"den":112.6,"ten":"Mở đầu · bài này học gì"},
         {"t":112.6,"den":289.9,"ten":"Trước khi tắt"},

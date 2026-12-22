@@ -2,7 +2,7 @@
   "courseSlug": "devsecops",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "dso-0-1-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/00-dung-lab/00-01-dung-lab-2cbc6783.mp4","durationSec":1436.8,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-0-1-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/00-dung-lab/00-01-dung-lab-2cbc6783.mp4","durationSec":1436.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a26ea05670a7415","etag":"35493d8eede96d7ef9316f715226abce","kichThuoc":131979963,"giay":1442,"goc":1797289050192,"noiDung":"2e56475c8f292bd2"},
       "parts": [
         {"t":0,"den":104.45,"ten":"Mở đầu khoá · hôm nay · Bốn góc phòng lab và cây thư mục"},
         {"t":104.45,"den":254.92,"ten":"Bốn luật an toàn và sự cố thật"},
@@ -210,7 +210,7 @@
         {"t":1426.13,"vi":"Xong bài 0.1 rồi, bạn mở phần thực hành ngay dưới video dựng đủ dso-lab rồi sang bài 0.2 làm mốc dự án đầu tiên nhé."}
       ]
     },
-    "dso-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/00-bat-dau-tai-day/00-01-bat-dau-tai-day-92d40957.mp4","durationSec":1685.68,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/00-bat-dau-tai-day/00-01-bat-dau-tai-day-92d40957.mp4","durationSec":1685.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d2256f088b9e007d","etag":"837ecae67c006c4b02eb771034a6ceef","kichThuoc":152145263,"giay":1691,"goc":1797477291064,"noiDung":"558479f48ba4c77d"},
       "parts": [
         {"t":0,"den":107.2,"ten":"Mở đầu · đường ống là sản phẩm"},
         {"t":107.2,"den":199.42,"ten":"Sáu họ công cụ & bẫy máy quét"},
@@ -444,7 +444,7 @@
         {"t":1675.72,"vi":"Hẹn gặp bạn ở bài 0.9: bức tranh lộ trình học, vai trò nghề nghiệp và cách chuẩn bị dự án xuyên suốt khoá."}
       ]
     },
-    "dso-0-9-bat-dau-hoc-xong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/00-bat-dau-tai-day/00-02-bat-dau-hoc-xong-ff38721b.mp4","durationSec":1418.29,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-0-9-bat-dau-hoc-xong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/00-bat-dau-tai-day/00-02-bat-dau-hoc-xong-ff38721b.mp4","durationSec":1418.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"04c91887644f065e","etag":"214695f314bdea9903bbe59debc1c66a","kichThuoc":135761686,"giay":1424,"goc":1797305752360,"noiDung":"8e87bea1b9ac85a6"},
       "parts": [
         {"t":0,"den":103.23,"ten":"Ôn bài trước · hôm nay · Một buổi chiều đi thực tập"},
         {"t":103.23,"den":180.59,"ten":"Ba chức danh, hai vai sớm"},
@@ -643,7 +643,7 @@
         {"t":1410.59,"vi":"Bài sau, bài 0.1: dựng bộ lab cục bộ hoàn chỉnh cho cả khoá học."}
       ]
     },
-    "dso-1-2-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-va-ban-do/01-02-ban-do-cong-a1474a82.mp4","durationSec":1324.37,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-1-2-ban-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-va-ban-do/01-02-ban-do-cong-a1474a82.mp4","durationSec":1324.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d74a94079dcd757e","etag":"ac4acd460b62f58a3baf7a8b41141079","kichThuoc":121216433,"giay":1330,"goc":1797488368764,"noiDung":"c6e09f309145e9e9"},
       "parts": [
         {"t":0,"den":136.44,"ten":"Ôn bài trước · hôm nay · Cổng là bốn quyết định"},
         {"t":136.44,"den":252.78,"ten":"Quy tắc một: đầu vào quyết thời điểm"},
@@ -833,7 +833,7 @@
         {"t":1316,"vi":"Bài sau, bài 1.3: lọc cảnh báo, mốc nền baseline và cách xử lý báo giả."}
       ]
     },
-    "dso-1-3-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-va-ban-do/01-03-canh-bao-f35b7a15.mp4","durationSec":1461.92,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-1-3-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-va-ban-do/01-03-canh-bao-f35b7a15.mp4","durationSec":1461.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b26ffe81bf78769","etag":"9c8a9d5967293a3cece88121fb157b1a","kichThuoc":140819558,"giay":1467,"goc":1797307832285,"noiDung":"d38d5787292bd8b7"},
       "parts": [
         {"t":0,"den":93.14,"ten":"Ôn bài trước · hôm nay · Chuông báo cháy và bài toán nhiễu"},
         {"t":93.14,"den":238.25,"ten":"Cái phễu năm bước · Dựng bàn thực hành và cổng mẫu"},
@@ -1032,7 +1032,7 @@
         {"t":1451.52,"vi":"Bài sau, bài 1.4: security champion, người làm đầu mối bảo mật giúp đội duy trì thói quen phân loại bền vững."}
       ]
     },
-    "dso-1-4-champions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-quy-trinh-va-con-nguoi/01-04-champions-0fe22b91.mp4","durationSec":1215.64,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-1-4-champions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/01-nen-tang-quy-trinh-va-con-nguoi/01-04-champions-0fe22b91.mp4","durationSec":1215.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"33faad77a574c840","etag":"91dd64ebafcd0fba18bd02556a231f02","kichThuoc":124409718,"giay":1221,"goc":1797290495933,"noiDung":"71e1c9724b947193"},
       "parts": [
         {"t":0,"den":116.16,"ten":"Ôn bài trước · hôm nay · Bình chữa cháy không ai kiểm"},
         {"t":116.16,"den":246.48,"ten":"Security champion: đầu mối, không gánh hết"},
@@ -1185,7 +1185,7 @@
         {"t":1212.44,"vi":"Hẹn gặp lại bạn."}
       ]
     },
-    "dso-2-1-neu-da-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-trong-duong-ong/02-01-bi-mat-song-o-dau-eb8e4ff1.mp4","durationSec":1395.26,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-2-1-neu-da-hoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-trong-duong-ong/02-01-bi-mat-song-o-dau-eb8e4ff1.mp4","durationSec":1395.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21d5a6f497d07061","etag":"bb428e2a9c80e8e5832fc084a3c60e50","kichThuoc":127140407,"giay":1401,"goc":1797482207317,"noiDung":"da2eb142f0d7f64b"},
       "parts": [
         {"t":0,"den":116.35,"ten":"Ôn nền tảng · hôm nay · Chìa khoá nhà & 4 khái niệm"},
         {"t":116.35,"den":199.6,"ten":"Bản đồ 6 trạm của một bí mật"},
@@ -1397,7 +1397,7 @@
         {"t":1385.85,"vi":"Hẹn gặp ở bài 2.2: cài hook pre-commit với gitleaks để chặn bí mật trước khi commit được tạo."}
       ]
     },
-    "dso-2-2-pre-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-trong-duong-ong/02-02-hook-pre-commit-gitleaks-9961d03e.mp4","durationSec":1711.14,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-2-2-pre-commit": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-trong-duong-ong/02-02-hook-pre-commit-gitleaks-9961d03e.mp4","durationSec":1711.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6843aa4c2818e8c3","etag":"01dd2a5e693e400e8ff6a4c5fbca12ed","kichThuoc":173841778,"giay":1716,"goc":1797302835041,"noiDung":"6a3944a71c2629c7"},
       "parts": [
         {"t":0,"den":137.49,"ten":"Ôn phần đã học · hôm nay"},
         {"t":137.49,"den":218.11,"ten":"Dựng lab & hook thuần Git"},
@@ -1635,7 +1635,7 @@
         {"t":1702.06,"vi":"Hẹn gặp ở bài 2.3: quét toàn bộ lịch sử Git cũ và xử lý những bí mật đã nằm sẵn trong kho."}
       ]
     },
-    "dso-2-3-quet-lich-su": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-va-quet-ma/02-03-quet-lich-su-3dff7a7e.mp4","durationSec":1360.52,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-2-3-quet-lich-su": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-va-quet-ma/02-03-quet-lich-su-3dff7a7e.mp4","durationSec":1360.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e15bfd30406d553e","etag":"b400e2ebf28411f325e09a03e486f209","kichThuoc":123352051,"giay":1366,"goc":1797309340936,"noiDung":"383e85a9a1d902d6"},
       "parts": [
         {"t":0,"den":86.38,"ten":"Ôn bài trước · hôm nay"},
         {"t":86.38,"den":205.25,"ten":"Bốn khái niệm nền của Git · Sáu chỗ giấu và bốn kiểu quét"},
@@ -1822,7 +1822,7 @@
         {"t":1350.02,"vi":"Bài sau mình tiếp tục chương hai về quản lý bí mật an toàn, rồi bài 2.5 đi sâu vào quy trình xử lý khi bí mật đã lộ."}
       ]
     },
-    "dso-2-4-push-protection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-va-quet-ma/02-04-push-protection-33cc3f36.mp4","durationSec":1273.25,"nguonCau":"srt","nguonPhan":"canh",
+    "dso-2-4-push-protection": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/devsecops/02-bi-mat-va-quet-ma/02-04-push-protection-33cc3f36.mp4","durationSec":1273.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca2973695e1842d5","etag":"294dfc866a3153bb48bb32599e61411f","kichThuoc":116020216,"giay":1279,"goc":1797311279772,"noiDung":"4e79ae7e778a396f"},
       "parts": [
         {"t":0,"den":82.34,"ten":"Ôn bài trước · hôm nay · Ba lớp bảo vệ ở cửa kho"},
         {"t":82.34,"den":208.37,"ten":"Ba tính năng hay bị gọi chung một tên"},

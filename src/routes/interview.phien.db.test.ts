@@ -57,6 +57,48 @@ describe('Phiên phỏng vấn', { skip: !RUN }, () => {
     assert.equal((await call(0, `/sessions/${id}/report`)).data.report.scoreBreakdown.self, null);
   });
 
+  it('câu nói NGƯỢC đủ thuật ngữ: không con số nào của máy lọt ra báo cáo hay lịch sử; người học tự cho điểm mới có điểm', async () => {
+    // Câu 3 của phiên 53 trên cuongthai.com, từng được "Phủ ý 85%" (WEB-24).
+    const NGUOC = 'setTimeout(fn,0) chạy trước Promise vì macrotask được ưu tiên hơn hàng microtask. Microtask chỉ chạy khi không còn macrotask nào trong event loop.';
+    const dom = await prisma.interviewTrack.findUniqueOrThrow({ where: { id: trackId } });
+    const topic = await prisma.interviewTopic.create({ data: { slug: tag, name: tag, trackId: dom.id } as never });
+    const q = await prisma.interviewQuestion.create({ data: {
+      topicId: topic.id, level: 'JUNIOR', type: 'CONCEPTUAL', body: `${tag} Thứ tự setTimeout và Promise?`, status: 'PUBLISHED',
+      referenceAnswer: 'Callback của Promise nằm ở hàng microtask, chạy hết trước khi event loop lấy macrotask kế tiếp như setTimeout.',
+      mustMention: ['microtask', 'macrotask', 'event loop'], shouldMention: ['min-heap'], redFlags: [], rubric: [{ id: 'c1', criterion: 'Đúng thứ tự', weight: 100 }],
+    } as never });
+    const id = (await prisma.interviewSession.create({ data: { userId: nguoi[0].id, trackId, level: 'JUNIOR', turns: { create: [{ order: 0, questionText: q.body, questionId: q.id }] } } as never })).id;
+    assert.equal((await call(0, `/sessions/${id}/turns/0/answer`, 'POST', { answer: NGUOC })).status, 200);
+    assert.equal((await call(0, `/sessions/${id}/finish`, 'POST', {})).status, 200);
+    // Giả làm phiên CŨ: lời khuyên có số, xếp loại, tự chấm 0.
+    await prisma.interviewReport.update({ where: { sessionId: id }, data: { letterGrade: 'B', overallScore: 85, actionableAdvice: '**Phủ ý thấp nhất:** Node (85/100)' } });
+    const soTruoc = JSON.stringify(await prisma.interviewReport.findUnique({ where: { sessionId: id } }));
+    const xem = async () => (await call(0, `/sessions/${id}/report`)).data;
+    let d = await xem();
+    assert.deepEqual([d.kieuDiem, d.diemTuCham, d.report.letterGrade, d.report.hireRecommendation], ['PHU_Y', null, null, null]);
+    assert.doesNotMatch(d.report.actionableAdvice, /\d+\s*(%|\/)/);
+    const c = d.turns[0];
+    assert.equal(c.deterministicScore.score, null);
+    assert.equal(c.turnScore?.deterministic ?? null, null);
+    assert.ok(c.deterministicScore.mustHit.includes('microtask') && c.deterministicScore.shouldMiss.includes('min-heap'));
+    assert.match(c.referenceAnswer, /microtask/);
+    const ls = async () => (await call(0, '/history')).data.find((s: any) => s.id === id);
+    assert.deepEqual([(await ls()).overallScore, (await ls()).letterGrade, (await ls()).diemTuCham], [null, null, null]);
+    // Tự chấm ngay trong báo cáo cũ ⇒ có điểm, của người học.
+    assert.equal((await call(0, `/sessions/${id}/turns/0/self-assess`, 'POST', { ratings: { c1: 1 } })).status, 200);
+    d = await xem();
+    assert.deepEqual([d.diemTuCham, d.report.scoreBreakdown.self, d.report.scoreBreakdown.divergence, (await ls()).diemTuCham], [25, 25, null, 25]);
+    assert.equal(JSON.stringify(await prisma.interviewReport.findUnique({ where: { sessionId: id } })), soTruoc, 'xem báo cáo không sửa dữ liệu cũ');
+    // Câu đã được AI chấm: tự chấm thêm không đè điểm AI.
+    await prisma.interviewTurn.updateMany({ where: { sessionId: id }, data: { turnScore: { final: 91, grade: 'A' } } });
+    await call(0, `/sessions/${id}/turns/0/self-assess`, 'POST', { ratings: { c1: 2 } });
+    d = await xem();
+    assert.deepEqual([d.kieuDiem, d.turns[0].turnScore.final, d.report.letterGrade], ['CHAM', 91, 'B']);
+    await prisma.interviewSession.delete({ where: { id } });
+    await prisma.interviewQuestion.delete({ where: { id: q.id } });
+    await prisma.interviewTopic.delete({ where: { id: topic.id } });
+  });
+
   it('xoá phiên: chỉ chủ phiên, câu trả lời và báo cáo đi theo', async () => {
     const id = await phien(0);
     assert.ok([403, 404].includes((await call(1, `/sessions/${id}`, 'DELETE')).status));

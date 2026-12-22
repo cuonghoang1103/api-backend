@@ -2,7 +2,7 @@
   "courseSlug": "object-oriented-programming",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "pro192-1-1-tu-duy-oo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-01-slide-tu-duy-doi-tuong-tron-b728e20d.mp4","durationSec":1343.81,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-1-1-tu-duy-oo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-01-slide-tu-duy-doi-tuong-tron-b728e20d.mp4","durationSec":1343.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf9656f75898098a","etag":"e28865b225433f2c8e6e7052864d1013","kichThuoc":154868079,"giay":1344,"goc":1797105870662,"tron":true,"noiDung":"dd61747eb29931ec"},
       "parts": [
         {"t":5.1,"den":138.72,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1 · Slide 1–2: mục tiêu bài"},
         {"t":138.72,"den":241.46,"ten":"Phần 1 · Mô phỏng: bóc một vật thật thành lớp"},
@@ -207,7 +207,7 @@
         {"t":1323.73,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hai lớp StudentV1 và StudentV2, đổi ruột của V2 sang kiểu khác, và xem phía main có phải sửa gì không, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-1-2-cu-phap-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-04-slide-cu-phap-java-tron-f3135d66.mp4","durationSec":2321.05,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-1-2-cu-phap-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-04-slide-cu-phap-java-tron-f3135d66.mp4","durationSec":2321.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f170d74397a46fe","etag":"b801a126ba7a58447e5f6ee1e1e252a1","kichThuoc":269687571,"giay":2321,"goc":1797106522571,"tron":true,"noiDung":"288f6142a6412ffa"},
       "parts": [
         {"t":5.1,"den":90.49,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1"},
         {"t":90.49,"den":185.77,"ten":"Phần 1 · Slide 3: từ khoá và định danh · Chạy thật: tên hợp lệ"},
@@ -577,7 +577,7 @@
         {"t":2301.6,"vi":"Giờ bạn kéo xuống dưới video, tự gõ chương trình Adding, truyền thiếu đối số và dấu phẩy, rồi viết lại một chương trình dồn một dòng theo phong cách Java, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-2-1-lop-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-02-slide-dong-goi-lop-tron-e1d65929.mp4","durationSec":1908.14,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-2-1-lop-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-02-slide-dong-goi-lop-tron-e1d65929.mp4","durationSec":1908.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98a1273ab40767a6","etag":"c3c6ecb438437bdd0bd5ec051db1a5d9","kichThuoc":199925300,"giay":1908,"goc":1797107796191,"tron":true,"noiDung":"353dc39c412be6df"},
       "parts": [
         {"t":5.1,"den":89.5,"ten":"Phần 1 · Chào bạn · PRO192 bài 2.B"},
         {"t":89.5,"den":208.96,"ten":"Phần 1 · Slide 3: đóng gói là gì · Slide 4: nhận diện lớp từ đề bài"},
@@ -872,7 +872,7 @@
         {"t":1891.68,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hai bản NhapMoiLan và NhapChung, đổ dữ liệu bằng ống, rồi hẵng sang bài 2.C nhé."}
       ]
     },
-    "pro192-3-1-dong-goi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-01-slide-package-access-tron-0f530ee2.mp4","durationSec":1273.24,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-3-1-dong-goi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-01-slide-package-access-tron-0f530ee2.mp4","durationSec":1273.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"771700c9e0ab19a6","etag":"0270af72a46128aeb742dea7ddd6c4c2","kichThuoc":153886918,"giay":1273,"goc":1797108662459,"tron":true,"noiDung":"b5adcaf558d42723"},
       "parts": [
         {"t":5.1,"den":82.19,"ten":"Phần 1 · Chào bạn · PRO192 Chương 3 · Slide 26: package là gì"},
         {"t":82.19,"den":159.07,"ten":"Phần 1 · Chạy thật: tên ngắn, tên đầy đủ và import"},
@@ -1059,7 +1059,7 @@
         {"t":1254.56,"vi":"Giờ bạn kéo xuống dưới video, gõ lại SportCar, rồi tự thêm một luật mới: ví dụ chỉ được gài số R khi xe đứng yên, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-4-1-ke-thua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-01-slide-ke-thua-tron-f1b7696e.mp4","durationSec":2612.4,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-4-1-ke-thua": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-01-slide-ke-thua-tron-f1b7696e.mp4","durationSec":2612.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e0c0b1519b147e63","etag":"72eb8860fc9a889c8293a571f10932de","kichThuoc":267054165,"giay":2612,"goc":1797109266184,"tron":true,"noiDung":"87f05925e467ffd8"},
       "parts": [
         {"t":5.1,"den":110.49,"ten":"Phần 1 · Chào bạn · Chương 4 · bài 4.A phần 1"},
         {"t":110.49,"den":221.84,"ten":"Phần 1 · Slide 3: lớp cha, lớp con — từ trừu tượng tới cụ thể"},
@@ -1455,7 +1455,7 @@
         {"t":2593.67,"vi":"Giờ bạn kéo xuống dưới video, gõ lại LocVase, thêm lớp Painting có width, và thử ép sai một lần để thấy ClassCastException, rồi hẵng sang bài 4.B nhé."}
       ]
     },
-    "pro192-4-2-da-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-02-slide-da-hinh-tron-12ac86b8.mp4","durationSec":1291.78,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-4-2-da-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-02-slide-da-hinh-tron-12ac86b8.mp4","durationSec":1291.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a231ebe7af9b9eb0","etag":"52f1288caac33cc7f09fa8d2d2b25e01","kichThuoc":139593084,"giay":1292,"goc":1797109430619,"tron":true,"noiDung":"3ea7d1f025317183"},
       "parts": [
         {"t":5.1,"den":95.2,"ten":"Phần 1 · Chào bạn · 4.B phần 1"},
         {"t":95.2,"den":200.42,"ten":"Phần 1 · Slide 3: đa hình là gì · Mô phỏng: một nút, nhiều thiết bị"},
@@ -1656,7 +1656,7 @@
         {"t":1274.12,"vi":"Giờ bạn kéo xuống dưới video, làm bài 4.3 thực hành: gõ lại Father và Son, đoán từng dòng output trước khi chạy, rồi hẵng sang 5.A nhé."}
       ]
     },
-    "pro192-5-1-abstract-interface": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-01-slide-interface-abstract-tron-06a351fd.mp4","durationSec":1553.54,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-5-1-abstract-interface": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-01-slide-interface-abstract-tron-06a351fd.mp4","durationSec":1553.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"75a5db0e726baa36","etag":"f04cfc69271d5529b1ed20985f797ac7","kichThuoc":182408663,"giay":1554,"goc":1796255743449,"tron":true,"noiDung":"a2e02d057c940d88"},
       "parts": [
         {"t":5.1,"den":91.69,"ten":"Phần 1 · Chào bạn · Chương 5 · bài 5.A phần 1"},
         {"t":91.69,"den":207.19,"ten":"Phần 1 · Slide 13: vì sao và khi nào dùng interface"},
@@ -1881,7 +1881,7 @@
         {"t":1538.17,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Greeter bằng lớp ẩn danh và bằng lambda, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-6-1-ngoai-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-01-slide-xu-ly-ngoai-le-tron-fbb536e3.mp4","durationSec":2156.1,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-6-1-ngoai-le": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-01-slide-xu-ly-ngoai-le-tron-fbb536e3.mp4","durationSec":2156.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6d54ed7ba199344","etag":"0c6c66bdcc460513d004e830a8720d3b","kichThuoc":236078797,"giay":2156,"goc":1797110741146,"tron":true,"noiDung":"d433c8b814bb0500"},
       "parts": [
         {"t":5.1,"den":96.36,"ten":"Phần 1 · Chào bạn · Chương 6, bài 6.A phần 1 · Slide 1: Exceptions"},
         {"t":96.36,"den":223.28,"ten":"Phần 1 · Slide 2: Objectives · Slide 3: ngoại lệ là một sự kiện"},
@@ -2196,7 +2196,7 @@
         {"t":2138.12,"vi":"Giờ bạn kéo xuống dưới video, gõ lại ExceptionPropagate, thử chuyển try catch sang mB rồi đoán output trước khi chạy, rồi hẵng sang phần bốn nhé."}
       ]
     },
-    "pro192-7-1-mang-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-01-slide-mang-doi-tuong-tron-2f3994f9.mp4","durationSec":2212.57,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-7-1-mang-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-01-slide-mang-doi-tuong-tron-2f3994f9.mp4","durationSec":2212.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21021de8194a431d","etag":"0f317e39e5c124b3f99bf4b862efad69","kichThuoc":235642349,"giay":2213,"goc":1797111651961,"tron":true,"noiDung":"a0e009930c6b9c89"},
       "parts": [
         {"t":5.1,"den":96.76,"ten":"Phần 1 · Chào bạn · Chương 7, bài 7.A phần 1"},
         {"t":96.76,"den":242.23,"ten":"Phần 1 · Slide 3: đề bài cửa hàng đồ cổ"},
@@ -2510,7 +2510,7 @@
         {"t":2197.08,"vi":"Giờ bạn kéo xuống dưới video, gõ lại main, chạy với dữ liệu sai của riêng bạn, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-8-1-collections": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-01-slide-collections-tron-2ef8dd6b.mp4","durationSec":1515.03,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-8-1-collections": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-01-slide-collections-tron-2ef8dd6b.mp4","durationSec":1515.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a77ecd6ad503bb8a","etag":"11ab7ae5037e2d167a79ab324e41e44f","kichThuoc":167578784,"giay":1515,"goc":1797112298554,"tron":true,"noiDung":"280a0df9c3006a56"},
       "parts": [
         {"t":5.1,"den":90.67,"ten":"Phần 1 · Chào bạn · Chương 8 · Slide 1–2: tiêu đề và mục tiêu"},
         {"t":90.67,"den":212.76,"ten":"Phần 1 · Chạy thật: cùng năm cái tên vào List, Set, Map"},
@@ -2747,7 +2747,7 @@
         {"t":1499.86,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bốn cách xoá số chẵn, nhìn từng kết quả, rồi hẵng sang bài 8.B nhé."}
       ]
     },
-    "pro192-9-1-file-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-04-slide-file-io-van-ban-tron-f1afb4ec.mp4","durationSec":3058.33,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-9-1-file-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-04-slide-file-io-van-ban-tron-f1afb4ec.mp4","durationSec":3058.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9800ab8f3420671d","etag":"bbf05916a631efcf749454536dc6eb54","kichThuoc":366314457,"giay":3058,"goc":1797114766591,"tron":true,"noiDung":"91682601ffa3bc1d"},
       "parts": [
         {"t":5.1,"den":97.22,"ten":"Phần 1 · Chào bạn · 9.B phần một · Slide 12: luồng ký tự"},
         {"t":97.22,"den":189.16,"ten":"Phần 1 · Slide 13: cây lớp Reader và Writer"},
@@ -3199,7 +3199,7 @@
         {"t":3043.33,"vi":"Giờ bạn kéo xuống dưới video, ghi và đọc lại một tệp tiếng Việt bằng UTF tám, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-banking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/10-nang-cao-java-hien-dai-thiet-ke/10-03-banking-tron-f9c55b19.mp4","durationSec":2824.92,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-banking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/10-nang-cao-java-hien-dai-thiet-ke/10-03-banking-tron-f9c55b19.mp4","durationSec":2824.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eba7387ce612c8d6","etag":"54457eb04b67ffbb1a88fe2024a8b69f","kichThuoc":270550519,"giay":2825,"goc":1797115407739,"tron":true,"noiDung":"d5964d3f9bb22e25"},
       "parts": [
         {"t":5.1,"den":95.17,"ten":"Phần 1 · Chào bạn · N2.2 Banking (1/4)"},
         {"t":95.17,"den":180.8,"ten":"Phần 1 · Ba package · Sơ đồ lớp: model"},
@@ -3637,7 +3637,7 @@
         {"t":2807.11,"vi":"Giờ bạn kéo xuống dưới video, tự làm bài tập một rồi so với lời giải, thử một bài tập mở, rồi sang Chuyên sâu một về generics và lambda nhé."}
       ]
     },
-    "pro192-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-31a009b4.mp4","durationSec":647.82,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-01-bat-dau-tai-day-31a009b4.mp4","durationSec":647.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0e1aa0248f0cca33","etag":"00ff488fab228940cf26626490ef1a5a","kichThuoc":54655342,"giay":653,"goc":1796078633000,"noiDung":"b8fea66faae5b57e"},
       "parts": [
         {"t":0,"den":99.93,"ten":"Chào bạn · PRO192 bắt đầu"},
         {"t":99.93,"den":218.41,"ten":"Chạy thật: hai cách viết · Bản đồ môn: PRO192 nằm ở đâu"},
@@ -3735,7 +3735,7 @@
         {"t":634.88,"vi":"Giờ bạn kéo xuống dưới video, chạy lại chương trình HaiCachViet trên máy của bạn, thử gán thẳng balance của An rồi đọc lỗi biên dịch, rồi hẵng sang phần hai nhé."}
       ]
     },
-    "pro192-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-04-buoi-dau-tien-92414147.mp4","durationSec":570.91,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-buoi-dau-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-04-buoi-dau-tien-92414147.mp4","durationSec":570.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cab581fa87325dce","etag":"6d188586c877cce36bcdae9218e0ce22","kichThuoc":50144925,"giay":576,"goc":1796078942833,"noiDung":"56d493790ce6064e"},
       "parts": [
         {"t":0,"den":128.95,"ten":"Chào bạn · Buổi thực hành đầu tiên"},
         {"t":128.95,"den":225.31,"ten":"Bước 2: lớp thực thể Student"},
@@ -3819,7 +3819,7 @@
         {"t":557.27,"vi":"Giờ bạn kéo xuống dưới video, tự gõ lại Student và QuanLySinhVien không nhìn, thử nhập GPA mười hai, rồi làm bài tập hai về thống kê, rồi hẵng sang Chương một nhé."}
       ]
     },
-    "pro192-cai-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-2ae10305.mp4","durationSec":601.34,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cai-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-2ae10305.mp4","durationSec":601.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"97d5e23e110ae2ed","etag":"4dfdbf3cbf9a04750ad91a48f74d4c27","kichThuoc":54440256,"giay":607,"goc":1796493791000,"noiDung":"3919a24c44dd5f42"},
       "parts": [
         {"t":0,"den":93.79,"ten":"Chào bạn · Cài môi trường"},
         {"t":93.79,"den":198.55,"ten":"Mô phỏng: vì sao hai JDK · Cài trên Windows"},
@@ -3907,7 +3907,7 @@
         {"t":590.28,"vi":"Giờ bạn kéo xuống dưới video, cài đủ hai JDK và NetBeans, chạy hai lệnh kiểm, rồi hẵng sang bài Buổi thực hành đầu tiên nhé."}
       ]
     },
-    "pro192-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca675ddf7e13560f","etag":"220a639882a9723b13523dac2209b28f","kichThuoc":60722208,"giay":714,"goc":1796078889854,"noiDung":"a61b4a8457db6037"},
       "parts": [
         {"t":0,"den":97.19,"ten":"Chào bạn · Bắt đầu tại đây 2/2"},
         {"t":97.19,"den":223.82,"ten":"Sáu mươi buổi ứng với chín chương"},
@@ -4018,7 +4018,7 @@
         {"t":698.23,"vi":"Giờ bạn kéo xuống dưới video, mở một tệp ghi chú làm sổ lỗi, ghi dòng đầu tiên, rồi hẵng sang bài Cài môi trường nhé."}
       ]
     },
-    "pro192-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-03-cs1-on-bai-tap-tron-cd3fdf57.mp4","durationSec":1041.81,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs1-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-03-cs1-on-bai-tap-tron-cd3fdf57.mp4","durationSec":1041.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"74d5c9e5d751b787","etag":"c9f8e83e8c9d5c08986b012d68d1dd19","kichThuoc":86951023,"giay":1042,"goc":1797116909997,"tron":true,"noiDung":"40e34ba242df2ade"},
       "parts": [
         {"t":5.1,"den":106.86,"ten":"Phần 1 · Chào bạn · bài tập CS.1"},
         {"t":106.86,"den":196.6,"ten":"Phần 1 · Bài 1: javap LocalDate · Bài 1: lời giải chạy thật"},
@@ -4160,7 +4160,7 @@
         {"t":1021.83,"vi":"Giờ bạn kéo xuống dưới video làm quiz của Chuyên sâu một, rồi sang Chuyên sâu hai: Stream API và Optional, nơi mọi thao tác là một trong năm functional interface vừa học."}
       ]
     },
-    "pro192-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-07-cs2-on-bai-tap-tron-860480e7.mp4","durationSec":982.21,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs2-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-07-cs2-on-bai-tap-tron-860480e7.mp4","durationSec":982.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d419cd2405d71e16","etag":"8401899d0687fd80c9db7dee2e17b78a","kichThuoc":85917021,"giay":982,"goc":1797117428781,"tron":true,"noiDung":"e6c2e8ac99bb27cb"},
       "parts": [
         {"t":5.1,"den":106.84,"ten":"Phần 1 · Chào bạn · bài tập Chuyên sâu 2 · Bài 1: đề — đoán thứ tự in"},
         {"t":106.84,"den":188.62,"ten":"Phần 1 · Bài 1: A, có hàng rào sorted"},
@@ -4309,7 +4309,7 @@
         {"t":962.41,"vi":"Giờ bạn kéo xuống dưới video làm quiz của Chuyên sâu hai, rồi sang Chuyên sâu ba: Java mười bảy tới hai mốt, với record, var và switch mới, những thứ ví dụ của deck này đã dùng."}
       ]
     },
-    "pro192-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-11-cs3-on-bai-tap-tron-68071066.mp4","durationSec":977.81,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs3-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-11-cs3-on-bai-tap-tron-68071066.mp4","durationSec":977.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b89a4239cc21da2f","etag":"96de8f925a5d4da22f06fe20819608a8","kichThuoc":80892745,"giay":978,"goc":1797118243843,"tron":true,"noiDung":"007bf0698f596109"},
       "parts": [
         {"t":5.1,"den":81.86,"ten":"Phần 1 · Chào bạn · bài tập Chuyên sâu 3"},
         {"t":81.86,"den":174.67,"ten":"Phần 1 · Bài 1: lời giải — compact constructor"},
@@ -4430,7 +4430,7 @@
         {"t":960.1,"vi":"Giờ bạn kéo xuống dưới video làm quiz của Chuyên sâu ba, rồi sang Chuyên sâu bốn: hợp đồng đối tượng và bất biến, xây ngay trên record bạn vừa học."}
       ]
     },
-    "pro192-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-14-cs4-bai-tap-tron-a97961e9.mp4","durationSec":977.05,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs4-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-14-cs4-bai-tap-tron-a97961e9.mp4","durationSec":977.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a500c5b0db0e158b","etag":"c59f987c481639b15abea51b1e1a0b16","kichThuoc":85999042,"giay":977,"goc":1797119119951,"tron":true,"noiDung":"d09f67dc771a935d"},
       "parts": [
         {"t":5.1,"den":125.92,"ten":"Phần 1 · Chào bạn · bài tập Chuyên sâu 4"},
         {"t":125.92,"den":207.01,"ten":"Phần 1 · Bài 1: chuẩn hoá một lần, một trường, một dạng"},
@@ -4560,7 +4560,7 @@
         {"t":957.04,"vi":"Giờ bạn kéo xuống dưới video, làm lại sáu bài trong bài web, rồi sang Chuyên sâu năm: bên trong JVM, nơi bạn nhìn Integer cache và String pool từ phía bộ nhớ nhé."}
       ]
     },
-    "pro192-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-16-cs5-bai-tap-tron-44f2c8cc.mp4","durationSec":798.89,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs5-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-16-cs5-bai-tap-tron-44f2c8cc.mp4","durationSec":798.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"59bcf01121a654e2","etag":"03dde430f111a1391181e538790c8155","kichThuoc":64813519,"giay":799,"goc":1797119758092,"tron":true,"noiDung":"79aa89ebb9538b77"},
       "parts": [
         {"t":5.1,"den":119.96,"ten":"Phần 1 · Chào bạn · bài tập Chuyên sâu 5"},
         {"t":119.96,"den":202.41,"ten":"Phần 1 · 🧪 Bài 2: đoán thứ tự khởi tạo"},
@@ -4671,7 +4671,7 @@
         {"t":782.43,"vi":"Giờ bạn kéo xuống dưới video, làm lại sáu bài trong bài web, rồi sang Chuyên sâu sáu: thiết kế hướng đối tượng và bốn mươi câu phỏng vấn nhé."}
       ]
     },
-    "pro192-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-17-cs6-bai-tap-tron-04513d0d.mp4","durationSec":1033.13,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs6-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-17-cs6-bai-tap-tron-04513d0d.mp4","durationSec":1033.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"33a83fd22f10f9b1","etag":"bb7de296afc2e7f12ca3eb90c22d7af8","kichThuoc":94859130,"giay":1033,"goc":1797120070801,"tron":true,"noiDung":"acf549910bf1f2da"},
       "parts": [
         {"t":5.1,"den":114.08,"ten":"Phần 1 · Chào bạn · bài tập Chuyên sâu 6"},
         {"t":114.08,"den":200.51,"ten":"Phần 1 · Bài 1: lớp bọc đúng trên cả hai"},
@@ -4803,7 +4803,7 @@
         {"t":1021.03,"vi":"Thế là xong trọn Chuyên sâu sáu; hẹn bạn ở phần luyện đề PE nhé."}
       ]
     },
-    "pro192-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-27-cs7-on-bai-tap-9e018d4e.mp4","durationSec":531.59,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs7-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-27-cs7-on-bai-tap-9e018d4e.mp4","durationSec":531.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a41bec15f92920be","etag":"c79bb3fa2c5884b624b8d1d6903ee147","kichThuoc":45831416,"giay":537,"goc":1796093363339,"noiDung":"6f0f366ed7e2dee7"},
       "parts": [
         {"t":0,"den":98.67,"ten":"Chào bạn · bài tập CS.7 · Bài 1: tách báo cáo quá hạn"},
         {"t":98.67,"den":215.63,"ten":"Bài 2: sổ chính sách phí · Bài 3: lỗi Liskov của JDK"},
@@ -4890,7 +4890,7 @@
         {"t":519.74,"vi":"Giờ bạn kéo xuống dưới video, làm quiz CS.7, rồi sang Chuyên sâu tám: đa luồng, nơi singleton lười của chúng ta được sửa cho an toàn nhé."}
       ]
     },
-    "pro192-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-31-cs8-on-bai-tap-113aef05.mp4","durationSec":450.86,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-cs8-on": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-31-cs8-on-bai-tap-113aef05.mp4","durationSec":450.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ec245f7f50ea9f9","etag":"754d0f88030e48e8589dcd4b8ee77f7e","kichThuoc":35219344,"giay":456,"goc":1796091686344,"noiDung":"25900d1a30790cbe"},
       "parts": [
         {"t":0,"den":104.66,"ten":"Chào bạn · bài tập CS.8 · Bài 1: hai quầy thu tiền phạt"},
         {"t":104.66,"den":213.58,"ten":"Bài 2: chuyển tiền khoá chết"},
@@ -4960,7 +4960,7 @@
         {"t":443.72,"vi":"Vậy là xong phần Chuyên sâu; tiếp theo là dự án cuối khoá CT Library nhé."}
       ]
     },
-    "pro192-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-dieu-kien-qua-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca675ddf7e13560f","etag":"220a639882a9723b13523dac2209b28f","kichThuoc":60722208,"giay":714,"goc":1796078889854,"noiDung":"a61b4a8457db6037"},
       "parts": [
         {"t":0,"den":97.19,"ten":"Chào bạn · Bắt đầu tại đây 2/2"},
         {"t":97.19,"den":223.82,"ten":"Sáu mươi buổi ứng với chín chương"},
@@ -5071,7 +5071,7 @@
         {"t":698.23,"vi":"Giờ bạn kéo xuống dưới video, mở một tệp ghi chú làm sổ lỗi, ghi dòng đầu tiên, rồi hẵng sang bài Cài môi trường nhé."}
       ]
     },
-    "pro192-du-an-ct-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/12-du-an-cuoi-khoa-ct-library/12-01-du-an-ct-library-tron-f5b5db77.mp4","durationSec":2283.05,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-du-an-ct-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/12-du-an-cuoi-khoa-ct-library/12-01-du-an-ct-library-tron-f5b5db77.mp4","durationSec":2283.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb060d63b24841cb","etag":"1abf3dd6cce9d5eb6ec27ec32721d3b4","kichThuoc":272168120,"giay":2283,"goc":1797122022517,"tron":true,"noiDung":"7e784ebbd025d9ee"},
       "parts": [
         {"t":5.1,"den":109.21,"ten":"Phần 1 · Chào bạn · Dự án cuối khoá · CT Library 1.0 là gì"},
         {"t":109.21,"den":222.69,"ten":"Phần 1 · User story: ai cần gì · Quy tắc nghiệp vụ: mỗi luật một chỗ"},
@@ -5419,7 +5419,7 @@
         {"t":2265.82,"vi":"Giờ bạn vào Phòng thi làm PRO192-DA1 và đề trắc nghiệm năm mươi câu DA-FE1. Bài kế tiếp là luyện đề PE thật, dạng một."}
       ]
     },
-    "pro192-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca675ddf7e13560f","etag":"220a639882a9723b13523dac2209b28f","kichThuoc":60722208,"giay":714,"goc":1796078889854,"noiDung":"a61b4a8457db6037"},
       "parts": [
         {"t":0,"den":97.19,"ten":"Chào bạn · Bắt đầu tại đây 2/2"},
         {"t":97.19,"den":223.82,"ten":"Sáu mươi buổi ứng với chín chương"},
@@ -5530,7 +5530,7 @@
         {"t":698.23,"vi":"Giờ bạn kéo xuống dưới video, mở một tệp ghi chú làm sổ lỗi, ghi dòng đầu tiên, rồi hẵng sang bài Cài môi trường nhé."}
       ]
     },
-    "pro192-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-hoc-the-nao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca675ddf7e13560f","etag":"220a639882a9723b13523dac2209b28f","kichThuoc":60722208,"giay":714,"goc":1796078889854,"noiDung":"a61b4a8457db6037"},
       "parts": [
         {"t":0,"den":97.19,"ten":"Chào bạn · Bắt đầu tại đây 2/2"},
         {"t":97.19,"den":223.82,"ten":"Sáu mươi buổi ứng với chín chương"},
@@ -5641,7 +5641,7 @@
         {"t":698.23,"vi":"Giờ bạn kéo xuống dưới video, mở một tệp ghi chú làm sổ lỗi, ghi dòng đầu tiên, rồi hẵng sang bài Cài môi trường nhé."}
       ]
     },
-    "pro192-lab-1-danh-muc-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-51-lab-1-danh-muc-sach-tron-04d294a0.mp4","durationSec":1277.29,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-1-danh-muc-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-51-lab-1-danh-muc-sach-tron-04d294a0.mp4","durationSec":1277.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1ebd2a3dac769778","etag":"25b0295ffd92ebd4f71bbfcf2fe9f3ec","kichThuoc":174962175,"giay":1277,"goc":1797107328250,"tron":true,"noiDung":"8ccade66b9b023d8"},
       "parts": [
         {"t":5.1,"den":96.17,"ten":"Phần 1 · Chào bạn · Lab 1 · Bìa: Lab 1 trong chín lab"},
         {"t":96.17,"den":192.41,"ten":"Phần 1 · Chương trình bạn sẽ hoàn thành"},
@@ -5838,7 +5838,7 @@
         {"t":1259.28,"vi":"Giờ bạn kéo xuống dưới video, làm xong năm TODO, chạy check.sh tới khi PASS, chạy lint tới khi sạch, commit, rồi hẵng sang Chương 2 nhé."}
       ]
     },
-    "pro192-lab-2-sach-va-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-51-lab-2-sach-va-thanh-vien-tron-7df349cc.mp4","durationSec":1236.42,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-2-sach-va-thanh-vien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-51-lab-2-sach-va-thanh-vien-tron-7df349cc.mp4","durationSec":1236.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e30b157e78178318","etag":"23b54f57999173287a952452bc8afb49","kichThuoc":164035253,"giay":1236,"goc":1797108203656,"tron":true,"noiDung":"6b33f067ae2a41d8"},
       "parts": [
         {"t":5.1,"den":92.65,"ten":"Phần 1 · Chào bạn · Lab 2 · Bìa: lớp Book và Member thật"},
         {"t":92.65,"den":171.01,"ten":"Phần 1 · Sáu mục menu, và cột mã trong bảng"},
@@ -6034,7 +6034,7 @@
         {"t":1221.36,"vi":"Giờ bạn kéo xuống dưới video, làm hết bảy TODO cho tới khi check xanh, rồi thử thêm trường nhà xuất bản nhé."}
       ]
     },
-    "pro192-lab-3-dong-goi-va-luat-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-51-lab-3-dong-goi-va-luat-du-lieu-tron-2d6e15ad.mp4","durationSec":1258.01,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-3-dong-goi-va-luat-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-51-lab-3-dong-goi-va-luat-du-lieu-tron-2d6e15ad.mp4","durationSec":1258.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"57ec264d7ea13f6e","etag":"dd8e5bd15312cc7708f5712364764287","kichThuoc":165325059,"giay":1258,"goc":1797108875407,"tron":true,"noiDung":"09267cd4c45401b4"},
       "parts": [
         {"t":5.1,"den":97.07,"ten":"Phần 1 · Chào bạn · Lab 3 · Bìa: đóng gói và luật dữ liệu"},
         {"t":97.07,"den":185.06,"ten":"Phần 1 · Mười giá trị sai, mười câu báo — ai kiểm cái gì"},
@@ -6224,7 +6224,7 @@
         {"t":1239.84,"vi":"Giờ bạn kéo xuống dưới video, sửa sáu dòng lint, làm xong TODO 3.1 tới 3.5 cho tới khi check xanh, rồi tự trả lời ba câu vấn đáp thành tiếng nhé."}
       ]
     },
-    "pro192-lab-4-ke-thua-va-da-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-51-lab-4-ke-thua-va-da-hinh-tron-917228bd.mp4","durationSec":1162.2,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-4-ke-thua-va-da-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-51-lab-4-ke-thua-va-da-hinh-tron-917228bd.mp4","durationSec":1162.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"18f041b5d09e011b","etag":"9b6a024ab383b533272fd60ed937c814","kichThuoc":164376451,"giay":1162,"goc":1797110087104,"tron":true,"noiDung":"7caa556beb8b11be"},
       "parts": [
         {"t":5.1,"den":99.24,"ten":"Phần 1 · Chào bạn · Lab 4 · Bìa: kế thừa và đa hình"},
         {"t":99.24,"den":181.14,"ten":"Phần 1 · Bước 0: chạy starter, đọc triệu chứng"},
@@ -6393,7 +6393,7 @@
         {"t":1143.68,"vi":"Giờ bạn kéo xuống dưới video, làm nốt TODO 4.4 và 4.5, chạy check tới một trăm chín mươi chín trên một trăm chín mươi chín, rồi hẵng sang bài 5.A nhé."}
       ]
     },
-    "pro192-lab-5-truu-tuong-va-interface": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-51-lab-5-truu-tuong-va-interface-tron-b9b6e32d.mp4","durationSec":1127.19,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-5-truu-tuong-va-interface": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-51-lab-5-truu-tuong-va-interface-tron-b9b6e32d.mp4","durationSec":1127.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ab1abe61518fdec4","etag":"9122292ed6dd9c21ec57e1e100bdb4fb","kichThuoc":162354646,"giay":1127,"goc":1797110656622,"tron":true,"noiDung":"72d96e25cff5e5c4"},
       "parts": [
         {"t":5.1,"den":96.84,"ten":"Phần 1 · Chào bạn · Lab 5 · Bìa: lớp trừu tượng và interface"},
         {"t":96.84,"den":174.88,"ten":"Phần 1 · Cái sai của lớp cha Lab 4 · TODO 5.1: LibraryItem trừu tượng"},
@@ -6565,7 +6565,7 @@
         {"t":1108.93,"vi":"Giờ bạn kéo xuống dưới video, làm TODO 5.4 và 5.5, chạy check tới một trăm sáu mươi ba trên một trăm sáu mươi ba, rồi hẵng sang bài 6.A nhé."}
       ]
     },
-    "pro192-lab-6-ngoai-le-muon-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-51-lab-6-ngoai-le-muon-tra-tron-4eb41285.mp4","durationSec":1185.13,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-6-ngoai-le-muon-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-51-lab-6-ngoai-le-muon-tra-tron-4eb41285.mp4","durationSec":1185.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1d6bc15689ad87f0","etag":"99f92e03cb88664a4d403da1e7b63bc6","kichThuoc":180942097,"giay":1185,"goc":1797111572203,"tron":true,"noiDung":"e4229e6d050ea7b4"},
       "parts": [
         {"t":5.1,"den":94.92,"ten":"Phần 1 · Chào bạn · Lab 6 · Bìa: ngoại lệ, mượn, trả"},
         {"t":94.92,"den":175.84,"ten":"Phần 1 · Chạy thử starter: đỏ ở đâu · Cái sai của ngoại lệ Lab 5"},
@@ -6750,7 +6750,7 @@
         {"t":1167.29,"vi":"Giờ bạn kéo xuống dưới video, làm nốt TODO 6.4 và 6.5, chạy bộ chấm tới hai trăm ba mươi ba trên hai trăm ba mươi ba, rồi sang Chương 7 nhé."}
       ]
     },
-    "pro192-lab-7-danh-sach-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-51-lab-7-danh-sach-doi-tuong-tron-5242fa1a.mp4","durationSec":1124.31,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-7-danh-sach-doi-tuong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-51-lab-7-danh-sach-doi-tuong-tron-5242fa1a.mp4","durationSec":1124.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f090f724000e10ef","etag":"2a8ed452e556c62d341ce60d49c098bd","kichThuoc":165454358,"giay":1124,"goc":1797111972878,"tron":true,"noiDung":"0efe6ce9db435496"},
       "parts": [
         {"t":5.1,"den":97.49,"ten":"Phần 1 · Chào bạn · Lab 7 · Bìa: một danh sách đối tượng"},
         {"t":97.49,"den":208.7,"ten":"Phần 1 · Danh sách giữ tham chiếu, không giữ đối tượng"},
@@ -6932,7 +6932,7 @@
         {"t":1108.77,"vi":"Giờ bạn kéo xuống dưới video, làm TODO 7.5, chạy bộ chấm tới hai trăm chín mươi bảy dòng, rồi sang Chương 8 nhé."}
       ]
     },
-    "pro192-lab-8-collections": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-51-lab-8-collections-tron-0a6620aa.mp4","durationSec":1211.01,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-8-collections": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-51-lab-8-collections-tron-0a6620aa.mp4","durationSec":1211.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d6765a6067a62d8b","etag":"890ae99c7cb197ab94a1a26d0b61325f","kichThuoc":172395314,"giay":1211,"goc":1797112932886,"tron":true,"noiDung":"0a0bd0caf9b373ea"},
       "parts": [
         {"t":5.1,"den":97.74,"ten":"Phần 1 · Chào bạn · Lab 8 · Bìa: Collections thật sự"},
         {"t":97.74,"den":198.09,"ten":"Phần 1 · Một câu hỏi, một collection"},
@@ -7111,7 +7111,7 @@
         {"t":1194.16,"vi":"Giờ bạn kéo xuống dưới video, làm nốt TODO 8.2 tới 8.5, chạy bộ chấm tới năm trăm tám mươi tám dòng, rồi sang Chương 9 nhé."}
       ]
     },
-    "pro192-lab-9-luu-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-51-lab-9-luu-tep-tron-c5cffc4a.mp4","durationSec":1129.45,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab-9-luu-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-51-lab-9-luu-tep-tron-c5cffc4a.mp4","durationSec":1129.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2df88ea4aefa4caa","etag":"e460cb1103b8ece3cbd3d636c0549bb5","kichThuoc":165616600,"giay":1129,"goc":1797115393259,"tron":true,"noiDung":"c3f77dd0b3416e5c"},
       "parts": [
         {"t":5.1,"den":96.35,"ten":"Phần 1 · Chào bạn · Lab 9 · Bìa: lưu dữ liệu ra tệp"},
         {"t":96.35,"den":195.93,"ten":"Phần 1 · Đường nối của Lab 5 trả công: một dòng"},
@@ -7282,7 +7282,7 @@
         {"t":1110.88,"vi":"Giờ bạn kéo xuống dưới video, làm TODO 9.3 tới 9.5, chạy bộ chấm hai lần chạy tới hai trăm sáu mươi dòng, rồi sang phần LAB211 thực chiến nhé."}
       ]
     },
-    "pro192-lab211-cach-qua-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-01-cach-qua-review-tron-991509ec.mp4","durationSec":1093.87,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-cach-qua-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-01-cach-qua-review-tron-991509ec.mp4","durationSec":1093.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"78ce5f65d76ab243","etag":"6097fcceff069a895ef74ef291609db3","kichThuoc":154015895,"giay":1094,"goc":1797113570080,"tron":true,"noiDung":"b533feed005f7f5e"},
       "parts": [
         {"t":5.1,"den":116.54,"ten":"Phần 1 · Chào bạn · LAB211 thực chiến · Bìa: cách qua review"},
         {"t":116.54,"den":201.58,"ten":"Phần 1 · Năm cửa, theo đúng thứ tự"},
@@ -7447,7 +7447,7 @@
         {"t":1077.74,"vi":"Giờ bạn kéo xuống dưới video, chạy lint lên bộ khung bạn vừa gõ, sửa tới khi sạch, rồi sang P0011 nhé."}
       ]
     },
-    "pro192-lab211-p0011-change-base-number": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-02-p0011-change-base-number-tron-ab646338.mp4","durationSec":978.16,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-p0011-change-base-number": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-02-p0011-change-base-number-tron-ab646338.mp4","durationSec":978.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"18317db82857cc68","etag":"1f9e5b37d87175ad6cafba6acf02c0bd","kichThuoc":137133259,"giay":978,"goc":1797113580778,"tron":true,"noiDung":"d9615138c1671c3a"},
       "parts": [
         {"t":5.1,"den":92.84,"ten":"Phần 1 · Chào bạn · P0011 · Bìa: đổi hệ cơ số"},
         {"t":92.84,"den":181.1,"ten":"Phần 1 · Mọi đường đi qua thập phân"},
@@ -7593,7 +7593,7 @@
         {"t":959.47,"vi":"Giờ bạn kéo xuống dưới video, tải dự án P0011, gõ lại hai thuật toán, chạy bộ phím test và lint, rồi sang P0021 nhé."}
       ]
     },
-    "pro192-lab211-p0021-student-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-03-p0021-student-management-tron-00de6674.mp4","durationSec":1047.81,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-p0021-student-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-03-p0021-student-management-tron-00de6674.mp4","durationSec":1047.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"39134a5e26c7e505","etag":"dfc0cc09b9adb710509bcf216ec74bb5","kichThuoc":145169754,"giay":1048,"goc":1796256178288,"tron":true,"noiDung":"296ae0fe5c33e34f"},
       "parts": [
         {"t":5.1,"den":99.09,"ten":"Phần 1 · Chào bạn · P0021 · Bìa: quản lý sinh viên"},
         {"t":99.09,"den":193.14,"ten":"Phần 1 · Đề bắt theo đúng chữ"},
@@ -7750,7 +7750,7 @@
         {"t":1030.13,"vi":"Giờ bạn kéo xuống dưới video, gõ lại service và view của P0021, chạy năm mươi tư phím test, rồi sang P0056 nhé."}
       ]
     },
-    "pro192-lab211-p0056-worker-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-04-p0056-worker-management-tron-345afe9d.mp4","durationSec":991.23,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-p0056-worker-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-04-p0056-worker-management-tron-345afe9d.mp4","durationSec":991.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"74ca37e9e44f3d75","etag":"ddda05d48a4cbcc6dc791df4d9e38c69","kichThuoc":141627859,"giay":991,"goc":1797113668959,"tron":true,"noiDung":"7ef8950cd1e67e42"},
       "parts": [
         {"t":5.1,"den":98.04,"ten":"Phần 1 · Chào bạn · P0056 · Bìa: quản lý công nhân"},
         {"t":98.04,"den":173.87,"ten":"Phần 1 · Ví dụ của đề, tính tay"},
@@ -7893,7 +7893,7 @@
         {"t":972.11,"vi":"Giờ bạn kéo xuống dưới video, tải dự án P0056, gõ lại service và Main, chạy bộ phím test, so màn hình mong đợi, rồi chạy lint nhé."}
       ]
     },
-    "pro192-lab211-p0070-ebank-login": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-05-p0070-ebank-login-tron-b400372c.mp4","durationSec":956.12,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-p0070-ebank-login": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-05-p0070-ebank-login-tron-b400372c.mp4","durationSec":956.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d11a40c14a2c671","etag":"6ce45df009c65b41405e5c61218f27e1","kichThuoc":134372116,"giay":956,"goc":1797114227465,"tron":true,"noiDung":"0b9fe40b8a87434a"},
       "parts": [
         {"t":5.1,"den":104.16,"ten":"Phần 1 · Chào bạn · P0070 · Bìa: đăng nhập Ebank"},
         {"t":104.16,"den":185.62,"ten":"Phần 1 · Hai ngôn ngữ, không một chữ if · Regex, chạy tay"},
@@ -8036,7 +8036,7 @@
         {"t":937.05,"vi":"Giờ bạn kéo xuống dưới video, tải dự án P0070, gõ lại Main và Validation, chạy bộ phím test, so màn hình mong đợi, rồi chạy lint nhé."}
       ]
     },
-    "pro192-lab211-p0071-task-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-06-p0071-task-management-tron-3ac46275.mp4","durationSec":811.01,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-p0071-task-management": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-06-p0071-task-management-tron-3ac46275.mp4","durationSec":811.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8b6a29c43e4e9570","etag":"bbd3e7a01bdbfe2b9b284918996dcc99","kichThuoc":122937481,"giay":811,"goc":1796569117234,"tron":true,"noiDung":"a5e4ccb9d6ad5cbe"},
       "parts": [
         {"t":5.1,"den":95.5,"ten":"Phần 1 · Chào bạn · P0071 · Bìa: quản lý task"},
         {"t":95.5,"den":198.09,"ten":"Phần 1 · Giờ kế hoạch, chạy tay · Thầy nói gì khi review"},
@@ -8161,7 +8161,7 @@
         {"t":793.69,"vi":"Giờ bạn kéo xuống dưới video, tải dự án P0071, gõ lại kho và Validation, chạy check, rồi chạy lint nhé."}
       ]
     },
-    "pro192-lab211-p0073-handy-expense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-07-p0073-handy-expense-tron-02c3f324.mp4","durationSec":873.37,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-lab211-p0073-handy-expense": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-lab211-thuc-chien/l211-07-p0073-handy-expense-tron-02c3f324.mp4","durationSec":873.37,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3f6d27895cfc88f","etag":"89863e745e3c7c7921b287053619069d","kichThuoc":126549942,"giay":873,"goc":1797114288045,"tron":true,"noiDung":"fc60c7e0668a92be"},
       "parts": [
         {"t":5.1,"den":107.1,"ten":"Phần 1 · Chào bạn · P0073 · Bìa: quản lý chi tiêu"},
         {"t":107.1,"den":197.32,"ten":"Phần 1 · ID lớn nhất cộng một, chạy tay · Ai đụng tệp"},
@@ -8284,7 +8284,7 @@
         {"t":855.73,"vi":"Giờ bạn kéo xuống dưới video, tải dự án P0073, gõ lại service và kho, chạy check hai lần chạy, rồi chạy lint nhé."}
       ]
     },
-    "pro192-luyen-pe-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-03-luyen-pe-1-tron-02a5fffd.mp4","durationSec":1963.67,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-luyen-pe-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-03-luyen-pe-1-tron-02a5fffd.mp4","durationSec":1963.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8f89b763c4c80c7e","etag":"83d56c3d379557b072f94ca4ea4dc311","kichThuoc":157252619,"giay":1964,"goc":1797122069839,"tron":true,"noiDung":"3b5ec59b2e9dede1"},
       "parts": [
         {"t":5.1,"den":103.56,"ten":"Phần 1 · Chào bạn · Luyện PE bài 1 · PE là gì · 19 đề, 4 dạng"},
         {"t":103.56,"den":264.64,"ten":"Phần 1 · Bản đồ: 11 đề × 4 dạng"},
@@ -8583,7 +8583,7 @@
         {"t":1946.17,"vi":"Giờ bạn kéo xuống dưới video, gõ lại LoiMatDiemQ1, đoán từng dòng trước khi chạy, rồi hẵng sang Luyện PE hai: lớp cha và lớp con Spec nhé."}
       ]
     },
-    "pro192-luyen-pe-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-04-luyen-pe-2-tron-b8a46920.mp4","durationSec":1586.92,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-luyen-pe-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-04-luyen-pe-2-tron-b8a46920.mp4","durationSec":1586.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"171aa3fb408f5408","etag":"6a360b6ca70d3bae56de0ad80bad4cb1","kichThuoc":119152257,"giay":1587,"goc":1797122143308,"tron":true,"noiDung":"b10a50e661e1764a"},
       "parts": [
         {"t":5.1,"den":109.88,"ten":"Phần 1 · Chào bạn · Luyện PE bài 2 · Câu 2 kiểm đúng kỹ năng Chương 4"},
         {"t":109.88,"den":238.35,"ten":"Phần 1 · setData và getValue của từng đề"},
@@ -8831,7 +8831,7 @@
         {"t":1568.17,"vi":"Giờ bạn kéo xuống dưới video, gõ lại LoiMatDiemQ2, đoán từng dòng trước khi chạy, rồi hẵng sang Luyện PE ba: f một, f hai, f ba trên danh sách nhé."}
       ]
     },
-    "pro192-luyen-pe-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-05-luyen-pe-3-tron-d664d799.mp4","durationSec":1879.72,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-luyen-pe-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-05-luyen-pe-3-tron-d664d799.mp4","durationSec":1879.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21b945e070f15f4e","etag":"6ebf71a4c986519312b5c13c2cc4df1f","kichThuoc":140068363,"giay":1880,"goc":1797122859848,"tron":true,"noiDung":"ef0a576da9d73a32"},
       "parts": [
         {"t":5.1,"den":122.34,"ten":"Phần 1 · Chào bạn · Luyện PE bài 3 · Ba thuật toán nhỏ, hai bộ áo"},
         {"t":122.34,"den":229.76,"ten":"Phần 1 · Bộ áo XxxList · rubric · Main câu 3 làm gì"},
@@ -9125,7 +9125,7 @@
         {"t":1863.26,"vi":"Giờ bạn kéo xuống dưới video, làm một câu ba trong Phòng thi có bấm giờ hai mươi lăm phút, rồi hẵng sang Luyện PE bốn: xử lý chuỗi nhé."}
       ]
     },
-    "pro192-luyen-pe-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-06-luyen-pe-4-tron-cbeae726.mp4","durationSec":1950.89,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-luyen-pe-4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/13-on-thi-luyen-pe/13-06-luyen-pe-4-tron-cbeae726.mp4","durationSec":1950.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6625cd2a5e05674c","etag":"037ed32a94f5905c8e0ca90f646b64bc","kichThuoc":141428914,"giay":1951,"goc":1797122970999,"tron":true,"noiDung":"94492caf66ca4d1f"},
       "parts": [
         {"t":5.1,"den":99.36,"ten":"Phần 1 · Chào bạn · Luyện PE bài 4 · Mọi câu 4 của các đề thật"},
         {"t":99.36,"den":215.01,"ten":"Phần 1 · Main và rubric câu 4 · Hộp đồ nghề String"},
@@ -9432,7 +9432,7 @@
         {"t":1933.64,"vi":"Giờ bạn quay lại kế hoạch tám mươi lăm phút ở Luyện PE một, kéo xuống dưới video và làm một đề trọn trong Phòng thi có bấm giờ nhé. Chúc bạn thi tốt."}
       ]
     },
-    "pro192-n1-1-modern-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/10-nang-cao-java-hien-dai-thiet-ke/10-01-n1-1-modern-java-7c3b6055.mp4","durationSec":656.25,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-n1-1-modern-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/10-nang-cao-java-hien-dai-thiet-ke/10-01-n1-1-modern-java-7c3b6055.mp4","durationSec":656.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd9c395637bb37c0","etag":"2e0fb0084b75502a85025e8b7e006f76","kichThuoc":53127629,"giay":662,"goc":1796096146763,"noiDung":"c9ee05b4168e278f"},
       "parts": [
         {"t":0,"den":82.25,"ten":"Chào bạn · Nâng cao 1 · Vì sao nên học"},
         {"t":82.25,"den":175.49,"ten":"Trước generics: Box giữ Object"},
@@ -9541,7 +9541,7 @@
         {"t":641.88,"vi":"Giờ bạn kéo xuống dưới video, thử đổi điều kiện filter, rồi viết lại bằng vòng for để so hai cách. Xong, mình sang thiết kế hướng đối tượng tốt: SOLID nhé."}
       ]
     },
-    "pro192-n2-1-solid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/10-nang-cao-java-hien-dai-thiet-ke/10-02-n2-1-solid-0c425968.mp4","durationSec":622.11,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-n2-1-solid": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/10-nang-cao-java-hien-dai-thiet-ke/10-02-n2-1-solid-0c425968.mp4","durationSec":622.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e04c84624ff7ed50","etag":"715fc5ad69bdcd8090998fda583d557b","kichThuoc":54084629,"giay":627,"goc":1796162094761,"noiDung":"937409ebd5bf3c43"},
       "parts": [
         {"t":0,"den":92.37,"ten":"Chào bạn · Nâng cao 2 · Vượt ra ngoài \"nó chạy\""},
         {"t":92.37,"den":201.88,"ten":"S — trách nhiệm đơn · Chạy thật: tách lớp, output y nguyên"},
@@ -9635,7 +9635,7 @@
         {"t":610.58,"vi":"Giờ bạn kéo xuống dưới video, lấy một lớp bạn từng viết ở lab, thử hỏi nó có mấy lý do để đổi, rồi sang bài Banking nhé."}
       ]
     },
-    "pro192-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-10-thuc-hanh-tron-c5961fd0.mp4","durationSec":1236.08,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-10-thuc-hanh-tron-c5961fd0.mp4","durationSec":1236.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e52aea130269f1b3","etag":"7c041821740b9ae585d0c1a5892fe4fb","kichThuoc":108993036,"giay":1236,"goc":1797107255625,"tron":true,"noiDung":"1e0c474bca6f09aa"},
       "parts": [
         {"t":5.1,"den":84.55,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1 · Bảy bài và cách luyện"},
         {"t":84.55,"den":185.02,"ten":"Phần 1 · Bài 1: đề — IString và MyString"},
@@ -9806,7 +9806,7 @@
         {"t":1218.57,"vi":"Giờ bạn kéo xuống dưới video, làm đủ bốn bài này, rồi mở Phòng thi PRO192 và làm câu bốn của PE một, rồi hẵng sang Chương hai nhé."}
       ]
     },
-    "pro192-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-05-thuc-hanh-tron-2201e4a9.mp4","durationSec":1914.01,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-05-thuc-hanh-tron-2201e4a9.mp4","durationSec":1914.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0bc7b50a41d03a76","etag":"9c512b285f44a530b9fe34c3a0aa0c93","kichThuoc":172604436,"giay":1914,"goc":1797107987467,"tron":true,"noiDung":"ba744113efa0832f"},
       "parts": [
         {"t":5.1,"den":84.15,"ten":"Phần 1 · Chào bạn · PRO192 Chương 2 · Bảy bài và cách luyện"},
         {"t":84.15,"den":179.41,"ten":"Phần 1 · Bài 1: đề — lớp Laptop theo sơ đồ"},
@@ -10074,7 +10074,7 @@
         {"t":1896.21,"vi":"Giờ bạn kéo xuống dưới video, tự viết lại bài bảy và chạy với đúng dữ liệu nhập sai vừa rồi, làm quiz Chương hai, rồi hẵng sang Lab hai CT Library nhé."}
       ]
     },
-    "pro192-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-03-thuc-hanh-tron-53b755f8.mp4","durationSec":1338.41,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-03-thuc-hanh-tron-53b755f8.mp4","durationSec":1338.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fef24eed05b2ebb8","etag":"54fc6ea17c491a845a4caaa1e90d1960","kichThuoc":118867501,"giay":1338,"goc":1797108842595,"tron":true,"noiDung":"8e678e54e9e4ca90"},
       "parts": [
         {"t":5.1,"den":118.22,"ten":"Phần 1 · Chào bạn · PRO192 Chương 3 · Sáu bài của Chương 3"},
         {"t":118.22,"den":208.38,"ten":"Phần 1 · Bài 1: dừng video lại và tự làm · Bài 1: lời giải chạy thật"},
@@ -10254,7 +10254,7 @@
         {"t":1317.92,"vi":"Giờ bạn kéo xuống dưới video, viết CourseLeaky rồi tự chứng minh cửa sau trước khi sửa, tự thiết kế ParkingLot trước khi xem lời giải, làm quiz Chương ba, rồi hẵng sang Lab ba CT Library nhé."}
       ]
     },
-    "pro192-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-05-thuc-hanh-tron-e2dacdd3.mp4","durationSec":2296.77,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-05-thuc-hanh-tron-e2dacdd3.mp4","durationSec":2296.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4864fb9fef1a8125","etag":"279ed9110780ea553a77d255562e6966","kichThuoc":203714024,"giay":2297,"goc":1797109497534,"tron":true,"noiDung":"1057901275dcfcfa"},
       "parts": [
         {"t":5.1,"den":132.26,"ten":"Phần 1 · Chào bạn · Thực hành Chương 4 · Bảy bài của Chương 4"},
         {"t":132.26,"den":245.2,"ten":"Phần 1 · Bài 1: dừng video lại và tự làm"},
@@ -10586,7 +10586,7 @@
         {"t":2279.99,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương bốn, gõ lại VipTicket và thiết kế xe điện, rồi hẵng sang Lab bốn CT Library nhé."}
       ]
     },
-    "pro192-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-03-thuc-hanh-tron-3d4b3992.mp4","durationSec":2353.9,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-03-thuc-hanh-tron-3d4b3992.mp4","durationSec":2353.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"79362df57fc32b91","etag":"e959607ca51fff50130a39bc903f109d","kichThuoc":214542048,"giay":2354,"goc":1797110576634,"tron":true,"noiDung":"da7e30925802cf80"},
       "parts": [
         {"t":5.1,"den":121.36,"ten":"Phần 1 · Chào bạn · Thực hành Chương 5 · Bảy bài của Chương 5"},
         {"t":121.36,"den":199.01,"ten":"Phần 1 · Bài 1: Q1 đọc T lệnh"},
@@ -10919,7 +10919,7 @@
         {"t":2336.39,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương năm, làm lại đề mười điểm ở tập một có bấm giờ, rồi hẵng sang Lab năm CT Library nhé."}
       ]
     },
-    "pro192-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-03-thuc-hanh-tron-7be2bf7b.mp4","durationSec":2208.17,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch6": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-03-thuc-hanh-tron-7be2bf7b.mp4","durationSec":2208.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"39629ee4321d316e","etag":"9dfad59390fe744c89e0d4ff038c702e","kichThuoc":204796398,"giay":2208,"goc":1797111305979,"tron":true,"noiDung":"87672ad8ec252d1f"},
       "parts": [
         {"t":5.1,"den":126.81,"ten":"Phần 1 · Chào bạn · Thực hành Chương 6 · Sáu bài của Chương 6"},
         {"t":126.81,"den":232.49,"ten":"Phần 1 · Bài 1: luật kiểm và các lệnh"},
@@ -11252,7 +11252,7 @@
         {"t":2191.08,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương sáu, gõ lại project Banking và chạy với sáu dòng dữ liệu, rồi hẵng sang Lab sáu nhé."}
       ]
     },
-    "pro192-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-03-thuc-hanh-tron-820607f9.mp4","durationSec":1996.52,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch7": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-03-thuc-hanh-tron-820607f9.mp4","durationSec":1996.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"379ce7da223d43b7","etag":"caab6cf6ca2e306ac8c9dd76307d8f8c","kichThuoc":178964110,"giay":1997,"goc":1797111962258,"tron":true,"noiDung":"ec30a938ab01f623"},
       "parts": [
         {"t":5.1,"den":115.49,"ten":"Phần 1 · Chào bạn · Thực hành Chương 7 · Sáu bài của Chương 7"},
         {"t":115.49,"den":194.14,"ten":"Phần 1 · Bài 1: lời giải — indexOf, add, insertAt"},
@@ -11557,7 +11557,7 @@
         {"t":1980.07,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương bảy, viết lại báo cáo một lượt với dữ liệu của bạn, rồi hẵng sang Lab bảy nhé."}
       ]
     },
-    "pro192-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-04-thuc-hanh-tron-afa5edcc.mp4","durationSec":1844.31,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch8": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-04-thuc-hanh-tron-afa5edcc.mp4","durationSec":1844.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b3f830105a4df161","etag":"1fc7b7841690a6421afd08dfd93da51a","kichThuoc":167902825,"giay":1844,"goc":1797112558179,"tron":true,"noiDung":"51df9172987beddc"},
       "parts": [
         {"t":5.1,"den":112.17,"ten":"Phần 1 · Chào bạn · Thực hành Chương 8 · Bảy bài của Chương 8"},
         {"t":112.17,"den":227.29,"ten":"Phần 1 · Bài 1: lời giải — lớp Bike"},
@@ -11835,7 +11835,7 @@
         {"t":1825.86,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương tám, thử câu ba PE mười một hoặc PE mười bốn và đề mười điểm PE chín có bấm giờ, rồi hẵng sang Lab tám nhé."}
       ]
     },
-    "pro192-on-ch9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-05-thuc-hanh-tron-47088664.mp4","durationSec":1640.47,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-on-ch9": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-05-thuc-hanh-tron-47088664.mp4","durationSec":1640.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"46cce605aacf786f","etag":"1289e3098f965d8a6c889f3c088e4571","kichThuoc":150291747,"giay":1640,"goc":1797114793359,"tron":true,"noiDung":"1456daf6b92f2a18"},
       "parts": [
         {"t":5.1,"den":124.51,"ten":"Phần 1 · Chào bạn · Thực hành Chương 9 · Bảy bài của Chương 9"},
         {"t":124.51,"den":203.13,"ten":"Phần 1 · Bài 1: khung Q1 — FIXED và STUDENT"},
@@ -12058,7 +12058,7 @@
         {"t":1623.08,"vi":"Giờ bạn kéo xuống dưới video, làm quiz Chương chín, thử câu một của PE ba, năm hoặc chín có bấm giờ trong Phòng thi, rồi hẵng sang Lab chín nhé."}
       ]
     },
-    "pro192-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-01-slide-cs1-1-generics-tron-79e0b25f.mp4","durationSec":1314.65,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-01-slide-cs1-1-generics-tron-79e0b25f.mp4","durationSec":1314.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"671aabd4a61cf270","etag":"57bf9e7265994c16c954d9c076121433","kichThuoc":170577332,"giay":1315,"goc":1797116106585,"tron":true,"noiDung":"432fcf4e359a208b"},
       "parts": [
         {"t":5.1,"den":105.23,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu 1 · Slide 1: Generics và lambda"},
         {"t":105.23,"den":216.79,"ten":"Phần 1 · Slide 3: lớp generic Box và Pair"},
@@ -12249,7 +12249,7 @@
         {"t":1295.48,"vi":"Heap pollution đi vào qua kiểu thô và chỉ để lại cảnh báo unchecked; sập ở chỗ khác. Giờ bạn kéo xuống dưới video, chạy lại XoaKieu và TronKieu, rồi sang phần lambda nhé."}
       ]
     },
-    "pro192-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-02-slide-cs1-2-lambda-tron-1659ef5c.mp4","durationSec":1782.29,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-02-slide-cs1-2-lambda-tron-1659ef5c.mp4","durationSec":1782.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"50ab849216c2850f","etag":"69f7f0bf2acf201daa6843e58333209b","kichThuoc":240009553,"giay":1782,"goc":1797116215128,"tron":true,"noiDung":"c2b2cee565927cb3"},
       "parts": [
         {"t":5.1,"den":96.52,"ten":"Phần 1 · Chào bạn · phần lambda · Slide 13: functional interface"},
         {"t":96.52,"den":194.98,"ten":"Phần 1 · Slide 14: năm interface của java.util.function"},
@@ -12478,7 +12478,7 @@
         {"t":1765.33,"vi":"Giờ bạn kéo xuống dưới video, làm thử câu tự kiểm của bài web, rồi sang tập bài tập: tự làm trước, rồi xem lời giải chạy thật nhé."}
       ]
     },
-    "pro192-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-05-slide-cs2-1-stream-tron-fa9f186d.mp4","durationSec":1331.05,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-05-slide-cs2-1-stream-tron-fa9f186d.mp4","durationSec":1331.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d7ba2a8af74d2495","etag":"ca388d54a0e8fb12b429ce04f0ae4895","kichThuoc":173783152,"giay":1331,"goc":1797116912196,"tron":true,"noiDung":"c8e66de73de4b6a7"},
       "parts": [
         {"t":5.1,"den":116.24,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu 2 · Slide 1: Stream API và Optional"},
         {"t":116.24,"den":227.4,"ten":"Phần 1 · Slide 3: cùng một việc, vòng for và stream"},
@@ -12674,7 +12674,7 @@
         {"t":1311.29,"vi":"Giờ bạn kéo xuống dưới video, chạy lại ReduceDungSai trong bài web, rồi sang phần hai của deck: Collectors, toMap gặp khoá trùng, groupingBy chia xô nhé."}
       ]
     },
-    "pro192-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-06-slide-cs2-2-collectors-tron-6cd0d20d.mp4","durationSec":1941.36,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs2-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-06-slide-cs2-2-collectors-tron-6cd0d20d.mp4","durationSec":1941.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0734866a4fd4ea6b","etag":"22f9189704cedf1b4464c41e78a54169","kichThuoc":256555764,"giay":1941,"goc":1797117327789,"tron":true,"noiDung":"2aa70cba203da3bf"},
       "parts": [
         {"t":5.1,"den":95.88,"ten":"Phần 1 · Chào bạn · phần 2 của deck · Slide 13: collect và Collectors"},
         {"t":95.88,"den":196.28,"ten":"Phần 1 · Slide 14: toMap gặp khoá trùng"},
@@ -12953,7 +12953,7 @@
         {"t":1925.57,"vi":"Giờ bạn kéo xuống dưới video, chạy lại PeQ3BikeStream với release tám, rồi sang phần bài tập của Chuyên sâu hai nhé."}
       ]
     },
-    "pro192-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-09-slide-cs3-1-java-hien-dai-tron-cd957db8.mp4","durationSec":1933.82,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-09-slide-cs3-1-java-hien-dai-tron-cd957db8.mp4","durationSec":1933.82,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b23a3aa6cbb005dc","etag":"df57f908db3ed1dc678260de039e7455","kichThuoc":233919076,"giay":1934,"goc":1797117713664,"tron":true,"noiDung":"a5573a3e454025d5"},
       "parts": [
         {"t":5.1,"den":144.15,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu 3 · Slide 1: Java 17–21 hiện đại"},
         {"t":144.15,"den":264.95,"ten":"Phần 1 · Slide 3: LTS, sáu tháng một bản, preview"},
@@ -13230,7 +13230,7 @@
         {"t":1910.79,"vi":"Giờ bạn kéo xuống dưới video, gõ lại RecordCompact và RecordBatBienNong trong bài web, thử xoá dòng List chấm copyOf xem output đổi thế nào, rồi sang phần hai: instanceof mẫu, sealed và switch mẫu nhé."}
       ]
     },
-    "pro192-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-10-slide-cs3-2-sealed-switch-mau-tron-21935a54.mp4","durationSec":2214.89,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-10-slide-cs3-2-sealed-switch-mau-tron-21935a54.mp4","durationSec":2214.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd0b9ddca25976c4","etag":"809d8c90ab7e0aeaba856a6d4773be36","kichThuoc":293168685,"giay":2215,"goc":1797117853625,"tron":true,"noiDung":"1c2a508680b91f31"},
       "parts": [
         {"t":5.1,"den":100.18,"ten":"Phần 1 · Chào bạn · Chuyên sâu 3 phần 2"},
         {"t":100.18,"den":242.62,"ten":"Phần 1 · Chạy thật: biến mẫu sống ở đâu"},
@@ -13527,7 +13527,7 @@
         {"t":2191.8,"vi":"Giờ bạn kéo xuống dưới video, gõ lại KetQuaNghiepVu trong bài web, thử thêm kết cục NeedsApproval xem javac báo ở đâu, làm quiz của Chuyên sâu ba, rồi sang phần bài tập: sáu bài, mọi đáp án chạy thật nhé."}
       ]
     },
-    "pro192-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-13-slide-cs4-1-hop-dong-tron-7703fdc6.mp4","durationSec":1754.8,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-13-slide-cs4-1-hop-dong-tron-7703fdc6.mp4","durationSec":1754.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"684dbded8aaa7f7e","etag":"15363fc8323e56884ab628e8b5edfc0e","kichThuoc":226044122,"giay":1755,"goc":1797118664503,"tron":true,"noiDung":"4f1392bbd8ff9d42"},
       "parts": [
         {"t":5.1,"den":97.29,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu 4"},
         {"t":97.29,"den":238.1,"ten":"Phần 1 · Slide 2: bạn đang đứng ở đâu · Slide 3: năm luật của equals"},
@@ -13761,7 +13761,7 @@
         {"t":1734.25,"vi":"Giờ bạn kéo xuống dưới video, gõ lại KhoaBiSua và CompareToVaEquals trong bài web, thử đổi thứ tự thành xoá, sửa, thêm, rồi sang phần hai: bất biến và tiền nhé."}
       ]
     },
-    "pro192-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-13-slide-cs4-2-bat-bien-tron-e63ddc97.mp4","durationSec":1689.22,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs4-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-13-slide-cs4-2-bat-bien-tron-e63ddc97.mp4","durationSec":1689.22,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e9722d62297847a1","etag":"035418a23b7c482efba319a4738cd4fb","kichThuoc":244202062,"giay":1689,"goc":1797118805303,"tron":true,"noiDung":"9ee94f83aa9ae1cf"},
       "parts": [
         {"t":5.1,"den":108.23,"ten":"Phần 1 · Chào bạn · nửa sau Chuyên sâu 4"},
         {"t":108.23,"den":238.65,"ten":"Phần 1 · Mô phỏng: String chia sẻ được, StringBuilder thì không"},
@@ -13974,7 +13974,7 @@
         {"t":1670.96,"vi":"Giờ bạn kéo xuống dưới video, gõ lại TienVnd và EntityTheoId trong bài web, biên dịch thử với release tám, rồi sang phần bài tập của Chuyên sâu bốn nhé."}
       ]
     },
-    "pro192-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-15-slide-cs5-1-jvm-b-tron-033b29fa.mp4","durationSec":996.25,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-15-slide-cs5-1-jvm-b-tron-033b29fa.mp4","durationSec":996.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1cd78f2aa5ee36cb","etag":"75151808df809205ee4c82d255e93015","kichThuoc":144644384,"giay":996,"goc":1797119617779,"tron":true,"noiDung":"04a7db75c5350884"},
       "parts": [
         {"t":5.1,"den":101.67,"ten":"Phần 1 · Chào bạn · lệnh gọi và nạp lớp · Slide 5: năm lệnh invoke"},
         {"t":101.67,"den":207.76,"ten":"Phần 1 · Slide 6: ba bộ nạp lớp, hỏi cha trước"},
@@ -14107,7 +14107,7 @@
         {"t":978.65,"vi":"Giờ bạn kéo xuống dưới video, chạy Tuoi với Xlog gc trên máy mình, đọc từng dòng, rồi sang phần hai: rò rỉ bộ nhớ và OutOfMemoryError nhé."}
       ]
     },
-    "pro192-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-15-slide-cs5-2-jvm-tron-6e9c827f.mp4","durationSec":1250.6,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-15-slide-cs5-2-jvm-tron-6e9c827f.mp4","durationSec":1250.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21466049a8829da2","etag":"5ab465b56cd858d7b6084cbf7a64a683","kichThuoc":183138302,"giay":1251,"goc":1797119656406,"tron":true,"noiDung":"8c1317018534fd6f"},
       "parts": [
         {"t":5.1,"den":104.15,"ten":"Phần 1 · Chào bạn · phần 2: ngày có chuyện"},
         {"t":104.15,"den":206.63,"ten":"Phần 1 · Mô phỏng: đánh dấu từ gốc"},
@@ -14268,7 +14268,7 @@
         {"t":1232.95,"vi":"Giờ bạn kéo xuống dưới video, chạy JvmTrongContainer trong bài web, thử một container của chính bạn, rồi sang sáu bài tập của Chuyên sâu năm nhé."}
       ]
     },
-    "pro192-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-17-slide-cs6-1-thiet-ke-tron-3ce045f4.mp4","durationSec":1481.2,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-17-slide-cs6-1-thiet-ke-tron-3ce045f4.mp4","durationSec":1481.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"781a2e92c77fb335","etag":"046446ca5b4e0cd73d671a863e1dbbd0","kichThuoc":221927765,"giay":1481,"goc":1797120092488,"tron":true,"noiDung":"7674b58cf6b90638"},
       "parts": [
         {"t":5.1,"den":101.92,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu 6"},
         {"t":101.92,"den":249.41,"ten":"Phần 1 · Slide 2: bạn đang đứng ở đâu"},
@@ -14452,7 +14452,7 @@
         {"t":1464.01,"vi":"Giờ bạn kéo xuống dưới video, chạy MaLoi và BayNgoaiLe trong bài web, rồi sang phần hai: Maven, JUnit và bốn mươi câu phỏng vấn nhé."}
       ]
     },
-    "pro192-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-17-slide-cs6-2-maven-junit-tron-c7c7f44b.mp4","durationSec":1792.75,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs6-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-17-slide-cs6-2-maven-junit-tron-c7c7f44b.mp4","durationSec":1792.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55f0823502ba83b7","etag":"b990cc93c21ccbc1d8b1e47436351d82","kichThuoc":242332065,"giay":1793,"goc":1797120224818,"tron":true,"noiDung":"91738d7dcf29dc0e"},
       "parts": [
         {"t":5.1,"den":107.3,"ten":"Phần 1 · Chào bạn · Maven và JUnit"},
         {"t":107.3,"den":210.93,"ten":"Phần 1 · Slide 16: vòng đời Maven"},
@@ -14671,7 +14671,7 @@
         {"t":1774.85,"vi":"Giờ bạn kéo xuống dưới video, chạy PvModern, PvJvm và PvConcurrency trong bài web, rồi sang sáu bài tập của Chuyên sâu sáu nhé."}
       ]
     },
-    "pro192-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-25-slide-cs7-1-solid-tron-a8df026f.mp4","durationSec":1279,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-25-slide-cs7-1-solid-tron-a8df026f.mp4","durationSec":1279,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ccaa8c79fb1d42cc","etag":"3f94b333cf9c234357b6907243e26be8","kichThuoc":181482487,"giay":1279,"goc":1797120551520,"tron":true,"noiDung":"baeb03042e1cfc19"},
       "parts": [
         {"t":5.1,"den":94.03,"ten":"Phần 1 · Chào bạn · ⭐ Chuyên sâu 7 · Slide 1: SOLID và mẫu thiết kế"},
         {"t":94.03,"den":216.58,"ten":"Phần 1 · Slide 2: bạn đang đứng ở đâu · Slide 3: một lớp, bốn việc"},
@@ -14870,7 +14870,7 @@
         {"t":1261.14,"vi":"Giờ bạn kéo xuống dưới video, làm bài tập ba săn lỗi Liskov với Stack và Vector, rồi hẵng sang nửa sau của deck: các mẫu thiết kế nhé."}
       ]
     },
-    "pro192-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-26-slide-cs7-2-mau-thiet-ke-tron-89a77645.mp4","durationSec":1770.24,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs7-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-26-slide-cs7-2-mau-thiet-ke-tron-89a77645.mp4","durationSec":1770.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7e03488314a30278","etag":"17e4d33964efd28c11d7a88fc9e4b535","kichThuoc":256276830,"giay":1770,"goc":1797120962969,"tron":true,"noiDung":"a85f0274b16bd41e"},
       "parts": [
         {"t":5.1,"den":106.22,"ten":"Phần 1 · Chào bạn · mẫu thiết kế · Slide 13: bản đồ GoF"},
         {"t":106.22,"den":213.17,"ten":"Phần 1 · Slide 14: Strategy · Mô phỏng: cắm thứ tự vào List.sort"},
@@ -15125,7 +15125,7 @@
         {"t":1751.4,"vi":"Giờ bạn kéo xuống dưới video, làm quiz CS.7 mười câu, rồi sang tập bài tập: tách báo cáo, Stack và Vector, listener tự gỡ, khuôn nhập liệu nhé."}
       ]
     },
-    "pro192-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-29-slide-cs8-1-da-luong-tron-6ae2e722.mp4","durationSec":1448.9,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-29-slide-cs8-1-da-luong-tron-6ae2e722.mp4","durationSec":1448.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"546bdf207f790965","etag":"0430a8cb9b62fa64d592c8ef6c33b17c","kichThuoc":207905213,"giay":1449,"goc":1797121272951,"tron":true,"noiDung":"13a017a7994ec5d1"},
       "parts": [
         {"t":5.1,"den":80.3,"ten":"Phần 1 · Chào bạn · đa luồng · Slide 1: bìa"},
         {"t":80.3,"den":186.34,"ten":"Phần 1 · Slide 2: luồng đã gặp bạn ở đâu · Slide 3: chờ song song"},
@@ -15362,7 +15362,7 @@
         {"t":1440.41,"vi":"Hẹn gặp bạn nhé."}
       ]
     },
-    "pro192-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-30-slide-cs8-2-executor-tron-5a4f5835.mp4","durationSec":1044.67,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-cs8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/11-chuyen-sau-java-hien-dai-spring/11-30-slide-cs8-2-executor-tron-5a4f5835.mp4","durationSec":1044.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fc63d34c094ba267","etag":"3a44580a0d4ffdcfb065d4dfc45fb360","kichThuoc":167537334,"giay":1045,"goc":1797121303137,"tron":true,"noiDung":"db71645f1a8dbf1a"},
       "parts": [
         {"t":5.1,"den":112.07,"ten":"Phần 1 · Chào bạn · công cụ cấp cao · Slide 15: ExecutorService"},
         {"t":112.07,"den":194.61,"ten":"Phần 1 · Mô phỏng: hai luồng, sáu việc · Slide 16: Callable và Future"},
@@ -15526,7 +15526,7 @@
         {"t":1031.84,"vi":"Giờ bạn làm quiz CS.8 dưới video, rồi sang tập bài tập đa luồng nhé."}
       ]
     },
-    "pro192-slide-pro1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-01-slide-tu-duy-doi-tuong-tron-b728e20d.mp4","durationSec":1343.81,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro1-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-01-slide-tu-duy-doi-tuong-tron-b728e20d.mp4","durationSec":1343.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf9656f75898098a","etag":"e28865b225433f2c8e6e7052864d1013","kichThuoc":154868079,"giay":1344,"goc":1797105870662,"tron":true,"noiDung":"dd61747eb29931ec"},
       "parts": [
         {"t":5.1,"den":138.72,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1 · Slide 1–2: mục tiêu bài"},
         {"t":138.72,"den":241.46,"ten":"Phần 1 · Mô phỏng: bóc một vật thật thành lớp"},
@@ -15731,7 +15731,7 @@
         {"t":1323.73,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hai lớp StudentV1 và StudentV2, đổi ruột của V2 sang kiểu khác, và xem phía main có phải sửa gì không, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-02-slide-da-hinh-tron-12ac86b8.mp4","durationSec":1291.78,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro10-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-02-slide-da-hinh-tron-12ac86b8.mp4","durationSec":1291.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a231ebe7af9b9eb0","etag":"52f1288caac33cc7f09fa8d2d2b25e01","kichThuoc":139593084,"giay":1292,"goc":1797109430619,"tron":true,"noiDung":"3ea7d1f025317183"},
       "parts": [
         {"t":5.1,"den":95.2,"ten":"Phần 1 · Chào bạn · 4.B phần 1"},
         {"t":95.2,"den":200.42,"ten":"Phần 1 · Slide 3: đa hình là gì · Mô phỏng: một nút, nhiều thiết bị"},
@@ -15932,7 +15932,7 @@
         {"t":1274.12,"vi":"Giờ bạn kéo xuống dưới video, làm bài 4.3 thực hành: gõ lại Father và Son, đoán từng dòng output trước khi chạy, rồi hẵng sang 5.A nhé."}
       ]
     },
-    "pro192-slide-pro10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-01-slide-interface-abstract-tron-06a351fd.mp4","durationSec":1553.54,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro10-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/05-lop-truu-tuong-interface/05-01-slide-interface-abstract-tron-06a351fd.mp4","durationSec":1553.54,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"75a5db0e726baa36","etag":"f04cfc69271d5529b1ed20985f797ac7","kichThuoc":182408663,"giay":1554,"goc":1796255743449,"tron":true,"noiDung":"a2e02d057c940d88"},
       "parts": [
         {"t":5.1,"den":91.69,"ten":"Phần 1 · Chào bạn · Chương 5 · bài 5.A phần 1"},
         {"t":91.69,"den":207.19,"ten":"Phần 1 · Slide 13: vì sao và khi nào dùng interface"},
@@ -16157,7 +16157,7 @@
         {"t":1538.17,"vi":"Giờ bạn kéo xuống dưới video, gõ lại Greeter bằng lớp ẩn danh và bằng lambda, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-01-slide-xu-ly-ngoai-le-tron-fbb536e3.mp4","durationSec":2156.1,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro11-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/06-xu-ly-ngoai-le/06-01-slide-xu-ly-ngoai-le-tron-fbb536e3.mp4","durationSec":2156.1,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f6d54ed7ba199344","etag":"0c6c66bdcc460513d004e830a8720d3b","kichThuoc":236078797,"giay":2156,"goc":1797110741146,"tron":true,"noiDung":"d433c8b814bb0500"},
       "parts": [
         {"t":5.1,"den":96.36,"ten":"Phần 1 · Chào bạn · Chương 6, bài 6.A phần 1 · Slide 1: Exceptions"},
         {"t":96.36,"den":223.28,"ten":"Phần 1 · Slide 2: Objectives · Slide 3: ngoại lệ là một sự kiện"},
@@ -16472,7 +16472,7 @@
         {"t":2138.12,"vi":"Giờ bạn kéo xuống dưới video, gõ lại ExceptionPropagate, thử chuyển try catch sang mB rồi đoán output trước khi chạy, rồi hẵng sang phần bốn nhé."}
       ]
     },
-    "pro192-slide-pro12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-01-slide-mang-doi-tuong-tron-2f3994f9.mp4","durationSec":2212.57,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro12-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/07-mang-doi-tuong/07-01-slide-mang-doi-tuong-tron-2f3994f9.mp4","durationSec":2212.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"21021de8194a431d","etag":"0f317e39e5c124b3f99bf4b862efad69","kichThuoc":235642349,"giay":2213,"goc":1797111651961,"tron":true,"noiDung":"a0e009930c6b9c89"},
       "parts": [
         {"t":5.1,"den":96.76,"ten":"Phần 1 · Chào bạn · Chương 7, bài 7.A phần 1"},
         {"t":96.76,"den":242.23,"ten":"Phần 1 · Slide 3: đề bài cửa hàng đồ cổ"},
@@ -16786,7 +16786,7 @@
         {"t":2197.08,"vi":"Giờ bạn kéo xuống dưới video, gõ lại main, chạy với dữ liệu sai của riêng bạn, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro13-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-01-slide-collections-tron-2ef8dd6b.mp4","durationSec":1515.03,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro13-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-01-slide-collections-tron-2ef8dd6b.mp4","durationSec":1515.03,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a77ecd6ad503bb8a","etag":"11ab7ae5037e2d167a79ab324e41e44f","kichThuoc":167578784,"giay":1515,"goc":1797112298554,"tron":true,"noiDung":"280a0df9c3006a56"},
       "parts": [
         {"t":5.1,"den":90.67,"ten":"Phần 1 · Chào bạn · Chương 8 · Slide 1–2: tiêu đề và mục tiêu"},
         {"t":90.67,"den":212.76,"ten":"Phần 1 · Chạy thật: cùng năm cái tên vào List, Set, Map"},
@@ -17023,7 +17023,7 @@
         {"t":1499.86,"vi":"Giờ bạn kéo xuống dưới video, gõ lại bốn cách xoá số chẵn, nhìn từng kết quả, rồi hẵng sang bài 8.B nhé."}
       ]
     },
-    "pro192-slide-pro13-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-02-slide-set-map-tron-7cdafdd0.mp4","durationSec":2328.51,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro13-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/08-java-collections/08-02-slide-set-map-tron-7cdafdd0.mp4","durationSec":2328.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"615d6c94a0e42412","etag":"5254a57daa2e79c893578ff8a305db57","kichThuoc":252620084,"giay":2329,"goc":1797112371458,"tron":true,"noiDung":"b29b9e8db655f6d0"},
       "parts": [
         {"t":5.1,"den":80.26,"ten":"Phần 1 · Chào bạn · 8.B phần một · Slide 12: Sets"},
         {"t":80.26,"den":222.02,"ten":"Phần 1 · Chạy thật: bốn loại Point trong một HashSet"},
@@ -17369,7 +17369,7 @@
         {"t":2314.8,"vi":"Giờ bạn kéo xuống dưới video, gõ lại chương trình đếm từ, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro14-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-01-slide-file-io-tron-0aec5958.mp4","durationSec":1453.55,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro14-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-01-slide-file-io-tron-0aec5958.mp4","durationSec":1453.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"37e5c5862785ee93","etag":"96827293a1c9d1123dd2386b10fd188f","kichThuoc":171614819,"giay":1454,"goc":1796569120209,"tron":true,"noiDung":"c629b7edb9b00df7"},
       "parts": [
         {"t":5.1,"den":108.44,"ten":"Phần 1 · Chào bạn · Chương 9 · Slide 1–2: luồng là gì"},
         {"t":108.44,"den":235.74,"ten":"Phần 1 · Chạy thật: vòng chép từng byte"},
@@ -17592,7 +17592,7 @@
         {"t":1438.73,"vi":"Giờ bạn kéo xuống dưới video, dựng một cây thư mục nhỏ rồi viết hàm in cây, rồi hẵng sang bài 9.B nhé."}
       ]
     },
-    "pro192-slide-pro14-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-04-slide-file-io-van-ban-tron-f1afb4ec.mp4","durationSec":3058.33,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro14-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-04-slide-file-io-van-ban-tron-f1afb4ec.mp4","durationSec":3058.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9800ab8f3420671d","etag":"bbf05916a631efcf749454536dc6eb54","kichThuoc":366314457,"giay":3058,"goc":1797114766591,"tron":true,"noiDung":"91682601ffa3bc1d"},
       "parts": [
         {"t":5.1,"den":97.22,"ten":"Phần 1 · Chào bạn · 9.B phần một · Slide 12: luồng ký tự"},
         {"t":97.22,"den":189.16,"ten":"Phần 1 · Slide 13: cây lớp Reader và Writer"},
@@ -18044,7 +18044,7 @@
         {"t":3043.33,"vi":"Giờ bạn kéo xuống dưới video, ghi và đọc lại một tệp tiếng Việt bằng UTF tám, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro14-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-03-slide-file-io-nhi-phan-tron-4c4d7630.mp4","durationSec":2303.89,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro14-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/09-luong-doc-ghi-tep/09-03-slide-file-io-nhi-phan-tron-4c4d7630.mp4","durationSec":2303.89,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b3e045c62492de86","etag":"7a8123a008a4581a3fcfc49f9263f44e","kichThuoc":303857079,"giay":2304,"goc":1797114314590,"tron":true,"noiDung":"102081e1ae26887f"},
       "parts": [
         {"t":5.1,"den":117.02,"ten":"Phần 1 · Chào bạn · 9.C phần một"},
         {"t":117.02,"den":195.3,"ten":"Phần 1 · Mô phỏng: tệp nhị phân dạng hex và con trỏ tệp"},
@@ -18370,7 +18370,7 @@
         {"t":2288.52,"vi":"Giờ bạn tự ghi hai cuốn sách rồi thử ghi nối, xem tận mắt StreamCorruptedException, rồi sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-2ae10305.mp4","durationSec":601.34,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro2-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-03-cai-moi-truong-2ae10305.mp4","durationSec":601.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"97d5e23e110ae2ed","etag":"4dfdbf3cbf9a04750ad91a48f74d4c27","kichThuoc":54440256,"giay":607,"goc":1796493791000,"noiDung":"3919a24c44dd5f42"},
       "parts": [
         {"t":0,"den":93.79,"ten":"Chào bạn · Cài môi trường"},
         {"t":93.79,"den":198.55,"ten":"Mô phỏng: vì sao hai JDK · Cài trên Windows"},
@@ -18458,7 +18458,7 @@
         {"t":590.28,"vi":"Giờ bạn kéo xuống dưới video, cài đủ hai JDK và NetBeans, chạy hai lệnh kiểm, rồi hẵng sang bài Buổi thực hành đầu tiên nhé."}
       ]
     },
-    "pro192-slide-pro3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-02-slide-cong-nghe-java-tron-5d0ded39.mp4","durationSec":1049.17,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro3-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-02-slide-cong-nghe-java-tron-5d0ded39.mp4","durationSec":1049.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a96d70a6a16cbe87","etag":"1e16d3b785edc7896c9fa53d920d7c8c","kichThuoc":123604944,"giay":1049,"goc":1797105913669,"tron":true,"noiDung":"9064add788c434e3"},
       "parts": [
         {"t":5.1,"den":86.69,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1 · Slide 1–2: mục tiêu bài"},
         {"t":86.69,"den":224.86,"ten":"Phần 1 · Slide 3: Java từ đâu ra"},
@@ -18599,7 +18599,7 @@
         {"t":1031.06,"vi":"Giờ bạn kéo xuống dưới video, tự gõ chương trình HelloWorld, chạy javac, rồi dùng javap để nhìn bytecode của chính bạn, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-03-slide-chuong-trinh-dau-tien-tron-2415e614.mp4","durationSec":1437.59,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro3-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-03-slide-chuong-trinh-dau-tien-tron-2415e614.mp4","durationSec":1437.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"20d0a75c63641f8e","etag":"7b2274a334c02c411d214e216b8a213d","kichThuoc":184708399,"giay":1438,"goc":1796569114922,"tron":true,"noiDung":"86c238ece7616249"},
       "parts": [
         {"t":5.1,"den":126.3,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1 · Slide 11: mục tiêu và bốn bước"},
         {"t":126.3,"den":247.52,"ten":"Phần 1 · Slide 13: cấu trúc project"},
@@ -18802,7 +18802,7 @@
         {"t":1419.37,"vi":"Giờ bạn kéo xuống dưới video, tự gõ HelloWorld, làm hỏng nó bằng đủ sáu cách, ghi lại từng thông báo lỗi vào sổ tay, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-04-slide-cu-phap-java-tron-f3135d66.mp4","durationSec":2321.05,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro4-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-04-slide-cu-phap-java-tron-f3135d66.mp4","durationSec":2321.05,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f170d74397a46fe","etag":"b801a126ba7a58447e5f6ee1e1e252a1","kichThuoc":269687571,"giay":2321,"goc":1797106522571,"tron":true,"noiDung":"288f6142a6412ffa"},
       "parts": [
         {"t":5.1,"den":90.49,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1"},
         {"t":90.49,"den":185.77,"ten":"Phần 1 · Slide 3: từ khoá và định danh · Chạy thật: tên hợp lệ"},
@@ -19172,7 +19172,7 @@
         {"t":2301.6,"vi":"Giờ bạn kéo xuống dưới video, tự gõ chương trình Adding, truyền thiếu đối số và dấu phẩy, rồi viết lại một chương trình dồn một dòng theo phong cách Java, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-05-slide-lop-bao-so-7201bb5a.mp4","durationSec":737.88,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro5-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-05-slide-lop-bao-so-7201bb5a.mp4","durationSec":737.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bf33cd4f6e683fb5","etag":"c71e3273b093607feb98ee8943487bfa","kichThuoc":97966485,"giay":743,"goc":1796158514487,"noiDung":"f29558e0d28f2e9c"},
       "parts": [
         {"t":0,"den":100.63,"ten":"Chào bạn · PRO192 Chương 1 · Slide 1–3: giới thiệu lớp bao"},
         {"t":100.63,"den":206.13,"ten":"Slide 4–6: cây Number, khai báo Integer, final"},
@@ -19277,7 +19277,7 @@
         {"t":726.02,"vi":"Giờ bạn kéo xuống dưới video, tự gõ chương trình Integer bằng bằng Integer với một trăm hai mươi bảy và một trăm hai mươi tám, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-06-slide-chuoi-tron-89946eff.mp4","durationSec":1437.23,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro5-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-06-slide-chuoi-tron-89946eff.mp4","durationSec":1437.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d909f65df22453a2","etag":"ffd8058794b8d4b2b7313d0be4c2d448","kichThuoc":182532951,"giay":1437,"goc":1797106595404,"tron":true,"noiDung":"447a1146d526ed82"},
       "parts": [
         {"t":5.1,"den":88.02,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1"},
         {"t":88.02,"den":174.22,"ten":"Phần 1 · Chạy thật: gọi mà không gán thì bị vứt"},
@@ -19495,7 +19495,7 @@
         {"t":1417.42,"vi":"Giờ bạn kéo xuống dưới video, tự gõ chương trình đếm từ bằng trim và split, rồi in một bảng ID, Qty, Price thẳng hàng bằng printf, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-07-slide-collections-tron-64982c18.mp4","durationSec":1217.26,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro6-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/01-tu-duy-doi-tuong-java-co-ban/01-07-slide-collections-tron-64982c18.mp4","durationSec":1217.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d871b98f69574304","etag":"5ad2c9c54fcf9aebc2d4fc9a6d5e3842","kichThuoc":143068620,"giay":1217,"goc":1797106624239,"tron":true,"noiDung":"dd77be639da6ac8f"},
       "parts": [
         {"t":5.1,"den":114.42,"ten":"Phần 1 · Chào bạn · PRO192 Chương 1 · Slide 1–4: hai lớp hỗ trợ"},
         {"t":114.42,"den":233.94,"ten":"Phần 1 · Slide 5–6: CollectionsDemo"},
@@ -19671,7 +19671,7 @@
         {"t":1199.01,"vi":"Giờ bạn kéo xuống dưới video, tự gõ binarySearch với số có và không có, tự viết comparator lương giảm dần rồi tên tăng dần, rồi hẵng sang bài sau nhé."}
       ]
     },
-    "pro192-slide-pro7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-01-slide-quan-ly-bo-nho-tron-0b368a74.mp4","durationSec":1290.96,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro7-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-01-slide-quan-ly-bo-nho-tron-0b368a74.mp4","durationSec":1290.96,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"60808419ed5b8de9","etag":"c59409cc53b7e22400d1dccf21a8de9e","kichThuoc":140991259,"giay":1291,"goc":1797107642380,"tron":true,"noiDung":"a12b902b3d991575"},
       "parts": [
         {"t":5.1,"den":84.31,"ten":"Phần 1 · Chào bạn · PRO192 Chương 2 · Slide 1–2: ba vùng nhớ của bài"},
         {"t":84.31,"den":197.08,"ten":"Phần 1 · Mô phỏng: một lời gọi f() trong ba vùng"},
@@ -19880,7 +19880,7 @@
         {"t":1274,"vi":"Giờ bạn kéo xuống dưới video, gõ lại chương trình PhamViVaRac, tự đoán từng dòng true hay false trước khi chạy, rồi hẵng sang bài 2.B nhé."}
       ]
     },
-    "pro192-slide-pro8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-02-slide-dong-goi-lop-tron-e1d65929.mp4","durationSec":1908.14,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro8-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-02-slide-dong-goi-lop-tron-e1d65929.mp4","durationSec":1908.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"98a1273ab40767a6","etag":"c3c6ecb438437bdd0bd5ec051db1a5d9","kichThuoc":199925300,"giay":1908,"goc":1797107796191,"tron":true,"noiDung":"353dc39c412be6df"},
       "parts": [
         {"t":5.1,"den":89.5,"ten":"Phần 1 · Chào bạn · PRO192 bài 2.B"},
         {"t":89.5,"den":208.96,"ten":"Phần 1 · Slide 3: đóng gói là gì · Slide 4: nhận diện lớp từ đề bài"},
@@ -20175,7 +20175,7 @@
         {"t":1891.68,"vi":"Giờ bạn kéo xuống dưới video, gõ lại hai bản NhapMoiLan và NhapChung, đổ dữ liệu bằng ống, rồi hẵng sang bài 2.C nhé."}
       ]
     },
-    "pro192-slide-pro8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-03-slide-dong-goi-lop-tham-so-086ffec4.mp4","durationSec":696.25,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro8-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/02-lop-va-doi-tuong/02-03-slide-dong-goi-lop-tham-so-086ffec4.mp4","durationSec":696.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"baf607fe5ed70284","etag":"27641aafa5a9b2d0184fbe1ac3a6885a","kichThuoc":90685062,"giay":702,"goc":1796163371690,"noiDung":"b0a077e843318f93"},
       "parts": [
         {"t":0,"den":83.15,"ten":"Chào bạn · PRO192 bài 2.C · Slide 16: truyền tham số"},
         {"t":83.15,"den":171.42,"ten":"Mô phỏng: spend thành công, swap thất bại"},
@@ -20287,7 +20287,7 @@
         {"t":683.8,"vi":"Giờ bạn kéo xuống dưới video, gõ lại TruyenThamTri và GiaiThichKetQua, tự đoán output từng dòng trước khi chạy, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro8-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-01-slide-package-access-tron-0f530ee2.mp4","durationSec":1273.24,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro8-3": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/03-dong-goi-truu-tuong/03-01-slide-package-access-tron-0f530ee2.mp4","durationSec":1273.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"771700c9e0ab19a6","etag":"0270af72a46128aeb742dea7ddd6c4c2","kichThuoc":153886918,"giay":1273,"goc":1797108662459,"tron":true,"noiDung":"b5adcaf558d42723"},
       "parts": [
         {"t":5.1,"den":82.19,"ten":"Phần 1 · Chào bạn · PRO192 Chương 3 · Slide 26: package là gì"},
         {"t":82.19,"den":159.07,"ten":"Phần 1 · Chạy thật: tên ngắn, tên đầy đủ và import"},
@@ -20474,7 +20474,7 @@
         {"t":1254.56,"vi":"Giờ bạn kéo xuống dưới video, gõ lại SportCar, rồi tự thêm một luật mới: ví dụ chỉ được gài số R khi xe đứng yên, rồi hẵng sang bài thực hành nhé."}
       ]
     },
-    "pro192-slide-pro9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-01-slide-ke-thua-tron-f1b7696e.mp4","durationSec":2612.4,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-slide-pro9-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/04-ke-thua-da-hinh/04-01-slide-ke-thua-tron-f1b7696e.mp4","durationSec":2612.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e0c0b1519b147e63","etag":"72eb8860fc9a889c8293a571f10932de","kichThuoc":267054165,"giay":2612,"goc":1797109266184,"tron":true,"noiDung":"87f05925e467ffd8"},
       "parts": [
         {"t":5.1,"den":110.49,"ten":"Phần 1 · Chào bạn · Chương 4 · bài 4.A phần 1"},
         {"t":110.49,"den":221.84,"ten":"Phần 1 · Slide 3: lớp cha, lớp con — từ trừu tượng tới cụ thể"},
@@ -20870,7 +20870,7 @@
         {"t":2593.67,"vi":"Giờ bạn kéo xuống dưới video, gõ lại LocVase, thêm lớp Painting có width, và thử ép sai một lần để thấy ClassCastException, rồi hẵng sang bài 4.B nhé."}
       ]
     },
-    "pro192-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh",
+    "pro192-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/object-oriented-programming/00-gioi-thieu-huong-dan-hoc/00-02-hoc-the-nao-c58a3b2e.mp4","durationSec":708.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ca675ddf7e13560f","etag":"220a639882a9723b13523dac2209b28f","kichThuoc":60722208,"giay":714,"goc":1796078889854,"noiDung":"a61b4a8457db6037"},
       "parts": [
         {"t":0,"den":97.19,"ten":"Chào bạn · Bắt đầu tại đây 2/2"},
         {"t":97.19,"den":223.82,"ten":"Sáu mươi buổi ứng với chín chương"},

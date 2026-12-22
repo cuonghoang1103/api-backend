@@ -2,7 +2,7 @@
   "courseSlug": "computer-organization-and-architecture",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "cea201-1-0a-slides-organization-architecture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-01-slide-kien-truc-to-chuc-may-ias-6e7790d1.mp4","durationSec":1164.55,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-1-0a-slides-organization-architecture": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-01-slide-kien-truc-to-chuc-may-ias-6e7790d1.mp4","durationSec":1164.55,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"fc9b80d214a01090","etag":"6b030a506bf64ea22e8fa43e1ad0f1c9","kichThuoc":169317306,"giay":1170,"goc":1795644950000,"noiDung":"de89421773ad9abe"},
       "parts": [
         {"t":0,"den":118.69,"ten":"Ôn nhanh · hôm nay · Slide 1 · bìa sách Stallings"},
         {"t":118.69,"den":199.41,"ten":"Mô phỏng: phân loại A hay O · Slide 3 · IBM System/370"},
@@ -160,7 +160,7 @@
         {"t":1154.66,"vi":"Bài sau là nửa còn lại của Chương 1: định luật Moore, dòng chip Intel, hệ nhúng và ARM."}
       ]
     },
-    "cea201-1-0b-slides-moore-intel-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-02-slide-moore-intel-nhung-arm-3fe363e0.mp4","durationSec":1135.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-1-0b-slides-moore-intel-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-02-slide-moore-intel-nhung-arm-3fe363e0.mp4","durationSec":1135.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"bcad03916eb85169","etag":"6f7e67bb7cd52cfa50f9092cb011c6e0","kichThuoc":154915641,"giay":1141,"goc":1795649382612,"noiDung":"1612bd34a3c46c45"},
       "parts": [
         {"t":0,"den":98.15,"ten":"Ôn nhanh · hôm nay · Slide 23 · wafer, chip, gate"},
         {"t":98.15,"den":213.7,"ten":"Slide 24 · chip trên bo mạch"},
@@ -310,7 +310,7 @@
         {"t":1127.41,"vi":"Bài sau, mình xem lại cặp khái niệm kiến trúc và tổ chức bằng mô phỏng và nhiều ví dụ hơn."}
       ]
     },
-    "cea201-1-1-org-vs-arch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-03-to-chuc-vs-kien-truc-ed70c1f8.mp4","durationSec":393.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-1-1-org-vs-arch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-03-to-chuc-vs-kien-truc-ed70c1f8.mp4","durationSec":393.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c350bff7917ca64a","etag":"6b609292137e1d9c2a4ba8972982151d","kichThuoc":30477212,"giay":399,"goc":1795645253348,"noiDung":"01bd42daa33a7d20"},
       "parts": [
         {"t":0,"den":98.24,"ten":"Ôn nhanh · hôm nay · Ví dụ đời thường: lái ô tô"},
         {"t":98.24,"den":187.58,"ten":"Chạy thật: lệnh nhân là kiến trúc"},
@@ -369,7 +369,7 @@
         {"t":383.95,"vi":"Bài sau là 1.2: bốn chức năng và cấu trúc phân cấp của máy tính, xem chúng diễn ra thật trong một cỗ máy tí hon."}
       ]
     },
-    "cea201-1-2-structure-function": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-04-cau-truc-va-chuc-nang-67af9c72.mp4","durationSec":368.98,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-1-2-structure-function": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/01-gioi-thieu/01-04-cau-truc-va-chuc-nang-67af9c72.mp4","durationSec":368.98,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"662fda6060437402","etag":"7d4ec0ef61dc23827a94ffdcb99d0ab7","kichThuoc":30657595,"giay":374,"goc":1795645680841,"noiDung":"ca455a0a3ffcdd8d"},
       "parts": [
         {"t":0,"den":130.9,"ten":"Ôn nhanh · hôm nay · Bốn chức năng cơ bản"},
         {"t":130.9,"den":217.35,"ten":"Cấu trúc: phân cấp các bộ phận"},
@@ -427,7 +427,7 @@
         {"t":357.09,"vi":"Chương 2 bắt đầu bằng câu hỏi: đo tốc độ máy tính thế nào cho đúng? CPI, MIPS, và định luật Amdahl."}
       ]
     },
-    "cea201-10-0a-slides-lenh-may-toan-hang-thao-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/10-tap-lenh-dac-diem/10-01-slide-lenh-may-toan-hang-thao-tac-48043162.mp4","durationSec":2161.04,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-10-0a-slides-lenh-may-toan-hang-thao-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/10-tap-lenh-dac-diem/10-01-slide-lenh-may-toan-hang-thao-tac-48043162.mp4","durationSec":2161.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3359b39aefb46902","etag":"8358f18dad2836872e4f6b7a9b012eaa","kichThuoc":266789210,"giay":2166,"goc":1794891075513,"noiDung":"8ba93c875f0a3d69"},
       "parts": [
         {"t":0,"den":82.4,"ten":"Mở đầu · bài này học gì"},
         {"t":82.4,"den":237.71,"ten":"Slide 2, Machine Instruction Characteristics, đặc điểm của…"},
@@ -848,7 +848,7 @@
         {"t":2150.45,"vi":"Bài sau, 10.0b, ta đi kỹ từng loại thao tác, lời gọi thủ tục với ngăn xếp, và lệnh của x86, ARM."}
       ]
     },
-    "cea201-10-0b-slides-phep-toan-chuyen-dieu-khien-x86-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/10-tap-lenh-dac-diem/10-02-slide-phep-toan-chuyen-dieu-khien-x86-arm-914d1cdc.mp4","durationSec":2250.26,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-10-0b-slides-phep-toan-chuyen-dieu-khien-x86-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/10-tap-lenh-dac-diem/10-02-slide-phep-toan-chuyen-dieu-khien-x86-arm-914d1cdc.mp4","durationSec":2250.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7198cf7facfc987b","etag":"dafbdd2dc7d7a39bca6b77311e645d24","kichThuoc":256878637,"giay":2256,"goc":1795021068961,"noiDung":"5caa33bb7e113ef8"},
       "parts": [
         {"t":0,"den":94.95,"ten":"Mở đầu · bài này học gì"},
         {"t":94.95,"den":243.64,"ten":"Ví dụ LH"},
@@ -1302,7 +1302,7 @@
         {"t":2243.55,"vi":"Bài sau, 10.1, ta mổ xẻ một lệnh máy thật: từng byte ứng với trường nào."}
       ]
     },
-    "cea201-10-1-instruction-anatomy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/10-tap-lenh-dac-diem/10-03-giai-phau-lenh-may-78e56de8.mp4","durationSec":790.06,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-10-1-instruction-anatomy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/10-tap-lenh-dac-diem/10-03-giai-phau-lenh-may-78e56de8.mp4","durationSec":790.06,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"25da2281d6d65bd5","etag":"e5b5f8a98a82981e02dcbf135daf5326","kichThuoc":80576317,"giay":795,"goc":1794886974470,"noiDung":"2396baa596602393"},
       "parts": [
         {"t":0,"den":108.66,"ten":"Mở đầu · bài này học gì"},
         {"t":108.66,"den":249.36,"ten":"Ví dụ cộng, nạp, cất hay nhảy"},
@@ -1470,7 +1470,7 @@
         {"t":783.61,"vi":"Bài sau là 11.0: các chế độ địa chỉ và khuôn dạng lệnh."}
       ]
     },
-    "cea201-11-0-slides-che-do-dia-chi-khuon-dang-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/11-tap-lenh-addressing/11-01-slide-che-do-dia-chi-khuon-dang-lenh-8d28b858.mp4","durationSec":2216.33,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-11-0-slides-che-do-dia-chi-khuon-dang-lenh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/11-tap-lenh-addressing/11-01-slide-che-do-dia-chi-khuon-dang-lenh-8d28b858.mp4","durationSec":2216.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"646bc63e5203ee3d","etag":"5c684431d77d412260a80d1541a1ceb1","kichThuoc":278774219,"giay":2222,"goc":1794903291127,"noiDung":"e8e2a4489be41ed0"},
       "parts": [
         {"t":0,"den":83.19,"ten":"Mở đầu · bài này học gì"},
         {"t":83.19,"den":180.82,"ten":"Slide 2, Addressing Modes, các chế độ địa…"},
@@ -1910,7 +1910,7 @@
         {"t":2207.78,"vi":"Bài sau, 11.1, luyện tay các chế độ địa chỉ với công cụ Thử ngay trên web. Hẹn gặp bạn."}
       ]
     },
-    "cea201-11-1-addressing-modes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/11-tap-lenh-addressing/11-02-cac-che-do-dia-chi-a969bb29.mp4","durationSec":611.89,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-11-1-addressing-modes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/11-tap-lenh-addressing/11-02-cac-che-do-dia-chi-a969bb29.mp4","durationSec":611.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"26b2339ece62c7a0","etag":"3b5b8a0bb7fe38e8880ed1032ad4b0b6","kichThuoc":56262264,"giay":617,"goc":1796288706974,"noiDung":"7153072a0900d2f7"},
       "parts": [
         {"t":0,"den":96.4,"ten":"Mở đầu · bài này học gì"},
         {"t":96.4,"den":224.95,"ten":"Ví dụ ADD 5 nghĩa là cộng số…"},
@@ -2039,7 +2039,7 @@
         {"t":608.71,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-12-0a-slides-to-chuc-cpu-thanh-ghi-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-01-slide-to-chuc-cpu-thanh-ghi-pipeline-9f53fd40.mp4","durationSec":2147.04,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-12-0a-slides-to-chuc-cpu-thanh-ghi-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-01-slide-to-chuc-cpu-thanh-ghi-pipeline-9f53fd40.mp4","durationSec":2147.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"519d2a57bf529930","etag":"e72c11194da193c8e9b16ccd803d6e6d","kichThuoc":243726764,"giay":2152,"goc":1794898591719,"noiDung":"8be0aac9ddefba97"},
       "parts": [
         {"t":0,"den":90.58,"ten":"Mở đầu · bài này học gì"},
         {"t":90.58,"den":211.8,"ten":"Slide 2, Processor Organization"},
@@ -2441,7 +2441,7 @@
         {"t":2135.94,"vi":"Bài sau, 12.0b, ta học cách đối phó rẽ nhánh, dự đoán rẽ nhánh, và tổ chức CPU thật của x86 và ARM."}
       ]
     },
-    "cea201-12-0b-slides-re-nhanh-du-doan-to-chuc-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-02-slide-re-nhanh-du-doan-to-chuc-cpu-a2387125.mp4","durationSec":2150.04,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-12-0b-slides-re-nhanh-du-doan-to-chuc-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-02-slide-re-nhanh-du-doan-to-chuc-cpu-a2387125.mp4","durationSec":2150.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4182668de3523501","etag":"b8e46e806ab30099c5f76eda89c40e7a","kichThuoc":251674909,"giay":2155,"goc":1794901773855,"noiDung":"83fd08ec43ab9747"},
       "parts": [
         {"t":0,"den":177.29,"ten":"Mở đầu · bài này học gì"},
         {"t":177.29,"den":348.98,"ten":"IBM 360/91 dùng cách này"},
@@ -2835,7 +2835,7 @@
         {"t":2142.96,"vi":"Bài sau, 12.1, ta ôn lại thanh ghi và chu trình lệnh bằng các mô phỏng tương tác."}
       ]
     },
-    "cea201-12-1-registers-cycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-03-thanh-ghi-chu-trinh-lenh-10384951.mp4","durationSec":802.88,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-12-1-registers-cycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-03-thanh-ghi-chu-trinh-lenh-10384951.mp4","durationSec":802.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7fa07206ff267273","etag":"07fbe274f83593015b2f828b9db2742a","kichThuoc":80189813,"giay":808,"goc":1794895896360,"noiDung":"2952576a635b383d"},
       "parts": [
         {"t":0,"den":183.62,"ten":"Mở đầu · bài này học gì"},
         {"t":183.62,"den":358.5,"ten":"Nhớ theo hai cặp"},
@@ -2984,7 +2984,7 @@
         {"t":793.77,"vi":"Bài sau, 12.2, ta xếp các bước này thành dây chuyền: pipeline. Hẹn gặp bạn."}
       ]
     },
-    "cea201-12-2-pipelining": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-04-pipeline-duong-ong-lenh-c0190d86.mp4","durationSec":608.97,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-12-2-pipelining": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/12-cau-truc-cpu/12-04-pipeline-duong-ong-lenh-c0190d86.mp4","durationSec":608.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0dbb4481e99fc2d2","etag":"53652ac9a3086d92647b8ea02ee9aecd","kichThuoc":55474450,"giay":614,"goc":1794896781717,"noiDung":"8dcd1491f8c110c0"},
       "parts": [
         {"t":0,"den":182.84,"ten":"Mở đầu · bài này học gì"},
         {"t":182.84,"den":357.84,"ten":"Data, dữ liệu"},
@@ -3109,7 +3109,7 @@
         {"t":605.79,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-13-0a-slides-risc-thong-ke-thanh-ghi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/13-risc/13-01-slide-risc-thong-ke-thanh-ghi-aa478d40.mp4","durationSec":2201.9,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-13-0a-slides-risc-thong-ke-thanh-ghi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/13-risc/13-01-slide-risc-thong-ke-thanh-ghi-aa478d40.mp4","durationSec":2201.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d07a8f78ad8cb77f","etag":"ad578ea1e09a27e7809ff236ddfd638c","kichThuoc":265334369,"giay":2207,"goc":1794908147873,"noiDung":"2546aba7205a1f9d"},
       "parts": [
         {"t":0,"den":95.4,"ten":"Mở đầu · bài này học gì"},
         {"t":95.4,"den":188.07,"ten":"Slide 2, Table 17.1, đặc tính của vài…"},
@@ -3532,7 +3532,7 @@
         {"t":2187.78,"vi":"Bài sau, 13.0b, là nửa sau chương: pipeline RISC, rẽ nhánh trễ, MIPS R4000, SPARC, và cuộc tranh luận RISC với CISC."}
       ]
     },
-    "cea201-13-0b-slides-dac-trung-risc-pipeline-tranh-luan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/13-risc/13-02-slide-dac-trung-risc-pipeline-tranh-luan-675e85d3.mp4","durationSec":2481.54,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-13-0b-slides-dac-trung-risc-pipeline-tranh-luan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/13-risc/13-02-slide-dac-trung-risc-pipeline-tranh-luan-675e85d3.mp4","durationSec":2481.54,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1b3c3ba047ef364d","etag":"3cd962e7a5f7fd00331e55f6fbefea29","kichThuoc":287667399,"giay":2487,"goc":1794917036961,"noiDung":"d8358c4a2f9ca067"},
       "parts": [
         {"t":0,"den":111.72,"ten":"Mở đầu · bài này học gì"},
         {"t":111.72,"den":217.14,"ten":"Bẫy đề: ống sâu hơn không tự ít…"},
@@ -3978,7 +3978,7 @@
         {"t":2474,"vi":"Bài sau, 13.1, gói gọn RISC với CISC thành một bảng so sánh để đi thi."}
       ]
     },
-    "cea201-13-1-risc-cisc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/13-risc/13-03-risc-vs-cisc-2501d419.mp4","durationSec":768.85,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-13-1-risc-cisc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/13-risc/13-03-risc-vs-cisc-2501d419.mp4","durationSec":768.85,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"08f92ac4e0d8b75d","etag":"c43cdd5b776bf374b6a373c449066da4","kichThuoc":76701787,"giay":774,"goc":1794906955084,"noiDung":"19bea29dff2d355f"},
       "parts": [
         {"t":0,"den":132.74,"ten":"Mở đầu · bài này học gì"},
         {"t":132.74,"den":304.33,"ten":"Slide 2 chương 17"},
@@ -4126,7 +4126,7 @@
         {"t":758.86,"vi":"Bài sau, 14.0a, ta sang bộ xử lý siêu vô hướng, chạy nhiều lệnh mỗi chu kỳ. Hẹn gặp bạn."}
       ]
     },
-    "cea201-14-0a-slides-superscalar-phu-thuoc-lenh-intel-core": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/14-ilp-superscalar/14-01-slide-superscalar-phu-thuoc-lenh-intel-core-a6fb21b0.mp4","durationSec":2143.07,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-14-0a-slides-superscalar-phu-thuoc-lenh-intel-core": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/14-ilp-superscalar/14-01-slide-superscalar-phu-thuoc-lenh-intel-core-a6fb21b0.mp4","durationSec":2143.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"58b66ed92cb84f73","etag":"581d154dfe7ca51a842c75937a1c7145","kichThuoc":234803270,"giay":2148,"goc":1794916774666,"noiDung":"d5d8269407d1d7a0"},
       "parts": [
         {"t":0,"den":110.7,"ten":"Mở đầu · bài này học gì"},
         {"t":110.7,"den":224.71,"ten":"Slide 2, Superscalar Overview"},
@@ -4521,7 +4521,7 @@
         {"t":2131.72,"vi":"Bài sau, 14.0b, đi sâu đầu trước Intel Core, đổi tên với 128 thanh ghi vật lý, và pipeline ARM Cortex."}
       ]
     },
-    "cea201-14-0b-slides-intel-core-va-arm-cortex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/14-ilp-superscalar/14-02-slide-intel-core-va-arm-cortex-0e1b7176.mp4","durationSec":2122,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-14-0b-slides-intel-core-va-arm-cortex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/14-ilp-superscalar/14-02-slide-intel-core-va-arm-cortex-0e1b7176.mp4","durationSec":2122,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"012fa895c9d8a665","etag":"5a5f076b0168e40d3cc8fcda9a8c7aba","kichThuoc":263537295,"giay":2127,"goc":1794913177681,"noiDung":"9bdc5ae111ba7dda"},
       "parts": [
         {"t":0,"den":109.91,"ten":"Mở đầu · bài này học gì"},
         {"t":109.91,"den":289.48,"ten":"Bẫy đề: BTB không đoán nhảy hay không"},
@@ -4904,7 +4904,7 @@
         {"t":2115.73,"vi":"Bài sau, 14.1, gom cả chương thành một bài khái niệm có lab chạy thử."}
       ]
     },
-    "cea201-14-1-ilp-superscalar": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/14-ilp-superscalar/14-03-ilp-superscalar-ce5f5d8d.mp4","durationSec":825.15,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-14-1-ilp-superscalar": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/14-ilp-superscalar/14-03-ilp-superscalar-ce5f5d8d.mp4","durationSec":825.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"78b123c9681b6f49","etag":"ce57cd45bd31e58265228c734b3e18ac","kichThuoc":79243874,"giay":830,"goc":1794910938194,"noiDung":"f991020c17b95bb8"},
       "parts": [
         {"t":0,"den":130.09,"ten":"Mở đầu · bài này học gì"},
         {"t":130.09,"den":208.36,"ten":"Bẫy đề: superscalar là phần cứng"},
@@ -5072,7 +5072,7 @@
         {"t":821.95,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-15-0a-slides-flynn-smp-nhat-quan-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-01-flynn-smp-nhat-quan-cache-c0993a23.mp4","durationSec":1895.56,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-15-0a-slides-flynn-smp-nhat-quan-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-01-flynn-smp-nhat-quan-cache-c0993a23.mp4","durationSec":1895.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"35973c4c29e1899e","etag":"5b20834927991d9947215343826c061b","kichThuoc":226593383,"giay":1901,"goc":1794930967745,"noiDung":"562dd6b13e6dc736"},
       "parts": [
         {"t":0,"den":82.03,"ten":"Mở đầu · bài này học gì"},
         {"t":82.03,"den":202.95,"ten":"Slide 2 xếp mọi máy song song bằng…"},
@@ -5454,7 +5454,7 @@
         {"t":1882.38,"vi":"Bài sau, 15.0b, ta đi tiếp slide 21: giao dịch MESI, đa luồng phần cứng, cụm máy và NUMA. Hẹn gặp bạn."}
       ]
     },
-    "cea201-15-0b-slides-mesi-da-luong-cum-may-numa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-02-mesi-da-luong-cum-may-numa-a1b4d933.mp4","durationSec":1919.23,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-15-0b-slides-mesi-da-luong-cum-may-numa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-02-mesi-da-luong-cum-may-numa-a1b4d933.mp4","durationSec":1919.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7c280b59b24a8c44","etag":"18146b7ad86b101ac719f9d4eca813c6","kichThuoc":231914271,"giay":1924,"goc":1794931066451,"noiDung":"8ed1be71a19e87b6"},
       "parts": [
         {"t":0,"den":177.56,"ten":"Mở đầu · bài này học gì"},
         {"t":177.56,"den":282.41,"ten":"Trạng thái E sinh ra đúng ở đây"},
@@ -5865,7 +5865,7 @@
         {"t":1916.18,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-15-0c-slides-da-loi-cache-va-khong-dong-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-03-da-loi-cache-va-khong-dong-nhat-4d45eb26.mp4","durationSec":2407.66,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-15-0c-slides-da-loi-cache-va-khong-dong-nhat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-03-da-loi-cache-va-khong-dong-nhat-4d45eb26.mp4","durationSec":2407.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a17dc9b850b8e59c","etag":"fe58062ee9593f70a297f3b7ccae2274","kichThuoc":293795516,"giay":2413,"goc":1794932600994,"noiDung":"5ff58657d8034166"},
       "parts": [
         {"t":0,"den":119.37,"ten":"Mở đầu · bài này học gì"},
         {"t":119.37,"den":247.43,"ten":"Bẫy kinh điển"},
@@ -6346,7 +6346,7 @@
         {"t":2397.41,"vi":"Bài sau, 15.1: đa lõi, SMP và nhất quán cache, tổng hợp cả chương. Hẹn gặp bạn."}
       ]
     },
-    "cea201-15-1-multicore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-04-multicore-87d08bcc.mp4","durationSec":952.55,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-15-1-multicore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/15-song-song-da-nhan/15-04-multicore-87d08bcc.mp4","durationSec":952.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1a8fa6c169e082d4","etag":"6829087d1aab468b6a6fc9c6d508951c","kichThuoc":101435078,"giay":958,"goc":1794927799831,"noiDung":"307fac49b0f35d61"},
       "parts": [
         {"t":0,"den":129.96,"ten":"Mở đầu · bài này học gì"},
         {"t":129.96,"den":293.72,"ten":"Slide 5 chương 20"},
@@ -6535,7 +6535,7 @@
         {"t":942.09,"vi":"Bài sau, ASM.a, ta vào phần thực hành hợp ngữ: câu lệnh, chỉ thị và macro. Hẹn gặp bạn."}
       ]
     },
-    "cea201-2-0-slides-hieu-nang-amdahl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/02-tien-hoa-hieu-nang/02-01-slide-hieu-nang-cpi-amdahl-093c6843.mp4","durationSec":1445.11,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-2-0-slides-hieu-nang-amdahl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/02-tien-hoa-hieu-nang/02-01-slide-hieu-nang-cpi-amdahl-093c6843.mp4","durationSec":1445.11,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"022ba325c45a05d5","etag":"cb6efb14144cbcb4f408d5d31d72da4b","kichThuoc":191877930,"giay":1450,"goc":1796402613402,"noiDung":"e8f87d8c37b5ff1c"},
       "parts": [
         {"t":0,"den":95.45,"ten":"Ôn nhanh · hôm nay · Slide 1 · Performance Concepts"},
         {"t":95.45,"den":181.96,"ten":"Slide 3 · Microprocessor Speed"},
@@ -6737,7 +6737,7 @@
         {"t":1437.77,"vi":"Bài sau, mình ôn nhanh lịch sử máy tính và định luật Moore bằng mô phỏng."}
       ]
     },
-    "cea201-2-1-history-moore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/02-tien-hoa-hieu-nang/02-02-lich-su-va-dinh-luat-moore-97ec22ef.mp4","durationSec":341.82,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-2-1-history-moore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/02-tien-hoa-hieu-nang/02-02-lich-su-va-dinh-luat-moore-97ec22ef.mp4","durationSec":341.82,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0ffaf8f2ba507a83","etag":"08200974c69f5d6a48203a4c66c9f028","kichThuoc":26025564,"giay":347,"goc":1795645645313,"noiDung":"4bc42ac643364475"},
       "parts": [
         {"t":0,"den":88.89,"ten":"Ôn nhanh · hôm nay · Bốn bước tiến hoá"},
         {"t":88.89,"den":213.31,"ten":"Định luật Moore · ⭐ Ngoài giáo trình: Dennard scaling"},
@@ -6789,7 +6789,7 @@
         {"t":332.35,"vi":"Bài sau là 2.2: tính thời gian CPU và định luật Amdahl, đo thật bằng chương trình chạy nhiều luồng."}
       ]
     },
-    "cea201-2-2-performance-amdahl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/02-tien-hoa-hieu-nang/02-03-hieu-nang-cpi-mips-amdahl-f73a4971.mp4","durationSec":430.61,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-2-2-performance-amdahl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/02-tien-hoa-hieu-nang/02-03-hieu-nang-cpi-mips-amdahl-f73a4971.mp4","durationSec":430.61,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"05e9965ffc7a4e72","etag":"4f6b796c3be49fc1e2adf353a8a371ec","kichThuoc":31290307,"giay":436,"goc":1795646445976,"noiDung":"0e7e5e5ff1e81eb9"},
       "parts": [
         {"t":0,"den":111.19,"ten":"Ôn nhanh · hôm nay · Máy nào nhanh hơn?"},
         {"t":111.19,"den":211.86,"ten":"Thời gian CPU — ví dụ có lời giải"},
@@ -6856,7 +6856,7 @@
         {"t":421.47,"vi":"Chương 3 mở ra bên trong CPU: chu trình nạp và thi hành lệnh, ngắt, và bus."}
       ]
     },
-    "cea201-3-0a-slides-chu-trinh-lenh-ngat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-01-slide-chu-trinh-lenh-va-ngat-6fe2d14c.mp4","durationSec":1100.43,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-3-0a-slides-chu-trinh-lenh-ngat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-01-slide-chu-trinh-lenh-va-ngat-6fe2d14c.mp4","durationSec":1100.43,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"e15c9d3826ac9b26","etag":"8cb43348d9e9af0d1a16f437ba4cb629","kichThuoc":136652138,"giay":1106,"goc":1795648461925,"noiDung":"29533d92ae167aac"},
       "parts": [
         {"t":0,"den":95.96,"ten":"Ôn nhanh · hôm nay · Slide 1 · A Top-Level View"},
         {"t":95.96,"den":201.4,"ten":"Slide 3 · Figure 3.1, phần cứng vs phần mềm"},
@@ -7008,7 +7008,7 @@
         {"t":1089.66,"vi":"Bài sau là nửa còn lại của Chương 3: bus, phân xử bus, PCI Express, và kết nối điểm điểm."}
       ]
     },
-    "cea201-3-0b-slides-bus-pcie-qpi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-02-slide-bus-pcie-qpi-998e3969.mp4","durationSec":1039.93,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-3-0b-slides-bus-pcie-qpi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-02-slide-bus-pcie-qpi-998e3969.mp4","durationSec":1039.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"46ae4b8d4c942374","etag":"a6aa1d8f9f80d5d1e8046e7e13d712d4","kichThuoc":143269619,"giay":1045,"goc":1795652232398,"noiDung":"cf98ef2042cfca50"},
       "parts": [
         {"t":0,"den":101.3,"ten":"Mở đầu · bài này học gì"},
         {"t":101.3,"den":190.26,"ten":"Bẫy: người ta hay nói bus PCIe"},
@@ -7195,7 +7195,7 @@
         {"t":1031,"vi":"Bài sau, 3.1, ta ôn lại thành phần máy tính và chu trình lệnh, có gdb chạy thật."}
       ]
     },
-    "cea201-3-1-components-cycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-03-thanh-phan-va-chu-trinh-lenh-985b4d95.mp4","durationSec":503.47,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-3-1-components-cycle": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-03-thanh-phan-va-chu-trinh-lenh-985b4d95.mp4","durationSec":503.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2598cce393f3a2ee","etag":"ef642bed2fa1ace5ae01f1d7763cd7de","kichThuoc":49395525,"giay":509,"goc":1795646402000,"noiDung":"e66bdab14cb00feb"},
       "parts": [
         {"t":0,"den":97.73,"ten":"Mở đầu · bài này học gì"},
         {"t":97.73,"den":196.62,"ten":"Bước một, nạp"},
@@ -7288,7 +7288,7 @@
         {"t":492.64,"vi":"Bài sau, 3.2, tính độ rộng bus: bao nhiêu dây địa chỉ thì đánh được bao nhiêu ô nhớ, và bus chở nhanh cỡ nào."}
       ]
     },
-    "cea201-3-2-bus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-04-bus-va-ket-noi-94e8050a.mp4","durationSec":496.58,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-3-2-bus": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/03-tong-the-ket-noi/03-04-bus-va-ket-noi-94e8050a.mp4","durationSec":496.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"103cc86560fc1eb6","etag":"57a46b6926dfd104e0130f87a312a3bd","kichThuoc":51380020,"giay":502,"goc":1795647544497,"noiDung":"c215544b000beabf"},
       "parts": [
         {"t":0,"den":170.1,"ten":"Mở đầu · bài này học gì"},
         {"t":170.1,"den":345.86,"ten":"Vì sao n dây địa chỉ đánh được…"},
@@ -7386,7 +7386,7 @@
         {"t":487.71,"vi":"Chương 4 bước vào bộ nhớ cache: vì sao một bộ nhớ nhỏ mà nhanh lại làm cả máy chạy nhanh hơn."}
       ]
     },
-    "cea201-4-0a-slides-phan-cap-bo-nho-locality": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-01-slide-phan-cap-bo-nho-locality-dfd977dd.mp4","durationSec":1666.03,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-4-0a-slides-phan-cap-bo-nho-locality": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-01-slide-phan-cap-bo-nho-locality-dfd977dd.mp4","durationSec":1666.03,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9d97e92172687ced","etag":"6e9616d56c14453f069ac5f5b487e688","kichThuoc":215721432,"giay":1671,"goc":1795653858844,"noiDung":"190631d3cab4b2ab"},
       "parts": [
         {"t":0,"den":113.04,"ten":"Mở đầu · bài này học gì"},
         {"t":113.04,"den":192.6,"ten":"Bẫy đề: cục bộ là tính chất của…"},
@@ -7697,7 +7697,7 @@
         {"t":1656.33,"vi":"Bài sau, 4.0b, ta mở cache ra xem bên trong: các yếu tố thiết kế và ánh xạ trực tiếp."}
       ]
     },
-    "cea201-4-0b-slides-cache-anh-xa-truc-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-02-slide-cache-anh-xa-truc-tiep-dc6fa391.mp4","durationSec":1694.05,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-4-0b-slides-cache-anh-xa-truc-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-02-slide-cache-anh-xa-truc-tiep-dc6fa391.mp4","durationSec":1694.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4cdb720c1729e7c9","etag":"717df67db967f46cf4b2c9bb0de92a8c","kichThuoc":207777259,"giay":1699,"goc":1796451184928,"noiDung":"c94f664240ab6a27"},
       "parts": [
         {"t":0,"den":86.33,"ten":"Mở đầu · bài này học gì"},
         {"t":86.33,"den":197.32,"ten":"Slide 2, Figure 5.1"},
@@ -8010,7 +8010,7 @@
         {"t":1685.17,"vi":"Bài sau, 4.0c, ta học kỹ kết hợp theo tập, thuật toán thay thế và chính sách ghi."}
       ]
     },
-    "cea201-4-0c-slides-set-associative-thay-the-ghi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-03-slide-set-associative-thay-the-ghi-c844d879.mp4","durationSec":1765.71,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-4-0c-slides-set-associative-thay-the-ghi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-03-slide-set-associative-thay-the-ghi-c844d879.mp4","durationSec":1765.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1be804387cedc20f","etag":"0fecf668e4285d4edd05be63d654f595","kichThuoc":232037158,"giay":1771,"goc":1795654571684,"noiDung":"b1f31beb0ad4d377"},
       "parts": [
         {"t":0,"den":91.45,"ten":"Mở đầu · bài này học gì"},
         {"t":91.45,"den":229.79,"ten":"Bẫy: nhãn 16 kline Cache nghĩa là mười…"},
@@ -8338,7 +8338,7 @@
         {"t":1757.86,"vi":"Bài sau, 4.1, ta xem lại tính cục bộ và nguyên lý cache trên mã thật."}
       ]
     },
-    "cea201-4-1-locality": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-04-tinh-cuc-bo-nguyen-ly-cache-7cade395.mp4","durationSec":630.07,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-4-1-locality": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-04-tinh-cuc-bo-nguyen-ly-cache-7cade395.mp4","durationSec":630.07,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1ff2ecc79cfa10c5","etag":"c569406c3bcd4b60c464c9d4a85efef4","kichThuoc":61339849,"giay":635,"goc":1795649920108,"noiDung":"16a47bd6fd3101af"},
       "parts": [
         {"t":0,"den":85.01,"ten":"Mở đầu · bài này học gì"},
         {"t":85.01,"den":185.55,"ten":"Ví dụ trên slide"},
@@ -8463,7 +8463,7 @@
         {"t":621.15,"vi":"Bài sau, 4.2, ta luyện ánh xạ cache và thay thế, dạng bài tính hay gặp nhất trong đề."}
       ]
     },
-    "cea201-4-2-mapping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-05-anh-xa-cache-thay-the-402f4321.mp4","durationSec":602.73,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-4-2-mapping": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/04-bo-nho-cache/04-05-anh-xa-cache-thay-the-402f4321.mp4","durationSec":602.73,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b54890faa003ed79","etag":"134b00317accf79370495c2529a44f02","kichThuoc":67092170,"giay":608,"goc":1795648835844,"noiDung":"d38f6e15b7115a34"},
       "parts": [
         {"t":0,"den":151.03,"ten":"Mở đầu · bài này học gì"},
         {"t":151.03,"den":287.15,"ten":"Ví dụ bốn đường nghĩa là có bốn…"},
@@ -8585,7 +8585,7 @@
         {"t":592.49,"vi":"Chương 5 đi vào chính bộ nhớ trong: DRAM, SRAM, ROM, và cách sửa lỗi bộ nhớ."}
       ]
     },
-    "cea201-5-0a-slides-dram-sram-rom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-01-slide-dram-sram-rom-40d158d2.mp4","durationSec":1599.33,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-5-0a-slides-dram-sram-rom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-01-slide-dram-sram-rom-40d158d2.mp4","durationSec":1599.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8f31f44a5a107705","etag":"684136aae9cb613643ceecfbaf873524","kichThuoc":187753448,"giay":1605,"goc":1794855910554,"noiDung":"bcf16f4071a62f26"},
       "parts": [
         {"t":0,"den":95.26,"ten":"Mở đầu · bài này học gì"},
         {"t":95.26,"den":182.53,"ten":"Bẫy: Data in và Sense thường là cùng…"},
@@ -8926,7 +8926,7 @@
         {"t":1589.6,"vi":"Bài sau, 5.0b, ta đi tiếp mã Hamming, rồi DDR SDRAM và các công nghệ nhớ mới."}
       ]
     },
-    "cea201-5-0b-slides-sua-loi-ddr-edram-cong-nghe-moi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-02-slide-sua-loi-ddr-flash-69031db6.mp4","durationSec":1525.72,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-5-0b-slides-sua-loi-ddr-edram-cong-nghe-moi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-02-slide-sua-loi-ddr-flash-69031db6.mp4","durationSec":1525.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9d3a4eb01f233e95","etag":"a4b3095fee591d9dd5a09bddea9af9fe","kichThuoc":191962144,"giay":1531,"goc":1794858495281,"noiDung":"a361daa7e74a4369"},
       "parts": [
         {"t":0,"den":88.6,"ten":"Mở đầu · bài này học gì"},
         {"t":88.6,"den":204.45,"ten":"Bẫy: vị trí đánh số từ 1"},
@@ -9234,7 +9234,7 @@
         {"t":1516.66,"vi":"Bài sau, 5.1, ta gom lại RAM, ROM, DRAM và SRAM bằng các lab ngắn."}
       ]
     },
-    "cea201-5-1-ram-rom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-03-ram-rom-dram-sram-024e24a6.mp4","durationSec":567.74,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-5-1-ram-rom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-03-ram-rom-dram-sram-024e24a6.mp4","durationSec":567.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"db6dad129d9e0413","etag":"4abbc576be3471045e640926cf0554a8","kichThuoc":56238015,"giay":573,"goc":1794858839346,"noiDung":"d4dccd1e92348ce9"},
       "parts": [
         {"t":0,"den":139.93,"ten":"Mở đầu · bài này học gì"},
         {"t":139.93,"den":223.76,"ten":"Slide 7 so sánh hai loại"},
@@ -9342,7 +9342,7 @@
         {"t":559.52,"vi":"Bài sau, 5.2, ta ghép chip thành thanh RAM và xem mã sửa lỗi bắt bit lật ra sao."}
       ]
     },
-    "cea201-5-2-error-correction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-04-to-chuc-bo-nho-sua-loi-58580a8f.mp4","durationSec":552.09,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-5-2-error-correction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/05-bo-nho-trong/05-04-to-chuc-bo-nho-sua-loi-58580a8f.mp4","durationSec":552.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7bc303075a6a0199","etag":"cb92b6decfd589c8c52576174fce1339","kichThuoc":50660321,"giay":557,"goc":1794856828895,"noiDung":"75b3ccdd2911ed67"},
       "parts": [
         {"t":0,"den":183,"ten":"Mở đầu · bài này học gì"},
         {"t":183,"den":321.69,"ten":"Lật hai bit"},
@@ -9454,7 +9454,7 @@
         {"t":543.85,"vi":"Bài sau là quiz Chương 5, rồi sang Chương 6: đĩa từ, RAID và SSD."}
       ]
     },
-    "cea201-6-0a-slides-dia-tu-va-raid-0-1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-01-slide-dia-tu-raid-0-1-2-eaecbfda.mp4","durationSec":1543.45,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-6-0a-slides-dia-tu-va-raid-0-1-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-01-slide-dia-tu-raid-0-1-2-eaecbfda.mp4","durationSec":1543.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f08364a0ac520f61","etag":"c88fe2b4b104f50e06159a9c2a7d093b","kichThuoc":211050795,"giay":1549,"goc":1794865415244,"noiDung":"b08e05da97b43fbb"},
       "parts": [
         {"t":0,"den":114.55,"ten":"Mở đầu · bài này học gì"},
         {"t":114.55,"den":197.25,"ten":"Slide 2, Magnetic Disk"},
@@ -9768,7 +9768,7 @@
         {"t":1533.94,"vi":"Bài sau, 6.0b, ta đi tiếp RAID 3 tới 6, SSD, đĩa quang và băng từ."}
       ]
     },
-    "cea201-6-0b-slides-raid-ssd-quang-bang-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-02-slide-raid-ssd-quang-bang-tu-151281cf.mp4","durationSec":2223.19,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-6-0b-slides-raid-ssd-quang-bang-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-02-slide-raid-ssd-quang-bang-tu-151281cf.mp4","durationSec":2223.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b3ab90bc09ce4042","etag":"70ec6af8a7a99ccece2d51ed4df49146","kichThuoc":268304136,"giay":2228,"goc":1794867340664,"noiDung":"96973a5f5070bc4e"},
       "parts": [
         {"t":0,"den":96.19,"ten":"Mở đầu · bài này học gì"},
         {"t":96.19,"den":219.47,"ten":"Bẫy: RAID 3 truyền khối lớn rất nhanh"},
@@ -10199,7 +10199,7 @@
         {"t":2215.76,"vi":"Bài sau, 6.1, ta gom cả chương về đĩa từ trong một bài khái niệm ngắn."}
       ]
     },
-    "cea201-6-1-magnetic-disk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-03-dia-tu-cach-luu-du-lieu-36ae964b.mp4","durationSec":725.15,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-6-1-magnetic-disk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-03-dia-tu-cach-luu-du-lieu-36ae964b.mp4","durationSec":725.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"db714ea262621b16","etag":"8f8f58c8052f032a644dc5dd5a2bff3c","kichThuoc":77499745,"giay":730,"goc":1794863811680,"noiDung":"fc79046872bf9508"},
       "parts": [
         {"t":0,"den":179.91,"ten":"Mở đầu · bài này học gì"},
         {"t":179.91,"den":291.1,"ten":"Đề hay hỏi"},
@@ -10346,7 +10346,7 @@
         {"t":718.18,"vi":"Bài sau là 6.2: RAID, SSD và lưu trữ quang."}
       ]
     },
-    "cea201-6-2-raid-ssd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-04-raid-ssd-luu-tru-quang-89d4c190.mp4","durationSec":695.19,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-6-2-raid-ssd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/06-bo-nho-ngoai/06-04-raid-ssd-luu-tru-quang-89d4c190.mp4","durationSec":695.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1906559a8f823238","etag":"0002b8fbd1729766b46a52f54697c122","kichThuoc":68216822,"giay":700,"goc":1794862412563,"noiDung":"f10b5db9f4a10361"},
       "parts": [
         {"t":0,"den":89.35,"ten":"Mở đầu · bài này học gì"},
         {"t":89.35,"den":260.37,"ten":"Ý thứ hai là soi gương"},
@@ -10475,7 +10475,7 @@
         {"t":687.5,"vi":"Bài sau là quiz Chương 6, rồi sang Chương 7: vào ra, ngắt và DMA."}
       ]
     },
-    "cea201-7-0a-slides-module-io-programmed-ngat-dma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/07-nhap-xuat/07-01-slide-module-io-hoi-vong-ngat-d5793028.mp4","durationSec":2125.66,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-7-0a-slides-module-io-programmed-ngat-dma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/07-nhap-xuat/07-01-slide-module-io-hoi-vong-ngat-d5793028.mp4","durationSec":2125.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"79d53e9c79d5bfbc","etag":"26c11ce1521f36e2b1a4eae3a1bffe57","kichThuoc":257491581,"giay":2131,"goc":1794874669843,"noiDung":"bcaa2d9f8e28350b"},
       "parts": [
         {"t":0,"den":80.86,"ten":"Mở đầu · bài này học gì"},
         {"t":80.86,"den":181.82,"ten":"Slide 2, Figure 8.1"},
@@ -10892,7 +10892,7 @@
         {"t":2114.6,"vi":"Bài sau, 7.0b, ta mổ DMA: ăn trộm nhịp, truy cập cache trực tiếp, kênh vào ra và các chuẩn ghép nối."}
       ]
     },
-    "cea201-7-0b-slides-dma-dca-kenh-io-chuan-ghep-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/07-nhap-xuat/07-02-slide-dma-dca-kenh-chuan-ghep-noi-ffc918d5.mp4","durationSec":1863.22,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-7-0b-slides-dma-dca-kenh-io-chuan-ghep-noi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/07-nhap-xuat/07-02-slide-dma-dca-kenh-chuan-ghep-noi-ffc918d5.mp4","durationSec":1863.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"7b0bdf35d12cfa63","etag":"dcabd6ebb0c27012b7f09031aa053feb","kichThuoc":237334075,"giay":1868,"goc":1794871664155,"noiDung":"c9b3b1e54b3cdf05"},
       "parts": [
         {"t":0,"den":98.58,"ten":"Mở đầu · bài này học gì"},
         {"t":98.58,"den":201.42,"ten":"Bẫy: ăn trộm chu kỳ không phải là…"},
@@ -11243,7 +11243,7 @@
         {"t":1856.55,"vi":"Bài sau, 7.1, ta ôn gọn mô-đun vào ra và ba kỹ thuật bằng mô phỏng."}
       ]
     },
-    "cea201-7-1-io-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/07-nhap-xuat/07-03-module-io-ba-ky-thuat-3bb0f1d3.mp4","durationSec":814.77,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-7-1-io-techniques": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/07-nhap-xuat/07-03-module-io-ba-ky-thuat-3bb0f1d3.mp4","durationSec":814.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"37e45353861a60be","etag":"32d66fec7b30f9abe773bcc805785e52","kichThuoc":83953398,"giay":820,"goc":1794867044781,"noiDung":"2c8b2a36ba21aeef"},
       "parts": [
         {"t":0,"den":130.37,"ten":"Mở đầu · bài này học gì"},
         {"t":130.37,"den":307.89,"ten":"Slide 8 liệt kê ba câu trả lời"},
@@ -11405,7 +11405,7 @@
         {"t":807.74,"vi":"Bài sau là quiz Chương 7, rồi sang Chương 8: hệ điều hành và lập lịch."}
       ]
     },
-    "cea201-8-0a-slides-he-dieu-hanh-lap-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/08-ho-tro-he-dieu-hanh/08-01-slide-he-dieu-hanh-lap-lich-c24bf988.mp4","durationSec":1844.8,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-8-0a-slides-he-dieu-hanh-lap-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/08-ho-tro-he-dieu-hanh/08-01-slide-he-dieu-hanh-lap-lich-c24bf988.mp4","durationSec":1844.8,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"668800199f0983a5","etag":"7b7f014c7e82e7115b04085a863b26e3","kichThuoc":230792348,"giay":1850,"goc":1794872559795,"noiDung":"9274e3af60b4263a"},
       "parts": [
         {"t":0,"den":119.49,"ten":"Mở đầu · bài này học gì"},
         {"t":119.49,"den":225.14,"ten":"Bẫy: hỏi giao diện nào ngăn phần cứng…"},
@@ -11778,7 +11778,7 @@
         {"t":1835.21,"vi":"Bài sau, 8.0b, ta xem hệ điều hành quản lý bộ nhớ: hoán đổi, phân trang, bộ nhớ ảo và TLB."}
       ]
     },
-    "cea201-8-0b-slides-quan-ly-bo-nho-phan-trang-tlb-x86-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/08-ho-tro-he-dieu-hanh/08-02-slide-quan-ly-bo-nho-phan-trang-tlb-b3ecde9c.mp4","durationSec":2224.01,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-8-0b-slides-quan-ly-bo-nho-phan-trang-tlb-x86-arm": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/08-ho-tro-he-dieu-hanh/08-02-slide-quan-ly-bo-nho-phan-trang-tlb-b3ecde9c.mp4","durationSec":2224.01,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"188d0a1bc4469df5","etag":"7e2c78eb0bff2cebf6ae6fa2bf911d1b","kichThuoc":272570677,"giay":2229,"goc":1794877632895,"noiDung":"53ae22cf67a1ff0e"},
       "parts": [
         {"t":0,"den":87.47,"ten":"Mở đầu · bài này học gì"},
         {"t":87.47,"den":263.81,"ten":"Vì sao cần?"},
@@ -12220,7 +12220,7 @@
         {"t":2215.34,"vi":"Bài sau, 8.1, ta gom cả chương lại: lập lịch, quản lý bộ nhớ và bộ nhớ ảo, kèm bài tập."}
       ]
     },
-    "cea201-8-1-os-support": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/08-ho-tro-he-dieu-hanh/08-03-lap-lich-quan-ly-bo-nho-bo-nho-ao-c81c5aed.mp4","durationSec":987.72,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-8-1-os-support": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/08-ho-tro-he-dieu-hanh/08-03-lap-lich-quan-ly-bo-nho-bo-nho-ao-c81c5aed.mp4","durationSec":987.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"23115df8a1e8e09f","etag":"c5d45c22997f2f91efcbafa0c6fb366d","kichThuoc":101688872,"giay":993,"goc":1794874375914,"noiDung":"04995e8de927f21b"},
       "parts": [
         {"t":0,"den":181.85,"ten":"Mở đầu · bài này học gì"},
         {"t":181.85,"den":260.57,"ten":"Ảnh a: A đang chạy và nắm quyền"},
@@ -12424,7 +12424,7 @@
         {"t":980.17,"vi":"Bài sau là quiz Chương 8, rồi sang Chương 9: đại số Boole và cổng logic."}
       ]
     },
-    "cea201-9-0a-slides-dai-so-boole-mach-to-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-01-slide-dai-so-boole-mach-to-hop-5679af60.mp4","durationSec":2030.12,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-9-0a-slides-dai-so-boole-mach-to-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-01-slide-dai-so-boole-mach-to-hop-5679af60.mp4","durationSec":2030.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9ab1edf0a0769f83","etag":"a5680af0aca0f31e3c6d85c340151475","kichThuoc":222353151,"giay":2035,"goc":1794884348933,"noiDung":"140a6fe4632dd39e"},
       "parts": [
         {"t":0,"den":120.16,"ten":"Mở đầu · bài này học gì"},
         {"t":120.16,"den":205.83,"ten":"Bẫy: đây không phải đại số thường"},
@@ -12835,7 +12835,7 @@
         {"t":2021.86,"vi":"Bài sau, 9.0b, ta xem bộ giải mã, ROM, bộ cộng, và mạch tuần tự biết nhớ."}
       ]
     },
-    "cea201-9-0b-slides-giai-ma-rom-cong-mach-tuan-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-02-slide-giai-ma-rom-cong-mach-tuan-tu-82e8fcee.mp4","durationSec":1988.22,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-9-0b-slides-giai-ma-rom-cong-mach-tuan-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-02-slide-giai-ma-rom-cong-mach-tuan-tu-82e8fcee.mp4","durationSec":1988.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"48b95320e1866f0e","etag":"40f1ac87107876c41126c2ed9a865c2b","kichThuoc":213323551,"giay":1993,"goc":1794881768560,"noiDung":"1d2eafeacc3b55c8"},
       "parts": [
         {"t":0,"den":89.71,"ten":"Mở đầu · bài này học gì"},
         {"t":89.71,"den":173.93,"ten":"Bẫy: chip thật thường có thêm chân enable"},
@@ -13230,7 +13230,7 @@
         {"t":1980.95,"vi":"Bài sau, 9.1, ta ôn lại cổng logic và đại số Boole bằng bài đọc và lab."}
       ]
     },
-    "cea201-9-1-boolean-gates": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-03-dai-so-boole-cong-logic-fa096dc4.mp4","durationSec":874.1,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-9-1-boolean-gates": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-03-dai-so-boole-cong-logic-fa096dc4.mp4","durationSec":874.1,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b713c2f7f08d933b","etag":"b293592ad775535821b741931b6adb4d","kichThuoc":77743199,"giay":879,"goc":1794879108052,"noiDung":"f35445d2f52c3e66"},
       "parts": [
         {"t":0,"den":183.32,"ten":"Mở đầu · bài này học gì"},
         {"t":183.32,"den":316.24,"ten":"Muốn so hai số 4 bit"},
@@ -13409,7 +13409,7 @@
         {"t":868.24,"vi":"Bài sau là 9.2: mạch tổ hợp và mạch tuần tự."}
       ]
     },
-    "cea201-9-2-circuits": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-04-mach-to-hop-mach-tuan-tu-ff75a826.mp4","durationSec":704.93,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-9-2-circuits": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/09-logic-so/09-04-mach-to-hop-mach-tuan-tu-ff75a826.mp4","durationSec":704.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c02d00b4468c9816","etag":"42395cfe07a99d6965ed4a6ad3eac2fd","kichThuoc":67793754,"giay":710,"goc":1794877733662,"noiDung":"c51a0054176769c7"},
       "parts": [
         {"t":0,"den":182.16,"ten":"Mở đầu · bài này học gì"},
         {"t":182.16,"den":354.8,"ten":"Đếm xem phải qua bao nhiêu tầng thì…"},
@@ -13548,7 +13548,7 @@
         {"t":698.15,"vi":"Bài sau là quiz Chương 9, rồi sang Chương 10: lệnh máy và tập lệnh."}
       ]
     },
-    "cea201-asm-a-slides-hop-ngu-chi-thi-macro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/16-hop-ngu-marie/16-01-hop-ngu-chi-thi-macro-f279cdbe.mp4","durationSec":2268.04,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-asm-a-slides-hop-ngu-chi-thi-macro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/16-hop-ngu-marie/16-01-hop-ngu-chi-thi-macro-f279cdbe.mp4","durationSec":2268.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"08cdfa602bd0a6bc","etag":"9cf2104bcca334b7e0fb9906634b524f","kichThuoc":272059669,"giay":2273,"goc":1794939704181,"noiDung":"86bd2e184ed3ded8"},
       "parts": [
         {"t":0,"den":83.68,"ten":"Mở đầu · bài này học gì"},
         {"t":83.68,"den":199.24,"ten":"Slide 1: chương 15 của sách Stallings"},
@@ -14017,7 +14017,7 @@
         {"t":2255.38,"vi":"Bài sau, ASM.b: chương trình x86 trọn vẹn, các loại trình hợp dịch, rồi liên kết, nạp và tái định vị. Hẹn gặp bạn."}
       ]
     },
-    "cea201-asm-b-slides-trinh-dich-lien-ket-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/16-hop-ngu-marie/16-02-trinh-dich-lien-ket-nap-bced3de0.mp4","durationSec":2248.53,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-asm-b-slides-trinh-dich-lien-ket-tai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/16-hop-ngu-marie/16-02-trinh-dich-lien-ket-nap-bced3de0.mp4","durationSec":2248.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4edc45eb16f36a68","etag":"bb0e64709183ac6dde3ce3d05058e7a1","kichThuoc":268588808,"giay":2254,"goc":1795019829345,"noiDung":"98c85a13956bb5be"},
       "parts": [
         {"t":0,"den":182.44,"ten":"Mở đầu · bài này học gì"},
         {"t":182.44,"den":361.59,"ten":"Giờ xem cột b chạy từng lệnh với…"},
@@ -14434,7 +14434,7 @@
         {"t":2245.36,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-10-clo-d3342330.mp4","durationSec":839.95,"nguonCau":"srt","nguonPhan":"canh",
+    "cea201-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-03-chuan-dau-ra-10-clo-d3342330.mp4","durationSec":839.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b2e3398d3c55111","etag":"a1e8fc6e07f105c4358f62aaa93ed3fb","kichThuoc":89379618,"giay":845,"goc":1796750792939,"noiDung":"bf7789595126deab"},
       "parts": [
         {"t":0,"den":127.78,"ten":"Ôn nhanh · hôm nay · CLO là gì · phiếu nghiệm thu môn học"},
         {"t":127.78,"den":268.18,"ten":"CLO1 đến CLO3: nền tảng, tiến hoá và hiệu năng"},
@@ -14543,7 +14543,7 @@
         {"t":829.86,"vi":"Bài sau là 0.4 về tài liệu, trình mô phỏng và cách học hiệu quả, bước đệm cuối trước khi mình vào các trang chiếu Chương 1."}
       ]
     },
-    "cea201-cs1-he-dem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-01-he-dem-be16fed6.mp4","durationSec":1818.45,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-cs1-he-dem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-01-he-dem-be16fed6.mp4","durationSec":1818.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"92d8c1e1e5c34b94","etag":"3d6a766756a427bec25759193a8479f3","kichThuoc":189829337,"giay":1824,"goc":1796297802144,"noiDung":"98cdb4a765f2ce23"},
       "parts": [
         {"t":0,"den":94.15,"ten":"Mở đầu · bài này học gì"},
         {"t":94.15,"den":177.98,"ten":"Slide 1: chương 10 của sách Stallings bản…"},
@@ -14905,7 +14905,7 @@
         {"t":1815.29,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-cs2-so-hoc-so-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-02-so-hoc-so-nguyen-70fc669a.mp4","durationSec":2706.88,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-cs2-so-hoc-so-nguyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-02-so-hoc-so-nguyen-70fc669a.mp4","durationSec":2706.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"99d6cfaa85120753","etag":"9e01dada8ae08ed792a9006295d8b646","kichThuoc":295526673,"giay":2712,"goc":1794945041163,"noiDung":"2828c99df8925cba"},
       "parts": [
         {"t":0,"den":111.71,"ten":"Mở đầu · bài này học gì"},
         {"t":111.71,"den":194.16,"ten":"Slide 1: chương 11 của sách Stallings"},
@@ -15438,7 +15438,7 @@
         {"t":2703.79,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-cs3-dau-phay-dong-ieee754": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-03-dau-phay-dong-ieee754-e5e28799.mp4","durationSec":2517.89,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-cs3-dau-phay-dong-ieee754": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-03-dau-phay-dong-ieee754-e5e28799.mp4","durationSec":2517.89,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"43672d39a69b890e","etag":"85d205740fb030b522c02cfb8f10e556","kichThuoc":290139431,"giay":2523,"goc":1794943686252,"noiDung":"0c6720dbd424be75"},
       "parts": [
         {"t":0,"den":134.61,"ten":"Mở đầu · bài này học gì"},
         {"t":134.61,"den":243,"ten":"Ví dụ, khoảng cách Trái Đất tới Mặt…"},
@@ -15926,7 +15926,7 @@
         {"t":2508.64,"vi":"Bài sau, CS.4: khối điều khiển và vi chương trình, nơi vi mã thật sự sống. Hẹn gặp bạn."}
       ]
     },
-    "cea201-cs4-khoi-dieu-khien-vi-chuong-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-04-khoi-dieu-khien-vi-chuong-trinh-9987b497.mp4","durationSec":2741.19,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-cs4-khoi-dieu-khien-vi-chuong-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/19-chuyen-sau/19-04-khoi-dieu-khien-vi-chuong-trinh-9987b497.mp4","durationSec":2741.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b4eeaebd5f19b3c9","etag":"02f851591d0cd806c905b69cd3294b4b","kichThuoc":336110869,"giay":2746,"goc":1794953032425,"noiDung":"8b4d54ad5ed21556"},
       "parts": [
         {"t":0,"den":112.1,"ten":"Mở đầu · bài này học gì"},
         {"t":112.1,"den":228.93,"ten":"Slide 1: Chương 19"},
@@ -16404,7 +16404,7 @@
         {"t":2734.81,"vi":"Cảm ơn bạn đã đi cùng tới cuối, hẹn gặp bạn ở môn sau."}
       ]
     },
-    "cea201-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-cea201-0118e6fe.mp4","durationSec":737.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "cea201-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-01-bat-dau-tai-day-cea201-0118e6fe.mp4","durationSec":737.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7a31b2a34ba66d06","etag":"4272fcf81aa759dff7eba38f6e5c89b4","kichThuoc":62899348,"giay":742,"goc":1795645442198,"noiDung":"832a95adf9f455d8"},
       "parts": [
         {"t":0,"den":89.64,"ten":"Chào bạn · CEA201 · Cùng một vòng lặp, chậm hơn hai mươi lần"},
         {"t":89.64,"den":222.61,"ten":"CEA201 là gì · toà nhà máy tính"},
@@ -16508,7 +16508,7 @@
         {"t":725.87,"vi":"Bài sau, mình đi từng slide đầu tiên của Chương 1: kiến trúc, tổ chức, và cỗ máy IAS của von Neumann."}
       ]
     },
-    "cea201-n1-1-marie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/16-hop-ngu-marie/16-03-viet-chay-marie-b81aed0a.mp4","durationSec":1009.48,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-n1-1-marie": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/16-hop-ngu-marie/16-03-viet-chay-marie-b81aed0a.mp4","durationSec":1009.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"308c7a19889b3f69","etag":"320ee54b4c814f22f5f0bf1b3ab135e8","kichThuoc":92469613,"giay":1015,"goc":1794972535174,"noiDung":"6ba2e2d951dd0ba2"},
       "parts": [
         {"t":0,"den":185.03,"ten":"Mở đầu · bài này học gì"},
         {"t":185.03,"den":344.34,"ten":"Toán hạng thứ hai luôn là AC"},
@@ -16684,7 +16684,7 @@
         {"t":998.91,"vi":"Bài sau, N2.1, ta xem CPU hiện đại đoán trước hướng rẽ nhánh và chạy trước thế nào. Hẹn gặp bạn."}
       ]
     },
-    "cea201-n2-1-branch-prediction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/17-nang-cao-cpu-hien-dai/17-01-du-doan-nhanh-suy-doan-639cb836.mp4","durationSec":853.33,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-n2-1-branch-prediction": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/17-nang-cao-cpu-hien-dai/17-01-du-doan-nhanh-suy-doan-639cb836.mp4","durationSec":853.33,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f02e85efaa830d63","etag":"2730c470e8bf3340071435f9e1e9ff9c","kichThuoc":76106038,"giay":859,"goc":1794927376416,"noiDung":"bbffc06115f77745"},
       "parts": [
         {"t":0,"den":145.6,"ten":"Mở đầu · bài này học gì"},
         {"t":145.6,"den":242.48,"ten":"Bước một, đoán"},
@@ -16859,7 +16859,7 @@
         {"t":844.4,"vi":"Việc chạy suy đoán bị vứt đi vẫn để lại dấu vết trong cache, và đó là Spectre. Hẹn gặp bạn."}
       ]
     },
-    "cea201-n3-1-spectre-meltdown": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/18-nang-cao-bao-mat/18-01-spectre-meltdown-gia-toi-uu-5f60cfdb.mp4","durationSec":904.94,"nguonCau":"srt","nguonPhan":"cau",
+    "cea201-n3-1-spectre-meltdown": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/18-nang-cao-bao-mat/18-01-spectre-meltdown-gia-toi-uu-5f60cfdb.mp4","durationSec":904.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"65ae590b31db396b","etag":"6f2d69480fdf89008e7338cf957829fc","kichThuoc":86122274,"giay":910,"goc":1794936071190,"noiDung":"288016caa0eed26d"},
       "parts": [
         {"t":0,"den":171.94,"ten":"Mở đầu · bài này học gì"},
         {"t":171.94,"den":287.44,"ten":"Bước hai. Ta có mười sáu ô"},
@@ -17039,7 +17039,7 @@
         {"t":901.79,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "cea201-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-04-tai-lieu-simulator-cach-hoc-3d9c4354.mp4","durationSec":644.23,"nguonCau":"srt","nguonPhan":"canh",
+    "cea201-tai-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/computer-organization-and-architecture/00-gioi-thieu-mon-hoc/00-04-tai-lieu-simulator-cach-hoc-3d9c4354.mp4","durationSec":644.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"290feb9a221ee2ea","etag":"6b4d2abb29b1b639349c80e42c1528b1","kichThuoc":65595442,"giay":649,"goc":1796825305629,"noiDung":"3528750c90b1cb12"},
       "parts": [
         {"t":0,"den":119.38,"ten":"Ôn nhanh · hôm nay · Cú sốc lệch số chương"},
         {"t":119.38,"den":227,"ten":"Bảng đối chiếu số chương · Ba công cụ mô phỏng (CLO10)"},

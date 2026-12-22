@@ -2,7 +2,7 @@
   "courseSlug": "operating-systems-for-developers",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "os-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-03-phong-lab-59b5ce50.mp4","durationSec":610.77,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-1-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-03-phong-lab-59b5ce50.mp4","durationSec":610.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55fa0d0028824516","etag":"1503530bde3fc5afa74f36ff7dd5a8d4","kichThuoc":46164130,"giay":616,"goc":1796335727872,"noiDung":"34a24f5e93f63427"},
       "parts": [
         {"t":0,"den":119.9,"ten":"Ôn nhanh · hôm nay · Vì sao cần một Linux vứt đi"},
         {"t":119.9,"den":207.44,"ten":"Chạy thật: kiểm đồ nghề · Mô phỏng: --rm và -v"},
@@ -106,7 +106,7 @@
         {"t":603.23,"vi":"Bài sau, 0.2: vừa đủ ngôn ngữ C để đọc mọi ví dụ của khoá."}
       ]
     },
-    "os-0-2-c-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-04-c-toi-thieu-210d9abd.mp4","durationSec":683.78,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-2-c-toi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-04-c-toi-thieu-210d9abd.mp4","durationSec":683.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a06ffaa49694ffe9","etag":"d985953002ca8fdf93a6fdedbf7541fe","kichThuoc":53104345,"giay":689,"goc":1796335981273,"noiDung":"f9b3ccf81f7f2b0d"},
       "parts": [
         {"t":0,"den":111.28,"ten":"Ôn nhanh · hôm nay · Vì sao hệ điều hành nói tiếng C"},
         {"t":111.28,"den":209.16,"ten":"Chạy thật: pointers.c · Ba vùng địa chỉ"},
@@ -234,7 +234,7 @@
         {"t":675.83,"vi":"Không gian địa chỉ, thanh ghi, tệp đang mở, và một con số gọi là PID."}
       ]
     },
-    "os-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-01-bat-dau-tai-day-18c7974e.mp4","durationSec":913.85,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-01-bat-dau-tai-day-18c7974e.mp4","durationSec":913.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"15de67139844c964","etag":"241490c65a6d46dd8c335e06ee593a49","kichThuoc":75020354,"giay":919,"goc":1796336915774,"noiDung":"1f35ea1da7c87eef"},
       "parts": [
         {"t":0,"den":94.98,"ten":"Chào khoá học · Những con số hằng ngày"},
         {"t":94.98,"den":203.01,"ten":"Vì sao backend và bảo mật cần môn này"},
@@ -394,7 +394,7 @@
         {"t":904.97,"vi":"Bài sau, Bắt đầu tại đây phần hai: học xong làm được gì, và học khoá này thế nào."}
       ]
     },
-    "os-0-9-bat-dau-hoc-xong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-02-bat-dau-hoc-xong-29054e31.mp4","durationSec":519.94,"nguonCau":"srt","nguonPhan":"canh",
+    "os-0-9-bat-dau-hoc-xong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/00-he-dieu-hanh-de-lam-gi/00-02-bat-dau-hoc-xong-29054e31.mp4","durationSec":519.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c3e30268ad6b3009","etag":"5b1912902f54596523d6ae3c3b55f25f","kichThuoc":38282620,"giay":525,"goc":1796336662537,"noiDung":"f1a71bb9cb90f855"},
       "parts": [
         {"t":0,"den":177.39,"ten":"Ôn nhanh · hôm nay · Khoá này đưa bạn tới đâu"},
         {"t":177.39,"den":290.3,"ten":"Điều kiện cần, nói thẳng · Vì sao người mới bỏ môn này"},
@@ -489,7 +489,7 @@
         {"t":509.7,"vi":"Bài sau, 0.1: dựng phòng lab, một Linux vứt đi được, có gcc, strace và đồng bọn."}
       ]
     },
-    "os-1-1-tien-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-01-tien-trinh-la-gi-985f69e6.mp4","durationSec":825.58,"nguonCau":"srt","nguonPhan":"canh",
+    "os-1-1-tien-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-01-tien-trinh-la-gi-985f69e6.mp4","durationSec":825.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dbef7f7d306b66a3","etag":"7deedbc0d4ef4da674b7c4623c13e9be","kichThuoc":90489479,"giay":831,"goc":1796337158437,"noiDung":"fe92f84ce72f5c67"},
       "parts": [
         {"t":0,"den":85.43,"ten":"Ôn nhanh · hôm nay · Tình huống: rò rỉ thật hay không?"},
         {"t":85.43,"den":167.45,"ten":"Bài này cho bạn gì"},
@@ -626,7 +626,7 @@
         {"t":821.02,"vi":"Tiến trình này đã ra đời như thế nào."}
       ]
     },
-    "os-1-2-fork-exec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-02-fork-exec-wait-68c2473b.mp4","durationSec":729.25,"nguonCau":"srt","nguonPhan":"canh",
+    "os-1-2-fork-exec": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-02-fork-exec-wait-68c2473b.mp4","durationSec":729.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"28a003821ac693a4","etag":"26bf2ac8d900d48199c3105d3a4bb646","kichThuoc":56766302,"giay":735,"goc":1796337487658,"noiDung":"2e0a42ac711f3c2b"},
       "parts": [
         {"t":0,"den":136.54,"ten":"Ôn nhanh · hôm nay · Mô phỏng: shell chạy một lệnh"},
         {"t":136.54,"den":223.72,"ten":"Mô phỏng: copy-on-write · Chạy thật: exec() giữ nguyên PID"},
@@ -768,7 +768,7 @@
         {"t":720.47,"vi":"Bài sau, 1.3: chế độ người dùng, chế độ nhân, và ranh giới của lời gọi hệ thống."}
       ]
     },
-    "os-1-3-che-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-03-che-do-nguoi-dung-che-do-nhan-46a62d13.mp4","durationSec":543.28,"nguonCau":"srt","nguonPhan":"canh",
+    "os-1-3-che-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-03-che-do-nguoi-dung-che-do-nhan-46a62d13.mp4","durationSec":543.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"241b15edab4d79b6","etag":"aca0e56e4445cb292e993e395b65fc7d","kichThuoc":42844228,"giay":549,"goc":1796336213495,"noiDung":"92700042a015c812"},
       "parts": [
         {"t":0,"den":141.75,"ten":"Ôn nhanh · hôm nay · Mô phỏng: căn phòng bọc đệm"},
         {"t":141.75,"den":219.23,"ten":"Mô phỏng: lời gọi hàm và lời gọi hệ thống"},
@@ -871,7 +871,7 @@
         {"t":532.92,"vi":"Bài sau, 1.4: trạng thái tiến trình, tín hiệu, và vì sao exit một trăm ba mươi bảy nghĩa là OOM."}
       ]
     },
-    "os-1-4-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-04-trang-thai-tin-hieu-ma-thoat-2b910e13.mp4","durationSec":616.18,"nguonCau":"srt","nguonPhan":"canh",
+    "os-1-4-vong-doi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-04-trang-thai-tin-hieu-ma-thoat-2b910e13.mp4","durationSec":616.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd547b079fbdc3f9","etag":"dc39b83befff1c736552e80e38d19227","kichThuoc":47008495,"giay":621,"goc":1796337482425,"noiDung":"60e9134c3a6a05e1"},
       "parts": [
         {"t":0,"den":120.45,"ten":"Ôn nhanh · hôm nay"},
         {"t":120.45,"den":198.79,"ten":"Chạy thật: dừng rồi cho chạy tiếp"},
@@ -991,7 +991,7 @@
         {"t":606.35,"vi":"Bài sau, 1.5: PID một, hệ thống init, và tiến trình trong container."}
       ]
     },
-    "os-1-5-pid1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-05-pid1-init-container-2618cb49.mp4","durationSec":623.5,"nguonCau":"srt","nguonPhan":"canh",
+    "os-1-5-pid1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/01-tien-trinh/01-05-pid1-init-container-2618cb49.mp4","durationSec":623.5,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9ccc5fa37412e6c7","etag":"103332055e382d88b961126d8ba0d5df","kichThuoc":45710153,"giay":629,"goc":1796337693121,"noiDung":"e77f653ab3d44567"},
       "parts": [
         {"t":0,"den":103.34,"ten":"Ôn nhanh · hôm nay · Tình huống: dừng mất mười giây"},
         {"t":103.34,"den":182.41,"ten":"Vấn đề 1: PID 1 lờ tín hiệu"},
@@ -1104,7 +1104,7 @@
         {"t":617.24,"vi":"Phương pháp USE, và năm phút đầu tiên khi máy chủ có vấn đề."}
       ]
     },
-    "os-10-1-fd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-01-ket-noi-la-fd-0197a6ae.mp4","durationSec":835.77,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-1-fd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-01-ket-noi-la-fd-0197a6ae.mp4","durationSec":835.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"41f11895f0728108","etag":"df00352d587106b13824484cf1b8dd97","kichThuoc":100701242,"giay":841,"goc":1794862174810,"noiDung":"5ccbc4bc41bb0777"},
       "parts": [
         {"t":0,"den":181.86,"ten":"Mở đầu · bài này học gì"},
         {"t":181.86,"den":360.54,"ten":"Bind gắn cổng bảy nghìn"},
@@ -1283,7 +1283,7 @@
         {"t":833.2,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-10-2-blocking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-02-nam-cach-cho-ed9e5593.mp4","durationSec":717.34,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-2-blocking": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-02-nam-cach-cho-ed9e5593.mp4","durationSec":717.34,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fe38ddb67680c9b8","etag":"f2bf4136635d5acb3137469f5654446c","kichThuoc":88130314,"giay":723,"goc":1794864914946,"noiDung":"50805dbee6ec85f9"},
       "parts": [
         {"t":0,"den":183.29,"ten":"Mở đầu · bài này học gì"},
         {"t":183.29,"den":359.05,"ten":"Kết quả: sáu byte sau một nghìn mili…"},
@@ -1449,7 +1449,7 @@
         {"t":714.73,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-10-3-epoll": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-03-select-poll-epoll-f67b6665.mp4","durationSec":835.94,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-3-epoll": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-03-select-poll-epoll-f67b6665.mp4","durationSec":835.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d79957efad427d12","etag":"e5ba97e75bd41901f256382e8a66889e","kichThuoc":105926110,"giay":841,"goc":1794864426718,"noiDung":"91d8a9f0acebbcf4"},
       "parts": [
         {"t":0,"den":181.99,"ten":"Mở đầu · bài này học gì"},
         {"t":181.99,"den":358.37,"ten":"Nó đo một vòng chờ"},
@@ -1632,7 +1632,7 @@
         {"t":833.26,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-10-4-io-uring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-07-io-uring-858e2e2c.mp4","durationSec":908.17,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-4-io-uring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-07-io-uring-858e2e2c.mp4","durationSec":908.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2f8bf52d5c91d233","etag":"40bfb5e7f0f9b6ffd047fc0d33873865","kichThuoc":113954863,"giay":913,"goc":1794870594255,"noiDung":"843cbe19d0616d73"},
       "parts": [
         {"t":0,"den":176.43,"ten":"Mở đầu · bài này học gì"},
         {"t":176.43,"den":254.97,"ten":"Đây là m5 uring của bài 10.2"},
@@ -1812,7 +1812,7 @@
         {"t":905.34,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-10-5-c10k": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-04-c10k-do-that-69fe99e7.mp4","durationSec":749.56,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-5-c10k": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-04-c10k-do-that-69fe99e7.mp4","durationSec":749.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"09dc9ff2bbe85715","etag":"e472d749cfca1802dcadc677ab858dab","kichThuoc":96790622,"giay":755,"goc":1794866804103,"noiDung":"742043d5baaaa030"},
       "parts": [
         {"t":0,"den":101.37,"ten":"Mở đầu · bài này học gì"},
         {"t":101.37,"den":279.73,"ten":"Câu hỏi của bài"},
@@ -1971,7 +1971,7 @@
         {"t":746.9,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-10-6-runtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-05-cung-mot-epoll-c7283fd8.mp4","durationSec":1001.65,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-6-runtime": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-05-cung-mot-epoll-c7283fd8.mp4","durationSec":1001.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4de990575e1c8639","etag":"44151f8f1150728b41ca17bb56b8de50","kichThuoc":136875667,"giay":1007,"goc":1794868231452,"noiDung":"d9e47fe958ca26cc"},
       "parts": [
         {"t":0,"den":150.96,"ten":"Mở đầu · bài này học gì"},
         {"t":150.96,"den":324.89,"ten":"Trước khi đọc strace, xem bằng hình"},
@@ -2171,7 +2171,7 @@
         {"t":999,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-10-7-dia-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-06-dia-trong-event-loop-bc613335.mp4","durationSec":939.84,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-7-dia-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-06-dia-trong-event-loop-bc613335.mp4","durationSec":939.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"82b09ecadcc7c924","etag":"24fb47711b4a74cbd1ffff292a4ef78d","kichThuoc":115556981,"giay":945,"goc":1794869166214,"noiDung":"547ee46977b63381"},
       "parts": [
         {"t":0,"den":178.98,"ten":"Mở đầu · bài này học gì"},
         {"t":178.98,"den":348.67,"ten":"Tệp thử sáu mươi tư mebibyte"},
@@ -2364,7 +2364,7 @@
         {"t":931,"vi":"Bài sau: io uring, vòng đệm chung giữa ứng dụng và nhân, và sendfile. Hẹn gặp bạn."}
       ]
     },
-    "os-10-8-backpressure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-08-backpressure-3ecbea57.mp4","durationSec":1086.47,"nguonCau":"srt","nguonPhan":"cau",
+    "os-10-8-backpressure": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/10-cac-mo-hinh-io/10-08-backpressure-3ecbea57.mp4","durationSec":1086.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bc609e8c1f5f23de","etag":"527504a6f05b56ba6fea53ad54aa6b72","kichThuoc":128356236,"giay":1092,"goc":1794876931305,"noiDung":"73b73f6761ef3d6a"},
       "parts": [
         {"t":0,"den":133.97,"ten":"Mở đầu · bài này học gì"},
         {"t":133.97,"den":307.26,"ten":"Chạy thật, trong container vứt đi"},
@@ -2591,7 +2591,7 @@
         {"t":1083.84,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-11-1-hanh-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-01-hanh-trinh-8063fb1e.mp4","durationSec":1202.21,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-1-hanh-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-01-hanh-trinh-8063fb1e.mp4","durationSec":1202.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"404e6ffa60379263","etag":"92e0615a5eb04f6ccf381d48572e89fa","kichThuoc":138734657,"giay":1207,"goc":1794873048324,"noiDung":"bc7978418462da8c"},
       "parts": [
         {"t":0,"den":150.75,"ten":"Mở đầu · bài này học gì"},
         {"t":150.75,"den":242.74,"ten":"Chạy thật trong container vứt đi"},
@@ -2841,7 +2841,7 @@
         {"t":1195.09,"vi":"Bài sau: xuống dưới thư viện C, tự gọi syscall trần. Hẹn gặp bạn."}
       ]
     },
-    "os-11-2-strace-ltrace": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-03-strace-ltrace-43ef6e61.mp4","durationSec":1225.74,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-2-strace-ltrace": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-03-strace-ltrace-43ef6e61.mp4","durationSec":1225.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"737484967ee37d28","etag":"c708d46922ee92b80ffa5a3bc4973e68","kichThuoc":142238244,"giay":1231,"goc":1794876288164,"noiDung":"31ff3f1f99af031b"},
       "parts": [
         {"t":0,"den":182.46,"ten":"Mở đầu · bài này học gì"},
         {"t":182.46,"den":277.6,"ten":"Đây là hang py"},
@@ -3107,7 +3107,7 @@
         {"t":1223.15,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-11-3-raw": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-02-raw-b1e95a28.mp4","durationSec":888.53,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-3-raw": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-02-raw-b1e95a28.mp4","durationSec":888.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9bd03bc1733bdcd7","etag":"e76500ef8b3c7716e70af5132cfc2052","kichThuoc":99775986,"giay":894,"goc":1794874014239,"noiDung":"88cdc87c809abd74"},
       "parts": [
         {"t":0,"den":154.44,"ten":"Mở đầu · bài này học gì"},
         {"t":154.44,"den":294.83,"ten":"Chạy thật. Chương trình in bốn dòng"},
@@ -3294,7 +3294,7 @@
         {"t":879.39,"vi":"Bài sau: strace và ltrace thực chiến, tìm vì sao chương trình hỏng, treo hay chậm. Hẹn gặp bạn."}
       ]
     },
-    "os-11-4-seccomp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-07-seccomp-26713643.mp4","durationSec":1169.77,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-4-seccomp": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-07-seccomp-26713643.mp4","durationSec":1169.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"92e62c8bb65b4f5d","etag":"a9fe715e64dfedc4b134545b2f550615","kichThuoc":135509567,"giay":1175,"goc":1794883804345,"noiDung":"aeaa9b642829cc11"},
       "parts": [
         {"t":0,"den":164.41,"ten":"Mở đầu · bài này học gì"},
         {"t":164.41,"den":279.39,"ten":"Vì sao? Một cách lách kinh điển là…"},
@@ -3530,7 +3530,7 @@
         {"t":1166.2,"vi":"Hẹn gặp bạn ở chương sau."}
       ]
     },
-    "os-11-5-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-04-chi-phi-d7b84732.mp4","durationSec":1215.38,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-5-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-04-chi-phi-d7b84732.mp4","durationSec":1215.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"071e5640b7d37564","etag":"2f35d5fb59ca1b268b10e3660c55d3e2","kichThuoc":137121492,"giay":1221,"goc":1794877963350,"noiDung":"57be203d6e119922"},
       "parts": [
         {"t":0,"den":180.93,"ten":"Mở đầu · bài này học gì"},
         {"t":180.93,"den":358.74,"ten":"Ở đó một lời gọi hệ thống tốn…"},
@@ -3790,7 +3790,7 @@
         {"t":1212.68,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-11-6-errno-tin-hieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-05-errno-tin-hieu-a4415fa0.mp4","durationSec":1284.87,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-6-errno-tin-hieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-05-errno-tin-hieu-a4415fa0.mp4","durationSec":1284.87,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ec9a98d6a40786c1","etag":"baec84b30a4252200d12ca4fe03dd231","kichThuoc":141580982,"giay":1290,"goc":1794881785802,"noiDung":"83a067318894dc73"},
       "parts": [
         {"t":0,"den":120.42,"ten":"Mở đầu · bài này học gì"},
         {"t":120.42,"den":298.54,"ten":"Chạy thật trong container"},
@@ -4077,7 +4077,7 @@
         {"t":1275.86,"vi":"Bài sau: proc và sys, API thứ hai của nhân, và xem trước eBPF. Hẹn gặp bạn."}
       ]
     },
-    "os-11-7-proc-sys": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-06-proc-sys-d2cc169e.mp4","durationSec":1215.08,"nguonCau":"srt","nguonPhan":"cau",
+    "os-11-7-proc-sys": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/11-loi-goi-he-thong-va-ranh-gioi-nhan/11-06-proc-sys-d2cc169e.mp4","durationSec":1215.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cc31dc6950d8648b","etag":"806773be6155e19db10db0e9741706bd","kichThuoc":136086221,"giay":1220,"goc":1794883158570,"noiDung":"311acc25665a9d85"},
       "parts": [
         {"t":0,"den":143.01,"ten":"Mở đầu · bài này học gì"},
         {"t":143.01,"den":304.03,"ten":"Chạy thật trong container"},
@@ -4314,7 +4314,7 @@
         {"t":1212.37,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-12-1-namespaces": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-01-namespaces-758ef0b7.mp4","durationSec":1176.46,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-1-namespaces": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-01-namespaces-758ef0b7.mp4","durationSec":1176.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e7d658ff36da0a81","etag":"abf990423ae20c3acf3ffd2ce62d2250","kichThuoc":130306984,"giay":1182,"goc":1794888445545,"noiDung":"4d830681b1a17394"},
       "parts": [
         {"t":0,"den":121.43,"ten":"Mở đầu · bài này học gì"},
         {"t":121.43,"den":294.73,"ten":"Chạy thật trên máy của mình"},
@@ -4561,7 +4561,7 @@
         {"t":1169.65,"vi":"Bài sau, 12.2: cgroup, giới hạn tài nguyên bằng tay."}
       ]
     },
-    "os-12-2-cgroups": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-02-cgroups-4894c73c.mp4","durationSec":922.99,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-2-cgroups": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-02-cgroups-4894c73c.mp4","durationSec":922.99,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a5b0551e5652273a","etag":"ae35241662b8b26fffa80b3b4ca866bf","kichThuoc":105129189,"giay":928,"goc":1794887060071,"noiDung":"1fbd3c4a6cb5c125"},
       "parts": [
         {"t":0,"den":134.93,"ten":"Mở đầu · bài này học gì"},
         {"t":134.93,"den":312.74,"ten":"Chạy thật trong một container lab vứt đi"},
@@ -4752,7 +4752,7 @@
         {"t":915.46,"vi":"Bài sau, 12.3: OverlayFS, các lớp của một ảnh container."}
       ]
     },
-    "os-12-3-overlayfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-03-overlayfs-9609321f.mp4","durationSec":1230.71,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-3-overlayfs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-03-overlayfs-9609321f.mp4","durationSec":1230.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4ccdf026d74b889a","etag":"95dc6b6cf7bbc42b3fb62c9739ae37db","kichThuoc":130892539,"giay":1236,"goc":1794888509301,"noiDung":"1aa7007fe322b08a"},
       "parts": [
         {"t":0,"den":121.36,"ten":"Mở đầu · bài này học gì"},
         {"t":121.36,"den":298.41,"ten":"Chạy thật trong một container lab vứt đi"},
@@ -5008,7 +5008,7 @@
         {"t":1221.59,"vi":"Bài sau, 12.4: tự viết một container tí hon bằng unshare, pivot_root và cgroup."}
       ]
     },
-    "os-12-4-mini": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-04-mini-c1aaa415.mp4","durationSec":1281.05,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-4-mini": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-04-mini-c1aaa415.mp4","durationSec":1281.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"44b815485fcc4e38","etag":"5eef13bb539d35112ea61243a9966024","kichThuoc":137479168,"giay":1286,"goc":1794892629929,"noiDung":"c38ed65bb04ecc5d"},
       "parts": [
         {"t":0,"den":180.09,"ten":"Mở đầu · bài này học gì"},
         {"t":180.09,"den":349.85,"ten":"Giờ vào một container lab vứt đi"},
@@ -5261,7 +5261,7 @@
         {"t":1272.24,"vi":"Bài sau, 12.5: nối mạng cho container bằng tay, với veth, bridge và NAT."}
       ]
     },
-    "os-12-5-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-05-mang-9e624b3f.mp4","durationSec":984.5,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-5-mang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-05-mang-9e624b3f.mp4","durationSec":984.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"73ed95a92dd1bb25","etag":"0cbd7fab77111fe5e70ac54d06295a30","kichThuoc":106676588,"giay":990,"goc":1794893547479,"noiDung":"3011b172ff39f672"},
       "parts": [
         {"t":0,"den":139.97,"ten":"Mở đầu · bài này học gì"},
         {"t":139.97,"den":314.07,"ten":"Chạy thật trong một container lab vứt đi"},
@@ -5446,7 +5446,7 @@
         {"t":976.24,"vi":"dockerd, containerd, shim, runc, và tệp config.json."}
       ]
     },
-    "os-12-6-runc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-06-runc-013c5a5a.mp4","durationSec":1347.2,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-6-runc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-06-runc-013c5a5a.mp4","durationSec":1347.2,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d8f40f4c66c1c10e","etag":"0d12336fef8b7f48cc50ea0c4d6a6ddc","kichThuoc":149245464,"giay":1352,"goc":1794895944612,"noiDung":"e645cb990678d977"},
       "parts": [
         {"t":0,"den":182.56,"ten":"Mở đầu · bài này học gì"},
         {"t":182.56,"den":356.16,"ten":"PID của sleep là 2384298"},
@@ -5711,7 +5711,7 @@
         {"t":1341.22,"vi":"Nhiều container chung namespace, và viết Dockerfile cho đúng."}
       ]
     },
-    "os-12-7-pod-dockerfile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-07-pod-dockerfile-d8d3504e.mp4","durationSec":1176.77,"nguonCau":"srt","nguonPhan":"cau",
+    "os-12-7-pod-dockerfile": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/12-container-nhin-tu-nhan/12-07-pod-dockerfile-d8d3504e.mp4","durationSec":1176.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8f2af7b446fecc1f","etag":"6ffb745f10621c9b838d63a944c26c8b","kichThuoc":132370256,"giay":1182,"goc":1794899348368,"noiDung":"fff3fcf5e01b12b5"},
       "parts": [
         {"t":0,"den":178.72,"ten":"Mở đầu · bài này học gì"},
         {"t":178.72,"den":355.04,"ten":"Container ba, đóng vai sidecar, gia nhập network…"},
@@ -5934,7 +5934,7 @@
         {"t":1174.13,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-13-1-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-01-doc-tep-nhi-phan-24f4949d.mp4","durationSec":1103.22,"nguonCau":"srt","nguonPhan":"cau",
+    "os-13-1-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-01-doc-tep-nhi-phan-24f4949d.mp4","durationSec":1103.22,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"208901e18eb9796d","etag":"6df1b280e2d6184f029cbed08b7a70da","kichThuoc":110013297,"giay":1108,"goc":1794897664413,"noiDung":"aacbe79312a626ae"},
       "parts": [
         {"t":0,"den":184.91,"ten":"Mở đầu · bài này học gì"},
         {"t":184.91,"den":363.82,"ten":"Uname báo x86_64"},
@@ -6158,7 +6158,7 @@
         {"t":1100.58,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-13-2-overflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-02-tran-bo-dem-cee86ba4.mp4","durationSec":1091.19,"nguonCau":"srt","nguonPhan":"cau",
+    "os-13-2-overflow": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-02-tran-bo-dem-cee86ba4.mp4","durationSec":1091.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"03bba067c84a69ea","etag":"fab40cb44fe492ab26dc6f14be73e86f","kichThuoc":110203322,"giay":1096,"goc":1794898262570,"noiDung":"0e58c956e22690db"},
       "parts": [
         {"t":0,"den":183.39,"ten":"Mở đầu · bài này học gì"},
         {"t":183.39,"den":292.98,"ten":"Câu dưới: bốn chữ A thừa tràn sang…"},
@@ -6396,7 +6396,7 @@
         {"t":1088.58,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-13-3-leo-thang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-03-dac-quyen-44bb7605.mp4","durationSec":1092.55,"nguonCau":"srt","nguonPhan":"cau",
+    "os-13-3-leo-thang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-03-dac-quyen-44bb7605.mp4","durationSec":1092.55,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a288c8d685818305","etag":"405923c1a5aece0ebf2d01a43b5da65c","kichThuoc":112237825,"giay":1098,"goc":1796291481788,"noiDung":"4db65c3888728516"},
       "parts": [
         {"t":0,"den":182.16,"ten":"Mở đầu · bài này học gì"},
         {"t":182.16,"den":358.25,"ten":"Máy mình, container vứt đi"},
@@ -6619,7 +6619,7 @@
         {"t":1084.88,"vi":"Bài sau: container nhìn từ bảo mật, và danh sách cứng hoá. Hẹn gặp bạn."}
       ]
     },
-    "os-13-4-container-escape": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-04-container-bao-mat-3590404a.mp4","durationSec":867.09,"nguonCau":"srt","nguonPhan":"cau",
+    "os-13-4-container-escape": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/13-bao-mat-o-tang-he-dieu-hanh/13-04-container-bao-mat-3590404a.mp4","durationSec":867.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d822a97f845b97a2","etag":"57d51f02a0f04292c70ad21976e6bc34","kichThuoc":93837607,"giay":872,"goc":1794899294816,"noiDung":"1f2ba4f1e8564e7c"},
       "parts": [
         {"t":0,"den":183.84,"ten":"Mở đầu · bài này học gì"},
         {"t":183.84,"den":302.87,"ten":"Slide trái: mười bốn capability còn lại so…"},
@@ -6797,7 +6797,7 @@
         {"t":864.44,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-14-1-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-01-ba-nhan-dd84bfac.mp4","durationSec":1016.46,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-1-nhan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-01-ba-nhan-dd84bfac.mp4","durationSec":1016.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a9e7884b04b9448f","etag":"54771e3367d8232199ff9bb424b880c6","kichThuoc":118009542,"giay":1022,"goc":1794905658140,"noiDung":"1769de5b7943d14c"},
       "parts": [
         {"t":0,"den":111.01,"ten":"Mở đầu · bài này học gì"},
         {"t":111.01,"den":284.98,"ten":"Trước khi đọc bảng"},
@@ -6986,7 +6986,7 @@
         {"t":1008.67,"vi":"Bài sau: tiến trình, luồng và tín hiệu trên ba hệ, đo thật. Hẹn gặp bạn."}
       ]
     },
-    "os-14-2-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-03-dich-vu-quan-sat-63a0c3c1.mp4","durationSec":910.78,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-2-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-03-dich-vu-quan-sat-63a0c3c1.mp4","durationSec":910.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fba270f35227c557","etag":"f63adef79a26182e28ec85504645c07e","kichThuoc":124013602,"giay":916,"goc":1794906125405,"noiDung":"55ed5f071c790279"},
       "parts": [
         {"t":0,"den":183.84,"ten":"Mở đầu · bài này học gì"},
         {"t":183.84,"den":363.07,"ten":"Trong 724 tiến trình"},
@@ -7165,7 +7165,7 @@
         {"t":902.24,"vi":"Bài sau: bộ nhớ trên ba hệ, page cache, bộ nhớ nén và swap. Hẹn gặp bạn."}
       ]
     },
-    "os-14-3-wsl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-06-wsl2-docker-desktop-08cd2ce8.mp4","durationSec":841.09,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-3-wsl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-06-wsl2-docker-desktop-08cd2ce8.mp4","durationSec":841.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f32f496b6588e6de","etag":"6dccb2abe366e2a2ad842425baeac1e3","kichThuoc":108592100,"giay":846,"goc":1794906214227,"noiDung":"f93620dda083180a"},
       "parts": [
         {"t":0,"den":180.79,"ten":"Mở đầu · bài này học gì"},
         {"t":180.79,"den":357.23,"ten":"Trên Windows, theo tài liệu"},
@@ -7318,7 +7318,7 @@
         {"t":832.2,"vi":"Bài sau: shell và trình quản lý gói, Bash, zsh và PowerShell. Hẹn gặp bạn."}
       ]
     },
-    "os-14-4-cross": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-08-ma-chay-ba-he-a7c41d56.mp4","durationSec":882.28,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-4-cross": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-08-ma-chay-ba-he-a7c41d56.mp4","durationSec":882.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8f5f6bf5383d6a48","etag":"581c1fc2c907cd696864d8b589f62760","kichThuoc":112926433,"giay":888,"goc":1794907737549,"noiDung":"25c99dfce7083bab"},
       "parts": [
         {"t":0,"den":180.48,"ten":"Mở đầu · bài này học gì"},
         {"t":180.48,"den":358.28,"ten":"So A.TXT với a.txt"},
@@ -7491,7 +7491,7 @@
         {"t":873.6,"vi":"Chương sau: quan sát và tinh chỉnh hiệu năng, perf, flame graph và eBPF. Hẹn gặp bạn."}
       ]
     },
-    "os-14-5-tien-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-02-tien-trinh-ba-he-da8c7471.mp4","durationSec":1091.11,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-5-tien-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-02-tien-trinh-ba-he-da8c7471.mp4","durationSec":1091.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"e8b062e5bba668bb","etag":"6c7aaa4898cd1846068896e16c42899b","kichThuoc":134584568,"giay":1096,"goc":1796295643344,"noiDung":"59e08eca0e1df812"},
       "parts": [
         {"t":0,"den":184.22,"ten":"Mở đầu · bài này học gì"},
         {"t":184.22,"den":357.99,"ten":"Runtime giấu lựa chọn này"},
@@ -7705,7 +7705,7 @@
         {"t":1088.42,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-14-6-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-04-bo-nho-ba-he-5972cd1d.mp4","durationSec":854.21,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-6-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-04-bo-nho-ba-he-5972cd1d.mp4","durationSec":854.21,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9f60832676bf39b5","etag":"69860d860b78c4b2b6c6a7724d6b607f","kichThuoc":104768574,"giay":859,"goc":1794905346001,"noiDung":"8f249f12a8ab7009"},
       "parts": [
         {"t":0,"den":178.83,"ten":"Mở đầu · bài này học gì"},
         {"t":178.83,"den":302.58,"ten":"Để ý ô cuối mỗi hàng"},
@@ -7871,7 +7871,7 @@
         {"t":845.2,"vi":"Bài sau: hệ thống tệp và quyền, ext4, APFS và NTFS. Hẹn gặp bạn."}
       ]
     },
-    "os-14-7-file-system": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-05-he-thong-tep-ba-he-d1e7573a.mp4","durationSec":806.11,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-7-file-system": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-05-he-thong-tep-ba-he-d1e7573a.mp4","durationSec":806.11,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c7e60d1cf33621a8","etag":"5812a882e482280d1742067c1f972b0a","kichThuoc":106733685,"giay":811,"goc":1794906518049,"noiDung":"c7d7b49bfb814ff4"},
       "parts": [
         {"t":0,"den":175.98,"ten":"Mở đầu · bài này học gì"},
         {"t":175.98,"den":354.59,"ten":"Slide của bài web"},
@@ -8032,7 +8032,7 @@
         {"t":803.49,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-14-8-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-07-shell-quan-ly-goi-bfaa9f8d.mp4","durationSec":786.57,"nguonCau":"srt","nguonPhan":"cau",
+    "os-14-8-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/14-windows-va-macos-cho-lap-trinh-vien/14-07-shell-quan-ly-goi-bfaa9f8d.mp4","durationSec":786.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8674f5058c163c96","etag":"18fa19f713985ab956e9ffdabcc0cdb8","kichThuoc":109467190,"giay":792,"goc":1794906239208,"noiDung":"8966ab42947123e3"},
       "parts": [
         {"t":0,"den":182.18,"ten":"Mở đầu · bài này học gì"},
         {"t":182.18,"den":356.13,"ten":"Slide của bài web"},
@@ -8175,7 +8175,7 @@
         {"t":783.9,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-1-perf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-02-perf-flame-graph-04ccf9d6.mp4","durationSec":1371.41,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-1-perf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-02-perf-flame-graph-04ccf9d6.mp4","durationSec":1371.41,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f96ca6d575981c69","etag":"e4ae5215adddc61abccdc1747f4e0336","kichThuoc":151043467,"giay":1377,"goc":1794915227832,"noiDung":"5be0a5ec9f22a843"},
       "parts": [
         {"t":0,"den":134.63,"ten":"Mở đầu · bài này học gì"},
         {"t":134.63,"den":311.48,"ten":"Cuối cùng đếm"},
@@ -8439,7 +8439,7 @@
         {"t":1368.8,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-2-ebpf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-05-ebpf-0858a195.mp4","durationSec":1303.74,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-2-ebpf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-05-ebpf-0858a195.mp4","durationSec":1303.74,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"076109b91c686c55","etag":"0345c31dccf1232f8671ac2ba866710a","kichThuoc":151041844,"giay":1309,"goc":1794910938344,"noiDung":"ff048fa8b515d9f6"},
       "parts": [
         {"t":0,"den":133.27,"ten":"Mở đầu · bài này học gì"},
         {"t":133.27,"den":214.95,"ten":"Cuối cùng chỉ một bản tóm tắt đi…"},
@@ -8699,7 +8699,7 @@
         {"t":1301.09,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-3-sysctl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-07-sysctl-00d7897f.mp4","durationSec":1123.9,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-3-sysctl": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-07-sysctl-00d7897f.mp4","durationSec":1123.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"54a59f6c0fdfa328","etag":"a7f781dba60d7ff1fe6f5b6d2a4a1f6b","kichThuoc":124221409,"giay":1129,"goc":1794929554324,"noiDung":"14b2faa26c988e99"},
       "parts": [
         {"t":0,"den":179.23,"ten":"Mở đầu · bài này học gì"},
         {"t":179.23,"den":297.11,"ten":"Năm luật. Một: tìm nút thắt trước"},
@@ -8928,7 +8928,7 @@
         {"t":1118.7,"vi":"Đo, đổi một thứ, kiểm lại. Hẹn gặp bạn."}
       ]
     },
-    "os-15-4-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-08-cau-chuyen-tinh-chinh-537e3528.mp4","durationSec":1435.31,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-4-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-08-cau-chuyen-tinh-chinh-537e3528.mp4","durationSec":1435.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3554c6b09c73132f","etag":"42c48b1377cc35eac29cd5889fff997a","kichThuoc":162730157,"giay":1441,"goc":1796559399507,"noiDung":"1c10ed8682f0ffe4"},
       "parts": [
         {"t":0,"den":179.22,"ten":"Mở đầu · bài này học gì"},
         {"t":179.22,"den":293.08,"ten":"Slide tóm lại ba cách"},
@@ -9220,7 +9220,7 @@
         {"t":1432.31,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-5-use-red": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-01-use-red-65247084.mp4","durationSec":1220.66,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-5-use-red": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-01-use-red-65247084.mp4","durationSec":1220.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"379b8ed8d9721405","etag":"a50dbf53184ba3be3a246f028010f8d8","kichThuoc":139941198,"giay":1226,"goc":1794909798476,"noiDung":"6579ae0cec0198ff"},
       "parts": [
         {"t":0,"den":178.64,"ten":"Mở đầu · bài này học gì"},
         {"t":178.64,"den":341,"ten":"Thứ tự: RED trước để biết dịch vụ…"},
@@ -9457,7 +9457,7 @@
         {"t":1218.07,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-6-off-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-03-off-cpu-c7a24fed.mp4","durationSec":953.45,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-6-off-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-03-off-cpu-c7a24fed.mp4","durationSec":953.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0fbfab8ec57afb92","etag":"ad73a2a54d371d7e3161eb881dc93b3d","kichThuoc":107858288,"giay":959,"goc":1794913997327,"noiDung":"e569a48db640346f"},
       "parts": [
         {"t":0,"den":184.35,"ten":"Mở đầu · bài này học gì"},
         {"t":184.35,"den":360.97,"ten":"Không còn màu đỏ"},
@@ -9648,7 +9648,7 @@
         {"t":950.81,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-7-profiler": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-04-profiler-ngon-ngu-fe1f4da3.mp4","durationSec":987.66,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-7-profiler": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-04-profiler-ngon-ngu-fe1f4da3.mp4","durationSec":987.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3fc6b9a64828c51c","etag":"0209b107d04a3ef4c7e73ada76a1a530","kichThuoc":117473796,"giay":993,"goc":1794909170471,"noiDung":"208e77fafb4ba84f"},
       "parts": [
         {"t":0,"den":180.97,"ten":"Mở đầu · bài này học gì"},
         {"t":180.97,"den":358.14,"ten":"Mỗi yêu cầu khoảng mười một mili giây…"},
@@ -9834,7 +9834,7 @@
         {"t":985.01,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-15-8-benchmark": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-06-benchmark-7930593f.mp4","durationSec":1280.5,"nguonCau":"srt","nguonPhan":"cau",
+    "os-15-8-benchmark": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/15-quan-sat-va-tinh-chinh/15-06-benchmark-7930593f.mp4","durationSec":1280.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"28427763cd360736","etag":"3b874829df5a49efb6e6e1017ee55c61","kichThuoc":132310067,"giay":1286,"goc":1794929791062,"noiDung":"ffdb6ad89b3c2abd"},
       "parts": [
         {"t":0,"den":184.73,"ten":"Mở đầu · bài này học gì"},
         {"t":184.73,"den":362.6,"ten":"Là page fault"},
@@ -10087,7 +10087,7 @@
         {"t":1277.85,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-16-1-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-06-cau-hoi-fc2bc748.mp4","durationSec":1130.38,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-1-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-06-cau-hoi-fc2bc748.mp4","durationSec":1130.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1ab1230058a4c3c8","etag":"03d1dfe7b7eba74f3663a43e04364038","kichThuoc":123006698,"giay":1136,"goc":1796294636196,"noiDung":"dfc45f61c09bbe60"},
       "parts": [
         {"t":0,"den":97.62,"ten":"Mở đầu · bài này học gì"},
         {"t":97.62,"den":190.72,"ten":"Câu hỏi: một system call tốn bao nhiêu?"},
@@ -10323,7 +10323,7 @@
         {"t":1127.69,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-16-2-bai-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-03-bai-tap-8bfffa6b.mp4","durationSec":867.47,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-2-bai-tap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-03-bai-tap-8bfffa6b.mp4","durationSec":867.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"51a8ce1a048a8d1d","etag":"1b81f31dd38fa49e70395cf15c57669a","kichThuoc":94906327,"giay":873,"goc":1794929563061,"noiDung":"aa47cb5bf1c8090b"},
       "parts": [
         {"t":0,"den":98.76,"ten":"Mở đầu · bài này học gì"},
         {"t":98.76,"den":274.54,"ten":"Bước một: chép bảng"},
@@ -10502,7 +10502,7 @@
         {"t":864.85,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-16-3-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-07-su-co-05cdb72b.mp4","durationSec":1108.31,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-3-su-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-07-su-co-05cdb72b.mp4","durationSec":1108.31,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9653a77ef465e152","etag":"5e745cbd8c74863669a15558b2a7d4b2","kichThuoc":116790259,"giay":1114,"goc":1794930515946,"noiDung":"f55e53fbf9679360"},
       "parts": [
         {"t":0,"den":167.66,"ten":"Mở đầu · bài này học gì"},
         {"t":167.66,"den":320.01,"ten":"Chạy thật. Một máy chủ Node nhỏ trên…"},
@@ -10716,7 +10716,7 @@
         {"t":1105.7,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-16-4-on-tap-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-01-on-tap-1-72b8bafe.mp4","durationSec":1014.97,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-4-on-tap-1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-01-on-tap-1-72b8bafe.mp4","durationSec":1014.97,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"de36cfb12016e194","etag":"e9c4d6d64c09be47aed93cd4e2dd3248","kichThuoc":106336947,"giay":1020,"goc":1796297729294,"noiDung":"f9075a21e53ad915"},
       "parts": [
         {"t":0,"den":104.92,"ten":"Mở đầu · bài này học gì"},
         {"t":104.92,"den":233.36,"ten":"Bước một: che hai cột bên phải"},
@@ -10937,7 +10937,7 @@
         {"t":1012.38,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-16-5-on-tap-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-02-on-tap-2-948216d4.mp4","durationSec":941.15,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-5-on-tap-2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-02-on-tap-2-948216d4.mp4","durationSec":941.15,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"64df2c840a0be18c","etag":"c4e8c3f4517230dad8014d30c24cbba6","kichThuoc":103265857,"giay":946,"goc":1794931550657,"noiDung":"4d42f304352e7341"},
       "parts": [
         {"t":0,"den":95.26,"ten":"Mở đầu · bài này học gì"},
         {"t":95.26,"den":270.83,"ten":"Cuối cùng là mười con số để trích…"},
@@ -11138,7 +11138,7 @@
         {"t":938.39,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-16-6-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-04-bo-nho-f534460f.mp4","durationSec":767.08,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-6-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-04-bo-nho-f534460f.mp4","durationSec":767.08,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"27a85fb8fc56bc03","etag":"e2abcd994bd43746cddc4aecc841b080","kichThuoc":89438941,"giay":772,"goc":1794931101819,"noiDung":"7864fa58650d2846"},
       "parts": [
         {"t":0,"den":184.52,"ten":"Mở đầu · bài này học gì"},
         {"t":184.52,"den":307.18,"ten":"OPT chỉ tám lỗi"},
@@ -11287,7 +11287,7 @@
         {"t":758.19,"vi":"Bài sau: luyện đề Banker, phát hiện deadlock, lập lịch đĩa và semaphore. Hẹn gặp bạn."}
       ]
     },
-    "os-16-7-banker-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-05-banker-dia-8bd4bae7.mp4","durationSec":759.82,"nguonCau":"srt","nguonPhan":"cau",
+    "os-16-7-banker-dia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/16-thi-cu-va-phong-van/16-05-banker-dia-8bd4bae7.mp4","durationSec":759.82,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"624a9bdddc9d710b","etag":"be7d7354dd805aea4d6fcd8554ea9754","kichThuoc":95704424,"giay":765,"goc":1794931352596,"noiDung":"ae9ad2d53dcfddc5"},
       "parts": [
         {"t":0,"den":183.31,"ten":"Mở đầu · bài này học gì"},
         {"t":183.31,"den":355.24,"ten":"Kiểm hai: nằm trong Available"},
@@ -11437,7 +11437,7 @@
         {"t":750.32,"vi":"Bài sau chuyển sang phỏng vấn: hai mươi câu về tiến trình, luồng, lập lịch, khoá và bộ nhớ. Hẹn gặp bạn."}
       ]
     },
-    "os-17-1-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-01-shell-cda2b2c5.mp4","durationSec":1166.02,"nguonCau":"srt","nguonPhan":"cau",
+    "os-17-1-shell": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-01-shell-cda2b2c5.mp4","durationSec":1166.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"57e6842de07940a6","etag":"46c1414d60b72caffee5c51ec17eb3ff","kichThuoc":125405844,"giay":1171,"goc":1794931775486,"noiDung":"52654a4a46dcbb9b"},
       "parts": [
         {"t":0,"den":153.17,"ten":"Mở đầu · bài này học gì"},
         {"t":153.17,"den":332.11,"ten":"Trước khi đọc hợp đồng"},
@@ -11662,7 +11662,7 @@
         {"t":1157.04,"vi":"Bài sau là dự án hai: một máy chủ HTTP có thread pool, đo dưới tải. Hẹn gặp bạn."}
       ]
     },
-    "os-17-2-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-02-server-0021e819.mp4","durationSec":976.66,"nguonCau":"srt","nguonPhan":"cau",
+    "os-17-2-server": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-02-server-0021e819.mp4","durationSec":976.66,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8d1f983a063b2ddc","etag":"bec8fd53e154701defe9e187ae3cc969","kichThuoc":106100745,"giay":982,"goc":1794931964540,"noiDung":"b73249a0302207f6"},
       "parts": [
         {"t":0,"den":178.97,"ten":"Mở đầu · bài này học gì"},
         {"t":178.97,"den":277.95,"ten":"S4: khách im lặng nhận 408. S5: tắt…"},
@@ -11858,7 +11858,7 @@
         {"t":968.88,"vi":"Bài sau là dự án ba: năm sự cố cài sẵn, bạn là người trực. Hẹn gặp bạn."}
       ]
     },
-    "os-17-3-chan-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-03-chan-doan-350396b1.mp4","durationSec":1246.5,"nguonCau":"srt","nguonPhan":"cau",
+    "os-17-3-chan-doan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-03-chan-doan-350396b1.mp4","durationSec":1246.5,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8e0534e6182367e9","etag":"1ee8eeb3569ba401aa3df29691abd6ec","kichThuoc":143484115,"giay":1252,"goc":1794933516913,"noiDung":"858d2d6919c48b6d"},
       "parts": [
         {"t":0,"den":180.44,"ten":"Mở đầu · bài này học gì"},
         {"t":180.44,"den":358.03,"ten":"Bộ chấm bật cả sáu container"},
@@ -12116,7 +12116,7 @@
         {"t":1243.86,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-17-4-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-04-bao-cao-82c6eb25.mp4","durationSec":975.81,"nguonCau":"srt","nguonPhan":"cau",
+    "os-17-4-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-04-bao-cao-82c6eb25.mp4","durationSec":975.81,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"da03ba9f21e6c1a2","etag":"545f564918f0e5161091fd00bb963bab","kichThuoc":104898103,"giay":981,"goc":1794938000226,"noiDung":"39b243d6ac601d66"},
       "parts": [
         {"t":0,"den":155.78,"ten":"Mở đầu · bài này học gì"},
         {"t":155.78,"den":294.54,"ten":"Cuối cùng là việc cần làm"},
@@ -12313,7 +12313,7 @@
         {"t":967.6,"vi":"Bài sau là dự án mở rộng: tự viết một container runtime nhỏ bằng C. Hẹn gặp bạn."}
       ]
     },
-    "os-17-5-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-05-container-4ab8f2fa.mp4","durationSec":1081.09,"nguonCau":"srt","nguonPhan":"cau",
+    "os-17-5-container": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/17-du-an-cuoi-khoa/17-05-container-4ab8f2fa.mp4","durationSec":1081.09,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bc37830e77fd4baa","etag":"3f669408f754869fc0f18300b381d97f","kichThuoc":120732734,"giay":1086,"goc":1794933064718,"noiDung":"8da557ac64473833"},
       "parts": [
         {"t":0,"den":184.9,"ten":"Mở đầu · bài này học gì"},
         {"t":184.9,"den":273.71,"ten":"Xem hai tiến trình theo thời gian"},
@@ -12525,7 +12525,7 @@
         {"t":1075,"vi":"Cảm ơn bạn đã học tới cuối, và chúc bạn đi làm thật vững."}
       ]
     },
-    "os-2-1-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-01-phuong-phap-use-1ec29a61.mp4","durationSec":934.18,"nguonCau":"srt","nguonPhan":"canh",
+    "os-2-1-phuong-phap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-01-phuong-phap-use-1ec29a61.mp4","durationSec":934.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d4c2f4e86917b45a","etag":"4e137504e83d4e3a9af7a24e41a314df","kichThuoc":118900751,"giay":939,"goc":1796338092478,"noiDung":"445deeddb5f8c7a8"},
       "parts": [
         {"t":0,"den":127.49,"ten":"Ôn nhanh · hôm nay · Bìa · \"Chậm\" không phải chẩn đoán"},
         {"t":127.49,"den":260.55,"ten":"USE: ba câu hỏi cho bốn tài nguyên"},
@@ -12689,7 +12689,7 @@
         {"t":923.66,"vi":"Bài sau, 2.2: ai ăn CPU. top, ps, pidstat, và cách đọc tải trung bình cho đúng."}
       ]
     },
-    "os-2-2-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-02-ai-an-cpu-ae926974.mp4","durationSec":1153.8,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-2-2-cpu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-02-ai-an-cpu-ae926974.mp4","durationSec":1153.8,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b477ae2aabb9033e","etag":"2dd8e7b2042352d743405efb6146c4e2","kichThuoc":154259419,"giay":1159,"goc":1795645613655,"noiDung":"1d6f3392ee0d3536"},
       "parts": [
         {"t":0,"den":141.27,"ten":"Ôn nhanh · hôm nay · Bìa · Ai ăn CPU"},
         {"t":141.27,"den":240.96,"ten":"Năm dòng đầu của top · us, sy, ni — ba chương trình, ba cột"},
@@ -12860,7 +12860,7 @@
         {"t":1142.87,"vi":"Bài sau, 2.3: bộ nhớ, cột available, và bản build chết với exit 137. Hẹn gặp bạn."}
       ]
     },
-    "os-2-3-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-03-bo-nho-9b0b2deb.mp4","durationSec":1041.71,"nguonCau":"srt","nguonPhan":"canh",
+    "os-2-3-bo-nho": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-03-bo-nho-9b0b2deb.mp4","durationSec":1041.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e18ae32082e7f883","etag":"a5fcb6c1c3641f50c4745efb3d057669","kichThuoc":129205213,"giay":1047,"goc":1796338454276,"noiDung":"0ec19fdc2ee313cd"},
       "parts": [
         {"t":0,"den":92.23,"ten":"Ôn nhanh · hôm nay · Bìa · Bộ nhớ"},
         {"t":92.23,"den":193.5,"ten":"Chạy thật: free -m trên máy mình"},
@@ -13062,7 +13062,7 @@
         {"t":1032.6,"vi":"Bài sau, 2.4: đầy đĩa, I/O chậm, và đêm Postgres chết. Hẹn gặp bạn."}
       ]
     },
-    "os-2-4-dia-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-04-day-dia-io-2fd3fd9b.mp4","durationSec":1027.52,"nguonCau":"srt","nguonPhan":"canh",
+    "os-2-4-dia-io": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-04-day-dia-io-2fd3fd9b.mp4","durationSec":1027.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1195b64410aa91b0","etag":"517c22a9f9a567875d1d2a8d74aecca0","kichThuoc":133474865,"giay":1033,"goc":1796338766185,"noiDung":"7e54fc697d1d3909"},
       "parts": [
         {"t":0,"den":102.85,"ten":"Ôn nhanh · hôm nay · Bìa · Đầy đĩa và I/O chậm"},
         {"t":102.85,"den":185.05,"ten":"df: dung lượng, inode, và 5 % cho root"},
@@ -13255,7 +13255,7 @@
         {"t":1018.15,"vi":"Bài sau, 2.5: cổng và file descriptor, EADDRINUSE và EMFILE. Hẹn gặp bạn."}
       ]
     },
-    "os-2-5-mang-fd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-05-cong-va-fd-c242254c.mp4","durationSec":882.09,"nguonCau":"srt","nguonPhan":"canh",
+    "os-2-5-mang-fd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-05-cong-va-fd-c242254c.mp4","durationSec":882.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"abfc616d35cc83a8","etag":"ea4d0490b1c0ac6d3bb250f12f722273","kichThuoc":105869020,"giay":887,"goc":1796339055839,"noiDung":"f1aac86d3c200204"},
       "parts": [
         {"t":0,"den":102.3,"ten":"Ôn nhanh · hôm nay · Bìa · Cổng và file descriptor"},
         {"t":102.3,"den":191.62,"ten":"Chạy thật: ss -tulpn"},
@@ -13431,7 +13431,7 @@
         {"t":879.15,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-2-6-nhat-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-06-nhat-ky-de5bb6d0.mp4","durationSec":931.16,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-2-6-nhat-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-06-nhat-ky-de5bb6d0.mp4","durationSec":931.16,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"d17db48030a9519f","etag":"e3ebf98963affa7522d9fa5908cfe5ca","kichThuoc":129175825,"giay":936,"goc":1795642215000,"noiDung":"24f58f1aa721b2b7"},
       "parts": [
         {"t":0,"den":93.26,"ten":"Ôn nhanh · hôm nay · Bìa · Nhật ký của hệ thống"},
         {"t":93.26,"den":179.23,"ten":"Chạy thật: systemctl status và một vòng lặp sập"},
@@ -13575,7 +13575,7 @@
         {"t":922.13,"vi":"Bài sau, 2.7: đọc cùng Claude, một phiên làm việc thật có chú thích. Hẹn gặp bạn."}
       ]
     },
-    "os-2-7-doc-cung-claude": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-07-doc-cung-claude-f224da99.mp4","durationSec":929.12,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-2-7-doc-cung-claude": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/02-quan-sat-linux-hang-ngay/02-07-doc-cung-claude-f224da99.mp4","durationSec":929.12,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"1cd58b4f98b8cad6","etag":"ff1490618fc4cee83ea286a34e27a906","kichThuoc":128627869,"giay":934,"goc":1795645218476,"noiDung":"43d89e48a3f8bc41"},
       "parts": [
         {"t":0,"den":108.13,"ten":"Ôn nhanh · hôm nay · Bìa · Đọc cùng Claude"},
         {"t":108.13,"den":191.33,"ten":"Mô phỏng: bốn bước trên một bản ghi thật"},
@@ -13717,7 +13717,7 @@
         {"t":918.77,"vi":"Chương 3: luồng và lập lịch CPU. Bài 3.1, luồng chia sẻ gì và không chia sẻ gì. Hẹn gặp bạn."}
       ]
     },
-    "os-3-1-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-01-luong-105759f1.mp4","durationSec":822.84,"nguonCau":"srt","nguonPhan":"canh",
+    "os-3-1-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-01-luong-105759f1.mp4","durationSec":822.84,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4c2792ce8802d894","etag":"bf00a7068a42ef83c6f79a9484345935","kichThuoc":104241524,"giay":828,"goc":1796339076605,"noiDung":"51ca6946c95f5fe8"},
       "parts": [
         {"t":0,"den":111.87,"ten":"Ôn nhanh · hôm nay · Bìa · Luồng"},
         {"t":111.87,"den":219.19,"ten":"Chạy thật: một tiến trình, bốn luồng"},
@@ -13880,7 +13880,7 @@
         {"t":813.79,"vi":"Bài sau, 3.2: bộ lập lịch quyết định luồng nào chạy, đo bằng nice thật. Hẹn gặp bạn."}
       ]
     },
-    "os-3-2-lap-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-02-lap-lich-d96b340f.mp4","durationSec":721.69,"nguonCau":"srt","nguonPhan":"canh",
+    "os-3-2-lap-lich": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-02-lap-lich-d96b340f.mp4","durationSec":721.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"498eb60daf1d2c20","etag":"3b55a93bcc0c95c1e59674a53aaa4ac6","kichThuoc":86804167,"giay":727,"goc":1796340893464,"noiDung":"acd4020bf8ac9191"},
       "parts": [
         {"t":0,"den":102.96,"ten":"Ôn nhanh · hôm nay · Bìa · Lập lịch"},
         {"t":102.96,"den":187.99,"ten":"Mô phỏng: ba chính sách trên cùng bộ đề"},
@@ -14024,7 +14024,7 @@
         {"t":718.65,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-3-3-context-switch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-03-chuyen-ngu-canh-39270d90.mp4","durationSec":660.78,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-3-3-context-switch": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-03-chuyen-ngu-canh-39270d90.mp4","durationSec":660.78,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9015c010953f5768","etag":"49dbf1e67ab4ee325d2d2739e6096e8f","kichThuoc":80959697,"giay":666,"goc":1795643209188,"noiDung":"0cf0d53eee961ec8"},
       "parts": [
         {"t":0,"den":104.29,"ten":"Ôn nhanh · hôm nay · Bìa · Cái giá của chuyển ngữ cảnh"},
         {"t":104.29,"den":203.7,"ten":"Hai loại chuyển, hai câu chuyện"},
@@ -14130,7 +14130,7 @@
         {"t":651.66,"vi":"Bài sau, 3.4: bạn thật sự có bao nhiêu lõi, nhất là trong container. Hẹn gặp bạn."}
       ]
     },
-    "os-3-4-da-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-04-da-loi-7495071b.mp4","durationSec":741.71,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-3-4-da-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-04-da-loi-7495071b.mp4","durationSec":741.71,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ead771a0f640bb74","etag":"766dfe6762b717e46306859cefb49000","kichThuoc":83752359,"giay":747,"goc":1795642940906,"noiDung":"8d927616a102ca7a"},
       "parts": [
         {"t":0,"den":99.14,"ten":"Ôn nhanh · hôm nay · Bìa · Mình có bao nhiêu lõi?"},
         {"t":99.13,"den":175.84,"ten":"Chạy thật: lõi của máy và tăng tốc song song"},
@@ -14245,7 +14245,7 @@
         {"t":730.28,"vi":"Bài sau, 3.5: event loop của Node và thread pool của Spring Boot, đo cạnh nhau. Hẹn gặp bạn."}
       ]
     },
-    "os-3-5-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-05-event-loop-49331d54.mp4","durationSec":729.22,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-3-5-event-loop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/03-luong-va-lap-lich-cpu/03-05-event-loop-49331d54.mp4","durationSec":729.22,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"90cd9b8f19cce71a","etag":"edfbe99d996a1730031e7dfdc130d511","kichThuoc":93444662,"giay":734,"goc":1795643642640,"noiDung":"d3bb1da8fe1d2a70"},
       "parts": [
         {"t":0,"den":104.7,"ten":"Ôn nhanh · hôm nay · Bìa · Event loop vs thread pool"},
         {"t":104.7,"den":203.25,"ten":"Mô phỏng: một luồng, một hàng callback"},
@@ -14358,7 +14358,7 @@
         {"t":719.59,"vi":"Tiếp theo là bài kiểm tra cuối chương, rồi Chương 4: tự viết chương trình đồng thời. Hẹn gặp bạn."}
       ]
     },
-    "os-4-1-pthreads": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-01-c-pthreads-d0a514e2.mp4","durationSec":673.84,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-1-pthreads": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-01-c-pthreads-d0a514e2.mp4","durationSec":673.84,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f7cb81ffd0bb3ddc","etag":"3201d54ad87b145f8584523b262aaa68","kichThuoc":81530391,"giay":679,"goc":1795641769333,"noiDung":"d4f410027e12a4b4"},
       "parts": [
         {"t":0,"den":85.65,"ten":"Ôn nhanh · hôm nay"},
         {"t":85.65,"den":188.44,"ten":"Ba cách chia cùng một việc"},
@@ -14471,7 +14471,7 @@
         {"t":664.76,"vi":"Bài sau, 4.2: cùng việc đó bằng Java, từ Thread tới luồng ảo. Hẹn gặp bạn."}
       ]
     },
-    "os-4-2-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-02-java-c7af45ec.mp4","durationSec":570.9,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-2-java": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-02-java-c7af45ec.mp4","durationSec":570.9,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0621a5187d1c71f3","etag":"c60784beb82071eabe6f042094caa401","kichThuoc":70520505,"giay":576,"goc":1795641346887,"noiDung":"41f8fc9ec14fd707"},
       "parts": [
         {"t":0,"den":93.64,"ten":"Ôn nhanh · hôm nay · Bìa · Java: năm cách chạy song song"},
         {"t":93.64,"den":181.65,"ten":"Chạy thật: việc CPU qua năm API"},
@@ -14569,7 +14569,7 @@
         {"t":562.17,"vi":"Bài sau, 4.3: Node, một luồng JS không phải là giới hạn. Hẹn gặp bạn."}
       ]
     },
-    "os-4-3-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-03-node-b79752c9.mp4","durationSec":610.2,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-3-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-03-node-b79752c9.mp4","durationSec":610.2,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"94b18482b6d934c5","etag":"343c99342caf8ca956fc663f20d385c9","kichThuoc":72233561,"giay":615,"goc":1796454794680,"noiDung":"e1b8829585e375c8"},
       "parts": [
         {"t":0,"den":92.52,"ten":"Ôn nhanh · hôm nay · Bìa · Node: vượt qua một luồng JS"},
         {"t":92.52,"den":168.19,"ten":"Chạy thật: worker_threads cho việc CPU"},
@@ -14667,7 +14667,7 @@
         {"t":601.35,"vi":"Bài sau, 4.4: Python, GIL, và ba cách song song. Hẹn gặp bạn."}
       ]
     },
-    "os-4-4-python": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-04-python-8842052d.mp4","durationSec":610.56,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-4-python": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-04-python-8842052d.mp4","durationSec":610.56,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"dd91654bcb3ec391","etag":"7fed585c8cc5475233fbf48e21f4f3fc","kichThuoc":68082817,"giay":616,"goc":1795641825327,"noiDung":"4cc1840ca3fca63f"},
       "parts": [
         {"t":0,"den":101.65,"ten":"Ôn nhanh · hôm nay"},
         {"t":101.65,"den":180.77,"ten":"Chạy thật: Python này có GIL không?"},
@@ -14771,7 +14771,7 @@
         {"t":599.62,"vi":"Bài sau, 4.5: đo lại bằng Amdahl, Gustafson, và Karp Flatt. Hẹn gặp bạn."}
       ]
     },
-    "os-4-5-so-sanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-05-amdahl-1cd5b20c.mp4","durationSec":611.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-5-so-sanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-05-amdahl-1cd5b20c.mp4","durationSec":611.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"b44e19f49804b2fb","etag":"4e5bf52190d1bc90e9a94a4a7521aa9b","kichThuoc":65616960,"giay":617,"goc":1796454979697,"noiDung":"81cd9c5144ac02da"},
       "parts": [
         {"t":0,"den":87.68,"ten":"Ôn nhanh · hôm nay · Bìa · Khi nào song song giúp được"},
         {"t":87.68,"den":171.64,"ten":"Mô phỏng: phần tuần tự đặt trần"},
@@ -14873,7 +14873,7 @@
         {"t":602.12,"vi":"Bài sau, 4.6: false sharing, các luồng không chung gì mà vẫn làm chậm nhau. Hẹn gặp bạn."}
       ]
     },
-    "os-4-6-false-sharing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-06-false-sharing-7716e7ca.mp4","durationSec":568.27,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-6-false-sharing": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-06-false-sharing-7716e7ca.mp4","durationSec":568.27,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"0ce70a2f4c4db673","etag":"0ce1412491e73a7d6e631cbc07db8d9b","kichThuoc":68860260,"giay":574,"goc":1795641705633,"noiDung":"4d6b51c3afce3fca"},
       "parts": [
         {"t":0,"den":84.12,"ten":"Ôn nhanh · hôm nay · Bìa · False sharing"},
         {"t":84.12,"den":195.39,"ten":"Chạy thật: quét khoảng cách"},
@@ -14970,7 +14970,7 @@
         {"t":560.6,"vi":"Bài sau, 4.7: đường ống với hàng đợi có giới hạn. Hẹn gặp bạn."}
       ]
     },
-    "os-4-7-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-07-pipeline-fedc2ee6.mp4","durationSec":654.96,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-7-pipeline": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-07-pipeline-fedc2ee6.mp4","durationSec":654.96,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"067ecacc1ac86c48","etag":"7798c964f9ba328f44595db4a31e7c62","kichThuoc":77588697,"giay":660,"goc":1795642130348,"noiDung":"2ffadd93a601546e"},
       "parts": [
         {"t":0,"den":86.22,"ten":"Ôn nhanh · hôm nay"},
         {"t":86.22,"den":173.14,"ten":"Mô phỏng: hàng có giới hạn và không giới hạn"},
@@ -15081,7 +15081,7 @@
         {"t":645.28,"vi":"Bài sau, 4.8: dự án nhỏ, bộ phân tích log song song bằng Java và Node. Hẹn gặp bạn."}
       ]
     },
-    "os-4-8-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-08-du-an-log-7e3736dd.mp4","durationSec":627.32,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-4-8-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/04-tu-viet-chuong-trinh-dong-thoi/04-08-du-an-log-7e3736dd.mp4","durationSec":627.32,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"8d4d4d93bbf04cdd","etag":"34155747bc0e85755a444fb63e30378e","kichThuoc":75151502,"giay":633,"goc":1795643309753,"noiDung":"339578366960f4aa"},
       "parts": [
         {"t":0,"den":104.1,"ten":"Ôn nhanh · hôm nay · Bìa · Bộ phân tích log song song"},
         {"t":104.1,"den":183.73,"ten":"Việc: trả lời bốn câu về một ngày lưu lượng"},
@@ -15188,7 +15188,7 @@
         {"t":616.24,"vi":"Tiếp theo là bài kiểm tra cuối chương, rồi Chương 5: đồng bộ hoá, khi các luồng phải chung dữ liệu. Hẹn gặp bạn."}
       ]
     },
-    "os-5-1-race": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-01-race-d3d85aaf.mp4","durationSec":573.87,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-1-race": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-01-race-d3d85aaf.mp4","durationSec":573.87,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"991080eaa274560d","etag":"0631dd94c19bdf2e2410c330e9598190","kichThuoc":68319250,"giay":579,"goc":1795642188050,"noiDung":"191b704a3c3d39fc"},
       "parts": [
         {"t":0,"den":83.69,"ten":"Ôn nhanh · hôm nay · Bìa · Race condition tái hiện được"},
         {"t":83.69,"den":176.09,"ten":"Chạy thật: một luồng đúng, nhiều luồng mất"},
@@ -15287,7 +15287,7 @@
         {"t":563.8,"vi":"Bài sau, 5.2: mutex, spinlock và biến điều kiện, và mỗi cái tốn bao nhiêu. Hẹn gặp bạn."}
       ]
     },
-    "os-5-2-mutex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-02-mutex-7fc1b295.mp4","durationSec":733.06,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-2-mutex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-02-mutex-7fc1b295.mp4","durationSec":733.06,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ed5291488bfc893f","etag":"9183b3b8ec512dc21adcec4ed3ae9750","kichThuoc":88506869,"giay":738,"goc":1795643433202,"noiDung":"ee5a7d899e07e45f"},
       "parts": [
         {"t":0,"den":96.67,"ten":"Ôn nhanh · hôm nay · Bìa · Mutex, spinlock, biến điều kiện"},
         {"t":96.67,"den":193.71,"ten":"Chạy thật: năm chế độ, một và bốn luồng"},
@@ -15402,7 +15402,7 @@
         {"t":723.7,"vi":"Bài sau, 5.3: semaphore, khoá đọc ghi, nguyên tử và CAS. Hẹn gặp bạn."}
       ]
     },
-    "os-5-3-semaphore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-03-semaphore-2a31d83a.mp4","durationSec":810.6,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-3-semaphore": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-03-semaphore-2a31d83a.mp4","durationSec":810.6,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"df4a9711751e4198","etag":"39c073943c6ac8ebecf8884205e1adcf","kichThuoc":90130522,"giay":816,"goc":1795644748391,"noiDung":"895879e58994f309"},
       "parts": [
         {"t":0,"den":103.69,"ten":"Ôn nhanh · hôm nay"},
         {"t":103.69,"den":184.2,"ten":"Chạy thật: 10 yêu cầu, giới hạn 3"},
@@ -15529,7 +15529,7 @@
         {"t":800.79,"vi":"Bài sau, 5.4: cùng những lỗi này trong backend, đặt trùng chỗ và trừ tiền hai lần. Hẹn gặp bạn."}
       ]
     },
-    "os-5-4-backend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-04-backend-65618293.mp4","durationSec":834.74,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-5-4-backend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/05-dong-bo-race-va-khoa/05-04-backend-65618293.mp4","durationSec":834.74,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"9c42f0481a465c98","etag":"1716ecfb5450367d57ac6cc68658d47f","kichThuoc":92738826,"giay":840,"goc":1795645118366,"noiDung":"df2031e49acedcb9"},
       "parts": [
         {"t":0,"den":111.31,"ten":"Ôn nhanh · hôm nay · Bìa · Cùng những lỗi đó trong backend"},
         {"t":111.31,"den":195.86,"ten":"Chạy thật: Node một luồng bán ghế hai lần"},
@@ -15652,7 +15652,7 @@
         {"t":825.97,"vi":"Tiếp theo là bài kiểm tra Chương 5, rồi Chương 6: deadlock. Hẹn gặp bạn."}
       ]
     },
-    "os-6-1-deadlock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-01-deadlock-7113fb91.mp4","durationSec":686.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-1-deadlock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-01-deadlock-7113fb91.mp4","durationSec":686.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7390fd8cd00cf93c","etag":"74aed003a2991c0afe3fc71990bd974d","kichThuoc":89790326,"giay":692,"goc":1795644681900,"noiDung":"92ad8772014b8fbd"},
       "parts": [
         {"t":0,"den":109.91,"ten":"Ôn nhanh · hôm nay · Bìa · Deadlock: bốn điều kiện Coffman"},
         {"t":109.91,"den":216.62,"ten":"Chạy thật: timeout giết nó, mã 124"},
@@ -15759,7 +15759,7 @@
         {"t":675.68,"vi":"Bài sau, 6.2: không deadlock mà vẫn không tiến: livelock, đói, và đảo ngược ưu tiên. Hẹn gặp bạn."}
       ]
     },
-    "os-6-2-livelock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-02-livelock-304a3dcd.mp4","durationSec":754.29,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-2-livelock": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-02-livelock-304a3dcd.mp4","durationSec":754.29,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"807bdf18cfab6296","etag":"b408ec8f2ea4bdfa24fbc45a3c1a29ee","kichThuoc":94837634,"giay":760,"goc":1795644895410,"noiDung":"736f90d7e106188c"},
       "parts": [
         {"t":0,"den":91.27,"ten":"Ôn nhanh · hôm nay · Bìa · Livelock, đói, đảo ngược ưu tiên"},
         {"t":91.27,"den":172.07,"ten":"Chạy thật: mốc deadlock — 0,00 s CPU"},
@@ -15876,7 +15876,7 @@
         {"t":744.48,"vi":"Bài sau, 6.3: các bài toán kinh điển, triết gia ăn tối, đọc ghi và bộ đệm. Hẹn gặp bạn."}
       ]
     },
-    "os-6-3-kinh-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-03-kinh-dien-2bd8ff82.mp4","durationSec":663.83,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-3-kinh-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-03-kinh-dien-2bd8ff82.mp4","durationSec":663.83,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"da82da6ec41768c0","etag":"dca621cb03d1e2827170900512dfd7db","kichThuoc":81506488,"giay":669,"goc":1795644816992,"noiDung":"c9221e6dfa3d671a"},
       "parts": [
         {"t":0,"den":100.72,"ten":"Ôn nhanh · hôm nay · Bìa · Triết gia, đọc–ghi, bộ đệm"},
         {"t":100.72,"den":193.21,"ten":"Chạy thật: ngây thơ — không bữa nào"},
@@ -15981,7 +15981,7 @@
         {"t":653.3,"vi":"Bài sau, 6.4: phát hiện và tránh deadlock, thuật toán Banker, PostgreSQL và pool. Hẹn gặp bạn."}
       ]
     },
-    "os-6-4-banker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-04-banker-28b099f9.mp4","durationSec":935.33,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-6-4-banker": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/06-deadlock-va-bai-toan-kinh-dien/06-04-banker-28b099f9.mp4","durationSec":935.33,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4f5b171ff72fd438","etag":"7ad38d4790ba3e4343b0228d0f118bd6","kichThuoc":119993273,"giay":941,"goc":1795647871547,"noiDung":"dff4530f4677d4f3"},
       "parts": [
         {"t":0,"den":110.46,"ten":"Ôn nhanh · hôm nay · Bìa · Phát hiện và tránh: Banker"},
         {"t":110.46,"den":212.66,"ten":"Ý tưởng Banker (Dijkstra)"},
@@ -16119,7 +16119,7 @@
         {"t":926.68,"vi":"Tiếp theo là bài kiểm tra Chương 6, rồi Chương 7: bộ nhớ. Hẹn gặp bạn."}
       ]
     },
-    "os-7-1-khong-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-01-khong-gian-c4f1d0d0.mp4","durationSec":786,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-1-khong-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-01-khong-gian-c4f1d0d0.mp4","durationSec":786,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f52faf6c6a0dcef2","etag":"beea4484d80a3bbe95b94959ccfa58a8","kichThuoc":90764217,"giay":791,"goc":1796456106488,"noiDung":"f18f7fdbc4b6f28e"},
       "parts": [
         {"t":0,"den":109.7,"ten":"Ôn nhanh · hôm nay · Bìa · Không gian địa chỉ"},
         {"t":109.7,"den":187.97,"ten":"Một chương trình, một địa chỉ mỗi vùng"},
@@ -16236,7 +16236,7 @@
         {"t":777.92,"vi":"Bài sau, 7.2: phân trang, bảng trang và TLB. Hẹn gặp bạn."}
       ]
     },
-    "os-7-2-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-02-phan-trang-85113d3f.mp4","durationSec":778.54,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-2-phan-trang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-02-phan-trang-85113d3f.mp4","durationSec":778.54,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ddd488b4950047ea","etag":"ce4d14ed719702f0ad66e98b91c29cba","kichThuoc":89248346,"giay":784,"goc":1795645326556,"noiDung":"82540887f9ccbc27"},
       "parts": [
         {"t":0,"den":96.49,"ten":"Ôn nhanh · hôm nay · Bìa · Phân trang, bảng trang, TLB"},
         {"t":96.49,"den":186.89,"ten":"Chạy thật: cỡ trang và số bit địa chỉ"},
@@ -16353,7 +16353,7 @@
         {"t":768.87,"vi":"Bài sau, 7.3: page fault, nạp theo yêu cầu, và copy on write. Hẹn gặp bạn."}
       ]
     },
-    "os-7-3-page-fault": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-03-page-fault-b02d0fdf.mp4","durationSec":798.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-3-page-fault": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-03-page-fault-b02d0fdf.mp4","durationSec":798.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f996e8d0479e143e","etag":"b613ce71f74039dd7552d8860e65e5fb","kichThuoc":97686100,"giay":804,"goc":1795647655440,"noiDung":"d439311dac462625"},
       "parts": [
         {"t":0,"den":79.67,"ten":"Ôn nhanh · hôm nay"},
         {"t":79.66,"den":173.45,"ten":"Page fault là cái bẫy nhân có thể sửa"},
@@ -16473,7 +16473,7 @@
         {"t":791.28,"vi":"Bài sau, 7.4: bộ cấp phát và bộ gom rác. Hẹn gặp bạn."}
       ]
     },
-    "os-7-4-allocator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-04-allocator-55ca5b68.mp4","durationSec":809.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-7-4-allocator": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/07-bo-nho-ao-va-phan-trang/07-04-allocator-55ca5b68.mp4","durationSec":809.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"a3c31d8d4aef92af","etag":"61872e66e6fd52551dd4c524d4396f55","kichThuoc":102584819,"giay":815,"goc":1795645513984,"noiDung":"2a2f4cdabb3bb567"},
       "parts": [
         {"t":0,"den":100.31,"ten":"Ôn nhanh · hôm nay · Bìa · Bộ cấp phát và bộ gom rác"},
         {"t":100.31,"den":196.99,"ten":"Chạy thật: malloc nào chạm tới nhân"},
@@ -16592,7 +16592,7 @@
         {"t":798.31,"vi":"Tiếp theo là bài kiểm tra Chương 7, rồi Chương 8: swap, thrashing và OOM killer. Hẹn gặp bạn."}
       ]
     },
-    "os-8-1-page-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-01-page-cache-b9e6ad66.mp4","durationSec":739.01,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-8-1-page-cache": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-01-page-cache-b9e6ad66.mp4","durationSec":739.01,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"16ec69ca52ba16c3","etag":"79e4d914ac4337984973d1df30c515c0","kichThuoc":84163407,"giay":744,"goc":1796456029986,"noiDung":"34f574fe6fda2b32"},
       "parts": [
         {"t":0,"den":113.24,"ten":"Ôn nhanh · hôm nay · Bìa · Page cache và free gần bằng 0"},
         {"t":113.24,"den":197.56,"ten":"Bốn cột, một cột quan trọng · /proc/meminfo: nguồn của free"},
@@ -16707,7 +16707,7 @@
         {"t":730.71,"vi":"Bài sau, 8.2: swap, swappiness và thrashing. Hẹn gặp bạn."}
       ]
     },
-    "os-8-2-swap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-02-swap-0617b715.mp4","durationSec":698.73,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-8-2-swap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-02-swap-0617b715.mp4","durationSec":698.73,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"30750446261f287e","etag":"b47adda2ce8b3520586b6352dd43454b","kichThuoc":84845372,"giay":704,"goc":1795645398897,"noiDung":"6b93dc8697270425"},
       "parts": [
         {"t":0,"den":101.93,"ten":"Ôn nhanh · hôm nay · Bìa · Swap, swappiness, thrashing"},
         {"t":101.93,"den":204.2,"ten":"Chạy thật: swap của máy nhà là zram"},
@@ -16817,7 +16817,7 @@
         {"t":688.6,"vi":"Bài sau, 8.3: OOM killer, overcommit, và nó chọn nạn nhân thế nào. Hẹn gặp bạn."}
       ]
     },
-    "os-8-3-oom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-03-oom-f4c14834.mp4","durationSec":733.02,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-8-3-oom": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-03-oom-f4c14834.mp4","durationSec":733.02,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"2826011c26331da1","etag":"a692cc763b8c7c9a520de94f48315d0c","kichThuoc":86272354,"giay":738,"goc":1795647583109,"noiDung":"ef933494d7c51cd2"},
       "parts": [
         {"t":0,"den":103.18,"ten":"Ôn nhanh · hôm nay · Bìa · OOM killer chọn nạn nhân"},
         {"t":103.18,"den":180.63,"ten":"Chạy thật: máy nhà ở chế độ 0"},
@@ -16928,7 +16928,7 @@
         {"t":724.28,"vi":"Bài sau, 8.4: sự cố exit một trăm ba mươi bảy, đo thật. Hẹn gặp bạn."}
       ]
     },
-    "os-8-4-exit137": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-04-exit137-cbbe4515.mp4","durationSec":1020.63,"nguonCau":"srt","nguonPhan":"cau",
+    "os-8-4-exit137": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-04-exit137-cbbe4515.mp4","durationSec":1020.63,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ec03059ea8e6c8e7","etag":"8c9a74fc142ea526ea180f3346715e77","kichThuoc":119320076,"giay":1026,"goc":1795653407970,"noiDung":"d32116b0a57f0109"},
       "parts": [
         {"t":0,"den":103.45,"ten":"Mở đầu · bài này học gì"},
         {"t":103.45,"den":280.72,"ten":"Bước hai a của deploy sh"},
@@ -17125,7 +17125,7 @@
         {"t":1017.67,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-8-5-gioi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-05-gioi-han-51325912.mp4","durationSec":929.26,"nguonCau":"srt","nguonPhan":"cau",
+    "os-8-5-gioi-han": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/08-ap-luc-bo-nho-swap-cgroup-oom/08-05-gioi-han-51325912.mp4","durationSec":929.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"62bb912b29657ba9","etag":"864a0ee1bd5983d40bb1661b88180430","kichThuoc":107675721,"giay":935,"goc":1796456634815,"noiDung":"b60b3964e766035e"},
       "parts": [
         {"t":0,"den":105.57,"ten":"Mở đầu · bài này học gì"},
         {"t":105.57,"den":281.64,"ten":"Mình chạy lại trên máy nhà"},
@@ -17310,7 +17310,7 @@
         {"t":919.37,"vi":"Hết Chương 8. Chương 9: hệ thống tệp và quyền, bắt đầu từ inode. Hẹn gặp bạn."}
       ]
     },
-    "os-9-1-inode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-01-inode-3ea69fb0.mp4","durationSec":747.97,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-9-1-inode": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-01-inode-3ea69fb0.mp4","durationSec":747.97,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"02918bf4fd15be53","etag":"47902aff8cc60b56b2a453351e391538","kichThuoc":96007221,"giay":753,"goc":1795646349939,"noiDung":"ac0d6e325765e1c4"},
       "parts": [
         {"t":0,"den":107.31,"ten":"Ôn nhanh · hôm nay · Bìa · Tên tệp chỉ là con trỏ"},
         {"t":107.31,"den":193.69,"ten":"Một giao diện, nhiều hệ thống tệp: VFS"},
@@ -17424,7 +17424,7 @@
         {"t":739.98,"vi":"Bài sau, 9.2: file descriptor và bảng tệp mở. Hẹn gặp bạn."}
       ]
     },
-    "os-9-2-fsync": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-03-fsync-7328a955.mp4","durationSec":1086.46,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-2-fsync": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-03-fsync-7328a955.mp4","durationSec":1086.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"289a0dcde7279c1e","etag":"64f7f8354f0e61f63fe73d6d3abc5ffa","kichThuoc":130831703,"giay":1092,"goc":1795652379813,"noiDung":"93578959c05eb999"},
       "parts": [
         {"t":0,"den":176.58,"ten":"Mở đầu · bài này học gì"},
         {"t":176.58,"den":354.33,"ten":"Chạy thật trong container phòng lab"},
@@ -17635,7 +17635,7 @@
         {"t":1083.53,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-9-3-journaling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-04-journaling-ce125df4.mp4","durationSec":963.69,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-3-journaling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-04-journaling-ce125df4.mp4","durationSec":963.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fc9abd6c508f582e","etag":"7d3d524ca66d658eb599af451d895eb1","kichThuoc":118846063,"giay":969,"goc":1795650494861,"noiDung":"50bc5112f0c220ff"},
       "parts": [
         {"t":0,"den":184.65,"ten":"Mở đầu · bài này học gì"},
         {"t":184.65,"den":290.7,"ten":"Nhân không đi xoá trắng nội dung"},
@@ -17822,7 +17822,7 @@
         {"t":960.75,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-9-4-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-06-quyen-072e6432.mp4","durationSec":965.29,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-4-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-06-quyen-072e6432.mp4","durationSec":965.29,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fe2489d3ed1dfff5","etag":"fefa461169ab0692b655c4df09653bed","kichThuoc":108533903,"giay":971,"goc":1796459434577,"noiDung":"5b9846e71c9e552e"},
       "parts": [
         {"t":0,"den":180.16,"ten":"Mở đầu · bài này học gì"},
         {"t":180.16,"den":358.2,"ten":"Sáu bốn bốn"},
@@ -18010,7 +18010,7 @@
         {"t":962.37,"vi":"Hẹn gặp bạn."}
       ]
     },
-    "os-9-5-fd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-02-fd-8ec3c6fe.mp4","durationSec":636.76,"nguonCau":"thoigian","nguonPhan":"canh",
+    "os-9-5-fd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-02-fd-8ec3c6fe.mp4","durationSec":636.76,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"f3a4840809533279","etag":"f9ef2e894d47e033cc627b542b7a06cb","kichThuoc":74731226,"giay":642,"goc":1795645921777,"noiDung":"7d0550d37da892b2"},
       "parts": [
         {"t":0,"den":103.34,"ten":"Ôn nhanh · hôm nay · Bìa · Ba bảng giữa \"fd 3\" và cái đĩa"},
         {"t":103.34,"den":205.89,"ten":"Mỗi tiến trình có một bảng fd"},
@@ -18110,7 +18110,7 @@
         {"t":629.32,"vi":"Bài sau, 9.3: ghi xong chưa phải đã lên đĩa. Hẹn gặp bạn."}
       ]
     },
-    "os-9-6-mount": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-05-mount-1d1a9f9e.mp4","durationSec":941.23,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-6-mount": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-05-mount-1d1a9f9e.mp4","durationSec":941.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2287e41b88b60668","etag":"063c7455f0786c808a7ccdb0c30f5e59","kichThuoc":112407709,"giay":946,"goc":1795648604904,"noiDung":"af2a2dbb18c3cfd6"},
       "parts": [
         {"t":0,"den":183.48,"ten":"Mở đầu · bài này học gì"},
         {"t":183.48,"den":284.44,"ten":"Tệp rơi vào đĩa gốc"},
@@ -18291,7 +18291,7 @@
         {"t":931.29,"vi":"Bài sau, 9.6: quyền, rwx, umask, setuid và sticky. Hẹn gặp bạn."}
       ]
     },
-    "os-9-7-capabilities": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-07-capabilities-cc7e158d.mp4","durationSec":1078.78,"nguonCau":"srt","nguonPhan":"cau",
+    "os-9-7-capabilities": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/operating-systems-for-developers/09-he-thong-file-va-quyen/09-07-capabilities-cc7e158d.mp4","durationSec":1078.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"459bc6383f5be0e5","etag":"43e9213ee7a994dbb48590166c240e30","kichThuoc":139078717,"giay":1084,"goc":1796457521981,"noiDung":"fdc60b4abde801e3"},
       "parts": [
         {"t":0,"den":183.37,"ten":"Mở đầu · bài này học gì"},
         {"t":183.37,"den":357.67,"ten":"Tệp env của dev, mode sáu không không"},

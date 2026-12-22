@@ -2,7 +2,7 @@
   "courseSlug": "programming-fundamentals",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "prf192-0-0-slides-gioi-thieu-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-01-slide-gioi-thieu-mon-f013d4d5.mp4","durationSec":1049.57,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prf192-0-0-slides-gioi-thieu-mon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-01-slide-gioi-thieu-mon-f013d4d5.mp4","durationSec":1049.57,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"4ca5e1c7755eaee6","etag":"e3478a6b1a4772980a323e947d3d1cb3","kichThuoc":130659026,"giay":1055,"goc":1795626500730,"noiDung":"5d79198925d8995a"},
       "parts": [
         {"t":0,"den":108.46,"ten":"Chào môn PRF192 · Bìa · Programming Fundamentals using C"},
         {"t":108.46,"den":206.93,"ten":"Vì sao học môn này (1/2) · Thấy bộ nhớ: biến và con trỏ"},
@@ -139,7 +139,7 @@
         {"t":1038.62,"vi":"Bạn mở Code Lab C ngay dưới video, làm vài bài in ra màn hình cho quen tay, rồi sang bài 0.1: bản đồ môn học."}
       ]
     },
-    "prf192-0-5-cai-dat-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-06-cai-dat-cong-cu-ea28ef3b.mp4","durationSec":585.16,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-0-5-cai-dat-moi-truong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-06-cai-dat-cong-cu-ea28ef3b.mp4","durationSec":585.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"8c2f044a45dbe978","etag":"d8c27c854bac3e82f20c1070d6a11084","kichThuoc":48014361,"giay":590,"goc":1795627617000,"noiDung":"bb59334548735cfc"},
       "parts": [
         {"t":0,"den":158.76,"ten":"Mở đầu · bài này học gì"},
         {"t":158.76,"den":244.03,"ten":"Giờ mình chạy đúng đoạn mã đó bằng…"},
@@ -245,7 +245,7 @@
         {"t":572.69,"vi":"Trong lúc cài, bạn vào Code Lab C ngay dưới video để chạy C trên trình duyệt. Bài sau: slide chương một, nhập môn lập trình."}
       ]
     },
-    "prf192-1-0a-slides-nhap-mon-lap-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-01-slide-nhap-mon-lap-trinh-0417de77.mp4","durationSec":1621.28,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-1-0a-slides-nhap-mon-lap-trinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-01-slide-nhap-mon-lap-trinh-0417de77.mp4","durationSec":1621.28,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5decf99c86d57e9a","etag":"83b62bcc40b36c946d89769cfe95facd","kichThuoc":206114229,"giay":1627,"goc":1795636453737,"noiDung":"04fe0ba4875f60d6"},
       "parts": [
         {"t":0,"den":184.8,"ten":"Mở đầu · bài này học gì"},
         {"t":184.8,"den":282.73,"ten":"Information and Data"},
@@ -545,7 +545,7 @@
         {"t":1610.28,"vi":"Bạn mở Code Lab C, làm vài bài in ra màn hình, rồi sang bài 1.0b: trình biên dịch và cấu trúc chương trình C."}
       ]
     },
-    "prf192-1-0b-slides-bien-dich-cau-truc-c": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-02-slide-bien-dich-cau-truc-c-d3b6a0b4.mp4","durationSec":1600.65,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-1-0b-slides-bien-dich-cau-truc-c": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-02-slide-bien-dich-cau-truc-c-d3b6a0b4.mp4","durationSec":1600.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"401bfdea26300b41","etag":"f69aa994c4af3b56fe11b423b649bc3c","kichThuoc":213208382,"giay":1606,"goc":1795645052455,"noiDung":"774d229882105c30"},
       "parts": [
         {"t":0,"den":107.14,"ten":"Mở đầu · bài này học gì"},
         {"t":107.14,"den":202.47,"ten":"Mình chạy đúng chương trình này bằng GCC…"},
@@ -833,7 +833,7 @@
         {"t":1590.64,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 1.1: lập trình là gì, máy tính chạy chương trình ra sao."}
       ]
     },
-    "prf192-1-1-lap-trinh-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-03-lap-trinh-la-gi-50dfbafd.mp4","durationSec":754.49,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-1-1-lap-trinh-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-03-lap-trinh-la-gi-50dfbafd.mp4","durationSec":754.49,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d9665ecb7ce98569","etag":"a5e3413f03f0482523b80d72cfdbcff4","kichThuoc":61817099,"giay":760,"goc":1795631048657,"noiDung":"caad1bf6895d04c8"},
       "parts": [
         {"t":0,"den":127.77,"ten":"Mở đầu · bài này học gì"},
         {"t":127.77,"den":212.85,"ten":"Bước một là bài toán thực tế"},
@@ -971,7 +971,7 @@
         {"t":745.3,"vi":"Bạn mở Code Lab C làm bài in dòng chữ của bạn, rồi sang bài 1.2: quy trình phát triển phần mềm."}
       ]
     },
-    "prf192-1-2-phat-trien-phan-mem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-04-cac-buoc-phat-trien-2d95f9b5.mp4","durationSec":570.02,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-1-2-phat-trien-phan-mem": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-04-cac-buoc-phat-trien-2d95f9b5.mp4","durationSec":570.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"00ef9b5131c1bada","etag":"936ef75a3a497a508bb6c8df77dc0820","kichThuoc":49503906,"giay":575,"goc":1795638861697,"noiDung":"df2868eb97bdc0fa"},
       "parts": [
         {"t":0,"den":140.45,"ten":"Mở đầu · bài này học gì"},
         {"t":140.45,"den":251.32,"ten":"Cuối cùng, số giây lẻ là số giây…"},
@@ -1079,7 +1079,7 @@
         {"t":560.72,"vi":"Bạn mở Code Lab C luyện đề đổi phút, rồi sang bài 1.3: cấu trúc một chương trình C."}
       ]
     },
-    "prf192-1-3-cau-truc-chuong-trinh-c": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-05-cau-truc-chuong-trinh-c-c4662527.mp4","durationSec":513.05,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-1-3-cau-truc-chuong-trinh-c": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/01-nhap-mon-chuong-trinh-may-tinh/01-05-cau-truc-chuong-trinh-c-c4662527.mp4","durationSec":513.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"517f95961fd0e62c","etag":"dd3055b7f9f28afdd9e7764977ffbf33","kichThuoc":42527605,"giay":518,"goc":1795638317899,"noiDung":"e30df543f8a7eaf7"},
       "parts": [
         {"t":0,"den":139.95,"ten":"Mở đầu · bài này học gì"},
         {"t":139.95,"den":277.98,"ten":"Phần hai. Khi bạn chạy tệp"},
@@ -1181,7 +1181,7 @@
         {"t":500.07,"vi":"Hết chương một. Bạn làm bài kiểm tra chương trên trang môn học, luyện Code Lab C, rồi sang chương hai: biến, kiểu dữ liệu và nhập xuất."}
       ]
     },
-    "prf192-10-0a-slides-tep-tin-mo-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-01-slide-tep-tin-mo-tep-c57d9b3c.mp4","durationSec":1520.23,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-10-0a-slides-tep-tin-mo-tep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-01-slide-tep-tin-mo-tep-c57d9b3c.mp4","durationSec":1520.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1f5ee6a3f916e453","etag":"3202f464f397e7910c8838e530b8b181","kichThuoc":183545812,"giay":1526,"goc":1794935483817,"noiDung":"98b9f9a597c3cfaf"},
       "parts": [
         {"t":0,"den":183.34,"ten":"Mở đầu · bài này học gì"},
         {"t":183.34,"den":358.16,"ten":"Không phải dòng, không phải số nguyên"},
@@ -1483,7 +1483,7 @@
         {"t":1514.05,"vi":"Bạn luyện thêm trên Code Lab C, rồi gặp lại ở bài 10.0b nhé."}
       ]
     },
-    "prf192-10-0b-slides-doc-ghi-tep-fseek": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-02-slide-doc-ghi-tep-fseek-60d200f8.mp4","durationSec":1741.12,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-10-0b-slides-doc-ghi-tep-fseek": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-02-slide-doc-ghi-tep-fseek-60d200f8.mp4","durationSec":1741.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ef832b817ebdeeee","etag":"681a6a05d4cb95ba3354d8a5ccbb2b19","kichThuoc":240058589,"giay":1746,"goc":1796045893184,"noiDung":"73091ccc67e8a529"},
       "parts": [
         {"t":0,"den":155.56,"ten":"Mở đầu · bài này học gì"},
         {"t":155.56,"den":313.08,"ten":"Mình chạy thật hai chỗ này ngay sau…"},
@@ -1818,7 +1818,7 @@
         {"t":1735.12,"vi":"Bạn luyện thêm trên Code Lab C, rồi gặp lại ở bài 10.1 nhé."}
       ]
     },
-    "prf192-10-1-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-03-file-231faddb.mp4","durationSec":510.23,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-10-1-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-03-file-231faddb.mp4","durationSec":510.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"923e89f16e5e850d","etag":"3058f4ce21dd8fe584ae9e39114fab46","kichThuoc":46639400,"giay":515,"goc":1794934372851,"noiDung":"6833559bfdf3dc16"},
       "parts": [
         {"t":0,"den":89.87,"ten":"Mở đầu · bài này học gì"},
         {"t":89.87,"den":190.13,"ten":"Trước khi chạy"},
@@ -1926,7 +1926,7 @@
         {"t":507.59,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-10-2-doc-ghi-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-04-doc-ghi-file-0fdbafbc.mp4","durationSec":415.67,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-10-2-doc-ghi-file": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-04-doc-ghi-file-0fdbafbc.mp4","durationSec":415.67,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"706cd961ab4890e1","etag":"582183f5f49a30823f5d92d3fc3cf59b","kichThuoc":36752032,"giay":421,"goc":1794934637540,"noiDung":"892038dc19c7b6bc"},
       "parts": [
         {"t":0,"den":96.87,"ten":"Mở đầu · bài này học gì"},
         {"t":96.87,"den":207.08,"ten":"Chạy thật: An, hai chấm, 8.5"},
@@ -2009,7 +2009,7 @@
         {"t":413.02,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-10-workshop5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-05-workshop5-152a4c4f.mp4","durationSec":374.05,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-10-workshop5": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/10-tep-tin/10-05-workshop5-152a4c4f.mp4","durationSec":374.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b00a71a5110c70bc","etag":"362d1518bbb3cca2bc8b2d8f161dde4c","kichThuoc":32973987,"giay":379,"goc":1794934578554,"noiDung":"8db679d884596eef"},
       "parts": [
         {"t":0,"den":132.23,"ten":"Mở đầu · bài này học gì"},
         {"t":132.23,"den":279.34,"ten":"Chạy thật: chọn một, nhập ba sinh viên"},
@@ -2093,7 +2093,7 @@
         {"t":371.43,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-2-0a-slides-bien-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-01-slide-bien-kieu-du-lieu-e07ecafe.mp4","durationSec":1730.44,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-2-0a-slides-bien-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-01-slide-bien-kieu-du-lieu-e07ecafe.mp4","durationSec":1730.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"26675ae4548a4be2","etag":"986672c7da2a208ed97573dce614f00f","kichThuoc":212021643,"giay":1736,"goc":1796463648355,"noiDung":"d570e336cd554692"},
       "parts": [
         {"t":0,"den":183.54,"ten":"Mở đầu · bài này học gì"},
         {"t":183.54,"den":314.76,"ten":"Dòng đó làm ba việc"},
@@ -2415,7 +2415,7 @@
         {"t":1718.61,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 2.0b: literal, hằng, và nhập xuất với printf, scanf."}
       ]
     },
-    "prf192-2-0b-slides-literal-hang-nhap-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-02-slide-literal-hang-nhap-xuat-4d321314.mp4","durationSec":2300.95,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-2-0b-slides-literal-hang-nhap-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-02-slide-literal-hang-nhap-xuat-4d321314.mp4","durationSec":2300.95,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"606017fd5976284a","etag":"016e49944123cec57ab7e768a1f7b7d9","kichThuoc":288659625,"giay":2306,"goc":1795648039040,"noiDung":"f47969a33d1172d4"},
       "parts": [
         {"t":0,"den":145.75,"ten":"Mở đầu · bài này học gì"},
         {"t":145.75,"den":238.42,"ten":"Chạy thật. Lần này numberOfClasses in ra số…"},
@@ -2825,7 +2825,7 @@
         {"t":2292.82,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 2.1: biến và hằng số."}
       ]
     },
-    "prf192-2-1-bien-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-03-bien-hang-c525b01c.mp4","durationSec":571.27,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-2-1-bien-hang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-03-bien-hang-c525b01c.mp4","durationSec":571.27,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"249955bac59e4eb0","etag":"4cef80c2f96da32a41db07958af09137","kichThuoc":50691266,"giay":577,"goc":1794855540377,"noiDung":"107a69a6a3230b49"},
       "parts": [
         {"t":0,"den":103.54,"ten":"Mở đầu · bài này học gì"},
         {"t":103.54,"den":264.53,"ten":"Chạy thật, bốn dòng in ra đúng bốn…"},
@@ -2947,7 +2947,7 @@
         {"t":559.8,"vi":"Luyện thêm trên Code Lab C. Bài sau, 2.2: các kiểu dữ liệu, và vì sao không phẩy một cộng không phẩy hai không bằng không phẩy ba."}
       ]
     },
-    "prf192-2-2-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-04-kieu-du-lieu-c54c2707.mp4","durationSec":492,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-2-2-kieu-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-04-kieu-du-lieu-c54c2707.mp4","durationSec":492,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d70ed9ad9cb196b7","etag":"97c15d0bc2ad5882d76bc5d2926a432c","kichThuoc":43536612,"giay":497,"goc":1794855031481,"noiDung":"7315c64e63a2b0be"},
       "parts": [
         {"t":0,"den":114.76,"ten":"Mở đầu · bài này học gì"},
         {"t":114.76,"den":291.3,"ten":"Chạy thật, ra đúng bốn dòng đó"},
@@ -3061,7 +3061,7 @@
         {"t":482.12,"vi":"Luyện thêm trên Code Lab C. Bài sau, 2.3: scanf và printf, nhập xuất cho đúng kiểu bài PE."}
       ]
     },
-    "prf192-2-3-scanf-printf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-05-scanf-printf-5a646292.mp4","durationSec":379.04,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-2-3-scanf-printf": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/02-bien-kieu-du-lieu-nhap-xuat/02-05-scanf-printf-5a646292.mp4","durationSec":379.04,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"28a0f91df6920531","etag":"8e900273757ec3b5643a7aa30e9a63af","kichThuoc":33895261,"giay":384,"goc":1794854841891,"noiDung":"4f397e77c7c7634f"},
       "parts": [
         {"t":0,"den":101.37,"ten":"Mở đầu · bài này học gì"},
         {"t":101.37,"den":221.05,"ten":"Chạy thật: ba dòng sau thẳng cột"},
@@ -3145,7 +3145,7 @@
         {"t":368.78,"vi":"Hết chương hai. Làm bài kiểm tra chương trên trang môn học, luyện Code Lab C, rồi sang chương ba: biểu thức và toán tử."}
       ]
     },
-    "prf192-3-0-slides-bieu-thuc-toan-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/03-bieu-thuc-toan-tu/03-01-slide-bieu-thuc-toan-tu-8d836d2a.mp4","durationSec":1722.42,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-3-0-slides-bieu-thuc-toan-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/03-bieu-thuc-toan-tu/03-01-slide-bieu-thuc-toan-tu-8d836d2a.mp4","durationSec":1722.42,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"57cfcc4c7a4c74ad","etag":"bf563974746e255c2e0a31d14e8e3391","kichThuoc":209267469,"giay":1728,"goc":1794863377880,"noiDung":"61ab183d195de167"},
       "parts": [
         {"t":0,"den":100.51,"ten":"Mở đầu · bài này học gì"},
         {"t":100.51,"den":263.51,"ten":"Ví dụ hai có thêm hàm sqrt"},
@@ -3520,7 +3520,7 @@
         {"t":1714.63,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 3.1: các nhóm toán tử."}
       ]
     },
-    "prf192-3-1-toan-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/03-bieu-thuc-toan-tu/03-02-cac-nhom-toan-tu-df1be5f8.mp4","durationSec":329.76,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-3-1-toan-tu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/03-bieu-thuc-toan-tu/03-02-cac-nhom-toan-tu-df1be5f8.mp4","durationSec":329.76,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"02b0c2309be81955","etag":"f92d0fcc7cef3b8f7dfcdebc7b6a3886","kichThuoc":26727304,"giay":335,"goc":1794858061959,"noiDung":"d8d21c01c28c6b33"},
       "parts": [
         {"t":0,"den":77.19,"ten":"Mở đầu · bài này học gì"},
         {"t":77.19,"den":144.6,"ten":"Chạy thật ví dụ của bài web"},
@@ -3600,7 +3600,7 @@
         {"t":321.54,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 3.2: ép kiểu và thứ tự ưu tiên."}
       ]
     },
-    "prf192-3-2-uu-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/03-bieu-thuc-toan-tu/03-03-ep-kieu-thu-tu-uu-tien-df7fd65a.mp4","durationSec":333.45,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-3-2-uu-tien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/03-bieu-thuc-toan-tu/03-03-ep-kieu-thu-tu-uu-tien-df7fd65a.mp4","durationSec":333.45,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"302a8f47690f2b5b","etag":"5a46e1402e0b842ef73402c13be83674","kichThuoc":26267810,"giay":339,"goc":1794857464406,"noiDung":"d193179a2b5b8bb9"},
       "parts": [
         {"t":0,"den":183.09,"ten":"Mở đầu · bài này học gì"},
         {"t":183.09,"den":333.45,"ten":"Chạy thật ra đúng bốn phẩy bảy và…"}
@@ -3674,7 +3674,7 @@
         {"t":326.17,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang chương bốn: cấu trúc điều khiển."}
       ]
     },
-    "prf192-4-0a-slides-cau-truc-re-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-01-slide-cau-truc-re-nhanh-3102e24e.mp4","durationSec":1589.61,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-4-0a-slides-cau-truc-re-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-01-slide-cau-truc-re-nhanh-3102e24e.mp4","durationSec":1589.61,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b1aa372ec4f9e3b7","etag":"c535cad95d039e523cf0cf8987d7ec26","kichThuoc":212186851,"giay":1595,"goc":1794866051471,"noiDung":"4db11edabcd3a67c"},
       "parts": [
         {"t":0,"den":182.41,"ten":"Mở đầu · bài này học gì"},
         {"t":182.41,"den":357.26,"ten":"Mẹo khi bí bài"},
@@ -4010,7 +4010,7 @@
         {"t":1582.32,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 4.0b: vòng lặp."}
       ]
     },
-    "prf192-4-0b-slides-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-02-slide-vong-lap-bba68fc8.mp4","durationSec":1617.35,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-4-0b-slides-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-02-slide-vong-lap-bba68fc8.mp4","durationSec":1617.35,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"28a7f7147b2c6d9a","etag":"7105bb4f47a9e148f81ff75cc3b1a375","kichThuoc":193717710,"giay":1623,"goc":1794867567103,"noiDung":"bf524634622caa38"},
       "parts": [
         {"t":0,"den":97.3,"ten":"Mở đầu · bài này học gì"},
         {"t":97.3,"den":221.54,"ten":"Trước khi viết mã"},
@@ -4366,7 +4366,7 @@
         {"t":1608.89,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 4.0c: phong cách lập trình và chạy tay."}
       ]
     },
-    "prf192-4-0c-slides-phong-cach-walkthrough-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-03-slide-phong-cach-chay-tay-26878b82.mp4","durationSec":1581.94,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-4-0c-slides-phong-cach-walkthrough-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-03-slide-phong-cach-chay-tay-26878b82.mp4","durationSec":1581.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d11f00313a3c9d3e","etag":"7ca6aff76e74b50896afd321471d3023","kichThuoc":186686289,"giay":1587,"goc":1794872152213,"noiDung":"7b3b87e800c5bc85"},
       "parts": [
         {"t":0,"den":107.37,"ten":"Mở đầu · bài này học gì"},
         {"t":107.37,"den":212.87,"ten":"Chạy thật để thấy"},
@@ -4707,7 +4707,7 @@
         {"t":1574.78,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 4.1: rẽ nhánh."}
       ]
     },
-    "prf192-4-1-re-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-04-re-nhanh-if-switch-9835403f.mp4","durationSec":454.94,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-4-1-re-nhanh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-04-re-nhanh-if-switch-9835403f.mp4","durationSec":454.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"08b058252a4e1362","etag":"375850a1223cc89795b9aef311d0b1f1","kichThuoc":41154168,"giay":460,"goc":1794866045845,"noiDung":"cfebdbe282bd5273"},
       "parts": [
         {"t":0,"den":116.46,"ten":"Mở đầu · bài này học gì"},
         {"t":116.46,"den":241.05,"ten":"Bẫy hai, giống bài bậc thang áo ở…"},
@@ -4810,7 +4810,7 @@
         {"t":447.71,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 4.2: vòng lặp."}
       ]
     },
-    "prf192-4-2-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-05-vong-lap-for-while-do-1efd883d.mp4","durationSec":430.58,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-4-2-vong-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-05-vong-lap-for-while-do-1efd883d.mp4","durationSec":430.58,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5b61258ed5603de7","etag":"47b9e8a4418cfd7c36e0a718f5bd9d61","kichThuoc":38564705,"giay":436,"goc":1794867903019,"noiDung":"ce04e1f13adb75b0"},
       "parts": [
         {"t":0,"den":89.12,"ten":"Mở đầu · bài này học gì"},
         {"t":89.12,"den":219.03,"ten":"Chạy thật in tám, bốn, hai"},
@@ -4911,7 +4911,7 @@
         {"t":423.59,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang Workshop 1 của chương bốn."}
       ]
     },
-    "prf192-4-workshop1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-06-workshop-1-97fa4309.mp4","durationSec":283.88,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-4-workshop1": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/04-cau-truc-dieu-khien/04-06-workshop-1-97fa4309.mp4","durationSec":283.88,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"389bd024ed001d7b","etag":"ce4d17b6256492f3176628d9f7146c66","kichThuoc":23738805,"giay":289,"goc":1794867699362,"noiDung":"204421fc87985713"},
       "parts": [
         {"t":0,"den":63.6,"ten":"Mở đầu · bài này học gì"},
         {"t":63.6,"den":215.75,"ten":"Bước hai: biến mỗi phần thành một bảng…"},
@@ -4973,7 +4973,7 @@
         {"t":275.65,"vi":"Bạn mở Code Lab C làm và nộp Workshop 1, rồi sang chương năm: hàm và module."}
       ]
     },
-    "prf192-5-0a-slides-module-cohesion-coupling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-01-slide-module-cohesion-coupling-de5b5513.mp4","durationSec":1594.12,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-0a-slides-module-cohesion-coupling": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-01-slide-module-cohesion-coupling-de5b5513.mp4","durationSec":1594.12,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"df19c1d39e656062","etag":"ad71de446e49dbf0b2cab257c4ea01e9","kichThuoc":207324138,"giay":1599,"goc":1794871615499,"noiDung":"f5cb829ad0e6299a"},
       "parts": [
         {"t":0,"den":180.43,"ten":"Mở đầu · bài này học gì"},
         {"t":180.43,"den":256.04,"ten":"Slide Contents, mục lục"},
@@ -5326,7 +5326,7 @@
         {"t":1585.18,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 5.0b: viết hàm C và prototype."}
       ]
     },
-    "prf192-5-0b-slides-ham-c-prototype": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-02-slide-ham-c-prototype-59df2c88.mp4","durationSec":1637.46,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-0b-slides-ham-c-prototype": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-02-slide-ham-c-prototype-59df2c88.mp4","durationSec":1637.46,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"763f459ffe3dbdbb","etag":"9c1595a9450a9e198a0e7c22a8a96a8d","kichThuoc":208432349,"giay":1643,"goc":1794874764146,"noiDung":"01cc86111b797ee4"},
       "parts": [
         {"t":0,"den":91.04,"ten":"Mở đầu · bài này học gì"},
         {"t":91.04,"den":260.46,"ten":"Ví dụ một"},
@@ -5683,7 +5683,7 @@
         {"t":1628.28,"vi":"Bạn luyện vài bài trên Code Lab C, rồi sang bài 5.0c: chuyện gì xảy ra trong bộ nhớ khi gọi hàm."}
       ]
     },
-    "prf192-5-0c-slides-stack-scope-walkthrough": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-03-slide-stack-scope-walkthrough-136f59bd.mp4","durationSec":1476.43,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-0c-slides-stack-scope-walkthrough": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-03-slide-stack-scope-walkthrough-136f59bd.mp4","durationSec":1476.43,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"203d5375af615842","etag":"c7d07c66561d8cf9e51d476bf061c1aa","kichThuoc":196839206,"giay":1482,"goc":1794877128636,"noiDung":"365ddde4b89a9da8"},
       "parts": [
         {"t":0,"den":180.58,"ten":"Mở đầu · bài này học gì"},
         {"t":180.58,"den":358.58,"ten":"Bản đúng dùng phần trăm p"},
@@ -5985,7 +5985,7 @@
         {"t":1469.49,"vi":"Bạn luyện vài bài trên Code Lab C, rồi sang bài 5.1 về module."}
       ]
     },
-    "prf192-5-1-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-04-module-chia-nho-2fa0f15a.mp4","durationSec":421.78,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-1-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-04-module-chia-nho-2fa0f15a.mp4","durationSec":421.78,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"78abebd7b52a6ae3","etag":"cb28f2105fe433e4949d08dc10de03c4","kichThuoc":44279054,"giay":427,"goc":1794872272962,"noiDung":"eb82a291f9c5c220"},
       "parts": [
         {"t":0,"den":113.9,"ten":"Mở đầu · bài này học gì"},
         {"t":113.9,"den":266.59,"ten":"Ví dụ hàm tongChuSo"},
@@ -6081,7 +6081,7 @@
         {"t":413.75,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 5.2: định nghĩa và gọi hàm."}
       ]
     },
-    "prf192-5-2-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-05-dinh-nghia-goi-ham-63ebae04.mp4","durationSec":338.14,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-2-ham": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-05-dinh-nghia-goi-ham-63ebae04.mp4","durationSec":338.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9158f6b56e2e2ab4","etag":"32d1e2d77eb69425e02ff5bbfccc7e01","kichThuoc":28599203,"giay":343,"goc":1794874352219,"noiDung":"509f77c92e964986"},
       "parts": [
         {"t":0,"den":73.29,"ten":"Mở đầu · bài này học gì"},
         {"t":73.29,"den":148.26,"ten":"Bước một: main dừng lại ở dòng gọi"},
@@ -6162,7 +6162,7 @@
         {"t":330.65,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 5.3: phạm vi biến."}
       ]
     },
-    "prf192-5-3-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-06-pham-vi-bien-b8045371.mp4","durationSec":413.4,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-3-scope": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-06-pham-vi-bien-b8045371.mp4","durationSec":413.4,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"16f94ce5e0313fbe","etag":"750099c8cdca8c5cb0c1ee1aa5333f16","kichThuoc":35709943,"giay":419,"goc":1796284092305,"noiDung":"e50463b1e920fb35"},
       "parts": [
         {"t":0,"den":111.16,"ten":"Mở đầu · bài này học gì"},
         {"t":111.16,"den":203.84,"ten":"Chạy thật: tong bằng mười bốn"},
@@ -6265,7 +6265,7 @@
         {"t":406.97,"vi":"Tiếp theo là Workshop 2: ghép các hàm thành một chương trình hoàn chỉnh."}
       ]
     },
-    "prf192-5-workshop2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-07-workshop-2-76f99fc7.mp4","durationSec":297.3,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-5-workshop2": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/05-ham-module/05-07-workshop-2-76f99fc7.mp4","durationSec":297.3,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"569703a485c76123","etag":"799d24a9d6b6a2e3150332aafae0cb2b","kichThuoc":25582376,"giay":303,"goc":1794875374072,"noiDung":"b0430668c130ea22"},
       "parts": [
         {"t":0,"den":68.77,"ten":"Mở đầu · bài này học gì"},
         {"t":68.77,"den":132.09,"ten":"Câu hỏi đúng là"},
@@ -6339,7 +6339,7 @@
         {"t":289.57,"vi":"Bạn mở Code Lab C làm và nộp Workshop 2, rồi sang chương sáu: con trỏ."}
       ]
     },
-    "prf192-6-0a-slides-con-tro-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-01-slide-con-tro-co-ban-75c817b7.mp4","durationSec":1535.02,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-6-0a-slides-con-tro-co-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-01-slide-con-tro-co-ban-75c817b7.mp4","durationSec":1535.02,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b0e14122716ea976","etag":"cc023de3d1d35866d57ac00e7572a282","kichThuoc":193509478,"giay":1540,"goc":1794883200649,"noiDung":"2e06da5c61d9c0d9"},
       "parts": [
         {"t":0,"den":117.64,"ten":"Mở đầu · bài này học gì"},
         {"t":117.64,"den":222.45,"ten":"Cuối cùng là số học và so sánh…"},
@@ -6655,7 +6655,7 @@
         {"t":1528.07,"vi":"Bạn luyện vài bài trên Code Lab C, rồi sang bài 6.0b nhé."}
       ]
     },
-    "prf192-6-0b-slides-con-tro-cap-phat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-02-slide-con-tro-cap-phat-dong-f42266cd.mp4","durationSec":1556.94,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-6-0b-slides-con-tro-cap-phat-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-02-slide-con-tro-cap-phat-dong-f42266cd.mp4","durationSec":1556.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"551cbc2259507a40","etag":"318c3125c5e3ba3fb9558ea8ea3d0063","kichThuoc":190471486,"giay":1562,"goc":1794882951061,"noiDung":"94500ba2b942094f"},
       "parts": [
         {"t":0,"den":179.66,"ten":"Mở đầu · bài này học gì"},
         {"t":179.66,"den":333.41,"ten":"P cộng cộng, ghi mười lăm"},
@@ -6985,7 +6985,7 @@
         {"t":1550.44,"vi":"Bạn luyện vài bài trên Code Lab C, rồi sang bài 6.1 nhé."}
       ]
     },
-    "prf192-6-1-con-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-03-con-tro-9513485b.mp4","durationSec":437.47,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-6-1-con-tro": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-03-con-tro-9513485b.mp4","durationSec":437.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0551d3cc263fda2a","etag":"afff44ae8077da5544b6f441ea42622f","kichThuoc":38688258,"giay":443,"goc":1794884466124,"noiDung":"549768dce254930d"},
       "parts": [
         {"t":0,"den":107.64,"ten":"Mở đầu · bài này học gì"},
         {"t":107.64,"den":213.34,"ten":"Chạy thật: năm"},
@@ -7088,7 +7088,7 @@
         {"t":429.46,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 6.2: truyền tham chiếu bằng con trỏ."}
       ]
     },
-    "prf192-6-2-pass-by-reference": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-04-truyen-tham-chieu-85e3c7ad.mp4","durationSec":457.71,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-6-2-pass-by-reference": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-04-truyen-tham-chieu-85e3c7ad.mp4","durationSec":457.71,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c363c7f77180690b","etag":"2a5269a4b361d1bf047ac1d843611d2a","kichThuoc":41186066,"giay":463,"goc":1794883552767,"noiDung":"f9bdff3ad49ee92b"},
       "parts": [
         {"t":0,"den":118.28,"ten":"Mở đầu · bài này học gì"},
         {"t":118.28,"den":207.92,"ten":"Chạy thật ra hai, năm, chín"},
@@ -7195,7 +7195,7 @@
         {"t":449.5,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 6.3: cấp phát động với malloc."}
       ]
     },
-    "prf192-6-3-malloc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-05-cap-phat-dong-5e3afac4.mp4","durationSec":550.05,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-6-3-malloc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/06-con-tro/06-05-cap-phat-dong-5e3afac4.mp4","durationSec":550.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"1d52948c03762c67","etag":"2da93d6b576c8002d08f91025999be80","kichThuoc":52552846,"giay":555,"goc":1794883791287,"noiDung":"3ac890b95d8dbf81"},
       "parts": [
         {"t":0,"den":98.34,"ten":"Mở đầu · bài này học gì"},
         {"t":98.34,"den":212.91,"ten":"Chạy thật với năm số"},
@@ -7314,7 +7314,7 @@
         {"t":543.27,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang chương bảy: thư viện chuẩn."}
       ]
     },
-    "prf192-7-0a-slides-thu-vien-chuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-01-slide-thu-vien-chuan-d5e584db.mp4","durationSec":1515.94,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-7-0a-slides-thu-vien-chuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-01-slide-thu-vien-chuan-d5e584db.mp4","durationSec":1515.94,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"75ad8d0779d1a50b","etag":"20fba6c483803d5a81e9f80c06a33728","kichThuoc":197957635,"giay":1521,"goc":1794893183501,"noiDung":"6a9da7094499b6ff"},
       "parts": [
         {"t":0,"den":179.48,"ten":"Mở đầu · bài này học gì"},
         {"t":179.48,"den":294.8,"ten":"Thứ nhất, stdlib.h và math.h cho các hàm…"},
@@ -7643,7 +7643,7 @@
         {"t":1509.02,"vi":"Bạn luyện vài bài trên Code Lab C, rồi sang bài 7.0b nhé."}
       ]
     },
-    "prf192-7-0b-slides-nhap-lieu-kiem-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-02-slide-nhap-lieu-kiem-tra-dd617c0d.mp4","durationSec":1332.92,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-7-0b-slides-nhap-lieu-kiem-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-02-slide-nhap-lieu-kiem-tra-dd617c0d.mp4","durationSec":1332.92,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a8bd521b84dfcc97","etag":"e3e87a450359a3050bf15e54fef85027","kichThuoc":186020888,"giay":1338,"goc":1794892835688,"noiDung":"66490477d38fb39d"},
       "parts": [
         {"t":0,"den":183.6,"ten":"Mở đầu · bài này học gì"},
         {"t":183.6,"den":328.61,"ten":"Slide ba mươi lăm"},
@@ -7936,7 +7936,7 @@
         {"t":1327.42,"vi":"Bạn luyện thêm trên Code Lab C, rồi sang bài 7.0c nhé."}
       ]
     },
-    "prf192-7-0c-slides-xuat-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-03-slide-xuat-dinh-dang-fb910842.mp4","durationSec":881.84,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-7-0c-slides-xuat-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-03-slide-xuat-dinh-dang-fb910842.mp4","durationSec":881.84,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"0c0b00cd065d75c5","etag":"7e3a1bd3df7effda8b49c521f6e3c096","kichThuoc":108461628,"giay":887,"goc":1794892398019,"noiDung":"20357c6daebe98ec"},
       "parts": [
         {"t":0,"den":96.2,"ten":"Mở đầu · bài này học gì"},
         {"t":96.2,"den":221.92,"ten":"Chạy thật: màn hình không hiện chữ nào"},
@@ -8129,7 +8129,7 @@
         {"t":876.55,"vi":"Bạn luyện thêm trên Code Lab C, rồi sang bài 7.1 nhé."}
       ]
     },
-    "prf192-7-1-stdlib-time": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-04-stdlib-time-6b6d2697.mp4","durationSec":523.93,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-7-1-stdlib-time": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-04-stdlib-time-6b6d2697.mp4","durationSec":523.93,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fdb18532ed06951a","etag":"252ce2adaec59f6c5d21a4126ae403f1","kichThuoc":46809806,"giay":529,"goc":1794893571779,"noiDung":"39ff382928f017c1"},
       "parts": [
         {"t":0,"den":95.66,"ten":"Mở đầu · bài này học gì"},
         {"t":95.66,"den":188.07,"ten":"Chạy thật: sáu cột gần bằng nhau"},
@@ -8248,7 +8248,7 @@
         {"t":515.21,"vi":"Bạn mở Code Lab C luyện vài bài, rồi sang bài 7.2: math.h và ctype.h."}
       ]
     },
-    "prf192-7-2-math-ctype": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-05-math-ctype-b005faa0.mp4","durationSec":489.9,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-7-2-math-ctype": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/07-thu-vien-chuan-c/07-05-math-ctype-b005faa0.mp4","durationSec":489.9,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"00764ad647da15bd","etag":"b502a70986c85b8c904ceb1eac6f4aed","kichThuoc":44128708,"giay":495,"goc":1794892807115,"noiDung":"4de9d066bd5d931e"},
       "parts": [
         {"t":0,"den":85,"ten":"Mở đầu · bài này học gì"},
         {"t":85,"den":174.64,"ten":"Là một câu hỏi thi kinh điển"},
@@ -8361,7 +8361,7 @@
         {"t":484.98,"vi":"Chương bảy xong, hẹn bạn ở chương tám: mảng."}
       ]
     },
-    "prf192-8-0a-slides-mang-mot-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-01-slide-mang-mot-chieu-4da2d3be.mp4","durationSec":1522.26,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-0a-slides-mang-mot-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-01-slide-mang-mot-chieu-4da2d3be.mp4","durationSec":1522.26,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"b53abcfe68cd2ea6","etag":"4f6eb5a8affa200f5916b39efe21854d","kichThuoc":202069423,"giay":1528,"goc":1796291790619,"noiDung":"a0d49a05a4fa91d4"},
       "parts": [
         {"t":0,"den":117.49,"ten":"Mở đầu · bài này học gì"},
         {"t":117.49,"den":296.61,"ten":"Ví dụ: mười số int cần một khối…"},
@@ -8683,7 +8683,7 @@
         {"t":1514.14,"vi":"Bạn luyện thêm trên Code Lab C, rồi sang bài 8.0b: tìm kiếm, sắp xếp và ma trận nhé."}
       ]
     },
-    "prf192-8-0b-slides-tim-kiem-sap-xep-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-02-slide-tim-kiem-sap-xep-ma-tran-a3bf6048.mp4","durationSec":1506.16,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-0b-slides-tim-kiem-sap-xep-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-02-slide-tim-kiem-sap-xep-ma-tran-a3bf6048.mp4","durationSec":1506.16,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"d981609d6370f214","etag":"8e51caa134f87b790d6d013a53e99060","kichThuoc":224707200,"giay":1511,"goc":1796291975742,"noiDung":"91e4037fd8bddce4"},
       "parts": [
         {"t":0,"den":139.83,"ten":"Mở đầu · bài này học gì"},
         {"t":139.83,"den":310.56,"ten":"Chạy thật có đếm số lần so sánh"},
@@ -8989,7 +8989,7 @@
         {"t":1497.8,"vi":"Bạn luyện thêm trên Code Lab C, rồi sang bài 8.0c: struct, gom nhiều kiểu vào một bản ghi nhé."}
       ]
     },
-    "prf192-8-0c-slides-struct": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-03-slide-struct-1ccb183b.mp4","durationSec":1568.39,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-0c-slides-struct": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-03-slide-struct-1ccb183b.mp4","durationSec":1568.39,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"24d73065299660ae","etag":"f9340d553cfb8d63b5e2d4226f86b979","kichThuoc":195509162,"giay":1574,"goc":1794909981862,"noiDung":"b1faa7167aa97df9"},
       "parts": [
         {"t":0,"den":90.73,"ten":"Mở đầu · bài này học gì"},
         {"t":90.73,"den":222.82,"ten":"Chạy thật: mã một linh một giờ mang…"},
@@ -9310,7 +9310,7 @@
         {"t":1559.78,"vi":"Bạn luyện thêm trên Code Lab C, rồi sang bài 8.1: mảng một chiều, ôn và làm nhiều bài dạng PE nhé."}
       ]
     },
-    "prf192-8-1-mang-1-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-04-mang-1-chieu-2d3a76f8.mp4","durationSec":491.56,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-1-mang-1-chieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-04-mang-1-chieu-2d3a76f8.mp4","durationSec":491.56,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"db690371a0ed3f23","etag":"225854584768034b702eee5baba9903e","kichThuoc":43336015,"giay":497,"goc":1794904558414,"noiDung":"e0399e3fcc1e218a"},
       "parts": [
         {"t":0,"den":96.38,"ten":"Mở đầu · bài này học gì"},
         {"t":96.38,"den":221.57,"ten":"Bẫy: công thức chỉ đúng ở hàm khai…"},
@@ -9425,7 +9425,7 @@
         {"t":488.94,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-8-2-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-05-ma-tran-ba517120.mp4","durationSec":416.86,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-2-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-05-ma-tran-ba517120.mp4","durationSec":416.86,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"5902974c2e6f619e","etag":"df66b4ed38f8fdd497cc05f453023491","kichThuoc":36523872,"giay":422,"goc":1794903759010,"noiDung":"4ec5d7a6756a2772"},
       "parts": [
         {"t":0,"den":106.17,"ten":"Mở đầu · bài này học gì"},
         {"t":106.17,"den":181.8,"ten":"Chạy thật, gõ hai hàng ba cột"},
@@ -9524,7 +9524,7 @@
         {"t":414.24,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-8-3-tim-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-06-tim-sap-xep-73636de0.mp4","durationSec":450.14,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-3-tim-sap-xep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-06-tim-sap-xep-73636de0.mp4","durationSec":450.14,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f43f6cf0362ceb7f","etag":"b59e451ae8f8efeb9d38fac14537b22c","kichThuoc":41805319,"giay":455,"goc":1794906195069,"noiDung":"b230a9e9023d5ac6"},
       "parts": [
         {"t":0,"den":103.19,"ten":"Mở đầu · bài này học gì"},
         {"t":103.19,"den":182.61,"ten":"Chạy thật với ba mươi"},
@@ -9634,7 +9634,7 @@
         {"t":447.5,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-8-4-struct": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-07-struct-10f9c01b.mp4","durationSec":425.69,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-8-4-struct": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/08-mang-struct/08-07-struct-10f9c01b.mp4","durationSec":425.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"be3e3f3b4d6c9149","etag":"8f5b299a00d76ce9eeba66382c5ece09","kichThuoc":41272618,"giay":431,"goc":1794904479038,"noiDung":"57f4a7e371dd635d"},
       "parts": [
         {"t":0,"den":114.53,"ten":"Mở đầu · bài này học gì"},
         {"t":114.53,"den":218.47,"ten":"Chạy thật ba sinh viên"},
@@ -9731,7 +9731,7 @@
         {"t":423.06,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-9-0a-slides-chuoi-nhap-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-01-slide-chuoi-nhap-xuat-221d26fc.mp4","durationSec":1952.53,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-9-0a-slides-chuoi-nhap-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-01-slide-chuoi-nhap-xuat-221d26fc.mp4","durationSec":1952.53,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"c9678e93bad6b079","etag":"12d7dce315a665f12f43724b2472f44d","kichThuoc":244464254,"giay":1958,"goc":1797592818527,"noiDung":"69700aaf45677707"},
       "parts": [
         {"t":0,"den":176.95,"ten":"Mở đầu · bài này học gì"},
         {"t":176.95,"den":294.67,"ten":"Nhìn bảng dưới"},
@@ -10121,7 +10121,7 @@
         {"t":1946.02,"vi":"Bạn luyện thêm trên Code Lab C, rồi gặp lại ở bài 9.0b nhé."}
       ]
     },
-    "prf192-9-0b-slides-string-h-mang-chuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-02-slide-string-h-mang-chuoi-5d4f825c.mp4","durationSec":1805.17,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-9-0b-slides-string-h-mang-chuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-02-slide-string-h-mang-chuoi-5d4f825c.mp4","durationSec":1805.17,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"24131ed1b5d73417","etag":"4d16a96002be37acef68c183638bf1a6","kichThuoc":223142385,"giay":1810,"goc":1794914725447,"noiDung":"fc15bb72caeaa7dd"},
       "parts": [
         {"t":0,"den":110.45,"ten":"Mở đầu · bài này học gì"},
         {"t":110.45,"den":194.13,"ten":"Ví dụ: chuỗi Hi FPTU chấm than"},
@@ -10472,7 +10472,7 @@
         {"t":1797.24,"vi":"Bài tiếp theo là video 9.1 về chuỗi, rồi Workshop bốn. Bạn luyện thêm trên Code Lab C nhé."}
       ]
     },
-    "prf192-9-1-chuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-03-chuoi-4366649c.mp4","durationSec":571.7,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-9-1-chuoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-03-chuoi-4366649c.mp4","durationSec":571.7,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ba32c9ed6be09d5b","etag":"827a455c131448469c2c991c1a2a08a7","kichThuoc":53869314,"giay":577,"goc":1794908997451,"noiDung":"e485d5530fde5055"},
       "parts": [
         {"t":0,"den":110.59,"ten":"Mở đầu · bài này học gì"},
         {"t":110.59,"den":194.91,"ten":"Chạy thật: lấy đủ Nguyen Van A"},
@@ -10593,7 +10593,7 @@
         {"t":569.06,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-9-2-string-h": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-04-string-h-3a35472b.mp4","durationSec":508.51,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-9-2-string-h": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-04-string-h-3a35472b.mp4","durationSec":508.51,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a3f55545f45b5006","etag":"df632673186be35bbbbe39b520b389cf","kichThuoc":46904918,"giay":514,"goc":1794909406092,"noiDung":"72fa4da914d59a08"},
       "parts": [
         {"t":0,"den":94.19,"ten":"Mở đầu · bài này học gì"},
         {"t":94.19,"den":185.08,"ten":"Chạy thật: a là Hello FPT"},
@@ -10699,7 +10699,7 @@
         {"t":505.88,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-9-workshop4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-05-workshop4-52cfbfd9.mp4","durationSec":414.29,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-9-workshop4": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/09-chuoi/09-05-workshop4-52cfbfd9.mp4","durationSec":414.29,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"59a3c9e25a41c636","etag":"8e5518e863ac08ad31a20b1ce3f6fa0d","kichThuoc":36703509,"giay":420,"goc":1794909450444,"noiDung":"bb9602c39e32fe12"},
       "parts": [
         {"t":0,"den":171.4,"ten":"Mở đầu · bài này học gì"},
         {"t":171.4,"den":290.91,"ten":"Chạy thật: chuỗi này có mười chín ký…"},
@@ -10795,7 +10795,7 @@
         {"t":411.61,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-04-chuan-dau-ra-lo-trinh-e4dbcbbc.mp4","durationSec":646.72,"nguonCau":"srt","nguonPhan":"canh",
+    "prf192-chuan-dau-ra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-04-chuan-dau-ra-lo-trinh-e4dbcbbc.mp4","durationSec":646.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"83a57743fcdd0f1b","etag":"a30dddbc629f8c73c1a9684c3c89c176","kichThuoc":61695015,"giay":652,"goc":1796749061604,"noiDung":"b160167c9395ac99"},
       "parts": [
         {"t":0,"den":118.96,"ten":"Ôn nhanh · hôm nay · CLO là gì?"},
         {"t":118.96,"den":210.97,"ten":"CLO5 đến CLO9: Bộ nhớ & dữ liệu"},
@@ -10899,7 +10899,7 @@
         {"t":636.42,"vi":"Bạn bấm liên kết phòng luyện C ngay dưới video để khởi động, rồi xem tài liệu bài 0.4 và cài công cụ bài 0.5 nhé."}
       ]
     },
-    "prf192-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/15-cac-bai-thi/15-01-thi-thuc-hanh-pe-9ac5ccec.mp4","durationSec":770.77,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-final-exam-pe": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/15-cac-bai-thi/15-01-thi-thuc-hanh-pe-9ac5ccec.mp4","durationSec":770.77,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"669f1fa9d0fc63c0","etag":"74f034c53979346bfb582c79814373b3","kichThuoc":63601956,"giay":776,"goc":1795014003614,"noiDung":"6a9287c753a9a95f"},
       "parts": [
         {"t":0,"den":182.17,"ten":"Mở đầu · bài này học gì"},
         {"t":182.17,"den":284.36,"ten":"Nguyên tắc chung"},
@@ -11046,7 +11046,7 @@
         {"t":767.48,"vi":"Chúc bạn thi tốt."}
       ]
     },
-    "prf192-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-02-gioi-thieu-mon-ban-do-86d42c01.mp4","durationSec":586.64,"nguonCau":"thoigian","nguonPhan":"canh",
+    "prf192-gioi-thieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-02-gioi-thieu-mon-ban-do-86d42c01.mp4","durationSec":586.64,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"21bee85425b774c6","etag":"b553ff2764bf48ba29fd19a3bcb20410","kichThuoc":48040491,"giay":592,"goc":1795628424733,"noiDung":"2fe8a9d4c2a43406"},
       "parts": [
         {"t":0,"den":131.16,"ten":"Ôn nhanh · hôm nay · Vì sao lại là C?"},
         {"t":131.16,"den":257.97,"ten":"C ở đâu hôm nay · Học xong làm được gì"},
@@ -11126,7 +11126,7 @@
         {"t":576.76,"vi":"Bạn vào Code Lab C ngay dưới video làm vài bài khởi động, rồi sang bài 0.5: cài đặt công cụ từng bước."}
       ]
     },
-    "prf192-n1-1-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/11-nang-cao-1-go-loi/11-01-debug-415e8e00.mp4","durationSec":714.23,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-n1-1-debug": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/11-nang-cao-1-go-loi/11-01-debug-415e8e00.mp4","durationSec":714.23,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"672ea5b16462ebe1","etag":"d0bda04e27062dbbf6d95c76542d33cf","kichThuoc":69104291,"giay":719,"goc":1794934938899,"noiDung":"a88c8eaaf2eac95b"},
       "parts": [
         {"t":0,"den":80.98,"ten":"Mở đầu · bài này học gì"},
         {"t":80.98,"den":254.04,"ten":"Cùng xem cả ba loại trên một chương…"},
@@ -11279,7 +11279,7 @@
         {"t":705.94,"vi":"Bạn mở Code Lab C, phần gỡ lỗi và kiểm thử, luyện đặt điểm dừng nhé. Hẹn gặp lại."}
       ]
     },
-    "prf192-n1-2-loi-kinh-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/11-nang-cao-1-go-loi/11-02-loi-kinh-dien-071e1ec4.mp4","durationSec":688.19,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-n1-2-loi-kinh-dien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/11-nang-cao-1-go-loi/11-02-loi-kinh-dien-071e1ec4.mp4","durationSec":688.19,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"4cf32e58ee55bd60","etag":"10947574f937c5cdfadf2764fac30134","kichThuoc":63577721,"giay":693,"goc":1794970004511,"noiDung":"6e69a35d6009abd5"},
       "parts": [
         {"t":0,"den":181.01,"ten":"Mở đầu · bài này học gì"},
         {"t":181.01,"den":355.61,"ten":"Cách ba: viết một trăm dưới dạng số…"},
@@ -11432,7 +11432,7 @@
         {"t":685.58,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-n2-1-stack-heap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/12-nang-cao-2-stack-heap/12-01-stack-heap-1da1579f.mp4","durationSec":771.59,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-n2-1-stack-heap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/12-nang-cao-2-stack-heap/12-01-stack-heap-1da1579f.mp4","durationSec":771.59,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"cf4eec9930d8b4fa","etag":"322314d1e6bca09e54af11b90ac0826c","kichThuoc":72901476,"giay":777,"goc":1794935051318,"noiDung":"2b2559c807cbe3be"},
       "parts": [
         {"t":0,"den":95.35,"ten":"Mở đầu · bài này học gì"},
         {"t":95.35,"den":170.57,"ten":"Chạy thật: địa chỉ của x bắt đầu…"},
@@ -11613,7 +11613,7 @@
         {"t":769,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-n3-1-con-tro-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/13-nang-cao-3-con-tro/13-01-con-tro-nang-cao-d2cb56d0.mp4","durationSec":889.69,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-n3-1-con-tro-nang-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/13-nang-cao-3-con-tro/13-01-con-tro-nang-cao-d2cb56d0.mp4","durationSec":889.69,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"f01a9b2af0a6907c","etag":"57eb38b38d6fc9c49840efc83ebc0944","kichThuoc":92295182,"giay":895,"goc":1794935303455,"noiDung":"d9f627d8a2421b68"},
       "parts": [
         {"t":0,"den":87.9,"ten":"Mở đầu · bài này học gì"},
         {"t":87.9,"den":163.71,"ten":"A và địa chỉ của a in ra…"},
@@ -11798,7 +11798,7 @@
         {"t":887.1,"vi":"Hẹn gặp lại."}
       ]
     },
-    "prf192-n4-1-du-an-c": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/14-nang-cao-4-du-an-c/14-01-du-an-c-fa935d8f.mp4","durationSec":785.38,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-n4-1-du-an-c": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/14-nang-cao-4-du-an-c/14-01-du-an-c-fa935d8f.mp4","durationSec":785.38,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"207e88b710fb48f2","etag":"a59b6b8d5df790b00beaf5b7fd23f100","kichThuoc":74926204,"giay":791,"goc":1794935394915,"noiDung":"845dfc7ac30cb49e"},
       "parts": [
         {"t":0,"den":91.03,"ten":"Mở đầu · bài này học gì"},
         {"t":91.03,"den":204.57,"ten":"Chạy thật: ba sinh viên"},
@@ -11972,7 +11972,7 @@
         {"t":781.04,"vi":"Cảm ơn bạn đã học cùng mình tới hết khoá."}
       ]
     },
-    "prf192-on-tap-cuoi-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/14-nang-cao-4-du-an-c/14-02-on-tap-cuoi-ky-933727b4.mp4","durationSec":632.83,"nguonCau":"srt","nguonPhan":"cau",
+    "prf192-on-tap-cuoi-ky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/14-nang-cao-4-du-an-c/14-02-on-tap-cuoi-ky-933727b4.mp4","durationSec":632.83,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"af98bb0855be28d2","etag":"ab277493bbe90615122651a3a6dfed7c","kichThuoc":51883118,"giay":638,"goc":1795014607349,"noiDung":"54ef7f5bc4674565"},
       "parts": [
         {"t":0,"den":98.91,"ten":"Mở đầu · bài này học gì"},
         {"t":98.91,"den":178.45,"ten":"Bẫy một của FE"},
@@ -12097,7 +12097,7 @@
         {"t":626.61,"vi":"Đó là con đường duy nhất. Hẹn bạn ở video PE."}
       ]
     },
-    "prf192-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-05-tai-lieu-cong-cu-nop-bai-6fc9f09d.mp4","durationSec":668.94,"nguonCau":"srt","nguonPhan":"canh",
+    "prf192-tai-lieu-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/programming-fundamentals/00-gioi-thieu-huong-dan-hoc/00-05-tai-lieu-cong-cu-nop-bai-6fc9f09d.mp4","durationSec":668.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5bb014100bbd084a","etag":"c0256c0d6e9619005a2a8d27fc49c1b2","kichThuoc":63482820,"giay":674,"goc":1796762120161,"noiDung":"2a15b6e8d087ccbe"},
       "parts": [
         {"t":0,"den":139.26,"ten":"Ôn nhanh · hôm nay · Bộ đồ nghề học C"},
         {"t":139.26,"den":235.22,"ten":"Syllabus gốc PRF192.pdf · Hai bộ công cụ lập trình C"},

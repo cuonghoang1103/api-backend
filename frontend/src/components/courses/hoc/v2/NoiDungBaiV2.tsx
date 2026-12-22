@@ -499,6 +499,7 @@ export function NoiDungBaiV2({
               key={currentLesson.id}
               quiz={(currentLesson as { quizData?: QuizData }).quizData as QuizData}
               locale={locale}
+              luuLuotCho={daDangNhap ? currentLesson.id : undefined}
               onSubmitted={() => {
                 if (!isCompleted(currentLesson.id)) void markComplete();
               }}

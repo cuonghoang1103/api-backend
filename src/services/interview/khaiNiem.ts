@@ -52,6 +52,8 @@ semaphore | đèn báo
 ! memory leak | rò rỉ bộ nhớ | rò bộ nhớ | leak memory
 garbage collection | garbage collector | gc | thu gom rác | dọn rác
 heap | vùng nhớ heap
+min-heap | min heap | đống nhỏ nhất | đống min | heap nhỏ nhất | heap min | cây đống nhỏ nhất
+max-heap | max heap | đống lớn nhất | đống max | heap lớn nhất | heap max | cây đống lớn nhất
 stack | call stack | ngăn xếp
 queue | hàng đợi
 closure | bao đóng

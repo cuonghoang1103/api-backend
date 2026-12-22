@@ -2,7 +2,7 @@
   "courseSlug": "log-tu-a-den-z",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "log-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-01-moi-truong-lab-344fa6dc.mp4","durationSec":907.63,"nguonCau":"srt","nguonPhan":"canh",
+    "log-0-1-moi-truong-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-01-moi-truong-lab-344fa6dc.mp4","durationSec":907.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a9cd7ac22c2a4e99","etag":"efb987f6611b57d42edd49c99d0be299","kichThuoc":87381947,"giay":913,"goc":1797109412963,"noiDung":"ae1f22829e7317c3"},
       "parts": [
         {"t":0,"den":110.93,"ten":"Ôn nhanh · hôm nay · Vì sao phải dựng phòng lab riêng?"},
         {"t":110.93,"den":236.58,"ten":"Nơi 1: máy Windows hoặc Mac của bạn"},
@@ -138,7 +138,7 @@
         {"t":896.72,"vi":"Bài sau, 0.2: đạo đức và pháp lý khi đọc log — ranh giới an toàn và luật lệ mà mọi kỹ sư vận hành phải biết."}
       ]
     },
-    "log-0-2-dao-duc-phap-ly": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-02-dao-duc-phap-ly-f731e05b.mp4","durationSec":788.11,"nguonCau":"srt","nguonPhan":"canh",
+    "log-0-2-dao-duc-phap-ly": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-02-dao-duc-phap-ly-f731e05b.mp4","durationSec":788.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"723e42a7595cedf0","etag":"7554ebbf5c5d476a139a11674e0f3888","kichThuoc":74823252,"giay":793,"goc":1796581674354,"noiDung":"9d6b8e377c101586"},
       "parts": [
         {"t":0,"den":122.77,"ten":"Ôn nhanh · hôm nay · Ban quản lý và chiếc camera"},
         {"t":122.77,"den":217.92,"ten":"Điều 289 và tệp log mở trên mạng"},
@@ -262,7 +262,7 @@
         {"t":777.94,"vi":"Xong Mục 0, bạn làm trắc nghiệm ngắn rồi sang Chương 1, bài 1.1: log là gì và cấu trúc một dòng log."}
       ]
     },
-    "log-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-08-bat-dau-tai-day-5d5e4f37.mp4","durationSec":1042.77,"nguonCau":"srt","nguonPhan":"canh",
+    "log-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-08-bat-dau-tai-day-5d5e4f37.mp4","durationSec":1042.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f963dc2ed08cb46","etag":"e66aad1f13e1eb7048b3b3f636ea01f2","kichThuoc":101253641,"giay":1048,"goc":1796575508294,"noiDung":"1ee17ddd712e198d"},
       "parts": [
         {"t":0,"den":116.37,"ten":"Chào mừng · bài đầu khoá · Ba liên tưởng đời thường"},
         {"t":116.37,"den":250.16,"ten":"Log là gì và bốn mảnh ghép · Lịch sử log: 1980s đến 2007"},
@@ -412,7 +412,7 @@
         {"t":1032.35,"vi":"Bài sau, 0.9, phần hai của Bắt đầu tại đây: học xong khoá này làm được gì, lộ trình và cách học để không nản."}
       ]
     },
-    "log-0-9-bat-dau-hoc-xong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-09-bat-dau-hoc-xong-2f26fbc0.mp4","durationSec":972.35,"nguonCau":"srt","nguonPhan":"canh",
+    "log-0-9-bat-dau-hoc-xong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/00-vi-sao-log/00-09-bat-dau-hoc-xong-2f26fbc0.mp4","durationSec":972.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cc98a8a3cc5bba49","etag":"5f53b6f63f3625a1a3b6c6ae5ea25913","kichThuoc":86477257,"giay":978,"goc":1796568531669,"noiDung":"696e1eb71ca1a312"},
       "parts": [
         {"t":0,"den":139.21,"ten":"Ôn nhanh · hôm nay · Bản đồ xe buýt, không phải từ điển"},
         {"t":139.21,"den":254.34,"ten":"Năm câu sau: web, dữ liệu và tấn công"},
@@ -553,7 +553,7 @@
         {"t":962.91,"vi":"Bài sau, 0.1: mình cùng dựng môi trường lab an toàn và tải gói log mẫu để bắt tay chạy thật."}
       ]
     },
-    "log-1-1-log-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-01-log-la-gi-e2688fab.mp4","durationSec":936.79,"nguonCau":"srt","nguonPhan":"canh",
+    "log-1-1-log-la-gi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-01-log-la-gi-e2688fab.mp4","durationSec":936.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b85c1b4a7e0810cd","etag":"39fb21c9371218835dcc739e3af621a0","kichThuoc":83148392,"giay":942,"goc":1796575409773,"noiDung":"8ecad323610daef5"},
       "parts": [
         {"t":0,"den":96.66,"ten":"Ôn nhanh · hôm nay · Liên tưởng: một bệnh viện"},
         {"t":96.66,"den":193.75,"ten":"Bước 1: bốn loại log theo ai ghi"},
@@ -693,7 +693,7 @@
         {"t":927.32,"vi":"Hẹn gặp bạn ở bài sau, 1.2: giải phẫu một dòng log để đọc rành rọt từng mảnh thông tin trên dòng."}
       ]
     },
-    "log-1-2-giai-phau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-02-giai-phau-mot-dong-log-e1c7b88e.mp4","durationSec":1000.37,"nguonCau":"thoigian","nguonPhan":"canh",
+    "log-1-2-giai-phau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-02-giai-phau-mot-dong-log-e1c7b88e.mp4","durationSec":1000.37,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"7ce242b8c5300e7d","etag":"8c5610ce77a3741d8a8aa2297a030864","kichThuoc":87148078,"giay":1006,"goc":1795999715736,"noiDung":"2de42c375ddbcc9b"},
       "parts": [
         {"t":0,"den":81.23,"ten":"Ôn nhanh · hôm nay · Liên tưởng: nhãn bưu kiện"},
         {"t":81.23,"den":161.8,"ten":"Sáu trường mọi dòng log đều có"},
@@ -814,7 +814,7 @@
         {"t":991.39,"vi":"Bài sau, 1.3: các mức log từ DEBUG tới FATAL, để biết dòng nào cần xử lý ngay."}
       ]
     },
-    "log-1-3-muc-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-03-muc-log-o-moi-he-baf8bf3c.mp4","durationSec":954.81,"nguonCau":"srt","nguonPhan":"canh",
+    "log-1-3-muc-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-03-muc-log-o-moi-he-baf8bf3c.mp4","durationSec":954.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99c1523c8fe575fb","etag":"317c38f8f5d8b7dcbffb4fd40c7f8be4","kichThuoc":87265143,"giay":960,"goc":1796039005672,"noiDung":"722e3d162f064d7e"},
       "parts": [
         {"t":0,"den":86.43,"ten":"Ôn nhanh · hôm nay · Liên tưởng: bàn phân loại cấp cứu"},
         {"t":86.43,"den":171.04,"ten":"Bước 1: bảng đối chiếu tổng"},
@@ -950,7 +950,7 @@
         {"t":943.72,"vi":"Bài sau, 1.4: các định dạng log phổ biến từ syslog, JSON, logfmt, CEF tới EVTX và journal."}
       ]
     },
-    "log-1-4-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-04-dinh-dang-a2a070f0.mp4","durationSec":989.42,"nguonCau":"thoigian","nguonPhan":"canh",
+    "log-1-4-dinh-dang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-04-dinh-dang-a2a070f0.mp4","durationSec":989.42,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"c5cafa9c9b3cae8a","etag":"8b25688de079331aff6d42561fe22fe6","kichThuoc":89437570,"giay":995,"goc":1796003111954,"noiDung":"75653229f22a2fdd"},
       "parts": [
         {"t":0,"den":93.05,"ten":"Ôn nhanh · hôm nay · Một hoá đơn, nhiều hình dạng"},
         {"t":93.05,"den":176.22,"ten":"Định dạng 1 & 2: RFC 3164 và RFC 5424"},
@@ -1072,7 +1072,7 @@
         {"t":978.83,"vi":"Bài sau, 1.5: thời gian, múi giờ, đồng bộ NTP và những cú lệch đồng hồ khi ghép log từ nhiều máy chủ."}
       ]
     },
-    "log-1-5-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-05-thoi-gian-4e153652.mp4","durationSec":853.72,"nguonCau":"srt","nguonPhan":"canh",
+    "log-1-5-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-05-thoi-gian-4e153652.mp4","durationSec":853.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ff320493a46768ba","etag":"cac04d103414aa2cd21fbe890d5242e1","kichThuoc":76534915,"giay":859,"goc":1796003025463,"noiDung":"8ce6c5cca9a5f8d2"},
       "parts": [
         {"t":0,"den":110.02,"ten":"Ôn nhanh · hôm nay · Bốn đồng hồ, một câu chuyện sai"},
         {"t":110.02,"den":218.52,"ten":"Luật 1: bốn nguồn phổ biến nhất"},
@@ -1204,7 +1204,7 @@
         {"t":842.49,"vi":"Bài sau, 1.6: bản đồ nguồn log — nắm trọn mọi nơi ghi log trên hệ thống để sự cố nổ ra là mở đúng chỗ ngay."}
       ]
     },
-    "log-1-6-ban-do-nguon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-06-ban-do-nguon-cdec22d9.mp4","durationSec":1078.23,"nguonCau":"srt","nguonPhan":"canh",
+    "log-1-6-ban-do-nguon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-06-ban-do-nguon-cdec22d9.mp4","durationSec":1078.23,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"542b9121bd5e94b4","etag":"8ac7843e91f5e575d7de11fddae92b2f","kichThuoc":99385985,"giay":1083,"goc":1796001807003,"noiDung":"0a223358f72d4024"},
       "parts": [
         {"t":0,"den":89.02,"ten":"Ôn nhanh · hôm nay · Mục lục thư viện log"},
         {"t":89.02,"den":164.59,"ten":"Hệ điều hành: Windows"},
@@ -1376,7 +1376,7 @@
         {"t":1068.54,"vi":"Bài sau, 1.7: Lab Chương 1, mình ghép log từ nhiều máy chủ và gỡ bẫy đồng hồ lệch nhau."}
       ]
     },
-    "log-1-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-07-lab-nam-nguon-log-e2364f9d.mp4","durationSec":999.63,"nguonCau":"srt","nguonPhan":"canh",
+    "log-1-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/01-nen-tang/01-07-lab-nam-nguon-log-e2364f9d.mp4","durationSec":999.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2f4cd13fd8e0f8d1","etag":"c2af9c824297ba31b689ae32e37c6f51","kichThuoc":92928737,"giay":1005,"goc":1796037337818,"noiDung":"a96ebcdc23bccace"},
       "parts": [
         {"t":0,"den":87.94,"ten":"Ôn nhanh · hôm nay · Năm camera, một hiện trường"},
         {"t":87.94,"den":203.04,"ten":"Bối cảnh: ba máy chủ, năm nguồn · Bốn thuật ngữ cốt lõi"},
@@ -1516,7 +1516,7 @@
         {"t":988.8,"vi":"Hết Chương 1 rồi. Sang Chương 2, bài 2.1: bộ đồ nghề đọc tệp log lớn hàng gigabyte mà không làm treo máy."}
       ]
     },
-    "log-10-1-ma-trang-thai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-01-ma-trang-thai-7a4d11bf.mp4","durationSec":974.65,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-1-ma-trang-thai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-01-ma-trang-thai-7a4d11bf.mp4","durationSec":974.65,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"202ba85a82e1ef0b","etag":"9a7a8fbb98fe776f955b1070e989b6c6","kichThuoc":85240288,"giay":980,"goc":1795522903207,"noiDung":"60f9a03ccac37717"},
       "parts": [
         {"t":0,"den":183.9,"ten":"Mở đầu · bài này học gì"},
         {"t":183.9,"den":354.08,"ten":"Khách giả vờ đến từ dải IP dành…"},
@@ -1674,7 +1674,7 @@
         {"t":965.42,"vi":"Bài sau, 10.2: đọc access log và error log của nginx thật kỹ, từng trường một."}
       ]
     },
-    "log-10-10-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-10-lab-4e7d6272.mp4","durationSec":1019.48,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-10-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-10-lab-4e7d6272.mp4","durationSec":1019.48,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"48eedb2ec3f09b8f","etag":"ce288e1ce2e7238b5655fb852f369617","kichThuoc":81655697,"giay":1025,"goc":1795598448841,"noiDung":"6fbea22220a35ae1"},
       "parts": [
         {"t":0,"den":182.54,"ten":"Mở đầu · bài này học gì"},
         {"t":182.54,"den":315.4,"ten":"Giải thích mỗi cái trong một câu"},
@@ -1839,7 +1839,7 @@
         {"t":1009.91,"vi":"Sau bài quiz, Chương 11 rời máy chủ ra mạng: log router, DNS, tường lửa và gói tin."}
       ]
     },
-    "log-10-2-nginx-access-error": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-02-nginx-access-error-7d11f455.mp4","durationSec":939.47,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-2-nginx-access-error": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-02-nginx-access-error-7d11f455.mp4","durationSec":939.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"a3396868ced3732a","etag":"b68f043b9fe1449907040c96263fbe61","kichThuoc":79303376,"giay":945,"goc":1796322680970,"noiDung":"c7d38120250d8cfd"},
       "parts": [
         {"t":0,"den":89.49,"ten":"Mở đầu · bài này học gì"},
         {"t":89.49,"den":228.89,"ten":"Bước một: lấy dòng đầu tiên của access…"},
@@ -1994,7 +1994,7 @@
         {"t":928.83,"vi":"Bài sau, 10.3: log của Apache và IIS, hai máy chủ web bạn sẽ gặp ở dự án cũ và ở công ty."}
       ]
     },
-    "log-10-3-apache-iis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-03-apache-iis-5c26e01b.mp4","durationSec":988.52,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-3-apache-iis": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-03-apache-iis-5c26e01b.mp4","durationSec":988.52,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"658caba161d90632","etag":"b54d13a2ec1ebd5a38adb1a8cbce63bb","kichThuoc":79794154,"giay":994,"goc":1795523339669,"noiDung":"095e0b17b04bdd70"},
       "parts": [
         {"t":0,"den":181.27,"ten":"Mở đầu · bài này học gì"},
         {"t":181.27,"den":260.51,"ten":"Vì sao lại là common?"},
@@ -2162,7 +2162,7 @@
         {"t":977.65,"vi":"Bài sau, 10.4: log của ứng dụng Node.js từ phía người đọc, với pino, winston và stack trace."}
       ]
     },
-    "log-10-4-log-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-04-log-node-d1faba26.mp4","durationSec":1054.67,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-4-log-node": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-04-log-node-d1faba26.mp4","durationSec":1054.67,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"38f776ac75aadcb4","etag":"d7b5bfb049b5b8544c6a71b7f9de5791","kichThuoc":90952381,"giay":1060,"goc":1795597294166,"noiDung":"d1a914c8f69c7e57"},
       "parts": [
         {"t":0,"den":131.3,"ten":"Mở đầu · bài này học gì"},
         {"t":131.3,"den":223.03,"ten":"Mình chạy cả hai thư viện trong container…"},
@@ -2349,7 +2349,7 @@
         {"t":1045.25,"vi":"Bài sau, 10.5: log của Spring Boot, với Logback và stack trace Java."}
       ]
     },
-    "log-10-5-log-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-05-log-spring-7e4af53a.mp4","durationSec":981.25,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-5-log-spring": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-05-log-spring-7e4af53a.mp4","durationSec":981.25,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"90bc8306aa6b2e5c","etag":"6997540be71972cf569bd0d44c48d402","kichThuoc":89165622,"giay":987,"goc":1795596870994,"noiDung":"09477a115e8bc6c4"},
       "parts": [
         {"t":0,"den":127.07,"ten":"Mở đầu · bài này học gì"},
         {"t":127.07,"den":206.36,"ten":"Bước một, khởi động ứng dụng trong container,…"},
@@ -2521,7 +2521,7 @@
         {"t":971.46,"vi":"Bài sau, 10.6: log Java từ bên trong, với SLF4J, Logback và tệp cấu hình."}
       ]
     },
-    "log-10-6-java-slf4j-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-06-java-slf4j-cau-hinh-395dfeff.mp4","durationSec":1064.32,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-6-java-slf4j-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-06-java-slf4j-cau-hinh-395dfeff.mp4","durationSec":1064.32,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bce5f9b5f669bc6f","etag":"6020168edc6662ee7702d85b7c6d98da","kichThuoc":100405503,"giay":1070,"goc":1795594883957,"noiDung":"1fcfc1f313bfd58d"},
       "parts": [
         {"t":0,"den":87.28,"ten":"Mở đầu · bài này học gì"},
         {"t":87.28,"den":201.18,"ten":"Vì sao Java có nhiều tên thư viện…"},
@@ -2700,7 +2700,7 @@
         {"t":1057.36,"vi":"Mình sẽ giải thích vì sao dòng mail ở luồng khác vẫn mang đúng mã request."}
       ]
     },
-    "log-10-7-java-mdc-json-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-07-java-mdc-json-hieu-nang-feec793f.mp4","durationSec":1191.79,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-7-java-mdc-json-hieu-nang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-07-java-mdc-json-hieu-nang-feec793f.mp4","durationSec":1191.79,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"fedbd0374826628a","etag":"ed37f5395721e8ef56ac5cb67a2f2885","kichThuoc":104034740,"giay":1197,"goc":1795600511947,"noiDung":"5b366e29dba6e3f5"},
       "parts": [
         {"t":0,"den":118.39,"ten":"Mở đầu · bài này học gì"},
         {"t":118.39,"den":213.26,"ten":"Vì sao bắt buộc phải gỡ?"},
@@ -2908,7 +2908,7 @@
         {"t":1186.02,"vi":"Vì sao JSON, và đặt tên trường thế nào cho cả đội."}
       ]
     },
-    "log-10-8-log-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-08-log-cau-truc-bc00a29d.mp4","durationSec":938.96,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-8-log-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-08-log-cau-truc-bc00a29d.mp4","durationSec":938.96,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"652629362e6a0f8f","etag":"b71957c7372e111a73924d5bca71ec5b","kichThuoc":73863686,"giay":944,"goc":1795596922696,"noiDung":"41d7d64c78a94a0d"},
       "parts": [
         {"t":0,"den":84.3,"ten":"Mở đầu · bài này học gì"},
         {"t":84.3,"den":239.76,"ten":"Bước một: một request, ba hình dạng"},
@@ -3071,7 +3071,7 @@
         {"t":928.59,"vi":"Bài sau, 10.9: những cuộc tấn công lộ ra trong log web, từ máy quét tới SQL injection."}
       ]
     },
-    "log-10-9-tan-cong-web": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-09-tan-cong-web-e5dd74ff.mp4","durationSec":1012.44,"nguonCau":"srt","nguonPhan":"cau",
+    "log-10-9-tan-cong-web": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/10-web-server-ung-dung/10-09-tan-cong-web-e5dd74ff.mp4","durationSec":1012.44,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"9374ab04f0de4c54","etag":"ffecf926e699925f0a1bc52d9430ea4a","kichThuoc":80560898,"giay":1018,"goc":1795598120494,"noiDung":"2da67ff87350a34f"},
       "parts": [
         {"t":0,"den":87.09,"ten":"Mở đầu · bài này học gì"},
         {"t":87.09,"den":213.82,"ten":"Bước một: ai đang ồn ào? Lọc các…"},
@@ -3243,7 +3243,7 @@
         {"t":1002.24,"vi":"Bài sau, 10.10: Lab 10, một đêm lưu lượng trên nginx và Node, bạn tự điều tra từ đầu tới cuối."}
       ]
     },
-    "log-11-1-router-wifi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-01-router-wifi-f438d6c2.mp4","durationSec":1157.43,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-1-router-wifi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-01-router-wifi-f438d6c2.mp4","durationSec":1157.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c71b841d6253118a","etag":"bee1cae686675d70457c88e6d7c06020","kichThuoc":110592649,"giay":1163,"goc":1796042770005,"noiDung":"a3feca66807202f9"},
       "parts": [
         {"t":0,"den":87.37,"ten":"Ôn nhanh · mở đầu Chương 11 · Chú bảo vệ dùng bảng trắng"},
         {"t":87.37,"den":209.96,"ten":"Mạng lab gia đình trên KVM · Bước 1: logread và bộ đệm vòng"},
@@ -3406,7 +3406,7 @@
         {"t":1149.14,"vi":"Bài sau, 11.2: đọc log DNS để biết mỗi thiết bị trong nhà đang hỏi tên miền nào."}
       ]
     },
-    "log-11-2-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-02-dns-838ea4a2.mp4","durationSec":1221.62,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-2-dns": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-02-dns-838ea4a2.mp4","durationSec":1221.62,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4067ebd479bc464d","etag":"a752b741a95c4c6ec845d931b8e96d8d","kichThuoc":118284739,"giay":1227,"goc":1796040868441,"noiDung":"6ac81b21fa4a148a"},
       "parts": [
         {"t":0,"den":85.95,"ten":"Ôn nhanh · hôm nay · Cuốn sổ ở quầy lễ tân"},
         {"t":85.95,"den":204.03,"ten":"DNS có thể được ghi ở đâu · Bước 1: router làm log DNS"},
@@ -3583,7 +3583,7 @@
         {"t":1211.45,"vi":"Bài sau, 11.3: đọc log tường lửa Windows, từ pfirewall.log tới các sự kiện bảo mật."}
       ]
     },
-    "log-11-3-firewall-windows": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-03-firewall-windows-2717a373.mp4","durationSec":1239.57,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-3-firewall-windows": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-03-firewall-windows-2717a373.mp4","durationSec":1239.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e771f3ad2b57c2eb","etag":"2ad852aa7751341bddf2de0a34250e9f","kichThuoc":117410344,"giay":1245,"goc":1796039350895,"noiDung":"ea8a3745d2c206ca"},
       "parts": [
         {"t":0,"den":100.38,"ten":"Ôn nhanh · hôm nay · Cửa có mắt thần và cửa có camera"},
         {"t":100.38,"den":221.28,"ten":"Bước 1: ba profile và mặc định · Bật ghi log cho tường lửa"},
@@ -3761,7 +3761,7 @@
         {"t":1229.98,"vi":"Bài sau, 11.4: mình sang thế giới tường lửa Linux với ufw, iptables và nftables."}
       ]
     },
-    "log-11-4-ufw-iptables": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-04-ufw-iptables-208e2bcf.mp4","durationSec":1136.53,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-4-ufw-iptables": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-04-ufw-iptables-208e2bcf.mp4","durationSec":1136.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b52d39f434777efe","etag":"2ce45023684d15271191680e4b63ddb3","kichThuoc":110160517,"giay":1142,"goc":1796042822028,"noiDung":"263273dd688c1143"},
       "parts": [
         {"t":0,"den":95.02,"ten":"Ôn nhanh · hôm nay · Chú bảo vệ và hộp mực nhỏ"},
         {"t":95.02,"den":194.04,"ten":"Bước 1: bật ufw với chính sách hợp lý"},
@@ -3940,7 +3940,7 @@
         {"t":1127.23,"vi":"Bài sau, 11.5: đọc gói tin mạng bằng tcpdump và Wireshark khi log tường lửa chưa đủ chi tiết."}
       ]
     },
-    "log-11-5-goi-tin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-05-goi-tin-8754ac84.mp4","durationSec":1058.01,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-5-goi-tin": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-05-goi-tin-8754ac84.mp4","durationSec":1058.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a19aa9498a83565a","etag":"73d49467ae290675260c008c3052de0f","kichThuoc":102249408,"giay":1063,"goc":1796042703934,"noiDung":"cfee20587f36bb7a"},
       "parts": [
         {"t":0,"den":100.64,"ten":"Ôn nhanh · hôm nay · Camera hành trình của mạng"},
         {"t":100.64,"den":179.11,"ten":"Bước 1: bắt đúng máy, trong thời gian ngắn"},
@@ -4107,7 +4107,7 @@
         {"t":1045.2,"vi":"Bạn làm ngay bốn câu thực hành dưới video với tệp c11.pcap và thử bắt gói trên máy mình nhé. Bài sau, 11.6: đọc log VPN."}
       ]
     },
-    "log-11-6-vpn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-06-vpn-5d48c6c7.mp4","durationSec":1287.85,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-6-vpn": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-06-vpn-5d48c6c7.mp4","durationSec":1287.85,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ad2a82729efb78c","etag":"5247d75e0f2d9d17ce29049615ecc078","kichThuoc":127296299,"giay":1293,"goc":1796325265219,"noiDung":"ac114750f194d48c"},
       "parts": [
         {"t":0,"den":110.23,"ten":"Ôn nhanh · hôm nay · Cửa nhân viên quẹt thẻ"},
         {"t":110.23,"den":251.36,"ten":"Phần 1 · WireGuard: thiết kế để im lặng"},
@@ -4303,7 +4303,7 @@
         {"t":1277.45,"vi":"Bài sau, ta bước vào Lab 11: ghép log mạng từ nhiều nguồn khác nhau để điều tra trọn vẹn một sự cố thực tế."}
       ]
     },
-    "log-11-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-07-lab-mang-mini-f7d0c3d1.mp4","durationSec":1073.55,"nguonCau":"srt","nguonPhan":"canh",
+    "log-11-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/11-log-mang/11-07-lab-mang-mini-f7d0c3d1.mp4","durationSec":1073.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2b01609e0f423e64","etag":"bf9d1723b7db66153c04ce7bdc3f487f","kichThuoc":100419484,"giay":1079,"goc":1796039203327,"noiDung":"38725adfc80c57d2"},
       "parts": [
         {"t":0,"den":84.87,"ten":"Ôn nhanh · hôm nay · Ba nhân chứng một buổi tối"},
         {"t":84.87,"den":235.42,"ten":"Ba cách chuẩn bị và bốn gợi ý"},
@@ -4453,7 +4453,7 @@
         {"t":1064.16,"vi":"Chương sau, bài 12.1: mình bước sang thế giới log cơ sở dữ liệu, bắt đầu từ PostgreSQL."}
       ]
     },
-    "log-12-1-postgres-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-01-postgres-log-eac9d306.mp4","durationSec":1288.12,"nguonCau":"srt","nguonPhan":"canh",
+    "log-12-1-postgres-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-01-postgres-log-eac9d306.mp4","durationSec":1288.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"05cfd472ffda40ec","etag":"9dd8f05aee7c2662c080b99ac26daf88","kichThuoc":131058397,"giay":1293,"goc":1796039477148,"noiDung":"ccc0b4c3bdb1b26d"},
       "parts": [
         {"t":0,"den":83,"ten":"Ôn nhanh · hôm nay · Sổ trực của lễ tân khách sạn"},
         {"t":83,"den":227.05,"ten":"Log nằm đâu tuỳ cách cài · Bước 1: mặc định của ảnh Docker"},
@@ -4636,7 +4636,7 @@
         {"t":1276.78,"vi":"Bài sau, 12.2: săn truy vấn chậm bằng log_min_duration_statement, auto_explain và pg_stat_statements."}
       ]
     },
-    "log-12-2-slow-query": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-02-slow-query-a57e1259.mp4","durationSec":1133.55,"nguonCau":"srt","nguonPhan":"canh",
+    "log-12-2-slow-query": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-02-slow-query-a57e1259.mp4","durationSec":1133.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f2c19a42865126eb","etag":"8129babffd04dede1f7a802e3138b213","kichThuoc":107885930,"giay":1139,"goc":1796039659741,"noiDung":"9c94cb2f78115a4b"},
       "parts": [
         {"t":0,"den":98.35,"ten":"Ôn nhanh · hôm nay · Camera tốc độ và trạm thu phí"},
         {"t":98.35,"den":197.79,"ten":"Chuẩn bị bảng orders · Bước 1: đặt ngưỡng thời gian"},
@@ -4800,7 +4800,7 @@
         {"t":1123.29,"vi":"Bài sau, 12.3: kiểm toán cơ sở dữ liệu với pgAudit và cách phát hiện kẻ xấu dò mật khẩu trong log."}
       ]
     },
-    "log-12-3-kiem-toan-db": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-03-kiem-toan-db-0481326b.mp4","durationSec":1200.3,"nguonCau":"srt","nguonPhan":"canh",
+    "log-12-3-kiem-toan-db": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-03-kiem-toan-db-0481326b.mp4","durationSec":1200.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"97072370604456f2","etag":"3eaff1e764aecc5975121e04cc804af1","kichThuoc":110155645,"giay":1206,"goc":1796037501640,"noiDung":"233405a276971a4f"},
       "parts": [
         {"t":0,"den":95.29,"ten":"Ôn nhanh · hôm nay · Sổ khách và camera hành lang"},
         {"t":95.29,"den":178.34,"ten":"Bước 1: ai đã xoá bảng coupons?"},
@@ -4975,7 +4975,7 @@
         {"t":1192.58,"vi":"Bài sau, 12.4: nhận biết log MySQL và SQL Server."}
       ]
     },
-    "log-12-4-mysql-sqlserver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-04-mysql-sqlserver-e27b747e.mp4","durationSec":1186.94,"nguonCau":"srt","nguonPhan":"canh",
+    "log-12-4-mysql-sqlserver": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-04-mysql-sqlserver-e27b747e.mp4","durationSec":1186.94,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fd8e6e09b03e512d","etag":"eb014dd6e3c6d06a0dc1ff7a714baca4","kichThuoc":112538134,"giay":1192,"goc":1796040869520,"noiDung":"9f40a445ce526a83"},
       "parts": [
         {"t":0,"den":92.6,"ten":"Ôn nhanh · hôm nay · Cùng câu hỏi, khác bảng điều khiển"},
         {"t":92.6,"den":171.78,"ten":"Bản đồ ba hệ cơ sở dữ liệu"},
@@ -5127,7 +5127,7 @@
         {"t":1177.32,"vi":"Bài sau, 12.5: Lab 12 — điều tra trọn vẹn một sự cố cơ sở dữ liệu thật từ đầu tới cuối."}
       ]
     },
-    "log-12-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-05-lab-truy-van-cham-d66ef0c7.mp4","durationSec":1113.26,"nguonCau":"srt","nguonPhan":"canh",
+    "log-12-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/12-log-co-so-du-lieu/12-05-lab-truy-van-cham-d66ef0c7.mp4","durationSec":1113.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"19e5c8be13731de9","etag":"5c809cc123686c1a37b885b25a4771e8","kichThuoc":115410012,"giay":1119,"goc":1796040794075,"noiDung":"bf83d6ca324198f5"},
       "parts": [
         {"t":0,"den":107.57,"ten":"Ôn nhanh · hôm nay · Thứ Năm 11 giờ 40 & thẻ xếp hàng"},
         {"t":107.57,"den":239.95,"ten":"Kiến trúc Lab 12 & cờ log bật sẵn"},
@@ -5293,7 +5293,7 @@
         {"t":1100.37,"vi":"Hoàn thành bài trắc nghiệm 12.6 để chốt Chương 12, rồi hẹn gặp bạn ở Chương 13: log container, Kubernetes, CDN và cloud."}
       ]
     },
-    "log-13-1-docker-logs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-01-docker-logs-05ca5bc3.mp4","durationSec":1231.09,"nguonCau":"srt","nguonPhan":"canh",
+    "log-13-1-docker-logs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-01-docker-logs-05ca5bc3.mp4","durationSec":1231.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"623dd919c1ed44e0","etag":"a004163dd1f4d04c645700f5727ae313","kichThuoc":116939453,"giay":1236,"goc":1796164220850,"noiDung":"e8b1e6bbf3790e9c"},
       "parts": [
         {"t":0,"den":85.03,"ten":"Ôn nhanh · hôm nay · Hộp đen, đài kiểm soát và biên bản"},
         {"t":85.03,"den":209.85,"ten":"Bước 1: log container là stdout và stderr"},
@@ -5483,7 +5483,7 @@
         {"t":1218.75,"vi":"Bài sau, 13.2: log Kubernetes cơ bản — đọc log nhiều container trong pod và lấy lại log của bản đã sập trước đó."}
       ]
     },
-    "log-13-2-kubernetes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-02-kubernetes-96c607bb.mp4","durationSec":1152.25,"nguonCau":"srt","nguonPhan":"canh",
+    "log-13-2-kubernetes": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-02-kubernetes-96c607bb.mp4","durationSec":1152.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c66c4130fc86d6d2","etag":"66b2033221fd132503d4b802107a0c21","kichThuoc":111453530,"giay":1158,"goc":1796037590542,"noiDung":"619bebace12b4960"},
       "parts": [
         {"t":0,"den":91.53,"ten":"Ôn nhanh · hôm nay · Khu điều trị bệnh viện"},
         {"t":91.53,"den":202.99,"ten":"Bước 1: dựng Deployment khoẻ"},
@@ -5661,7 +5661,7 @@
         {"t":1141.28,"vi":"Bài sau, 13.3: CDN và reverse proxy — cách lần ra địa chỉ IP thật của người dùng sau nhiều lớp chuyển tiếp."}
       ]
     },
-    "log-13-3-cdn-proxy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-03-cdn-proxy-4f1fd2f2.mp4","durationSec":1097.25,"nguonCau":"srt","nguonPhan":"canh",
+    "log-13-3-cdn-proxy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-03-cdn-proxy-4f1fd2f2.mp4","durationSec":1097.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"873a78e684b1530d","etag":"85908859609ca8b6df75a1b1dcf54040","kichThuoc":111062910,"giay":1103,"goc":1796323982667,"noiDung":"722b6fa8c1d9ecf6"},
       "parts": [
         {"t":0,"den":117.43,"ten":"Ôn nhanh · hôm nay · Sau proxy, mọi khách đều chung một IP"},
         {"t":117.43,"den":240.02,"ten":"Sơ đồ lab: biên, máy gốc và Express 5"},
@@ -5810,7 +5810,7 @@
         {"t":1082.56,"vi":"Bài sau, 13.4: log trên đám mây — nhận biết CloudWatch, CloudTrail, VPC Flow Logs, Azure Monitor và Google Cloud Logging."}
       ]
     },
-    "log-13-4-cloud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-04-cloud-a503e45e.mp4","durationSec":1273.73,"nguonCau":"srt","nguonPhan":"canh",
+    "log-13-4-cloud": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-04-cloud-a503e45e.mp4","durationSec":1273.73,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c618ddbd8ec56459","etag":"84f41eb132f478560dcf7b6c88370cd9","kichThuoc":120682404,"giay":1279,"goc":1796147580617,"noiDung":"c9c099ef594c3165"},
       "parts": [
         {"t":0,"den":89.21,"ten":"Ôn nhanh · hôm nay · Toà chung cư: ba câu hỏi, ba loại log"},
         {"t":89.21,"den":186.75,"ten":"Bản đồ ba nhà cung cấp cloud"},
@@ -6009,7 +6009,7 @@
         {"t":1263.42,"vi":"Bài sau là Lab 13, nơi bạn tự tay điều tra ba container hỏng ngoài đời thật. Hẹn gặp bạn ở bài tiếp theo!"}
       ]
     },
-    "log-13-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-05-lab-container-khoi-dong-lai-8ec83638.mp4","durationSec":1146.69,"nguonCau":"srt","nguonPhan":"canh",
+    "log-13-5-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/13-container-cloud/13-05-lab-container-khoi-dong-lai-8ec83638.mp4","durationSec":1146.69,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cd4bd1cef45db5fc","etag":"13a77bde43f3209bbd97ca027eed6abb","kichThuoc":103019968,"giay":1152,"goc":1796042485367,"noiDung":"2124b0bb8603faff"},
       "parts": [
         {"t":0,"den":90.76,"ten":"Ôn nhanh · hôm nay · Hiện trường sáng thứ Hai"},
         {"t":90.76,"den":203.22,"ten":"Luật chơi và chuẩn bị lab · Sáu câu hỏi điều tra"},
@@ -6180,7 +6180,7 @@
         {"t":1133.02,"vi":"Xong Chương 13, hẹn gặp bạn ở Chương 14, bài 14.1: nhận diện tấn công dò mật khẩu brute force, spraying và stuffing trong log."}
       ]
     },
-    "log-14-1-brute-force": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-01-brute-force-57417c96.mp4","durationSec":1005.95,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-1-brute-force": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-01-brute-force-57417c96.mp4","durationSec":1005.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"be0ed0fe30830405","etag":"72504005c5d9fd190286b79a376606d3","kichThuoc":101667956,"giay":1011,"goc":1796164358052,"noiDung":"803c9badf29268d7"},
       "parts": [
         {"t":0,"den":99.52,"ten":"Ôn nhanh · hôm nay · Ba cách đoán, ba hình dạng trong log"},
         {"t":99.52,"den":197.6,"ten":"Liên tưởng: tên trộm ở chung cư"},
@@ -6318,7 +6318,7 @@
         {"t":995.24,"vi":"Bài sau, 14.2: phát hiện đăng nhập lạ — dựng đường nền, bắt lần đầu thấy và dấu hiệu di chuyển bất khả."}
       ]
     },
-    "log-14-2-dang-nhap-la": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-02-dang-nhap-la-74151db5.mp4","durationSec":842.06,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-2-dang-nhap-la": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-02-dang-nhap-la-74151db5.mp4","durationSec":842.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"308bbc893a6155f8","etag":"79fe12841e0d5cd14207d1113d7794b1","kichThuoc":82221934,"giay":847,"goc":1797104320813,"noiDung":"d77de9d676120328"},
       "parts": [
         {"t":0,"den":99.24,"ten":"Ôn nhanh · hôm nay · Bình thường trước, rồi mới lần đầu tiên"},
         {"t":99.24,"den":208.46,"ten":"Bước 1: dựng đường nền SSH"},
@@ -6441,7 +6441,7 @@
         {"t":831.64,"vi":"Bài sau, 14.3: leo thang quyền và bám trụ — lần theo kẻ tấn công làm gì ngay khi đã vào được bên trong."}
       ]
     },
-    "log-14-3-leo-thang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-03-leo-thang-6494c2c8.mp4","durationSec":938.92,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-3-leo-thang": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-03-leo-thang-6494c2c8.mp4","durationSec":938.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"018aeef3b8a48529","etag":"8320cc773b18810476cc3f7fd4e54ca2","kichThuoc":96087846,"giay":944,"goc":1796165257895,"noiDung":"3d465c3596e273f7"},
       "parts": [
         {"t":0,"den":103.83,"ten":"Ôn nhanh · hôm nay"},
         {"t":103.83,"den":204.55,"ten":"Bước 1: sudo không giống tài khoản này"},
@@ -6567,7 +6567,7 @@
         {"t":927.93,"vi":"Bài sau, 14.4: dấu vết kẻ xấu xoá log và che dấu — giải mã vì sao auditd bị tắt và cách bắt khoảng lặng."}
       ]
     },
-    "log-14-4-xoa-dau-vet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-04-xoa-dau-vet-9c0ed8eb.mp4","durationSec":961.86,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-4-xoa-dau-vet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-04-xoa-dau-vet-9c0ed8eb.mp4","durationSec":961.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"14617fd9e1cc7049","etag":"18d8d881255e4b0b577fb0a8f258978f","kichThuoc":93179238,"giay":967,"goc":1797107400263,"noiDung":"9676fdddf1fb1c89"},
       "parts": [
         {"t":0,"den":97.11,"ten":"Ôn nhanh · hôm nay · Không có log cũng là bằng chứng"},
         {"t":97.11,"den":199.18,"ten":"Bước 1a: so với bản đã rời khỏi máy"},
@@ -6697,7 +6697,7 @@
         {"t":951.37,"vi":"Bài sau, 14.5: dựng dòng thời gian sự cố chuẩn UTC, ghép toàn bộ log nhiều nguồn thành một bức tranh hoàn chỉnh."}
       ]
     },
-    "log-14-5-dong-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-05-dong-thoi-gian-e669ce25.mp4","durationSec":1190.57,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-5-dong-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-05-dong-thoi-gian-e669ce25.mp4","durationSec":1190.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e4407a8263729996","etag":"de8d38cfeb66a50a134b5fa0657bbd05","kichThuoc":114961047,"giay":1196,"goc":1797107940239,"noiDung":"3464e059057d4fde"},
       "parts": [
         {"t":0,"den":110.8,"ten":"Ôn nhanh · hôm nay · Một đồng hồ, một bảng, một câu chuyện"},
         {"t":110.8,"den":222.53,"ten":"Bước 1: năm cách ghi cùng một đêm"},
@@ -6858,7 +6858,7 @@
         {"t":1178.92,"vi":"Bài sau, 14.6: khung MITRE ATT&CK phiên bản 19.2 — ghép dấu vết vào chiến thuật và kỹ thuật để kiểm độ phủ."}
       ]
     },
-    "log-14-6-mitre-attack": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-06-mitre-attack-41ceb915.mp4","durationSec":1040.49,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-6-mitre-attack": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-06-mitre-attack-41ceb915.mp4","durationSec":1040.49,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"17842cae07b7c854","etag":"35e875e61159cbb9e53e9093f20b60d0","kichThuoc":97389836,"giay":1046,"goc":1796164481966,"noiDung":"2cebc63f36906a41"},
       "parts": [
         {"t":0,"den":118.65,"ten":"Ôn nhanh · hôm nay · Từ vựng chung và danh sách điểm mù"},
         {"t":118.65,"den":263.12,"ten":"Bước 1: bốn tầng của MITRE ATT&CK"},
@@ -6986,7 +6986,7 @@
         {"t":1028.86,"vi":"Bài sau, 14.7: SIEM cơ bản và cách đọc quy tắc Sigma — biến những gì ta gắn nhãn hôm nay thành cảnh báo tự động."}
       ]
     },
-    "log-14-7-siem-sigma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-07-siem-sigma-f587afbf.mp4","durationSec":973.09,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-7-siem-sigma": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-07-siem-sigma-f587afbf.mp4","durationSec":973.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3d26cb6ac2ffc2c8","etag":"1e7362b373ba16eb481097372d263ea5","kichThuoc":103835059,"giay":978,"goc":1797107988000,"noiDung":"bb579b90d643f7f6"},
       "parts": [
         {"t":0,"den":114.59,"ten":"Ôn nhanh · hôm nay · Cỗ máy làm thay việc tay"},
         {"t":114.59,"den":236.31,"ten":"Năm chức năng và các SIEM phổ biến"},
@@ -7114,7 +7114,7 @@
         {"t":959.92,"vi":"Bài sau, 14.8 là Lab 14: tự tay điều tra trọn vẹn sự cố trên api02 cùng các tệp EVTX Windows bằng toàn bộ kỹ năng chương 14."}
       ]
     },
-    "log-14-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-08-lab-10429c25.mp4","durationSec":1171.07,"nguonCau":"srt","nguonPhan":"canh",
+    "log-14-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/14-dieu-tra-bao-mat/14-08-lab-10429c25.mp4","durationSec":1171.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7d2f7ea4678fa7c2","etag":"df705b76540b72d99701050d26029a36","kichThuoc":119095429,"giay":1176,"goc":1796165657278,"noiDung":"2aad7e2f45fc3474"},
       "parts": [
         {"t":0,"den":92.23,"ten":"Ôn nhanh · hôm nay · Hiện trường 9 giờ sáng thứ Hai"},
         {"t":92.23,"den":219.4,"ten":"Dữ liệu, bẫy múi giờ và thang chấm"},
@@ -7258,7 +7258,7 @@
         {"t":1160.65,"vi":"Bài sau mở đầu Chương 15, bài 15.1: vì sao phải gom log tập trung để chặn kẻ xấu xoá dấu vết trên máy."}
       ]
     },
-    "log-15-1-vi-sao-tap-trung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-01-vi-sao-tap-trung-5b558dfa.mp4","durationSec":1026.91,"nguonCau":"srt","nguonPhan":"canh",
+    "log-15-1-vi-sao-tap-trung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-01-vi-sao-tap-trung-5b558dfa.mp4","durationSec":1026.91,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a650d6ae8b546119","etag":"247cae0d496058d0165b034153627605","kichThuoc":96730139,"giay":1032,"goc":1796165592056,"noiDung":"db63093378dea7fc"},
       "parts": [
         {"t":0,"den":118.71,"ten":"Ôn nhanh · hôm nay · Vì sao log phải rời khỏi cái máy"},
         {"t":118.71,"den":243.82,"ten":"Năm lý do không thể thiếu"},
@@ -7399,7 +7399,7 @@
         {"t":1013.78,"vi":"Bài sau, 15.2: Loki, Alloy, Grafana và LogQL — ta sẽ mở từng tệp cấu hình của bộ lab này và truy vấn log thực chiến."}
       ]
     },
-    "log-15-2-loki-grafana": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-02-loki-grafana-a0d174ef.mp4","durationSec":1165.14,"nguonCau":"srt","nguonPhan":"canh",
+    "log-15-2-loki-grafana": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-02-loki-grafana-a0d174ef.mp4","durationSec":1165.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3b14a1ae420579e5","etag":"2e3e5af7912e8dc4822657087d46dfc7","kichThuoc":112604139,"giay":1170,"goc":1796165910982,"noiDung":"0b5f7cfb6159f7ef"},
       "parts": [
         {"t":0,"den":92.16,"ten":"Ôn nhanh · hôm nay · Kho log chạy gọn trên laptop"},
         {"t":92.16,"den":213.18,"ten":"Kho hàng chuyển phát & bẫy nhãn"},
@@ -7561,7 +7561,7 @@
         {"t":1151.36,"vi":"Bài sau, 15.3: bộ lab hai với Elasticsearch, Kibana, Filebeat cùng ngôn ngữ truy vấn KQL và ES QL để so sánh trực tiếp với Loki."}
       ]
     },
-    "log-15-3-elk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-03-elk-daf21d7c.mp4","durationSec":1293.04,"nguonCau":"srt","nguonPhan":"canh",
+    "log-15-3-elk": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-03-elk-daf21d7c.mp4","durationSec":1293.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d3ea9c2c1ffe04c","etag":"9f33ec9f32a2df81fd51e83904f2f031","kichThuoc":120704100,"giay":1298,"goc":1796166103931,"noiDung":"d7e63e1dab3dbbd4"},
       "parts": [
         {"t":0,"den":94.11,"ten":"Ôn nhanh · hôm nay · Tủ phiếu thư viện"},
         {"t":94.11,"den":192.54,"ten":"Ba phần, ECS và lịch sử OpenSearch"},
@@ -7742,7 +7742,7 @@
         {"t":1282.82,"vi":"Bài sau, 15.4: đẩy log Windows về trung tâm để gom cả sự kiện Windows vào cùng một hệ thống giám sát."}
       ]
     },
-    "log-15-4-windows-ve-trung-tam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-04-windows-ve-trung-tam-f6c289b0.mp4","durationSec":1254.55,"nguonCau":"srt","nguonPhan":"canh",
+    "log-15-4-windows-ve-trung-tam": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-04-windows-ve-trung-tam-f6c289b0.mp4","durationSec":1254.55,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"16e57f1573bac476","etag":"df257de496934c4611a55f7c9c151ac4","kichThuoc":128510205,"giay":1260,"goc":1796166098371,"noiDung":"5c24ba376347822d"},
       "parts": [
         {"t":0,"den":109.26,"ten":"Ôn nhanh · hôm nay · Sổ bảo vệ và phòng camera"},
         {"t":109.26,"den":205.48,"ten":"Bước 1: chọn cái cần gửi"},
@@ -7898,7 +7898,7 @@
         {"t":1243.71,"vi":"Bài sau, 15.5: cảnh báo từ log — biến log trung tâm thành cảnh báo kịp thời cho xoá log hay nguồn im lặng."}
       ]
     },
-    "log-15-5-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-05-canh-bao-01265f94.mp4","durationSec":1131.17,"nguonCau":"srt","nguonPhan":"canh",
+    "log-15-5-canh-bao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-05-canh-bao-01265f94.mp4","durationSec":1131.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ac677fafa34bb3e1","etag":"8a68ef327c0e8ba36e570a4d7ebc786a","kichThuoc":109293344,"giay":1136,"goc":1796164704594,"noiDung":"b76eb4cd6abf7f3d"},
       "parts": [
         {"t":0,"den":123.94,"ten":"Ôn nhanh · hôm nay · Để log gọi bạn dậy"},
         {"t":123.94,"den":262.31,"ten":"Ba kiểu cảnh báo từ log · Bước 1: điểm nhận và định tuyến"},
@@ -8072,7 +8072,7 @@
         {"t":1119.28,"vi":"Bài sau, 15.6: Lab 15 — dựng hoàn chỉnh hệ gom log và cảnh báo, gặp tận mắt bẫy noDataState mặc định của Grafana."}
       ]
     },
-    "log-15-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-06-lab-b43cf5f9.mp4","durationSec":1141.9,"nguonCau":"srt","nguonPhan":"canh",
+    "log-15-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/15-gom-log-tap-trung/15-06-lab-b43cf5f9.mp4","durationSec":1141.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"933c01b37030501f","etag":"f7539a7914210ff2cdb60ead5cfcbc5a","kichThuoc":107161175,"giay":1147,"goc":1796167903328,"noiDung":"75b2286d81d6e11b"},
       "parts": [
         {"t":0,"den":116.33,"ten":"Ôn nhanh · hôm nay · Nhiệm vụ chiều thứ Sáu 17:30"},
         {"t":116.33,"den":238.81,"ten":"Luật chơi và chuẩn bị 15 phút · Bảy câu hỏi: Câu 1 và Câu 2"},
@@ -8221,7 +8221,7 @@
         {"t":1130.97,"vi":"Bài sau mở đầu Chương 16, bài 16.1: giữ log bao lâu, yêu cầu pháp lý và cách vận hành hệ log bền vững."}
       ]
     },
-    "log-16-1-luu-bao-lau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-01-luu-bao-lau-a46df2ab.mp4","durationSec":917.81,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-1-luu-bao-lau": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-01-luu-bao-lau-a46df2ab.mp4","durationSec":917.81,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b67601bbb190525f","etag":"1cbe4d67d7ab1b263aa9c25cf30f4224","kichThuoc":90771790,"giay":923,"goc":1796164535876,"noiDung":"d44bca547d4085c9"},
       "parts": [
         {"t":0,"den":109.9,"ten":"Ôn nhanh · hôm nay"},
         {"t":109.9,"den":192.16,"ten":"Bước 1b: journald — đĩa còn thì giữ"},
@@ -8363,7 +8363,7 @@
         {"t":907.69,"vi":"Bài sau, 16.2: dung lượng và chi phí — đo chính xác lượng log sinh ra mỗi ngày để tránh hoá đơn bất ngờ."}
       ]
     },
-    "log-16-2-dung-luong-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-02-dung-luong-chi-phi-02c0e078.mp4","durationSec":1087.36,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-2-dung-luong-chi-phi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-02-dung-luong-chi-phi-02c0e078.mp4","durationSec":1087.36,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b24bc61d2dbfc475","etag":"b77caf0fc3b6711d6fe7f25e5369ac8a","kichThuoc":107479188,"giay":1093,"goc":1796169033442,"noiDung":"842f95d5a2be5423"},
       "parts": [
         {"t":0,"den":113.93,"ten":"Ôn nhanh · hôm nay · Bao nhiêu GB, và ai trả tiền?"},
         {"t":113.93,"den":219.18,"ten":"Bước 1: đo byte mỗi dòng · Bước 2: công thức ước lượng GB"},
@@ -8516,7 +8516,7 @@
         {"t":1075.6,"vi":"Bài sau, 16.3: không log bí mật và dữ liệu cá nhân — tránh biến tệp nhật ký thành lỗ hổng rò rỉ dữ liệu nghiêm trọng."}
       ]
     },
-    "log-16-3-khong-log-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-03-khong-log-bi-mat-cf5fbcd9.mp4","durationSec":1289.65,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-3-khong-log-bi-mat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-03-khong-log-bi-mat-cf5fbcd9.mp4","durationSec":1289.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"17c1b1cab28d3c2a","etag":"641a781f53191cdde4767f062fbcdbf0","kichThuoc":159272625,"giay":1295,"goc":1796168189606,"noiDung":"b96dcb3be51377e3"},
       "parts": [
         {"t":0,"den":111.13,"ten":"Ôn nhanh · hôm nay · Dòng log không bao giờ được ghi"},
         {"t":111.13,"den":201.79,"ten":"Ba sự cố thật & góc hacker"},
@@ -8701,7 +8701,7 @@
         {"t":1278.31,"vi":"Bài sau, 16.4: toàn vẹn và quyền đọc log — bảo vệ tệp nhật ký không bị xem trộm hay bị kẻ xấu xoá sửa."}
       ]
     },
-    "log-16-4-toan-ven-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-04-toan-ven-quyen-d40a26a5.mp4","durationSec":1007.39,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-4-toan-ven-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-04-toan-ven-quyen-d40a26a5.mp4","durationSec":1007.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"67c65b36812a187e","etag":"26217fb77f9ffceabf79c3534a479155","kichThuoc":97710119,"giay":1013,"goc":1797117869156,"noiDung":"e8b39db3454e0101"},
       "parts": [
         {"t":0,"den":108.32,"ten":"Ôn nhanh · hôm nay"},
         {"t":108.32,"den":223.69,"ten":"Bước 1: ai đọc được log hệ thống"},
@@ -8849,7 +8849,7 @@
         {"t":1002.96,"vi":"Hẹn gặp bạn ở bài tiếp theo nhé."}
       ]
     },
-    "log-16-5-nep-hang-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-05-nep-hang-ngay-92da7edd.mp4","durationSec":1044.8,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-5-nep-hang-ngay": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-05-nep-hang-ngay-92da7edd.mp4","durationSec":1044.8,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9640aaf8f0fa9cf0","etag":"5a500f7fe3f72c45f353b17f8f6c1cd9","kichThuoc":113274548,"giay":1050,"goc":1796167898251,"noiDung":"767afb187a47d012"},
       "parts": [
         {"t":0,"den":93.74,"ten":"Ôn nhanh · hôm nay"},
         {"t":93.74,"den":225.52,"ten":"Danh sách kiểm Linux: mục 1 đến 5"},
@@ -9004,7 +9004,7 @@
         {"t":1032.31,"vi":"Bài sau, 16.6: chính sách log — gom mọi quy tắc lưu trữ, quyền riêng tư và vận hành thành một bản tài liệu chuẩn cho cả đội."}
       ]
     },
-    "log-16-6-chinh-sach-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-06-chinh-sach-log-c18054ea.mp4","durationSec":1005.68,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-6-chinh-sach-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-06-chinh-sach-log-c18054ea.mp4","durationSec":1005.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5ac42bbe4771e7c5","etag":"fedad52d1cdfee739e0c126929034a82","kichThuoc":97679236,"giay":1011,"goc":1796172376376,"noiDung":"fe3bf2ee6d6c4ca3"},
       "parts": [
         {"t":0,"den":104.03,"ten":"Ôn nhanh · hôm nay · Một trang mà cả đội làm theo"},
         {"t":104.03,"den":214.38,"ten":"Mười mục: ghi gì và thế nào"},
@@ -9136,7 +9136,7 @@
         {"t":995.07,"vi":"Bài sau là Lab 16: thực hành vận hành log tổng hợp, đưa một hệ thống từ điểm yếu bảo mật lên chuẩn sạch sẽ toàn diện."}
       ]
     },
-    "log-16-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-07-lab-0b98e852.mp4","durationSec":944.67,"nguonCau":"srt","nguonPhan":"canh",
+    "log-16-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/16-van-hanh-log/16-07-lab-0b98e852.mp4","durationSec":944.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8391564c9d7919db","etag":"808f56b9b19043c60cbc97de934ecb44","kichThuoc":87504568,"giay":950,"goc":1796167607520,"noiDung":"d0656de64f99a501"},
       "parts": [
         {"t":0,"den":133.61,"ten":"Ôn nhanh · hôm nay · Máy chủ “xưa nay vẫn chạy”"},
         {"t":133.61,"den":236.44,"ten":"Bước 1: chạy bộ kiểm trước khi đọc"},
@@ -9270,7 +9270,7 @@
         {"t":934.01,"vi":"Chặng tiếp theo sang Chương 17, bài 17.1: bộ câu hỏi phỏng vấn thực chiến về log để tự tin bước vào OJT."}
       ]
     },
-    "log-17-1-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/17-phong-van-nghe-nghiep/17-01-cau-hoi-fbea504c.mp4","durationSec":1440.06,"nguonCau":"srt","nguonPhan":"canh",
+    "log-17-1-cau-hoi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/17-phong-van-nghe-nghiep/17-01-cau-hoi-fbea504c.mp4","durationSec":1440.06,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"aa0effc29fbdb18f","etag":"777882437fe3e2c892886ab6e242b741","kichThuoc":142052008,"giay":1445,"goc":1796170553768,"noiDung":"445b3f0f5c69b916"},
       "parts": [
         {"t":0,"den":118.82,"ten":"Ôn nhanh · hôm nay · Bác sĩ, không phải cuốn từ điển"},
         {"t":118.82,"den":230.98,"ten":"Trả lời mẫu 1: web lỗi (access log)"},
@@ -9473,7 +9473,7 @@
         {"t":1431.29,"vi":"Bài sau, 17.2: tình huống đọc log năm phút — hẹn gặp bạn ở bài tiếp theo."}
       ]
     },
-    "log-17-2-tinh-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/17-phong-van-nghe-nghiep/17-02-tinh-huong-53930997.mp4","durationSec":1373.45,"nguonCau":"srt","nguonPhan":"canh",
+    "log-17-2-tinh-huong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/17-phong-van-nghe-nghiep/17-02-tinh-huong-53930997.mp4","durationSec":1373.45,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"390ad049f3aa8b45","etag":"9a784a8b13028f33f6f94cc5f9233d98","kichThuoc":143943473,"giay":1379,"goc":1796170325841,"noiDung":"b63258b83b39d5ed"},
       "parts": [
         {"t":0,"den":134.07,"ten":"Ôn nhanh · hôm nay · Năm phút, một đoạn log, nói thành tiếng"},
         {"t":134.07,"den":290.86,"ten":"Phiếu chấm mười điểm mỗi vòng"},
@@ -9664,7 +9664,7 @@
         {"t":1362.55,"vi":"Bài sau, 17.3: nghề nghiệp và chứng chỉ — định hướng các vị trí dùng log hằng ngày cùng lộ trình chứng chỉ uy tín."}
       ]
     },
-    "log-17-3-nghe-chung-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/17-phong-van-nghe-nghiep/17-03-nghe-chung-chi-ebb7a56c.mp4","durationSec":1080.08,"nguonCau":"srt","nguonPhan":"canh",
+    "log-17-3-nghe-chung-chi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/17-phong-van-nghe-nghiep/17-03-nghe-chung-chi-ebb7a56c.mp4","durationSec":1080.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e5d22b18c3c4ecdb","etag":"d96ea61282b3dfe51061b3f4c92d595e","kichThuoc":103529046,"giay":1085,"goc":1796170045917,"noiDung":"1c3f45a712bca0a0"},
       "parts": [
         {"t":0,"den":102.97,"ten":"Ôn nhanh · hôm nay · Ba nghề đọc log cả ngày"},
         {"t":102.97,"den":225.16,"ten":"Con đường 1: SOC analyst — một ngày làm việc"},
@@ -9806,7 +9806,7 @@
         {"t":1069.25,"vi":"Tiếp theo, bạn làm bài kiểm tra 17.4 chốt Chương 17, rồi sang Chương 18 — Dự án cuối khoá điều tra đa nguồn."}
       ]
     },
-    "log-18-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-01-de-bai-3d6859a3.mp4","durationSec":995.18,"nguonCau":"srt","nguonPhan":"canh",
+    "log-18-1-de-bai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-01-de-bai-3d6859a3.mp4","durationSec":995.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6cfbe5c8a96e70fb","etag":"2039cb5b62019690a8758e4a88a59f6e","kichThuoc":94779699,"giay":1000,"goc":1796172200739,"noiDung":"f94ab787b599249e"},
       "parts": [
         {"t":0,"den":89.81,"ten":"Ôn nhanh · hôm nay · Thứ Hai 08:33 — có chuyện đã xảy ra"},
         {"t":89.81,"den":211.45,"ten":"Liên tưởng: cửa sau có vết cạy"},
@@ -9943,7 +9943,7 @@
         {"t":983.45,"vi":"Bài sau, 18.2: ta tiến hành thu thập, băm bảo toàn bằng chứng, tìm nguồn lệch đồng hồ, chuẩn hoá thời gian và nạp vào Loki."}
       ]
     },
-    "log-18-2-thu-thap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-02-thu-thap-d71132f2.mp4","durationSec":923.16,"nguonCau":"srt","nguonPhan":"canh",
+    "log-18-2-thu-thap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-02-thu-thap-d71132f2.mp4","durationSec":923.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"91f3e239b63a475e","etag":"19338d98c9fd7c7f1f9eae54db2a896a","kichThuoc":85152096,"giay":928,"goc":1797117727539,"noiDung":"a8e736774e786bc7"},
       "parts": [
         {"t":0,"den":130.79,"ten":"Ôn nhanh · hôm nay · Niêm phong bằng chứng, chỉnh đồng hồ"},
         {"t":130.79,"den":218.58,"ten":"Đổi một byte: niêm phong vỡ ngay"},
@@ -10076,7 +10076,7 @@
         {"t":912.28,"vi":"Hẹn gặp bạn ở bài 18.3, Bước 2: bắt tay vào điều tra thực chiến để giải mã toàn bộ mười lăm câu hỏi của sự cố."}
       ]
     },
-    "log-18-3-dieu-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-03-dieu-tra-5c0fc1fc.mp4","durationSec":1305.63,"nguonCau":"srt","nguonPhan":"canh",
+    "log-18-3-dieu-tra": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-03-dieu-tra-5c0fc1fc.mp4","durationSec":1305.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"55c20df39c39f6f8","etag":"36d572d565cd97f00c59821d197ce0fe","kichThuoc":127952932,"giay":1311,"goc":1796041053404,"noiDung":"167b736e62192314"},
       "parts": [
         {"t":0,"den":92.94,"ten":"Ôn nhanh · hôm nay · Gỡ sợi len và sổ tay thám tử"},
         {"t":92.94,"den":242.35,"ten":"Câu 1: PC-DEV01 tối thứ Bảy · Câu 2: nối Windows sang Linux"},
@@ -10237,7 +10237,7 @@
         {"t":1293.69,"vi":"Bài sau, 18.4: mình gom toàn bộ bằng chứng hôm nay lên một dòng thời gian UTC duy nhất và gắn mã kỹ thuật MITRE ATT&CK."}
       ]
     },
-    "log-18-4-dong-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-04-dong-thoi-gian-27794854.mp4","durationSec":1128.32,"nguonCau":"srt","nguonPhan":"canh",
+    "log-18-4-dong-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-04-dong-thoi-gian-27794854.mp4","durationSec":1128.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba312c595becf8ce","etag":"51f203bbd471f534812e2d2b5dc6c0bf","kichThuoc":113447516,"giay":1134,"goc":1797123153175,"noiDung":"5a0a2bc0793ed10e"},
       "parts": [
         {"t":0,"den":109.19,"ten":"Ôn nhanh · hôm nay"},
         {"t":109.19,"den":200.85,"ten":"Bên trong kịch bản dựng dòng thời gian (1)"},
@@ -10385,7 +10385,7 @@
         {"t":1117.86,"vi":"Bài sau, 18.5: bước bốn — biến toàn bộ dòng thời gian này thành bản báo cáo hoàn chỉnh và bài trình bày năm phút."}
       ]
     },
-    "log-18-5-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-05-bao-cao-0d521df3.mp4","durationSec":959.01,"nguonCau":"srt","nguonPhan":"canh",
+    "log-18-5-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-05-bao-cao-0d521df3.mp4","durationSec":959.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"de1d698778ebdc3c","etag":"65827b5f1231083e08113decbeac66ee","kichThuoc":96829949,"giay":964,"goc":1796170025933,"noiDung":"e1483ee369797349"},
       "parts": [
         {"t":0,"den":106.89,"ten":"Ôn nhanh · hôm nay · Báo cáo mới là sản phẩm"},
         {"t":106.89,"den":214.08,"ten":"Cấu trúc báo cáo NIST (mục 1–5)"},
@@ -10526,7 +10526,7 @@
         {"t":948.54,"vi":"Bài sau, 18.6: tự dựng kịch bản sự cố — tự sinh bộ log đa nguồn tất định để luyện tập điều tra."}
       ]
     },
-    "log-18-6-tu-dung-kich-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-06-tu-dung-kich-ban-b91e2ca6.mp4","durationSec":783.98,"nguonCau":"srt","nguonPhan":"canh",
+    "log-18-6-tu-dung-kich-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/18-du-an-cuoi-khoa/18-06-tu-dung-kich-ban-b91e2ca6.mp4","durationSec":783.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"701f757a0cfd7c15","etag":"55a4e4fe45fa6e7305f6c48c34c82607","kichThuoc":72498320,"giay":789,"goc":1796169709544,"noiDung":"c46feef3c9936422"},
       "parts": [
         {"t":0,"den":110.59,"ten":"Ôn nhanh · hôm nay · Giờ bạn là người ra đề"},
         {"t":110.59,"den":223.79,"ten":"Bên trong tao-su-co.py (1): LCG & 6 hàm ghi"},
@@ -10639,7 +10639,7 @@
         {"t":773.96,"vi":"Bước cuối cùng của khoá là bài 18.7: bài kiểm tra tổng kết 30 câu hỏi để chốt trọn kiến thức từ A đến Z."}
       ]
     },
-    "log-2-1-file-lon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-01-doc-tep-khong-lo-an-toan-c6a363c0.mp4","durationSec":958.08,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-1-file-lon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-01-doc-tep-khong-lo-an-toan-c6a363c0.mp4","durationSec":958.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"68a22285faad28e7","etag":"eade3fb348f8de69b089c4cb4f581548","kichThuoc":97984612,"giay":963,"goc":1796040978744,"noiDung":"14f482ddb8ccd73a"},
       "parts": [
         {"t":0,"den":99.39,"ten":"Ôn nhanh · hôm nay · Cuốn sách một nghìn trang"},
         {"t":99.39,"den":207.39,"ten":"Bước 1: đo kích thước, xem đầu và cuối"},
@@ -10793,7 +10793,7 @@
         {"t":950.11,"vi":"Bài sau, 2.2: lọc nhanh hàng triệu dòng log bằng grep và biểu thức chính quy."}
       ]
     },
-    "log-2-2-grep-regex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-02-grep-regex-f8edb69b.mp4","durationSec":1005.78,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-2-grep-regex": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-02-grep-regex-f8edb69b.mp4","durationSec":1005.78,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0bcad8321e8c8aed","etag":"aff52b41a38f401870739b0abb67d96f","kichThuoc":85290778,"giay":1011,"goc":1796042639071,"noiDung":"9412615b913316ef"},
       "parts": [
         {"t":0,"den":80.7,"ten":"Ôn nhanh · hôm nay · Cây bút dạ quang"},
         {"t":80.7,"den":178.28,"ten":"Bước 1: đếm, bỏ hoa thường, đảo ngược · Cái bẫy 502 byte"},
@@ -10954,7 +10954,7 @@
         {"t":995.35,"vi":"Bài sau, 2.3: kết hợp awk, sort và uniq để cắt cột, đếm và xếp hạng top IP hay top lỗi."}
       ]
     },
-    "log-2-3-awk-sort-uniq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-03-awk-sort-uniq-6e27d04a.mp4","durationSec":916.43,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-3-awk-sort-uniq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-03-awk-sort-uniq-6e27d04a.mp4","durationSec":916.43,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"86bbe6e42a30da6e","etag":"7a60201a8a3141c9a54103f9b9b698ce","kichThuoc":85434185,"giay":922,"goc":1796040549443,"noiDung":"95d2fd217c7c19bf"},
       "parts": [
         {"t":0,"den":80.25,"ten":"Ôn nhanh · hôm nay · Liên tưởng: kiểm phiếu trong lớp"},
         {"t":80.25,"den":198.44,"ten":"Bước 1: bản đồ cột của access log"},
@@ -11092,7 +11092,7 @@
         {"t":907.33,"vi":"Bài sau, 2.4: dùng jq để lọc, rút trường và thống kê trên log JSON có cấu trúc."}
       ]
     },
-    "log-2-4-jq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-04-jq-9783894b.mp4","durationSec":962.65,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-4-jq": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-04-jq-9783894b.mp4","durationSec":962.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9edeeaa824647521","etag":"5c057f0f0212048dc69de94cb723e3ab","kichThuoc":91832016,"giay":968,"goc":1796042590139,"noiDung":"49413baff7ef4006"},
       "parts": [
         {"t":0,"den":88.04,"ten":"Ôn nhanh · hôm nay · Liên tưởng: tờ khai thay cho lá thư"},
         {"t":88.04,"den":200.01,"ten":"Bước 1: xem một bản ghi & trường lồng nhau"},
@@ -11225,7 +11225,7 @@
         {"t":952.31,"vi":"Bài sau, 2.5: dùng PowerShell xử lý log văn bản ngay trên Windows với Select-String và đường ống đối tượng."}
       ]
     },
-    "log-2-5-powershell-text": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-05-powershell-text-c8dbdbd5.mp4","durationSec":1020.77,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-5-powershell-text": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-05-powershell-text-c8dbdbd5.mp4","durationSec":1020.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fb8fcb2e076288f4","etag":"35214ec5694ba8b353997ae712525ba6","kichThuoc":95574838,"giay":1026,"goc":1796040600886,"noiDung":"265c26c67a2c0267"},
       "parts": [
         {"t":0,"den":94.83,"ten":"Ôn nhanh · hôm nay · Bảng tính thay cho sổ tay"},
         {"t":94.83,"den":170.42,"ten":"Bước 1: Select-String chính là grep"},
@@ -11374,7 +11374,7 @@
         {"t":1012.41,"vi":"Bài sau, 2.6: những mẫu biểu thức chính quy thực chiến hay dùng nhất khi đọc log."}
       ]
     },
-    "log-2-6-cong-cu-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-06-cong-cu-khac-6d782b02.mp4","durationSec":849.47,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-6-cong-cu-khac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-06-cong-cu-khac-6d782b02.mp4","durationSec":849.47,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e1abee0c50e76291","etag":"53fc96eea1569aba8e88fcad9f5b1c14","kichThuoc":85122766,"giay":855,"goc":1797111412377,"noiDung":"f065f8621bc6bb0d"},
       "parts": [
         {"t":0,"den":110.93,"ten":"Ôn nhanh · hôm nay · Khi lệnh một dòng không còn đủ"},
         {"t":110.93,"den":219.67,"ten":"lnav: gộp nhiều tệp thành một dòng thời gian"},
@@ -11505,7 +11505,7 @@
         {"t":839.82,"vi":"Bài sau, 2.7: Lab 2 — thực hành tổng hợp trọn bộ đồ nghề đọc log của cả Chương 2 nhé."}
       ]
     },
-    "log-2-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-07-lab-hai-shell-779f684f.mp4","durationSec":957.42,"nguonCau":"srt","nguonPhan":"canh",
+    "log-2-7-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/02-do-nghe-doc-log/02-07-lab-hai-shell-779f684f.mp4","durationSec":957.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5215f304104c4b65","etag":"cb253a5913b0a3cf15cb2d506630d07a","kichThuoc":93205473,"giay":963,"goc":1796040036398,"noiDung":"d68047fdc3b01f37"},
       "parts": [
         {"t":0,"den":89.5,"ten":"Ôn nhanh · hôm nay · Sổ thu ngân hai mươi bốn giờ"},
         {"t":89.5,"den":209.51,"ten":"Mười câu hỏi và luật chơi · Gợi ý: bản đồ cột hai shell"},
@@ -11641,7 +11641,7 @@
         {"t":948.83,"vi":"Bài sau, 3.1: bước sang Chương 3, làm quen Windows Event Viewer từ số không."}
       ]
     },
-    "log-3-1-tong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-01-tong-quan-4581fd26.mp4","durationSec":1000.16,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-1-tong-quan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-01-tong-quan-4581fd26.mp4","durationSec":1000.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ae4b8d4ffde349f2","etag":"cba14aefd1a6a47409c4568e04eb6216","kichThuoc":94554450,"giay":1005,"goc":1796158698528,"noiDung":"b92a02a04ea28860"},
       "parts": [
         {"t":0,"den":123.51,"ten":"Ôn nhanh · hôm nay · Cuốn sổ mọi máy Windows đều tự ghi"},
         {"t":123.51,"den":264.82,"ten":"Mở Event Viewer và ba khung giao diện"},
@@ -11779,7 +11779,7 @@
         {"t":986.18,"vi":"Bài sau, 3.2: đọc một sự kiện Windows từ đầu đến cuối — thẻ General, thẻ Details, cấu trúc XML và bí mật đằng sau câu Message."}
       ]
     },
-    "log-3-2-doc-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-02-doc-su-kien-99894bd6.mp4","durationSec":988.6,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-2-doc-su-kien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-02-doc-su-kien-99894bd6.mp4","durationSec":988.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8c472fcec266a2e4","etag":"56eec05a1a7e47c85471078c86f0d61a","kichThuoc":95237534,"giay":994,"goc":1796037377990,"noiDung":"5fb617ec15696b78"},
       "parts": [
         {"t":0,"den":84.22,"ten":"Ôn nhanh · hôm nay · Tờ phiếu gửi hàng"},
         {"t":84.22,"den":225.43,"ten":"Sự kiện 1: ai khởi động lại máy (1074)"},
@@ -11908,7 +11908,7 @@
         {"t":979.36,"vi":"Bài sau, 3.3: đi sâu vào nhánh Applications and Services Logs và các kênh Operational."}
       ]
     },
-    "log-3-3-nhanh-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-03-nhanh-ung-dung-cd9c9001.mp4","durationSec":1155.21,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-3-nhanh-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-03-nhanh-ung-dung-cd9c9001.mp4","durationSec":1155.21,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a423a14d61814d50","etag":"89d6d86972d7c38c23dd4e4a7ebfd258","kichThuoc":112016777,"giay":1160,"goc":1796037532753,"noiDung":"d632249553fcc5de"},
       "parts": [
         {"t":0,"den":91.43,"ten":"Ôn nhanh · hôm nay · Những cuốn sổ chuyên môn"},
         {"t":91.43,"den":205.04,"ten":"Nhánh nào trả lời câu hỏi nào"},
@@ -12050,7 +12050,7 @@
         {"t":1144.78,"vi":"Bài sau, 3.4: cách lọc sự kiện nhanh, tạo Custom View gom nhiều nhánh, xuất dữ liệu và gắn tác vụ tự động."}
       ]
     },
-    "log-3-4-loc-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-04-loc-luu-b67d566c.mp4","durationSec":895.14,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-4-loc-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-04-loc-luu-b67d566c.mp4","durationSec":895.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a02970bf4eb8730","etag":"726ca53a7a63e90b44bd485bc0958d0b","kichThuoc":82667846,"giay":900,"goc":1796040035335,"noiDung":"3f5a1952b8971250"},
       "parts": [
         {"t":0,"den":81.53,"ten":"Ôn nhanh · hôm nay · Bảng tính có mũi tên lọc"},
         {"t":81.53,"den":181.14,"ten":"Hộp thoại Filter Current Log"},
@@ -12182,7 +12182,7 @@
         {"t":886.18,"vi":"Bài sau, 3.5: kích thước log, cơ chế ghi đè vòng và mổ xẻ bên trong tệp EVTX."}
       ]
     },
-    "log-3-5-kich-thuoc-luu-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-05-kich-thuoc-luu-tru-47f75653.mp4","durationSec":845.39,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-5-kich-thuoc-luu-tru": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-05-kich-thuoc-luu-tru-47f75653.mp4","durationSec":845.39,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"d9df1ddb66b89f28","etag":"d1774ce2b0cf8fd490fdd6453d923901","kichThuoc":85134787,"giay":851,"goc":1797111390209,"noiDung":"05e4c04b0b94e983"},
       "parts": [
         {"t":0,"den":112.2,"ten":"Ôn nhanh · hôm nay · Windows nhớ được bao lâu?"},
         {"t":112.2,"den":228.9,"ten":"Tệp nằm đâu, xem thiết lập thế nào"},
@@ -12306,7 +12306,7 @@
         {"t":833.65,"vi":"Bài sau, 3.6: Reliability Monitor — biểu đồ sức khoẻ giúp bạn lần theo mọi vụ sập ứng dụng và lỗi hệ thống theo từng ngày."}
       ]
     },
-    "log-3-6-reliability-monitor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-06-reliability-monitor-8d34afb0.mp4","durationSec":949.17,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-6-reliability-monitor": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-06-reliability-monitor-8d34afb0.mp4","durationSec":949.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"99913fb9a2ce80d3","etag":"f88042b4aa0538bc0b29012412f6409a","kichThuoc":88735357,"giay":954,"goc":1796042560818,"noiDung":"c0cae76467eccc74"},
       "parts": [
         {"t":0,"den":130.96,"ten":"Ôn nhanh · hôm nay · Sổ khám bệnh của máy tính"},
         {"t":130.96,"den":206.18,"ten":"Giải phẫu biểu đồ Reliability Monitor"},
@@ -12427,7 +12427,7 @@
         {"t":938.3,"vi":"Bài sau, 3.7: những log văn bản quan trọng nằm ngoài Event Viewer, từ Windows Update tới DISM và CBS."}
       ]
     },
-    "log-3-7-log-van-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-07-log-van-ban-75ccb24b.mp4","durationSec":830.09,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-7-log-van-ban": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-07-log-van-ban-75ccb24b.mp4","durationSec":830.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b18a768ba0c8c711","etag":"8f065c6bf57a9c1f019f5f701158cf04","kichThuoc":89536230,"giay":835,"goc":1796190769509,"noiDung":"b8dda46c532461f6"},
       "parts": [
         {"t":0,"den":140.35,"ten":"Ôn nhanh · hôm nay · Hoá đơn và sổ tay nhà bếp"},
         {"t":140.35,"den":227.26,"ten":"Bước 1: phía sự kiện của Windows Update"},
@@ -12549,7 +12549,7 @@
         {"t":821.02,"vi":"Bài sau, Lab 3: tự tay điều tra sự cố thật trên bộ tệp EVTX mẫu của cả Chương 3."}
       ]
     },
-    "log-3-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-08-lab-khoi-dong-lai-5667aef0.mp4","durationSec":1201.86,"nguonCau":"srt","nguonPhan":"canh",
+    "log-3-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/03-windows-event-viewer/03-08-lab-khoi-dong-lai-5667aef0.mp4","durationSec":1201.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3e17bda3f98d0130","etag":"1ea29ee95ac1d071b6b0cbcd2d79dd59","kichThuoc":116099387,"giay":1207,"goc":1796040375225,"noiDung":"e470eef6694e358a"},
       "parts": [
         {"t":0,"den":96.65,"ten":"Ôn nhanh · hôm nay · Hộp đen và cuốn sổ giao ca"},
         {"t":96.65,"den":213.07,"ten":"Chuẩn bị hiện trường và bộ mẫu · Bảng tra bảy nhóm Event ID"},
@@ -12700,7 +12700,7 @@
         {"t":1188.45,"vi":"Bài sau, mình mở sang Chương 4, bài 4.1: những mã sự kiện Windows phải thuộc lòng, bắt đầu từ đăng nhập 4624 và 4625."}
       ]
     },
-    "log-4-1-dang-nhap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-01-dang-nhap-c5a8beba.mp4","durationSec":1301.31,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-1-dang-nhap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-01-dang-nhap-c5a8beba.mp4","durationSec":1301.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6af34b2fa2fe8124","etag":"3edb137a42af7e0df544c991bdae24ee","kichThuoc":128453635,"giay":1307,"goc":1796037724315,"noiDung":"613a55df63c4ef23"},
       "parts": [
         {"t":0,"den":111.63,"ten":"Ôn nhanh · hôm nay · Sổ quẹt thẻ ra vào của toà nhà"},
         {"t":111.63,"den":229.55,"ten":"Mười cánh cửa Logon Type"},
@@ -12869,7 +12869,7 @@
         {"t":1286.45,"vi":"Bài sau, 4.2: các sự kiện quản lý tài khoản và đặc quyền trên Windows như 4672, 4720, 4732 và 4740."}
       ]
     },
-    "log-4-2-tai-khoan-dac-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-02-tai-khoan-dac-quyen-81a34aa7.mp4","durationSec":1270.65,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-2-tai-khoan-dac-quyen": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-02-tai-khoan-dac-quyen-81a34aa7.mp4","durationSec":1270.65,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cc49caaddc7ec207","etag":"2cc6a0ba4a3df722377c54469cdb1fce","kichThuoc":125261620,"giay":1276,"goc":1796042929085,"noiDung":"2ccdc4598aed2802"},
       "parts": [
         {"t":0,"den":122.74,"ten":"Ôn nhanh · hôm nay · Phòng nhân sự và bộ phận cấp thẻ"},
         {"t":122.74,"den":213.34,"ten":"Bản đồ mười nhóm mã sự kiện"},
@@ -13039,7 +13039,7 @@
         {"t":1253.97,"vi":"Bài sau, 4.3: khi kẻ tấn công can thiệp trực tiếp vào log và chính sách, với các mã 1102, 104, 7040, 4719 và 4616."}
       ]
     },
-    "log-4-3-xoa-log-chinh-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-03-xoa-log-chinh-sach-4cfd4cac.mp4","durationSec":1057.11,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-3-xoa-log-chinh-sach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-03-xoa-log-chinh-sach-4cfd4cac.mp4","durationSec":1057.11,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b52b2b615b31ec1f","etag":"e9eb110e3a13919d065e3d93a5079f4b","kichThuoc":98901068,"giay":1062,"goc":1796042641499,"noiDung":"6db6053cbce938db"},
       "parts": [
         {"t":0,"den":86.84,"ten":"Ôn nhanh · hôm nay · Đầu ghi camera của cửa hàng"},
         {"t":86.84,"den":216.68,"ten":"1102 và 104: ai đã xoá log nào"},
@@ -13191,7 +13191,7 @@
         {"t":1044.65,"vi":"Bài sau, 4.4: sự kiện tắt máy, khởi động lại và sập hệ thống với mã 41, 6008 và 1074."}
       ]
     },
-    "log-4-4-tat-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-04-tat-may-va-sap-may-cebe9b47.mp4","durationSec":1201.68,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-4-tat-may": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-04-tat-may-va-sap-may-cebe9b47.mp4","durationSec":1201.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cf76ad13f459b5e5","etag":"9f61cafce56344990cb2a98a49acaa8c","kichThuoc":115653690,"giay":1207,"goc":1796191194873,"noiDung":"03248faca3f7e776"},
       "parts": [
         {"t":0,"den":102.04,"ten":"Ôn nhanh · hôm nay · Liên tưởng đời thường: đóng cửa hàng"},
         {"t":102.04,"den":239.14,"ten":"Chín nhóm mã sự kiện phải thuộc"},
@@ -13359,7 +13359,7 @@
         {"t":1185.53,"vi":"Bài sau, 4.5: dịch vụ và ứng dụng Windows với các mã 7045, 7036, 7040, 7034 và lỗi crash ứng dụng."}
       ]
     },
-    "log-4-5-dich-vu-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-05-dich-vu-ung-dung-16175f20.mp4","durationSec":1169.24,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-5-dich-vu-ung-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-05-dich-vu-ung-dung-16175f20.mp4","durationSec":1169.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"258b7646c4817f8a","etag":"c51b3388a9bce5f6d12a65b26b123a9b","kichThuoc":110150172,"giay":1175,"goc":1796037590483,"noiDung":"83a3f16b7e7810ab"},
       "parts": [
         {"t":0,"den":115.98,"ten":"Ôn nhanh · hôm nay · Sổ nhà thầu của toà nhà"},
         {"t":115.98,"den":201,"ten":"Bản đồ các mã cần thuộc"},
@@ -13512,7 +13512,7 @@
         {"t":1155.89,"vi":"Bài sau, 4.6: đọc nhật ký tạo tiến trình 4688, tác vụ hẹn giờ 4698 và khối lệnh PowerShell 4104."}
       ]
     },
-    "log-4-6-tien-trinh-tac-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-06-tien-trinh-tac-vu-3e5be3ad.mp4","durationSec":1128.52,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-6-tien-trinh-tac-vu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-06-tien-trinh-tac-vu-3e5be3ad.mp4","durationSec":1128.52,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"53f84872f7e39d0d","etag":"0b971fa02c08b4be399eb9ead417a3fa","kichThuoc":109467969,"giay":1134,"goc":1796035799273,"noiDung":"dba29c9f17388bae"},
       "parts": [
         {"t":0,"den":128.33,"ten":"Ôn nhanh · hôm nay · Phiếu gọi món trong bếp"},
         {"t":128.33,"den":212.22,"ten":"Bản đồ bảy khái niệm phải thuộc"},
@@ -13657,7 +13657,7 @@
         {"t":1119.49,"vi":"Bài sau, 4.7: lần dấu vết truy cập từ xa qua giao thức màn hình RDP trên Windows."}
       ]
     },
-    "log-4-7-rdp-tu-xa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-07-rdp-tu-xa-006ea7c6.mp4","durationSec":1131.98,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-7-rdp-tu-xa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-07-rdp-tu-xa-006ea7c6.mp4","durationSec":1131.98,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"498d9d96aa0a66f4","etag":"b9cdc694b4e79c53359d7cc171b59824","kichThuoc":106539096,"giay":1137,"goc":1796040835968,"noiDung":"af8ed9039ae7d9f7"},
       "parts": [
         {"t":0,"den":107.51,"ten":"Ôn nhanh · hôm nay · Thẻ phòng khách sạn"},
         {"t":107.51,"den":185.15,"ten":"Ba kênh log, tám nhóm mã sự kiện"},
@@ -13800,7 +13800,7 @@
         {"t":1121.05,"vi":"Bài sau, 4.8: đọc log Windows Defender và Windows Update để biết máy chặn mã độc gì và vì sao cập nhật lỗi."}
       ]
     },
-    "log-4-8-defender-update": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-08-defender-update-7f564199.mp4","durationSec":1163.71,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-8-defender-update": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-08-defender-update-7f564199.mp4","durationSec":1163.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ad502bce95312e2a","etag":"05b1b9fbcd8e0b2cb2eb1cb2c3d28b5f","kichThuoc":107497877,"giay":1169,"goc":1796029978193,"noiDung":"69275b5aa359bb48"},
       "parts": [
         {"t":0,"den":107.95,"ten":"Ôn nhanh · hôm nay · Sổ bảo vệ và phiếu bảo trì"},
         {"t":107.95,"den":185.14,"ten":"Bảy nhóm mã cần thuộc"},
@@ -13968,7 +13968,7 @@
         {"t":1154.91,"vi":"Bài sau là Lab 4: tổng hợp toàn bộ mã sự kiện Chương 4 để tự tay điều tra sự cố thật."}
       ]
     },
-    "log-4-9-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-09-lab-bang-tra-ma-su-kien-b5ff5eb6.mp4","durationSec":1333.24,"nguonCau":"srt","nguonPhan":"canh",
+    "log-4-9-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/04-windows-ma-su-kien/04-09-lab-bang-tra-ma-su-kien-b5ff5eb6.mp4","durationSec":1333.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"bdcf67b6eea2835f","etag":"ffa9bbdd8e62b8ab635a9822f8c56288","kichThuoc":131997241,"giay":1339,"goc":1796327065129,"noiDung":"cf7ffd91b0b114ff"},
       "parts": [
         {"t":0,"den":88.21,"ten":"Ôn nhanh · hôm nay · Diễn tập báo cháy cho người đọc log"},
         {"t":88.21,"den":217.85,"ten":"Luật an toàn: chỉ làm trong máy ảo"},
@@ -14148,7 +14148,7 @@
         {"t":1320.8,"vi":"Chương sau, bài 5.1: mình học dùng lệnh Get-WinEvent từ số 0, rồi tới bài 5.5 về chính sách kiểm toán để giải mã các ID thiếu hôm nay."}
       ]
     },
-    "log-5-1-get-winevent": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-01-get-winevent-e89a0585.mp4","durationSec":1025.24,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-1-get-winevent": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-01-get-winevent-e89a0585.mp4","durationSec":1025.24,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"389260ee69762603","etag":"e622eff50b2b981c468026320e24625e","kichThuoc":105181476,"giay":1031,"goc":1796040235360,"noiDung":"552b36ff986740b7"},
       "parts": [
         {"t":0,"den":85.26,"ten":"Ôn nhanh · hôm nay · Từ bấm chuột sang máy tra cứu thư viện"},
         {"t":85.26,"den":215.33,"ten":"Sáu khái niệm và lệnh cũ Get-EventLog"},
@@ -14292,7 +14292,7 @@
         {"t":1015.19,"vi":"Bài sau, 5.2: dùng FilterHashtable để lọc ngay tại nguồn thay vì chờ đọc hết mới lọc bằng Where-Object."}
       ]
     },
-    "log-5-2-filterhashtable": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-02-filterhashtable-f6867e85.mp4","durationSec":1001.7,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-2-filterhashtable": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-02-filterhashtable-f6867e85.mp4","durationSec":1001.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"eb16060ae4f7a65f","etag":"088fd3c1ac0800557f720c33def357a0","kichThuoc":96511819,"giay":1007,"goc":1796041119704,"noiDung":"dbebb23954bc76c6"},
       "parts": [
         {"t":0,"den":89.32,"ten":"Ôn nhanh · hôm nay · Hỏi dịch vụ, đừng hỏi đường ống"},
         {"t":89.32,"den":167.86,"ten":"Chín khoá của FilterHashtable"},
@@ -14436,7 +14436,7 @@
         {"t":992.57,"vi":"Bài sau, 5.3: FilterXPath và FilterXml, để viết những điều kiện mà bảng băm chịu thua."}
       ]
     },
-    "log-5-3-xpath-xml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-03-xpath-xml-11994194.mp4","durationSec":1058,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-3-xpath-xml": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-03-xpath-xml-11994194.mp4","durationSec":1058,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ef66b5e4976b5aad","etag":"7a572700cf8a53f9b2438ba31844da6e","kichThuoc":104804610,"giay":1063,"goc":1796191133641,"noiDung":"323413064198a055"},
       "parts": [
         {"t":0,"den":88.11,"ten":"Ôn nhanh · hôm nay · Ngôn ngữ thật sau mọi bộ lọc"},
         {"t":88.11,"den":214.73,"ten":"Liên tưởng: địa chỉ trên phong bì"},
@@ -14579,7 +14579,7 @@
         {"t":1047.97,"vi":"Bài sau, 5.4: mang chính biểu thức XPath này sang dấu nhắc lệnh với công cụ wevtutil và bộ lệnh cmd."}
       ]
     },
-    "log-5-4-wevtutil-cmd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-04-wevtutil-cmd-fa95309b.mp4","durationSec":1059.17,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-4-wevtutil-cmd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-04-wevtutil-cmd-fa95309b.mp4","durationSec":1059.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f9b22a04efcd74b1","etag":"497be597dafaa9eaaa27ad55136f56d9","kichThuoc":113648281,"giay":1064,"goc":1796024253081,"noiDung":"2f493294437427cc"},
       "parts": [
         {"t":0,"den":92.72,"ten":"Ôn nhanh · hôm nay · Chùm chìa khoá người bảo trì"},
         {"t":92.72,"den":182.71,"ten":"Tám lệnh cốt lõi cần nhớ"},
@@ -14720,7 +14720,7 @@
         {"t":1047.9,"vi":"Bài sau, 5.5: Audit policy, bật những nhóm kiểm toán đang tắt để không còn cảnh 4688 trống dòng lệnh nữa."}
       ]
     },
-    "log-5-5-audit-policy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-05-audit-policy-4883b574.mp4","durationSec":1111.51,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-5-audit-policy": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-05-audit-policy-4883b574.mp4","durationSec":1111.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"dfcbe1eaa9645ac8","etag":"0a2ea1a8ecb17ef86c50e7c134f82d94","kichThuoc":138291008,"giay":1117,"goc":1796044397900,"noiDung":"5c2d22da875ed861"},
       "parts": [
         {"t":0,"den":89.63,"ten":"Ôn nhanh · hôm nay · Camera chưa từng cắm điện"},
         {"t":89.63,"den":177.7,"ten":"Sáu công tắc cốt lõi"},
@@ -14859,7 +14859,7 @@
         {"t":1102.09,"vi":"Bài sau, 5.6: Sysmon, công cụ bổ sung khi kiểm toán dựng sẵn của Windows vẫn chưa đủ sâu."}
       ]
     },
-    "log-5-6-sysmon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-06-sysmon-376f4983.mp4","durationSec":1187.67,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-6-sysmon": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-06-sysmon-376f4983.mp4","durationSec":1187.67,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5d539df65e68685d","etag":"ad9cbcf3cf16dec0a88a4b1110f4f80f","kichThuoc":133998670,"giay":1193,"goc":1796042834144,"noiDung":"75b6af3fa0feef5b"},
       "parts": [
         {"t":0,"den":106.42,"ten":"Ôn nhanh · hôm nay · Chiếc camera Windows quên lắp"},
         {"t":106.42,"den":182.13,"ten":"Mười một nhóm Event ID của Sysmon"},
@@ -15011,7 +15011,7 @@
         {"t":1178.45,"vi":"Bài sau, 5.7: đọc log máy khác từ xa và gom tập trung bằng Windows Event Forwarding."}
       ]
     },
-    "log-5-7-tu-xa-wef": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-07-tu-xa-wef-5fc567b5.mp4","durationSec":938.18,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-7-tu-xa-wef": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-07-tu-xa-wef-5fc567b5.mp4","durationSec":938.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e0ffbc6c0a7add4d","etag":"53e029be21a256cc7ce5aa80dd94e46e","kichThuoc":91064038,"giay":943,"goc":1796041055306,"noiDung":"0ea2a523783f882d"},
       "parts": [
         {"t":0,"den":92.07,"ten":"Ôn nhanh · hôm nay · Gọi từng chi nhánh hay nhận báo cáo?"},
         {"t":92.07,"den":206,"ten":"Kéo: RPC một máy hay WinRM nhiều máy?"},
@@ -15149,7 +15149,7 @@
         {"t":929.23,"vi":"Bài sau là Lab 5: ghép cả chương lại thành một kịch bản PowerShell tạo báo cáo buổi sáng hoàn chỉnh."}
       ]
     },
-    "log-5-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-08-lab-bao-cao-buoi-sang-8f04e9b7.mp4","durationSec":1067.95,"nguonCau":"srt","nguonPhan":"canh",
+    "log-5-8-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/05-windows-dong-lenh-sysmon/05-08-lab-bao-cao-buoi-sang-8f04e9b7.mp4","durationSec":1067.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ce4397ce3824a8ad","etag":"2d96a31bcffa5553b9965dec58822216","kichThuoc":117183339,"giay":1073,"goc":1796039113104,"noiDung":"6390c01c20954c5d"},
       "parts": [
         {"t":0,"den":98.77,"ten":"Ôn nhanh · hôm nay · Bản báo cáo đọc cùng ly cà phê sáng"},
         {"t":98.77,"den":187.01,"ten":"Đặc tả kịch bản và kiến trúc tổng quan"},
@@ -15297,7 +15297,7 @@
         {"t":1057.53,"vi":"Bài sau ta sang Chương 6, bài 6.1: khám phá Unified Logging trên macOS, một thế giới log hoàn toàn khác."}
       ]
     },
-    "log-6-1-unified-logging": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-01-unified-logging-d4e3e850.mp4","durationSec":1219.97,"nguonCau":"srt","nguonPhan":"canh",
+    "log-6-1-unified-logging": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-01-unified-logging-d4e3e850.mp4","durationSec":1219.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b4bd86e0e88cc312","etag":"0a92da0a17b211ceff83d1ab55ba4379","kichThuoc":120901572,"giay":1225,"goc":1796040874369,"noiDung":"24f34212953a0008"},
       "parts": [
         {"t":0,"den":90.89,"ten":"Ôn nhanh · hôm nay · Đầu ghi camera của toà nhà"},
         {"t":90.89,"den":224.74,"ten":"Từ syslog tới unified logging"},
@@ -15482,7 +15482,7 @@
         {"t":1207.74,"vi":"Bài sau, 6.2: khám phá những nguồn log khác trên macOS, từ system.log tới báo cáo crash, pmset và install.log."}
       ]
     },
-    "log-6-2-console-app": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-02-console-app-b0c2c92e.mp4","durationSec":1211.42,"nguonCau":"srt","nguonPhan":"canh",
+    "log-6-2-console-app": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-02-console-app-b0c2c92e.mp4","durationSec":1211.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"863984909cffd39f","etag":"4bed2808250bfc6b462e6a1008987075","kichThuoc":111834718,"giay":1217,"goc":1796039312764,"noiDung":"e74b414df8aa436d"},
       "parts": [
         {"t":0,"den":84.82,"ten":"Ôn nhanh · hôm nay · Hộp đen và bản báo cáo sự cố"},
         {"t":84.82,"den":207.69,"ten":"Console: thiết bị, trực tiếp và bộ lọc"},
@@ -15670,7 +15670,7 @@
         {"t":1200.56,"vi":"Bài sau, 6.3: làm chủ lệnh log show và log stream để tra cứu lịch sử và theo dõi dòng log chuyên sâu trên macOS."}
       ]
     },
-    "log-6-3-log-show-stream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-03-log-show-stream-daf38deb.mp4","durationSec":880.59,"nguonCau":"srt","nguonPhan":"canh",
+    "log-6-3-log-show-stream": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-03-log-show-stream-daf38deb.mp4","durationSec":880.59,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e331632a441db06d","etag":"f2903dce9c0ce23909c35223874d4e34","kichThuoc":80264027,"giay":886,"goc":1796038692270,"noiDung":"636e7644a871bd94"},
       "parts": [
         {"t":0,"den":95.43,"ten":"Ôn nhanh · hôm nay · Sao kê, thông báo và bản PDF"},
         {"t":95.43,"den":195.55,"ten":"Bước 1: có bao nhiêu? Luôn luôn lọc"},
@@ -15807,7 +15807,7 @@
         {"t":868.03,"vi":"Bài sau, 6.4: viết predicate lọc sâu trong unified log của macOS, và bài 7.3 sẽ gặp người anh em Linux là journalctl."}
       ]
     },
-    "log-6-4-predicate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-04-predicate-a825aa4b.mp4","durationSec":973.7,"nguonCau":"srt","nguonPhan":"canh",
+    "log-6-4-predicate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-04-predicate-a825aa4b.mp4","durationSec":973.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"734c2381be6a7856","etag":"c51b29146f3fa9b016471ce03cda660c","kichThuoc":97288904,"giay":979,"goc":1796191161402,"noiDung":"166e14595d808d83"},
       "parts": [
         {"t":0,"den":87.53,"ten":"Ôn nhanh · hôm nay · Bộ lọc trong ứng dụng mua sắm"},
         {"t":87.53,"den":214.65,"ten":"Các trường cốt lõi cần nhớ"},
@@ -15951,7 +15951,7 @@
         {"t":961.89,"vi":"Bài sau, 6.5: bảo mật macOS với log sudo, quyền riêng tư TCC, đăng nhập và cách nhìn dấu vết từ phía kẻ tấn công."}
       ]
     },
-    "log-6-5-bao-mat-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-05-bao-mat-mac-fdef7769.mp4","durationSec":1168.88,"nguonCau":"srt","nguonPhan":"canh",
+    "log-6-5-bao-mat-mac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-05-bao-mat-mac-fdef7769.mp4","durationSec":1168.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4ac7ae2f8587404e","etag":"2a57cf0156645afc9fd325e237c975b0","kichThuoc":109540349,"giay":1174,"goc":1796039323094,"noiDung":"8dc58708b3e4326f"},
       "parts": [
         {"t":0,"den":91.05,"ten":"Ôn nhanh · hôm nay · An ninh của một chung cư"},
         {"t":91.05,"den":227.39,"ten":"Bước 1: đăng nhập và khởi động lại"},
@@ -16124,7 +16124,7 @@
         {"t":1156.71,"vi":"Bài sau, 6.6 Lab 6: ghép nhiều nguồn log trên macOS để giải mã xem dòng crash ngày 24 tháng 11 thật ra là chuyện gì."}
       ]
     },
-    "log-6-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-06-lab-6-cdb45d8c.mp4","durationSec":1164.16,"nguonCau":"srt","nguonPhan":"canh",
+    "log-6-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/06-macos/06-06-lab-6-cdb45d8c.mp4","durationSec":1164.16,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"389d38a012d6bdce","etag":"dffbc7827cb57589b92942b7909cd6ba","kichThuoc":109470517,"giay":1169,"goc":1796143733505,"noiDung":"c9d815167cf58e86"},
       "parts": [
         {"t":0,"den":102.57,"ten":"Ôn nhanh · hôm nay · Tin nhắn sáng thứ Hai và bốn cuốn sổ"},
         {"t":102.57,"den":239.49,"ten":"Chuẩn bị, ba luật và năm câu hỏi"},
@@ -16284,7 +16284,7 @@
         {"t":1152.86,"vi":"Chương sau, Chương 7: bước sang Linux với journald và journalctl chuyên sâu, bộ đồ nghề không thể thiếu cho mọi máy chủ sản phẩm."}
       ]
     },
-    "log-7-1-journald-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-1-journald-luu-76a387ca.mp4","durationSec":1338.57,"nguonCau":"srt","nguonPhan":"cau",
+    "log-7-1-journald-luu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-1-journald-luu-76a387ca.mp4","durationSec":1338.57,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"58bdf4521ade89ec","etag":"ad28b6f6ee59f31d7b99e1a27e90f2a2","kichThuoc":110843817,"giay":1344,"goc":1795601642758,"noiDung":"0ef0df5a71de5be8"},
       "parts": [
         {"t":0,"den":183.51,"ten":"Mở đầu · bài này học gì"},
         {"t":183.51,"den":309.86,"ten":"Bước một. Đăng nhập bằng người dùng thường"},
@@ -16521,7 +16521,7 @@
         {"t":1329.09,"vi":"Bài 7.2: các bộ lọc của journalctl, theo dịch vụ, lần khởi động, thời gian và mức."}
       ]
     },
-    "log-7-2-journalctl-loc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-2-journalctl-loc-399d905a.mp4","durationSec":1141.67,"nguonCau":"thoigian","nguonPhan":"canh",
+    "log-7-2-journalctl-loc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-2-journalctl-loc-399d905a.mp4","durationSec":1141.67,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"cdd17ffa39d4deba","etag":"678526b14c876c4ef1ba38d91426ebb7","kichThuoc":96981945,"giay":1147,"goc":1795598463184,"noiDung":"da7793fe9d213213"},
       "parts": [
         {"t":0,"den":98,"ten":"Ôn nhanh · hôm nay · Sổ khách ở quầy lễ tân"},
         {"t":98,"den":186.19,"ten":"Hai cách một lần khởi động kết thúc"},
@@ -16679,7 +16679,7 @@
         {"t":1130.55,"vi":"Bài 7.3: định dạng xuất và trường. short iso, verbose, JSON, và đọc journal của một máy đã chết."}
       ]
     },
-    "log-7-3-journalctl-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-3-journalctl-xuat-6b223b9a.mp4","durationSec":1087.63,"nguonCau":"srt","nguonPhan":"canh",
+    "log-7-3-journalctl-xuat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/7-3-journalctl-xuat-6b223b9a.mp4","durationSec":1087.63,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a39fb2ceeab0397","etag":"0bd9225d18ffb76045f3ef4d2fce9192","kichThuoc":90890854,"giay":1093,"goc":1797115204474,"noiDung":"2fa7a7933d3cd6fe"},
       "parts": [
         {"t":0,"den":111.24,"ten":"Ôn nhanh · hôm nay · Một tài khoản, nhiều kiểu sao kê"},
         {"t":111.24,"den":187.64,"ten":"Dưới một giây và giây từ lúc khởi động"},
@@ -16880,7 +16880,7 @@
         {"t":1078.73,"vi":"Bài 7.4: cấu hình journald. Giữ bao nhiêu, giữ bao lâu, và giới hạn tốc độ ghi."}
       ]
     },
-    "log-7-4-journald-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-04-journald-cau-hinh-57cd349d.mp4","durationSec":1092.51,"nguonCau":"srt","nguonPhan":"canh",
+    "log-7-4-journald-cau-hinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-04-journald-cau-hinh-57cd349d.mp4","durationSec":1092.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8240ab6db644cc8d","etag":"b7022e8437240cbd17edd30794db5039","kichThuoc":102275203,"giay":1098,"goc":1796165652290,"noiDung":"5cd8720cebf117c1"},
       "parts": [
         {"t":0,"den":82.13,"ten":"Ôn nhanh · hôm nay · Liên tưởng: đầu ghi camera"},
         {"t":82.13,"den":204.37,"ten":"Bước 1: journald tự nói gì về mình"},
@@ -17032,7 +17032,7 @@
         {"t":1079.97,"vi":"Bài sau, 7.5: log nhân Linux — đọc dmesg, lọc tin nhân bằng journalctl và bắt thủ phạm OOM killer khi máy cạn bộ nhớ."}
       ]
     },
-    "log-7-5-kernel-dmesg": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-05-kernel-dmesg-d1a39dec.mp4","durationSec":1114.17,"nguonCau":"srt","nguonPhan":"canh",
+    "log-7-5-kernel-dmesg": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-05-kernel-dmesg-d1a39dec.mp4","durationSec":1114.17,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e61871b1b945dd1b","etag":"14b29d509a2ada6696dc48df87bb7928","kichThuoc":109624183,"giay":1119,"goc":1796039205100,"noiDung":"a242efad18395f75"},
       "parts": [
         {"t":0,"den":83.78,"ten":"Ôn nhanh · hôm nay · Phòng bảo vệ của toà nhà"},
         {"t":83.78,"den":185.01,"ten":"Bước 1: ai được đọc và dmesg -T"},
@@ -17198,7 +17198,7 @@
         {"t":1104.09,"vi":"Bài sau, 7.6: Lab 7, kết hợp log systemd và log nhân để điều tra trọn vẹn một sự cố thực tế."}
       ]
     },
-    "log-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-06-lab-oom-0312-d0b304e2.mp4","durationSec":1137.68,"nguonCau":"srt","nguonPhan":"canh",
+    "log-7-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/07-linux-journald/07-06-lab-oom-0312-d0b304e2.mp4","durationSec":1137.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"614912880ef8b330","etag":"c32620368274a98fb756a0b4776ea449","kichThuoc":108823632,"giay":1143,"goc":1796164050823,"noiDung":"14a0581e97988754"},
       "parts": [
         {"t":0,"den":95.61,"ten":"Ôn nhanh · hôm nay · 8 giờ 30 sáng: nó tự khởi động lại!"},
         {"t":95.61,"den":216.85,"ten":"Chuẩn bị máy ảo & luật chỉ đọc"},
@@ -17355,7 +17355,7 @@
         {"t":1125.09,"vi":"Chương sau, bài 8.1: thư mục var log truyền thống trên Linux, cùng wtmp và btmp theo dõi lịch sử đăng nhập."}
       ]
     },
-    "log-8-1-var-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-01-var-log-05e36a89.mp4","durationSec":1039.38,"nguonCau":"srt","nguonPhan":"canh",
+    "log-8-1-var-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-01-var-log-05e36a89.mp4","durationSec":1039.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"fe14e7f5df6c640d","etag":"d197db0d4c65a485707c791b4e610e9b","kichThuoc":100793497,"giay":1045,"goc":1796039168367,"noiDung":"b88b01c25f36ad28"},
       "parts": [
         {"t":0,"den":99.56,"ten":"Ôn nhanh · hôm nay · Phòng giấy tờ của toà nhà"},
         {"t":99.56,"den":215.4,"ten":"Bước 1: ngày /var/log gần như trống trơn"},
@@ -17493,7 +17493,7 @@
         {"t":1029.48,"vi":"Bài sau, 8.2: làm chủ rsyslog, tự viết luật lọc log và đẩy bản sao an toàn sang máy chủ tập trung."}
       ]
     },
-    "log-8-2-rsyslog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-02-rsyslog-00bd9a11.mp4","durationSec":1333.97,"nguonCau":"srt","nguonPhan":"canh",
+    "log-8-2-rsyslog": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-02-rsyslog-00bd9a11.mp4","durationSec":1333.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1b37404bc9a21793","etag":"9f325c0e253ed0efaa6595f285ad6ede","kichThuoc":128108500,"giay":1339,"goc":1796191747010,"noiDung":"5e850d0ec24212f7"},
       "parts": [
         {"t":0,"den":109.96,"ten":"Ôn nhanh · hôm nay · Bưu điện của hệ thống Linux"},
         {"t":109.96,"den":241.14,"ten":"Bước 1: dòng log tới rsyslog thế nào"},
@@ -17692,7 +17692,7 @@
         {"t":1322.72,"vi":"Bài sau, 8.3: mở auth.log và secure để đọc từng lần đăng nhập SSH, lệnh sudo và dấu hiệu kẻ dò mật khẩu."}
       ]
     },
-    "log-8-3-auth-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-03-auth-log-117a30cb.mp4","durationSec":1022.29,"nguonCau":"srt","nguonPhan":"canh",
+    "log-8-3-auth-log": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-03-auth-log-117a30cb.mp4","durationSec":1022.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"945906fec19710be","etag":"cd527ec4a2cd6e3abf13f68e9bb4fe1a","kichThuoc":100703899,"giay":1028,"goc":1796039115180,"noiDung":"c5ee110b4add0218"},
       "parts": [
         {"t":0,"den":88.08,"ten":"Ôn nhanh · hôm nay · Sổ của bác bảo vệ"},
         {"t":88.08,"den":187.15,"ten":"Bước 1: tạo hai tài khoản · Bước 2: sáu lượt đăng nhập"},
@@ -17841,7 +17841,7 @@
         {"t":1010.93,"vi":"Bài sau, 8.4: auditd — theo dõi từng lời gọi hệ thống để không bỏ sót gì sau khi ai đó đã vào được máy."}
       ]
     },
-    "log-8-4-auditd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-04-auditd-aa99dc57.mp4","durationSec":1160.44,"nguonCau":"srt","nguonPhan":"canh",
+    "log-8-4-auditd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-04-auditd-aa99dc57.mp4","durationSec":1160.44,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0b5cf93a7e098991","etag":"5634c9f23c1f9c64805da0c3b0ef376a","kichThuoc":120066177,"giay":1166,"goc":1796039368584,"noiDung":"650e85715b97a487"},
       "parts": [
         {"t":0,"den":94.42,"ten":"Ôn nhanh · hôm nay · Cảm biến cửa và sổ khách"},
         {"t":94.42,"den":228.33,"ten":"Bước 1: cài và nhìn trạng thái"},
@@ -18000,7 +18000,7 @@
         {"t":1149.97,"vi":"Bài sau, 8.5: logrotate — xoay vòng, nén và dọn log để máy chủ không bao giờ sập vì đầy ổ đĩa."}
       ]
     },
-    "log-8-5-logrotate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-05-logrotate-1d4042f1.mp4","durationSec":1026.3,"nguonCau":"srt","nguonPhan":"canh",
+    "log-8-5-logrotate": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-05-logrotate-1d4042f1.mp4","durationSec":1026.3,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e87ba4698e7a861e","etag":"d34e01afc0705342f8dcb3e6116624e1","kichThuoc":95239808,"giay":1032,"goc":1797115093894,"noiDung":"ee8a92a51046ef1b"},
       "parts": [
         {"t":0,"den":84.51,"ten":"Ôn nhanh · hôm nay · Liên tưởng: sổ bán hàng của cửa hàng"},
         {"t":84.51,"den":196.31,"ten":"Bước 1: cấu hình mặc định và rsyslog"},
@@ -18149,7 +18149,7 @@
         {"t":1016.92,"vi":"Bài sau là Lab 8: thực hành điều tra trọn vẹn một sự cố máy chủ Linux từ nhiều nguồn nhật ký khác nhau."}
       ]
     },
-    "log-8-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-06-lab-ssh-ca-dem-c0ad8e0f.mp4","durationSec":1079.04,"nguonCau":"srt","nguonPhan":"canh",
+    "log-8-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/08-linux-var-log/08-06-lab-ssh-ca-dem-c0ad8e0f.mp4","durationSec":1079.04,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0312f08ac425020b","etag":"c59f95df658e99639ec3d87b8fe7345b","kichThuoc":102447112,"giay":1084,"goc":1796039230691,"noiDung":"e43c59ff89adef2f"},
       "parts": [
         {"t":0,"den":100.8,"ten":"Ôn nhanh · hôm nay · Tám giờ sáng và căn chung cư qua đêm"},
         {"t":100.8,"den":235.86,"ten":"Bãi thử hai máy ảo và luật chơi"},
@@ -18301,7 +18301,7 @@
         {"t":1066.41,"vi":"Chương sau, Chương 9, mình sang log trình duyệt với Console, Network và HAR. Muốn dựng dòng thời gian đa nguồn, xem thêm bài 14.5 nhé."}
       ]
     },
-    "log-9-1-console": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-01-console-0fb1d96a.mp4","durationSec":1064.32,"nguonCau":"srt","nguonPhan":"canh",
+    "log-9-1-console": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-01-console-0fb1d96a.mp4","durationSec":1064.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"9807ccc24fde7fd5","etag":"abceeb04a2278b3a4ad5b169c1d86e4d","kichThuoc":105500654,"giay":1070,"goc":1796042655610,"noiDung":"82f218499edc04ec"},
       "parts": [
         {"t":0,"den":83.44,"ten":"Ôn nhanh · hôm nay · Cuốn sổ của tài xế xe buýt"},
         {"t":83.44,"den":204.11,"ten":"Dựng Lab 9 hai origin · Bước 1: bốn mức của Console"},
@@ -18462,7 +18462,7 @@
         {"t":1052.49,"vi":"Bài sau, 9.2: đọc bảng Network như một access log phía người dùng, đo từng chặng DNS, TLS và thời gian chờ máy chủ."}
       ]
     },
-    "log-9-2-network": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-02-network-afc3c965.mp4","durationSec":1046.07,"nguonCau":"srt","nguonPhan":"canh",
+    "log-9-2-network": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-02-network-afc3c965.mp4","durationSec":1046.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c63ef85ab39e6d6a","etag":"3b9a462af2ef8d950304efaf2b4d6f9f","kichThuoc":96406332,"giay":1051,"goc":1796324206405,"noiDung":"6cc2b67c34d3f40c"},
       "parts": [
         {"t":0,"den":108.29,"ten":"Ôn nhanh · hôm nay · Liên tưởng: trang tra cứu vận đơn"},
         {"t":108.29,"den":228.23,"ten":"Bước 1: đọc bảng Network trên Lab 9"},
@@ -18622,7 +18622,7 @@
         {"t":1034.05,"vi":"Bài sau, 9.3: xuất tệp HAR, lọc nhanh bằng jq, và cách tẩy bí mật từ bài học vụ Okta năm 2023."}
       ]
     },
-    "log-9-3-har": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-03-har-4fc1ae54.mp4","durationSec":1084.35,"nguonCau":"srt","nguonPhan":"canh",
+    "log-9-3-har": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-03-har-4fc1ae54.mp4","durationSec":1084.35,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"15e6d255d24f468b","etag":"d3d54a3ae4ed5b27c63eba35468d9873","kichThuoc":119549183,"giay":1090,"goc":1796035939334,"noiDung":"0ab8ca4026e271a7"},
       "parts": [
         {"t":0,"den":89.51,"ten":"Ôn nhanh · hôm nay · Đoạn băng camera và hai mặt của HAR"},
         {"t":89.51,"den":167.32,"ten":"Tệp HAR từ đâu ra và cách xuất"},
@@ -18762,7 +18762,7 @@
         {"t":1074.42,"vi":"Bài sau, 9.4: đi sâu hơn nữa với Chrome net-export, NetLog và Firefox MOZ_LOG."}
       ]
     },
-    "log-9-4-net-export": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-04-net-export-e850f157.mp4","durationSec":1119.88,"nguonCau":"srt","nguonPhan":"canh",
+    "log-9-4-net-export": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-04-net-export-e850f157.mp4","durationSec":1119.88,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"cda3714a4554745f","etag":"e54f6accfacb7f21769049b214d31ea9","kichThuoc":114536967,"giay":1125,"goc":1796042790397,"noiDung":"74340eafa1c85e06"},
       "parts": [
         {"t":0,"den":92.97,"ten":"Ôn nhanh · hôm nay · Camera hành trình và tấm vé"},
         {"t":92.97,"den":204.25,"ten":"Cách ghi và xem NetLog · Bước 1: ghi bốn kết cục"},
@@ -18919,7 +18919,7 @@
         {"t":1110.17,"vi":"Bài sau, 9.5: thu thập lỗi phía người dùng trên trình duyệt thực tế, để lỗi không còn trôi mất trong im lặng."}
       ]
     },
-    "log-9-5-loi-nguoi-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-05-loi-nguoi-dung-add34e1f.mp4","durationSec":939.25,"nguonCau":"srt","nguonPhan":"canh",
+    "log-9-5-loi-nguoi-dung": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-05-loi-nguoi-dung-add34e1f.mp4","durationSec":939.25,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0350a5ba1dde6e47","etag":"4dd000e1d4e02f05e4077b3764187305","kichThuoc":87450587,"giay":945,"goc":1796035615742,"noiDung":"ed6edb84422ed23c"},
       "parts": [
         {"t":0,"den":83.58,"ten":"Ôn nhanh · hôm nay · Hộp thư góp ý cạnh cửa"},
         {"t":83.58,"den":208.83,"ten":"Bước 1: viết bộ thu bat-loi.js"},
@@ -19057,7 +19057,7 @@
         {"t":928.91,"vi":"Bạn bấm làm phần thực hành ngay dưới video để tự vá điểm mù và đặt chốt chặn, rồi sang bài sau là Lab Chương 9 tổng hợp nhé."}
       ]
     },
-    "log-9-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-06-lab-har-b2cbb6f7.mp4","durationSec":1001.68,"nguonCau":"srt","nguonPhan":"canh",
+    "log-9-6-lab": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/log-tu-a-den-z/09-trinh-duyet/09-06-lab-har-b2cbb6f7.mp4","durationSec":1001.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"26ed5ba3fe2463b1","etag":"deaa0f196f7af01deadbf334b77e074c","kichThuoc":100488861,"giay":1007,"goc":1796042683735,"noiDung":"ddfabfb3579d9900"},
       "parts": [
         {"t":0,"den":87.72,"ten":"Ôn nhanh · hôm nay · Bằng chứng hai phía"},
         {"t":87.72,"den":231.56,"ten":"Ticket SHOP-231 và bộ dữ liệu · Bảy nhiệm vụ và ba gợi ý"},

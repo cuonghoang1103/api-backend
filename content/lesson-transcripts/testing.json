@@ -2,7 +2,7 @@
   "courseSlug": "testing",
   "sinhBoi": "scripts/phu-de-tu-video-rieng.mjs",
   "lessons": {
-    "tst-0-1-kim-tu-thap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-04-kim-tu-thap-test-aa77c7bb.mp4","durationSec":765.95,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-0-1-kim-tu-thap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-04-kim-tu-thap-test-aa77c7bb.mp4","durationSec":765.95,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b26905a977c1619d","etag":"a4d6ff319cc03e9637f1aae7d633c397","kichThuoc":104739852,"giay":771,"goc":1796433361937,"noiDung":"a3cd49d73e67be2c"},
       "parts": [
         {"t":0,"den":118.66,"ten":"Ôn nhanh · hôm nay · Bìa · kim tự tháp và chiếc cúp"},
         {"t":118.66,"den":219.44,"ten":"Chạy thật: đo hai cấp · Số đo của khoá"},
@@ -127,7 +127,7 @@
         {"t":757.82,"vi":"Bài sau, 0.3: cài Vitest và tạo dự án LabFlow Lite."}
       ]
     },
-    "tst-0-2-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-05-cai-dat-vitest-labflow-lite-0cee727e.mp4","durationSec":841.6,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-0-2-cai-dat": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-05-cai-dat-vitest-labflow-lite-0cee727e.mp4","durationSec":841.6,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"66755d1d7716731c","etag":"df58f62e25cba6faf2320294934c9f16","kichThuoc":114676578,"giay":847,"goc":1796431515706,"noiDung":"826699b29996b31a"},
       "parts": [
         {"t":0,"den":111.25,"ten":"Ôn nhanh · hôm nay · Bìa · cài đặt"},
         {"t":111.25,"den":195.74,"ten":"Bước 1: bốn lệnh tạo dự án · Chạy thật: dựng dự án từ số 0"},
@@ -277,7 +277,7 @@
         {"t":833.77,"vi":"Bài sau, 1.1: giải phẫu một test, chuẩn bị, hành động, khẳng định."}
       ]
     },
-    "tst-0-3-gioi-thieu-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-03-ve-khoa-hoc-labflow-lite-cc310d7d.mp4","durationSec":816.08,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-0-3-gioi-thieu-du-an": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-03-ve-khoa-hoc-labflow-lite-cc310d7d.mp4","durationSec":816.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"97e225d15d1d8580","etag":"6530d4f246f1abca074b8b965a1802f2","kichThuoc":106222564,"giay":821,"goc":1796431036928,"noiDung":"f0b19d50cfb1b2cd"},
       "parts": [
         {"t":0,"den":104.23,"ten":"Ôn nhanh · hôm nay · Bìa · bạn sẽ xây gì"},
         {"t":104.23,"den":189.03,"ten":"Mô phỏng: bốn tầng LabFlow Lite · Dự án: LabFlow Lite"},
@@ -415,7 +415,7 @@
         {"t":807.52,"vi":"Bài sau, 0.2: kim tự tháp test và chiếc cúp, đo thật trên LabFlow Lite."}
       ]
     },
-    "tst-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-01-bat-dau-kiem-thu-la-gi-9d326187.mp4","durationSec":1220.58,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-0-8-bat-dau-tai-day": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-01-bat-dau-kiem-thu-la-gi-9d326187.mp4","durationSec":1220.58,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0da76f63e773214a","etag":"c670556dfbe5c1a4ebe0240cc4a764ac","kichThuoc":161259545,"giay":1226,"goc":1796436483799,"noiDung":"844a0dbaed8dbba4"},
       "parts": [
         {"t":0,"den":97.87,"ten":"Chào bạn · khoá Testing · Bìa · bốn câu hỏi"},
         {"t":97.87,"den":204.32,"ten":"Mô phỏng: nếm nồi canh · Ngày nào bạn cũng test"},
@@ -625,7 +625,7 @@
         {"t":1211.81,"vi":"Bài sau: những sự cố có thật vì thiếu test, và một lộ trình học không làm bạn bỏ cuộc."}
       ]
     },
-    "tst-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-02-bat-dau-khi-khong-co-test-2c60ced2.mp4","durationSec":1017.77,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-0-9-bat-dau-khi-khong-co": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/00-vi-sao-phai-test/00-02-bat-dau-khi-khong-co-test-2c60ced2.mp4","durationSec":1017.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"12674697a158edab","etag":"ec6ecbc4781bd220b917b0b112b26f9b","kichThuoc":159586092,"giay":1023,"goc":1796431824400,"noiDung":"fad99013b5295e84"},
       "parts": [
         {"t":0,"den":115.63,"ten":"Ôn nhanh · hôm nay · Bìa · cuộc sống không có test"},
         {"t":115.63,"den":216.53,"ten":"Knight Capital 2012 · Therac-25: tranh chấp"},
@@ -796,7 +796,7 @@
         {"t":1009.68,"vi":"Bài sau, 0.1: dự án bạn sẽ test suốt khoá, và bản đồ mọi chương."}
       ]
     },
-    "tst-1-1-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-01-giai-phau-mot-test-3014ce8c.mp4","durationSec":743.86,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-1-1-cau-truc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-01-giai-phau-mot-test-3014ce8c.mp4","durationSec":743.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5a8c15176f001168","etag":"c7f11532a7a51b8a755d5cb91f38205b","kichThuoc":96567004,"giay":749,"goc":1796433547116,"noiDung":"a59c71e5fd53d3dd"},
       "parts": [
         {"t":0,"den":83.75,"ten":"Ôn nhanh · hôm nay · Bìa · giải phẫu một test"},
         {"t":83.75,"den":185.54,"ten":"Mã cần test (1/2): checkSlot"},
@@ -937,7 +937,7 @@
         {"t":738.08,"vi":"Bài sau: matcher nói đúng điều bạn muốn."}
       ]
     },
-    "tst-1-2-matcher": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-02-matcher-noi-dung-dieu-ban-muon-c4a581cf.mp4","durationSec":754.41,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-1-2-matcher": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-02-matcher-noi-dung-dieu-ban-muon-c4a581cf.mp4","durationSec":754.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"324f3e5c3e421455","etag":"4aed8abeea91c9bcf131f7cf8bd953c0","kichThuoc":110499631,"giay":760,"goc":1796432031018,"noiDung":"4af3daf9436c6b2d"},
       "parts": [
         {"t":0,"den":108.69,"ten":"Ôn nhanh · hôm nay · Bìa · matcher"},
         {"t":108.69,"den":213.71,"ten":"Mô phỏng: hai hộp giống hệt · toBe dùng Object.is"},
@@ -1074,7 +1074,7 @@
         {"t":748.88,"vi":"Bài sau: đặt tên và sắp xếp test."}
       ]
     },
-    "tst-1-3-ten-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-03-dat-ten-va-sap-xep-test-1f11b2cb.mp4","durationSec":606.18,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-1-3-ten-test": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-03-dat-ten-va-sap-xep-test-1f11b2cb.mp4","durationSec":606.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"483c7d1ca6068ce3","etag":"479fe7fd37aa072704555ff874c4cb01","kichThuoc":85114834,"giay":611,"goc":1796431318580,"noiDung":"3239c35901e4d214"},
       "parts": [
         {"t":0,"den":124.87,"ten":"Ôn nhanh · hôm nay · Bìa · đặt tên và sắp xếp"},
         {"t":124.87,"den":216.84,"ten":"Cùng một bug, hai cái tên · Một mẫu đặt tên"},
@@ -1186,7 +1186,7 @@
         {"t":595.75,"vi":"Bài sau: chọn giá trị nào để đưa vào bảng, với phân vùng, giá trị biên, bảng quyết định và thuộc tính."}
       ]
     },
-    "tst-1-4-ham-thuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-04-test-ham-thuan-27896c07.mp4","durationSec":790.19,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-1-4-ham-thuan": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-04-test-ham-thuan-27896c07.mp4","durationSec":790.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f46e57b8e6daa86d","etag":"76b8ae07d673e73b24d3a6a4a84a1c91","kichThuoc":113330628,"giay":795,"goc":1796432123341,"noiDung":"a321c1a779360f09"},
       "parts": [
         {"t":0,"den":114.87,"ten":"Ôn nhanh · hôm nay · Bìa · hàm thuần và giá trị biên"},
         {"t":114.87,"den":192.45,"ten":"Phân vùng tương đương"},
@@ -1329,7 +1329,7 @@
         {"t":779.29,"vi":"Bài sau là Lab 1: một script cài tám con bug vào luật của LabFlow Lite, và bộ test của bạn phải bắt từng con."}
       ]
     },
-    "tst-1-5-lab-quy-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-05-lab-1-quy-tac-a3789357.mp4","durationSec":451.32,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-1-5-lab-quy-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/01-unit-test-dau-tien/01-05-lab-1-quy-tac-a3789357.mp4","durationSec":451.32,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c7b1eff0d7c77617","etag":"e4222bbbd0a2da2dfdf97294e3dca459","kichThuoc":66058367,"giay":457,"goc":1796432843915,"noiDung":"3a5311b8fc48d802"},
       "parts": [
         {"t":0,"den":112.97,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 1"},
         {"t":112.97,"den":195.74,"ten":"Cách kiểm thử đột biến làm việc · Chạy thật: lần thử đầu 1/8"},
@@ -1418,7 +1418,7 @@
         {"t":443.02,"vi":"Chương 2: test mã bất đồng bộ, thời gian, lỗi và số ngẫu nhiên."}
       ]
     },
-    "tst-10-1-tdd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-01-tdd-461f13e9.mp4","durationSec":408.53,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10-1-tdd": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-01-tdd-461f13e9.mp4","durationSec":408.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"274902f844f6d4be","etag":"f272c511a2e1acb050f91dc7221ecd3d","kichThuoc":63175387,"giay":414,"goc":1796432615626,"noiDung":"84105cee7f357659"},
       "parts": [
         {"t":0,"den":82.9,"ten":"Ôn nhanh · hôm nay · Bìa · TDD"},
         {"t":82.9,"den":161.19,"ten":"Luật và danh sách tình huống"},
@@ -1494,7 +1494,7 @@
         {"t":395.73,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 10.1. Bài sau, 10.2: thêm test cho mã cũ chưa có test."}
       ]
     },
-    "tst-10-2-code-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-02-code-cu-8c14f573.mp4","durationSec":349.19,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10-2-code-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-02-code-cu-8c14f573.mp4","durationSec":349.19,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4229a1536cd8e46e","etag":"b848a12022421e06f9051dce483496de","kichThuoc":55361913,"giay":354,"goc":1796432538945,"noiDung":"aad53c69fc7675e4"},
       "parts": [
         {"t":0,"den":75.97,"ten":"Ôn nhanh · hôm nay · Bìa · code cũ"},
         {"t":75.97,"den":169.52,"ten":"Mô phỏng + chạy thật: cắt dây bằng seam · Link seam"},
@@ -1558,7 +1558,7 @@
         {"t":336.58,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 10.2. Bài sau, 10.3: review test trong pull request."}
       ]
     },
-    "tst-10-3-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-03-review-3ce479d1.mp4","durationSec":346.2,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10-3-review": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-03-review-3ce479d1.mp4","durationSec":346.2,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"930f3c2435046d5a","etag":"603b9b7c54c42e9ce26e4c82e01b7cbf","kichThuoc":63437671,"giay":351,"goc":1796433558861,"noiDung":"d5d4744999032f91"},
       "parts": [
         {"t":0,"den":80.26,"ten":"Ôn nhanh · hôm nay · Bìa · review test"},
         {"t":80.26,"den":154.79,"ten":"Mô phỏng + chạy thật: mỗi vấn đề một lần chạy"},
@@ -1623,7 +1623,7 @@
         {"t":333.87,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 10.3. Bài sau, 10.4: câu hỏi phỏng vấn về testing."}
       ]
     },
-    "tst-10-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-04-phong-van-4fff302e.mp4","durationSec":315.68,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10-4-phong-van": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-04-phong-van-4fff302e.mp4","durationSec":315.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"763f28891997660c","etag":"884a3dc6ab0a4f50854a957cd8ac4905","kichThuoc":54744842,"giay":321,"goc":1796432851198,"noiDung":"716b7c5883bbddc9"},
       "parts": [
         {"t":0,"den":92.02,"ten":"Ôn nhanh · hôm nay · Bìa · phỏng vấn"},
         {"t":92.02,"den":169.33,"ten":"Khung trả lời · Câu yếu và câu mạnh"},
@@ -1686,7 +1686,7 @@
         {"t":306.48,"vi":"Tiếp theo là Lab 10: tính năng viết test trước, mã cũ được ghim, refactor an toàn."}
       ]
     },
-    "tst-10-5-lab-tdd-code-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-05-lab-10-tdd-code-cu-4b0fff6d.mp4","durationSec":295.12,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10-5-lab-tdd-code-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10-tdd-doi-that/10-05-lab-10-tdd-code-cu-4b0fff6d.mp4","durationSec":295.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0411a39efd973359","etag":"e16ea9ba0c5941edccb1ca0aedaa5716","kichThuoc":50385995,"giay":300,"goc":1796433749340,"noiDung":"7ea80da9c7863f8e"},
       "parts": [
         {"t":0,"den":77.1,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 10"},
         {"t":77.1,"den":142.56,"ten":"Tám con bug được cài · Chạy thật: lần thử đầu 1/8"},
@@ -1743,7 +1743,7 @@
         {"t":287.45,"vi":"Tiếp theo là Quiz Chương 10, rồi Chương 11: dự án cuối khoá."}
       ]
     },
-    "tst-10b-1-collection-bien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-01-collection-bien-12cedf65.mp4","durationSec":961.05,"nguonCau":"srt","nguonPhan":"cau",
+    "tst-10b-1-collection-bien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-01-collection-bien-12cedf65.mp4","durationSec":961.05,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"bbb17431a7a96b05","etag":"4fbb4f1f1d423ed64531f90312b053c3","kichThuoc":132768875,"giay":966,"goc":1795589659030,"noiDung":"b4898a117f61a6ff"},
       "parts": [
         {"t":0,"den":174.12,"ten":"Mở đầu · bài này học gì"},
         {"t":174.12,"den":292.18,"ten":"API ta test là API của Chương 5"},
@@ -1908,7 +1908,7 @@
         {"t":952.22,"vi":"Bài sau: test script, pm.test và Chai, cùng bảy cái bẫy làm test xanh giả."}
       ]
     },
-    "tst-10b-2-test-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-02-test-script-278cbb43.mp4","durationSec":1009.67,"nguonCau":"srt","nguonPhan":"cau",
+    "tst-10b-2-test-script": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-02-test-script-278cbb43.mp4","durationSec":1009.67,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"2f7cb665c5e25c64","etag":"8ae98489eb307f03f120f47408ba0bed","kichThuoc":137957777,"giay":1015,"goc":1795982647314,"noiDung":"fac65f97adee2102"},
       "parts": [
         {"t":0,"den":180.86,"ten":"Mở đầu · bài này học gì"},
         {"t":180.86,"den":357.77,"ten":"Test thứ hai kiểm body đúng là lượt…"},
@@ -2096,7 +2096,7 @@
         {"t":997.66,"vi":"Bài sau: test API có xác thực, token hết hạn, refresh, OAuth, và chuyện bí mật lọt vào báo cáo."}
       ]
     },
-    "tst-10b-3-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-03-xac-thuc-248b642a.mp4","durationSec":967.14,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10b-3-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-03-xac-thuc-248b642a.mp4","durationSec":967.14,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"c2768823bd041ecf","etag":"c7ce352e8484725509c63a86a82b56f1","kichThuoc":93202256,"giay":972,"goc":1796753735407,"noiDung":"360737c02cb8ceb5"},
       "parts": [
         {"t":0,"den":126.05,"ten":"Ôn nhanh · hôm nay · Liên tưởng: vé ngày ở công viên"},
         {"t":126.05,"den":281.6,"ten":"Đo thật: token chết giữa lượt chạy"},
@@ -2226,7 +2226,7 @@
         {"t":955.58,"vi":"Học xong bài 10B.3, bạn hãy bấm vào liên kết phòng thực hành Testing ngay dưới video để luyện tập, rồi cùng sang bài 10B.4 nhé."}
       ]
     },
-    "tst-10b-4-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-04-du-lieu-4d0f3ccb.mp4","durationSec":735.07,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10b-4-du-lieu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-04-du-lieu-4d0f3ccb.mp4","durationSec":735.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"5c6e63aaccd75d3e","etag":"1c164d4fae95ffc838d313042b679ede","kichThuoc":68783506,"giay":740,"goc":1796827676768,"noiDung":"fc7a371522ef113a"},
       "parts": [
         {"t":0,"den":90.42,"ten":"Ôn nhanh · hôm nay"},
         {"t":90.42,"den":199.62,"ten":"Sáu luật LabFlow Lite & bảng 15 ca biên"},
@@ -2333,7 +2333,7 @@
         {"t":731.64,"vi":"Hẹn gặp ở bài sau."}
       ]
     },
-    "tst-10b-5-newman-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-05-newman-ci-9cad2c04.mp4","durationSec":824.86,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-10b-5-newman-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-05-newman-ci-9cad2c04.mp4","durationSec":824.86,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7a816a46240e3a52","etag":"eeed767836e764b0f5d29775a15e4fd0","kichThuoc":80175641,"giay":830,"goc":1796769671760,"noiDung":"2289c0482afaf58a"},
       "parts": [
         {"t":0,"den":130.07,"ten":"Ôn nhanh · hôm nay · Bấm tay hay cổng tự động?"},
         {"t":130.07,"den":262.74,"ten":"Mổ xẻ workflow YAML và environment"},
@@ -2454,7 +2454,7 @@
         {"t":814.61,"vi":"Học xong bài 10B.5 rồi, bạn bấm vào liên kết phòng luyện Testing ngay dưới video để thực hành trước khi sang bài tiếp theo nhé."}
       ]
     },
-    "tst-10b-6-mock-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-06-mock-cong-cu-e591f0f2.mp4","durationSec":1136.72,"nguonCau":"srt","nguonPhan":"cau",
+    "tst-10b-6-mock-cong-cu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-06-mock-cong-cu-e591f0f2.mp4","durationSec":1136.72,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"3c0d45a636725ff0","etag":"e85ec5b9bceedfaa684f9cb346b2617d","kichThuoc":174242249,"giay":1142,"goc":1796611002603,"noiDung":"ae59769196f184e4"},
       "parts": [
         {"t":0,"den":178.66,"ten":"Mở đầu · bài này học gì"},
         {"t":178.66,"den":358.32,"ten":"Gửi một lượt đặt hợp lệ"},
@@ -2654,7 +2654,7 @@
         {"t":1127.16,"vi":"Bài sau là lab cuối chương: một API có tám bug, và một máy chấm đếm bạn bắt được mấy con."}
       ]
     },
-    "tst-10b-7-lab-postman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-07-lab-postman-c755be88.mp4","durationSec":674.47,"nguonCau":"srt","nguonPhan":"cau",
+    "tst-10b-7-lab-postman": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/10b-postman-newman/10b-07-lab-postman-c755be88.mp4","durationSec":674.47,"nguonCau":"srt","nguonPhan":"cau","dauVan":{"srt":"ae87ac95f90aa56f","etag":"cddf13376da9995ef5f2d40ff5d1055c","kichThuoc":93128759,"giay":680,"goc":1797087748915,"noiDung":"853c0cdc434f86f7"},
       "parts": [
         {"t":0,"den":183.03,"ten":"Mở đầu · bài này học gì"},
         {"t":183.03,"den":361.63,"ten":"Newman chạy collection của bạn vào từng bản"},
@@ -2779,7 +2779,7 @@
         {"t":665.97,"vi":"Tiếp theo là bài quiz mười câu của chương, rồi sang Chương 11: dự án cuối khoá."}
       ]
     },
-    "tst-11-1-ke-hoach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-01-ke-hoach-cf3997ca.mp4","durationSec":348.53,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-11-1-ke-hoach": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-01-ke-hoach-cf3997ca.mp4","durationSec":348.53,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7b50a074e133d63b","etag":"443ff0b90a5527de52b526f576c06b67","kichThuoc":60699822,"giay":354,"goc":1796433437876,"noiDung":"2b61b8460ab013eb"},
       "parts": [
         {"t":0,"den":82.95,"ten":"Ôn nhanh · hôm nay · Bìa · chiến lược test"},
         {"t":82.95,"den":158.97,"ten":"Mô phỏng + chạy thật: 12 bug, 5 tầng · Ma trận bắt lỗi"},
@@ -2846,7 +2846,7 @@
         {"t":335.82,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 11.1. Bài sau, 11.2: test backend từ đầu tới cuối."}
       ]
     },
-    "tst-11-2-backend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-02-backend-0435c261.mp4","durationSec":339.72,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-11-2-backend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-02-backend-0435c261.mp4","durationSec":339.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3f27ebe06b0561c1","etag":"dcbcd125d06e00c3bd40253d8caababa","kichThuoc":57961453,"giay":345,"goc":1796433607540,"noiDung":"37374369a28b1b24"},
       "parts": [
         {"t":0,"den":77.93,"ten":"Ôn nhanh · hôm nay · Bìa · backend"},
         {"t":77.93,"den":170.6,"ten":"Mô phỏng + chạy thật: đột biến sống vì múi giờ"},
@@ -2908,7 +2908,7 @@
         {"t":327.23,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 11.2. Bài sau, 11.3: frontend và luồng đầy đủ."}
       ]
     },
-    "tst-11-3-frontend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-03-frontend-c3ec24ce.mp4","durationSec":334.41,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-11-3-frontend": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-03-frontend-c3ec24ce.mp4","durationSec":334.41,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a912485032e5436d","etag":"bcde73ef85649e6d91411212eef7ead1","kichThuoc":58218192,"giay":340,"goc":1796433770199,"noiDung":"3201356ecc0e5cab"},
       "parts": [
         {"t":0,"den":82.22,"ten":"Ôn nhanh · hôm nay · Bìa · frontend"},
         {"t":82.22,"den":159.54,"ten":"Mô phỏng + chạy thật: client giả không dựng URL"},
@@ -2972,7 +2972,7 @@
         {"t":320.9,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 11.3. Bài sau, 11.4: đưa vào CI, và checklist cuối."}
       ]
     },
-    "tst-11-4-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-04-ci-07a1189a.mp4","durationSec":383.01,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-11-4-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-04-ci-07a1189a.mp4","durationSec":383.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4630936e9b6d9c86","etag":"917d95e7d5d519567bd40f70c9918bd7","kichThuoc":63472850,"giay":388,"goc":1796434146390,"noiDung":"98b9dc0cbfe19ce5"},
       "parts": [
         {"t":0,"den":93.18,"ten":"Ôn nhanh · hôm nay · Bìa · CI và checklist"},
         {"t":93.18,"den":203.1,"ten":"Bánh cóc · Chạy thật: bánh cóc bắt một lần tụt"},
@@ -3043,7 +3043,7 @@
         {"t":369.49,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 11.4. Bài sau: dự án cuối khoá, chấm trên thang một trăm."}
       ]
     },
-    "tst-11-5-du-an-cuoi-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-05-du-an-cuoi-khoa-2b8d8436.mp4","durationSec":279.18,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-11-5-du-an-cuoi-khoa": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-05-du-an-cuoi-khoa-2b8d8436.mp4","durationSec":279.18,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"b6bfc5acb51e4a84","etag":"2f2c582766350c1a6b95dfc6aab804c4","kichThuoc":48674644,"giay":284,"goc":1796434437651,"noiDung":"ae9e18023f163956"},
       "parts": [
         {"t":0,"den":75.11,"ten":"Ôn nhanh · hôm nay · Bìa · dự án cuối khoá"},
         {"t":75.11,"den":140.96,"ten":"Tám tệp nộp · Thang 100"},
@@ -3099,7 +3099,7 @@
         {"t":271.33,"vi":"Tiếp theo là bài thi cuối khoá, rồi bài cuối: học tiếp gì sau khoá này."}
       ]
     },
-    "tst-11-7-hoc-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-07-hoc-tiep-57d3a79c.mp4","durationSec":281.71,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-11-7-hoc-tiep": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/11-du-an-cuoi-khoa/11-07-hoc-tiep-57d3a79c.mp4","durationSec":281.71,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4e5951b32eea9d2d","etag":"4266a8cc6e272439251231ba49b7952d","kichThuoc":54282868,"giay":287,"goc":1796435083154,"noiDung":"eb6001ff95b694e8"},
       "parts": [
         {"t":0,"den":99.18,"ten":"Ôn nhanh · hôm nay · Bìa · học tiếp"},
         {"t":99.18,"den":163.93,"ten":"Test và observability · Mở rộng mã đã có test"},
@@ -3150,7 +3150,7 @@
         {"t":273.03,"vi":"Hẹn gặp bạn ở khoá tiếp theo, với cùng một câu hỏi: bug nào làm nó đỏ?"}
       ]
     },
-    "tst-2-1-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-01-test-ma-bat-dong-bo-abf3d18c.mp4","durationSec":661.34,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-2-1-async": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-01-test-ma-bat-dong-bo-abf3d18c.mp4","durationSec":661.34,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"05abade46c5e979d","etag":"ff64d488e72325a28efb17b47b0c1345","kichThuoc":94650855,"giay":667,"goc":1796435472923,"noiDung":"e2d7bb1c3385f8cb"},
       "parts": [
         {"t":0,"den":110.71,"ten":"Ôn nhanh · hôm nay · Bìa · test mã bất đồng bộ"},
         {"t":110.71,"den":188.16,"ten":"Chạy thật: quên await · Bẫy 1: .then không await"},
@@ -3272,7 +3272,7 @@
         {"t":652.03,"vi":"Bài sau: kiểm soát thời gian, với đồng hồ giả, ngày giờ đóng băng và cái bẫy múi giờ bảy."}
       ]
     },
-    "tst-2-2-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-02-kiem-soat-thoi-gian-299bf78e.mp4","durationSec":670.56,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-2-2-thoi-gian": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-02-kiem-soat-thoi-gian-299bf78e.mp4","durationSec":670.56,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7f29c243e7ef38ab","etag":"a86e15edb86d21b338591c5efcbb766f","kichThuoc":105868863,"giay":676,"goc":1796435667912,"noiDung":"40bc0872187baca5"},
       "parts": [
         {"t":0,"den":96.57,"ten":"Ôn nhanh · hôm nay · Bìa · kiểm soát thời gian"},
         {"t":96.57,"den":180.36,"ten":"Múi giờ: hai cách đếm số ngày"},
@@ -3394,7 +3394,7 @@
         {"t":661.91,"vi":"Bài sau: test lỗi và các nhánh thất bại, cả nhánh catch không ai từng đi qua."}
       ]
     },
-    "tst-2-3-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-03-test-loi-nhanh-that-bai-a386ec33.mp4","durationSec":605.79,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-2-3-loi": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-03-test-loi-nhanh-that-bai-a386ec33.mp4","durationSec":605.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a5b96709298256f3","etag":"a40d4936809481126c0e6f9af961d875","kichThuoc":88859242,"giay":611,"goc":1796435391268,"noiDung":"1a0fb6ca2aa564cd"},
       "parts": [
         {"t":0,"den":93.78,"ten":"Ôn nhanh · hôm nay · Bìa · test lỗi và nhánh thất bại"},
         {"t":93.78,"den":193.36,"ten":"Khẳng định một lỗi · Nhánh catch không ai test"},
@@ -3507,7 +3507,7 @@
         {"t":596.89,"vi":"Bài sau: số ngẫu nhiên, mã định danh, và cách đo rồi chữa một test chập chờn."}
       ]
     },
-    "tst-2-4-ngau-nhien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-04-ngau-nhien-bat-dinh-700cb8bb.mp4","durationSec":562.38,"nguonCau":"thoigian","nguonPhan":"canh",
+    "tst-2-4-ngau-nhien": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-04-ngau-nhien-bat-dinh-700cb8bb.mp4","durationSec":562.38,"nguonCau":"thoigian","nguonPhan":"canh","dauVan":{"srt":"ac71b63492aa0942","etag":"a2be2ac832a112d644e01824cc0b4724","kichThuoc":87242168,"giay":568,"goc":1795641290189,"noiDung":"b958d04fd1fa0136"},
       "parts": [
         {"t":0,"den":96.39,"ten":"Ôn nhanh · hôm nay · Bìa · ngẫu nhiên và bất định"},
         {"t":96.39,"den":177.47,"ten":"Chạy thật: đo một test chập chờn"},
@@ -3584,7 +3584,7 @@
         {"t":553.1,"vi":"Bài sau là Lab 2: bất đồng bộ, thời gian và lỗi, với tám con đột biến chờ bạn diệt."}
       ]
     },
-    "tst-2-5-lab-bat-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-05-lab-2-bat-dong-bo-ab003137.mp4","durationSec":423.38,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-2-5-lab-bat-dong-bo": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/02-bat-dong-bo-thoi-gian-loi/02-05-lab-2-bat-dong-bo-ab003137.mp4","durationSec":423.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4e09530eebe254be","etag":"aa0d6841313048cf74aee1ddce9845fd","kichThuoc":64292550,"giay":429,"goc":1796435263686,"noiDung":"acc6dbc36a355350"},
       "parts": [
         {"t":0,"den":90.69,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 2"},
         {"t":90.69,"den":167.27,"ten":"Tám con bug được cài · Chạy thật: lần thử đầu 0/8"},
@@ -3666,7 +3666,7 @@
         {"t":413.84,"vi":"Chương 3: những đồ giả tự dựng của chương này sẽ có tên gọi và công cụ đàng hoàng, test double."}
       ]
     },
-    "tst-3-1-phan-loai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-01-stub-mock-spy-fake-7ec47c6a.mp4","durationSec":530.42,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-3-1-phan-loai": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-01-stub-mock-spy-fake-7ec47c6a.mp4","durationSec":530.42,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"175787b102c4a62c","etag":"0697681814d9ab56751676df7adf3fbe","kichThuoc":77506041,"giay":536,"goc":1796436486462,"noiDung":"ed6ce8aa72988d73"},
       "parts": [
         {"t":0,"den":105.57,"ten":"Ôn nhanh · hôm nay · Bìa · stub, mock, spy, fake"},
         {"t":105.57,"den":198.57,"ten":"Năm loại đồ đóng thế"},
@@ -3756,7 +3756,7 @@
         {"t":519.45,"vi":"Bài sau: khi mã import thẳng phụ thuộc và nói chuyện HTTP, với vi.mock, vi.hoisted và MSW."}
       ]
     },
-    "tst-3-2-mock-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-02-mock-module-va-http-dc9c1afa.mp4","durationSec":546.15,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-3-2-mock-module": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-02-mock-module-va-http-dc9c1afa.mp4","durationSec":546.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6e7525151a9216ef","etag":"337560219bbf7e5e21ea5a17676616ab","kichThuoc":75980668,"giay":551,"goc":1796436750278,"noiDung":"67b2c6c0e0578e2c"},
       "parts": [
         {"t":0,"den":87.56,"ten":"Ôn nhanh · hôm nay · Bìa · mock module và HTTP"},
         {"t":87.56,"den":168.51,"ten":"vi.mock thay một module"},
@@ -3855,7 +3855,7 @@
         {"t":536.76,"vi":"Bài sau: khi mock làm test vô giá trị, đo bằng một bug được cài và một thay đổi vô hại."}
       ]
     },
-    "tst-3-3-qua-da": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-03-mock-qua-da-c11d1401.mp4","durationSec":470.64,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-3-3-qua-da": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-03-mock-qua-da-c11d1401.mp4","durationSec":470.64,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"883a45b00d09c4d1","etag":"3aa5e19ec153243cd723730546dc1b93","kichThuoc":69091119,"giay":476,"goc":1796435612919,"noiDung":"e34104f123951e47"},
       "parts": [
         {"t":0,"den":90,"ten":"Ôn nhanh · hôm nay · Bìa · khi mock làm test vô giá trị"},
         {"t":90,"den":185.6,"ten":"Cùng tình huống, dùng fake · Mô phỏng: cái cân bị buộc dây"},
@@ -3943,7 +3943,7 @@
         {"t":462.84,"vi":"Bài sau: thiết kế mã dễ test, để ngay từ đầu không cần tới mock."}
       ]
     },
-    "tst-3-4-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-04-thiet-ke-de-test-2bc8fa68.mp4","durationSec":484.27,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-3-4-thiet-ke": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-04-thiet-ke-de-test-2bc8fa68.mp4","durationSec":484.27,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"41d4f8da22819724","etag":"d3d5d12d63d12846d3ceceb752f43437","kichThuoc":68588710,"giay":490,"goc":1796437881280,"noiDung":"846f13f8a481bc32"},
       "parts": [
         {"t":0,"den":86.33,"ten":"Ôn nhanh · hôm nay · Bìa · thiết kế code dễ test"},
         {"t":86.33,"den":162.92,"ten":"Mô phỏng + chạy thật: ba sợi dây ẩn"},
@@ -4030,7 +4030,7 @@
         {"t":474.73,"vi":"Bài sau là Lab 3: tám con bug nằm ở mã nối, ai nhận thư gì và hợp đồng HTTP."}
       ]
     },
-    "tst-3-5-lab-test-double": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-05-lab-3-do-dong-the-bd2f88e2.mp4","durationSec":415.75,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-3-5-lab-test-double": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/03-mock-stub-spy/03-05-lab-3-do-dong-the-bd2f88e2.mp4","durationSec":415.75,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"67be32a68efa2924","etag":"0e13daafed9e360ca31fdd78d0ee8a30","kichThuoc":64103183,"giay":421,"goc":1796436788480,"noiDung":"5ca1db3501015870"},
       "parts": [
         {"t":0,"den":112.61,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 3"},
         {"t":112.61,"den":204.89,"ten":"Chạy thật: lần thử đầu 0/8"},
@@ -4105,7 +4105,7 @@
         {"t":405.65,"vi":"Chương 4: thay repository trong bộ nhớ bằng PostgreSQL thật, và chính test tranh chấp ở bài 2.1 sẽ chuyển xanh."}
       ]
     },
-    "tst-4-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-01-vi-sao-csdl-that-29768de1.mp4","durationSec":490.7,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-4-1-vi-sao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-01-vi-sao-csdl-that-29768de1.mp4","durationSec":490.7,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6203a92d1b113a52","etag":"eb70fd136cd6ee2c12c7f167a3c45b7d","kichThuoc":74122783,"giay":496,"goc":1796436824329,"noiDung":"c9f3a57dec6fe58c"},
       "parts": [
         {"t":0,"den":94.33,"ten":"Ôn nhanh · hôm nay · Bìa · vì sao CSDL thật"},
         {"t":94.33,"den":174.05,"ten":"BR-04 nằm trong cơ sở dữ liệu"},
@@ -4191,7 +4191,7 @@
         {"t":480.99,"vi":"Bài sau: dựng một PostgreSQL dùng một lần cho test bằng Docker Compose, dữ liệu nằm trong RAM."}
       ]
     },
-    "tst-4-2-docker-db": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-02-postgres-dung-mot-lan-a951592a.mp4","durationSec":458.97,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-4-2-docker-db": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-02-postgres-dung-mot-lan-a951592a.mp4","durationSec":458.97,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"ba0408ade4490eea","etag":"73ce8abe49b2476635f5c889738d918f","kichThuoc":65761879,"giay":464,"goc":1796437393447,"noiDung":"a725684ea58a984c"},
       "parts": [
         {"t":0,"den":100.28,"ten":"Ôn nhanh · hôm nay · Bìa · Postgres dùng một lần"},
         {"t":100.28,"den":182.4,"ten":"Mô phỏng + chạy thật: vòng đời một container dùng một lần"},
@@ -4275,7 +4275,7 @@
         {"t":450.5,"vi":"Bài sau: Testcontainers, để chính lần chạy test tự bật và tự tắt cơ sở dữ liệu."}
       ]
     },
-    "tst-4-3-testcontainers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-03-testcontainers-04f467b1.mp4","durationSec":430.9,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-4-3-testcontainers": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-03-testcontainers-04f467b1.mp4","durationSec":430.9,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8e2bcffa53c6fe4b","etag":"51edc83c4fa304748cc9071420e891c6","kichThuoc":61127572,"giay":436,"goc":1796436771482,"noiDung":"bba79534158b9ede"},
       "parts": [
         {"t":0,"den":87.45,"ten":"Ôn nhanh · hôm nay · Bìa · Testcontainers"},
         {"t":87.45,"den":176.24,"ten":"Mô phỏng + chạy thật: đèn vòng đời quanh lượt test"},
@@ -4355,7 +4355,7 @@
         {"t":418.03,"vi":"Bài sau: cô lập. Khi nhiều test dùng chung một cơ sở dữ liệu, dữ liệu của test này rò sang test khác thế nào, và chặn ra sao."}
       ]
     },
-    "tst-4-4-co-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-04-co-lap-62109f8c.mp4","durationSec":495.51,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-4-4-co-lap": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-04-co-lap-62109f8c.mp4","durationSec":495.51,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8d5e6010eed93fbf","etag":"6e1c33a89cc9216c7bbafd598011a673","kichThuoc":72899958,"giay":501,"goc":1796437000098,"noiDung":"3179f4a4b9405f3c"},
       "parts": [
         {"t":0,"den":87.96,"ten":"Ôn nhanh · hôm nay · Bìa · cô lập"},
         {"t":87.96,"den":180.69,"ten":"Mô phỏng + chạy thật: dòng của test A ở lại"},
@@ -4450,7 +4450,7 @@
         {"t":485.68,"vi":"Bài sau là Lab 4: test tích hợp cho adapter PostgreSQL, và tám con bug nấp trong SQL."}
       ]
     },
-    "tst-4-5-lab-tich-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-05-lab-4-adapter-postgres-57682a6a.mp4","durationSec":406.83,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-4-5-lab-tich-hop": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/04-tich-hop-csdl-that/04-05-lab-4-adapter-postgres-57682a6a.mp4","durationSec":406.83,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e792113e8d7cd3d3","etag":"3860506d550fa747ed0b3fb0a98af4d2","kichThuoc":58578455,"giay":412,"goc":1796437065071,"noiDung":"59d92bd842c2f277"},
       "parts": [
         {"t":0,"den":108.31,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 4"},
         {"t":108.31,"den":196.49,"ten":"Chạy thật: lần thử đầu 0/8"},
@@ -4519,7 +4519,7 @@
         {"t":394.41,"vi":"Chương 5: test API bằng Supertest, từ 201 và Location tới 401, 403 và 404."}
       ]
     },
-    "tst-5-1-supertest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-01-supertest-ac1c4f92.mp4","durationSec":417.4,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-5-1-supertest": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-01-supertest-ac1c4f92.mp4","durationSec":417.4,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3384bdf2365eed80","etag":"52ccdda387cf77ea86d94d58c9c2287e","kichThuoc":61191437,"giay":423,"goc":1796438464670,"noiDung":"39702c877b480417"},
       "parts": [
         {"t":0,"den":91.95,"ten":"Ôn nhanh · hôm nay · Bìa · Supertest"},
         {"t":91.95,"den":170.21,"ten":"Mô phỏng + chạy thật: hai đường vào cùng một ứng dụng"},
@@ -4597,7 +4597,7 @@
         {"t":409.73,"vi":"Ai được làm gì, và vì sao 404 đôi khi đúng hơn 403."}
       ]
     },
-    "tst-5-2-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-02-xac-thuc-phan-quyen-133eb6f7.mp4","durationSec":431.87,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-5-2-xac-thuc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-02-xac-thuc-phan-quyen-133eb6f7.mp4","durationSec":431.87,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"48cba92c42cc178c","etag":"6d0ec4172329949a5ec2dee178397488","kichThuoc":59411659,"giay":437,"goc":1796438060538,"noiDung":"a5d5ffd8854b312c"},
       "parts": [
         {"t":0,"den":98.98,"ten":"Ôn nhanh · hôm nay · Bìa · xác thực và phân quyền"},
         {"t":98.98,"den":194.37,"ten":"Hai câu hỏi, hai mã trạng thái"},
@@ -4673,7 +4673,7 @@
         {"t":425.59,"vi":"400 hay 422, và một định dạng lỗi chung."}
       ]
     },
-    "tst-5-3-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-03-validation-f4788923.mp4","durationSec":389.09,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-5-3-validation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-03-validation-f4788923.mp4","durationSec":389.09,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"731a1d3bc499caf8","etag":"d8801e2786e207b9a25746332b3f0337","kichThuoc":49575779,"giay":394,"goc":1796438582628,"noiDung":"ac0ce30ae7209201"},
       "parts": [
         {"t":0,"den":94.34,"ten":"Ôn nhanh · hôm nay · Bìa · kiểm dữ liệu vào"},
         {"t":94.34,"den":174.39,"ten":"Từ lỗi của Zod tới phản hồi 400"},
@@ -4743,7 +4743,7 @@
         {"t":383.97,"vi":"Contract test và OpenAPI bắt chuyện đó."}
       ]
     },
-    "tst-5-4-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-04-hop-dong-openapi-364ef81b.mp4","durationSec":401.57,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-5-4-hop-dong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-04-hop-dong-openapi-364ef81b.mp4","durationSec":401.57,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"a88385229022895c","etag":"051eb3f228f1b3d8182d121aca21e0f1","kichThuoc":56385417,"giay":407,"goc":1796438144942,"noiDung":"9e5d480019574ba7"},
       "parts": [
         {"t":0,"den":95.52,"ten":"Ôn nhanh · hôm nay · Bìa · contract test"},
         {"t":95.52,"den":172.19,"ten":"Kiểm một phản hồi thật · Kiểm mọi loại phản hồi"},
@@ -4815,7 +4815,7 @@
         {"t":392.73,"vi":"Bài sau là Lab 5: tám con bug ở route, xác thực và mã lỗi của API."}
       ]
     },
-    "tst-5-5-lab-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-05-lab-5-test-api-b79628a3.mp4","durationSec":400.26,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-5-5-lab-api": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/05-test-api-http/05-05-lab-5-test-api-b79628a3.mp4","durationSec":400.26,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"084f0b0bae84e2c7","etag":"18509af15893d7f52745e025972ac82b","kichThuoc":55227759,"giay":406,"goc":1796439304643,"noiDung":"83aeef9a96f4d954"},
       "parts": [
         {"t":0,"den":110.98,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 5"},
         {"t":110.98,"den":205.72,"ten":"Chạy thật: lần thử đầu 0/8"},
@@ -4887,7 +4887,7 @@
         {"t":391.92,"vi":"Chương 6: test giao diện React như người dùng thật, bằng Testing Library."}
       ]
     },
-    "tst-6-1-testing-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-01-testing-library-cc8150f3.mp4","durationSec":441.07,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-6-1-testing-library": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-01-testing-library-cc8150f3.mp4","durationSec":441.07,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"47c736993d4753c7","etag":"91b0ebac8569e05066a8fafbe528a183","kichThuoc":62187113,"giay":446,"goc":1796438342694,"noiDung":"63bfa9744e4e3fd3"},
       "parts": [
         {"t":0,"den":98.94,"ten":"Ôn nhanh · hôm nay · Bìa · Testing Library"},
         {"t":98.94,"den":186.5,"ten":"Thứ tự ưu tiên của truy vấn"},
@@ -4970,7 +4970,7 @@
         {"t":431.61,"vi":"Bài sau: người dùng gõ, bấm, chờ. user-event và giao diện bất đồng bộ."}
       ]
     },
-    "tst-6-2-tuong-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-02-tuong-tac-cacd8d09.mp4","durationSec":383.01,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-6-2-tuong-tac": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-02-tuong-tac-cacd8d09.mp4","durationSec":383.01,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1e3031881355942c","etag":"0ac4a6b90e6e52dc05a18a937a049417","kichThuoc":52356967,"giay":388,"goc":1796438346307,"noiDung":"95fa48f918301c9a"},
       "parts": [
         {"t":0,"den":89.54,"ten":"Ôn nhanh · hôm nay · Bìa · sự kiện và giao diện bất đồng bộ"},
         {"t":89.54,"den":174.85,"ten":"Gõ, bấm, rồi kiểm cả hai phía · Lỗi mà người dùng tìm được"},
@@ -5044,7 +5044,7 @@
         {"t":375.55,"vi":"MSW đứng ở vị trí mạng, và bốn trạng thái người dùng thấy."}
       ]
     },
-    "tst-6-3-api-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-03-api-gia-9b5bbad5.mp4","durationSec":385.29,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-6-3-api-gia": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-03-api-gia-9b5bbad5.mp4","durationSec":385.29,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"6ed30f58fae5335a","etag":"dd44b0c7d258c11a35dd01190e9a74dc","kichThuoc":55410485,"giay":391,"goc":1796439084351,"noiDung":"2a3311c2561bd24c"},
       "parts": [
         {"t":0,"den":83.69,"ten":"Ôn nhanh · hôm nay · Bìa · component có gọi API"},
         {"t":83.69,"den":163.68,"ten":"Một màn hình, bốn trạng thái · MSW trả lời request thật"},
@@ -5122,7 +5122,7 @@
         {"t":374.47,"vi":"Bài sau: Next.js. Client component, server component và route handler, mỗi loại một cách test."}
       ]
     },
-    "tst-6-4-nextjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-04-nextjs-06357285.mp4","durationSec":402.31,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-6-4-nextjs": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-04-nextjs-06357285.mp4","durationSec":402.31,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"f78738d107264ace","etag":"04f9f6bfb89d95c2f1d487ba7c8bd41a","kichThuoc":54371021,"giay":408,"goc":1796439292508,"noiDung":"eb5789bb785e5dce"},
       "parts": [
         {"t":0,"den":93.82,"ten":"Ôn nhanh · hôm nay · Bìa · Next.js"},
         {"t":93.82,"den":176.88,"ten":"Mô phỏng: bản đồ một ứng dụng Next.js"},
@@ -5198,7 +5198,7 @@
         {"t":394.07,"vi":"Bài sau là Lab 6: tám con bug trong form và danh sách, có hai con về trợ năng."}
       ]
     },
-    "tst-6-5-lab-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-05-lab-6-react-9328e7ab.mp4","durationSec":378.79,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-6-5-lab-react": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/06-test-component-react/06-05-lab-6-react-9328e7ab.mp4","durationSec":378.79,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"4a2bf14db52aa164","etag":"743a57ecd8eb30a4b231d95dbb6ec161","kichThuoc":55111444,"giay":384,"goc":1796439343308,"noiDung":"218816794bac56ec"},
       "parts": [
         {"t":0,"den":104.73,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 6"},
         {"t":104.73,"den":187.4,"ten":"Chạy thật: lần thử đầu 1/8"},
@@ -5269,7 +5269,7 @@
         {"t":369.97,"vi":"Chương 7: Playwright, test trong trình duyệt thật, từ đăng nhập tới khi admin duyệt."}
       ]
     },
-    "tst-7-1-playwright": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-01-playwright-2c413dd9.mp4","durationSec":423.72,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-7-1-playwright": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-01-playwright-2c413dd9.mp4","durationSec":423.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"7470393d1609f0a6","etag":"f42a981abb3cfbfe8318feb5c34a21dd","kichThuoc":61078337,"giay":429,"goc":1796440206570,"noiDung":"dc2912849315ab3a"},
       "parts": [
         {"t":0,"den":90.26,"ten":"Ôn nhanh · hôm nay · Bìa · Playwright"},
         {"t":90.26,"den":166.77,"ten":"Một cấu hình bật mọi thứ"},
@@ -5349,7 +5349,7 @@
         {"t":414.59,"vi":"Bài sau: hành trình thật từ đăng nhập tới admin duyệt, và đăng nhập một lần cho cả bộ test."}
       ]
     },
-    "tst-7-2-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-02-luong-nguoi-dung-2c264897.mp4","durationSec":380.33,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-7-2-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-02-luong-nguoi-dung-2c264897.mp4","durationSec":380.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"8a28a7b03175091f","etag":"105a9e411384c9dcf6363eefdaa0dd7c","kichThuoc":55866434,"giay":386,"goc":1796439410622,"noiDung":"70359a8b33e661d3"},
       "parts": [
         {"t":0,"den":82.26,"ten":"Ôn nhanh · hôm nay · Bìa · luồng người dùng thật"},
         {"t":82.26,"den":170.69,"ten":"Project: setup trước, rồi tới test"},
@@ -5420,7 +5420,7 @@
         {"t":372.73,"vi":"Bài sau: test e2e chập chờn, và cách làm chúng ổn định."}
       ]
     },
-    "tst-7-3-on-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-03-on-dinh-2918dcf9.mp4","durationSec":389.92,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-7-3-on-dinh": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-03-on-dinh-2918dcf9.mp4","durationSec":389.92,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"1530a0469eb5ab27","etag":"70f0d79303ede35937321eea2464200b","kichThuoc":60434508,"giay":395,"goc":1796440150644,"noiDung":"63919d2234a08801"},
       "parts": [
         {"t":0,"den":86.23,"ten":"Ôn nhanh · hôm nay · Bìa · test e2e ổn định"},
         {"t":86.23,"den":162.71,"ten":"Mô phỏng + chạy thật: một mã, ba lịch chạy"},
@@ -5496,7 +5496,7 @@
         {"t":382.18,"vi":"Bài sau: nhiều trình duyệt, điện thoại, và so ảnh chụp màn hình."}
       ]
     },
-    "tst-7-4-da-trinh-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-04-da-trinh-duyet-c4938edc.mp4","durationSec":425.12,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-7-4-da-trinh-duyet": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-04-da-trinh-duyet-c4938edc.mp4","durationSec":425.12,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"e6899699f32d65c1","etag":"8d311b3befce27476d93ea5fa6f762bc","kichThuoc":57472386,"giay":430,"goc":1796439682883,"noiDung":"1cb1bf2e23e979c8"},
       "parts": [
         {"t":0,"den":84.44,"ten":"Ôn nhanh · hôm nay · Bìa · trình duyệt, thiết bị, hình ảnh"},
         {"t":84.44,"den":174.02,"ten":"Chạy thật: một preset điện thoại là gì"},
@@ -5577,7 +5577,7 @@
         {"t":416.56,"vi":"Tiếp theo là Lab 7: bạn viết bộ test đầu cuối cho LabFlow, và chấm bằng lỗi cài sẵn."}
       ]
     },
-    "tst-7-5-lab-e2e": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-05-lab-7-e2e-b69926ee.mp4","durationSec":375.13,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-7-5-lab-e2e": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/07-e2e-playwright/07-05-lab-7-e2e-b69926ee.mp4","durationSec":375.13,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"96d6789998f48d21","etag":"88de5346db2697bdcd0e43e8f2f6e7aa","kichThuoc":56535805,"giay":380,"goc":1796439593780,"noiDung":"f9db73dea25ddba7"},
       "parts": [
         {"t":0,"den":104.28,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 7"},
         {"t":104.28,"den":180.55,"ten":"Chạy thật: lần thử đầu 2/8 · Mô phỏng: bốn chỗ mù của bộ yếu"},
@@ -5646,7 +5646,7 @@
         {"t":366.04,"vi":"Tiếp theo là Quiz Chương 7, rồi Chương 8: độ phủ, đột biến và test chập chờn."}
       ]
     },
-    "tst-8-1-do-phu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-01-do-phu-e7fb66a6.mp4","durationSec":480.76,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-8-1-do-phu": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-01-do-phu-e7fb66a6.mp4","durationSec":480.76,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"24db26c1f5c0ff6c","etag":"800c9f47a1b1a9067b0b661234866f1e","kichThuoc":69231593,"giay":486,"goc":1796440968477,"noiDung":"7e01306f4dabfe2f"},
       "parts": [
         {"t":0,"den":86.12,"ten":"Ôn nhanh · hôm nay · Bìa · độ phủ"},
         {"t":86.12,"den":178.86,"ten":"Đọc báo cáo · Mô phỏng + chạy thật: tệp vô hình"},
@@ -5731,7 +5731,7 @@
         {"t":471.97,"vi":"Bài sau, 8.2: đo đúng thứ độ phủ không đo được, test có nhận ra bug hay không."}
       ]
     },
-    "tst-8-2-mutation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-02-mutation-7c64aa8d.mp4","durationSec":456.61,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-8-2-mutation": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-02-mutation-7c64aa8d.mp4","durationSec":456.61,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"39fcaa1f4a80c39c","etag":"31880bfd5367fad7271263d7070b46a3","kichThuoc":77226992,"giay":462,"goc":1796440771646,"noiDung":"7555c4a026a48038"},
       "parts": [
         {"t":0,"den":83.61,"ten":"Ôn nhanh · hôm nay · Bìa · mutation testing"},
         {"t":83.61,"den":197.49,"ten":"Mô phỏng + chạy thật: Stryker làm hỏng mã giúp bạn"},
@@ -5818,7 +5818,7 @@
         {"t":444.15,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 8.2. Bài sau, 8.3: test chập chờn, tìm và sửa."}
       ]
     },
-    "tst-8-3-flaky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-03-flaky-801c24df.mp4","durationSec":487.08,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-8-3-flaky": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-03-flaky-801c24df.mp4","durationSec":487.08,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"2d294594f7a2a8ec","etag":"5285e547e297a611c9e0920290a6a10c","kichThuoc":72725655,"giay":492,"goc":1796440738666,"noiDung":"8d6b86735c0e1ca9"},
       "parts": [
         {"t":0,"den":81.71,"ten":"Ôn nhanh · hôm nay · Bìa · test chập chờn"},
         {"t":81.71,"den":159.29,"ten":"Nguyên nhân 1: đồng hồ thật"},
@@ -5904,7 +5904,7 @@
         {"t":475.16,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 8.3. Bài sau, 8.4: giữ bộ test chạy nhanh."}
       ]
     },
-    "tst-8-4-toc-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-04-toc-do-87cae441.mp4","durationSec":397.38,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-8-4-toc-do": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-04-toc-do-87cae441.mp4","durationSec":397.38,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0517a43595e64193","etag":"f05ee98027972f1f28fdbd47277a4f54","kichThuoc":59478477,"giay":403,"goc":1796440724542,"noiDung":"1f917188d17fe1ed"},
       "parts": [
         {"t":0,"den":97.71,"ten":"Ôn nhanh · hôm nay · Bìa · giữ bộ test nhanh"},
         {"t":97.71,"den":179.22,"ten":"Mô phỏng + chạy thật: song song che việc chờ"},
@@ -5980,7 +5980,7 @@
         {"t":387.7,"vi":"Tiếp theo là Lab 8: từ 100 phần trăm độ phủ và ba trên tám đột biến, tới tám trên tám ở mọi thứ tự."}
       ]
     },
-    "tst-8-5-lab-chat-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-05-lab-8-chat-luong-62b5bf5f.mp4","durationSec":367.72,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-8-5-lab-chat-luong": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/08-do-phu-chat-luong-flaky/08-05-lab-8-chat-luong-62b5bf5f.mp4","durationSec":367.72,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"3aa9f20066c9e980","etag":"36dec5be8a9fcdbaa37c2f252ce1951a","kichThuoc":54111630,"giay":373,"goc":1796441499371,"noiDung":"787b63636b5e111b"},
       "parts": [
         {"t":0,"den":94.61,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 8"},
         {"t":94.61,"den":184,"ten":"Tám con bug được cài · Chạy thật: lần thử đầu, xanh và 100%"},
@@ -6049,7 +6049,7 @@
         {"t":359.5,"vi":"Tiếp theo là Quiz Chương 8, rồi Chương 9: đưa bộ test này vào CI."}
       ]
     },
-    "tst-9-1-github-actions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-01-github-actions-34fb3943.mp4","durationSec":450.28,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-9-1-github-actions": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-01-github-actions-34fb3943.mp4","durationSec":450.28,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"0a25934bd9016bbe","etag":"f7fa1000aa1d2532e2b9534e98ba4072","kichThuoc":65052914,"giay":456,"goc":1796441840584,"noiDung":"113a2f4cc20ad6c1"},
       "parts": [
         {"t":0,"den":97.13,"ten":"Ôn nhanh · hôm nay · Bìa · GitHub Actions"},
         {"t":97.13,"den":206.48,"ten":"Mô phỏng + chạy thật: act chạy workflow trong Docker"},
@@ -6124,7 +6124,7 @@
         {"t":437.2,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 9.1. Bài sau, 9.2: báo cáo, annotation và artifact."}
       ]
     },
-    "tst-9-2-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-02-bao-cao-5b14fca2.mp4","durationSec":414.68,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-9-2-bao-cao": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-02-bao-cao-5b14fca2.mp4","durationSec":414.68,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"74c2f150f3380a1c","etag":"40de42a14a1121525e255bc395792316","kichThuoc":62971923,"giay":420,"goc":1796440807064,"noiDung":"dad47f9097dd3acf"},
       "parts": [
         {"t":0,"den":81.94,"ten":"Ôn nhanh · hôm nay · Bìa · báo cáo"},
         {"t":81.94,"den":190.42,"ten":"Mô phỏng + chạy thật: đọc lượt đỏ theo thứ tự"},
@@ -6202,7 +6202,7 @@
         {"t":402.27,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 9.2. Bài sau, 9.3: check bắt buộc và bảo vệ nhánh."}
       ]
     },
-    "tst-9-3-bat-buoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-03-bat-buoc-8d091436.mp4","durationSec":368.33,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-9-3-bat-buoc": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-03-bat-buoc-8d091436.mp4","durationSec":368.33,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"911ad7b464fcad06","etag":"f1eee3e24eceb374487e4fc5d6b5e5c2","kichThuoc":57978645,"giay":374,"goc":1796440945996,"noiDung":"d34742209c2026de"},
       "parts": [
         {"t":0,"den":84.01,"ten":"Ôn nhanh · hôm nay · Bìa · check bắt buộc"},
         {"t":84.01,"den":165.79,"ten":"Từ pull request tới nút Merge"},
@@ -6269,7 +6269,7 @@
         {"t":355.53,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 9.3. Bài sau, 9.4: ma trận và chia nhỏ test trong CI."}
       ]
     },
-    "tst-9-4-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-04-ma-tran-1f09a471.mp4","durationSec":390.15,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-9-4-ma-tran": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-04-ma-tran-1f09a471.mp4","durationSec":390.15,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"06254450949751c3","etag":"df814d63d421a69ba7ac5982b93eada5","kichThuoc":66426787,"giay":395,"goc":1796441796104,"noiDung":"8e111175bdeb31a5"},
       "parts": [
         {"t":0,"den":97.91,"ten":"Ôn nhanh · hôm nay · Bìa · matrix và shard"},
         {"t":97.91,"den":189.49,"ten":"Matrix các bản Node · EBADENGINE chỉ là cảnh báo"},
@@ -6337,7 +6337,7 @@
         {"t":378.45,"vi":"Học xong bài này, bạn mở Code Lab Testing ngay dưới video, bài 9.4. Tiếp theo là Lab 9: sửa một pipeline hỏng."}
       ]
     },
-    "tst-9-5-lab-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-05-lab-9-ci-89dfa005.mp4","durationSec":340.77,"nguonCau":"srt","nguonPhan":"canh",
+    "tst-9-5-lab-ci": {"lang":"vi","source":"r2","track":"VI","videoUrl":"https://media.cuongthai.com/videos/bai-giang/testing/09-test-trong-ci/09-05-lab-9-ci-89dfa005.mp4","durationSec":340.77,"nguonCau":"srt","nguonPhan":"canh","dauVan":{"srt":"28028cdfae780c41","etag":"8524c616b43d4bd6e44eea294655015f","kichThuoc":52235817,"giay":346,"goc":1796442071181,"noiDung":"fdf0d6bd7db48873"},
       "parts": [
         {"t":0,"den":90.86,"ten":"Ôn nhanh · hôm nay · Bìa · Lab 9"},
         {"t":90.86,"den":169.8,"ten":"Chạy thật: máy chấm, 0/8 rồi 2/8 · actionlint, rồi tám luật"},

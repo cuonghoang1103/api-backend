@@ -5,6 +5,8 @@ import { batBuoc, canCai, dungDuoc, hienO, useBoCongCu, useDaCai, useHdh } from 
 import { CHU_BCC, type NgonNgu } from './chu';
 import s from './boCongCu.module.css';
 
+const hoaDau = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
 /** Dải một dòng ở bài ĐẦU khoá: "Cần cài gì trước?" → bài Bộ công cụ. */
 export function DaiCongCu({ slug, locale, onMo }: { slug: string; locale: NgonNgu; onMo: () => void }) {
   const { data } = useBoCongCu(slug); const daCai = useDaCai(); const [h] = useHdh(); const c = CHU_BCC[locale];
@@ -38,7 +40,7 @@ export function CongCuTrongTaiLieu({ slug, locale, tim = '' }: { slug: string; l
             <li key={x.id}>
               <b>{x.ten}</b>
               <div><p>{x.lam[locale]}</p>
-                <p className={s.nho}>{[x.sanCo ? c.sanCo : !batBuoc(x, h) ? c.tuyChon : c.muc[x.muc], x.phienBanKhoa ? c.banKhoa(x.phienBanKhoa) : x.phienBan ? c.banMoi(x.phienBan) : ''].filter(Boolean).join(' · ')}{u && <> · <a href={u} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '0.75rem 0' }}>{x.loai === 'online' ? c.moWeb : c.tai} ({new URL(u).hostname.replace(/^www\./, '')})</a></>}</p>
+                <p className={s.nho}>{[hoaDau(x.sanCo ? c.sanCo : x.muc === 'ngay' && !batBuoc(x, h) ? c.tuyChon : c.muc[x.muc]), x.phienBanKhoa ? c.banKhoa(x.phienBanKhoa) : x.phienBan ? c.banMoi(x.phienBan) : ''].filter(Boolean).join(' · ')}{u && <>{' '}<a href={u} target="_blank" rel="noopener noreferrer" style={{ display: 'inline-block', padding: '0.75rem 0', marginLeft: '0.25rem' }}>{x.loai === 'online' ? c.moWeb : c.tai} ({new URL(u).hostname.replace(/^www\./, '')})</a></>}</p>
               </div>
             </li>
           );

@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Đọc code cũ — hai gói lab `legacy-express`, `legacy-spring-api` bấm tải là 404 (GOITAI2312)
+- **Triệu chứng:** link tải ở bài 3.1, 4.x, 7.2 và 9.1 trả 404. Phát hiện lúc rà mọi gói tải về trên R2.
+- **Nguyên nhân:** tháng 11 soạn bài xong nhưng chưa đẩy gói; việc chỉ ghi trong `_KE-HOACH.md`, không có bước nào thử link.
+- **Cách sửa:** đóng gói từ nguồn, chạy thử (Node 14 lên cổng, Spring 8/8 test), tải lên R2. Cùng lượt: `legacy-thu-vien-v2.zip` và Lab 9 PostgreSQL `labs/v2/` chỉ mở cổng ở 127.0.0.1. `scripts/upload-academy-file.mjs` nay từ chối ghi đè khoá đã có.
+- **Ảnh hưởng:** ai học Chương 3, 4, 7, 9 của khoá này từ 24/11.
+- **Bài học:** bài có link tải thì thử link đó trên web thật trước khi báo xong.
+
 ### 23/12/2026 — Khoá học, bài 🧰, Code Lab — lệnh CSDL mở cổng ra cả mạng với mật khẩu in sẵn (CONGCSDL2312)
 - **Triệu chứng:** người soát nêu: `-p 1433:1433`, `-p 5432:5432`… cho người cùng Wi-Fi đăng nhập bằng mật khẩu ghi trong bài. Có ở hơn 60 tệp nội dung. Bài 0.2 và Code Lab DBI202 còn dựng hai máy chủ khác tên, khác cổng, khác mật khẩu.
 - **Nguyên nhân:** Docker mặc định gắn cổng vào mọi giao diện mạng; bài Docker 8 dạy đúng điều đó nhưng lệnh cài ở các khoá khác chép từ mẫu phổ biến trên mạng.

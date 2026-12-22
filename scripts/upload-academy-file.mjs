@@ -10,16 +10,20 @@
  * Put a version (v1, v2…) in the key: Cloudflare keeps serving the OLD bytes
  * of an overwritten key, so a new edition of the file needs a NEW key
  * (feedback_bay_cdn_va_cache). Same idea as upload-academy-slides.mjs.
- * Idempotent: an object that already exists with the same size is skipped.
+ * Không bao giờ ghi đè: khoá đã có mà nội dung khác ⇒ dừng, đặt tên mới. Trùng nội dung (MD5) ⇒ bỏ qua.
+ * Gói của khoá ngoài Academy: thêm --goc files/courses (mặc định files/academy).
  */
 import { S3Client, PutObjectCommand, HeadObjectCommand } from '@aws-sdk/client-s3';
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 
 const args = process.argv.slice(2);
 const val = (f) => { const i = args.indexOf(f); return i >= 0 ? args[i + 1] : undefined; };
 const FILE = val('--file');
 const KEY = val('--key');
+const GOC = val('--goc') ?? 'files/academy';
+if (!/^files\/(academy|courses)$/.test(GOC)) { console.error('✗ --goc chỉ nhận files/academy hoặc files/courses'); process.exit(1); }
 if (!FILE || !KEY) {
   console.error('cần --file <đường dẫn file> --key <MÃ/vN/tên-file>');
   process.exit(1);
@@ -45,13 +49,14 @@ const s3 = new S3Client({
   endpoint: process.env.R2_ENDPOINT_URL,
   credentials: { accessKeyId: process.env.R2_ACCESS_KEY_ID, secretAccessKey: process.env.R2_SECRET_ACCESS_KEY },
 });
-const key = `files/academy/${KEY}`;
+const key = `${GOC}/${KEY}`;
 const body = fs.readFileSync(FILE);
 let exists = false;
 try {
   const h = await s3.send(new HeadObjectCommand({ Bucket: process.env.R2_BUCKET_NAME, Key: key }));
-  exists = h.ContentLength === body.length;
-} catch { /* not found → upload */ }
+  exists = h.ETag?.replace(/"/g, '') === createHash('md5').update(body).digest('hex');
+  if (!exists) { console.error(`✗ ${key} đã có với nội dung khác — đặt tên mới, không ghi đè.`); process.exit(1); }
+} catch (e) { if (e?.$metadata?.httpStatusCode !== 404) throw e; /* chưa có → tải lên */ }
 if (!exists) {
   await s3.send(new PutObjectCommand({
     Bucket: process.env.R2_BUCKET_NAME, Key: key, Body: body, ContentType: type,

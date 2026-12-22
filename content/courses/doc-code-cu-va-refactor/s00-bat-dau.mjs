@@ -269,7 +269,7 @@ ${tl('https://en.wikipedia.org/wiki/Ariane_flight_V88', '📜', 'Wikipedia — A
 const O_TAI = out(`
 $ mkdir -p ~/lgc && cd ~/lgc
 $ curl -sLO ${ZIP_LAB}
-$ unzip -q legacy-thu-vien-v1.zip && cd legacy-thu-vien
+$ unzip -q legacy-thu-vien-v2.zip && cd legacy-thu-vien
 $ git log --oneline | wc -l
       13
 $ git log --format='%h %ad %an  %s' --date=short | tail -3
@@ -329,8 +329,8 @@ $ docker compose up -d --build
  Container lgc-thuvien-web-1 Started
 $ docker compose ps --format 'table {{.Service}}\\t{{.Status}}\\t{{.Ports}}'
 SERVICE   STATUS                    PORTS
-db        Up 14 seconds (healthy)   0.0.0.0:18306->3306/tcp, [::]:18306->3306/tcp
-web       Up 4 seconds              0.0.0.0:18080->8080/tcp, [::]:18080->8080/tcp
+db        Up 14 seconds (healthy)   127.0.0.1:18306->3306/tcp
+web       Up 4 seconds              127.0.0.1:18080->8080/tcp
 $ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\\n" localhost:18080/thuvien/books
 302 http://localhost:18080/thuvien/login
 $ curl -s -c cj -o /dev/null -w "%{http_code} %{redirect_url}\\n" -d "username=admin&password=admin123" localhost:18080/thuvien/login
@@ -416,8 +416,8 @@ ${O_CAY}
 
 <h3>${en ? 'Step 2a — The fast path: Docker Compose (recommended)' : 'Bước 2a — Đường nhanh: Docker Compose (khuyên dùng)'}</h3>
 <p>${en
-  ? 'If Docker Desktop (Mac/Windows) or Docker Engine (Linux) is installed, one command builds the WAR with JDK 8 and starts MySQL 8.0 plus Tomcat 9. Host ports 18306 and 18080 were chosen so they do not collide with a MySQL or Tomcat you may already run on 3306/8080.'
-  : 'Đã cài Docker Desktop (Mac/Windows) hoặc Docker Engine (Linux) thì một lệnh là dựng WAR bằng JDK 8 và chạy MySQL 8.0 cùng Tomcat 9. Cổng máy 18306 và 18080 được chọn để không đụng MySQL hay Tomcat bạn có thể đang chạy ở 3306/8080.'}</p>
+  ? 'If Docker Desktop (Mac/Windows) or Docker Engine (Linux) is installed, one command builds the WAR with JDK 8 and starts MySQL 8.0 plus Tomcat 9. Host ports 18306 and 18080 were chosen so they do not collide with a MySQL or Tomcat you may already run on 3306/8080. The compose file puts <code>127.0.0.1:</code> in front of both ports, so only your own machine can reach them: the app has security holes on purpose and its passwords are printed in this course.'
+  : 'Đã cài Docker Desktop (Mac/Windows) hoặc Docker Engine (Linux) thì một lệnh là dựng WAR bằng JDK 8 và chạy MySQL 8.0 cùng Tomcat 9. Cổng máy 18306 và 18080 được chọn để không đụng MySQL hay Tomcat bạn có thể đang chạy ở 3306/8080. Tệp compose đặt <code>127.0.0.1:</code> trước cả hai cổng nên chỉ chính máy bạn vào được: ứng dụng này cố ý có lỗ hổng và mật khẩu của nó in ngay trong khoá.'}</p>
 ${O_COMPOSE}
 ${C_DOCKERFILE}
 <p>${en
@@ -482,12 +482,12 @@ ${thuatNgu(en, [
 <ul>
 <li>${en ? 'The lab is one repo: Java 8 Servlet/JSP + MySQL dump + 13 commits of history.' : 'Lab là một repo: Java 8 Servlet/JSP + dump MySQL + 13 commit lịch sử.'}</li>
 <li>${en ? 'Look before you run: the README is wrong by omission; the facts are scattered in pom, properties and dump.' : 'Nhìn trước khi chạy: README sai vì thiếu; thông tin nằm rải trong pom, properties và dump.'}</li>
-<li>${en ? 'Fast path: <code>docker compose up -d --build</code> → localhost:18080/thuvien. On shared Wi-Fi, first change <code>"18306:3306"</code> to <code>"127.0.0.1:18306:3306"</code> in <code>docker-compose.yml</code>: the old project publishes MySQL to the whole network with the password 123456.' : 'Đường nhanh: <code>docker compose up -d --build</code> → localhost:18080/thuvien. Đang dùng Wi-Fi chung thì đổi trước <code>"18306:3306"</code> thành <code>"127.0.0.1:18306:3306"</code> trong <code>docker-compose.yml</code>: dự án cũ mở MySQL ra cả mạng với mật khẩu 123456.'}</li>
+<li>${en ? 'Fast path: <code>docker compose up -d --build</code> → localhost:18080/thuvien.' : 'Đường nhanh: <code>docker compose up -d --build</code> → localhost:18080/thuvien.'}</li>
 <li>${en ? 'Company path: JDK 8 (Zulu/Corretto on Apple silicon) + Tomcat 9 + MySQL 8.0, <code>DB_URL</code> to point at your database.' : 'Đường công ty: JDK 8 (Zulu/Corretto trên chip Apple) + Tomcat 9 + MySQL 8.0, <code>DB_URL</code> trỏ tới CSDL của bạn.'}</li>
 <li>${en ? 'Write bugs down instead of fixing them on day one — the garbled menu is known issue #1.' : 'Ghi bug lại thay vì sửa ngay ngày đầu — menu lỗi font là lỗi đã biết #1.'}</li>
 </ul>
 
-${tl(ZIP_LAB, '📦', 'legacy-thu-vien-v1.zip', en ? 'The lab repository with its git history' : 'Repo lab kèm lịch sử git')}
+${tl(ZIP_LAB, '📦', 'legacy-thu-vien-v2.zip', en ? 'The lab repository with its git history' : 'Repo lab kèm lịch sử git')}
 ${tl('https://tomcat.apache.org/migration-10.html', '🐱', 'Apache Tomcat — Migration guide to 10.x', en ? 'Why the javax → jakarta change matters (lesson 1.1)' : 'Vì sao đổi javax → jakarta quan trọng (bài 1.1)')}
 ${tl('https://sdkman.io/', '🧰', 'SDKMAN!', en ? 'Several JDKs side by side on Mac/Linux' : 'Nhiều JDK song song trên Mac/Linux')}
 ${lk('/courses/docker', '🐳', en ? 'Docker course' : 'Khoá Docker', en ? 'If docker compose is new to you, Chapter 1 there first' : 'Chưa quen docker compose thì học Chương 1 ở đó trước')}

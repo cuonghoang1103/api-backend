@@ -2,7 +2,7 @@
 """Lab 9 — đóng gói TẤT ĐỊNH starter/ và solution/ thành lab9-starter.zip, lab9-solution.zip.
 Cùng nội dung ⇒ cùng bytes (tên tệp sắp xếp, mốc giờ cố định, quyền cố định). Bỏ node_modules, .env, *.log.
 Chạy:  python3 content/courses/postgresql/lab/app9/dong-goi.py <thư-mục-ra>
-Rồi upload:  node --env-file=.env scripts/upload-academy-file.mjs --file <thư-mục-ra>/lab9-starter.zip --key PG/labs/v1/lab9-starter.zip
+Rồi upload:  node --env-file=.env scripts/upload-academy-file.mjs --file <thư-mục-ra>/lab9-starter.zip --key PG/labs/v2/lab9-starter.zip   (khoá mới mỗi lần đổi nội dung, không ghi đè)
 """
 import os, sys, zipfile, hashlib
 

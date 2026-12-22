@@ -3,8 +3,10 @@ import { lamDeck, js, sh, two, box, cards } from './_auth-chung.mjs';
 import { CODE, OUT } from '../../content/courses/authentication/s09/_ma.mjs';
 const clip = (s, n = 62) => s.split('\n').map((l) => (l.length > n ? l.slice(0, n) + '…' : l)).join('\n');
 const P = CODE.policy.split('\n');
-const ABAC = clip(P.find((l) => l.includes('3. ABAC:')).trim().replace(/\s+\/\/.*$/, ''), 64);
-const REBAC = clip(P.find((l) => l.includes('4. ReBAC:')).trim().replace(/\s+\/\/.*$/, ''), 64);
+// Bẻ dòng thay vì cắt bằng …: điều kiện nằm ở cuối dòng chính là nội dung của slide.
+const be = (l) => l.trim().replace(/\s+\/\/.*$/, '').replace(/ && /g, '\n    && ').replace(') return true;', ')\n  return true;');
+const ABAC = be(P.find((l) => l.includes('3. ABAC:')));
+const REBAC = be(P.find((l) => l.includes('4. ReBAC:')));
 const AR_LINES = clip(OUT['91-authz-matrix'].split('\n').filter((l) => l.includes('ABAC') || l.includes('ReBAC')).join('\n'), 62);
 export const deck = { key: 'auth-09-3', code: 'AUTH 9.3', title: 'Attributes and relationships: authorization RBAC cannot express', sub: 'Own your booking (ABAC); head of the room\'s dept (ReBAC)' };
 export const slides = lamDeck({ chuong: 'Chapter 9 — Authorization models', bai: '9.3' }, [

@@ -6,7 +6,7 @@ const LOAD = clip(CODE.secrets.split('\n').filter((l) => !l.startsWith('//')).jo
 const OUTC = clip(OUT['111-secrets'].split('\n').slice(2, 9).join('\n'), 62);
 export const deck = { key: 'auth-11-1', code: 'AUTH 11.1', title: 'Secrets: to the process, never the repo', sub: 'Fail fast on a missing one; log [set], never the value' };
 export const slides = lamDeck({ chuong: 'Chapter 11 — Running it', bai: '11.1' }, [
-  { cover: true, t: 'Secrets: getting them to the process<br>without touching the repo', sub: 'Chapter 11 · Lesson 11.1 — the environment, fail-fast, and why a committed secret is forever' },
+  { cover: true, voiCao: true, t: 'Secrets: getting them to the process<br>without touching the repo', sub: 'Chapter 11 · Lesson 11.1 — the environment, fail-fast, and why a committed secret is forever' },
   { t: 'What you will take away', to: true, giua: true, body: `<ul>
     <li><b>Chapter 11</b> runs the service: secrets, rotation, rate limits, audit, monitoring</li>
     <li>Secrets reach the process from the ENVIRONMENT, never the repo</li>

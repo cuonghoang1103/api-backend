@@ -12,7 +12,7 @@ const L = CODE.layer.split('\n');
 const REQ = L.slice(L.findIndex((l) => l.includes('async function requestPasswordReset')), L.findIndex((l) => l.includes('return { issueToken'))).join('\n').replace(/ *\/\/.*$/gm, '').replace(/^\s*\n/gm, '').trim();
 
 export const slides = lamDeck({ chuong: 'Chapter 6 — The account lifecycle', bai: '6.4' }, [
-  { cover: true, t: 'Account enumeration, and the leak<br>no wording change can close', sub: 'Chapter 6 · Lesson 6.4 — the course’s deliberate hole #2, measured and closed' },
+  { cover: true, voiCao: true, t: 'Account enumeration, and the leak<br>no wording change can close', sub: 'Chapter 6 · Lesson 6.4 — the course’s deliberate hole #2, measured and closed' },
   { t: 'What you will take away from this lesson', to: true, giua: true, body: `<ul>
     <li>Enumeration is learning which emails have an account — a list you never meant to publish</li>
     <li>Four leak channels: message, status, <b>time</b>, side effect</li>

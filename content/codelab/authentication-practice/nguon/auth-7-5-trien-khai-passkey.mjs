@@ -23,16 +23,18 @@ const S1 = cs({
 });
 
 function counterOk(stored, presented) {
-  // The signature counter must strictly increase; a value that does not is a cloned authenticator.
+  // 0 and 0: this authenticator has no counter (most synced passkeys), so there is nothing to compare.
+  if (stored === 0 && presented === 0) return true;
+  // Otherwise it must strictly increase; a value that does not is a sign of a copied credential.
   return presented > stored;
 }
 const S2 = jsBai({
   ten: '7.5-2 — Write counterOk(stored, presented): clone detection', kho: 'EASY', phut: 8,
-  en: `<p>Each authenticator bumps a signature counter per use. The server stores the last value and expects the next to be strictly higher. Return <code>true</code> if the presented counter is acceptable (greater than the stored one), <code>false</code> if it stayed the same or went backwards — a sign of a cloned credential.</p>`,
-  vi: `<p>Mỗi bộ xác thực tăng một bộ đếm chữ ký mỗi lần dùng. Máy chủ lưu giá trị cuối và mong cái kế cao hơn hẳn. Trả <code>true</code> nếu counter nhập được chấp nhận (lớn hơn cái đã lưu), <code>false</code> nếu nó giữ nguyên hoặc đi lùi — dấu hiệu một credential bị sao chép.</p>`,
-  goiY: [['Strictly greater, not greater-or-equal.', 'Lớn hơn hẳn, không phải lớn-hơn-hoặc-bằng.'], ['Equal means no increment happened — suspicious.', 'Bằng nghĩa là không có tăng — đáng ngờ.']],
-  loi: [['Using >= instead of >.', 'Dùng >= thay vì >.'], ['Accepting a backwards counter.', 'Nhận một counter đi lùi.']],
-  gt: ['A counter that does not strictly increase means two copies of the credential are in use — the WebAuthn clone-detection signal (7.5).', 'Một counter không tăng hẳn nghĩa là hai bản của credential đang dùng — tín hiệu phát hiện sao chép của WebAuthn (7.5).'],
+  en: `<p>Some authenticators raise a signature counter with each use. The server stores the last value and expects the next to be strictly higher. Return <code>true</code> if the presented counter is greater than the stored one, <code>false</code> if it stayed the same or went backwards: a sign of a copied credential.</p><p><b>One exception:</b> if both numbers are <code>0</code>, return <code>true</code>. The authenticator has no counter, as with most passkeys synced through iCloud or Google.</p>`,
+  vi: `<p>Một số bộ xác thực tăng một bộ đếm chữ ký sau mỗi lần dùng. Máy chủ lưu giá trị cuối và mong số kế tiếp cao hơn hẳn. Trả <code>true</code> nếu số mới lớn hơn số đã lưu, <code>false</code> nếu nó giữ nguyên hoặc đi lùi: dấu hiệu credential bị sao chép.</p><p><b>Một ngoại lệ:</b> nếu cả hai số đều là <code>0</code> thì trả <code>true</code>. Bộ xác thực đó không có bộ đếm, như đa số passkey đồng bộ qua iCloud hay Google.</p>`,
+  goiY: [['Strictly greater, not greater-or-equal.', 'Lớn hơn hẳn, không phải lớn-hơn-hoặc-bằng.'], ['Equal means no increment happened, which is suspicious, unless both are 0.', 'Bằng nghĩa là không tăng, đáng ngờ, trừ khi cả hai đều là 0.']],
+  loi: [['Using >= instead of >.', 'Dùng >= thay vì >.'], ['Accepting a backwards counter.', 'Nhận một counter đi lùi.'], ['Rejecting 0 and 0, which locks out everyone with a synced passkey.', 'Từ chối 0 và 0, tức là chặn mọi người dùng passkey đồng bộ.'], ['Skipping whenever the new number is 0: 7 then 0 is still suspicious.', 'Bỏ qua mỗi khi số mới là 0: 7 rồi tới 0 vẫn đáng ngờ.']],
+  gt: ['WebAuthn compares only when at least one number is not 0. Then a counter that does not strictly increase is a sign, not proof, that two copies of the credential are in use (7.5).', 'WebAuthn chỉ so khi ít nhất một số khác 0. Khi đó, bộ đếm không tăng hẳn là dấu hiệu, chưa phải bằng chứng, rằng có hai bản của credential đang được dùng (7.5).'],
   kn: ['authentication'], tns: [tn('clone detection', 'phát hiện sao chép')],
   dau: `/** ⇒ true if the presented counter is acceptable */
 function counterOk(stored, presented) {
@@ -43,6 +45,9 @@ function counterOk(stored, presented) {
   giai: '// Reference solution\n' + nguon(counterOk),
   cases: [
     { goi: goi('counterOk', 4, 5), moTa: ['increased ⇒ ok', 'tăng ⇒ ok'] },
+    { goi: goi('counterOk', 0, 0), moTa: ['no counter (synced passkey) ⇒ ok', 'không có bộ đếm (passkey đồng bộ) ⇒ ok'] },
+    { goi: goi('counterOk', 0, 1), an: true, moTa: ['first real count ⇒ ok', 'lần đếm thật đầu tiên ⇒ ok'] },
+    { goi: goi('counterOk', 7, 0), an: true, moTa: ['counted before, now 0 ⇒ suspicious', 'trước có đếm, giờ là 0 ⇒ đáng ngờ'] },
     { goi: goi('counterOk', 5, 5), an: true, moTa: ['unchanged ⇒ clone', 'không đổi ⇒ bản sao'] },
     { goi: goi('counterOk', 9, 3), an: true, moTa: ['backwards ⇒ clone', 'đi lùi ⇒ bản sao'] },
   ],
@@ -73,7 +78,7 @@ const S4 = cs({
     { o: { x: 'public key' }, a: { q: 'verifies the signature' } },
     { o: { x: 'counter' }, a: { q: 'clone detection' } },
     { o: { x: 'transports' }, a: { q: 'a UI hint' } },
-  ], ['The id finds the row, the public key checks the signature, the counter catches clones, transports hint how to reach the authenticator — the private key is never stored (7.5).', 'id tìm dòng, khoá công khai kiểm chữ ký, counter bắt bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).'])],
+  ], ['The id finds the row, the public key checks the signature, the counter hints at copies, transports hint how to reach the authenticator — the private key is never stored (7.5).', 'id tìm dòng, khoá công khai kiểm chữ ký, bộ đếm báo dấu hiệu có bản sao, transports gợi ý cách với tới bộ xác thực — khoá riêng không bao giờ lưu (7.5).'])],
   goiY: [['Only the public key verifies; the private key is never stored.', 'Chỉ khoá công khai xác minh; khoá riêng không bao giờ lưu.'], ['The id is the lookup key; transports are only a hint.', 'id là khoá tra; transports chỉ là một gợi ý.']],
   loi: [['Thinking the counter logs the user in.', 'Tưởng counter đăng nhập người dùng.'], ['Thinking transports are security-critical.', 'Tưởng transports là trọng yếu bảo mật.']],
   kn: ['authentication'],

@@ -20,9 +20,6 @@ Tệp `giang/<bài>.mjs` có nhiều mục hơn số slide trong `scripts/slides
 
 Đã gỡ 90 thẻ ảnh ở 66 bài. Danh sách theo bài, vị trí và ý cần vẽ (VI, EN): `docs/hinh-can-ve-2312.json`.
 
-## 3. Lỗi trong chính ảnh slide (chưa sửa)
+## 3. Lỗi trong chính ảnh slide
 
-- Khối mã trống: Authentication 7.5 slide 3, 9.5 slide 3.
-- Hình ổ khoá đè lên tiêu đề bìa: Authentication 6.2, 6.4, 11.1, Lab 10.
-
-Muốn sửa phải dựng lại bộ, đẩy lên đường mới `AUTH/v2` và khai trong `VER` của `content/courses/authentication/_slides.mjs`, rồi chạy `npm run slide:ke-khai`.
+Khối mã trống và bìa bị che chữ của Authentication đã dựng lại ở `AUTH/v2`. Bìa cùng lỗi ở các khoá khác: `docs/bia-de-chu-2312.md`.

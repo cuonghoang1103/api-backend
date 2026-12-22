@@ -15,10 +15,12 @@
 export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/AUTH';
 
 /** Deck nào đã phải dựng lại thì ghi phiên bản ở đây, vd { 'auth-01-1': 'v2' }. */
-const VER = { 'auth-06-1': 'v2' };   // 04/11/2026: thêm slide chuẩn hoá email + đua check-then-insert ⇒ dựng lại, đẩy v2 (v1 giữ bytes cũ)
+const VER = { 'auth-06-1': 'v2', 'auth-06-2': 'v2', 'auth-06-4': 'v2', 'auth-07-5': 'v2', 'auth-08-1': 'v2', 'auth-09-3': 'v2', 'auth-09-5': 'v2', 'auth-11-1': 'v2', 'auth-lab-8': 'v2', 'auth-lab-10': 'v2' };
+// 23/12/2026 (9 deck sau): khối mã trống, bìa bị che chữ, fragment/Referer (8.1), bộ đếm passkey (7.5) — chỉ dựng lại trang sai, trang khác giữ nguyên bytes v1
+// auth-06-1, 04/11/2026: thêm slide chuẩn hoá email + đua check-then-insert ⇒ dựng lại, đẩy v2 (v1 giữ bytes cũ)
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.toUpperCase().replace(/^AUTH-0?(\d+)-(\d+)$/, 'AUTH $1.$2').replace(/^AUTH-LAB-(\d+)$/, 'AUTH Lab $1');
 

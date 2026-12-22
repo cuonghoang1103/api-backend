@@ -42,6 +42,8 @@ if (process.argv.includes('--nap')) {
 }
 
 const chuTrong = (h) => h.replace(/<(style|script)[\s\S]*?<\/\1>/g, '').replace(/<(li|div|p|h\d|br)[^>]*>/g, '\n').replace(/<[^>]+>/g, '').replace(/&[a-z#0-9]+;/gi, ' ');
+/** Khung mã chỉ còn dấu câu ⇒ bộ cắt mã của deck tìm nhầm dòng (Authentication 7.5 và 9.5, 23/12/2026). */
+export const khoiMaTrong = (h) => !chuTrong(h).replace(/[\s….;:,(){}[\]]/g, '');
 const tu = (s) => new Set(s.toLowerCase().replace(/&[a-z#0-9]+;/g, ' ').match(/[a-z0-9_]{2,}/g) ?? []);
 /** Tiêu đề từng slide (nguồn dựng) so với tiêu đề từng mục giảng. Bìa bỏ qua; một mục diễn đạt khác thì cho qua. */
 export function giangLech(slide, giang) {
@@ -65,6 +67,7 @@ if (process.argv.includes('--tieu-de')) {
       const m = giang.length ? await import(pathToFileURL(path.join(GOC, 'scripts/slides-src', f)).href).catch(() => null) : null;
       if (!m?.slides) continue;
       so++;
+      m.slides.forEach((s, i) => { for (const x of (s.body ?? '').matchAll(/<pre\b[^>]*>([\s\S]*?)<\/pre>/g)) if (khoiMaTrong(x[1])) ra.push(`${kh}/slides-src/${f}: khối mã ở trang ${i + 1} trống`); });
       const slide = m.slides.map((s) => (s.t ? chuTrong(String(s.t)) : chuTrong(s.body ?? '').split('\n').map((x) => x.trim()).filter(Boolean)[1] ?? ''));
       const l = giangLech(slide, giang);
       if (l) ra.push(`${kh}/giang/${f}: ${l}`);
@@ -99,10 +102,15 @@ test('phép so tiêu đề bắt mục giảng đứng sai hình', () => {
   assert.match(giangLech(S, S.slice(0, 3)), /4 trang, giảng 3 mục/);
 });
 
+test('phép kiểm khối mã trống', () => {
+  assert.equal(khoiMaTrong('<span class="ln"> </span><span class="ln">  …</span><span class="ln">);</span>'), true);
+  assert.equal(khoiMaTrong('<span class="ln">404</span>'), false);
+});
+
 test('mỗi mục giảng nói đúng slide phía trên', { timeout: 120_000 }, () => {
   const r = spawnSync(process.execPath, [fileURLToPath(import.meta.url), '--tieu-de'], { cwd: GOC, env: { ...process.env, NODE_TEST_CONTEXT: '' }, maxBuffer: 64e6 });
   assert.equal(r.status, 0, String(r.stderr).slice(-600));
   const { so, ra } = JSON.parse(String(r.stdout).split('@@').pop());
   assert.ok(so > 900, `chỉ so được ${so} bộ, phép kiểm đang bỏ sót`);
-  assert.deepEqual(ra, [], 'Sửa tiêu đề và lời trong giang/<bộ>.mjs cho khớp scripts/slides-src/<bộ>.mjs');
+  assert.deepEqual(ra, [], 'Sửa giang/<bộ>.mjs cho khớp scripts/slides-src/<bộ>.mjs, hoặc sửa bộ slide nếu khối mã trống');
 });

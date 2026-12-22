@@ -35,7 +35,7 @@ export const slides = lamDeck({ chuong: 'Chapter 8 — OAuth 2.1 and OpenID Conn
     ], 2) + box('Keep them straight', 'every OAuth flow reads clearly once you can name which component is the owner, the client, the server and the resource server.', 'lam') },
   { t: 'Discovery: one document', body: sh(body('81-oidc-flow').split('\n').slice(0, 4).join('\n'), { title: 'node demo8/oidc-flow.mjs', sm: true }) +
       box('Read once, learn everything', 'a client reads /.well-known/openid-configuration for every endpoint and algorithm. LabFlow ID advertises code_challenge_methods ["S256"] — PKCE required, no "plain".', 'xanh') + box('No hardcoded endpoints', 'the client never guesses URLs; it reads them from this one document, so the provider can move an endpoint without breaking clients.', 'lam') },
-  { t: 'Trap: "implicit is simpler for a SPA"', giua: true, body: box('The implicit flow returned tokens in the URL fragment', 'where they landed in browser history, server logs and the Referer header.', 'do2') +
+  { t: 'Trap: "implicit is simpler for a SPA"', giua: true, body: box('The implicit flow returned the token in the URL fragment', 'it stays in browser history and copied links, any script on the page can read it, and an open redirect carries it to another site.', 'do2') +
       box('OAuth 2.1 removes it entirely', 'every client — single-page apps included — uses the authorization code flow with PKCE (8.2).', 'xanh') +
       box('If a tutorial says "use implicit"', 'it is describing a web that no longer exists.', 'lam') },
   { t: 'Summary', to: true, giua: true, body: `<ul>

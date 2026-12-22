@@ -1,0 +1,836 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-on-n1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-on-n1"
+  },
+  "exercises": [
+    {
+      "title": "Measured, now explain it",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "vDSO",
+        "pids.max",
+        "process virtualization",
+        "huge pages",
+        "pre-copy"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Each question starts from an observation like the ones in the exercises of the lesson.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi câu bắt đầu từ một quan sát giống trong các bài tập của bài học.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "For question 2 count everybody who lives in the group.|||Câu 2: đếm tất cả những ai đang ở trong nhóm.",
+        "Which crossing is avoided?|||Tránh được lần băng qua ranh giới nào?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Measured, now explain it\n\nAnswer in the answer panel (no code needed).\n\n1. clock_gettime through the C library takes 78 ns, the same call forced through syscall() 392 ns. Why is the first one faster?clock_gettime qua thư viện C mất 78 ns, còn ép đi qua syscall() mất 392 ns. Vì sao cách đầu nhanh hơn?\n2. A cgroup has pids.max = 10. A program is moved into it as the only process and calls fork() twenty times; the children stay alive. How many calls succeed?Một cgroup có pids.max = 10. Một chương trình được đưa vào làm tiến trình duy nhất rồi gọi fork() hai mươi lần; các con đều còn sống. Bao nhiêu lần gọi thành công?\n3. Wine runs a Windows program on Linux. How many Windows kernels are running?Wine chạy một chương trình Windows trên Linux. Có bao nhiêu kernel Windows đang chạy?\n4. The host backs the memory of a guest with pages of 2 MiB instead of 4 KiB. What gets better?Máy chủ cấp bộ nhớ cho guest bằng trang 2 MiB thay vì 4 KiB. Cái gì tốt lên?\n5. The live migration of a busy database does not come to an end: it writes 1,100 MiB/s and the link carries 1,000 MiB/s. What helps?Di trú trực tiếp một cơ sở dữ liệu đang bận mãi không xong: nó ghi 1.100 MiB/s mà đường truyền chỉ gửi 1.000 MiB/s. Cách nào giúp được?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Measured, now explain it — answer key\n\n1. clock_gettime through the C library takes 78 ns, the same call forced through syscall() 392 ns. Why is the first one faster?clock_gettime qua thư viện C mất 78 ns, còn ép đi qua syscall() mất 392 ns. Vì sao cách đầu nhanh hơn?\n   Answer: c) It reads a page that the kernel maps into the processNó đọc một trang mà kernel ánh xạ sẵn vào tiến trình\n   This page is the vDSO: no trap, no change of mode. virtio follows the same idea for a guest: leave the expensive crossing out of the common case.VI: Trang đó là vDSO: không trap, không đổi chế độ. virtio cũng theo ý đó cho guest: để trường hợp thường gặp khỏi phải băng qua ranh giới đắt đỏ.\n\n2. A cgroup has pids.max = 10. A program is moved into it as the only process and calls fork() twenty times; the children stay alive. How many calls succeed?Một cgroup có pids.max = 10. Một chương trình được đưa vào làm tiến trình duy nhất rồi gọi fork() hai mươi lần; các con đều còn sống. Bao nhiêu lần gọi thành công?\n   Answer: b) 9\n   The program itself is one of the ten. The other eleven calls fail with \"Resource temporarily unavailable\", and the rest of the machine does not notice the fork bomb.VI: Bản thân chương trình đã là một trong mười. Mười một lần gọi còn lại báo \"Resource temporarily unavailable\", và phần còn lại của máy không hề hấn gì.\n\n3. Wine runs a Windows program on Linux. How many Windows kernels are running?Wine chạy một chương trình Windows trên Linux. Có bao nhiêu kernel Windows đang chạy?\n   Answer: b) None: Wine translates the calls of the programKhông có: Wine dịch các lời gọi của chương trình\n   This is process virtualization: Windows calls become Linux calls for one program. WSL 2 is the opposite case and really runs a Linux kernel in a light VM.VI: Đây là ảo hoá mức tiến trình: lời gọi Windows thành lời gọi Linux cho một chương trình. WSL 2 là trường hợp ngược lại và chạy kernel Linux thật trong một máy ảo nhẹ.\n\n4. The host backs the memory of a guest with pages of 2 MiB instead of 4 KiB. What gets better?Máy chủ cấp bộ nhớ cho guest bằng trang 2 MiB thay vì 4 KiB. Cái gì tốt lên?\n   Answer: d) A TLB miss reads fewer page-table entriesTrượt TLB thì đọc ít mục bảng trang hơn\n   The walk through the host tables loses one level, and this walk is repeated for each level of the guest: 4 + 4 levels need 24 reads, 4 + 3 only 19.VI: Đường đi qua bảng của máy chủ bớt một tầng, mà đường này lặp lại cho mỗi tầng của guest: 4 + 4 tầng cần 24 lần đọc, 4 + 3 chỉ cần 19.\n\n5. The live migration of a busy database does not come to an end: it writes 1,100 MiB/s and the link carries 1,000 MiB/s. What helps?Di trú trực tiếp một cơ sở dữ liệu đang bận mãi không xong: nó ghi 1.100 MiB/s mà đường truyền chỉ gửi 1.000 MiB/s. Cách nào giúp được?\n   Answer: a) Migrate at night, when it writes much lessDi trú ban đêm, lúc nó ghi ít hơn nhiều\n   While one round is being sent, at least as much is written again, so the rest never shrinks, however many rounds you allow. The ratio of writing to sending decides; it should be a half or less.VI: Trong lúc gửi một vòng, lượng bị ghi lại ít nhất cũng bằng chừng đó, nên phần còn lại không bao giờ nhỏ đi, cho phép bao nhiêu vòng cũng vậy. Tỉ lệ giữa tốc độ ghi và tốc độ gửi mới quyết định; nên là một nửa hoặc ít hơn.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> It reads a page that the kernel maps into the process<br><i style=\"opacity:.75\">Nó đọc một trang mà kernel ánh xạ sẵn vào tiến trình</i></p><p>This page is the vDSO: no trap, no change of mode. virtio follows the same idea for a guest: leave the expensive crossing out of the common case.</p><p><i>VI: Trang đó là vDSO: không trap, không đổi chế độ. virtio cũng theo ý đó cho guest: để trường hợp thường gặp khỏi phải băng qua ranh giới đắt đỏ.</i></p></li><li><p><b>b)</b> 9</p><p>The program itself is one of the ten. The other eleven calls fail with \"Resource temporarily unavailable\", and the rest of the machine does not notice the fork bomb.</p><p><i>VI: Bản thân chương trình đã là một trong mười. Mười một lần gọi còn lại báo \"Resource temporarily unavailable\", và phần còn lại của máy không hề hấn gì.</i></p></li><li><p><b>b)</b> None: Wine translates the calls of the program<br><i style=\"opacity:.75\">Không có: Wine dịch các lời gọi của chương trình</i></p><p>This is process virtualization: Windows calls become Linux calls for one program. WSL 2 is the opposite case and really runs a Linux kernel in a light VM.</p><p><i>VI: Đây là ảo hoá mức tiến trình: lời gọi Windows thành lời gọi Linux cho một chương trình. WSL 2 là trường hợp ngược lại và chạy kernel Linux thật trong một máy ảo nhẹ.</i></p></li><li><p><b>d)</b> A TLB miss reads fewer page-table entries<br><i style=\"opacity:.75\">Trượt TLB thì đọc ít mục bảng trang hơn</i></p><p>The walk through the host tables loses one level, and this walk is repeated for each level of the guest: 4 + 4 levels need 24 reads, 4 + 3 only 19.</p><p><i>VI: Đường đi qua bảng của máy chủ bớt một tầng, mà đường này lặp lại cho mỗi tầng của guest: 4 + 4 tầng cần 24 lần đọc, 4 + 3 chỉ cần 19.</i></p></li><li><p><b>a)</b> Migrate at night, when it writes much less<br><i style=\"opacity:.75\">Di trú ban đêm, lúc nó ghi ít hơn nhiều</i></p><p>While one round is being sent, at least as much is written again, so the rest never shrinks, however many rounds you allow. The ratio of writing to sending decides; it should be a half or less.</p><p><i>VI: Trong lúc gửi một vòng, lượng bị ghi lại ít nhất cũng bằng chừng đó, nên phần còn lại không bao giờ nhỏ đi, cho phép bao nhiêu vòng cũng vậy. Tỉ lệ giữa tốc độ ghi và tốc độ gửi mới quyết định; nên là một nửa hoặc ít hơn.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p><code>clock_gettime</code> through the C library takes 78 ns, the same call forced through <code>syscall()</code> 392 ns. Why is the first one faster?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>clock_gettime</code> qua thư viện C mất 78 ns, còn ép đi qua <code>syscall()</code> mất 392 ns. Vì sao cách đầu nhanh hơn?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The library asks a clock on the internet<br><i style=\"opacity:.75\">Thư viện hỏi một đồng hồ trên mạng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The library remembers the time of the first call<br><i style=\"opacity:.75\">Thư viện nhớ lại giờ của lần gọi đầu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It reads a page that the kernel maps into the process<br><i style=\"opacity:.75\">Nó đọc một trang mà kernel ánh xạ sẵn vào tiến trình</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The second one starts a new process each time<br><i style=\"opacity:.75\">Cách thứ hai mỗi lần lại mở một tiến trình mới</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>This page is the vDSO: no trap, no change of mode. virtio follows the same idea for a guest: leave the expensive crossing out of the common case.</p><p><i>VI: Trang đó là vDSO: không trap, không đổi chế độ. virtio cũng theo ý đó cho guest: để trường hợp thường gặp khỏi phải băng qua ranh giới đắt đỏ.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A cgroup has <code>pids.max = 10</code>. A program is moved into it as the only process and calls <code>fork()</code> twenty times; the children stay alive. How many calls succeed?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một cgroup có <code>pids.max = 10</code>. Một chương trình được đưa vào làm tiến trình duy nhất rồi gọi <code>fork()</code> hai mươi lần; các con đều còn sống. Bao nhiêu lần gọi thành công?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "11"
+              },
+              {
+                "ma": "b",
+                "noiDung": "9"
+              },
+              {
+                "ma": "c",
+                "noiDung": "20"
+              },
+              {
+                "ma": "d",
+                "noiDung": "10"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The program itself is one of the ten. The other eleven calls fail with \"Resource temporarily unavailable\", and the rest of the machine does not notice the fork bomb.</p><p><i>VI: Bản thân chương trình đã là một trong mười. Mười một lần gọi còn lại báo \"Resource temporarily unavailable\", và phần còn lại của máy không hề hấn gì.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Wine runs a Windows program on Linux. How many Windows kernels are running?</p><p style=\"opacity:.75;font-size:.92em\"><i>Wine chạy một chương trình Windows trên Linux. Có bao nhiêu kernel Windows đang chạy?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "One for each window of the program<br><i style=\"opacity:.75\">Mỗi cửa sổ của chương trình một kernel</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "None: Wine translates the calls of the program<br><i style=\"opacity:.75\">Không có: Wine dịch các lời gọi của chương trình</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "One, but it runs inside a container<br><i style=\"opacity:.75\">Một, nhưng nằm trong container</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "One: Wine starts a small virtual machine in the background<br><i style=\"opacity:.75\">Một: Wine âm thầm mở một máy ảo nhỏ chạy nền</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>This is process virtualization: Windows calls become Linux calls for one program. WSL 2 is the opposite case and really runs a Linux kernel in a light VM.</p><p><i>VI: Đây là ảo hoá mức tiến trình: lời gọi Windows thành lời gọi Linux cho một chương trình. WSL 2 là trường hợp ngược lại và chạy kernel Linux thật trong một máy ảo nhẹ.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The host backs the memory of a guest with pages of 2 MiB instead of 4 KiB. What gets better?</p><p style=\"opacity:.75;font-size:.92em\"><i>Máy chủ cấp bộ nhớ cho guest bằng trang 2 MiB thay vì 4 KiB. Cái gì tốt lên?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Live migration sends fewer dirty bytes<br><i style=\"opacity:.75\">Di trú trực tiếp gửi ít byte bẩn hơn</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The guest gets more memory than before<br><i style=\"opacity:.75\">Guest có nhiều bộ nhớ hơn trước</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The guest no longer needs page tables<br><i style=\"opacity:.75\">Guest không cần bảng trang nữa</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A TLB miss reads fewer page-table entries<br><i style=\"opacity:.75\">Trượt TLB thì đọc ít mục bảng trang hơn</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The walk through the host tables loses one level, and this walk is repeated for each level of the guest: 4 + 4 levels need 24 reads, 4 + 3 only 19.</p><p><i>VI: Đường đi qua bảng của máy chủ bớt một tầng, mà đường này lặp lại cho mỗi tầng của guest: 4 + 4 tầng cần 24 lần đọc, 4 + 3 chỉ cần 19.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>The live migration of a busy database does not come to an end: it writes 1,100 MiB/s and the link carries 1,000 MiB/s. What helps?</p><p style=\"opacity:.75;font-size:.92em\"><i>Di trú trực tiếp một cơ sở dữ liệu đang bận mãi không xong: nó ghi 1.100 MiB/s mà đường truyền chỉ gửi 1.000 MiB/s. Cách nào giúp được?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Migrate at night, when it writes much less<br><i style=\"opacity:.75\">Di trú ban đêm, lúc nó ghi ít hơn nhiều</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Give the VM more virtual CPUs for the copy<br><i style=\"opacity:.75\">Cấp thêm CPU ảo cho máy ảo để chép</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Allow more rounds and keep everything else<br><i style=\"opacity:.75\">Cho phép nhiều vòng hơn, giữ nguyên mọi thứ khác</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Give the VM twice as much memory first<br><i style=\"opacity:.75\">Trước hết cấp cho máy ảo gấp đôi bộ nhớ</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>While one round is being sent, at least as much is written again, so the rest never shrinks, however many rounds you allow. The ratio of writing to sending decides; it should be a half or less.</p><p><i>VI: Trong lúc gửi một vòng, lượng bị ghi lại ít nhất cũng bằng chừng đó, nên phần còn lại không bao giờ nhỏ đi, cho phép bao nhiêu vòng cũng vậy. Tỉ lệ giữa tốc độ ghi và tốc độ gửi mới quyết định; nên là một nửa hoặc ít hơn.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Forgetting the first process when a limit is counted.|||Quên tiến trình đầu tiên khi tính giới hạn."
+        },
+        {
+          "loi": "Trying to solve a ratio problem with patience.|||Lấy sự kiên nhẫn để giải bài toán về tỉ lệ."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which instruction breaks trap-and-emulate?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "sensitive instruction",
+        "privileged instruction",
+        "Popek and Goldberg"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>An x86 CPU from before 2005, the guest kernel runs outside ring 0. CLI disables interrupts, CR3 holds the address of the page tables, POPF loads the flags with the interrupt flag, SGDT stores where the descriptor table of the kernel really is.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>CPU x86 trước 2005, kernel của guest chạy ngoài ring 0. CLI tắt ngắt, CR3 giữ địa chỉ bảng trang, POPF nạp các cờ trong đó có cờ ngắt, SGDT lưu lại nơi thật sự đặt bảng mô tả của kernel.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Fill in the first two columns; the third follows from them.|||Điền hai cột đầu; cột thứ ba suy ra từ chúng.",
+        "Reading secret state is sensitive as well.|||Đọc trạng thái kín cũng là nhạy cảm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which instruction breaks trap-and-emulate?\n\nAnswer in the answer panel (no code needed).\n\n1. Is the instruction sensitive (does it read or change privileged state)? Does it trap? Does it break trap-and-emulate?Lệnh có nhạy cảm không (có đọc hay đổi trạng thái đặc quyền không)? Có gây trap không? Có phá hỏng trap-and-emulate không?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which instruction breaks trap-and-emulate? — answer key\n\n1. Is the instruction sensitive (does it read or change privileged state)? Does it trap? Does it break trap-and-emulate?Lệnh có nhạy cảm không (có đọc hay đổi trạng thái đặc quyền không)? Có gây trap không? Có phá hỏng trap-and-emulate không?\n   - r1.n: no\n   - r1.t: no\n   - r1.h: no\n   - r2.n: yes\n   - r2.t: yes\n   - r2.h: no\n   - r3.n: yes\n   - r3.t: yes\n   - r3.h: no\n   - r4.n: yes\n   - r4.t: no\n   - r4.h: yes\n   - r5.n: yes\n   - r5.t: no\n   - r5.h: yes\n   The rule of Popek and Goldberg: every sensitive instruction must trap. An instruction is a problem only when it is sensitive and silent. ADD is silent, too, but it harms nobody. POPF simply ignored the interrupt flag, and SGDT told the guest the truth about the real machine.VI: Luật của Popek và Goldberg: mọi lệnh nhạy cảm đều phải trap. Lệnh chỉ là vấn đề khi vừa nhạy cảm vừa im lặng. ADD cũng im lặng nhưng không hại ai. POPF lặng lẽ bỏ qua cờ ngắt, còn SGDT kể cho guest biết sự thật về máy thật.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The rule of Popek and Goldberg: every sensitive instruction must trap. An instruction is a problem only when it is sensitive and silent. ADD is silent, too, but it harms nobody. POPF simply ignored the interrupt flag, and SGDT told the guest the truth about the real machine.</p><p><i>VI: Luật của Popek và Goldberg: mọi lệnh nhạy cảm đều phải trap. Lệnh chỉ là vấn đề khi vừa nhạy cảm vừa im lặng. ADD cũng im lặng nhưng không hại ai. POPF lặng lẽ bỏ qua cờ ngắt, còn SGDT kể cho guest biết sự thật về máy thật.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Is the instruction sensitive (does it read or change privileged state)? Does it trap? Does it break trap-and-emulate?</p><p style=\"opacity:.75;font-size:.92em\"><i>Lệnh có nhạy cảm không (có đọc hay đổi trạng thái đặc quyền không)? Có gây trap không? Có phá hỏng trap-and-emulate không?</i></p>",
+            "cot": [
+              {
+                "ma": "l",
+                "ten": "instruction"
+              },
+              {
+                "ma": "n",
+                "ten": "sensitive",
+                "luaChon": [
+                  "yes",
+                  "no"
+                ]
+              },
+              {
+                "ma": "t",
+                "ten": "traps",
+                "luaChon": [
+                  "yes",
+                  "no"
+                ]
+              },
+              {
+                "ma": "h",
+                "ten": "breaks it",
+                "luaChon": [
+                  "yes",
+                  "no"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "l": "ADD r1, r2"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "l": "CLI"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "l": "MOV CR3, r1"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "l": "POPF"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "l": "SGDT [mem]"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.n": "no",
+              "r1.t": "no",
+              "r1.h": "no",
+              "r2.n": "yes",
+              "r2.t": "yes",
+              "r2.h": "no",
+              "r3.n": "yes",
+              "r3.t": "yes",
+              "r3.h": "no",
+              "r4.n": "yes",
+              "r4.t": "no",
+              "r4.h": "yes",
+              "r5.n": "yes",
+              "r5.t": "no",
+              "r5.h": "yes"
+            },
+            "giaiThich": "<p>The rule of Popek and Goldberg: every sensitive instruction must trap. An instruction is a problem only when it is sensitive and silent. ADD is silent, too, but it harms nobody. POPF simply ignored the interrupt flag, and SGDT told the guest the truth about the real machine.</p><p><i>VI: Luật của Popek và Goldberg: mọi lệnh nhạy cảm đều phải trap. Lệnh chỉ là vấn đề khi vừa nhạy cảm vừa im lặng. ADD cũng im lặng nhưng không hại ai. POPF lặng lẽ bỏ qua cờ ngắt, còn SGDT kể cho guest biết sự thật về máy thật.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking that an instruction that does not trap must be harmless.|||Nghĩ rằng lệnh không trap thì vô hại."
+        },
+        {
+          "loi": "Thinking that a trap is the problem: it is what the hypervisor needs.|||Nghĩ rằng trap là vấn đề: đó chính là thứ hypervisor cần."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Page tables in two dimensions",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "nested page tables",
+        "TLB miss"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Guest tables with n levels, host tables with m levels, the TLB misses and nothing is cached. The address of every guest table has to be translated through the host tables (m reads) before the guest entry can be read (1 read). At the end the address of the data page is translated as well.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bảng của guest có n tầng, bảng của máy chủ có m tầng, trượt TLB và không có gì trong cache. Địa chỉ của mỗi bảng guest phải được đổi qua bảng của máy chủ (m lần đọc) rồi mới đọc được mục của guest (1 lần đọc). Cuối cùng địa chỉ trang dữ liệu cũng phải đổi như vậy.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Extra reads = reads in the VM − n.|||Phần đọc thêm = số lần đọc trong máy ảo − n.",
+        "Do not forget the last translation, the one for the data page.|||Đừng quên lần đổi cuối cùng, dành cho trang dữ liệu."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Page tables in two dimensions\n\nAnswer in the answer panel (no code needed).\n\n1. How many page-table entries are read, and how many would it be without virtualization (n)?Đọc bao nhiêu mục bảng trang, và nếu không ảo hoá (n) thì là bao nhiêu?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Page tables in two dimensions — answer key\n\n1. How many page-table entries are read, and how many would it be without virtualization (n)?Đọc bao nhiêu mục bảng trang, và nếu không ảo hoá (n) thì là bao nhiêu?\n   - r1.r: 8\n   - r1.g: 6\n   - r2.r: 11\n   - r2.g: 8\n   - r3.r: 14\n   - r3.g: 10\n   - r4.r: 19\n   - r4.g: 16\n   - r5.r: 35\n   - r5.g: 30\n   n × (m + 1) + m = n × m + n + m. The extra reads are m × (n + 1): one trip through the host tables for each guest level and one for the data page. This is why a good TLB and large pages matter even more in a VM.VI: n × (m + 1) + m = n × m + n + m. Phần đọc thêm là m × (n + 1): mỗi tầng của guest một lượt qua bảng của máy chủ, cộng một lượt cho trang dữ liệu. Vì vậy TLB tốt và trang lớn càng quan trọng trong máy ảo.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>n × (m + 1) + m = n × m + n + m. The extra reads are m × (n + 1): one trip through the host tables for each guest level and one for the data page. This is why a good TLB and large pages matter even more in a VM.</p><p><i>VI: n × (m + 1) + m = n × m + n + m. Phần đọc thêm là m × (n + 1): mỗi tầng của guest một lượt qua bảng của máy chủ, cộng một lượt cho trang dữ liệu. Vì vậy TLB tốt và trang lớn càng quan trọng trong máy ảo.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>How many page-table entries are read, and how many would it be without virtualization (n)?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đọc bao nhiêu mục bảng trang, và nếu không ảo hoá (n) thì là bao nhiêu?</i></p>",
+            "cot": [
+              {
+                "ma": "n",
+                "ten": "guest levels"
+              },
+              {
+                "ma": "m",
+                "ten": "host levels"
+              },
+              {
+                "ma": "r",
+                "ten": "reads in the VM"
+              },
+              {
+                "ma": "g",
+                "ten": "extra reads"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "n": "2",
+                  "m": "2"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "n": "3",
+                  "m": "2"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "n": "4",
+                  "m": "2"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "n": "3",
+                  "m": "4"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "n": "5",
+                  "m": "5"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.r": "8",
+              "r1.g": "6",
+              "r2.r": "11",
+              "r2.g": "8",
+              "r3.r": "14",
+              "r3.g": "10",
+              "r4.r": "19",
+              "r4.g": "16",
+              "r5.r": "35",
+              "r5.g": "30"
+            },
+            "giaiThich": "<p>n × (m + 1) + m = n × m + n + m. The extra reads are m × (n + 1): one trip through the host tables for each guest level and one for the data page. This is why a good TLB and large pages matter even more in a VM.</p><p><i>VI: n × (m + 1) + m = n × m + n + m. Phần đọc thêm là m × (n + 1): mỗi tầng của guest một lượt qua bảng của máy chủ, cộng một lượt cho trang dữ liệu. Vì vậy TLB tốt và trang lớn càng quan trọng trong máy ảo.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding the levels: n + m.|||Cộng hai số tầng: n + m."
+        },
+        {
+          "loi": "Multiplying only: n × m leaves out the guest entries and the data page.|||Chỉ nhân: n × m bỏ sót các mục của guest và trang dữ liệu."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Promised too much: let the balloons rise",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "overcommit",
+        "ballooning"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A host has <code>hostGiB</code> of memory and has promised more. <code>vms</code> is a list of <code>{ name, promised, used }</code> in GiB; what is promised but not used is idle. While the promised memory that has not been taken back is larger than the host, the balloon driver takes idle memory: first from the VM with the <b>most</b> idle memory (at a tie the one that stands first in the list), as much as is still needed but never more than its idle memory, then from the next one. Each VM is asked at most once.</p><p>Write <code>balloon(hostGiB, vms)</code> and return <code>{ promised, taken, fits }</code>: the sum of the promises, an object <code>{ name: GiB }</code> with the VMs that had to give something, and whether the rest fits into the host.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ có <code>hostGiB</code> bộ nhớ và đã hứa nhiều hơn thế. <code>vms</code> là danh sách <code>{ name, promised, used }</code> tính bằng GiB; phần đã hứa mà chưa dùng là phần nhàn rỗi. Chừng nào phần đã hứa còn chưa lấy lại vẫn lớn hơn máy chủ, balloon driver lấy bộ nhớ nhàn rỗi: trước hết từ máy ảo có <b>nhiều</b> phần nhàn rỗi nhất (bằng nhau thì máy đứng trước trong danh sách), lấy vừa đủ phần còn thiếu nhưng không quá phần nhàn rỗi của nó, rồi tới máy kế tiếp. Mỗi máy ảo chỉ bị hỏi một lần.</p><p>Viết <code>balloon(hostGiB, vms)</code>, trả <code>{ promised, taken, fits }</code>: tổng đã hứa, object <code>{ tên: GiB }</code> gồm các máy ảo đã phải trả lại, và phần còn lại có vừa máy chủ không.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "balloon(64, [{ name: 'web', promised: 32, used: 20 }, { name: 'db', promised: 32, used: 30 }, { name: 'ci', promised: 32, used: 4 }])",
+          "output": "{\"promised\":96,\"taken\":{\"ci\":28,\"web\":4},\"fits\":true}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Keep one number: how many GiB are still missing.|||Giữ một con số: còn thiếu bao nhiêu GiB.",
+        "What a VM gives is the smaller of two amounts.|||Phần một máy ảo trả lại là số nhỏ hơn trong hai số."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function balloon(hostGiB, vms) {\n  const promised = vms.reduce((sum, v) => sum + v.promised, 0);\n  // TODO: take idle memory back until the rest fits\n  return { promised, taken: {}, fits: promised <= hostGiB };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function balloon(hostGiB, vms) {\n  const promised = vms.reduce((sum, v) => sum + v.promised, 0);\n  let missing = promised - hostGiB;                                  // more than 0: the promises do not fit\n  const taken = {};\n  const idle = (v) => v.promised - v.used;\n  for (const vm of [...vms].sort((a, b) => idle(b) - idle(a))) {     // a copy, most idle first; sort keeps the order at a tie\n    const give = Math.min(idle(vm), missing);\n    if (give <= 0) break;\n    taken[vm.name] = give;\n    missing -= give;\n  }\n  return { promised, taken, fits: missing <= 0 };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Promising more than there is works because the guests are rarely busy at the same time. If the balloons are not enough, the host has to swap, or a VM must move to another machine.</p>",
+      "solutionExplanationHtmlVi": "<p>Hứa nhiều hơn mình có vẫn ổn vì các guest hiếm khi bận cùng lúc. Bơm bóng không đủ thì máy chủ phải swap, hoặc một máy ảo phải chuyển sang máy khác.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "One VM gives, the second only a part",
+              "vi": "Một máy trả hết phần rỗi, máy kế chỉ trả một phần"
+            },
+            "goi": "balloon(64, [{ name: 'web', promised: 32, used: 20 }, { name: 'db', promised: 32, used: 30 }, { name: 'ci', promised: 32, used: 4 }])",
+            "mongDoi": {
+              "promised": 96,
+              "taken": {
+                "ci": 28,
+                "web": 4
+              },
+              "fits": true
+            }
+          },
+          {
+            "moTa": {
+              "en": "Everything fits, nobody is asked",
+              "vi": "Vừa cả, không máy nào bị hỏi"
+            },
+            "goi": "balloon(64, [{ name: 'web', promised: 16, used: 2 }, { name: 'db', promised: 32, used: 30 }])",
+            "mongDoi": {
+              "promised": 48,
+              "taken": {},
+              "fits": true
+            }
+          },
+          {
+            "moTa": {
+              "en": "Not enough idle memory",
+              "vi": "Không đủ phần nhàn rỗi"
+            },
+            "goi": "balloon(32, [{ name: 'a', promised: 24, used: 20 }, { name: 'b', promised: 24, used: 22 }])",
+            "mongDoi": {
+              "promised": 48,
+              "taken": {
+                "a": 4,
+                "b": 2
+              },
+              "fits": false
+            }
+          },
+          {
+            "moTa": {
+              "en": "The same amount of idle memory",
+              "vi": "Phần nhàn rỗi bằng nhau"
+            },
+            "goi": "balloon(30, [{ name: 'a', promised: 16, used: 10 }, { name: 'b', promised: 16, used: 10 }])",
+            "mongDoi": {
+              "promised": 32,
+              "taken": {
+                "a": 2
+              },
+              "fits": true
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "balloon(20, [{ name: 'a', promised: 10, used: 9 }, { name: 'b', promised: 16, used: 4 }])",
+            "mongDoi": {
+              "promised": 26,
+              "taken": {
+                "b": 6
+              },
+              "fits": true
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "balloon(20, [{ name: 'a', promised: 12, used: 12 }, { name: 'b', promised: 12, used: 8 }])",
+            "mongDoi": {
+              "promised": 24,
+              "taken": {
+                "b": 4
+              },
+              "fits": true
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The list of the caller is unchanged",
+              "vi": "Danh sách của nơi gọi giữ nguyên"
+            },
+            "goi": "(() => { const vms = [{ name: 'a', promised: 10, used: 9 }, { name: 'b', promised: 16, used: 4 }]; balloon(20, vms); return vms.map((v) => v.name + v.used); })()",
+            "mongDoi": [
+              "a9",
+              "b4"
+            ],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking memory that is in use: the guest would have to swap at once.|||Lấy cả bộ nhớ đang dùng: guest sẽ phải swap ngay."
+        },
+        {
+          "loi": "Taking everything that is idle although nothing is missing: the guest loses its file cache.|||Lấy hết phần rỗi dù không thiếu gì: guest mất cache tệp của nó."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Live migration that slows the guest down",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "live migration",
+        "pre-copy",
+        "dirty rate"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Pre-copy in rounds. Round 1 sends the whole memory. Before each round look at the amount <code>todo</code> (MiB) that has to be sent; it takes <code>todo / link</code> seconds.</p><ol><li>If that is at most <code>stopMs</code> milliseconds, the VM is paused, the rest is sent, and the migration has succeeded in this round.</li><li>Otherwise the round is sent while the VM runs. Meanwhile the guest writes <code>dirty × seconds</code> MiB, but never more than its whole memory: that is the <code>todo</code> of the next round.</li><li>If the next <code>todo</code> is <b>more than half</b> of the present one, the hypervisor slows the guest: <code>dirty</code> is halved, beginning with the next round.</li></ol><p>After <code>maxRounds</code> rounds without success it gives up. Write <code>migrate({ mem, link, dirty, stopMs, maxRounds })</code> and return <code>{ ok, rounds, slowed, sent, pauseMs }</code>: success or not, the rounds used, how often the guest was slowed, the MiB sent (on success with the last part), and the pause in milliseconds rounded to a whole number (<code>null</code> without success).</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chép trước (pre-copy) theo từng vòng. Vòng 1 gửi toàn bộ bộ nhớ. Trước mỗi vòng, xem lượng <code>todo</code> (MiB) phải gửi; gửi hết mất <code>todo / link</code> giây.</p><ol><li>Nếu không quá <code>stopMs</code> mili giây thì máy ảo bị dừng, phần còn lại được gửi, và việc di trú thành công ngay ở vòng này.</li><li>Nếu không, vòng này được gửi trong lúc máy ảo vẫn chạy. Trong thời gian đó guest ghi <code>dirty × số giây</code> MiB, nhưng không bao giờ nhiều hơn toàn bộ bộ nhớ của nó: đó là <code>todo</code> của vòng sau.</li><li>Nếu <code>todo</code> của vòng sau <b>lớn hơn một nửa</b> của vòng hiện tại thì hypervisor hãm guest: <code>dirty</code> giảm một nửa, bắt đầu từ vòng sau.</li></ol><p>Hết <code>maxRounds</code> vòng mà chưa thành công thì bỏ cuộc. Viết <code>migrate({ mem, link, dirty, stopMs, maxRounds })</code>, trả <code>{ ok, rounds, slowed, sent, pauseMs }</code>: có thành công không, số vòng đã dùng, số lần hãm guest, số MiB đã gửi (thành công thì gồm cả phần cuối), và thời gian dừng tính bằng mili giây làm tròn tới số nguyên (<code>null</code> nếu không thành công).</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "migrate({ mem: 8192, link: 1024, dirty: 256, stopMs: 100, maxRounds: 30 })",
+          "output": "{\"ok\":true,\"rounds\":5,\"slowed\":0,\"sent\":10912,\"pauseMs\":31}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Three variables change from round to round: what is left to send, the total, and the writing speed.|||Ba biến đổi qua từng vòng: phần còn phải gửi, tổng đã gửi, và tốc độ ghi.",
+        "Compare the next amount with the present one before you overwrite it.|||So lượng của vòng sau với vòng này trước khi ghi đè lên nó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function migrate({ mem, link, dirty, stopMs, maxRounds }) {\n  // TODO: this pauses the VM for the whole copy\n  return { ok: true, rounds: 1, slowed: 0, sent: mem, pauseMs: Math.round((mem / link) * 1000) };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function migrate({ mem, link, dirty, stopMs, maxRounds }) {\n  let todo = mem, sent = 0, slowed = 0;\n  for (let round = 1; round <= maxRounds; round++) {\n    const seconds = todo / link;\n    sent += todo;\n    if (seconds * 1000 <= stopMs) return { ok: true, rounds: round, slowed, sent, pauseMs: Math.round(seconds * 1000) };\n    const next = Math.min(mem, dirty * seconds);     // written while we were sending\n    if (next > todo / 2) {                           // shrinks too slowly\n      dirty /= 2;\n      slowed += 1;\n    }\n    todo = next;\n  }\n  return { ok: false, rounds: maxRounds, slowed, sent, pauseMs: null };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The users notice only the pause, here about a tenth of a second or less. The price is paid elsewhere: some memory crosses the link more than once, and a busy guest gets slower for a while.</p>",
+      "solutionExplanationHtmlVi": "<p>Người dùng chỉ thấy lúc dừng, ở đây khoảng một phần mười giây hoặc ít hơn. Cái giá trả ở chỗ khác: một phần bộ nhớ phải gửi nhiều lần, và guest đang bận thì chậm đi một lúc.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A calm web server",
+              "vi": "Một máy chủ web yên ả"
+            },
+            "goi": "migrate({ mem: 8192, link: 1024, dirty: 256, stopMs: 100, maxRounds: 30 })",
+            "mongDoi": {
+              "ok": true,
+              "rounds": 5,
+              "slowed": 0,
+              "sent": 10912,
+              "pauseMs": 31
+            }
+          },
+          {
+            "moTa": {
+              "en": "It writes as fast as the link: slow it down",
+              "vi": "Ghi nhanh bằng đường truyền: phải hãm lại"
+            },
+            "goi": "migrate({ mem: 8192, link: 1024, dirty: 1024, stopMs: 100, maxRounds: 30 })",
+            "mongDoi": {
+              "ok": true,
+              "rounds": 9,
+              "slowed": 1,
+              "sent": 24512,
+              "pauseMs": 63
+            }
+          },
+          {
+            "moTa": {
+              "en": "Not enough rounds",
+              "vi": "Không đủ số vòng"
+            },
+            "goi": "migrate({ mem: 8192, link: 1024, dirty: 4096, stopMs: 100, maxRounds: 3 })",
+            "mongDoi": {
+              "ok": false,
+              "rounds": 3,
+              "slowed": 3,
+              "sent": 24576,
+              "pauseMs": null
+            }
+          },
+          {
+            "moTa": {
+              "en": "Exactly half, and exactly the allowed pause",
+              "vi": "Đúng một nửa, và đúng mức dừng cho phép"
+            },
+            "goi": "migrate({ mem: 4096, link: 1024, dirty: 512, stopMs: 250, maxRounds: 30 })",
+            "mongDoi": {
+              "ok": true,
+              "rounds": 5,
+              "slowed": 0,
+              "sent": 7936,
+              "pauseMs": 250
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "migrate({ mem: 64, link: 1024, dirty: 5000, stopMs: 100, maxRounds: 5 })",
+            "mongDoi": {
+              "ok": true,
+              "rounds": 1,
+              "slowed": 0,
+              "sent": 64,
+              "pauseMs": 63
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "migrate({ mem: 1024, link: 1024, dirty: 3072, stopMs: 200, maxRounds: 30 })",
+            "mongDoi": {
+              "ok": true,
+              "rounds": 6,
+              "slowed": 3,
+              "sent": 4236,
+              "pauseMs": 105
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "migrate({ mem: 1024, link: 1024, dirty: 256, stopMs: 250, maxRounds: 2 })",
+            "mongDoi": {
+              "ok": true,
+              "rounds": 2,
+              "slowed": 0,
+              "sent": 1280,
+              "pauseMs": 250
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Pausing the VM at the beginning: correct, but the users wait for the whole copy.|||Dừng máy ảo ngay từ đầu: vẫn đúng, nhưng người dùng phải chờ hết cả lượt chép."
+        },
+        {
+          "loi": "Hoping that more rounds help when the guest writes faster than the link sends.|||Mong thêm vòng sẽ xong khi guest ghi nhanh hơn đường truyền gửi."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

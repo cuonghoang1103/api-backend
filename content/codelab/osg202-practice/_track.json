@@ -326,6 +326,24 @@
       "name": "14.8 Practice: three tickets, evidence, a bounded cache",
       "level": "INTERMEDIATE",
       "description": "Luyện: Three tickets, and what the evidence says · The night of the incident: put your steps in order · Ticket 3: a cache with a ceiling"
+    },
+    {
+      "slug": "osg202-slide-osg7-1",
+      "name": "15.1 Virtualization: hypervisors, translation, virtual devices",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Inside the hypervisor: five why-questions · Green lane or X-ray? The decision of the monitor · One disk write, two worlds · Binary translation with a cache · Trap-and-emulate: the guest switches off its own interrupts"
+    },
+    {
+      "slug": "osg202-n1-1-cloud-container",
+      "name": "15.2 From OS ideas to the cloud: process, container, VM",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Process, container or virtual machine? · Count the kernels, then the victims · What do the walls cost? Three plans for one server"
+    },
+    {
+      "slug": "osg202-on-n1",
+      "name": "15.3 Practice: page walks, ballooning, live migration",
+      "level": "INTERMEDIATE",
+      "description": "Luyện: Measured, now explain it · Which instruction breaks trap-and-emulate? · Page tables in two dimensions · Promised too much: let the balloons rise · Live migration that slows the guest down"
     }
   ]
 }

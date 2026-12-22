@@ -1,0 +1,793 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg7-1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg7-1"
+  },
+  "exercises": [
+    {
+      "title": "Inside the hypervisor: five why-questions",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "trap-and-emulate",
+        "nested paging",
+        "virtio",
+        "KVM"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Each question is about one figure of the chapter.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi câu hỏi ứng với một hình trong chương.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Separate what the guest believes from what the real machine does.|||Tách điều guest tin khỏi điều máy thật làm.",
+        "Count the traps: fewer crossings mean more speed.|||Đếm số lần trap: ít lần băng qua thì nhanh hơn."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Inside the hypervisor: five why-questions\n\nAnswer in the answer panel (no code needed).\n\n1. Under trap-and-emulate a guest kernel executes CLI (disable interrupts). What happens to the interrupt flag of the real CPU?Với trap-and-emulate, kernel của guest chạy CLI (tắt ngắt). Cờ ngắt của CPU thật thay đổi thế nào?\n2. Why did the first VMware Workstation imitate a common old network card and not a new, fast one?Vì sao VMware Workstation đời đầu giả lập một card mạng cũ, phổ biến chứ không phải loại mới, nhanh?\n3. Before nested page tables, the hypervisor kept shadow page tables. Which cost did the new hardware remove?Trước khi có bảng trang lồng, hypervisor phải giữ bảng trang bóng (shadow). Phần cứng mới bỏ được chi phí nào?\n4. A guest sends 100 network packets. Why is a virtio device so much faster than an emulated old card?Guest gửi 100 gói tin. Vì sao thiết bị virtio nhanh hơn nhiều so với card cũ được giả lập?\n5. A Linux server runs three virtual machines with KVM and QEMU. What do you find in the process list of the server?Một máy chủ Linux chạy ba máy ảo bằng KVM và QEMU. Trong danh sách tiến trình của máy chủ có gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Inside the hypervisor: five why-questions — answer key\n\n1. Under trap-and-emulate a guest kernel executes CLI (disable interrupts). What happens to the interrupt flag of the real CPU?Với trap-and-emulate, kernel của guest chạy CLI (tắt ngắt). Cờ ngắt của CPU thật thay đổi thế nào?\n   Answer: b) It stays on; only the virtual flag of this VM changesVẫn bật; chỉ cờ ảo của máy ảo này đổi\n   The hypervisor edits the record it keeps for this VM. The timer still interrupts the real CPU, so no guest can keep the machine for itself.VI: Hypervisor chỉ sửa bản ghi nó giữ cho máy ảo này. Bộ định thời vẫn ngắt được CPU thật, nên không guest nào chiếm luôn được máy.\n\n2. Why did the first VMware Workstation imitate a common old network card and not a new, fast one?Vì sao VMware Workstation đời đầu giả lập một card mạng cũ, phổ biến chứ không phải loại mới, nhanh?\n   Answer: a) Every guest OS already had a driver for itHệ điều hành guest nào cũng có sẵn trình điều khiển cho nó\n   The guest should run without changes, so it must find hardware it knows. The price is speed: every access to a register of the card traps.VI: Guest phải chạy được mà không cần sửa, nên nó phải gặp phần cứng nó quen. Cái giá là tốc độ: mỗi lần chạm vào thanh ghi của card là một lần trap.\n\n3. Before nested page tables, the hypervisor kept shadow page tables. Which cost did the new hardware remove?Trước khi có bảng trang lồng, hypervisor phải giữ bảng trang bóng (shadow). Phần cứng mới bỏ được chi phí nào?\n   Answer: d) A trap each time the guest changes its page tablesMột lần trap mỗi khi guest sửa bảng trang của nó\n   The guest now edits its tables freely and the MMU combines both sets. A TLB miss even became dearer, because two sets have to be walked.VI: Giờ guest tự do sửa bảng của mình và MMU ghép hai bộ bảng lại. Trượt TLB thậm chí còn đắt hơn, vì phải đi qua cả hai bộ.\n\n4. A guest sends 100 network packets. Why is a virtio device so much faster than an emulated old card?Guest gửi 100 gói tin. Vì sao thiết bị virtio nhanh hơn nhiều so với card cũ được giả lập?\n   Answer: d) Many requests go into shared memory, with one notificationNhiều yêu cầu đặt vào bộ nhớ chung, chỉ báo một lần\n   An emulated card needs several trapped register accesses for each packet. The virtio driver knows that it runs in a VM and collects the requests in a ring.VI: Card giả lập cần vài lần truy cập thanh ghi bị trap cho mỗi gói. Trình điều khiển virtio biết mình đang ở trong máy ảo nên gom các yêu cầu vào một vòng đệm.\n\n5. A Linux server runs three virtual machines with KVM and QEMU. What do you find in the process list of the server?Một máy chủ Linux chạy ba máy ảo bằng KVM và QEMU. Trong danh sách tiến trình của máy chủ có gì?\n   Answer: b) Three QEMU processes, one for each VMBa tiến trình QEMU, mỗi máy ảo một cái\n   With KVM the Linux kernel itself is the hypervisor. A VM is an ordinary process whose threads are the virtual CPUs; the processes inside belong to another kernel.VI: Với KVM, chính kernel Linux là hypervisor. Một máy ảo là một tiến trình bình thường, các luồng của nó là CPU ảo; tiến trình bên trong thuộc về một kernel khác.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> It stays on; only the virtual flag of this VM changes<br><i style=\"opacity:.75\">Vẫn bật; chỉ cờ ảo của máy ảo này đổi</i></p><p>The hypervisor edits the record it keeps for this VM. The timer still interrupts the real CPU, so no guest can keep the machine for itself.</p><p><i>VI: Hypervisor chỉ sửa bản ghi nó giữ cho máy ảo này. Bộ định thời vẫn ngắt được CPU thật, nên không guest nào chiếm luôn được máy.</i></p></li><li><p><b>a)</b> Every guest OS already had a driver for it<br><i style=\"opacity:.75\">Hệ điều hành guest nào cũng có sẵn trình điều khiển cho nó</i></p><p>The guest should run without changes, so it must find hardware it knows. The price is speed: every access to a register of the card traps.</p><p><i>VI: Guest phải chạy được mà không cần sửa, nên nó phải gặp phần cứng nó quen. Cái giá là tốc độ: mỗi lần chạm vào thanh ghi của card là một lần trap.</i></p></li><li><p><b>d)</b> A trap each time the guest changes its page tables<br><i style=\"opacity:.75\">Một lần trap mỗi khi guest sửa bảng trang của nó</i></p><p>The guest now edits its tables freely and the MMU combines both sets. A TLB miss even became dearer, because two sets have to be walked.</p><p><i>VI: Giờ guest tự do sửa bảng của mình và MMU ghép hai bộ bảng lại. Trượt TLB thậm chí còn đắt hơn, vì phải đi qua cả hai bộ.</i></p></li><li><p><b>d)</b> Many requests go into shared memory, with one notification<br><i style=\"opacity:.75\">Nhiều yêu cầu đặt vào bộ nhớ chung, chỉ báo một lần</i></p><p>An emulated card needs several trapped register accesses for each packet. The virtio driver knows that it runs in a VM and collects the requests in a ring.</p><p><i>VI: Card giả lập cần vài lần truy cập thanh ghi bị trap cho mỗi gói. Trình điều khiển virtio biết mình đang ở trong máy ảo nên gom các yêu cầu vào một vòng đệm.</i></p></li><li><p><b>b)</b> Three QEMU processes, one for each VM<br><i style=\"opacity:.75\">Ba tiến trình QEMU, mỗi máy ảo một cái</i></p><p>With KVM the Linux kernel itself is the hypervisor. A VM is an ordinary process whose threads are the virtual CPUs; the processes inside belong to another kernel.</p><p><i>VI: Với KVM, chính kernel Linux là hypervisor. Một máy ảo là một tiến trình bình thường, các luồng của nó là CPU ảo; tiến trình bên trong thuộc về một kernel khác.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Under trap-and-emulate a guest kernel executes <code>CLI</code> (disable interrupts). What happens to the interrupt flag of the real CPU?</p><p style=\"opacity:.75;font-size:.92em\"><i>Với trap-and-emulate, kernel của guest chạy <code>CLI</code> (tắt ngắt). Cờ ngắt của CPU thật thay đổi thế nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It is switched off, but only for the current time slice<br><i style=\"opacity:.75\">Bị tắt, nhưng chỉ trong lát thời gian hiện tại</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It stays on; only the virtual flag of this VM changes<br><i style=\"opacity:.75\">Vẫn bật; chỉ cờ ảo của máy ảo này đổi</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It is switched off until the guest executes STI again<br><i style=\"opacity:.75\">Bị tắt tới khi guest chạy STI</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It stays on, and the guest gets an error message<br><i style=\"opacity:.75\">Vẫn bật, và guest nhận thông báo lỗi</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The hypervisor edits the record it keeps for this VM. The timer still interrupts the real CPU, so no guest can keep the machine for itself.</p><p><i>VI: Hypervisor chỉ sửa bản ghi nó giữ cho máy ảo này. Bộ định thời vẫn ngắt được CPU thật, nên không guest nào chiếm luôn được máy.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Why did the first VMware Workstation imitate a common old network card and not a new, fast one?</p><p style=\"opacity:.75;font-size:.92em\"><i>Vì sao VMware Workstation đời đầu giả lập một card mạng cũ, phổ biến chứ không phải loại mới, nhanh?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Every guest OS already had a driver for it<br><i style=\"opacity:.75\">Hệ điều hành guest nào cũng có sẵn trình điều khiển cho nó</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Old cards can be imitated without any trap<br><i style=\"opacity:.75\">Card cũ thì giả lập được mà không cần trap nào</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "New cards were protected by licences<br><i style=\"opacity:.75\">Card mới bị bản quyền bảo vệ</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Its real chip was built into every host machine<br><i style=\"opacity:.75\">Con chip thật của nó có sẵn trong mọi máy chủ</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>The guest should run without changes, so it must find hardware it knows. The price is speed: every access to a register of the card traps.</p><p><i>VI: Guest phải chạy được mà không cần sửa, nên nó phải gặp phần cứng nó quen. Cái giá là tốc độ: mỗi lần chạm vào thanh ghi của card là một lần trap.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Before nested page tables, the hypervisor kept shadow page tables. Which cost did the new hardware remove?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trước khi có bảng trang lồng, hypervisor phải giữ bảng trang bóng (shadow). Phần cứng mới bỏ được chi phí nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The reads of the page tables after a TLB miss<br><i style=\"opacity:.75\">Các lần đọc bảng trang sau khi trượt TLB</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The memory that the guest page tables need<br><i style=\"opacity:.75\">Phần bộ nhớ mà bảng trang của guest cần</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The switch from user mode to the guest kernel<br><i style=\"opacity:.75\">Bước chuyển từ chế độ người dùng sang kernel của guest</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A trap each time the guest changes its page tables<br><i style=\"opacity:.75\">Một lần trap mỗi khi guest sửa bảng trang của nó</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The guest now edits its tables freely and the MMU combines both sets. A TLB miss even became dearer, because two sets have to be walked.</p><p><i>VI: Giờ guest tự do sửa bảng của mình và MMU ghép hai bộ bảng lại. Trượt TLB thậm chí còn đắt hơn, vì phải đi qua cả hai bộ.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>A guest sends 100 network packets. Why is a virtio device so much faster than an emulated old card?</p><p style=\"opacity:.75;font-size:.92em\"><i>Guest gửi 100 gói tin. Vì sao thiết bị virtio nhanh hơn nhiều so với card cũ được giả lập?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "virtio sends the packets over a faster cable<br><i style=\"opacity:.75\">virtio gửi gói tin qua dây cáp nhanh hơn</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "virtio packets reach the real card without passing the hypervisor<br><i style=\"opacity:.75\">Gói tin virtio tới thẳng card thật, không qua hypervisor</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The guest does not need a driver for virtio<br><i style=\"opacity:.75\">Guest không cần trình điều khiển cho virtio</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Many requests go into shared memory, with one notification<br><i style=\"opacity:.75\">Nhiều yêu cầu đặt vào bộ nhớ chung, chỉ báo một lần</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>An emulated card needs several trapped register accesses for each packet. The virtio driver knows that it runs in a VM and collects the requests in a ring.</p><p><i>VI: Card giả lập cần vài lần truy cập thanh ghi bị trap cho mỗi gói. Trình điều khiển virtio biết mình đang ở trong máy ảo nên gom các yêu cầu vào một vòng đệm.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>A Linux server runs three virtual machines with KVM and QEMU. What do you find in the process list of the server?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một máy chủ Linux chạy ba máy ảo bằng KVM và QEMU. Trong danh sách tiến trình của máy chủ có gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "All processes that run inside the three VMs<br><i style=\"opacity:.75\">Mọi tiến trình đang chạy bên trong ba máy ảo</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Three QEMU processes, one for each VM<br><i style=\"opacity:.75\">Ba tiến trình QEMU, mỗi máy ảo một cái</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Nothing, because the VMs run below the kernel<br><i style=\"opacity:.75\">Không có gì, vì các máy ảo chạy bên dưới kernel</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "One process called hypervisor for all of them<br><i style=\"opacity:.75\">Một tiến trình tên hypervisor cho tất cả</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>With KVM the Linux kernel itself is the hypervisor. A VM is an ordinary process whose threads are the virtual CPUs; the processes inside belong to another kernel.</p><p><i>VI: Với KVM, chính kernel Linux là hypervisor. Một máy ảo là một tiến trình bình thường, các luồng của nó là CPU ảo; tiến trình bên trong thuộc về một kernel khác.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Believing that a VM may switch off the interrupts of the real machine.|||Tin rằng máy ảo tắt được ngắt của máy thật."
+        },
+        {
+          "loi": "Explaining virtio with faster hardware: it is a better agreement between two programs.|||Giải thích virtio bằng phần cứng nhanh hơn: thật ra nó là cách thoả thuận tốt hơn giữa hai chương trình."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Green lane or X-ray? The decision of the monitor",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "direct execution",
+        "binary translation"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>An x86 CPU without hardware support for virtualization. The monitor of VMware must translate the code when the virtual machine runs in kernel mode, or can disable interrupts and issue I/O instructions, or runs in real mode. Everything else runs directly.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>CPU x86 chưa có hỗ trợ ảo hoá bằng phần cứng. Bộ giám sát của VMware phải dịch code khi máy ảo đang ở kernel mode, hoặc tắt được ngắt và ra lệnh I/O, hoặc đang ở real mode. Mọi thứ còn lại thì chạy thẳng.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Check the three conditions one after the other; one is enough.|||Kiểm lần lượt ba điều kiện; đúng một điều là đủ.",
+        "In which mode does a PC start?|||PC khởi động ở chế độ nào?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Green lane or X-ray? The decision of the monitor\n\nAnswer in the answer panel (no code needed).\n\n1. Which way does this code take?Đoạn code này đi đường nào?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Green lane or X-ray? The decision of the monitor — answer key\n\n1. Which way does this code take?Đoạn code này đi đường nào?\n   - r1.d: direct execution\n   - r2.d: binary translation\n   - r3.d: binary translation\n   - r4.d: direct execution\n   - r5.d: binary translation\n   - r6.d: direct execution\n   Ordinary programs cannot hurt the monitor, so they run at full speed. That is most of the work of a VM. The fifth line is the trap: a user program, but with the right to use I/O instructions.VI: Chương trình thường không hại được bộ giám sát nên chạy hết tốc lực, mà đó là phần lớn công việc của máy ảo. Dòng năm là chỗ dễ nhầm: chương trình người dùng, nhưng có quyền dùng lệnh I/O.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Ordinary programs cannot hurt the monitor, so they run at full speed. That is most of the work of a VM. The fifth line is the trap: a user program, but with the right to use I/O instructions.</p><p><i>VI: Chương trình thường không hại được bộ giám sát nên chạy hết tốc lực, mà đó là phần lớn công việc của máy ảo. Dòng năm là chỗ dễ nhầm: chương trình người dùng, nhưng có quyền dùng lệnh I/O.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Which way does this code take?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đoạn code này đi đường nào?</i></p>",
+            "cot": [
+              {
+                "ma": "m",
+                "ten": "what the guest is doing"
+              },
+              {
+                "ma": "d",
+                "ten": "way",
+                "luaChon": [
+                  "direct execution",
+                  "binary translation"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "m": "a database sorts rows · cơ sở dữ liệu đang sắp hàng"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "m": "the guest kernel handles a page fault · kernel guest xử lý lỗi trang"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "m": "the 16-bit boot loader of the guest · bộ nạp khởi động 16 bit của guest"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "m": "a compiler parses a source file · trình biên dịch phân tích tệp mã nguồn"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "m": "a user program with I/O privilege writes to a port · chương trình người dùng có quyền I/O ghi ra cổng"
+                }
+              },
+              {
+                "ma": "r6",
+                "o": {
+                  "m": "a browser draws a page · trình duyệt vẽ trang"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.d": "direct execution",
+              "r2.d": "binary translation",
+              "r3.d": "binary translation",
+              "r4.d": "direct execution",
+              "r5.d": "binary translation",
+              "r6.d": "direct execution"
+            },
+            "giaiThich": "<p>Ordinary programs cannot hurt the monitor, so they run at full speed. That is most of the work of a VM. The fifth line is the trap: a user program, but with the right to use I/O instructions.</p><p><i>VI: Chương trình thường không hại được bộ giám sát nên chạy hết tốc lực, mà đó là phần lớn công việc của máy ảo. Dòng năm là chỗ dễ nhầm: chương trình người dùng, nhưng có quyền dùng lệnh I/O.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Translating all code of the guest: then everything would be slow.|||Dịch mọi code của guest: thế thì cái gì cũng chậm."
+        },
+        {
+          "loi": "Deciding by the program name instead of by its rights.|||Quyết định theo tên chương trình thay vì theo quyền của nó."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "One disk write, two worlds",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "hosted architecture",
+        "world switch",
+        "VMX"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>VMware Workstation runs on an ordinary host OS. The virtual disk is a file of the host. The guest writes one block.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>VMware Workstation chạy trên một hệ điều hành chủ bình thường. Đĩa ảo là một tệp của máy chủ. Guest ghi một khối.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Who is able to write to a file of the host?|||Ai ghi được vào tệp của máy chủ?",
+        "Every way out needs a way back.|||Có đường ra thì phải có đường về."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# One disk write, two worlds\n\nAnswer in the answer panel (no code needed).\n\n1. Order the steps.Xếp thứ tự các bước.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# One disk write, two worlds — answer key\n\n1. Order the steps.Xếp thứ tự các bước.\n   Answer: m5) The guest kernel executes an I/O instruction for its virtual diskKernel của guest chạy một lệnh I/O cho đĩa ảo  →  m6) The monitor (VMM) catches the instructionBộ giám sát (VMM) bắt được lệnh đó  →  m3) First world switch: the driver brings the CPU back to the host OSChuyển thế giới lần một: driver đưa CPU về hệ điều hành chủ  →  m1) The VMX process writes to the file with an ordinary system callTiến trình VMX ghi vào tệp bằng một lời gọi hệ thống bình thường  →  m2) Second world switch: the driver brings the CPU back to the monitorChuyển thế giới lần hai: driver đưa CPU về bộ giám sát  →  m4) The guest gets a virtual interrupt: the write is doneGuest nhận một ngắt ảo: đã ghi xong\n   The monitor cannot call the host OS directly, because it runs with its own address space and tables. Two world switches per I/O are the price for using the drivers of the host. ESX has no host OS and does not need them.VI: Bộ giám sát không gọi thẳng hệ điều hành chủ được vì nó có không gian địa chỉ và các bảng riêng. Hai lần chuyển thế giới cho mỗi I/O là cái giá để dùng được trình điều khiển của máy chủ. ESX không có hệ điều hành chủ nên không cần các bước này.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The monitor cannot call the host OS directly, because it runs with its own address space and tables. Two world switches per I/O are the price for using the drivers of the host. ESX has no host OS and does not need them.</p><p><i>VI: Bộ giám sát không gọi thẳng hệ điều hành chủ được vì nó có không gian địa chỉ và các bảng riêng. Hai lần chuyển thế giới cho mỗi I/O là cái giá để dùng được trình điều khiển của máy chủ. ESX không có hệ điều hành chủ nên không cần các bước này.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>Order the steps.</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp thứ tự các bước.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "The VMX process writes to the file with an ordinary system call<br><i style=\"opacity:.75\">Tiến trình VMX ghi vào tệp bằng một lời gọi hệ thống bình thường</i>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "Second world switch: the driver brings the CPU back to the monitor<br><i style=\"opacity:.75\">Chuyển thế giới lần hai: driver đưa CPU về bộ giám sát</i>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "First world switch: the driver brings the CPU back to the host OS<br><i style=\"opacity:.75\">Chuyển thế giới lần một: driver đưa CPU về hệ điều hành chủ</i>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "The guest gets a virtual interrupt: the write is done<br><i style=\"opacity:.75\">Guest nhận một ngắt ảo: đã ghi xong</i>"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "The guest kernel executes an I/O instruction for its virtual disk<br><i style=\"opacity:.75\">Kernel của guest chạy một lệnh I/O cho đĩa ảo</i>"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "The monitor (VMM) catches the instruction<br><i style=\"opacity:.75\">Bộ giám sát (VMM) bắt được lệnh đó</i>"
+              }
+            ],
+            "dapAn": [
+              "m5",
+              "m6",
+              "m3",
+              "m1",
+              "m2",
+              "m4"
+            ],
+            "giaiThich": "<p>The monitor cannot call the host OS directly, because it runs with its own address space and tables. Two world switches per I/O are the price for using the drivers of the host. ESX has no host OS and does not need them.</p><p><i>VI: Bộ giám sát không gọi thẳng hệ điều hành chủ được vì nó có không gian địa chỉ và các bảng riêng. Hai lần chuyển thế giới cho mỗi I/O là cái giá để dùng được trình điều khiển của máy chủ. ESX không có hệ điều hành chủ nên không cần các bước này.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Letting the monitor write the file itself.|||Cho bộ giám sát tự ghi tệp."
+        },
+        {
+          "loi": "Mixing up a world switch and a context switch: the world switch exchanges the kernel part as well.|||Lẫn chuyển thế giới với chuyển ngữ cảnh: chuyển thế giới đổi luôn cả phần kernel."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Binary translation with a cache",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "binary translation",
+        "translation cache"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The monitor translates the code of a guest kernel block by block. An instruction is sensitive when its <b>first word</b> is <code>CLI</code>, <code>STI</code>, <code>PUSHF</code> or <code>POPF</code>; it becomes <code>\"CALL emulate_CLI\"</code> and so on. All other instructions are copied. A block is translated only the first time it is run; after that the copy from the cache is used.</p><p>Write <code>runBlocks(blocks, trace)</code>. <code>blocks</code> maps an address to a list of instructions, <code>trace</code> is the list of addresses in the order in which they run. Return <code>{ cache, translations, monitorCalls, direct }</code>: the translated blocks by address, the number of translations, and how many executed instructions were calls into the monitor or ran directly.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bộ giám sát dịch code của kernel guest theo từng khối. Một lệnh là nhạy cảm khi <b>từ đầu tiên</b> của nó là <code>CLI</code>, <code>STI</code>, <code>PUSHF</code> hoặc <code>POPF</code>; nó được đổi thành <code>\"CALL emulate_CLI\"</code>, tương tự với các lệnh kia. Mọi lệnh khác được chép nguyên. Mỗi khối chỉ được dịch ở lần chạy đầu; sau đó dùng bản trong cache.</p><p>Viết <code>runBlocks(blocks, trace)</code>. <code>blocks</code> ánh xạ địa chỉ tới danh sách lệnh, <code>trace</code> là danh sách địa chỉ theo thứ tự chạy. Trả <code>{ cache, translations, monitorCalls, direct }</code>: các khối đã dịch theo địa chỉ, số lần dịch, và trong các lệnh đã chạy có bao nhiêu lệnh gọi vào bộ giám sát, bao nhiêu lệnh chạy thẳng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "runBlocks({ k1: ['PUSHF', 'CLI', 'ADD r1,1', 'POPF'] }, ['k1'])",
+          "output": "{\"cache\":{\"k1\":[\"CALL emulate_PUSHF\",\"CALL emulate_CLI\",\"ADD r1,1\",\"CALL emulate_POPF\"]},\"translations\":1,\"monitorCalls\":3,\"direct\":1}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Two different things are counted: work per block and work per run.|||Có hai thứ khác nhau cần đếm: việc tính theo khối và việc tính theo lần chạy.",
+        "Take the first word of the instruction before you compare.|||Lấy từ đầu tiên của lệnh rồi mới so sánh."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function runBlocks(blocks, trace) {\n  const cache = {};\n  let translations = 0, monitorCalls = 0, direct = 0;\n  for (const address of trace) {\n    cache[address] = blocks[address];   // TODO: nothing is translated, and the cache is never used\n    translations += 1;\n    direct += blocks[address].length;\n  }\n  return { cache, translations, monitorCalls, direct };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "const SENSITIVE = ['CLI', 'STI', 'PUSHF', 'POPF'];\nconst word = (instruction) => instruction.split(' ')[0];\n\nfunction runBlocks(blocks, trace) {\n  const cache = {};\n  let translations = 0, monitorCalls = 0, direct = 0;\n  for (const address of trace) {\n    if (!cache[address]) {                                   // paid once per block\n      cache[address] = blocks[address].map((i) => (SENSITIVE.includes(word(i)) ? 'CALL emulate_' + word(i) : i));\n      translations += 1;\n    }\n    for (const instruction of cache[address]) {              // paid at every run\n      if (instruction.startsWith('CALL emulate_')) monitorCalls += 1;\n      else direct += 1;\n    }\n  }\n  return { cache, translations, monitorCalls, direct };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A loop pays for the translation once and then runs almost at full speed. The dangerous instruction never reaches the CPU, so it does not matter that the old x86 did not trap on POPF.</p>",
+      "solutionExplanationHtmlVi": "<p>Vòng lặp chỉ trả công dịch một lần rồi chạy gần hết tốc lực. Lệnh nguy hiểm không bao giờ tới được CPU, nên việc x86 cũ không trap ở POPF không còn quan trọng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A critical section of the guest kernel",
+              "vi": "Một đoạn găng của kernel guest"
+            },
+            "goi": "runBlocks({ k1: ['PUSHF', 'CLI', 'ADD r1,1', 'POPF'] }, ['k1'])",
+            "mongDoi": {
+              "cache": {
+                "k1": [
+                  "CALL emulate_PUSHF",
+                  "CALL emulate_CLI",
+                  "ADD r1,1",
+                  "CALL emulate_POPF"
+                ]
+              },
+              "translations": 1,
+              "monitorCalls": 3,
+              "direct": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "A loop: one translation, three runs",
+              "vi": "Vòng lặp: dịch một lần, chạy ba lần"
+            },
+            "goi": "runBlocks({ k1: ['CLI', 'ADD r1,1', 'STI'], k2: ['MOV r1,0', 'JMP k1'] }, ['k2', 'k1', 'k1', 'k1'])",
+            "mongDoi": {
+              "cache": {
+                "k2": [
+                  "MOV r1,0",
+                  "JMP k1"
+                ],
+                "k1": [
+                  "CALL emulate_CLI",
+                  "ADD r1,1",
+                  "CALL emulate_STI"
+                ]
+              },
+              "translations": 2,
+              "monitorCalls": 6,
+              "direct": 5
+            }
+          },
+          {
+            "moTa": {
+              "en": "Names that only look dangerous",
+              "vi": "Tên chỉ trông có vẻ nguy hiểm"
+            },
+            "goi": "runBlocks({ a: ['POP r1', 'MOV STI,r2', 'CLIP r3'] }, ['a'])",
+            "mongDoi": {
+              "cache": {
+                "a": [
+                  "POP r1",
+                  "MOV STI,r2",
+                  "CLIP r3"
+                ]
+              },
+              "translations": 1,
+              "monitorCalls": 0,
+              "direct": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "A block that is never run",
+              "vi": "Khối không bao giờ chạy"
+            },
+            "goi": "runBlocks({ a: ['STI'], b: ['CLI'] }, ['a'])",
+            "mongDoi": {
+              "cache": {
+                "a": [
+                  "CALL emulate_STI"
+                ]
+              },
+              "translations": 1,
+              "monitorCalls": 1,
+              "direct": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "runBlocks({ a: ['STI 0'], b: ['ADD r1,r1', 'POPF 1'] }, ['a', 'b', 'a', 'b'])",
+            "mongDoi": {
+              "cache": {
+                "a": [
+                  "CALL emulate_STI"
+                ],
+                "b": [
+                  "ADD r1,r1",
+                  "CALL emulate_POPF"
+                ]
+              },
+              "translations": 2,
+              "monitorCalls": 4,
+              "direct": 2
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "runBlocks({ a: ['CLI'] }, [])",
+            "mongDoi": {
+              "cache": {},
+              "translations": 0,
+              "monitorCalls": 0,
+              "direct": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Searching for the letters anywhere in the line: MOV STI,r2 is harmless in this toy language.|||Tìm chữ ở bất kỳ đâu trong dòng: trong ngôn ngữ đồ chơi này, MOV STI,r2 là lệnh vô hại."
+        },
+        {
+          "loi": "Translating all blocks in advance: most kernel code never runs.|||Dịch sẵn mọi khối: phần lớn code kernel không bao giờ chạy tới."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Trap-and-emulate: the guest switches off its own interrupts",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "trap-and-emulate",
+        "virtual interrupt flag"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Play the hypervisor for one virtual CPU. It keeps the <b>virtual</b> interrupt flag (at the beginning <code>1</code> = on) and the stack of the guest. <code>events</code> is a list of texts:</p><ul><li><code>\"CLI\"</code> sets the virtual flag to 0, <code>\"STI\"</code> to 1;</li><li><code>\"PUSHF\"</code> pushes the virtual flag on the stack, <code>\"POPF\"</code> takes the top value off and makes it the flag;</li><li><code>\"TIMER\"</code>: a real interrupt for this guest. When the virtual flag is 1 it is delivered at once, otherwise it waits. As soon as the flag becomes 1 again, all waiting interrupts are delivered;</li><li>anything else runs directly on the CPU.</li></ul><p>The four instructions CLI, STI, PUSHF and POPF trap. Write <code>virtualCpu(events)</code> and return <code>{ flag, traps, delivered, waiting }</code>: the flag at the end, the number of traps, and the interrupts delivered and still waiting. POPF is never used with an empty stack.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Hãy đóng vai hypervisor cho một CPU ảo. Nó giữ cờ ngắt <b>ảo</b> (lúc đầu là <code>1</code> = bật) và ngăn xếp của guest. <code>events</code> là danh sách chuỗi:</p><ul><li><code>\"CLI\"</code> đặt cờ ảo thành 0, <code>\"STI\"</code> thành 1;</li><li><code>\"PUSHF\"</code> đẩy cờ ảo vào ngăn xếp, <code>\"POPF\"</code> lấy giá trị trên cùng ra làm cờ;</li><li><code>\"TIMER\"</code>: một ngắt thật dành cho guest này. Cờ ảo đang là 1 thì giao ngay, không thì cho chờ. Hễ cờ trở lại 1 là giao hết các ngắt đang chờ;</li><li>mọi thứ khác chạy thẳng trên CPU.</li></ul><p>Bốn lệnh CLI, STI, PUSHF, POPF gây trap. Viết <code>virtualCpu(events)</code>, trả <code>{ flag, traps, delivered, waiting }</code>: cờ lúc cuối, số lần trap, số ngắt đã giao và số ngắt còn chờ. Không bao giờ gặp POPF khi ngăn xếp rỗng.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "virtualCpu(['TIMER', 'CLI', 'TIMER', 'TIMER', 'ADD', 'STI'])",
+          "output": "{\"flag\":1,\"traps\":2,\"delivered\":3,\"waiting\":0}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "There are two ways to switch the flag on again. Do both deliver the waiting interrupts?|||Có hai cách bật cờ trở lại. Cả hai có giao các ngắt đang chờ không?",
+        "Take a list for the stack: critical sections can be nested.|||Dùng một danh sách làm ngăn xếp: các đoạn găng có thể lồng nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function virtualCpu(events) {\n  let flag = 1, traps = 0, delivered = 0, waiting = 0;\n  for (const event of events) {\n    if (event === 'CLI') { flag = 0; traps += 1; }\n    if (event === 'STI') { flag = 1; traps += 1; }\n    if (event === 'TIMER') delivered += 1;\n    // TODO: PUSHF, POPF, and interrupts that have to wait\n  }\n  return { flag, traps, delivered, waiting };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function virtualCpu(events) {\n  let flag = 1, traps = 0, delivered = 0, waiting = 0;\n  const stack = [];\n  for (const event of events) {\n    if (event === 'TIMER') {\n      waiting += 1;                       // the real CPU was interrupted; the guest may not know it yet\n    } else if (event === 'CLI' || event === 'STI' || event === 'PUSHF' || event === 'POPF') {\n      traps += 1;\n      if (event === 'CLI') flag = 0;\n      if (event === 'STI') flag = 1;\n      if (event === 'PUSHF') stack.push(flag);\n      if (event === 'POPF') flag = stack.pop();\n    }\n    if (flag === 1) {                     // the same rule after every event\n      delivered += waiting;\n      waiting = 0;\n    }\n  }\n  return { flag, traps, delivered, waiting };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The guest believes that it has switched off the interrupts of a machine, and from its point of view this is true. The hypervisor never lost control. On the old x86 POPF did not trap, and exactly this flag got lost.</p>",
+      "solutionExplanationHtmlVi": "<p>Guest tin rằng nó đã tắt ngắt của một cỗ máy, và từ góc nhìn của nó thì đúng là vậy. Hypervisor không lúc nào mất quyền kiểm soát. Ở x86 cũ, POPF không trap, và chính cái cờ này bị mất.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Two interrupts have to wait",
+              "vi": "Hai ngắt phải chờ"
+            },
+            "goi": "virtualCpu(['TIMER', 'CLI', 'TIMER', 'TIMER', 'ADD', 'STI'])",
+            "mongDoi": {
+              "flag": 1,
+              "traps": 2,
+              "delivered": 3,
+              "waiting": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "The pattern of every critical section",
+              "vi": "Khuôn của mọi đoạn găng"
+            },
+            "goi": "virtualCpu(['PUSHF', 'CLI', 'TIMER', 'POPF'])",
+            "mongDoi": {
+              "flag": 1,
+              "traps": 3,
+              "delivered": 1,
+              "waiting": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "POPF switches the interrupts off again",
+              "vi": "POPF tắt ngắt trở lại"
+            },
+            "goi": "virtualCpu(['CLI', 'PUSHF', 'STI', 'POPF', 'TIMER'])",
+            "mongDoi": {
+              "flag": 0,
+              "traps": 4,
+              "delivered": 0,
+              "waiting": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "A critical section inside another one",
+              "vi": "Đoạn găng nằm trong đoạn găng khác"
+            },
+            "goi": "virtualCpu(['CLI', 'PUSHF', 'CLI', 'POPF', 'TIMER', 'STI', 'TIMER'])",
+            "mongDoi": {
+              "flag": 1,
+              "traps": 5,
+              "delivered": 2,
+              "waiting": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "virtualCpu(['ADD', 'MOV', 'ADD'])",
+            "mongDoi": {
+              "flag": 1,
+              "traps": 0,
+              "delivered": 0,
+              "waiting": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "virtualCpu(['PUSHF', 'CLI', 'PUSHF', 'POPF', 'TIMER', 'POPF', 'CLI'])",
+            "mongDoi": {
+              "flag": 0,
+              "traps": 6,
+              "delivered": 1,
+              "waiting": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "virtualCpu([])",
+            "mongDoi": {
+              "flag": 1,
+              "traps": 0,
+              "delivered": 0,
+              "waiting": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Throwing away an interrupt that comes at the wrong moment: the guest would wait forever for its disk.|||Vứt ngắt đến không đúng lúc: guest sẽ chờ đĩa của nó mãi mãi."
+        },
+        {
+          "loi": "Setting the flag to 1 at POPF: inside a nested section it must stay 0.|||Đặt cờ thành 1 khi gặp POPF: trong đoạn găng lồng nhau nó phải giữ là 0."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

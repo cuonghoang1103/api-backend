@@ -1456,8 +1456,8 @@
   background: var(--c-surface-3);
 }
 
-/* Máy hẹp 360px, đã đăng nhập, trang có nút lùi: bốn nút bên phải cộng tên web dài hơn thanh, nút menu bị cắt ở mép phải. */
-@media (max-width: 379.98px) {
+/* Máy dưới 400px, đã đăng nhập, trang có nút lùi: bốn nút bên phải cộng tên web dài hơn thanh ⇒ nút menu bị cắt ở mép phải (≤ 375px), nút lùi bị ép còn 20px (390px). */
+@media (max-width: 399.98px) {
   :global(html.ui-v2) .barInner { padding-inline: 10px; gap: 4px; }
   :global(html.ui-v2) .brand { gap: 6px; margin-right: 0; padding-right: 0; }
   :global(html.ui-v2) .brandWord { font-size: 15.5px; }

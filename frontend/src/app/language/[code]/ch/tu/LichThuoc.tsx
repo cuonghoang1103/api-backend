@@ -3,14 +3,14 @@
 /** "Mỗi ngày một thang": bảy gói thuốc là bảy ngày trong tuần. Đổi xong phải bấm Lưu mới ghi vào lịch chung của khoá. */
 import { useEffect, useState } from 'react';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
-import { buildIcs, fmtDate, lichGoiY, schedule, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
+import { buildIcs, fmtDate, khoiLuong, lichGoiY, schedule, tinhVe, todayIso, WEEKDAYS, type Plan } from '@/components/sach-hoc/lichHoc';
 import { ANH } from './anh';
 import { nganCua } from './chuTu';
 import s from './tu.module.css';
 
 const bo = (t: string) => t.replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1');
 
-export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn, onOpenDay }: Pick<TongQuanProps, 'course' | 'plan' | 'savePlan' | 'sanSang' | 'loggedIn' | 'onOpenDay'> & { xongNgay: boolean[] }) {
+export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, done, loggedIn, onOpenDay }: Pick<TongQuanProps, 'course' | 'done' | 'plan' | 'savePlan' | 'sanSang' | 'loggedIn' | 'onOpenDay'> & { xongNgay: boolean[] }) {
   const [homNay, setHomNay] = useState('');
   useEffect(() => setHomNay(todayIso()), []);
   const [nhap, setNhap] = useState<Plan | null>(null);
@@ -19,6 +19,9 @@ export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn,
   const hien = sanSang && !!homNay;
   const n = course.days.length;
   const lich = hien && p.days.length && p.start ? schedule(p, n) : [];
+  /** Chỉ tính ngăn đã có bài, cùng cách tính với phong cách Cổ điển (lichHoc.ts). */
+  const { conLai } = khoiLuong(course, done);
+  const xongVao = hien ? tinhVe(p.days, p.start, homNay, conLai) : null;
   const nayI = xongNgay.indexOf(false);
   const tre = plan && !nhap && nayI >= 0 && lich[nayI] < homNay;
   const doi = (x: Partial<Plan>) => setNhap({ ...p, ...x });
@@ -33,7 +36,7 @@ export function LichThuoc({ course, plan, savePlan, sanSang, xongNgay, loggedIn,
     <section className={s.lich} aria-label="Lịch học">
       <div className={s.giay}>
         <h2>Mỗi ngày một thang</h2>
-        <p>{!hien ? 'Bấm vào gói để chọn ngày học trong tuần.' : !p.days.length ? 'Chọn lại ít nhất một gói để có lịch.' : tre ? 'Bạn đang trễ lịch. Không sao, học tiếp hôm nay là được.' : `${p.days.length} buổi mỗi tuần, ngăn cuối đầy vào ${fmtDate(lich[n - 1])}.`}</p>
+        <p>{!hien ? 'Bấm vào gói để chọn ngày học trong tuần.' : !p.days.length ? 'Chọn lại ít nhất một gói để có lịch.' : tre ? 'Bạn đang trễ lịch. Không sao, học tiếp hôm nay là được.' : xongVao ? `${p.days.length} buổi mỗi tuần: ${conLai} ngăn đang có bài mà chưa học xong sẽ đầy vào ${fmtDate(xongVao.den)}.` : 'Mọi ngăn đang có bài đều đã đầy.'}</p>
       </div>
       <div className={s.cacGoi} role="group" aria-label="Học vào các thứ">
         {[1, 2, 3, 4, 5, 6, 0].map((d) => {

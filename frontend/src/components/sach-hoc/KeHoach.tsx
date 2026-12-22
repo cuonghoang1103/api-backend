@@ -153,7 +153,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
               {plan && <button type="button" className={s.btnGhost} onClick={() => setEditing(false)}>Huỷ</button>}
             </div>
             <p className={s.quizSub}>
-              {uoc ? `Còn ${conLai} ${dv}. Học ${uoc.moiTuan} ${dv} mỗi tuần thì còn khoảng ${uoc.tuan} tuần, tầm tháng ${thang}/${nam}. Một ${dv} trung bình khoảng ${soVn(gioMoiBai)} giờ nếu học hết mọi mục, tức khoảng ${soVn(gioMoiBai * uoc.moiTuan)} giờ mỗi tuần.` : 'Chọn ít nhất một ngày để thấy thời gian cần học.'} Học đều quan trọng hơn học nhiều.
+              {uoc ? `Còn ${conLai} ${dv}${readyDays.length < DAYS.length ? ' đang có nội dung' : ''}. Học ${uoc.moiTuan} ${dv} mỗi tuần thì còn khoảng ${uoc.tuan} tuần, tầm tháng ${thang}/${nam}. Một ${dv} trung bình khoảng ${soVn(gioMoiBai)} giờ nếu học hết mọi mục, tức khoảng ${soVn(gioMoiBai * uoc.moiTuan)} giờ mỗi tuần.` : 'Chọn ít nhất một ngày để thấy thời gian cần học.'} Học đều quan trọng hơn học nhiều.
             </p>
           </div>
         ) : plan ? (

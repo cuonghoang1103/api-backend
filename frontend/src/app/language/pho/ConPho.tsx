@@ -91,7 +91,7 @@ export default function ConPho({ daiApp }: { daiApp?: ReactNode }) {
         <div className={s.duong}>
           <GauChao
             variant="bip" size={128} huong="phai" className={s.gau} bubbleClassName={s.loiGau}
-            tinhHinh={{ vangNgay, due: tiep?.due ?? 0, streak, dangNhap, tenKhoa: tiep ? (KHOA_CHINH[tiep.code]?.ten ?? tiep.ten.vi) : undefined }}
+            tinhHinh={{ vangNgay, due: tiep?.due ?? 0, streak, dangNhap, tenKhoa: tiep ? (nn === 'vi' ? KHOA_CHINH[tiep.code]?.ten ?? tiep.ten.vi : tiep.ten.en) : undefined }}
           />
         </div>
       </div>

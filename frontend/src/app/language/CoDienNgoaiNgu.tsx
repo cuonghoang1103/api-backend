@@ -32,7 +32,7 @@ export default function CoDienNgoaiNgu({ daiApp }: { daiApp?: ReactNode }) {
               <NutPhongCach khoa="sanh" vo="cu" lop={s.phu} />
             </div>
           </div>
-          <GauChao variant="bip" size={150} huong="tren" bubbleClassName={s.loiGau} tinhHinh={{ vangNgay, due: tiep?.due ?? 0, streak, dangNhap, tenKhoa: tiep ? (KHOA_CHINH[tiep.code]?.ten ?? tiep.ten.vi) : undefined }} />
+          <GauChao variant="bip" size={150} huong="tren" bubbleClassName={s.loiGau} tinhHinh={{ vangNgay, due: tiep?.due ?? 0, streak, dangNhap, tenKhoa: tiep ? (nn === 'vi' ? KHOA_CHINH[tiep.code]?.ten ?? tiep.ten.vi : tiep.ten.en) : undefined }} />
         </header>
         <DanhSach tiem={tiem} c={c} nn={nn} />
         <div className={s.cuoi}>

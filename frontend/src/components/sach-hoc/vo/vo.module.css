@@ -14,7 +14,7 @@
 
 /* nhãn dập nổi */
 .nhan {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 17px; background: var(--vo-nhan); color: #fff; font-size: 15.5px; font-weight: 700;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; min-width: 46px; padding: 0 17px; background: var(--vo-nhan); color: #fff; font-size: 15.5px; font-weight: 700;
   letter-spacing: 0.03em; line-height: 1.15; border-radius: 2px; box-shadow: 0 1px 0 rgba(255, 255, 255, 0.18) inset, 2px 3px 3px rgba(12, 5, 2, 0.45), 4px 7px 9px rgba(12, 5, 2, 0.3);
 }
 .nhan:hover { filter: brightness(1.15); }
@@ -42,7 +42,7 @@
 .tab small { display: block; margin-top: 3px; font-size: 14px; font-weight: 600; }
 .tab button[aria-current] { transform: none; background: var(--vo-giay-mau); color: var(--vo-muc); }
 
-.ba { display: grid; grid-template-columns: 214px minmax(0, 1fr) 372px; gap: 26px; align-items: start; }
+.ba { display: grid; grid-template-columns: 214px minmax(0, 1fr) 380px; gap: 26px; align-items: start; }
 .ba[data-rong] { grid-template-columns: 214px minmax(0, 1fr); }
 .neo { min-width: 0; scroll-margin-top: calc(var(--app-nav-h, 64px) + 12px); }
 .trai { position: sticky; top: calc(var(--app-nav-h, 64px) + 16px); padding-top: 18px; }
@@ -74,8 +74,11 @@
 .dich b { font-weight: 800; }
 .phut { white-space: nowrap; color: var(--vo-muc-2); font-size: 16px; }
 .h { margin-bottom: 18px; font-size: clamp(27px, 3cqw, 37px); font-weight: 900; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
-.dauBai + .trang { margin-top: 26px; }
-.trang + .trang { margin-top: 44px; padding-top: 30px; border-top: 3px solid var(--vo-muc); }
+.dauBai:not([hidden]) + .trang { margin-top: 26px; }
+.giay > .trang { margin-top: 0; }
+.trang > :first-child { margin-top: 0 !important; }
+.trang > figure:first-child { padding-top: 0 !important; border-top: 0 !important; }
+.giay[data-trai] .trang + .trang { margin-top: 44px; padding-top: 30px; border-top: 3px solid var(--vo-muc); }
 .cho { padding: 30px 0; }
 
 .cuoi { margin-top: 40px; }
@@ -86,7 +89,7 @@
 
 /* phần luyện */
 .luyen h3 { margin-bottom: 12px; }
-.luyen > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; }
+.luyen > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .luyen button { padding: 15px 18px; background: var(--vo-hong); box-shadow: 1px 3px 5px rgba(30, 12, 4, 0.35); transition: transform 0.2s; }
 .luyen button:nth-child(2) { background: var(--vo-vang); }
 .luyen button:nth-child(3) { background: #fff; }
@@ -108,7 +111,8 @@
 .phanTt { text-align: right; font-size: 17px; font-weight: 800; white-space: nowrap; }
 .phanTt small { display: block; font-size: 14.5px; font-weight: 700; color: var(--vo-muc-2); }
 .phan button[data-nay] .phanTt small { color: var(--vo-muc); }
-.phanTt small[data-yeu] { color: var(--vo-do); }
+.phanTt small[data-yeu], .phan button[data-nay] .phanTt small[data-yeu] { color: var(--vo-do); }
+.phan button[data-nay] .phanTt small[data-yeu] { color: var(--vo-muc); text-decoration: underline; }
 .luoiMuc > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(184px, 1fr)); gap: 0 16px; margin-top: 10px; }
 .luoiMuc button { min-height: 46px; padding: 6px 6px 7px 0; border-top: 1px solid var(--vo-ke); font-size: 18px; line-height: 1.22; }
 .luoiMuc button:hover, .luoiMuc button:active { background: var(--vo-to); }
@@ -127,9 +131,16 @@
 .phieu { height: calc(100vh - var(--app-nav-h, 64px) - 50px); }
 .phieu > div { border-radius: 2px; border: 0; box-shadow: 1px 2px 1px rgba(15, 6, 2, 0.45), 6px 10px 13px rgba(15, 6, 2, 0.42); }
 
+/* Nút trong khung gia sư đủ 44px; nút "mở rộng khung" chỉ có nghĩa với bố cục cũ. */
+.phieu :is(button, textarea) { min-height: 44px; }
+.phieu button { min-width: 44px; }
+.phieu button[class*='_nutRong_'] { display: none; }
+.phieu :is([class*='_thChip_'], [class*='_thCat_'], [class*='_khoiPhuc_'], [class*='_ansTool_']) { font-size: 13px; }
+.phieu [class*='_chip_'] { border-radius: 3px; font-size: 14.5px; }
+
 .nutVo { position: relative; z-index: 41; width: fit-content; max-width: 100%; margin: 34px 0 0; padding: 12px 14px; background: var(--lh-surface); color: var(--lh-ink); }
 .duoi { display: none; }
-.toi { display: none; position: absolute; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(1100px 900px at 46% 260px, #f3cf9c, #d2a878 55%, #c89b6e); }
+.toi { display: none; position: absolute; inset: 0; z-index: 40; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(1100px 900px at 46% 260px, #f6d6a8, #dcb98f 55%, #d8b48c); }
 :global(html.theme-dark) .toi { display: block; }
 
 /* ── Dưới 1280px: gia sư là ngăn kéo của CoursePage, mở bằng nút "Hỏi" ở thanh dưới ── */

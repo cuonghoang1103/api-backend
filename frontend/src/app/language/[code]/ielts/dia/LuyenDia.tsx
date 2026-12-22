@@ -131,6 +131,7 @@ export default function LuyenDia({ ma, course, day, lessons, loggedIn, onDoi, on
                       {c.tu.map((w, k) => {
                         if (!ro && k >= c.o && k < c.o + c.dai) return k === c.o ? <span key={k} ref={nay ? oRef : undefined} className={s.trong} role="img" aria-label="chỗ trống">{'\u00a0'}</span> : null;
                         const dan = ma === 'dien' && k >= c.o && k < c.o + c.dai;
+                        if (ma === 'dien' && !nay) return <span key={k} className={dan ? s.dan : s.tu}>{w}</span>; // câu chưa tới hoặc đã qua: không thêm điểm dừng bàn phím
                         return <button key={k} type="button" className={dan ? s.dan : s.tu} data-to={phat === i && k <= den ? '' : undefined} onClick={() => xemTu(w)}>{w}</button>;
                       })}
                     </div>

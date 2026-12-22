@@ -152,7 +152,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
             {dangLuyen && Khung && p.noiDung && (
               <Khung ma={dangLuyen} course={course} day={day} lessons={p.noiDung} loggedIn={p.loggedIn} onDoi={setLuyen} onVe={veBai} />
             )}
-            <article ref={p.giayRef} className={`${s.giay} ${k.khoi}`} hidden={!!dangLuyen} key={maBai ?? 'ngay'}>
+            <article ref={p.giayRef} className={`${s.giay} ${k.khoi}`} hidden={!!dangLuyen} data-trai={trai || undefined} key={maBai ?? 'ngay'}>
               <div ref={tieuDeRef} tabIndex={-1} className={s.diemDau} role="note" aria-label={lesson ? `${lesson.title}${nay ? `, trang ${mo + 1} trên ${trang.length}` : ''}` : ao.nhanNgay} />
               {!lesson && <CaNgay ao={ao} {...p} cacBai={cacBai} luyen={luyenO} />}
               {lesson && (

@@ -9,3 +9,8 @@
   --lh-accent: #ff9b7a; --lh-accent-ink: #1b110c; --lh-accent-soft: rgba(255, 155, 122, 0.14); --lh-good: #8fd3a5; --lh-good-soft: rgba(143, 211, 165, 0.14); --lh-bad: #ff9b7a; --lh-bad-soft: rgba(255, 155, 122, 0.14); --lh-warn-soft: rgba(255, 210, 58, 0.12);
   background: #1b110c;
 }
+/* Câu người học hỏi: màu nhấn của khoá thay cho tím. */
+.khung.khung [class*='_turnQ_'] { background: var(--lh-accent); color: var(--lh-accent-ink); }
+.khung.khung [class*='_tutorHead_'] { gap: 5px; padding-inline: 10px 6px; }
+.khung.khung [class*='_thGoi_'] { padding-inline: 11px; }
+.khung.khung [class*='_tutorInput_']::placeholder { color: var(--lh-ink-3); opacity: 1; }

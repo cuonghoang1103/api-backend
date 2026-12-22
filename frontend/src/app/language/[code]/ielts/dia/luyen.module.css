@@ -1,5 +1,5 @@
 .khung { color: var(--vo-muc); font-family: var(--vo-phong); font-size: 18px; line-height: 1.45; }
-.che { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 16px; }
+.che { display: flex; flex-wrap: wrap; gap: 6px; padding: 18px 16px 0; }
 .che button {
   min-height: 48px; padding: 6px 18px 12px; border-radius: 9px 9px 0 0; background: var(--vo-bia); color: var(--vo-bia-chu); font-weight: 800; font-size: 17px;
   transform: translateY(7px); box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 2px -1px 5px rgba(12, 5, 2, 0.35);
@@ -45,3 +45,4 @@
 @media (prefers-reduced-motion: reduce) { .nhan { transition: none; } }
 @keyframes rungA { 30% { transform: rotate(-1deg) translateX(-7px); } 60% { transform: rotate(0.5deg) translateX(6px); } }
 @keyframes rungB { 30% { transform: rotate(-1deg) translateX(-7px); } 60% { transform: rotate(0.5deg) translateX(6px); } }
+@media (max-width: 760px) { .che { gap: 4px; padding: 14px 6px 0; } .che button { padding: 6px 11px 12px; font-size: 16px; } }

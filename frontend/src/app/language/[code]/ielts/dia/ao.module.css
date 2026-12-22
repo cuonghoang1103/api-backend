@@ -13,13 +13,22 @@
   --vo-to: #ffd83a;
   --vo-vang: #ffd23a;
   --vo-hong: #efa5b4;
-  --vo-cam: #c02f11;
+  --vo-cam: #b92a0f;
+  --vo-gach: #5f4a3f;
+  --vo-nau: #6b4300;
+  --vo-mat-b: #9e2213;
   --vo-xanh: #1b5c33;
   --vo-nhan: linear-gradient(180deg, #3a3331, #171211 18%, #1d1716 80%, #0b0807);
   --vo-nhan-do: linear-gradient(180deg, #d14a2c, #b92a0f 18%, #b92a0f 80%, #8a1c08);
   --vo-bia: linear-gradient(#dcb77d, #c99d5a);
   --vo-bia-chu: #2f1b0b;
   --vo-chu-ban: #ffe8cc;
+}
+/* Tắt đèn: lớp phủ nhân màu (.toi) lo phần tối; ở đây chỉ hạ vài màu nhấn xuống một nấc để chữ còn đủ 4,5:1 dưới lớp phủ. */
+:global(html.theme-dark) .ao {
+  --vo-ban: linear-gradient(rgba(12, 5, 2, 0.5), rgba(12, 5, 2, 0.5)), url(./anh/ban.webp) 50% 0/1300px 1300px;
+  --vo-ban-mau: #1f110a; --vo-muc-2: #43332a; --vo-do: #8a1e08; --vo-cam: #96210b; --vo-xanh: #14492a; --vo-gach: #4a382e; --vo-nau: #553500; --vo-mat-b: #8a1d10;
+  --vo-bia: linear-gradient(#ecc98d, #d9b06f); --vo-nhan-do: linear-gradient(180deg, #a82a10, #96210b 18%, #96210b 80%, #701505);
 }
 .biaTo { display: block; transform: rotate(-2deg); }
 .diaNho { display: block; width: 100%; aspect-ratio: 1; background: url(./anh/dia_nho.webp) 50%/contain no-repeat; }

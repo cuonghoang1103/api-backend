@@ -1633,7 +1633,7 @@
   "netdev-1-2-dong-goi": {
    "trangThai": "da-soat",
    "vi": {
-    "cauHoi": "Bạn gửi 83 byte, trên dây lại là 149. Phần dư đi đâu? Và vì sao gói 1472 byte qua được, thêm đúng một byte thì bị từ chối?",
+    "cauHoi": "Bạn gửi 83 byte, máy bắt gói lại thấy 149. Phần dư ở đâu ra? Và vì sao gói 1472 byte qua được, thêm đúng một byte thì bị từ chối?",
     "moXe": {
      "nhan": "Đọc từng số",
      "tieuDe": "Mổ một frame thật",
@@ -1677,7 +1677,7 @@
           {
            "v": "xa",
            "t": "149",
-           "nghia": "Cả frame. Trừ ba phần dưới đây ra còn 14 byte, chính là header Ethernet."
+           "nghia": "Cả frame. Trừ ba phần dưới đây ra còn 14 byte, chính là header Ethernet. Trên dây thật còn 4 byte mã kiểm tra ở cuối, máy bắt gói không hiện."
           },
           {
            "v": "gv",
@@ -1895,7 +1895,7 @@
     ]
    },
    "en": {
-    "cauHoi": "You send 83 bytes and 149 go out. Where does the rest come from? And why does a ping of 1472 bytes pass while one more byte is refused?",
+    "cauHoi": "You send 83 bytes and the capture shows 149. Where does the rest come from? And why does a ping of 1472 bytes pass while one more byte is refused?",
     "moXe": {
      "nhan": "Read the numbers",
      "tieuDe": "Taking a real frame apart",
@@ -1939,7 +1939,7 @@
           {
            "v": "xa",
            "t": "149",
-           "nghia": "The whole frame. Take away the three parts below and 14 bytes remain, the Ethernet header."
+           "nghia": "The whole frame. Take away the three parts below and 14 bytes remain, the Ethernet header. A real cable carries 4 more check bytes at the end, which captures do not show."
           },
           {
            "v": "gv",

@@ -9,9 +9,10 @@ import { OUTLINE } from '../../app/language/[code]/dekiru/tenBai';
 import { MANIFEST } from '../../app/language/[code]/dekiru/bai/manifest';
 import { isReady } from './manifest';
 import { buildIcs, schedule } from './lichHoc';
+import { chamMcq } from './tracNghiem';
 import { CACH_DOC } from '../../app/language/[code]/dekiru/ga/tenGa';
 import { CAU_LED, CAU_LED_HET, CHU, CHU_NHAT, ngayNgan } from '../../app/language/[code]/dekiru/ga/chu';
-import { boRuby, changCua, chiaChang, dauMoi, dungGa, gaDangHoc, tachTen, tienDoGa, tinhVe } from '../../app/language/[code]/dekiru/ga/tuyen';
+import { boRuby, changCua, chiaChang, dauMoi, dungGa, gaDangHoc, tachTen, phimDapAn, tienDoGa, tinhVe, veGoiY } from '../../app/language/[code]/dekiru/ga/tuyen';
 
 // Cùng cách dựng với data.ts › DAYS (data.ts kéo theo React nên không nạp ở đây).
 const DAYS = OUTLINE.map(({ n, title }) => ({ n: n + 1, title, lessons: MANIFEST[n]?.lessons ?? [] }));
@@ -104,4 +105,21 @@ test('hai ngôn ngữ đủ khoá, ngày viết theo từng thứ tiếng', () =
   assert.deepEqual(Object.keys(CHU.en), Object.keys(CHU.vi));
   assert.equal(ngayNgan('2026-12-22', 'vi'), 'T3, 22/12/2026');
   assert.equal(ngayNgan('2026-12-22', 'en'), 'Tue, 22 Dec 2026');
+});
+
+test('vé gợi ý cho người chưa lưu lịch: 1 bài mỗi tuần, đúng thứ của hôm nay', () => {
+  assert.deepEqual(veGoiY('2026-12-22'), { start: '2026-12-22', days: [2], time: '20:00' });
+  assert.equal(tinhVe(veGoiY('2026-12-22').days, '2026-12-22', '2026-12-22', 56)!.tuan, 56);
+  assert.deepEqual(veGoiY(null).days, [], 'máy chủ chưa biết hôm nay ⇒ không đoán');
+});
+
+test('cổng soát vé: phím chọn đáp án', () => {
+  assert.deepEqual(['1', '4', '5', 'a', 'D', 'e', 'Tab', ' ', 'あ', '0'].map((p) => phimDapAn(p, 4)), [0, 3, null, 0, 3, null, null, null, null, null]);
+});
+
+test('chấm trắc nghiệm: chỉ có điểm khi làm hết, làm tròn phần trăm', () => {
+  const de = [{ correct: 0 }, { correct: 2 }, { correct: 1 }];
+  assert.deepEqual(chamMcq(de, {}), { dung: 0, diem: null });
+  assert.deepEqual(chamMcq(de, { 0: 0, 2: 3 }), { dung: 1, diem: null });
+  assert.deepEqual(chamMcq(de, { 0: 0, 1: 2, 2: 3 }), { dung: 2, diem: 67 });
 });

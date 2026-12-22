@@ -4,6 +4,7 @@
  *
  * Chạy test từ gốc repo: npx tsx --test frontend/src/components/sach-hoc/gaTau.test.ts
  */
+import type { Plan } from '@/components/sach-hoc/lichHoc';
 import type { Day, Lesson } from '@/components/sach-hoc/types';
 import { CACH_DOC } from './tenGa';
 
@@ -104,4 +105,16 @@ export function tinhVe(thu: readonly number[], batDau: string, homNay: string, c
     if (ds.includes(cur.getDay()) && --con === 0) break;
   }
   return { moiTuan: ds.length, tuan: Math.ceil(conLai / ds.length), den: raIso(cur) };
+}
+
+/** Vé gợi ý cho người chưa lưu lịch: mỗi tuần một bài, đúng thứ của hôm nay. Một bài học đủ mọi mục mất 15–20 giờ. */
+export function veGoiY(homNay: string | null): Plan {
+  return { start: homNay ?? '', days: homNay ? [ngay(homNay).getDay()] : [], time: '20:00' };
+}
+
+/** Phím 1–9 hoặc a–i ⇒ thứ tự đáp án; null = không phải phím chọn. */
+export function phimDapAn(phim: string, soDapAn: number): number | null {
+  if (phim.length !== 1) return null;
+  const j = /[1-9]/.test(phim) ? Number(phim) - 1 : phim.toLowerCase().charCodeAt(0) - 97;
+  return j >= 0 && j < soDapAn ? j : null;
 }

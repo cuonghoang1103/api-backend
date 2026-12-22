@@ -9,7 +9,7 @@
 - **Triệu chứng:** ở 360 và 390px, nút mở CuongMini trên thanh khoá học nằm ngoài mép phải (383 đến 421px). Lưu lịch 1 ngày mỗi tuần thì buổi thứ 58 không có ngày, bảng lịch và tệp .ics ném lỗi.
 - **Nguyên nhân:** thanh trên một hàng cần 433px; `schedule()` dừng cứng ở 400 ngày trong khi 58 buổi mỗi tuần một buổi cần 406 ngày.
 - **Cách sửa:** khoá tiếng Nhật xếp thanh trên thành hai hàng ở màn hẹp (`course.module.css`, khối `data-khung`); trần của `schedule()` tính theo số buổi (`lichHoc.ts`), có test.
-- **Ảnh hưởng:** thanh trên của IELTS và tiếng Trung chưa sửa, vì đợt này không đổi giao diện khoá khác.
+- **Ảnh hưởng:** khoá tiếng Trung bị y như vậy (hai nút pinyin), đã sửa cùng cách ở `.ja .barInner`. IELTS không có hai nút đó nên vừa màn hình, giữ nguyên.
 - **Bài học:** trang không cuộn ngang chưa chắc là vừa màn hình; đo mép phải của từng nút. Trần chống lặp phải suy từ đầu vào.
 
 ### 22/12/2026 — Web (Phòng thi) — xem lại bài thi cũ không thấy mình đã chọn gì (WEB-47)

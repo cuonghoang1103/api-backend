@@ -8,15 +8,17 @@
  * Máy chủ và lần vẽ đầu không biết tiến độ lẫn hôm nay là ngày nào ⇒ `sanSang` = false thì không hiện số nào
  * suy từ hai thứ đó (không lệch hydration, không chớp "0 ga" với người đang học dở).
  */
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
+import { useEffect, useMemo, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from 'react';
 import Link from 'next/link';
 import { Bell, BellOff, BookOpen, CalendarPlus, ChevronLeft, ChevronRight, List, Pause, PenTool, Play, Wrench } from 'lucide-react';
 import { useTranslation } from '@/context/LocaleContext';
 import { isReady, type Course } from '@/components/sach-hoc/course';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
 import { buildIcs, schedule, todayIso, type Plan } from '@/components/sach-hoc/useTienDo';
+import { TIENG, useAmBao } from './amBao';
 import { CAU_LED, CAU_LED_HET, CHU, CHU_NHAT, ngayNgan } from './chu';
-import { chiaChang, dauMoi, dungGa, gaDangHoc, tienDoGa, tinhVe, type Ga, type MaChang } from './tuyen';
+import { chiaChang, dauMoi, dungGa, gaDangHoc, tienDoGa, tinhVe, veGoiY, type Ga, type MaChang } from './tuyen';
+import { TauNho } from './TauNho';
 import s from './ga.module.css';
 
 const RONG_GA = 110; // bề ngang một ga trên bản đồ — khớp --rong-ga trong ga.module.css
@@ -37,44 +39,6 @@ function Ruby({ text, hien }: { text: string; hien: boolean }): ReactNode {
     return hien ? <ruby key={i}>{m[1]}<rt>{m[2]}</rt></ruby> : <span key={i}>{m[1]}</span>;
   });
 }
-
-/** Âm báo ga: tự phát bằng Web Audio, mặc định TẮT, nhớ lựa chọn trên máy. */
-function useAmBao(storageKey: string) {
-  const khoa = `${storageKey}:am-bao`;
-  const [bat, setBat] = useState(false);
-  const ac = useRef<AudioContext | null>(null);
-  useEffect(() => { try { setBat(localStorage.getItem(khoa) === '1'); } catch { /* bị chặn lưu trữ */ } }, [khoa]);
-  useEffect(() => () => { void ac.current?.close().catch(() => undefined); }, []);
-  const keu = useCallback((not: [tan: number, luc: number, dai: number][]) => {
-    try {
-      const A = (ac.current ??= new AudioContext());
-      void A.resume();
-      for (const [f, luc, dai] of not) {
-        const o = A.createOscillator(); const g = A.createGain(); const t = A.currentTime + luc;
-        o.type = 'triangle'; o.frequency.value = f;
-        g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + dai);
-        o.connect(g).connect(A.destination); o.start(t); o.stop(t + dai);
-      }
-    } catch { /* trình duyệt không cho phát */ }
-  }, []);
-  const doi = () => {
-    const moi = !bat;
-    setBat(moi);
-    try { localStorage.setItem(khoa, moi ? '1' : '0'); } catch { /* bỏ qua */ }
-    if (moi) keu([[784, 0, 0.2], [988, 0.14, 0.3]]);
-  };
-  return { bat, doi, keu: (n: [number, number, number][]) => { if (bat) keu(n); } };
-}
-
-const TauNho = () => (
-  <svg width="62" height="44" viewBox="0 0 62 44" aria-hidden className={s.tauNhun}>
-    <rect x="3" y="3" width="56" height="32" rx="11" fill="#F4F6F1" stroke="#14201A" strokeWidth="3" />
-    <rect x="4.5" y="22" width="53" height="7" fill="#0E6B45" />
-    <rect x="11" y="9" width="17" height="10" rx="3" fill="#14201A" />
-    <rect x="34" y="9" width="17" height="10" rx="3" fill="#14201A" />
-    <circle cx="18" cy="37" r="5" fill="#14201A" /><circle cx="44" cy="37" r="5" fill="#14201A" />
-  </svg>
-);
 
 const TauLon = () => (
   <svg viewBox="0 0 1500 132" width="1500" height="132" aria-hidden>
@@ -130,7 +94,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
     if (!m.length) return;
     setMoi(m);
     if (!itChuyenDong()) setVuaDong(m[m.length - 1]);
-    keuRef.current([[110, 0.25, 0.3], [784, 0.7, 0.3], [1047, 0.85, 0.5]]);
+    keuRef.current(TIENG.dongDau);
   }, [sanSang, daQua, khoaDau]);
   useEffect(() => {
     if (vuaDong == null) return;
@@ -157,7 +121,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
   const lenTau = () => {
     if (di) return;
     if (itChuyenDong()) { onOpenDay(xem.n); return; }
-    am.keu([[659, 0, 0.25], [784, 0.16, 0.25], [988, 0.32, 0.25], [1319, 0.48, 0.6]]);
+    am.keu(TIENG.lenTau);
     setDi(true);
     henDi.current = setTimeout(() => onOpenDay(xem.n), 1300);
   };
@@ -295,7 +259,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
           <div className={s.tuyen} style={{ '--so-ga': cMo.ga.length, '--o-ray': oRay } as CSSProperties}>
             <div aria-hidden className={s.duong} />
             <div aria-hidden className={s.duongQua} data-an={!sanSang || undefined} />
-            {oTau >= 0 && <div aria-hidden className={s.tauNho} style={{ transform: `translateX(${oTau * RONG_GA}px)` }}><TauNho /></div>}
+            {oTau >= 0 && <div aria-hidden className={s.tauNho} style={{ transform: `translateX(${oTau * RONG_GA}px)` }}><TauNho className={s.tauNhun} /></div>}
             <ol className={s.dsGa} onKeyDown={phim}>
               {cMo.ga.map((g) => {
                 const t = td.get(g.n);
@@ -328,7 +292,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
       </section>
 
       <div className={s.haiCot}>
-        <VeThang course={course} ga={ga} chuaQua={(g) => !td.get(g.n)?.daQua} plan={plan} savePlan={savePlan} homNay={homNay} sanSang={sanSang} lich={lich} l={l} onOpenDay={onOpenDay} onLuu={() => am.keu([[1760, 0, 0.12], [2349, 0.1, 0.22]])} />
+        <VeThang course={course} ga={ga} chuaQua={(g) => !td.get(g.n)?.daQua} plan={plan} savePlan={savePlan} homNay={homNay} sanSang={sanSang} lich={lich} l={l} onOpenDay={onOpenDay} onLuu={() => am.keu(TIENG.dung)} />
 
         {/* ═══ Sổ dấu ga ═══ */}
         <div className={s.cotDau}>
@@ -392,10 +356,10 @@ function VeThang({ course, ga, chuaQua, plan, savePlan, homNay, sanSang, lich, l
   onLuu: () => void;
 }) {
   const c = CHU[l];
-  // Đang sửa dở thì giữ bản sửa; không thì theo vé đã lưu; chưa có vé thì gợi ý T2–T6, 20:00, từ hôm nay (như lịch cũ).
+  // Đang sửa dở thì giữ bản sửa; không thì theo vé đã lưu, nguyên từng chữ; chưa có vé thì gợi ý 1 bài mỗi tuần từ hôm nay.
   const [sua, setSua] = useState<Plan | null>(null);
   const [vuaLuu, setVuaLuu] = useState(false);
-  const ve: Plan = sua ?? plan ?? { start: homNay ?? '', days: [1, 2, 3, 4, 5], time: '20:00' };
+  const ve: Plan = sua ?? plan ?? veGoiY(homNay);
   const doi = (x: Partial<Plan>) => { setSua({ ...ve, ...x }); setVuaLuu(false); };
   const daLuu = !!plan && !sua;
   const duocLuu = ve.days.length > 0 && !!ve.start && !!ve.time;
@@ -447,7 +411,7 @@ function VeThang({ course, ga, chuaQua, plan, savePlan, homNay, sanSang, lich, l
         {homNay && sanSang && (conLai === 0 ? <p>{c.daHetN2}</p> : !ve.days.length ? <p>{c.chonNgay}</p> : !uoc ? <p>{c.chonBatDau}</p> : (
           <>
             <p>{c.duKien(uoc.moiTuan, uoc.tuan, c.thang(thang, nam))}</p>
-            <small>{c.uocTinh(conLai, gioMoiBai)}</small>
+            <small>{c.uocTinh(conLai, gioMoiBai, gioMoiBai * uoc.moiTuan)}</small>
           </>
         ))}
       </div>

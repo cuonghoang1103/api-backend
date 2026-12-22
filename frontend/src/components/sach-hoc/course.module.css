@@ -2306,6 +2306,16 @@
    vẫn hiện, nên không tự đọc bảng được. Nay ẩn cả romaji trong ô bảng (giữ chỗ để ô không nhảy cỡ). */
 .noRo .letterIpa { visibility: hidden; }
 
+/* Điện thoại, khoá có thêm hai nút furigana/pinyin (Nhật, Trung): một hàng dài 433px nên nút gia sư rơi khỏi mép phải
+   (22/12/2026) ⇒ tên khoá và tốc độ nghe xuống hàng hai. IELTS không có hai nút đó, vừa một hàng, giữ nguyên. */
+@media (max-width: 560px) {
+  .ja .barInner { flex-wrap: wrap; row-gap: 2px; }
+  .ja .barInner > .tutorBtn { margin-left: auto; }
+  .ja .barTitle { order: 1; flex: 1 1 120px; }
+  .ja .rateGroup { order: 2; }
+  .ja .barProgress .chipVach { display: none; }
+}
+
 /* ═══════════ Trang tổng quan RIÊNG của khoá (CoursePage › `tongQuan`, 22/12/2026) ═══════════
    Trang dùng cả bề ngang: mục lục thành ngăn kéo bên trái ở mọi cỡ màn, gia sư vẫn là cột phải từ 1280px.
    Chỉ khoá truyền `tongQuan` mới có các lớp này. */
@@ -2356,14 +2366,13 @@
   .root[data-khung] .barInner .btnLabel { display: none; }
   .root[data-khung] .barInner > .iconBtn { min-width: 44px; height: 44px; }
 }
-/* Điện thoại: thanh trên một hàng dài 433px nên nút gia sư rơi khỏi màn hình ⇒ hai hàng, nút hàng trên cao 44px. */
+/* Khoá có bảng màu riêng: nút hàng trên của thanh cao 44px, chia đều bề ngang. */
 @media (max-width: 560px) {
-  .root[data-khung] .barInner { flex-wrap: wrap; row-gap: 2px; padding: 4px 12px 6px; }
+  .root[data-khung] .barInner { padding: 4px 12px 6px; }
   .root[data-khung] .barInner > :is(.iconBtn, .tutorBtn) { flex: 1 1 44px; min-width: 0; height: 44px; justify-content: center; }
   .root[data-khung] .barProgress { font-size: 0; }
   .root[data-khung] .barProgress svg { width: 18px; height: 18px; }
-  .root[data-khung] .barProgress .chipVach { width: 16px; margin-left: 0; }
-  .root[data-khung] .barTitle { order: 1; flex: 1 1 120px; font-size: 14px; }
-  .root[data-khung] .rateGroup { order: 2; }
+  .root[data-khung] .barProgress .chipVach { display: inline-block; width: 16px; margin-left: 0; }
+  .root[data-khung] .barTitle { font-size: 14px; }
   .root[data-khung] .rateBtn { min-width: 40px; min-height: 32px; }
 }

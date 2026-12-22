@@ -69,13 +69,13 @@ const vi = {
 
   veThang: 'Vé tháng',
   den: 'N2',
-  thuHoc: 'Đi học vào các ngày',
+  thuHoc: 'Mở bài mới vào các ngày',
   thu: ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'],
   thuDai: ['Chủ nhật', 'Thứ hai', 'Thứ ba', 'Thứ tư', 'Thứ năm', 'Thứ sáu', 'Thứ bảy'],
   ngayDau: 'Ngày bắt đầu',
   gio: 'Giờ học',
   duKien: (k: number, tuan: number, thang: string) => `Học ${k} bài mỗi tuần thì còn khoảng ${tuan} tuần nữa là đi hết chặng N2, tầm ${thang}.`,
-  uocTinh: (con: number, gio: number) => `Ước tính theo số bài mỗi tuần: còn ${con} bài, mỗi ngày học một bài, mỗi bài trung bình khoảng ${gio} giờ nếu học hết mọi mục. Thấy nhiều thì chọn ít ngày hơn. Đi hết tuyến chưa có nghĩa là đỗ N2.`,
+  uocTinh: (con: number, gio: number, gioTuan: number) => `Ước tính theo số bài mỗi tuần: còn ${con} bài, mỗi ngày đã chọn mở một bài mới. Một bài trung bình khoảng ${gio} giờ nếu học hết mọi mục, tức khoảng ${gioTuan} giờ mỗi tuần. Muốn nhanh hơn thì chọn thêm ngày. Đi hết tuyến chưa có nghĩa là đỗ N2.`,
   chonNgay: 'Chọn ít nhất một ngày để tàu chạy.',
   chonBatDau: 'Chọn ngày bắt đầu để tính vé.',
   daHetN2: 'Bạn đã đi hết chặng N2. Giữ vé để ôn lại đều mỗi tuần.',
@@ -109,6 +109,18 @@ const vi = {
     'Trước buổi mới, dành 5 phút ôn từ vựng của ga trước.',
     'Chỗ nào chưa hiểu thì hỏi gia sư ngay trên trang.',
   ],
+
+  congMo: 'Chọn đúng thì cổng mở.',
+  congPhim: 'Dùng bàn phím thì bấm số thứ tự của đáp án.',
+  cau: (i: number, n: number) => `Câu ${i} trên ${n}`,
+  congDung: 'Đúng, cổng mở.',
+  congSai: (chu: string) => `Chưa đúng, cổng đóng. Đáp án là ${chu}.`,
+  banChonDung: 'bạn chọn, đúng',
+  dapAnDung: 'đáp án đúng',
+  banChonSai: 'bạn chọn, chưa đúng',
+  daLam: (x: number, n: number, dung: number) => `Đã làm ${x}/${n} câu, đúng ${dung}`,
+  chuaLam: (n: number) => `${n} câu, làm câu nào trước cũng được`,
+  lamLai: 'Làm lại',
 };
 
 const en: typeof vi = {
@@ -173,13 +185,13 @@ const en: typeof vi = {
 
   veThang: 'Commuter pass',
   den: 'N2',
-  thuHoc: 'Study days',
+  thuHoc: 'Start a new lesson on',
   thu: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'],
   thuDai: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
   ngayDau: 'Start date',
   gio: 'Study time',
   duKien: (k, tuan, thang) => `At ${k} ${k === 1 ? 'lesson' : 'lessons'} a week, the N2 section ends in about ${tuan} ${tuan === 1 ? 'week' : 'weeks'}, around ${thang}.`,
-  uocTinh: (con, gio) => `An estimate from your weekly pace: ${con} ${con === 1 ? 'lesson' : 'lessons'} left, one per study day, about ${gio} ${gio === 1 ? 'hour' : 'hours'} each if you do every section. If that is too much, pick fewer days. Finishing the line is not a guarantee of passing N2.`,
+  uocTinh: (con, gio, gioTuan) => `An estimate from your weekly pace: ${con} ${con === 1 ? 'lesson' : 'lessons'} left, a new one on each day you pick. A lesson takes about ${gio} ${gio === 1 ? 'hour' : 'hours'} if you do every section, so about ${gioTuan} ${gioTuan === 1 ? 'hour' : 'hours'} a week. Pick more days to go faster. Finishing the line is not a guarantee of passing N2.`,
   chonNgay: 'Pick at least one day to get the train moving.',
   chonBatDau: 'Pick a start date to work out your pass.',
   daHetN2: 'You have finished the N2 section. Keep the pass for a steady weekly review.',
@@ -213,6 +225,18 @@ const en: typeof vi = {
     'Before a new session, spend 5 minutes on the previous station’s vocabulary.',
     'Stuck on something? Ask the tutor right on the page.',
   ],
+
+  congMo: 'A right answer opens the gate.',
+  congPhim: 'On a keyboard, press the number of the option.',
+  cau: (i, n) => `Question ${i} of ${n}`,
+  congDung: 'Correct, the gate opens.',
+  congSai: (chu) => `Not quite, the gate stays shut. The answer is ${chu}.`,
+  banChonDung: 'your choice, correct',
+  dapAnDung: 'correct answer',
+  banChonSai: 'your choice, incorrect',
+  daLam: (x, n, dung) => `${x}/${n} answered, ${dung} correct`,
+  chuaLam: (n) => `${n} ${n === 1 ? 'question' : 'questions'}, in any order you like`,
+  lamLai: 'Start over',
 };
 
 export const CHU = { vi, en };

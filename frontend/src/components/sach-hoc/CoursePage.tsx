@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type ComponentType, type CSSProperties, type ReactNode } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { ArrowLeft, ArrowRight, Check, List, X, Clock, CalendarDays, BookOpen, Wrench, RotateCcw } from 'lucide-react';
@@ -13,6 +13,7 @@ import { Blocks, Inline } from './Blocks';
 import { GiaSu, type Turn } from './GiaSu';
 import { docLichSu, ghiLichSu, khoaLichSu, vaLuot } from './lichSuGiaSu';
 import { TutorCtx, CourseCtx, type TutorAsk } from './tutorContext';
+import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
 import { useTienDo, type Plan } from './useTienDo';
@@ -75,12 +76,14 @@ function viewToQuery(v: View): [string, string] {
  * Kế hoạch & tiến độ. Nội dung đến từ `course` (vd. IELTS trong
  * app/language/[code]/ielts/data.ts).
  */
-export default function CoursePage({ course, lessonExtra, tongQuan, khung }: {
+export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem = null, khung }: {
   course: Course;
   /** Khối thêm ở đầu mỗi bài (vd. thẻ 📷 Sách gốc của Dekiru, chỉ hiện với tài khoản được phép). */
   lessonExtra?: (lesson: Lesson, dayN: number | undefined) => ReactNode;
   /** Trang tổng quan riêng, thay "Kế hoạch & tiến độ" chung (vd. ga tàu của Dekiru). Không truyền ⇒ như cũ. */
   tongQuan?: (p: TongQuanProps) => ReactNode;
+  /** Cách vẽ trắc nghiệm riêng của khoá (vd. cổng soát vé). Không truyền ⇒ danh sách chung. */
+  tracNghiem?: ComponentType<{ b: KhoiMcq }> | null;
   /** Lớp CSS đặt lại biến màu --lh-* cho riêng khoá này. Không truyền ⇒ bộ màu chung. */
   khung?: string;
 }) {
@@ -446,6 +449,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, khung }: {
   return (
     <CourseCtx.Provider value={course}>
     <TutorCtx.Provider value={ctx}>
+    <TracNghiemCtx.Provider value={tracNghiem}>
       <div ref={gocRef} data-khung={khung ? '' : undefined} className={`${s.root} ${khung ?? ''} ${isJa ? s.ja : ''} ${isJa && !furi ? s.noFuri : ''} ${isJa && !roma ? s.noRo : ''}`}>
         <div className={s.bar}>
           <div className={s.barInner}>
@@ -852,6 +856,7 @@ export default function CoursePage({ course, lessonExtra, tongQuan, khung }: {
           </>
         )}
       </div>
+    </TracNghiemCtx.Provider>
     </TutorCtx.Provider>
     </CourseCtx.Provider>
   );

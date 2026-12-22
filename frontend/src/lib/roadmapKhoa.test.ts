@@ -38,7 +38,7 @@ test('tachSo — số bài và tên', () => {
   assert.equal(thoiLuongChu(0), '');
 });
 
-test('Không có meta ⇒ vẫn dựng đủ, lùi về mô tả + bài liền trước + thực hành cùng chương', () => {
+test('Không có meta ⇒ vẫn dựng đủ, KH-06 không bịa bài liên quan', () => {
   const sections: ChuongVao[] = [
     { id: 1, title: 'Chapter 1 — Basics|||Chương 1 — Cơ bản', sortOrder: 1, lessons: [
       { id: 11, slug: 'k-1-1', title: '1.1 — A|||1.1 — Bài A', description: 'Học A|||Học A tiếng Việt', sortOrder: 1, videoDurationSeconds: 600 },
@@ -60,12 +60,13 @@ test('Không có meta ⇒ vẫn dựng đủ, lùi về mô tả + bài liền t
   assert.equal(a.hoc, 'Học A tiếng Việt');
   assert.equal(a.trangThai, 'xong');
   assert.equal(b.trangThai, 'dang', 'bài chưa xong đầu tiên là "đang học"');
-  assert.match(b.canBiet, /Bài A/);
-  assert.deepEqual(b.canBietBai.map((x) => x.id), [11]);
-  assert.deepEqual(b.ketHopBai.map((x) => x.id), [13, 14]);
-  assert.equal(b.ketHop, '', 'thiếu mô tả ⇒ không tự bịa câu "kết hợp", chỉ có link thật');
+  assert.equal(b.canBiet, '');
+  assert.deepEqual([b.canBietBai, b.ketHopBai], [[], []], 'KH-06: bài liền trước/liền sau không phải "cần biết trước"');
+  assert.equal(b.ketHop, '');
   assert.equal(b.lamDuoc, '');
-  assert.equal(c2.nut[0].canBietBai[0].id, 14, 'bài đầu chương sau nối về bài cuối chương trước');
+  assert.deepEqual(c1.nut.map((n) => n.so), ['1.1', '1.2', '1.3', '1.4'], 'KH-16: lab và quiz có số đều');
+  assert.equal(c1.nut[2].ten, 'Lab 1 — Thực hành');
+  assert.deepEqual(c2.nut[0].canBietBai, []);
   assert.equal(c1.trangThai, 'dang');
   assert.deepEqual(r.chang.flatMap((c) => c.nut.map((n) => n.thuTu)), [0, 1, 2, 3, 4]);
 });
@@ -108,4 +109,10 @@ test('Khoá thật PostgreSQL + tệp meta thật: mọi bài có 4 ý, link "c�
   const loai = new Set(r.chang.flatMap((c) => c.nut.map((n) => n.loai)));
   for (const l of ['bat-dau', 'bai', 'lab', 'quiz', 'du-an', 'de-thi'] as const) assert.ok(loai.has(l), `thiếu loại ${l}`);
   assert.ok(r.chang.every((c) => c.hoc.length > 10), 'mọi chương có tóm tắt');
+});
+
+test('Dữ liệu giáo trình (id bài) thắng danh sách slug cũ; id lạ bị bỏ', () => {
+  const sec: ChuongVao[] = [{ id: 1, title: 'Chương 7 — J', lessons: [1, 2, 3].map((i) => ({ id: i, slug: `s${i}`, title: `7.${i} — B${i}`, sortOrder: i })) }];
+  const n = dungRoadmap(sec, { bai: { s2: { nenHocTruoc: [1, 999], dungLaiO: [3], namDuoc: ['a'], canBietBai: ['s3'] } } }).chang[0].nut[1];
+  assert.deepEqual([n.canBietBai.map((x) => x.id), n.ketHopBai.map((x) => x.id), n.xemTruoc.namDuoc], [[1], [3], ['a']]);
 });

@@ -389,41 +389,6 @@ html.theme-dark {
   letter-spacing: -0.02em;
 }
 
-/* ── 1h. Course map (SoDoKhoa) palette under ui-v2 ── */
-
-html.ui-v2 {
-  --sd-chuong-nen: var(--c-accent-soft);
-  --sd-chuong-chu: var(--c-text);
-  --sd-chuong-vien: var(--c-accent);
-  --sd-chuong-ray: var(--c-surface-3);
-  --sd-icon-nen: var(--c-accent);
-  --sd-truc: var(--c-border-strong);
-  --sd-fs-nho: 0.75rem;
-  --sd-loai: var(--c-text-3);
-  --sd-loai-nen: var(--c-surface-2);
-  --sd-loai-chu: var(--c-text-2);
-  --sd-nut-xong: var(--c-success-bg);
-  --sd-nut-phai: var(--c-surface);
-  --sd-nut-trai: var(--c-surface);
-  --sd-xong: var(--c-success);
-  --sd-xong-vien: var(--c-success);
-  --sd-tren-xong: var(--c-surface);
-  --sd-dang: var(--c-accent);
-  --sd-dang-bong: 0 0 0 2px var(--c-accent-soft);
-  --sd-tren-dang: var(--c-on-accent);
-  --sd-chua: var(--c-border-strong);
-  --sd-chon-bong: 0 0 0 2px var(--c-accent-soft);
-  --sd-nut-chinh: var(--c-accent);
-  --sd-tren-chinh: var(--c-on-accent);
-  --sd-ket-thuc: var(--c-success);
-  --sd-tren-ket-thuc: var(--c-surface);
-  --sd-khoi: var(--c-text-3);
-  --sd-chip-vien: var(--c-border);
-  --sd-chip-nen: var(--c-surface-2);
-  --sd-hoc-thu-nen: var(--c-success-bg);
-  --sd-ngan-dau: var(--c-surface);
-}
-
 /* ── 1i. Trang chủ v2: nút "Hỏi CuongMini" (FloatingAIAssistant ở "/") ──
    Nút này mượn biến `--color-ink/paper/rule` của `.landing-root` (trang chủ cũ). Trang chủ v2 không có lớp đó ⇒ nút mất
    nền, thành chữ trôi. Dựng lại theo token: nút phụ nổi (không tím đặc — nút tím duy nhất của màn là nút chính hero). */

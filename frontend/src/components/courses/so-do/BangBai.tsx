@@ -1,0 +1,87 @@
+'use client';
+
+/** Bảng chi tiết một bài trong sơ đồ khoá. Thiếu phần nào ẩn phần đó — không có dòng "đang được soạn". */
+import { useEffect, useRef, useState, type ReactNode } from 'react';
+import { ExternalLink } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import type { ChangRoadmap, NutRoadmap } from '@/lib/roadmapKhoa';
+import { lopSoDo as s } from '@/components/so-do-hoc/SoDoHoc';
+
+const T = {
+  vi: {
+    dong: 'Đóng', moRong: 'Mở rộng', thuNho: 'Thu nhỏ', nam: 'Học xong bạn nắm được', hoc: 'Học gì', khai: 'Khái niệm trong bài', truoc: 'Cần biết trước', sau: 'Sẽ dùng lại ở', kem: 'Học kèm khoá', nguon: 'Nguồn học',
+    lab: (p: number | null) => (p ? `Thực hành, ${p} phút` : 'Thực hành'), dat: 'Đạt khi: ', xemDu: 'Xem trước đầy đủ bài này', luiBai: 'Bài trước', toiBai: 'Bài sau', aria: 'Chi tiết bài', chuongHoc: 'Trong chương này',
+  },
+  en: {
+    dong: 'Close', moRong: 'Expand', thuNho: 'Collapse', nam: 'After this lesson you can', hoc: 'What you learn', khai: 'Key terms', truoc: 'Know first', sau: 'Used again in', kem: 'Pairs with course', nguon: 'Sources',
+    lab: (p: number | null) => (p ? `Practice, ${p} min` : 'Practice'), dat: 'Done when: ', xemDu: 'Full lesson preview', luiBai: 'Previous', toiBai: 'Next', aria: 'Lesson details', chuongHoc: 'In this chapter',
+  },
+};
+
+export type RuotBai = (p: { bai: number; duPhong: ReactNode; onCo: (co: boolean) => void }) => ReactNode;
+
+export interface BangBaiProps {
+  n: NutRoadmap; c: ChangRoadmap | undefined; lang: 'vi' | 'en'; meta: string; ten: { ten: string; phu: string };
+  truoc: NutRoadmap[]; sau: NutRoadmap[]; coLui: boolean; coToi: boolean; nut: string;
+  onDong: () => void; onChon: (id: number) => void; onLui: () => void; onToi: () => void; onVao: () => void;
+  /** Điểm gắn phần ruột "giáo trình" (`BangGiaoTrinh`): tự tải, thiếu thì tự lùi về `duPhong`; `onCo` báo có dữ liệu ⇒ hiện nút Mở rộng. */
+  ruot?: RuotBai;
+  xemDayDu?: string | null;
+  /** Lần tự mở đầu tiên không giành con trỏ. */
+  layConTro: boolean;
+}
+
+export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coToi, nut, onDong, onChon, onLui, onToi, onVao, ruot, xemDayDu, layConTro }: BangBaiProps) {
+  const t = T[lang];
+  const dauRef = useRef<HTMLHeadingElement>(null);
+  const cuonRef = useRef<HTMLDivElement>(null);
+  const [kn, setKn] = useState(0);
+  const [rong, setRong] = useState(false);
+  const [coGiaoTrinh, setCoGiaoTrinh] = useState(false);
+  useEffect(() => {
+    setKn(0); cuonRef.current?.scrollTo({ top: 0 });
+    if (layConTro) dauRef.current?.focus({ preventScroll: true });
+  }, [n.id, layConTro]);
+  const x = n.xemTruoc;
+  const lk = (ds: NutRoadmap[], tieuDe: string, lop: string) => ds.length > 0 && (
+    <><h3>{tieuDe}</h3><div className={cn(s.lq, lop)}>{ds.map((k) => <button key={k.id} type="button" onClick={() => onChon(k.id)}><i>{k.so ?? '•'}</i><span>{k.ten}</span></button>)}</div></>
+  );
+  const duPhong = (
+    <>
+      {x.namDuoc?.length ? <><h3>{t.nam}</h3><ul className={s.cot}>{x.namDuoc.slice(0, 5).map((l) => <li key={l}>{l}</li>)}</ul></>
+        : n.lamDuoc ? <><h3>{t.nam}</h3><p className={s.doan}>{n.lamDuoc}</p></> : null}
+      {n.hoc && !x.namDuoc?.length && <><h3>{t.hoc}</h3><p className={s.doan}>{n.hoc}</p></>}
+      {x.khaiNiem?.length ? (
+        <><h3>{t.khai}</h3><div className={s.tn}>{x.khaiNiem.map((k, i) => <button key={k.ten} type="button" aria-pressed={i === kn} onClick={() => setKn(i)}>{k.ten}</button>)}</div>
+          <p className={s.nghia} aria-live="polite">{x.khaiNiem[Math.min(kn, x.khaiNiem.length - 1)].nghia}</p></>
+      ) : null}
+      {(x.thucHanh?.de?.length || x.thucHanh?.phut) ? <><h3>{t.lab(x.thucHanh.phut)}</h3>{x.thucHanh.de?.length ? <ul className={s.cot}>{x.thucHanh.de.map((d) => <li key={d}>{d}</li>)}</ul> : null}{x.thucHanh.dat && <p className={s.mo}>{t.dat}{x.thucHanh.dat}</p>}</> : null}
+    </>
+  );
+  return (
+    <aside className={cn(s.phai, rong && coGiaoTrinh && s.phaiRong)} aria-label={t.aria}>
+      <div className={s.cuon} ref={cuonRef}>
+        <button type="button" className={s.dongBang} onClick={onDong}>{t.dong}</button>
+        {coGiaoTrinh && <button type="button" className={s.dongBang} aria-pressed={rong} onClick={() => setRong((v) => !v)}>{rong ? t.thuNho : t.moRong}</button>}
+        <p className={s.mo}>{meta}</p>
+        <h2 ref={dauRef} tabIndex={-1}>{ten.ten}</h2>
+        {ten.phu && <p className={s.mo}>{ten.phu}</p>}
+        {ruot ? ruot({ bai: n.id, duPhong, onCo: setCoGiaoTrinh }) : duPhong}
+        {n.canBiet && truoc.length === 0 && <><h3>{t.truoc}</h3><p className={s.doan}>{n.canBiet}</p></>}
+        {lk(truoc, t.truoc, s.lqTruoc)}
+        {lk(sau, t.sau, s.lqSau)}
+        {n.ketHopKhoa.length > 0 && <><h3>{t.kem}</h3><div className={s.ng}>{n.ketHopKhoa.map((k) => <a key={k.slug} href={`/courses/${k.slug}`} target="_blank" rel="noopener noreferrer">{k.ten}</a>)}</div></>}
+        {!coGiaoTrinh && x.nguon?.length ? (
+          <><h3>{t.nguon}</h3><div className={s.ng}>{x.nguon.map((k) => <a key={k.url} href={k.url} target="_blank" rel="noopener noreferrer">{k.ten} <ExternalLink size={13} aria-hidden="true" style={{ display: 'inline' }} />{k.deLam && <small>{k.deLam}</small>}</a>)}</div></>
+        ) : null}
+        {!n.coMoTa && c?.hoc && c.hoc !== n.hoc && <><h3>{t.chuongHoc}</h3><p className={cn(s.doan, s.mo)}>{c.hoc}</p></>}
+        {xemDayDu && <div className={s.xemThem}><a className={s.vien} href={xemDayDu}>{t.xemDu}</a></div>}
+      </div>
+      <div className={s.chan}>
+        <button type="button" className={s.vien} disabled={!coLui} onClick={onLui}>{t.luiBai}</button>
+        <button type="button" className={s.vien} disabled={!coToi} onClick={onToi}>{t.toiBai}</button>
+        <button type="button" className={s.chinh} onClick={onVao}>{nut}</button>
+      </div>
+    </aside>
+  );
+}

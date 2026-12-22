@@ -19,6 +19,7 @@ import { CHU_GOP_Y } from '@/lib/gopYKhoa';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import SoDoKhoa from '@/components/courses/so-do/SoDoKhoa';
+import { laChuongDeCuong } from '@/lib/hocNhanh';
 import { cn, pickLang } from '@/lib/utils';
 import type { BoChu, NgonNgu } from '@/components/courses/chuong-trinh/chu';
 import type { CHU_KHOA } from '@/components/courses/chuong-trinh/chuKhoa';
@@ -292,6 +293,7 @@ export function MucLucV2({
                     </span>
 
                     <span className="min-w-0 flex-1 break-words text-ct-body font-medium text-ct-text">
+                      {laChuongDeCuong(section.lessons ?? []) && <span className="mr-2 text-ct-sm font-normal text-ct-text-3">{nn === 'en' ? 'Syllabus' : 'Đề cương'}</span>}
                       {ten}
                     </span>
 
@@ -443,8 +445,12 @@ export function MucLucV2({
           yeuCau={requirementsList}
           hocDuoc={whatYouLearnList}
           nhanVao={(id) => (coQuyenHoc || laHocThu(id) ? undefined : k.dangKyDeHoc)}
-          onVaoHoc={onMoBaiSoDo}
-          moToanMan
+          onVaoHoc={(id) => {
+            // Bài chưa mở được ⇒ đóng sơ đồ để thấy chỗ đăng ký; mở được thì trang chuyển luôn sang bài.
+            if (!coQuyenHoc && !laHocThu(id)) setMoSoDo(false);
+            onMoBaiSoDo(id);
+          }}
+          tenKhoa={giaiMa(pickLang(course.title, locale))}
           onDong={() => setMoSoDo(false)}
         />
       )}

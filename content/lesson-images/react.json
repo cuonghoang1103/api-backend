@@ -1,0 +1,866 @@
+{
+ "rx-0-2-jsx": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-0-2-jsx-4c508bdabd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-0-2-jsx-4c508bdabd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn thợ may gần cửa sổ, bộ rập giấy trắng cắt theo hình thân áo và tay áo xếp trên tấm vải chưa cắt, phía sau treo một chiếc áo sơ mi đã may xong.",
+   "en": "Blank paper pattern pieces laid on uncut cloth, with a finished shirt hanging behind."
+  },
+  "chuThich": {
+   "vi": "Rập giấy tả chiếc áo nhưng chưa phải là áo. JSX tạo ra object mô tả như thế, React đọc xong mới dựng phần tử thật trên trang.",
+   "en": "A paper pattern describes a shirt but is not one. JSX produces a description object like that, and React reads it before building the real element."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn thợ may gần cửa sổ, bộ rập giấy trắng cắt theo hình thân áo và tay áo xếp trên tấm vải chưa cắt, phía sau treo một chiếc áo sơ mi đã may xong.\nVật chính: bộ rập giấy trên tấm vải. Chỉ một điểm nhấn màu đỏ ở chiếc gối cắm kim màu đỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9d33aa04d9"
+ },
+ "rx-0-3-js-cho-react": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-0-3-js-cho-react-92dcdcec4e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-0-3-js-cho-react-92dcdcec4e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn cà phê ngoài hiên buổi sáng, có hai miếng lót tròn bằng gỗ: trên miếng thứ nhất là một chiếc cốc sứ rỗng, miếng thứ hai để trống không có cốc.",
+   "en": "Two wooden coasters on a morning table, one holding an empty cup, the other holding nothing."
+  },
+  "chuThich": {
+   "vi": "Cốc rỗng vẫn là có cốc, miếng lót trống mới là chưa có gì. Toán tử ?? chỉ lấy giá trị thay thế khi gặp null hoặc undefined, còn số 0 và chuỗi rỗng thì giữ nguyên.",
+   "en": "An empty cup is still a cup, while a bare coaster has nothing on it. The ?? operator uses the fallback only for null or undefined, and keeps 0 and the empty string."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn cà phê ngoài hiên buổi sáng, có hai miếng lót tròn bằng gỗ: trên miếng thứ nhất là một chiếc cốc sứ rỗng, miếng thứ hai để trống không có cốc.\nVật chính: chiếc cốc rỗng và miếng lót không có cốc. Chỉ một điểm nhấn màu đỏ ở miếng lót không có cốc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "480f0f3389"
+ },
+ "rx-0-8-bat-dau-tai-day": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-0-8-bat-dau-tai-day-65714d61da.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-0-8-bat-dau-tai-day-65714d61da-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn bếp sáng, một chiếc bánh kem mẫu có đúng một quả dâu ở giữa mặt bánh đặt trên đế cao, bên cạnh hai bàn tay thợ bánh đang đặt một quả dâu vào giữa chiếc bánh kem thứ hai cho giống hệt.",
+   "en": "A finished sample cake topped with one strawberry on a stand, and a baker's hands placing a strawberry on a second cake to match it."
+  },
+  "chuThich": {
+   "vi": "Bạn chỉ cho thợ xem chiếc bánh cần có, các bước để thợ lo. Với React, bạn mô tả màn hình nên trông thế nào, React tự tìm cách sửa trang.",
+   "en": "You show the baker the finished cake and leave the steps to them. In React you describe how the screen should look, and React works out what to change."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn bếp sáng, một chiếc bánh kem mẫu có đúng một quả dâu ở giữa mặt bánh đặt trên đế cao, bên cạnh hai bàn tay thợ bánh đang đặt một quả dâu vào giữa chiếc bánh kem thứ hai cho giống hệt.\nVật chính: chiếc bánh mẫu có một quả dâu và chiếc bánh đang làm theo. Chỉ một điểm nhấn màu đỏ ở quả dâu ở giữa mỗi chiếc bánh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f6b3548252"
+ },
+ "rx-0-9-bat-dau-khi-khong-co": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-0-9-bat-dau-khi-khong-co-ca5a188f1e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-0-9-bat-dau-khi-khong-co-ca5a188f1e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một bình hoa nhỏ đặt trước hai tấm gương dựng đứng trên bàn gỗ sáng màu, cả hai gương đều phản chiếu đúng bình hoa đó.",
+   "en": "A small vase in front of two standing mirrors, both reflecting the same flower."
+  },
+  "chuThich": {
+   "vi": "Thay bông hoa thì cả hai gương đổi theo, không ai phải đi sửa từng gương. Màn hình cũng vậy khi mọi con số được tính từ một mảng dữ liệu.",
+   "en": "Change the flower and both mirrors follow, with nobody fixing each one. A screen stays consistent the same way when every number is computed from one array."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một bình hoa nhỏ đặt trước hai tấm gương dựng đứng trên bàn gỗ sáng màu, cả hai gương đều phản chiếu đúng bình hoa đó.\nVật chính: bình hoa thật và hai hình phản chiếu. Chỉ một điểm nhấn màu đỏ ở bông hoa duy nhất trong bình.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "21ec368108"
+ },
+ "rx-1-1-component": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-1-1-component-4103c66199.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-1-1-component-4103c66199-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khuôn gỗ làm bánh khắc hoa văn đơn giản đặt trên bàn phủ bột, bên cạnh là một hàng bánh nướng nhỏ giống hệt nhau in từ khuôn đó.",
+   "en": "A carved wooden mould on a floured table beside a row of identical pressed cakes."
+  },
+  "chuThich": {
+   "vi": "Cùng loại bột ép vào cùng một khuôn thì ra bánh giống nhau. Component thuần khiết cũng thế: cùng props và state thì cho cùng một giao diện.",
+   "en": "The same dough pressed in the same mould gives the same cake. A pure component works that way: same props and state, same UI."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khuôn gỗ làm bánh khắc hoa văn đơn giản đặt trên bàn phủ bột, bên cạnh là một hàng bánh nướng nhỏ giống hệt nhau in từ khuôn đó.\nVật chính: khuôn gỗ và hàng bánh giống hệt nhau. Chỉ một điểm nhấn màu đỏ ở chiếc khăn vải gấp dưới khuôn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "df171d0d8e"
+ },
+ "rx-1-2-props": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-1-2-props-1477ab443b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-1-2-props-1477ab443b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba khung kính gỗ giống hệt nhau dựng trên kệ sáng màu, mỗi khung ép một chiếc lá khô khác nhau.",
+   "en": "Three identical wooden frames on a shelf, each holding a different pressed leaf behind glass."
+  },
+  "chuThich": {
+   "vi": "Khung chỉ có một kiểu, cái lá bên trong do người treo chọn. Component cũng nhận props từ cha và chỉ hiển thị, không tự sửa props.",
+   "en": "The frame has one design, and whoever hangs it chooses the leaf. A component receives props from its parent and displays them, never changing them."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba khung kính gỗ giống hệt nhau dựng trên kệ sáng màu, mỗi khung ép một chiếc lá khô khác nhau.\nVật chính: ba khung giống nhau với ba chiếc lá khác nhau. Chỉ một điểm nhấn màu đỏ ở chiếc lá đỏ ở khung giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ddd55bfd2d"
+ },
+ "rx-1-3-danh-sach": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-1-3-danh-sach-1cc0ac5e06.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-1-3-danh-sach-1cc0ac5e06-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Thanh treo áo khoác bằng gỗ ở tiền sảnh, bốn chiếc áo mỗi chiếc có một thẻ da trống buộc vào khuy, một bàn tay đang treo thêm chiếc áo mới vào đầu hàng.",
+   "en": "Coats on a wooden rail, each with a blank leather tag tied to its button, as a hand adds a new coat at the front."
+  },
+  "chuThich": {
+   "vi": "Thẻ buộc vào chính chiếc áo thì chen thêm áo ở đầu hàng cũng không lẫn. Key nên là mã của phần tử, đừng dùng số thứ tự vì chèn một cái là mọi số đều lệch.",
+   "en": "A tag tied to the coat stays right even when another coat is added in front. Use the item's own id as the key, because an index shifts for every item after an insert."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Thanh treo áo khoác bằng gỗ ở tiền sảnh, bốn chiếc áo mỗi chiếc có một thẻ da trống buộc vào khuy, một bàn tay đang treo thêm chiếc áo mới vào đầu hàng.\nVật chính: các thẻ da buộc vào từng chiếc áo. Chỉ một điểm nhấn màu đỏ ở thẻ da của chiếc áo mới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ae6f350df3"
+ },
+ "rx-1-4-chia-nho": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-1-4-chia-nho-2c1e4f9438.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-1-4-chia-nho-2c1e4f9438-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chiếc bàn gỗ nhỏ đã lắp xong đặt cạnh các bộ phận của chiếc bàn thứ hai xếp gọn trên sàn: mặt bàn, bốn chân, một ngăn kéo.",
+   "en": "A small assembled wooden table next to the separate parts of a second one: top, four legs and a drawer."
+  },
+  "chuThich": {
+   "vi": "Nhìn chiếc bàn, thợ mộc thấy mặt bàn, chân và ngăn kéo. Nhìn bản vẽ giao diện, bạn cũng tập tách nó thành những component nhỏ, mỗi cái lo một việc.",
+   "en": "A carpenter looks at a table and sees a top, legs and a drawer. Look at a mock-up the same way and split it into small components, each with one job."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chiếc bàn gỗ nhỏ đã lắp xong đặt cạnh các bộ phận của chiếc bàn thứ hai xếp gọn trên sàn: mặt bàn, bốn chân, một ngăn kéo.\nVật chính: chiếc bàn hoàn chỉnh và các bộ phận tháo rời. Chỉ một điểm nhấn màu đỏ ở tay nắm ngăn kéo.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8a8ea045cb"
+ },
+ "rx-10-1-thiet-ke": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-10-1-thiet-ke-3245d62fdd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-10-1-thiet-ke-3245d62fdd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khay ươm cây nhiều ô trên bàn gỗ sáng, các ô ở tình trạng khác nhau: ô có mầm xanh, ô chỉ có đất, ô cây héo, ô úp chiếc cốc thuỷ tinh.",
+   "en": "A seedling tray whose cells differ: a green sprout, bare soil, a wilted plant, one covered by a glass."
+  },
+  "chuThich": {
+   "vi": "Vẽ thiết kế mà ô nào cũng xanh tốt là chưa đủ. Trước khi viết mã, hãy liệt kê mọi trạng thái của một ô: trống, kín, đang tải, lỗi, đã qua.",
+   "en": "A design where every cell is thriving is not finished. Before coding, list every state one cell can be in: free, taken, loading, failed, past."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khay ươm cây nhiều ô trên bàn gỗ sáng, các ô ở tình trạng khác nhau: ô có mầm xanh, ô chỉ có đất, ô cây héo, ô úp chiếc cốc thuỷ tinh.\nVật chính: khay ươm với các ô khác tình trạng. Chỉ một điểm nhấn màu đỏ ở nụ hoa nhỏ ở một ô.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "08c535b32e"
+ },
+ "rx-11-1-virtual-dom": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-11-1-virtual-dom-3db0e695b2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-11-1-virtual-dom-3db0e695b2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai tấm khay ghép gạch gốm nhỏ giống hệt nhau trên bàn, chỉ khác một viên, một bàn tay đang nhấc đúng viên đó ở khay bên phải ra.",
+   "en": "Two nearly identical trays of small ceramic tiles, with a hand lifting out the only tile that differs."
+  },
+  "chuThich": {
+   "vi": "Đặt hai khay cạnh nhau, thấy viên nào khác thì thay viên đó. React so bản mô tả mới với bản cũ rồi chỉ sửa đúng chỗ khác trên DOM thật.",
+   "en": "Put two trays side by side and replace only the tile that differs. React compares the new description with the old one and changes only that spot in the real DOM."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai tấm khay ghép gạch gốm nhỏ giống hệt nhau trên bàn, chỉ khác một viên, một bàn tay đang nhấc đúng viên đó ở khay bên phải ra.\nVật chính: viên gạch đang được thay. Chỉ một điểm nhấn màu đỏ ở viên gạch đang được nhấc.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "44364b02a8"
+ },
+ "rx-11-2-key-identity": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-11-2-key-identity-ad162e3427.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-11-2-key-identity-ad162e3427-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn cà phê nhỏ cạnh cửa sổ còn chiếc cốc uống dở và khăn quàng của khách trước, bàn tay một vị khách mới đang kéo ghế ra.",
+   "en": "A café table with the previous guest's half-finished cup and scarf as a new guest's hand pulls out the chair."
+  },
+  "chuThich": {
+   "vi": "Khách mới ngồi vào mà bàn chưa dọn thì đồ người trước còn nguyên. Cùng vị trí, cùng kiểu component thì React giữ state cũ, muốn bắt đầu mới hãy đổi key.",
+   "en": "A new guest sits down, but the last guest's things are still there. With the same type in the same position React keeps the old state, so change the key when you want a fresh start."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn cà phê nhỏ cạnh cửa sổ có chiếc cốc uống dở và khăn quàng của khách trước còn để lại, một vị khách mới chỉ thấy bàn tay và túi vải đang kéo ghế ra.\nVật chính: đồ khách trước để lại và bàn tay khách mới. Chỉ một điểm nhấn màu đỏ ở chiếc khăn quàng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9d5a1e004d"
+ },
+ "rx-11-3-strict-mode-ref": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-11-3-strict-mode-ref-91a55f8806.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-11-3-strict-mode-ref-91a55f8806-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân cỏ sau nhà buổi sáng, chiếc lều vải đã gấp gọn cạnh túi đựng, bên cạnh là một chiếc lều giống hệt đang được một đôi tay dựng lên.",
+   "en": "Hands pitching a canvas tent on a lawn, with an identical folded tent and its bag beside it."
+  },
+  "chuThich": {
+   "vi": "Dựng thử, dỡ xuống rồi dựng lại ở nhà thì lộ ngay chiếc cọc bị thiếu. StrictMode lúc phát triển cũng chạy effect, dọn, rồi chạy lại để lộ chỗ quên cleanup.",
+   "en": "Pitch the tent, take it down and pitch it again at home, and a missing peg shows up. In development StrictMode runs an effect, cleans up and runs it again to expose a forgotten cleanup."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân cỏ sau nhà buổi sáng, chiếc lều vải đã gấp gọn cạnh túi đựng, bên cạnh là một chiếc lều giống hệt đang được một đôi tay dựng lên.\nVật chính: chiếc lều đang được dựng thử. Chỉ một điểm nhấn màu đỏ ở những chiếc cọc lều.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "889d029cf6"
+ },
+ "rx-11-4-portal-error-boundary": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-11-4-portal-error-boundary-440dcc3e9d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-11-4-portal-error-boundary-440dcc3e9d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Căn nhà hai tầng nhìn từ bên ngoài lúc chạng vạng, các cửa sổ đều sáng đèn vàng, chỉ một ô cửa sổ tối đen.",
+   "en": "A two-storey house at dusk with every window lit except one dark window."
+  },
+  "chuThich": {
+   "vi": "Một phòng nhảy cầu dao mà cả nhà vẫn sáng. Error boundary giữ lỗi trong một phần của trang, phần đó hiện lời báo, các phần khác vẫn dùng được.",
+   "en": "One room trips its breaker and the rest of the house stays lit. An error boundary keeps a failure inside one part of the page, which shows a message while the rest keeps working."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Căn nhà hai tầng nhìn từ bên ngoài lúc chạng vạng, các cửa sổ đều sáng đèn vàng, chỉ một ô cửa sổ tối đen.\nVật chính: một cửa sổ tối giữa các cửa sổ sáng. Chỉ một điểm nhấn màu đỏ ở chiếc đèn lồng trước hiên.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1afa031668"
+ },
+ "rx-12-1-suspense-use": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-12-1-suspense-use-5cc9705774.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-12-1-suspense-use-5cc9705774-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp nhà buổi sáng, hai chiếc nồi đặt trên hai bếp cạnh nhau cùng đang bốc hơi một lúc.",
+   "en": "Two pots steaming side by side on two burners at the same time."
+  },
+  "chuThich": {
+   "vi": "Bắc cả hai nồi cùng lúc thì bữa ăn xong sớm hơn nấu xong nồi này mới bắc nồi kia. Các yêu cầu không phụ thuộc nhau cũng nên gửi song song, Suspense lo phần chờ.",
+   "en": "Start both pots together and dinner is ready sooner than cooking one after the other. Requests that do not depend on each other should also start in parallel, and Suspense handles the waiting."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp nhà buổi sáng, hai chiếc nồi đặt trên hai bếp cạnh nhau cùng đang bốc hơi một lúc.\nVật chính: hai chiếc nồi cùng sôi. Chỉ một điểm nhấn màu đỏ ở nắp của một chiếc nồi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ef1d5d5293"
+ },
+ "rx-12-2-transition": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-12-2-transition-da3811bd3d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-12-2-transition-da3811bd3d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Con đường làng hẹp giữa cánh đồng, chiếc xe tải chở rơm đã nép vào lề, một chiếc xe máy đang vượt lên đi trước.",
+   "en": "A hay truck pulled to the side of a narrow country road while a small motorbike passes ahead."
+  },
+  "chuThich": {
+   "vi": "Xe tải chậm nép vào để xe máy đi trước, rồi mới chạy tiếp. useTransition đánh dấu việc vẽ danh sách dài là việc chờ được, nên chữ bạn gõ hiện ngay.",
+   "en": "The slow truck pulls over for the motorbike and then carries on. useTransition marks a long list update as work that can wait, so the letters you type appear at once."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Con đường làng hẹp giữa cánh đồng, chiếc xe tải chở rơm đã nép vào lề, một chiếc xe máy nhỏ đang vượt lên đi trước, nhìn từ phía sau, không thấy mặt người lái.\nVật chính: xe tải nép lề và xe máy đi trước. Chỉ một điểm nhấn màu đỏ ở chiếc xe máy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "37e6e5c530"
+ },
+ "rx-12-4-compiler-rsc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-12-4-compiler-rsc-0bd0567660.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-12-4-compiler-rsc-0bd0567660-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ô cửa chuyển món giữa bếp và phòng ăn, một bàn tay đẩy ra đĩa thức ăn đã bày xong, phía sau trong bếp là chồng nồi và bao bột lớn.",
+   "en": "A finished plate passed through a serving hatch while heavy pots and flour sacks stay in the kitchen."
+  },
+  "chuThich": {
+   "vi": "Khách nhận đĩa món đã xong, nồi và bao bột ở lại trong bếp. Server Component chạy trên máy chủ và gửi kết quả ra, mã của nó không nằm trong gói tải về trình duyệt.",
+   "en": "Diners get the finished plate while the pots and flour stay in the kitchen. A Server Component runs on the server and sends its result, and its code is not in the browser bundle."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ô cửa chuyển món giữa bếp và phòng ăn, một bàn tay đẩy ra đĩa thức ăn đã bày xong, phía sau trong bếp là chồng nồi và bao bột lớn.\nVật chính: đĩa thức ăn qua ô cửa và đồ nặng ở lại trong bếp. Chỉ một điểm nhấn màu đỏ ở quả cà chua nhỏ trên đĩa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "acc8565b02"
+ },
+ "rx-13-1-compound-headless": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-13-1-compound-headless-d7a75b56ac.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-13-1-compound-headless-d7a75b56ac-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn gỗ sáng có một tay cầm tua vít kèm bộ đầu vít rời xếp ngay ngắn trong khay gỗ, bên cạnh là một con dao đa năng to kềnh bung ra quá nhiều lưỡi.",
+   "en": "A screwdriver handle with separate bits in a wooden tray, next to a bulky multi-tool with too many blades open."
+  },
+  "chuThich": {
+   "vi": "Con dao thêm mãi lưỡi thì càng khó cầm, còn đầu vít rời cần gì lắp nấy. Compound component cũng chia thành mảnh cùng dùng chung state để người dùng tự xếp, thay vì thêm mãi props.",
+   "en": "A knife with ever more blades gets hard to hold, while separate bits let you fit what you need. Compound components are pieces that share state and that you arrange yourself, instead of adding props forever."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn gỗ sáng có một tay cầm tua vít kèm bộ đầu vít rời xếp ngay ngắn trong khay gỗ, bên cạnh là một con dao đa năng to kềnh bung ra quá nhiều lưỡi.\nVật chính: tay cầm với đầu vít rời và con dao đa năng cồng kềnh. Chỉ một điểm nhấn màu đỏ ở tay cầm tua vít.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e04aaf180d"
+ },
+ "rx-13-2-hook-styling": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-13-2-hook-styling-6fdd3eb318.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-13-2-hook-styling-6fdd3eb318-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng giặt sáng, một chiếc tất đỏ nằm trên đống áo sơ mi vốn trắng nay ngả hồng vừa lấy ra khỏi chậu giặt.",
+   "en": "A red sock lying on white shirts that have turned pink in the wash."
+  },
+  "chuThich": {
+   "vi": "Giặt chung một chậu, chiếc tất làm phai màu cả đống áo. Hai file CSS toàn cục trùng tên class cũng đè lên nhau, CSS Modules cho mỗi component một tên riêng.",
+   "en": "Washed together, one sock tints every shirt. Two global stylesheets with the same class name also affect each other, and CSS Modules gives each component its own names."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng giặt sáng, một chiếc tất đỏ nằm trên đống áo sơ mi vốn trắng nay ngả hồng vừa lấy ra khỏi chậu giặt.\nVật chính: chiếc tất giữa những chiếc áo ngả hồng. Chỉ một điểm nhấn màu đỏ ở chiếc tất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5c30c8aa04"
+ },
+ "rx-13-3-danh-sach-dai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-13-3-danh-sach-dai-40746c425c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-13-3-danh-sach-dai-40746c425c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bức tranh cuộn thuỷ mặc rất dài trên bàn gỗ, hai đầu còn cuộn tròn dày, chỉ một đoạn phong cảnh núi ở giữa được mở ra để xem.",
+   "en": "A long ink landscape scroll with thick rolls at both ends and only a middle section open."
+  },
+  "chuThich": {
+   "vi": "Cuộn tranh dài nhưng mắt chỉ cần đoạn đang mở. Danh sách ảo cũng chỉ dựng những dòng đang ở trong khung nhìn, cuộn tới đâu dựng tới đó.",
+   "en": "The scroll is long, but you only need the open section. A virtualised list builds only the rows in view and creates others as you scroll to them."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bức tranh cuộn thuỷ mặc rất dài trên bàn gỗ, hai đầu còn cuộn tròn dày, chỉ một đoạn phong cảnh núi ở giữa được mở ra để xem.\nVật chính: đoạn tranh đang mở giữa hai cuộn. Chỉ một điểm nhấn màu đỏ ở dây buộc của một đầu cuộn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "47b27870c9"
+ },
+ "rx-13-4-bao-mat-i18n": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-13-4-bao-mat-i18n-1084edd698.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-13-4-bao-mat-i18n-1084edd698-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn cắm hoa cạnh cửa sổ, bàn tay đeo găng dày đang tuốt gai trên cành hồng, các gai rơi trên khăn vải, bên cạnh là cành hồng đã sạch gai.",
+   "en": "A gloved hand stripping thorns from a rose stem, thorns on a cloth and a clean stem beside it."
+  },
+  "chuThich": {
+   "vi": "Giữ bông hoa, bỏ gai rồi mới đưa cho khách. HTML do người khác viết cũng phải lọc bằng DOMPurify: giữ chữ đậm và danh sách, bỏ mã chạy được.",
+   "en": "Keep the flower and remove the thorns before giving it away. HTML written by others needs the same care: DOMPurify keeps bold text and lists and strips anything that can run."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn cắm hoa cạnh cửa sổ, bàn tay đeo găng dày đang tuốt gai trên cành hồng, các gai rơi trên khăn vải, bên cạnh là cành hồng đã sạch gai.\nVật chính: bàn tay đang tuốt gai cành hồng. Chỉ một điểm nhấn màu đỏ ở bông hồng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "105dd465b6"
+ },
+ "rx-14-1-xac-thuc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-14-1-xac-thuc-19d4c3b036.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-14-1-xac-thuc-19d4c3b036-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang sáng, ba người đứng chờ trước cánh cửa gỗ khoá, một người khác đang đi tới với chiếc chìa khoá trên tay, tất cả nhìn từ phía sau.",
+   "en": "Three people seen from behind waiting at a locked door while one person returns with a key."
+  },
+  "chuThich": {
+   "vi": "Ba người chờ nhưng chỉ cần một người đi lấy chìa mới. Nhiều request cùng nhận 401 cũng nên chờ chung một lần làm mới token, rồi tất cả được gửi lại.",
+   "en": "Three people wait, and one trip for the new key is enough. When several requests get a 401, they should share a single token refresh and then all be sent again."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang sáng, ba người đứng chờ trước cánh cửa gỗ khoá nhìn từ phía sau, một người khác đang đi dọc hành lang quay lại với chiếc chìa khoá trên tay, không thấy mặt.\nVật chính: chiếc chìa khoá trên tay người quay lại. Chỉ một điểm nhấn màu đỏ ở dây đeo của chiếc chìa khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7cc83d56fb"
+ },
+ "rx-14-2-api-that": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-14-2-api-that-dfc8ceaf24.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-14-2-api-that-dfc8ceaf24-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy gửi áo khoác ở nhà hát, một bàn tay đưa chiếc thẻ gỗ tròn trơn cho nhân viên, phía sau trên thanh treo đúng một chiếc áo có thẻ cùng loại.",
+   "en": "A hand presenting a plain round wooden token at a coat check, with one coat behind carrying a matching token."
+  },
+  "chuThich": {
+   "vi": "Đưa lại cùng một thẻ thì vẫn nhận đúng chiếc áo đó, không ai gửi thêm áo mới. Gửi lại POST với cùng Idempotency-Key cũng chỉ tạo một lịch hẹn.",
+   "en": "Show the same token twice and you still get that one coat. Retrying a POST with the same Idempotency-Key also creates only one appointment."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy gửi áo khoác ở nhà hát, một bàn tay đưa chiếc thẻ gỗ tròn trơn cho nhân viên, phía sau trên thanh treo đúng một chiếc áo có thẻ cùng loại.\nVật chính: thẻ gỗ trên tay và chiếc áo có thẻ giống vậy. Chỉ một điểm nhấn màu đỏ ở chiếc áo khoác mang thẻ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "38abd87728"
+ },
+ "rx-14-3-build-deploy": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-14-3-build-deploy-7da84463bc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-14-3-build-deploy-7da84463bc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sảnh chờ sáng sủa, chiếc vali nhỏ vừa khít trong khung kim loại đo hành lý, cạnh đó là chiếc vali lớn hơn đứng ngoài vì không lọt.",
+   "en": "A small suitcase fitting a metal baggage sizer, with a larger suitcase standing outside because it does not fit."
+  },
+  "chuThich": {
+   "vi": "Vali quá cỡ bị giữ ngay ở cửa, trước khi lên máy bay. Ngân sách bundle trong CI cũng chặn bản build tải lúc đầu quá nặng trước khi nó lên production.",
+   "en": "An oversized case is stopped at the gate, before the flight. A bundle budget in CI also stops a build whose initial download is too heavy before it reaches production."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sảnh chờ sáng sủa, chiếc vali nhỏ vừa khít trong khung kim loại đo hành lý, cạnh đó là chiếc vali lớn hơn đứng ngoài vì không lọt.\nVật chính: vali nhỏ vừa khung và vali lớn không vừa. Chỉ một điểm nhấn màu đỏ ở chiếc vali lớn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "db829bf450"
+ },
+ "rx-2-1-use-state": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-2-1-use-state-70bfc23dfc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-2-1-use-state-70bfc23dfc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên bàn bếp có một đĩa còn đúng hai quả cam, cạnh đó là một tấm ảnh in lấy ngay viền trắng chụp chính chiếc đĩa ấy khi còn ba quả cam.",
+   "en": "A plate with two oranges beside an instant photo of the same plate when it held three."
+  },
+  "chuThich": {
+   "vi": "Tấm ảnh giữ nguyên khoảnh khắc đã chụp dù chiếc đĩa đã khác. State trong một lần render cũng là ảnh chụp: gọi set xong, biến trong lần render đó vẫn là giá trị cũ.",
+   "en": "The photo keeps the moment it was taken even after the plate changes. State within one render is a snapshot too: after you call the setter, the variable in that render still holds the old value."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên bàn bếp có một đĩa còn đúng hai quả cam, cạnh đó là một tấm ảnh in lấy ngay viền trắng chụp chính chiếc đĩa ấy khi còn ba quả cam.\nVật chính: tấm ảnh chụp ba quả cam cạnh chiếc đĩa còn hai quả. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp nhỏ trên mép ảnh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7e5dccaaf0"
+ },
+ "rx-2-2-su-kien": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-2-2-su-kien-fdbd8848a3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-2-2-su-kien-fdbd8848a3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chậu nước đá ngoài vườn lúc sáng sớm, một viên sỏi vừa rơi xuống giữa làm mặt nước lan ra nhiều vòng sóng tròn tới tận vành chậu.",
+   "en": "Ripples spreading from a pebble dropped in the middle of a stone water basin out to its rim."
+  },
+  "chuThich": {
+   "vi": "Sóng bắt đầu ở chỗ viên sỏi rồi lan dần ra ngoài. Cú bấm cũng nổi bọt như vậy: từ nút, lên thẻ cha, lên tiếp, cho tới khi có nơi gọi stopPropagation.",
+   "en": "Ripples start at the pebble and travel outward. A click bubbles the same way: from the button to its parent and on up, until something calls stopPropagation."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chậu nước đá ngoài vườn lúc sáng sớm, một viên sỏi vừa rơi xuống giữa làm mặt nước lan ra nhiều vòng sóng tròn tới tận vành chậu.\nVật chính: các vòng sóng lan từ tâm ra ngoài. Chỉ một điểm nhấn màu đỏ ở viên sỏi vừa chạm nước.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ecca136971"
+ },
+ "rx-2-3-object-array": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-2-3-object-array-bbbee1f72b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-2-3-object-array-bbbee1f72b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy nhận hàng bằng gỗ, một bàn tay đang nhấc chiếc hộp giấy mới tinh có dây buộc, chiếc hộp cũ móp góc nằm nguyên ở mép quầy.",
+   "en": "A hand lifting a brand new tied box from a wooden counter while the old dented box stays at the edge."
+  },
+  "chuThich": {
+   "vi": "Nếu người nhận chỉ xem có phải hộp mới không, thì đổi đồ trong hộp cũ sẽ chẳng ai hay. React so tham chiếu, nên hãy tạo object hoặc mảng mới thay vì sửa cái cũ.",
+   "en": "If the receiver only checks whether the box is new, swapping things inside the old box goes unnoticed. React compares references, so create a new object or array instead of editing the old one."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy nhận hàng bằng gỗ, một bàn tay đang nhấc chiếc hộp giấy mới tinh có dây buộc, chiếc hộp cũ móp góc nằm nguyên ở mép quầy.\nVật chính: chiếc hộp mới và chiếc hộp cũ. Chỉ một điểm nhấn màu đỏ ở dây buộc trên hộp mới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5763656ef6"
+ },
+ "rx-2-4-dat-state": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-2-4-dat-state-ca060a8584.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-2-4-dat-state-ca060a8584-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hành lang nhà gỗ nhìn từ trên cao, hai cánh cửa phòng cạnh nhau đều mở, trên bức tường chung giữa hai cửa treo một chiếc nhiệt kế tròn lớn mặt trơn chỉ có kim.",
+   "en": "A hallway with two open doors side by side and one round thermometer with a plain face on the wall between them."
+  },
+  "chuThich": {
+   "vi": "Hai phòng cùng nhìn một chiếc nhiệt kế thì không bao giờ cãi nhau về nhiệt độ. Khi hai component cần chung một giá trị, hãy đưa state lên component cha gần nhất của cả hai.",
+   "en": "Two rooms reading one thermometer never disagree about the temperature. When two components need the same value, move the state up to their closest common parent."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hành lang nhà gỗ nhìn từ trên cao, hai cánh cửa phòng cạnh nhau đều mở, trên bức tường chung giữa hai cửa treo một chiếc nhiệt kế tròn lớn mặt trơn chỉ có kim.\nVật chính: chiếc nhiệt kế treo giữa hai cửa phòng. Chỉ một điểm nhấn màu đỏ ở chiếc kim trên mặt nhiệt kế.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4d6d3923b9"
+ },
+ "rx-3-1-controlled": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-3-1-controlled-ab8c426e1b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-3-1-controlled-ab8c426e1b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trên mặt bàn gỗ, một con rối gỗ treo bằng dây dưới bàn tay điều khiển, cạnh nó là một chú ếch thiếc lên dây cót đang tự nhảy.",
+   "en": "A wooden marionette held by strings from a hand, next to a wind-up tin frog hopping by itself."
+  },
+  "chuThich": {
+   "vi": "Con rối cử động theo từng sợi dây, con ếch lên cót thì tự chạy. Ô kiểm soát lấy chữ từ state ở mỗi phím gõ, còn ô không kiểm soát tự giữ chữ và bạn đọc khi cần.",
+   "en": "The marionette moves only by its strings, while the wound-up frog runs on its own. A controlled input takes its text from state on every key press, and an uncontrolled one keeps its own text until you read it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Trên mặt bàn gỗ, một con rối gỗ treo bằng dây dưới bàn tay điều khiển, cạnh nó là một chú ếch thiếc lên dây cót đang tự nhảy.\nVật chính: con rối dây và con ếch dây cót. Chỉ một điểm nhấn màu đỏ ở chìa vặn dây cót trên lưng ếch.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "98138f4e73"
+ },
+ "rx-3-2-react-hook-form": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-3-2-react-hook-form-f85f02c8d6.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-3-2-react-hook-form-f85f02c8d6-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn sơ chế rau củ: bên trái là giỏ cà rốt còn dính đất, ở giữa chậu nước rửa, bên phải là tấm gỗ khoét một lỗ tròn để đo cỡ và rổ cà rốt sạch.",
+   "en": "Muddy carrots, a washing bowl, a wooden board with a sizing hole and a basket of clean carrots."
+  },
+  "chuThich": {
+   "vi": "Củ nào cũng rửa sạch rồi mới đo cỡ, chỉ củ đạt mới vào rổ. Schema Zod cũng dọn dữ liệu người dùng gõ, kiểm theo luật, rồi mới giao cho hàm gửi form.",
+   "en": "Every carrot is washed, then sized, and only good ones reach the basket. A Zod schema cleans what the user typed and checks the rules before the submit handler gets it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn sơ chế rau củ: bên trái là giỏ cà rốt còn dính đất, ở giữa chậu nước rửa, bên phải là tấm gỗ khoét một lỗ tròn để đo cỡ và rổ cà rốt sạch.\nVật chính: tấm gỗ có lỗ đo cỡ và rổ cà rốt sạch. Chỉ một điểm nhấn màu đỏ ở chiếc rổ đựng cà rốt sạch.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8cbd33fd04"
+ },
+ "rx-3-3-loi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-3-3-loi-6a9060ceaf.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-3-3-loi-6a9060ceaf-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy nhận thư bằng gỗ, cửa chớp nhỏ đã kéo xuống gần kín sau khi một phong bì trắng được đưa vào bên trong, một bàn tay cầm phong bì thứ hai dừng lại ở bên ngoài.",
+   "en": "A counter shutter almost closed after taking one white envelope while a hand with a second envelope waits outside."
+  },
+  "chuThich": {
+   "vi": "Nhận xong một phong bì, quầy khép cửa để xử lý rồi mới nhận tiếp. Khi form đang gửi, hãy khoá nút để một cú bấm đúp không tạo ra hai yêu cầu.",
+   "en": "After taking one envelope the counter closes until it has been handled. While a form is submitting, disable the button so a double click does not send two requests."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy nhận thư bằng gỗ, cửa chớp nhỏ đã kéo xuống gần kín sau khi một phong bì trắng được đưa vào bên trong, một bàn tay cầm phong bì thứ hai dừng lại ở bên ngoài.\nVật chính: cửa chớp đang khép và phong bì thứ hai ở ngoài. Chỉ một điểm nhấn màu đỏ ở dấu sáp niêm phong trên phong bì thứ hai.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "bcc1586b75"
+ },
+ "rx-3-4-tieng-viet": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-3-4-tieng-viet-12eea10a1b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-3-4-tieng-viet-12eea10a1b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Xưởng gốm, hai bàn tay dính đất đang nắn miệng một chiếc bình còn ướt trên bàn xoay, phía sau là cửa lò nung gạch đang mở và trống.",
+   "en": "Clay-covered hands shaping a wet vase on a wheel, with an open empty kiln behind."
+  },
+  "chuThich": {
+   "vi": "Bình còn ướt thì chưa ai đem nung. Chữ có dấu đang được bộ gõ soạn cũng vậy: Enter lúc này là để chốt chữ, hãy kiểm isComposing trước khi gửi.",
+   "en": "Nobody fires a vase that is still being shaped. Text being composed by an input method is the same: Enter then confirms the word, so check isComposing before sending."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Xưởng gốm, hai bàn tay dính đất đang nắn miệng một chiếc bình còn ướt trên bàn xoay, phía sau là cửa lò nung gạch đang mở và trống.\nVật chính: chiếc bình ướt đang nắn trên bàn xoay. Chỉ một điểm nhấn màu đỏ ở chiếc tạp dề của người thợ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6f4489a3c6"
+ },
+ "rx-4-1-use-effect": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-4-1-use-effect-db89d0f3af.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-4-1-use-effect-db89d0f3af-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vườn rau buổi sáng, một bàn tay đang vặn khoá vòi nước đồng trên cột gỗ, ống tưới cuộn gọn bên dưới và luống rau vừa tưới còn ướt.",
+   "en": "A hand turning off a brass garden tap, the hose coiled below and the watered bed still wet."
+  },
+  "chuThich": {
+   "vi": "Mở vòi khi vào vườn thì nhớ khoá trước khi đi. Effect mở kết nối hay hẹn giờ cũng cần hàm cleanup để dọn trước lần chạy sau và khi component bị gỡ.",
+   "en": "If you open the tap when you arrive, close it before you leave. An effect that opens a connection or a timer needs a cleanup function, run before the next effect and when the component goes away."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vườn rau buổi sáng, một bàn tay đang vặn khoá vòi nước đồng trên cột gỗ, ống tưới cuộn gọn bên dưới và luống rau vừa tưới còn ướt.\nVật chính: bàn tay khoá vòi nước. Chỉ một điểm nhấn màu đỏ ở tay vặn của vòi nước.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1876e1a0e8"
+ },
+ "rx-4-2-khong-can": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-4-2-khong-can-13f0893d9a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-4-2-khong-can-13f0893d9a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khay giấy đựng trứng còn bảy quả trên bàn bếp, bên cạnh là một mảnh giấy ghi chú trống bị vò nhăn.",
+   "en": "A cardboard egg tray with seven eggs next to a crumpled blank note."
+  },
+  "chuThich": {
+   "vi": "Muốn biết còn mấy quả thì cứ đếm khay, ghi ra giấy chỉ thêm thứ có thể sai. Giá trị tính được từ state thì tính ngay lúc render, không cần effect để đồng bộ.",
+   "en": "To know how many eggs are left, count the tray, because a note is one more thing to get wrong. If a value can be computed from state, compute it during render instead of syncing it in an effect."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khay giấy đựng trứng còn bảy quả trên bàn bếp, bên cạnh là một mảnh giấy ghi chú trống bị vò nhăn.\nVật chính: khay trứng còn bảy quả và mảnh giấy vò. Chỉ một điểm nhấn màu đỏ ở một quả trứng nhuộm đỏ trong khay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "35ff8c2e8d"
+ },
+ "rx-4-3-vong-lap": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-4-3-vong-lap-4bd5268ca1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-4-3-vong-lap-4bd5268ca1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân gạch buổi chiều, một chú chó lông nâu đang xoay vòng tròn đuổi theo chính chiếc đuôi của mình.",
+   "en": "A brown dog spinning in circles on a brick yard, chasing its own tail."
+  },
+  "chuThich": {
+   "vi": "Chú chó càng đuổi thì chiếc đuôi càng chạy. Effect đặt lại đúng thứ nó phụ thuộc cũng tự kích hoạt mình mãi, nên hãy xem lại mảng dependency.",
+   "en": "The faster the dog runs, the faster the tail moves away. An effect that sets the very thing it depends on keeps triggering itself, so check its dependency array."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân gạch buổi chiều, một chú chó lông nâu đang xoay vòng tròn đuổi theo chính chiếc đuôi của mình.\nVật chính: chú chó xoay vòng đuổi đuôi. Chỉ một điểm nhấn màu đỏ ở chiếc vòng cổ của chú chó.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "371a279165"
+ },
+ "rx-4-4-custom-hook": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-4-4-custom-hook-db515447ad.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-4-4-custom-hook-db515447ad-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai chiếc đồng hồ cát giống hệt nhau đứng trên bệ cửa sổ, một chiếc cát đã chảy quá nửa xuống dưới, chiếc kia mới bắt đầu chảy.",
+   "en": "Two identical hourglasses on a windowsill, one more than half run through and the other just started."
+  },
+  "chuThich": {
+   "vi": "Hai đồng hồ làm theo một mẫu nhưng cát của ai nấy chảy. Hai component dùng chung một custom hook là dùng chung logic, còn state thì mỗi bên một bản riêng.",
+   "en": "Both hourglasses follow one design, yet each has its own sand. Two components using the same custom hook share the logic, and each keeps its own separate state."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai chiếc đồng hồ cát giống hệt nhau đứng trên bệ cửa sổ, một chiếc cát gần chảy hết xuống dưới, chiếc kia mới bắt đầu chảy.\nVật chính: hai đồng hồ cát cùng kiểu với lượng cát khác nhau. Chỉ một điểm nhấn màu đỏ ở cát trong chiếc mới bắt đầu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a731b5bc93"
+ },
+ "rx-5-1-context": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-5-1-context-00d9de8e59.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-5-1-context-00d9de8e59-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mặt sau ngôi nhà gỗ ba tầng, chiếc giỏ mây treo bằng dây ròng rọc đang được thả từ ban công tầng ba xuống thẳng sân, đi ngang qua ban công tầng hai không có ai.",
+   "en": "A wicker basket on a pulley rope lowered from a third-floor balcony straight to the yard, passing an empty second-floor balcony."
+  },
+  "chuThich": {
+   "vi": "Chiếc giỏ xuống thẳng sân, tầng hai không phải nhận rồi chuyển tiếp. Context đưa giá trị từ component trên cao tới component ở sâu mà không phải truyền props qua từng tầng.",
+   "en": "The basket goes straight down, and the second floor never has to pass it on. Context brings a value from a component high up to one deep below without handing props through every level."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mặt sau ngôi nhà gỗ ba tầng, chiếc giỏ mây treo bằng dây ròng rọc đang được thả từ ban công tầng ba xuống thẳng sân, đi ngang qua ban công tầng hai không có ai.\nVật chính: chiếc giỏ mây trên dây ròng rọc. Chỉ một điểm nhấn màu đỏ ở tấm khăn phủ trên giỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "516fd8da31"
+ },
+ "rx-5-2-reducer": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-5-2-reducer-43fd2bf991.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-5-2-reducer-43fd2bf991-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kho đồ nghề sau quầy gỗ chỉ có một ô cửa nhỏ, một bàn tay từ bên trong đưa ra chiếc cưa, trên quầy có xấp phiếu trống.",
+   "en": "A tool store behind a counter with a single small window, a hand passing out a saw, blank slips on the counter."
+  },
+  "chuThich": {
+   "vi": "Không ai tự vào kho lấy đồ, mọi yêu cầu đều đưa phiếu qua một ô cửa. Với useReducer, component chỉ dispatch hành động, mọi luật đổi state nằm ở một reducer.",
+   "en": "Nobody walks into the store, every request goes as a slip through one window. With useReducer, components only dispatch actions, and all the rules for changing state live in one reducer."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kho đồ nghề sau quầy gỗ chỉ có một ô cửa nhỏ, một bàn tay từ bên trong đưa ra chiếc cưa, trên quầy có xấp phiếu trống.\nVật chính: ô cửa duy nhất và bàn tay thủ kho. Chỉ một điểm nhấn màu đỏ ở cán của chiếc cưa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "917c084979"
+ },
+ "rx-5-3-zustand": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-5-3-zustand-d15d1bed5d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-5-3-zustand-d15d1bed5d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ thư gỗ có nhiều ô nhỏ ở sảnh chung cư cũ, chỉ một ô vừa có phong bì mới, một bàn tay đang lấy đúng phong bì đó.",
+   "en": "A wall of small wooden mail slots where only one holds a new envelope, being taken by a hand."
+  },
+  "chuThich": {
+   "vi": "Cả tủ dùng chung nhưng nhà nào chỉ để ý ô của nhà mình. Với Zustand, component chọn đúng phần state nó cần bằng selector, phần khác đổi thì nó không render lại.",
+   "en": "The cabinet is shared, yet each home watches only its own slot. With Zustand, a component selects just the state it needs, and it does not re-render when other parts change."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ thư gỗ có nhiều ô nhỏ ở sảnh chung cư cũ, chỉ một ô vừa có phong bì mới, một bàn tay đang lấy đúng phong bì đó.\nVật chính: ô thư có phong bì mới giữa các ô trống. Chỉ một điểm nhấn màu đỏ ở phong bì trong ô thư.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d6c4a397fa"
+ },
+ "rx-5-4-url-state": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-5-4-url-state-3534eb3c40.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-5-4-url-state-3534eb3c40-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một cuốn sách bìa vải trơn đang gấp lại trên ghế bành cạnh cửa sổ, dải ruy băng đánh dấu trang thò ra dưới mép sách, cạnh đó là chiếc chăn len.",
+   "en": "A closed plain cloth-covered book on an armchair with a ribbon bookmark showing at the bottom edge."
+  },
+  "chuThich": {
+   "vi": "Gấp sách lại, mở ra vẫn đúng trang nhờ dải ruy băng. Bộ lọc nằm trong URL cũng còn nguyên sau khi F5, và gửi link cho bạn bè thì họ thấy đúng danh sách ấy.",
+   "en": "Close the book and the ribbon still opens it at your page. Filters kept in the URL survive a refresh, and anyone you send the link to sees the same list."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một cuốn sách bìa vải trơn đang gấp lại trên ghế bành cạnh cửa sổ, dải ruy băng đánh dấu trang thò ra dưới mép sách, cạnh đó là chiếc chăn len.\nVật chính: cuốn sách gấp với dải đánh dấu. Chỉ một điểm nhấn màu đỏ ở dải ruy băng đánh dấu trang.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cd5b7d26a7"
+ },
+ "rx-6-1-fetch": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-6-1-fetch-e44e0f614b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-6-1-fetch-e44e0f614b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Con suối nhỏ lúc bình minh, một thuyền giấy trắng mắc lại sau hòn đá ở phía trên, chiếc thuyền giấy thứ hai thả sau đã tới bờ sỏi ở phía dưới.",
+   "en": "A white paper boat stuck behind a stone upstream while a second paper boat has already reached the pebble bank."
+  },
+  "chuThich": {
+   "vi": "Thuyền thả trước chưa chắc tới trước. Hai lần fetch cũng vậy: câu trả lời cũ về muộn có thể đè lên câu mới, nên hãy huỷ yêu cầu cũ bằng AbortController.",
+   "en": "The boat released first does not always arrive first. Two fetches behave the same way: a late old answer can overwrite the new one, so cancel the old request with AbortController."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Con suối nhỏ lúc bình minh, một thuyền giấy trắng mắc lại sau hòn đá ở phía trên, chiếc thuyền giấy thứ hai thả sau đã tới bờ sỏi ở phía dưới.\nVật chính: hai chiếc thuyền giấy ở hai vị trí. Chỉ một điểm nhấn màu đỏ ở chiếc thuyền giấy tới bờ trước.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c8559e61d0"
+ },
+ "rx-6-2-tanstack": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-6-2-tanstack-fee3f2d3dc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-6-2-tanstack-fee3f2d3dc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tiệm bánh buổi sớm, một bàn tay đang đưa ổ bánh từ kệ gỗ cho khách, phía sau lò gạch đang nướng mẻ bánh mới.",
+   "en": "A hand giving a loaf from the shelf to a customer while a new batch bakes in a brick oven behind."
+  },
+  "chuThich": {
+   "vi": "Khách nhận ngay ổ bánh có sẵn, trong lúc mẻ mới đang nướng. TanStack Query cũng hiện dữ liệu trong cache trước, thấy đã cũ thì tải lại ở phía sau rồi thay vào.",
+   "en": "The customer gets a loaf from the shelf right away while the next batch bakes. TanStack Query also shows cached data first, and if it is stale, refetches in the background and swaps it in."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tiệm bánh buổi sớm, một bàn tay đang đưa ổ bánh từ kệ gỗ cho khách, phía sau lò gạch đang nướng mẻ bánh mới.\nVật chính: ổ bánh trên kệ đưa đi và mẻ bánh trong lò. Chỉ một điểm nhấn màu đỏ ở chiếc khăn lót tay của thợ bánh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "cb24428ef0"
+ },
+ "rx-6-3-mutation": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-6-3-mutation-7e6fd2b293.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-6-3-mutation-7e6fd2b293-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn may cạnh cửa sổ, chiếc túi áo được ghim tạm lên thân áo vải xám bằng vài chiếc kim ghim, kim chỉ và cuộn chỉ để sẵn bên cạnh.",
+   "en": "A pocket pinned temporarily onto grey cloth, with needle and thread ready beside it."
+  },
+  "chuThich": {
+   "vi": "Ghim tạm để thấy ngay kết quả, không ổn thì rút ghim ra. Cập nhật lạc quan cũng đổi giao diện trước khi máy chủ trả lời, và hoàn tác nếu máy chủ báo lỗi.",
+   "en": "Pin the pocket first to see the result, and pull the pins if it is wrong. An optimistic update changes the screen before the server answers, and rolls back if the server reports an error."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn may cạnh cửa sổ, chiếc túi áo được ghim tạm lên thân áo vải xám bằng vài chiếc kim ghim, kim chỉ và cuộn chỉ để sẵn bên cạnh.\nVật chính: chiếc túi áo ghim tạm bằng kim. Chỉ một điểm nhấn màu đỏ ở đầu của các chiếc kim ghim.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5b418e907d"
+ },
+ "rx-6-4-loi-api": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-6-4-loi-api-20a11b2c13.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-6-4-loi-api-20a11b2c13-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc đĩa sứ trắng xếp ngang trên bàn ăn sáng màu: đĩa thứ nhất đậy nắp chuông bạc, đĩa thứ hai vỡ làm đôi, đĩa thứ ba sạch và trống.",
+   "en": "Three white plates in a row: one under a silver cover, one broken in two, one clean and empty."
+  },
+  "chuThich": {
+   "vi": "Đĩa còn đậy, đĩa vỡ và đĩa trống là ba chuyện khác nhau. Màn hình cũng cần nói rõ đang tải, bị lỗi hay thật sự chưa có dữ liệu.",
+   "en": "A covered plate, a broken plate and an empty plate are three different things. A screen should also say clearly whether it is loading, has failed, or really has no data."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba chiếc đĩa sứ trắng xếp ngang trên bàn ăn sáng màu: đĩa thứ nhất đậy nắp chuông bạc, đĩa thứ hai vỡ làm đôi, đĩa thứ ba sạch và trống.\nVật chính: ba chiếc đĩa ở ba tình trạng. Chỉ một điểm nhấn màu đỏ ở nút cầm trên nắp chuông.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a7938abe4f"
+ },
+ "rx-7-1-router": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-7-1-router-87de8df2ad.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-7-1-router-87de8df2ad-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân khấu múa rối nhỏ bằng gỗ, một bàn tay đang kéo tấm phông vẽ rừng ra và đẩy tấm phông vẽ biển vào, khung sân khấu và rèm vẫn đứng nguyên.",
+   "en": "A small wooden puppet theatre where a hand slides out a forest backdrop and slides in a sea backdrop."
+  },
+  "chuThich": {
+   "vi": "Đổi cảnh thì chỉ thay tấm phông, không dựng lại cả rạp. Bấm Link, React Router đổi phần nội dung và app vẫn sống, còn thẻ a thường tải lại cả trang.",
+   "en": "A new scene only needs a new backdrop, not a new theatre. A Link lets React Router swap the content while the app stays alive, and a plain anchor reloads the whole page."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh đèn bàn ấm từ bên trái, nền gỗ tối, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân khấu múa rối nhỏ bằng gỗ, một bàn tay đang kéo tấm phông vẽ rừng ra và đẩy tấm phông vẽ biển vào, khung sân khấu và rèm vẫn đứng nguyên.\nVật chính: hai tấm phông đang đổi chỗ trong khung sân khấu. Chỉ một điểm nhấn màu đỏ ở tấm rèm sân khấu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a677c8e49d"
+ },
+ "rx-7-2-layout": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-7-2-layout-5d75f47354.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-7-2-layout-5d75f47354-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khay cơm gỗ sơn mài chia ngăn đặt trên bàn sáng, các ngăn khác đã có đồ ăn, một bàn tay đang nhấc bát nhỏ ở ngăn giữa ra để đặt bát khác vào.",
+   "en": "A compartment meal tray where a hand lifts out only the small bowl in the middle to replace it."
+  },
+  "chuThich": {
+   "vi": "Khay và các món khác nằm yên, chỉ bát ở giữa được đổi. Layout route cũng giữ khung trang, khi đổi địa chỉ thì chỉ phần trong Outlet được thay.",
+   "en": "The tray and the other dishes stay put, only the middle bowl changes. A layout route keeps the page frame, and a new address replaces only what is inside the Outlet."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khay cơm gỗ sơn mài chia ngăn đặt trên bàn sáng, các ngăn khác đã có đồ ăn, một bàn tay đang nhấc bát nhỏ ở ngăn giữa ra để đặt bát khác vào.\nVật chính: bát nhỏ ở ngăn giữa đang được thay. Chỉ một điểm nhấn màu đỏ ở chiếc bát nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "db9a8f9ad5"
+ },
+ "rx-7-3-cau-truc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-7-3-cau-truc-13f4f8c2f4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-7-3-cau-truc-13f4f8c2f4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc hộp gỗ mở nắp xếp cạnh nhau trên sàn sáng: hộp may vá có chỉ và kéo, hộp đánh giày có bàn chải và khăn, hộp làm vườn có xẻng nhỏ và găng tay.",
+   "en": "Three open wooden boxes, one for sewing, one for shoe care and one for gardening, each with its own tools."
+  },
+  "chuThich": {
+   "vi": "Cần khâu áo thì chỉ mở một hộp là đủ đồ. Gom mã theo tính năng cũng vậy: component, hook và API của một việc nằm chung một thư mục, khỏi tìm khắp dự án.",
+   "en": "To mend a shirt you open one box and have everything. Grouping code by feature does the same: the components, hooks and API of one job sit in one folder."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba chiếc hộp gỗ mở nắp xếp cạnh nhau trên sàn sáng: hộp may vá có chỉ và kéo, hộp đánh giày có bàn chải và khăn, hộp làm vườn có xẻng nhỏ và găng tay.\nVật chính: ba hộp đồ nghề, mỗi hộp một việc. Chỉ một điểm nhấn màu đỏ ở cuộn chỉ trong hộp may vá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d756f3a0cc"
+ },
+ "rx-7-4-sang-nextjs": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-7-4-sang-nextjs-36e4405a87.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-7-4-sang-nextjs-36e4405a87-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phòng khách trống sáng sủa, bên trái là chiếc ghế gỗ đã lắp sẵn, bên phải là các thanh gỗ và ốc vít của chiếc ghế cùng kiểu còn nằm rời trong thùng giấy trơn.",
+   "en": "An assembled wooden chair on the left and the same chair still in parts in a plain box on the right."
+  },
+  "chuThich": {
+   "vi": "Ghế lắp sẵn thì vừa tới là thấy ghế, ghế tháo rời phải lắp xong mới thấy. SSR gửi HTML đã có nội dung, còn SPA gửi trang trống rồi trình duyệt mới dựng.",
+   "en": "An assembled chair is visible on arrival, and a flat-pack one only after you build it. SSR sends HTML with the content in it, while an SPA sends an empty page for the browser to build."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phòng khách trống sáng sủa, bên trái là chiếc ghế gỗ đã lắp sẵn, bên phải là các thanh gỗ và ốc vít của chiếc ghế cùng kiểu còn nằm rời trong thùng giấy trơn.\nVật chính: ghế lắp sẵn đối diện ghế còn tháo rời. Chỉ một điểm nhấn màu đỏ ở tấm đệm trên chiếc ghế đã lắp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "30c89c69d1"
+ },
+ "rx-8-1-do": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-8-1-do-0ee666d522.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-8-1-do-0ee666d522-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn tay cầm ống nghe y tế áp lên một ống nước đồng chạy dọc bức tường gạch, chiếc búa và cái đục còn nằm yên trên sàn.",
+   "en": "A stethoscope pressed against a copper pipe on a brick wall while a hammer and chisel lie unused on the floor."
+  },
+  "chuThich": {
+   "vi": "Nghe xem ống rò ở đâu rồi mới đục tường. Muốn React chạy nhanh hơn, hãy mở Profiler đo trước, đừng tối ưu theo cảm giác.",
+   "en": "Listen for the leak before you break the wall. To make React faster, open the Profiler and measure first instead of optimising on a hunch."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn tay cầm ống nghe y tế áp lên một ống nước đồng chạy dọc bức tường gạch, chiếc búa và cái đục còn nằm yên trên sàn.\nVật chính: ống nghe áp vào ống nước. Chỉ một điểm nhấn màu đỏ ở cán của chiếc búa nằm dưới sàn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8adf091698"
+ },
+ "rx-8-2-memo": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-8-2-memo-2deaa3821d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-8-2-memo-2deaa3821d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hàng rào gỗ trắng ngoài vườn đang nguyên vẹn, chỉ có một thanh vừa được một bàn tay cầm cọ sơn lại.",
+   "en": "A white garden fence with a hand painting just one of its boards."
+  },
+  "chuThich": {
+   "vi": "Một thanh cần sơn thì chỉ sơn đúng thanh đó. memo cho React bỏ qua component có props không đổi, nhưng truyền vào một hàm mới tạo mỗi lần thì nó vẫn vẽ lại.",
+   "en": "When one board needs paint, you paint that board. memo lets React skip a component whose props have not changed, but passing a newly created function each time makes it render again anyway."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hàng rào gỗ trắng ngoài vườn đang nguyên vẹn, chỉ có một thanh vừa được một bàn tay cầm cọ sơn lại.\nVật chính: thanh rào đang được sơn giữa hàng rào trắng. Chỉ một điểm nhấn màu đỏ ở thanh rào đang được sơn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "343d152fe3"
+ },
+ "rx-8-3-lazy": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-8-3-lazy-6f4f2c5784.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-8-3-lazy-6f4f2c5784-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trước cửa căn nhà gỗ trên núi buổi sáng, một chiếc ba lô nhỏ gọn đặt trên bậc thềm, phía trong cửa là chiếc rương lớn đầy đồ để lại.",
+   "en": "A small packed rucksack on the step of a mountain cabin, with a large full trunk left inside the door."
+  },
+  "chuThich": {
+   "vi": "Chặng đầu chỉ mang đồ của chặng đầu, còn lại để sau. Tải lười theo route cũng vậy: người dùng tải mã của trang đang mở, trang khác khi nào vào mới tải.",
+   "en": "For the first leg you carry only what that leg needs. Lazy loading by route is the same: users download the code of the page they open, and the rest when they go there."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trước cửa căn nhà gỗ trên núi buổi sáng, một chiếc ba lô nhỏ gọn đặt trên bậc thềm, phía trong cửa là chiếc rương lớn đầy đồ để lại.\nVật chính: ba lô nhỏ và chiếc rương lớn để lại. Chỉ một điểm nhấn màu đỏ ở chiếc cốc thiếc treo ngoài ba lô.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b76a993d34"
+ },
+ "rx-8-4-a11y": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-8-4-a11y-eaf6c00668.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-8-4-a11y-eaf6c00668-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bức tường vôi ngoài trời có hai cánh cửa cạnh nhau: bên trái là cửa gỗ thật có tay nắm đồng, bên phải là hình cánh cửa vẽ bằng sơn phẳng trên tường, không có tay nắm thật.",
+   "en": "A real wooden door with a brass handle beside a flat door painted on the same wall."
+  },
+  "chuThich": {
+   "vi": "Cửa vẽ nhìn giống nhưng không ai mở được. Thẻ div gắn onClick cũng thế: nó giống nút, mà phím Tab không dừng lại, Enter không bấm được, nên hãy dùng thẻ button.",
+   "en": "A painted door looks right but nobody can open it. A div with onClick is the same: it looks like a button, yet Tab skips it and Enter does nothing, so use a real button."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bức tường vôi ngoài trời có hai cánh cửa cạnh nhau: bên trái là cửa gỗ thật có tay nắm đồng, bên phải là hình cánh cửa vẽ bằng sơn phẳng trên tường, không có tay nắm thật.\nVật chính: cửa thật cạnh cửa vẽ trên tường. Chỉ một điểm nhấn màu đỏ ở cánh cửa thật.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5924632bff"
+ },
+ "rx-9-1-testing-library": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-9-1-testing-library-9566125cbd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-9-1-testing-library-9566125cbd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Xưởng mộc sáng, một bao cát nặng đặt trên mặt chiếc ghế gỗ mới đóng để thử, bốn chân ghế đứng vững trên sàn.",
+   "en": "A heavy sandbag resting on the seat of a newly made wooden chair to test it."
+  },
+  "chuThich": {
+   "vi": "Muốn biết ghế tốt không thì đặt sức nặng lên như có người ngồi, đừng chỉ đếm ốc. Testing Library cũng kiểm thứ người dùng thấy và bấm, không soi ruột component.",
+   "en": "To know if a chair is good, load it as if someone sat down instead of counting screws. Testing Library checks what users see and click, not the insides of a component."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Xưởng mộc sáng, một bao cát nặng đặt trên mặt chiếc ghế gỗ mới đóng để thử, bốn chân ghế đứng vững trên sàn.\nVật chính: bao cát đặt trên mặt ghế. Chỉ một điểm nhấn màu đỏ ở dây buộc miệng bao cát.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5d236b9ddb"
+ },
+ "rx-9-2-async": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-9-2-async-3aaeb01e56.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-9-2-async-3aaeb01e56-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa sau của gian bếp nhà hàng, một bàn tay mặc áo khoác trơn đặt thùng gỗ rau củ lên bệ, bên trong bếp nồi và dao thớt đang chuẩn bị như thường ngày.",
+   "en": "A hand placing a wooden crate of vegetables at the back door of a working kitchen."
+  },
+  "chuThich": {
+   "vi": "Bếp vẫn nấu như mọi ngày, chỉ người giao hàng ở cửa sau là đóng thế. MSW cũng thay đúng chỗ mạng, còn toàn bộ mã gọi API của bạn chạy thật trong test.",
+   "en": "The kitchen cooks as usual, only the delivery person at the back door is a stand-in. MSW replaces just the network, so all your own data-fetching code really runs in the test."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa sau của gian bếp nhà hàng, một bàn tay mặc áo khoác trơn đặt thùng gỗ rau củ lên bệ, bên trong bếp nồi và dao thớt đang chuẩn bị như thường ngày.\nVật chính: thùng rau vừa giao ở cửa sau bếp. Chỉ một điểm nhấn màu đỏ ở những quả cà chua trong thùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0069af6a22"
+ },
+ "rx-9-3-hook": {
+  "url": "https://media.cuongthai.com/lesson-hinh/react/rx-9-3-hook-c9ad9f0270.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/react/rx-9-3-hook-c9ad9f0270-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Gara sửa xe sáng, một khối động cơ nhỏ đã tháo khỏi xe, gắn trên giá thử bằng thép, phía sau là chiếc xe cũ mở nắp ca-pô trống máy.",
+   "en": "A small engine mounted on a steel test stand, with an old car behind it, its bonnet open and engine bay empty."
+  },
+  "chuThich": {
+   "vi": "Tháo động cơ ra giá thử thì nghe máy rõ hơn. renderHook cũng cho hook tự viết chạy trong một component thử, khỏi phải dựng cả màn hình.",
+   "en": "On a test stand you can listen to the engine alone. renderHook runs your custom hook inside a small test component, with no need to build the whole screen."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Gara sửa xe sáng, một khối động cơ nhỏ đã tháo khỏi xe, gắn trên giá thử bằng thép, phía sau là chiếc xe cũ mở nắp ca-pô trống máy.\nVật chính: động cơ gắn trên giá thử. Chỉ một điểm nhấn màu đỏ ở dây đai của động cơ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "64a9db75ae"
+ }
+}

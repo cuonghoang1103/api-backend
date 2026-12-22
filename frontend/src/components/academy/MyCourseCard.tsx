@@ -15,7 +15,7 @@ interface MyCourseCardProps {
 
 const CHU = {
   en: { xong: 'Completed', dang: 'In progress', 'da-mo': 'Opened', chua: 'Not started', tienDo: 'Progress', ganNhat: 'Last opened:', chungChi: 'View certificate', onLai: 'Review course', hocTiep: 'Continue learning', batDau: 'Start learning' },
-  vi: { xong: 'Đã xong', dang: 'Đang học', 'da-mo': 'Đã mở', chua: 'Chưa bắt đầu', tienDo: 'Tiến độ', ganNhat: 'Mở gần nhất:', chungChi: 'Xem chứng chỉ', onLai: 'Ôn lại khoá', hocTiep: 'Học tiếp', batDau: 'Bắt đầu học' },
+  vi: { xong: 'Đã xong', dang: 'Đang học', 'da-mo': 'Đã mở', chua: 'Chưa bắt đầu', tienDo: 'Tiến độ', ganNhat: 'Mở gần nhất:', chungChi: 'Xem chứng nhận', onLai: 'Ôn lại khoá', hocTiep: 'Học tiếp', batDau: 'Bắt đầu học' },
 };
 
 const KIEU: Record<TrangThaiHoc, { className: string; icon: typeof BookOpen }> = {

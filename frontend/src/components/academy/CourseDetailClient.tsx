@@ -454,7 +454,7 @@ export default function CourseDetailClient({ slug }: CourseDetailClientProps) {
                   {[
                     { icon: Clock, text: `${formatDuration(course.totalDurationSeconds || 0)} video on-demand` },
                     { icon: BookOpen, text: `${course.totalLessons || 0} bài học` },
-                    { icon: Award, text: 'Chứng chỉ hoàn thành' },
+                    { icon: Award, text: 'Chứng nhận hoàn thành' },
                     { icon: Play, text: 'Truy cập trên mobile và TV' },
                     { icon: PlayCircle, text: 'Truy cập trọn đời' },
                   ].map((item, i) => (

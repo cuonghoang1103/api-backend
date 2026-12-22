@@ -1000,9 +1000,9 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                       <Award className="w-6 h-6" />
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h3 className="text-lg font-heading font-bold text-text-primary">🎉 Chúc mừng! Bạn đã hoàn thành khóa học</h3>
+                      <h3 className="text-lg font-heading font-bold text-text-primary">Chúc mừng! Bạn đã hoàn thành khóa học</h3>
                       <p className="text-sm text-text-secondary mt-0.5">
-                        Chứng chỉ đã được cấp. Xem/in chứng chỉ và đổi mã giảm 10% cho khóa học tiếp theo.
+                        Chứng nhận đã được cấp. Xem, tải chứng nhận và đổi mã giảm 10% cho khóa học tiếp theo.
                       </p>
                       <div className="flex items-center gap-3 mt-3 flex-wrap">
                         <Link
@@ -1010,7 +1010,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
                           target="_blank"
                           className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-neon-indigo to-neon-violet text-white text-sm font-medium hover:opacity-90 transition-opacity"
                         >
-                          <Award className="w-4 h-4" /> Xem chứng chỉ
+                          <Award className="w-4 h-4" /> Xem chứng nhận
                         </Link>
                         {redeemCode ? (
                           <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-darkbg border border-green-500/40 text-sm">

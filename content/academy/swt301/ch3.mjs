@@ -2769,7 +2769,7 @@ while (x &gt; y) {            // y used before it has been defined (ur)
         while (x &gt; y) {            // y used before it has been defined (ur) on the first pass
                    ^
 1 error</code></pre>
-<p>Java's "definite assignment" rule is a data-flow analysis built into the compiler (slide 96): the <em>ur</em> fault is rejected before the program can ever run. The <em>dd</em>-anomaly on n is legal Java, so javac stays silent; tools such as PMD or SonarLint report it as an unused assignment.</p>
+<p>Java's "definite assignment" rule is a data-flow analysis built into the compiler (slide 96): the <em>ur</em> fault is rejected before the program can ever run. The <em>dd</em>-anomaly on n is legal Java, so javac stays silent; tools such as PMD or SonarQube for IDE (formerly SonarLint) report it as an unused assignment.</p>
 <h4>Part B — the data-flow table by hand, then by script</h4>
 <table>
 <thead><tr><th>Line</th><th>Statement</th><th>n</th><th>x</th><th>y</th></tr></thead>
@@ -2853,7 +2853,7 @@ while (x &gt; y) {            // y used before it has been defined (ur)
         while (x &gt; y) {            // y used before it has been defined (ur) on the first pass
                    ^
 1 error</code></pre>
-<p>Quy tắc "definite assignment" của Java chính là một phép data-flow analysis cài sẵn trong compiler (slide 96): lỗi <em>ur</em> bị từ chối trước khi chương trình có cơ hội chạy. Còn dd-anomaly của n là Java hợp lệ nên javac im lặng; các công cụ như PMD hay SonarLint sẽ báo nó là phép gán không dùng tới.</p>
+<p>Quy tắc "definite assignment" của Java chính là một phép data-flow analysis cài sẵn trong compiler (slide 96): lỗi <em>ur</em> bị từ chối trước khi chương trình có cơ hội chạy. Còn dd-anomaly của n là Java hợp lệ nên javac im lặng; các công cụ như PMD hay SonarQube for IDE (tên cũ SonarLint) sẽ báo nó là phép gán không dùng tới.</p>
 <h4>Phần B — bảng luồng dữ liệu bằng tay, rồi bằng script</h4>
 <table>
 <thead><tr><th>Dòng</th><th>Lệnh</th><th>n</th><th>x</th><th>y</th></tr></thead>

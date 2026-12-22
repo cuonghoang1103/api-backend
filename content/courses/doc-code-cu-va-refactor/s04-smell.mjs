@@ -946,7 +946,7 @@ ${moiTruong(en)}
 <tr><th>${en ? 'Layer' : 'Lớp'}</th><th>Java</th><th>Node</th><th>${en ? 'When it runs' : 'Chạy khi nào'}</th></tr>
 <tr><td>${en ? 'In the editor' : 'Trong trình soạn'}</td><td>${en ? 'IntelliJ inspections; SonarLint (renamed “SonarQube for IDE” in 2024)' : 'Inspection của IntelliJ; SonarLint (đổi tên "SonarQube for IDE" từ 2024)'}</td><td>${en ? 'ESLint extension in VS Code; SonarLint' : 'Extension ESLint trong VS Code; SonarLint'}</td><td>${en ? 'as you type — only the file you have open' : 'khi bạn gõ — chỉ tệp đang mở'}</td></tr>
 <tr><td>${en ? 'In the build' : 'Trong bản build'}</td><td>PMD + CPD (maven-pmd-plugin), Checkstyle, SpotBugs</td><td>ESLint CLI, jscpd</td><td>${en ? 'every <code>mvn verify</code> / <code>npm run lint</code> — the whole project' : 'mỗi lần <code>mvn verify</code> / <code>npm run lint</code> — toàn dự án'}</td></tr>
-<tr><td>${en ? 'On a server' : 'Trên máy chủ'}</td><td colspan="2">${en ? 'SonarQube / SonarCloud: history, trends, “new code” quality gate' : 'SonarQube / SonarCloud: lịch sử, xu hướng, cổng chất lượng cho "code mới"'}</td><td>${en ? 'in CI on every push' : 'trong CI ở mỗi lần push'}</td></tr>
+<tr><td>${en ? 'On a server' : 'Trên máy chủ'}</td><td colspan="2">${en ? 'SonarQube Server / SonarQube Cloud (ex-SonarCloud): history, trends, “new code” quality gate' : 'SonarQube Server / SonarQube Cloud (ex-SonarCloud): lịch sử, xu hướng, cổng chất lượng cho "code mới"'}</td><td>${en ? 'in CI on every push' : 'trong CI ở mỗi lần push'}</td></tr>
 </table>
 <p>${en
   ? 'They detect the same catalogue under different rule names. The mapping you need for code review:'

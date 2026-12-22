@@ -1706,7 +1706,7 @@ css/app.css</div>`),
 <ol>
 <li>Apply the five rules of section 1 to your actor and function tables; draw the ERD (copy the PlantUML above).</li>
 <li>Write <code>setup.sql</code>: named constraints, NVARCHAR + <code>N'…'</code>, a status CHECK, your "never break" rule as a UNIQUE (filtered if cancellation exists) index, 10+ rows of Vietnamese sample data.</li>
-<li>Run it twice in SSMS/Azure Data Studio — the second run must succeed too.</li>
+<li>Run it twice in SSMS or VS Code ("SQL Server (mssql)" extension) — the second run must succeed too.</li>
 <li>Create the packages of section 4 and make your home page show one table from the database.</li>
 </ol>
 <p class="dap-an">✅ Topic 10 (sports pitches), the rule as an index: <code>CREATE UNIQUE INDEX UX_Booking_Pitch_Slot ON Booking(pitchId, playDate, startTime) WHERE status &lt;&gt; 'CANCELLED';</code>. Topic 1 (car rental) cannot use an index — "overlapping date ranges" is not an equality — so the check is <code>SELECT COUNT(*) FROM Rental WHERE carId = ? AND status &lt;&gt; 'CANCELLED' AND startDate &lt;= ? AND endDate &gt;= ?</code> run inside a SERIALIZABLE transaction together with the INSERT (lesson <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-transaction-pool">5.4 transactions</a>).</p>`,
@@ -1714,7 +1714,7 @@ css/app.css</div>`),
 <ol>
 <li>Áp năm quy tắc ở mục 1 vào bảng tác nhân và bảng chức năng của bạn; vẽ ERD (chép mã PlantUML ở trên).</li>
 <li>Viết <code>setup.sql</code>: ràng buộc có tên, NVARCHAR + <code>N'…'</code>, CHECK cho trạng thái, luật "không bao giờ phá" thành chỉ mục UNIQUE (có lọc nếu có huỷ), 10+ dòng dữ liệu mẫu tiếng Việt.</li>
-<li>Chạy hai lần trong SSMS/Azure Data Studio — lần thứ hai cũng phải thành công.</li>
+<li>Chạy hai lần trong SSMS hoặc VS Code (tiện ích "SQL Server (mssql)") — lần thứ hai cũng phải thành công.</li>
 <li>Tạo các gói ở mục 4 và làm trang chủ hiện một bảng lấy từ CSDL.</li>
 </ol>
 <p class="dap-an">✅ Đề tài 10 (sân thể thao), luật thành chỉ mục: <code>CREATE UNIQUE INDEX UX_Booking_Pitch_Slot ON Booking(pitchId, playDate, startTime) WHERE status &lt;&gt; 'CANCELLED';</code>. Đề tài 1 (cho thuê xe) không dùng chỉ mục được — "khoảng ngày chồng nhau" không phải phép so bằng — nên phép kiểm là <code>SELECT COUNT(*) FROM Rental WHERE carId = ? AND status &lt;&gt; 'CANCELLED' AND startDate &lt;= ? AND endDate &gt;= ?</code> chạy trong một transaction SERIALIZABLE cùng với lệnh INSERT (bài <a href="/courses/java-web-application-development/learn?lessonSlug=prj301-transaction-pool">5.4 giao dịch</a>).</p>`),

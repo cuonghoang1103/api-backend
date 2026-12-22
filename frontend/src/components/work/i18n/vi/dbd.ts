@@ -85,7 +85,7 @@ export const dbd: Strings<typeof En> = {
   attachNeedIssue: 'Nhập số thẻ trước',
   attached: 'Đã đính {file} vào thẻ #{n}',
   attachFailed: 'Không đính được tệp',
-  about_sqlserver: 'T-SQL cho SQL Server 2016+ (SSMS, Azure Data Studio, sqlcmd -I). Chữ tiếng Việt dùng NVARCHAR + N\'…\'; tệp lưu kèm BOM để SSMS đọc đúng dấu.',
+  about_sqlserver: 'T-SQL cho SQL Server 2016+ (SSMS, VS Code mssql, sqlcmd -I). Chữ tiếng Việt dùng NVARCHAR + N\'…\'; tệp lưu kèm BOM để SSMS đọc đúng dấu.',
   about_postgres: 'PostgreSQL 13+: cột IDENTITY, NUMERIC cho tiền, BOOLEAN, chỉ mục một phần (partial) cho UNIQUE có lọc, COMMENT ON. Chạy bằng psql -f.',
   about_mysql: 'MySQL 8.0.16+ / 8.4 (InnoDB, utf8mb4). CHECK được kiểm thật; chỉ mục UNIQUE có lọc đổi thành chỉ mục UNIQUE trên biểu thức.',
   about_sqlite: 'SQLite 3.x: INTEGER PRIMARY KEY AUTOINCREMENT, chỉ mục một phần, mẫu GLOB. Nhớ bật PRAGMA foreign_keys ở mỗi kết nối.',

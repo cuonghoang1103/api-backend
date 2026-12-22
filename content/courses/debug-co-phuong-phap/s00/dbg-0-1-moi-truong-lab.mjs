@@ -101,7 +101,7 @@ export default {
 <tr><td>Python 3.11+</td><td>Reading tracebacks (only that)</td><td>0</td></tr>
 <tr><td>JDK 21</td><td>Java stack traces, IntelliJ debugger, Spring Boot</td><td>0</td></tr>
 <tr><td>Git, curl</td><td>Bisecting history; replaying HTTP requests</td><td>1</td></tr>
-<tr><td>VS Code, IntelliJ IDEA Community, Chrome</td><td>Debuggers and DevTools</td><td>3</td></tr>
+<tr><td>VS Code, IntelliJ IDEA, Chrome</td><td>Debuggers and DevTools</td><td>3</td></tr>
 <tr><td>Docker Desktop (+ Compose)</td><td>The multi-service sample app (Spring + Node + React + PostgreSQL)</td><td>3</td></tr>
 <tr><td>Postman or Bruno, psql/DBeaver</td><td>API and database chapters</td><td>6–7</td></tr>
 </tbody>
@@ -180,7 +180,7 @@ ${NGUON}
 <tr><td>Python 3.11+</td><td>Đọc traceback (chỉ vậy thôi)</td><td>0</td></tr>
 <tr><td>JDK 21</td><td>Stack trace Java, debugger IntelliJ, Spring Boot</td><td>0</td></tr>
 <tr><td>Git, curl</td><td>Chia đôi lịch sử; phát lại request HTTP</td><td>1</td></tr>
-<tr><td>VS Code, IntelliJ IDEA Community, Chrome</td><td>Debugger và DevTools</td><td>3</td></tr>
+<tr><td>VS Code, IntelliJ IDEA, Chrome</td><td>Debugger và DevTools</td><td>3</td></tr>
 <tr><td>Docker Desktop (+ Compose)</td><td>Ứng dụng mẫu nhiều dịch vụ (Spring + Node + React + PostgreSQL)</td><td>3</td></tr>
 <tr><td>Postman hoặc Bruno, psql/DBeaver</td><td>Các chương API và cơ sở dữ liệu</td><td>6–7</td></tr>
 </tbody>

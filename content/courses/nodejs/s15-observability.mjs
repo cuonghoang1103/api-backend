@@ -949,7 +949,7 @@ request chậm  giữ 1/1 (100%)</div>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-t">The application</span><span class="lz-d">writes JSON to stdout. It does NOT open files and does NOT rotate them — that is not the process's job</span></div>
   <div class="lz-layer"><span class="lz-t">Docker json-file driver</span><span class="lz-d">captures stdout and rotates by max-size/max-file. This is the hard ceiling against a full disk</span></div>
-  <div class="lz-layer"><span class="lz-t">The collector (Vector, Promtail, Fluent Bit)</span><span class="lz-d">reads those files, samples, compresses and ships. If it dies, the application does not</span></div>
+  <div class="lz-layer"><span class="lz-t">The collector (Vector, Grafana Alloy, Fluent Bit)</span><span class="lz-d">reads those files, samples, compresses and ships. If it dies, the application does not</span></div>
   <div class="lz-layer"><span class="lz-t">The log store (Loki, ELK, a paid service)</span><span class="lz-d">indexes, queries and retains. This is where the bill is calculated</span></div>
 </div>
 
@@ -1104,7 +1104,7 @@ request chậm  giữ 1/1 (100%)</div>
 <div class="lz-stack">
   <div class="lz-layer"><span class="lz-t">Ứng dụng</span><span class="lz-d">ghi JSON ra stdout. KHÔNG tự mở file, KHÔNG tự xoay vòng — đó không phải việc của tiến trình</span></div>
   <div class="lz-layer"><span class="lz-t">Docker json-file driver</span><span class="lz-d">bắt stdout, xoay vòng theo max-size/max-file. Đây là trần cứng chống đầy đĩa</span></div>
-  <div class="lz-layer"><span class="lz-t">Bộ gom (Vector, Promtail, Fluent Bit)</span><span class="lz-d">đọc file đó, lấy mẫu, nén, đẩy đi. Chết cũng không làm chết ứng dụng</span></div>
+  <div class="lz-layer"><span class="lz-t">Bộ gom (Vector, Grafana Alloy, Fluent Bit)</span><span class="lz-d">đọc file đó, lấy mẫu, nén, đẩy đi. Chết cũng không làm chết ứng dụng</span></div>
   <div class="lz-layer"><span class="lz-t">Kho log (Loki, ELK, dịch vụ trả phí)</span><span class="lz-d">đánh chỉ mục, truy vấn, giữ theo hạn. Đây là nơi hoá đơn được tính</span></div>
 </div>
 

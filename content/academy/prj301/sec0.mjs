@@ -730,7 +730,7 @@ docker logs -f prj301-sql      # wait for "SQL Server is now ready for client co
 &lt;/dependency&gt;</code></pre>
 <p>Now the test application. Run this script in SSMS / VS Code / DBeaver once:</p>
 <p class="ghi-chu">📄 <code>kiem-ket-noi/setup.sql</code></p>
-<pre class="web-src"><code class="language-sql">-- Run once in SSMS / Azure Data Studio (or let the generator run it): a fresh test database
+<pre class="web-src"><code class="language-sql">-- Run once in SSMS / VS Code (or let the generator run it): a fresh test database
 IF DB_ID('PRJ301_KiemKetNoi') IS NOT NULL
 BEGIN
     ALTER DATABASE PRJ301_KiemKetNoi SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
@@ -844,7 +844,7 @@ Spring Boot creates a connection pool (HikariCP) from these three lines — Chap
 &lt;/dependency&gt;</code></pre>
 <p>Giờ tới ứng dụng thử. Chạy script này một lần trong SSMS / VS Code / DBeaver:</p>
 <p class="ghi-chu">📄 <code>kiem-ket-noi/setup.sql</code></p>
-<pre class="web-src"><code class="language-sql">-- Chạy một lần trong SSMS / Azure Data Studio (hoặc để generator chạy): một CSDL thử mới tinh
+<pre class="web-src"><code class="language-sql">-- Chạy một lần trong SSMS / VS Code (hoặc để generator chạy): một CSDL thử mới tinh
 IF DB_ID('PRJ301_KiemKetNoi') IS NOT NULL
 BEGIN
     ALTER DATABASE PRJ301_KiemKetNoi SET SINGLE_USER WITH ROLLBACK IMMEDIATE;

@@ -139,7 +139,7 @@ ${ma(DULIEU)}
 <p><strong>What IntelliJ actually does</strong> is start Java with the classpath of your modules and the JDWP agent. The script below does exactly that, so the jdb sessions in this chapter run against the same thing:</p>
 ${ma(CHAY, 'bash')}
 ${OUT_TRIEU_CHUNG}
-<p><strong>Tomcat installed separately (WAR/JSP projects, e.g. PRJ301):</strong> IntelliJ Community has no Tomcat run configuration. Start Tomcat with <code>catalina.sh jpda start</code> (<code>catalina.bat jpda start</code> on Windows); it opens JDWP on <code>JPDA_ADDRESS</code> (default <code>localhost:8000</code>). Then use <em>Remote JVM Debug</em> on port 8000 — the same attach as lesson 4.5. IntelliJ Ultimate has a Tomcat Local configuration that does this for you.</p>
+<p><strong>Tomcat installed separately (WAR/JSP projects, e.g. PRJ301):</strong> the free core of IntelliJ IDEA (the former Community Edition) has no Tomcat run configuration. Start Tomcat with <code>catalina.sh jpda start</code> (<code>catalina.bat jpda start</code> on Windows); it opens JDWP on <code>JPDA_ADDRESS</code> (default <code>localhost:8000</code>). Then use <em>Remote JVM Debug</em> on port 8000 — the same attach as lesson 4.5. An Ultimate licence (free for students) adds a Tomcat Local configuration that does this for you.</p>
 
 <h3>3. Frames: 133 lines, two of them yours</h3>
 <p>Set a breakpoint in <code>HoaDonService.tinh</code> (click the gutter, or Ctrl+F8 / ⌘F8) and call the invoice endpoint. IntelliJ's <em>Frames</em> panel lists the call stack; jdb's <code>where</code> prints it:</p>
@@ -220,7 +220,7 @@ ${ma(DULIEU)}
 <p><strong>Thực chất IntelliJ làm gì:</strong> chạy Java với classpath các module của bạn kèm agent JDWP. Script dưới làm đúng việc đó, nên các phiên jdb trong chương chạy trên cùng một thứ:</p>
 ${ma(CHAY, 'bash')}
 ${OUT_TRIEU_CHUNG}
-<p><strong>Tomcat cài ngoài (dự án WAR/JSP, kiểu môn PRJ301):</strong> IntelliJ Community không có cấu hình chạy Tomcat. Khởi động Tomcat bằng <code>catalina.sh jpda start</code> (Windows: <code>catalina.bat jpda start</code>); nó mở JDWP ở <code>JPDA_ADDRESS</code> (mặc định <code>localhost:8000</code>). Rồi dùng <em>Remote JVM Debug</em> vào cổng 8000 — y như attach ở bài 4.5. IntelliJ Ultimate có cấu hình Tomcat Local làm sẵn việc này.</p>
+<p><strong>Tomcat cài ngoài (dự án WAR/JSP, kiểu môn PRJ301):</strong> phần miễn phí của IntelliJ IDEA (bản Community cũ) không có cấu hình chạy Tomcat. Khởi động Tomcat bằng <code>catalina.sh jpda start</code> (Windows: <code>catalina.bat jpda start</code>); nó mở JDWP ở <code>JPDA_ADDRESS</code> (mặc định <code>localhost:8000</code>). Rồi dùng <em>Remote JVM Debug</em> vào cổng 8000 — y như attach ở bài 4.5. Giấy phép Ultimate (miễn phí cho sinh viên) mở thêm cấu hình Tomcat Local làm sẵn việc này.</p>
 
 <h3>3. Frames: 133 dòng, hai dòng là của bạn</h3>
 <p>Đặt breakpoint trong <code>HoaDonService.tinh</code> (bấm vào lề trái, hoặc Ctrl+F8 / ⌘F8) rồi gọi endpoint hoá đơn. Bảng <em>Frames</em> của IntelliJ liệt kê call stack; lệnh <code>where</code> của jdb in ra:</p>

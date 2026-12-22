@@ -888,7 +888,7 @@ const L82 = {
 </ul>
 <p class="nhan">Examples</p>
 <ul>
-<li><strong>OWASP ZAP, Burp Suite</strong> — web attacks such as SQL injection, XSS.</li>
+<li><strong>ZAP (formerly OWASP ZAP), Burp Suite</strong> — web attacks such as SQL injection, XSS.</li>
 <li><strong>Nmap</strong> — ports.</li>
 <li><strong>John the Ripper, Hashcat</strong> — password strength.</li>
 <li><strong>Dependency scanners</strong> — Snyk, OWASP Dependency-Check.</li>
@@ -906,7 +906,7 @@ const L82 = {
 </ul>
 <p class="nhan">Ví dụ</p>
 <ul>
-<li><strong>OWASP ZAP, Burp Suite</strong> — tấn công web như SQL injection, XSS.</li>
+<li><strong>ZAP (tên cũ OWASP ZAP), Burp Suite</strong> — tấn công web như SQL injection, XSS.</li>
 <li><strong>Nmap</strong> — cổng.</li>
 <li><strong>John the Ripper, Hashcat</strong> — độ mạnh mật khẩu.</li>
 <li><strong>Công cụ quét thư viện phụ thuộc</strong> — Snyk, OWASP Dependency-Check.</li>

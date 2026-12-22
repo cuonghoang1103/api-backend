@@ -69,12 +69,8 @@ router.get('/nguon-mo/phat/:ma', h(async (req, res) => {
   s.pipe(res);
 }));
 
-const luotLuu = new Map<string, number>();
 router.post('/nguon-mo/luu', authenticate, h(async (req, res) => {
-  const k = `${req.userId}|${new Date().toISOString().slice(0, 10)}`;
-  if ((luotLuu.get(k) ?? 0) >= 200) throw new AppError('Hôm nay bạn đã lưu 200 bài, mai lưu tiếp nhé.', 429, 'HET_LUOT_LUU');
   const kq = await luuBaiMo(String(req.body?.ma ?? ''), req.userId!);
-  if (!kq.daCo) { if (luotLuu.size > 5000) luotLuu.clear(); luotLuu.set(k, (luotLuu.get(k) ?? 0) + 1); }
   // Bấm lưu là đưa vào thư viện của người đó (mục "Đã thích").
   await prisma.musicLike.createMany({ data: { userId: req.userId!, trackId: kq.id }, skipDuplicates: true });
   const t = await prisma.musicTrack.findUniqueOrThrow({ where: { id: kq.id } });

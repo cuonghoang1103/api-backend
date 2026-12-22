@@ -14,6 +14,7 @@ import { prisma } from '../../config/database.js';
 import { getRedis } from '../../config/redis.js';
 import { AppError } from '../../middleware/errorHandler.js';
 import { uploadAudio } from '../../storage/uploadService.js';
+import { taoHangDoi, taoLuotNgay } from '../../utils/hangDoi.js';
 import { logger } from '../../utils/logger.js';
 import { doAmLuong } from './amLuong.js';
 import { sachChu } from './chuBai.js';
@@ -246,19 +247,30 @@ export async function moTepNguon(url: string, range?: string): Promise<Response>
 }
 
 const dangLuu = new Map<string, Promise<{ id: number; daCo: boolean }>>();
-/** Lưu MỘT bản vào kho chung (theo mã nguồn). Hai người bấm cùng lúc dùng chung một lượt tải. */
-export function luuBaiMo(ma: string, userId: number): Promise<{ id: number; daCo: boolean }> {
+/** Mỗi lượt giữ tới 40 MB trong RAM rồi chạy ffmpeg đo âm lượng ⇒ hai lượt một lúc, còn lại chờ. */
+const xepTai = taoHangDoi(2, 20, () => new AppError('Nhiều người đang lưu nhạc cùng lúc, thử lại sau ít phút.', 503, 'DANG_DONG'));
+const luotLuu = taoLuotNgay(200);
+/**
+ * Lưu MỘT bản vào kho chung (theo mã nguồn). Hai người bấm cùng lúc dùng chung một lượt tải. Bài đã có trong kho thì không tốn
+ * lượt; phải tải thì trừ lượt TRƯỚC khi tải, tải hỏng cũng tính (không thì gọi hỏng liên tục là tải vô hạn).
+ */
+export async function luuBaiMo(ma: string, userId: number): Promise<{ id: number; daCo: boolean }> {
+  if (!laMaMo(ma)) throw new AppError('Mã bài không hợp lệ', 400, 'MA_SAI');
+  const co = await prisma.musicTrack.findUnique({ where: { maNguon: ma }, select: { id: true, active: true } });
+  if (co) {
+    if (!co.active) throw new AppError('Bài này đã được gỡ khỏi thư viện.', 410, 'DA_GO');
+    return { id: co.id, daCo: true };
+  }
   const dang = dangLuu.get(ma);
   if (dang) return dang;
-  const p = (async () => {
-    const co = await prisma.musicTrack.findUnique({ where: { maNguon: ma }, select: { id: true, active: true } });
-    if (co) {
-      if (!co.active) throw new AppError('Bài này đã được gỡ khỏi thư viện.', 410, 'DA_GO');
-      return { id: co.id, daCo: true };
-    }
+  if (!luotLuu.xin(userId)) throw new AppError('Hôm nay bạn đã lưu 200 bài, mai lưu tiếp nhé.', 429, 'HET_LUOT_LUU');
+  const p = xepTai(async () => {
+    // Trong lúc chờ, một lượt khác có thể vừa lưu xong đúng bài này.
+    const vua = await prisma.musicTrack.findUnique({ where: { maNguon: ma }, select: { id: true } });
+    if (vua) { luotLuu.tra(userId); return { id: vua.id, daCo: true }; }
     const b = await layBaiMo(ma);
     const r = await moTepNguon(b.url);
-    if (!r.ok || !r.body) throw new AppError('Nguồn không cho tải bài này lúc này.', 502, 'NGUON_LOI');
+    if (!r.ok || !r.body) { await r.body?.cancel(); throw new AppError('Nguồn không cho tải bài này lúc này.', 502, 'NGUON_LOI'); }
     if (Number(r.headers.get('content-length') ?? 0) > TRAN_TAI) { await r.body.cancel(); throw new AppError('Bài nặng hơn 40 MB, chỉ nghe trực tiếp được.', 413, 'QUA_NANG'); }
     const manh: Buffer[] = []; let n = 0;
     for await (const c of Readable.fromWeb(r.body as never)) {
@@ -281,7 +293,7 @@ export function luuBaiMo(ma: string, userId: number): Promise<{ id: number; daCo
       select: { id: true },
     });
     return { id: t.id, daCo: false };
-  })().finally(() => dangLuu.delete(ma));
+  }).catch((e) => { if (e?.code === 'DANG_DONG') luotLuu.tra(userId); throw e; }).finally(() => dangLuu.delete(ma)); // hàng đầy thì chưa tải gì
   dangLuu.set(ma, p);
   return p;
 }

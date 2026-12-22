@@ -20,6 +20,12 @@ export type Ao = {
   nhanNgay: string;
   /** Tên lớn của buổi trên tab đầu. */
   tenNgay: (course: Course, day: Day) => { ten: string; lang?: string };
+  /** Tên một phần trên tab, danh sách và nút (mặc định `course.label(kind)`) — bài pinyin của tiếng Trung có năm phần cùng loại. */
+  tenPhan?: (course: Course, lesson: Lesson) => string;
+  /** Chữ lớn thay số thứ tự của một phần: 会话, 生词… (tiếng Trung). */
+  hanPhan?: (course: Course, lesson: Lesson) => string;
+  /** Nút "Hỏi CuongMini" nằm dưới mục lục thay vì trên thanh đầu trang (khi cột gia sư đang ẩn). */
+  hoiOMucLuc?: boolean;
   /** Hình bìa ở tab "Cả ngày". */
   Bia?: ComponentType<{ course: Course; day: Day }>;
   /** Vật nhỏ phía trên mục lục (chỉ để trang trí). */
@@ -69,6 +75,8 @@ export type VoBaiProps = {
   onRate: (r: number) => void;
   /** Cột gia sư (máy tính); null khi người học đã ẩn. Màn hẹp dùng ngăn kéo của CoursePage. */
   giaSu: ReactNode;
+  /** Nút ẩn/hiện chữ phụ trên thanh đầu trang (tiếng Trung: pinyin trên chữ, dòng pinyin). */
+  nutChu?: { ten: string; doi: () => void }[];
   onHoi: () => void;
   onTuKiem: () => void;
   giayRef: RefObject<HTMLElement>;

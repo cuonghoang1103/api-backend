@@ -25,6 +25,7 @@ import PhatAm from './PhatAm';
 import VietHanZh from './VietHanZh';
 import { HinhTu, Canh, BoSlide } from './HinhSlide';
 import { SoDo, HinhTask1 } from './SoDo';
+import { ChuHan, ConDau, LoaDoan, useTrungMoi } from './vo/khoiTrung';
 import s from './course.module.css';
 
 // Công cụ chia động từ chỉ có ở một mục tra cứu — tách chunk riêng.
@@ -124,11 +125,12 @@ function Passage({ b }: { b: Extract<Block, { t: 'passage' }> }) {
   return (
     <article className={s.passage}>
       <div className={s.passageHead}>Reading passage</div>
-      <h3 className={s.passageTitle}>{b.title}</h3>
+      <h3 className={s.passageTitle}><ChuHan text={b.title} /></h3>
       {b.intro && <p className={s.passageIntro}><Inline text={b.intro} /></p>}
       {b.paras.map((p, i) => (
         <p key={i} className={s.passagePara}>
           {p.label && <span className={s.paraLabel}>{p.label}</span>}
+          <LoaDoan text={p.text} />
           <Inline text={p.text} />
         </p>
       ))}
@@ -178,7 +180,7 @@ function Listen({ b }: { b: Extract<Block, { t: 'listen' }> }) {
         </button>
         <div className="min-w-0 flex-1">
           <div className={s.listenLabel}>🎧 Bài nghe</div>
-          <div className={s.listenTitle}>{b.title}</div>
+          <div className={s.listenTitle}><ChuHan text={b.title} /></div>
           <div className={s.quizSub}>
             {b.note ?? 'Nghe trước, làm bài bên dưới, rồi mới mở lời thoại để kiểm tra.'}
             {plays > 0 && ` · Đã nghe ${plays} lần`}
@@ -238,6 +240,7 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
   const voiceFor = (_role: Role, _who: string | undefined, i: number) => giongThoai[i];
   const [on, setOn] = useState<number | null>(null);
   const [all, setAll] = useState(false);
+  const conDau = useTrungMoi();
   useEffect(() => () => stopAudio(), []);
 
   const playAll = () => {
@@ -253,7 +256,7 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
   return (
     <div className={s.dialogue}>
       <div className={s.dialogueHead}>
-        <span>💬 {b.title ?? 'Hội thoại mẫu'}</span>
+        <span>💬 <ChuHan text={b.title ?? 'Hội thoại mẫu'} /></span>
         <button type="button" className={s.btnGhost} onClick={playAll}>
           {all ? <><Square size={14} /> Dừng</> : <><Play size={14} /> Nghe cả đoạn</>}
         </button>
@@ -262,7 +265,7 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
         const right = l.role === 'candidate' || l.role === 'b';
         return (
           <div key={i} className={`${s.dLine} ${right ? s.dRight : ''}`}>
-            <Avatar role={l.role} size={42} talking={on === i} />
+            {conDau ? <ConDau who={l.who} phai={right} /> : <Avatar role={l.role} size={42} talking={on === i} />}
             <div className={`${s.dBubble} ${on === i ? s.dBubbleOn : ''}`}>
               <div className={s.dWho}><Inline text={l.who} /></div>
               <button
@@ -474,7 +477,7 @@ function SpeakQ({ q, part, muc }: { q: string; part: string; muc?: 'a0' }) {
       <div className={s.speakRow}>
         <Avatar role="examiner" size={34} />
         <button type="button" className={s.dText} style={{ flex: 1 }} onClick={() => play({ text: q, voice: nn ? `${nn}-nam` : 'uk-nam' })}>
-          <Volume2 size={14} className="inline" style={{ marginRight: 6, opacity: 0.6 }} />{q}
+          <Volume2 size={14} className="inline" style={{ marginRight: 6, opacity: 0.6 }} /><ChuHan text={q} />
         </button>
       </div>
       <div className={s.qRow} style={{ paddingLeft: 44 }}>
@@ -579,7 +582,7 @@ function Build({ b }: { b: Extract<Block, { t: 'build' }> }) {
   const right = Object.values(done).filter(Boolean).length;
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>🧩 {b.title}</div>
+      <div className={s.quizTitle}>🧩 <ChuHan text={b.title} /></div>
       <div className={s.quizSub}>Đọc nghĩa tiếng Việt, bấm các mảnh theo đúng thứ tự để ghép thành câu. Bấm mảnh đã chọn để gỡ ra.</div>
       {b.items.map((it, i) => (
         <BuildItem
@@ -631,7 +634,7 @@ function ReadKanji({ b }: { b: Extract<Block, { t: 'readkanji' }> }) {
   const right = Object.values(first).filter(Boolean).length;
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>🈶 {b.title}</div>
+      <div className={s.quizTitle}>🈶 <ChuHan text={b.title} /></div>
       <div className={s.quizSub}>{b.note ?? 'Giống đề thi: chữ Hán KHÔNG có furigana. Đọc to trước, rồi bấm "Xem cách đọc" để kiểm tra. Câu chưa đọc được sẽ quay lại cuối lượt.'}</div>
       {doneAll ? (
         <div className={s.qItem}>

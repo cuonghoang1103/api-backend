@@ -24,6 +24,7 @@ const itChuyenDong = () => typeof window !== 'undefined' && window.matchMedia('(
 
 export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
   const { course, day, lesson, full, onTrang, neoBaiTap, luotLam } = p;
+  const ten = (l: Lesson) => ao.tenPhan?.(course, l) ?? course.label(l.kind);
   const cacBai = useMemo(() => day.lessons.filter(isReady), [day]);
   const trang = useMemo(() => (full?.blocks ? chiaTrang(full.blocks) : []), [full]);
   const [so, setSo] = useState(0);
@@ -115,7 +116,8 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
           {trai && lesson && (
             <button type="button" className={s.nhan} onClick={() => { const e = p.giayRef.current; if (e) inKhung(e, { lop: `${s.vo} ${ao.lop} ${s.banIn}`, tieuDe: `${course.title}: ${lesson.title}` }); }}>In ra giấy / PDF</button>
           )}
-          {!p.giaSu && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={p.onHoi}>Hỏi CuongMini</button>}
+          {p.nutChu?.map((n) => <button key={n.ten} type="button" className={s.nhan} onClick={n.doi}>{n.ten}</button>)}
+          {!p.giaSu && !ao.hoiOMucLuc && <button type="button" className={`${s.nhan} ${s.chiRong}`} onClick={p.onHoi}>Hỏi CuongMini</button>}
           <div className={s.toc} role="group" aria-label="Tốc độ đọc"><span aria-hidden>Tốc độ</span>{nutToc}</div>
         </header>
 
@@ -123,7 +125,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
           <button type="button" aria-current={lesson ? undefined : 'page'} onClick={p.onMoNgay}>{ao.nhanNgay}<small>{course.summary(day).minutes} phút</small></button>
           {cacBai.map((l) => (
             <button key={l.id} type="button" aria-current={lesson?.id === l.id ? 'page' : undefined} onClick={() => p.onMoBai(l)}>
-              {course.label(l.kind)}<small>{l.minutes} phút{daHoc(l) ? ', đã học' : ''}</small>
+              {ao.hanPhan && <b className={s.tabHan} lang={course.lang}>{ao.hanPhan(course, l)}</b>}{ten(l)}<small>{l.minutes} phút{daHoc(l) ? ', đã học' : ''}</small>
             </button>
           ))}
         </nav>
@@ -145,6 +147,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
               ) : (
                 <p>Đã học {cacBai.filter(daHoc).length} trên {cacBai.length} phần. Học lần lượt từ trên xuống. Mở một phần thì mục lục của phần đó hiện ở đây.</p>
               )}
+              {ao.hoiOMucLuc && !p.giaSu && <button type="button" className={`${s.nut} ${s.hoiMuc}`} onClick={p.onHoi}>Hỏi CuongMini</button>}
             </nav>
           </aside>
 
@@ -178,14 +181,14 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
                       {cuoi && luyenO}
                       <div className={s.latTrang}>
                         {!trai && mo > 0 && <button type="button" className={s.nut} onClick={() => lat(mo - 1)}>Trang trước</button>}
-                        {(trai || mo === 0) && baiTruocDo && <button type="button" className={s.nut} onClick={() => p.onMoBai(baiTruocDo)}>Phần trước: {course.label(baiTruocDo.kind)}</button>}
+                        {(trai || mo === 0) && baiTruocDo && <button type="button" className={s.nut} onClick={() => p.onMoBai(baiTruocDo)}>Phần trước: {ten(baiTruocDo)}</button>}
                         {!trai && <span className={s.viTri}>Trang {mo + 1} trên {trang.length}</span>}
                         {!cuoi && <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={() => lat(mo + 1)}><span>Lật sang: <Inline text={trang[mo + 1].ten} /></span></button>}
                         {cuoi && (
                           <>
                             <button type="button" className={s.nut} aria-pressed={daHoc(lesson)} onClick={() => p.onDanhDau(lesson.id, !daHoc(lesson))}>{daHoc(lesson) ? 'Đã học xong' : 'Đánh dấu đã học'}</button>
                             {p.onXoaDiem && <button type="button" className={s.nut} onClick={p.onXoaDiem}>Xoá điểm và làm lại</button>}
-                            <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={xongVaSang}>{baiSau ? `Phần tiếp: ${course.label(baiSau.kind)}` : `Xem tổng kết ${course.dayName(day.n).toLowerCase()}`}</button>
+                            <button type="button" className={`${s.nhan} ${s.do} ${s.toNut}`} onClick={xongVaSang}>{baiSau ? `Phần tiếp: ${ten(baiSau)}` : `Xem tổng kết ${course.dayName(day.n).toLowerCase()}`}</button>
                           </>
                         )}
                       </div>

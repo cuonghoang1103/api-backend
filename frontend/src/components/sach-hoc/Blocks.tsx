@@ -9,6 +9,7 @@ import { useBanNho } from './nhoBaiLam';
 import { useKieuTracNghiem, useTracNghiem, type KhoiMcq } from './tracNghiem';
 import { renderBlock2 } from './Blocks2';
 import { anhUrl } from './HinhSlide';
+import { ChuHan, CongThuc, OBang } from './vo/khoiTrung';
 import s from './course.module.css';
 
 /* ── Đọc to: xem audio.ts (mp3 giọng Anh từ máy chủ, lùi về giọng trình duyệt). ── */
@@ -40,7 +41,7 @@ const KJ_RUN = /([\u4e00-\u9fff\u3400-\u4dbf])/;
 /** Cụm không có dấu cách mà chứa ký hiệu phiên âm ("/ɪz/", "[ˈkɒment]") — bọc riêng để cả cụm dùng MỘT phông (phông tiêu đề của vỏ bài mới thiếu các ký hiệu này). */
 const IPA_RUN = /([^\s,;()“”"]*[ɪʊʌɒɔɑɜɛθʃʒɡŋðəˈˌː][^\s,;()“”"]*)/;
 export function Kj({ text }: { text: string }) {
-  if (IPA_RUN.test(text)) return <>{text.split(IPA_RUN).map((p, i) => (i % 2 ? <span key={i} data-ipa>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
+  if (IPA_RUN.test(text)) return <>{text.split(IPA_RUN).map((p, i) => (i % 2 ? <span key={i} data-ipa>{p}</span> : p ? <Kj key={i} text={p} /> : null))}</>;
   if (!KJ_RUN.test(text)) return <>{text}</>;
   return <>{text.split(KJ_RUN).map((p, i) => (i % 2 ? <span key={i} data-kj={p}>{p}</span> : p ? <Fragment key={i}>{p}</Fragment> : null))}</>;
 }
@@ -259,7 +260,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
 
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>{b.title}</div>
+      <div className={s.quizTitle}><ChuHan text={b.title} /></div>
       <div className={s.quizSub}>
         {b.kind === 'translate'
           ? `Gõ câu tiếng ${ja ? 'Nhật (kana hoặc kanji đều được)' : zh ? 'Trung (gõ chữ Hán)' : 'Anh'}. Máy chỉ so với đáp án mẫu — dịch khác mà vẫn đúng thì bấm "Nhờ gia sư chấm" hoặc tự xác nhận để tính điểm.`
@@ -305,7 +306,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                 ) : results[i] ? (
                   <span>
                     <span className={s.good}><Check size={14} className="inline" /> Tính đúng (bạn tự xác nhận)</span>
-                    <span className={s.muted}> · Đáp án mẫu: <b>{it.answers[0]}</b> · </span>
+                    <span className={s.muted}> · Đáp án mẫu: <b><ChuHan text={it.answers[0]} /></b> · </span>
                     <button type="button" className={s.linkBtn} onClick={() => { const x = { ...xacNhan }; delete x[i]; setXacNhan(x); }}>Bỏ xác nhận</button>
                   </span>
                 ) : (
@@ -316,7 +317,7 @@ function Quiz({ b }: { b: Extract<Block, { t: 'quiz' }> }) {
                       <span className={s.bad}><X size={14} className="inline" /> Chưa khớp đáp án mẫu. </span>
                     )}
                     {shown[i] ? (
-                      <span className={s.muted}>Đáp án: <b>{it.answers[0]}</b> </span>
+                      <span className={s.muted}>Đáp án: <b><ChuHan text={it.answers[0]} /></b> </span>
                     ) : (
                       <button type="button" className={s.linkBtn} onClick={() => setShown({ ...shown, [i]: true })}>Xem đáp án</button>
                     )}
@@ -406,7 +407,7 @@ function McqDanhSach({ b }: { b: KhoiMcq }) {
   const { pick, choose, done, score, lamLai } = useTracNghiem(b);
   return (
     <div className={s.quiz} id={`bt-${b.id}`}>
-      <div className={s.quizTitle}>{b.title}</div>
+      <div className={s.quizTitle}><ChuHan text={b.title} /></div>
       <div className={s.quizSub}>Chọn một đáp án. Chọn xong sẽ thấy ngay đúng sai và lý do.</div>
       {b.items.map((it, i) => {
         const chosen = pick[i];
@@ -624,7 +625,7 @@ function renderBlock(b: Block, i: number) {
                     {b.rows.map((r) => (
                       <tr key={r.formula}>
                         <td className={`${s.cell} ${s.formulaCell}`}>
-                          <span className={s.formula}>{JA.test(r.formula) || r.formula.includes('{') ? <Inline text={r.formula} /> : <Formula text={r.formula} />}</span>
+                          <span className={s.formula}><CongThuc text={r.formula}>{JA.test(r.formula) || r.formula.includes('{') ? <Inline text={r.formula} /> : <Formula text={r.formula} />}</CongThuc></span>
                           <span className={s.formulaVi}><Inline text={r.vi} /></span>
                         </td>
                         <td className={s.cell}>
@@ -661,7 +662,7 @@ function renderBlock(b: Block, i: number) {
                       <tr key={ri}>
                         {r.map((c, ci) => (
                           <td key={ci} className={`${s.cell} ${ci === 0 ? s.cellFirst : ''}`} data-label={stack && ci > 0 ? b.head[ci].replace(/\*\*|==|~~/g, '') : undefined}>
-                            {looksLikeFormula(c) ? <span className={s.formula}><Formula text={c} /></span> : <Inline text={c} />}
+                            <OBang text={c}>{looksLikeFormula(c) ? <span className={s.formula}><Formula text={c} /></span> : <Inline text={c} />}</OBang>
                           </td>
                         ))}
                       </tr>
@@ -696,7 +697,7 @@ function renderBlock(b: Block, i: number) {
                   <span className={s.noteIcon} aria-hidden>{noteTone(b.title) === 'tip' ? '💡' : '📌'}</span>
                 )}
                 <div className="min-w-0">
-                <div className={s.noteTitle}>{b.title}</div>
+                <div className={s.noteTitle}><ChuHan text={b.title} /></div>
                 <ul className={s.noteList}>
                   {b.items.map((it, j) => <li key={j} className={s.noteItem}><Inline text={it} /></li>)}
                 </ul>
@@ -733,7 +734,7 @@ function renderBlock(b: Block, i: number) {
             return (
               <div key={i} className={s.rule}>
                 <span className={s.ruleTag}>Công thức 1 dòng</span>
-                <span className={`${s.formula} ${s.ruleFormula}`}><Formula text={b.formula} /></span>
+                <span className={`${s.formula} ${s.ruleFormula}`}><CongThuc text={b.formula}><Formula text={b.formula} /></CongThuc></span>
                 {b.vi && <span className={s.ruleVi}><Inline text={b.vi} /></span>}
               </div>
             );

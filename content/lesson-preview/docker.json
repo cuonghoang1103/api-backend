@@ -231,6 +231,235 @@
       "vi": "Đó là ý nghĩa của việc thuộc nhóm `docker`, không phải lỗi của volume."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "A volume is a directory on the host that Docker looks after for you, plus a name. Once you know where it lives and what `inspect` is telling you, your data stops being a mystery.",
+    "moXe": {
+     "nhan": "Read inspect",
+     "tieuDe": "Reading docker volume inspect",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "blog-uploads",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "\"CreatedAt\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"2026-08-22T09:14:03Z\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Driver\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"local\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Labels\""
+          },
+          {
+           "v": "",
+           "t": ": { "
+          },
+          {
+           "v": "ca",
+           "t": "\"app\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"blog\""
+          },
+          {
+           "v": "",
+           "t": ", "
+          },
+          {
+           "v": "ca",
+           "t": "\"env\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"prod\""
+          },
+          {
+           "v": "",
+           "t": " },\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Mountpoint\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "\"/var/lib/docker/volumes/blog-uploads/_data\""
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "\"Name\""
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "\"blog-uploads\""
+          },
+          {
+           "v": "",
+           "t": ","
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "\"CreatedAt\"",
+           "nghia": "When it was created. Your best clue when you meet an unnamed volume months later."
+          },
+          {
+           "v": "ca",
+           "t": "\"Driver\"",
+           "nghia": "Who stores the bytes. `local` is a directory on this machine."
+          },
+          {
+           "v": "ca",
+           "t": "\"Labels\"",
+           "nghia": "Your labels. With labels you can filter and clean up safely later."
+          },
+          {
+           "v": "ca",
+           "t": "\"Mountpoint\"",
+           "nghia": "The real directory. On Docker Desktop it sits inside a Linux virtual machine, so Finder cannot open it."
+          },
+          {
+           "v": "ca",
+           "t": "\"Name\"",
+           "nghia": "The name every other command uses. An anonymous volume gets 64 hex characters instead."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Look inside, but keep your hands out",
+     "gioiThieu": "Reading a volume through a container works the same on Linux, Mac and Windows.",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "ls -la /var/lib/docker/volumes/blog-uploads/_data",
+       "ketQua": [
+        [
+         "ls: cannot access '/var/lib/docker/volumes/blog-uploads/_data': Permission denied"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Opening the directory directly",
+       "sac": "xa",
+       "giaiThich": "An ordinary user cannot read it. On a Mac that path does not even exist."
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "docker run --rm -v blog-uploads:/d:ro alpine:3.20 ls -la /d",
+       "ketQua": [
+        []
+       ],
+       "tinh": true,
+       "nhan": "Through a container",
+       "sac": "ok",
+       "giaiThich": "Mount the volume by name. `:ro` makes it read-only, so you cannot damage the data."
+      },
+      {
+       "kieu": "dem",
+       "tieuDe": "Which volume is eating the disk",
+       "moTa": "`docker system df -v`, in GB. The LINKS column is the number of containers that refer to it.",
+       "nhom": [
+        {
+         "ten": "pg-data",
+         "ghiChu": "1 link",
+         "so": 3.107
+        },
+        {
+         "ten": "8c1d4e9f2a7b3c6d5e8f0a1b2c3d4e5f6a7b8c9d0e1f2a3b4c",
+         "ghiChu": "0 links, nobody recognises it",
+         "so": 7.663
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Does `dangling=true` mean you can delete it?",
+      "dapAn": [
+       "Yes, nobody uses it any more",
+       "No, it only means no container is attached right now",
+       "Yes, if it is older than 7 days"
+      ],
+      "dung": 1,
+      "vi": "Remove a container you are about to rebuild and its named volume ends up in that state, while still holding your database."
+     },
+     {
+      "hoi": "On a Mac, `Mountpoint` points to a path that does not exist. Why?",
+      "dapAn": [
+       "The volume is broken",
+       "It is inside Docker Desktop's Linux virtual machine",
+       "You need sudo"
+      ],
+      "dung": 1,
+      "vi": "Reach the data through a container, not through Finder."
+     },
+     {
+      "hoi": "On a Linux machine, what can a member of the `docker` group read?",
+      "dapAn": [
+       "Only their own volumes",
+       "Everything root can read, through a container",
+       "Nothing without sudo"
+      ],
+      "dung": 1,
+      "vi": "That is what being in the `docker` group means. It is not a flaw in volumes."
+     }
+    ]
    }
   }
  }

@@ -14,6 +14,7 @@ import { laRiengAdmin, quyenXemBai } from '../quyenNoiDung.js';
 import { loai, toHtml, toMau, LOP, type Mau } from '../toMau/toMauLenh.js';
 import { LA_SHELL, tenShiki, toMauKhoi } from '../toMau/toMauKhoi.js';
 import { chonCauHoi, type CauQuiz } from './cauHoi.js';
+import { NHAY_THAT } from './dom.js';
 import { COT_RUT, COT_SOAN, type BaiSoan, type CauHoiBai, type HinhBai, type Khoi, type ManhNghia, type Phan, type TepSoan } from './kieu.js';
 import { noiBai, PHIEN_BAN_RUT, rutXemTruoc, soCuaBai, type BaiNoi, type KetQuaRut, type LenhRut, type MoXeRut, type NgonNgu } from './rut.js';
 
@@ -215,7 +216,7 @@ export async function napRoadmapCu(khoa: string, meta: { bai: Record<string, MoT
 }
 
 // ─── Đọc ra ───────────────────────────────────────────────────────────────
-const boNhay = (s: string | null | undefined) => (s ?? '').replace(/`/g, '');
+const boNhay = (s: string | null | undefined) => (s ?? '').replace(/`/g, '').replaceAll(NHAY_THAT, '`');
 
 /** `GET /courses/:slug/roadmap`: 4 ý mỗi bài (khuôn cũ, app iOS/desktop vẫn đọc được) + phần rút. null = khoá chưa có gì. */
 export async function docRoadmapTuBang(slug: string, ngon: NgonNgu = 'vi') {
@@ -263,7 +264,7 @@ export async function docRoadmapTuBang(slug: string, ngon: NgonNgu = 'vi') {
 const an = (t: string) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 /** Chữ có `mã` giữa hai dấu nháy ngược ⇒ HTML an toàn, mã đã tô màu. */
 export function chuHtml(s: string | null | undefined): string {
-  return (s ?? '').split('`').map((x, i, ds) => (i % 2 && i < ds.length - 1 ? `<code>${toHtml(x)}</code>` : an(i % 2 ? `\`${x}` : x))).join('');
+  return (s ?? '').split('`').map((x, i, ds) => (i % 2 && i < ds.length - 1 ? `<code>${toHtml(x)}</code>` : an(i % 2 ? `\`${x}` : x))).join('').replaceAll(NHAY_THAT, '`');
 }
 const manhHtml = (ds: readonly ManhNghia[]) => ds.map((m) => (m.v ? `<span class="${LOP[m.v as Exclude<Mau, ''>]}">${an(m.t)}</span>` : an(m.t))).join('');
 /** Dòng log hay lệnh viết thành chuỗi ⇒ tự tô. */

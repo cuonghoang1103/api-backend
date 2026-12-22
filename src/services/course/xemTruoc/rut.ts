@@ -7,7 +7,7 @@ import { dauNhac } from '../toMau/toMauDong.js';
 import { chu, chuMa, chuTho, coLop, conThe, docCay, moiThe, thuocTinh, type The } from './dom.js';
 
 /** Đổi luật rút thì tăng số này: mọi bài được rút lại ở lần chạy sau dù nội dung không đổi. */
-export const PHIEN_BAN_RUT = 1;
+export const PHIEN_BAN_RUT = 2;
 
 export type NgonNgu = 'vi' | 'en';
 export interface KhaiNiem { ten: string; nghia: string }
@@ -43,9 +43,9 @@ const RE = {
   thuatNgu: /thuật ngữ|từ vựng (?:trong|của) bài|glossary|key terms|terms in this lesson/i,
   tomTat: /^(?:tóm tắt|ghi nhớ|tổng kết|chốt lại|điều cần nhớ|summary|takeaways?|key takeaways?|recap|remember)/i,
   thucHanh: /^(?:thực hành|bài tập|tự làm|thử ngay|practice|exercises?|your turn|hands-on)/i,
-  lienTuong: /liên tưởng|đời thường|hình dung|everyday (?:picture|analogy)|an analogy|think of it/i,
-  hacker: /góc (?:hacker|kẻ xấu|kẻ tấn công|nhìn hacker)|hacker'?s? (?:corner|angle|view)|attacker'?s'? (?:angle|view|corner)|sự cố (?:thật|có thật)|chuyện (?:có )?thật|real incident|true story/i,
-  diLam: /tình huống (?:đời|đi làm|thực|thật)|ở công ty làm thế nào|khi đi làm|how companies do it|^at work|real-life situation|real situations?|on the job/i,
+  lienTuong: /liên tưởng|đời thường|hình dung|everyday|in real life|real-life (?:link|and)|\banalogy|^(?:[\d.\s]*)the .*(?:picture|metaphor)|^the picture:|think of it/i,
+  hacker: /góc (?:hacker|kẻ xấu|kẻ tấn công|nhìn hacker)|hacker'?s? (?:corner|angle|view)|attacker(?:['’]?s?['’]?) (?:angle|view|corner|perspective)|sự cố (?:thật|có thật)|chuyện (?:có )?thật|real(?:-world)? (?:incidents?|cases?|stor(?:y|ies))|really happened|true stor/i,
+  diLam: /tình huống (?:đời|đi làm|thực|thật)|ở công ty làm thế nào|khi đi làm|\bhow (?:[\w-]+ ){0,3}(?:compan(?:y|ies)|teams?|industry)\b|\bhow (?:it|this)(?:['’]s| is| works).*(?:compan|at work|industry)|\b(?:at|on|in) (?:work|the job|a real job)\b|real-(?:life|world) (?:situation|scenario|perspective)|real situations?/i,
   seDay: /bài này sẽ dạy|what this lesson will cover/i,
 };
 
@@ -85,12 +85,44 @@ function coTu(s: string, x: string): boolean {
   return false;
 }
 
-/** "Thuật ngữ: nghĩa" ⇒ hai nửa. */
+/** "Thuật ngữ: nghĩa" ⇒ hai nửa. Dấu hai chấm nằm trong `mã` không phải chỗ tách. */
 function tachHai(s: string): KhaiNiem | null {
-  const m = /^(.{1,70}?)\s*(?::|—|–|=)\s+(\S.*)$/.exec(s);
+  const m = /^((?:`[^`]*`|[^`]){1,70}?)\s*(?::|—|–|=)\s+(\S.*)$/.exec(s);
   return m ? { ten: m[1]!.trim(), nghia: m[2]!.trim() } : null;
 }
 const boNhay = (s: string) => s.replace(/`/g, '');
+
+const CO_DAU = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
+/** Câu viết bằng tiếng Việt (tên người, địa danh, chữ trích trong ngoặc kép hay trong mã thì không tính). */
+export function laTiengViet(s: string): boolean {
+  const tu = s.replace(/`[^`]*`/g, ' ').replace(/["“«'‘][^"”»'’]*["”»'’]/g, ' ').match(/\p{L}+/gu) ?? [];
+  const viet = tu.filter((w) => CO_DAU.test(w)).length;
+  return viet > 0 && viet / tu.length >= 0.3 && (viet > 1 || tu.length <= 3);
+}
+/** Bài tiếng Anh hay chua nghĩa Việt trong ngoặc cho người học: "closure (bao đóng)". Bản xem trước tiếng Anh bỏ phần đó. */
+const boChuaViet = (s: string) => s.replace(/`[^`]*`|\s*\((?=\p{Ll})[^()`]*\)/gu, (m) => (m[0] !== '`' && laTiengViet(m) ? '' : m));
+/** Bản tiếng Anh: phần nào bài chỉ có tiếng Việt thì bỏ, thà thiếu còn hơn trộn hai thứ tiếng. */
+function chiTiengAnh(r: KetQuaRut): KetQuaRut {
+  const g = boChuaViet;
+  const v = laTiengViet;
+  const mien = (u: string) => u.replace(/^https?:\/\/(?:www\.)?/, '').replace(/[/?#].*$/, '');
+  const de = r.thucHanh?.de.map(g).filter((x) => !v(x)) ?? [];
+  const dat = r.thucHanh?.dat && !v(g(r.thucHanh.dat)) ? g(r.thucHanh.dat) : null;
+  return {
+    ...r,
+    cauHoi: r.cauHoi && !v(g(r.cauHoi)) ? g(r.cauHoi) : null,
+    lienTuong: r.lienTuong && !v(g(r.lienTuong.chu)) ? { ten: v(r.lienTuong.ten) ? '' : g(r.lienTuong.ten), chu: g(r.lienTuong.chu) } : null,
+    namDuoc: r.namDuoc.map(g).filter((x) => !v(x)),
+    khaiNiem: r.khaiNiem.map((k) => ({ ten: g(k.ten), nghia: g(k.nghia) })).filter((k) => k.ten && k.nghia && !v(k.ten) && !v(k.nghia)),
+    thucHanh: r.thucHanh && (de.length || dat) ? { phut: r.thucHanh.phut, de, dat } : null,
+    // Tên bài của web chỉ ghi tiếng Việt ("Middleware: helmet và CORS"): một chữ thường có dấu là đủ biết.
+    nguon: r.nguon.filter((n) => !(n.trong && (n.ten.match(/\p{L}+/gu) ?? []).some((w) => /^\p{Ll}/u.test(w) && CO_DAU.test(w)))).map((n) => ({ ...n, ten: v(n.ten) ? mien(n.url) : g(n.ten), deLam: v(n.deLam) ? '' : g(n.deLam) })),
+    chuyenThat: r.chuyenThat.map((c) => ({ ...c, ten: g(c.ten), chu: g(c.chu) })).filter((c) => !v(c.ten) && !v(c.chu)),
+    // Lệnh mà chương trình in ra tiếng Việt thì bỏ; bài soạn tay có bản dịch kèm dòng gốc.
+    lenh: r.lenh.filter((l) => !v(l.ketQua.join(' ')) && !v(l.lenh)).map((l) => ({ ...l, ten: v(l.ten) ? '' : g(l.ten), giaiThich: v(l.giaiThich) ? '' : g(l.giaiThich) })),
+    moXe: r.moXe.filter((m) => !v(m.mau)).map((m) => ({ ...m, ten: v(m.ten) ? '' : g(m.ten), truong: m.truong.map((t) => ({ ...t, nghia: g(t.nghia) })).filter((t) => !v(t.nghia)) })).filter((m) => m.truong.length >= 2),
+  };
+}
 
 export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: string | null; ngonNgu?: NgonNgu } = {}): KetQuaRut {
   const cay = docCay(html);
@@ -153,7 +185,9 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
   const namDuoc = (tomTat.length ? tomTat : dieuNho).slice(0, 6);
 
   // 3. Thực hành: số phút, đề, tiêu chí đạt.
-  const hTh = dangSoan ? undefined : tim(RE.thucHanh);
+  // Bài có hai mục giống nhau ("Bài tập phỏng vấn", rồi "Thực hành (20 phút)") ⇒ lấy mục có ghi số phút.
+  const dsTh = dangSoan ? [] : dau.filter((h) => RE.thucHanh.test(chuDau.get(h)!) && chuDau.get(h)!.length < 140);
+  const hTh = dsTh.find((h) => /\d+\s*(?:phút|min)/i.test(chuDau.get(h)!)) ?? dsTh[0];
   const phanTh = sau(hTh);
   let thucHanh: ThucHanh | null = null;
   if (hTh) {
@@ -192,7 +226,7 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
       const dauDam = conThe(e)[0];
       const toan = chuMa(e);
       const ten = dauDam && (dauDam.tagName === 'strong' || dauDam.tagName === 'b') && toan.startsWith(chuMa(dauDam)) ? chuMa(dauDam) : '';
-      const than = toan.slice(ten.length).replace(/^\s*[:—–.→]\s*/, '').trim();
+      const than = toan.slice(ten.length).replace(/^\s*[,;:—–.→]\s*/, '').trim();
       // "Chuyện đã xảy ra thật" phải là chuyện có ngày tháng; góc kẻ xấu còn hay liệt kê cách tấn công, đó không phải chuyện.
       if (loai === 'hacker' && !/\b(?:19|20)\d\d\b/.test(`${ten} ${haiBaCau(than, 480)}`)) continue;
       if (chuyenThat.some((c) => c.ten === ten.replace(/[:.]$/, '').trim())) continue; // một mục khớp cả hai tiêu đề
@@ -277,13 +311,14 @@ export function rutXemTruoc(html: string, { so = null, ngonNgu = 'vi' }: { so?: 
   const nhac = [...van.join('').matchAll(/(?:\bbài|\blab|\blesson|\bmục|\bsection)s?\s*(\d{1,2}\.\d{1,2}(?:\s*(?:,|và|and|–|&)\s*\d{1,2}\.\d{1,2})*)(?![\d.])/giu)].flatMap((m) => m[1]!.match(/\d+\.\d+/g)!);
   const nhacSlug = the.map((a) => /[?&]lessonSlug=([\w-]+)/.exec(thuocTinh(a, 'href'))?.[1] ?? '').filter(Boolean);
 
-  return {
+  const ra: KetQuaRut = {
     cauHoi: dan ? haiBaCau(chuMa(dan).replace(/^(?:Chào bạn|Welcome|Hi there|Hello)[.!,]\s*/i, '')) || null : null,
     lienTuong, namDuoc, khaiNiem, thucHanh, nguon, chuyenThat, lenh: dangSoan ? [] : lenhChon, moXe,
     nhac: [...new Set(nhac)].filter((x) => x !== so), nhacSlug: [...new Set(nhacSlug)],
     muc: dau.filter((h) => h.tagName === 'h3').map((h) => chuDau.get(h)!).filter(Boolean).slice(0, 30),
     dangSoan,
   };
+  return ngonNgu === 'en' ? chiTiengAnh(ra) : ra;
 }
 
 export interface BaiNoi { id: number; slug: string | null; so: string | null; thuTu: number; nhac: string[]; nhacSlug: string[] }

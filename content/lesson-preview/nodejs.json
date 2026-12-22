@@ -201,6 +201,205 @@
       "vi": "Đừng hy vọng bộ lập lịch chiều mình. Code phụ thuộc thời điểm sẽ gãy lúc tải cao."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "Why do the lines not print in the order you wrote them? Because a loop decides what runs next: when something finishes, its callback runs, and until then it waits.",
+    "lienTuong": {
+     "ten": "one postal clerk, six counters",
+     "chu": "A post office has a single clerk and six counters. He visits them in one fixed order, and when the round is over he starts again. If a counter has work he does it and moves on. If there is nothing to do anywhere, he sits and waits at the mail counter."
+    },
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "The timer counter",
+       "mau": "timers"
+      },
+      {
+       "cau": "The mail counter, where he sits and waits",
+       "mau": "poll"
+      },
+      {
+       "cau": "The counter right after the mail counter",
+       "mau": "check"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the code",
+     "tieuDe": "Six lines: who runs first?",
+     "gioiThieu": "The numbers in brackets are the real printing order, not the order in the file.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "order.js",
+         "mau": "console.log('[1] sync: first line');\nsetTimeout(()  => console.log('[5] setTimeout 0   — timers phase'), 0);\nsetImmediate(() => console.log('[6] setImmediate   — check phase'));\nPromise.resolve().then(() => console.log('[4] Promise.then   — microtask'));\nprocess.nextTick(() => console.log('[3] process.nextTick — its own queue, runs first'));\nconsole.log('[2] sync: last line');",
+         "truong": [
+          {
+           "v": "",
+           "t": "console.log",
+           "nghia": "Synchronous code: it always finishes first."
+          },
+          {
+           "v": "",
+           "t": "process.nextTick",
+           "nghia": "Node's own queue, drained right after the synchronous code."
+          },
+          {
+           "v": "",
+           "t": "Promise.resolve().then",
+           "nghia": "The microtask queue, drained after nextTick in a CommonJS file."
+          },
+          {
+           "v": "",
+           "t": "setImmediate",
+           "nghia": "Runs in the check phase."
+          },
+          {
+           "v": "",
+           "t": "setTimeout",
+           "nghia": "Runs in the timers phase. The 0 really means at least 1 millisecond."
+          }
+         ],
+         "ma": "javascript"
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Once around the loop",
+     "gioiThieu": "Guess the next line before you press Step.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "ma",
+         "ten": "Your code",
+         "phu": "order.js"
+        },
+        {
+         "id": "hang",
+         "ten": "Two queues that cut in",
+         "phu": "nextTick, Promise"
+        },
+        {
+         "id": "pha",
+         "ten": "The phases",
+         "phu": "check, timers"
+        },
+        {
+         "id": "in",
+         "ten": "Screen",
+         "phu": "console",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "ma",
+         "den": "in",
+         "nhan": "sync",
+         "dong": "[1] sync: first line"
+        },
+        {
+         "tu": "ma",
+         "den": "in",
+         "nhan": "sync",
+         "dong": "[2] sync: last line"
+        },
+        {
+         "tu": "hang",
+         "den": "in",
+         "nhan": "nextTick",
+         "dong": "[3] process.nextTick — its own queue, runs first"
+        },
+        {
+         "tu": "hang",
+         "den": "in",
+         "nhan": "microtask",
+         "dong": "[4] Promise.then   — microtask"
+        },
+        {
+         "tu": "pha",
+         "den": "in",
+         "nhan": "check",
+         "dong": "[6] setImmediate   — check phase"
+        },
+        {
+         "tu": "pha",
+         "den": "in",
+         "nhan": "timers",
+         "dong": "[5] setTimeout 0   — timers phase"
+        }
+       ],
+       "trong": "Press Run and the lines print here.",
+       "ketLuan": "The first four lines always come in this order. The last two may swap from run to run."
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "300 runs",
+     "tieuDe": "The last two lines: do not guess",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "300 runs outside an I/O callback",
+       "moTa": "`setTimeout(0)` races `setImmediate` on a fast machine. You can never be sure who wins.",
+       "nhom": [
+        {
+         "ten": "immediate",
+         "ghiChu": "came first",
+         "so": 292
+        },
+        {
+         "ten": "timeout",
+         "ghiChu": "came first",
+         "so": 8
+        }
+       ]
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "When you need the order guaranteed",
+       "chu": "Inside a `fs.readFile` callback, `immediate` always comes first, because the `check` phase follows right after `poll`. Anywhere else, if two things must happen in order, write them with `await`."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "In a CommonJS `.js` file, which one runs first?",
+      "dapAn": [
+       "Promise.then",
+       "process.nextTick",
+       "setTimeout 0"
+      ],
+      "dung": 1,
+      "vi": "The nextTick queue is drained before the microtask queue. In an `.mjs` file it is the other way round."
+     },
+     {
+      "hoi": "What does `setTimeout(fn, 100)` promise?",
+      "dapAn": [
+       "To run after exactly 100 ms",
+       "To run no sooner than 100 ms",
+       "To run before any Promise"
+      ],
+      "dung": 1,
+      "vi": "If the thread is busy, the callback waits in line."
+     },
+     {
+      "hoi": "Two things must happen in order. How do you write it?",
+      "dapAn": [
+       "setTimeout 0, then setImmediate",
+       "With `await`",
+       "setInterval"
+      ],
+      "dung": 1,
+      "vi": "Do not count on the scheduler to be kind. Code that depends on timing breaks under load."
+     }
+    ]
    }
   }
  }

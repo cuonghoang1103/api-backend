@@ -36,13 +36,16 @@ export function chuTho(n: Nut | { childNodes: Nut[] }): string {
   return 'childNodes' in n ? n.childNodes.map(chuTho).join('') : '';
 }
 
+/** Dấu ` nằm sẵn trong bài (phím Alt+`): giữ riêng để không lẫn với dấu đánh mã; `chuHtml` trả lại nguyên hình. */
+export const NHAY_THAT = '\u02cb';
+
 function gom(n: Nut | { childNodes: Nut[] }, ma: boolean): string {
-  if ('value' in n && typeof n.value === 'string') return n.value;
+  if ('value' in n && typeof n.value === 'string') return ma ? n.value.replace(/`/g, NHAY_THAT) : n.value;
   if (!('childNodes' in n)) return '';
   if ('tagName' in n) {
     if (n.tagName === 'style' || n.tagName === 'script') return '';
-    // Mã trong câu ghi giữa hai dấu `…` để nơi hiện còn tô màu được; mã có sẵn dấu ` thì bỏ dấu.
-    if (n.tagName === 'code' && ma) { const t = chuTho(n).replace(/\s+/g, ' ').trim(); return t && !t.includes('`') ? `\`${t}\`` : t; }
+    // Mã trong câu ghi giữa hai dấu `…` để nơi hiện còn tô màu được; dấu ` thật của bài thì thay bằng NHAY_THAT.
+    if (n.tagName === 'code' && ma) { const t = chuTho(n).replace(/\s+/g, ' ').trim(); return t && `\`${t.replace(/`/g, NHAY_THAT)}\``; }
   }
   const s = n.childNodes.map((c) => gom(c, ma)).join('');
   return 'tagName' in n && KHOI.has(n.tagName) ? ` ${s} ` : s;

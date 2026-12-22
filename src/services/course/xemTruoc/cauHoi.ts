@@ -4,6 +4,7 @@
  * ràng thì bỏ — hỏi lạc bài tệ hơn không hỏi.
  */
 import { pickLang } from '../../../utils/songNgu.js';
+import { laTiengViet } from './rut.js';
 import type { CauHoiBai } from './kieu.js';
 
 export interface CauQuiz { question?: string; options?: unknown[]; correctIndex?: number; correctIndexes?: number[]; explanation?: string; code?: string }
@@ -13,8 +14,8 @@ export interface BaiTim { id: number; so: string | null; chu: string }
 const GOI_CHU_CAI = /(?:đáp án|phương án|câu|option|answer)\s+[A-E]\b|\b[A-E]\s+(?:và|or|and|hoặc)\s+[A-E]\b|tất cả (?:các )?(?:đáp án|phương án|ý)|all of the above|none of the above/i;
 const BO = new Set('một những được không trong ngoài này kia khi thì là của và cho với các có phải đúng sai nào điều gì vì sao như thế sau trước đây đó dùng chạy viết bài chương câu cách nhất the and for with that this what which when from your you are not how why does'.split(' '));
 /** Quiz viết cả thẻ HTML lẫn dấu ngược: đưa về chữ thường với mã giữa hai dấu `…`. */
-const sach = (s: string) => s.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`').replace(/<br\s*\/?>/gi, ' ').replace(/<\/?(?:strong|b|em|i|span|p|u|sup|sub|small)(?:\s[^<>]*)?>/gi, '')
-  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+const sach = (s: string) => s.replace(/<code[^>]*>([\s\S]*?)<\/code>/gi, '`$1`').replace(/<br\s*\/?>/gi, ' ').replace(/<(strong|b|em|i|span|p|u|sup|sub|small)(?:\s[^<>]*)?>([^<>]*)<\/\1>/gi, '$2')
+  .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Number(n))).replace(/&nbsp;/g, ' ').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 const CO_DAU = /[ăâđêôơưàáạảãầấậẩẫằắặẳẵèéẹẻẽềếệểễìíịỉĩòóọỏõồốộổỗờớợởỡùúụủũừứựửữỳýỵỷỹ]/i;
 /** Câu tiếng Việt mà lời giải hay cả bộ phương án dài còn nguyên tiếng Anh ⇒ bản dịch thiếu. */
 const lanNgon = (hoi: string, dapAn: string[], vi: string) => !CO_DAU.test(hoi) || (vi !== '' && !CO_DAU.test(vi)) || (dapAn.some((d) => d.split(' ').length >= 5) && !dapAn.some((d) => CO_DAU.test(d)));
@@ -29,11 +30,13 @@ export function chonCauHoi(quiz: readonly CauQuiz[], bai: readonly BaiTim[], ngo
   for (const q of quiz) {
     const hoi = sach(pickLang(q.question, ngon));
     const dapAn = (q.options ?? []).map((o) => (typeof o === 'string' ? sach(pickLang(o, ngon)) : ''));
-    const vi = sach(pickLang(q.explanation, ngon));
+    // Lời giải của quiz mở bằng nhãn "EN:" / "VI:" — nhãn cho người soạn, không cho người học.
+    const vi = sach(pickLang(q.explanation, ngon)).replace(/^(?:EN|VI)\s*:\s*/, '');
     if (!hoi || thay.has(hoi) || q.code || hoi.length > 320 || dapAn.length < 2 || dapAn.length > 6 || dapAn.some((d) => !d || d.length > 220) || new Set(dapAn).size !== dapAn.length) continue;
     if ((q.correctIndexes?.length ?? 1) > 1 || !(typeof q.correctIndex === 'number' && q.correctIndex >= 0 && q.correctIndex < dapAn.length)) continue;
     if (GOI_CHU_CAI.test(`${hoi} ${dapAn.join(' ')} ${vi}`) || /```|<pre|\n.*\n/.test(hoi)) continue;
     if (ngon === 'vi' && lanNgon(hoi, dapAn, vi)) continue;
+    if (ngon === 'en' && [hoi, vi, ...dapAn].some(laTiengViet)) continue;
     thay.add(hoi);
     const toan = `${hoi} ${dapAn[q.correctIndex]} ${vi}`;
     const goi = [...toan.matchAll(/(?:Bài|Lesson)\s+(\d{1,2}\.\d{1,2})/gi)].map((m) => m[1]);

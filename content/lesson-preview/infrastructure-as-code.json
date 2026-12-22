@@ -173,6 +173,177 @@
       "vi": "Khoá phải duy nhất, mà list thì cho phép trùng."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "Writing one block that produces three records is easy. The hard part comes when you remove one from the middle: does Terraform delete just that one, or wreck the next one too?",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "A queue ticket: someone ahead leaves and the numbers shift",
+       "mau": "terraform_data.record[1]"
+      },
+      {
+       "cau": "An ID number: people come and go, yours stays the same",
+       "mau": "terraform_data.record[\"api\"]"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the plan",
+     "tieuDe": "Reading the plan after removing api",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Record 1",
+         "mau": [
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "nh",
+           "t": "# terraform_data.record[1] must be replaced"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "xa",
+           "t": "-/+"
+          },
+          {
+           "v": "",
+           "t": " resource \"terraform_data\" \"record\" {\n      "
+          },
+          {
+           "v": "ai",
+           "t": "~"
+          },
+          {
+           "v": "",
+           "t": " input            = "
+          },
+          {
+           "v": "xa",
+           "t": "\"api.example.com\""
+          },
+          {
+           "v": "",
+           "t": " -> "
+          },
+          {
+           "v": "ok",
+           "t": "\"ssh.example.com\""
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "-/+",
+           "nghia": "Destroy and create again, not update in place."
+          },
+          {
+           "v": "ai",
+           "t": "~",
+           "nghia": "This value changes."
+          },
+          {
+           "v": "ok",
+           "t": "\"ssh.example.com\"",
+           "nghia": "ssh slides up to position 1 and takes api's place."
+          }
+         ]
+        },
+        {
+         "ten": "Record 2",
+         "mau": [
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "nh",
+           "t": "# terraform_data.record[2] will be destroyed"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "nh",
+           "t": "# (because index [2] is out of range for count)"
+          }
+         ],
+         "truong": [
+          {
+           "v": "nh",
+           "t": "will be destroyed",
+           "nghia": "This is the real ssh, up and running. You never meant to delete it."
+          },
+          {
+           "v": "nh",
+           "t": "out of range for count",
+           "nghia": "The list now has only two items, so position 2 no longer exists."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Remove the middle item",
+     "khoi": [
+      {
+       "kieu": "lenh",
+       "lenh": "terraform plan -var 'names=[\"web\",\"ssh\"]'",
+       "ketQua": [
+        [
+         "Plan: 1 to add, 0 to change, 2 to destroy."
+        ]
+       ],
+       "tinh": true,
+       "nhan": "With count",
+       "sac": "xa",
+       "giaiThich": "You wanted to drop one, and the plan destroys two. Read this summary line before you type yes."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A list of named DNS records that changes often. What do you use?",
+      "dapAn": [
+       "count",
+       "for_each",
+       "Copy each block by hand"
+      ],
+      "dung": 1,
+      "vi": "Things with names should be addressed by name, not by position."
+     },
+     {
+      "hoi": "You switch from `count` to `for_each` and the plan says destroy three, create three. What now?",
+      "dapAn": [
+       "Type yes",
+       "Write `moved` blocks that map old addresses to new ones",
+       "Delete the state"
+      ],
+      "dung": 1,
+      "vi": "The objects are the same. Only their addresses in the state have changed."
+     },
+     {
+      "hoi": "What happens if you pass a `list(string)` straight to `for_each`?",
+      "dapAn": [
+       "It works",
+       "It fails, convert it with `toset()`",
+       "It drops duplicates by itself"
+      ],
+      "dung": 1,
+      "vi": "Keys must be unique, and a list allows duplicates."
+     }
+    ]
    }
   }
  }

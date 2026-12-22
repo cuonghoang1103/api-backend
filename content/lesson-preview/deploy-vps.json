@@ -217,6 +217,231 @@
       "vi": "Nó phủ vết nứt trong lúc chuyển."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "The application takes 1.5 seconds to start. You can still deploy without a single user seeing an error: start the new version next to the old one, ask until it answers, and only then move the traffic.",
+    "moXe": {
+     "nhan": "Read the log",
+     "tieuDe": "Reading the log of one switch",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Handover",
+         "mau": [
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "gv",
+           "t": "+1028ms"
+          },
+          {
+           "v": "",
+           "t": "  1. start B on 3102\n  "
+          },
+          {
+           "v": "gv",
+           "t": "+2699ms"
+          },
+          {
+           "v": "",
+           "t": "  2. B /health "
+          },
+          {
+           "v": "ok",
+           "t": "200"
+          },
+          {
+           "v": "",
+           "t": " (waited "
+          },
+          {
+           "v": "gv",
+           "t": "1669 ms"
+          },
+          {
+           "v": "",
+           "t": ")\n  "
+          },
+          {
+           "v": "gv",
+           "t": "+2708ms"
+          },
+          {
+           "v": "",
+           "t": "  3. upstream → 3102, reload\n  "
+          },
+          {
+           "v": "gv",
+           "t": "+3716ms"
+          },
+          {
+           "v": "",
+           "t": "  4. "
+          },
+          {
+           "v": "ai",
+           "t": "SIGTERM"
+          },
+          {
+           "v": "",
+           "t": " A"
+          }
+         ],
+         "truong": [
+          {
+           "v": "gv",
+           "t": "+1028ms",
+           "nghia": "Time since the start."
+          },
+          {
+           "v": "ok",
+           "t": "200",
+           "nghia": "The new version really answered. Nobody guessed with a sleep."
+          },
+          {
+           "v": "ai",
+           "t": "SIGTERM",
+           "nghia": "The old version is asked to leave last, with time to finish its work."
+          }
+         ]
+        }
+       ]
+      }
+     ],
+     "gioiThieu": "The lab prints this output in Vietnamese; it is translated here."
+    },
+    "moPhong": {
+     "tieuDe": "Four steps, in the right order",
+     "gioiThieu": "Nginx keeps the fixed port while the application moves between two ports behind it.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "sc",
+         "ten": "Script",
+         "phu": "deploy"
+        },
+        {
+         "id": "ng",
+         "ten": "Nginx",
+         "phu": ":3200"
+        },
+        {
+         "id": "a",
+         "ten": "Version A",
+         "phu": ":3101"
+        },
+        {
+         "id": "b",
+         "ten": "Version B",
+         "phu": ":3102"
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "sc",
+         "den": "b",
+         "nhan": "start",
+         "dong": "1. start B on 3102"
+        },
+        {
+         "tu": "b",
+         "den": "sc",
+         "nhan": "200",
+         "ketQua": "duoc",
+         "dong": "2. B /health 200 (waited 1669 ms)"
+        },
+        {
+         "tu": "sc",
+         "den": "ng",
+         "nhan": "switch",
+         "ketQua": "duoc",
+         "dong": "3. upstream → 3102, reload"
+        },
+        {
+         "tu": "sc",
+         "den": "a",
+         "nhan": "SIGTERM",
+         "dong": "4. SIGTERM A"
+        }
+       ],
+       "ketLuan": "494 requests, 494 times 200. No user knew a deploy had just happened."
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "What if you sleep instead of asking?",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Failed requests",
+       "moTa": "Same scenario. Only the way of waiting for the new version differs.",
+       "nhom": [
+        {
+         "ten": "BLUE/GREEN",
+         "ghiChu": "ask /health until it says 200",
+         "so": 0
+        },
+        {
+         "ten": "C2: sleep 1, not listening",
+         "ghiChu": "port not open yet, 502",
+         "so": 34
+        },
+        {
+         "ten": "C3: sleep 1, listening but cold",
+         "ghiChu": "port open but still cold, 500",
+         "so": 33
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`ss -ltn` shows the port is open. Can you switch the traffic now?",
+      "dapAn": [
+       "Yes",
+       "No, wait until `/health` returns 200",
+       "Wait one more second, then switch"
+      ],
+      "dung": 1,
+      "vi": "An app with its port open can still be cold and answer 500."
+     },
+     {
+      "hoi": "Why wait a moment after the reload before stopping the old version?",
+      "dapAn": [
+       "It looks tidier",
+       "Old Nginx workers are still sending requests to the old version",
+       "To give the log time to flush"
+      ],
+      "dung": 1,
+      "vi": "The reload command returns before the switch has finished."
+     },
+     {
+      "hoi": "What does `proxy_next_upstream` do?",
+      "dapAn": [
+       "It speeds things up",
+       "It retries a request on another server when the chosen one fails",
+       "It blocks IPs"
+      ],
+      "dung": 1,
+      "vi": "It covers the crack during the switch."
+     }
+    ],
+    "dichTu": {
+     "+1028ms  1. start B on 3102": "+1028ms  1. khoi dong B tren 3102",
+     "+2699ms  2. B /health 200 (waited 1669 ms)": "+2699ms  2. B /health 200 (cho 1669 ms)",
+     "1. start B on 3102": "1. khoi dong B tren 3102",
+     "2. B /health 200 (waited 1669 ms)": "2. B /health 200 (cho 1669 ms)",
+     "BLUE/GREEN": "XANH/LAM",
+     "C2: sleep 1, not listening": "C2-sleep1-chua-nghe",
+     "C3: sleep 1, listening but cold": "C3-sleep1-nghe-nhung-lanh"
+    }
    }
   }
  }

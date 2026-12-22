@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { dongCuaBai, kiemBai } from './kiem-giao-trinh.mjs';
+import { dongCuaBai, khung, kiemBai, kiemHaiNgon, motNgon } from './kiem-giao-trinh.mjs';
 
 const MAU = /\{(le|ca|gv|tu|ai|xa|ok|nh):([^{}]*)\}/;
 /** `{xa:Failed} password` ⇒ mảnh có màu. Không có dấu ⇒ để nguyên chuỗi, máy chủ tự tô. */
@@ -27,12 +27,12 @@ export function tachMau(s) {
 const truong = (ds) => (ds ?? []).filter((t) => t?.t && t?.nghia).map((t) => ({ v: ['le', 'ca', 'gv', 'tu', 'ai', 'xa', 'ok', 'nh'].includes(t.v) ? t.v : '', t: String(t.t), nghia: String(t.nghia) }));
 
 /** Trả lời của Gemini ⇒ đúng khuôn BaiSoan; phần nào hỏng khuôn thì bỏ phần đó. */
-export function chuanHoa(r) {
+export function chuanHoa(r, ngon = 'vi') {
   const d = {};
   const cau = (r.noiLienTuong ?? []).filter((x) => x?.cau && x?.mau).slice(0, 3).map((x) => ({ cau: String(x.cau), mau: String(x.mau) }));
   if (cau.length >= 2) d.noiLienTuong = { cau };
   const muc = (r.moXe?.muc ?? []).map((m) => ({ ten: String(m.ten ?? ''), ...(m.danhSo ? { danhSo: true } : {}), ...(m.ma ? { ma: String(m.ma) } : {}), mau: tachMau(m.mau), truong: truong(m.truong) })).filter((m) => m.ten && m.mau && m.truong.length >= 2).slice(0, 4);
-  if (muc.length) d.moXe = { tieuDe: r.moXe.tieuDe || 'Đọc từng phần', ...(r.moXe.gioiThieu ? { gioiThieu: r.moXe.gioiThieu } : {}), khoi: [{ kieu: 'mo-xe', muc }] };
+  if (muc.length) d.moXe = { tieuDe: r.moXe.tieuDe || (ngon === 'en' ? 'Read it piece by piece' : 'Đọc từng phần'), ...(r.moXe.gioiThieu ? { gioiThieu: r.moXe.gioiThieu } : {}), khoi: [{ kieu: 'mo-xe', muc }] };
   const mp = r.moPhong;
   if (mp?.nut?.length >= 2 && mp.nut.length <= 4 && mp.buoc?.length >= 3) {
     d.moPhong = { tieuDe: mp.tieuDe, ...(mp.gioiThieu ? { gioiThieu: mp.gioiThieu } : {}), khoi: [{
@@ -47,20 +47,38 @@ export function chuanHoa(r) {
 }
 
 /** Bỏ những phần còn lỗi, giữ phần sạch. Trả lại [bản sạch, lỗi]. */
-export function locSach(d, html) {
+export function locSach(d, html, ngon = null) {
+  const { dichTu, ...phan } = d;
   const ra = {}; const loi = [];
-  for (const [k, v] of Object.entries(d)) { const l = kiemBai({ [k]: v }, html); if (l.length) loi.push(...l); else ra[k] = v; }
+  for (const [k, v] of Object.entries(phan)) { const l = kiemBai({ [k]: v, dichTu }, html, ngon); if (l.length) loi.push(...l); else ra[k] = v; }
   return [ra, loi];
 }
+/** Hai thứ tiếng: phần nào sai ở một thứ tiếng, thiếu, hay lệch khung thì bỏ ở CẢ HAI — không để người đọc bản này thiếu thứ bản kia có. */
+export function locHaiNgon(r, html) {
+  const dichTu = r?.dichTu && typeof r.dichTu === 'object' ? Object.fromEntries(Object.entries(r.dichTu).filter(([a, b]) => a && typeof b === 'string').map(([a, b]) => [a.trim(), b.trim()])) : undefined;
+  const [vi, l1] = locSach(chuanHoa(r?.vi ?? {}), html, 'vi');
+  const [en, l2] = locSach({ ...chuanHoa(r?.en ?? {}, 'en'), ...(dichTu ? { dichTu } : {}) }, html, 'en');
+  const loi = [...l1.map((x) => `[vi] ${x}`), ...l2.map((x) => `[en] ${x}`)];
+  for (const k of new Set([...Object.keys(vi), ...Object.keys(en)])) {
+    if (vi[k] && en[k] && khung({ [k]: vi[k] }) === khung({ [k]: en[k] })) continue;
+    if (vi[k] && en[k]) loi.push(`${k}: hai thứ tiếng khác khung (số mục, số bước, đáp án đúng, màu phải y hệt nhau)`);
+    delete vi[k]; delete en[k];
+  }
+  if (dichTu && Object.keys(en).length) en.dichTu = dichTu;
+  return [Object.keys(vi).length ? { vi, en } : {}, loi];
+}
 
-const LOI_NHAC = (ten, bai, loi) => `Bạn soạn phần minh hoạ cho một bài học lập trình bằng tiếng Việt. CHỈ trả lời bằng MỘT khối JSON, không lời dẫn, không mở tệp nào.
+const LOI_NHAC = (ten, bai, baiEn, loi) => `Bạn soạn phần minh hoạ cho một bài học lập trình bằng HAI thứ tiếng: tiếng Việt (vi) và tiếng Anh (en). CHỈ trả lời bằng MỘT khối JSON, không lời dẫn, không mở tệp nào.
 
 Luật cứng, máy sẽ đối chiếu từng ký tự:
 1. KHÔNG BỊA. Mọi dòng log, lệnh, mã, con số, địa chỉ phải chép từ bài bên dưới. Được bỏ bớt đầu, đuôi của một dòng; không được đổi, gộp hai dòng, hay thêm.
 2. Bài không có thứ phù hợp cho phần nào thì để phần đó là null. Thà thiếu còn hơn gượng.
 3. Câu ngắn, tiếng Việt thường ngày, đúng kỹ thuật. Không dấu gạch ngang dài, không biểu tượng cảm xúc, không khen.
+4. Bản "en" viết như giáo trình của người bản ngữ: tự nhiên, ngắn, đúng thuật ngữ; KHÔNG dịch từng chữ. Không còn một chữ tiếng Việt nào. Dòng log, lệnh trong bản "en" chép từ BÀI TIẾNG ANH.
+5. "vi" và "en" cùng một khung: cùng số mục, số mảnh, số bước, cùng id, cùng màu, cùng "dung", cùng thứ tự đáp án.
+6. Nếu chương trình của bài in ra chữ tiếng Việt thì ở bản "en" được dịch dòng đó (giữ nguyên mọi con số, địa chỉ) và PHẢI kê vào "dichTu": {"dòng tiếng Anh": "dòng gốc y nguyên trong bài"}. Không có thì để {}.
 
-Khuôn:
+Trả về {"vi": <khuôn>, "en": <khuôn>, "dichTu": {}}. Khuôn:
 {
  "noiLienTuong": [{"cau":"một vế của liên tưởng đời thường CÓ TRONG BÀI","mau":"dòng log/lệnh/mã tương ứng trong bài"}],   // 2-3 cặp, chỉ khi bài có liên tưởng
  "moXe": {"tieuDe":"...","gioiThieu":"...","muc":[{"ten":"tên nút, tối đa 3 chữ","mau":"một mẫu 1-10 dòng chép từ bài","ma":"ngôn ngữ nếu là mã nguồn, vd sql","danhSo":false,"truong":[{"t":"mảnh nằm nguyên văn trong mau","v":"","nghia":"giải nghĩa 1-2 câu"}]}]},   // 1-4 mẫu, mỗi mẫu 2-7 mảnh
@@ -72,13 +90,17 @@ ${loi?.length ? `\nLần trước máy bắt được các lỗi sau, sửa hế
 BÀI: ${ten}
 """
 ${bai}
+"""
+
+BÀI TIẾNG ANH:
+"""
+${baiEn}
 """`;
 
 const vi = (s) => (s ?? '').split('|||').pop().trim();
-/** Thân bài tiếng Việt dạng chữ, bỏ lời slide, cắt bớt cho vừa một lượt. */
-function chuBai(html) {
-  const v = html.replace(/<(\w+)[^>]*class="ml-en[^"]*"[^>]*>[\s\S]*?<\/\1>/g, '');
-  return dongCuaBai(v).filter((d) => !/^📑/.test(d)).join('\n').slice(0, 26_000);
+/** Thân bài một thứ tiếng dạng chữ, bỏ lời slide, cắt bớt cho vừa một lượt. */
+function chuBai(html, ngon) {
+  return dongCuaBai(motNgon(html, ngon)).filter((d) => !/^📑/.test(d)).join('\n').slice(0, 24_000);
 }
 const HET = process.env.GEMINI_HET || path.join(os.homedir(), 'Documents/claude-scratch-ae6/gemini-het');
 const hetHanMuc = () => { try { return Number(fs.readFileSync(HET, 'utf8')) * 1000 > Date.now(); } catch { return false; } };
@@ -105,14 +127,14 @@ async function main() {
   const tep = fs.existsSync(tepF) ? JSON.parse(fs.readFileSync(tepF, 'utf8')) : { khoa, bai: {} };
   const ghi = () => { fs.mkdirSync(path.dirname(tepF), { recursive: true }); fs.writeFileSync(tepF, JSON.stringify(tep, null, 1)); };
   const spec = (await import(pathToFileURL(path.resolve('content/courses', `${khoa}.mjs`)).href)).default;
-  const bai = spec.sections.flatMap((s) => s.lessons ?? []).filter((l) => (l.type ?? 'VIDEO').toUpperCase() !== 'QUIZ' && (l.content ?? '').length > 4000 && !/bài này sẽ dạy/i.test(l.content));
+  const bai = spec.sections.flatMap((s) => s.lessons ?? []).filter((l) => /class="ml-en/.test(l.content ?? '') && (l.type ?? 'VIDEO').toUpperCase() !== 'QUIZ' && (l.content ?? '').length > 4000 && !/bài này sẽ dạy/i.test(l.content));
 
   if (a.includes('--xem')) { for (const l of bai) { const b = tep.bai[l.slug]; console.log((b?.trangThai ?? '-').padEnd(8), l.slug, b ? Object.keys(b.vi ?? {}).join(' ') : ''); } return; }
   if (lay('--duyet')) {
     let hong = 0;
     for (const s of lay('--duyet').split(',')) {
       const b = tep.bai[s]; const l = bai.find((x) => x.slug === s);
-      const loi = b && l ? kiemBai(b.vi ?? {}, l.content) : ['không có bản nháp'];
+      const loi = b && l ? kiemHaiNgon(b, l.content) : ['không có bản nháp'];
       if (loi.length) { hong += 1; console.log(`✗ ${s}: ${loi.join('; ')}`); } else { b.trangThai = 'da-soat'; console.log(`✓ ${s}`); }
     }
     ghi(); process.exit(hong ? 1 : 0);
@@ -121,18 +143,18 @@ async function main() {
   const can = bai.filter((l) => (mot ? l.slug === mot && tep.bai[l.slug]?.trangThai !== 'da-soat' : !tep.bai[l.slug])).slice(0, mot ? 1 : Number(lay('--so') ?? 5));
   for (const l of can) {
     if (hetHanMuc()) { console.log('Gemini đang hết hạn mức, dừng ở', l.slug); break; }
-    const chu = chuBai(l.content); let loi = null; let tot = {};
+    const chu = chuBai(l.content, 'vi'); const chuEn = chuBai(l.content, 'en'); let loi = null; let tot = {};
     for (let lan = 0; lan < 2; lan += 1) {
-      const r = goiAgy(LOI_NHAC(vi(l.title), chu, loi));
+      const r = goiAgy(LOI_NHAC(vi(l.title), chu, chuEn, loi));
       if (r.het) { console.log('Gemini báo hết lượt, dừng ở', l.slug); ghi(); return; }
       if (r.loi) { loi = [r.loi]; continue; }
-      const [sach, l2] = locSach(chuanHoa(r.d), l.content);
-      if (Object.keys(sach).length >= Object.keys(tot).length) tot = sach;
+      const [sach, l2] = locHaiNgon(r.d, l.content);
+      if (Object.keys(sach.vi ?? {}).length >= Object.keys(tot.vi ?? {}).length) tot = sach;
       if (!l2.length) { loi = null; break; }
       loi = l2;
     }
-    if (Object.keys(tot).length) { tep.bai[l.slug] = { trangThai: 'nhap', vi: tot }; ghi(); }
-    console.log(Object.keys(tot).length ? '•' : '✗', l.slug, Object.keys(tot).join(' ') || 'không giữ được phần nào', loi?.length ? `(bỏ ${loi.length} chỗ sai)` : '');
+    if (Object.keys(tot).length) { tep.bai[l.slug] = { trangThai: 'nhap', ...tot }; ghi(); }
+    console.log(Object.keys(tot).length ? '•' : '✗', l.slug, Object.keys(tot.vi ?? {}).join(' ') || 'không giữ được phần nào', loi?.length ? `(bỏ ${loi.length} chỗ sai)` : '');
   }
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) await main();

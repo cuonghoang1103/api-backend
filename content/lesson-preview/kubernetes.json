@@ -264,6 +264,268 @@
       "vi": "Liveness không chờ readiness. Muốn nó chờ app khởi động thì phải khai startupProbe."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "How does Kubernetes know your app is alive and ready for customers? It asks, over and over. Ask the wrong question and it will kill a perfectly healthy application with its own hands.",
+    "lienTuong": {
+     "ten": "a shift manager in a restaurant",
+     "chu": "A restaurant has a shift manager who walks the kitchen. To a cook who has just arrived the question is \"Changed, and are the burners on?\". Once the shift has started there are two different questions: \"Can you still work?\" and \"Can you take another order?\"."
+    },
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "\"Changed, and are the burners on?\"",
+       "mau": "startupProbe"
+      },
+      {
+       "cau": "\"Can you still work?\"",
+       "mau": "livenessProbe"
+      },
+      {
+       "cau": "\"Can you take another order?\"",
+       "mau": "readinessProbe"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Read the manifest",
+     "tieuDe": "Reading two manifests",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "The wrong one",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "api-hong.yaml"
+          },
+          {
+           "v": "",
+           "t": ": Deployment/labflow-api-hong\n  "
+          },
+          {
+           "v": "ca",
+           "t": "livenessProbe"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "xa",
+           "t": "/readyz"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "period"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "timeout"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "failure"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "30s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "livenessProbe",
+           "nghia": "When it fails often enough, the kubelet kills the container."
+          },
+          {
+           "v": "xa",
+           "t": "/readyz",
+           "nghia": "This path answers \"are you ready?\", not \"are you alive?\". A slow database gets a healthy app killed."
+          },
+          {
+           "v": "gv",
+           "t": "30s",
+           "nghia": "How long before it acts: the period times the number of failures in a row."
+          }
+         ]
+        },
+        {
+         "ten": "The fixed one",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "api-tot.yaml"
+          },
+          {
+           "v": "",
+           "t": ": Deployment/labflow-api\n  "
+          },
+          {
+           "v": "ca",
+           "t": "startupProbe"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "ok",
+           "t": "/livez"
+          },
+          {
+           "v": "",
+           "t": "  period=5 timeout=1 failure=24  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "120s"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "livenessProbe"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ok",
+           "t": "/livez"
+          },
+          {
+           "v": "",
+           "t": "  period=10 timeout=2 failure=3  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "30s"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "readinessProbe"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "/readyz"
+          },
+          {
+           "v": "",
+           "t": " period=5 timeout=2 failure=2  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "10s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "startupProbe",
+           "nghia": "Gives the app time to start. Until it passes, the other two questions are not asked."
+          },
+          {
+           "v": "gv",
+           "t": "120s",
+           "nghia": "That is how long the app has to finish starting."
+          },
+          {
+           "v": "ca",
+           "t": "readinessProbe",
+           "nghia": "When it fails, customers are no longer sent here, and nothing gets killed."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "The database is slow. Which probe should fail?",
+      "dapAn": [
+       "liveness",
+       "readiness",
+       "Both"
+      ],
+      "dung": 1,
+      "vi": "Restarting the app does not cure the database. Liveness kills, readiness only takes it out of rotation."
+     },
+     {
+      "hoi": "The app listens on `127.0.0.1`. It answers from inside the container, yet the probe fails. Why?",
+      "dapAn": [
+       "A wrong HTTP status",
+       "The kubelet calls the Pod's IP, not localhost inside the container",
+       "It needs root"
+      ],
+      "dung": 1,
+      "vi": "Listen on `0.0.0.0`."
+     },
+     {
+      "hoi": "The app needs almost two minutes to start. What do you use?",
+      "dapAn": [
+       "A higher `timeoutSeconds`",
+       "A `startupProbe` with enough attempts",
+       "No probes at all"
+      ],
+      "dung": 1,
+      "vi": "Liveness does not wait for readiness. If it must wait for the app to start, declare a startupProbe."
+     }
+    ]
    }
   }
  }

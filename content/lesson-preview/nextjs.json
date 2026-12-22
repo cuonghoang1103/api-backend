@@ -142,6 +142,146 @@
       "vi": "Next.js ghi nhớ các fetch giống hệt nhau trong một lượt vẽ."
      }
     ]
+   },
+   "en": {
+    "cauHoi": "The same page and the same `fetch` give different results on two versions of Next.js. The default has changed between versions, so do not memorise it: state the cache option.",
+    "moXe": {
+     "nhan": "Read the code",
+     "tieuDe": "Three options, three meanings",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Code",
+         "mau": [
+          {
+           "v": "",
+           "t": "await fetch(url, { cache: "
+          },
+          {
+           "v": "ok",
+           "t": "'force-cache'"
+          },
+          {
+           "v": "",
+           "t": " });\nawait fetch(url, { cache: "
+          },
+          {
+           "v": "xa",
+           "t": "'no-store'"
+          },
+          {
+           "v": "",
+           "t": " });\nawait fetch(url, { next: { "
+          },
+          {
+           "v": "ca",
+           "t": "revalidate"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "60"
+          },
+          {
+           "v": "",
+           "t": " } });"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'force-cache'",
+           "nghia": "Reuse the stored response. Right for data that rarely changes."
+          },
+          {
+           "v": "xa",
+           "t": "'no-store'",
+           "nghia": "Always ask the source, and render the page dynamically."
+          },
+          {
+           "v": "ca",
+           "t": "revalidate",
+           "nghia": "Use the stored copy, treat it as stale after 60 seconds, then refresh it in the background."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "One file, two versions of Next.js",
+     "gioiThieu": "The price at the source changes from 100 to 250 after the first visit. The page is dynamic and its `fetch` states no option.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Calls to the source after opening the page three times",
+       "moTa": "Version 14 stores the answer without telling you. Version 16 asks every time.",
+       "nhom": [
+        {
+         "ten": "v14.2.35",
+         "ghiChu": "page still shows 100",
+         "so": 1
+        },
+        {
+         "ten": "v16.4.6",
+         "ghiChu": "page shows 250",
+         "so": 3
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "lenh": "curl -s 127.0.0.1:19385/dem; echo",
+       "ketQua": [
+        [
+         "{\"/gia\":3}"
+        ]
+       ],
+       "tinh": true,
+       "nhan": "Ask the fake API how often it was called",
+       "sac": "ok",
+       "giaiThich": "Counting at the source is the surest way to know whether a cache is working."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "A static page on Next.js 16 with a bare `fetch`. Is the price always fresh?",
+      "dapAn": [
+       "Yes, nothing is cached by default",
+       "No, a static page fetches once, at build time",
+       "Only after a reload"
+      ],
+      "dung": 1,
+      "vi": "\"Not cached by default\" does not mean \"always fresh\"."
+     },
+     {
+      "hoi": "You saved a change and called `revalidatePath`, yet the screen is still old. Which layer is holding on?",
+      "dapAn": [
+       "Data Cache",
+       "The Router Cache in the browser",
+       "PostgreSQL"
+      ],
+      "dung": 1,
+      "vi": "That is a separate layer, on the browser side."
+     },
+     {
+      "hoi": "A layout and a page fetch the same URL during one render. How many real calls?",
+      "dapAn": [
+       "1",
+       "2",
+       "It depends on the version"
+      ],
+      "dung": 0,
+      "vi": "Next.js remembers identical fetches within one render."
+     }
+    ]
    }
   }
  }

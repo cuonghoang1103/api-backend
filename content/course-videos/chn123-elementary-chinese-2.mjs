@@ -1,0 +1,43 @@
+/**
+ * YouTube track cho CHN123 — Elementary Chinese 2. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/chn123-elementary-chinese-2.mjs
+ */
+export default {
+  courseSlug: "chn123-elementary-chinese-2",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "chn123-1-1-review-greetings": { yt: "8MTp5dZoFGM", credit: "Chinese Daily Podcast — HSK 1-2｜用中文介绍自己！Self-introduction in Chinese for Beginners" },
+    "chn123-flm-b002": { yt: "3HT5w3FYSJ0", credit: "Chinese Zero to Hero — 2.1.2 Say \"the most\" with 最 | HSK 2 Beginner's Chinese Course" },
+    "chn123-flm-b003": { yt: "u8ALwXQTJME", credit: "Learn Chinese Online — Chinese Conversation: Talk about Travel 旅游、旅行  | Chinese Listening & Speaking | Learn Chinese Online" },
+    "chn123-flm-b006": { yt: "dXj0hvON1y4", credit: "Learn Chinese Through Podcast — Daily Routines Chinese | 日常生活中文 | Easy Listening Practice" },
+    "chn123-flm-b008": { yt: "yF_sMivmMKc", credit: "Twin Cities Chinese Tutor — (方位) Locations and directions in Chinese - Chinese Grammar Simplified" },
+    "chn123-flm-b011": { yt: "RcUVUmwnauk", credit: "Mandarin Click — 买衣服 | Slow Chinese Stories Beginner | Chinese Listening Practice HSK 2/3" },
+    "chn123-flm-b014": { yt: "eVRrjnriOzE", credit: "Yimin Chinese艺敏中文 — (help) Chinese grammar. Difference of * Bāng 帮, BāngZhù帮助，and Bāng máng帮忙 * in Mandarin Chinese" },
+    "chn123-flm-b015": { yt: "kvG7QF89Ddo", credit: "Easy Chinese Club — Job Interview | 工作面试 - Gōngzuò miànshì | Easy Chinese Podcast | HSK 2 - 3" },
+    "chn123-flm-b016": { yt: "z8fYuFH9Y7k", credit: "Learn Chinese with Pipo — Learn Chinese Through Shopping | 15 Practical Conversations for HSK 1–2" },
+    "chn123-flm-b021": { yt: "X90wE4Dc1b0", credit: "Johnny Chinese — Learn Chinese in a Restaurant | Comprehensible Input 可理解性输入学中文很简单（餐厅）" },
+    "chn123-flm-b027": { yt: "GlvaMWaLmgY", credit: "Columbus School of Chinese — Mandarin Word Order - Time vs Duration | Ask A Chinese Teacher #19 | Columbus School of Chinese" },
+    "chn123-flm-b030": { yt: "RdZYhpB5xlU", credit: "Twin Cities Chinese Tutor — Reduplication in Chinese 叠词 (Part 1) - When 1+1 is greater than 2 (Chinese Grammar Simplified)" },
+    "chn123-flm-b031": { yt: "aoE6WvN50qw", credit: "Sisi Laoshi 思思老师 — Resultative Complements in Chinese | Learn Chinese Mandarin Elementary - HSK2 / A2" },
+    "chn123-flm-b033": { yt: "W6VvTD6HG3U", credit: "Learn Chinese Online — Negation in Mandarin Chinese | Two Basic Words: 不 (bù) and 没 (méi) | Learn Chinese Online 在线学习中文" },
+    "chn123-flm-b034": { yt: "-c7mMFUV-uY", credit: "ChineseFor.Us - Learn Mandarin Chinese Online — Say Don't in Chinese and Say Should in Chinese | HSK 2 Intermediate Chinese Mandarin Course 2.1" },
+    "chn123-flm-b035": { yt: "HFcrheDwPj4", credit: "DinoMomChinese恐龙妈妈学中文 — Chinese Location & Position Words | 中文方位词 | 汉语位置词 | Questions & Answers About Location in Mandarin" },
+    "chn123-flm-b038": { yt: "wigN5SOIB_8", credit: "Grace Mandarin Chinese — COMMON Sentence-Final Particles in Chinese - 啦、哦、嘍（喽）、嘛、呢、喔" },
+    "chn123-flm-b040": { yt: "2Uu0OTmlYUA", credit: "Chinese Mandarin Cherry — （02）3 Structures of COMPARATIVE Sentences | Chinese | Mandarin | HSK ｜中文｜普通话 ｜比较句" },
+    "chn123-flm-b042": { yt: "xTTOHJv-RzU", credit: "Twin Cities Chinese Tutor — \"比\"  comparison in Chinese 中文的比较 - Chinese Grammar Simplified 201" },
+    "chn123-flm-b043": { yt: "jUvSYzT0WWA", credit: "Chinese Zero to Hero — HSK 2 Grammar 2.12.1 - Specifying degree with 得 - Chinese Grammar" },
+    "chn123-flm-b045": { yt: "iamQclBCfoY", credit: "Mandarin Click — 我感冒了 | Slow Chinese Stories Beginner | Chinese Listening Practice HSK 2/3" },
+    "chn123-flm-b050": { yt: "0mCAOblA17g", credit: "Chilling Chinese — Tenses in Mandarin | Chilling Chinese | Progressive Tense" },
+    "chn123-flm-b052": { yt: "1qF0Fqb8AQs", credit: "Chinese Zero to Hero — 2.14.1 Describing past experiences with 过 | HSK 2 Beginner's Chinese Course" },
+    "chn123-flm-b054": { yt: "t46GCvtIR7w", credit: "eChineseLearning — Learn \"Experience\" in Mandarin Chinese: 过 (guò) with Julie" },
+    "chn123-flm-b055": { yt: "xsGPtHKrXMw", credit: "Chinese Zero to Hero — 2.15.1 Say \"about to\" with 要……了 | HSK 2 Beginner's Chinese Course" },
+    "chn123-flm-b056": { yt: "Es-nyQ8rV7o", credit: "English Task — Chinese New Year Traditions and Celebrations | Lunar New Year | How Is Chinese New Year Celebrated" },
+    "chn123-flm-b058": { yt: "p4U9psTei-U", credit: "Mandarin Village 中文村 — 15 Most Common Lunar New Year Greetings in Chinese | Chinese Learning | 春节吉祥话" },
+    "chn123-2-1-hobbies-abilities": { yt: "bJ8kpLwP6BM", credit: "Learn Chinese with Pipo — Asking About Hobbies in Chinese | Beginner Conversations & Chinese Podcast HSK 1–2" },
+    "chn123-3-1-shopping-prices": { yt: "lwWR07b1WpE", credit: "Learn Chinese with Pipo — 12 Short Chinese Conversation for Beginners – Shopping for Groceries (HSK 1 - HSK 2 Level)" },
+    "chn123-4-1-food-restaurant": { yt: "O_kkptuQPY8", credit: "Chinese Daily Podcast — HSK 1–2 | 中文口语练习 | Talking About Food and Feelings in Chinese" },
+    "chn123-5-1-weather-seasons": { yt: "m-587fJwTKU", credit: "Learn Chinese Through Podcast — Chinese Weather Conversation for All HSK Levels - Learn Chinese" },
+    "chn123-6-1-directions": { yt: "XDpsIrpLEOQ", credit: "Chinese Daily Podcast — HSK 2-3 | 问路时怎么说？Learn How to Ask for Directions in Chinese!" },
+    "chn123-7-1-schedule-frequency": { yt: "3FwnU94RnUM", credit: "Learn Chinese with Pipo — Chinese Conversation Practice for Beginners | Real Daily Life in China | HSK 1–2" },
+  },
+};

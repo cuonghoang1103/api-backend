@@ -1,0 +1,41 @@
+/**
+ * YouTube track cho RMB301 — Business Research Methods. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/rmb301-business-research-methods.mjs
+ */
+export default {
+  courseSlug: "rmb301-business-research-methods",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "rmb301-flm-b002": { yt: "-Srf1UUf4OU", credit: "Robert Shaw — Management research methods for business and management students" },
+    "rmb301-flm-b004": { yt: "wBA4U4wjWkA", credit: "CONNECTING ASIA TV — Formulating and clarifying the research topic" },
+    "rmb301-flm-b009": { yt: "H89hK3zFSvg", credit: "Research World — Research Onion |Research Philosophies| Research Onion by Saunders ||Research Onion Model ||" },
+    "rmb301-flm-b010": { yt: "LAOZpACoAG0", credit: "CONNECTING ASIA TV — Ontology, Epistemology and Research Philosophies" },
+    "rmb301-flm-b011": { yt: "qBvN1QW6k5I", credit: "Mark Saunders on Research Methods — Research philosophies in Business And Management" },
+    "rmb301-flm-b013": { yt: "IwJVnfw44SU", credit: "PHILO-notes — What is Research Design?   -  Free Course on Thesis Proposal Writing (See Links Below)" },
+    "rmb301-flm-b014": { yt: "CgrmjGPvFvQ", credit: "Grad Coach — QUALITATIVE Research Design: Everything You Need To Know (With Examples)" },
+    "rmb301-flm-b020": { yt: "3pjilybtP8g", credit: "Grad Coach — What Are RESEARCH ETHICS? The 4 Ethical Considerations Explained Simply (With Examples)" },
+    "rmb301-flm-b026": { yt: "gYN_xQJ5L9Q", credit: "Raffaela Bonfim — Selecting Samples" },
+    "rmb301-flm-b029": { yt: "ObpYM0PtWAw", credit: "MeanThat — 5.1 Using Secondary Data In Your Research" },
+    "rmb301-flm-b030": { yt: "K3UaIQN_YXI", credit: "Two Teachers — Secondary Market Research Explained | Internet Research, External Reports,  & Internal Sources." },
+    "rmb301-flm-b033": { yt: "Un-0du-Vcm0", credit: "Delve | Qualitative Data Analysis Tips — Semi Structured Interviews | Step by Step Explanation" },
+    "rmb301-flm-b034": { yt: "r1mcRvMznM0", credit: "Grad Coach — Interviewing 101: Structured, Unstructured & Semi-Structured Interviews Explained (With Examples)" },
+    "rmb301-flm-b045": { yt: "a4wAG-akCew", credit: "Dr. Muhammad Ilyas Khan — Quantitative Data Analysis in Research: An Introduction" },
+    "rmb301-flm-b046": { yt: "jXp7Hl38K88", credit: "RESEARCH METHODS CLASS WITH PROF. LYDIAH WAMBUGU — LESSON 67 - RESEARCH METHODOLOGY || SECTION 3.8: DATA ANALYSIS TECHNIQUES || QUANTITATIVE DATA" },
+    "rmb301-flm-b049": { yt: "DRL4PF2u9XA", credit: "Kent Lofgren — Qualitative analysis of interview data: A step-by-step guide for coding/indexing" },
+    "rmb301-flm-b050": { yt: "j9A3ceOBihM", credit: "Grad Coach — Qualitative Data Analysis 101 Tutorial: 6 Analysis Methods + Examples" },
+    "rmb301-flm-b051": { yt: "8MHkVtE_sVw", credit: "Grad Coach — Qualitative Coding Tutorial: How To Code Qualitative Data For Analysis (4 Steps + Examples)" },
+    "rmb301-flm-b054": { yt: "kpFv5B_LY-8", credit: "Apple Media — HOW TO MAKE PROJECT REPORT WRITING || BBS 4th Year" },
+    "rmb301-2-1-philosophies-approaches": { yt: "YwUiqbfIeR8", credit: "Dr. IQ — Ontology, Epistemology and Research Philosophies" },
+    "rmb301-2-2-research-design": { yt: "VQbkw-SI8c4", credit: "Grad Coach — QUANTITATIVE Research Design: Everything You Need To Know (With Examples)" },
+    "rmb301-2-3-access-ethics": { yt: "mtLPd2u4DiA", credit: "SciToons — Research Ethics | Ethics in Research" },
+    "rmb301-3-2-exercise": { yt: "vM5sbVVd-to", credit: "Statistician Club — Allocation of sample size to Strata under Stratified Random Sampling" },
+    "rmb301-3-3-secondary-data": { yt: "tq3VbsqcX44", credit: "Helen Kara — Finding And Using Secondary Data In Research" },
+    "rmb301-3-4-observation-interviews": { yt: "AGNdBPTgj40", credit: "Radu Cureteanu — Business Research Methods Ch 11 Observation Methods" },
+    "rmb301-3-6-exercise": { yt: "OdIhhtg-3LE", credit: "BrunelASK — Reliability test: Compute Cronbach's alpha using SPSS" },
+    "rmb301-4-1-quantitative-describe": { yt: "EUeQRE5UJpg", credit: "Grad Coach — Quantitative Data Analysis 101 Tutorial: Descriptive vs Inferential Statistics (With Examples)" },
+    "rmb301-4-2-tests-correlation-regression": { yt: "6E6pB5JFLgM", credit: "Grad Coach — Inferential Statistics FULL Tutorial: T-Test, ANOVA, Chi-Square, Correlation & Regression Analysis" },
+    "rmb301-4-3-exercise": { yt: "hpWdDmgsIRE", credit: "Khan Academy — Contingency table chi-square test | Probability and Statistics | Khan Academy" },
+    "rmb301-4-4-qualitative-analysis": { yt: "opp5tH4uD-w", credit: "Yale University — Fundamentals of Qualitative Research Methods: Data Analysis (Module 5)" },
+    "rmb301-5-1-writing-presenting": { yt: "PjYMxIWJNJs", credit: "RMIT University Library Videos — Writing a business research report" },
+  },
+};

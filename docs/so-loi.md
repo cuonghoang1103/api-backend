@@ -5,6 +5,34 @@
 > Ngắn gọn, mỗi mục 5 dòng. Mới nhất ở TRÊN. Bài học lớn về quy trình deploy vẫn nằm ở bảng
 > "Known Error Patterns" trong `CLAUDE.md` — sổ này gom MỌI lỗi, kể cả lỗi nhỏ.
 
+### 22/12/2026 — Web (video bài giảng) — video vẫn phát được nhưng mất 6 phút cuối; kiểm "mở được" không bắt được (CUTDUOI2212)
+- **Triệu chứng:** `deploy-vps` bài 10.0 trên web dài 1.225 giây, bản gốc 1.587 giây. Trình phát chạy bình thường rồi dừng giữa câu; phụ đề của bài bị bỏ vì "không phải của video này".
+- **Nguyên nhân:** cùng gốc với MP4CUT2212 (nén bản web bị ngắt ngày 24/11, lượt sau thấy `video-web.mp4` nên đẩy luôn), nhưng lần này ffmpeg được dừng êm nên kịp ghi `moov` ⇒ tệp hợp lệ, chỉ thiếu đuôi. So âm thanh ở 4 mốc: trùng khít bản gốc, tức không phải giọng khác.
+- **Cách sửa:** nén + đẩy lại; `len-r2.mts` ở máy nhà đã có chốt so độ dài với bản gốc. Đo cả 4.505 video đang gắn: 0 tệp không mở được; mọi video còn bản gốc trên máy nhà lệch ≤ 2 giây.
+- **Ảnh hưởng:** một bài. Cùng lượt soát: hai video hướng dẫn CT Work có bản đọc mới chưa gắn, và bảng Trợ giúp CT Work giữ link riêng nên còn phát 7 bản cũ ⇒ đã theo bản đồ khoá.
+- **Bài học:** với media, "mở được" chưa đủ; phải so độ dài với bản gốc. Hai phép kiểm khác nhau bắt hai kiểu hỏng khác nhau.
+
+### 22/12/2026 — Web (phụ đề) — 39 bài FER202 không có phụ đề dù máy nhà có đủ video và SRT (FERSRT2212)
+- **Triệu chứng:** `phu-de-tu-video-rieng.mjs --chi-kiem` báo thiếu 39 bài chữa đề PE/FE và phần thẩm định, chạy lại bao nhiêu lần cũng không giảm, và không in cảnh báo nào.
+- **Nguyên nhân:** script nối video với bài bằng `r2Url` trong `thong-tin.json`. Các video này được đẩy lên kho từ máy khác nên `thong-tin.json` ở máy nhà không có `r2Url`; dòng `if (!tt.r2Url) continue` bỏ qua im lặng.
+- **Cách sửa:** `urlCuaThuMuc` trong `scripts/phu-de-tu-video-rieng.lib.mjs`: thiếu `r2Url` thì tìm theo đường dẫn thư mục (hoặc `<khoá>-<bài>`); hai link cùng thư mục thì không đoán; vẫn phải qua phép so độ dài. Có test.
+- **Ảnh hưởng:** chỉ thêm phụ đề. Thư mục có `r2Url` lệch bản đồ vẫn bị bỏ như cũ.
+- **Bài học:** đã bỏ qua thì phải đếm và nói ra lý do; bỏ qua im lặng làm lỗi dữ liệu trông như "chưa làm tới".
+
+### 22/12/2026 — Web (CT Work) — board 4 cột vẫn bị cắt cột "Hoàn thành" ở màn 1440 (COTBOARD2212)
+- **Triệu chứng:** dự án 4 trạng thái, màn 1440: cột cuối nằm ngoài mép phải, phải cuộn ngang, dù 4 cột × 260px vừa chỗ.
+- **Nguyên nhân:** khung cột ở `components/work/Board.tsx` dùng `min-w-max`. Bề rộng max-content tính theo tiêu đề thẻ dài nhất, nên mỗi cột đòi tới 380px bất kể `flex: 1 0 0`.
+- **Cách sửa:** đặt bề rộng tối thiểu bằng số cột × 260 + khoảng cách; cột vẫn giãn tới 380px khi thừa chỗ.
+- **Ảnh hưởng:** chỉ bố cục; nhiều cột thì vẫn cuộn ngang. Chưa xem trên trình duyệt.
+- **Bài học:** `min-w-max` trên khung flex vô hiệu hoá việc co cột; muốn "tối thiểu N px mỗi cột" thì phải tính ra con số.
+
+### 22/12/2026 — Web (Academy) — 147 bản đồ video YouTube đã duyệt từ tháng 11 nằm trên máy, chưa từng lên web (YTSOT2212)
+- **Triệu chứng:** `git status` có 152 tệp `content/course-videos/*.mjs` chưa theo dõi; message commit 11/11 ghi "CCS401 CCT401 CCT402…" nhưng commit chỉ chứa một tệp.
+- **Nguyên nhân:** bước commit theo lô bỏ sót tệp mới (đã thấy ở commit `10b306652`: message ghi 8 môn, chỉ 1 tệp vào); chưa lần ra dòng lệnh gây sót. Không ai so số tệp trong message với `git show --stat`.
+- **Cách sửa:** đối chiếu 4.168 bài với danh sách đã duyệt (`_ung/*.chon.tsv`, khớp 100%), kiểm video còn sống (bỏ 11 bài có link chết), đưa vào 147 tệp, 4.050 bài. Để lại 5 môn CIC101, CIC102, CIC302, CLS101, EMC201c vì đa số bài trong bản đồ không còn trong khoá.
+- **Ảnh hưởng:** các môn ngoài ngành phần mềm có thêm video tham khảo; không đụng video bài giảng tự làm.
+- **Bài học:** commit theo lô thì đếm tệp sau khi commit. `git commit -a` không lấy tệp mới.
+
 ### 22/12/2026 — Web (trang học) — phần lớn video bài giảng báo "Video này chưa có phụ đề" (PHUDECU2212)
 - **Triệu chứng:** log deploy báo phụ đề "lệch URL 2110 / 2453 bài"; đếm trên bản đồ thì 4.250 bài có video của mình mà không có phụ đề dùng được ⇒ khung video báo chưa có phụ đề, CuongMini không đọc được lời giảng.
 - **Nguyên nhân:** `content/lesson-transcripts/*.json` sinh lần cuối giữa tháng 11; từ đó gần như mọi video được đọc lại bằng giọng mới (tên tệp R2 mang mã băm ⇒ URL khác) và thêm ~2.000 video, nhưng không ai chạy lại `scripts/phu-de-tu-video-rieng.mjs`. `phu-de-video-rieng-seed.mjs` bỏ qua vì lệch URL là ĐÚNG — gắn vào thì mốc trôi.

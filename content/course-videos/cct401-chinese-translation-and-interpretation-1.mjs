@@ -1,0 +1,42 @@
+/**
+ * YouTube track cho CCT401 — Chinese Translation and Interpretation 1. Mục tự động: scripts/yt-tu-dong.mjs (phát được khi nhúng, có phụ đề EN ⇒ tự dịch VI).
+ *   node scripts/verify-youtube-videos.mjs --file ./content/course-videos/cct401-chinese-translation-and-interpretation-1.mjs
+ */
+export default {
+  courseSlug: "cct401-chinese-translation-and-interpretation-1",
+  defaultVideoTrack: "YT",
+  lessons: {
+    "cct401-ts-1-1": { yt: "dPF-iNmbxC8", credit: "MrHampshirestephen — Translation vs. Interpreting." },
+    "cct401-ts-1-2": { yt: "aCCkA12ynLs", credit: "Tsadra Foundation Media Channel — The Proto-History of Buddhist Translation: From Gāndhārī and Pāli to Han-Dynasty Chinese" },
+    "cct401-ts-1-3": { yt: "1LiOvDSr8BY", credit: "Freelanceverse - Adrian Probst — THE THEORY OF TRANSLATION (Equivalence, Skopos, Polysystem)" },
+    "cct401-ts-2-1": { yt: "i4zoDFjAvTM", credit: "Skritter — Sound More Natural with Topic-Comment Structures - Chinese Grammar Lesson" },
+    "cct401-ts-2-2": { yt: "5BNxDj_h9iQ", credit: "Grace Mandarin Chinese — Top 25 Common Measure Words in Chinese (with Examples!)" },
+    "cct401-ts-2-3": { yt: "N17B2rr-BYw", credit: "NgonHistoria — How Much of Basic Vietnamese Vocabulary is Borrowed from Chinese?" },
+    "cct401-ts-2-4": { yt: "7v_vp5Q63GY", credit: "Andy and Sarah Mandarin — How to Translate English Name into Chinese? Chinese Names What's your name in Chinese Mandarin" },
+    "cct401-ts-3-1": { yt: "CqRloBkyqQs", credit: "Oxford Online English — Collocations in English - Learn English Vocabulary" },
+    "cct401-ts-3-2": { yt: "TQcRrQfeSFk", credit: "Language & Linguistics Online Dr Khurram Shahzad — Word for Word & Sense for Sense Translation / Literal Vs Free Translation" },
+    "cct401-ts-4-1": { yt: "GkVbD6mKP3w", credit: "Breaking English — 3 Different Ways to Combine Sentences | Combining Sentences" },
+    "cct401-ts-4-2": { yt: "VoWXptI3w9Q", credit: "Grace Mandarin Chinese — THIS is WHY Chinese Word Order Is So Flexible" },
+    "cct401-ts-4-3": { yt: "4xS2BgkjsFg", credit: "EasyTeaching — Active and Passive Voice | Learn English | EasyTeaching" },
+    "cct401-ts-4-4": { yt: "eFmfoeTkhH0", credit: "EasyTeaching — Relative Clauses (Defining & Non-Defining) | EasyTeaching" },
+    "cct401-ts-5-1": { yt: "E0clgMLwBbs", credit: "Bar-Ilan University - אוניברסיטת בר-אילן — Discourse, Pragmatics, Translation - Agents of speaker positioning in news translation" },
+    "cct401-ts-5-2": { yt: "wEuVTW736wQ", credit: "Freelanceverse - Adrian Probst — SPECIALISED: LEGAL TRANSLATION (Freelance Translator)" },
+    "cct401-ts-5-3": { yt: "DYC2rkTRnSg", credit: "Freelanceverse - Adrian Probst — SPECIALISED: TOURISM TRANSLATION (Freelance Translator)" },
+    "cct401-ts-5-4": { yt: "WO0D3XPlkV8", credit: "Freelanceverse - Adrian Probst — SPECIALISED: TECHNICAL TRANSLATION (Freelance Translator)" },
+    "cct401-ts-6-1": { yt: "AewkQdOfYLk", credit: "Mandarin Blueprint — 8 Actually Useful Chinese Idioms (Chengyu)" },
+    "cct401-ts-6-2": { yt: "SwZ1h6yyLxk", credit: "Levels of Translation — Translation Strategies: Newmark" },
+    "cct401-ts-6-3": { yt: "A0edKgL9EgM", credit: "TED-Ed — The art of the metaphor - Jane Hirshfield" },
+    "cct401-ts-7-1": { yt: "x7HVz_DQ6Do", credit: "Translator's Guide — Translator's Guide: Corpora and Corpus Tools" },
+    "cct401-ts-7-2": { yt: "5GhX1XA_vsA", credit: "Trados — What is a CAT tool? - Translation 101" },
+    "cct401-ts-7-3": { yt: "gn1NyTgeKE8", credit: "Action Translate — Machine Translation and Post Editing 101" },
+    "cct401-ts-7-4": { yt: "MdGbdi0UDAo", credit: "PacTranz — A remarkably effective method for assessing translation quality" },
+    "cct401-ts-8-1": { yt: "cXNTArhA0Jg", credit: "TED-Ed — How interpreters juggle two languages at once - Ewandro Magalhaes" },
+    "cct401-ts-8-3": { yt: "igMRX1dV3fQ", credit: "Interprepedia — Note-Taking Symbols and Technique Training" },
+    "cct401-ts-8-4": { yt: "-FOCpMAww28", credit: "TED — TED's secret to great public speaking | Chris Anderson | TED" },
+    "cct401-ts-9-1": { yt: "lcocE0w9O7c", credit: "Interpretrain | Court Interpreter Exam Training — Free Interpreter Training: Master Sight Translation with Chunking" },
+    "cct401-2-1-khac-biet-ngon-ngu": { yt: "vQNud-Ra2Gw", credit: "Langfocus — The Vietnamese Language" },
+    "cct401-3-1-ky-thuat-dich-tu": { yt: "JZpDiSPPvs4", credit: "Language & Linguistics Online Dr Khurram Shahzad — Vinay & Darbelnet's Model in Translation Studies / Strategies & Techniques" },
+    "cct401-6-1-thanh-ngu-van-hoa": { yt: "sajf_XKxhGY", credit: "UConn Program in Literary Translation — Translating Idioms and Culturemes" },
+    "cct401-8-1-on-tap-sua-loi": { yt: "FJS9N9EMmB8", credit: "Freelanceverse - Adrian Probst — 10 COMMON AI TRANSLATION MISTAKES (Freelance Translator)" },
+  },
+};

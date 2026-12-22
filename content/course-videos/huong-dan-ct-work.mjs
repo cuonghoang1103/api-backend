@@ -24,7 +24,7 @@ export default {
     'ctw-01-bat-dau': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-01-bat-dau-6cb8dece.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-02-board-hang-ngay': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-02-board-hang-ngay-94e263f0.mp4' }, defaultVideoTrack: 'VI'},
     'ctw-03-the-viec-chi-tiet': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-03-the-viec-chi-tiet-d6c5e322.mp4' }, defaultVideoTrack: 'VI'},
-    'ctw-04-tro-chuyen-docs-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-47ada212.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-04-tro-chuyen-docs-hop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/01-nguoi-moi-va-thanh-vien/01-04-tro-chuyen-docs-hop-f6910c3c.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 2 — Nhóm trưởng & admin dự án ── */
     'ctw-05-moi-nhom-phan-quyen': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-05-moi-nhom-phan-quyen-4f87f495.mp4' }, defaultVideoTrack: 'VI'},
@@ -33,7 +33,7 @@ export default {
     'ctw-08-bao-cao-dong-gop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/02-nhom-truong-va-admin/02-08-bao-cao-dong-gop-fa796fad.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 3 — Giảng viên ── */
-    'ctw-09-giang-vien-lop-hoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-afeaf35e.mp4' }, defaultVideoTrack: 'VI'},
+    'ctw-09-giang-vien-lop-hoc': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/03-giang-vien/03-09-giang-vien-lop-hoc-3dab3a93.mp4' }, defaultVideoTrack: 'VI'},
 
     /* ── Phần 4 — Khách hàng (cổng khách) ── */
     'ctw-10-cong-khach-hang': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/huong-dan-ct-work/04-khach-hang/04-10-cong-khach-hang-6c6aeeb4.mp4' }, defaultVideoTrack: 'VI'},

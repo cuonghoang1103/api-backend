@@ -717,4 +717,7 @@ export const BANG: Readonly<Record<string, string>> = {
   'Xuất nhập khẩu & hải quan': 'Import, export and customs',
   'Dẫn đoàn du lịch': 'Leading tours',
   'Tiền, vé & đi lại': 'Money, tickets and getting around',
+  'CPU & thanh ghi': 'The CPU and registers',
+  'REST controller trong Spring Boot': 'REST controllers in Spring Boot',
+  'Marketing online': 'Online marketing',
 };

@@ -727,7 +727,7 @@ export default function GoiGiaSu({ danhSach, chuDe, onClose, ngonNgu = 'en', sta
                   <ul>{cue.goiY.map((g) => <li key={g}>{g}</li>)}</ul>
                 </div>
               ) : !hienBangChon && (
-                <div className={s.goiGoiY} style={{ margin: 0 }}>
+                <div className={s.goiGoiY} data-da-noi={luot.length > 0 || undefined} style={{ margin: 0 }}>
                   <Dam t={cx.noiBang(ngonNgu)} />
                   <br /><Dam t={cx.biTu} />
                 </div>

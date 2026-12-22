@@ -33,7 +33,7 @@ const KHUON: [vi: string, en: string][] = [
   ['Học đều {}/{} ngày, chuỗi {} ngày liên tiếp.', 'Steady study on {1} of {2} days, with a {3}-day streak.'], ['Học đều {}/{} ngày.', 'Steady study on {1} of {2} days.'], ['Xong {} bài {} (tuần trước {}); cả khoá đạt {}%.', '{1} lessons finished in {2} (last week {3}); {4}% of the course done.'],
   ['{} bài tập {}, trung bình {}%.', '{1} exercises in {2}, {3}% on average.'], ['{} lên band {} (tuần trước {}).', '{1} is up to band {2} (last week {3}).'], ['Ôn {} lượt thẻ với tỷ lệ nhớ {}%.', '{1} card reviews with {2}% remembered.'], ['Thêm {} từ mới vào thẻ ôn lặp.', '{1} new words added to your review cards.'], ['{} câu trong Sổ lỗi đã ôn vững.', 'Questions now solid in your mistake log: {1}.'],
   // Việc trong kế hoạch
-  ['Sửa điểm yếu: {} — {}', 'Fix a weak spot: {1} — {2}'], ['Học từ vựng — {}', 'Vocabulary — {1}'], ['Ôn thẻ từ IELTS đến hạn', 'Review due IELTS word cards'], ['Học 20 từ mới theo lộ trình', 'Learn 20 new words on the roadmap'], ['Làm lại {} câu Sổ lỗi đến hạn', 'Redo {1} due questions from the mistake log'],
+  ['Học từ vựng — {}', 'Words — {1}'], ['Ôn thẻ từ IELTS đến hạn', 'Review due IELTS word cards'], ['Học 20 từ mới theo lộ trình', 'Learn 20 new words on the roadmap'], ['Làm lại {} câu Sổ lỗi đến hạn', 'Redo {1} due questions from the mistake log'],
   ['Đo band: một phần thi máy (Reading hoặc Listening)', 'Measure your band: one test section (Reading or Listening)'], ['Xem lại kết quả xếp lớp, rồi vào buổi được xếp', 'Check your placement result, then start at the day it gave you'], ['Làm test đầu vào (Đề 0) để biết bắt đầu từ Tập nào', 'Take the placement test (Test 0) to see which Book to start with'], ['Mở nhận xét tuần mới của CuongMini', 'Open CuongMini’s new weekly review'], ['{} — Ngày {}', '{1} — Day {2}'],
   // Cách sửa của bản tự động
   ['Mở Sổ lỗi, lọc đúng dạng này, đọc lại giải thích từng câu rồi viết một "công thức" 1 dòng cho dạng đó; làm lại các câu đến hạn trước khi học bài mới.', 'Open the mistake log, filter by this type, reread each explanation and write a one-line “formula” for it. Redo due questions before starting a new lesson.'],
@@ -76,6 +76,9 @@ export function cauNhanXet(s: string, nt: Tieng): string {
   if (LY_DO[s]) return LY_DO[s];
   const tq = tongQuan(s, nt);
   if (tq) return tq;
+  // Tên điểm yếu có thể tự chứa " — " ("Writing — Lexical Resource") ⇒ tách ở dấu cuối cùng.
+  const sua = /^Sửa điểm yếu: ([\s\S]+) — ([\s\S]+?)$/.exec(s);
+  if (sua) return `Fix a weak spot: ${cauNhanXet(sua[1], nt)} — ${cauNhanXet(sua[2], nt)}`;
   for (const [r, e] of RX) { const m = r.exec(s); if (m) return dien(e, m, nt); }
   return tenNoiDung(s, nt);
 }

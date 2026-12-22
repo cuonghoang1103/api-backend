@@ -59,7 +59,8 @@ function HangNut<T extends string>({
 
 export default function TrinhDien() {
   const tx = useChu(CHU);
-  const ten = useTieng() === 'en' ? TEN_EN : TEN_VI;
+  const tieng = useTieng();
+  const ten = tieng === 'en' ? TEN_EN : TEN_VI;
   const [bieuCam, setBieuCam] = useState<BieuCamGau>('vui');
   const [dang, setDang] = useState<DangGau>('vayChao');
   const [skin, setSkin] = useState<SkinGau>('khong');
@@ -194,7 +195,7 @@ export default function TrinhDien() {
         <div className={s.luoi}>
           {HUY_HIEU_GAU.map((h) => (
             <div key={h} className={s.o}>
-              <HuyHieuGau loai={h} kichThuoc={136} dongDay={dongDay} />
+              <HuyHieuGau tieng={tieng} loai={h} kichThuoc={136} dongDay={dongDay} />
               <span>{ten.huyHieu[h]}</span>
             </div>
           ))}
@@ -202,7 +203,7 @@ export default function TrinhDien() {
         <div className={s.coNho}>
           {HUY_HIEU_GAU.map((h, i) => (
             <figure key={h}>
-              <HuyHieuGau loai={h} kichThuoc={[40, 48, 56, 64, 72, 72][i]} khoa={i >= 4} dongDay={false} />
+              <HuyHieuGau tieng={tieng} loai={h} kichThuoc={[40, 48, 56, 64, 72, 72][i]} khoa={i >= 4} dongDay={false} />
               <figcaption>{[40, 48, 56, 64, 72, 72][i]}{i >= 4 ? tx.khoa : ''}</figcaption>
             </figure>
           ))}

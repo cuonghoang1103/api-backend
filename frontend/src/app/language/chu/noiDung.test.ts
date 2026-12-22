@@ -25,7 +25,7 @@ const CHI_VIET = /[ăâđêôơưạảãậấầẩẫặắằẳẵẹẻẽ
 const viet = (goc: string, coPinyin = false) => { const s = goc.replace(/Tết|Hoàng Nghĩa Cường/g, ' '); return (coPinyin ? CHI_VIET.test(s) : coDauViet(s)) || (chuVietLot(s) as string[]).length > 0; };
 
 test('bảng nội dung: câu gốc là tiếng Việt, bản EN sạch chữ Việt', () => {
-  for (const [ten, b, soMuc, coAm] of [['chuCai', CHU_CAI, 258, true], ['chuyenNganh', CHUYEN_NGANH, 292, true], ['hoiThoai', HOI_THOAI, 135, true], ['nguPhap', NGU_PHAP, 331, false], ['nhomNghe', NHOM_NGHE, 717, false], ['podcast', PODCAST, 202, true]] as const) {
+  for (const [ten, b, soMuc, coAm] of [['chuCai', CHU_CAI, 267, true], ['chuyenNganh', CHUYEN_NGANH, 292, true], ['hoiThoai', HOI_THOAI, 157, true], ['nguPhap', NGU_PHAP, 1020, true], ['nhomNghe', NHOM_NGHE, 720, false], ['podcast', PODCAST, 202, true]] as const) {
     assert.equal(Object.keys(b).length, soMuc, ten);
     for (const [v, e] of Object.entries(b)) {
       assert.ok(e.trim() && !viet(e, coAm), `${ten}: ${e}`);
@@ -72,6 +72,7 @@ test('nhận xét tuần: bằng chứng ghép, tổng quan, số ít số nhi�
   assert.equal(e('Chỉ 2/7 ngày có học (tuần trước 4/7).'), 'You studied on only 2 of 7 days (last week 4/7).');
   assert.equal(e('Bài tập "Quiz 1" (IELTS Tập 2, Ngày 1) đạt 55%; tuần này có 2 bài tập dưới 70%.'), 'You scored 55% on “Quiz 1” (IELTS Book 2, Day 1); exercises below 70% this week: 2.');
   assert.equal(e('Sửa điểm yếu: Dạng câu "Matching headings" (Reading) — Mở Sổ lỗi'), 'Fix a weak spot: Question type “Matching headings” (Reading) — Open the mistake log');
+  assert.equal(e('Sửa điểm yếu: Writing — Lexical Resource — Viết lại một bài ở phòng thi máy'), 'Fix a weak spot: Writing — Lexical Resource — Rewrite an essay in the test room');
   assert.equal(e('IELTS Tập 2 — Ngày 4'), 'IELTS Book 2 — Day 4');
   assert.equal(e('Lỗi lặp lại: nhầm NOT GIVEN với FALSE/NO'), 'Repeated mistake: mixed up NOT GIVEN and FALSE/NO');
   assert.equal(e('Tuần 30/11–06/12: học 5/7 ngày, khoảng 234 phút, xong 3 bài IELTS Tập 2, 1 bài Tiếng Anh giao tiếp, 1 lượt thi máy. Ưu tiên tuần sau: Học chưa đều.'), '30/11–06/12: studied 5 of 7 days, about 234 minutes, 3 lessons of IELTS Book 2, 1 lesson of Everyday English, 1 computer test. First priority next week: Irregular study days.');

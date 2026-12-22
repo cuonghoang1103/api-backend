@@ -20,10 +20,12 @@ import { Chip,
   usePrefersReducedMotion,
 } from '@/components/language/primitives';
 import { useChu } from '@/app/language/chu/chung';
+import { useNoiDung } from '@/app/language/chu/noiDung';
 import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
 
 export default function QnaPage() {
   const tx = useChu(CHU_NGHE_DOC);
+  const nd = useNoiDung('hoiThoai');
   const code = String(useParams().code);
   const reduced = usePrefersReducedMotion();
 
@@ -105,6 +107,7 @@ export default function QnaPage() {
 
 // ─── Accordion mode ───────────────────────────────────────────────
 function Accordion({ items, reduced }: { items: QnaItem[]; reduced: boolean }) {
+  const nd = useNoiDung('hoiThoai');
   const [openId, setOpenId] = useState<number | null>(null);
   return (
     <ul className="flex flex-col gap-2.5">
@@ -118,7 +121,7 @@ function Accordion({ items, reduced }: { items: QnaItem[]; reduced: boolean }) {
               aria-expanded={open}
               className="flex w-full items-center gap-3 p-4 text-left transition hover:bg-[var(--bg-surface)]"
             >
-              <span className="min-w-0 flex-1 break-words font-medium text-text-primary">{item.question}</span>
+              <span className="min-w-0 flex-1 break-words font-medium text-text-primary">{nd(item.question)}</span>
               <motion.span
                 animate={{ rotate: open ? 180 : 0 }}
                 transition={{ duration: reduced ? 0 : 0.2, ease: 'easeOut' }}
@@ -149,10 +152,11 @@ function Accordion({ items, reduced }: { items: QnaItem[]; reduced: boolean }) {
 }
 
 function AnswerBody({ item }: { item: QnaItem }) {
+  const nd = useNoiDung('hoiThoai');
   return (
     <div className="border-t border-[var(--border-color)] px-4 pb-4 pt-3">
       <div className="flex items-start gap-2">
-        <p className="min-w-0 flex-1 break-words text-lg font-semibold text-ao-nhan">{item.answer}</p>
+        <p className="min-w-0 flex-1 break-words text-lg font-semibold text-ao-nhan">{nd(item.answer)}</p>
         <SpeakerButton text={item.answer} audioUrl={item.audioUrl} rate={0.85} />
       </div>
       {item.pronunciation && <p className="mt-1 text-sm text-text-muted">{item.pronunciation}</p>}
@@ -164,6 +168,7 @@ function AnswerBody({ item }: { item: QnaItem }) {
 // ─── Random / reflex mode ─────────────────────────────────────────
 function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) {
   const tx = useChu(CHU_NGHE_DOC);
+  const nd = useNoiDung('hoiThoai');
   const pickRandom = useCallback(
     (excludeId?: number) => {
       if (items.length === 1) return 0;
@@ -207,12 +212,12 @@ function RandomMode({ items, reduced }: { items: QnaItem[]; reduced: boolean }) 
             className="card flex min-h-[320px] flex-col items-center justify-center gap-4 rounded-3xl p-6 text-center"
           >
             <span className="text-xs font-semibold uppercase tracking-wide text-ao-cam">{tx.cauHoi}</span>
-            <p className="max-w-full break-words text-xl font-bold text-text-primary sm:text-2xl">{current.question}</p>
+            <p className="max-w-full break-words text-xl font-bold text-text-primary sm:text-2xl">{nd(current.question)}</p>
 
             {answered && (
               <div className="mt-2 w-full border-t border-[var(--border-color)] pt-4">
                 <div className="flex items-center justify-center gap-2">
-                  <p className="max-w-full break-words text-lg font-semibold text-ao-nhan sm:text-xl">{current.answer}</p>
+                  <p className="max-w-full break-words text-lg font-semibold text-ao-nhan sm:text-xl">{nd(current.answer)}</p>
                   <SpeakerButton text={current.answer} audioUrl={current.audioUrl} rate={0.85} />
                 </div>
                 {current.pronunciation && (

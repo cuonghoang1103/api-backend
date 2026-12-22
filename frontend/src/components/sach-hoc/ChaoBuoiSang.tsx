@@ -203,7 +203,7 @@ export default function ChaoBuoiSang({ stage, nn, voice, tenKhoa, xong, tong, ba
               <div className={s.chaoChuoi} data-chay={chuoi.chuoi > 0 || undefined}>
                 <Flame size={30} />
                 <b>{buoc >= 1 ? demSo : 0}</b>
-                <span>{nn === 'ja' ? '日連続' : nn === 'zh' ? '天连续' : '-day streak'}<small>{cx.chuoiNho(chuoi.kyLuc)}</small></span>
+                <span>{nn === 'ja' ? '日連続' : nn === 'zh' ? '天连续' : '-day streak'}<small>{cx.chuoiNho(nn, chuoi.kyLuc)}</small></span>
                 {chuoi.chuoi > 1 && chuoi.chuoi >= chuoi.kyLuc && <i className={s.chaoKyLuc}><Trophy size={12} /> {cx.kyLuc}</i>}
               </div>
               <div className={s.chaoTuan} aria-label={cx.tuan14}>

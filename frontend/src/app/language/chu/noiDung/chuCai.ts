@@ -258,4 +258,13 @@ export const BANG: Readonly<Record<string, string>> = {
   'Khi âm tiết bắt đầu bằng a/o/e đứng sau âm tiết khác, thêm dấu (\') để tách: 西安 Xī\'ān (Tây An — 2 âm tiết) khác 先 xiān (1 âm tiết); 天安门 Tiān\'ānmén.': 'When a syllable starting with a/o/e follows another syllable, add (\') to separate them: 西安 Xī\'ān (two syllables) is not 先 xiān (one syllable); 天安门 Tiān\'ānmén.',
   'Phương Bắc (Bắc Kinh) hay thêm 儿 (-r) vào cuối từ: 玩儿 wánr (chơi), 一点儿 yìdiǎnr (một chút), 哪儿 nǎr (đâu). Cách đọc: cuộn lưỡi ở âm cuối, nuốt phụ âm cuối nếu có (wánr đọc \'oár\'). Miền Nam Trung Quốc thường nói không có -r: 一点 yìdiǎn, 哪里 nǎlǐ — cả hai đều đúng.': 'Northern speakers (Beijing) often add 儿 (-r) to a word: 玩儿 wánr (play), 一点儿 yìdiǎnr (a little), 哪儿 nǎr (where). Curl your tongue on the last sound and drop a final consonant. Southern speakers often leave it out: 一点 yìdiǎn, 哪里 nǎlǐ. Both are correct.',
   'Âm tiết thứ hai của từ lặp thường đọc thanh nhẹ: 妈妈 māma, 谢谢 xièxie, 看看 kànkan. Các trợ từ 的 de, 了 le, 吗 ma, 呢 ne, 吧 ba, 得 de, 着 zhe LUÔN đọc thanh nhẹ.': 'The second syllable of a repeated word is usually neutral: 妈妈 māma, 谢谢 xièxie, 看看 kànkan. The particles 的 de, 了 le, 吗 ma, 呢 ne, 吧 ba, 得 de, 着 zhe are ALWAYS neutral.',
+  'hai (2)': 'two (2)',
+  'ba (3)': 'three (3)',
+  'gē 哥 (anh trai)': 'gē 哥 (older brother)',
+  'zhōng 中 (trung)': 'zhōng 中 (middle)',
+  'liǎng 两 (hai)': 'liǎng 两 (two)',
+  'huā 花 (hoa)': 'huā 花 (flower)',
+  'mā (thanh 1: ˉ)': 'mā (1st tone: ˉ)',
+  'mǎ (thanh 3: ˇ)': 'mǎ (3rd tone: ˇ)',
+  'ü sau j / q / x': 'ü after j / q / x',
 };

@@ -29,7 +29,7 @@ const TIEU_CHI: Record<string, string> = {
 };
 const THU_EN: Record<string, string> = { T2: 'Mon', T3: 'Tue', T4: 'Wed', T5: 'Thu', T6: 'Fri', T7: 'Sat', CN: 'Sun' };
 const tenThu = (thu: string, nt: Tieng) => (nt === 'en' ? THU_EN[thu] ?? thu : thu);
-const LOAI_VIEC = (tx: Tx): Record<string, string> => ({ hoc: tx.hoc, on: tx.on, thi: tx.thi, tu: tx.tuVung });
+const LOAI_VIEC = (tx: Tx): Record<string, string> => ({ hoc: tx.hoc, on: tx.on, thi: tx.thi, tu: tx.viecTu });
 
 function docTuanUrl(): string | null {
   if (typeof window === 'undefined') return null;
@@ -94,7 +94,7 @@ function SoLieu({ sl }: { sl: SoLieuTuan }) {
               <div key={k.stage} className={s.row}>
                 <Link href={k.buoiKeTiep ? `${k.duong}?buoi=${k.buoiKeTiep}` : k.duong} className={s.link}>{tenNoiDung(k.ten, nt)}</Link>
                 <div className={s.track} title={tx.xBai(k.daXongTong, k.tongBai)}><div className={s.fill} style={{ width: `${k.tiLe}%` }} /></div>
-                <div className={s.rowMeta}>{tx.themBai(k.baiXong, k.tiLe, k.baiTap.tb != null ? ` · BT ${k.baiTap.tb}%` : '')}</div>
+                <div className={s.rowMeta}>{tx.themBai(k.baiXong, k.tiLe, k.baiTap.tb != null ? tx.diemBt(k.baiTap.tb) : '')}</div>
               </div>
             ))}
           </div>

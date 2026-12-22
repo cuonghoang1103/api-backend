@@ -21,6 +21,7 @@ import s from './course.module.css';
 import b from './sach.module.css';
 import { useChu } from './chu/useChu';
 import type { Chu } from './chu/chung';
+import { useNgonNgu } from './chu/nen';
 
 type Phan = 'loi' | 'co' | 'luyen';
 const CAC_PHAN: Phan[] = ['loi', 'co', 'luyen'];
@@ -242,7 +243,14 @@ function MucIn({ l, so }: { l: Lesson; so: string }) {
 
 export default function BanSach({ course, n, onBack }: { course: Course; n: number; onBack: () => void }) {
   const cx = useChu();
-  const [ls, setLs] = useState<Lesson[] | null>(() => course.contentOf(n) ?? null);
+  const nn = useNgonNgu();
+  const [goc, setLs] = useState<Lesson[] | null>(() => course.contentOf(n) ?? null);
+  // Nội dung nạp theo buổi mang tên gốc; ở giao diện tiếng Anh lấy tên và mục tiêu từ khoá đã đổi ngôn ngữ.
+  const ls = useMemo(() => {
+    if (!goc || nn !== 'en') return goc;
+    const ten = new Map(course.allLessons.map((l) => [l.id, l]));
+    return goc.map((l) => ({ ...l, title: ten.get(l.id)?.title ?? l.title, goal: ten.get(l.id)?.goal ?? l.goal }));
+  }, [goc, nn, course]);
   const [loi, setLoi] = useState(false);
   const [chon, setChon] = useState<Record<Phan, boolean>>({ loi: true, co: false, luyen: false });
   const sachRef = useRef<HTMLElement>(null);
@@ -250,8 +258,8 @@ export default function BanSach({ course, n, onBack }: { course: Course; n: numb
     const el = sachRef.current;
     if (!el) return;
     // Giữ lớp gốc của trang khoá (ẩn furigana/romaji, chữ Nhật) cho bản in.
-    const goc = el.closest(`.${s.root}`) as HTMLElement | null;
-    inKhung(el, { lop: goc?.className ?? '', tieuDe: `${course.title} — ${course.dayName(n)}` });
+    const khung = el.closest(`.${s.root}`) as HTMLElement | null;
+    inKhung(el, { lop: khung?.className ?? '', tieuDe: `${course.title} — ${course.dayName(n)}` });
   };
   useEffect(() => {
     if (ls) return;

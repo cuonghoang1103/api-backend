@@ -24,6 +24,13 @@
 .bang input[type=range]::-moz-range-track{height:5px;border-radius:3px;background:var(--tn-ranh)}
 .bang input[type=range]::-moz-range-progress{height:5px;border-radius:3px;background:var(--tn-chinh)}
 .bang input[type=range]::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.28)}
+.nhacHoc{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--tn-vien)}
+.bang.nhacHoc h3{margin-top:0}
+.nhacHoc ul{list-style:none;margin:0;padding:0;max-height:220px;overflow-y:auto}
+.nhacHoc li button{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:4px 0;border:0;background:none;text-align:left}
+.nhacHoc li b{display:block;font-weight:600;line-height:1.25}
+.nhacHoc li small{color:var(--tn-chu2);font-size:14px}
+.nhacHoc li button:hover b,.nhacHoc li button[data-bat]{color:var(--tn-nhan)}
 .luu{margin-top:18px}
 .luu label{display:block;font-weight:600;margin-bottom:6px}
 .luu>div{display:flex;gap:8px}

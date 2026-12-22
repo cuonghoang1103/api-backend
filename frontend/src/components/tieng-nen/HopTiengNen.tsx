@@ -9,6 +9,7 @@ import { chuKhongGian } from '@/lib/khongGian/chu';
 import { useNapKhongGian } from '@/lib/khongGian/useNap';
 import BangTiengNen from './BangTiengNen';
 import DongHoNho from './DongHoNho';
+import NhacHocBai from './NhacHocBai';
 import s from './tiengNen.module.css';
 
 export default function HopTiengNen({ nut, dong, lang, len = false }: { nut: HTMLElement | null; dong: () => void; lang: 'vi' | 'en'; len?: boolean }) {
@@ -33,6 +34,7 @@ export default function HopTiengNen({ nut, dong, lang, len = false }: { nut: HTM
     <div ref={hop} className={s.hop} style={vt} role="dialog" aria-label={t.nutHoc} tabIndex={-1}>
       <header><h2>{t.nutHoc}</h2><button type="button" className={s.tron} aria-label={t.dong} onClick={() => { dong(); nut?.focus(); }}><X size={20} aria-hidden /></button></header>
       <DongHoNho lang={lang} />
+      <NhacHocBai lang={lang} />
       <BangTiengNen lang={lang} />
       {hasAccess && <Link className={s.mo} href="/music/khong-gian">{t.moKhongGian}</Link>}
     </div>, document.body);

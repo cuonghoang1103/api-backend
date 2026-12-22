@@ -23,7 +23,7 @@ export default function NutTiengNen({ lang, className, nhan, coGiong, coIcon = 1
     // Layout gắn phần của nó sau nút này một nhịp ⇒ đợi rồi mới kết luận là không có.
     let minh = false;
     const h = setTimeout(() => { if (!document.documentElement.dataset.kgCho) { minh = true; setTuCho(true); } }, 1000);
-    return () => { clearTimeout(h); if (minh && document.documentElement.dataset.kgKho) void import('@/lib/khongGian/kho').then((m) => m.useKhongGian.getState().tatTieng()); };
+    return () => { clearTimeout(h); if (minh && document.documentElement.dataset.kgKho) { void import('@/lib/khongGian/kho').then((m) => m.useKhongGian.getState().tatTieng()); void import('@/lib/khongGian/nhacHoc').then((m) => m.useNhacHoc.getState().dung()); } };
   }, []);
   // Kho tải rồi (đã từng bấm) thì nó báo trạng thái qua sự kiện; nút tự nó không kéo kho vào trang.
   useEffect(() => {

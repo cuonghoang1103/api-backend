@@ -87,7 +87,10 @@ export function datMuc(m: Muc): void {
 }
 export function datTong(v: number): void { tong = v; nut?.port.postMessage({ tong: v }); ra?.gain.setTargetAtTime(v, ac!.currentTime, 0.12); }
 /** 1 = bình thường; nhỏ hơn khi có giọng nói. */
-export function datNho(v: number): void { if (v === nho) return; nho = v; nut?.port.postMessage({ nho: v }); nhoRa?.gain.setTargetAtTime(v, ac!.currentTime, v < 1 ? 0.12 : 0.8); }
+const ngheNhoDs = new Set<(v: number) => void>();
+/** Nghe mức hạ tiếng (nhạc lúc học theo cùng). */
+export function ngheNho(f: (v: number) => void): () => void { ngheNhoDs.add(f); return () => { ngheNhoDs.delete(f); }; }
+export function datNho(v: number): void { if (v === nho) return; nho = v; ngheNhoDs.forEach((f) => f(v)); nut?.port.postMessage({ nho: v }); nhoRa?.gain.setTargetAtTime(v, ac!.currentTime, v < 1 ? 0.12 : 0.8); }
 /** Tiếng một lần: chuông hết giờ, mèo gừ. */
 export async function keu(k: 'chuong' | 'meo'): Promise<void> {
   await mo();

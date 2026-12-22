@@ -112,7 +112,9 @@ export class CanhSong {
   private async anh(t: string, lap: boolean): Promise<WebGLTexture> {
     const co = this.A[t];
     if (co) return co;
-    const b = await this.tai(t), g = this.gl!, x = g.createTexture()!;
+    const b = await this.tai(t), g = this.gl;
+    if (!g) { b.close?.(); throw new Error('cảnh đã đóng'); }
+    const x = g.createTexture()!;
     g.bindTexture(g.TEXTURE_2D, x);
     g.pixelStorei(g.UNPACK_FLIP_Y_WEBGL, false);
     g.texImage2D(g.TEXTURE_2D, 0, g.RGB, g.RGB, g.UNSIGNED_BYTE, b);
@@ -173,7 +175,8 @@ export class CanhSong {
     f3('zen', zen); f3('hor', hor); f3('nang', nang); f3('amb', amb); f2('sun', sun);
     g.drawArrays(g.TRIANGLES, 0, 3);
   }
-  huy() { this.luotMo++; this.dung = null; this.gl?.getExtension('WEBGL_lose_context')?.loseContext(); this.gl = null; }
+  /** Trả bộ nhớ card đồ hoạ. Không gọi loseContext: canvas còn dùng lại (React chạy effect hai lần) thì ngữ cảnh đã mất là mất luôn. */
+  huy() { this.luotMo++; this.dung = null; const g = this.gl; if (g) { Object.values(this.A).forEach((x) => g.deleteTexture(x)); Object.values(this.P).forEach((x) => g.deleteProgram(x.p)); } this.A = {}; this.P = {}; this.gl = null; }
 }
 
 export interface MayCanh {
@@ -239,7 +242,7 @@ export function batCanh(o: { khung: HTMLElement; cv: HTMLCanvasElement; cu: HTML
         o.cu.getContext('2d')?.drawImage(o.cv, 0, 0);
         o.cu.style.transition = 'none'; o.cu.style.opacity = '1';
       }
-      const ok = await c.mo(k).catch((e: unknown) => { console.warn('[không gian] cảnh', e); return false; });
+      const ok = await c.mo(k).catch((e: unknown) => { if (c.duoc) console.warn('[không gian] cảnh', e); return false; });
       veLai = true;
       if (ok) khungMoi(true, 0);
       if (co) requestAnimationFrame(() => requestAnimationFrame(() => { o.cu.style.transition = ''; o.cu.style.opacity = '0'; }));

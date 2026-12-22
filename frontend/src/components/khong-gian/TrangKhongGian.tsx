@@ -14,6 +14,7 @@ import { useHenNgu } from '@/lib/khongGian/henNgu';
 import { MA_TIET, ngheHetGio, useKhongGian } from '@/lib/khongGian/kho';
 import { keu, nghe as ngheSam } from '@/lib/khongGian/mayTieng';
 import { useNapKhongGian } from '@/lib/khongGian/useNap';
+import { isYouTubeUrl } from '@/lib/youtube-player';
 import { useMusicStore } from '@/store/musicStore';
 import BangTiengNen, { phanTram } from '@/components/tieng-nen/BangTiengNen';
 import { useSoDongHo } from '@/components/tieng-nen/useSoDongHo';
@@ -35,7 +36,7 @@ export default function TrangKhongGian() {
   const [moi, setMoi] = useState(true), [bang, setBang] = useState<Bang | null>(null), [an, setAn] = useState(false), [bao, setBao] = useState(''), [ve, setVe] = useState(false), [co, setCo] = useState<[number, number]>([1440, 900]), [pha, setPha] = useState<0 | 1 | 2>(0), [phut, setPhut] = useState(() => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); });
   const track = useMusicStore((x) => x.currentTrack), phat = useMusicStore((x) => x.isPlaying), vt = useMusicStore((x) => x.currentTime), dai = useMusicStore((x) => x.duration), am = useMusicStore((x) => x.volume);
   const so = useSoDongHo(), ngu = useHenNgu(), gioHien = gioThat ? phut : kg.gio, chay = dangChay(dh);
-  const [W, H] = co, hep = W <= 760;
+  const [W, H] = co, hep = W <= 760, laYT = isYouTubeUrl(track?.audioUrl).isYT;
 
   const henBao = useRef<ReturnType<typeof setTimeout>>();
   const noi = useCallback((x: string) => { clearTimeout(henBao.current); setBao(x); henBao.current = setTimeout(() => setBao(''), 5000); }, []);
@@ -82,7 +83,8 @@ export default function TrangKhongGian() {
   const phatNhac = useCallback(() => { const m = useMusicStore.getState(); if (m.currentTrack) m.togglePlay(); else setBang('nhac'); }, []);
   const toanMan = useCallback(() => {
     if (document.fullscreenElement) { void document.exitFullscreen(); return; }
-    const p = goc.current?.requestFullscreen?.();
+    // Cả trang chứ không riêng khung này: trình phát YouTube nằm ngoài khung và phải luôn nhìn thấy.
+    const p = document.documentElement.requestFullscreen?.();
     if (p) p.catch(() => noi(t.khongToanMan)); else noi(t.khongToanMan);
   }, [noi, t]);
   const bamVat = (v: ViecVat) => {
@@ -119,6 +121,8 @@ export default function TrangKhongGian() {
 
   return (
     <div ref={goc} className={s.kg} data-an={an || undefined} tabIndex={-1} onPointerMove={(e) => { dong(); if (may.current && e.pointerType !== 'touch') may.current.canh.m = [(e.clientX / W - 0.5) * 2, (e.clientY / H - 0.5) * 2]; }} onPointerDown={dong} onFocus={dong}>
+      {/* Khung YouTube nằm thẳng dưới <body>, thấp hơn trang này ⇒ nâng nó lên để luôn nhìn thấy. */}
+      <style>{'#youtube-player-container{z-index:1150!important}'}</style>
       {/* eslint-disable-next-line @next/next/no-img-element */}
       <img className={s.anh0} src={ANH_NHO[canh]} alt="" />
       <canvas ref={cv} role="img" aria-label={`${t.canhDong}: ${haiTieng(lang, TEN_CANH[canh])}`} style={{ opacity: ve ? 1 : 0 }} />
@@ -147,6 +151,7 @@ export default function TrangKhongGian() {
           <p className={s.viecDang}>{dongViec}</p>
         </section>
         <section className={s.may} aria-label={t.trinhPhat}>
+          {laYT && !hep && <div className={s.choYT} data-cho-youtube />}
           <button type="button" className={s.bai} onClick={() => setBang('nhac')}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={s.bia} src={track?.coverImage || ANH_NHO[canh]} alt="" onError={(e) => { const x = ANH_NHO[canh]; if (!e.currentTarget.src.endsWith(x)) e.currentTarget.src = x; }} />
@@ -164,8 +169,9 @@ export default function TrangKhongGian() {
       </div>
       <nav className={`${s.doCao} ${moi ? s.mat : ''}`} aria-label={t.bangChinh}>{(['canh', 'nen', 'nhac', 'viec', 'pod'] as const).map(nut)}</nav>
 
+      {laYT && hep && !moi && <div className={s.choYTDt} data-cho-youtube />}
       {bang && (
-        <aside className={s.ngan} aria-label={TEN[bang]}>
+        <aside data-tren-youtube data-yt={(laYT && phat) || undefined} className={s.ngan} aria-label={TEN[bang]}>
           <header><h2>{bang === 'viec' ? t.viecHomNay : TEN[bang]}</h2><button type="button" className={s.tron} aria-label={t.dong} onClick={() => setBang(null)}><X size={22} aria-hidden /></button></header>
           {bang === 'canh' && <BangCanh t={t} lang={lang} phut={gioHien} />}
           {bang === 'nen' && <BangTiengNen lang={lang} trongCanh />}

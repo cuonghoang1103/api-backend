@@ -12,6 +12,7 @@ import { chuKhongGian } from '@/lib/khongGian/chu';
 import { dangChay } from '@/lib/khongGian/dongHo';
 import { ngheHetGio, useKhongGian } from '@/lib/khongGian/kho';
 import { theoDoiGiong } from '@/lib/khongGian/nhoKhiNoi';
+import { useNhacHoc } from '@/lib/khongGian/nhacHoc';
 import { useNapKhongGian } from '@/lib/khongGian/useNap';
 import HopTiengNen from './HopTiengNen';
 import { useSoDongHo } from './useSoDongHo';
@@ -19,7 +20,7 @@ import s from './tiengNen.module.css';
 
 export default function ThanhTiengNen() {
   const { locale } = useTranslation(), t = chuKhongGian(locale), trang = usePathname(), trongCanh = !!trang?.startsWith('/music/khong-gian');
-  const bat = useKhongGian((x) => x.bat), dh = useKhongGian((x) => dangChay(x.dh)), tat = useKhongGian((x) => x.tatTieng), so = useSoDongHo();
+  const nhac = useNhacHoc((x) => x.phat), tiengBat = useKhongGian((x) => x.bat), bat = tiengBat || nhac, dh = useKhongGian((x) => dangChay(x.dh)), tatTieng = useKhongGian((x) => x.tatTieng), tat = () => { tatTieng(); useNhacHoc.getState().dung(); }, so = useSoDongHo();
   const [coNut, setCoNut] = useState(false), [mo, setMo] = useState(false), nut = useRef<HTMLButtonElement>(null), dong = useCallback(() => setMo(false), []);
   useNapKhongGian();
   useEffect(() => {

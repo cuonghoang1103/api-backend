@@ -231,7 +231,7 @@ const B4_LO_TRINH: Lesson = {
     TABLE(
       ['Thứ tự', 'Lesson', 'Luyện gì', 'Ra trong đề thi nào'],
       [
-        ['1', '`lt-b4-tu-vung`', '72 từ của cô: nhận mặt → điền câu → gõ từ', 'Giữa kỳ (từ vựng), cuối kỳ (chọn đáp án)'],
+        ['1', '`lt-b4-tu-vung`', '72 từ của môn: nhận mặt → điền câu → gõ từ', 'Giữa kỳ (từ vựng), cuối kỳ (chọn đáp án)'],
         ['2', '`lt-b4-chu-han`', '9 chữ Hán lớp: 京 名 前 国 男 東 女 区 市', 'Giữa kỳ + cuối kỳ (chọn cách đọc / chọn chữ)'],
         ['3–5', '`lt-b4-ngu-phap-1/2/3`', 'ポイント 24–36, từng nhóm một', 'Trợ từ · chọn đáp án · chia từ'],
         ['6', '`lt-b4-ngu-phap-tron`', 'Trộn tất cả ポイント: sửa câu sai, dịch hai chiều', 'Phần dịch + chia từ cuối kỳ'],
@@ -288,7 +288,7 @@ const B4_TU_VUNG: Lesson = {
   id: 'lt-b4-tu-vung',
   kind: 'vocab',
   title: 'Luyện thêm Bài 4 — Từ vựng: nhận mặt → điền câu → gõ từ (96 câu)',
-  goal: 'Nhận ra và dùng đúng 72 từ trong danh sách Bài 4 của cô — từ nhìn mặt chữ đến tự gõ từ khi chỉ có nghĩa tiếng Việt.',
+  goal: 'Nhận ra và dùng đúng 72 từ trong danh sách Bài 4 của môn — từ nhìn mặt chữ đến tự gõ từ khi chỉ có nghĩa tiếng Việt.',
   minutes: 50,
   blocks: [
     NOTE('Cách học bài này', [
@@ -2040,7 +2040,7 @@ const B4_DE: Lesson = {
   id: 'lt-b4-de-tong-hop',
   kind: 'review',
   title: 'Luyện thêm Bài 4 — Đề tổng hợp (60 phút, 100 điểm): từ vựng · chữ Hán · ngữ pháp · nghe · đọc hiểu · dịch',
-  goal: 'Làm một đề đủ phần theo form kiểm tra giữa kỳ / cuối kỳ của cô, bấm giờ, tự chấm bằng thang điểm và biết phần nào cần luyện lại.',
+  goal: 'Làm một đề đủ phần theo form kiểm tra giữa kỳ / cuối kỳ của môn, bấm giờ, tự chấm bằng thang điểm và biết phần nào cần luyện lại.',
   minutes: 60,
   blocks: [
     RECAP('Đọc trước khi làm đề', [
@@ -2249,7 +2249,7 @@ const B5_LO_TRINH: Lesson = {
     TABLE(
       ['Thứ tự', 'Lesson', 'Luyện gì', 'Ra trong đề thi nào'],
       [
-        ['1', '`lt-b5-tu-vung`', '61 từ của cô: thời gian · nơi chốn · động từ · tính từ', 'Giữa kỳ + cuối kỳ'],
+        ['1', '`lt-b5-tu-vung`', '61 từ của môn: thời gian · nơi chốn · động từ · tính từ', 'Giữa kỳ + cuối kỳ'],
         ['2', '`lt-b5-chu-han`', '12 chữ Hán lớp: 先 週 毎 午 後 見 食 飲 買 物 行 休', 'Chọn cách đọc / chọn chữ'],
         ['3', '`lt-b5-ngu-phap-1`', 'ポイント 37–38: quá khứ động từ + tính từ／danh từ', 'Chia từ · chọn đáp án'],
         ['4', '`lt-b5-ngu-phap-2`', 'ポイント 39–41: 好き／嫌い · ほしい · ～たい', 'Trợ từ が／を · chia'],
@@ -2309,7 +2309,7 @@ const B5_TU_VUNG: Lesson = {
   id: 'lt-b5-tu-vung',
   kind: 'vocab',
   title: 'Luyện thêm Bài 5 — Từ vựng: nhận mặt → điền câu → gõ từ (100 câu)',
-  goal: 'Nhận ra và dùng đúng 61 từ trong danh sách Bài 5 của cô — thời gian, nơi chốn, động từ ngày nghỉ, tính từ cảm tưởng — từ nhìn mặt chữ đến tự gõ từ.',
+  goal: 'Nhận ra và dùng đúng 61 từ trong danh sách Bài 5 của môn — thời gian, nơi chốn, động từ ngày nghỉ, tính từ cảm tưởng — từ nhìn mặt chữ đến tự gõ từ.',
   minutes: 55,
   blocks: [
     NOTE('Cách học bài này', [
@@ -2434,7 +2434,7 @@ const B5_TU_VUNG: Lesson = {
     H(`${LV.kho} — H. Động từ + trợ từ đi kèm (10 câu)`),
     MC('lt-b5-tv-dong-tu', 'H. Chọn trợ từ đúng', [
       Q('{友達|ともだち}＿＿ {会|あ}います。', 'に', 'を | で | が', '会います đi với に.'),
-      Q('{山|やま}＿＿ {登|のぼ}ります。', 'に', 'が | で | と', '登ります đi với に (theo bài học của cô).'),
+      Q('{山|やま}＿＿ {登|のぼ}ります。', 'に', 'が | で | と', '登ります đi với に (theo bài học của môn).'),
       Q('{温泉|おんせん}＿＿ {入|はい}ります。', 'に', 'を | で | が', '入ります đi với に.'),
       Q('{写真|しゃしん}＿＿ {撮|と}ります。', 'を', 'に | で | が', '撮ります: tân ngữ + を.'),
       Q('ご{飯|はん}＿＿ {作|つく}ります。', 'を', 'に | で | が', '作ります: tân ngữ + を.'),
@@ -2539,7 +2539,7 @@ const B5_CHU_HAN: Lesson = {
 
     H(`${LV.vua} — D. Từ đặc biệt dễ đọc sai (10 câu)`),
     MC('lt-b5-han-bay', 'D. Cẩn thận: cách đọc không theo quy tắc', [
-      Q('「毎年」 đọc là…', 'まいとし', 'まいどし | まいとせ | めいとし', 'Theo bảng của cô: 毎年 = まいとし (hằng năm).'),
+      Q('「毎年」 đọc là…', 'まいとし', 'まいどし | まいとせ | めいとし', 'Theo bảng của môn: 毎年 = まいとし (hằng năm).'),
       Q('「先日」 đọc là…', 'せんじつ', 'せんにち | さきひ | せんび', '先日 = hôm nọ.'),
       Q('「一週間」 đọc là…', 'いっしゅうかん', 'いちしゅうかん | ひとしゅうかん | いっしゅかん', '一 + 週間 → いっしゅうかん (âm ngắt).'),
       Q('「前後」 đọc là…', 'ぜんご', 'まえあと | ぜんあと | まえご', '前後 = trước sau, khoảng.'),
@@ -2857,7 +2857,7 @@ const B5_NP2: Lesson = {
       Q('{友達|ともだち}＿＿ {会|あ}いたいです。', 'に', 'を | で | へ', '会います đi với に → 会いたい vẫn に.'),
       Q('{温泉|おんせん}＿＿ {入|はい}りたいです。', 'に', 'を | で | へ', '入ります đi với に → 入りたい vẫn に.'),
       Q('{写真|しゃしん}＿＿ {撮|と}りたいです。', 'を', 'に | で | へ', '撮る: 写真を撮る.'),
-      Q('{山|やま}＿＿ {登|のぼ}りたいです。', 'に', 'が | で | と', '登ります đi với に (theo bài của cô).'),
+      Q('{山|やま}＿＿ {登|のぼ}りたいです。', 'に', 'が | で | と', '登ります đi với に (theo bài của môn).'),
     ]),
 
     H(`${LV.de} — B. Chia ～たいです (12 câu)`),
@@ -4261,7 +4261,7 @@ const B5_DE: Lesson = {
   id: 'lt-b5-de-tong-hop',
   kind: 'review',
   title: 'Luyện thêm Bài 5 — Đề tổng hợp (60 phút, 100 điểm): từ vựng · chữ Hán · ngữ pháp · nghe · đọc hiểu · dịch',
-  goal: 'Làm một đề đủ phần theo form kiểm tra giữa kỳ / cuối kỳ của cô, bấm giờ, tự chấm bằng thang điểm và biết phần nào cần luyện lại.',
+  goal: 'Làm một đề đủ phần theo form kiểm tra giữa kỳ / cuối kỳ của môn, bấm giờ, tự chấm bằng thang điểm và biết phần nào cần luyện lại.',
   minutes: 60,
   blocks: [
     RECAP('Đọc trước khi làm đề', [

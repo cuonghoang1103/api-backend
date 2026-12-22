@@ -10571,7 +10571,7 @@ IM LẶNG  quên kiểm chủ sở hữu (IDOR)</div>
             "question": "Step \"save\" receives the pull request title through env and writes it to a step output. The next step is: run: echo \"${{ steps.save.outputs.title }}\". actionlint 1.7.12 exits 0. How do you assess this workflow?|||Step \"save\" nhận tiêu đề pull request qua env rồi ghi ra step output (giá trị một bước trao cho bước sau). Bước kế tiếp là: run: echo \"${{ steps.save.outputs.title }}\". actionlint 1.7.12 thoát mã 0. Bạn đánh giá workflow này thế nào?",
             "options": [
               "Safe: the title already went through env once, so the shell now treats it as data|||An toàn: tiêu đề đã đi qua env một lần, nên từ đó shell coi nó chỉ là dữ liệu",
-              "Still injectable: pass the output through env to the last step and use \"$SAVED\"|||Vẫn tiêm lệnh được: đưa output qua env của bước cuối rồi dùng \"$SAVED\" trong run",
+              "Still injectable: pass the output through env to the last step and use \"$SAVED\"|||Vẫn tiêm lệnh được: đưa output qua env của bước cuối rồi dùng \"$SAVED\"",
               "Safe: actionlint reports untrusted values in run blocks, and it reported none|||An toàn: actionlint có báo giá trị không tin được trong khối run, mà ở đây nó im",
               "Still injectable: wrap the expression in single quotes so the shell cannot run it|||Vẫn tiêm lệnh được: bọc biểu thức trong nháy đơn để shell không thể chạy được nó"
             ],

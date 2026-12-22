@@ -366,16 +366,16 @@ export function hanLopLesson(n: number): Lesson | null {
     {
       t: 'p',
       text: slide
-        ? `Đây là **đúng ${chars.length} chữ trong danh sách chữ Hán của cô** cho Bài ${n}: **${chars.join(' ')}**. Chạm vào một chữ để xem **thứ tự nét chạy từng nét**, âm Hán Việt, On/Kun (viết kiểu cô: み・ます), cách nhớ bằng hình, **các từ đi chung** — kể cả từ ghép với chữ Hán đã học ở bài trước — và tập viết ngay trong thẻ.`
+        ? `Đây là **đúng ${chars.length} chữ trong danh sách chữ Hán của môn** cho Bài ${n}: **${chars.join(' ')}**. Chạm vào một chữ để xem **thứ tự nét chạy từng nét**, âm Hán Việt, On/Kun (viết kiểu cô: み・ます), cách nhớ bằng hình, **các từ đi chung** — kể cả từ ghép với chữ Hán đã học ở bài trước — và tập viết ngay trong thẻ.`
         : `Bài ${n} có ${chars.length} chữ Hán của lớp: **${chars.join(' ')}**. Chạm vào một chữ để xem thứ tự nét, âm Hán Việt, On/Kun, cách nhớ, các từ đi chung (kể cả từ ghép với chữ đã học ở bài trước) và tập viết.`,
     },
   ];
   if (!slide) {
     blocks.push({
       t: 'note',
-      title: 'Danh sách dự kiến — sẽ khớp slide của cô khi có ảnh',
+      title: 'Danh sách dự kiến',
       items: [
-        'Chưa có ảnh slide chữ Hán của cô cho bài này, nên danh sách được chọn từ chữ Hán **xuất hiện trong từ vựng và ngữ pháp Bài ' + n + '**, ưu tiên chữ mức JLPT N5 (rồi N4) hay gặp, không trùng chữ của bài khác.',
+        'Danh sách được chọn từ chữ Hán **xuất hiện trong từ vựng và ngữ pháp Bài ' + n + '**, ưu tiên chữ mức JLPT N5 (rồi N4) hay gặp, không trùng chữ của bài khác.',
         'Khi lên lớp thấy cô dạy chữ khác: chụp slide gửi lên, danh sách sẽ được sửa cho khớp. Mọi chữ ở đây vẫn là chữ cần biết để đọc đề không furigana.',
       ],
     });
@@ -402,7 +402,7 @@ export function hanLopLesson(n: number): Lesson | null {
   return {
     id: `b${n}-han-lop`,
     kind: 'kanji',
-    title: `Chữ Hán của lớp · Bài ${n}${slide ? ' — đúng danh sách của cô' : ' — dự kiến'}`,
+    title: `Chữ Hán của lớp · Bài ${n}${slide ? ' — đúng danh sách của môn' : ' — dự kiến'}`,
     goal: `Nhận mặt, đọc, hiểu nghĩa và viết đúng thứ tự nét ${chars.length} chữ ${chars.join(' ')} — ${d.chuDe} — cùng các từ đi chung với chúng.`,
     minutes: 35,
     blocks,

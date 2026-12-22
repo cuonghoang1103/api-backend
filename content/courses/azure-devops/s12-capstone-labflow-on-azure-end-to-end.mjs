@@ -19,6 +19,7 @@ export default {
 <span class="eyebrow">Chapter 12 · Lesson 12.1 · Capstone: LabFlow on Azure</span>
 <h2>Build the whole LabFlow infrastructure from one file of code: identities instead of keys, budget and tags built in, and one command to wipe it</h2>
 <p class="lead">Over eleven chapters you built the pieces by hand: resource group, App Service, PostgreSQL, Storage, Key Vault, Monitor. This lesson assembles them into <strong>a single blueprint</strong> in Bicep (with a parallel Terraform version), so you can rebuild the whole environment with one command and <strong>wipe it</strong> with another. By the end you have infrastructure running in your own account with no password or key in the configuration, every resource tagged, and a budget watching the bill. That is exactly what an intern DevOps gets handed in the first week of a real project.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-12-1-ha-tang/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-12-1-ha-tang/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>Scenario: "build me a staging that matches production" (hypothetical)</h3>
 <p>On Monday of your second OJT week, the team lead messages you: "Build me a staging environment like production, I demo it to the client this afternoon." If production was clicked together in the portal over many months, you have to guess: who enabled what, where the password sign-in was turned off, how the tags were written. If production is described in an <code>infra/</code> folder in the repo, you change one parameter, <code>env</code>, from <code>prod</code> to <code>staging</code> and run it. That is the difference between guessing and re-running. This whole lesson puts you on the second side.</p>
@@ -410,7 +411,7 @@ resource blobWrite 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
       linuxFxVersion: 'NODE|22-lts'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
-      healthCheckPath: '/health'
+      healthCheckPath: '/healthz'
       appSettings: [
         {
           name: 'AZURE_CLIENT_ID'
@@ -798,6 +799,7 @@ Command
 <span class="eyebrow">Chương 12 · Bài 12.1 · Dự án cuối khoá: LabFlow trên Azure</span>
 <h2>Dựng cả hạ tầng LabFlow bằng một tệp mã: danh tính thay khoá, ngân sách và tag đi kèm, và một lệnh để xoá sạch</h2>
 <p class="lead">Mười một chương qua, bạn đã dựng từng mảnh bằng tay: resource group, App Service, PostgreSQL, Storage, Key Vault, Monitor. Bài này ghép chúng thành <strong>một bản vẽ duy nhất</strong> bằng Bicep (kèm bản Terraform song song), để dựng lại cả môi trường bằng một lệnh và <strong>xoá sạch</strong> bằng một lệnh khác. Học xong bạn có bộ hạ tầng chạy được trên tài khoản của mình, không có mật khẩu hay khoá nào trong cấu hình, mọi thứ có tag và có ngân sách canh chừng — đúng thứ intern DevOps được giao trong tuần đầu ở dự án thật.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-12-1-ha-tang/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-12-1-ha-tang/</code> rồi gõ.</p></div>
 
 <h3>Tình huống: "dựng giúp anh một staging giống production" (giả định)</h3>
 <p>Thứ Hai tuần thứ hai ở OJT, anh trưởng nhóm nhắn: "Em dựng giúp anh môi trường staging giống production, chiều nay anh demo cho khách." Nếu production được bấm tay trong portal qua nhiều tháng, bạn sẽ phải đoán: ai bật cái gì, tắt mật khẩu chỗ nào, tag ghi ra sao. Nếu production được mô tả trong một thư mục <code>infra/</code> trong repo, bạn chỉ đổi một tham số <code>env</code> từ <code>prod</code> sang <code>staging</code> rồi chạy. Đó là chênh lệch giữa "đoán" và "chạy lại". Cả bài này là để bạn đứng ở vế thứ hai.</p>
@@ -1189,7 +1191,7 @@ resource blobWrite 'Microsoft.Authorization/roleAssignments@2022-04-01' = {
       linuxFxVersion: 'NODE|22-lts'
       ftpsState: 'Disabled'
       minTlsVersion: '1.2'
-      healthCheckPath: '/health'
+      healthCheckPath: '/healthz'
       appSettings: [
         {
           name: 'AZURE_CLIENT_ID'
@@ -1586,6 +1588,7 @@ Command
 <span class="eyebrow">Chapter 12 · Lesson 12.2 · Capstone: LabFlow on Azure</span>
 <h2>One pipeline from commit to production for LabFlow: build once, scan, try it on staging, wait for a human, swap the sign — and know how to go back</h2>
 <p class="lead">Lesson 12.1 built the crate of infrastructure. This lesson adds the <strong>assembly line</strong> that carries code into the crate: build and test, scan for secrets and vulnerabilities, deploy to a staging slot, run a smoke test, wait for approval, swap to production, check again, and <strong>roll back by itself</strong> if production breaks. You will be able to read and write a multi-stage <code>azure-pipelines.yml</code>, run your own smoke-test script for real, and answer the question every DevOps intern meets: "what if the deploy breaks?"</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-12-2-pipeline/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-12-2-pipeline/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>Scenario: Friday afternoon, merged — who presses deploy? (hypothetical)</h3>
 <p>In your second week of the internship you merge a Pull Request. Your team lead writes: "Watch the pipeline; if it is green I will approve production." You open it and see three words: <em>Build</em>, <em>Staging</em>, <em>Production</em>. Two questions appear at once: <strong>is what runs in production really what was tried on staging</strong>, and <strong>if it breaks, who goes back, and with what</strong>? If you cannot answer, "green" is only a feeling.</p>
@@ -1799,7 +1802,7 @@ stages:
 <li><strong>No <code>pr:</code> key</strong>: according to Microsoft's YAML schema page (read 10/12/2026), YAML PR triggers are supported only for GitHub and Bitbucket Cloud; with Azure Repos Git you set a <em>branch policy → Build validation</em> so a PR must build green before entering main (lesson 8.2).</li>
 <li><strong><code>name: $(Date:yyyyMMdd).$(Rev:r)</code></strong>: the run number looks like <code>20261210.3</code>. It appears in <code>version.json</code> so you can trace a running version back to the exact pipeline run.</li>
 <li><strong><code>trigger: main</code> and the <code>condition</code> on the DeployStaging stage</strong>: the YAML has a <code>trigger</code> for <code>main</code> only and no <code>pr:</code>, so <strong>a feature branch does not start this pipeline by itself</strong>. It runs only when you press <em>Run pipeline</em> and pick it, or when a <em>Build validation</em> branch policy calls it. Once it runs, the <code>condition</code> ensures only <code>main</code> gets through the deploy stage: other branches only build and test and never touch Azure. To make a branch run on every push, add it to <code>trigger.branches.include</code> (the deploy stage is still blocked by the condition).</li>
-<li><strong>Two different service connections</strong> (<code>sc-labflow-staging</code>, <code>sc-labflow-prod</code>): staging permissions cannot touch production. Creating them without secrets was taught in 9.4.</li>
+<li><strong>Two different service connections</strong> (<code>sc-labflow-staging</code>, <code>sc-labflow-prod</code>): so each environment can have its own permissions and gates. Separate names are not yet separate permissions: in this lab both have Contributor on <code>rg-labflow-lab</code>, so the staging connection can still touch production (the slot lives inside that same web app); to really block it, production needs its own resource group where the staging connection has no role. Creating them without secrets was taught in 9.4.</li>
 <li><strong>Three jobs in DeployProd</strong>: <code>swap</code> (bound to the environment, has the approval gate), <code>verify</code> (production smoke test), <code>rollback</code> (runs only when <code>swap</code> succeeded but <code>verify</code> failed).</li>
 <li><strong>The <code>forceProdFail</code> parameter</strong>: a switch to <em>rehearse</em> rollback in the lab without breaking the real app.</li>
 <li><strong><code>checkout: self</code> with <code>fetchDepth: 0</code></strong>: a new pipeline checks out shallowly by default (one commit). Left like that, <code>gitleaks git</code> sees exactly one commit and the claim "scans the whole history" becomes a lie; the Build stage section has real output showing it.</li>
@@ -2363,6 +2366,7 @@ az group delete --name rg-labflow-lab --yes --no-wait</code></pre>
 <span class="eyebrow">Chương 12 · Bài 12.2 · Dự án cuối khoá: LabFlow trên Azure</span>
 <h2>Một pipeline đưa LabFlow từ commit tới production: build một lần, quét, thử ở staging, chờ người duyệt, rồi đổi biển — và biết lùi</h2>
 <p class="lead">Bài 12.1 dựng xong cái thùng hạ tầng. Bài này thêm <strong>dây chuyền</strong> chở mã vào thùng: build và test, quét bí mật và lỗ hổng, đưa lên slot staging, kiểm tra nhanh (smoke test), chờ người duyệt, swap lên production, kiểm lại, và <strong>tự lùi</strong> nếu production hỏng. Học xong bạn đọc được và viết được một <code>azure-pipelines.yml</code> nhiều stage, chạy thật bộ smoke test của chính mình, và trả lời được câu intern DevOps nào cũng gặp: "deploy hỏng thì sao?"</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-12-2-pipeline/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-12-2-pipeline/</code> rồi gõ.</p></div>
 
 <h3>Tình huống: chiều thứ Sáu, merge xong, ai bấm deploy? (giả định)</h3>
 <p>Tuần thứ hai ở OJT, bạn merge một Pull Request. Anh trưởng nhóm nhắn: "Em xem pipeline, xanh thì anh duyệt production nhé." Bạn mở pipeline và thấy ba chữ <em>Build</em>, <em>Staging</em>, <em>Production</em>. Hai câu hỏi hiện ra ngay: <strong>cái gì được chạy ở production có đúng là cái đã thử ở staging không</strong>, và <strong>nếu nó hỏng thì ai lùi, lùi bằng gì</strong>? Nếu chưa trả lời được, "xanh" chỉ là cảm giác.</p>
@@ -2576,7 +2580,7 @@ stages:
 <li><strong>Không có khoá <code>pr:</code></strong>: theo trang tài liệu YAML schema của Microsoft (đọc 10/12/2026), trigger PR trong YAML chỉ hỗ trợ GitHub và Bitbucket Cloud; với Azure Repos Git bạn đặt <em>branch policy → Build validation</em> để PR phải build xanh mới vào main (bài 8.2).</li>
 <li><strong><code>name: $(Date:yyyyMMdd).$(Rev:r)</code></strong>: số hiệu lần chạy dạng <code>20261210.3</code>. Số này hiện trong <code>version.json</code> để bạn lần ngược từ bản đang chạy về đúng lần chạy pipeline.</li>
 <li><strong><code>trigger: main</code> và <code>condition</code> ở stage DeployStaging</strong>: YAML chỉ có <code>trigger</code> cho <code>main</code> và không có <code>pr:</code>, nên <strong>nhánh tính năng không tự chạy pipeline này</strong>. Nhánh đó chỉ chạy khi bạn bấm <em>Run pipeline</em> và chọn nó, hoặc khi branch policy <em>Build validation</em> gọi tới. Khi đã chạy, <code>condition</code> bảo đảm chỉ <code>main</code> qua được stage deploy: nhánh khác chỉ build + test, không đụng tới Azure. Muốn nhánh tự chạy mỗi lần push, thêm nó vào <code>trigger.branches.include</code> (stage deploy vẫn bị condition chặn).</li>
-<li><strong>Hai service connection khác nhau</strong> (<code>sc-labflow-staging</code>, <code>sc-labflow-prod</code>): quyền staging không đụng được production. Cách tạo chúng không bí mật đã dạy ở 9.4.</li>
+<li><strong>Hai service connection khác nhau</strong> (<code>sc-labflow-staging</code>, <code>sc-labflow-prod</code>): để mỗi môi trường có quyền và cổng riêng. Tách tên chưa phải tách quyền: trong lab cả hai đều có Contributor ở <code>rg-labflow-lab</code>, nên connection staging vẫn đụng được production (slot nằm trong chính web app đó); muốn chặn thật thì production phải ở resource group riêng và connection staging không có role ở đó. Cách tạo chúng không bí mật đã dạy ở 9.4.</li>
 <li><strong>Ba job trong DeployProd</strong>: <code>swap</code> (gắn environment, có cổng duyệt), <code>verify</code> (smoke test production), <code>rollback</code> (chỉ chạy khi <code>swap</code> thành công mà <code>verify</code> hỏng).</li>
 <li><strong>Tham số <code>forceProdFail</code></strong>: công tắc để <em>diễn tập</em> quay lui trong lab mà không phải phá app thật.</li>
 <li><strong><code>checkout: self</code> với <code>fetchDepth: 0</code></strong>: pipeline mới mặc định checkout nông (một commit). Để vậy thì <code>gitleaks git</code> chỉ thấy đúng một commit và câu "quét cả lịch sử" thành nói dối; mục Stage Build có output thật cho thấy điều đó.</li>
@@ -3393,7 +3397,7 @@ Một thay đổi app setting làm /healthz trả 500; cảnh báo kêu; ngườ
 - [ ] Thêm kiểm tra trước khi đổi app setting production (người: ?, hạn: ?)
 - [ ] Cập nhật runbook nếu bước nào thừa/thiếu (người: ?, hạn: ?)</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Trap — rehearsing straight on production without telling anyone.</strong> An unannounced "rehearsal" is, for the client, a real incident. Rehearse in lab or staging; if you must do it in production, have a schedule, an agreement, a person next to you with the rollback command ready, and a hard stop time.</p></div>
-<p>On your own account, the same rehearsal uses the real app in <code>rg-labflow-lab</code> (built in 12.1). Cause the failure by <em>stopping</em> the web app and starting it again; <code>probe.mjs</code> runs in another terminal as the stopwatch. The script below only collects the <code>az</code> commands for you; it passed a real <code>shellcheck</code> (result right after it):</p>
+<p>On your own account, the same rehearsal uses the real app in <code>rg-labflow-lab</code> (built in 12.1, with the LabFlow code deployed in 12.2). If you have not deployed any code, <code>/healthz</code> does not exist and the probe never shows TỐT; in that case probe <code>https://$HOST/</code> (App Service's default page) instead. Cause the failure by <em>stopping</em> the web app and starting it again; <code>probe.mjs</code> runs in another terminal as the stopwatch. The script below only collects the <code>az</code> commands for you; it passed a real <code>shellcheck</code> (result right after it):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # LAB 12.3 trên tài khoản Azure của BẠN. Cần: rg-labflow-lab đã dựng ở bài 12.1, probe.mjs đã lưu cạnh tệp này, Node 22+.
 # Cách dùng: ./lab-van-hanh.sh &lt;tên-web-app&gt;
@@ -3560,10 +3564,11 @@ secrets:
 // CÔNG CỤ THẬT (đọc YAML bằng js-yaml, tính ngày, in kết quả). Ngưỡng 90 ngày/ quy tắc là LỰA CHỌN của đội mẫu, không phải quy định của Azure.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 
 const [dir = 'ban-giao', today = '2026-12-10'] = process.argv.slice(2);
-const here = new URL('.', import.meta.url).pathname;
+const here = fileURLToPath(new URL('.', import.meta.url));
 const root = path.resolve(here, dir);
 const load = (f) =&gt; yaml.load(readFileSync(path.join(root, f), 'utf8'));
 const days = (a, b) =&gt; Math.round((Date.parse(b) - Date.parse(a)) / 86400000);
@@ -4023,7 +4028,7 @@ Một thay đổi app setting làm /healthz trả 500; cảnh báo kêu; ngườ
 - [ ] Thêm kiểm tra trước khi đổi app setting production (người: ?, hạn: ?)
 - [ ] Cập nhật runbook nếu bước nào thừa/thiếu (người: ?, hạn: ?)</code></pre>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — diễn tập thẳng trên production mà không báo ai.</strong> Một buổi "diễn tập" không báo trước với khách thì với họ chính là sự cố thật. Diễn tập ở lab hoặc staging; nếu bắt buộc phải làm ở production thì có lịch, có người đồng ý, có người ngồi cạnh tay đặt sẵn lệnh hoàn tác, và có giờ dừng cứng.</p></div>
-<p>Trên tài khoản của bạn, cùng buổi diễn tập đó dùng ứng dụng thật ở <code>rg-labflow-lab</code> (dựng từ 12.1). Gây lỗi bằng cách <em>dừng</em> web app rồi bật lại; <code>probe.mjs</code> chạy ở một terminal khác để bấm giờ. Script dưới đây chỉ gom các lệnh <code>az</code> cho bạn; nó đã qua <code>shellcheck</code> thật (kết quả ngay sau):</p>
+<p>Trên tài khoản của bạn, cùng buổi diễn tập đó dùng ứng dụng thật ở <code>rg-labflow-lab</code> (dựng từ 12.1, mã LabFlow đã deploy ở 12.2). Nếu chưa deploy mã nào thì không có <code>/healthz</code> và đồng hồ không bao giờ in TỐT; khi đó hãy thăm dò <code>https://$HOST/</code> (trang mặc định của App Service). Gây lỗi bằng cách <em>dừng</em> web app rồi bật lại; <code>probe.mjs</code> chạy ở một terminal khác để bấm giờ. Script dưới đây chỉ gom các lệnh <code>az</code> cho bạn; nó đã qua <code>shellcheck</code> thật (kết quả ngay sau):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # LAB 12.3 trên tài khoản Azure của BẠN. Cần: rg-labflow-lab đã dựng ở bài 12.1, probe.mjs đã lưu cạnh tệp này, Node 22+.
 # Cách dùng: ./lab-van-hanh.sh &lt;tên-web-app&gt;
@@ -4190,10 +4195,11 @@ secrets:
 // CÔNG CỤ THẬT (đọc YAML bằng js-yaml, tính ngày, in kết quả). Ngưỡng 90 ngày/ quy tắc là LỰA CHỌN của đội mẫu, không phải quy định của Azure.
 import { readFileSync, existsSync } from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 
 const [dir = 'ban-giao', today = '2026-12-10'] = process.argv.slice(2);
-const here = new URL('.', import.meta.url).pathname;
+const here = fileURLToPath(new URL('.', import.meta.url));
 const root = path.resolve(here, dir);
 const load = (f) =&gt; yaml.load(readFileSync(path.join(root, f), 'utf8'));
 const days = (a, b) =&gt; Math.round((Date.parse(b) - Date.parse(a)) / 86400000);

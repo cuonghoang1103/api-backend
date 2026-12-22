@@ -282,7 +282,7 @@ credentials:
     }
   }
 }</code></pre>
-<p>(Neither Jenkinsfile is run in this lesson; <code>sshagent</code> needs the SSH Agent plugin; <code>ci/day-anh.sh</code> and <code>ci/deploy.sh</code> are illustrative names.) The program <code>03-doi-chieu-id.mjs</code> reads both files and compares. Run <code>npm install js-yaml</code> inside <code>b41</code>:</p>
+<p>(Neither Jenkinsfile is run in this lesson; <code>sshagent</code> needs the SSH Agent plugin; <code>ci/day-anh.sh</code> and <code>ci/deploy.sh</code> are illustrative names.) The program <code>03-doi-chieu-id.mjs</code> reads both files and compares. Run <code>npm install js-yaml@4</code> inside <code>b41</code>:</p>
 <pre><code class="language-javascript">// Compare the credential IDs the Jenkinsfiles call with the inventory. Regex over files, no Jenkins needed.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -677,7 +677,7 @@ credentials:
     }
   }
 }</code></pre>
-<p>(Hai tệp Jenkinsfile không chạy trong bài; <code>sshagent</code> cần plugin SSH Agent; các script <code>ci/day-anh.sh</code>, <code>ci/deploy.sh</code> là tên minh hoạ.) Chương trình <code>03-doi-chieu-id.mjs</code> đọc hai tệp rồi đối chiếu. Cần <code>npm install js-yaml</code> trong <code>b41</code>:</p>
+<p>(Hai tệp Jenkinsfile không chạy trong bài; <code>sshagent</code> cần plugin SSH Agent; các script <code>ci/day-anh.sh</code>, <code>ci/deploy.sh</code> là tên minh hoạ.) Chương trình <code>03-doi-chieu-id.mjs</code> đọc hai tệp rồi đối chiếu. Cần <code>npm install js-yaml@4</code> trong <code>b41</code>:</p>
 <pre><code class="language-javascript">// Đối chiếu ID credential mà các Jenkinsfile gọi với bản kiểm kê. Đọc tệp bằng regex, không cần Jenkins.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -1091,7 +1091,7 @@ shellcheck nhap-nhay.sh: mã thoát 1
 <div class="lz-layer"><span class="lz-k">/doi-web/prod</span><span class="lz-v">labflow-vps-key, labflow-env — seen only by jobs in prod</span></div>
 <div class="lz-layer"><span class="lz-k">/doi-mobile</span><span class="lz-v">mobile-sign-pass — the web team cannot see it, and vice versa</span></div>
 </div>
-<p>Follow the path: a job searches its own folder, then the parent, up to the root. <strong>It never looks down into child folders or sideways into sibling folders.</strong> <code>01-ai-thay-gi.mjs</code> ("who sees what") applies that rule to <code>kho.yaml</code> ("the store"; run <code>npm install js-yaml</code> in <code>b42</code>). In its output, <em>được, lấy từ</em> means "OK, taken from", <em>KHÔNG THẤY</em> "not visible", <em>SAI LOẠI</em> "wrong kind", <em>KHÔNG DÙNG ĐƯỢC</em> "cannot be used", <em>TRÙNG ID</em> "duplicate ID":</p>
+<p>Follow the path: a job searches its own folder, then the parent, up to the root. <strong>It never looks down into child folders or sideways into sibling folders.</strong> <code>01-ai-thay-gi.mjs</code> ("who sees what") applies that rule to <code>kho.yaml</code> ("the store"; run <code>npm install js-yaml@4</code> in <code>b42</code>). In its output, <em>được, lấy từ</em> means "OK, taken from", <em>KHÔNG THẤY</em> "not visible", <em>SAI LOẠI</em> "wrong kind", <em>KHÔNG DÙNG ĐƯỢC</em> "cannot be used", <em>TRÙNG ID</em> "duplicate ID":</p>
 <pre><code class="language-yaml"># Credential store layout of a made-up company. Names and kinds ONLY, no values.
 kho:
   - noi: /
@@ -1578,7 +1578,7 @@ shellcheck nhap-nhay.sh: mã thoát 1
 <div class="lz-layer"><span class="lz-k">/doi-web/prod</span><span class="lz-v">labflow-vps-key, labflow-env — chỉ job trong prod thấy</span></div>
 <div class="lz-layer"><span class="lz-k">/doi-mobile</span><span class="lz-v">mobile-sign-pass — đội web không thấy, và ngược lại</span></div>
 </div>
-<p>Nhìn theo đường đi: job đứng ở đâu thì tìm ở folder của nó, rồi folder cha, cho tới gốc. <strong>Không bao giờ nhìn xuống folder con hay sang folder anh em.</strong> Chương trình <code>01-ai-thay-gi.mjs</code> áp đúng quy tắc đó lên tệp <code>kho.yaml</code> (cần <code>npm install js-yaml</code> trong <code>b42</code>):</p>
+<p>Nhìn theo đường đi: job đứng ở đâu thì tìm ở folder của nó, rồi folder cha, cho tới gốc. <strong>Không bao giờ nhìn xuống folder con hay sang folder anh em.</strong> Chương trình <code>01-ai-thay-gi.mjs</code> áp đúng quy tắc đó lên tệp <code>kho.yaml</code> (cần <code>npm install js-yaml@4</code> trong <code>b42</code>):</p>
 <pre><code class="language-yaml"># Sơ đồ kho credential của một công ty giả. CHỈ có tên và loại, không có giá trị.
 kho:
   - noi: /
@@ -2014,7 +2014,7 @@ for (const kieu of ['doi-so', 'bien']) {
 <li><code>&#92;&#92;n</code> in Groovy makes the shell receive <code>&#92;n</code>: Groovy single-quoted strings still process escapes.</li>
 <li>The shell variable needs quotes (<code>"&#36;API_TOKEN"</code>). Those are <em>shell</em> double quotes inside <em>Groovy</em> single quotes. Two different layers.</li>
 </ul>
-<p>The Jenkinsfile is not run here (no Jenkins on the authoring machine), but the body of the <code>sh</code> step can be. <code>08-kiem.mjs</code> checks the scripts with <strong>shellcheck</strong> (a shell linter, install it from its official page), then runs that body with a fake token against a local server. Run it after creating all the files of this lesson (it also reads <code>quyen.yaml</code> and the two scripts from a later section; needs <code>npm install js-yaml</code> in <code>b43</code>):</p>
+<p>The Jenkinsfile is not run here (no Jenkins on the authoring machine), but the body of the <code>sh</code> step can be. <code>08-kiem.mjs</code> checks the scripts with <strong>shellcheck</strong> (a shell linter, install it from its official page), then runs that body with a fake token against a local server. Run it after creating all the files of this lesson (it also reads <code>quyen.yaml</code> and the two scripts from a later section; needs <code>npm install js-yaml@4</code> in <code>b43</code>):</p>
 <pre><code class="language-javascript">// REAL run: shellcheck on the lesson's scripts and on the sh body of Jenkinsfile.da-sua; re-read the YAML.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -2755,7 +2755,7 @@ for (const kieu of ['doi-so', 'bien']) {
 <li><code>&#92;&#92;n</code> trong Groovy cho shell nhận đúng <code>&#92;n</code>: chuỗi nháy đơn của Groovy vẫn xử lý ký tự thoát.</li>
 <li>Biến shell cần ngoặc kép (<code>"&#36;API_TOKEN"</code>). Đó là ngoặc kép <em>của shell</em>, nằm trong nháy đơn <em>của Groovy</em>. Hai tầng khác nhau.</li>
 </ul>
-<p>Đoạn Jenkinsfile không chạy trong bài (máy soạn không có Jenkins), nhưng thân bước <code>sh</code> thì chạy được. Tệp <code>08-kiem.mjs</code> soát các script bằng <strong>shellcheck</strong> (công cụ soát lỗi shell, cài theo trang chính thức), rồi chạy thân đó với token giả vào một máy chủ cục bộ. Chạy nó sau khi đã tạo đủ các tệp của bài (nó đọc cả <code>quyen.yaml</code> và hai script ở mục sau; cần <code>npm install js-yaml</code> trong <code>b43</code>):</p>
+<p>Đoạn Jenkinsfile không chạy trong bài (máy soạn không có Jenkins), nhưng thân bước <code>sh</code> thì chạy được. Tệp <code>08-kiem.mjs</code> soát các script bằng <strong>shellcheck</strong> (công cụ soát lỗi shell, cài theo trang chính thức), rồi chạy thân đó với token giả vào một máy chủ cục bộ. Chạy nó sau khi đã tạo đủ các tệp của bài (nó đọc cả <code>quyen.yaml</code> và hai script ở mục sau; cần <code>npm install js-yaml@4</code> trong <code>b43</code>):</p>
 <pre><code class="language-javascript">// Chạy THẬT: shellcheck trên các script của bài và trên thân bước sh của Jenkinsfile.da-sua; đọc lại YAML.
 import fs from 'node:fs';
 import yaml from 'js-yaml';

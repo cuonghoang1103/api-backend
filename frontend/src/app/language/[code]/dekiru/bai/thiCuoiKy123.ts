@@ -280,11 +280,11 @@ function khoiDoan(d: Doan, id: string, tieuDe?: string): Block[] {
 const FORM: Lesson = {
   id: 'b7-thi-thu-123-form',
   kind: 'review',
-  title: 'Thi nói cuối kỳ JPD123 — form đề của cô, cách chấm, mẹo giữ điểm, lỗi mất điểm',
+  title: 'Thi nói cuối kỳ JPD123 — form đề của môn, cách chấm, mẹo giữ điểm, lỗi mất điểm',
   goal: 'Biết chính xác đề thi nói JPD123 trông thế nào (Reading 45 · Q&A 45 · tác phong 10), giám thị chấm những gì, và có sẵn quy trình + câu nói từng bước để không mất điểm oan.',
   minutes: 30,
   blocks: [
-    RECAP('Đọc trước tiên — đề thi nói JPD123 (Nhật 2) theo hướng dẫn của cô', [
+    RECAP('Đọc trước tiên — đề thi nói JPD123 (Nhật 2) theo hướng dẫn của môn', [
       '**Thi cuối kỳ chiếm 50% điểm môn** (theo lời người học). Thi nói là vấn đáp 1–1 với giám thị, gồm **2 phần**.',
       '**Part 1 READING — 45 điểm**: bốc thăm mã đề đọc (**A-1, A-2…**), **chuẩn bị 20 giây**, rồi đọc to một đoạn **khoảng 150 chữ** (ngoài hiragana có **tối thiểu 5–7 chữ Hán** và **2–4 chữ katakana**).',
       '**Part 2 Q&A — 45 điểm**: trả lời **3 câu hỏi** của giám thị từ mã đề **B-1, B-2…**: **1 câu có tranh + 2 câu không tranh**. Mã A và mã B **có thể khác số** (vd. bốc A3 và B9).',
@@ -296,13 +296,13 @@ const FORM: Lesson = {
       ['Phần', 'Điểm', 'Bạn làm gì', 'Bài luyện trong mục này'],
       [
         ['Part 1 · READING', '**45**', 'Bốc mã A → 20 giây đọc thầm → đọc to cả đoạn (~150 chữ, 5–7 từ chữ Hán gạch chân, 2–4 từ katakana)', '`b7-thi-thu-123-reading` — 20 đoạn đúng khuôn'],
-        ['Part 2 · Q&A', '**45** (3 câu)', 'Câu ① nhìn tranh trả lời · câu ② ③ về bản thân bạn', '`b7-thi-thu-123-qa` — đủ 67 câu ngân hàng của cô + bổ sung'],
+        ['Part 2 · Q&A', '**45** (3 câu)', 'Câu ① nhìn tranh trả lời · câu ② ③ về bản thân bạn', '`b7-thi-thu-123-qa` — đủ 67 câu ngân hàng của môn + bổ sung'],
         ['Tác phong · trôi chảy · phát âm · chào hỏi', '**10**', 'Chào khi vào/ra, nói rõ, không im lặng lâu', 'Mục 3 bên dưới'],
         ['Tổng', '**100**', '', '10 đề thi thử `b7-thi-thu-123-de-1…10`'],
       ],
     ),
-    H('2. Tờ đề Speaking Demo của cô — nhìn ra khuôn'),
-    P('Đề **A-0** của cô là một đoạn **6 dòng** kể chuyến đi Việt Nam tháng 8 (đến Hà Nội, gặp bạn, đi nhà thờ nổi tiếng, ăn nhiều, không kịp đi TP.HCM, muốn đi lần nữa). Phân tích tờ đề — mọi đoạn luyện trong mục này làm **đúng khuôn này**:'),
+    H('2. Tờ đề Speaking Demo của môn — nhìn ra khuôn'),
+    P('Đề **A-0** của môn là một đoạn **6 dòng** kể chuyến đi Việt Nam tháng 8 (đến Hà Nội, gặp bạn, đi nhà thờ nổi tiếng, ăn nhiều, không kịp đi TP.HCM, muốn đi lần nữa). Phân tích tờ đề — mọi đoạn luyện trong mục này làm **đúng khuôn này**:'),
     TABLE(
       ['Trên tờ đề', 'Trong đề A-0', 'Ý nghĩa với bạn'],
       [
@@ -662,7 +662,7 @@ const READING: Lesson = {
   id: 'b7-thi-thu-123-reading',
   kind: 'review',
   title: 'Part 1 Reading — 20 đoạn luyện đọc đúng form đề JPD123 (chữ Hán của lớp in đậm, có máy chấm)',
-  goal: 'Đọc trôi chảy, đúng từng âm một đoạn ~150 chữ có 5–7 từ chữ Hán của lớp không furigana và 2–4 từ katakana — như đề A của cô — để lấy trọn 45 điểm Reading.',
+  goal: 'Đọc trôi chảy, đúng từng âm một đoạn ~150 chữ có 5–7 từ chữ Hán của lớp không furigana và 2–4 từ katakana — như đề A của môn — để lấy trọn 45 điểm Reading.',
   minutes: 120,
   blocks: [
     RECAP('Cách luyện mỗi đoạn (≈ 5 phút/đoạn)', [
@@ -673,7 +673,7 @@ const READING: Lesson = {
       'Đoạn 01–18 chỉ dùng từ + ngữ pháp **Bài 1–7**; đoạn 19 (Bài 8) và 20 (Bài 9) là **mở rộng**, có ghi rõ.',
     ]),
     TABLE(
-      ['Bài', 'Chữ Hán của lớp (danh sách chính thức của cô)'],
+      ['Bài', 'Chữ Hán của lớp (danh sách chính thức của môn)'],
       Object.entries(CHU_LOP).map(([n, c]) => [`Bài ${n}`, [...c].join(' ')]),
       'Chỉ những chữ này mới bị gạch chân (in đậm) trên tờ đề',
     ),
@@ -856,7 +856,7 @@ const NHOM_QA: Nhom[] = [
   },
   {
     ma: 'Bài 7 — tranh phố phường', ten: 'Ở đâu (N は N の［vị trí］に あります)', slug: '7a',
-    ghi: 'Tranh của cô vẽ một con phố (không đăng lại ảnh ở đây — xem tranh trong tài liệu "Luyện nói"). Sơ đồ chữ dưới đây ghi đúng vị trí trong tranh để bạn tập trả lời. **Hàng sau** (từ trái sang phải) và **hàng trước** (phía bên này đường).',
+    ghi: 'Tranh của môn vẽ một con phố (không đăng lại ảnh ở đây — xem tranh trong tài liệu "Luyện nói"). Sơ đồ chữ dưới đây ghi đúng vị trí trong tranh để bạn tập trả lời. **Hàng sau** (từ trái sang phải) và **hàng trước** (phía bên này đường).',
     tranh: [
       { t: 'canh', anh: ['national-park', 'department-store', 'bank', 'office-building', 'police-officer', 'camera'], caption: 'こうえん · デパート · ぎんこう · たなかビル · こうばん · 山川ビル（カメラや）' },
       TABLE(
@@ -866,7 +866,7 @@ const NHOM_QA: Nhom[] = [
           ['— đường —', '', '', '', '', '', '', ''],
           ['Hàng trước', 'コンビニ (24)', 'バスてい + バス', 'ゆうびんきょく 〒', 'ビル', 'スーパー', 'P', '2 người hỏi đường'],
         ],
-        'Sơ đồ tranh phố — vị trí theo tranh của cô',
+        'Sơ đồ tranh phố — vị trí theo tranh của môn',
       ),
     ],
     ds: [
@@ -881,7 +881,7 @@ const NHOM_QA: Nhom[] = [
   },
   {
     ma: 'Bài 7 — tranh mọi người', ten: 'Đang làm gì (V ています)', slug: '7b',
-    ghi: 'Tranh của cô: một bữa tiệc trong nhà (xem tranh ở tài liệu "Luyện nói"). Bảng dưới ghi mỗi người đang làm gì trong tranh.',
+    ghi: 'Tranh của môn: một bữa tiệc trong nhà (xem tranh ở tài liệu "Luyện nói"). Bảng dưới ghi mỗi người đang làm gì trong tranh.',
     tranh: [
       { t: 'canh', anh: ['woman-cook', 'man-standing', 'mobile-phone', 'speaking-head', 'beer-mug'], caption: 'パクさん · カルロスさん · メアリーさん · ワンさん · ナタポンさん' },
       TABLE(['Người', 'Trong tranh', 'Động từ thể て'], [
@@ -947,7 +947,7 @@ const NHOM_QA: Nhom[] = [
 const QA_BANK: Lesson = {
   id: 'b7-thi-thu-123-qa',
   kind: 'review',
-  title: 'Part 2 Q&A — ngân hàng câu hỏi Bài 4.1 → 7 của cô (67 câu) + bổ sung theo HD thi nói + mở rộng Bài 8–9',
+  title: 'Part 2 Q&A — ngân hàng câu hỏi Bài 4.1 → 7 của môn (67 câu) + bổ sung theo HD thi nói + mở rộng Bài 8–9',
   goal: 'Trả lời TRỌN CÂU, đúng trợ từ, có thêm một ý cho mọi câu hỏi giám thị có thể hỏi ở đề B — câu theo tranh (đường đi, vị trí, đang làm gì) và câu về bản thân.',
   minutes: 150,
   blocks: [
@@ -961,7 +961,7 @@ const QA_BANK: Lesson = {
     TABLE(
       ['Nhóm', 'Số câu', 'Nguồn'],
       [
-        ...NHOM_QA.map((n) => [n.ma, String(n.ds.length), /bổ sung/.test(n.ma) ? 'Dạng câu của "JPD123 HD thi nói"' : /mở rộng/.test(n.ma) ? 'Thêm — cùng dạng, Bài 8–9' : `Ngân hàng "Luyện nói" của cô (đủ mọi câu)${/4\.1|6\.2/.test(n.ma) ? ' + 1 câu của đề Demo B-0' : ''}`]),
+        ...NHOM_QA.map((n) => [n.ma, String(n.ds.length), /bổ sung/.test(n.ma) ? 'Dạng câu của "JPD123 HD thi nói"' : /mở rộng/.test(n.ma) ? 'Thêm — cùng dạng, Bài 8–9' : `Ngân hàng "Luyện nói" của môn (đủ mọi câu)${/4\.1|6\.2/.test(n.ma) ? ' + 1 câu của đề Demo B-0' : ''}`]),
         ['Tổng', String(NHOM_QA.reduce((a, n) => a + n.ds.length, 0)), ''],
       ],
     ),
@@ -1276,11 +1276,11 @@ function deViet(d: DeViet): Lesson {
     id: `b7-thi-thu-123-viet-${d.ma.toLowerCase()}`,
     kind: 'review',
     title: `Đề viết cuối kỳ JPD123 — Đề ${d.ma} (Bài 4–7: chữ Hán · từ vựng · ngữ pháp · đọc · dịch — ${tong} câu, 60 phút)`,
-    goal: `Làm trọn một đề viết theo khuôn đề ôn cuối kỳ của cô, bấm giờ 60 phút, tự chấm thang 10 và biết sai phần nào thì ôn ポイント nào.`,
+    goal: `Làm trọn một đề viết theo khuôn đề ôn cuối kỳ của môn, bấm giờ 60 phút, tự chấm thang 10 và biết sai phần nào thì ôn ポイント nào.`,
     minutes: 60,
     blocks: [
       RECAP(`Đề ${d.ma} — đọc trước khi làm`, [
-        '**Số câu / thời gian của đề viết cuối kỳ thật KHÔNG có trong tài liệu cô gửi** ⇒ đề này **theo khuôn đề luyện đã có**: phần III–VI giữ đúng số câu của đề ôn cuối kỳ cô phát (trợ từ 12 · từ để hỏi 11 · chọn đáp án 18 · chia từ 9), phần chữ Hán/từ vựng/đọc/dịch theo đề luyện `cuoi-ky-de-luyen`. Thời gian **60 phút** là thời gian luyện đề gợi ý.',
+        '**Số câu / thời gian của đề viết cuối kỳ thật KHÔNG có trong tài liệu của môn** ⇒ đề này **theo khuôn đề luyện đã có**: phần III–VI giữ đúng số câu của đề ôn cuối kỳ của môn (trợ từ 12 · từ để hỏi 11 · chọn đáp án 18 · chia từ 9), phần chữ Hán/từ vựng/đọc/dịch theo đề luyện `cuoi-ky-de-luyen`. Thời gian **60 phút** là thời gian luyện đề gợi ý.',
         '**Bấm giờ 60 phút**, làm từ I → VIII, không mở bài ôn. Phần I chữ Hán **không có furigana** như đề thật.',
         `Chấm: mỗi câu = 10 ÷ ${tong} điểm. Mục tiêu **≥ 9 điểm** = sai tối đa ${Math.floor(tong / 10)} câu.`,
       ]),

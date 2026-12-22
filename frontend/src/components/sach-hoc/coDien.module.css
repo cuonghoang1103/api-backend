@@ -32,7 +32,8 @@
 
 /* đầu trang: số buổi thành con số in lớn, không còn vòng tròn màu */
 .coDien.coDien [class*='_dayHead_'] { gap: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--lh-line); }
-.coDien.coDien [class*='_dayBadge_'] { width: auto; min-width: 58px; height: auto; border-radius: 0; background: none; color: var(--lh-accent); box-shadow: none; animation: none; align-items: flex-start; }
+/* ba lần .coDien: phải thắng `.root[data-khung] .dayBadge` dù tệp nào nạp sau */
+.coDien.coDien.coDien [class*='_dayBadge_'] { width: auto; min-width: 58px; height: auto; border-radius: 0; background: none; color: var(--lh-accent); box-shadow: none; animation: none; align-items: flex-start; }
 .coDien.coDien [class*='_dayWord_'] { font-size: 15px; font-weight: 500; }
 .coDien.coDien [class*='_dayNum_'] { margin-top: 3px; font-family: var(--cd-chu); font-size: 46px; font-weight: 500; }
 .coDien.coDien [class*='_dayHead_'][data-ke-hoach] > [class*='_dayBadge_'] { display: none; }

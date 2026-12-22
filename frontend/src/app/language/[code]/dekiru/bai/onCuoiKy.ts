@@ -72,13 +72,13 @@ const CAU_TRUC: Lesson = {
         'Cuối kỳ JPD123 có **hai mảng**: bài thi **viết trên máy** (nghe · chữ Hán · trợ từ · từ để hỏi · chọn đáp án · chia từ · đọc hiểu · dịch câu) và bài **thi nói vấn đáp** riêng.',
         'Phạm vi: **Bài 4–7** (nhưng Bài 1–3 là nền: trợ từ は・の・を・に, số, giờ, ます-form).',
         'Thi nói **100 điểm = Reading 45 + Q&A 45 + tác phong/độ trôi chảy/phát âm/chào hỏi 10**. Đề Reading và Q&A đều nằm trong dạng đã biết trước.',
-        'Phần ôn này có 8 bài: cấu trúc → ngữ pháp → chữ Hán → chia động từ → nghe → nói → đề luyện đủ phần → chữa đề của cô.',
+        'Phần ôn này có 8 bài: cấu trúc → ngữ pháp → chữ Hán → chia động từ → nghe → nói → đề luyện đủ phần → chữa đề của môn.',
       ],
     },
-    { t: 'h', text: '1. Đề viết gồm những phần nào? (theo bộ đề ôn của cô)' },
+    { t: 'h', text: '1. Đề viết gồm những phần nào? (theo bộ đề ôn của môn)' },
     {
       t: 'p',
-      text: 'Bảng dưới lấy **khuôn của bộ đề ôn cô phát** (file ôn ngữ pháp B4–7, file ôn chữ Hán B4–7, các slide nghe Slot 30). **Số câu** là số câu của đề ôn; đề thật có thể ít hơn hay nhiều hơn một chút, nhưng **dạng câu thì giữ nguyên**. Điểm chi tiết của từng phần trong bài thi viết **không có trong tài liệu cô gửi** — hỏi cô hoặc xem thông báo của khảo thí.',
+      text: 'Bảng dưới lấy **khuôn của bộ đề ôn của môn** (file ôn ngữ pháp B4–7, file ôn chữ Hán B4–7, các slide nghe Slot 30). **Số câu** là số câu của đề ôn; đề thật có thể ít hơn hay nhiều hơn một chút, nhưng **dạng câu thì giữ nguyên**. Điểm chi tiết của từng phần trong bài thi viết **không có trong tài liệu của môn** — hỏi cô hoặc xem thông báo của khảo thí.',
     },
     {
       t: 'table',
@@ -114,7 +114,7 @@ const CAU_TRUC: Lesson = {
     },
     {
       t: 'note',
-      title: 'Những điều chắc chắn theo hướng dẫn thi nói của cô (JPD123)',
+      title: 'Những điều chắc chắn theo hướng dẫn thi nói của môn (JPD123)',
       items: [
         'Mang **giấy tờ có ảnh** (CCCD / thẻ SV), vào theo thứ tự gọi tên. **Không được đổi đề**.',
         'Mỗi câu hỏi được hỏi **tối đa 3 lần**, mỗi lần hỏi bạn **không được nghĩ quá 10 giây**. Nghe chưa rõ → xin nhắc lại ngay (câu xin nhắc có ở bài 6).',
@@ -156,7 +156,7 @@ const CAU_TRUC: Lesson = {
         ['4', 'Chữ Hán 49 chữ (B4–7) — đọc theo từ; làm 36 câu', 'Bài 3'],
         ['5', 'Nghe: làm hết các đoạn, nghe lại chỗ sai; luyện đọc to 3 đoạn Reading', 'Bài 5 + Bài 6'],
         ['6', '**Làm thử đề cuối kỳ bấm giờ**, không xem đáp án giữa chừng', 'Bài 7'],
-        ['7', 'Chữa lại câu sai; xem bài chữa đề của cô; nói thử toàn bộ Q&A to thành tiếng', 'Bài 8 + Bài 6'],
+        ['7', 'Chữa lại câu sai; xem bài chữa đề của môn; nói thử toàn bộ Q&A to thành tiếng', 'Bài 8 + Bài 6'],
       ],
     },
     {
@@ -211,12 +211,12 @@ const NGU_PHAP: Lesson = {
   id: 'cuoi-ky-ngu-phap',
   kind: 'grammar',
   title: 'Ngữ pháp Bài 4–7 tổng hợp — mọi mẫu câu, công thức, ví dụ, lỗi hay mắc',
-  goal: 'Có trong tay MỘT trang tổng hợp toàn bộ ngữ pháp Bài 4–7 theo thứ tự bài ôn cuối kỳ của cô: công thức, ví dụ có romaji, cặp hỏi–đáp, bảng phân biệt các cặp dễ nhầm và lỗi người Việt hay mắc.',
+  goal: 'Có trong tay MỘT trang tổng hợp toàn bộ ngữ pháp Bài 4–7 theo thứ tự bài ôn cuối kỳ của môn: công thức, ví dụ có romaji, cặp hỏi–đáp, bảng phân biệt các cặp dễ nhầm và lỗi người Việt hay mắc.',
   minutes: 60,
   blocks: [
     {
       t: 'recap',
-      title: 'Bản đồ ngữ pháp B4–7 (bám file ôn ngữ pháp + Slot 30 của cô)',
+      title: 'Bản đồ ngữ pháp B4–7 (bám file ôn ngữ pháp + Slot 30 của môn)',
       items: [
         '**Bài 4** — N1 は N2 の N3 · から～まで～で～くらい · tính từ い/な (khẳng định, phủ định, bổ nghĩa danh từ) · とても/すこし/あまり · どう/どんな · そして/が · ね · N に N が あります.',
         '**Bài 5** — Vました/ませんでした · quá khứ tính từ & danh từ · と (cùng) · それから · どうして～から · が すき/きらい/ほしい · V-たい · ～に行きます (mục đích) · どこかへ.',
@@ -760,7 +760,7 @@ const NGU_PHAP: Lesson = {
 const CHU_HAN: Lesson = {
   id: 'cuoi-ky-chu-han',
   kind: 'kanji',
-  title: 'Chữ Hán Bài 4–7 — 42 chữ theo file ôn của cô: cách đọc, nghĩa, từ đi chung, chữ nhiễu hay nhầm',
+  title: 'Chữ Hán Bài 4–7 — 42 chữ theo file ôn của môn: cách đọc, nghĩa, từ đi chung, chữ nhiễu hay nhầm',
   goal: 'Đọc đúng và nhận mặt đủ 42 chữ Hán Bài 4–7 theo từ (như đề thi), phân biệt được các chữ na ná dùng làm đáp án nhiễu.',
   minutes: 60,
   blocks: [
@@ -768,7 +768,7 @@ const CHU_HAN: Lesson = {
       t: 'recap',
       title: 'Phần chữ Hán của đề cuối kỳ',
       items: [
-        'Đề ôn của cô có **36 câu**: 18 câu **nhìn chữ Hán → chọn cách đọc** và 18 câu **nghe cách đọc → chọn đúng chữ Hán** (đáp án nhiễu là chữ na ná).',
+        'Đề ôn của môn có **36 câu**: 18 câu **nhìn chữ Hán → chọn cách đọc** và 18 câu **nghe cách đọc → chọn đúng chữ Hán** (đáp án nhiễu là chữ na ná).',
         'Cô chia chữ thành **4 lần**: Bài 4 (9 chữ) · Bài 5 (12 chữ) · lần 6 (14 chữ: 今来帰会社聞読書話 + 寺言貝田力門) · lần 7 (7 chữ: 肉料理野半大小). Tổng **42 chữ**.',
         'Học chữ **THEO TỪ** (学生 = がくせい), không học âm rời từng chữ. Trong từ ghép Hán–Hán thường đọc **On** (カタカナ); chữ + kana đuôi (食べます) đọc **Kun**.',
         'Cách làm bài đáp án nhiễu: nhìn **bộ** và **nét khác nhau nhỏ** (聞 có 耳, 間 có 日, 問 có 口).',
@@ -776,10 +776,10 @@ const CHU_HAN: Lesson = {
     },
     {
       t: 'note',
-      title: 'Ghi chú về cách chia chữ của cô',
+      title: 'Ghi chú về cách chia chữ của môn',
       items: [
         'Trong khoá học này, 寺・言・貝・田・力・門 đặt ở **Bài 7**, còn file ôn cô gộp ở **lần 6**. Không ảnh hưởng gì khi thi — chỉ cần học đủ 42 chữ.',
-        'Từ **半日**: slide của cô ghi cả はんじつ lẫn はんにち; từ điển thông dụng dùng **はんにち**. Nếu đề chỉ có một đáp án hợp lý, chọn はんにち.',
+        'Từ **半日**: slide của môn ghi cả はんじつ lẫn はんにち; từ điển thông dụng dùng **はんにち**. Nếu đề chỉ có một đáp án hợp lý, chọn はんにち.',
       ],
     },
 
@@ -1021,7 +1021,7 @@ const CHIA_DONG_TU: Lesson = {
   id: 'cuoi-ky-chia-dong-tu',
   kind: 'grammar',
   title: 'Chia động từ — thể ます, thể て (và các dạng ませんか・ましょう・たい・かた) — bảng, luyện, đáp án',
-  goal: 'Nhận ra nhóm 1 / 2 / 3, chia đúng thể ます và đặc biệt thể て cho 49 động từ trong bài tập của cô, rồi dùng được trong てください・ています・ましょうか.',
+  goal: 'Nhận ra nhóm 1 / 2 / 3, chia đúng thể ます và đặc biệt thể て cho 49 động từ trong bài tập của môn, rồi dùng được trong てください・ています・ましょうか.',
   minutes: 50,
   blocks: [
     {
@@ -1108,7 +1108,7 @@ const CHIA_DONG_TU: Lesson = {
       ],
     },
 
-    { t: 'h', text: '4. Bảng đáp án đủ 49 động từ (khuôn bài tập “chia thể て Bài 7” của cô)' },
+    { t: 'h', text: '4. Bảng đáp án đủ 49 động từ (khuôn bài tập “chia thể て Bài 7” của môn)' },
     { t: 'p', text: 'Cột cuối là nghĩa. Che cột て lại, tự chia, rồi mở ra so — rồi làm các bài luyện bên dưới.' },
     {
       t: 'table',
@@ -1833,7 +1833,7 @@ const NGHE: Lesson = {
       t: 'recap',
       title: 'Luyện nghe thế nào cho hiệu quả',
       items: [
-        '**Slot 30 “Ôn nghe Bài 4–7”** của cô theo dạng **やってみよう** (nghe hội thoại ngắn, điền chỗ trống, nghe lấy thông tin) và **もう一度聞こう** (hội thoại dài). Bài này có **43 đoạn kịch bản mới** theo đúng dạng đó: Bài 4 (10 đoạn) · Bài 5 (9) · Bài 6 (11) · Bài 7 (13).',
+        '**Slot 30 “Ôn nghe Bài 4–7”** của môn theo dạng **やってみよう** (nghe hội thoại ngắn, điền chỗ trống, nghe lấy thông tin) và **もう一度聞こう** (hội thoại dài). Bài này có **43 đoạn kịch bản mới** theo đúng dạng đó: Bài 4 (10 đoạn) · Bài 5 (9) · Bài 6 (11) · Bài 7 (13).',
         'Cách làm: **nghe lần 1** chỉ ghi lại số, giờ, địa điểm, tên; **nghe lần 2** trả lời câu hỏi; chỉ **mở lời thoại** ra khi đã làm xong để đối chiếu.',
         'Bẫy thường gặp: **người nói đổi ý** (lấy thông tin CUỐI); **số và giờ** (九時間 = くじかん, 四十分 = よんじゅっぷん, 六枚, 三枚); **ちょっと……** = từ chối; **まだです** = chưa; **もうありません** = hết.',
         'Giọng đọc là giọng máy tổng hợp tiếng Nhật; các đoạn do giọng nữ / nam xen kẽ để quen cả hai.',
@@ -1869,8 +1869,8 @@ const QA = (q: string, qro: string, qvi: string, a: string, aro: string, avi: st
 const THI_NOI: Lesson = {
   id: 'cuoi-ky-noi',
   kind: 'speaking',
-  title: 'Thi nói JPD123 — hướng dẫn thi, Speaking Demo của cô, mẫu trả lời đủ dạng, mô tả tranh, đọc to, mẹo khi quên từ',
-  goal: 'Nắm quy trình thi nói (Reading 45 + Q&A 45 + tác phong 10), có sẵn mẫu trả lời cho MỌI dạng câu hỏi Bài 4–7 trong hướng dẫn của cô, biết mô tả tranh, đọc to đúng và xử lý khi nghe không rõ hoặc quên từ.',
+  title: 'Thi nói JPD123 — hướng dẫn thi, Speaking Demo của môn, mẫu trả lời đủ dạng, mô tả tranh, đọc to, mẹo khi quên từ',
+  goal: 'Nắm quy trình thi nói (Reading 45 + Q&A 45 + tác phong 10), có sẵn mẫu trả lời cho MỌI dạng câu hỏi Bài 4–7 trong hướng dẫn của môn, biết mô tả tranh, đọc to đúng và xử lý khi nghe không rõ hoặc quên từ.',
   minutes: 90,
   blocks: [
     {
@@ -1922,14 +1922,14 @@ const THI_NOI: Lesson = {
       ],
     },
 
-    { t: 'h', text: '3. Speaking Demo của cô (Đề A-0 · B-0) — phân tích và mẫu trả lời' },
+    { t: 'h', text: '3. Speaking Demo của môn (Đề A-0 · B-0) — phân tích và mẫu trả lời' },
     {
       t: 'p',
       text: 'Cô phát một đề demo: **Part 1 Reading** — đọc đoạn văn kể về chuyến đi Việt Nam vào tháng 8 (đã đi Hà Nội, gặp bạn, đi một nhà thờ nổi tiếng rất đẹp, ăn nhiều món ngon, không đi TP.HCM vì không có thời gian, muốn đi lần nữa). **Part 2 Q&A (B-0)** có 3 câu như dưới. Điểm cần luyện trong đoạn Reading: **quá khứ ～ました／ませんでした**, **～に{会|あ}いました** (に), **それから**, **～たいです**, **～から** (lý do).',
     },
     {
       t: 'dialogue',
-      title: 'Q&A B-0 của cô — mẫu trả lời',
+      title: 'Q&A B-0 của môn — mẫu trả lời',
       lines: [
         ...QA('ハノイからホーチミンまでどのくらいですか。', 'Hanoi kara Hoochimin made dono kurai desu ka.', 'Từ Hà Nội đến TP.HCM mất bao lâu?', '{飛行機|ひこうき}で{二時間|にじかん}くらいです。', 'Hikouki de nijikan kurai desu.', 'Đi máy bay khoảng 2 tiếng.'),
         ...QA('{今|いま}、{何|なに}がほしいですか。', 'Ima, nani ga hoshii desu ka.', 'Bây giờ bạn muốn có gì?', '{新|あたら}しいパソコンがほしいです。', 'Atarashii pasokon ga hoshii desu.', 'Tôi muốn có một cái máy tính mới.'),
@@ -1946,8 +1946,8 @@ const THI_NOI: Lesson = {
       ],
     },
 
-    { t: 'h', text: '4. Câu hỏi KHÔNG tranh — mẫu trả lời đủ mọi dạng trong hướng dẫn của cô' },
-    { t: 'p', text: 'Hướng dẫn của cô liệt kê **dạng câu hỏi** cho từng bài. Dưới đây là **mẫu trả lời cho từng dạng** (thay nội dung bằng thông tin thật của bạn nhưng **giữ khung câu**). Học thuộc khung rồi hoán đổi từ.' },
+    { t: 'h', text: '4. Câu hỏi KHÔNG tranh — mẫu trả lời đủ mọi dạng trong hướng dẫn của môn' },
+    { t: 'p', text: 'Hướng dẫn của môn liệt kê **dạng câu hỏi** cho từng bài. Dưới đây là **mẫu trả lời cho từng dạng** (thay nội dung bằng thông tin thật của bạn nhưng **giữ khung câu**). Học thuộc khung rồi hoán đổi từ.' },
     { t: 'h', text: 'Bài 4 (9 dạng)' },
     {
       t: 'dialogue',
@@ -2272,7 +2272,7 @@ const DE_LUYEN: Lesson = {
   id: 'cuoi-ky-de-luyen',
   kind: 'review',
   title: 'Đề luyện cuối kỳ JPD123 (Bài 4–7) — làm thử như Final test: 8 phần, 100+ câu, có giải thích',
-  goal: 'Làm thử một đề đủ các phần như đề ôn của cô (trợ từ, từ để hỏi, chọn đáp án, chia từ, đọc hiểu, dịch, chữ Hán), bấm giờ, tự chấm và biết mình yếu ở đâu.',
+  goal: 'Làm thử một đề đủ các phần như đề ôn của môn (trợ từ, từ để hỏi, chọn đáp án, chia từ, đọc hiểu, dịch, chữ Hán), bấm giờ, tự chấm và biết mình yếu ở đâu.',
   minutes: 75,
   blocks: [
     {
@@ -2282,7 +2282,7 @@ const DE_LUYEN: Lesson = {
         '**Bấm giờ 60 phút** cho cả đề (nghe làm riêng ở bài 5). **Không mở bài ôn** khi đang làm.',
         'Làm theo thứ tự **I → VIII**. Cuối mỗi phần, bấm nộp để xem đáp án và giải thích. Ghi lại **số câu sai theo phần**.',
         'Tự chấm: ≥ 85% = sẵn sàng · 70–85% = ôn lại phần sai · < 70% = đọc lại bài ngữ pháp + chữ Hán rồi làm lại sau 1 ngày.',
-        'Câu hỏi **tự soạn mới**, cùng dạng với đề ôn cô phát, chỉ dùng từ và ngữ pháp Bài 1–7.',
+        'Câu hỏi **tự soạn mới**, cùng dạng với đề ôn của môn, chỉ dùng từ và ngữ pháp Bài 1–7.',
       ],
     },
     {
@@ -2475,7 +2475,7 @@ const DE_LUYEN: Lesson = {
       items: [
         'Tính điểm từng phần; phần nào dưới 70% thì quay về bài tương ứng (trợ từ/từ để hỏi → bài 2; chia từ → bài 4; chữ Hán → bài 3).',
         '**Phần nghe** làm riêng ở bài 5 (43 đoạn). **Thi nói** luyện ở bài 6.',
-        'Chữa chi tiết các câu trong slide của cô (Slot 20 Test 2 + Slot 30 Ôn tập) ở **bài 8**.',
+        'Chữa chi tiết các câu trong slide của môn (Slot 20 Test 2 + Slot 30 Ôn tập) ở **bài 8**.',
       ],
     },
   ],
@@ -2486,8 +2486,8 @@ const DE_LUYEN: Lesson = {
 const CHUA_SLOT: Lesson = {
   id: 'cuoi-ky-chua-slot',
   kind: 'review',
-  title: 'Chữa chi tiết Slot 20 (Test 2) và Slot 30 (Ôn tập) của cô — trợ từ, từ để hỏi, chữ Hán, nghe',
-  goal: 'Làm lại và hiểu từng câu trong bộ slide ôn tập của cô (文法復習 4 bộ, 漢字 4 lần + từ ghép, 聴解 Bài 4–7), biết vì sao mỗi đáp án đúng và đính chính chỗ slide viết dễ hiểu nhầm.',
+  title: 'Chữa chi tiết Slot 20 (Test 2) và Slot 30 (Ôn tập) của môn — trợ từ, từ để hỏi, chữ Hán, nghe',
+  goal: 'Làm lại và hiểu từng câu trong bộ slide ôn tập của môn (文法復習 4 bộ, 漢字 4 lần + từ ghép, 聴解 Bài 4–7), biết vì sao mỗi đáp án đúng và đính chính chỗ slide viết dễ hiểu nhầm.',
   minutes: 60,
   blocks: [
     {
@@ -2593,7 +2593,7 @@ const CHUA_SLOT: Lesson = {
       ],
     },
 
-    { t: 'h', text: 'B. 漢字 — các lần ôn và từ ghép của cô' },
+    { t: 'h', text: 'B. 漢字 — các lần ôn và từ ghép của môn' },
     {
       t: 'p',
       text: 'Slide có 4 lần chữ (Bài 4 · 5 · 6 · 7) rồi **bảng từ ghép**: một cột **cách đọc** hiragana, một cột **chữ Hán**, và học viên **nối** cho đúng. Bảng dưới là **toàn bộ từ trong slide**, xếp theo lần, kèm nghĩa. Che cột Hán lại, tự viết ra; rồi làm bài gõ chữ Hán cuối mục.',
@@ -2656,7 +2656,7 @@ const CHUA_SLOT: Lesson = {
     },
     {
       t: 'note',
-      title: 'Ghi chú về bảng từ của cô',
+      title: 'Ghi chú về bảng từ của môn',
       items: [
         '**半日**: slide ghi cả はんじつ / はんにち. Dùng **はんにち**.',
         '**聞き物・書き物・読み物** trong slide: ききもの, かきもの, よみもの. Trong tiếng Nhật thông dụng chỉ **読み物 (よみもの)** hay gặp; 聞き物・書き物 hiếm. Nếu đề ra, đọc theo kun như slide.',
@@ -2666,7 +2666,7 @@ const CHUA_SLOT: Lesson = {
     {
       t: 'quiz',
       id: 'ck-c8-han-go',
-      title: 'Gõ chữ Hán từ cách đọc (30 từ trong slide của cô)',
+      title: 'Gõ chữ Hán từ cách đọc (30 từ trong slide của môn)',
       kind: 'fill',
       items: [
         { q: 'いっしゅうかん', answers: ['一週間', 'いっしゅうかん'], hint: 'một tuần lễ' },
@@ -2719,7 +2719,7 @@ const CHUA_SLOT: Lesson = {
     { t: 'h', text: 'D. 聴解 — nghe Bài 4–7 trong Slot 30' },
     {
       t: 'p',
-      text: 'Slide nghe của cô có **một kịch bản hội thoại với chỗ trống** cho từng やってみよう của Bài 4 và Bài 5 (điền theo băng CD). Với Bài 6 và Bài 7, slide **chỉ ghi mã file băng** (B06, B10, B15, B20, B26, B31) và **không có chữ** — nên không chữa được từng câu; hãy luyện bằng 43 đoạn mới ở bài 5. File CD gốc có bản quyền nên **không đăng lên web**.',
+      text: 'Slide nghe của môn có **một kịch bản hội thoại với chỗ trống** cho từng やってみよう của Bài 4 và Bài 5 (điền theo băng CD). Với Bài 6 và Bài 7, slide **chỉ ghi mã file băng** (B06, B10, B15, B20, B26, B31) và **không có chữ** — nên không chữa được từng câu; hãy luyện bằng 43 đoạn mới ở bài 5. File CD gốc có bản quyền nên **không đăng lên web**.',
     },
     {
       t: 'table',
@@ -2738,7 +2738,7 @@ const CHUA_SLOT: Lesson = {
     },
     {
       t: 'note',
-      title: 'Cách làm dạng “nghe điền” của cô',
+      title: 'Cách làm dạng “nghe điền” của môn',
       items: [
         'Trước khi nghe: đọc các chỗ trống, đoán **loại từ** cần điền (danh từ / tính từ / số + giờ).',
         'Nghe lần 1: ghi nhanh bằng **kana**, bỏ qua trợ từ. Nghe lần 2: điền trợ từ và **な／じゃありません／くないです**.',

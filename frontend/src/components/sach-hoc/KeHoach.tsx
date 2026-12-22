@@ -8,7 +8,7 @@ import { useEffect, useRef, useState } from 'react';
 import { CalendarPlus } from 'lucide-react';
 import { isReady } from './course';
 import { dayDone, type Common } from './TongQuan';
-import { buildIcs, fmtDate, schedule, todayIso, WEEKDAYS, type Plan } from './useTienDo';
+import { buildIcs, fmtDate, khoiLuong, lichGoiY, schedule, tinhVe, todayIso, WEEKDAYS, type Plan } from './lichHoc';
 import s from './course.module.css';
 
 /* ─────────────────────────── Kế hoạch & tiến độ ─────────────────────────── */
@@ -20,7 +20,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
 }) {
   const DAYS = course.days;
   const INTRO = course.intro;
-  const [draft, setDraft] = useState<Plan>(plan ?? { start: todayIso(), days: [1, 2, 3, 4, 5], time: '20:00' });
+  const [draft, setDraft] = useState<Plan>(plan ?? lichGoiY(course, todayIso()));
   const [editing, setEditing] = useState(!plan);
   // Kế hoạch về SAU lần vẽ đầu (localStorage đọc trong effect, server còn
   // chậm hơn) — lúc đó mới biết người dùng đã có lịch, nên đóng form lại.
@@ -47,6 +47,13 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
   const current = DAYS.find((d) => !dayDone(d, done)) ?? DAYS[DAYS.length - 1];
   const due = plan ? dates[current.n - 1] : null;
   const late = due ? due < today : false;
+
+  /** Cùng cách tính với phong cách kia (lichHoc.ts). */
+  const { conLai, gioMoiBai } = khoiLuong(course, done);
+  const uoc = tinhVe(draft.days, draft.start, today, conLai);
+  const [nam, thang] = uoc ? uoc.den.split('-').map(Number) : [0, 0];
+  const dv = course.unit.toLowerCase();
+  const soVn = (n: number) => String(n).replace('.', ',');
 
   const downloadIcs = () => {
     if (!plan) return;
@@ -146,7 +153,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
               {plan && <button type="button" className={s.btnGhost} onClick={() => setEditing(false)}>Huỷ</button>}
             </div>
             <p className={s.quizSub}>
-              Gợi ý: 5 buổi/tuần là xong {course.days.length} buổi trong khoảng {Math.ceil(course.days.length / 5)} tuần. Mỗi buổi 60–90 phút. Học đều quan trọng hơn học nhiều.
+              {uoc ? `Còn ${conLai} ${dv}. Học ${uoc.moiTuan} ${dv} mỗi tuần thì còn khoảng ${uoc.tuan} tuần, tầm tháng ${thang}/${nam}. Một ${dv} trung bình khoảng ${soVn(gioMoiBai)} giờ nếu học hết mọi mục, tức khoảng ${soVn(gioMoiBai * uoc.moiTuan)} giờ mỗi tuần.` : 'Chọn ít nhất một ngày để thấy thời gian cần học.'} Học đều quan trọng hơn học nhiều.
             </p>
           </div>
         ) : plan ? (
@@ -161,7 +168,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
               <button type="button" className={s.btnGhost} onClick={() => { setDraft(plan); setEditing(true); }}>Sửa lịch</button>
             </div>
             <p className={s.quizSub} style={{ marginBottom: 12 }}>
-              Nút trên tải một file lịch: mở nó trên Mac hoặc iPad là 15 buổi vào app Lịch, mỗi buổi nhắc trước 10 phút, kể cả khi không mở web.
+              Nút trên tải một file lịch: mở nó trên Mac hoặc iPad là {dates.length} buổi vào app Lịch, mỗi buổi nhắc trước 10 phút, kể cả khi không mở web.
             </p>
             <div className={s.tableWrap} style={{ margin: 0 }}>
               <table className={s.table}>

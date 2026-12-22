@@ -72,6 +72,9 @@
   display: flex; align-items: center; gap: 16px; height: 56px; padding: 0 clamp(12px, 3vw, 40px);
   border-bottom: 1px solid var(--c-line-2); background: var(--c-bg);
 }
+.doiNn { display: inline-flex; flex: none; align-items: center; min-height: 44px; padding: 0 12px; border: 1px solid var(--c-line); border-radius: 4px; font-size: 14px; font-weight: 600; color: var(--c-ink); }
+.doiNn:hover { background: var(--c-bg-2); }
+@media (max-width: 640px) { .menu .logo > span:last-child { display: none; } }
 .logo { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 15px; color: var(--c-ink); white-space: nowrap; }
 .logoO {
   width: 28px; height: 28px; border-radius: 7px; display: grid; place-items: center; font-size: 12px; font-weight: 800;

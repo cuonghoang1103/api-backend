@@ -8,6 +8,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
+import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import cs from '@/components/sach-hoc/course.module.css';
 import { KHOA_TAI_LIEU, NHOM_TAI_LIEU, khoaCua, layTaiLieu, urlTaiLieu, useAnhDuong, useQuyenSachRieng, type DanhMucTaiLieu, type KhoaTaiLieu, type TaiLieuGoc } from './useSachRieng';
 
@@ -105,7 +106,8 @@ export default function TaiLieuRieng() {
 
   return (
     <div className={`${cs.root} ${cs.ja}`} style={{ maxWidth: 980, margin: '0 auto', padding: '16px 16px 80px' }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+      <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+        <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
         {doc
           ? <button type="button" className={cs.iconBtn} onClick={() => setDocId(null)} aria-label="Về danh sách"><ArrowLeft size={18} /></button>
           : <Link href="/language/ja/dekiru/sach-goc" className={cs.iconBtn} aria-label="Về sách gốc"><ArrowLeft size={18} /></Link>}

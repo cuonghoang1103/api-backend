@@ -992,7 +992,7 @@ Success! The configuration is valid.
 
 $ terraform fmt -check -recursive -diff   (thư mục real/ — cấu hình Cloudflare + Hetzner thật)
 (exit 0)</div></div>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine makes no network calls and has no Cloudflare or Hetzner account; <code>fmt</code> proves syntax only, not that attribute names match the provider version) — on your machine you should see:</strong> in your <code>real/live/prod/10-network</code> folder, <code>terraform init</code> downloads two providers (<code>cloudflare</code> 5.30.0 and <code>hcloud</code> 1.71.0, pinned in <code>versions.tf</code>); <code>terraform validate</code> reports <code>Success!</code>; <code>terraform plan</code> with a narrow-scope token and your <strong>test zone</strong> lists the resources it will create without a permission error. If <code>validate</code> complains about an attribute name, open the provider page on the registry for exactly that version and fix it accordingly. <strong>Done when:</strong> the first plan's <em>to add</em> count equals the number you counted in the code, and no line says <code>destroy</code>.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine makes no network calls and has no Cloudflare or Hetzner account; <code>fmt</code> proves syntax only, not that attribute names match the provider version) — on your machine you should see:</strong> <strong>Cost warning:</strong> <code>plan</code> is free, but applying layer 10 creates a Hetzner server billed by the hour even while powered off, until you <em>delete</em> it; R2 requires a subscription (with a checkout step) even though it has a free allowance. When you finish, unlock <code>protect_server</code>, run <code>terraform destroy</code> in layer 10, and check the console for leftover servers or IP addresses. in your <code>real/live/prod/10-network</code> folder, <code>terraform init</code> downloads two providers (<code>cloudflare</code> 5.30.0 and <code>hcloud</code> 1.71.0, pinned in <code>versions.tf</code>); <code>terraform validate</code> reports <code>Success!</code>; <code>terraform plan</code> with a narrow-scope token and your <strong>test zone</strong> lists the resources it will create without a permission error. If <code>validate</code> complains about an attribute name, open the provider page on the registry for exactly that version and fix it accordingly. <strong>Done when:</strong> the first plan's <em>to add</em> count equals the number you counted in the code, and no line says <code>destroy</code>.</p></div>
 
 <h3>Import the real zone (a test zone) before the first apply</h3>
 <p>If your test zone already holds records and hand-made rules (exactly the "taking over someone else's infrastructure" situation, milestone 6), applying straight away is the fastest way to cause trouble. The procedure from lesson 6.1, applied to this project:</p>
@@ -1091,7 +1091,7 @@ biến chung: uploads_bucket, backups_bucket</div></div>
 <h3>The attacker's corner: a leaked origin, leaked keys, and one command that reached too far</h3>
 <ul>
 <li><strong>Going around the WAF through the origin address.</strong> A WAF only filters what passes through Cloudflare. Someone who finds the origin IP (from a DNS-only record, from a <code>.tfstate</code> or tfvars file pushed to a public repo by mistake, from old DNS history) calls the machine directly and skips every rule you wrote. Defence: a firewall accepting 80/443 only from Cloudflare's ranges (the real version above), the <code>check</code> guard above, a private infrastructure repo, and changing the machine's address if you suspect it leaked (one machine replacement, run 2).</li>
-<li><strong>A token as big as the whole account.</strong> A Cloudflare token that can edit everything, sitting in the CI environment variables, is a master key. In 2025, <code>tj-actions/changed-files</code> was modified to leak secrets in CI logs (<a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>). Defence: one narrow-scope token per layer (table above), and run apply with OIDC instead of long-lived keys (lesson 11.2).</li>
+<li><strong>A token as big as the whole account.</strong> A Cloudflare token that can edit everything, sitting in the CI environment variables, is a master key. In 2025, <code>tj-actions/changed-files</code> was modified to leak secrets in CI logs (<a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>). Defence: one narrow-scope token per layer (table above), and tokens that expire and open only behind the approval gate (lesson 11.2; OIDC replaces long-lived keys on AWS/GCP/Azure, but not Cloudflare tokens yet).</li>
 <li><strong>A command with a longer reach than you think.</strong> In February 2017 the AWS S3 us-east-1 outage began with an operational command in which one parameter was typed wrongly, and the command removed more servers than intended (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">AWS's write-up</a>). One book for all infrastructure means one <code>destroy</code> command with a reach of "everything". Split into layers, give each layer its own token and its own reviewer to limit that reach (lesson 5.4).</li>
 <li><strong>Test data landing in the real bucket.</strong> On 10 October 2026, running tests on a personal machine with a real R2 key left junk in the production bucket, and 98 files had to be cleaned by hand (cuongthai.com's own operations log). In this repo: the variable <code>env</code> goes into the <em>bucket name</em>, dev uses a different token from prod, and the dev token has no rights on the prod bucket. A mistake is refused at the permission layer, not discovered at clean-up time.</li>
 </ul>
@@ -1140,7 +1140,7 @@ biến chung: uploads_bucket, backups_bucket</div></div>
 <p><strong>3. (1–2 years) "Two engineers apply at the same time: what happens? And is <code>prevent_destroy</code> enough to protect a data bucket?"</strong></p>
 <p>Model answer: "A remote backend with a lock: the second run is refused until the first finishes. <code>prevent_destroy</code> is not enough: it only blocks a plan that contains destroy and disappears with the code block; it does not block a delete through the dashboard/API and does not replace backups. I add a provider-side lock, least-privilege tokens, a separate reviewer for the data layer, and a backup whose restore has been rehearsed." Follow-up: <em>"How do you prove the backup is usable?"</em> A timed restore drill (lesson 12.4). Common mistake: answering "with <code>prevent_destroy</code> it is safe".</p>
 <p><strong>4. (3+ years) "Design permissions and blast radius for three environments, dev, staging and prod, on one Cloudflare account and one VPS provider."</strong></p>
-<p>Model answer: "One state with its own lock per environment and per layer; Cloudflare tokens scoped by zone and permission group, never account-wide tokens; apply from CI with OIDC and an approval-gated environment for prod; internal modules with versions, and prod pins the version that passed staging. The prod data layer has its own reviewer and provider-side protection. Scheduled drift checks; runbooks for broken state and stuck locks." Follow-up: <em>"Is a single shared account acceptable?"</em> Yes if tokens are scoped and buckets are separated by name; for stronger isolation (compliance, billing) use separate accounts. Common mistake: using workspaces for prod/dev on one bucket and one token (lesson 5.3).</p>
+<p>Model answer: "One state with its own lock per environment and per layer; Cloudflare tokens scoped by zone and permission group, never account-wide tokens; apply from CI with an approval-gated environment for prod that holds the narrow, expiring tokens (Cloudflare cannot exchange OIDC for a token yet; use OIDC where the cloud supports it); internal modules with versions, and prod pins the version that passed staging. The prod data layer has its own reviewer and provider-side protection. Scheduled drift checks; runbooks for broken state and stuck locks." Follow-up: <em>"Is a single shared account acceptable?"</em> Yes if tokens are scoped and buckets are separated by name; for stronger isolation (compliance, billing) use separate accounts. Common mistake: using workspaces for prod/dev on one bucket and one token (lesson 5.3).</p>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
@@ -2172,7 +2172,7 @@ Success! The configuration is valid.
 
 $ terraform fmt -check -recursive -diff   (thư mục real/ — cấu hình Cloudflare + Hetzner thật)
 (exit 0)</div></div>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không gọi mạng, không có tài khoản Cloudflare hay Hetzner; <code>fmt</code> chỉ chứng minh cú pháp, không chứng minh tên thuộc tính khớp phiên bản provider) — trên máy bạn, cần thấy:</strong> trong thư mục <code>real/live/prod/10-network</code> của bạn, <code>terraform init</code> tải hai provider (<code>cloudflare</code> 5.30.0 và <code>hcloud</code> 1.71.0, ghim trong <code>versions.tf</code>); <code>terraform validate</code> báo <code>Success!</code>; <code>terraform plan</code> với token phạm vi hẹp và <strong>zone thử</strong> của bạn liệt kê tài nguyên sẽ tạo mà không báo lỗi quyền. Nếu <code>validate</code> than về một tên thuộc tính, mở trang provider trên registry đúng phiên bản và sửa theo đó. <strong>Đạt khi:</strong> plan đầu tiên ghi số tài nguyên <em>to add</em> đúng bằng số bạn đếm được trong code, và không có dòng nào nói <code>destroy</code>.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không gọi mạng, không có tài khoản Cloudflare hay Hetzner; <code>fmt</code> chỉ chứng minh cú pháp, không chứng minh tên thuộc tính khớp phiên bản provider) — trên máy bạn, cần thấy:</strong> <strong>Cảnh báo tiền:</strong> <code>plan</code> miễn phí, nhưng <code>apply</code> tầng 10 tạo một máy Hetzner tính tiền theo giờ kể cả khi tắt máy, cho tới khi bạn <em>xoá</em> nó; R2 đòi đăng ký gói (có bước thanh toán) dù có mức dùng miễn phí. Thử xong thì mở khoá <code>protect_server</code> rồi <code>terraform destroy</code> tầng 10, và nhìn bảng điều khiển xem không còn máy hay địa chỉ IP nào. trong thư mục <code>real/live/prod/10-network</code> của bạn, <code>terraform init</code> tải hai provider (<code>cloudflare</code> 5.30.0 và <code>hcloud</code> 1.71.0, ghim trong <code>versions.tf</code>); <code>terraform validate</code> báo <code>Success!</code>; <code>terraform plan</code> với token phạm vi hẹp và <strong>zone thử</strong> của bạn liệt kê tài nguyên sẽ tạo mà không báo lỗi quyền. Nếu <code>validate</code> than về một tên thuộc tính, mở trang provider trên registry đúng phiên bản và sửa theo đó. <strong>Đạt khi:</strong> plan đầu tiên ghi số tài nguyên <em>to add</em> đúng bằng số bạn đếm được trong code, và không có dòng nào nói <code>destroy</code>.</p></div>
 
 <h3>Import zone thật (ở zone thử) trước khi apply lần đầu</h3>
 <p>Nếu zone thử của bạn đã có bản ghi và luật tay (đúng tình huống "nhận lại hạ tầng của người khác", mốc 6), apply thẳng là cách nhanh nhất để gây chuyện. Quy trình của bài 6.1, áp vào dự án này:</p>
@@ -2271,7 +2271,7 @@ biến chung: uploads_bucket, backups_bucket</div></div>
 <h3>Góc kẻ xấu: máy gốc lộ, chìa khoá lộ, và một lệnh quá tầm</h3>
 <ul>
 <li><strong>Vòng qua WAF bằng địa chỉ gốc.</strong> WAF chỉ lọc những gì đi qua Cloudflare. Kẻ tìm được IP gốc (từ một bản ghi DNS-only, từ tệp <code>.tfstate</code> hay tệp tfvars đẩy nhầm lên repo công khai, từ lịch sử DNS cũ) gọi thẳng vào máy và bỏ qua mọi luật bạn viết. Phòng: tường lửa chỉ nhận 80/443 từ dải Cloudflare (bản thật ở trên), chốt <code>check</code> ở trên, repo hạ tầng riêng tư, và đổi địa chỉ máy nếu nghi đã lộ (một lượt thay máy, mục chạy thử 2).</li>
-<li><strong>Token to bằng cả tài khoản.</strong> Một token Cloudflare sửa được mọi thứ nằm trong biến môi trường của CI là chìa vạn năng. Năm 2025, <code>tj-actions/changed-files</code> bị chèn mã làm lộ bí mật trong log CI (<a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>). Phòng: mỗi tầng một token với phạm vi hẹp (bảng ở trên), chạy apply bằng OIDC thay vì khoá sống lâu (bài 11.2).</li>
+<li><strong>Token to bằng cả tài khoản.</strong> Một token Cloudflare sửa được mọi thứ nằm trong biến môi trường của CI là chìa vạn năng. Năm 2025, <code>tj-actions/changed-files</code> bị chèn mã làm lộ bí mật trong log CI (<a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>). Phòng: mỗi tầng một token với phạm vi hẹp (bảng ở trên), token có hạn dùng và chỉ mở sau cổng duyệt (bài 11.2; OIDC thay được khoá sống lâu ở AWS/GCP/Azure, còn token Cloudflare thì chưa).</li>
 <li><strong>Một lệnh có tầm với lớn hơn bạn nghĩ.</strong> Ngày 02/2017, sự cố S3 us-east-1 của AWS bắt đầu từ một lệnh vận hành có một tham số gõ sai, và lệnh đó gỡ nhiều máy hơn dự định (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">giải trình của AWS</a>). Một cuốn sổ cho toàn bộ hạ tầng là một lệnh <code>destroy</code> với tầm với "tất cả". Chia tầng, mỗi tầng một token và một người duyệt giới hạn tầm với đó (bài 5.4).</li>
 <li><strong>Dữ liệu thử rơi vào bucket thật.</strong> Ngày 10/10/2026, chạy test ở máy cá nhân với khoá R2 thật đã để rác trên bucket production, phải dọn tay 98 tệp (nhật ký vận hành của cuongthai.com). Trong repo này: biến <code>env</code> đưa vào <em>tên bucket</em>, dev dùng token khác prod, và token dev không có quyền trên bucket prod. Sai chỗ sẽ bị từ chối ở tầng quyền chứ không chờ tới lúc dọn.</li>
 </ul>
@@ -2320,7 +2320,7 @@ biến chung: uploads_bucket, backups_bucket</div></div>
 <p><strong>3. (1–2 năm) "Hai kỹ sư apply cùng lúc thì sao, và <code>prevent_destroy</code> có đủ để bảo vệ bucket dữ liệu không?"</strong></p>
 <p>Mẫu: "Backend từ xa có khoá: lượt thứ hai bị từ chối đến khi lượt đầu xong. <code>prevent_destroy</code> thì không đủ: nó chỉ chặn plan có destroy và mất theo khối code; không chặn xoá qua dashboard/API và không thay được sao lưu. Em thêm khoá phía nhà cung cấp, token tối thiểu, duyệt riêng tầng dữ liệu, và bản sao lưu đã diễn tập phục hồi." Đào sâu: <em>"Làm sao chứng minh sao lưu dùng được?"</em> Diễn tập phục hồi có bấm giờ (bài 12.4). Lỗi hay gặp: trả lời "có <code>prevent_destroy</code> là an toàn".</p>
 <p><strong>4. (3+ năm) "Thiết kế phân quyền và phạm vi ảnh hưởng cho ba môi trường dev, staging, prod trên một tài khoản Cloudflare và một nhà cung cấp VPS."</strong></p>
-<p>Mẫu: "Mỗi môi trường và mỗi tầng một state với khoá riêng; token Cloudflare theo zone và theo nhóm quyền, không dùng token tài khoản; apply từ CI bằng OIDC với environment cần duyệt cho prod; module nội bộ có phiên bản, prod ghim phiên bản đã qua staging. Tầng dữ liệu của prod có người duyệt riêng và bảo vệ phía nhà cung cấp. Kiểm drift theo lịch; runbook cho state hỏng và khoá kẹt." Đào sâu: <em>"Một tài khoản chung có chấp nhận được không?"</em> Được nếu token theo phạm vi và bucket tách theo tên; nếu cần cách ly mạnh hơn (tuân thủ, chi phí) thì tài khoản riêng. Lỗi hay gặp: dùng workspace cho prod/dev trên cùng một bucket và một token (bài 5.3).</p>
+<p>Mẫu: "Mỗi môi trường và mỗi tầng một state với khoá riêng; token Cloudflare theo zone và theo nhóm quyền, không dùng token tài khoản; apply từ CI với environment cần duyệt cho prod, token hẹp có hạn nằm trong environment đó (Cloudflare chưa đổi được OIDC lấy token; cloud nào có OIDC thì dùng); module nội bộ có phiên bản, prod ghim phiên bản đã qua staging. Tầng dữ liệu của prod có người duyệt riêng và bảo vệ phía nhà cung cấp. Kiểm drift theo lịch; runbook cho state hỏng và khoá kẹt." Đào sâu: <em>"Một tài khoản chung có chấp nhận được không?"</em> Được nếu token theo phạm vi và bucket tách theo tên; nếu cần cách ly mạnh hơn (tuân thủ, chi phí) thì tài khoản riêng. Lỗi hay gặp: dùng workspace cho prod/dev trên cùng một bucket và một token (bài 5.3).</p>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
@@ -2568,7 +2568,7 @@ play: Build the LabFlow server from a bare Ubuntu machine   (hosts: labflow_web)
       - Take one backup right now   [command]   tags: never,backup-now
   post_tasks  Check through the front door of nginx   [verify]
 tổng task trong role: 40</div>
-<p>Two numbers to note: <strong>all 30 YAML files parse</strong>, and <strong>40 tasks</strong> sit inside the five roles. The last task of <code>pg_backup</code> carries the <code>never</code> tag: it does not run unless you type <code>--tags backup-now</code>. The simulation skips a lot that real Ansible does (evaluating variables, <code>when</code> conditions, handlers, <code>meta</code>); it only shows you the <em>order</em>. The real command on the virtual machine is in "Run it on your virtual machine".</p>
+<p>Two numbers to note: <strong>all 30 YAML files parse</strong>, and <strong>40 tasks</strong> sit inside the five roles. The last task of <code>pg_backup</code> carries the <code>never</code> tag: it does not run in a normal run, only when you ask for one of its tags. Careful: it also inherits the role's <code>backup</code> tag, so <code>--tags backup</code> runs it too; to install the schedule without taking a backup, add <code>--skip-tags backup-now</code>. The simulation skips a lot that real Ansible does (evaluating variables, <code>when</code> conditions, handlers, <code>meta</code>); it only shows you the <em>order</em>. The real command on the virtual machine is in "Run it on your virtual machine".</p>
 
 <h3>Secrets: names live in the repo, values live in an encrypted file</h3>
 <p>The convention from lesson 8.2: every secret value sits in <code>vault.yml</code> under a name that starts with <code>vault_</code>, while <code>vars.yml</code> holds only pointers such as <code>postgres_password: "{{ vault_postgres_password }}"</code>. The benefit: reading <code>vars.yml</code> shows which variables are secret without unlocking anything. The example file shipped with the repo lists the <em>key names</em>, with no real values:</p>
@@ -2855,7 +2855,7 @@ log "done"</code></pre>
     minute: "{{ restore_check_minute }}"
     job: /usr/local/sbin/labflow-restore-check &gt;&gt; /var/log/labflow-restore-check.log 2&gt;&amp;1
 …</code></pre>
-<p>The <code>cron</code> task uses <code>name</code> as its key: re-run the playbook and it <em>edits that same line</em> instead of adding a new one, which is its idempotent part. <code>tags: [never, backup-now]</code> makes the last task invisible unless you type <code>--tags backup-now</code>, because it creates a real backup each time and is therefore <em>not</em> idempotent in the sense "running again changes nothing". Anything with a side effect goes behind a deliberate tag.</p>
+<p>The <code>cron</code> task uses <code>name</code> as its key: re-run the playbook and it <em>edits that same line</em> instead of adding a new one, which is its idempotent part. <code>tags: [never, backup-now]</code> makes the last task invisible in a normal run, because it creates a real backup each time and is therefore <em>not</em> idempotent in the sense "running again changes nothing". Anything with a side effect goes behind a deliberate tag.</p>
 <p>The configuration file the role writes, so you can see what declares the <code>R2</code> remote:</p>
 <pre><code class="language-bash"># Managed by Ansible. Shell syntax: read by the backup scripts with "set -a; . file".
 APP_DIR={{ backup_app_dir }}
@@ -3056,23 +3056,25 @@ ansible-playbook site.yml --syntax-check
 ansible-playbook site.yml --list-tasks -e labflow_image_tag=0123abc
 
 # 4. run layer by layer, check each layer
-ansible-playbook site.yml --tags base,docker,nginx
+#    Every command needs labflow_image_tag: the role's argument_specs check is tagged always,
+#    so it runs with any --tags (no image yet? use 0123abc for now)
+ansible-playbook site.yml --tags base,docker,nginx -e labflow_image_tag=0123abc
 ansible-playbook site.yml --tags labflow -e labflow_image_tag=&lt;git-sha-of-the-image&gt;
-ansible-playbook site.yml --tags backup
+ansible-playbook site.yml --tags backup --skip-tags backup-now -e labflow_image_tag=&lt;git-sha-of-the-image&gt;
 
 # 4b. SSH into the VM and check rclone (the apt version may be too old to know the Cloudflare provider)
 rclone version | head -n 1
 rclone help backend s3 | grep -c 'Cloudflare R2'   # must print 1 or more
 
 # 5. force one real backup and check the chain
-ansible-playbook site.yml --tags backup-now
+ansible-playbook site.yml --tags backup-now -e labflow_image_tag=&lt;git-sha-of-the-image&gt;
 ansible-playbook playbooks/verify.yml
 
 # 6. run EVERYTHING a second time: it must change nothing
 ansible-playbook site.yml -e labflow_image_tag=&lt;git-sha-of-the-image&gt;</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ansible, no virtual machine, no R2) — on your machine you should see:</strong> step 3 <code>--syntax-check</code> prints <code>playbook: site.yml</code> with no error, and <code>--list-tasks</code> lists an order close to the simulation above (real Ansible also shows the expansion of dependent roles and tags). Step 4 reports <code>failed=0</code> on the summary line. Step 4b: the first line prints an rclone version number and the <code>grep -c</code> command prints 1 or more; <code>0</code> means the apt rclone is too old, in which case do not run <code>--tags backup-now</code> and switch to the pinned release described in the rclone section above. Step 5 prints a series of the script's log lines (<code>dump ok</code>, <code>uploaded</code>, <code>done</code>) and <code>verify.yml</code> does not fail; <code>/usr/local/sbin/labflow-pg-backup list</code> lists at least one file. On step 6, the second run, the summary line must show <code>changed=0</code>; if any <code>changed</code> remains, find that task, because it rewrites the same thing every run. Be careful with <code>--check</code> (dry-run mode) on the first run: many tasks depend on the result of an earlier task (Docker must be installed before the Compose module can run), so this mode can raise false errors on an empty machine. <strong>Done when:</strong> step 4b prints 1 or more, step 6 has <code>changed=0</code> and <code>curl -fsS http://127.0.0.1/api/health -H 'Host: lab.example.com'</code> run on the server returns 200. Time steps 1 to 6 and write the number down: it is what you will compare against in lesson 12.4.</p></div>
-<p>One last test, and the most worthwhile: <em>wait past the cron time</em> (or change <code>backup_hour</code> and <code>backup_minute</code> to a few minutes ahead and run <code>--tags backup</code>) and run <code>verify.yml</code> again. A new file must be in the bucket that <em>you did not create by hand</em>. That is level 3 proof for cron.</p>
-<div class="pitfall co-tieu-de"><p><strong>Trap — running all of <code>site.yml</code> for a small change.</strong> Editing one nginx line and re-running all five roles invites trouble: <code>labflow</code> demands <code>labflow_image_tag</code>, and if you pass an old tag it may recreate containers it did not need to. Use <code>--tags nginx</code> for an nginx change, and <code>--limit</code> once you have several machines. The <code>always</code> tag on the secret check keeps the safety net running.</p></div>
+<p>One last test, and the most worthwhile: <em>wait past the cron time</em> (or change <code>backup_hour</code> and <code>backup_minute</code> to a few minutes ahead and run <code>--tags backup --skip-tags backup-now</code> with <code>-e labflow_image_tag=…</code>) and run <code>verify.yml</code> again. A new file must be in the bucket that <em>you did not create by hand</em>. That is level 3 proof for cron.</p>
+<div class="pitfall co-tieu-de"><p><strong>Trap — running all of <code>site.yml</code> for a small change.</strong> Editing one nginx line and re-running all five roles invites trouble: <code>labflow</code> demands <code>labflow_image_tag</code>, and if you pass an old tag it may recreate containers it did not need to. Use <code>--tags nginx</code> for an nginx change (still with <code>-e labflow_image_tag=&lt;the running tag&gt;</code>, because every role's <code>argument_specs</code> check always runs; no container is touched), and <code>--limit</code> once you have several machines. The <code>always</code> tag on the secret check keeps the safety net running.</p></div>
 
 <h3>The attacker's corner: the repo, the VPS and a downloaded script</h3>
 <ul>
@@ -3374,7 +3376,7 @@ play: Build the LabFlow server from a bare Ubuntu machine   (hosts: labflow_web)
       - Take one backup right now   [command]   tags: never,backup-now
   post_tasks  Check through the front door of nginx   [verify]
 tổng task trong role: 40</div>
-<p>Hai con số đáng chú ý: <strong>30 tệp YAML đều đọc được</strong>, và <strong>40 task</strong> nằm trong năm role. Task cuối của <code>pg_backup</code> mang thẻ <code>never</code>: nó không chạy trừ khi bạn gõ <code>--tags backup-now</code>. Bản mô phỏng bỏ qua nhiều thứ Ansible thật làm (đánh giá biến, điều kiện <code>when</code>, handler, <code>meta</code>); nó chỉ cho bạn thấy <em>thứ tự</em>. Lệnh thật trên máy ảo ở mục "Chạy trên máy ảo của bạn".</p>
+<p>Hai con số đáng chú ý: <strong>30 tệp YAML đều đọc được</strong>, và <strong>40 task</strong> nằm trong năm role. Task cuối của <code>pg_backup</code> mang thẻ <code>never</code>: nó không chạy trong một lượt thường, chỉ chạy khi bạn gọi đúng một thẻ của nó. Cẩn thận: nó thừa kế cả thẻ <code>backup</code> của role, nên <code>--tags backup</code> cũng làm nó chạy; muốn cài lịch mà chưa sao lưu thì thêm <code>--skip-tags backup-now</code>. Bản mô phỏng bỏ qua nhiều thứ Ansible thật làm (đánh giá biến, điều kiện <code>when</code>, handler, <code>meta</code>); nó chỉ cho bạn thấy <em>thứ tự</em>. Lệnh thật trên máy ảo ở mục "Chạy trên máy ảo của bạn".</p>
 
 <h3>Bí mật: tên nằm trong repo, giá trị nằm trong tệp mã hoá</h3>
 <p>Quy ước từ bài 8.2: mọi giá trị bí mật nằm trong <code>vault.yml</code> với tên bắt đầu bằng <code>vault_</code>, còn <code>vars.yml</code> chỉ chứa con trỏ như <code>postgres_password: "{{ vault_postgres_password }}"</code>. Lợi ích: đọc <code>vars.yml</code> thấy ngay biến nào là bí mật mà không cần mở khoá. Tệp mẫu đi kèm repo liệt kê <em>tên khoá</em>, không có giá trị thật:</p>
@@ -3661,7 +3663,7 @@ log "done"</code></pre>
     minute: "{{ restore_check_minute }}"
     job: /usr/local/sbin/labflow-restore-check &gt;&gt; /var/log/labflow-restore-check.log 2&gt;&amp;1
 …</code></pre>
-<p>Task <code>cron</code> đặt <code>name</code> làm khoá: chạy lại playbook thì nó <em>sửa đúng dòng đó</em> chứ không thêm dòng mới, đó là phần idempotent của nó. <code>tags: [never, backup-now]</code> làm task cuối vô hình trừ khi bạn gõ <code>--tags backup-now</code>, vì nó tạo một bản sao lưu thật mỗi lần chạy và vì vậy <em>không</em> idempotent theo nghĩa "chạy lại không đổi gì". Chỗ nào có hiệu ứng phụ thì đặt sau một thẻ chủ động.</p>
+<p>Task <code>cron</code> đặt <code>name</code> làm khoá: chạy lại playbook thì nó <em>sửa đúng dòng đó</em> chứ không thêm dòng mới, đó là phần idempotent của nó. <code>tags: [never, backup-now]</code> làm task cuối vô hình trong lượt chạy thường, vì nó tạo một bản sao lưu thật mỗi lần chạy và vì vậy <em>không</em> idempotent theo nghĩa "chạy lại không đổi gì". Chỗ nào có hiệu ứng phụ thì đặt sau một thẻ chủ động.</p>
 <p>Tệp cấu hình mà role ghi ra, để bạn thấy remote <code>R2</code> được khai bằng gì:</p>
 <pre><code class="language-bash"># Do Ansible quản. Cú pháp shell: script sao lưu đọc bằng "set -a; . tệp".
 APP_DIR={{ backup_app_dir }}
@@ -3861,24 +3863,25 @@ ansible-vault encrypt inventory/group_vars/labflow_web/vault.yml
 ansible-playbook site.yml --syntax-check
 ansible-playbook site.yml --list-tasks -e labflow_image_tag=0123abc
 
-# 4. chạy từng lớp, kiểm từng lớp
-ansible-playbook site.yml --tags base,docker,nginx
+# 4. chạy từng lớp, kiểm từng lớp. Lệnh nào cũng cần labflow_image_tag: bước kiểm argument_specs
+#    của role mang thẻ always nên chạy với mọi --tags (chưa có ảnh thì tạm điền 0123abc)
+ansible-playbook site.yml --tags base,docker,nginx -e labflow_image_tag=0123abc
 ansible-playbook site.yml --tags labflow -e labflow_image_tag=&lt;git-sha-cua-anh&gt;
-ansible-playbook site.yml --tags backup
+ansible-playbook site.yml --tags backup --skip-tags backup-now -e labflow_image_tag=&lt;git-sha-cua-anh&gt;
 
 # 4b. SSH vào máy ảo, kiểm rclone (bản trong apt có thể quá cũ để biết provider Cloudflare)
 rclone version | head -n 1
 rclone help backend s3 | grep -c 'Cloudflare R2'   # phải in số từ 1 trở lên
 
 # 5. ép một bản sao lưu thật và kiểm chuỗi
-ansible-playbook site.yml --tags backup-now
+ansible-playbook site.yml --tags backup-now -e labflow_image_tag=&lt;git-sha-cua-anh&gt;
 ansible-playbook playbooks/verify.yml
 
 # 6. chạy lại TOÀN BỘ lần thứ hai: phải không đổi gì
 ansible-playbook site.yml -e labflow_image_tag=&lt;git-sha-cua-anh&gt;</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Ansible, không có máy ảo, không có R2) — trên máy bạn, cần thấy:</strong> bước 3 <code>--syntax-check</code> in <code>playbook: site.yml</code> không lỗi, và <code>--list-tasks</code> liệt kê thứ tự gần giống bản mô phỏng ở trên (Ansible thật sẽ hiện thêm phần mở rộng của role phụ thuộc và thẻ). Bước 4 báo <code>failed=0</code> ở dòng tổng kết. Bước 4b: dòng đầu in một số phiên bản rclone và lệnh <code>grep -c</code> in số từ 1 trở lên; in <code>0</code> nghĩa là bản rclone trong apt quá cũ, khi đó đừng chạy <code>--tags backup-now</code> mà chuyển sang bản ghim ở mục rclone phía trên. Bước 5 in một chuỗi các dòng log của script (<code>dump ok</code>, <code>uploaded</code>, <code>done</code>) và <code>verify.yml</code> không fail; <code>/usr/local/sbin/labflow-pg-backup list</code> liệt kê ít nhất một tệp. Bước 6, lần chạy thứ hai, dòng tổng kết phải có <code>changed=0</code>; nếu còn <code>changed</code> nào thì tìm task đó, vì nó đang ghi lại cùng một thứ mỗi lần. Hãy cẩn thận với <code>--check</code> (chế độ chạy thử) ở lần chạy đầu: nhiều task phụ thuộc kết quả của task trước (Docker phải được cài thì module Compose mới chạy được), nên chế độ này có thể báo lỗi giả trên máy trống. <strong>Đạt khi:</strong> bước 4b in số từ 1 trở lên, bước 6 có <code>changed=0</code> và <code>curl -fsS http://127.0.0.1/api/health -H 'Host: lab.example.com'</code> chạy trên máy chủ trả 200. Đo thời gian từ bước 1 tới bước 6 và ghi lại: đó là số bạn sẽ so với bài 12.4.</p></div>
-<p>Thử một lần cuối, và đây là phép thử đáng làm nhất: <em>đợi qua giờ cron</em> (hoặc đổi <code>backup_hour</code>, <code>backup_minute</code> sang vài phút sau rồi chạy <code>--tags backup</code>) và chạy <code>verify.yml</code> lại. Phải có một tệp mới trong bucket mà <em>bạn không tạo bằng tay</em>. Đó mới là bằng chứng mức 3 của cron.</p>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — Chạy cả <code>site.yml</code> cho một thay đổi nhỏ.</strong> Sửa một dòng nginx mà chạy lại toàn bộ năm role là mời lỗi: <code>labflow</code> sẽ đòi <code>labflow_image_tag</code>, và nếu bạn truyền tag cũ nó có thể tạo lại container không cần. Dùng <code>--tags nginx</code> cho thay đổi nginx, và <code>--limit</code> khi sau này có nhiều máy. Thẻ <code>always</code> trên bước kiểm bí mật bảo đảm lưới an toàn vẫn chạy.</p></div>
+<p>Thử một lần cuối, và đây là phép thử đáng làm nhất: <em>đợi qua giờ cron</em> (hoặc đổi <code>backup_hour</code>, <code>backup_minute</code> sang vài phút sau rồi chạy <code>--tags backup --skip-tags backup-now</code>, kèm <code>-e labflow_image_tag=…</code>) và chạy <code>verify.yml</code> lại. Phải có một tệp mới trong bucket mà <em>bạn không tạo bằng tay</em>. Đó mới là bằng chứng mức 3 của cron.</p>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — Chạy cả <code>site.yml</code> cho một thay đổi nhỏ.</strong> Sửa một dòng nginx mà chạy lại toàn bộ năm role là mời lỗi: <code>labflow</code> sẽ đòi <code>labflow_image_tag</code>, và nếu bạn truyền tag cũ nó có thể tạo lại container không cần. Dùng <code>--tags nginx</code> cho thay đổi nginx (vẫn phải kèm <code>-e labflow_image_tag=&lt;tag đang chạy&gt;</code>, vì bước kiểm <code>argument_specs</code> của mọi role luôn chạy; container không bị đụng tới), và <code>--limit</code> khi sau này có nhiều máy. Thẻ <code>always</code> trên bước kiểm bí mật bảo đảm lưới an toàn vẫn chạy.</p></div>
 
 <h3>Góc kẻ xấu: repo, VPS và một đoạn script tải về</h3>
 <ul>
@@ -4277,7 +4280,7 @@ m10 (xoá khối permissions): BẮT ĐƯỢC
           echo "manifest=$manifest" &gt;&gt; "$GITHUB_OUTPUT"
           echo "has_changes=$has_changes" &gt;&gt; "$GITHUB_OUTPUT"
 …</code></pre>
-<p>The <code>apply-infra</code> job carries <code>environment: prod-infra</code>: GitHub holds the job until a reviewer clicks, and only then hands over the environment's secrets (the Cloudflare write token, the state write key). GitHub's documentation: up to 6 people or teams can be reviewers, only <em>one</em> of them has to approve; the "Prevent self-review" option stops the person who triggered the run from approving it; administrators can bypass the gate by default unless you turn off "Allow administrators to bypass configured protection rules". Environments can be configured on private repositories only on paid plans (the documentation says Free-plan users can configure environments for public repositories only), so read your own plan before relying on it.</p>
+<p>The <code>apply-infra</code> job carries <code>environment: prod-infra</code>: GitHub holds the job until a reviewer clicks, and only then hands over the environment's secrets (the Cloudflare write token, the state write key). GitHub's documentation: up to 6 people or teams can be reviewers, only <em>one</em> of them has to approve; the "Prevent self-review" option stops the person who triggered the run from approving it; administrators can bypass the gate by default unless you turn off "Allow administrators to bypass configured protection rules". Mind the plan: on Free, Pro and Team, the documentation says required reviewers are available only for <em>public</em> repositories; private ones need Enterprise. On a private repository with the other plans the job does not stop for anyone, so check your plan before relying on this gate.</p>
 <pre><code class="language-yaml">…
       - uses: actions/download-artifact@v4
         with:
@@ -4395,7 +4398,7 @@ $ ci/tang-bi-anh-huong.sh all e478657
           {
             echo '### ansible-playbook --check --diff'
             echo '&#96;&#96;&#96;'
-            ansible-playbook site.yml --check --diff
+            ansible-playbook site.yml --check --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
             echo '&#96;&#96;&#96;'
           } &gt;&gt; "$GITHUB_STEP_SUMMARY"
       - name: The real run
@@ -4404,11 +4407,12 @@ $ ci/tang-bi-anh-huong.sh all e478657
           ANSIBLE_HOST_KEY_CHECKING: "true"
         run: |
           export ANSIBLE_PRIVATE_KEY_FILE="$HOME/.ssh/id_deploy"
-          ansible-playbook site.yml --diff
+          ansible-playbook site.yml --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
       - name: Remove the key and the password
         if: always()
         run: rm -f ~/.ssh/id_deploy ~/.labflow-vault-pass
 …</code></pre>
+<p><code>LABFLOW_IMAGE_TAG</code> is a repository <em>variable</em> (Settings → Variables) holding the commit hash of the running image; the <code>labflow</code> role of lesson 12.2 requires it, and without it the playbook stops at once. One more limit: on a <em>blank</em> server, <code>--check</code> reports false errors (lesson 12.2) and blocks the real run too, so for the first build (or after replacing the server) run the playbook by hand as in lesson 12.2 and update <code>SERVER_KNOWN_HOSTS</code>, then hand over to the pipeline.</p>
 <p>Two security details. One: <code>known_hosts</code> comes from a repository <em>variable</em> (the server host-key fingerprint you pinned beforehand), not from <code>ssh-keyscan</code> at run time, because scanning at run time trusts whatever answers first, exactly where a man in the middle wants to sit. Two: <code>--diff</code> prints changed file contents into the run log, and the Ansible documentation says it can be switched off per task with <code>diff: false</code> because diffs can expose sensitive information; a task that sets a password needs <code>no_log: true</code> too (already in the role of lesson 12.2).</p>
 <p>One more question that GitHub's documentation answers quite bluntly: by what route does a GitHub runner reach your VPS? The list of GitHub Actions IP addresses comes from the <code>/meta</code> API, "is updated once a week", is shared, and the documentation recommends <em>not</em> putting these ranges into an allowlist. This lesson does not choose for you; it lists the routes and what each costs:</p>
 <table><thead><tr><th>Route</th><th>Gain</th><th>Cost</th></tr></thead><tbody>
@@ -4417,7 +4421,7 @@ $ ci/tang-bi-anh-huong.sh all e478657
 <tr><td>A "larger" runner with a static IP (mentioned in GitHub's documentation)</td><td>Allow exactly one address</td><td>Check your plan and the price list before choosing</td></tr>
 <tr><td>A tunnel or private network (VPN, tunnel)</td><td>The SSH port is not public</td><td>One more component to build and keep; read the documentation of the tool you pick</td></tr>
 </tbody></table>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ansible and no real VPS) — on your machine you should see:</strong> in a private GitHub repo, create the environment <code>prod-config</code> with one reviewer (yourself if your plan allows), add the secrets <code>DEPLOY_SSH_KEY</code> and <code>ANSIBLE_VAULT_PASSWORD</code>, the variable <code>SERVER_KNOWN_HOSTS</code>, point the inventory at the VM from lesson 0.1, then merge a change under <code>ansible/</code>. Done when: the job stops at "Waiting", after approval the summary has an <code>ansible-playbook --check --diff</code> section, the real step finishes, and the SSH key is no longer on the runner (the delete step runs even when the job is red).</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Ansible and no real VPS) — on your machine you should see:</strong> in a <em>public</em> throwaway GitHub repo (private repos on Free/Pro/Team have no required reviewers; keep real IPs and secrets out of it), create the environment <code>prod-config</code> with one reviewer (yourself is fine), add the secrets <code>DEPLOY_SSH_KEY</code> and <code>ANSIBLE_VAULT_PASSWORD</code>, the variable <code>SERVER_KNOWN_HOSTS</code>, point the inventory at the VM from lesson 0.1, then merge a change under <code>ansible/</code>. Done when: the job stops at "Waiting", after approval the summary has an <code>ansible-playbook --check --diff</code> section, the real step finishes, and the SSH key is no longer on the runner (the delete step runs even when the job is red).</p></div>
 
 <h3>Nightly drift check: Terraform and Ansible</h3>
 <p>"What drift is, and how <code>-refresh-only</code> differs from a normal plan" is in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">lesson 6.2</a>, and the fact that a scheduled run can start late is in GitHub Actions 1.3 (mentioned at the top). Here is the assembly for the whole system: one check per layer with <em>three</em> outcomes, not two. The script that checks one layer:</p>
@@ -4677,16 +4681,16 @@ RESULT: 1 problem(s) in 3 entries</div>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no R2 account and makes no outside network calls) — on your machine you should see:</strong> create a dedicated log bucket, add a bucket lock rule (configured in Cloudflare's bucket lock section; the documentation has <code>wrangler</code> commands and an API), then try overwriting a log file with <code>aws s3 cp</code> and R2's <code>--endpoint-url</code>. Done when: overwriting and deleting are refused (the documentation names HTTP 409, <code>ObjectLockedByBucketPolicy</code>), while writing a <em>new</em> file succeeds. The R2 token documentation has no "write but not delete" permission; so blocking deletes is the job of the bucket lock, not of the token's rights.</p></div>
 
 <h3>Full code to copy</h3>
-<p>The code blocks above quote only the part under discussion. To rebuild the lesson on your machine, the files below are the <em>complete, unabridged</em> versions; copy each to the path in the first column. None of them needs anything beyond this lesson and the 12.1/12.2 repos.</p>
+<p>The code blocks above quote only the part under discussion. To rebuild the lesson on your machine, the files below are the <em>complete, unabridged</em> versions; copy each to the path in the first column. They match the two <em>stand-in</em> layers of 12.1. On real GitHub you also need: (1) a remote backend (R2) for every layer, because a runner is a temporary machine: <code>local</code> state is lost after each job and every plan asks to create everything again; (2) if you use the <code>real/</code> tree, add <code>HCLOUD_TOKEN</code> to the env of the plan, apply-infra and drift jobs (a read-only token for plan and drift, the write token in <code>prod-infra</code>), and pass the variables that have no default (<code>zone_name</code>, <code>admin_cidr</code>, <code>account_id</code>…) through <code>TF_VAR_…</code> or a <code>*.auto.tfvars</code> file; otherwise plan with <code>-input=false</code> fails on missing variables.</p>
 <table><thead><tr><th>Copy to</th><th>Block in this section</th><th>Note</th></tr></thead><tbody>
 <tr><td><code>.github/workflows/pr.yml</code></td><td>"pr.yml, in full"</td><td>Has the <code>gate</code> job (check name <code>pr-gate</code>)</td></tr>
-<tr><td><code>.github/workflows/apply.yml</code></td><td>"apply.yml, in full"</td><td>Needs the environments <code>prod-infra</code>, <code>prod-config</code>, <code>prod-audit</code> and the secrets named in the secret table</td></tr>
+<tr><td><code>.github/workflows/apply.yml</code></td><td>"apply.yml, in full"</td><td>Needs the environments <code>prod-infra</code>, <code>prod-config</code>, <code>prod-audit</code>, the secrets named in the secret table, and the repository variable <code>LABFLOW_IMAGE_TAG</code></td></tr>
 <tr><td><code>.github/workflows/drift.yml</code></td><td>"drift.yml, in full"</td><td>Needs the environment <code>prod-drift</code> (no reviewers)</td></tr>
 <tr><td><code>.github/CODEOWNERS</code></td><td>"CODEOWNERS"</td><td>Replace the team <code>@labflow-team/infra-owners</code> with your own</td></tr>
 <tr><td><code>ci/requirements-ci.txt</code></td><td>"requirements-ci.txt"</td><td>Two lines, pinned versions</td></tr>
 <tr><td><code>ci/tang-bi-anh-huong.sh</code>, <code>ci/drift-tang.sh</code>, <code>ci/nhat-ky.mjs</code></td><td>Already printed in full in the sections above</td><td><code>chmod +x</code> the two <code>.sh</code> scripts</td></tr>
 <tr><td><code>ci/nhat-ky-kiem.mjs</code></td><td>"nhat-ky-kiem.mjs"</td><td>The hash-chain checker</td></tr>
-<tr><td><code>ci/kiem-pipeline.mjs</code></td><td>"kiem-pipeline.mjs"</td><td>Needs <code>npm install js-yaml</code></td></tr>
+<tr><td><code>ci/kiem-pipeline.mjs</code></td><td>"kiem-pipeline.mjs"</td><td>Needs <code>npm install js-yaml@4</code></td></tr>
 <tr><td><code>backend/10-network.hcl</code>, <code>backend/20-data.hcl</code></td><td>(rename the 12.1 backend files)</td><td>The file name must equal the layer name</td></tr>
 </tbody></table>
 <h4>pr.yml, in full</h4>
@@ -4731,7 +4735,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install checkov==3.4.14
       # No --soft-fail and no continue-on-error: a failed check turns this job red.
       - run: checkov -d . --framework terraform --compact --quiet
@@ -4775,12 +4779,16 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install ansible-core==2.22.1
-      - run: ansible-galaxy collection install -r ansible/requirements.yml
+      - run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
       - name: Syntax check (no host is contacted)
         working-directory: ansible
-        run: ansible-playbook site.yml --syntax-check
+        run: |
+          # ansible.cfg wants a Vault password file; --syntax-check decrypts nothing, so a dummy is enough
+          echo dummy &gt; ~/.labflow-vault-pass
+          ansible-playbook site.yml --syntax-check
 
   # The one check to require in branch protection. A job skipped on purpose counts
   # as passed; a failed or cancelled one does not.
@@ -4944,13 +4952,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: prod-config
+    env:
+      LABFLOW_IMAGE_TAG: &#36;{{ vars.LABFLOW_IMAGE_TAG }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install -r ci/requirements-ci.txt
-      - run: ansible-galaxy collection install -r ansible/requirements.yml
+      - run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
       - name: Put the key, the pinned host key and the Vault password in place
         env:
           SSH_KEY: &#36;{{ secrets.DEPLOY_SSH_KEY }}
@@ -4971,7 +4982,7 @@ jobs:
           {
             echo '### ansible-playbook --check --diff'
             echo '&#96;&#96;&#96;'
-            ansible-playbook site.yml --check --diff
+            ansible-playbook site.yml --check --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
             echo '&#96;&#96;&#96;'
           } &gt;&gt; "$GITHUB_STEP_SUMMARY"
       - name: The real run
@@ -4980,7 +4991,7 @@ jobs:
           ANSIBLE_HOST_KEY_CHECKING: "true"
         run: |
           export ANSIBLE_PRIVATE_KEY_FILE="$HOME/.ssh/id_deploy"
-          ansible-playbook site.yml --diff
+          ansible-playbook site.yml --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
       - name: Remove the key and the password
         if: always()
         run: rm -f ~/.ssh/id_deploy ~/.labflow-vault-pass
@@ -5023,6 +5034,7 @@ jobs:
           approvers="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[].user.login] | join(",")' || echo unknown)"
           for layer in $(jq -r '.[]' &lt;&lt;&lt; "&#36;{LAYERS:-[]}"); do
             name="$(basename "$layer")"
+            [ -f "plans/$name.json" ] || continue
             status="$INFRA_RESULT"
             if [ -f "results/$name" ]; then status="$(cat "results/$name")"; fi
             node ci/nhat-ky.mjs audit --layer "$layer" --status "$status" &#92;
@@ -5103,14 +5115,16 @@ jobs:
     # and with its own key; limit it to the main branch in the repository settings.
     environment: prod-drift
     env:
+      LABFLOW_IMAGE_TAG: &#36;{{ vars.LABFLOW_IMAGE_TAG }}
       GH_TOKEN: &#36;{{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install -r ci/requirements-ci.txt
-      - run: ansible-galaxy collection install -r ansible/requirements.yml
+      - run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
       - name: Key, pinned host key, Vault password
         env:
           SSH_KEY: &#36;{{ secrets.DRIFT_SSH_KEY }}
@@ -5130,7 +5144,7 @@ jobs:
         run: |
           export ANSIBLE_PRIVATE_KEY_FILE="$HOME/.ssh/id_drift"
           set +e
-          ansible-playbook site.yml --check --diff | tee ../ansible-check.txt
+          ansible-playbook site.yml --check --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG" | tee ../ansible-check.txt
           code=&#36;{PIPESTATUS[0]}
           set -e
           # --check exits 0 even when it would change things: read the recap line
@@ -5192,7 +5206,7 @@ console.log(bad ? &#96;RESULT: &#36;{bad} problem(s) in &#36;{files.length} entr
 process.exit(bad ? 1 : 0);</code></pre>
 <h4>kiem-pipeline.mjs</h4>
 <pre><code class="language-javascript">// Who guards the guard? Read the workflow files and check the rules a reviewer would check.
-// Usage: node ci/kiem-pipeline.mjs [workflow-dir]   (needs js-yaml: npm install js-yaml)
+// Usage: node ci/kiem-pipeline.mjs [workflow-dir]   (needs js-yaml: npm install js-yaml@4)
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -5279,7 +5293,7 @@ if (process.argv[1] &amp;&amp; import.meta.url.endsWith(path.basename(process.ar
 <li>Create <code>ci/tang-bi-anh-huong.sh</code> from the code block above, <code>chmod +x</code>, then <code>git checkout -b thu</code>, change one line in <code>modules/dns/main.tf</code>, commit, and run <code>ci/tang-bi-anh-huong.sh main thu</code>. You see <code>live/prod/10-network</code> and not <code>20-data</code>.</li>
 <li>Create <code>ci/nhat-ky.mjs</code> and <code>ci/nhat-ky-kiem.mjs</code> (full code in the section "Full code to copy"). In layer 10: <code>terraform plan -out=x.tfplan</code>, <code>terraform show -json x.tfplan &gt; x.json</code>, then <code>node ci/nhat-ky.mjs audit --layer live/prod/10-network --status success --evidence thu --plan-json live/prod/10-network/x.json</code>.</li>
 <li>Run <code>node ci/nhat-ky-kiem.mjs audit</code> (you see "chain intact"), then open a file in <code>audit/</code>, change <code>"success"</code> to <code>"failure"</code>, run again and see <code>BROKEN</code>.</li>
-<li>Copy the three workflows (full versions in the section "Full code to copy") into <code>.github/workflows/</code>, plus <code>ci/kiem-pipeline.mjs</code> and <code>ci/requirements-ci.txt</code>; run <code>actionlint</code> (no output means pass), then break one thing (add <code>continue-on-error: true</code> to the Checkov job) and run <code>node ci/kiem-pipeline.mjs .github/workflows</code> (needs <code>npm install js-yaml</code>).</li>
+<li>Copy the three workflows (full versions in the section "Full code to copy") into <code>.github/workflows/</code>, plus <code>ci/kiem-pipeline.mjs</code> and <code>ci/requirements-ci.txt</code>; run <code>actionlint</code> (no output means pass), then break one thing (add <code>continue-on-error: true</code> to the Checkov job) and run <code>node ci/kiem-pipeline.mjs .github/workflows</code> (needs <code>npm install js-yaml@4</code>).</li>
 <li>Rebuild the queue trap: three consecutive commits on <code>main</code> (run 1 is the base, run 2 changes <code>live/prod/10-network/main.tf</code>, run 3 changes only <code>live/prod/20-data/main.tf</code>); run <code>ci/tang-bi-anh-huong.sh &lt;run 2 commit&gt; &lt;run 3 commit&gt;</code>, then <code>ci/tang-bi-anh-huong.sh &lt;run 1 commit&gt; &lt;run 3 commit&gt;</code>, and compare the two answers.</li>
 </ol>
 <pre><code class="language-bash"># From the repo root (needs Node 22+, git, jq, actionlint, terraform)
@@ -5288,7 +5302,7 @@ echo '# trial' &gt;&gt; modules/dns/main.tf
 git commit -am 'trial' -q
 ci/tang-bi-anh-huong.sh main thu
 actionlint .github/workflows/*.yml
-npm install js-yaml
+npm install js-yaml@4
 node ci/kiem-pipeline.mjs .github/workflows
 echo $?</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine cannot run GitHub Actions) — on your machine you should see:</strong> after pushing the repo to GitHub, open a trial PR touching <code>modules/dns</code>: the <code>scope</code> job prints JSON containing <code>live/prod/10-network</code>, the <code>plan</code> job runs one matrix leg, and the summary holds the plan. Done when: a PR that changes only a notes file makes the <code>plan</code> job skip (not red), and a PR with <code>continue-on-error: true</code> inserted into the Checkov job makes the check script report <code>FAIL</code>.</p></div>
@@ -5339,7 +5353,7 @@ js-yaml đọc từng workflow, in các khoá cấp job:
 
 <h3>If… then what</h3>
 <table><thead><tr><th>If…</th><th>Then…</th></tr></thead><tbody>
-<tr><td>The approver is away all day</td><td>The job sits at "Waiting". The next run in the same <code>concurrency</code> group takes the waiting slot, but the group has only <em>one</em> waiting slot: if one more run arrives, the older waiting run is cancelled and never runs (which is why the <code>scope</code> job diffs from the last green run, see the queue section above); name a backup approver, do not remove the gate. The maximum time a run may wait for approval: read GitHub's documentation, this lesson does not copy a number from memory.</td></tr>
+<tr><td>The approver is away all day</td><td>The job sits at "Waiting". The next run in the same <code>concurrency</code> group takes the waiting slot, but the group has only <em>one</em> waiting slot: if one more run arrives, the older waiting run is cancelled and never runs (which is why the <code>scope</code> job diffs from the last green run, see the queue section above); name a backup approver, do not remove the gate. The artifact with the plan files is kept for only 1 day (<code>retention-days: 1</code>): approve later than that and the download step fails, so the whole run must be repeated. The maximum time a run may wait for approval: read GitHub's documentation, this lesson does not copy a number from memory.</td></tr>
 <tr><td>Two PRs merge close together</td><td>The second run takes the waiting slot; if a third arrives, the second is replaced without ever running. Because <code>scope</code> diffs from the last green run, the replaced run's changes are still planned in the next run. Each run plans again on <code>main</code>, so the later plan reflects state after the earlier run. That is why the plan sits after the merge, not only on the PR.</td></tr>
 <tr><td>Layer 20 dies midway, layer 10 already applied</td><td>The <code>results/</code> files say 10 "success", 20 "failure"; the log has two matching entries. Fix the cause and rerun: the new plan shows only what is left.</td></tr>
 <tr><td>The read-only Cloudflare token expires</td><td>The nightly check exits 1 ("CHECK-FAILED") and the run goes red. Not silent, because the script separates exit 1 from exit 2.</td></tr>
@@ -5702,7 +5716,7 @@ m10 (xoá khối permissions): BẮT ĐƯỢC
           echo "manifest=$manifest" &gt;&gt; "$GITHUB_OUTPUT"
           echo "has_changes=$has_changes" &gt;&gt; "$GITHUB_OUTPUT"
 …</code></pre>
-<p>Job <code>apply-infra</code> là phần có <code>environment: prod-infra</code>: GitHub giữ job lại cho tới khi người duyệt bấm, và chỉ khi đó mới đưa bí mật của môi trường (token ghi Cloudflare, khoá ghi state) cho job. Tài liệu GitHub ghi: có thể đặt tối đa 6 người hoặc nhóm duyệt, chỉ cần <em>một</em> người duyệt là job đi tiếp; tuỳ chọn "Prevent self-review" cấm người kích hoạt tự duyệt lượt của mình; quản trị viên mặc định có thể bỏ qua cổng, trừ khi tắt "Allow administrators to bypass configured protection rules". Môi trường chỉ cấu hình được cho kho riêng tư ở gói trả phí (tài liệu: người dùng gói Free chỉ cấu hình environment cho kho công khai), nên hãy đọc gói của bạn trước khi dựa vào nó.</p>
+<p>Job <code>apply-infra</code> là phần có <code>environment: prod-infra</code>: GitHub giữ job lại cho tới khi người duyệt bấm, và chỉ khi đó mới đưa bí mật của môi trường (token ghi Cloudflare, khoá ghi state) cho job. Tài liệu GitHub ghi: có thể đặt tối đa 6 người hoặc nhóm duyệt, chỉ cần <em>một</em> người duyệt là job đi tiếp; tuỳ chọn "Prevent self-review" cấm người kích hoạt tự duyệt lượt của mình; quản trị viên mặc định có thể bỏ qua cổng, trừ khi tắt "Allow administrators to bypass configured protection rules". Chú ý gói: với Free, Pro và Team, tài liệu ghi người duyệt bắt buộc chỉ có ở kho <em>công khai</em>; kho riêng tư cần gói Enterprise. Trên kho riêng tư ở các gói kia, job không dừng lại chờ ai cả, nên hãy kiểm gói của bạn trước khi dựa vào cổng này.</p>
 <pre><code class="language-yaml">…
       - uses: actions/download-artifact@v4
         with:
@@ -5820,7 +5834,7 @@ $ ci/tang-bi-anh-huong.sh all e478657
           {
             echo '### ansible-playbook --check --diff'
             echo '&#96;&#96;&#96;'
-            ansible-playbook site.yml --check --diff
+            ansible-playbook site.yml --check --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
             echo '&#96;&#96;&#96;'
           } &gt;&gt; "$GITHUB_STEP_SUMMARY"
       - name: The real run
@@ -5829,11 +5843,12 @@ $ ci/tang-bi-anh-huong.sh all e478657
           ANSIBLE_HOST_KEY_CHECKING: "true"
         run: |
           export ANSIBLE_PRIVATE_KEY_FILE="$HOME/.ssh/id_deploy"
-          ansible-playbook site.yml --diff
+          ansible-playbook site.yml --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
       - name: Remove the key and the password
         if: always()
         run: rm -f ~/.ssh/id_deploy ~/.labflow-vault-pass
 …</code></pre>
+<p><code>LABFLOW_IMAGE_TAG</code> là một <em>biến</em> cấp kho (Settings → Variables) giữ mã commit của ảnh đang chạy; role <code>labflow</code> của bài 12.2 bắt buộc có nó, thiếu là playbook dừng ngay. Một giới hạn nữa: trên máy <em>trống</em>, <code>--check</code> báo lỗi giả (bài 12.2) và chặn luôn bước chạy thật, nên lần dựng đầu (hoặc sau khi thay máy) hãy chạy playbook bằng tay theo bài 12.2 và cập nhật <code>SERVER_KNOWN_HOSTS</code>, rồi mới giao cho đường ống.</p>
 <p>Hai chi tiết an ninh. Một: <code>known_hosts</code> đến từ một <em>biến</em> của kho (vân tay khoá máy chủ bạn ghim sẵn), không phải từ <code>ssh-keyscan</code> lúc chạy, vì quét lúc chạy là tin vào lần gặp đầu tiên, đúng chỗ kẻ ở giữa muốn chen vào. Hai: <code>--diff</code> in nội dung thay đổi của tệp ra nhật ký chạy, và tài liệu Ansible nói có thể tắt cho từng task bằng <code>diff: false</code> vì diff có thể lộ thông tin nhạy cảm; task đặt mật khẩu cần cả <code>no_log: true</code> (đã có ở role bài 12.2).</p>
 <p>Còn một câu hỏi mà tài liệu GitHub trả lời khá thẳng: runner của GitHub vào VPS bằng đường nào? Danh sách địa chỉ IP của GitHub Actions lấy từ API <code>/meta</code>, "được cập nhật mỗi tuần", dùng chung và tài liệu khuyên <em>không</em> đưa chúng vào danh sách cho phép. Bài không chọn thay bạn, chỉ nêu các lối và cái giá:</p>
 <table><thead><tr><th>Lối</th><th>Được</th><th>Mất</th></tr></thead><tbody>
@@ -5842,7 +5857,7 @@ $ ci/tang-bi-anh-huong.sh all e478657
 <tr><td>Runner "larger" có IP tĩnh (tài liệu GitHub có nêu)</td><td>Cho phép đúng địa chỉ</td><td>Kiểm gói và bảng giá của bạn trước khi chọn</td></tr>
 <tr><td>Đường hầm hoặc mạng riêng (VPN, tunnel)</td><td>Cổng SSH không công khai</td><td>Thêm một thành phần phải dựng và duy trì; đọc tài liệu của công cụ bạn chọn</td></tr>
 </tbody></table>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Ansible, không có VPS thật) — trên máy bạn, cần thấy:</strong> trong một repo riêng tư trên GitHub, tạo environment <code>prod-config</code> với một người duyệt (có thể là chính bạn nếu gói cho phép), thêm secret <code>DEPLOY_SSH_KEY</code> và <code>ANSIBLE_VAULT_PASSWORD</code>, biến <code>SERVER_KNOWN_HOSTS</code>, trỏ inventory vào máy ảo bài 0.1, rồi merge một thay đổi vào <code>ansible/</code>. Đạt khi: job dừng ở "Waiting", sau khi duyệt tóm tắt có đoạn <code>ansible-playbook --check --diff</code>, bước thật chạy xong, và khoá SSH không còn trên runner (bước xoá chạy cả khi job đỏ).</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Ansible, không có VPS thật) — trên máy bạn, cần thấy:</strong> trong một repo <em>công khai</em> dùng để thử trên GitHub (kho riêng tư ở gói Free/Pro/Team không có người duyệt bắt buộc; đừng đưa IP hay bí mật thật vào), tạo environment <code>prod-config</code> với một người duyệt (có thể là chính bạn), thêm secret <code>DEPLOY_SSH_KEY</code> và <code>ANSIBLE_VAULT_PASSWORD</code>, biến <code>SERVER_KNOWN_HOSTS</code>, trỏ inventory vào máy ảo bài 0.1, rồi merge một thay đổi vào <code>ansible/</code>. Đạt khi: job dừng ở "Waiting", sau khi duyệt tóm tắt có đoạn <code>ansible-playbook --check --diff</code>, bước thật chạy xong, và khoá SSH không còn trên runner (bước xoá chạy cả khi job đỏ).</p></div>
 
 <h3>Kiểm drift hằng đêm: cả Terraform lẫn Ansible</h3>
 <p>Phần "drift là gì, <code>-refresh-only</code> khác plan thường thế nào" nằm ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">bài 6.2</a>, và chuyện lượt chạy theo lịch có thể trễ nằm ở GitHub Actions 1.3 (đã nhắc ở đầu bài). Ở đây là phần ghép cho cả hệ thống: mỗi tầng một lượt kiểm với <em>ba</em> kết cục, không phải hai. Script kiểm một tầng:</p>
@@ -6102,16 +6117,16 @@ RESULT: 1 problem(s) in 3 entries</div>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản R2 và không gọi mạng ngoài) — trên máy bạn, cần thấy:</strong> tạo một bucket nhật ký riêng, thêm một quy tắc khoá bucket (cấu hình ở mục bucket lock của Cloudflare, tài liệu có lệnh <code>wrangler</code> và API), rồi thử ghi đè một tệp nhật ký bằng <code>aws s3 cp</code> với <code>--endpoint-url</code> của R2. Đạt khi: ghi đè và xoá bị từ chối (tài liệu nói lỗi HTTP 409, <code>ObjectLockedByBucketPolicy</code>), còn ghi một tệp <em>mới</em> thì thành công. Tài liệu token R2 không có quyền "chỉ ghi, không xoá"; vì vậy việc chặn xoá nằm ở khoá bucket, không dựa vào quyền của token.</p></div>
 
 <h3>Mã đầy đủ để chép</h3>
-<p>Các khối mã ở trên chỉ trích đoạn cần bàn. Để dựng lại bài trên máy bạn, các tệp dưới đây là bản <em>đầy đủ, không rút gọn</em>; chép đúng đường dẫn ở cột đầu. Không tệp nào cần thứ gì ngoài những gì có trong bài này và repo 12.1/12.2.</p>
+<p>Các khối mã ở trên chỉ trích đoạn cần bàn. Để dựng lại bài trên máy bạn, các tệp dưới đây là bản <em>đầy đủ, không rút gọn</em>; chép đúng đường dẫn ở cột đầu. Chúng khớp với hai tầng <em>đóng thế</em> của 12.1. Trên GitHub thật cần thêm: (1) backend từ xa (R2) cho mỗi tầng, vì runner là máy tạm nên state <code>local</code> mất sau mỗi job và plan nào cũng đòi tạo lại từ đầu; (2) nếu dùng cây <code>real/</code>, thêm <code>HCLOUD_TOKEN</code> vào env của các job plan, apply-infra và drift (token chỉ-đọc cho plan và drift, token ghi trong <code>prod-infra</code>), và truyền các biến không có mặc định (<code>zone_name</code>, <code>admin_cidr</code>, <code>account_id</code>…) bằng <code>TF_VAR_…</code> hoặc tệp <code>*.auto.tfvars</code>, nếu không plan với <code>-input=false</code> báo lỗi thiếu biến.</p>
 <table><thead><tr><th>Chép vào</th><th>Khối ở mục này</th><th>Ghi chú</th></tr></thead><tbody>
 <tr><td><code>.github/workflows/pr.yml</code></td><td>"pr.yml, đầy đủ"</td><td>Có job <code>gate</code> (tên check <code>pr-gate</code>)</td></tr>
-<tr><td><code>.github/workflows/apply.yml</code></td><td>"apply.yml, đầy đủ"</td><td>Cần environment <code>prod-infra</code>, <code>prod-config</code>, <code>prod-audit</code> và các secret ghi trong bảng bí mật</td></tr>
+<tr><td><code>.github/workflows/apply.yml</code></td><td>"apply.yml, đầy đủ"</td><td>Cần environment <code>prod-infra</code>, <code>prod-config</code>, <code>prod-audit</code>, các secret ghi trong bảng bí mật, và biến kho <code>LABFLOW_IMAGE_TAG</code></td></tr>
 <tr><td><code>.github/workflows/drift.yml</code></td><td>"drift.yml, đầy đủ"</td><td>Cần environment <code>prod-drift</code> (không người duyệt)</td></tr>
 <tr><td><code>.github/CODEOWNERS</code></td><td>"CODEOWNERS"</td><td>Đổi tên nhóm <code>@labflow-team/infra-owners</code> thành nhóm của bạn</td></tr>
 <tr><td><code>ci/requirements-ci.txt</code></td><td>"requirements-ci.txt"</td><td>Hai dòng, ghim phiên bản</td></tr>
 <tr><td><code>ci/tang-bi-anh-huong.sh</code>, <code>ci/drift-tang.sh</code>, <code>ci/nhat-ky.mjs</code></td><td>Đã in đủ ở các mục trên</td><td><code>chmod +x</code> cho hai script <code>.sh</code></td></tr>
 <tr><td><code>ci/nhat-ky-kiem.mjs</code></td><td>"nhat-ky-kiem.mjs"</td><td>Bộ kiểm chuỗi băm</td></tr>
-<tr><td><code>ci/kiem-pipeline.mjs</code></td><td>"kiem-pipeline.mjs"</td><td>Cần <code>npm install js-yaml</code></td></tr>
+<tr><td><code>ci/kiem-pipeline.mjs</code></td><td>"kiem-pipeline.mjs"</td><td>Cần <code>npm install js-yaml@4</code></td></tr>
 <tr><td><code>backend/10-network.hcl</code>, <code>backend/20-data.hcl</code></td><td>(đổi tên tệp backend của 12.1)</td><td>Tên tệp phải trùng tên tầng</td></tr>
 </tbody></table>
 <h4>pr.yml, đầy đủ</h4>
@@ -6156,7 +6171,7 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install checkov==3.4.14
       # Không có --soft-fail, không có continue-on-error: một kiểm tra thất bại thì job đỏ.
       - run: checkov -d . --framework terraform --compact --quiet
@@ -6200,12 +6215,16 @@ jobs:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install ansible-core==2.22.1
-      - run: ansible-galaxy collection install -r ansible/requirements.yml
+      - run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
       - name: Syntax check (no host is contacted)
         working-directory: ansible
-        run: ansible-playbook site.yml --syntax-check
+        run: |
+          # ansible.cfg đòi có tệp mật khẩu Vault; --syntax-check không giải mã gì nên tệp giả là đủ
+          echo dummy &gt; ~/.labflow-vault-pass
+          ansible-playbook site.yml --syntax-check
 
   # Check duy nhất cần bắt buộc trong bảo vệ nhánh. Một job bị bỏ qua có chủ ý được tính
   # là đạt; job đỏ hoặc bị huỷ thì không.
@@ -6369,13 +6388,16 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     environment: prod-config
+    env:
+      LABFLOW_IMAGE_TAG: &#36;{{ vars.LABFLOW_IMAGE_TAG }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install -r ci/requirements-ci.txt
-      - run: ansible-galaxy collection install -r ansible/requirements.yml
+      - run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
       - name: Put the key, the pinned host key and the Vault password in place
         env:
           SSH_KEY: &#36;{{ secrets.DEPLOY_SSH_KEY }}
@@ -6396,7 +6418,7 @@ jobs:
           {
             echo '### ansible-playbook --check --diff'
             echo '&#96;&#96;&#96;'
-            ansible-playbook site.yml --check --diff
+            ansible-playbook site.yml --check --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
             echo '&#96;&#96;&#96;'
           } &gt;&gt; "$GITHUB_STEP_SUMMARY"
       - name: The real run
@@ -6405,7 +6427,7 @@ jobs:
           ANSIBLE_HOST_KEY_CHECKING: "true"
         run: |
           export ANSIBLE_PRIVATE_KEY_FILE="$HOME/.ssh/id_deploy"
-          ansible-playbook site.yml --diff
+          ansible-playbook site.yml --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG"
       - name: Remove the key and the password
         if: always()
         run: rm -f ~/.ssh/id_deploy ~/.labflow-vault-pass
@@ -6448,6 +6470,7 @@ jobs:
           approvers="$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" --jq '[.[].user.login] | join(",")' || echo unknown)"
           for layer in $(jq -r '.[]' &lt;&lt;&lt; "&#36;{LAYERS:-[]}"); do
             name="$(basename "$layer")"
+            [ -f "plans/$name.json" ] || continue
             status="$INFRA_RESULT"
             if [ -f "results/$name" ]; then status="$(cat "results/$name")"; fi
             node ci/nhat-ky.mjs audit --layer "$layer" --status "$status" &#92;
@@ -6528,14 +6551,16 @@ jobs:
     # và có khoá riêng; giới hạn nó cho nhánh main trong cài đặt kho.
     environment: prod-drift
     env:
+      LABFLOW_IMAGE_TAG: &#36;{{ vars.LABFLOW_IMAGE_TAG }}
       GH_TOKEN: &#36;{{ github.token }}
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.12"
+          python-version: "3.13"
       - run: pip install -r ci/requirements-ci.txt
-      - run: ansible-galaxy collection install -r ansible/requirements.yml
+      - run: ansible-galaxy collection install -r requirements.yml
+        working-directory: ansible
       - name: Key, pinned host key, Vault password
         env:
           SSH_KEY: &#36;{{ secrets.DRIFT_SSH_KEY }}
@@ -6555,7 +6580,7 @@ jobs:
         run: |
           export ANSIBLE_PRIVATE_KEY_FILE="$HOME/.ssh/id_drift"
           set +e
-          ansible-playbook site.yml --check --diff | tee ../ansible-check.txt
+          ansible-playbook site.yml --check --diff -e "labflow_image_tag=$LABFLOW_IMAGE_TAG" | tee ../ansible-check.txt
           code=&#36;{PIPESTATUS[0]}
           set -e
           # --check thoát 0 ngay cả khi nó sẽ đổi thứ gì đó: hãy đọc dòng tổng kết
@@ -6617,7 +6642,7 @@ console.log(bad ? &#96;RESULT: &#36;{bad} problem(s) in &#36;{files.length} entr
 process.exit(bad ? 1 : 0);</code></pre>
 <h4>kiem-pipeline.mjs</h4>
 <pre><code class="language-javascript">// Ai canh người canh? Đọc các tệp workflow và kiểm những quy tắc người duyệt sẽ kiểm.
-// Cách dùng: node ci/kiem-pipeline.mjs [thư-mục-workflow]   (cần js-yaml: npm install js-yaml)
+// Cách dùng: node ci/kiem-pipeline.mjs [thư-mục-workflow]   (cần js-yaml: npm install js-yaml@4)
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -6704,7 +6729,7 @@ if (process.argv[1] &amp;&amp; import.meta.url.endsWith(path.basename(process.ar
 <li>Tạo <code>ci/tang-bi-anh-huong.sh</code> từ khối mã ở trên, <code>chmod +x</code>, rồi <code>git checkout -b thu</code>, sửa một dòng trong <code>modules/dns/main.tf</code>, commit, và chạy <code>ci/tang-bi-anh-huong.sh main thu</code>. Thấy <code>live/prod/10-network</code> và không thấy <code>20-data</code>.</li>
 <li>Tạo <code>ci/nhat-ky.mjs</code> và <code>ci/nhat-ky-kiem.mjs</code> (mã đủ ở mục "Mã đầy đủ để chép"). Trong tầng 10: <code>terraform plan -out=x.tfplan</code>, <code>terraform show -json x.tfplan &gt; x.json</code>, rồi <code>node ci/nhat-ky.mjs audit --layer live/prod/10-network --status success --evidence thu --plan-json live/prod/10-network/x.json</code>.</li>
 <li>Chạy <code>node ci/nhat-ky-kiem.mjs audit</code> (thấy "chain intact"), rồi mở một tệp trong <code>audit/</code>, đổi <code>"success"</code> thành <code>"failure"</code>, chạy lại và thấy <code>BROKEN</code>.</li>
-<li>Chép ba workflow (bản đầy đủ ở mục "Mã đầy đủ để chép") vào <code>.github/workflows/</code>, cùng <code>ci/kiem-pipeline.mjs</code> và <code>ci/requirements-ci.txt</code>; chạy <code>actionlint</code> (không in gì là đạt), rồi phá một chỗ (thêm <code>continue-on-error: true</code> vào job Checkov) và chạy <code>node ci/kiem-pipeline.mjs .github/workflows</code> (cần <code>npm install js-yaml</code>).</li>
+<li>Chép ba workflow (bản đầy đủ ở mục "Mã đầy đủ để chép") vào <code>.github/workflows/</code>, cùng <code>ci/kiem-pipeline.mjs</code> và <code>ci/requirements-ci.txt</code>; chạy <code>actionlint</code> (không in gì là đạt), rồi phá một chỗ (thêm <code>continue-on-error: true</code> vào job Checkov) và chạy <code>node ci/kiem-pipeline.mjs .github/workflows</code> (cần <code>npm install js-yaml@4</code>).</li>
 <li>Dựng lại bẫy hàng chờ: ba commit liên tiếp trên <code>main</code> (lượt 1 làm gốc, lượt 2 sửa <code>live/prod/10-network/main.tf</code>, lượt 3 chỉ sửa <code>live/prod/20-data/main.tf</code>); chạy <code>ci/tang-bi-anh-huong.sh &lt;commit lượt 2&gt; &lt;commit lượt 3&gt;</code>, rồi <code>ci/tang-bi-anh-huong.sh &lt;commit lượt 1&gt; &lt;commit lượt 3&gt;</code>, và so hai kết quả.</li>
 </ol>
 <pre><code class="language-bash"># Từ thư mục gốc của repo (cần Node 22+, git, jq, actionlint, terraform)
@@ -6713,7 +6738,7 @@ echo '# thử' &gt;&gt; modules/dns/main.tf
 git commit -am 'thử' -q
 ci/tang-bi-anh-huong.sh main thu
 actionlint .github/workflows/*.yml
-npm install js-yaml
+npm install js-yaml@4
 node ci/kiem-pipeline.mjs .github/workflows
 echo $?</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không chạy được GitHub Actions) — trên máy bạn, cần thấy:</strong> sau khi đẩy repo lên GitHub, mở một PR thử đụng <code>modules/dns</code>: job <code>scope</code> in JSON có <code>live/prod/10-network</code>, job <code>plan</code> chạy một lượt ma trận, tóm tắt chứa bản plan. Đạt khi: PR đổi một tệp ghi chú thì job <code>plan</code> bị bỏ qua (không đỏ), và PR có <code>continue-on-error: true</code> chèn vào job Checkov bị script kiểm báo <code>FAIL</code>.</p></div>
@@ -6764,7 +6789,7 @@ js-yaml đọc từng workflow, in các khoá cấp job:
 
 <h3>Nếu… thì sao</h3>
 <table><thead><tr><th>Nếu…</th><th>Thì…</th></tr></thead><tbody>
-<tr><td>Người duyệt đi vắng cả ngày</td><td>Job nằm ở "Waiting". Lượt chạy sau cùng nhóm <code>concurrency</code> vào chỗ chờ, nhưng nhóm chỉ có <em>một</em> chỗ chờ: nếu thêm một lượt nữa vào thì lượt chờ cũ bị huỷ và không bao giờ chạy (đó là lý do job <code>scope</code> diff từ lượt xanh gần nhất, xem mục hàng chờ ở trên); hãy đặt người duyệt dự phòng, đừng tắt cổng. Thời hạn tối đa của một lượt chờ duyệt: đọc tài liệu GitHub, bài này không chép số từ trí nhớ.</td></tr>
+<tr><td>Người duyệt đi vắng cả ngày</td><td>Job nằm ở "Waiting". Lượt chạy sau cùng nhóm <code>concurrency</code> vào chỗ chờ, nhưng nhóm chỉ có <em>một</em> chỗ chờ: nếu thêm một lượt nữa vào thì lượt chờ cũ bị huỷ và không bao giờ chạy (đó là lý do job <code>scope</code> diff từ lượt xanh gần nhất, xem mục hàng chờ ở trên); hãy đặt người duyệt dự phòng, đừng tắt cổng. Artifact chứa tệp plan chỉ giữ 1 ngày (<code>retention-days: 1</code>): duyệt muộn hơn thì bước tải plan lỗi và phải chạy lại cả lượt. Thời hạn tối đa của một lượt chờ duyệt: đọc tài liệu GitHub, bài này không chép số từ trí nhớ.</td></tr>
 <tr><td>Hai PR merge sát nhau</td><td>Lượt thứ hai vào chỗ chờ; nếu có lượt thứ ba thì lượt thứ hai bị thay mà chưa chạy lần nào. Vì <code>scope</code> diff từ lượt xanh gần nhất nên thay đổi của lượt bị thay vẫn được plan trong lượt sau. Mỗi lượt plan lại trên <code>main</code>, nên plan của lượt sau phản ánh state sau lượt trước. Đó là lý do plan nằm sau merge, không chỉ trên PR.</td></tr>
 <tr><td>Tầng 20 chết giữa chừng, tầng 10 đã apply</td><td>Tệp <code>results/</code> ghi 10 "success", 20 "failure"; nhật ký có hai mục tương ứng. Sửa nguyên nhân rồi chạy lại: plan lại cho thấy chỉ còn phần chưa làm.</td></tr>
 <tr><td>Token Cloudflare chỉ-đọc hết hạn</td><td>Kiểm đêm trả mã 1 ("CHECK-FAILED") và lượt chạy đỏ. Không im lặng, vì script phân biệt mã 1 với mã 2.</td></tr>
@@ -7169,7 +7194,7 @@ hand steps: 0, hand time: 0 ms, waiting: 740 ms, machine: 196 ms</div>
 <h3>Restoring PostgreSQL: the right order, the right flags, the right proof</h3>
 <p>This part you type on your own machine (Docker + real PostgreSQL), so the lesson prints the commands and tells you what to check. Background: <code>pg_dump</code> in custom format produces a file that <code>pg_restore</code> can read (see <a href="/courses/postgresql/learn?lessonSlug=postgresql-15-1-pg-dump">PostgreSQL 15.1</a>). Four rules that the first drill usually trips on:</p>
 <ol>
-<li><strong>Start only <code>db</code> first.</strong> If the application starts first and creates its tables itself (migrations at startup), <code>pg_restore</code> collides with the tables already there. Start the database alone, wait for <code>pg_isready</code>, restore, prove it, <em>then</em> start the application.</li>
+<li><strong>Start only <code>db</code> first.</strong> If the application starts first and creates its tables itself (migrations at startup), <code>pg_restore</code> collides with the tables already there. Start the database alone, wait for <code>pg_isready</code>, restore, prove it, <em>then</em> start the application. The playbook of lesson 12.2 starts <code>api</code> as well, so if you have just run it, stop the application before calling the script below: <code>docker compose --project-directory /opt/labflow stop api</code>.</li>
 <li><strong>Restore into a clean database, inside one transaction.</strong> Use <code>--clean --if-exists</code> so any leftovers are dropped first. <code>pg_restore</code> does not stop on errors by itself; according to its own <code>--help</code> (the output below) the default is to <em>continue</em>. So add <code>--single-transaction</code>: the whole restore is one transaction, an error rolls everything back, and you never end up with a half-new, half-old database (this flag already implies stop-on-error, but keep <code>--exit-on-error</code> for clarity). <strong>The price:</strong> <code>--single-transaction</code> conflicts with <code>--jobs</code> (output below), so you lose parallel restore. For a small or medium database like this lesson's that is worth it; for a database of hundreds of GB, weigh it against the measured RTO.</li>
 <li><strong>Run <code>ANALYZE</code> after restoring.</strong> With PG ≤17 a dump carries no statistics, so a freshly restored database has nothing for the planner to choose good plans with; the first queries can be mysteriously slow (see <a href="/courses/postgresql/learn?lessonSlug=postgresql-10-3-thong-ke-uoc-luong">PostgreSQL 10.3</a>). From PG 18 a dump can carry statistics along; running <code>ANALYZE</code> is still harmless, so keep it.</li>
 <li><strong>Pin the PostgreSQL major version to match production.</strong> In Compose write <code>postgres:&lt;major&gt;</code> (your real major, for example <code>postgres:16</code>), not <code>postgres:latest</code>. A <code>latest</code> image that has jumped to a new major cannot read the data directory of the old major, and a rebuilt machine may run a newer version than production without anyone noticing. The same goes for the dump: restoring into a server <em>older</em> than the one that made the dump can fail on syntax or features it lacks, and a missing extension (such as <code>pgcrypto</code>) makes the create-extension command fail. All of these show up exactly when the building is on fire. The practice: <strong>write the server version (<code>SHOW server_version</code>) into the backup manifest</strong> next to the row count and the canary, and let the drill compare it with the version of the new server (the script below prints a <code>server_version=…</code> line for this).</li>
@@ -7418,7 +7443,7 @@ still open: M7 (due 2026-12-01)
 
 <h3>The attacker's corner: attackers read your recovery script too</h3>
 <ul>
-<li><strong>Deleting the backups as well.</strong> If the server holds a key that can write <em>and delete</em> in the backup bucket, whoever takes the server deletes the backups too — exactly when you need them most. Write-only R2 keys and bucket locks with a time limit are topics of lesson 12.3; the drill is where you <em>test</em> them instead of trusting them: try to delete a backup with the server's key and see whether it is blocked.</li>
+<li><strong>Deleting the backups as well.</strong> If the server holds a key that can write <em>and delete</em> in the backup bucket, whoever takes the server deletes the backups too — exactly when you need them most. R2 has no token that can write but not delete, so what blocks deletion is a time-limited bucket lock (lesson 12.3); the drill is where you <em>test</em> them instead of trusting them: try to delete a backup with the server's key and see whether it is blocked.</li>
 <li><strong>A tampered backup.</strong> If the checksum sits next to the file, whoever edits the file edits the checksum. The manifest should be signed or stored where a different permission writes it, just as the simulation keeps the manifest apart from the dump.</li>
 <li><strong>A recovery script that leaks secrets.</strong> Do not print passwords to logs, do not paste keys into drill notes, and scan runbook documents with a secret-detection tool before committing them.</li>
 </ul>
@@ -7825,7 +7850,7 @@ hand steps: 0, hand time: 0 ms, waiting: 740 ms, machine: 196 ms</div>
 <h3>Khôi phục PostgreSQL: đúng thứ tự, đúng cờ, đúng bằng chứng</h3>
 <p>Đây là phần bạn gõ trên máy của mình (Docker + PostgreSQL thật), nên bài in lệnh và dặn bạn kiểm điều gì. Nền tảng: <code>pg_dump</code> với định dạng custom cho ra một tệp mà <code>pg_restore</code> đọc được (xem <a href="/courses/postgresql/learn?lessonSlug=postgresql-15-1-pg-dump">PostgreSQL 15.1</a>). Bốn quy tắc mà buổi diễn tập đầu tiên thường vấp:</p>
 <ol>
-<li><strong>Chỉ bật <code>db</code> trước.</strong> Nếu ứng dụng khởi động trước và tự tạo bảng (migration lúc khởi động), thì <code>pg_restore</code> đụng bảng đã có. Bật cơ sở dữ liệu một mình, đợi <code>pg_isready</code>, khôi phục, kiểm chứng, <em>rồi</em> mới bật ứng dụng.</li>
+<li><strong>Chỉ bật <code>db</code> trước.</strong> Nếu ứng dụng khởi động trước và tự tạo bảng (migration lúc khởi động), thì <code>pg_restore</code> đụng bảng đã có. Bật cơ sở dữ liệu một mình, đợi <code>pg_isready</code>, khôi phục, kiểm chứng, <em>rồi</em> mới bật ứng dụng. Playbook của bài 12.2 bật cả <code>api</code>, nên nếu bạn vừa chạy nó thì dừng ứng dụng trước khi gọi script dưới đây: <code>docker compose --project-directory /opt/labflow stop api</code>.</li>
 <li><strong>Khôi phục vào cơ sở dữ liệu sạch, trong một giao dịch.</strong> Dùng <code>--clean --if-exists</code> để đồ cũ nếu có bị bỏ đi trước. <code>pg_restore</code> không tự dừng khi gặp lỗi; theo chính phần <code>--help</code> (output ở dưới) mặc định là <em>tiếp tục</em>. Vì vậy thêm <code>--single-transaction</code>: cả lần khôi phục là một giao dịch, có lỗi thì hoàn tác hết và không bao giờ để lại CSDL nửa mới nửa cũ (cờ này đã kéo theo dừng-khi-lỗi, nhưng giữ <code>--exit-on-error</code> cho rõ ý). <strong>Cái giá:</strong> <code>--single-transaction</code> xung đột với <code>--jobs</code> (output ở dưới), nên bạn mất khả năng khôi phục song song. Với CSDL cỡ nhỏ tới vừa như của bài này thì đáng đổi; với CSDL hàng trăm GB hãy cân lại bằng RTO đo được.</li>
 <li><strong>Chạy <code>ANALYZE</code> sau khi khôi phục.</strong> Với PG ≤17, bản dump không mang thống kê, nên cơ sở dữ liệu mới khôi phục chưa có gì để bộ lập kế hoạch chọn đường tốt; truy vấn đầu tiên có thể chậm một cách khó hiểu (xem <a href="/courses/postgresql/learn?lessonSlug=postgresql-10-3-thong-ke-uoc-luong">PostgreSQL 10.3</a>). Từ PG 18, dump có thể mang thống kê theo; chạy <code>ANALYZE</code> vẫn vô hại, nên cứ giữ.</li>
 <li><strong>Ghim phiên bản chính (major) của PostgreSQL giống production.</strong> Trong Compose viết <code>postgres:&lt;major&gt;</code> (số major thật của bạn, ví dụ <code>postgres:16</code>), không viết <code>postgres:latest</code>. Ảnh <code>latest</code> đã nhảy sang major mới thì không đọc được thư mục dữ liệu của major cũ, và một máy dựng lại có thể mang bản mới hơn production mà không ai hay. Với dump cũng vậy: khôi phục vào server <em>cũ hơn</em> bản đã dump có thể hỏng vì cú pháp hay tính năng chưa có, và thiếu một extension (như <code>pgcrypto</code>) làm lệnh tạo extension lỗi. Tất cả những lỗi này chỉ lộ ra đúng lúc cháy. Cách làm: <strong>ghi phiên bản server (<code>SHOW server_version</code>) vào biên bản sao lưu</strong> cùng số dòng và canary, rồi để buổi diễn tập đối chiếu nó với phiên bản của server mới (script dưới in dòng <code>server_version=…</code> cho việc này).</li>
@@ -8074,7 +8099,7 @@ still open: M7 (due 2026-12-01)
 
 <h3>Góc kẻ xấu: kẻ tấn công cũng đọc kịch bản khôi phục của bạn</h3>
 <ul>
-<li><strong>Xoá cả bản sao lưu.</strong> Nếu máy chủ giữ khoá ghi <em>và xoá</em> được bucket sao lưu, kẻ chiếm máy xoá luôn bản sao lưu — đúng lúc bạn cần nó nhất. Khoá R2 chỉ ghi và khoá chống xoá có hạn ở bucket là chủ đề của bài 12.3; buổi diễn tập là nơi bạn <em>kiểm</em> chúng chứ không tin chúng: thử xoá một bản sao lưu bằng khoá của máy chủ và xem có bị chặn không.</li>
+<li><strong>Xoá cả bản sao lưu.</strong> Nếu máy chủ giữ khoá ghi <em>và xoá</em> được bucket sao lưu, kẻ chiếm máy xoá luôn bản sao lưu — đúng lúc bạn cần nó nhất. R2 không có token "ghi được mà không xoá được", nên thứ chặn xoá là khoá bucket có thời hạn (bucket lock, bài 12.3); buổi diễn tập là nơi bạn <em>kiểm</em> chúng chứ không tin chúng: thử xoá một bản sao lưu bằng khoá của máy chủ và xem có bị chặn không.</li>
 <li><strong>Bản sao lưu bị sửa.</strong> Checksum nằm cùng chỗ với tệp thì kẻ sửa tệp sửa luôn checksum. Biên bản (manifest) nên được ký hoặc đặt ở nơi quyền ghi khác, như bài mô phỏng giữ biên bản tách khỏi tệp dump.</li>
 <li><strong>Kịch bản khôi phục lộ bí mật.</strong> Đừng in mật khẩu vào log, đừng chép khoá vào ghi chú buổi diễn tập, và quét tài liệu runbook bằng công cụ phát hiện bí mật trước khi đưa vào repo.</li>
 </ul>
@@ -8226,10 +8251,10 @@ still open: M7 (due 2026-12-01)
     ├── playbooks/site.yml          Ansible playbook
     ├── scripts/smoke.sh            smoke test after a deploy
     └── so-viec-tay.yml             ledger of work still done by hand</code></pre>
-<p>Create the folders and install the only package (<code>js-yaml</code>, to read YAML). You installed Terraform, gitleaks and shellcheck in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>; if one is missing, the grader will turn the matching gate red, which is correct behaviour.</p>
+<p>Create the folders and install the only package (<code>js-yaml</code>, to read YAML). You installed Terraform in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>. Install gitleaks and shellcheck now if you do not have them: <code>brew install gitleaks shellcheck</code> on macOS; on Ubuntu/WSL <code>sudo apt install shellcheck</code>, and download gitleaks from the releases page of the project (link at the end). If one is missing, the grader will turn the matching gate red, which is correct behaviour.</p>
 <pre><code class="language-bash">mkdir -p lab12/repo/live/10-network lab12/repo/live/20-data lab12/repo/playbooks lab12/repo/scripts
 cd lab12
-npm install js-yaml</code></pre>
+npm install js-yaml@4</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (you type it on your own machine) — on your machine you should see:</strong> a <code>node_modules/js-yaml</code> folder appears and the command ends without errors. <strong>Done when:</strong> <code>node -e "import('js-yaml').then(m =&gt; console.log(typeof m.default.load))"</code> prints <code>function</code>.</p></div>
 <h4>live/10-network/main.tf (the disposable layer)</h4>
 <p>Three DNS records are generated with <code>for_each</code> from one variable; the server address comes from the server resource itself, so DNS always follows the server (the dependency graph, lesson 3.3). The <code>check</code> block is the 12.1 guard: only <code>ssh</code> may skip the proxy. Note that <code>check</code> <strong>only warns</strong>; it does not block <code>plan</code> or <code>apply</code>, so a DNS-only record is still created and Terraform just prints a warning. To really block it, use a <code>precondition</code> (in the resource's <code>lifecycle</code>) or let a CI gate read the warning and turn the PR red.</p>
@@ -8393,7 +8418,7 @@ echo "smoke test ok: $URL answered 200"</code></pre>
 <li><strong>A gate never throws</strong>: a crashing gate (a missing tool, a broken file) counts as a failed gate, with the reason. A grader that is "green because it crashed" is the most dangerous kind.</li>
 <li><strong>It works on a copy</strong>: the grader copies the repo to a temporary folder and builds and destroys there. It never touches your original, and the result carries no stale state.</li>
 </ul>
-<pre><code class="language-javascript">// cham.mjs - the "rebuild from zero" examiner. Node 22+, one package: npm install js-yaml
+<pre><code class="language-javascript">// cham.mjs - the "rebuild from zero" examiner. Node 22+, one package: npm install js-yaml@4
 // Run it as: node cham.mjs repo
 import fs from 'node:fs';
 import os from 'node:os';
@@ -8432,7 +8457,7 @@ const GATES = [
     const g = run('gitleaks', ['dir', w, '--no-banner', '--redact', '--report-format', 'json', '--report-path', rep], w);
     // A missing folder also exits with 1 (same as "leaks found"), so the exit code is not enough:
     // a clean answer must come with proof that the tool scanned something.
-    if (g.code === 0 &amp;&amp; !/scanned ~[0-9]+ bytes/.test(g.text)) return { ok: false, note: 'gitleaks did not say it scanned anything' };
+    if (!/scanned ~[1-9][0-9]* bytes/.test(g.text)) return { ok: false, note: 'gitleaks did not say it scanned anything' };
     const found = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')) : [];
     return { ok: found.length === 0, note: found.map((f) =&gt; &#96;&#36;{f.RuleID} in &#36;{f.File.replace(w + path.sep, '')}&#96;).join('; ') };
   }],
@@ -8745,7 +8770,7 @@ guard gate: PASS - destroy was still refused</div>
 <li><strong>Read-only first.</strong> Run <code>fmt</code>, <code>validate</code> and <code>plan</code> against the dev environment. Do not <code>apply</code> anything, and ask who holds write access to the state before you try anything.</li>
 <li><strong>Read the plan like a cost estimate.</strong> The plan of an inherited repo is often not empty on day one (drift left by people who edited by hand). Write down every difference and ask; do not "apply to make it clean".</li>
 <li><strong>Every change through a pull request</strong> with a plan attached and a reviewer; apply from a pipeline with approval (lesson 12.3), not from a laptop.</li>
-<li><strong>Run the gates like the ten in this lab</strong>, placed in the pipeline the client chose: GitHub Actions, GitLab CI or Jenkins. Different place to run, same gates. The <a href="/courses/jenkins-gitlab-ci">Jenkins &amp; GitLab CI</a> course will teach each platform (it is still an "in preparation" outline), and <a href="/courses/devsecops">DevSecOps</a> teaches deeper scanning (also an outline for now).</li>
+<li><strong>Run the gates like the ten in this lab</strong>, placed in the pipeline the client chose: GitHub Actions, GitLab CI or Jenkins. Different place to run, same gates. The <a href="/courses/jenkins-gitlab-ci">Jenkins &amp; GitLab CI</a> course teaches each platform, and <a href="/courses/devsecops">DevSecOps</a> teaches deeper scanning.</li>
 <li><strong>Runbooks</strong> for a broken state, a stuck lock, an expired token, and for the periodic restore drill. The newest person is often handed the runbook, because they are the only one who is not used to "everyone knows".</li>
 </ol>
 
@@ -8949,10 +8974,10 @@ F8b  gates failed: (none)</div>
     ├── playbooks/site.yml          playbook Ansible
     ├── scripts/smoke.sh            kiểm khói sau deploy
     └── so-viec-tay.yml             sổ việc còn làm tay</code></pre>
-<p>Tạo khung thư mục và cài gói duy nhất (<code>js-yaml</code>, để đọc YAML). Terraform, gitleaks và shellcheck bạn đã cài ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>; thiếu cái nào thì máy chấm sẽ báo cửa tương ứng đỏ, đó là hành vi đúng.</p>
+<p>Tạo khung thư mục và cài gói duy nhất (<code>js-yaml</code>, để đọc YAML). Terraform bạn đã cài ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>. Chưa có gitleaks và shellcheck thì cài ngay: macOS <code>brew install gitleaks shellcheck</code>; Ubuntu/WSL <code>sudo apt install shellcheck</code>, còn gitleaks tải ở trang phát hành của dự án (link cuối bài). Thiếu cái nào thì máy chấm sẽ báo cửa tương ứng đỏ, đó là hành vi đúng.</p>
 <pre><code class="language-bash">mkdir -p lab12/repo/live/10-network lab12/repo/live/20-data lab12/repo/playbooks lab12/repo/scripts
 cd lab12
-npm install js-yaml</code></pre>
+npm install js-yaml@4</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (người học tự gõ trên máy mình) — trên máy bạn, cần thấy:</strong> thư mục <code>node_modules/js-yaml</code> xuất hiện, lệnh kết thúc không lỗi. <strong>Đạt khi:</strong> <code>node -e "import('js-yaml').then(m =&gt; console.log(typeof m.default.load))"</code> in <code>function</code>.</p></div>
 <h4>live/10-network/main.tf (tầng bỏ đi dựng lại được)</h4>
 <p>Ba bản ghi DNS sinh bằng <code>for_each</code> từ một biến; địa chỉ máy lấy từ chính tài nguyên máy nên DNS luôn đi theo máy (đồ thị phụ thuộc, bài 3.3). Khối <code>check</code> là chốt của 12.1: chỉ <code>ssh</code> được phép không qua proxy. Lưu ý: <code>check</code> <strong>chỉ cảnh báo</strong>, không chặn <code>plan</code> hay <code>apply</code>; một bản ghi DNS-only vẫn được tạo, Terraform chỉ in cảnh báo. Muốn chặn thật thì dùng <code>precondition</code> (trong <code>lifecycle</code> của resource) hoặc để cổng CI đọc cảnh báo và bắt PR đỏ.</p>
@@ -9116,7 +9141,7 @@ echo "smoke test ok: $URL answered 200"</code></pre>
 <li><strong>Cửa không bao giờ ném lỗi ra ngoài</strong>: cửa sập (thiếu công cụ, tệp hỏng) được tính là cửa rớt, kèm lý do. Máy chấm "xanh vì sập" là loại hỏng nguy hiểm nhất.</li>
 <li><strong>Chạy trên bản sao</strong>: máy chấm chép repo sang thư mục tạm rồi dựng và phá ở đó. Nó không bao giờ đụng bản của bạn, và kết quả không dính trạng thái cũ.</li>
 </ul>
-<pre><code class="language-javascript">// cham.mjs - máy chấm bài thi "dựng lại từ số 0". Node 22+, một gói: npm install js-yaml
+<pre><code class="language-javascript">// cham.mjs - máy chấm bài thi "dựng lại từ số 0". Node 22+, một gói: npm install js-yaml@4
 // Chạy bằng: node cham.mjs repo
 import fs from 'node:fs';
 import os from 'node:os';
@@ -9155,7 +9180,7 @@ const GATES = [
     const g = run('gitleaks', ['dir', w, '--no-banner', '--redact', '--report-format', 'json', '--report-path', rep], w);
     // Thư mục không có cũng thoát bằng mã 1 (giống "có lộ bí mật"), nên chỉ nhìn mã thoát là chưa đủ:
     // câu trả lời "sạch" phải kèm bằng chứng là công cụ đã quét được thứ gì đó.
-    if (g.code === 0 &amp;&amp; !/scanned ~[0-9]+ bytes/.test(g.text)) return { ok: false, note: 'gitleaks did not say it scanned anything' };
+    if (!/scanned ~[1-9][0-9]* bytes/.test(g.text)) return { ok: false, note: 'gitleaks did not say it scanned anything' };
     const found = fs.existsSync(rep) ? JSON.parse(fs.readFileSync(rep, 'utf8')) : [];
     return { ok: found.length === 0, note: found.map((f) =&gt; &#96;&#36;{f.RuleID} in &#36;{f.File.replace(w + path.sep, '')}&#96;).join('; ') };
   }],
@@ -9468,7 +9493,7 @@ guard gate: PASS - destroy was still refused</div>
 <li><strong>Chỉ đọc trước.</strong> Chạy <code>fmt</code>, <code>validate</code>, và <code>plan</code> trên môi trường dev. Chưa <code>apply</code> gì, và hỏi ai giữ quyền ghi vào state trước khi bạn thử bất cứ thứ gì.</li>
 <li><strong>Đọc plan như bản dự toán.</strong> Plan của repo kế thừa thường không rỗng ngay từ ngày đầu (drift do người cũ sửa tay). Ghi lại từng dòng khác và hỏi, đừng "apply cho sạch".</li>
 <li><strong>Mọi thay đổi qua pull request</strong> có bản plan đính kèm và một người review; apply từ đường ống có duyệt (bài 12.3), không từ laptop.</li>
-<li><strong>Chạy cổng như mười cửa ở lab này</strong>, đặt trong đường ống mà khách chọn: GitHub Actions, GitLab CI hoặc Jenkins. Khác nơi chạy, cùng cổng. Khoá <a href="/courses/jenkins-gitlab-ci">Jenkins &amp; GitLab CI</a> sẽ dạy từng nền tảng (khoá này hiện còn khung "Đang soạn"), và <a href="/courses/devsecops">DevSecOps</a> dạy quét sâu hơn (cũng còn khung).</li>
+<li><strong>Chạy cổng như mười cửa ở lab này</strong>, đặt trong đường ống mà khách chọn: GitHub Actions, GitLab CI hoặc Jenkins. Khác nơi chạy, cùng cổng. Khoá <a href="/courses/jenkins-gitlab-ci">Jenkins &amp; GitLab CI</a> dạy từng nền tảng, và <a href="/courses/devsecops">DevSecOps</a> dạy quét sâu hơn.</li>
 <li><strong>Runbook</strong> cho state hỏng, khoá kẹt, token hết hạn, và cho buổi diễn tập phục hồi định kỳ. Người mới nhất thường là người được giao viết runbook, vì họ là người duy nhất chưa quen với "ai cũng biết".</li>
 </ol>
 
@@ -9724,9 +9749,9 @@ F8b  gates failed: (none)</div>
             "question": "The data layer has a bucket resource with prevent_destroy = true, and its name is built from the environment variable: \"labflow-\" + var.env + \"-uploads\". A teammate's pull request changes the default of env from \"prod\" to \"dev\" \"just to try\". CI runs terraform plan. What happens?|||Tầng dữ liệu có một tài nguyên bucket với prevent_destroy = true, và tên bucket ghép từ biến môi trường: \"labflow-\" + var.env + \"-uploads\". Pull request của một đồng đội đổi mặc định của env từ \"prod\" sang \"dev\" \"để thử\". CI chạy terraform plan. Chuyện gì xảy ra?",
             "options": [
               "Terraform renames the bucket in place and the objects stay|||Terraform đổi tên bucket tại chỗ và các đối tượng vẫn còn nguyên",
-              "The plan stops with \"Instance cannot be destroyed\", because a new name means replace (destroy + create). The lock is only a speed bump: a commit that deletes the lifecycle block makes the same change plan as \"1 to add, 1 to destroy\", so read the diff for removed locks|||Plan dừng với \"Instance cannot be destroyed\", vì tên mới nghĩa là thay thế (xoá rồi tạo). Chốt chỉ là một gờ giảm tốc: một commit xoá khối lifecycle làm đúng thay đổi đó lập thành \"1 to add, 1 to destroy\", nên hãy đọc diff để thấy chốt bị gỡ",
+              "The plan stops with \"Instance cannot be destroyed\", because a new name means destroy + create|||Plan dừng với \"Instance cannot be destroyed\", vì tên mới nghĩa là xoá rồi tạo",
               "Terraform creates the new bucket first, copies the objects, then deletes the old one|||Terraform tạo bucket mới trước, chép đối tượng sang, rồi mới xoá bucket cũ",
-              "The plan succeeds and only the later apply is refused, after the new bucket is already created|||Plan chạy qua và chỉ lúc apply mới bị từ chối, sau khi bucket mới đã được tạo"
+              "The plan succeeds and only the later apply is refused, after the new bucket is already created|||Plan chạy qua và chỉ lúc apply mới bị từ chối, sau khi bucket mới đã được tạo xong"
             ],
             "correctIndex": 1,
             "points": 1,
@@ -9735,10 +9760,10 @@ F8b  gates failed: (none)</div>
           {
             "question": "A pull request adds the DNS record \"admin\" with proxied = false. The repo has a check block \"origin_address_hidden\" that asserts every record is proxied unless it is on the allowed list. The apply job runs terraform apply -auto-approve after the merge. What do you see?|||Một pull request thêm bản ghi DNS \"admin\" với proxied = false. Repo có khối check \"origin_address_hidden\" khẳng định mọi bản ghi đều bật proxy trừ khi nằm trong danh sách cho phép. Job apply chạy terraform apply -auto-approve sau khi merge. Bạn thấy gì?",
             "options": [
-              "An error, the apply stops and the record is not created|||Một lỗi, apply dừng và bản ghi không được tạo",
-              "Terraform pauses and asks the reviewer to confirm the failed assertion|||Terraform tạm dừng và hỏi người duyệt xác nhận phép khẳng định đã hỏng",
+              "An error, \"Check block assertion failed\"; the apply stops there and the record is not created|||Một lỗi \"Check block assertion failed\"; apply dừng ở đó và bản ghi không được tạo",
+              "Terraform pauses the job and waits for the reviewer to confirm the failed assertion|||Terraform tạm dừng job và chờ người duyệt xác nhận phép khẳng định đã hỏng",
               "Nothing at all: a check block is only evaluated by terraform test|||Không thấy gì cả: khối check chỉ được chạy bởi terraform test",
-              "Only a warning, \"Check block assertion failed\"; the apply finishes with exit code 0 and the exposed record exists. To block it you need a gate that fails: a precondition on the resource, or a scanner/policy step in the pipeline|||Chỉ một cảnh báo \"Check block assertion failed\"; apply vẫn xong với mã thoát 0 và bản ghi lộ máy gốc đã tồn tại. Muốn chặn thật cần một cổng biết làm đỏ: precondition trên tài nguyên, hoặc bước máy quét/chính sách trong pipeline"
+              "A warning, \"Check block assertion failed\"; the apply still succeeds and the record exists|||Một cảnh báo \"Check block assertion failed\"; apply vẫn thành công và bản ghi được tạo"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -9747,9 +9772,9 @@ F8b  gates failed: (none)</div>
           {
             "question": "The backup script runs pg_dump | gzip > file.gz without pipefail, and the database container is stopped tonight. The log says \"uploaded\" and \"done\", and the size on R2 equals the size on the server. What is true?|||Script sao lưu chạy pg_dump | gzip > file.gz mà không có pipefail, và đêm nay container cơ sở dữ liệu đã dừng. Nhật ký ghi \"uploaded\" và \"done\", kích thước trên R2 bằng kích thước trên máy chủ. Điều nào đúng?",
             "options": [
-              "Levels 1–3 of the evidence (cron line, script finished, file elsewhere with the right size) are all green, yet the file is a 20-byte gzip of nothing. Only level 4, restoring into a throwaway PostgreSQL and counting tables, turns red; cheap guards are pipefail or a plain redirect plus a minimum-size floor|||Các mức 1–3 của bằng chứng (dòng cron, script chạy xong, tệp ở nơi khác đúng kích thước) đều xanh, mà tệp chỉ là gzip 20 byte của khoảng trống. Chỉ mức 4, khôi phục vào một PostgreSQL dùng một lần rồi đếm bảng, mới đỏ; chốt rẻ là pipefail hoặc chuyển hướng thẳng cộng ngưỡng kích thước tối thiểu",
-              "gzip fails by itself when its input is empty, so the script would have stopped|||gzip tự báo lỗi khi đầu vào rỗng, nên script đã dừng rồi",
-              "The size comparison with R2 proves the dump is complete|||Phép so kích thước với R2 chứng minh bản dump đầy đủ",
+              "The file is an empty gzip of about 20 bytes; only a test restore into a throwaway PostgreSQL would reveal it|||Tệp là một gzip rỗng khoảng 20 byte; chỉ khi thử khôi phục vào một PostgreSQL tạm mới lộ ra",
+              "gzip fails by itself when its input is empty, so the script stopped and the log lines come from last night|||gzip tự báo lỗi khi đầu vào rỗng, nên script đã dừng và các dòng nhật ký là của đêm trước",
+              "The size comparison with R2 proves that the dump is complete, so no further test is needed tonight|||Phép so kích thước với R2 chứng minh bản dump đầy đủ, nên đêm nay không cần kiểm gì thêm",
               "The backup is fine because the exit code of the pipeline is 1 and cron reports it|||Bản sao lưu ổn vì mã thoát của dòng ống là 1 và cron sẽ báo"
             ],
             "correctIndex": 0,
@@ -9759,9 +9784,9 @@ F8b  gates failed: (none)</div>
           {
             "question": "site.yml has a pre_task whose assert has ONE condition: postgres_password matches ^[A-Za-z0-9_-]{16,}$. A teammate forgets to replace the template value CHANGE_ME_at_least_16_chars and runs the playbook. What does that assertion do?|||site.yml có một pre_task có phép assert chỉ MỘT điều kiện: postgres_password khớp ^[A-Za-z0-9_-]{16,}$. Một đồng đội quên thay giá trị mẫu CHANGE_ME_at_least_16_chars rồi chạy playbook. Phép assert đó làm gì?",
             "options": [
-              "It stops the run, because a password made of a placeholder word is too predictable|||Nó dừng lần chạy, vì mật khẩu là một từ giữ chỗ thì quá dễ đoán",
+              "It stops the run, because a password made of a placeholder word is too predictable for the pattern|||Nó dừng lần chạy, vì mật khẩu là một từ giữ chỗ thì quá dễ đoán đối với mẫu này",
               "It stops the run, because the underscore is not allowed in the pattern|||Nó dừng lần chạy, vì dấu gạch dưới không được phép trong mẫu",
-              "It lets the run continue: the placeholder has only letters, digits and underscores and is 16+ characters, so the database is created with that password. Only a second condition, \"the value does not start with CHANGE_ME\", stops it|||Nó cho lần chạy đi tiếp: giá trị giữ chỗ chỉ có chữ, số, gạch dưới và dài từ 16 ký tự, nên cơ sở dữ liệu được tạo với đúng mật khẩu đó. Chỉ một điều kiện thứ hai, \"giá trị không bắt đầu bằng CHANGE_ME\", mới chặn được",
+              "It lets the run continue: the placeholder fits the pattern, so it becomes the real password|||Nó cho lần chạy đi tiếp: giá trị giữ chỗ khớp mẫu nên trở thành mật khẩu thật",
               "It lets the run continue, but Ansible Vault then refuses to encrypt the placeholder|||Nó cho lần chạy đi tiếp, nhưng sau đó Ansible Vault từ chối mã hoá giá trị giữ chỗ"
             ],
             "correctIndex": 2,
@@ -9774,7 +9799,7 @@ F8b  gates failed: (none)</div>
               "The hash check is too strict: remove it and run terraform apply -auto-approve so the night is not lost|||Phép kiểm mã băm quá khắt khe: bỏ nó đi và chạy terraform apply -auto-approve để khỏi mất đêm",
               "Harmless: Terraform checks plan files itself, so the hash check is a duplicate|||Vô hại: Terraform tự kiểm tệp plan rồi, phép kiểm mã băm chỉ là thừa",
               "Recompute the hash from the file you have and put that value in the manifest, then apply|||Tính lại mã băm từ tệp đang có, ghi giá trị đó vào bảng kê rồi apply",
-              "Stop: the file in front of the apply job is not the bytes the plan job hashed and the reviewer approved (damaged, swapped or from another run). Apply nothing, run the plan job again and let a person approve the new plan|||Dừng: tệp trước mặt job apply không phải những byte mà job plan đã băm và người duyệt đã duyệt (hỏng, bị thay hoặc của lượt khác). Không apply gì, chạy lại job plan và để một người duyệt plan mới"
+              "Stop: this is not the file the reviewer approved; run the plan job again and get a new approval|||Dừng: đây không phải tệp mà người duyệt đã duyệt; chạy lại job plan và xin duyệt lại"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -9784,8 +9809,8 @@ F8b  gates failed: (none)</div>
             "question": "For three nights the nightly check of the data layer prints \"CHECK-FAILED: terraform init failed\" and exits 1 (the backend token expired). The other layers print OK. How should you read it?|||Ba đêm liền, lượt kiểm đêm của tầng dữ liệu in \"CHECK-FAILED: terraform init failed\" và thoát 1 (token của backend hết hạn). Các tầng khác in OK. Bạn đọc chuyện này thế nào?",
             "options": [
               "As green: no drift was reported, so the data layer matches the code|||Là xanh: không thấy báo drift, vậy tầng dữ liệu khớp mã",
-              "As a third outcome, neither OK nor drift: the check did not run, so the state of that layer is unknown. Fix the token and alert it separately from drift (exit 2)|||Là kết cục thứ ba, không phải OK cũng không phải drift: lượt kiểm chưa chạy được, nên tình trạng tầng đó là CHƯA BIẾT. Sửa token và báo động riêng, khác với drift (thoát 2)",
-              "As drift: run terraform apply on the layer to bring it back to the code|||Là drift: chạy terraform apply cho tầng đó để đưa nó về đúng mã",
+              "As a third outcome: the check did not run, so that layer is unknown; fix the token|||Là kết cục thứ ba: lượt kiểm chưa chạy, nên tầng đó là chưa biết; sửa token",
+              "As drift: run terraform apply on the data layer to bring it back to what the code says|||Là drift: chạy terraform apply cho tầng dữ liệu để đưa nó về đúng những gì mã ghi",
               "As noise: exit code 1 and exit code 0 mean the same to a workflow, so ignore it|||Là nhiễu: với workflow, mã thoát 1 và mã thoát 0 như nhau, nên bỏ qua"
             ],
             "correctIndex": 1,
@@ -9795,9 +9820,9 @@ F8b  gates failed: (none)</div>
           {
             "question": "Your disaster drill gives these times: last usable backup 02:00, disaster 14:20, timer started 14:35, web alive for real 15:20. The target is \"lose at most 1 hour of data, be back within 2 hours\". Which conclusion and next step are right?|||Buổi diễn tập thảm hoạ cho các mốc: bản sao lưu dùng được cuối cùng 02:00, thảm hoạ 14:20, bấm giờ 14:35, web sống thật 15:20. Mục tiêu là \"mất tối đa 1 giờ dữ liệu, sống lại trong 2 giờ\". Kết luận và bước tiếp theo nào đúng?",
             "options": [
-              "Both targets are met, the rebuild took only 45 minutes|||Cả hai mục tiêu đều đạt, dựng lại chỉ mất 45 phút",
+              "Both targets are met, because the rebuild itself took only 45 minutes from the moment the timer started|||Cả hai mục tiêu đều đạt, vì việc dựng lại chỉ mất 45 phút tính từ lúc bấm giờ",
               "The RTO is the problem: shorten the rebuild with a Packer image before anything else|||RTO là vấn đề: rút ngắn việc dựng lại bằng image Packer trước mọi việc khác",
-              "The RPO is the problem (12 h 20 min of data lost against 1 h allowed) while the RTO (1 h from the disaster) is fine: back up more often or stream the transaction log; the rebuild speed is not what missed the target|||RPO là vấn đề (mất 12 giờ 20 phút dữ liệu trong khi chỉ cho phép 1 giờ) còn RTO (1 giờ kể từ thảm hoạ) thì ổn: sao lưu dày hơn hoặc lưu liên tục nhật ký giao dịch; tốc độ dựng lại không phải thứ làm hụt mục tiêu",
+              "The RPO is the problem (12 h 20 min of data lost), the RTO is fine: back up more often|||RPO là vấn đề (mất 12 giờ 20 phút dữ liệu), RTO thì ổn: hãy sao lưu dày hơn",
               "Both are missed, because detection time is not counted|||Cả hai đều hụt, vì thời gian phát hiện không được tính"
             ],
             "correctIndex": 2,
@@ -9807,9 +9832,9 @@ F8b  gates failed: (none)</div>
           {
             "question": "The lab's grader has a \"secrets\" gate that goes green when gitleaks reports no findings. The repo folder was moved, the gate still scans the old path, which now exists but is empty, and the gate stays green for weeks. What do you add so this cannot happen silently?|||Máy chấm của lab có cửa \"secrets\" xanh khi gitleaks không báo phát hiện nào. Thư mục repo đã được chuyển chỗ, cửa vẫn quét đường dẫn cũ, giờ vẫn tồn tại nhưng rỗng, và cửa xanh suốt nhiều tuần. Bạn thêm gì để chuyện này không xảy ra âm thầm?",
             "options": [
-              "Proof that the tool really scanned (bytes scanned above zero) and a planted bait file that the gate must catch; a gate that has never gone red is not yet known to work|||Bằng chứng rằng công cụ đã THẬT SỰ quét (số byte đã quét lớn hơn 0) và một tệp mồi cài sẵn mà cửa phải bắt được; cửa chưa từng đỏ thì chưa biết nó có chạy hay không",
-              "Nothing: exit code 0 means the repo is clean, which is what the gate wanted to know|||Không cần gì: mã thoát 0 nghĩa là repo sạch, đúng điều cửa muốn biết",
-              "Treat any non-zero exit code as \"a secret was found\" and page the team|||Coi mọi mã thoát khác 0 là \"đã thấy bí mật\" và gọi cả đội",
+              "Proof that something was scanned (bytes above zero) and a planted bait the gate must catch|||Bằng chứng đã quét được gì đó (số byte lớn hơn 0) và một mồi mà cửa phải bắt",
+              "Nothing: exit code 0 means the repo is clean, which is exactly what the gate wanted to know|||Không cần gì: mã thoát 0 nghĩa là repo sạch, đúng điều mà cửa này muốn biết",
+              "Treat any non-zero exit code of gitleaks as \"a secret was found\" and page the whole team|||Coi mọi mã thoát khác 0 của gitleaks là \"đã thấy bí mật\" và gọi cả đội dậy",
               "Run gitleaks twice and compare the two reports|||Chạy gitleaks hai lần rồi so hai báo cáo"
             ],
             "correctIndex": 0,

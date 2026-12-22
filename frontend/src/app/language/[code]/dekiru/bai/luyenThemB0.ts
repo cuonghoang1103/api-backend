@@ -6182,7 +6182,7 @@ export const LUYEN_THEM_B0: Lesson[] = [
         "t": "note",
         "title": "Học thế nào",
         "items": [
-          "Đây là cầu nối sang Bài 1: toàn bộ từ dưới đây là **từ của danh sách cô phát cho Bài 1–2**, viết bằng kana (chưa cần chữ Hán).",
+          "Đây là cầu nối sang Bài 1: toàn bộ từ dưới đây là **từ của danh sách của môn cho Bài 1–2**, viết bằng kana (chưa cần chữ Hán).",
           "🟢 đọc từ → romaji · 🟡 đọc từ → nghĩa, romaji → chữ · 🔴 đọc cả câu tự giới thiệu, ghép chữ thành từ, viết tay.",
           "Đọc to từng từ trước khi chọn. Gặp từ có っ, ー, ゃゅょ thì đếm nhịp bằng tay."
         ]

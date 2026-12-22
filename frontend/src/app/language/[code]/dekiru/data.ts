@@ -34,7 +34,7 @@ const INTRO: Lesson = {
     { t: 'h', text: 'Khoá này dạy gì?' },
     {
       t: 'p',
-      text: 'Khoá đi theo đúng giáo trình **できる日本語 初級** (Dekiru Nihongo – Sơ cấp) mà lớp đang học, từ **Bài 0** (bảng chữ hiragana, katakana) đến **Bài 15** — trọn cuốn sách (124 điểm ngữ pháp). Mỗi bài có: **hội thoại** theo tình huống, **từ vựng** (đúng danh sách từ mới cô phát), **ngữ pháp** đóng khung kèm mẫu câu hỏi–đáp, **chữ Hán**, **luyện nghe**, **luyện nói** theo dạng thi, và **bài tập có đáp án**.',
+      text: 'Khoá đi theo đúng giáo trình **できる日本語 初級** (Dekiru Nihongo – Sơ cấp) mà lớp đang học, từ **Bài 0** (bảng chữ hiragana, katakana) đến **Bài 15** — trọn cuốn sách (124 điểm ngữ pháp). Mỗi bài có: **hội thoại** theo tình huống, **từ vựng** (đúng danh sách từ mới của môn), **ngữ pháp** đóng khung kèm mẫu câu hỏi–đáp, **chữ Hán**, **luyện nghe**, **luyện nói** theo dạng thi, và **bài tập có đáp án**.',
     },
     {
       t: 'note',
@@ -51,7 +51,7 @@ const INTRO: Lesson = {
       title: 'Mẹo: chạm vào chữ Hán + mục tra cứu chia động từ',
       items: [
         '**Chạm vào một chữ Hán bất kỳ** trong bài (bảng chữ Hán, câu đọc, chữ có furigana) để mở thẻ chữ đó: **hoạt hình thứ tự nét**, Hán Việt, On/Kun, cách nhớ, **các từ đi chung** (kể cả từ ghép với chữ đã học ở bài trước), câu ví dụ và ô tập viết.',
-        'Mỗi bài có mục **"Chữ Hán của lớp"** ngay sau phần chữ Hán cũ: Bài 5 đúng 12 chữ trên slide của cô; các bài khác là danh sách dự kiến, sẽ khớp slide khi có ảnh.',
+        'Mỗi bài có mục **"Chữ Hán của lớp"** ngay sau phần chữ Hán cũ: Bài 5 đúng 12 chữ trên slide của môn; các bài khác là danh sách dự kiến, sẽ khớp slide khi có ảnh.',
         'Mục **"Chia động từ & tính từ"** (ở mục lục, ngay dưới Mở đầu): nhận biết nhóm I/II/III, bảng đổi đuôi mọi thể trong sách, mỗi thể dùng trong mẫu câu nào, ô tra nhanh và bài luyện chia.',
       ],
     },
@@ -141,6 +141,7 @@ export const DEKIRU = defineCourse({
   unit: 'Bài',
   shownNum: (n) => n - 1,
   badgeWord: 'Bài',
+  buoiPhu: (d) => (d.title ?? '').startsWith('語彙'),
   intro: INTRO,
   extras: [CHIA, ON_THE, DE_LUYEN_67, ...ON_113, ...ON_CUOI_KY],
   ghim: KANA_PRACTICE,

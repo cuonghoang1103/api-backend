@@ -273,12 +273,12 @@ const TU_VUNG: Lesson = {
   id: 'b3-tu-vung',
   kind: 'vocab',
   title: 'Từ vựng — 80 từ của bài 3',
-  goal: 'Đọc, hiểu và dùng được đủ 80 từ trong danh sách từ mới bài 3 của cô: giờ giấc, nơi chốn, sự kiện, đồ ăn, 14 động từ.',
+  goal: 'Đọc, hiểu và dùng được đủ 80 từ trong danh sách từ mới bài 3 của môn: giờ giấc, nơi chốn, sự kiện, đồ ăn, 14 động từ.',
   minutes: 40,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **80 từ** trong danh sách "Từ mới bài 3" cô phát, chia thành 8 nhóm để dễ nhớ. Mỗi câu ví dụ chỉ dùng từ của bài 1–3, nên bạn đọc là hiểu và **nói lại được ngay**. Mẹo: học nhóm **G (14 động từ)** thật kỹ — cả bài ngữ pháp xoay quanh chúng.',
+      text: 'Đủ **80 từ** trong danh sách "Từ mới bài 3" của môn, chia thành 8 nhóm để dễ nhớ. Mỗi câu ví dụ chỉ dùng từ của bài 1–3, nên bạn đọc là hiểu và **nói lại được ngay**. Mẹo: học nhóm **G (14 động từ)** thật kỹ — cả bài ngữ pháp xoay quanh chúng.',
     },
 
     { t: 'h', text: 'A. Thời gian (15 từ)' },
@@ -425,7 +425,7 @@ const TU_VUNG: Lesson = {
       t: 'note',
       title: 'Nhầm hay gặp',
       items: [
-        '{家|うち} trong danh sách của cô đọc là **うち** (nhà mình). Chữ này còn đọc いえ (ngôi nhà) — trong bài 3 luôn nói **うちへ{帰|かえ}ります**, **うちで**…',
+        '{家|うち} trong danh sách của môn đọc là **うち** (nhà mình). Chữ này còn đọc いえ (ngôi nhà) — trong bài 3 luôn nói **うちへ{帰|かえ}ります**, **うちで**…',
         '{来|き}ます (đến) và {聞|き}きます (nghe) đều bắt đầu bằng き — {来|き}ます chỉ có **2 chữ** き・ます, {聞|き}きます có **3 chữ** き・き・ます.',
         '{昼|ひる} là buổi trưa, **{昼|ひる}ごはん** là bữa trưa; {朝|あさ} là buổi sáng, **{朝|あさ}ご{飯|はん}** là bữa sáng. Đừng nói ~~{朝|あさ}を{食|た}べます~~.',
         'Thể thao, internet, làm thêm, homestay… đều đi với **します**: スキーをします, インターネットをします, アルバイトをします, ホームステイをします.',
@@ -433,7 +433,7 @@ const TU_VUNG: Lesson = {
     },
     {
       t: 'table',
-      caption: 'Từ bổ sung (không có trong danh sách của cô nhưng xuất hiện trong bài và đề thi)',
+      caption: 'Từ bổ sung (không có trong danh sách của môn nhưng xuất hiện trong bài và đề thi)',
       head: ['Từ', 'Romaji', 'Nghĩa'],
       rows: [
         ['{週末|しゅうまつ}', 'shūmatsu', 'cuối tuần'],
@@ -1781,7 +1781,7 @@ const NOI: Lesson = {
     },
     {
       t: 'table',
-      caption: 'Tranh 1 — hai biển giờ (bài luyện nói của cô)',
+      caption: 'Tranh 1 — hai biển giờ (bài luyện nói của môn)',
       head: ['Biển', 'Giờ mở', 'Ngày nghỉ (Closed)'],
       rows: [
         ['A', '6:00 AM 〜 7:15 PM', 'Wed ({水曜日|すいようび})'],

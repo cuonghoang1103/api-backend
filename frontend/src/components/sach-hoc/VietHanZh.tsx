@@ -7,10 +7,11 @@
  * Mỗi chữ: xem chạy thứ tự nét → tô theo nét mờ → tự viết không nhìn (máy bắt
  * nét sai). Đếm số nét sai lần tự viết gần nhất để người học biết chữ nào cần luyện.
  */
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Play, PenLine, Brain, RotateCcw } from 'lucide-react';
 import { HanziWriterBox, type HanziWriterHandle, type WriterMode } from '@/components/language/hanzi/HanziWriterBox';
 import type { Block } from './types';
+import { ChuHan, useTrungMoi } from './vo/khoiTrung';
 import s from './course.module.css';
 
 function MotChu({ c }: { c: string }) {
@@ -19,6 +20,9 @@ function MotChu({ c }: { c: string }) {
   const [kq, setKq] = useState<number | null>(null);
   const [nets, setNets] = useState<number | null>(null);
   const [loi, setLoi] = useState('');
+  const giay = useTrungMoi();
+  const [tuChay, setTuChay] = useState(true);
+  useEffect(() => { if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) setTuChay(false); }, []);
   const chon = (m: WriterMode) => {
     setKq(null);
     setMode(m);
@@ -36,6 +40,8 @@ function MotChu({ c }: { c: string }) {
           mode={mode}
           showOutline={mode !== 'quiz'}
           showGrid
+          kieu={giay ? 'giay' : undefined}
+          tuChay={!giay || tuChay}
           onReady={setNets}
           onError={setLoi}
           onQuizComplete={(r) => setKq(r.mistakes)}
@@ -58,8 +64,8 @@ function MotChu({ c }: { c: string }) {
 export default function VietHanZh({ b }: { b: Extract<Block, { t: 'write' }> }) {
   return (
     <div className={s.quiz}>
-      <div className={s.quizTitle}>✍️ {b.title}</div>
-      <div className={s.quizSub}>{b.note ?? 'Bấm “Xem nét” để xem thứ tự nét, “Tô theo” để viết đè lên chữ mờ, rồi “Tự viết” — viết không nhìn, máy báo nét sai. Dùng chuột, bút cảm ứng hoặc ngón tay.'}</div>
+      <div className={s.quizTitle}>✍️ <ChuHan text={b.title} /></div>
+      <div className={s.quizSub}><ChuHan text={b.note ?? 'Bấm “Xem nét” để xem thứ tự nét, “Tô theo” để viết đè lên chữ mờ, rồi “Tự viết” — viết không nhìn, máy báo nét sai. Dùng chuột, bút cảm ứng hoặc ngón tay.'} /></div>
       <div className={s.vhLuoi}>{b.chars.map((c) => <MotChu key={c} c={c} />)}</div>
     </div>
   );

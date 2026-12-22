@@ -569,7 +569,7 @@ const B8_SLIDE_2: Lesson = {
               ['長', 'TRƯỜNG', 'なが(い)', '{長|なが}い'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 8 (theo hanLop.ts — sẽ khớp lại khi có slide của cô). Hai nhóm: gia đình (父 母 兄 弟 姉 妹 子) và cơ thể (目 口 耳 足 + 長). 目 口 耳 là chữ tượng hình — nhìn là thấy con mắt, cái miệng, cái tai. Cách đọc trong ngoặc là đọc đặc biệt trong お父さん, お母さん, お姉さん.',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 8. Hai nhóm: gia đình (父 母 兄 弟 姉 妹 子) và cơ thể (目 口 耳 足 + 長). 目 口 耳 là chữ tượng hình — nhìn là thấy con mắt, cái miệng, cái tai. Cách đọc trong ngoặc là đọc đặc biệt trong お父さん, お母さん, お姉さん.',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',
@@ -1336,7 +1336,7 @@ const B9_SLIDE_2: Lesson = {
               ['遊', 'DU', 'あそ(ぶ)', '{遊|あそ}びます'],
             ],
           },
-          ghi: 'Chín chữ dự kiến của lớp Bài 9 (theo hanLop.ts). Mẹo: 泳 có bộ thuỷ 氵 (nước) — bơi; 運 và 転 ghép thành 運転 (lái xe), 転 còn trong 自転車 (Bài 5). 習 và 集 cùng đọc Hán Việt là TẬP nhưng khác nghĩa: học / tụ tập.',
+          ghi: 'Chín chữ dự kiến của lớp Bài 9. Mẹo: 泳 có bộ thuỷ 氵 (nước) — bơi; 運 và 転 ghép thành 運転 (lái xe), 転 còn trong 自転車 (Bài 5). 習 và 集 cùng đọc Hán Việt là TẬP nhưng khác nghĩa: học / tụ tập.',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',
@@ -2078,7 +2078,7 @@ const B10_SLIDE_2: Lesson = {
               ['曲', 'KHÚC', 'ま(がる)', '{曲|ま}がります'],
             ],
           },
-          ghi: 'Mười hai chữ dự kiến của lớp Bài 10 (theo hanLop.ts). Nhóm cho dễ nhớ: hướng (右 左), tư thế (立 座 歩), đi tour (待 持), đường đi (近 道 橋 曲) và nguy hiểm (危). 待 và 持 cùng có phần 寺 (chùa, Bài 7) — 待 bộ 彳 (bước đi), 持 bộ 扌 (tay cầm).',
+          ghi: 'Mười hai chữ dự kiến của lớp Bài 10. Nhóm cho dễ nhớ: hướng (右 左), tư thế (立 座 歩), đi tour (待 持), đường đi (近 道 橋 曲) và nguy hiểm (危). 待 và 持 cùng có phần 寺 (chùa, Bài 7) — 待 bộ 彳 (bước đi), 持 bộ 扌 (tay cầm).',
         },
         {
           tieuDe: '{漢字|かんじ} — Đọc trong câu',

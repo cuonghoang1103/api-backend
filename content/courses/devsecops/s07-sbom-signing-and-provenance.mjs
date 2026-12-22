@@ -1539,6 +1539,28 @@ app.listen(3000);
   const files = ['package-lock.json', 'Dockerfile', 'src/export.js', 'src/server.js'];
   for (const f of files) console.log(crypto.createHash('sha256').update(fs.readFileSync(&#96;&#36;{D}/&#36;{f}&#96;)).digest('hex').slice(0, 12), f);
 }</code></pre>
+<p>labflow/scripts/advisories.json (four made-up advisories):</p>
+<pre><code class="language-json">[
+  { "id": "DEMO-2026-0101", "package": "demo-pdf", "fixed": "2.2.0", "severity": "HIGH", "symbol": "renderRemote", "summary": "renderRemote() tải một URL do người gọi đưa vào (dạng SSRF)" },
+  { "id": "DEMO-2026-0102", "package": "demo-pathkit", "fixed": "1.3.0", "severity": "HIGH", "symbol": "join", "summary": "join() cho phép ../ thoát khỏi thư mục gốc" },
+  { "id": "DEMO-2026-0103", "package": "demo-testkit", "fixed": "1.5.0", "severity": "CRITICAL", "symbol": "mockServer", "summary": "mockServer() mở cổng nghe trên mọi địa chỉ" },
+  { "id": "DEMO-2026-0104", "package": "demo-logger", "fixed": "2.4.0", "severity": "MEDIUM", "symbol": "format", "summary": "format 'raw' không lọc ký tự xuống dòng (chèn dòng log giả)" }
+]</code></pre>
+<p>01-quet.mjs (scan before any VEX exists):</p>
+<pre><code class="language-javascript">// 01-quet.mjs — scan LabFlow's lockfile with the SIMULATED scanner, NO VEX yet
+import fs from 'node:fs';
+import { readLock, scan } from './labflow/scripts/scanlib.mjs';
+const adv = JSON.parse(fs.readFileSync(import.meta.dirname + '/labflow/scripts/advisories.json', 'utf8'));
+const g = readLock(import.meta.dirname + '/labflow/package-lock.json');
+const found = scan(g, adv);
+console.log('MÔ PHỎNG (không phải Trivy/Grype thật) — quy tắc: so phiên bản lockfile với tư vấn GIẢ DEMO-2026-*');
+console.log(&#96;ứng dụng: &#36;{g.root.name}@&#36;{g.root.version}&#96;);
+for (const f of found) {
+  console.log(&#96;&#36;{f.id}  &#36;{f.severity.padEnd(8)} &#36;{f.package}@&#36;{f.version} (vá ở &#36;{f.fixed})  &#36;{f.summary}&#96;);
+  for (const p of f.paths) console.log(&#96;    đường vào: &#36;{p.join(' &gt; ')}&#96;);
+}
+console.log(&#96;tổng: &#36;{found.length} phát hiện&#96;);
+process.exitCode = found.length ? 1 : 0;</code></pre>
 <p>labflow/scripts/scanlib.mjs (simulated scanner + applying VEX + validating documents):</p>
 <pre><code class="language-javascript">// SIMULATED SCA scanner + VEX filter (hand-written, NOT Trivy/Grype)
 // rules from the OpenVEX spec v0.2.0 and Trivy's VEX page (purl matching, dependency tree)
@@ -2273,6 +2295,28 @@ app.listen(3000);
   const files = ['package-lock.json', 'Dockerfile', 'src/export.js', 'src/server.js'];
   for (const f of files) console.log(crypto.createHash('sha256').update(fs.readFileSync(&#96;&#36;{D}/&#36;{f}&#96;)).digest('hex').slice(0, 12), f);
 }</code></pre>
+<p>labflow/scripts/advisories.json (bốn tư vấn giả):</p>
+<pre><code class="language-json">[
+  { "id": "DEMO-2026-0101", "package": "demo-pdf", "fixed": "2.2.0", "severity": "HIGH", "symbol": "renderRemote", "summary": "renderRemote() tải một URL do người gọi đưa vào (dạng SSRF)" },
+  { "id": "DEMO-2026-0102", "package": "demo-pathkit", "fixed": "1.3.0", "severity": "HIGH", "symbol": "join", "summary": "join() cho phép ../ thoát khỏi thư mục gốc" },
+  { "id": "DEMO-2026-0103", "package": "demo-testkit", "fixed": "1.5.0", "severity": "CRITICAL", "symbol": "mockServer", "summary": "mockServer() mở cổng nghe trên mọi địa chỉ" },
+  { "id": "DEMO-2026-0104", "package": "demo-logger", "fixed": "2.4.0", "severity": "MEDIUM", "symbol": "format", "summary": "format 'raw' không lọc ký tự xuống dòng (chèn dòng log giả)" }
+]</code></pre>
+<p>01-quet.mjs (quét khi chưa có VEX):</p>
+<pre><code class="language-javascript">// 01-quet.mjs — quét lockfile của LabFlow bằng máy quét MÔ PHỎNG, CHƯA có VEX
+import fs from 'node:fs';
+import { readLock, scan } from './labflow/scripts/scanlib.mjs';
+const adv = JSON.parse(fs.readFileSync(import.meta.dirname + '/labflow/scripts/advisories.json', 'utf8'));
+const g = readLock(import.meta.dirname + '/labflow/package-lock.json');
+const found = scan(g, adv);
+console.log('MÔ PHỎNG (không phải Trivy/Grype thật) — quy tắc: so phiên bản lockfile với tư vấn GIẢ DEMO-2026-*');
+console.log(&#96;ứng dụng: &#36;{g.root.name}@&#36;{g.root.version}&#96;);
+for (const f of found) {
+  console.log(&#96;&#36;{f.id}  &#36;{f.severity.padEnd(8)} &#36;{f.package}@&#36;{f.version} (vá ở &#36;{f.fixed})  &#36;{f.summary}&#96;);
+  for (const p of f.paths) console.log(&#96;    đường vào: &#36;{p.join(' &gt; ')}&#96;);
+}
+console.log(&#96;tổng: &#36;{found.length} phát hiện&#96;);
+process.exitCode = found.length ? 1 : 0;</code></pre>
 <p>labflow/scripts/scanlib.mjs (máy quét mô phỏng + áp VEX + kiểm tài liệu):</p>
 <pre><code class="language-javascript">// scanlib.mjs — MÔ PHỎNG máy quét SCA + bộ lọc VEX (tự viết, KHÔNG phải Trivy/Grype)
 // Quy tắc theo: OpenVEX spec v0.2.0 (github.com/openvex/spec) và trang "VEX" của Trivy (đối khớp purl, cây phụ thuộc)
@@ -2577,7 +2621,7 @@ sha256  : 72af201f0fbc3d6f62ad3301a3882537e7a826f668556c3c0954b1ea01a813b3</div>
 <p>Reading the output: (1) the token states <code>job_workflow_ref</code> — which workflow, which ref; (2) the throwaway key is generated on the spot; (3) the certificate's SAN is the workflow's address and validity is exactly 600 seconds; (4) the private key is deleted — "still exists? false"; (5) the log entry keeps four things so anyone can re-check: digest, signature, certificate, time. The clock times in the output are the authoring machine's time in that run — yours will differ.</p>
 
 <h3>The certificate dies after 10 minutes — so how can it be verified a year later?</h3>
-<p>You will be asked this. An expired certificate means the "badge" is useless, but we do not ask "is the badge valid now"; we ask <strong>"was the badge valid at signing time"</strong>. The evidence of "signing time" lives in the log: per the Sigstore docs, Rekor witnesses the signing event with a timestamped entry, and the cosign README says the signatures were integrated into the log while the certificate was valid. When verifying, we compare the triple (signature, certificate, artifact) with the log entry. The next section ("Run 2") proves this by actually running it.</p>
+<p>You will be asked this. An expired certificate means the "badge" is useless, but we do not ask "is the badge valid now"; we ask <strong>"was the badge valid at signing time"</strong>. The evidence of "signing time" lives in the log: per the Sigstore docs, Rekor witnesses the signing event with a timestamped entry, and the cosign README says the signatures were integrated into the log while the certificate was valid. When verifying, we compare the triple (signature, certificate, artifact) with the log entry. <strong>One update to remember:</strong> that log time belongs to Rekor v1. cosign 3 also gets a signed RFC 3161 timestamp from a separate timestamp authority (TSA, <code>timestamp.sigstore.dev</code>), and Rekor v2 returns no time at all, so there the TSA timestamp is the only evidence of signing time (<a href="https://docs.sigstore.dev/cosign/verifying/timestamps/" target="_blank" rel="noopener">Sigstore docs</a>). The question asked at verification stays the same; the simulation below uses the simpler Rekor v1 way. The next section ("Run 2") proves this by actually running it.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">At signing (10:00)</span><span class="lz-v">the certificate is valid; signature + certificate enter the log with the same log time.</span></div>
 <div class="lz-layer"><span class="lz-k">10:10</span><span class="lz-v">the certificate expires; the private key was deleted long ago so nobody can sign more with it.</span></div>
@@ -2606,7 +2650,30 @@ sổ có 5 dòng; gốc đã công bố: 787d67317ec3…
 </div>
 <pre><code class="language-javascript">const leaves = log.map((e) =&gt; Buffer.from(JSON.stringify(e)));
 
-function verify(label, bundle, artFile, { nowOffset = 0, useLogTime = true } = {}) {</code></pre>
+function verify(label, bundle, artFile, { nowOffset = 0, useLogTime = true } = {}) {
+  const why = [];
+  const bp = &#96;b-&#36;{label}.crt&#96;; fs.writeFileSync(p(bp), bundle.certPem);
+  const art = fs.readFileSync(p(artFile));
+  // 1) chain at log time (or "now")
+  const at = useLogTime ? bundle.integratedTime : Math.floor(Date.now() / 1000) + nowOffset;
+  const chain = ossl(['verify', '-CAfile', 'ca.crt', '-attime', String(at), bp]);
+  if (!chain.ok) why.push('chứng chỉ không hợp lệ ở thời điểm ' + (useLogTime ? 'ghi sổ' : 'kiểm') + &#96; (&#36;{(chain.out.match(/error &#92;d+ at &#92;d+ depth lookup: ([^&#92;n]+)/) || [, 'lỗi chuỗi'])[1]})&#96;);
+  // 2) signature with the cert's public key
+  ossl(['x509', '-in', bp, '-pubkey', '-noout', '-out', &#96;&#36;{bp}.pub&#96;]);
+  fs.writeFileSync(p(&#96;&#36;{bp}.sig&#96;), Buffer.from(bundle.signatureB64, 'base64'));
+  const sig = ossl(['pkeyutl', '-verify', '-pubin', '-inkey', &#96;&#36;{bp}.pub&#96;, '-rawin', '-in', artFile, '-sigfile', &#96;&#36;{bp}.sig&#96;]);
+  if (!sig.ok) why.push('chữ ký không khớp các byte của sản phẩm');
+  // 3) identity + issuer
+  const san = (ossl(['x509', '-in', bp, '-noout', '-ext', 'subjectAltName']).out.match(/URI:(&#92;S+)/) || [])[1];
+  const iss = (ossl(['x509', '-in', bp, '-noout', '-text']).out.match(/57264&#92;.1&#92;.8:&#92;s*&#92;n[^&#92;n]*?(https:&#92;/&#92;/&#92;S+)/) || [])[1];
+  if (san !== EXPECT.identity) why.push(&#96;danh tính SAN là &#36;{san}, không phải &#36;{EXPECT.identity}&#96;);
+  if (iss !== EXPECT.issuer) why.push(&#96;issuer là &#36;{iss}, không phải &#36;{EXPECT.issuer}&#96;);
+  // 4) must be in the log with inclusion proof
+  const idx = log.findIndex((e) =&gt; e.artifactSha256 === sha256(art) &amp;&amp; e.signatureB64 === bundle.signatureB64);
+  if (idx &lt; 0) why.push('không có dòng nào trong sổ công khai khớp (digest + chữ ký)');
+  else if (!verifyInclusion(leaves[idx], idx, leaves.length, inclusionPath(idx, leaves), root)) why.push('bằng chứng nằm-trong-sổ sai');
+  console.log(&#96;&#36;{why.length ? '✘' : '✔'} &#36;{label}&#36;{why.length ? '&#92;n    - ' + why.join('&#92;n    - ') : ' → hợp lệ (chuỗi, chữ ký, danh tính, sổ)'}&#96;);
+}</code></pre>
 <div class="out">MÔ PHỎNG (không phải cosign thật) — các bước theo docs.sigstore.dev (verify): chữ ký, chứng chỉ, danh tính, sổ công khai
 ✔ A. bản chính chủ → hợp lệ (chuỗi, chữ ký, danh tính, sổ)
 ✘ B. cùng bundle, kiểm theo giờ "1 giờ sau" mà không dùng giờ ghi sổ
@@ -2675,7 +2742,27 @@ jobs:
 <li><strong>The identity to verify</strong> is <code>https://github.com/&lt;repo&gt;/.github/workflows/release.yml@&lt;ref&gt;</code>: the ref (branch or tag) is <em>part</em> of the identity. This workflow runs on a tag, so the ref looks like <code>refs/tags/v1.2.0</code> — every release has a different ref (v1.2.1 will be <code>refs/tags/v1.2.1</code>), so the pre-deploy check must accept <em>a shape</em> of ref, not one fixed value.</li>
 <li><strong>Self-verify after signing</strong>: if signing fails silently you learn it in CI, not during a late-night deploy.</li>
 </ul>
-<p>Check the syntax for real with actionlint (installed on the authoring machine), alongside a "sloppy" version to see what the machine catches and what it does not; then check the deploy script of the next section with shellcheck:</p>
+<p>Check the syntax for real with actionlint (installed on the authoring machine), alongside a "sloppy" version to see what the machine catches and what it does not; then check the deploy script of the next section with shellcheck. This is the sloppy version, <code>bad/release-bad.yml</code>:</p>
+<pre><code class="language-yaml">name: release-bad
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigstore/cosign-installer@v4.1.4
+      - name: sign-image
+        run: |
+          echo "Signing: &#36;{{ github.event.head_commit.message }}"
+          cosign sign --yes ghcr.io/labflow/api:&#36;{{ github.ref_name }}
+      - name: verify-image
+        run: cosign verify ghcr.io/labflow/api:&#36;{{ steps.build.outputs.digest }}</code></pre>
 <div class="out">$ actionlint labflow/.github/workflows/release.yml
 (không lỗi)
 
@@ -2784,7 +2871,7 @@ cosign attest --type custom --predicate sbom.json "$IMAGE@$DIGEST"</code></pre>
 
 <h3>What the interviewer will ask</h3>
 <p><strong>1 (intern/fresher): "What is keyless signing, and how does it differ from signing with a normal key?"</strong> Sample: keyless holds no long-lived key; the job requests an OIDC token, Fulcio issues a short-lived certificate (10 minutes per the Sigstore docs) naming the workflow identity, signs with a throwaway key then drops it, and the signature is written to Rekor. Follow-up: "what if the key leaks?" — the throwaway key is deleted right away, so the window of abuse is minutes. Common mistake: saying "keyless means no keys" (there is a key, just a temporary one).</p>
-<p><strong>2 (fresher → 1 year): "The certificate expires after 10 minutes — how do you verify the signature next year?"</strong> Sample: check the certificate at the time recorded in the public log, not now; the log is append-only so the time cannot be swapped. Follow-up: "what if there were no log?" — there would be no evidence of signing time; you would have to trust the signer's own claim. Common mistake: saying "cosign renews the certificate automatically".</p>
+<p><strong>2 (fresher → 1 year): "The certificate expires after 10 minutes — how do you verify the signature next year?"</strong> Sample: check the certificate at the signing time vouched for by a third party, not now: a signed timestamp from a TSA (cosign 3, Rekor v2) or the log time signed by Rekor v1. Follow-up: "does the append-only log protect that time?" — no: the Sigstore docs say Rekor v1's time is outside the append-only data and rests on trusting Rekor's clock, which is why the TSA was added. With neither, you would have to trust the signer's own claim. Common mistake: saying "cosign renews the certificate automatically".</p>
 <p><strong>3 (1–2 years): "Which command do you use to verify an image before deploy, and which flag matters most?"</strong> Sample: <code>cosign verify IMAGE@sha256:… --certificate-identity … --certificate-oidc-issuer …</code>; what matters is the exact identity of the release workflow and the right issuer. Follow-up: "why not use regexp .*?" — anyone can get a Fulcio certificate, so a broad regexp accepts other people's signatures. Common mistake: checking only "has a signature" or verifying by tag.</p>
 <p><strong>4 (3+ years): "Your workflow gets hijacked (like Ultralytics) — what does keyless signing still protect?"</strong> Sample: the signature still looks "valid" because the real workflow signed; protection sits in the earlier layers: least privilege, no untrusted input inside <code>run:</code>, environments with approvers, actions pinned by SHA, one-shot runners; plus provenance (7.4) and watching the public log for your own identity to spot unexpected signatures. Follow-up: "how do you know there was an unexpected signature?" — query the log by identity/digest. Common mistake: treating a signature as proof of "clean".</p>
 <p><strong>5 (2–3 years): "The company has private repos and an air-gapped network. Is keyless signing suitable?"</strong> Sample: public keyless writes the repo and workflow names to a public log, and needs Internet access to Fulcio/Rekor; for private/air-gapped setups consider self-hosted Sigstore (run Fulcio + Rekor yourself) or signing with a key held by KMS/HSM (<code>cosign sign --key awskms://…</code>) and verifying with the public key. Trade-off: a KMS key is a long-lived key (access control, rotation) and does not tell you which workflow signed; a private Sigstore has to be operated. (Not run in this lesson.) Common mistake: saying "cosign is keyless only", or assuming a private repo leaks nothing to the public log.</p>
@@ -2834,7 +2921,7 @@ openssl pkeyutl -verify -pubin -inkey signer.pub -rawin -in sua.tgz -sigfile art
 <ul>
 <li>A long-lived-key signature only proves "someone holds the key"; a leaked key lets an attacker sign as if genuine.</li>
 <li>Keyless: OIDC token → Fulcio issues a 10-minute certificate → sign with a throwaway key → record in Rekor → discard the key; that log is public so repo/workflow names are exposed — sensitive repos use self-hosted Sigstore or a KMS key.</li>
-<li>An expired certificate still verifies because we check at the log time, and the log is append-only.</li>
+<li>An expired certificate can still be verified because we check it at the signing time, proven by a TSA timestamp or by the Rekor v1 log time.</li>
 <li>Verification must check the identity (identity + issuer) exactly or with an end-to-end anchored regexp; a broad regexp such as <code>.*</code> makes the signature meaningless.</li>
 <li>Sign by digest and verify right before deploy; actionlint/shellcheck catch syntax and injection bugs but not semantic ones.</li>
 <li>A signature says "who built it", not "it is clean"; a hijacked workflow can still sign — hence chapter 8.</li>
@@ -2938,7 +3025,7 @@ sha256  : 72af201f0fbc3d6f62ad3301a3882537e7a826f668556c3c0954b1ea01a813b3</div>
 <p>Đọc output: (1) token nói rõ <code>job_workflow_ref</code> — workflow nào, ref nào; (2) khoá tạm sinh tại chỗ; (3) chứng chỉ có SAN là địa chỉ của workflow và hiệu lực đúng 600 giây; (4) khoá riêng bị xoá, "còn tồn tại không? false"; (5) bản ghi vào sổ giữ đủ 4 thứ để ai cũng kiểm lại: digest, chữ ký, chứng chỉ, thời điểm. Giờ ở output là giờ máy soạn trong lần chạy đó — máy bạn sẽ ra giờ khác.</p>
 
 <h3>Chứng chỉ chết sau 10 phút, vậy vì sao kiểm được sau một năm?</h3>
-<p>Đây là câu bạn sẽ bị hỏi. Chứng chỉ hết hạn thì "thẻ" đã vô dụng, nhưng ta không hỏi "thẻ còn hạn bây giờ không" mà hỏi <strong>"lúc ký, thẻ có đang hạn không"</strong>. Bằng chứng về "lúc ký" nằm ở sổ: theo tài liệu Sigstore, Rekor ghi nhận sự kiện ký bằng một mục có dấu thời gian, và README của cosign nói chữ ký được tích hợp vào sổ khi chứng chỉ còn hiệu lực. Khi kiểm, ta so bộ ba (chữ ký, chứng chỉ, sản phẩm) với mục trong sổ. Phần "Chạy thử 2" ngay dưới sẽ chứng minh điều này bằng chạy thật.</p>
+<p>Đây là câu bạn sẽ bị hỏi. Chứng chỉ hết hạn thì "thẻ" đã vô dụng, nhưng ta không hỏi "thẻ còn hạn bây giờ không" mà hỏi <strong>"lúc ký, thẻ có đang hạn không"</strong>. Bằng chứng về "lúc ký" nằm ở sổ: theo tài liệu Sigstore, Rekor ghi nhận sự kiện ký bằng một mục có dấu thời gian, và README của cosign nói chữ ký được tích hợp vào sổ khi chứng chỉ còn hiệu lực. Khi kiểm, ta so bộ ba (chữ ký, chứng chỉ, sản phẩm) với mục trong sổ. <strong>Một điểm mới cần nhớ:</strong> giờ ghi sổ đó là của Rekor v1. cosign 3 còn xin thêm một dấu thời gian có ký theo chuẩn RFC 3161 từ một bên cấp giờ riêng (TSA, <code>timestamp.sigstore.dev</code>), còn Rekor v2 không trả giờ nữa, nên ở đó dấu của TSA là bằng chứng duy nhất về lúc ký (<a href="https://docs.sigstore.dev/cosign/verifying/timestamps/" target="_blank" rel="noopener">tài liệu Sigstore</a>). Câu hỏi khi kiểm vẫn như cũ; mô phỏng bên dưới dùng cách đơn giản của Rekor v1. Phần "Chạy thử 2" ngay dưới sẽ chứng minh điều này bằng chạy thật.</p>
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Lúc ký (10:00)</span><span class="lz-v">chứng chỉ hợp lệ; chữ ký + chứng chỉ vào sổ cùng giờ ghi.</span></div>
 <div class="lz-layer"><span class="lz-k">10:10</span><span class="lz-v">chứng chỉ hết hạn; khoá riêng đã bị xoá từ lâu nên chẳng ai ký thêm được bằng nó.</span></div>
@@ -2967,7 +3054,30 @@ sổ có 5 dòng; gốc đã công bố: 787d67317ec3…
 </div>
 <pre><code class="language-javascript">const leaves = log.map((e) =&gt; Buffer.from(JSON.stringify(e)));
 
-function verify(label, bundle, artFile, { nowOffset = 0, useLogTime = true } = {}) {</code></pre>
+function verify(label, bundle, artFile, { nowOffset = 0, useLogTime = true } = {}) {
+  const why = [];
+  const bp = &#96;b-&#36;{label}.crt&#96;; fs.writeFileSync(p(bp), bundle.certPem);
+  const art = fs.readFileSync(p(artFile));
+  // 1) chuỗi chứng chỉ: tính theo thời điểm đã ghi sổ (hoặc "bây giờ")
+  const at = useLogTime ? bundle.integratedTime : Math.floor(Date.now() / 1000) + nowOffset;
+  const chain = ossl(['verify', '-CAfile', 'ca.crt', '-attime', String(at), bp]);
+  if (!chain.ok) why.push('chứng chỉ không hợp lệ ở thời điểm ' + (useLogTime ? 'ghi sổ' : 'kiểm') + &#96; (&#36;{(chain.out.match(/error &#92;d+ at &#92;d+ depth lookup: ([^&#92;n]+)/) || [, 'lỗi chuỗi'])[1]})&#96;);
+  // 2) chữ ký trên chính các byte của sản phẩm, bằng khoá công khai trong chứng chỉ
+  ossl(['x509', '-in', bp, '-pubkey', '-noout', '-out', &#96;&#36;{bp}.pub&#96;]);
+  fs.writeFileSync(p(&#96;&#36;{bp}.sig&#96;), Buffer.from(bundle.signatureB64, 'base64'));
+  const sig = ossl(['pkeyutl', '-verify', '-pubin', '-inkey', &#96;&#36;{bp}.pub&#96;, '-rawin', '-in', artFile, '-sigfile', &#96;&#36;{bp}.sig&#96;]);
+  if (!sig.ok) why.push('chữ ký không khớp các byte của sản phẩm');
+  // 3) danh tính trong chứng chỉ phải đúng workflow + đúng nhà phát hành token
+  const san = (ossl(['x509', '-in', bp, '-noout', '-ext', 'subjectAltName']).out.match(/URI:(&#92;S+)/) || [])[1];
+  const iss = (ossl(['x509', '-in', bp, '-noout', '-text']).out.match(/57264&#92;.1&#92;.8:&#92;s*&#92;n[^&#92;n]*?(https:&#92;/&#92;/&#92;S+)/) || [])[1];
+  if (san !== EXPECT.identity) why.push(&#96;danh tính SAN là &#36;{san}, không phải &#36;{EXPECT.identity}&#96;);
+  if (iss !== EXPECT.issuer) why.push(&#96;issuer là &#36;{iss}, không phải &#36;{EXPECT.issuer}&#96;);
+  // 4) phải có dòng trong sổ khớp digest + chữ ký, kèm bằng chứng nằm trong cây
+  const idx = log.findIndex((e) =&gt; e.artifactSha256 === sha256(art) &amp;&amp; e.signatureB64 === bundle.signatureB64);
+  if (idx &lt; 0) why.push('không có dòng nào trong sổ công khai khớp (digest + chữ ký)');
+  else if (!verifyInclusion(leaves[idx], idx, leaves.length, inclusionPath(idx, leaves), root)) why.push('bằng chứng nằm-trong-sổ sai');
+  console.log(&#96;&#36;{why.length ? '✘' : '✔'} &#36;{label}&#36;{why.length ? '&#92;n    - ' + why.join('&#92;n    - ') : ' → hợp lệ (chuỗi, chữ ký, danh tính, sổ)'}&#96;);
+}</code></pre>
 <div class="out">MÔ PHỎNG (không phải cosign thật) — các bước theo docs.sigstore.dev (verify): chữ ký, chứng chỉ, danh tính, sổ công khai
 ✔ A. bản chính chủ → hợp lệ (chuỗi, chữ ký, danh tính, sổ)
 ✘ B. cùng bundle, kiểm theo giờ "1 giờ sau" mà không dùng giờ ghi sổ
@@ -3035,7 +3145,27 @@ jobs:
 <li><strong>Danh tính để verify</strong> là <code>https://github.com/&lt;kho&gt;/.github/workflows/release.yml@&lt;ref&gt;</code>: ref (nhánh hay tag) là <em>một phần</em> danh tính. Workflow này chạy trên tag, nên ref có dạng <code>refs/tags/v1.2.0</code> — mỗi bản phát hành một ref khác (v1.2.1 sẽ là <code>refs/tags/v1.2.1</code>), vì vậy nơi kiểm trước khi deploy phải chấp nhận <em>một dạng</em> ref chứ không chỉ một giá trị cố định.</li>
 <li><strong>Tự verify sau khi ký</strong>: nếu ký lỗi lặng lẽ, bạn biết ngay ở CI chứ không phải lúc deploy đêm.</li>
 </ul>
-<p>Kiểm cú pháp thật bằng actionlint (có trên máy soạn), cùng một phiên bản "viết ẩu" để thấy thứ máy bắt được và không bắt được; rồi kiểm script deploy ở phần sau bằng shellcheck:</p>
+<p>Kiểm cú pháp thật bằng actionlint (có trên máy soạn), cùng một phiên bản "viết ẩu" để thấy thứ máy bắt được và không bắt được; rồi kiểm script deploy ở phần sau bằng shellcheck. Đây là bản viết ẩu, <code>bad/release-bad.yml</code>:</p>
+<pre><code class="language-yaml">name: release-bad
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: read
+  packages: write
+  id-token: write
+jobs:
+  image:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: sigstore/cosign-installer@v4.1.4
+      - name: sign-image
+        run: |
+          echo "Signing: &#36;{{ github.event.head_commit.message }}"
+          cosign sign --yes ghcr.io/labflow/api:&#36;{{ github.ref_name }}
+      - name: verify-image
+        run: cosign verify ghcr.io/labflow/api:&#36;{{ steps.build.outputs.digest }}</code></pre>
 <div class="out">$ actionlint labflow/.github/workflows/release.yml
 (không lỗi)
 
@@ -3144,7 +3274,7 @@ cosign attest --type custom --predicate sbom.json "$IMAGE@$DIGEST"</code></pre>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>1 (intern/fresher): "Ký keyless là gì, khác ký bằng khoá thường chỗ nào?"</strong> Mẫu: keyless không giữ khoá dài hạn; job xin token OIDC, Fulcio cấp chứng chỉ ngắn hạn (10 phút theo tài liệu Sigstore) ghi danh tính workflow, ký bằng khoá tạm rồi bỏ, chữ ký ghi vào Rekor. Đào sâu: "vậy khoá bị lộ thì sao?" — khoá tạm xoá ngay, cửa sổ lạm dụng chỉ vài phút. Lỗi hay gặp: nói "keyless là không dùng khoá" (thật ra có khoá, chỉ là tạm).</p>
-<p><strong>2 (fresher → 1 năm): "Chứng chỉ hết hạn sau 10 phút thì kiểm chữ ký năm sau kiểu gì?"</strong> Mẫu: kiểm chứng chỉ tại thời điểm ghi trong sổ công khai chứ không phải bây giờ; sổ chỉ-ghi-thêm nên không tráo giờ được. Đào sâu: "nếu không có sổ?" — không có bằng chứng thời điểm ký, phải tin người ký tự khai giờ. Lỗi hay gặp: nói "cosign tự gia hạn chứng chỉ".</p>
+<p><strong>2 (fresher → 1 năm): "Chứng chỉ hết hạn sau 10 phút thì kiểm chữ ký năm sau kiểu gì?"</strong> Mẫu: kiểm chứng chỉ tại lúc ký do bên thứ ba xác nhận chứ không phải bây giờ: dấu thời gian có ký của TSA (cosign 3, Rekor v2) hoặc giờ ghi sổ do Rekor v1 ký. Đào sâu: "sổ chỉ-ghi-thêm có bảo vệ giờ đó không?" — không: tài liệu Sigstore nói giờ của Rekor v1 nằm ngoài phần dữ liệu chỉ-ghi-thêm và dựa vào việc tin đồng hồ của Rekor, vì vậy mới thêm TSA. Không có cả hai thì phải tin người ký tự khai giờ. Lỗi hay gặp: nói "cosign tự gia hạn chứng chỉ".</p>
 <p><strong>3 (1–2 năm): "Bạn verify ảnh trước khi deploy bằng lệnh nào, và cờ nào quan trọng nhất?"</strong> Mẫu: <code>cosign verify IMAGE@sha256:… --certificate-identity … --certificate-oidc-issuer …</code>; quan trọng là danh tính chính xác của workflow phát hành và issuer đúng. Đào sâu: "vì sao không dùng regexp .*?" — ai cũng xin được chứng chỉ Fulcio, nên regexp rộng chấp nhận chữ ký của kẻ khác. Lỗi hay gặp: chỉ kiểm "có chữ ký" hoặc verify theo tag.</p>
 <p><strong>4 (3+ năm): "Workflow của bạn bị chiếm (như vụ Ultralytics) — ký keyless còn bảo vệ được gì?"</strong> Mẫu: chữ ký vẫn "hợp lệ" vì workflow thật ký; bảo vệ nằm ở lớp trước: quyền tối thiểu, không dùng đầu vào không tin cậy trong <code>run:</code>, môi trường có người duyệt, ghim action theo SHA, runner dùng một lần; kèm provenance (7.4) và giám sát sổ công khai cho danh tính của mình để thấy chữ ký bất ngờ. Đào sâu: "làm sao biết có chữ ký bất ngờ?" — tra sổ theo danh tính/digest. Lỗi hay gặp: coi chữ ký là bằng chứng "sạch".</p>
 <p><strong>5 (2–3 năm): "Công ty có kho private và một mạng air-gapped. Ký keyless có phù hợp không?"</strong> Mẫu: keyless công khai ghi tên kho và workflow lên sổ công khai, và cần ra Internet tới Fulcio/Rekor; với kho private/air-gapped thì cân nhắc Sigstore tự dựng (tự vận hành Fulcio + Rekor) hoặc ký bằng khoá do KMS/HSM giữ (<code>cosign sign --key awskms://…</code>) rồi verify bằng khoá công khai. Đánh đổi: khoá KMS là khoá dài hạn (quản quyền, xoay vòng) và không cho biết workflow nào ký; Sigstore riêng thì phải vận hành. (Chưa chạy trong bài.) Lỗi hay gặp: nói "cosign chỉ có keyless", hoặc nghĩ kho private thì không lộ gì lên sổ công khai.</p>
@@ -3194,7 +3324,7 @@ openssl pkeyutl -verify -pubin -inkey signer.pub -rawin -in sua.tgz -sigfile art
 <ul>
 <li>Chữ ký khoá dài hạn chỉ chứng minh "ai đó giữ khoá"; lộ khoá là kẻ xấu ký như thật.</li>
 <li>Keyless: token OIDC → Fulcio cấp chứng chỉ 10 phút → ký bằng khoá tạm → ghi Rekor → vứt khoá; sổ này công khai nên tên kho/workflow lộ ra — kho nhạy cảm dùng Sigstore tự dựng hoặc khoá KMS.</li>
-<li>Chứng chỉ hết hạn vẫn kiểm được vì ta kiểm tại giờ ghi sổ, và sổ chỉ-ghi-thêm.</li>
+<li>Chứng chỉ hết hạn vẫn kiểm được vì ta kiểm tại lúc ký, chứng minh bằng dấu thời gian của TSA hoặc giờ ghi sổ của Rekor v1.</li>
 <li>Verify phải kiểm danh tính (identity + issuer) chính xác hoặc bằng regexp neo đầu-cuối; regexp rộng như <code>.*</code> khiến chữ ký vô nghĩa.</li>
 <li>Ký theo digest, kiểm ngay trước khi deploy; actionlint/shellcheck bắt lỗi cú pháp và tiêm lệnh nhưng không bắt lỗi ngữ nghĩa.</li>
 <li>Chữ ký nói "ai dựng", không nói "sạch"; workflow bị chiếm vẫn ký được — nên cần chương 8.</li>
@@ -3320,7 +3450,21 @@ b4101fcaf7ef85ce</div>
 <h3>Run 2: Build L2 — the platform holds the key and signs in a DSSE envelope</h3>
 <p>At L2 the signer is the <em>platform</em>, not your build step. The provenance is wrapped in <strong>DSSE</strong> (Dead Simple Signing Envelope): the signature covers a PAE string made of the content type and the content, so nobody can change "what kind of thing this is" and keep the signature. The Ed25519 signature below is made by real <code>openssl</code>; the "platform" is simulated:</p>
 <p>The functions that make the envelope live in the shared file <code>lib.mjs</code>: <code>pae</code> (join kind + length + content as DSSE defines), <code>signBytes</code> and <code>verifyBytes</code> (call real <code>openssl</code> to sign and verify). Copying this block into your own <code>lib.mjs</code> is enough to redo steps 2–5:</p>
-<pre><code class="language-javascript">// DSSE signs the PAE bytes, not the raw body
+<pre><code class="language-javascript">import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+const W = path.resolve(import.meta.dirname, 'tmp'); // scratch folder
+fs.mkdirSync(W, { recursive: true });
+export const p = (f) =&gt; path.join(W, f);
+export const sha256 = (buf) =&gt; crypto.createHash('sha256').update(buf).digest('hex');
+// run the real openssl
+export function ossl(args) {
+  try { return { ok: true, out: execFileSync('openssl', args, { cwd: W, stdio: 'pipe', encoding: 'utf8' }).trim() }; }
+  catch (e) { return { ok: false, out: &#96;&#36;{e.stderr ?? ''}&#36;{e.stdout ?? ''}&#96;.trim() }; }
+}
+
+// DSSE signs the PAE bytes, not the raw body
 export const PAYLOAD_TYPE = 'application/vnd.in-toto+json';
 export const pae = (type, body) =&gt; Buffer.concat([Buffer.from(&#96;DSSEv1 &#36;{Buffer.byteLength(type)} &#36;{type} &#36;{body.length} &#96;), body]);
 
@@ -3765,7 +3909,21 @@ b4101fcaf7ef85ce</div>
 <h3>Chạy thử 2: Build L2 — nền tảng giữ khoá, ký bằng phong bì DSSE</h3>
 <p>Ở L2, người ký là <em>nền tảng</em>, không phải bước build của bạn. Provenance được bọc trong <strong>DSSE</strong> (Dead Simple Signing Envelope — phong bì ký đơn giản): chữ ký tính trên chuỗi PAE gồm loại nội dung và nội dung, nên không ai đổi được "đây là loại gì" mà giữ nguyên chữ ký. Chữ ký Ed25519 dưới đây do <code>openssl</code> thật tạo; còn "nền tảng" là mô phỏng:</p>
 <p>Hai hàm làm nên phong bì nằm trong tệp dùng chung <code>lib.mjs</code>: <code>pae</code> (ghép loại + độ dài + nội dung theo DSSE), <code>signBytes</code> và <code>verifyBytes</code> (gọi <code>openssl</code> thật để ký/kiểm). Bạn chép nguyên khối này vào <code>lib.mjs</code> của mình là đủ để làm lại bước 2–5:</p>
-<pre><code class="language-javascript">// DSSE (Dead Simple Signing Envelope): ký trên PAE = "DSSEv1 &lt;len type&gt; &lt;type&gt; &lt;len body&gt; &lt;body&gt;"
+<pre><code class="language-javascript">import { execFileSync } from 'node:child_process';
+import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+const W = path.resolve(import.meta.dirname, 'tmp'); // thư mục tạm
+fs.mkdirSync(W, { recursive: true });
+export const p = (f) =&gt; path.join(W, f);
+export const sha256 = (buf) =&gt; crypto.createHash('sha256').update(buf).digest('hex');
+// gọi openssl thật
+export function ossl(args) {
+  try { return { ok: true, out: execFileSync('openssl', args, { cwd: W, stdio: 'pipe', encoding: 'utf8' }).trim() }; }
+  catch (e) { return { ok: false, out: &#96;&#36;{e.stderr ?? ''}&#36;{e.stdout ?? ''}&#96;.trim() }; }
+}
+
+// DSSE (Dead Simple Signing Envelope): ký trên PAE = "DSSEv1 &lt;len type&gt; &lt;type&gt; &lt;len body&gt; &lt;body&gt;"
 export const PAYLOAD_TYPE = 'application/vnd.in-toto+json';
 export const pae = (type, body) =&gt; Buffer.concat([Buffer.from(&#96;DSSEv1 &#36;{Buffer.byteLength(type)} &#36;{type} &#36;{body.length} &#96;), body]);
 
@@ -4436,6 +4594,7 @@ subjectRegExp biên dịch được: true</div>
 <h4>What if you do not use Kyverno?</h4>
 <p>The same idea — "verify who signed the digest before the Pod may run" — can be built with other engines. <strong>Sigstore's policy-controller</strong> (maintained by the cosign project itself) is an admission controller dedicated to this: you declare a <code>ClusterImagePolicy</code> with the identity and issuer as above. <strong>OPA Gatekeeper</strong> writes rules in Rego and has no built-in image-signature step; to verify signatures it is connected to an <em>external data</em> service such as <strong>Ratify</strong>, which fetches and verifies the signature and hands the result back to Gatekeeper. Every route is an admission webhook; installation and field names differ by version, so read the documentation of the exact version before choosing.</p>
 <div class="callout warn"><p><strong>Private registry: a correctly signed image can still be blocked.</strong> The signature lives in the registry, next to the image. When a Pod arrives, <em>Kyverno</em> (not the kubelet) is the one that fetches the signature and digest. The pull credentials the kubelet uses (the Pod's <code>imagePullSecrets</code>) are a separate matter: if the image sits in a private registry and Kyverno has no credential to read it, it cannot fetch the signature, verification fails, and the Pod is rejected even though the image is perfectly signed. How to avoid it: give Kyverno a credential that can read that registry (how to declare it — Kyverno's own pull secret or a setting inside <code>verifyImages</code> — depends on the version; read the docs for yours) and try it in Audit mode first. The simulation below does <em>not</em> reproduce this situation.</p></div>
+<div class="callout warn"><p><strong>cosign 3 + GHCR + Kyverno 1.18: a known failure.</strong> cosign 3 stores signatures in the new bundle format by default (the workflow in lesson 7.3 does this). GHCR has no referrers API, and Kyverno 1.18 then reports "no signatures found" for an image that <code>cosign verify</code> accepts (<a href="https://github.com/kyverno/kyverno/issues/16664" target="_blank" rel="noopener">issue 16664</a>, still open on 22/12/2026). So run Audit first and test one correctly signed image. If it is rejected, check the issue for a fixed version, or sign in the old format (cosign 3 can still turn the new one off, <code>--new-bundle-format=false</code>; check <code>cosign sign --help</code>).</p></div>
 
 <h3>Run 3: simulating admission — Enforce, Audit and when the webhook dies</h3>
 <p>Below is a <strong>simulation written in Node</strong> that reads the policy file above and the six Pod files in <code>labflow/k8s/pods/</code>, then applies the rules from the docs: matching <code>imageReferences</code>, <code>mutateDigest</code>, <code>verifyDigest</code>, keyless verification (real signatures via openssl), <code>failureAction</code>. It <strong>skips</strong> the real Rekor/Fulcio, the real webhook, the "already verified" annotation, caching and attestations. The first line of the output says so. This is not Kyverno.</p>
@@ -4936,6 +5095,7 @@ subjectRegExp biên dịch được: true</div>
 <h4>Không dùng Kyverno thì sao?</h4>
 <p>Cùng ý "kiểm ai ký digest trước khi cho Pod chạy" có thể làm bằng bộ máy khác. <strong>policy-controller của Sigstore</strong> (do chính dự án cosign duy trì) là một admission controller riêng cho việc này: bạn khai báo <code>ClusterImagePolicy</code> với danh tính và issuer như trên. <strong>OPA Gatekeeper</strong> viết luật bằng Rego và không có sẵn bước kiểm chữ ký ảnh; muốn kiểm chữ ký người ta nối nó với một dịch vụ dữ liệu ngoài (<em>external data</em>) như <strong>Ratify</strong>, dịch vụ này đi lấy và kiểm chữ ký rồi trả kết quả cho Gatekeeper. Cách nào cũng là admission webhook; cách cài và tên trường khác nhau theo phiên bản, nên đọc tài liệu đúng bản trước khi chọn.</p>
 <div class="callout warn"><p><strong>Registry riêng: ảnh ký đúng vẫn có thể bị chặn.</strong> Chữ ký nằm ngay trong registry, cạnh ảnh. Khi Pod đến, <em>Kyverno</em> (không phải kubelet) là bên đi lấy chữ ký và digest. Thông tin kéo ảnh mà kubelet dùng (<code>imagePullSecrets</code> của Pod) là chuyện khác: nếu ảnh nằm ở registry riêng mà Kyverno không có credential để đọc, nó không lấy được chữ ký, kiểm hỏng, và Pod bị từ chối dù ảnh được ký hoàn hảo. Cách tránh: cấp cho Kyverno credential đọc registry đó (cách khai báo — secret kéo ảnh của Kyverno hay cấu hình riêng trong <code>verifyImages</code> — tuỳ phiên bản; xem tài liệu bản bạn cài) và thử bằng chế độ Audit trước. Mô phỏng ở phần dưới <em>không</em> tái hiện tình huống này.</p></div>
+<div class="callout warn"><p><strong>cosign 3 + GHCR + Kyverno 1.18: lỗi đã biết.</strong> cosign 3 mặc định lưu chữ ký theo định dạng bundle mới (workflow ở bài 7.3 ký như vậy). GHCR không có referrers API, và khi đó Kyverno 1.18 báo "no signatures found" cho một ảnh mà <code>cosign verify</code> vẫn chấp nhận (<a href="https://github.com/kyverno/kyverno/issues/16664" target="_blank" rel="noopener">issue 16664</a>, còn mở ngày 22/12/2026). Vì vậy hãy chạy Audit trước và thử một ảnh ký đúng. Nếu ảnh đó bị từ chối, xem issue để biết bản đã sửa, hoặc ký theo định dạng cũ (cosign 3 vẫn cho tắt định dạng mới bằng <code>--new-bundle-format=false</code>; kiểm <code>cosign sign --help</code>).</p></div>
 
 <h3>Chạy thử 3: mô phỏng admission — Enforce, Audit và khi webhook chết</h3>
 <p>Dưới đây là một <strong>mô phỏng viết bằng Node</strong> đọc chính tệp chính sách ở trên và sáu tệp Pod trong <code>labflow/k8s/pods/</code>, rồi áp các quy tắc trong tài liệu: khớp <code>imageReferences</code>, <code>mutateDigest</code>, <code>verifyDigest</code>, kiểm keyless (chữ ký thật bằng openssl), <code>failureAction</code>. Nó <strong>bỏ qua</strong> Rekor/Fulcio thật, webhook thật, annotation "đã kiểm", cache và attestation. Dòng đầu của output ghi rõ điều đó. Đây không phải Kyverno.</p>
@@ -5371,7 +5531,7 @@ console.log(&#96;KẾT QUẢ: &#36;{pass}/&#36;{S.length}&#36;{bad.length ? ' �
 process.exit(bad.length ? 1 : 0);</code></pre>
 
 <h3>Do it by hand first: sign, verify, flip one byte</h3>
-<p>Before writing the gate, see one important thing with your own eyes. Run <code>node 01-tay.mjs</code> (code below). It builds the release, verifies the signature with the real <code>openssl</code>, flips one byte of the <code>.tgz</code> file, and then runs both gates.</p>
+<p>Before writing the gate, see one important thing with your own eyes. Run <code>node 01-tay.mjs</code> (code below). It builds the release, verifies the signature with the real <code>openssl</code>, flips one byte of the <code>.tgz</code> file, and then runs both gates. Two things must be in place first. (1) Both gate files: <code>khoi-dau/release-gate.mjs</code> (next section) and <code>loi-giai/release-gate.mjs</code> (copy it from the solution part, no need to read it yet); if one is missing, step 5 or 6 prints only an exit code 1. (2) OpenSSL 3 or later: macOS's <code>/usr/bin/openssl</code> is LibreSSL and stops with <code>Algorithm ed25519 not found</code>. Install it with <code>brew install openssl@3</code>, then run <code>export PATH="$(brew --prefix openssl@3)/bin:$PATH"</code> in that terminal.</p>
 <pre><code class="language-javascript">// by hand first: sign, verify, flip a byte, then run both gates
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -5738,7 +5898,7 @@ trap 'rm -rf "$WORK"' EXIT
 gh release download "$TAG" --dir "$WORK"
 ./ci/verify-release.sh "$WORK" "$SHA"   # closed ⇒ set -e stops right here
 docker compose -f docker-compose.prod.yml up -d api</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine does not use Docker, <code>gh</code> or a real VPS) — on your machine you should see:</strong> running <code>./deploy-nha.sh v1.4.0</code> on a release with one flipped byte makes the script print the gate's reason and exit with a non-zero code, and the running <code>api</code> container is NOT swapped. Done when <code>docker compose ps</code> still shows the old container as before the command. The "gate blocks" part ran for real in the demo below; the container swap is Docker.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine does not use Docker, <code>gh</code> or a real VPS) — on your machine you should see:</strong> running <code>./deploy-nha.sh v1.4.0</code> on a release with one flipped byte makes the script print the gate's reason and exit with a non-zero code, and the running <code>api</code> container is NOT swapped. Done when <code>docker compose ps</code> still shows the old container as before the command. The "gate blocks" part ran for real in the demo below; the container swap is Docker. This fragment only shows WHERE the gate goes: it checks the <code>.tgz</code>, while compose starts a Docker image. To run exactly what you checked, build the image from that verified <code>.tgz</code>, or put the image digest in the signed manifest and let compose run that digest (7.5).</p></div>
 <p>Really running the script on two releases (a good one, and one with a flipped byte), plus the branch-name case:</p>
 <div class="out">=== bản tốt
 OK   R1  đủ tệp bắt buộc
@@ -6157,7 +6317,7 @@ console.log(&#96;KẾT QUẢ: &#36;{pass}/&#36;{S.length}&#36;{bad.length ? ' �
 process.exit(bad.length ? 1 : 0);</code></pre>
 
 <h3>Làm bằng tay trước: ký, kiểm, sửa một byte</h3>
-<p>Trước khi viết cổng, hãy thấy một điều quan trọng bằng mắt. Chạy <code>node 01-tay.mjs</code> (mã bên dưới). Nó dựng bản phát hành, kiểm chữ ký bằng <code>openssl</code> thật, sửa một byte của tệp <code>.tgz</code>, rồi cho cả hai cổng xử lý.</p>
+<p>Trước khi viết cổng, hãy thấy một điều quan trọng bằng mắt. Chạy <code>node 01-tay.mjs</code> (mã bên dưới). Nó dựng bản phát hành, kiểm chữ ký bằng <code>openssl</code> thật, sửa một byte của tệp <code>.tgz</code>, rồi cho cả hai cổng xử lý. Cần có sẵn hai thứ. (1) Cả hai tệp cổng: <code>khoi-dau/release-gate.mjs</code> (mục ngay sau) và <code>loi-giai/release-gate.mjs</code> (chép từ phần lời giải, chưa cần đọc); thiếu tệp nào thì bước 5 hoặc 6 chỉ in mã thoát 1. (2) OpenSSL 3 trở lên: <code>/usr/bin/openssl</code> của macOS là LibreSSL, dừng với <code>Algorithm ed25519 not found</code>. Cài bằng <code>brew install openssl@3</code>, rồi chạy <code>export PATH="$(brew --prefix openssl@3)/bin:$PATH"</code> trong terminal đó.</p>
 <pre><code class="language-javascript">// 01-tay.mjs — làm bằng tay trước: ký, kiểm, sửa 1 byte, rồi cho hai cổng xử lý
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -6524,7 +6684,7 @@ trap 'rm -rf "$WORK"' EXIT
 gh release download "$TAG" --dir "$WORK"
 ./ci/verify-release.sh "$WORK" "$SHA"   # đóng ⇒ set -e dừng ngay tại đây
 docker compose -f docker-compose.prod.yml up -d api</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không dùng Docker, <code>gh</code> hay VPS thật) — trên máy bạn, cần thấy:</strong> chạy <code>./deploy-nha.sh v1.4.0</code> trên một bản phát hành bị sửa một byte thì script in lý do của cổng và thoát với mã khác 0, container <code>api</code> đang chạy KHÔNG bị tráo. Đạt khi <code>docker compose ps</code> vẫn cho thấy container cũ như trước lệnh. Phần "cổng chặn" đã chạy thật ở demo dưới; phần tráo container là Docker.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không dùng Docker, <code>gh</code> hay VPS thật) — trên máy bạn, cần thấy:</strong> chạy <code>./deploy-nha.sh v1.4.0</code> trên một bản phát hành bị sửa một byte thì script in lý do của cổng và thoát với mã khác 0, container <code>api</code> đang chạy KHÔNG bị tráo. Đạt khi <code>docker compose ps</code> vẫn cho thấy container cũ như trước lệnh. Phần "cổng chặn" đã chạy thật ở demo dưới; phần tráo container là Docker. Đoạn này chỉ cho thấy cổng đặt Ở ĐÂU: nó kiểm tệp <code>.tgz</code>, còn compose khởi động một ảnh Docker. Muốn chạy đúng thứ vừa kiểm, hãy dựng ảnh từ chính tệp <code>.tgz</code> đó, hoặc ghi digest của ảnh vào manifest đã ký rồi cho compose chạy theo digest ấy (7.5).</p></div>
 <p>Chạy thật script trên hai bản (tốt, và bị sửa một byte), cộng ca tên nhánh:</p>
 <div class="out">=== bản tốt
 OK   R1  đủ tệp bắt buộc
@@ -6836,8 +6996,8 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
             "question": "A new advisory DEMO-2026-0201 (a made-up code, not a real CVE) hits the system library demo-libssl. You search the SBOM stored with release v1.4.0, generated from package-lock.json, with jq: 0 matches. A teammate says: \"Not found, so we are not affected, close the ticket.\" What is the right reading?|||Một tư vấn mới DEMO-2026-0201 (mã giả, không phải CVE thật) nhắm vào thư viện hệ thống demo-libssl. Bạn tìm trong SBOM lưu kèm bản phát hành v1.4.0, sinh từ package-lock.json, bằng jq: 0 dòng khớp. Đồng đội nói: \"Không thấy tức là không bị ảnh hưởng, đóng ticket đi\". Cách đọc đúng là gì?",
             "options": [
               "Correct: an SBOM lists everything that ships, so 0 matches proves the library is absent|||Đúng: SBOM liệt kê mọi thứ được phát hành, nên 0 dòng khớp chứng minh thư viện không có mặt",
-              "The lockfile SBOM is unreliable because it contains dev packages; regenerate it with npm update and search again|||SBOM từ lockfile không đáng tin vì chứa cả gói dev; chạy npm update, sinh lại rồi tìm tiếp",
-              "Not proven: a lockfile only knows the npm tree, while operating-system packages and globally installed tools appear only in an SBOM made from the built image; search that one|||Chưa chứng minh được: lockfile chỉ biết cây npm, còn gói hệ điều hành và công cụ cài toàn cục chỉ hiện trong SBOM sinh từ image đã dựng; hãy tìm trong SBOM đó",
+              "The lockfile SBOM is unreliable because it contains dev packages; run npm update, regenerate it from the new lockfile and search again|||SBOM từ lockfile không đáng tin vì chứa cả gói dev; hãy chạy npm update, sinh lại SBOM từ lockfile mới rồi tìm thêm một lần nữa",
+              "Not proven: a lockfile only knows the npm tree; search the SBOM made from the built image, which also has OS packages|||Chưa chứng minh được: lockfile chỉ biết cây npm; hãy tìm trong SBOM sinh từ image đã dựng, nơi có cả gói hệ điều hành",
               "Convert the lockfile SBOM from CycloneDX to SPDX; SPDX includes operating-system packages|||Đổi SBOM từ lockfile sang SPDX; SPDX có cả gói hệ điều hành"
             ],
             "correctIndex": 2,
@@ -6847,10 +7007,10 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "After a tool upgrade, the release job still shows green and the vulnerability scan on the stored SBOM prints \"0 findings\" for three weeks, although it used to print one or two each week. Nobody changed the dependencies. What do you do first?|||Sau một lần nâng cấp công cụ, job phát hành vẫn xanh và lượt quét lỗ hổng trên SBOM đã lưu in \"0 phát hiện\" suốt ba tuần, trong khi trước đó mỗi tuần có một hai cái. Không ai đổi phụ thuộc. Bạn làm gì trước tiên?",
             "options": [
-              "Celebrate: the dependencies became cleaner, and the trend is good news for the customer report|||Ăn mừng: các phụ thuộc đã sạch hơn, xu hướng này là tin tốt cho báo cáo gửi khách",
-              "Open the SBOM and check the fields a scanner matches on (version, purl, timestamp), then add a quality gate that fails the job when they are missing|||Mở SBOM và kiểm các trường máy quét dùng để khớp (version, purl, timestamp), rồi thêm một cổng chất lượng làm job đỏ khi chúng bị thiếu",
+              "Celebrate: the dependencies became cleaner after the upgrade, and three weeks of zeros is good news to put in the customer report|||Ăn mừng: các phụ thuộc đã sạch hơn sau lần nâng cấp, và ba tuần liền không phát hiện là tin tốt để đưa vào báo cáo gửi khách",
+              "Open the SBOM, check the fields a scanner matches on (version, purl, timestamp), and add a gate that fails when they are missing|||Mở SBOM, kiểm các trường máy quét dùng để khớp (version, purl, timestamp), và thêm cổng làm job đỏ khi thiếu chúng",
               "Switch off the scanner step so that an empty result stops confusing people|||Tắt bước máy quét để kết quả rỗng không làm mọi người bối rối",
-              "Lower the severity threshold of the scanner so that more findings appear|||Hạ ngưỡng mức độ nghiêm trọng của máy quét để hiện nhiều phát hiện hơn"
+              "Lower the severity threshold of the scanner so that low and medium findings show up again in the weekly result|||Hạ ngưỡng mức độ nghiêm trọng của máy quét để các phát hiện mức thấp và trung bình hiện lại trong kết quả"
             ],
             "correctIndex": 1,
             "points": 1,
@@ -6859,9 +7019,9 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "LabFlow ships a VEX statement: for product demo-pdf 2.1.0, the vulnerability DEMO-2026-0104 in subcomponent demo-logger 2.3.0 is not_affected, justification vulnerable_code_not_in_execute_path. The scanner still shows the alert. The dependency graph has two routes to demo-logger: labflow-api, demo-pdf, demo-logger, and labflow-api, demo-logger (called directly). A teammate says \"the scanner ignores our VEX, add the alert to the ignore list\". What is true?|||LabFlow phát hành một câu VEX: với sản phẩm demo-pdf 2.1.0, lỗ hổng DEMO-2026-0104 ở thành phần con demo-logger 2.3.0 là not_affected, lý do vulnerable_code_not_in_execute_path. Máy quét vẫn hiện cảnh báo. Đồ thị phụ thuộc có hai đường tới demo-logger: labflow-api, demo-pdf, demo-logger, và labflow-api, demo-logger (gọi thẳng). Đồng đội nói \"máy quét bỏ qua VEX của mình, thêm cảnh báo vào danh sách bỏ qua\". Điều gì đúng?",
             "options": [
-              "The statement covers only the route through demo-pdf; the alert disappears only when every route is covered, so either prove the direct route too and add a statement for it, or upgrade demo-logger|||Câu VEX chỉ che đường đi qua demo-pdf; cảnh báo chỉ biến mất khi mọi đường đều được che, nên hoặc chứng minh cả đường gọi thẳng rồi thêm một câu cho nó, hoặc nâng cấp demo-logger",
-              "The scanner has a bug; VEX should hide the vulnerability everywhere once any route is justified|||Máy quét bị lỗi; VEX phải che lỗ hổng ở mọi nơi khi đã có lý do cho một đường",
-              "Change the status to fixed, which hides the alert for every route without further proof|||Đổi trạng thái thành fixed, nó che cảnh báo ở mọi đường mà không cần thêm bằng chứng",
+              "The statement covers only the route through demo-pdf: prove the direct route too and add a statement for it, or upgrade demo-logger|||Câu VEX chỉ che đường qua demo-pdf: hãy chứng minh cả đường gọi thẳng rồi thêm một câu cho nó, hoặc nâng cấp demo-logger",
+              "The scanner has a bug: one not_affected statement about demo-logger should hide the vulnerability on every route, whichever product it names|||Máy quét bị lỗi: một câu not_affected về demo-logger phải che lỗ hổng ở mọi đường, bất kể câu đó nêu tên sản phẩm nào",
+              "Change the status of the statement to fixed, which hides the alert for every route without any further proof|||Đổi trạng thái của câu VEX thành fixed, vì nó che cảnh báo ở mọi đường mà không cần thêm bằng chứng nào",
               "Change the justification to inline_mitigations_already_exist and mention the nginx in front of the app|||Đổi lý do thành inline_mitigations_already_exist và nhắc tới nginx đặt trước ứng dụng"
             ],
             "correctIndex": 0,
@@ -6871,10 +7031,10 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "A deploy script verifies the image signature with the identity flags set to match anything: --certificate-identity-regexp \".*\" and --certificate-oidc-issuer-regexp \".*\". An attacker forks the repository, runs his own release workflow in the fork and signs a poisoned image. The check passes. The signature is valid and the certificate comes from the same certificate authority. What went wrong and what do you change?|||Một script deploy kiểm chữ ký ảnh với các cờ danh tính đặt là khớp mọi thứ: --certificate-identity-regexp \".*\" và --certificate-oidc-issuer-regexp \".*\". Kẻ tấn công fork kho, chạy workflow phát hành của riêng hắn trong fork và ký một ảnh độc. Lượt kiểm vẫn qua. Chữ ký hợp lệ và chứng chỉ do cùng một tổ chức cấp chứng chỉ phát hành. Sai ở đâu và bạn đổi gì?",
             "options": [
-              "Nothing is wrong: a valid signature from a certificate of the trusted authority means the image is trusted|||Không sai gì: chữ ký hợp lệ từ chứng chỉ của tổ chức cấp tin cậy nghĩa là ảnh đáng tin",
+              "Nothing is wrong: a valid signature backed by a certificate from the trusted authority means that the image can be trusted|||Không sai gì: chữ ký hợp lệ kèm chứng chỉ của tổ chức cấp chứng chỉ tin cậy nghĩa là ảnh này đáng tin",
               "The attacker must have stolen the release key; rotate the signing key and verify again|||Chắc kẻ tấn công đã đánh cắp khoá phát hành; hãy đổi khoá ký rồi kiểm lại",
               "Shorten the lifetime of the certificate so that the attacker has less time to use it|||Rút ngắn thời hạn chứng chỉ để kẻ tấn công có ít thời gian dùng hơn",
-              "Pin the identity: require the exact workflow URL (or a regexp anchored with ^ and $ for the organisation, repository, workflow file and tag) and the exact token issuer|||Ghim danh tính: đòi đúng URL workflow (hoặc regexp neo bằng ^ và $ cho tổ chức, kho, tệp workflow và tag) và đúng nơi phát hành token"
+              "Pin the identity: require the exact workflow URL (or a regexp anchored with ^ and $) and the exact token issuer|||Ghim danh tính: đòi đúng URL workflow (hoặc regexp neo bằng ^ và $) và đúng nơi phát hành token"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -6883,9 +7043,9 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "A customer reports that the release tarball of v1.4.0 contains a strange file. Your team runs the provenance check: signature valid, digest equals the subject, repository and tag as expected. A teammate says: \"provenance verified, so the file content is certainly clean\". Builds of pull-request branches and the release build share one writable cache directory. What is the right reading, and the fix?|||Một khách báo tarball phát hành v1.4.0 chứa một tệp lạ. Đội bạn chạy kiểm provenance: chữ ký đúng, digest bằng subject, kho và tag như kỳ vọng. Đồng đội nói: \"provenance đã kiểm, nên nội dung tệp chắc chắn sạch\". Các build của nhánh pull request và build phát hành dùng chung một thư mục cache có quyền ghi. Cách đọc đúng và cách sửa là gì?",
             "options": [
-              "Provenance verified means the code is clean, so the customer is mistaken|||Provenance đã kiểm nghĩa là mã sạch, nên khách nhầm",
-              "Provenance says where and how it was built, not whether the content is clean; a build that shares writable state lets another build plant a file, so give each build a fresh environment and scan the content too|||Provenance nói tệp được dựng ở đâu và thế nào, không nói nội dung có sạch không; build dùng chung trạng thái ghi được cho phép build khác cài một tệp vào, nên mỗi build cần môi trường mới, và vẫn phải quét nội dung",
-              "Write the provenance by hand for every release; more documents make a stronger level|||Viết provenance bằng tay cho mỗi bản phát hành; càng nhiều giấy tờ thì mức càng cao",
+              "Verified provenance means the code in that commit is clean, so the customer is mistaken and probably opened a file from another download|||Provenance đã kiểm nghĩa là mã ở commit đó sạch, nên khách nhầm và có lẽ đã mở một tệp lấy từ lần tải xuống khác",
+              "Provenance says where and how it was built, not that it is clean; give each build a fresh environment and scan the content|||Provenance nói tệp được dựng ở đâu và thế nào, không nói nó sạch; cho mỗi build một môi trường mới và quét cả nội dung",
+              "Write the provenance by hand for every release and attach the build log; more documents make a stronger SLSA level|||Viết provenance bằng tay cho mỗi bản phát hành và đính kèm log build; càng nhiều giấy tờ thì mức SLSA càng cao",
               "Rotate the platform signing key; the signature must have been forged|||Đổi khoá ký của nền tảng; chữ ký chắc đã bị làm giả"
             ],
             "correctIndex": 1,
@@ -6895,9 +7055,9 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "A deploy script runs: cosign verify --certificate-identity 'https://github.com/labflow/api/.github/workflows/release.yml@refs/tags/v1.4.0' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/labflow/api:v1.4.0, and then docker run ghcr.io/labflow/api:v1.4.0. The identity and issuer are pinned (lesson 7.3), and the check passes. Seconds later, because someone with push rights moved the tag v1.4.0 to another image, the container that starts is an unsigned image. Which change closes the gap?|||Một script deploy chạy: cosign verify --certificate-identity 'https://github.com/labflow/api/.github/workflows/release.yml@refs/tags/v1.4.0' --certificate-oidc-issuer https://token.actions.githubusercontent.com ghcr.io/labflow/api:v1.4.0, rồi docker run ghcr.io/labflow/api:v1.4.0. Danh tính và nơi phát hành đã được ghim (bài 7.3), và lượt kiểm qua. Vài giây sau, vì có người có quyền đẩy ảnh đã chuyển tag v1.4.0 sang một ảnh khác, container khởi động lại là một ảnh không có chữ ký. Thay đổi nào bịt được lỗ hổng?",
             "options": [
-              "Resolve the tag to a digest once, then run the same cosign verify with the same identity and issuer flags, but on ghcr.io/labflow/api@sha256:… , and docker run that exact reference|||Đổi tag sang digest một lần, rồi chạy cùng lệnh cosign verify với đúng các cờ danh tính và nơi phát hành đó nhưng trên ghcr.io/labflow/api@sha256:… , và docker run đúng tham chiếu ấy",
+              "Resolve the tag to a digest once, then use that same repository@sha256:… reference for both cosign verify and docker run|||Đổi tag sang digest một lần, rồi dùng đúng tham chiếu repository@sha256:… đó cho cả cosign verify lẫn docker run",
               "Run the same cosign verify (identity and issuer flags included) twice, one before and one after docker run, both with the tag|||Chạy cùng lệnh cosign verify (kèm cờ danh tính và nơi phát hành) hai lần, một lần trước và một lần sau docker run, cả hai đều dùng tag",
-              "Replace the tag by latest, because latest always points at the newest signed image|||Thay tag bằng latest, vì latest luôn trỏ tới ảnh đã ký mới nhất",
+              "Replace the tag by latest in both commands, because latest always points at the newest signed image|||Thay tag bằng latest trong cả hai lệnh, vì latest luôn trỏ tới ảnh đã ký mới nhất của kho",
               "Start the container first and stop it if the check later reports a problem|||Khởi động container trước và dừng nó nếu lượt kiểm sau đó báo có vấn đề"
             ],
             "correctIndex": 0,
@@ -6907,10 +7067,10 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "A deploy script starts with set -eu and contains the line: cosign verify --certificate-identity \"$IDENT\" --certificate-oidc-issuer \"$ISSUER\" \"$REF\" 2>&1 | tee verify.log, followed by the deploy command. The verification fails (cosign exits 1: no matching signature), yet the deploy runs and the job is green. shellcheck reports nothing. Why, and what is the right fix?|||Một script deploy mở đầu bằng set -eu và có dòng: cosign verify --certificate-identity \"$IDENT\" --certificate-oidc-issuer \"$ISSUER\" \"$REF\" 2>&1 | tee verify.log, rồi tới lệnh deploy. Việc xác minh thất bại (cosign thoát 1: không có chữ ký khớp), vậy mà deploy vẫn chạy và job xanh. shellcheck không báo gì. Vì sao, và sửa thế nào cho đúng?",
             "options": [
-              "shellcheck is clean, so the script is correct; the failure only affected the log file|||shellcheck sạch nên script đúng; lỗi chỉ ảnh hưởng tệp log",
-              "Append || true after the pipeline so that the exit code is no longer ignored|||Thêm || true sau đường ống để mã thoát không còn bị bỏ qua",
-              "cosign must have returned 0; report a bug to the cosign project|||Chắc cosign đã trả 0; hãy báo lỗi cho dự án cosign",
-              "The exit status of a pipeline is that of its last command (tee), so the failure is lost; use set -o pipefail (or keep the verify exit code separately) so that the gate fails closed|||Mã thoát của một đường ống là mã của lệnh cuối (tee), nên lỗi bị mất; dùng set -o pipefail (hoặc giữ riêng mã thoát của lệnh kiểm) để cổng đóng khi lỗi"
+              "shellcheck is clean, so the script is correct; the failed verification only affected verify.log, and the deploy step did not depend on it|||shellcheck sạch nên script đúng; lượt xác minh hỏng chỉ ảnh hưởng tệp verify.log, còn bước deploy vốn không phụ thuộc vào nó",
+              "The exit code is ignored because the line has no fallback; append || true after the pipeline so that it counts|||Mã thoát bị bỏ qua vì dòng này thiếu nhánh dự phòng; thêm || true sau đường ống để nó được tính",
+              "cosign must have returned 0 despite printing an error; report the bug to the cosign project|||Chắc cosign đã trả 0 dù có in lỗi; hãy báo lỗi này cho dự án cosign",
+              "A pipeline returns the status of its last command (tee), so the failure is lost; use set -o pipefail so the gate fails closed|||Đường ống trả mã thoát của lệnh cuối (tee) nên lỗi bị mất; dùng set -o pipefail để cổng đóng khi lỗi"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -6919,9 +7079,9 @@ gh attestation verify labflow-api-1.4.0.tgz --repo &lt;bạn&gt;/&lt;kho&gt;</co
           {
             "question": "The check-release job of a project passes a release folder when the sha256 of app.tgz equals the value in SHA256SUMS, a file stored in the same folder of the artifact store. Someone with write access to that store replaces both app.tgz and SHA256SUMS. The job stays green. Which change makes the gate meaningful?|||Job check-release của một dự án cho qua thư mục phát hành khi sha256 của app.tgz bằng giá trị trong SHA256SUMS, một tệp nằm cùng thư mục trong kho lưu trữ. Một người có quyền ghi vào kho đó thay cả app.tgz lẫn SHA256SUMS. Job vẫn xanh. Thay đổi nào làm cổng có ý nghĩa?",
             "options": [
-              "Add a second checksum file, SHA512SUMS, next to the first one|||Thêm một tệp băm thứ hai, SHA512SUMS, nằm cạnh tệp đầu",
-              "Move SHA256SUMS to another folder of the same artifact store|||Chuyển SHA256SUMS sang thư mục khác của cùng kho lưu trữ",
-              "Verify the signature of SHA256SUMS with a public key or identity that the pipeline pins outside the release folder, then compare the digests against that signed list|||Kiểm chữ ký của SHA256SUMS bằng một khoá công khai hoặc danh tính mà pipeline ghim bên ngoài thư mục phát hành, rồi so digest với danh sách đã ký đó",
+              "Add a second checksum file, SHA512SUMS, next to the first one, and require that both lists match app.tgz before the job passes|||Thêm tệp băm thứ hai, SHA512SUMS, nằm cạnh tệp đầu, và đòi cả hai danh sách cùng khớp app.tgz thì job mới cho qua",
+              "Move SHA256SUMS to another folder of the same artifact store, so that the two files no longer sit side by side|||Chuyển SHA256SUMS sang thư mục khác của cùng kho lưu trữ, để hai tệp không còn nằm cạnh nhau",
+              "Verify the signature of SHA256SUMS with a key or identity pinned outside the release folder, then compare the digests|||Kiểm chữ ký của SHA256SUMS bằng khoá hoặc danh tính ghim bên ngoài thư mục phát hành, rồi mới so digest",
               "Run the job every hour so that tampering is noticed sooner|||Chạy job mỗi giờ để việc bị thay được phát hiện sớm hơn"
             ],
             "correctIndex": 2,

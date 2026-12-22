@@ -2920,7 +2920,7 @@ try {
     }
   }
 }</code></pre>
-<p>The file <code>03-label-khong-phai-quyen.mjs</code> simulates choosing the Jenkinsfile and then choosing the machine. It needs js-yaml (run <code>npm install js-yaml</code> inside <code>b33</code>):</p>
+<p>The file <code>03-label-khong-phai-quyen.mjs</code> simulates choosing the Jenkinsfile and then choosing the machine. It needs js-yaml (run <code>npm install js-yaml@4</code> inside <code>b33</code>):</p>
 <pre><code class="language-javascript">// SIMULATION: whose Jenkinsfile is used (by trust level), and which node it lands on.
 import fs from 'node:fs';
 import yaml from 'js-yaml';
@@ -3569,7 +3569,7 @@ try {
     }
   }
 }</code></pre>
-<p>Tệp <code>03-label-khong-phai-quyen.mjs</code> mô phỏng việc chọn Jenkinsfile rồi chọn máy. Cần thư viện js-yaml (chạy <code>npm install js-yaml</code> trong <code>b33</code>):</p>
+<p>Tệp <code>03-label-khong-phai-quyen.mjs</code> mô phỏng việc chọn Jenkinsfile rồi chọn máy. Cần thư viện js-yaml (chạy <code>npm install js-yaml@4</code> trong <code>b33</code>):</p>
 <pre><code class="language-javascript">// MÔ PHỎNG: Jenkinsfile của ai được dùng (theo mức tin cậy), và nó rơi vào node nào.
 import fs from 'node:fs';
 import yaml from 'js-yaml';

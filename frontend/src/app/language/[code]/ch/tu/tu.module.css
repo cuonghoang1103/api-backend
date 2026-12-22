@@ -3,17 +3,18 @@
  * Trời tối: một lớp phủ nhân màu (.toi) kiểu ánh đèn dầu trên cả trang, không đổi từng màu.
  */
 .tu {
+  --go: linear-gradient(rgba(255, 232, 196, 0.24), rgba(255, 232, 196, 0.24)), url(./anh/go.webp) 50% 50%/420px;
   position: relative; isolation: isolate; container: tu / inline-size; overflow: hidden; background: #1d0c08; color: #2a0f08;
   font-family: 'Be Vietnam Pro', Inter, var(--phong-han, serif), sans-serif; font-size: 18px; font-weight: 500; line-height: 1.4;
 }
-.tu [lang='zh'], .chuNgan { font-family: var(--phong-han), 'Noto Serif SC', 'Songti SC', serif; font-weight: 700; }
+.tu [lang='zh'], .chuNgan { font-family: var(--phong-han, 'Noto Serif SC'), 'Noto Serif SC', 'Songti SC', serif; font-weight: 700; }
 .tu button { touch-action: manipulation; }
 .tu :is(button, a, input):focus-visible { outline: 3px solid #ffd77a; outline-offset: 3px; border-radius: 3px; box-shadow: 0 0 0 6px #1d0c08; }
 .tu h2 { font-size: 27px; font-weight: 700; line-height: 1.12; letter-spacing: -0.015em; }
 
 /* thẻ gỗ, thẻ sơn đỏ, tờ giấy điều */
 .the {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 17px; border-radius: 4px; background: url(./anh/go.webp) 50% 50%/420px; color: #371406;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 17px; border-radius: 4px; background: var(--go); color: #2a0d03;
   font-size: 16.5px; font-weight: 700; line-height: 1.2; text-align: center; text-shadow: 0 1px 0 rgba(255, 232, 196, 0.55);
   box-shadow: 0 1px 0 rgba(255, 236, 205, 0.65) inset, 0 -2px 1px rgba(60, 20, 4, 0.5) inset, 0 3px 3px rgba(12, 4, 2, 0.5), 0 8px 12px rgba(12, 4, 2, 0.35);
   transition: transform 0.15s, filter 0.15s;
@@ -49,7 +50,7 @@
 .pinNgan { font-size: max(12.5px, 11.5cqh); font-weight: 600; line-height: 1; }
 .chuNgan { font-size: 35cqh; line-height: 1.08; }
 .chuNgan[data-to] { font-size: 45cqh; }
-.nhanNgan[data-mo] > span { opacity: 0.55; }
+.nhanNgan[data-mo] > span { opacity: 0.72; }
 .nhanNgan em { position: absolute; left: -9%; right: -9%; top: 60%; display: grid; place-items: center; min-height: 17px; height: 32%; background: #b5251a; color: #fff0cf; font-size: max(12px, 9.5cqh); font-style: normal; font-weight: 700; line-height: 1; box-shadow: 0 2px 3px rgba(20, 4, 2, 0.5); }
 .hat { position: absolute; right: -10%; top: -12%; width: 18cqh; height: 18cqh; min-width: 20px; min-height: 20px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe9a8, #d99a2b 60%, #8f5a10); box-shadow: 0 2px 3px rgba(20, 4, 2, 0.6); }
 
@@ -67,7 +68,7 @@
 .ngoaiTroi [data-nen='cho'], .ngoaiTroi [data-nen='giay-tron'] { background: linear-gradient(#e9efe9, #f3efe3) !important; }
 
 .loi { position: absolute; left: 48%; top: 5%; width: 31%; }
-.loi h1 { white-space: nowrap; font-size: clamp(34px, 5cqw, 92px); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #1a251f; }
+.loi h1 { white-space: nowrap; font-size: clamp(34px, 5cqw, 92px); font-weight: 700; line-height: 1; letter-spacing: -0.035em; color: #fff6e2; text-shadow: 0 2px 7px rgba(8, 18, 12, 0.75), 0 0 2px rgba(8, 18, 12, 0.6); }
 .loi .giay { width: fit-content; max-width: 30em; margin: 1.1cqw 0 1.2cqw -0.6cqw; padding: 0.85em 1.4em 0.95em; transform: rotate(-1deg); font-size: clamp(15.5px, 1.35cqw, 22px); font-weight: 600; line-height: 1.35; }
 .to { min-height: clamp(50px, 4.2cqw, 68px); padding: 6px 1.3em; font-size: clamp(17px, 1.5cqw, 24px); }
 
@@ -145,7 +146,7 @@
 .toi { display: none; position: absolute; inset: 0; z-index: 30; pointer-events: none; mix-blend-mode: multiply; background: radial-gradient(max(60cqw, 460px) 900px at 34% 380px, #ffe2b4, #e5b98a 60%, #d9a878 100%); }
 :global(html.theme-dark) .toi { display: block; }
 :global(html.theme-dark) .phong .anhTu { filter: brightness(0.72); }
-:global(html.theme-dark) .loi h1 { color: #fff3d8; text-shadow: 0 2px 6px rgba(0, 0, 0, 0.75); }
+:global(html.theme-dark) .tu { --go: linear-gradient(rgba(255, 236, 206, 0.52), rgba(255, 236, 206, 0.52)), url(./anh/go.webp) 50% 50%/420px; }
 
 /* Máy tính bảng: ngăn nhỏ quá thì bỏ pinyin trên nhãn, giữ chữ; ngăn kéo ra được cao hơn căn phòng. */
 @media (min-width: 761px) and (max-width: 1100px) {
@@ -173,7 +174,7 @@
   .soNgan { left: 6%; top: 10%; font-size: 14px; }
   .cuaSo { display: none; }
   .loi { left: 7%; right: 7%; top: 0; width: auto; height: 34%; pointer-events: none; }
-  .loi h1 { margin-top: 12px; font-size: 12.5cqw; color: #eef0e2; }
+  .loi h1 { margin-top: 12px; font-size: 12.5cqw; }
   .loi .giay { margin: 1.4cqw 0 0; padding: 0.5em 1em 0.65em; font-size: 15.5px; }
   .loi > button { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: auto; }
   .mo { justify-content: flex-start; padding-top: 16px; }

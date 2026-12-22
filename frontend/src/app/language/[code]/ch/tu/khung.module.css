@@ -1,6 +1,6 @@
 /* Bộ màu --lh-* của khoá Trung khi dùng giao diện mới: ngăn mục lục, công cụ, khung CuongMini. Lặp .khung để thắng `html.theme-dark .root`. */
 .khung.khung {
-  --lh-bg: #f4ecdc; --lh-surface: #fbf6ec; --lh-surface-2: #eadfca; --lh-ink: #2a0f08; --lh-ink-2: #44241a; --lh-ink-3: #654538; --lh-line: #d3c2a4;
+  --lh-bg: #f4ecdc; --lh-surface: #fbf6ec; --lh-surface-2: #eadfca; --lh-ink: #2a0f08; --lh-ink-2: #44241a; --lh-ink-3: #55362a; --lh-line: #d3c2a4;
   --lh-accent: #a01c10; --lh-accent-ink: #ffffff; --lh-accent-soft: #f7dfd4; --lh-good: #245537; --lh-good-soft: #dcebdc; --lh-bad: #a01c10; --lh-bad-soft: #f7dcd4; --lh-warn-soft: #fbeebc;
   background: #1d0c08;
 }
@@ -13,3 +13,4 @@
 .khung.khung [class*='_tutorHead_'] { gap: 5px; padding-inline: 10px 6px; }
 .khung.khung [class*='_thGoi_'] { padding-inline: 11px; }
 .khung.khung [class*='_tutorInput_']::placeholder { color: var(--lh-ink-3); opacity: 1; }
+.khung.khung [class*='_thCat_'] { opacity: 1; color: var(--lh-ink-2); }

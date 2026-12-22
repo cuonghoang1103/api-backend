@@ -1,9 +1,9 @@
 /* Phần luyện của tủ chữ (LuyenTu): bốc chữ rồi viết, cân thanh điệu. Đứng ngoài tờ giấy bài học nên tự mang nền của mình. */
 /* Inter có đủ chữ pinyin thanh 3 (ǎ ǐ ǒ ǔ) */
-.luyen { font-family: Inter, var(--phong-han), sans-serif; color: #2a0f08; font-size: 18px; line-height: 1.4; }
+.luyen { font-family: Inter, var(--phong-han, 'Noto Serif SC'), sans-serif; color: #2a0f08; font-size: 18px; line-height: 1.4; }
 .dau { display: flex; flex-wrap: wrap; gap: 9px; padding: 20px 0 16px; }
 .the {
-  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 17px; border-radius: 4px; background: url(./anh/go.webp) 50% 50%/420px; color: #371406; font-size: 16.5px; font-weight: 700; line-height: 1.2;
+  display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 6px 17px; border-radius: 4px; background: var(--vo-go); color: #2a0d03; font-size: 16.5px; font-weight: 700; line-height: 1.2;
   text-shadow: 0 1px 0 rgba(255, 232, 196, 0.55); box-shadow: 0 1px 0 rgba(255, 236, 205, 0.65) inset, 0 -2px 1px rgba(60, 20, 4, 0.5) inset, 0 3px 3px rgba(12, 4, 2, 0.5);
 }
 .the:hover { filter: brightness(1.09); }
@@ -11,7 +11,7 @@
 .son, .the[aria-pressed='true'] { background: linear-gradient(rgba(150, 18, 14, 0.9), rgba(120, 10, 10, 0.93)), url(./anh/go.webp) 50% 50%/420px; color: #ffe3a8; text-shadow: 0 1px 1px rgba(50, 0, 0, 0.9); }
 .hai { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 330px), 1fr)); gap: 24px; align-items: start; padding: clamp(14px, 2.4cqw, 30px); background: linear-gradient(rgba(50, 14, 6, 0.55), rgba(40, 9, 4, 0.7)), url(./anh/go.webp) 0 0/420px; box-shadow: 0 4px 12px rgba(20, 6, 2, 0.5); }
 .giay { min-width: 0; padding: 26px 7% 28px; background: url(./anh/giay_do.webp) 0 0/100% 100%; filter: drop-shadow(3px 7px 8px rgba(15, 6, 2, 0.45)); }
-.giay h2, .the { font-family: 'Be Vietnam Pro', Inter, var(--phong-han), sans-serif; }
+.giay h2, .the { font-family: 'Be Vietnam Pro', Inter, var(--phong-han, 'Noto Serif SC'), sans-serif; }
 .giay h2 { margin: 2px 0 14px; font-size: clamp(25px, 2.8cqw, 36px); font-weight: 700; line-height: 1.12; letter-spacing: -0.02em; outline: none; text-wrap: balance; }
 .thu { font-size: 16.5px; font-weight: 600; }
 .oViet { width: min(100%, 340px); margin: 0 auto; }

@@ -1,0 +1,498 @@
+{
+ "postgresql-0-4-mo-hinh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-0-4-mo-hinh-46112247e1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-0-4-mo-hinh-46112247e1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy tra cứu ở kho lưu trữ ban ngày: mặt quầy có khe đưa phiếu, phía sau là những dãy kệ hồ sơ mà khách không vào được.",
+   "en": "A records office counter by day with a slot for request slips, rows of shelves behind that visitors cannot enter."
+  },
+  "chuThich": {
+   "vi": "Bạn đưa phiếu qua quầy, người trong kho tự biết đi lấy ở đâu. PostgreSQL là người giữ kho, SQL là tờ phiếu.",
+   "en": "You pass a slip over the counter and the keeper knows where to go. PostgreSQL is the keeper, SQL is the slip."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy tra cứu ở kho lưu trữ ban ngày: mặt quầy có khe đưa phiếu, phía sau là những dãy kệ hồ sơ mà khách không vào được.\nVật chính: khe đưa phiếu trên quầy kho. Chỉ một điểm nhấn màu đỏ ở chiếc chuông trên mặt quầy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4729128291"
+ },
+ "postgresql-1-1-mo-hinh-quan-he": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-1-1-mo-hinh-quan-he-e9d9bafb9a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-1-1-mo-hinh-quan-he-e9d9bafb9a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bộ hộp thẻ gỗ trên bàn sáng: hộp thẻ này nối với thẻ ở hộp kia bằng sợi chỉ mảnh, các thẻ đều để trống.",
+   "en": "Two wooden card boxes on a bright table, a blank card in one tied by a thin thread to a card in the other."
+  },
+  "chuThich": {
+   "vi": "Mỗi hộp giữ một loại, muốn biết liên quan thì lần theo sợi chỉ. Mô hình quan hệ lưu một lần rồi nối bằng khoá.",
+   "en": "Each box holds one kind, and a thread shows the link. The relational model stores a fact once and connects it by keys."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bộ hộp thẻ gỗ trên bàn sáng: hộp thẻ này nối với thẻ ở hộp kia bằng sợi chỉ mảnh, các thẻ đều để trống.\nVật chính: thẻ ở hai hộp nối nhau bằng sợi chỉ. Chỉ một điểm nhấn màu đỏ ở sợi chỉ nối hai thẻ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "43d0a5541d"
+ },
+ "postgresql-1-2-acid": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-1-2-acid-7808fd2043.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-1-2-acid-7808fd2043-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chiếc két sắt nhỏ trên bàn sáng, cửa két hé mở, bên trong là hai ngăn xếp đồng xu cao bằng nhau.",
+   "en": "A small steel safe on a bright table with its door ajar, two equal stacks of coins in its two compartments."
+  },
+  "chuThich": {
+   "vi": "Tiền rời ngăn này thì phải tới ngăn kia, không có chuyện nửa chừng. ACID giữ lời hứa đó kể cả khi mất điện.",
+   "en": "Coins leaving one side must reach the other, never half way. ACID keeps that promise even through a power cut."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chiếc két sắt nhỏ trên bàn sáng, cửa két hé mở, bên trong là hai ngăn xếp đồng xu cao bằng nhau.\nVật chính: két sắt với hai ngăn đồng xu bằng nhau. Chỉ một điểm nhấn màu đỏ ở tay nắm cửa két.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "1ceb26336e"
+ },
+ "postgresql-10-1-doc-explain": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-10-1-doc-explain-ca0a61323d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-10-1-doc-explain-ca0a61323d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn dã ngoại ban ngày có tấm bản đồ đường mòn không chữ mở rộng, chiếc la bàn trơn đặt lên trên, đôi ủng leo núi bên cạnh.",
+   "en": "A picnic table by day with an unlabelled trail map spread out, a plain compass on top and hiking boots beside it."
+  },
+  "chuThich": {
+   "vi": "Xem bản đồ trước khi đi để biết đoạn nào vòng. EXPLAIN cho thấy PostgreSQL định đi đường nào, ANALYZE cho thấy đi thật mất bao lâu.",
+   "en": "Check the map before walking to spot the detour. EXPLAIN shows the planned route, ANALYZE how long the walk really took."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn dã ngoại ban ngày có tấm bản đồ đường mòn không chữ mở rộng, chiếc la bàn trơn đặt lên trên, đôi ủng leo núi bên cạnh.\nVật chính: tấm bản đồ đường mòn và la bàn. Chỉ một điểm nhấn màu đỏ ở đường mòn vẽ trên bản đồ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f09f88fc68"
+ },
+ "postgresql-11-1-giao-dich": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-11-1-giao-dich-43f25cd97f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-11-1-giao-dich-43f25cd97f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cầu gỗ treo bắc qua suối ban ngày, đủ mọi thanh ván từ bờ này sang bờ kia, dây tay vịn hai bên.",
+   "en": "A wooden suspension bridge over a stream by day with every plank in place from bank to bank."
+  },
+  "chuThich": {
+   "vi": "Hoặc qua hẳn bờ kia, hoặc vẫn ở bờ này, không ai muốn đứng giữa. COMMIT là tới nơi, ROLLBACK là quay về.",
+   "en": "Either you reach the far bank or you stay on this one. COMMIT means arrived, ROLLBACK means back where you began."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cầu gỗ treo bắc qua suối ban ngày, đủ mọi thanh ván từ bờ này sang bờ kia, dây tay vịn hai bên.\nVật chính: cây cầu treo nối hai bờ. Chỉ một điểm nhấn màu đỏ ở dải vải buộc ở đầu cầu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9e9e964664"
+ },
+ "postgresql-11-2-mvcc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-11-2-mvcc-40392b21d1.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-11-2-mvcc-40392b21d1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn sáng có một bức vẽ đang được tô dở trên giá, trước giá là một tấm ảnh chụp bức vẽ lúc trước đặt trong khung.",
+   "en": "A half-painted landscape on an easel in a bright room, a framed photo of its earlier state in front."
+  },
+  "chuThich": {
+   "vi": "Người xem nhìn tấm ảnh, hoạ sĩ cứ vẽ tiếp, không ai chờ ai. MVCC giữ bản cũ cho người đọc trong lúc có người ghi.",
+   "en": "Viewers look at the photo while the painter paints on, nobody waits. MVCC keeps the old version for readers during a write."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn sáng có một bức vẽ đang được tô dở trên giá, trước giá là một tấm ảnh chụp bức vẽ lúc trước đặt trong khung.\nVật chính: bức vẽ đang tô và tấm ảnh chụp trước đó. Chỉ một điểm nhấn màu đỏ ở nét cọ vừa tô trên bức vẽ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "44f0a02477"
+ },
+ "postgresql-12-3-view": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-12-3-view-d3bab06a8d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-12-3-view-d3bab06a8d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cửa sổ gỗ mở ra khu vườn ban ngày, khung cửa cắt đúng một góc vườn có luống hoa.",
+   "en": "A wooden window open onto a sunny garden, its frame showing just one corner with a flower bed."
+  },
+  "chuThich": {
+   "vi": "Khu vườn vẫn ở đó, khung cửa chỉ chọn góc cho bạn nhìn. View là một câu truy vấn được đặt tên, không chép dữ liệu.",
+   "en": "The garden stays where it is, the frame picks your view. A view is a named query, it copies no data."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cửa sổ gỗ mở ra khu vườn ban ngày, khung cửa cắt đúng một góc vườn có luống hoa.\nVật chính: góc vườn nhìn qua khung cửa sổ. Chỉ một điểm nhấn màu đỏ ở một bông hoa trong luống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f0a9c98329"
+ },
+ "postgresql-12-4-materialized-view": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-12-4-materialized-view-d60413f755.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-12-4-materialized-view-d60413f755-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bình nước ép cam đầy đặt trong tủ mát cửa kính sáng, bên ngoài là máy vắt và vài vỏ cam đã vắt.",
+   "en": "A full jug of orange juice in a bright glass-door cooler, a juicer and squeezed orange halves outside."
+  },
+  "chuThich": {
+   "vi": "Vắt sẵn thì rót ngay, nhưng không tươi bằng vừa vắt. Materialized view lưu sẵn kết quả, thỉnh thoảng phải REFRESH.",
+   "en": "Squeezed ahead it pours at once, though less fresh. A materialized view stores the result and needs a REFRESH now and then."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bình nước ép cam đầy đặt trong tủ mát cửa kính sáng, bên ngoài là máy vắt và vài vỏ cam đã vắt.\nVật chính: bình nước ép làm sẵn. Chỉ một điểm nhấn màu đỏ ở nắp của bình nước ép.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5a0c0ffb3f"
+ },
+ "postgresql-14-2-pool-pgbouncer": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-14-2-pool-pgbouncer-a7e415a0be.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-14-2-pool-pgbouncer-a7e415a0be-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Trạm xe đạp công cộng ban ngày có hàng xe giống nhau cắm trong giá, một chỗ trống vừa có xe được lấy đi.",
+   "en": "A public bike station by day with identical bikes docked in a row and one empty dock."
+  },
+  "chuThich": {
+   "vi": "Vài chục chiếc phục vụ cả nghìn người vì ai đi xong cũng trả lại. Pool dùng lại kết nối thay vì mở mới mỗi lần.",
+   "en": "A few dozen bikes serve thousands because everyone returns them. A pool reuses connections instead of opening new ones."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Trạm xe đạp công cộng ban ngày có hàng xe giống nhau cắm trong giá, một chỗ trống vừa có xe được lấy đi.\nVật chính: hàng xe đạp trong trạm và một chỗ trống. Chỉ một điểm nhấn màu đỏ ở yên của một chiếc xe đạp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5fcfd5d6eb"
+ },
+ "postgresql-14-3-vacuum-bloat": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-14-3-vacuum-bloat-57bac82bfe.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-14-3-vacuum-bloat-57bac82bfe-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kệ siêu thị nhỏ ban ngày có nhiều hộp rỗng còn chiếm chỗ xen giữa hộp đầy, một xe đẩy thu gom đứng cạnh.",
+   "en": "A small shop shelf by day with empty boxes still taking space among full ones, a collection trolley beside it."
+  },
+  "chuThich": {
+   "vi": "Hộp rỗng không ai dọn thì kệ đầy mà chẳng có hàng. VACUUM dọn các phiên bản dòng cũ để chỗ đó dùng lại được.",
+   "en": "Leave the empties and the shelf is full of nothing. VACUUM clears old row versions so the space can be reused."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kệ siêu thị nhỏ ban ngày có nhiều hộp rỗng còn chiếm chỗ xen giữa hộp đầy, một xe đẩy thu gom đứng cạnh.\nVật chính: hộp rỗng xen giữa kệ hàng. Chỉ một điểm nhấn màu đỏ ở tay đẩy của xe thu gom.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "9676ad83a6"
+ },
+ "postgresql-15-1-pg-dump": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-1-pg-dump-49b727e349.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-1-pg-dump-49b727e349-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Lọ hạt giống thuỷ tinh đậy kín xếp trong hộp gỗ trên bàn sáng, bên cạnh là chậu cây đang lớn.",
+   "en": "Sealed glass jars of seeds in a wooden box on a bright table beside a growing potted plant."
+  },
+  "chuThich": {
+   "vi": "Cây chết thì gieo lại từ hạt đã cất. Nhưng hạt để lâu chưa gieo thử thì chưa chắc nảy mầm, bản sao lưu cũng cần thử khôi phục.",
+   "en": "If the plant dies you sow the saved seed. Seed never tested may not sprout, and backups need a restore test too."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Lọ hạt giống thuỷ tinh đậy kín xếp trong hộp gỗ trên bàn sáng, bên cạnh là chậu cây đang lớn.\nVật chính: lọ hạt giống đậy kín cạnh chậu cây. Chỉ một điểm nhấn màu đỏ ở dây buộc nắp lọ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2d6714c675"
+ },
+ "postgresql-15-2-wal-pitr": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-2-wal-pitr-39a933f60e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-2-wal-pitr-39a933f60e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Máy ghi âm băng cối trên bàn sáng, hai cuộn băng đang quay, dải băng căng giữa hai cuộn.",
+   "en": "A reel-to-reel tape recorder on a bright table with both reels turning and the tape stretched between."
+  },
+  "chuThich": {
+   "vi": "Băng ghi liên tục nên tua lại được đúng giây trước khi hỏng. WAL ghi mọi thay đổi để khôi phục về một thời điểm.",
+   "en": "The tape runs all the time, so you can rewind to the second before it broke. WAL records every change for point-in-time recovery."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Máy ghi âm băng cối trên bàn sáng, hai cuộn băng đang quay, dải băng căng giữa hai cuộn.\nVật chính: máy ghi âm hai cuộn băng. Chỉ một điểm nhấn màu đỏ ở nút ghi trên máy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "fc41e9857f"
+ },
+ "postgresql-15-3-nhan-ban": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-3-nhan-ban-cf6f4f4760.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-3-nhan-ban-cf6f4f4760-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai cây đàn piano nhỏ giống nhau đặt sát cạnh trong phòng sáng, nắp đàn đều đang mở.",
+   "en": "Two identical small pianos side by side in a bright room, both with their lids open."
+  },
+  "chuThich": {
+   "vi": "Đàn chính đánh nốt nào, đàn phụ đánh theo nốt đó. Máy nhân bản phát lại WAL nên luôn sẵn sàng thay chỗ.",
+   "en": "The second piano repeats every note of the first. A replica replays the WAL, so it is ready to take over."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai chiếc đàn piano nhỏ đặt cạnh nhau trong phòng sáng, cùng một phím đang được nhấn xuống trên cả hai.\nVật chính: hai cây đàn cùng nhấn một phím. Chỉ một điểm nhấn màu đỏ ở tấm vải phủ gấp trên đàn thứ hai.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a80b5b4a7f"
+ },
+ "postgresql-15-4-phan-manh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-4-phan-manh-073643934a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-15-4-phan-manh-073643934a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ hồ sơ nhiều ngăn mở sáng sủa, mỗi ngăn đựng giấy của một tháng với bìa màu nhạt khác nhau, chỉ một ngăn được kéo ra.",
+   "en": "A bright filing cabinet with one drawer per month in pale colours, only one pulled out."
+  },
+  "chuThich": {
+   "vi": "Tìm giấy tháng ba thì mở đúng một ngăn, hết hạn thì bỏ cả ngăn. Phân mảnh bảng cho truy vấn bỏ qua phần không liên quan.",
+   "en": "For March you open one drawer, and drop a whole drawer when it expires. Partitioning lets queries skip what does not matter."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ hồ sơ nhiều ngăn mở sáng sủa, mỗi ngăn đựng giấy của một tháng với bìa màu nhạt khác nhau, chỉ một ngăn được kéo ra.\nVật chính: tủ hồ sơ có một ngăn kéo ra. Chỉ một điểm nhấn màu đỏ ở tay nắm của ngăn đang mở.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "54434408f2"
+ },
+ "postgresql-2-1-so": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-2-1-so-d8f2885f73.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-2-1-so-d8f2885f73-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cân tiểu ly bằng đồng trên bàn trắng, một bên là quả cân nhỏ, bên kia là vài hạt gạo, đòn cân hơi lệch.",
+   "en": "A brass apothecary scale on a white table with a small weight on one side and a few grains of rice on the other, slightly tilted."
+  },
+  "chuThich": {
+   "vi": "Lệch vài hạt gạo mỗi lần, cân nghìn lần là lệch cả bát. Tiền phải lưu bằng numeric, đừng dùng số thực dấu phẩy động.",
+   "en": "A few grains off each time becomes a bowl after a thousand. Store money as numeric, not floating point."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cân tiểu ly bằng đồng trên bàn trắng, một bên là quả cân nhỏ, bên kia là vài hạt gạo, đòn cân hơi lệch.\nVật chính: cân tiểu ly hơi lệch. Chỉ một điểm nhấn màu đỏ ở quả cân nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a41d724018"
+ },
+ "postgresql-3-1-khoa-chinh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-3-1-khoa-chinh-a17e7f895a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-3-1-khoa-chinh-a17e7f895a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tủ giữ đồ kim loại ở nhà ga ban ngày, mỗi ngăn một ổ khoá riêng, một ngăn mở để lộ chiếc vali nhỏ.",
+   "en": "Metal lockers at a station by day, each with its own lock, one open to show a small suitcase."
+  },
+  "chuThich": {
+   "vi": "Hai vali giống hệt nhau vẫn không lẫn vì mỗi ngăn một chìa. Khoá chính cho mỗi dòng một danh tính riêng.",
+   "en": "Two identical suitcases never get mixed up because each locker has its own key. A primary key gives each row its identity."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tủ giữ đồ kim loại ở nhà ga ban ngày, mỗi ngăn một ổ khoá riêng, một ngăn mở để lộ chiếc vali nhỏ.\nVật chính: ngăn tủ mở có chiếc vali. Chỉ một điểm nhấn màu đỏ ở chìa khoá cắm ở ngăn mở.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e8ca6226a4"
+ },
+ "postgresql-3-2-khoa-ngoai": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-3-2-khoa-ngoai-d9cf30fbfd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-3-2-khoa-ngoai-d9cf30fbfd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chiếc thuyền nhỏ buộc dây vào cọc bến ban ngày, sợi dây căng, mặt nước phẳng.",
+   "en": "A small boat tied to a mooring post by day, the rope taut over calm water."
+  },
+  "chuThich": {
+   "vi": "Còn thuyền buộc vào cọc thì chưa được nhổ cọc. Khoá ngoại không cho xoá dòng cha khi dòng con còn trỏ tới.",
+   "en": "You cannot pull the post while a boat is tied to it. A foreign key blocks deleting a parent row that children still point to."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Chiếc thuyền nhỏ buộc dây vào cọc bến ban ngày, sợi dây căng, mặt nước phẳng.\nVật chính: chiếc thuyền buộc vào cọc. Chỉ một điểm nhấn màu đỏ ở sợi dây buộc thuyền.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "12430b9a94"
+ },
+ "postgresql-3-3-rang-buoc-cot": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-3-3-rang-buoc-cot-1b73d402c7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-3-3-rang-buoc-cot-1b73d402c7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khung đo hành lý xách tay bằng kim loại ở sân bay ban ngày, một chiếc vali vừa khít bên trong, một chiếc to hơn đứng ngoài.",
+   "en": "A metal cabin-bag sizer at an airport by day, one suitcase fitting inside and a larger one standing outside."
+  },
+  "chuThich": {
+   "vi": "Vali quá cỡ bị giữ ngay ở khung, không lên tới máy bay. Ràng buộc cột chặn dữ liệu sai ngay lúc ghi.",
+   "en": "An oversized bag stops at the frame and never reaches the plane. Column constraints stop bad data at the moment of writing."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khung đo hành lý xách tay bằng kim loại ở sân bay ban ngày, một chiếc vali vừa khít bên trong, một chiếc to hơn đứng ngoài.\nVật chính: khung đo và hai chiếc vali. Chỉ một điểm nhấn màu đỏ ở chiếc vali to đứng ngoài khung.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "a160a1c5e5"
+ },
+ "postgresql-4-2-select-where": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-4-2-select-where-64b9fd9821.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-4-2-select-where-64b9fd9821-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy trái cây ngoài chợ ban ngày, một bàn tay chỉ chọn những quả cam chín cho vào giỏ, các loại khác để nguyên.",
+   "en": "A market fruit stall by day, a hand picking only ripe oranges into a basket while other fruit is left."
+  },
+  "chuThich": {
+   "vi": "Nói rõ muốn quả nào thì chỉ mang về đúng những quả đó. WHERE là câu chọn, đừng bê cả sạp về rồi mới lựa.",
+   "en": "Say which fruit you want and carry only those. WHERE does the choosing, do not haul the whole stall home first."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy trái cây ngoài chợ ban ngày, một bàn tay chỉ chọn những quả cam chín cho vào giỏ, các loại khác để nguyên.\nVật chính: bàn tay chọn cam vào giỏ. Chỉ một điểm nhấn màu đỏ ở một quả táo giữa các loại quả.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "6ac88882e6"
+ },
+ "postgresql-4-4-update-delete": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-4-4-update-delete-8fdfd45469.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-4-4-update-delete-8fdfd45469-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mảnh vườn ban ngày với chiếc kéo cắt tỉa đặt cạnh hàng hoa, một cành đã được buộc dải vải đánh dấu trước khi cắt.",
+   "en": "A sunny garden with pruning shears beside a row of flowers, one stem marked with a strip of cloth before cutting."
+  },
+  "chuThich": {
+   "vi": "Đánh dấu cành trước rồi mới cắt. Chạy SELECT với cùng điều kiện WHERE rồi mới đổi thành UPDATE hay DELETE.",
+   "en": "Mark the stem before you cut. Run a SELECT with the same WHERE first, then turn it into UPDATE or DELETE."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mảnh vườn ban ngày với chiếc kéo cắt tỉa đặt cạnh hàng hoa, một cành đã được buộc dải vải đánh dấu trước khi cắt.\nVật chính: cành hoa được đánh dấu và chiếc kéo. Chỉ một điểm nhấn màu đỏ ở dải vải đánh dấu trên cành.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2d2b9f975e"
+ },
+ "postgresql-5-1-inner-join": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-5-1-inner-join-6dd0a6038a.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-5-1-inner-join-6dd0a6038a-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai hàng găng tay len trên bàn trắng, những chiếc cùng màu được ghép thành đôi ở giữa, vài chiếc lẻ để ngoài.",
+   "en": "Two rows of woollen gloves on a white table, matching ones paired in the middle, a few singles left outside."
+  },
+  "chuThich": {
+   "vi": "Chỉ những chiếc tìm được bạn mới vào giữa. INNER JOIN giữ các dòng khớp ở cả hai bảng, chiếc lẻ bị bỏ ra.",
+   "en": "Only gloves that find a match reach the middle. INNER JOIN keeps rows matching in both tables and drops the singles."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai hàng găng tay len trên bàn trắng, những chiếc cùng màu được ghép thành đôi ở giữa, vài chiếc lẻ để ngoài.\nVật chính: các đôi găng ghép ở giữa. Chỉ một điểm nhấn màu đỏ ở một đôi găng đã ghép.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e7f3654cd1"
+ },
+ "postgresql-5-2-outer-join": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-5-2-outer-join-e830412fdc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-5-2-outer-join-e830412fdc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hàng móc treo áo mầm non trên tường sáng, dưới mỗi móc có một ô để giày, vài ô trống không có giày.",
+   "en": "A kindergarten coat rack on a light wall with a shoe slot under each hook, a few slots empty."
+  },
+  "chuThich": {
+   "vi": "Bé nào cũng có tên trên tường, dù hôm nay chưa để giày. LEFT JOIN giữ mọi dòng bên trái, chỗ thiếu ghi NULL.",
+   "en": "Every child has a hook, shoes or not. LEFT JOIN keeps every row on the left and fills the gap with NULL."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hàng móc treo áo mầm non trên tường sáng, dưới mỗi móc có một ô để giày, vài ô trống không có giày.\nVật chính: hàng móc áo và các ô giày. Chỉ một điểm nhấn màu đỏ ở chiếc áo khoác nhỏ treo trên ô trống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "839983aac7"
+ },
+ "postgresql-5-4-cross-join-traps": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-5-4-cross-join-traps-1d1904c504.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-5-4-cross-join-traps-1d1904c504-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba chiếc áo sơ mi xếp hàng trên, ba chiếc quần xếp hàng dưới trên bàn trắng.",
+   "en": "Three shirts in a row above three pairs of trousers on a white table."
+  },
+  "chuThich": {
+   "vi": "Ba áo với ba quần đã ra chín bộ. Quên điều kiện nối thì nghìn dòng nhân nghìn dòng thành một triệu.",
+   "en": "Three shirts and three trousers already make nine outfits. Forget the join condition and a thousand rows times a thousand make a million."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn trắng có ba chiếc áo và ba chiếc quần xếp thành lưới, tạo ra rất nhiều bộ phối được trải kín mặt bàn.\nVật chính: các bộ áo quần trải kín bàn. Chỉ một điểm nhấn màu đỏ ở một chiếc áo trong lưới.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3da79cee56"
+ },
+ "postgresql-6-2-group-by": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-6-2-group-by-9bcbfc775b.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-6-2-group-by-9bcbfc775b-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Đồng xu nhiều cỡ được xếp thành từng cột riêng theo loại trên bàn trắng, cạnh một hũ thuỷ tinh đã đổ hết.",
+   "en": "Coins of several sizes stacked in separate columns by type on a white table beside an emptied glass jar."
+  },
+  "chuThich": {
+   "vi": "Đổ hũ ra, chia theo loại, mỗi cột cho một con số. GROUP BY gom dòng cùng nhóm rồi mới đếm hay cộng.",
+   "en": "Empty the jar, sort by type, get one number per column. GROUP BY gathers rows first, then counts or sums them."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Đồng xu nhiều cỡ được xếp thành từng cột riêng theo loại trên bàn trắng, cạnh một hũ thuỷ tinh đã đổ hết.\nVật chính: các cột đồng xu theo loại. Chỉ một điểm nhấn màu đỏ ở nắp hũ thuỷ tinh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f8ae36ab08"
+ },
+ "postgresql-7-3-cte": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-7-3-cte-5acf74ddb3.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-7-3-cte-5acf74ddb3-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bếp sáng có dãy bát nhỏ đựng từng nguyên liệu đã sơ chế xếp theo thứ tự, chảo trống chờ ở cuối dãy.",
+   "en": "A bright kitchen with a row of small bowls of prepared ingredients in order, an empty pan waiting at the end."
+  },
+  "chuThich": {
+   "vi": "Sơ chế từng bát, đặt tên từng bát, rồi mới nấu. WITH chia câu truy vấn dài thành từng bước đọc được.",
+   "en": "Prepare each bowl, name it, then cook. WITH splits a long query into steps you can read."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bếp sáng có dãy bát nhỏ đựng từng nguyên liệu đã sơ chế xếp theo thứ tự, chảo trống chờ ở cuối dãy.\nVật chính: dãy bát nguyên liệu đã sơ chế. Chỉ một điểm nhấn màu đỏ ở bát ớt trong dãy.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "77c2772fe1"
+ },
+ "postgresql-7-4-recursive-cte": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-7-4-recursive-cte-5ea3846814.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-7-4-recursive-cte-5ea3846814-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bộ búp bê gỗ lồng nhau không vẽ mặt, sơn trơn, tháo ra xếp hàng từ lớn đến bé trên bàn trắng.",
+   "en": "A set of plain unpainted nesting wooden dolls without faces, opened and lined up from largest to smallest."
+  },
+  "chuThich": {
+   "vi": "Mở con này lại thấy con bên trong, tới khi không còn con nào. CTE đệ quy đi hết cây thư mục hay sơ đồ tổ chức.",
+   "en": "Open one, find another inside, until there are no more. A recursive CTE walks a whole folder tree or org chart."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bộ búp bê gỗ lồng nhau không vẽ mặt, sơn trơn, tháo ra xếp hàng từ lớn đến bé trên bàn trắng.\nVật chính: bộ búp bê gỗ trơn xếp từ lớn đến bé. Chỉ một điểm nhấn màu đỏ ở con búp bê nhỏ nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8057d56fda"
+ },
+ "postgresql-8-2-ranking": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-8-2-ranking-4752420cec.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-8-2-ranking-4752420cec-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bục trao giải ba bậc bằng gỗ trơn trên sân vận động ban ngày, bậc cao nhất có một chiếc cúp.",
+   "en": "A plain wooden three-step podium in a stadium by day with a trophy on the top step."
+  },
+  "chuThich": {
+   "vi": "Hai người bằng điểm thì đứng chung một bậc, vậy người kế tiếp hạng mấy? RANK, DENSE_RANK và ROW_NUMBER trả lời khác nhau.",
+   "en": "If two tie, what place is next? RANK, DENSE_RANK and ROW_NUMBER each answer differently."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bục trao giải ba bậc bằng gỗ trơn trên sân vận động ban ngày, bậc cao nhất có một chiếc cúp.\nVật chính: bục trao giải ba bậc. Chỉ một điểm nhấn màu đỏ ở dải ruy băng trên chiếc cúp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "aa4efc06c0"
+ },
+ "postgresql-9-1-chi-muc-la-gi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-9-1-chi-muc-la-gi-8668a37f49.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-9-1-chi-muc-la-gi-8668a37f49-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cuốn từ điển dày trên bàn sáng có các khấc ngón tay cắt bậc ở mép giấy, một ngón tay đang đặt vào một khấc.",
+   "en": "A thick dictionary on a bright table with thumb notches stepped along its edge, a finger resting in one."
+  },
+  "chuThich": {
+   "vi": "Đặt tay vào đúng khấc là mở gần tới từ cần tìm. Chỉ mục B-tree cũng dẫn thẳng tới chỗ, khỏi đọc cả bảng.",
+   "en": "Put a thumb in the right notch and you open near the word. A B-tree index leads you there without reading the whole table."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cuốn từ điển dày trên bàn sáng có các khấc ngón tay cắt bậc ở mép giấy, một ngón tay đang đặt vào một khấc.\nVật chính: cuốn từ điển có khấc ở mép. Chỉ một điểm nhấn màu đỏ ở khấc đang được chạm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b970ae010a"
+ },
+ "postgresql-9-2-to-hop-covering": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-9-2-to-hop-covering-58080a93c7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-9-2-to-hop-covering-58080a93c7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hộp dụng cụ may nhiều ngăn trên bàn trắng, các cuộn chỉ xếp theo màu, trong mỗi màu lại xếp từ to đến nhỏ.",
+   "en": "A multi-tray sewing box on a white table, spools sorted by colour and within each colour from large to small."
+  },
+  "chuThich": {
+   "vi": "Xếp theo màu rồi tới cỡ thì tìm theo màu rất nhanh, tìm riêng theo cỡ thì chịu. Thứ tự cột trong chỉ mục tổ hợp cũng vậy.",
+   "en": "Sorted by colour then size, colour is quick to find and size alone is not. Column order in a composite index works the same."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hộp dụng cụ may nhiều ngăn trên bàn trắng, các cuộn chỉ xếp theo màu, trong mỗi màu lại xếp từ to đến nhỏ.\nVật chính: cuộn chỉ xếp theo màu rồi theo cỡ. Chỉ một điểm nhấn màu đỏ ở hàng cuộn chỉ ở giữa hộp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e8c3d4e7b0"
+ },
+ "postgresql-11-4-khoa-deadlock": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-11-4-khoa-deadlock-1241b51e7d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-11-4-khoa-deadlock-1241b51e7d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mô hình ngã tư bằng gỗ trên bàn sáng nhìn từ trên, bốn chiếc ô tô đồ chơi bằng gỗ trơn từ bốn phía tiến vào giữa chặn đầu nhau.",
+   "en": "A wooden model crossroads on a bright table from above, four plain wooden toy cars from four sides blocking each other in the middle."
+  },
+  "chuThich": {
+   "vi": "Xe nào cũng chờ xe trước mặt lùi. Với deadlock, PostgreSQL chọn một giao dịch để huỷ cho các giao dịch còn lại đi.",
+   "en": "Each waits for the other to back up. In a deadlock PostgreSQL cancels one transaction so the rest can go."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mô hình ngã tư bằng gỗ trên bàn sáng nhìn từ trên, bốn chiếc ô tô đồ chơi bằng gỗ trơn từ bốn phía tiến vào giữa chặn đầu nhau.\nVật chính: bốn chiếc xe gỗ chặn nhau giữa ngã tư. Chỉ một điểm nhấn màu đỏ ở một trong bốn chiếc xe gỗ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b3a03bcb0d"
+ },
+ "postgresql-12-2-trigger": {
+  "url": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-12-2-trigger-123f2851c2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/postgresql/postgresql-12-2-trigger-123f2851c2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cận cảnh chiếc chuông đồng nhỏ gắn trên lò xo cong ở mép trên cánh cửa gỗ trắng của tiệm, cánh cửa đang hé mở làm chuông nghiêng.",
+   "en": "A close view of a small brass bell on a curved spring at the top of a white shop door, tilting as the door opens."
+  },
+  "chuThich": {
+   "vi": "Cửa mở là chuông kêu, chủ tiệm không cần nhớ. Trigger tự chạy mỗi khi dữ liệu đổi, ứng dụng nào ghi cũng vậy.",
+   "en": "The door opens and the bell rings, nobody has to remember. A trigger fires on every change, whichever app wrote it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cận cảnh chiếc chuông đồng nhỏ gắn trên lò xo cong ở mép trên cánh cửa gỗ trắng của tiệm, cánh cửa đang hé mở làm chuông nghiêng.\nVật chính: chuông đồng trên mép cửa. Chỉ một điểm nhấn màu đỏ ở chiếc lò xo giữ chuông.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "13f4c5160f"
+ }
+}

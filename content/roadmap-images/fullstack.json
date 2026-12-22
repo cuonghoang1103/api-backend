@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/fullstack/bia-d63dc15fba.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/fullstack/bia-d63dc15fba-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quán ăn nhỏ một gian nhìn từ ngoài vào ban ngày: quầy đón khách phía trước và căn bếp mở phía sau nằm trên cùng một trục.",
+   "en": "A tiny one-room eatery in daylight with the guest counter in front and the open kitchen right behind it."
+  },
+  "chuThich": {
+   "vi": "Một người vừa đón khách vừa đứng bếp. Fullstack là hiểu cả hai phía để tự làm trọn một sản phẩm.",
+   "en": "One person welcomes guests and cooks. Fullstack means knowing both sides well enough to ship a whole product."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quán ăn nhỏ một gian nhìn từ ngoài vào ban ngày: quầy đón khách phía trước và căn bếp mở phía sau nằm trên cùng một trục.\nVật chính: quầy phía trước và bếp mở phía sau. Chỉ một điểm nhấn màu đỏ ở chiếc tạp dề treo giữa quầy và bếp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4b8d1bb0ed"
+ }
+}

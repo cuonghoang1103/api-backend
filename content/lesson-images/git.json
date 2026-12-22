@@ -1,0 +1,642 @@
+{
+ "git-0-2-van-de-git-giai-quyet": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-0-2-van-de-git-giai-quyet-9cee09d28e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-0-2-van-de-git-giai-quyet-9cee09d28e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai chiếc bánh kem trắng giống nhau trên quầy bếp sáng, một chiếc bị ai đó cắt mất một miếng và trang trí lại vụng về.",
+   "en": "Two identical white cakes on a bright kitchen counter, one with a slice missing and clumsily redecorated."
+  },
+  "chuThich": {
+   "vi": "Ai đã cắt, lúc nào, vì sao? Thư mục không trả lời được. Git ghi lại cả ba câu cho từng thay đổi.",
+   "en": "Who cut it, when and why? A folder cannot say. Git records all three for every change."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai chiếc bánh kem trắng giống nhau trên quầy bếp sáng, một chiếc bị ai đó cắt mất một miếng và trang trí lại vụng về.\nVật chính: hai chiếc bánh, một chiếc bị sửa. Chỉ một điểm nhấn màu đỏ ở quả anh đào trên chiếc bánh nguyên.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0d79a643c4"
+ },
+ "git-0-5-bat-dau-tai-day": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-0-5-bat-dau-tai-day-44ee96a651.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-0-5-bat-dau-tai-day-44ee96a651-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vách leo núi trong nhà ban ngày nhìn từ dưới, dây an toàn móc vào các chốt cách đều dọc đường leo.",
+   "en": "An indoor climbing wall in daylight, a rope clipped through evenly spaced anchors along the route."
+  },
+  "chuThich": {
+   "vi": "Trượt tay thì chỉ rơi về chốt gần nhất, không rơi xuống đất. Mỗi commit là một chốt an toàn như vậy.",
+   "en": "Slip and you drop only to the last anchor, not to the ground. Every commit is one of those anchors."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vách leo núi trong nhà ban ngày nhìn từ dưới, dây an toàn móc vào các chốt cách đều dọc đường leo.\nVật chính: dây leo móc qua các chốt. Chỉ một điểm nhấn màu đỏ ở chiếc móc khoá ở chốt cao nhất.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "be568b9a36"
+ },
+ "git-0-6-bat-dau-khi-khong-co-git": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-0-6-bat-dau-khi-khong-co-git-f8697b2e5c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-0-6-bat-dau-khi-khong-co-git-f8697b2e5c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Năm chiếc chìa khoá USB trơn và một chồng bản in giống hệt nhau vứt lộn xộn trên bàn trắng, một tờ rơi xuống ghế.",
+   "en": "Five plain USB sticks and a messy pile of identical printouts on a white table, one sheet fallen on a chair."
+  },
+  "chuThich": {
+   "vi": "Bản cuối, bản cuối sửa, bản cuối thật: không ai biết bản nào đúng. Đó là chuyện xảy ra khi làm nhóm không có Git.",
+   "en": "Final, final fixed, really final: nobody knows which is right. That is teamwork without Git."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Năm chiếc chìa khoá USB trơn và một chồng bản in giống hệt nhau vứt lộn xộn trên bàn trắng, một tờ rơi xuống ghế.\nVật chính: các bản sao lộn xộn trên bàn. Chỉ một điểm nhấn màu đỏ ở một chiếc USB trong đống.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "34fab0eece"
+ },
+ "git-1-1-ba-cai-cay": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-1-1-ba-cai-cay-0c1b7105e2.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-1-1-ba-cai-cay-0c1b7105e2-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn bếp sáng nhìn từ trên: bên trái là thớt đang thái rau, giữa là chiếc khay đã xếp phần chọn sẵn, bên phải là hộp cơm đậy nắp kín.",
+   "en": "A bright kitchen counter from above: a board with chopped vegetables, a tray with chosen portions, and a sealed lunch box."
+  },
+  "chuThich": {
+   "vi": "Đang thái, đã chọn ra khay, đã đóng hộp. Thư mục làm việc, index và HEAD là ba chỗ đó.",
+   "en": "Still chopping, picked onto the tray, sealed in the box. Working directory, index and HEAD are those three places."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn bếp sáng nhìn từ trên: bên trái là thớt đang thái rau, giữa là chiếc khay đã xếp phần chọn sẵn, bên phải là hộp cơm đậy nắp kín.\nVật chính: thớt, khay chọn sẵn và hộp đậy nắp. Chỉ một điểm nhấn màu đỏ ở nắp của hộp cơm.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7f6d57c009"
+ },
+ "git-1-2-commit-la-gi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-1-2-commit-la-gi-8bd13a6d53.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-1-2-commit-la-gi-8bd13a6d53-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một hàng ảnh chụp lấy liền trống màu kẹp trên dây phơi ngoài sân nắng, ảnh nào cũng chụp cùng một cái cây lớn dần.",
+   "en": "A row of instant photos clipped to a line in a sunny yard, each showing the same tree a little taller."
+  },
+  "chuThich": {
+   "vi": "Mỗi tấm ảnh chụp trọn cái cây ở một thời điểm. Commit cũng là ảnh chụp cả dự án, và nhớ tấm đứng trước nó.",
+   "en": "Each photo captures the whole tree at one moment. A commit is a snapshot of the whole project that remembers the one before."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một hàng ảnh chụp lấy liền trống màu kẹp trên dây phơi ngoài sân nắng, ảnh nào cũng chụp cùng một cái cây lớn dần.\nVật chính: hàng ảnh kẹp trên dây. Chỉ một điểm nhấn màu đỏ ở chiếc kẹp của tấm ảnh cuối.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4386cbeef6"
+ },
+ "git-1-3-vong-lap-hang-ngay": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-1-3-vong-lap-hang-ngay-8e1d595f78.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-1-3-vong-lap-hang-ngay-8e1d595f78-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn đóng gói sáng màu: vài món đồ nhỏ đang được chọn cho vào hộp mở, một cuộn băng dính và chồng hộp đã dán xong bên cạnh.",
+   "en": "A bright packing table with a few items being placed into an open box, a roll of tape and finished boxes beside it."
+  },
+  "chuThich": {
+   "vi": "Chọn món, xem lại trong hộp, rồi mới dán. add, diff, commit là vòng lặp đó, mỗi ngày nhiều lần.",
+   "en": "Pick items, check the box, then seal it. add, diff, commit is that loop, many times a day."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn đóng gói sáng màu: vài món đồ nhỏ đang được chọn cho vào hộp mở, một cuộn băng dính và chồng hộp đã dán xong bên cạnh.\nVật chính: chiếc hộp mở đang xếp đồ. Chỉ một điểm nhấn màu đỏ ở cuộn băng dính.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7bba28b427"
+ },
+ "git-1-4-loi-nhan-commit": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-1-4-loi-nhan-commit-9fbc286a07.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-1-4-loi-nhan-commit-9fbc286a07-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Kệ gia vị có hàng lọ thuỷ tinh giống nhau, hầu hết dán nhãn trơn màu gọn gàng, một lọ không dán gì đứng lạc giữa hàng.",
+   "en": "A spice shelf of identical glass jars, most with neat plain labels, one jar with none standing in the middle."
+  },
+  "chuThich": {
+   "vi": "Lọ không nhãn thì sáu tháng sau phải mở ra ngửi. Commit ghi mỗi chữ fix cũng bắt người sau mở mã ra đoán.",
+   "en": "An unlabelled jar must be opened and sniffed six months later. A commit that only says fix forces the same guesswork."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Kệ gia vị có hàng lọ thuỷ tinh giống nhau, hầu hết dán nhãn trơn màu gọn gàng, một lọ không dán gì đứng lạc giữa hàng.\nVật chính: hàng lọ gia vị có một lọ không nhãn. Chỉ một điểm nhấn màu đỏ ở nhãn trên lọ đứng cạnh lọ không nhãn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "52f3ddc3d0"
+ },
+ "git-1-5-gitignore": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-1-5-gitignore-6d0e6a5b19.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-1-5-gitignore-6d0e6a5b19-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bậc thềm trước nhà ban ngày: đôi ủng dính bùn để ngoài tấm thảm chùi chân, cửa mở vào sàn nhà sạch bóng.",
+   "en": "A sunny doorstep with muddy boots left outside on the mat and an open door to a spotless floor."
+  },
+  "chuThich": {
+   "vi": "Đồ bẩn để ngoài cửa, đừng mang vào nhà chung. .gitignore giữ build, log và mật khẩu ở lại máy bạn.",
+   "en": "Leave the mud at the door of a shared house. .gitignore keeps builds, logs and passwords on your machine."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bậc thềm trước nhà ban ngày: đôi ủng dính bùn để ngoài tấm thảm chùi chân, cửa mở vào sàn nhà sạch bóng.\nVật chính: đôi ủng bùn để ngoài thềm. Chỉ một điểm nhấn màu đỏ ở tấm thảm chùi chân.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "77c2897f5e"
+ },
+ "git-10-1-worktree": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-10-1-worktree-5a43d74c00.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-10-1-worktree-5a43d74c00-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Xưởng vẽ sáng có ba giá vẽ đứng cạnh nhau, mỗi giá một bức phong cảnh đang dở ở mức khác nhau.",
+   "en": "A bright art studio with three easels side by side, each holding a landscape at a different stage."
+  },
+  "chuThich": {
+   "vi": "Mỗi bức một giá, không phải cất bức này để vẽ bức kia. git worktree cho mở nhiều nhánh ở nhiều thư mục cùng lúc.",
+   "en": "One easel per painting, no need to put one away for the next. git worktree opens several branches in several folders at once."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Xưởng vẽ sáng có ba giá vẽ đứng cạnh nhau, mỗi giá một bức phong cảnh đang dở ở mức khác nhau.\nVật chính: ba giá vẽ với ba bức dở dang. Chỉ một điểm nhấn màu đỏ ở cây cọ gác trên giá giữa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "7707cb923e"
+ },
+ "git-2-1-git-log": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-2-1-git-log-ddf5d9b357.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-2-1-git-log-ddf5d9b357-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Mặt cắt thân cây gỗ lớn vừa cưa trong rừng ban ngày, các vòng tuổi rõ nét từ tâm ra ngoài.",
+   "en": "A freshly cut tree trunk in a sunlit forest with clear growth rings from the centre outward."
+  },
+  "chuThich": {
+   "vi": "Đọc vòng gỗ biết năm nào hạn, năm nào mưa. git log cho đọc lại từng lớp của dự án, lọc theo người và theo ngày.",
+   "en": "Rings tell which year was dry. git log lets you read each layer of the project, filtered by person and date."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Mặt cắt thân cây gỗ lớn vừa cưa trong rừng ban ngày, các vòng tuổi rõ nét từ tâm ra ngoài.\nVật chính: các vòng tuổi trên mặt cắt thân cây. Chỉ một điểm nhấn màu đỏ ở một chiếc lá rơi trên mặt gỗ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4fb9804847"
+ },
+ "git-2-3-blame-va-pickaxe": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-2-3-blame-va-pickaxe-f6b932bbd4.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-2-3-blame-va-pickaxe-f6b932bbd4-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hố khai quật khảo cổ dưới nắng có lưới dây chia ô, một chiếc bình gốm lộ ra nửa thân, cạnh là chổi lông và cuốc nhỏ.",
+   "en": "A sunlit archaeological dig with a string grid, a clay jar half exposed, a brush and a small pick beside it."
+  },
+  "chuThich": {
+   "vi": "Vật nằm ở lớp nào thì thuộc thời đó. blame cho biết dòng mã này vào từ commit nào, và lý do lúc ấy.",
+   "en": "The layer tells you the era. blame shows which commit brought a line in, and why at the time."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hố khai quật khảo cổ dưới nắng có lưới dây chia ô, một chiếc bình gốm lộ ra nửa thân, cạnh là chổi lông và cuốc nhỏ.\nVật chính: chiếc bình gốm lộ ra trong hố khai quật. Chỉ một điểm nhấn màu đỏ ở cán chiếc chổi lông.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "096315a773"
+ },
+ "git-3-1-nhanh-la-gi": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-3-1-nhanh-la-gi-5cffc9e620.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-3-1-nhanh-la-gi-5cffc9e620-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một tấm bìa sách dày mở ra, trên trang có một miếng giấy đánh dấu bé xíu dán ở mép.",
+   "en": "A thick open book with one tiny sticky marker on the edge of the page."
+  },
+  "chuThich": {
+   "vi": "Miếng giấy chỉ đánh dấu một trang, không chép cả cuốn. Nhánh Git cũng chỉ là một cái tên trỏ tới một commit.",
+   "en": "A sticky marker points at a page, it does not copy the book. A Git branch is just a name pointing at a commit."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một tấm bìa sách dày mở ra, trên trang có một miếng giấy đánh dấu bé xíu dán ở mép.\nVật chính: miếng giấy đánh dấu bé xíu. Chỉ một điểm nhấn màu đỏ ở miếng giấy đánh dấu.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "2a0dca406a"
+ },
+ "git-3-2-hai-kieu-merge": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-3-2-hai-kieu-merge-cefd8b5b60.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-3-2-hai-kieu-merge-cefd8b5b60-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai dòng suối trong vắt chảy từ hai phía nhập thành một dòng ở bãi đá, nhìn từ trên cao ban ngày.",
+   "en": "Two clear streams joining into one among rocks, seen from above by day."
+  },
+  "chuThich": {
+   "vi": "Nếu dòng chính chưa đi thêm thì chỉ việc nối tiếp. Nếu cả hai đều đã chảy xa thì cần một điểm hợp dòng: merge commit.",
+   "en": "If the main stream has not moved, just extend it. If both have run on, you need a confluence: a merge commit."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai dòng suối trong vắt chảy từ hai phía nhập thành một dòng ở bãi đá, nhìn từ trên cao ban ngày.\nVật chính: chỗ hai dòng suối nhập lại. Chỉ một điểm nhấn màu đỏ ở một chiếc lá trôi ở chỗ hợp dòng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "aa5824bc35"
+ },
+ "git-3-3-xung-dot": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-3-3-xung-dot-6629d8a8b5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-3-3-xung-dot-6629d8a8b5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Lối đi hẹp trong vườn ban ngày, hai chiếc xe rùa chở đất từ hai phía gặp nhau đúng giữa, không xe nào qua được.",
+   "en": "A narrow garden path by day where two wheelbarrows of soil from opposite ends meet and neither can pass."
+  },
+  "chuThich": {
+   "vi": "Không ai sai cả, chỉ là cùng muốn đi qua một chỗ. Xung đột merge cần hai người nói chuyện rồi chọn, không phải hoảng.",
+   "en": "Nobody is wrong, both just need the same spot. A merge conflict needs a talk and a choice, not panic."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Lối đi hẹp trong vườn ban ngày, hai chiếc xe rùa chở đất từ hai phía gặp nhau đúng giữa, không xe nào qua được.\nVật chính: hai chiếc xe rùa chắn nhau. Chỉ một điểm nhấn màu đỏ ở tay cầm của một chiếc xe rùa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "3e877d1b9a"
+ },
+ "git-3-4-rebase-vs-merge": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-3-4-rebase-vs-merge-fad33b1116.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-3-4-rebase-vs-merge-fad33b1116-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một chuỗi toa tàu gỗ đồ chơi trên sàn sáng, hai toa vừa được tháo khỏi đường ray nhánh và gắn vào cuối đoàn tàu chính.",
+   "en": "A wooden toy train on a bright floor, two wagons taken off a side track and hooked to the end of the main train."
+  },
+  "chuThich": {
+   "vi": "Tháo các toa ra gắn lại sau đoàn chính thì đường ray thẳng tắp. Rebase phát lại commit của bạn sau commit mới nhất.",
+   "en": "Unhook the wagons, attach them behind the main train, and the line is straight. Rebase replays your commits after the latest one."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một chuỗi toa tàu gỗ đồ chơi trên sàn sáng, hai toa vừa được tháo khỏi đường ray nhánh và gắn vào cuối đoàn tàu chính.\nVật chính: hai toa gỗ gắn vào cuối đoàn tàu. Chỉ một điểm nhấn màu đỏ ở toa tàu cuối cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "04ea16fc44"
+ },
+ "git-3-5-rebase-tuong-tac": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-3-5-rebase-tuong-tac-98e3b7ebab.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-3-5-rebase-tuong-tac-98e3b7ebab-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn dựng phim sáng có các đoạn phim nhựa cắt rời, một cây kéo nhỏ và cuộn băng nối, vài đoạn đã ghép lại gọn gàng.",
+   "en": "A bright film-editing table with loose strips of film, small scissors and splicing tape, a few strips neatly joined."
+  },
+  "chuThich": {
+   "vi": "Quay mười lần, giữ ba đoạn hay, ghép lại cho người khác xem. Rebase tương tác dọn lịch sử trước khi chia sẻ.",
+   "en": "Ten takes, three good ones, spliced for others to watch. Interactive rebase tidies your history before sharing."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn dựng phim sáng có các đoạn phim nhựa cắt rời, một cây kéo nhỏ và cuộn băng nối, vài đoạn đã ghép lại gọn gàng.\nVật chính: các đoạn phim nhựa cắt rời. Chỉ một điểm nhấn màu đỏ ở cây kéo nhỏ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "350e76f4c5"
+ },
+ "git-4-3-revert": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-4-3-revert-475a5dd912.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-4-3-revert-475a5dd912-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tường nhà sáng màu có một mảng vừa được sơn trả lại màu cũ, thùng sơn mở nắp và con lăn đặt trên tấm bạt.",
+   "en": "A light wall with one patch freshly repainted to its old colour, an open paint tin and roller on a drop sheet."
+  },
+  "chuThich": {
+   "vi": "Sơn thêm một lớp đưa tường về màu cũ, không đập tường. revert thêm commit mới để huỷ commit cũ, ai cũng thấy.",
+   "en": "You add a coat that restores the old colour, you do not tear the wall down. revert adds a new commit that undoes the old one."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tường nhà sáng màu có một mảng vừa được sơn trả lại màu cũ, thùng sơn mở nắp và con lăn đặt trên tấm bạt.\nVật chính: mảng tường được sơn trả màu cũ. Chỉ một điểm nhấn màu đỏ ở cán con lăn sơn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d37e12fcdb"
+ },
+ "git-4-4-reflog": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-4-4-reflog-9eb2fffc2f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-4-4-reflog-9eb2fffc2f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Quầy đồ thất lạc ở nhà ga ban ngày: kệ có ô chứa ô che mưa, mũ, găng tay, túi, mỗi món gắn một thẻ trơn.",
+   "en": "A lost-property counter at a station by day, shelves with an umbrella, a hat, gloves and bags, each with a plain tag."
+  },
+  "chuThich": {
+   "vi": "Tưởng mất rồi, ra quầy đồ thất lạc thì vẫn còn. reflog giữ dấu các commit bạn lỡ bỏ, thường trong vài chục ngày.",
+   "en": "You thought it was gone, and there it is at lost property. reflog keeps track of commits you dropped, usually for weeks."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Quầy đồ thất lạc ở nhà ga ban ngày: kệ có ô chứa ô che mưa, mũ, găng tay, túi, mỗi món gắn một thẻ trơn.\nVật chính: quầy đồ thất lạc với các món gắn thẻ. Chỉ một điểm nhấn màu đỏ ở chiếc ô che mưa trong ô kệ.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5add64521a"
+ },
+ "git-4-5-stash": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-4-5-stash-f81287d99c.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-4-5-stash-f81287d99c-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bàn làm mô hình sáng, một chiếc khay đựng dở các mảnh lắp ráp đang được đẩy vào ngăn kéo mở.",
+   "en": "A bright modelling desk where a tray of half-assembled parts is being slid into an open drawer."
+  },
+  "chuThich": {
+   "vi": "Có việc gấp thì cất nguyên khay vào ngăn kéo, lát lấy ra làm tiếp. git stash cất phần dở dang mà không cần commit.",
+   "en": "Something urgent? Slide the whole tray into a drawer and take it out later. git stash does that without a commit."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bàn làm mô hình sáng, một chiếc khay đựng dở các mảnh lắp ráp đang được đẩy vào ngăn kéo mở.\nVật chính: khay mảnh lắp dở trong ngăn kéo. Chỉ một điểm nhấn màu đỏ ở một mảnh lắp trên khay.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c507cf383b"
+ },
+ "git-5-1-remote-fetch-pull": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-5-1-remote-fetch-pull-fb44111594.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-5-1-remote-fetch-pull-fb44111594-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hộp thư cạnh hàng rào trước nhà ban ngày, nắp mở, bên trong có vài lá thư trống chưa lấy ra.",
+   "en": "A mailbox by a garden fence in daylight, its door open, a few blank letters inside not yet taken."
+  },
+  "chuThich": {
+   "vi": "fetch là ra xem hộp thư có gì. pull là mang thư vào rồi trộn luôn với giấy tờ trên bàn. Nên biết mình đang làm việc nào.",
+   "en": "fetch checks the mailbox. pull brings the letters in and mixes them with the papers on your desk. Know which one you are doing."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hộp thư cạnh hàng rào trước nhà ban ngày, nắp mở, bên trong có vài lá thư trống chưa lấy ra.\nVật chính: hộp thư mở có thư chưa lấy. Chỉ một điểm nhấn màu đỏ ở lá cờ báo trên hộp thư.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "d0184695c8"
+ },
+ "git-5-2-xac-thuc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-5-2-xac-thuc-afc940016e.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-5-2-xac-thuc-afc940016e-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cận cảnh ổ khoá đồng sáng bóng trên cánh cửa trắng và chiếc chìa khớp răng đang cắm nửa chừng.",
+   "en": "A close view of a shiny brass lock on a white door with its matching key halfway in."
+  },
+  "chuThich": {
+   "vi": "Ổ khoá để ở cửa ai cũng thấy, chìa thì chỉ bạn giữ. Khoá công khai gửi lên GitHub, khoá riêng không rời máy bạn.",
+   "en": "Everyone may see the lock, only you hold the key. The public key goes to GitHub, the private key never leaves your machine."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cận cảnh ổ khoá đồng sáng bóng trên cánh cửa trắng và chiếc chìa khớp răng đang cắm nửa chừng.\nVật chính: chìa khoá cắm nửa chừng vào ổ. Chỉ một điểm nhấn màu đỏ ở móc nhựa trên đầu chìa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "542302bc43"
+ },
+ "git-5-4-fork-upstream": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-5-4-fork-upstream-ec01b4a353.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-5-4-fork-upstream-ec01b4a353-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vườn ươm ban ngày: một cành giâm từ cây mẹ to được trồng trong chậu riêng đặt ngay cạnh.",
+   "en": "A plant nursery by day, a cutting from a large mother plant growing in its own pot right beside it."
+  },
+  "chuThich": {
+   "vi": "Cây con là của bạn, chăm thế nào tuỳ ý, nhưng vẫn cùng gốc với cây mẹ. Fork là bản riêng còn nối được về upstream.",
+   "en": "The cutting is yours to grow, yet it shares its root with the mother plant. A fork is your copy that can still follow upstream."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vườn ươm ban ngày: một cành giâm từ cây mẹ to được trồng trong chậu riêng đặt ngay cạnh.\nVật chính: chậu cây con giâm từ cây mẹ. Chỉ một điểm nhấn màu đỏ ở chiếc chậu của cây con.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f8c79d3ba9"
+ },
+ "git-6-1-giai-phau-pr": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-6-1-giai-phau-pr-dc9ca80314.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-6-1-giai-phau-pr-dc9ca80314-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Khuôn bánh vừa ra lò trên giá, bên cạnh là đĩa nhỏ có một lát cắt mời nếm và chiếc nĩa.",
+   "en": "A cake fresh from the oven on a rack with a small plate holding one tasting slice and a fork."
+  },
+  "chuThich": {
+   "vi": "Cắt một lát mời nếm trước khi bưng cả ổ ra. Pull request nhỏ, có giải thích, thì người khác mới nếm kỹ được.",
+   "en": "Offer a slice before serving the whole cake. A small, explained pull request is one people can really taste."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Khuôn bánh vừa ra lò trên giá, bên cạnh là đĩa nhỏ có một lát cắt mời nếm và chiếc nĩa.\nVật chính: lát bánh cắt ra mời nếm. Chỉ một điểm nhấn màu đỏ ở cán chiếc nĩa.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4c1e00abd6"
+ },
+ "git-6-2-review": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-6-2-review-9d8608b1cc.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-6-2-review-9d8608b1cc-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai cốc trà đặt đối diện nhau trên bàn sáng, ở giữa là một mô hình cầu bằng que gỗ, một que được gắn cờ giấy trống.",
+   "en": "Two mugs of tea facing each other on a bright table with a stick-built model bridge between them, one stick marked with a blank paper flag."
+  },
+  "chuThich": {
+   "vi": "Góp ý vào cây cầu, không góp ý vào người làm cầu. Chỉ đúng thanh nào yếu và vì sao.",
+   "en": "Comment on the bridge, not on the builder. Point to the weak stick and say why."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai cốc trà đặt đối diện nhau trên bàn sáng, ở giữa là một mô hình cầu bằng que gỗ, một que được gắn cờ giấy trống.\nVật chính: mô hình cầu gỗ giữa hai cốc trà. Chỉ một điểm nhấn màu đỏ ở lá cờ giấy trên mô hình.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "b62ef91894"
+ },
+ "git-6-3-chien-luoc-merge": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-6-3-chien-luoc-merge-5937ce5a0f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-6-3-chien-luoc-merge-5937ce5a0f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Ba sợi dây thừng mẫu đặt song song trên nền trắng: một sợi bện từ nhiều sợi nhỏ, một sợi trơn liền, một sợi nối bằng các nút thẳng hàng.",
+   "en": "Three rope samples in parallel on white: one braided from strands, one smooth single cord, one joined by knots in a line."
+  },
+  "chuThich": {
+   "vi": "Bện lại, ép thành một, hay nối từng đoạn: merge, squash và rebase để lại ba kiểu lịch sử khác nhau.",
+   "en": "Braided, pressed into one, or joined piece by piece: merge, squash and rebase leave three different histories."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Ba sợi dây thừng mẫu đặt song song trên nền trắng: một sợi bện từ nhiều sợi nhỏ, một sợi trơn liền, một sợi nối bằng các nút thẳng hàng.\nVật chính: ba kiểu dây thừng đặt song song. Chỉ một điểm nhấn màu đỏ ở nút nối trên sợi thứ ba.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "90a26f9e84"
+ },
+ "git-6-4-bao-ve-nhanh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-6-4-bao-ve-nhanh-855c3c174f.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-6-4-bao-ve-nhanh-855c3c174f-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cổng an ninh lối vào công trường ban ngày: thanh chắn hạ xuống, hai mũ bảo hộ và áo phản quang treo trên giá cạnh chòi.",
+   "en": "A construction site entrance by day with the barrier down, hard hats and a reflective vest on a rack by the booth."
+  },
+  "chuThich": {
+   "vi": "Chưa đội mũ thì chưa vào, kể cả là sếp. Bảo vệ nhánh main bắt mọi thay đổi qua review và kiểm tự động.",
+   "en": "No hard hat, no entry, not even for the boss. Protecting main makes every change pass review and automatic checks."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng an ninh lối vào công trường ban ngày: thanh chắn hạ xuống, hai mũ bảo hộ và áo phản quang treo trên giá cạnh chòi.\nVật chính: thanh chắn hạ ở cổng công trường. Chỉ một điểm nhấn màu đỏ ở sọc trên thanh chắn.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "8227c84c6f"
+ },
+ "git-7-1-chien-luoc-nhanh": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-7-1-chien-luoc-nhanh-bbb6541a94.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-7-1-chien-luoc-nhanh-bbb6541a94-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Nút giao đường cao tốc nhìn từ trên cao ban ngày, một trục chính thẳng với các nhánh ra vào ngắn.",
+   "en": "A motorway junction from high above by day, one straight main road with short slip lanes."
+  },
+  "chuThich": {
+   "vi": "Nhánh càng ngắn thì nhập lại càng êm. Trunk-based, GitHub flow và git-flow khác nhau chủ yếu ở độ dài các nhánh đó.",
+   "en": "The shorter the slip road, the smoother the merge. Trunk-based, GitHub flow and git-flow differ mostly in how long branches live."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Nút giao đường cao tốc nhìn từ trên cao ban ngày, một trục chính thẳng với các nhánh ra vào ngắn.\nVật chính: trục đường chính và các nhánh ngắn. Chỉ một điểm nhấn màu đỏ ở một chiếc xe trên nhánh nhập vào.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c6ac8a5eab"
+ },
+ "git-7-2-tag-semver": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-7-2-tag-semver-77335ff342.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-7-2-tag-semver-77335ff342-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hầm phơi phô mai sáng sủa có nhiều bánh phô mai tròn trên kệ gỗ, vài bánh buộc thẻ trơn bằng dây.",
+   "en": "A bright cheese cellar with round wheels on wooden shelves, a few tied with plain tags."
+  },
+  "chuThich": {
+   "vi": "Buộc thẻ vào đúng bánh đem bán thì sau này tìm lại được. Tag gắn tên phiên bản vào đúng commit đã phát hành.",
+   "en": "Tag the wheel you sell and you can trace it later. A tag pins a version name to the exact commit you released."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hầm phơi phô mai sáng sủa có nhiều bánh phô mai tròn trên kệ gỗ, vài bánh buộc thẻ trơn bằng dây.\nVật chính: bánh phô mai buộc thẻ. Chỉ một điểm nhấn màu đỏ ở dây buộc thẻ trên một bánh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "58924641e1"
+ },
+ "git-8-1-amend": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-8-1-amend-257ba5092d.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-8-1-amend-257ba5092d-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phong bì trắng chưa dán đặt trên bàn sáng, lá thư trống rút ra một nửa, hồ dán và con tem trơn để bên cạnh.",
+   "en": "A white unsealed envelope on a bright desk, its blank letter pulled halfway out, glue and a plain stamp beside it."
+  },
+  "chuThich": {
+   "vi": "Thư chưa gửi thì rút ra sửa thoải mái. amend sửa commit cuối, nhưng chỉ nên làm khi chưa push.",
+   "en": "Unsent letters can be pulled out and fixed. amend rewrites the last commit, so do it before you push."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phong bì trắng chưa dán đặt trên bàn sáng, lá thư trống rút ra một nửa, hồ dán và con tem trơn để bên cạnh.\nVật chính: lá thư rút ra khỏi phong bì chưa dán. Chỉ một điểm nhấn màu đỏ ở nắp lọ hồ dán.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "75a2849f57"
+ },
+ "git-8-2-force-with-lease": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-8-2-force-with-lease-76ec410bbd.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-8-2-force-with-lease-76ec410bbd-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Chiếc xe tải nhỏ đang lùi vào chỗ đỗ ban ngày, gương chiếu hậu cho thấy một chiếc xe đạp dựng sát phía sau.",
+   "en": "A small truck reversing into a bay by day, its side mirror showing a bicycle parked close behind."
+  },
+  "chuThich": {
+   "vi": "Nhìn gương trước khi lùi. --force-with-lease từ chối ghi đè nếu phía sau có commit của người khác mà bạn chưa thấy.",
+   "en": "Check the mirror before reversing. --force-with-lease refuses to overwrite if someone else's commit is behind you unseen."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Người lùi xe tải nhỏ vào chỗ đỗ ban ngày chỉ thấy chiếc xe và gương chiếu hậu, phía sau có chiếc xe đạp dựng sát vạch.\nVật chính: gương chiếu hậu phản chiếu chiếc xe đạp. Chỉ một điểm nhấn màu đỏ ở chiếc xe đạp phía sau.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "f6ffd9cd0d"
+ },
+ "git-9-2-bon-doi-tuong": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-9-2-bon-doi-tuong-8c57866818.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-9-2-bon-doi-tuong-8c57866818-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bốn loại hộp gỗ nhỏ khác hình đặt thành hàng trên bàn trắng: hộp đựng viên bi, khay chia ngăn, hộp có quai, và một thẻ gỗ buộc dây.",
+   "en": "Four small wooden containers of different shapes in a row on a white table: a box of marbles, a divided tray, a box with a handle and a tied wooden tag."
+  },
+  "chuThich": {
+   "vi": "Nội dung, thư mục, ảnh chụp, nhãn tên: blob, tree, commit và tag. Cả kho Git chỉ ghép từ bốn thứ này.",
+   "en": "Contents, folders, snapshots, name tags: blob, tree, commit and tag. A whole Git repository is built from these four."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bốn loại hộp gỗ nhỏ khác hình đặt thành hàng trên bàn trắng: hộp đựng viên bi, khay chia ngăn, hộp có quai, và một thẻ gỗ buộc dây.\nVật chính: bốn loại hộp gỗ khác hình. Chỉ một điểm nhấn màu đỏ ở thẻ gỗ buộc dây.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "949e30b4ae"
+ },
+ "git-9-3-packfile-gc": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-9-3-packfile-gc-59759ef100.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-9-3-packfile-gc-59759ef100-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bên trái là chiếc áo khoác phao phồng to, bên phải là chiếc áo giống hệt đã hút chân không phẳng lép trong túi trong.",
+   "en": "A puffy down jacket on the left and an identical one vacuum-packed flat in a clear bag on the right."
+  },
+  "chuThich": {
+   "vi": "Cùng một chiếc áo mà chiếm chỗ khác hẳn. Git gom các phiên bản gần giống nhau vào packfile nên kho nhỏ bất ngờ.",
+   "en": "Same jacket, very different space. Git packs near-identical versions together, so repositories stay surprisingly small."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bên trái là chiếc áo khoác phao phồng to, bên phải là chiếc áo giống hệt đã hút chân không phẳng lép trong túi trong.\nVật chính: chiếc áo phao trước và sau khi hút chân không. Chỉ một điểm nhấn màu đỏ ở van của túi hút chân không.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "60d8363515"
+ },
+ "git-12-1-hooks": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-12-1-hooks-7b4d0783e0.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-12-1-hooks-7b4d0783e0-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Cổng soát vé ga tàu ban ngày với thanh quay kim loại, một chiếc túi du lịch đang đặt trên bàn cân cạnh cổng.",
+   "en": "A station ticket gate by day with a metal turnstile and a travel bag on a scale beside it."
+  },
+  "chuThich": {
+   "vi": "Cân hành lý trước cổng thì không phải quay lại từ trên tàu. pre-commit hook bắt lỗi trước khi commit ra đời.",
+   "en": "Weigh the bag before the gate, not on the train. A pre-commit hook catches mistakes before the commit exists."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Cổng soát vé ga tàu ban ngày với thanh quay kim loại, một chiếc túi du lịch đang đặt trên bàn cân cạnh cổng.\nVật chính: chiếc túi trên bàn cân cạnh cổng soát. Chỉ một điểm nhấn màu đỏ ở quai chiếc túi du lịch.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "4780c7f694"
+ },
+ "git-12-2-ky-commit": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-12-2-ky-commit-573a40d2a7.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-12-2-ky-commit-573a40d2a7-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phong thư trắng trên bàn sáng đóng dấu sáp, con triện kim loại trơn và thanh sáp đặt bên cạnh.",
+   "en": "A white letter on a bright table closed with a wax seal, a plain metal stamp and a stick of wax beside it."
+  },
+  "chuThich": {
+   "vi": "Tên ghi ngoài phong bì ai viết cũng được, con dấu thì không. Ký commit chứng minh chính bạn đã viết.",
+   "en": "Anyone can write a name on the envelope, not everyone has the seal. Signing a commit proves you wrote it."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phong thư trắng trên bàn sáng đóng dấu sáp, con triện kim loại trơn và thanh sáp đặt bên cạnh.\nVật chính: con dấu sáp trên phong thư. Chỉ một điểm nhấn màu đỏ ở con dấu sáp.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "e941d6e749"
+ },
+ "git-13-1-cuu-ho": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-13-1-cuu-ho-7b2090b864.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-13-1-cuu-ho-7b2090b864-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Phao cứu sinh treo trên cọc gỗ ở bến thuyền ban ngày, dây cứu sinh cuộn gọn, mặt nước yên.",
+   "en": "A life ring on a wooden post at a jetty by day with its rope neatly coiled, calm water behind."
+  },
+  "chuThich": {
+   "vi": "Phao treo sẵn thì lúc cần không phải đi tìm. Biết trước vài lệnh cứu hộ thì gặp sự cố sẽ bình tĩnh hơn.",
+   "en": "Hang the ring before anyone falls in. Knowing a few rescue commands beforehand keeps you calm when things go wrong."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Phao cứu sinh treo trên cọc gỗ ở bến thuyền ban ngày, dây cứu sinh cuộn gọn, mặt nước yên.\nVật chính: phao cứu sinh trên cọc bến thuyền. Chỉ một điểm nhấn màu đỏ ở phao cứu sinh.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "5d9b6786b9"
+ },
+ "git-14-4-windows-crlf": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-14-4-windows-crlf-4c15345c25.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-14-4-windows-crlf-4c15345c25-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Hai loại phích cắm khác chân đặt cạnh một ổ cắm trên bàn trắng, ở giữa là cục chuyển đổi trơn.",
+   "en": "Two plugs with different pins beside a socket on a white table, a plain adapter between them."
+  },
+  "chuThich": {
+   "vi": "Hai nước hai kiểu chân cắm, một cục chuyển là xong. .gitattributes thống nhất cách xuống dòng giữa Windows và Mac.",
+   "en": "Two countries, two plugs, one adapter. .gitattributes settles line endings between Windows and Mac."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Hai loại phích cắm khác chân đặt cạnh một ổ cắm trên bàn trắng, ở giữa là cục chuyển đổi trơn.\nVật chính: hai phích cắm khác chân và cục chuyển đổi. Chỉ một điểm nhấn màu đỏ ở cục chuyển đổi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "c9da5ced1e"
+ },
+ "git-15-4-dong-gop-ma-nguon-mo": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-15-4-dong-gop-ma-nguon-mo-9ca07c55d5.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-15-4-dong-gop-ma-nguon-mo-9ca07c55d5-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Vườn rau cộng đồng ban ngày với nhiều luống nhỏ, một chiếc xẻng và khay cây giống mới đặt cạnh luống còn trống.",
+   "en": "A community vegetable garden by day with many small beds, a spade and a tray of seedlings beside an empty one."
+  },
+  "chuThich": {
+   "vi": "Không cần trồng cả vườn, thêm một luống nhỏ là đã góp phần. Lần đầu đóng góp mã nguồn mở nên bé như vậy.",
+   "en": "You need not plant the whole garden, one small bed counts. A first open-source contribution should be that small."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Vườn rau cộng đồng ban ngày với nhiều luống nhỏ, một chiếc xẻng và khay cây giống mới đặt cạnh luống còn trống.\nVật chính: khay cây giống cạnh luống trống. Chỉ một điểm nhấn màu đỏ ở cán chiếc xẻng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "dd6f1e56ac"
+ },
+ "git-2-4-bisect": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-2-4-bisect-b35a403843.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-2-4-bisect-b35a403843-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Một cuốn sách dày mở ra đúng chính giữa trên bàn sáng, hai nửa trang trái phải dày bằng nhau, nửa bên phải có nhiều trang bị ố nâu, nửa bên trái còn trắng.",
+   "en": "A thick book open exactly at its middle, both halves equally thick, the left pages clean and the right ones stained brown."
+  },
+  "chuThich": {
+   "vi": "Mở đúng giữa, biết lỗi nằm nửa nào, rồi lại mở giữa. Một nghìn commit chỉ cần khoảng mười lần thử.",
+   "en": "Open at the middle, decide which half, repeat. A thousand commits take about ten tries."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Một cuốn sách dày mở ra đúng chính giữa trên bàn sáng, hai nửa trang trái phải dày bằng nhau, nửa bên phải có nhiều trang bị ố nâu, nửa bên trái còn trắng.\nVật chính: cuốn sách mở đúng giữa, một nửa trắng một nửa ố. Chỉ một điểm nhấn màu đỏ ở dải ruy băng nằm giữa hai trang.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "ae1e61522e"
+ },
+ "git-4-2-reset": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-4-2-reset-801f610395.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-4-2-reset-801f610395-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Bãi cát biển buổi sáng: một hàng dấu chân đi từ phía gần rồi dừng hẳn giữa bãi, từ đó trở đi cát phẳng lì vừa được sóng xoá sạch, bọt nước rút dần.",
+   "en": "A morning beach where a line of footprints stops halfway, the sand beyond freshly smoothed by a wave."
+  },
+  "chuThich": {
+   "vi": "Lùi về dấu chân cũ thì đoạn sau biến mất khỏi bãi cát. reset dời nhánh về commit trước, nên chỉ dùng khi chưa ai đi theo.",
+   "en": "Step back and the later prints are gone. reset moves the branch to an earlier commit, so use it only before others follow."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Bãi cát biển buổi sáng: một hàng dấu chân đi từ phía gần rồi dừng hẳn giữa bãi, từ đó trở đi cát phẳng lì vừa được sóng xoá sạch, bọt nước rút dần.\nVật chính: hàng dấu chân dừng lại trước vùng cát phẳng. Chỉ một điểm nhấn màu đỏ ở vỏ sò cạnh dấu chân cuối cùng.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "0a0743f154"
+ },
+ "git-8-3-go-bi-mat": {
+  "url": "https://media.cuongthai.com/lesson-hinh/git/git-8-3-go-bi-mat-08e0532f76.webp",
+  "url800": "https://media.cuongthai.com/lesson-hinh/git/git-8-3-go-bi-mat-08e0532f76-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Tấm khăn trải bàn trắng có vết mực xanh đen loang, bên cạnh là chai thuốc tẩy không nhãn, miếng bọt biển và một chiếc chìa khoá mới có đầu bọc nhựa.",
+   "en": "A white tablecloth with a blue-black ink stain, an unlabelled bleach bottle, a sponge and a brand-new key beside it."
+  },
+  "chuThich": {
+   "vi": "Tẩy vết mực là chưa đủ, ai đó đã nhìn thấy rồi. Lộ khoá thì đổi khoá trước, sau đó mới gỡ khỏi lịch sử.",
+   "en": "Cleaning the stain is not enough, someone has seen it. Rotate the leaked key first, then remove it from history."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng ban ngày trong trẻo từ cửa sổ bên trái, bối cảnh sáng sủa, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Tấm khăn trải bàn trắng có vết mực xanh đen loang, bên cạnh là chai thuốc tẩy không nhãn, miếng bọt biển và một chiếc chìa khoá mới có đầu bọc nhựa.\nVật chính: vết mực xanh đen trên khăn và chiếc chìa khoá mới. Chỉ một điểm nhấn màu đỏ ở đầu bọc nhựa của chiếc chìa khoá.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "741354fb57"
+ }
+}

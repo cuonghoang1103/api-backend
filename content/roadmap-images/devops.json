@@ -1,0 +1,18 @@
+{
+ "bia": {
+  "url": "https://media.cuongthai.com/roadmap-hinh/devops/bia-d05985bab1.webp",
+  "url800": "https://media.cuongthai.com/roadmap-hinh/devops/bia-d05985bab1-800.webp",
+  "rong": 1600,
+  "cao": 900,
+  "alt": {
+   "vi": "Sân ga xe lửa sáng sớm, nhiều đường ray song song dẫn vào một cụm bẻ ghi gọn gàng, tháp điều khiển nhỏ bên cạnh.",
+   "en": "A railway yard at early morning with parallel tracks leading to a tidy set of switches beside a small signal tower."
+  },
+  "chuThich": {
+   "vi": "Tàu chạy đều vì có người lo đường ray và lịch trình. DevOps lo con đường để mã đi từ máy bạn tới người dùng an toàn.",
+   "en": "Trains run on time because someone tends the tracks. DevOps tends the path that carries code from your laptop to users safely."
+  },
+  "loiNhac": "Ảnh chụp thật, góc nhìn hơi từ trên xuống, ánh sáng tự nhiên của cảnh, tông ấm từ bên trái, không có đèn bàn, tỉ lệ 16:9 nằm ngang.\nCảnh: Sân ga xe lửa sáng sớm, nhiều đường ray song song dẫn vào một cụm bẻ ghi gọn gàng, tháp điều khiển nhỏ bên cạnh.\nVật chính: cụm bẻ ghi đường ray. Chỉ một điểm nhấn màu đỏ ở cần gạt bẻ ghi.\nKhông có chữ, số, logo, thương hiệu, màn hình máy tính. Mọi tờ giấy, nhãn, biển đều để trống. Không có mặt người.",
+  "bamMoTa": "220f44bdc7"
+ }
+}

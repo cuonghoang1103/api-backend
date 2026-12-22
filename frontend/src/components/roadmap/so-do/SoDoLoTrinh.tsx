@@ -102,7 +102,7 @@ export default function SoDoLoTrinh({ slug, lang, s: chuCu, loading, data, done,
         dauTrai={(
           <>
             {/* eslint-disable-next-line @next/next/no-img-element -- ảnh R2 đã có sẵn bản 800 px */}
-            {bia && <img src={bia.url800 || bia.url} alt={bia.alt} title={bia.chuThich} width={bia.rong} height={bia.cao} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true; }} style={{ width: '100%', height: 'auto', borderRadius: 8, marginBottom: 10 }} />}
+            {bia && <img src={bia.url800 || bia.url} alt={bia.alt} title={bia.chuThich} width={bia.rong} height={bia.cao} loading="lazy" decoding="async" onError={(e) => { e.currentTarget.hidden = true; }} style={{ width: '100%', height: 'auto', aspectRatio: '16 / 9', objectFit: 'cover', borderRadius: 8, marginBottom: 10 }} />}
             <h3>{t.gioiThieu}</h3>{data.description && <p>{data.description}</p>}
             {!isAuthenticated && <p style={{ marginTop: 8 }}><Link href={`/login?callbackUrl=${encodeURIComponent(`/roadmap/${slug}`)}`}>{t.dangNhap}</Link></p>}
           </>

@@ -1929,7 +1929,7 @@ class LabFlowModularityTest {
 </ul>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">SWD392 Sync</span><span class="lz-t">HTTP → GoF Strategy</span><span class="lz-d">Client holds the HTTP connection open while the LLM runs. Over 100s → Cloudflare 524; gateway 401 → user sees 502 error.</span></div>
+<div class="lz-step"><span class="lz-k">SWD392 Sync</span><span class="lz-t">HTTP → GoF Strategy</span><span class="lz-d">Client holds the HTTP connection open while the LLM runs. Over 125s → Cloudflare 524; gateway 401 → user sees 502 error.</span></div>
 <div class="lz-step"><span class="lz-k">Arch Step 1</span><span class="lz-t">202 + SQLite Outbox</span><span class="lz-d">HTTP handler writes the submission and an outbox row in ONE database transaction, then immediately replies <code>202 Accepted</code>.</span></div>
 <div class="lz-step"><span class="lz-k">Arch Step 2</span><span class="lz-t">Task → Model Table</span><span class="lz-d">Background worker routes by task type (<code>syntax-check</code> vs <code>deep-rubric-review</code>) from configuration instead of hard-coding models in modules.</span></div>
 <div class="lz-step"><span class="lz-k">Arch Step 3</span><span class="lz-t">Fallback + Circuit Breaker</span><span class="lz-d">When gateway-1 returns 401, the breaker opens for 600s (10 min) and fails over to gateway-2 inside the same run; job 2 skips gateway-1 entirely.</span></div>
@@ -1959,7 +1959,7 @@ function acceptSubmissionAsync(input: GradeInput) {
   return { httpStatus: 202, status: 'QUEUED', submissionId: input.submissionId };
 }</code></pre>
 
-<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — timing on your machine may differ, logic output is deterministic):</p>
+<p>Real output measured on the authoring machine (macOS arm64, Node v26.8.1 — timing on your machine may differ, logic output is deterministic; the simulated edge limit is set to 100 s, while Cloudflare's default today is 125 s):</p>
 <div class="out">=== 1. SWD392 GoF Strategy ONLY (sync HTTP) ===
   SUB-101 -&gt; HTTP 524: Edge timeout after 100s (job needed 130s) -&gt; client loses result
   SUB-102 -&gt; HTTP 502: Upstream failure leaked to user: HTTP 401 Unauthorized (gateway-1 key expired)
@@ -2094,7 +2094,7 @@ static final ArchRule booking_must_not_touch_equipment_internals =
 
 ## Context
 After finishing SWD392 design, LabFlow has four clear areas: Room Booking, Equipment Lending,
-IoT Telemetry, and AI Report Grading. AI grading can run over 100s (risking Cloudflare 524),
+IoT Telemetry, and AI Report Grading. AI grading can run over 125s (risking Cloudflare 524),
 and equipment lending must never allow negative stock.
 
 ## Options Considered
@@ -2280,7 +2280,7 @@ imports and verify Aggregate invariant tests stay green.</code></pre>
 </ul>
 
 <div class="lz-flow">
-<div class="lz-step"><span class="lz-k">SWD392 đồng bộ</span><span class="lz-t">HTTP → GoF Strategy</span><span class="lz-d">Client giữ kết nối HTTP chờ LLM chạy xong. Quá 100 giây → Cloudflare 524; cổng 401 → người dùng dính lỗi 502.</span></div>
+<div class="lz-step"><span class="lz-k">SWD392 đồng bộ</span><span class="lz-t">HTTP → GoF Strategy</span><span class="lz-d">Client giữ kết nối HTTP chờ LLM chạy xong. Quá 125 giây → Cloudflare 524; cổng 401 → người dùng dính lỗi 502.</span></div>
 <div class="lz-step"><span class="lz-k">Kiến trúc bước 1</span><span class="lz-t">202 + Outbox SQLite</span><span class="lz-d">API chỉ ghi bài nộp và một dòng outbox trong CÙNG một giao dịch CSDL, rồi trả ngay <code>202 Accepted</code>.</span></div>
 <div class="lz-step"><span class="lz-k">Kiến trúc bước 2</span><span class="lz-t">Bảng Việc → Model</span><span class="lz-d">Worker nền chọn chuỗi cổng theo loại việc (<code>syntax-check</code> vs <code>deep-rubric-review</code>) từ cấu hình, không gắn cứng trong module.</span></div>
 <div class="lz-step"><span class="lz-k">Kiến trúc bước 3</span><span class="lz-t">Dự phòng + Cầu dao</span><span class="lz-d">Gặp 401 ở cổng 1, cầu dao mở 600 giây (10 phút) và tự nhảy sang cổng 2 trong cùng lượt; bài nộp thứ 2 bỏ qua cổng 1 ngay lập tức.</span></div>
@@ -2310,7 +2310,7 @@ function acceptSubmissionAsync(input: GradeInput) {
   return { httpStatus: 202, status: 'QUEUED', submissionId: input.submissionId };
 }</code></pre>
 
-<p>Output chạy thật (đo trên máy soạn: macOS arm64, Node v26.8.1 — máy bạn thời gian có thể khác, còn luồng kết quả giống hệt):</p>
+<p>Output chạy thật (đo trên máy soạn: macOS arm64, Node v26.8.1 — máy bạn thời gian có thể khác, còn luồng kết quả giống hệt; bản mô phỏng đặt giới hạn biên là 100 giây, còn mặc định của Cloudflare hiện nay là 125 giây):</p>
 <div class="out">=== 1. SWD392 GoF Strategy ONLY (sync HTTP) ===
   SUB-101 -&gt; HTTP 524: Edge timeout after 100s (job needed 130s) -&gt; client loses result
   SUB-102 -&gt; HTTP 502: Upstream failure leaked to user: HTTP 401 Unauthorized (gateway-1 key expired)
@@ -2445,7 +2445,7 @@ static final ArchRule booking_must_not_touch_equipment_internals =
 
 ## Bối cảnh
 Sau giai đoạn thiết kế kiểu SWD392, LabFlow có 4 mảng rõ: Đặt phòng (Booking), Mượn thiết bị
-(Equipment), Thu dữ liệu IoT và Chấm bài bằng AI. Tác vụ chấm AI có thể chạy quá 100 giây
+(Equipment), Thu dữ liệu IoT và Chấm bài bằng AI. Tác vụ chấm AI có thể chạy quá 125 giây
 (nguy cơ lỗi 524 từ Cloudflare), còn kho thiết bị tuyệt đối không được phép âm.
 
 ## Các phương án đã xét

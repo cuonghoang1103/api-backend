@@ -28,6 +28,20 @@
 - **Ảnh hưởng:** 56 bài nhạc nhập trễ; email góp ý và lời nhắc sắp hết Pro có thể chưa từng gửi được trên web thật.
 - **Bài học:** đọc chỗ quyết định quyền (`requireAdmin`) trước khi sửa, đừng suy từ các truy vấn khác. Truy vấn trả rỗng mà chỉ ghi log thì lỗi nằm im rất lâu.
 
+### 23/12/2026 — Khoá học, Code Lab, phòng thi — mốc 524 của Cloudflare ghi 100 hoặc 120 giây, có chỗ nói "không phải hằng số chính thức" (NET524B-2312)
+- **Triệu chứng:** cùng một giới hạn mà mỗi khoá ghi một kiểu: "mặc định 100 giây", "mặc định ~120 giây", "100 giây ở gói cũ", "không phải con số chính thức".
+- **Nguyên nhân:** các khoá soạn ở những thời điểm khác nhau, chép theo trí nhớ vận hành; hãng đã đổi mốc mà không ai dò lại.
+- **Cách sửa:** đọc từng chỗ, sửa 18 tệp sang "mặc định 125 giây, chỉ gói Enterprise đổi được" theo trang Connection limits của Cloudflare (tra 23/12/2026). Giữ nguyên log, output lab, tham số mô phỏng 100 giây (có ghi chú) và các câu "khoảng 100–125 giây".
+- **Ảnh hưởng:** người học 6 khoá, 2 bài Code Lab, 1 đề kiểm tra; video và slide cũ chưa làm lại, danh sách giao riêng.
+- **Bài học:** con số của nhà cung cấp nên nằm một chỗ và có ngày tra, các bài khác trỏ về.
+
+### 23/12/2026 — Script nhập nhạc — chạy `--ghi` trên web thật báo "Không tìm thấy tài khoản quản trị", không nhập bài nào (NHAPNHAC2312)
+- **Triệu chứng:** lượt chạy thử (không ghi) báo 56/56 bài ổn, tới lượt `--ghi` thì dừng ngay, chưa ghi gì.
+- **Nguyên nhân:** `scripts/nhac-nhap-nguon-mo.mjs:23` chỉ tìm vai trò `ROLE_ADMIN`, còn web thật dùng `ADMIN`. Lượt chạy thử bỏ qua bước tìm tài khoản nên không lộ.
+- **Cách sửa:** tìm cả `ADMIN` lẫn `ROLE_ADMIN` như `cron.service.ts`, `gopY.service.ts`.
+- **Ảnh hưởng:** không mất dữ liệu; 56 bài lùi sang sau lượt chín.
+- **Bài học:** lượt chạy thử phải đi qua mọi bước chuẩn bị của lượt thật, chỉ bỏ đúng lệnh ghi.
+
 ### 23/12/2026 — App desktop + Web — "Luyện phỏng vấn" không mở được trong app, "Bảng học" không sáng mục menu (TUYENPV2312)
 - **Triệu chứng:** hai test đỏ sẵn trên main. Trong app, `/code-lab/phong-van` bị đọc thành bộ đề tên "phong-van" nên báo không có. Trên web, mở `/bang-hoc` thì menu Học không gạch chân.
 - **Nguyên nhân:** trang thêm ở web nhưng quên bảng tuyến `dinhTuyenWeb.ts` và `MENU_PREFIXES` (`navLabels.ts`). Test đã bắt đúng mà không nằm trong `npm test` nên không ai thấy.

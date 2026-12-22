@@ -4207,7 +4207,7 @@ supersedes: []
 ## Context and Problem Statement
 4 FPTU SE students building LabFlow AI on 1 VPS (6 GB RAM, Docker Compose, PostgreSQL, Redis,
 Cloudflare + nginx). Four workloads: (1) ACID room/equipment booking &amp; penalties, (2) ESP32 IoT
-sensor stream, (3) slow LLM lab assistant (&gt;100s Cloudflare 524 risk), (4) sporadic PDF/thumbnail jobs.
+sensor stream, (3) slow LLM lab assistant (&gt;125s Cloudflare 524 risk), (4) sporadic PDF/thumbnail jobs.
 
 ## Decision Drivers (Top 3 Primary Characteristics + Constraints)
 1. Simplicity &amp; Fast Iteration: new dev runs full stack locally in &lt;15 min; 12-week semester deadline.
@@ -4409,7 +4409,7 @@ public record AiSafetyReviewRequested(String bookingId, String studentId, String
 <h3>7. What interviewers will ask</h3>
 <ol>
   <li><strong>[Intern / Fresher] "You built LabFlow AI with a team of 4 students. Why didn’t you use Microservices?"</strong>
-    <p><strong>Model answer:</strong> We evaluated styles using a weighted star-rating matrix driven by our Top 3 characteristics: Simplicity/speed of iteration, ACID consistency for equipment reservations, and isolating slow AI calls (&gt;100s Cloudflare 524 risk). With 4 developers on one 6 GB RAM VPS, Microservices would put fewer than one engineer per service, burn our schedule on CI/CD and distributed transactions, and likely collapse into a distributed monolith. Instead, we chose a <strong>Two-Quantum Hybrid (<code>ADR-0028</code>)</strong>: a Modular Monolith core with CI-enforced module boundaries plus an isolated async edge worker for slow AI/PDF tasks, with measurable revisit triggers if the team or traffic grows.</p>
+    <p><strong>Model answer:</strong> We evaluated styles using a weighted star-rating matrix driven by our Top 3 characteristics: Simplicity/speed of iteration, ACID consistency for equipment reservations, and isolating slow AI calls (&gt;125s Cloudflare 524 risk). With 4 developers on one 6 GB RAM VPS, Microservices would put fewer than one engineer per service, burn our schedule on CI/CD and distributed transactions, and likely collapse into a distributed monolith. Instead, we chose a <strong>Two-Quantum Hybrid (<code>ADR-0028</code>)</strong>: a Modular Monolith core with CI-enforced module boundaries plus an isolated async edge worker for slow AI/PDF tasks, with measurable revisit triggers if the team or traffic grows.</p>
     <p><strong>Follow-up "why?":</strong> <em>"Why not just a plain Layered Monolith then?"</em> → Plain layered architectures easily rot into cross-table spaghetti (Big Ball of Mud), making future extraction painful; a Modular Monolith enforces clean domain seams cheaply from Day 1.</p>
     <p><strong>Common mistake:</strong> Answering "Because Microservices are too hard and I don’t know Kubernetes yet" — that sounds like a skill gap instead of an intentional architectural trade-off.</p>
   </li>
@@ -4831,7 +4831,7 @@ supersedes: []
 ## Context and Problem Statement
 4 FPTU SE students building LabFlow AI on 1 VPS (6 GB RAM, Docker Compose, PostgreSQL, Redis,
 Cloudflare + nginx). Four workloads: (1) ACID room/equipment booking &amp; penalties, (2) ESP32 IoT
-sensor stream, (3) slow LLM lab assistant (&gt;100s Cloudflare 524 risk), (4) sporadic PDF/thumbnail jobs.
+sensor stream, (3) slow LLM lab assistant (&gt;125s Cloudflare 524 risk), (4) sporadic PDF/thumbnail jobs.
 
 ## Decision Drivers (Top 3 Primary Characteristics + Constraints)
 1. Simplicity &amp; Fast Iteration: new dev runs full stack locally in &lt;15 min; 12-week semester deadline.
@@ -5033,7 +5033,7 @@ public record AiSafetyReviewRequested(String bookingId, String studentId, String
 <h3>7. Phỏng vấn viên sẽ hỏi</h3>
 <ol>
   <li><strong>[Intern / Fresher] "Đồ án LabFlow AI nhóm em 4 người. Vì sao em không dùng Microservices cho hiện đại?"</strong>
-    <p><strong>Câu trả lời mẫu:</strong> Nhóm em chấm điểm các phong cách trên bảng sao có trọng số theo Top 3 đặc tính chủ đạo: Độ đơn giản/tốc độ lặp tính năng, tính nhất quán ACID cho đặt thiết bị phòng lab, và cô lập tác vụ AI chạy lâu (tránh lỗi Cloudflare 524 quá ~100 giây). Với 4 người trên 1 VPS 6 GB RAM, tách Microservices khiến mỗi dịch vụ chưa nổi 1 lập trình viên phụ trách, đốt thời gian vào CI/CD cùng giao dịch phân tán và rất dễ biến thành distributed monolith. Thay vào đó, nhóm chọn <strong>kiến trúc lai 2 Quantum (<code>ADR-0028</code>)</strong>: lõi Modular Monolith có kiểm ranh giới tự động trong CI + một worker bất đồng bộ ở rìa cho AI/PDF, kèm ngưỡng số rõ ràng để tách tiếp khi cỡ đội hoặc tải tăng.</p>
+    <p><strong>Câu trả lời mẫu:</strong> Nhóm em chấm điểm các phong cách trên bảng sao có trọng số theo Top 3 đặc tính chủ đạo: Độ đơn giản/tốc độ lặp tính năng, tính nhất quán ACID cho đặt thiết bị phòng lab, và cô lập tác vụ AI chạy lâu (tránh lỗi Cloudflare 524 khi quá 125 giây). Với 4 người trên 1 VPS 6 GB RAM, tách Microservices khiến mỗi dịch vụ chưa nổi 1 lập trình viên phụ trách, đốt thời gian vào CI/CD cùng giao dịch phân tán và rất dễ biến thành distributed monolith. Thay vào đó, nhóm chọn <strong>kiến trúc lai 2 Quantum (<code>ADR-0028</code>)</strong>: lõi Modular Monolith có kiểm ranh giới tự động trong CI + một worker bất đồng bộ ở rìa cho AI/PDF, kèm ngưỡng số rõ ràng để tách tiếp khi cỡ đội hoặc tải tăng.</p>
     <p><strong>Câu hỏi đào sâu "vì sao?":</strong> <em>"Thế sao không dùng luôn Layered Monolith cho nhanh?"</em> → Kiến trúc phân tầng thuần dễ bị rối chéo bảng thành Big Ball of Mud khiến sau này rất khó tách; Modular Monolith tốn thêm rất ít công từ Ngày 1 nhưng giữ sẵn đường cắt sạch.</p>
     <p><strong>Lỗi hay gặp:</strong> Trả lời "Tại Microservices khó quá, em chưa biết Kubernetes" — nghe giống thiếu năng lực thay vì một quyết định đánh đổi kiến trúc có chủ đích.</p>
   </li>

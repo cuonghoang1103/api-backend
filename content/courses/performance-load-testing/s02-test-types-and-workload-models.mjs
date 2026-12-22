@@ -3874,7 +3874,7 @@ D. Fix: WAN proxy   (RTT ~30ms, Keep-Alive ON)  | p50=37.0ms | p95=39.6ms | p99=
 <tr><td><strong>NIC / Link bandwidth</strong></td><td>Suppose an endpoint returns <code>120 KB</code> uncompressed JSON at <code>1,000 RPS</code>: <code>120 KB &times; 1,000 = 120 MB/s &approx; 960 Mbps</code> &rArr; saturates a <code>1 Gbps</code> VPS NIC before the API CPU hits 40%!</td><td>RPS hits a flat ceiling while server CPU and DB look weirdly relaxed.</td></tr>
 <tr><td><strong>Ephemeral port exhaustion</strong></td><td>Without keep-alive, Linux has ~28,000–32,000 ephemeral ports and <code>TIME_WAIT</code> lasts ~60 s &rArr; above ~450–500 new connections/sec to one IP:port, the load generator runs out of ports.</td><td>Sudden spike of <code>EADDRNOTAVAIL</code> / connect errors from the load generator.</td></tr>
 <tr><td><strong>NAT Gateway / conntrack table</strong></td><td>Load generator behind a cloud NAT gateway or small router opens tens of thousands of tracked flows.</td><td>Packet drops and mysterious 1–3 s TCP retransmit spikes (<code>p99</code> jumps in 1 s steps).</td></tr>
-<tr><td><strong>Bypassing Cloudflare / Nginx</strong></td><td>Hitting <code>http://app:3000</code> directly instead of going through Nginx + TLS.</td><td>Misses TLS CPU cost, upstream keepalive bugs, proxy timeouts (e.g., Cloudflare&#39;s ~100 s default <code>524</code> origin timeout), and header rewrites.</td></tr>
+<tr><td><strong>Bypassing Cloudflare / Nginx</strong></td><td>Hitting <code>http://app:3000</code> directly instead of going through Nginx + TLS.</td><td>Misses TLS CPU cost, upstream keepalive bugs, proxy timeouts (e.g., Cloudflare&#39;s 125 s default <code>524</code> origin timeout), and header rewrites.</td></tr>
 </tbody>
 </table>
 
@@ -4285,7 +4285,7 @@ D. Fix: WAN proxy   (RTT ~30ms, Keep-Alive ON)  | p50=37.0ms | p95=39.6ms | p99=
 <tr><td><strong>Băng thông card mạng (NIC)</strong></td><td>Giả sử một endpoint trả <code>120 KB</code> JSON chưa nén ở <code>1.000 RPS</code>: <code>120 KB &times; 1.000 = 120 MB/s &approx; 960 Mbps</code> &rArr; bão hoà card mạng <code>1 Gbps</code> của VPS trước khi CPU API chạm 40%!</td><td>RPS đứng phẳng lỳ ở một mức trần trong khi CPU và CSDL của server vẫn rất rảnh.</td></tr>
 <tr><td><strong>Cạn cổng tạm (Ephemeral ports)</strong></td><td>Khi tắt keep-alive, Linux có khoảng 28.000–32.000 cổng tạm và <code>TIME_WAIT</code> giữ khoảng 60 giây &rArr; vượt ~450–500 kết nối mới/giây tới cùng một IP:cổng là máy phát tải hết cổng.</td><td>Máy phát tải báo lỗi kết nối <code>EADDRNOTAVAIL</code> tăng đột biến.</td></tr>
 <tr><td><strong>NAT Gateway / bảng conntrack</strong></td><td>Máy phát tải đi qua NAT Gateway hoặc router nhỏ mở hàng chục nghìn luồng theo dõi kết nối.</td><td>Rớt gói tin và độ trễ <code>p99</code> giật theo từng bậc 1–3 giây do truyền lại gói TCP.</td></tr>
-<tr><td><strong>Đi tắt qua mặt Cloudflare / Nginx</strong></td><td>Bắn thẳng <code>http://app:3000</code> thay vì đi qua Nginx + TLS.</td><td>Bỏ lọt chi phí CPU của TLS, lỗi quên keepalive upstream, timeout lệch tầng (ví dụ ngưỡng ~100 giây mặc định gây lỗi <code>524</code> của Cloudflare) và lỗi proxy ghi đè header.</td></tr>
+<tr><td><strong>Đi tắt qua mặt Cloudflare / Nginx</strong></td><td>Bắn thẳng <code>http://app:3000</code> thay vì đi qua Nginx + TLS.</td><td>Bỏ lọt chi phí CPU của TLS, lỗi quên keepalive upstream, timeout lệch tầng (ví dụ ngưỡng mặc định 125 giây gây lỗi <code>524</code> của Cloudflare) và lỗi proxy ghi đè header.</td></tr>
 </tbody>
 </table>
 

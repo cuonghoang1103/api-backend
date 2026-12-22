@@ -50,10 +50,10 @@ const KQ = fs.existsSync(KQ_TEP) ? JSON.parse(fs.readFileSync(KQ_TEP, 'utf8')) :
 export const CAU_CODE = [];
 const gon = (s) => s.replace(/^\n/, '').replace(/\s+$/, '');
 
-/** Câu lập trình: { id, points, en, vi, cho, viet, chay, giai, rubric, sai: [[tên, cũ, mới]] } — starter = cho + viet + chay. */
-export function codeQ({ id, points, en, vi, cho, viet, chay, giai, rubric, sai }) {
+/** Câu lập trình: { id, points, en, vi, cho, viet, chay, giai, rubric, sai: [[tên, cũ, mới]], dung: [[tên, cũ, mới]] } (sai phải ra output KHÁC, dung = cách làm đúng khác phải ra output NHƯ lời giải) — starter = cho + viet + chay. */
+export function codeQ({ id, points, en, vi, cho, viet, chay, giai, rubric, sai, dung = [] }) {
   const starterCode = [DAU_CHO, gon(cho), '', DAU_VIET, gon(viet), '', DAU_CHO, gon(chay), ''].join('\n');
-  CAU_CODE.push({ id, starterCode, giai: gon(giai), sai });
+  CAU_CODE.push({ id, starterCode, giai: gon(giai), sai, dung });
   return { kind: 'CODE', points, prompt: B(en, vi), language: 'javascript', starterCode, expectedOutput: KQ[id] ?? '', sampleSolution: gon(giai) + '\n', rubric };
 }
 export const rubric = (rows) => rows.map(([id, en, vi, maxScore]) => ({ id, criterion: B(en, vi), weight: maxScore, maxScore }));

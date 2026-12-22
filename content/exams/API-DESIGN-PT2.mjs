@@ -203,6 +203,10 @@ function delays(attempts, retryAfter) {
     ['jitter phá Retry-After', 'Math.max(wait, (retryAfter || 0) * 1000)', 'retryAfter ? retryAfter * 1000 * jitter() : wait'],
     ['quên trần 2000', 'Math.min(2000, 200 * 2 ** i)', '200 * 2 ** i'],
   ],
+  dung: [
+    ['khoá là JSON', "userId + '|' + key", 'JSON.stringify([userId, key])'],
+    ['dấu vân tay bằng replacer', 'JSON.stringify(Object.keys(body).sort().map((k) => [k, body[k]]))', 'JSON.stringify(body, Object.keys(body).sort())'],
+  ],
 });
 
 const Q26 = codeQ({
@@ -289,6 +293,10 @@ function authorize(user, action, booking) {
     ['quản lý mọi phòng', '(user.labs || []).includes(booking.labId)', 'true'],
     ['403 thay vì 404', "if (!booking || !allowed(user, 'read', booking)) return 404;", "if (!booking) return 404; if (!allowed(user, 'read', booking)) return 403;"],
     ['hành động lạ được cho qua', 'return 403;   // unknown', 'return 200;   // unknown'],
+  ],
+  dung: [
+    ['xô tính bằng mili giây', 'Math.min(SIZE, old.tokens + (clock.ms - old.at) / EVERY)', '(Math.min(SIZE * EVERY, old.tokens * EVERY + clock.ms - old.at)) / EVERY'],
+    ['quyền viết bằng if', "return allowed(user, action, booking) ? 200 : 403;", "if (allowed(user, action, booking)) return 200;\n  return 403;"],
   ],
 });
 

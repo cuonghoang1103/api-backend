@@ -1,6 +1,6 @@
 /**
  * Chạy LỜI GIẢI của mọi câu lập trình trong đề API & System Design ⇒ ghi _lib/api-design-ket-qua.json; rồi chạy từng bài làm SAI mẫu và đòi
- * output KHÁC (đề không bắt được bài sai thì báo đỏ); code khởi đầu cũng không được ra đúng output.
+ * output KHÁC (đề không bắt được bài sai thì báo đỏ); bài làm ĐÚNG theo cách khác (`dung`) phải ra output như lời giải (không thì đề chấm oan); code khởi đầu cũng không được ra đúng output.
  *   node content/exams/_lib/api-design-dung.mjs
  */
 import { execFileSync } from 'node:child_process';
@@ -32,7 +32,13 @@ for (const q of CAU_CODE) {
     if (!q.giai.includes(cu)) { hong++; console.log(`✗ ${q.id} sai mẫu "${ten}": không thấy đoạn cần thay`); continue; }
     if (chay(ghep(q.starterCode, q.giai.replace(cu, () => moi))).ra === r.ra) { hong++; console.log(`✗ ${q.id} sai mẫu "${ten}": output vẫn khớp`); } else bat++;
   }
-  console.log(`✓ ${q.id}: ${r.ra.split('\n').length} dòng · bắt ${bat}/${q.sai.length} bài sai`);
+  let nhan = 0;
+  for (const [ten, cu, moi] of q.dung) {
+    if (!q.giai.includes(cu)) { hong++; console.log(`✗ ${q.id} bài đúng "${ten}": không thấy đoạn cần thay`); continue; }
+    const k = chay(ghep(q.starterCode, q.giai.replace(cu, () => moi)));
+    if (k.ra !== r.ra) { hong++; console.log(`✗ ${q.id} bài đúng "${ten}": bị chấm oan\n${k.loi ?? k.ra}`); } else nhan++;
+  }
+  console.log(`✓ ${q.id}: ${r.ra.split('\n').length} dòng · bắt ${bat}/${q.sai.length} bài sai · nhận ${nhan}/${q.dung.length} bài đúng theo cách khác`);
 }
 fs.writeFileSync(new URL('./api-design-ket-qua.json', import.meta.url), JSON.stringify(kq, null, 1) + '\n');
 process.exit(hong ? 1 : 0);

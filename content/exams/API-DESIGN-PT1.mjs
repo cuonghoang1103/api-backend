@@ -19,7 +19,7 @@ const CAU = [
   mcq(`A student sends JSON with curl but without ${c('Content-Type: application/json')}. Express answers that every field is missing. Why?`,
     `Một sinh viên gửi JSON bằng curl nhưng thiếu ${c('Content-Type: application/json')}. Express trả lời là thiếu mọi trường. Vì sao?`,
     [['The JSON parser skips a body that is not declared as JSON', 'Bộ đọc JSON bỏ qua body không được khai là JSON'], ['curl removes the body on its own when a header is missing from the call', 'curl tự bỏ luôn body khi lời gọi thiếu một header'], ['HTTP forbids a body without this header', 'HTTP cấm gửi body khi thiếu header này'], ['The server converts the JSON to a query string', 'Máy chủ đổi JSON thành query string']],
-    ['The bytes arrive, but nothing says what they are, so the parser leaves them alone and the handler sees an empty body. The flag --json sets the header for you.', 'Các byte vẫn tới, nhưng không có gì cho biết chúng là gì nên bộ đọc bỏ qua và handler thấy body rỗng. Cờ --json đặt giúp header này.']),
+    ['The bytes arrive, but curl declares them as a form, so the JSON parser leaves them alone and the handler sees no fields. The flag --json sets the right header for you.', 'Các byte vẫn tới, nhưng curl khai chúng là dữ liệu biểu mẫu, nên bộ đọc JSON bỏ qua và handler không thấy trường nào. Cờ --json đặt đúng header giúp bạn.']),
   mcq(`Why does LabFlow answer ${c('{ "data": [ … ] }')} and not a bare array ${c('[ … ]')}?`,
     `Vì sao LabFlow trả ${c('{ "data": [ … ] }')} chứ không trả mảng trần ${c('[ … ]')}?`,
     [['Paging information can be added later next to the list', 'Sau này thêm được thông tin phân trang bên cạnh danh sách'], ['A JSON document must start with an object', 'Tài liệu JSON bắt buộc bắt đầu bằng object'], ['Arrays cannot be compressed with gzip', 'Mảng không nén được bằng gzip'], ['Browsers refuse to read a bare array that comes from another origin', 'Trình duyệt không cho đọc một mảng trần đến từ origin khác']],
@@ -49,10 +49,10 @@ const CAU = [
     [['409, the request clashes with the current state', '409, request đụng với trạng thái hiện tại'], ['400, the request cannot be read', '400, không đọc được request'], ['403, An is logged in but not allowed to do this in the lab', '403, An đã đăng nhập nhưng không được phép làm việc này'], ['422, the values make no sense', '422, các giá trị vô nghĩa']],
     ['Nothing is wrong with the request itself; ten minutes earlier it would have worked. That is what 409 says, and it tells the app to offer another slot.', 'Bản thân request không sai; mười phút trước nó đã thành công. 409 nói đúng điều đó và cho app biết nên gợi ý khung giờ khác.']),
   // ── Chương 2 ──
-  mcq('Which two members of an RFC 9457 problem document may a client use in its code to decide what to do? (Choose TWO.)',
-    'Client được dùng hai trường nào của tài liệu lỗi RFC 9457 để quyết định trong code? (Chọn HAI.)',
-    [[c('type'), c('type')], [c('status'), c('status')], [c('detail'), c('detail')], [c('title'), c('title')]],
-    ['type names the kind of problem and status repeats the real code; both are stable. title and detail are sentences for people, they are translated and reworded.', 'type gọi tên loại lỗi và status lặp lại mã thật; cả hai đều ổn định. title và detail là câu cho người đọc, chúng được dịch và viết lại.'], 2),
+  mcq('Which two members of LabFlow’s problem document (RFC 9457) may a client use in its code to decide what to do? (Choose TWO.)',
+    'Client được dùng hai trường nào trong tài liệu lỗi của LabFlow (RFC 9457) để quyết định trong code? (Chọn HAI.)',
+    [[c('type'), c('type')], [c('code'), c('code')], [c('detail'), c('detail')], [c('title'), c('title')]],
+    ['type and LabFlow’s own code name the kind of problem and stay the same. title and detail are sentences for people, they are translated and reworded. (status in the body is only a copy; read the real one from the response.)', 'type và code riêng của LabFlow gọi tên loại lỗi và không đổi. title và detail là câu cho người đọc, chúng được dịch và viết lại. (status trong body chỉ là bản chép; hãy đọc mã thật của phản hồi.)'], 2),
   mcq(`An attacker adds ${c('"role": "ADMIN"')} to the body of ${c('PATCH /me')}. What stops this most reliably?`,
     `Kẻ tấn công thêm ${c('"role": "ADMIN"')} vào body của ${c('PATCH /me')}. Thứ gì chặn chắc chắn nhất?`,
     [['A strict schema that refuses unknown members', 'Schema strict từ chối mọi trường lạ'], ['A longer access token', 'Access token dài hơn'], ['Hiding the field role in the documentation', 'Giấu trường role trong tài liệu'], ['Checking that the body is smaller than 100 KB', 'Kiểm body nhỏ hơn 100 KB']],
@@ -111,7 +111,7 @@ const Q25 = codeQ({
   en: `<p><b>Question 25. One request, one answer.</b> The block above gives you the labs, the bookings and the tokens in memory. Write ${c('handle(req)')} for ${c('POST /bookings')} only. It returns ${c('{ status, headers, body }')}; ${c('body')} of an error is always ${c('{ code }')} plus the members named below. Check in this order and stop at the first failure:</p><ol>
 <li>the path is not ${c('/bookings')}: 404 ${c('NOT_FOUND')};</li>
 <li>the method is not POST: 405 ${c('METHOD_NOT_ALLOWED')} with the header ${c('Allow: POST')};</li>
-<li>no known token (${c('TOKENS')}): 401 ${c('UNAUTHENTICATED')};</li>
+<li>no known token (${c('TOKENS')}): 401 ${c('UNAUTHENTICATED')} with the header ${c('WWW-Authenticate: Bearer')};</li>
 <li>${c('content-type')} does not start with ${c('application/json')}: 415 ${c('UNSUPPORTED_MEDIA_TYPE')};</li>
 <li>the text is not JSON or not an object: 400 ${c('BAD_JSON')};</li>
 <li>shape: ${c('labId')}, ${c('start')}, ${c('end')} must be strings and no other member is allowed: 400 ${c('VALIDATION')} with ${c('fields')}, the names of all wrong members, sorted;</li>
@@ -121,7 +121,7 @@ const Q25 = codeQ({
   vi: `<p><b>Câu 25. Một request, một câu trả lời.</b> Khối ở trên cho sẵn phòng, lượt đặt và token trong bộ nhớ. Viết ${c('handle(req)')} chỉ cho ${c('POST /bookings')}. Hàm trả ${c('{ status, headers, body }')}; ${c('body')} của lỗi luôn là ${c('{ code }')} cộng các trường nêu dưới đây. Kiểm theo đúng thứ tự và dừng ở lỗi đầu tiên:</p><ol>
 <li>đường dẫn không phải ${c('/bookings')}: 404 ${c('NOT_FOUND')};</li>
 <li>phương thức không phải POST: 405 ${c('METHOD_NOT_ALLOWED')} kèm header ${c('Allow: POST')};</li>
-<li>không có token đã biết (${c('TOKENS')}): 401 ${c('UNAUTHENTICATED')};</li>
+<li>không có token đã biết (${c('TOKENS')}): 401 ${c('UNAUTHENTICATED')} kèm header ${c('WWW-Authenticate: Bearer')};</li>
 <li>${c('content-type')} không bắt đầu bằng ${c('application/json')}: 415 ${c('UNSUPPORTED_MEDIA_TYPE')};</li>
 <li>chữ gửi lên không phải JSON hoặc không phải object: 400 ${c('BAD_JSON')};</li>
 <li>hình dạng: ${c('labId')}, ${c('start')}, ${c('end')} phải là chuỗi và không được có trường nào khác: 400 ${c('VALIDATION')} kèm ${c('fields')}, tên mọi trường sai, đã sắp;</li>
@@ -155,6 +155,7 @@ send('other path', { path: '/labs' });
 send('DELETE', { method: 'DELETE', headers: {} });
 send('no token', { headers: { 'content-type': 'application/json' } });
 send('unknown token', { headers: { authorization: 'Bearer nope', 'content-type': 'application/json' } });
+send('inherited name', { headers: { authorization: 'Bearer constructor', 'content-type': 'application/json' } });
 send('text/plain', { headers: { authorization: 'Bearer tok_an', 'content-type': 'text/plain' } });
 send('broken JSON', {}, '{"labId":');
 send('a JSON array', {}, []);
@@ -174,8 +175,9 @@ function handle(req) {
   if (req.method !== 'POST') return fail(405, 'METHOD_NOT_ALLOWED', {}, { Allow: 'POST' });
 
   const token = /^Bearer (.+)$/.exec(req.headers.authorization || '');
-  const userId = token && TOKENS[token[1]];
-  if (!userId) return fail(401, 'UNAUTHENTICATED');
+  // hasOwn: every object also inherits names such as "constructor", and those are not tokens
+  const userId = token && Object.hasOwn(TOKENS, token[1]) ? TOKENS[token[1]] : null;
+  if (!userId) return fail(401, 'UNAUTHENTICATED', {}, { 'WWW-Authenticate': 'Bearer' });
   if (!(req.headers['content-type'] || '').startsWith('application/json')) return fail(415, 'UNSUPPORTED_MEDIA_TYPE');
 
   let input;
@@ -202,7 +204,14 @@ function handle(req) {
     ['chỉ báo lỗi trường đầu tiên', "{ fields }", '{ fields: fields.slice(0, 1) }'],
     ['quên trường lạ', ', ...Object.keys(input).filter((k) => !known.includes(k))', ''],
     ['quên Allow', "{ Allow: 'POST' }", '{}'],
+    ['tên thừa kế được coi là token', 'token && Object.hasOwn(TOKENS, token[1])', 'token'],
+    ['401 thiếu WWW-Authenticate', ", {}, { 'WWW-Authenticate': 'Bearer' }", ''],
     ['bỏ sót lượt bao trùm', 'b.start < input.end && input.start < b.end', 'b.start <= input.start && input.start < b.end'],
+  ],
+  dung: [
+    ['tra token bằng Map', 'token && Object.hasOwn(TOKENS, token[1]) ? TOKENS[token[1]] : null', 'token ? new Map(Object.entries(TOKENS)).get(token[1]) : undefined'],
+    ['trùng giờ viết ngược', 'b.start < input.end && input.start < b.end', '!(b.end <= input.start || b.start >= input.end)'],
+    ['so giờ bằng Date', 'input.end <= input.start', 'Date.parse(input.end) <= Date.parse(input.start)'],
   ],
 });
 
@@ -314,6 +323,10 @@ function list(query) {
     ['next còn khi trang vừa đủ', 'rows.length > limit', 'page.length === limit'],
     ['không kiểm bộ lọc', "if (after.f !== f) return { status: 400, code: 'CURSOR_MISMATCH' };", ''],
     ['sửa thứ tự: nhận mọi object', "['start', 'id', 'f'].every((k) => typeof v[k] === 'string')", 'true'],
+  ],
+  dung: [
+    ['so id bằng localeCompare numeric', "Number(a.id.split('_')[1]) - Number(b.id.split('_')[1])", "a.id.localeCompare(b.id, 'en', { numeric: true })"],
+    ['lấy thừa một hàng', 'rows.length > limit', 'rows.slice(0, limit + 1).length > limit'],
   ],
 });
 

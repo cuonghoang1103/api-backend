@@ -24,7 +24,7 @@ const CAU = [
     ['The stampede happens because everybody notices the missing key at once. Jitter on the TTL helps against many keys expiring together, single-flight against one hot key.', 'Giẫm đạp xảy ra vì ai cũng thấy thiếu khoá cùng một lúc. Jitter ở TTL giúp khi nhiều khoá hết hạn cùng nhau, single-flight giúp khi một khoá nóng.']),
   mcq('A student saves a note and the next screen says 404. The write went to the primary, the read to a replica that is 2 seconds behind. Which answer keeps the replica useful?',
     'Sinh viên lưu ghi chú và màn kế tiếp báo 404. Lệnh ghi vào máy chính, lệnh đọc vào bản sao chậm 2 giây. Cách nào vẫn tận dụng được bản sao?',
-    [['A consistency token: the read waits for or avoids a replica that is too old', 'Token nhất quán: lệnh đọc né bản sao còn quá cũ'], ['Reading everything from the primary for ever', 'Từ nay đọc mọi thứ từ máy chính'], ['A pause of 2 seconds in the app after each write, for every user and every screen', 'App dừng 2 giây sau mỗi lần ghi, với mọi người dùng và mọi màn hình'], ['Answering 200 with an empty note', 'Trả 200 với ghi chú rỗng']],
+    [['A consistency token: the read waits for or avoids a replica that is too old', 'Token nhất quán: lệnh đọc chờ hoặc né bản sao còn quá cũ'], ['Reading everything from the primary for ever', 'Từ nay đọc mọi thứ từ máy chính'], ['A pause of 2 seconds in the app after each write, for every user and every screen', 'App dừng 2 giây sau mỗi lần ghi, với mọi người dùng và mọi màn hình'], ['Answering 200 with an empty note', 'Trả 200 với ghi chú rỗng']],
     ['The write returns its position (LSN), the read sends it back. While the replica lags, the primary answers; afterwards the replica does. Returning the written resource helps the first screen.', 'Lệnh ghi trả về vị trí của nó (LSN), lệnh đọc gửi kèm lại. Bản sao còn chậm thì máy chính trả lời; sau đó tới bản sao. Trả luôn tài nguyên vừa ghi cũng cứu được màn đầu tiên.']),
   mcq('Bookings are split over two shards by lab. Page 1,000 with offset pulled 40,000 rows, with a cursor 40. Why does offset need so many?',
     'Lượt đặt chia trên hai shard theo phòng. Trang 1.000 bằng offset kéo 40.000 hàng, bằng cursor 40 hàng. Vì sao offset cần nhiều thế?',
@@ -110,14 +110,14 @@ const Q25 = codeQ({
 <li>the timestamp (seconds) is not a whole number or is more than 300 seconds away from ${c('clock.s')}, in either direction: 401;</li>
 <li>no valid signature: 401. Compare with ${c('timingSafeEqual')}; a signature of another length must not throw;</li>
 <li>an id that was already handled: 200, nothing changes;</li>
-<li>otherwise remember the id and apply the event with ${c('applyEvent')}: 202.</li></ol>
+<li>otherwise apply the event with ${c('applyEvent')}, then remember the id: 202. When applying fails, let the error out: the id is not remembered, so the sender may try again.</li></ol>
 <p>${c('applyEvent(event)')} is yours, too. ${c('event')} has ${c('booking')}, ${c('version')} and ${c('status')}. Messages may arrive in the wrong order: keep in ${c('STATE')}, for each booking, ${c('{ version, status }')} of the highest version seen.</p>`,
   vi: `<p><b>Câu 25. Nhận webhook cho an toàn.</b> Bên gửi ký ${c('id + "." + timestamp + "." + rawBody')} bằng HMAC-SHA256 và gửi chuỗi base64 trong ${c('webhook-signature: v1,<base64>')}. Header có thể chứa nhiều chữ ký cách nhau bằng dấu cách (lúc đang đổi bí mật); một chữ ký đúng là đủ. Viết ${c('receive(headers, raw)')}, trả về mã trạng thái:</p><ol>
 <li>thiếu header ${c('webhook-id')}, ${c('webhook-timestamp')} hoặc ${c('webhook-signature')}: 400;</li>
 <li>timestamp (giây) không phải số nguyên hoặc lệch quá 300 giây so với ${c('clock.s')}, theo cả hai phía: 401;</li>
 <li>không có chữ ký đúng: 401. So bằng ${c('timingSafeEqual')}; chữ ký có độ dài khác không được làm hàm ném lỗi;</li>
 <li>id đã xử lý rồi: 200, không đổi gì;</li>
-<li>còn lại thì nhớ id và áp dụng sự kiện bằng ${c('applyEvent')}: 202.</li></ol>
+<li>còn lại thì áp dụng sự kiện bằng ${c('applyEvent')}, rồi nhớ id: 202. Áp dụng thất bại thì để lỗi bay ra: id không được nhớ, nên bên gửi được thử lại.</li></ol>
 <p>${c('applyEvent(event)')} cũng do bạn viết. ${c('event')} có ${c('booking')}, ${c('version')} và ${c('status')}. Tin có thể tới sai thứ tự: trong ${c('STATE')}, giữ cho mỗi lượt đặt ${c('{ version, status }')} của version cao nhất đã thấy.</p>`,
   cho: String.raw`
 'use strict';
@@ -159,6 +159,8 @@ go('300 s old', msg('m10', { booking: 'bk_4', version: 1, status: 'PENDING' }, {
 go('301 s old', msg('m11', pending, { ts: clock.s - 301 }));
 go('301 s in the future', msg('m12', pending, { ts: clock.s + 301 }));
 go('timestamp is a word', msg('m13', pending, { ts: 'soon' }));
+go('body is not JSON', msg('m14', null, { raw: '{"booking":' }));
+go('the sender tries it again', msg('m14', null, { raw: '{"booking":' }));
 go('refused id may come back', msg('m11', { booking: 'bk_5', version: 1, status: 'PENDING' }));
 `,
   giai: String.raw`
@@ -186,8 +188,8 @@ function receive(headers, raw) {
   if (!/^\d+$/.test(ts) || Math.abs(clock.s - Number(ts)) > 300) return 401;
   if (!validSignature(signature, mac(id, ts, raw))) return 401;   // the raw text, before any parsing
   if (handled.has(id)) return 200;
-  handled.add(id);
-  applyEvent(JSON.parse(raw));
+  applyEvent(JSON.parse(raw));      // first the effect ...
+  handled.add(id);                  // ... then the mark: a failure before this line may be repeated
   return 202;
 }
 `,
@@ -198,13 +200,18 @@ function receive(headers, raw) {
     ['không kiểm độ dài', 'got.length === want.length && ', ''],
     ['chỉ chặn tin cũ', 'Math.abs(clock.s - Number(ts)) > 300', 'clock.s - Number(ts) > 300'],
     ['nhớ id trước khi kiểm', "if (!/^\\d+$/.test(ts)", "handled.add(id + '?'); if (handled.has(id)) return 200; handled.add(id); if (!/^\\d+$/.test(ts)"],
+    ['nhớ id trước khi áp dụng', "applyEvent(JSON.parse(raw));      // first the effect ...\n  handled.add(id); ", "handled.add(id);\n  applyEvent(JSON.parse(raw)); "],
     ['chỉ đọc chữ ký đầu', "header.split(' ').some(", "header.split(' ').slice(0, 1).some("],
+  ],
+  dung: [
+    ['so chữ ký dạng byte base64', 'const got = Buffer.from(part.slice(3));', 'const got = Buffer.from(Buffer.from(part.slice(3), "base64").toString("base64"));'],
+    ['đọc JSON trước, áp dụng sau', 'applyEvent(JSON.parse(raw)); ', 'const event = JSON.parse(raw);\n  applyEvent(event); '],
   ],
 });
 
 const Q26 = codeQ({
   id: 'PT3-26', points: 4,
-  en: `<p><b>Question 26. A long report as a job.</b> The block above gives the clock, ${c('nextId()')} and the owner check is yours. Write four functions; each returns ${c('{ status, … }')}.</p><ul>
+  en: `<p><b>Question 26. A long report as a job.</b> The block above gives you the clock and ${c('nextId()')}; the owner check is yours. Write four functions; each returns ${c('{ status, … }')}.</p><ul>
 <li>${c('start(userId, key)')}: 202 with ${c('location: "/jobs/<id>"')}. The same user with the same key gets the same job, and no second one is created. A new job has the state ${c('QUEUED')}.</li>
 <li>${c('work(id, percent)')} is called by the worker: ${c('percent')} below 100 gives ${c('RUNNING')}, 100 gives ${c('DONE')} and remembers ${c('clock.min')}. A job that is ${c('CANCELLED')} or ${c('DONE')} no longer changes. It returns the state (text).</li>
 <li>${c('read(userId, id, part)')}: a missing job or the job of another user: 404. ${c('part')} is ${c('"job"')}: 200 with ${c('state')} and ${c('progress')}. ${c('part')} is ${c('"result"')}: 409 ${c('NOT_READY')} before it is done or when it was cancelled, 200 with ${c('file: "<id>.csv"')} for 60 minutes after the end, from then on 410 ${c('EXPIRED')}.</li>
@@ -316,6 +323,10 @@ function cancel(userId, id) {
     ['biên 60 phút', '>= 60', '> 60'],
     ['worker hồi sinh việc đã huỷ', "job.state === 'CANCELLED' || job.state === 'DONE'", "job.state === 'DONE'"],
     ['tiến độ lùi sau khi xong', "job.state === 'CANCELLED' || job.state === 'DONE'", "job.state === 'CANCELLED'"],
+  ],
+  dung: [
+    ['khoá là JSON', "userId + '|' + key", 'JSON.stringify([userId, key])'],
+    ['hạn viết ngược', 'clock.min - job.doneAt >= 60', '!(clock.min < job.doneAt + 60)'],
   ],
 });
 

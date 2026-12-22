@@ -10,11 +10,11 @@ import { B, c, codeQ, rubric } from './_lib/api-design-exam-kit.mjs';
 const Q1 = codeQ({
   id: 'PE-1', points: 2,
   en: `<p><b>Q1. One error format, two languages.</b> Every failure of LabFlow is an RFC 9457 document. The catalogue ${c('KINDS')} is given; you write three functions.</p><ul>
-<li>${c('pickLanguage(header)')}: choose ${c('"vi"')} or ${c('"en"')} from an ${c('Accept-Language')} header. Entries are separated by commas and may carry ${c(';q=')} (default 1; ${c('q=0')} means "not this one"). Compare only the part before ${c('-')}, without case. The highest q wins, at equal q the first one. Nothing usable or no header: ${c('"vi"')}.</li>
+<li>${c('pickLanguage(header)')}: choose ${c('"vi"')} or ${c('"en"')} from an ${c('Accept-Language')} header. Entries are separated by commas and may carry ${c(';q=')} (default 1; ${c('q=0')} means "not this one"; ${c('*')} does not occur here). Compare only the part before ${c('-')}, without case. The highest q wins, at equal q the first one. Nothing usable or no header: ${c('"vi"')}.</li>
 <li>${c('problem(code, params, req)')} returns ${c('{ status, headers, body }')}. Headers, in this order: ${c('Content-Type: application/problem+json')}, ${c('Content-Language')}, ${c('Vary: Accept-Language')}. Body members, in this order: ${c('type')} (${c('BASE')} plus the code in lower case with ${c('-')} for ${c('_')}), ${c('title')}, ${c('status')}, ${c('detail')}, ${c('instance')} (the path of the request), ${c('code')}, then ${c('errors')} if ${c('params.errors')} exists. In title and detail replace each ${c('{name}')} by ${c('params.name')}. An unknown code is our own mistake: use ${c('INTERNAL')}, and nothing from ${c('params')} may appear.</li>
 <li>${c('checkBooking(input)')} returns the list of field errors ${c('{ pointer, code }')}, in the order labId, start, end, seats, then unknown members in the order of the input. ${c('labId')}: text (${c('REQUIRED')} when missing, ${c('TYPE')} for another type). ${c('start')}, ${c('end')}: the same, and the format ${c('2026-10-05T09:00:00Z')}, otherwise ${c('FORMAT')}. ${c('seats')}: whole number 1 to 200, optional, otherwise ${c('RANGE')} (or ${c('TYPE')} when it is no number). Unknown member: ${c('UNKNOWN')}. A pointer is a JSON Pointer: ${c('~')} becomes ${c('~0')}, ${c('/')} becomes ${c('~1')}.</li></ul>`,
   vi: `<p><b>Câu 1. Một định dạng lỗi, hai ngôn ngữ.</b> Mọi thất bại của LabFlow là một tài liệu RFC 9457. Danh mục ${c('KINDS')} cho sẵn; bạn viết ba hàm.</p><ul>
-<li>${c('pickLanguage(header)')}: chọn ${c('"vi"')} hoặc ${c('"en"')} từ header ${c('Accept-Language')}. Các mục cách nhau bằng dấu phẩy và có thể kèm ${c(';q=')} (mặc định 1; ${c('q=0')} nghĩa là "đừng dùng cái này"). Chỉ so phần đứng trước ${c('-')}, không phân biệt hoa thường. q cao nhất thắng, bằng nhau thì mục đứng trước thắng. Không có mục nào dùng được hoặc không có header: ${c('"vi"')}.</li>
+<li>${c('pickLanguage(header)')}: chọn ${c('"vi"')} hoặc ${c('"en"')} từ header ${c('Accept-Language')}. Các mục cách nhau bằng dấu phẩy và có thể kèm ${c(';q=')} (mặc định 1; ${c('q=0')} nghĩa là "đừng dùng cái này"; ở đây không có ${c('*')}). Chỉ so phần đứng trước ${c('-')}, không phân biệt hoa thường. q cao nhất thắng, bằng nhau thì mục đứng trước thắng. Không có mục nào dùng được hoặc không có header: ${c('"vi"')}.</li>
 <li>${c('problem(code, params, req)')} trả ${c('{ status, headers, body }')}. Header theo thứ tự: ${c('Content-Type: application/problem+json')}, ${c('Content-Language')}, ${c('Vary: Accept-Language')}. Các trường của body theo thứ tự: ${c('type')} (${c('BASE')} cộng mã viết thường, ${c('_')} đổi thành ${c('-')}), ${c('title')}, ${c('status')}, ${c('detail')}, ${c('instance')} (đường dẫn của request), ${c('code')}, rồi ${c('errors')} nếu có ${c('params.errors')}. Trong title và detail, thay mỗi ${c('{tên}')} bằng ${c('params.tên')}. Mã lạ là lỗi của chính mình: dùng ${c('INTERNAL')}, và không thứ gì trong ${c('params')} được lộ ra.</li>
 <li>${c('checkBooking(input)')} trả danh sách lỗi trường ${c('{ pointer, code }')}, theo thứ tự labId, start, end, seats, rồi các trường lạ theo thứ tự trong input. ${c('labId')}: chữ (${c('REQUIRED')} khi thiếu, ${c('TYPE')} khi sai kiểu). ${c('start')}, ${c('end')}: như trên, và đúng dạng ${c('2026-10-05T09:00:00Z')}, không thì ${c('FORMAT')}. ${c('seats')}: số nguyên từ 1 tới 200, không bắt buộc, sai thì ${c('RANGE')} (hoặc ${c('TYPE')} khi không phải số). Trường lạ: ${c('UNKNOWN')}. Pointer là JSON Pointer: ${c('~')} thành ${c('~0')}, ${c('/')} thành ${c('~1')}.</li></ul>`,
   cho: String.raw`
@@ -133,17 +133,21 @@ function checkBooking(input) {
     ['quên Vary', ", Vary: 'Accept-Language'", ''],
     ['nhận số lẻ', '!Number.isInteger(input.seats) || ', ''],
   ],
+  dung: [
+    ['kiểm số nguyên bằng phép dư', '!Number.isInteger(input.seats)', 'input.seats % 1 !== 0'],
+    ['đổi _ bằng split', "name.toLowerCase().replace(/_/g, '-')", "name.split('_').join('-').toLowerCase()"],
+  ],
 });
 
 const Q2 = codeQ({
   id: 'PE-2', points: 2,
-  en: `<p><b>Q2. Two versions of one booking.</b> The bookings are stored once (${c('ROWS')}, given). ${c('/v1')} is old: it calls the lab ${c('room')}, sends times as ${c('"05/10/2026 09:00"')} in Vietnamese time (UTC+7), and knows only the states ${c('CONFIRMED')} and ${c('CANCELLED')}. ${c('/v2')} sends ${c('labId')}, UTC times and all states. Write ${c('handle(req, now)')}; ${c('now')} is a time stamp in milliseconds.</p><ol>
+  en: `<p><b>Q2. Two versions of one booking.</b> The bookings are stored once (${c('ROWS')}, given). ${c('/v1')} is old: it calls the lab ${c('room')}, sends times as ${c('"05/10/2026 09:00"')} in Vietnamese time (UTC+7), and knows only the states ${c('CONFIRMED')} and ${c('CANCELLED')}. ${c('/v2')} sends ${c('labId')}, UTC times as ${c('toISOString()')} writes them, and all states. Write ${c('handle(req, now)')}; ${c('now')} is a time stamp in milliseconds.</p><ol>
 <li>A header ${c('x-app-version')} listed in ${c('BLOCKED')}: 400 ${c('APP_VERSION_UNSUPPORTED')} with ${c('updateUrl')}, whatever the path, except for ${c('GET /app-config')}, which always answers 200 ${c('{ minVersion }')}.</li>
 <li>Paths are ${c('/v1/bookings/<id>')} and ${c('/v2/bookings/<id>')}; anything else is 404 ${c('NOT_FOUND')}.</li>
 <li>From ${c('SUNSET')} on, ${c('/v1')} answers 410 ${c('VERSION_GONE')} with the header ${c('Link: <…>; rel="successor-version"')}. Before that every v1 answer (also a 404 for an unknown booking) carries ${c('Deprecation: @<seconds of DEPRECATED>')}, ${c('Sunset')} (HTTP date) and the same ${c('Link')}. The link is the v2 path of the same booking.</li>
 <li>v1 shows the states ${c('PENDING')} and ${c('WAITLISTED')} as ${c('CONFIRMED')} and ${c('CANCELLED')}: a pending booking holds the room, a waitlisted one does not.</li></ol>
 <p>Views: v1 ${c('{ id, room, from, to, status }')}, v2 ${c('{ id, labId, start, end, status }')}. Errors: ${c('{ code }')} (plus ${c('updateUrl')}). Nothing else of the stored row may leave the server.</p>`,
-  vi: `<p><b>Câu 2. Hai phiên bản của một lượt đặt.</b> Lượt đặt chỉ lưu một lần (${c('ROWS')}, cho sẵn). ${c('/v1')} là bản cũ: gọi phòng là ${c('room')}, gửi giờ dạng ${c('"05/10/2026 09:00"')} theo giờ Việt Nam (UTC+7), và chỉ biết hai trạng thái ${c('CONFIRMED')}, ${c('CANCELLED')}. ${c('/v2')} gửi ${c('labId')}, giờ UTC và mọi trạng thái. Viết ${c('handle(req, now)')}; ${c('now')} là mốc thời gian tính bằng mili giây.</p><ol>
+  vi: `<p><b>Câu 2. Hai phiên bản của một lượt đặt.</b> Lượt đặt chỉ lưu một lần (${c('ROWS')}, cho sẵn). ${c('/v1')} là bản cũ: gọi phòng là ${c('room')}, gửi giờ dạng ${c('"05/10/2026 09:00"')} theo giờ Việt Nam (UTC+7), và chỉ biết hai trạng thái ${c('CONFIRMED')}, ${c('CANCELLED')}. ${c('/v2')} gửi ${c('labId')}, giờ UTC đúng dạng ${c('toISOString()')} và mọi trạng thái. Viết ${c('handle(req, now)')}; ${c('now')} là mốc thời gian tính bằng mili giây.</p><ol>
 <li>Header ${c('x-app-version')} nằm trong ${c('BLOCKED')}: 400 ${c('APP_VERSION_UNSUPPORTED')} kèm ${c('updateUrl')}, đường dẫn nào cũng vậy, trừ ${c('GET /app-config')} luôn trả 200 ${c('{ minVersion }')}.</li>
 <li>Đường dẫn là ${c('/v1/bookings/<id>')} và ${c('/v2/bookings/<id>')}; ngoài ra là 404 ${c('NOT_FOUND')}.</li>
 <li>Từ ${c('SUNSET')} trở đi, ${c('/v1')} trả 410 ${c('VERSION_GONE')} kèm header ${c('Link: <…>; rel="successor-version"')}. Trước đó mọi câu trả lời của v1 (kể cả 404 cho lượt đặt không có) mang ${c('Deprecation: @<số giây của DEPRECATED>')}, ${c('Sunset')} (ngày kiểu HTTP) và cùng ${c('Link')} ấy. Link là đường dẫn v2 của chính lượt đặt đó.</li>
@@ -237,6 +241,10 @@ function handle(req, now) {
     ['chặn cả app-config', "if (req.method === 'GET' && req.path === '/app-config') return", "if (req.method === 'GET' && req.path === '/app-config' && !BLOCKED.includes(req.headers['x-app-version'])) return"],
     ['404 của v1 mất header', "return { status: 404, headers, body", "return { status: 404, headers: {}, body"],
     ['tra tên thừa kế', 'if (!Object.prototype.hasOwnProperty.call(ROWS, id)) return', 'if (!(id in ROWS)) return'],
+  ],
+  dung: [
+    ['giờ Việt Nam bằng Intl', "  const d = new Date(ms + 7 * HOUR);        // shift, then read the UTC fields\n", "  const p = Object.fromEntries(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Ho_Chi_Minh', dateStyle: 'short', timeStyle: 'short' }).formatToParts(ms).map((x) => [x.type, x.value]));\n  if (p.day) return p.day + '/' + p.month + '/' + p.year + ' ' + p.hour + ':' + p.minute;\n  const d = new Date(ms + 7 * HOUR);\n"],
+    ['tra lượt đặt bằng Object.values', '!Object.prototype.hasOwnProperty.call(ROWS, id)', '!Object.values(ROWS).some((r) => r.id === id)'],
   ],
 });
 
@@ -351,6 +359,10 @@ function list(query) {
     ['bỏ qua tham số lạ', '!Object.prototype.hasOwnProperty.call(CHECKS, k) || !CHECKS[k](query[k])', 'CHECKS[k] && !CHECKS[k](query[k])'],
     ['nhận limit lẻ', '/^\\d+$/.test(v) && ', ''],
   ],
+  dung: [
+    ['sắp hai lần', '.sort((a, b) => (a.start === b.start ? number(a) - number(b) : (a.start < b.start ? -1 : 1) * direction))', '.sort((a, b) => number(a) - number(b)).sort((a, b) => a.start.localeCompare(b.start) * direction)'],
+    ['gọi labsByIds với id lặp trong Set khác', '[...new Set(page.map((r) => r.labId))]', 'page.map((r) => r.labId).filter((x, i, all) => all.indexOf(x) === i)'],
+  ],
 });
 
 const Q4 = codeQ({
@@ -360,14 +372,14 @@ const Q4 = codeQ({
 <li><b>PATCH</b> is a JSON Merge Patch (${c('req.body')} is already an object). The members ${c('id')} and ${c('version')} may not be sent and unknown members do not exist: 400 ${c('VALIDATION')}. Allowed: ${c('name')} (text, not removable), ${c('capacity')} (whole number above 0, not removable), ${c('note')} (text; ${c('null')} removes it, then the member is absent).</li>
 <li>PATCH with ${c('if-match')}: when the tag is not the current one, 412 ${c('PRECONDITION_FAILED')}, the header ${c('ETag')} shows the current tag, nothing changes. ${c('W/')} tags never match here. ${c('*')} matches every existing lab. Without the header the PATCH is accepted, as before.</li>
 <li>The version grows by one only when something really changed. Success: 200 with the new ${c('ETag')} and the lab.</li>
-<li>Unknown lab: 404 ${c('NOT_FOUND')}. Other methods: 405 ${c('METHOD_NOT_ALLOWED')} with ${c('Allow: GET, PATCH')}. The order of checks is 404, 405, 412, 400.</li></ul>
+<li>Unknown lab: 404 ${c('NOT_FOUND')}. Other methods: 405 ${c('METHOD_NOT_ALLOWED')} with ${c('Allow: GET, HEAD, PATCH')} (HEAD is answered by the framework and never reaches your function). The order of checks is 404, 405, 412, 400.</li></ul>
 <p>The view of a lab is ${c('{ id, name, capacity, note? }')} in this order.</p>`,
   vi: `<p><b>Câu 4. Hai người quản lý, một phòng.</b> Viết ${c('handle(req)')} cho ${c('/labs/<id>')} trên ${c('store')} (cho sẵn). Mỗi phòng có ${c('version')}; ETag mạnh của nó là ${c('"<id>-v<version>"')}, kèm cả dấu ngoặc kép. Trả ${c('{ status, headers, body }')}; không có thì ${c('body')} là ${c('null')}, lỗi là ${c('{ code }')}.</p><ul>
 <li><b>GET</b>: 200 kèm ${c('ETag')} và ${c('Cache-Control: private, no-cache')}. Nếu ${c('if-none-match')} là ${c('*')} hoặc có chứa nhãn hiện tại (nhiều nhãn cách nhau bằng dấu phẩy, tiền tố ${c('W/')} ở đây bỏ qua): 304 với cùng các header và không có body.</li>
 <li><b>PATCH</b> là JSON Merge Patch (${c('req.body')} đã là object). Không được gửi ${c('id')} và ${c('version')}, trường lạ thì không tồn tại: 400 ${c('VALIDATION')}. Được phép: ${c('name')} (chữ, không bỏ được), ${c('capacity')} (số nguyên trên 0, không bỏ được), ${c('note')} (chữ; ${c('null')} thì bỏ, sau đó trường này vắng mặt).</li>
 <li>PATCH có ${c('if-match')}: nhãn không phải nhãn hiện tại thì 412 ${c('PRECONDITION_FAILED')}, header ${c('ETag')} cho biết nhãn hiện tại, không đổi gì. Nhãn ${c('W/')} không bao giờ khớp ở đây. ${c('*')} khớp mọi phòng đang có. Không gửi header thì PATCH vẫn được nhận như trước.</li>
 <li>Version chỉ tăng một khi có thứ thật sự thay đổi. Thành công: 200 kèm ${c('ETag')} mới và phòng.</li>
-<li>Phòng không có: 404 ${c('NOT_FOUND')}. Phương thức khác: 405 ${c('METHOD_NOT_ALLOWED')} kèm ${c('Allow: GET, PATCH')}. Thứ tự kiểm là 404, 405, 412, 400.</li></ul>
+<li>Phòng không có: 404 ${c('NOT_FOUND')}. Phương thức khác: 405 ${c('METHOD_NOT_ALLOWED')} kèm ${c('Allow: GET, HEAD, PATCH')} (HEAD do framework trả lời, không tới hàm của bạn). Thứ tự kiểm là 404, 405, 412, 400.</li></ul>
 <p>View của phòng là ${c('{ id, name, capacity, note? }')} theo thứ tự này.</p>`,
   cho: String.raw`
 'use strict';
@@ -422,7 +434,7 @@ function handle(req) {
   const m = /^\/labs\/([^/]+)$/.exec(req.path);
   const lab = m && store.get(m[1]);
   if (!lab) return fail(404, 'NOT_FOUND');
-  if (req.method !== 'GET' && req.method !== 'PATCH') return fail(405, 'METHOD_NOT_ALLOWED', { Allow: 'GET, PATCH' });
+  if (req.method !== 'GET' && req.method !== 'PATCH') return fail(405, 'METHOD_NOT_ALLOWED', { Allow: 'GET, HEAD, PATCH' });
 
   if (req.method === 'GET') {
     const headers = { ETag: tagOf(lab), 'Cache-Control': 'private, no-cache' };
@@ -462,6 +474,10 @@ function handle(req) {
     ['412 thiếu nhãn hiện tại', "'PRECONDITION_FAILED', { ETag: tagOf(lab) }", "'PRECONDITION_FAILED'"],
     ['bỏ If-Match', 'ifMatch !== undefined && ', 'false && '],
     ['lộ updatedBy', "capacity: lab.capacity, ...(", "capacity: lab.capacity, updatedBy: lab.updatedBy, ...("],
+  ],
+  dung: [
+    ['bỏ W/ bằng slice', "t.replace(/^W\\//, '')", "(t.startsWith('W/') ? t.slice(2) : t)"],
+    ['đường dẫn cắt bằng split', "const m = /^\\/labs\\/([^/]+)$/.exec(req.path);", "const doan = req.path.split('/');\n  const m = doan.length === 3 && doan[1] === 'labs' ? [null, doan[2]] : null;"],
   ],
 });
 
@@ -514,7 +530,7 @@ function consume(message) {
   chay: String.raw`
 const attempt = (label, fn) => { try { console.log(label.padEnd(28) + fn()); return true; } catch (e) { console.log(label.padEnd(28) + e.message); return false; } };
 const show = () => console.log('  bookings=' + state.bookings.map((b) => b.id).join(',') + ' outbox=' + state.outbox.map((e) => e.id + (e.sent ? '+' : '-')).join(',') + ' bus=' + bus.map((m) => m.id).join(',') + ' emails=' + state.emails.map((m) => m.to).join(','));
-const drain = () => { while (bus.length) { const m = bus[0]; if (attempt('consume ' + m.id, () => consume(m))) bus.shift(); } };
+const drain = () => { for (let i = 0; bus.length && i < 20; i++) { const m = bus[0]; if (attempt('consume ' + m.id, () => consume(m))) bus.shift(); } };
 
 attempt('book lab_1', () => bookLab('lab_1'));
 deaths = ['book'];
@@ -579,6 +595,11 @@ function consume(message) {
     ['hai transaction ở bên nhận', "t.done.push(message.id);\n", "tx((x) => { x.done.push(message.id); }); t.done.push(message.id);\n"],
     ['outbox ghi ngoài transaction', "t.outbox.push({ id: 'ev_' + id,", "state.outbox.push({ id: 'ev_' + id, type: 'booking.created', data: { bookingId: id, labId }, sent: false }); t.outbox.push({ id: 'ev_' + id,"],
     ['relay dừng sau một hàng', 'marked += 1;', 'marked += 1; break;'],
+    ['consume lỗi ở mọi lần gọi (không được treo)', 't.done.push(message.id);', 't.done.add(message.id);'],
+  ],
+  dung: [
+    ['trả kết quả qua biến', "crash('consume');                 // the mark and the effect live or die together\n    return 'sent';", "const kq = 'sent';\n    crash('consume');\n    return kq;"],
+    ['duyệt outbox bằng chỉ số', "for (const row of state.outbox.filter((e) => !e.sent)) {", "for (let i = 0; i < state.outbox.length; i++) {\n    const row = state.outbox[i];\n    if (row.sent) continue;"],
   ],
 });
 

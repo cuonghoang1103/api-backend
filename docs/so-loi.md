@@ -7,6 +7,20 @@
 
 
 
+### 23/12/2026 — Đề thi API Design PT1 câu 25 — lời giải mẫu cho đặt phòng không cần đăng nhập (TOKENTHUAKE2312)
+- **Triệu chứng:** gửi `Authorization: Bearer constructor` vào lời giải mẫu thì nhận 201; câu trả lời 401 lại thiếu `WWW-Authenticate`.
+- **Nguyên nhân:** `content/exams/API-DESIGN-PT1.mjs` tra `TOKENS[token[1]]` trên object thường, nên tên thừa kế như `constructor` cũng có giá trị. Bộ kiểm chỉ thử bài sai mình nghĩ ra, không thử tên thừa kế.
+- **Cách sửa:** `Object.hasOwn`, thêm ca `Bearer constructor` và header bắt buộc của RFC 9110; hai lỗi này thành bài sai mẫu trong `_lib/api-design-dung.mjs`.
+- **Ảnh hưởng:** chưa lên web (nhánh chưa gộp); người học chép theo sẽ mang lỗ hổng vào code thật.
+- **Bài học:** tra khoá do người ngoài gửi thì dùng Map hoặc `hasOwn`; ca kiểm đăng nhập luôn có một tên thừa kế.
+
+### 23/12/2026 — Đề thi API Design — dạy sai chuẩn ở bốn chỗ, và một câu có thể treo trang (DEAPICHUAN2312)
+- **Triệu chứng:** PT1 câu 11 nhận `status` trong body làm trường để quyết định (RFC 9457: chỉ tham khảo); PT3 câu 25 nhớ id trước khi áp dụng sự kiện nên lỗi giữa chừng là mất sự kiện; PE câu 4 thiếu HEAD trong `Allow`; PE câu 5 in 11 MB trong 4 giây khi `consume` luôn ném lỗi.
+- **Nguyên nhân:** viết theo trí nhớ, không mở lại RFC; `drain()` lặp tới khi hàng đợi rỗng mà không có trần.
+- **Cách sửa:** đổi phương án thành `code`, đảo thứ tự áp dụng rồi mới nhớ (kèm ca JSON hỏng gửi lại), `GET, HEAD, PATCH`, trần 20 lượt; thêm trường `dung` (bài đúng theo cách khác phải ra cùng output) cho cả 11 câu lập trình.
+- **Ảnh hưởng:** 5 đề API Design, chưa lên web.
+- **Bài học:** câu nói tới chuẩn thì mở chuẩn ra đọc; vòng lặp chạy code của người học luôn phải có trần.
+
 ### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
 - **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
 - **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.

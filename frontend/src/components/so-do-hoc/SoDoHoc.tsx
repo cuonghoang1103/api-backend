@@ -434,10 +434,10 @@ export default function SoDoHoc({
     <div
       ref={gocRef} tabIndex={-1} className={cn(s.sd, co === 'vua' && s.vua, hep && s.hep, toanMan ? s.toanMan : hep && s.cuonTrang)}
       style={toanMan ? undefined : { height: 'calc(100dvh - var(--app-nav-h, 4rem))', minHeight: 560 }}
-      {...(toanMan ? { role: 'dialog', 'aria-modal': true } : { role: 'region' })} aria-label={ten}
+      {...(toanMan ? { role: 'dialog', 'aria-modal': true } : { role: 'region' })} aria-labelledby="so-do-ten"
     >
       <header className={s.dau}>
-        <TheTen className={s.ten} title={ten} lang={nguCua(ten, lang)}>{ten}</TheTen>
+        <TheTen id="so-do-ten" className={s.ten} title={ten} lang={nguCua(ten, lang)}>{ten}</TheTen>
         {viTri && <span className={s.viTri}>{viTri}</span>}
         <div className={s.tim} role="search">
           <input

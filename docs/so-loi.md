@@ -4351,3 +4351,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** quét content/courses và content/academy theo hướng dẫn nâng cấp chính thức cùng metadata Boot 4.1.2, chạy thử từng kết luận, ghi rõ bản nào còn đúng và cách viết mới, ghim phiên bản trong lệnh cài; cả VI và EN.
 - **Ảnh hưởng:** chỉ nội dung; 13 khoá và môn, thêm lời giải 5 đề FER202. Cần seed lại. Năm video còn nói theo bản cũ, đã ghi danh sách.
 - **Bài học:** lệnh cài trong bài phải ghim bản lớn; mỗi lần thư viện lên bản lớn thì quét kho theo danh sách "removed" của hãng, ưu tiên thứ bị bỏ qua mà không báo lỗi.
+
+## 23/12/2026 — Bài "Coming soon" bật tiếng Anh vẫn hiện đề cương tiếng Việt (KHUNGEN2312)
+- **Triệu chứng:** 1.650 bài chưa soạn: dưới "What this lesson will cover" là các ý tiếng Việt; bảng xem trước bản Anh để trống. Bản soát đoán là bộ rút không nhận tiêu đề tiếng Anh.
+- **Nguyên nhân:** `content/courses/_chung/khung.mjs` in cùng một danh sách ý cho cả hai thứ tiếng; bộ rút đã nhận tiêu đề và cố ý bỏ dòng tiếng Việt. Ngoài ra bộ rút không nhận "Lab 1 summary", "Chapter summary" và lấy dòng bảng chấm của bài lab làm khái niệm.
+- **Cách sửa:** khung đọc bản Anh ở `_chung/khung-en/<khoá>.json`, dịch tay 37 bài đầu; `scripts/dich-khung-en.mts` xuất, nhận và kiểm phần còn lại; `rut.ts` nhận thêm tiêu đề và bỏ dòng điểm.
+- **Ảnh hưởng:** 49 bài hết trống; còn 1.618 bài, trong đó 1.613 bài chờ dịch. 10 bài lab ít mục hơn vì bỏ dòng điểm. Cần seed lại các khoá khung và chạy lại bước đổ bảng xem trước.
+- **Bài học:** ô trống ở bản dịch thì xem chữ trong nguồn trước khi sửa bộ đọc.

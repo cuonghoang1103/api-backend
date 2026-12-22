@@ -1,0 +1,6 @@
+{
+ "bcf-1-2-merkle": "Builds on applied-cryptography 2.5 · The Merkle root in the block header · Proving that a transaction is in a block · SPV",
+ "bcf-2-2-script": "A stack language with no loops · Locking and unlocking coins · Multisig · SegWit (2017) and transaction malleability",
+ "bcf-3-2-nakamoto": "The chain with the most work wins · Reorgs · Why you wait for several confirmations · 51% attacks that have hit small chains (concept)",
+ "bcf-9-2-index": "Why you cannot query the chain directly · Subgraphs · SQL over chain data · Building your own index in PostgreSQL"
+}

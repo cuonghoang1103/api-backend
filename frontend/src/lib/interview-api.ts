@@ -72,6 +72,7 @@ export const interviewApi = {
   // client timeout or the report silently fails to reach the user.
   finish: (id: number): Res<InterviewReport> => api.post(`/interview/sessions/${id}/finish`, {}, { timeout: 180_000 }),
   report: (id: number): Res<ReportResponse> => api.get(`/interview/sessions/${id}/report`),
+  deleteSession: (id: number): Res<{ deleted: boolean }> => api.delete(`/interview/sessions/${id}`),
   history: (): Res<HistoryItem[]> => api.get('/interview/history'),
   // Phase 3 — spaced-repetition drill
   drill: (lang: 'VI' | 'EN' = 'VI'): Res<DrillResponse> => api.get('/interview/drill', { params: { lang } }),

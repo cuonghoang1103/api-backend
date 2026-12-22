@@ -51,7 +51,7 @@ export default function InterviewDrillPage() {
       const res = await interviewApi.gradeCard(card.cardId, { quality, answer: answer.trim() || undefined });
       const d = res.data.data;
       if (d.deterministic) {
-        toast[d.deterministic.score >= 70 ? 'success' : 'info'](`${L('Máy chấm', 'Grader')}: ${d.deterministic.score}/100 (${d.deterministic.grade})${d.deterministic.redFlagsHit.length ? L(' · có lỗi kiến thức', ' · knowledge error') : ''}`);
+        toast.info(`${L('Phủ ý', 'Coverage')}: ${d.deterministic.score}%${d.deterministic.redFlagsHit.length ? L(' · có chỗ có vẻ nói ngược đáp án mẫu', ' · may contradict the model answer') : ''}`);
       }
       setDone((n) => n + 1);
       // advance

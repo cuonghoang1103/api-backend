@@ -6,7 +6,7 @@ import type { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Interview Simulator — Luyện phỏng vấn kỹ thuật',
   description:
-    'Luyện phỏng vấn kỹ thuật (Node.js, Database, System Design, Behavioral…) với ngân hàng câu hỏi có đáp án mẫu và rubric. Tự chấm + máy chấm khách quan, hoàn toàn miễn phí.',
+    'Luyện phỏng vấn kỹ thuật (Node.js, Database, System Design, Behavioral…) với ngân hàng câu hỏi có đáp án mẫu và rubric. Tự chấm, máy chỉ ra ý còn thiếu, hoàn toàn miễn phí.',
   openGraph: {
     title: 'Interview Simulator — Luyện phỏng vấn kỹ thuật',
     description: 'Mock interview với đáp án mẫu, rubric và tự đánh giá. Miễn phí, không cần AI.',

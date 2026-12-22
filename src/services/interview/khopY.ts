@@ -178,10 +178,35 @@ function ghepGan(viTri: Array<Array<[number, number]>>, tran: number, moc = 0): 
 
 export type SynonymMap = Record<string, string[]>;
 
+/**
+ * Đồng nghĩa khai riêng ở câu hỏi (phần lớn do AI sinh) hay khai cả từ LIÊN QUAN: `microtask: ['promise']` làm câu
+ * "Promise phải chờ mạng" được tính ý microtask. Khoá đã có trong bảng chung thì chỉ nhận thêm cách gọi từ hai chữ trở
+ * lên hoặc cùng gốc chữ; khoá nào cũng không nhận cách gọi trùng một khái niệm KHÁC trong bảng.
+ */
+function dongNghiaDung(khoa: string, ds: string[]): string[] {
+  const nhomKhoa = new Set(TRA.get(doc(khoa).chuoi) ?? []);
+  const gon = (s: string) => boDau(s.toLowerCase()).replace(/[^a-z0-9]/g, '');
+  return ds.filter((x) => {
+    const c = doc(x);
+    if (!c.tu.length) return false;
+    const cungGoc = gon(x).includes(gon(khoa)) || (gon(x).length >= 4 && gon(khoa).includes(gon(x)));
+    if (cungGoc) return true;
+    const nhom = TRA.get(c.chuoi);
+    if (nhom && nhomKhoa.size) return nhom.some((i) => nhomKhoa.has(i));
+    return !nhomKhoa.size || c.tu.length > 1;
+  });
+}
+
+/** `parentPort.postMessage` ⇒ `postMessage`; bỏ qua tên quá chung (`Promise.all`, `arr.map`). */
+function tenRieng(khoa: string): string[] {
+  const m = /^[\w$]+(?:\.[\w$]+)*\.([a-z][a-z0-9]*[A-Z]\w+|[a-z]\w{7,})(?:\(.*\))?$/.exec(khoa.trim());
+  return m ? [m[1]] : [];
+}
+
 function cachCuaKhoa(khoa: string, synonyms: SynonymMap): string[] {
   const k = khoa.toLowerCase();
   const rieng = Object.entries(synonyms).find(([t]) => t.toLowerCase() === k)?.[1];
-  return [khoa, ...(Array.isArray(rieng) ? rieng : [])];
+  return [khoa, ...tenRieng(khoa), ...(Array.isArray(rieng) ? dongNghiaDung(khoa, rieng) : [])];
 }
 
 /**
@@ -238,6 +263,46 @@ export function khangDinhSai(vb: VanBan, co: string, synonyms: SynonymMap = {}):
     }
   }
   return null;
+}
+
+const TRUOC = new Set(['trước', 'before']);
+const SAU = new Set(['sau', 'after']);
+/** "trước khi", "trước hết", "sau đó", "sau mỗi", "before that": không phải so hai thứ với nhau. */
+const KHONG_SO = new Set(['hết', 'tiên', 'đó', 'này', 'cùng', 'mỗi', 'một', 'đây', 'that', 'this', 'each', 'every', 'được', 'thì']);
+/** Thứ đem so thứ tự: tên trong mã (setTimeout, process.nextTick, postMessage…) hoặc Promise. Chữ thường thì không chắc. */
+const LA_TEN = /^(?:[a-z]+[A-Z]\w*|Promise|await)$/;
+
+/**
+ * Các cặp "A chạy trước B" nêu rõ trong một đoạn văn, dạng "a<b". Chỉ nhận hai TÊN trong mã đứng hai bên chữ
+ * trước/sau, trong cùng một vế, không có phủ định — thà bỏ sót còn hơn bắt nhầm.
+ */
+function thuTuNeu(doan: string): Set<string> {
+  const ra = new Set<string>();
+  for (const ve of (doan || '').split(/[.;:!?\n](?=\s|$)|,|\b(?:còn|nhưng|while|but|and then|rồi)\b/iu)) {
+    const tu = ve.match(/[\p{L}\p{N}_]+/gu) ?? [];
+    if (tu.some((t) => BAC_BO.has(t.toLowerCase()))) continue;
+    tu.forEach((t, i) => {
+      const w = t.toLowerCase();
+      const truoc = TRUOC.has(w);
+      if ((!truoc && !SAU.has(w)) || KHONG_SO.has((tu[i + 1] ?? '').toLowerCase())) return;
+      const trai = tu.slice(Math.max(0, i - 8), i).filter((x) => LA_TEN.test(x)).at(-1)?.toLowerCase();
+      const phai = tu.slice(i + 1, i + 7).find((x) => LA_TEN.test(x))?.toLowerCase();
+      if (!trai || !phai || trai === phai) return;
+      ra.add(truoc ? `${trai}<${phai}` : `${phai}<${trai}`);
+    });
+  }
+  return ra;
+}
+
+/** Câu trả lời nói NGƯỢC thứ tự đáp án mẫu nêu? Trả các cặp sai, dạng "Promise trước setTimeout" theo đáp án. */
+export function nguocThuTu(traLoi: string, dapAn: string | null | undefined): Array<[string, string]> {
+  if (!dapAn) return [];
+  const dung = thuTuNeu(dapAn);
+  const noi = thuTuNeu(traLoi);
+  return [...dung].filter((c) => {
+    const [a, b] = c.split('<');
+    return !dung.has(`${b}<${a}`) && noi.has(`${b}<${a}`) && !noi.has(c);
+  }).map((c) => c.split('<').map((x) => new RegExp(x, 'i').exec(dapAn)?.[0] ?? x) as [string, string]);
 }
 
 /**

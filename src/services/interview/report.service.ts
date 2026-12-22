@@ -9,6 +9,7 @@
 import { prisma } from '../../config/database.js';
 import type { InterviewHireRecommendation } from '@prisma/client';
 import { letterGrade } from './scoring.js';
+import { daTuCham, kieuDiem } from './kieuDiem.js';
 import * as knowledge from './knowledge/knowledge.service.js';
 
 interface StoredDeterministic {
@@ -87,7 +88,7 @@ export async function generateStaticReport(sessionId: number) {
     const rf = det?.redFlagsHit?.length ?? 0;
     agg.redFlags += rf;
     redFlagTotal += rf;
-    if (ts?.self != null) {
+    if (ts?.self != null && daTuCham(t.selfScore, t.question?.type === 'MCQ')) {
       selfSum += ts.self;
       selfCount++;
     }
@@ -110,21 +111,25 @@ export async function generateStaticReport(sessionId: number) {
   const strengths = byTopic.filter((t) => t.avgScore >= 80).map((t) => t.topic);
   const weaknesses = byTopic.filter((t) => t.avgScore < 70 || t.redFlags > 0).map((t) => t.topic);
 
+  const kieu = kieuDiem(session.turns);
   const weakest = byTopic.slice(0, 3);
   const adviceLines: string[] = [];
   if (weakest.length) {
     const topics = weakest.map((t) => `${t.topic} (${t.avgScore}/100)`).join(', ');
-    adviceLines.push(isEn ? `**Review first:** ${topics}.` : `**Ưu tiên ôn lại:** ${topics}.`);
+    if (kieu === 'PHU_Y') adviceLines.push(isEn
+      ? `**Lowest idea coverage:** ${topics}. Compare with the model answers: if you made the same point in other words, count it as done.`
+      : `**Phủ ý thấp nhất:** ${topics}. Hãy đối chiếu với đáp án mẫu: ý nào bạn đã nói bằng cách khác thì coi như đạt.`);
+    else adviceLines.push(isEn ? `**Review first:** ${topics}.` : `**Ưu tiên ôn lại:** ${topics}.`);
   }
   if (redFlagTotal > 0) {
     adviceLines.push(isEn
-      ? `You have **${redFlagTotal} knowledge error(s) (red flags)** — wrong beliefs, more dangerous than gaps. Read the model answers on those questions carefully.`
-      : `Có **${redFlagTotal} lỗi kiến thức (red flag)** — đây là niềm tin sai, nguy hiểm hơn cả thiếu sót. Đọc kỹ đáp án mẫu ở các câu tương ứng.`);
+      ? `**${redFlagTotal} statement(s) look like they contradict the model answer.** Reread those questions first.`
+      : `Có **${redFlagTotal} chỗ có vẻ nói ngược đáp án mẫu.** Đọc lại đáp án của các câu đó trước.`);
   }
   if (selfAvg != null && Math.abs(selfAvg - overall) >= 15) {
     adviceLines.push(isEn
-      ? `You self-scored **${selfAvg}/100**, the objective grader **${overall}/100** (${selfAvg > overall ? 'higher' : 'lower'}). A large gap is the most notable signal: compare against the model answers to recalibrate how well you actually know the material.`
-      : `Bạn tự chấm **${selfAvg}/100**, máy chấm khách quan **${overall}/100** (${selfAvg > overall ? 'cao hơn' : 'thấp hơn'}). Chênh lệch lớn là tín hiệu đáng chú ý nhất: hãy đối chiếu đáp án mẫu để hiệu chỉnh cảm nhận về mức độ mình nắm bài.`);
+      ? `You self-scored **${selfAvg}/100**, ${kieu === 'PHU_Y' ? 'idea coverage is' : 'the grader gave'} **${overall}/100**. When the two are far apart, reread the model answers to see which one is right.`
+      : `Bạn tự chấm **${selfAvg}/100**, ${kieu === 'PHU_Y' ? 'mức phủ ý là' : 'máy chấm'} **${overall}/100**. Hai số lệch nhiều thì đối chiếu đáp án mẫu để biết bên nào đúng.`);
   }
   if (!adviceLines.length) adviceLines.push(isEn
     ? 'Good coverage across the criteria. Keep practising other variants of the same concept to make sure you understand it rather than memorise it.'
@@ -138,6 +143,7 @@ export async function generateStaticReport(sessionId: number) {
     redFlagTotal,
     answered: answered.length,
     total: session.turns.length,
+    kieuDiem: kieu,
   };
 
   // Phase 6: link each weak topic to the exact knowledge docs covering it, so
@@ -165,7 +171,7 @@ export async function generateStaticReport(sessionId: number) {
       weaknesses,
       actionableAdvice: adviceLines.join('\n\n'),
       suggestedResources: suggestedResources as never,
-      hireRecommendation: hireRecommendation(overall),
+      hireRecommendation: kieu === 'PHU_Y' ? null : hireRecommendation(overall),
     },
     update: {
       overallScore: overall,
@@ -175,7 +181,7 @@ export async function generateStaticReport(sessionId: number) {
       weaknesses,
       actionableAdvice: adviceLines.join('\n\n'),
       suggestedResources: suggestedResources as never,
-      hireRecommendation: hireRecommendation(overall),
+      hireRecommendation: kieu === 'PHU_Y' ? null : hireRecommendation(overall),
     },
   });
 }

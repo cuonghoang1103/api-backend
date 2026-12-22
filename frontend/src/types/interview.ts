@@ -230,6 +230,7 @@ export interface ReportTurn {
   injectionAttempted: boolean;
 }
 export interface ReportResponse {
+  kieuDiem?: 'CHAM' | 'PHU_Y';
   report: InterviewReport;
   turns: ReportTurn[];
   language?: InterviewLanguage;
@@ -244,6 +245,8 @@ export interface HistoryItem {
   createdAt: string;
   overallScore: number | null;
   letterGrade: string | null;
+  /** PHU_Y: máy chỉ đếm ý có nhắc tới, không phải điểm kiến thức. */
+  kieuDiem?: 'CHAM' | 'PHU_Y';
 }
 
 // ── Phase 3: spaced-repetition drill ──

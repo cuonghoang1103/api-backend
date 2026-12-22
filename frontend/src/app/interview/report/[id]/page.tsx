@@ -32,20 +32,23 @@ const HIRE_LABEL: Record<string, { label: string; cls: string }> = {
 };
 
 const gradeColor = (g?: string | null) =>
-  g === 'A' ? '#10b981' : g === 'B' ? '#84cc16' : g === 'C' ? '#f59e0b' : g === 'D' ? '#f97316' : '#ef4444';
+  `var(--tone-${g === 'A' ? 'emerald' : g === 'B' ? 'lime' : g === 'C' ? 'amber' : g === 'D' ? 'orange' : 'red'})`; // tông chữ theo nền (WEB-46)
 
 // Colour a turn by the SCORE actually shown (AI final or deterministic), not the
 // deterministic letter grade — an AI-graded 85 was rendering red before.
 const scoreColor = (s?: number | null) =>
-  s == null ? 'var(--text-secondary)' : s >= 85 ? '#10b981' : s >= 70 ? '#84cc16' : s >= 55 ? '#f59e0b' : s >= 40 ? '#f97316' : '#ef4444';
+  s == null ? 'var(--text-secondary)' : `var(--tone-${s >= 85 ? 'emerald' : s >= 70 ? 'lime' : s >= 55 ? 'amber' : s >= 40 ? 'orange' : 'red'})`;
 
 // Compose the final report into a spoken script: overall verdict + strengths +
 // weaknesses + advice. markdown/list text is read as plain sentences.
-function buildReportSpeech(r: InterviewReport, lang: 'VI' | 'EN'): string {
+function buildReportSpeech(r: InterviewReport, lang: 'VI' | 'EN', phuY: boolean): string {
   const vi = lang === 'VI';
-  const hire = r.hireRecommendation ? HIRE_LABEL[r.hireRecommendation]?.label ?? '' : '';
+  const hire = !phuY && r.hireRecommendation ? HIRE_LABEL[r.hireRecommendation]?.label ?? '' : '';
   const parts: string[] = [];
-  parts.push(
+  if (phuY) parts.push(vi
+    ? `Kết quả buổi phỏng vấn: phủ được ${r.overallScore ?? 0} phần trăm ý trong đáp án mẫu. Đây không phải điểm kiến thức.`
+    : `Interview result: you covered ${r.overallScore ?? 0} percent of the ideas in the model answers. This is not a knowledge score.`);
+  else parts.push(
     vi
       ? `Kết quả buổi phỏng vấn: điểm tổng ${r.overallScore ?? 0} trên 100, xếp loại ${r.letterGrade ?? 'chưa có'}.${hire ? ` Đề xuất tuyển dụng: ${hire}.` : ''}`
       : `Interview result: overall score ${r.overallScore ?? 0} out of 100, grade ${r.letterGrade ?? 'n/a'}.${hire ? ` Recommendation: ${hire}.` : ''}`,
@@ -56,23 +59,27 @@ function buildReportSpeech(r: InterviewReport, lang: 'VI' | 'EN'): string {
   return parts.join(' ');
 }
 
+/** Câu tự luận chỉ được máy dò thuật ngữ (AI không chấm): con số là mức phủ ý, không phải điểm. */
+const laPhuY = (tn: ReportTurn) => !tn.mcq && tn.turnScore?.final == null;
+
 /** Compose the full report as Markdown for the PDF export. */
-function buildReportMarkdown(r: InterviewReport, turns: ReportTurn[], lang: 'VI' | 'EN'): string {
+function buildReportMarkdown(r: InterviewReport, turns: ReportTurn[], lang: 'VI' | 'EN', phuY: boolean): string {
   const vi = lang === 'VI';
-  const hire = r.hireRecommendation ? HIRE_LABEL[r.hireRecommendation]?.label ?? r.hireRecommendation : '';
+  const hire = !phuY && r.hireRecommendation ? HIRE_LABEL[r.hireRecommendation]?.label ?? r.hireRecommendation : '';
   const bd = r.scoreBreakdown;
   const L = (v: string, e: string) => (vi ? v : e);
   const md: string[] = [];
   md.push(`# ${L('Báo cáo phỏng vấn', 'Interview Report')}`);
-  md.push(`${L('Điểm tổng', 'Overall score')}: **${r.overallScore ?? 0}/100** · ${L('Xếp loại', 'Grade')}: **${r.letterGrade ?? '—'}**${hire ? ` · ${L('Đề xuất', 'Recommendation')}: **${hire}**` : ''}`);
-  md.push(`${L('Đã trả lời', 'Answered')}: ${bd?.answered ?? 0}/${bd?.total ?? 0} · ${L('Lỗi kiến thức', 'Knowledge errors')}: ${bd?.redFlagTotal ?? 0}`);
+  if (phuY) md.push(`${L('Phủ ý', 'Coverage')}: **${r.overallScore ?? 0}%**\n\n${L('Máy chỉ đếm ý có nhắc tới, đây không phải điểm kiến thức.', 'This only counts ideas you mentioned; it is not a knowledge score.')}`);
+  else md.push(`${L('Điểm tổng', 'Overall score')}: **${r.overallScore ?? 0}/100** · ${L('Xếp loại', 'Grade')}: **${r.letterGrade ?? '—'}**${hire ? ` · ${L('Đề xuất', 'Recommendation')}: **${hire}**` : ''}`);
+  md.push(`${L('Đã trả lời', 'Answered')}: ${bd?.answered ?? 0}/${bd?.total ?? 0}${bd?.redFlagTotal ? ` · ${L('Chỗ có vẻ nói ngược đáp án mẫu', 'Possible contradictions')}: ${bd.redFlagTotal}` : ''}`);
   if (r.strengths?.length) { md.push(`## ${L('Điểm mạnh', 'Strengths')}`); r.strengths.forEach((s) => md.push(`- ${s}`)); }
   if (r.weaknesses?.length) { md.push(`## ${L('Cần cải thiện', 'Areas to improve')}`); r.weaknesses.forEach((s) => md.push(`- ${s}`)); }
   if (r.actionableAdvice) { md.push(`## ${L('Lời khuyên', 'Advice')}`); md.push(r.actionableAdvice.replace(/\*\*/g, '')); }
   md.push(`## ${L('Chi tiết từng câu', 'Per-question detail')}`);
   turns.forEach((tn) => {
     const sc = tn.turnScore?.final ?? tn.turnScore?.deterministic ?? tn.deterministicScore?.score ?? null;
-    md.push(`### #${tn.order + 1} ${tn.topic ? `(${tn.topic})` : ''} — ${sc ?? '—'}/100`);
+    md.push(`### #${tn.order + 1} ${tn.topic ? `(${tn.topic})` : ''} — ${sc == null ? '—' : laPhuY(tn) ? `${L('phủ ý', 'coverage')} ${sc}%` : `${sc}/100`}`);
     md.push(`**${L('Câu hỏi', 'Question')}:** ${tn.questionText}`);
     md.push(`**${L('Câu trả lời của bạn', 'Your answer')}:** ${tn.userAnswer || L('(bỏ trống)', '(blank)')}`);
     if (tn.referenceAnswer) md.push(`**${L('Đáp án mẫu', 'Model answer')}:** ${tn.referenceAnswer}`);
@@ -94,7 +101,7 @@ export default function InterviewReportPage() {
     if (!data) return;
     setPdfBusy(true);
     try {
-      const md = buildReportMarkdown(data.report, data.turns, displayLang === 'EN' ? 'EN' : 'VI');
+      const md = buildReportMarkdown(data.report, data.turns, displayLang === 'EN' ? 'EN' : 'VI', data.kieuDiem === 'PHU_Y');
       await downloadPdf(md, `interview-report-${sessionId}.pdf`);
     } catch {
       toast.error(displayLang === 'EN' ? 'PDF export failed' : 'Xuất PDF thất bại');
@@ -116,7 +123,7 @@ export default function InterviewReportPage() {
     if (!data || !ttsSupported || spokenRef.current) return;
     spokenRef.current = true;
     const lang: 'VI' | 'EN' = data.language === 'EN' ? 'EN' : 'VI';
-    speak(buildReportSpeech(data.report, lang), lang);
+    speak(buildReportSpeech(data.report, lang, data.kieuDiem === 'PHU_Y'), lang);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, ttsSupported]);
   // Stop reading if the user leaves the report.
@@ -128,7 +135,8 @@ export default function InterviewReportPage() {
   const { report, turns } = data;
   const bd = report.scoreBreakdown;
   const radarData = (bd?.byTopic ?? []).map((t) => ({ topic: t.topic, score: t.avgScore }));
-  const hire = report.hireRecommendation ? HIRE_LABEL[report.hireRecommendation] : null;
+  const phuY = data.kieuDiem === 'PHU_Y';
+  const hire = !phuY && report.hireRecommendation ? HIRE_LABEL[report.hireRecommendation] : null;
 
   return (
     <div className="relative min-h-screen bg-[var(--bg-primary)] text-text-primary pt-16 overflow-hidden">
@@ -137,14 +145,19 @@ export default function InterviewReportPage() {
         {/* Verdict header */}
         <div className="flex flex-col md:flex-row md:items-center gap-6 mb-8">
           <div className="flex items-center gap-5">
-            <div className="w-24 h-24 rounded-2xl flex flex-col items-center justify-center border-2" style={{ borderColor: gradeColor(report.letterGrade) }}>
-              <span className="text-4xl font-bold" style={{ color: gradeColor(report.letterGrade) }}>{report.letterGrade ?? '—'}</span>
-              <span className="text-xs font-mono text-text-secondary">{report.overallScore ?? 0}/100</span>
+            <div className="w-24 h-24 rounded-2xl flex flex-col items-center justify-center border-2" style={{ borderColor: phuY ? 'var(--border-light-hover)' : gradeColor(report.letterGrade) }}>
+              {phuY ? (<>
+                <span className="text-3xl font-bold text-text-primary">{report.overallScore ?? 0}%</span>
+                <span className="text-xs text-text-secondary">{t('phuY')}</span>
+              </>) : (<>
+                <span className="text-4xl font-bold" style={{ color: gradeColor(report.letterGrade) }}>{report.letterGrade ?? '—'}</span>
+                <span className="text-xs font-mono text-text-secondary">{report.overallScore ?? 0}/100</span>
+              </>)}
             </div>
             <div>
               <p className="text-xs font-mono uppercase tracking-[0.2em] text-text-secondary mb-1">{t('interviewResult')}</p>
               {hire && <p className={`text-2xl font-bold ${hire.cls}`}>{hire.label}</p>}
-              <p className="text-sm text-text-secondary mt-1">{t('answeredSummary', { a: bd?.answered ?? 0, total: bd?.total ?? 0, rf: bd?.redFlagTotal ?? 0 })}</p>
+              <p className="text-sm text-text-secondary mt-1">{t('answeredSummary', { a: bd?.answered ?? 0, total: bd?.total ?? 0 })}{bd?.redFlagTotal ? ` · ${t('nghiSai', { rf: bd.redFlagTotal })}` : ''}</p>
             </div>
           </div>
           <div className="md:ml-auto flex gap-2 items-center">
@@ -162,7 +175,7 @@ export default function InterviewReportPage() {
             </div>
             {ttsSupported && (
               <button
-                onClick={speaking ? stopSpeak : () => { const lang: 'VI' | 'EN' = data.language === 'EN' ? 'EN' : 'VI'; speak(buildReportSpeech(report, lang), lang); }}
+                onClick={speaking ? stopSpeak : () => { const lang: 'VI' | 'EN' = data.language === 'EN' ? 'EN' : 'VI'; speak(buildReportSpeech(report, lang, phuY), lang); }}
                 title={speaking ? t('stopReading') : t('hearEvalTitle')}
                 className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-semibold border transition-colors ${speaking ? 'border-amber-500/50 bg-amber-500/10 text-tone-amber' : 'border-[var(--border-light)] text-text-secondary hover:text-text-primary hover:border-slate-500'}`}
               >
@@ -181,6 +194,8 @@ export default function InterviewReportPage() {
             </Link>
           </div>
         </div>
+
+        {phuY && <p className="mb-6 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 text-sm text-text-primary leading-relaxed" role="note">{t('phuYGiaiThich')}</p>}
 
         <div className="grid md:grid-cols-2 gap-6 mb-8">
           {/* Radar by topic */}
@@ -201,12 +216,12 @@ export default function InterviewReportPage() {
           <div className="rounded-2xl border border-[var(--border-light)] p-4">
             <div className="text-sm font-semibold text-text-primary mb-3">{t('selfVsObjective')}</div>
             <div className="flex items-end gap-6 mb-4">
-              <Metric label={t('youSelfScored')} value={bd?.self ?? null} suffix="/100" />
-              <Metric label={t('objectiveScore')} value={bd?.deterministic ?? 0} suffix="/100" />
+              <Metric label={t('youSelfScored')} value={bd?.self ?? null} suffix="/100" trong={t('chuaTuCham')} />
+              <Metric label={phuY ? t('phuY') : t('objectiveScore')} value={bd?.deterministic ?? 0} suffix={phuY ? '%' : '/100'} />
               {bd?.divergence != null && (
                 <div>
                   <div className="text-xs text-text-secondary">{t('divergence')}</div>
-                  <div className={`text-2xl font-bold ${Math.abs(bd.divergence) >= 15 ? 'text-amber-500' : 'text-text-primary'}`}>{bd.divergence > 0 ? '+' : ''}{bd.divergence}</div>
+                  <div className={`text-2xl font-bold ${Math.abs(bd.divergence) >= 15 ? 'text-tone-amber' : 'text-text-primary'}`}>{bd.divergence > 0 ? '+' : ''}{bd.divergence}</div>
                 </div>
               )}
             </div>
@@ -273,11 +288,11 @@ export default function InterviewReportPage() {
   );
 }
 
-function Metric({ label, value, suffix = '' }: { label: string; value: number | null; suffix?: string }) {
+function Metric({ label, value, suffix = '', trong = '—' }: { label: string; value: number | null; suffix?: string; trong?: string }) {
   return (
     <div>
       <div className="text-xs text-text-secondary">{label}</div>
-      <div className="text-2xl font-bold text-text-primary">{value ?? '—'}{value != null ? <span className="text-sm font-normal text-text-secondary">{suffix}</span> : null}</div>
+      <div className={value == null ? 'text-sm leading-8 text-text-secondary' : 'text-2xl font-bold text-text-primary'}>{value ?? trong}{value != null ? <span className="text-sm font-normal text-text-secondary">{suffix}</span> : null}</div>
     </div>
   );
 }
@@ -325,7 +340,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
         <span className="flex-1 text-sm text-text-primary line-clamp-1">{turn.questionText}</span>
         {turn.injectionAttempted && <AlertTriangle className="w-4 h-4 text-amber-500 shrink-0" />}
         {turn.topic && <span className="text-xs text-text-secondary hidden sm:inline">{turn.topic}</span>}
-        <span className="text-sm font-mono font-semibold shrink-0" style={{ color: scoreColor(score) }}>{score ?? '—'}</span>
+        <span className="text-sm font-mono font-semibold shrink-0" style={{ color: laPhuY(turn) ? 'var(--text-primary)' : scoreColor(score) }}>{score == null ? '—' : laPhuY(turn) ? `${t('phuY')} ${score}%` : score}</span>
         <ChevronDown className={`w-4 h-4 text-text-secondary transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       {open && (
@@ -337,7 +352,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
             </p>
           )}
           {!turn.mcq && det && (det.reliable === false ? (
-            <p className="text-xs text-text-muted leading-relaxed">{t('objSkipped')}</p>
+            <p className="text-xs text-text-secondary leading-relaxed">{t('objSkipped')}</p>
           ) : (
             <div className="text-xs">
               <span className="text-text-secondary">{t('coverageShort')}</span>
@@ -358,7 +373,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
                       <span className="text-text-primary">{turn.rubric?.find((r) => r.id === c.id)?.criterion ?? c.id}</span>
                       <span className="font-mono text-xs shrink-0" style={{ color: scoreColor(c.score * 25) }}>{c.score}/4</span>
                     </div>
-                    <p className={`text-xs mt-0.5 ${c.evidence ? 'text-tone-emerald' : 'text-text-muted'}`}>{c.evidence ? `“${c.evidence}”` : t('noEvidence')}</p>
+                    <p className={`text-xs mt-0.5 ${c.evidence ? 'text-tone-emerald' : 'text-text-secondary'}`}>{c.evidence ? `“${c.evidence}”` : t('noEvidence')}</p>
                     {c.whatWasMissing && <p className="text-xs text-text-secondary mt-0.5">{t('missingLabel', { x: c.whatWasMissing })}</p>}
                   </div>
                 ))}
@@ -368,7 +383,7 @@ function TurnRow({ turn, sessionId, lang }: { turn: ReportTurn; sessionId: numbe
           )}
           {turn.referenceAnswer && <Block label={t('modelAnswerShort')} text={turn.referenceAnswer} md />}
           <div className="flex justify-end">
-            <button onClick={flag} disabled={flagged} className="inline-flex items-center gap-1.5 text-xs text-text-muted hover:text-tone-amber disabled:text-tone-emerald">
+            <button onClick={flag} disabled={flagged} className="inline-flex items-center gap-1.5 text-xs text-text-secondary hover:text-tone-amber disabled:text-tone-emerald">
               <Flag className="w-3.5 h-3.5" /> {flagged ? t('flagged') : t('flagWrong')}
             </button>
           </div>

@@ -19,6 +19,7 @@ import { planQuestionsMulti, LEVEL_LADDER } from './questionBank.service.js';
 import { requireTrack } from './taxonomy.service.js';
 import { deterministicScore, selfAssessmentScore, withLanguagePairs, type RubricCriterion } from './scoring.js';
 import { generateStaticReport } from './report.service.js';
+import { daTuCham, kieuDiem } from './kieuDiem.js';
 import { createReviewCardsForSession } from './drill.service.js';
 import { isAiAvailable, checkTokenQuota } from './llm/index.js';
 import { evaluateAnswerWithAI, type AiEvaluationResult } from './aiEvaluator.js';
@@ -376,6 +377,7 @@ export async function submitAnswer(
       shouldMention: shouldKw,
       redFlags: q?.redFlags ?? pcfg?.redFlags ?? [],
       synonyms: withLanguagePairs(q?.synonyms, [q?.mustMention, q?.mustMentionEn], [q?.shouldMention, q?.shouldMentionEn]),
+      reference,
     },
     { redFlagPenalty: redFlagPenalty() },
   );
@@ -481,12 +483,12 @@ export async function selfAssess(
   await prisma.interviewTurn.update({
     where: { id: turn.id },
     data: {
-      selfScore: { ratings, score: self.score, grade: self.grade } as never,
+      ...(self ? { selfScore: { ratings, score: self.score, grade: self.grade } as never } : {}),
       turnScore: {
         deterministic: det,
-        self: self.score,
-        divergence: det != null ? self.score - det : null,
-        grade: self.grade,
+        self: self?.score ?? null,
+        divergence: self && det != null ? self.score - det : null,
+        grade: self?.grade ?? null,
       } as never,
     },
   });
@@ -539,7 +541,8 @@ export async function finishSession(userId: number, sessionId: number) {
           strengths: ai.strengths.length ? ai.strengths : report.strengths,
           weaknesses: ai.weaknesses.length ? ai.weaknesses : report.weaknesses,
           actionableAdvice: ai.actionableAdvice || report.actionableAdvice,
-          hireRecommendation: ai.hireRecommendation ?? report.hireRecommendation,
+          // Còn câu tự luận chưa được AI chấm ⇒ không đề xuất tuyển dựa trên mức phủ ý.
+          hireRecommendation: kieuDiem(turns) === 'PHU_Y' ? null : ai.hireRecommendation ?? report.hireRecommendation,
         },
       });
     }
@@ -564,8 +567,13 @@ export async function getReport(userId: number, sessionId: number) {
     orderBy: { order: 'asc' },
     include: { question: { include: { topic: { select: { name: true } } } } },
   });
+  // Báo cáo cũ ghi "tự chấm 0/100" cho người chưa chấm gì (gửi ratings rỗng). Tính lại từ các câu, không sửa CSDL.
+  const bd = report.scoreBreakdown as { self?: number | null; divergence?: number | null } | null;
+  const coTuCham = turns.some((t) => daTuCham(t.selfScore, t.question?.type === 'MCQ'));
+  const goc = coTuCham || !bd ? report : { ...report, scoreBreakdown: { ...bd, self: null, divergence: null } };
   return {
-    report,
+    report: goc,
+    kieuDiem: kieuDiem(turns),
     language: session.language, // so the report page can read it aloud in the right voice
     turns: turns.map((t) => {
       // The keyword pass is trustworthy only when its keys match the answer's
@@ -598,12 +606,19 @@ export async function getReport(userId: number, sessionId: number) {
   };
 }
 
+/** Xoá một phiên của chính mình: câu trả lời và báo cáo xoá theo (cascade); thẻ ôn đã tạo thì giữ. */
+export async function deleteSession(userId: number, sessionId: number) {
+  await loadOwnedSession(userId, sessionId);
+  await prisma.interviewSession.deleteMany({ where: { id: sessionId, userId } });
+  return { deleted: true };
+}
+
 export async function listHistory(userId: number) {
   const sessions = await prisma.interviewSession.findMany({
     where: { userId },
     orderBy: { createdAt: 'desc' },
     take: 50,
-    include: { track: { select: { name: true } }, report: { select: { overallScore: true, letterGrade: true } } },
+    include: { track: { select: { name: true } }, report: { select: { overallScore: true, letterGrade: true } }, turns: { select: { userAnswer: true, turnScore: true, question: { select: { type: true } } } } },
   });
   return sessions.map((s) => ({
     id: s.id,
@@ -614,6 +629,7 @@ export async function listHistory(userId: number) {
     createdAt: s.createdAt,
     overallScore: s.report?.overallScore ?? null,
     letterGrade: s.report?.letterGrade ?? null,
+    kieuDiem: kieuDiem(s.turns),
   }));
 }
 

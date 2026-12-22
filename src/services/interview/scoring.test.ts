@@ -2,8 +2,10 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { describe, it } from 'node:test';
-import { deterministicScore, KEYWORD_LIST_CAP, withLanguagePairs } from './scoring.js';
-import { neuY, tachTu } from './khopY.js';
+import { deterministicScore, KEYWORD_LIST_CAP, NGUOC_DAP_AN_CAP, selfAssessmentScore, withLanguagePairs } from './scoring.js';
+import { neuY, nguocThuTu, tachTu } from './khopY.js';
+import { daTuCham, kieuDiem } from './kieuDiem.js';
+import { DO_MOI, DO_SAU, TAI_LAP, type CauDo } from './__data__/bo-thu-cham-luot4.js';
 import { BO_KIEM_CHEO, BO_THU, TU_DUNG, type CauThu } from './__data__/bo-thu-cham.js';
 
 type Khoa = { body?: string; mustMention: string[]; shouldMention?: string[]; redFlags?: string[]; synonyms?: Record<string, string[]> };
@@ -82,4 +84,49 @@ it('khoá Việt/Anh theo cặp là cách gọi của nhau; lệch số lượng
   const s = withLanguagePairs({}, [['tự khôi phục'], ['self-healing']], [['a', 'b'], ['x']]);
   assert.ok(neuY(tachTu('the pod is self healing'), 'tự khôi phục', s));
   assert.equal(s.a, undefined);
+});
+
+describe('lượt bốn: ba câu của phiên 52 và bộ đo mới', () => {
+  const diem = (q: CauDo, a: string) => deterministicScore(a, { ...q, synonyms: q.synonyms ?? {}, reference: q.dapAn });
+  it('câu đúng của phiên 52 đủ điểm, câu cố ý sai thấp hơn hẳn', () => {
+    for (const q of TAI_LAP) {
+      for (const a of q.dung) assert.ok(diem(q, a).score >= 60, `${q.ten}: ${diem(q, a).score} thiếu ${diem(q, a).mustMiss}`);
+      for (const a of q.sai) assert.ok(diem(q, a).score <= NGUOC_DAP_AN_CAP, `${q.ten}: ${diem(q, a).score}`);
+    }
+  });
+  it('không tính ý microtask cho câu chỉ nhắc Promise, dù câu hỏi khai đồng nghĩa lỏng', () => {
+    assert.deepEqual(diem(TAI_LAP[2], 'Promise phải chờ mạng trả về.').mustHit, []);
+  });
+  it('mọi câu sai của hai bộ đo không quá 30 điểm; bộ DO_MOI giữ ít nhất 22/24 câu đúng từ 60', () => {
+    for (const q of [...DO_MOI, ...DO_SAU]) for (const a of q.sai) assert.ok(diem(q, a).score <= 30, `${q.ten}: ${diem(q, a).score}`);
+    const dung = DO_MOI.flatMap((q) => q.dung.map((a) => diem(q, a).score));
+    assert.ok(dung.filter((d) => d >= 60).length >= 22, String(dung));
+  });
+  it('nói ngược thứ tự: chỉ bắt khi chắc', () => {
+    const da = 'Callback của Promise chạy trước setTimeout.';
+    assert.equal(nguocThuTu('setTimeout chạy trước Promise', da).length, 1);
+    assert.equal(nguocThuTu('Promise runs after setTimeout', da).length, 1);
+    for (const a of ['Promise chạy trước setTimeout', 'setTimeout chạy sau Promise', 'setTimeout không chạy trước Promise', 'Nhiều người nghĩ sai là setTimeout chạy trước Promise', 'Trước hết gọi setTimeout, sau đó tới Promise', 'setTimeout hẹn giờ. Trước Promise thì có nextTick'])
+      assert.deepEqual(nguocThuTu(a, da), [], a);
+    assert.deepEqual(nguocThuTu('setTimeout chạy trước Promise', null), []);
+  });
+});
+
+describe('báo cáo nói đúng những gì máy biết', () => {
+  it('chưa tự chấm thì không có điểm, chấm một phần thì tính phần đã chấm', () => {
+    const r = [{ id: 'a', criterion: 'A', weight: 50 }, { id: 'b', criterion: 'B', weight: 50 }];
+    assert.equal(selfAssessmentScore({}, r), null);
+    assert.equal(selfAssessmentScore({ a: 4 }, r)?.score, 100);
+    assert.equal(selfAssessmentScore({ a: 0, b: 0 }, r)?.score, 0);
+    assert.equal(daTuCham({ ratings: {}, score: 0 }, false), false);
+    assert.equal(daTuCham({ ratings: { a: 0 }, score: 0 }, false), true);
+    assert.equal(daTuCham({ score: 100 }, true), false);
+  });
+  it('có câu tự luận không qua AI ⇒ chỉ là mức phủ ý', () => {
+    const t = (type: string, final: number | null, userAnswer: string | null = 'x') => ({ userAnswer, turnScore: final == null ? null : { final }, question: { type } });
+    assert.equal(kieuDiem([t('CONCEPTUAL', null)]), 'PHU_Y');
+    assert.equal(kieuDiem([t('CONCEPTUAL', 80), t('MCQ', null)]), 'CHAM');
+    assert.equal(kieuDiem([t('CONCEPTUAL', 80), t('CONCEPTUAL', null)]), 'PHU_Y');
+    assert.equal(kieuDiem([t('CONCEPTUAL', 80), t('CONCEPTUAL', null, null)]), 'CHAM');
+  });
 });

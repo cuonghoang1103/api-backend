@@ -219,7 +219,7 @@ export default function InterviewRoomPage() {
     stopSpeak(); // stop any in-progress grade read-out before moving on
     const isLast = order + 1 >= total;
     // AI-graded turns have no self-assessment step; only STATIC turns self-score.
-    if (!isMcq && revealed && !revealed.aiEvaluation) {
+    if (!isMcq && revealed && !revealed.aiEvaluation && Object.keys(ratings).length) { // bỏ qua phần tự chấm thì không gửi 0 điểm
       setAdvancing(true);
       try {
         await interviewApi.selfAssess(sessionId, order, ratings);
@@ -431,7 +431,7 @@ export default function InterviewRoomPage() {
 
       {/* Focused-mode blur overlay */}
       {blurred && (
-        <div className="fixed inset-0 z-[120] bg-black/70 backdrop-blur-sm flex items-center justify-center">
+        <div className="dark-surface fixed inset-0 z-[120] bg-black/70 backdrop-blur-sm flex items-center justify-center">
           <div className="text-center text-text-primary">
             <ShieldCheck className="w-10 h-10 mx-auto mb-3 opacity-80" />
             <p className="text-lg font-semibold">{t('focusedTitle')}</p>
@@ -535,7 +535,7 @@ function CodeAnswer({ value, onChange, disabled, lang }: { value: string; onChan
   return (
     <div className="rounded-xl border border-[var(--border-light)] overflow-hidden bg-[#0d1117]">
       <div className="flex items-center justify-between px-3 py-1.5 border-b border-[var(--border-light)] bg-[var(--bg-surface-hover)]">
-        <span className="text-xs font-mono text-text-muted">&lt;/&gt; {t('codeEditor')}</span>
+        <span className="text-xs font-mono text-text-secondary">&lt;/&gt; {t('codeEditor')}</span>
         <select value={codeLang} onChange={(e) => setCodeLang(e.target.value)} disabled={disabled} className="bg-[#0d1117] text-xs text-slate-300 focus:outline-none border border-[var(--border-light)] rounded px-1.5 py-0.5">
           {CODE_LANGS.map((l) => <option key={l} value={l}>{l}</option>)}
         </select>

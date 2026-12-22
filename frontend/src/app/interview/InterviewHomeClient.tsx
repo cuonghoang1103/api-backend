@@ -11,6 +11,7 @@
  * the interview CONTENT language (`language` state) sent to the API — though
  * picking a content language for the first time nudges the UI to match.
  */
+import { useTieuDeTab } from '@/hooks/useTieuDeTab';
 import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
@@ -38,7 +39,14 @@ function Rich({ s }: { s: string }) {
 /** Escape dynamic values before interpolating them into Rich strings. */
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+/** Tên loại công ty trong CSDL là tiếng Việt (seed.interview.ts); loại admin tạo thêm thì hiện nguyên tên. */
+const CONG_TY_EN: Record<string, string> = {
+  'vn-product': 'Vietnamese product company', startup: 'Early-stage startup', fintech: 'Fintech / Banking', ecommerce: 'Large-scale e-commerce',
+  enterprise: 'Enterprise / Corporate', 'ai-company': 'AI / Data company', consulting: 'Consulting / SI',
+};
+
 export default function InterviewSetupPage() {
+  useTieuDeTab('Luyện phỏng vấn kỹ thuật', 'Interview Simulator');
   const router = useRouter();
   const [tax, setTax] = useState<TaxonomyResponse | null>(null);
   const [loading, setLoading] = useState(true);
@@ -69,6 +77,7 @@ export default function InterviewSetupPage() {
   // Ngôn ngữ CÂU HỎI đi theo giao diện cho tới khi người dùng tự chọn.
   const [daChonNnHoi, setDaChonNnHoi] = useState(false);
   useEffect(() => { if (!daChonNnHoi) setLanguage(uiLang); }, [uiLang, daChonNnHoi]);
+  const tenCongTy = (c: CompanyProfile) => (uiLang === 'EN' ? CONG_TY_EN[c.slug] ?? c.name : c.name);
   const t = makeT(uiLang);
   /** Catalog display name honouring the UI language (nameVi ⇄ name). */
   const dn = (x: { name: string; nameVi?: string | null }) => (uiLang === 'VI' ? (x.nameVi || x.name) : x.name);
@@ -244,7 +253,7 @@ export default function InterviewSetupPage() {
 
             {/* Track */}
             <Section step={nextStep()} title={t('stepTrack')}>
-              {projectReady && <p className="text-xs text-amber-300/80 mb-2">{t('projectModeLabelOnly')}</p>}
+              {projectReady && <p className="text-xs text-tone-amber mb-2">{t('projectModeLabelOnly')}</p>}
               <div className="grid sm:grid-cols-2 gap-2">
                 {domain?.tracks.map((tr) => {
                   const qc = tr.questionCount ?? 0;
@@ -263,7 +272,7 @@ export default function InterviewSetupPage() {
                       </div>
                       <div className="text-xs mt-0.5 flex items-center gap-2 pl-6">
                         <span className="text-text-secondary">{t('topicsCount', { n: tr.topics.length })}</span>
-                        {qc > 0 ? <span className="text-tone-emerald">{t('qCount', { n: qc })}</span> : <span className="text-amber-400/90">{t('qNone')}</span>}
+                        {qc > 0 ? <span className="text-tone-emerald">{t('qCount', { n: qc })}</span> : <span className="text-tone-amber">{t('qNone')}</span>}
                       </div>
                     </button>
                   );
@@ -272,11 +281,11 @@ export default function InterviewSetupPage() {
               </div>
               {tracks.length > 0 && (
                 <p className="text-xs text-text-secondary mt-2">
-                  <Rich s={t('tracksSelected', { n: `<b class="text-amber-300">${tracks.length}</b>`, names: esc(tracks.map((tr) => dn(tr)).join(', ')), q: `<b class="text-emerald-400">${totalQ}</b>` })} />
+                  <Rich s={t('tracksSelected', { n: `<b class="text-tone-amber">${tracks.length}</b>`, names: esc(tracks.map((tr) => dn(tr)).join(', ')), q: `<b class="text-tone-emerald">${totalQ}</b>` })} />
                 </p>
               )}
               {tracks.length > 0 && totalQ === 0 && (
-                <p className="text-xs text-amber-300/90 mt-1"><Rich s={t('tracksNoQuestions')} /></p>
+                <p className="text-xs text-tone-amber mt-1"><Rich s={t('tracksNoQuestions')} /></p>
               )}
             </Section>
 
@@ -284,7 +293,7 @@ export default function InterviewSetupPage() {
             {tracks.length > 0 && availableTopics.length > 0 && (
               <Section step={nextStep()} title={t('stepTopics')}>
                 {projectReady
-                  ? <p className="text-xs text-amber-300/80 mb-2">{t('projectModeIgnored')}</p>
+                  ? <p className="text-xs text-tone-amber mb-2">{t('projectModeIgnored')}</p>
                   : <p className="text-xs text-text-secondary mb-2"><Rich s={t('topicsHint')} /></p>}
                 <div className="grid sm:grid-cols-2 gap-1.5">
                   {availableTopics.map((tp) => {
@@ -301,14 +310,14 @@ export default function InterviewSetupPage() {
                         <span className={`inline-flex w-3.5 h-3.5 mr-2 rounded border items-center justify-center text-[9px] align-middle ${on ? 'bg-amber-500 border-amber-500 text-slate-950' : 'border-[var(--text-muted)] bg-[var(--bg-card)]'}`}>{on ? '✓' : ''}</span>
                         <span className="text-text-primary">{dn(tp)}</span>
                         <span className="text-text-secondary"> · {dn(tp.track)}</span>
-                        <span className={qc > 0 ? 'text-tone-emerald' : 'text-amber-400/80'}> {t('qShort', { n: qc })}</span>
+                        <span className={qc > 0 ? 'text-tone-emerald' : 'text-tone-amber'}> {t('qShort', { n: qc })}</span>
                       </button>
                     );
                   })}
                 </div>
                 {topicIds.length > 0 && (
                   <p className="text-xs text-text-secondary mt-2">
-                    <Rich s={t('topicsSelected', { n: `<b class="text-amber-300">${topicIds.length}</b>`, q: `<b class="text-emerald-400">${effectiveQ}</b>` })} />
+                    <Rich s={t('topicsSelected', { n: `<b class="text-tone-amber">${topicIds.length}</b>`, q: `<b class="text-tone-emerald">${effectiveQ}</b>` })} />
                   </p>
                 )}
               </Section>
@@ -325,11 +334,11 @@ export default function InterviewSetupPage() {
 
             {/* Company style (optional) */}
             <Section step={nextStep()} title={t('stepCompany')}>
-              {projectReady && <p className="text-xs text-amber-300/80 mb-2">{t('projectModeIgnored')}</p>}
+              {projectReady && <p className="text-xs text-tone-amber mb-2">{t('projectModeIgnored')}</p>}
               <div className="flex flex-wrap gap-2">
                 <Chip active={company === null} onClick={() => setCompany(null)}>{t('companyDefault')}</Chip>
                 {tax.companyProfiles.map((c) => (
-                  <Chip key={c.id} active={company?.id === c.id} onClick={() => setCompany(c)}>{c.name}</Chip>
+                  <Chip key={c.id} active={company?.id === c.id} onClick={() => setCompany(c)}>{tenCongTy(c)}</Chip>
                 ))}
               </div>
               {company && <p className="text-xs text-text-secondary mt-2 italic">{company.styleDescriptor}</p>}
@@ -405,7 +414,7 @@ export default function InterviewSetupPage() {
             {/* AI unavailable (kill-switch / maintenance / breaker open) → make it
                 clear the interview still works fully in self-assessment mode. */}
             {!tax.aiAvailable && (
-              <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-sm text-amber-200/90">
+              <div className="rounded-xl border border-amber-500/25 bg-amber-500/[0.06] px-4 py-3 text-sm text-tone-amber">
                 <Rich s={t('aiDown')} />
               </div>
             )}
@@ -414,7 +423,7 @@ export default function InterviewSetupPage() {
             {fromCv && (
               <div className="rounded-lg border border-amber-500/40 bg-amber-500/10 p-3 text-sm text-tone-amber">
                 {t('fromCvLoaded')}
-                {(!tax.aiAvailable || !tax.aiAllowed) && <span className="mt-1 block text-xs text-amber-300/80">{t('fromCvProNote')}</span>}
+                {(!tax.aiAvailable || !tax.aiAllowed) && <span className="mt-1 block text-xs text-tone-amber">{t('fromCvProNote')}</span>}
               </div>
             )}
 
@@ -505,7 +514,7 @@ export default function InterviewSetupPage() {
                       )}
                     </div>
                     {zipStats && (
-                      <p className="text-xs text-emerald-400/90">
+                      <p className="text-xs text-tone-emerald">
                         {t('zipStats', { inc: zipStats.filesIncluded, kb: Math.round(zipStats.bytesIncluded / 1024), skip: zipStats.filesSkipped })}
                         {zipStats.truncated ? t('zipTruncated') : ''}
                       </p>
@@ -538,7 +547,7 @@ export default function InterviewSetupPage() {
                 {' · '}{numQuestions} {uiLang === 'VI' ? 'câu' : 'questions'}
                 {' · '}{language}
                 {topicIds.length > 0 && <>{' · '}{topicIds.length} {uiLang === 'VI' ? 'chủ đề' : 'topics'}</>}
-                {company && <>{' · '}{company.name}</>}
+                {company && <>{' · '}{tenCongTy(company)}</>}
               </div>
               <button
                 onClick={start}

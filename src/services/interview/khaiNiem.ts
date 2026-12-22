@@ -274,6 +274,153 @@ proactive | proactively | chủ động | tự đứng ra
 listen | lắng nghe
 consensus | agreement | đồng thuận | nhất trí
 data-driven | dùng số liệu | dựa trên số liệu | dựa trên dữ liệu
+event | sự kiện
+listener | event listener | trình lắng nghe | lắng nghe sự kiện
+message | thông điệp | tin nhắn
+message passing | pass message | send message | exchange message | gửi thông điệp | truyền thông điệp | trao đổi thông điệp | gửi message | truyền message | gửi tin nhắn
+shared memory | bộ nhớ dùng chung | bộ nhớ chia sẻ | vùng nhớ chung | dùng chung bộ nhớ
+structured clone | sao chép có cấu trúc | bản sao dữ liệu | sao chép dữ liệu
+serialize | serialization | tuần tự hoá | chuyển thành chuỗi
+deserialize | deserialization | giải tuần tự | dựng lại đối tượng
+fifo | first in first out | first in, first out | vào trước ra trước | đến trước phục vụ trước
+lifo | last in first out | vào sau ra trước
+insertion order | registration order | order of registration | order they are registered | order they were added | order they were registered | thứ tự đăng ký | thứ tự thêm vào | thứ tự chèn | thứ tự khai báo | đăng ký trước thì chạy trước | thêm trước thì chạy trước | khai báo trước thì chạy trước
+execution order | order of execution | thứ tự thực thi | thứ tự chạy
+priority | độ ưu tiên | ưu tiên
+callback | hàm gọi lại
+middleware | phần mềm trung gian | tầng trung gian
+error handler | error middleware | error-handling middleware | middleware xử lý lỗi | middleware lỗi | bộ xử lý lỗi
+persistent connection | keep connection open | connection stays open | connection open | giữ kết nối | giữ mở kết nối | kết nối được giữ | kết nối lâu dài
+connection | kết nối
+connectionless | không cần kết nối | không thiết lập kết nối | không cần thiết lập kết nối | không cần bắt tay
+ordering | in order | ordered delivery | thứ tự gói | đúng thứ tự | theo đúng thứ tự
+retransmission | retransmit | resend | gửi lại | truyền lại
+streaming | live stream | phát trực tiếp | truyền trực tuyến
+collision | va chạm | đụng độ | trùng ô | cùng một ô | same bucket
+chaining | separate chaining | nối chuỗi | nối thành danh sách | danh sách ở ô
+open addressing | probing | dò ô | dò tuyến tính
+load factor | hệ số tải
+resize | rehash | mở rộng bảng | cấp lại bảng
+o(1) | constant time | thời gian hằng | thời gian không đổi
+o(n) | linear time | thời gian tuyến tính
+o(log n) | logarithmic | log n | thời gian logarit
+mount | được gắn vào | gắn vào dom
+unmount | bị gỡ | gỡ khỏi màn hình | gỡ component | rời khỏi màn hình
+subscription | subscribe | đăng ký nhận | huỷ đăng ký
+unsubscribe | huỷ đăng ký | ngừng nhận
+revoke | revocation | invalidate token | thu hồi | huỷ token
+refresh token | token làm mới | làm mới token
+cookie | tệp cookie
+payload | nội dung token | phần dữ liệu
+tampering | tamper | bị sửa | giả mạo
+secret | secret key | khoá bí mật
+public key | khoá công khai
+private key | khoá riêng
+image | docker image | khuôn mẫu
+layer | lớp
+read-only | read only | chỉ đọc
+read-only layer | lớp chỉ đọc | lớp read-only
+writable layer | lớp ghi được | lớp ghi
+shared kernel | share host kernel | sharing the host kernel | dùng chung nhân | chung nhân | chung kernel
+volume | ổ gắn ngoài | dữ liệu gắn ngoài
+orchestration | điều phối container
+self-healing | tự khôi phục | tự phục hồi | tự dựng lại
+referential integrity | toàn vẹn tham chiếu
+cascade | cascading | xoá theo | xoá luôn con | xoá lan | lan theo
+orphan | orphaned | orphan row | mồ côi | dòng con không cha
+restrict | refuse | không cho xoá | chặn xoá
+set null | đặt về null | gán null
+open state | breaker opens | cầu dao mở | trạng thái mở | mở mạch
+half-open | half open | nửa mở | mở một nửa
+closed state | trạng thái đóng | cầu dao đóng
+! cascading failure | cascading failures | hỏng dây chuyền | lỗi dây chuyền | sập dây chuyền | lỗi lan
+fallback | phương án dự phòng | giá trị thay thế
+threshold | ngưỡng
+exponential backoff | backoff | giãn cách tăng dần | chờ tăng dần
+merge commit | commit gộp | commit hợp nhất
+linear history | lịch sử thẳng | lịch sử tuyến tính
+rewrite history | rewrite commit | viết lại lịch sử | viết lại commit | viết lại các commit | sửa lịch sử
+shared branch | public branch | nhánh chung | nhánh dùng chung | nhiều người dùng chung
+conflict | merge conflict | xung đột
+runtime | at runtime | lúc chạy | khi chạy | thời điểm chạy
+compile time | compile-time | lúc biên dịch | khi biên dịch
+compiler | trình biên dịch
+dynamic dispatch | late binding | dynamic binding | đối tượng thật | liên kết động | chọn phương thức lúc chạy
+subclass | child class | lớp con
+superclass | parent class | base class | lớp cha
+constructor | hàm khởi tạo | hàm dựng
+reference | tham chiếu
+pointer | con trỏ
+pass by value | truyền giá trị | truyền theo giá trị
+pass by reference | truyền tham chiếu | truyền theo tham chiếu
+shallow copy | sao chép nông | bản sao nông
+deep copy | sao chép sâu | bản sao sâu
+cache hit | trúng cache | có trong cache | có sẵn trong cache
+cache miss | on a miss | miss | trượt cache | không có trong cache | cache không có
+read from database | query the database | đọc từ cơ sở dữ liệu | lấy từ cơ sở dữ liệu | truy vấn cơ sở dữ liệu
+invalidate | invalidation | evict | làm mất hiệu lực | xoá khoá trong cache | xoá cache
+! stale data | stale | outdated data | dữ liệu cũ | dữ liệu lỗi thời
+write-through | ghi xuyên qua cache
+eviction | evict | loại bỏ khỏi cache | đẩy ra khỏi cache
+database | cơ sở dữ liệu | csdl
+three-way merge | trộn ba chiều
+version control | quản lý phiên bản
+branch | nhánh
+code review | xem lại mã | duyệt mã
+blue-green deployment | blue green | triển khai xanh lam
+canary | canary release | phát hành dần cho một phần
+rollout | phát hành
+environment variable | biến môi trường
+reverse proxy | proxy ngược
+firewall | tường lửa
+domain name | tên miền
+bandwidth | băng thông
+packet | gói tin
+unicast | đơn hướng
+broadcast | quảng bá
+throttle | throttling | giới hạn nhịp
+debounce | debouncing | chờ ngừng gõ
+rendering | render | vẽ giao diện
+props | thuộc tính truyền vào
+controlled component | thành phần có kiểm soát
+key prop | khoá định danh
+context switching | context switch | chuyển ngữ cảnh
+preemptive | chiếm quyền | giành quyền
+virtual memory | bộ nhớ ảo
+paging | phân trang bộ nhớ
+system call | syscall | lời gọi hệ thống
+interrupt | ngắt
+instance | thể hiện | bản thể
+static | tĩnh
+singleton | duy nhất một thể hiện
+factory | nhà máy đối tượng
+observer | người quan sát
+annotation | chú thích mã
+checked exception | ngoại lệ bắt buộc
+null pointer | tham chiếu null
+primary replica | chính phụ
+read replica | bản sao chỉ đọc
+hot spot | hotspot | điểm nóng
+cap theorem | định lý cap
+network partition | chia cắt mạng
+quorum | đa số phiếu
+leader election | bầu chọn dẫn đầu
+exactly once | đúng một lần
+at least once | ít nhất một lần
+at most once | nhiều nhất một lần
+dead letter queue | hàng đợi thư chết
+consumer | bên nhận | bên tiêu thụ
+producer | bên gửi | bên sinh dữ liệu
+black-box testing | black box | hộp đen
+white-box testing | white box | hộp trắng
+smoke test | kiểm thử khói
+user acceptance test | uat | kiểm thử chấp nhận
+functional requirement | yêu cầu chức năng
+non-functional requirement | yêu cầu phi chức năng
+use case | ca sử dụng
+sprint | chặng
+retrospective | retro | họp nhìn lại
+velocity | tốc độ nhóm
 `;
 
 export interface KhaiNiem { cachGoi: string[]; tieuCuc: boolean }

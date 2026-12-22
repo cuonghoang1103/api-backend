@@ -9,7 +9,7 @@
  * and it is Pass A of the future hybrid pipeline.
  */
 
-import { khangDinhSai, neuY, nhoiTuKhoa, tachTu, type SynonymMap } from './khopY.js';
+import { khangDinhSai, neuY, nguocThuTu, nhoiTuKhoa, tachTu, type SynonymMap } from './khopY.js';
 
 export type { SynonymMap };
 
@@ -90,7 +90,12 @@ export interface DeterministicInput {
   shouldMention: string[];
   redFlags: string[];
   synonyms: SynonymMap;
+  /** Đáp án mẫu: để bắt câu nói NGƯỢC thứ tự ("setTimeout trước Promise"). Bỏ trống thì không kiểm. */
+  reference?: string | null;
 }
+
+/** Trần điểm khi câu trả lời nói ngược đáp án mẫu: nêu đủ thuật ngữ không bù được kết luận sai. */
+export const NGUOC_DAP_AN_CAP = 30;
 
 /**
  * Run Pass A. Returns coverage vectors, red flags hit, a 0-100 score and a
@@ -108,7 +113,8 @@ export function deterministicScore(
   const synonyms = q.synonyms || {};
   const sai = new Map<string, [number, number]>();
   for (const f of q.redFlags || []) { const v = khangDinhSai(vb, f, synonyms); if (v) sai.set(f, v); }
-  const redFlagsHit = [...sai.keys()];
+  const nguoc = nguocThuTu(rawAnswer, q.reference).map(([a, b]) => `${a} → ${b}`);
+  const redFlagsHit = [...sai.keys(), ...nguoc.map((x) => `ngược thứ tự: đáp án là ${x}`)];
   const doanSai = [...sai.values()];
   const trung: Array<[number, number]> = [];
   const chia = (ds: string[]): [string[], string[]] => {
@@ -130,7 +136,7 @@ export function deterministicScore(
   const shouldCoverage = shouldTotal ? shouldHit.length / shouldTotal : mustCoverage;
 
   let score = (mustCoverage * 0.7 + shouldCoverage * 0.3) * 100 - redFlagsHit.length * penalty;
-  score = Math.max(0, Math.min(keywordList ? KEYWORD_LIST_CAP : 100, Math.round(score)));
+  score = Math.max(0, Math.min(nguoc.length ? NGUOC_DAP_AN_CAP : keywordList ? KEYWORD_LIST_CAP : 100, Math.round(score)));
 
   return {
     mustHit,
@@ -154,12 +160,14 @@ export function deterministicScore(
 export function selfAssessmentScore(
   ratings: Record<string, number>,
   rubric: RubricCriterion[],
-): { score: number; grade: LetterGrade } {
-  if (!rubric.length) return { score: 0, grade: 'F' };
-  const totalWeight = rubric.reduce((s, c) => s + (c.weight || 0), 0) || 1;
+): { score: number; grade: LetterGrade } | null {
+  // Chỉ tính tiêu chí người học ĐÃ chấm. Không chấm gì ⇒ null, không phải 0/100 (WEB-24).
+  const daCham = rubric.filter((c) => Number.isFinite(ratings[c.id]));
+  if (!daCham.length) return null;
+  const totalWeight = daCham.reduce((s, c) => s + (c.weight || 0), 0) || 1;
   let acc = 0;
-  for (const c of rubric) {
-    const r = Math.max(0, Math.min(4, ratings[c.id] ?? 0));
+  for (const c of daCham) {
+    const r = Math.max(0, Math.min(4, ratings[c.id]));
     acc += (r / 4) * (c.weight || 0);
   }
   const score = Math.round((acc / totalWeight) * 100);

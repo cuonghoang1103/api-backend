@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 10 · Lesson 10.1 · Infrastructure as Code on Azure</span>
 <h2>Bicep: declare Azure infrastructure in one readable file, preview it, then deploy</h2>
 <p class="lead">So far you have built resources through the portal or one <code>az</code> command at a time. This lesson changes the method: write <strong>one file</strong> that describes the whole group of resources you need (Bicep), ask Azure to <strong>tell you first</strong> what it would create, change or delete (what-if), and only then deploy. By the end you can read a <code>.bicep</code> file from a client project, write your own with parameters and modules, and explain why <code>Complete</code> mode is where interns lose their teammates' resources.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-10-1-bicep/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-10-1-bicep/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>Analogy: a blueprint handed to a contractor</h3>
 <p>Building by hand in the portal is like hammering every nail yourself: afterwards nobody knows which nails went in. <strong>Bicep</strong> is the <em>blueprint plus bill of materials</em> you hand to a contractor: "this house has a storage account, an App Service plan and a web app". The contractor is <strong>ARM</strong> (Azure Resource Manager, the central controller from <a href="/courses/azure-devops/learn?lessonSlug=azd-1-3-arm">lesson 1.3</a>). Before building, the contractor compares the blueprint with the house as it stands and reports: "I will add one room and change one door". That is <strong>what-if</strong> (a preview of changes). And there is one dangerous mode: "demolish every room that is not on the blueprint" — that is <code>Complete</code> mode.</p>
@@ -330,12 +331,12 @@ az deployment group what-if --resource-group rg-labflow-10-1 --parameters main.b
 <tr><td><code>Modify</code> (~)</td><td>It exists and properties will change (with a list of properties, old → new).</td></tr>
 <tr><td><code>NoChange</code> (=)</td><td>It exists and its properties will not change (docs: the resource "will be redeployed, but the properties of the resource won't change").</td></tr>
 <tr><td><code>Delete</code> (-)</td><td>It will be deleted — appears only in <code>Complete</code> mode.</td></tr>
-<tr><td><code>Ignore</code> (*)</td><td>"Won't be deployed or modified": seen when what-if hits its limits for expanding nested templates.</td></tr>
+<tr><td><code>Ignore</code> (*)</td><td>The resource exists in the resource group but is not in the Bicep file: "won't be deployed or modified". Also seen when what-if hits its limits for expanding nested templates.</td></tr>
 <tr><td><code>Deploy</code> (!)</td><td>Only with <code>--result-format ResourceIdOnly</code>: not enough information to know which properties change.</td></tr>
 <tr><td><code>NoEffect</code> (x)</td><td>At <em>property</em> level, not for a whole resource: a read-only property the service will ignore (docs: "will be ignored by the service"; example: <code>sku.tier</code> of a Service Bus namespace).</td></tr>
 </tbody>
 '</table>
-<p><strong>About the symbols:</strong> the docs page names only <code>+</code>, <code>-</code>, <code>~</code> and <code>!</code>. The other three — <code>=</code> (NoChange), <code>*</code> (Ignore), <code>x</code> (NoEffect) — I cross-checked in the Azure CLI 2.93.0 source (<code>_formatters.py</code>); real output prints a legend "Resource and property changes are indicated with these symbols" at the top. Remember all seven: <code>+ - ~ = * x !</code>. Simulation 03 below uses exactly these symbols; the line "(az does not list it)" is a description in words, not a real symbol.</p>
+<p><strong>About the symbols:</strong> the docs page names only <code>+</code>, <code>-</code>, <code>~</code> and <code>!</code>. The other three — <code>=</code> (NoChange), <code>*</code> (Ignore), <code>x</code> (NoEffect) — I cross-checked in the Azure CLI 2.93.0 source (<code>_formatters.py</code>); real output prints a legend "Resource and property changes are indicated with these symbols" at the top. Remember all seven: <code>+ - ~ = * x !</code>. Simulation 03 below uses exactly these symbols.</p>
 <p>Flags to remember (printed from the real <code>--help</code> above): <code>--result-format</code> (<code>FullResourcePayloads</code> by default, or <code>ResourceIdOnly</code>), <code>--no-pretty-print</code> (JSON for machines — use it in pipelines), <code>--validation-level</code>, and on <code>create</code> the flag <code>--confirm-with-what-if</code> (<code>-c</code>).</p>
 <p>On <strong>permissions</strong>: at the default validation level (<code>Provider</code>) the docs say what-if needs the same permissions as the real deployment — write access to the resources and all operations on <code>Microsoft.Resources/deployments</code> — so Reader is <em>not enough</em>. The flag <code>--validation-level ProviderNoRbac</code> (Azure CLI 2.76+) still validates fully but "only check[s] for read permissions" on each resource; the what-if page lists the required access as "Read access, such as the Reader role" and recommends it for PR/CI checks when you do not want to give the pipeline write permissions. Two cautions: (1) the docs warn that a result obtained through <code>ProviderNoRbac</code> does not prove the real deploying identity has enough permission; (2) I have not tried it with a real Reader account — if your command still reports missing permission on <code>Microsoft.Resources/deployments</code>, you need Contributor (or a custom role with that operation), or you read the what-if that the pipeline or a teammate attaches to the PR.</p>
 <div class="callout danger"><p><strong>What-if is not a promise.</strong> The docs list: results may contain "false positive predictions (noise)"; it cannot resolve the <code>reference()</code> function (properties using it are always reported as changing); it does not evaluate <code>utcNow()</code>, <code>newGuid()</code>, secure parameter values or <code>listKeys()</code>; and the most important line: "A successful what-if request, or an empty change list, isn't by itself proof that deployment is safe." Use what-if to <em>review</em>, not to <em>guarantee</em>.</p></div>
@@ -349,14 +350,14 @@ az deployment group what-if --resource-group rg-labflow-10-1 --parameters main.b
       minimumTlsVersion: TLS1_0 =&gt; TLS1_2
 =  NoChange                  Microsoft.Web/serverfarms/labflow-dev-plan
 +  Create                    Microsoft.Web/sites/labflow-dev-k7p2m4x9q1c3d
-   (az không liệt kê)        Microsoft.Compute/virtualMachines/vm-thu-nghiem
+*  Ignore                    Microsoft.Compute/virtualMachines/vm-thu-nghiem
 --- mode Complete ---
 ~  Modify                    Microsoft.Storage/storageAccounts/stlabflowdevk7p2m4x9q1c3
       minimumTlsVersion: TLS1_0 =&gt; TLS1_2
 =  NoChange                  Microsoft.Web/serverfarms/labflow-dev-plan
 +  Create                    Microsoft.Web/sites/labflow-dev-k7p2m4x9q1c3d
 -  Delete                    Microsoft.Compute/virtualMachines/vm-thu-nghiem</div>
-<p>Same template, same resource group: Incremental leaves the VM alone; Complete marks it <code>- Delete</code>. The docs add: Complete "is not recommended" and point to <strong>deployment stacks</strong> instead; only root-level templates support Complete, subscription-level deployments do not; the portal does not support it; a <em>locked</em> resource group is not deleted (recall locks from lesson 1.3).</p>
+<p>Same template, same resource group: Incremental leaves the VM alone (the <code>* Ignore</code> line); Complete marks it <code>- Delete</code>. The docs add: Complete "is not recommended" and point to <strong>deployment stacks</strong> instead; only root-level templates support Complete, subscription-level deployments do not; the portal does not support it; a <em>locked</em> resource group is not deleted (recall locks from lesson 1.3).</p>
 <div class="pitfall co-tieu-de"><p><strong>Trap — <code>--mode Complete</code> on a shared resource group.</strong> A <em>hypothetical</em> scenario (not a real incident): an intern is told to "tidy up" the team's resource group, copies a command with <code>--mode Complete</code> from a document, and the intern's template contains only the web app — so a teammate's test VM sharing the resource group disappears. Avoid it: (1) always run what-if and read every <code>- Delete</code> line; (2) one resource group per project/environment, in the spirit of "a resource group is a project's box" from lesson 1.2; (3) put a <code>CanNotDelete</code> lock on important environments; (4) when you want "the template is the whole truth", use deployment stacks.</p></div>
 <div class="callout danger"><p><strong>Real incidents + how to prevent them.</strong> I found no public report specifically about <code>--mode Complete</code> or <code>terraform destroy</code> that I could open and verify, so here are two infrastructure incidents with official post-mortems, of the same family — "a wrong or blank input ⇒ deletion beyond the intended scope":</p>
 <ul>
@@ -493,6 +494,7 @@ az deployment group what-if --resource-group rg-labflow-10-1 --parameters main.b
 <span class="eyebrow">Chương 10 · Bài 10.1 · Infrastructure as Code trên Azure</span>
 <h2>Bicep: khai báo hạ tầng Azure bằng một tệp bạn đọc được, xem trước rồi mới bấm triển khai</h2>
 <p class="lead">Đến giờ bạn dựng tài nguyên bằng portal hoặc từng lệnh <code>az</code>. Bài này đổi cách làm: viết <strong>một tệp</strong> mô tả cả nhóm tài nguyên cần có (Bicep), nhờ Azure <strong>báo trước</strong> nó sẽ tạo/sửa/xoá gì (what-if), rồi mới triển khai. Học xong bạn đọc được một tệp <code>.bicep</code> của dự án khách hàng, tự viết tệp có tham số và module, và biết vì sao chế độ <code>Complete</code> là nơi intern hay làm mất đồ của đồng đội.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-10-1-bicep/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-10-1-bicep/</code> rồi gõ.</p></div>
 
 <h3>Liên tưởng: bản vẽ giao cho nhà thầu</h3>
 <p>Dựng tay bằng portal giống như tự cầm búa đóng từng chiếc đinh: xong rồi không ai biết đã đóng những đinh nào. <strong>Bicep</strong> là <em>bản vẽ + bảng vật liệu</em> bạn giao cho nhà thầu: "căn nhà này có một tài khoản lưu trữ, một gói App Service, một web app". Nhà thầu ở đây là <strong>ARM</strong> (Azure Resource Manager, bộ điều khiển trung tâm bạn đã gặp ở <a href="/courses/azure-devops/learn?lessonSlug=azd-1-3-arm">bài 1.3</a>). Trước khi thi công, nhà thầu so bản vẽ với căn nhà hiện có rồi báo: "tôi sẽ xây thêm 1 phòng, sửa 1 cửa" — đó là <strong>what-if</strong> (xem trước thay đổi). Và có một chế độ nguy hiểm: "đập mọi phòng không có trong bản vẽ" — đó là chế độ <code>Complete</code>.</p>
@@ -785,7 +787,7 @@ az deployment operation group list : List deployment operations at resource grou
 <pre><code class="language-bash">az deployment group list --resource-group rg-labflow-10-1 --output table
 az deployment group show --resource-group rg-labflow-10-1 --name TEN-LAN-TRIEN-KHAI --query properties.error
 az deployment operation group list --resource-group rg-labflow-10-1 --name TEN-LAN-TRIEN-KHAI --query "[?properties.provisioningState=='Failed'].{loai:properties.targetResource.resourceType, ten:properties.targetResource.resourceName, loi:properties.statusMessage.error}"</code></pre>
-<p>Ví dụ lỗi tên trùng — <em>minh hoạ theo trang {a(SN,'error-storage-account-name')} của Microsoft, không chạy thật</em>. Giả sử bạn bỏ hậu tố và đặt cứng tên storage là <code>stlabflowdev</code>, mà ai đó trên thế giới đã giữ tên đó:</p>
+<p>Ví dụ lỗi tên trùng — <em>minh hoạ theo trang <a href="https://learn.microsoft.com/en-us/azure/azure-resource-manager/troubleshooting/error-storage-account-name" target="_blank" rel="noopener">error-storage-account-name</a> của Microsoft, không chạy thật</em>. Giả sử bạn bỏ hậu tố và đặt cứng tên storage là <code>stlabflowdev</code>, mà ai đó trên thế giới đã giữ tên đó:</p>
 <pre><code class="language-text">Code=StorageAccountAlreadyTaken
 Message=The storage account named stlabflowdev is already taken.</code></pre>
 <p>Cách chữa: tên storage phải duy nhất toàn cầu, nên dùng lại hậu tố <code>uniqueString(resourceGroup().id)</code> như <code>main.bicep</code> thay vì thử đi thử lại các tên cố định.</p>
@@ -805,12 +807,12 @@ az deployment group what-if --resource-group rg-labflow-10-1 --parameters main.b
 <tr><td><code>Modify</code> (~)</td><td>Có rồi, thuộc tính sẽ đổi (kèm danh sách thuộc tính, giá trị cũ → mới).</td></tr>
 <tr><td><code>NoChange</code> (=)</td><td>Có rồi, thuộc tính không đổi (tài liệu: tài nguyên "will be redeployed, but the properties of the resource won't change").</td></tr>
 <tr><td><code>Delete</code> (-)</td><td>Sẽ bị xoá — chỉ xuất hiện với chế độ <code>Complete</code>.</td></tr>
-<tr><td><code>Ignore</code> (*)</td><td>"Won't be deployed or modified": gặp khi what-if chạm giới hạn mở rộng template lồng nhau.</td></tr>
+<tr><td><code>Ignore</code> (*)</td><td>Tài nguyên có thật trong resource group nhưng không có trong tệp Bicep: "won't be deployed or modified". Cũng gặp khi what-if chạm giới hạn mở rộng template lồng nhau.</td></tr>
 <tr><td><code>Deploy</code> (!)</td><td>Chỉ có khi dùng <code>--result-format ResourceIdOnly</code>: thiếu thông tin để biết thuộc tính nào đổi.</td></tr>
 <tr><td><code>NoEffect</code> (x)</td><td>Cấp <em>thuộc tính</em>, không phải cả tài nguyên: thuộc tính chỉ-đọc, dịch vụ sẽ bỏ qua (tài liệu: "will be ignored by the service"; ví dụ <code>sku.tier</code> của Service Bus namespace).</td></tr>
 </tbody>
 </table>
-<p><strong>Về ký hiệu:</strong> trang tài liệu chỉ nêu <code>+</code>, <code>-</code>, <code>~</code> và <code>!</code>. Ba ký hiệu còn lại — <code>=</code> (NoChange), <code>*</code> (Ignore), <code>x</code> (NoEffect) — tôi đối chiếu từ mã nguồn Azure CLI 2.93.0 (tệp <code>_formatters.py</code>); output thật in một chú giải "Resource and property changes are indicated with these symbols" ở đầu. Nhớ cả bảy: <code>+ - ~ = * x !</code>. Mô phỏng 03 bên dưới dùng đúng các ký hiệu này; dòng "(az không liệt kê)" là mô tả bằng chữ, không phải ký hiệu thật.</p>
+<p><strong>Về ký hiệu:</strong> trang tài liệu chỉ nêu <code>+</code>, <code>-</code>, <code>~</code> và <code>!</code>. Ba ký hiệu còn lại — <code>=</code> (NoChange), <code>*</code> (Ignore), <code>x</code> (NoEffect) — tôi đối chiếu từ mã nguồn Azure CLI 2.93.0 (tệp <code>_formatters.py</code>); output thật in một chú giải "Resource and property changes are indicated with these symbols" ở đầu. Nhớ cả bảy: <code>+ - ~ = * x !</code>. Mô phỏng 03 bên dưới dùng đúng các ký hiệu này.</p>
 <p>Cờ cần nhớ (đã in bằng <code>--help</code> thật ở trên): <code>--result-format</code> (<code>FullResourcePayloads</code> mặc định, hoặc <code>ResourceIdOnly</code>), <code>--no-pretty-print</code> (ra JSON để máy đọc — dùng trong pipeline), <code>--validation-level</code>, và ở lệnh <code>create</code> có <code>--confirm-with-what-if</code> (<code>-c</code>).</p>
 <p>Về <strong>quyền</strong>: ở mức kiểm mặc định (<code>Provider</code>), tài liệu nói what-if cần quyền y như triển khai thật — ghi vào tài nguyên và mọi thao tác trên <code>Microsoft.Resources/deployments</code> — nên Reader <em>không đủ</em>. Cờ <code>--validation-level ProviderNoRbac</code> (Azure CLI 2.76+) vẫn kiểm đầy đủ nhưng "chỉ kiểm quyền đọc" trên từng tài nguyên; trang what-if ghi mức quyền cần là "Read access, such as the Reader role" và khuyên dùng cho kiểm tra PR/CI khi không muốn cấp quyền ghi cho pipeline. Hai lưu ý: (1) tài liệu cảnh báo kết quả qua <code>ProviderNoRbac</code> không chứng minh danh tính triển khai thật đủ quyền; (2) tôi chưa thử với một tài khoản Reader thật — nếu lệnh của bạn vẫn báo thiếu quyền trên <code>Microsoft.Resources/deployments</code>, thì cần Contributor (hoặc custom role có thao tác đó), hoặc đọc what-if do pipeline/đồng đội đính kèm trên PR.</p>
 <div class="callout danger"><p><strong>What-if không phải lời hứa.</strong> Tài liệu liệt kê: kết quả có thể "false positive (noise)"; không giải được hàm <code>reference()</code> (thuộc tính dùng nó luôn bị báo là sẽ đổi); không đánh giá <code>utcNow()</code>, <code>newGuid()</code>, giá trị tham số bí mật, <code>listKeys()</code>; và câu quan trọng nhất: "A successful what-if request, or an empty change list, isn't by itself proof that deployment is safe." (what-if thành công hoặc danh sách rỗng chưa chứng minh triển khai an toàn). Dùng what-if để <em>review</em>, không để <em>bảo đảm</em>.</p></div>
@@ -824,14 +826,14 @@ az deployment group what-if --resource-group rg-labflow-10-1 --parameters main.b
       minimumTlsVersion: TLS1_0 =&gt; TLS1_2
 =  NoChange                  Microsoft.Web/serverfarms/labflow-dev-plan
 +  Create                    Microsoft.Web/sites/labflow-dev-k7p2m4x9q1c3d
-   (az không liệt kê)        Microsoft.Compute/virtualMachines/vm-thu-nghiem
+*  Ignore                    Microsoft.Compute/virtualMachines/vm-thu-nghiem
 --- mode Complete ---
 ~  Modify                    Microsoft.Storage/storageAccounts/stlabflowdevk7p2m4x9q1c3
       minimumTlsVersion: TLS1_0 =&gt; TLS1_2
 =  NoChange                  Microsoft.Web/serverfarms/labflow-dev-plan
 +  Create                    Microsoft.Web/sites/labflow-dev-k7p2m4x9q1c3d
 -  Delete                    Microsoft.Compute/virtualMachines/vm-thu-nghiem</div>
-<p>Cùng mẫu, cùng resource group: Incremental để VM yên; Complete đánh dấu <code>- Delete</code>. Những điều tài liệu nói thêm: Complete "is not recommended" và khuyên dùng <strong>deployment stacks</strong> thay thế; chỉ template gốc (root-level) hỗ trợ Complete, triển khai cấp subscription thì không; portal không hỗ trợ; resource group bị <em>khoá</em> thì không bị xoá (nhắc lại lock ở bài 1.3).</p>
+<p>Cùng mẫu, cùng resource group: Incremental để VM yên (dòng <code>* Ignore</code>); Complete đánh dấu <code>- Delete</code>. Những điều tài liệu nói thêm: Complete "is not recommended" và khuyên dùng <strong>deployment stacks</strong> thay thế; chỉ template gốc (root-level) hỗ trợ Complete, triển khai cấp subscription thì không; portal không hỗ trợ; resource group bị <em>khoá</em> thì không bị xoá (nhắc lại lock ở bài 1.3).</p>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — dùng <code>--mode Complete</code> trên resource group dùng chung.</strong> Tình huống <em>giả định</em> (không phải sự cố có thật): intern được giao "dọn cho gọn" resource group của đội, copy lệnh có <code>--mode Complete</code> từ một tài liệu, và mẫu của intern chỉ có web app — thế là VM thử nghiệm của đồng đội nằm chung resource group biến mất. Tránh: (1) luôn chạy what-if và đọc mọi dòng <code>- Delete</code> trước; (2) mỗi dự án/môi trường một resource group riêng, đúng tinh thần "resource group là thùng đồ của một dự án" ở bài 1.2; (3) đặt <code>CanNotDelete</code> lock trên môi trường quan trọng; (4) muốn "mẫu là toàn bộ sự thật" thì dùng deployment stacks.</p></div>
 <div class="callout danger"><p><strong>Sự cố thật + cách phòng.</strong> Tôi chưa tìm được báo cáo công khai nào riêng cho <code>--mode Complete</code> hay <code>terraform destroy</code> mà mở ra kiểm chứng được, nên dùng hai sự cố hạ tầng có hậu kiểm chính thức, cùng họ "một đầu vào sai hoặc để trống ⇒ xoá quá phạm vi":</p>
 <ul>
@@ -1119,6 +1121,21 @@ resource "azurerm_storage_account" "uploads" {
 output "uploads_blob_endpoint" {
   value = azurerm_storage_account.uploads.primary_blob_endpoint
 }</code></pre>
+<p>Both files use three variables, declared in a small <code>variables.tf</code> next to them:</p>
+<pre><code class="language-text">variable "subscription_id" {
+  type        = string
+  description = "ID subscription chạy lab (không phải bí mật, nhưng đừng commit nếu repo công khai)"
+}
+
+variable "location" {
+  type    = string
+  default = "southeastasia"
+}
+
+variable "suffix" {
+  type        = string
+  description = "Hậu tố 4-6 ký tự thường/số để tên storage account không trùng toàn cầu"
+}</code></pre>
 <p>The third file is <code>backend.hcl</code>, the concrete backend values. It holds no secret (a storage account name and a tenant ID are not secrets), but they are still yours, so replace each <code>&lt;…&gt;</code> before use:</p>
 <pre><code class="language-text">resource_group_name  = "rg-tfstate"
 storage_account_name = "sttfstate&lt;your-suffix&gt;"
@@ -1238,6 +1255,8 @@ steps:
         export ARM_TENANT_ID="$tenantId"
         ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
         export ARM_SUBSCRIPTION_ID
+        # Danh tính chỉ có quyền ở resource group nên không đăng ký được resource provider cấp subscription
+        export ARM_RESOURCE_PROVIDER_REGISTRATIONS=none
         export ARM_OIDC_AZURE_SERVICE_CONNECTION_ID="$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
         # OIDC token: AzureCLI@2 exposes it as idToken when addSpnToEnvironment is true (NOT run yet).
         # Alternative per HashiCorp: env SYSTEM_ACCESSTOKEN: $(System.AccessToken) instead of this line.
@@ -1494,6 +1513,21 @@ resource "azurerm_storage_account" "uploads" {
 output "uploads_blob_endpoint" {
   value = azurerm_storage_account.uploads.primary_blob_endpoint
 }</code></pre>
+<p>Hai tệp trên dùng ba biến, khai trong <code>variables.tf</code> nhỏ nằm cạnh:</p>
+<pre><code class="language-text">variable "subscription_id" {
+  type        = string
+  description = "ID subscription chạy lab (không phải bí mật, nhưng đừng commit nếu repo công khai)"
+}
+
+variable "location" {
+  type    = string
+  default = "southeastasia"
+}
+
+variable "suffix" {
+  type        = string
+  description = "Hậu tố 4-6 ký tự thường/số để tên storage account không trùng toàn cầu"
+}</code></pre>
 <p>Tệp thứ ba là <code>backend.hcl</code>, giá trị cụ thể của backend. Không có bí mật nào trong đây (tên storage account, tenant ID không phải bí mật), nhưng vẫn là thứ riêng của bạn nên thay <code>&lt;…&gt;</code> trước khi dùng:</p>
 <pre><code class="language-text">resource_group_name  = "rg-tfstate"
 storage_account_name = "sttfstate&lt;your-suffix&gt;"
@@ -1613,6 +1647,8 @@ steps:
         export ARM_TENANT_ID="$tenantId"
         ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
         export ARM_SUBSCRIPTION_ID
+        # Danh tính chỉ có quyền ở resource group nên không đăng ký được resource provider cấp subscription
+        export ARM_RESOURCE_PROVIDER_REGISTRATIONS=none
         export ARM_OIDC_AZURE_SERVICE_CONNECTION_ID="$AZURESUBSCRIPTION_SERVICE_CONNECTION_ID"
         # OIDC token: AzureCLI@2 exposes it as idToken when addSpnToEnvironment is true (NOT run yet).
         # Alternative per HashiCorp: env SYSTEM_ACCESSTOKEN: $(System.AccessToken) instead of this line.
@@ -1734,6 +1770,7 @@ az group delete --name rg-tfstate --yes</code></pre>
 <div class="ml-en">
 <span class="eyebrow">Chapter 10 · Lesson 10.3 · Infrastructure as Code on Azure</span>
 <h2>Infrastructure goes through an approval gate too: plan on the PR, apply only after someone says yes, and policy that blocks bad configuration</h2>
+<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul><li><strong>At 16:33 · 20:28 · 24:34</strong>, the video says: an environment with approval is enough to lock Apply.<br><strong>Correct:</strong> the environment approval guards only the job that names it; another job in a PR can still use the Apply connection. Also put a <strong>Branch control</strong> check on the <code>sc-labflow-apply</code> service connection.</li><li><strong>At 16:24</strong>, the video says: the Plan identity is read-only, so a hijacked PR cannot write.<br><strong>Correct:</strong> with Terraform the Plan identity can still write the state blob (to take the state lock), so it needs protection too.</li></ul></div>
 <p class="lead">Lesson 10.1 gave you Bicep and lesson 10.2 gave you Terraform with state in Blob Storage. Both have only run from your own machine so far. This lesson puts them into <strong>Azure Pipelines</strong> the way real teams do it: opening a Pull Request (PR) only <em>previews</em> the change (plan or what-if), merging <em>applies</em> it, and only after an authorized person approves at an environment, while <strong>Azure Policy</strong> stands at Azure's door and blocks bad configuration no matter who sends the request. You will be able to read a three-stage IaC pipeline, explain why you must apply <em>exactly the plan that was approved</em>, separate the "look" permission from the "change" permission, and answer the interview question "who may change production infrastructure, and how".</p>
 
 <h3>First week of OJT: you edit one line and a database disappears (hypothetical scenario)</h3>
@@ -1892,7 +1929,9 @@ export ARM_CLIENT_ID="&#36;{servicePrincipalId:?thiếu servicePrincipalId}"
 export ARM_TENANT_ID="&#36;{tenantId:?thiếu tenantId}"
 export ARM_OIDC_TOKEN="&#36;{idToken:?thiếu idToken}"
 ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
-export ARM_SUBSCRIPTION_ID</code></pre>
+export ARM_SUBSCRIPTION_ID
+# Danh tính chỉ có quyền ở resource group nên không đăng ký được resource provider cấp subscription
+export ARM_RESOURCE_PROVIDER_REGISTRATIONS=none</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account and no Azure Pipelines agent) — on your machine you should see:</strong> after creating a pipeline from this file, a PR runs the two stages Validate and Plan, and the Apply stage shows as "Skipped". The run summary page has the plan attached by <code>uploadsummary</code>. After the merge, the Apply stage appears and stops in a waiting-for-approval state. <strong>Done when:</strong> you can point out which stages run on a PR, which only run after a merge, and where the pipeline is waiting for a human.</p></div>
 <p>The authoring machine can check this YAML file at the syntax level and run <code>shellcheck</code> on each bash snippet inside it (extracted with js-yaml). This is real output; it proves the YAML parses and the bash has no syntax problems, but it does <em>not</em> prove the pipeline works on Azure:</p>
 <div class="out">== azure-pipelines-terraform.yml
@@ -2129,7 +2168,7 @@ $ az policy assignment create --help
                                                                DoNotEnforce, Enroll.  Default:
                                                                Default.</div>
 <ul>
-<li><code>--validation-level ProviderNoRbac</code>: according to the CLI's own description, ARM validates fully but "only checks read permission" on each resource. The intent here: let a read-only PR identity run what-if. Microsoft's what-if page says the default level (Provider) needs the same permissions as a real deployment, and mentions read access (for example the Reader role) for ProviderNoRbac. Verify this yourself: if the real run reports missing permissions, step up to a more privileged identity on the dev resource group only and write down why; do not just hand out Contributor on the whole subscription.</li>
+<li><code>--validation-level ProviderNoRbac</code>: according to the CLI's own description, ARM validates fully but "only checks read permission" on each resource. The intent here: let a read-only PR identity run what-if. Microsoft's what-if page says the default level (Provider) needs the same permissions as a real deployment, and mentions read access (for example the Reader role) for ProviderNoRbac. Verify this yourself: if the real run fails naming <code>Microsoft.Resources/deployments/whatIf/action</code> (or <code>validate/action</code>), Reader does not include that action; add a custom role containing only those two actions on the dev resource group, rather than Contributor.</li>
 <li><code>--confirm-with-what-if</code> (short <code>-c</code>) on <code>az deployment group create</code> runs what-if and then <em>asks</em> whether to continue. Great when you type by hand, but a pipeline has nobody to ask, so the pipeline splits what-if and deploy into two stages with an approval gate between them.</li>
 <li><code>--mode Incremental</code> is written explicitly so readers see at once that nothing outside the template gets deleted. <code>Complete</code> is the dangerous mode covered in 10.1.</li>
 </ul>
@@ -2139,9 +2178,9 @@ $ az policy assignment create --help
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Validate stage</span><span class="lz-v">No service connection. Nothing to lose.</span></div>
 <div class="lz-layer"><span class="lz-k">Plan / WhatIf — <code>sc-labflow-plan</code></span><span class="lz-v">Read access (Reader) on the resource group; for Terraform also the data role <strong>Storage Blob Data Contributor</strong> on the state container, because plan takes the state lock by writing to the blob (lesson 10.2). With <code>-lock=false</code> read access is enough but you lose the lock. If <code>terraform plan</code> reports missing read permission, Reader on the target resource group is the minimum: read the error carefully (it may need reads at a wider scope, such as subscription information or resource provider registration) and fix exactly that; do not rush to upgrade the Plan identity to Contributor. As with Bicep, verify this in your own environment.</span></div>
-<div class="lz-layer"><span class="lz-k">Apply / Deploy — <code>sc-labflow-apply</code></span><span class="lz-v">Contributor on exactly the target resource group, <strong>plus</strong> Storage Blob Data Contributor (or Owner) on exactly the state container, because <code>terraform init</code> and <code>apply</code> use the Entra-authenticated azurerm backend and Contributor has no data-plane rights on blobs (it can neither take the lock nor write the state). The state container usually lives in a separate resource group/storage account, so this role must be assigned separately at container scope; it is not inherited from the target resource group. This service connection is protected by the environment with approval (lessons 9.5, 9.7). Only this pipeline may use it.</span></div>
+<div class="lz-layer"><span class="lz-k">Apply / Deploy — <code>sc-labflow-apply</code></span><span class="lz-v">Contributor on exactly the target resource group, <strong>plus</strong> Storage Blob Data Contributor (or Owner) on exactly the state container, because <code>terraform init</code> and <code>apply</code> use the Entra-authenticated azurerm backend and Contributor has no data-plane rights on blobs (it can neither take the lock nor write the state). The state container usually lives in a separate resource group/storage account, so this role must be assigned separately at container scope; it is not inherited from the target resource group. The approval on the environment does <strong>not</strong> protect this connection: it only gates jobs that declare that environment, and someone who edits the YAML in a PR can call <code>sc-labflow-apply</code> from an ordinary job. So add a <em>Branch control</em> check (<code>refs/heads/main</code>) on the service connection itself (lesson 9.7), and permit only this pipeline to use it.</span></div>
 </div>
-<p>Why split? Because the pipeline code <em>lives inside the PR</em>. Anyone who opens a PR can edit <code>azure-pipelines.yml</code> or <code>main.tf</code> in their branch, and the PR run will execute that code with the Plan step's identity. If that identity is Contributor, a malicious PR or one mischievous <code>local-exec</code> line is enough to delete a whole resource group before anyone reviews. A read-only identity cannot write anything even if the code is changed. This is the <em>least privilege</em> principle you learned for IAM, applied to a pipeline.</p>
+<p>Why split? Because the pipeline code <em>lives inside the PR</em>. Anyone who opens a PR can edit <code>azure-pipelines.yml</code> or <code>main.tf</code> in their branch, and the PR run will execute that code with the Plan step's identity. If that identity is Contributor, a malicious PR or one mischievous <code>local-exec</code> line is enough to delete a whole resource group before anyone reviews. A read-only identity cannot change any resource even if the code is changed. One gap remains with Terraform: to take the lock, the Plan identity can read <em>and</em> write the state blob, and state holds secrets, so keep PRs to trusted people, keep one container per environment, and keep blob versioning on. This is the <em>least privilege</em> principle you learned for IAM, applied to a pipeline.</p>
 <p>One more note: the official description of the Contributor role is that it manages all resources but <em>does not allow assigning roles</em> in Azure RBAC. If your IaC creates role assignments (for example granting a role to an App Service's managed identity), the Apply identity needs a separate permission for that (an RBAC-focused role, limited to exactly that resource group), not Contributor upgraded to Owner.</p>
 <p>The same goes for Azure Policy: <code>Microsoft.Authorization/*/write</code> covers policyDefinitions and policyAssignments too, so Contributor <em>cannot</em> create the <code>azurerm_policy_definition</code> and <code>azurerm_resource_group_policy_assignment</code> shown in the Azure Policy section below. Creating policy definitions/assignments needs <strong>Resource Policy Contributor</strong>, or Owner at exactly that scope. Best practice: let a separate pipeline or identity own policy, <em>not</em> the same stack as LabFlow's workload Apply; the <code>policy.tf</code> below is an example for that separate policy pipeline.</p>
 
@@ -2261,8 +2300,9 @@ az storage account create --resource-group rg-labflow-iac-lab --name "stlabflowp
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> the first two commands print JSON for the resource group and the policy definition; the assignment command prints assignment JSON pointing at the resource group. Creating a storage account <em>without a tag</em> must fail with a message saying the request was blocked by a policy and naming <code>labflow-require-owner-tag</code> (a 403 error per the effect-deny page). The command with <code>--tags owner=cuong</code> succeeds. After assigning, it may take a while to take effect; if the first attempt still succeeds, wait and try again. <strong>Done when:</strong> you see both: one attempt blocked for the missing tag, one success with the tag.</p></div>
 <p>Then the pipeline part, in this order:</p>
 <ol>
+<li>Prepare what the pipeline identities cannot create themselves. Terraform version: if you cleaned up lesson 10.2, rebuild the state storage and run <code>terraform apply</code> once from your machine, so <code>rg-labflow-dev</code> exists and is in the state; commit <code>.terraform.lock.hcl</code> and the filled-in <code>backend.hcl</code>. Bicep version: create <code>rg-labflow-dev</code> with <code>az group create</code>. Contributor on one resource group cannot create a resource group.</li>
 <li>Put <code>azure-pipelines-terraform.yml</code> (or the Bicep version) into the repo in Azure Repos and create a pipeline from the YAML file.</li>
-<li>Create the two service connections, read-only and write, as in the "two identities" table (<code>sc-labflow-plan</code>, <code>sc-labflow-apply</code>), granting roles on this lesson's resource group only, not the whole subscription.</li>
+<li>Create the two service connections, read-only and write, as in the "two identities" table (<code>sc-labflow-plan</code>, <code>sc-labflow-apply</code>), granting roles on <code>rg-labflow-dev</code> and the state container only, not the whole subscription. On <code>sc-labflow-apply</code> open Approvals and checks and add <em>Branch control</em> with <code>refs/heads/main</code>.</li>
 <li>Create the environment <code>labflow-iac-prod</code>, add an Approvals check with an approver other than yourself (if it is only you, note this as a limitation of the lab; see the option that allows or forbids approvers approving their own runs on the approvals page). Add Exclusive lock.</li>
 <li>Add the "Build validation" branch policy on main pointing at this pipeline (lesson 8.2). Open a PR that changes a tag, read the plan in the summary, merge, read the plan on main, approve, watch apply.</li>
 </ol>
@@ -2270,10 +2310,14 @@ az storage account create --resource-group rg-labflow-iac-lab --name "stlabflowp
 <p>Remember to <strong>clean up</strong> as soon as you finish so it costs nothing (the variable <code>RG_ID</code> comes from the earlier part; in a new shell, recompute it with <code>az group show</code>):</p>
 <pre><code class="language-bash">az policy assignment delete --name labflow-require-owner-tag --scope "$RG_ID"
 az policy definition delete --name labflow-require-owner-tag
-az group delete --name rg-labflow-iac-lab --yes</code></pre>
+az group delete --name rg-labflow-iac-lab --yes
+# Nếu đã làm phần pipeline: xoá tiếp hai nhóm này, rồi xoá sc-labflow-plan, sc-labflow-apply
+# (Project settings &gt; Service connections) cùng danh tính của chúng
+az group delete --name rg-labflow-dev --yes
+az group delete --name rg-tfstate --yes</code></pre>
 
 <h3>The attacker's corner: the pipeline is where keys concentrate, so it is a target</h3>
-<p>A related real incident: <strong>Codecov, 2021</strong>. According to Codecov's official security update page, the Bash Uploader script was modified to send CI environment variables (where secrets live) out, and customers were advised to rotate all CI secrets. The lesson for IaC: a pipeline runs code downloaded from outside, and if it holds long-lived keys (a client secret, a storage account key) then an attacker gets the keys, not just one run. The defenses you already have: use federation (lesson 9.4), a read-only Plan identity so a hijacked run still cannot write, an Apply identity usable only inside an environment with approval, pinned versions of tasks/Terraform (the template uses <code>terraformVersion: 1.5.7</code>, not "latest"), and never printing secret values to the log.</p>
+<p>A related real incident: <strong>Codecov, 2021</strong>. According to Codecov's official security update page, the Bash Uploader script was modified to send CI environment variables (where secrets live) out, and customers were advised to rotate all CI secrets. The lesson for IaC: a pipeline runs code downloaded from outside, and if it holds long-lived keys (a client secret, a storage account key) then an attacker gets the keys, not just one run. The defenses you already have: use federation (lesson 9.4), a read-only Plan identity so a hijacked run still cannot write, an Apply identity whose service connection only accepts runs from <code>main</code> and whose job waits for approval, pinned versions of tasks/Terraform (the template uses <code>terraformVersion: 1.5.7</code>, not "latest"), and never printing secret values to the log.</p>
 
 <h3>What if…?</h3>
 <ul>
@@ -2300,7 +2344,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 <p><strong>1. (Intern/fresher) "Why not let the pipeline apply straight on merge?"</strong><br>Sample: because apply changes production and needs a human to read the plan and approve; the pipeline should only plan on the PR and apply after approval at the environment. <em>Follow-up:</em> "Approve what?" — the plan on main, and apply exactly that plan. <em>Common mistake:</em> saying "to be faster", or forgetting that the plan on the PR may differ from the plan at merge time.</p>
 <p><strong>2. (Intern/fresher) "How is Azure Policy different from RBAC?"</strong><br>Sample: RBAC answers "who may do what", Policy answers "what must the resource look like"; a person with Contributor still gets blocked by Policy if they create a resource that breaks a rule. <em>Follow-up:</em> "deny versus audit?" — deny blocks the request, audit only records non-compliance. <em>Common mistake:</em> thinking Policy grants permissions.</p>
 <p><strong>3. (1–2 years) "The plan was approved but apply says 'Saved plan is stale'. What do you do?"</strong><br>Sample: the state changed after the plan was created (someone else applied, or drift); do not force it, run plan again on main and approve again. <em>Follow-up:</em> "Why not remove that mechanism?" — because it guarantees that what was approved is what gets applied. <em>Common mistake:</em> switching to <code>apply -auto-approve</code> with no plan file to "dodge the error".</p>
-<p><strong>4. (3+ years) "Design the permissions for an IaC pipeline with several environments."</strong><br>Sample: split a read-only Plan identity from a write-capable Apply identity, one pair per environment, Apply usable only inside an environment with approval, federation instead of secrets, Policy at the management group as a common net, separate state per environment, a shared pipeline template. <em>Follow-up:</em> "Pipeline code is in the PR, so what permission does a stranger's code run with?" — the PR identity has no write permission and checks protect the pipeline resources (lesson 9.7). <em>Common mistake:</em> one Owner service connection for everything.</p>
+<p><strong>4. (3+ years) "Design the permissions for an IaC pipeline with several environments."</strong><br>Sample: split a read-only Plan identity from a write-capable Apply identity, one pair per environment, Apply behind an environment approval plus Branch control on its service connection, federation instead of secrets, Policy at the management group as a common net, separate state per environment, a shared pipeline template. <em>Follow-up:</em> "Pipeline code is in the PR, so what permission does a stranger's code run with?" — the PR identity has no write permission and checks protect the pipeline resources (lesson 9.7). <em>Common mistake:</em> one Owner service connection for everything.</p>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
@@ -2327,7 +2371,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 <ul>
 <li>The standard line: static checks and plan/what-if on the PR; after the merge, plan again on main, the approver reads it, then apply.</li>
 <li>Apply must use exactly the approved plan (Terraform: <code>-out</code> then apply the file; a plan that no longer matches the state is rejected as "stale"); Bicep has no plan file, so shorten the gap between what-if and deploy.</li>
-<li>Split identities: Validate has no permission, Plan is read-only, Apply can write but is usable only in an environment with approval.</li>
+<li>Split identities: Validate has no permission, Plan is read-only, Apply can write, so it sits behind an environment approval <em>and</em> a Branch control check on its service connection.</li>
 <li>Azure Policy blocks bad configuration at ARM for every path; deny blocks, audit only records; try audit or DoNotEnforce before turning on deny.</li>
 <li>A green plan does not guarantee apply will pass policy; a plan-JSON gate in the pipeline is the early layer, Policy is the real layer.</li>
 <li>For one VPS and one person, a script with checks is enough; an approval line is worth it with many people, many environments, or a client who needs traceability.</li>
@@ -2344,6 +2388,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 <div class="ml-vi">
 <span class="eyebrow">Chương 10 · Bài 10.3 · Infrastructure as Code trên Azure</span>
 <h2>Hạ tầng cũng đi qua cổng duyệt: plan trên PR, apply sau khi có người gật đầu, và policy chặn cấu hình sai</h2>
+<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul><li><strong>Phút 16:33 · 20:28 · 24:34</strong>, video nói: khoá Apply bằng environment có duyệt là đủ.<br><strong>Đúng là:</strong> duyệt của environment chỉ gác job khai environment đó; một job khác trong PR vẫn gọi được kết nối Apply. Phải gắn thêm <strong>Branch control</strong> ngay trên service connection <code>sc-labflow-apply</code>.</li><li><strong>Phút 16:24</strong>, video nói: danh tính Plan chỉ đọc nên PR bị chiếm không thể ghi.<br><strong>Đúng là:</strong> với Terraform, danh tính Plan vẫn ghi được blob state (để lấy khoá state), nên vẫn phải bảo vệ nó.</li></ul></div>
 <p class="lead">Bài 10.1 cho bạn Bicep, bài 10.2 cho bạn Terraform với state trên Blob. Cả hai mới chạy từ máy bạn. Bài này đưa chúng vào <strong>Azure Pipelines</strong> theo cách đội thật làm: mở Pull Request (PR) thì pipeline chỉ <em>xem trước</em> thay đổi (plan hoặc what-if), merge xong mới <em>áp dụng</em> (apply) và chỉ sau khi người có thẩm quyền duyệt ở environment, còn <strong>Azure Policy</strong> đứng ở cửa Azure để chặn cấu hình sai dù ai gửi yêu cầu. Học xong bạn đọc được một pipeline IaC ba stage, hiểu vì sao phải apply <em>đúng bản plan đã duyệt</em>, tách quyền "xem" khỏi quyền "sửa", và trả lời được câu phỏng vấn "ai được phép thay đổi hạ tầng production và bằng cách nào".</p>
 
 <h3>Tuần đầu OJT: bạn sửa một dòng, và một database biến mất (tình huống giả định)</h3>
@@ -2502,7 +2547,9 @@ export ARM_CLIENT_ID="&#36;{servicePrincipalId:?thiếu servicePrincipalId}"
 export ARM_TENANT_ID="&#36;{tenantId:?thiếu tenantId}"
 export ARM_OIDC_TOKEN="&#36;{idToken:?thiếu idToken}"
 ARM_SUBSCRIPTION_ID="$(az account show --query id -o tsv)"
-export ARM_SUBSCRIPTION_ID</code></pre>
+export ARM_SUBSCRIPTION_ID
+# Danh tính chỉ có quyền ở resource group nên không đăng ký được resource provider cấp subscription
+export ARM_RESOURCE_PROVIDER_REGISTRATIONS=none</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure, không có agent Azure Pipelines) — trên máy bạn, cần thấy:</strong> sau khi tạo pipeline từ tệp này, một PR chạy hai stage Validate và Plan, còn stage Apply hiện là "Skipped". Trang tóm tắt lần chạy có phần plan đính kèm bởi <code>uploadsummary</code>. Sau khi merge, stage Apply xuất hiện và dừng ở trạng thái chờ duyệt. <strong>Đạt khi:</strong> bạn tự chỉ ra được stage nào chạy ở PR, stage nào chỉ chạy sau merge, và chỗ nào pipeline đang đợi một con người.</p></div>
 <p>Máy soạn có thể kiểm tệp YAML này ở mức cú pháp và chạy <code>shellcheck</code> trên từng đoạn bash bên trong (đã tách bằng js-yaml). Đây là output thật; nó chứng minh YAML đọc được và script bash không có lỗi cú pháp, <em>chưa</em> chứng minh pipeline chạy đúng trên Azure:</p>
 <div class="out">== azure-pipelines-terraform.yml
@@ -2739,7 +2786,7 @@ $ az policy assignment create --help
                                                                DoNotEnforce, Enroll.  Default:
                                                                Default.</div>
 <ul>
-<li><code>--validation-level ProviderNoRbac</code>: theo mô tả của chính CLI, ARM kiểm tra đầy đủ nhưng "chỉ kiểm quyền đọc" trên từng tài nguyên. Ý đồ của bài: cho danh tính PR chỉ có quyền đọc chạy what-if. Trang what-if của Microsoft nói mức mặc định (Provider) cần quyền như khi triển khai thật, và nhắc quyền đọc (ví dụ role Reader) cho mức ProviderNoRbac. Đây là điểm bạn nên tự kiểm: nếu lần chạy thật báo thiếu quyền, hạ xuống cấp danh tính cao hơn ở resource group dev và ghi lại lý do, đừng tự cấp Contributor cho cả subscription.</li>
+<li><code>--validation-level ProviderNoRbac</code>: theo mô tả của chính CLI, ARM kiểm tra đầy đủ nhưng "chỉ kiểm quyền đọc" trên từng tài nguyên. Ý đồ của bài: cho danh tính PR chỉ có quyền đọc chạy what-if. Trang what-if của Microsoft nói mức mặc định (Provider) cần quyền như khi triển khai thật, và nhắc quyền đọc (ví dụ role Reader) cho mức ProviderNoRbac. Đây là điểm bạn nên tự kiểm: nếu lần chạy thật lỗi và nêu tên <code>Microsoft.Resources/deployments/whatIf/action</code> (hay <code>validate/action</code>) thì đó là action Reader không có; hãy thêm một custom role chỉ gồm hai action ấy ở resource group dev, đừng cấp Contributor.</li>
 <li><code>--confirm-with-what-if</code> (viết tắt <code>-c</code>) trên <code>az deployment group create</code> làm what-if rồi <em>hỏi</em> bạn có tiếp tục không. Rất hợp khi bạn gõ tay, nhưng pipeline không có ai để hỏi, nên pipeline tách what-if và deploy thành hai stage với một cổng duyệt giữa chúng.</li>
 <li><code>--mode Incremental</code> ghi tường minh để người đọc thấy ngay: không có dòng nào xoá tài nguyên ngoài mẫu. <code>Complete</code> là chế độ nguy hiểm đã nói ở 10.1.</li>
 </ul>
@@ -2749,9 +2796,9 @@ $ az policy assignment create --help
 <div class="lz-stack">
 <div class="lz-layer"><span class="lz-k">Stage Validate</span><span class="lz-v">Không dùng service connection. Không có quyền nào để mất.</span></div>
 <div class="lz-layer"><span class="lz-k">Plan / WhatIf — <code>sc-labflow-plan</code></span><span class="lz-v">Quyền đọc (Reader) trên resource group; với Terraform thêm role data <strong>Storage Blob Data Contributor</strong> trên container state vì plan lấy khoá state bằng cách ghi lên blob (bài 10.2). Dùng <code>-lock=false</code> thì chỉ cần đọc nhưng mất khoá. Nếu <code>terraform plan</code> báo thiếu quyền đọc, Reader ở resource group đích là mức tối thiểu: hãy đọc kỹ lỗi (có thể cần đọc ở phạm vi rộng hơn như thông tin subscription hoặc việc đăng ký resource provider) và xử lý đúng chỗ đó; đừng vội nâng danh tính Plan lên Contributor. Cũng như với Bicep, hãy tự kiểm trên môi trường của bạn.</span></div>
-<div class="lz-layer"><span class="lz-k">Apply / Deploy — <code>sc-labflow-apply</code></span><span class="lz-v">Contributor trên đúng resource group đích, <strong>cộng</strong> Storage Blob Data Contributor (hoặc Owner) trên đúng container state, vì <code>terraform init</code> và <code>apply</code> dùng backend azurerm xác thực bằng Entra, và Contributor không có quyền data-plane trên blob (không lấy được khoá, không ghi được state). Container state thường nằm ở resource group/storage account riêng, nên role này phải gán riêng ở phạm vi container, không thừa hưởng từ resource group đích. Service connection này được bảo vệ bằng environment có duyệt (bài 9.5, 9.7). Chỉ pipeline này được phép dùng nó.</span></div>
+<div class="lz-layer"><span class="lz-k">Apply / Deploy — <code>sc-labflow-apply</code></span><span class="lz-v">Contributor trên đúng resource group đích, <strong>cộng</strong> Storage Blob Data Contributor (hoặc Owner) trên đúng container state, vì <code>terraform init</code> và <code>apply</code> dùng backend azurerm xác thực bằng Entra, và Contributor không có quyền data-plane trên blob (không lấy được khoá, không ghi được state). Container state thường nằm ở resource group/storage account riêng, nên role này phải gán riêng ở phạm vi container, không thừa hưởng từ resource group đích. Approval ở environment <strong>không</strong> bảo vệ được connection này: nó chỉ gác job nào khai environment đó, còn người sửa YAML trong PR có thể gọi <code>sc-labflow-apply</code> từ một job thường. Vì vậy phải gắn check <em>Branch control</em> (<code>refs/heads/main</code>) ngay trên service connection (bài 9.7), và chỉ cho pipeline này dùng nó.</span></div>
 </div>
-<p>Vì sao tách? Vì mã pipeline <em>nằm trong PR</em>. Ai mở PR đều có thể sửa <code>azure-pipelines.yml</code> hay <code>main.tf</code> trong nhánh của họ, và lần chạy PR sẽ thực thi chính mã đó với danh tính của bước Plan. Nếu danh tính ấy là Contributor, một PR độc hại hoặc một dòng <code>local-exec</code> nghịch ngợm đủ để xoá cả resource group trước cả khi có ai review. Danh tính chỉ-đọc thì dù mã bị đổi cũng không ghi được gì. Đây là nguyên tắc <em>quyền tối thiểu</em> bạn đã học ở IAM, áp lên pipeline.</p>
+<p>Vì sao tách? Vì mã pipeline <em>nằm trong PR</em>. Ai mở PR đều có thể sửa <code>azure-pipelines.yml</code> hay <code>main.tf</code> trong nhánh của họ, và lần chạy PR sẽ thực thi chính mã đó với danh tính của bước Plan. Nếu danh tính ấy là Contributor, một PR độc hại hoặc một dòng <code>local-exec</code> nghịch ngợm đủ để xoá cả resource group trước cả khi có ai review. Danh tính chỉ-đọc thì dù mã bị đổi cũng không sửa được tài nguyên nào. Với Terraform vẫn còn một kẽ hở: để giữ khoá, danh tính Plan đọc <em>và</em> ghi được blob state, mà state chứa bí mật; vì vậy chỉ cho người tin cậy mở PR, mỗi môi trường một container riêng, và bật versioning cho blob. Đây là nguyên tắc <em>quyền tối thiểu</em> bạn đã học ở IAM, áp lên pipeline.</p>
 <p>Lưu ý thêm: mô tả chính thức của role Contributor là quản lý mọi tài nguyên nhưng <em>không cho gán role</em> trong Azure RBAC. Nếu mã IaC của bạn tạo role assignment (ví dụ gán quyền cho managed identity của App Service), danh tính Apply cần quyền riêng cho việc đó (role chuyên về RBAC, giới hạn ở đúng resource group), không phải nâng Contributor lên Owner.</p>
 <p>Tương tự với Azure Policy: <code>Microsoft.Authorization/*/write</code> bao gồm cả policyDefinitions và policyAssignments, nên Contributor <em>không</em> tạo được <code>azurerm_policy_definition</code> và <code>azurerm_resource_group_policy_assignment</code> ở mục Azure Policy bên dưới. Tạo định nghĩa/gán chính sách cần <strong>Resource Policy Contributor</strong>, hoặc Owner ở đúng phạm vi. Cách tốt nhất: để một pipeline hoặc danh tính riêng quản policy, <em>không</em> nhét chung stack với Apply workload của LabFlow; <code>policy.tf</code> bên dưới là ví dụ cho pipeline policy riêng đó.</p>
 
@@ -2871,8 +2918,9 @@ az storage account create --resource-group rg-labflow-iac-lab --name "stlabflowp
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> hai lệnh đầu in JSON của resource group và của policy definition; lệnh gán in JSON assignment trỏ vào resource group. Lệnh tạo storage account <em>không có tag</em> phải thất bại với thông báo cho biết yêu cầu bị policy chặn và nêu tên <code>labflow-require-owner-tag</code> (theo trang effect-deny là lỗi 403). Lệnh có <code>--tags owner=cuong</code> thì thành công. Sau khi gán, có thể cần chờ một lúc mới có hiệu lực; nếu lần thử đầu vẫn tạo được, chờ rồi thử lại. <strong>Đạt khi:</strong> bạn thấy cả hai: một lần bị chặn vì thiếu tag, một lần thành công khi có tag.</p></div>
 <p>Rồi phần pipeline, làm theo thứ tự này:</p>
 <ol>
+<li>Chuẩn bị những thứ danh tính pipeline không tự tạo được. Bản Terraform: nếu đã dọn bài 10.2 thì dựng lại nơi cất state và chạy <code>terraform apply</code> một lần từ máy bạn, để <code>rg-labflow-dev</code> tồn tại và nằm trong state; commit <code>.terraform.lock.hcl</code> và <code>backend.hcl</code> đã điền thật. Bản Bicep: tạo <code>rg-labflow-dev</code> bằng <code>az group create</code>. Contributor ở một resource group không tạo được resource group.</li>
 <li>Đưa <code>azure-pipelines-terraform.yml</code> (hoặc bản Bicep) vào repo trong Azure Repos, tạo pipeline từ tệp YAML.</li>
-<li>Tạo hai service connection chỉ-đọc và ghi như bảng "hai danh tính" (<code>sc-labflow-plan</code>, <code>sc-labflow-apply</code>), cấp role đúng resource group của bài này, không cấp cả subscription.</li>
+<li>Tạo hai service connection chỉ-đọc và ghi như bảng "hai danh tính" (<code>sc-labflow-plan</code>, <code>sc-labflow-apply</code>), cấp role đúng ở <code>rg-labflow-dev</code> và container state, không cấp cả subscription. Trên <code>sc-labflow-apply</code>, mở Approvals and checks và thêm <em>Branch control</em> với <code>refs/heads/main</code>.</li>
 <li>Tạo environment <code>labflow-iac-prod</code>, thêm check Approvals với một người duyệt khác bạn (nếu chỉ có mình bạn, ghi nhận đây là hạn chế của lab; xem tuỳ chọn cho phép người duyệt tự duyệt lần chạy của chính họ trong trang approvals). Thêm Exclusive lock.</li>
 <li>Thêm branch policy "Build validation" cho nhánh main trỏ vào pipeline này (bài 8.2). Mở PR đổi một tag, xem plan trong tóm tắt, merge, đọc plan trên main, duyệt, xem apply.</li>
 </ol>
@@ -2880,10 +2928,14 @@ az storage account create --resource-group rg-labflow-iac-lab --name "stlabflowp
 <p>Nhớ <strong>dọn</strong> ngay khi xong để không tốn tiền (tên biến <code>RG_ID</code> lấy từ phần trên; nếu mở shell mới, tính lại bằng <code>az group show</code>):</p>
 <pre><code class="language-bash">az policy assignment delete --name labflow-require-owner-tag --scope "$RG_ID"
 az policy definition delete --name labflow-require-owner-tag
-az group delete --name rg-labflow-iac-lab --yes</code></pre>
+az group delete --name rg-labflow-iac-lab --yes
+# Nếu đã làm phần pipeline: xoá tiếp hai nhóm này, rồi xoá sc-labflow-plan, sc-labflow-apply
+# (Project settings &gt; Service connections) cùng danh tính của chúng
+az group delete --name rg-labflow-dev --yes
+az group delete --name rg-tfstate --yes</code></pre>
 
 <h3>Góc kẻ xấu: pipeline là nơi tập trung chìa khoá, nên là mục tiêu</h3>
-<p>Sự cố thật liên quan: <strong>Codecov, 2021</strong>. Theo trang security update chính thức của Codecov, script Bash Uploader bị sửa đổi để gửi biến môi trường của CI (nơi chứa bí mật) ra ngoài; khách hàng được khuyến cáo xoay toàn bộ bí mật CI. Bài học cho IaC: pipeline chạy mã tải từ ngoài, và nếu nó cầm chìa khoá sống lâu (client secret, khoá tài khoản storage) thì kẻ xấu lấy được chìa khoá chứ không chỉ một lần chạy. Cách phòng bạn đã có: dùng federation (bài 9.4), danh tính Plan chỉ-đọc để một lần chạy bị chiếm cũng không ghi được, danh tính Apply chỉ dùng được trong environment có duyệt, ghim phiên bản task/Terraform (mẫu dùng <code>terraformVersion: 1.5.7</code>, không "mới nhất"), và không in giá trị bí mật ra log.</p>
+<p>Sự cố thật liên quan: <strong>Codecov, 2021</strong>. Theo trang security update chính thức của Codecov, script Bash Uploader bị sửa đổi để gửi biến môi trường của CI (nơi chứa bí mật) ra ngoài; khách hàng được khuyến cáo xoay toàn bộ bí mật CI. Bài học cho IaC: pipeline chạy mã tải từ ngoài, và nếu nó cầm chìa khoá sống lâu (client secret, khoá tài khoản storage) thì kẻ xấu lấy được chìa khoá chứ không chỉ một lần chạy. Cách phòng bạn đã có: dùng federation (bài 9.4), danh tính Plan chỉ-đọc để một lần chạy bị chiếm cũng không ghi được, danh tính Apply có service connection chỉ nhận lần chạy từ <code>main</code> và job phải chờ duyệt, ghim phiên bản task/Terraform (mẫu dùng <code>terraformVersion: 1.5.7</code>, không "mới nhất"), và không in giá trị bí mật ra log.</p>
 
 <h3>Nếu… thì sao?</h3>
 <ul>
@@ -2910,7 +2962,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 <p><strong>1. (Intern/fresher) "Vì sao không để pipeline apply thẳng khi merge?"</strong><br>Mẫu: vì apply thay đổi production, cần một con người xem plan và duyệt; pipeline chỉ nên plan trên PR, apply sau khi duyệt ở environment. <em>Đào sâu:</em> "Duyệt cái gì?" — bản plan trên main, và apply đúng bản đó. <em>Lỗi hay gặp:</em> nói "để cho nhanh" hoặc quên rằng plan trên PR có thể khác plan lúc merge.</p>
 <p><strong>2. (Intern/fresher) "Azure Policy khác RBAC thế nào?"</strong><br>Mẫu: RBAC trả lời "ai được làm gì", Policy trả lời "tài nguyên phải trông ra sao"; một người có quyền Contributor vẫn bị Policy chặn nếu tạo tài nguyên sai luật. <em>Đào sâu:</em> "deny khác audit?" — deny chặn yêu cầu, audit chỉ ghi không tuân thủ. <em>Lỗi hay gặp:</em> nhầm Policy là thứ cấp quyền.</p>
 <p><strong>3. (1–2 năm) "Plan đã duyệt rồi mà apply báo 'Saved plan is stale', xử lý?"</strong><br>Mẫu: state đã đổi sau khi plan được tạo (người khác apply, hoặc drift); không ép apply, chạy plan lại trên main và duyệt lại. <em>Đào sâu:</em> "Vì sao không bỏ cơ chế đó?" — vì nó bảo đảm cái được duyệt là cái được áp. <em>Lỗi hay gặp:</em> đổi sang <code>apply -auto-approve</code> không tệp plan để "né lỗi".</p>
-<p><strong>4. (3+ năm) "Thiết kế phân quyền cho pipeline IaC nhiều môi trường?"</strong><br>Mẫu: tách danh tính Plan chỉ-đọc và Apply ghi-được, mỗi môi trường một cặp, Apply chỉ dùng được trong environment có duyệt, federation thay secret, Policy ở management group làm lưới chung, state riêng cho từng môi trường, template pipeline dùng chung. <em>Đào sâu:</em> "Mã pipeline nằm trong PR thì ngăn người lạ chạy mã của họ với quyền gì?" — danh tính PR không có quyền ghi và các check bảo vệ tài nguyên pipeline (bài 9.7). <em>Lỗi hay gặp:</em> một service connection Owner cho tất cả.</p>
+<p><strong>4. (3+ năm) "Thiết kế phân quyền cho pipeline IaC nhiều môi trường?"</strong><br>Mẫu: tách danh tính Plan chỉ-đọc và Apply ghi-được, mỗi môi trường một cặp, Apply nằm sau approval của environment cộng Branch control trên chính service connection, federation thay secret, Policy ở management group làm lưới chung, state riêng cho từng môi trường, template pipeline dùng chung. <em>Đào sâu:</em> "Mã pipeline nằm trong PR thì ngăn người lạ chạy mã của họ với quyền gì?" — danh tính PR không có quyền ghi và các check bảo vệ tài nguyên pipeline (bài 9.7). <em>Lỗi hay gặp:</em> một service connection Owner cho tất cả.</p>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
@@ -2937,7 +2989,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 <ul>
 <li>Dây chuyền chuẩn: kiểm tĩnh và plan/what-if trên PR; sau merge plan lại trên main, người duyệt đọc rồi mới apply.</li>
 <li>Apply phải dùng đúng bản plan đã duyệt (Terraform: <code>-out</code> rồi apply tệp; plan lệch state thì bị từ chối "stale"); Bicep không có tệp plan nên phải rút ngắn khoảng giữa what-if và deploy.</li>
-<li>Tách danh tính: Validate không quyền, Plan chỉ đọc, Apply ghi nhưng chỉ dùng được ở environment có duyệt.</li>
+<li>Tách danh tính: Validate không quyền, Plan chỉ đọc, Apply ghi được nên phải nằm sau approval của environment <em>và</em> check Branch control trên service connection.</li>
 <li>Azure Policy chặn cấu hình sai ở ARM với mọi đường đi; deny chặn, audit chỉ ghi; thử ở audit hoặc DoNotEnforce trước khi bật deny.</li>
 <li>Plan xanh không bảo đảm apply qua được policy; cổng đọc plan JSON trong pipeline là tầng chặn sớm, Policy là tầng chặn thật.</li>
 <li>Với một VPS một người, script có kiểm tra là đủ; dây chuyền có duyệt đáng giá khi nhiều người, nhiều môi trường, hoặc khách cần truy vết.</li>
@@ -2966,7 +3018,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 
 <h3>Minimum route — follow this order, do not read everything first</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Copy the files, install js-yaml</span><span class="lz-d">Create a folder <code>lab10</code> and copy the files from "The lab files". Run <code>npm init -y</code> then <code>npm install js-yaml</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Step 1</span><span class="lz-t">Copy the files, install js-yaml</span><span class="lz-d">Create a folder <code>lab10</code> and copy the files from "The lab files". Run <code>npm init -y</code> then <code>npm install js-yaml@4</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Step 2</span><span class="lz-t">Part A</span><span class="lz-d">Run <code>node check-iac.mjs ./iac.mjs</code> and fix the three functions until it is green at 29/29. This is the core of the lab.</span></div>
   <div class="lz-step"><span class="lz-k">Step 3</span><span class="lz-t">Part B and Milestone 10</span><span class="lz-d">Only after Part A is green: preview (what-if), build, delete and rebuild the lab resource group, compare the two runs, fill in the <code>moc10.yml</code> card.</span></div>
   <div class="lz-step"><span class="lz-k">Step 4</span><span class="lz-t">Clean up</span><span class="lz-d">Run <code>./lab-10.sh xoa</code>. This lab costs little, but "clean up within the session" is the habit employers want to see.</span></div>
@@ -3014,7 +3066,7 @@ az group delete --name rg-labflow-iac-lab --yes</code></pre>
 </ol>
 
 <h3>The lab files (copy verbatim into your working folder)</h3>
-<p>Create a folder <code>lab10</code>, run <code>npm init -y</code> and <code>npm install js-yaml</code> inside it (commands on your machine, Node 22 or newer; add <code>"type": "module"</code> to <code>package.json</code> so Node can read the <code>.mjs</code> files that use <code>import</code>). The first file is the draft backend. The fake key is just a meaningless phrase, and the file has two deliberate flaws:</p>
+<p>Create a folder <code>lab10</code>, run <code>npm init -y</code> and <code>npm install js-yaml@4</code> inside it (commands on your machine, Node 22 or newer; no change to <code>package.json</code> is needed, because Node always reads <code>.mjs</code> files as ES modules). The first file is the draft backend. The fake key is just a meaningless phrase, and the file has two deliberate flaws:</p>
 <pre><code class="language-text">terraform {
   backend "azurerm" {
     resource_group_name  = "rg-tfstate"
@@ -3181,6 +3233,7 @@ stages:
                       terraform apply -input=false "$PLAN_FILE"
                   env:
                     PLAN_FILE: $(Pipeline.Workspace)/tfplan/tfplan</code></pre>
+<p>This file is shortened for the checker and does not run as it is: the <code>ubuntu-24.04</code> image has no Terraform preinstalled, so each job needs <code>TerraformInstaller@1</code> first, and Terraform needs the <code>ARM_*</code> variables (<code>addSpnToEnvironment: true</code> plus <code>arm-env.sh</code>). For a real run take the full file from lesson 10.3.</p>
 <p>The rule set <code>rules.json</code> that the second function reads:</p>
 <pre><code class="language-json">{
   "protectedTypes": ["azurerm_postgresql_flexible_server", "azurerm_key_vault"],
@@ -3668,7 +3721,7 @@ case "&#36;{1:-}" in
     exit 2
     ;;
 esac</code></pre>
-<p>Step 1 — preview. Replace <code>ten-ban</code> with your name:</p>
+<p>Step 1 — preview. Run <code>chmod +x lab-10.sh</code> once, then replace <code>ten-ban</code> with your name:</p>
 <pre><code class="language-bash">export OWNER=ten-ban
 ./lab-10.sh xem</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> a table with your subscription name and user; then a what-if listing two resources (the managed identity <code>id-labflow-lab10</code> and a storage account whose name starts with <code>stlab10</code>) under Create, and no Delete section. The script creates the empty group before running what-if. For the symbol of each change type see lesson 10.1. <strong>Done when:</strong> you can say why there is no Delete (new group, nothing to delete) and you have copied the names of both resources.</p></div>
@@ -3717,7 +3770,7 @@ const the = process.argv[2] ?? 'moc10.yml';
 const mod = await import(new URL(process.argv[3] ?? './iac.mjs', &#96;file://&#36;{process.cwd()}/&#96;).href);
 const c = yaml.load(readFileSync(the, 'utf8')) ?? {};
 const base = path.dirname(the);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 const e = [];
 const need = (ok, msg) =&gt; { if (!ok) e.push(msg); };
 const str = (x, n = 1) =&gt; typeof x === 'string' &amp;&amp; x.trim().length &gt;= n;
@@ -3866,7 +3919,7 @@ az group exists --name rg-labflow-lab10</code></pre>
 
 <h3>The attacker's corner: the checker is also an attack surface, and it only sees what it is given</h3>
 <p>The lab's checker reads files. A bad actor (or a careless teammate) does not need to break the checker; they only need to give it a different file from what really runs: edit by hand in the portal after the pipeline finishes, put a secret variable in a variable library instead of the YAML, or add a step that downloads a script from the internet and runs it. No rule here catches that. That is why lesson 10.3 adds a layer on the Azure side (Azure Policy) and narrows permissions on the identity side.</p>
-<p>Recall two identity incidents from this course: according to MSRC, Midnight Blizzard (01/2024) got in through an old test account without MFA, and Storm-0558 (07/2023) involved a stolen token signing key. What they share with the lab: the most dangerous thing is often an old key that nobody remembers and that lives for a long time. The lab's <code>BE_SECRET</code> and <code>PL_SECRET</code> are small-scale relatives. Read the originals in the two MSRC link cards below; this lesson adds no detail beyond theirs.</p>
+<p>Recall two identity incidents from this course: according to Microsoft, Midnight Blizzard (01/2024) got in through an old test account (MSRC) without MFA (a detail from the Microsoft Security blog of 25/01/2024, see lesson 2.4), and Storm-0558 (07/2023) involved a stolen token signing key. What they share with the lab: the most dangerous thing is often an old key that nobody remembers and that lives for a long time. The lab's <code>BE_SECRET</code> and <code>PL_SECRET</code> are small-scale relatives. Read the originals in the two MSRC link cards below; this lesson adds no detail beyond theirs.</p>
 
 <h3>✅ Reference solution (read only after you are done)</h3>
 <p>This is <code>iac.solution.mjs</code>, the version with all three functions done. Read it AFTER you try, then compare with yours: yours being different is not wrong, as long as the 29 tests are green and the two reports give 14 and 0.</p>
@@ -4073,7 +4126,7 @@ export function pipelineProblems(doc) {
 
 <h3>Lộ trình tối thiểu — làm theo thứ tự này, đừng đọc hết trước</h3>
 <div class="lz-flow">
-  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Chép tệp, cài js-yaml</span><span class="lz-d">Tạo thư mục <code>lab10</code>, chép các tệp ở mục "Các tệp của lab". Chạy <code>npm init -y</code> rồi <code>npm install js-yaml</code>.</span></div>
+  <div class="lz-step"><span class="lz-k">Bước 1</span><span class="lz-t">Chép tệp, cài js-yaml</span><span class="lz-d">Tạo thư mục <code>lab10</code>, chép các tệp ở mục "Các tệp của lab". Chạy <code>npm init -y</code> rồi <code>npm install js-yaml@4</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 2</span><span class="lz-t">Phần A</span><span class="lz-d">Chạy <code>node check-iac.mjs ./iac.mjs</code>, sửa ba hàm tới khi xanh 29/29. Đây là lõi của lab.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 3</span><span class="lz-t">Phần B và Mốc 10</span><span class="lz-d">Chỉ sau khi Phần A xanh: xem trước (what-if), dựng, xoá, dựng lại nhóm tài nguyên của lab, so hai lần, điền thẻ <code>moc10.yml</code>.</span></div>
   <div class="lz-step"><span class="lz-k">Bước 4</span><span class="lz-t">Dọn</span><span class="lz-d">Chạy <code>./lab-10.sh xoa</code>. Lab ít tốn tiền, nhưng thói quen "dọn ngay trong buổi" là thứ nhà tuyển dụng muốn thấy.</span></div>
@@ -4121,7 +4174,7 @@ export function pipelineProblems(doc) {
 </ol>
 
 <h3>Các tệp của lab (chép nguyên văn vào thư mục làm việc)</h3>
-<p>Tạo thư mục <code>lab10</code>, vào đó chạy <code>npm init -y</code> và <code>npm install js-yaml</code> (lệnh trên máy bạn, cần Node 22 trở lên; thêm <code>"type": "module"</code> vào <code>package.json</code> để Node đọc được tệp <code>.mjs</code> dùng <code>import</code>). Tệp thứ nhất là backend của bản nháp. Chìa khoá giả ở đây chỉ là một câu chữ vô nghĩa, và cố ý có hai lỗi:</p>
+<p>Tạo thư mục <code>lab10</code>, vào đó chạy <code>npm init -y</code> và <code>npm install js-yaml@4</code> (lệnh trên máy bạn, cần Node 22 trở lên; không phải sửa <code>package.json</code>, vì Node luôn đọc tệp <code>.mjs</code> như ES module). Tệp thứ nhất là backend của bản nháp. Chìa khoá giả ở đây chỉ là một câu chữ vô nghĩa, và cố ý có hai lỗi:</p>
 <pre><code class="language-text">terraform {
   backend "azurerm" {
     resource_group_name  = "rg-tfstate"
@@ -4288,6 +4341,7 @@ stages:
                       terraform apply -input=false "$PLAN_FILE"
                   env:
                     PLAN_FILE: $(Pipeline.Workspace)/tfplan/tfplan</code></pre>
+<p>Tệp này đã rút gọn cho bộ kiểm, chép nguyên thì chưa chạy được: ảnh <code>ubuntu-24.04</code> không cài sẵn Terraform nên mỗi job cần bước <code>TerraformInstaller@1</code> trước, và Terraform cần các biến <code>ARM_*</code> (<code>addSpnToEnvironment: true</code> cùng <code>arm-env.sh</code>). Muốn chạy thật thì lấy tệp đầy đủ ở bài 10.3.</p>
 <p>Bộ luật <code>rules.json</code> mà hàm thứ hai đọc:</p>
 <pre><code class="language-json">{
   "protectedTypes": ["azurerm_postgresql_flexible_server", "azurerm_key_vault"],
@@ -4775,7 +4829,7 @@ case "&#36;{1:-}" in
     exit 2
     ;;
 esac</code></pre>
-<p>Bước 1 — xem trước. Thay <code>ten-ban</code> bằng tên bạn:</p>
+<p>Bước 1 — xem trước. Chạy <code>chmod +x lab-10.sh</code> một lần, rồi thay <code>ten-ban</code> bằng tên bạn:</p>
 <pre><code class="language-bash">export OWNER=ten-ban
 ./lab-10.sh xem</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> bảng tên subscription và người dùng của bạn; rồi bản what-if liệt kê hai tài nguyên (managed identity <code>id-labflow-lab10</code> và một storage account tên bắt đầu bằng <code>stlab10</code>) ở mục Create, và không có mục Delete. Script tạo nhóm rỗng trước rồi mới chạy what-if. Ký hiệu từng loại thay đổi xem lại bài 10.1. <strong>Đạt khi:</strong> bạn nói được vì sao không có Delete (nhóm mới, chưa có gì để xoá) và chép được tên hai tài nguyên.</p></div>
@@ -4824,7 +4878,7 @@ const the = process.argv[2] ?? 'moc10.yml';
 const mod = await import(new URL(process.argv[3] ?? './iac.mjs', &#96;file://&#36;{process.cwd()}/&#96;).href);
 const c = yaml.load(readFileSync(the, 'utf8')) ?? {};
 const base = path.dirname(the);
-const rules = JSON.parse(readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'rules.json'), 'utf8'));
+const rules = JSON.parse(readFileSync(new URL('./rules.json', import.meta.url), 'utf8'));
 const e = [];
 const need = (ok, msg) =&gt; { if (!ok) e.push(msg); };
 const str = (x, n = 1) =&gt; typeof x === 'string' &amp;&amp; x.trim().length &gt;= n;
@@ -4973,7 +5027,7 @@ az group exists --name rg-labflow-lab10</code></pre>
 
 <h3>Góc kẻ xấu: bộ kiểm cũng là bề mặt tấn công, và nó chỉ thấy cái được đưa cho nó</h3>
 <p>Bộ kiểm của lab đọc tệp. Kẻ xấu (hay đồng đội lỡ tay) không cần phá bộ kiểm; họ chỉ cần đưa cho nó tệp khác với thứ thật sự chạy: sửa tay trên portal sau khi pipeline xong, đặt một biến bí mật trong thư viện biến thay vì YAML, hay thêm một bước tải script từ mạng về chạy. Không có luật nào ở đây bắt được điều đó. Vì thế bài 10.3 đặt thêm một lớp ở phía Azure (Azure Policy) và khoá quyền ở phía danh tính.</p>
-<p>Còn nhớ hai sự cố về danh tính trong khoá này: theo MSRC, Midnight Blizzard (01/2024) vào được qua một tài khoản thử nghiệm cũ không bật MFA, và Storm-0558 (07/2023) liên quan tới một khoá ký token bị lấy. Điểm chung với lab: thứ nguy hiểm nhất thường là chìa khoá cũ, không ai nhớ, sống lâu. Hai lỗi <code>BE_SECRET</code> và <code>PL_SECRET</code> của lab là họ hàng của chúng ở quy mô nhỏ. Đọc bản gốc ở hai link-card MSRC bên dưới; bài này không thêm chi tiết ngoài bản của họ.</p>
+<p>Còn nhớ hai sự cố về danh tính trong khoá này: theo Microsoft, Midnight Blizzard (01/2024) vào được qua một tài khoản thử nghiệm cũ (trang MSRC) không bật MFA (chi tiết này ở Microsoft Security blog 25/01/2024, xem bài 2.4), và Storm-0558 (07/2023) liên quan tới một khoá ký token bị lấy. Điểm chung với lab: thứ nguy hiểm nhất thường là chìa khoá cũ, không ai nhớ, sống lâu. Hai lỗi <code>BE_SECRET</code> và <code>PL_SECRET</code> của lab là họ hàng của chúng ở quy mô nhỏ. Đọc bản gốc ở hai link-card MSRC bên dưới; bài này không thêm chi tiết ngoài bản của họ.</p>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
 <p>Đây là <code>iac.solution.mjs</code>, bản đã làm đủ ba hàm. Đọc nó SAU khi đã thử, rồi so với bản của bạn: bản của bạn khác không có nghĩa là sai, miễn 29 phép thử xanh và hai báo cáo cho 14 và 0.</p>
@@ -5265,7 +5319,7 @@ export function pipelineProblems(doc) {
             "options": [
               "Go ahead: lines marked with a minus are only a preview of what the template does not manage, and the create command skips them entirely|||Cứ chạy: dòng có dấu trừ chỉ là phần xem trước về thứ mà tệp mẫu không quản lý, và lệnh create sẽ bỏ qua hết chúng",
               "Add the VM to the template as a dependsOn of the web app, so that ARM keeps it safe during the whole deployment|||Thêm VM vào tệp mẫu dưới dạng dependsOn của web app, để ARM giữ nó an toàn trong suốt lần triển khai",
-              "Stop: the minus line comes from --mode Complete, which deletes what the template lacks; use the default Incremental mode or one group per project|||Dừng lại: dòng dấu trừ đến từ --mode Complete, chế độ xoá thứ tệp mẫu không có; hãy dùng Incremental mặc định hoặc mỗi dự án một nhóm riêng",
+              "Stop: the minus line comes from --mode Complete, which deletes what the template lacks; use the default Incremental mode|||Dừng lại: dòng dấu trừ là do --mode Complete, chế độ xoá thứ tệp mẫu không có; hãy dùng Incremental mặc định",
               "Run create with --rollback-on-error, so Azure can undo the deletion later if the team objects to it afterwards|||Chạy create kèm --rollback-on-error, để Azure hoàn tác việc xoá về sau nếu cả đội phản đối việc đó"
             ],
             "correctIndex": 2,
@@ -5290,7 +5344,7 @@ export function pipelineProblems(doc) {
               "It sits in the folder .bicep next to the template; commit that folder to Git to back it up|||Nó nằm trong thư mục .bicep cạnh tệp mẫu; commit thư mục đó vào Git là sao lưu xong",
               "It is the deployment history of the resource group, which ARM reads as the state and locks during each run of a deployment|||Nó chính là lịch sử triển khai của resource group, ARM đọc nó làm state và khoá nó trong mỗi lần triển khai chạy",
               "Bicep stores it in a hidden storage account that Azure creates for the subscription; ask an owner for the key to it|||Bicep cất nó trong một storage account ẩn mà Azure tự tạo cho subscription; hãy xin owner chìa khoá của nó",
-              "There is none: Azure itself is the source of truth, and each deployment compares the template with what exists; keep .bicep in Git, back up data separately|||Không có: chính Azure là nguồn sự thật, mỗi lần triển khai so tệp mẫu với cái đang có; giữ .bicep trong Git, sao lưu dữ liệu riêng"
+              "There is none: Azure is the source of truth, and each deployment compares the template with what already exists there|||Không có: chính Azure là nguồn sự thật, mỗi lần triển khai so tệp mẫu với những gì đang có trên đó"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5300,7 +5354,7 @@ export function pipelineProblems(doc) {
             "question": "A pull request adds this backend block to a Terraform project, and it works on the first try:\n\nbackend \"azurerm\" {\n  resource_group_name  = \"rg-tfstate\"\n  storage_account_name = \"sttfstate1234\"\n  container_name       = \"tfstate\"\n  key                  = \"terraform.tfstate\"\n  access_key           = \"<account key pasted here>\"\n}\n\nWhat do you ask for, and what do you do if it has already been merged?|||Một pull request thêm khối backend sau vào dự án Terraform, và nó chạy được ngay lần đầu:\n\nbackend \"azurerm\" {\n  resource_group_name  = \"rg-tfstate\"\n  storage_account_name = \"sttfstate1234\"\n  container_name       = \"tfstate\"\n  key                  = \"terraform.tfstate\"\n  access_key           = \"<chìa khoá tài khoản dán ở đây>\"\n}\n\nBạn đòi sửa gì, và nếu nó đã merge rồi thì làm gì?",
             "options": [
               "Move the key into a variable marked sensitive = true and reference it as var.access_key inside the backend block, so it never appears in the file|||Chuyển chìa khoá vào một biến đánh dấu sensitive = true rồi gọi var.access_key trong khối backend, để nó không hiện trong tệp",
-              "Remove access_key, use use_azuread_auth = true with a data role, turn off shared-key access; if merged, regenerate the key first|||Bỏ access_key, dùng use_azuread_auth = true cùng một role data, tắt truy cập bằng chìa khoá chung; nếu đã merge thì tạo lại chìa khoá trước",
+              "Remove access_key, use use_azuread_auth = true with a data role, turn off shared-key access; if merged, regenerate the key first|||Bỏ access_key, dùng use_azuread_auth = true cùng một role data, tắt shared key; nếu đã merge thì tạo lại chìa khoá trước",
               "Make the repository private and leave the key in place; a private repository keeps the account key as safe as a vault would|||Chuyển repo sang riêng tư và giữ nguyên chìa khoá tại chỗ; repo riêng tư giữ chìa khoá tài khoản an toàn như một két",
               "Delete the commit with a force push; once the commit is gone from main, nobody else can possibly still have the key|||Xoá commit bằng force push; commit đã biến khỏi main thì không ai khác còn có thể giữ chìa khoá"
             ],
@@ -5311,10 +5365,10 @@ export function pipelineProblems(doc) {
           {
             "question": "A pipeline identity has Contributor on the whole subscription, and the backend uses use_azuread_auth = true. terraform init fails with a 403 error while reading the state blob in container tfstate. What is the most accurate fix?|||Danh tính của pipeline có role Contributor trên cả subscription, và backend dùng use_azuread_auth = true. terraform init lỗi 403 khi đọc blob state trong container tfstate. Cách sửa chính xác nhất là gì?",
             "options": [
-              "Run az login again and retry init; a 403 only means that the Entra ID token has expired in the meantime|||Chạy lại az login rồi thử init lại; 403 chỉ có nghĩa là token Entra ID đã hết hạn trong lúc đó",
+              "Run az login again and retry terraform init; a 403 only means that the Entra ID token has expired in the meantime|||Chạy lại az login rồi thử init lại; 403 chỉ có nghĩa là token Entra ID đã hết hạn trong lúc đó",
               "Switch back to the account key, because Entra ID cannot be used for reading or writing blob state at all|||Quay lại dùng chìa khoá tài khoản, vì Entra ID hoàn toàn không dùng được để đọc hay ghi state trong blob",
               "Raise the identity to Owner on the whole subscription so that no role can be missing from it any more|||Nâng danh tính lên Owner trên cả subscription để không còn role nào có thể thiếu nữa",
-              "Contributor is a management role; blob content needs a data role, so assign Storage Blob Data Contributor on container tfstate and wait a few minutes|||Contributor là role tầng quản trị; nội dung blob cần role data, nên gán Storage Blob Data Contributor trên container tfstate rồi chờ vài phút"
+              "Contributor only manages; assign Storage Blob Data Contributor on container tfstate, then wait a few minutes|||Contributor chỉ là role quản trị; gán Storage Blob Data Contributor trên container tfstate, chờ vài phút"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5323,7 +5377,7 @@ export function pipelineProblems(doc) {
           {
             "question": "A pipeline saves a plan file in stage Plan, a person approves the environment, and stage Apply runs \"terraform apply -input=false tfplan\". It prints:\n\nError: Saved plan is stale\n\nWhile the run waited for approval, a colleague applied another change to the same state from a laptop. What should you do?|||Một pipeline lưu tệp plan ở stage Plan, một người duyệt environment, rồi stage Apply chạy \"terraform apply -input=false tfplan\". Nó in:\n\nError: Saved plan is stale\n\nTrong lúc lần chạy chờ duyệt, một đồng đội đã apply thêm một thay đổi khác lên cùng state từ máy xách tay. Bạn nên làm gì?",
             "options": [
-              "Treat it as a safety feature: the plan that was reviewed no longer matches reality, so run plan again, review it again, and approve again|||Coi đó là tính năng an toàn: bản plan đã được đọc không còn khớp thực tế, nên chạy lại plan, đọc lại và duyệt lại",
+              "Treat it as a safety feature: the reviewed plan no longer matches reality, so plan, review and approve again|||Coi đó là tính năng an toàn: bản plan đã đọc hết khớp thực tế, nên plan lại, đọc lại, duyệt lại",
               "Run terraform force-unlock with the ID in the message, because a stale plan means the state is still locked|||Chạy terraform force-unlock với ID trong thông báo, vì plan cũ nghĩa là state vẫn đang bị khoá",
               "Delete the tfplan artifact and run \"terraform apply -auto-approve\" so that a fresh plan is applied without asking|||Xoá artifact tfplan rồi chạy \"terraform apply -auto-approve\" để một plan mới được áp mà không hỏi",
               "Give the apply identity the Owner role, because \"stale\" is a permission error on the state blob|||Cấp role Owner cho danh tính apply, vì \"stale\" là lỗi quyền trên blob state"
@@ -5337,7 +5391,7 @@ export function pipelineProblems(doc) {
             "options": [
               "Run the pipeline again without changes; a policy error on the first attempt is usually only a temporary glitch|||Chạy lại pipeline không đổi gì; lỗi policy ở lần thử đầu thường chỉ là trục trặc tạm thời",
               "Give the apply identity the Owner role so that it is allowed to override the policy that blocked the request|||Cấp role Owner cho danh tính apply để nó được phép vượt qua chính sách đã chặn yêu cầu",
-              "Read the error that names the policy and fix the code to comply (add the owner tag); plan does not predict every violation|||Đọc lỗi vì nó nêu tên policy, rồi sửa mã cho tuân thủ (thêm tag owner); plan không báo trước mọi vi phạm",
+              "Read the policy name in the error and add the owner tag to the code; plan does not predict every violation|||Đọc tên policy trong lỗi rồi thêm tag owner vào mã cho tuân thủ; plan không báo trước mọi vi phạm",
               "Report a bug in Terraform, because a correct plan must never fail later when the same code is applied|||Báo lỗi cho Terraform, vì một plan đúng thì không bao giờ được lỗi sau đó khi áp cùng đoạn mã"
             ],
             "correctIndex": 2,
@@ -5345,10 +5399,10 @@ export function pipelineProblems(doc) {
             "explanation": "Azure Policy sits in Azure, not in the pipeline: a deny rule answers when the request reaches ARM, which is at apply time, for every path (portal, CLI, pipeline), and a role does not override it (option B). The documentation does not promise that plan or what-if announce every violation (option D). The error names the policy, so read it and make the code comply. Option A is tempting because the pipeline is usually where trouble starts, but a policy answers the same way every time. Roll out a new policy in audit mode or with DoNotEnforce before turning on deny. Lesson 10.3.|||Azure Policy nằm ở Azure chứ không ở pipeline: một luật deny trả lời khi yêu cầu tới ARM, tức lúc apply, với mọi đường đi (portal, CLI, pipeline), và role không vượt được nó (phương án B). Tài liệu không cam kết plan hay what-if báo trước mọi vi phạm (phương án D). Thông báo lỗi nêu tên policy, nên hãy đọc nó và sửa mã cho tuân thủ. Phương án A hấp dẫn vì pipeline thường là nơi rắc rối bắt đầu, nhưng policy trả lời giống nhau mọi lần. Chính sách mới nên chạy ở chế độ audit hoặc DoNotEnforce trước khi bật deny. Bài 10.3."
           },
           {
-            "question": "In the lab you delete resource group rg-labflow-lab10 and deploy the same Bicep file again; the web app comes back. A manager says: \"So infrastructure as code means we no longer need backups.\" What is accurate?|||Trong lab bạn xoá resource group rg-labflow-lab10 rồi triển khai lại đúng tệp Bicep đó; web app trở lại. Một quản lý nói: \"Vậy hạ tầng là mã nghĩa là mình không cần sao lưu nữa.\" Điều nào đúng?",
+            "question": "In the lab you delete resource group rg-labflow-lab10 and deploy the same Bicep file again; the storage account and the managed identity come back. A manager says: \"So infrastructure as code means we no longer need backups.\" What is accurate?|||Trong lab bạn xoá resource group rg-labflow-lab10 rồi triển khai lại đúng tệp Bicep đó; storage account và managed identity trở lại. Một quản lý nói: \"Vậy hạ tầng là mã nghĩa là mình không cần sao lưu nữa.\" Điều nào đúng?",
             "options": [
               "Correct: the template also contains the data, so a redeployment restores blobs and databases as well as the shape|||Đúng: tệp mẫu chứa luôn dữ liệu, nên triển khai lại khôi phục cả blob lẫn cơ sở dữ liệu chứ không chỉ hình dạng",
-              "Wrong: a rebuild gives new empty resources and a new principalId, so role assignments must be redone, and data needs backup plus a restore drill|||Sai: dựng lại cho ra tài nguyên mới, trống, principalId mới, nên phải gán quyền lại, còn dữ liệu cần sao lưu và một lần diễn tập phục hồi",
+              "Wrong: the new resources are empty and the identity has a new principalId; data needs backups and a restore drill|||Sai: tài nguyên mới thì trống, principalId cũng mới; dữ liệu cần sao lưu và một lần diễn tập phục hồi",
               "Correct, as long as the deployment used --mode Complete, because that mode also restores data that was deleted|||Đúng, miễn là lần triển khai dùng --mode Complete, vì chế độ đó cũng khôi phục dữ liệu đã bị xoá",
               "Wrong only for databases; blob data does come back, because ARM keeps a copy of it in the deployment history|||Chỉ sai với cơ sở dữ liệu; dữ liệu blob thì quay lại, vì ARM giữ một bản của nó trong lịch sử triển khai"
             ],

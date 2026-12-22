@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 8 · Lesson 8.1 · Azure Boards</span>
 <h2>A work board the client can read: work items, backlogs, sprints and queries</h2>
 <p class="lead">On an outsourcing project the client does not ask "does the code run?" — they ask "is requirement 123 done, who did it, which sprint was it in?". This lesson teaches <strong>Azure Boards</strong> (the work-tracking part of Azure DevOps): five work item types, the Agile/Scrum/Basic processes, backlogs (lists of waiting work) and sprints (a time-boxed stretch of work), WIQL queries, and a side-by-side with Jira and CT Work so your first week of an internship holds no surprises.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-8-1-boards/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-8-1-boards/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of an internship: the client asks something you cannot answer (hypothetical)</h3>
 <p>You are a DevOps intern added to a client's Azure DevOps project. On Monday the project manager writes: "The client asks whether room booking is in production, who built it, and how many bugs were fixed." If the work lives in scattered chat messages, you have to ask everyone one by one. If it lives in Azure Boards, you open a <strong>query</strong> (a saved question asked of the work data) and have the answer in a minute. This lesson shows how to set Boards up so that question can be answered.</p>
@@ -251,7 +252,7 @@ az boards work-item show --id "$task" --expand relations --output json
 # Needs: lab-1-tao.sh already run (work items exist in project LabFlow)
 set -euo pipefail
 
-az boards query --output table --wiql "SELECT [System.Id], [System.WorkItemType], [System.State], [System.Title] FROM workitems WHERE [System.TeamProject] = @Project AND [System.WorkItemType] = 'Bug' AND [System.State] &lt;&gt; 'Closed' ORDER BY [System.Id]"</code></pre>
+az boards query --output table --wiql "SELECT [System.Id], [System.WorkItemType], [System.State], [System.Title] FROM workitems WHERE [System.TeamProject] = 'LabFlow' AND [System.WorkItemType] = 'Bug' AND [System.State] &lt;&gt; 'Closed' ORDER BY [System.Id]"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no azure-devops extension) — on your machine you should see:</strong> a table with exactly one row: the bug "Đặt phòng lúc 23:59 báo lỗi 500". <strong>Done when:</strong> the table lists only bugs; change <code>'Bug'</code> to <code>'Task'</code> and tasks appear. Use <code>az boards query --help</code> to check parameter names on your version.</p></div>
 <p>Cleanup — pass the ids printed in step 1:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
@@ -354,6 +355,7 @@ done</code></pre>
 <span class="eyebrow">Chương 8 · Bài 8.1 · Azure Boards</span>
 <h2>Một bảng việc mà khách hàng đọc được: work item, backlog, sprint và truy vấn</h2>
 <p class="lead">Ở dự án outsourcing, khách không hỏi "code chạy chưa" — họ hỏi "yêu cầu số 123 xong chưa, ai làm, nằm trong sprint nào". Bài này dạy <strong>Azure Boards</strong> (bảng quản lý công việc của Azure DevOps): năm loại work item (phiếu việc), ba quy trình Agile/Scrum/Basic, backlog (danh sách việc chờ làm) và sprint (một chặng làm việc có hạn), viết truy vấn WIQL, và đặt cạnh Jira và CT Work để bạn không bỡ ngỡ ngày đầu thực tập.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-8-1-boards/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-8-1-boards/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu thực tập: khách hỏi một câu mà bạn không trả lời nổi (tình huống giả định)</h3>
 <p>Bạn là intern DevOps, được thêm vào một project Azure DevOps của khách. Sáng thứ Hai anh quản lý dự án nhắn: "Khách hỏi tính năng đặt phòng đã lên production chưa, ai làm, sửa mấy lỗi rồi?". Nếu công việc nằm trong tin nhắn chat rải rác, bạn phải đi hỏi từng người. Nếu công việc nằm trong Azure Boards, bạn mở một <strong>truy vấn</strong> (query — câu hỏi viết sẵn đặt lên dữ liệu công việc) và có câu trả lời trong một phút. Bài này dạy cách dựng Boards sao cho câu hỏi đó trả lời được.</p>
@@ -587,7 +589,7 @@ az boards work-item show --id "$task" --expand relations --output json
 # Cần: đã chạy lab-1-tao.sh (có work item trong project LabFlow)
 set -euo pipefail
 
-az boards query --output table --wiql "SELECT [System.Id], [System.WorkItemType], [System.State], [System.Title] FROM workitems WHERE [System.TeamProject] = @Project AND [System.WorkItemType] = 'Bug' AND [System.State] &lt;&gt; 'Closed' ORDER BY [System.Id]"</code></pre>
+az boards query --output table --wiql "SELECT [System.Id], [System.WorkItemType], [System.State], [System.Title] FROM workitems WHERE [System.TeamProject] = 'LabFlow' AND [System.WorkItemType] = 'Bug' AND [System.State] &lt;&gt; 'Closed' ORDER BY [System.Id]"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có extension azure-devops) — trên máy bạn, cần thấy:</strong> một bảng có đúng một dòng: bug "Đặt phòng lúc 23:59 báo lỗi 500". <strong>Đạt khi:</strong> bảng chỉ liệt kê bug; thử đổi <code>'Bug'</code> thành <code>'Task'</code> thì ra task. Dùng <code>az boards query --help</code> để kiểm tên tham số trên phiên bản của bạn.</p></div>
 <p>Dọn dẹp — truyền các id đã in ở bước 1:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
@@ -699,6 +701,7 @@ done</code></pre>
 <span class="eyebrow">Chapter 8 · Lesson 8.2 · Azure Repos</span>
 <h2>Nobody writes straight to main: branch policies, pull requests and required reviewers</h2>
 <p class="lead">On an outsourcing project the code on <code>main</code> is what the client signs off, so nobody pushes there directly. This lesson teaches how <strong>Azure Repos</strong> (the Git hosting of Azure DevOps) protects <code>main</code> with <strong>branch policies</strong>: enough approvals, a green build, a linked work item, no dangling comments. When you finish you can set these policies from the command line, read why a pull request is blocked, and compare it with GitHub.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-8-2-repos/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-8-2-repos/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>Your first week as an intern: your first pull request is blocked (hypothetical)</h3>
 <p>You are a DevOps intern. You change one line of configuration and open a <strong>pull request</strong> (PR — a request to merge your branch into the main branch after others have looked at it). The <em>Complete</em> button is grey, with four red lines under it: "needs 2 approvals", "build failed", "no linked work item", "2 comments unresolved". If you do not understand each line, you will ask the lead exactly when they are busy. If you do, you fix it yourself in ten minutes. This lesson explains where each red line comes from and why almost every team sets them.</p>
@@ -851,7 +854,7 @@ work item -&gt; commit (đối chiếu từ lịch sử):
 <div class="callout warn"><p>The hook lives in <code>.git/hooks</code> on <strong>your machine</strong> and anyone can skip it with <code>git commit --no-verify</code>. It is an early courtesy, not a policy. The real policy must live on the server (branch policy), because that is the place nobody can walk around.</p></div>
 
 <h3>Lab on your organization: set the whole policy set from the command line</h3>
-<p>You need the lab built in <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (organization, project LabFlow, repo <code>labflow</code> and pipeline <code>labflow-ci</code>), plus <code>az extension add --name azure-devops</code>. First look at the real parameters with <code>--help</code> (run for real on the authoring machine, Azure CLI 2.93.0, help text only):</p>
+<p>You need the lab built in <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (organization, project LabFlow, its repo with <code>azure-pipelines.yml</code> on <code>main</code>), plus <code>az extension add --name azure-devops</code>. First look at the real parameters with <code>--help</code> (run for real on the authoring machine, Azure CLI 2.93.0, help text only):</p>
 <div class="out">Arguments
     --blocking                    [Required] : Whether the policy should be blocking or not.
                                                Allowed values: false, true.
@@ -885,19 +888,28 @@ work item -&gt; commit (đối chiếu từ lịch sử):
 -- az repos pr update
     --bypass-policy         : Bypass required policies (if any) and completes the pull request once
     --bypass-policy-reason  : Reason for bypassing the required policies.</div>
-<p>Then run this script (file <code>lab-1-chinh-sach.sh</code>; change <code>TEN-TO-CHUC</code>, the teammate email and the <code>feature/dat-phong</code> branch to match yours). Make sure you are signed in (<code>az devops login</code> asks for a PAT — Personal Access Token; type it when prompted, never paste it into the script):</p>
+<p>Then run this script (file <code>lab-1-chinh-sach.sh</code>; change <code>TEN-TO-CHUC</code>; before step 6, push a <code>feature/dat-phong</code> branch with at least one commit and have work item 1). The script creates the <code>labflow-ci</code> pipeline if it does not exist yet. With a teammate, set <code>INFRA_REVIEWER</code> to their email. <strong>Studying alone</strong>, run it as <code>MIN_APPROVERS=1 CREATOR_VOTE=true ./lab-1-chinh-sach.sh</code>: with "2 approvals, creator does not count" you could never merge your own PRs, and lessons 8.3 and 8.4 need you to merge. That relaxed setting is for the lab only. Make sure you are signed in (<code>az devops login</code> asks for a PAT — Personal Access Token; type it when prompted, never paste it into the script):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab trên tổ chức Azure DevOps của BẠN (dựng ở azd-0-1-lab). Cần: az extension add --name azure-devops
 set -euo pipefail
 az devops configure --defaults organization=https://dev.azure.com/TEN-TO-CHUC project=LabFlow
 REPO=labflow
 REPO_ID=$(az repos show --repository "$REPO" --query id -o tsv)
-PIPE_ID=$(az pipelines show --name labflow-ci --query id -o tsv)
+# Pipeline labflow-ci: có rồi thì dùng lại, chưa có thì tạo từ azure-pipelines.yml đã đưa lên main ở bài 0.1
+PIPE_ID=$(az pipelines list --name labflow-ci --query "[0].id" -o tsv)
+if [ -z "$PIPE_ID" ]; then
+  PIPE_ID=$(az pipelines create --name labflow-ci --repository "$REPO" --repository-type tfsgit --branch main &#92;
+    --yml-path azure-pipelines.yml --skip-first-run --query id -o tsv)
+fi
+# Học MỘT MÌNH thì chạy: MIN_APPROVERS=1 CREATOR_VOTE=true ./lab-1-chinh-sach.sh  (không thì không gộp nổi PR của chính mình)
+MIN_APPROVERS="&#36;{MIN_APPROVERS:-2}"
+CREATOR_VOTE="&#36;{CREATOR_VOTE:-false}"
+INFRA_REVIEWER="&#36;{INFRA_REVIEWER:-}"   # email đồng đội; để trống thì bỏ qua bước 5
 
 # 1. tối thiểu 2 người duyệt, phiếu của người tạo PR không tính, commit mới xoá phiếu cũ
 az repos policy approver-count create --repository-id "$REPO_ID" --branch main &#92;
-  --blocking true --enabled true --minimum-approver-count 2 &#92;
-  --creator-vote-counts false --allow-downvotes false --reset-on-source-push true
+  --blocking true --enabled true --minimum-approver-count "$MIN_APPROVERS" &#92;
+  --creator-vote-counts "$CREATOR_VOTE" --allow-downvotes false --reset-on-source-push true
 
 # 2. bắt buộc liên kết work item, và giải quyết hết bình luận
 az repos policy work-item-linking create --repository-id "$REPO_ID" --branch main --blocking true --enabled true
@@ -914,10 +926,12 @@ az repos policy build create --repository-id "$REPO_ID" --branch main --blocking
   --build-definition-id "$PIPE_ID" --display-name "labflow-ci" &#92;
   --manual-queue-only false --queue-on-source-update-only true --valid-duration 720
 
-# 5. thư mục /infra/ cần một người cụ thể (đổi email cho đúng thành viên của bạn)
-az repos policy required-reviewer create --repository-id "$REPO_ID" --branch main --blocking true --enabled true &#92;
-  --required-reviewer-ids "ban-dong-doi@example.com" --message "Thay đổi hạ tầng cần người phụ trách duyệt" &#92;
-  --path-filter "/infra/*"
+# 5. thư mục /infra/ cần một người cụ thể (phải là thành viên thật của tổ chức)
+if [ -n "$INFRA_REVIEWER" ]; then
+  az repos policy required-reviewer create --repository-id "$REPO_ID" --branch main --blocking true --enabled true &#92;
+    --required-reviewer-ids "$INFRA_REVIEWER" --message "Thay đổi hạ tầng cần người phụ trách duyệt" &#92;
+    --path-filter "/infra/*"
+fi
 
 # 6. mở một PR thử, gắn work item 1, tự hoàn tất khi đủ điều kiện
 az repos pr create --repository "$REPO" --source-branch feature/dat-phong --target-branch main &#92;
@@ -1015,6 +1029,7 @@ az repos pr create --repository "$REPO" --source-branch feature/dat-phong --targ
 <span class="eyebrow">Chương 8 · Bài 8.2 · Azure Repos</span>
 <h2>Không ai ghi thẳng vào main: branch policy, pull request và người review bắt buộc</h2>
 <p class="lead">Ở dự án outsourcing, mã trên nhánh <code>main</code> là thứ khách hàng nghiệm thu, nên không ai được "đẩy thẳng" vào đó. Bài này dạy <strong>Azure Repos</strong> (kho Git của Azure DevOps) bảo vệ <code>main</code> bằng <strong>branch policy</strong> (chính sách nhánh): đủ người duyệt, build xanh, có work item, hết bình luận treo. Học xong bạn đặt được các chính sách này bằng dòng lệnh, đọc được vì sao một pull request bị chặn, và đối chiếu được với GitHub.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-8-2-repos/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-8-2-repos/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu thực tập: pull request đầu tiên bị chặn (tình huống giả định)</h3>
 <p>Bạn là intern DevOps, sửa một dòng cấu hình, mở <strong>pull request</strong> (PR — đề nghị gộp nhánh của bạn vào nhánh chính để người khác xem trước). Nút <em>Complete</em> (hoàn tất) bị xám, bên dưới là bốn dòng đỏ: "needs 2 approvals", "build failed", "no linked work item", "2 comments unresolved". Nếu không hiểu từng dòng, bạn sẽ hỏi anh lead đúng lúc anh đang bận. Nếu hiểu, bạn tự xử lý trong mười phút. Bài này giải thích từng dòng đỏ đó từ đâu ra và vì sao đội nào cũng đặt.</p>
@@ -1167,7 +1182,7 @@ work item -&gt; commit (đối chiếu từ lịch sử):
 <div class="callout warn"><p>Hook nằm trong <code>.git/hooks</code> của <strong>máy bạn</strong>, ai cũng gỡ được bằng <code>git commit --no-verify</code>. Nó chỉ là chốt sớm cho vui lòng người, không phải chính sách. Chính sách thật phải nằm trên máy chủ (branch policy), vì đó là nơi không ai vòng qua được.</p></div>
 
 <h3>Lab trên tổ chức của bạn: đặt cả bộ policy bằng dòng lệnh</h3>
-<p>Cần lab dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (tổ chức, project LabFlow, repo <code>labflow</code> và pipeline <code>labflow-ci</code>), cùng <code>az extension add --name azure-devops</code>. Trước tiên xem tham số thật bằng <code>--help</code> (chạy thật ở máy soạn, Azure CLI 2.93.0, chỉ đọc trợ giúp):</p>
+<p>Cần lab dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (tổ chức, project LabFlow, kho của nó đã có <code>azure-pipelines.yml</code> trên <code>main</code>), cùng <code>az extension add --name azure-devops</code>. Trước tiên xem tham số thật bằng <code>--help</code> (chạy thật ở máy soạn, Azure CLI 2.93.0, chỉ đọc trợ giúp):</p>
 <div class="out">Arguments
     --blocking                    [Required] : Whether the policy should be blocking or not.
                                                Allowed values: false, true.
@@ -1201,19 +1216,28 @@ work item -&gt; commit (đối chiếu từ lịch sử):
 -- az repos pr update
     --bypass-policy         : Bypass required policies (if any) and completes the pull request once
     --bypass-policy-reason  : Reason for bypassing the required policies.</div>
-<p>Rồi chạy script sau (tệp <code>lab-1-chinh-sach.sh</code>; sửa <code>TEN-TO-CHUC</code>, email đồng đội và nhánh <code>feature/dat-phong</code> cho đúng với bạn). Nhớ đã đăng nhập (<code>az devops login</code> hỏi PAT — Personal Access Token, mã truy cập cá nhân; nhập khi được hỏi, không dán vào script):</p>
+<p>Rồi chạy script sau (tệp <code>lab-1-chinh-sach.sh</code>; sửa <code>TEN-TO-CHUC</code>; trước bước 6, đẩy lên một nhánh <code>feature/dat-phong</code> có ít nhất một commit và có sẵn phiếu số 1). Script tự tạo pipeline <code>labflow-ci</code> nếu chưa có. Có đồng đội thì đặt <code>INFRA_REVIEWER</code> là email của họ. <strong>Học một mình</strong> thì chạy <code>MIN_APPROVERS=1 CREATOR_VOTE=true ./lab-1-chinh-sach.sh</code>: với "2 phiếu, phiếu người tạo không tính" bạn không bao giờ gộp được PR của mình, mà bài 8.3 và 8.4 đều cần gộp. Mức nới này chỉ dành cho lab. Nhớ đã đăng nhập (<code>az devops login</code> hỏi PAT — Personal Access Token, mã truy cập cá nhân; nhập khi được hỏi, không dán vào script):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab trên tổ chức Azure DevOps của BẠN (dựng ở azd-0-1-lab). Cần: az extension add --name azure-devops
 set -euo pipefail
 az devops configure --defaults organization=https://dev.azure.com/TEN-TO-CHUC project=LabFlow
 REPO=labflow
 REPO_ID=$(az repos show --repository "$REPO" --query id -o tsv)
-PIPE_ID=$(az pipelines show --name labflow-ci --query id -o tsv)
+# Pipeline labflow-ci: có rồi thì dùng lại, chưa có thì tạo từ azure-pipelines.yml đã đưa lên main ở bài 0.1
+PIPE_ID=$(az pipelines list --name labflow-ci --query "[0].id" -o tsv)
+if [ -z "$PIPE_ID" ]; then
+  PIPE_ID=$(az pipelines create --name labflow-ci --repository "$REPO" --repository-type tfsgit --branch main &#92;
+    --yml-path azure-pipelines.yml --skip-first-run --query id -o tsv)
+fi
+# Học MỘT MÌNH thì chạy: MIN_APPROVERS=1 CREATOR_VOTE=true ./lab-1-chinh-sach.sh  (không thì không gộp nổi PR của chính mình)
+MIN_APPROVERS="&#36;{MIN_APPROVERS:-2}"
+CREATOR_VOTE="&#36;{CREATOR_VOTE:-false}"
+INFRA_REVIEWER="&#36;{INFRA_REVIEWER:-}"   # email đồng đội; để trống thì bỏ qua bước 5
 
 # 1. tối thiểu 2 người duyệt, phiếu của người tạo PR không tính, commit mới xoá phiếu cũ
 az repos policy approver-count create --repository-id "$REPO_ID" --branch main &#92;
-  --blocking true --enabled true --minimum-approver-count 2 &#92;
-  --creator-vote-counts false --allow-downvotes false --reset-on-source-push true
+  --blocking true --enabled true --minimum-approver-count "$MIN_APPROVERS" &#92;
+  --creator-vote-counts "$CREATOR_VOTE" --allow-downvotes false --reset-on-source-push true
 
 # 2. bắt buộc liên kết work item, và giải quyết hết bình luận
 az repos policy work-item-linking create --repository-id "$REPO_ID" --branch main --blocking true --enabled true
@@ -1230,10 +1254,12 @@ az repos policy build create --repository-id "$REPO_ID" --branch main --blocking
   --build-definition-id "$PIPE_ID" --display-name "labflow-ci" &#92;
   --manual-queue-only false --queue-on-source-update-only true --valid-duration 720
 
-# 5. thư mục /infra/ cần một người cụ thể (đổi email cho đúng thành viên của bạn)
-az repos policy required-reviewer create --repository-id "$REPO_ID" --branch main --blocking true --enabled true &#92;
-  --required-reviewer-ids "ban-dong-doi@example.com" --message "Thay đổi hạ tầng cần người phụ trách duyệt" &#92;
-  --path-filter "/infra/*"
+# 5. thư mục /infra/ cần một người cụ thể (phải là thành viên thật của tổ chức)
+if [ -n "$INFRA_REVIEWER" ]; then
+  az repos policy required-reviewer create --repository-id "$REPO_ID" --branch main --blocking true --enabled true &#92;
+    --required-reviewer-ids "$INFRA_REVIEWER" --message "Thay đổi hạ tầng cần người phụ trách duyệt" &#92;
+    --path-filter "/infra/*"
+fi
 
 # 6. mở một PR thử, gắn work item 1, tự hoàn tất khi đủ điều kiện
 az repos pr create --repository "$REPO" --source-branch feature/dat-phong --target-branch main &#92;
@@ -1340,6 +1366,7 @@ az repos pr create --repository "$REPO" --source-branch feature/dat-phong --targ
 <span class="eyebrow">Chapter 8 · Lesson 8.3 · Tracing from requirement to production</span>
 <h2>A line of code in production must answer: who asked, who approved, which build, when</h2>
 <p class="lead">Clients of an outsourcing company rarely ask only "is it done yet". They ask "which requirement is this change for, who approved it, and when did it reach production". This lesson joins three things you learned separately — Boards, Repos, Pipelines — into one traceability chain, shows where Azure DevOps links things for you and where you must be disciplined, and shows how to pull audit evidence and a sprint report out of that same chain.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-8-3-quy-trinh/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-8-3-quy-trinh/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of an internship: the client asks a question at 4 p.m. (hypothetical)</h3>
 <p>You are a DevOps intern in your first week on a client project. The PM messages: "The client's auditors ask: what changes were in the production build of 17 Nov? Which requirement was each one for? Who approved before it went to production? We need the answer this afternoon." If the team has only code and a deploy button, you dig through chat history and guess. If the team has wired the traceability chain, you open one page and read the answer. The difference is not the tool — it is that someone typed <code>#101</code> into commits and turned on the mandatory policy in the first week of the project.</p>
@@ -1686,6 +1713,7 @@ az boards work-item relation show --id "$ID" -o json
 <span class="eyebrow">Chương 8 · Bài 8.3 · Truy vết từ yêu cầu tới production</span>
 <h2>Một dòng mã lên production phải trả lời được: ai yêu cầu, ai duyệt, bản nào, lúc nào</h2>
 <p class="lead">Khách hàng của công ty outsourcing hiếm khi chỉ hỏi "xong chưa". Họ hỏi "thay đổi này do yêu cầu nào, ai duyệt, đã lên production lúc nào". Bài này nối ba thứ bạn đã học riêng — Boards, Repos, Pipelines — thành một chuỗi truy vết, chỉ ra chỗ nào Azure DevOps tự nối, chỗ nào bạn phải kỷ luật, và cách lấy bằng chứng cùng báo cáo sprint từ chính chuỗi đó.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-8-3-quy-trinh/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-8-3-quy-trinh/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu thực tập: khách hỏi một câu lúc 16 giờ (tình huống giả định)</h3>
 <p>Bạn là intern DevOps, tuần đầu ở dự án của một khách hàng. Anh PM nhắn: "Bên kiểm toán của khách hỏi: bản chạy trên production hôm 17/11 gồm những thay đổi nào? Mỗi thay đổi do yêu cầu nào? Ai duyệt trước khi lên production? Chiều nay cần trả lời." Nếu đội chỉ có mã và một nút deploy, bạn sẽ lục lịch sử chat và đoán. Nếu đội đã nối chuỗi truy vết, bạn mở một trang và đọc ra. Khác biệt giữa hai đội không nằm ở công cụ — nằm ở việc ai đó đã gõ <code>#101</code> vào commit và bật policy bắt buộc từ tuần đầu của dự án.</p>
@@ -2041,6 +2069,7 @@ az boards work-item relation show --id "$ID" -o json
 <span class="eyebrow">Chapter 8 · Lesson 8.4 · Wiki, dashboards and team processes</span>
 <h2>Clients do not read your code — they read the wiki, look at the dashboard and check the delivery plan</h2>
 <p class="lead">The previous three lessons taught you to work through a proper process: tickets, pull requests, traceability. This lesson covers the rest — <em>how the team shows that work to the client</em>: a wiki that lives in git like code, a dashboard that shows progress and quality, and a Delivery Plan that lets several teams look at one calendar. When you finish you can build all three on your own Azure DevOps organization and you know where they start to lie if nobody looks after them.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-8-4-wiki-dashboard/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-8-4-wiki-dashboard/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>First week of an internship: the client opens a link during the meeting (hypothetical)</h3>
 <p>You are a DevOps intern on a project for a Japanese client. In the weekly meeting the PM shares a screen: "Please look at the project dashboard." The client asks three questions in a row: "How much of this sprint is done?", "Why is the test tile red?", "If the IoT gateway feature is late, is the control screen late too?" If the team has only Boards and Pipelines, every question means opening three tabs and saying "let me check again." If the team has built the wiki, dashboard and plan, every question is one click. An intern's first-week job is often to <em>keep those things correct</em>: fix a broken wiki link, change a colour threshold, add a widget. This lesson shows how.</p>
@@ -2340,7 +2369,7 @@ az version 2&gt;&amp;1 | grep -E '"azure-cli"'</code></pre>
 <h3>Lab on your organization: code wiki, dashboard and plan</h3>
 <p>You need the Azure DevOps organization and the LabFlow project from <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lab 0.1</a>, and a LabFlow repo with at least a <code>main</code> branch. Everything lives inside one project; to clean up you delete the wiki and the dashboard (end of the lab), and nothing touches an Azure subscription, so there is no Azure cost. The commands:</p>
 <p><strong>Why not <code>git push origin main</code>?</strong> In <a href="/courses/azure-devops/learn?lessonSlug=azd-8-2-repos">8.2</a> you just set a branch policy on <code>main</code>, so a direct push will be rejected. The lab follows the team's real path: create the branch <code>docs/wiki-labflow</code>, push that branch, open a pull request into <code>main</code>, and run <code>az devops wiki create … --version main</code> only <em>after</em> the PR is merged (the wiki is published from <code>main</code>; before the merge there is nothing to publish). If you prefer a shortcut you must temporarily switch off the policy on <code>main</code> — not recommended, and remember to switch it back on.</p>
-<p><strong>Wiring the docs gate into the lab.</strong> The script below has four stages: (1) branch + docs + copy <code>docs-gate.sh</code> and <code>azure-pipelines.yml</code> into the repo, then a PR; (2) after the merge, publish the wiki and create the <code>docs-gate</code> pipeline; (3) you attach the pipeline to <em>Build validation</em> of <code>main</code> (a manual step on the web) and open two PRs: <strong>PR A</strong> changes only <code>src/</code>, <strong>PR B</strong> changes both <code>src/</code> and <code>docs/</code>; (4) read the dashboards through REST. Two things to watch: the script file needs the executable bit in git (<code>chmod +x</code> on your machine is not enough — use <code>git add --chmod=+x docs-gate.sh</code> or <code>git update-index --chmod=+x docs-gate.sh</code>, then <code>git ls-files --stage</code> must show <code>100755</code>), otherwise the agent reports <code>Permission denied</code> when it runs <code>./docs-gate.sh</code>; and the file must sit at the repo root so the path <code>./docs-gate.sh</code> in the YAML is right.</p>
+<p><strong>Wiring the docs gate into the lab.</strong> The script below has four stages: (1) branch + docs + copy <code>docs-gate.sh</code> and the YAML above (renamed <code>docs-gate.yml</code>, so it does not overwrite the <code>azure-pipelines.yml</code> that <code>labflow-ci</code> uses) into the repo, then a PR; (2) after the merge, publish the wiki and create the <code>docs-gate</code> pipeline; (3) you attach the pipeline to <em>Build validation</em> of <code>main</code> (a manual step on the web) and open two PRs: <strong>PR A</strong> changes only <code>src/</code>, <strong>PR B</strong> changes both <code>src/</code> and <code>docs/</code>; (4) read the dashboards through REST. Two things to watch: the script file needs the executable bit in git (<code>chmod +x</code> on your machine is not enough — use <code>git add --chmod=+x docs-gate.sh</code> or <code>git update-index --chmod=+x docs-gate.sh</code>, then <code>git ls-files --stage</code> must show <code>100755</code>), otherwise the agent reports <code>Permission denied</code> when it runs <code>./docs-gate.sh</code>; and the file must sit at the repo root so the path <code>./docs-gate.sh</code> in the YAML is right.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # LỆNH CHO NGƯỜI HỌC (máy soạn không chạy): code wiki + cổng tài liệu + đọc dashboard qua REST.
 # Cần tổ chức Azure DevOps đã dựng ở lab 0.1 và branch policy cho main từ bài 8.2 (nên KHÔNG push thẳng vào main).
@@ -2358,9 +2387,10 @@ printf '# LabFlow&#92;n&#92;n[[_TOC_]]&#92;n&#92;nYêu cầu liên quan: #101&#9
 printf '# Kiến trúc&#92;n&#92;n[[_TOSP_]]&#92;n' &gt; docs/wiki/Kien-truc.md
 printf 'So-do-he-thong&#92;n' &gt; docs/wiki/Kien-truc/.order
 printf '# Sơ đồ hệ thống&#92;n&#92;n::: mermaid&#92;ngraph LR&#92;n  Web --&gt; API&#92;n  API --&gt; CSDL&#92;n:::&#92;n' &gt; docs/wiki/Kien-truc/So-do-he-thong.md
-cp "$BAI/docs-gate.sh" "$BAI/azure-pipelines.yml" .
+cp "$BAI/docs-gate.sh" .
+cp "$BAI/azure-pipelines.yml" docs-gate.yml   # đổi tên: kho đã có azure-pipelines.yml của labflow-ci, đừng ghi đè
 chmod +x docs-gate.sh
-git add docs/wiki azure-pipelines.yml
+git add docs/wiki docs-gate.yml
 git add --chmod=+x docs-gate.sh        # ghi bit thực thi vào git, nếu không agent báo "Permission denied"
 git ls-files --stage docs-gate.sh      # phải bắt đầu bằng 100755
 git commit -m "docs: wiki LabFlow #101 + cổng tài liệu"
@@ -2372,7 +2402,7 @@ read -r -p "BƯỚC TAY: duyệt và Complete pull request trên web (đủ đi�
 git switch main &amp;&amp; git pull
 az devops wiki create --name "LabFlow-Docs" --type codewiki --repository LabFlow --mapped-path /docs/wiki --version main
 az devops wiki list --output table
-az pipelines create --name "docs-gate" --repository LabFlow --repository-type tfsgit --branch main --yml-path azure-pipelines.yml --skip-first-run
+az pipelines create --name "docs-gate" --repository LabFlow --repository-type tfsgit --branch main --yml-path docs-gate.yml --skip-first-run
 echo "BƯỚC TAY: Project settings &gt; Repositories &gt; LabFlow &gt; Policies &gt; main &gt; Build validation &gt; Add: chọn pipeline docs-gate, Automatic, Required."
 
 # --- Chặng 3: hai pull request để xem cổng chặn / cho qua ---
@@ -2391,10 +2421,10 @@ git push -u origin feat/doi-src-va-docs
 az repos pr create --repository LabFlow --source-branch feat/doi-src-va-docs --target-branch main --title "PR B: đổi src và docs"
 
 # --- Chặng 4: đọc dashboard qua REST (chưa kiểm chạy được; dashboardEntries[] là mảng của DashboardGroup) ---
-az devops invoke --area dashboard --resource dashboards --route-parameters project=LabFlow team=LabFlow --api-version 7.1-preview.3 --query "dashboardEntries[].name" --output tsv</code></pre>
+az devops invoke --area dashboard --resource dashboards --route-parameters project=LabFlow team=LabFlow --api-version 7.1-preview --query "dashboardEntries[].name" --output tsv</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine is not signed in to Azure DevOps and must not call real services) — on your machine you should see:</strong> after the first pull request has been merged, <code>az devops wiki create</code> returns a JSON object describing the wiki <code>LabFlow-Docs</code> of type <code>codewiki</code>; <code>az devops wiki list --output table</code> lists the new wiki; opening Overview > Wiki on the web shows the page tree in the order of <code>.order</code> (Trang chu → Kien truc → So do he thong) with the table of contents generated by <code>[[_TOC_]]</code> and the Mermaid diagram drawn. The last command calls the REST "Dashboards - List", which returns <em>one</em> DashboardGroup object (not <code>{count, value[]}</code>): the dashboards sit in the <code>dashboardEntries[]</code> array next to a <code>permission</code> field, so the right filter is <code>dashboardEntries[].name</code> (using <code>value[].name</code> prints nothing). It prints the names of the team's dashboards, and <em>Overview</em> is expected. <strong>This command has not been verified to run</strong> (inferred from the REST page, no account to try it); if <code>az devops invoke</code> says it cannot find the area/resource, check the names in the "Dashboards - List" page, and add <code>--output json</code> to see the real shape of the result before filtering. <strong>Done when:</strong> the wiki shows in the right order; editing a page <em>through a pull request</em> and merging it changes the wiki by itself; a PR that changes only <code>src/</code> is blocked by the gate while a PR that changes both <code>src/</code> and <code>docs/</code> passes.</p></div>
 <p>The UI part (no dedicated <code>az</code> command): (1) Overview > Dashboards > New dashboard, choose Team Dashboard, add a Query Tile (open-bug query, set colour rules), Build History, and Markdown (write the sprint goal); (2) Boards > Delivery Plans > New plan, choose two teams and the Features backlog, check whether the tickets appear; (3) check permissions: use a test account at Stakeholder level (or ask a friend) to look at all three — dashboard, plan <em>and wiki</em>. The Stakeholder account must be able to <strong>read</strong> the wiki pages; also try to <strong>edit</strong> a page to see it refused (it needs Basic + Contribute on the repo), and write down your real result.</p>
-<p><strong>Clean up:</strong> delete the wiki with the command below, delete the test dashboard in the UI (More actions > Delete), and delete the test plan in Delivery Plans.</p>
+<p><strong>Clean up:</strong> delete the wiki with the command below, delete the test dashboard in the UI (More actions > Delete), and delete the test plan in Delivery Plans. Also remove the <code>docs-gate</code> line from Build validation of <code>main</code> and abandon PR A: as long as that Required policy stays, every later PR that touches <code>src/</code> but not <code>docs/</code> is blocked.</p>
 <pre><code class="language-bash">az devops wiki delete --wiki "LabFlow-Docs" --yes</code></pre>
 <p>This command follows <code>az devops wiki delete --help</code> (the <code>--wiki</code> flag is required, <code>--yes</code> skips the confirmation prompt). The <code>docs/wiki</code> folder stays in the repo — unpublishing does not delete code.</p>
 
@@ -2489,6 +2519,7 @@ az devops invoke --area dashboard --resource dashboards --route-parameters proje
 <span class="eyebrow">Chương 8 · Bài 8.4 · Wiki, dashboard và quy trình đội</span>
 <h2>Khách không đọc mã của bạn — họ đọc wiki, nhìn dashboard và xem kế hoạch giao hàng</h2>
 <p class="lead">Ba bài trước dạy bạn làm việc đúng quy trình: phiếu, pull request, truy vết. Bài này dạy phần còn lại — <em>cách đội cho khách thấy công việc đó</em>: một wiki nằm trong git như mã, một dashboard (bảng điều khiển) cho biết tiến độ và chất lượng, và một Delivery Plan (kế hoạch giao hàng) cho nhiều đội cùng nhìn một lịch. Học xong bạn dựng được cả ba trên tổ chức Azure DevOps của mình và biết chỗ nào chúng nói dối nếu không ai chăm.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-8-4-wiki-dashboard/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-8-4-wiki-dashboard/</code> rồi gõ.</p></div>
 
 <h3>Tuần đầu thực tập: khách mở một đường link lúc họp (tình huống giả định)</h3>
 <p>Bạn là intern DevOps ở dự án của khách hàng Nhật. Buổi họp tuần, chị PM chia sẻ màn hình: "Mời anh chị xem dashboard dự án." Khách hỏi ba câu liền nhau: "Sprint này xong bao nhiêu?", "Tại sao ô test đỏ?", "Tính năng cổng IoT trễ có kéo theo màn hình điều khiển trễ không?" Nếu đội chỉ có Boards và Pipelines, mỗi câu hỏi là một lần mở ba tab và nói "để em kiểm tra lại". Nếu đội đã dựng wiki, dashboard và kế hoạch, mỗi câu hỏi là một cú bấm. Công việc của intern ở tuần đầu thường là <em>giữ những thứ đó đúng</em>: sửa link wiki hỏng, đổi ngưỡng màu, thêm một widget. Bài này nói cách làm.</p>
@@ -2788,7 +2819,7 @@ az version 2&gt;&amp;1 | grep -E '"azure-cli"'</code></pre>
 <h3>Lab trên tổ chức của bạn: code wiki, dashboard và kế hoạch</h3>
 <p>Cần tổ chức Azure DevOps và dự án LabFlow dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lab 0.1</a>, kho LabFlow có ít nhất nhánh <code>main</code>. Mọi thứ nằm trong một dự án; muốn dọn thì xoá wiki và dashboard (cuối bài), không đụng gì tới Azure subscription nên không tốn tiền Azure. Phần lệnh:</p>
 <p><strong>Vì sao không <code>git push origin main</code>?</strong> Ở <a href="/courses/azure-devops/learn?lessonSlug=azd-8-2-repos">8.2</a> bạn vừa đặt branch policy cho <code>main</code>, nên push thẳng sẽ bị từ chối. Lab đi đúng đường của đội: tạo nhánh <code>docs/wiki-labflow</code>, push nhánh đó, mở pull request vào <code>main</code>, và chỉ chạy <code>az devops wiki create … --version main</code> <em>sau khi</em> PR đã gộp (wiki công bố từ <code>main</code>, trước khi gộp thì chưa có gì để công bố). Nếu bạn muốn đi tắt thì phải tạm tắt policy của <code>main</code> — không khuyên, và nhớ bật lại.</p>
-<p><strong>Gắn cổng tài liệu vào lab.</strong> Script bên dưới chia bốn chặng: (1) nhánh + tài liệu + chép <code>docs-gate.sh</code> và <code>azure-pipelines.yml</code> vào kho, rồi PR; (2) sau khi gộp thì công bố wiki và tạo pipeline <code>docs-gate</code>; (3) bạn gắn pipeline vào <em>Build validation</em> của <code>main</code> (bước tay trên web) rồi mở hai PR: <strong>PR A</strong> chỉ đổi <code>src/</code>, <strong>PR B</strong> đổi cả <code>src/</code> và <code>docs/</code>; (4) đọc dashboard qua REST. Cần để ý hai điều: tệp script phải có bit thực thi trong git (<code>chmod +x</code> trên máy chưa đủ — dùng <code>git add --chmod=+x docs-gate.sh</code> hoặc <code>git update-index --chmod=+x docs-gate.sh</code>, rồi <code>git ls-files --stage</code> phải hiện <code>100755</code>), nếu không agent báo <code>Permission denied</code> khi chạy <code>./docs-gate.sh</code>; và tệp phải nằm ở thư mục gốc kho để đường dẫn <code>./docs-gate.sh</code> trong YAML đúng.</p>
+<p><strong>Gắn cổng tài liệu vào lab.</strong> Script bên dưới chia bốn chặng: (1) nhánh + tài liệu + chép <code>docs-gate.sh</code> và tệp YAML ở trên (đổi tên thành <code>docs-gate.yml</code> để không ghi đè <code>azure-pipelines.yml</code> mà <code>labflow-ci</code> đang dùng) vào kho, rồi PR; (2) sau khi gộp thì công bố wiki và tạo pipeline <code>docs-gate</code>; (3) bạn gắn pipeline vào <em>Build validation</em> của <code>main</code> (bước tay trên web) rồi mở hai PR: <strong>PR A</strong> chỉ đổi <code>src/</code>, <strong>PR B</strong> đổi cả <code>src/</code> và <code>docs/</code>; (4) đọc dashboard qua REST. Cần để ý hai điều: tệp script phải có bit thực thi trong git (<code>chmod +x</code> trên máy chưa đủ — dùng <code>git add --chmod=+x docs-gate.sh</code> hoặc <code>git update-index --chmod=+x docs-gate.sh</code>, rồi <code>git ls-files --stage</code> phải hiện <code>100755</code>), nếu không agent báo <code>Permission denied</code> khi chạy <code>./docs-gate.sh</code>; và tệp phải nằm ở thư mục gốc kho để đường dẫn <code>./docs-gate.sh</code> trong YAML đúng.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # LỆNH CHO NGƯỜI HỌC (máy soạn không chạy): code wiki + cổng tài liệu + đọc dashboard qua REST.
 # Cần tổ chức Azure DevOps đã dựng ở lab 0.1 và branch policy cho main từ bài 8.2 (nên KHÔNG push thẳng vào main).
@@ -2806,9 +2837,10 @@ printf '# LabFlow&#92;n&#92;n[[_TOC_]]&#92;n&#92;nYêu cầu liên quan: #101&#9
 printf '# Kiến trúc&#92;n&#92;n[[_TOSP_]]&#92;n' &gt; docs/wiki/Kien-truc.md
 printf 'So-do-he-thong&#92;n' &gt; docs/wiki/Kien-truc/.order
 printf '# Sơ đồ hệ thống&#92;n&#92;n::: mermaid&#92;ngraph LR&#92;n  Web --&gt; API&#92;n  API --&gt; CSDL&#92;n:::&#92;n' &gt; docs/wiki/Kien-truc/So-do-he-thong.md
-cp "$BAI/docs-gate.sh" "$BAI/azure-pipelines.yml" .
+cp "$BAI/docs-gate.sh" .
+cp "$BAI/azure-pipelines.yml" docs-gate.yml   # đổi tên: kho đã có azure-pipelines.yml của labflow-ci, đừng ghi đè
 chmod +x docs-gate.sh
-git add docs/wiki azure-pipelines.yml
+git add docs/wiki docs-gate.yml
 git add --chmod=+x docs-gate.sh        # ghi bit thực thi vào git, nếu không agent báo "Permission denied"
 git ls-files --stage docs-gate.sh      # phải bắt đầu bằng 100755
 git commit -m "docs: wiki LabFlow #101 + cổng tài liệu"
@@ -2820,7 +2852,7 @@ read -r -p "BƯỚC TAY: duyệt và Complete pull request trên web (đủ đi�
 git switch main &amp;&amp; git pull
 az devops wiki create --name "LabFlow-Docs" --type codewiki --repository LabFlow --mapped-path /docs/wiki --version main
 az devops wiki list --output table
-az pipelines create --name "docs-gate" --repository LabFlow --repository-type tfsgit --branch main --yml-path azure-pipelines.yml --skip-first-run
+az pipelines create --name "docs-gate" --repository LabFlow --repository-type tfsgit --branch main --yml-path docs-gate.yml --skip-first-run
 echo "BƯỚC TAY: Project settings &gt; Repositories &gt; LabFlow &gt; Policies &gt; main &gt; Build validation &gt; Add: chọn pipeline docs-gate, Automatic, Required."
 
 # --- Chặng 3: hai pull request để xem cổng chặn / cho qua ---
@@ -2839,10 +2871,10 @@ git push -u origin feat/doi-src-va-docs
 az repos pr create --repository LabFlow --source-branch feat/doi-src-va-docs --target-branch main --title "PR B: đổi src và docs"
 
 # --- Chặng 4: đọc dashboard qua REST (chưa kiểm chạy được; dashboardEntries[] là mảng của DashboardGroup) ---
-az devops invoke --area dashboard --resource dashboards --route-parameters project=LabFlow team=LabFlow --api-version 7.1-preview.3 --query "dashboardEntries[].name" --output tsv</code></pre>
+az devops invoke --area dashboard --resource dashboards --route-parameters project=LabFlow team=LabFlow --api-version 7.1-preview --query "dashboardEntries[].name" --output tsv</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không đăng nhập Azure DevOps, và không được gọi dịch vụ thật) — trên máy bạn, cần thấy:</strong> sau khi pull request đầu đã gộp, lệnh <code>az devops wiki create</code> trả một đối tượng JSON mô tả wiki <code>LabFlow-Docs</code> loại <code>codewiki</code>; <code>az devops wiki list --output table</code> liệt kê wiki vừa tạo; mở Overview > Wiki trên web thấy cây trang đúng thứ tự trong <code>.order</code> (Trang chu → Kien truc → So do he thong) với mục lục sinh bởi <code>[[_TOC_]]</code> và sơ đồ Mermaid được vẽ. Lệnh cuối gọi REST "Dashboards - List", trả về <em>một</em> đối tượng DashboardGroup (không phải <code>{count, value[]}</code>): các dashboard nằm trong mảng <code>dashboardEntries[]</code> cùng trường <code>permission</code>, nên bộ lọc đúng là <code>dashboardEntries[].name</code> (dùng <code>value[].name</code> sẽ ra rỗng). Nó in tên dashboard của đội, dự kiến có <em>Overview</em>. <strong>Lệnh này chưa kiểm chạy được</strong> (suy từ trang REST, không có tài khoản để thử); nếu <code>az devops invoke</code> báo không tìm thấy area/resource, hãy tra lại tên trong trang "Dashboards - List", và thêm <code>--output json</code> để xem đúng hình dạng kết quả trước khi lọc. <strong>Đạt khi:</strong> wiki hiện đúng thứ tự; sửa một trang <em>qua pull request</em> rồi gộp thì wiki tự đổi; PR chỉ đổi <code>src/</code> bị cổng chặn còn PR đổi cả <code>src/</code> và <code>docs/</code> thì qua.</p></div>
 <p>Phần giao diện (không có lệnh <code>az</code> riêng): (1) Overview > Dashboards > New dashboard, chọn Team Dashboard, thêm Query Tile (truy vấn bug đang mở, đặt quy tắc màu), Build History, Markdown (viết mục tiêu sprint); (2) Boards > Delivery Plans > New plan, chọn hai đội và backlog Features, kiểm phiếu có hiện không; (3) kiểm quyền: dùng một tài khoản thử ở mức Stakeholder (hoặc nhờ một người bạn) để xem thử cả ba thứ — dashboard, kế hoạch <em>và wiki</em>. Tài khoản Stakeholder phải <strong>đọc</strong> được các trang wiki; thử thêm việc <strong>sửa</strong> một trang để thấy nó bị từ chối (cần Basic + Contribute trên kho), rồi ghi lại kết quả thật của bạn.</p>
-<p><strong>Dọn:</strong> xoá wiki bằng lệnh dưới, xoá dashboard thử bằng giao diện (More actions > Delete), xoá plan thử trong Delivery Plans.</p>
+<p><strong>Dọn:</strong> xoá wiki bằng lệnh dưới, xoá dashboard thử bằng giao diện (More actions > Delete), xoá plan thử trong Delivery Plans. Gỡ cả dòng <code>docs-gate</code> khỏi Build validation của <code>main</code> và bỏ (Abandon) PR A: còn policy Required đó thì mọi PR sau này đổi <code>src/</code> mà không đổi <code>docs/</code> đều bị chặn.</p>
 <pre><code class="language-bash">az devops wiki delete --wiki "LabFlow-Docs" --yes</code></pre>
 <p>Lệnh này theo <code>az devops wiki delete --help</code> (cờ <code>--wiki</code> bắt buộc, <code>--yes</code> bỏ hỏi xác nhận). Thư mục <code>docs/wiki</code> trong kho vẫn còn — gỡ công bố không xoá mã.</p>
 
@@ -3686,7 +3718,7 @@ az repos policy list --help 2&gt;&amp;1 &lt; /dev/null | grep -E '^    --(branch
 <p>The two flags <code>--repository-id</code> and <code>--branch</code> are the filter flags; the command's documentation page says <code>--branch</code> can be used only together with <code>--repository-id</code>. That is why <code>lab-8.sh</code> always passes both.</p>
 
 <h3>Part B — check the real branch policies in your own organization</h3>
-<p>You need: the Azure DevOps organization and the project <code>LabFlow</code> from lesson 0.1, the repo <code>labflow</code> and the pipeline <code>labflow-ci</code> from lesson 8.2, <code>az login</code>, the <code>azure-devops</code> extension. Replace <code>TEN-TO-CHUC</code> (your organization name) with the real name. The script writes no PAT and creates no billable resource.</p>
+<p>You need: the Azure DevOps organization and the project <code>LabFlow</code> from lesson 0.1, the repo <code>labflow</code> and the pipeline <code>labflow-ci</code> from lesson 8.2, <code>az login</code>, the <code>azure-devops</code> extension. Replace <code>TEN-TO-CHUC</code> (your organization name) with the real name. The script writes no PAT and creates no billable resource. If <code>main</code> still carries the policies from lesson 8.2, remove them first with <code>lab-8-down.sh</code> (printed in the cleanup section; it deletes <em>every</em> policy on <code>main</code> of this repo), otherwise the checker also sees the old correct policies and will not print the four codes.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 8 Phần B — dựng bộ chính sách CỐ Ý SAI trên project LabFlow của bạn rồi xuất ra để bộ kiểm bắt.
 # Cần: az login; az extension add --name azure-devops; project LabFlow + repo labflow + pipeline labflow-ci (bài 8.2).
@@ -3861,7 +3893,7 @@ Tổng: 4 phát hiện</div>
 <div class="out">live.sample-sau: 3 chính sách đọc được, 3 đang bật trên main
 Tổng: 0 phát hiện</div>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure DevOps organization) — on your machine you should see:</strong> after <code>./lab-8.sh https://dev.azure.com/TEN-TO-CHUC</code>, the <code>az repos policy … create</code> commands print the JSON of the policy just created, then <code>audit-live.mjs</code> prints exactly four lines <code>FEW_REVIEWERS</code>, <code>CREATOR_VOTE_COUNTS</code>, <code>BUILD_NOT_BLOCKING</code>, <code>INFRA_NO_OWNER</code> and "Tổng: 4 phát hiện" (that is the script's own Vietnamese line, "Total: 4 findings"). Done when: exactly those four codes, no more, no fewer. If <code>audit-live.mjs</code> reports 0 readable policies, open <code>live/policy.json</code> and see whether the field names differ from the sample: the lesson relies only on the example on Microsoft's REST page, and the real result is yours to verify; if the names differ, edit <code>audit-live.mjs</code> to match and record the difference in your README. Check the <em>policy type</em> too, not only the field names: <code>audit-live.mjs</code> and <code>lab-8-sua.sh</code> pick policies by <code>type.id</code> (Minimum reviewers <code>fa4e907d-c16b-4a4c-9dfa-4906e5d171dd</code>, Build <code>0609b952-1397-4640-95ec-e00a01b2c241</code>, Required reviewers <code>fd2167ab-b0be-447a-8ec8-39368250530e</code>), because the display name is only a label that can differ from what you remember (the portal says "Minimum number of reviewers", not "Minimum approval count"). Open <code>live/policy.json</code> and confirm those three GUIDs appear; if the checker prints a "type not found" line on stderr listing the types it saw, copy the real GUID from there. A wrong type string is the most likely reason you would see <code>FEW_REVIEWERS</code> forever.</p></div>
-<div class="callout danger"><p><strong>The rule now has teeth — do not run <code>lab-8-sua.sh</code> yet if you work alone.</strong> After it runs, main needs <strong>2 approvers</strong>, the PR author's own vote does <em>not</em> count, and a change under <code>/infra/</code> needs the owner you named. A solo learner can never complete a PR into main after that, including the PR of Part C. Pick one: (1) <strong>recommended:</strong> do Milestone 8 and the push-and-PR of Part C first, and run <code>lab-8-sua.sh</code> as the last step before the cleanup; (2) invite a second account (another email) as a project member and let it approve; (3) for a personal lab only, run <code>MIN_APPROVERS=1 ./lab-8-sua.sh …</code> — but the author's vote still does not count, so you still need a second account, and the checker will print <code>FEW_REVIEWERS</code> (that is the rule being weakened on purpose, not a bug). This is the price of "a rule with teeth": it stops you too.</p></div>
+<div class="callout danger"><p><strong>The rule now has teeth — do not run <code>lab-8-sua.sh</code> yet if you work alone.</strong> After it runs, main needs <strong>2 approvers</strong>, the PR author's own vote does <em>not</em> count, and a change under <code>/infra/</code> needs the owner you named. A solo learner can never complete a PR into main after that, including the PR of Part C. Pick one: (1) <strong>recommended:</strong> do Milestone 8 and the push-and-PR of Part C first, and run <code>lab-8-sua.sh</code> as the last step before the cleanup; (2) invite <strong>two</strong> more accounts (other emails) as project members and let both approve: the rule needs 2 votes and yours does not count, so one extra account is not enough; (3) for a personal lab only, run <code>MIN_APPROVERS=1 ./lab-8-sua.sh …</code> — but the author's vote still does not count, so you still need a second account, and the checker will print <code>FEW_REVIEWERS</code> (that is the rule being weakened on purpose, not a bug). This is the price of "a rule with teeth": it stops you too.</p></div>
 <p>Fix with <code>lab-8-sua.sh</code> (delete the old policies on main by <code>type.id</code> so a second run does not create duplicates, recreate them correctly, add an owner for /infra/ and require linked items):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 8 Phần B — sửa: xoá các chính sách cũ trên main theo type.id (không theo tên hiển thị), tạo lại đúng, thêm required-reviewer cho /infra/.
@@ -4015,7 +4047,7 @@ traceDrill: {}</code></pre>
 
 <h3>Part C — let the pipeline grade it again</h3>
 <div class="callout warn"><p><strong>Before you start: a new Azure DevOps organization usually has no free hosted parallelism yet.</strong> The first run then stops with <em>"No hosted parallelism has been purchased or granted"</em> and the job never starts, which looks like a mistake in your YAML but is not. Fix: submit Microsoft's free-grant request form for the organization (<code>aka.ms/azpipelines-parallelism-request</code>); approval can take a few business days, so submit it before you need it. Lesson <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">0.1</a> explains the free allowance and the two ways out (the form, or a self-hosted agent on your own machine). Until the grant arrives, you can still grade Part C by running the same commands locally (<code>node check-team.mjs ./team.mjs</code>, <code>node check-moc8.mjs moc8.yml</code>).</p></div>
-<div class="callout warn"><p><strong>Order matters with Part B.</strong> Push this PR <em>before</em> <code>lab-8-sua.sh</code>: with the deliberately weak policies from <code>lab-8.sh</code> (one approver, the author's vote counted) you can complete it alone. After <code>lab-8-sua.sh</code> you need a second approver, and the PR must not touch <code>/infra/</code> unless its owner approves.</p></div>
+<div class="callout warn"><p><strong>Order matters with Part B.</strong> Push this PR <em>before</em> <code>lab-8-sua.sh</code>: with the deliberately weak policies from <code>lab-8.sh</code> (one approver, the author's vote counted) you can complete it alone. After <code>lab-8-sua.sh</code> you need two approvers other than yourself, and the PR must not touch <code>/infra/</code> unless its owner approves.</p></div>
 <p>Push the folder to Azure Repos (lesson 0.1 created the organization and project) through a branch and a PR as in lesson 8.2 (do not push straight to main if you already locked it), then create a pipeline from the YAML file at the repo root. The <code>pool:</code> block with <code>vmImage: ubuntu-24.04</code> picks a Microsoft-hosted agent. The pipeline selects Node 22 with the <code>NodeTool@0</code> step (hosted agents do not pin a default Node version, so the lesson does not rely on it), installs js-yaml, reruns the tests, reports on the fixed plan and checks the Milestone 8 card. The point of Part C: a flaw you catch by hand today gets caught by someone (a machine) tomorrow, and the result sits right in the PR like a build validation. Deeper YAML syntax comes in lesson 9.2; here you only need to read it.</p>
 <pre><code class="language-yaml">trigger:
   branches:
@@ -5056,7 +5088,7 @@ az repos policy list --help 2&gt;&amp;1 &lt; /dev/null | grep -E '^    --(branch
 <p>Hai cờ <code>--repository-id</code> và <code>--branch</code> là hai cờ lọc; trang tài liệu của lệnh nói cờ <code>--branch</code> chỉ dùng được khi có <code>--repository-id</code>. Đó là lý do <code>lab-8.sh</code> luôn đưa cả hai.</p>
 
 <h3>Phần B — kiểm chính sách nhánh thật trên tổ chức của bạn</h3>
-<p>Cần: tổ chức Azure DevOps và project <code>LabFlow</code> từ bài 0.1, repo <code>labflow</code> và pipeline <code>labflow-ci</code> từ bài 8.2, <code>az login</code>, extension <code>azure-devops</code>. Thay <code>TEN-TO-CHUC</code> bằng tên thật. Script không ghi PAT, không tạo tài nguyên tính tiền.</p>
+<p>Cần: tổ chức Azure DevOps và project <code>LabFlow</code> từ bài 0.1, repo <code>labflow</code> và pipeline <code>labflow-ci</code> từ bài 8.2, <code>az login</code>, extension <code>azure-devops</code>. Thay <code>TEN-TO-CHUC</code> bằng tên thật. Script không ghi PAT, không tạo tài nguyên tính tiền. Nếu <code>main</code> còn các chính sách của bài 8.2, gỡ chúng trước bằng <code>lab-8-down.sh</code> (in ở mục dọn dẹp; nó xoá <em>mọi</em> chính sách trên <code>main</code> của repo này), nếu không bộ kiểm thấy cả các chính sách đúng cũ và sẽ không in đủ bốn mã.</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 8 Phần B — dựng bộ chính sách CỐ Ý SAI trên project LabFlow của bạn rồi xuất ra để bộ kiểm bắt.
 # Cần: az login; az extension add --name azure-devops; project LabFlow + repo labflow + pipeline labflow-ci (bài 8.2).
@@ -5231,7 +5263,7 @@ Tổng: 4 phát hiện</div>
 <div class="out">live.sample-sau: 3 chính sách đọc được, 3 đang bật trên main
 Tổng: 0 phát hiện</div>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tổ chức Azure DevOps) — trên máy bạn, cần thấy:</strong> sau <code>./lab-8.sh https://dev.azure.com/TEN-TO-CHUC</code>, các lệnh <code>az repos policy … create</code> in JSON của chính sách vừa tạo, rồi <code>audit-live.mjs</code> in đúng bốn dòng <code>FEW_REVIEWERS</code>, <code>CREATOR_VOTE_COUNTS</code>, <code>BUILD_NOT_BLOCKING</code>, <code>INFRA_NO_OWNER</code> và "Tổng: 4 phát hiện". Đạt khi: bốn mã đó, không hơn không kém. Nếu <code>audit-live.mjs</code> in 0 chính sách đọc được, mở <code>live/policy.json</code> xem tên trường có khác với mẫu không: bài chỉ dựa vào ví dụ trên trang REST của Microsoft, và kết quả thật là điều bạn kiểm; nếu tên khác, sửa <code>audit-live.mjs</code> cho khớp rồi ghi lại sự khác biệt vào README. Đối chiếu cả <em>loại chính sách</em>, không chỉ tên trường: <code>audit-live.mjs</code> và <code>lab-8-sua.sh</code> chọn chính sách theo <code>type.id</code> (Minimum reviewers <code>fa4e907d-c16b-4a4c-9dfa-4906e5d171dd</code>, Build <code>0609b952-1397-4640-95ec-e00a01b2c241</code>, Required reviewers <code>fd2167ab-b0be-447a-8ec8-39368250530e</code>), vì tên hiển thị chỉ là nhãn và có thể khác với chữ bạn nhớ (trên cổng là "Minimum number of reviewers", không phải "Minimum approval count"). Mở <code>live/policy.json</code> và xác nhận ba GUID đó có mặt; nếu bộ kiểm in ra stderr dòng "không thấy loại…" kèm danh sách các loại nó thấy, chép GUID thật từ đó. Gõ sai chuỗi loại là lý do dễ nhất khiến bạn thấy <code>FEW_REVIEWERS</code> mãi.</p></div>
-<div class="callout danger"><p><strong>Luật giờ có răng — nếu bạn làm một mình thì CHƯA chạy <code>lab-8-sua.sh</code>.</strong> Sau khi chạy, main cần <strong>2 người duyệt</strong>, phiếu của chính tác giả PR <em>không</em> được tính, và thay đổi dưới <code>/infra/</code> cần người phụ trách bạn đã nêu. Người học một mình sẽ không bao giờ hoàn tất được PR vào main sau đó, kể cả PR của Phần C. Chọn một trong ba: (1) <strong>nên làm:</strong> làm Mốc 8 và việc đẩy nhánh + PR của Phần C trước, chạy <code>lab-8-sua.sh</code> là bước cuối trước khi dọn; (2) mời tài khoản thứ hai (email khác) vào project và để nó duyệt; (3) chỉ với lab cá nhân: chạy <code>MIN_APPROVERS=1 ./lab-8-sua.sh …</code> — nhưng phiếu tác giả vẫn không được tính nên vẫn cần tài khoản thứ hai, và bộ kiểm sẽ in <code>FEW_REVIEWERS</code> (đó là luật bị hạ có chủ ý, không phải lỗi). Đây là cái giá của "luật có răng": nó cản cả bạn.</p></div>
+<div class="callout danger"><p><strong>Luật giờ có răng — nếu bạn làm một mình thì CHƯA chạy <code>lab-8-sua.sh</code>.</strong> Sau khi chạy, main cần <strong>2 người duyệt</strong>, phiếu của chính tác giả PR <em>không</em> được tính, và thay đổi dưới <code>/infra/</code> cần người phụ trách bạn đã nêu. Người học một mình sẽ không bao giờ hoàn tất được PR vào main sau đó, kể cả PR của Phần C. Chọn một trong ba: (1) <strong>nên làm:</strong> làm Mốc 8 và việc đẩy nhánh + PR của Phần C trước, chạy <code>lab-8-sua.sh</code> là bước cuối trước khi dọn; (2) mời thêm <strong>hai</strong> tài khoản (email khác) vào project và để cả hai cùng duyệt: luật cần 2 phiếu mà phiếu của bạn không tính, nên một tài khoản thêm là chưa đủ; (3) chỉ với lab cá nhân: chạy <code>MIN_APPROVERS=1 ./lab-8-sua.sh …</code> — nhưng phiếu tác giả vẫn không được tính nên vẫn cần tài khoản thứ hai, và bộ kiểm sẽ in <code>FEW_REVIEWERS</code> (đó là luật bị hạ có chủ ý, không phải lỗi). Đây là cái giá của "luật có răng": nó cản cả bạn.</p></div>
 <p>Sửa bằng <code>lab-8-sua.sh</code> (xoá chính sách cũ trên main theo <code>type.id</code> để chạy lần hai không sinh bản trùng, tạo lại đúng, thêm người phụ trách /infra/ và bắt liên kết phiếu):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 8 Phần B — sửa: xoá các chính sách cũ trên main theo type.id (không theo tên hiển thị), tạo lại đúng, thêm required-reviewer cho /infra/.
@@ -5385,7 +5417,7 @@ traceDrill: {}</code></pre>
 
 <h3>Phần C — để pipeline chấm lại</h3>
 <div class="callout warn"><p><strong>Trước khi bắt đầu: tổ chức Azure DevOps mới thường chưa có hosted parallelism miễn phí.</strong> Lần chạy đầu sẽ dừng với thông báo <em>"No hosted parallelism has been purchased or granted"</em> và job không bao giờ bắt đầu; trông như lỗi YAML của bạn nhưng không phải. Cách xử lý: gửi form xin cấp miễn phí của Microsoft cho tổ chức (<code>aka.ms/azpipelines-parallelism-request</code>); duyệt có thể mất vài ngày làm việc, nên gửi trước khi cần. Bài <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">0.1</a> đã nói về phần miễn phí và hai lối ra (form xin cấp, hoặc agent tự host trên máy bạn). Trong lúc chờ, bạn vẫn chấm Phần C được bằng cách chạy cùng các lệnh ở máy mình (<code>node check-team.mjs ./team.mjs</code>, <code>node check-moc8.mjs moc8.yml</code>).</p></div>
-<div class="callout warn"><p><strong>Thứ tự liên quan tới Phần B.</strong> Đẩy PR này <em>trước</em> <code>lab-8-sua.sh</code>: với chính sách cố ý yếu của <code>lab-8.sh</code> (một người duyệt, phiếu tác giả được tính) bạn tự hoàn tất được. Sau <code>lab-8-sua.sh</code> bạn cần người duyệt thứ hai, và PR không được đụng <code>/infra/</code> trừ khi người phụ trách duyệt.</p></div>
+<div class="callout warn"><p><strong>Thứ tự liên quan tới Phần B.</strong> Đẩy PR này <em>trước</em> <code>lab-8-sua.sh</code>: với chính sách cố ý yếu của <code>lab-8.sh</code> (một người duyệt, phiếu tác giả được tính) bạn tự hoàn tất được. Sau <code>lab-8-sua.sh</code> bạn cần hai người duyệt khác bạn, và PR không được đụng <code>/infra/</code> trừ khi người phụ trách duyệt.</p></div>
 <p>Đẩy thư mục lên Azure Repos (bài 0.1 đã tạo tổ chức và project) qua một nhánh và PR như bài 8.2 (đừng đẩy thẳng vào main nếu bạn đã khoá nó), rồi tạo pipeline từ tệp YAML ở gốc kho. Khối <code>pool:</code> với <code>vmImage: ubuntu-24.04</code> chọn agent do Microsoft cung cấp. Pipeline chọn Node 22 bằng bước <code>NodeTool@0</code> (agent hosted không cố định phiên bản Node mặc định, nên bài không dựa vào nó), cài js-yaml, chạy lại phép thử, báo cáo kế hoạch đã sửa và thẻ Mốc 8. Ý của Phần C: lỗi bạn bắt bằng tay hôm nay thì ngày mai tự có người (máy) bắt thay, và kết quả nằm ngay trong PR như một build validation. Cú pháp YAML sâu hơn sẽ học ở bài 9.2; ở đây chỉ cần đọc được.</p>
 <pre><code class="language-yaml">trigger:
   branches:
@@ -5829,7 +5861,7 @@ Tổng: 0 phát hiện</div>
               "The link between the build and the commit, because Azure DevOps cannot read the commit of a YAML run|||Mắt xích giữa build và commit, vì Azure DevOps không đọc được commit của một lần chạy YAML",
               "The link between the pull request and the build, because Build validation is not set to Automatic|||Mắt xích giữa pull request và build, vì Build validation chưa đặt là Automatic",
               "The audit log, because it is the place where all builds are stored and it has lost their data|||Audit log, vì đó là nơi lưu mọi lần build của project và nó đã mất dữ liệu của chúng",
-              "Item to commit or pull request: people make it, and a build lists only linked items|||Mắt xích phiếu tới commit hoặc pull request: do con người tạo, và build chỉ liệt kê phiếu đã được nối"
+              "Item to commit or pull request: people make it, and a build lists only linked items|||Mắt xích phiếu tới commit hoặc pull request: người phải tự nối, build chỉ liệt kê phiếu đã nối"
             ],
             "correctIndex": 3,
             "points": 1,

@@ -3,6 +3,12 @@
   "body": "Python là ngôn ngữ chung của gần như toàn bộ hệ sinh thái dữ liệu: script nạp dữ liệu, thư viện pandas/numpy, PySpark, và cả Airflow lẫn Dagster (hai công cụ điều phối) đều được viết và cấu hình bằng Python. Nếu SQL là \"cách hỏi dữ liệu\" thì Python là \"keo dán\" nối các hệ thống lại với nhau.\n\n### Vì sao cần biết\nMột data engineer dùng Python hằng ngày để: gọi API của bên thứ ba lấy dữ liệu về, đọc/ghi file (CSV, JSON, Parquet), làm sạch dữ liệu nhỏ và vừa, viết task cho Airflow, viết job PySpark, và viết test cho pipeline. Bạn không cần là chuyên gia thuật toán, nhưng phải đọc và viết Python sạch, có cấu trúc.\n\n### Ý chính cần nắm\n- Kiểu dữ liệu cơ bản (`int`, `str`, `list`, `dict`, `set`, `tuple`) và comprehension — cách viết gọn để biến đổi tập dữ liệu.\n- Hàm, module, package, và cách tổ chức một dự án có môi trường ảo (`venv`/`uv`) để pipeline chạy giống nhau trên mọi máy.\n- Xử lý lỗi (`try/except`), context manager (`with open(...)`), đọc cấu hình từ biến môi trường — thứ khiến script chạy được trên production.\n- Type hint và test bằng `pytest`: pipeline dữ liệu hỏng âm thầm rất khó phát hiện, test là lưới an toàn.\n- Gọi HTTP có thử lại (`requests`/`httpx`), và `async` để gọi nhiều nguồn song song khi việc chủ yếu là chờ mạng.\n- numpy/pandas nhập môn: mảng vector hoá, `DataFrame`, đọc – lọc – nhóm – nối.\n\n### Ví dụ ngắn\n```python\nimport pandas as pd\n\ndf = pd.read_csv(\"orders.csv\", parse_dates=[\"ordered_at\"])\ndaily = (\n    df[df[\"status\"] == \"paid\"]\n      .groupby(df[\"ordered_at\"].dt.date)[\"amount\"]\n      .sum()\n      .reset_index(name=\"revenue\")\n)\ndaily.to_parquet(\"daily_revenue.parquet\")  # cần cài pyarrow\n```\nĐoạn này đọc, lọc, gom nhóm theo ngày rồi lưu ra định dạng cột — một pipeline thu nhỏ.\n\n### Lỗi hay gặp\n- Dùng pandas cho dữ liệu lớn hơn RAM: `read_csv` nạp cả file vào bộ nhớ. Khi dữ liệu vượt một máy, bước sau của lộ trình (Spark) mới là lời giải; còn trước đó có thể đọc theo `chunksize` hoặc dùng DuckDB.\n- Sửa `DataFrame` gốc rồi quên rằng bước sau đang dùng nó; hãy ưu tiên các phép biến đổi trả về bản mới.\n- Cài thư viện thẳng vào Python hệ thống thay vì môi trường ảo, rồi \"máy tôi chạy được mà máy chủ thì không\".\n\n### Tự kiểm tra\n- Khi nào dùng `async` có lợi, khi nào không?\n- Vì sao script đọc mật khẩu từ biến môi trường thay vì ghi cứng trong code?",
   "lessons": [
    {
+    "href": "/code-lab/python",
+    "ten": "Python",
+    "nguon": "Code Lab · luyện có chấm",
+    "kieu": "code-lab"
+   },
+   {
     "href": "/courses/dsi201-data-science/learn?lessonSlug=dsi201-2-1-python-numpy-pandas",
     "ten": "2.1 — Python cho DS (numpy & pandas)",
     "nguon": "Data Science · Chapter 2",
@@ -17,12 +23,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "PBA301"
-   },
-   {
-    "href": "/code-lab/python",
-    "ten": "Python",
-    "nguon": "Code Lab · luyện có chấm",
-    "kieu": "code-lab"
    }
   ],
   "more": [
@@ -133,6 +133,20 @@
     "title": "Apache Kafka Documentation",
     "url": "https://kafka.apache.org/documentation/"
    }
+  ],
+  "lessons": [
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Kafka là gì bằng lời đời thường, và nó từ đâu ra",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/kafka/learn?lessonSlug=kafka-0-2-cai-dat",
+    "ten": "0.2 — Chạy Kafka trên máy bằng Docker Compose",
+    "nguon": "Apache Kafka · Mục 0",
+    "kieu": "bai-doc"
+   }
   ]
  },
  "📚 Học trên cuongthai.com (theo thứ tự) › Khoá Spark & Lakehouse": {
@@ -170,7 +184,7 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/linux-bash",
@@ -262,14 +276,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "DBD301"
-   },
-   {
-    "href": "/courses/dbm301-data-mining/learn?lessonSlug=dbm301-4-1-warehouse-olap",
-    "ten": "4.1 — Data warehouse, OLAP & data cube",
-    "nguon": "Data Mining · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DBM301"
    }
   ]
  },
@@ -365,7 +371,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-2-wal-pitr",
     "ten": "15.2 — WAL và khôi phục theo thời điểm",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ],
   "more": [
@@ -427,14 +433,6 @@
     "kieu": "bai-doc",
     "academy": true,
     "ma": "TBI301c"
-   },
-   {
-    "href": "/courses/prc392c-cloud-computing/learn?lessonSlug=prc392c-5-1-datalake-exam",
-    "ten": "5.1 — Data lake & chiến lược thi",
-    "nguon": "Cloud Computing · Chapter 5",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "PRC392c"
    },
    {
     "href": "/courses/aba201c-ai-and-big-data-analytics-for-communications/learn?lessonSlug=aba201c-ts-2-2",
@@ -514,22 +512,6 @@
  "Điều phối, Chất lượng & Vận hành › Chi phí & quản trị dữ liệu": {
   "body": "Khi nền tảng dữ liệu lớn dần, hai câu hỏi đi cùng nhau: ai được xem dữ liệu gì và theo luật nào, và nền tảng đang tốn bao nhiêu tiền cho cái gì. Cả hai là việc của data engineer, không chỉ của bộ phận pháp chế hay tài chính.\n\n### Quản trị và phân quyền\n- **Vòng đời và phân loại dữ liệu**: biết dữ liệu nào là thông tin cá nhân, nhạy cảm, nội bộ, công khai; từ đó quyết định ai truy cập, lưu bao lâu, xoá thế nào.\n- **Quyền tối thiểu**: mỗi người, mỗi dịch vụ chỉ có quyền cần dùng; phân theo vai trò (RBAC). Che hoặc ẩn danh cột nhạy cảm (số điện thoại, email) cho người không cần.\n- **Nhật ký truy cập và lineage**: biết ai đã đọc gì, và một con số bắt nguồn từ bảng nào để trả lời khi có kiểm toán hay sự cố.\n- **Danh mục dữ liệu (catalog)** để mọi người tìm và hiểu dữ liệu.\n\n### Dữ liệu cá nhân ở Việt Nam\nNghị định 13/2023/NĐ-CP là văn bản đầu tiên quy định chi tiết bảo vệ dữ liệu cá nhân (phân biệt dữ liệu cơ bản và nhạy cảm, yêu cầu có sự đồng ý, đánh giá tác động, chuyển dữ liệu ra nước ngoài). Khung pháp lý này đang được cập nhật bằng luật và nghị định mới, nên hãy kiểm tra văn bản hiện hành trước khi thiết kế. Nguyên tắc kỹ thuật thì bền: thu thập tối thiểu, đúng mục đích, giới hạn thời gian lưu, bảo vệ và cho người dùng quyền truy cập/xoá dữ liệu của họ. Bài viết này không phải tư vấn pháp lý.\n\n### Chi phí\n- Lưu trữ: dữ liệu thô nhiều năm tích tụ; đặt chính sách vòng đời (chuyển lớp lạnh, xoá), nén bằng định dạng cột.\n- Truy vấn: với kho tính tiền theo lượng quét, lọc theo phân vùng và chọn cột để giảm quét; tránh `select *`; cache kết quả hay dùng.\n- Tính toán: tắt cụm khi không dùng, đặt giới hạn tài nguyên và ngân sách kèm cảnh báo.\n- Gắn nhãn chi phí theo nhóm/dự án để biết ai tiêu bao nhiêu.\n\n### Lỗi hay gặp\n- Giữ mọi thứ vĩnh viễn \"phòng khi cần\", vừa tốn tiền vừa tăng rủi ro pháp lý.\n- Xoá tài khoản người dùng nhưng dữ liệu vẫn còn trong kho, bản sao và log.\n- Cấp quyền rộng cho tiện rồi không bao giờ thu hồi.\n\n### Tự kiểm tra\n- Dữ liệu nhạy cảm cần xử lý khác dữ liệu thường ở những điểm nào?\n- Ba cách giảm chi phí truy vấn trên kho tính theo lượng quét?",
   "lessons": [
-   {
-    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-2-1-lifecycle-classification",
-    "ten": "2.1 — Vòng đời & phân loại dữ liệu",
-    "nguon": "Data Security and Privacy · Chapter 2",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPY391"
-   },
-   {
-    "href": "/courses/dpy391-data-security-and-privacy/learn?lessonSlug=dpy391-4-1-access-control",
-    "ten": "4.1 — Kiểm soát truy cập",
-    "nguon": "Data Security and Privacy · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "DPY391"
-   },
    {
     "href": "/courses/fre201-fintech-regulations-and-ethics/learn?lessonSlug=fre201-4-1-data-privacy",
     "ten": "4.1 — Bảo mật dữ liệu: GDPR & Nghị định 13/2023",

@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 2 · Lesson 2.1 · Identity</span>
 <h2>Everyone is an "identity" in Entra ID: people carry an employee badge, applications carry a contractor badge, and permissions do not travel with the badge</h2>
 <p class="lead">This lesson answers: when you are added to a customer's tenant, or when a pipeline needs to call Azure, who is "behind" that request and how does Azure know? By the end you can tell tenant, user, group, app registration, service principal and managed identity apart; read a token; explain why an application secret is a time bomb; and say what MFA and Conditional Access do — all compared with the AWS IAM you already know.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-2-1-entra/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-2-1-entra/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>A message in your OJT week (hypothetical situation)</h3>
 <p>You are an intern on an outsourcing project. On Monday morning an email arrives: "You've been invited to collaborate", from the customer's tenant. You click it, are forced to register MFA (multi-factor authentication), then enter the portal and see exactly one resource group. On Wednesday afternoon the team lead writes: "The pipeline says <code>AADSTS7000222</code>, can you look?" You open the log and find one long error line. All of this — the invitation, MFA, few permissions, the pipeline error — is <strong>Microsoft Entra ID</strong>, Azure's "HR department". Understanding it before RBAC (lesson 2.2) and managed identity (lesson 2.3) makes both much easier.</p>
@@ -248,7 +249,7 @@ scp | (không có) | User.Read
 roles | User.Read.All | (không có)
 
 oid của app token = objectId của SERVICE PRINCIPAL (22222222…), không phải appId; appId nằm ở azp (token v2.0). roles = app permission đã được admin consent, không phải Azure RBAC role.</div>
-<p>This is a <strong>simulation</strong>: it keeps the client-credentials rules and the claim names from the <a href="https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference">claims reference page</a> (<code>scp</code> appears only in user tokens; <code>roles</code> only in application tokens; <code>azp</code> is the client ID in a v2.0 token; <code>aud</code> is the resource the token is for). The simulated token has the <strong>v2.0</strong> shape for illustration. Real tokens do not always look like this: an API can accept a different token version. For example Azure Resource Manager (<code>az account get-access-token</code>) issues <strong>v1.0</strong> tokens, where <code>iss</code> is <code>https://sts.windows.net/&lt;tenant&gt;/</code>, the client ID is in <code>appid</code> rather than <code>azp</code>, and <code>aud</code> often has a trailing <code>/</code> — so do not be surprised if your real token differs from the table above (that is why the simulation uses Microsoft Graph to match v2.0; ARM remains only in the <code>scope</code> example). It ignores everything else: the real asymmetric signature of Entra, real token lifetimes, consent checks. A real token is obtained with <code>az account get-access-token</code> once you are signed in.</p>
+<p>This is a <strong>simulation</strong>: it keeps the client-credentials rules and the claim names from the <a href="https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference">claims reference page</a> (<code>scp</code> appears only in user tokens; <code>roles</code> only in application tokens; <code>azp</code> is the client ID in a v2.0 token; <code>aud</code> is the resource the token is for). The simulated token has the <strong>v2.0</strong> shape for illustration. Real tokens do not always look like this: an API can accept a different token version. For example Azure Resource Manager (<code>az account get-access-token</code>) issues <strong>v1.0</strong> tokens, where <code>iss</code> is <code>https://sts.windows.net/&lt;tenant&gt;/</code>, the client ID is in <code>appid</code> rather than <code>azp</code>, and <code>aud</code> often has a trailing <code>/</code> — so do not be surprised if your real token differs from the table above (real Microsoft Graph tokens are usually v1.0-shaped too, and Microsoft says tokens issued for its own APIs use a proprietary format, so never write code that depends on their contents; the table above matches an API that you register yourself with <code>requestedAccessTokenVersion</code> set to 2). It ignores everything else: the real asymmetric signature of Entra, real token lifetimes, consent checks. A real token is obtained with <code>az account get-access-token</code> once you are signed in.</p>
 <p>Three takeaways. One: <strong>a token's payload is not hidden</strong> — anyone holding the token can read the claims; the secret lies in the signature and in not handing the token to anyone. Two: the <code>oid</code> of an application token is the objectId of the <em>service principal</em>, while the client ID sits in <code>azp</code> (v2.0 token). Three: an application token <em>has no</em> <code>scp</code> because no person delegated anything; it carries <code>roles</code> instead.</p>
 
 <h3>Step-by-step run 3 — look at the three GUIDs across two tenants</h3>
@@ -474,7 +475,7 @@ for (const s of scenarios) {
     (không chính sách nào áp dụng)
     =&gt; CHO PHÉP
 </div>
-<p>Two points. The emergency (<em>break-glass</em>) account is excluded from the usual blocking/MFA policies so there is still a way in when a policy or the MFA provider breaks (case 3 of the simulation shows only the "excluded" part: no policy applies; the separate strong method and the monitoring are yours to configure and are not simulated); Microsoft advises creating two or more, cloud-only (domain <code>*.onmicrosoft.com</code>), using a phishing-resistant method such as a passkey, excluded from blocking policies, and validating them at least every 90 days (the <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">emergency access page</a>) — and therefore monitored closely. And case 5: a service principal is <em>not</em> blocked by a user-scoped policy; the documentation says "Calls made by service principals aren't blocked by Conditional Access policies scoped to users". To set rules for application identities you need the separate workload-identity feature (it needs Workload Identities Premium licenses, and managed identities are not covered). In other words: <strong>MFA protects people, not the application's secret</strong> — secrets must be protected the ways above.</p>
+<p>Two points. The emergency (<em>break-glass</em>) account is excluded from the usual blocking/MFA policies so there is still a way in when a policy or the MFA provider breaks (case 3 of the simulation shows only the "excluded" part: no policy applies; the separate strong method and the monitoring are yours to configure and are not simulated); Microsoft advises creating two or more, cloud-only (domain <code>*.onmicrosoft.com</code>), using a phishing-resistant method such as a passkey, excluded from blocking policies, and validating them at least every 90 days (the <a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">emergency access page</a>) — and therefore monitored closely. <strong>The simulation looks only at your own policies</strong>: since October 2024 Microsoft requires MFA for every user who signs in to the Azure portal, break-glass accounts included, and a Conditional Access exclusion does not exempt them (the <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" target="_blank" rel="noopener">mandatory MFA</a> page); so on the real portal, cases 3 and 4 are still asked for MFA. And case 5: a service principal is <em>not</em> blocked by a user-scoped policy; the documentation says "Calls made by service principals aren't blocked by Conditional Access policies scoped to users". To set rules for application identities you need the separate workload-identity feature (it needs Workload Identities Premium licenses, and managed identities are not covered). In other words: <strong>MFA protects people, not the application's secret</strong> — secrets must be protected the ways above.</p>
 
 <h3>Lab on your own account (20 minutes, no cost expected, with a cleanup)</h3>
 <p><strong>Precondition:</strong> work in <em>your own personal tenant</em>, where you are an admin. <code>az ad group create</code> and <code>az ad app create</code> need permissions: a tenant can restrict app registration (you need a role such as Application Developer, or users allowed to register apps), and the default tenant of a free account can sometimes be restricted too. You need an Azure account and <code>az login</code> done per <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (budget and alerts already set). Entra objects are billed by Microsoft according to the tenant's plan — prices and limits change over time, see the official pricing page, not copied here. The script below creates one group, one app registration, one service principal, prints the three different GUIDs and adds the service principal to the group.</p>
@@ -541,7 +542,7 @@ az ad group delete --group "labflow-readers-$suffix"</code></pre>
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
 <li>No sign-in needed: run <code>az ad app create --help</code> and <code>az ad app credential reset --help</code> on your machine, and find the allowed values of <code>--sign-in-audience</code> and the sentence about the private key under <code>--cert</code>.</li>
-<li>Create a working folder, copy the lesson's <code>directory.json</code> and run <code>03-app-vs-sp.mjs</code> again. Add a third service principal for the same <code>appId</code> in a second tenant entry <code>bbbbbbbb-…</code> (choose your own objectId) and run again: the line that counts the service principals of that one <code>appId</code> must change.</li>
+<li>Create a working folder, copy the lesson's <code>directory.json</code> and run <code>03-app-vs-sp.mjs</code> again. Add a third service principal for the same <code>appId</code> in a third tenant (add a new entry to <code>tenants</code>, choosing your own tenantId and objectId; each tenant has only one service principal per <code>appId</code>) and run again: the line that counts the service principals of that one <code>appId</code> must change.</li>
 <li>Copy <code>credentials.json</code>, change <code>ngayKiem</code> to <code>2026-12-25</code> and predict on paper first: which category will <code>ci-secret</code> fall into? Run <code>05-secret-audit.mjs</code> to check.</li>
 <li>(Optional, needs an account) do the Lab above, then clean up with <code>lab-don.sh</code>.</li>
 </ol><p><strong>Done when:</strong> in step 1 you read <code>AzureADMultipleOrgs</code> in the allowed values and the line "Do not include the private key" (per Azure CLI 2.93.0 on the authoring machine); in step 2 the counting line changes from <code>2</code> to <code>3</code> service principals; in step 3 the <code>ci-secret</code> line reports that it expired 5 days earlier (20 Dec against 25 Dec).</p></div>
@@ -594,6 +595,7 @@ az ad group delete --group "labflow-readers-$suffix"</code></pre>
 <span class="eyebrow">Chương 2 · Bài 2.1 · Danh tính</span>
 <h2>Ai cũng là một "danh tính" trong Entra ID: người có thẻ nhân viên, ứng dụng có thẻ nhà thầu, và quyền không đi cùng thẻ</h2>
 <p class="lead">Bài này trả lời: khi bạn được thêm vào tenant của khách hàng, hoặc khi một pipeline cần gọi Azure, thì "ai" đang đứng sau yêu cầu đó và Azure biết điều ấy bằng cách nào? Học xong bạn phân biệt được tenant, user, group, app registration, service principal và managed identity; đọc được một token; biết vì sao secret của ứng dụng là quả bom hẹn giờ; và nói được MFA với Conditional Access (truy cập có điều kiện) làm gì — tất cả đối chiếu với IAM của AWS mà bạn đã học.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-2-1-entra/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-2-1-entra/</code> rồi gõ.</p></div>
 
 <h3>Một tin nhắn trong tuần OJT (tình huống giả định)</h3>
 <p>Bạn là intern ở một dự án outsourcing. Sáng thứ Hai có email "You've been invited to collaborate" từ tenant của khách hàng. Bạn bấm vào, bị bắt đăng ký MFA (xác thực nhiều yếu tố), rồi vào portal và chỉ thấy một resource group duy nhất. Chiều thứ Tư, anh lead nhắn: "Pipeline báo <code>AADSTS7000222</code>, em xem hộ anh." Bạn mở log và thấy một dòng lỗi dài. Tất cả những chuyện này — lời mời, MFA, ít quyền, lỗi của pipeline — đều là <strong>Microsoft Entra ID</strong>, "phòng nhân sự" của Azure. Hiểu nó trước khi đụng tới RBAC (bài 2.2) và managed identity (bài 2.3) sẽ giúp hai bài kia dễ hơn nhiều.</p>
@@ -824,7 +826,7 @@ scp | (không có) | User.Read
 roles | User.Read.All | (không có)
 
 oid của app token = objectId của SERVICE PRINCIPAL (22222222…), không phải appId; appId nằm ở azp (token v2.0). roles = app permission đã được admin consent, không phải Azure RBAC role.</div>
-<p>Đây là <strong>mô phỏng</strong>: giữ đúng quy tắc của luồng client credentials và tên claim theo <a href="https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference">trang claims reference</a> (<code>scp</code> chỉ có trong token người dùng; <code>roles</code> chỉ có trong token ứng dụng; <code>azp</code> là client ID ở token v2.0; <code>aud</code> là tài nguyên mà token dành cho). Token mô phỏng ở dạng <strong>v2.0</strong> để minh hoạ. Token thật không phải lúc nào cũng thế: API có thể nhận token phiên bản khác. Ví dụ Azure Resource Manager (<code>az account get-access-token</code>) cấp token <strong>v1.0</strong>, trong đó <code>iss</code> là <code>https://sts.windows.net/&lt;tenant&gt;/</code>, client ID nằm ở <code>appid</code> chứ không phải <code>azp</code>, và <code>aud</code> thường có dấu <code>/</code> ở cuối — nên đừng ngạc nhiên nếu token thật của bạn khác bảng trên (đây là lý do mô phỏng chọn Microsoft Graph cho khớp v2.0; ARM chỉ còn ở ví dụ <code>scope</code>). Nó bỏ qua mọi thứ khác: chữ ký bất đối xứng của Entra thật, vòng đời token thật, kiểm tra consent. Token thật thì lấy bằng <code>az account get-access-token</code> khi bạn đã đăng nhập.</p>
+<p>Đây là <strong>mô phỏng</strong>: giữ đúng quy tắc của luồng client credentials và tên claim theo <a href="https://learn.microsoft.com/en-us/entra/identity-platform/access-token-claims-reference">trang claims reference</a> (<code>scp</code> chỉ có trong token người dùng; <code>roles</code> chỉ có trong token ứng dụng; <code>azp</code> là client ID ở token v2.0; <code>aud</code> là tài nguyên mà token dành cho). Token mô phỏng ở dạng <strong>v2.0</strong> để minh hoạ. Token thật không phải lúc nào cũng thế: API có thể nhận token phiên bản khác. Ví dụ Azure Resource Manager (<code>az account get-access-token</code>) cấp token <strong>v1.0</strong>, trong đó <code>iss</code> là <code>https://sts.windows.net/&lt;tenant&gt;/</code>, client ID nằm ở <code>appid</code> chứ không phải <code>azp</code>, và <code>aud</code> thường có dấu <code>/</code> ở cuối — nên đừng ngạc nhiên nếu token thật của bạn khác bảng trên (token thật cho Microsoft Graph cũng thường ở dạng v1.0, và Microsoft dặn token cấp cho API của Microsoft có định dạng riêng, đừng viết mã phụ thuộc vào nội dung của nó; bảng trên khớp với API do bạn tự đăng ký và đặt <code>requestedAccessTokenVersion</code> bằng 2). Nó bỏ qua mọi thứ khác: chữ ký bất đối xứng của Entra thật, vòng đời token thật, kiểm tra consent. Token thật thì lấy bằng <code>az account get-access-token</code> khi bạn đã đăng nhập.</p>
 <p>Ba điều cần rút ra. Một: <strong>payload của token không được giấu</strong> — ai cầm token đọc được claim; bí mật nằm ở chữ ký và ở việc không đưa token cho ai. Hai: <code>oid</code> của token ứng dụng là objectId của <em>service principal</em>, còn client ID nằm ở <code>azp</code> (token v2.0). Ba: token của ứng dụng <em>không có</em> <code>scp</code> vì không có người nào uỷ quyền; thay vào đó nó có <code>roles</code>.</p>
 
 <h3>Chạy thử từng bước 3 — nhìn ba GUID trong hai tenant</h3>
@@ -1050,7 +1052,7 @@ for (const s of scenarios) {
     (không chính sách nào áp dụng)
     =&gt; CHO PHÉP
 </div>
-<p>Hai điều đáng nói. Tài khoản khẩn cấp (<em>break-glass</em>) được loại trừ khỏi chính sách chặn/MFA thông thường để còn đường vào khi chính sách hoặc nhà cung cấp MFA hỏng (lượt 3 trong mô phỏng chỉ thể hiện đúng phần "được loại trừ": không chính sách nào áp dụng; còn phương thức mạnh riêng và việc giám sát là việc bạn tự cấu hình, mô phỏng không có); Microsoft khuyên tạo từ hai tài khoản, chỉ trên đám mây (tên miền <code>*.onmicrosoft.com</code>), dùng phương thức chống lừa đảo như passkey, loại khỏi chính sách chặn, và kiểm tra hoạt động ít nhất mỗi 90 ngày (<a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">trang emergency access</a>) — và vì vậy phải giám sát chặt. Và lượt 5: service principal <em>không</em> bị chính sách nhắm vào user chặn; tài liệu ghi "Calls made by service principals aren't blocked by Conditional Access policies scoped to users". Muốn đặt luật cho danh tính ứng dụng phải dùng tính năng riêng cho workload identity (cần giấy phép Workload Identities Premium, và managed identity không nằm trong phạm vi). Nói cách khác: <strong>MFA bảo vệ người, không bảo vệ secret của ứng dụng</strong> — secret thì phải bảo vệ bằng các cách ở trên.</p>
+<p>Hai điều đáng nói. Tài khoản khẩn cấp (<em>break-glass</em>) được loại trừ khỏi chính sách chặn/MFA thông thường để còn đường vào khi chính sách hoặc nhà cung cấp MFA hỏng (lượt 3 trong mô phỏng chỉ thể hiện đúng phần "được loại trừ": không chính sách nào áp dụng; còn phương thức mạnh riêng và việc giám sát là việc bạn tự cấu hình, mô phỏng không có); Microsoft khuyên tạo từ hai tài khoản, chỉ trên đám mây (tên miền <code>*.onmicrosoft.com</code>), dùng phương thức chống lừa đảo như passkey, loại khỏi chính sách chặn, và kiểm tra hoạt động ít nhất mỗi 90 ngày (<a href="https://learn.microsoft.com/en-us/entra/identity/role-based-access-control/security-emergency-access">trang emergency access</a>) — và vì vậy phải giám sát chặt. <strong>Mô phỏng chỉ xét chính sách của bạn</strong>: từ tháng 10/2024 Microsoft bắt buộc MFA với mọi user đăng nhập Azure portal, kể cả break-glass, và loại trừ trong Conditional Access không miễn được (trang <a href="https://learn.microsoft.com/en-us/entra/identity/authentication/concept-mandatory-multifactor-authentication" target="_blank" rel="noopener">mandatory MFA</a>); nên trên portal thật, lượt 3 và lượt 4 vẫn bị đòi MFA. Và lượt 5: service principal <em>không</em> bị chính sách nhắm vào user chặn; tài liệu ghi "Calls made by service principals aren't blocked by Conditional Access policies scoped to users". Muốn đặt luật cho danh tính ứng dụng phải dùng tính năng riêng cho workload identity (cần giấy phép Workload Identities Premium, và managed identity không nằm trong phạm vi). Nói cách khác: <strong>MFA bảo vệ người, không bảo vệ secret của ứng dụng</strong> — secret thì phải bảo vệ bằng các cách ở trên.</p>
 
 <h3>Lab trên tài khoản của bạn (20 phút, không tốn tiền dự kiến, có lệnh dọn)</h3>
 <p><strong>Điều kiện trước:</strong> làm trên tenant <em>cá nhân của bạn</em>, nơi bạn là admin. <code>az ad group create</code> và <code>az ad app create</code> cần quyền: tenant có thể giới hạn việc đăng ký ứng dụng (cần role như Application Developer hoặc cho phép user đăng ký app), và tenant mặc định của tài khoản miễn phí đôi khi cũng bị hạn chế. Cần đã có tài khoản Azure và đăng nhập <code>az login</code> theo <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (ngân sách và cảnh báo đã đặt). Đối tượng Entra do Microsoft tính theo gói của tenant — giá và hạn mức đổi theo thời gian, xem trang giá chính thức, không chép ở đây. Script dưới tạo một group, một app registration, một service principal, in ba GUID khác nhau và thêm service principal vào group.</p>
@@ -1117,7 +1119,7 @@ az ad group delete --group "labflow-readers-$suffix"</code></pre>
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
 <li>Không cần đăng nhập: chạy <code>az ad app create --help</code> và <code>az ad app credential reset --help</code> trên máy bạn, tìm các giá trị cho phép của <code>--sign-in-audience</code> và câu dặn về khoá riêng ở <code>--cert</code>.</li>
-<li>Tạo thư mục làm việc, chép <code>directory.json</code> của bài và chạy lại <code>03-app-vs-sp.mjs</code>. Thêm một service principal thứ ba cho cùng <code>appId</code> ở tenant <code>bbbbbbbb-…</code> thứ hai (đặt objectId tự chọn) và chạy lại: dòng "Cùng một appId có … service principal" phải đổi.</li>
+<li>Tạo thư mục làm việc, chép <code>directory.json</code> của bài và chạy lại <code>03-app-vs-sp.mjs</code>. Thêm một service principal thứ ba cho cùng <code>appId</code> ở một tenant thứ ba (thêm một mục mới vào <code>tenants</code>, tự chọn tenantId và objectId; mỗi tenant chỉ có một service principal cho một <code>appId</code>) và chạy lại: dòng "Cùng một appId có … service principal" phải đổi.</li>
 <li>Chép <code>credentials.json</code>, đổi <code>ngayKiem</code> sang <code>2026-12-25</code> và dự đoán trước trên giấy: <code>ci-secret</code> sẽ rơi vào mục nào? Chạy <code>05-secret-audit.mjs</code> để kiểm.</li>
 <li>(Tuỳ chọn, cần tài khoản) làm Lab ở trên, rồi dọn bằng <code>lab-don.sh</code>.</li>
 </ol><p><strong>Đạt khi:</strong> bước 1 bạn đọc ra <code>AzureADMultipleOrgs</code> trong danh sách giá trị và dòng "Do not include the private key" (theo Azure CLI 2.93.0 máy soạn); bước 2 dòng đếm đổi từ <code>2 service principal</code> thành <code>3 service principal</code>; bước 3 <code>ci-secret</code> thành "ĐÃ HẾT HẠN 5 ngày trước" (20/12 so với 25/12).</p></div>
@@ -1178,7 +1180,9 @@ az ad group delete --group "labflow-readers-$suffix"</code></pre>
 <div class="ml-en">
 <span class="eyebrow">Chapter 2 · Lesson 2.2 · Authorization</span>
 <h2>Azure RBAC is three pieces — WHO, may do WHAT, WHERE — and permissions flow downhill</h2>
+<div class="callout warn"><p>⚠️ <strong>Video correction.</strong> The video (in Vietnamese) has not been re-recorded yet. The text of this lesson is already right; trust it where the two differ.</p><ul><li><strong>At 4:37 · 9:57</strong>, the video says: check your own access with <code>assignee</code>, <code>include-groups</code> and <code>include-inherited</code>.<br><strong>Correct:</strong> add <code>--all</code>. Without it the command misses roles assigned at a resource group, which is exactly the intern case.</li></ul></div>
 <p class="lead">Lesson 2.1 told you who stands behind a request (Entra ID authenticates). This lesson answers the next question: what may that identity do to which resource? By the end you can read a role assignment, see how a grant at a management group flows down to every resource, tell Owner/Contributor/Reader from service-specific roles, explain why Azure has no "Deny" like AWS IAM, and assign least privilege for a team project.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-2-2-rbac/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-2-2-rbac/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>A Thursday in your OJT week (hypothetical situation)</h3>
 <p>Your lead writes: "You've been added to the <code>labflow-dev</code> group — please restart the dev web app in the portal." You open the dev App Service, click Restart — it works. You try the <code>prod</code> web app — "you do not have permission to perform this action". You broke nothing: that is Azure RBAC doing its job. Your group has permissions on the dev resource group and nothing on the prod one. This lesson lets you see that yourself without asking.</p>
@@ -1215,7 +1219,7 @@ az ad group delete --group "labflow-readers-$suffix"</code></pre>
 <div class="lz-layer"><span class="lz-k">Resource</span><span class="lz-v">…/providers/Microsoft.Web/sites/app-labflow-dev — the narrowest, for special needs like one Key Vault.</span></div>
 </div>
 <p>Inheritance goes <strong>one way: downward</strong>. Reader at a management group means you can view everything below it; Contributor at one resource group does nothing for its sibling and does not travel up to the subscription. That is why you assign at the lowest level that still works: assigning high is handing out a master key to the whole tree.</p>
-<div class="callout ok"><p>For an intern: Azure typically gives Reader or Contributor on <em>one resource group</em> of the customer's tenant — exactly the example at the top. To see what you have, run <code>az role assignment list --assignee &lt;your-email-or-objectId&gt; --include-groups --include-inherited -o table</code>. Without <code>--assignee</code> the command lists every assignment in the subscription (not just yours). With <code>--assignee</code> but without <code>--include-groups</code> it returns only assignments made directly to your name; an intern's access arrives through the group <code>labflow-dev</code>, so it would not appear and you could wrongly conclude you have no access at all. <code>--include-inherited</code> adds assignments at parent scopes.</p></div>
+<div class="callout ok"><p>For an intern: Azure typically gives Reader or Contributor on <em>one resource group</em> of the customer's tenant — exactly the example at the top. To see what you have, run <code>az role assignment list --assignee &lt;your-email-or-objectId&gt; --all --include-groups --include-inherited -o table</code>. Without <code>--assignee</code> the command lists every assignment in the subscription (not just yours). With <code>--assignee</code> but without <code>--include-groups</code> it returns only assignments made directly to your name; an intern's access arrives through the group <code>labflow-dev</code>, so it would not appear and you could wrongly conclude you have no access at all. <code>--include-inherited</code> adds assignments at parent scopes. Without <code>--all</code> the command looks only at the subscription level (and above), so it misses assignments made on a resource group — exactly where an intern gets access.</p></div>
 
 <h3>Owner, Contributor, Reader — and service-specific roles</h3>
 <p>Three "base" roles appear in almost every project. The data below comes from Microsoft's built-in roles page (read 09 Dec 2026):</p>
@@ -1465,7 +1469,7 @@ rm -f "role-restarter-$suffix.json"</code></pre>
 <li>Pipelines use a service principal or managed identity with a narrow role, never a person's account; lesson 2.3 and chapter 9 show how to drop secrets entirely.</li>
 <li>Owner is rare, usually through PIM (Privileged Identity Management — time-limited, approved elevation), not standing.</li>
 <li>Azure Policy blocks bad configuration (lesson 1.5), tags carry owner/environment/cost (lesson 1.2), and the Activity log records who assigned what when (lesson 1.3).</li>
-<li>Intern's first week: given Reader or Contributor on one resource group; the first thing to do is run <code>az role assignment list --assignee &lt;your-email&gt; --include-groups --include-inherited -o table</code> to learn what you have (through groups and inherited), before clicking anything.</li>
+<li>Intern's first week: given Reader or Contributor on one resource group; the first thing to do is run <code>az role assignment list --assignee &lt;your-email&gt; --all --include-groups --include-inherited -o table</code> to learn what you have (through groups and inherited), before clicking anything.</li>
 </ul>
 
 <h3>What interviewers will ask</h3>
@@ -1533,7 +1537,9 @@ rm -f "role-restarter-$suffix.json"</code></pre>
 <div class="ml-vi">
 <span class="eyebrow">Chương 2 · Bài 2.2 · Phân quyền</span>
 <h2>Azure RBAC là ba mảnh ghép — AI, được làm GÌ, Ở ĐÂU — và quyền chảy từ trên xuống</h2>
+<div class="callout warn"><p>⚠️ <strong>Đính chính video.</strong> Video chưa được dựng lại. Phần chữ của bài đã đúng; chỗ nào hai bên khác nhau thì tin phần chữ.</p><ul><li><strong>Phút 4:37 · 9:57</strong>, video nói: xem quyền của mình bằng <code>assignee</code>, <code>include-groups</code>, <code>include-inherited</code>.<br><strong>Đúng là:</strong> phải thêm <code>--all</code>. Thiếu nó, lệnh bỏ sót quyền gán ở resource group, đúng trường hợp của thực tập sinh.</li></ul></div>
 <p class="lead">Bài 2.1 cho bạn biết ai đang đứng sau một yêu cầu (Entra ID xác thực). Bài này trả lời câu tiếp theo: người đó được làm gì với tài nguyên nào? Học xong bạn đọc được một gán quyền (role assignment), biết quyền gán ở management group chảy xuống tận từng tài nguyên, phân biệt Owner/Contributor/Reader với role của từng dịch vụ, hiểu vì sao Azure không có "Deny" như IAM của AWS, và gán được quyền tối thiểu cho đồ án nhóm.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-2-2-rbac/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-2-2-rbac/</code> rồi gõ.</p></div>
 
 <h3>Một ngày thứ Năm trong tuần OJT (tình huống giả định)</h3>
 <p>Anh lead nhắn: "Em được thêm vào group <code>labflow-dev</code> rồi, vào portal restart con web dev giúp anh." Bạn vào portal, mở App Service dev, bấm Restart — được. Bạn sang con web <code>prod</code> bấm thử — hiện "không có quyền thực hiện hành động này". Bạn không hỏng gì: đó chính là Azure RBAC làm đúng việc. Anh lead giải thích: group của bạn có quyền ở resource group dev, không có gì ở resource group prod. Bài này giúp bạn tự nhìn ra điều đó, không cần hỏi.</p>
@@ -1570,7 +1576,7 @@ rm -f "role-restarter-$suffix.json"</code></pre>
 <div class="lz-layer"><span class="lz-k">Tài nguyên</span><span class="lz-v">…/providers/Microsoft.Web/sites/app-labflow-dev — hẹp nhất, dùng cho nhu cầu riêng như một Key Vault.</span></div>
 </div>
 <p>Quy tắc kế thừa chỉ có một chiều: <strong>từ trên xuống</strong>. Gán Reader ở management group thì xem được mọi thứ phía dưới; gán Contributor ở một resource group thì không ảnh hưởng gì tới resource group bên cạnh, cũng không đi ngược lên subscription. Đây là lý do nên gán ở tầng thấp nhất còn đủ dùng: gán ở tầng cao là "đưa chìa khoá tổng" cho cả cây.</p>
-<div class="callout ok"><p>Với intern: Azure thường cho Reader hoặc Contributor ở <em>một resource group</em> của tenant khách hàng — đúng ví dụ ở đầu bài. Muốn biết mình có gì, chạy <code>az role assignment list --assignee &lt;email-hoặc-objectId của bạn&gt; --include-groups --include-inherited -o table</code>. Thiếu <code>--assignee</code>, lệnh liệt kê mọi gán quyền trong subscription (không phải của riêng bạn). Có <code>--assignee</code> mà thiếu <code>--include-groups</code>, lệnh chỉ trả các gán quyền gán thẳng cho tên bạn; quyền của intern đến qua group <code>labflow-dev</code> nên sẽ không hiện, và bạn dễ kết luận nhầm là mình chẳng có quyền gì. <code>--include-inherited</code> thêm các gán quyền ở scope cha.</p></div>
+<div class="callout ok"><p>Với intern: Azure thường cho Reader hoặc Contributor ở <em>một resource group</em> của tenant khách hàng — đúng ví dụ ở đầu bài. Muốn biết mình có gì, chạy <code>az role assignment list --assignee &lt;email-hoặc-objectId của bạn&gt; --all --include-groups --include-inherited -o table</code>. Thiếu <code>--assignee</code>, lệnh liệt kê mọi gán quyền trong subscription (không phải của riêng bạn). Có <code>--assignee</code> mà thiếu <code>--include-groups</code>, lệnh chỉ trả các gán quyền gán thẳng cho tên bạn; quyền của intern đến qua group <code>labflow-dev</code> nên sẽ không hiện, và bạn dễ kết luận nhầm là mình chẳng có quyền gì. <code>--include-inherited</code> thêm các gán quyền ở scope cha. Thiếu <code>--all</code>, lệnh chỉ xét mức subscription (và cao hơn) nên bỏ sót quyền gán ở resource group — đúng chỗ intern được cấp quyền.</p></div>
 
 <h3>Owner, Contributor, Reader — và role của từng dịch vụ</h3>
 <p>Ba role "nền" gần như dự án nào cũng gặp. Số liệu dưới đây lấy từ trang built-in roles của Microsoft (đọc 09/12/2026):</p>
@@ -1820,7 +1826,7 @@ rm -f "role-restarter-$suffix.json"</code></pre>
 <li>Pipeline dùng service principal hoặc managed identity với role hẹp, không dùng tài khoản người; bài 2.3 và chương 9 dạy cách bỏ hẳn bí mật.</li>
 <li>Owner hiếm, thường qua PIM (Privileged Identity Management — cấp quyền tạm thời có duyệt), không thường trực.</li>
 <li>Azure Policy chặn cấu hình sai (bài 1.5), tag có chủ sở hữu/môi trường/chi phí (bài 1.2), và Activity log ghi ai gán quyền khi nào (bài 1.3).</li>
-<li>Intern tuần đầu: được Reader hoặc Contributor ở một resource group; việc đầu tiên nên làm là chạy <code>az role assignment list --assignee &lt;email của bạn&gt; --include-groups --include-inherited -o table</code> để biết mình có gì (cả quyền qua group lẫn quyền thừa hưởng), trước khi bấm bất cứ thứ gì.</li>
+<li>Intern tuần đầu: được Reader hoặc Contributor ở một resource group; việc đầu tiên nên làm là chạy <code>az role assignment list --assignee &lt;email của bạn&gt; --all --include-groups --include-inherited -o table</code> để biết mình có gì (cả quyền qua group lẫn quyền thừa hưởng), trước khi bấm bất cứ thứ gì.</li>
 </ul>
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
@@ -1898,6 +1904,7 @@ rm -f "role-restarter-$suffix.json"</code></pre>
 <span class="eyebrow">Chapter 2 · Lesson 2.3 · Identity for applications</span>
 <h2>Applications hold no keys: Azure attaches an identity to the machine, and the app just asks for a token</h2>
 <p class="lead">Lesson 2.1 told you who stands behind a request (Entra ID); lesson 2.2 told you what that identity may do (RBAC). This lesson answers the last question a working engineer meets: where does <em>your own application</em> get its "badge" to read Key Vault or Storage without storing any password in configuration? By the end you can tell system-assigned from user-assigned managed identities, read how an app requests a token, compare it with an IAM role for EC2, and diagnose the typical 401/403 errors.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-2-3-managed-identity/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-2-3-managed-identity/</code>. The program text is in Vietnamese.</p></div>
 
 <h3>An afternoon in your second OJT week (hypothetical situation)</h3>
 <p>Your lead writes: "Open the app settings of <code>app-labflow-dev</code>. The database connection string sits right there; anyone who can read the configuration sees the password. Let's drop it and let the app sign in to Key Vault by itself." You stare at the screen and three questions appear: what does the app sign in with if there is no password? Where does that thing live? And if it breaks, how does the failure look? This lesson answers all three, with code you can run again.</p>
@@ -2188,13 +2195,22 @@ runtime="&#36;{RUNTIME:-NODE:22-lts}" # chạy 'az webapp list-runtimes --os-typ
 az group create --name "$rg" --location "$loc" --tags owner=cuong env=lab cost=labflow-lab
 
 # 1) Key Vault dùng RBAC; chính BẠN cũng cần role dữ liệu mới ghi được bí mật (Owner của vault chưa đủ — xem bài 2.2)
-az keyvault create --name "$kv" --resource-group "$rg" --location "$loc" --enable-rbac-authorization true
+# (chạy lại script lần hai: vault đã có thì bỏ qua, vì az keyvault create báo lỗi "already exists")
+if ! az keyvault show --name "$kv" --resource-group "$rg" --output none 2>/dev/null; then
+  az keyvault create --name "$kv" --resource-group "$rg" --location "$loc" --enable-rbac-authorization true
+fi
 kv_id=$(az keyvault show --name "$kv" --resource-group "$rg" --query id -o tsv)
 me=$(az ad signed-in-user show --query id -o tsv)
 az role assignment create --assignee-object-id "$me" --assignee-principal-type User &#92;
   --role "Key Vault Secrets Officer" --scope "$kv_id"
-echo "Đợi vài chục giây cho quyền có hiệu lực rồi mới ghi bí mật..."; sleep 45
-az keyvault secret set --vault-name "$kv" --name db-password --value "mat-khau-demo-khong-that" --query name -o tsv
+echo "Ghi bí mật; quyền vừa gán có thể mất vài phút mới có hiệu lực nên thử lại tối đa khoảng 10 phút..."
+for i in $(seq 1 20); do
+  if out=$(az keyvault secret set --vault-name "$kv" --name db-password --value "mat-khau-demo-khong-that" --query name -o tsv 2>&1); then
+    echo "đã ghi bí mật: $out"; break
+  fi
+  if [ "$i" -eq 20 ]; then echo "vẫn chưa ghi được, đọc lỗi rồi chạy lại script:"; echo "$out"; exit 1; fi
+  echo "lần $i: chưa được, đợi 30 giây"; sleep 30
+done
 
 # 2) App Service + managed identity loại system-assigned
 az appservice plan create --name "$plan" --resource-group "$rg" --location "$loc" --sku B1 --is-linux
@@ -2347,6 +2363,7 @@ az webapp update --resource-group rg-labflow-dev --name app-labflow-dev --set ke
 <span class="eyebrow">Chương 2 · Bài 2.3 · Danh tính cho ứng dụng</span>
 <h2>Ứng dụng không cầm khoá: Azure gắn sẵn danh tính vào máy, app chỉ việc xin token</h2>
 <p class="lead">Bài 2.1 cho bạn biết ai đứng sau một request (Entra ID), bài 2.2 cho biết danh tính đó được làm gì (RBAC). Bài này giải quyết câu hỏi còn lại của người đi làm: <em>chính ứng dụng của mình</em> lấy "thẻ" ở đâu để đọc Key Vault hay Storage mà không phải cất mật khẩu nào trong cấu hình? Học xong bạn phân biệt được managed identity (danh tính được quản lý) loại system-assigned và user-assigned, đọc được cách app xin token, đối chiếu với IAM role cho EC2, và dò được lỗi 401/403 điển hình.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-2-3-managed-identity/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-2-3-managed-identity/</code> rồi gõ.</p></div>
 
 <h3>Một buổi chiều tuần OJT thứ hai (tình huống giả định)</h3>
 <p>Anh lead nhắn: "Em mở app settings của <code>app-labflow-dev</code> xem. Chuỗi kết nối CSDL nằm thẳng trong đó, ai có quyền đọc cấu hình là thấy mật khẩu. Mình bỏ nó đi, cho app tự đăng nhập vào Key Vault." Bạn nhìn màn hình và nảy ra ba câu hỏi: app "đăng nhập" bằng cái gì nếu không có mật khẩu? Cái đó nằm ở đâu? Nếu nó hỏng thì báo lỗi ra sao? Bài này trả lời cả ba, bằng mã bạn chạy lại được.</p>
@@ -2637,13 +2654,22 @@ runtime="&#36;{RUNTIME:-NODE:22-lts}" # chạy 'az webapp list-runtimes --os-typ
 az group create --name "$rg" --location "$loc" --tags owner=cuong env=lab cost=labflow-lab
 
 # 1) Key Vault dùng RBAC; chính BẠN cũng cần role dữ liệu mới ghi được bí mật (Owner của vault chưa đủ — xem bài 2.2)
-az keyvault create --name "$kv" --resource-group "$rg" --location "$loc" --enable-rbac-authorization true
+# (chạy lại script lần hai: vault đã có thì bỏ qua, vì az keyvault create báo lỗi "already exists")
+if ! az keyvault show --name "$kv" --resource-group "$rg" --output none 2>/dev/null; then
+  az keyvault create --name "$kv" --resource-group "$rg" --location "$loc" --enable-rbac-authorization true
+fi
 kv_id=$(az keyvault show --name "$kv" --resource-group "$rg" --query id -o tsv)
 me=$(az ad signed-in-user show --query id -o tsv)
 az role assignment create --assignee-object-id "$me" --assignee-principal-type User &#92;
   --role "Key Vault Secrets Officer" --scope "$kv_id"
-echo "Đợi vài chục giây cho quyền có hiệu lực rồi mới ghi bí mật..."; sleep 45
-az keyvault secret set --vault-name "$kv" --name db-password --value "mat-khau-demo-khong-that" --query name -o tsv
+echo "Ghi bí mật; quyền vừa gán có thể mất vài phút mới có hiệu lực nên thử lại tối đa khoảng 10 phút..."
+for i in $(seq 1 20); do
+  if out=$(az keyvault secret set --vault-name "$kv" --name db-password --value "mat-khau-demo-khong-that" --query name -o tsv 2>&1); then
+    echo "đã ghi bí mật: $out"; break
+  fi
+  if [ "$i" -eq 20 ]; then echo "vẫn chưa ghi được, đọc lỗi rồi chạy lại script:"; echo "$out"; exit 1; fi
+  echo "lần $i: chưa được, đợi 30 giây"; sleep 30
+done
 
 # 2) App Service + managed identity loại system-assigned
 az appservice plan create --name "$plan" --resource-group "$rg" --location "$loc" --sku B1 --is-linux
@@ -3992,7 +4018,7 @@ CÓ NGUỒN   E  | Managed identity và service principal không bị ảnh hư�
     { "id": "n2", "who": "chi", "action": "Microsoft.Web/sites/read", "plane": "control", "scope": "appDev", "expect": "allow", "why": "viewer looks at the dev app" },
     { "id": "n3", "who": "app-labflow-dev", "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action", "plane": "data", "scope": "kvDev", "expect": "allow", "why": "the app reads its secret" },
     { "id": "n4", "who": "pipeline-labflow", "action": "Microsoft.Web/sites/slots/write", "plane": "control", "scope": "appDev", "expect": "allow", "why": "pipeline deploys to a slot" },
-    { "id": "n5", "who": "report-job", "action": "Microsoft.Web/sites/read", "plane": "control", "scope": "appDev", "expect": "allow", "why": "job reads app settings" },
+    { "id": "n5", "who": "report-job", "action": "Microsoft.Web/sites/read", "plane": "control", "scope": "appDev", "expect": "allow", "why": "job reads the web app properties" },
     { "id": "n6", "who": "an", "action": "Microsoft.Authorization/roleAssignments/write", "plane": "control", "scope": "rgDev", "expect": "deny", "why": "a dev must not grant roles" },
     { "id": "n7", "who": "pipeline-labflow", "action": "Microsoft.Web/sites/delete", "plane": "control", "scope": "appProd", "expect": "deny", "why": "the pipeline must not delete prod" },
     { "id": "n8", "who": "an", "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action", "plane": "data", "scope": "kvDev", "expect": "deny", "why": "Contributor does not read secret values" },
@@ -4946,7 +4972,7 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
     { "id": "n2", "who": "chi", "action": "Microsoft.Web/sites/read", "plane": "control", "scope": "appDev", "expect": "allow", "why": "viewer looks at the dev app" },
     { "id": "n3", "who": "app-labflow-dev", "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action", "plane": "data", "scope": "kvDev", "expect": "allow", "why": "the app reads its secret" },
     { "id": "n4", "who": "pipeline-labflow", "action": "Microsoft.Web/sites/slots/write", "plane": "control", "scope": "appDev", "expect": "allow", "why": "pipeline deploys to a slot" },
-    { "id": "n5", "who": "report-job", "action": "Microsoft.Web/sites/read", "plane": "control", "scope": "appDev", "expect": "allow", "why": "job reads app settings" },
+    { "id": "n5", "who": "report-job", "action": "Microsoft.Web/sites/read", "plane": "control", "scope": "appDev", "expect": "allow", "why": "job reads the web app properties" },
     { "id": "n6", "who": "an", "action": "Microsoft.Authorization/roleAssignments/write", "plane": "control", "scope": "rgDev", "expect": "deny", "why": "a dev must not grant roles" },
     { "id": "n7", "who": "pipeline-labflow", "action": "Microsoft.Web/sites/delete", "plane": "control", "scope": "appProd", "expect": "deny", "why": "the pipeline must not delete prod" },
     { "id": "n8", "who": "an", "action": "Microsoft.KeyVault/vaults/secrets/getSecret/action", "plane": "data", "scope": "kvDev", "expect": "deny", "why": "Contributor does not read secret values" },
@@ -5866,8 +5892,8 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
             "options": [
               "Someone mistyped the secret; reset the pipeline owner's password and rerun|||Ai đó gõ sai secret; đặt lại mật khẩu của chủ pipeline rồi chạy lại",
               "The tenant was deleted; create a new tenant and a new subscription|||Tenant đã bị xoá; tạo tenant và subscription mới",
-              "The client secret has expired; create a new credential, update where the pipeline stores it, delete the old one, and consider a federated credential so no secret remains|||Client secret đã hết hạn; tạo credential mới, cập nhật nơi pipeline lưu nó, xoá cái cũ, và cân nhắc federated credential để không còn secret nào",
-              "Conditional Access is asking for MFA; ask the pipeline to approve a push notification|||Conditional Access đang đòi MFA; cho pipeline bấm duyệt thông báo đẩy"
+              "The client secret expired; create a new one, update the pipeline, and consider a federated credential|||Client secret đã hết hạn; tạo cái mới, cập nhật pipeline, và cân nhắc federated credential",
+              "Conditional Access is asking for MFA; have the pipeline owner approve the push notification, then rerun the job|||Conditional Access đang đòi MFA; cho chủ pipeline bấm duyệt thông báo đẩy trên điện thoại rồi chạy lại"
             ],
             "correctIndex": 2,
             "points": 1,
@@ -5876,8 +5902,8 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
           {
             "question": "You must give a pipeline's application the Reader role. You run: az role assignment create --assignee-object-id <GUID> --assignee-principal-type ServicePrincipal --role Reader --scope <scope>. Which GUID goes in <GUID>?|||Bạn cần gán role Reader cho ứng dụng của pipeline. Bạn gõ: az role assignment create --assignee-object-id <GUID> --assignee-principal-type ServicePrincipal --role Reader --scope <phạm vi>. GUID nào đặt vào <GUID>?",
             "options": [
-              "The object ID of the service principal, for example from az ad sp show --id <appId> --query id -o tsv|||Object ID của service principal, ví dụ lấy từ az ad sp show --id <appId> --query id -o tsv",
-              "The object ID shown on the App registrations page, because the app registration is the principal|||Object ID hiện ở trang App registrations, vì app registration mới là chủ thể",
+              "The object ID of the service principal, from az ad sp show --id <appId> --query id|||Object ID của service principal, lấy từ az ad sp show --id <appId> --query id",
+              "The object ID shown on the App registrations page, because the app registration is the principal|||Object ID hiện ở trang App registrations, vì app registration mới là chủ thể nhận role",
               "The tenant ID, because the role is granted to the whole directory|||Tenant ID, vì role được gán cho cả thư mục",
               "The client ID (appId), because it is the application's name everywhere|||Client ID (appId), vì đó là tên của ứng dụng ở mọi nơi"
             ],
@@ -5888,8 +5914,8 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
           {
             "question": "An is in group grp-labflow-readers (Reader at the management group) and in grp-labflow-dev (Contributor at rg-labflow-dev). He tries to restart the web app in rg-labflow-prod. What happens?|||An thuộc nhóm grp-labflow-readers (Reader ở management group) và nhóm grp-labflow-dev (Contributor ở rg-labflow-dev). Anh thử khởi động lại web app ở rg-labflow-prod. Chuyện gì xảy ra?",
             "options": [
-              "It works: assignments add up, so Contributor applies to every resource group|||Được: các gán quyền cộng dồn nên Contributor áp cho mọi resource group",
-              "It is refused: he only inherits Reader there, and Contributor at rg-labflow-dev does not flow sideways to rg-labflow-prod|||Bị từ chối: ở đó anh chỉ thừa hưởng Reader, còn Contributor ở rg-labflow-dev không chảy sang rg-labflow-prod",
+              "It works: assignments add up, so Contributor from rg-labflow-dev applies to every resource group|||Được: các gán quyền cộng dồn nên Contributor ở rg-labflow-dev áp cho mọi resource group",
+              "It is refused: there he only inherits Reader; Contributor on dev does not flow sideways|||Bị từ chối: ở đó anh chỉ thừa hưởng Reader; Contributor ở dev không chảy ngang",
               "It works because Reader at the top is enough to restart apps|||Được vì Reader ở tầng trên đủ để khởi động lại ứng dụng",
               "It is refused only if he is also removed from grp-labflow-readers|||Chỉ bị từ chối nếu anh cũng bị gỡ khỏi grp-labflow-readers"
             ],
@@ -5902,8 +5928,8 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
             "options": [
               "No: NotActions is a Deny and Deny always wins|||Không: NotActions là Deny và Deny luôn thắng",
               "No: the narrower custom role overrides the broader Contributor|||Không: role tuỳ chỉnh hẹp hơn ghi đè Contributor rộng hơn",
-              "Only if the person is also Owner|||Chỉ khi người đó còn là Owner",
-              "Yes: NotActions only subtracts from its own role, and Azure takes the union, so Contributor still allows the delete|||Có: NotActions chỉ trừ trong chính role đó, còn Azure lấy hợp các quyền, nên Contributor vẫn cho phép xoá"
+              "Only if the person is also Owner, because only Owner can ignore the NotActions of another role|||Chỉ khi người đó còn là Owner, vì chỉ Owner mới bỏ qua được NotActions của role khác",
+              "Yes: NotActions only trims its own role; Contributor still allows the delete|||Có: NotActions chỉ trừ trong chính role đó; Contributor vẫn cho phép xoá"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5912,22 +5938,22 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
           {
             "question": "A web app reads a Key Vault secret through its managed identity. The vault uses Azure RBAC and the identity holds only the role Key Vault Reader. The app gets 403 when it reads the secret value. What is the most precise fix?|||Một web app đọc secret trong Key Vault bằng managed identity. Vault dùng Azure RBAC và danh tính chỉ có role Key Vault Reader. App nhận 403 khi đọc giá trị secret. Cách sửa chính xác nhất là gì?",
             "options": [
-              "Assign Key Vault Secrets User to that identity at the vault, then wait a few minutes for it to spread|||Gán role Key Vault Secrets User cho danh tính đó ở phạm vi vault, rồi chờ vài phút cho quyền lan ra",
+              "Assign Key Vault Secrets User to that identity on the vault, then wait a few minutes|||Gán Key Vault Secrets User cho danh tính đó ở phạm vi vault, rồi chờ vài phút",
               "Request a new token for another resource, because 403 means a wrong audience|||Xin token mới cho resource khác, vì 403 nghĩa là sai audience",
               "Assign Owner at the subscription so nothing can be missing|||Gán Owner ở subscription để không thiếu gì nữa",
-              "Add the secret value to the app settings so the app no longer needs the vault|||Đưa giá trị secret vào app settings để app khỏi cần vault"
+              "Put the secret value straight into the app settings so that the app no longer needs the vault at all|||Đưa thẳng giá trị secret vào app settings để app khỏi phải gọi tới vault thêm lần nào nữa"
             ],
             "correctIndex": 0,
             "points": 1,
-            "explanation": "Key Vault Reader only lets you see vault metadata (control plane); reading a secret value is a data-plane action that Key Vault Secrets User grants. 403 means the identity is known but not allowed, so you fix roles; a wrong audience gives 401 (option B). Owner is too broad and carries no data actions anyway, and option D puts the secret back into configuration.|||Key Vault Reader chỉ cho xem metadata của vault (mặt phẳng điều khiển); đọc giá trị secret là hành động mặt phẳng dữ liệu mà Key Vault Secrets User cấp. 403 nghĩa là danh tính đã được nhận ra nhưng chưa được phép nên sửa role; sai audience mới ra 401 (phương án B). Owner quá rộng mà cũng không có quyền dữ liệu, còn phương án D đưa bí mật quay lại cấu hình."
+            "explanation": "Key Vault Reader lets you see metadata of the vault and its objects, not secret values; reading a secret value is a separate data-plane action that Key Vault Secrets User grants. 403 means the identity is known but not allowed, so you fix roles; a wrong audience gives 401 (option B). Owner is too broad and carries no data actions anyway, and option D puts the secret back into configuration.|||Key Vault Reader chỉ cho xem metadata của vault và của các object bên trong, không xem được giá trị secret; đọc giá trị secret là hành động mặt phẳng dữ liệu riêng mà Key Vault Secrets User cấp. 403 nghĩa là danh tính đã được nhận ra nhưng chưa được phép nên sửa role; sai audience mới ra 401 (phương án B). Owner quá rộng mà cũng không có quyền dữ liệu, còn phương án D đưa bí mật quay lại cấu hình."
           },
           {
             "question": "Your IaC deletes and recreates a web app that used a system-assigned managed identity. The role assignment from last week is still listed, but the new app gets 403 and the portal shows 'Identity not found' on that assignment. Why, and how do you avoid it?|||IaC của bạn xoá rồi tạo lại một web app dùng system-assigned managed identity. Gán role tuần trước vẫn còn trong danh sách, nhưng app mới nhận 403 và portal hiện 'Identity not found' ở gán đó. Vì sao, và tránh thế nào?",
             "options": [
               "Roles expire after seven days; renew the assignment every week|||Role hết hạn sau bảy ngày; phải gia hạn gán quyền mỗi tuần",
               "The new app uses the old identity but its token is cached; restart the vault|||App mới dùng danh tính cũ nhưng token bị cache; hãy khởi động lại vault",
-              "A system-assigned identity dies with its resource, so the new app has a new principal ID; use a user-assigned identity, or let the IaC assign the role in the same deployment, and clean orphan assignments|||System-assigned sống chết cùng tài nguyên nên app mới có principalId mới; dùng user-assigned, hoặc để IaC gán role trong cùng đợt triển khai, và dọn các gán quyền mồ côi",
-              "The same name means the same identity; the portal message is only a display bug|||Cùng tên là cùng danh tính; thông báo portal chỉ là lỗi hiển thị"
+              "The new app has a new principal ID; use a user-assigned identity or assign the role in the same deployment|||App mới có principalId mới; dùng user-assigned, hoặc để IaC gán role trong cùng đợt triển khai",
+              "The same name means the same identity; the portal message is only a display bug, so wait until the portal refreshes itself|||Cùng tên là cùng danh tính; thông báo portal chỉ là lỗi hiển thị, cứ chờ portal tự làm mới là app đọc được"
             ],
             "correctIndex": 2,
             "points": 1,
@@ -5936,10 +5962,10 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
           {
             "question": "A teammate writes an incident summary. Which sentence matches what the cited Microsoft pages actually say?|||Đồng đội viết bản tóm tắt sự cố. Câu nào khớp với điều các trang Microsoft được dẫn thật sự nói?",
             "options": [
-              "Storm-0558: the MSRC post of 11/07/2023 says the signing key was taken from a crash dump|||Storm-0558: bài MSRC 11/07/2023 nói khoá ký bị lấy từ một crash dump",
+              "Storm-0558: the MSRC post of 11/07/2023 says the signing key was taken from a crash dump left on a corporate network|||Storm-0558: bài MSRC 11/07/2023 nói khoá ký bị lấy từ một crash dump nằm trên mạng nội bộ của công ty",
               "Midnight Blizzard: the MSRC post of 19/01/2024 says the test account had no MFA|||Midnight Blizzard: bài MSRC 19/01/2024 nói tài khoản test không bật MFA",
               "Midnight Blizzard: the attackers used a stolen token signing key|||Midnight Blizzard: kẻ tấn công dùng khoá ký token bị lấy",
-              "Midnight Blizzard: MSRC (19/01/2024) says password spray on a legacy non-production test account; the 'no MFA' detail is in the security blog of 25/01/2024|||Midnight Blizzard: MSRC (19/01/2024) nói password spray vào một tài khoản test cũ, phi sản xuất; chi tiết 'không MFA' nằm ở blog bảo mật 25/01/2024"
+              "Midnight Blizzard: MSRC (19/01/2024) says password spray on a legacy non-production test account|||Midnight Blizzard: MSRC (19/01/2024) nói password spray vào một tài khoản test cũ, phi sản xuất"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5948,8 +5974,8 @@ OK        n12 cuong            đáng lẽ allow   được cấp bởi a1
           {
             "question": "A chapter-lab checker decides inheritance with: scope.startsWith(assignmentScope). A role is assigned at .../resourceGroups/rg-labflow-dev-sea, and the checker is asked about a resource in .../resourceGroups/rg-labflow-dev-sea-old. What is wrong?|||Bộ kiểm của lab chương quyết định kế thừa bằng: scope.startsWith(assignmentScope). Một role được gán ở .../resourceGroups/rg-labflow-dev-sea, và bộ kiểm được hỏi về một tài nguyên ở .../resourceGroups/rg-labflow-dev-sea-old. Lỗi ở đâu?",
             "options": [
-              "Nothing: a shared prefix means the second group sits inside the first|||Không có lỗi: chung tiền tố nghĩa là nhóm thứ hai nằm trong nhóm thứ nhất",
-              "The match is true although the groups are siblings, so permission wrongly spills over; compare whole path segments instead of raw string prefixes|||Phép khớp ra true dù hai nhóm là anh em, nên quyền bị tràn sang sai chỗ; phải so từng đoạn đường dẫn thay vì tiền tố chuỗi thô",
+              "Nothing: a shared prefix means the second group sits inside the first, so the role should apply there too|||Không có lỗi: chung tiền tố nghĩa là nhóm thứ hai nằm trong nhóm thứ nhất",
+              "The match is true although the groups are siblings; compare whole path segments instead|||Phép khớp ra true dù hai nhóm là anh em; phải so từng đoạn đường dẫn",
               "startsWith ignores case, so the scopes never match|||startsWith không phân biệt hoa thường nên hai scope không bao giờ khớp",
               "Azure itself would also let the role spill into rg-labflow-dev-sea-old|||Chính Azure cũng sẽ để role tràn sang rg-labflow-dev-sea-old"
             ],

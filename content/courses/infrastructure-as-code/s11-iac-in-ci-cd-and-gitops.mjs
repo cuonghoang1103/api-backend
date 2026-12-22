@@ -53,7 +53,7 @@ export default {
     └── infra/
         ├── main.tf
         └── dns.auto.tfvars</code></pre>
-<div class="callout danger"><p><strong>This lab file runs only on your machine — it is not usable on real GitHub yet.</strong> <code>backend "local"</code> writes state to a folder on disk. A GitHub runner is a throwaway machine: every job starts on a brand-new one that is then deleted, and <code>plan</code> and <code>apply</code> even run on <em>two different machines</em>. Push this <code>main.tf</code> to CI as it is and every run sees an empty state and always reports <code>Plan: 4 to add</code>; <code>Apply complete!</code> still prints but nothing is remembered; the state lock and the "stale plan file" guard (guards 2 and 3 above) do nothing because there is no shared state to lock or compare against. To go on real GitHub, <strong>the <code>backend</code> block must change to a remote backend</strong> (R2/S3 or PostgreSQL, set up as in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>) and the runner needs access to that state store (lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>). The two workflows stay as they are; what changes is the <code>backend</code> block in <code>main.tf</code> and the credentials. Every output in this lesson is real, from the <em>authoring machine</em>, where "the machine" is one.</p></div>
+<div class="callout danger"><p><strong>This lab file runs only on your machine — it is not usable on real GitHub yet.</strong> <code>backend "local"</code> writes state to a folder on disk. A GitHub runner is a throwaway machine: every job starts on a brand-new one that is then deleted, and <code>plan</code> and <code>apply</code> even run on <em>two different machines</em>. Push this <code>main.tf</code> to CI as it is and every run sees an empty state and always reports <code>Plan: 4 to add</code>; <code>Apply complete!</code> still prints but nothing is remembered; the state lock and the "stale plan file" guard (guards 2 and 3 above) do nothing because there is no shared state to lock or compare against. To go on real GitHub, <strong>the <code>backend</code> block must change to a remote backend</strong> (R2/S3 or PostgreSQL, set up as in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>) and the runner needs access to that state store (lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>). The two workflows stay almost as they are; what changes is the <code>backend</code> block in <code>main.tf</code>, the credentials, and <code>terraform_version</code>: file-based state locking (<code>use_lockfile</code>, the only option on R2) needs Terraform ≥ 1.11, and the 1.5.7 pinned in both workflows does not know that argument. Every output in this lesson is real, from the <em>authoring machine</em>, where "the machine" is one.</p></div>
 <p><code>infra/main.tf</code> — note that <code>backend "local"</code> points at <code>../../state/</code> (two levels up from <code>repo/infra</code> is <code>ci-lab</code>), and that <code>sleep 3</code> stands for "creating a machine takes time":</p>
 <pre><code class="language-hcl">terraform {
   required_version = "&gt;= 1.5.0"
@@ -291,8 +291,8 @@ apply.yml: name, on, permissions, concurrency, defaults, jobs
 
 <h3>One sticky comment: test the script without GitHub</h3>
 <p>The <code>actions/github-script</code> step in <code>plan.yml</code> is a piece of JavaScript. On every push we do not want a new comment (the PR would drown). The usual trick: put a <strong>marker</strong> on the first line (<code>&lt;!-- terraform-plan-comment --&gt;</code>); next time, find the comment that starts with the marker and <em>update</em> it, and only create one if none exists.</p>
-<p>That script can be tested on your machine: <code>chay-comment.mjs</code> takes <strong>the very script</strong> from <code>plan.yml</code>, runs it against a <em>fake</em> <code>github</code> object (an in-memory array of comments) and prints what it would do. The harness code (needs <code>npm i js-yaml</code> next to the file):</p>
-<pre><code class="language-javascript">// Usage: node chay-comment.mjs &lt;runner-folder&gt; [--khong-cat]   (needs: npm i js-yaml)
+<p>That script can be tested on your machine: <code>chay-comment.mjs</code> takes <strong>the very script</strong> from <code>plan.yml</code>, runs it against a <em>fake</em> <code>github</code> object (an in-memory array of comments) and prints what it would do. The harness code (needs <code>npm i js-yaml@4</code> next to the file):</p>
+<pre><code class="language-javascript">// Usage: node chay-comment.mjs &lt;runner-folder&gt; [--khong-cat]   (needs: npm i js-yaml@4)
 // Takes the very script of the actions/github-script step in plan.yml and runs it against a FAKE GitHub API.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -390,7 +390,7 @@ commit b2c3d4e · [lượt chạy](https://github.com/ban/labflow-infra/actions/
 <div class="lz-step"><span class="lz-k">Fix the code</span><span class="lz-t">revert / fix PR</span><span class="lz-d">Bring <code>main</code> back to what you want, through the normal PR-with-plan process.</span></div>
 <div class="lz-step"><span class="lz-k">Merge</span><span class="lz-t">new run, new plan</span><span class="lz-d">If <code>main</code> matches the infrastructure: exit code <code>0</code>, apply skipped. If it still differs: approve the new plan.</span></div>
 </div>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitHub repository and no GitHub runner) — on your machine you should see:</strong> after you push workflow 2 to a repo that has the <code>production</code> environment, the <code>plan</code> job finishes and the <code>apply</code> job shows <strong>Waiting</strong> with a <strong>Review deployments</strong> button; before you click, nothing under the Actions tab shows an apply running. <strong>Done when:</strong> you can open the plan on the run's summary page before deciding to approve or reject. (This only tests the <em>gate</em>; with the lab's <code>backend "local"</code> the plan is always "4 to add" because the runner has no state — see the "only runs on your machine" box in Set up the lab.) Mind your GitHub plan: lesson 9.4, section "What your plan allows", says a <em>private</em> repo on the Free plan has no mandatory reviewers — if that is your repo, the gate does nothing; switch to a public repo or upgrade before relying on it.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitHub repository and no GitHub runner) — on your machine you should see:</strong> after you push workflow 2 to a repo that has the <code>production</code> environment, the <code>plan</code> job finishes and the <code>apply</code> job shows <strong>Waiting</strong> with a <strong>Review deployments</strong> button; before you click, nothing under the Actions tab shows an apply running. <strong>Done when:</strong> you can open the plan on the run's summary page before deciding to approve or reject. (This only tests the <em>gate</em>; with the lab's <code>backend "local"</code> the plan is always "4 to add" because the runner has no state — see the "only runs on your machine" box in Set up the lab.) Mind your GitHub plan: lesson 9.4, section "What your plan allows", says a <em>private</em> repo on the Free plan has no mandatory reviewers — if that is your repo, the gate does nothing. Do not pay for Pro or Team just to get this gate: GitHub's documentation says that on Free, Pro and Team alike, required reviewers exist only for public repositories (private ones need Enterprise). Use a public repo to try it.</p></div>
 
 <h3>Workflow 2: apply after merge, two jobs, one gate</h3>
 <p>The post-merge process is split in two jobs because the two tasks need <strong>two different permissions</strong>: making the plan (read) and applying it (write). The <code>apply</code> job names the environment, so only it receives the write secrets (in lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a> you will attach a narrowly scoped Cloudflare token or OIDC at exactly this spot). The file <code>.github/workflows/apply.yml</code>:</p>
@@ -553,11 +553,11 @@ read: zip: not a valid zip file.
 <tr><td>Lesson from which case</td><td>19–20/08/2026: only queues, does not stop duplicates</td><td>Lesson 4.2: stuck lock</td><td>This lesson</td></tr>
 </tbody></table>
 <p><code>apply.yml</code>'s concurrency group is <code>tf-apply-prod</code> with <code>cancel-in-progress: false</code>. Try the scenario "four merges 10 minutes apart, each run taking 25" with <code>ci-check.mjs</code>. The script reads <strong>both workflow files</strong> and applies GitHub's queuing rule — each group has at most one running and one pending run; an older pending run is cancelled when a newer one becomes pending; <code>cancel-in-progress: true</code> also cancels the running one:</p>
-<pre><code class="language-javascript">// Usage: node ci-check.mjs   (reads .github/workflows/*.yml next to this file; needs: npm i js-yaml)
+<pre><code class="language-javascript">// Usage: node ci-check.mjs   (reads .github/workflows/*.yml next to this file; needs: npm i js-yaml@4)
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 
-const dir = new URL('.github/workflows/', import.meta.url).pathname;
+const dir = decodeURIComponent(new URL('.github/workflows/', import.meta.url).pathname);
 const ctx = { 'github.event.pull_request.number': '12' };
 const evalGroup = (g) =&gt; g.replace(/&#92;$&#92;{&#92;{&#92;s*([^}]+?)&#92;s*&#92;}&#92;}/g, (_, k) =&gt; ctx[k] ?? &#96;&lt;&#36;{k}&gt;&#96;);
 
@@ -730,22 +730,23 @@ terraform apply -input=false tfplan          <span class="tok-comment"># PR #12'
 <span class="tok-comment">#    both run plan -out=tfplan, then terminal A runs apply tfplan, 1 second later terminal B runs apply tfplan</span>
 terraform apply -input=false tfplan          <span class="tok-comment"># terminal B → "Error acquiring the state lock"</span>
 
-<span class="tok-comment"># 4) Simulate concurrency and run the comment script (needs: npm i js-yaml next to the .mjs files)</span>
+<span class="tok-comment"># 4) Simulate concurrency and run the comment script (needs: npm i js-yaml@4 next to the .mjs files)</span>
+terraform show -no-color tfplan &gt; plan.txt &amp;&amp; cd ..   <span class="tok-comment"># back to repo/: put ci-check.mjs and chay-comment.mjs here, next to .github/</span>
 node ci-check.mjs
-node chay-comment.mjs "$PWD/.."          <span class="tok-comment"># a folder containing infra/plan.txt that you made with terraform show &gt; plan.txt</span></code></pre>
+node chay-comment.mjs "$PWD"              <span class="tok-comment"># the folder containing the infra/plan.txt you just made</span></code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitHub runner) — on your machine you should see:</strong> <em>first change the <code>backend "local"</code> block in <code>main.tf</code> to a remote backend</em> (R2/S3/pg, lesson 4.2) and give the runner access to it (lesson 11.2); with <code>backend "local"</code> steps (1)–(4) still appear, but every plan says "4 to add" and the lock and stale-file guards do nothing. Then push both workflows to your GitHub repo and open a PR that edits <code>infra/dns.auto.tfvars</code>: (1) the Checks tab shows a <code>plan</code> job; (2) the PR has <strong>exactly one</strong> comment starting with "Terraform plan"; (3) pushing another commit changes <em>that same comment</em>; (4) after the merge, the <code>terraform-apply</code> workflow runs its <code>plan</code> job, then the <code>apply</code> job stops at Waiting. <strong>Done when:</strong> (with a remote backend) clicking Review deployments → Approve makes the apply job run and <code>terraform apply tfplan</code> print <code>Apply complete!</code>, and <em>the next plan run</em> says "No changes" (the state was really saved in the shared store); if you do not click, nothing changes in the state store.</p></div>
 <p>With real infrastructure you replace the <code>terraform_data.dns</code> block by the Cloudflare provider block from <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">lesson 2.5</a> and pass the token through the environment's environment variables (lesson 11.2). The two workflow files barely change (apart from loading the credentials), <strong>but the <code>backend</code> block in <code>main.tf</code> must change</strong> from <code>local</code> to a remote backend. "Not run in this lesson": the authoring machine has no Cloudflare account and no remote state store, so that replacement was not run.</p>
 
 <h3>The attacker's corner: if CI holds the keys, CI is the target</h3>
 <ul>
 <li><strong>A plan file is a copy of the state.</strong> The <code>unzip -l</code> above shows the zip contains <code>tfstate</code>. And state may hold sensitive values in clear text (see <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-3-bao-mat">lesson 4.3</a>). Uploading it as an artifact copies the state to a place with different access rules: whoever can read the repo may be able to download the artifact. Keep <code>retention-days</code> short, do not upload plans for fork PRs, and do not leave the repo public if a plan contains secrets.</li>
-<li><strong>A same-repo PR is also foreign code running at <code>plan</code> time.</strong> Anyone allowed to open a PR into the repo can edit both the workflow file and the <code>.tf</code> code on their branch; <code>data "external"</code>, <code>local-exec</code> inside <code>terraform_data</code>, or a custom provider can run any command during the plan step. Keep plan's identity read-only, keep write secrets out of the plan job, turn on branch protection and require review before trusting the result (lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>).</li>
+<li><strong>A same-repo PR is also foreign code running at <code>plan</code> time.</strong> Anyone allowed to open a PR into the repo can edit both the workflow file and the <code>.tf</code> code on their branch; <code>data "external"</code> or a custom provider can run any command during the plan step (<code>local-exec</code> runs only at apply, when the job already holds the write key). Keep plan's identity read-only, keep write secrets out of the plan job, turn on branch protection and require review before trusting the result (lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>).</li>
 <li><strong>An action is someone else's code running with your keys.</strong> In March 2025 the action <code>tj-actions/changed-files</code> was injected with code that leaked secrets in CI logs (CVE-2025-30066, <a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>); the lesson is to pin actions to a commit SHA instead of a tag like <code>@v4</code>, which can be moved to other code. The workflows in this lesson pin by tag for readability; at a company you pin by SHA. Write secrets exist only inside <code>environment: production</code>, so the PR plan workflow does not have them.</li>
 <li><strong>What a plan can and cannot stop.</strong> The S3 us-east-1 incident of February 2017 began with one command typed with a wrong parameter (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">AWS's official report</a>); GitLab.com on 31/01/2017 lost data by deleting on the wrong database machine while handling an incident (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab's postmortem</a>). A plan on a PR that a person reads exposes the <em>scale</em> of an infrastructure change before it runs ("0 to add, 0 to change, 40 to destroy" is hard to miss). But it cannot stop an <code>rm</code> typed by hand in a terminal, and it does not replace rehearsing a backup restore.</li>
 </ul>
 
 <h3>For cuongthai.com: when is it worth it?</h3>
-<p>Today cuongthai.com runs on one VPS with Docker Compose, deployed by the hand-run <code>deploy-nha.sh</code>, secrets in the <code>.env</code> file on the VPS; GitHub Actions only runs lint and typecheck. One person, one VPS, a few DNS records: <strong>a two-person approval gate adds nothing yet</strong>, and if the repo is private on the Free plan GitHub will not even give you a mandatory reviewer. A sensible ladder:</p>
+<p>Today cuongthai.com runs on one VPS with Docker Compose, deployed by the hand-run <code>deploy-nha.sh</code>, secrets in the <code>.env</code> file on the VPS; GitHub Actions only runs lint and typecheck. One person, one VPS, a few DNS records: <strong>a two-person approval gate adds nothing yet</strong>, and if the repo is private on the Free, Pro or Team plan GitHub will not even give you a mandatory reviewer. A sensible ladder:</p>
 <ol>
 <li><strong>Step 1 (cheapest, worth doing as soon as you have Terraform):</strong> the <code>plan.yml</code> workflow posts the plan to the PR, <code>apply</code> stays manual but runs <em>from one place</em> with <code>apply tfplan</code>. You get a history of "every infrastructure change has a PR and a plan" without needing a second person.</li>
 <li><strong>Step 2:</strong> move apply into a workflow with <code>environment</code> and <code>concurrency</code> — when you catch yourself stepping on your own toes (like the two racing deploys of July 2026).</li>
@@ -756,7 +757,7 @@ node chay-comment.mjs "$PWD/.."          <span class="tok-comment"># a folder co
 <ul>
 <li><strong>A DevOps intern's first week on an outsourcing project</strong> usually does not write a pipeline from scratch; you are asked to read an existing Terraform repo, open a first PR (change a record or a tag), and <em>watch the plan appear as a comment</em>. What to do well: read the plan to its last line ("Plan: x to add, y to change, z to destroy"), tell <code>~</code> from <code>-/+</code>, and ask your mentor before approving what you do not understand.</li>
 <li>Every infrastructure change goes through a PR with a plan attached; nobody edits by hand in the console (hand edits = drift, see <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">lesson 6.2</a>); apply runs from CI with approval, not from a laptop.</li>
-<li>Branch protection on <code>main</code>: a required review and a required green <code>plan</code> check before merging; the <code>infra/</code> folder has CODEOWNERS (a file naming who owns which folder) so infrastructure PRs always get someone who knows the area.</li>
+<li>Branch protection on <code>main</code>: a required review and a required green <code>plan</code> check before merging (note: <code>plan.yml</code> above has a <code>paths:</code> filter, so a PR that does not touch <code>infra/</code> stays stuck at "Pending" if this check is required; drop the filter and use an always-running gate job as in lesson 12.3); the <code>infra/</code> folder has CODEOWNERS (a file naming who owns which folder) so infrastructure PRs always get someone who knows the area.</li>
 <li>Several environments (dev, staging, prod) = several folders/states and several GitHub environments: dev applies automatically, prod waits for approval. Policy checks (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-4-policy">lesson 10.4</a>) and cost estimates (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-5-chi-phi-pr">lesson 10.5</a>) sit between plan and apply, reading that very plan file.</li>
 <li>Customers may use Jenkins, GitLab CI or Azure DevOps instead of GitHub Actions. The idea stays — a plan saved as a file, an approval gate, one apply at a time — only the names change (Jenkins: the <code>input</code> step; GitLab: <code>when: manual</code> and environments; Azure DevOps: environments with approvals). Ready-made tools for this style (Atlantis, HCP Terraform) are in lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-3-atlantis">11.3</a>.</li>
 <li>A runbook (an incident-handling notebook) for two common things: a stuck state lock after a run died (lesson 4.2), and "stale plan file" (re-run the workflow, do not remove the safety).</li>
@@ -862,7 +863,7 @@ node chay-comment.mjs "$PWD/.."          <span class="tok-comment"># a folder co
     └── infra/
         ├── main.tf
         └── dns.auto.tfvars</code></pre>
-<div class="callout danger"><p><strong>Tệp lab này chỉ chạy trên máy bạn — chưa dùng được trên GitHub thật.</strong> <code>backend "local"</code> ghi state vào một thư mục trên đĩa. Runner của GitHub là máy tạm: mỗi job khởi động trên một máy mới tinh rồi bị xoá, và <code>plan</code> với <code>apply</code> còn chạy trên <em>hai máy khác nhau</em>. Đẩy nguyên <code>main.tf</code> này lên CI thì mỗi lượt thấy state rỗng và luôn báo <code>Plan: 4 to add</code>; <code>Apply complete!</code> vẫn hiện nhưng chẳng lưu lại gì; khoá state và lớp "tệp plan ôi" (lớp 2 và 3 ở trên) không có tác dụng vì không có state chung nào để khoá hay để so. Muốn lên GitHub thật, <strong>khối <code>backend</code> phải đổi sang backend từ xa</strong> (R2/S3 hoặc PostgreSQL, cách khai ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>) và runner phải có quyền truy cập kho state đó (bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>). Hai workflow giữ nguyên; thứ đổi là khối <code>backend</code> trong <code>main.tf</code> và thông tin xác thực. Mọi output trong bài là chạy thật <em>trên máy soạn</em>, nơi "máy" là một.</p></div>
+<div class="callout danger"><p><strong>Tệp lab này chỉ chạy trên máy bạn — chưa dùng được trên GitHub thật.</strong> <code>backend "local"</code> ghi state vào một thư mục trên đĩa. Runner của GitHub là máy tạm: mỗi job khởi động trên một máy mới tinh rồi bị xoá, và <code>plan</code> với <code>apply</code> còn chạy trên <em>hai máy khác nhau</em>. Đẩy nguyên <code>main.tf</code> này lên CI thì mỗi lượt thấy state rỗng và luôn báo <code>Plan: 4 to add</code>; <code>Apply complete!</code> vẫn hiện nhưng chẳng lưu lại gì; khoá state và lớp "tệp plan ôi" (lớp 2 và 3 ở trên) không có tác dụng vì không có state chung nào để khoá hay để so. Muốn lên GitHub thật, <strong>khối <code>backend</code> phải đổi sang backend từ xa</strong> (R2/S3 hoặc PostgreSQL, cách khai ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>) và runner phải có quyền truy cập kho state đó (bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>). Hai workflow gần như giữ nguyên; thứ đổi là khối <code>backend</code> trong <code>main.tf</code>, thông tin xác thực, và <code>terraform_version</code>: khoá state bằng tệp (<code>use_lockfile</code>, cách duy nhất với R2) cần Terraform ≥ 1.11, bản 1.5.7 trong hai workflow không hiểu tham số đó. Mọi output trong bài là chạy thật <em>trên máy soạn</em>, nơi "máy" là một.</p></div>
 <p><code>infra/main.tf</code> — chú ý <code>backend "local"</code> trỏ <code>../../state/</code> (từ <code>repo/infra</code> đi lên hai cấp là <code>ci-lab</code>), và <code>sleep 3</code> đóng vai việc "tạo máy mất thời gian":</p>
 <pre><code class="language-hcl">terraform {
   required_version = "&gt;= 1.5.0"
@@ -1100,8 +1101,8 @@ apply.yml: name, on, permissions, concurrency, defaults, jobs
 
 <h3>Bình luận "dính" một chỗ: chạy thử script mà không cần GitHub</h3>
 <p>Bước <code>actions/github-script</code> trong <code>plan.yml</code> là một đoạn JavaScript. Mỗi lần push, ta không muốn thêm bình luận mới (PR sẽ ngập). Cách quen thuộc: gài một <strong>dấu hiệu</strong> ở dòng đầu (<code>&lt;!-- terraform-plan-comment --&gt;</code>); lần sau tìm bình luận bắt đầu bằng dấu hiệu đó rồi <em>cập nhật</em> nó, không có mới thì mới tạo.</p>
-<p>Đoạn script ấy test được ở máy bạn: <code>chay-comment.mjs</code> lấy <strong>chính đoạn script</strong> trong <code>plan.yml</code>, chạy nó với đối tượng <code>github</code> <em>giả</em> (một mảng bình luận trong bộ nhớ) và in ra việc nó định làm. Mã của harness (cần <code>npm i js-yaml</code> cạnh tệp):</p>
-<pre><code class="language-javascript">// Dùng: node chay-comment.mjs &lt;thư-mục-runner&gt; [--khong-cat]   (cần: npm i js-yaml)
+<p>Đoạn script ấy test được ở máy bạn: <code>chay-comment.mjs</code> lấy <strong>chính đoạn script</strong> trong <code>plan.yml</code>, chạy nó với đối tượng <code>github</code> <em>giả</em> (một mảng bình luận trong bộ nhớ) và in ra việc nó định làm. Mã của harness (cần <code>npm i js-yaml@4</code> cạnh tệp):</p>
+<pre><code class="language-javascript">// Dùng: node chay-comment.mjs &lt;thư-mục-runner&gt; [--khong-cat]   (cần: npm i js-yaml@4)
 // Lấy CHÍNH đoạn script của bước actions/github-script trong plan.yml, chạy với API GitHub GIẢ.
 import fs from 'node:fs';
 import { createRequire } from 'node:module';
@@ -1199,7 +1200,7 @@ commit b2c3d4e · [lượt chạy](https://github.com/ban/labflow-infra/actions/
 <div class="lz-step"><span class="lz-k">Sửa mã</span><span class="lz-t">PR revert / sửa</span><span class="lz-d">Đưa <code>main</code> về đúng mong muốn, qua đúng quy trình PR có plan.</span></div>
 <div class="lz-step"><span class="lz-k">Merge</span><span class="lz-t">lượt mới, plan mới</span><span class="lz-d">Nếu <code>main</code> khớp hạ tầng: mã thoát <code>0</code>, bỏ qua apply. Nếu còn khác: duyệt bản plan mới.</span></div>
 </div>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có kho GitHub, không có runner của GitHub) — trên máy bạn, cần thấy:</strong> sau khi bạn push workflow 2 lên một kho có environment <code>production</code>, job <code>plan</code> chạy xong rồi job <code>apply</code> hiện trạng thái <strong>Waiting</strong> kèm nút <strong>Review deployments</strong>; trước khi bấm, tab Actions chưa có dòng Apply nào chạy. <strong>Đạt khi:</strong> bạn mở được bản plan ở trang tóm tắt của lượt chạy trước khi quyết định duyệt hay từ chối. (Phần này chỉ kiểm <em>cổng</em>; với <code>backend "local"</code> của lab, plan luôn là "4 to add" vì runner không có state — xem hộp "chỉ chạy trên máy bạn" ở phần Dựng lab.) Lưu ý gói GitHub: bài 9.4, mục "Gói của bạn cho phép gì", nói rõ kho <em>riêng tư</em> ở gói Free không có người duyệt bắt buộc — nếu đó là kho của bạn, cổng không có tác dụng; đổi sang kho công khai hoặc nâng gói trước khi tin vào nó.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có kho GitHub, không có runner của GitHub) — trên máy bạn, cần thấy:</strong> sau khi bạn push workflow 2 lên một kho có environment <code>production</code>, job <code>plan</code> chạy xong rồi job <code>apply</code> hiện trạng thái <strong>Waiting</strong> kèm nút <strong>Review deployments</strong>; trước khi bấm, tab Actions chưa có dòng Apply nào chạy. <strong>Đạt khi:</strong> bạn mở được bản plan ở trang tóm tắt của lượt chạy trước khi quyết định duyệt hay từ chối. (Phần này chỉ kiểm <em>cổng</em>; với <code>backend "local"</code> của lab, plan luôn là "4 to add" vì runner không có state — xem hộp "chỉ chạy trên máy bạn" ở phần Dựng lab.) Lưu ý gói GitHub: bài 9.4, mục "Gói của bạn cho phép gì", nói rõ kho <em>riêng tư</em> ở gói Free không có người duyệt bắt buộc — nếu đó là kho của bạn, cổng không có tác dụng. Đừng trả tiền nâng lên Pro hay Team chỉ vì cổng này: tài liệu GitHub ghi với cả Free, Pro và Team, người duyệt bắt buộc chỉ có ở kho công khai (kho riêng tư cần Enterprise). Dùng kho công khai để thử.</p></div>
 
 <h3>Workflow 2: apply sau merge, hai job, một cổng</h3>
 <p>Quy trình sau merge chia thành hai job vì hai việc cần <strong>hai quyền khác nhau</strong>: lập plan (đọc) và apply (ghi). Job <code>apply</code> nêu tên environment nên chỉ nó mới nhận được bí mật ghi (ở bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a> bạn sẽ gắn token Cloudflare phạm vi hẹp hoặc OIDC vào đúng chỗ này). Tệp <code>.github/workflows/apply.yml</code>:</p>
@@ -1362,11 +1363,11 @@ read: zip: not a valid zip file.
 <tr><td>Bài học trong vụ nào</td><td>19–20/08/2026: chỉ xếp hàng, không chặn trùng</td><td>Bài 4.2: khoá kẹt</td><td>Bài này</td></tr>
 </tbody></table>
 <p>Nhóm concurrency của <code>apply.yml</code> là <code>tf-apply-prod</code> với <code>cancel-in-progress: false</code>. Chạy thử kịch bản "bốn lần merge cách nhau 10 phút, mỗi lượt kéo dài 25" bằng <code>ci-check.mjs</code>. Script đọc <strong>chính hai tệp workflow</strong> và áp quy tắc xếp hàng của GitHub — mỗi nhóm có tối đa một lượt đang chạy và một lượt chờ; lượt chờ cũ bị huỷ khi có lượt chờ mới; <code>cancel-in-progress: true</code> huỷ cả lượt đang chạy:</p>
-<pre><code class="language-javascript">// Dùng: node ci-check.mjs   (đọc .github/workflows/*.yml cạnh tệp này; cần: npm i js-yaml)
+<pre><code class="language-javascript">// Dùng: node ci-check.mjs   (đọc .github/workflows/*.yml cạnh tệp này; cần: npm i js-yaml@4)
 import fs from 'node:fs';
 import yaml from 'js-yaml';
 
-const dir = new URL('.github/workflows/', import.meta.url).pathname;
+const dir = decodeURIComponent(new URL('.github/workflows/', import.meta.url).pathname);
 const ctx = { 'github.event.pull_request.number': '12' };
 const evalGroup = (g) =&gt; g.replace(/&#92;$&#92;{&#92;{&#92;s*([^}]+?)&#92;s*&#92;}&#92;}/g, (_, k) =&gt; ctx[k] ?? &#96;&lt;&#36;{k}&gt;&#96;);
 
@@ -1539,22 +1540,23 @@ terraform apply -input=false tfplan          <span class="tok-comment"># tfplan 
 <span class="tok-comment">#    cùng chạy plan -out=tfplan, rồi terminal A apply tfplan, 1 giây sau terminal B apply tfplan</span>
 terraform apply -input=false tfplan          <span class="tok-comment"># terminal B → "Error acquiring the state lock"</span>
 
-<span class="tok-comment"># 4) Mô phỏng concurrency và chạy script bình luận (cần: npm i js-yaml cạnh các tệp .mjs)</span>
+<span class="tok-comment"># 4) Mô phỏng concurrency và chạy script bình luận (cần: npm i js-yaml@4 cạnh các tệp .mjs)</span>
+terraform show -no-color tfplan &gt; plan.txt &amp;&amp; cd ..   <span class="tok-comment"># về repo/: đặt ci-check.mjs và chay-comment.mjs ở đây, cạnh .github/</span>
 node ci-check.mjs
-node chay-comment.mjs "$PWD/.."          <span class="tok-comment"># thư mục có infra/plan.txt do bạn tạo bằng terraform show &gt; plan.txt</span></code></pre>
+node chay-comment.mjs "$PWD"              <span class="tok-comment"># thư mục có infra/plan.txt vừa tạo</span></code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có runner GitHub) — trên máy bạn, cần thấy:</strong> <em>trước hết đổi khối <code>backend "local"</code> trong <code>main.tf</code> sang backend từ xa</em> (R2/S3/pg, bài 4.2) và cấp cho runner quyền vào đó (bài 11.2); với <code>backend "local"</code> các bước (1)–(4) vẫn hiện đúng nhưng plan nào cũng "4 to add" và khoá/tệp ôi không có tác dụng. Sau đó đẩy cả hai workflow lên kho GitHub của bạn rồi mở PR sửa <code>infra/dns.auto.tfvars</code>: (1) tab Checks hiện job <code>plan</code>; (2) PR có <strong>đúng một</strong> bình luận bắt đầu bằng "Terraform plan"; (3) đẩy thêm một commit thì <em>cùng bình luận đó</em> đổi nội dung; (4) merge xong, workflow <code>terraform-apply</code> chạy job <code>plan</code>, rồi job <code>apply</code> dừng ở Waiting. <strong>Đạt khi:</strong> (có backend từ xa) bấm Review deployments → Approve thì job apply chạy và <code>terraform apply tfplan</code> in <code>Apply complete!</code>, và <em>lượt plan kế tiếp</em> báo "No changes" (state đã được lưu thật ở kho chung); không bấm thì không có gì thay đổi trong kho state.</p></div>
 <p>Với hạ tầng thật, bạn thay khối <code>terraform_data.dns</code> bằng khối provider Cloudflare của <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-2-5-cloudflare">bài 2.5</a> và đưa token qua biến môi trường của environment (bài 11.2). Hai tệp workflow gần như không đổi (ngoài việc nạp thông tin xác thực), <strong>nhưng khối <code>backend</code> trong <code>main.tf</code> phải đổi</strong> từ <code>local</code> sang backend từ xa. Phần "Chưa chạy trong bài": máy soạn không có tài khoản Cloudflare và không có kho state từ xa nên đoạn thay đó chưa chạy.</p>
 
 <h3>Góc kẻ xấu: CI cầm chìa khoá thì CI là mục tiêu</h3>
 <ul>
 <li><strong>Tệp plan là một bản sao state.</strong> Phần <code>unzip -l</code> ở trên cho thấy gói chứa <code>tfstate</code>. Mà state có thể chứa giá trị nhạy cảm dạng rõ (xem <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-3-bao-mat">bài 4.3</a>). Tải lên artifact tức là copy state sang chỗ có luật truy cập khác: ai đọc được kho thì có khả năng tải artifact. Giữ <code>retention-days</code> ngắn, không tải plan lên cho PR từ fork, và đừng để kho công khai nếu plan chứa bí mật.</li>
-<li><strong>PR cùng kho cũng là mã lạ chạy lúc <code>plan</code>.</strong> Người có quyền mở PR vào kho sửa được cả tệp workflow lẫn mã <code>.tf</code> trong nhánh của họ; <code>data "external"</code>, <code>local-exec</code> trong <code>terraform_data</code> hay provider tự dựng có thể chạy lệnh bất kỳ ngay ở bước plan. Giữ danh tính của plan ở mức chỉ-đọc, không để bí mật ghi vào job plan, bật bảo vệ nhánh và bắt buộc review trước khi tin kết quả (bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>).</li>
+<li><strong>PR cùng kho cũng là mã lạ chạy lúc <code>plan</code>.</strong> Người có quyền mở PR vào kho sửa được cả tệp workflow lẫn mã <code>.tf</code> trong nhánh của họ; <code>data "external"</code> hay provider tự dựng có thể chạy lệnh bất kỳ ngay ở bước plan (còn <code>local-exec</code> chỉ chạy lúc apply, khi job đã cầm khoá ghi). Giữ danh tính của plan ở mức chỉ-đọc, không để bí mật ghi vào job plan, bật bảo vệ nhánh và bắt buộc review trước khi tin kết quả (bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-2-oidc">11.2</a>).</li>
 <li><strong>Action là mã của người khác chạy với chìa khoá của bạn.</strong> Tháng 03/2025, action <code>tj-actions/changed-files</code> bị chèn mã làm lộ bí mật trong log CI (CVE-2025-30066, <a href="https://github.com/advisories/GHSA-mrrh-fwg8-r2c3" target="_blank" rel="noopener">GHSA-mrrh-fwg8-r2c3</a>); bài học là ghim action theo mã SHA của commit thay vì theo thẻ <code>@v4</code> có thể bị đẩy sang mã khác. Workflow trong bài ghim theo thẻ để dễ đọc; ở công ty bạn ghim theo SHA. Bí mật ghi chỉ nằm trong <code>environment: production</code> nên workflow plan trên PR không có chúng.</li>
 <li><strong>Plan chặn được gì, không chặn được gì.</strong> Sự cố S3 us-east-1 tháng 02/2017 bắt nguồn từ một lệnh gõ sai tham số (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">báo cáo chính thức của AWS</a>); GitLab.com 31/01/2017 mất dữ liệu vì xoá nhầm trên máy CSDL chính khi đang xử lý sự cố (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">postmortem của GitLab</a>). Plan trên PR có người đọc làm lộ <em>quy mô</em> một thay đổi hạ tầng trước khi chạy ("0 to add, 0 to change, 40 to destroy" khó lọt qua mắt). Nhưng nó không chặn được một lệnh <code>rm</code> gõ tay trong terminal, và nó không thay thế việc diễn tập phục hồi sao lưu.</li>
 </ul>
 
 <h3>Với cuongthai.com: lúc nào mới đáng làm?</h3>
-<p>Hiện tại cuongthai.com chạy trên một VPS với Docker Compose, deploy bằng <code>deploy-nha.sh</code> chạy tay, bí mật ở tệp <code>.env</code> trên VPS; GitHub Actions chỉ chạy lint và typecheck. Một mình bạn, một VPS, vài bản ghi DNS: <strong>cổng duyệt hai người chưa mang lại gì</strong>, và nếu kho riêng tư ở gói Free thì GitHub còn không cho bạn người duyệt bắt buộc. Một bậc thang hợp lý:</p>
+<p>Hiện tại cuongthai.com chạy trên một VPS với Docker Compose, deploy bằng <code>deploy-nha.sh</code> chạy tay, bí mật ở tệp <code>.env</code> trên VPS; GitHub Actions chỉ chạy lint và typecheck. Một mình bạn, một VPS, vài bản ghi DNS: <strong>cổng duyệt hai người chưa mang lại gì</strong>, và nếu kho riêng tư ở gói Free, Pro hay Team thì GitHub còn không cho bạn người duyệt bắt buộc. Một bậc thang hợp lý:</p>
 <ol>
 <li><strong>Bậc 1 (rẻ nhất, đáng làm ngay khi có Terraform):</strong> workflow <code>plan.yml</code> đăng plan vào PR, <code>apply</code> vẫn chạy tay nhưng <em>từ một nơi</em> với <code>apply tfplan</code>. Bạn có lịch sử "mỗi thay đổi hạ tầng có một PR và một bản plan" mà không cần người thứ hai.</li>
 <li><strong>Bậc 2:</strong> chuyển apply vào workflow có <code>environment</code> và <code>concurrency</code> — khi bạn đã thấy mình tự đạp lên mình (như hai lần deploy đua nhau tháng 07/2026).</li>
@@ -1565,7 +1567,7 @@ node chay-comment.mjs "$PWD/.."          <span class="tok-comment"># thư mục 
 <ul>
 <li><strong>Intern DevOps tuần đầu ở dự án outsourcing</strong> thường không viết pipeline từ đầu; bạn được giao đọc một repo Terraform có sẵn, mở PR đầu tiên (đổi một bản ghi hay một tag), và <em>xem bản plan hiện lên bình luận</em>. Việc cần làm tốt: đọc plan đến dòng cuối ("Plan: x to add, y to change, z to destroy"), phân biệt <code>~</code> với <code>-/+</code>, và hỏi người hướng dẫn trước khi bấm duyệt cái bạn chưa hiểu.</li>
 <li>Mọi thay đổi hạ tầng qua PR có bản plan đính kèm; không ai sửa tay trên console (sửa tay = drift, xem <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">bài 6.2</a>); apply từ CI có duyệt chứ không từ laptop.</li>
-<li>Luật nhánh bảo vệ <code>main</code>: bắt buộc review và bắt buộc check <code>plan</code> xanh trước khi merge; thư mục <code>infra/</code> có CODEOWNERS (tệp khai ai là chủ của thư mục nào) để PR hạ tầng luôn có người thạo xem.</li>
+<li>Luật nhánh bảo vệ <code>main</code>: bắt buộc review và bắt buộc check <code>plan</code> xanh trước khi merge (lưu ý: <code>plan.yml</code> ở trên có bộ lọc <code>paths:</code>, nên PR không đụng <code>infra/</code> sẽ kẹt ở "Pending" nếu check này là bắt buộc; bỏ bộ lọc và dùng một job gác luôn chạy như bài 12.3); thư mục <code>infra/</code> có CODEOWNERS (tệp khai ai là chủ của thư mục nào) để PR hạ tầng luôn có người thạo xem.</li>
 <li>Nhiều môi trường (dev, staging, prod) = nhiều thư mục/state và nhiều environment: dev apply tự động, prod chờ duyệt. Kiểm chính sách (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-4-policy">bài 10.4</a>) và ước tính chi phí (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-10-5-chi-phi-pr">bài 10.5</a>) nằm chen giữa plan và apply, đọc đúng tệp plan đó.</li>
 <li>Khách hàng có thể dùng Jenkins, GitLab CI hay Azure DevOps thay vì GitHub Actions. Ý tưởng giữ nguyên — plan lưu tệp, cổng duyệt, một lượt apply tại một thời điểm — chỉ đổi tên (Jenkins: <code>input</code> step; GitLab: <code>when: manual</code> và environment; Azure DevOps: environment với approval). Công cụ dựng sẵn cho kiểu này (Atlantis, HCP Terraform) xem bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-11-3-atlantis">11.3</a>.</li>
 <li>Runbook (sổ tay xử lý sự cố) cho hai chuyện hay gặp: khoá state kẹt sau khi lượt chạy chết (bài 4.2), và "tệp plan ôi" (chạy lại workflow, đừng gỡ cờ).</li>
@@ -1916,11 +1918,17 @@ jobs:
           role-duration-seconds: 900
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
-      - run: terraform init -input=false
+      - name: Put the R2 state key in its own AWS profile
         env:
-          TF_CLI_ARGS_init: -backend-config=access_key=&#36;{{ secrets.R2_STATE_RO_ID }} -backend-config=secret_key=&#36;{{ secrets.R2_STATE_RO_SECRET }}
+          R2_ID: &#36;{{ secrets.R2_STATE_RO_ID }}
+          R2_SECRET: &#36;{{ secrets.R2_STATE_RO_SECRET }}
+        run: |
+          umask 077
+          mkdir -p ~/.aws
+          { echo '[r2-state]'; echo "aws_access_key_id = $R2_ID"; echo "aws_secret_access_key = $R2_SECRET"; } &gt; ~/.aws/credentials
+      - run: terraform init -input=false
       - id: plan
         # -lock=false: the read-only state key cannot write a lock; the apply job locks when it applies.
         run: |
@@ -1956,11 +1964,17 @@ jobs:
           role-duration-seconds: 900
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
-      - run: terraform init -input=false
+      - name: Put the R2 state key in its own AWS profile
         env:
-          TF_CLI_ARGS_init: -backend-config=access_key=&#36;{{ secrets.R2_STATE_RW_ID }} -backend-config=secret_key=&#36;{{ secrets.R2_STATE_RW_SECRET }}
+          R2_ID: &#36;{{ secrets.R2_STATE_RW_ID }}
+          R2_SECRET: &#36;{{ secrets.R2_STATE_RW_SECRET }}
+        run: |
+          umask 077
+          mkdir -p ~/.aws
+          { echo '[r2-state]'; echo "aws_access_key_id = $R2_ID"; echo "aws_secret_access_key = $R2_SECRET"; } &gt; ~/.aws/credentials
+      - run: terraform init -input=false
       - uses: actions/download-artifact@v4
         with:
           name: tfplan
@@ -1990,18 +2004,24 @@ jobs:
           aws-region: ap-southeast-1
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
+      - name: Put the R2 state key in its own AWS profile
+        env:
+          R2_ID: &#36;{{ secrets.R2_STATE_RO_ID }}
+          R2_SECRET: &#36;{{ secrets.R2_STATE_RO_SECRET }}
+        run: |
+          umask 077
+          mkdir -p ~/.aws
+          { echo '[r2-state]'; echo "aws_access_key_id = $R2_ID"; echo "aws_secret_access_key = $R2_SECRET"; } &gt; ~/.aws/credentials
       - run: terraform init -input=false
         working-directory: infra
-        env:
-          TF_CLI_ARGS_init: -backend-config=access_key=&#36;{{ secrets.R2_STATE_RO_ID }} -backend-config=secret_key=&#36;{{ secrets.R2_STATE_RO_SECRET }}
       # -lock=false: the read-only state key cannot write a lock (same choice as lesson 11.1)
       - run: terraform plan -input=false -lock=false
         working-directory: infra
         env:
           CLOUDFLARE_API_TOKEN: &#36;{{ secrets.CF_TOKEN_PLAN }}</code></pre>
-<p>Four details worth reading closely. <strong>One:</strong> <code>permissions: id-token: write</code> is the permission to <em>request</em> a token; it grants no write to the repo. <strong>Two:</strong> there is no <code>aws-access-key-id</code> line; <code>role-duration-seconds: 900</code> cuts the session to 15 minutes (the action's default is one hour, as in lesson 1.6; 900 is the lowest value STS allows per the AWS docs — recheck when you use it). <strong>Three:</strong> the plan job uses <code>-lock=false</code> as in lesson 11.1 so a read-only state key does not need permission to write the lock; the apply job is where the lock is held (<code>-lock-timeout=5m</code>). The plan job inside <code>apply.yml</code> names <em>no</em> environment, so it runs as soon as <code>main</code> is pushed — with the read identity and read keys only; everything that writes sits behind the approval gate. <strong>Four:</strong> if the state lives in R2, <code>terraform init</code> needs a key to read the state, and the plan job on a PR needs it too (no environment ⇒ it cannot see environment secrets). So the workflows receive two pairs of R2 keys: <code>R2_STATE_RO_*</code> ("Object Read only", repository level) for plan, <code>R2_STATE_RW_*</code> ("Object Read &amp; Write", only in the <code>production</code> environment) for apply. The R2 keys enter through <code>TF_CLI_ARGS_init</code> (<code>-backend-config=access_key=…</code>) rather than <code>AWS_ACCESS_KEY_ID</code>, because that variable already belongs to the AWS OIDC session and two sets of keys would overwrite each other; the runner is single-use, so we accept that Terraform writes the backend config into its <code>.terraform</code> folder. The <code>backend "s3"</code> block pointing at the R2 endpoint is not printed here (see <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a>). If your state is in S3, this same OIDC role reads/writes it (see <a href="/courses/cloud-aws/learn?lessonSlug=aws-11-4-state">AWS 11.4</a>) and both R2 key pairs disappear.</p>
+<p>Four details worth reading closely. <strong>One:</strong> <code>permissions: id-token: write</code> is the permission to <em>request</em> a token; it grants no write to the repo. <strong>Two:</strong> there is no <code>aws-access-key-id</code> line; <code>role-duration-seconds: 900</code> cuts the session to 15 minutes (the action's default is one hour, as in lesson 1.6; 900 is the lowest value STS allows per the AWS docs — recheck when you use it). <strong>Three:</strong> the plan job uses <code>-lock=false</code> as in lesson 11.1 so a read-only state key does not need permission to write the lock; the apply job is where the lock is held (<code>-lock-timeout=5m</code>). The plan job inside <code>apply.yml</code> names <em>no</em> environment, so it runs as soon as <code>main</code> is pushed — with the read identity and read keys only; everything that writes sits behind the approval gate. <strong>Four:</strong> if the state lives in R2, <code>terraform init</code> needs a key to read the state, and the plan job on a PR needs it too (no environment ⇒ it cannot see environment secrets). So the workflows receive two pairs of R2 keys: <code>R2_STATE_RO_*</code> ("Object Read only", repository level) for plan, <code>R2_STATE_RW_*</code> ("Object Read &amp; Write", only in the <code>production</code> environment) for apply. The R2 keys do not enter through <code>AWS_ACCESS_KEY_ID</code>, because that variable already belongs to the AWS OIDC session. They go into a separate AWS profile named <code>r2-state</code>, and you add one line, <code>profile = "r2-state"</code>, to the <code>backend "s3"</code> block from <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">lesson 4.2</a> (that block needs Terraform 1.11+, hence version 1.17.3 here; Terraform may warn that the profile is used instead of the environment variables, which is what we want). <strong>Do not pass the keys with <code>-backend-config=access_key=…</code></strong>: Terraform records those values in the plan file, and <code>terraform apply tfplan</code> uses the backend configuration stored in that file, not the one from the latest <code>init</code>. The apply job would then write state with the read-only key and be refused <em>after</em> it had already changed the infrastructure, and the key would sit in clear text inside the <code>tfplan</code> artifact. With a profile, the plan file records only the name <code>r2-state</code>; each job puts its own key behind that name. If your state is in S3, this same OIDC role reads/writes it (see <a href="/courses/cloud-aws/learn?lessonSlug=aws-11-4-state">AWS 11.4</a>) and both R2 key pairs disappear.</p>
 <p>Check the workflow syntax with the real actionlint (the old version and the new ones; the GCP one is in the next section), then <code>terraform fmt -check</code> and <code>terraform init</code> + <code>validate</code> with the real AWS provider (no account needed):</p>
 <div class="out">== lab/cu/.github/workflows/deploy.yml
 actionlint: sạch
@@ -2016,7 +2036,7 @@ actionlint: sạch</div>
 Terraform has been successfully initialized!
 Success! The configuration is valid.
 </div>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no AWS account, and workflows do not run outside GitHub) — on your machine you should see:</strong> after you <code>terraform apply</code> <code>oidc-role.tf</code> in a test AWS account and push the workflows to a test repo that has an environment named <code>production</code>, the <code>configure-aws-credentials</code> step succeeds and the log prints no key; a PR that edits <code>infra/</code> runs <code>plan.yml</code> green. <strong>Done when:</strong> (a) in a PR you change <code>plan.yml</code>'s <code>role-to-assume</code> to the write role and the login step fails with a denial (because the PR's <code>sub</code> does not match); (b) in another PR you add <code>environment: production</code> to the plan job and the job is blocked or left waiting for approval instead of running through to <code>apply</code> — proof that the write role cannot be reached from a PR <em>because the environment gate is set correctly</em>. If (b) runs straight through, your environment has no branch rule/reviewers yet: fix that before anything else.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no AWS account, and workflows do not run outside GitHub) — on your machine you should see:</strong> after you <code>terraform apply</code> <code>oidc-role.tf</code> in a test AWS account and push the workflows to a test repo that has an environment named <code>production</code>, the <code>configure-aws-credentials</code> step succeeds and the log prints no key; a PR that edits <code>infra/</code> runs <code>plan.yml</code> green. If the test repo was created after 15 July 2026, its <code>sub</code> carries IDs, so set <code>github_repo = "OWNER@OWNER-ID/REPO@REPO-ID"</code> before applying (the numbers are in the real claim); with the old <code>OWNER/REPO</code> form both roles refuse every job. <strong>Done when:</strong> (a) in a PR you change <code>plan.yml</code>'s <code>role-to-assume</code> to the write role and the login step fails with a denial (because the PR's <code>sub</code> does not match); (b) in another PR you add <code>environment: production</code> to the plan job and the job is blocked or left waiting for approval instead of running through to <code>apply</code> — proof that the write role cannot be reached from a PR <em>because the environment gate is set correctly</em>. If (b) runs straight through, your environment has no branch rule/reviewers yet: fix that before anything else.</p></div>
 
 <h3>OIDC to GCP: same idea, different names</h3>
 <p>Google Cloud calls this mechanism <strong>Workload Identity Federation</strong>. The official action <a href="https://github.com/google-github-actions/auth" target="_blank" rel="noopener">google-github-actions/auth</a> takes two main inputs, <code>workload_identity_provider</code> and <code>service_account</code>. The file <code>apply-gcp.yml</code> (it passed actionlint above; the numbers in the paths are dummy values; the comment in the file reminds you that the condition belongs on <code>assertion.sub</code>):</p>
@@ -2041,7 +2061,7 @@ jobs:
           service_account: labflow-apply@labflow-demo.iam.gserviceaccount.com
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
       - run: terraform init -input=false
         working-directory: infra
@@ -2159,7 +2179,7 @@ The Cloudflare token expires within 14 days: rotate it before the next apply.
 <div class="kv"><span class="k">Environment secret</span><span class="v">Only a job that names that environment gets it. If the environment requires reviewers, the job must wait for approval before it sees the secret. You can restrict which branches/tags may deploy.</span></div>
 </div>
 <p>What matters most: for a <code>pull_request</code> event, the workflow that runs is <strong>the version inside the PR</strong>. The person who opens the PR (if they have write access) can write any <code>run:</code> step in their job. If every secret is a repository secret, the first PR with a <code>curl</code> line that ships environment variables out ends the story — exactly the Codecov scenario. So: <em>repository secrets hold only what you can accept leaking</em> (read-only tokens); <em>write keys sit in an environment with a branch rule and a reviewer</em>. The script <code>moi-truong.mjs</code> simulates exactly that rule, reading the real <code>apply.yml</code> above to get each job's environment name. <strong>This is a SIMULATION</strong> (it ignores organization secrets, same-name precedence and approval timeouts):</p>
-<pre><code class="language-javascript">// Who can see which secret? Usage: node moi-truong.mjs   (needs: npm i js-yaml)
+<pre><code class="language-javascript">// Who can see which secret? Usage: node moi-truong.mjs   (needs: npm i js-yaml@4)
 import yaml from 'js-yaml';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -2226,7 +2246,7 @@ set -euo pipefail
 mkdir -p iac-oidc/cu/.github/workflows iac-oidc/moi/.github/workflows iac-oidc/infra iac-oidc/aws
 cd iac-oidc
 npm init -y &gt; /dev/null
-npm i js-yaml
+npm i js-yaml@4
 
 # 2. Simulation: fake OIDC issuer and trust policies (port 20300 is free in this lesson)
 node oidc-gia.mjs
@@ -2318,8 +2338,29 @@ khoá còn trong git log -p: true</div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Review the audit log</div><div class="lz-nsub">What did the old key do while it was exposed? Any unknown records (drift, lesson 6.2)?</div></div></div>
 <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Clean history (if needed)</div><div class="lz-nsub">The last step, and never a substitute for step 1.</div></div></div>
 </div>
-<p>The inventory script <code>kiem-ke.mjs</code> run in step 4 is <strong>this lesson's own</strong> script (it guesses a key's kind from the secret's name — a heuristic, not an official tool). It reads the old workflow (<code>cu/</code>: static AWS keys at workflow level, no environment, triggered on every <code>push</code> and <code>pull_request</code>) and the new workflows:</p>
-<pre><code class="language-javascript">// Inventory of credentials used by workflows. Usage: node kiem-ke.mjs &lt;folder-with-.github&gt;   (needs: npm i js-yaml)
+<p>The inventory script <code>kiem-ke.mjs</code> run in step 4 is <strong>this lesson's own</strong> script (it guesses a key's kind from the secret's name — a heuristic, not an official tool). It reads the old workflow (<code>cu/</code>: static AWS keys at workflow level, no environment, triggered on every <code>push</code> and <code>pull_request</code>) and the new workflows. Save the old workflow, the one to avoid, as <code>cu/.github/workflows/deploy.yml</code>:</p>
+<pre><code class="language-yaml">name: terraform-deploy
+on:
+  push:
+  pull_request:
+env:
+  AWS_ACCESS_KEY_ID: &#36;{{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: &#36;{{ secrets.AWS_SECRET_ACCESS_KEY }}
+  CLOUDFLARE_API_TOKEN: &#36;{{ secrets.CLOUDFLARE_API_TOKEN }}
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.7
+      - run: terraform init -input=false
+        working-directory: infra
+      - run: terraform apply -auto-approve -input=false
+        working-directory: infra</code></pre>
+<p>And the script itself:</p>
+<pre><code class="language-javascript">// Inventory of credentials used by workflows. Usage: node kiem-ke.mjs &lt;folder-with-.github&gt;   (needs: npm i js-yaml@4)
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -2743,11 +2784,17 @@ jobs:
           role-duration-seconds: 900
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
-      - run: terraform init -input=false
+      - name: Put the R2 state key in its own AWS profile
         env:
-          TF_CLI_ARGS_init: -backend-config=access_key=&#36;{{ secrets.R2_STATE_RO_ID }} -backend-config=secret_key=&#36;{{ secrets.R2_STATE_RO_SECRET }}
+          R2_ID: &#36;{{ secrets.R2_STATE_RO_ID }}
+          R2_SECRET: &#36;{{ secrets.R2_STATE_RO_SECRET }}
+        run: |
+          umask 077
+          mkdir -p ~/.aws
+          { echo '[r2-state]'; echo "aws_access_key_id = $R2_ID"; echo "aws_secret_access_key = $R2_SECRET"; } &gt; ~/.aws/credentials
+      - run: terraform init -input=false
       - id: plan
         # -lock=false: khoá state chỉ-đọc không ghi được khoá; job apply sẽ khoá lúc apply.
         run: |
@@ -2783,11 +2830,17 @@ jobs:
           role-duration-seconds: 900
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
-      - run: terraform init -input=false
+      - name: Put the R2 state key in its own AWS profile
         env:
-          TF_CLI_ARGS_init: -backend-config=access_key=&#36;{{ secrets.R2_STATE_RW_ID }} -backend-config=secret_key=&#36;{{ secrets.R2_STATE_RW_SECRET }}
+          R2_ID: &#36;{{ secrets.R2_STATE_RW_ID }}
+          R2_SECRET: &#36;{{ secrets.R2_STATE_RW_SECRET }}
+        run: |
+          umask 077
+          mkdir -p ~/.aws
+          { echo '[r2-state]'; echo "aws_access_key_id = $R2_ID"; echo "aws_secret_access_key = $R2_SECRET"; } &gt; ~/.aws/credentials
+      - run: terraform init -input=false
       - uses: actions/download-artifact@v4
         with:
           name: tfplan
@@ -2817,18 +2870,24 @@ jobs:
           aws-region: ap-southeast-1
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
+      - name: Put the R2 state key in its own AWS profile
+        env:
+          R2_ID: &#36;{{ secrets.R2_STATE_RO_ID }}
+          R2_SECRET: &#36;{{ secrets.R2_STATE_RO_SECRET }}
+        run: |
+          umask 077
+          mkdir -p ~/.aws
+          { echo '[r2-state]'; echo "aws_access_key_id = $R2_ID"; echo "aws_secret_access_key = $R2_SECRET"; } &gt; ~/.aws/credentials
       - run: terraform init -input=false
         working-directory: infra
-        env:
-          TF_CLI_ARGS_init: -backend-config=access_key=&#36;{{ secrets.R2_STATE_RO_ID }} -backend-config=secret_key=&#36;{{ secrets.R2_STATE_RO_SECRET }}
       # -lock=false: khoá state chỉ-đọc không ghi được khoá (cùng lựa chọn như bài 11.1)
       - run: terraform plan -input=false -lock=false
         working-directory: infra
         env:
           CLOUDFLARE_API_TOKEN: &#36;{{ secrets.CF_TOKEN_PLAN }}</code></pre>
-<p>Bốn chi tiết đáng đọc kỹ. <strong>Một:</strong> <code>permissions: id-token: write</code> là quyền để <em>xin</em> token, không cho ghi gì vào kho. <strong>Hai:</strong> không có dòng <code>aws-access-key-id</code> nào; <code>role-duration-seconds: 900</code> rút phiên xuống 15 phút (mặc định của action là một giờ, như bài 1.6; 900 là mức thấp nhất STS cho phép theo tài liệu AWS — kiểm lại khi bạn dùng). <strong>Ba:</strong> job plan dùng <code>-lock=false</code> như bài 11.1 để khoá state chỉ-đọc không cần quyền ghi khoá; job apply mới là nơi giữ khoá (<code>-lock-timeout=5m</code>). Job plan trong <code>apply.yml</code> <em>không</em> khai environment nên chạy ngay khi push lên <code>main</code> — chỉ với danh tính đọc và khoá đọc; mọi thứ ghi nằm sau cổng duyệt. <strong>Bốn:</strong> nếu state ở R2, <code>terraform init</code> cần một khoá để đọc state, và job plan trên PR cũng cần (không có environment ⇒ không thấy secret của environment). Vì vậy workflow nhận hai cặp khoá R2: <code>R2_STATE_RO_*</code> ("Object Read only", cấp kho) cho plan, <code>R2_STATE_RW_*</code> ("Object Read &amp; Write", chỉ ở environment <code>production</code>) cho apply. Khoá R2 đi vào qua <code>TF_CLI_ARGS_init</code> (<code>-backend-config=access_key=…</code>) chứ không qua <code>AWS_ACCESS_KEY_ID</code>, vì biến đó đã thuộc về phiên OIDC của AWS và hai bộ khoá sẽ đè nhau; runner dùng một lần nên chấp nhận việc Terraform ghi cấu hình backend vào thư mục <code>.terraform</code> của nó. Khối <code>backend "s3"</code> trỏ endpoint R2 không in ở đây (xem <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a>). Nếu state của bạn ở S3 thì cùng role OIDC này đọc/ghi state (xem <a href="/courses/cloud-aws/learn?lessonSlug=aws-11-4-state">AWS 11.4</a>) và hai cặp khoá R2 biến mất.</p>
+<p>Bốn chi tiết đáng đọc kỹ. <strong>Một:</strong> <code>permissions: id-token: write</code> là quyền để <em>xin</em> token, không cho ghi gì vào kho. <strong>Hai:</strong> không có dòng <code>aws-access-key-id</code> nào; <code>role-duration-seconds: 900</code> rút phiên xuống 15 phút (mặc định của action là một giờ, như bài 1.6; 900 là mức thấp nhất STS cho phép theo tài liệu AWS — kiểm lại khi bạn dùng). <strong>Ba:</strong> job plan dùng <code>-lock=false</code> như bài 11.1 để khoá state chỉ-đọc không cần quyền ghi khoá; job apply mới là nơi giữ khoá (<code>-lock-timeout=5m</code>). Job plan trong <code>apply.yml</code> <em>không</em> khai environment nên chạy ngay khi push lên <code>main</code> — chỉ với danh tính đọc và khoá đọc; mọi thứ ghi nằm sau cổng duyệt. <strong>Bốn:</strong> nếu state ở R2, <code>terraform init</code> cần một khoá để đọc state, và job plan trên PR cũng cần (không có environment ⇒ không thấy secret của environment). Vì vậy workflow nhận hai cặp khoá R2: <code>R2_STATE_RO_*</code> ("Object Read only", cấp kho) cho plan, <code>R2_STATE_RW_*</code> ("Object Read &amp; Write", chỉ ở environment <code>production</code>) cho apply. Khoá R2 không đi qua <code>AWS_ACCESS_KEY_ID</code>, vì biến đó đã thuộc về phiên OIDC của AWS. Nó nằm trong một profile AWS riêng tên <code>r2-state</code>, và bạn thêm một dòng <code>profile = "r2-state"</code> vào khối <code>backend "s3"</code> của <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-2-remote">bài 4.2</a> (khối đó cần Terraform 1.11 trở lên, nên ở đây dùng bản 1.17.3; Terraform có thể cảnh báo rằng profile được dùng thay cho biến môi trường, đó đúng là điều ta muốn). <strong>Đừng truyền khoá bằng <code>-backend-config=access_key=…</code></strong>: Terraform ghi các giá trị đó vào tệp plan, và <code>terraform apply tfplan</code> dùng cấu hình backend nằm trong tệp, không dùng cấu hình của lần <code>init</code> mới nhất. Khi đó job apply sẽ ghi state bằng khoá chỉ-đọc và bị từ chối <em>sau khi</em> đã sửa hạ tầng, còn khoá thì nằm dạng rõ trong artifact <code>tfplan</code>. Dùng profile thì tệp plan chỉ ghi cái tên <code>r2-state</code>; mỗi job đặt khoá của mình sau cái tên đó. Nếu state của bạn ở S3 thì cùng role OIDC này đọc/ghi state (xem <a href="/courses/cloud-aws/learn?lessonSlug=aws-11-4-state">AWS 11.4</a>) và hai cặp khoá R2 biến mất.</p>
 <p>Kiểm cú pháp workflow bằng actionlint thật (cả bản cũ lẫn bản mới, bản GCP ở mục sau), rồi <code>terraform fmt -check</code> và <code>terraform init</code> + <code>validate</code> với provider AWS thật (không cần tài khoản):</p>
 <div class="out">== lab/cu/.github/workflows/deploy.yml
 actionlint: sạch
@@ -2843,7 +2902,7 @@ actionlint: sạch</div>
 Terraform has been successfully initialized!
 Success! The configuration is valid.
 </div>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản AWS, và workflow không chạy được ngoài GitHub) — trên máy bạn, cần thấy:</strong> sau khi <code>terraform apply</code> tệp <code>oidc-role.tf</code> ở một tài khoản AWS thử và đẩy workflow lên kho thử có environment <code>production</code>, bước <code>configure-aws-credentials</code> thành công và log không in khoá nào; một PR sửa <code>infra/</code> chạy <code>plan.yml</code> xanh. <strong>Đạt khi:</strong> (a) trong một PR, đổi <code>role-to-assume</code> của <code>plan.yml</code> thành role ghi thì bước đăng nhập báo lỗi từ chối (vì <code>sub</code> của PR không khớp); (b) trong một PR khác, thêm <code>environment: production</code> vào job plan thì job bị chặn hoặc treo chờ duyệt chứ không chạy được tới bước <code>apply</code> — bằng chứng rằng role ghi không với tới được từ PR <em>vì cổng environment đã đặt đúng</em>. Nếu (b) lại chạy thẳng, environment của bạn chưa có luật nhánh/người duyệt: sửa trước khi làm gì tiếp.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản AWS, và workflow không chạy được ngoài GitHub) — trên máy bạn, cần thấy:</strong> sau khi <code>terraform apply</code> tệp <code>oidc-role.tf</code> ở một tài khoản AWS thử và đẩy workflow lên kho thử có environment <code>production</code>, bước <code>configure-aws-credentials</code> thành công và log không in khoá nào; một PR sửa <code>infra/</code> chạy <code>plan.yml</code> xanh. Nếu kho thử tạo sau 15/07/2026 thì <code>sub</code> của nó có kèm ID, nên đặt <code>github_repo = "OWNER@OWNER-ID/REPO@REPO-ID"</code> trước khi apply (các số lấy từ claim thật); để dạng cũ <code>OWNER/REPO</code> thì cả hai role từ chối mọi job. <strong>Đạt khi:</strong> (a) trong một PR, đổi <code>role-to-assume</code> của <code>plan.yml</code> thành role ghi thì bước đăng nhập báo lỗi từ chối (vì <code>sub</code> của PR không khớp); (b) trong một PR khác, thêm <code>environment: production</code> vào job plan thì job bị chặn hoặc treo chờ duyệt chứ không chạy được tới bước <code>apply</code> — bằng chứng rằng role ghi không với tới được từ PR <em>vì cổng environment đã đặt đúng</em>. Nếu (b) lại chạy thẳng, environment của bạn chưa có luật nhánh/người duyệt: sửa trước khi làm gì tiếp.</p></div>
 
 <h3>OIDC tới GCP: cùng ý, tên khác</h3>
 <p>Google Cloud gọi cơ chế này là <strong>Workload Identity Federation</strong> (liên kết danh tính cho khối lượng công việc). Action chính thức <a href="https://github.com/google-github-actions/auth" target="_blank" rel="noopener">google-github-actions/auth</a> nhận hai đầu vào chính, <code>workload_identity_provider</code> và <code>service_account</code>. Tệp <code>apply-gcp.yml</code> (qua actionlint ở trên, các số trong đường dẫn là giá trị giả; ghi chú trong tệp nhắc điều kiện phải đặt trên <code>assertion.sub</code>):</p>
@@ -2868,7 +2927,7 @@ jobs:
           service_account: labflow-apply@labflow-demo.iam.gserviceaccount.com
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.5.7
+          terraform_version: "1.17.3"
           terraform_wrapper: false
       - run: terraform init -input=false
         working-directory: infra
@@ -2986,7 +3045,7 @@ The Cloudflare token expires within 14 days: rotate it before the next apply.
 <div class="kv"><span class="k">Secret của environment</span><span class="v">Chỉ job khai đúng environment đó mới có. Nếu environment đòi người duyệt (required reviewers), job phải chờ duyệt xong mới thấy secret. Có thể giới hạn nhánh/thẻ được phép deploy.</span></div>
 </div>
 <p>Quan trọng nhất: với sự kiện <code>pull_request</code>, workflow chạy là <strong>bản nằm trong PR</strong>. Người mở PR (nếu có quyền ghi vào kho) viết được bước <code>run:</code> tuỳ ý trong job của họ. Nếu mọi secret là secret cấp kho thì PR đầu tiên có dòng <code>curl</code> gửi biến môi trường ra ngoài là hết chuyện — đúng kịch bản Codecov. Vì thế: <em>secret cấp kho chỉ chứa thứ lộ cũng chấp nhận được</em> (token chỉ-đọc); <em>khoá ghi nằm ở environment có luật nhánh và người duyệt</em>. Script <code>moi-truong.mjs</code> mô phỏng đúng quy tắc đó, đọc chính <code>apply.yml</code> ở trên để lấy tên environment của từng job. <strong>Đây là MÔ PHỎNG</strong> (bỏ qua secret cấp tổ chức, thứ tự ưu tiên khi trùng tên, thời hạn chờ duyệt):</p>
-<pre><code class="language-javascript">// Ai nhìn thấy bí mật nào? Dùng: node moi-truong.mjs   (cần: npm i js-yaml)
+<pre><code class="language-javascript">// Ai nhìn thấy bí mật nào? Dùng: node moi-truong.mjs   (cần: npm i js-yaml@4)
 import yaml from 'js-yaml';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -3053,7 +3112,7 @@ set -euo pipefail
 mkdir -p iac-oidc/cu/.github/workflows iac-oidc/moi/.github/workflows iac-oidc/infra iac-oidc/aws
 cd iac-oidc
 npm init -y &gt; /dev/null
-npm i js-yaml
+npm i js-yaml@4
 
 # 2. Mô phỏng: nhà phát hành OIDC giả và các chính sách tin cậy (cổng 20300 dành cho bài này)
 node oidc-gia.mjs
@@ -3145,8 +3204,29 @@ khoá còn trong git log -p: true</div>
 <div class="lz-node"><span class="lz-badge">4</span><div class="lz-nbody"><div class="lz-ntitle">Rà nhật ký audit</div><div class="lz-nsub">Khoá cũ đã làm gì trong khoảng nó lộ? Có bản ghi lạ không (bài drift 6.2)?</div></div></div>
 <div class="lz-node"><span class="lz-badge">5</span><div class="lz-nbody"><div class="lz-ntitle">Dọn lịch sử (nếu cần)</div><div class="lz-nsub">Việc cuối, và không bao giờ thay cho bước 1.</div></div></div>
 </div>
-<p>Script kiểm kê <code>kiem-ke.mjs</code> chạy ở bước 4 là script <strong>của riêng bài này</strong> (đoán loại khoá theo tên bí mật — heuristic, không phải công cụ chính thức). Nó đọc workflow cũ (<code>cu/</code>, khoá AWS tĩnh ở cấp workflow, không environment, chạy trên mọi <code>push</code> và <code>pull_request</code>) và workflow mới:</p>
-<pre><code class="language-javascript">// Kiểm kê thông tin xác thực mà workflow dùng. Dùng: node kiem-ke.mjs &lt;thư-mục-chứa-.github&gt;   (cần: npm i js-yaml)
+<p>Script kiểm kê <code>kiem-ke.mjs</code> chạy ở bước 4 là script <strong>của riêng bài này</strong> (đoán loại khoá theo tên bí mật — heuristic, không phải công cụ chính thức). Nó đọc workflow cũ (<code>cu/</code>, khoá AWS tĩnh ở cấp workflow, không environment, chạy trên mọi <code>push</code> và <code>pull_request</code>) và workflow mới. Lưu workflow cũ, bản nên tránh, thành <code>cu/.github/workflows/deploy.yml</code>:</p>
+<pre><code class="language-yaml">name: terraform-deploy
+on:
+  push:
+  pull_request:
+env:
+  AWS_ACCESS_KEY_ID: &#36;{{ secrets.AWS_ACCESS_KEY_ID }}
+  AWS_SECRET_ACCESS_KEY: &#36;{{ secrets.AWS_SECRET_ACCESS_KEY }}
+  CLOUDFLARE_API_TOKEN: &#36;{{ secrets.CLOUDFLARE_API_TOKEN }}
+jobs:
+  deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.5.7
+      - run: terraform init -input=false
+        working-directory: infra
+      - run: terraform apply -auto-approve -input=false
+        working-directory: infra</code></pre>
+<p>Còn đây là script:</p>
+<pre><code class="language-javascript">// Kiểm kê thông tin xác thực mà workflow dùng. Dùng: node kiem-ke.mjs &lt;thư-mục-chứa-.github&gt;   (cần: npm i js-yaml@4)
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -3425,7 +3505,7 @@ module "site" {
   docs = { type = "CNAME", value = "example.test", ttl = 300 }
 }</code></pre>
 <p>This is the simulator (read the functions <code>projectsTouchedBy</code>, <code>plan</code>, <code>apply</code>, <code>onMerge</code> closely — each one is a rule):</p>
-<pre><code class="language-javascript">// mini-atlantis.mjs - a tiny model of how Atlantis reacts to PR events. Needs: terraform on PATH, npm i js-yaml
+<pre><code class="language-javascript">// mini-atlantis.mjs - a tiny model of how Atlantis reacts to PR events. Needs: terraform on PATH, npm i js-yaml@4
 // SIMULATION of the rules in runatlantis.io docs (locking, autoplan when_modified, apply_requirements);
 // the terraform commands it runs are REAL.
 import fs from 'node:fs';
@@ -3528,7 +3608,7 @@ import { MiniAtlantis } from './mini-atlantis.mjs';
 
 const work = path.resolve(process.argv[2]);
 const repo = path.join(work, 'repo');
-const lab = path.dirname(new URL(import.meta.url).pathname);
+const lab = path.dirname(decodeURIComponent(new URL(import.meta.url).pathname));
 fs.mkdirSync(repo, { recursive: true });
 fs.cpSync(path.join(lab, 'infra'), path.join(repo, 'infra'), { recursive: true });
 fs.copyFileSync(path.join(lab, 'atlantis.yaml'), path.join(repo, 'atlantis.yaml'));
@@ -3651,7 +3731,7 @@ PR #8 comment: atlantis plan -p prod
     env_file: ./atlantis.env
     volumes:
       - ./repos.yaml:/etc/atlantis/repos.yaml:ro
-      - atlantis-data:/home/atlantis/.atlantis
+      - atlantis-data:/home/atlantis
     restart: unless-stopped
 volumes:
   atlantis-data: {}</code></pre>
@@ -3776,7 +3856,7 @@ ASSUMED company: 30 workspaces x 25 = 750  -&gt; over the free limit</div>
 <tr><td>Who runs the clerk</td><td>GitHub provides machines; you write the workflow</td><td>You: server, HTTPS, disk, upgrades</td><td>HashiCorp</td></tr>
 <tr><td>Commands in the PR</td><td>No; triggered by events/buttons</td><td>Yes: <code>atlantis plan/apply</code></td><td>No; click in the HCP UI</td></tr>
 <tr><td>Anti-race lock</td><td>Your job (<code>concurrency</code> only queues)</td><td>Lock per folder + workspace until the PR closes</td><td>State held and locked by HCP; concurrent runs limited per tier (Free: 1)</td></tr>
-<tr><td>State lives in</td><td>A backend you choose (lesson 4.2)</td><td>A backend you choose</td><td>Inside HCP (or another backend you pick)</td></tr>
+<tr><td>State lives in</td><td>A backend you choose (lesson 4.2)</td><td>A backend you choose</td><td>Inside HCP (the workspace holds it; a <code>cloud</code> block cannot be combined with <code>backend</code>)</td></tr>
 <tr><td>Who holds the infrastructure keys</td><td>GitHub's runner (with OIDC, lesson 11.2)</td><td>Your server</td><td>HCP (variables/secrets stored on the workspace) or your agent</td></tr>
 <tr><td>OpenTofu</td><td>You install it</td><td>Yes (<code>--default-tf-distribution</code>)</td><td>The pages I read do not mention OpenTofu — check before choosing</td></tr>
 <tr><td>Cost</td><td>Actions minutes</td><td>Server + operating effort</td><td>By tier; Free up to 500 managed resources</td></tr>
@@ -3791,7 +3871,7 @@ cd labflow-atlantis/lab
 #   atlantis.yaml, mini-atlantis.mjs, kich-ban.mjs, dem-tai-nguyen.mjs, gia-dinh-ha-tang.json, ma-tu-pr.mjs
 #   infra/modules/site/main.tf, infra/dev/main.tf + terraform.tfvars, infra/prod/main.tf + terraform.tfvars
 #   ma-tu-pr/main.tf   (the file printed in the security section below)
-npm init -y &amp;&amp; npm i js-yaml
+npm init -y &amp;&amp; npm i js-yaml@4
 
 # 2. Two PRs fight over prod (simulated Atlantis rules, REAL terraform)
 node kich-ban.mjs ../work
@@ -4045,7 +4125,7 @@ module "site" {
   docs = { type = "CNAME", value = "example.test", ttl = 300 }
 }</code></pre>
 <p>Đây là chương trình mô phỏng (đọc kỹ các hàm <code>projectsTouchedBy</code>, <code>plan</code>, <code>apply</code>, <code>onMerge</code> — mỗi hàm là một quy tắc):</p>
-<pre><code class="language-javascript">// mini-atlantis.mjs - mô hình nhỏ về cách Atlantis phản ứng với sự kiện PR. Cần: terraform trong PATH, npm i js-yaml
+<pre><code class="language-javascript">// mini-atlantis.mjs - mô hình nhỏ về cách Atlantis phản ứng với sự kiện PR. Cần: terraform trong PATH, npm i js-yaml@4
 // MÔ PHỎNG các quy tắc trong tài liệu runatlantis.io (khoá, autoplan when_modified, apply_requirements);
 // còn các lệnh terraform nó chạy là THẬT.
 import fs from 'node:fs';
@@ -4148,7 +4228,7 @@ import { MiniAtlantis } from './mini-atlantis.mjs';
 
 const work = path.resolve(process.argv[2]);
 const repo = path.join(work, 'repo');
-const lab = path.dirname(new URL(import.meta.url).pathname);
+const lab = path.dirname(decodeURIComponent(new URL(import.meta.url).pathname));
 fs.mkdirSync(repo, { recursive: true });
 fs.cpSync(path.join(lab, 'infra'), path.join(repo, 'infra'), { recursive: true });
 fs.copyFileSync(path.join(lab, 'atlantis.yaml'), path.join(repo, 'atlantis.yaml'));
@@ -4271,7 +4351,7 @@ PR #8 comment: atlantis plan -p prod
     env_file: ./atlantis.env
     volumes:
       - ./repos.yaml:/etc/atlantis/repos.yaml:ro
-      - atlantis-data:/home/atlantis/.atlantis
+      - atlantis-data:/home/atlantis
     restart: unless-stopped
 volumes:
   atlantis-data: {}</code></pre>
@@ -4396,7 +4476,7 @@ ASSUMED company: 30 workspaces x 25 = 750  -&gt; over the free limit</div>
 <tr><td>Ai vận hành thư ký</td><td>GitHub cho máy chạy; bạn viết workflow</td><td>Bạn: máy chủ, HTTPS, đĩa, nâng cấp</td><td>HashiCorp</td></tr>
 <tr><td>Lệnh trong PR</td><td>Không; kích hoạt bằng sự kiện/nút</td><td>Có: <code>atlantis plan/apply</code></td><td>Không; bấm trong giao diện HCP</td></tr>
 <tr><td>Khoá chống đua</td><td>Tự lo (<code>concurrency</code> chỉ xếp hàng)</td><td>Khoá theo thư mục + workspace tới khi PR đóng</td><td>State do HCP giữ và khoá; số run đồng thời giới hạn theo tầng (Free: 1)</td></tr>
-<tr><td>State nằm ở</td><td>Backend bạn chọn (bài 4.2)</td><td>Backend bạn chọn</td><td>Trong HCP (hoặc bạn chọn backend khác)</td></tr>
+<tr><td>State nằm ở</td><td>Backend bạn chọn (bài 4.2)</td><td>Backend bạn chọn</td><td>Trong HCP (workspace giữ state; khối <code>cloud</code> không dùng chung với <code>backend</code>)</td></tr>
 <tr><td>Ai cầm chìa khoá hạ tầng</td><td>Runner của GitHub (có OIDC, bài 11.2)</td><td>Máy chủ của bạn</td><td>HCP (biến/bí mật lưu ở workspace) hoặc agent của bạn</td></tr>
 <tr><td>OpenTofu</td><td>Bạn tự cài</td><td>Có (<code>--default-tf-distribution</code>)</td><td>Các trang tôi đọc không nhắc OpenTofu — kiểm trước khi chọn</td></tr>
 <tr><td>Chi phí</td><td>Phút chạy Actions</td><td>Máy chủ + công vận hành</td><td>Theo tầng; Free tới 500 managed resource</td></tr>
@@ -4411,7 +4491,7 @@ cd labflow-atlantis/lab
 #   atlantis.yaml, mini-atlantis.mjs, kich-ban.mjs, dem-tai-nguyen.mjs, gia-dinh-ha-tang.json, ma-tu-pr.mjs
 #   infra/modules/site/main.tf, infra/dev/main.tf + terraform.tfvars, infra/prod/main.tf + terraform.tfvars
 #   ma-tu-pr/main.tf   (tệp đã in ở mục bảo mật bên dưới)
-npm init -y &amp;&amp; npm i js-yaml
+npm init -y &amp;&amp; npm i js-yaml@4
 
 # 2. Hai PR giành nhau prod (quy tắc Atlantis mô phỏng, terraform THẬT)
 node kich-ban.mjs ../work
@@ -4947,7 +5027,7 @@ GIẢ ĐỊNH CỦA MÔ PHỎNG (chưa kiểm trong tài liệu Argo): có commi
      sau đó: replicas=2 image=labflow-api:1.0.0 · health: Healthy</div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — turning on <code>selfHeal</code> and then firefighting by hand.</strong> During an incident you <code>kubectl scale</code> or <code>kubectl edit</code> to save the day, a few seconds later the reconciler overwrites it back to exactly what Git says and the incident returns. The right way: fix it in Git (an urgent PR with a fast reviewer), or temporarily turn off auto-sync the way the docs describe (record who turned it off and when, and remember to turn it back on). Do not let "hand fixes" become a habit.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — believing GitOps stops a broken image.</strong> On 18/08/2026 cuongthai.com built the backend with the wrong Dockerfile: build green, push green, swap green, then the backend restarted endlessly and the API returned 502 for about seven minutes. A reconciler would apply that image FAITHFULLY, because the string in Git says so. GitOps guarantees "the cluster matches Git", not "Git contains something that runs". The guards remain: a check BEFORE the tag is written to Git (CI test-runs the image), the cluster's health checks, and a very fast <code>git revert</code>.</p></div>
-<p>Compare with Terraform drift: lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">6.2</a> showed that Terraform reveals drift only when SOMEONE (or a scheduled check) runs <code>plan</code>. GitOps is a loop that never rests, so the window in which the cluster "silently differs from Git" is much shorter. But it only watches THINGS THAT ARE IN GIT: if someone creates an extra Deployment that Git never mentions, only prune (if on, and if the object is within what it manages) cleans it.</p>
+<p>Compare with Terraform drift: lesson <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">6.2</a> showed that Terraform reveals drift only when SOMEONE (or a scheduled check) runs <code>plan</code>. GitOps is a loop that never rests, so the window in which the cluster "silently differs from Git" is much shorter. But it only watches THINGS THAT ARE IN GIT: if someone creates by hand an extra Deployment that Git has never mentioned, the reconciler leaves it alone even with prune on, because prune only deletes things it applied itself that later disappeared from Git (Argo CD can warn about such "orphans": Orphaned Resources Monitoring).</p>
 <p>One real historical case, told qualitatively because there is no official page I could read: the 2012 Knight Capital trading incident is tied to one server being out of line in configuration with the others. The lesson that applies here: "we updated all the machines" must be PROVEN by a continuous comparison loop, not trusted to memory.</p>
 
 <h3>Secrets: Git is the source of truth, but secrets must not sit there in the clear</h3>
@@ -5586,7 +5666,7 @@ GIẢ ĐỊNH CỦA MÔ PHỎNG (chưa kiểm trong tài liệu Argo): có commi
      sau đó: replicas=2 image=labflow-api:1.0.0 · health: Healthy</div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — bật <code>selfHeal</code> rồi chữa cháy bằng tay.</strong> Đang sự cố, bạn <code>kubectl scale</code> hay <code>kubectl edit</code> để cứu, vài giây sau bộ điều hoà đè lại về đúng Git và sự cố quay lại. Cách đúng: sửa thẳng trong Git (PR khẩn, có người duyệt nhanh), hoặc tạm tắt tự đồng bộ theo đúng cách tài liệu chỉ (ghi lại ai tắt, lúc nào, và nhớ bật lại). Đừng để "sửa tay" thành thói quen.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — tin rằng GitOps chặn được ảnh hỏng.</strong> Ngày 18/08/2026 cuongthai.com dựng backend bằng nhầm Dockerfile: build xanh, đẩy xanh, tráo xanh, rồi backend khởi động lại vô tận, API chết 502 khoảng bảy phút. Một bộ điều hoà sẽ áp bản đó TRUNG THÀNH y hệt, vì chuỗi trong Git đúng ý Git. GitOps bảo đảm "cụm khớp Git", không bảo đảm "Git chứa thứ chạy được". Chốt chặn vẫn là phép kiểm TRƯỚC khi ghi tag vào Git (CI chạy thử ảnh), health check của cụm, và quay lui bằng <code>git revert</code> thật nhanh.</p></div>
-<p>So với drift (lệch) ở Terraform: bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">6.2</a> cho thấy Terraform chỉ lộ lệch khi CÓ NGƯỜI (hoặc một lượt kiểm theo lịch) chạy <code>plan</code>. GitOps là vòng lặp không nghỉ, nên khoảng thời gian cụm "âm thầm khác Git" ngắn hơn nhiều. Nhưng nó chỉ canh THỨ NẰM TRONG GIT: ai đó tạo thêm một Deployment mà Git không hề nhắc tới thì chỉ prune (nếu bật, và nếu đối tượng nằm trong phạm vi nó quản) mới dọn.</p>
+<p>So với drift (lệch) ở Terraform: bài <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-6-2-drift">6.2</a> cho thấy Terraform chỉ lộ lệch khi CÓ NGƯỜI (hoặc một lượt kiểm theo lịch) chạy <code>plan</code>. GitOps là vòng lặp không nghỉ, nên khoảng thời gian cụm "âm thầm khác Git" ngắn hơn nhiều. Nhưng nó chỉ canh THỨ NẰM TRONG GIT: ai đó tạo tay thêm một Deployment mà Git chưa từng nhắc tới thì bộ điều hoà để yên, kể cả khi bật prune, vì prune chỉ xoá thứ chính nó đã áp trước đây rồi biến mất khỏi Git (Argo CD có tính năng cảnh báo loại "mồ côi" này: Orphaned Resources Monitoring).</p>
 <p>Một trường hợp lịch sử có thật, nói định tính vì không có trang chính thức đọc được: sự cố giao dịch của Knight Capital năm 2012 gắn với việc một máy chủ lệch cấu hình so với các máy còn lại. Bài học dùng được ở đây: "đã cập nhật hết các máy rồi" phải được CHỨNG MINH bằng một vòng so sánh liên tục, chứ không tin vào trí nhớ.</p>
 
 <h3>Bí mật: Git là nguồn sự thật, nhưng bí mật không được nằm đó ở dạng rõ</h3>
@@ -6205,7 +6285,7 @@ resource "helm_release" "labflow_web" {
     }
   })]
 }</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster and cannot download the kubernetes/helm providers) — on your machine you should see:</strong> after <code>kind create cluster --name labflow</code>, run <code>terraform init</code> in <code>addons/</code> (downloads the providers); <code>terraform plan</code> reports 2 resources to create (the namespace and the helm_release); after <code>apply</code>, <code>kubectl get deploy -n labflow</code> shows <code>labflow-web</code>. Done when: the second <code>terraform plan</code> says "No changes". The local chart lives in <code>chart/labflow-web</code> (files further below).</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no cluster and cannot download the kubernetes/helm providers) — on your machine you should see:</strong> after <code>kind create cluster --name labflow</code>, run <code>terraform init</code> in <code>addons/</code> (downloads the providers); <code>terraform plan</code> reports 2 resources to create (the namespace and the helm_release); after <code>apply</code>, <code>kubectl get deploy -n labflow</code> shows <code>labflow-web</code>. Done when: the second <code>terraform plan</code> says "No changes". The local chart lives in <code>chart/labflow-web</code>: create <code>Chart.yaml</code> with the three lines <code>apiVersion: v2</code>, <code>name: labflow-web</code>, <code>version: 0.1.0</code>, plus <code>templates/deployment.yaml</code> printed further below. <strong>Change the image before applying:</strong> <code>ghcr.io/labflow/web</code> is only an illustrative name; left as is, the Pod is stuck in <code>ImagePullBackOff</code> and <code>atomic</code> rolls back after 5 minutes. Use an image you can pull, for example <code>repository = "nginx"</code>, <code>tag = "1.27"</code>. When done, run <code>terraform destroy</code>, then <code>kind delete cluster --name labflow</code>.</p></div>
 
 <h3>A Helm release from Terraform: values, versions, and what the plan does not show you</h3>
 <p>In Helm, chart values are usually a YAML file. In Terraform you write them as an HCL structure and <code>yamlencode</code> it (turns a structure into a YAML string) to feed <code>values</code>. The gain: variables, conditions and <code>for_each</code> work as everywhere else (lessons 3.1, 3.2). The example <code>gia-tri/main.tf</code> generates values per environment; the real output for the <code>prod</code> environment:</p>
@@ -6851,7 +6931,7 @@ resource "helm_release" "labflow_web" {
     }
   })]
 }</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm, không tải được provider kubernetes/helm) — trên máy bạn, cần thấy:</strong> sau <code>kind create cluster --name labflow</code>, chạy <code>terraform init</code> trong <code>addons/</code> (tải provider), <code>terraform plan</code> báo 2 resource sẽ tạo (namespace và helm_release), <code>apply</code> xong thì <code>kubectl get deploy -n labflow</code> thấy <code>labflow-web</code>. Đạt khi: <code>terraform plan</code> lần hai báo "No changes". Chart cục bộ nằm ở <code>chart/labflow-web</code> (tệp ở phần dưới).</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có cụm, không tải được provider kubernetes/helm) — trên máy bạn, cần thấy:</strong> sau <code>kind create cluster --name labflow</code>, chạy <code>terraform init</code> trong <code>addons/</code> (tải provider), <code>terraform plan</code> báo 2 resource sẽ tạo (namespace và helm_release), <code>apply</code> xong thì <code>kubectl get deploy -n labflow</code> thấy <code>labflow-web</code>. Đạt khi: <code>terraform plan</code> lần hai báo "No changes". Chart cục bộ nằm ở <code>chart/labflow-web</code>: tạo <code>Chart.yaml</code> với ba dòng <code>apiVersion: v2</code>, <code>name: labflow-web</code>, <code>version: 0.1.0</code>, và <code>templates/deployment.yaml</code> in ở phần dưới. <strong>Đổi ảnh trước khi apply:</strong> <code>ghcr.io/labflow/web</code> chỉ là tên minh hoạ; để nguyên thì Pod kẹt <code>ImagePullBackOff</code> và <code>atomic</code> quay lui sau 5 phút. Dùng một ảnh kéo được, ví dụ <code>repository = "nginx"</code>, <code>tag = "1.27"</code>. Xong thì <code>terraform destroy</code> rồi <code>kind delete cluster --name labflow</code>.</p></div>
 
 <h3>Helm release bằng Terraform: values, phiên bản, và cái plan không cho bạn thấy</h3>
 <p>Giá trị cho chart ở Helm thường là tệp YAML. Trong Terraform bạn viết nó thành cấu trúc HCL rồi <code>yamlencode</code> (đổi cấu trúc thành chuỗi YAML) để đưa vào <code>values</code>. Lợi: dùng được biến, điều kiện, <code>for_each</code> như mọi chỗ khác (bài 3.1, 3.2). Ví dụ <code>gia-tri/main.tf</code> sinh giá trị theo môi trường; output thật cho môi trường <code>prod</code>:</p>
@@ -7195,7 +7275,7 @@ resource "kubernetes_deployment_v1" "web" {
 ├── pipeline.mjs
 ├── kiem-workflow.mjs
 └── kich-ban.mjs              (optional: runs all 17 steps at once, in the solution part)</code></pre>
-<p>You need Terraform (the lab was run on 1.5.7; other versions were not tried here, so a few output lines may differ), Node 22 or later, and one <code>npm install js-yaml</code> inside <code>labflow/</code> for the workflow checker. On Windows, <code>pipeline.mjs</code> creates a symbolic link (symlink) and so needs suitable permission; the simplest way is to run inside WSL. If Terraform is not installed yet, follow <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>.</p>
+<p>You need Terraform (the lab was run on 1.5.7; other versions were not tried here, so a few output lines may differ), Node 22 or later, and one <code>npm install js-yaml@4</code> inside <code>labflow/</code> for the workflow checker. On Windows, <code>pipeline.mjs</code> creates a symbolic link (symlink) and so needs suitable permission; the simplest way is to run inside WSL. If Terraform is not installed yet, follow <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>.</p>
 <p>Requirement 4 and steps K13/K14 also need <code>actionlint</code>. Install it one of two ways: <code>brew install actionlint</code> (macOS, or Linux with Homebrew), or download a binary from the project release page (the <em>actionlint</em> link card at the end) and put it on your PATH. Check with <code>actionlint -version</code>. Call it with explicit file paths, for example <code>actionlint .github/workflows/plan.yml .github/workflows/apply.yml</code>, not bare: outside a Git repository it cannot find the workflow directory by itself.</p>
 <div class="callout warn"><p><strong>Order of work.</strong> Step K14 of <code>kich-ban.mjs</code> reads <code>labflow/.github/workflows/</code>, the directory YOU write in Requirement 4. If it does not exist yet, the checker prints "Không thấy thư mục …" (directory not found) and exits with code 2, so K14 is red and you get 16/17. So: do Requirement 4 (write the two workflows, peeking at the solution part if needed) BEFORE the final run of <code>kich-ban.mjs</code> that should give "17/17". Running it earlier to look at K1–K13 is fine.</p></div>
 <p><strong><code>infra/main.tf</code></strong> — a toy infrastructure that runs with no network and no cloud account. <code>terraform_data</code> is a built-in Terraform resource standing in for: a Cloudflare DNS record, a VPS, an R2 bucket. The bucket has <code>prevent_destroy</code> (a ban on destroying it, learned in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-4-lifecycle">lesson 3.4</a>).</p>
@@ -7388,7 +7468,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 <p><strong><code>kiem-workflow.mjs</code></strong> — the workflow design checker. It does not replace <code>actionlint</code>: <code>actionlint</code> checks GitHub Actions syntax and common mistakes; this one checks <em>how a Terraform workflow should be designed</em>.</p>
 <pre><code class="language-javascript">// kiem-workflow.mjs — kiểm THIẾT KẾ của workflow Terraform (không phải cú pháp: cú pháp là việc của actionlint).
 // Dùng: node kiem-workflow.mjs &lt;thư-mục-chứa-.github/workflows&gt;
-// Cần: npm install js-yaml
+// Cần: npm install js-yaml@4
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -7510,7 +7590,10 @@ jobs:
 node ../pipeline.mjs checkout . work/main-1      # fetch the code
 node ../pipeline.mjs plan work/main-1 cuong      # read-only plan, "cuong" is the PR author
 node ../pipeline.mjs approve work/main-1 mentor  # an approver different from the author
-node ../pipeline.mjs apply work/main-1           # runs only if every gate passes</code></pre>
+node ../pipeline.mjs apply work/main-1           # runs only if every gate passes
+# next PRs: checkout to work/NAME, edit work/NAME/infra/, plan, approve, apply
+# after a successful apply, "merge" into kho, or the next checkout will plan to undo the change:
+# cp work/NAME/infra/*.tf* infra/</code></pre>
 <h4>Step A (K1): first build</h4>
 <p>The infrastructure is empty, so the plan says "add 5". The approval gate passes because mentor differs from cuong. The toy infrastructure has exactly five resources: one VPS, one bucket, three DNS records.</p>
 <div class="out">== K1. dựng lần đầu (main → hạ tầng trống)
@@ -7736,7 +7819,7 @@ Tổng vi phạm: 0
 <h3>How it works at a company</h3>
 <ul>
 <li><strong>A DevOps intern's first week:</strong> you usually get READ access, not apply. The first job is to read the plan in someone else's PR, line by line, especially the <code>-/+</code> and <code>-</code> lines, and ask the mentor whenever you see a replace or a destroy. That is exactly the skill this lab trains.</li>
-<li>Outsourcing projects often inherit a Terraform repository someone else wrote. Read <code>.github/workflows/</code> (or <code>Jenkinsfile</code>, <code>.gitlab-ci.yml</code>, <code>azure-pipelines.yml</code>, depending on the client) BEFORE the <code>.tf</code> files: it tells you who may apply, from where, with which key. Every platform has the same three pieces as this lab: a plan step producing a file, an approval gate, and an apply step using exactly that file; learn the platform syntax in <a href="/courses/jenkins-gitlab-ci">jenkins-gitlab-ci</a> and <a href="/courses/azure-devops">azure-devops</a> (two courses still being written, no content yet).</li>
+<li>Outsourcing projects often inherit a Terraform repository someone else wrote. Read <code>.github/workflows/</code> (or <code>Jenkinsfile</code>, <code>.gitlab-ci.yml</code>, <code>azure-pipelines.yml</code>, depending on the client) BEFORE the <code>.tf</code> files: it tells you who may apply, from where, with which key. Every platform has the same three pieces as this lab: a plan step producing a file, an approval gate, and an apply step using exactly that file; learn the platform syntax in <a href="/courses/jenkins-gitlab-ci">jenkins-gitlab-ci</a> and <a href="/courses/azure-devops">azure-devops</a>.</li>
 <li>Remote state with a lock, encryption and narrow read access (chapter 4); dev/staging/prod with separate state (chapter 5); no hand edits in the console because hand edits are drift (chapter 6); IaC scanning in the pipeline (chapter 10). Chapter 11 is where they all meet.</li>
 <li>The general rule: nobody applies from a laptop; every change has a PR with a plan and a reviewer; the write key opens only after the gate.</li>
 </ul>
@@ -7899,9 +7982,9 @@ jobs:
           SHA_PLAN: &#36;{{ needs.plan.outputs.sha256 }}
         run: echo "apply plan &#36;{SHA_PLAN:0:12} bởi &#36;{NGUOI_BAM}" &gt;&gt; "$GITHUB_STEP_SUMMARY"</code></pre>
 <p><strong>Why the <code>terraform show</code> step.</strong> The artifact is a binary plan file, and the person who clicks approve on the environment cannot read it. Without printing the plan to the summary they would see an Approve button with nothing to read, and "the approver reads the plan" would be just a slogan. This plan is made AFTER the merge, so it can differ from the plan on the PR (another PR merged first, or the infrastructure changed); the approver must read the plan in the summary of this very run, not rely on the old plan on the PR. One difference from the lab: the environment approval is tied to THIS run (the <code>apply</code> job of this run), not to the hash of the plan file as <code>pipeline.mjs</code> simulates; protection against the file being changed between the two jobs is the job of the hash check inside the <code>apply</code> job. The summary is also readable by anyone who can read the repository: the policy below applies to it just as to the artifact.</p>
-<p><strong>About <code>cancel-in-progress: false</code>.</strong> It only means a running apply is NOT cancelled (cancelling an apply halfway is something nobody wants). It does not create a FIFO queue: each <code>concurrency</code> group has at most one running run and one pending run; when a new run arrives, the older pending run is cancelled and the new one takes its place. That is still fine, because every run plans again from the latest <code>main</code>, so the replaced run loses no change; just do not expect every merge to produce its own apply run.</p>
+<p><strong>About <code>cancel-in-progress: false</code>.</strong> It only means a running apply is NOT cancelled (cancelling an apply halfway is something nobody wants). By default it does not create a FIFO queue (GitHub now has a separate <code>queue: max</code> option for that): each <code>concurrency</code> group has at most one running run and one pending run; when a new run arrives, the older pending run is cancelled and the new one takes its place. That is still fine, because every run plans again from the latest <code>main</code>, so the replaced run loses no change; just do not expect every merge to produce its own apply run.</p>
 <p><strong>About <code>upload-artifact</code>.</strong> The plan file holds resource and variable values in plain text, including values marked <code>sensitive</code>. An artifact can be read by everyone who can read the repository (in a public repository, everyone), so upload only in a private repository, keep <code>retention-days</code> short (the sample uses 1), and never post a whole plan as a PR comment.</p>
-<p>The lab uses <code>backend "local"</code>, so the workflows above only run completely once you switch to remote state with a lock (lesson 4.2): a read-only R2 key for the plan job at repository level and a read-write R2 key in the environment, following the table in lesson 11.2. That step belongs to the project milestone.</p>
+<p>The lab uses <code>backend "local"</code>, so the workflows above only run completely once you switch to remote state with a lock (lesson 4.2): a read-only R2 key for the plan job at repository level and a read-write R2 key in the environment, following the table in lesson 11.2. When you do that, change <code>-lock-timeout=2m</code> to <code>-lock=false</code> in the plan job of <code>apply.yml</code>, as lesson 11.2 does: a read-only key cannot write the lock, so the plan would fail. The apply job still takes the lock. That step belongs to the project milestone.</p>
 <h4>The "tests for the gate" step (Practice part)</h4>
 <p>This is the result of one run of the mutation script on the authoring machine: each time it copies <code>labflow/</code> to a temporary folder, edits exactly one spot of <code>pipeline.mjs</code>, and reruns the scenario suite.</p>
 <div class="out">Kịch bản gốc: số người cần = meta.risky ? 2 : 1
@@ -8162,7 +8245,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
 ├── pipeline.mjs
 ├── kiem-workflow.mjs
 └── kich-ban.mjs              (tuỳ chọn: chạy cả 17 bước một lần, ở phần lời giải)</code></pre>
-<p>Cần Terraform (lab được chạy bằng 1.5.7; bản khác chưa được thử ở đây nên output có thể khác vài dòng), Node 22 trở lên, và một lần <code>npm install js-yaml</code> trong thư mục <code>labflow/</code> cho bộ kiểm workflow. Trên Windows, <code>pipeline.mjs</code> tạo liên kết tượng trưng (symlink) nên cần quyền phù hợp; cách đơn giản là chạy trong WSL. Chưa cài Terraform thì làm theo <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>.</p>
+<p>Cần Terraform (lab được chạy bằng 1.5.7; bản khác chưa được thử ở đây nên output có thể khác vài dòng), Node 22 trở lên, và một lần <code>npm install js-yaml@4</code> trong thư mục <code>labflow/</code> cho bộ kiểm workflow. Trên Windows, <code>pipeline.mjs</code> tạo liên kết tượng trưng (symlink) nên cần quyền phù hợp; cách đơn giản là chạy trong WSL. Chưa cài Terraform thì làm theo <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>.</p>
 <p>Yêu cầu 4 và bước K13/K14 cần thêm <code>actionlint</code>. Cài bằng một trong hai cách: <code>brew install actionlint</code> (macOS, Linux có Homebrew), hoặc tải tệp nhị phân ở trang phát hành của dự án (link-card <em>actionlint</em> cuối bài) rồi đặt vào PATH. Kiểm: <code>actionlint -version</code>. Hãy gọi nó bằng đường dẫn tệp, ví dụ <code>actionlint .github/workflows/plan.yml .github/workflows/apply.yml</code>, đừng chạy trần: ngoài một kho Git nó không tự dò ra thư mục workflow.</p>
 <div class="callout warn"><p><strong>Thứ tự làm.</strong> Bước K14 của <code>kich-ban.mjs</code> đọc <code>labflow/.github/workflows/</code>, thư mục BẠN viết ở Yêu cầu 4. Nếu chưa viết, bộ kiểm in "Không thấy thư mục …" và thoát mã 2, nên K14 đỏ và bạn chỉ được 16/17. Vì vậy: làm Yêu cầu 4 (viết hai workflow, tham khảo phần lời giải khi cần) TRƯỚC khi chạy <code>kich-ban.mjs</code> lần cuối để lấy "17/17". Chạy sớm hơn để xem các bước K1–K13 thì vẫn được.</p></div>
 <p><strong><code>infra/main.tf</code></strong> — hạ tầng đồ chơi, chạy không cần mạng, không cần tài khoản cloud. <code>terraform_data</code> là tài nguyên dựng sẵn của Terraform, đóng vai: bản ghi DNS Cloudflare, VPS, bucket R2. Bucket có <code>prevent_destroy</code> (cấm xoá, đã học ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-3-4-lifecycle">bài 3.4</a>).</p>
@@ -8355,7 +8438,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
 <p><strong><code>kiem-workflow.mjs</code></strong> — bộ kiểm thiết kế workflow. Nó không thay <code>actionlint</code>: <code>actionlint</code> kiểm cú pháp và lỗi hay gặp của chính GitHub Actions; còn bộ này kiểm <em>chuyện nên thiết kế thế nào</em> cho workflow Terraform.</p>
 <pre><code class="language-javascript">// kiem-workflow.mjs — kiểm THIẾT KẾ của workflow Terraform (không phải cú pháp: cú pháp là việc của actionlint).
 // Dùng: node kiem-workflow.mjs &lt;thư-mục-chứa-.github/workflows&gt;
-// Cần: npm install js-yaml
+// Cần: npm install js-yaml@4
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
@@ -8477,7 +8560,10 @@ jobs:
 node ../pipeline.mjs checkout . work/main-1      # lấy bản mã
 node ../pipeline.mjs plan work/main-1 cuong      # plan chỉ-đọc, "cuong" là tác giả PR
 node ../pipeline.mjs approve work/main-1 mentor  # người duyệt khác tác giả
-node ../pipeline.mjs apply work/main-1           # chỉ chạy nếu qua đủ cửa</code></pre>
+node ../pipeline.mjs apply work/main-1           # chỉ chạy nếu qua đủ cửa
+# các PR sau: checkout ra work/TEN, sửa work/TEN/infra/, plan, approve, apply
+# apply xong phải "merge" về kho, không thì lần checkout sau lập plan đảo ngược thay đổi:
+# cp work/TEN/infra/*.tf* infra/</code></pre>
 <h4>Bước A (K1): dựng lần đầu</h4>
 <p>Hạ tầng đang trống nên plan "thêm 5". Cửa người duyệt cho qua vì mentor khác cuong. Hạ tầng đồ chơi có đúng năm tài nguyên: một VPS, một bucket, ba bản ghi DNS.</p>
 <div class="out">== K1. dựng lần đầu (main → hạ tầng trống)
@@ -8703,7 +8789,7 @@ Tổng vi phạm: 0
 <h3>Ở công ty làm thế nào</h3>
 <ul>
 <li><strong>Tuần đầu của intern DevOps:</strong> bạn thường được cấp quyền ĐỌC, không phải apply. Việc đầu tiên là đọc bản plan trong PR của người khác, đọc đúng từng dòng <code>-/+</code> và <code>-</code>, rồi hỏi mentor khi thấy thay thế hoặc xoá. Chính kỹ năng này lab bạn vừa luyện.</li>
-<li>Dự án outsourcing thường nhận lại repo Terraform người khác viết. Đọc <code>.github/workflows/</code> (hoặc <code>Jenkinsfile</code>, <code>.gitlab-ci.yml</code>, <code>azure-pipelines.yml</code>, tuỳ khách) TRƯỚC khi đọc <code>.tf</code>: nó cho bạn biết ai được apply, từ đâu, bằng khoá gì. Các nền tảng khác đều có ba mảnh giống lab này: bước plan sinh tệp, cổng duyệt, bước apply dùng đúng tệp; học cú pháp riêng ở <a href="/courses/jenkins-gitlab-ci">jenkins-gitlab-ci</a> và <a href="/courses/azure-devops">azure-devops</a> (hai khoá đang soạn, chưa có nội dung).</li>
+<li>Dự án outsourcing thường nhận lại repo Terraform người khác viết. Đọc <code>.github/workflows/</code> (hoặc <code>Jenkinsfile</code>, <code>.gitlab-ci.yml</code>, <code>azure-pipelines.yml</code>, tuỳ khách) TRƯỚC khi đọc <code>.tf</code>: nó cho bạn biết ai được apply, từ đâu, bằng khoá gì. Các nền tảng khác đều có ba mảnh giống lab này: bước plan sinh tệp, cổng duyệt, bước apply dùng đúng tệp; học cú pháp riêng ở <a href="/courses/jenkins-gitlab-ci">jenkins-gitlab-ci</a> và <a href="/courses/azure-devops">azure-devops</a>.</li>
 <li>State từ xa có khoá, mã hoá, quyền đọc hẹp (chương 4); môi trường dev/staging/prod tách state (chương 5); không sửa tay trên console vì sửa tay là drift (chương 6); quét IaC trong pipeline (chương 10). Chương 11 là chỗ tất cả gặp nhau.</li>
 <li>Quy tắc chung: không ai apply từ laptop; mọi thay đổi có PR kèm plan và người review; khoá ghi chỉ mở sau cổng.</li>
 </ul>
@@ -8866,9 +8952,9 @@ jobs:
           SHA_PLAN: &#36;{{ needs.plan.outputs.sha256 }}
         run: echo "apply plan &#36;{SHA_PLAN:0:12} bởi &#36;{NGUOI_BAM}" &gt;&gt; "$GITHUB_STEP_SUMMARY"</code></pre>
 <p><strong>Vì sao có bước <code>terraform show</code>.</strong> Artifact là tệp plan nhị phân, người bấm duyệt environment không đọc được nó. Không in plan ra summary thì họ chỉ thấy nút Approve mà không có gì để đọc, và câu "người duyệt đọc plan" thành khẩu hiệu. Plan này lập SAU merge nên có thể khác plan trên PR (PR khác đã merge trước, hoặc hạ tầng đã đổi); người duyệt phải đọc plan ở summary của chính lượt chạy này, không dựa vào plan cũ trên PR. Một điểm khác với lab: lượt duyệt environment gắn với RUN này (job <code>apply</code> của run này), không gắn với băm của tệp plan như <code>pipeline.mjs</code> mô phỏng; việc chống đổi tệp giữa hai job là của bước kiểm băm trong job <code>apply</code>. Summary cũng đọc được bởi người có quyền đọc kho: chính sách ở dưới áp dụng cho nó như cho artifact.</p>
-<p><strong>Về <code>cancel-in-progress: false</code>.</strong> Nó chỉ nghĩa là KHÔNG huỷ lượt apply đang chạy (huỷ giữa chừng một lần apply là điều không ai muốn). Nó không tạo hàng đợi FIFO: mỗi nhóm <code>concurrency</code> có tối đa một lượt đang chạy và một lượt chờ; khi có lượt mới vào, lượt chờ cũ bị huỷ và lượt mới thế chỗ. Vẫn ổn, vì mỗi lượt plan lại từ <code>main</code> mới nhất nên lượt bị thay không làm mất thay đổi nào; chỉ đừng mong mỗi merge sinh một lượt apply riêng.</p>
+<p><strong>Về <code>cancel-in-progress: false</code>.</strong> Nó chỉ nghĩa là KHÔNG huỷ lượt apply đang chạy (huỷ giữa chừng một lần apply là điều không ai muốn). Mặc định nó không tạo hàng đợi FIFO (GitHub nay có tuỳ chọn riêng <code>queue: max</code> cho việc đó): mỗi nhóm <code>concurrency</code> có tối đa một lượt đang chạy và một lượt chờ; khi có lượt mới vào, lượt chờ cũ bị huỷ và lượt mới thế chỗ. Vẫn ổn, vì mỗi lượt plan lại từ <code>main</code> mới nhất nên lượt bị thay không làm mất thay đổi nào; chỉ đừng mong mỗi merge sinh một lượt apply riêng.</p>
 <p><strong>Về <code>upload-artifact</code>.</strong> Tệp plan chứa giá trị tài nguyên và biến ở dạng văn bản rõ, kể cả giá trị đánh dấu <code>sensitive</code>. Artifact đọc được bởi mọi người có quyền đọc kho (kho public thì ai cũng đọc được), nên chỉ upload ở kho private, giữ <code>retention-days</code> ngắn (mẫu dùng 1) và không đăng nguyên plan lên bình luận PR.</p>
-<p>Lab dùng <code>backend "local"</code> nên workflow trên chỉ chạy trọn vẹn khi bạn đổi sang state từ xa có khoá (bài 4.2): khoá R2 chỉ-đọc cho job plan ở cấp kho và khoá R2 đọc-ghi ở environment, theo bảng ở bài 11.2. Bước này là việc của Mốc dự án.</p>
+<p>Lab dùng <code>backend "local"</code> nên workflow trên chỉ chạy trọn vẹn khi bạn đổi sang state từ xa có khoá (bài 4.2): khoá R2 chỉ-đọc cho job plan ở cấp kho và khoá R2 đọc-ghi ở environment, theo bảng ở bài 11.2. Khi đó đổi <code>-lock-timeout=2m</code> ở job plan của <code>apply.yml</code> thành <code>-lock=false</code> như bài 11.2: khoá chỉ-đọc không ghi được khoá state nên plan sẽ lỗi. Job apply vẫn giữ khoá. Bước này là việc của Mốc dự án.</p>
 <h4>Bước "test cho cổng" (phần Thực hành)</h4>
 <p>Đây là kết quả một lần chạy của script đột biến trên máy soạn: mỗi lần nó sao <code>labflow/</code> ra thư mục tạm, sửa đúng một chỗ của <code>pipeline.mjs</code>, rồi chạy lại bộ kịch bản.</p>
 <div class="out">Kịch bản gốc: số người cần = meta.risky ? 2 : 1
@@ -9171,9 +9257,9 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
           {
             "question": "The reviewer read the PR #12 plan at 9:00: \"Plan: 0 to add, 1 to change, 0 to destroy\". At 9:10 PR #13 was merged into main; it deletes the record \"old\", and its own apply is still waiting for approval, so the state has not changed. At 9:20 the apply job of PR #12 runs terraform apply -auto-approve with no plan file. What does it do?|||Người duyệt đọc plan của PR #12 lúc 9:00: \"Plan: 0 to add, 1 to change, 0 to destroy\". Lúc 9:10 PR #13 được merge vào main; nó xoá bản ghi \"old\", còn lượt apply của nó vẫn đang chờ duyệt nên state chưa đổi. Lúc 9:20 job apply của PR #12 chạy terraform apply -auto-approve, không có tệp plan. Nó làm gì?",
             "options": [
-              "It applies exactly the plan read at 9:00; -auto-approve only skips the confirmation question|||Nó áp đúng bản plan đọc lúc 9:00; -auto-approve chỉ bỏ câu hỏi xác nhận",
+              "It applies exactly the plan read at 9:00; -auto-approve only skips the confirmation question at the end|||Nó áp đúng bản plan đọc lúc 9:00; -auto-approve chỉ bỏ câu hỏi xác nhận ở cuối",
               "It stops with \"Saved plan is stale\", because main changed after the review|||Nó dừng với \"Saved plan is stale\", vì main đã đổi sau lúc duyệt",
-              "It makes a brand-new plan from the code on disk now, which also destroys \"old\"; nobody read that plan. The fix is plan -out in one job and apply <file> in the next|||Nó tự lập một plan MỚI từ mã đang nằm trên đĩa, plan này còn xoá cả \"old\" mà không ai đọc. Cách sửa: plan -out ở một job, apply <tệp> ở job sau",
+              "It makes a brand-new plan from the code on disk, which also destroys \"old\"; nobody read it|||Nó tự lập một plan mới từ mã đang nằm trên đĩa, xoá cả \"old\" mà không ai đọc",
               "It applies the 9:00 plan first and then, in a second pass, the deletion that PR #13 brought|||Nó áp bản plan 9:00 trước, rồi áp thêm phần xoá của PR #13 ở lượt thứ hai"
             ],
             "correctIndex": 2,
@@ -9183,7 +9269,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
           {
             "question": "A PR changes one DNS record. The plan job runs terraform plan -detailed-exitcode -out=tfplan in a step run by bash -e. The job turns red on that very line, no comment is posted, and the log shows no Terraform error message. The plan itself is fine. What happened, and what do you change?|||Một PR đổi một bản ghi DNS. Job plan chạy terraform plan -detailed-exitcode -out=tfplan trong một bước do bash -e chạy. Job đỏ ngay ở dòng đó, không có bình luận nào được đăng, và log không có thông báo lỗi nào của Terraform. Bản thân plan vẫn ổn. Chuyện gì đã xảy ra và bạn sửa gì?",
             "options": [
-              "Exit code 2 means \"valid plan with changes\", and bash -e stops at any non-zero code; capture the code (set +e, code=$?) and branch: 0 skip, 2 comment and open the approval, 1 fail|||Mã thoát 2 nghĩa là \"plan hợp lệ và có thay đổi\", còn bash -e dừng ở mọi mã khác 0; hãy bắt mã (set +e, code=$?) rồi rẽ nhánh: 0 bỏ qua, 2 bình luận và mở cổng duyệt, 1 làm đỏ",
+              "Code 2 means \"valid plan with changes\", but bash -e stops at any non-zero code; capture the code and branch on it|||Mã 2 nghĩa là \"plan hợp lệ, có thay đổi\", còn bash -e dừng ở mọi mã khác 0; hãy bắt mã rồi rẽ nhánh",
               "Exit code 2 means the configuration has an error; fix the .tf file and push again|||Mã thoát 2 nghĩa là cấu hình có lỗi; sửa tệp .tf rồi đẩy lại",
               "Exit code 2 means the state lock is busy; add -lock-timeout=10m and rerun the job|||Mã thoát 2 nghĩa là khoá state đang bận; thêm -lock-timeout=10m rồi chạy lại job",
               "Remove -detailed-exitcode: plan without the flag still tells the pipeline, by its exit code, whether there are changes|||Bỏ -detailed-exitcode: plan không có cờ vẫn cho pipeline biết, qua mã thoát, là có thay đổi hay không"
@@ -9195,10 +9281,10 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
           {
             "question": "The role labflow-apply (write access) has a trust policy with StringLike on sub = repo:acme/labflow:*. A teammate with write access opens a PR from a branch of the same repository; their workflow, triggered by pull_request, asks for permissions id-token: write and tries to assume labflow-apply. The job declares no environment. What happens?|||Role labflow-apply (quyền ghi) có chính sách tin cậy dùng StringLike trên sub = repo:acme/labflow:*. Một đồng đội có quyền ghi mở PR từ một nhánh của cùng kho; workflow của họ, chạy theo pull_request, xin permissions id-token: write và thử nhận labflow-apply. Job không khai environment. Chuyện gì xảy ra?",
             "options": [
-              "Denied: GitHub gives OIDC tokens only to jobs that run on main|||Bị từ chối: GitHub chỉ cấp token OIDC cho job chạy trên main",
-              "Allowed: the sub of that job is repo:acme/labflow:pull_request and the * matches it; use StringEquals on repo:acme/labflow:environment:production, and give that environment a main-only branch rule and reviewers|||Được nhận: sub của job đó là repo:acme/labflow:pull_request và dấu * khớp nó; hãy dùng StringEquals trên repo:acme/labflow:environment:production, và đặt cho environment ấy luật chỉ nhánh main cùng người duyệt",
+              "Denied: GitHub gives OIDC tokens only to jobs that run on main after the pull request is merged|||Bị từ chối: GitHub chỉ cấp token OIDC cho job chạy trên main sau khi pull request đã merge",
+              "Allowed: the sub is repo:acme/labflow:pull_request and the * matches it; pin the policy to the environment sub|||Được nhận: sub là repo:acme/labflow:pull_request, dấu * khớp nó; hãy siết về sub của environment",
               "Denied: a job without an environment cannot request an OIDC token at all|||Bị từ chối: job không có environment thì không xin được token OIDC",
-              "Allowed only if the PR comes from a fork; a branch of the same repository is always denied|||Chỉ được nhận nếu PR đến từ bản fork; nhánh của cùng kho thì luôn bị từ chối"
+              "Allowed only if the PR comes from a fork; a branch of the same repository is always denied by the trust policy|||Chỉ được nhận nếu PR đến từ bản fork; nhánh của cùng kho thì luôn bị chính sách tin cậy từ chối"
             ],
             "correctIndex": 1,
             "points": 1,
@@ -9207,10 +9293,10 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
           {
             "question": "You commit deploy.env with a Cloudflare token in it and push. Ten minutes later you notice, delete the line and commit \"remove token\". At HEAD the file is clean. What do you do next?|||Bạn commit deploy.env có chứa một token Cloudflare rồi push. Mười phút sau bạn phát hiện, xoá dòng đó và commit \"xoá token\". Ở HEAD tệp đã sạch. Bước tiếp theo của bạn là gì?",
             "options": [
-              "Nothing: HEAD is clean, and a scan of the current files finds no secret|||Không cần làm gì: HEAD đã sạch, và quét các tệp hiện tại không thấy bí mật nào",
+              "Nothing: HEAD is clean, a scan of the current files finds no secret, and the commit was only up for ten minutes|||Không cần làm gì: HEAD đã sạch, quét các tệp hiện tại không thấy bí mật, và commit chỉ tồn tại mười phút",
               "Force-push a rewritten history; once the history is clean the same token is safe to keep using|||Force-push một lịch sử đã viết lại; lịch sử sạch rồi thì chính token đó dùng tiếp vẫn an toàn",
               "Move the same token into a repository-level secret and keep using it from there|||Chuyển đúng token đó vào secret cấp kho rồi dùng tiếp từ đó",
-              "Revoke the token at the provider now (then issue a narrow one with an expiry date, kept as an environment secret), and clean the history afterwards; the first commit still holds the old token|||Thu hồi token ở nhà cung cấp ngay (rồi cấp token hẹp có hạn dùng, cất làm secret của environment), dọn lịch sử sau; commit đầu vẫn chứa token cũ"
+              "Revoke the token at the provider now and issue a narrow one; clean the history afterwards|||Thu hồi token ở nhà cung cấp ngay rồi cấp token hẹp hơn; dọn lịch sử sau"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -9219,8 +9305,8 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
           {
             "question": "You comment \"atlantis plan\" on PR #52 for infra/prod. Atlantis answers that the directory is locked by PR #41. Nobody is running anything right now; PR #41 is a colleague's experiment that has been open for two weeks. What is this lock, and what do you do?|||Bạn bình luận \"atlantis plan\" trên PR #52 cho infra/prod. Atlantis trả lời rằng thư mục đang bị khoá bởi PR #41. Lúc này không ai chạy gì; PR #41 là một thử nghiệm của đồng nghiệp đã mở hai tuần. Đây là khoá gì, và bạn làm gì?",
             "options": [
-              "Atlantis's own lock on (infra/prod, default), held until PR #41 is merged or closed or someone comments atlantis unlock; ask the owner to close or unlock it, and leave the state alone|||Khoá riêng của Atlantis trên (infra/prod, default), giữ đến khi PR #41 được merge hoặc đóng hoặc có người bình luận atlantis unlock; nhờ chủ PR đóng hoặc mở khoá, và đừng đụng tới state",
-              "A state lock left by a crashed run; find the lock ID and run terraform force-unlock|||Khoá state còn sót lại sau một lượt chạy chết; tìm mã khoá rồi chạy terraform force-unlock",
+              "Atlantis's own lock on infra/prod, held by PR #41; ask its owner to close or unlock it|||Khoá riêng của Atlantis trên infra/prod, do PR #41 giữ; nhờ chủ PR đóng hoặc mở khoá",
+              "A state lock left by a crashed run; find the lock ID and run terraform force-unlock|||Khoá state còn sót lại sau một lượt chạy bị chết; tìm mã khoá rồi chạy terraform force-unlock",
               "The state backend lock; wait for it to free itself, or raise -lock-timeout in the Atlantis workflow|||Khoá của backend state; chờ nó tự nhả, hoặc tăng -lock-timeout trong workflow của Atlantis",
               "A lock on the whole repository; every PR must wait until PR #41 is merged|||Khoá trên cả kho; mọi PR phải chờ tới khi PR #41 được merge"
             ],
@@ -9232,7 +9318,7 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             "question": "The Argo CD Application labflow-prod has syncPolicy: automated: {} (neither prune nor selfHeal written). Git says replicas: 2. At 14:00 someone runs kubectl scale deployment labflow-api --replicas=10 on the cluster. At 14:10, what do you see?|||Application labflow-prod của Argo CD có syncPolicy: automated: {} (không viết prune lẫn selfHeal). Git ghi replicas: 2. Lúc 14:00 có người chạy kubectl scale deployment labflow-api --replicas=10 trên cụm. Lúc 14:10 bạn thấy gì?",
             "options": [
               "Synced: Argo CD only compares Git with Git, so a change made in the cluster is invisible to it|||Synced: Argo CD chỉ so Git với Git nên thay đổi làm trong cụm nằm ngoài tầm nhìn của nó",
-              "OutOfSync (Git 2, cluster 10) and the cluster stays at 10; it goes back only if selfHeal: true is set or a new commit is synced|||OutOfSync (Git 2, cụm 10) và cụm vẫn ở 10; nó chỉ về lại nếu đặt selfHeal: true hoặc có commit mới được đồng bộ",
+              "OutOfSync (Git 2, cluster 10), and the cluster stays at 10 because selfHeal is off by default|||OutOfSync (Git 2, cụm 10), và cụm vẫn ở 10 vì selfHeal mặc định tắt",
               "Synced again within seconds, because automated always includes selfHeal|||Synced lại trong vài giây, vì automated luôn kèm selfHeal",
               "Degraded: more replicas than Git says counts as an unhealthy application|||Degraded: nhiều bản sao hơn Git ghi bị coi là ứng dụng không khoẻ"
             ],
@@ -9244,9 +9330,9 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             "question": "A teammate wants to commit secret.yaml to the config repository, with data: DB_PASSWORD: bGFiZmxvdy1kZW1vLWtob25nLXBoYWktbWF0LWtoYXUtdGhhdA==, for the GitOps agent to apply. \"It is encoded, so it is safe.\" What is the right assessment?|||Một đồng đội muốn commit secret.yaml vào kho cấu hình, với data: DB_PASSWORD: bGFiZmxvdy1kZW1vLWtob25nLXBoYWktbWF0LWtoYXUtdGhhdA==, để agent GitOps áp dụng. \"Nó đã được mã hoá nên an toàn.\" Đánh giá đúng là gì?",
             "options": [
               "Safe: base64 is a kind of encryption, and only the agent in the cluster holds the key|||An toàn: base64 là một kiểu mã hoá, và chỉ agent trong cụm giữ khoá",
-              "Safe once the repository is private: base64 plus a private repository equals an encrypted secret|||An toàn khi kho ở chế độ riêng tư: base64 cộng kho riêng tư bằng một bí mật đã mã hoá",
+              "Safe once the repository is private: base64 plus a private repository equals an encrypted secret|||An toàn khi kho ở chế độ riêng tư: base64 cộng với kho riêng tư bằng một bí mật đã mã hoá",
               "Safe, because the pull model of GitOps means the secret never leaves the cluster|||An toàn, vì mô hình kéo của GitOps nghĩa là bí mật không bao giờ rời cụm",
-              "Not safe: base64 is only an encoding that anyone decodes with one command; seal it (Sealed Secrets), encrypt the values (SOPS), or keep it out of Git|||Không an toàn: base64 chỉ là một cách mã hoá chữ mà ai cũng giải bằng một lệnh; hãy niêm phong (Sealed Secrets), mã hoá giá trị (SOPS) hoặc để ngoài Git"
+              "Not safe: anyone decodes base64 with one command; seal it, encrypt it with SOPS, or keep it out of Git|||Không an toàn: ai cũng giải được base64 bằng một lệnh; hãy niêm phong hoặc để ngoài Git"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -9256,8 +9342,8 @@ console.log('   nhật ký apply (' + readFileSync('nhat-ky.jsonl', 'utf8').trim
             "question": "One Terraform configuration creates the cluster and, in the same files, declares provider \"helm\" whose host comes from the cluster resource, plus a helm_release for an ingress add-on. The first apply on your laptop worked. Later the cluster is replaced and a plan in CI fails because the helm provider has no cluster address. What is the best fix?|||Một cấu hình Terraform tạo cụm và, trong cùng các tệp, khai provider \"helm\" có host lấy từ resource cụm, kèm một helm_release cho add-on ingress. Lần apply đầu trên laptop chạy được. Về sau cụm bị thay và plan ở CI lỗi vì provider helm không có địa chỉ cụm. Cách sửa tốt nhất là gì?",
             "options": [
               "Nothing to fix: it worked once, so the CI failure is a network problem on the runner|||Không có gì để sửa: nó đã chạy được một lần nên lỗi ở CI là sự cố mạng của runner",
-              "Add depends_on = [the cluster resource] to the helm_release so the chart waits for the cluster|||Thêm depends_on = [resource cụm] vào helm_release để chart chờ cụm",
-              "Split it into two configurations with two states: the first creates the cluster and outputs its address, the second reads that output and installs the add-on, and it runs after the first|||Tách thành hai cấu hình với hai state: cấu hình thứ nhất tạo cụm và xuất địa chỉ, cấu hình thứ hai đọc đầu ra đó rồi cài add-on, và chạy sau cấu hình thứ nhất",
+              "Add depends_on = [the cluster resource] to the helm_release so that the chart always waits for the cluster|||Thêm depends_on = [resource cụm] vào helm_release để chart luôn chờ cụm dựng xong",
+              "Split it into two states: one creates the cluster, the other reads its address and installs the add-on|||Tách thành hai state: một cái tạo cụm, cái kia đọc địa chỉ cụm rồi cài add-on",
               "Pin the helm provider to an older version, since the newest one needs the address earlier|||Ghim provider helm ở phiên bản cũ hơn, vì bản mới nhất cần địa chỉ sớm hơn"
             ],
             "correctIndex": 2,

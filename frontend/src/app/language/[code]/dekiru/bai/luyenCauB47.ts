@@ -17,7 +17,7 @@ const lienThi = (n: number) => [
   { id: `b${n}-kiem-tra-noi`, label: `🎤 Kiểm tra NÓI Bài ${n} — đúng form thi`, vi: '2 đoạn Reading có chữ Hán của lớp + 6 câu Q&A, máy chấm' },
   { id: `b${n}-kiem-tra-viet`, label: `📝 Kiểm tra VIẾT Bài ${n} — 40 câu`, vi: 'từ vựng · chữ Hán · ngữ pháp · đọc hiểu, thang 10' },
   { id: `lt-b${n}-de-tong-hop`, label: `📝 Luyện thêm: đề tổng hợp Bài ${n}` },
-  { id: 'cuoi-ky-noi', label: '🗣️ Ôn thi nói JPD123', vi: 'Speaking Demo của cô, mẫu trả lời, tả tranh' },
+  { id: 'cuoi-ky-noi', label: '🗣️ Ôn thi nói JPD123', vi: 'Speaking Demo của môn, mẫu trả lời, tả tranh' },
 ];
 const GHI_123 = [
   'Thi nói cuối kỳ JPD123 (30%): **Part 1** đọc to ~6 dòng có **chữ Hán của lớp gạch chân** (không furigana) · **Part 2** hỏi–đáp 3 câu, câu ① thường là **tả tranh**. Mỗi câu trong bộ trên đọc to được như một dòng Part 1 — bật "Nói theo" để máy chấm.',
@@ -182,7 +182,7 @@ const B4: DefBai = {
     ],
   },
   lien: lienThi(4),
-  thiGhi: ['Ngân hàng câu hỏi Bài 4 của cô: 〜は ベトナムの どこですか · 〜から〜まで 〜で どのくらいですか · 〜は ゆうめい／しずか／あたらしいですか · 〜は どんな まちですか · 〜に なにが ありますか · 〜は 〜月、どうですか — có đủ trong P29, P30–31, P32–33 và nhóm "Thi nói".', ...GHI_123],
+  thiGhi: ['Ngân hàng câu hỏi Bài 4 của môn: 〜は ベトナムの どこですか · 〜から〜まで 〜で どのくらいですか · 〜は ゆうめい／しずか／あたらしいですか · 〜は どんな まちですか · 〜に なにが ありますか · 〜は 〜月、どうですか — có đủ trong P29, P30–31, P32–33 và nhóm "Thi nói".', ...GHI_123],
 };
 
 /* ══════════════════════════════ BÀI 5 — 休みの日 ══════════════════════════════ */
@@ -338,7 +338,7 @@ const B5: DefBai = {
     ],
   },
   lien: lienThi(5),
-  thiGhi: ['Ngân hàng câu hỏi Bài 5 của cô: きのうの ばん 何を しましたか · きょう なんじに おきましたか · きのう だれと 〜へ いきましたか · しゅうまつ どこかへ いきますか · なつ休みの りょこうは どうでしたか · どうして 日本語を べんきょうしますか · 今 何が ほしいですか · 〜が すきですか · しゅうまつ なにを したいですか — luyện ở P37–P46.', ...GHI_123],
+  thiGhi: ['Ngân hàng câu hỏi Bài 5 của môn: きのうの ばん 何を しましたか · きょう なんじに おきましたか · きのう だれと 〜へ いきましたか · しゅうまつ どこかへ いきますか · なつ休みの りょこうは どうでしたか · どうして 日本語を べんきょうしますか · 今 何が ほしいですか · 〜が すきですか · しゅうまつ なにを したいですか — luyện ở P37–P46.', ...GHI_123],
 };
 
 /* ══════════════════════════════ BÀI 6 — 一緒に！ ══════════════════════════════ */
@@ -482,7 +482,7 @@ const B6: DefBai = {
     ],
   },
   lien: lienThi(6),
-  thiGhi: ['Ngân hàng câu hỏi Bài 6 của cô: いっしょに 〜に 行きませんか · 〜に 〜が ありますか · 〜の チケットが 〜まい ありますか · 午後 ようじが ありますか · 〜で なにが いちばん すきですか · 〜と 〜と どちらが 〜ですか · もう 〜ましたか — luyện ở P48–P57.', ...GHI_123],
+  thiGhi: ['Ngân hàng câu hỏi Bài 6 của môn: いっしょに 〜に 行きませんか · 〜に 〜が ありますか · 〜の チケットが 〜まい ありますか · 午後 ようじが ありますか · 〜で なにが いちばん すきですか · 〜と 〜と どちらが 〜ですか · もう 〜ましたか — luyện ở P48–P57.', ...GHI_123],
 };
 
 /* ══════════════════════════════ BÀI 7 — 友達の家で ══════════════════════════════ */
@@ -629,15 +629,15 @@ const B7: DefBai = {
     ],
   },
   lien: [
-    { id: 'b7-thi-thu-123-form', label: '🎤 Thi nói cuối kỳ JPD123 — form đề, cách chấm', vi: 'đúng "Speaking Demo" của cô' },
+    { id: 'b7-thi-thu-123-form', label: '🎤 Thi nói cuối kỳ JPD123 — form đề, cách chấm', vi: 'đúng "Speaking Demo" của môn' },
     { id: 'b7-thi-thu-123-reading', label: '📖 Part 1 Reading — 20 đoạn chữ Hán của lớp', vi: 'máy chấm phát âm' },
-    { id: 'b7-thi-thu-123-qa', label: '💬 Part 2 Q&A — 67 câu Bài 4.1 → 7', vi: 'ngân hàng câu hỏi của cô + trả lời mẫu' },
+    { id: 'b7-thi-thu-123-qa', label: '💬 Part 2 Q&A — 67 câu Bài 4.1 → 7', vi: 'ngân hàng câu hỏi của môn + trả lời mẫu' },
     { id: 'b7-kiem-tra-noi', label: '🎤 Kiểm tra NÓI Bài 7' },
     { id: 'b7-kiem-tra-viet', label: '📝 Kiểm tra VIẾT Bài 7' },
     { id: 'cuoi-ky-de-luyen', label: '📝 Đề luyện cuối kỳ JPD123' },
     { id: 'cuoi-ky-noi', label: '🗣️ Ôn thi nói JPD123 — tả tranh T1–T5' },
   ],
-  thiGhi: ['Câu hỏi có tranh Bài 7 của cô: たなかビルは どこに ありますか · こうばんは どこに ありますか · こうえんは デパートの となりに ありますか · ゆうびんきょくは スーパーの 後ろに ありますか · 〜さんは 今 なにを していますか — luyện ở P61, P64 và nhóm "Tả tranh".', ...GHI_123],
+  thiGhi: ['Câu hỏi có tranh Bài 7 của môn: たなかビルは どこに ありますか · こうばんは どこに ありますか · こうえんは デパートの となりに ありますか · ゆうびんきょくは スーパーの 後ろに ありますか · 〜さんは 今 なにを していますか — luyện ở P61, P64 và nhóm "Tả tranh".', ...GHI_123],
 };
 
 export const LUYEN_CAU: Record<number, Lesson[]> = {

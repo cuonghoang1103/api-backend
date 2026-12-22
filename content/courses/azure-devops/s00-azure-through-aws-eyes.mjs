@@ -339,7 +339,7 @@ stages:
 <li>Leave <strong>Grant access permission to all pipelines</strong> off on <code>sc-labflow</code>; authorize this one pipeline only (the first run may ask you to press <strong>Permit</strong>).</li>
 </ol>
 <p>Do not skip step 1: an environment that Azure Pipelines creates by itself during the first run comes without the approval you want, so the swap to production would go ahead with nobody approving. <strong>Done when:</strong> a run from <code>main</code> turns <code>Build</code> and <code>DeployStaging</code> green, then <em>stops and waits for approval</em> before <code>SwapProduction</code>; after you approve, all three stages are green.</p></div>
-<p>Without Azure you can still check that the YAML parses and try the "which stage runs" logic. The simulation uses the <code>js-yaml</code> library (<code>npm install js-yaml</code>):</p>
+<p>Without Azure you can still check that the YAML parses and try the "which stage runs" logic. The simulation uses the <code>js-yaml</code> library (<code>npm install js-yaml@4</code>):</p>
 <pre><code class="language-javascript">import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 const doc = yaml.load(readFileSync(new URL('./azure-pipelines.yml', import.meta.url), 'utf8'));
@@ -1088,7 +1088,7 @@ stages:
 <li>Không bật <strong>Grant access permission to all pipelines</strong> cho <code>sc-labflow</code>; chỉ cấp cho đúng pipeline này (lượt đầu có thể hỏi bạn bấm <strong>Permit</strong>).</li>
 </ol>
 <p>Đừng bỏ bước 1: environment do Azure Pipelines tự tạo ở lượt chạy đầu không có sẵn bước duyệt bạn cần, nên production sẽ được swap mà không ai duyệt. <strong>Đạt khi:</strong> chạy từ <code>main</code> thì <code>Build</code> và <code>DeployStaging</code> xanh, rồi lượt chạy <em>dừng lại chờ duyệt</em> trước <code>SwapProduction</code>; bạn duyệt xong thì cả ba stage xanh.</p></div>
-<p>Chưa cần Azure, bạn vẫn kiểm được YAML đọc đúng và thử logic "stage nào chạy". Mô phỏng sau dùng thư viện <code>js-yaml</code> (<code>npm install js-yaml</code>):</p>
+<p>Chưa cần Azure, bạn vẫn kiểm được YAML đọc đúng và thử logic "stage nào chạy". Mô phỏng sau dùng thư viện <code>js-yaml</code> (<code>npm install js-yaml@4</code>):</p>
 <pre><code class="language-javascript">import { readFileSync } from 'node:fs';
 import yaml from 'js-yaml';
 const doc = yaml.load(readFileSync(new URL('./azure-pipelines.yml', import.meta.url), 'utf8'));
@@ -5133,8 +5133,8 @@ KEEP   NetworkWatcherRG     quyền: Reader
           {
             "question": "You are in the right tenant and subscription. \"az role assignment list --assignee <you>\" returns [], yet your lead says you were added to the project group yesterday. What do you do first?|||Bạn đã đứng đúng tenant (không gian danh tính) và subscription. Lệnh \"az role assignment list --assignee <bạn>\" trả về [], nhưng trưởng nhóm nói hôm qua đã thêm bạn vào group (nhóm) của dự án. Việc đầu tiên là gì?",
             "options": [
-              "Rerun with --all --include-groups, then check for a PIM role not yet activated|||Chạy lại với --all --include-groups, rồi xem có role PIM chưa kích hoạt không",
-              "Ask for Owner on the subscription so that missing access cannot block you again|||Xin Owner cả subscription để không còn bị kẹt vì thiếu quyền lần nữa",
+              "Rerun with --all --include-groups, then check for a PIM role not yet activated|||Chạy lại với --all --include-groups, rồi xem có role PIM chưa kích hoạt",
+              "Ask for Owner on the subscription so that missing access cannot block you again|||Xin luôn Owner cả subscription để không còn bị kẹt vì thiếu quyền lần nữa",
               "Report that the group was never given a role, since the list came back empty|||Báo rằng group chưa được cấp role nào, vì danh sách trả về rỗng",
               "Add yourself to the Azure DevOps project, which also grants the Azure roles|||Tự thêm mình vào project Azure DevOps để nhận luôn quyền Azure"
             ],
@@ -5160,7 +5160,7 @@ KEEP   NetworkWatcherRG     quyền: Reader
               "The command fails, because a budget can only be created inside a resource group|||Lệnh sẽ lỗi, vì budget chỉ tạo được bên trong một resource group",
               "The budget blocks new resources once 5 is reached, which can break the next lab|||Chạm mức 5 thì budget chặn tạo tài nguyên, làm hỏng buổi lab sau",
               "The amount 5 is always in US dollars, so the alert will fire far too late|||Số 5 luôn tính bằng đô la Mỹ, nên cảnh báo sẽ kêu quá muộn",
-              "No recipient or threshold is declared, so the budget has a number but no alarm|||Không khai người nhận hay ngưỡng, nên budget có con số mà không có chuông"
+              "No recipient or threshold is declared, so the budget has a number but no alarm|||Không khai người nhận hay ngưỡng, nên budget không có chuông"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -5194,7 +5194,7 @@ KEEP   NetworkWatcherRG     quyền: Reader
             "question": "evidence/roles.raw.json (tenant and subscription IDs of a client) was already committed and pushed. A teammate then adds *.raw.json to .gitignore and commits. What is the real state?|||evidence/roles.raw.json (chứa tenant ID và subscription ID của khách) đã được commit và push. Sau đó một bạn thêm *.raw.json vào .gitignore rồi commit. Tình trạng thật là gì?",
             "options": [
               "Fixed: Git now ignores the file and removes it from the remote repository|||Đã xong: Git bỏ qua tệp và tự gỡ nó khỏi kho trên server",
-              "Still tracked: git rm --cached stops that, yet older commits keep the content|||Tệp vẫn được theo dõi: git rm --cached mới thôi, nhưng commit cũ vẫn còn nội dung",
+              "Still tracked: git rm --cached stops that, yet older commits keep the content|||Tệp vẫn được theo dõi; cần git rm --cached, và commit cũ vẫn còn nội dung",
               "Fixed for the history too: .gitignore also hides the file in earlier commits|||Đã sạch cả lịch sử: .gitignore giấu tệp trong các commit trước đó nữa",
               "Harmless: IDs are not passwords, so nothing needs to be reported to anyone|||Vô hại: ID không phải mật khẩu nên không cần báo cho ai cả"
             ],

@@ -391,6 +391,7 @@
 .option:hover:not(:disabled) { border-color: var(--lh-accent); }
 .optGood { border-color: var(--lh-good); background: var(--lh-good-soft); }
 .optBad { border-color: var(--lh-bad); background: var(--lh-bad-soft); }
+.mocTrang { display: block; height: 0; scroll-margin-top: calc(var(--app-nav-h, 64px) + 130px); }
 .quizFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 14px; }
 .score { font-size: 14px; font-weight: 600; color: var(--lh-ink-2); }
 

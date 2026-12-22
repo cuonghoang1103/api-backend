@@ -161,11 +161,14 @@
   .hai { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 760px) {
-  .xa { justify-content: center; }
+  /* một hàng vuốt ngang như trang bài, mép phải mờ dần cho biết còn nút */
+  .xa { flex-wrap: nowrap; justify-content: flex-start; padding-right: 32px; overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 34px), transparent); }
+  .xa::-webkit-scrollbar { display: none; }
   .xa > div { display: contents; }
   .the { padding-inline: 13px; font-size: 15.5px; }
   .xa .the { padding-inline: 10px; font-size: 14.5px; }
-  .xa, .xa > div { gap: 8px 7px; }
+  .xa { gap: 7px; }
+  .xa .the { flex: none; }
   .phong { aspect-ratio: 880 / 2463; }
   .may { transform-origin: var(--gd, 50% 50%); }
   .may[data-gan] { transform: scale(2.3); }
@@ -180,6 +183,7 @@
   .loi .giay { margin: 1.4cqw 0 0; padding: 0.5em 1em 0.65em; font-size: 15.5px; }
   .loi > button { position: absolute; left: 0; bottom: 0; width: 100%; pointer-events: auto; }
   .mo { justify-content: flex-start; padding-top: 16px; }
+  .moLoi { max-width: calc(100% - 150px); margin-inline: auto; } /* chừa góc phải cho nút robot */
   .khe { width: min(94cqw, 430px); }
   .cacO li { left: var(--xd); top: var(--yd); width: 34.01%; height: 17.9%; }
   .bien { top: 84.5%; font-size: 20px; }

@@ -70,10 +70,20 @@ test('Không có meta ⇒ vẫn dựng đủ, lùi về mô tả + bài liền t
   assert.deepEqual(r.chang.flatMap((c) => c.nut.map((n) => n.thuTu)), [0, 1, 2, 3, 4]);
 });
 
-test('Chương toàn lý thuyết ≥3 bài ⇒ chia đôi hai bên cho cân', () => {
+test('KH-14: chương không có lab ⇒ cột thực hành để TRỐNG, không đẩy bài giảng sang', () => {
   const r = dungRoadmap([{ id: 1, title: 'Mục 0 — Giới thiệu', lessons: [1, 2, 3, 4, 5].map((i) => ({ id: i, slug: `x-${i}`, title: `0.${i} — Bài ${i}`, sortOrder: i })) }], null);
-  assert.deepEqual(r.chang[0].nut.map((n) => n.ben), ['trai', 'trai', 'trai', 'phai', 'phai']);
+  assert.deepEqual(r.chang[0].nut.map((n) => n.ben), ['trai', 'trai', 'trai', 'trai', 'trai']);
   assert.equal(r.chang[0].nhan, 'Mục 0');
+});
+
+test('KH-01: chương chỉ "đang học" khi chứa bài đang mở; học 0% ⇒ không chương nào "đang"', () => {
+  const ba: ChuongVao[] = [1, 2, 3].map((c) => ({ id: c, title: `Chương ${c} — C${c}`, sortOrder: c, lessons: [1, 2].map((i) => ({ id: c * 10 + i, slug: `c-${c}-${i}`, title: `${c}.${i} — B`, sortOrder: i })) }));
+  const tt = (o: Parameters<typeof dungRoadmap>[2]) => dungRoadmap(ba, null, o).chang.map((c) => c.trangThai);
+  assert.deepEqual(tt({}), ['chua', 'chua', 'chua']);
+  assert.deepEqual(tt({ hienTai: 21 }), ['chua', 'dang', 'chua'], 'mở bài 2.1, chưa học gì');
+  assert.deepEqual(tt({ hienTai: 31, xong: (id) => id === 11 || id === 21 || id === 22 }), ['chua', 'xong', 'dang'], 'chương học dở nhưng không mở ⇒ không tím');
+  // Mở lại một bài ĐÃ xong: bài vẫn xanh nhưng chương chứa nó vẫn là chỗ đang đứng.
+  assert.deepEqual(tt({ hienTai: 11, xong: (id) => id === 11 }), ['dang', 'chua', 'chua']);
 });
 
 test('Khoá thật PostgreSQL + tệp meta thật: mọi bài có 4 ý, link "cần biết trước" luôn trỏ bài ĐỨNG TRƯỚC', async () => {

@@ -291,13 +291,13 @@ const HOI_THOAI: Lesson = {
 const TU_VUNG: Lesson = {
   id: 'b1-tu-vung',
   kind: 'vocab',
-  title: 'Từ vựng Bài 1 (52 từ theo danh sách của cô)',
+  title: 'Từ vựng Bài 1 (52 từ theo danh sách của môn)',
   goal: 'Đọc, nghe hiểu và dùng được đủ 52 mục từ của Bài 1, cộng bảng tháng, ngày, tuổi.',
   minutes: 40,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **52 mục** trong danh sách từ mới của cô (đúng thứ tự số 1–52, chia theo 3 chủ đề nhỏ). Mỗi từ: bấm 🔊 nghe → đọc to → đọc câu ví dụ. Cột chữ nhỏ cạnh từ là **romaji** (cách đọc bằng chữ Latin).',
+      text: 'Đủ **52 mục** trong danh sách từ mới của môn (đúng thứ tự số 1–52, chia theo 3 chủ đề nhỏ). Mỗi từ: bấm 🔊 nghe → đọc to → đọc câu ví dụ. Cột chữ nhỏ cạnh từ là **romaji** (cách đọc bằng chữ Latin).',
     },
     {
       t: 'note',
@@ -446,7 +446,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: 'Thêm để nói về mình (ngoài danh sách của cô)' },
+    { t: 'h', text: 'Thêm để nói về mình (ngoài danh sách của môn)' },
     { t: 'p', text: 'Không có trong danh sách từ mới, nhưng bạn **cần** để tự giới thiệu và để hiểu hội thoại / đề thi.' },
     {
       t: 'vocab',
@@ -1559,7 +1559,7 @@ const NOI: Lesson = {
     },
 
     { t: 'h', text: 'Câu hỏi không tranh (10 điểm) — ngân hàng Bài 1' },
-    { t: 'p', text: 'Đây là đủ các câu hỏi về bản thân mà đề mẫu Lesson 1 và bộ "Luyện nói" của cô đưa ra. Câu trả lời mẫu dùng hồ sơ: Cường, người Việt, sinh viên FPT, 20 tuổi, sinh 4/8, thích âm nhạc và đọc sách.' },
+    { t: 'p', text: 'Đây là đủ các câu hỏi về bản thân mà đề mẫu Lesson 1 và bộ "Luyện nói" của môn đưa ra. Câu trả lời mẫu dùng hồ sơ: Cường, người Việt, sinh viên FPT, 20 tuổi, sinh 4/8, thích âm nhạc và đọc sách.' },
     {
       t: 'dialogue',
       title: 'Hỏi–đáp 1: tên, nước, nghề',
@@ -1689,7 +1689,7 @@ const NOI: Lesson = {
     { t: 'h', text: 'Đọc to (Reading 40 điểm) — đoạn tự giới thiệu' },
     {
       t: 'p',
-      text: 'Đề đọc ~100–110 ký tự: **4 từ chữ Hán gạch chân** (12 điểm, không furigana), **4 từ katakana** (12 điểm), **70–80 chữ hiragana** (16 điểm, sai một chữ trừ 0,2). Bạn có **30 giây** chuẩn bị: dùng nó để khoanh các con số và chữ Hán, đọc thầm chúng trước. Các đoạn dưới lấy từ bộ "Luyện nói" của cô và ngân hàng đề — bấm nghe, đọc theo, rồi tắt furigana và đọc lại.',
+      text: 'Đề đọc ~100–110 ký tự: **4 từ chữ Hán gạch chân** (12 điểm, không furigana), **4 từ katakana** (12 điểm), **70–80 chữ hiragana** (16 điểm, sai một chữ trừ 0,2). Bạn có **30 giây** chuẩn bị: dùng nó để khoanh các con số và chữ Hán, đọc thầm chúng trước. Các đoạn dưới lấy từ bộ "Luyện nói" của môn và ngân hàng đề — bấm nghe, đọc theo, rồi tắt furigana và đọc lại.',
     },
     {
       t: 'examples',

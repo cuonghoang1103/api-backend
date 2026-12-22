@@ -170,6 +170,7 @@ PASS - fixtures/compose-good.yml
 <ul>
 <li><strong>Port ranges:</strong> <code>5430-5440:5432</code> or <code>5430-5440:5430-5440</code> — the rule compares strings and does not understand ranges.</li>
 <li><strong>The <code>&#36;{VAR}</code> variable:</strong> Compose interpolates variables at run time, but Conftest reads the raw file and sees the literal <code>&#36;{DB_PORT}</code>. Reading the rule: <code>"&#36;{DB_PORT}:5432"</code> is still caught (the rule takes the part after the last <code>:</code>), but <code>"5432:&#36;{DB_PORT:-5432}"</code> makes <code>container_port</code> return an odd string such as <code>-5432}</code> and the rule misses it. Fix: run <code>docker compose config</code> to export the interpolated file, then feed that to Conftest (not run on the authoring machine; Compose may rewrite ports into the long syntax — one reason the rule has a long-syntax branch).</li>
+<li><strong>A port written without quotes</strong> (<code>- 5432</code>): YAML reads it as a <em>number</em>, while the rule only has branches for strings (<code>is_string</code>) and objects (<code>is_object</code>), so it <strong>slips through silently</strong> although Docker publishes the port exactly as for <code>"5432"</code>. Fix: feed Conftest the output of <code>docker compose config</code> (always the long syntax), or add an <code>is_number(p)</code> branch with a test.</li>
 <li><strong><code>expose:</code></strong> only opens the port to other containers on the same Compose network and does not publish it on the host, so it is harmless; the rule reads only <code>ports</code> and rightly does not catch it.</li>
 </ul></div>
 <h3>Run real Conftest on your machine</h3>
@@ -378,7 +379,7 @@ has_user_in_final_stage if {
 <p>About <code>USER</code>: a multi-stage Dockerfile runs only its final stage, so a <code>USER</code> in a build stage does not save a final stage that runs as root, and checking <code>USER</code> across the whole file both false-alarms and misses. So the rule counts only a <code>USER</code> that comes <em>after</em> the last <code>FROM</code> (<code>last_from</code>); <code>Dockerfile.multistage-bad</code> has <code>USER</code> in the build stage but a root final stage, and is caught. It is still a <strong>simplified</strong> rule — see the limits below.</p>
 <pre><code class="language-bash">conftest parse fixtures/docker/Dockerfile.bad
 conftest test fixtures/docker/Dockerfile.bad --policy policy</code></pre>
-<div class="callout warn"><p><strong>One thing I am unsure of:</strong> the Conftest docs I could read list Dockerfile as a supported format but do <em>not</em> print the detailed <code>input</code> structure, so the <code>Cmd</code>/<code>Value</code> form above follows the familiar example and is not confirmed. Before editing the rule, look at the real structure with the <code>conftest parse</code> command above: it prints exactly the <code>input</code> Conftest builds. If <code>Cmd</code> is not lowercase or <code>Value</code> is not an array, adjust the rule before trusting any result. The Dockerfile reader in the simulation is a minimal home-made one, <strong>not Conftest's parser</strong>.</p></div>
+<div class="callout warn"><p><strong>One thing I am unsure of:</strong> the Conftest docs I could read list Dockerfile as a supported format but do <em>not</em> print the detailed <code>input</code> structure, so the <code>Cmd</code>/<code>Value</code> form above follows the familiar example and is not confirmed. Before editing the rule, look at the real structure with the <code>conftest parse</code> command above: it prints what Conftest builds, but wrapped in one extra outer array (<code>[[{…}, {…}]]</code>); when running <code>test</code>, Conftest peels that outer layer off, so inside the rule <code>input</code> is the array of instructions shown above. If <code>Cmd</code> is not lowercase or <code>Value</code> is not an array, adjust the rule before trusting any result. The Dockerfile reader in the simulation is a minimal home-made one, <strong>not Conftest's parser</strong>.</p></div>
 <div class="out">[{"Cmd":"from","Value":["node:latest"]},{"Cmd":"workdir","Value":["/app"]}]
 SIMULATION (not real Conftest/OPA) - the policy/*.rego rules rewritten in JS (lib.mjs)
 FAIL - fixtures/docker/Dockerfile.bad - dockerfile: base image node:latest is floating (:latest)
@@ -391,7 +392,7 @@ with guard   : []
 without guard: ["dockerfile: no USER instruction in the final stage; the container runs as root"]</div>
 <p><em>The box above is the output of <code>lib.mjs</code> (JavaScript), not of Conftest or OPA.</em></p>
 <p>The last two lines are the lesson: all rules share the namespace <code>main</code> and Conftest runs <em>every</em> rule on <em>every</em> file. A "missing USER" rule without an input-shape guard would <strong>fire falsely on a Compose file</strong> (a Compose file has no <code>user</code> instruction at all). The <code>is_dockerfile</code> function at the top of the file is that guard — each rule must say "I apply only to this kind of data".</p>
-<div class="callout warn"><p><strong>Remaining limits of the Dockerfile rule:</strong> it is a simplified rule, reliable only for a single-stage Dockerfile or a multi-stage one whose final stage is what runs. It only asks "is there a <code>USER</code> after the last <code>FROM</code>", not what it says: <code>USER root</code> or <code>USER 0</code> still passes. <code>FROM node</code> with no tag is also <code>latest</code> but is not caught, and <code>FROM --platform=… node:latest</code> may make <code>Value[0]</code> the flag rather than the image (check with <code>conftest parse</code>).</p></div>
+<div class="callout warn"><p><strong>Remaining limits of the Dockerfile rule:</strong> it is a simplified rule, reliable only for a single-stage Dockerfile or a multi-stage one whose final stage is what runs. It only asks "is there a <code>USER</code> after the last <code>FROM</code>", not what it says: <code>USER root</code> or <code>USER 0</code> still passes. <code>FROM node</code> with no tag is also <code>latest</code> but is not caught, and an image name taken from a variable (<code>ARG TAG=latest</code> then <code>FROM node:&#36;{TAG}</code>) also slips through, because the rule only sees raw text. (<code>FROM --platform=… node:latest</code> is still caught: Conftest keeps flags in a separate <code>Flags</code> field, so <code>Value[0]</code> is still the image.)</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — a rule that fires falsely makes the whole team switch rules off.</strong> When an old policy flags files it should not touch, people add exceptions or remove the whole rule set. Remember the fire alarm that rings because of bread smoke (lesson <a href="/courses/devsecops/learn?lessonSlug=dso-1-3-canh-bao">1.3</a>). Always include a test "this rule must stay silent on other file types".</p></div>
 
 <h3>Testing policy: rules are code, so they need tests</h3>
@@ -762,6 +763,7 @@ PASS - fixtures/compose-good.yml
 <ul>
 <li><strong>Dải cổng:</strong> <code>5430-5440:5432</code> hay <code>5430-5440:5430-5440</code> — luật chỉ so chuỗi, không hiểu dải.</li>
 <li><strong>Biến <code>&#36;{VAR}</code>:</strong> Compose nội suy biến lúc chạy, còn Conftest đọc tệp thô nên thấy nguyên chuỗi <code>&#36;{DB_PORT}</code>. Đọc theo luật: <code>"&#36;{DB_PORT}:5432"</code> vẫn bị bắt (luật lấy phần sau dấu <code>:</code> cuối), nhưng <code>"5432:&#36;{DB_PORT:-5432}"</code> làm <code>container_port</code> trả về chuỗi lạ như <code>-5432}</code> và luật bỏ lọt. Cách xử lý: chạy <code>docker compose config</code> để xuất tệp đã nội suy rồi mới đưa cho Conftest (lệnh này chưa chạy ở máy soạn; Compose có thể viết lại cổng sang cú pháp dài — lý do luật có nhánh cú pháp dài).</li>
+<li><strong>Cổng viết không có nháy</strong> (<code>- 5432</code>): YAML đọc nó thành <em>số</em>, mà luật chỉ có nhánh cho chuỗi (<code>is_string</code>) và đối tượng (<code>is_object</code>), nên nó <strong>lọt im lặng</strong> dù Docker công bố cổng y như <code>"5432"</code>. Cách xử lý: đưa cho Conftest bản đã qua <code>docker compose config</code> (luôn ra cú pháp dài), hoặc thêm một nhánh <code>is_number(p)</code> kèm một test.</li>
 <li><strong><code>expose:</code></strong> chỉ mở cổng cho container khác trong cùng mạng Compose, không phơi ra máy chủ nên vô hại; luật chỉ đọc <code>ports</code> và đúng là không bắt nó.</li>
 </ul></div>
 <h3>Chạy Conftest thật trên máy bạn</h3>
@@ -970,7 +972,7 @@ has_user_in_final_stage if {
 <p>Về <code>USER</code>: Dockerfile nhiều stage chỉ chạy stage cuối, nên <code>USER</code> ở stage dựng (build) không cứu được stage cuối chạy root, và kiểm <code>USER</code> trên cả tệp vừa báo sai vừa bỏ sót. Vì thế luật chỉ tính <code>USER</code> nằm <em>sau</em> lệnh <code>FROM</code> cuối cùng (<code>last_from</code>); tệp <code>Dockerfile.multistage-bad</code> có <code>USER</code> ở stage build mà stage cuối chạy root, và bị bắt. Đây vẫn là luật <strong>đơn giản hoá</strong> — xem giới hạn bên dưới.</p>
 <pre><code class="language-bash">conftest parse fixtures/docker/Dockerfile.bad
 conftest test fixtures/docker/Dockerfile.bad --policy policy</code></pre>
-<div class="callout warn"><p><strong>Chưa chắc ở một chỗ:</strong> tài liệu Conftest tôi đọc được liệt kê Dockerfile là định dạng được hỗ trợ nhưng <em>không in</em> cấu trúc <code>input</code> chi tiết, nên dạng <code>Cmd</code>/<code>Value</code> ở trên là theo ví dụ quen thuộc, chưa được xác nhận. Trước khi sửa luật, hãy tự xem cấu trúc thật bằng lệnh <code>conftest parse</code> ở trên: nó in ra đúng <code>input</code> mà Conftest dựng. Nếu <code>Cmd</code> không phải chữ thường hay <code>Value</code> không phải mảng, sửa luật cho khớp rồi mới tin kết quả. Bộ đọc Dockerfile trong mô phỏng là bản tự viết tối giản, <strong>không phải parser của Conftest</strong>.</p></div>
+<div class="callout warn"><p><strong>Chưa chắc ở một chỗ:</strong> tài liệu Conftest tôi đọc được liệt kê Dockerfile là định dạng được hỗ trợ nhưng <em>không in</em> cấu trúc <code>input</code> chi tiết, nên dạng <code>Cmd</code>/<code>Value</code> ở trên là theo ví dụ quen thuộc, chưa được xác nhận. Trước khi sửa luật, hãy tự xem cấu trúc thật bằng lệnh <code>conftest parse</code> ở trên: nó in ra thứ Conftest dựng, nhưng bọc thêm một lớp mảng ngoài (<code>[[{…}, {…}]]</code>); khi chạy <code>test</code>, Conftest bóc lớp ngoài đó nên trong luật <code>input</code> là mảng các lệnh như trên. Nếu <code>Cmd</code> không phải chữ thường hay <code>Value</code> không phải mảng, sửa luật cho khớp rồi mới tin kết quả. Bộ đọc Dockerfile trong mô phỏng là bản tự viết tối giản, <strong>không phải parser của Conftest</strong>.</p></div>
 <div class="out">[{"Cmd":"from","Value":["node:latest"]},{"Cmd":"workdir","Value":["/app"]}]
 SIMULATION (not real Conftest/OPA) - the policy/*.rego rules rewritten in JS (lib.mjs)
 FAIL - fixtures/docker/Dockerfile.bad - dockerfile: base image node:latest is floating (:latest)
@@ -983,7 +985,7 @@ with guard   : []
 without guard: ["dockerfile: no USER instruction in the final stage; the container runs as root"]</div>
 <p><em>Khung trên là output của <code>lib.mjs</code> (JavaScript), không phải của Conftest hay OPA.</em></p>
 <p>Hai dòng cuối là bài học: tất cả luật nằm chung namespace <code>main</code> và Conftest chạy <em>mọi</em> luật lên <em>mọi</em> tệp. Luật "thiếu USER" nếu không có chốt kiểu đầu vào sẽ <strong>báo sai trên tệp Compose</strong> (vì tệp Compose chẳng có lệnh <code>user</code> nào). Hàm <code>is_dockerfile</code> ở đầu tệp là cái chốt đó — mỗi luật phải tự nói "tôi chỉ áp cho loại dữ liệu này".</p>
-<div class="callout warn"><p><strong>Giới hạn còn lại của luật Dockerfile:</strong> đây là luật đơn giản hoá, chỉ chắc với Dockerfile một stage hoặc nhiều stage mà stage cuối là thứ được chạy. Nó chỉ hỏi "có <code>USER</code> sau <code>FROM</code> cuối không", không kiểm giá trị: <code>USER root</code> hay <code>USER 0</code> vẫn qua. <code>FROM node</code> không ghi tag cũng là <code>latest</code> nhưng không bị bắt, và <code>FROM --platform=… node:latest</code> có thể làm <code>Value[0]</code> là cờ chứ không phải tên ảnh (xem <code>conftest parse</code>).</p></div>
+<div class="callout warn"><p><strong>Giới hạn còn lại của luật Dockerfile:</strong> đây là luật đơn giản hoá, chỉ chắc với Dockerfile một stage hoặc nhiều stage mà stage cuối là thứ được chạy. Nó chỉ hỏi "có <code>USER</code> sau <code>FROM</code> cuối không", không kiểm giá trị: <code>USER root</code> hay <code>USER 0</code> vẫn qua. <code>FROM node</code> không ghi tag cũng là <code>latest</code> nhưng không bị bắt, và tên ảnh lấy từ biến (<code>ARG TAG=latest</code> rồi <code>FROM node:&#36;{TAG}</code>) cũng lọt vì luật chỉ thấy chữ thô. (<code>FROM --platform=… node:latest</code> thì vẫn bị bắt: Conftest để cờ riêng ở trường <code>Flags</code>, <code>Value[0]</code> vẫn là tên ảnh.)</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — luật báo sai khiến cả đội tắt luật.</strong> Một chính sách cũ báo nhầm trên tệp không liên quan thì người ta sẽ thêm ngoại lệ hoặc gỡ cả bộ luật. Nhớ chuông báo cháy kêu vì khói bánh mì (bài <a href="/courses/devsecops/learn?lessonSlug=dso-1-3-canh-bao">1.3</a>). Luôn có test "luật này phải im lặng với loại tệp khác".</p></div>
 
 <h3>Kiểm thử chính sách: luật cũng là mã, nên cần test</h3>
@@ -1461,7 +1463,7 @@ export function print(res, title) {
 }</code></pre>
 <p>Note that <code>evaluate</code> only considers a waiver when the finding is <code>block</code>; a waiver for something that only warns is redundant. Three things to say plainly about <code>waiverProblem</code>, because a small engine easily makes readers believe it does more than it does:</p>
 <ul>
-<li><strong>Waivers match by <code>fingerprint</code>, not by ID.</strong> <code>SEC-0005</code> or <code>SCA-0002</code> are only labels assigned by one scan; demo 05 labels findings in scan order (<code>SEC-&#36;{i+1}</code>). Change the scan order or insert a new finding at the top and the IDs slide onto other findings, so a waiver exempts the wrong thing. That is why each finding also carries a <code>fingerprint</code> of the form <code>category:rule-or-advisory:package-or-file</code> (no line number, no version), and <code>waivers.yml</code> matches on it. The IDs in this lesson are stable only because the sample data is fixed. Real scanners have their own way to identify a finding: read the documentation of the one you use, and if it has none, build one as done here.</li>
+<li><strong>Waivers match by <code>fingerprint</code>, not by ID.</strong> <code>SEC-0005</code> or <code>SCA-0002</code> are only labels assigned by one scan; demo 05 labels findings in scan order (<code>SEC-&#36;{i+1}</code>). Change the scan order or insert a new finding at the top and the IDs slide onto other findings, so a waiver exempts the wrong thing. That is why each finding also carries a <code>fingerprint</code> of the form <code>category:rule-or-advisory:package-or-file</code> (no line number, no version), and <code>waivers.yml</code> matches on it. The IDs in this lesson are stable only because the sample data is fixed. Real scanners have their own way to identify a finding: read the documentation of the one you use, and if it has none, build one as done here. <strong>A limit you must know:</strong> this form cannot tell apart two bugs of the same rule in the same file. If someone adds a second concatenated SQL string to <code>src/report.js</code>, the new bug carries the old fingerprint and is <em>exempted by the old waiver with nobody approving it</em>. For SAST, add a hash of the normalised line content to the fingerprint (see <a href="/courses/devsecops/learn?lessonSlug=dso-11-2-xay">lesson 11.2</a>).</li>
 <li><strong>Approver: "not the requester" is not "an allowed approver".</strong> By default the engine only checks that <code>approved_by</code> differs from <code>requested_by</code>. If <code>gates.yml</code> has an <code>approvers</code> key (as in the printed version above: <code>[champion-lan, security-minh]</code>) the engine also checks the approver is in the group; drop the key and the machine does not check. Even then it only compares <em>name strings</em>: whoever types <code>approved_by: champion-lan</code> into <code>waivers.yml</code> gets that string accepted. Making sure that person really approved is the job of review and CODEOWNERS on <code>waivers.yml</code>; <code>approvers</code> adds one machine layer and does not replace review.</li>
 <li><strong>The approval date must not be in the future.</strong> A future <code>approved_on</code> artificially shortens <code>expires - approved_on</code> and slips under the <code>max_days</code> ceiling, while the real exemption from today stays long. The engine rejects an <code>approved_on</code> after the evaluation date; when <code>approved_on</code> does not exceed today, the time remaining cannot exceed the span, so the span check is enough to hold the ceiling. The remaining limit: the date is a string a person typed. For more certainty, take the approval date from Git/PR history instead of trusting a YAML field.</li>
 </ul>
@@ -1626,6 +1628,33 @@ trivy image --format json --output trivy.json "registry.example/labflow-api@$dig
 ./release-gate.sh "$digest" findings.json</code></pre>
 <p>A note about cuongthai.com, exactly as it happened: on 23 September 2026 the deploy script pushed <code>HEAD</code> <em>at push time</em> instead of the commit that had been deployed, so 26 not-yet-deployed commits reached GitHub; the fix was to pin the commit SHA at the very start. That is this same principle, in commit form instead of digest form: the decision must be tied to exactly one pinned thing, never to "whatever is at the head of the branch".</p>
 
+<p><code>release-gate.sh</code>, the workflow below and demo 05 all call <code>gate-cli.mjs</code>: a thin command line wrapped around <code>gate.mjs</code>. Save it next to <code>gate.mjs</code>:</p>
+<pre><code class="language-javascript">// Gate CLI: read findings.json, read policy from the work tree or from a Git ref, print the result, exit 1 if red.
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { applyBreakGlass, evaluate, load, print } from './gate.mjs';
+
+// ref = null: from disk (the PR controls it). ref = "main": from the base branch (the PR cannot edit it).
+// break-glass.yml is optional: when missing, no emergency path is open.
+export function readPolicy({ repo = '.', ref = null } = {}) {
+  const get = (name) =&gt; (ref ? execFileSync('git', ['-C', repo, 'show', &#96;&#36;{ref}:&#36;{name}&#96;], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) : fs.readFileSync(&#96;&#36;{repo}/&#36;{name}&#96;, 'utf8'));
+  let breakGlass = [];
+  try { breakGlass = load(get('break-glass.yml')).entries ?? []; } catch { /* no file */ }
+  return { policy: load(get('gates.yml')), waivers: load(get('waivers.yml')).waivers ?? [], breakGlass };
+}
+
+if (import.meta.main) {
+  const arg = (k, d) =&gt; { const i = process.argv.indexOf(&#96;--&#36;{k}&#96;); return i &gt; 0 ? process.argv[i + 1] : d; };
+  const stage = arg('stage'), findings = arg('findings');
+  if (!stage || !findings) { console.log('usage: node gate-cli.mjs --stage pr|release --findings findings.json [--policy-ref main] [--repo .] [--today YYYY-MM-DD]'); process.exit(2); }
+  const { policy, waivers, breakGlass } = readPolicy({ repo: arg('repo', '.'), ref: arg('policy-ref', null) });
+  const now = arg('now', new Date().toISOString());
+  const today = arg('today', now.slice(0, 10));
+  let res = evaluate(JSON.parse(fs.readFileSync(findings, 'utf8')), stage, policy, waivers, today);
+  if (res.red &amp;&amp; breakGlass.length) res = applyBreakGlass(res, breakGlass, stage, policy, now);
+  print(res, &#96;&#36;{stage} gate, &#36;{today}&#96;);
+  process.exitCode = res.red ? 1 : 0;
+}</code></pre>
 <h3>Putting the gate on GitHub Actions</h3>
 <p>The workflow below has four jobs. <code>pr-gate</code> runs for PRs and the merge queue. <code>release-gate</code> runs when a <code>v*</code> tag is pushed: it rescans and decides. <code>deploy</code> is the job that really ships; it has <code>needs: release-gate</code> and is tied to <code>environment: production</code>, where you set required reviewers (<a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions 9.4</a>). <code>gate</code> is the aggregator that always runs and is the <em>only</em> check set as required, exactly as in lesson 14.1.</p>
 <p>Two easy mistakes in the release part. <strong>One:</strong> the <code>v*</code> tag already exists when the job runs, so a red job does not "block" the tag; what really blocks the release is <code>deploy</code> having <code>needs: release-gate</code> (a red gate means deploy never runs). To block at tag creation you need a tag ruleset (a rule limiting who may create <code>v*</code> tags), but that checks <em>people</em>, not the scan result. <strong>Two:</strong> if you put <code>environment: production</code> on the scanning job itself, the reviewer must click <em>before</em> the job runs, that is, before seeing any scan result. So this version splits it: the scan job has no environment, the deploy job has it, and the reviewer is only asked after the gate is green (or use two separate environments, one for scanning and one for approval, depending on the platform).</p>
@@ -1831,7 +1860,7 @@ G6 CODEOWNERS không có dòng riêng cho /.github/workflows/ — ai cũng sửa
 gate-lint (mô phỏng): cả sáu đường dẫn của cổng (chính sách, ngoại lệ, đường khẩn cấp, mã engine, workflow) đều có người sở hữu</div>
 <p>The surprise to read carefully: <strong>the real actionlint reports nothing for <code>bad.yml</code></strong>. Right, because the file is syntactically valid. A linter catches mistakes in writing; it does not know the gate's <em>intent</em>. A switched-off gate is still correct YAML. The G6 check now covers six paths (including the engine code <code>gate.mjs</code> and <code>gate-cli.mjs</code>, not just the YAML files). You need a separate check for intent (here a small home-made simulation; real tools appear later: zizmor in lesson 8.4, Scorecard in lesson 8.6).</p>
 <div class="kv-grid">
-<div class="kv"><span class="k">G1 · continue-on-error</span><span class="v">A red job still counts as passed. Anyone looking at the check list sees green ticks.</span></div>
+<div class="kv"><span class="k">G1 · continue-on-error</span><span class="v">At job level: the job fails but the whole run still counts as green, and the red mark on the job becomes something everyone learns to ignore. At step level it is worse: the job itself shows a green tick.</span></div>
 <div class="kv"><span class="k">G2 · || true or --exit-code 0</span><span class="v">The scanner finds something but the exit code is swallowed: the gate only reads the exit code.</span></div>
 <div class="kv"><span class="k">G3 · skip label</span><span class="v">Whoever can add the label can switch the gate off, and the only trace is a label.</span></div>
 <div class="kv"><span class="k">G4 · path filter</span><span class="v">A PR that does not match never starts the workflow; the required check hangs forever, and then someone removes the requirement to stop the hanging.</span></div>
@@ -2051,7 +2080,18 @@ CẢNH BÁO: PR sửa tệp của cổng (gate.mjs, gates.yml) — chính sách 
 <p><strong>4. (3+ years) You have 40 repos and no gates. How do you roll out without a revolt?</strong><br>Model answer: start with the few most-correct rules (secrets, critical with a patch), run in observe mode to measure noise, warn on PRs with the block date announced, and only then block; a shared policy in its own repo, time-limited exceptions, trend-based metrics; send a rule that burns the team back to warn mode and fix the rule. <br>Follow-up: "how do you measure success?" — time to remediate, the share of expired exceptions not yet handled, the share of repos with all gates, and whether the team still trusts the gate (fewer removals). <br>Common mistake: turning on blocking in every repo on the same day.</p>
 
 <h3>Step-by-step run</h3>
-<p>Save every file into <code>chay/dso-9-2-cong/</code> with the exact names and run the commands from the folder that contains <code>chay/</code>. You need Node 22.18+ (or 23.6+) and <code>js-yaml</code> (<code>npm install js-yaml</code>; lab preparation is in lesson 0.1). Step 07 also needs <code>break-glass.yml</code>. Steps 03–05 need extra files: the sample lockfiles (<code>fixtures/labflow/package-lock.json</code> and <code>fixtures/labflow-fixed/package-lock.json</code>: two minimal files with three fake packages, the "fixed" one upgrading <code>demo-pdf</code> from 2.0.1 to 2.0.2) and the sample workflows; everything else is printed in full above. Step 06 needs <code>actionlint</code> and <code>shellcheck</code>.</p>
+<p>Save every file into <code>chay/dso-9-2-cong/</code> with the exact names and run the commands from the folder that contains <code>chay/</code>. You need Node 22.18+ (or 23.6+) and <code>js-yaml</code> (<code>npm install js-yaml@4</code>; lab preparation is in lesson 0.1). Step 07 also needs <code>break-glass.yml</code>. Steps 03–05 need extra files: the sample lockfiles (<code>fixtures/labflow/package-lock.json</code> and <code>fixtures/labflow-fixed/package-lock.json</code>: two minimal files with three fake packages, the "fixed" one upgrading <code>demo-pdf</code> from 2.0.1 to 2.0.2) and the sample workflow <code>fixtures/workflows/bad.yml</code>; <code>fixtures/codeowners-good/CODEOWNERS</code> is the six-line file in the attacker section, and <code>fixtures/codeowners-bad/CODEOWNERS</code> holds the single line <code>* @labflow/dev</code>. Step 06 only checks syntax and its code is not printed: replace it with the two commands <code>actionlint security-gate.yml</code> and <code>shellcheck release-gate.sh</code>. The <code>labflow</code> lockfile:</p>
+<pre><code class="language-json">{
+  "name": "labflow-api",
+  "version": "1.4.0",
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "labflow-api", "version": "1.4.0" },
+    "node_modules/demo-pdf": { "version": "2.0.1" },
+    "node_modules/demo-upload": { "version": "1.3.0" },
+    "node_modules/demo-zip": { "version": "0.9.0" }
+  }
+}</code></pre>
 <pre><code class="language-bash">node chay/dso-9-2-cong/01-ma-tran.mjs        # decision table
 node chay/dso-9-2-cong/02-ngoai-le.mjs       # waivers: valid, rejected, expired
 node chay/dso-9-2-cong/03-phat-hanh.mjs      # same artifact, other day, other result
@@ -2368,7 +2408,7 @@ export function print(res, title) {
 }</code></pre>
 <p>Lưu ý <code>evaluate</code> chỉ xét ngoại lệ khi phát hiện bị <code>block</code>; ngoại lệ cho thứ chỉ-báo là thừa. Ba điều cần nói thẳng về <code>waiverProblem</code>, vì một engine nhỏ dễ khiến người đọc tin nó làm được nhiều hơn thực tế:</p>
 <ul>
-<li><strong>Ngoại lệ khớp theo <code>fingerprint</code>, không theo ID.</strong> <code>SEC-0005</code> hay <code>SCA-0002</code> chỉ là nhãn do lần quét đặt ra; demo 05 đặt nhãn theo thứ tự quét (<code>SEC-&#36;{i+1}</code>). Đổi thứ tự quét hoặc chen một phát hiện lên đầu danh sách thì ID trượt sang phát hiện khác, và ngoại lệ miễn nhầm thứ. Vì vậy mỗi phát hiện mang thêm <code>fingerprint</code> dạng <code>loại:luật-hoặc-advisory:gói-hoặc-tệp</code> (không số dòng, không phiên bản), và <code>waivers.yml</code> khớp theo đó. ID trong bài chỉ ổn định vì dữ liệu mẫu cố định. Máy quét thật có cách định danh phát hiện riêng: đọc tài liệu của máy bạn dùng, và nếu không có thì tự ghép như ở đây.</li>
+<li><strong>Ngoại lệ khớp theo <code>fingerprint</code>, không theo ID.</strong> <code>SEC-0005</code> hay <code>SCA-0002</code> chỉ là nhãn do lần quét đặt ra; demo 05 đặt nhãn theo thứ tự quét (<code>SEC-&#36;{i+1}</code>). Đổi thứ tự quét hoặc chen một phát hiện lên đầu danh sách thì ID trượt sang phát hiện khác, và ngoại lệ miễn nhầm thứ. Vì vậy mỗi phát hiện mang thêm <code>fingerprint</code> dạng <code>loại:luật-hoặc-advisory:gói-hoặc-tệp</code> (không số dòng, không phiên bản), và <code>waivers.yml</code> khớp theo đó. ID trong bài chỉ ổn định vì dữ liệu mẫu cố định. Máy quét thật có cách định danh phát hiện riêng: đọc tài liệu của máy bạn dùng, và nếu không có thì tự ghép như ở đây. <strong>Giới hạn phải biết:</strong> dạng này không phân biệt hai lỗi cùng luật trong cùng một tệp. Ai thêm chỗ ghép chuỗi SQL thứ hai vào <code>src/report.js</code> thì lỗi mới mang đúng fingerprint cũ và <em>được miễn theo ngoại lệ cũ mà không ai duyệt</em>. Với SAST, hãy thêm mã băm nội dung dòng đã chuẩn hoá vào fingerprint (cách làm ở <a href="/courses/devsecops/learn?lessonSlug=dso-11-2-xay">bài 11.2</a>).</li>
 <li><strong>Người duyệt: “khác người xin” chưa phải “đúng người được duyệt”.</strong> Mặc định engine chỉ kiểm <code>approved_by</code> khác <code>requested_by</code>. Nếu <code>gates.yml</code> có khoá <code>approvers</code> (như bản in ở trên: <code>[champion-lan, security-minh]</code>) thì engine kiểm thêm người duyệt có thuộc nhóm; bỏ khoá đó thì máy không kiểm. Kể cả khi có, máy chỉ so <em>chuỗi tên</em>: ai gõ <code>approved_by: champion-lan</code> vào <code>waivers.yml</code> thì engine chấp nhận chuỗi đó. Bảo đảm người đó thật sự duyệt là việc của review và CODEOWNERS trên <code>waivers.yml</code>; <code>approvers</code> chỉ thêm một lớp máy, không thay review.</li>
 <li><strong>Ngày duyệt không được ở tương lai.</strong> Ghi <code>approved_on</code> ở tương lai làm khoảng <code>expires - approved_on</code> ngắn đi giả tạo và lách trần <code>max_days</code>, trong khi thời gian miễn thật tính từ hôm nay vẫn dài. Engine từ chối <code>approved_on</code> sau ngày xét; khi <code>approved_on</code> không vượt hôm nay thì thời gian còn lại không vượt khoảng hạn, nên phép kiểm khoảng hạn đủ giữ trần. Giới hạn còn lại: ngày là chuỗi do người gõ. Muốn chắc hơn, lấy ngày duyệt từ lịch sử Git/PR thay vì tin trường trong YAML.</li>
 </ul>
@@ -2533,6 +2573,33 @@ trivy image --format json --output trivy.json "registry.example/labflow-api@$dig
 ./release-gate.sh "$digest" findings.json</code></pre>
 <p>Ghi chú về cuongthai.com, đúng như đã xảy ra: ngày 23/09/2026 script deploy đẩy <code>HEAD</code> <em>lúc đẩy</em> thay vì đúng commit đã deploy, khiến 26 commit chưa deploy lọt lên GitHub; cách sửa là chốt mã commit (SHA) ngay lúc bắt đầu. Đó chính là nguyên tắc này, ở dạng commit thay vì digest: quyết định phải gắn với đúng một thứ đã chốt, không với “cái đang ở đầu nhánh”.</p>
 
+<p>Cả <code>release-gate.sh</code>, workflow ở dưới và demo 05 đều gọi <code>gate-cli.mjs</code>: phần dòng lệnh mỏng bọc quanh <code>gate.mjs</code>. Lưu nó cạnh <code>gate.mjs</code>:</p>
+<pre><code class="language-javascript">// Dòng lệnh của cổng: đọc findings.json, đọc chính sách từ cây tệp hoặc từ một ref Git, in kết quả, thoát 1 nếu đỏ.
+import fs from 'node:fs';
+import { execFileSync } from 'node:child_process';
+import { applyBreakGlass, evaluate, load, print } from './gate.mjs';
+
+// ref = null: đọc từ đĩa (PR tự chọn được nội dung). ref = "main": đọc từ nhánh gốc (PR không sửa được).
+// break-glass.yml là tệp tuỳ chọn: thiếu thì coi như không có đường khẩn cấp nào đang mở.
+export function readPolicy({ repo = '.', ref = null } = {}) {
+  const get = (name) =&gt; (ref ? execFileSync('git', ['-C', repo, 'show', &#96;&#36;{ref}:&#36;{name}&#96;], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }) : fs.readFileSync(&#96;&#36;{repo}/&#36;{name}&#96;, 'utf8'));
+  let breakGlass = [];
+  try { breakGlass = load(get('break-glass.yml')).entries ?? []; } catch { /* không có tệp */ }
+  return { policy: load(get('gates.yml')), waivers: load(get('waivers.yml')).waivers ?? [], breakGlass };
+}
+
+if (import.meta.main) {
+  const arg = (k, d) =&gt; { const i = process.argv.indexOf(&#96;--&#36;{k}&#96;); return i &gt; 0 ? process.argv[i + 1] : d; };
+  const stage = arg('stage'), findings = arg('findings');
+  if (!stage || !findings) { console.log('cách dùng: node gate-cli.mjs --stage pr|release --findings findings.json [--policy-ref main] [--repo .] [--today YYYY-MM-DD]'); process.exit(2); }
+  const { policy, waivers, breakGlass } = readPolicy({ repo: arg('repo', '.'), ref: arg('policy-ref', null) });
+  const now = arg('now', new Date().toISOString());
+  const today = arg('today', now.slice(0, 10));
+  let res = evaluate(JSON.parse(fs.readFileSync(findings, 'utf8')), stage, policy, waivers, today);
+  if (res.red &amp;&amp; breakGlass.length) res = applyBreakGlass(res, breakGlass, stage, policy, now);
+  print(res, &#96;cổng &#36;{stage}, ngày &#36;{today}&#96;);
+  process.exitCode = res.red ? 1 : 0;
+}</code></pre>
 <h3>Đưa cổng lên GitHub Actions</h3>
 <p>Workflow dưới đây có bốn job. <code>pr-gate</code> chạy cho PR và hàng đợi merge. <code>release-gate</code> chạy khi đẩy thẻ <code>v*</code>: quét lại và quyết định. <code>deploy</code> mới là job đẩy thật; nó có <code>needs: release-gate</code> và gắn <code>environment: production</code>, nơi bạn đặt người duyệt bắt buộc (<a href="/courses/github-actions/learn?lessonSlug=ga-9-4-moi-truong">GitHub Actions 9.4</a>). <code>gate</code> là job tổng hợp luôn chạy và là check <em>duy nhất</em> được đặt là bắt buộc, đúng như bài 14.1.</p>
 <p>Hai chỗ dễ sai ở phần phát hành. <strong>Một:</strong> thẻ <code>v*</code> đã được đẩy lúc job chạy, nên job đỏ không “chặn” được thẻ; thứ thật sự chặn phát hành là <code>deploy</code> có <code>needs: release-gate</code> (gate đỏ thì deploy không chạy). Muốn chặn từ lúc tạo thẻ thì cần tag ruleset (quy tắc giới hạn ai được tạo thẻ <code>v*</code>), nhưng cái đó kiểm <em>người</em>, không kiểm kết quả quét. <strong>Hai:</strong> nếu gắn <code>environment: production</code> vào chính job quét, người duyệt phải bấm <em>trước</em> khi job chạy, tức là bấm khi chưa thấy kết quả quét. Vì vậy bản này tách đôi: job quét không có environment, job deploy mới có, và người duyệt chỉ được hỏi sau khi gate xanh (hoặc tách hai environment riêng cho quét và duyệt, tuỳ nền).</p>
@@ -2738,7 +2805,7 @@ G6 CODEOWNERS không có dòng riêng cho /.github/workflows/ — ai cũng sửa
 gate-lint (mô phỏng): cả sáu đường dẫn của cổng (chính sách, ngoại lệ, đường khẩn cấp, mã engine, workflow) đều có người sở hữu</div>
 <p>Điều bất ngờ cần đọc kỹ: <strong>actionlint thật không báo gì với <code>bad.yml</code></strong>. Đúng vậy, vì tệp đó hợp cú pháp. Linter bắt lỗi viết sai; nó không biết <em>ý định</em> của cổng. Cổng bị “tắt” vẫn là YAML đúng. Phép kiểm G6 giờ phủ sáu đường dẫn (kể cả mã engine <code>gate.mjs</code> và <code>gate-cli.mjs</code>, không chỉ tệp YAML). Cần một phép kiểm riêng cho ý định (ở đây là mô phỏng nhỏ tự viết; công cụ thật như zizmor sẽ gặp ở bài 8.4, Scorecard ở bài 8.6).</p>
 <div class="kv-grid">
-<div class="kv"><span class="k">G1 · continue-on-error</span><span class="v">Job đỏ vẫn coi là qua. Ai nhìn danh sách check cũng thấy dấu tích xanh.</span></div>
+<div class="kv"><span class="k">G1 · continue-on-error</span><span class="v">Đặt ở cấp job: job hỏng nhưng cả lượt chạy vẫn tính là xanh, dấu đỏ của job thành thứ ai cũng quen bỏ qua. Đặt ở cấp bước: còn tệ hơn, job hiện luôn dấu tích xanh.</span></div>
 <div class="kv"><span class="k">G2 · || true hoặc --exit-code 0</span><span class="v">Máy quét tìm thấy, nhưng mã thoát bị nuốt: cổng chỉ đọc mã thoát.</span></div>
 <div class="kv"><span class="k">G3 · nhãn bỏ qua</span><span class="v">Ai gắn được nhãn là tắt được cổng, và dấu vết chỉ là một nhãn.</span></div>
 <div class="kv"><span class="k">G4 · lọc theo đường dẫn</span><span class="v">PR không khớp thì workflow không chạy; check bắt buộc treo mãi, rồi ai đó gỡ yêu cầu cho khỏi treo.</span></div>
@@ -2958,7 +3025,18 @@ CẢNH BÁO: PR sửa tệp của cổng (gate.mjs, gates.yml) — chính sách 
 <p><strong>4. (3+ năm) Bạn có 40 repo và chưa có cổng nào. Triển khai thế nào để đội không nổi loạn?</strong><br>Mẫu: bắt đầu từ ít luật đúng nhất (bí mật, critical có bản vá), chạy chế độ quan sát để đo độ ồn, báo trên PR với ngày chặn công bố, rồi mới chặn; chính sách chung ở repo riêng, ngoại lệ có hạn, chỉ số theo xu hướng; chuyển luật làm đội cháy về chế độ báo và sửa luật. <br>Đào sâu: “đo thành công bằng gì?” — thời gian vá, tỉ lệ ngoại lệ hết hạn mà chưa được xử lý, tỉ lệ repo có đủ cổng, và việc đội còn tin cổng (số lần gỡ cổng giảm). <br>Lỗi hay gặp: bật chặn trên mọi repo cùng ngày.</p>
 
 <h3>Chạy thử từng bước</h3>
-<p>Lưu mọi tệp vào <code>chay/dso-9-2-cong/</code> đúng tên và chạy lệnh từ thư mục chứa <code>chay/</code>. Cần Node 22.18+ (hoặc 23.6+) và cài <code>js-yaml</code> (<code>npm install js-yaml</code>; cách chuẩn bị lab ở bài 0.1). Bước 07 cần thêm <code>break-glass.yml</code>. Ba bước 03–05 cần thêm tệp lockfile mẫu (<code>fixtures/labflow/package-lock.json</code> và <code>fixtures/labflow-fixed/package-lock.json</code>: hai tệp tối giản có ba gói giả, bản “fixed” đổi <code>demo-pdf</code> từ 2.0.1 lên 2.0.2) và workflow mẫu; phần còn lại đã in đầy đủ ở trên. Bước 06 cần <code>actionlint</code> và <code>shellcheck</code>.</p>
+<p>Lưu mọi tệp vào <code>chay/dso-9-2-cong/</code> đúng tên và chạy lệnh từ thư mục chứa <code>chay/</code>. Cần Node 22.18+ (hoặc 23.6+) và cài <code>js-yaml</code> (<code>npm install js-yaml@4</code>; cách chuẩn bị lab ở bài 0.1). Bước 07 cần thêm <code>break-glass.yml</code>. Ba bước 03–05 cần thêm tệp lockfile mẫu (<code>fixtures/labflow/package-lock.json</code> và <code>fixtures/labflow-fixed/package-lock.json</code>: hai tệp tối giản có ba gói giả, bản “fixed” đổi <code>demo-pdf</code> từ 2.0.1 lên 2.0.2) và workflow mẫu <code>fixtures/workflows/bad.yml</code>; <code>fixtures/codeowners-good/CODEOWNERS</code> là tệp sáu dòng ở phần góc kẻ xấu, còn <code>fixtures/codeowners-bad/CODEOWNERS</code> chỉ có một dòng <code>* @labflow/dev</code>. Bước 06 chỉ kiểm cú pháp và không in mã: thay nó bằng hai lệnh <code>actionlint security-gate.yml</code> và <code>shellcheck release-gate.sh</code>. Lockfile bản <code>labflow</code>:</p>
+<pre><code class="language-json">{
+  "name": "labflow-api",
+  "version": "1.4.0",
+  "lockfileVersion": 3,
+  "packages": {
+    "": { "name": "labflow-api", "version": "1.4.0" },
+    "node_modules/demo-pdf": { "version": "2.0.1" },
+    "node_modules/demo-upload": { "version": "1.3.0" },
+    "node_modules/demo-zip": { "version": "0.9.0" }
+  }
+}</code></pre>
 <pre><code class="language-bash">node chay/dso-9-2-cong/01-ma-tran.mjs        # bảng quyết định
 node chay/dso-9-2-cong/02-ngoai-le.mjs       # ngoại lệ: hợp lệ, bị từ chối, hết hạn
 node chay/dso-9-2-cong/03-phat-hanh.mjs      # cùng artifact, ngày khác, kết quả khác
@@ -3389,7 +3467,7 @@ nhật ký có thêm dòng không? KHÔNG</div>
 </ul>
 
 <h3>Step-by-step run (on your machine)</h3>
-<p>You need: Git, <code>gitleaks</code>, <code>openssl</code>, <code>jq</code>, <code>shasum</code> (macOS and Linux have it; on Windows use Git Bash). Install following <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab lesson 0.1</a>. Create a folder <code>lab93/</code>, save the two files below as <code>collect.sh</code> and <code>verify.sh</code>, then <code>chmod +x</code> them. <code>collect.sh</code> collects and signs; <code>verify.sh</code> runs the four questions.</p>
+<p>You need: Git, <code>gitleaks</code>, <code>openssl</code>, <code>jq</code>, <code>shasum</code> (macOS and Linux have it; on Windows use Git Bash). Install following <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">lab lesson 0.1</a>. On macOS, <code>/usr/bin/openssl</code> is LibreSSL and cannot create ed25519 keys ("Algorithm ed25519 not found"): install OpenSSL 3 or later (for example <code>brew install openssl@3</code>), put it first in <code>PATH</code> and check with <code>openssl version</code>. Create a folder <code>lab93/</code>, save the two files below as <code>collect.sh</code> and <code>verify.sh</code>, then <code>chmod +x</code> them. <code>collect.sh</code> collects and signs; <code>verify.sh</code> runs the four questions.</p>
 <div class="callout warn"><p><strong>Note before you run:</strong> the bash version is a cut-down one and is <em>numbered differently</em> from "Verifying a pack" above. Here question 3 is "rebuild from the commit gives the same digest" and question 4 is "gitleaks finds no secret"; the bash version <strong>does not yet have</strong> the "same commit" question. Wherever this section says "question 3 / question 4", read it by the bash numbering.</p></div>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # collect evidence for ONE commit and sign the manifest.
@@ -3886,7 +3964,7 @@ nhật ký có thêm dòng không? KHÔNG</div>
 </ul>
 
 <h3>Chạy thử từng bước (trên máy bạn)</h3>
-<p>Cần: Git, <code>gitleaks</code>, <code>openssl</code>, <code>jq</code>, <code>shasum</code> (macOS và Linux có sẵn; Windows dùng Git Bash). Cài theo <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài lab 0.1</a>. Tạo thư mục <code>lab93/</code>, lưu hai tệp bên dưới thành <code>collect.sh</code> và <code>verify.sh</code> rồi <code>chmod +x</code>. <code>collect.sh</code> thu và ký; <code>verify.sh</code> kiểm bốn câu.</p>
+<p>Cần: Git, <code>gitleaks</code>, <code>openssl</code>, <code>jq</code>, <code>shasum</code> (macOS và Linux có sẵn; Windows dùng Git Bash). Cài theo <a href="/courses/devsecops/learn?lessonSlug=dso-0-1-lab">bài lab 0.1</a>. Trên macOS, <code>/usr/bin/openssl</code> là LibreSSL, không tạo được khoá ed25519 ("Algorithm ed25519 not found"): cài OpenSSL 3 trở lên (ví dụ <code>brew install openssl@3</code>), đưa nó lên đầu <code>PATH</code> rồi kiểm bằng <code>openssl version</code>. Tạo thư mục <code>lab93/</code>, lưu hai tệp bên dưới thành <code>collect.sh</code> và <code>verify.sh</code> rồi <code>chmod +x</code>. <code>collect.sh</code> thu và ký; <code>verify.sh</code> kiểm bốn câu.</p>
 <div class="callout warn"><p><strong>Lưu ý trước khi chạy:</strong> bản bash là bản rút gọn và <em>đánh số khác</em> phần “Kiểm một gói” ở trên. Ở đây câu 3 là “dựng lại từ commit ra đúng digest” và câu 4 là “gitleaks không thấy bí mật”; bản bash <strong>chưa có</strong> câu “cùng một commit”. Khi bài nói “câu 3 / câu 4” trong phần chạy thử, hãy hiểu theo số của bản bash.</p></div>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # collect.sh — thu bằng chứng cho MỘT commit, ký manifest.
@@ -5008,7 +5086,7 @@ FAIL P7 infra/truoc.plan.json — terraform: kế hoạch mở cổng CSDL cho 0
 FAIL P6 k8s/db-service.yaml — k8s: Service LoadBalancer/NodePort phơi cổng CSDL ra ngoài cụm
 5 tệp, 7 vi phạm</div>
 <div class="out">6 tệp, 0 vi phạm</div>
-<p>Two things to notice. One: <code>kho-truoc</code> has seven violations in five files, and the file <code>.github/workflows/ci.yml</code> (with the job's <code>ports: 5432:5432</code>) is NOT reported, because rules are selected by file name. Two: <code>kho-sau</code> is clean, exit code 0. The same "before" repository with the starter machine:</p>
+<p>Two things to notice. One: <code>kho-truoc</code> has seven violations, in four of its five files, and the fifth one, <code>.github/workflows/ci.yml</code> (with the job's <code>ports: 5432:5432</code>) is NOT reported, because rules are selected by file name. Two: <code>kho-sau</code> is clean, exit code 0. The same "before" repository with the starter machine:</p>
 <div class="out">FAIL P4 Dockerfile — 
 FAIL P1 docker-compose.yml — 
 FAIL P2 docker-compose.yml — 
@@ -6059,7 +6137,7 @@ resource "terraform_data" "web_rule" {
 }</code></pre>
 <p>Script dưới đây dùng Terraform thật (bản 1.5.7 ở máy soạn, không cần mạng nhờ chỉ dùng <code>terraform_data</code>) để sinh plan JSON cho cả hai thư mục, rồi đọc phần "chưa biết" bằng jq. Nó cũng đã qua shellcheck ở bước sau:</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
-# 04-terraform.sh — terraform THẬT (1.5.7, chỉ terraform_data, không mạng): sinh kế hoạch JSON cho hai thư mục
+# 03-terraform.sh — terraform THẬT (1.5.7, chỉ terraform_data, không mạng): sinh kế hoạch JSON cho hai thư mục
 set -euo pipefail
 cd "$(dirname "$0")"
 export CHECKPOINT_DISABLE=1 TF_IN_AUTOMATION=1
@@ -6114,7 +6192,7 @@ FAIL P7 infra/truoc.plan.json — terraform: kế hoạch mở cổng CSDL cho 0
 FAIL P6 k8s/db-service.yaml — k8s: Service LoadBalancer/NodePort phơi cổng CSDL ra ngoài cụm
 5 tệp, 7 vi phạm</div>
 <div class="out">6 tệp, 0 vi phạm</div>
-<p>Hai điều cần nhìn. Một: <code>kho-truoc</code> có bảy vi phạm ở năm tệp, và tệp <code>.github/workflows/ci.yml</code> (có <code>ports: 5432:5432</code> của job) KHÔNG bị báo, vì luật chọn theo tên tệp. Hai: <code>kho-sau</code> sạch, mã thoát 0. Cùng kho "trước" nhưng với máy khởi đầu:</p>
+<p>Hai điều cần nhìn. Một: <code>kho-truoc</code> có bảy vi phạm, nằm ở bốn trong năm tệp; tệp thứ năm, <code>.github/workflows/ci.yml</code> (có <code>ports: 5432:5432</code> của job) KHÔNG bị báo, vì luật chọn theo tên tệp. Hai: <code>kho-sau</code> sạch, mã thoát 0. Cùng kho "trước" nhưng với máy khởi đầu:</p>
 <div class="out">FAIL P4 Dockerfile — 
 FAIL P1 docker-compose.yml — 
 FAIL P2 docker-compose.yml — 
@@ -6436,8 +6514,8 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
             "question": "A team rule for docker-compose only reads the short string form of ports (for example \"5432:5432\"). CI is green. Which service still publishes PostgreSQL to the host on all interfaces without anyone noticing?|||Luật docker-compose của đội chỉ đọc dạng chuỗi ngắn của ports (ví dụ \"5432:5432\"). CI xanh. Dịch vụ nào dưới đây vẫn công bố PostgreSQL ra máy chủ trên mọi giao diện mà không ai hay?",
             "options": [
               "ports: [\"127.0.0.1:5432:5432\"]|||ports: [\"127.0.0.1:5432:5432\"]",
-              "expose: [\"5432\"] and no ports key at all|||expose: [\"5432\"] và không có khoá ports nào",
-              "ports: a long-form entry with target: 5432, published: 5433 and no host_ip|||ports: một mục dạng dài với target: 5432, published: 5433 và không có host_ip",
+              "expose: [\"5432\"] on the db service, and no ports key at all|||expose: [\"5432\"] ở dịch vụ db, và không có khoá ports nào",
+              "ports: long form, target 5432, published 5433, no host_ip|||ports: dạng dài, target 5432, published 5433, không host_ip",
               "ports: [\"[::1]:5432:5432\"]|||ports: [\"[::1]:5432:5432\"]"
             ],
             "correctIndex": 2,
@@ -6447,7 +6525,7 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
           {
             "question": "A Terraform plan (JSON) shows, for a firewall rule whose source range is computed from another resource: after.input.cidr_blocks = [null] and after_unknown.input.cidr_blocks = [true]. The rule \"deny when cidr_blocks contains 0.0.0.0/0\" reports 0 violations. What should the policy do?|||Một plan Terraform (JSON) cho luật tường lửa có dải nguồn tính ra từ tài nguyên khác ghi: after.input.cidr_blocks = [null] và after_unknown.input.cidr_blocks = [true]. Luật \"từ chối khi cidr_blocks chứa 0.0.0.0/0\" báo 0 vi phạm. Chính sách nên làm gì?",
             "options": [
-              "Also fail when the source range is unknown at plan time, and ask for a constant range|||Cũng từ chối khi dải nguồn chưa biết lúc plan, và yêu cầu viết dải cố định",
+              "Also fail when the source range is unknown at plan time|||Cũng từ chối khi dải nguồn chưa biết lúc plan",
               "Pass it: null is not 0.0.0.0/0, so nothing is open|||Cho qua: null không phải 0.0.0.0/0 nên chưa có gì bị mở",
               "Check it after terraform apply on the real state instead, because plans are unreliable|||Kiểm sau terraform apply trên trạng thái thật, vì plan không đáng tin",
               "Pass it but print a warning, because unknown values are common in plans|||Cho qua nhưng in cảnh báo, vì giá trị chưa biết rất hay gặp trong plan"
@@ -6459,10 +6537,10 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
           {
             "question": "On 1 Dec the release gate was green for artifact sha256:21fef74f947b. On 8 Dec, same artifact, same commit, the gate is red: BLOCK SCA-0101 (critical). A colleague says the scanner is flaky and wants to rerun until it passes. What is the right reading and the right first action?|||Ngày 01/12 cổng phát hành xanh cho artifact sha256:21fef74f947b. Ngày 08/12, cùng artifact, cùng commit, cổng đỏ: BLOCK SCA-0101 (critical). Đồng nghiệp bảo máy quét chập chờn và muốn chạy lại tới khi qua. Cách đọc đúng và việc đầu tiên cần làm là gì?",
             "options": [
-              "Rerun until green: the code did not change, so the result must be noise|||Chạy lại tới khi xanh: mã không đổi nên kết quả chỉ là nhiễu",
-              "Point the scanner at the advisory database of 1 Dec so the result matches|||Trỏ máy quét về cơ sở dữ liệu tư vấn của ngày 01/12 cho kết quả khớp",
+              "Rerun until green: neither the code nor the artifact changed, so the red result must be noise|||Chạy lại tới khi xanh: cả mã lẫn artifact đều không đổi nên kết quả đỏ chỉ là nhiễu",
+              "Point the scanner at the advisory database of 1 Dec, so that the result matches the first run|||Trỏ máy quét về cơ sở dữ liệu tư vấn của ngày 01/12, để kết quả khớp với lần chạy đầu",
               "Request a waiver so it ships today, even though a patched version exists|||Xin ngoại lệ để phát hành ngay hôm nay, dù đã có bản vá",
-              "Read it as new knowledge: an advisory appeared after 1 Dec; upgrade the dependency, rebuild, release the new digest|||Đọc đây là hiểu biết mới: có tư vấn công bố sau 01/12; nâng phiên bản, dựng lại, phát hành digest mới"
+              "New knowledge, not noise: upgrade the dependency, rebuild, release the new digest|||Đây là hiểu biết mới, không phải nhiễu: nâng gói, dựng lại, phát hành digest mới"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -6472,7 +6550,7 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
             "question": "Gate policy (illustrative numbers of the course): secrets cannot be waived; requester and approver must differ; maximum waiver length is 14 days for critical and 30 for high. The PR gate sees four waivers (W-001 sca/high, cuong asks, champion-lan approves, 30 days; W-002 secret/high, cuong asks, champion-lan approves, 30 days; W-003 sast/high, cuong asks and approves, 30 days; W-004 sca/critical, cuong asks, champion-lan approves, 60 days). Which waiver does the gate accept?|||Chính sách cổng (số minh hoạ của khoá): bí mật không được xin ngoại lệ; người xin và người duyệt phải khác nhau; ngoại lệ dài tối đa 14 ngày cho critical và 30 ngày cho high. Cổng PR thấy bốn ngoại lệ (W-001 sca/high, cuong xin, champion-lan duyệt, 30 ngày; W-002 secret/high, cuong xin, champion-lan duyệt, 30 ngày; W-003 sast/high, cuong vừa xin vừa duyệt, 30 ngày; W-004 sca/critical, cuong xin, champion-lan duyệt, 60 ngày). Cổng chấp nhận ngoại lệ nào?",
             "options": [
               "W-002: it is only a test key and the reason is written down|||W-002: chỉ là khoá thử và lý do đã được ghi",
-              "W-001: a high, a different approver, a length inside the cap for high|||W-001: mức high, người duyệt khác người xin, độ dài nằm trong trần của high",
+              "W-001: a high, a different approver, a length inside the cap|||W-001: mức high, người duyệt khác, độ dài nằm trong trần",
               "W-003: it states a clear reason (\"urgent, fix later\")|||W-003: có lý do rõ ràng (\"gấp, sửa sau\")",
               "W-004: a champion approved it and a critical deserves the longest waiver|||W-004: champion đã duyệt và lỗi critical đáng được ngoại lệ dài nhất"
             ],
@@ -6483,8 +6561,8 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
           {
             "question": "A pull request adds a file with a secret and, in the same PR, edits the rules that grade it (a commit lowers the secret rule from block to warn, another edits the gate engine). Which setup keeps the PR gate red?|||Một pull request thêm tệp có bí mật và, trong cùng PR, sửa luật chấm chính nó (một commit hạ luật bí mật từ block xuống warn, một commit khác sửa engine của cổng). Cách thiết lập nào giữ cổng PR đỏ?",
             "options": [
-              "Read both the policy and the engine from the base branch main, and require the security owners to review those paths|||Đọc cả chính sách lẫn engine từ nhánh gốc main, và bắt người của security duyệt các đường dẫn đó",
-              "Read gates.yml from the PR tree, so the rules ship together with the change|||Đọc gates.yml từ cây của PR, để luật đi cùng thay đổi",
+              "Read both policy and engine from main, with security owners reviewing those paths|||Đọc cả chính sách lẫn engine từ main, và đội security duyệt các đường dẫn đó",
+              "Read gates.yml from the PR tree, so that the rules always ship together with the change|||Đọc gates.yml từ cây của PR, để luật luôn đi cùng với thay đổi mà nó chấm",
               "Read gates.yml from main but run the engine from the PR tree, so contributors can improve it|||Đọc gates.yml từ main nhưng chạy engine từ cây của PR, để người đóng góp cải tiến được",
               "Protect only gates.yml with CODEOWNERS and leave the engine file open to any PR|||Chỉ bảo vệ gates.yml bằng CODEOWNERS và để tệp engine mở cho mọi PR"
             ],
@@ -6495,10 +6573,10 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
           {
             "question": "An evidence bundle for release v1.1.0 (which had 1 critical finding) is shown to an auditor. Its sca.json says 0 critical. The signature verifies with the pinned key, every file hash matches the manifest and rebuilding from the commit gives the same digest. Which extra check exposes the forgery?|||Gói bằng chứng của bản phát hành v1.1.0 (bản có 1 phát hiện critical) được đưa cho kiểm toán viên. sca.json trong gói ghi 0 critical. Chữ ký xác minh được bằng khoá đã ghim, mọi băm tệp khớp manifest và dựng lại từ commit ra đúng digest. Phép kiểm bổ sung nào lật tẩy việc làm giả?",
             "options": [
-              "Recompute every file hash with a longer algorithm such as SHA-512|||Tính lại mọi băm tệp bằng thuật toán dài hơn như SHA-512",
+              "Recompute every file hash with a longer algorithm such as SHA-512 and compare again|||Tính lại mọi băm tệp bằng thuật toán dài hơn như SHA-512 rồi so lại lần nữa",
               "Compare file modification times: a newer sca.json means a newer scan|||So thời điểm sửa tệp: sca.json mới hơn nghĩa là quét mới hơn",
               "Verify the signature a second time with the same pinned key|||Xác minh chữ ký lần thứ hai bằng cùng khoá đã ghim",
-              "Check that every file in the bundle names the same commit as the manifest and the release being deployed|||Kiểm mọi tệp trong gói đều ghi cùng commit với manifest và với bản đang được deploy"
+              "Check that every file names the same commit as the manifest and the release|||Kiểm mọi tệp đều ghi cùng commit với manifest và bản phát hành"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -6507,8 +6585,8 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
           {
             "question": "The auditor runs the verifier on the deploy ledger (each line stores the hash of the previous line) and gets {\"ok\":true}. A person with write access to the whole file may have changed the reviewer on line 1. Does ok:true prove the ledger is untouched, and what do you do?|||Kiểm toán viên chạy máy kiểm trên sổ cái deploy (mỗi dòng lưu băm của dòng trước) và nhận {\"ok\":true}. Người có quyền ghi cả tệp có thể đã đổi người duyệt ở dòng 1. ok:true có chứng minh sổ cái còn nguyên không, và bạn làm gì?",
             "options": [
-              "Yes: each line stores the previous hash, so any edit would break the chain|||Có: mỗi dòng lưu băm dòng trước nên mọi sửa đổi đều làm đứt chuỗi",
-              "No: whoever can write the file can recompute every hash; compare the last hash with a copy pinned elsewhere|||Không: ai ghi được tệp thì tính lại được mọi băm; so băm cuối với bản đã ghim ở nơi khác",
+              "Yes: each line stores the hash of the previous line, so any edit on line 1 would break the chain|||Có: mỗi dòng lưu băm của dòng trước, nên mọi sửa đổi ở dòng 1 đều làm đứt chuỗi băm",
+              "No: whoever can write the file can recompute every hash; compare with a pinned copy|||Không: ai ghi được tệp thì tính lại được mọi băm; so với bản ghim ở nơi khác",
               "No: switch the chain to a longer hash such as SHA-512|||Không: đổi chuỗi sang băm dài hơn như SHA-512",
               "Yes, provided the verifier gives the same answer when run twice|||Có, miễn là máy kiểm cho cùng kết quả khi chạy hai lần"
             ],
@@ -6519,9 +6597,9 @@ máy kiểm đối chiếu khoá ghim : [KEY]</div>
           {
             "question": "In the lab 9.4 starter, the bundle checker reads pubkey.pem from inside the bundle and verifies the signature with it. A stranger builds a clean bundle (0 critical), signs it with their own key and ships their own pubkey.pem. The checker reports nothing. What is the fix?|||Trong mã khởi đầu của lab 9.4, máy kiểm gói đọc pubkey.pem nằm TRONG gói và xác minh chữ ký bằng nó. Một người lạ dựng gói sạch (0 critical), ký bằng khoá của họ và kèm pubkey.pem của họ. Máy kiểm không báo gì. Cách sửa là gì?",
             "options": [
-              "Sign the bundle twice and ship both public keys inside the bundle|||Ký gói hai lần và kèm cả hai khoá công khai trong gói",
+              "Sign the bundle twice with two keys and ship both public keys inside it|||Ký gói hai lần bằng hai khoá và kèm cả hai khoá công khai trong gói",
               "Move pubkey.pem to a subfolder of the same bundle|||Chuyển pubkey.pem vào một thư mục con của chính gói",
-              "Compare the key with a fingerprint pinned beforehand outside the bundle and reject any other key|||So khoá với dấu vân tay đã ghim từ trước ở ngoài gói và từ chối mọi khoá khác",
+              "Compare the key with a fingerprint pinned outside the bundle|||So khoá với dấu vân tay đã ghim ở ngoài gói",
               "Encrypt manifest.sig so that strangers cannot read it|||Mã hoá manifest.sig để người lạ không đọc được"
             ],
             "correctIndex": 2,

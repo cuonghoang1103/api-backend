@@ -6,13 +6,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -31,7 +31,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-2-quality-attributes",
     "ten": "3.2 — Quality attributes & đánh đổi",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -39,13 +39,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-2-mot-may",
     "ten": "8.2 — Đo API của bạn: một bài test tải, và nút thắt thật đầu tiên",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -56,13 +56,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-2-mot-may",
     "ten": "8.2 — Đo API của bạn: một bài test tải, và nút thắt thật đầu tiên",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -81,13 +81,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-2-gioi-han-nhan-ban",
     "ten": "11.2 — Nhân bản cho bạn cái gì, và không cho cái gì",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -98,13 +98,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -112,9 +112,21 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-2-quality-attributes",
     "ten": "3.2 — Quality attributes & đánh đổi",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — System design bằng lời đời thường, lịch sử, và những lần ra mắt sập",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-0-1-cai-dat",
+    "ten": "0.1 — Bộ đồ nghề: sơ đồ, bảng ước lượng và một stack chạy trên máy",
+    "nguon": "System Design in Practice · Mục 0",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -125,25 +137,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-6-1-xac-thuc",
     "ten": "6.1 — Xác thực: session, JWT, API key, OAuth — tự dựng rồi tự tấn công",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-6-2-phan-quyen",
     "ten": "6.2 — Phân quyền và truy cập theo đối tượng (BOLA): khai thác, vá, ma trận",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-6-3-owasp-api",
     "ten": "6.3 — OWASP API Security Top 10 (2023) trên LabFlow, thành bộ kiểm tự động",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-6-1-tls-la-gi",
     "ten": "6.1 — TLS bảo đảm điều gì, và lịch sử từ SSL tới TLS 1.3",
     "nguon": "Networking for Developers · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -154,25 +166,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-2-rut-gon-link",
     "ten": "11.2 — Phỏng vấn: rút gọn link (1) — yêu cầu, hợp đồng và mã ngắn",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-3-chat",
     "ten": "11.5 — Phỏng vấn: thiết kế API cho chat",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-3-feed-chat",
     "ten": "11.4 — Phỏng vấn: thiết kế API cho news feed",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-7-lab",
@@ -189,19 +201,19 @@
     "href": "/courses/redis/learn?lessonSlug=rd-6-4-nhat-quan",
     "ten": "6.4 — Nhất quán: khi bộ đệm và cơ sở dữ liệu nói khác nhau",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-2-gioi-han-nhan-ban",
     "ten": "11.2 — Nhân bản cho bạn cái gì, và không cho cái gì",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -212,7 +224,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-1-nhan-ban",
@@ -224,13 +236,13 @@
     "href": "/courses/redis/learn?lessonSlug=rd-11-3-sentinel",
     "ten": "11.3 — Sentinel: tự động chuyển đổi",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-2-gioi-han-nhan-ban",
     "ten": "11.2 — Nhân bản cho bạn cái gì, và không cho cái gì",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -241,19 +253,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-suy-giam",
     "ten": "8.6 — Tính sẵn sàng trong hợp đồng (2/2): suy giảm có chủ đích, readiness, và client biết đọc luật",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -264,25 +276,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-1-phan-giai",
     "ten": "3.1 — Phân giải: stub, recursive resolver, root, TLD, authoritative",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-2-ban-ghi",
     "ten": "3.2 — Các loại bản ghi lập trình viên đụng tới",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-3-ttl-cache",
     "ten": "3.3 — TTL, cache và vì sao đổi DNS lại chậm",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-3-4-anycast-geodns",
     "ten": "3.4 — Anycast, GeoDNS và cân bằng tải bằng DNS",
     "nguon": "Networking for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-1-ten-mien-dns",
@@ -299,13 +311,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
     "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=cache-layers",
@@ -328,13 +340,13 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
     "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -345,19 +357,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
     "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-4-gioi-han-cdn",
     "ten": "8.4 — Giới hạn của CDN: timeout, kích thước và nội dung động",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -368,19 +380,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass",
     "ten": "3.1 — proxy_pass, và cái dấu gạch chéo viết lại đường dẫn",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-2-reverse-proxy-tls",
@@ -403,7 +415,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
@@ -420,19 +432,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-5-chia-se",
     "ten": "12.4 — Hai instance, một sự thật: dùng chung rate limit, idempotency, ETag và vé",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-16-4-cluster-mo-rong",
     "ten": "16.4 — Mở rộng theo chiều ngang: 3,4× với việc CPU, 1,06× với việc I/O",
     "nguon": "Node.js · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-cluster",
@@ -449,19 +461,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
     "ten": "10.2 — Thuật toán chia và kiểm tra sức khoẻ",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream",
     "ten": "9.1 — Khối upstream và bốn cách chọn máy",
     "nguon": "Nginx · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-14-2-hai-may-can-bang-tai",
@@ -484,19 +496,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-2-thuat-toan",
     "ten": "10.2 — Thuật toán chia và kiểm tra sức khoẻ",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-9-1-khoi-upstream",
     "ten": "9.1 — Khối upstream và bốn cách chọn máy",
     "nguon": "Nginx · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-9-2-dinh-tuyen-dinh",
     "ten": "9.2 — Định tuyến dính, và cái chữ cứu được 47% người dùng của bạn",
     "nguon": "Nginx · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-5-lab-lb-labflow",
@@ -513,13 +525,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-4-monolith-hay-tach",
     "ten": "18.4 — Khối nguyên hay tách dịch vụ: quyết định bằng số",
     "nguon": "Node.js · Chương 18",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -527,7 +539,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-7-2-modern-arch",
     "ten": "7.2 — Kiến trúc hiện đại: clean architecture, DDD & microservices",
     "nguon": "Software Architecture and Design · Chương 7",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -559,7 +571,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -567,19 +579,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-2-to-chuc-ma-nguon",
     "ten": "18.2 — Tổ chức theo tính năng, và cái file 3.607 dòng",
     "nguon": "Node.js · Chương 18",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-1-l4-l7",
     "ten": "10.1 — Cân bằng tải L4 và L7",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -590,19 +602,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-4-chon-he-nao",
     "ten": "17.4 — Chọn hệ nào?",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/dbd301-advanced-database/learn?lessonSlug=dbd301-7-1-nosql-distributed",
@@ -621,31 +633,31 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
     "ten": "9.4 — Định danh, phân trang và bộ lọc sống sót qua sharding",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-4-phan-manh",
     "ten": "15.4 — Phân mảnh: một bảng, nhiều mảnh",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-4-cluster",
     "ten": "11.4 — Cluster: 16384 ô và cái giá của chúng",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -656,13 +668,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-4-materialized-view",
     "ten": "12.4 — Materialized view: đánh đổi độ tươi lấy tốc độ",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -726,7 +738,7 @@
     "href": "/courses/redis/learn?lessonSlug=rd-2-1-dat-ten-khoa",
     "ten": "2.1 — Thiết kế tên khoá",
     "nguon": "Redis · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-2-2-het-han",
@@ -749,7 +761,7 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-17-3-mongodb-vs-jsonb",
     "ten": "17.3 — Document MongoDB và JSONB của PostgreSQL",
     "nguon": "PostgreSQL · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-13-1-jsonb",
@@ -761,7 +773,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/mongodb",
@@ -804,13 +816,13 @@
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-4-materialized-view",
     "ten": "12.4 — Materialized view: đánh đổi độ tươi lấy tốc độ",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-12-3-view",
     "ten": "12.3 — View: một truy vấn có tên",
     "nguon": "PostgreSQL · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -850,7 +862,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-cache-aside",
@@ -859,16 +871,22 @@
     "kieu": "mo-phong"
    },
    {
+    "href": "/courses/system-design/learn?lessonSlug=sysd-3-2-cache",
+    "ten": "3.2 — Mẫu cache: aside, read/write-through, write-behind; giẫm đạp và hot key",
+    "nguon": "System Design in Practice · Chương 3",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/redis/learn?lessonSlug=rd-6-3-giam-dap",
     "ten": "6.3 — Giẫm đạp: khi một lần trượt bộ đệm hạ gục cơ sở dữ liệu",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -885,19 +903,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-cache",
     "ten": "9.1 — Cache HTTP cho API: Cache-Control, ETag và 304",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
     "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-5-1-bat-bo-dem",
     "ten": "5.1 — Bật bộ đệm lên, và cái khoá được làm từ gì",
     "nguon": "Nginx · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -908,25 +926,25 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-2-cache-dung",
     "ten": "8.2 — Khoá cache, TTL và xoá cache cho đúng",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-5-5-phuc-vu-ban-cu",
     "ten": "5.5 — Phục vụ bản cũ: đứng vững trong khi backend đã ngã",
     "nguon": "Nginx · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-3-giam-dap",
     "ten": "6.3 — Giẫm đạp: khi một lần trượt bộ đệm hạ gục cơ sở dữ liệu",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -937,25 +955,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-2-day-khoa-cu",
     "ten": "6.2 — Đẩy khoá cũ: năm chiến lược, xếp hạng",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-5-do-bo-dem",
     "ten": "6.5 — Đo bộ đệm: nó có giúp gì không đã?",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=caching",
@@ -978,19 +996,19 @@
     "href": "/courses/redis/learn?lessonSlug=rd-6-4-nhat-quan",
     "ten": "6.4 — Nhất quán: khi bộ đệm và cơ sở dữ liệu nói khác nhau",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-5-do-bo-dem",
     "ten": "6.5 — Đo bộ đệm: nó có giúp gì không đã?",
     "nguon": "Redis · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-1-redis-co-ban",
     "ten": "12.1 — Redis thực chất là gì, và thời gian trôi đi đâu",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1001,25 +1019,25 @@
     "href": "/courses/redis/learn?lessonSlug=rd-8-5-chon-cong-cu",
     "ten": "8.5 — Chọn: Pub/Sub, Stream, list hay một broker thật",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi",
     "ten": "13.1 — Request không phải chỗ để làm việc nặng",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-2-bullmq-co-ban",
     "ten": "13.2 — BullMQ: Queue, Worker, và một job thực chất là gì trong Redis",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=microservices",
@@ -1036,25 +1054,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-5-worker-chet-va-van-hanh",
     "ten": "13.5 — Khi worker chết: job treo, deploy và dọn dẹp",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1065,25 +1083,31 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
     "ten": "10.1 — API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi",
     "ten": "13.1 — Request không phải chỗ để làm việc nặng",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-2-bullmq-co-ban",
     "ten": "13.2 — BullMQ: Queue, Worker, và một job thực chất là gì trong Redis",
     "nguon": "Node.js · Chương 13",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-0-8-bat-dau-tai-day",
+    "ten": "Bắt đầu tại đây (1/2) — Hàng đợi và việc chạy nền là gì, vì sao app thật nào cũng có",
+    "nguon": "Queues & Background Jobs · Mục 0",
     "kieu": "bai-doc"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-5-worker-chet-va-van-hanh",
     "ten": "13.5 — Khi worker chết: job treo, deploy và dọn dẹp",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-7-lab",
@@ -1100,13 +1124,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -1117,10 +1141,16 @@
     "kieu": "mo-phong"
    },
    {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-4-3-event-driven-style",
+    "ten": "4.3 — Kiến trúc hướng sự kiện như một phong cách: topology broker và mediator",
+    "nguon": "Software Architecture · Chương 4",
+    "kieu": "bai-doc"
+   },
+   {
     "href": "/courses/redis/learn?lessonSlug=rd-8-2-stream",
     "ten": "8.2 — Stream: cuốn nhật ký biết nhớ",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1131,19 +1161,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-11-2-cron-timer",
     "ten": "11.2 — Hẹn giờ: cron và timer của systemd",
     "nguon": "Linux & Bash · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/github-actions/learn?lessonSlug=ga-1-3-lich-cron",
     "ten": "1.3 — schedule, và nó THẬT SỰ trễ tới đâu",
     "nguon": "GitHub Actions · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1154,25 +1184,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
     "ten": "10.1 — API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-3-realtime",
     "ten": "10.4 — API thời gian thực: polling, SSE hay WebSocket — chọn hợp đồng",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-9-1-polling-sse",
     "ten": "9.1 — Polling, long polling và Server-Sent Events",
     "nguon": "Networking for Developers · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1183,7 +1213,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-stream",
@@ -1195,13 +1225,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1212,25 +1242,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-2-bullmq-co-ban",
     "ten": "13.2 — BullMQ: Queue, Worker, và một job thực chất là gì trong Redis",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-3-thu-lai-va-idempotent",
     "ten": "13.3 — Thất bại: thử lại, backoff, và cú trừ tiền chạy ba lần",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi",
     "ten": "13.1 — Request không phải chỗ để làm việc nặng",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1247,19 +1277,19 @@
     "href": "/courses/redis/learn?lessonSlug=rd-8-2-stream",
     "ten": "8.2 — Stream: cuốn nhật ký biết nhớ",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-5-chon-cong-cu",
     "ten": "8.5 — Chọn: Pub/Sub, Stream, list hay một broker thật",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1270,25 +1300,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi",
     "ten": "13.1 — Request không phải chỗ để làm việc nặng",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-3-mo-rong",
     "ten": "12.5 — Làm nó chịu tải: cache, transactional outbox và hàng đợi thông báo",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1299,19 +1329,19 @@
     "href": "/courses/redis/learn?lessonSlug=rd-8-3-consumer-group",
     "ten": "8.3 — Nhóm tiêu thụ: các worker tranh việc, làm cho đúng",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-2-bullmq-co-ban",
     "ten": "13.2 — BullMQ: Queue, Worker, và một job thực chất là gì trong Redis",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1322,13 +1352,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=pub-sub",
     "ten": "Pub/Sub — một sự kiện, nhiều người nghe",
     "nguon": "Xưởng mô phỏng",
     "kieu": "mo-phong"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-2-choreography-orchestration",
+    "ten": "8.2 — Vũ đạo (choreography) vs điều phối (orchestration)",
+    "nguon": "Software Architecture · Chương 8",
+    "kieu": "bai-doc"
    }
   ]
  },
@@ -1345,13 +1381,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-10-2-object-storage-presigned",
     "ten": "10.2 — Object storage và URL ký sẵn",
     "nguon": "Node.js · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1362,19 +1398,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
     "ten": "10.1 — API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-3-realtime",
     "ten": "10.4 — API thời gian thực: polling, SSE hay WebSocket — chọn hợp đồng",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-4-webhook",
     "ten": "10.5 — Thiết kế webhook (1): bên gửi — chữ ký, thử lại và nhật ký giao",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1391,7 +1427,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-5-pubsub-streams",
     "ten": "12.5 — Pub/Sub và Streams: tin nhắn đã biến mất",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=pub-sub",
@@ -1403,7 +1439,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1414,13 +1450,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/data-structures-and-algorithms/learn?lessonSlug=csd201-priority-queue-heap",
     "ten": "2.5 — Hàng đợi ưu tiên & Heap",
     "nguon": "Data Structures and Algorithms · Chương 2",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "CSD201"
    }
@@ -1433,19 +1469,19 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-1-bat-tay",
     "ten": "4.1 — Bắt tay ba bước và đóng kết nối",
     "nguon": "Networking for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-5-1-udp",
     "ten": "5.1 — UDP: gửi rồi quên",
     "nguon": "Networking for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-5-2-quic",
     "ten": "5.2 — QUIC: tầng vận chuyển dựng lại trên UDP",
     "nguon": "Networking for Developers · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=tcp-handshake",
@@ -1468,7 +1504,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-7-4-khac",
     "ten": "7.5 — GraphQL và gRPC: khi REST không phải câu trả lời, đo trên LabFlow",
     "nguon": "API & System Design · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-0-8-bat-dau-tai-day",
@@ -1480,7 +1516,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1491,7 +1527,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
     "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-1-2-phuong-thuc",
@@ -1503,7 +1539,7 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=spam-click",
@@ -1532,13 +1568,13 @@
     "href": "/courses/web-foundations/learn?lessonSlug=wf-6-2-http-methods",
     "ten": "6.2 — HTTP method: request định làm gì",
     "nguon": "Nền tảng Lập trình Web · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-6-1-tai-nguyen-phuong-thuc",
     "ten": "6.1 — Tài nguyên, phương thức, và REST thật sự là gì",
     "nguon": "Node.js · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-1-1-tai-nguyen",
@@ -1570,13 +1606,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-2-mot-may",
     "ten": "8.2 — Đo API của bạn: một bài test tải, và nút thắt thật đầu tiên",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-16-2-nut-that-that-su",
     "ten": "16.2 — Thời gian thật sự nằm ở đâu: 97,8% trong một dòng",
     "nguon": "Node.js · Chương 16",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-blocking",
@@ -1593,13 +1629,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-2-payload",
     "ten": "8.3 — Chậm do thiết kế: kích thước payload, chọn trường và nén",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-3-4-sap-xep",
     "ten": "3.4 — Sắp xếp, chọn trường và nhúng quan hệ: danh sách cho phép, con trỏ theo cách sắp, vấn đề N+1",
     "nguon": "API & System Design · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=n-plus-one",
@@ -1611,13 +1647,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-7-4-quan-he-va-n-plus-1",
     "ten": "7.4 — Quan hệ, và bẫy N+1 đo bằng số thật",
     "nguon": "Node.js · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-2-n-cong-1",
     "ten": "9.2 — N+1 ở đủ mọi dạng",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1628,19 +1664,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-3-rate-limit",
     "ten": "5.3 — Giới hạn tần suất và hạn mức: xô token, header RateLimit, bẫy proxy",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rate-limit",
@@ -1657,19 +1693,19 @@
     "href": "/courses/prisma-orm/learn?lessonSlug=pr-9-4-connection-pool",
     "ten": "9.4 — Connection pool, tính bằng số học",
     "nguon": "Prisma ORM · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-4-5-keepalive-pool",
     "ten": "4.5 — Keep-alive, pool kết nối và timeout trong code của bạn",
     "nguon": "Networking for Developers · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-2-xay-dung",
     "ten": "12.3 — Dựng trên PostgreSQL: một pool, transaction và luật do CSDL giữ",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-14-1-gia-ket-noi",
@@ -1686,19 +1722,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
     "ten": "9.4 — Định danh, phân trang và bộ lọc sống sót qua sharding",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1709,19 +1745,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-cache",
     "ten": "9.1 — Cache HTTP cho API: Cache-Control, ETag và 304",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-12-2-cache-aside",
     "ten": "12.2 — Cache-aside: khuôn mẫu và bốn lần nó phản chủ",
     "nguon": "Node.js · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-6-1-bon-khuon",
@@ -1744,19 +1780,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-3-rate-limit",
     "ten": "5.3 — Giới hạn tần suất và hạn mức: xô token, header RateLimit, bẫy proxy",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-4-da-loi",
     "ten": "3.4 — Đa lõi, affinity, NUMA và giới hạn CPU trong container",
     "nguon": "Operating Systems for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-7-1-limit-req",
     "ten": "7.1 — limit_req: ba chế độ burst, ba cái site khác hẳn nhau",
     "nguon": "Nginx · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1767,25 +1803,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-2-4-chan-event-loop",
     "ten": "2.4 — Chặn event loop: đo bằng số thật",
     "nguon": "Node.js · Chương 2",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-10-2-blocking",
     "ten": "10.2 — Năm cách chờ dữ liệu: các mô hình I/O của Stevens bằng code thật",
     "nguon": "Operating Systems for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-2-mot-may",
     "ten": "8.2 — Đo API của bạn: một bài test tải, và nút thắt thật đầu tiên",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-1-4-bat-dong-bo",
     "ten": "1.4 — Bất đồng bộ: callback, Promise, async/await",
     "nguon": "Node.js · Chương 1",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-blocking",
@@ -1805,7 +1841,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-1-vi-sao",
@@ -1817,21 +1853,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
-   },
-   {
-    "href": "/courses/iao202-information-assurance-overview/learn?lessonSlug=iao202-4-1-monitoring-defense",
-    "ten": "4.1 — Giám sát & phòng thủ",
-    "nguon": "Information Assurance Overview · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAO202"
+    "kieu": "video"
    }
   ]
  },
@@ -1860,7 +1888,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-4-metrics-prometheus",
     "ten": "15.4 — Metric, và cái nhãn ngốn 939MB",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1877,19 +1905,19 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-8-2-tu-ban-vao-chan",
     "ten": "8.2 — Lượt thăm dò liveness khởi động lại một dịch vụ khoẻ mạnh",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-6-health-check-canh-bao",
     "ten": "15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-suy-giam",
     "ten": "8.6 — Tính sẵn sàng trong hợp đồng (2/2): suy giảm có chủ đích, readiness, và client biết đọc luật",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1900,19 +1928,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-9-3-slo-va-toc-do-dot",
     "ten": "9.3 — SLO, ngân sách lỗi, tốc độ đốt",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-8-5-kiem-tu-ben-ngoai",
     "ten": "8.5 — Kiểm từ bên ngoài, chỗ người dùng đứng",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1923,13 +1951,13 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-1-so-lieu",
     "ten": "8.1 — Ngân sách độ trễ: thời gian của một lời gọi API đi đâu?",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-3-histogram",
     "ten": "4.3 — Histogram: một phân vị với giá 104 byte",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-1-bon-loai-chi-so",
@@ -1947,7 +1975,7 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-4-metrics-prometheus",
     "ten": "15.4 — Metric, và cái nhãn ngốn 939MB",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1955,18 +1983,10 @@
   "body": "**Security Monitoring** là theo dõi liên tục nhật ký xác thực, truy cập và hành vi bất thường để phát hiện tấn công hoặc vi phạm chính sách kịp thời. Phòng thủ chặn được phần lớn tấn công; giám sát cho bạn biết khi phòng thủ bị vượt qua hoặc đang bị thử.\n\n### Vì sao cần biết\nNhiều vụ xâm nhập bị phát hiện sau hàng tháng, và thường do bên ngoài báo. Rút ngắn thời gian từ lúc bị xâm nhập đến lúc phát hiện làm giảm đáng kể thiệt hại.\n\n### Ý chính\n- **Nguồn dữ liệu**: log xác thực (đăng nhập thành công/thất bại, đổi mật khẩu, đổi quyền), log truy cập ứng dụng và proxy/WAF, log firewall, log hạ tầng cloud (ai tạo/xoá tài nguyên), log audit trong database.\n- **Tín hiệu điển hình**: nhiều lần đăng nhập thất bại (brute force, credential stuffing), đăng nhập từ vị trí/thiết bị lạ, truy cập hàng loạt id liên tiếp (dò IDOR), lỗi 401/403 tăng đột biến, leo thang quyền, lượng dữ liệu tải xuống bất thường.\n- **Tập trung hoá**: gom log về một chỗ (SIEM hoặc kho log tập trung) để đối chiếu giữa nguồn và giữ lâu hơn máy bị xâm nhập có thể xoá.\n- **Cảnh báo theo luật** (ví dụ 10 lần thất bại trong 1 phút từ một IP) kết hợp phát hiện bất thường so với hành vi thường ngày.\n- Có **quy trình ứng phó sự cố**: phát hiện, ngăn chặn, khôi phục, rút kinh nghiệm.\n- **Quyền riêng tư**: không ghi mật khẩu, token, dữ liệu cá nhân thừa vào log; giới hạn người xem log.\n\n### Lỗi hay gặp\n- Thu log nhưng không ai xem, hoặc không có cảnh báo trên chúng.\n- Log chỉ nằm trên chính máy có thể bị kẻ tấn công xoá.\n- Cảnh báo quá ồn nên bị tắt tiếng.\n- Thiếu id tương quan (request id, user id) để lần theo dấu vết một phiên đáng ngờ.",
   "lessons": [
    {
-    "href": "/courses/iao202-information-assurance-overview/learn?lessonSlug=iao202-4-1-monitoring-defense",
-    "ten": "4.1 — Giám sát & phòng thủ",
-    "nguon": "Information Assurance Overview · Chapter 4",
-    "kieu": "bai-doc",
-    "academy": true,
-    "ma": "IAO202"
-   },
-   {
     "href": "/courses/api-design/learn?lessonSlug=api-6-3-owasp-api",
     "ten": "6.3 — OWASP API Security Top 10 (2023) trên LabFlow, thành bộ kiểm tự động",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1977,13 +1997,13 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-5-thu-thap-cai-gi",
     "ten": "4.5 — Thật ra thì nên thu thập chỉ số nào",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-4-4-luc-luong-nhan",
     "ten": "4.4 — Lực lượng nhãn: cách bạn tự làm sập hệ thống theo dõi của mình",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -1994,7 +2014,7 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-0-2-ba-tru-cot",
     "ten": "0.2 — Ba trụ cột, và cái thứ tư ai cũng quên",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Mục 0",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-1-1-tu-console-toi-json",
@@ -2006,19 +2026,19 @@
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-3-4-trace-context",
     "ten": "3.4 — W3C Trace Context: cái id mà người khác cũng hiểu",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/observability-monitoring/learn?lessonSlug=obs-6-2-otel-trong-node",
     "ten": "6.2 — OpenTelemetry trong Node, và việc tự-đo-đạc thật ra làm gì",
     "nguon": "Observability & Monitoring (Node.js trên VPS) · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-5-opentelemetry-trace",
     "ten": "15.5 — Trace: thời gian thật sự đi đâu",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2029,19 +2049,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-suy-giam",
     "ten": "8.6 — Tính sẵn sàng trong hợp đồng (2/2): suy giảm có chủ đích, readiness, và client biết đọc luật",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-3-thu-lai-va-idempotent",
     "ten": "13.3 — Thất bại: thử lại, backoff, và cú trừ tiền chạy ba lần",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-retry-idempotent",
@@ -2058,12 +2078,18 @@
     "href": "/courses/api-design/learn?lessonSlug=api-10-2-su-kien",
     "ten": "10.3 — Hợp đồng sự kiện: thiết kế payload, phiên bản và consumer idempotent",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-3-mo-rong",
     "ten": "12.5 — Làm nó chịu tải: cache, transactional outbox và hàng đợi thông báo",
     "nguon": "API & System Design · Chương 12",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-1-bon-nghia",
+    "ten": "8.1 — Bốn nghĩa của \"event-driven\": thông báo, mang theo trạng thái, event sourcing, CQRS",
+    "nguon": "Software Architecture · Chương 8",
     "kieu": "bai-doc"
    }
   ]
@@ -2075,13 +2101,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-18-4-monolith-hay-tach",
     "ten": "18.4 — Khối nguyên hay tách dịch vụ: quyết định bằng số",
     "nguon": "Node.js · Chương 18",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2092,13 +2118,13 @@
     "href": "/courses/nginx/learn?lessonSlug=nginx-3-1-proxy-pass",
     "ten": "3.1 — proxy_pass, và cái dấu gạch chéo viết lại đường dẫn",
     "nguon": "Nginx · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-10-3-reverse-forward",
     "ten": "10.3 — Reverse proxy, forward proxy và đường hầm",
     "nguon": "Networking for Developers · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-2-reverse-proxy-tls",
@@ -2115,25 +2141,25 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-1-vi-sao-hang-doi",
     "ten": "13.1 — Request không phải chỗ để làm việc nặng",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-worker",
     "ten": "10.2 — Hàng đợi và worker: việc bất đồng bộ thật sự chạy ở đâu",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-10-1-hang-doi",
     "ten": "10.1 — API bất đồng bộ: 202 Accepted, tài nguyên công việc và hỏi lại",
     "nguon": "API & System Design · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-8-3-consumer-group",
     "ten": "8.3 — Nhóm tiêu thụ: các worker tranh việc, làm cho đúng",
     "nguon": "Redis · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=microservices",
@@ -2150,31 +2176,31 @@
     "href": "/courses/api-design/learn?lessonSlug=api-9-3-sharding",
     "ten": "9.4 — Định danh, phân trang và bộ lọc sống sót qua sharding",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-2-db-doc",
     "ten": "9.3 — Đọc-sau-ghi trong hợp đồng API: bản sao đọc và dữ liệu cũ",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-1-server-cache",
     "ten": "9.2 — Cache phía server bằng Redis — và cú giẫm đạp khi khoá hết hạn",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-9-4-nosql",
     "ten": "9.5 — SQL vs NoSQL nhìn từ API: kho dữ liệu định hình endpoint thế nào",
     "nguon": "API & System Design · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2185,19 +2211,19 @@
     "href": "/courses/object-storage/learn?lessonSlug=os-3-3-signed",
     "ten": "3.3 — Signed URL cho private object",
     "nguon": "Object Storage (Cloudflare R2) · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/object-storage/learn?lessonSlug=os-4-1-vi-sao",
     "ten": "4.1 — Vì sao upload trực tiếp từ browser: bypass giới hạn server",
     "nguon": "Object Storage (Cloudflare R2) · Chương 4",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/object-storage/learn?lessonSlug=os-3-1-three-urls",
     "ten": "3.1 — Ba loại URL: API, CDN, signed",
     "nguon": "Object Storage (Cloudflare R2) · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=upload",
@@ -2214,7 +2240,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-12-4-cdn-tep-tinh",
@@ -2226,13 +2252,13 @@
     "href": "/courses/object-storage/learn?lessonSlug=os-3-1-three-urls",
     "ten": "3.1 — Ba loại URL: API, CDN, signed",
     "nguon": "Object Storage (Cloudflare R2) · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-10-4-phuc-vu-media-cache",
     "ten": "10.4 — Phục vụ media trở lại: định dạng, cache và CDN",
     "nguon": "Node.js · Chương 10",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2243,13 +2269,13 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-5-worker-chet-va-van-hanh",
     "ten": "13.5 — Khi worker chết: job treo, deploy và dọn dẹp",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2260,7 +2286,7 @@
     "href": "/courses/software-architecture-and-design/learn?lessonSlug=swd392-3-1-architecture-styles",
     "ten": "3.1 — Các kiểu kiến trúc",
     "nguon": "Software Architecture and Design · Chương 3",
-    "kieu": "bai-doc",
+    "kieu": "video",
     "academy": true,
     "ma": "SWD392"
    },
@@ -2274,6 +2300,12 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-3-2-ong-dan",
     "ten": "3.2 — Ống dẫn: hai chương trình, chạy cùng một lúc",
     "nguon": "Linux & Bash · Chương 3",
+    "kieu": "video"
+   },
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-3-4-pipeline",
+    "ten": "3.4 — Kiến trúc đường ống (pipes and filters)",
+    "nguon": "Software Architecture · Chương 3",
     "kieu": "bai-doc"
    },
    {
@@ -2303,13 +2335,13 @@
     "href": "/courses/linux-bash/learn?lessonSlug=lnx-8-3-bien-moi-truong-bi-mat",
     "ten": "8.3 — Biến môi trường trong thực tế, và bí mật thì đặt ở đâu",
     "nguon": "Linux & Bash · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-7-trien-khai",
     "ten": "12.7 — Checklist triển khai: cấu hình, readiness, tắt êm, log, sao lưu, smoke test",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2326,7 +2358,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-3-4-da-loi",
     "ten": "3.4 — Đa lõi, affinity, NUMA và giới hạn CPU trong container",
     "nguon": "Operating Systems for Developers · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2337,13 +2369,13 @@
     "href": "/courses/redis/learn?lessonSlug=rd-7-5-khoa-phan-tan",
     "ten": "7.5 — Khoá phân tán, và điều nó không thể hứa",
     "nguon": "Redis · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-3-sentinel",
     "ten": "11.3 — Sentinel: tự động chuyển đổi",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2357,7 +2389,7 @@
     "href": "/courses/networking-for-developers/learn?lessonSlug=netdev-8-1-cdn",
     "ten": "8.1 — CDN hoạt động thế nào: edge, origin và PoP",
     "nguon": "Networking for Developers · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2368,19 +2400,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-3-thu-lai-va-idempotent",
     "ten": "13.3 — Thất bại: thử lại, backoff, và cú trừ tiền chạy ba lần",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-5-1-idempotency",
     "ten": "5.1 — Idempotency key cho POST: mất response, đo rồi sửa",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=nodejs-retry-idempotent",
@@ -2409,19 +2441,19 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce",
     "ten": "8.2 — Luồng authorization code kèm PKCE, từng bước một",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-8-4-id-token",
     "ten": "8.4 — ID token so với access token, và bảy phép kiểm",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-8-5-lam-client-that",
     "ten": "8.5 — Làm client thật: nối, gỡ nối, và cái ngày Google sập",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/authentication/learn?lessonSlug=auth-8-6-quiz",
@@ -2438,13 +2470,13 @@
     "href": "/courses/nginx/learn?lessonSlug=nginx-7-5-lop-phong-thu",
     "ten": "7.5 — Một lớp phòng thủ, ráp lại và đem đo",
     "nguon": "Nginx · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-6-3-owasp-api",
     "ten": "6.3 — OWASP API Security Top 10 (2023) trên LabFlow, thành bộ kiểm tự động",
     "nguon": "API & System Design · Chương 6",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2455,25 +2487,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-3-rate-limit",
     "ten": "5.3 — Giới hạn tần suất và hạn mức: xô token, header RateLimit, bẫy proxy",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-3-5-gioi-han-tan-suat",
     "ten": "3.5 — Giới hạn tần suất, bốn cách",
     "nguon": "Redis · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-7-1-limit-req",
     "ten": "7.1 — limit_req: ba chế độ burst, ba cái site khác hẳn nhau",
     "nguon": "Nginx · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/simulation?scenario=rate-limit",
@@ -2496,19 +2528,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-15-6-health-check-canh-bao",
     "ten": "15.6 — Health check, cảnh báo, và chuyện bị gọi dậy lúc 3 giờ sáng",
     "nguon": "Node.js · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-7-trien-khai",
     "ten": "12.7 — Checklist triển khai: cấu hình, readiness, tắt êm, log, sao lưu, smoke test",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-suy-giam",
     "ten": "8.6 — Tính sẵn sàng trong hợp đồng (2/2): suy giảm có chủ đích, readiness, và client biết đọc luật",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2525,18 +2557,26 @@
     "href": "/courses/authentication/learn?lessonSlug=auth-8-2-luong-code-pkce",
     "ten": "8.2 — Luồng authorization code kèm PKCE, từng bước một",
     "nguon": "Authentication · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-7-5-lop-phong-thu",
     "ten": "7.5 — Một lớp phòng thủ, ráp lại và đem đo",
     "nguon": "Nginx · Chương 7",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Reliability & Security Patterns › Anti-Corruption Layer": {
-  "body": "**Anti-Corruption Layer (ACL)** là một lớp dịch nằm giữa hệ thống mới và hệ thống cũ (hoặc dịch vụ bên ngoài có mô hình dữ liệu khác), để các khái niệm, tên gọi và ràng buộc xấu của hệ cũ **không rò vào** mô hình của hệ mới. Giống người phiên dịch trong cuộc họp: mỗi bên nói ngôn ngữ của mình, không ai phải học thứ tiếng của bên kia.\n\n### Vì sao cần biết\nKhi hệ thống mới gọi thẳng hệ cũ, nó dần bị nhiễm: trường dữ liệu tên kỳ quặc, trạng thái mã hoá bằng số, quy tắc lệch với nghiệp vụ hiện tại. Sau vài năm, hệ \"mới\" mang đầy dấu vết hệ cũ và việc gỡ hệ cũ đi trở nên bất khả thi. Khái niệm này đến từ Domain-Driven Design, khi hai **bounded context** có mô hình khác nhau cần nói chuyện.\n\n### Ý chính\n- **ACL làm gì**: dịch mô hình dữ liệu (ví dụ `CUST_STAT = 'A'` thành `CustomerStatus.Active`), dịch giao thức (SOAP/XML thành REST/JSON), áp lại quy tắc, gộp hoặc tách thao tác.\n- **Hiện thực**: có thể là module trong ứng dụng, một dịch vụ riêng, hoặc adapter/facade. Hệ mới chỉ phụ thuộc vào **giao diện sạch** của ACL.\n- **Đi cùng Strangler Fig**: khi thay dần hệ cũ, ACL giữ cho phần mới đứng vững và khi hệ cũ bị gỡ, chỉ cần thay phần cài đặt phía sau ACL.\n- **Dùng với dịch vụ bên thứ ba**: bọc API đối tác để đổi đối tác chỉ cần đổi adapter.\n- **Cái giá**: thêm code, thêm độ trễ, thêm thứ cần bảo trì; phải kiểm thử kỹ phần dịch.\n\n### Lỗi hay gặp\n- Để ACL rò: kiểu dữ liệu của hệ cũ xuất hiện trong mã nghiệp vụ mới.\n- Biến ACL thành chỗ chứa logic nghiệp vụ.\n- Đầu tư ACL khi hệ cũ sắp tắt trong vài tuần hoặc mô hình cũ đã đủ sạch."
+  "body": "**Anti-Corruption Layer (ACL)** là một lớp dịch nằm giữa hệ thống mới và hệ thống cũ (hoặc dịch vụ bên ngoài có mô hình dữ liệu khác), để các khái niệm, tên gọi và ràng buộc xấu của hệ cũ **không rò vào** mô hình của hệ mới. Giống người phiên dịch trong cuộc họp: mỗi bên nói ngôn ngữ của mình, không ai phải học thứ tiếng của bên kia.\n\n### Vì sao cần biết\nKhi hệ thống mới gọi thẳng hệ cũ, nó dần bị nhiễm: trường dữ liệu tên kỳ quặc, trạng thái mã hoá bằng số, quy tắc lệch với nghiệp vụ hiện tại. Sau vài năm, hệ \"mới\" mang đầy dấu vết hệ cũ và việc gỡ hệ cũ đi trở nên bất khả thi. Khái niệm này đến từ Domain-Driven Design, khi hai **bounded context** có mô hình khác nhau cần nói chuyện.\n\n### Ý chính\n- **ACL làm gì**: dịch mô hình dữ liệu (ví dụ `CUST_STAT = 'A'` thành `CustomerStatus.Active`), dịch giao thức (SOAP/XML thành REST/JSON), áp lại quy tắc, gộp hoặc tách thao tác.\n- **Hiện thực**: có thể là module trong ứng dụng, một dịch vụ riêng, hoặc adapter/facade. Hệ mới chỉ phụ thuộc vào **giao diện sạch** của ACL.\n- **Đi cùng Strangler Fig**: khi thay dần hệ cũ, ACL giữ cho phần mới đứng vững và khi hệ cũ bị gỡ, chỉ cần thay phần cài đặt phía sau ACL.\n- **Dùng với dịch vụ bên thứ ba**: bọc API đối tác để đổi đối tác chỉ cần đổi adapter.\n- **Cái giá**: thêm code, thêm độ trễ, thêm thứ cần bảo trì; phải kiểm thử kỹ phần dịch.\n\n### Lỗi hay gặp\n- Để ACL rò: kiểu dữ liệu của hệ cũ xuất hiện trong mã nghiệp vụ mới.\n- Biến ACL thành chỗ chứa logic nghiệp vụ.\n- Đầu tư ACL khi hệ cũ sắp tắt trong vài tuần hoặc mô hình cũ đã đủ sạch.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-6-4-context-map",
+    "ten": "6.4 — Context map: đối tác, khách–nhà cung cấp, tuân theo, lớp chống hỏng, dịch vụ mở, ngôn ngữ công bố",
+    "nguon": "Software Architecture · Chương 6",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Reliability & Security Patterns › Ambassador": {
   "body": "**Ambassador** là một tiến trình/dịch vụ phụ chạy cạnh ứng dụng (cùng máy hoặc cùng Pod) và **đại diện cho ứng dụng khi nói chuyện qua mạng**. Ứng dụng chỉ gọi `localhost`, còn ambassador lo phần kết nối ra thế giới bên ngoài: retry, circuit breaker, timeout, định tuyến, mTLS, ghi log, đo đạc.\n\n### Vì sao cần biết\nMọi dịch vụ đều cần xử lý kết nối đáng tin cậy, nhưng nhúng logic đó vào từng ứng dụng nghĩa là viết lại cho mỗi ngôn ngữ, và với ứng dụng cũ không sửa được thì không thể. Ambassador đưa logic kết nối ra ngoài business code.\n\n### Ý chính\n- **Khác Sidecar ở trọng tâm**: sidecar là khái niệm tổng quát (container phụ chạy cùng); ambassador là sidecar chuyên xử lý *lưu lượng ra* của ứng dụng. Phần nhiều service mesh dùng proxy sidecar theo tinh thần này.\n- **Việc thường giao cho ambassador**: retry có backoff, circuit breaker, giới hạn tốc độ phía client, TLS/mTLS, tìm dịch vụ, định tuyến theo phiên bản, thu thập metric và trace của các lời gọi ra.\n- **Ứng dụng cũ** hưởng lợi nhiều nhất vì không cần sửa mã.\n- **Cái giá**: thêm một bước nhảy (độ trễ nhỏ), thêm tài nguyên cho mỗi instance, và thêm một thành phần phải cấu hình, cập nhật và giám sát.\n- Trong cùng một Pod, các container dùng chung mạng nên gọi nhau qua `127.0.0.1`.\n\n### Lỗi hay gặp\n- Cả ứng dụng lẫn ambassador cùng retry: số lần gọi nhân lên.\n- Ambassador chậm hoặc chết mà không có health check, ứng dụng khoẻ nhưng không gọi ra được.\n- Dùng ambassador cho một thư viện HTTP client đơn giản là đủ.",
@@ -2545,7 +2585,7 @@
     "href": "/courses/operating-systems-for-developers/learn?lessonSlug=os-12-7-pod-dockerfile",
     "ten": "12.7 — Pod là namespace dùng chung, và checklist Dockerfile nhìn từ hệ điều hành — mục nào cũng đo",
     "nguon": "Operating Systems for Developers · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2556,36 +2596,50 @@
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-kha-dung",
     "ten": "8.5 — Tính sẵn sàng trong hợp đồng (1/2): SLO, ngân sách lỗi và bỏ bớt tải",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-3-mo-rong",
     "ten": "8.4 — Thiết kế API để mở rộng ngang: không trạng thái và gửi lại an toàn",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/redis/learn?lessonSlug=rd-11-3-sentinel",
     "ten": "11.3 — Sentinel: tự động chuyển đổi",
     "nguon": "Redis · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/postgresql/learn?lessonSlug=postgresql-15-3-nhan-ban",
     "ten": "15.3 — Nhân bản streaming, dựng thật",
     "nguon": "PostgreSQL · Chương 15",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nginx/learn?lessonSlug=nginx-9-3-khi-backend-chet",
     "ten": "9.3 — Khi một backend chết: ba mươi request, không lỗi nào",
     "nguon": "Nginx · Chương 9",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
  "Reliability & Security Patterns › Compensating Transaction": {
-  "body": "Trong giao dịch cơ sở dữ liệu đơn lẻ, thất bại thì `ROLLBACK` và mọi thứ như chưa xảy ra. Nhưng khi một nghiệp vụ trải qua nhiều dịch vụ, mỗi dịch vụ có database riêng (đặt vé, giữ ghế, thanh toán, gửi email), không có một giao dịch chung bao trùm. **Compensating Transaction** là cách xử lý: nếu bước N thất bại, chạy các thao tác **bù trừ** để huỷ tác dụng của các bước 1..N-1 đã hoàn thành.\n\n### Ý chính\n- **Thao tác bù là thao tác mới, không phải quay ngược thời gian**: hoàn tiền (không phải \"xoá khoản thanh toán\"), nhả ghế đã giữ, gửi email đính chính. Một số thứ không bù được (email đã gửi, thông báo đã đẩy), nên đặt các bước không thể đảo ngược ở **cuối** chuỗi.\n- **Mẫu Saga**: một chuỗi giao dịch cục bộ, mỗi cái có thao tác bù tương ứng. Hai kiểu điều phối: *choreography* (các dịch vụ phát sự kiện, nghe nhau) và *orchestration* (một bộ điều phối ra lệnh từng bước và quyết định bù).\n- **Thao tác bù phải idempotent và thử lại được**, vì chính nó cũng có thể thất bại hoặc bị chạy hai lần.\n- **Lưu trạng thái tiến trình** để biết đã làm tới bước nào, và có thể tiếp tục hoặc bù sau khi tiến trình chết.\n- **Nhất quán cuối cùng**: trong lúc chuỗi đang chạy hoặc đang bù, dữ liệu ở trạng thái trung gian mà người dùng có thể thấy; thiết kế trạng thái trung gian rõ ràng (ví dụ `PENDING`).\n- **Dữ liệu và sự kiện cùng giao dịch**: dùng transactional outbox để chắc chắn sự kiện được phát khi dữ liệu đã lưu.\n\n### Lỗi hay gặp\n- Giả định thao tác bù luôn thành công và không có kế hoạch cho khi nó thất bại (cần cảnh báo và xử lý tay).\n- Không idempotent nên hoàn tiền hai lần.\n- Cố dùng giao dịch phân tán hai pha (2PC) cho mọi thứ, kéo theo khoá dài và khó mở rộng."
+  "body": "Trong giao dịch cơ sở dữ liệu đơn lẻ, thất bại thì `ROLLBACK` và mọi thứ như chưa xảy ra. Nhưng khi một nghiệp vụ trải qua nhiều dịch vụ, mỗi dịch vụ có database riêng (đặt vé, giữ ghế, thanh toán, gửi email), không có một giao dịch chung bao trùm. **Compensating Transaction** là cách xử lý: nếu bước N thất bại, chạy các thao tác **bù trừ** để huỷ tác dụng của các bước 1..N-1 đã hoàn thành.\n\n### Ý chính\n- **Thao tác bù là thao tác mới, không phải quay ngược thời gian**: hoàn tiền (không phải \"xoá khoản thanh toán\"), nhả ghế đã giữ, gửi email đính chính. Một số thứ không bù được (email đã gửi, thông báo đã đẩy), nên đặt các bước không thể đảo ngược ở **cuối** chuỗi.\n- **Mẫu Saga**: một chuỗi giao dịch cục bộ, mỗi cái có thao tác bù tương ứng. Hai kiểu điều phối: *choreography* (các dịch vụ phát sự kiện, nghe nhau) và *orchestration* (một bộ điều phối ra lệnh từng bước và quyết định bù).\n- **Thao tác bù phải idempotent và thử lại được**, vì chính nó cũng có thể thất bại hoặc bị chạy hai lần.\n- **Lưu trạng thái tiến trình** để biết đã làm tới bước nào, và có thể tiếp tục hoặc bù sau khi tiến trình chết.\n- **Nhất quán cuối cùng**: trong lúc chuỗi đang chạy hoặc đang bù, dữ liệu ở trạng thái trung gian mà người dùng có thể thấy; thiết kế trạng thái trung gian rõ ràng (ví dụ `PENDING`).\n- **Dữ liệu và sự kiện cùng giao dịch**: dùng transactional outbox để chắc chắn sự kiện được phát khi dữ liệu đã lưu.\n\n### Lỗi hay gặp\n- Giả định thao tác bù luôn thành công và không có kế hoạch cho khi nó thất bại (cần cảnh báo và xử lý tay).\n- Không idempotent nên hoàn tiền hai lần.\n- Cố dùng giao dịch phân tán hai pha (2PC) cho mọi thứ, kéo theo khoá dài và khó mở rộng.",
+  "lessons": [
+   {
+    "href": "/courses/software-architecture/learn?lessonSlug=swarch-8-2-choreography-orchestration",
+    "ten": "8.2 — Vũ đạo (choreography) vs điều phối (orchestration)",
+    "nguon": "Software Architecture · Chương 8",
+    "kieu": "bai-doc"
+   },
+   {
+    "href": "/courses/background-jobs/learn?lessonSlug=job-6-4-saga",
+    "ten": "6.4 — Quy trình nghiệp vụ nhiều bước (saga)",
+    "nguon": "Queues & Background Jobs · Chương 6",
+    "kieu": "bai-doc"
+   }
+  ]
  },
  "Reliability & Security Patterns › Scheduler Agent Supervisor": {
   "body": "Cùng tinh thần với Scheduling Agent Supervisor nhưng nhấn vào **quy trình nhiều bước phân tán**: một nghiệp vụ gồm nhiều bước chạy trên nhiều dịch vụ (ví dụ nhận đơn, giữ hàng, thanh toán, giao vận), cần một **thành phần điều phối trung tâm** theo dõi từng bước, thử lại khi lỗi tạm thời, và gọi thao tác bù khi lỗi không cứu được.\n\n### Ba vai trò\n- **Scheduler**: khởi tạo quy trình, ghi **trạng thái từng bước** vào kho bền, và giao từng bước cho agent phù hợp. Nó không tự thực hiện công việc.\n- **Agent**: mỗi agent gọi một dịch vụ/tài nguyên từ xa để làm một bước, rồi báo kết quả.\n- **Supervisor**: thường xuyên quét trạng thái để phát hiện bước **quá hạn, kẹt hoặc lỗi**, rồi quyết định thử lại, chuyển sang đường khác, hoặc kích hoạt bù trừ cho các bước đã xong.\n\n### Ý chính\n- **Trạng thái nằm ở kho bền**, không phải trong bộ nhớ, để sống sót khi tiến trình điều phối chết và chạy tiếp được từ chỗ dừng.\n- **Mỗi bước phải idempotent** vì có thể bị giao lại sau timeout mà bước thực ra đã hoàn thành.\n- **Timeout và giới hạn số lần thử** cho từng bước; bước vượt giới hạn dẫn tới bù hoặc can thiệp tay.\n- **Thiết kế cho lỗi một phần**: ghi rõ trạng thái \"không biết\" (gọi dịch vụ nhưng không nhận được phản hồi) và cách đối soát.\n- **Quan sát được**: mỗi quy trình có một id, mọi bước ghi log và trace theo id đó.\n- Công cụ workflow (như Temporal, Step Functions, Camunda) hiện thực sẵn mẫu này với trạng thái bền, retry và timer; tự viết thường tốn công hơn dự tính.\n\n### Lỗi hay gặp\n- Bộ điều phối lưu trạng thái trong RAM nên mất hết khi khởi động lại.\n- Hai bộ điều phối cùng điều khiển một quy trình mà không có khoá.\n- Bước thử lại gây hiệu ứng lặp (trừ tiền hai lần).\n- Không ai theo dõi các quy trình kẹt, nên chúng nằm đó hàng tuần.",
@@ -2594,19 +2648,19 @@
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-5-worker-chet-va-van-hanh",
     "ten": "13.5 — Khi worker chết: job treo, deploy và dọn dẹp",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-4-lich-trinh",
     "ten": "13.4 — Lịch trình: hẹn giờ, ưu tiên, bóp tốc độ và job định kỳ",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-13-3-thu-lai-va-idempotent",
     "ten": "13.3 — Thất bại: thử lại, backoff, và cú trừ tiền chạy ba lần",
     "nguon": "Node.js · Chương 13",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2617,25 +2671,25 @@
     "href": "/courses/api-design/learn?lessonSlug=api-5-2-retry",
     "ten": "5.2 — Thử lại, lùi dần và timeout: một hàm client, đo 50 client",
     "nguon": "API & System Design · Chương 5",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-8-4-suy-giam",
     "ten": "8.6 — Tính sẵn sàng trong hợp đồng (2/2): suy giảm có chủ đích, readiness, và client biết đọc luật",
     "nguon": "API & System Design · Chương 8",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/deploy-vps/learn?lessonSlug=deploy-3-2-tat-tu-te",
     "ten": "3.2 — Tắt tử tế, và cái bước xả tôi viết sai",
     "nguon": "Deploy lên VPS · Chương 3",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/nodejs/learn?lessonSlug=nodejs-17-5-deploy-khong-gian-doan",
     "ten": "17.5 — Deploy không gián đoạn: mất 1,5%, hay mất 0%",
     "nguon": "Node.js · Chương 17",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2646,31 +2700,31 @@
     "href": "/courses/api-design/learn?lessonSlug=api-11-1-khung",
     "ten": "11.1 — Khung trả lời câu hỏi phỏng vấn thiết kế API (system design trọn vẹn → khoá System Design)",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-2-rut-gon-link",
     "ten": "11.2 — Phỏng vấn: rút gọn link (1) — yêu cầu, hợp đồng và mã ngắn",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-2-chuyen-huong",
     "ten": "11.3 — Phỏng vấn: rút gọn link (2) — 301 hay 302, đường nóng và chống lạm dụng",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-3-feed-chat",
     "ten": "11.4 — Phỏng vấn: thiết kế API cho news feed",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-11-3-chat",
     "ten": "11.5 — Phỏng vấn: thiết kế API cho chat",
     "nguon": "API & System Design · Chương 11",
-    "kieu": "bai-doc"
+    "kieu": "video"
    }
   ]
  },
@@ -2687,19 +2741,19 @@
     "href": "/courses/api-design/learn?lessonSlug=api-12-2-xay-dung",
     "ten": "12.3 — Dựng trên PostgreSQL: một pool, transaction và luật do CSDL giữ",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-3-mo-rong",
     "ten": "12.5 — Làm nó chịu tải: cache, transactional outbox và hàng đợi thông báo",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/courses/api-design/learn?lessonSlug=api-12-6-do-tai",
     "ten": "12.6 — Đo tải lại, và hợp đồng cuối cùng",
     "nguon": "API & System Design · Chương 12",
-    "kieu": "bai-doc"
+    "kieu": "video"
    },
    {
     "href": "/code-lab/api-design-practice",

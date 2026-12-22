@@ -310,12 +310,12 @@ const TU_VUNG: Lesson = {
   id: 'b4-tu-vung',
   kind: 'vocab',
   title: 'Từ vựng — 72 mục của danh sách Bài 4',
-  goal: 'Thuộc đủ 72 mục trong danh sách từ mới Bài 4 của cô (68 từ + 4 câu mẫu), mỗi từ nói được trong một câu về quê mình, thời tiết hoặc món ăn.',
+  goal: 'Thuộc đủ 72 mục trong danh sách từ mới Bài 4 của môn (68 từ + 4 câu mẫu), mỗi từ nói được trong một câu về quê mình, thời tiết hoặc món ăn.',
   minutes: 45,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **72 mục** theo đúng danh sách cô phát (sổ tra JPD123, Bài 4 — gồm 68 từ và 4 câu mẫu), chia thành 9 nhóm. Câu ví dụ chỉ dùng từ của Bài 1–4. Bài này có **25 tính từ** — học mỗi tính từ kèm **dạng phủ định** ngay từ đầu (cột ví dụ nhiều chỗ cố ý dùng dạng ～くないです／～じゃありません).',
+      text: 'Đủ **72 mục** theo đúng danh sách của môn (sổ tra JPD123, Bài 4 — gồm 68 từ và 4 câu mẫu), chia thành 9 nhóm. Câu ví dụ chỉ dùng từ của Bài 1–4. Bài này có **25 tính từ** — học mỗi tính từ kèm **dạng phủ định** ngay từ đầu (cột ví dụ nhiều chỗ cố ý dùng dạng ～くないです／～じゃありません).',
     },
     {
       t: 'note',
@@ -469,11 +469,11 @@ const TU_VUNG: Lesson = {
         '**{暖|あたた}かい** (trời/không khí ấm) ≠ **{温|あたた}かい** (súp, trà, cơ thể ấm). {春|はる}は**{暖|あたた}かい**です · **{温|あたた}かい**スープ.',
         '**{寒|さむ}い** (trời lạnh, người thấy rét) ≠ **{冷|つめ}たい** (chạm vào thấy lạnh: nước, bia, tay). ~~{冷|つめ}たい{冬|ふゆ}~~ → **{寒|さむ}い**{冬|ふゆ}; ~~{寒|さむ}いビール~~ → **{冷|つめ}たい**ビール.',
         '**{高|たか}い** có hai nghĩa: cao (núi, toà nhà) **và** đắt (giá). Nhưng **{低|ひく}い** chỉ là "thấp" — "rẻ" là từ khác (やすい, bài sau).',
-        'Danh sách từ của cô (mục 68) dịch câu 私の国は夏、あまり暑くないです là "…không **lạnh** lắm" — **nhầm**: {暑|あつ}い là **nóng**, nên đúng là "Nước tôi mùa hè **không nóng lắm**".',
+        'Danh sách từ của môn (mục 68) dịch câu 私の国は夏、あまり暑くないです là "…không **lạnh** lắm" — **nhầm**: {暑|あつ}い là **nóng**, nên đúng là "Nước tôi mùa hè **không nóng lắm**".',
       ],
     },
 
-    { t: 'h', text: 'Từ thêm (sách/đề có, danh sách của cô không có — chỉ cần nghe hiểu)' },
+    { t: 'h', text: 'Từ thêm (sách/đề có, danh sách của môn không có — chỉ cần nghe hiểu)' },
     {
       t: 'table',
       head: ['Từ / câu', 'Romaji', 'Nghĩa'],

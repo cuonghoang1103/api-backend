@@ -47,7 +47,7 @@ export function nhomMucDekiru(lessons: Lesson[]): NhomMuc[] | null {
     { key: 'luyen', ten: '③ Luyện thêm — từ dễ đến khó', lessons: g.luyen,
       mota: 'Bài tập soạn thêm có đáp án. Bắt đầu từ mục "đọc trước" để biết thứ tự; làm khi đã xong nhóm ①.' },
     { key: 'thi', ten: '④ Ôn thi · kiểm tra · đáp án', lessons: g.thi,
-      mota: 'Đề và bài tập cô giao có đáp án + giải thích. Làm vào tuần trước kỳ thi.' },
+      mota: 'Đề và bài tập trên lớp có đáp án + giải thích. Làm vào tuần trước kỳ thi.' },
     { key: 'bs', ten: '⑤ Bổ sung & tra sách', lessons: g.bs,
       mota: 'Chữ Hán trong từ vựng và phần Theo sách (đi theo từng trang) — tra khi cần.' },
   ];

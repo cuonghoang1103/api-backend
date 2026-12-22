@@ -4154,7 +4154,7 @@ trufflehog docker --image file://app.tar --results=verified,unknown</code></pre>
 <tr><td>Private repository of an organisation</td><td>Needs GitHub Secret Protection (a paid product) on Team or Enterprise Cloud</td></tr>
 <tr><td>Repository of a personal account (beyond the free public coverage)</td><td>The docs list only Enterprise Cloud with enterprise-managed users, or Enterprise Server</td></tr>
 <tr><td>Push protection <strong>for users</strong></td><td>On by default; stops you pushing keys to <strong>public</strong> repositories; GitHub.com only</td></tr>
-<tr><td>Push protection <strong>for repositories</strong></td><td>Off by default; needs Secret Protection; enabled by an admin, organisation owner or security manager</td></tr>
+<tr><td>Push protection <strong>for repositories</strong></td><td>Off by default; free on public repositories, private ones need paid Secret Protection; enabled by an admin, organisation owner or security manager</td></tr>
 </tbody></table>
 <p>In the UI: repository → <strong>Settings</strong> → <strong>Advanced Security</strong> → <strong>Secret Protection</strong> → <strong>Enable</strong>, then check the push protection entry on the same page. For yourself: profile picture → Settings → <strong>Code security</strong> → "Push protection for yourself".</p>
 <p>With many repositories, use commands. <code>gh</code> is GitHub's command line tool; <code>PATCH /repos/{owner}/{repo}</code> is the API call that edits repository settings.</p>
@@ -4822,7 +4822,7 @@ keywords = ["db_password"]</code></pre>
 <tr><td>Repo riêng tư của tổ chức</td><td>Cần GitHub Secret Protection (sản phẩm trả phí) trên gói Team hoặc Enterprise Cloud</td></tr>
 <tr><td>Repo của tài khoản cá nhân (ngoài phần miễn phí cho repo công khai)</td><td>Tài liệu chỉ nêu Enterprise Cloud dùng tài khoản do doanh nghiệp quản lý, hoặc Enterprise Server</td></tr>
 <tr><td>Push protection <strong>cho người dùng</strong></td><td>Bật sẵn; chặn bạn đẩy khoá lên repo <strong>công khai</strong>; chỉ có trên GitHub.com</td></tr>
-<tr><td>Push protection <strong>cho repo</strong></td><td>Tắt sẵn; cần Secret Protection; admin, chủ tổ chức hoặc security manager bật</td></tr>
+<tr><td>Push protection <strong>cho repo</strong></td><td>Tắt sẵn; repo công khai dùng miễn phí, repo riêng tư cần Secret Protection trả phí; admin, chủ tổ chức hoặc security manager bật</td></tr>
 </tbody></table>
 <p>Bật bằng giao diện: repo → <strong>Settings</strong> → <strong>Advanced Security</strong> → mục <strong>Secret Protection</strong> → <strong>Enable</strong>, rồi kiểm mục push protection trong cùng trang. Phần của riêng bạn: ảnh đại diện → Settings → <strong>Code security</strong> → "Push protection for yourself".</p>
 <p>Làm bằng lệnh khi có nhiều repo. <code>gh</code> là công cụ dòng lệnh của GitHub; <code>PATCH /repos/{owner}/{repo}</code> là lời gọi API sửa cấu hình repo.</p>
@@ -9186,7 +9186,7 @@ echo "shellcheck: 4 hook sạch"</code></pre>
           {
             "question": "A scheduled TruffleHog job uses --results=verified --fail. Last week it was red for a live key; today it is green, yet nobody touched the key. The log shows that verification requests failed with network errors. What should you conclude?|||Một job TruffleHog theo lịch dùng --results=verified --fail. Tuần trước nó đỏ vì một khoá còn sống; hôm nay nó xanh dù chưa ai đụng tới khoá. Log cho thấy các lời gọi xác thực bị lỗi mạng. Kết luận thế nào?",
             "options": [
-              "The key is \"unknown\" today and was filtered out; keep verified,unknown and treat it as live|||Hôm nay khoá thành \"unknown\" nên bị lọc mất; giữ verified,unknown và coi khoá còn sống",
+              "Today the key is \"unknown\" and was filtered out; keep verified,unknown instead|||Hôm nay khoá thành \"unknown\" nên bị lọc mất; phải giữ verified,unknown",
               "The provider revoked the key itself, so the finding can be closed with a short note|||Nhà cung cấp đã tự thu hồi khoá, nên có thể đóng phát hiện này kèm một ghi chú ngắn",
               "The key was removed from history, because a scanner only reports what is still there|||Khoá đã được gỡ khỏi lịch sử, vì máy quét chỉ báo những gì hiện vẫn còn ở đó",
               "The scan is more accurate now, because errors cut out the unverified false positives|||Lượt quét giờ chính xác hơn, vì lỗi mạng đã loại bớt các báo nhầm chưa xác thực"

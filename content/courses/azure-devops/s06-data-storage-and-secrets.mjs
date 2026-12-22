@@ -18,6 +18,7 @@ export default {
 <span class="eyebrow">Chapter 6 · Lesson 6.1 · Storage accounts and Blob Storage</span>
 <h2>Storage accounts and Blob Storage: where the photos live, who may read them, and when the link expires</h2>
 <p class="lead">This lesson answers one question: when LabFlow must keep lab-room photos and report files on Azure, where do they go, who may open each file, and how do you keep a share link from turning into a door that stays open forever? After it you can build a <strong>storage account</strong> (Azure's "warehouse building") with <strong>Blob Storage</strong> (the object store), issue a <strong>SAS token</strong> (a time-limited access signature) the right way, <strong>turn off public access</strong>, and set a <strong>lifecycle rule</strong> so old data moves to a cheaper tier or deletes itself.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-6-1-storage/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-6-1-storage/</code>. The program text is in Vietnamese.</p></div>
 
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/cloud-aws/learn?lessonSlug=aws-2-1-s3">Cloud AWS 2.1 — S3 buckets and objects</a>, <a href="/courses/cloud-aws/learn?lessonSlug=aws-2-3-quyen">Cloud AWS 2.3 — S3 permissions: Block Public Access, bucket policy, ACL and encryption</a> and <a href="/courses/cloud-aws/learn?lessonSlug=aws-2-4-presigned">Cloud AWS 2.4 — Presigned URLs</a>: an object is a "key → bytes" pair, not a real folder; public buckets cause most data leaks; a presigned URL lets an outsider open exactly one file for a short time. This lesson does not teach those three ideas again. It answers the next question: on Azure, where do the same three jobs live, what are they called, and where does Azure differ sharply?</p></div>
 <p>Prerequisites (earlier lessons of this course): the lab and budget in <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a>, roles and scopes in <a href="/courses/azure-devops/learn?lessonSlug=azd-2-2-rbac">lesson 2.2</a>, managed identity in <a href="/courses/azure-devops/learn?lessonSlug=azd-2-3-managed-identity">lesson 2.3</a>. Data redundancy (LRS/ZRS/GRS) and Azure Files wait for <a href="/courses/azure-devops/learn?lessonSlug=azd-6-2-du-phong-files">lesson 6.2</a>; Key Vault is in <a href="/courses/azure-devops/learn?lessonSlug=azd-6-4-key-vault">lesson 6.4</a>.</p>
@@ -326,11 +327,15 @@ echo "Đợi vài phút cho quyền có hiệu lực rồi chạy tiếp (có th
 
 echo "ảnh phòng A1 (giả)" &gt; phong-a1.txt
 echo "ảnh phòng B2 (giả)" &gt; phong-b2.txt
-az storage container create --account-name "$SA" --name anh --auth-mode login --public-access off
+# quyền mới gán có thể cần tới 10 phút: tự thử lại mỗi 30 giây (new role: retry every 30 s, up to 10 min)
+for _ in $(seq 1 20); do
+  az storage container create --account-name "$SA" --name anh --auth-mode login --public-access off &amp;&amp; break
+  sleep 30
+done
 az storage blob upload --account-name "$SA" --container-name anh --name phong-a1.txt &#92;
-  --file phong-a1.txt --auth-mode login
+  --file phong-a1.txt --auth-mode login --overwrite
 az storage blob upload --account-name "$SA" --container-name anh --name phong-b2.txt &#92;
-  --file phong-b2.txt --auth-mode login
+  --file phong-b2.txt --auth-mode login --overwrite
 
 # người lạ (không đăng nhập, không SAS) thử đọc:
 curl -s -o /dev/null -w '%{http_code}&#92;n' "https://$SA.blob.core.windows.net/anh/phong-a1.txt"</code></pre>
@@ -460,6 +465,7 @@ az group delete --name rg-labflow-storage --yes --no-wait</code></pre>
 <span class="eyebrow">Chương 6 · Bài 6.1 · Storage account và Blob Storage</span>
 <h2>Storage account và Blob Storage: ảnh nằm ở đâu, ai được đọc, và hết hạn thế nào</h2>
 <p class="lead">Bài này trả lời một câu hỏi: LabFlow cần cất ảnh phòng lab và tệp báo cáo trên Azure thì cất vào đâu, ai được phép mở từng tệp, và làm sao để một đường link chia sẻ không biến thành cánh cửa mở mãi mãi? Học xong bạn dựng được <strong>storage account</strong> (tài khoản lưu trữ — "toà nhà kho" của Azure) và <strong>Blob Storage</strong> (kho object), phát <strong>SAS token</strong> (chữ ký truy cập có hạn) đúng cách, <strong>tắt truy cập công khai</strong>, và đặt <strong>luật vòng đời</strong> để dữ liệu cũ tự xuống tầng rẻ hoặc tự bị xoá.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-6-1-storage/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-6-1-storage/</code> rồi gõ.</p></div>
 
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/cloud-aws/learn?lessonSlug=aws-2-1-s3">Cloud AWS 2.1 — Bucket và object S3</a>, <a href="/courses/cloud-aws/learn?lessonSlug=aws-2-3-quyen">Cloud AWS 2.3 — Quyền S3: Block Public Access, bucket policy, ACL và mã hoá</a> và <a href="/courses/cloud-aws/learn?lessonSlug=aws-2-4-presigned">Cloud AWS 2.4 — URL ký sẵn</a>: object là cặp "key → byte" chứ không phải thư mục thật; bucket công khai là nguồn của hầu hết vụ lộ dữ liệu; URL ký sẵn cho một người ngoài mở đúng một tệp trong thời gian ngắn. Bài này không dạy lại ba ý đó. Nó trả lời câu tiếp theo: trên Azure, cùng ba việc ấy nằm ở đâu, tên là gì, và chỗ nào Azure khác hẳn.</p></div>
 <p>Cần có trước (các bài của khoá này): lab và ngân sách ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a>, role và phạm vi ở <a href="/courses/azure-devops/learn?lessonSlug=azd-2-2-rbac">bài 2.2</a>, managed identity ở <a href="/courses/azure-devops/learn?lessonSlug=azd-2-3-managed-identity">bài 2.3</a>. Dự phòng dữ liệu (LRS/ZRS/GRS) và Azure Files để dành cho <a href="/courses/azure-devops/learn?lessonSlug=azd-6-2-du-phong-files">bài 6.2</a>; Key Vault ở <a href="/courses/azure-devops/learn?lessonSlug=azd-6-4-key-vault">bài 6.4</a>.</p>
@@ -768,11 +774,15 @@ echo "Đợi vài phút cho quyền có hiệu lực rồi chạy tiếp (có th
 
 echo "ảnh phòng A1 (giả)" &gt; phong-a1.txt
 echo "ảnh phòng B2 (giả)" &gt; phong-b2.txt
-az storage container create --account-name "$SA" --name anh --auth-mode login --public-access off
+# quyền mới gán có thể cần tới 10 phút: tự thử lại mỗi 30 giây (new role: retry every 30 s, up to 10 min)
+for _ in $(seq 1 20); do
+  az storage container create --account-name "$SA" --name anh --auth-mode login --public-access off &amp;&amp; break
+  sleep 30
+done
 az storage blob upload --account-name "$SA" --container-name anh --name phong-a1.txt &#92;
-  --file phong-a1.txt --auth-mode login
+  --file phong-a1.txt --auth-mode login --overwrite
 az storage blob upload --account-name "$SA" --container-name anh --name phong-b2.txt &#92;
-  --file phong-b2.txt --auth-mode login
+  --file phong-b2.txt --auth-mode login --overwrite
 
 # người lạ (không đăng nhập, không SAS) thử đọc:
 curl -s -o /dev/null -w '%{http_code}&#92;n' "https://$SA.blob.core.windows.net/anh/phong-a1.txt"</code></pre>
@@ -1237,7 +1247,7 @@ az storage share-rm create --storage-account &lt;ten-moi&gt; --resource-group &l
 </div>
 <p>A <strong>share snapshot</strong> (a captured state of the share) is <em>incremental</em> — only data changed since the previous snapshot is stored; a share can have up to 200 snapshots and keep them up to 10 years (per the snapshot page). Mounting an NFS share on Linux per the Microsoft page (this is Microsoft's command line; replace the angle-bracket parts):</p>
 <pre><code class="language-bash">sudo mount -t nfs &lt;ten-tai-khoan&gt;.file.core.windows.net:/&lt;ten-tai-khoan&gt;/&lt;ten-share&gt; /mount/&lt;ten-tai-khoan&gt;/&lt;ten-share&gt; -o vers=4,minorversion=1,sec=sys,nconnect=4</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Linux client mounting a share and no Azure account) — on your machine you should see:</strong> the command prints nothing on success; afterwards <code>df -h /mount/…</code> or <code>mount | grep nfs</code> shows an NFS 4.1 mount. If it hangs or times out, almost certainly your machine is not coming through the account's private endpoint/service endpoint. <strong>Done when:</strong> you create a file in the mounted folder and see it on a second machine that mounts the same share. The page also says: use <code>vers=4,minorversion=1</code> instead of <code>vers=4.1</code>.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Linux client mounting a share and no Azure account) — on your machine you should see:</strong> the command prints nothing on success; afterwards <code>df -h /mount/…</code> or <code>mount | grep nfs</code> shows an NFS 4.1 mount. If it hangs or times out, almost certainly your machine is not coming through the account's private endpoint/service endpoint. <strong>Done when:</strong> you create a file in the mounted folder and see it on a second machine that mounts the same share. The page also says: use <code>vers=4,minorversion=1</code> instead of <code>vers=4.1</code>. <strong>Refused even though the network is right?</strong> An account created with the CLI requires encryption in transit by default, and <code>mount -t nfs</code> is not encrypted: install the AZNFS package and change <code>-t nfs</code> to <code>-t aznfs</code> (preferred), or turn off the NFS encryption requirement in the Security settings of the file shares.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — mounting Azure Files with the account key "to be quick" and leaving the key in a script.</strong> This uses the account name as the user and the <em>account key</em> as the password: that key opens <em>everything</em> in the storage account, not just the share you need. The Microsoft page is explicit: not recommended for security reasons; if you must, go through a private/service endpoint. For professional SMB use identities (AD DS/Entra Kerberos); for NFS lock down the network.</p></div>
 
 <h3>A real incident: backups existed but could not restore (GitLab.com, 31 Jan 2017)</h3>
@@ -1774,7 +1784,7 @@ az storage share-rm create --storage-account &lt;ten-moi&gt; --resource-group &l
 </div>
 <p><strong>Share snapshot</strong> (ảnh chụp trạng thái share) là bản chụp <em>tăng dần</em> — chỉ lưu phần thay đổi sau snapshot trước; một share có tối đa 200 snapshot và có thể giữ tới 10 năm (theo trang snapshot). Cách gắn share NFS trên Linux theo trang Microsoft (dòng lệnh này của Microsoft; thay phần trong ngoặc nhọn):</p>
 <pre><code class="language-bash">sudo mount -t nfs &lt;ten-tai-khoan&gt;.file.core.windows.net:/&lt;ten-tai-khoan&gt;/&lt;ten-share&gt; /mount/&lt;ten-tai-khoan&gt;/&lt;ten-share&gt; -o vers=4,minorversion=1,sec=sys,nconnect=4</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Linux gắn share, không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> lệnh không in gì khi thành công; sau đó <code>df -h /mount/…</code> hoặc <code>mount | grep nfs</code> hiện một ổ NFS 4.1. Nếu treo lâu/timeout, gần như chắc chắn máy bạn chưa đi qua private endpoint/service endpoint của tài khoản. <strong>Đạt khi:</strong> tạo một tệp trong thư mục đã gắn và thấy nó ở máy thứ hai gắn cùng share. Trang cũng ghi: dùng <code>vers=4,minorversion=1</code> thay cho <code>vers=4.1</code>.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có Linux gắn share, không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> lệnh không in gì khi thành công; sau đó <code>df -h /mount/…</code> hoặc <code>mount | grep nfs</code> hiện một ổ NFS 4.1. Nếu treo lâu/timeout, gần như chắc chắn máy bạn chưa đi qua private endpoint/service endpoint của tài khoản. <strong>Đạt khi:</strong> tạo một tệp trong thư mục đã gắn và thấy nó ở máy thứ hai gắn cùng share. Trang cũng ghi: dùng <code>vers=4,minorversion=1</code> thay cho <code>vers=4.1</code>. <strong>Bị từ chối dù mạng đã đúng?</strong> Tài khoản tạo bằng CLI mặc định bắt buộc truyền mã hoá, mà <code>mount -t nfs</code> thì không mã hoá: cài gói AZNFS rồi đổi <code>-t nfs</code> thành <code>-t aznfs</code> (nên làm), hoặc tắt yêu cầu mã hoá cho NFS ở phần Security của file share.</p></div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — gắn Azure Files bằng khoá tài khoản "cho nhanh" rồi để khoá trong script.</strong> Cách này dùng tên tài khoản làm user và <em>khoá tài khoản</em> làm mật khẩu: khoá đó mở được <em>mọi thứ</em> trong storage account, không chỉ share bạn cần. Trang Microsoft nói rõ: không khuyến nghị vì lý do bảo mật; nếu bắt buộc thì đi qua private/service endpoint. Với SMB chuyên nghiệp dùng danh tính (AD DS/Entra Kerberos); với NFS thì khoá mạng.</p></div>
 
 <h3>Sự cố thật: sao lưu có mà không khôi phục được (GitLab.com, 31/01/2017)</h3>
@@ -2307,8 +2317,12 @@ az sql db create --resource-group "$RG" --server "$SQL" --name labflow &#92;
   --edition GeneralPurpose --compute-model Serverless --family Gen5 --capacity 1 &#92;
   --min-capacity 0.5 --auto-pause-delay 60
 # Khôi phục theo thời điểm: ra một CSDL MỚI trên cùng server
+# (CSDL vừa tạo chưa có điểm khôi phục nào: đợi 20 phút rồi lấy mốc 5 phút trước; xem mốc sớm nhất bằng
+#  az sql db show ... --query earliestRestoreDate)
+sleep 1200
+MOC=$(date -u -v-5M +%Y-%m-%dT%H:%M:%SZ 2&gt;/dev/null || date -u -d '5 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
 az sql db restore --resource-group "$RG" --server "$SQL" --name labflow &#92;
-  --dest-name labflow-khoi-phuc --time "2026-12-09T14:03:00Z"</code></pre>
+  --dest-name labflow-khoi-phuc --time "$MOC"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> <code>az sql server create</code> and <code>az sql db create</code> return JSON describing the new resource; <code>az sql db restore</code> creates the database <code>labflow-khoi-phuc</code> next to the original. This part is optional in the lab — read the serverless pricing page before running it. <strong>Done when:</strong> <code>az sql db list --server …</code> lists both databases.</p></div>
 
 <h3>Step-by-step run</h3>
@@ -2398,7 +2412,7 @@ $ shellcheck snip-kiem-mang.sh → mã thoát 0 (không cảnh báo)
 terraform Terraform v1.5.7</div>
 <div class="callout warn"><p><strong>Note on the Terraform file:</strong> it is a minimal example, <em>not enough to <code>apply</code></em>: the delegated subnet, the private DNS zone and the <code>azurerm_private_dns_zone_virtual_network_link</code> must be created <em>first</em> (add a <code>depends_on</code> on the link, as the comment in the file says), otherwise <code>apply</code> often fails or runs in the wrong order. it is an illustration for the infrastructure of lesson 10.2 (<a href="/courses/azure-devops/learn?lessonSlug=azd-10-2-terraform-azurerm">Terraform azurerm</a>). Check the provider attribute names (<code>sku_name</code> in the form <code>B_Standard_B1ms</code>, <code>public_network_access_enabled</code>…) against the registry page of the exact version you pin before running a real <code>plan</code>. The password travels through a <code>sensitive</code> variable, never written into the file.</p></div>
 
-<p><strong>Part B — the lab on your Azure account.</strong> It needs the lab built in <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (signed in with <code>az login</code>, budget and alert in place). Everything lives in <em>one</em> resource group <code>rg-labflow-db</code> so one command removes it. Set the variable <code>PG_SUFFIX</code> to a short string of your own (lowercase letters, digits, hyphens) so the server name is unique.</p>
+<p><strong>Part B — the lab on your Azure account.</strong> It needs the lab built in <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">lesson 0.1</a> (signed in with <code>az login</code>, budget and alert in place). Everything lives in <em>one</em> resource group <code>rg-labflow-db</code> so one command removes it. Set the variable <code>PG_SUFFIX</code> to a short string of your own (lowercase letters, digits, hyphens) so the server name is unique, with <code>export PG_SUFFIX=cuong01</code> (without <code>export</code> the scripts cannot see it). Your machine needs <code>psql</code> and <code>pg_dump</code> version 16 or later: a <code>pg_dump</code> older than the server refuses to run.</p>
 <p><strong>Step 1 — create the smallest server.</strong></p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.3 bước 1: resource group riêng + Flexible Server cỡ nhỏ nhất (Burstable) + một CSDL.
@@ -2416,8 +2430,9 @@ az postgres flexible-server create &#92;
   --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 16 &#92;
   --backup-retention 7 &#92;
   --admin-user labflowadmin --admin-password "$PG_PASS" &#92;
-  --database-name labflow &#92;
   --public-access "$MY_IP" --yes
+# tạo CSDL riêng: --database-name của lệnh create chỉ dành cho elastic cluster
+az postgres flexible-server db create --resource-group "$RG" --server-name "$PG" --name labflow
 az postgres flexible-server show --resource-group "$RG" --name "$PG" &#92;
   --query "{ten:name, trangThai:state, phienBan:version, giuSaoLuu:backup.backupRetentionDays}" -o table</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> <code>create</code> runs for a few minutes and prints JSON describing the server; the final table shows <code>ten</code> starting with <code>labflow-pg-</code>, <code>trangThai</code> equal to <code>Ready</code>, <code>phienBan</code> equal to <code>16</code>, <code>giuSaoLuu</code> equal to <code>7</code>. <strong>Done when:</strong> <code>az postgres flexible-server show</code> returns the server and <code>psql</code> connects from your machine (your IP is in the firewall rule the create command made).</p></div>
@@ -2450,10 +2465,10 @@ for lan in 1 2 3; do
     --source-server "$PG" --restore-time "$MOC"; then
     break
   fi
-  [ "$lan" -eq 3 ] &amp;&amp; { echo "Restore vẫn bị từ chối; đặt MOC lùi 5 phút rồi chạy lại phần restore."; exit 1; }
+  [ "$lan" -eq 3 ] &amp;&amp; { echo "Restore vẫn bị từ chối; đợi thêm 10 phút rồi chạy lại đúng lệnh restore với MOC=$MOC (đừng lấy mốc sau lúc xoá bảng)."; exit 1; }
   echo "Restore chưa được (lần $lan); đợi 2 phút rồi thử lại..."; sleep 120
 done</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> <code>select count(*)</code> prints <code>3</code> before the drop; after <code>drop table</code> it prints <code>DROP TABLE</code>; <code>restore</code> runs a few minutes and creates a new server whose name ends in <code>-sau-su-co</code>. The script waits 5 minutes before recording <code>MOC</code> and 8 more before the drop, so at <code>restore</code> time the target is over 8 minutes old; if it is still refused (target too recent for the WAL stored), the script retries 3 times, 2 minutes apart. If all 3 fail, set a new target 5 minutes back by hand: <code>MOC=$(date -u -d "5 minutes ago" +%Y-%m-%dT%H:%M:%SZ)</code> (macOS: <code>date -u -v-5M +%Y-%m-%dT%H:%M:%SZ</code>), then rerun the same <code>az postgres flexible-server restore</code> command with it. <strong>Done when:</strong> <code>az postgres flexible-server list -g rg-labflow-db -o table</code> shows two servers.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> <code>select count(*)</code> prints <code>3</code> before the drop; after <code>drop table</code> it prints <code>DROP TABLE</code>; <code>restore</code> runs a few minutes and creates a new server whose name ends in <code>-sau-su-co</code>. The script waits 5 minutes before recording <code>MOC</code> and 8 more before the drop, so at <code>restore</code> time the target is over 8 minutes old; if it is still refused (target too recent for the WAL stored), the script retries 3 times, 2 minutes apart. If all 3 fail, wait about 10 more minutes and rerun the same <code>az postgres flexible-server restore</code> command by hand with <strong>exactly the <code>MOC</code> value</strong> the script printed. Do not compute a fresh "5 minutes ago" target: by now that falls <em>after</em> the <code>drop table</code>, and the restored server would not have the table. <strong>Done when:</strong> <code>az postgres flexible-server list -g rg-labflow-db -o table</code> shows two servers.</p></div>
 <p><strong>Step 4 — check the table on the new server, then bring just that table back to the original.</strong></p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.3 bước 4: kiểm bảng còn nguyên ở server MỚI; server gốc vẫn thiếu bảng.
@@ -2461,6 +2476,11 @@ set -euo pipefail
 PG="labflow-pg-&#36;{PG_SUFFIX:?}"
 export PGSSLMODE=require
 read -r -s -p "Mật khẩu admin: " PGPASSWORD; echo; export PGPASSWORD
+# luật firewall KHÔNG được chép sang server khôi phục: mở cho IP của bạn trước, không thì psql treo
+# (CLI cũ: --name là tên server, --rule-name là tên luật; xem --help)
+MY_IP=$(curl -s https://api.ipify.org)
+az postgres flexible-server firewall-rule create --resource-group rg-labflow-db --server-name "$PG-sau-su-co" &#92;
+  --name cho-ip-cua-toi --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
 for S in "$PG" "$PG-sau-su-co"; do
   echo "== $S"
   psql -h "$S.postgres.database.azure.com" -U labflowadmin -d labflow -c "select count(*) from thiet_bi;" || true
@@ -2473,7 +2493,7 @@ export PGSSLMODE=require
 read -r -s -p "Mật khẩu admin: " PGPASSWORD; echo; export PGPASSWORD
 pg_dump -h "$PG-sau-su-co.postgres.database.azure.com" -U labflowadmin -d labflow -t thiet_bi &#92;
   | psql -h "$PG.postgres.database.azure.com" -U labflowadmin -d labflow -v ON_ERROR_STOP=1</code></pre>
-<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> on the original server <code>select count(*) from thiet_bi</code> fails with <code>relation "thiet_bi" does not exist</code>; on the <code>-sau-su-co</code> server it prints <code>3</code>; after <code>snip-chuyen-bang.sh</code> the original prints <code>3</code>. <strong>Done when:</strong> both servers count 3 rows.</p></div>
+<div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> on the original server <code>select count(*) from thiet_bi</code> fails with <code>relation "thiet_bi" does not exist</code>; on the <code>-sau-su-co</code> server it prints <code>3</code>; after <code>snip-chuyen-bang.sh</code> the original prints <code>3</code>. <strong>Done when:</strong> both servers count 3 rows. Notice the <code>firewall-rule create</code> command at the top of the script: the documentation says firewall rules are not copied to the restored server, so without it <code>psql</code> hangs and then times out.</p></div>
 <p><strong>Step 5 (optional) — a server with only a private way in.</strong></p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.3 bước 5 (tuỳ chọn): máy chủ thứ hai chỉ có đường riêng (VNet integration) + private DNS zone nối với VNet.
@@ -2494,9 +2514,10 @@ az network private-dns link vnet create --resource-group "$RG" &#92;
 
 az postgres flexible-server create --resource-group "$RG" --name "$PG2" --location "$LOC" &#92;
   --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 16 &#92;
-  --admin-user labflowadmin --admin-password "$PG_PASS" --database-name labflow &#92;
+  --admin-user labflowadmin --admin-password "$PG_PASS" &#92;
   --vnet vnet-labflow --subnet snet-db &#92;
   --private-dns-zone labflow.private.postgres.database.azure.com --yes
+az postgres flexible-server db create --resource-group "$RG" --server-name "$PG2" --name labflow
 az postgres flexible-server show --resource-group "$RG" --name "$PG2" &#92;
   --query "{ten:name, mang:network.publicNetworkAccess}" -o table</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> the VNet, private DNS zone and link are created; the second server is created; the final table shows public network access is off. From your laptop, <code>psql</code> to this server does <em>not</em> connect — that is the point. <strong>Done when:</strong> a laptop outside the VNet cannot connect, while a machine inside the VNet (built in the chapter 3 lab or lesson 3.4) can.</p></div>
@@ -2925,8 +2946,12 @@ az sql db create --resource-group "$RG" --server "$SQL" --name labflow &#92;
   --edition GeneralPurpose --compute-model Serverless --family Gen5 --capacity 1 &#92;
   --min-capacity 0.5 --auto-pause-delay 60
 # Khôi phục theo thời điểm: ra một CSDL MỚI trên cùng server
+# (CSDL vừa tạo chưa có điểm khôi phục nào: đợi 20 phút rồi lấy mốc 5 phút trước; xem mốc sớm nhất bằng
+#  az sql db show ... --query earliestRestoreDate)
+sleep 1200
+MOC=$(date -u -v-5M +%Y-%m-%dT%H:%M:%SZ 2&gt;/dev/null || date -u -d '5 minutes ago' +%Y-%m-%dT%H:%M:%SZ)
 az sql db restore --resource-group "$RG" --server "$SQL" --name labflow &#92;
-  --dest-name labflow-khoi-phuc --time "2026-12-09T14:03:00Z"</code></pre>
+  --dest-name labflow-khoi-phuc --time "$MOC"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> <code>az sql server create</code> và <code>az sql db create</code> trả JSON mô tả tài nguyên mới; <code>az sql db restore</code> tạo CSDL <code>labflow-khoi-phuc</code> cạnh CSDL gốc. Đây là phần tuỳ chọn trong lab — đọc kỹ trang giá serverless trước khi chạy. <strong>Đạt khi:</strong> <code>az sql db list --server …</code> liệt kê cả hai CSDL.</p></div>
 
 <h3>Chạy thử từng bước</h3>
@@ -3016,7 +3041,7 @@ $ shellcheck snip-kiem-mang.sh → mã thoát 0 (không cảnh báo)
 terraform Terraform v1.5.7</div>
 <div class="callout warn"><p><strong>Lưu ý khi dùng tệp Terraform:</strong> tệp này là ví dụ tối giản, <em>không đủ để <code>apply</code></em>: subnet đã delegate, private DNS zone và <code>azurerm_private_dns_zone_virtual_network_link</code> phải được tạo <em>trước</em> (thêm <code>depends_on</code> tới link, như chú thích trong tệp), nếu không <code>apply</code> hay lỗi hoặc chạy sai thứ tự. đây là bản minh hoạ cho hạ tầng bài 10.2 (<a href="/courses/azure-devops/learn?lessonSlug=azd-10-2-terraform-azurerm">Terraform azurerm</a>). Tên thuộc tính của provider (<code>sku_name</code> dạng <code>B_Standard_B1ms</code>, <code>public_network_access_enabled</code>…) kiểm lại theo trang registry của đúng phiên bản bạn ghim trước khi chạy <code>plan</code> thật. Mật khẩu đi qua biến <code>sensitive</code>, không viết thẳng vào tệp.</p></div>
 
-<p><strong>Phần B — lab trên tài khoản Azure của bạn.</strong> Cần lab dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (đã đăng nhập <code>az login</code>, đã có ngân sách + cảnh báo). Mọi thứ trong <em>một</em> resource group <code>rg-labflow-db</code> để xoá bằng một lệnh. Đặt biến <code>PG_SUFFIX</code> thành chuỗi ngắn riêng của bạn (chữ thường, số, gạch ngang) để tên máy chủ duy nhất.</p>
+<p><strong>Phần B — lab trên tài khoản Azure của bạn.</strong> Cần lab dựng ở <a href="/courses/azure-devops/learn?lessonSlug=azd-0-1-lab">bài 0.1</a> (đã đăng nhập <code>az login</code>, đã có ngân sách + cảnh báo). Mọi thứ trong <em>một</em> resource group <code>rg-labflow-db</code> để xoá bằng một lệnh. Đặt biến <code>PG_SUFFIX</code> thành chuỗi ngắn riêng của bạn (chữ thường, số, gạch ngang) để tên máy chủ duy nhất, bằng <code>export PG_SUFFIX=cuong01</code> (thiếu <code>export</code> thì script không thấy biến). Máy bạn cần có <code>psql</code> và <code>pg_dump</code> bản 16 trở lên: <code>pg_dump</code> cũ hơn server sẽ từ chối chạy.</p>
 <p><strong>Bước 1 — tạo server nhỏ nhất.</strong></p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.3 bước 1: resource group riêng + Flexible Server cỡ nhỏ nhất (Burstable) + một CSDL.
@@ -3034,8 +3059,9 @@ az postgres flexible-server create &#92;
   --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 16 &#92;
   --backup-retention 7 &#92;
   --admin-user labflowadmin --admin-password "$PG_PASS" &#92;
-  --database-name labflow &#92;
   --public-access "$MY_IP" --yes
+# tạo CSDL riêng: --database-name của lệnh create chỉ dành cho elastic cluster
+az postgres flexible-server db create --resource-group "$RG" --server-name "$PG" --name labflow
 az postgres flexible-server show --resource-group "$RG" --name "$PG" &#92;
   --query "{ten:name, trangThai:state, phienBan:version, giuSaoLuu:backup.backupRetentionDays}" -o table</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> lệnh <code>create</code> chạy vài phút rồi in JSON mô tả server; bảng cuối in <code>ten</code> bắt đầu bằng <code>labflow-pg-</code>, <code>trangThai</code> là <code>Ready</code>, <code>phienBan</code> là <code>16</code>, <code>giuSaoLuu</code> là <code>7</code>. <strong>Đạt khi:</strong> <code>az postgres flexible-server show</code> trả server tồn tại và <code>psql</code> từ máy bạn kết nối được (IP của bạn nằm trong luật firewall mà lệnh tạo ra).</p></div>
@@ -3068,10 +3094,10 @@ for lan in 1 2 3; do
     --source-server "$PG" --restore-time "$MOC"; then
     break
   fi
-  [ "$lan" -eq 3 ] &amp;&amp; { echo "Restore vẫn bị từ chối; đặt MOC lùi 5 phút rồi chạy lại phần restore."; exit 1; }
+  [ "$lan" -eq 3 ] &amp;&amp; { echo "Restore vẫn bị từ chối; đợi thêm 10 phút rồi chạy lại đúng lệnh restore với MOC=$MOC (đừng lấy mốc sau lúc xoá bảng)."; exit 1; }
   echo "Restore chưa được (lần $lan); đợi 2 phút rồi thử lại..."; sleep 120
 done</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> <code>select count(*)</code> in <code>3</code> trước khi xoá; sau <code>drop table</code> in <code>DROP TABLE</code>; lệnh <code>restore</code> chạy vài phút và tạo server mới tên kết thúc <code>-sau-su-co</code>. Script đợi 5 phút trước khi ghi <code>MOC</code> và 8 phút sau đó mới xoá, nên lúc <code>restore</code> mốc đã cũ hơn 8 phút; nếu vẫn bị từ chối (mốc quá mới so với WAL đã lưu), script tự thử lại 3 lần cách 2 phút. Hết 3 lần vẫn lỗi thì chạy tay với mốc lùi 5 phút: <code>MOC=$(date -u -d "5 minutes ago" +%Y-%m-%dT%H:%M:%SZ)</code> (macOS: <code>date -u -v-5M +%Y-%m-%dT%H:%M:%SZ</code>), rồi chạy lại đúng lệnh <code>az postgres flexible-server restore</code> với mốc đó. <strong>Đạt khi:</strong> <code>az postgres flexible-server list -g rg-labflow-db -o table</code> hiện hai server.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> <code>select count(*)</code> in <code>3</code> trước khi xoá; sau <code>drop table</code> in <code>DROP TABLE</code>; lệnh <code>restore</code> chạy vài phút và tạo server mới tên kết thúc <code>-sau-su-co</code>. Script đợi 5 phút trước khi ghi <code>MOC</code> và 8 phút sau đó mới xoá, nên lúc <code>restore</code> mốc đã cũ hơn 8 phút; nếu vẫn bị từ chối (mốc quá mới so với WAL đã lưu), script tự thử lại 3 lần cách 2 phút. Hết 3 lần vẫn lỗi thì đợi thêm khoảng 10 phút rồi chạy tay đúng lệnh <code>az postgres flexible-server restore</code> với <strong>nguyên giá trị <code>MOC</code></strong> script đã in. Đừng tính mốc mới kiểu "5 phút trước": lúc này nó rơi vào <em>sau</em> lệnh <code>drop table</code>, server khôi phục sẽ không có bảng. <strong>Đạt khi:</strong> <code>az postgres flexible-server list -g rg-labflow-db -o table</code> hiện hai server.</p></div>
 <p><strong>Bước 4 — kiểm bảng ở server mới, rồi đưa riêng bảng về server gốc.</strong></p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.3 bước 4: kiểm bảng còn nguyên ở server MỚI; server gốc vẫn thiếu bảng.
@@ -3079,6 +3105,11 @@ set -euo pipefail
 PG="labflow-pg-&#36;{PG_SUFFIX:?}"
 export PGSSLMODE=require
 read -r -s -p "Mật khẩu admin: " PGPASSWORD; echo; export PGPASSWORD
+# luật firewall KHÔNG được chép sang server khôi phục: mở cho IP của bạn trước, không thì psql treo
+# (CLI cũ: --name là tên server, --rule-name là tên luật; xem --help)
+MY_IP=$(curl -s https://api.ipify.org)
+az postgres flexible-server firewall-rule create --resource-group rg-labflow-db --server-name "$PG-sau-su-co" &#92;
+  --name cho-ip-cua-toi --start-ip-address "$MY_IP" --end-ip-address "$MY_IP"
 for S in "$PG" "$PG-sau-su-co"; do
   echo "== $S"
   psql -h "$S.postgres.database.azure.com" -U labflowadmin -d labflow -c "select count(*) from thiet_bi;" || true
@@ -3091,7 +3122,7 @@ export PGSSLMODE=require
 read -r -s -p "Mật khẩu admin: " PGPASSWORD; echo; export PGPASSWORD
 pg_dump -h "$PG-sau-su-co.postgres.database.azure.com" -U labflowadmin -d labflow -t thiet_bi &#92;
   | psql -h "$PG.postgres.database.azure.com" -U labflowadmin -d labflow -v ON_ERROR_STOP=1</code></pre>
-<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> ở server gốc <code>select count(*) from thiet_bi</code> báo lỗi <code>relation "thiet_bi" does not exist</code>; ở server <code>-sau-su-co</code> in <code>3</code>; sau <code>snip-chuyen-bang.sh</code> server gốc in <code>3</code>. <strong>Đạt khi:</strong> cả hai server cùng đếm ra 3 dòng.</p></div>
+<div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> ở server gốc <code>select count(*) from thiet_bi</code> báo lỗi <code>relation "thiet_bi" does not exist</code>; ở server <code>-sau-su-co</code> in <code>3</code>; sau <code>snip-chuyen-bang.sh</code> server gốc in <code>3</code>. <strong>Đạt khi:</strong> cả hai server cùng đếm ra 3 dòng. Để ý lệnh <code>firewall-rule create</code> ở đầu script: tài liệu ghi luật firewall không được chép sang server khôi phục, nên thiếu bước này <code>psql</code> sẽ treo rồi báo hết giờ.</p></div>
 <p><strong>Bước 5 (tuỳ chọn) — một server chỉ có đường riêng.</strong></p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.3 bước 5 (tuỳ chọn): máy chủ thứ hai chỉ có đường riêng (VNet integration) + private DNS zone nối với VNet.
@@ -3112,9 +3143,10 @@ az network private-dns link vnet create --resource-group "$RG" &#92;
 
 az postgres flexible-server create --resource-group "$RG" --name "$PG2" --location "$LOC" &#92;
   --tier Burstable --sku-name Standard_B1ms --storage-size 32 --version 16 &#92;
-  --admin-user labflowadmin --admin-password "$PG_PASS" --database-name labflow &#92;
+  --admin-user labflowadmin --admin-password "$PG_PASS" &#92;
   --vnet vnet-labflow --subnet snet-db &#92;
   --private-dns-zone labflow.private.postgres.database.azure.com --yes
+az postgres flexible-server db create --resource-group "$RG" --server-name "$PG2" --name labflow
 az postgres flexible-server show --resource-group "$RG" --name "$PG2" &#92;
   --query "{ten:name, mang:network.publicNetworkAccess}" -o table</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> VNet, private DNS zone và link được tạo; server thứ hai tạo xong; bảng cuối cho thấy truy cập mạng công cộng đang tắt. Từ laptop của bạn, <code>psql</code> tới server này <em>không</em> kết nối được — đó chính là mục đích. <strong>Đạt khi:</strong> laptop ngoài VNet không vào được, còn một máy trong VNet (làm ở lab chương 3 hoặc bài 3.4) thì vào được.</p></div>
@@ -3239,6 +3271,7 @@ echo "Đợi vài phút rồi chạy: az group exists --name rg-labflow-db   # p
 <span class="eyebrow">Chapter 6 · Lesson 6.4 · Key Vault</span>
 <h2>A bank vault with a sign-in book: Key Vault holds secrets, keys and certificates — and the app gets in with an identity, not a password</h2>
 <p class="lead">This lesson answers one question: where should LabFlow's database password, token-signing key and TLS certificate live so that only the <em>right</em> principal can read them, every read leaves a trace, changing a password does not take the app down, and an accidental delete can be undone? When you finish you can create an <strong>Azure Key Vault</strong>, give out the right permissions with RBAC, let an app read a secret through a managed identity, rotate a secret without downtime, understand soft delete and purge protection, and map it all to the Secrets Manager/KMS you learned on AWS.</p>
+<div class="callout ok"><p>📦 <strong>Program files for this lesson.</strong> The programs this lesson runs are not all printed on the page. Download <a href="/tai-lieu/azure-devops-tep-bai.zip" download>the file pack for the whole course (zip)</a> once, unzip it, open a terminal in that folder and run <code>npm install</code> once (Node.js 22 or later). Commands written as <code>node chay/azd-6-4-key-vault/…</code> run from that folder; commands without <code>chay/</code> run inside <code>chay/azd-6-4-key-vault/</code>. The program text is in Vietnamese.</p></div>
 
 <div class="callout ok"><p>↪ Already covered in <a href="/courses/cloud-aws/learn?lessonSlug=aws-6-3-bi-mat">Cloud AWS 6.3 — Secrets Manager and Parameter Store</a>: secrets must not be baked into Docker images or committed .env files; Secrets Manager keeps versioned secrets (labels AWSCURRENT/AWSPREVIOUS), encrypts with KMS, and can rotate passwords; deleting a secret starts a 7–30 day recovery window so it can be restored. <a href="/courses/web-security/learn?lessonSlug=sec-7-1-env">Web Security 7.1 — Where secrets live</a> teaches the general principle. This lesson does NOT repeat any of that; it shows where Key Vault names things, splits object types, splits permissions and protects against accidental deletion <em>differently</em>.</p></div>
 
@@ -3656,9 +3689,9 @@ ME=$(az ad signed-in-user show --query id --output tsv)
 # Owner của subscription KHÔNG tự đọc/ghi được bí mật: cần role ở mặt phẳng dữ liệu
 az role assignment create --assignee-object-id "$ME" --assignee-principal-type User &#92;
   --role "Key Vault Secrets Officer" --scope "$KV_ID"
-echo "Đã tạo $KV. Đợi 1–2 phút cho quyền có hiệu lực rồi chạy lab-2-bi-mat.sh"</code></pre>
+echo "Đã tạo $KV. Đợi vài phút (có thể tới 10 phút) cho quyền có hiệu lực rồi chạy lab-2-bi-mat.sh"</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no Azure account) — on your machine you should see:</strong> <code>az group create</code> prints JSON whose <code>provisioningState</code> is <code>Succeeded</code>; <code>az keyvault create</code> prints a vault JSON where <code>properties.enableRbacAuthorization</code> is <code>true</code>, <code>enableSoftDelete</code> is on and <code>softDeleteRetentionInDays</code> is 7; the role-assignment command prints a role assignment for your own identity. <strong>Done when:</strong> <code>az keyvault show --name "&#36;KV" --query properties.enableRbacAuthorization</code> prints <code>true</code>. (Field names follow the Azure Resource Manager data model; if your CLI prints differently, compare with <code>az keyvault show</code>.)</p></div>
-<p><strong>Step 2 — secret, versions, disabling.</strong> Run it once the permissions are effective (wait 1–2 minutes if you get 403):</p>
+<p><strong>Step 2 — secret, versions, disabling.</strong> Run it once the permissions are effective (if you get 403, wait and rerun; it can take up to 10 minutes):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.4 bước 2: ghi bí mật, xoay (phiên bản mới), đọc đúng phiên bản, vô hiệu hoá một phiên bản.
 set -euo pipefail
@@ -3790,7 +3823,7 @@ shellcheck lab-4-don.sh                        OK</div>
 <h3>What if…?</h3>
 <ul>
 <li><strong>What if the app gets 403 when reading a secret?</strong> In order: is the app's identity enabled → is <code>Key Vault Secrets User</code> assigned at vault scope (right identity, right vault) → a freshly assigned role needs time to propagate → does the vault firewall/private endpoint block the caller → is the vault on access policies (roles are ignored). Quick way to tell: a missing-role error names the denied action (<code>…/getSecret/action</code>), a firewall error says "Client address is not authorized" plus the IP (see the box "A 403 from the vault firewall" in the RBAC section). Do not guess: read the error message and the <code>AuditEvent</code> line if logging is on.</li>
-<li><strong>What if you delete the resource group that contains the vault?</strong> The vault falls into the deleted state, its name reserved. With purge protection you cannot clear it until retention ends. Production should have a delete lock (lesson 1.3) and purge protection.</li>
+<li><strong>What if you delete the resource group that contains the vault?</strong> The vault falls into the deleted state, its name reserved. <code>recover</code> brings back the vault and its secrets but <strong>not the role assignments</strong> (nor Event Grid subscriptions): according to the documentation you must assign <code>Key Vault Secrets User</code> to the app again, otherwise the app still gets 403 even though the vault is back. With purge protection you cannot clear it until retention ends. Production should have a delete lock (lesson 1.3) and purge protection.</li>
 <li><strong>What if a secret leaks?</strong> Rotate immediately (steps 1–4 of the rotation section), disable the leaked version, then read the access log to see who read it. Changing a secret does not recall what was already copied, so the order is: <em>cut off the old value's path</em> first, investigate after.</li>
 <li><strong>What if one vault serves every environment?</strong> Dev can read prod's secrets. One vault per environment, permissions granted to groups.</li>
 <li><strong>What if the app calls Key Vault on every request?</strong> Slow, and it may get 429. Read once at startup or cache with a limit (as in the rotation simulation above).</li>
@@ -3886,6 +3919,7 @@ shellcheck lab-4-don.sh                        OK</div>
 <span class="eyebrow">Chương 6 · Bài 6.4 · Key Vault</span>
 <h2>Két sắt có sổ ghi: Key Vault cất bí mật, khoá và chứng chỉ — ứng dụng vào bằng danh tính, không bằng mật khẩu</h2>
 <p class="lead">Bài này trả lời câu hỏi: mật khẩu CSDL, khoá ký token và chứng chỉ TLS của LabFlow nên nằm ở đâu để người đọc được là <em>đúng người</em>, mỗi lần đọc đều có dấu vết, đổi mật khẩu không làm app sập, và lỡ tay xoá vẫn cứu được? Học xong bạn tạo được <strong>Azure Key Vault</strong>, phân đúng quyền bằng RBAC, cho app đọc bí mật bằng managed identity, xoay bí mật không gián đoạn, hiểu soft delete và purge protection, và đối chiếu được với Secrets Manager/KMS bạn đã học ở AWS.</p>
+<div class="callout ok"><p>📦 <strong>Tệp chương trình của bài.</strong> Các chương trình bài này chạy không in hết trên trang. Tải <a href="/tai-lieu/azure-devops-tep-bai.zip" download>gói tệp dùng chung cho cả khoá (zip)</a> một lần, giải nén, mở terminal ở thư mục đó và chạy <code>npm install</code> một lần (cần Node.js 22 trở lên). Lệnh dạng <code>node chay/azd-6-4-key-vault/…</code> gõ ở thư mục đó; lệnh không có <code>chay/</code> thì vào <code>chay/azd-6-4-key-vault/</code> rồi gõ.</p></div>
 
 <div class="callout ok"><p>↪ Đã học ở <a href="/courses/cloud-aws/learn?lessonSlug=aws-6-3-bi-mat">Cloud AWS 6.3 — Secrets Manager và Parameter Store</a>: bí mật không được nướng vào ảnh Docker hay tệp .env đã commit; Secrets Manager giữ bí mật có phiên bản (nhãn AWSCURRENT/AWSPREVIOUS), mã hoá bằng KMS, có xoay mật khẩu; xoá bí mật có "thời gian ân hạn" 7–30 ngày để cứu được. Còn <a href="/courses/web-security/learn?lessonSlug=sec-7-1-env">Web Security 7.1 — Bí mật sống ở đâu</a> dạy nguyên tắc chung. Bài này KHÔNG dạy lại những điều đó; nó chỉ chỉ ra Key Vault đặt tên, chia loại, chia quyền và bảo vệ khỏi xoá nhầm <em>khác</em> chỗ nào.</p></div>
 
@@ -4303,9 +4337,9 @@ ME=$(az ad signed-in-user show --query id --output tsv)
 # Owner của subscription KHÔNG tự đọc/ghi được bí mật: cần role ở mặt phẳng dữ liệu
 az role assignment create --assignee-object-id "$ME" --assignee-principal-type User &#92;
   --role "Key Vault Secrets Officer" --scope "$KV_ID"
-echo "Đã tạo $KV. Đợi 1–2 phút cho quyền có hiệu lực rồi chạy lab-2-bi-mat.sh"</code></pre>
+echo "Đã tạo $KV. Đợi vài phút (có thể tới 10 phút) cho quyền có hiệu lực rồi chạy lab-2-bi-mat.sh"</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không có tài khoản Azure) — trên máy bạn, cần thấy:</strong> <code>az group create</code> in JSON có <code>provisioningState</code> là <code>Succeeded</code>; <code>az keyvault create</code> in một JSON của vault có <code>properties.enableRbacAuthorization</code> là <code>true</code>, <code>enableSoftDelete</code> bật và <code>softDeleteRetentionInDays</code> là 7; lệnh gán role in một role assignment cho đúng tên bạn. <strong>Đạt khi:</strong> <code>az keyvault show --name "&#36;KV" --query properties.enableRbacAuthorization</code> in <code>true</code>. (Tên trường theo mô hình dữ liệu Azure Resource Manager; nếu CLI của bạn in khác, đối chiếu <code>az keyvault show</code>.)</p></div>
-<p><strong>Bước 2 — bí mật, phiên bản, vô hiệu hoá.</strong> Chạy sau khi quyền có hiệu lực (chờ 1–2 phút nếu gặp 403):</p>
+<p><strong>Bước 2 — bí mật, phiên bản, vô hiệu hoá.</strong> Chạy sau khi quyền có hiệu lực (gặp 403 thì chờ thêm rồi chạy lại, có thể tới 10 phút):</p>
 <pre><code class="language-bash">#!/usr/bin/env bash
 # Lab 6.4 bước 2: ghi bí mật, xoay (phiên bản mới), đọc đúng phiên bản, vô hiệu hoá một phiên bản.
 set -euo pipefail
@@ -4437,7 +4471,7 @@ shellcheck lab-4-don.sh                        OK</div>
 <h3>Nếu… thì sao?</h3>
 <ul>
 <li><strong>Nếu app báo 403 khi đọc bí mật?</strong> Theo thứ tự: danh tính của app đã bật chưa → role <code>Key Vault Secrets User</code> đã gán ở scope vault chưa (đúng danh tính, đúng vault) → role mới gán chờ lan truyền → tường lửa vault/private endpoint có chặn nguồn gọi → vault có đang dùng access policy (role bị bỏ qua). Phân biệt nhanh: lỗi thiếu role nêu hành động bị từ chối (<code>…/getSecret/action</code>), lỗi tường lửa nêu "Client address is not authorized" kèm IP (xem khung "403 do tường lửa vault" ở mục RBAC). Đừng đoán: đọc thông báo lỗi và dòng <code>AuditEvent</code> nếu đã bật log.</li>
-<li><strong>Nếu xoá resource group chứa vault?</strong> Vault rơi vào trạng thái đã xoá, tên bị giữ chỗ. Nếu bật purge protection thì không dọn được đến hết hạn giữ. Production nên có khoá chống xoá (bài 1.3) và purge protection.</li>
+<li><strong>Nếu xoá resource group chứa vault?</strong> Vault rơi vào trạng thái đã xoá, tên bị giữ chỗ. <code>recover</code> lấy lại được vault và bí mật nhưng <strong>không lấy lại role assignment</strong> (và Event Grid subscription): theo tài liệu, bạn phải gán lại <code>Key Vault Secrets User</code> cho app, nếu không app vẫn 403 dù vault đã về. Nếu bật purge protection thì không dọn được đến hết hạn giữ. Production nên có khoá chống xoá (bài 1.3) và purge protection.</li>
 <li><strong>Nếu bí mật bị lộ?</strong> Xoay ngay (bước 1–4 ở mục xoay), vô hiệu hoá phiên bản bị lộ, rồi đọc log truy cập xem ai đã đọc. Đổi bí mật không thu hồi được thứ đã bị sao chép, nên thứ tự là: <em>cắt đường dùng bản cũ</em> trước, điều tra sau.</li>
 <li><strong>Nếu dùng chung một vault cho mọi môi trường?</strong> Dev đọc được bí mật prod. Mỗi môi trường một vault, quyền gán theo nhóm.</li>
 <li><strong>Nếu app gọi Key Vault mỗi yêu cầu?</strong> Chậm và có thể bị 429. Đọc một lần lúc khởi động hoặc cache có hạn (như mô phỏng xoay ở trên).</li>
@@ -4604,7 +4638,7 @@ shellcheck lab-4-don.sh                        OK</div>
 </ol>
 
 <h3>The files of the lab (copy them verbatim into your working folder)</h3>
-<p>This lesson is self-contained: every checker file is right below. You need Node 22 or later. Create a working folder (for example <code>lab6/</code>), go into it, run <code>npm init -y</code> and then <code>npm install js-yaml</code> (the Milestone 6 card checker reads YAML and needs this package; the Part A checker does not). These two commands create <code>package.json</code> and <code>package-lock.json</code>: <strong>commit both</strong> with the code, because the pipeline in Part C runs <code>npm ci</code> and that command only works when <code>package-lock.json</code> exists. The authoring machine used Node v26.8.1 and <code>js-yaml</code> 4.2.0; Node 22 LTS also runs it. Create a <code>plan/</code> subfolder and copy the three input files plus <code>roles.json</code>:</p>
+<p>This lesson is self-contained: every checker file is right below. You need Node 22 or later. Create a working folder (for example <code>lab6/</code>), go into it, run <code>npm init -y</code> and then <code>npm install js-yaml@4</code> (the Milestone 6 card checker reads YAML and needs this package; the Part A checker does not). These two commands create <code>package.json</code> and <code>package-lock.json</code>: <strong>commit both</strong> with the code, because the pipeline in Part C runs <code>npm ci</code> and that command only works when <code>package-lock.json</code> exists. The authoring machine used Node v26.8.1 and <code>js-yaml</code> 4.2.0; Node 22 LTS also runs it. Create a <code>plan/</code> subfolder and copy the three input files plus <code>roles.json</code>:</p>
 <p><strong>1. <code>plan/storage.json</code></strong> <strong>[read carefully]</strong> — the storage account (as a plan), three SAS links about to be handed out, three lifecycle rules (numbers are days since last modification). A <code>null</code> in <code>allowBlobPublicAccess</code> means "not decided, leave the default":</p>
 <pre><code class="language-json">{
   "account": {
@@ -5135,7 +5169,7 @@ Tổng: 45/115</div>
 <tr><td><code>storageProblems</code></td><td>Eight independent questions, eight <code>if</code>s. Phrase each as "which values PASS?" instead of "which values FAIL?": the pass list is shorter than the fail list.</td><td>Public access and Shared Key: only <code>false</code> passes. TLS: only <code>TLS1_2</code> and <code>TLS1_3</code> pass. Name: one regular expression. Survival: <code>zone</code> needs a SKU containing <code>ZRS</code>; <code>region</code> needs a SKU containing <code>GRS</code> or <code>GZRS</code>.</td><td>A name passes when it matches <code>/^[a-z0-9]{3,24}$/</code>. Tags are complete when all three keys are non-empty strings after trimming whitespace. Soft delete needs an integer from 1 to 365.</td></tr>
 <tr><td><code>sasProblems</code></td><td>Each SAS answers six questions; the last one needs a look at the account, not just the SAS.</td><td>Allowed permissions depend on <code>need</code>: read ⇒ only <code>r</code>; write ⇒ only <code>c</code> and <code>w</code>. Every character outside the allowed set is excess; empty permissions are also wrong.</td><td>Expiry: <code>0 &lt; minutes ≤ SAS_MAX_MINUTES</code>. The protocol passes only when it equals <code>https</code>. A type <code>account</code>/<code>service</code> on an account with <code>allowSharedKeyAccess === false</code> also reports <code>SAS_BLOCKED_BY_SHARED_KEY_OFF</code>.</td></tr>
 <tr><td><code>lifecycleProblems</code></td><td>Draw a timeline for one blob: day 0 in Hot, then each tier change, then deletion. How many days does each stretch spend in each tier?</td><td>The Cool stretch: from <code>tierToCool</code> until it leaves (Archive or deletion, whichever comes first). The Archive stretch: from <code>tierToArchive</code> until deletion. Use <code>earlyDeleteDays</code> on each stretch.</td><td>Leaving Cool by <em>moving to Archive</em> before 30 days ⇒ <code>LEAVES_TIER_EARLY</code>; leaving by <em>deletion</em> ⇒ <code>DELETE_BEFORE_MIN_RETENTION</code>. With no tier change, deleting at any time has no early deletion fee. <code>ARCHIVE_WITH_ZRS</code>: a <code>tierToArchive</code> exists and the SKU contains <code>ZRS</code>.</td></tr>
-<tr><td><code>dbProblems</code></td><td>Split into four drawers: backups, delete protection, network, restore. Split the network drawer again by <code>mode</code>.</td><td>An IP range opens the whole world when it starts at 0.0.0.0 <em>and</em> ends at 255.255.255.255; turn IPs into integers (<code>toNum</code> exists) to compare. Restore: compare three times <code>requestedAt</code>, <code>targetTime</code>, and <code>requestedAt − retention</code>.</td><td>A target after the request ⇒ <code>RESTORE_TARGET_IN_FUTURE</code>; before <code>requestedAt − backupRetentionDays</code> days ⇒ <code>RESTORE_BEFORE_RETENTION</code>. A subnet "at least /28" means <code>subnetPrefixLength</code> must be ≤ 28 (the bigger the number, the smaller the network).</td></tr>
+<tr><td><code>dbProblems</code></td><td>Split into four drawers: backups, delete protection, network, restore. Split the network drawer again by <code>mode</code>.</td><td>An IP range opens the whole world when it starts at 0.0.0.0 <em>and</em> ends at 255.255.255.255; turn IPs into integers (<code>toNum</code> exists) to compare. The test treats <code>0.0.0.0–0.0.0.0</code> as "not the whole world", but it is not safe: on Azure that range is a special rule that lets in connections from <em>any</em> Azure service, including other customers' subscriptions, so avoid it in production. Restore: compare three times <code>requestedAt</code>, <code>targetTime</code>, and <code>requestedAt − retention</code>.</td><td>A target after the request ⇒ <code>RESTORE_TARGET_IN_FUTURE</code>; before <code>requestedAt − backupRetentionDays</code> days ⇒ <code>RESTORE_BEFORE_RETENTION</code>. A subnet "at least /28" means <code>subnetPrefixLength</code> must be ≤ 28 (the bigger the number, the smaller the network).</td></tr>
 <tr><td><code>vaultProblems</code></td><td>Do not guess permissions from role names. For each person ask: do the roles assigned at a scope that <em>contains</em> the vault allow the read/write secret action? Then compare with <code>need</code>.</td><td>A scope contains the vault when it equals <code>id</code> or is a prefix of <code>id</code> plus a <code>/</code> (the <code>covers</code> function exists and ignores case). A person with two roles accumulates permissions. A person who only has roles at scopes not containing the vault must still be considered: they <em>need</em> access and have none.</td><td><code>need = read</code> but cannot read ⇒ <code>CANNOT_READ_SECRET</code>; <code>need = read</code> but can write ⇒ <code>WRITE_BEYOND_NEED</code>. References: split with one regular expression into host, secret name and version (if any); the host must equal <code>&lt;vault-name&gt;.vault.azure.net</code>. A name containing <code>PASSWORD</code>, <code>SECRET</code>, <code>TOKEN</code>, <code>KEY</code>… that is not a reference is a plain secret, unless it ends in <code>_FILE</code>.</td></tr>
 </tbody>
 </table>
@@ -5743,7 +5777,7 @@ Tổng: 115/115</div>
 </ol>
 
 <h3>Các tệp của lab (chép nguyên văn vào thư mục làm việc)</h3>
-<p>Bài này tự đủ: mọi tệp bộ kiểm nằm ngay dưới đây. Cần Node 22 trở lên. Tạo thư mục làm việc (ví dụ <code>lab6/</code>), vào đó chạy <code>npm init -y</code> rồi <code>npm install js-yaml</code> (bộ kiểm thẻ Mốc 6 đọc YAML cần gói này; bộ kiểm Phần A thì không). Hai lệnh đó tạo <code>package.json</code> và <code>package-lock.json</code>: <strong>commit cả hai</strong> cùng mã, vì pipeline ở Phần C chạy <code>npm ci</code> và lệnh này chỉ chạy khi có <code>package-lock.json</code>. Máy soạn của bài dùng Node v26.8.1 và <code>js-yaml</code> 4.2.0; Node 22 LTS cũng chạy được. Tạo thư mục con <code>plan/</code> và chép ba tệp đầu vào cùng <code>roles.json</code>:</p>
+<p>Bài này tự đủ: mọi tệp bộ kiểm nằm ngay dưới đây. Cần Node 22 trở lên. Tạo thư mục làm việc (ví dụ <code>lab6/</code>), vào đó chạy <code>npm init -y</code> rồi <code>npm install js-yaml@4</code> (bộ kiểm thẻ Mốc 6 đọc YAML cần gói này; bộ kiểm Phần A thì không). Hai lệnh đó tạo <code>package.json</code> và <code>package-lock.json</code>: <strong>commit cả hai</strong> cùng mã, vì pipeline ở Phần C chạy <code>npm ci</code> và lệnh này chỉ chạy khi có <code>package-lock.json</code>. Máy soạn của bài dùng Node v26.8.1 và <code>js-yaml</code> 4.2.0; Node 22 LTS cũng chạy được. Tạo thư mục con <code>plan/</code> và chép ba tệp đầu vào cùng <code>roles.json</code>:</p>
 <p><strong>1. <code>plan/storage.json</code></strong> <strong>[đọc kỹ]</strong> — storage account (dạng kế hoạch), ba link SAS định phát, ba luật vòng đời (số là ngày kể từ lần sửa cuối). <code>null</code> ở <code>allowBlobPublicAccess</code> nghĩa là "chưa quyết, để mặc định":</p>
 <pre><code class="language-json">{
   "account": {
@@ -6274,7 +6308,7 @@ Tổng: 45/115</div>
 <tr><td><code>storageProblems</code></td><td>Tám câu hỏi độc lập, tám <code>if</code>. Đặt câu hỏi theo hướng "chỉ giá trị nào thì ĐẠT?" thay vì "giá trị nào thì SAI?": danh sách đạt ngắn hơn danh sách sai.</td><td>Công khai và Shared Key: chỉ <code>false</code> đạt. TLS: chỉ <code>TLS1_2</code> và <code>TLS1_3</code> đạt. Tên: một biểu thức chính quy. Sống sót: <code>zone</code> cần SKU có <code>ZRS</code>; <code>region</code> cần SKU có <code>GRS</code> hoặc <code>GZRS</code>.</td><td>Tên đạt khi khớp <code>/^[a-z0-9]{3,24}$/</code>. Tag đủ khi cả ba khoá là chuỗi không rỗng sau khi cắt khoảng trắng. Soft delete cần số nguyên từ 1 đến 365.</td></tr>
 <tr><td><code>sasProblems</code></td><td>Mỗi SAS trả lời sáu câu hỏi; câu cuối cần nhìn sang tài khoản, không chỉ nhìn SAS.</td><td>Quyền cho phép phụ thuộc <code>need</code>: đọc ⇒ chỉ <code>r</code>; ghi ⇒ chỉ <code>c</code> và <code>w</code>. Mọi ký tự ngoài tập cho phép đều là thừa; quyền rỗng cũng sai.</td><td>Hạn: <code>0 &lt; minutes ≤ SAS_MAX_MINUTES</code>. Giao thức đạt khi đúng bằng <code>https</code>. Loại <code>account</code>/<code>service</code> mà <code>allowSharedKeyAccess === false</code> thì báo thêm <code>SAS_BLOCKED_BY_SHARED_KEY_OFF</code>.</td></tr>
 <tr><td><code>lifecycleProblems</code></td><td>Vẽ một đường thời gian cho một blob: ngày 0 ở Hot, rồi từng mốc đổi tầng, rồi xoá. Mỗi đoạn ở một tầng dài bao nhiêu ngày?</td><td>Đoạn ở Cool: từ <code>tierToCool</code> tới lúc rời đi (Archive hoặc xoá, cái nào tới trước). Đoạn ở Archive: từ <code>tierToArchive</code> tới lúc xoá. Dùng <code>earlyDeleteDays</code> cho từng đoạn.</td><td>Rời Cool bằng <em>chuyển sang Archive</em> trước 30 ngày ⇒ <code>LEAVES_TIER_EARLY</code>; rời bằng <em>xoá</em> ⇒ <code>DELETE_BEFORE_MIN_RETENTION</code>. Không có mốc đổi tầng thì xoá lúc nào cũng không có phí xoá sớm. <code>ARCHIVE_WITH_ZRS</code>: có <code>tierToArchive</code> và SKU chứa <code>ZRS</code>.</td></tr>
-<tr><td><code>dbProblems</code></td><td>Chia làm bốn ngăn: sao lưu, bảo vệ xoá, mạng, khôi phục. Ngăn mạng chia tiếp theo <code>mode</code>.</td><td>Dải IP mở cả thế giới khi đầu là 0.0.0.0 <em>và</em> cuối là 255.255.255.255; đổi IP sang số nguyên (<code>toNum</code> đã có) để so. Khôi phục: so ba mốc thời gian <code>requestedAt</code>, <code>targetTime</code>, và <code>requestedAt − retention</code>.</td><td>Mốc sau yêu cầu ⇒ <code>RESTORE_TARGET_IN_FUTURE</code>; trước <code>requestedAt − backupRetentionDays</code> ngày ⇒ <code>RESTORE_BEFORE_RETENTION</code>. Subnet "nhỏ nhất /28" nghĩa là <code>subnetPrefixLength</code> phải ≤ 28 (số càng lớn, mạng càng nhỏ).</td></tr>
+<tr><td><code>dbProblems</code></td><td>Chia làm bốn ngăn: sao lưu, bảo vệ xoá, mạng, khôi phục. Ngăn mạng chia tiếp theo <code>mode</code>.</td><td>Dải IP mở cả thế giới khi đầu là 0.0.0.0 <em>và</em> cuối là 255.255.255.255; đổi IP sang số nguyên (<code>toNum</code> đã có) để so. Phép thử coi <code>0.0.0.0–0.0.0.0</code> là "không phải mở cả thế giới", nhưng nó không an toàn: trên Azure đây là luật đặc biệt cho phép kết nối từ <em>mọi</em> dịch vụ Azure, kể cả subscription của khách hàng khác, nên tránh dùng ở production. Khôi phục: so ba mốc thời gian <code>requestedAt</code>, <code>targetTime</code>, và <code>requestedAt − retention</code>.</td><td>Mốc sau yêu cầu ⇒ <code>RESTORE_TARGET_IN_FUTURE</code>; trước <code>requestedAt − backupRetentionDays</code> ngày ⇒ <code>RESTORE_BEFORE_RETENTION</code>. Subnet "nhỏ nhất /28" nghĩa là <code>subnetPrefixLength</code> phải ≤ 28 (số càng lớn, mạng càng nhỏ).</td></tr>
 <tr><td><code>vaultProblems</code></td><td>Đừng đoán quyền theo tên role. Với mỗi người, hỏi: các role gán ở phạm vi <em>chứa</em> két có cho action đọc/ghi bí mật không? Rồi so với <code>need</code>.</td><td>Phạm vi chứa két khi bằng <code>id</code> hoặc là tiền tố của <code>id</code> cộng dấu <code>/</code> (hàm <code>covers</code> đã có, không phân biệt hoa thường). Người có hai role thì cộng dồn quyền. Một người chỉ có role ở phạm vi không chứa két vẫn phải được xét: họ <em>cần</em> quyền mà không có.</td><td><code>need = read</code> mà không đọc được ⇒ <code>CANNOT_READ_SECRET</code>; <code>need = read</code> mà ghi được ⇒ <code>WRITE_BEYOND_NEED</code>. Tham chiếu: tách bằng một biểu thức chính quy ra máy chủ, tên bí mật, phiên bản (nếu có); máy chủ phải đúng bằng <code>&lt;tên-két&gt;.vault.azure.net</code>. Tên chứa <code>PASSWORD</code>, <code>SECRET</code>, <code>TOKEN</code>, <code>KEY</code>… và không phải tham chiếu thì là bí mật viết thẳng, trừ khi kết thúc <code>_FILE</code>.</td></tr>
 </tbody>
 </table>
@@ -6914,7 +6948,7 @@ Tổng: 115/115</div>
             "options": [
               "The blob is readable, and the customer can also list every file in anh, because the container setting is container|||Blob đọc được, khách còn liệt kê được mọi tệp trong anh, vì cài đặt của container là container",
               "The blob is readable only by someone who already knows its name, because the setting works like blob and not like container|||Blob chỉ đọc được với người đã biết tên nó, vì cài đặt hoạt động như blob chứ không như container",
-              "The request is refused: the account switch overrides the container setting, which stays but does nothing|||Yêu cầu bị từ chối: công tắc cấp tài khoản đè lên cài đặt container, cài đặt này còn đó nhưng vô tác dụng",
+              "The request is refused: the account switch overrides the container setting, which stays but does nothing|||Yêu cầu bị từ chối: công tắc cấp tài khoản thắng, cài đặt container còn đó nhưng vô tác dụng",
               "The request is refused, but only after someone removes the public-access setting from the container first|||Yêu cầu bị từ chối, nhưng chỉ sau khi ai đó gỡ cài đặt public-access khỏi container trước"
             ],
             "correctIndex": 2,
@@ -6924,7 +6958,7 @@ Tổng: 115/115</div>
           {
             "question": "An account SAS (signed with the account key, no stored access policy) was pasted into a public repository. Its expiry is the year 2046 and it covers all containers with read and write. You must kill it today without waiting. What is the correct first move?|||Một account SAS (ký bằng account key, không có stored access policy) bị dán vào kho mã công khai. Hạn của nó là năm 2046, phủ mọi container với quyền đọc và ghi. Bạn phải vô hiệu nó ngay hôm nay, không chờ. Bước đầu đúng là gì?",
             "options": [
-              "Rotate (regenerate) the account key that signed it, then move the apps to user delegation SAS and turn Shared Key off|||Đổi (tạo lại) account key đã ký nó, rồi chuyển app sang user delegation SAS và tắt Shared Key",
+              "Regenerate the account key that signed it, then move apps to user delegation SAS and turn off Shared Key|||Đổi (tạo lại) account key đã ký nó, rồi chuyển app sang user delegation SAS và tắt Shared Key",
               "Run az storage account revoke-delegation-keys, because that command cancels every SAS of the account at once|||Chạy az storage account revoke-delegation-keys, vì lệnh đó huỷ cùng lúc mọi SAS của tài khoản",
               "Delete the stored access policy of the container, because this SAS depends on that policy to stay valid|||Xoá stored access policy của container, vì SAS này phụ thuộc vào policy đó để còn hiệu lực",
               "Lower the expiry date of the token in the repository, because the expiry date is what Storage checks first|||Sửa ngày hết hạn của token trong kho mã xuống gần hơn, vì Storage kiểm ngày hết hạn trước tiên"
@@ -6939,7 +6973,7 @@ Tổng: 115/115</div>
               "tierToArchive needs at least 365 days on a geo-zone-redundant account, so 180 days is too short|||tierToArchive cần ít nhất 365 ngày trên tài khoản dự phòng địa lý và zone, nên 180 ngày là quá ngắn",
               "GZRS only protects against a zone failure, so the account still cannot survive the loss of a whole region|||GZRS chỉ chống được sự cố một zone, nên tài khoản vẫn không sống sót được khi mất cả một vùng",
               "A lifecycle policy can only be applied to LRS accounts, so the policy upload itself will fail|||Luật vòng đời chỉ gắn được vào tài khoản LRS, nên chính việc tải policy lên sẽ thất bại ngay",
-              "Archive is not supported on ZRS, GZRS and RA-GZRS accounts: pick GRS/RA-GRS to keep Archive, or drop Archive|||Archive không được hỗ trợ trên tài khoản ZRS, GZRS, RA-GZRS: chọn GRS/RA-GRS để giữ Archive, hoặc bỏ Archive"
+              "Archive is not supported on GZRS (nor ZRS, RA-GZRS): pick GRS/RA-GRS to keep it, or drop Archive|||Archive không hỗ trợ GZRS (cả ZRS, RA-GZRS): chọn GRS/RA-GRS để giữ Archive, hoặc bỏ Archive"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -6949,8 +6983,8 @@ Tổng: 115/115</div>
             "question": "An account is Standard_GRS with container soft delete enabled (7 days). A script deletes the whole container hopdong. The manager says: 'We have GRS, just fail over to the other region.' What do you do?|||Một tài khoản là Standard_GRS và đã bật container soft delete (7 ngày). Một script xoá cả container hopdong. Quản lý nói: 'Mình có GRS rồi, chuyển sang vùng kia là xong.' Bạn làm gì?",
             "options": [
               "Start an unplanned failover to the other region, because the secondary region still holds the container|||Bắt đầu failover không kế hoạch sang vùng kia, vì vùng phụ vẫn giữ container đó",
-              "Restore the soft-deleted container in the same account; failover also copies the delete and can lose data|||Khôi phục container đã xoá mềm ngay trong tài khoản; failover cũng sao lệnh xoá và có thể mất dữ liệu",
-              "Read the container from the -secondary endpoint, because the read-access replica keeps the old copy for 7 days|||Đọc container từ địa chỉ -secondary, vì bản sao chỉ-đọc ở vùng phụ giữ bản cũ trong 7 ngày",
+              "Restore the soft-deleted container in the same account; failover also copies the delete and can lose data|||Khôi phục container đã xoá mềm ngay tại chỗ; failover cũng sao lệnh xoá và có thể mất dữ liệu",
+              "Read the container from the -secondary endpoint, because the read-access replica keeps the old copy for 7 days|||Đọc container từ địa chỉ -secondary, vì bản sao chỉ-đọc ở vùng phụ còn giữ bản cũ trong suốt 7 ngày",
               "Convert the account to GZRS first, because a conversion brings the deleted data back from the zones|||Đổi tài khoản sang GZRS trước, vì conversion mang dữ liệu đã xoá trở lại từ các zone"
             ],
             "correctIndex": 1,
@@ -6972,8 +7006,8 @@ Tổng: 115/115</div>
           {
             "question": "A Flexible Server uses VNet integration (no public endpoint). The App Service in vnet-app connects fine. A VM in vnet-ops, peered to vnet-app, gets 'host not found' for the server name although the password is right. What is the most likely cause?|||Một Flexible Server dùng VNet integration (không có endpoint công cộng). App Service trong vnet-app kết nối bình thường. Một VM trong vnet-ops, đã peering với vnet-app, báo 'không tìm thấy máy chủ' cho tên server dù mật khẩu đúng. Nguyên nhân khả dĩ nhất là gì?",
             "options": [
-              "The private DNS zone is not linked to vnet-ops, so the server name does not resolve to the private IP|||Private DNS zone chưa được nối với vnet-ops, nên tên server không phân giải ra IP riêng",
-              "The VM public IP is missing from the server firewall rules, so add it to the allowed list|||IP công cộng của VM chưa có trong luật tường lửa của server, nên thêm vào danh sách cho phép",
+              "The private DNS zone is not linked to vnet-ops, so the name does not resolve to the private IP|||Private DNS zone chưa được nối với vnet-ops, nên tên server không phân giải ra IP riêng",
+              "The public IP of the VM is missing from the server firewall rules, so add that address to the allowed list|||IP công cộng của VM chưa có trong luật tường lửa của server, nên thêm vào danh sách cho phép",
               "The VM must use port 6432 (PgBouncer) instead of 5432 to cross a peering|||VM phải dùng cổng 6432 (PgBouncer) thay vì 5432 để đi qua peering",
               "The server must be moved to the subnet of vnet-ops, which Azure allows at any time|||Server phải được chuyển sang subnet của vnet-ops, việc Azure cho phép làm bất cứ lúc nào"
             ],
@@ -6987,7 +7021,7 @@ Tổng: 115/115</div>
               "Give the identity Owner on the resource group, because Owner can do everything|||Cấp cho danh tính role Owner trên resource group, vì Owner làm được mọi thứ",
               "Give the identity Key Vault Reader on the vault, because it is the role that reads secrets|||Cấp cho danh tính Key Vault Reader trên két, vì đó là role đọc bí mật",
               "Give the identity Key Vault Contributor on the vault, because it manages the vault|||Cấp cho danh tính Key Vault Contributor trên két, vì nó quản lý két",
-              "Give the identity Key Vault Secrets User on the vault, which is the role that reads the content of secrets|||Cấp cho danh tính Key Vault Secrets User trên két, role đọc nội dung bí mật"
+              "Give the identity Key Vault Secrets User on the vault, the role that reads secret values|||Cấp cho danh tính Key Vault Secrets User trên két, role đọc giá trị bí mật"
             ],
             "correctIndex": 3,
             "points": 1,

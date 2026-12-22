@@ -462,7 +462,7 @@ import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { LAB, APP, PORT, ADVISORIES, start, npm } from './registry.mjs';
 
-const gate = new URL('./gate.mjs', import.meta.url).pathname;
+const gate = import.meta.dirname + '/gate.mjs';
 const run = (title, args) =&gt; {
   console.log(&#96;--- &#36;{title} ---&#96;);
   const r = spawnSync(process.execPath, [gate, ...args], { encoding: 'utf8', cwd: LAB });
@@ -847,7 +847,7 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 
-const here = new URL('.', import.meta.url).pathname;
+const here = import.meta.dirname + '/';
 for (const f of ['dependabot.yml', 'deps.yml']) {
   const doc = yaml.load(fs.readFileSync(here + f, 'utf8'));
   console.log(&#96;&#36;{f}: top-level keys = &#36;{Object.keys(doc).join(', ')}&#96;);
@@ -868,7 +868,7 @@ actionlint deps.yml → no findings [exit 0]</div>
 </div>
 <p>Commit the whole <code>security/</code> folder: without it the last workflow step has nothing to run.</p>
 <h4>A red job does not block a merge yet</h4>
-<p>By default a red <code>deps</code> job is just a ✗ on the PR; the Merge button <strong>still works</strong>. To make it block, go to the repository Settings, create or edit a <strong>ruleset</strong> (Rules → Rulesets) or <strong>branch protection</strong> for the main branch, turn on <em>Require status checks to pass</em> and add the <code>deps</code> check. Per the GitHub docs, a check must have completed successfully in the repository during the past seven days to be selectable, so open a PR and get one green run first.</p>
+<p>By default a red <code>deps</code> job is just a ✗ on the PR; the Merge button <strong>still works</strong>. To make it block, go to the repository Settings, create or edit a <strong>ruleset</strong> (Rules → Rulesets) or <strong>branch protection</strong> for the main branch, turn on <em>Require status checks to pass</em> and add the <code>deps</code> check. Per the GitHub docs, a check must have completed successfully in the repository during the past seven days to be selectable, so open a PR and get one green run first. On a GitHub Free account these branch rules only take effect on <strong>public</strong> repositories; private ones need Pro or Team (paid).</p>
 <div class="callout warn"><p><strong>Not run in this lesson (the authoring machine has no GitHub connection) — on your repository you should see:</strong> with the files in place, open a PR. The <code>deps</code> job is red while a <code>BLOCK</code> line remains and green when none does. With the required status check set, a PR with a red job has its Merge button locked (people allowed to bypass rules can still get past). Dependabot reads <code>dependabot.yml</code> from the default branch and opens PRs on schedule. The daily scheduled run belongs to no PR, so it only reports and blocks nothing. Done when: the job log prints the <code>BLOCK</code>/<code>REPORT</code> lines and the total line, and a red PR cannot be merged.</p></div>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Bot opens a PR</span><span class="lz-d">After the waiting period.</span></div>
@@ -894,7 +894,7 @@ fs.writeFileSync(&#96;&#36;{LAB}/audit.broken.json&#96;, json);
 const report = JSON.parse(json);
 console.log('&#92;nkeys in audit.json:', Object.keys(report).join(', '));
 console.log('a gate written as &#96;report.vulnerabilities ?? {}&#96; would count:', Object.keys(report.vulnerabilities ?? {}).length);
-const g = spawnSync(process.execPath, [new URL('./gate.mjs', import.meta.url).pathname,
+const g = spawnSync(process.execPath, [import.meta.dirname + '/gate.mjs',
   'audit.broken.json', 'app/package-lock.json', 'triage.json', '2026-12-09'], { cwd: LAB, encoding: 'utf8' });
 console.log('our gate →', g.stdout.trim(), &#96;[exit &#36;{g.status}]&#96;);</code></pre>
 <div class="out">$ npm audit --fetch-retries=0
@@ -1451,7 +1451,7 @@ import fs from 'node:fs';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { LAB, APP, PORT, ADVISORIES, start, npm } from './registry.mjs';
 
-const gate = new URL('./gate.mjs', import.meta.url).pathname;
+const gate = import.meta.dirname + '/gate.mjs';
 const run = (title, args) =&gt; {
   console.log(&#96;--- &#36;{title} ---&#96;);
   const r = spawnSync(process.execPath, [gate, ...args], { encoding: 'utf8', cwd: LAB });
@@ -1836,7 +1836,7 @@ import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import yaml from 'js-yaml';
 
-const here = new URL('.', import.meta.url).pathname;
+const here = import.meta.dirname + '/';
 for (const f of ['dependabot.yml', 'deps.yml']) {
   const doc = yaml.load(fs.readFileSync(here + f, 'utf8'));
   console.log(&#96;&#36;{f}: top-level keys = &#36;{Object.keys(doc).join(', ')}&#96;);
@@ -1857,7 +1857,7 @@ actionlint deps.yml → no findings [exit 0]</div>
 </div>
 <p>Commit cả thư mục <code>security/</code>: thiếu nó, bước cuối của workflow không có tệp để chạy.</p>
 <h4>Job đỏ chưa chặn được merge</h4>
-<p>Mặc định, job <code>deps</code> đỏ chỉ là một dấu ✗ trên PR; nút Merge <strong>vẫn bấm được</strong>. Muốn nó chặn thật, vào Settings của kho, tạo hoặc sửa <strong>ruleset</strong> (Rules → Rulesets) hay <strong>branch protection</strong> cho nhánh chính, bật <em>Require status checks to pass</em> rồi thêm check <code>deps</code>. Theo tài liệu GitHub, một check phải từng chạy thành công trong kho trong 7 ngày gần đây mới chọn được, nên mở PR cho job chạy xanh một lần trước.</p>
+<p>Mặc định, job <code>deps</code> đỏ chỉ là một dấu ✗ trên PR; nút Merge <strong>vẫn bấm được</strong>. Muốn nó chặn thật, vào Settings của kho, tạo hoặc sửa <strong>ruleset</strong> (Rules → Rulesets) hay <strong>branch protection</strong> cho nhánh chính, bật <em>Require status checks to pass</em> rồi thêm check <code>deps</code>. Theo tài liệu GitHub, một check phải từng chạy thành công trong kho trong 7 ngày gần đây mới chọn được, nên mở PR cho job chạy xanh một lần trước. Với tài khoản GitHub Free, luật nhánh này chỉ có hiệu lực ở kho <strong>công khai</strong>; kho riêng tư cần gói Pro hoặc Team (trả phí).</p>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (máy soạn không kết nối GitHub) — trên kho của bạn, cần thấy:</strong> sau khi đặt các tệp như trên, mở một PR. Job <code>deps</code> đỏ khi còn dòng <code>BLOCK</code>, xanh khi không còn. Khi đã đặt required status check, PR có job đỏ bị khoá nút Merge (người có quyền bỏ qua luật vẫn có thể vượt). Dependabot đọc <code>dependabot.yml</code> từ nhánh mặc định và mở PR theo lịch. Lượt chạy theo lịch hằng ngày không gắn với PR nào, nên nó chỉ báo, không chặn gì. Đạt khi: log của job in đúng các dòng <code>BLOCK</code>/<code>REPORT</code> và dòng tổng, và một PR đỏ không gộp được.</p></div>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">1</span><span class="lz-t">Robot mở PR</span><span class="lz-d">Sau thời gian chờ.</span></div>
@@ -1883,7 +1883,7 @@ fs.writeFileSync(&#96;&#36;{LAB}/audit.broken.json&#96;, json);
 const report = JSON.parse(json);
 console.log('&#92;nkeys in audit.json:', Object.keys(report).join(', '));
 console.log('a gate written as &#96;report.vulnerabilities ?? {}&#96; would count:', Object.keys(report.vulnerabilities ?? {}).length);
-const g = spawnSync(process.execPath, [new URL('./gate.mjs', import.meta.url).pathname,
+const g = spawnSync(process.execPath, [import.meta.dirname + '/gate.mjs',
   'audit.broken.json', 'app/package-lock.json', 'triage.json', '2026-12-09'], { cwd: LAB, encoding: 'utf8' });
 console.log('our gate →', g.stdout.trim(), &#96;[exit &#36;{g.status}]&#96;);</code></pre>
 <div class="out">$ npm audit --fetch-retries=0

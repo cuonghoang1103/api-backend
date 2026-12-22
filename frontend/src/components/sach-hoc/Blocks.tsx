@@ -800,7 +800,7 @@ const IS_EXERCISE = new Set(['vocabAll', 'quiz', 'mcq', 'dictation', 'listen', '
  * công thức và ví dụ bên dưới nó — người học nhìn là biết một điểm ngữ pháp
  * bắt đầu và kết thúc ở đâu, như khung trong sách. Bài tập đứng ngoài khung.
  */
-export function Blocks({ blocks, framed = false, sauTieuDe }: {
+export function Blocks({ blocks, framed = false, sauTieuDe, moc }: {
   blocks: Block[];
   framed?: boolean;
   /**
@@ -808,12 +808,15 @@ export function Blocks({ blocks, framed = false, sauTieuDe }: {
    * Bài đóng khung: chèn vào đầu khung của mục đó.
    */
   sauTieuDe?: (i: number) => React.ReactNode;
+  /** Mốc cuộn tới (id `vt-<i>`) đặt trước khối thứ i, dành cho khối không phải `h`. */
+  moc?: ReadonlySet<string>;
 }) {
+  const ve = (b: Block, i: number) => (moc?.has(`vt-${i}`) ? <Fragment key={`moc-${i}`}><span id={`vt-${i}`} className={s.mocTrang} />{renderBlock(b, i)}</Fragment> : renderBlock(b, i));
   if (!framed) {
-    if (!sauTieuDe) return <>{blocks.map(renderBlock)}</>;
+    if (!sauTieuDe) return <>{blocks.map(ve)}</>;
     return <>{blocks.flatMap((b, i) => {
       const them = b.t === 'h' ? sauTieuDe(i) : null;
-      return them ? [renderBlock(b, i), <Fragment key={`sau-${i}`}>{them}</Fragment>] : [renderBlock(b, i)];
+      return them ? [renderBlock(b, i), <Fragment key={`sau-${i}`}>{them}</Fragment>] : [ve(b, i)];
     })}</>;
   }
   const out: React.ReactNode[] = [];
@@ -838,9 +841,9 @@ export function Blocks({ blocks, framed = false, sauTieuDe }: {
       close();
       out.push(renderBlock(b, i));
     } else if (box) {
-      (box as { items: React.ReactNode[] }).items.push(renderBlock(b, i));
+      (box as { items: React.ReactNode[] }).items.push(ve(b, i));
     } else {
-      out.push(renderBlock(b, i));
+      out.push(ve(b, i));
     }
   });
   close();

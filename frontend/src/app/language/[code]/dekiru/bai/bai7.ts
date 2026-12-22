@@ -340,16 +340,16 @@ const TU_VUNG: Lesson = {
   id: 'b7-tu-vung',
   kind: 'vocab',
   title: 'Từ vựng — 71 từ của danh sách Bài 7',
-  goal: 'Thuộc đủ 71 từ (và 5 câu mẫu) trong danh sách từ mới Bài 7 của cô; nói được vật / người ở đâu, gọi tên đồ trong bếp, và chia được thể て của 25 động từ mới.',
+  goal: 'Thuộc đủ 71 từ (và 5 câu mẫu) trong danh sách từ mới Bài 7 của môn; nói được vật / người ở đâu, gọi tên đồ trong bếp, và chia được thể て của 25 động từ mới.',
   minutes: 45,
   blocks: [
     {
       t: 'p',
-      text: 'Đủ **71 từ** trong danh sách "Từ mới bài 7" cô phát (sổ tra JPD123 có 76 dòng: 71 từ + **5 câu mẫu**, câu mẫu nằm ở cuối bài này). Chia 8 nhóm theo ba chủ đề của sách: **7-1 {道|みち}がわかりません** (nhóm A–C), **7-2 パーティーの{準備|じゅんび}** (D–F), **7-3 みんなで{楽|たの}しいパーティー** (G–H). Mỗi động từ có ghi **thể て** — thể quan trọng nhất của bài (xem Ngữ pháp · Thể て). Câu ví dụ chỉ dùng từ Bài 1–7.',
+      text: 'Đủ **71 từ** trong danh sách "Từ mới bài 7" của môn (sổ tra JPD123 có 76 dòng: 71 từ + **5 câu mẫu**, câu mẫu nằm ở cuối bài này). Chia 8 nhóm theo ba chủ đề của sách: **7-1 {道|みち}がわかりません** (nhóm A–C), **7-2 パーティーの{準備|じゅんび}** (D–F), **7-3 みんなで{楽|たの}しいパーティー** (G–H). Mỗi động từ có ghi **thể て** — thể quan trọng nhất của bài (xem Ngữ pháp · Thể て). Câu ví dụ chỉ dùng từ Bài 1–7.',
     },
     {
       t: 'note',
-      title: 'Cách đọc danh sách của cô',
+      title: 'Cách đọc danh sách của môn',
       items: [
         '**洗います［洗う］1**: ngoặc vuông là **thể từ điển** (辞書形, học kỹ ở Bài 9) — dạng động từ tra trong từ điển. Số **1 / 2 / 3** là **nhóm động từ** — quyết định cách chia thể て.',
         'Trường âm viết theo kana: {冷蔵庫|れいぞうこ} → **reizouko**, テーブル → **teeburu**, スプーン → **supuun**, フォーク → **fooku**, ギター → **gitaa**.',
@@ -411,7 +411,7 @@ const TU_VUNG: Lesson = {
       t: 'vocab',
       items: [
         { w: '{迎|むか}えに{行|い}きます［{迎|むか}えに{行|い}く］', pos: 'động từ nhóm 1', ipa: 'mukae ni ikimasu [mukae ni iku]', vi: 'đi đón (người) — thể て: {迎|むか}えに{行|い}って (ngoại lệ của {行|い}きます)', ex: '{今|いま}、{駅|えき}へ{迎|むか}えに{行|い}きます。', exRo: 'Ima, eki e mukae ni ikimasu.', exVi: 'Tôi đi ra ga đón bạn ngay đây.' },
-        { w: 'います［いる］', pos: 'động từ nhóm 2', ipa: 'imasu [iru]', vi: 'có mặt ở, ở (sự tồn tại của NGƯỜI, ĐỘNG VẬT) — thể て: いて', ex: '{私|わたし}は{本屋|ほんや}の{中|なか}にいます。', exRo: 'Watashi wa hon-ya no naka ni imasu.', exVi: 'Tôi ở trong hiệu sách. (câu mẫu của cô)' },
+        { w: 'います［いる］', pos: 'động từ nhóm 2', ipa: 'imasu [iru]', vi: 'có mặt ở, ở (sự tồn tại của NGƯỜI, ĐỘNG VẬT) — thể て: いて', ex: '{私|わたし}は{本屋|ほんや}の{中|なか}にいます。', exRo: 'Watashi wa hon-ya no naka ni imasu.', exVi: 'Tôi ở trong hiệu sách. (câu mẫu của môn)' },
         { w: 'もしもし', pos: 'câu nói', ipa: 'moshimoshi', vi: 'a lô (khi gọi / nhận điện thoại)', ex: 'もしもし、{今|いま}、どこにいますか。', exRo: 'Moshimoshi, ima, doko ni imasu ka.', exVi: 'A lô, bây giờ bạn đang ở đâu?' },
       ],
     },
@@ -454,7 +454,7 @@ const TU_VUNG: Lesson = {
         { w: 'どの～', pos: 'từ để hỏi (định từ)', ipa: 'dono ~', vi: '… nào (luôn có danh từ theo sau: どのお{皿|さら}, どのナイフ)', ex: 'どのナイフですか。——そのナイフです。', exRo: 'Dono naifu desu ka. — Sono naifu desu.', exVi: 'Con dao nào? — Con dao đó.' },
         { w: 'たくさん', pos: 'phó từ', ipa: 'takusan', vi: 'nhiều', ex: '{冷蔵庫|れいぞうこ}にビールがたくさんあります。', exRo: 'Reizouko ni biiru ga takusan arimasu.', exVi: 'Trong tủ lạnh có nhiều bia.' },
         { w: 'すみませんが', pos: 'câu nói', ipa: 'sumimasen ga', vi: 'xin lỗi (cho tôi nhờ / hỏi…) — mở đầu trước lời nhờ ～てください', ex: 'すみませんが、{塩|しお}を{取|と}ってください。', exRo: 'Sumimasen ga, shio o totte kudasai.', exVi: 'Xin lỗi, lấy giúp tôi lọ muối.' },
-        { w: 'ああ', pos: 'thán từ', ipa: 'aa', vi: 'a, à (khi nhận ra điều gì)', ex: 'ああ、これですね。', exRo: 'Aa, kore desu ne.', exVi: 'A, là cái này nhỉ! (câu mẫu của cô)' },
+        { w: 'ああ', pos: 'thán từ', ipa: 'aa', vi: 'a, à (khi nhận ra điều gì)', ex: 'ああ、これですね。', exRo: 'Aa, kore desu ne.', exVi: 'A, là cái này nhỉ! (câu mẫu của môn)' },
         { w: 'いいですよ', pos: 'câu nói', ipa: 'ii desu yo', vi: 'được đấy!, được thôi (nhận lời khi được nhờ)', ex: 'A：{作|つく}り{方|かた}を{教|おし}えてください。B：いいですよ。', exRo: 'A: Tsukurikata o oshiete kudasai. B: Ii desu yo.', exVi: 'A: Chỉ mình cách làm đi. B: Được thôi.' },
       ],
     },
@@ -467,14 +467,14 @@ const TU_VUNG: Lesson = {
         { w: '{置|お}きます［{置|お}く］', pos: 'động từ nhóm 1', ipa: 'okimasu [oku]', vi: 'đặt, để — thể て: **{置|お}いて**', ex: '{花|はな}をテーブルの{上|うえ}に{置|お}いてください。', exRo: 'Hana o teeburu no ue ni oite kudasai.', exVi: 'Hãy đặt hoa lên bàn.' },
         { w: '{書|か}きます［{書|か}く］', pos: 'động từ nhóm 1', ipa: 'kakimasu [kaku]', vi: 'viết — thể て: **{書|か}いて**', ex: 'ここに{名前|なまえ}を{書|か}いてください。', exRo: 'Koko ni namae o kaite kudasai.', exVi: 'Hãy viết tên vào đây.' },
         { w: '{貸|か}します［{貸|か}す］', pos: 'động từ nhóm 1', ipa: 'kashimasu [kasu]', vi: 'cho mượn — thể て: **{貸|か}して** (≠ {借|か}ります: mượn)', ex: 'すみませんが、ペンを{貸|か}してください。', exRo: 'Sumimasen ga, pen o kashite kudasai.', exVi: 'Xin lỗi, cho tôi mượn cái bút.' },
-        { w: '{聞|き}きます［{聞|き}く］', pos: 'động từ nhóm 1', ipa: 'kikimasu [kiku]', vi: 'nghe; hỏi (người **に** 聞きます) — thể て: **{聞|き}いて**', ex: 'パクさんに{電話|でんわ}{番号|ばんごう}を{聞|き}きます。', exRo: 'Paku-san ni denwa bangou o kikimasu.', exVi: 'Tôi hỏi chị Park số điện thoại. (câu mẫu của cô)' },
+        { w: '{聞|き}きます［{聞|き}く］', pos: 'động từ nhóm 1', ipa: 'kikimasu [kiku]', vi: 'nghe; hỏi (người **に** 聞きます) — thể て: **{聞|き}いて**', ex: 'パクさんに{電話|でんわ}{番号|ばんごう}を{聞|き}きます。', exRo: 'Paku-san ni denwa bangou o kikimasu.', exVi: 'Tôi hỏi chị Park số điện thoại. (câu mẫu của môn)' },
         { w: '{切|き}ります［{切|き}る］', pos: 'động từ nhóm 1', ipa: 'kirimasu [kiru]', vi: 'cắt, gọt — thể て: **{切|き}って** (nhóm 1, dù trông giống nhóm 2!)', ex: '{野菜|やさい}を{切|き}ってください。', exRo: 'Yasai o kitte kudasai.', exVi: 'Hãy cắt rau.' },
         { w: '{使|つか}います［{使|つか}う］', pos: 'động từ nhóm 1', ipa: 'tsukaimasu [tsukau]', vi: 'dùng, sử dụng — thể て: **{使|つか}って**', ex: 'この{電子|でんし}レンジを{使|つか}ってください。', exRo: 'Kono denshi renji o tsukatte kudasai.', exVi: 'Hãy dùng cái lò vi sóng này.' },
         { w: '{手伝|てつだ}います［{手伝|てつだ}う］', pos: 'động từ nhóm 1', ipa: 'tetsudaimasu [tetsudau]', vi: 'giúp, giúp đỡ (việc tay chân) — thể て: **{手伝|てつだ}って**', ex: '{手伝|てつだ}いましょうか。', exRo: 'Tetsudaimashou ka.', exVi: 'Để tôi giúp nhé?' },
         { w: '{取|と}ります［{取|と}る］', pos: 'động từ nhóm 1', ipa: 'torimasu [toru]', vi: 'cầm, lấy (lấy giúp, chuyền cho) — thể て: **{取|と}って**', ex: 'そのお{皿|さら}を{取|と}ってください。', exRo: 'Sono osara o totte kudasai.', exVi: 'Lấy giúp tôi cái đĩa đó.' },
         { w: '{持|も}って{行|い}きます［{持|も}って{行|い}く］', pos: 'động từ nhóm 1', ipa: 'motte ikimasu [motte iku]', vi: 'mang đi (mang từ đây đến chỗ khác) — thể て: **{持|も}って{行|い}って**', ex: 'パーティーにワインを{持|も}って{行|い}きます。', exRo: 'Paatii ni wain o motte ikimasu.', exVi: 'Tôi mang rượu vang đến bữa tiệc.' },
         { w: 'わかります［わかる］', pos: 'động từ nhóm 1', ipa: 'wakarimasu [wakaru]', vi: 'hiểu, biết (N **が** わかります) — thể て: **わかって**', ex: 'カレーの{作|つく}り{方|かた}がわかりません。', exRo: 'Karee no tsukurikata ga wakarimasen.', exVi: 'Tôi không biết cách nấu cà ri.' },
-        { w: '{出|だ}します［{出|だ}す］', pos: 'động từ nhóm 1', ipa: 'dashimasu [dasu]', vi: 'lấy ra, đưa ra; nộp (bài) — thể て: **{出|だ}して**', ex: '{冷蔵庫|れいぞうこ}からジュースを{出|だ}します。', exRo: 'Reizouko kara juusu o dashimasu.', exVi: 'Tôi lấy nước hoa quả từ tủ lạnh ra. (câu mẫu của cô)' },
+        { w: '{出|だ}します［{出|だ}す］', pos: 'động từ nhóm 1', ipa: 'dashimasu [dasu]', vi: 'lấy ra, đưa ra; nộp (bài) — thể て: **{出|だ}して**', ex: '{冷蔵庫|れいぞうこ}からジュースを{出|だ}します。', exRo: 'Reizouko kara juusu o dashimasu.', exVi: 'Tôi lấy nước hoa quả từ tủ lạnh ra. (câu mẫu của môn)' },
         { w: '{入|い}れます［{入|い}れる］', pos: 'động từ nhóm 2', ipa: 'iremasu [ireru]', vi: 'cho vào, bỏ vào — thể て: **{入|い}れて** (≠ {入|はい}ります: đi vào, nhóm 1)', ex: 'ジュースを{冷蔵庫|れいぞうこ}に{入|い}れてください。', exRo: 'Juusu o reizouko ni irete kudasai.', exVi: 'Hãy cho nước hoa quả vào tủ lạnh.' },
         { w: '{教|おし}えます［{教|おし}える］', pos: 'động từ nhóm 2', ipa: 'oshiemasu [oshieru]', vi: 'dạy; chỉ bảo, cho biết — thể て: **{教|おし}えて**', ex: '{電話|でんわ}{番号|ばんごう}を{教|おし}えてください。', exRo: 'Denwa bangou o oshiete kudasai.', exVi: 'Cho tôi biết số điện thoại.' },
       ],
@@ -505,7 +505,7 @@ const TU_VUNG: Lesson = {
         { w: '{持|も}ちます［{持|も}つ］', pos: 'động từ nhóm 1', ipa: 'mochimasu [motsu]', vi: 'cầm, mang, xách — thể て: **{持|も}って**', ex: 'この{荷物|にもつ}を{持|も}ちましょうか。', exRo: 'Kono nimotsu o mochimashou ka.', exVi: 'Để tôi xách hành lý này cho nhé? ({荷物|にもつ} — hành lý, từ thêm)' },
         { w: '{開|あ}けます［{開|あ}ける］', pos: 'động từ nhóm 2', ipa: 'akemasu [akeru]', vi: 'mở (cửa, hộp…) — thể て: **{開|あ}けて**', ex: '{暑|あつ}いですね。{窓|まど}を{開|あ}けてください。', exRo: 'Atsui desu ne. Mado o akete kudasai.', exVi: 'Nóng nhỉ. Hãy mở cửa sổ ra.' },
         { w: '{閉|し}めます［{閉|し}める］', pos: 'động từ nhóm 2', ipa: 'shimemasu [shimeru]', vi: 'đóng — thể て: **{閉|し}めて**', ex: '{寒|さむ}いですから、{窓|まど}を{閉|し}めましょうか。', exRo: 'Samui desu kara, mado o shimemashou ka.', exVi: 'Lạnh quá, để tôi đóng cửa sổ nhé?' },
-        { w: 'かけます［かける］', pos: 'động từ nhóm 2', ipa: 'kakemasu [kakeru]', vi: 'gọi (điện thoại): người **に** {電話|でんわ}**を** かけます — thể て: **かけて**', ex: '{友達|ともだち}に{電話|でんわ}をかけます。', exRo: 'Tomodachi ni denwa o kakemasu.', exVi: 'Tôi gọi điện cho bạn tôi. (câu mẫu của cô)' },
+        { w: 'かけます［かける］', pos: 'động từ nhóm 2', ipa: 'kakemasu [kakeru]', vi: 'gọi (điện thoại): người **に** {電話|でんわ}**を** かけます — thể て: **かけて**', ex: '{友達|ともだち}に{電話|でんわ}をかけます。', exRo: 'Tomodachi ni denwa o kakemasu.', exVi: 'Tôi gọi điện cho bạn tôi. (câu mẫu của môn)' },
         { w: '{持|も}って{来|き}ます［{持|も}って{来|く}る］', pos: 'động từ nhóm 3', ipa: 'motte kimasu [motte kuru]', vi: 'mang đến (mang về phía chỗ người nói) — thể て: **{持|も}って{来|き}て**', ex: 'ビールを{持|も}って{来|き}ましょうか。', exRo: 'Biiru o motte kimashou ka.', exVi: 'Để tôi mang bia đến nhé?' },
       ],
     },
@@ -542,7 +542,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: '5 câu mẫu trong danh sách của cô (mục 21, 44, 52, 58, 75)' },
+    { t: 'h', text: '5 câu mẫu trong danh sách của môn (mục 21, 44, 52, 58, 75)' },
     {
       t: 'examples',
       items: [
@@ -567,7 +567,7 @@ const TU_VUNG: Lesson = {
       ],
     },
 
-    { t: 'h', text: 'Từ thêm (sách có, danh sách của cô không có — chỉ cần nghe hiểu)' },
+    { t: 'h', text: 'Từ thêm (sách có, danh sách của môn không có — chỉ cần nghe hiểu)' },
     {
       t: 'table',
       head: ['Từ / câu', 'Romaji', 'Nghĩa'],
@@ -769,7 +769,7 @@ const NGU_PHAP: Lesson = {
     { t: 'h', text: 'Thể て (テ形) — cách chia cho cả 3 nhóm động từ' },
     {
       t: 'p',
-      text: 'Lấy **thể ます**, bỏ **ます**, rồi đổi theo nhóm. Nhóm 2 và nhóm 3 rất dễ. Nhóm 1 phải nhìn **âm đứng ngay trước ます** (hàng い: い・ち・り・み・び・に・き・ぎ・し) và đổi theo 5 quy tắc âm. Mẹo nhận nhóm: danh sách của cô ghi số 1/2/3 sau mỗi động từ — học thuộc số đó cùng với từ.',
+      text: 'Lấy **thể ます**, bỏ **ます**, rồi đổi theo nhóm. Nhóm 2 và nhóm 3 rất dễ. Nhóm 1 phải nhìn **âm đứng ngay trước ます** (hàng い: い・ち・り・み・び・に・き・ぎ・し) và đổi theo 5 quy tắc âm. Mẹo nhận nhóm: danh sách của môn ghi số 1/2/3 sau mỗi động từ — học thuộc số đó cùng với từ.',
     },
     {
       t: 'table',
@@ -2306,8 +2306,8 @@ const BAI_TAP: Lesson = {
         { q: 'カレー＿{作|つく}り{方|かた}を{教|おし}えてください。', options: ['を', 'の', 'が', 'に'], correct: 1, why: 'N **の** V方 (ポイント 66).' },
         { q: 'カレーの{作|つく}り{方|かた}＿わかりません。', options: ['を', 'が', 'に', 'で'], correct: 1, why: 'わかります đi với **が**.' },
         { q: '{誰|だれ}＿このケーキを{作|つく}りましたか。', options: ['は', 'が', 'を', 'の'], correct: 1, why: '**{誰|だれ}が** (ポイント 68).' },
-        { q: 'パクさん＿{電話|でんわ}{番号|ばんごう}を{聞|き}きます。', options: ['を', 'に', 'で', 'が'], correct: 1, why: 'Hỏi AI → người **に** {聞|き}きます (câu mẫu của cô).' },
-        { q: '{友達|ともだち}＿{電話|でんわ}をかけます。', options: ['を', 'に', 'と', 'で'], correct: 1, why: 'Gọi CHO ai → người **に** (câu mẫu của cô).' },
+        { q: 'パクさん＿{電話|でんわ}{番号|ばんごう}を{聞|き}きます。', options: ['を', 'に', 'で', 'が'], correct: 1, why: 'Hỏi AI → người **に** {聞|き}きます (câu mẫu của môn).' },
+        { q: '{友達|ともだち}＿{電話|でんわ}をかけます。', options: ['を', 'に', 'と', 'で'], correct: 1, why: 'Gọi CHO ai → người **に** (câu mẫu của môn).' },
         { q: 'ワンさんはダニエルさん＿{話|はな}しています。', options: ['に', 'と', 'を', 'で'], correct: 1, why: 'Nói chuyện VỚI ai → **と**.' },
         { q: '{近|ちか}くに{何|なに}＿ありますか。', options: ['は', 'が', 'を', 'も'], correct: 1, why: 'Từ để hỏi + **が**.' },
       ],

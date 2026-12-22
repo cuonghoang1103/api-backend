@@ -10413,7 +10413,7 @@ export const LUYEN_THEM_B11: Lesson[] = [
             "why": "学校を 休んで、一日 寝ています."
           },
           {
-            "q": "Đề bài cô giao dùng mẫu ngữ pháp nào?",
+            "q": "Đề bài trên lớp dùng mẫu ngữ pháp nào?",
             "options": [
               "～たり～たり します",
               "N1は～が、N2は～",
@@ -13507,7 +13507,7 @@ export const LUYEN_THEM_B11: Lesson[] = [
   {
     "id": "lt-b11-de-tong-hop",
     "kind": "review",
-    "title": "Luyện thêm Bài 11 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra của cô (65 câu · 50 phút)",
+    "title": "Luyện thêm Bài 11 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra trên lớp (65 câu · 50 phút)",
     "goal": "Làm thử một đề đủ các phần: từ vựng, chữ Hán (chữ nhiễu), ngữ pháp 6 điểm, gõ thể た/thể thường, đọc hiểu, dịch — bấm giờ 50 phút, tự chấm theo thang điểm và biết mình yếu phần nào.",
     "minutes": 50,
     "blocks": [
@@ -27276,7 +27276,7 @@ export const LUYEN_THEM_B12: Lesson[] = [
   {
     "id": "lt-b12-de-tong-hop",
     "kind": "review",
-    "title": "Luyện thêm Bài 12 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra của cô (65 câu · 50 phút)",
+    "title": "Luyện thêm Bài 12 · Đề tổng hợp cuối bài — đúng khuôn kiểm tra trên lớp (65 câu · 50 phút)",
     "goal": "Làm thử một đề đủ các phần: từ vựng, chữ Hán (chữ nhiễu), ngữ pháp 4 điểm (～んです, ～ほうがいい, ～前に, ～てから), gõ dạng đúng, đọc hiểu, dịch — bấm giờ 50 phút, tự chấm theo thang điểm và biết mình yếu phần nào.",
     "minutes": 50,
     "blocks": [

@@ -14,6 +14,7 @@ import { GiaSu, type Turn } from './GiaSu';
 import { docLichSu, ghiLichSu, khoaLichSu, vaLuot } from './lichSuGiaSu';
 import { TutorCtx, CourseCtx, VoMoiCtx, type TutorAsk } from './tutorContext';
 import type { VoBaiProps } from './vo/kieu';
+import { chiaTrang, mocTrang } from './vo/chiaTrang';
 import { TracNghiemCtx, type KhoiMcq } from './tracNghiem';
 import { quenBaiLam } from './nhoBaiLam';
 import { setDefaultVoice, AI_TIMEOUT, getRate, setRate, onRate, stopAudio } from './audio';
@@ -495,6 +496,39 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
       {neoBai?.dauBai.slice(1).map((n) => <span key={n.id} id={n.id} />)}
     </>
   ) : null;
+  /* Đổi phong cách giữa bài: giữ đúng phần đang học. `?trang=` là số trang của vỏ mới; ở Cổ điển (một trang dài) nó đi theo chỗ đang cuộn. */
+  const coHaiVo = !!nutVo;
+  const moc = useMemo(() => (coHaiVo && full?.blocks ? mocTrang(chiaTrang(full.blocks)) : []), [coHaiVo, full]);
+  const mocKhoi = useMemo(() => { const h = new Set((full?.blocks ?? []).flatMap((b, i) => (b.t === 'h' ? [`vt-${i}`] : []))); return new Set(moc.filter((m): m is string => !!m && !h.has(m))); }, [moc, full]);
+  const voTruoc = useRef(dungVoBai);
+  useEffect(() => {
+    const vuaDoi = voTruoc.current !== dungVoBai;
+    voTruoc.current = dungVoBai;
+    if (!lesson || !moc.length) return;
+    if (dungVoBai) {
+      if (vuaDoi) requestAnimationFrame(() => articleRef.current?.parentElement?.scrollIntoView({ block: 'start' }));
+      return;
+    }
+    const tim = (i: number) => { for (let k = i; k > 0; k--) { const e = moc[k] ? document.getElementById(moc[k]!) : null; if (e) return e; } return null; };
+    let so = Math.min(moc.length, Number(docTruyVan().get('trang')) || 1) - 1, dat = so > 0 || vuaDoi, khung = 0;
+    const cuon = () => { if (so > 0) tim(so)?.scrollIntoView({ block: 'start' }); else if (vuaDoi) window.scrollTo({ top: 0 }); };
+    const hen = [setTimeout(cuon, 60), setTimeout(() => { if (dat) cuon(); dat = false; }, 500)]; // lần hai: ảnh, video phía trên vừa đẩy bố cục
+    const thoi = () => { dat = false; };
+    const theo = () => {
+      if (dat || khung) return;
+      khung = requestAnimationFrame(() => {
+        khung = 0;
+        let i = 0;
+        moc.forEach((m, k) => { const e = m && document.getElementById(m); if (e && e.getBoundingClientRect().top < window.innerHeight * 0.4) i = k; });
+        if (i === so) return;
+        so = i;
+        ghiTruyVan((q) => { if (i > 0) q.set('trang', String(i + 1)); else q.delete('trang'); });
+      });
+    };
+    window.addEventListener('scroll', theo, { passive: true });
+    window.addEventListener('wheel', thoi, { passive: true }); window.addEventListener('touchstart', thoi, { passive: true });
+    return () => { hen.forEach(clearTimeout); cancelAnimationFrame(khung); window.removeEventListener('scroll', theo); window.removeEventListener('wheel', thoi); window.removeEventListener('touchstart', thoi); };
+  }, [dungVoBai, moc, lesson]);
   const sauTieuDe = neoBai?.coMuc ? (i: number) => {
     const nhom = neoBai.theoKhoi.get(i);
     return nhom ? <VideoTheoMuc nhom={nhom} /> : null;
@@ -854,7 +888,8 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                     key={`${lesson.id}:${luotLam}`}
                     blocks={full.blocks ?? []}
                     framed={lesson.kind === 'grammar'}
-                    sauTieuDe={sauTieuDe}
+                    sauTieuDe={coHaiVo ? (i) => <><span id={`vt-${i}`} className={s.mocTrang} />{sauTieuDe?.(i)}</> : sauTieuDe}
+                    moc={mocKhoi}
                   />
                 ) : loadErr === day?.n ? (
                   <div className={s.soonBox} role="alert">

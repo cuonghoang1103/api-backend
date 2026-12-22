@@ -6,7 +6,13 @@ const NOI = /^(\s*(?:\+|→|·)\s*|\s+(?:HOẶC|=)\s+)/;
 export function tachCongThuc(text: string): { chu: string; noi: boolean }[] {
   const ra: { chu: string; noi: boolean }[] = [];
   let sau = 0, chu = '';
-  const dong = () => { if (chu) ra.push({ chu, noi: false }); chu = ''; };
+  /** Dấu cuối câu đứng ngoài khối: "Adj。" ⇒ khối Adj rồi "。" */
+  const dong = () => {
+    const m = /^([\s\S]*[^。！？!?…])([。！？!?…]+)$/u.exec(chu);
+    if (chu) ra.push({ chu: m ? m[1] : chu, noi: false });
+    if (m) ra.push({ chu: m[2], noi: true });
+    chu = '';
+  };
   for (let i = 0; i < text.length;) {
     const m = sau === 0 ? NOI.exec(text.slice(i)) : null;
     if (m) { dong(); ra.push({ chu: m[1], noi: true }); i += m[1].length; continue; }

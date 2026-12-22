@@ -4012,6 +4012,8 @@ html.pwa-banner-open .ai-robot-fab {
 /* The robot FAB and music bar float above the mobile nav sheet (z-66) and would
    cover its footer. The class is toggled by nav/MobileSheet.tsx. It lives here,
    not in nav.module.css: CSS modules reject selectors with no local class. */
+/* Sơ đồ khoá / lộ trình đang mở (lớp do so-do/* gắn): nút CuongMini che "Vào học" và số bài của chương (KH-05). */
+html.so-do-mo .ai-robot-fab,
 html.nav-sheet-open .ai-robot-fab,
 html.nav-sheet-open .music-bar-fixed {
   display: none !important;

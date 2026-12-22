@@ -8443,7 +8443,7 @@ tình huống đạt: 1/17 · điểm phần máy chấm: 1/8</div>
               "\"Yes\", because an automated check confirmed it and that is stronger than an opinion|||Trả lời \"Có\", vì phép kiểm tự động đã xác nhận và máy thì đáng tin hơn ý kiến",
               "\"Yes\", because the framework only asks for the file to exist, not for what it says|||Trả lời \"Có\", vì khung chỉ đòi tệp tồn tại, không xét tệp viết gì bên trong",
               "\"Not applicable\", because a small team does not need a channel for such reports|||Trả lời \"Không áp dụng\", vì đội nhỏ không cần kênh nhận loại báo cáo này",
-              "\"Not yet\": state the gap with an owner and a date, then write a real contact channel|||Trả lời \"Chưa có\": ghi khoảng trống kèm người nhận, hạn, rồi viết kênh liên hệ thật"
+              "\"Not yet\": state the gap with an owner and a date, then write a contact channel|||Trả lời \"Chưa có\": ghi khoảng trống kèm người nhận, hạn, rồi viết kênh liên hệ"
             ],
             "correctIndex": 3,
             "points": 1,
@@ -8452,7 +8452,7 @@ tình huống đạt: 1/17 · điểm phần máy chấm: 1/8</div>
           {
             "question": "The secret scan on a pull request is green. Its log says: \"fatal: ambiguous argument 'develop..HEAD': unknown revision\", then \"0 commits scanned\", \"no leaks found\", exit code 0. What is the right fix?|||Bước quét bí mật ở pull request xanh. Log của nó ghi: \"fatal: ambiguous argument 'develop..HEAD': unknown revision\", rồi \"0 commits scanned\", \"no leaks found\", mã thoát 0. Sửa thế nào mới đúng?",
             "options": [
-              "Fetch the needed history and fail the step unless both ends of the range resolve first|||Tải đủ lịch sử, và cho bước đó hỏng nếu hai đầu của khoảng commit không tồn tại",
+              "Fetch the needed history; fail the step unless both ends of the range resolve|||Tải đủ lịch sử, và cho bước đó hỏng nếu thiếu một đầu của khoảng commit",
               "Nothing: the exit code is 0, so the tool itself confirms there is no leaked secret|||Không cần sửa: mã thoát là 0, tức chính công cụ xác nhận không có bí mật nào lộ",
               "Scan only the files in the current tree, which needs no history and cannot go wrong|||Chỉ quét các tệp đang có trong thư mục, khỏi cần lịch sử nên không thể sai được",
               "Add \"|| true\" to the step so that git warnings no longer disturb the pull request|||Thêm \"|| true\" vào bước đó để cảnh báo của git không còn làm phiền pull request"
@@ -8488,7 +8488,7 @@ tình huống đạt: 1/17 · điểm phần máy chấm: 1/8</div>
           {
             "question": "The debt ledger gate is red because of a new finding. A teammate regenerates the ledger in the same pull request. The ledger guard prints: 1 entry added, 1 deadline postponed. The release is today. What do you ask for?|||Cổng đỏ vì một cảnh báo mới. Một bạn trong đội sinh lại sổ nợ ngay trong pull request đó. Người gác sổ in: thêm 1 dòng, lùi hạn 1 dòng. Hôm nay phải phát hành. Bạn yêu cầu gì?",
             "options": [
-              "Restore the old ledger and fix it; any exception needs reason, approver and end date|||Trả lại sổ cũ rồi sửa lỗi; muốn ngoại lệ thì phải có lý do, người duyệt, ngày hết",
+              "Restore the old ledger and fix the bug; exceptions need reason, approver, date|||Trả lại sổ cũ rồi sửa lỗi; ngoại lệ phải có lý do, người duyệt, ngày hết",
               "Accept the new ledger, since it only records what the scanner currently reports|||Nhận sổ mới, vì nó chỉ ghi lại đúng những gì máy quét đang báo ở thời điểm này",
               "Delete the ledger guard, because a ledger is meant to be regenerated when needed|||Bỏ người gác sổ, vì sổ nợ vốn được thiết kế để sinh lại mỗi khi cần dùng tới",
               "Accept it but add a comment in the pull request promising to clean up next sprint|||Nhận sổ mới nhưng ghi chú trong pull request là sprint sau sẽ quay lại dọn"

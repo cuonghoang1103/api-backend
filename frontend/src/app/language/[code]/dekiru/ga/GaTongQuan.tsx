@@ -14,10 +14,10 @@ import { Bell, BellOff, BookOpen, CalendarPlus, ChevronLeft, ChevronRight, List,
 import { useTranslation } from '@/context/LocaleContext';
 import { isReady, type Course } from '@/components/sach-hoc/course';
 import type { TongQuanProps } from '@/components/sach-hoc/CoursePage';
-import { buildIcs, schedule, todayIso, type Plan } from '@/components/sach-hoc/useTienDo';
+import { buildIcs, khoiLuong, lichGoiY, schedule, tinhVe, todayIso, type Plan } from '@/components/sach-hoc/lichHoc';
 import { TIENG, useAmBao } from './amBao';
 import { CAU_LED, CAU_LED_HET, CHU, CHU_NHAT, ngayNgan } from './chu';
-import { chiaChang, dauMoi, dungGa, gaDangHoc, tienDoGa, tinhVe, veGoiY, type Ga, type MaChang } from './tuyen';
+import { chiaChang, dauMoi, dungGa, gaDangHoc, tienDoGa, type Ga, type MaChang } from './tuyen';
 import { TauNho } from './TauNho';
 import s from './ga.module.css';
 
@@ -292,7 +292,7 @@ export default function GaTongQuan({ course, done, scores, plan, savePlan, logge
       </section>
 
       <div className={s.haiCot}>
-        <VeThang course={course} ga={ga} chuaQua={(g) => !td.get(g.n)?.daQua} plan={plan} savePlan={savePlan} homNay={homNay} sanSang={sanSang} lich={lich} l={l} onOpenDay={onOpenDay} onLuu={() => am.keu(TIENG.dung)} />
+        <VeThang course={course} done={done} ga={ga} chuaQua={(g) => !td.get(g.n)?.daQua} plan={plan} savePlan={savePlan} homNay={homNay} sanSang={sanSang} lich={lich} l={l} onOpenDay={onOpenDay} onLuu={() => am.keu(TIENG.dung)} />
 
         {/* ═══ Sổ dấu ga ═══ */}
         <div className={s.cotDau}>
@@ -342,8 +342,9 @@ function useHomNay(): string | null {
 
 /* ─────────────────────────── Vé tháng (lịch học) ─────────────────────────── */
 
-function VeThang({ course, ga, chuaQua, plan, savePlan, homNay, sanSang, lich, l, onOpenDay, onLuu }: {
+function VeThang({ course, done, ga, chuaQua, plan, savePlan, homNay, sanSang, lich, l, onOpenDay, onLuu }: {
   course: Course;
+  done: string[];
   ga: Ga[];
   chuaQua: (g: Ga) => boolean;
   plan: Plan | null;
@@ -359,16 +360,13 @@ function VeThang({ course, ga, chuaQua, plan, savePlan, homNay, sanSang, lich, l
   // Đang sửa dở thì giữ bản sửa; không thì theo vé đã lưu, nguyên từng chữ; chưa có vé thì gợi ý 1 bài mỗi tuần từ hôm nay.
   const [sua, setSua] = useState<Plan | null>(null);
   const [vuaLuu, setVuaLuu] = useState(false);
-  const ve: Plan = sua ?? plan ?? veGoiY(homNay);
+  const ve: Plan = sua ?? plan ?? lichGoiY(course, homNay);
   const doi = (x: Partial<Plan>) => { setSua({ ...ve, ...x }); setVuaLuu(false); };
   const daLuu = !!plan && !sua;
   const duocLuu = ve.days.length > 0 && !!ve.start && !!ve.time;
 
-  // Vé tới ga N2 = hết các chặng chính; hai ga kho từ bổ sung không tính vào.
-  const gaCon = ga.filter((g) => g.chang !== 'kho' && chuaQua(g));
-  const conLai = gaCon.length;
-  // Số giờ trung bình một bài, cộng từ `minutes` của từng mục trong mục lục khoá.
-  const gioMoiBai = Math.max(1, Math.round(gaCon.reduce((a, g) => a + (course.days[g.n - 1]?.lessons ?? []).filter(isReady).reduce((b, x) => b + (x.minutes || 0), 0), 0) / 60 / Math.max(1, conLai)));
+  // Vé tới ga N2 = hết các chặng chính; hai ga kho từ bổ sung (`buoiPhu`) không tính vào. Cách tính dùng chung với phong cách Cổ điển.
+  const { conLai, gioMoiBai } = khoiLuong(course, done);
   const uoc = homNay && sanSang ? tinhVe(ve.days, ve.start, homNay, conLai) : null;
   const [nam, thang] = uoc ? uoc.den.split('-').map(Number) : [0, 0];
 

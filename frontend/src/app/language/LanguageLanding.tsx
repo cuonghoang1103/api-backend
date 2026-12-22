@@ -13,7 +13,8 @@ const ConPho = dynamic(() => import('./pho/ConPho'), { loading: khungCho('sanh')
 
 /** `daiApp`: dải tải app CT Language (component máy chủ, dựng ở page.tsx — biết app đã lên App Store chưa). */
 export default function LanguageLanding({ daiApp: hai }: { daiApp?: { vi: ReactNode; en: ReactNode } }) {
-  const daiApp = hai?.[useTranslation().locale === 'vi' ? 'vi' : 'en'];
+  const nn = useTranslation().locale === 'vi' ? 'vi' : 'en';
+  const daiApp = hai?.[nn];
   const { vo, sanSang } = useVoGiaoDien('sanh');
   if (!sanSang) return <KhungChoVo />;
   return (

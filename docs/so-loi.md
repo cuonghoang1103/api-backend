@@ -3830,3 +3830,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `/courses/:slug([^/.]+)`; test biên dịch matcher bằng chính `getMiddlewareMatchers` của Next.
 - **Ảnh hưởng:** chỉ SEO; trang vẫn hiện "Course not found" kèm noindex.
 - **Bài học:** test cấu hình của framework phải chạy qua đúng bộ biên dịch của framework; luôn xem `middleware-manifest.json` trên bản dựng thật.
+
+## 22/12/2026 — Backend mở thẳng cổng 3001 ra Internet (CONG30012212)
+- **Triệu chứng:** từ ngoài nối được thẳng tới cổng 3001 của VPS, bỏ qua nginx.
+- **Nguyên nhân:** `docker-compose.yml:200` khai `"3001:3001"` ⇒ docker-proxy nghe 0.0.0.0; Docker tự chèn luật iptables nên ufw không chặn. 5432/6379 cũng khai kiểu này nhưng đã có luật DROP trong DOCKER-USER (đã thử từ ngoài: đóng).
+- **Cách sửa:** `"127.0.0.1:3001:3001"`, áp khi tạo lại container backend. Tệp compose trên VPS phải sửa riêng vì `deploy-nha.sh` không đồng bộ nó.
+- **Ảnh hưởng:** né được giới hạn tốc độ và header của nginx; chưa thấy kết nối ngoài nào lúc kiểm.
+- **Bài học:** cổng chỉ dùng nội bộ thì ghi rõ 127.0.0.1; kiểm bằng cách nối TỪ NGOÀI, đừng tin ufw.

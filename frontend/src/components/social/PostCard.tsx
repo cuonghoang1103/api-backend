@@ -1087,6 +1087,7 @@ function PostCardImpl({ post, onToggleLike, onToggleSave, onDelete, onOpenTheate
           {/* More menu */}
           <div className="relative flex-shrink-0">
             <button
+              aria-label="Tuỳ chọn bài viết / Post options"
               className="rounded-xl p-2 transition-colors"
               style={{ color: 'var(--text-muted)' }}
               onClick={(e) => {

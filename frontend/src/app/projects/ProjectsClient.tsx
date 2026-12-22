@@ -284,6 +284,7 @@ export default function ProjectsClient() {
             {searchInput && (
               <button
                 onClick={() => { setSearchInput(''); setSearchKeyword(''); }}
+                aria-label={L('Xoá từ khoá', 'Clear search')}
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-text-muted hover:text-text-primary"
               >
                 <X className="w-4 h-4" />
@@ -317,7 +318,7 @@ export default function ProjectsClient() {
             <SlidersHorizontal className="w-4 h-4" />
             {L('Bộ lọc', 'Filters')}
             {activeFiltersCount > 0 && (
-              <span className="w-5 h-5 rounded-full bg-neon-violet text-white text-[10px] font-bold flex items-center justify-center">
+              <span className="w-5 h-5 rounded-full bg-neon-violet text-white text-[11px] font-bold flex items-center justify-center">
                 {activeFiltersCount}
               </span>
             )}
@@ -326,6 +327,7 @@ export default function ProjectsClient() {
           {/* Advanced search link */}
           <Link
             href={searchInput.trim() ? `/projects/search?q=${encodeURIComponent(searchInput.trim())}` : '/projects/search'}
+            aria-label={L('Tìm nâng cao', 'Advanced search')}
             className="px-4 py-3 rounded-xl border border-[var(--border-color)] text-text-secondary hover:border-neon-violet/50 hover:text-text-primary transition-colors text-sm inline-flex items-center gap-1.5"
           >
             <FileSearch className="w-4 h-4" />
@@ -361,7 +363,7 @@ export default function ProjectsClient() {
               <div className="flex flex-wrap gap-4 p-4 rounded-xl bg-[var(--bg-glass)] border border-[var(--border-color)]">
                 {/* Category filter */}
                 <div className="space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-wider text-text-muted font-medium">{L('Danh mục', 'Category')}</span>
+                  <span className="text-[11px] uppercase tracking-wider text-text-muted font-medium">{L('Danh mục', 'Category')}</span>
                   <div className="flex flex-wrap gap-2">
                     {CATEGORIES.map((cat) => (
                       <button
@@ -382,7 +384,7 @@ export default function ProjectsClient() {
                 {/* Tech / language filter — nhóm lại, xem TECH_GROUPS.
                     Chiếm cả hàng vì có ~19 chip, nhiều hơn hẳn ba nhóm kia. */}
                 <div className="space-y-1.5 w-full order-last">
-                  <span className="text-[10px] uppercase tracking-wider text-text-muted font-medium">
+                  <span className="text-[11px] uppercase tracking-wider text-text-muted font-medium">
                     {L('Công nghệ / ngôn ngữ', 'Tech / language')}
                   </span>
                   <div className="flex flex-wrap gap-2">
@@ -407,7 +409,7 @@ export default function ProjectsClient() {
 
                 {/* Level filter */}
                 <div className="space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-wider text-text-muted font-medium">{L('Mức độ', 'Level')}</span>
+                  <span className="text-[11px] uppercase tracking-wider text-text-muted font-medium">{L('Mức độ', 'Level')}</span>
                   <div className="flex flex-wrap gap-2">
                     {LEVELS.map((level) => (
                       <button
@@ -427,7 +429,7 @@ export default function ProjectsClient() {
 
                 {/* Status filter */}
                 <div className="space-y-1.5">
-                  <span className="text-[10px] uppercase tracking-wider text-text-muted font-medium">{L('Trạng thái', 'Status')}</span>
+                  <span className="text-[11px] uppercase tracking-wider text-text-muted font-medium">{L('Trạng thái', 'Status')}</span>
                   <div className="flex flex-wrap gap-2">
                     {STATUSES.map((status) => (
                       <button

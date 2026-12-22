@@ -122,7 +122,7 @@ function CardCarousel({
  e.stopPropagation();
  onVideoClick?.((project as any).videoUrl);
  }}
- className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold text-text-primary transition-all hover:scale-105"
+ className="absolute top-3 left-3 z-10 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold text-text-primary transition-all hover:scale-105"
  style={{
  background: 'rgba(0,0,0,0.6)',
  backdropFilter: 'blur(8px)',
@@ -136,7 +136,7 @@ function CardCarousel({
 
  {/* Pinned badge — thay chỗ FEATURED: dự án ghim là thứ chủ trang muốn người xem thấy đầu tiên. */}
  {project.pinOrder != null && (
- <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-emerald-300 to-teal-400 text-emerald-950 text-[10px] font-bold rounded-lg shadow-lg tracking-wider">
+ <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-emerald-300 to-teal-400 text-emerald-950 text-[11px] font-bold rounded-lg shadow-lg tracking-wider">
  <Pin className="w-2.5 h-2.5 fill-current" />
  {lang === 'en' ? 'PINNED' : 'ĐÃ GHIM'}
  </div>
@@ -144,7 +144,7 @@ function CardCarousel({
 
  {/* Featured badge — top left, only if featured (and not pinned). */}
  {project.featured && project.pinOrder == null && (
- <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-yellow-300 to-orange-400 text-yellow-950 text-[10px] font-bold rounded-lg shadow-lg tracking-wider">
+ <div className="absolute top-3 left-3 z-20 inline-flex items-center gap-1 px-2.5 py-1 bg-gradient-to-r from-yellow-300 to-orange-400 text-yellow-950 text-[11px] font-bold rounded-lg shadow-lg tracking-wider">
  <Star className="w-2.5 h-2.5 fill-current" />
  FEATURED
  </div>
@@ -436,7 +436,7 @@ export default function ProjectCardPremium({
  {pick(project.title, project.titleEn)}
  </h3>
  {year && (
- <span className="font-mono text-[10px] text-text-muted shrink-0 mt-1 tracking-wider">
+ <span className="font-mono text-[11px] text-text-muted shrink-0 mt-1 tracking-wider">
  {year}
  </span>
  )}
@@ -452,7 +452,7 @@ export default function ProjectCardPremium({
     <div className="flex flex-wrap gap-1.5">
       {project.difficulty && LEVEL_COLORS[project.difficulty] && (
         <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border"
           style={{
             background: LEVEL_COLORS[project.difficulty].bg,
             color: LEVEL_COLORS[project.difficulty].text,
@@ -464,7 +464,7 @@ export default function ProjectCardPremium({
       )}
       {project.category && CATEGORY_COLORS[project.category] && (
         <span
-          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium border"
+          className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-medium border"
           style={{
             background: CATEGORY_COLORS[project.category].bg,
             color: CATEGORY_COLORS[project.category].text,

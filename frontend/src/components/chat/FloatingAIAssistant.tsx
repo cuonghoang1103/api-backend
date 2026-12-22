@@ -252,6 +252,7 @@ export default function FloatingAIAssistant() {
               setShowTooltip(false);
             }}
             aria-label={landingCopy.assistant.label}
+            title={landingCopy.assistant.label}
           >
             <MessageCircle aria-hidden size={18} />
             <span>{landingCopy.assistant.label}</span>

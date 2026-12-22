@@ -125,7 +125,7 @@ export default function MilestoneTimeline({ milestones }: MilestoneTimelineProps
  */}
  {m.codeBlock && (
  <div className="mt-3">
- <div className="flex items-center gap-1.5 text-[10px] text-text-muted uppercase tracking-wider mb-1.5">
+ <div className="flex items-center gap-1.5 text-[11px] text-text-muted uppercase tracking-wider mb-1.5">
  <Code2 className="w-3 h-3" />
  Code review · {m.codeLang ?? 'plaintext'}
  </div>

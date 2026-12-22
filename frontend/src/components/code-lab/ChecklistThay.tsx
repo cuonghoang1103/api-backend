@@ -123,13 +123,13 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
 
       {muc && (
         <div className="max-h-[70vh] overflow-y-auto">
-          <div className="sticky top-0 z-[1] grid grid-cols-[minmax(0,1fr)_44px_44px] gap-1 border-b px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide"
+          <div className="sticky top-0 z-[1] grid grid-cols-[minmax(0,1fr)_44px_44px] gap-1 border-b px-3 py-1.5 text-[11px] font-bold uppercase tracking-wide"
             style={{ borderColor: 'var(--border-color)', background: 'var(--bg-card)', color: 'var(--text-muted)' }}>
             <span>Mục</span><span className="text-center">Tự soát</span><span className="text-center">AI chấm</span>
           </div>
           {NHOM.map((nhom) => (
             <section key={nhom}>
-              <h4 className="border-b px-3 pb-1 pt-2 text-[10.5px] font-bold uppercase tracking-wider"
+              <h4 className="border-b px-3 pb-1 pt-2 text-[11px] font-bold uppercase tracking-wider"
                 style={{ borderColor: 'var(--border-color)', color: 'var(--text-muted)', background: 'var(--bg-surface)' }}>
                 {nhom}
               </h4>
@@ -146,7 +146,7 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
                           style={{ color: chuYSet.has(m.stt) ? 'var(--cl-accent, var(--accent-color))' : 'var(--text-primary)' }}>{m.stt}</span>
                         <span className="min-w-0 flex-1 text-[12px] leading-snug" style={{ color: 'var(--text-secondary)' }}>
                           {m.ngan}
-                          {chuYSet.has(m.stt) && <span className="ml-1 rounded px-1 text-[9.5px] font-bold" style={{ color: 'var(--cl-accent, var(--accent-color))', background: 'color-mix(in srgb, var(--cl-accent, var(--accent-color)) 12%, transparent)' }}>đề này dễ trượt</span>}
+                          {chuYSet.has(m.stt) && <span className="ml-1 rounded px-1 text-[11px] font-bold" style={{ color: 'var(--cl-accent, var(--accent-color))', background: 'color-mix(in srgb, var(--cl-accent, var(--accent-color)) 12%, transparent)' }}>đề này dễ trượt</span>}
                         </span>
                         <ChevronDown size={13} className="mt-0.5 shrink-0 transition-transform" style={{ color: 'var(--text-muted)', transform: moRong ? 'rotate(180deg)' : undefined }} />
                       </button>
@@ -169,7 +169,7 @@ export function ChecklistThay({ itemId, ketQua, chuY }: {
                           <div className="rounded-lg border px-2 py-1.5" style={{ borderColor: `color-mix(in srgb, ${MAU[r.ket].mau} 35%, transparent)` }}>
                             <p className="font-semibold" style={{ color: MAU[r.ket].mau }}>
                               AI chấm: {MAU[r.ket].nhan}
-                              {r.file && <span className="ml-1 font-mono text-[10.5px] font-normal" style={{ color: 'var(--text-muted)' }}>{r.file}{r.dong ? `:${r.dong}` : ''}</span>}
+                              {r.file && <span className="ml-1 font-mono text-[11px] font-normal" style={{ color: 'var(--text-muted)' }}>{r.file}{r.dong ? `:${r.dong}` : ''}</span>}
                             </p>
                             {r.chiTiet && <p className="mt-0.5">{r.chiTiet}</p>}
                             {r.bangChung.length > 0 && (

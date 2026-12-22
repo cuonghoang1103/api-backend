@@ -173,10 +173,10 @@ export default function RecorderStudio({ recorder, lang, muted, onToggleMute, au
           {!live ? (
             <div>
               <div className="mb-1.5 flex items-center justify-between">
-                <span className="text-[10.5px] font-semibold uppercase tracking-wider text-[#5d6d8c]">
+                <span className="text-[11px] font-semibold uppercase tracking-wider text-[#5d6d8c]">
                   {vi ? 'Chất lượng' : 'Quality'}
                 </span>
-                <span className="font-mono text-[10.5px] text-[#6f8098]">
+                <span className="font-mono text-[11px] text-[#6f8098]">
                   ≈ {formatBytes(estBytes)} · {clock(estimatedMs)}
                 </span>
               </div>
@@ -332,7 +332,7 @@ export default function RecorderStudio({ recorder, lang, muted, onToggleMute, au
                   phân giải xuất. Khi người dùng báo lỗi, đây là thông tin đầu
                   tiên cần biết — Safari đi mp4, Chrome đi webm, và cách xử lý
                   hai bên khác nhau. */}
-              <p className="font-mono text-[10.5px] leading-relaxed text-[#4d5b76]">
+              <p className="font-mono text-[11px] leading-relaxed text-[#4d5b76]">
                 {recorder.result.mimeType.replace('video/', '')} · {preset.width}×{preset.height} · {preset.fps}fps
               </p>
               {/* playsInline BẮT BUỘC cho iOS: thiếu nó thì bấm phát trên
@@ -415,7 +415,7 @@ export default function RecorderStudio({ recorder, lang, muted, onToggleMute, au
                     ? 'Nút "Tải .mp4" ở trên đã làm đúng việc này trên máy chủ rồi. Nếu muốn tự chạy để chỉnh thông số (chất lượng, độ phân giải), đây là lệnh tương đương:'
                     : 'The "Download .mp4" button above already does this on the server. If you would rather run it yourself to tweak the settings, here is the equivalent command:'}
                 </p>
-                <code className="mt-1.5 block overflow-x-auto whitespace-pre rounded-md border border-[#1b2440] bg-[#070b16] p-2 font-mono text-[10.5px] leading-relaxed text-[#93c5fd]">
+                <code className="mt-1.5 block overflow-x-auto whitespace-pre rounded-md border border-[#1b2440] bg-[#070b16] p-2 font-mono text-[11px] leading-relaxed text-[#93c5fd]">
                   {`ffmpeg -i ${recorder.result.filename} \\\n  -c:v libx264 -crf 20 -preset slow \\\n  -c:a aac -b:a 192k \\\n  -movflags +faststart out.mp4`}
                 </code>
                 <p className="mt-1.5 leading-relaxed">
@@ -423,7 +423,7 @@ export default function RecorderStudio({ recorder, lang, muted, onToggleMute, au
                     ? 'Chỉ cần tua được mà vẫn giữ WebM (không mã hoá lại, chạy gần như tức thì):'
                     : 'Only need it seekable while staying WebM (no re-encode, near-instant):'}
                 </p>
-                <code className="mt-1.5 block overflow-x-auto whitespace-pre rounded-md border border-[#1b2440] bg-[#070b16] p-2 font-mono text-[10.5px] leading-relaxed text-[#93c5fd]">
+                <code className="mt-1.5 block overflow-x-auto whitespace-pre rounded-md border border-[#1b2440] bg-[#070b16] p-2 font-mono text-[11px] leading-relaxed text-[#93c5fd]">
                   {`ffmpeg -i ${recorder.result.filename} -c copy fixed.webm`}
                 </code>
               </details>

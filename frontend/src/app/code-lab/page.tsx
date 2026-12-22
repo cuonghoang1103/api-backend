@@ -204,7 +204,7 @@ export default function CodeLabHubPage() {
             </div>
             {open && suggest && (suggest.tracks.length > 0 || suggest.exercises.length > 0) && (
               <div className="cl-suggest">
-                {suggest.tracks.length > 0 && <div className="px-3.5 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{chu.loTrinh}</div>}
+                {suggest.tracks.length > 0 && <div className="px-3.5 pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{chu.loTrinh}</div>}
                 {suggest.tracks.map((t) => (
                   <Link key={`t${t.id}`} href={`/code-lab/${t.slug}`} className="cl-suggest-row" onClick={() => setOpen(false)}>
                     <span style={{ color: t.color || 'var(--accent-color)' }}><GroupGlyph icon={t.language} size={16} /></span>
@@ -212,7 +212,7 @@ export default function CodeLabHubPage() {
                     <span className="ml-auto text-xs" style={{ color: 'var(--text-muted)' }}>{t.language}</span>
                   </Link>
                 ))}
-                {suggest.exercises.length > 0 && <div className="px-3.5 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{chu.de}</div>}
+                {suggest.exercises.length > 0 && <div className="px-3.5 pb-1 pt-2.5 text-[11px] font-semibold uppercase tracking-wide" style={{ color: 'var(--text-muted)' }}>{chu.de}</div>}
                 {suggest.exercises.map((ex) => (
                   <Link key={`e${ex.id}`} href={`/code-lab/${ex.track?.slug || ''}/${ex.slug}`} className="cl-suggest-row" onClick={() => setOpen(false)}>
                     <span className="truncate" style={{ color: 'var(--text-primary)' }}>{ex.title}</span>

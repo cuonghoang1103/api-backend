@@ -180,7 +180,7 @@ function ChatBubble({ msg, isLastAssistant, isStreaming }: {
         {/* Copy + time */}
         {!isUser && (
           <div className="flex items-center gap-1 mt-0.5 px-1">
-            <button onClick={handleCopy} className="p-0.5 rounded text-[#64748b] hover:text-[#22d3ee] transition-colors">
+            <button onClick={handleCopy} aria-label="Copy" className="p-0.5 rounded text-[#64748b] hover:text-[#22d3ee] transition-colors">
               {copied ? <CheckCheck className="w-2.5 h-2.5 text-green-400" /> : <Copy className="w-2.5 h-2.5" />}
             </button>
             <span className="text-[10px] text-[#64748b] font-mono">

@@ -25,7 +25,7 @@ import dynamic from 'next/dynamic';
 const GoiGiaSu = dynamic(() => import('./GoiGiaSu'), { ssr: false });
 // Màn chào mỗi ngày (05/10/2026) — tải chậm: chỉ khi hôm nay chưa chào khoá này.
 const ChaoBuoiSang = dynamic(() => import('./ChaoBuoiSang'), { ssr: false });
-import { daChaoHomNay } from './chaoNgay';
+import { daChaoHomNay, ghiDaChao } from './chaoNgay';
 import { HuanLuyen } from './HuanLuyen';
 import { CongCu } from './CongCu';
 // 📖 Bản sách (in được) — chunk riêng, chỉ tải khi mở ?sach=N.
@@ -329,7 +329,9 @@ export default function CoursePage({ course, lessonExtra }: {
   const [chaoMo, setChaoMo] = useState(false);
   useEffect(() => {
     if (!isAuthenticated || !tien.synced || chaoMo) return;
-    if (!daChaoHomNay(course.stage)) setChaoMo(true);
+    if (daChaoHomNay(course.stage)) return;
+    ghiDaChao(course.stage); // ghi NGAY lúc mở: rời trang hoặc tải lại trước khi bấm đóng thì không chào lại nữa (WEB-40)
+    setChaoMo(true);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated, tien.synced, course.stage]);
   const baiTiep = useMemo(() => {
@@ -422,12 +424,12 @@ export default function CoursePage({ course, lessonExtra }: {
               <span className={s.chipVach} aria-hidden><i style={{ width: `${ptKhoa}%` }} /></span>
             </button>
             {isJa && (
-              <button type="button" className={s.iconBtn} onClick={() => setFuri(!furi)} aria-pressed={furi} title={isZh ? 'Bật/tắt pinyin trên chữ' : 'Bật/tắt furigana'}>
+              <button type="button" className={s.iconBtn} onClick={() => setFuri(!furi)} aria-pressed={furi} aria-label={isZh ? 'Pinyin trên chữ' : 'Furigana'} title={isZh ? 'Bật/tắt pinyin trên chữ' : 'Bật/tắt furigana'}>
                 {isZh ? <ruby>汉<rt style={{ visibility: 'visible' }}>hàn</rt></ruby> : <ruby>漢<rt style={{ visibility: 'visible' }}>かん</rt></ruby>}<span className={s.btnLabel}>{isZh ? (furi ? 'Ẩn pinyin trên chữ' : 'Hiện pinyin trên chữ') : furi ? 'Ẩn furigana' : 'Hiện furigana'}</span>
               </button>
             )}
             {isJa && (
-              <button type="button" className={s.iconBtn} onClick={() => setRoma(!roma)} aria-pressed={roma} title={isZh ? 'Bật/tắt dòng pinyin' : 'Bật/tắt romaji'}>
+              <button type="button" className={s.iconBtn} onClick={() => setRoma(!roma)} aria-pressed={roma} aria-label={isZh ? 'Dòng pinyin' : 'Romaji'} title={isZh ? 'Bật/tắt dòng pinyin' : 'Bật/tắt romaji'}>
                 <span style={{ fontFamily: 'var(--font-jetbrains-mono), monospace', fontSize: 13 }}>Aa</span><span className={s.btnLabel}>{isZh ? (roma ? 'Ẩn dòng pinyin' : 'Hiện dòng pinyin') : roma ? 'Ẩn romaji' : 'Hiện romaji'}</span>
               </button>
             )}
@@ -440,13 +442,13 @@ export default function CoursePage({ course, lessonExtra }: {
                 </button>
               ))}
             </div>
-            <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
+            <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
               <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
             </button>
-            <button type="button" className={`${s.iconBtn} ${s.tocBtn}`} onClick={() => setTocOpen(true)}>
+            <button type="button" className={`${s.iconBtn} ${s.tocBtn}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
               <List size={17} /><span className={s.btnLabel}>Mục lục</span>
             </button>
-            <button type="button" className={`${s.tutorBtn} ${anGiaSu ? s.tutorBtnHien : ''}`} onClick={moGiaSu} title="Mở gia sư AI">
+            <button type="button" className={`${s.tutorBtn} ${anGiaSu ? s.tutorBtnHien : ''}`} onClick={moGiaSu} aria-label="Mở gia sư AI" title="Mở gia sư AI">
               <RobotAI size={22} /><span className={s.btnLabel}>Gia sư</span>
             </button>
           </div>

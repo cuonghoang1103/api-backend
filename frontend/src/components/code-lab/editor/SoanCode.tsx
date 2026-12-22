@@ -305,7 +305,7 @@ export function SoanCode({ value, onChange, language, tenTep = '', height = 200,
               <span className="min-w-0 flex-1 truncate">
                 <b style={{ color: i === chon ? '#fff' : '#9cdcfe' }}>{m.nhan.slice(0, goiY.tienTo.length)}</b>{m.nhan.slice(goiY.tienTo.length)}
               </span>
-              <span className="shrink-0 text-[10px] opacity-70">{m.chiTiet ?? NHAN_LOAI[m.loai]}</span>
+              <span className="shrink-0 text-[11px] opacity-70">{m.chiTiet ?? NHAN_LOAI[m.loai]}</span>
             </li>
           ))}
         </ul>
@@ -357,7 +357,7 @@ export function ThanhSoan({ tuyChon, onDoi }: { tuyChon: TuyChonSoan; onDoi: (t:
             <input type="checkbox" checked={tuyChon.goiY} onChange={(e) => onDoi({ ...tuyChon, goiY: e.target.checked })} />
             Tự hiện gợi ý khi gõ
           </label>
-          <p className="text-[10px]" style={{ color: 'var(--text-muted)' }}>
+          <p className="text-[11px]" style={{ color: 'var(--text-muted)' }}>
             Gợi ý là từ khoá/API chung của ngôn ngữ và tên có trong tệp — không phải trình phân tích kiểu, không chứa lời giải.
           </p>
         </div>

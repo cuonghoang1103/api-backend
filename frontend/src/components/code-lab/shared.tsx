@@ -72,7 +72,7 @@ export function LevelPill({ level }: { level: CodeLevel }) {
   const c = LEVEL_COLORS[level];
   return (
     <span
-      className="inline-flex items-center rounded-md text-[10px] font-semibold uppercase tracking-wide"
+      className="inline-flex items-center rounded-md text-[11px] font-semibold uppercase tracking-wide"
       style={{ color: c, border: `1px solid ${c}55`, padding: '1px 6px' }}
     >
       {level.toLowerCase()}

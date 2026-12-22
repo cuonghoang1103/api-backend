@@ -235,7 +235,7 @@ export default function UserSearchBox() {
             className="w-full bg-transparent text-sm text-text-primary outline-none placeholder:text-text-muted/70"
           />
           {query && (
-            <button type="button" onClick={() => { setQuery(''); inputRef.current?.focus(); }} className="text-text-muted hover:text-text-primary">
+            <button type="button" onClick={() => { setQuery(''); inputRef.current?.focus(); }} aria-label="Xoá / Clear" className="text-text-muted hover:text-text-primary">
               <X className="h-3.5 w-3.5" />
             </button>
           )}
@@ -275,7 +275,7 @@ export default function UserSearchBox() {
                 placeholder="Search friends and people…"
                 className="w-full bg-transparent text-base text-text-primary outline-none placeholder:text-text-muted/70"
               />
-              <button type="button" onClick={() => { setExpanded(false); setOpen(false); setQuery(''); }} className="text-text-muted hover:text-text-primary">
+              <button type="button" onClick={() => { setExpanded(false); setOpen(false); setQuery(''); }} aria-label="Đóng / Close" className="text-text-muted hover:text-text-primary">
                 <X className="h-4 w-4" />
               </button>
             </div>

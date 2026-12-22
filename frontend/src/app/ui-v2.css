@@ -450,6 +450,18 @@ html.ui-v2 {
   outline: 2px solid var(--c-focus);
   outline-offset: 2px;
 }
+/* WEB-40 (22/12/2026): khung nội dung 1216px + nút chữ ~150px chỉ đứng hẳn trong lề khi màn ≥ 1600px. Hẹp hơn thì nút chữ đè
+   thẻ thứ ba của "Học tiếp" ⇒ chỉ còn biểu tượng 44px (ở 1440px nằm trọn trong lề). Nút vẫn có aria-label + title. */
+@media (max-width: 1599.98px) {
+  :root.ui-v2 .landing-ai-fab-button {
+    width: 44px;
+    padding-inline: 0;
+    justify-content: center;
+  }
+  :root.ui-v2 .landing-ai-fab-button span {
+    display: none;
+  }
+}
 @media (max-width: 639.98px) {
   /* Bản điện thoại chỉ còn icon (globals.css ẩn chữ) — giữ đủ 44px, không thu nhỏ như robot 66px ở mục 1f. */
   :root.ui-v2 .ai-robot-fab.landing-ai-fab {

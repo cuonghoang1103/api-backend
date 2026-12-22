@@ -381,10 +381,10 @@ export default function TrackRoadmapPage() {
                   <span className="mt-1.5 block sm:hidden"><DifficultyChip difficulty={ex.difficulty} small /></span>
                 </span>
                 {inProgress && !isSolved && !dangChon && (
-                  <span className="hidden rounded-full px-2 py-0.5 text-[10px] font-semibold sm:inline-block" style={{ background: 'rgba(217,119,6,0.14)', color: '#d97706' }}>Đang làm</span>
+                  <span className="hidden rounded-full px-2 py-0.5 text-[11px] font-semibold sm:inline-block" style={{ background: 'rgba(217,119,6,0.14)', color: '#d97706' }}>Đang làm</span>
                 )}
                 {dangChon && daCo && (
-                  <span className="shrink-0 rounded-full px-2 py-0.5 text-[10px] font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>đã có trong phòng</span>
+                  <span className="shrink-0 rounded-full px-2 py-0.5 text-[11px] font-semibold" style={{ background: 'var(--bg-surface)', color: 'var(--text-muted)' }}>đã có trong phòng</span>
                 )}
                 {dangChon && loc > 0 && (
                   <span className="shrink-0 text-xs font-semibold tabular-nums" style={{ color: ticked ? accent : 'var(--text-muted)' }}>{loc} LOC</span>

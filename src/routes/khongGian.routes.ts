@@ -5,11 +5,11 @@
  */
 import { Router, type NextFunction, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
-import multer from 'multer';
 import { authenticate } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { quyenNhac } from '../services/musicAccess.service.js';
 import * as kg from '../services/khongGian/khongGian.service.js';
+import { taoNhanTieng } from '../services/khongGian/nhanTieng.js';
 
 const router = Router();
 const chay = (f: (req: Request, uid: number) => Promise<unknown>) => async (req: Request, res: Response, next: NextFunction) => {
@@ -34,17 +34,15 @@ router.use('/podcast', async (req, _res, next) => {
     next();
   } catch (e) { next(e); }
 });
-const nhanTep = multer({ storage: multer.memoryStorage(), limits: { fileSize: kg.HAN.tiengMotTap, files: 1, fields: 4, fieldSize: 200_000 } }).single('tieng');
+const nhanTieng = taoNhanTieng({ tranByte: kg.HAN.tiengMotTap, kiemTruoc: (req, byte) => kg.conChoTieng(req.userId as number, Number(req.params.id), byte) });
 
 router.get('/podcast', chay((_req, uid) => kg.lietKePodcast(uid)));
 router.post('/podcast/tap', chay((req, uid) => kg.taoTap(uid, req.body)));
 router.put('/podcast/tap/:id', chay((req, uid) => kg.suaTap(uid, Number(req.params.id), req.body)));
 router.delete('/podcast/tap/:id', chay((req, uid) => kg.xoaTap(uid, Number(req.params.id))));
-router.post('/podcast/tap/:id/tieng', theoNguoi(30, 10), (req, res, next) => {
-  nhanTep(req, res, (e: unknown) => next(e instanceof multer.MulterError && e.code === 'LIMIT_FILE_SIZE' ? new AppError('Tệp tiếng tối đa 60 MB', 413, 'KG_TIENG_LON') : e));
-}, chay((req, uid) => {
-  if (!req.file) throw new AppError('Chưa có tệp tiếng', 400, 'KG_TIENG_THIEU');
-  return kg.ganTieng(uid, Number(req.params.id), req.file.buffer, req.body ?? {});
+router.post('/podcast/tap/:id/tieng', theoNguoi(30, 10), nhanTieng((req, tep) => {
+  if (!tep) throw new AppError('Chưa có tệp tiếng', 400, 'KG_TIENG_THIEU');
+  return kg.ganTieng(req.userId as number, Number(req.params.id), tep, req.body ?? {});
 }));
 router.post('/podcast/kenh', theoNguoi(20, 1), chay((req, uid) => kg.themKenh(uid, req.body?.url)));
 router.get('/podcast/kenh/:id', theoNguoi(60, 1), chay((req, uid) => kg.tapCuaKenh(uid, Number(req.params.id))));

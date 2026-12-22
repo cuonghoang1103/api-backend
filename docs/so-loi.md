@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — API (podcast của Không gian) — mỗi lượt gửi tiếng giữ 60 MB trong RAM, người gửi ngắt giữa chừng thì không nhả (KGTAITIENG2312)
+- **Triệu chứng:** người soát chỉ ra; vài người mạng chậm cùng gửi tệp to là đủ làm đầy RAM của backend.
+- **Nguyên nhân:** `multer.memoryStorage()` ôm cả tệp suốt lúc nhận; hạn 1 GB chỉ kiểm SAU khi nhận xong. Multer 1.4.5 không gọi `next` khi kết nối đứt, nên mọi thứ gắn với lượt đó nằm lại.
+- **Cách sửa:** `khongGian/nhanTieng.ts` ghi thẳng ra thư mục tạm riêng của từng lượt, kiểm chủ tập và chỗ trống theo `Content-Length` trước khi nhận, mỗi người 2 lượt, cả máy 10; dọn theo sự kiện `close` của res. Chỉ đọc vào RAM lúc đẩy lên kho, hai tệp một lúc.
+- **Ảnh hưởng:** chưa mở trang nhạc cho người khác nên chưa ai gặp.
+- **Bài học:** đếm số lượt đang chạy thì phải có đường trả lượt khi kết nối đứt; đừng trông vào callback của thư viện.
+
 ### 23/12/2026 — Bảo mật (tải link ngoài) — tên miền đổi địa chỉ giữa lúc kiểm và lúc nối thì lọt vào mạng nội bộ (DNSREBIND2312)
 - **Triệu chứng:** người soát đọc mã: `taiAnToan.ts` hỏi DNS để kiểm, rồi `fetch` tự hỏi DNS lần nữa để nối. Chưa có dấu hiệu bị dùng.
 - **Nguyên nhân:** hai lần hỏi độc lập. Máy chủ DNS của kẻ xấu (TTL 0) trả IP công khai lần đầu, `127.0.0.1` hoặc `169.254.169.254` lần sau.

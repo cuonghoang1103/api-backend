@@ -141,10 +141,10 @@ test('tiếng Anh: thời lượng và số nhiều', () => {
 
 test('dichLoTrinh: bản Anh thay chữ, thiếu thì lùi về tiếng Việt; id và hình không đổi', () => {
   const d = { slug: 'x', title: 'Mạng', titleEn: 'Networking', description: 'Mô tả', stages: [{ stage: 0, stageLabel: 'Nền tảng', stageLabelEn: 'Basics', tenNgan: 'Nền', tenNganEn: 'Base', nodes: [
-    { id: 7, title: 'Địa chỉ IP', titleEn: 'IP addresses', subtitle: 'phụ đề', kind: 'primary', lessons: [{ ten: 'Bài 1', tenEn: 'Lesson 1', href: '/a' }], resources: [{ title: 'Sách', titleEn: 'Book', url: 'u' }] }, { id: 8, title: 'Chưa dịch', subtitle: 'OSI model', kind: 'primary' }] }] };
+    { id: 7, title: 'Địa chỉ IP', titleEn: 'IP addresses', subtitle: 'phụ đề', kind: 'primary', lessons: [{ ten: 'Bài 1', tenEn: 'Lesson 1', href: '/a' }], resources: [{ title: 'Sách', titleEn: 'Book', url: 'u' }] }, { id: 8, title: 'Chưa dịch', subtitle: 'ORM cho Go', kind: 'primary' }] }] };
   const en = dichLoTrinh(d, 'en') as typeof d; const n = en.stages[0].nodes;
   assert.deepEqual([en.title, en.description, en.stages[0].stageLabel, en.stages[0].tenNgan], ['Networking', 'Mô tả', 'Basics', 'Base']);
-  assert.deepEqual([n[0].id, n[0].title, n[0].subtitle, n[0].lessons![0].ten, n[0].resources![0].title, n[1].title, n[1].subtitle], [7, 'IP addresses', null, 'Lesson 1', 'Book', 'Chưa dịch', 'OSI model']);
+  assert.deepEqual([n[0].id, n[0].title, n[0].subtitle, n[0].lessons![0].ten, n[0].resources![0].title, n[1].title, n[1].subtitle], [7, 'IP addresses', null, 'Lesson 1', 'Book', 'Chưa dịch', null]);
   assert.equal(dichLoTrinh(d, 'vi').stages[0].nodes[0].title, 'Địa chỉ IP');
   const h = { 'Nền tảng': { url: 'u.webp', rong: 16, cao: 9 } };
   assert.equal(dungSoDoLoTrinh(en.stages, new Set(), null, 'en', h).chang[0].anh?.url, 'u.webp', 'hình tra theo nhãn gốc');
@@ -160,7 +160,7 @@ test('catVua: vừa số dòng, luôn cắt ở ranh giới từ, không để d
 });
 
 test('dichLoTrinh: bỏ số chặng lặp và phụ đề trùng tên bước', () => {
-  const d = { stages: [{ stage: 4, stageLabel: '5 · Profit and Loss', nodes: [{ id: 1, title: 'Getting Paid', subtitle: 'Getting paid', kind: 'primary' }, { id: 2, title: 'IP', subtitle: 'Internet Protocol', kind: 'primary' }] }, { stage: 5, stageLabel: '2 ngôn ngữ', nodes: [] }] };
+  const d = { stages: [{ stage: 4, stageLabel: '5 · Profit and Loss', nodes: [{ id: 1, title: 'Getting Paid', subtitle: 'Getting paid', kind: 'primary' }, { id: 2, title: 'IP', subtitle: 'Giao thức', subtitleEn: 'Internet Protocol', kind: 'primary' }] }, { stage: 5, stageLabel: '2 ngôn ngữ', nodes: [] }] };
   const r = dichLoTrinh(d, 'en');
   assert.deepEqual([r.stages[0].stageLabel, r.stages[1].stageLabel], ['Profit and Loss', '2 ngôn ngữ']);
   assert.deepEqual(r.stages[0].nodes.map((n) => n.subtitle), [null, 'Internet Protocol']);

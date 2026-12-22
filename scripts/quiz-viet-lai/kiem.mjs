@@ -24,6 +24,8 @@ export function hang(options, dung, nn) { const L = options.map((o) => dai(lay(o
 export const laMa = (s) => /[<>{}=;$\\]|\w\(|\w\.\w|^[\/@.-]|=>|--\w|[\u3040-\u30ff\u4e00-\u9fff]/.test(s) || !/\s/.test(s.trim());
 export function tiLe(options, dung, nn) { const L = options.map((o) => dai(lay(o, nn))); const sai = L.filter((_, i) => i !== dung); return L[dung] / (sai.reduce((a, b) => a + b, 0) / sai.length || 1); }
 
+/** Giải thích gọi đáp án bằng chữ cái/số: trang xáo thứ tự đáp án nên nhãn đó sai với người học. */
+export const nhanChu = (g) => /\b(option|answer|choice) [A-D1-4]\b/i.test(g.en) || /(^|[.;:(] ?)[A-D] (is|was) (right|wrong|correct|incorrect|the|tempting)\b/.test(g.en) || /(đáp án|phương án|câu) ([A-D]|[1-4])\b/.test(g.vi) || /(^|[.;:(] ?)[A-D] (đúng|sai|là (phương án|đáp án|bẫy))/.test(g.vi);
 /** goc: câu gốc; moi: { options: ['EN|||VI'], explanation }. */
 export function kiemCau(goc, moi, { canGiaiThich = true, giuDapAn = false } = {}) {
   const loi = []; const d = goc.correctIndex; const op = moi?.options;
@@ -44,7 +46,7 @@ export function kiemCau(goc, moi, { canGiaiThich = true, giuDapAn = false } = {}
   if (canGiaiThich) {
     const g = tach(moi.explanation || ''); if (!g.en || !g.vi) loi.push('thiếu giải thích hai ngôn ngữ');
     else { if (dai(g.vi) < 120) loi.push('giải thích VI quá ngắn: phải nói vì sao đúng và vì sao TỪNG đáp án sai là sai'); if (dai(g.vi) > 900) loi.push('giải thích VI quá dài (>900 ký tự)');
-      if (/\b(option|answer|choice) [A-D1-4]\b/i.test(g.en) || /(đáp án|phương án|câu) ([A-D]|[1-4])\b/.test(g.vi)) loi.push('giải thích gọi đáp án bằng chữ cái/số (trang không hiện chữ cái) — hãy nhắc theo nội dung'); }
+      if (nhanChu(g)) loi.push('giải thích gọi đáp án bằng chữ cái/số (trang không hiện chữ cái) — hãy nhắc theo nội dung'); }
   }
   if (giuDapAn) return loi;
   const CH = { en: lay(moi.question || goc.question, 'en'), vi: lay(moi.question || goc.question, 'vi') };

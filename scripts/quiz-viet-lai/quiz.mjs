@@ -15,7 +15,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync } from 'node
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import { GOC, KHO, bam, bamTap, tach, lay, motNgu, tron, tepKhoa, napKhoa, cacQuiz, cayTep, timNguon, doanThay, apDung, chuBai, locBai } from './chung.mjs';
-import { NN, dai, hang, tiLe, kiemCau, kiemQuiz } from './kiem.mjs';
+import { nhanChu, NN, dai, hang, tiLe, kiemCau, kiemQuiz } from './kiem.mjs';
 import { viet, claude, soat, be, daTieu, MODEL_VIET } from './ai.mjs';
 const OPUS = process.env.QUIZ_MODEL_KHO || (MODEL_VIET.startsWith('claude-') ? 'claude-opus-5-6' : undefined); // câu bị trả lại/gắn cờ hai lần
 
@@ -90,7 +90,7 @@ async function vietQuiz(b, batBuoc = null, lyDoSoat = {}, opus = false) { // kho
   try { return await vietQuizTrong(b, batBuoc, lyDoSoat, opus); } finally { rmSync(k, { force: true }); }
 }
 /** Câu gốc đã qua hết bộ kiểm (và có giải thích đủ) thì giữ nguyên, không tốn lượt AI. */
-const canViet = (c) => !c.bo && !(giuDapAn(c) && tach(c.goc.explanation || '').vi);
+const canViet = (c) => !c.bo && !(giuDapAn(c) && tach(c.goc.explanation || '').vi && !nhanChu(tach(c.goc.explanation)));
 async function vietQuizTrong(b, batBuoc, lyDoSoat, opus) {
   const g = doc(b, 'goc.json'); const m = doc(b, 'moi.json') || { cau: g.cau.map((c) => (canViet(c) ? null : { options: c.goc.options, explanation: c.goc.explanation, giuNguyen: true })) }; const H = hangMuon(g); const nk = m.nhatKy ||= [];
   for (let v = 1; v <= 3; v++) {
@@ -115,7 +115,7 @@ async function soatQuiz(b) {
   const TT = can.map((i) => tron(m.cau[i].options.map((_, k) => k), g.cau[i].khoa + bam(m.cau[i].options)));
   const de = can.map((i, k) => `Câu ${i + 1}. ${haiNgu((m.cau[i].question || g.cau[i].goc.question))}${g.cau[i].goc.code ? `\n${g.cau[i].goc.code}` : ''}\n${TT[k].map((o, j) => `  ${'ABCDEFGH'[j]}. ${haiNgu(m.cau[i].options[o])}`).join('\n')}`).join('\n\n');
   const kq = await duSo(`Bạn là chuyên gia kỹ thuật đang LÀM BÀI trắc nghiệm của khoá "${khoa}", phần "${g.chuong}". Mỗi câu có đúng một đáp án đúng theo người ra đề. Với từng câu: chọn đáp án; rồi soi từng đáp án còn lại xem một người giỏi có thể cãi hợp lý rằng nó CŨNG đúng trong ngữ cảnh câu hỏi không; và xem bản Anh với bản Việt có lệch nghĩa, câu hỏi có sai kiến thức không.\nChỉ in một mảng JSON: [{"n":1,"chon":"A","cung_dung":["C"],"chac":0-100,"van_de":"" }] — "cung_dung" rỗng nếu không có; "van_de" ghi ngắn bằng tiếng Việt khi có mơ hồ, sai kiến thức hoặc lệch nghĩa, không thì "".\n\n${de}${kemBai}`, can, { viec: `mu:${khoa}#${b}:${can.length}` });
-  const gt = await duSo(`Soát kiến thức phần GIẢI THÍCH của quiz khoá "${khoa}", phần "${g.chuong}". Mỗi câu cho câu hỏi, đáp án đúng, các đáp án sai và giải thích. Chỉ nêu lỗi THẬT: giải thích sai kiến thức, tự mâu thuẫn, đáp án sai không bị bác bỏ, hai ngôn ngữ lệch nghĩa. Không góp ý văn phong.\nChỉ in một mảng JSON: [{"n":1,"loi":""}] — "loi" rỗng nếu ổn.\n\n${JSON.stringify(can.map((i) => ({ n: i + 1, question: m.cau[i].question || g.cau[i].goc.question, dung: m.cau[i].options[g.cau[i].goc.correctIndex], sai: m.cau[i].options.filter((_, k) => k !== g.cau[i].goc.correctIndex), explanation: m.cau[i].explanation, ...(g.cau[i].goc.code ? { code: g.cau[i].goc.code } : {}) })), null, 1)}${kemBai}`, can, { viec: `giai-thich:${khoa}#${b}:${can.length}` });
+  const gt = await duSo(`Soát kiến thức phần GIẢI THÍCH của quiz khoá "${khoa}", phần "${g.chuong}". Mỗi câu cho câu hỏi, đáp án đúng, các đáp án sai và giải thích. Chỉ nêu lỗi THẬT khiến người học HIỂU SAI: sai kiến thức, sai số liệu, nói quá thành sai, tự mâu thuẫn, trái với đáp án đúng, hai ngôn ngữ nói ngược nhau, gọi đáp án bằng nhãn A/B/C/D. KHÔNG nêu: thiếu ý nhỏ, bác bỏ đáp án sai chưa đủ chi tiết, bản dịch lược bớt, cách diễn đạt, giả định hiển nhiên.\nChỉ in một mảng JSON: [{"n":1,"loi":""}] — "loi" rỗng nếu ổn.\n\n${JSON.stringify(can.map((i) => ({ n: i + 1, question: m.cau[i].question || g.cau[i].goc.question, dung: m.cau[i].options[g.cau[i].goc.correctIndex], sai: m.cau[i].options.filter((_, k) => k !== g.cau[i].goc.correctIndex), explanation: m.cau[i].explanation, ...(g.cau[i].goc.code ? { code: g.cau[i].goc.code } : {}) })), null, 1)}${kemBai}`, can, { viec: `giai-thich:${khoa}#${b}:${can.length}` });
   const coLoi = [];
   can.forEach((i, k) => {
     const x = kq.find((y) => y.n === i + 1) || {}; const y = gt.find((z) => z.n === i + 1) || {}; const ve = (c) => TT[k]['ABCDEFGH'.indexOf(String(c).trim()[0])]; const chon = ve(x.chon); const r = [];

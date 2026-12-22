@@ -1,0 +1,495 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg9-2",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg9-2"
+  },
+  "exercises": [
+    {
+      "title": "Five lines of code, five ways in",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "buffer overflow",
+        "ROP",
+        "format string",
+        "command injection",
+        "rootkit"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>You review old C and shell code of a printing service. No real system is attacked here; the point is to recognise the mistake.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bạn soát code C và shell cũ của một dịch vụ in. Ở đây không tấn công hệ thống nào; mục đích là nhận ra lỗi.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "In most of the five cases data is treated as something else: an address, a format, a command.|||Phần lớn trường hợp là dữ liệu bị coi thành thứ khác: địa chỉ, định dạng, câu lệnh.",
+        "Ask who checks the checker.|||Hỏi: ai kiểm kẻ đi kiểm?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Five lines of code, five ways in\n\nAnswer in the answer panel (no code needed).\n\n1. char name[16]; gets(name); What can a long input overwrite besides other variables?char name[16]; gets(name); Input dài có thể ghi đè lên thứ gì ngoài các biến khác?\n2. The stack is marked non-executable. Why is return-oriented programming still possible?Stack đã bị đánh dấu không chạy được. Vì sao return-oriented programming vẫn làm được?\n3. printf(text); with a text typed by the user. What is wrong?printf(text); với chữ do người dùng gõ. Sai ở đâu?\n4. A service runs system(\"cp \" + name + \" /archive\"). A file is called a; rm -rf x. What happens?Dịch vụ chạy system(\"cp \" + name + \" /archive\"). Có tệp tên a; rm -rf x. Chuyện gì xảy ra?\n5. A scanner that runs under Windows finds nothing, yet the disk behaves strangely. Which kind of malware can be invisible to it?Trình quét chạy trong Windows không thấy gì, nhưng đĩa vẫn hoạt động lạ. Loại mã độc nào vô hình được với nó?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Five lines of code, five ways in — answer key\n\n1. char name[16]; gets(name); What can a long input overwrite besides other variables?char name[16]; gets(name); Input dài có thể ghi đè lên thứ gì ngoài các biến khác?\n   Answer: d) The return address of the functionĐịa chỉ trả về của hàm\n   The buffer lies on the stack below the return address. Whoever controls that address controls where the program continues.VI: Bộ đệm nằm trên stack, phía dưới địa chỉ trả về. Ai điều khiển được địa chỉ đó thì điều khiển chỗ chương trình chạy tiếp.\n\n2. The stack is marked non-executable. Why is return-oriented programming still possible?Stack đã bị đánh dấu không chạy được. Vì sao return-oriented programming vẫn làm được?\n   Answer: c) It only uses code that is already in the programNó chỉ dùng code đã có sẵn trong chương trình\n   The attacker writes a chain of addresses, not instructions. Random addresses (ASLR) make these pieces hard to find.VI: Kẻ tấn công ghi một chuỗi địa chỉ, không ghi lệnh. Địa chỉ ngẫu nhiên (ASLR) làm các mẩu đó khó tìm.\n\n3. printf(text); with a text typed by the user. What is wrong?printf(text); với chữ do người dùng gõ. Sai ở đâu?\n   Answer: b) The user writes the format, and %x or %n read and write memoryNgười dùng viết ra chuỗi định dạng, và %x hay %n đọc, ghi bộ nhớ\n   Write printf(\"%s\", text). Then the text is data and never instructions for printf.VI: Hãy viết printf(\"%s\", text). Khi đó chữ là dữ liệu, không bao giờ là chỉ thị cho printf.\n\n4. A service runs system(\"cp \" + name + \" /archive\"). A file is called a; rm -rf x. What happens?Dịch vụ chạy system(\"cp \" + name + \" /archive\"). Có tệp tên a; rm -rf x. Chuyện gì xảy ra?\n   Answer: c) The shell sees two commands and runs bothShell thấy hai lệnh và chạy cả hai\n   Data became code because a shell read it again. Start the program directly with a list of arguments.VI: Dữ liệu thành code vì shell đọc lại nó. Hãy chạy chương trình trực tiếp với danh sách đối số.\n\n5. A scanner that runs under Windows finds nothing, yet the disk behaves strangely. Which kind of malware can be invisible to it?Trình quét chạy trong Windows không thấy gì, nhưng đĩa vẫn hoạt động lạ. Loại mã độc nào vô hình được với nó?\n   Answer: a) A rootkit below the operating system, for example in a hypervisorRootkit nằm dưới hệ điều hành, ví dụ trong hypervisor\n   Whoever sits below decides what the layers above may see. Check such a machine from outside, started from trusted media.VI: Kẻ nằm dưới quyết định lớp trên được thấy gì. Hãy kiểm máy như vậy từ bên ngoài, khởi động bằng thiết bị tin cậy.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> The return address of the function<br><i style=\"opacity:.75\">Địa chỉ trả về của hàm</i></p><p>The buffer lies on the stack below the return address. Whoever controls that address controls where the program continues.</p><p><i>VI: Bộ đệm nằm trên stack, phía dưới địa chỉ trả về. Ai điều khiển được địa chỉ đó thì điều khiển chỗ chương trình chạy tiếp.</i></p></li><li><p><b>c)</b> It only uses code that is already in the program<br><i style=\"opacity:.75\">Nó chỉ dùng code đã có sẵn trong chương trình</i></p><p>The attacker writes a chain of addresses, not instructions. Random addresses (ASLR) make these pieces hard to find.</p><p><i>VI: Kẻ tấn công ghi một chuỗi địa chỉ, không ghi lệnh. Địa chỉ ngẫu nhiên (ASLR) làm các mẩu đó khó tìm.</i></p></li><li><p><b>b)</b> The user writes the format, and %x or %n read and write memory<br><i style=\"opacity:.75\">Người dùng viết ra chuỗi định dạng, và %x hay %n đọc, ghi bộ nhớ</i></p><p>Write <code>printf(\"%s\", text)</code>. Then the text is data and never instructions for printf.</p><p><i>VI: Hãy viết <code>printf(\"%s\", text)</code>. Khi đó chữ là dữ liệu, không bao giờ là chỉ thị cho printf.</i></p></li><li><p><b>c)</b> The shell sees two commands and runs both<br><i style=\"opacity:.75\">Shell thấy hai lệnh và chạy cả hai</i></p><p>Data became code because a shell read it again. Start the program directly with a list of arguments.</p><p><i>VI: Dữ liệu thành code vì shell đọc lại nó. Hãy chạy chương trình trực tiếp với danh sách đối số.</i></p></li><li><p><b>a)</b> A rootkit below the operating system, for example in a hypervisor<br><i style=\"opacity:.75\">Rootkit nằm dưới hệ điều hành, ví dụ trong hypervisor</i></p><p>Whoever sits below decides what the layers above may see. Check such a machine from outside, started from trusted media.</p><p><i>VI: Kẻ nằm dưới quyết định lớp trên được thấy gì. Hãy kiểm máy như vậy từ bên ngoài, khởi động bằng thiết bị tin cậy.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p><code>char name[16]; gets(name);</code> What can a long input overwrite besides other variables?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>char name[16]; gets(name);</code> Input dài có thể ghi đè lên thứ gì ngoài các biến khác?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The source code on the disk<br><i style=\"opacity:.75\">Mã nguồn trên đĩa</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The password file<br><i style=\"opacity:.75\">Tệp mật khẩu</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The page tables that belong to the kernel<br><i style=\"opacity:.75\">Bảng trang thuộc về kernel</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The return address of the function<br><i style=\"opacity:.75\">Địa chỉ trả về của hàm</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The buffer lies on the stack below the return address. Whoever controls that address controls where the program continues.</p><p><i>VI: Bộ đệm nằm trên stack, phía dưới địa chỉ trả về. Ai điều khiển được địa chỉ đó thì điều khiển chỗ chương trình chạy tiếp.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>The stack is marked non-executable. Why is return-oriented programming still possible?</p><p style=\"opacity:.75;font-size:.92em\"><i>Stack đã bị đánh dấu không chạy được. Vì sao return-oriented programming vẫn làm được?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "It runs its code in the heap of the kernel<br><i style=\"opacity:.75\">Nó chạy code trong heap của kernel</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It switches the protection off in the BIOS<br><i style=\"opacity:.75\">Nó tắt lớp bảo vệ trong BIOS</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It only uses code that is already in the program<br><i style=\"opacity:.75\">Nó chỉ dùng code đã có sẵn trong chương trình</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It needs no overflow at all<br><i style=\"opacity:.75\">Nó hoàn toàn không cần tràn bộ đệm</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The attacker writes a chain of addresses, not instructions. Random addresses (ASLR) make these pieces hard to find.</p><p><i>VI: Kẻ tấn công ghi một chuỗi địa chỉ, không ghi lệnh. Địa chỉ ngẫu nhiên (ASLR) làm các mẩu đó khó tìm.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p><code>printf(text);</code> with a text typed by the user. What is wrong?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>printf(text);</code> với chữ do người dùng gõ. Sai ở đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "printf cannot print text that contains spaces<br><i style=\"opacity:.75\">printf không in được chữ có dấu cách</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The user writes the format, and %x or %n read and write memory<br><i style=\"opacity:.75\">Người dùng viết ra chuỗi định dạng, và %x hay %n đọc, ghi bộ nhớ</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The text is printed twice<br><i style=\"opacity:.75\">Chữ bị in hai lần</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "printf always needs exactly two arguments, otherwise it stops the program<br><i style=\"opacity:.75\">printf luôn cần đúng hai đối số, thiếu là nó dừng chương trình</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Write <code>printf(\"%s\", text)</code>. Then the text is data and never instructions for printf.</p><p><i>VI: Hãy viết <code>printf(\"%s\", text)</code>. Khi đó chữ là dữ liệu, không bao giờ là chỉ thị cho printf.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>A service runs <code>system(\"cp \" + name + \" /archive\")</code>. A file is called <code>a; rm -rf x</code>. What happens?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dịch vụ chạy <code>system(\"cp \" + name + \" /archive\")</code>. Có tệp tên <code>a; rm -rf x</code>. Chuyện gì xảy ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The file is copied under a shorter name<br><i style=\"opacity:.75\">Tệp được chép dưới tên ngắn hơn</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The semicolon is removed by the kernel<br><i style=\"opacity:.75\">Dấu chấm phẩy bị kernel bỏ đi</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The shell sees two commands and runs both<br><i style=\"opacity:.75\">Shell thấy hai lệnh và chạy cả hai</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "cp reports that the file does not exist and stops<br><i style=\"opacity:.75\">cp báo tệp không tồn tại rồi dừng</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Data became code because a shell read it again. Start the program directly with a list of arguments.</p><p><i>VI: Dữ liệu thành code vì shell đọc lại nó. Hãy chạy chương trình trực tiếp với danh sách đối số.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>A scanner that runs under Windows finds nothing, yet the disk behaves strangely. Which kind of malware can be invisible to it?</p><p style=\"opacity:.75;font-size:.92em\"><i>Trình quét chạy trong Windows không thấy gì, nhưng đĩa vẫn hoạt động lạ. Loại mã độc nào vô hình được với nó?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A rootkit below the operating system, for example in a hypervisor<br><i style=\"opacity:.75\">Rootkit nằm dưới hệ điều hành, ví dụ trong hypervisor</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A browser toolbar with advertising<br><i style=\"opacity:.75\">Thanh công cụ quảng cáo của trình duyệt</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A program with a wrong file extension<br><i style=\"opacity:.75\">Chương trình sai phần mở rộng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A macro in a text document that was opened from an e-mail attachment<br><i style=\"opacity:.75\">Macro trong tài liệu văn bản mở từ tệp đính kèm email</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Whoever sits below decides what the layers above may see. Check such a machine from outside, started from trusted media.</p><p><i>VI: Kẻ nằm dưới quyết định lớp trên được thấy gì. Hãy kiểm máy như vậy từ bên ngoài, khởi động bằng thiết bị tin cậy.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Filtering a few dangerous characters instead of avoiding the shell.|||Lọc vài ký tự nguy hiểm thay vì tránh dùng shell."
+        },
+        {
+          "loi": "Relying on one protection. Each of them has a known way around.|||Trông vào một lớp bảo vệ. Lớp nào cũng có cách đi vòng đã biết."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Which defence is aimed at which attack?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 8,
+      "points": 20,
+      "concepts": [
+        "defence in depth",
+        "canary",
+        "code signing"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Each defence is used once. Choose the one that was made for this attack.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Mỗi lớp phòng thủ dùng một lần. Chọn cái được làm ra cho kiểu tấn công đó.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Two rows are about the stack: one overwrites an address, the other brings its own code.|||Hai hàng nói về stack: một hàng ghi đè địa chỉ, hàng kia mang theo code của nó.",
+        "Who receives the keys first when you press Ctrl+Alt+Del?|||Bấm Ctrl+Alt+Del thì ai nhận phím trước tiên?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which defence is aimed at which attack?\n\nAnswer in the answer panel (no code needed).\n\n1. Choose the defence.Chọn lớp phòng thủ.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Which defence is aimed at which attack? — answer key\n\n1. Choose the defence.Chọn lớp phòng thủ.\n   - r1.d: stack canary\n   - r2.d: non-executable stack\n   - r3.d: printf(\"%s\", text)\n   - r4.d: run the program without a shell\n   - r5.d: code signing\n   - r6.d: trusted key sequence\n   The canary is checked just before the return. A non-executable stack stops injected code. A signature shows a change of the file. A key sequence such as Ctrl+Alt+Del is caught by the kernel, so a phony screen never receives it.VI: Canary được kiểm ngay trước khi trả về. Stack không chạy được thì chặn code bơm vào. Chữ ký lộ ra việc tệp bị đổi. Tổ hợp phím như Ctrl+Alt+Del do kernel bắt nên màn hình giả không bao giờ nhận được.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The canary is checked just before the return. A non-executable stack stops injected code. A signature shows a change of the file. A key sequence such as Ctrl+Alt+Del is caught by the kernel, so a phony screen never receives it.</p><p><i>VI: Canary được kiểm ngay trước khi trả về. Stack không chạy được thì chặn code bơm vào. Chữ ký lộ ra việc tệp bị đổi. Tổ hợp phím như Ctrl+Alt+Del do kernel bắt nên màn hình giả không bao giờ nhận được.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Choose the defence.</p><p style=\"opacity:.75;font-size:.92em\"><i>Chọn lớp phòng thủ.</i></p>",
+            "cot": [
+              {
+                "ma": "a",
+                "ten": "attack"
+              },
+              {
+                "ma": "d",
+                "ten": "defence",
+                "luaChon": [
+                  "code signing",
+                  "non-executable stack",
+                  "printf(\"%s\", text)",
+                  "run the program without a shell",
+                  "stack canary",
+                  "trusted key sequence"
+                ]
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "a": "a long input overwrites the return address, the function is about to return"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "a": "the overflow contains machine code and jumps into it"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "a": "the user types %x%x%n into a log message"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "a": "a file name contains ; and a second command"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "a": "a downloaded update was changed on the way"
+                }
+              },
+              {
+                "ma": "r6",
+                "o": {
+                  "a": "a program draws a perfect copy of the login screen"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.d": "stack canary",
+              "r2.d": "non-executable stack",
+              "r3.d": "printf(\"%s\", text)",
+              "r4.d": "run the program without a shell",
+              "r5.d": "code signing",
+              "r6.d": "trusted key sequence"
+            },
+            "giaiThich": "<p>The canary is checked just before the return. A non-executable stack stops injected code. A signature shows a change of the file. A key sequence such as Ctrl+Alt+Del is caught by the kernel, so a phony screen never receives it.</p><p><i>VI: Canary được kiểm ngay trước khi trả về. Stack không chạy được thì chặn code bơm vào. Chữ ký lộ ra việc tệp bị đổi. Tổ hợp phím như Ctrl+Alt+Del do kernel bắt nên màn hình giả không bao giờ nhận được.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Taking code signing for a proof that the program has no bugs.|||Tưởng code signing chứng minh chương trình không có lỗi."
+        },
+        {
+          "loi": "Expecting a canary to stop reading beyond a buffer.|||Trông chờ canary chặn được việc đọc quá bộ đệm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "A packet filter: the first matching rule decides",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "firewall",
+        "first match",
+        "default deny"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Write <code>filter(rules, packet)</code>. A rule is <code>{ action, from, to, port }</code>; <code>\"*\"</code> matches everything. <code>from</code> and <code>to</code> are an address or a prefix that ends in <code>.*</code> (<code>\"10.0.0.*\"</code>, <code>\"10.*\"</code>). Go through the rules in order; the first one that matches decides. When none matches, the packet is refused. Return <code>{ action, rule }</code> with the index of the rule, or <code>−1</code> for the default.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Viết <code>filter(rules, packet)</code>. Luật có dạng <code>{ action, from, to, port }</code>; <code>\"*\"</code> khớp mọi thứ. <code>from</code> và <code>to</code> là một địa chỉ hoặc tiền tố kết thúc bằng <code>.*</code> (<code>\"10.0.0.*\"</code>, <code>\"10.*\"</code>). Đi qua các luật theo thứ tự; luật khớp đầu tiên quyết định. Không luật nào khớp thì từ chối gói. Trả <code>{ action, rule }</code> với số thứ tự của luật, hoặc <code>−1</code> khi dùng mặc định.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "filter([{ action: 'deny', from: '203.0.113.9', to: '*', port: '*' }, { action: 'allow', from: '*', to: '207.68.160.190', port: 80 }], { from: '198.51.100.4', to: '207.68.160.190', port: 80 })",
+          "output": "{\"action\":\"allow\",\"rule\":1}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "findIndex already stops at the first match.|||findIndex đã dừng ở chỗ khớp đầu tiên.",
+        "Compare the prefix together with its dot.|||So tiền tố kèm cả dấu chấm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function filter(rules, packet) {\n  // TODO: prefixes, ports, and the safe default\n  const i = rules.findIndex((r) => r.to === packet.to);\n  return { action: i < 0 ? 'allow' : rules[i].action, rule: i };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function filter(rules, packet) {\n  const address = (pattern, value) => pattern === '*' || pattern === value\n    || (pattern.endsWith('.*') && value.startsWith(pattern.slice(0, -1)));   // keep the dot: 10.1.* is not 10.10.x\n  const i = rules.findIndex((r) => address(r.from, packet.from) && address(r.to, packet.to) && (r.port === '*' || r.port === packet.port));\n  return i < 0 ? { action: 'deny', rule: -1 } : { action: rules[i].action, rule: i };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Order is part of the meaning of such a list, and a safe filter ends with \"deny\". An open port that nobody knows about is refused without a rule of its own.</p>",
+      "solutionExplanationHtmlVi": "<p>Thứ tự là một phần ý nghĩa của danh sách, và bộ lọc an toàn kết thúc bằng \"deny\". Một cổng mở mà không ai biết sẽ bị từ chối dù không có luật riêng.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "A visitor of the web server",
+              "vi": "Khách vào máy chủ web"
+            },
+            "goi": "filter([{ action: 'deny', from: '203.0.113.9', to: '*', port: '*' }, { action: 'allow', from: '*', to: '207.68.160.190', port: 80 }], { from: '198.51.100.4', to: '207.68.160.190', port: 80 })",
+            "mongDoi": {
+              "action": "allow",
+              "rule": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "The blocked address comes first",
+              "vi": "Địa chỉ bị chặn đứng trước"
+            },
+            "goi": "filter([{ action: 'deny', from: '203.0.113.9', to: '*', port: '*' }, { action: 'allow', from: '*', to: '207.68.160.190', port: 80 }], { from: '203.0.113.9', to: '207.68.160.190', port: 80 })",
+            "mongDoi": {
+              "action": "deny",
+              "rule": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "No rule for SSH",
+              "vi": "Không có luật cho SSH"
+            },
+            "goi": "filter([{ action: 'allow', from: '*', to: '207.68.160.190', port: 80 }], { from: '1.2.3.4', to: '207.68.160.190', port: 22 })",
+            "mongDoi": {
+              "action": "deny",
+              "rule": -1
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "filter([{ action: 'allow', from: '10.1.*', to: '*', port: '*' }], { from: '10.10.0.7', to: '10.0.0.1', port: 443 })",
+            "mongDoi": {
+              "action": "deny",
+              "rule": -1
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "filter([{ action: 'allow', from: '10.*', to: '10.0.0.*', port: 5432 }, { action: 'deny', from: '*', to: '*', port: '*' }], { from: '10.10.0.7', to: '10.0.0.1', port: 5432 })",
+            "mongDoi": {
+              "action": "allow",
+              "rule": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "filter([{ action: 'deny', from: '203.0.113.9', to: '*', port: '*' }, { action: 'allow', from: '*', to: '*', port: 80 }], { from: '203.0.113.90', to: '207.68.160.190', port: 80 })",
+            "mongDoi": {
+              "action": "allow",
+              "rule": 1
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "filter([], { from: '1.1.1.1', to: '2.2.2.2', port: 1 })",
+            "mongDoi": {
+              "action": "deny",
+              "rule": -1
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Allowing whatever no rule mentions.|||Cho qua mọi thứ không luật nào nhắc tới."
+        },
+        {
+          "loi": "Putting the general rule before the special one: the special rule is then never reached.|||Đặt luật chung trước luật riêng: luật riêng không bao giờ được xét tới."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

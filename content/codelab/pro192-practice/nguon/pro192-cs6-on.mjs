@@ -113,7 +113,7 @@ const de2 = deJava({
   dauVao: { en: 'Line 1: the dates to run the report on. Then loans member;title;dueDate.', vi: 'Dòng 1: các ngày chạy báo cáo. Rồi các phiếu member;title;dueDate.' },
   dauRa: { en: 'For each date: the lines the sink received and the returned count.', vi: 'Với mỗi ngày: các dòng nơi ghi nhận được và số trả về.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'no hidden dependency: no System.out and no LocalDate.now() without the clock in OverdueReport', vi: 'không phụ thuộc ẩn: OverdueReport không System.out và không LocalDate.now() thiếu clock', re: String.raw`System\s*\.\s*out|now\s*\(\s*\)`, file: '^OverdueReport\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'no hidden dependency: no System.out and no LocalDate.now() without the clock in OverdueReport', vi: 'không phụ thuộc ẩn: OverdueReport không System.out và không LocalDate.now() thiếu clock', re: String.raw`System\s*\.\s*out|\b(LocalDateTime|LocalDate|LocalTime|Instant|ZonedDateTime|OffsetDateTime)\s*\.\s*now\s*\(\s*\)|currentTimeMillis|new\s+Date\s*\(\s*\)|systemDefaultZone|systemUTC`, file: '^OverdueReport\\.java$' }],
   tep: {
     'Loan.java': j`
 import java.time.LocalDate;
@@ -210,6 +210,9 @@ public class OverdueReport {
   ca: [
     { ten: { en: 'three loans on two dates', vi: 'ba phiếu ở hai ngày' }, vao: '2026-10-15 2026-10-21\nM007;Clean Code;2026-10-10\nM012;Refactoring;2026-10-15\nM003;Head First Java;2026-10-18\n' },
     { ten: { en: 'a leap day, a year boundary, no loan overdue', vi: 'ngày nhuận, qua năm, không phiếu nào quá hạn' }, vao: '2024-03-01 2027-01-02 2020-01-01\nA1;Book A;2024-02-28\nA2;Book B;2026-12-31\n', an: true },
+  ],
+  dung: [
+    { ten: "có hàm riêng now()", thay: [["OverdueReport.java", "LocalDate today = LocalDate.now(clock);", "LocalDate today = now();"], ["OverdueReport.java", "    public int run() {", "    private LocalDate now() {\n        return LocalDate.now(clock);\n    }\n\n    public int run() {"]] },
   ],
   goiY: [
     { en: 'LocalDate.now(clock) — with Clock.fixed the "today" of the report is whatever the test says.', vi: 'LocalDate.now(clock) — với Clock.fixed, "hôm nay" của báo cáo là ngày mà bài kiểm muốn.' },

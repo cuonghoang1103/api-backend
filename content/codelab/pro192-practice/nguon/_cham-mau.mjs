@@ -239,27 +239,27 @@ if (RECORD) {
   process.exit(0);
 }
 
-// ── 5. source rules (comments and string contents are ignored) ──
-function strip(src) {
+// ── 5. source rules (comments are ignored; so are string contents, unless the rule asks for them: chuoi) ──
+function strip(src, keep = false) {
   let o = '', i = 0;
   const n = src.length;
   while (i < n) {
     const c = src[i], d = src[i + 1];
     if (c === '/' && d === '/') { while (i < n && src[i] !== '\n') { o += ' '; i++; } continue; }
     if (c === '/' && d === '*') { o += '  '; i += 2; while (i < n && !(src[i] === '*' && src[i + 1] === '/')) { o += src[i] === '\n' ? '\n' : ' '; i++; } o += '  '; i += 2; continue; }
-    if (c === '"' && src.startsWith('"""', i)) { o += '""'; i += 3; while (i < n && !src.startsWith('"""', i)) { o += src[i] === '\n' ? '\n' : ''; i++; } i += 3; continue; }
-    if (c === '"' || c === "'") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\n') { if (src[i] === '\\') i++; i++; } o += c; i++; continue; }
+    if (c === '"' && src.startsWith('"""', i)) { o += '""'; i += 3; while (i < n && !src.startsWith('"""', i)) { o += src[i] === '\n' || keep ? src[i] : ''; i++; } i += 3; continue; }
+    if (c === '"' || c === "'") { o += c; i++; while (i < n && src[i] !== c && src[i] !== '\n') { const k = src[i] === '\\' ? 2 : 1; if (keep) o += src.slice(i, i + k); i += k; } o += c; i++; continue; }
     o += c; i++;
   }
   return o;
 }
-const files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')) }));
+const files = mine.map((f) => ({ name: path.relative(path.join(HERE, DE.src), f).split(path.sep).join('/'), code: strip(fs.readFileSync(f, 'utf8')), chuoi: strip(fs.readFileSync(f, 'utf8'), true) }));
 const lineOf = (code, idx) => code.slice(0, idx).split('\n').length;
 function regexRule(r) {
   const re = new RegExp(r.re, r.flags || 'gm');
   const scope = files.filter((f) => (!r.file || new RegExp(r.file).test(f.name)) && (!r.scanner || /\bScanner\b/.test(f.code)));
   const hits = [];
-  for (const f of scope) for (const m of f.code.matchAll(re)) hits.push(`${f.name}:${lineOf(f.code, m.index)}`);
+  for (const f of scope) { const code = r.chuoi ? f.chuoi : f.code; for (const m of code.matchAll(re)) hits.push(`${f.name}:${lineOf(code, m.index)}`); }
   if (r.need) return hits.length ? [] : [r.file ? `not found in ${r.file}` : 'not found'];
   return hits;
 }
@@ -268,7 +268,7 @@ function LAB211() {
     { id: 'L1', en: 'no System.exit — leave the menu loop with a flag or return', vi: 'không System.exit — thoát vòng menu bằng cờ hoặc return', re: String.raw`\bSystem\s*\.\s*exit\s*\(` },
     // only files that use a Scanner: Random.nextInt() is not keyboard input
     { id: 'L2', en: 'read input only with nextLine(), then parse (no nextInt/next/nextDouble)', vi: 'chỉ đọc bằng nextLine() rồi parse (không nextInt/next/nextDouble)', re: String.raw`\.\s*(nextInt|nextDouble|nextFloat|nextLong|nextBoolean|nextShort|nextByte|next)\s*\(`, scanner: true },
-    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only "new ArrayList<>()" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ "new ArrayList<>()" mới dùng lớp cụ thể', re: String.raw`(?<!\bnew\s+)(?<!\bextends\s+)\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\s*<` },
+    { id: 'L3', en: 'declare collections by interface (List/Map/Set); only "new ArrayList<>()" names the class', vi: 'khai báo collection bằng interface (List/Map/Set); chỉ "new ArrayList<>()" mới dùng lớp cụ thể', re: String.raw`(?<!\bnew\s+(?:java\.util\.)?)(?<!\bextends\s+)\b(ArrayList|LinkedList|HashMap|LinkedHashMap|TreeMap|HashSet|LinkedHashSet|TreeSet)\s*<` },
     { id: 'L4', en: 'no empty catch block — an exception is never swallowed silently', vi: 'không catch rỗng — không nuốt ngoại lệ im lặng', re: String.raw`catch\s*\([^)]*\)\s*\{\s*\}` },
     { id: 'L5', en: 'fields are private (constants may be public static final)', vi: 'trường phải private (hằng public static final thì được)', fn: fieldsPrivate },
     { id: 'L6', en: 'every switch has a default branch', vi: 'mọi switch có nhánh default', fn: switchDefault },

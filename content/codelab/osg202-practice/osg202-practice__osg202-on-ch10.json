@@ -1,0 +1,466 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-on-ch10",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-on-ch10"
+  },
+  "exercises": [
+    {
+      "title": "Four incidents on a Linux server",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 10,
+      "points": 20,
+      "concepts": [
+        "link count",
+        "exit status",
+        "buddy allocator",
+        "set-uid"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Explain each incident with one mechanism of the kernel.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Giải thích mỗi sự cố bằng một cơ chế của kernel.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Subtract 128 from a large exit status.|||Mã thoát lớn thì trừ đi 128.",
+        "A buddy can only be cut in half, again and again.|||Khối buddy chỉ có thể chẻ đôi, rồi lại chẻ đôi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Four incidents on a Linux server\n\nAnswer in the answer panel (no code needed).\n\n1. The disk is full. You delete a 30 GB log file, but df shows no change. What is the most likely reason?Đĩa đầy. Bạn xoá tệp log 30 GB nhưng df không đổi. Lý do dễ xảy ra nhất là gì?\n2. A job in the shell ends with exit status 139. What happened?Một việc trong shell kết thúc với mã thoát 139. Chuyện gì đã xảy ra?\n3. A buddy allocator manages 64 free pages. A request for 9 pages arrives. How large is the block it gets?Bộ cấp phát buddy quản lý 64 trang trống. Có yêu cầu 9 trang. Khối được cấp lớn bao nhiêu?\n4. ls -l shows -rwsr-xr-x root for a program. A normal user starts it. With whose rights does it run?ls -l hiện -rwsr-xr-x root cho một chương trình. Người dùng thường chạy nó. Nó chạy với quyền của ai?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Four incidents on a Linux server — answer key\n\n1. The disk is full. You delete a 30 GB log file, but df shows no change. What is the most likely reason?Đĩa đầy. Bạn xoá tệp log 30 GB nhưng df không đổi. Lý do dễ xảy ra nhất là gì?\n   Answer: b) A process still has the file openMột tiến trình vẫn đang mở tệp đó\n   The name is gone, the i-node lives as long as somebody uses it. Restart the process, or next time empty the file instead of deleting it.VI: Cái tên đã mất, còn i-node sống chừng nào có người dùng. Hãy khởi động lại tiến trình, hoặc lần sau làm rỗng tệp thay vì xoá.\n\n2. A job in the shell ends with exit status 139. What happened?Một việc trong shell kết thúc với mã thoát 139. Chuyện gì đã xảy ra?\n   Answer: a) Signal 11 killed it: a memory access errorTín hiệu 11 giết nó: lỗi truy cập bộ nhớ\n   139 = 128 + 11, SIGSEGV. 137 would be signal 9, and 127 is what the shell reports for a missing command.VI: 139 = 128 + 11, SIGSEGV. 137 mới là tín hiệu 9, còn 127 là mã shell báo khi không có lệnh.\n\n3. A buddy allocator manages 64 free pages. A request for 9 pages arrives. How large is the block it gets?Bộ cấp phát buddy quản lý 64 trang trống. Có yêu cầu 9 trang. Khối được cấp lớn bao nhiêu?\n   Answer: a) 16 pages16 trang\n   Requests are rounded up to a power of two. 64 is split into 32 + 32, one of them into 16 + 16; 7 pages of the block are wasted.VI: Yêu cầu được làm tròn lên luỹ thừa của hai. 64 tách thành 32 + 32, một nửa lại tách 16 + 16; 7 trang của khối bị bỏ phí.\n\n4. ls -l shows -rwsr-xr-x root for a program. A normal user starts it. With whose rights does it run?ls -l hiện -rwsr-xr-x root cho một chương trình. Người dùng thường chạy nó. Nó chạy với quyền của ai?\n   Answer: b) root, the owner of the fileroot, chủ của tệp\n   The s is the set-uid bit. passwd needs it, and every bug in such a program is a way to root.VI: Chữ s là bit set-uid. passwd cần nó, và mỗi lỗi trong chương trình như vậy là một lối lên root.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> A process still has the file open<br><i style=\"opacity:.75\">Một tiến trình vẫn đang mở tệp đó</i></p><p>The name is gone, the i-node lives as long as somebody uses it. Restart the process, or next time empty the file instead of deleting it.</p><p><i>VI: Cái tên đã mất, còn i-node sống chừng nào có người dùng. Hãy khởi động lại tiến trình, hoặc lần sau làm rỗng tệp thay vì xoá.</i></p></li><li><p><b>a)</b> Signal 11 killed it: a memory access error<br><i style=\"opacity:.75\">Tín hiệu 11 giết nó: lỗi truy cập bộ nhớ</i></p><p>139 = 128 + 11, SIGSEGV. 137 would be signal 9, and 127 is what the shell reports for a missing command.</p><p><i>VI: 139 = 128 + 11, SIGSEGV. 137 mới là tín hiệu 9, còn 127 là mã shell báo khi không có lệnh.</i></p></li><li><p><b>a)</b> 16 pages<br><i style=\"opacity:.75\">16 trang</i></p><p>Requests are rounded up to a power of two. 64 is split into 32 + 32, one of them into 16 + 16; 7 pages of the block are wasted.</p><p><i>VI: Yêu cầu được làm tròn lên luỹ thừa của hai. 64 tách thành 32 + 32, một nửa lại tách 16 + 16; 7 trang của khối bị bỏ phí.</i></p></li><li><p><b>b)</b> root, the owner of the file<br><i style=\"opacity:.75\">root, chủ của tệp</i></p><p>The s is the set-uid bit. passwd needs it, and every bug in such a program is a way to root.</p><p><i>VI: Chữ s là bit set-uid. passwd cần nó, và mỗi lỗi trong chương trình như vậy là một lối lên root.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>The disk is full. You delete a 30 GB log file, but df shows no change. What is the most likely reason?</p><p style=\"opacity:.75;font-size:.92em\"><i>Đĩa đầy. Bạn xoá tệp log 30 GB nhưng df không đổi. Lý do dễ xảy ra nhất là gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "rm moves deleted files to the swap space first<br><i style=\"opacity:.75\">rm chuyển tệp đã xoá vào vùng swap trước</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A process still has the file open<br><i style=\"opacity:.75\">Một tiến trình vẫn đang mở tệp đó</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "df only counts files that have more than one link<br><i style=\"opacity:.75\">df chỉ đếm tệp có hơn một liên kết</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The i-node table is written once per hour<br><i style=\"opacity:.75\">Bảng i-node mỗi giờ mới ghi một lần</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The name is gone, the i-node lives as long as somebody uses it. Restart the process, or next time empty the file instead of deleting it.</p><p><i>VI: Cái tên đã mất, còn i-node sống chừng nào có người dùng. Hãy khởi động lại tiến trình, hoặc lần sau làm rỗng tệp thay vì xoá.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A job in the shell ends with exit status 139. What happened?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một việc trong shell kết thúc với mã thoát 139. Chuyện gì đã xảy ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Signal 11 killed it: a memory access error<br><i style=\"opacity:.75\">Tín hiệu 11 giết nó: lỗi truy cập bộ nhớ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Signal 9 killed it: somebody used kill -9<br><i style=\"opacity:.75\">Tín hiệu 9 giết nó: có người dùng kill -9</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It was still running when the shell asked<br><i style=\"opacity:.75\">Nó vẫn đang chạy lúc shell hỏi</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The shell did not find the program file<br><i style=\"opacity:.75\">Shell không tìm thấy tệp chương trình</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>139 = 128 + 11, SIGSEGV. 137 would be signal 9, and 127 is what the shell reports for a missing command.</p><p><i>VI: 139 = 128 + 11, SIGSEGV. 137 mới là tín hiệu 9, còn 127 là mã shell báo khi không có lệnh.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A buddy allocator manages 64 free pages. A request for 9 pages arrives. How large is the block it gets?</p><p style=\"opacity:.75;font-size:.92em\"><i>Bộ cấp phát buddy quản lý 64 trang trống. Có yêu cầu 9 trang. Khối được cấp lớn bao nhiêu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "16 pages<br><i style=\"opacity:.75\">16 trang</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "12 pages<br><i style=\"opacity:.75\">12 trang</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "9 pages<br><i style=\"opacity:.75\">9 trang</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "64 pages<br><i style=\"opacity:.75\">64 trang</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Requests are rounded up to a power of two. 64 is split into 32 + 32, one of them into 16 + 16; 7 pages of the block are wasted.</p><p><i>VI: Yêu cầu được làm tròn lên luỹ thừa của hai. 64 tách thành 32 + 32, một nửa lại tách 16 + 16; 7 trang của khối bị bỏ phí.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p><code>ls -l</code> shows <code>-rwsr-xr-x root</code> for a program. A normal user starts it. With whose rights does it run?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>ls -l</code> hiện <code>-rwsr-xr-x root</code> cho một chương trình. Người dùng thường chạy nó. Nó chạy với quyền của ai?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The group of the file<br><i style=\"opacity:.75\">Nhóm của tệp</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "root, the owner of the file<br><i style=\"opacity:.75\">root, chủ của tệp</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Nobody: the s bit forbids running it<br><i style=\"opacity:.75\">Không ai: bit s cấm chạy</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The user who started it<br><i style=\"opacity:.75\">Người đã chạy nó</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>The s is the set-uid bit. passwd needs it, and every bug in such a program is a way to root.</p><p><i>VI: Chữ s là bit set-uid. passwd cần nó, và mỗi lỗi trong chương trình như vậy là một lối lên root.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Deleting more and more files while the process keeps its descriptor.|||Xoá thêm nhiều tệp trong khi tiến trình vẫn giữ descriptor."
+        },
+        {
+          "loi": "Setting the s bit on a program \"to make it work\".|||Đặt bit s cho chương trình \"cho nó chạy được\"."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Four tasks, one second, one CPU",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "nice",
+        "CPU share"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Four tasks that never sleep share one CPU for 1,000 ms. A task gets the share weight ÷ sum of all weights; the sum here is 2909.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Bốn tác vụ không bao giờ ngủ chia nhau một CPU trong 1.000 ms. Mỗi tác vụ nhận phần trọng số ÷ tổng mọi trọng số; ở đây tổng là 2909.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Compute the factor 1000 ÷ sum once and multiply.|||Tính hệ số 1000 ÷ tổng một lần rồi nhân.",
+        "The four results add up to about 1,000.|||Bốn kết quả cộng lại khoảng 1.000."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Four tasks, one second, one CPU\n\nAnswer in the answer panel (no code needed).\n\n1. How many milliseconds does each task get? Round to whole numbers.Mỗi tác vụ nhận bao nhiêu mili giây? Làm tròn tới số nguyên.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Four tasks, one second, one CPU — answer key\n\n1. How many milliseconds does each task get? Round to whole numbers.Mỗi tác vụ nhận bao nhiêu mili giây? Làm tròn tới số nguyên.\n   - r1.ms: 352\n   - r2.ms: 352\n   - r3.ms: 181\n   - r4.ms: 115\n   A and B get equal parts. C and D are \"nicer\" and get less, but never nothing: a low priority slows a task down, it does not stop it.VI: A và B nhận phần bằng nhau. C và D \"tử tế\" hơn nên nhận ít hơn, nhưng không bao giờ bằng không: ưu tiên thấp làm chậm tác vụ chứ không dừng nó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>A and B get equal parts. C and D are \"nicer\" and get less, but never nothing: a low priority slows a task down, it does not stop it.</p><p><i>VI: A và B nhận phần bằng nhau. C và D \"tử tế\" hơn nên nhận ít hơn, nhưng không bao giờ bằng không: ưu tiên thấp làm chậm tác vụ chứ không dừng nó.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>How many milliseconds does each task get? Round to whole numbers.</p><p style=\"opacity:.75;font-size:.92em\"><i>Mỗi tác vụ nhận bao nhiêu mili giây? Làm tròn tới số nguyên.</i></p>",
+            "cot": [
+              {
+                "ma": "t",
+                "ten": "task"
+              },
+              {
+                "ma": "n",
+                "ten": "nice"
+              },
+              {
+                "ma": "w",
+                "ten": "weight"
+              },
+              {
+                "ma": "ms",
+                "ten": "ms"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "t": "A",
+                  "n": "0",
+                  "w": "1024"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "t": "B",
+                  "n": "0",
+                  "w": "1024"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "t": "C",
+                  "n": "3",
+                  "w": "526"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "t": "D",
+                  "n": "5",
+                  "w": "335"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.ms": "352",
+              "r2.ms": "352",
+              "r3.ms": "181",
+              "r4.ms": "115"
+            },
+            "giaiThich": "<p>A and B get equal parts. C and D are \"nicer\" and get less, but never nothing: a low priority slows a task down, it does not stop it.</p><p><i>VI: A và B nhận phần bằng nhau. C và D \"tử tế\" hơn nên nhận ít hơn, nhưng không bao giờ bằng không: ưu tiên thấp làm chậm tác vụ chứ không dừng nó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Dividing the time by the nice values.|||Chia thời gian theo giá trị nice."
+        },
+        {
+          "loi": "Giving a higher nice value more time.|||Cho giá trị nice cao hơn nhiều thời gian hơn."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Split a virtual address into its page-table indices",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 25,
+      "points": 30,
+      "concepts": [
+        "four-level page table",
+        "virtual address"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>On x86-64 Linux with 4 KiB pages a virtual address has 48 used bits: 9 bits for each of the four tables, 12 for the offset. Write <code>split(hex)</code> for a text such as <code>\"0x401abc\"</code> (shorter ones have leading zeros, only the last 12 hex digits count). Return <code>{ pgd, pud, pmd, pte, offset }</code> as numbers. The bit operators of JavaScript work with 32 bits only; use division or <code>BigInt</code>.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Trên Linux x86-64 với trang 4 KiB, địa chỉ ảo dùng 48 bit: mỗi bảng trong bốn bảng 9 bit, offset 12 bit. Viết <code>split(hex)</code> cho chuỗi như <code>\"0x401abc\"</code> (ngắn hơn thì coi như có số 0 ở đầu, chỉ 12 chữ số hex cuối được tính). Trả <code>{ pgd, pud, pmd, pte, offset }</code> dạng số. Toán tử bit của JavaScript chỉ làm việc với 32 bit; hãy dùng phép chia hoặc <code>BigInt</code>.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "split('0x401abc')",
+          "output": "{\"pgd\":0,\"pud\":0,\"pmd\":2,\"pte\":1,\"offset\":2748}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Dividing by 2¹² removes the offset. What removes the upper indices?|||Chia cho 2¹² là bỏ offset. Còn phép nào bỏ được các chỉ số phía trên?",
+        "12 + 4 × 9 = 48."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function split(hex) {\n  const a = parseInt(hex, 16);\n  // TODO: >> cuts the address to 32 bits\n  return { pgd: (a >> 39) & 511, pud: (a >> 30) & 511, pmd: (a >> 21) & 511, pte: (a >> 12) & 511, offset: a & 4095 };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function split(hex) {\n  const a = parseInt(hex.replace(/^0x/i, '').slice(-12), 16);       // 48 bits fit exactly into a number\n  const part = (shift, size) => Math.floor(a / 2 ** shift) % size;  // like (a >> shift) & (size - 1), without the 32-bit limit\n  return { pgd: part(39, 512), pud: part(30, 512), pmd: part(21, 512), pte: part(12, 512), offset: part(0, 4096) };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Each step of the walk uses nine bits to choose one of 512 entries, because a table of 4,096 bytes holds 512 entries of 8 bytes. The offset is never translated.</p>",
+      "solutionExplanationHtmlVi": "<p>Mỗi bước tra dùng chín bit để chọn một trong 512 mục, vì một bảng 4.096 byte chứa 512 mục 8 byte. Offset thì không bao giờ bị dịch.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The code of a small program",
+              "vi": "Mã của một chương trình nhỏ"
+            },
+            "goi": "split('0x401abc')",
+            "mongDoi": {
+              "pgd": 0,
+              "pud": 0,
+              "pmd": 2,
+              "pte": 1,
+              "offset": 2748
+            }
+          },
+          {
+            "moTa": {
+              "en": "An address of a shared library",
+              "vi": "Địa chỉ của một thư viện dùng chung"
+            },
+            "goi": "split('0x7f1234567abc')",
+            "mongDoi": {
+              "pgd": 254,
+              "pud": 72,
+              "pmd": 418,
+              "pte": 359,
+              "offset": 2748
+            }
+          },
+          {
+            "moTa": {
+              "en": "Case 3: split('0x1000')",
+              "vi": "Ca 3"
+            },
+            "goi": "split('0x1000')",
+            "mongDoi": {
+              "pgd": 0,
+              "pud": 0,
+              "pmd": 0,
+              "pte": 1,
+              "offset": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "A kernel address with 16 digits",
+              "vi": "Địa chỉ kernel dài 16 chữ số"
+            },
+            "goi": "split('0xffff888000001fff')",
+            "mongDoi": {
+              "pgd": 273,
+              "pud": 0,
+              "pmd": 0,
+              "pte": 1,
+              "offset": 4095
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "split('0x0')",
+            "mongDoi": {
+              "pgd": 0,
+              "pud": 0,
+              "pmd": 0,
+              "pte": 0,
+              "offset": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "split('0x7fffffffffff')",
+            "mongDoi": {
+              "pgd": 255,
+              "pud": 511,
+              "pmd": 511,
+              "pte": 511,
+              "offset": 4095
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using >> on a number above 2³²: the upper bits disappear without a warning.|||Dùng >> với số trên 2³²: các bit cao biến mất mà không báo."
+        },
+        {
+          "loi": "Mixing up the order: the highest bits belong to the first table.|||Lẫn thứ tự: các bit cao nhất thuộc bảng đầu tiên."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

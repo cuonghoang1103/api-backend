@@ -1,5 +1,5 @@
 /** PRO192 · 4.1 — Inheritance: extends, super(...), ghi đè gọi super.method(), chuỗi constructor nhiều tầng. */
-import { moDun, deJava, c, j } from './_chung.mjs';
+import { moDun, deJava, c, j, caHai } from './_chung.mjs';
 
 const de1 = deJava({
   id: 'pro192-4-1-person-student',
@@ -22,7 +22,7 @@ const de1 = deJava({
   dauVao: { en: 'Lines name;birthYear;gpa.', vi: 'Các dòng tên;năm sinh;gpa.' },
   dauRa: { en: 'The structure seen by reflection, then each student.', vi: 'Cấu trúc soi bằng reflection, rồi từng sinh viên.' },
   main: 'KiemTra', kiem: true,
-  quyTac: [{ id: 'R1', en: 'Student calls super(...) and super.toString()', vi: 'Student gọi super(...) và super.toString()', re: String.raw`super\s*\([\s\S]*super\s*\.\s*toString\s*\(`, file: 'Student', need: true }],
+  quyTac: [{ id: 'R1', en: 'Student calls super(...) and super.toString()', vi: 'Student gọi super(...) và super.toString()', re: caHai(String.raw`\bsuper\s*\(`, String.raw`\bsuper\s*\.\s*toString\s*\(`), flags: 'g', file: 'Student', need: true }],
   harness: {
     'KiemTra.java': j`
 import java.util.Scanner;
@@ -98,6 +98,9 @@ public class Student extends Person {
   ca: [
     { ten: { en: 'two students', vi: 'hai sinh viên' }, vao: 'Nguyen An;2005;8.5\nTran Binh;2004;7.25\n' },
     { ten: { en: 'the 8.0 boundary', vi: 'biên 8.0' }, vao: 'Le Chi;2006;8\nPham Dung;2003;7.999\n', an: true },
+  ],
+  dung: [
+    { ten: "toString viết trước constructor", thay: [["Student.java", "    @Override\n    public String toString() {\n        return super.toString() + String.format(\", GPA %.2f\", gpa);\n    }\n", ""], ["Student.java", "    public Student(String name, int birthYear, double gpa) {\n        super(name, birthYear);\n        this.gpa = gpa;\n    }\n\n", "    @Override\n    public String toString() {\n        return super.toString() + String.format(\", GPA %.2f\", gpa);\n    }\n\n    public Student(String name, int birthYear, double gpa) {\n        super(name, birthYear);\n        this.gpa = gpa;\n    }\n\n"]] },
   ],
   goiY: [
     { en: 'The first statement of the Student constructor is super(name, birthYear); then this.gpa = gpa.', vi: 'Câu đầu tiên trong constructor của Student là super(name, birthYear); rồi this.gpa = gpa.' },

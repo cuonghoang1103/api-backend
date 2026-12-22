@@ -1,0 +1,512 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs5-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs5-on"
+  },
+  "exercises": [
+    {
+      "title": "Is the memory really gone?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "available",
+        "MaxRAMPercentage",
+        "leak vs cache",
+        "VSZ / RSS",
+        "native memory"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Five messages from a team chat. Which answer do you give?</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Năm tin nhắn trong nhóm chat. Bạn trả lời thế nào?</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Which number counts promises, which one frames?|||Số nào đếm lời hứa, số nào đếm khung?",
+        "Look at the shape of the curve, not at its height.|||Nhìn hình dạng đường cong, đừng nhìn độ cao."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Is the memory really gone?\n\nAnswer in the answer panel (no code needed).\n\n1. \"free -m shows free 180 of 8,000 MB, available 5,900. Do we need a larger server?\"\"free -m hiện free 180 trên 8.000 MB, available 5.900. Có phải mua máy lớn hơn không?\"\n2. \"Our JVM in a 1 GiB container throws OutOfMemoryError at a heap of 256 MB, although the container is half empty.\"\"JVM trong container 1 GiB ném OutOfMemoryError khi heap mới 256 MB, dù container còn trống một nửa.\"\n3. \"Heap after each full GC: 40, 70, 95, 99, 100, 100, 100 MB. Do we have a leak?\"\"Heap sau mỗi lần full GC: 40, 70, 95, 99, 100, 100, 100 MB. Có rò bộ nhớ không?\"\n4. \"The process has VSZ 22 GB on a machine with 8 GB. Is that possible?\"\"Tiến trình có VSZ 22 GB trên máy 8 GB. Có thể như vậy sao?\"\n5. \"The RSS of our Node service grows, but the JavaScript heap stays at 60 MB. Where do we look?\"\"RSS của dịch vụ Node cứ tăng mà heap JavaScript vẫn 60 MB. Tìm ở đâu?\"\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Is the memory really gone? — answer key\n\n1. \"free -m shows free 180 of 8,000 MB, available 5,900. Do we need a larger server?\"\"free -m hiện free 180 trên 8.000 MB, available 5.900. Có phải mua máy lớn hơn không?\"\n   Answer: b) No: most of the rest is page cache that can be given backKhông: phần lớn còn lại là page cache, trả lại được\n   Linux uses idle memory for files. available says how much new programs can get without swapping, and that is the number to watch.VI: Linux dùng bộ nhớ rảnh để giữ tệp. available cho biết chương trình mới xin được bao nhiêu mà không phải swap, đó mới là số cần xem.\n\n2. \"Our JVM in a 1 GiB container throws OutOfMemoryError at a heap of 256 MB, although the container is half empty.\"\"JVM trong container 1 GiB ném OutOfMemoryError khi heap mới 256 MB, dù container còn trống một nửa.\"\n   Answer: a) Set -XX:MaxRAMPercentage=75; the default is a quarterĐặt -XX:MaxRAMPercentage=75; mặc định chỉ một phần tư\n   A quarter of 1 GiB is 256 MB. A heap as large as the container is too much: threads, classes and buffers also need room, and then the kernel kills the process.VI: Một phần tư của 1 GiB là 256 MB. Heap to bằng cả container thì quá tay: luồng, lớp và bộ đệm cũng cần chỗ, và khi đó kernel giết tiến trình.\n\n3. \"Heap after each full GC: 40, 70, 95, 99, 100, 100, 100 MB. Do we have a leak?\"\"Heap sau mỗi lần full GC: 40, 70, 95, 99, 100, 100, 100 MB. Có rò bộ nhớ không?\"\n   Answer: b) No, it levels off: a cache that has filled upKhông, nó đi ngang: một cache đã đầy\n   A leak grows with the number of requests and never levels off. Measure after a full GC and long enough to see the bend.VI: Rò thì tăng theo số request và không bao giờ đi ngang. Hãy đo sau full GC và đo đủ lâu để thấy chỗ gập.\n\n4. \"The process has VSZ 22 GB on a machine with 8 GB. Is that possible?\"\"Tiến trình có VSZ 22 GB trên máy 8 GB. Có thể như vậy sao?\"\n   Answer: b) Yes: VSZ counts promised addresses, RSS counts pages in RAMCó: VSZ đếm địa chỉ được hứa, RSS đếm trang nằm trong RAM\n   Runtimes reserve large address ranges and touch a small part of them. Without a touch there is no frame.VI: Các runtime giữ trước dải địa chỉ rất lớn rồi chỉ chạm vào một phần nhỏ. Không chạm thì không có khung nào.\n\n5. \"The RSS of our Node service grows, but the JavaScript heap stays at 60 MB. Where do we look?\"\"RSS của dịch vụ Node cứ tăng mà heap JavaScript vẫn 60 MB. Tìm ở đâu?\"\n   Answer: d) Outside the heap: Buffers and native librariesNgoài heap: Buffer và thư viện native\n   Globals and closures live in the heap and would make it grow. process.memoryUsage() shows external and arrayBuffers separately.VI: Biến toàn cục và closure nằm trong heap nên sẽ làm heap tăng. process.memoryUsage() hiện riêng external và arrayBuffers.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>b)</b> No: most of the rest is page cache that can be given back<br><i style=\"opacity:.75\">Không: phần lớn còn lại là page cache, trả lại được</i></p><p>Linux uses idle memory for files. available says how much new programs can get without swapping, and that is the number to watch.</p><p><i>VI: Linux dùng bộ nhớ rảnh để giữ tệp. available cho biết chương trình mới xin được bao nhiêu mà không phải swap, đó mới là số cần xem.</i></p></li><li><p><b>a)</b> Set -XX:MaxRAMPercentage=75; the default is a quarter<br><i style=\"opacity:.75\">Đặt -XX:MaxRAMPercentage=75; mặc định chỉ một phần tư</i></p><p>A quarter of 1 GiB is 256 MB. A heap as large as the container is too much: threads, classes and buffers also need room, and then the kernel kills the process.</p><p><i>VI: Một phần tư của 1 GiB là 256 MB. Heap to bằng cả container thì quá tay: luồng, lớp và bộ đệm cũng cần chỗ, và khi đó kernel giết tiến trình.</i></p></li><li><p><b>b)</b> No, it levels off: a cache that has filled up<br><i style=\"opacity:.75\">Không, nó đi ngang: một cache đã đầy</i></p><p>A leak grows with the number of requests and never levels off. Measure after a full GC and long enough to see the bend.</p><p><i>VI: Rò thì tăng theo số request và không bao giờ đi ngang. Hãy đo sau full GC và đo đủ lâu để thấy chỗ gập.</i></p></li><li><p><b>b)</b> Yes: VSZ counts promised addresses, RSS counts pages in RAM<br><i style=\"opacity:.75\">Có: VSZ đếm địa chỉ được hứa, RSS đếm trang nằm trong RAM</i></p><p>Runtimes reserve large address ranges and touch a small part of them. Without a touch there is no frame.</p><p><i>VI: Các runtime giữ trước dải địa chỉ rất lớn rồi chỉ chạm vào một phần nhỏ. Không chạm thì không có khung nào.</i></p></li><li><p><b>d)</b> Outside the heap: Buffers and native libraries<br><i style=\"opacity:.75\">Ngoài heap: Buffer và thư viện native</i></p><p>Globals and closures live in the heap and would make it grow. process.memoryUsage() shows external and arrayBuffers separately.</p><p><i>VI: Biến toàn cục và closure nằm trong heap nên sẽ làm heap tăng. process.memoryUsage() hiện riêng external và arrayBuffers.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>\"<code>free -m</code> shows free 180 of 8,000 MB, available 5,900. Do we need a larger server?\"</p><p style=\"opacity:.75;font-size:.92em\"><i>\"<code>free -m</code> hiện free 180 trên 8.000 MB, available 5.900. Có phải mua máy lớn hơn không?\"</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Yes: as soon as less than 5% is free, the machine begins to swap<br><i style=\"opacity:.75\">Có: hễ phần free xuống dưới 5% là máy bắt đầu swap</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "No: most of the rest is page cache that can be given back<br><i style=\"opacity:.75\">Không: phần lớn còn lại là page cache, trả lại được</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "No: Linux counts the memory of all processes twice<br><i style=\"opacity:.75\">Không: Linux đếm bộ nhớ của mọi tiến trình hai lần</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Yes: available is only an estimate for tomorrow<br><i style=\"opacity:.75\">Có: available chỉ là ước tính cho ngày mai</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Linux uses idle memory for files. available says how much new programs can get without swapping, and that is the number to watch.</p><p><i>VI: Linux dùng bộ nhớ rảnh để giữ tệp. available cho biết chương trình mới xin được bao nhiêu mà không phải swap, đó mới là số cần xem.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>\"Our JVM in a 1 GiB container throws OutOfMemoryError at a heap of 256 MB, although the container is half empty.\"</p><p style=\"opacity:.75;font-size:.92em\"><i>\"JVM trong container 1 GiB ném OutOfMemoryError khi heap mới 256 MB, dù container còn trống một nửa.\"</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Set -XX:MaxRAMPercentage=75; the default is a quarter<br><i style=\"opacity:.75\">Đặt -XX:MaxRAMPercentage=75; mặc định chỉ một phần tư</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Switch the garbage collector off<br><i style=\"opacity:.75\">Tắt bộ dọn rác</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Set -Xmx1g, so that the heap can fill the whole container<br><i style=\"opacity:.75\">Đặt -Xmx1g để heap dùng được trọn cả container</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Give the container 4 GiB; the JVM needs the reserve<br><i style=\"opacity:.75\">Cho container 4 GiB; JVM cần phần dự trữ</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>A quarter of 1 GiB is 256 MB. A heap as large as the container is too much: threads, classes and buffers also need room, and then the kernel kills the process.</p><p><i>VI: Một phần tư của 1 GiB là 256 MB. Heap to bằng cả container thì quá tay: luồng, lớp và bộ đệm cũng cần chỗ, và khi đó kernel giết tiến trình.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>\"Heap after each full GC: 40, 70, 95, 99, 100, 100, 100 MB. Do we have a leak?\"</p><p style=\"opacity:.75;font-size:.92em\"><i>\"Heap sau mỗi lần full GC: 40, 70, 95, 99, 100, 100, 100 MB. Có rò bộ nhớ không?\"</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Yes, a healthy heap goes back to 0<br><i style=\"opacity:.75\">Có, heap khoẻ mạnh phải về 0</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "No, it levels off: a cache that has filled up<br><i style=\"opacity:.75\">Không, nó đi ngang: một cache đã đầy</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Yes, it has more than doubled<br><i style=\"opacity:.75\">Có, nó đã tăng hơn gấp đôi</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It cannot be decided without the source code<br><i style=\"opacity:.75\">Không có mã nguồn thì không kết luận được</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>A leak grows with the number of requests and never levels off. Measure after a full GC and long enough to see the bend.</p><p><i>VI: Rò thì tăng theo số request và không bao giờ đi ngang. Hãy đo sau full GC và đo đủ lâu để thấy chỗ gập.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>\"The process has VSZ 22 GB on a machine with 8 GB. Is that possible?\"</p><p style=\"opacity:.75;font-size:.92em\"><i>\"Tiến trình có VSZ 22 GB trên máy 8 GB. Có thể như vậy sao?\"</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "No: ps shows the wrong unit<br><i style=\"opacity:.75\">Không: ps hiện sai đơn vị</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Yes: VSZ counts promised addresses, RSS counts pages in RAM<br><i style=\"opacity:.75\">Có: VSZ đếm địa chỉ được hứa, RSS đếm trang nằm trong RAM</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Yes: 8 GB are in the RAM and the other 14 GB are in the swap<br><i style=\"opacity:.75\">Có: 8 GB nằm trong RAM còn 14 GB kia nằm ở swap</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Only when several processes share the memory<br><i style=\"opacity:.75\">Chỉ khi nhiều tiến trình dùng chung bộ nhớ</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Runtimes reserve large address ranges and touch a small part of them. Without a touch there is no frame.</p><p><i>VI: Các runtime giữ trước dải địa chỉ rất lớn rồi chỉ chạm vào một phần nhỏ. Không chạm thì không có khung nào.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>\"The RSS of our Node service grows, but the JavaScript heap stays at 60 MB. Where do we look?\"</p><p style=\"opacity:.75;font-size:.92em\"><i>\"RSS của dịch vụ Node cứ tăng mà heap JavaScript vẫn 60 MB. Tìm ở đâu?\"</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "In the closures that the route handlers have created<br><i style=\"opacity:.75\">Ở các closure mà hàm xử lý route đã tạo ra</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "In the size of the source files<br><i style=\"opacity:.75\">Ở kích thước các tệp mã nguồn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "In the global variables of the modules<br><i style=\"opacity:.75\">Ở biến toàn cục của các module</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Outside the heap: Buffers and native libraries<br><i style=\"opacity:.75\">Ngoài heap: Buffer và thư viện native</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Globals and closures live in the heap and would make it grow. process.memoryUsage() shows external and arrayBuffers separately.</p><p><i>VI: Biến toàn cục và closure nằm trong heap nên sẽ làm heap tăng. process.memoryUsage() hiện riêng external và arrayBuffers.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Watching \"free\" and buying memory for the page cache.|||Theo dõi \"free\" rồi mua thêm RAM cho page cache."
+        },
+        {
+          "loi": "Setting the heap as large as the container.|||Đặt heap to bằng container."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Whom does the OOM killer choose?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 15,
+      "points": 20,
+      "concepts": [
+        "oom_score",
+        "oom_score_adj"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>The machine has 10,000 MB (RAM + swap). <code>badness = memory + oom_score_adj × 10,000 ÷ 1,000</code> and <code>oom_score = (1000 + badness × 1000 ÷ 10,000) × 2 ÷ 3</code>, cut to a whole number. With <code>oom_score_adj = −1000</code> the score is 0 and the process is never chosen.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy có 10.000 MB (RAM + swap). <code>badness = bộ nhớ + oom_score_adj × 10.000 ÷ 1.000</code> và <code>oom_score = (1000 + badness × 1000 ÷ 10.000) × 2 ÷ 3</code>, bỏ phần lẻ. Với <code>oom_score_adj = −1000</code> thì điểm là 0 và tiến trình không bao giờ bị chọn.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "On this machine 1 point of adj is worth 10 MB.|||Trên máy này, 1 điểm adj đáng giá 10 MB.",
+        "Compute the bracket first, then × 2 ÷ 3.|||Tính trong ngoặc trước, rồi × 2 ÷ 3."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Whom does the OOM killer choose?\n\nAnswer in the answer panel (no code needed).\n\n1. Compute the score of each process. The highest one is killed first.Tính điểm của từng tiến trình. Điểm cao nhất bị giết trước.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Whom does the OOM killer choose? — answer key\n\n1. Compute the score of each process. The highest one is killed first.Tính điểm của từng tiến trình. Điểm cao nhất bị giết trước.\n   - r1.s: 933\n   - r2.s: 600\n   - r3.s: 733\n   - r4.s: 1213\n   - r5.s: 0\n   Without protection the database (933) goes before the batch job (733), because it is large. With −500 it falls to 600 and the batch job goes first. The log shipper is tiny, but its adjustment of 800 puts it at the top.VI: Không bảo vệ thì cơ sở dữ liệu (933) đi trước việc chạy lô (733) vì nó to. Đặt −500 thì nó còn 600 và việc chạy lô đi trước. Log shipper rất nhỏ nhưng mức chỉnh 800 đưa nó lên đầu.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Without protection the database (933) goes before the batch job (733), because it is large. With −500 it falls to 600 and the batch job goes first. The log shipper is tiny, but its adjustment of 800 puts it at the top.</p><p><i>VI: Không bảo vệ thì cơ sở dữ liệu (933) đi trước việc chạy lô (733) vì nó to. Đặt −500 thì nó còn 600 và việc chạy lô đi trước. Log shipper rất nhỏ nhưng mức chỉnh 800 đưa nó lên đầu.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>Compute the score of each process. The highest one is killed first.</p><p style=\"opacity:.75;font-size:.92em\"><i>Tính điểm của từng tiến trình. Điểm cao nhất bị giết trước.</i></p>",
+            "cot": [
+              {
+                "ma": "p",
+                "ten": "process"
+              },
+              {
+                "ma": "m",
+                "ten": "memory (MB)"
+              },
+              {
+                "ma": "a",
+                "ten": "oom_score_adj"
+              },
+              {
+                "ma": "s",
+                "ten": "oom_score"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "p": "database",
+                  "m": "4000",
+                  "a": "0"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "p": "database, protected",
+                  "m": "4000",
+                  "a": "-500"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "p": "batch job",
+                  "m": "1000",
+                  "a": "0"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "p": "log shipper",
+                  "m": "200",
+                  "a": "800"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "p": "sshd",
+                  "m": "10",
+                  "a": "-1000"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.s": "933",
+              "r2.s": "600",
+              "r3.s": "733",
+              "r4.s": "1213",
+              "r5.s": "0"
+            },
+            "giaiThich": "<p>Without protection the database (933) goes before the batch job (733), because it is large. With −500 it falls to 600 and the batch job goes first. The log shipper is tiny, but its adjustment of 800 puts it at the top.</p><p><i>VI: Không bảo vệ thì cơ sở dữ liệu (933) đi trước việc chạy lô (733) vì nó to. Đặt −500 thì nó còn 600 và việc chạy lô đi trước. Log shipper rất nhỏ nhưng mức chỉnh 800 đưa nó lên đầu.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Believing that the process that asked for memory last is killed.|||Tin rằng tiến trình xin bộ nhớ sau cùng sẽ bị giết."
+        },
+        {
+          "loi": "Giving every service −1000: then nobody can be killed and the machine hangs.|||Đặt −1000 cho mọi dịch vụ: thế thì không giết được ai và máy treo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Four workers, one copy: RSS against PSS",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "PSS",
+        "copy-on-write",
+        "pre-fork"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A pre-fork server loads data and forks workers; most pages stay shared. <code>processes</code> is a list of <code>{ name, own, shared }</code>: <code>own</code> is the private memory in MB, <code>shared</code> an object <code>{ area: MB }</code>. Processes that name the same area map the same pages. RSS counts a shared area completely in each process; PSS divides it by the number of processes that map it.</p><p>Write <code>memory(processes)</code> and return <code>{ rss, pss, sumRss, sumPss }</code>: two objects by name and the two sums. The test data divide without remainder.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Máy chủ kiểu pre-fork nạp dữ liệu rồi fork các worker; phần lớn trang vẫn dùng chung. <code>processes</code> là danh sách <code>{ name, own, shared }</code>: <code>own</code> là bộ nhớ riêng (MB), <code>shared</code> là object <code>{ vùng: MB }</code>. Tiến trình nào ghi cùng tên vùng thì ánh xạ cùng các trang. RSS tính trọn vùng dùng chung cho từng tiến trình; PSS chia vùng đó cho số tiến trình đang ánh xạ.</p><p>Viết <code>memory(processes)</code>, trả <code>{ rss, pss, sumRss, sumPss }</code>: hai object theo tên và hai tổng. Dữ liệu thử chia hết, không có số lẻ.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "memory([{ name: 'master', own: 2, shared: { data: 80 } }, { name: 'w1', own: 4, shared: { data: 80 } }, { name: 'w2', own: 4, shared: { data: 80 } }, { name: 'w3', own: 4, shared: { data: 80 } }])",
+          "output": "{\"rss\":{\"master\":82,\"w1\":84,\"w2\":84,\"w3\":84},\"pss\":{\"master\":22,\"w1\":24,\"w2\":24,\"w3\":24},\"sumRss\":334,\"sumPss\":94}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Go through the processes twice: first count the users of each area, then add.|||Đi qua các tiến trình hai lượt: lượt đầu đếm số người dùng mỗi vùng, lượt sau cộng.",
+        "The sum of PSS is what the group really occupies.|||Tổng PSS là phần nhóm này thật sự chiếm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function memory(processes) {\n  const rss = {};\n  for (const p of processes) rss[p.name] = p.own + Object.values(p.shared).reduce((a, b) => a + b, 0);\n  const sumRss = Object.values(rss).reduce((a, b) => a + b, 0);\n  // TODO: PSS is not the same as RSS\n  return { rss, pss: rss, sumRss, sumPss: sumRss };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function memory(processes) {\n  const users = {};                                  // area → how many processes map it\n  for (const p of processes) for (const area of Object.keys(p.shared)) users[area] = (users[area] || 0) + 1;\n  const rss = {}, pss = {};\n  let sumRss = 0, sumPss = 0;\n  for (const { name, own, shared } of processes) {\n    rss[name] = own;\n    pss[name] = own;\n    for (const [area, mb] of Object.entries(shared)) {\n      rss[name] += mb;\n      pss[name] += mb / users[area];\n    }\n    sumRss += rss[name];\n    sumPss += pss[name];\n  }\n  return { rss, pss, sumRss, sumPss };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>RSS answers \"how much does this process touch?\", PSS \"what is its fair part?\". For one process look at RSS, for a family of forked processes add PSS, for a container read memory.current.</p>",
+      "solutionExplanationHtmlVi": "<p>RSS trả lời \"tiến trình này chạm tới bao nhiêu?\", PSS trả lời \"phần công bằng của nó là bao nhiêu?\". Một tiến trình thì xem RSS, cả nhà tiến trình fork ra thì cộng PSS, container thì đọc memory.current.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "One master, three workers",
+              "vi": "Một master, ba worker"
+            },
+            "goi": "memory([{ name: 'master', own: 2, shared: { data: 80 } }, { name: 'w1', own: 4, shared: { data: 80 } }, { name: 'w2', own: 4, shared: { data: 80 } }, { name: 'w3', own: 4, shared: { data: 80 } }])",
+            "mongDoi": {
+              "rss": {
+                "master": 82,
+                "w1": 84,
+                "w2": 84,
+                "w3": 84
+              },
+              "pss": {
+                "master": 22,
+                "w1": 24,
+                "w2": 24,
+                "w3": 24
+              },
+              "sumRss": 334,
+              "sumPss": 94
+            }
+          },
+          {
+            "moTa": {
+              "en": "Two different areas",
+              "vi": "Hai vùng khác nhau"
+            },
+            "goi": "memory([{ name: 'a', own: 10, shared: { libc: 2 } }, { name: 'b', own: 5, shared: { libc: 2, icu: 30 } }])",
+            "mongDoi": {
+              "rss": {
+                "a": 12,
+                "b": 37
+              },
+              "pss": {
+                "a": 11,
+                "b": 36
+              },
+              "sumRss": 49,
+              "sumPss": 47
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 3",
+              "vi": "Ca ẩn 3"
+            },
+            "goi": "memory([{ name: 'x', own: 7, shared: {} }])",
+            "mongDoi": {
+              "rss": {
+                "x": 7
+              },
+              "pss": {
+                "x": 7
+              },
+              "sumRss": 7,
+              "sumPss": 7
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "memory([{ name: 'a', own: 0, shared: { m: 12, n: 6 } }, { name: 'b', own: 1, shared: { m: 12, n: 6 } }, { name: 'c', own: 1, shared: { m: 12 } }])",
+            "mongDoi": {
+              "rss": {
+                "a": 18,
+                "b": 19,
+                "c": 13
+              },
+              "pss": {
+                "a": 7,
+                "b": 8,
+                "c": 5
+              },
+              "sumRss": 50,
+              "sumPss": 20
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "memory([])",
+            "mongDoi": {
+              "rss": {},
+              "pss": {},
+              "sumRss": 0,
+              "sumPss": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Adding up RSS in the monitoring and buying memory that is not needed.|||Cộng RSS trong hệ thống giám sát rồi mua RAM không cần thiết."
+        },
+        {
+          "loi": "Forgetting that a worker that writes into shared pages gets its own copies.|||Quên rằng worker ghi vào trang dùng chung thì nhận bản riêng."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

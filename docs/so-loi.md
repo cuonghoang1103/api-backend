@@ -49,6 +49,41 @@
 - **Ảnh hưởng:** chữ của khoảng 20 khoá. Video chưa sửa, xem `docs/video-cong-cu-cu.md`.
 - **Bài học:** mỗi quý rà lại danh sách công cụ trong `content/bo-cong-cu/cong-cu.json` với trang chính thức.
 
+### 23/12/2026 — Code Lab PRO192 — luật soi mã chấm oan bài đúng, và có luật không bao giờ chạy (LUATPRO1922312)
+- **Triệu chứng:** bài đúng viết `final private`, đổi thứ tự khai báo, tham số `final`, Scanner gán trong khối static, hàm riêng `now()`, hay bảng mã `"UTF-8"` đều bị trượt. Ngược lại, viết sẵn `"MEMBER"` trong registry (CS7 đề 1) vẫn đạt.
+- **Nguyên nhân:** luật là biểu thức chính quy khớp đúng một cách viết. Máy chấm `_cham-mau.mjs` xoá nội dung chuỗi trước khi soi, nên ba luật có dấu `"…"` không bao giờ khớp. Bộ dựng chỉ thử bài sai, chưa thử bài đúng viết kiểu khác.
+- **Cách sửa:** nới 6 luật của 3 module mới và 20 luật của các đề cũ (cộng luật chung L3), thêm cờ `chuoi` để soi cả chữ trong chuỗi; `_dung.mjs` có bước ⑥: `dung` = bài đúng viết kiểu khác phải ALL CHECKS PASSED. Bịt thêm 5 chỗ để lọt bài sai.
+- **Ảnh hưởng:** các đề cũ đang trên web, người học làm đúng có thể đã bị báo trượt. Lượt soát hai thấy bản nới đầu làm CS2 đề 2, 3, 5 để lọt bài sai mà luật cũ bắt được; đã siết lại. Chấm lại 155/155 đề, 51/51 bài sai bị bắt, 21/21 bài đúng kiểu khác được nhận.
+- **Bài học:** mỗi luật soi mã cần hai phép thử: một bài sai phải trượt, một bài đúng viết kiểu khác phải đạt. Nới một luật thì thử lại chính bài sai mà luật cũ từng bắt.
+
+### 23/12/2026 — Testing 10B — Newman thu gọn xanh im lặng với từ nó không biết (NEWMANIM2312)
+- **Triệu chứng:** trong Code Lab 10B, `pm.expect(undefined).to.exist`, `pm.response.to.be.notFound` với phản hồi 201 và cả từ gõ nhầm `to.be.tru` đều xanh; ngược lại bài đúng dùng `jsonBody({…})` hay `at.least` bị chấm oan.
+- **Nguyên nhân:** `content/codelab/testing-practice/nguon/_postman/newman.js` chỉ làm các từ dùng trong bài; đọc một thuộc tính không có trên object JavaScript ra `undefined`, không ném lỗi. `pm.sendRequest` còn tự điền `{{biến}}`, bản thật thì không.
+- **Cách sửa:** Proxy ném lỗi nêu tên từ lạ, thêm các từ thông dụng, bỏ điền biến trong `sendRequest`; `_doi-chieu.mjs` có thêm 36 câu đúng/sai và 5 bài làm viết kiểu khác. Bảy đề thêm ca kiểm vì để lọt bài sai.
+- **Ảnh hưởng:** 7 module, 27 đề, chưa lên web.
+- **Bài học:** làm bản thu gọn của một thư viện thì phần KHÔNG làm phải báo lỗi to, và phải thử cả từ gõ sai.
+
+### 23/12/2026 — Bài 10B.1 — dạy sai vòng đời của `pm.variables.set` (BIENLOCAL2312)
+- **Triệu chứng:** bài, video và câu hỏi nói biến local chỉ sống một lần chạy script.
+- **Nguyên nhân:** `content/courses/testing/s10b/collection-bien.mjs` dòng 22 và 31; số đo trong bài chỉ có một request nên không lộ. Thật ra biến sống hết một lượt chạy collection.
+- **Cách sửa:** sửa bảng VI + EN, câu c2 và gợi ý của Code Lab; video 10B.1 phút 6:34 ghi vào danh sách cần sửa.
+- **Ảnh hưởng:** bài và video đang trên web; người học có thể bị biến của request trước lọt sang request sau mà không hiểu vì sao.
+- **Bài học:** câu nói về vòng đời phải đo với ít nhất hai request trong cùng một lượt.
+
+### 23/12/2026 — Đề thi API Design PT1 câu 25 — lời giải mẫu cho đặt phòng không cần đăng nhập (TOKENTHUAKE2312)
+- **Triệu chứng:** gửi `Authorization: Bearer constructor` vào lời giải mẫu thì nhận 201; câu trả lời 401 lại thiếu `WWW-Authenticate`.
+- **Nguyên nhân:** `content/exams/API-DESIGN-PT1.mjs` tra `TOKENS[token[1]]` trên object thường, nên tên thừa kế như `constructor` cũng có giá trị. Bộ kiểm chỉ thử bài sai mình nghĩ ra, không thử tên thừa kế.
+- **Cách sửa:** `Object.hasOwn`, thêm ca `Bearer constructor` và header bắt buộc của RFC 9110; hai lỗi này thành bài sai mẫu trong `_lib/api-design-dung.mjs`.
+- **Ảnh hưởng:** chưa lên web (nhánh chưa gộp); người học chép theo sẽ mang lỗ hổng vào code thật.
+- **Bài học:** tra khoá do người ngoài gửi thì dùng Map hoặc `hasOwn`; ca kiểm đăng nhập luôn có một tên thừa kế.
+
+### 23/12/2026 — Đề thi API Design — dạy sai chuẩn ở bốn chỗ, và một câu có thể treo trang (DEAPICHUAN2312)
+- **Triệu chứng:** PT1 câu 11 nhận `status` trong body làm trường để quyết định (RFC 9457: chỉ tham khảo); PT3 câu 25 nhớ id trước khi áp dụng sự kiện nên lỗi giữa chừng là mất sự kiện; PE câu 4 thiếu HEAD trong `Allow`; PE câu 5 in 11 MB trong 4 giây khi `consume` luôn ném lỗi.
+- **Nguyên nhân:** viết theo trí nhớ, không mở lại RFC; `drain()` lặp tới khi hàng đợi rỗng mà không có trần.
+- **Cách sửa:** đổi phương án thành `code`, đảo thứ tự áp dụng rồi mới nhớ (kèm ca JSON hỏng gửi lại), `GET, HEAD, PATCH`, trần 20 lượt; thêm trường `dung` (bài đúng theo cách khác phải ra cùng output) cho cả 11 câu lập trình.
+- **Ảnh hưởng:** 5 đề API Design, chưa lên web.
+- **Bài học:** câu nói tới chuẩn thì mở chuẩn ra đọc; vòng lặp chạy code của người học luôn phải có trần.
+
 ### 23/12/2026 — Lộ trình + bài học — hình minh hoạ là ảnh chụp ẩn dụ, trang chính trùng khối "Toàn cảnh" (HINHSAI2312)
 - **Triệu chứng:** chủ máy thấy /roadmap rối và trùng; ảnh thuyền, đàn, tủ lạnh trong bài không giúp hiểu bài.
 - **Nguyên nhân:** hiểu "ảnh minh hoạ" thành ảnh chụp do AI vẽ, sinh hàng loạt rồi đưa lên mà chưa cho xem mẫu; khối mới chồng lên danh sách cũ thay vì thay thế.

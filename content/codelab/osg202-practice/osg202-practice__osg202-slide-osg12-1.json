@@ -1,0 +1,441 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-slide-osg12-1",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-slide-osg12-1"
+  },
+  "exercises": [
+    {
+      "title": "Decide like a system designer",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 12,
+      "points": 10,
+      "concepts": [
+        "interface",
+        "event-driven",
+        "microkernel",
+        "naming",
+        "Brooks’ law"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Your team builds a service that many other teams will use. The advice of the chapter fits here, too.</p><p><i>This set has 5 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Nhóm bạn xây một dịch vụ mà nhiều nhóm khác sẽ dùng. Lời khuyên của chương này cũng hợp ở đây.</p><p><i>Bộ này có 5 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask what can be changed later and what cannot.|||Hỏi cái gì sau này đổi được và cái gì không.",
+        "Where does the wild pointer of the driver end?|||Con trỏ hoang của trình điều khiển đi được tới đâu?"
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Decide like a system designer\n\nAnswer in the answer panel (no code needed).\n\n1. The interface will be used for years, the code behind it will be rewritten twice. Where does the careful thinking go first?Giao diện sẽ được dùng nhiều năm, code bên trong sẽ viết lại hai lần. Nên suy nghĩ kỹ ở đâu trước?\n2. A graphical program waits for clicks, key presses and network data in any order. Which structure fits?Chương trình đồ hoạ chờ cú bấm chuột, phím và dữ liệu mạng theo thứ tự bất kỳ. Cấu trúc nào hợp?\n3. A driver has a bug and crashes. In which design is a restart of this one part enough?Một trình điều khiển có lỗi và sập. Ở thiết kế nào chỉ cần khởi động lại riêng phần đó là đủ?\n4. Which pair is an external name and its internal name?Cặp nào là tên ngoài và tên trong của nó?\n5. The project is late, so the manager adds four people. What does the chapter expect?Dự án trễ nên quản lý thêm bốn người. Theo chương này, điều gì sẽ xảy ra?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Decide like a system designer — answer key\n\n1. The interface will be used for years, the code behind it will be rewritten twice. Where does the careful thinking go first?Giao diện sẽ được dùng nhiều năm, code bên trong sẽ viết lại hai lần. Nên suy nghĩ kỹ ở đâu trước?\n   Answer: d) Into the interfaceVào giao diện\n   Code can be replaced without asking anybody. An interface with users can hardly be changed, so mistakes there stay.VI: Code thay được mà không phải hỏi ai. Giao diện đã có người dùng thì gần như không đổi được, nên sai lầm ở đó sẽ ở lại.\n\n2. A graphical program waits for clicks, key presses and network data in any order. Which structure fits?Chương trình đồ hoạ chờ cú bấm chuột, phím và dữ liệu mạng theo thứ tự bất kỳ. Cấu trúc nào hợp?\n   Answer: d) A loop that fetches the next event and handles itVòng lặp lấy sự kiện kế tiếp rồi xử lý\n   In event-driven code the outside decides what comes next. In the fixed sequence a click would wait until a key is pressed.VI: Trong code hướng sự kiện, bên ngoài quyết định việc kế tiếp. Với trình tự cố định, cú bấm chuột phải chờ tới khi có người gõ phím.\n\n3. A driver has a bug and crashes. In which design is a restart of this one part enough?Một trình điều khiển có lỗi và sập. Ở thiết kế nào chỉ cần khởi động lại riêng phần đó là đủ?\n   Answer: d) Microkernel with drivers as user processesMicrokernel, trình điều khiển là tiến trình người dùng\n   Isolation needs a separate address space. A loaded module runs in the kernel, so its wild pointer can hit everything. The price of the microkernel is messages.VI: Muốn cô lập thì phải có không gian địa chỉ riêng. Module nạp động vẫn chạy trong kernel nên con trỏ hoang của nó phá được mọi thứ. Cái giá của microkernel là phải gửi thông điệp.\n\n4. Which pair is an external name and its internal name?Cặp nào là tên ngoài và tên trong của nó?\n   Answer: b) /home/an/thesis.pdf and i-node 81254/home/an/thesis.pdf và i-node 81254\n   People use the external name, the system the internal one, and a directory translates. That is why a file can be renamed while a program has it open.VI: Con người dùng tên ngoài, hệ thống dùng tên trong, còn thư mục làm việc dịch. Vì vậy đổi tên tệp được ngay cả khi chương trình đang mở nó.\n\n5. The project is late, so the manager adds four people. What does the chapter expect?Dự án trễ nên quản lý thêm bốn người. Theo chương này, điều gì sẽ xảy ra?\n   Answer: c) It gets later: training and communication cost timeTrễ thêm: đào tạo và liên lạc đều tốn thời gian\n   Brooks’ law. The experienced people have to teach the new ones, and the number of communication channels grows faster than the team.VI: Định luật Brooks. Người có kinh nghiệm phải dạy người mới, và số kênh liên lạc tăng nhanh hơn số người.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>d)</b> Into the interface<br><i style=\"opacity:.75\">Vào giao diện</i></p><p>Code can be replaced without asking anybody. An interface with users can hardly be changed, so mistakes there stay.</p><p><i>VI: Code thay được mà không phải hỏi ai. Giao diện đã có người dùng thì gần như không đổi được, nên sai lầm ở đó sẽ ở lại.</i></p></li><li><p><b>d)</b> A loop that fetches the next event and handles it<br><i style=\"opacity:.75\">Vòng lặp lấy sự kiện kế tiếp rồi xử lý</i></p><p>In event-driven code the outside decides what comes next. In the fixed sequence a click would wait until a key is pressed.</p><p><i>VI: Trong code hướng sự kiện, bên ngoài quyết định việc kế tiếp. Với trình tự cố định, cú bấm chuột phải chờ tới khi có người gõ phím.</i></p></li><li><p><b>d)</b> Microkernel with drivers as user processes<br><i style=\"opacity:.75\">Microkernel, trình điều khiển là tiến trình người dùng</i></p><p>Isolation needs a separate address space. A loaded module runs in the kernel, so its wild pointer can hit everything. The price of the microkernel is messages.</p><p><i>VI: Muốn cô lập thì phải có không gian địa chỉ riêng. Module nạp động vẫn chạy trong kernel nên con trỏ hoang của nó phá được mọi thứ. Cái giá của microkernel là phải gửi thông điệp.</i></p></li><li><p><b>b)</b> /home/an/thesis.pdf and i-node 81254<br><i style=\"opacity:.75\">/home/an/thesis.pdf và i-node 81254</i></p><p>People use the external name, the system the internal one, and a directory translates. That is why a file can be renamed while a program has it open.</p><p><i>VI: Con người dùng tên ngoài, hệ thống dùng tên trong, còn thư mục làm việc dịch. Vì vậy đổi tên tệp được ngay cả khi chương trình đang mở nó.</i></p></li><li><p><b>c)</b> It gets later: training and communication cost time<br><i style=\"opacity:.75\">Trễ thêm: đào tạo và liên lạc đều tốn thời gian</i></p><p>Brooks’ law. The experienced people have to teach the new ones, and the number of communication channels grows faster than the team.</p><p><i>VI: Định luật Brooks. Người có kinh nghiệm phải dạy người mới, và số kênh liên lạc tăng nhanh hơn số người.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>The interface will be used for years, the code behind it will be rewritten twice. Where does the careful thinking go first?</p><p style=\"opacity:.75;font-size:.92em\"><i>Giao diện sẽ được dùng nhiều năm, code bên trong sẽ viết lại hai lần. Nên suy nghĩ kỹ ở đâu trước?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Into the fastest possible first version<br><i style=\"opacity:.75\">Vào phiên bản đầu nhanh nhất có thể</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Into the number of servers<br><i style=\"opacity:.75\">Vào số lượng máy chủ</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Into the choice of the programming language<br><i style=\"opacity:.75\">Vào việc chọn ngôn ngữ lập trình</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Into the interface<br><i style=\"opacity:.75\">Vào giao diện</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Code can be replaced without asking anybody. An interface with users can hardly be changed, so mistakes there stay.</p><p><i>VI: Code thay được mà không phải hỏi ai. Giao diện đã có người dùng thì gần như không đổi được, nên sai lầm ở đó sẽ ở lại.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A graphical program waits for clicks, key presses and network data in any order. Which structure fits?</p><p style=\"opacity:.75;font-size:.92em\"><i>Chương trình đồ hoạ chờ cú bấm chuột, phím và dữ liệu mạng theo thứ tự bất kỳ. Cấu trúc nào hợp?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "One program for each kind of input<br><i style=\"opacity:.75\">Mỗi loại đầu vào một chương trình</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A timer that restarts the program after each input<br><i style=\"opacity:.75\">Bộ định thời chạy lại chương trình sau mỗi đầu vào</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A fixed sequence: read the mouse, then the keys, then the network<br><i style=\"opacity:.75\">Trình tự cố định: đọc chuột, rồi phím, rồi mạng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A loop that fetches the next event and handles it<br><i style=\"opacity:.75\">Vòng lặp lấy sự kiện kế tiếp rồi xử lý</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>In event-driven code the outside decides what comes next. In the fixed sequence a click would wait until a key is pressed.</p><p><i>VI: Trong code hướng sự kiện, bên ngoài quyết định việc kế tiếp. Với trình tự cố định, cú bấm chuột phải chờ tới khi có người gõ phím.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A driver has a bug and crashes. In which design is a restart of this one part enough?</p><p style=\"opacity:.75;font-size:.92em\"><i>Một trình điều khiển có lỗi và sập. Ở thiết kế nào chỉ cần khởi động lại riêng phần đó là đủ?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Monolithic kernel with loadable modules<br><i style=\"opacity:.75\">Kernel nguyên khối với module nạp động</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Monolithic kernel with drivers linked in<br><i style=\"opacity:.75\">Kernel nguyên khối, trình điều khiển liên kết sẵn</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Any design, as long as the kernel is written in C<br><i style=\"opacity:.75\">Thiết kế nào cũng được, miễn là kernel viết bằng C</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Microkernel with drivers as user processes<br><i style=\"opacity:.75\">Microkernel, trình điều khiển là tiến trình người dùng</i>"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>Isolation needs a separate address space. A loaded module runs in the kernel, so its wild pointer can hit everything. The price of the microkernel is messages.</p><p><i>VI: Muốn cô lập thì phải có không gian địa chỉ riêng. Module nạp động vẫn chạy trong kernel nên con trỏ hoang của nó phá được mọi thứ. Cái giá của microkernel là phải gửi thông điệp.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>Which pair is an external name and its internal name?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cặp nào là tên ngoài và tên trong của nó?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "PID 4711 and the address of its stack<br><i style=\"opacity:.75\">PID 4711 và địa chỉ ngăn xếp của nó</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "/home/an/thesis.pdf and i-node 81254<br><i style=\"opacity:.75\">/home/an/thesis.pdf và i-node 81254</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "/home/an and /home/binh<br><i style=\"opacity:.75\">/home/an và /home/binh</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "i-node 81254 and disk block 9000<br><i style=\"opacity:.75\">i-node 81254 và khối đĩa 9000</i>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>People use the external name, the system the internal one, and a directory translates. That is why a file can be renamed while a program has it open.</p><p><i>VI: Con người dùng tên ngoài, hệ thống dùng tên trong, còn thư mục làm việc dịch. Vì vậy đổi tên tệp được ngay cả khi chương trình đang mở nó.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>The project is late, so the manager adds four people. What does the chapter expect?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dự án trễ nên quản lý thêm bốn người. Theo chương này, điều gì sẽ xảy ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Nothing changes, because the work stays the same<br><i style=\"opacity:.75\">Không đổi gì, vì lượng việc vẫn thế</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It gets faster in proportion to the number of people<br><i style=\"opacity:.75\">Nhanh lên theo tỉ lệ số người</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "It gets later: training and communication cost time<br><i style=\"opacity:.75\">Trễ thêm: đào tạo và liên lạc đều tốn thời gian</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "It gets faster, but only after the code has been frozen<br><i style=\"opacity:.75\">Nhanh lên, nhưng chỉ sau khi đóng băng code</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Brooks’ law. The experienced people have to teach the new ones, and the number of communication channels grows faster than the team.</p><p><i>VI: Định luật Brooks. Người có kinh nghiệm phải dạy người mới, và số kênh liên lạc tăng nhanh hơn số người.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Optimising before measuring.|||Tối ưu trước khi đo."
+        },
+        {
+          "loi": "Calling something modular because it consists of many files.|||Gọi một thứ là mô-đun chỉ vì nó gồm nhiều tệp."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Looking up /usr/ast/mbox, one disk access at a time",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "path lookup",
+        "i-node",
+        "directory"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Nothing is in the cache. Every i-node and every directory block must be read from the disk.</p><p><i>This set has 1 question. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Cache trống. Mọi i-node và mọi khối thư mục đều phải đọc từ đĩa.</p><p><i>Bộ này có 1 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "The number of an i-node stands in the directory above it.|||Số của một i-node nằm trong thư mục phía trên nó.",
+        "You can only read a block when you know its number.|||Chỉ đọc được một khối khi đã biết số của nó."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Looking up /usr/ast/mbox, one disk access at a time\n\nAnswer in the answer panel (no code needed).\n\n1. Order the disk accesses.Xếp thứ tự các lần truy cập đĩa.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Looking up /usr/ast/mbox, one disk access at a time — answer key\n\n1. Order the disk accesses.Xếp thứ tự các lần truy cập đĩa.\n   Answer: m4) Read i-node 1 (the root directory)Đọc i-node 1 (thư mục gốc)  →  m5) Read block 1 and find: usr is i-node 6Đọc khối 1 và tìm thấy: usr là i-node 6  →  m6) Read i-node 6 (/usr)Đọc i-node 6 (/usr)  →  m3) Read block 132 and find: ast is i-node 26Đọc khối 132 và tìm thấy: ast là i-node 26  →  m1) Read i-node 26 (/usr/ast)Đọc i-node 26 (/usr/ast)  →  m2) Read block 406 and find: mbox is i-node 60Đọc khối 406 và tìm thấy: mbox là i-node 60\n   Two accesses per directory: first the i-node, which says where the block is, then the block with the names. After six accesses only the i-node number of mbox is known; not one byte of the file has been read.VI: Mỗi thư mục hai lần truy cập: trước là i-node, nơi ghi khối nằm ở đâu, rồi tới khối chứa các tên. Sau sáu lần mới chỉ biết số i-node của mbox; chưa đọc được byte nào của tệp.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Two accesses per directory: first the i-node, which says where the block is, then the block with the names. After six accesses only the i-node number of mbox is known; not one byte of the file has been read.</p><p><i>VI: Mỗi thư mục hai lần truy cập: trước là i-node, nơi ghi khối nằm ở đâu, rồi tới khối chứa các tên. Sau sáu lần mới chỉ biết số i-node của mbox; chưa đọc được byte nào của tệp.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>Order the disk accesses.</p><p style=\"opacity:.75;font-size:.92em\"><i>Xếp thứ tự các lần truy cập đĩa.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "Read i-node 26 (/usr/ast)<br><i style=\"opacity:.75\">Đọc i-node 26 (/usr/ast)</i>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "Read block 406 and find: mbox is i-node 60<br><i style=\"opacity:.75\">Đọc khối 406 và tìm thấy: mbox là i-node 60</i>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "Read block 132 and find: ast is i-node 26<br><i style=\"opacity:.75\">Đọc khối 132 và tìm thấy: ast là i-node 26</i>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "Read i-node 1 (the root directory)<br><i style=\"opacity:.75\">Đọc i-node 1 (thư mục gốc)</i>"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "Read block 1 and find: usr is i-node 6<br><i style=\"opacity:.75\">Đọc khối 1 và tìm thấy: usr là i-node 6</i>"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "Read i-node 6 (/usr)<br><i style=\"opacity:.75\">Đọc i-node 6 (/usr)</i>"
+              }
+            ],
+            "dapAn": [
+              "m4",
+              "m5",
+              "m6",
+              "m3",
+              "m1",
+              "m2"
+            ],
+            "giaiThich": "<p>Two accesses per directory: first the i-node, which says where the block is, then the block with the names. After six accesses only the i-node number of mbox is known; not one byte of the file has been read.</p><p><i>VI: Mỗi thư mục hai lần truy cập: trước là i-node, nơi ghi khối nằm ở đâu, rồi tới khối chứa các tên. Sau sáu lần mới chỉ biết số i-node của mbox; chưa đọc được byte nào của tệp.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reading the directory block before its i-node.|||Đọc khối thư mục trước i-node của nó."
+        },
+        {
+          "loi": "Starting at /usr: the root has to be read, too.|||Bắt đầu từ /usr: thư mục gốc cũng phải đọc."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "What is the i-node cache worth?",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "i-node cache",
+        "locality"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Finding the i-node number of a path costs two disk accesses for each directory on the way (its i-node and its block); the root counts as a directory. A cache maps complete paths to i-node numbers. The lookup starts at the <b>longest</b> known beginning of the path, and every path found on the way is added to the cache. Write <code>lookupCost(paths)</code> for absolute paths looked up one after the other with a cache that is empty at first and never full. Return the list of costs.</p><p>Example: <code>/usr/ast/mbox</code> costs 6 and leaves <code>/usr</code>, <code>/usr/ast</code> and <code>/usr/ast/mbox</code> in the cache.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Tìm số i-node của một đường dẫn tốn hai lần truy cập đĩa cho mỗi thư mục trên đường (i-node và khối của nó); thư mục gốc cũng tính là một thư mục. Cache ánh xạ đường dẫn đầy đủ tới số i-node. Lượt tra bắt đầu từ đoạn đầu <b>dài nhất</b> đã biết của đường dẫn, và mọi đường dẫn tìm được trên đường đều được thêm vào cache. Viết <code>lookupCost(paths)</code> cho các đường dẫn tuyệt đối tra lần lượt, cache lúc đầu rỗng và không bao giờ đầy. Trả danh sách chi phí.</p><p>Ví dụ: <code>/usr/ast/mbox</code> tốn 6 và để lại <code>/usr</code>, <code>/usr/ast</code>, <code>/usr/ast/mbox</code> trong cache.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "lookupCost(['/usr/ast/mbox'])",
+          "output": "[6]",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Try the whole path first, then without its last name, and so on.|||Thử cả đường dẫn trước, rồi bỏ tên cuối, cứ thế.",
+        "Compare whole names: /etc is not the beginning of /etcetera.|||So nguyên cả tên: /etc không phải đoạn đầu của /etcetera."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function lookupCost(paths) {\n  // TODO: no cache yet, every lookup starts at the root\n  return paths.map((path) => 2 * (path.split('/').length - 1));\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function lookupCost(paths) {\n  const cache = new Set();\n  return paths.map((path) => {\n    const names = path.split('/').slice(1);\n    let cost = 0;\n    let known = names.length;\n    // shorten the path until its beginning is in the cache (or nothing is left: the root)\n    while (known > 0 && !cache.has('/' + names.slice(0, known).join('/'))) {\n      known -= 1;\n      cost += 2;                         // the directory at this level has to be read\n    }\n    names.forEach((_, i) => cache.add('/' + names.slice(0, i + 1).join('/')));\n    return cost;\n  });\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The second lookup of a path is free, and its neighbours cost only one directory. That is why a small cache helps so much: programs open files in the same few directories again and again.</p>",
+      "solutionExplanationHtmlVi": "<p>Lượt tra thứ hai của cùng đường dẫn không tốn gì, và các tệp bên cạnh chỉ tốn một thư mục. Vì vậy cache nhỏ mà lợi lớn: chương trình cứ mở tệp trong vài thư mục quen.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Case 1: lookupCost(['/usr/ast/mbox'])",
+              "vi": "Ca 1"
+            },
+            "goi": "lookupCost(['/usr/ast/mbox'])",
+            "mongDoi": [
+              6
+            ]
+          },
+          {
+            "moTa": {
+              "en": "The table of the figure fills up",
+              "vi": "Bảng trong hình đầy dần"
+            },
+            "goi": "lookupCost(['/usr/ast/mbox', '/usr/ast/mbox', '/usr/ast/books', '/usr/bal/paper.ps'])",
+            "mongDoi": [
+              6,
+              0,
+              2,
+              4
+            ]
+          },
+          {
+            "moTa": {
+              "en": "A name that only begins alike",
+              "vi": "Tên chỉ giống phần đầu"
+            },
+            "goi": "lookupCost(['/etc', '/etc/hosts', '/etcetera/x'])",
+            "mongDoi": [
+              2,
+              2,
+              4
+            ]
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "lookupCost(['/a/b/c/d', '/a/b', '/a/x', '/b'])",
+            "mongDoi": [
+              8,
+              0,
+              2,
+              2
+            ],
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "lookupCost([])",
+            "mongDoi": [],
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Using startsWith on the text: /etc and /etcetera look related.|||Dùng startsWith trên chuỗi: /etc và /etcetera trông như có họ hàng."
+        },
+        {
+          "loi": "Forgetting that a renamed directory makes many entries wrong at once.|||Quên rằng đổi tên một thư mục làm nhiều mục sai cùng lúc."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

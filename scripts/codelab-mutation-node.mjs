@@ -82,6 +82,9 @@ async function chayLuot(src, files, tepTest, tuy = {}) {
   return JSON.parse(JSON.stringify(await ctx.__ctMutation.chay({ files, tepTest, tranTestMs: tuy.tranTestMs || 2000, ...tuy })));
 }
 
+/** Chạy một lượt, trả từng test (dùng cho phép đối chiếu Newman thu gọn của testing-practice). */
+export async function chayDem(files, tepTest) { return chayLuot(await napRunner(), files, tepTest, {}); }
+
 /** Chấm một bộ tệp như trình duyệt: { xanh, soTest, loiXanh, diet, tong, song: [nhãn] }. */
 export async function chamNode(tests, files) {
   const src = await napRunner();

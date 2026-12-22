@@ -8,6 +8,8 @@
  *  - đề order hiện sẵn đúng thứ tự / là phép xoay của đáp án / mã lộ thứ tự
  *  - lời giải giữ chỗ ("a." hoặc danh sách chữ cái trần), giải thích nhắc chữ cái của phương án
  *  - `<` chưa escape trong HTML (DOMPurify coi là thẻ lạ và CẮT luôn chữ)
+ *  - (chỉ khi có --chi <tiền tố module>) `<` chưa escape trong "Lỗi hay gặp" (cột này là HTML) · &lt; còn nguyên trong gợi ý /
+ *    Đầu vào / Đầu ra / Ràng buộc / tiêu đề / ô bảng (các cột này là CHỮ THƯỜNG) · gạch ngang dài — trong chữ của đề mới
  *  - số vô lý trong câu trả lời bảng: âm hoặc lẻ ở cột đếm (index/offset/tag/bits/pins/sets/lines/blocks…)
  * Vàng: đáp án đúng dài hơn hẳn các phương án còn lại (mẹo đoán đề).
  */
@@ -17,6 +19,7 @@ import path from 'node:path';
 const args = process.argv.slice(2);
 const TRACK = args[args.indexOf('--track') + 1];
 const CHI_TIET = args.includes('--chi-tiet');
+const CHI = args.includes('--chi') ? args[args.indexOf('--chi') + 1] : null;
 if (!args.includes('--track')) { console.error('thiếu --track'); process.exit(2); }
 const THU_MUC = path.join(process.cwd(), 'content/codelab', TRACK);
 
@@ -40,11 +43,19 @@ const bao = (m) => { do_++; console.log('  ✗', m); };
 
 for (const tep of fs.readdirSync(THU_MUC).filter((t) => /__.*\.json$/.test(t)).sort()) {
   const d = JSON.parse(fs.readFileSync(path.join(THU_MUC, tep), 'utf8'));
+  if (CHI && !d.moduleSlug.startsWith(CHI)) continue;
   d.exercises.forEach((e, i) => {
     const nhan = `${d.moduleSlug}#${i} ${e.title.slice(0, 40)}`;
     const t = e.testsJson;
     for (const [ten, h] of [['problemHtml', e.problemHtml], ['problemHtmlVi', e.problemHtmlVi], ['solutionExplanationHtml', e.solutionExplanationHtml]]) {
       const la = theLa(h); if (la.length) bao(`${nhan}: ${ten} có < chưa escape: ${la.slice(0, 3).join(' ')}`);
+    }
+    if (CHI) {
+      for (const m of e.mistakesJson) { const la = theLa(m.loi); if (la.length) bao(`${nhan}: lỗi hay gặp có < chưa escape: ${la.slice(0, 3).join(' ')}`); }
+      const chuThuong = [e.title, e.inputSpec, e.outputSpec, e.constraints, ...e.hintsJson, ...(t.bang || []).flatMap((b) => b.hang.flatMap((h) => Object.values(h.o || {})))];
+      for (const s of chuThuong) if (/&(lt|gt|quot);|<\/?(p|code|b|i|pre)>/.test(String(s ?? '')) && !/&amp;/.test(String(s))) bao(`${nhan}: chữ thường mà có mã HTML: ${String(s).slice(0, 80)}`);
+      const than = [e.title, e.problemHtml, e.problemHtmlVi, e.solutionExplanationHtml, e.solutionExplanationHtmlVi, ...e.hintsJson, ...e.mistakesJson.map((m) => m.loi)].join(' ').replace(/<h4>(Chạy máy chấm|Run the grader)[\s\S]*?<h4>/g, '').replace(/There is nothing to run[^<]*|Không có gì để chạy[^<]*/g, '');
+      if (/ — /.test(than)) bao(`${nhan}: gạch ngang dài: ${/.{0,50} — .{0,30}/.exec(than)[0]}`);
     }
     const dsHtml = [];
     if (e.gradeKind === 'choice' || e.gradeKind === 'order') for (const c of t.cauHoi) dsHtml.push(c.de, c.giaiThich, ...(c.luaChon || c.muc).map((o) => o.noiDung));

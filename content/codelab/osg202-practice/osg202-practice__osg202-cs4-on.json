@@ -1,0 +1,479 @@
+{
+  "trackSlug": "osg202-practice",
+  "moduleSlug": "osg202-cs4-on",
+  "lesson": {
+    "course": "operating-systems",
+    "slug": "osg202-cs4-on"
+  },
+  "exercises": [
+    {
+      "title": "Ten thousand connections, few threads",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "epoll",
+        "EAGAIN",
+        "backpressure",
+        "accept queue"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>Choose the explanation that matches what the kernel does.</p><p><i>This set has 4 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Chọn lời giải thích khớp với việc kernel làm.</p><p><i>Bộ này có 4 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Who does the waiting: a thread, or the kernel for you?|||Ai đang chờ: một luồng, hay kernel chờ thay bạn?",
+        "A return value that nobody reads is often the bug.|||Giá trị trả về mà không ai đọc thường chính là lỗi."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Ten thousand connections, few threads\n\nAnswer in the answer panel (no code needed).\n\n1. Why can one thread with epoll watch 10,000 connections that are mostly silent?Vì sao một luồng dùng epoll canh được 10.000 kết nối phần lớn im lặng?\n2. A server uses edge-triggered epoll and reads \"until EAGAIN\", but the socket is blocking. What happens?Máy chủ dùng epoll kiểu edge-triggered và đọc \"tới khi gặp EAGAIN\", nhưng socket ở chế độ blocking. Chuyện gì xảy ra?\n3. A Node service streams a 2 GB file to a slow phone with res.write(chunk) in a loop. The memory grows to 2 GB. What is ignored?Dịch vụ Node gửi tệp 2 GB tới một điện thoại chậm bằng res.write(chunk) trong vòng lặp. Bộ nhớ tăng tới 2 GB. Điều gì bị bỏ qua?\n4. ss -ltn shows for your port Recv-Q 129 Send-Q 128. Clients report timeouts. What is full?ss -ltn hiện ở cổng của bạn Recv-Q 129 Send-Q 128. Client báo quá thời gian chờ. Cái gì đang đầy?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Ten thousand connections, few threads — answer key\n\n1. Why can one thread with epoll watch 10,000 connections that are mostly silent?Vì sao một luồng dùng epoll canh được 10.000 kết nối phần lớn im lặng?\n   Answer: c) epoll_wait returns only the sockets that are readyepoll_wait chỉ trả về những socket đã sẵn sàng\n   The kernel keeps the list of ready sockets up to date when packets arrive. Silent connections cost a little memory but no time.VI: Kernel cập nhật danh sách socket sẵn sàng khi gói tin tới. Kết nối im lặng chỉ tốn ít bộ nhớ, không tốn thời gian.\n\n2. A server uses edge-triggered epoll and reads \"until EAGAIN\", but the socket is blocking. What happens?Máy chủ dùng epoll kiểu edge-triggered và đọc \"tới khi gặp EAGAIN\", nhưng socket ở chế độ blocking. Chuyện gì xảy ra?\n   Answer: a) The last read sleeps, and all other clients waitLần đọc cuối ngủ luôn, mọi client khác phải chờ\n   EAGAIN exists only for non-blocking sockets. On a blocking one an empty buffer means \"sleep until something comes\", and there is only this one thread.VI: EAGAIN chỉ có ở socket non-blocking. Với socket blocking, bộ đệm rỗng nghĩa là \"ngủ tới khi có gì tới\", mà cả máy chủ chỉ có luồng này.\n\n3. A Node service streams a 2 GB file to a slow phone with res.write(chunk) in a loop. The memory grows to 2 GB. What is ignored?Dịch vụ Node gửi tệp 2 GB tới một điện thoại chậm bằng res.write(chunk) trong vòng lặp. Bộ nhớ tăng tới 2 GB. Điều gì bị bỏ qua?\n   Answer: c) write() returned false: wait for \"drain\"write() đã trả false: phải chờ \"drain\"\n   false means \"my buffer is full enough\". pipeline() from node:stream does the waiting for you and also closes both sides after an error.VI: false nghĩa là \"bộ đệm của tôi đủ đầy rồi\". pipeline() trong node:stream chờ giúp bạn, và còn đóng cả hai phía khi có lỗi.\n\n4. ss -ltn shows for your port Recv-Q 129 Send-Q 128. Clients report timeouts. What is full?ss -ltn hiện ở cổng của bạn Recv-Q 129 Send-Q 128. Client báo quá thời gian chờ. Cái gì đang đầy?\n   Answer: c) The queue of connections waiting for accept()Hàng đợi các kết nối đang chờ accept()\n   On a listening socket Recv-Q is the number of finished connections that nobody has accepted and Send-Q the maximum. The application is too slow or its loop is blocked.VI: Với socket đang nghe, Recv-Q là số kết nối đã xong bắt tay mà chưa ai accept, Send-Q là mức tối đa. Ứng dụng quá chậm hoặc vòng lặp của nó bị chặn.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> epoll_wait returns only the sockets that are ready<br><i style=\"opacity:.75\">epoll_wait chỉ trả về những socket đã sẵn sàng</i></p><p>The kernel keeps the list of ready sockets up to date when packets arrive. Silent connections cost a little memory but no time.</p><p><i>VI: Kernel cập nhật danh sách socket sẵn sàng khi gói tin tới. Kết nối im lặng chỉ tốn ít bộ nhớ, không tốn thời gian.</i></p></li><li><p><b>a)</b> The last read sleeps, and all other clients wait<br><i style=\"opacity:.75\">Lần đọc cuối ngủ luôn, mọi client khác phải chờ</i></p><p>EAGAIN exists only for non-blocking sockets. On a blocking one an empty buffer means \"sleep until something comes\", and there is only this one thread.</p><p><i>VI: EAGAIN chỉ có ở socket non-blocking. Với socket blocking, bộ đệm rỗng nghĩa là \"ngủ tới khi có gì tới\", mà cả máy chủ chỉ có luồng này.</i></p></li><li><p><b>c)</b> write() returned false: wait for \"drain\"<br><i style=\"opacity:.75\">write() đã trả false: phải chờ \"drain\"</i></p><p>false means \"my buffer is full enough\". pipeline() from node:stream does the waiting for you and also closes both sides after an error.</p><p><i>VI: false nghĩa là \"bộ đệm của tôi đủ đầy rồi\". pipeline() trong node:stream chờ giúp bạn, và còn đóng cả hai phía khi có lỗi.</i></p></li><li><p><b>c)</b> The queue of connections waiting for accept()<br><i style=\"opacity:.75\">Hàng đợi các kết nối đang chờ accept()</i></p><p>On a listening socket Recv-Q is the number of finished connections that nobody has accepted and Send-Q the maximum. The application is too slow or its loop is blocked.</p><p><i>VI: Với socket đang nghe, Recv-Q là số kết nối đã xong bắt tay mà chưa ai accept, Send-Q là mức tối đa. Ứng dụng quá chậm hoặc vòng lặp của nó bị chặn.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>Why can one thread with epoll watch 10,000 connections that are mostly silent?</p><p style=\"opacity:.75;font-size:.92em\"><i>Vì sao một luồng dùng epoll canh được 10.000 kết nối phần lớn im lặng?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "epoll starts a hidden thread for each socket<br><i style=\"opacity:.75\">epoll mở ngầm mỗi socket một luồng</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "epoll closes silent connections after a second<br><i style=\"opacity:.75\">epoll đóng các kết nối im lặng sau một giây</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "epoll_wait returns only the sockets that are ready<br><i style=\"opacity:.75\">epoll_wait chỉ trả về những socket đã sẵn sàng</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "epoll reads all sockets in turn, but very quickly, in the kernel<br><i style=\"opacity:.75\">epoll đọc lần lượt mọi socket, nhưng rất nhanh, ngay trong kernel</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>The kernel keeps the list of ready sockets up to date when packets arrive. Silent connections cost a little memory but no time.</p><p><i>VI: Kernel cập nhật danh sách socket sẵn sàng khi gói tin tới. Kết nối im lặng chỉ tốn ít bộ nhớ, không tốn thời gian.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>A server uses edge-triggered epoll and reads \"until EAGAIN\", but the socket is blocking. What happens?</p><p style=\"opacity:.75;font-size:.92em\"><i>Máy chủ dùng epoll kiểu edge-triggered và đọc \"tới khi gặp EAGAIN\", nhưng socket ở chế độ blocking. Chuyện gì xảy ra?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The last read sleeps, and all other clients wait<br><i style=\"opacity:.75\">Lần đọc cuối ngủ luôn, mọi client khác phải chờ</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The last read returns 0, the loop ends and the socket is closed<br><i style=\"opacity:.75\">Lần đọc cuối trả 0, vòng lặp kết thúc và socket bị đóng</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The data is read twice<br><i style=\"opacity:.75\">Dữ liệu bị đọc hai lần</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "epoll_wait returns an error at once<br><i style=\"opacity:.75\">epoll_wait báo lỗi ngay</i>"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>EAGAIN exists only for non-blocking sockets. On a blocking one an empty buffer means \"sleep until something comes\", and there is only this one thread.</p><p><i>VI: EAGAIN chỉ có ở socket non-blocking. Với socket blocking, bộ đệm rỗng nghĩa là \"ngủ tới khi có gì tới\", mà cả máy chủ chỉ có luồng này.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>A Node service streams a 2 GB file to a slow phone with <code>res.write(chunk)</code> in a loop. The memory grows to 2 GB. What is ignored?</p><p style=\"opacity:.75;font-size:.92em\"><i>Dịch vụ Node gửi tệp 2 GB tới một điện thoại chậm bằng <code>res.write(chunk)</code> trong vòng lặp. Bộ nhớ tăng tới 2 GB. Điều gì bị bỏ qua?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The garbage collector must be called by hand<br><i style=\"opacity:.75\">Phải gọi bộ dọn rác bằng tay</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The file must be compressed first<br><i style=\"opacity:.75\">Phải nén tệp trước</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "write() returned false: wait for \"drain\"<br><i style=\"opacity:.75\">write() đã trả false: phải chờ \"drain\"</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The chunks must be sent in parallel<br><i style=\"opacity:.75\">Phải gửi các khối song song</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>false means \"my buffer is full enough\". pipeline() from node:stream does the waiting for you and also closes both sides after an error.</p><p><i>VI: false nghĩa là \"bộ đệm của tôi đủ đầy rồi\". pipeline() trong node:stream chờ giúp bạn, và còn đóng cả hai phía khi có lỗi.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p><code>ss -ltn</code> shows for your port <code>Recv-Q 129  Send-Q 128</code>. Clients report timeouts. What is full?</p><p style=\"opacity:.75;font-size:.92em\"><i><code>ss -ltn</code> hiện ở cổng của bạn <code>Recv-Q 129  Send-Q 128</code>. Client báo quá thời gian chờ. Cái gì đang đầy?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "The disk that stores the log<br><i style=\"opacity:.75\">Đĩa chứa tệp log</i>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "The send buffer of the network card<br><i style=\"opacity:.75\">Bộ đệm gửi của card mạng</i>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "The queue of connections waiting for accept()<br><i style=\"opacity:.75\">Hàng đợi các kết nối đang chờ accept()</i>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The table of open files on the side of the client<br><i style=\"opacity:.75\">Bảng tệp đang mở ở phía client</i>"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>On a listening socket Recv-Q is the number of finished connections that nobody has accepted and Send-Q the maximum. The application is too slow or its loop is blocked.</p><p><i>VI: Với socket đang nghe, Recv-Q là số kết nối đã xong bắt tay mà chưa ai accept, Send-Q là mức tối đa. Ứng dụng quá chậm hoặc vòng lặp của nó bị chặn.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Raising the backlog when the loop is blocked: the queue only gets longer.|||Nâng backlog trong khi vòng lặp bị chặn: hàng đợi chỉ dài thêm."
+        },
+        {
+          "loi": "Mixing edge-triggered mode and blocking sockets.|||Trộn chế độ edge-triggered với socket blocking."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Level or edge: how often does epoll wake you?",
+      "language": "text",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 12,
+      "points": 20,
+      "concepts": [
+        "level-triggered",
+        "edge-triggered"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>30 bytes arrive at once on a non-blocking socket, and nothing more comes. LT (level-triggered) reports as long as there is something to read, ET (edge-triggered) only when something new arrives. \"once\" = one read per wake-up.</p><p><i>This set has 1 table. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>30 byte tới cùng lúc trên một socket non-blocking, sau đó không có gì thêm. LT (level-triggered) báo chừng nào còn thứ để đọc, ET (edge-triggered) chỉ báo khi có thứ mới tới. \"once\" = mỗi lần thức dậy đọc một lần.</p><p><i>Bộ này có 1 bảng. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Play it through: report, read, look what is left, report again?|||Diễn lại từng bước: báo, đọc, xem còn gì, có báo lại không?",
+        "For ET only the arrival counts.|||Với ET chỉ có lúc dữ liệu tới mới tính."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Level or edge: how often does epoll wake you?\n\nAnswer in the answer panel (no code needed).\n\n1. How many times does epoll_wait report the socket, and how many bytes stay unread?epoll_wait báo socket này mấy lần, và còn bao nhiêu byte không được đọc?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Level or edge: how often does epoll wake you? — answer key\n\n1. How many times does epoll_wait report the socket, and how many bytes stay unread?epoll_wait báo socket này mấy lần, và còn bao nhiêu byte không được đọc?\n   - r1.n: 3\n   - r1.l: 0\n   - r2.n: 1\n   - r2.l: 0\n   - r3.n: 1\n   - r3.l: 20\n   - r4.n: 1\n   - r4.l: 0\n   - r5.n: 1\n   - r5.l: 0\n   Line three is the classic bug: 20 bytes lie in the socket and nobody will ever be told. The last line works by luck, until a message is longer than the buffer. With ET always read until EAGAIN.VI: Dòng ba là lỗi kinh điển: 20 byte nằm trong socket mà không ai được báo nữa. Dòng cuối chạy được nhờ may, tới khi có tin dài hơn bộ đệm. Dùng ET thì luôn đọc tới khi gặp EAGAIN.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Line three is the classic bug: 20 bytes lie in the socket and nobody will ever be told. The last line works by luck, until a message is longer than the buffer. With ET always read until EAGAIN.</p><p><i>VI: Dòng ba là lỗi kinh điển: 20 byte nằm trong socket mà không ai được báo nữa. Dòng cuối chạy được nhờ may, tới khi có tin dài hơn bộ đệm. Dùng ET thì luôn đọc tới khi gặp EAGAIN.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "table",
+        "bang": [
+          {
+            "ma": "b1",
+            "de": "<p>How many times does epoll_wait report the socket, and how many bytes stay unread?</p><p style=\"opacity:.75;font-size:.92em\"><i>epoll_wait báo socket này mấy lần, và còn bao nhiêu byte không được đọc?</i></p>",
+            "cot": [
+              {
+                "ma": "k",
+                "ten": "mode"
+              },
+              {
+                "ma": "b",
+                "ten": "buffer (bytes)"
+              },
+              {
+                "ma": "r",
+                "ten": "read"
+              },
+              {
+                "ma": "n",
+                "ten": "reports"
+              },
+              {
+                "ma": "l",
+                "ten": "bytes left"
+              }
+            ],
+            "hang": [
+              {
+                "ma": "r1",
+                "o": {
+                  "k": "LT",
+                  "b": "10",
+                  "r": "once"
+                }
+              },
+              {
+                "ma": "r2",
+                "o": {
+                  "k": "LT",
+                  "b": "64",
+                  "r": "once"
+                }
+              },
+              {
+                "ma": "r3",
+                "o": {
+                  "k": "ET",
+                  "b": "10",
+                  "r": "once"
+                }
+              },
+              {
+                "ma": "r4",
+                "o": {
+                  "k": "ET",
+                  "b": "10",
+                  "r": "until EAGAIN"
+                }
+              },
+              {
+                "ma": "r5",
+                "o": {
+                  "k": "ET",
+                  "b": "64",
+                  "r": "once"
+                }
+              }
+            ],
+            "dapAn": {
+              "r1.n": "3",
+              "r1.l": "0",
+              "r2.n": "1",
+              "r2.l": "0",
+              "r3.n": "1",
+              "r3.l": "20",
+              "r4.n": "1",
+              "r4.l": "0",
+              "r5.n": "1",
+              "r5.l": "0"
+            },
+            "giaiThich": "<p>Line three is the classic bug: 20 bytes lie in the socket and nobody will ever be told. The last line works by luck, until a message is longer than the buffer. With ET always read until EAGAIN.</p><p><i>VI: Dòng ba là lỗi kinh điển: 20 byte nằm trong socket mà không ai được báo nữa. Dòng cuối chạy được nhờ may, tới khi có tin dài hơn bộ đệm. Dùng ET thì luôn đọc tới khi gặp EAGAIN.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "table",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Expecting ET to remind you.|||Mong ET nhắc lại."
+        },
+        {
+          "loi": "Counting the reads instead of the reports.|||Đếm số lần đọc thay vì số lần báo."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Backpressure: how high does the buffer climb?",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 30,
+      "points": 30,
+      "concepts": [
+        "backpressure",
+        "highWaterMark",
+        "drain"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "osg202"
+      ],
+      "problemHtml": "<p>A stream works in ticks. In each tick, first the producer writes the next chunk into the buffer, unless it is paused or finished; then the slow client takes up to <code>drain</code> KB out of the buffer. After a write that leaves the buffer at <code>highWater</code> or more, a producer that <b>listens</b> to the return value pauses; it goes on in the tick after the buffer has become empty. A producer that does not listen never pauses.</p><p>Write <code>stream(chunks, drain, highWater, listens)</code> and return <code>{ peak, ticks }</code>: the highest level of the buffer (directly after a write) and the number of ticks until everything has been sent. <code>drain</code> is greater than 0.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>Return the value; do not print it.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Luồng dữ liệu chạy theo từng nhịp. Mỗi nhịp, trước hết bên phát ghi khối kế tiếp vào bộ đệm, trừ khi đang tạm dừng hoặc đã hết; sau đó client chậm lấy tối đa <code>drain</code> KB ra khỏi bộ đệm. Sau một lần ghi làm bộ đệm đạt <code>highWater</code> trở lên, bên phát nào <b>nghe</b> giá trị trả về thì tạm dừng; nó chạy tiếp ở nhịp sau khi bộ đệm đã rỗng. Bên phát không nghe thì không bao giờ dừng.</p><p>Viết <code>stream(chunks, drain, highWater, listens)</code>, trả <code>{ peak, ticks }</code>: mức cao nhất của bộ đệm (ngay sau một lần ghi) và số nhịp tới khi gửi hết. <code>drain</code> lớn hơn 0.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả về giá trị, đừng in ra.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "stream([64, 64, 64, 64], 16, 64, true)",
+          "output": "{\"peak\":64,\"ticks\":16}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "Three variables describe the state: the level, the next chunk, paused or not.|||Ba biến mô tả trạng thái: mức bộ đệm, khối kế tiếp, có đang dừng không.",
+        "Keep the order inside a tick: write, compare, drain, look for 0.|||Giữ thứ tự trong một nhịp: ghi, so sánh, rút, xem đã về 0 chưa."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function stream(chunks, drain, highWater, listens) {\n  // TODO: writes everything at once, like a loop around res.write()\n  const all = chunks.reduce((a, b) => a + b, 0);\n  return { peak: all, ticks: Math.ceil(all / drain) };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function stream(chunks, drain, highWater, listens) {\n  let buffer = 0, peak = 0, ticks = 0, next = 0;\n  let paused = false;\n  while (next < chunks.length || buffer > 0) {\n    ticks += 1;\n    if (next < chunks.length && !paused) {\n      buffer += chunks[next++];\n      peak = Math.max(peak, buffer);\n      if (listens && buffer >= highWater) paused = true;    // write() returned false\n    }\n    buffer = Math.max(0, buffer - drain);\n    if (buffer === 0) paused = false;                       // the 'drain' event\n  }\n  return { peak, ticks };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Compare the first two cases: the transfer takes 16 ticks both times, because the client sets the speed. Without backpressure the buffer climbs much higher and the user gains nothing.</p>",
+      "solutionExplanationHtmlVi": "<p>So hai ca đầu: cả hai lần đều mất 16 nhịp, vì tốc độ do client quyết định. Không có backpressure thì bộ đệm dâng cao hơn nhiều mà người dùng không được lợi gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The producer listens",
+              "vi": "Bên phát có nghe"
+            },
+            "goi": "stream([64, 64, 64, 64], 16, 64, true)",
+            "mongDoi": {
+              "peak": 64,
+              "ticks": 16
+            }
+          },
+          {
+            "moTa": {
+              "en": "The producer does not listen",
+              "vi": "Bên phát không nghe"
+            },
+            "goi": "stream([64, 64, 64, 64], 16, 64, false)",
+            "mongDoi": {
+              "peak": 208,
+              "ticks": 16
+            }
+          },
+          {
+            "moTa": {
+              "en": "A fast client",
+              "vi": "Client nhanh"
+            },
+            "goi": "stream([10, 10, 10], 20, 64, true)",
+            "mongDoi": {
+              "peak": 10,
+              "ticks": 3
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "stream([30, 30, 30, 30], 20, 40, true)",
+            "mongDoi": {
+              "peak": 40,
+              "ticks": 6
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 5",
+              "vi": "Ca ẩn 5"
+            },
+            "goi": "stream([], 5, 10, true)",
+            "mongDoi": {
+              "peak": 0,
+              "ticks": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 6",
+              "vi": "Ca ẩn 6"
+            },
+            "goi": "stream([40, 5], 7, 40, true)",
+            "mongDoi": {
+              "peak": 40,
+              "ticks": 7
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 7",
+              "vi": "Ca ẩn 7"
+            },
+            "goi": "stream([39, 5], 7, 40, true)",
+            "mongDoi": {
+              "peak": 39,
+              "ticks": 7
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Thinking that highWater is a hard limit: the chunk that crosses it is still accepted.|||Tưởng highWater là giới hạn cứng: khối làm vượt mức vẫn được nhận."
+        },
+        {
+          "loi": "Forgetting that a thousand slow clients each have such a buffer.|||Quên rằng một nghìn client chậm thì mỗi người có một bộ đệm như vậy."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

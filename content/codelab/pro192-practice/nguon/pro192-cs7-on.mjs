@@ -16,7 +16,7 @@ const de1 = deJava({
   dauVao: { en: 'Policy types, one per line.', vi: 'Các loại chính sách, mỗi dòng một loại.' },
   dauRa: { en: 'The duplicate-registration line, the table, the warnings.', vi: 'Dòng đăng ký trùng, bảng phí, cảnh báo.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'no type names hard-coded in the registry (except the GUEST fallback)', vi: 'không viết cứng tên loại trong registry (trừ GUEST dự phòng)', re: String.raw`"(MEMBER|STAFF|VIP|HOLIDAY)"`, file: '^PolicyRegistry\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'no type names hard-coded in the registry (except the GUEST fallback)', vi: 'không viết cứng tên loại trong registry (trừ GUEST dự phòng)', re: String.raw`"(MEMBER|STAFF|VIP|HOLIDAY)"`, chuoi: true, file: '^PolicyRegistry\\.java$' }],
   tep: {
     'FeePolicy.java': j`
 // GIVEN — do not change.
@@ -114,6 +114,9 @@ public class PolicyRegistry {
     { ten: { en: 'every registered type and one unknown', vi: 'mọi loại đã đăng ký và một loại lạ' }, vao: 'GUEST\nMEMBER\nSTAFF\nVIP\nHOLIDAY\nALUMNI\n' },
     { ten: { en: 'unknown types only, twice, lower case', vi: 'chỉ loại lạ, lặp lại, chữ thường' }, vao: 'vip\nRESEARCHER\nvip\nALUMNI\n', an: true },
   ],
+  sai: [
+    { ten: "viết sẵn tên loại trong registry", thay: [["PolicyRegistry.java", "FeePolicy p = policies.get(type);", "FeePolicy p = \"MEMBER\".equals(type) ? policies.get(\"MEMBER\") : policies.get(type);"]] },
+  ],
   goiY: [
     { en: 'putIfAbsent returns the previous value — non-null means the type was already there.', vi: 'putIfAbsent trả giá trị cũ — khác null nghĩa là loại đã có.' },
     { en: 'FreeDaysPolicy: Math.max(0, days - freeDays) * perDay.', vi: 'FreeDaysPolicy: Math.max(0, days - freeDays) * perDay.' },
@@ -138,7 +141,7 @@ const de2 = deJava({
   dauVao: { en: 'Commands: push CODE · pop · peek · show.', vi: 'Lệnh: push CODE · pop · peek · show.' },
   dauRa: { en: 'One line per command, then the type check.', vi: 'Mỗi lệnh một dòng, rồi dòng kiểm kiểu.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'ReturnPile does not extend Stack/Vector or implement a collection', vi: 'ReturnPile không extends Stack/Vector, không implements collection', re: String.raw`class\s+ReturnPile\s+(extends|implements)`, file: '^ReturnPile\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'ReturnPile does not extend Stack/Vector or implement a collection', vi: 'ReturnPile không extends Stack/Vector, không implements collection', re: String.raw`class\s+ReturnPile\s+(extends\b|implements[^{]*\b(Collection|List|Deque|Queue|Set)\b)`, file: '^ReturnPile\\.java$' }],
   tep: {
     'Main.java': j`
 import java.util.Collection;
@@ -350,7 +353,7 @@ const de4 = deJava({
   dauRa: { en: 'One summary line.', vi: 'Một dòng tổng kết.' },
   main: 'Main',
   quyTac: [
-    { id: 'R1', en: 'run() is final', vi: 'run() là final', re: String.raw`\bfinal\s+[\w<>]+\s+run\s*\(`, file: '^ImportJob\\.java$', need: true },
+    { id: 'R1', en: 'run() is final', vi: 'run() là final', re: String.raw`\bfinal\s+(\w+\s+)*[\w<>]+\s+run\s*\(`, file: '^ImportJob\\.java$', need: true },
     { id: 'R2', en: 'the subclasses do not override run or validate', vi: 'lớp con không ghi đè run hay validate', re: String.raw`\b(run|validate)\s*\(`, file: '^(CsvImport|PipeImport)\\.java$' },
   ],
   tep: {
@@ -459,6 +462,9 @@ public class PipeImport extends ImportJob {
     { ten: { en: 'CSV with a header and one bad email', vi: 'CSV có tiêu đề và một email sai' }, vao: 'csv\nid,name,email\nM1,An,an@ct.vn\nM2,Binh,binh.ct.vn\nM3,Chi,chi@ct.vn\n' },
     { ten: { en: 'pipe text, no header', vi: 'văn bản ống, không tiêu đề' }, vao: 'pipe\nM1|An|an@ct.vn\nM2|Binh|binh@ct.vn\nM3|Chi\n', an: true },
     { ten: { en: 'CSV with blank lines, a blank field and an extra field', vi: 'CSV có dòng trống, trường trống và thừa trường' }, vao: 'csv\nid,name,email\n\nM1, ,a@b\nM2,Ha,ha@b,x\nM3,Lan,lan@b\n\n', an: true },
+  ],
+  dung: [
+    { ten: "final đứng trước public", thay: [["ImportJob.java", "public final String run", "final public String run"]] },
   ],
   goiY: [
     { en: 'final on run() means no subclass can reorder or skip the steps; private validate() means no subclass can weaken the rules.', vi: 'final trên run() nghĩa là không lớp con nào đổi thứ tự hay bỏ bước; private validate() nghĩa là không lớp con nào nới lỏng luật.' },

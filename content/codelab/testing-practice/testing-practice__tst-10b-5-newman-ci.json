@@ -1,0 +1,680 @@
+{
+  "trackSlug": "testing-practice",
+  "moduleSlug": "tst-10b-5-newman-ci",
+  "lesson": {
+    "course": "testing",
+    "slug": "tst-10b-5-newman-ci"
+  },
+  "exercises": [
+    {
+      "title": "Flags and exit codes: what will the pipeline do?",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 10,
+      "points": 10,
+      "concepts": [
+        "exit code",
+        "--bail",
+        "--suppress-exit-code",
+        "smoke test"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>Six moments from the pipeline of the LabFlow Lite collection (14 requests, 42 assertions).</p><p><i>This set has 6 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Sáu tình huống từ pipeline của collection LabFlow Lite (14 request, 42 assertion).</p><p><i>Bộ này có 6 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "CI looks at one number: the exit code. Ask for each flag whether it changes that number.|||CI nhìn một con số: mã thoát. Với mỗi cờ, hỏi nó có đổi con số đó không.",
+        "A refused connection and a refused request are different things.|||Bị từ chối kết nối và bị từ chối request là hai chuyện khác nhau."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Flags and exit codes: what will the pipeline do?\n\nAnswer in the answer panel (no code needed).\n\n1. The password secret is wrong. Newman shows 42 assertions, 12 failed. What is the exit code, and where do you start reading?Secret mật khẩu bị sai. Newman hiện 42 assertion, 12 đỏ. Mã thoát là bao nhiêu và bạn đọc từ đâu?\n2. Which flag makes the same run stop after the first failing request, so that the log shows only the cause?Cờ nào làm chính lượt chạy đó dừng sau request đỏ đầu tiên, để log chỉ còn nguyên nhân?\n3. Somebody added --suppress-exit-code \"because the job was always red\". What does the pull request show now?Ai đó thêm --suppress-exit-code \"vì job lúc nào cũng đỏ\". Giờ pull request hiện gì?\n4. The API never started in the job. What does the Newman log look like?API không hề lên trong job. Log của Newman trông thế nào?\n5. Why does the step that uploads the report have if: always()?Vì sao bước tải báo cáo lên có if: always()?\n6. The unit tests and the Supertest suite are green in the pull request. What can a Newman run against staging still find?Unit test và bộ Supertest đều xanh ở pull request. Lượt Newman chạy vào staging còn tìm ra được gì?\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Flags and exit codes: what will the pipeline do? — answer key\n\n1. The password secret is wrong. Newman shows 42 assertions, 12 failed. What is the exit code, and where do you start reading?Secret mật khẩu bị sai. Newman hiện 42 assertion, 12 đỏ. Mã thoát là bao nhiêu và bạn đọc từ đâu?\n   Answer: c) Exit code 1; start at the first failure, the login\n   Newman exits with 1 for any number of failures. Three refused logins are the cause, the other nine are requests that had no token.VI: Đỏ bao nhiêu thì Newman cũng thoát với mã 1. Ba lần đăng nhập bị từ chối là nguyên nhân, chín dòng còn lại là các request không có token.\n\n2. Which flag makes the same run stop after the first failing request, so that the log shows only the cause?Cờ nào làm chính lượt chạy đó dừng sau request đỏ đầu tiên, để log chỉ còn nguyên nhân?\n   Answer: b) --bail\n   Measured: with --bail the run ended after 2 requests with 1 failed assertion and exit code 1. -n 1 limits the iterations of a data file, not the requests.VI: Đo thật: có --bail thì lượt chạy kết thúc sau 2 request với 1 assertion đỏ và mã thoát 1. -n 1 giới hạn số iteration của tệp dữ liệu, không phải số request.\n\n3. Somebody added --suppress-exit-code \"because the job was always red\". What does the pull request show now?Ai đó thêm --suppress-exit-code \"vì job lúc nào cũng đỏ\". Giờ pull request hiện gì?\n   Answer: d) A green check, however many assertions fail\n   The flag always returns 0. It is meant for jobs that only collect a report; in a quality gate it switches the gate off.VI: Cờ này luôn trả 0. Nó dành cho job chỉ thu báo cáo; trong cổng chất lượng thì nó tắt luôn cái cổng.\n\n4. The API never started in the job. What does the Newman log look like?API không hề lên trong job. Log của Newman trông thế nào?\n   Answer: d) ECONNREFUSED on every request, and exit code 1\n   No server means no connection, not an HTTP status. The start step should wait for /api/health and fail by itself, otherwise you read 41 red assertions instead of one clear message.VI: Không có máy chủ nghĩa là không nối được, chứ không phải một mã HTTP. Bước khởi động nên chờ /api/health và tự báo lỗi, không thì bạn phải đọc 41 assertion đỏ thay vì một câu rõ ràng.\n\n5. Why does the step that uploads the report have if: always()?Vì sao bước tải báo cáo lên có if: always()?\n   Answer: c) A failing step stops the job, and then the report is needed most\n   By default a step is skipped after a failure. The report of a red run is the one people want to open.VI: Mặc định một bước bị bỏ qua khi bước trước hỏng. Báo cáo của lượt đỏ mới là thứ người ta muốn mở.\n\n6. The unit tests and the Supertest suite are green in the pull request. What can a Newman run against staging still find?Unit test và bộ Supertest đều xanh ở pull request. Lượt Newman chạy vào staging còn tìm ra được gì?\n   Answer: a) A proxy that strips the Authorization header, or a missing environment variable\n   Supertest imports the app and never passes the network, the proxy or the real configuration. Only a run against the deployed URL sees those.VI: Supertest import app và không bao giờ đi qua mạng, proxy hay cấu hình thật. Chỉ lượt chạy vào URL đã triển khai mới thấy những thứ đó.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p><b>Answer key / Đáp án</b></p><ol><li><p><b>c)</b> Exit code 1; start at the first failure, the login</p><p>Newman exits with 1 for any number of failures. Three refused logins are the cause, the other nine are requests that had no token.</p><p><i>VI: Đỏ bao nhiêu thì Newman cũng thoát với mã 1. Ba lần đăng nhập bị từ chối là nguyên nhân, chín dòng còn lại là các request không có token.</i></p></li><li><p><b>b)</b> <code>--bail</code></p><p>Measured: with --bail the run ended after 2 requests with 1 failed assertion and exit code 1. -n 1 limits the iterations of a data file, not the requests.</p><p><i>VI: Đo thật: có --bail thì lượt chạy kết thúc sau 2 request với 1 assertion đỏ và mã thoát 1. -n 1 giới hạn số iteration của tệp dữ liệu, không phải số request.</i></p></li><li><p><b>d)</b> A green check, however many assertions fail</p><p>The flag always returns 0. It is meant for jobs that only collect a report; in a quality gate it switches the gate off.</p><p><i>VI: Cờ này luôn trả 0. Nó dành cho job chỉ thu báo cáo; trong cổng chất lượng thì nó tắt luôn cái cổng.</i></p></li><li><p><b>d)</b> <code>ECONNREFUSED</code> on every request, and exit code 1</p><p>No server means no connection, not an HTTP status. The start step should wait for /api/health and fail by itself, otherwise you read 41 red assertions instead of one clear message.</p><p><i>VI: Không có máy chủ nghĩa là không nối được, chứ không phải một mã HTTP. Bước khởi động nên chờ /api/health và tự báo lỗi, không thì bạn phải đọc 41 assertion đỏ thay vì một câu rõ ràng.</i></p></li><li><p><b>c)</b> A failing step stops the job, and then the report is needed most</p><p>By default a step is skipped after a failure. The report of a red run is the one people want to open.</p><p><i>VI: Mặc định một bước bị bỏ qua khi bước trước hỏng. Báo cáo của lượt đỏ mới là thứ người ta muốn mở.</i></p></li><li><p><b>a)</b> A proxy that strips the <code>Authorization</code> header, or a missing environment variable</p><p>Supertest imports the app and never passes the network, the proxy or the real configuration. Only a run against the deployed URL sees those.</p><p><i>VI: Supertest import app và không bao giờ đi qua mạng, proxy hay cấu hình thật. Chỉ lượt chạy vào URL đã triển khai mới thấy những thứ đó.</i></p></li></ol>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "choice",
+        "cauHoi": [
+          {
+            "ma": "c1",
+            "de": "<p>The password secret is wrong. Newman shows 42 assertions, 12 failed. What is the exit code, and where do you start reading?</p><p style=\"opacity:.75;font-size:.92em\"><i>Secret mật khẩu bị sai. Newman hiện 42 assertion, 12 đỏ. Mã thoát là bao nhiêu và bạn đọc từ đâu?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "Exit code 1; the failures have nothing to do with each other"
+              },
+              {
+                "ma": "b",
+                "noiDung": "Exit code 0; the job is green because the API answered"
+              },
+              {
+                "ma": "c",
+                "noiDung": "Exit code 1; start at the first failure, the login"
+              },
+              {
+                "ma": "d",
+                "noiDung": "Exit code 12; start at the last failure"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>Newman exits with 1 for any number of failures. Three refused logins are the cause, the other nine are requests that had no token.</p><p><i>VI: Đỏ bao nhiêu thì Newman cũng thoát với mã 1. Ba lần đăng nhập bị từ chối là nguyên nhân, chín dòng còn lại là các request không có token.</i></p>"
+          },
+          {
+            "ma": "c2",
+            "de": "<p>Which flag makes the same run stop after the first failing request, so that the log shows only the cause?</p><p style=\"opacity:.75;font-size:.92em\"><i>Cờ nào làm chính lượt chạy đó dừng sau request đỏ đầu tiên, để log chỉ còn nguyên nhân?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "<code>-n 1</code>"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>--bail</code>"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>--suppress-exit-code</code>"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>--delay-request 1500</code>"
+              }
+            ],
+            "dapAn": [
+              "b"
+            ],
+            "giaiThich": "<p>Measured: with --bail the run ended after 2 requests with 1 failed assertion and exit code 1. -n 1 limits the iterations of a data file, not the requests.</p><p><i>VI: Đo thật: có --bail thì lượt chạy kết thúc sau 2 request với 1 assertion đỏ và mã thoát 1. -n 1 giới hạn số iteration của tệp dữ liệu, không phải số request.</i></p>"
+          },
+          {
+            "ma": "c3",
+            "de": "<p>Somebody added <code>--suppress-exit-code</code> \"because the job was always red\". What does the pull request show now?</p><p style=\"opacity:.75;font-size:.92em\"><i>Ai đó thêm <code>--suppress-exit-code</code> \"vì job lúc nào cũng đỏ\". Giờ pull request hiện gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A green check only when fewer than ten assertions fail"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A red check with a shorter log"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A yellow check for a skipped job"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A green check, however many assertions fail"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>The flag always returns 0. It is meant for jobs that only collect a report; in a quality gate it switches the gate off.</p><p><i>VI: Cờ này luôn trả 0. Nó dành cho job chỉ thu báo cáo; trong cổng chất lượng thì nó tắt luôn cái cổng.</i></p>"
+          },
+          {
+            "ma": "c4",
+            "de": "<p>The API never started in the job. What does the Newman log look like?</p><p style=\"opacity:.75;font-size:.92em\"><i>API không hề lên trong job. Log của Newman trông thế nào?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "An empty log, because Newman waits for the server"
+              },
+              {
+                "ma": "b",
+                "noiDung": "<code>401 Unauthorized</code> on every request except the login"
+              },
+              {
+                "ma": "c",
+                "noiDung": "<code>404 Not Found</code> on every request, and exit code 0"
+              },
+              {
+                "ma": "d",
+                "noiDung": "<code>ECONNREFUSED</code> on every request, and exit code 1"
+              }
+            ],
+            "dapAn": [
+              "d"
+            ],
+            "giaiThich": "<p>No server means no connection, not an HTTP status. The start step should wait for /api/health and fail by itself, otherwise you read 41 red assertions instead of one clear message.</p><p><i>VI: Không có máy chủ nghĩa là không nối được, chứ không phải một mã HTTP. Bước khởi động nên chờ /api/health và tự báo lỗi, không thì bạn phải đọc 41 assertion đỏ thay vì một câu rõ ràng.</i></p>"
+          },
+          {
+            "ma": "c5",
+            "de": "<p>Why does the step that uploads the report have <code>if: always()</code>?</p><p style=\"opacity:.75;font-size:.92em\"><i>Vì sao bước tải báo cáo lên có <code>if: always()</code>?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "GitHub refuses to upload files from a green job"
+              },
+              {
+                "ma": "b",
+                "noiDung": "It repeats the upload until it succeeds"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A failing step stops the job, and then the report is needed most"
+              },
+              {
+                "ma": "d",
+                "noiDung": "The report has to be uploaded before the collection is run by Newman"
+              }
+            ],
+            "dapAn": [
+              "c"
+            ],
+            "giaiThich": "<p>By default a step is skipped after a failure. The report of a red run is the one people want to open.</p><p><i>VI: Mặc định một bước bị bỏ qua khi bước trước hỏng. Báo cáo của lượt đỏ mới là thứ người ta muốn mở.</i></p>"
+          },
+          {
+            "ma": "c6",
+            "de": "<p>The unit tests and the Supertest suite are green in the pull request. What can a Newman run against staging still find?</p><p style=\"opacity:.75;font-size:.92em\"><i>Unit test và bộ Supertest đều xanh ở pull request. Lượt Newman chạy vào staging còn tìm ra được gì?</i></p>",
+            "luaChon": [
+              {
+                "ma": "a",
+                "noiDung": "A proxy that strips the <code>Authorization</code> header, or a missing environment variable"
+              },
+              {
+                "ma": "b",
+                "noiDung": "A wrong boundary in a pure function, such as 30 instead of 31 seats"
+              },
+              {
+                "ma": "c",
+                "noiDung": "A unit test that has no assertion and is therefore always green"
+              },
+              {
+                "ma": "d",
+                "noiDung": "A missing semicolon in a source file that the unit tests import"
+              }
+            ],
+            "dapAn": [
+              "a"
+            ],
+            "giaiThich": "<p>Supertest imports the app and never passes the network, the proxy or the real configuration. Only a run against the deployed URL sees those.</p><p><i>VI: Supertest import app và không bao giờ đi qua mạng, proxy hay cấu hình thật. Chỉ lượt chạy vào URL đã triển khai mới thấy những thứ đó.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "choice",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Making a red job green with a flag instead of reading the first failure.|||Dùng một cái cờ làm job đỏ thành xanh thay vì đọc lỗi đầu tiên."
+        },
+        {
+          "loi": "Not pinning the version of Newman: a new release can change the result of a night run.|||Không ghim phiên bản Newman: bản mới có thể làm đổi kết quả của lượt chạy đêm."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Put the CI job in order",
+      "language": "text",
+      "difficulty": "EASY",
+      "estimatedMinutes": 8,
+      "points": 10,
+      "concepts": [
+        "workflow step",
+        "health check",
+        "artifact"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>The steps of the workflow lie on the table like cards. Put them in an order in which every step finds what it needs.</p><p><i>This set has 2 questions. There is nothing to run: answer in the panel on the right and press Submit. Work each one out yourself first (on paper or in the lab), then check — every explanation after Submit says why the tempting wrong answer is wrong.</i></p>\n<h4>Requirements</h4>\n<ul>\n  <li>Answer every question in the answer panel, then press <b>Submit</b>.</li>\n  <li>All answers must be correct to get <b>Accepted</b>; the explanation of every question appears after you submit.</li>\n</ul>",
+      "problemHtmlVi": "<p>Các bước của workflow nằm lộn xộn như những tấm thẻ. Xếp lại sao cho bước nào cũng có sẵn thứ nó cần.</p><p><i>Bộ này có 2 câu. Không có gì để chạy: trả lời trong khung bên phải rồi bấm Nộp. Hãy tự giải trước (ra giấy hoặc chạy trong phòng lab) rồi mới kiểm — giải thích sau khi Nộp nói rõ vì sao phương án \"trông đúng\" lại sai.</i></p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Trả lời mọi câu trong khung trả lời rồi bấm <b>Nộp</b>.</li>\n  <li>Đúng hết mới được <b>Accepted</b>; giải thích từng câu hiện sau khi nộp.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "Question → choose / fill",
+          "output": "Correct / Incorrect + explanation after Submit|||Đúng / Sai + giải thích sau khi Nộp",
+          "explanation": "Each question (or table cell) is one check.|||Mỗi câu (hoặc ô) là một kiểm."
+        }
+      ],
+      "hintsJson": [
+        "Ask for each card: what must already exist before it can run?|||Hỏi từng thẻ: cái gì phải có sẵn thì nó mới chạy được?",
+        "Two cards look alike: starting the API and waiting for it. They are not the same moment.|||Hai thẻ trông giống nhau: khởi động API và chờ nó. Đó không phải cùng một thời điểm."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Put the CI job in order\n\nAnswer in the answer panel (no code needed).\n\n1. The whole job \"API tests (Postman)\".Cả job \"API tests (Postman)\".\n2. A wrong password must give a red step called \"auth\" and nothing else. Order the two-step version.Mật khẩu sai phải cho đúng một bước đỏ tên \"auth\". Xếp phiên bản hai bước.\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answers.md",
+          "language": "text",
+          "code": "# Put the CI job in order — answer key\n\n1. The whole job \"API tests (Postman)\".Cả job \"API tests (Postman)\".\n   Answer: m4) Check out the repository  →  m6) Set up Node 22  →  m2) Install the packages with npm ci --omit=dev  →  m1) Start the API in the background (… &)  →  m5) Wait until /api/health answers  →  m7) Run npx newman@6.2.3 run … with the CI environment and the secret  →  m3) Upload newman.xml and api.log with if: always()\n   The API needs its packages, Newman needs an API that answers, and the upload needs the report that Newman writes. The waiting step matters: a process that was started is not yet a server that listens.VI: API cần các gói đã cài, Newman cần một API đã trả lời, bước tải lên cần báo cáo do Newman ghi. Bước chờ rất quan trọng: tiến trình đã khởi động chưa phải là máy chủ đã nghe cổng.\n\n2. A wrong password must give a red step called \"auth\" and nothing else. Order the two-step version.Mật khẩu sai phải cho đúng một bước đỏ tên \"auth\". Xếp phiên bản hai bước.\n   Answer: m1) Step \"auth\": run --folder \"0 Setup\" --folder \"1 Auth\" --bail  →  m4) Newman sees a refused login and stops  →  m2) Exit code 1 makes the step red  →  m3) The step with the full collection is skipped\n   Because a step runs only when the previous one succeeded, a failing login folder protects you from the cascade of twelve red lines.VI: Một bước chỉ chạy khi bước trước thành công, nên folder đăng nhập đỏ sẽ chặn luôn chuỗi mười hai dòng đỏ phía sau.\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The API needs its packages, Newman needs an API that answers, and the upload needs the report that Newman writes. The waiting step matters: a process that was started is not yet a server that listens.</p><p><i>VI: API cần các gói đã cài, Newman cần một API đã trả lời, bước tải lên cần báo cáo do Newman ghi. Bước chờ rất quan trọng: tiến trình đã khởi động chưa phải là máy chủ đã nghe cổng.</i></p><p>Because a step runs only when the previous one succeeded, a failing login folder protects you from the cascade of twelve red lines.</p><p><i>VI: Một bước chỉ chạy khi bước trước thành công, nên folder đăng nhập đỏ sẽ chặn luôn chuỗi mười hai dòng đỏ phía sau.</i></p>",
+      "solutionExplanationHtmlVi": null,
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "order",
+        "cauHoi": [
+          {
+            "ma": "o1",
+            "de": "<p>The whole job \"API tests (Postman)\".</p><p style=\"opacity:.75;font-size:.92em\"><i>Cả job \"API tests (Postman)\".</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "Start the API in the background (<code>… &amp;</code>)"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "Install the packages with <code>npm ci --omit=dev</code>"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "Upload <code>newman.xml</code> and <code>api.log</code> with <code>if: always()</code>"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "Check out the repository"
+              },
+              {
+                "ma": "m5",
+                "noiDung": "Wait until <code>/api/health</code> answers"
+              },
+              {
+                "ma": "m6",
+                "noiDung": "Set up Node 22"
+              },
+              {
+                "ma": "m7",
+                "noiDung": "Run <code>npx newman@6.2.3 run …</code> with the CI environment and the secret"
+              }
+            ],
+            "dapAn": [
+              "m4",
+              "m6",
+              "m2",
+              "m1",
+              "m5",
+              "m7",
+              "m3"
+            ],
+            "giaiThich": "<p>The API needs its packages, Newman needs an API that answers, and the upload needs the report that Newman writes. The waiting step matters: a process that was started is not yet a server that listens.</p><p><i>VI: API cần các gói đã cài, Newman cần một API đã trả lời, bước tải lên cần báo cáo do Newman ghi. Bước chờ rất quan trọng: tiến trình đã khởi động chưa phải là máy chủ đã nghe cổng.</i></p>"
+          },
+          {
+            "ma": "o2",
+            "de": "<p>A wrong password must give a red step called \"auth\" and nothing else. Order the two-step version.</p><p style=\"opacity:.75;font-size:.92em\"><i>Mật khẩu sai phải cho đúng một bước đỏ tên \"auth\". Xếp phiên bản hai bước.</i></p>",
+            "muc": [
+              {
+                "ma": "m1",
+                "noiDung": "Step \"auth\": run <code>--folder \"0 Setup\" --folder \"1 Auth\" --bail</code>"
+              },
+              {
+                "ma": "m2",
+                "noiDung": "Exit code 1 makes the step red"
+              },
+              {
+                "ma": "m3",
+                "noiDung": "The step with the full collection is skipped"
+              },
+              {
+                "ma": "m4",
+                "noiDung": "Newman sees a refused login and stops"
+              }
+            ],
+            "dapAn": [
+              "m1",
+              "m4",
+              "m2",
+              "m3"
+            ],
+            "giaiThich": "<p>Because a step runs only when the previous one succeeded, a failing login folder protects you from the cascade of twelve red lines.</p><p><i>VI: Một bước chỉ chạy khi bước trước thành công, nên folder đăng nhập đỏ sẽ chặn luôn chuỗi mười hai dòng đỏ phía sau.</i></p>"
+          }
+        ]
+      },
+      "gradeKind": "order",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Running the collection right after the start command: on a slow runner the first request is refused.|||Chạy collection ngay sau lệnh khởi động: runner chậm là request đầu tiên bị từ chối kết nối."
+        },
+        {
+          "loi": "Uploading the report without if: always(): you get it only when nobody needs it.|||Tải báo cáo lên mà thiếu if: always(): chỉ có báo cáo vào lúc không ai cần."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Simulate a Newman run: --bail, --folder, --suppress-exit-code",
+      "language": "javascript",
+      "difficulty": "MEDIUM",
+      "estimatedMinutes": 25,
+      "points": 20,
+      "concepts": [
+        "--bail",
+        "--folder",
+        "exit code"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>To explain the flags to the team you write a small model. <code>newmanRun(requests, flags)</code> receives the requests in order; each has a <code>folder</code>, a <code>name</code> and <code>tests</code>, an array of <code>true</code> (green) and <code>false</code> (red). Return <code>{ requests, assertions, failed, exitCode }</code>.</p>\n<ul><li><code>flags.folder</code>, an array of names: only requests of these folders run, in the order of the collection.</li>\n<li><code>flags.bail</code>: after a request with at least one red test nothing else runs. The tests of that request are all counted.</li>\n<li><code>exitCode</code> is 1 when something failed, otherwise 0; <code>flags.suppressExitCode</code> makes it 0 in any case.</li></ul>\n<h4>Requirements</h4>\n<ul>\n  <li>flags may be an empty object or missing.</li>\n  <li>Do not modify the arguments.</li>\n</ul>",
+      "problemHtmlVi": "<p>Để giải thích các cờ cho cả nhóm, bạn viết một mô hình nhỏ. <code>newmanRun(requests, flags)</code> nhận các request theo thứ tự; mỗi cái có <code>folder</code>, <code>name</code> và <code>tests</code>, một mảng gồm <code>true</code> (xanh) và <code>false</code> (đỏ). Trả <code>{ requests, assertions, failed, exitCode }</code>.</p>\n<ul><li><code>flags.folder</code>, một mảng tên: chỉ các request thuộc những folder này chạy, theo thứ tự trong collection.</li>\n<li><code>flags.bail</code>: sau một request có ít nhất một test đỏ thì không chạy gì nữa. Mọi test của request đó vẫn được đếm.</li>\n<li><code>exitCode</code> là 1 khi có gì đó đỏ, không thì 0; <code>flags.suppressExitCode</code> làm nó bằng 0 trong mọi trường hợp.</li></ul>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>flags có thể là object rỗng hoặc không truyền.</li>\n  <li>Không sửa các đối số.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "newmanRun([{ folder: '0 Setup', name: 'Reset', tests: [true, true] }, { folder: '1 Auth', name: 'Login', tests: [true, true, false] }, { folder: '2 Bookings', name: 'Create', tests: [true, false, false] }], {})",
+          "output": "{\"requests\":3,\"assertions\":8,\"failed\":3,\"exitCode\":1}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "A for…of loop with continue (folder) and break (bail) reads almost like the description.|||Vòng for…of với continue (folder) và break (bail) đọc lên gần y như lời mô tả.",
+        "Count first, then break: the failing request belongs to the report.|||Đếm trước rồi mới break: request đỏ vẫn thuộc về báo cáo."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function newmanRun(requests, flags) {\n  // TODO: the flags are ignored\n  const tests = requests.flatMap((r) => r.tests);\n  const failed = tests.filter((ok) => !ok).length;\n  return { requests: requests.length, assertions: tests.length, failed, exitCode: failed };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function newmanRun(requests, flags = {}) {\n  const result = { requests: 0, assertions: 0, failed: 0, exitCode: 0 };\n  for (const request of requests) {\n    if (flags.folder && !flags.folder.includes(request.folder)) continue;\n    const red = request.tests.filter((ok) => !ok).length;\n    result.requests += 1;\n    result.assertions += request.tests.length;\n    result.failed += red;\n    if (flags.bail && red > 0) break;   // the red request itself is counted\n  }\n  if (result.failed > 0 && !flags.suppressExitCode) result.exitCode = 1;\n  return result;\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>The model separates two things that people mix up: what the report shows and what the pipeline sees. --bail changes the first (less noise, same exit code), --suppress-exit-code changes the second (same report, no gate).</p>",
+      "solutionExplanationHtmlVi": "<p>Mô hình tách hai thứ hay bị lẫn: báo cáo hiện gì và pipeline thấy gì. --bail đổi cái thứ nhất (bớt nhiễu, mã thoát vẫn thế), --suppress-exit-code đổi cái thứ hai (báo cáo vẫn thế, cổng thì mất).</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "Without flags",
+              "vi": "Không cờ nào"
+            },
+            "goi": "newmanRun([{ folder: '0 Setup', name: 'Reset', tests: [true, true] }, { folder: '1 Auth', name: 'Login', tests: [true, true, false] }, { folder: '2 Bookings', name: 'Create', tests: [true, false, false] }], {})",
+            "mongDoi": {
+              "requests": 3,
+              "assertions": 8,
+              "failed": 3,
+              "exitCode": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "--bail: 2 requests, 5 assertions, as measured in the lesson",
+              "vi": "--bail: 2 request, 5 assertion, đúng như đo trong bài"
+            },
+            "goi": "newmanRun([{ folder: '0 Setup', name: 'Reset', tests: [true, true] }, { folder: '1 Auth', name: 'Login', tests: [true, true, false] }, { folder: '2 Bookings', name: 'Create', tests: [true, false, false] }], { bail: true })",
+            "mongDoi": {
+              "requests": 2,
+              "assertions": 5,
+              "failed": 1,
+              "exitCode": 1
+            }
+          },
+          {
+            "moTa": {
+              "en": "--suppress-exit-code",
+              "vi": "--suppress-exit-code"
+            },
+            "goi": "newmanRun([{ folder: '1 Auth', name: 'Login', tests: [false] }, { folder: '2 Bookings', name: 'Create', tests: [true] }], { suppressExitCode: true })",
+            "mongDoi": {
+              "requests": 2,
+              "assertions": 2,
+              "failed": 1,
+              "exitCode": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "A red request outside the chosen folders does not run",
+              "vi": "Request đỏ nằm ngoài folder đã chọn thì không chạy"
+            },
+            "goi": "newmanRun([{ folder: 'A', name: 'x', tests: [false] }, { folder: 'B', name: 'y', tests: [true] }, { folder: 'C', name: 'z', tests: [true, true] }], { folder: ['C', 'B'], bail: true })",
+            "mongDoi": {
+              "requests": 2,
+              "assertions": 3,
+              "failed": 0,
+              "exitCode": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The order of the collection counts, not the order of the flag",
+              "vi": "Tính theo thứ tự trong collection, không theo thứ tự của cờ"
+            },
+            "goi": "newmanRun([{ folder: 'A', name: 'x', tests: [true] }, { folder: 'B', name: 'y', tests: [false] }], { folder: ['B', 'A'], bail: true })",
+            "mongDoi": {
+              "requests": 2,
+              "assertions": 2,
+              "failed": 1,
+              "exitCode": 1
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "The arguments are unchanged after the call",
+              "vi": "Gọi xong các đối số vẫn nguyên"
+            },
+            "goi": "(() => { const requests = [{ folder: 'A', name: 'x', tests: [false] }, { folder: 'B', name: 'y', tests: [true] }]; const before = JSON.stringify(requests); newmanRun(requests, { bail: true, folder: ['B'] }); return JSON.stringify(requests) === before; })()",
+            "mongDoi": true,
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A request without tests, no flags given",
+              "vi": "Request không có test, không truyền cờ"
+            },
+            "goi": "newmanRun([{ folder: 'A', name: 'x', tests: [] }])",
+            "mongDoi": {
+              "requests": 1,
+              "assertions": 0,
+              "failed": 0,
+              "exitCode": 0
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 8",
+              "vi": "Ca ẩn 8"
+            },
+            "goi": "newmanRun([{ folder: 'A', name: 'x', tests: [true] }, { folder: 'A', name: 'y', tests: [false, false, true] }, { folder: 'A', name: 'z', tests: [false] }], { bail: true, suppressExitCode: true })",
+            "mongDoi": {
+              "requests": 2,
+              "assertions": 4,
+              "failed": 2,
+              "exitCode": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Returning the number of failures as the exit code: Newman always uses 1.|||Trả số lỗi làm mã thoát: Newman luôn dùng 1."
+        },
+        {
+          "loi": "Leaving failed at 0 because of --suppress-exit-code: the report still shows the failures, only the exit code lies.|||Để failed bằng 0 vì --suppress-exit-code: báo cáo vẫn hiện lỗi, chỉ mã thoát là nói dối."
+        }
+      ],
+      "glossaryJson": []
+    },
+    {
+      "title": "Twelve red lines, one cause: read the JUnit file",
+      "language": "javascript",
+      "difficulty": "HARD",
+      "estimatedMinutes": 35,
+      "points": 30,
+      "concepts": [
+        "JUnit XML",
+        "cascade failure",
+        "matchAll"
+      ],
+      "prerequisites": [],
+      "tags": [
+        "testing",
+        "postman"
+      ],
+      "problemHtml": "<p>The team channel gets a message after each night run. Instead of \"12 failed\" it should name the first failure. Write <code>firstCause(xml)</code> for the JUnit report of Newman: one <code>testsuite</code> per request, one <code>testcase</code> per assertion.</p>\n<pre>&lt;testsuite name=\"1 Auth / Login as an\" tests=\"2\" failures=\"1\"&gt;\n  &lt;testcase name=\"JSON body\" time=\"0.01\"/&gt;\n  &lt;testcase name=\"200 and a token\" time=\"0.01\"&gt;&lt;failure type=\"AssertionError\"&gt;expected …&lt;/failure&gt;&lt;/testcase&gt;\n&lt;/testsuite&gt;</pre>\n<p>Return <code>{ suite, test, others }</code>: the request and the assertion that failed first in the file, and how many further failures follow. Return <code>null</code> when nothing failed. In names, <code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code> and <code>&amp;quot;</code> must be turned back into characters.</p>\n<h4>Requirements</h4>\n<ul>\n  <li>A testcase is either self-closing (green) or has a failure element inside (red).</li>\n  <li>Regular expressions are enough here; no XML library is available.</li>\n</ul>",
+      "problemHtmlVi": "<p>Kênh chat của nhóm nhận một tin sau mỗi lượt chạy đêm. Thay vì \"12 failed\", tin nên nêu lỗi đầu tiên. Viết <code>firstCause(xml)</code> cho báo cáo JUnit của Newman: mỗi request một <code>testsuite</code>, mỗi assertion một <code>testcase</code>.</p>\n<pre>&lt;testsuite name=\"1 Auth / Login as an\" tests=\"2\" failures=\"1\"&gt;\n  &lt;testcase name=\"JSON body\" time=\"0.01\"/&gt;\n  &lt;testcase name=\"200 and a token\" time=\"0.01\"&gt;&lt;failure type=\"AssertionError\"&gt;expected …&lt;/failure&gt;&lt;/testcase&gt;\n&lt;/testsuite&gt;</pre>\n<p>Trả <code>{ suite, test, others }</code>: request và assertion đỏ đầu tiên trong tệp, cùng số lỗi còn lại phía sau. Không có gì đỏ thì trả <code>null</code>. Trong tên, <code>&amp;amp;</code>, <code>&amp;lt;</code>, <code>&amp;gt;</code> và <code>&amp;quot;</code> phải được đổi lại thành ký tự.</p>\n<h4>Yêu cầu</h4>\n<ul>\n  <li>Một testcase hoặc tự đóng (xanh), hoặc có phần tử failure bên trong (đỏ).</li>\n  <li>Ở đây biểu thức chính quy là đủ; không có thư viện XML.</li>\n</ul>",
+      "inputSpec": null,
+      "outputSpec": null,
+      "constraints": "",
+      "examplesJson": [
+        {
+          "input": "firstCause(\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<testsuites name=\\\"LabFlow Lite API\\\">\\n  <testsuite name=\\\"0 Setup / Reset store\\\" tests=\\\"1\\\" failures=\\\"0\\\">\\n    <testcase name=\\\"204\\\" time=\\\"0.01\\\"/>\\n  </testsuite>\\n  <testsuite name=\\\"1 Auth / Login as an\\\" tests=\\\"2\\\" failures=\\\"1\\\">\\n    <testcase name=\\\"JSON body\\\" time=\\\"0.01\\\"/>\\n    <testcase name=\\\"200 and a token\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">expected 200 but got 401</failure></testcase>\\n  </testsuite>\\n  <testsuite name=\\\"2 Bookings / Create booking\\\" tests=\\\"2\\\" failures=\\\"2\\\">\\n    <testcase name=\\\"201 + Location\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">expected 201 but got 401</failure></testcase>\\n    <testcase name=\\\"body is the booking we sent\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">expected undefined</failure></testcase>\\n  </testsuite>\\n</testsuites>\")",
+          "output": "{\"suite\":\"1 Auth / Login as an\",\"test\":\"200 and a token\",\"others\":2}",
+          "explanation": "The first sample case (more cases run when you press Run; hidden ones only on Submit).|||Ca mẫu đầu tiên (Chạy thử chạy thêm các ca hiện; ca ẩn chỉ chạy khi Nộp)."
+        }
+      ],
+      "hintsJson": [
+        "String.matchAll with two alternatives, a suite or a testcase, walks through the file in order. Remember the last suite you saw.|||String.matchAll với hai nhánh, suite hoặc testcase, đi qua tệp theo thứ tự. Nhớ suite gần nhất đã gặp.",
+        "Replace &amp; last. Otherwise the text &amp;lt; becomes < instead of &lt;.|||Đổi &amp; sau cùng. Nếu không, chuỗi &amp;lt; sẽ thành < thay vì &lt;."
+      ],
+      "starterCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function firstCause(xml) {\n  // TODO: this takes the first testcase of the file, red or not\n  const m = /<testcase name=\"([^\"]*)\"/.exec(xml);\n  return { suite: '', test: m[1], others: 0 };\n}\n"
+        }
+      ],
+      "solutionCodeJson": [
+        {
+          "name": "answer.js",
+          "language": "javascript",
+          "code": "function firstCause(xml) {\n  const text = (s) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&amp;/g, '&');\n  let suite = '';\n  let first = null;\n  let failures = 0;\n  // read the tags in file order: a suite opens, then its testcases\n  for (const m of xml.matchAll(/<testsuite name=\"([^\"]*)\"|<testcase name=\"([^\"]*)\"[^>]*?(\\/?)>\\s*(<failure\\b)?/g)) {\n    if (m[1] !== undefined) { suite = m[1]; continue; }\n    const red = m[3] !== '/' && m[4] !== undefined;\n    if (!red) continue;\n    failures += 1;\n    if (!first) first = { suite: text(suite), test: text(m[2]) };\n  }\n  return first && { ...first, others: failures - 1 };\n}\n"
+        }
+      ],
+      "solutionExplanationHtml": "<p>Requests run in order and the file keeps that order, so the first failure is the best candidate for the cause; everything after it may be a consequence. The message \"Login as an: 200 and a token, 11 more\" tells the team what to repair.</p>",
+      "solutionExplanationHtmlVi": "<p>Request chạy theo thứ tự và tệp giữ đúng thứ tự đó, nên lỗi đầu tiên là ứng viên sáng giá nhất cho nguyên nhân; những gì phía sau có thể chỉ là hậu quả. Tin nhắn \"Login as an: 200 and a token, còn 11 lỗi nữa\" cho nhóm biết phải sửa cái gì.</p>",
+      "diagramMermaid": null,
+      "referenceUrl": null,
+      "testsJson": {
+        "loai": "js",
+        "phienBan": 1,
+        "tepChinh": "answer.js",
+        "tepNap": [
+          "answer.js"
+        ],
+        "kiem": [
+          {
+            "moTa": {
+              "en": "The wrong password of the lesson, shortened",
+              "vi": "Mật khẩu sai trong bài, rút gọn"
+            },
+            "goi": "firstCause(\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<testsuites name=\\\"LabFlow Lite API\\\">\\n  <testsuite name=\\\"0 Setup / Reset store\\\" tests=\\\"1\\\" failures=\\\"0\\\">\\n    <testcase name=\\\"204\\\" time=\\\"0.01\\\"/>\\n  </testsuite>\\n  <testsuite name=\\\"1 Auth / Login as an\\\" tests=\\\"2\\\" failures=\\\"1\\\">\\n    <testcase name=\\\"JSON body\\\" time=\\\"0.01\\\"/>\\n    <testcase name=\\\"200 and a token\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">expected 200 but got 401</failure></testcase>\\n  </testsuite>\\n  <testsuite name=\\\"2 Bookings / Create booking\\\" tests=\\\"2\\\" failures=\\\"2\\\">\\n    <testcase name=\\\"201 + Location\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">expected 201 but got 401</failure></testcase>\\n    <testcase name=\\\"body is the booking we sent\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">expected undefined</failure></testcase>\\n  </testsuite>\\n</testsuites>\")",
+            "mongDoi": {
+              "suite": "1 Auth / Login as an",
+              "test": "200 and a token",
+              "others": 2
+            }
+          },
+          {
+            "moTa": {
+              "en": "A green report",
+              "vi": "Báo cáo xanh"
+            },
+            "goi": "firstCause(\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<testsuites name=\\\"LabFlow Lite API\\\">\\n  <testsuite name=\\\"0 Setup / Reset store\\\" tests=\\\"2\\\" failures=\\\"0\\\">\\n    <testcase name=\\\"204\\\" time=\\\"0.01\\\"/>\\n    <testcase name=\\\"answers in under 500 ms\\\" time=\\\"0.01\\\"/>\\n  </testsuite>\\n</testsuites>\")",
+            "mongDoi": null
+          },
+          {
+            "moTa": {
+              "en": "Escaped characters in the names",
+              "vi": "Tên có ký tự được mã hoá"
+            },
+            "goi": "firstCause(\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<testsuites name=\\\"LabFlow Lite API\\\">\\n  <testsuite name=\\\"3 Admin / R&amp;D list\\\" tests=\\\"1\\\" failures=\\\"1\\\">\\n    <testcase name=\\\"seats &gt; 30 &lt; 201 &quot;ok&quot;\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">boom</failure></testcase>\\n  </testsuite>\\n</testsuites>\")",
+            "mongDoi": {
+              "suite": "3 Admin / R&D list",
+              "test": "seats > 30 < 201 \"ok\"",
+              "others": 0
+            }
+          },
+          {
+            "moTa": {
+              "en": "Hidden case 4",
+              "vi": "Ca ẩn 4"
+            },
+            "goi": "firstCause(\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<testsuites name=\\\"LabFlow Lite API\\\">\\n  <testsuite name=\\\"A\\\" tests=\\\"2\\\" failures=\\\"0\\\">\\n    <testcase name=\\\"a1\\\" time=\\\"0.01\\\"/>\\n    <testcase name=\\\"a2\\\" time=\\\"0.01\\\"/>\\n  </testsuite>\\n  <testsuite name=\\\"B\\\" tests=\\\"3\\\" failures=\\\"1\\\">\\n    <testcase name=\\\"b1\\\" time=\\\"0.01\\\"/>\\n    <testcase name=\\\"b2\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">x</failure></testcase>\\n    <testcase name=\\\"b3\\\" time=\\\"0.01\\\"/>\\n  </testsuite>\\n  <testsuite name=\\\"C\\\" tests=\\\"2\\\" failures=\\\"2\\\">\\n    <testcase name=\\\"c1\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">x</failure></testcase>\\n    <testcase name=\\\"c2\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">x</failure></testcase>\\n  </testsuite>\\n</testsuites>\")",
+            "mongDoi": {
+              "suite": "B",
+              "test": "b2",
+              "others": 2
+            },
+            "an": true
+          },
+          {
+            "moTa": {
+              "en": "A name with a double escape",
+              "vi": "Tên bị mã hoá hai lần"
+            },
+            "goi": "firstCause(\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\"?>\\n<testsuites name=\\\"LabFlow Lite API\\\">\\n  <testsuite name=\\\"Text\\\" tests=\\\"2\\\" failures=\\\"1\\\">\\n    <testcase name=\\\"ok\\\" time=\\\"0.01\\\"/>\\n    <testcase name=\\\"mentions &amp;lt;failure\\\" time=\\\"0.01\\\"><failure type=\\\"AssertionError\\\">the word <![CDATA[testcase name=\\\"fake\\\"]]></failure></testcase>\\n  </testsuite>\\n</testsuites>\")",
+            "mongDoi": {
+              "suite": "Text",
+              "test": "mentions &lt;failure",
+              "others": 0
+            },
+            "an": true
+          }
+        ]
+      },
+      "gradeKind": "js",
+      "kind": "practice",
+      "mistakesJson": [
+        {
+          "loi": "Reporting the last failure because it is at the bottom of the log: that is usually a consequence.|||Báo lỗi cuối vì nó nằm dưới cùng log: đó thường chỉ là hậu quả."
+        },
+        {
+          "loi": "Counting the word \"failure\" in the whole file: the attribute failures=\"0\" contains it as well.|||Đếm chữ \"failure\" trong cả tệp: thuộc tính failures=\"0\" cũng chứa nó."
+        }
+      ],
+      "glossaryJson": []
+    }
+  ]
+}

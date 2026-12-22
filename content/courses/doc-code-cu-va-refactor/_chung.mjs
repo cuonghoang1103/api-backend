@@ -19,6 +19,14 @@ export const ZIP_LAB = 'https://media.cuongthai.com/files/courses/doc-code-cu-va
  *  Gói: (cd lab && zip -qr /tmp/legacy-express-v1.zip legacy-express -x 'legacy-express/node_modules/*') rồi đẩy R2 đúng đường dưới. */
 export const ZIP_EXPRESS = 'https://media.cuongthai.com/files/courses/doc-code-cu-va-refactor/legacy-express-v1.zip';
 
+/** Lời giải Ch3–Ch9 + script dựng nền (23/12/2026): lab/loi-giai/. Gói: (cd lab && zip -qrX /tmp/legacy-loi-giai-v1.zip loi-giai).
+ *  Đổi nội dung thì đẩy R2 bằng tên mới (v2…). */
+export const ZIP_LOI_GIAI = 'https://media.cuongthai.com/files/courses/doc-code-cu-va-refactor/legacy-loi-giai-v1.zip';
+/** Câu dẫn tải lời giải, đặt đầu mỗi khối lời giải mẫu. */
+export const taiLoiGiai = (en) => `<p>${en
+  ? `Download all solutions: <a href="${ZIP_LOI_GIAI}">legacy-loi-giai-v1.zip</a>. Unzip it next to the lab repositories; wherever a lesson says <code>lab/loi-giai/</code>, it means the <code>loi-giai/</code> folder in this file.`
+  : `Tải trọn bộ lời giải: <a href="${ZIP_LOI_GIAI}">legacy-loi-giai-v1.zip</a>. Giải nén cạnh các repo lab; bài viết <code>lab/loi-giai/</code> ở đâu thì đó chính là thư mục <code>loi-giai/</code> trong gói này.`}</p>`;
+
 /** Môi trường chạy thật output từ Chương 3 (máy Linux x86_64 — số đo thời gian khác Mac M1 của chương 0–2). */
 export const MOI_TRUONG_3 = 'Fedora Linux x86_64 · Temurin JDK 8u504 (ảnh maven:3.9-eclipse-temurin-8, Maven 3.9.16) · Temurin JDK 17.0.19 · Tomcat 9.0.124 · MySQL 8.0.46 · Docker Engine 29.6.2 · Node 14.21.3 + Jest 26.6.3 · Testcontainers 2.0.5';
 

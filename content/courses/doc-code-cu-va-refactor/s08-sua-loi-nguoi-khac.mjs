@@ -21,7 +21,7 @@
  * KHÔNG dạy lại: quy ước nhánh/commit (agile-teamwork 3.1), PR dễ review (agile-teamwork 3.2, git 6.1), viết/nhận review (agile-teamwork 4.2/4.3),
  * ADR tổng quát (agile-teamwork 5.2), ước lượng man-day (agile-teamwork 9.6), Q&A list/CR (agile-teamwork 9.5), blame/pickaxe (git 2.3).
  */
-import { java, xml, bash, js, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3 } from './_chung.mjs';
+import { java, xml, bash, js, out, tl, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · Temurin JDK 17.0.19 (Maven trong container) · Tomcat 10.1.62 · Node 22.22.2 / npm 10.9.7 · Git 2.55.0 · Prettier 3.10.1 · google-java-format 1.27.0 · Checkstyle 9.3 (maven-checkstyle-plugin 3.6.0) · editorconfig-checker 4.0.2.</em></p>`;
 
@@ -1429,6 +1429,7 @@ ${O85_JSP_TRUOC}
   : 'Cái bẫy phạm vi thứ hai: URL trong ticket là <code>books.jsp</code> mở <em>khi chưa đăng nhập</em>. Việc JSP mở thẳng được (bản đồ rủi ro bài 2.1) là một vấn đề riêng và lớn hơn — dời chúng vào <code>WEB-INF/</code> sẽ chạm tới lệnh forward của mọi servlet. Ticket mới TV-111; không nằm trong PR này.'}</p>
 
 ${giai(en ? '🔑 Model solution, evidence and PR descriptions (open after you try)' : '🔑 Lời giải mẫu, bằng chứng và mô tả PR (mở sau khi đã thử)', `
+${taiLoiGiai(en)}
 <p>${en ? 'Patches: <code>lab/loi-giai/ch8/java/</code> (one folder per branch, apply with <code>git am</code> on <code>ch7</code>) and <code>lab/loi-giai/ch8/node/tv-98/</code>. Red runs before the fixes:' : 'Patch: <code>lab/loi-giai/ch8/java/</code> (mỗi nhánh một thư mục, áp bằng <code>git am</code> lên <code>ch7</code>) và <code>lab/loi-giai/ch8/node/tv-98/</code>. Các lượt đỏ trước khi sửa:'}</p>
 ${O85_TV96_DO}
 ${O85_TV109_DO}

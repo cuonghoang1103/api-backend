@@ -13,7 +13,7 @@
  * KHÔNG dạy lại: SOLID/GoF (Academy SWD392 ch4), phím refactor IntelliJ (ide-va-do-nghe-dev 2.3), SonarLint cài đặt (ide 2.5),
  * cyclomatic lý thuyết kiểu đề thi (Academy SWT301 3.4), nợ kỹ thuật tầm kiến trúc (software-architecture 11.4) — chỉ dẫn liên kết.
  */
-import { java, xml, bash, js, out, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_EXPRESS } from './_chung.mjs';
+import { java, xml, bash, js, out, giai, ml, lk, bai, thuatNgu, Q, MOI_TRUONG_3, ZIP_EXPRESS, taiLoiGiai } from './_chung.mjs';
 
 const moiTruong = (en) => `<p><em>${en ? 'Outputs run for real on:' : 'Output chạy thật trên:'} ${MOI_TRUONG_3} · PMD 7.7.0 (maven-pmd-plugin 3.26.0) · ESLint 8.57.1 · jscpd 3.5.10.</em></p>`;
 const academy = (mon, slug) => `/academy/courses/${mon}/learn?lessonSlug=${slug}`;
@@ -1143,6 +1143,7 @@ ${giai(en ? 'Show a reference smell table (12 rows)' : 'Xem bảng smell tham kh
 <p>${en
   ? 'Top 3 for the sprint: <strong>S5</strong> (data loss, 1 day: move writes into <code>kho</code> + a concurrency test), <strong>S1+S2</strong> (BookServlet, 3 days, on the Chapter 3 net — this is Lab 5.6), <strong>S3+S4</strong> (one fine rule, 2 days + a decision from the BA on which number is right). S6 and S12 go to the leader as a security note, outside the refactoring sprint.'
   : 'Top 3 cho sprint: <strong>S5</strong> (mất dữ liệu, 1 ngày: chuyển ghi vào <code>kho</code> + một test đồng thời), <strong>S1+S2</strong> (BookServlet, 3 ngày, trên tấm lưới Chương 3 — chính là Lab 5.6), <strong>S3+S4</strong> (một luật phí duy nhất, 2 ngày + quyết định của BA xem con số nào đúng). S6 và S12 gửi riêng leader thành ghi chú bảo mật, ngoài sprint refactor.'}</p>
+${taiLoiGiai(en)}
 <p>${en ? 'Files: <code>lab/loi-giai/ch4/</code> — <code>diem-nong.py</code>, <code>smell-pmd.xml</code>, <code>do-phuc-tap.xml</code>, <code>eslintrc-smell.json</code>.' : 'Tệp: <code>lab/loi-giai/ch4/</code> — <code>diem-nong.py</code>, <code>smell-pmd.xml</code>, <code>do-phuc-tap.xml</code>, <code>eslintrc-smell.json</code>.'}</p>`)}
 
 <h3>${en ? 'Self-review rubric (10 points)' : 'Rubric tự chấm (10 điểm)'}</h3>

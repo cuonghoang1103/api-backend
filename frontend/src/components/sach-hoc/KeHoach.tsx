@@ -161,7 +161,7 @@ export default function KeHoach({ course, done, scores, plan, onOpen, onOpenDay,
               <button type="button" className={s.btnGhost} onClick={() => { setDraft(plan); setEditing(true); }}>Sửa lịch</button>
             </div>
             <p className={s.quizSub} style={{ marginBottom: 12 }}>
-              Nút trên tải một file lịch: mở nó trên Mac hoặc iPad là 15 buổi vào app Lịch, mỗi buổi nhắc trước 10 phút, kể cả khi không mở web.
+              Nút trên tải một file lịch: mở nó trên Mac hoặc iPad là {dates.length} buổi vào app Lịch, mỗi buổi nhắc trước 10 phút, kể cả khi không mở web.
             </p>
             <div className={s.tableWrap} style={{ margin: 0 }}>
               <table className={s.table}>

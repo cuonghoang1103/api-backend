@@ -45,13 +45,15 @@ test('lối ra là nút ĐẦU TIÊN ở mọi khung của ba khoá', () => {
   dau('components/sach-hoc/CoursePage.tsx', '<div className={s.barInner}');
   dau('components/sach-hoc/vo/VoBaiHoc.tsx', '<header className={s.dau}');
   dau('app/language/[code]/ielts/dia/BanDia.tsx', '<div className={s.nutTren}');
+  dau('app/language/[code]/ch/tu/TuChu.tsx', '<div className={s.xa}');
   dau('app/language/[code]/ielts/chung/MenuTren.tsx', '<nav className={s.menu}');
   dau('app/language/[code]/ielts/phong-thi/PhongThi.tsx', '<div className={s.top}');
   dau('components/sach-goc/SachGoc.tsx', '<div className={st.thanhTrong}');
   for (const f of ['app/language/[code]/ielts/kho-de/KhoDe.tsx', 'app/language/[code]/ielts/luyen-them/LuyenThem.tsx', 'components/sach-goc/TaiLieuRieng.tsx', 'components/sach-goc/NgheRieng.tsx', 'components/sach-goc/TaiLieuIeltsTong.tsx']) assert.match(doc(f), /<NutDoiNgonNgu lop=/, f);
 });
 
-test('bàn đĩa: khối có chữ không mang filter (Chromium vẽ sót chữ khi đổi đĩa)', () => {
+test('khối có chữ không mang filter (Chromium vẽ sót chữ khi đổi đĩa, đổi ngăn)', () => {
+  for (const f of ['tu', 'luyen']) assert.doesNotMatch(/\n\.giay \{([^}]*)\}/.exec(doc(`app/language/[code]/ch/tu/${f}.module.css`))![1], /filter/);
   const css = doc('app/language/[code]/ielts/dia/ban.module.css');
   for (const l of ['ghi', 'lich']) assert.doesNotMatch(new RegExp(`\\n\\.${l} \\{([^}]*)\\}`).exec(css)![1], /filter/);
 });

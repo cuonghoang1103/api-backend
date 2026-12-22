@@ -9,7 +9,7 @@
 - **Triệu chứng:** đổi sang đĩa khác, tờ giấy kèm đĩa chỉ còn vài dòng chữ: có dòng kẻ mà không có tên bài, "Listening Part 2 — độc thoại bối…" bị cắt ngang. Người học gặp trên Cốc Cốc; dựng lại được 4/5 lần bằng Chrome thật có GPU, Chromium không màn hình thì không bao giờ thấy.
 - **Nguyên nhân:** không phải chiều cao cố định hay hiệu ứng: bố cục đo ra đủ chữ. `.ghi` mang `filter: drop-shadow` trên khối vừa xoay vừa có chữ thay đổi (`dia/ban.module.css`), Chromium vẽ lại sót từng ô của lớp đó.
 - **Cách sửa:** bóng đổ chuyển sang một lớp giấy riêng (`::before`), khối chữ không còn `filter`. Tờ "Lịch diễn" cũng vậy: bóng nằm ở ảnh. `tienDoBaKhoa.test.ts` giữ luật này.
-- **Ảnh hưởng:** mọi người dùng Chrome, Cốc Cốc, Edge trên máy có GPU, từ khi bàn đĩa than lên web (lượt sáu). Không mất dữ liệu.
+- **Ảnh hưởng:** mọi người dùng Chrome, Cốc Cốc, Edge trên máy có GPU, từ khi bàn đĩa than lên web (lượt sáu). Không mất dữ liệu.  Tờ giấy của "Tủ trăm chữ" (tiếng Trung) dùng cùng cách vẽ, đã sửa trước khi lên web.
 - **Bài học:** không đặt `filter` lên khối có chữ sẽ đổi. Soát giao diện có `filter`, `mix-blend-mode` thì chụp cả bằng Chrome thật (`channel: 'chrome'`, `--use-angle=metal`), chỉ Chromium không màn hình là chưa đủ.
 
 ### 22/12/2026 — Web (ngoại ngữ) — vào khoá theo phong cách mới thì không có lối ra để học tiếng khác (LOIRA2212)

@@ -68,7 +68,7 @@ ${run('c12-goi', 'tshark -r /tmp/g.pcap -Y http.request -O ip,tcp', 1)}
 ${run('c12-goi', 'ip link show eth0', 1)}
 <p><code>ping</code> with "don't fragment" (<code>-M do</code>) proves the limit. 1472 bytes of data + 8 bytes of ICMP header + 20 bytes of IP header = 1500:</p>
 ${run('c12-goi', 'ping -c 1 -M do -s 1472', 2)}
-<p>1472 goes through; 1473 makes a 1501-byte packet, and the kernel refuses to send it: <code>Message too long</code>. Without <code>-M do</code>, IPv4 could cut a big packet into <em>fragments</em> — slow and fragile, so modern TCP avoids it by never sending segments bigger than the path allows.</p>
+<p>1472 goes through; 1473 makes a 1501-byte packet, and the kernel refuses to send it: <code>Message too long</code>. Without <code>-M do</code>, IPv4 could cut a big packet into <em>fragments</em> — slow and fragile, so modern TCP avoids it by never sending segments bigger than the path allows. (These are the Linux flags. On macOS the same test is <code>ping -D -s 1472</code>, on Windows <code>ping -f -l 1472</code>.)</p>
 
 <h3>From MTU to MSS to 1448</h3>
 <p>TCP turns the MTU into a <strong>maximum segment size (MSS)</strong>: 1500 − 20 (IP) − 20 (basic TCP header) = <strong>1460</strong>. Each side announces its MSS in its SYN — the <code>MSS=1460</code> you saw in every capture. But Linux adds 12 bytes of TCP timestamp options to every segment, so a full segment carries <strong>1448</strong> bytes of data.</p>
@@ -189,7 +189,7 @@ ${run('c12-goi', 'tshark -r /tmp/g.pcap -Y http.request -O ip,tcp', 1)}
 ${run('c12-goi', 'ip link show eth0', 1)}
 <p><code>ping</code> kèm cờ "không được phân mảnh" (<code>-M do</code>) chứng minh giới hạn. 1472 byte dữ liệu + 8 byte header ICMP + 20 byte header IP = 1500:</p>
 ${run('c12-goi', 'ping -c 1 -M do -s 1472', 2)}
-<p>1472 đi được; 1473 tạo gói 1501 byte, và nhân từ chối gửi: <code>Message too long</code>. Không có <code>-M do</code>, IPv4 có thể cắt gói lớn thành nhiều <em>mảnh (fragment)</em> — chậm và dễ hỏng, nên TCP hiện đại tránh bằng cách không bao giờ gửi segment lớn hơn mức đường đi cho phép.</p>
+<p>1472 đi được; 1473 tạo gói 1501 byte, và nhân từ chối gửi: <code>Message too long</code>. Không có <code>-M do</code>, IPv4 có thể cắt gói lớn thành nhiều <em>mảnh (fragment)</em> — chậm và dễ hỏng, nên TCP hiện đại tránh bằng cách không bao giờ gửi segment lớn hơn mức đường đi cho phép. (Đây là cờ của Linux. Trên macOS, phép thử tương tự là <code>ping -D -s 1472</code>, trên Windows là <code>ping -f -l 1472</code>.)</p>
 
 <h3>Từ MTU tới MSS tới 1448</h3>
 <p>TCP đổi MTU thành <strong>kích thước segment tối đa (MSS — maximum segment size)</strong>: 1500 − 20 (IP) − 20 (header TCP cơ bản) = <strong>1460</strong>. Mỗi bên công bố MSS của mình trong gói SYN — chính chữ <code>MSS=1460</code> bạn thấy trong mọi bản bắt. Nhưng Linux thêm 12 byte tuỳ chọn timestamp vào mọi segment, nên một segment đầy chở <strong>1448</strong> byte dữ liệu.</p>

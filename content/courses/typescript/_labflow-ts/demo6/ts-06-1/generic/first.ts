@@ -7,4 +7,4 @@ function firstOf<T>(arr: T[]): T | undefined {
 
 const users: User[] = [{ id: 1, createdAt: '2026-11-03', email: 'an@fpt.edu.vn', name: 'An', role: 'STUDENT' }];
 const u = firstOf(users);        // u: User | undefined
-console.log(u?.emial);           // typo is now TS2339
+console.log(u?.emial);           // typo is now TS2551

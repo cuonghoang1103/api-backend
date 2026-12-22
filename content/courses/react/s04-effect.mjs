@@ -310,14 +310,14 @@ ${gallery('rx-04', [
       slug: 'rx-4-1-use-effect',
       type: 'LESSON',
       isFreePreview: true,
-      description: 'Effect đồng bộ component với thứ nằm ngoài React: chạy SAU khi vẽ (đo thật), ba dạng mảng dependency (4/1/2 lần), cleanup chạy trước lần setup kế tiếp và khi gỡ, Strict Mode chạy setup → cleanup → setup trong Chromium thật, và đồng hồ thiếu cleanup tích 12 lần sau khi đã bị gỡ.',
+      description: 'Effect đồng bộ component với thứ nằm ngoài React: chạy SAU khi vẽ (đo thật), ba dạng mảng dependency (4/1/2 lần), cleanup chạy trước lần setup kế tiếp và khi gỡ, Strict Mode chạy setup → cleanup → setup trong Chromium thật, và đồng hồ thiếu cleanup vẫn tích sau khi đã bị gỡ.',
       content: `
 <div class="ml-en">
 <span class="eyebrow">Chapter 4 · Lesson 4.1</span>
 <h2>useEffect, dependencies and cleanup: when it runs, what it cleans, and why Strict Mode runs it twice</h2>
 <p class="lead">Chapter 1 said a component must be pure: given the same props and state it returns the same JSX, and it changes nothing outside itself. Chapter 2 added event handlers, where changes are allowed because a user asked for them. That still leaves a gap. The clinic app wants the browser tab to read "BS. Trần Thu Hà · Phòng khám An Tâm" while that doctor is open, and a header badge that turns from "closed" to "open" at 7:30 without anyone clicking anything. Nobody clicks to make those happen — they must happen <em>because the component is on screen</em>. That is what an effect is for.</p>
 
-<p>This lesson builds the mental model with small components whose every step is logged, run in Vitest and in a real Chromium browser. You will see the exact order in which React renders, runs an effect, cleans it up and runs it again; what the dependency array changes (measured: 4 runs, 1 run, 2 runs for the same four renders); why React 19 in development deliberately runs your effect twice; and what happens to a timer nobody stops — it kept ticking 12 times after its component had been removed.</p>
+<p>This lesson builds the mental model with small components whose every step is logged, run in Vitest and in a real Chromium browser. You will see the exact order in which React renders, runs an effect, cleans it up and runs it again; what the dependency array changes (measured: 4 runs, 1 run, 2 runs for the same four renders); why React 19 in development deliberately runs your effect twice; and what happens to a timer nobody stops — it kept ticking after its component had been removed, 12 ticks in all where three were expected.</p>
 
 <h3>An effect synchronises a component with something outside React</h3>
 ${slide('rx-04', 3, 'An effect synchronises a component with something outside React')}
@@ -571,7 +571,7 @@ sau khi gỡ, thêm 3 giây: thiếu cleanup đã tích 12 lần · có cleanup 
 <li>No array / <code>[]</code> / <code>[bacSiId]</code> ran 4 / 1 / 2 times for the same four renders; list every value the effect reads.</li>
 <li>Cleanup runs before the next setup (with the old values) and on unmount — think "start / stop synchronising".</li>
 <li>Strict Mode ran setup → cleanup → setup in real Chromium; fix the cleanup, never block the second run.</li>
-<li>A clock without cleanup showed 6 seconds after 3 and ticked 12 times after removal; with <code>clearInterval</code> it was exact.</li>
+<li>A clock without cleanup showed 6 seconds after 3 and kept ticking after removal, 12 ticks in all; with <code>clearInterval</code> it was exact.</li>
 </ul>
 
 <h3>Sources</h3>
@@ -590,7 +590,7 @@ sau khi gỡ, thêm 3 giây: thiếu cleanup đã tích 12 lần · có cleanup 
 <h2>useEffect, dependency và cleanup: khi nào chạy, dọn gì, và vì sao Strict Mode chạy hai lần</h2>
 <p class="lead">Chương 1 nói component phải thuần: cùng props và state thì trả về cùng JSX, và không đổi gì bên ngoài nó. Chương 2 thêm handler sự kiện, nơi được phép thay đổi vì người dùng yêu cầu. Vẫn còn một khoảng trống. App phòng khám muốn tab trình duyệt ghi "BS. Trần Thu Hà · Phòng khám An Tâm" khi đang xem bác sĩ đó, và muốn nhãn trên header tự chuyển từ "đóng cửa" sang "mở cửa" lúc 7:30 mà không ai bấm gì. Không có cú bấm nào gây ra những việc này — chúng phải xảy ra <em>vì component đang hiện trên màn hình</em>. Effect (hiệu ứng) sinh ra cho đúng việc đó.</p>
 
-<p>Bài này dựng mô hình trong đầu bằng những component nhỏ ghi nhật ký từng bước, chạy trong Vitest và trong trình duyệt Chromium thật. Bạn sẽ thấy đúng thứ tự React render, chạy effect, dọn effect rồi chạy lại; mảng dependency (phụ thuộc) thay đổi được gì (đo thật: 4 lần, 1 lần, 2 lần cho cùng bốn lượt render); vì sao React 19 lúc phát triển cố ý chạy effect của bạn hai lần; và chuyện gì xảy ra với một bộ hẹn giờ không ai dừng — nó tích thêm tới 12 lần sau khi component của nó đã bị gỡ.</p>
+<p>Bài này dựng mô hình trong đầu bằng những component nhỏ ghi nhật ký từng bước, chạy trong Vitest và trong trình duyệt Chromium thật. Bạn sẽ thấy đúng thứ tự React render, chạy effect, dọn effect rồi chạy lại; mảng dependency (phụ thuộc) thay đổi được gì (đo thật: 4 lần, 1 lần, 2 lần cho cùng bốn lượt render); vì sao React 19 lúc phát triển cố ý chạy effect của bạn hai lần; và chuyện gì xảy ra với một bộ hẹn giờ không ai dừng — nó vẫn tích sau khi component của nó đã bị gỡ, tổng cộng 12 lần trong khi đáng lẽ chỉ ba.</p>
 
 <h3>Effect đồng bộ component với thứ nằm ngoài React</h3>
 ${slide('rx-04', 3, 'Effect đồng bộ component với thứ nằm ngoài React')}
@@ -844,7 +844,7 @@ sau khi gỡ, thêm 3 giây: thiếu cleanup đã tích 12 lần · có cleanup 
 <li>Không mảng / <code>[]</code> / <code>[bacSiId]</code> chạy 4 / 1 / 2 lần cho cùng bốn lượt render; liệt kê mọi giá trị effect đọc.</li>
 <li>Cleanup chạy trước lần setup kế tiếp (với giá trị cũ) và khi unmount — nghĩ theo "bắt đầu / ngừng đồng bộ".</li>
 <li>Strict Mode chạy setup → cleanup → setup trong Chromium thật; hãy sửa cleanup, đừng bao giờ chặn lần chạy thứ hai.</li>
-<li>Đồng hồ thiếu cleanup báo 6 giây sau 3 giây và tích 12 lần sau khi bị gỡ; có <code>clearInterval</code> thì chính xác.</li>
+<li>Đồng hồ thiếu cleanup báo 6 giây sau 3 giây và vẫn tích sau khi bị gỡ, tổng cộng 12 lần; có <code>clearInterval</code> thì chính xác.</li>
 </ul>
 
 <h3>Nguồn</h3>

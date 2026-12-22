@@ -5005,7 +5005,7 @@ Whitelabel Error Page
 This application has no explicit mapping for /error, so you are seeing this as a fallback.
 …
 There was an unexpected error (type=Method Not Allowed, status=405).</code></pre>
-<p>Compare with 6.A, which called <code>resp.sendError(404, "No device with this id")</code> and showed Tomcat's error page. Here the controller throws; <code>BasicErrorController</code> looks for <code>templates/error/404.html</code> (then <code>error/4xx.html</code>, then <code>error.html</code>) and passes it <code>status</code>, <code>error</code> and <code>path</code>. The exception message is <em>not</em> passed by default (<code>server.error.include-message</code> is <code>never</code>), which is safer — internal details stay on the server.</p>
+<p>Compare with 6.A, which called <code>resp.sendError(404, "No device with this id")</code> and showed Tomcat's error page. Here the controller throws; <code>BasicErrorController</code> looks for <code>templates/error/404.html</code> (then <code>error/4xx.html</code>, then <code>error.html</code>) and passes it <code>status</code>, <code>error</code> and <code>path</code>. The exception message is <em>not</em> passed by default (<code>spring.web.error.include-message</code> is <code>never</code>; Boot 3 called it <code>server.error.include-message</code>), which is safer — internal details stay on the server.</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/resources/templates/error/404.html</code></p>
 <pre class="web-src"><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;!--/* Spring Boot picks templates/error/&lt;status&gt;.html by itself — the &lt;error-page&gt; of web.xml */--&gt;
@@ -5052,7 +5052,7 @@ Whitelabel Error Page
 This application has no explicit mapping for /error, so you are seeing this as a fallback.
 …
 There was an unexpected error (type=Method Not Allowed, status=405).</code></pre>
-<p>So với 6.A, nơi gọi <code>resp.sendError(404, "No device with this id")</code> và hiện trang lỗi của Tomcat. Ở đây controller ném ngoại lệ; <code>BasicErrorController</code> tìm <code>templates/error/404.html</code> (rồi <code>error/4xx.html</code>, rồi <code>error.html</code>) và đưa cho nó <code>status</code>, <code>error</code> và <code>path</code>. Thông báo của ngoại lệ mặc định <em>không</em> được đưa ra (<code>server.error.include-message</code> là <code>never</code>), an toàn hơn — chi tiết bên trong ở lại máy chủ.</p>
+<p>So với 6.A, nơi gọi <code>resp.sendError(404, "No device with this id")</code> và hiện trang lỗi của Tomcat. Ở đây controller ném ngoại lệ; <code>BasicErrorController</code> tìm <code>templates/error/404.html</code> (rồi <code>error/4xx.html</code>, rồi <code>error.html</code>) và đưa cho nó <code>status</code>, <code>error</code> và <code>path</code>. Thông báo của ngoại lệ mặc định <em>không</em> được đưa ra (<code>spring.web.error.include-message</code> là <code>never</code>; ở Boot 3 tên là <code>server.error.include-message</code>), an toàn hơn — chi tiết bên trong ở lại máy chủ.</p>
 <p class="ghi-chu">📄 <code>thiet-bi-boot/src/main/resources/templates/error/404.html</code></p>
 <pre class="web-src"><code class="language-html">&lt;!DOCTYPE html&gt;
 &lt;!--/* Spring Boot tự chọn templates/error/&lt;mã&gt;.html — chính là &lt;error-page&gt; của web.xml */--&gt;
@@ -6862,7 +6862,7 @@ Transfer-Encoding: chunked
 }</code></pre>
 <p class="ghi-chu">🖨 App console (System.out + logs) meanwhile:</p>
 <div class="out log">logged for developers: bug in our code</div>
-<p>The local handler wins ("handled by BookingController") — handlers in the controller are consulted before advices. <code>LabFullException</code> has no handler, so <code>@ResponseStatus</code> applies: 409 via the <code>/error</code> page, rendered as Boot's default JSON — and "Lab is full" is <em>not</em> shown, because Boot hides error messages by default (<code>server.error.include-message: never</code>). The crash becomes a 500 with a neutral detail, while the real message goes only to the log.</p>
+<p>The local handler wins ("handled by BookingController") — handlers in the controller are consulted before advices. <code>LabFullException</code> has no handler, so <code>@ResponseStatus</code> applies: 409 via the <code>/error</code> page, rendered as Boot's default JSON — and "Lab is full" is <em>not</em> shown, because Boot hides error messages by default (<code>spring.web.error.include-message: never</code>; in Boot 3, <code>server.error.include-message</code>). The crash becomes a 500 with a neutral detail, while the real message goes only to the log.</p>
 <p class="meo">🧠 Rule for projects: one global advice, few or no local handlers — otherwise the same error answers differently on different URLs.</p>`,
     `<h3>🧪 Bài tập 5 — Ai xử lý ngoại lệ?</h3>
 <p class="nhan">Đề</p>
@@ -6932,7 +6932,7 @@ Transfer-Encoding: chunked
 }</code></pre>
 <p class="ghi-chu">🖨 Console của app (System.out + log) trong lúc xử lý:</p>
 <div class="out log">logged for developers: bug in our code</div>
-<p>Handler cục bộ thắng ("handled by BookingController") — handler trong controller được xét trước advice. <code>LabFullException</code> không có handler nên <code>@ResponseStatus</code> có hiệu lực: 409 qua trang <code>/error</code>, ra dạng JSON mặc định của Boot — và "Lab is full" <em>không</em> hiện, vì Boot mặc định giấu thông báo lỗi (<code>server.error.include-message: never</code>). Cú crash thành 500 với câu chữ trung tính, còn thông báo thật chỉ vào log.</p>
+<p>Handler cục bộ thắng ("handled by BookingController") — handler trong controller được xét trước advice. <code>LabFullException</code> không có handler nên <code>@ResponseStatus</code> có hiệu lực: 409 qua trang <code>/error</code>, ra dạng JSON mặc định của Boot — và "Lab is full" <em>không</em> hiện, vì Boot mặc định giấu thông báo lỗi (<code>spring.web.error.include-message: never</code>; ở Boot 3 là <code>server.error.include-message</code>). Cú crash thành 500 với câu chữ trung tính, còn thông báo thật chỉ vào log.</p>
 <p class="meo">🧠 Luật cho đồ án: một advice toàn cục, rất ít hoặc không có handler cục bộ — không thì cùng một lỗi trả lời khác nhau ở các URL khác nhau.</p>`),
     bi(`<h3>🧪 Exercise 6 — Path variables with a type and a pattern</h3>
 <p class="nhan">Task</p>

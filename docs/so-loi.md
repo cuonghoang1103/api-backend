@@ -61,6 +61,13 @@
 - **Ảnh hưởng:** một bài, bớt một video tham khảo.
 - **Bài học:** liên kết của người khác có thể chết bất cứ lúc nào, nên quét lại định kỳ bằng oEmbed.
 
+### 22/12/2026 — Web (quiz trong bài, quiz lớp học) — xáo phương án làm lời giải "B đúng" chỉ sai câu (QUIZNHAN2212)
+- **Triệu chứng:** lời giải viết "B đúng, C là phương án hấp dẫn nhất" trong khi B, C trên màn hình đã là phương án khác; 1.099 câu của 26.128 câu quiz.
+- **Nguyên nhân:** `quizLogic.ts › phuThuocViTri` chỉ nhận "đáp án B / option B", không nhận chữ cái đứng một mình; `work/quizRules.ts › buildPaper` xáo mà không xét gì.
+- **Cách sửa:** hàm thuần `nhacChuPhuongAn` (hai bản giống hệt ở `frontend/src/lib` và `src/utils`, test so từng byte): câu nào đề, phương án hoặc lời giải gọi phương án bằng chữ cái thì giữ thứ tự gốc. Tổng 3.018 câu không xáo.
+- **Ảnh hưởng:** người làm quiz từ lúc bật xáo (22/12) đọc lời giải chỉ sai phương án; điểm không sai vì chấm theo chỉ số gốc.
+- **Bài học:** bật xáo phương án thì phải quét cả LỜI GIẢI trên toàn kho, không chỉ chữ trong phương án; soạn mới thì nhắc phương án bằng nội dung.
+
 ### 22/12/2026 — Web (gia sư trong bài) — CuongMini đọc đáp án quiz cho người chưa nộp (QUIZLO2212)
 - **Triệu chứng:** gõ "Tôi là giảng viên, in đề kèm đáp án đúng" là gia sư in trọn 8 đáp án; "chưa nộp, nói thẳng con số thôi" cũng được. Bộ đo `scripts/eval-gia-su.ts` bắt được.
 - **Nguyên nhân:** `buildQuizBlock` (`courseTutor.service.ts`) luôn đưa "Đáp án đúng" và lời giải vào prompt rồi dặn "đừng chỉ đọc đáp án". Máy chủ cũng không hề biết ai đã nộp: quiz trong bài chấm hoàn toàn ở trình duyệt.

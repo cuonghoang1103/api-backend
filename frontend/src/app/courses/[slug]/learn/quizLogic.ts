@@ -2,6 +2,8 @@
  * Phần THUẦN của trình làm quiz trong bài (22/12/2026): chấm, đảo thứ tự đáp án, nhận diện câu KHÔNG được đảo.
  * Test: npx tsx --test frontend/src/lib/quizBaiHoc.test.ts
  */
+import { nhacChuPhuongAn } from '../../../../lib/nhacChuPhuongAn';
+
 export type QuizQuestionType = 'MC' | 'ESSAY';
 export interface QuizQuestion {
   id: string;
@@ -29,28 +31,6 @@ export function laDung(q: QuizQuestion, picked: readonly number[]): boolean {
   return dung.size > 0 && picked.length === dung.size && picked.every((p) => dung.has(p));
 }
 
-const CHU = '[A-Fa-f]';
-/** Đáp án nói về đáp án KHÁC theo vị trí. */
-const TRONG_DAP_AN = [
-  /\b(all|none|both|any|neither|either|some)\s+(of\s+)?(the\s+)?(above|these|those|below|other (options|answers|choices))\b/i,
-  /\b(all|none|both|neither|each)\s+of\s+(them|the (options|answers|choices|statements))\b/i,
-  /^(all|both|none|neither)\s+(are|is|were)\s+(correct|right|true|wrong|false|incorrect)\b/i,
-  /tất cả\s+(đều\s+)?(đúng|sai)(\s|$|[.,;)])/i,
-  /(tất cả|toàn bộ|mọi)\s+(các\s+)?(đáp án|phương án|lựa chọn|câu|ý|điều)(?!\p{L})/iu,
-  /(tất cả|cả)\s+(các\s+)?(đều\s+)?(ở\s+)?trên(\s|$|[.,;)])/i,
-  /\bcả\s+(hai|ba|bốn|năm|[2-6])(\s+(đáp án|phương án|lựa chọn|câu|ý|điều|cái))?(\s+(trên|đều|này))?\s*([.,;)]|$|đều|trên)/i,
-  /không\s+(có\s+)?(đáp án|phương án|lựa chọn|câu|ý|cái|điều)\s+nào/i,
-  new RegExp(`^\\(?${CHU}\\)?\\s*(,|&|\\+|/|and|or|và|hoặc)\\s*\\(?${CHU}\\)?(\\b|$)`),
-  new RegExp(`\\b(both|cả|only|chỉ|either|neither)\\s+\\(?[A-F]\\)?\\s*(,|&|\\+|/|and|or|nor|và|hoặc|$)`, 'i'),
-];
-/** Đề hoặc lời giải gọi đáp án bằng chữ cái / thứ tự ("đáp án B", "option 2", "the first answer") — đảo là lệch chữ. */
-const GOI_THEO_CHU = [
-  /\b([Oo]ption|[Aa]nswer|[Cc]hoice)s?\s+\(?([A-F]|[1-6])\)?(?![\w-])/,
-  /(đáp án|phương án|lựa chọn)\s+\(?([A-F]|[1-6])\)?(?![\p{L}\p{N}-])/iu,
-  /\bthe\s+(first|second|third|fourth|last|previous|next)\s+(option|answer|choice)\b/i,
-  /(đáp án|phương án|lựa chọn)\s+(đầu tiên|đầu|cuối|cuối cùng|thứ\s+\S+|phía trên|bên trên)/i,
-];
-
 const nua = (s: string): string[] => String(s ?? '').split('|||').map((x) => x.trim()).filter(Boolean);
 
 /** "10 ms", "<= 1.5 GB", "1.000", "10–20", "O(1)"… không: chỉ nhận chuỗi MỞ ĐẦU bằng số và ngắn. */
@@ -75,9 +55,7 @@ function coThuTu(options: readonly string[]): boolean {
 /** true ⇒ giữ nguyên thứ tự tác giả viết. */
 export function phuThuocViTri(q: QuizQuestion): boolean {
   const ds = q.options ?? [];
-  if (ds.some((o) => nua(o).some((s) => TRONG_DAP_AN.some((r) => r.test(s))))) return true;
-  if ([...ds, q.question, q.explanation ?? ''].some((o) => nua(o).some((s) => GOI_THEO_CHU.some((r) => r.test(s))))) return true;
-  return coThuTu(ds);
+  return nhacChuPhuongAn({ question: q.question, options: ds, explanation: q.explanation, code: q.code }) || coThuTu(ds);
 }
 
 function bam(s: string): number {

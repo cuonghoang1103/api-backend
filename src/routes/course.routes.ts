@@ -3,7 +3,6 @@ import rateLimit from 'express-rate-limit';
 import multer from 'multer';
 import type { Prisma } from '@prisma/client';
 import path from 'path';
-import { randomBytes } from 'crypto';
 import { moTaBaiEn, themMoTaEn } from '../services/course/moTaEn.js';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, optionalAuthConHan, requireAdmin } from '../middleware/auth.js';

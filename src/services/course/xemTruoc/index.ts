@@ -8,7 +8,9 @@ import { createHash } from 'node:crypto';
 import { Prisma, type LessonPreview } from '@prisma/client';
 import { prisma } from '../../../config/database.js';
 import { AppError } from '../../../middleware/errorHandler.js';
+import { taoGopLuot } from '../../../utils/hangDoi.js';
 import { logger } from '../../../utils/logger.js';
+import { taoLruByte } from '../../../utils/lruByte.js';
 import { pickLang } from '../../../utils/songNgu.js';
 import { laRiengAdmin, quyenXemBai } from '../quyenNoiDung.js';
 import { loai, toHtml, toMau, LOP, type Mau } from '../toMau/toMauLenh.js';
@@ -129,12 +131,19 @@ async function chonCauHoiKhoa(courseId: number, bai: { id: number; chuong: strin
   }
 }
 
-/** Sau khi admin lưu một bài: rút lại khoá chứa nó (chỉ bài đổi mới tốn công). Lỗi không được làm hỏng việc lưu. */
+/** Lưu mười bài liền nhau là một lượt rút, không phải mười lượt chạy chồng lên nhau trên cùng một khoá. */
+const gopKhoa = taoGopLuot(async (courseId: number) => {
+  try {
+    const c = await prisma.course.findUnique({ where: { id: courseId }, select: { slug: true } });
+    if (c) await dongBoKhoa(courseId, c.slug);
+  } catch (e) { logger.warn('[xemTruoc] đồng bộ sau khi lưu bài hỏng', { courseId, loi: (e as Error).message }); }
+}, 3000, 20_000);
+/** Sau khi admin lưu một bài: hẹn rút lại khoá chứa nó (chỉ bài đổi mới tốn công). Lỗi không được làm hỏng việc lưu. */
 export async function dongBoTheoBai(sectionId: number): Promise<void> {
   try {
-    const s = await prisma.courseSection.findUnique({ where: { id: sectionId }, select: { course: { select: { id: true, slug: true } } } });
-    if (s) await dongBoKhoa(s.course.id, s.course.slug);
-  } catch (e) { logger.warn('[xemTruoc] đồng bộ sau khi lưu bài hỏng', { sectionId, loi: (e as Error).message }); }
+    const s = await prisma.courseSection.findUnique({ where: { id: sectionId }, select: { courseId: true } });
+    if (s) gopKhoa(s.courseId);
+  } catch (e) { logger.warn('[xemTruoc] không hẹn được lượt đồng bộ', { sectionId, loi: (e as Error).message }); }
 }
 
 /** Nạp phần soạn tay của một khoá. Cột nào có trong tệp thì ghi nhãn `soan`, bộ rút không đụng nữa. */
@@ -350,6 +359,14 @@ export async function dungNoiDung(h: HangXemTruoc, xem: boolean) {
   };
 }
 
+type NoiDungRa = Awaited<ReturnType<typeof dungNoiDung>>;
+/**
+ * Dựng phần nội dung phải tô màu (Shiki) nên nhớ lại: trang này công khai, ai cũng mở được. Khoá có `capNhat` của dòng dữ liệu ⇒
+ * bài đổi thì tự thành khoá mới, kể cả khi script ở tiến trình khác ghi. Quyền xem vẫn hỏi lại ở mỗi lượt, `xem` chỉ chọn bản nào.
+ */
+const demNoiDung = taoLruByte<NoiDungRa>({ tranByte: 16 * 1024 * 1024, tranMuc: 500, coCua: (v) => JSON.stringify(v).length * 2 });
+export const _demNoiDung = demNoiDung;
+
 /**
  * Trang giáo trình / xem trước của một bài. Người chưa có quyền xem bài nhận phần giới thiệu (câu mở, học được gì, khái niệm,
  * nguồn, ba câu hỏi, một mẫu mổ xẻ) và `khoaPhan` kê phần nào đang khoá.
@@ -397,6 +414,6 @@ export async function docGiaoTrinh(khoaSlug: string, bai: string, userId: number
   const moTa = ngon === 'en' && laTiengViet(moTa0) ? '' : moTa0;
   if (!h) return { ...goc, coNoiDung: false, ngonNgu: ngon, moTa };
 
-  return { ...goc, coNoiDung: true, moTa, ...(await dungNoiDung(h, xem)) };
+  return { ...goc, coNoiDung: true, moTa, ...(await demNoiDung.layHoacTao(`${h.lessonId}:${h.ngonNgu}:${h.capNhat.getTime()}:${xem ? 1 : 0}`, () => dungNoiDung(h, xem))) };
 }
 export type GiaoTrinhRa = Awaited<ReturnType<typeof docGiaoTrinh>>;

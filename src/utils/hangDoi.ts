@@ -18,3 +18,25 @@ export function taoLuotNgay(max: number) {
     tra(uid: number): void { sang(); const n = dem.get(uid) ?? 0; if (n > 0) dem.set(uid, n - 1); },
   };
 }
+
+/**
+ * Gộp nhiều lần gọi sát nhau thành một, theo từng khoá: chờ yên `choMs` rồi mới chạy (liên tục có lượt mới thì muộn nhất
+ * `toiDaMs`), không bao giờ có hai lượt cùng khoá chạy chồng, và lượt tới trong lúc đang chạy thì chạy thêm đúng một lần sau đó.
+ */
+export function taoGopLuot<K>(viec: (k: K) => Promise<unknown>, choMs: number, toiDaMs: number) {
+  const so = new Map<K, { hen?: NodeJS.Timeout; tu: number; dang: boolean; lai: boolean }>();
+  const datHen = (k: K, m: { hen?: NodeJS.Timeout; tu: number; dang: boolean; lai: boolean }) => {
+    clearTimeout(m.hen);
+    m.hen = setTimeout(async () => {
+      m.dang = true; m.lai = false;
+      try { await viec(k); } catch { /* `viec` tự ghi lỗi của nó */ }
+      m.dang = false;
+      if (m.lai) { m.tu = Date.now(); datHen(k, m); } else so.delete(k);
+    }, Math.max(0, Math.min(choMs, m.tu + toiDaMs - Date.now())));
+    m.hen.unref();
+  };
+  return (k: K): void => {
+    let m = so.get(k); if (!m) so.set(k, (m = { tu: Date.now(), dang: false, lai: false }));
+    if (m.dang) m.lai = true; else datHen(k, m);
+  };
+}

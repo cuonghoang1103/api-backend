@@ -12,7 +12,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
 import { errorHandler } from '../middleware/errorHandler.js';
-import { dongBoKhoa, napRoadmapCu, napTepHinh, napTepSoan } from '../services/course/xemTruoc/index.js';
+import { _demNoiDung, dongBoKhoa, napRoadmapCu, napTepHinh, napTepSoan } from '../services/course/xemTruoc/index.js';
 
 const RUN = process.env.WORK_DB_TEST === '1';
 const tag = `xtr-${randomBytes(3).toString('hex')}`;
@@ -102,6 +102,16 @@ describe('Xem trước và giáo trình', { skip: !RUN }, () => {
     const nguoi = await goi(`/${khoa.slug}/bai/${bai.ba!.slug}/giao-trinh`, token);
     assert.equal(nguoi.d.xem, true); assert.equal(nguoi.d.lenh.khoi.find((k: any) => k.kieu === 'lenh').chep, 'ls -l ba');
     assert.equal(nguoi.d.so, '1.3'); assert.equal(nguoi.d.tenPhu, 'phụ');
+  });
+
+  it('giáo trình: mở lại lấy từ bộ đệm, bản khách và bản có quyền không lẫn nhau, bài đổi thì ra bản mới ngay', async () => {
+    const p = `/${khoa.slug}/bai/${bai.ba!.slug}/giao-trinh`; const khach = (await goi(p)).d; const nguoi = (await goi(p, token)).d; const n = _demNoiDung.muc;
+    assert.deepEqual((await goi(p)).d, khach); assert.deepEqual((await goi(p, token)).d, nguoi); assert.equal(_demNoiDung.muc, n, 'không dựng thêm bản nào');
+    assert.equal(khach.lenh, undefined); assert.ok(nguoi.lenh);
+    const cu = await prisma.lessonPreview.findUniqueOrThrow({ where: { lessonId_ngonNgu: { lessonId: bai.ba!.id, ngonNgu: 'vi' } } });
+    await prisma.lessonPreview.update({ where: { lessonId_ngonNgu: { lessonId: bai.ba!.id, ngonNgu: 'vi' } }, data: { cauHoi: 'Câu vừa đổi' } });
+    assert.equal((await goi(p)).d.moDau, 'Câu vừa đổi');
+    await prisma.lessonPreview.update({ where: { lessonId_ngonNgu: { lessonId: bai.ba!.id, ngonNgu: 'vi' } }, data: { cauHoi: cu.cauHoi } });
   });
 
   it('phần soạn: nháp không hiện, đã soát thì hiện và bộ rút không ghi đè', async () => {

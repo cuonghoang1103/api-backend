@@ -13,6 +13,7 @@ import {
   ghiLuaChon, guiDiem, taiXepHang, tachFuri, xuCuaVan,
   type BoDe, type CachHien, type CheDo, type DongXepHang, type KetQuaVan, type KqGuiDiem, type LuaChon, type MucCoKhoa, type MucTroChoi, type NnGame,
 } from './khung';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './trochoi.module.css';
 
 // ─── Ngôn ngữ đang chơi + âm thanh ───────────────────────────────────────────────────────────────────────────────
@@ -77,24 +78,27 @@ export function ChuNhat({ jp, kana = true, className }: { jp: string; kana?: boo
 export function KhungTrang({ code, tieuDe, children, rong }: { code: string; tieuDe: string; children: ReactNode; rong?: boolean }) {
   const ten = code === 'ja' || code === 'zh' || code === 'en' ? TEN_NN[code] : code.toUpperCase();
   return (
-    <div className={s.root}>
-      <div className={`${s.wrap} ${rong ? s.wrapRong : ''}`}>
-        <div className={s.duongDan}>
-          <Link href={`/language/${code}?hub=1`} className={s.back}>← Học {ten}</Link>
-          <span className={s.duongDanSep}>/</span>
-          <Link href={`/language/${code}/tro-choi`} className={s.back}>Trò chơi</Link>
-          <span className={s.duongDanSep}>/</span>
-          <span className={s.duongDanDay}>{tieuDe}</span>
+    <AoTieng code={code} tran>
+      <div className={s.root}>
+        <div className={`${s.wrap} ${rong ? s.wrapRong : ''}`}>
+          <div className={s.duongDan}>
+            <Link href={`/language/${code}?hub=1`} className={s.back}>{ten}</Link>
+            <span className={s.duongDanSep}>/</span>
+            <Link href={`/language/${code}/tro-choi`} className={s.back}>Trò chơi</Link>
+            <span className={s.duongDanSep}>/</span>
+            <span className={s.duongDanDay}>{tieuDe}</span>
+          </div>
+          {children}
         </div>
-        {children}
       </div>
-    </div>
+    </AoTieng>
   );
 }
 
 /** Mã ngôn ngữ chưa có trò chơi (không phải ja / zh / en). */
 export function ChuaCoNgonNgu({ code }: { code: string }) {
   return (
+    <AoTieng code={code} tran>
     <div className={s.root}>
       <div className={s.wrap}>
         <div className={s.the} style={{ textAlign: 'center', padding: 40, marginTop: 40 }}>
@@ -109,6 +113,7 @@ export function ChuaCoNgonNgu({ code }: { code: string }) {
         </div>
       </div>
     </div>
+    </AoTieng>
   );
 }
 

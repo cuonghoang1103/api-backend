@@ -1,0 +1,17 @@
+/* Sổ tay là một quyển sổ lò xo: trang trái là thư mục, trang phải là các mục đã lưu trên giấy kẻ. Màu lấy từ áo của tiếng đang mở. */
+.tieng { display: flex; gap: 8px; margin: 0 -6px 18px; padding: 3px 6px; overflow-x: auto; scrollbar-width: none; }
+.tieng::-webkit-scrollbar { display: none; }
+.tieng > button { flex: none; }
+.quyen { display: grid; grid-template-columns: minmax(230px, 280px) 36px minmax(0, 1fr); border-radius: 8px; background: var(--lh-surface); box-shadow: 0 0 0 1px var(--lh-line), 3px 4px 0 var(--lh-surface-2), 4px 5px 0 var(--lh-line), 0 14px 26px -16px rgba(30, 12, 2, 0.6); }
+.trai { min-width: 0; padding: 18px 10px 22px 16px; }
+.gay { background: radial-gradient(circle at 50% 50%, var(--lh-ink-3) 0 4px, transparent 5px) 0 0/36px 30px space, linear-gradient(90deg, transparent, rgba(30, 12, 2, 0.12) 45%, rgba(30, 12, 2, 0.12) 55%, transparent); }
+.phai { min-width: 0; min-height: 420px; padding: 18px 18px 26px 8px; }
+.muc { display: grid; margin: 6px 0 0; padding: 0; list-style: none; }
+.muc li > button { display: block; width: 100%; min-height: 60px; padding: 9px 8px; border-bottom: 1px solid var(--lh-line); border-radius: 0; text-align: left; }
+.muc li > button:hover { background: var(--lh-surface-2); }
+@media (max-width: 767px) {
+  .quyen { grid-template-columns: minmax(0, 1fr); }
+  .trai { padding: 14px 14px 10px; }
+  .gay { height: 26px; background: radial-gradient(circle at 50% 50%, var(--lh-ink-3) 0 4px, transparent 5px) 0 0/30px 26px space, linear-gradient(rgba(30, 12, 2, 0.1), transparent); }
+  .phai { min-height: 0; padding: 12px 14px 20px; }
+}

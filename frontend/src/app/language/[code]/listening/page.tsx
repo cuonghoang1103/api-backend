@@ -114,7 +114,7 @@ function AudioPlayer({ src }: { src: string }) {
           type="button"
           onClick={toggle}
           aria-label={playing ? 'Tạm dừng' : 'Phát'}
-          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-neon-violet/20 text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/60"
+          className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ao-nhan/20 text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/60"
         >
           {playing ? <Pause size={20} /> : <Play size={20} className="translate-x-[1px]" />}
         </button>
@@ -128,7 +128,7 @@ function AudioPlayer({ src }: { src: string }) {
             value={Math.min(current, duration || 0)}
             onChange={(e) => seek(Number(e.target.value))}
             aria-label="Thanh tua"
-            className="w-full accent-neon-violet"
+            className="w-full accent-ao-nhan"
           />
           <div className="mt-0.5 flex justify-between text-[11px] tabular-nums text-text-muted">
             <span>{fmtTime(current)}</span>
@@ -150,7 +150,7 @@ function AudioPlayer({ src }: { src: string }) {
             aria-pressed={speed === s}
             className={`rounded-full px-2.5 py-1 text-xs font-medium ring-1 transition ${
               speed === s
-                ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40'
+                ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
                 : 'bg-[var(--bg-card)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
             }`}
           >
@@ -167,14 +167,14 @@ function AudioPlayer({ src }: { src: string }) {
         <button
           type="button"
           onClick={() => setLoopA(current)}
-          className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-cyan ring-1 ring-neon-cyan/30 transition hover:bg-neon-cyan/10"
+          className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
         >
           Đặt A{loopA != null ? ` (${fmtTime(loopA)})` : ''}
         </button>
         <button
           type="button"
           onClick={() => setLoopB(current)}
-          className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-neon-blue ring-1 ring-neon-blue/30 transition hover:bg-neon-blue/10"
+          className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
         >
           Đặt B{loopB != null ? ` (${fmtTime(loopB)})` : ''}
         </button>
@@ -188,7 +188,7 @@ function AudioPlayer({ src }: { src: string }) {
           </button>
         )}
         {loopA != null && loopB != null && loopB <= loopA && (
-          <span className="text-[11px] text-neon-orange">B phải sau A</span>
+          <span className="text-[11px] text-ao-cam">B phải sau A</span>
         )}
       </div>
     </div>
@@ -242,7 +242,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
       <button
         type="button"
         onClick={onBack}
-        className="inline-flex items-center gap-1.5 text-sm text-text-muted transition hover:text-neon-violet"
+        className="inline-flex items-center gap-1.5 text-sm text-text-muted transition hover:text-ao-nhan"
       >
         <ArrowLeft size={16} /> Danh sách bài nghe
       </button>
@@ -273,7 +273,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
               <button
                 type="button"
                 onClick={() => setShowTranscript(true)}
-                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/10"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/10"
               >
                 <Eye size={15} /> Hiện transcript
               </button>
@@ -288,7 +288,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
                       <button
                         type="button"
                         onClick={() => setShowTranslation(true)}
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-3.5 py-1.5 text-sm font-medium text-neon-cyan ring-1 ring-neon-cyan/30 transition hover:bg-neon-cyan/10"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-3.5 py-1.5 text-sm font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
                       >
                         <Eye size={15} /> Hiện bản dịch
                       </button>
@@ -351,7 +351,7 @@ export default function ListeningPage() {
   const selected = items.find((it) => it.id === selectedId) ?? null;
 
   return (
-    <SectionShell code={code} title="Nghe" icon={<Headphones size={26} className="text-neon-violet" />}>
+    <SectionShell code={code} title="Nghe" icon={<Headphones size={26} className="text-ao-nhan" />}>
       {loading ? (
         <CardsSkeleton />
       ) : items.length === 0 ? (
@@ -382,9 +382,9 @@ export default function ListeningPage() {
                   key={it.id}
                   type="button"
                   onClick={() => setSelectedId(it.id)}
-                  className="card group flex items-center gap-3 p-4 text-left transition hover:ring-2 hover:ring-neon-violet/40 shadow-[var(--shadow-md)] hover:-translate-y-0.5"
+                  className="card group flex items-center gap-3 p-4 text-left transition hover:ring-2 hover:ring-ao-nhan/40 shadow-[var(--shadow-md)] hover:-translate-y-0.5"
                 >
-                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-neon-violet/15 text-neon-violet">
+                  <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-ao-nhan/15 text-ao-nhan">
                     <Headphones size={20} />
                   </span>
                   <span className="min-w-0 flex-1">
@@ -394,7 +394,7 @@ export default function ListeningPage() {
                       {it.questions && it.questions.length > 0 ? ` · ${it.questions.length} câu hỏi` : ''}
                     </span>
                   </span>
-                  <Play size={18} className="shrink-0 text-text-muted transition group-hover:text-neon-violet" />
+                  <Play size={18} className="shrink-0 text-text-muted transition group-hover:text-ao-nhan" />
                 </button>
               ))}
             </motion.div>

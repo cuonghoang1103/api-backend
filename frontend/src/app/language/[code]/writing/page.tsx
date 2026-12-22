@@ -23,9 +23,9 @@ function speakLang(code: string): VocabLang | undefined {
 }
 
 const VERDICT: Record<WritingFeedback['verdict'], { label: string; cls: string }> = {
-  good: { label: 'Tốt', cls: 'text-neon-green' },
-  ok: { label: 'Khá', cls: 'text-neon-cyan' },
-  poor: { label: 'Cần cải thiện', cls: 'text-neon-orange' },
+  good: { label: 'Tốt', cls: 'text-ao-dung' },
+  ok: { label: 'Khá', cls: 'text-ao-phu' },
+  poor: { label: 'Cần cải thiện', cls: 'text-ao-cam' },
 };
 
 // ─── Kho bài viết có hướng dẫn (chỉ EN) ───────────────────────────
@@ -44,7 +44,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
   return (
     <div className="rounded-2xl bg-[var(--bg-surface)] p-4 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
       <div className="mb-1 flex items-center gap-2">
-        <BookOpen size={18} className="text-neon-emerald" />
+        <BookOpen size={18} className="text-ao-dung" />
         <h2 className="font-heading text-base font-bold text-text-primary">Đề luyện viết có hướng dẫn</h2>
       </div>
       <p className="mb-3 text-xs text-text-muted">
@@ -59,7 +59,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
             onClick={() => setLevel(lv)}
             className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${
               level === lv
-                ? 'bg-neon-violet/20 text-neon-violet ring-neon-violet/40'
+                ? 'bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
                 : 'bg-[var(--bg-primary)] text-text-muted ring-[var(--border-color)] hover:text-text-secondary'
             }`}
           >
@@ -78,7 +78,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                 onClick={() => setOpenIdx(open ? null : i)}
                 className="flex w-full items-center gap-2 px-3 py-2.5 text-left"
               >
-                <span className="rounded-full bg-neon-emerald/15 px-2 py-0.5 text-[10px] font-bold text-neon-emerald ring-1 ring-neon-emerald/30">{l.level}</span>
+                <span className="rounded-full bg-ao-dung/15 px-2 py-0.5 text-[10px] font-bold text-ao-dung ring-1 ring-ao-dung/30">{l.level}</span>
                 <span className="min-w-0 flex-1 truncate text-sm font-semibold text-text-primary">{l.title}</span>
                 <ChevronDown size={16} className={`shrink-0 text-text-muted transition-transform ${open ? 'rotate-180' : ''}`} />
               </button>
@@ -94,7 +94,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                     <ul className="space-y-1">
                       {l.guide.map((g, gi) => (
                         <li key={gi} className="flex gap-1.5 text-text-secondary">
-                          <span className="text-neon-violet">•</span>
+                          <span className="text-ao-nhan">•</span>
                           <span>{g}</span>
                         </li>
                       ))}
@@ -105,7 +105,7 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                     <p className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Mẫu câu hữu ích</p>
                     <div className="flex flex-wrap gap-1.5">
                       {l.phrases.map((p, pi) => (
-                        <span key={pi} className="rounded-md bg-neon-cyan/10 px-2 py-0.5 text-xs text-neon-cyan ring-1 ring-neon-cyan/25">{p}</span>
+                        <span key={pi} className="rounded-md bg-ao-phu/10 px-2 py-0.5 text-xs text-ao-phu ring-1 ring-ao-phu/25">{p}</span>
                       ))}
                     </div>
                   </div>
@@ -114,22 +114,22 @@ function WritingPromptBank({ onUse }: { onUse: (l: WritingLesson) => void }) {
                     <button
                       type="button"
                       onClick={() => onUse(l)}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-neon-violet/15 px-3 py-1.5 text-xs font-semibold text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/25"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-3 py-1.5 text-xs font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25"
                     >
                       Dùng đề này <ArrowRight size={14} />
                     </button>
                     <button
                       type="button"
                       onClick={() => setShowModel((s) => ({ ...s, [i]: !s[i] }))}
-                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-neon-emerald hover:ring-neon-emerald/40"
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-dung hover:ring-ao-dung/40"
                     >
                       <Eye size={14} /> {showModel[i] ? 'Ẩn bài mẫu' : 'Xem bài mẫu'}
                     </button>
                   </div>
 
                   {showModel[i] && (
-                    <div className="rounded-lg bg-emerald-500/10 p-2.5 ring-1 ring-emerald-500/30">
-                      <p className="mb-1 text-xs font-semibold text-emerald-500">Bài mẫu (tham khảo — đừng chép y nguyên)</p>
+                    <div className="rounded-lg bg-ao-dung/10 p-2.5 ring-1 ring-ao-dung/30">
+                      <p className="mb-1 text-xs font-semibold text-ao-dung">Bài mẫu (tham khảo — đừng chép y nguyên)</p>
                       <p className="whitespace-pre-wrap text-sm text-text-primary">{l.model}</p>
                     </div>
                   )}
@@ -207,7 +207,7 @@ export default function WritingPage() {
   };
 
   return (
-    <SectionShell code={code} title="Luyện viết" icon={<PenLine className="text-neon-emerald" />}>
+    <SectionShell code={code} title="Luyện viết" icon={<PenLine className="text-ao-dung" />}>
       <div className="mx-auto max-w-2xl space-y-4">
         <p className="text-sm text-text-muted">
           Viết một đoạn văn — AI sẽ chấm điểm, chỉ lỗi cụ thể và gợi ý bản viết lại. Có thể nhập đề bài (tùy chọn).
@@ -219,7 +219,7 @@ export default function WritingPage() {
           value={prompt}
           onChange={(e) => setPrompt(e.target.value)}
           placeholder="Prompt (optional) — e.g. Introduce yourself"
-          className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet/60"
+          className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
         />
         <textarea
           ref={textRef}
@@ -227,7 +227,7 @@ export default function WritingPage() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Write your essay here…"
           rows={7}
-          className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet/60"
+          className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
         />
 
         <div className="flex items-center justify-between">
@@ -236,16 +236,16 @@ export default function WritingPage() {
             type="button"
             onClick={grade}
             disabled={loading || !text.trim()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-neon-violet/15 px-4 py-2 text-sm font-semibold text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/25 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-4 py-2 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25 disabled:opacity-50"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
             {loading ? 'Đang chấm…' : 'Chấm bài'}
-            {!isPro && <span className="rounded-full bg-neon-violet/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+            {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
           </button>
         </div>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+          <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
             <AlertTriangle size={18} className="mt-0.5 shrink-0" />
             <p className="text-sm">{error}</p>
           </div>
@@ -261,7 +261,7 @@ export default function WritingPage() {
                 <div className="flex items-center gap-2">
                   <p className={`text-sm font-semibold ${v.cls}`}>{v.label}</p>
                   {result.level && (
-                    <span className="rounded-full bg-neon-violet/15 px-2 py-0.5 text-[11px] font-semibold text-neon-violet ring-1 ring-neon-violet/30">{result.level}</span>
+                    <span className="rounded-full bg-ao-nhan/15 px-2 py-0.5 text-[11px] font-semibold text-ao-nhan ring-1 ring-ao-nhan/30">{result.level}</span>
                   )}
                 </div>
                 {result.feedback && <p className="mt-1 text-sm text-text-secondary">{result.feedback}</p>}
@@ -275,9 +275,9 @@ export default function WritingPage() {
                   {result.corrections.map((c, i) => (
                     <li key={i} className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
                       <div className="flex flex-wrap items-center gap-2">
-                        {c.original && <span className="rounded bg-neon-pink/10 px-1.5 py-0.5 text-neon-pink line-through">{c.original}</span>}
+                        {c.original && <span className="rounded bg-ao-nhan/10 px-1.5 py-0.5 text-ao-nhan line-through">{c.original}</span>}
                         {c.suggestion && <span className="text-text-muted">→</span>}
-                        {c.suggestion && <span className="rounded bg-neon-green/10 px-1.5 py-0.5 text-neon-green">{c.suggestion}</span>}
+                        {c.suggestion && <span className="rounded bg-ao-dung/10 px-1.5 py-0.5 text-ao-dung">{c.suggestion}</span>}
                       </div>
                       {c.note && <p className="mt-1 text-text-secondary">{c.note}</p>}
                     </li>
@@ -287,9 +287,9 @@ export default function WritingPage() {
             )}
 
             {result.corrected && (
-              <div className="rounded-xl bg-emerald-500/10 p-3 ring-1 ring-emerald-500/30">
+              <div className="rounded-xl bg-ao-dung/10 p-3 ring-1 ring-ao-dung/30">
                 <div className="mb-1 flex items-center gap-2">
-                  <span className="text-xs font-semibold text-emerald-500">Bản viết lại</span>
+                  <span className="text-xs font-semibold text-ao-dung">Bản viết lại</span>
                   <SpeakerButton text={result.corrected} forceLang={forceLang} size={15} className="h-6 w-6" rate={0.9} />
                 </div>
                 <p className="whitespace-pre-wrap text-sm text-text-primary">{result.corrected}</p>
@@ -300,7 +300,7 @@ export default function WritingPage() {
               type="button"
               onClick={saveToNotebook}
               disabled={saved}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-neon-green/15 text-neon-green ring-neon-green/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-violet hover:ring-neon-violet/40'}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'}`}
             >
               {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
             </button>

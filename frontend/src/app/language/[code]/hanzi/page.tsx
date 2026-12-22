@@ -6,6 +6,7 @@
  * other: watch the strokes, trace them, then write from memory. Only the last
  * one counts as learned; tracing with the outline showing proves nothing.
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -86,10 +87,10 @@ export default function HanziPage() {
     <SectionShell
       code={code}
       title="Luyện viết chữ Hán"
-      icon={<PenTool className="text-neon-orange" />}
+      icon={<PenTool className="text-ao-cam" />}
       right={
         chars.length > 0 ? (
-          <span className="inline-flex items-center gap-1.5 rounded-full bg-neon-green/10 px-3 py-1.5 text-sm font-semibold text-neon-green ring-1 ring-neon-green/25">
+          <span className="inline-flex items-center gap-1.5 rounded-full bg-ao-dung/10 px-3 py-1.5 text-sm font-semibold text-ao-dung ring-1 ring-ao-dung/25">
             <Trophy size={14} /> {learned}/{chars.length} đã thuộc
           </span>
         ) : undefined
@@ -103,7 +104,7 @@ export default function HanziPage() {
         <button
           type="button"
           onClick={() => void startReview()}
-          className="mb-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-neon-gradient px-4 py-3 font-semibold text-white shadow-neon transition hover:opacity-95"
+          className="mb-4 flex w-full items-center justify-center gap-2 rounded-2xl bg-ao-nhan px-4 py-3 font-semibold text-ao-tren transition hover:opacity-95"
         >
           <RotateCcw size={17} /> Ôn {dueCount} chữ hay viết sai
         </button>
@@ -115,7 +116,7 @@ export default function HanziPage() {
             type="button"
             onClick={() => setLevel('')}
             className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${
-              !level ? 'bg-neon-orange/15 text-neon-orange ring-neon-orange/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'
+              !level ? 'bg-ao-cam/15 text-ao-cam ring-ao-cam/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'
             }`}
           >
             Tất cả
@@ -126,7 +127,7 @@ export default function HanziPage() {
               type="button"
               onClick={() => setLevel(lv)}
               className={`rounded-full px-3 py-1 text-xs font-semibold ring-1 transition ${
-                level === lv ? 'bg-neon-orange/15 text-neon-orange ring-neon-orange/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'
+                level === lv ? 'bg-ao-cam/15 text-ao-cam ring-ao-cam/40' : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'
               }`}
             >
               {lv}
@@ -136,10 +137,10 @@ export default function HanziPage() {
       )}
 
       {review && (
-        <div className="mb-3 flex items-center gap-2 rounded-2xl bg-neon-violet/10 p-3 ring-1 ring-neon-violet/30">
-          <RotateCcw size={16} className="text-neon-violet" />
+        <div className="mb-3 flex items-center gap-2 rounded-2xl bg-ao-nhan/10 p-3 ring-1 ring-ao-nhan/30">
+          <RotateCcw size={16} className="text-ao-nhan" />
           <p className="min-w-0 flex-1 text-sm text-text-secondary">
-            Đang ôn <span className="font-semibold text-neon-violet">{review.length} chữ</span> bạn hay viết sai — vào thẳng chặng viết từ trí nhớ.
+            Đang ôn <span className="font-semibold text-ao-nhan">{review.length} chữ</span> bạn hay viết sai — vào thẳng chặng viết từ trí nhớ.
           </p>
           <button type="button" onClick={() => { setReview(null); setOpenIdx(null); }} className="shrink-0 rounded-full px-3 py-1 text-xs font-semibold text-text-muted ring-1 ring-[var(--border-color)] hover:text-text-primary">
             Thoát ôn tập
@@ -148,7 +149,7 @@ export default function HanziPage() {
       )}
 
       {loading ? (
-        <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-neon-orange" /></div>
+        <div className="flex justify-center py-20"><Loader2 className="h-6 w-6 animate-spin text-ao-cam" /></div>
       ) : !chars.length ? (
         <EmptyState emoji="🖌️" title="Chưa có chữ Hán nào" hint="Quản trị viên có thể thêm trong trang admin." />
       ) : (
@@ -163,14 +164,14 @@ export default function HanziPage() {
               transition={{ duration: 0.18, delay: Math.min(i * 0.012, 0.3) }}
               className={`group relative flex aspect-square flex-col items-center justify-center rounded-2xl ring-1 transition hover:-translate-y-0.5 ${
                 c.progress?.learned
-                  ? 'bg-neon-green/10 ring-neon-green/30'
+                  ? 'bg-ao-dung/10 ring-ao-dung/30'
                   : c.progress
-                    ? 'bg-neon-orange/10 ring-neon-orange/25'
-                    : 'bg-[var(--bg-surface)] ring-[var(--border-color)] hover:ring-neon-orange/40'
+                    ? 'bg-ao-cam/10 ring-ao-cam/25'
+                    : 'bg-[var(--bg-surface)] ring-[var(--border-color)] hover:ring-ao-cam/40'
               }`}
             >
               {c.progress?.learned && (
-                <Check size={12} className="absolute right-1.5 top-1.5 text-neon-green" />
+                <Check size={12} className="absolute right-1.5 top-1.5 text-ao-dung" />
               )}
               <span className="font-serif text-3xl text-text-primary sm:text-4xl">{c.char}</span>
               <span className="mt-0.5 line-clamp-1 px-1 text-[10px] text-text-muted">{c.meaningVi.split(/[,，]/)[0]}</span>
@@ -308,11 +309,11 @@ function CharModal({
           <span className="font-serif text-2xl text-text-primary">{char.char}</span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-1.5">
-              {char.level && <span className="rounded-full bg-neon-orange/15 px-1.5 py-0.5 text-[10px] font-bold text-neon-orange">{char.level}</span>}
+              {char.level && <span className="rounded-full bg-ao-cam/15 px-1.5 py-0.5 text-[10px] font-bold text-ao-cam">{char.level}</span>}
               {strokes != null && <span className="text-[11px] text-text-muted">{strokes} nét</span>}
               {char.radical && <span className="text-[11px] text-text-muted">bộ {char.radical}</span>}
               {char.progress?.learned && (
-                <span className="inline-flex items-center gap-0.5 rounded-full bg-neon-green/15 px-1.5 py-0.5 text-[10px] font-semibold text-neon-green"><Check size={9} /> đã thuộc</span>
+                <span className="inline-flex items-center gap-0.5 rounded-full bg-ao-dung/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-dung"><Check size={9} /> đã thuộc</span>
               )}
             </div>
             <p className="truncate text-sm font-medium text-text-primary">{char.meaningVi}</p>
@@ -332,9 +333,9 @@ function CharModal({
                 onClick={() => setStage(s.id)}
                 className={`flex-1 rounded-xl px-2 py-2 text-xs font-semibold ring-1 transition ${
                   stage === s.id
-                    ? 'bg-neon-orange/15 text-neon-orange ring-neon-orange/40'
+                    ? 'bg-ao-cam/15 text-ao-cam ring-ao-cam/40'
                     : i < stageIdx
-                      ? 'bg-neon-green/10 text-neon-green ring-neon-green/25'
+                      ? 'bg-ao-dung/10 text-ao-dung ring-ao-dung/25'
                       : 'bg-[var(--bg-surface)] text-text-muted ring-[var(--border-color)]'
                 }`}
               >
@@ -347,7 +348,7 @@ function CharModal({
           {/* Writer */}
           <div className="px-4 py-3">
             {err ? (
-              <div className="rounded-xl bg-neon-orange/10 p-4 text-center text-sm text-neon-orange ring-1 ring-neon-orange/30">{err}</div>
+              <div className="rounded-xl bg-ao-cam/10 p-4 text-center text-sm text-ao-cam ring-1 ring-ao-cam/30">{err}</div>
             ) : (
               <HanziWriterBox
                 ref={writer}
@@ -369,17 +370,17 @@ function CharModal({
             {/* Controls */}
             <div className="mt-3 flex flex-wrap items-center justify-center gap-2">
               {stage === 'watch' ? (
-                <button type="button" onClick={() => writer.current?.animate()} className="inline-flex items-center gap-1.5 rounded-full bg-neon-orange/15 px-4 py-2 text-sm font-semibold text-neon-orange ring-1 ring-neon-orange/30 transition hover:bg-neon-orange/25">
+                <button type="button" onClick={() => writer.current?.animate()} className="inline-flex items-center gap-1.5 rounded-full bg-ao-cam/15 px-4 py-2 text-sm font-semibold text-ao-cam ring-1 ring-ao-cam/30 transition hover:bg-ao-cam/25">
                   <Play size={15} /> Xem lại
                 </button>
               ) : (
-                <button type="button" onClick={() => { setWrong(0); setDone(null); writer.current?.startQuiz(); }} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-neon-orange">
+                <button type="button" onClick={() => { setWrong(0); setDone(null); writer.current?.startQuiz(); }} className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-4 py-2 text-sm font-medium text-text-secondary ring-1 ring-[var(--border-color)] transition hover:text-ao-cam">
                   <RotateCcw size={15} /> Viết lại
                 </button>
               )}
               <SpeakerButton text={char.char} forceLang={speakLang(code)} size={16} className="h-9 w-9" />
               {stage !== 'watch' && wrong > 0 && !done && (
-                <span className="text-xs text-neon-orange">sai {wrong} nét</span>
+                <span className="text-xs text-ao-cam">sai {wrong} nét</span>
               )}
             </div>
           </div>
@@ -390,7 +391,7 @@ function CharModal({
               <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className="mx-4 mb-3 flex items-center gap-3 rounded-2xl bg-[var(--bg-surface)] p-3 ring-1 ring-[var(--border-color)]">
                 <Mascot character={coach} emotion={done.mistakes === 0 ? 'cheer' : 'sad'} size={50} />
                 <div className="min-w-0 flex-1">
-                  <p className={`text-sm font-semibold ${done.mistakes === 0 ? 'text-neon-green' : 'text-neon-orange'}`}>
+                  <p className={`text-sm font-semibold ${done.mistakes === 0 ? 'text-ao-dung' : 'text-ao-cam'}`}>
                     {done.mistakes === 0 ? praisePhrase(1) : comfortPhrase()}
                   </p>
                   <p className="text-xs text-text-muted">
@@ -399,7 +400,7 @@ function CharModal({
                   </p>
                 </div>
                 {stage !== 'memory' && (
-                  <button type="button" onClick={() => setStage(stage === 'watch' ? 'trace' : 'memory')} className="shrink-0 rounded-full bg-neon-orange px-3 py-1.5 text-xs font-bold text-white">
+                  <button type="button" onClick={() => setStage(stage === 'watch' ? 'trace' : 'memory')} className="shrink-0 rounded-full bg-ao-cam px-3 py-1.5 text-xs font-bold text-ao-tren">
                     Bước tiếp →
                   </button>
                 )}
@@ -413,15 +414,15 @@ function CharModal({
               <Row label={lang === 'ja' ? 'Âm đọc' : 'Pinyin'}>
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="text-sm text-text-primary">{readings}</span>
-                  {lang === 'ja' && char.onyomi && <span className="rounded bg-neon-violet/10 px-1.5 py-0.5 text-[10px] text-neon-violet">on: {char.onyomi}</span>}
-                  {lang === 'ja' && char.kunyomi && <span className="rounded bg-neon-cyan/10 px-1.5 py-0.5 text-[10px] text-neon-cyan">kun: {char.kunyomi}</span>}
+                  {lang === 'ja' && char.onyomi && <span className="rounded bg-ao-nhan/10 px-1.5 py-0.5 text-[10px] text-ao-nhan">on: {char.onyomi}</span>}
+                  {lang === 'ja' && char.kunyomi && <span className="rounded bg-ao-phu/10 px-1.5 py-0.5 text-[10px] text-ao-phu">kun: {char.kunyomi}</span>}
                 </div>
               </Row>
             )}
 
             {char.mnemonic && (
-              <div className="rounded-2xl bg-neon-violet/10 p-3 ring-1 ring-neon-violet/25">
-                <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-neon-violet"><Lightbulb size={13} /> Cách nhớ</p>
+              <div className="rounded-2xl bg-ao-nhan/10 p-3 ring-1 ring-ao-nhan/25">
+                <p className="mb-1 flex items-center gap-1.5 text-xs font-semibold text-ao-nhan"><Lightbulb size={13} /> Cách nhớ</p>
                 <p className="whitespace-pre-wrap text-sm text-text-secondary">{char.mnemonic}</p>
               </div>
             )}
@@ -442,7 +443,7 @@ function CharModal({
                           type="button"
                           onClick={() => setImgIdx(i)}
                           aria-label={`Ảnh ${i + 1}`}
-                          className={`h-1.5 rounded-full transition-all ${i === imgIdx ? 'w-5 bg-neon-orange' : 'w-1.5 bg-text-muted/40'}`}
+                          className={`h-1.5 rounded-full transition-all ${i === imgIdx ? 'w-5 bg-ao-cam' : 'w-1.5 bg-text-muted/40'}`}
                         />
                       ))}
                     </div>
@@ -476,7 +477,7 @@ function CharModal({
         </div>
       </motion.div>
     </motion.div>,
-    document.body,
+    noiCong(),
   );
 }
 

@@ -9,6 +9,7 @@
  * done (checkmarks persist). Content is admin-managed / seeded (EN 0→IELTS 7.5,
  * JA 0→N2). Theme-aware (CSS vars, never `dark:`).
  */
+import { noiCong } from '@/components/language/ao/noiCong';
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { useParams } from 'next/navigation';
@@ -159,7 +160,7 @@ function RoadmapApi({ code }: { code: string }) {
     <SectionShell
       code={code}
       title="Lộ trình"
-      icon={<Route className="text-neon-violet" />}
+      icon={<Route className="text-ao-nhan" />}
       right={
         total > 0 ? (
           <div className="flex items-center gap-2.5">
@@ -171,7 +172,7 @@ function RoadmapApi({ code }: { code: string }) {
     >
       {loading ? (
         <div className="flex items-center justify-center py-20">
-          <Loader2 className="h-6 w-6 animate-spin text-neon-violet" />
+          <Loader2 className="h-6 w-6 animate-spin text-ao-nhan" />
         </div>
       ) : !data || total === 0 ? (
         <EmptyState
@@ -185,10 +186,10 @@ function RoadmapApi({ code }: { code: string }) {
 
           {/* Legend */}
           <div className="mb-5 flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-text-muted">
-            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-neon-green/20 text-neon-green"><Check size={11} /></span> Đã xong</span>
-            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-neon-violet/25 text-neon-violet"><Play size={10} /></span> Nên học tiếp</span>
+            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ao-dung/20 text-ao-dung"><Check size={11} /></span> Đã xong</span>
+            <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-ao-nhan/25 text-ao-nhan"><Play size={10} /></span> Nên học tiếp</span>
             <span className="inline-flex items-center gap-1.5"><span className="inline-flex h-4 w-4 items-center justify-center rounded-full bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)]"><Circle size={8} className="text-text-muted" /></span> Chưa học</span>
-            <span className="inline-flex items-center gap-1.5"><span className="rounded-full bg-neon-cyan/15 px-1.5 py-0.5 text-[10px] font-semibold text-neon-cyan">nhánh</span> Kỹ năng bổ trợ (thứ tự linh hoạt)</span>
+            <span className="inline-flex items-center gap-1.5"><span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">nhánh</span> Kỹ năng bổ trợ (thứ tự linh hoạt)</span>
           </div>
 
           {data.stages.map((stage, si) => {
@@ -197,7 +198,7 @@ function RoadmapApi({ code }: { code: string }) {
               <section key={`${stage.stage}-${si}`} className="pb-2">
                 {/* Stage header */}
                 <div className="mb-4 flex items-center justify-center">
-                  <span className="inline-flex items-center gap-2 rounded-full bg-neon-violet/10 px-4 py-1.5 text-sm font-semibold text-neon-violet ring-1 ring-neon-violet/25">
+                  <span className="inline-flex items-center gap-2 rounded-full bg-ao-nhan/10 px-4 py-1.5 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/25">
                     <span className="text-xs opacity-70">Chặng {stage.stage + 1}</span>
                     {stage.stageLabel}
                     <span className="text-xs font-normal text-text-muted">{stageDone}/{stage.nodes.length}</span>
@@ -223,9 +224,9 @@ function RoadmapApi({ code }: { code: string }) {
                             aria-hidden
                             className={`absolute left-4 top-5 z-10 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full ring-4 ring-[var(--bg-primary)] sm:left-1/2 ${
                               st === 'done'
-                                ? 'bg-neon-green/20 text-neon-green'
+                                ? 'bg-ao-dung/20 text-ao-dung'
                                 : st === 'current'
-                                  ? 'bg-neon-violet/25 text-neon-violet'
+                                  ? 'bg-ao-nhan/25 text-ao-nhan'
                                   : 'bg-[var(--bg-surface)] text-text-muted ring-4'
                             }`}
                           >
@@ -239,15 +240,15 @@ function RoadmapApi({ code }: { code: string }) {
                               onClick={() => setActive(n)}
                               className={`card group w-full p-3.5 text-left shadow-[var(--shadow-md)] hover:-translate-y-0.5 ${
                                 left ? 'sm:text-right' : ''
-                              } ${st === 'current' ? 'ring-1 ring-neon-violet/50' : ''}`}
+                              } ${st === 'current' ? 'ring-1 ring-ao-nhan/50' : ''}`}
                             >
                               <div className={`flex items-center gap-2 ${left ? 'sm:flex-row-reverse' : ''}`}>
-                                <Icon size={16} className={st === 'done' ? 'text-neon-green' : 'text-neon-violet'} />
+                                <Icon size={16} className={st === 'done' ? 'text-ao-dung' : 'text-ao-nhan'} />
                                 {n.level && (
-                                  <span className="rounded-full bg-neon-violet/10 px-1.5 py-0.5 text-[10px] font-semibold text-neon-violet ring-1 ring-neon-violet/25">{n.level}</span>
+                                  <span className="rounded-full bg-ao-nhan/10 px-1.5 py-0.5 text-[10px] font-semibold text-ao-nhan ring-1 ring-ao-nhan/25">{n.level}</span>
                                 )}
                                 {isBranch && (
-                                  <span className="rounded-full bg-neon-cyan/15 px-1.5 py-0.5 text-[10px] font-semibold text-neon-cyan">nhánh</span>
+                                  <span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">nhánh</span>
                                 )}
                               </div>
                               <h3 className="mt-1.5 font-heading text-sm font-semibold text-text-primary">{n.title}</h3>
@@ -357,14 +358,14 @@ function NodeDrawer({
         className="card flex max-h-[88vh] w-full max-w-lg flex-col overflow-hidden rounded-t-2xl sm:rounded-2xl"
       >
         <div className="flex items-center gap-2.5 border-b border-[var(--border-color)] px-4 py-3.5">
-          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-neon-violet/15 text-neon-violet">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan">
             <Icon size={18} />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex items-center gap-1.5">
-              {node.level && <span className="rounded-full bg-neon-violet/10 px-1.5 py-0.5 text-[10px] font-semibold text-neon-violet ring-1 ring-neon-violet/25">{node.level}</span>}
-              {node.kind === 'alternative' && <span className="rounded-full bg-neon-cyan/15 px-1.5 py-0.5 text-[10px] font-semibold text-neon-cyan">nhánh</span>}
-              {isDone && <span className="inline-flex items-center gap-1 rounded-full bg-neon-green/15 px-1.5 py-0.5 text-[10px] font-semibold text-neon-green"><Check size={10} /> đã xong</span>}
+              {node.level && <span className="rounded-full bg-ao-nhan/10 px-1.5 py-0.5 text-[10px] font-semibold text-ao-nhan ring-1 ring-ao-nhan/25">{node.level}</span>}
+              {node.kind === 'alternative' && <span className="rounded-full bg-ao-phu/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-phu">nhánh</span>}
+              {isDone && <span className="inline-flex items-center gap-1 rounded-full bg-ao-dung/15 px-1.5 py-0.5 text-[10px] font-semibold text-ao-dung"><Check size={10} /> đã xong</span>}
             </div>
             <p className="truncate font-heading text-base font-semibold text-text-primary">{node.title}</p>
           </div>
@@ -392,7 +393,7 @@ function NodeDrawer({
                 Bài học trong chặng này {lessons ? `(${lessons.length})` : ''}
               </h4>
               {lessons === null ? (
-                <div className="flex justify-center py-4"><Loader2 size={18} className="animate-spin text-neon-violet" /></div>
+                <div className="flex justify-center py-4"><Loader2 size={18} className="animate-spin text-ao-nhan" /></div>
               ) : lessons.length === 0 ? (
                 <p className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm text-text-muted ring-1 ring-[var(--border-color)]">
                   Nội dung cấp {node.level} đang được bổ sung — quay lại sau nhé.
@@ -405,8 +406,8 @@ function NodeDrawer({
                       <li key={c.id}>
                         <Link
                           href={`/language/${code}/vocab?categoryId=${c.id}${node.level ? `&level=${node.level}` : ''}`}
-                          className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm ring-1 transition hover:ring-neon-violet/40 ${
-                            bound ? 'bg-neon-violet/10 ring-neon-violet/30' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'
+                          className={`flex items-center gap-2.5 rounded-xl px-3 py-2.5 text-sm ring-1 transition hover:ring-ao-nhan/40 ${
+                            bound ? 'bg-ao-nhan/10 ring-ao-nhan/30' : 'bg-[var(--bg-surface)] ring-[var(--border-color)]'
                           }`}
                         >
                           <span className="text-lg leading-none">{c.icon || '📘'}</span>
@@ -432,14 +433,14 @@ function NodeDrawer({
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-neon-violet px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ao-nhan px-4 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90"
               >
                 <Sparkles size={16} /> Học ngay
               </a>
             ) : (
               <Link
                 href={href}
-                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-neon-violet px-4 py-2.5 text-sm font-semibold text-white transition hover:opacity-90"
+                className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ao-nhan px-4 py-2.5 text-sm font-semibold text-ao-tren transition hover:opacity-90"
               >
                 <Sparkles size={16} /> Học ngay <ArrowRight size={15} />
               </Link>
@@ -448,7 +449,7 @@ function NodeDrawer({
           {node.linkType === 'vocab' && (
             <Link
               href={`/language/${code}/practice`}
-              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-neon-green/15 px-4 py-2.5 text-sm font-semibold text-neon-green ring-1 ring-neon-green/30 transition hover:bg-neon-green/25"
+              className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-ao-dung/15 px-4 py-2.5 text-sm font-semibold text-ao-dung ring-1 ring-ao-dung/30 transition hover:bg-ao-dung/25"
             >
               <Dumbbell size={16} /> Luyện tập
             </Link>
@@ -459,8 +460,8 @@ function NodeDrawer({
             disabled={toggling}
             className={`inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-medium ring-1 transition disabled:opacity-60 ${
               isDone
-                ? 'bg-neon-green/15 text-neon-green ring-neon-green/30'
-                : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-violet hover:ring-neon-violet/40'
+                ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30'
+                : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'
             }`}
           >
             {toggling ? <Loader2 size={15} className="animate-spin" /> : isDone ? <Check size={15} /> : <Circle size={15} />}
@@ -472,6 +473,6 @@ function NodeDrawer({
         )}
       </motion.div>
     </motion.div>,
-    document.body,
+    noiCong(),
   );
 }

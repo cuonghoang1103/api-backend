@@ -2,7 +2,8 @@
 
 import Link from 'next/link';
 import { useParams } from 'next/navigation';
-import CoursePage from '@/components/sach-hoc/CoursePage';
+import { KhoaPhu } from '@/components/language/vo/KhoaPhu';
+import khung from '../dekiru/ga/khung.module.css';
 import { JP } from './data';
 
 /** Khoá JP — tiếng Nhật từ 0 đến N1. Nội dung ở data.ts + bai/, bộ khung ở components/sach-hoc. */
@@ -15,5 +16,5 @@ export default function JpPage() {
       </div>
     );
   }
-  return <CoursePage course={JP} />;
+  return <KhoaPhu course={JP} khoa="nhat" mau={khung.khung} />;
 }

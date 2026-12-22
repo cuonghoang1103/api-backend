@@ -11,6 +11,7 @@ import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { useAuthStore } from '@/store/authStore';
 import { apiNhanXetTuan, loiNhanXet, type BaoCaoTuan, type DanhSachTuan, type SoLieuTuan } from '@/lib/ctlanguage/nhanXetTuan';
+import { AoTieng } from '@/components/language/ao/AoTieng';
 import s from './nhanXet.module.css';
 
 const ddmm = (ngay: string) => `${ngay.slice(8, 10)}/${ngay.slice(5, 7)}`;
@@ -299,11 +300,9 @@ export default function NhanXetTuanPage() {
   }
 
   return (
+    <AoTieng code="en">
     <main className={s.root}>
       <div className={s.wrap}>
-        <div className={s.top}>
-          <Link href="/language/en" className={s.back}>← Tiếng Anh</Link>
-        </div>
         <h1 className={s.h1}>Nhận xét học tập tuần</h1>
         <p className={s.sub}>CuongMini đọc số liệu thật của bạn (IELTS Tập 1–5, Giao tiếp, thi máy, sổ lỗi, thẻ từ, app CT Language) và chỉ đúng chỗ cần sửa.</p>
 
@@ -358,5 +357,6 @@ export default function NhanXetTuanPage() {
         )}
       </div>
     </main>
+    </AoTieng>
   );
 }

@@ -40,7 +40,8 @@ export interface TuyenWeb {
 
 const TUYEN_KHAC: readonly TuyenWeb[] = [
   /* ── Ngoại ngữ ── */
-  { mau: '/language', nap: () => import('@/app/language/page') },
+  // Phần client của trang: page.tsx là component MÁY CHỦ (hỏi App Store, đọc phong cách mặc định), app không vẽ được.
+  { mau: '/language', nap: () => import('@/app/language/LanguageLanding') },
   // TĨNH trước ĐỘNG — xem cảnh báo ở đầu tệp.
   { mau: '/language/notebook', nap: () => import('@/app/language/notebook/page') },
   // Trang trình diễn linh vật Gấu CT (29/11/2026, chưa gắn menu) — tĩnh, đứng trước `/language/:code`.

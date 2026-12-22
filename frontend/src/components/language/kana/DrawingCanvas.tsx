@@ -19,7 +19,7 @@ interface Props {
 }
 
 export const DrawingCanvas = forwardRef<DrawingCanvasHandle, Props>(function DrawingCanvas(
-  { className = '', strokeColor = '#8b5cf6', lineWidth = 12 },
+  { className = '', strokeColor = '#a6340e', lineWidth = 12 },
   ref,
 ) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

@@ -193,14 +193,14 @@ function ArticleListCard({ article, onOpen }: { article: ReadingArticle; onOpen:
       <button
         type="button"
         onClick={onOpen}
-        className="card group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:ring-1 hover:ring-neon-violet/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/50 shadow-[var(--shadow-md)] hover:-translate-y-0.5"
+        className="card group flex w-full items-center gap-3 rounded-2xl p-3 text-left transition hover:ring-1 hover:ring-ao-nhan/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 shadow-[var(--shadow-md)] hover:-translate-y-0.5"
       >
         {thumb ? (
           <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-xl bg-[var(--bg-surface)]">
             <Image src={thumb} alt={article.title} fill sizes="64px" className="object-cover" />
           </div>
         ) : (
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-neon-violet">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-xl bg-[var(--bg-surface)] text-ao-nhan">
             <Type size={22} />
           </div>
         )}
@@ -212,7 +212,7 @@ function ArticleListCard({ article, onOpen }: { article: ReadingArticle; onOpen:
               : 'Bài đọc văn bản'}
           </p>
         </div>
-        <ChevronRight size={18} className="shrink-0 text-text-muted transition group-hover:text-neon-violet" />
+        <ChevronRight size={18} className="shrink-0 text-text-muted transition group-hover:text-ao-nhan" />
       </button>
     </li>
   );
@@ -277,10 +277,10 @@ function ReadingQuestions({ questions, code }: { questions: ReadingQuestion[]; c
   return (
     <section className="mt-8 border-t border-[var(--border-color)] pt-6">
       <div className="mb-4 flex items-center gap-2">
-        <HelpCircle size={18} className="text-neon-violet" />
+        <HelpCircle size={18} className="text-ao-nhan" />
         <h3 className="font-heading text-lg font-bold text-text-primary">Câu hỏi ({questions.length})</h3>
         {allMcChecked && (
-          <span className="ml-auto rounded-full bg-neon-violet/15 px-3 py-1 text-sm font-semibold text-violet-300">
+          <span className="ml-auto rounded-full bg-ao-nhan/15 px-3 py-1 text-sm font-semibold text-ao-nhan">
             Trắc nghiệm: {mcScore}/{mcQuestions.length}
           </span>
         )}
@@ -339,9 +339,9 @@ function McBlock({
         const isCorrect = q.correctIndex === oi;
         // After checking: correct answer → green; the wrong one you picked → red.
         let cls = 'border-[var(--border-color)] bg-[var(--bg-primary)]';
-        if (isChecked && isCorrect) cls = 'border-emerald-500/60 bg-emerald-500/10';
-        else if (isChecked && isPicked && !isCorrect) cls = 'border-red-500/60 bg-red-500/10';
-        else if (!isChecked && isPicked) cls = 'border-neon-violet/60 bg-neon-violet/10';
+        if (isChecked && isCorrect) cls = 'border-ao-dung/60 bg-ao-dung/10';
+        else if (isChecked && isPicked && !isCorrect) cls = 'border-ao-sai/60 bg-ao-sai/10';
+        else if (!isChecked && isPicked) cls = 'border-ao-nhan/60 bg-ao-nhan/10';
         return (
           <button
             key={oi}
@@ -350,12 +350,12 @@ function McBlock({
             disabled={isChecked}
             className={`flex w-full items-center gap-2.5 rounded-xl border px-3 py-2.5 text-left text-sm transition ${cls}`}
           >
-            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${isPicked ? 'border-neon-violet text-neon-violet' : 'border-[var(--border-color)] text-text-muted'}`}>
+            <span className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${isPicked ? 'border-ao-nhan text-ao-nhan' : 'border-[var(--border-color)] text-text-muted'}`}>
               {String.fromCharCode(65 + oi)}
             </span>
             <span className="flex-1 text-text-primary">{opt}</span>
-            {isChecked && isCorrect && <CheckCircle2 size={18} className="text-emerald-500" />}
-            {isChecked && isPicked && !isCorrect && <XCircle size={18} className="text-red-500" />}
+            {isChecked && isCorrect && <CheckCircle2 size={18} className="text-ao-dung" />}
+            {isChecked && isPicked && !isCorrect && <XCircle size={18} className="text-ao-sai" />}
           </button>
         );
       })}
@@ -365,12 +365,12 @@ function McBlock({
           type="button"
           onClick={onCheck}
           disabled={picked == null}
-          className="mt-1 rounded-xl bg-neon-violet px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:opacity-40"
+          className="mt-1 rounded-xl bg-ao-nhan px-4 py-2 text-sm font-semibold text-ao-tren transition hover:opacity-90 disabled:opacity-40"
         >
           Kiểm tra
         </button>
       ) : (
-        <p className={`mt-1 text-sm font-medium ${picked === q.correctIndex ? 'text-emerald-500' : 'text-red-500'}`}>
+        <p className={`mt-1 text-sm font-medium ${picked === q.correctIndex ? 'text-ao-dung' : 'text-ao-sai'}`}>
           {picked === q.correctIndex ? 'Chính xác!' : `Chưa đúng — đáp án: ${String.fromCharCode(65 + q.correctIndex)}`}
         </p>
       )}
@@ -385,9 +385,9 @@ function McBlock({
 }
 
 const GRADE_VERDICT: Record<AiGradeResult['verdict'], { label: string; cls: string }> = {
-  good: { label: 'Tốt', cls: 'text-neon-green' },
-  ok: { label: 'Khá', cls: 'text-neon-cyan' },
-  poor: { label: 'Cần cải thiện', cls: 'text-neon-orange' },
+  good: { label: 'Tốt', cls: 'text-ao-dung' },
+  ok: { label: 'Khá', cls: 'text-ao-phu' },
+  poor: { label: 'Cần cải thiện', cls: 'text-ao-cam' },
 };
 
 function OpenBlock({
@@ -441,18 +441,18 @@ function OpenBlock({
         onChange={(e) => onWrite(e.target.value)}
         placeholder="Write your answer…"
         rows={3}
-        className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-violet/60"
+        className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
       />
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
           onClick={runGrade}
           disabled={grading || !value.trim()}
-          className="inline-flex items-center gap-1.5 rounded-xl bg-neon-violet/15 px-3 py-2 text-sm font-semibold text-neon-violet ring-1 ring-neon-violet/30 transition hover:bg-neon-violet/25 disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 rounded-xl bg-ao-nhan/15 px-3 py-2 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25 disabled:opacity-50"
         >
           {grading ? <Loader2 size={15} className="animate-spin" /> : <Sparkles size={15} />}
           {grading ? 'Đang chấm…' : 'Chấm bằng AI'}
-          {!isPro && <span className="rounded-full bg-neon-violet/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+          {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
         </button>
         {(q.sampleAnswer || q.explanation) && !revealed && (
           <button
@@ -466,7 +466,7 @@ function OpenBlock({
       </div>
 
       {gradeError && (
-        <p className="rounded-xl bg-neon-orange/10 px-3 py-2 text-sm text-neon-orange ring-1 ring-neon-orange/30">{gradeError}</p>
+        <p className="rounded-xl bg-ao-cam/10 px-3 py-2 text-sm text-ao-cam ring-1 ring-ao-cam/30">{gradeError}</p>
       )}
 
       {grade && gv && (
@@ -481,8 +481,8 @@ function OpenBlock({
             </div>
           </div>
           {grade.corrected && (
-            <div className="rounded-lg bg-emerald-500/10 px-3 py-2 text-sm ring-1 ring-emerald-500/30">
-              <span className="mb-0.5 block text-xs font-semibold text-emerald-500">Gợi ý sửa</span>
+            <div className="rounded-lg bg-ao-dung/10 px-3 py-2 text-sm ring-1 ring-ao-dung/30">
+              <span className="mb-0.5 block text-xs font-semibold text-ao-dung">Gợi ý sửa</span>
               <span className="whitespace-pre-wrap text-text-primary">{grade.corrected}</span>
             </div>
           )}
@@ -492,8 +492,8 @@ function OpenBlock({
       {revealed && (
         <div className="space-y-2">
           {q.sampleAnswer && (
-            <div className="rounded-xl bg-emerald-500/10 px-3 py-2 text-sm ring-1 ring-emerald-500/30">
-              <span className="mb-0.5 block text-xs font-semibold text-emerald-500">Đáp án mẫu</span>
+            <div className="rounded-xl bg-ao-dung/10 px-3 py-2 text-sm ring-1 ring-ao-dung/30">
+              <span className="mb-0.5 block text-xs font-semibold text-ao-dung">Đáp án mẫu</span>
               <span className="whitespace-pre-wrap text-text-primary">{q.sampleAnswer}</span>
             </div>
           )}
@@ -522,7 +522,7 @@ function ImageReader({ images, reduced }: { images: string[]; reduced: boolean }
             key={`${img}-${i}`}
             type="button"
             onClick={() => setLightbox(i)}
-            className="group relative w-full overflow-hidden rounded-2xl bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)] focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/50"
+            className="group relative w-full overflow-hidden rounded-2xl bg-[var(--bg-surface)] ring-1 ring-[var(--border-color)] focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50"
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
@@ -610,7 +610,7 @@ function Lightbox({
             aria-pressed={zoom}
             aria-label="Phóng to"
             className={`inline-flex h-9 w-9 items-center justify-center rounded-full transition ${
-              zoom ? 'bg-neon-violet/40' : 'bg-white/10 hover:bg-white/20'
+              zoom ? 'bg-ao-nhan/40' : 'bg-white/10 hover:bg-white/20'
             }`}
           >
             <ZoomIn size={18} />
@@ -718,7 +718,7 @@ function TextReader({
             type="button"
             onClick={() => setFontScale((s) => Math.max(0.8, +(s - 0.1).toFixed(2)))}
             aria-label="Giảm cỡ chữ"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition hover:text-neon-violet"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition hover:text-ao-nhan"
           >
             <AArrowDown size={18} />
           </button>
@@ -729,7 +729,7 @@ function TextReader({
             type="button"
             onClick={() => setFontScale((s) => Math.min(1.8, +(s + 0.1).toFixed(2)))}
             aria-label="Tăng cỡ chữ"
-            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition hover:text-neon-violet"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-text-secondary transition hover:text-ao-nhan"
           >
             <AArrowUp size={18} />
           </button>
@@ -741,7 +741,7 @@ function TextReader({
             aria-pressed={showTranslation}
             className={`inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-sm font-medium ring-1 transition ${
               showTranslation
-                ? 'bg-neon-cyan/20 text-neon-cyan ring-neon-cyan/40'
+                ? 'bg-ao-phu/20 text-ao-phu ring-ao-phu/40'
                 : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-text-primary'
             }`}
           >
@@ -769,7 +769,7 @@ function TextReader({
                     key={tk.key}
                     type="button"
                     onClick={() => setSelected(entry)}
-                    className="rounded-sm underline decoration-neon-violet/50 decoration-dotted underline-offset-4 transition hover:bg-neon-violet/10 hover:decoration-neon-violet"
+                    className="rounded-sm underline decoration-ao-nhan/50 decoration-dotted underline-offset-4 transition hover:bg-ao-nhan/10 hover:decoration-ao-nhan"
                   >
                     {tk.value}
                   </button>
@@ -791,8 +791,8 @@ function TextReader({
             transition={{ duration: reduced ? 0 : 0.24, ease: 'easeOut' }}
             style={{ overflow: 'hidden', pointerEvents: 'auto' }}
           >
-            <div className="mt-4 rounded-2xl border border-neon-cyan/30 bg-neon-cyan/5 p-4 sm:p-6">
-              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-neon-cyan">Bản dịch</p>
+            <div className="mt-4 rounded-2xl border border-ao-phu/30 bg-ao-phu/5 p-4 sm:p-6">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-ao-phu">Bản dịch</p>
               <div
                 className="prose-language lang-prose max-w-full break-words leading-relaxed text-text-secondary"
                 dangerouslySetInnerHTML={{ __html: sanitizeHtml(article.translation) }}

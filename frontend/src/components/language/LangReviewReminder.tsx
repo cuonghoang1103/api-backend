@@ -21,7 +21,7 @@ export default function LangReviewReminder() {
   vi.current = locale === 'vi'; // đọc lúc hiện, không chạy lại lời gọi khi đổi ngôn ngữ
 
   useEffect(() => {
-    if (/^\/(cv|notes|exam|interview\/session|work)?(\/|$)/.test(pathname ?? '') || shownRef.current || !isAuthenticated || typeof window === 'undefined') return;
+    if (/^\/(cv|notes|exam|interview\/session|work|language)?(\/|$)/.test(pathname ?? '') || shownRef.current || !isAuthenticated || typeof window === 'undefined') return;
     const today = new Date().toISOString().slice(0, 10);
     if (sessionStorage.getItem('lang-review-reminded') === today) return;
     shownRef.current = true;

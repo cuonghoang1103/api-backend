@@ -196,12 +196,12 @@ export function FindPairStage({ pool, onResult, onNext, reduced }: StageProps) {
             transition={{ duration: 0.35 }}
             className={`min-h-[3rem] rounded-xl border px-3 py-2.5 text-center text-xl font-semibold transition ${
               isMatched
-                ? 'border-neon-green/50 bg-neon-green/10 text-neon-green opacity-40'
+                ? 'border-ao-dung/50 bg-ao-dung/10 text-ao-dung opacity-40'
                 : wrong.has(tile.key)
-                  ? 'border-neon-red/60 bg-neon-red/15 text-neon-red'
+                  ? 'border-ao-sai/60 bg-ao-sai/15 text-ao-sai'
                   : isSelected
-                    ? 'border-neon-violet/70 bg-neon-violet/15 text-neon-violet ring-2 ring-neon-violet/40'
-                    : 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-primary hover:border-neon-violet/40'
+                    ? 'border-ao-nhan/70 bg-ao-nhan/15 text-ao-nhan ring-2 ring-ao-nhan/40'
+                    : 'border-[var(--border-color)] bg-[var(--bg-surface)] text-text-primary hover:border-ao-nhan/40'
             }`}
           >
             {tile.label}

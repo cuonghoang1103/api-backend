@@ -104,7 +104,7 @@ export default function KanaPracticePage() {
       code={code}
       title="Luyện tập bảng chữ cái"
       section="Luyện tập"
-      icon={<GraduationCap className="text-neon-violet" />}
+      icon={<GraduationCap className="text-ao-nhan" />}
       right={
         <Link
           href={`/language/${code}/alphabet`}

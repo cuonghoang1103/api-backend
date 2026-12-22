@@ -1,15 +1,16 @@
 'use client';
 /**
  * My Language — shared UI primitives reused across every section page.
- * Theme-aware (CSS vars, never `dark:`); neon-violet accents; mobile-first.
+ * Theme-aware (CSS vars, never `dark:`); ao-nhan accents; mobile-first.
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { GauCT } from '@/components/linh-vat';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { motion } from 'framer-motion';
-import { Volume2, ChevronRight, Loader2, ArrowLeft } from 'lucide-react';
+import { Volume2, Loader2, ArrowLeft } from 'lucide-react';
 import { speakVocabEntry, detectVocabLang, type VocabLang } from '@/lib/notesTts';
+import { AoTieng } from './ao/AoTieng';
 import { useAuthStore } from '@/store/authStore';
 import type { LangLearnStatus } from '@/types/language';
 
@@ -90,7 +91,7 @@ export function SpeakerButton({
       onClick={play}
       aria-label={label}
       title={label}
-      className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-neon-violet transition hover:bg-neon-violet/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-neon-violet/50 ${className}`}
+      className={`inline-flex h-8 w-8 items-center justify-center rounded-full text-ao-nhan transition hover:bg-ao-nhan/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/50 ${className}`}
     >
       {busy ? <Loader2 size={size} className="animate-spin" /> : <Volume2 size={size} />}
     </button>
@@ -102,9 +103,9 @@ export { detectVocabLang };
 // ─── Status pill ─────────────────────────────────────────────────
 const STATUS_STYLE: Record<LangLearnStatus, { label: string; cls: string }> = {
   NEW: { label: 'Mới', cls: 'bg-[var(--bg-surface)] text-text-muted ring-1 ring-[var(--border-color)]' },
-  LEARNING: { label: 'Đang học', cls: 'bg-neon-orange/15 text-neon-orange ring-1 ring-neon-orange/30' },
-  REVIEWING: { label: 'Ôn tập', cls: 'bg-neon-cyan/15 text-neon-cyan ring-1 ring-neon-cyan/30' },
-  MASTERED: { label: 'Thành thạo', cls: 'bg-neon-green/15 text-neon-green ring-1 ring-neon-green/30' },
+  LEARNING: { label: 'Đang học', cls: 'bg-ao-cam/15 text-ao-cam ring-1 ring-ao-cam/30' },
+  REVIEWING: { label: 'Ôn tập', cls: 'bg-ao-phu/15 text-ao-phu ring-1 ring-ao-phu/30' },
+  MASTERED: { label: 'Thành thạo', cls: 'bg-ao-dung/15 text-ao-dung ring-1 ring-ao-dung/30' },
 };
 export function StatusPill({ status, onClick }: { status: LangLearnStatus; onClick?: () => void }) {
   const s = STATUS_STYLE[status] ?? STATUS_STYLE.NEW;
@@ -147,11 +148,11 @@ export function Segmented<T extends string>({
             {active && (
               <motion.span
                 layoutId={`${idBase}-indicator`}
-                className="absolute inset-0 rounded-full bg-neon-violet/20 ring-1 ring-neon-violet/40"
+                className="absolute inset-0 rounded-full bg-ao-nhan/20 ring-1 ring-ao-nhan/40"
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />
             )}
-            <span className={`relative z-10 inline-flex items-center gap-1.5 ${active ? 'text-neon-violet' : 'text-text-muted'}`}>
+            <span className={`relative z-10 inline-flex items-center gap-1.5 ${active ? 'text-ao-nhan' : 'text-text-muted'}`}>
               {o.icon}
               {o.label}
             </span>
@@ -170,33 +171,12 @@ export function Chip({ active, onClick, children }: { active?: boolean; onClick?
       onClick={onClick}
       className={`shrink-0 rounded-full px-3.5 py-2.5 text-sm font-medium transition sm:py-1.5 ${
         active
-          ? 'bg-neon-violet/20 text-neon-violet ring-1 ring-neon-violet/40'
+          ? 'bg-ao-nhan/20 text-ao-nhan ring-1 ring-ao-nhan/40'
           : 'bg-[var(--bg-surface)] text-text-secondary ring-1 ring-[var(--border-color)] hover:text-text-primary'
       }`}
     >
       {children}
     </button>
-  );
-}
-
-// ─── Breadcrumb ──────────────────────────────────────────────────
-export function Breadcrumb({ code, section }: { code: string; section?: string }) {
-  return (
-    <nav className="flex items-center gap-1 text-sm text-text-muted" aria-label="Breadcrumb">
-      <Link href="/language" className="hover:text-neon-violet">
-        My Language
-      </Link>
-      <ChevronRight size={14} />
-      <Link href={`/language/${code}`} className="uppercase hover:text-neon-violet">
-        {code}
-      </Link>
-      {section && (
-        <>
-          <ChevronRight size={14} />
-          <span className="text-text-secondary">{section}</span>
-        </>
-      )}
-    </nav>
   );
 }
 
@@ -221,7 +201,7 @@ export function BackButton({ code, className = '' }: { code?: string; className?
       type="button"
       onClick={go}
       aria-label="Quay lại trang trước"
-      className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-neon-violet active:scale-95 ${className}`}
+      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-text-muted transition hover:bg-[var(--bg-surface)] hover:text-ao-nhan active:scale-95 ${className}`}
     >
       <ArrowLeft size={20} />
     </button>
@@ -244,31 +224,19 @@ export function SectionShell({
   right?: React.ReactNode;
   children: React.ReactNode;
 }) {
+  void section; // tên mục nay chính là tiêu đề; đường về khoá và ngôn ngữ khác nằm trên thanh của áo
   return (
-    // pt only has to clear the nav's 4rem: this is in-flow content, and
-    // .app-main already adds the notch inset for everything inside it. Reading
-    // --app-nav-h here would count the inset twice.
-    <div className="mx-auto max-w-5xl px-3 pb-8 pt-20 sm:px-5 sm:pt-24">
-      <div className="flex items-center gap-2">
-        <BackButton code={code} className="-ml-2" />
-        <Breadcrumb code={code} section={section ?? title} />
-      </div>
-      <div className="mt-3 mb-5 flex flex-wrap items-center justify-between gap-3">
-        <h1 className="flex items-center gap-3 font-heading text-2xl font-bold text-text-primary sm:text-3xl">
-          {icon && (
-            // Padding-based (not fixed size) so it fits whatever icon a page
-            // passes without clipping; the icon keeps its own colour class,
-            // this only adds a consistent tinted plate behind it.
-            <span className="inline-flex shrink-0 items-center justify-center rounded-2xl bg-[var(--bg-surface)] p-2 text-neon-violet ring-1 ring-[var(--border-color)]">
-              {icon}
-            </span>
-          )}
+    <AoTieng code={code}>
+      <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
+        <h1 className="flex items-center gap-3 text-[26px] leading-tight text-text-primary sm:text-[34px]">
+          <BackButton code={code} className="-ml-2" />
+          {icon && <span className="inline-flex shrink-0 text-ao-nhan">{icon}</span>}
           {title}
         </h1>
         {right}
       </div>
       {children}
-    </div>
+    </AoTieng>
   );
 }
 
@@ -339,8 +307,8 @@ export function ProgressRing({ value, size = 56, stroke = 6, label }: { value: n
         />
         <defs>
           <linearGradient id="lang-ring" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#8b5cf6" />
-            <stop offset="100%" stopColor="#22d3ee" />
+            <stop offset="0%" stopColor="var(--lh-accent, #6366f1)" />
+            <stop offset="100%" stopColor="var(--lh-accent, #22d3ee)" />
           </linearGradient>
         </defs>
       </svg>

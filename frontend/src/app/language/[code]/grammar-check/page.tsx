@@ -23,15 +23,15 @@ function speakLang(code: string): VocabLang | undefined {
 }
 
 const VERDICT: Record<GrammarCheckResult['verdict'], { label: string; cls: string }> = {
-  good: { label: 'Chuẩn', cls: 'text-neon-green' },
-  ok: { label: 'Khá — còn vài chỗ nên sửa', cls: 'text-neon-cyan' },
-  poor: { label: 'Nhiều lỗi cần sửa', cls: 'text-neon-orange' },
+  good: { label: 'Chuẩn', cls: 'text-ao-dung' },
+  ok: { label: 'Khá — còn vài chỗ nên sửa', cls: 'text-ao-phu' },
+  poor: { label: 'Nhiều lỗi cần sửa', cls: 'text-ao-cam' },
 };
 
 const SEVERITY: Record<GrammarIssue['severity'], { label: string; cls: string; ring: string }> = {
-  error: { label: 'Lỗi', cls: 'text-neon-pink', ring: 'ring-neon-pink/30' },
-  warning: { label: 'Chưa tự nhiên', cls: 'text-neon-orange', ring: 'ring-neon-orange/30' },
-  style: { label: 'Văn phong', cls: 'text-neon-cyan', ring: 'ring-neon-cyan/30' },
+  error: { label: 'Lỗi', cls: 'text-ao-nhan', ring: 'ring-ao-nhan/30' },
+  warning: { label: 'Chưa tự nhiên', cls: 'text-ao-cam', ring: 'ring-ao-cam/30' },
+  style: { label: 'Văn phong', cls: 'text-ao-phu', ring: 'ring-ao-phu/30' },
 };
 
 export default function GrammarCheckPage() {
@@ -94,7 +94,7 @@ export default function GrammarCheckPage() {
   };
 
   return (
-    <SectionShell code={code} title="Kiểm tra ngữ pháp" icon={<SpellCheck className="text-neon-pink" />}>
+    <SectionShell code={code} title="Kiểm tra ngữ pháp" icon={<SpellCheck className="text-ao-nhan" />}>
       <div className="mx-auto max-w-2xl space-y-4">
         <p className="text-sm text-text-muted">
           Dán đoạn văn bạn viết — AI soi từng lỗi ngữ pháp, chính tả và cách dùng từ, giải thích bằng tiếng Việt rồi trả lại bản đã sửa.
@@ -105,7 +105,7 @@ export default function GrammarCheckPage() {
           onChange={(e) => setText(e.target.value)}
           placeholder="Paste text to check…"
           rows={7}
-          className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-neon-pink/60"
+          className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
         />
 
         <div className="flex items-center justify-between">
@@ -114,16 +114,16 @@ export default function GrammarCheckPage() {
             type="button"
             onClick={check}
             disabled={loading || !text.trim()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-neon-pink/15 px-4 py-2 text-sm font-semibold text-neon-pink ring-1 ring-neon-pink/30 transition hover:bg-neon-pink/25 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-4 py-2 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25 disabled:opacity-50"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
             {loading ? 'Đang kiểm tra…' : 'Kiểm tra'}
-            {!isPro && <span className="rounded-full bg-neon-pink/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
+            {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
           </button>
         </div>
 
         {error && (
-          <div className="flex items-start gap-2 rounded-xl bg-neon-orange/10 p-3 text-neon-orange ring-1 ring-neon-orange/30">
+          <div className="flex items-start gap-2 rounded-xl bg-ao-cam/10 p-3 text-ao-cam ring-1 ring-ao-cam/30">
             <AlertTriangle size={18} className="mt-0.5 shrink-0" />
             <p className="text-sm">{error}</p>
           </div>
@@ -142,7 +142,7 @@ export default function GrammarCheckPage() {
             </div>
 
             {clean ? (
-              <div className="flex items-center gap-2 rounded-xl bg-neon-green/10 p-3 text-neon-green ring-1 ring-neon-green/30">
+              <div className="flex items-center gap-2 rounded-xl bg-ao-dung/10 p-3 text-ao-dung ring-1 ring-ao-dung/30">
                 <Check size={18} className="shrink-0" />
                 <p className="text-sm">Không tìm thấy lỗi nào — văn bản của bạn đã ổn.</p>
               </div>
@@ -161,9 +161,9 @@ export default function GrammarCheckPage() {
                           {it.type && <span className="text-[11px] font-medium text-text-muted">{it.type}</span>}
                         </div>
                         <div className="flex flex-wrap items-center gap-2">
-                          {it.original && <span className="rounded bg-neon-pink/10 px-1.5 py-0.5 text-neon-pink line-through">{it.original}</span>}
+                          {it.original && <span className="rounded bg-ao-nhan/10 px-1.5 py-0.5 text-ao-nhan line-through">{it.original}</span>}
                           {it.original && it.suggestion && <span className="text-text-muted">→</span>}
-                          {it.suggestion && <span className="rounded bg-neon-green/10 px-1.5 py-0.5 text-neon-green">{it.suggestion}</span>}
+                          {it.suggestion && <span className="rounded bg-ao-dung/10 px-1.5 py-0.5 text-ao-dung">{it.suggestion}</span>}
                         </div>
                         {it.explanation && <p className="mt-1.5 text-text-secondary">{it.explanation}</p>}
                       </li>
@@ -174,15 +174,15 @@ export default function GrammarCheckPage() {
             )}
 
             {result.corrected && (
-              <div className="rounded-xl bg-emerald-500/10 p-3 ring-1 ring-emerald-500/30">
+              <div className="rounded-xl bg-ao-dung/10 p-3 ring-1 ring-ao-dung/30">
                 <div className="mb-1 flex items-center gap-2">
-                  <span className="text-xs font-semibold text-emerald-500">Bản đã sửa</span>
+                  <span className="text-xs font-semibold text-ao-dung">Bản đã sửa</span>
                   <SpeakerButton text={result.corrected} forceLang={forceLang} size={15} className="h-6 w-6" rate={0.9} />
                   <button
                     type="button"
                     onClick={() => copy(result.corrected)}
                     aria-label="Sao chép bản đã sửa"
-                    className="ml-auto rounded-full p-1.5 text-text-muted transition hover:text-emerald-500"
+                    className="ml-auto rounded-full p-1.5 text-text-muted transition hover:text-ao-dung"
                   >
                     <Copy size={14} />
                   </button>
@@ -195,7 +195,7 @@ export default function GrammarCheckPage() {
               type="button"
               onClick={saveToNotebook}
               disabled={saved}
-              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-neon-green/15 text-neon-green ring-neon-green/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-neon-pink hover:ring-neon-pink/40'}`}
+              className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'}`}
             >
               {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
             </button>

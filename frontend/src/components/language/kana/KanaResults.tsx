@@ -53,13 +53,13 @@ export function KanaResults({
   return (
     <div className="mx-auto max-w-md">
       <div className="flex flex-col items-center rounded-2xl border border-[var(--border-color)] bg-[var(--bg-card)] p-6 text-center">
-        <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-neon-violet/15 text-neon-violet">
+        <span className="mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-ao-nhan/15 text-ao-nhan">
           <Trophy size={24} />
         </span>
         <ProgressRing value={pct} size={104} stroke={9} />
         <p className="mt-3 font-heading text-xl font-bold text-text-primary">{praise}</p>
         <p className="mt-1 text-sm text-text-secondary">
-          Đúng <span className="font-semibold text-neon-green">{correct}</span> / {total} câu
+          Đúng <span className="font-semibold text-ao-dung">{correct}</span> / {total} câu
         </p>
       </div>
 
@@ -100,7 +100,7 @@ export function KanaResults({
         <button
           type="button"
           onClick={onRetry}
-          className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-neon-violet px-4 py-3 text-sm font-bold text-white transition hover:opacity-90"
+          className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-ao-nhan px-4 py-3 text-sm font-bold text-ao-tren transition hover:opacity-90"
         >
           <RotateCcw size={16} /> Làm lại
         </button>

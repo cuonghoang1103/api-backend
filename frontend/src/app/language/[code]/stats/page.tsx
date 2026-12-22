@@ -81,7 +81,7 @@ export default function StatsPage() {
           </p>
           <Link
             href="/login"
-            className="mt-4 rounded-full bg-neon-violet/20 px-5 py-2.5 font-medium text-neon-violet ring-1 ring-neon-violet/40 transition hover:bg-neon-violet/30"
+            className="mt-4 rounded-full bg-ao-nhan/20 px-5 py-2.5 font-medium text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30"
           >
             Đăng nhập
           </Link>
@@ -109,7 +109,7 @@ export default function StatsPage() {
 function StreakCard({ streak }: { streak: number }) {
   return (
     <div className="card flex items-center gap-4 rounded-2xl p-5 shadow-[var(--shadow-md)]">
-      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-neon-orange/15 text-neon-orange">
+      <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ao-cam/15 text-ao-cam">
         <Flame size={28} />
       </div>
       <div>
@@ -146,9 +146,9 @@ function SectionProgress({
               <div className="min-w-0 flex-1">
                 <p className="font-medium text-text-primary">{SECTION_LABELS[key]}</p>
                 <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 text-xs text-text-muted">
-                  <span className="text-neon-orange">Đang học: {data.learning}</span>
-                  <span className="text-neon-cyan">Ôn tập: {data.reviewing}</span>
-                  <span className="text-neon-green">Thành thạo: {data.mastered}</span>
+                  <span className="text-ao-cam">Đang học: {data.learning}</span>
+                  <span className="text-ao-phu">Ôn tập: {data.reviewing}</span>
+                  <span className="text-ao-dung">Thành thạo: {data.mastered}</span>
                   <span>Tổng: {data.total}</span>
                 </div>
               </div>
@@ -162,9 +162,9 @@ function SectionProgress({
 
 // ─── Quiz history bar chart (hand-rolled) ─────────────────────────
 function barColor(ratio: number): string {
-  if (ratio >= 0.9) return 'var(--neon-green, #22c55e)';
-  if (ratio >= 0.7) return 'var(--neon-cyan, #22d3ee)';
-  return 'var(--neon-orange, #f97316)';
+  if (ratio >= 0.9) return 'var(--ao-dung, #22c55e)';
+  if (ratio >= 0.7) return 'var(--ao-phu, #22d3ee)';
+  return 'var(--ao-cam, #f97316)';
 }
 
 function QuizHistoryChart({

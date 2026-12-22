@@ -596,6 +596,19 @@ export async function nhacSapHetPro(
   }
 }
 
+/**
+ * Nhắc chứng chỉ nơi khác cấp sắp hết hạn (23/12/2026). Dùng kiểu ADMIN_ANNOUNCEMENT như `nhacSapHetPro` để app cũ vẽ được.
+ * Người gửi là quản trị; chính quản trị nhận thì gửi cho mình, không thì họ không bao giờ được nhắc.
+ */
+export async function nhacChungChi(userId: number, adminId: number | null, title: string, body: string): Promise<void> {
+  const row = await prisma.socialNotification.create({
+    data: { receiverId: userId, senderId: adminId ?? userId, type: 'ADMIN_ANNOUNCEMENT', payload: { title, body, loai: 'CHUNG_CHI_SAP_HET_HAN', url: '/certificates/my#ngoai' } },
+    include: { sender: { select: { id: true, username: true, fullName: true, displayName: true, avatarUrl: true, kind: true } } },
+  });
+  registerSocketEmitter()?.emit('social:notification' as any, { id: row.id, type: row.type, entityId: null, secondaryEntityId: null, payload: row.payload, isRead: false, createdAt: row.createdAt, receiverId: userId, sender: row.sender });
+  void dayRaNgoaiApp(row);
+}
+
 /* ─── Email-only admin alerts (unchanged contract) ─────────── */
 
 /** Hộp thư quản trị nhận các thư báo dưới (giữ nguyên như trước). */

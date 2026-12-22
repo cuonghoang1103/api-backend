@@ -1,10 +1,12 @@
-import { Router, type Request, type Response } from 'express';
+import { Router, type NextFunction, type Request, type Response } from 'express';
 import rateLimit from 'express-rate-limit';
+import multer from 'multer';
 import { prisma } from '../config/database.js';
 import { authenticate, optionalAuth, requireAdmin } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { ipKhach } from '../middleware/gioiHanChung.js';
 import { banCongKhai, banCuaChu, boThuHoi, cuaNguoi, datCv, docCuaToi, docTo, raNgoai, suaTo, thuHoi, xinCap } from '../services/chungNhan/dichVu.js';
+import * as ngoai from '../services/chungNhan/ngoai.js';
 import { tongQuan } from '../services/chungNhan/tongQuan.js';
 import { laNN, type NN } from '../services/chungNhan/chu.js';
 import { veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
@@ -78,6 +80,39 @@ router.patch('/cua-toi/:number', authenticate, async (req, res: Response<ApiResp
 });
 router.put('/cua-toi/:number/cv', authenticate, async (req, res: Response<ApiResponse>, next) => {
   try { res.json({ success: true, data: await datCv(req.userId!, req.params.number, req.body?.co === true, nnCua(req)) }); } catch (error) { next(error); }
+});
+
+// ─── Chứng chỉ nơi khác cấp ───────────────────────────
+const nhanTep = multer({ storage: multer.memoryStorage(), limits: { fileSize: ngoai.TEP_TOI_DA, files: 1, fields: 12, fieldSize: 4096 } }).single('tep');
+const mangTep = (req: Request, res: Response, next: NextFunction) => nhanTep(req, res, (e: unknown) => {
+  if (!e) return next();
+  const lon = e instanceof multer.MulterError && e.code === 'LIMIT_FILE_SIZE';
+  next(new AppError(lon ? 'Tệp lớn hơn 10 MB. / The file is larger than 10 MB.' : 'Không đọc được tệp gửi lên. / Could not read the upload.', lon ? 413 : 400, lon ? 'EXT_CERT_TOO_BIG' : 'EXT_CERT_UPLOAD'));
+});
+const gioiHanTep = rateLimit({ windowMs: 60_000, max: 20, standardHeaders: true, legacyHeaders: false, keyGenerator: (req) => `cn-ngoai:${(req as Request).userId}`, message: { success: false, code: 'RATE_LIMIT_EXCEEDED', message: 'Bạn thao tác hơi nhanh, đợi một phút. / Too fast. Wait a minute.' } });
+router.get('/ngoai', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ngoai.danhSach(req.userId!) }); } catch (error) { next(error); }
+});
+router.post('/ngoai', authenticate, gioiHanTep, mangTep, async (req, res: Response<ApiResponse>, next) => {
+  try { res.status(201).json({ success: true, data: await ngoai.them(req.userId!, req.body ?? {}, req.file) }); } catch (error) { next(error); }
+});
+router.patch('/ngoai/:id(\\d+)', authenticate, gioiHanTep, mangTep, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ngoai.sua(req.userId!, Number(req.params.id), req.body ?? {}, req.file) }); } catch (error) { next(error); }
+});
+router.delete('/ngoai/:id(\\d+)', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { await ngoai.xoa(req.userId!, Number(req.params.id)); res.json({ success: true }); } catch (error) { next(error); }
+});
+router.put('/ngoai/:id(\\d+)/cv', authenticate, async (req, res: Response<ApiResponse>, next) => {
+  try { res.json({ success: true, data: await ngoai.datCvNgoai(req.userId!, Number(req.params.id), req.body?.co === true) }); } catch (error) { next(error); }
+});
+router.get('/ngoai/:id(\\d+)/tep', authenticate, async (req, res: Response, next) => {
+  try {
+    const t = await ngoai.docTep(req.userId!, Number(req.params.id));
+    res.setHeader('Content-Type', t.loai); res.setHeader('X-Content-Type-Options', 'nosniff'); res.setHeader('Cache-Control', 'private, no-store');
+    res.setHeader('Content-Disposition', `inline; filename="chung-chi"; filename*=UTF-8''${encodeURIComponent(t.ten).replace(/['()*]/g, (c) => `%${c.charCodeAt(0).toString(16).toUpperCase()}`)}`);
+    if (t.co) res.setHeader('Content-Length', String(t.co));
+    t.stream.on('error', (e) => { if (res.headersSent) res.destroy(e as Error); else next(e); }); res.on('close', () => t.stream.destroy()); t.stream.pipe(res);
+  } catch (error) { next(error); }
 });
 
 // ─── Quản trị: thu hồi, kèm lý do hiện ở trang kiểm tra ──

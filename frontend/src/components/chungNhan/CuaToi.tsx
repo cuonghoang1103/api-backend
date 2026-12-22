@@ -9,6 +9,7 @@ import { useAuthStore } from '@/store/authStore';
 import { TREN_TO, mienTru, ngay, phan, tenLoai, type NN, type To } from './chu';
 import { useNN } from './dungNN';
 import { cnApi, type DangIn, type TongQuan } from './goi';
+import NgoaiCap from './NgoaiCap';
 import NutCv from './NutCv';
 import NutNN from './NutNN';
 import ToGiay from './ToGiay';
@@ -75,6 +76,7 @@ function Trang({ d, nn, g, tai }: { d: TongQuan; nn: NN; g: G; tai: () => Promis
         <Link key={t.courseId} className="the" href={t.hocTiep}><ToGiay to={toCua(t, d.ten)} nn={nn} phanTram={t.phanTram} hoaVan={hvCua(t.courseId)} /><h3>{phan(t.title, nn)}</h3><p className="phu">{t.phanTram}%. {g.con(t.tongBai - t.xongBai)}</p></Link>
       ))}</div></section>}
       {d.batDau.length > 1 && <section className="muc"><header><h2>{g.goiY}</h2><p className="phu">{g.goiYPhu}</p></header><div className="luoi">{d.batDau.map((k, i) => <Link key={k.slug} className="the" href={`/courses/${k.slug}`}><ToGiay to={toCua(k, d.ten)} nn={nn} phanTram={0} hoaVan={hvCua(i)} /><h3>{phan(k.title, nn)}</h3><p className="phu">{g.soBai(k.soBai)}</p></Link>)}</div></section>}
+      <NgoaiCap dau={d.ngoai} onThi={d.onThi} nn={nn} />
       <section className="muc"><header><h2>{g.bon}</h2></header><div className="bon">{g.loai.map(([t, p], i) => (
         // eslint-disable-next-line @next/next/no-img-element
         <div key={t}><img src={`/chung-nhan/anh/${i === 3 ? 'huy-1' : `dau-${['giay', 'vang', 'xanh'][i]}${nn === 'en' ? '-en' : ''}`}.webp`} alt={g.anh[i]} loading="lazy" /><h3>{t}{i > 0 && <span className="sap">{g.sapMo}</span>}</h3><p className="phu">{p}</p></div>

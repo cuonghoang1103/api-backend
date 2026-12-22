@@ -141,6 +141,7 @@ model User {
   courses                 Course[]                 @relation("CourseInstructor")
   enrollments             Enrollment[]
   certificates            Certificate[]
+  externalCertificates    ExternalCertificate[]
   musicPlaylists          MusicPlaylist[]
   // Cyber-music Phase 1: per-user play queue (idempotent upsert).
   musicQueueItems         MusicQueueItem[]
@@ -2175,6 +2176,34 @@ model Certificate {
 
   @@unique([userId, courseId], map: "uk_certificate_user_course")
   @@map("certificates")
+}
+
+/// Chứng chỉ nơi khác cấp (23/12/2026) — src/services/chungNhan/ngoai.ts. Chỉ chủ xem được, web KHÔNG xác nhận thật giả.
+model ExternalCertificate {
+  id                Int       @id @default(autoincrement())
+  userId            Int       @map("user_id")
+  ten               String    @db.VarChar(200)
+  noiCap            String?   @map("noi_cap") @db.VarChar(200)
+  ngayCap           DateTime? @map("ngay_cap") @db.Date
+  ngayHetHan        DateTime? @map("ngay_het_han") @db.Date
+  duongDan          String?   @map("duong_dan") @db.VarChar(500)
+  /// Khoá R2 ngẫu nhiên, không bao giờ trả ra ngoài; tệp đi qua backend và chỉ chủ tải được.
+  tepKhoa           String?   @map("tep_khoa") @db.VarChar(300)
+  tepTen            String?   @map("tep_ten") @db.VarChar(200)
+  tepLoai           String?   @map("tep_loai") @db.VarChar(40)
+  tepCo             Int?      @map("tep_co")
+  /// Mốc nhắc gần nhất đã gửi: 90, 30, 7 ngày.
+  daNhacMoc         Int?      @map("da_nhac_moc")
+  cvCertificationId Int?      @unique(map: "uk_external_certificates_cv") @map("cv_certification_id")
+  createdAt         DateTime  @default(now()) @map("created_at")
+  updatedAt         DateTime  @default(now()) @updatedAt @map("updated_at")
+
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  cvCertification CvCertification? @relation(fields: [cvCertificationId], references: [id], onDelete: SetNull)
+
+  @@index([userId], map: "idx_external_certificates_user")
+  @@index([ngayHetHan], map: "idx_external_certificates_het_han")
+  @@map("external_certificates")
 }
 
 model CourseReview {
@@ -7961,6 +7990,8 @@ model CvCertification {
   sortOrder    Int       @default(0) @map("sort_order")
   createdAt    DateTime  @default(now()) @map("created_at")
   updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  externalCertificate ExternalCertificate?
 
   @@index([profileId], name: "idx_cv_certs_profile")
   @@map("cv_certifications")

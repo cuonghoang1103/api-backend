@@ -3,6 +3,7 @@ import { Prisma } from '@prisma/client';
 import { prisma } from '../../config/database.js';
 import { tenHienThi } from './chu.js';
 import { cuaNguoi, maTrongCv, raNgoai } from './dichVu.js';
+import { danhSach } from './ngoai.js';
 import { NGUONG_QUIZ, tinhTinhTrang } from './dieuKien.js';
 
 interface Dong { course_id: number; slug: string; title: string; hoc_ky: boolean; ma_mon: string | null; tong: number; xong: number }
@@ -16,7 +17,7 @@ async function khoaTuSlug(slugs: string[]) {
 }
 
 export async function tongQuan(userId: number) {
-  const [u, to, dong, cv] = await Promise.all([
+  const [u, to, dong, cv, ngoai] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId }, select: { fullName: true, displayName: true } }), cuaNguoi(userId),
     prisma.$queryRaw<Dong[]>`
       SELECT c.id AS course_id, c.slug, c.title, (c.semester_id IS NOT NULL) AS hoc_ky, c.course_code AS ma_mon, COUNT(l.id)::int AS tong, (COUNT(l.id) FILTER (WHERE lp.is_completed))::int AS xong
@@ -27,7 +28,7 @@ export async function tongQuan(userId: number) {
       LEFT JOIN lesson_progress lp ON lp.lesson_id = l.id AND lp.enrollment_id = e.id
       WHERE e.user_id = ${userId} AND NOT EXISTS (SELECT 1 FROM certificates t WHERE t.user_id = e.user_id AND t.course_id = e.course_id)
       GROUP BY c.id, e.last_accessed_at ORDER BY (COUNT(l.id) FILTER (WHERE lp.is_completed))::float / COUNT(l.id) DESC, e.last_accessed_at DESC NULLS LAST, c.id`,
-    maTrongCv(userId),
+    maTrongCv(userId), danhSach(userId),
   ]);
   const dang = dong.filter((d) => d.xong > 0);
   const lay = dang.slice(0, 5); const ids = lay.map((d) => d.course_id);
@@ -49,6 +50,6 @@ export async function tongQuan(userId: number) {
     ten: tenHienThi(u), nguongQuiz: NGUONG_QUIZ, soKhoaDangHoc: dang.length,
     daCo: to.map((c) => ({ id: c.id, trangThai: c.tt, ...raNgoai(c.to), quizTrungBinh: ((c.hang.bangChung ?? {}) as { quizTrungBinh?: number }).quizTrungBinh ?? null, trongCv: cv.has(c.to.ma) })),
     dangIn: dangIn.map((d, i) => ({ ...d, ...(i === 0 && dau ? { quiz: { tong: dau.chuong.length, dat: dau.chuong.filter((c) => c.dat).length, conThieu: dau.chuong.filter((c) => !c.dat).slice(0, 5).map((c) => ({ ten: c.ten, phanTram: c.phanTram })) } } : {}) })),
-    batDau, onThi: await khoaTuSlug(['aws-devops-pro', 'kubernetes-admin-cka']),
+    batDau, ngoai, onThi: await khoaTuSlug(['aws-devops-pro', 'kubernetes-admin-cka']),
   };
 }

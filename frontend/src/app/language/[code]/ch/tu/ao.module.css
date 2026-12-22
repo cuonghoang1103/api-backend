@@ -215,7 +215,7 @@
 .ao.ao.ao input[class*='_input_']::placeholder { font-size: 18px; }
 .ao.ao.ao input[class*='_inputGood_'] { border-bottom-color: var(--vo-xanh); }
 .ao.ao.ao [class*='_feedback_'] { font-size: 18px; font-weight: 600; }
-.ao.ao.ao button[class*='_chipJa_'] { min-width: 50px; min-height: 52px; border-radius: 5px; background: var(--vo-go); color: #2a0d03; font-size: 27px; box-shadow: 0 1px 0 rgba(255, 236, 205, 0.65) inset, 0 -2px 1px rgba(60, 20, 4, 0.5) inset, 0 3px 4px rgba(12, 4, 2, 0.45); }
+.ao.ao.ao button[class*='_chipJa_'] { min-width: 50px; min-height: 52px; padding: 10px 14px 6px; border-radius: 5px; background: var(--vo-go); color: #2a0d03; font-size: 27px; box-shadow: 0 1px 0 rgba(255, 236, 205, 0.65) inset, 0 -2px 1px rgba(60, 20, 4, 0.5) inset, 0 3px 4px rgba(12, 4, 2, 0.45); }
 .ao.ao.ao button[class*='_chipJa_'] rt { color: #480c04; font-weight: 600; }
 .ao.ao.ao button[class*='_chipJa_'][class*='_chipOn_'] { background: var(--vo-son); color: #ffe3a8; }
 .ao.ao.ao button[class*='_chipJa_'][class*='_chipOn_'] rt { color: #ffe3a8; }

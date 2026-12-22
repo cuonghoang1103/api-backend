@@ -27,7 +27,7 @@ export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/CR';
 const VER = { 'cr-00': 'v2', 'cr-02': 'v2', 'cr-03': 'v2', 'cr-05': 'v3', 'cr-14': 'v3' };
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 

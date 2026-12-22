@@ -21,7 +21,7 @@ export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/PG';
 const VER = { 'pg-00-2': 'v2', 'pg-02-1': 'v2', 'pg-02-2': 'v2','pg-00-3': 'v2', 'pg-00-4': 'v2', 'pg-01-3': 'v2', 'pg-04-1': 'v2', 'pg-04-2': 'v2', 'pg-04-3': 'v2', 'pg-04-4': 'v2', 'pg-lab-4': 'v2', 'pg-16-3': 'v2' };
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.toUpperCase().replace(/^PG-0?(\d+)-(\d+)$/, 'PG $1.$2');
 

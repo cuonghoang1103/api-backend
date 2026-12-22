@@ -21,7 +21,7 @@ export const CDN_ROOT = 'https://media.cuongthai.com/images/academy/API';
 const VER = { 'api-01-3': 'v2', 'api-02-3': 'v2', 'api-03-3': 'v2', 'api-04-2': 'v2', 'api-05-1': 'v2', 'api-08-3': 'v2', 'api-10-6': 'v2', 'api-lab-10': 'v2' };
 
 const pad = (n) => String(n).padStart(3, '0');
-const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+const attr = (s) => String(s).replace(/<[^>]+>/g, '').replace(/&(?!(?:[a-z][a-z0-9]*|#x?[0-9a-f]+);)/gi, '&amp;').replace(/"/g, '&quot;');
 export const img = (deck, n) => `${CDN_ROOT}/${VER[deck] || 'v1'}/${deck}/${pad(n)}.webp`;
 const code = (deck) => deck.toUpperCase().replace(/^API-0?(\d+)-(\d+)$/, 'API $1.$2').replace(/^API-LAB-(\d+)$/, 'API Lab $1');
 

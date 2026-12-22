@@ -10,7 +10,7 @@ import { NotFoundError } from '../middleware/errorHandler.js';
 import { ROADMAP_SEED } from './roadmap.seed.js';
 import { docNoiDung, khoaBuoc, type BaiHocLienKet } from './roadmap.noiDung.js';
 import { demBuoc, LUAT_LO_TRINH, nhomLoTrinh, quyXong } from './roadmap.nhom.js';
-import { docHinh, docSoDo, soDoCacBuoc, tenNganChang, toanCanh, tongPhut, type BuocVao, type NhomLoTrinhId, type SoDoBuocDto } from './roadmap.soDo.js';
+import { docHinh, docSoDo, soDoCacBuoc, tenNganChang, TOAN_CANH, toanCanh, tongPhut, type BuocVao, type NhomLoTrinhId, type SoDoBuocDto } from './roadmap.soDo.js';
 
 export interface ResourceItem { type: string; title: string; url: string; premium?: boolean; }
 export interface RoadmapNodeDto extends SoDoBuocDto {
@@ -137,6 +137,9 @@ export async function listRoadmaps(userId?: number): Promise<{ role: RoadmapList
     return tongPhut(vao, soDoCacBuoc(vao, docSoDo(r.slug)));
   };
   const coThat = new Set(rows.map((r) => r.slug));
+  // Thứ tự trong nhóm = thứ tự khai ở TOAN_CANH (nên học trước đứng trước); lộ trình chưa khai xếp cuối theo sortOrder.
+  const thuTu = new Map(Object.keys(TOAN_CANH).map((k, i) => [k, i]));
+  rows.sort((a, b) => (thuTu.get(a.slug) ?? 999) - (thuTu.get(b.slug) ?? 999));
   const map = (r: (typeof rows)[number]): RoadmapListItem => {
     const l = demLai.get(r.id);
     const d = theoId.get(r.id);

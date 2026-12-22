@@ -59,7 +59,7 @@ describe('Admin đổi quyền khoá học', { skip: !RUN }, () => {
       uid[n] = u.id;
       token[n] = jwt.sign({ userId: u.id, username: u.username, email: u.email, roles: n === 'admin' ? ['ROLE_ADMIN'] : [], roleVersion: 0 }, config.jwtSecret);
     }
-    semesterId = (await prisma.semester.create({ data: { name: tag, code: tag, ordinal: 98 } as any })).id;
+    semesterId = (await prisma.semester.create({ data: { name: tag, code: tag, ordinal: 100_000 + Math.floor(Math.random() * 1e9) } as any })).id;
     for (const k of ['c', 'a'] as const) {
       const c = await prisma.course.create({
         data: { slug: `${tag}-${k}`, title: `${k} ${tag}`, status: 'PUBLISHED', isPublished: true, accessType: 'FREE', isFree: true, semesterId: k === 'a' ? semesterId : null,

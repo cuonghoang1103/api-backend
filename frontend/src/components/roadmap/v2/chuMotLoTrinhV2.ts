@@ -78,6 +78,14 @@ export function linkCu(
 
 export const CHU_MOT_LO_TRINH_V2 = {
   vi: {
+    // Bảng bước trong sơ đồ (22/12/2026)
+    xemSoDo: 'Xem dạng sơ đồ',
+    lamDuocTieuDe: 'Học xong bạn làm được',
+    canTruocTieuDe: 'Cần biết trước',
+    dungLaiTieuDe: 'Sẽ dùng lại ở',
+    thucHanhTieuDe: 'Thực hành',
+    tuKiemTraTieuDe: 'Tự kiểm tra',
+
     // Breadcrumb & navigation
     breadcrumbNhan: 'Breadcrumb',
     trangChu: 'Trang chủ',
@@ -173,6 +181,12 @@ export const CHU_MOT_LO_TRINH_V2 = {
   },
   en: {
     // Breadcrumb & navigation
+    xemSoDo: 'Open as a map',
+    lamDuocTieuDe: 'After this step you can',
+    canTruocTieuDe: 'Know first',
+    dungLaiTieuDe: 'Used again in',
+    thucHanhTieuDe: 'Practice',
+    tuKiemTraTieuDe: 'Check yourself',
     breadcrumbNhan: 'Breadcrumb',
     trangChu: 'Home',
     loTrinh: 'Learning paths',

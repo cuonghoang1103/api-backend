@@ -25,6 +25,7 @@ import { demTienDo, khoiHoc, LESSON_KIND, T, type Lang, type Strings } from './r
 import StepPanel from './StepPanel';
 import { useUiV2 } from '@/lib/useUiV2';
 import TrangMotLoTrinhV2 from './v2/TrangMotLoTrinhV2';
+import SoDoLoTrinh from './so-do/SoDoLoTrinh';
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 // Chặng dài hơn NGUONG bước thì mở sẵn MO_SAN bước, phần còn lại bấm mới hiện.
@@ -138,6 +139,9 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
   const [moRong, setMoRong] = useState<Set<number>>(new Set());
   const [dong, setDong] = useState<Set<number>>(new Set());
   const [changDangXem, setChangDangXem] = useState<number | null>(null);
+  // Sơ đồ là cách xem mặc định (22/12/2026); `?kieu=cu` giữ trang danh sách bước cũ làm đường lùi.
+  const [kieuCu, setKieuCu] = useState(false);
+  useEffect(() => { setKieuCu(new URLSearchParams(window.location.search).get('kieu') === 'cu'); }, []);
 
   useEffect(() => {
     let alive = true;
@@ -262,6 +266,11 @@ export default function RoadmapDetail({ slug }: { slug: string }) {
 
   const LOC: Array<[Loc, string]> = [['all', s.fAll], ['todo', s.fTodo], ['linked', s.fLinked], ['core', s.fCore]];
 
+  if (uiV2 && !kieuCu && (loading || data)) return (
+    <SoDoLoTrinh slug={slug} lang={lang} s={s} loading={loading} data={data} done={done} toggling={toggling}
+      toggleDone={toggleDone} activeId={activeId} setActiveId={setActiveId} isAuthenticated={isAuthenticated}
+      currentId={currentId} khoaPhu={khoaPhu} />
+  );
   if (uiV2) return (
     <TrangMotLoTrinhV2 slug={slug} lang={lang} s={s} loading={loading} data={data} done={done} toggling={toggling}
       toggleDone={toggleDone} activeId={activeId} setActiveId={setActiveId} isAuthenticated={isAuthenticated}

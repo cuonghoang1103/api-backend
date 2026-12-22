@@ -14,6 +14,11 @@ import { SectionShell, SpeakerButton } from '@/components/language/primitives';
 import { usePro } from '@/hooks/usePro';
 import { useSpeech } from '@/hooks/useSpeech';
 import type { VocabLang } from '@/lib/notesTts';
+import { loiMayChu, tenTieng, useChu, useTieng } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_VIET } from '@/app/language/chu/viet';
+
+type Tx = (typeof CHU_VIET)['vi'];
 
 function speakLang(code: string): VocabLang | undefined {
   const c = (code || '').toLowerCase();
@@ -23,17 +28,17 @@ function speakLang(code: string): VocabLang | undefined {
   return undefined;
 }
 
-const LANG_LABEL: Record<string, string> = { ja: 'Tiếng Nhật', zh: 'Tiếng Trung', en: 'Tiếng Anh', ko: 'Tiếng Hàn', fr: 'Tiếng Pháp' };
-
-const TONES = [
-  { key: '', label: 'Tự nhiên' },
-  { key: 'trang trọng, lịch sự', label: 'Trang trọng' },
-  { key: 'thân mật, đời thường', label: 'Thân mật' },
-  { key: 'ngắn gọn, súc tích', label: 'Ngắn gọn' },
-  { key: 'văn phong email công việc', label: 'Email công việc' },
-];
+const TONES = (tx: Tx) => ([
+  { key: '', label: tx.tuNhien },
+  { key: 'trang trọng, lịch sự', label: tx.trangTrong },
+  { key: 'thân mật, đời thường', label: tx.thanMat },
+  { key: 'ngắn gọn, súc tích', label: tx.ngan },
+  { key: 'văn phong email công việc', label: tx.email },
+]);
 
 export default function TranslatePage() {
+  const tx = useChu(CHU_VIET);
+  const nt = useTieng();
   const code = String(useParams().code);
   const router = useRouter();
   const { isPro } = usePro();
@@ -50,14 +55,14 @@ export default function TranslatePage() {
 
   useEffect(() => () => { if (autoStop.current) clearTimeout(autoStop.current); }, []);
 
-  const target = LANG_LABEL[code.toLowerCase()] || 'ngôn ngữ đang học';
+  const target = tenTieng(code, nt, tx.dangHocNn);
   const forceLang = speakLang(code);
   // TTS only covers the target languages (VocabLang has no vi-VN), so the
   // speaker only appears when the output IS the target language.
   const outLang = direction === 'to' ? forceLang : undefined;
   const canSpeak = direction === 'to' && !!forceLang;
-  const srcLabel = direction === 'to' ? 'Tiếng Việt' : target;
-  const dstLabel = direction === 'to' ? target : 'Tiếng Việt';
+  const srcLabel = direction === 'to' ? tx.tiengViet : target;
+  const dstLabel = direction === 'to' ? target : tx.tiengViet;
 
   const swap = () => {
     setDirection((d) => (d === 'to' ? 'from' : 'to'));
@@ -80,7 +85,7 @@ export default function TranslatePage() {
         const said = r.data.data?.text?.trim();
         if (said) setText((t) => (t ? `${t} ${said}` : said));
       } catch {
-        toast.error('Không nhận dạng được giọng nói.');
+        toast.error(tx.loiGiongNoi);
       } finally {
         setTranscribing(false);
       }
@@ -98,7 +103,7 @@ export default function TranslatePage() {
       const r = await languageApi.translate({ languageCode: code, text, direction, tone: tone || undefined });
       setResult(r.data.data ?? null);
     } catch (e: unknown) {
-      setError((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không dịch được, thử lại sau.');
+      setError(loiMayChu(e, nt, tx.loiDich));
     } finally {
       setLoading(false);
     }
@@ -107,9 +112,9 @@ export default function TranslatePage() {
   const copy = async (s: string) => {
     try {
       await navigator.clipboard.writeText(s);
-      toast.success('Đã sao chép');
+      toast.success(tx.daChep);
     } catch {
-      toast.error('Không sao chép được.');
+      toast.error(tx.loiChep);
     }
   };
 
@@ -118,27 +123,25 @@ export default function TranslatePage() {
     const body = [
       `### ${srcLabel}\n${text.trim()}`,
       `### ${dstLabel}\n${result.translation}${result.reading ? `\n\n*${result.reading}*` : ''}`,
-      result.literal ? `**Nghĩa sát:** ${result.literal}` : '',
-      result.notes ? `### Ghi chú\n${result.notes}` : '',
+      result.literal ? tx.mdNghiaSat(result.literal) : '',
+      result.notes ? tx.mdGhiChu(result.notes) : '',
       result.alternatives.length
-        ? `### Cách nói khác\n${result.alternatives.map((a) => `- ${a.text}${a.note ? ` — ${a.note}` : ''}`).join('\n')}`
+        ? tx.mdCachKhac(result.alternatives.map((a) => `- ${a.text}${a.note ? ` — ${a.note}` : ''}`).join('\n'))
         : '',
     ].filter(Boolean).join('\n\n');
     try {
-      await notebookApi.save({ code, title: text.trim().slice(0, 60) || 'Bản dịch', kind: 'translate', body });
+      await notebookApi.save({ code, title: text.trim().slice(0, 60) || tx.banDich, kind: 'translate', body });
       setSaved(true);
-      toast.success('Đã lưu vào sổ tay');
+      toast.success(tx.daLuuSoTay);
     } catch (e: unknown) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không lưu được.');
+      toast.error(loiMayChu(e, nt, tx.loiLuu));
     }
   };
 
   return (
-    <SectionShell code={code} title="Dịch văn bản" icon={<Languages className="text-ao-phu" />}>
+    <SectionShell code={code} title={tx.dichVanBan} icon={<Languages className="text-ao-phu" />}>
       <div className="mx-auto max-w-2xl space-y-4">
-        <p className="text-sm text-text-muted">
-          Dịch hai chiều chuẩn ngữ pháp — kèm phiên âm, nghĩa sát từng phần, ghi chú ngữ pháp và các cách diễn đạt khác để bạn học được từ bản dịch.
-        </p>
+        <p className="text-sm text-text-muted">{tx.dichMo}</p>
 
         {/* Direction */}
         <div className="flex items-center justify-center gap-2 rounded-2xl bg-[var(--bg-surface)] p-2 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
@@ -146,7 +149,7 @@ export default function TranslatePage() {
           <button
             type="button"
             onClick={swap}
-            aria-label="Đảo chiều dịch"
+            aria-label={tx.daoChieu}
             className="rounded-full bg-ao-phu/15 p-2 text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/25"
           >
             <ArrowLeftRight size={16} />
@@ -156,7 +159,7 @@ export default function TranslatePage() {
 
         {/* Tone */}
         <div className="flex flex-wrap gap-1.5">
-          {TONES.map((t) => (
+          {TONES(tx).map((t) => (
             <button
               key={t.key}
               type="button"
@@ -176,7 +179,7 @@ export default function TranslatePage() {
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder={direction === 'to' ? 'Enter Vietnamese text to translate…' : `Enter text to translate…`}
+            placeholder={direction === 'to' ? tx.nhapTiengViet : tx.nhapCanDich}
             rows={6}
             className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 pr-11 text-sm text-text-primary outline-none focus:border-ao-phu/60"
           />
@@ -185,7 +188,7 @@ export default function TranslatePage() {
               type="button"
               onClick={toggleMic}
               disabled={transcribing}
-              aria-label={recording ? 'Dừng ghi âm' : 'Nhập bằng giọng nói'}
+              aria-label={recording ? tx.dungGhi : tx.nhapGiongNoi}
               className={`absolute right-2 top-2 rounded-full p-2 ring-1 transition disabled:opacity-60 ${
                 recording
                   ? 'animate-pulse bg-ao-nhan/20 text-ao-nhan ring-ao-nhan/40'
@@ -198,7 +201,7 @@ export default function TranslatePage() {
         </div>
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-text-muted">{text.trim().length} ký tự</span>
+          <span className="text-xs text-text-muted">{tx.soKyTu(text.trim().length)}</span>
           <button
             type="button"
             onClick={run}
@@ -206,7 +209,7 @@ export default function TranslatePage() {
             className="inline-flex items-center gap-1.5 rounded-full bg-ao-phu/15 px-4 py-2 text-sm font-semibold text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/25 disabled:opacity-50"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-            {loading ? 'Đang dịch…' : 'Dịch'}
+            {loading ? tx.dangDich : tx.dich}
             {!isPro && <span className="rounded-full bg-ao-phu/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
           </button>
         </div>
@@ -227,7 +230,7 @@ export default function TranslatePage() {
                 <button
                   type="button"
                   onClick={() => copy(result.translation)}
-                  aria-label="Sao chép bản dịch"
+                  aria-label={tx.chepBanDich}
                   className="ml-auto rounded-full p-1.5 text-text-muted transition hover:text-ao-phu"
                 >
                   <Copy size={14} />
@@ -239,21 +242,22 @@ export default function TranslatePage() {
 
             {result.literal && (
               <div className="rounded-xl bg-[var(--bg-surface)] p-3 ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
-                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">Nghĩa sát từng phần</h3>
+                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.nghiaTungPhan}</h3>
                 <p className="text-sm text-text-secondary">{result.literal}</p>
               </div>
             )}
 
             {result.notes && (
               <div className="rounded-xl bg-ao-nhan/10 p-3 ring-1 ring-ao-nhan/30">
-                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ao-nhan">Ghi chú ngữ pháp</h3>
+                <h3 className="mb-1 text-xs font-semibold uppercase tracking-wide text-ao-nhan">{tx.ghiChuNp}</h3>
+                <GhiChuTiengViet chu={result.notes} className="mb-1 text-xs text-text-muted" />
                 <p className="whitespace-pre-wrap text-sm text-text-secondary">{result.notes}</p>
               </div>
             )}
 
             {result.alternatives.length > 0 && (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">Cách nói khác</h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.cachKhac}</h3>
                 <ul className="space-y-2">
                   {result.alternatives.map((a, i) => (
                     <li key={i} className="rounded-xl bg-[var(--bg-surface)] p-3 text-sm ring-1 ring-[var(--border-color)] shadow-[var(--shadow-md)]">
@@ -274,7 +278,7 @@ export default function TranslatePage() {
               disabled={saved}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-phu hover:ring-ao-phu/40'}`}
             >
-              {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
+              {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuuSoTay : tx.luuSoTay}
             </button>
           </div>
         )}

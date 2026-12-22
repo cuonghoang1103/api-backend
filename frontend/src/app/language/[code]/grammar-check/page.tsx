@@ -13,6 +13,11 @@ import { languageApi, notebookApi, type GrammarCheckResult, type GrammarIssue } 
 import { SectionShell, ProgressRing, SpeakerButton } from '@/components/language/primitives';
 import { usePro } from '@/hooks/usePro';
 import type { VocabLang } from '@/lib/notesTts';
+import { loiMayChu, useChu, useTieng } from '@/app/language/chu/chung';
+import { GhiChuTiengViet } from '@/app/language/chu/GhiChuTiengViet';
+import { CHU_VIET } from '@/app/language/chu/viet';
+
+type Tx = (typeof CHU_VIET)['vi'];
 
 function speakLang(code: string): VocabLang | undefined {
   const c = (code || '').toLowerCase();
@@ -22,19 +27,21 @@ function speakLang(code: string): VocabLang | undefined {
   return undefined;
 }
 
-const VERDICT: Record<GrammarCheckResult['verdict'], { label: string; cls: string }> = {
-  good: { label: 'Chuẩn', cls: 'text-ao-dung' },
-  ok: { label: 'Khá — còn vài chỗ nên sửa', cls: 'text-ao-phu' },
-  poor: { label: 'Nhiều lỗi cần sửa', cls: 'text-ao-cam' },
-};
+const VERDICT = (tx: Tx): Record<GrammarCheckResult['verdict'], { label: string; cls: string }> => ({
+  good: { label: tx.chuan, cls: 'text-ao-dung' },
+  ok: { label: tx.khaSua, cls: 'text-ao-phu' },
+  poor: { label: tx.nhieuLoi, cls: 'text-ao-cam' },
+});
 
-const SEVERITY: Record<GrammarIssue['severity'], { label: string; cls: string; ring: string }> = {
-  error: { label: 'Lỗi', cls: 'text-ao-nhan', ring: 'ring-ao-nhan/30' },
-  warning: { label: 'Chưa tự nhiên', cls: 'text-ao-cam', ring: 'ring-ao-cam/30' },
-  style: { label: 'Văn phong', cls: 'text-ao-phu', ring: 'ring-ao-phu/30' },
-};
+const SEVERITY = (tx: Tx): Record<GrammarIssue['severity'], { label: string; cls: string; ring: string }> => ({
+  error: { label: tx.loi, cls: 'text-ao-nhan', ring: 'ring-ao-nhan/30' },
+  warning: { label: tx.chuaTuNhien, cls: 'text-ao-cam', ring: 'ring-ao-cam/30' },
+  style: { label: tx.vanPhong, cls: 'text-ao-phu', ring: 'ring-ao-phu/30' },
+});
 
 export default function GrammarCheckPage() {
+  const tx = useChu(CHU_VIET);
+  const nt = useTieng();
   const code = String(useParams().code);
   const router = useRouter();
   const { isPro } = usePro();
@@ -45,7 +52,7 @@ export default function GrammarCheckPage() {
   const [saved, setSaved] = useState(false);
 
   const forceLang = speakLang(code);
-  const v = result ? VERDICT[result.verdict] : null;
+  const v = result ? VERDICT(tx)[result.verdict] : null;
   const clean = result != null && result.issues.length === 0;
 
   const check = async () => {
@@ -58,7 +65,7 @@ export default function GrammarCheckPage() {
       const r = await languageApi.grammarCheck({ languageCode: code, text });
       setResult(r.data.data ?? null);
     } catch (e: unknown) {
-      setError((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không kiểm tra được, thử lại sau.');
+      setError(loiMayChu(e, nt, tx.loiKiemTra));
     } finally {
       setLoading(false);
     }
@@ -67,49 +74,47 @@ export default function GrammarCheckPage() {
   const copy = async (s: string) => {
     try {
       await navigator.clipboard.writeText(s);
-      toast.success('Đã sao chép');
+      toast.success(tx.daChep);
     } catch {
-      toast.error('Không sao chép được.');
+      toast.error(tx.loiChep);
     }
   };
 
   const saveToNotebook = async () => {
     if (!result || saved) return;
     const body = [
-      `### Văn bản gốc\n${text.trim()}`,
-      `**Đánh giá:** ${result.score}/100 — ${VERDICT[result.verdict].label}`,
+      tx.mdVanBanGoc(text.trim()),
+      tx.mdDanhGia(result.score, VERDICT(tx)[result.verdict].label),
       result.summary ? `\n${result.summary}` : '',
       result.issues.length
-        ? `### Lỗi & sửa\n${result.issues.map((i) => `- [${SEVERITY[i.severity].label}${i.type ? ` · ${i.type}` : ''}] ${i.original ? `~~${i.original}~~ → ` : ''}${i.suggestion}${i.explanation ? `\n  ${i.explanation}` : ''}`).join('\n')}`
+        ? tx.mdLoiSua(result.issues.map((i) => `- [${SEVERITY(tx)[i.severity].label}${i.type ? ` · ${i.type}` : ''}] ${i.original ? `~~${i.original}~~ → ` : ''}${i.suggestion}${i.explanation ? `\n  ${i.explanation}` : ''}`).join('\n'))
         : '',
-      result.corrected ? `### Bản đã sửa\n${result.corrected}` : '',
+      result.corrected ? tx.mdDaSua(result.corrected) : '',
     ].filter(Boolean).join('\n\n');
     try {
-      await notebookApi.save({ code, title: text.trim().slice(0, 60) || 'Kiểm tra ngữ pháp', kind: 'grammar-check', body });
+      await notebookApi.save({ code, title: text.trim().slice(0, 60) || tx.kiemTraNp, kind: 'grammar-check', body });
       setSaved(true);
-      toast.success('Đã lưu vào sổ tay');
+      toast.success(tx.daLuuSoTay);
     } catch (e: unknown) {
-      toast.error((e as { response?: { data?: { message?: string } } })?.response?.data?.message || 'Không lưu được.');
+      toast.error(loiMayChu(e, nt, tx.loiLuu));
     }
   };
 
   return (
-    <SectionShell code={code} title="Kiểm tra ngữ pháp" icon={<SpellCheck className="text-ao-nhan" />}>
+    <SectionShell code={code} title={tx.kiemTraNp} icon={<SpellCheck className="text-ao-nhan" />}>
       <div className="mx-auto max-w-2xl space-y-4">
-        <p className="text-sm text-text-muted">
-          Dán đoạn văn bạn viết — AI soi từng lỗi ngữ pháp, chính tả và cách dùng từ, giải thích bằng tiếng Việt rồi trả lại bản đã sửa.
-        </p>
+        <p className="text-sm text-text-muted">{tx.kiemTraNpMo}</p>
 
         <textarea
           value={text}
           onChange={(e) => setText(e.target.value)}
-          placeholder="Paste text to check…"
+          placeholder={tx.danVanBan}
           rows={7}
           className="w-full rounded-xl border border-[var(--border-color)] bg-[var(--bg-primary)] px-3 py-2 text-sm text-text-primary outline-none focus:border-ao-nhan/60"
         />
 
         <div className="flex items-center justify-between">
-          <span className="text-xs text-text-muted">{text.trim().length} ký tự</span>
+          <span className="text-xs text-text-muted">{tx.soKyTu(text.trim().length)}</span>
           <button
             type="button"
             onClick={check}
@@ -117,7 +122,7 @@ export default function GrammarCheckPage() {
             className="inline-flex items-center gap-1.5 rounded-full bg-ao-nhan/15 px-4 py-2 text-sm font-semibold text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/25 disabled:opacity-50"
           >
             {loading ? <Loader2 size={16} className="animate-spin" /> : <Sparkles size={16} />}
-            {loading ? 'Đang kiểm tra…' : 'Kiểm tra'}
+            {loading ? tx.dangKiemTra : tx.kiemTra}
             {!isPro && <span className="rounded-full bg-ao-nhan/25 px-1.5 py-0.5 text-[9px] font-bold uppercase leading-none">Pro</span>}
           </button>
         </div>
@@ -144,16 +149,15 @@ export default function GrammarCheckPage() {
             {clean ? (
               <div className="flex items-center gap-2 rounded-xl bg-ao-dung/10 p-3 text-ao-dung ring-1 ring-ao-dung/30">
                 <Check size={18} className="shrink-0" />
-                <p className="text-sm">Không tìm thấy lỗi nào — văn bản của bạn đã ổn.</p>
+                <p className="text-sm">{tx.khongLoi}</p>
               </div>
             ) : (
               <div className="space-y-2">
-                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">
-                  {result.issues.length} chỗ nên sửa
-                </h3>
+                <h3 className="text-xs font-semibold uppercase tracking-wide text-text-muted">{tx.soChoSua(result.issues.length)}</h3>
+                <GhiChuTiengViet chu={result.issues.map((i) => i.explanation ?? '').join(' ')} className="text-xs text-text-muted" />
                 <ul className="space-y-2">
                   {result.issues.map((it, i) => {
-                    const sv = SEVERITY[it.severity];
+                    const sv = SEVERITY(tx)[it.severity];
                     return (
                       <li key={i} className={`rounded-xl bg-[var(--bg-surface)] p-3 text-sm ring-1 ${sv.ring} shadow-[var(--shadow-md)]`}>
                         <div className="mb-1.5 flex flex-wrap items-center gap-1.5">
@@ -176,12 +180,12 @@ export default function GrammarCheckPage() {
             {result.corrected && (
               <div className="rounded-xl bg-ao-dung/10 p-3 ring-1 ring-ao-dung/30">
                 <div className="mb-1 flex items-center gap-2">
-                  <span className="text-xs font-semibold text-ao-dung">Bản đã sửa</span>
+                  <span className="text-xs font-semibold text-ao-dung">{tx.banDaSua}</span>
                   <SpeakerButton text={result.corrected} forceLang={forceLang} size={15} className="h-6 w-6" rate={0.9} />
                   <button
                     type="button"
                     onClick={() => copy(result.corrected)}
-                    aria-label="Sao chép bản đã sửa"
+                    aria-label={tx.chepDaSua}
                     className="ml-auto rounded-full p-1.5 text-text-muted transition hover:text-ao-dung"
                   >
                     <Copy size={14} />
@@ -197,7 +201,7 @@ export default function GrammarCheckPage() {
               disabled={saved}
               className={`inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-medium ring-1 transition disabled:opacity-70 ${saved ? 'bg-ao-dung/15 text-ao-dung ring-ao-dung/30' : 'bg-[var(--bg-surface)] text-text-secondary ring-[var(--border-color)] hover:text-ao-nhan hover:ring-ao-nhan/40'}`}
             >
-              {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? 'Đã lưu vào sổ tay' : 'Lưu vào sổ tay'}
+              {saved ? <Check size={15} /> : <BookmarkPlus size={15} />} {saved ? tx.daLuuSoTay : tx.luuSoTay}
             </button>
           </div>
         )}

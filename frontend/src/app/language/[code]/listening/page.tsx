@@ -21,6 +21,8 @@ import {
 } from '@/components/language/primitives';
 import { getMediaUrl } from '@/lib/utils';
 import { getYouTubeId } from '@/lib/videoEmbed';
+import { useChu, useMoiNhat } from '@/app/language/chu/chung';
+import { CHU_NGHE_DOC } from '@/app/language/chu/ngheDoc';
 
 const SPEEDS = [0.5, 0.75, 1, 1.25] as const;
 type Speed = (typeof SPEEDS)[number];
@@ -34,6 +36,7 @@ function fmtTime(s: number): string {
 
 // ─── Custom audio player (seek + speed + A-B loop) ─────────────────
 function AudioPlayer({ src }: { src: string }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [playing, setPlaying] = useState(false);
   const [current, setCurrent] = useState(0);
@@ -81,11 +84,11 @@ function AudioPlayer({ src }: { src: string }) {
     const el = audioRef.current;
     if (!el) return;
     if (el.paused) {
-      void el.play().catch(() => toast.error('Không phát được âm thanh'));
+      void el.play().catch(() => toast.error(tx.loiPhat));
     } else {
       el.pause();
     }
-  }, []);
+  }, [tx]);
 
   const seek = useCallback((v: number) => {
     const el = audioRef.current;
@@ -113,7 +116,7 @@ function AudioPlayer({ src }: { src: string }) {
         <button
           type="button"
           onClick={toggle}
-          aria-label={playing ? 'Tạm dừng' : 'Phát'}
+          aria-label={playing ? tx.tamDung : tx.phat}
           className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ao-nhan/20 text-ao-nhan ring-1 ring-ao-nhan/40 transition hover:bg-ao-nhan/30 focus:outline-none focus-visible:ring-2 focus-visible:ring-ao-nhan/60"
         >
           {playing ? <Pause size={20} /> : <Play size={20} className="translate-x-[1px]" />}
@@ -127,7 +130,7 @@ function AudioPlayer({ src }: { src: string }) {
             step={0.01}
             value={Math.min(current, duration || 0)}
             onChange={(e) => seek(Number(e.target.value))}
-            aria-label="Thanh tua"
+            aria-label={tx.thanhTua}
             className="w-full accent-ao-nhan"
           />
           <div className="mt-0.5 flex justify-between text-[11px] tabular-nums text-text-muted">
@@ -140,8 +143,7 @@ function AudioPlayer({ src }: { src: string }) {
       {/* Speed control */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1 text-xs text-text-muted">
-          <Gauge size={14} /> Tốc độ
-        </span>
+          <Gauge size={14} /> {tx.tocDo}</span>
         {SPEEDS.map((s) => (
           <button
             key={s}
@@ -162,33 +164,26 @@ function AudioPlayer({ src }: { src: string }) {
       {/* A-B loop */}
       <div className="mt-3 flex flex-wrap items-center gap-2">
         <span className="inline-flex items-center gap-1 text-xs text-text-muted">
-          <Repeat size={14} /> Lặp A-B
-        </span>
+          <Repeat size={14} /> {tx.lapAB}</span>
         <button
           type="button"
           onClick={() => setLoopA(current)}
           className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
-        >
-          Đặt A{loopA != null ? ` (${fmtTime(loopA)})` : ''}
-        </button>
+        >{tx.datA(loopA != null ? ` (${fmtTime(loopA)})` : '')}</button>
         <button
           type="button"
           onClick={() => setLoopB(current)}
           className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
-        >
-          Đặt B{loopB != null ? ` (${fmtTime(loopB)})` : ''}
-        </button>
+        >{tx.datB(loopB != null ? ` (${fmtTime(loopB)})` : '')}</button>
         {(loopA != null || loopB != null) && (
           <button
             type="button"
             onClick={clearLoop}
             className="rounded-full bg-[var(--bg-card)] px-2.5 py-1 text-xs font-medium text-text-muted ring-1 ring-[var(--border-color)] transition hover:text-text-primary"
-          >
-            Xoá A-B
-          </button>
+          >{tx.xoaAB}</button>
         )}
         {loopA != null && loopB != null && loopB <= loopA && (
-          <span className="text-[11px] text-ao-cam">B phải sau A</span>
+          <span className="text-[11px] text-ao-cam">{tx.bSauA}</span>
         )}
       </div>
     </div>
@@ -197,6 +192,7 @@ function AudioPlayer({ src }: { src: string }) {
 
 // ─── Comprehension question with spoiler answer ────────────────────
 function QuestionRow({ q, a }: { q: string; a: string }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const [shown, setShown] = useState(false);
   return (
     <li className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-md)]">
@@ -211,13 +207,14 @@ function QuestionRow({ q, a }: { q: string; a: string }) {
       >
         {a || '—'}
       </button>
-      {!shown && <p className="mt-1 text-[11px] text-text-muted">Chạm để hiện đáp án</p>}
+      {!shown && <p className="mt-1 text-[11px] text-text-muted">{tx.chamHienDapAn}</p>}
     </li>
   );
 }
 
 // ─── Lesson detail ─────────────────────────────────────────────────
 function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => void }) {
+  const tx = useChu(CHU_NGHE_DOC);
   const [showTranscript, setShowTranscript] = useState(false);
   const [showTranslation, setShowTranslation] = useState(false);
   const reduced = usePrefersReducedMotion();
@@ -244,8 +241,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
         onClick={onBack}
         className="inline-flex items-center gap-1.5 text-sm text-text-muted transition hover:text-ao-nhan"
       >
-        <ArrowLeft size={16} /> Danh sách bài nghe
-      </button>
+        <ArrowLeft size={16} /> {tx.dsBaiNghe}</button>
 
       <div className="card p-4 sm:p-5 shadow-[var(--shadow-md)]">
         <h2 className="mb-3 font-heading text-xl font-bold text-text-primary">{item.title}</h2>
@@ -263,7 +259,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
             />
           </div>
         ) : (
-          <p className="text-sm text-text-muted">Bài nghe này chưa có nguồn âm thanh.</p>
+          <p className="text-sm text-text-muted">{tx.chuaCoAm}</p>
         )}
 
         {/* Transcript reveal */}
@@ -275,8 +271,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
                 onClick={() => setShowTranscript(true)}
                 className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-surface)] px-3.5 py-1.5 text-sm font-medium text-ao-nhan ring-1 ring-ao-nhan/30 transition hover:bg-ao-nhan/10"
               >
-                <Eye size={15} /> Hiện transcript
-              </button>
+                <Eye size={15} /> {tx.hienTranscript}</button>
             ) : (
               <div className="rounded-xl border border-[var(--border-color)] bg-[var(--bg-surface)] p-3 shadow-[var(--shadow-md)]">
                 <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-text-primary">
@@ -290,8 +285,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
                         onClick={() => setShowTranslation(true)}
                         className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-card)] px-3.5 py-1.5 text-sm font-medium text-ao-phu ring-1 ring-ao-phu/30 transition hover:bg-ao-phu/10"
                       >
-                        <Eye size={15} /> Hiện bản dịch
-                      </button>
+                        <Eye size={15} /> {tx.hienBanDich}</button>
                     ) : (
                       <p className="whitespace-pre-wrap break-words text-sm leading-relaxed text-text-secondary">
                         {item.translation}
@@ -307,7 +301,7 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
         {/* Comprehension questions */}
         {item.questions && item.questions.length > 0 && (
           <div className="mt-5">
-            <h3 className="mb-2 text-sm font-semibold text-text-primary">Câu hỏi</h3>
+            <h3 className="mb-2 text-sm font-semibold text-text-primary">{tx.cauHoi}</h3>
             <ul className="space-y-2">
               {item.questions.map((qq, i) => (
                 <QuestionRow key={i} q={qq.question} a={qq.answer} />
@@ -321,6 +315,8 @@ function LessonDetail({ item, onBack }: { item: ListeningItem; onBack: () => voi
 }
 
 export default function ListeningPage() {
+  const tx = useChu(CHU_NGHE_DOC);
+  const txMoi = useMoiNhat(tx);
   const code = String(useParams().code);
   const [items, setItems] = useState<ListeningItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -338,7 +334,7 @@ export default function ListeningPage() {
         if (alive) setItems(all);
       })
       .catch(() => {
-        if (alive) toast.error('Không tải được danh sách bài nghe');
+        if (alive) toast.error(txMoi.current.loiTaiDs);
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -346,19 +342,19 @@ export default function ListeningPage() {
     return () => {
       alive = false;
     };
-  }, [code]);
+  }, [code, txMoi]);
 
   const selected = items.find((it) => it.id === selectedId) ?? null;
 
   return (
-    <SectionShell code={code} title="Nghe" icon={<Headphones size={26} className="text-ao-nhan" />}>
+    <SectionShell code={code} title={tx.nghe} icon={<Headphones size={26} className="text-ao-nhan" />}>
       {loading ? (
         <CardsSkeleton />
       ) : items.length === 0 ? (
         <EmptyState
           emoji="🎧"
-          title="Chưa có bài nghe"
-          hint="Nội dung luyện nghe cho ngôn ngữ này sẽ sớm được thêm vào."
+          title={tx.chuaCoBaiNghe}
+          hint={tx.chuaCoBaiNgheMo}
         />
       ) : (
         <AnimatePresence mode="wait">
@@ -391,7 +387,7 @@ export default function ListeningPage() {
                     <span className="block truncate font-medium text-text-primary">{it.title}</span>
                     <span className="text-xs text-text-muted">
                       {it.sourceType === 'YOUTUBE' ? 'YouTube' : 'Audio'}
-                      {it.questions && it.questions.length > 0 ? ` · ${it.questions.length} câu hỏi` : ''}
+                      {it.questions && it.questions.length > 0 ? tx.soCauHoi(it.questions.length) : ''}
                     </span>
                   </span>
                   <Play size={18} className="shrink-0 text-text-muted transition group-hover:text-ao-nhan" />

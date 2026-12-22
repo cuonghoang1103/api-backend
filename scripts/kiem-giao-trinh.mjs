@@ -83,6 +83,8 @@ export function kiemBai(d, html) {
     loiVan(`câu hỏi ${i + 1}`, `${c.hoi} ${c.dapAn[c.dung]} ${c.vi}`);
   }
   for (const n of d.nguon ?? []) if (!html.includes(n.url.replace(/&/g, '&amp;')) && !html.includes(n.url)) loi.push(`nguồn không có trong bài: ${n.url}`);
+  // Tiêu đề và nhãn hiện ra là chữ trơn: dấu ngược sẽ lòi nguyên hình.
+  for (const m of JSON.stringify([d.moXe, d.moPhong, d.lenh]).matchAll(/"(?:tieuDe|nhan|phu)":"([^"]*`[^"]*)"/g)) loi.push(`tiêu đề có dấu ngược: ${m[1]}`);
   if (/—/.test(JSON.stringify([d.moXe?.tieuDe, d.moPhong?.tieuDe, d.lenh?.tieuDe]))) loi.push('tiêu đề phần có dấu gạch dài');
   return loi;
 }

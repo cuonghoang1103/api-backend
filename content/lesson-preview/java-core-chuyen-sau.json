@@ -256,7 +256,7 @@
      "khoi": [
       {
        "kieu": "dem",
-       "tieuDe": "Số ngăn thật sự được chọn khi dùng `(n − 1) & hash`",
+       "tieuDe": "Số ngăn thật sự được chọn khi dùng (n − 1) & hash",
        "moTa": "Bảng 12 ngăn có mặt nạ 1011, bốn ngăn 4 tới 7 mãi mãi trống.",
        "nhom": [
         {

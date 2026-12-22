@@ -456,8 +456,8 @@ export default {
         }),
         mcq({
           prompt: B(
-            '<code>revalidateTag("posts")</code> in a Server Action does what?',
-            '<code>revalidateTag("posts")</code> trong một Server Action làm gì?',
+            '<code>updateTag("posts")</code> in a Server Action does what?',
+            '<code>updateTag("posts")</code> trong một Server Action làm gì?',
           ),
           options: [
             B('Deletes all posts from the database', 'Xoá mọi bài viết khỏi cơ sở dữ liệu'),
@@ -467,8 +467,8 @@ export default {
           ],
           correct: 3,
           explanation: EX(
-            'Fetches tagged with <code>next: { tags: ["posts"] }</code> can be invalidated together by <code>revalidateTag("posts")</code>, so all views depending on that data refresh — a targeted alternative to <code>revalidatePath</code>. It touches the cache, not the database.',
-            'Các fetch gắn <code>next: { tags: ["posts"] }</code> có thể bị vô hiệu cùng nhau bằng <code>revalidateTag("posts")</code>, nên mọi màn phụ thuộc dữ liệu đó được làm mới — một lựa chọn nhắm đích thay cho <code>revalidatePath</code>. Nó đụng cache, không đụng cơ sở dữ liệu.',
+            'Fetches tagged with <code>next: { tags: ["posts"] }</code> are expired together by <code>updateTag("posts")</code>, so the user sees the new data at once. It is a targeted alternative to <code>revalidatePath</code>, and it touches the cache, not the database. When a short delay is fine, Next.js 16 has <code>revalidateTag("posts", "max")</code>; the one-argument form no longer compiles.',
+            'Các fetch gắn <code>next: { tags: ["posts"] }</code> hết hạn cùng nhau khi gọi <code>updateTag("posts")</code>, nên người dùng thấy dữ liệu mới ngay. Đây là lựa chọn nhắm đích thay cho <code>revalidatePath</code>, và nó đụng cache, không đụng cơ sở dữ liệu. Chấp nhận trễ một chút thì Next.js 16 có <code>revalidateTag("posts", "max")</code>; dạng một đối số không còn biên dịch được.',
           ),
         }),
         mcq({

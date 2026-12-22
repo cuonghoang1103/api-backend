@@ -641,7 +641,7 @@ export default {
           "correctIndexes": [
             2
           ],
-          "explanation": "<div class=\"ml-en\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; is the standard mechanism for declaring default prop values in React, applicable to functional components as well.</p></div><div class=\"ml-vi\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; là cơ chế chuẩn để khai báo giá trị mặc định cho prop trong React, áp dụng được cho cả functional component.</p></div>"
+          "explanation": "<div class=\"ml-en\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; is the standard mechanism for declaring default prop values in React, applicable to functional components as well in React 18, the version in the course. React 19 ignores it on function components.</p></div><div class=\"ml-vi\"><p>&lt;code&gt;Component.defaultProps&lt;/code&gt; là cơ chế chuẩn để khai báo giá trị mặc định cho prop trong React, áp dụng được cho cả functional component ở React 18, bản môn học dùng. React 19 thì lờ nó đi ở function component.</p></div>"
         },
         {
           "kind": "MCQ",

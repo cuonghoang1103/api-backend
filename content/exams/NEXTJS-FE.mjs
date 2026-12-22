@@ -741,8 +741,8 @@ export default {
           ],
           correct: 0,
           explanation: EX(
-            'Middleware runs before a matched request reaches the route, so one <code>middleware.ts</code> can check the session cookie and redirect to <code>/login</code> for the whole <code>/admin</code> section — before any protected content renders.',
-            'Middleware chạy trước khi một request khớp tới được route, nên một <code>middleware.ts</code> có thể kiểm cookie phiên và chuyển tới <code>/login</code> cho cả mảng <code>/admin</code> — trước khi bất kỳ nội dung được bảo vệ nào render.',
+            'Middleware runs before a matched request reaches the route, so one <code>middleware.ts</code> can check the session cookie and redirect to <code>/login</code> for the whole <code>/admin</code> section (Next.js 16 renames the file <code>proxy.ts</code>; the old name still runs with a warning) — before any protected content renders.',
+            'Middleware chạy trước khi một request khớp tới được route, nên một <code>middleware.ts</code> có thể kiểm cookie phiên và chuyển tới <code>/login</code> cho cả mảng <code>/admin</code> (Next.js 16 đổi tên tệp thành <code>proxy.ts</code>; tên cũ vẫn chạy kèm cảnh báo) — trước khi bất kỳ nội dung được bảo vệ nào render.',
           ),
         }),
 
@@ -842,15 +842,15 @@ export default {
             'Cách đáng tin để đo độ nặng JavaScript của một route là…',
           ),
           options: [
-            B('The First Load JS number from next build', 'Con số First Load JS từ next build'),
+            B('The size Next.js writes to .next/diagnostics/route-bundle-stats.json', 'Kích thước Next.js ghi vào .next/diagnostics/route-bundle-stats.json'),
             B('Counting &lt;script&gt; tags in the HTML', 'Đếm số thẻ &lt;script&gt; trong HTML'),
             B('The HTML document size', 'Kích thước tài liệu HTML'),
             B('The number of imports in the file', 'Số lượng import trong file'),
           ],
           correct: 0,
           explanation: EX(
-            '<code>next build</code> prints per-route First Load JS — the real shipped bundle including shared chunks. Counting script tags misleads (preloads, chunks, inline runtime). A lesson learned measuring page weight on cuongthai.com.',
-            '<code>next build</code> in ra First Load JS theo từng route — bundle thật được gửi đi, gồm cả chunk dùng chung. Đếm thẻ script gây hiểu nhầm (preload, chunk, runtime nội tuyến). Một bài học rút ra khi đo độ nặng trang trên cuongthai.com.',
+            '<code>next build</code> writes the JavaScript size of every route, shared chunks included, into <code>.next/diagnostics/route-bundle-stats.json</code>. Up to Next.js 15 the same number stood in the First Load JS column of the build output; Next.js 16 no longer prints it. Counting script tags misleads (preloads, chunks, inline runtime). A lesson learned measuring page weight on cuongthai.com.',
+            '<code>next build</code> ghi kích thước JavaScript của từng route, gồm cả chunk dùng chung, vào <code>.next/diagnostics/route-bundle-stats.json</code>. Tới Next.js 15 con số đó nằm ở cột First Load JS trong output; Next.js 16 không in nữa. Đếm thẻ script gây hiểu nhầm (preload, chunk, runtime nội tuyến). Một bài học rút ra khi đo độ nặng trang trên cuongthai.com.',
           ),
         }),
 

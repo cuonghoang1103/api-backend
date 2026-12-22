@@ -815,12 +815,12 @@ export default {
             B('The number of components you wrote', 'Số component bạn đã viết'),
             B('The number of routes in the app', 'Số route trong ứng dụng'),
             B('The count of CSS classes', 'Số lượng class CSS'),
-            B('The First Load JS in the next build output', 'Chỉ số First Load JS trong kết quả next build'),
+            B('The size Next.js writes to .next/diagnostics/route-bundle-stats.json', 'Kích thước Next.js ghi vào .next/diagnostics/route-bundle-stats.json'),
           ],
           correct: 3,
           explanation: EX(
-            'Compare the per-route First Load JS across builds — that is the actual JavaScript shipped, including shared chunks. Component count or class count do not directly map to bundle size.',
-            'Hãy so sánh First Load JS theo từng route qua các lần build — đó là JavaScript thật được gửi đi, gồm cả chunk dùng chung. Số component hay số class không ánh xạ trực tiếp tới kích thước bundle.',
+            '<code>next build</code> writes the JavaScript size of every route, shared chunks included, into <code>.next/diagnostics/route-bundle-stats.json</code>. Up to Next.js 15 the same number stood in the First Load JS column of the build output; Next.js 16 no longer prints it. Compare it across builds. Component count or class count do not directly map to bundle size.',
+            '<code>next build</code> ghi kích thước JavaScript của từng route, gồm cả chunk dùng chung, vào <code>.next/diagnostics/route-bundle-stats.json</code>. Tới Next.js 15 con số đó nằm ở cột First Load JS trong output; Next.js 16 không in nữa. Hãy so nó qua các lần build. Số component hay số class không ánh xạ trực tiếp tới kích thước bundle.',
           ),
         }),
         // Ch19

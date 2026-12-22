@@ -898,13 +898,13 @@ export default {
           options: [
             B('The count of script tags in the HTML', 'Số thẻ script trong HTML'),
             B('The size of the rendered HTML document', 'Kích thước tài liệu HTML đã render'),
-            B('First Load JS from the next build output', 'First Load JS trong kết quả next build'),
+            B('The size Next.js writes to .next/diagnostics/route-bundle-stats.json', 'Kích thước Next.js ghi vào .next/diagnostics/route-bundle-stats.json'),
             B('The number of files in the app folder', 'Số file trong thư mục app'),
           ],
           correct: 2,
           explanation: EX(
-            '<code>next build</code> reports per-route First Load JS — the real bundle including shared chunks. Counting script tags or files, or the HTML size, all mislead about actual JavaScript weight, a lesson from measuring page weight on cuongthai.com.',
-            '<code>next build</code> báo First Load JS theo từng route — bundle thật gồm cả chunk dùng chung. Đếm thẻ script hay số file, hoặc kích thước HTML, đều gây hiểu nhầm về độ nặng JavaScript thật, một bài học từ việc đo độ nặng trang trên cuongthai.com.',
+            '<code>next build</code> writes the JavaScript size of every route, shared chunks included, into <code>.next/diagnostics/route-bundle-stats.json</code>. Up to Next.js 15 the same number stood in the First Load JS column of the build output; Next.js 16 no longer prints it. Counting script tags or files, or the HTML size, all mislead about actual JavaScript weight, a lesson from measuring page weight on cuongthai.com.',
+            '<code>next build</code> ghi kích thước JavaScript của từng route, gồm cả chunk dùng chung, vào <code>.next/diagnostics/route-bundle-stats.json</code>. Tới Next.js 15 con số đó nằm ở cột First Load JS trong output; Next.js 16 không in nữa. Đếm thẻ script hay số file, hoặc kích thước HTML, đều gây hiểu nhầm về độ nặng JavaScript thật, một bài học từ việc đo độ nặng trang trên cuongthai.com.',
           ),
         }),
       ],

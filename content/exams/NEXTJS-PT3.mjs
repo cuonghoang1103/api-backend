@@ -411,15 +411,15 @@ export default {
             'Bạn muốn biết JavaScript của một route thật sự nặng bao nhiêu. Cách đo đáng tin là…',
           ),
           options: [
-            B('The First Load JS reported by next build, not counting script tags in the HTML', 'Chỉ số First Load JS mà next build báo, không phải đếm thẻ script trong HTML'),
+            B('The size Next.js writes to .next/diagnostics/route-bundle-stats.json', 'Kích thước Next.js ghi vào .next/diagnostics/route-bundle-stats.json'),
             B('The size of the HTML document alone', 'Chỉ mỗi kích thước tài liệu HTML'),
             B('Counting the number of &lt;script&gt; tags on the page', 'Đếm số thẻ &lt;script&gt; trên trang'),
             B('The number of components in the file', 'Số component trong file'),
           ],
           correct: 0,
           explanation: EX(
-            '<code>next build</code> prints per-route "First Load JS" — the real bundle size including shared chunks. Counting <code>&lt;script&gt;</code> tags in the rendered HTML misleads (chunks, preloads, inline runtime). Measure with the build output, a lesson learned measuring page weight on cuongthai.com.',
-            '<code>next build</code> in ra "First Load JS" theo từng route — kích thước bundle thật, gồm cả chunk dùng chung. Đếm thẻ <code>&lt;script&gt;</code> trong HTML đã render dễ gây hiểu nhầm (chunk, preload, runtime nội tuyến). Hãy đo bằng kết quả build, một bài học rút ra khi đo độ nặng trang trên cuongthai.com.',
+            '<code>next build</code> writes the JavaScript size of every route, shared chunks included, into <code>.next/diagnostics/route-bundle-stats.json</code>. Up to Next.js 15 the same number stood in the First Load JS column of the build output; Next.js 16 no longer prints it. Counting <code>&lt;script&gt;</code> tags in the rendered HTML misleads (chunks, preloads, inline runtime). Measure from the build, a lesson learned measuring page weight on cuongthai.com.',
+            '<code>next build</code> ghi kích thước JavaScript của từng route, gồm cả chunk dùng chung, vào <code>.next/diagnostics/route-bundle-stats.json</code>. Tới Next.js 15 con số đó nằm ở cột First Load JS trong output; Next.js 16 không in nữa. Đếm thẻ <code>&lt;script&gt;</code> trong HTML đã render dễ gây hiểu nhầm (chunk, preload, runtime nội tuyến). Hãy đo bằng kết quả build, một bài học rút ra khi đo độ nặng trang trên cuongthai.com.',
           ),
         }),
 

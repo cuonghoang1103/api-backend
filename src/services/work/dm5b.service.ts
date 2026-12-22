@@ -100,7 +100,7 @@ export async function fillReport6(userId: number, projectId: number, input: { pa
   const r = fillUserGuide(doc, srs);
   if (!r) throw new BadRequestError(`Page DOC-${page.number} has no "User Manual" heading — use the Report 6 template`, 'WORK_NO_SECTION');
   if (!r.added.length) return { ...r, page: { number: page.number, title: page.title, version: page.currentVersion ?? null }, changed: false };
-  const updated = await updatePage(userId, projectId, page.number, { contentJson: doc, version: input.version ?? page.version, versionNote: `User manual frame from the SRS screens (${r.added.length} section${r.added.length === 1 ? '' : 's'} added)` });
+  const updated = await updatePage(userId, projectId, page.number, { contentJson: doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version, versionNote: `User manual frame from the SRS screens (${r.added.length} section${r.added.length === 1 ? '' : 's'} added)` });
   return { ...r, page: { number: page.number, title: page.title, version: (updated as { currentVersion?: number }).currentVersion ?? null }, changed: true };
 }
 
@@ -120,7 +120,7 @@ export async function supersedeAdr(userId: number, projectId: number, oldNum: nu
   const okB = markSupersedes(db, na);
   if (!okA) da.content = [{ type: 'paragraph', content: [{ type: 'text', text: `Status: Superseded by ${adrKey(nb)}`, marks: [{ type: 'bold' }] }] }, ...(da.content ?? [])];
   if (!okB) db.content = [...(db.content ?? []), { type: 'paragraph', content: [{ type: 'text', text: `Supersedes ${adrKey(na)}` }] }];
-  await updatePage(userId, projectId, oldNum, { contentJson: da, version: a.version, status: 'ARCHIVED', versionNote: `Superseded by ${adrKey(nb)}` });
-  await updatePage(userId, projectId, newNum, { contentJson: db, version: b.version, versionNote: `Supersedes ${adrKey(na)}` });
+  await updatePage(userId, projectId, oldNum, { contentJson: da, computedFrom: a.contentJson ?? undefined, version: a.version, status: 'ARCHIVED', versionNote: `Superseded by ${adrKey(nb)}` });
+  await updatePage(userId, projectId, newNum, { contentJson: db, computedFrom: b.contentJson ?? undefined, version: b.version, versionNote: `Supersedes ${adrKey(na)}` });
   return { superseded: adrKey(na), by: adrKey(nb), pages: { old: oldNum, new: newNum } };
 }

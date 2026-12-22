@@ -91,7 +91,7 @@ export async function assembleFinalPage(userId: number, projectId: number, input
   const checks = finalChecks(src, await finalFacts(projectId));
   if (!r.merged.length) return { ...r, page, changed: false, checks };
   const updated = await updatePage(userId, projectId, r7.number, {
-    contentJson: r.doc, version: input.version ?? page.version,
+    contentJson: r.doc, computedFrom: page.contentJson ?? undefined, version: input.version ?? page.version,
     versionNote: `Assembled final report from ${r.notes.join(', ')}`.slice(0, 500),
   });
   await auditProject(projectId, { actorId: userId, action: 'docs.assemble', targetType: 'page', targetId: page.id, summary: `Assembled Report 7 from ${r.merged.map((n) => `Report ${n}`).join(', ')}` });

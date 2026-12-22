@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Test — bộ kiểm trước khi đẩy đỏ vì một phép đo dưới 5 ms (TAIMAY2312)
+- **Triệu chứng:** sau lượt chín, `npm test` báo hỏng ở `toMau.test.ts`, trong khi lượt kiểm trước đó xanh và chạy lại ba lần đều đạt.
+- **Nguyên nhân:** test đo MỘT lần lấy từ bộ đệm và đòi dưới 5 ms; lúc đó máy Mac tải trên 200 nên hệ điều hành ngắt giữa chừng.
+- **Cách sửa:** lấy lần nhanh nhất trong 20 lần.
+- **Ảnh hưởng:** không có trên web; chỉ làm bước tự đẩy mã bỏ qua.
+- **Bài học:** test theo đồng hồ thì so lần nhanh nhất, hoặc đếm số lần tính lại, đừng tin một lần đo.
+
 ### 23/12/2026 — Khoá học, bài 🧰, Code Lab — lệnh CSDL mở cổng ra cả mạng với mật khẩu in sẵn (CONGCSDL2312)
 - **Triệu chứng:** người soát nêu: `-p 1433:1433`, `-p 5432:5432`… cho người cùng Wi-Fi đăng nhập bằng mật khẩu ghi trong bài. Có ở hơn 60 tệp nội dung. Bài 0.2 và Code Lab DBI202 còn dựng hai máy chủ khác tên, khác cổng, khác mật khẩu.
 - **Nguyên nhân:** Docker mặc định gắn cổng vào mọi giao diện mạng; bài Docker 8 dạy đúng điều đó nhưng lệnh cài ở các khoá khác chép từ mẫu phổ biến trên mạng.

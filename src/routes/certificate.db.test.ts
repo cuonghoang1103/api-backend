@@ -107,7 +107,7 @@ describe('chứng nhận (HTTP + CSDL)', { skip: !RUN ? 'không có CSDL' : fals
     it('một chương 80%, chương kia dưới ⇒ chưa; đủ cả hai ⇒ cấp ngay khi nộp quiz', async () => {
       const a = await goi(C, `/courses/lessons/${q1}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(10, 8), correct: 10 }) }); assert.equal(a.data.correct, 8); assert.equal(a.data.certificateNumber, undefined);
       const b = await goi(C, `/courses/lessons/${q2}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(5, 3) }) }); assert.equal(b.data.certificateNumber, undefined); assert.equal(await soTo(), 0);
-      const tq = await goi(C, '/certificates/tong-quan'); const d = tq.data.dangIn.find((x: any) => x.courseId === c); assert.equal(d.phanTram, 99, 'chưa cấp thì không ghi 100%'); assert.deepEqual([d.quiz.tong, d.quiz.dat], [2, 1]);
+      const tq = await goi(C, '/certificates/tong-quan'); const d = tq.data.dangIn.find((x: any) => x.courseId === c); assert.equal(d.phanTram, 99, 'chưa cấp thì không ghi 100%'); assert.deepEqual([d.quiz.tong, d.quiz.dat], [2, 1]); assert.match(d.hocTiep, new RegExp(`lessonId=${q2}$`), 'dẫn thẳng tới quiz còn thiếu');
       const [x, y] = await Promise.all([goi(C, `/courses/lessons/${q2}/quiz/submit`, { method: 'POST', body: JSON.stringify({ answers: lam(5, 4) }) }), goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })]);
       assert.match(x.data.certificateNumber, /^CT-\d{4}-[2-9A-HJKMNP-Z]{8}$/); assert.ok([200, 409].includes(y.status)); assert.equal(await soTo(), 1, 'hai lời gọi song song vẫn một tờ');
       assert.equal((await goi(C, `/certificates/xin-cap/${c}`, { method: 'POST' })).data.certificateNumber, x.data.certificateNumber, 'gọi lại trả đúng tờ cũ');

@@ -7,21 +7,22 @@ import { prisma } from '../../config/database.js';
 import { chamBaiNop } from '../course/nopQuiz.js';
 
 export const NGUONG_QUIZ = 80;
-export interface ChuongQuiz { id: number; ten: string; phanTram: number; dat: boolean }
+export interface ChuongQuiz { id: number; ten: string; phanTram: number; dat: boolean; /** Bài quiz điểm thấp nhất của chương, để dẫn thẳng tới chỗ cần làm lại. */ baiYeu: number }
 export interface TinhTrang { tongBai: number; xongBai: number; chuong: ChuongQuiz[]; quizTrungBinh: number | null; duBai: boolean; duQuiz: boolean; du: boolean }
 
 interface BaiQuiz { lessonId: number; chuongId: number; tenChuong: string; soCau: number }
 /** THUẦN: gộp điểm theo chương. `tot` = tỉ lệ đúng tốt nhất (0–1) theo mã bài. */
 export function gopChuong(quiz: BaiQuiz[], tot: Map<number, number>): { chuong: ChuongQuiz[]; trungBinh: number | null } {
-  const m = new Map<number, { ten: string; dung: number; tong: number }>(); let D = 0; let T = 0;
+  const m = new Map<number, { ten: string; dung: number; tong: number; yeu: number; tiLe: number }>(); let D = 0; let T = 0;
   for (const q of quiz) {
     if (q.soCau <= 0) continue;
-    const c = m.get(q.chuongId) ?? { ten: q.tenChuong, dung: 0, tong: 0 }; const d = Math.min(1, Math.max(0, tot.get(q.lessonId) ?? 0)) * q.soCau;
+    const c = m.get(q.chuongId) ?? { ten: q.tenChuong, dung: 0, tong: 0, yeu: q.lessonId, tiLe: 2 }; const t = Math.min(1, Math.max(0, tot.get(q.lessonId) ?? 0)); const d = t * q.soCau;
+    if (t < c.tiLe) { c.tiLe = t; c.yeu = q.lessonId; }
     c.dung += d; c.tong += q.soCau; D += d; T += q.soCau; m.set(q.chuongId, c);
   }
   // Làm tròn XUỐNG: 79,9% chưa phải 80%. Cộng epsilon để 0,8 lưu nhị phân không thành 79.
   const pt = (a: number, b: number) => Math.floor((a / b) * 100 + 1e-9);
-  return { chuong: [...m].map(([id, c]) => ({ id, ten: c.ten, phanTram: pt(c.dung, c.tong), dat: pt(c.dung, c.tong) >= NGUONG_QUIZ })), trungBinh: T ? pt(D, T) : null };
+  return { chuong: [...m].map(([id, c]) => ({ id, ten: c.ten, phanTram: pt(c.dung, c.tong), dat: pt(c.dung, c.tong) >= NGUONG_QUIZ, baiYeu: c.yeu })), trungBinh: T ? pt(D, T) : null };
 }
 
 /** `chiKhiDuBai`: chưa học đủ bài thì khỏi đọc đề quiz (gọi sau mỗi lần nộp quiz, mỗi lần đánh dấu bài). */

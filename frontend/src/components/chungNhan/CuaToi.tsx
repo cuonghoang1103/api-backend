@@ -18,7 +18,7 @@ const CHU = {
   vi: {
     h: 'Chứng nhận', dang: 'Đang tải tờ của bạn…', loi: 'Chưa tải được trang này.', lai: 'Thử lại',
     inDuoc: (p: number) => `Tờ này đã in được ${p}%`, inPhu: 'Học tới đâu, tờ giấy in tới đó. In đủ thì được đóng dấu và mang tên bạn.',
-    duBai: (n: number) => `Học đủ ${n} bài`, xongBai: (n: number) => `Đã xong ${n} bài`, quiz: (n: number) => `Quiz mỗi chương từ ${n}%`, quizPhu: (d: number, t: number) => `Đạt ${d} trên ${t} chương. Làm lại bao nhiêu lần cũng được`, conQuiz: (t: string) => `Còn thiếu: ${t}`,
+    duBai: (n: number) => `Học đủ ${n} bài`, xongBai: (n: number) => `Đã xong ${n} bài`, quiz: (n: number) => `Quiz mỗi chương từ ${n}%`, quizPhu: (d: number, t: number) => `Đạt ${d} trên ${t} chương. Làm lại bao nhiêu lần cũng được`, conQuiz: (t: string) => `Còn thiếu: ${t}`, quizCu: 'Quiz làm trước 22/12/2026 chưa được lưu điểm, làm lại một lượt là được.',
     hocTiep: (t: string) => `Học tiếp ${t}`, lamQuiz: 'Làm quiz còn thiếu', nhan: 'Nhận tờ này', nhanLoi: 'Chưa cấp được, thử lại sau ít phút.',
     moi: (k: string) => k, moiPhu: (n: string) => `Tờ mới nhất của bạn, cấp ngày ${n}. Ai có đường dẫn đều kiểm được.`, moiKin: (n: string) => `Tờ mới nhất của bạn, cấp ngày ${n}. Đang để riêng tư.`, quizTb: (n: number) => `Quiz trung bình ${n}%`, quizTbPhu: 'Mỗi chương từ 80%, lấy lần làm tốt nhất', boBai: 'Học đủ các bài của khoá', capCu: 'Cấp trước ngày 23/12/2026', mo: 'Mở tờ này', biThu: 'Đã thu hồi', kin: 'Riêng tư',
     batDau: 'Tờ đầu tiên của bạn bắt đầu ở đây', batDauPhu: 'Chọn một khoá. Học xong bài nào, tờ giấy in thêm phần đó. Đủ bài và đạt quiz thì được đóng dấu.', chon: (t: string) => `Bắt đầu ${t}`, khoaKhac: 'Xem mọi khoá', goiY: 'Bắt đầu từ một khoá', goiYPhu: 'Bốn khoá đầu của lộ trình, học miễn phí', soBai: (n: number) => `${n} bài`,
@@ -29,7 +29,7 @@ const CHU = {
   en: {
     h: 'Certificates', dang: 'Loading your certificates…', loi: 'Could not load this page.', lai: 'Try again',
     inDuoc: (p: number) => `${p}% of this certificate is printed`, inPhu: 'It prints as you learn. Once complete, it is stamped and carries your name.',
-    duBai: (n: number) => `Complete all ${n} lessons`, xongBai: (n: number) => (n === 1 ? '1 lesson done' : `${n} lessons done`), quiz: (n: number) => `At least ${n}% in every chapter quiz`, quizPhu: (d: number, t: number) => `${d} of ${t} chapters passed. Retake as often as you like`, conQuiz: (t: string) => `Still to pass: ${t}`,
+    duBai: (n: number) => `Complete all ${n} lessons`, xongBai: (n: number) => (n === 1 ? '1 lesson done' : `${n} lessons done`), quiz: (n: number) => `At least ${n}% in every chapter quiz`, quizPhu: (d: number, t: number) => `${d} of ${t} chapters passed. Retake as often as you like`, conQuiz: (t: string) => `Still to pass: ${t}`, quizCu: 'Quiz scores from before 22 December 2026 were not saved, so one more attempt is all it takes.',
     hocTiep: (t: string) => `Continue ${t}`, lamQuiz: 'Take the remaining quizzes', nhan: 'Claim this certificate', nhanLoi: 'Could not issue it. Try again in a few minutes.',
     moi: (k: string) => k, moiPhu: (n: string) => `Your newest certificate, issued on ${n}. Anyone with the link can verify it.`, moiKin: (n: string) => `Your newest certificate, issued on ${n}. It is private.`, quizTb: (n: number) => `Average quiz score ${n}%`, quizTbPhu: 'At least 80% in every chapter, best attempt counts', boBai: 'Completed every lesson of the course', capCu: 'Issued before 23 December 2026', mo: 'Open it', biThu: 'Revoked', kin: 'Private',
     batDau: 'Your first certificate starts here', batDauPhu: 'Pick a course. Each lesson you finish prints a little more. Complete the lessons, pass the quizzes and it gets stamped.', chon: (t: string) => `Start ${t}`, khoaKhac: 'Browse all courses', goiY: 'Start with a course', goiYPhu: 'The first four courses of the learning path, free to take', soBai: (n: number) => `${n} lessons`,
@@ -100,7 +100,7 @@ function InDo({ t, ten, nguong, nn, g, tai }: { t: DangIn; ten: string; nguong: 
   const nhan = async () => { if (ban) return; setBan(true); setLoi(false); try { await cnApi.xinCap(t.courseId, nn); await tai(); } catch { setLoi(true); setBan(false); } };
   const thieu = q?.conThieu.slice(0, 2).map((c) => phan(c.ten, nn)).join(', ');
   return (
-    <section className="ban"><div><ToGiay to={toCua(t, ten || TREN_TO[nn].an)} nn={nn} phanTram={t.phanTram} hoaVan={hvCua(t.courseId)} /></div><div><h2>{g.inDuoc(t.phanTram)}</h2><p className="phu">{g.inPhu}</p>
+    <section className="ban"><div><ToGiay to={toCua(t, ten || TREN_TO[nn].an)} nn={nn} phanTram={t.phanTram} hoaVan={hvCua(t.courseId)} /></div><div><h2>{g.inDuoc(t.phanTram)}</h2><p className="phu">{xongBai && !xongQuiz ? g.quizCu : g.inPhu}</p>
       <ul className="dk"><Dk r={xongBai} t={g.duBai(t.tongBai)} p={g.xongBai(t.xongBai)} />{q && q.tong > 0 && <Dk r={xongQuiz} t={g.quiz(nguong)} p={xongBai && !xongQuiz && thieu ? g.conQuiz(thieu) : g.quizPhu(q.dat, q.tong)} />}</ul>
       <div className="hangnut">{xongBai && xongQuiz ? <button type="button" className="nut chinh" disabled={ban} onClick={nhan}>{g.nhan}</button> : <Link className="nut chinh" href={t.hocTiep}>{xongBai ? g.lamQuiz : g.hocTiep(khoa)}</Link>}</div>{loi && <p role="alert" className="loi">{g.nhanLoi}</p>}</div></section>
   );

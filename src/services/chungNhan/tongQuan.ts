@@ -41,6 +41,8 @@ export async function tongQuan(userId: number) {
   const bai = new Map(ke.map((k) => [k.course_id, k.slug ? `lessonSlug=${encodeURIComponent(k.slug)}` : `lessonId=${k.id}`]));
   const dangIn = lay.map((d) => ({ courseId: d.course_id, slug: d.slug, title: d.title, maMon: d.ma_mon, theoMonFptu: d.hoc_ky, tongBai: d.tong, xongBai: d.xong, phanTram: phanTramIn(d.xong, d.tong), hocTiep: `/courses/${d.slug}/learn${bai.has(d.course_id) ? `?${bai.get(d.course_id)}` : ''}` }));
   const dau = dangIn[0] ? await tinhTinhTrang(userId, dangIn[0].courseId) : null;
+  // Hết bài mà còn quiz chưa đạt ⇒ nút dẫn thẳng tới quiz yếu nhất của chương thiếu đầu tiên.
+  const yeu = dau?.duBai ? dau.chuong.find((c) => !c.dat) : undefined; if (yeu) dangIn[0]!.hocTiep = `/courses/${dangIn[0]!.slug}/learn?lessonId=${yeu.baiYeu}`;
   let batDau: { slug: string; title: string; soBai: number }[] = [];
   if (!to.length && !dangIn.length) {
     const c = await prisma.course.findMany({ where: { isPublished: true, semesterId: null, loTrinhKy: { not: null }, accessType: 'FREE' }, orderBy: [{ loTrinhKy: 'asc' }, { loTrinhThuTu: 'asc' }], take: 4, select: { slug: true } });

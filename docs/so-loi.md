@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Web (Chứng nhận) — chỉ cần bấm "Đánh dấu đã xong" là có chứng nhận (CC-02)
+- **Triệu chứng:** gọi `POST /courses/:id/progress` cho từng bài là khoá đủ 100% và máy chủ cấp tờ ngay, không cần làm quiz. Gửi mã bài của khoá khác cũng được tính vào số bài đã xong.
+- **Nguyên nhân:** `src/routes/course.routes.ts` đếm mọi dòng tiến độ của lượt ghi danh rồi so với số bài, không lọc bài có thuộc khoá không, và coi con số đó là điều kiện cấp.
+- **Cách sửa:** `src/services/chungNhan/dieuKien.ts` tính riêng: đủ bài đã xuất bản của đúng khoá và quiz mỗi chương từ 80%, lấy điểm máy chủ tự chấm. Gọi xin cấp khi chưa đủ thì 409.
+- **Ảnh hưởng:** tờ đã cấp giữ nguyên hiệu lực, trang kiểm tra ghi rõ tờ cũ cấp theo số bài đã đánh dấu.
+- **Bài học:** thứ dùng làm bằng chứng phải tính lại từ dữ liệu máy chủ tự ghi, không dùng con số suy ra từ nút bấm của người học.
+
 ### 23/12/2026 — Web (mọi trang) — trình phát YouTube đo màn hình 60 lần mỗi giây dù không nghe gì (KHUNGYT2312)
 - **Triệu chứng:** người soát mã thấy vòng `requestAnimationFrame` không bao giờ dừng ở mọi trang, kể cả khi chưa mở bài nào.
 - **Nguyên nhân:** `KhungYouTube.tsx` gắn ở layout gốc, vòng lặp chỉ thoát sớm từng nhịp chứ không tự dừng.

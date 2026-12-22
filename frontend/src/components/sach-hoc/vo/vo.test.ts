@@ -7,7 +7,7 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import path from 'node:path';
-import { chiaCot, chiaTrang, demBenTrong, laBaiLuyen, soCau, tenGon, trangCuaBaiTap, trangCuaKhoi } from './chiaTrang';
+import { chiaCot, chiaTrang, demBenTrong, laBaiLuyen, mocTrang, soCau, tenGon, trangCuaBaiTap, trangCuaKhoi } from './chiaTrang';
 import { cachLuyen, choCuaTu, chonLuot, dungCau, manhDangDoc } from '../../../app/language/[code]/ielts/dia/cauLuyen';
 import { cauDocDuoc, coSoRieng, tachBoSung } from './chuBoSung';
 import { DS_CANH, buoiCua, canhLuc, docLuaChon, khoaCanh, muaCua } from './khung-canh/khungCanh';
@@ -172,4 +172,22 @@ test('khung cảnh: theo giờ và mùa ở Việt Nam, giá trị lạ về m�
   // Hiệu ứng phải tự dừng: rời thẻ, đang gõ, đang có tiếng, đang ghi âm, người dùng xin giảm chuyển động.
   const hat = readFileSync(path.resolve('frontend/src/components/sach-hoc/vo/khung-canh/HatRoi.tsx'), 'utf8');
   for (const x of ['document.hidden', 'oGo(document.activeElement)', 'dangCoLuotPhat()', 'dangGhiAm()', 'prefers-reduced-motion']) assert.ok(hat.includes(x), x);
+});
+
+test('thanh nhanh ở điện thoại đứng trên thanh web, robot và thanh nhạc đứng trên thanh nhanh (WEB-54)', () => {
+  const css = readFileSync('frontend/src/components/sach-hoc/vo/vo.module.css', 'utf8');
+  assert.match(css, /:global\(html:not\(\.chrome-hidden\)\) \.duoi \{ bottom: calc\(var\(--app-bottom-nav-h, 0px\) \+ env\(safe-area-inset-bottom/);
+  assert.match(css, /body:has\(\.duoi\) :global\(\.ai-robot-fab\) \{ bottom: calc\(var\(--app-bottom-nav-h, 0px\)/);
+  assert.match(css, /html\.chrome-hidden\) body:has\(\.duoi\) :global\(\.music-bar-fixed\)/);
+  // Trang có nền tràn tự chừa chỗ trong nền của mình, không để dải trống dưới nền (WEB-57).
+  assert.match(readFileSync('frontend/src/app/ui-v2.css', 'utf8'), /body:has\(\[data-nen-tran\]\) \.app-main \{ padding-bottom: 0 !important/);
+  for (const f of ['components/sach-hoc/vo/VoBaiHoc.tsx', 'app/language/[code]/ielts/dia/BanDia.tsx', 'app/language/[code]/ch/tu/TuChu.tsx']) assert.match(readFileSync(`frontend/src/${f}`, 'utf8'), /data-nen-tran/, f);
+});
+
+test('đổi phong cách giữa bài: trang nào cũng có mốc ở Cổ điển, hoặc trang trước nó có (WEB-57)', () => {
+  const t = chiaTrang([{ t: 'p', text: 'a' }, { t: 'h', text: 'Mục 1' }, { t: 'p', text: 'b' }, { t: 'quiz', id: 'q1', title: 'x', kind: 'fill', items: [] }, { t: 'h', text: 'Mục 2' }, { t: 'p', text: 'c' }] as Block[]);
+  const m = mocTrang(t);
+  assert.equal(m.length, t.length);
+  assert.equal(m[0], null);
+  assert.ok(m.includes('vt-1') && m.includes('vt-4'), m.join());
 });

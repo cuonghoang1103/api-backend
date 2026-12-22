@@ -134,7 +134,7 @@ export default function VoBaiHoc({ ao, ...p }: VoBaiProps & { ao: Ao }) {
 
   return (
     <TutorCtx.Provider value={tutor}>
-    <div className={`${s.vo} ${ao.lop}`} data-vo-bai data-canh={kc.canh ?? undefined}>
+    <div className={`${s.vo} ${ao.lop}`} data-vo-bai data-nen-tran="bai" data-canh={kc.canh ?? undefined}>
       <NenKhungCanh kc={kc} kieu="bai" />
       <div className={s.khung}>
         <header className={s.dau}>

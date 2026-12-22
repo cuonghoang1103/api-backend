@@ -1,12 +1,13 @@
 'use client';
 
 /** Tab đầu của một buổi: học tiếp ở đâu, có những phần nào, từ và ngữ pháp hôm nay, điểm từng bài tập, phần luyện. */
-import type { ReactNode } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import { isReady } from '../course';
 import type { Lesson } from '../types';
 import { Inline } from '../Blocks';
 import { play } from '../audio';
 import { fmtDate, schedule } from '../lichHoc';
+import { demDaLam } from '../nhoBaiLam';
 import { chiaTrang, demBenTrong, trangCuaKhoi } from './chiaTrang';
 import { ghiTruyVan } from '../moiTruong';
 import type { Ao, VoBaiProps } from './kieu';
@@ -29,6 +30,13 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
     return d.length ? Math.round(d.reduce((a, b) => a + b, 0) / d.length) : null;
   };
   const coYeu = sum.quizzes.some((q) => scores[q.id] != null && scores[q.id] < 80);
+  /** Bài chưa có điểm nhưng đang làm dở trên máy này ⇒ "Đang làm 2/10". Đọc localStorage nên chỉ sau lần vẽ đầu. */
+  const [dangLam, setDangLam] = useState<Record<string, number>>({});
+  useEffect(() => {
+    const ra: Record<string, number> = {};
+    for (const l of noiDung ?? []) for (const b of l.blocks ?? []) if ('id' in b && 'items' in b && b.id) ra[b.id] = demDaLam(course.storageKey, b.id, b.items);
+    setDangLam(ra);
+  }, [noiDung, course.storageKey]);
   /** Mở đúng trang của một điểm ngữ pháp: ghi ?trang= rồi mới mở bài, vỏ đọc lại lúc đổi bài. */
   const moNguPhap = (g: string) => {
     for (const l of noiDung ?? day.lessons) {
@@ -117,7 +125,7 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
                 <li key={q.id}>
                   <button type="button" onClick={() => onMoBaiTap(q.lessonId, q.id)}>
                     <span><Inline text={q.title} /> <small>{q.count} câu</small></span>
-                    <b data-kq={d == null ? undefined : d < 80 ? 'yeu' : 'tot'}>{d == null ? 'Chưa làm' : d < 80 ? `${d}%, làm lại` : `${d}%, đạt`}</b>
+                    <b data-kq={d == null ? undefined : d < 80 ? 'yeu' : 'tot'}>{d == null ? (dangLam[q.id] ? `Đang làm ${Math.min(dangLam[q.id], q.count)}/${q.count}` : 'Chưa làm') : d < 80 ? `${d}%, làm lại` : `${d}%, đạt`}</b>
                   </button>
                 </li>
               );

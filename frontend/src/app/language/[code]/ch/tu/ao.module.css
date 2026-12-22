@@ -86,8 +86,8 @@
 .khoiTo { display: grid; place-items: center; aspect-ratio: 1; background: url(./anh/khoi.webp) 50% 50%/152% 152%; }
 .khoiTo > span { color: #3b1508; font-size: clamp(58px, 8.4cqw, 118px); line-height: 1; text-shadow: 0 1px 0 rgba(255, 232, 196, 0.6), 0 -1px 1px rgba(30, 8, 0, 0.75); }
 
-/* pinyin dài ở cuối dòng thò ra vài px: nằm trong lề giấy, không làm trang cuộn ngang */
-.ao.ao.ao section[class*='_trang_'] { overflow-x: clip; overflow-clip-margin: 20px; }
+/* pinyin dài ở cuối dòng thò ra vài px: nằm trong lề giấy, không làm trang cuộn ngang. Chừa 20px bằng lề âm: overflow-clip-margin không có tác dụng khi chỉ cắt một chiều, viền vẽ bằng box-shadow (đáp án, ô chữ) bị cắt mất cạnh trái */
+.ao.ao.ao section[class*='_trang_'] { margin-inline: -20px; padding-inline: 20px; overflow-x: clip; }
 
 /* ── tab "Cả bài" ── */
 .ao.ao.ao [class*='_phan_'] button { grid-template-columns: 96px minmax(0, 1fr) auto; border-top: 1.5px solid #b5251a; }
@@ -254,6 +254,12 @@
   .ao.ao.ao article[class*='_giay_'] { padding: 34px 23px 36px; font-size: 19px; }
   .ao.ao.ao article[class*='_giay_']::before { inset: 7px; }
   .ao.ao.ao article p[class*='_p_'] { font-size: 19px; }
+  /* tập viết: hai chữ một hàng, bốn nút xếp 2 × 2 */
+  .ao.ao.ao [class*='_vhLuoi_'] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 6px; }
+  .ao.ao.ao [class*='_vhChu_'] { min-width: 0; padding: 0; gap: 6px; }
+  .ao.ao.ao [class*='_vhNut_'] { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; width: 150px; }
+  .ao.ao.ao [class*='_vhNut_'] button { padding: 3px 2px; font-size: 14.5px; }
+  .ao.ao.ao [class*='_vhNut_'] button:not(:last-child) svg { display: none; }
   .ao.ao.ao [class*='_phan_'] button { grid-template-columns: 78px minmax(0, 1fr); }
   .ao.ao.ao [class*='_phanSo_'] { font-size: 29px; }
   .ao.ao.ao [class*='_dText_'] { font-size: 28px; }
@@ -263,6 +269,7 @@
   .ao.ao.ao [class*='_playBig_'] { width: 70px; height: 70px; }
   .ao.ao.ao [class*='_table_'] th, .ao.ao.ao [class*='_table_'] td[class*='_cell_'] { padding: 8px 7px; }
 }
+@media (max-width: 380px) { .ao.ao.ao article[class*='_giay_'] { padding-inline: 18px; } }
 @media (max-width: 560px) {
   .ao.ao.ao table[class*='_cardTable_'] { border: 0; border-top: 2px solid #b5251a; }
   .ao.ao.ao [class*='_cardTable_'] td[class*='_cell_'] { padding: 3px 2px; border: 0; }

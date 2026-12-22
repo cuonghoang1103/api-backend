@@ -2993,8 +2993,9 @@ curl "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authori
 <pre><code class="language-javascript">// Token scope simulation: allowed only with the right PERMISSION and the right ZONE.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const policies = JSON.parse(fs.readFileSync(path.join(here, 'token-policies.json'), 'utf8'));
 const allowed = (p, need, zone) =&gt;
   (p.permissions.includes('everything') || p.permissions.includes(need)) &amp;&amp;
@@ -3732,8 +3733,9 @@ curl "https://api.cloudflare.com/client/v4/user/tokens/verify" --header "Authori
 <pre><code class="language-javascript">// MÔ PHỎNG phạm vi token: một yêu cầu được phép khi đúng QUYỀN và đúng ZONE.
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const policies = JSON.parse(fs.readFileSync(path.join(here, 'token-policies.json'), 'utf8'));
 const allowed = (p, need, zone) =&gt;
   (p.permissions.includes('everything') || p.permissions.includes(need)) &amp;&amp;
@@ -5831,7 +5833,7 @@ terraform_data.item["ufw"] instead.
             "options": [
               "A \"Check block assertion failed\" warning appears, and the apply still sets 200|||Hiện cảnh báo \"Check block assertion failed\", và apply vẫn đặt giá trị 200",
               "An error stops the run during planning, so the resource keeps its old value|||Một lỗi chặn lần chạy ngay khi lập plan, nên tài nguyên giữ giá trị cũ",
-              "Terraform lowers the value to 40, since that is the limit written in the check|||Terraform tự hạ giá trị xuống 40, vì đó là giới hạn ghi trong khối check",
+              "Terraform lowers the value to 40, since that is the limit written in the check|||Terraform tự hạ giá trị xuống 40, vì đó là giới hạn được ghi trong khối check",
               "Nothing is printed, because check blocks only run under the terraform test command|||Không in gì cả, vì khối check chỉ chạy khi dùng lệnh terraform test"
             ],
             "correctIndex": 0,

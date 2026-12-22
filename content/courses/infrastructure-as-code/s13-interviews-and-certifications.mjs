@@ -641,7 +641,7 @@ terraform plan -var zone_id="&lt;your-zone-id&gt;"</code></pre>
 <p><strong>3. (1–2 years) "What happens when you rename a resource in code, and how do you avoid breaking infrastructure?"</strong></p>
 <ul>
 <li><em>Model answer:</em> state is recorded by address, so a new address makes plan want to delete the old and create a new one. Use a <code>moved</code> block (or <code>terraform state mv</code>) to say it is the same thing.</li>
-<li><em>Follow-up:</em> "When is <code>moved</code> not enough?" — when switching to a different resource type or provider, which needs another approach such as import.</li>
+<li><em>Follow-up:</em> "When is <code>moved</code> not enough?" — when switching to a different resource type or provider and the target provider does not support the move (since Terraform 1.8 some type pairs do); then you need another approach such as import.</li>
 <li><em>Common mistake:</em> hand-editing the state file.</li>
 </ul>
 <p><strong>4. (3+ years) "Should you take a certificate, or invest in other ways to prove your Terraform ability?"</strong></p>
@@ -1344,7 +1344,7 @@ terraform plan -var zone_id="&lt;zone-id-cua-ban&gt;"</code></pre>
 <p><strong>3. (1–2 năm) "Đổi tên một resource trong code thì chuyện gì xảy ra, và làm sao tránh phá hạ tầng?"</strong></p>
 <ul>
 <li><em>Trả lời mẫu:</em> state ghi theo địa chỉ, địa chỉ đổi thì plan muốn xoá cũ tạo mới. Dùng khối <code>moved</code> (hoặc <code>terraform state mv</code>) để báo đây là cùng một thứ.</li>
-<li><em>Đào sâu:</em> "Khi nào <code>moved</code> không đủ?" — khi đổi sang tài nguyên khác loại hoặc khác provider, cần cách khác như import.</li>
+<li><em>Đào sâu:</em> "Khi nào <code>moved</code> không đủ?" — khi đổi sang tài nguyên khác loại hoặc khác provider mà provider đích không hỗ trợ chuyển (từ Terraform 1.8, một số cặp loại thì được); khi đó cần cách khác như import.</li>
 <li><em>Lỗi hay gặp:</em> sửa tay tệp state.</li>
 </ul>
 <p><strong>4. (3+ năm) "Bạn có nên thi chứng chỉ hay đầu tư vào cách khác để chứng minh năng lực Terraform?"</strong></p>
@@ -1564,7 +1564,7 @@ terraform plan -var zone_id="&lt;zone-id-cua-ban&gt;"</code></pre>
       ansible.builtin.service:
         name: nginx
         state: restarted</code></pre>
-<p>Now the simulation. <strong>It is not Ansible and not the exam.</strong> It keeps one rule from the docs of <code>ansible.builtin.service</code> (<code>state: started</code> starts the unit now; <code>enabled: true</code> makes it start at boot) and one from <code>ansible.posix.firewalld</code> (<code>immediate: true</code> changes the running firewall; <code>permanent: true</code> writes the saved config). It ignores everything else: packages, templates, real systemd, real firewalld. It reads the YAML file with js-yaml, applies those rules, "reboots" the model (a unit runs again only if enabled; the firewall keeps only saved rules) and checks. Save it as <code>01-mo-phong-reboot.mjs</code> next to the playbook (it needs <code>js-yaml</code>: run <code>npm install js-yaml</code> in a scratch folder first).</p>
+<p>Now the simulation. <strong>It is not Ansible and not the exam.</strong> It keeps one rule from the docs of <code>ansible.builtin.service</code> (<code>state: started</code> starts the unit now; <code>enabled: true</code> makes it start at boot) and one from <code>ansible.posix.firewalld</code> (<code>immediate: true</code> changes the running firewall; <code>permanent: true</code> writes the saved config). It ignores everything else: packages, templates, real systemd, real firewalld. It reads the YAML file with js-yaml, applies those rules, "reboots" the model (a unit runs again only if enabled; the firewall keeps only saved rules) and checks. Save it as <code>01-mo-phong-reboot.mjs</code> next to the playbook (it needs <code>js-yaml</code>: run <code>npm install js-yaml@4</code> in a scratch folder first).</p>
 <pre><code class="language-javascript">// SIMULATION (not real Ansible) — a model of "running now" and "kept after reboot"
 // following ansible.builtin.service (state/enabled) and ansible.posix.firewalld (immediate/permanent).
 import fs from 'node:fs';
@@ -1714,7 +1714,7 @@ done</code></pre>
 
 <h3>🧪 Practice (15–20 min)</h3>
 <div class="callout ok"><ol>
-<li>Save <code>web-tot.yml</code> and <code>01-mo-phong-reboot.mjs</code> from this lesson in one folder, run <code>npm install js-yaml</code> there, and run the simulation on <code>web-tot.yml</code>. Confirm all lines say <code>ĐẠT</code>.</li>
+<li>Save <code>web-tot.yml</code> and <code>01-mo-phong-reboot.mjs</code> from this lesson in one folder, run <code>npm install js-yaml@4</code> there, and run the simulation on <code>web-tot.yml</code>. Confirm all lines say <code>ĐẠT</code>.</li>
 <li>Copy it to <code>web-thu.yml</code>, delete the line <code>enabled: true</code>, run the simulation again. Which line flips, and why?</li>
 <li>Start again from <code>web-tot.yml</code> (not <code>web-thu.yml</code>), change <code>permanent: true</code> to <code>permanent: false</code> and run again: which line changes? Then also delete <code>immediate: true</code> and run once more to see the other line change too.</li>
 <li>Open the official EX294 page, copy the study points into a file, and mark each as <em>done in a lesson</em>, <em>done only on Ubuntu</em> or <em>never practised</em>. Write your top three gaps.</li>
@@ -1896,7 +1896,7 @@ done</code></pre>
       ansible.builtin.service:
         name: nginx
         state: restarted</code></pre>
-<p>Giờ tới phần mô phỏng. <strong>Nó không phải Ansible và không phải đề thi.</strong> Nó giữ một quy tắc trong tài liệu của <code>ansible.builtin.service</code> (<code>state: started</code> bật ngay bây giờ; <code>enabled: true</code> làm nó tự chạy khi bật máy) và một quy tắc của <code>ansible.posix.firewalld</code> (<code>immediate: true</code> đổi tường lửa đang chạy; <code>permanent: true</code> ghi cấu hình đã lưu). Nó BỎ QUA mọi thứ khác: gói, template, systemd thật, firewalld thật. Nó đọc tệp YAML bằng js-yaml, áp hai quy tắc đó, "khởi động lại" mô hình (dịch vụ chỉ chạy lại nếu đã enabled; tường lửa chỉ giữ luật đã lưu) rồi kiểm. Lưu thành <code>01-mo-phong-reboot.mjs</code> cạnh playbook (cần <code>js-yaml</code>: chạy <code>npm install js-yaml</code> trong một thư mục thử trước).</p>
+<p>Giờ tới phần mô phỏng. <strong>Nó không phải Ansible và không phải đề thi.</strong> Nó giữ một quy tắc trong tài liệu của <code>ansible.builtin.service</code> (<code>state: started</code> bật ngay bây giờ; <code>enabled: true</code> làm nó tự chạy khi bật máy) và một quy tắc của <code>ansible.posix.firewalld</code> (<code>immediate: true</code> đổi tường lửa đang chạy; <code>permanent: true</code> ghi cấu hình đã lưu). Nó BỎ QUA mọi thứ khác: gói, template, systemd thật, firewalld thật. Nó đọc tệp YAML bằng js-yaml, áp hai quy tắc đó, "khởi động lại" mô hình (dịch vụ chỉ chạy lại nếu đã enabled; tường lửa chỉ giữ luật đã lưu) rồi kiểm. Lưu thành <code>01-mo-phong-reboot.mjs</code> cạnh playbook (cần <code>js-yaml</code>: chạy <code>npm install js-yaml@4</code> trong một thư mục thử trước).</p>
 <pre><code class="language-javascript">// MÔ PHỎNG (không phải Ansible thật) — mô hình "đang chạy" và "còn sau reboot"
 // theo ansible.builtin.service (state/enabled) và ansible.posix.firewalld (immediate/permanent).
 import fs from 'node:fs';
@@ -2046,7 +2046,7 @@ done</code></pre>
 
 <h3>🧪 Thực hành (15–20 phút)</h3>
 <div class="callout ok"><ol>
-<li>Lưu <code>web-tot.yml</code> và <code>01-mo-phong-reboot.mjs</code> từ bài vào một thư mục, chạy <code>npm install js-yaml</code> ở đó, rồi chạy mô phỏng trên <code>web-tot.yml</code>. Xác nhận mọi dòng đều <code>ĐẠT</code>.</li>
+<li>Lưu <code>web-tot.yml</code> và <code>01-mo-phong-reboot.mjs</code> từ bài vào một thư mục, chạy <code>npm install js-yaml@4</code> ở đó, rồi chạy mô phỏng trên <code>web-tot.yml</code>. Xác nhận mọi dòng đều <code>ĐẠT</code>.</li>
 <li>Chép thành <code>web-thu.yml</code>, xoá dòng <code>enabled: true</code>, chạy mô phỏng lại. Dòng nào đảo kết quả, và vì sao?</li>
 <li>Bắt đầu lại từ <code>web-tot.yml</code> (không phải <code>web-thu.yml</code>), đổi <code>permanent: true</code> thành <code>permanent: false</code> rồi chạy lại: dòng nào đổi? Sau đó xoá thêm <code>immediate: true</code> và chạy lần nữa để thấy dòng còn lại cũng đổi.</li>
 <li>Mở trang EX294 chính thức, chép các study points vào một tệp, và đánh dấu từng mục: <em>đã làm ở một bài</em>, <em>chỉ làm trên Ubuntu</em> hay <em>chưa luyện bao giờ</em>. Viết ra ba khoảng trống lớn nhất.</li>
@@ -2490,7 +2490,7 @@ Terraform will perform the following actions:
           - "blog",
         ] -&gt; null
 …</div>
-<p>The plan says: <em>replace</em> records [0] and [1], <em>delete</em> record [2]. The reason: <code>count</code> addresses resources by position. Drop the first item and <code>api</code> slides to position 0, <code>blog</code> to position 1, and position 2 disappears. The consequence depends on the attribute: for a real Cloudflare DNS record, changing <code>content</code> is usually an in-place edit (<code>~ update in-place</code>), but <code>www</code> would point to the IP of <code>api</code> and <code>api</code> to the IP of <code>blog</code> — users land on the wrong machine; for a VPS, changing <code>image</code> rebuilds the machine. The lab uses <code>triggers_replace</code> to simulate the "replaced" part (an attribute of that kind forces destroy then create). The line <code>Plan: 2 to add, 0 to change, 3 to destroy.</code> counts together: two records replaced (each is both a destroy and an add) plus one record deleted outright, so it is 3 destroys, not 2 + 3. That line is the handbrake a reviewer can read before anything is touched.</p>
+<p>The plan says: <em>replace</em> records [0] and [1], <em>delete</em> record [2]. The reason: <code>count</code> addresses resources by position. Drop the first item and <code>api</code> slides to position 0, <code>blog</code> to position 1, and position 2 disappears. The consequence depends on the attribute: for real Cloudflare DNS records, the record that was <code>www</code> is turned (name and IP) into <code>api</code>, the <code>api</code> record into <code>blog</code>, and the old <code>blog</code> record is deleted — midway through the apply two records can share a name or one name can briefly disappear, and the API may refuse partway; for a VPS, changing <code>image</code> rebuilds the machine. The lab uses <code>triggers_replace</code> to simulate the "replaced" part (an attribute of that kind forces destroy then create). The line <code>Plan: 2 to add, 0 to change, 3 to destroy.</code> counts together: two records replaced (each is both a destroy and an add) plus one record deleted outright, so it is 3 destroys, not 2 + 3. That line is the handbrake a reviewer can read before anything is touched.</p>
 <p>Fix it with <code>for_each</code> (address by name). Create a folder <code>dem-for-each</code>, copy the file and change exactly two things: keep the resource name, turn <code>count = length(var.ten)</code> into <code>for_each = toset(var.ten)</code>, and turn <code>var.ten[count.index]</code> into <code>each.key</code>. Apply the first time and plan with the same <code>bo-www.tfvars</code>:</p>
 <div class="out">…
 
@@ -3241,7 +3241,7 @@ Terraform will perform the following actions:
           - "blog",
         ] -&gt; null
 …</div>
-<p>Plan nói: <em>thay thế</em> bản ghi [0] và [1], <em>xoá</em> bản ghi [2]. Lý do: <code>count</code> gọi tài nguyên bằng vị trí. Bỏ phần tử đầu thì <code>api</code> trượt xuống vị trí 0, <code>blog</code> xuống vị trí 1, vị trí 2 không còn. Hậu quả tuỳ thuộc tính: với bản ghi DNS Cloudflare thật, đổi <code>content</code> thường chỉ là sửa tại chỗ (<code>~ update in-place</code>), nhưng <code>www</code> bị trỏ sang IP của <code>api</code> và <code>api</code> sang IP của <code>blog</code> — người dùng vào nhầm máy; với một VPS thì đổi <code>image</code> là dựng lại máy. Lab dùng <code>triggers_replace</code> để mô phỏng phần "bị thay" (thuộc tính kiểu này buộc destroy rồi create). Dòng <code>Plan: 2 to add, 0 to change, 3 to destroy.</code> đếm gộp: hai bản ghi bị thay (mỗi cái vừa destroy vừa add) cộng một bản ghi bị xoá hẳn, nên là 3 destroy chứ không phải 2 + 3. Dòng đó là cái "phanh tay" mà người review đọc được trước khi bất cứ thứ gì bị đụng.</p>
+<p>Plan nói: <em>thay thế</em> bản ghi [0] và [1], <em>xoá</em> bản ghi [2]. Lý do: <code>count</code> gọi tài nguyên bằng vị trí. Bỏ phần tử đầu thì <code>api</code> trượt xuống vị trí 0, <code>blog</code> xuống vị trí 1, vị trí 2 không còn. Hậu quả tuỳ thuộc tính: với bản ghi DNS Cloudflare thật, bản ghi vốn là <code>www</code> bị đổi (cả tên lẫn IP) thành <code>api</code>, bản ghi <code>api</code> thành <code>blog</code>, còn bản ghi <code>blog</code> cũ bị xoá — giữa lượt apply có lúc hai bản ghi trùng tên hoặc một tên tạm biến mất, và API có thể từ chối giữa chừng; với một VPS thì đổi <code>image</code> là dựng lại máy. Lab dùng <code>triggers_replace</code> để mô phỏng phần "bị thay" (thuộc tính kiểu này buộc destroy rồi create). Dòng <code>Plan: 2 to add, 0 to change, 3 to destroy.</code> đếm gộp: hai bản ghi bị thay (mỗi cái vừa destroy vừa add) cộng một bản ghi bị xoá hẳn, nên là 3 destroy chứ không phải 2 + 3. Dòng đó là cái "phanh tay" mà người review đọc được trước khi bất cứ thứ gì bị đụng.</p>
 <p>Sửa bằng <code>for_each</code> (gọi theo tên). Tạo thư mục <code>dem-for-each</code>, chép tệp trên và thay đúng hai chỗ: tên tài nguyên giữ nguyên, <code>count = length(var.ten)</code> thành <code>for_each = toset(var.ten)</code>, và <code>var.ten[count.index]</code> thành <code>each.key</code>. Lần apply đầu và plan với cùng <code>bo-www.tfvars</code>:</p>
 <div class="out">…
 
@@ -3707,7 +3707,16 @@ nhóm 8 HCP Terraform              S=0 V=3 I=1</div>
 <p>Group 8 is where the course is thinnest, because HCP Terraform is a service that needs an account; lessons 11.3 and 4.2 explain the concepts and the <code>cloud</code> block but do not run it. Group 4 has four "Partial" rows: 4d and 4e because the exam asks <em>more widely</em> (more functions, more types) than where the course stops; 4g because the course teaches how to write conditions while the exam also asks when each runs and whether it blocks (output 02 does not measure 4f/4g, so there is no coverage evidence); 4h because the course does not teach HashiCorp Vault.</p>
 <h4>Raw evidence: in how many lessons is an objective mentioned</h4>
 <p>So that you do not rely only on the author's rating, another program scans the Vietnamese text of 83 lessons outside chapter 13 by keyword (the functions <code>cidrsubnet</code>/<code>merge</code>/<code>lookup</code>…, <code>TF_LOG</code>, <code>HCP Terraform</code>…) and counts lessons that mention it. "Mentioned" does not mean "taught well", but "0 lessons" is certainly a gap:</p>
-<div class="out"></div>
+<div class="out">số bài quét: 83
+4d  bài nhắc=32  top: 3-2-vong-lap×17 2-2-hcl×15 2-6-lab×7
+4e  bài nhắc=16  top: 8-2-vault×10 3-5-lab×9 5-1-module×5
+4h  bài nhắc= 8  top: 4-3-bao-mat×15 8-2-vault×14 3-1-bien×7
+6b  bài nhắc=11  top: 4-2-remote×22 11-1-ci×8 11-5-lab×5
+7c  bài nhắc= 0  top: —
+8a  bài nhắc=13  top: 11-3-atlantis×16 4-2-remote×8 11-5-lab×2
+8b  bài nhắc= 2  top: 11-3-atlantis×3 10-4-policy×1
+8c  bài nhắc= 2  top: 11-3-atlantis×2 4-2-remote×2
+8d  bài nhắc= 2  top: 11-3-atlantis×4 4-2-remote×2</div>
 <p>Two lines worth reading: <code>7c</code> has 0 lessons mentioning <code>TF_LOG</code> outside chapter 13 (so verbose logging lives in just one lesson, 13.1; it is still rated "Deep" because that lesson runs it for real, but if you skip chapter 13 this objective becomes a gap), and <code>8b</code>, <code>8c</code>, <code>8d</code> are mentioned in only 2 lessons. The count for <code>4e</code> is inflated by lesson 8.2 (Ansible Vault) because keywords like <code>merge(</code>/<code>lookup(</code> also appear in Ansible; do not read it as "the course teaches Terraform functions in 16 lessons".</p>
 
 <h3>Exam topics the course teaches thinly</h3>
@@ -3796,7 +3805,20 @@ output "tags" {
   value = local.tags
 }</code></pre>
 <p>Quick read: the variable <code>ports</code> is a <em>list of objects</em> with an <em>optional</em> field <code>proto</code> whose default is <code>"tcp"</code> (complex types, objective 4d). The <code>locals</code> block uses four functions (<code>merge</code>, <code>cidrsubnet</code>, <code>join</code>, <code>coalesce</code>) and two <code>for</code> expressions (objective 4e). The four condition kinds (objective 4g): <code>validation</code> inside a variable, <code>precondition</code> and <code>postcondition</code> inside a resource's <code>lifecycle</code>, and the <code>check</code> block (available since Terraform 1.5).</p>
-<div class="out"></div>
+<div class="out">$ terraform init -no-color
+
+Initializing the backend...
+
+Initializing provider plugins...
+- terraform.io/builtin/terraform is built in to Terraform
+
+Terraform has been successfully initialized!
+[mã thoát: 0]
+
+$ terraform validate -no-color
+Success! The configuration is valid.
+
+[mã thoát: 0]</div>
 
 <h4>Step 1 — Complex types and functions with <code>terraform console</code></h4>
 <p><code>terraform console</code> is a place to try expressions without touching infrastructure. Run <code>terraform init</code> first (no network needed, since only the built-in provider is used; its output is above) — the console needs an initialised folder. Then type them one at a time; I use <code>echo … |</code> so the lesson can record them, but you can open the console and type directly.</p>
@@ -3884,7 +3906,11 @@ Error: Resource postcondition failed
     │ self.output is "http-cong-rat-dai/tcp,dns/tcp"
 
 Chuỗi cổng quá dài (&gt;= 20 ký tự).
-[mã thoát: 1]</div>
+[mã thoát: 1]
+
+$ terraform state list -no-color
+terraform_data.dich_vu
+[mã thoát: 0]</div>
 <div class="pitfall co-tieu-de"><p><strong>Trap — "the plan is green" does not mean every condition passed.</strong> A <code>postcondition</code> that reads a value the plan does not know yet is only checked at apply, and by then the resource is already in state. Exams and interviews like to ask "which condition blocks <em>before</em> creation and which <em>after</em>?". To block early, use <code>validation</code> and <code>precondition</code> on values known from the input.</p></div>
 <p><strong>(d) <code>check</code></strong> — only a <em>warning</em>, it does not block: exit code 0 and plan/apply carry on.</p>
 <div class="out">$ terraform plan -no-color -var env=dev -var ttl=30
@@ -3926,7 +3952,14 @@ ls -1
 terraform apply -auto-approve -var env=prod
 ls -1
 terraform state list</code></pre>
-<div class="out">
+<div class="out">$ ls -1
+main.tf
+terraform.tfstate
+
+$ ls -1
+main.tf
+terraform.tfstate
+terraform.tfstate.backup
 
 $ terraform state list -no-color
 terraform_data.dich_vu</div>
@@ -3936,7 +3969,25 @@ terraform_data.dich_vu</div>
 
 <h3>The two-week revision plan</h3>
 <p>The idea: do not revise all 37 objectives evenly. Revise by <strong>your own gaps</strong>: an objective the course teaches thinly <em>and</em> you feel weak on goes first. The program <code>04-ke-hoach.mjs</code> scores priority = level weight (Deep 1, Partial 2, Thin 3) × (3 − self-rating), where the self-rating 0–3 is yours (0 never heard of it, 1 heard but never did it, 2 can do it, 3 can explain it to someone else). The self-ratings below are an <strong>example set by the lesson</strong>, not anyone's measurement; the assumption is 14 days × 90 minutes = 21 hours:</p>
-<div class="out"></div>
+<div class="out">ngân sách: 14 ngày × 90 phút = 21 giờ
+--- 8 mục ưu tiên cao nhất (điểm = trọng số mức × (3 − tự đánh giá)) ---
+8c  điểm=9  mức=I  HCP Terraform workspaces and projects
+8b  điểm=6  mức=V  HCP Terraform collaboration and governance
+8d  điểm=6  mức=V  HCP Terraform integration
+4d  điểm=4  mức=V  Complex types
+4e  điểm=4  mức=V  Expressions and functions
+4h  điểm=4  mức=V  Best practices for sensitive data, incl. secrets management with Vault
+8a  điểm=4  mức=V  Use HCP Terraform to create infrastructure
+4g  điểm=2  mức=V  Validate configuration using custom conditions
+--- chia 21 giờ theo tổng điểm từng nhóm (làm tròn xuống 0,5 giờ) ---
+nhóm 1 IaC with Terraform         điểm= 2  ≈ 0.5 giờ
+nhóm 2 Terraform fundamentals     điểm= 4  ≈ 1.0 giờ
+nhóm 3 Core Terraform workflow    điểm= 7  ≈ 2.0 giờ
+nhóm 4 Terraform configuration    điểm=18  ≈ 5.5 giờ
+nhóm 5 Terraform modules          điểm= 4  ≈ 1.0 giờ
+nhóm 6 State management           điểm= 3  ≈ 0.5 giờ
+nhóm 7 Maintain infrastructure    điểm= 4  ≈ 1.0 giờ
+nhóm 8 HCP Terraform              điểm=25  ≈ 7.5 giờ</div>
 <p><strong>Reading the output:</strong> <code>ngân sách</code> = budget, <code>ngày</code> = days, <code>phút</code> = minutes, <code>giờ</code> = hours, <code>điểm</code> = score, <code>mức</code> = level (S/V/I as above; the letter after <code>mức=</code> is the level), <code>nhóm</code> = group, <code>chia 21 giờ theo tổng điểm từng nhóm</code> = split 21 hours by each group's total score, <code>làm tròn xuống 0,5 giờ</code> = rounded down to 0.5 hour. The same decoding applies to the mini program's output below (<code>ôn trước</code> = revise first).</p>
 <p>The groups add up to 19 hours after rounding down; the spare two hours go to practice exams. With the example data, group 8 (HCP Terraform) and group 4 eat most of the hours, as the mapping table predicted. Your data will give a different order; that is the point.</p>
 <p>A mini version for you to <strong>type yourself</strong> (5 data rows, same formula), save it as <code>mini.mjs</code> and run <code>node mini.mjs</code>:</p>
@@ -3952,7 +4003,12 @@ const diem = rows.map(([id, ten, muc, tdg]) =&gt; ({ id, ten, p: muc * (3 - tdg)
 diem.sort((a, b) =&gt; b.p - a.p);
 for (const x of diem) console.log(&#96;&#36;{x.id}  điểm=&#36;{x.p}  &#36;{x.ten}&#96;);
 console.log(&#96;ôn trước: &#36;{diem[0].id}&#96;);</code></pre>
-<div class="out"></div>
+<div class="out">8c  điểm=9  HCP Terraform workspaces and projects
+4e  điểm=4  Expressions and functions
+7c  điểm=3  Verbose logging (TF_LOG)
+6b  điểm=1  Describe state locking
+3d  điểm=0  Generate and review a plan
+ôn trước: 8c</div>
 <p>From that priority list, the 14-day schedule. 90 minutes a day is an <em>assumption</em>; if you study all day at university, spread it over 3–4 weeks rather than cramming.</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Day 1</span><span class="lz-t">Score yourself</span><span class="lz-d">Reread the three official pages, rate all 37 objectives, run the priority program.</span></div>
@@ -3992,7 +4048,7 @@ console.log(&#96;ôn trước: &#36;{diem[0].id}&#96;);</code></pre>
 <p>A multiple-choice certificate proves you remember command behaviour; it does not prove you rehearsed. The two public incidents below are <strong>not Terraform or IaC incidents</strong>; the lesson uses them to connect to two things it just taught: custom conditions and state.</p>
 <ul>
 <li><strong>S3 us-east-1, February 2017</strong> began with an operations command typed with a wrong parameter (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">AWS's official report</a>). Link to the lesson: this is the kind of error <code>validation</code> and <code>precondition</code> exist to stop, if the parameter goes through a variable with a rule (for example <code>contains(["dev","prod"], var.env)</code> in the lab rejects <code>staging</code> at plan time). Limit: a rule only stops values you thought of; a hand-typed command outside IaC passes through no rule.</li>
-<li><strong>GitLab.com, 31/01/2017</strong> deleted data on the primary database machine while several backup mechanisms did not work as people believed (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab's postmortem</a>); the lesson is that a backup is only worth something once you have rehearsed the restore. Link to the lesson: state needs rehearsing too. The local backend has only one <code>.backup</code> file on the same machine (Step 3), while shared state needs a remote backend with versioning and locking; state recovery drills are in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-12-4-dien-tap">lesson 12.4</a>.</li>
+<li><strong>GitLab.com, 31/01/2017</strong> deleted data on the primary database machine while several backup mechanisms did not work as people believed (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">GitLab's postmortem</a>); the lesson is that a backup is only worth something once you have rehearsed the restore. Link to the lesson: state needs rehearsing too. The local backend has only one <code>.backup</code> file on the same machine (Step 3), while shared state needs a remote backend with versioning and locking; recovering state after a mistake is in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-4-phau-thuat">lesson 4.4</a>.</li>
 </ul>
 <p><strong>An illustrative Terraform scenario (set up by this lesson, not a real incident).</strong> A teammate opens a PR that reduces <code>ports</code> to one port. You read the PR's plan: it is red with the message <em>var.ports is list of object with 1 element</em> from the <code>precondition</code> (the output in the lab's Step 2, item b) — the error is stopped before anything is created. But if the PR only makes the port string longer than 20 characters, the plan stays <em>green</em> because the <code>postcondition</code> cannot be checked yet (Step 2, item c); the error appears only at apply, when the resource is already in state. How to defend: read the plan rather than just the green colour, prefer <code>validation</code>/<code>precondition</code> for values known from the input, and keep state in a backend with locking, encryption and narrow access (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-3-bao-mat">lesson 4.3</a>) so one failed apply does not turn into two people overwriting each other's state. Plan and conditions stop <em>part</em> of bad input; they do not replace a recovery drill.</p>
 
@@ -4139,7 +4195,16 @@ nhóm 8 HCP Terraform              S=0 V=3 I=1</div>
 <p>Nhóm 8 là chỗ khoá mỏng nhất, vì HCP Terraform là dịch vụ có tài khoản; bài 11.3 và 4.2 giải thích khái niệm và khối <code>cloud</code> nhưng không chạy thật. Nhóm 4 có bốn mục "Vừa": 4d, 4e vì đề hỏi <em>rộng</em> (nhiều hàm, nhiều kiểu) hơn chỗ khoá dừng; 4g vì khoá dạy cách viết còn đề hỏi thêm lúc nào chạy và có chặn không (output 02 không đo 4f/4g nên không có bằng chứng độ phủ); 4h vì khoá không dạy HashiCorp Vault.</p>
 <h4>Bằng chứng thô: mục tiêu được nhắc ở bao nhiêu bài</h4>
 <p>Để khỏi chỉ tin đánh giá của người soạn, một chương trình khác quét văn bản tiếng Việt của 83 bài ngoài chương 13 theo từ khoá (hàm <code>cidrsubnet</code>/<code>merge</code>/<code>lookup</code>…, <code>TF_LOG</code>, <code>HCP Terraform</code>…) rồi đếm bài có nhắc. "Nhắc" không có nghĩa là "dạy tốt", nhưng "0 bài nhắc" thì chắc chắn là hổng:</p>
-<div class="out"></div>
+<div class="out">số bài quét: 83
+4d  bài nhắc=32  top: 3-2-vong-lap×17 2-2-hcl×15 2-6-lab×7
+4e  bài nhắc=16  top: 8-2-vault×10 3-5-lab×9 5-1-module×5
+4h  bài nhắc= 8  top: 4-3-bao-mat×15 8-2-vault×14 3-1-bien×7
+6b  bài nhắc=11  top: 4-2-remote×22 11-1-ci×8 11-5-lab×5
+7c  bài nhắc= 0  top: —
+8a  bài nhắc=13  top: 11-3-atlantis×16 4-2-remote×8 11-5-lab×2
+8b  bài nhắc= 2  top: 11-3-atlantis×3 10-4-policy×1
+8c  bài nhắc= 2  top: 11-3-atlantis×2 4-2-remote×2
+8d  bài nhắc= 2  top: 11-3-atlantis×4 4-2-remote×2</div>
 <p>Hai dòng đáng đọc: <code>7c</code> có 0 bài nhắc <code>TF_LOG</code> ngoài chương 13 (nên phần bật log chỉ có ở một bài, 13.1; vẫn xếp "Sâu" vì bài đó chạy thật, nhưng nếu bạn bỏ qua chương 13 thì mục này rơi vào hổng), và <code>8b</code>, <code>8c</code>, <code>8d</code> chỉ nhắc ở 2 bài. Số "bài nhắc" của <code>4e</code> bị kéo bởi bài 8.2 (Ansible Vault) vì từ khoá <code>merge(</code>/<code>lookup(</code> cũng gặp trong Ansible; đừng đọc nó như "khoá dạy 16 bài về hàm Terraform".</p>
 
 <h3>Phần đề hỏi mà khoá dạy ít</h3>
@@ -4228,7 +4293,20 @@ output "tags" {
   value = local.tags
 }</code></pre>
 <p>Đọc nhanh: biến <code>ports</code> là <em>list của object</em> có trường <code>proto</code> <em>tuỳ chọn</em> với giá trị mặc định <code>"tcp"</code> (kiểu phức hợp, mục 4d). Khối <code>locals</code> dùng bốn hàm (<code>merge</code>, <code>cidrsubnet</code>, <code>join</code>, <code>coalesce</code>) và hai biểu thức <code>for</code> (mục 4e). Bốn loại điều kiện (mục 4g): <code>validation</code> trong biến, <code>precondition</code> và <code>postcondition</code> trong <code>lifecycle</code> của tài nguyên, và khối <code>check</code> (có từ Terraform 1.5).</p>
-<div class="out"></div>
+<div class="out">$ terraform init -no-color
+
+Initializing the backend...
+
+Initializing provider plugins...
+- terraform.io/builtin/terraform is built in to Terraform
+
+Terraform has been successfully initialized!
+[mã thoát: 0]
+
+$ terraform validate -no-color
+Success! The configuration is valid.
+
+[mã thoát: 0]</div>
 
 <h4>Bước 1 — Kiểu phức hợp và hàm bằng <code>terraform console</code></h4>
 <p><code>terraform console</code> là chỗ gõ thử biểu thức mà không đụng hạ tầng. Chạy <code>terraform init</code> trước (không cần mạng, vì chỉ dùng provider dựng sẵn; output ở trên) — console cần thư mục đã init. Rồi gõ từng dòng; tôi dùng <code>echo … |</code> để bài ghi lại được, bạn có thể vào console rồi gõ trực tiếp.</p>
@@ -4316,7 +4394,11 @@ Error: Resource postcondition failed
     │ self.output is "http-cong-rat-dai/tcp,dns/tcp"
 
 Chuỗi cổng quá dài (&gt;= 20 ký tự).
-[mã thoát: 1]</div>
+[mã thoát: 1]
+
+$ terraform state list -no-color
+terraform_data.dich_vu
+[mã thoát: 0]</div>
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "plan xanh" không có nghĩa là mọi điều kiện đã qua.</strong> <code>postcondition</code> đọc giá trị mà plan chưa biết thì chỉ bị kiểm lúc apply, và lúc đó tài nguyên đã nằm trong state. Đề thi và phỏng vấn thích hỏi "điều kiện nào chặn <em>trước</em> khi tạo, điều kiện nào <em>sau</em>?". Muốn chặn sớm, dùng <code>validation</code> và <code>precondition</code> trên giá trị đã biết từ đầu vào.</p></div>
 <p><strong>(d) <code>check</code></strong> — chỉ <em>cảnh báo</em>, không chặn: mã thoát 0 và plan/apply vẫn tiếp tục.</p>
 <div class="out">$ terraform plan -no-color -var env=dev -var ttl=30
@@ -4358,7 +4440,14 @@ ls -1
 terraform apply -auto-approve -var env=prod
 ls -1
 terraform state list</code></pre>
-<div class="out">
+<div class="out">$ ls -1
+main.tf
+terraform.tfstate
+
+$ ls -1
+main.tf
+terraform.tfstate
+terraform.tfstate.backup
 
 $ terraform state list -no-color
 terraform_data.dich_vu</div>
@@ -4368,7 +4457,25 @@ terraform_data.dich_vu</div>
 
 <h3>Kế hoạch ôn hai tuần</h3>
 <p>Ý tưởng: không ôn đều 37 mục. Ôn theo <strong>chỗ hổng của bạn</strong>: mục khoá dạy ít <em>và</em> bạn thấy mình yếu thì ôn trước. Chương trình <code>04-ke-hoach.mjs</code> chấm điểm ưu tiên = trọng số mức (Sâu 1, Vừa 2, Ít 3) × (3 − tự đánh giá), với tự đánh giá 0–3 do bạn điền (0 chưa nghe, 1 nghe rồi chưa tự làm, 2 tự làm được, 3 giải thích được cho người khác). Dữ liệu tự đánh giá dưới đây là <strong>ví dụ do bài đặt ra</strong>, không phải số đo của ai; giả định 14 ngày × 90 phút = 21 giờ:</p>
-<div class="out"></div>
+<div class="out">ngân sách: 14 ngày × 90 phút = 21 giờ
+--- 8 mục ưu tiên cao nhất (điểm = trọng số mức × (3 − tự đánh giá)) ---
+8c  điểm=9  mức=I  HCP Terraform workspaces and projects
+8b  điểm=6  mức=V  HCP Terraform collaboration and governance
+8d  điểm=6  mức=V  HCP Terraform integration
+4d  điểm=4  mức=V  Complex types
+4e  điểm=4  mức=V  Expressions and functions
+4h  điểm=4  mức=V  Best practices for sensitive data, incl. secrets management with Vault
+8a  điểm=4  mức=V  Use HCP Terraform to create infrastructure
+4g  điểm=2  mức=V  Validate configuration using custom conditions
+--- chia 21 giờ theo tổng điểm từng nhóm (làm tròn xuống 0,5 giờ) ---
+nhóm 1 IaC with Terraform         điểm= 2  ≈ 0.5 giờ
+nhóm 2 Terraform fundamentals     điểm= 4  ≈ 1.0 giờ
+nhóm 3 Core Terraform workflow    điểm= 7  ≈ 2.0 giờ
+nhóm 4 Terraform configuration    điểm=18  ≈ 5.5 giờ
+nhóm 5 Terraform modules          điểm= 4  ≈ 1.0 giờ
+nhóm 6 State management           điểm= 3  ≈ 0.5 giờ
+nhóm 7 Maintain infrastructure    điểm= 4  ≈ 1.0 giờ
+nhóm 8 HCP Terraform              điểm=25  ≈ 7.5 giờ</div>
 <p>Tổng các nhóm là 19 giờ sau khi làm tròn xuống; hai giờ dư dành cho thi thử. Với dữ liệu ví dụ, nhóm 8 (HCP Terraform) và nhóm 4 nuốt gần hết giờ, đúng như bảng đối chiếu dự đoán. Dữ liệu của bạn sẽ ra thứ tự khác; đó là mục đích.</p>
 <p>Bản mini để bạn <strong>tự gõ</strong> (5 dòng dữ liệu, cùng công thức), lưu thành <code>mini.mjs</code> rồi <code>node mini.mjs</code>:</p>
 <pre><code class="language-javascript">// Bản mini người học gõ lại được: mỗi dòng là [mã mục tiêu, tên, mức khoá dạy (1 sâu, 2 vừa, 3 ít), điểm tự đánh giá 0-3]
@@ -4383,7 +4490,12 @@ const diem = rows.map(([id, ten, muc, tdg]) =&gt; ({ id, ten, p: muc * (3 - tdg)
 diem.sort((a, b) =&gt; b.p - a.p);
 for (const x of diem) console.log(&#96;&#36;{x.id}  điểm=&#36;{x.p}  &#36;{x.ten}&#96;);
 console.log(&#96;ôn trước: &#36;{diem[0].id}&#96;);</code></pre>
-<div class="out"></div>
+<div class="out">8c  điểm=9  HCP Terraform workspaces and projects
+4e  điểm=4  Expressions and functions
+7c  điểm=3  Verbose logging (TF_LOG)
+6b  điểm=1  Describe state locking
+3d  điểm=0  Generate and review a plan
+ôn trước: 8c</div>
 <p>Từ danh sách ưu tiên đó, lịch 14 ngày. Mỗi ngày 90 phút là <em>giả định</em>; nếu bạn đi học cả ngày, chia lại cho 3–4 tuần chứ đừng nén.</p>
 <div class="lz-flow">
 <div class="lz-step"><span class="lz-k">Ngày 1</span><span class="lz-t">Chấm điểm</span><span class="lz-d">Đọc lại ba trang chính thức, tự đánh giá 37 mục, chạy chương trình ưu tiên.</span></div>
@@ -4423,7 +4535,7 @@ console.log(&#96;ôn trước: &#36;{diem[0].id}&#96;);</code></pre>
 <p>Một chứng chỉ trắc nghiệm chứng minh bạn nhớ hành vi lệnh; nó không chứng minh bạn đã diễn tập. Hai sự cố công khai dưới đây <strong>không phải sự cố Terraform hay IaC</strong>; bài dùng chúng để nối với hai thứ bài vừa dạy: điều kiện tuỳ chỉnh và state.</p>
 <ul>
 <li><strong>S3 us-east-1, tháng 02/2017</strong> bắt nguồn từ một lệnh vận hành gõ sai tham số (<a href="https://aws.amazon.com/message/41926/" target="_blank" rel="noopener">báo cáo chính thức của AWS</a>). Nối với bài: đó là loại lỗi mà <code>validation</code> và <code>precondition</code> sinh ra để chặn, nếu tham số đi qua một biến có luật (ví dụ <code>contains(["dev","prod"], var.env)</code> ở lab chặn <code>staging</code> ngay lúc plan). Giới hạn: luật chỉ chặn giá trị bạn đã nghĩ tới; lệnh gõ tay ngoài IaC không đi qua luật nào.</li>
-<li><strong>GitLab.com, 31/01/2017</strong> xoá nhầm dữ liệu trên máy CSDL chính trong khi nhiều cơ chế sao lưu không chạy như người ta tưởng (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">postmortem của GitLab</a>); bài học là sao lưu chỉ có giá trị khi đã diễn tập phục hồi. Nối với bài: state cũng là thứ cần diễn tập. Backend cục bộ chỉ có một tệp <code>.backup</code> trên cùng máy (Bước 3), còn state dùng chung cần backend từ xa có phiên bản và khoá; diễn tập khôi phục state ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-12-4-dien-tap">bài 12.4</a>.</li>
+<li><strong>GitLab.com, 31/01/2017</strong> xoá nhầm dữ liệu trên máy CSDL chính trong khi nhiều cơ chế sao lưu không chạy như người ta tưởng (<a href="https://about.gitlab.com/blog/2017/02/10/postmortem-of-database-outage-of-january-31/" target="_blank" rel="noopener">postmortem của GitLab</a>); bài học là sao lưu chỉ có giá trị khi đã diễn tập phục hồi. Nối với bài: state cũng là thứ cần diễn tập. Backend cục bộ chỉ có một tệp <code>.backup</code> trên cùng máy (Bước 3), còn state dùng chung cần backend từ xa có phiên bản và khoá; cách khôi phục state khi lỡ tay ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-4-phau-thuat">bài 4.4</a>.</li>
 </ul>
 <p><strong>Tình huống minh hoạ gắn Terraform (do bài đặt ra, không phải sự cố có thật).</strong> Một đồng đội mở PR đổi <code>ports</code> thành một cổng. Bạn đọc plan của PR: nó đỏ với thông báo <em>var.ports is list of object with 1 element</em> từ <code>precondition</code> (output ở Bước 2, mục b) — lỗi bị chặn trước khi tạo gì. Nhưng nếu PR chỉ làm chuỗi cổng dài quá 20 ký tự, plan vẫn <em>xanh</em> vì <code>postcondition</code> chưa kiểm được (Bước 2, mục c); lỗi chỉ hiện lúc apply, khi tài nguyên đã vào state. Cách phòng: đọc kỹ plan chứ đừng chỉ nhìn màu xanh, ưu tiên <code>validation</code>/<code>precondition</code> cho giá trị biết từ đầu vào, và để state ở backend có khoá, mã hoá, quyền hẹp (<a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-4-3-bao-mat">bài 4.3</a>) để một lần apply lỗi không biến thành hai người ghi đè state của nhau. Plan và điều kiện chặn được <em>một phần</em> lỗi đầu vào; chúng không thay được diễn tập phục hồi.</p>
 
@@ -4519,7 +4631,7 @@ console.log(&#96;ôn trước: &#36;{diem[0].id}&#96;);</code></pre>
 <p>You need Terraform 1.5 or newer (the <code>import</code> block exists from 1.5) and Node 22 or newer. Installation is in <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">lesson 0.1</a>. This lab uses only the built-in <code>terraform_data</code> resource, so you need no cloud account and no network after installing.</p>
 <pre><code class="language-bash">mkdir -p bai-thi/de bai-thi/ansible &amp;&amp; cd bai-thi
 npm init -y
-npm install js-yaml
+npm install js-yaml@4
 mkdir bai-lam</code></pre>
 <div class="callout warn"><p><strong>Not run in this lesson (you type it on your own machine) — on your machine you should see:</strong> a <code>node_modules/js-yaml</code> folder appears and the command ends without error. <strong>Done when:</strong> <code>terraform version</code> prints 1.5 or newer and <code>node --version</code> prints v22 or newer. The install is the only step needing the internet; every later command runs locally.</p></div>
 
@@ -4674,7 +4786,7 @@ FAIL  validation  tên "Sai Ten" vẫn lọt qua plan
 <div class="pitfall co-tieu-de"><p><strong>Trap — "green" is not "done".</strong> Seeing 4/7 green when you run the grader on an empty exam is normal. If you submit after looking only at the green count and not at each line, you are trusting a number, not evidence. Each time you see green, ask: "has this gate ever been red?". Lesson 12.5 said this about graders; this lab repeats it because it is the most common beginner mistake.</p></div>
 
 <h3>Part B: read a playbook with faults</h3>
-<p>Lesson 13.2 taught that a green playbook is not necessarily a good one. Here is the old team's playbook (task names are kept in English because they are identifiers):</p>
+<p>Lesson 13.2 taught that a green playbook is not necessarily a good one. Here is the old team's playbook; save it as <code>ansible/playbook-loi.yml</code> (task names are kept in English because they are identifiers):</p>
 <pre><code class="language-yaml">---
 - name: Prepare the LabFlow host
   hosts: labflow
@@ -4808,7 +4920,7 @@ FAIL  no-changed-when    (task #3 không có tên) — ansible.builtin.command l
 
 <h3>Interviewers will ask</h3>
 <p><strong>Intern/fresher level — "How do you change <code>count</code> to <code>for_each</code> without breaking the infrastructure?"</strong></p>
-<p><em>Model answer:</em> "I write a <code>moved</code> block for each record, from the address with a number to the address with a name. Then <code>terraform plan</code> must show 0 to create and 0 to destroy. I see the 'has moved' lines in the plan before I <code>apply</code>." <em>Follow-up:</em> "How is that different from <code>state mv</code>?" Answer: <code>state mv</code> edits one copy of the state on your machine; <code>moved</code> lives in code so CI and teammates receive it. <em>Common mistake:</em> saying "I <code>destroy</code> and then <code>apply</code> again", or using <code>state mv</code> and telling nobody.</p>
+<p><em>Model answer:</em> "I write a <code>moved</code> block for each record, from the address with a number to the address with a name. Then <code>terraform plan</code> must show 0 to create and 0 to destroy. I see the 'has moved' lines in the plan before I <code>apply</code>." <em>Follow-up:</em> "How is that different from <code>state mv</code>?" Answer: <code>state mv</code> is typed by hand and edits exactly one state at once (the local file, or the shared remote state), with no review, and must be repeated for every environment; <code>moved</code> lives in code, so it goes through the pull request and every environment receives it at the next plan/apply. <em>Common mistake:</em> saying "I <code>destroy</code> and then <code>apply</code> again", or using <code>state mv</code> and telling nobody.</p>
 <p><strong>Intern/fresher level — "A resource already exists in the console. How do you bring it into Terraform?"</strong></p>
 <p><em>Model answer:</em> "I write a <code>resource</code> block that matches reality, add an <code>import</code> block with the address and the real-world id, run <code>plan</code>, and I am only done when the second plan is clean." <em>Follow-up:</em> "What if you only write the <code>resource</code> and skip <code>import</code>?" Terraform will create a new one (in the lab a random id instead of <code>kho-cu-01</code>; on a real service it may report a conflict or make a second copy). <em>Common mistake:</em> thinking that writing a <code>resource</code> makes Terraform recognise the thing that already exists.</p>
 <p><strong>1–2 years level — "How do you know the plan in the PR matches the plan at apply time?"</strong></p>
@@ -4858,6 +4970,7 @@ node cham.mjs de bai-lam</code></pre>
 
 <h3>✅ Reference solution (read only after you have tried)</h3>
 <h4>Part A: the solution file</h4>
+<p>Save it as <code>giai/main.tf</code> (create the folder with <code>mkdir giai</code>, next to <code>de/</code>); the grader and the practice below read it.</p>
 <pre><code class="language-text">terraform {
   required_version = "&gt;= 1.5.0"
 }
@@ -5002,7 +5115,7 @@ PASS  stable      bỏ "www": 0 thêm, 0 sửa, 1 xoá (cần 0, 0, 1)
 PASS  validation  tên sai bị từ chối
 6/7 gates passed
 [mã thoát: 1]</div>
-<div class="pitfall co-tieu-de"><p><strong>Trap — "clean on my machine" because you edited your own state.</strong> It is the same code and the same fault as faulty 1. The only difference is that <code>state mv</code> edited ONE copy of the state, yours. A teammate who clones the repo, and CI running from the shared state, still see six create-and-delete operations. A <code>moved</code> block lives in code so everyone receives the same relabel. How to avoid it: always let the grader (or CI) build its own original state, and prefer <code>moved</code> over <code>state mv</code> for relabels like this.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Trap — "clean on my machine" because you edited your own state.</strong> It is the same code and the same fault as faulty 1. The only difference is that <code>state mv</code> edited ONE copy of the state, yours. In this lab the state is a file on your machine, so any other state (a teammate's copy, another environment, the grader) still shows six create-and-delete operations. With a shared remote state it is different: <code>state mv</code> changes the shared state immediately, with no pull request and no review, and anyone still on the old code sees a plan that wants to destroy and create. A <code>moved</code> block lives in code so everyone receives the same relabel. How to avoid it: always let the grader (or CI) build its own original state, and prefer <code>moved</code> over <code>state mv</code> for relabels like this.</p></div>
 <p><strong>Faulty 4: no <code>validation</code>.</strong></p>
 <div class="out">$ node cham.mjs de sai-4-khong-validation
 PASS  fmt         đúng định dạng
@@ -5097,7 +5210,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
 [mã thoát: 0]</div>
 <p>Four fixes: the full name <code>ansible.builtin.apt</code> (fqcn); <code>state: present</code> instead of <code>latest</code> (package-latest); <code>changed_when: false</code> for the read-only command and <code>creates:</code> for the run-once command (no-changed-when); a <code>name</code> for the third task (name[missing]). This is the result of a <strong>simulation</strong> (reading YAML and comparing against each rule), not of the real <code>ansible-lint</code>.</p>
 <h4>Part C: model answers</h4>
-<p><strong>Question 1:</strong> "I write three <code>moved</code> blocks, one per record, from the numbered address to the named address. The plan on the original state shows 0 to add and 0 to destroy. I do not use <code>state mv</code> because that command edits only the state on my machine; a teammate running a plan would see six create and delete operations. <code>moved</code> lives in code so everyone receives it." <strong>Question 2:</strong> "I write a <code>resource</code> that matches reality and add <code>import</code> with the id <code>kho-cu-01</code>. I know it is in when the second plan says <code>No changes</code> and <code>state show</code> prints the id <code>kho-cu-01</code>, not a random id." <strong>Question 3:</strong> "Green on my machine only says my state is fine. The grader builds its own original state and is still red on the shortcut submission. I trust only evidence that can be re-run on another machine."</p>
+<p><strong>Question 1:</strong> "I write three <code>moved</code> blocks, one per record, from the numbered address to the named address. The plan on the original state shows 0 to add and 0 to destroy. I do not use <code>state mv</code> because that command edits only one state, by hand and without review; in this lab every other state would still show six create and delete operations. <code>moved</code> lives in code so every environment receives it." <strong>Question 2:</strong> "I write a <code>resource</code> that matches reality and add <code>import</code> with the id <code>kho-cu-01</code>. I know it is in when the second plan says <code>No changes</code> and <code>state show</code> prints the id <code>kho-cu-01</code>, not a random id." <strong>Question 3:</strong> "Green on my machine only says my state is fine. The grader builds its own original state and is still red on the shortcut submission. I trust only evidence that can be re-run on another machine."</p>
 <h4>How to plant the sixth faulty submission</h4>
 <p>Copy <code>giai</code> to <code>sai-cua-toi</code> and break one thing: for example change a key in <code>moved</code> to a key that does not exist (<code>"wwww"</code>), or remove <code>alltrue</code>. <em>Predict first</em> which gate goes red, write it on paper, then run. If the grader goes red on a different gate than you predicted, that is when you learn the most.</p>
 
@@ -5125,7 +5238,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
 <ul>
 <li>Refactoring running infrastructure is safe only when <code>plan</code> on the original state shows 0 creates and 0 deletes; <code>moved</code> and <code>import</code> are the two blocks that achieve that.</li>
 <li>A green gate means something only if that gate could have gone red; running the grader on the empty exam and on faulty submissions is how you find out.</li>
-<li><code>state mv</code> edits ONE copy of the state on your machine; <code>moved</code> lives in code so everyone and CI receive it.</li>
+<li><code>state mv</code> edits ONE state, by hand and without review; <code>moved</code> lives in code so everyone and CI receive it.</li>
 <li>A grader misses when it checks only the faults its author thought of; every miss becomes a new gate.</li>
 <li>Terraform in the lab is the real tool (1.5.7); the Ansible part is a four-rule simulation and does not replace <code>ansible-lint</code>.</li>
 <li>Your three spoken answers need one direct sentence, one "why" and one piece of evidence that can be re-run.</li>
@@ -5182,7 +5295,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
 <p>Bạn cần Terraform từ 1.5 trở lên (khối <code>import</code> có từ 1.5) và Node 22 trở lên. Cách cài đã có ở <a href="/courses/infrastructure-as-code/learn?lessonSlug=iac-0-1-lab">bài 0.1</a>. Lab này chỉ dùng tài nguyên <code>terraform_data</code> dựng sẵn, nên không cần tài khoản cloud, không cần mạng sau lúc cài.</p>
 <pre><code class="language-bash">mkdir -p bai-thi/de bai-thi/ansible &amp;&amp; cd bai-thi
 npm init -y
-npm install js-yaml
+npm install js-yaml@4
 mkdir bai-lam</code></pre>
 <div class="callout warn"><p><strong>Chưa chạy trong bài (người học tự gõ trên máy mình) — trên máy bạn, cần thấy:</strong> thư mục <code>node_modules/js-yaml</code> xuất hiện và lệnh kết thúc không lỗi. <strong>Đạt khi:</strong> <code>terraform version</code> in số từ 1.5 trở lên và <code>node --version</code> in v22 trở lên. Phần cài mạng này là việc duy nhất cần internet; mọi lệnh sau chạy cục bộ.</p></div>
 
@@ -5337,7 +5450,7 @@ FAIL  validation  tên "Sai Ten" vẫn lọt qua plan
 <div class="pitfall co-tieu-de"><p><strong>Bẫy — "xanh" không phải "đã làm".</strong> Chạy máy chấm lên đề trống mà thấy 4/7 xanh là chuyện bình thường. Nếu bạn nộp bài khi chỉ nhìn số xanh mà không nhìn từng dòng, bạn đang tin một con số, không phải một bằng chứng. Mỗi lần xanh, hãy hỏi: "cửa này từng đỏ chưa?". Bài 12.5 đã nói điều này về máy chấm; lab này lặp lại vì đây là lỗi phổ biến nhất của người mới.</p></div>
 
 <h3>Phần B: đọc một playbook có lỗi</h3>
-<p>Chương 13.2 đã dạy: playbook chạy xanh chưa chắc tốt. Đây là playbook của đội cũ (tên task giữ tiếng Anh vì là định danh):</p>
+<p>Chương 13.2 đã dạy: playbook chạy xanh chưa chắc tốt. Đây là playbook của đội cũ, lưu vào <code>ansible/playbook-loi.yml</code> (tên task giữ tiếng Anh vì là định danh):</p>
 <pre><code class="language-yaml">---
 - name: Prepare the LabFlow host
   hosts: labflow
@@ -5471,7 +5584,7 @@ FAIL  no-changed-when    (task #3 không có tên) — ansible.builtin.command l
 
 <h3>Phỏng vấn viên sẽ hỏi</h3>
 <p><strong>Cấp intern/fresher — "Em đổi <code>count</code> sang <code>for_each</code> mà không phá hạ tầng thế nào?"</strong></p>
-<p><em>Câu trả lời mẫu:</em> "Em viết khối <code>moved</code> cho từng bản ghi, từ địa chỉ có số sang địa chỉ có tên. Rồi <code>terraform plan</code> phải cho 0 tạo, 0 xoá. Em thấy dòng 'has moved' trong plan trước khi <code>apply</code>." <em>Đào sâu:</em> "Khác <code>state mv</code> chỗ nào?" Trả lời: <code>state mv</code> chỉ sửa một bản state trên máy bạn; <code>moved</code> nằm trong code nên CI và đồng đội nhận. <em>Lỗi hay gặp:</em> nói "em <code>destroy</code> rồi <code>apply</code> lại"; hoặc dùng <code>state mv</code> rồi không nói với ai.</p>
+<p><em>Câu trả lời mẫu:</em> "Em viết khối <code>moved</code> cho từng bản ghi, từ địa chỉ có số sang địa chỉ có tên. Rồi <code>terraform plan</code> phải cho 0 tạo, 0 xoá. Em thấy dòng 'has moved' trong plan trước khi <code>apply</code>." <em>Đào sâu:</em> "Khác <code>state mv</code> chỗ nào?" Trả lời: <code>state mv</code> là lệnh gõ tay, sửa ngay đúng một state (tệp trên máy, hoặc state từ xa dùng chung), không ai duyệt, và phải gõ lại cho từng môi trường; <code>moved</code> nằm trong code nên đi qua pull request và mọi môi trường nhận ở lần plan/apply kế. <em>Lỗi hay gặp:</em> nói "em <code>destroy</code> rồi <code>apply</code> lại"; hoặc dùng <code>state mv</code> rồi không nói với ai.</p>
 <p><strong>Cấp intern/fresher — "Tài nguyên đã có trên console, đưa vào Terraform thế nào?"</strong></p>
 <p><em>Mẫu:</em> "Em viết khối <code>resource</code> khớp thực tế, thêm khối <code>import</code> với địa chỉ và id ngoài đời, chạy <code>plan</code>, và chỉ xong khi plan thứ hai sạch." <em>Đào sâu:</em> "Nếu em chỉ viết <code>resource</code> mà không <code>import</code>?" Terraform sẽ tạo mới (ở lab là id ngẫu nhiên thay vì <code>kho-cu-01</code>; ở dịch vụ thật có thể báo trùng hoặc tạo bản thứ hai). <em>Lỗi hay gặp:</em> tưởng viết <code>resource</code> là Terraform tự nhận ra món đã có.</p>
 <p><strong>Cấp 1–2 năm — "Làm sao anh biết plan trong PR giống plan lúc apply?"</strong></p>
@@ -5521,6 +5634,7 @@ node cham.mjs de bai-lam</code></pre>
 
 <h3>✅ Lời giải tham khảo (làm xong mới đọc)</h3>
 <h4>Phần A: tệp lời giải</h4>
+<p>Lưu vào <code>giai/main.tf</code> (tạo thư mục bằng <code>mkdir giai</code>, cạnh <code>de/</code>); máy chấm và phần Thực hành bên dưới đọc tệp này.</p>
 <pre><code class="language-text">terraform {
   required_version = "&gt;= 1.5.0"
 }
@@ -5665,7 +5779,7 @@ PASS  stable      bỏ "www": 0 thêm, 0 sửa, 1 xoá (cần 0, 0, 1)
 PASS  validation  tên sai bị từ chối
 6/7 gates passed
 [mã thoát: 1]</div>
-<div class="pitfall co-tieu-de"><p><strong>Bẫy — "ở máy em sạch" vì em đã sửa state của em.</strong> Đây là cùng một mã, cùng một lỗi như bài sai 1. Khác nhau duy nhất là <code>state mv</code> đã sửa MỘT bản state, của bạn. Đồng đội clone repo, CI chạy từ state chung: họ vẫn thấy sáu thao tác tạo và xoá. Khối <code>moved</code> nằm trong code nên mọi nơi nhận cùng phép đổi nhãn. Cách tránh: luôn cho máy chấm (hoặc CI) dựng state gốc riêng, và ưu tiên <code>moved</code> hơn <code>state mv</code> khi đổi nhãn kiểu này.</p></div>
+<div class="pitfall co-tieu-de"><p><strong>Bẫy — "ở máy em sạch" vì em đã sửa state của em.</strong> Đây là cùng một mã, cùng một lỗi như bài sai 1. Khác nhau duy nhất là <code>state mv</code> đã sửa MỘT bản state, của bạn. Trong lab, state là tệp trên máy bạn, nên mọi state khác (bản của đồng đội, môi trường khác, máy chấm) vẫn thấy sáu thao tác tạo và xoá. Với state từ xa dùng chung thì khác: <code>state mv</code> đổi ngay state chung, không qua pull request, không ai duyệt, và ai còn ở mã cũ sẽ thấy plan đòi xoá rồi tạo. Khối <code>moved</code> nằm trong code nên mọi nơi nhận cùng phép đổi nhãn. Cách tránh: luôn cho máy chấm (hoặc CI) dựng state gốc riêng, và ưu tiên <code>moved</code> hơn <code>state mv</code> khi đổi nhãn kiểu này.</p></div>
 <p><strong>Bài sai 4: thiếu <code>validation</code>.</strong></p>
 <div class="out">$ node cham.mjs de sai-4-khong-validation
 PASS  fmt         đúng định dạng
@@ -5760,7 +5874,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
 [mã thoát: 0]</div>
 <p>Bốn sửa: dùng tên đầy đủ <code>ansible.builtin.apt</code> (fqcn); <code>state: present</code> thay <code>latest</code> (package-latest); <code>changed_when: false</code> cho lệnh chỉ đọc và <code>creates:</code> cho lệnh chỉ chạy một lần (no-changed-when); thêm <code>name</code> cho task thứ ba (name[missing]). Đây là kết quả của <strong>mô phỏng</strong> (đọc YAML và so từng luật), không phải của <code>ansible-lint</code> thật.</p>
 <h4>Phần C: mẫu trả lời</h4>
-<p><strong>Câu 1:</strong> "Em viết ba khối <code>moved</code>, mỗi bản ghi một khối, từ địa chỉ có số sang địa chỉ có tên. Plan trên state gốc cho 0 thêm và 0 xoá. Em không dùng <code>state mv</code> vì lệnh đó chỉ sửa state trên máy em; đồng đội chạy plan sẽ thấy sáu thao tác tạo và xoá. <code>moved</code> nằm trong code nên ai cũng nhận." <strong>Câu 2:</strong> "Viết <code>resource</code> khớp thực tế, thêm <code>import</code> với id <code>kho-cu-01</code>. Em biết đã vào khi plan lần hai báo <code>No changes</code> và <code>state show</code> cho id <code>kho-cu-01</code> chứ không phải một id ngẫu nhiên." <strong>Câu 3:</strong> "Máy em xanh chỉ nói state của em ổn. Máy chấm dựng state gốc riêng và vẫn đỏ ở bài đi đường tắt. Em chỉ tin bằng chứng chạy lại được trên máy khác."</p>
+<p><strong>Câu 1:</strong> "Em viết ba khối <code>moved</code>, mỗi bản ghi một khối, từ địa chỉ có số sang địa chỉ có tên. Plan trên state gốc cho 0 thêm và 0 xoá. Em không dùng <code>state mv</code> vì lệnh đó gõ tay, chỉ sửa một state và không ai duyệt; trong lab, mọi state khác vẫn thấy sáu thao tác tạo và xoá. <code>moved</code> nằm trong code nên môi trường nào cũng nhận." <strong>Câu 2:</strong> "Viết <code>resource</code> khớp thực tế, thêm <code>import</code> với id <code>kho-cu-01</code>. Em biết đã vào khi plan lần hai báo <code>No changes</code> và <code>state show</code> cho id <code>kho-cu-01</code> chứ không phải một id ngẫu nhiên." <strong>Câu 3:</strong> "Máy em xanh chỉ nói state của em ổn. Máy chấm dựng state gốc riêng và vẫn đỏ ở bài đi đường tắt. Em chỉ tin bằng chứng chạy lại được trên máy khác."</p>
 <h4>Cách tự cài bài làm sai thứ sáu</h4>
 <p>Chép <code>giai</code> thành <code>sai-cua-toi</code> và phá một thứ: ví dụ đổi tên một khoá trong <code>moved</code> thành khoá không có (<code>"wwww"</code>), hoặc bỏ <code>alltrue</code>. <em>Dự đoán trước</em> cửa nào đỏ, ghi ra giấy, rồi chạy. Nếu máy chấm đỏ ở cửa khác với dự đoán, đó là lúc học được nhiều nhất.</p>
 
@@ -5788,7 +5902,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
 <ul>
 <li>Refactor hạ tầng đang chạy chỉ an toàn khi <code>plan</code> trên state gốc cho 0 tạo và 0 xoá; <code>moved</code> và <code>import</code> là hai khối làm được điều đó.</li>
 <li>Cửa xanh chỉ có nghĩa khi cửa đó từng có khả năng đỏ; chạy máy chấm lên đề trống và lên bài sai là cách biết.</li>
-<li><code>state mv</code> sửa MỘT bản state trên máy bạn; <code>moved</code> nằm trong code nên mọi người và CI nhận.</li>
+<li><code>state mv</code> sửa MỘT state, bằng tay và không ai duyệt; <code>moved</code> nằm trong code nên mọi người và CI nhận.</li>
 <li>Máy chấm hụt khi chỉ kiểm lỗi người viết nghĩ tới; mỗi lần hụt thành một cửa mới.</li>
 <li>Terraform trong lab là công cụ thật (1.5.7); phần Ansible là mô phỏng bốn luật, không thay <code>ansible-lint</code>.</li>
 <li>Ba câu vấn đáp của bạn cần một câu thẳng, một "vì sao" và một bằng chứng chạy lại được.</li>
@@ -5906,7 +6020,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
             "options": [
               "sensitive = true encrypts the value inside terraform.tfstate, so the state file can be committed|||sensitive = true mã hoá giá trị bên trong terraform.tfstate, nên có thể commit tệp state",
               "The value is hidden everywhere, including terraform output db_password, which prints <sensitive>|||Giá trị bị che ở mọi nơi, kể cả terraform output db_password vốn in <sensitive>",
-              "The screen and the output list show (sensitive value) or <sensitive>, but the value is still plain text in the state file, and terraform output db_password prints it when asked by name; protect the state (access, encryption, never in Git)|||Màn hình và danh sách output chỉ hiện (sensitive value) hoặc <sensitive>, nhưng giá trị VẪN nằm dạng chữ thường trong tệp state, và terraform output db_password in nó ra khi gọi đúng tên; phải bảo vệ state (quyền truy cập, mã hoá, không bao giờ để trong Git)",
+              "It is masked on screen, but the state file and terraform output db_password still show it|||Nó bị che trên màn hình, nhưng tệp state và terraform output db_password vẫn lộ nó",
               "The value is kept out of the state when the backend is remote|||Giá trị không được ghi vào state khi backend là từ xa"
             ],
             "correctIndex": 2,
@@ -5916,7 +6030,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
           {
             "question": "Ha runs terraform plan -out=ha.tfplan at 09:00 and gets it reviewed. At 09:30 Nam applies another change to the same state. At 10:00 Ha runs terraform apply ha.tfplan. What happens?|||Hà chạy terraform plan -out=ha.tfplan lúc 09:00 và nhờ người xem. Lúc 09:30 Nam apply một thay đổi khác lên cùng state. Lúc 10:00 Hà chạy terraform apply ha.tfplan. Chuyện gì xảy ra?",
             "options": [
-              "Terraform refuses with \"Saved plan is stale\": the state changed after the plan was made. Ha plans again and the reviewer looks again|||Terraform từ chối với \"Saved plan is stale\": state đã đổi sau khi plan được tạo. Hà plan lại và người duyệt xem lại",
+              "Terraform refuses with \"Saved plan is stale\", because the state has changed since the plan|||Terraform từ chối với \"Saved plan is stale\", vì state đã đổi kể từ lúc lập plan",
               "Terraform applies Ha's plan on top of Nam's change and merges both|||Terraform apply plan của Hà đè lên thay đổi của Nam và gộp cả hai",
               "Terraform applies Ha's plan and silently overwrites Nam's change, because the plan file wins|||Terraform apply plan của Hà và lặng lẽ ghi đè thay đổi của Nam, vì tệp plan luôn thắng",
               "Terraform asks \"Do you want to perform these actions?\" again, because a saved plan is only a suggestion|||Terraform hỏi lại \"Do you want to perform these actions?\", vì plan đã lưu chỉ là gợi ý"
@@ -5941,7 +6055,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
             "question": "The DNS records are made with count = length(var.names) and the list is [\"blog\", \"api\", \"shop\"]. Someone deletes \"api\" from the MIDDLE of the list and the plan shows \"1 to add, 0 to change, 2 to destroy\". What happened and what is the structural fix?|||Các bản ghi DNS được tạo bằng count = length(var.names) và danh sách là [\"blog\", \"api\", \"shop\"]. Có người xoá \"api\" ở GIỮA danh sách và plan hiện \"1 to add, 0 to change, 2 to destroy\". Chuyện gì đã xảy ra và cách sửa về cấu trúc là gì?",
             "options": [
               "Terraform is buggy with lists; the fix is to run terraform apply -refresh=false|||Terraform lỗi với danh sách; cách sửa là chạy terraform apply -refresh=false",
-              "count identifies instances by position: \"shop\" slides from [2] to [1], so [1] is replaced and [2] is destroyed. Key the resources by name with for_each (and use moved blocks when migrating), so removing \"api\" destroys only \"api\"|||count nhận diện bản theo VỊ TRÍ: \"shop\" trượt từ [2] sang [1], nên [1] bị thay và [2] bị xoá. Hãy gắn tài nguyên theo TÊN bằng for_each (và dùng khối moved khi chuyển), để xoá \"api\" chỉ xoá đúng \"api\"",
+              "count tracks position: \"shop\" moved from [2] to [1]; key the records by name with for_each|||count bám theo vị trí: \"shop\" trượt từ [2] sang [1]; hãy gắn bản ghi theo tên bằng for_each",
               "Only \"api\" is destroyed; the other two numbers are Terraform counting its own bookkeeping|||Chỉ \"api\" bị xoá; hai con số còn lại là Terraform đếm sổ sách nội bộ",
               "The plan is wrong because list order must be alphabetical; sort the list and the plan will show \"1 to destroy\"|||Plan sai vì thứ tự danh sách phải theo bảng chữ cái; sắp xếp lại danh sách thì plan sẽ hiện \"1 to destroy\""
             ],
@@ -5955,7 +6069,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
               "\"1 to import\" means the object is simply being adopted; the add and destroy are cosmetic and can be applied|||\"1 to import\" nghĩa là đối tượng chỉ được nhận về; phần add và destroy chỉ là hình thức, cứ apply được",
               "Import and replace cancel out, so the real server keeps running untouched|||Import và thay thế triệt tiêu nhau, nên máy chủ thật cứ chạy yên",
               "Import always fails when the code differs, so nothing will be applied|||Import luôn lỗi khi mã khác thật, nên sẽ không apply gì cả",
-              "The server would be imported and then destroyed and created again: Terraform even warns \"this will destroy the imported resource\". Do not apply; change the code until the plan shows only \"1 to import, 0 to add, 0 to change, 0 to destroy\"|||Máy chủ sẽ được nhập về rồi bị XOÁ và tạo lại: Terraform còn cảnh báo \"this will destroy the imported resource\". Đừng apply; sửa mã cho tới khi plan chỉ còn \"1 to import, 0 to add, 0 to change, 0 to destroy\""
+              "The server would be imported, then destroyed and created again; fix the code before you apply|||Máy chủ sẽ được nhập về rồi bị xoá và tạo lại; hãy sửa mã trước khi apply"
             ],
             "correctIndex": 3,
             "explanation": "D. Real run (Terraform 1.5.7, import block on a terraform_data with id web-cu-01): with the mismatching triggers_replace the plan prints \"must be replaced\", \"(imported from \"web-cu-01\")\" and \"Warning: this will destroy the imported resource\", total \"1 to import, 1 to add, 0 to change, 1 to destroy\". After the line is removed the plan prints \"1 to import, 0 to add, 0 to change, 0 to destroy\", and apply ends \"Resources: 1 imported, 0 added, 0 changed, 0 destroyed\". Import brings an object under management; it does not promise the code matches it. A is the tempting mistake. terraform_data is a stand-in: with a real provider the attributes that force replacement are different, so read each plan (lesson 13.3, question 5; the lab of 13.5).|||D. Phép chạy thật (Terraform 1.5.7, khối import trên một terraform_data có id web-cu-01): với triggers_replace không khớp, plan in \"must be replaced\", \"(imported from \"web-cu-01\")\" và \"Warning: this will destroy the imported resource\", tổng \"1 to import, 1 to add, 0 to change, 1 to destroy\". Khi bỏ dòng đó đi, plan in \"1 to import, 0 to add, 0 to change, 0 to destroy\", và apply kết thúc \"Resources: 1 imported, 0 added, 0 changed, 0 destroyed\". Import đưa một đối tượng vào quản lý; nó không hứa rằng mã khớp với đối tượng. A là lỗi dễ mắc nhất. terraform_data chỉ là đồ thế: với provider thật, thuộc tính nào buộc thay thế sẽ khác, nên phải đọc từng plan (bài 13.3, câu 5; lab của 13.5).",
@@ -5964,7 +6078,7 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
           {
             "question": "A variable has validation ttl >= 60. A resource has a postcondition self.output.ttl >= 300. A teammate runs apply with ttl=120 after a green plan. The apply ends in red with \"Resource postcondition failed\". What is the state of the world?|||Một biến có validation ttl >= 60. Một resource có postcondition self.output.ttl >= 300. Một đồng đội chạy apply với ttl=120 sau một plan xanh. Apply kết thúc đỏ với \"Resource postcondition failed\". Tình trạng lúc đó ra sao?",
             "options": [
-              "The resource was already created and is in the state (not tainted); the red apply says \"the result broke a rule\", not \"nothing happened\". Further plans stay red until the value is fixed (ttl=600 then applied cleanly)|||Resource ĐÃ được tạo và nằm trong state (không bị tainted); apply đỏ nghĩa là \"kết quả phạm luật\", không phải \"chưa có gì xảy ra\". Các plan sau vẫn đỏ tới khi sửa giá trị (ttl=600 rồi apply sạch)",
+              "The resource exists and is in the state; the red apply says the result broke a rule|||Resource đã được tạo và nằm trong state; apply đỏ nghĩa là kết quả phạm luật",
               "Nothing was created: a failed postcondition rolls the whole apply back|||Chưa có gì được tạo: postcondition hỏng sẽ hoàn tác cả lần apply",
               "Only validation would have caught it; postconditions only run in terraform test|||Chỉ validation mới bắt được; postcondition chỉ chạy trong terraform test",
               "The resource was created but marked tainted, so the next apply recreates it automatically|||Resource được tạo nhưng bị đánh dấu tainted, nên lần apply sau tự tạo lại"
@@ -5988,8 +6102,8 @@ khoá cấp cao của play đầu: name, hosts, become, tasks
           {
             "question": "A PR renames terraform_data.web to terraform_data.site. Lin runs terraform state mv terraform_data.web terraform_data.site against the dev state; plan in dev says \"No changes\". The code is merged with no moved block. What does plan show in prod, which has its own state?|||Một PR đổi tên terraform_data.web thành terraform_data.site. Lin chạy terraform state mv terraform_data.web terraform_data.site trên state của dev; plan ở dev báo \"No changes\". Mã được merge mà không có khối moved. Plan ở prod, nơi có state riêng, hiện gì?",
             "options": [
-              "\"No changes\" too, because both environments share the same code|||\"No changes\" luôn, vì hai môi trường dùng chung mã",
-              "\"Plan: 1 to add, 0 to change, 1 to destroy\": state mv edited only the dev state, so prod destroys web and creates site. A moved block in the code makes every environment migrate on its next plan/apply (\"has moved\", 0 to add/change/destroy)|||\"Plan: 1 to add, 0 to change, 1 to destroy\": state mv chỉ sửa state của dev, nên prod xoá web và tạo site. Khối moved trong mã làm MỌI môi trường tự chuyển ở lần plan/apply kế (\"has moved\", 0 thêm/đổi/xoá)",
+              "\"No changes\" too, because both environments share the same code and Terraform compares code only|||Cũng \"No changes\", vì hai môi trường dùng chung mã và Terraform chỉ so mã với nhau",
+              "\"Plan: 1 to add, 0 to change, 1 to destroy\": state mv edited only the dev state|||\"Plan: 1 to add, 0 to change, 1 to destroy\": state mv chỉ sửa state của dev",
               "Terraform refuses to plan in prod until someone runs state mv there|||Terraform từ chối plan ở prod cho tới khi có người chạy state mv ở đó",
               "\"Plan: 0 to add, 1 to change, 0 to destroy\": the resource is renamed in place|||\"Plan: 0 to add, 1 to change, 0 to destroy\": resource được đổi tên tại chỗ"
             ],

@@ -15,7 +15,7 @@
 ### 22/12/2026 — Hạ tầng test — `npm test` không bao giờ xong: tệp test xong hết phép kiểm mà tiến trình không thoát (TESTTREO2212)
 - **Triệu chứng:** `course.sapRaMat.db.test.ts` và `quyenKhoaHoc.db.test.ts` in đủ dấu đạt rồi đứng; `node --test` chờ mãi. Trên Mac có 6 tiến trình như vậy sống hơn 16 giờ. Treo sẵn trên main `874b2be41`. Kèm theo: `course.hocThu` lúc hỏng lúc không.
 - **Nguyên nhân:** nạp `payment.routes` là bộ đếm tạo đơn (`orderRateLimit.ts`) mở kết nối Redis ngay, không ai đóng; Redis tắt thì vòng nối lại chạy mãi. `course.hocThu` và `course.chuongTrinh` cùng tạo học kỳ `ordinal: 99` (cột duy nhất) nên chạy song song thì một bên vỡ.
-- **Cách sửa:** `config/redis.ts` và `quota.service.ts`: trong `node --test` (`NODE_TEST_CONTEXT`) thì `client.unref()`, thử nối 3 lần không được thì báo "Không có Redis để chạy test". Ba tệp test dùng `ordinal` ngẫu nhiên.
+- **Cách sửa:** `config/redis.ts` và `quota.service.ts`: trong `node --test` (`NODE_TEST_CONTEXT`) thì `client.unref()`, thử nối 3 lần không được thì báo "Không có Redis để chạy test". Ba tệp test dùng `ordinal` ngẫu nhiên. `course.hocThu` và `course.sapRaMat` giữ cấu hình quyền mặc định trong tiến trình (`giuMacDinhChoTest`), vì `quyenKhoaHoc` chạy cùng lúc đang đổi cấu hình chung.
 - **Ảnh hưởng:** chỉ test; ngoài test, khác biệt duy nhất là nối Redis hỏng thì lần gọi sau được thử lại thay vì ôm lời hứa đã hỏng.
 - **Bài học:** kết nối mở lúc import thì test không thấy để đóng; hoặc mở lười, hoặc không cho nó giữ tiến trình.
 

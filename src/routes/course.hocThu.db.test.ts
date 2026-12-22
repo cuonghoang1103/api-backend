@@ -14,6 +14,7 @@ import jwt from 'jsonwebtoken';
 import { config } from '../config/env.js';
 import { prisma } from '../config/database.js';
 import { errorHandler } from '../middleware/errorHandler.js';
+import { giuMacDinhChoTest } from '../services/course/cheDoQuyen.js';
 
 const RUN = process.env.WORK_DB_TEST === '1';
 const tag = `hthu-${randomBytes(3).toString('hex')}`;
@@ -78,6 +79,7 @@ describe('Luật học thử — ma trận quyền', { skip: !RUN }, () => {
     app.use('/api/v1/video-hoc', (await import('./video.routes.js')).default);
     app.use('/api/v1/hoc-lieu', (await import('./hocLieu.routes.js')).default);
     app.use(errorHandler);
+    giuMacDinhChoTest();
     server = app.listen(0);
     base = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
 

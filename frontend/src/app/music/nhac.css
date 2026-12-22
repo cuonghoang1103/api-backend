@@ -336,3 +336,6 @@ html:not(.theme-dark) .nhac-vach-quet { display: none; }
 .nhac-truot b { position: absolute; top: 50%; width: 13px; height: 13px; margin: -6.5px 0 0 -6.5px; border-radius: 999px; background: #fff; box-shadow: 0 1px 5px rgba(0, 0, 0, 0.45); opacity: 0; transition: opacity 0.15s; pointer-events: none; }
 .nhac-truot:hover b, .nhac-truot:focus-visible b, .nhac-truot:active b { opacity: 1; }
 @media (pointer: coarse) { .nhac-truot b { opacity: 1; } }
+
+/* Khoảng chừa đáy của .app-main dưới trang toàn màn hình: cùng nền tối, không lộ dải trắng ở chế độ sáng. */
+.app-main:has(> .nhac-toi-luon) { background: #0f172a; }

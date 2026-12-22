@@ -28,7 +28,8 @@
 .sd *::before { box-sizing: border-box; }
 .sd * { scrollbar-width: thin; scrollbar-color: var(--v) transparent; }
 .sd :focus-visible { outline: 2px solid var(--t); outline-offset: 2px; border-radius: 8px; }
-.sd h2, .sd h3, .sd p, .sd ul { margin: 0; }
+/* :where ⇒ không đè chữ của ruột giáo trình nằm trong bảng chi tiết. */
+:where(.sd) :is(h2, h3, p, ul) { margin: 0; }
 .toanMan { position: fixed; inset: 0; z-index: 85; }
 
 /* ── Hàng 1: tên, vị trí, ô tìm ── */
@@ -158,10 +159,11 @@ button.chuong:hover { border-color: var(--n2); }
 /* ── Bảng chi tiết ── */
 .phai { border-left: 1px solid var(--v); display: flex; flex-direction: column; min-height: 0; min-width: 0; background: var(--m); }
 .phaiRong { position: absolute; top: 0; right: 0; bottom: 0; width: min(860px, 100%); z-index: 6; box-shadow: -24px 0 60px rgb(0 0 0 / 0.4); }
-.phaiRong .cuon { padding: 26px 44px 40px; }
-.cuon { overflow: auto; flex: 1; padding: 18px 22px 24px; overscroll-behavior: contain; }
-.phai h2 { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 2px 0 6px; text-wrap: balance; outline: none; overflow-wrap: anywhere; }
-.phai h3 { font-size: 14px; font-weight: 600; margin: 20px 0 7px; }
+.phaiRong .cuon { --gt-dinh: -26px; padding: 26px 44px 40px; }
+/* --gt-*: hàng mục lục dính của ruột giáo trình nằm sát mép trên, cùng nền với bảng. */
+.cuon { --gt-dinh: -18px; --gt-nen: var(--m); overflow: auto; flex: 1; padding: 18px 22px 24px; overscroll-behavior: contain; }
+.cuon > h2 { font-size: 20px; line-height: 1.3; font-weight: 700; margin: 2px 0 6px; text-wrap: balance; outline: none; overflow-wrap: anywhere; }
+.cuon > h3 { font-size: 14px; font-weight: 600; margin: 20px 0 7px; }
 .mo { color: var(--n2); font-size: 14px; }
 .doan { font-size: 14.5px; line-height: 1.6; }
 .cot { list-style: none; padding: 0; }
@@ -238,7 +240,7 @@ button.chuong:hover { border-color: var(--n2); }
 .hep .ve { bottom: calc(14px + env(safe-area-inset-bottom, 0px)); }
 .hep .phai { position: fixed; left: 0; right: 0; bottom: 0; height: 80%; border: 0; border-radius: 18px 18px 0 0; box-shadow: 0 -14px 50px rgb(0 0 0 / 0.5); z-index: 96; overflow: hidden; }
 .hep .phaiRong { top: auto; width: auto; height: 96%; }
-.hep .phaiRong .cuon { padding: 20px 18px 30px; }
+.hep .phaiRong .cuon { --gt-dinh: -20px; padding: 20px 18px 30px; }
 .hep .chan { padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); }
 .hep .manChe { display: block; position: fixed; inset: 0; z-index: 95; background: rgb(0 0 0 / 0.45); }
 

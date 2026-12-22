@@ -1,0 +1,261 @@
+{
+ "khoa": "github-actions",
+ "bai": {
+  "ga-7-2-concurrency": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hai workflow trong cùng một kho đặt cùng một khoá với hai giá trị ngược nhau, và cả hai đều đúng. Câu hỏi quyết định chỉ có một: việc này có tác dụng phụ bắt buộc phải làm cho xong không?",
+    "moXe": {
+     "nhan": "Đọc cấu hình",
+     "tieuDe": "Hai lời khai ngược nhau",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "deploy",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "# deploy-ghcr.yml"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "concurrency"
+          },
+          {
+           "v": "",
+           "t": ":\n  "
+          },
+          {
+           "v": "ca",
+           "t": "group"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "deploy-ghcr"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "cancel-in-progress"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "true"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "group",
+           "nghia": "Tên nhóm chỉ là một chuỗi. Mọi lần chạy ra cùng chuỗi thì chung một nhóm."
+          },
+          {
+           "v": "gv",
+           "t": "true",
+           "nghia": "Lần deploy đã bị vượt mặt thì nên dừng: chỉ commit mới nhất có nghĩa."
+          }
+         ]
+        },
+        {
+         "ten": "phát hành",
+         "mau": [
+          {
+           "v": "nh",
+           "t": "# desktop-release.yml"
+          },
+          {
+           "v": "",
+           "t": "\n"
+          },
+          {
+           "v": "ca",
+           "t": "concurrency"
+          },
+          {
+           "v": "",
+           "t": ":\n  "
+          },
+          {
+           "v": "ca",
+           "t": "group"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "desktop-release"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "cancel-in-progress"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "false"
+          }
+         ],
+         "truong": [
+          {
+           "v": "tu",
+           "t": "desktop-release",
+           "nghia": "Nhóm khác, nên không đụng tới việc deploy."
+          },
+          {
+           "v": "gv",
+           "t": "false",
+           "nghia": "Đang tải tệp dở mà bị dừng thì để lại một bản phát hành dở dang."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "moPhong": {
+     "tieuDe": "Đã xếp hàng mà vẫn đè lên nhau",
+     "gioiThieu": "Chuyện thật của bản cài 0.5.40, ngày 19-20/08/2026.",
+     "khoi": [
+      {
+       "kieu": "buoc",
+       "nut": [
+        {
+         "id": "a",
+         "ten": "Lượt A",
+         "phu": "v0.5.40"
+        },
+        {
+         "id": "b",
+         "ten": "Lượt B",
+         "phu": "v0.5.40"
+        },
+        {
+         "id": "r",
+         "ten": "Bản phát hành",
+         "phu": "v0.5.40",
+         "dich": true
+        }
+       ],
+       "buoc": [
+        {
+         "tu": "a",
+         "den": "r",
+         "nhan": "công bố",
+         "ketQua": "duoc",
+         "dong": "luot A: cong bo luc 18:08:17"
+        },
+        {
+         "tu": "b",
+         "den": "a",
+         "nhan": "chờ A xong",
+         "dong": "Luot B cho luot A xong roi moi chay"
+        },
+        {
+         "tu": "b",
+         "den": "r",
+         "nhan": "tải đè",
+         "ketQua": "hong",
+         "dong": "luot B: xong luc 18:15:37, va TAI DE len dung release do",
+         "nhanManh": true
+        }
+       ],
+       "ketLuan": "`concurrency` chỉ bảo đảm hai lượt không chồng lên nhau về thời gian. \"Phiên bản này đã có chưa\" là câu hỏi về trạng thái, phải có phép kiểm riêng."
+      }
+     ]
+    },
+    "lenh": {
+     "nhan": "Đo ba cú push",
+     "tieuDe": "Ba thiết lập, ba kết cục",
+     "gioiThieu": "Ba commit đẩy cách nhau 23 giây, mỗi lần chạy giả một cuộc deploy có hai bước 40 giây.",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Commit cuối lên sau bao lâu, tính bằng giây",
+       "moTa": "`true` nhanh nhất nhưng cắt ngang hai lượt. `false` bỏ commit giữa mà không báo. `queue: max` chạy đủ cả ba.",
+       "nhom": [
+        {
+         "ten": "cancel-in-progress: true",
+         "ghiChu": "2 lượt bị cắt",
+         "so": 154
+        },
+        {
+         "ten": "cancel-in-progress: false",
+         "ghiChu": "commit 2 bị bỏ",
+         "so": 183
+        },
+        {
+         "ten": "queue: max",
+         "ghiChu": "đủ 3 commit",
+         "so": 274
+        }
+       ]
+      },
+      {
+       "kieu": "chu",
+       "tieuDe": "Bị huỷ thì bước dọn dẹp vẫn chạy",
+       "chu": "Bước sau bị `skipped`, không phải `failed`. Bước có `if: always()` và `if: cancelled()` vẫn chạy: đó là chỗ xoá tệp dở và nhả khoá."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "`cancel-in-progress: false` có nghĩa commit nào cũng được deploy?",
+      "dapAn": [
+       "Có",
+       "Không, cái đang chờ bị thay bằng cái mới nhất",
+       "Chỉ khi dùng matrix"
+      ],
+      "dung": 1,
+      "vi": "Mặc định mỗi nhóm giữ tối đa một lần chạy đang chờ. Mọi thứ ở giữa bị bỏ."
+     },
+     {
+      "hoi": "CI của mọi PR cứ tự huỷ lẫn nhau. Nghi gì?",
+      "dapAn": [
+       "Tên nhóm quá rộng, ví dụ `group: ci`",
+       "Thiếu secrets",
+       "Runner hỏng"
+      ],
+      "dung": 0,
+      "vi": "Dùng `${{ github.workflow }}-${{ github.ref }}` thì hai PR khác nhau không đụng nhau."
+     },
+     {
+      "hoi": "Vì sao đừng bật `true` cho việc công bố bản cài?",
+      "dapAn": [
+       "Vì chậm hơn",
+       "Vì lượt bị huỷ dừng giữa hai bước, để lại bản dở dang",
+       "Vì tốn tiền hơn"
+      ],
+      "dung": 1,
+      "vi": "Lint bị huỷ giữa chừng thì không sao. Tải lên ba trên năm tệp rồi dừng thì có."
+     }
+    ]
+   }
+  }
+ }
+}

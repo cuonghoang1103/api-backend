@@ -16,6 +16,7 @@ import { dungRoadmap, NHAN_LOAI_NUT, type ChuongVao, type LoaiNut, type MetaRoad
 import { baiHocDau } from '@/lib/hocNhanh';
 import { gioChu, lienQuan, mmss, tachTen, type ChangSoDo } from '@/lib/soDoHoc';
 import SoDoHoc, { type LoaiO, type TheDang } from '@/components/so-do-hoc/SoDoHoc';
+import BangGiaoTrinh from '@/components/courses/giao-trinh/BangGiaoTrinh';
 import BangBai, { type RuotBai } from './BangBai';
 
 type Lang = 'vi' | 'en';
@@ -62,14 +63,15 @@ const KHONG = () => false;
 
 export default function SoDoKhoa({ slug, sections, tenKhoa, xong = KHONG, hienTai = null, giayDang, onVaoHoc, lang = 'vi', yeuCau, hocDuoc, nhanVao, onDong, ruot, duongXemTruoc }: SoDoKhoaProps) {
   const t = T[lang];
+  const ruotMacDinh = useCallback<RuotBai>(({ bai, duPhong, onCo }) => <BangGiaoTrinh khoa={slug} bai={bai} ngon={lang} duPhong={duPhong} onCo={onCo} />, [slug, lang]);
   const [meta, setMeta] = useState<MetaRoadmap | null>(null);
   useEffect(() => {
     let song = true;
-    coursesApi.getCourseRoadmap(slug)
+    coursesApi.getCourseRoadmap(slug, lang)
       .then((r) => { if (song) setMeta((r.data?.data as MetaRoadmap | null) ?? null); })
       .catch(() => { /* không có mô tả ⇒ sơ đồ vẫn vẽ từ chương/bài */ });
     return () => { song = false; };
-  }, [slug]);
+  }, [slug, lang]);
 
   const rd = useMemo(() => dungRoadmap(sections, meta, { xong, hienTai, lang }), [sections, meta, xong, hienTai, lang]);
   const tatCa = useMemo(() => rd.chang.flatMap((c) => c.nut), [rd]);
@@ -131,7 +133,7 @@ export default function SoDoKhoa({ slug, sections, tenKhoa, xong = KHONG, hienTa
           meta={[chon.so ? `${t.baiSo} ${chon.so}` : '', NHAN_LOAI_NUT[chon.loai][lang].toLowerCase(), gioChu(chon.thoiLuong / 60, lang), chon.trangThai === 'xong' ? t.daHoc : chon.id === dangId ? t.dangHoc : t.chuaHoc, chon.hocThu ? t.hocThu : ''].filter(Boolean).join(', ')}
           truoc={nut(lq.truoc)} sau={nut(lq.sau)} coLui={chon.thuTu > 0} coToi={chon.thuTu < tatCa.length - 1}
           onLui={() => onChon(tatCa[chon.thuTu - 1].id)} onToi={() => onChon(tatCa[chon.thuTu + 1].id)}
-          onDong={() => onChon(null)} onChon={onChon} onVao={() => onVaoHoc(chon.id)} nut={nutVao(chon.id)} ruot={ruot} xemDayDu={duongXemTruoc?.(chon.id, chon.slug)}
+          onDong={() => onChon(null)} onChon={onChon} onVao={() => onVaoHoc(chon.id)} nut={nutVao(chon.id)} ruot={ruot ?? ruotMacDinh} xemDayDu={duongXemTruoc ? duongXemTruoc(chon.id, chon.slug) : `/courses/${slug}/giao-trinh/${encodeURIComponent(chon.slug)}`}
         />
       )}
     />,

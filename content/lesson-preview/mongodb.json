@@ -1,0 +1,322 @@
+{
+ "khoa": "mongodb",
+ "bai": {
+  "mgo-4-1-index-la-gi": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Với 50 tài liệu thử thì truy vấn nào cũng tức thì, nên chẳng ai thấy thiếu index. Tới một triệu tài liệu thì trang lịch sử đơn tốn một phần ba giây, lượt nào cũng thế.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Đọc cả 600 trang để tìm một từ",
+       "mau": "ke_hoach: 'COLLSCAN',"
+      },
+      {
+       "cau": "Mở phần tra cứu cuối sách rồi lật thẳng tới trang",
+       "mau": "ke_hoach: 'FETCH ← IXSCAN',"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc explain",
+     "tieuDe": "Đọc năm con số của explain",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Không index",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "ke_hoach"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "'COLLSCAN'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "nTraVe"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "0"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "xa",
+           "t": "1000000"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "ms"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "269"
+          }
+         ],
+         "truong": [
+          {
+           "v": "xa",
+           "t": "'COLLSCAN'",
+           "nghia": "Quét cả collection: không có gì cho biết đơn của khách nằm ở đâu."
+          },
+          {
+           "v": "ca",
+           "t": "nTraVe",
+           "nghia": "Số tài liệu trả về."
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaXet",
+           "nghia": "Số tài liệu phải đọc. Đọc một triệu để lấy 23 là dấu hiệu thiếu index."
+          }
+         ]
+        },
+        {
+         "ten": "Có index",
+         "mau": [
+          {
+           "v": "ca",
+           "t": "ke_hoach"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "ok",
+           "t": "'FETCH ← IXSCAN'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "chiSo"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "tu",
+           "t": "'khach_1'"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoang"
+          },
+          {
+           "v": "",
+           "t": ": { khach: [ '[\"KH01234\", \"KH01234\"]' ] },\n"
+          },
+          {
+           "v": "ca",
+           "t": "nTraVe"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "taiLieuDaXet"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "23"
+          },
+          {
+           "v": "",
+           "t": ",\n"
+          },
+          {
+           "v": "ca",
+           "t": "ms"
+          },
+          {
+           "v": "",
+           "t": ": "
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ok",
+           "t": "'FETCH ← IXSCAN'",
+           "nghia": "Đi trên index tìm khoá, rồi đọc đúng những tài liệu đó."
+          },
+          {
+           "v": "tu",
+           "t": "'khach_1'",
+           "nghia": "Index nào đã được dùng."
+          },
+          {
+           "v": "ca",
+           "t": "khoaDaXet",
+           "nghia": "Số khoá đã xét. Bằng số trả về là tỉ lệ lý tưởng."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "lenh": {
+     "tieuDe": "Hai mươi câu hỏi giống nhau",
+     "khoi": [
+      {
+       "kieu": "dem",
+       "tieuDe": "Thời gian cho 20 lần tìm, tính bằng mili giây",
+       "moTa": "Chạy trên một triệu đơn hàng. Hệ số đổi theo máy, bậc độ lớn thì không.",
+       "nhom": [
+        {
+         "ten": "coIndex_ms_20_lan",
+         "ghiChu": "có index",
+         "so": 29
+        },
+        {
+         "ten": "quetHet_ms_20_lan",
+         "ghiChu": "quét hết",
+         "so": 5438
+        }
+       ]
+      },
+      {
+       "kieu": "lenh",
+       "nhan": "Tạo index",
+       "sac": "ok",
+       "ma": "javascript",
+       "tinh": true,
+       "lenh": "db.don.createIndex({ khach: 1 })",
+       "ketQua": [
+        [
+         "tạo index mất 1226 ms"
+        ]
+       ],
+       "giaiThich": "Chi phí trả một lần cho một triệu tài liệu."
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Explain báo trả về 23 mà đã xét một triệu tài liệu. Kết luận?",
+      "dapAn": [
+       "Truy vấn sai cú pháp",
+       "Thiếu index cho trường đang lọc",
+       "Máy chủ hết RAM"
+      ],
+      "dung": 1,
+      "vi": "COLLSCAN: máy chủ phải nhìn từng đơn một."
+     },
+     {
+      "hoi": "Dữ liệu tăng mười lần. Truy vấn COLLSCAN đổi thế nào?",
+      "dapAn": [
+       "Không đổi",
+       "Chậm chừng mười lần",
+       "Nhanh hơn nhờ cache"
+      ],
+      "dung": 1,
+      "vi": "Cái giá tăng theo cỡ collection."
+     },
+     {
+      "hoi": "Collection mới tạo đã có sẵn index nào?",
+      "dapAn": [
+       "Không có",
+       "`_id_`",
+       "Mọi trường"
+      ],
+      "dung": 1,
+      "vi": "MongoDB luôn tự tạo index cho `_id`."
+     }
+    ]
+   }
+  }
+ }
+}

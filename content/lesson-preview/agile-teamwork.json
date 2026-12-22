@@ -1,0 +1,121 @@
+{
+ "khoa": "agile-teamwork",
+ "bai": {
+  "agl-1-1-agile": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Hỏi mười bạn \"Agile là gì\" sẽ nghe \"dùng Jira\", \"có sprint\", \"không cần tài liệu\". Không câu nào đúng. Agile là một ý tưởng: rút ngắn thời gian từ lúc làm một việc tới lúc biết việc đó đúng hay sai.",
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "Nấu xong món nào, mang lên cho bà nếm món đó",
+       "mau": "Working software over comprehensive documentation"
+      },
+      {
+       "cau": "Bà bảo canh nhạt hơn, đổi ngay từ món sau",
+       "mau": "Responding to change over following a plan"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Bốn giá trị",
+     "tieuDe": "Bốn giá trị, đúng nguyên văn",
+     "gioiThieu": "Khi hai vế mâu thuẫn, vế bên trái thắng. Vế bên phải vẫn có giá trị.",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Con người",
+         "mau": "Individuals and interactions over processes and tools",
+         "truong": [
+          {
+           "v": "",
+           "t": "Individuals and interactions",
+           "nghia": "Khi một bạn bí, một cuộc gọi 10 phút hơn ba ngày bình luận trên thẻ."
+          },
+          {
+           "v": "",
+           "t": "processes and tools",
+           "nghia": "Vẫn cần bảng và Git. Bảng phục vụ nhóm, không phải nhóm phục vụ bảng."
+          }
+         ]
+        },
+        {
+         "ten": "Phần mềm chạy được",
+         "mau": "Working software over comprehensive documentation",
+         "truong": [
+          {
+           "v": "",
+           "t": "Working software",
+           "nghia": "Cho xem màn hình chạy trên dữ liệu thật trước khi cho xem SRS."
+          },
+          {
+           "v": "",
+           "t": "comprehensive documentation",
+           "nghia": "Không có nghĩa là bỏ tài liệu. Viết tài liệu mà sẽ có người đọc."
+          }
+         ]
+        },
+        {
+         "ten": "Khách hàng",
+         "mau": "Customer collaboration over contract negotiation",
+         "truong": [
+          {
+           "v": "",
+           "t": "Customer collaboration",
+           "nghia": "Hỏi giảng viên những câu nhỏ từ sớm."
+          },
+          {
+           "v": "",
+           "t": "contract negotiation",
+           "nghia": "Cuối kỳ mới cãi nhau xem mô tả đề tài thật ra nghĩa là gì thì đã muộn."
+          }
+         ]
+        },
+        {
+         "ten": "Thay đổi",
+         "mau": "Responding to change over following a plan",
+         "truong": [
+          {
+           "v": "",
+           "t": "Responding to change",
+           "nghia": "Lập lại kế hoạch mỗi sprint dựa trên điều học được ở buổi review trước."
+          },
+          {
+           "v": "",
+           "t": "following a plan",
+           "nghia": "Scrum có nhiều buổi lập kế hoạch hơn waterfall, chỉ là ngắn hơn."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "\"Agile là không cần tài liệu.\" Sai ở đâu?",
+      "dapAn": [
+       "Sai: tuyên ngôn nói vế phải vẫn có giá trị, chỉ là vế trái hơn",
+       "Đúng rồi",
+       "Sai: Agile bắt buộc viết SRS trước"
+      ],
+      "dung": 0,
+      "vi": "Một nhóm không viết tài liệu gì không phải là Agile; chỉ là thiếu tài liệu."
+     },
+     {
+      "hoi": "Vì sao người nấu mang từng món lên cho nếm lại tốt hơn?",
+      "dapAn": [
+       "Nấu nhanh hơn",
+       "Biết sớm hơn món nào cần sửa",
+       "Tốn ít nguyên liệu hơn"
+      ],
+      "dung": 1,
+      "vi": "Cùng người nấu, cùng công thức. Khác nhau ở chỗ biết sớm hơn."
+     }
+    ]
+   }
+  }
+ }
+}

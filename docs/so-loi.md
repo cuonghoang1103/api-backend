@@ -12,6 +12,20 @@
 - **Ảnh hưởng:** mọi khoá và môn Academy có video. Không mất dữ liệu.
 - **Bài học:** `focus()` lúc mở trang luôn kèm `preventScroll`; `offsetTop` chỉ đúng khi biết chắc offsetParent là khung cuộn.
 
+### 22/12/2026 — Web (trang học) — kết quả terminal và log nhiều dòng dồn thành một đoạn văn (OUTDONG2212)
+- **Triệu chứng:** ô kết quả dưới lệnh (`.out`) in "196 197 198" trên một dòng; sáu dòng auth.log nối đuôi nhau, không biết dòng nào bắt đầu ở đâu. JSON, bảng `free -m` mất hết căn cột.
+- **Nguyên nhân:** `.rich-content .out` (globals.css) không có `white-space`, nên trình duyệt gộp mọi xuống dòng thành dấu cách. Bộ soạn (`_chung.mjs`) xuất chữ có `\n` thật và tin là khung giữ dòng.
+- **Cách sửa:** `white-space: pre-wrap; overflow-wrap: anywhere` cho `.out` trong `frontend/src/app/mau-lenh.css`; test giữ dòng này ở `frontend/src/lib/mauLenh.test.ts`.
+- **Ảnh hưởng:** 45.735 khối ở gần như mọi khoá, từ ngày có lớp `.out`. Chữ không mất, chép ra vẫn đúng dòng; nhìn thì gần như không đọc được.
+- **Bài học:** kiểm nội dung bằng `textContent` hay đếm khối thì thấy đủ mà mắt vẫn không đọc nổi. Lớp chứa chữ dán từ terminal phải khai `white-space` ngay lúc đặt ra nó.
+
+### 22/12/2026 — Web (sơ đồ khoá) — "Cần biết trước" bịa ra bài liền trước cho 95/97 khoá (BIETTRUOC2212)
+- **Triệu chứng:** bài 7.5 ghi "Học xong bài trước: 7.4" và kết hợp với hai bài kế, trong khi bài thật sự dựa trên 7.2, 7.4 và dùng lại ở 13.1. Ngăn chi tiết trống, báo "đang được soạn" ở bài đã viết xong.
+- **Nguyên nhân:** `GET /courses/:slug/roadmap` đọc tệp soạn tay, chỉ có 2 khoá; `roadmapKhoa.ts` thiếu dữ liệu thì tự điền bài liền trước như thể đó là kiến thức cần có.
+- **Cách sửa:** bảng `lesson_previews` rút khái niệm, tóm tắt, nguồn và số bài được nhắc ngay từ thân bài (`services/course/xemTruoc/rut.ts`), nối bài theo lời văn; bài không dựa vào bài nào thì để trống.
+- **Ảnh hưởng:** sơ đồ của mọi khoá trừ `postgresql`, `nodejs`. Không mất dữ liệu.
+- **Bài học:** thiếu dữ liệu thì ẩn. Điền đại một câu nghe hợp lý thì không ai biết là thiếu nữa.
+
 ### 22/12/2026 — Web (trang nhạc) — chưa đăng nhập vẫn lấy được cả kho nhạc (MUS-14, NHACKIN2212)
 - **Triệu chứng:** không cookie: `/api/v1/music/access` trả `hasAccess:false`, còn `/music/tracks` trả 83 bài kèm link mp3, `/music/stream/154` trả 206, link `media.cuongthai.com/audio/...` mở thẳng được. Tài khoản thường mở /music thấy thoáng thanh phát có tên bài.
 - **Nguyên nhân:** chỉ trang web hỏi quyền rồi tự rời đi; mọi router nhạc dùng `optionalAuth` và mount rời trong `index.ts`, không nơi nào gọi `canAccessMusic` ngoài `/access`. Link R2 đi kèm trong danh sách, playlist, lịch sử, bảng tin, phòng nghe chung.

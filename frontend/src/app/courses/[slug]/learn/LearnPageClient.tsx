@@ -399,7 +399,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
           || theoTienTo
           || (thu ? baiHocThu[0] : undefined)
           || baiHocDau(allLessons);
-        const chiTiet = target && (!thu || target.isFreePreview) ? coursesApi.getLesson(data.id, target.id).then((r) => r?.data?.data ?? null).catch(() => null) : null;
+        const chiTiet = target && (!thu || target.isFreePreview) ? coursesApi.getLesson(data.id, target.id, true).then((r) => r?.data?.data ?? null).catch(() => null) : null;
         setProgress(await tienDo);
         if (target) {
           // `?t=<giây>&track=VI|EN|YT` (link mốc từ trang góp ý) ⇒ mở bài rồi tua tới đó, đúng track.
@@ -461,7 +461,7 @@ export default function LearnPageClient({ slug }: LearnPageClientProps) {
     setVideoTrack(null);
     if (!course.isEnrolled && !lesson.isFreePreview) return; // bài khoá: hiện ổ khoá, không gọi API để nhận 401/402
     try {
-      const res = await coursesApi.getLesson(course.id, lesson.id);
+      const res = await coursesApi.getLesson(course.id, lesson.id, true);
       nhanChiTiet(lesson.id, res?.data?.data ?? null);
     } catch {
       nhanChiTiet(lesson.id, null);

@@ -1,0 +1,270 @@
+{
+ "khoa": "kubernetes",
+ "bai": {
+  "k8s-6-1-probe": {
+   "trangThai": "da-soat",
+   "vi": {
+    "cauHoi": "Kubernetes làm sao biết app của bạn còn sống, và đã nhận khách được chưa? Nó hỏi, theo chu kỳ. Đặt sai câu hỏi thì nó tự tay giết ứng dụng đang khoẻ.",
+    "lienTuong": {
+     "ten": "quản lý ca ở quán ăn",
+     "chu": "Quán ăn có một quản lý ca đi vòng. Với đầu bếp mới vào, người ấy hỏi \"thay đồ, bật bếp xong chưa?\". Khi đã vào ca, người ấy hỏi hai câu khác nhau: \"Bạn còn làm được không?\" và \"Bạn nhận thêm món được không?\"."
+    },
+    "noiLienTuong": {
+     "cau": [
+      {
+       "cau": "\"Thay đồ, bật bếp xong chưa?\"",
+       "mau": "startupProbe"
+      },
+      {
+       "cau": "\"Bạn còn làm được không?\"",
+       "mau": "livenessProbe"
+      },
+      {
+       "cau": "\"Bạn nhận thêm món được không?\"",
+       "mau": "readinessProbe"
+      }
+     ]
+    },
+    "moXe": {
+     "nhan": "Đọc manifest",
+     "tieuDe": "Đọc hai bản khai",
+     "khoi": [
+      {
+       "kieu": "mo-xe",
+       "muc": [
+        {
+         "ten": "Bản sai",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "api-hong.yaml"
+          },
+          {
+           "v": "",
+           "t": ": Deployment/labflow-api-hong\n  "
+          },
+          {
+           "v": "ca",
+           "t": "livenessProbe"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "xa",
+           "t": "/readyz"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "period"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "10"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "timeout"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "1"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ca",
+           "t": "failure"
+          },
+          {
+           "v": "",
+           "t": "="
+          },
+          {
+           "v": "gv",
+           "t": "3"
+          },
+          {
+           "v": "",
+           "t": "  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "30s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "livenessProbe",
+           "nghia": "Hỏng đủ số lần thì kubelet giết container."
+          },
+          {
+           "v": "xa",
+           "t": "/readyz",
+           "nghia": "Đường này trả lời \"sẵn sàng chưa\", không phải \"còn sống không\". Cơ sở dữ liệu chậm là app khoẻ bị giết."
+          },
+          {
+           "v": "gv",
+           "t": "30s",
+           "nghia": "Thời gian trước khi ra tay: chu kỳ nhân số lần hỏng liên tiếp."
+          }
+         ]
+        },
+        {
+         "ten": "Bản sửa",
+         "mau": [
+          {
+           "v": "tu",
+           "t": "api-tot.yaml"
+          },
+          {
+           "v": "",
+           "t": ": Deployment/labflow-api\n  "
+          },
+          {
+           "v": "ca",
+           "t": "startupProbe"
+          },
+          {
+           "v": "",
+           "t": "   "
+          },
+          {
+           "v": "ok",
+           "t": "/livez"
+          },
+          {
+           "v": "",
+           "t": "  period=5 timeout=1 failure=24  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "120s"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "livenessProbe"
+          },
+          {
+           "v": "",
+           "t": "  "
+          },
+          {
+           "v": "ok",
+           "t": "/livez"
+          },
+          {
+           "v": "",
+           "t": "  period=10 timeout=2 failure=3  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "30s"
+          },
+          {
+           "v": "",
+           "t": "\n  "
+          },
+          {
+           "v": "ca",
+           "t": "readinessProbe"
+          },
+          {
+           "v": "",
+           "t": " "
+          },
+          {
+           "v": "ok",
+           "t": "/readyz"
+          },
+          {
+           "v": "",
+           "t": " period=5 timeout=2 failure=2  period x failure = "
+          },
+          {
+           "v": "gv",
+           "t": "10s"
+          }
+         ],
+         "truong": [
+          {
+           "v": "ca",
+           "t": "startupProbe",
+           "nghia": "Cho app khởi động chậm. Chưa đạt thì hai câu hỏi kia chưa chạy."
+          },
+          {
+           "v": "gv",
+           "t": "120s",
+           "nghia": "App có chừng ấy thời gian để khởi động xong."
+          },
+          {
+           "v": "ca",
+           "t": "readinessProbe",
+           "nghia": "Hỏng thì chỉ ngừng gửi khách tới, không giết gì cả."
+          }
+         ]
+        }
+       ]
+      }
+     ]
+    },
+    "cauHoi3": [
+     {
+      "hoi": "Cơ sở dữ liệu chậm. Probe nào nên hỏng?",
+      "dapAn": [
+       "liveness",
+       "readiness",
+       "Cả hai"
+      ],
+      "dung": 1,
+      "vi": "Khởi động lại app không chữa được cơ sở dữ liệu. Liveness giết, readiness chỉ tạm ngắt."
+     },
+     {
+      "hoi": "App nghe `127.0.0.1`, vào container gọi thử vẫn chạy mà probe hỏng. Vì sao?",
+      "dapAn": [
+       "Sai mã HTTP",
+       "kubelet gọi vào IP của Pod, không phải localhost trong container",
+       "Thiếu quyền root"
+      ],
+      "dung": 1,
+      "vi": "Hãy nghe `0.0.0.0`."
+     },
+     {
+      "hoi": "App cần gần hai phút mới khởi động xong. Dùng gì?",
+      "dapAn": [
+       "Tăng `timeoutSeconds`",
+       "`startupProbe` với đủ số lần thử",
+       "Bỏ mọi probe"
+      ],
+      "dung": 1,
+      "vi": "Liveness không chờ readiness. Muốn nó chờ app khởi động thì phải khai startupProbe."
+     }
+    ]
+   }
+  }
+ }
+}

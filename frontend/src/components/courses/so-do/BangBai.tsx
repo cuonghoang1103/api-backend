@@ -78,7 +78,7 @@ export default function BangBai({ n, c, lang, meta, ten, truoc, sau, coLui, coTo
           <><h3>{t.nguon}</h3><div className={s.ng}>{x.nguon.map((k) => <a key={k.url} href={k.url} target="_blank" rel="noopener noreferrer">{k.ten} <ExternalLink size={13} aria-hidden="true" style={{ display: 'inline' }} />{k.deLam && <small>{k.deLam}</small>}</a>)}</div></>
         ) : null}
         {!n.coMoTa && c?.hoc && c.hoc !== n.hoc && <><h3>{t.chuongHoc}</h3><p className={cn(s.doan, s.mo)}>{c.hoc}</p></>}
-        {xemDayDu && <div className={s.xemThem}><a className={s.vien} href={xemDayDu}>{t.xemDu}</a></div>}
+        {xemDayDu && coGiaoTrinh && <div className={s.xemThem}><a className={s.vien} href={xemDayDu}>{t.xemDu}</a></div>}
       </div>
       <div className={s.chan}>
         <button type="button" className={s.vien} disabled={!coLui} onClick={onLui}>{t.luiBai}</button>

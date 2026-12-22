@@ -43,7 +43,7 @@ export interface MoTaBai {
   /** Dữ liệu giáo trình (bảng `lesson_previews`, tuỳ chọn). Thiếu phần nào thì bảng chi tiết ẩn phần đó. */
   cauHoi?: string; namDuoc?: string[]; khaiNiem?: { ten: string; nghia: string }[];
   thucHanh?: { phut: number | null; de?: string[]; dat?: string | null } | null;
-  nguon?: { ten: string; deLam?: string; url: string }[];
+  nguon?: { ten: string; deLam?: string; url: string; trong?: boolean }[]; ngonNgu?: 'vi' | 'en';
   nenHocTruoc?: number[]; dungLaiO?: number[]; dangSoan?: boolean;
 }
 export interface MetaRoadmap {

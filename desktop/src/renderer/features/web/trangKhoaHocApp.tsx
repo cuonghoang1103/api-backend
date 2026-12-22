@@ -18,6 +18,7 @@ import ChuongTrinhClient from '@/components/courses/chuong-trinh/ChuongTrinhClie
 import { docCheDo } from '@/components/courses/chuong-trinh/chu';
 import CoursePageClient from '@/app/courses/[slug]/CoursePageClient';
 import LearnPageClient from '@/app/courses/[slug]/learn/LearnPageClient';
+import TrangGiaoTrinhClient from '@/app/courses/[slug]/giao-trinh/[bai]/TrangGiaoTrinhClient';
 import ExamReturnBanner from '@/app/courses/[slug]/learn/ExamReturnBanner';
 import { redirect } from '../../shims/next-navigation';
 
@@ -60,4 +61,9 @@ export function KhoaHocHoc({ params }: { params?: Record<string, string> }) {
       <LearnPageClient slug={slug} />
     </>
   );
+}
+
+/** `/courses/:slug/giao-trinh/:bai` — một bài kiểu giáo trình; trang máy chủ của web chỉ lấy sẵn bản công khai. */
+export function KhoaHocGiaoTrinh({ params }: { params?: Record<string, string> }) {
+  return <TrangGiaoTrinhClient slug={params?.slug ?? ''} bai={params?.bai ?? ''} banDau={null} />;
 }

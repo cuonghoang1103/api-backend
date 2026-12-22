@@ -1,0 +1,12 @@
+/* Thanh trên của web là fixed, cao 64px: chừa chỗ ở đầu trang và cho hàng mục lục dính ngay dưới nó. */
+.trang { min-height: 100vh; padding-top: 64px; background: #f5f5f8; color: #15171e; font-family: 'Be Vietnam Pro', system-ui, sans-serif; --gt-dinh: 64px; }
+:global(html.theme-dark) .trang { background: #0e0f13; color: #eceef4; }
+.khung { max-width: 844px; margin: 0 auto; padding: 20px 22px 90px; }
+.dau { display: flex; justify-content: space-between; align-items: center; }
+.dau a, .dau button { font: 500 15px 'Be Vietnam Pro', system-ui, sans-serif; color: inherit; opacity: 0.78; text-decoration: none; background: none; border: 0; min-height: 44px; display: flex; align-items: center; cursor: pointer; padding: 0; }
+.dau a:hover, .dau button:hover { opacity: 1; }
+.trang h1 { font: 700 clamp(30px, 5vw, 42px)/1.14 'Be Vietnam Pro', system-ui, sans-serif; letter-spacing: -0.02em; margin: 18px 0 6px; text-wrap: balance; }
+.trang .phu { margin: 0 0 14px; opacity: 0.78; font-size: 16px; }
+.cuoi { margin-top: 38px; }
+.cuoi a { display: inline-flex; align-items: center; min-height: 48px; padding: 0 20px; border-radius: 10px; background: #5636e8; color: #fff; font-weight: 600; text-decoration: none; }
+:global(html.theme-dark) .cuoi a { background: #7059f5; }

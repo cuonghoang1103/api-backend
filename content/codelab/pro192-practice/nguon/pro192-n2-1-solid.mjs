@@ -25,7 +25,8 @@ const de1 = deJava({
   quyTac: [
     { id: 'R1', en: 'Order.java and OrderCsv.java never print', vi: 'Order.java và OrderCsv.java không in', re: String.raw`System\s*\.\s*out`, file: '^(Order|OrderCsv)\\.java$' },
     { id: 'R2', en: 'Order.java knows nothing about receipts and CSV', vi: 'Order.java không biết gì về hoá đơn và CSV', re: String.raw`\b\w*(csv|receipt|print)\w*\s*\(`, flags: 'gi', file: '^Order\\.java$' },
-    { id: 'R3', en: 'the total is computed in one place: the printer and the CSV call order.total()', vi: 'tổng tiền tính ở một chỗ: lớp in và lớp CSV gọi order.total()', re: String.raw`\.total\s*\(\s*\)`, file: '^(ReceiptPrinter|OrderCsv)\\.java$', need: true },
+    { id: 'R3', en: 'the total is computed in one place: the printer calls order.total()', vi: 'tổng chỉ tính một nơi: lớp in gọi order.total()', re: String.raw`\.\s*total\s*\(\s*\)`, file: '^ReceiptPrinter\\.java$', need: true },
+    { id: 'R4', en: 'the CSV class calls order.total(), too', vi: 'lớp CSV cũng gọi order.total()', re: String.raw`\.\s*total\s*\(\s*\)`, file: '^OrderCsv\\.java$', need: true },
   ],
   tep: {
     'Line.java': j`
@@ -179,6 +180,7 @@ public class Order {
   ],
   sai: [
     { ten: 'tổng tính bằng int', thay: [['Order.java', '(long) l.qty() * l.price()', 'l.qty() * l.price()']] },
+    { ten: 'máy in tự tính lại tổng', thay: [['ReceiptPrinter.java', 'order.total()', 'order.getLines().stream().mapToLong(l -> (long) l.qty() * l.price()).sum()']] },
     { ten: 'Order vẫn in', thay: [['Order.java', 'public long total() {', 'public void printReceipt() { new ReceiptPrinter().print(this); }\n    public long total() {']] },
   ],
   goiY: [
@@ -352,7 +354,7 @@ public class ElectricBike extends Motorbike {
   ],
   goiY: [
     { en: 'In report, call v.fee(hours) and let dynamic binding choose the method. Main also parks an anonymous vehicle, so any list of known kinds would fail.', vi: 'Trong report, gọi v.fee(hours) và để liên kết động chọn phương thức. Main còn gửi một xe thuộc lớp ẩn danh nên mọi danh sách loại xe viết sẵn đều hỏng.' },
-    { en: 'A started block of 4 hours means rounding up: (hours + 3) / 4 with integer division.', vi: 'Khối 4 giờ đã bắt đầu nghĩa là làm tròn lên: (hours + 3) / 4 với phép chia nguyên.' },
+    { en: 'A started block means rounding up. Try 4 and 5 hours by hand first.', vi: 'Khối đã bắt đầu nghĩa là làm tròn lên. Hãy tính tay trước với 4 và 5 giờ.' },
   ],
   loiHayGap: [
     { en: 'hours / 4 + 1 for the blocks: correct for 3 hours, wrong exactly at 4 and 8 hours.', vi: 'Tính khối bằng hours / 4 + 1: đúng với 3 giờ, sai đúng tại 4 và 8 giờ.' },
@@ -595,12 +597,12 @@ const de4 = deJava({
     en: `<p>${c('RegistrationService')} created its own ${c('EmailSender')} inside ${c('register')}, so it could not run without a mail server, and the phone version had to copy the class. In the new design the service receives what it needs through its constructor, as interfaces:</p>
 <ul><li>${c('SeatStore')}: ${c('int free(String course)')} (0 for an unknown course) and ${c('void take(String course)')};</li>
 <li>${c('Notifier')}: ${c('void send(String to, String text)')}.</li></ul>
-<p>Write three classes. ${c('MemorySeatStore')} keeps the free seats in a map and has ${c('open(course, seats)')}. ${c('RegistrationService.register(student, course)')}: a student registers a course at most once; it checks <b>already registered</b> first, then the seats; on success it takes one seat and sends one message. ${c('SmsNotifier')} prints the same message cut to 40 characters. The exact texts are in the starter.</p>
+<p>Write three classes. ${c('MemorySeatStore')} keeps the free seats in a map and has ${c('open(course, seats)')}; a course opened twice gets the new seats <b>added</b>. ${c('RegistrationService.register(student, course)')}: a student registers a course at most once; it checks <b>already registered</b> first, then the seats; on success it takes one seat and sends one message. ${c('SmsNotifier')} prints the same message cut to 40 characters. The exact texts are in the starter.</p>
 <p>The given ${c('Main')} builds the service twice, with e-mail and with SMS, without changing one line of the service.</p>`,
     vi: `<p>${c('RegistrationService')} từng tự tạo ${c('EmailSender')} bên trong ${c('register')}, nên không chạy được khi thiếu máy chủ mail, và bản cho điện thoại phải chép lại cả lớp. Ở thiết kế mới, dịch vụ nhận những gì nó cần qua constructor, dưới dạng interface:</p>
 <ul><li>${c('SeatStore')}: ${c('int free(String course)')} (môn lạ thì 0) và ${c('void take(String course)')};</li>
 <li>${c('Notifier')}: ${c('void send(String to, String text)')}.</li></ul>
-<p>Viết ba lớp. ${c('MemorySeatStore')} giữ số chỗ trống trong một map và có ${c('open(course, seats)')}. ${c('RegistrationService.register(student, course)')}: mỗi sinh viên đăng ký một môn tối đa một lần; kiểm <b>đã đăng ký chưa</b> trước, rồi mới kiểm chỗ; thành công thì lấy một chỗ và gửi một tin. ${c('SmsNotifier')} in cùng nội dung nhưng cắt còn 40 ký tự. Câu chữ chính xác nằm trong code khởi đầu.</p>
+<p>Viết ba lớp. ${c('MemorySeatStore')} giữ số chỗ trống trong một map và có ${c('open(course, seats)')}; mở hai lần thì số chỗ được <b>cộng thêm</b>. ${c('RegistrationService.register(student, course)')}: mỗi sinh viên đăng ký một môn tối đa một lần; kiểm <b>đã đăng ký chưa</b> trước, rồi mới kiểm chỗ; thành công thì lấy một chỗ và gửi một tin. ${c('SmsNotifier')} in cùng nội dung nhưng cắt còn 40 ký tự. Câu chữ chính xác nằm trong code khởi đầu.</p>
 <p>${c('Main')} cho sẵn dựng dịch vụ hai lần, với email và với SMS, không sửa một dòng nào của dịch vụ.</p>`,
   },
   yeuCau: { en: ['Do not change Main.java, SeatStore.java, Notifier.java and EmailNotifier.java.', 'RegistrationService.java names no concrete store or notifier and prints nothing.'], vi: ['Không sửa Main.java, SeatStore.java, Notifier.java và EmailNotifier.java.', 'RegistrationService.java không nhắc tên lớp kho hay lớp gửi tin cụ thể nào và không in gì.'] },
@@ -609,7 +611,7 @@ const de4 = deJava({
   main: 'Main',
   quyTac: [
     { id: 'R1', en: 'the service depends on interfaces only and never prints', vi: 'dịch vụ chỉ phụ thuộc interface và không in', re: String.raw`EmailNotifier|SmsNotifier|MemorySeatStore|System\s*\.\s*out`, file: '^RegistrationService\\.java$' },
-    { id: 'R2', en: 'the two parts come in through the constructor', vi: 'hai phần được đưa vào qua constructor', re: String.raw`RegistrationService\s*\(\s*SeatStore\s+\w+\s*,\s*Notifier\s+\w+\s*\)`, file: '^RegistrationService\\.java$', need: true },
+    { id: 'R2', en: 'the two parts come in through the constructor', vi: 'hai phần được đưa vào qua constructor', re: String.raw`RegistrationService\s*\(\s*(?:final\s+)?SeatStore\s+\w+\s*,\s*(?:final\s+)?Notifier\s+\w+\s*\)`, file: '^RegistrationService\\.java$', need: true },
   ],
   tep: {
     'SeatStore.java': j`
@@ -750,13 +752,18 @@ public class RegistrationService {
   },
   ca: [
     { ten: { en: 'two seats, three students, one of them twice', vi: 'hai chỗ, ba sinh viên, một người đăng ký hai lần' }, vao: 'open PRJ301 2\nreg An PRJ301\nreg An PRJ301\nreg Binh PRJ301\nreg Hoa PRJ301\nreg An PRJ301\n' },
-    { ten: { en: 'an unknown course, more seats opened later', vi: 'môn lạ, mở thêm chỗ sau' }, vao: 'reg An SWP391\nopen SWP391 1\nreg An SWP391\nreg Vy SWP391\nopen SWP391 1\nreg Vy SWP391\n' },
-    { ten: { en: 'the same student in two courses, names of 1 and 11 letters', vi: 'cùng sinh viên hai môn, tên 1 và 11 chữ cái' }, vao: 'open A 1\nopen B 1\nreg X A\nreg X B\nreg X A\nreg Nguyenvanan A\nreg Nguyenvanan B\n', an: true },
+    { ten: { en: 'an unknown course, a course opened twice, more seats later', vi: 'môn lạ, môn mở hai lần, mở thêm chỗ sau' }, vao: 'reg An SWP391\nopen SWP391 1\nopen SWP391 1\nreg An SWP391\nreg Vy SWP391\nreg Hoa SWP391\nopen SWP391 1\nreg Hoa SWP391\n' },
+    { ten: { en: 'the same student in two courses, names of 1 and 11 letters', vi: 'cùng sinh viên hai môn, tên 1 và 11 chữ cái' }, vao: 'open A 1\nopen B 1\nreg X A\nreg X B\nreg X A\nreg Nguyenvanan A\nreg Nguyenvanan B\nopen BC 1\nopen C 1\nreg A BC\nreg AB C\n', an: true },
   ],
   sai: [
     { ten: 'kiểm chỗ trước khi kiểm đã đăng ký', thay: [['RegistrationService.java', 'if (done.contains(key)) {\n            return "ALREADY";\n        }\n        if (seats.free(course) <= 0) {\n            return "FULL";\n        }', 'if (seats.free(course) <= 0) {\n            return "FULL";\n        }\n        if (done.contains(key)) {\n            return "ALREADY";\n        }']] },
-    { ten: 'mở lần hai ghi đè số chỗ, nhớ theo sinh viên thay vì theo cặp', thay: [['RegistrationService.java', 'student + "/" + course', 'student']] },
+    { ten: 'mở lần hai ghi đè số chỗ', thay: [['MemorySeatStore.java', 'seats.put(course, free(course) + count);', 'seats.put(course, count);']] },
+    { ten: 'ghép khoá không có dấu ngăn', thay: [['RegistrationService.java', 'student + "/" + course', 'student + course']] },
+    { ten: 'nhớ theo sinh viên thay vì theo cặp', thay: [['RegistrationService.java', 'student + "/" + course', 'student']] },
     { ten: 'SMS không cắt', thay: [['SmsNotifier.java', 'text.substring(0, MAX)', 'text']] },
+  ],
+  dung: [
+    { ten: 'tham số final, kho kiểu merge, khoá là List', thay: [['RegistrationService.java', 'SeatStore seats, Notifier notifier) {', 'final SeatStore seats, final Notifier notifier) {'], ['MemorySeatStore.java', 'seats.put(course, free(course) + count);', 'seats.merge(course, count, Integer::sum);'], ['RegistrationService.java', 'Set<String> done', 'Set<java.util.List<String>> done'], ['RegistrationService.java', 'String key = student + "/" + course;', 'java.util.List<String> key = java.util.List.of(student, course);']] },
   ],
   goiY: [
     { en: 'The service keeps two fields, SeatStore seats and Notifier notifier, and never writes "new" for them. Main decides which classes to plug in.', vi: 'Dịch vụ giữ hai trường, SeatStore seats và Notifier notifier, và không bao giờ viết "new" cho chúng. Main quyết định cắm lớp nào vào.' },

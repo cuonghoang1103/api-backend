@@ -347,10 +347,10 @@
   ]
  },
  "pro192-bk-menu-mot-scanner": {
-  "bam": "402a0f3a928193e4",
+  "bam": "e0a43e276391d5e9",
   "ra": [
    "Virtual Banking\n1. Login\n2. Quit\nPlease select : Account name : Welcome An\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : Amount : OK\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : AN has 1500\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : Logged out\nVirtual Banking\n1. Login\n2. Quit\nPlease select : Bye\n",
-   "Virtual Banking\n1. Login\n2. Quit\nPlease select : Account name : Welcome An\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : Logged out\nVirtual Banking\n1. Login\n2. Quit\nPlease select : Account name : Welcome Binh\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : BINH has 1000\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : Logged out\nVirtual Banking\n1. Login\n2. Quit\nPlease select : Bye\n",
+   "Virtual Banking\n1. Login\n2. Quit\nPlease select : Account name : Welcome An\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : Logged out\nVirtual Banking\n1. Login\n2. Quit\nPlease select : Account name : Welcome Binh\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select : BINH has 1000\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select :   ! please choose 1-3\nPlease select : Logged out\nVirtual Banking\n1. Login\n2. Quit\nPlease select : Bye\n",
    "Virtual Banking\n1. Login\n2. Quit\nPlease select :   ! please choose 1-2\nPlease select :   ! please choose 1-2\nPlease select :   ! please choose 1-2\nPlease select : Account name : Welcome Hoa\nTransaction Menu\n1. Deposit\n2. Balance\n3. Logout\nPlease select :   ! please choose 1-3\nPlease select :   ! please choose 1-3\nPlease select :   ! please choose 1-3\nPlease select :   ! please choose 1-3\nPlease select : Logged out\nVirtual Banking\n1. Login\n2. Quit\nPlease select : Bye\n"
   ]
  },
@@ -820,11 +820,11 @@
   ]
  },
  "pro192-n2-dich-vu-dang-ky": {
-  "bam": "ade186d859d1f04a",
+  "bam": "db958bdcc1ef6be5",
   "ra": [
    "== EMAIL\n  mail to an@uni.example: Hello An, you are registered for PRJ301. See you in class!\nAn PRJ301: OK (free 1)\nAn PRJ301: ALREADY (free 1)\n  mail to binh@uni.example: Hello Binh, you are registered for PRJ301. See you in class!\nBinh PRJ301: OK (free 0)\nHoa PRJ301: FULL (free 0)\nAn PRJ301: ALREADY (free 0)\n== SMS\n  sms to An: Hello An, you are registered for PRJ301.\nAn PRJ301: OK (free 1)\nAn PRJ301: ALREADY (free 1)\n  sms to Binh: Hello Binh, you are registered for PRJ30\nBinh PRJ301: OK (free 0)\nHoa PRJ301: FULL (free 0)\nAn PRJ301: ALREADY (free 0)\n",
-   "== EMAIL\nAn SWP391: FULL (free 0)\n  mail to an@uni.example: Hello An, you are registered for SWP391. See you in class!\nAn SWP391: OK (free 0)\nVy SWP391: FULL (free 0)\n  mail to vy@uni.example: Hello Vy, you are registered for SWP391. See you in class!\nVy SWP391: OK (free 0)\n== SMS\nAn SWP391: FULL (free 0)\n  sms to An: Hello An, you are registered for SWP391.\nAn SWP391: OK (free 0)\nVy SWP391: FULL (free 0)\n  sms to Vy: Hello Vy, you are registered for SWP391.\nVy SWP391: OK (free 0)\n",
-   "== EMAIL\n  mail to x@uni.example: Hello X, you are registered for A. See you in class!\nX A: OK (free 0)\n  mail to x@uni.example: Hello X, you are registered for B. See you in class!\nX B: OK (free 0)\nX A: ALREADY (free 0)\nNguyenvanan A: FULL (free 0)\nNguyenvanan B: FULL (free 0)\n== SMS\n  sms to X: Hello X, you are registered for A. See y\nX A: OK (free 0)\n  sms to X: Hello X, you are registered for B. See y\nX B: OK (free 0)\nX A: ALREADY (free 0)\nNguyenvanan A: FULL (free 0)\nNguyenvanan B: FULL (free 0)\n"
+   "== EMAIL\nAn SWP391: FULL (free 0)\n  mail to an@uni.example: Hello An, you are registered for SWP391. See you in class!\nAn SWP391: OK (free 1)\n  mail to vy@uni.example: Hello Vy, you are registered for SWP391. See you in class!\nVy SWP391: OK (free 0)\nHoa SWP391: FULL (free 0)\n  mail to hoa@uni.example: Hello Hoa, you are registered for SWP391. See you in class!\nHoa SWP391: OK (free 0)\n== SMS\nAn SWP391: FULL (free 0)\n  sms to An: Hello An, you are registered for SWP391.\nAn SWP391: OK (free 1)\n  sms to Vy: Hello Vy, you are registered for SWP391.\nVy SWP391: OK (free 0)\nHoa SWP391: FULL (free 0)\n  sms to Hoa: Hello Hoa, you are registered for SWP391\nHoa SWP391: OK (free 0)\n",
+   "== EMAIL\n  mail to x@uni.example: Hello X, you are registered for A. See you in class!\nX A: OK (free 0)\n  mail to x@uni.example: Hello X, you are registered for B. See you in class!\nX B: OK (free 0)\nX A: ALREADY (free 0)\nNguyenvanan A: FULL (free 0)\nNguyenvanan B: FULL (free 0)\n  mail to a@uni.example: Hello A, you are registered for BC. See you in class!\nA BC: OK (free 0)\n  mail to ab@uni.example: Hello AB, you are registered for C. See you in class!\nAB C: OK (free 0)\n== SMS\n  sms to X: Hello X, you are registered for A. See y\nX A: OK (free 0)\n  sms to X: Hello X, you are registered for B. See y\nX B: OK (free 0)\nX A: ALREADY (free 0)\nNguyenvanan A: FULL (free 0)\nNguyenvanan B: FULL (free 0)\n  sms to A: Hello A, you are registered for BC. See \nA BC: OK (free 0)\n  sms to AB: Hello AB, you are registered for C. See \nAB C: OK (free 0)\n"
   ]
  },
  "pro192-n2-mot-viec-mot-lop": {

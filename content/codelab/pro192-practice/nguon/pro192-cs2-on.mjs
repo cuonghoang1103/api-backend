@@ -108,7 +108,7 @@ const de2 = deJava({
   dauVao: { en: 'Any number of lines (possibly none).', vi: 'Số dòng bất kỳ (có thể không có).' },
   dauRa: { en: 'Two lines.', vi: 'Hai dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'the top 3 uses sorted(...) and limit(3)', vi: 'top 3 dùng sorted(...) và limit(3)', re: String.raw`\.limit\s*\(\s*3\s*\)`, need: true }],
+  quyTac: [{ id: 'R1', en: 'the top 3 uses sorted(...) and limit(3)', vi: 'top 3 dùng sorted(...) và limit(3)', re: String.raw`\.limit\s*\(`, need: true }],
   tep: {
     'Main.java': j`
 import java.util.ArrayList;
@@ -160,6 +160,9 @@ public class Main {
     { ten: { en: 'ties everywhere and only two distinct words', vi: 'hoà khắp nơi và chỉ hai từ khác nhau' }, vao: 'b a b a\nA B\n', an: true },
     { ten: { en: 'no input', vi: 'không có input' }, vao: '', an: true },
   ],
+  dung: [
+    { ten: "limit nhận hằng số", thay: [["Main.java", ".limit(3)", ".limit(TOP)"], ["Main.java", "    static final Pattern WORD", "    static final int TOP = 3;\n    static final Pattern WORD"]] },
+  ],
   goiY: [
     { en: 'Map.Entry.<String, Long>comparingByValue(Comparator.reverseOrder()).thenComparing(Map.Entry.comparingByKey()) — the explicit type arguments help the compiler.', vi: 'Map.Entry.<String, Long>comparingByValue(Comparator.reverseOrder()).thenComparing(Map.Entry.comparingByKey()) — đối số kiểu tường minh giúp trình biên dịch.' },
     { en: 'flatMap turns a stream of lines into a stream of words.', vi: 'flatMap biến stream các dòng thành stream các từ.' },
@@ -189,7 +192,7 @@ const de3 = deJava({
   dauVao: { en: 'CSV lines code,name,price.', vi: 'Các dòng CSV code,name,price.' },
   dauRa: { en: 'Two lines, then one line per distinct code.', vi: 'Hai dòng, rồi mỗi mã khác nhau một dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'the kept-the-dearest map uses toMap with a merge function and LinkedHashMap::new', vi: 'map giữ dòng đắt dùng toMap có hàm gộp và LinkedHashMap::new', re: String.raw`LinkedHashMap\s*::\s*new`, need: true }],
+  quyTac: [{ id: 'R1', en: 'the kept-the-dearest map uses toMap with a merge function and LinkedHashMap::new', vi: 'map giữ dòng đắt dùng toMap có hàm gộp và LinkedHashMap::new', re: String.raw`toMap\s*\([\s\S]*?(LinkedHashMap\s*(<[^>]*>)?\s*::\s*new|new\s+LinkedHashMap\s*<)`, need: true }],
   tep: {
     'Main.java': j`
 import java.util.ArrayList;
@@ -240,6 +243,9 @@ public class Main {
     { ten: { en: 'six lines, P03 and C07 repeated', vi: 'sáu dòng, P03 và C07 lặp' }, vao: 'P03,Mouse,250000\nC07,USB-C cable,90000\nK01,Keyboard,700000\nP03,Mouse Pro,450000\nC07,USB-C cable 2m,80000\nH02,Headset,550000\n' },
     { ten: { en: 'unique codes', vi: 'mã không trùng' }, vao: 'A1,Pen,5000\nB2,Book,85000\n', an: true },
     { ten: { en: 'three times the same code with a tie on price', vi: 'ba lần cùng mã, hoà giá' }, vao: 'Z9,Old,100\nY1,Ruler,7000\nZ9,New,300\nZ9,Newer,300\n', an: true },
+  ],
+  dung: [
+    { ten: "map viết bằng lambda", thay: [["Main.java", "LinkedHashMap::new", "() -> new LinkedHashMap<>()"]] },
   ],
   goiY: [
     { en: 'toMap(Product::code, p -> p, (a, b) -> b.price() > a.price() ? b : a, LinkedHashMap::new) — the merge function receives the old value first.', vi: 'toMap(Product::code, p -> p, (a, b) -> b.price() > a.price() ? b : a, LinkedHashMap::new) — hàm gộp nhận giá trị cũ trước.' },
@@ -402,7 +408,7 @@ const de5 = deJava({
   dauRa: { en: 'One line per user, then the database call count.', vi: 'Mỗi người một dòng, rồi số lần gọi cơ sở dữ liệu.' },
   main: 'Main',
   quyTac: [
-    { id: 'R1', en: 'no Optional field', vi: 'không trường Optional', re: String.raw`^\s*(private|protected|public)?\s*(final\s+)?Optional\s*<[^>]*>\s+\w+\s*(=[^;]*)?;`, flags: 'gm' },
+    { id: 'R1', en: 'no Optional field', vi: 'không trường Optional', re: String.raw`\b(private|protected|public)\s+((static|final|transient)\s+)*Optional\s*<[^;(]*>\s+\w+\s*[=;]`, flags: 'gm' },
     { id: 'R2', en: 'no bare Optional.get()', vi: 'không gọi get() trần trên Optional', re: String.raw`\.get\s*\(\s*\)`, file: '^(Account|Directory)\\.java$' },
   ],
   tep: {
@@ -512,6 +518,9 @@ public class Directory {
     { ten: { en: 'cached users with and without a phone, uncached users', vi: 'người trong cache có và không có số, người ngoài cache' }, vao: 'an\nbinh\noanh\nem\nchi\n' },
     { ten: { en: 'only cache hits — zero database calls', vi: 'chỉ trúng cache — không gọi cơ sở dữ liệu lần nào' }, vao: 'an\nem\nan\n', an: true },
     { ten: { en: 'only misses', vi: 'chỉ trượt cache' }, vao: 'hung\nlong\nkhoa\n', an: true },
+  ],
+  dung: [
+    { ten: "có biến cục bộ kiểu Optional", thay: [["Directory.java", "return cache.lookup(user).orElseGet(", "java.util.Optional<Account> hit = cache.lookup(user);\n        return hit.orElseGet("]] },
   ],
   goiY: [
     { en: 'orElse(x) evaluates x before the call — even when the Optional has a value. orElseGet(() -> x) evaluates it only when empty.', vi: 'orElse(x) tính x TRƯỚC khi gọi — kể cả khi Optional có giá trị. orElseGet(() -> x) chỉ tính khi rỗng.' },

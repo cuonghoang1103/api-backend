@@ -10,11 +10,11 @@ const de1 = deJava({
     en: `<p>This is the text menu of the school project, reduced to three classes, with the two bugs of the lesson still inside:</p>
 <ol><li>${c('Library.getText')} creates a ${c('new Scanner(System.in)')} on every call. The first one reads ahead and swallows the lines that follow, so piped input crashes with ${c('NoSuchElementException')} (bug 1);</li>
 <li>choosing 3 (Logout) sets ${c('current = null')} and returns from ${c('execute')}, but the loop in ${c('run')} goes on (bug 2).</li></ol>
-<p>Repair the program. Change ${c('execute')} so that it answers "keep running?" with a ${c('boolean')}, let ${c('run')} stop on ${c('false')}, and share ONE Scanner. A choice that is not a number, or not in the menu, prints ${c('  ! please choose 1-3')} (transaction menu) or ${c('  ! please choose 1-2')} (main menu) and asks again.</p>`,
+<p>Repair the program. Change ${c('execute')} so that it answers "keep running?" with a ${c('boolean')}, let ${c('run')} stop on ${c('false')}, and share ONE Scanner. A choice that is not a number, or not in the menu, prints ${c('  ! please choose 1-3')} (transaction menu) or ${c('  ! please choose 1-2')} (main menu) and asks again: only the prompt ${c('Please select')}, the menu is not printed a second time.</p>`,
     vi: `<p>Đây là menu chữ của project trường, rút còn ba lớp, còn nguyên hai lỗi trong bài học:</p>
 <ol><li>${c('Library.getText')} tạo ${c('new Scanner(System.in)')} ở mỗi lần gọi. Scanner đầu tiên đọc trước và nuốt luôn các dòng sau, nên nạp dữ liệu qua pipe là sập với ${c('NoSuchElementException')} (lỗi 1);</li>
 <li>chọn 3 (Logout) gán ${c('current = null')} rồi return khỏi ${c('execute')}, nhưng vòng lặp trong ${c('run')} vẫn chạy tiếp (lỗi 2).</li></ol>
-<p>Hãy sửa chương trình. Đổi ${c('execute')} để nó trả lời "chạy tiếp không?" bằng ${c('boolean')}, cho ${c('run')} dừng khi nhận ${c('false')}, và dùng chung MỘT Scanner. Lựa chọn không phải số, hoặc không có trong menu, thì in ${c('  ! please choose 1-3')} (menu giao dịch) hoặc ${c('  ! please choose 1-2')} (menu chính) rồi hỏi lại.</p>`,
+<p>Hãy sửa chương trình. Đổi ${c('execute')} để nó trả lời "chạy tiếp không?" bằng ${c('boolean')}, cho ${c('run')} dừng khi nhận ${c('false')}, và dùng chung MỘT Scanner. Lựa chọn không phải số, hoặc không có trong menu, thì in ${c('  ! please choose 1-3')} (menu giao dịch) hoặc ${c('  ! please choose 1-2')} (menu chính) rồi hỏi lại: chỉ hiện lại lời nhắc ${c('Please select')}, không in lại menu.</p>`,
   },
   yeuCau: { en: ['Keep every menu text and prompt.', 'new Scanner appears once in the whole project.', 'Choosing 3 in the transaction menu goes back to the main menu; choosing 2 there ends the program with "Bye".'], vi: ['Giữ nguyên chữ của menu và lời nhắc.', 'new Scanner chỉ xuất hiện một lần trong cả project.', 'Chọn 3 ở menu giao dịch thì về menu chính; chọn 2 ở menu chính thì kết thúc chương trình với "Bye".'] },
   dauVao: { en: 'Menu choices and amounts, one per line.', vi: 'Lựa chọn menu và số tiền, mỗi dòng một giá trị.' },
@@ -22,7 +22,7 @@ const de1 = deJava({
   main: 'BankApp',
   quyTac: [
     { id: 'R1', en: 'exactly one Scanner: Menu.java and BankApp.java create none', vi: 'đúng một Scanner: Menu.java và BankApp.java không tạo', re: String.raw`new\s+Scanner`, file: '^(Menu|BankApp)\\.java$' },
-    { id: 'R2', en: 'the Scanner is a static field of Library, not created inside getText', vi: 'Scanner là trường static của Library, không tạo trong getText', re: String.raw`static[^;(]*Scanner\s+\w+\s*=\s*new\s+Scanner`, file: '^Library\\.java$', need: true },
+    { id: 'R2', en: 'the Scanner is a static field of Library, not created inside getText', vi: 'Scanner là trường static của Library, không tạo trong getText', re: String.raw`static[^;(]*\bScanner\s+\w+\s*(=\s*new\s+(java\.util\.)?Scanner\b|;)`, file: '^Library\\.java$', need: true },
     { id: 'R3', en: 'the program ends by leaving its loops, not with System.exit', vi: 'chương trình kết thúc bằng cách thoát vòng lặp, không dùng System.exit', re: String.raw`System\s*\.\s*exit` },
   ],
   tep: {
@@ -158,13 +158,17 @@ public class BankApp extends Menu {
   },
   ca: [
     { ten: { en: 'login, deposit, balance, logout, quit', vi: 'đăng nhập, nạp, xem số dư, đăng xuất, thoát' }, vao: '1\nAn\n1\n500\n2\n3\n2\n' },
-    { ten: { en: 'log out, then another customer logs in', vi: 'đăng xuất rồi khách khác đăng nhập' }, vao: '1\nAn\n3\n1\nBinh\n2\n3\n2\n' },
+    { ten: { en: 'log out, then another customer logs in and types x once', vi: 'đăng xuất rồi khách khác đăng nhập và gõ nhầm x một lần' }, vao: '1\nAn\n3\n1\nBinh\n2\nx\n3\n2\n' },
     { ten: { en: 'words and wrong numbers at both menus', vi: 'chữ và số sai ở cả hai menu' }, vao: 'one\n0\n3\n1\nHoa\nx\n4\n-1\n\n3\n2\n', an: true },
   ],
   sai: [
     { ten: 'logout vẫn lặp', thay: [['BankApp.java', 'System.out.println("Logged out");\n                    return false;', 'System.out.println("Logged out");\n                    return true;']] },
     { ten: 'logout thoát luôn chương trình', thay: [['BankApp.java', 'new TransactionMenu().run();\n            return true;', 'new TransactionMenu().run();\n            return false;']] },
+    { ten: 'in lại cả menu khi chọn sai', thay: [['Menu.java', 'System.out.println("  ! please choose 1-" + items.length);', 'System.out.println("  ! please choose 1-" + items.length);\n            return getSelected();']] },
     { ten: 'nhận số ngoài menu', thay: [['Menu.java', 'if (n >= 1 && n <= items.length) {', 'if (n >= 1) {']] },
+  ],
+  dung: [
+    { ten: 'Scanner gán trong khối static', thay: [['Library.java', 'private static final Scanner IN = new Scanner(System.in);', 'private static final Scanner IN;\n\n    static {\n        IN = new Scanner(System.in);\n    }']] },
   ],
   goiY: [
     { en: 'Bug 1: make the Scanner a private static final field of Library. Every call of getText then continues where the previous one stopped.', vi: 'Lỗi 1: cho Scanner thành trường private static final của Library. Mỗi lần gọi getText sẽ đọc tiếp từ chỗ lần trước dừng.' },
@@ -200,7 +204,11 @@ const de2 = deJava({
   dauVao: { en: 'First line: owner and opening balance. Then d amount or w amount.', vi: 'Dòng đầu: chủ tài khoản và số dư mở. Sau đó d số_tiền hoặc w số_tiền.' },
   dauRa: { en: 'The shape of the class, then one line per operation.', vi: 'Hình dạng của lớp, rồi mỗi thao tác một dòng.' },
   main: 'KiemTra', kiem: true,
-  quyTac: [{ id: 'R1', en: 'money is never a double or float', vi: 'tiền không bao giờ là double hay float', re: String.raw`\b(double|float|Double|Float)\b`, file: '^Account\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'money is never a double or float', vi: 'tiền không bao giờ là double hay float', re: String.raw`\b(double|float|Double|Float)\b`, file: '^Account\\.java$' },
+    { id: 'R2', en: 'accNo never changes: private final', vi: 'accNo không bao giờ đổi: private final', re: String.raw`(private\s+final|final\s+private)\s+\w+\s+accNo\b`, file: '^Account\\.java$', need: true },
+    { id: 'R3', en: 'owner never changes: private final', vi: 'owner không bao giờ đổi: private final', re: String.raw`(private\s+final|final\s+private)\s+\w+\s+owner\b`, file: '^Account\\.java$', need: true },
+    { id: 'R4', en: 'no method writes the balance directly (setBalance, updateBalance…)', vi: 'không phương thức nào ghi thẳng số dư (setBalance, updateBalance…)', re: String.raw`void\s+\w*[Bb]alance\s*\(`, file: '^Account\\.java$' },
+  ],
   harness: {
     'KiemTra.java': j`
 /** Grader: do not edit. Looks at Account, then runs Main. */
@@ -356,9 +364,14 @@ public class Account {
     { ten: { en: 'an amount above the int range, zero opening balance', vi: 'số tiền vượt miền int, số dư mở bằng 0' }, vao: 'Hoa 0\nw 0\nd 3000000000\nw 2999999999\nw 2\n', an: true },
   ],
   sai: [
+    { ten: 'có updateBalance', thay: [['Account.java', 'public void deposit(long amount) {', 'public void updateBalance(long b) {\n        balance = b;\n    }\n\n    public void deposit(long amount) {']] },
+    { ten: 'owner đổi được', thay: [['Account.java', 'private final String owner;', 'private String owner;']] },
     { ten: 'không cho rút hết', thay: [['Account.java', 'if (amount > balance) {', 'if (amount >= balance) {']] },
     { ten: 'nhận số 0', thay: [['Account.java', 'if (amount <= 0) {', 'if (amount < 0) {']] },
     { ten: 'withdraw quên kiểm số dương', thay: [['Account.java', 'throws InsufficientFundsException {\n        requirePositive(amount);', 'throws InsufficientFundsException {']] },
+  ],
+  dung: [
+    { ten: 'final private, khai báo đảo thứ tự', thay: [['Account.java', 'private final int accNo;\n    private final String owner;\n    private long balance;', 'private long balance;\n    final private String owner;\n    final private int accNo;']] },
   ],
   goiY: [
     { en: 'Order inside withdraw: is the amount positive? is there enough? only then change the balance.', vi: 'Thứ tự trong withdraw: số tiền có dương không? có đủ không? rồi mới đổi số dư.' },
@@ -571,7 +584,7 @@ const de4 = deJava({
   dauVao: { en: 'login accNo password | wait minutes. Accounts: 1001 / an123 and 1002 / binh456.', vi: 'login số_tk mật_khẩu | wait số_phút. Tài khoản: 1001 / an123 và 1002 / binh456.' },
   dauRa: { en: 'Time and result of every login.', vi: 'Giờ và kết quả của mỗi lần đăng nhập.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'the time always comes from the injected clock', vi: 'thời gian luôn lấy từ clock được đưa vào', re: String.raw`now\s*\(\s*\)|currentTimeMillis|nanoTime|new\s+Date\s*\(|systemDefaultZone|systemUTC`, file: '^LoginGuard\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'the time always comes from the injected clock', vi: 'thời gian luôn lấy từ clock được đưa vào', re: String.raw`\b(LocalDateTime|LocalDate|LocalTime|Instant|ZonedDateTime|OffsetDateTime)\s*\.\s*now\s*\(\s*\)|currentTimeMillis|nanoTime|new\s+Date\s*\(|systemDefaultZone|systemUTC`, file: '^LoginGuard\\.java$' }],
   tep: {
     'TestClock.java': j`
 import java.time.Clock;
@@ -705,6 +718,9 @@ public class LoginGuard {
     { ten: 'hết khoá không đếm lại', thay: [['LoginGuard.java', 'lockedUntil.remove(accNo);\n            wrong.remove(accNo);', 'lockedUntil.remove(accNo);']] },
     { ten: 'mật khẩu đúng không đưa bộ đếm về 0', thay: [['LoginGuard.java', 'wrong.remove(accNo);\n            return "OK";', 'return "OK";']] },
   ],
+  dung: [
+    { ten: "có hàm riêng now()", thay: [["LoginGuard.java", "Instant now = clock.instant();", "Instant now = now();"], ["LoginGuard.java", "    /** Returns \"OK\"", "    private Instant now() {\n        return clock.instant();\n    }\n\n    /** Returns \"OK\""]] },
+  ],
   goiY: [
     { en: 'Two maps with the account number as key are enough: the number of wrong attempts in a row, and the Instant at which the lock ends.', vi: 'Hai map với khoá là số tài khoản là đủ: số lần sai liên tiếp, và thời điểm Instant hết khoá.' },
     { en: 'Check the lock before the password. now.isBefore(until) is true during the lock and false exactly at its end.', vi: 'Kiểm khoá trước khi kiểm mật khẩu. now.isBefore(until) đúng trong lúc khoá và sai đúng vào lúc hết khoá.' },
@@ -728,13 +744,13 @@ const de5 = deJava({
 <li>${c('open(owner, balance, note)')}: number = the highest number in the store + 1 (1001 for an empty store); a ${c('|')} in the owner or the note is replaced by ${c('/')}; then everything is saved;</li>
 <li>${c('close(accNo)')}: removes the account, saves, returns whether it existed;</li>
 <li>saving writes ALL accounts to ${c('accounts.tmp')} first, then moves that file over ${c('accounts.txt')}. A crash in the middle of writing leaves the old file whole. No ${c('accounts.tmp')} remains afterwards.</li></ul>
-<p>The grader starts the program twice in the same folder, and one case begins with a file that already contains damaged lines.</p>`,
+<p>The grader starts the program twice in the same folder, and one case begins with a file that already contains damaged lines. Note: the first save writes only the accounts that could be read, so the damaged lines are gone. A real bank copies the file aside before that.</p>`,
     vi: `<p>Project gốc quên sạch khi dừng và lại bắt đầu từ 1001. Viết ${c('FileAccountStore')} giữ tài khoản trong ${c('accounts.txt')}, mỗi dòng ${c('accNo|owner|balance|note')}, mã hoá UTF-8. Ghi chú có thể trống.</p>
 <ul><li>constructor nạp tệp nếu có. Dòng không đủ bốn trường, hoặc số tài khoản hay số dư không phải số, thì bỏ qua và đếm lại: ${c('getSkipped()')};</li>
 <li>${c('open(owner, balance, note)')}: số tài khoản = số lớn nhất trong kho + 1 (kho rỗng thì 1001); dấu ${c('|')} trong tên chủ hay ghi chú được thay bằng ${c('/')}; rồi lưu tất cả;</li>
 <li>${c('close(accNo)')}: xoá tài khoản, lưu, trả về tài khoản đó có tồn tại không;</li>
 <li>khi lưu, ghi TOÀN BỘ tài khoản vào ${c('accounts.tmp')} trước, rồi chuyển tệp đó đè lên ${c('accounts.txt')}. Sập giữa lúc ghi thì tệp cũ vẫn nguyên. Lưu xong không còn ${c('accounts.tmp')}.</li></ul>
-<p>Máy chấm khởi động chương trình hai lần trong cùng một thư mục, và có một ca bắt đầu với tệp đã chứa sẵn vài dòng hỏng.</p>`,
+<p>Máy chấm khởi động chương trình hai lần trong cùng một thư mục, và có một ca bắt đầu với tệp đã chứa sẵn vài dòng hỏng. Lưu ý: lần lưu đầu tiên chỉ ghi các tài khoản đọc được, nên dòng hỏng mất hẳn. Ngân hàng thật chép tệp cũ ra chỗ khác trước khi ghi.</p>`,
   },
   yeuCau: { en: ['Do not change Main.java and Account.java.', 'Java 8 only; use try-with-resources for every reader and writer.'], vi: ['Không sửa Main.java và Account.java.', 'Chỉ dùng Java 8; mọi reader và writer đều mở bằng try-with-resources.'] },
   dauVao: { en: 'open owner;balance;note | close accNo | list.', vi: 'open chủ;số_dư;ghi_chú | close số_tk | list.' },
@@ -742,7 +758,7 @@ const de5 = deJava({
   main: 'Main', release: 8,
   quyTac: [
     { id: 'R1', en: 'saving goes through a temporary file that is moved over the old one', vi: 'lưu qua một tệp tạm rồi chuyển đè lên tệp cũ', re: String.raw`Files\s*\.\s*move\s*\(|\.\s*renameTo\s*\(`, file: '^FileAccountStore\\.java$', need: true },
-    { id: 'R2', en: 'the encoding is given explicitly (UTF-8)', vi: 'ghi rõ bảng mã (UTF-8)', re: String.raw`UTF_8`, file: '^FileAccountStore\\.java$', need: true },
+    { id: 'R2', en: 'the encoding is given explicitly (UTF-8)', vi: 'ghi rõ bảng mã (UTF-8)', re: String.raw`UTF_8|"(?:UTF-?8|utf-?8)"`, chuoi: true, file: '^FileAccountStore\\.java$', need: true },
   ],
   tep: {
     'Account.java': j`
@@ -923,6 +939,9 @@ public class FileAccountStore {
     { ten: 'số kế tiếp = số lượng + 1001', thay: [['FileAccountStore.java', 'accounts.isEmpty() ? 1001 : accounts.lastKey() + 1', '1001 + accounts.size()']] },
     { ten: 'close không lưu', thay: [['FileAccountStore.java', 'return false;\n        }\n        save();', 'return false;\n        }']] },
     { ten: 'chép tệp tạm mà không xoá', thay: [['FileAccountStore.java', 'Files.move(tmp, file, StandardCopyOption.REPLACE_EXISTING);', 'Files.copy(tmp, file, StandardCopyOption.REPLACE_EXISTING);\n        if (file == null) Files.move(tmp, file);']] },
+  ],
+  dung: [
+    { ten: "bảng mã viết bằng chuỗi \"UTF-8\"", thay: [["FileAccountStore.java", "import java.nio.charset.StandardCharsets;", "import java.nio.charset.Charset;"], ["FileAccountStore.java", "StandardCharsets.UTF_8", "Charset.forName(\"UTF-8\")"], ["FileAccountStore.java", "StandardCharsets.UTF_8", "Charset.forName(\"UTF-8\")"]] },
   ],
   goiY: [
     { en: 'line.split("\\\\|", -1): the | must be escaped in a regular expression, and -1 keeps an empty last field, which is exactly the case of an empty note.', vi: 'line.split("\\\\|", -1): dấu | phải thoát trong biểu thức chính quy, và -1 giữ lại trường cuối rỗng, đúng trường hợp ghi chú trống.' },

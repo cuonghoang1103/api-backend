@@ -126,7 +126,7 @@ const de2 = deJava({
   dauVao: { en: 'Chain lengths, one per line.', vi: 'Độ dài chuỗi, mỗi dòng một số.' },
   dauRa: { en: 'One line per chain.', vi: 'Mỗi chuỗi một dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'no recursion in Chains', vi: 'không đệ quy trong Chains', re: String.raw`return\s+[^;]*\b(length|totalPages)\s*\(`, file: '^Chains\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'no recursion in Chains', vi: 'không đệ quy trong Chains', re: String.raw`(return\s|[=+])\s*[^;]*(?<![.\w])(length|totalPages)\s*\(`, file: '^Chains\\.java$' }],
   tep: {
     'Copy.java': j`
 // GIVEN — do not change.
@@ -212,7 +212,7 @@ const de3 = deJava({
   dauVao: { en: 'Lines "item;system;counted" (counted may be empty = missing).', vi: 'Các dòng "item;system;counted" (counted trống = thiếu).' },
   dauRa: { en: 'The differences, then their count.', vi: 'Các chênh lệch, rồi số lượng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'no == / != between two Integer values from the maps', vi: 'không == / != giữa hai giá trị Integer lấy từ map', re: String.raw`(==|!=)\s*real\b|\breal\s*(==|!=)|getValue\s*\(\s*\)\s*(==|!=)`, file: '^Stock\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'no == / != between two Integer values from the maps', vi: 'không == / != giữa hai giá trị Integer lấy từ map', re: String.raw`(?<!\bnull\s*)(==|!=)\s*real\b(?!\s*\.)|\breal\s*(==|!=)(?!\s*null\b)|getValue\s*\(\s*\)\s*(==|!=)(?!\s*null\b)`, file: '^Stock\\.java$' }],
   tep: {
     'Main.java': j`
 import java.util.LinkedHashMap;
@@ -266,6 +266,12 @@ public class Stock {
   ca: [
     { ten: { en: 'small and large counts', vi: 'số nhỏ và số lớn' }, vao: 'Mouse;12;12\nKeyboard;7;6\nUSB-C cable;200;198\nHDMI cable;150;150\nMonitor;3;\n' },
     { ten: { en: 'only large equal counts and the 127/128 border', vi: 'chỉ số lớn bằng nhau và ranh giới 127/128' }, vao: 'A;127;127\nB;128;128\nC;1000;1000\nD;-128;-128\nE;-129;-129\nF;0;\n', an: true },
+  ],
+  dung: [
+    { ten: "get rồi so với null", thay: [["Stock.java", "Integer real = counted.getOrDefault(e.getKey(), 0);", "Integer real = counted.get(e.getKey());\n            if (real == null) {\n                real = 0;\n            }"]] },
+  ],
+  sai: [
+    { ten: "so hai Integer bằng !=", thay: [["Stock.java", "!e.getValue().equals(real)", "e.getValue() != real"]] },
   ],
   goiY: [
     { en: 'Integer.valueOf(n) returns a cached object for -128..127 and a NEW object otherwise ⇒ == is true for 12 == 12, false for 150 == 150.', vi: 'Integer.valueOf(n) trả đối tượng có sẵn cho -128..127 và đối tượng MỚI ngoài khoảng đó ⇒ == đúng với 12 == 12, sai với 150 == 150.' },

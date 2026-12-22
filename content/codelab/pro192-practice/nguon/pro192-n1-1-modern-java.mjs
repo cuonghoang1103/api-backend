@@ -1,5 +1,5 @@
 /** PRO192 · Nâng cao 1 · N1.1 Java hiện đại (Java 17): lớp generic Box<T>, hai tham số kiểu, lambda làm tham số, chuỗi filter → map → forEach, tự viết một pipeline nhỏ. Bám đúng bài N1.1 (Box<T> + stream filter/map/forEach). */
-import { moDun, deJava, c, j } from './_chung.mjs';
+import { moDun, deJava, c, j, caHai } from './_chung.mjs';
 
 const de1 = deJava({
   id: 'pro192-n1-hop-generic',
@@ -143,7 +143,7 @@ const de2 = deJava({
   dauVao: { en: 'One object per line: name;shelf;owner (the owner may be empty).', vi: 'Mỗi dòng một món: tên;kệ;chủ (chủ có thể trống).' },
   dauRa: { en: 'Four lines per object.', vi: 'Mỗi món bốn dòng.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'both fields of Pair are private final', vi: 'hai trường của Pair là private final', re: String.raw`private\s+final\s+A\b[\s\S]*private\s+final\s+B\b`, file: '^Pair\\.java$', need: true }],
+  quyTac: [{ id: 'R1', en: 'both fields of Pair are private final', vi: 'hai trường của Pair là private final', re: caHai(String.raw`(private\s+final|final\s+private)\s+A\b|\brecord\s+Pair\b`, String.raw`(private\s+final|final\s+private)\s+B\b|\brecord\s+Pair\b`), flags: 'g', file: '^Pair\\.java$', need: true }],
   tep: {
     'Main.java': j`
 import java.util.Scanner;
@@ -247,7 +247,12 @@ public class Pair<A, B> {
   ],
   sai: [
     { ten: 'swap giữ nguyên thứ tự (ép kiểu)', thay: [['Pair.java', 'return new Pair<>(second, first);', '@SuppressWarnings("unchecked") Pair<B, A> p = (Pair<B, A>) (Pair<?, ?>) this; return p;']] },
+    { ten: 'trường không final', thay: [['Pair.java', 'private final B second', 'private B second']] },
     { ten: 'toString thiếu dấu cách', thay: [['Pair.java', '", "', '","']] },
+  ],
+  dung: [
+    { ten: "khai báo đảo thứ tự, final private", thay: [["Pair.java", "    private final A first;\n    private final B second;", "    final private B second;\n    final private A first;"]] },
+    { ten: "viết bằng record", thay: [["Pair.java", "public class Pair<A, B> {\n    private final A first;\n    private final B second;\n\n    public Pair(A first, B second) {\n        this.first = first;\n        this.second = second;\n    }\n", "public record Pair<A, B>(A first, B second) {\n"]] },
   ],
   goiY: [
     { en: 'The return type Pair<B, A> already tells you the order of the constructor arguments: a B first, then an A.', vi: 'Kiểu trả về Pair<B, A> đã cho biết thứ tự đối số constructor: giá trị kiểu B trước, rồi tới A.' },
@@ -402,7 +407,7 @@ const de4 = deJava({
   dauVao: { en: 'One student per line: name gpa.', vi: 'Mỗi dòng một sinh viên: tên gpa.' },
   dauRa: { en: 'Passing names, counts, name lengths, first excellent student.', vi: 'Tên người đạt, các số đếm, độ dài tên, sinh viên xuất sắc đầu tiên.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'no stream() inside Pipe.java', vi: 'không stream() trong Pipe.java', re: String.raw`stream\s*\(`, file: '^Pipe\\.java$' }],
+  quyTac: [{ id: 'R1', en: 'no stream() inside Pipe.java', vi: 'không stream() trong Pipe.java', re: String.raw`stream\s*\(|\bStream\s*\.\s*(of|concat|generate|iterate|builder)\b`, flags: 'gi', file: '^Pipe\\.java$' }],
   tep: {
     'Main.java': j`
 import java.util.ArrayList;
@@ -513,6 +518,7 @@ public class Pipe<T> {
     { ten: { en: 'boundaries 2.0 and 3.6', vi: 'biên 2.0 và 3.6' }, vao: 'Nam 3.59\nThu 3.6\nQuynh 2.0\n', an: true },
   ],
   sai: [
+    { ten: 'dùng parallelStream', thay: [['Pipe.java', 'List<T> out = new ArrayList<>();\n        for (T x : items) {\n            if (keep.test(x)) {\n                out.add(x);\n            }\n        }\n        return new Pipe<>(out);', 'return new Pipe<>(new ArrayList<>(java.util.Arrays.asList((T[]) items.parallelStream().filter(keep).toArray())));']] },
     { ten: 'of không chép list', thay: [['Pipe.java', 'new Pipe<>(new ArrayList<>(items))', 'new Pipe<>(items)']] },
     { ten: 'filter sửa ngay pipe hiện tại', thay: [['Pipe.java', 'List<T> out = new ArrayList<>();\n        for (T x : items) {\n            if (keep.test(x)) {\n                out.add(x);\n            }\n        }\n        return new Pipe<>(out);', 'items.removeIf(x -> !keep.test(x));\n        return this;']] },
   ],

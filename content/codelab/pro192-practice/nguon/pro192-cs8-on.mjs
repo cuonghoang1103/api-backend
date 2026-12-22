@@ -131,7 +131,7 @@ const de2 = deJava({
   main: 'Main',
   timeoutMs: 20000,
   quyTac: [
-    { id: 'R1', en: 'no lock on the Bank class itself', vi: 'không khoá trên chính lớp Bank', re: String.raw`synchronized\s*\(\s*(Bank\.class|this)\s*\)|static\s+synchronized`, file: '^Bank\\.java$' },
+    { id: 'R1', en: 'no lock on the Bank class itself', vi: 'không khoá trên chính lớp Bank', re: String.raw`synchronized\s*\(\s*(Bank\s*\.\s*class|this)\s*\)|\b(static\s+(\w+\s+)?synchronized|synchronized\s+(\w+\s+)?static)\b`, file: '^Bank\\.java$' },
     { id: 'R2', en: 'the lock order is decided by the account id', vi: 'thứ tự khoá quyết định theo id tài khoản', re: String.raw`\.id\b`, file: '^Bank\\.java$', need: true },
   ],
   tep: {
@@ -205,6 +205,9 @@ public class Bank {
   ca: [
     { ten: { en: '50,000 transfers each way', vi: '50.000 lần mỗi chiều' }, vao: '50000\n' },
     { ten: { en: '200,000 transfers each way', vi: '200.000 lần mỗi chiều' }, vao: '200000\n', an: true },
+  ],
+  sai: [
+    { ten: "synchronized static", thay: [["Bank.java", "public static void transfer", "public synchronized static void transfer"]] },
   ],
   goiY: [
     { en: 'A deadlock needs a cycle. If every thread takes locks in the same global order (smaller id first), no cycle can form.', vi: 'Khoá chết cần một vòng. Nếu mọi luồng lấy khoá theo cùng một thứ tự toàn cục (id nhỏ trước), không vòng nào hình thành.' },
@@ -340,7 +343,7 @@ const de4 = deJava({
   timeoutMs: 20000,
   quyTac: [
     { id: 'R1', en: 'an ArrayBlockingQueue connects the two threads', vi: 'một ArrayBlockingQueue nối hai luồng', re: String.raw`new\s+ArrayBlockingQueue\s*<`, file: '^Shelving\\.java$', need: true },
-    { id: 'R2', en: 'the desk sends the poison pill: put(STOP)', vi: 'quầy gửi viên thuốc độc: put(STOP)', re: String.raw`\.put\s*\(\s*STOP\s*\)`, file: '^Shelving\\.java$', need: true },
+    { id: 'R2', en: 'the desk sends the poison pill: put(STOP)', vi: 'quầy gửi viên thuốc độc: put(STOP)', re: String.raw`\.put\s*\(\s*(\w+\s*\.\s*)?STOP\s*\)`, file: '^Shelving\\.java$', need: true },
   ],
   tep: {
     'Report.java': j`

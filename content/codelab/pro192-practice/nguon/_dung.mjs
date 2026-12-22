@@ -11,7 +11,8 @@
  *  4. từ CHÍNH JSON đã xuất (thứ người học tải về): giải nén code khởi đầu và lời giải ra thư mục tạm, chạy `node cham.mjs`:
  *     lời giải phải ALL CHECKS PASSED (exit 0), khởi đầu phải trượt (exit 1); biên dịch cả hai bằng `javac --release <8|17>`
  *     (đề Ch1–9 phải chạy được trên JDK 8 của phòng thi);
- *  5. bài làm SAI mẫu (`sai` của đề): lời giải thay một đoạn ⇒ vẫn phải biên dịch được và cham.mjs phải cho trượt.
+ *  5. bài làm SAI mẫu (`sai` của đề): lời giải thay một đoạn ⇒ vẫn phải biên dịch được và cham.mjs phải cho trượt;
+ *  6. bài làm ĐÚNG viết kiểu khác (`dung` của đề) ⇒ cham.mjs phải cho ALL CHECKS PASSED (không chấm oan).
  */
 import fs from 'node:fs';
 import os from 'node:os';
@@ -164,20 +165,25 @@ console.log(`④ ${tong.dat}/${viec.length} đề: lời giải đạt hết + k
 
 // ── 5. bài làm sai mẫu phải bị bắt (dùng đúng cham.mjs đã xuất ra JSON) ──
 const chamCua = new Map(viec.map(({ ex }) => ex.solutionCodeJson.find((b) => b.name === 'cham.mjs').code).map((code) => [/"id": "([^"]+)"/.exec(code)[1], code]));
-const dsSai = CAN_GHI.filter((d) => chamCua.has(d.id)).flatMap((d) => d.sai.map((x, i) => ({ d, x, i })));
-let lotSai = 0;
-await pool(dsSai, async ({ d, x, i }) => {
+const ds = CAN_GHI.filter((d) => chamCua.has(d.id)).flatMap((d) => [...d.sai.map((x, i) => ({ d, x, i, dung: false })), ...d.dung.map((x, i) => ({ d, x, i, dung: true }))]);
+let lotSai = 0, chamOan = 0;
+await pool(ds, async ({ d, x, i, dung }) => {
+  const hong = (ly) => { if (dung) chamOan++; else lotSai++; console.log(`  ✗ ${d.id} ${dung ? 'bài đúng' : 'sai mẫu'} "${x.ten}": ${ly}`); };
   const tep = { ...d.giai };
   for (const [f, cu, moi] of x.thay) {
     const k = `${d.src}/${f}`;
-    if (!tep[k]?.includes(cu)) { lotSai++; console.log(`  ✗ ${d.id} sai mẫu "${x.ten}": không thấy đoạn cần thay trong ${f}`); return; }
+    if (!tep[k]?.includes(cu)) return hong(`không thấy đoạn cần thay trong ${f}`);
     tep[k] = tep[k].replace(cu, () => moi);
   }
-  const dir = path.join(TMP, 'sai', `${d.id}-${i}`);
+  const dir = path.join(TMP, dung ? 'dung' : 'sai', `${d.id}-${i}`);
   viet(dir, { ...tep, ...d.harness, 'cham.mjs': chamCua.get(d.id) });
   const r = await chay(process.execPath, ['cham.mjs'], { cwd: dir, env: { ...process.env, NO_COLOR: '1' } });
+  const log = `\n${r.out.split('\n').filter((l) => /✘|line|expected|yours|at \/|error/.test(l)).slice(0, 14).join('\n')}`;
+  if (dung) { if (r.code !== 0 || !/ALL CHECKS PASSED/.test(r.out)) hong(`bị chấm oan${log}`); return; }
   const loiBD = /COMPILE ERROR/.test(r.out) || !/Score \/ Điểm/.test(r.out); // máy chấm tự sập cũng không tính là "bắt được"
-  if (r.code !== 1 || loiBD) { lotSai++; console.log(`  ✗ ${d.id} sai mẫu "${x.ten}": ${loiBD ? 'không biên dịch được hoặc máy chấm sập (sai mẫu phải chấm được)' : 'máy chấm KHÔNG bắt'}\n${r.out.split('\n').slice(0, 14).join('\n')}`); }
+  if (r.code !== 1 || loiBD) hong(`${loiBD ? 'không biên dịch được hoặc máy chấm sập (sai mẫu phải chấm được)' : 'máy chấm KHÔNG bắt'}${log}`);
 });
-console.log(`⑤ ${dsSai.length - lotSai}/${dsSai.length} bài làm sai mẫu bị máy chấm bắt`);
-process.exit(tong.truot || loi || lotSai ? 1 : 0);
+const soSai = ds.filter((x) => !x.dung).length;
+console.log(`⑤ ${soSai - lotSai}/${soSai} bài làm sai mẫu bị máy chấm bắt`);
+console.log(`⑥ ${ds.length - soSai - chamOan}/${ds.length - soSai} bài đúng viết kiểu khác được cho đạt`);
+process.exit(tong.truot || loi || lotSai || chamOan ? 1 : 0);

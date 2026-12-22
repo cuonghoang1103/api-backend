@@ -206,7 +206,7 @@ const de3 = deJava({
   dauVao: { en: 'First line: the balance. Then item;price lines.', vi: 'Dòng đầu: số dư. Rồi các dòng món;giá.' },
   dauRa: { en: 'Structure, then one line per purchase and the final balance.', vi: 'Cấu trúc, rồi mỗi lần mua một dòng và số dư cuối.' },
   main: 'KiemTra', kiem: true,
-  quyTac: [{ id: 'R1', en: 'pay declares throws InsufficientFundsException', vi: 'pay khai báo throws InsufficientFundsException', re: String.raw`pay\s*\([^)]*\)\s*throws\s+InsufficientFundsException`, file: 'Wallet', need: true }],
+  quyTac: [{ id: 'R1', en: 'pay declares throws InsufficientFundsException', vi: 'pay khai báo throws InsufficientFundsException', re: String.raw`pay\s*\([^)]*\)\s*throws\s+[\w.,\s]*\bInsufficientFundsException\b`, file: 'Wallet', need: true }],
   harness: {
     'KiemTra.java': j`
 import java.util.Scanner;
@@ -291,6 +291,9 @@ public class Checkout {
     { ten: { en: 'enough, then not enough', vi: 'đủ tiền, rồi không đủ' }, vao: '500000\nPen;300000\nBook;500000\nInk;200000\n' },
     { ten: { en: 'zero and negative prices are programming errors', vi: 'giá 0 và âm là lỗi lập trình' }, vao: '1000\nFree;0\nRefund;-50\nGum;1001\nGum;1000\nAir;1\n', an: true },
   ],
+  dung: [
+    { ten: "khai thêm một ngoại lệ trong throws", thay: [["Wallet.java", "throws InsufficientFundsException {", "throws IllegalArgumentException, InsufficientFundsException {"]] },
+  ],
   goiY: [
     { en: 'extends Exception makes it checked: the compiler then forces pay to declare it and every caller to catch or declare it.', vi: 'extends Exception làm nó thành checked: trình biên dịch buộc pay khai báo và mọi nơi gọi phải bắt hoặc khai báo tiếp.' },
     { en: 'Store the shortfall in a final field and pass the message to super(...).', vi: 'Lưu số tiền thiếu trong trường final và đưa câu báo cho super(...).' },
@@ -320,7 +323,7 @@ const de4 = deJava({
   dauVao: { en: 'Steps on one line, separated by spaces.', vi: 'Các bước trên một dòng, cách nhau bằng dấu cách.' },
   dauRa: { en: 'The log.', vi: 'Log.' },
   main: 'Main',
-  quyTac: [{ id: 'R1', en: 'try-with-resources, no manual close()', vi: 'try-with-resources, không tự gọi close()', re: String.raw`try\s*\(\s*Resource`, file: 'Job', need: true }],
+  quyTac: [{ id: 'R1', en: 'try-with-resources, no manual close()', vi: 'try-with-resources, không tự gọi close()', re: String.raw`try\s*\(\s*(final\s+)?(Resource|var)\b`, file: 'Job', need: true }],
   tep: {
     'Resource.java': j`
 import java.util.List;
@@ -390,6 +393,9 @@ public class Main {
     { ten: { en: 'all steps succeed', vi: 'mọi bước thành công' }, vao: 'read write\n' },
     { ten: { en: 'a step fails in the middle', vi: 'một bước lỗi ở giữa' }, vao: 'read boom write\n' },
     { ten: { en: 'no step, and failing first', vi: 'không bước nào, và lỗi ngay đầu' }, vao: '\nboom\n', an: true },
+  ],
+  dung: [
+    { ten: "tài nguyên khai final", thay: [["Job.java", "try (Resource db", "try (final Resource db"]] },
   ],
   goiY: [
     { en: 'try (Resource db = …; Resource file = …) { … } — Java calls close() on both automatically, in reverse order of opening.', vi: 'try (Resource db = …; Resource file = …) { … } — Java tự gọi close() cho cả hai, theo thứ tự ngược với lúc mở.' },

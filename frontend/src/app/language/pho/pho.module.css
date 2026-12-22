@@ -122,7 +122,7 @@
 [data-tiem='en'] .bang strong { color: #a32309; }
 [data-tiem='ja'] .bang { left: 9%; right: 34%; top: 56.6%; background: #10130f; color: #ffc65a; border: 0.6cqw solid #3a423c; border-radius: 1cqw; }
 [data-tiem='ja'] .bang strong { color: #b6e36a; }
-[data-tiem='zh'] .bang { left: 27%; right: 27%; top: 76.8%; background: #b3261c; color: #ffe9b8; box-shadow: 0 0 0 0.5cqw #d9a441 inset, 0 2px 5px rgba(0, 0, 0, 0.4); }
+[data-tiem='zh'] .bang { left: 22%; right: 22%; bottom: max(16.4%, calc(1.4% + 50px)); /* neo từ dưới để nút Vào học không che dòng thẻ cần ôn */ background: #b3261c; color: #ffe9b8; box-shadow: 0 0 0 0.5cqw #d9a441 inset, 0 2px 5px rgba(0, 0, 0, 0.4); }
 [data-tiem='zh'] .bang strong { color: #fff; }
 .vao { position: absolute; left: 50%; bottom: 1.4%; display: grid; place-items: center; min-height: 44px; min-width: 34cqw; padding: 0 5cqw; background: #17110f; color: #fbf3e4; border-radius: 3px; font-size: max(16px, 4.2cqw); font-weight: 800; transform: translateX(-50%); box-shadow: 0 2px 0 #000, 0 6px 12px rgba(0, 0, 0, 0.35); }
 .vao[data-tiep] { background: #b92a0f; color: #fff; box-shadow: 0 2px 0 #7c1a07, 0 6px 12px rgba(0, 0, 0, 0.35); }

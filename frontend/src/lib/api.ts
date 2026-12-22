@@ -2134,8 +2134,9 @@ export const coursesApi = {
   getCurriculum: (courseId: number) =>
     api.get(`/courses/${courseId}/curriculum`),
 
-  getLesson: (courseId: number, lessonId: number) =>
-    api.get(`/courses/${courseId}/lessons/${lessonId}`),
+  /** `mau`: nhận thân bài đã tô màu lệnh, log, mã sẵn ở máy chủ (CSDL và mọi nơi khác vẫn là bản gốc). */
+  getLesson: (courseId: number, lessonId: number, mau = false) =>
+    api.get(`/courses/${courseId}/lessons/${lessonId}`, mau ? { params: { mau: 1 } } : undefined),
 
   getProgress: (courseId: number) =>
     api.get(`/courses/${courseId}/progress`),

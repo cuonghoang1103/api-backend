@@ -28,6 +28,7 @@ import {
   RIENG_ADMIN, assertCanAccessCourseContent, chanBaiKhongQuyen, chanTaiLieu, coQuyenHocKhoa, laAdminNguoiDung, laRiengAdmin, loiBaiKhoa, quyenXemBai,
 } from '../services/course/quyenNoiDung.js';
 import { baiHocThuCuaKhoa } from '../services/course/hocThu.js';
+import { toMauBai } from '../services/course/toMau/index.js';
 import { cauHinhQuyen, hieuLuc, hieuLucKhoa, quyenHocCongKhai, truongQuyen, type CauHinhQuyen } from '../services/course/cheDoQuyen.js';
 import { isProEffective } from '../services/pro.service.js';
 import { demBaiDaSoan, laDangSoan, tinhBaoGom } from '../services/khoaDaSoan.js';
@@ -1669,6 +1670,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
     const quyen = await quyenXemBai(req.userId, { id: lesson.id, courseId, isPublished: lesson.isPublished });
     if (!lesson.isPublished && !quyen.laAdmin) throw new AppError('Lesson not found', 404);
     if (!quyen.xem) throw loiBaiKhoa(req.userId);
+    const coMau = String(req.query.mau || '') === '1';
 
     res.json({
       success: true,
@@ -1678,7 +1680,7 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
         videoPlatform: lesson.details?.videoPlatform ?? 'EMBED',
         sourceCodeUrl: lesson.details?.sourceCodeUrl,
         // Ghi chú giảng dạy KHÔNG nằm trong phần học thử — như serializeCourse và /curriculum.
-        teachingNotes: quyen.day ? lesson.details?.teachingNotes : undefined,
+        teachingNotes: quyen.day ? (coMau ? await toMauBai(lesson.details?.teachingNotes) : lesson.details?.teachingNotes) : undefined,
         quizData: lesson.details?.quizData,
         // For a private DIRECT video this returns a short-lived signed
         // GET URL the browser can stream; for YouTube/embed/external it
@@ -1691,7 +1693,9 @@ router.get('/:courseId/lessons/:lessonId', optionalAuthConHan, async (req, res: 
         // Lesson body text is paid content too. Even a free
         // preview gets the marketing copy via description, but
         // `content` (the full article) is gated.
-        content: lesson.content,
+        // ?mau=1 (trang học): lệnh, log, mã đã tô sẵn ở máy chủ. Chỉ là lớp trình bày — màn soạn của admin và app cũ không
+        // gửi tham số này nên luôn nhận bản gốc, không có đường nào để thẻ màu quay ngược vào CSDL.
+        content: coMau ? await toMauBai(lesson.content) : lesson.content,
         documents: lesson.documents.map(serializeDocument),
         assignments: lesson.assignments.map((assignment) => ({
           ...assignment,

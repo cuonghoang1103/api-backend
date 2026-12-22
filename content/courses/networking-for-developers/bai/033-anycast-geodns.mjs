@@ -200,7 +200,7 @@ ${run('c34-that', 'dig +short cuongthai.com', 6, D)}
 <ul>
 <li><code>cuongthai.com</code> → <code>160.187.1.208</code>, trong một mạng của AS152992 đăng ký ở Việt Nam: chính là VPS (đám mây xám). Máy chủ web của nó trả lời trực tiếp: <code>server: nginx/1.27.5</code>.</li>
 <li><code>media.cuongthai.com</code> (CDN ảnh, phục vụ từ R2) → hai địa chỉ của AS13335, <strong>Cloudflare</strong> — cùng những địa chỉ đó được quảng bá từ hàng trăm thành phố. Câu trả lời ghi <code>server: cloudflare</code>, và header <code>cf-ray</code> kết thúc bằng <code>HKG</code>: máy biên ở Hồng Kông đã xử lý request này.</li>
-<li>Hệ quả cho lập trình viên: bật proxy thì <code>dig</code> không còn cho thấy IP máy chủ của bạn (tốt cho việc giấu máy gốc), IP mà app của bạn thấy là của Cloudflare trừ khi đọc <code>CF-Connecting-IP</code> (Chương 7), và các giới hạn như request bị cắt sau khoảng 100 giây sẽ áp dụng (Chương 8).</li>
+<li>Hệ quả cho lập trình viên: bật proxy thì <code>dig</code> không còn cho thấy IP máy chủ của bạn (tốt cho việc giấu máy gốc), IP mà app của bạn thấy là của Cloudflare trừ khi đọc <code>CF-Connecting-IP</code> (Chương 7), và các giới hạn như request bị cắt sau 125 giây (mặc định) sẽ áp dụng (Chương 8).</li>
 </ul>
 
 <h3>Nó nằm ở đâu trong máy tính</h3>

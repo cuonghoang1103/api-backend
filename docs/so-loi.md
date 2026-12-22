@@ -7,6 +7,13 @@
 
 
 
+### 23/12/2026 — Khoá Mạng — dạy lỗi 524 theo mốc cũ "khoảng 100 giây" và nói 502 là "proxy tới được backend" (NET524-2312)
+- **Triệu chứng:** 11 tệp của khoá Mạng ghi Cloudflare cắt ở ~100 giây; bài 8.4, 10.4 và quiz chương 10 định nghĩa 502 là "tới được backend nhưng trả lời hỏng", trong khi lab của chính bài cho 502 khi không ai nghe ở cổng.
+- **Nguyên nhân:** nội dung chép theo tài liệu cũ, không đối chiếu lại trang của hãng; định nghĩa 502 rút gọn làm mất trường hợp không nối được.
+- **Cách sửa:** đổi sang "125 giây, mức mặc định" theo trang Error 524 của Cloudflare (tra 23/12/2026), sửa định nghĩa 502 ở bài 8.4, 10.4, quiz 10.5 và lời giảng theo slide.
+- **Ảnh hưởng:** người học khoá Mạng; tiếng và hình của video 8.1, 8.4, 10.4 vẫn nói mốc cũ, vài khoá khác cũng còn nhắc.
+- **Bài học:** con số của nhà cung cấp thì phải kèm ngày tra và link nguồn, vì họ đổi mà không báo.
+
 ### 23/12/2026 — Khoá học (trang bài kiểu giáo trình) — bấm nút giữa ở "Tự kiểm tra" là gần như đúng hết (DAPANGIUA2312)
 - **Triệu chứng:** 463/532 câu có đáp án đúng ở vị trí thứ hai, và 86% câu ở năm khoá lớn có đáp án đúng là phương án dài nhất. Người học không cần hiểu bài vẫn đúng.
 - **Nguyên nhân:** 178 bài soạn trong `content/lesson-preview/` do một người viết theo thói quen, `scripts/kiem-giao-trinh.mjs` không có phép kiểm nào về vị trí hay độ dài.

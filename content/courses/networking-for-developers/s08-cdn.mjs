@@ -13,6 +13,6 @@ import q8 from './bai/085-quiz-ch8.mjs';
 
 export default {
   title: 'Chapter 8 — CDN and caching|||Chương 8 — CDN và cache',
-  description: 'Học xong chương: giải thích một CDN (edge/origin/PoP, Anycast) và đọc trạng thái cache (HIT/MISS/EXPIRED) thẳng từ header; cache cho đúng (khoá cache gồm cả query ⇒ ?v=1 ≠ ?v=2, tên tệp bất biến có mã băm, TTL + stale-while-revalidate, purge, bẫy cookie); gỡ cuộc tranh tầng khi proxy ghi đè Cache-Control (sự cố thật cuongthai — nginx dán no-store nuốt cache Next.js, kiểm bằng curl -I ở mỗi chặng); và tôn trọng giới hạn của biên (timeout ~100s ⇒ 524/504, trần thân ⇒ 413) bằng cách đưa việc dài (202 + chạy nền + hỏi lại) và upload lớn (presigned URL thẳng R2) đi VÒNG qua biên — đo trên một CDN thu nhỏ bằng nginx; kèm lab chương kiểm toán tầng CDN của LabFlow.',
+  description: 'Học xong chương: giải thích một CDN (edge/origin/PoP, Anycast) và đọc trạng thái cache (HIT/MISS/EXPIRED) thẳng từ header; cache cho đúng (khoá cache gồm cả query ⇒ ?v=1 ≠ ?v=2, tên tệp bất biến có mã băm, TTL + stale-while-revalidate, purge, bẫy cookie); gỡ cuộc tranh tầng khi proxy ghi đè Cache-Control (sự cố thật cuongthai — nginx dán no-store nuốt cache Next.js, kiểm bằng curl -I ở mỗi chặng); và tôn trọng giới hạn của biên (timeout 125 giây ở Cloudflare ⇒ 524/504, trần thân ⇒ 413) bằng cách đưa việc dài (202 + chạy nền + hỏi lại) và upload lớn (presigned URL thẳng R2) đi VÒNG qua biên — đo trên một CDN thu nhỏ bằng nginx; kèm lab chương kiểm toán tầng CDN của LabFlow.',
   lessons: [b81, b82, b83, b84, lab8, q8],
 };

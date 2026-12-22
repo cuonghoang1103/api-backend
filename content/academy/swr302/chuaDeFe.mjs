@@ -65,8 +65,8 @@ const L = {
 
 const lessons = [
   fe({
-    so: 27, ky: 'SP26', dai: '1 giờ 4 phút',
-    moc: [['0:00', 1, 15], ['17:12', 16, 30], ['33:00', 31, 45], ['48:00', 46, 60]],
+    so: 27, ky: 'SP26', dai: '1 giờ 11 phút',
+    moc: [['0:00', 1, 15], ['18:30', 16, 30], ['36:28', 31, 45], ['53:10', 46, 60]],
     chuong: [
       'Ch4 Phân tích & mô hình hoá 11 · Ch5 Đặc tả SRS & chất lượng 9 · nhóm Thực hành tốt / BA / Vision & Scope / Tiếng nói người dùng 9 · Ch3 Khai thác 4 · Business rules 3 · Ch6 Thẩm định 3 · Ch7 Quản lý yêu cầu 3 · Ch8 Prototyping 3 · Ch10 Ưu tiên 3 · Ch1 2 · Ch2 2 · Ch9 Agile 1 · các chương sách 18–32 (tái dùng, ngoài phát triển, nâng cấp, COTS, cải tiến, rủi ro) 7',
       'Chương 4 và Chương 5 chiếm 20/60 câu ⇒ ôn hai chương này trước.',
@@ -96,7 +96,8 @@ const lessons = [
      ⇒ điền `dai` + `moc` từ mo-ta-chuong.txt của bản -tron (giờ bắt đầu từng phần), len-r2, gan-web — bài tự hiện. Thống kê chương
      = CHUONG_CAU_FE1/FE2 trong ~/Documents/video-bai-giang/src/bai/swr-fe27-1/du-lieu.ts (đếm 25/10). */
   fe({
-    so: 1, ky: 'SP26 RE', dai: '', moc: [],
+    so: 1, ky: 'SP26 RE', dai: '1 giờ 10 phút',
+    moc: [['0:00', 1, 15], ['17:48', 16, 30], ['35:09', 31, 45], ['51:51', 46, 60]],
     chuong: [
       'Ch4 Phân tích & mô hình hoá 11 · Ch5 Đặc tả SRS & chất lượng 8 · Ch8 Prototyping 5 · Ch1 4 · nhóm BA / Vision & Scope / Tiếng nói người dùng 9 · Ch2 3 · Ch3 Khai thác 3 · Ch10 Ưu tiên 3 · Ch6 Thẩm định 2 · Business rules 2 · Ch7 1 · Ch9 Agile 1 · các chương sách 18–32 (tái dùng, ngoài phát triển, nâng cấp, COTS, outsource, công cụ, cải tiến, rủi ro) 8',
       'Chương 4 và Chương 5 chiếm 19/60 câu ⇒ ôn hai chương này trước.',
@@ -120,7 +121,8 @@ const lessons = [
     meoEn: 'The paper keeps asking for the book’s lists (business rule types, characteristics of good requirements, prototype types, prioritization techniques) — knowing these lists is sure marks.',
   }),
   fe({
-    so: 2, ky: 'SP26 FE', dai: '', moc: [],
+    so: 2, ky: 'SP26 FE', dai: '1 giờ 8 phút',
+    moc: [['0:00', 1, 15], ['17:18', 16, 30], ['34:03', 31, 45], ['50:20', 46, 60]],
     chuong: [
       'Ch4 Phân tích & mô hình hoá 11 · Ch5 Đặc tả SRS & chất lượng 8 · Ch2 4 · Ch7 Quản lý yêu cầu 4 · nhóm BA / Vision & Scope / Tiếng nói người dùng 8 · Ch1 3 · Ch3 Khai thác 3 · Ch6 Thẩm định 3 · Ch8 Prototyping 3 · Ch10 Ưu tiên 3 · Business rules 2 · Ch9 Agile 1 · các chương sách 18–32 (tái dùng, ngoài phát triển, COTS, outsource, rủi ro) 7',
       'Chương 4 và Chương 5 chiếm 19/60 câu ⇒ ôn hai chương này trước.',

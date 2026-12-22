@@ -109,9 +109,9 @@ export default {
     'postgresql-lab-7-jsonb-tim-kiem-ct-shop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/13-jsonb-full-text-search/13-50-lab-7-jsonb-tim-kiem-ct-shop-tron-014f3c5f.mp4' }, defaultVideoTrack: 'VI'},
     'postgresql-lab-8-sao-luu-nhan-ban-ct-shop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/15-sao-luu-nhan-ban-mo-rong/15-50-lab-8-sao-luu-nhan-ban-ct-shop-tron-b7f34a56.mp4' }, defaultVideoTrack: 'VI'},
     'postgresql-lab-9-capstone-node-prisma-ct-shop': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/16-production-capstone/16-50-lab-9-capstone-node-prisma-ct-shop-tron-477a12ba.mp4' }, defaultVideoTrack: 'VI'},
-    'postgresql-pe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-04-pe1-phan-4-8db3283d.mp4' }, defaultVideoTrack: 'VI'},
-    'postgresql-pe2-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-10-pe2-phan-6-fcc8b900.mp4' }, defaultVideoTrack: 'VI'},
-    'postgresql-fe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-17-fe1-phan-7-8ec73998.mp4' }, defaultVideoTrack: 'VI'},
-    'postgresql-fe2-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-24-fe2-phan-7-7ba6383e.mp4' }, defaultVideoTrack: 'VI'},
+    'postgresql-pe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-01-pe1-tron-d984eafc.mp4' }, defaultVideoTrack: 'VI'},
+    'postgresql-pe2-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-05-pe2-tron-268fb136.mp4' }, defaultVideoTrack: 'VI'},
+    'postgresql-fe1-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-11-fe1-tron-00ed0af3.mp4' }, defaultVideoTrack: 'VI'},
+    'postgresql-fe2-chua-tron-de': { vi: { url: 'https://media.cuongthai.com/videos/bai-giang/postgresql/18-thi-cuoi-khoa/18-18-fe2-tron-ee5396c5.mp4' }, defaultVideoTrack: 'VI'},
   },
 };

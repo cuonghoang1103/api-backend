@@ -3863,3 +3863,10 @@ Mẫu một mục (các mục THẬT nằm ở trên, mới nhất trên cùng):
 - **Cách sửa:** `"127.0.0.1:3001:3001"`, áp khi tạo lại container backend. Tệp compose trên VPS phải sửa riêng vì `deploy-nha.sh` không đồng bộ nó.
 - **Ảnh hưởng:** né được giới hạn tốc độ và header của nginx; chưa thấy kết nối ngoài nào lúc kiểm.
 - **Bài học:** cổng chỉ dùng nội bộ thì ghi rõ 127.0.0.1; kiểm bằng cách nối TỪ NGOÀI, đừng tin ufw.
+
+## 22/12/2026 — 9 bài "chữa trọn đề" chỉ phát phần cuối (CHUADETRON2212)
+- **Triệu chứng:** PostgreSQL PE1/PE2/FE1/FE2, SWT301 FE1/FE2/FE25/PE23, SWR302 FE27: video là phần cuối trong 4–7 phần; SWR302 FE1/FE2 bị ẩn.
+- **Nguyên nhân:** `gan-web.mts` gắn từng phần cùng slugWeb, phần sau đè phần trước; bản ghép `-tron` chưa dựng lại sau khi đọc giọng mới.
+- **Cách sửa:** ghép 11 bản `-tron` trên máy nhà, gắn link mới, cập nhật mốc phần theo mo-ta-chuong.txt, đo lại thời lượng, sinh lại phụ đề.
+- **Ảnh hưởng:** người học ba môn mở bài chỉ xem được 1/4 tới 1/7 đề mà không được báo.
+- **Bài học:** bài nhiều phần thì URL trong bản đồ phải là bản `-tron`; ghép lại mỗi khi đọc lại giọng một phần.

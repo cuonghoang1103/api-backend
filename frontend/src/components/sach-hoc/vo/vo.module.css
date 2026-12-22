@@ -1,10 +1,11 @@
 /*
  * Vỏ trang bài học mới — BỐ CỤC, dùng chung cho mọi khoá. Màu, phông, hoạ tiết lấy từ biến --vo-* của áo (vd. ielts/dia/ao.module.css).
+ * Mặt bàn, bốn mùa, phong cảnh: lớp riêng ở khung-canh/ (NenKhungCanh), nằm sau tờ giấy. Chữ đặt thẳng lên bàn phải có nền đục (--vo-nhan-giay).
  * Nền tối: một lớp phủ nhân màu (.toi) trên cả trang, không đổi từng màu. Lớp phủ giữ độ sáng tối thiểu để chữ vẫn ≥ 4,5:1.
  * Cột gia sư nằm trên lớp phủ và theo bộ màu --lh-* sáng/tối của khung khoá.
  */
 .vo {
-  position: relative; isolation: isolate; min-height: 100vh; background: var(--vo-ban); background-color: var(--vo-ban-mau); color: var(--vo-muc);
+  position: relative; isolation: isolate; min-height: 100vh; background: var(--vo-ban, none); background-color: var(--vo-ban-mau); color: var(--vo-muc);
   font-family: var(--vo-phong); font-size: 18px; line-height: 1.55; container: vobai / inline-size;
 }
 .vo [data-ipa] { font-family: system-ui, 'Segoe UI', Roboto, 'Noto Sans', sans-serif; }
@@ -28,8 +29,8 @@
 .nut[aria-pressed='true'] { background: var(--vo-muc); color: #fff; }
 
 .dau { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 22px; }
-.toc { display: flex; align-items: center; gap: 6px; margin-left: auto; color: var(--vo-chu-ban); font-weight: 700; font-size: 15px; }
-.toc > span { margin-right: 4px; }
+.toc { display: flex; align-items: center; gap: 6px; margin-left: auto; font-weight: 700; font-size: 15px; }
+.toc > span { align-self: stretch; display: flex; align-items: center; padding: 0 12px; background: var(--vo-nhan-giay, #f6ecdf); color: #2b1708; border-radius: 2px; box-shadow: 1px 2px 3px rgba(12, 5, 2, 0.35); }
 
 /* tab các phần */
 .tab { position: relative; z-index: 1; display: flex; gap: 4px; padding: 0 12px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
@@ -72,6 +73,7 @@
 .nhom { font-size: 16px; font-weight: 700; }
 .dich { max-width: 62ch; margin-top: 14px; font-size: 19px; line-height: 1.5; }
 .dich b { font-weight: 800; }
+.nghiaTen { margin-top: 8px; font-size: clamp(20px, 2.2cqw, 26px); font-weight: 700; line-height: 1.25; }
 .phut { white-space: nowrap; color: var(--vo-muc-2); font-size: 16px; }
 .h { margin-bottom: 18px; font-size: clamp(27px, 3cqw, 37px); font-weight: 900; font-stretch: 88%; letter-spacing: -0.02em; line-height: 1.1; text-wrap: balance; }
 .dauBai:not([hidden]) + .trang { margin-top: 26px; }
@@ -89,7 +91,8 @@
 
 /* phần luyện */
 .luyen h3 { margin-bottom: 12px; }
-.luyen > div { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
+.luyen > p { margin: 12px 0; font-size: 18px; }
+.theLuyen { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; }
 .luyen button { padding: 15px 18px; background: var(--vo-hong); box-shadow: 1px 3px 5px rgba(30, 12, 4, 0.35); transition: transform 0.2s; }
 .luyen button:nth-child(2) { background: var(--vo-vang); }
 .luyen button:nth-child(3) { background: #fff; }
@@ -126,6 +129,33 @@
 .diemMuc b[data-kq] { padding: 2px 9px; color: #fff; background: var(--vo-xanh); }
 .diemMuc b[data-kq='yeu'] { background: var(--vo-cam); }
 
+/* ── Trang hai cột: bài đọc / bài nghe cạnh câu hỏi ── */
+.haiCot { margin: 22px 0 0; scroll-margin-top: calc(var(--app-nav-h, 64px) + 4px); }
+.haiThe { position: sticky; top: calc(var(--app-nav-h, 64px) + 4px); z-index: 3; display: flex; margin-bottom: 16px; background: var(--vo-giay-mau); border: 2px solid var(--vo-muc); border-radius: 3px; }
+.haiThe button { flex: 1; min-height: 46px; font-size: 17px; font-weight: 800; text-align: center; }
+.haiThe button[aria-pressed='true'] { background: var(--vo-muc); color: #fff; }
+.cotNguon > :first-child, .cotHoi > :first-child { margin-top: 0 !important; }
+.nutMuc { display: none; }
+@container vobai (max-width: 979px) {
+  .giay:not([data-trai]) .haiCot[data-ben='nguon'] .cotHoi, .giay:not([data-trai]) .haiCot[data-ben='hoi'] .cotNguon { display: none; }
+}
+@container vobai (min-width: 980px) {
+  .haiThe { display: none; }
+  .giay:not([data-trai]) .haiCot { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-block: 3px solid var(--vo-muc); }
+  .giay:not([data-trai]) .haiCot[data-loai='nghe'] { grid-template-columns: minmax(300px, 5fr) 8fr; }
+  .giay:not([data-trai]) :is(.cotNguon, .cotHoi) { height: calc(100vh - var(--app-nav-h, 64px) - 96px); min-height: 440px; overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--vo-muc-2) transparent; }
+  .giay:not([data-trai]) .cotNguon { padding: 20px 24px 28px 0; }
+  .giay:not([data-trai]) .cotHoi { padding: 20px 6px 28px 24px; border-left: 2px solid var(--vo-muc); }
+  .ba[data-hai-cot] { grid-template-columns: minmax(0, 1fr) 380px; }
+  .ba[data-hai-cot][data-rong] { grid-template-columns: minmax(0, 1fr); }
+  .ba[data-hai-cot][data-muc] { grid-template-columns: 214px minmax(0, 1fr) 380px; }
+  .ba[data-hai-cot][data-muc][data-rong] { grid-template-columns: 214px minmax(0, 1fr); }
+  .ba[data-hai-cot]:not([data-muc]) .trai { display: none; }
+  .ba[data-hai-cot] .giay { padding-inline: clamp(18px, 2.6cqw, 40px); }
+  .nutMuc { display: inline-flex; }
+}
+.giay[data-trai] .haiThe, .banIn .haiThe { display: none; }
+
 /* cột gia sư: trên lớp phủ tối, theo bộ màu sáng/tối của khung khoá */
 .phai { position: sticky; top: calc(var(--app-nav-h, 64px) + 16px); z-index: 41; padding-top: 18px; }
 .phieu { height: calc(100vh - var(--app-nav-h, 64px) - 50px); }
@@ -146,6 +176,8 @@
 /* ── Dưới 1280px: gia sư là ngăn kéo của CoursePage, mở bằng nút "Hỏi" ở thanh dưới ── */
 @media (max-width: 1279px) {
   .ba, .ba[data-rong] { grid-template-columns: 200px minmax(0, 1fr); }
+  .ba[data-hai-cot]:not([data-muc]) { grid-template-columns: minmax(0, 1fr) !important; }
+  .ba[data-hai-cot][data-muc] { grid-template-columns: 200px minmax(0, 1fr) !important; }
   .phai { display: none; }
   .dau .toc, .chiRong { display: none; }
   .duoi {

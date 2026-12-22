@@ -14,7 +14,7 @@ import { play, stopAudio, skipClip, AI_TIMEOUT, ngonNguKhoa, type Clip } from '.
 import { dungLoiDan } from './nghe';
 import { DemDocCau } from './DemDocCau';
 import dynamic from 'next/dynamic';
-import { Inline, Kj } from './Blocks';
+import { ChuBoSung, Inline, Kj } from './Blocks';
 import { useCourse, useTutor, VoMoiCtx } from './tutorContext';
 import { useBanNho } from './nhoBaiLam';
 import HandEssay from './HandEssay';
@@ -253,7 +253,7 @@ function Dialogue({ b }: { b: Extract<Block, { t: 'dialogue' }> }) {
   return (
     <div className={s.dialogue}>
       <div className={s.dialogueHead}>
-        <span>💬 {b.title ?? 'Hội thoại mẫu'}</span>
+        <span>💬 <ChuBoSung text={b.title ?? 'Hội thoại mẫu'} tho /></span>
         <button type="button" className={s.btnGhost} onClick={playAll}>
           {all ? <><Square size={14} /> Dừng</> : <><Play size={14} /> Nghe cả đoạn</>}
         </button>

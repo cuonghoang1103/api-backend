@@ -204,8 +204,13 @@ export function skipClip() {
   cancelCur?.();
 }
 
+/** Lượt phát đang chạy (kể cả khoảng lặng giữa hai câu, giờ đọc câu hỏi của bài nghe). 0 = không có. */
+let luotMo = 0;
+export const dangCoLuotPhat = () => luotMo !== 0 || dangPhatTieng();
+
 export function stopAudio() {
   dangTamDung = false;
+  luotMo = 0;
   run += 1;
   audio?.pause();
   cancelCur?.();
@@ -269,6 +274,7 @@ export async function play(clips: Clip | Clip[], onEnd?: () => void, opt?: { onC
   stopAudio();
   moKhoa();
   const my = run;
+  luotMo = my;
   curOnEnd = onEnd ?? null;
   // Bỏ markup trước khi đọc: {漢字|かな} → 漢字, **đậm** → đậm. Cụm có CHỮ SỐ ({1日|ついたち},
   // {20日|はつか}, {7時|しちじ}) thì đọc theo furigana — máy đọc "1日" dễ ra いちにち (05/10/2026).
@@ -322,6 +328,7 @@ export async function play(clips: Clip | Clip[], onEnd?: () => void, opt?: { onC
       }
     }
   } finally {
+    if (luotMo === my) luotMo = 0;
     // Chỉ lượt CÒN HIỆU LỰC tự báo xong; lượt bị chen ngang đã được stopAudio() báo rồi.
     if (my === run && curOnEnd === (onEnd ?? null)) {
       curOnEnd = null;

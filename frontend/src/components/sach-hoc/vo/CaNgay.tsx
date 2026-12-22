@@ -16,7 +16,7 @@ const bo = (t: string) => t.replace(/\{([^|{}]*)\|[^{}]*\}/g, '$1');
 
 export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, onMoBai, onTuKiem, onMoBaiTap, onSach, cacBai, luyen }: VoBaiProps & { ao: Ao; cacBai: Lesson[]; luyen: ReactNode }) {
   const sum = course.summary(day);
-  const { ten, lang } = ao.tenNgay(course, day);
+  const { ten, lang, nghia } = ao.tenNgay(course, day);
   const ngay = plan && sanSang ? schedule(plan, course.days.length)[day.n - 1] : null;
   const tiep = cacBai.find((l) => !done.includes(l.id)) ?? null;
   const daHoc = cacBai.filter((l) => done.includes(l.id)).length;
@@ -47,6 +47,7 @@ export function CaNgay({ ao, course, day, noiDung, done, scores, plan, sanSang, 
         <div>
           <p className={s.nhom}>{course.title} · {course.dayName(day.n)}</p>
           <h1 lang={lang}>{ten}</h1>
+          {nghia && <p className={s.nghiaTen}>{nghia}</p>}
           <p className={s.dich}>
             {[sum.grammar.length && `${sum.grammar.length} điểm ngữ pháp`, sum.vocab.length && `${sum.vocab.length} từ và cụm từ`, kyNang && `${kyNang} bài kỹ năng`, sum.quizzes.length && `${sum.quizzes.length} bài tập`].filter(Boolean).join(', ')}. Khoảng {sum.minutes} phút.
             {ngay && <> Lịch học: <b>{fmtDate(ngay)}</b>.</>}

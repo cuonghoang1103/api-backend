@@ -7,6 +7,20 @@
 
 
 
+### 23/12/2026 — Web (mọi trang) — trình phát YouTube đo màn hình 60 lần mỗi giây dù không nghe gì (KHUNGYT2312)
+- **Triệu chứng:** người soát mã thấy vòng `requestAnimationFrame` không bao giờ dừng ở mọi trang, kể cả khi chưa mở bài nào.
+- **Nguyên nhân:** `KhungYouTube.tsx` gắn ở layout gốc, vòng lặp chỉ thoát sớm từng nhịp chứ không tự dừng.
+- **Cách sửa:** không phải bài YouTube thì giấu khung một lần rồi thôi; đang phát hoặc khung đang hiện mới đo theo khung hình; đang dừng mà khuất thì ngó mỗi 500 ms. Khung lúc mới tạo đã ở dạng giấu, vì vòng lặp không còn chạy để giấu hộ.
+- **Ảnh hưởng:** tốn pin và CPU trên điện thoại; chưa lên web.
+- **Bài học:** thành phần gắn ở layout gốc chạy cho cả người không dùng nó. Vòng theo khung hình phải có điều kiện dừng, không phải điều kiện bỏ qua.
+
+### 23/12/2026 — Web (chứng nhận) — cả lớp chung một Wi-Fi mở một tờ đúng có thể bị báo "tra sai mã quá nhiều" (CNDOMA2312)
+- **Triệu chứng:** người soát chỉ ra; test mở 80 lượt cùng lúc một tờ đúng xác nhận phải ra 200 hết.
+- **Nguyên nhân:** `skipSuccessfulRequests` của express-rate-limit cộng TRƯỚC rồi trừ sau khi trả lời, nên hơn 30 lượt đang chạy cùng lúc là chạm trần; lỗi 5xx cũng bị tính là dò. Hàng chờ dựng ảnh/PDF thì không có trần, `/enrollment/abc` đưa NaN vào Prisma thành 500.
+- **Cách sửa:** `chungNhan/chongDo.ts` chỉ cộng khi tra ra 404, hỏi lại sau khi tra để không lách bằng cách dội cùng lúc. Hàng chờ quá 20 thì 503 kèm `Retry-After: 10`. id rác thì 400.
+- **Ảnh hưởng:** chưa lên web.
+- **Bài học:** "bỏ qua lượt thành công" của thư viện là trừ lại sau, không phải không đếm.
+
 ### 22/12/2026 — CT Work Docs — bấm "Fill from project" làm mất chữ người khác vừa gõ (DOCSFILL2212)
 - **Triệu chứng:** test `work.ctwk3b` "Fill from project khi có người ĐANG GÕ" lúc đạt lúc hỏng, hỏng cả trên main `b6637daef`. Không phải test chập chờn: chữ `LIVE-NOTE` biến mất khỏi tài liệu của người đang gõ.
 - **Nguyên nhân:** `autofillPage` đọc trang, tính nội dung mới rồi gọi `updatePage`; `updatePage` lấy bản trong CSDL lúc ghi làm gốc để gộp ba chiều. Nếu chữ đang gõ được lưu xuống đúng khoảng giữa hai lần đọc thì gốc có chữ, bản mới không có, phép gộp hiểu là "bị xoá".

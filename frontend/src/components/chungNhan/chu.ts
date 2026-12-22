@@ -12,6 +12,10 @@ export interface To {
 export function phan(s: string | null | undefined, nn: NN): string {
   const [en = '', vi = ''] = (s ?? '').split('|||').map((x) => x.trim()); return nn === 'vi' ? vi || en : en || vi;
 }
+/** Mã trên đường dẫn để hiện lại cho người xem. Đường dẫn rác ("%E0%A4%A") làm decodeURIComponent ném lỗi ⇒ hiện nguyên văn. */
+export function giaiMa(s: string): string {
+  try { return decodeURIComponent(s).slice(0, 64); } catch { return s.slice(0, 64); }
+}
 
 const THANG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 /** Ngày theo giờ Việt Nam. Không dùng toLocaleDateString: máy chủ và trình duyệt có thể ra khác nhau, gây lệch khi hydrate. */

@@ -9,10 +9,13 @@ import { H, W, hoaVan, raSvg } from './hoaVan.js';
 import { netChu, rong, tepAnh } from './phong.js';
 
 const nho = new Map<string, Buffer>(); const dangDung = new Map<string, Promise<Buffer>>(); const TRAN = 60;
-let chay = 0; const cho: (() => void)[] = [];
+let chay = 0; const cho: (() => void)[] = []; const TRAN_CHO = 20;
+/** Hàng chờ đã đầy: nơi gọi trả 503 kèm Retry-After thay vì giữ thêm kết nối. */
+export class DongQua extends Error { constructor() { super('Hàng chờ dựng tờ chứng nhận đã đầy'); this.name = 'DongQua'; } }
 export async function nhoLai(khoa: string, dung: () => Promise<Buffer>): Promise<Buffer> {
   const co = nho.get(khoa); if (co) { nho.delete(khoa); nho.set(khoa, co); return co; }
   const dang = dangDung.get(khoa); if (dang) return dang;
+  if (chay >= 2 && cho.length >= TRAN_CHO) throw new DongQua();
   const p = (async () => {
     if (chay >= 2) await new Promise<void>((r) => cho.push(r)); else chay++;
     try { const b = await dung(); nho.set(khoa, b); if (nho.size > TRAN) nho.delete(nho.keys().next().value!); return b; }

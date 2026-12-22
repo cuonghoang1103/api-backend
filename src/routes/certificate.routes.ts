@@ -1,12 +1,12 @@
 import { Router, type Request, type Response } from 'express';
-import rateLimit from 'express-rate-limit';
 import { prisma } from '../config/database.js';
 import { authenticate } from '../middleware/auth.js';
 import { AppError } from '../middleware/errorHandler.js';
 import { ipKhach } from '../middleware/gioiHanChung.js';
+import { taoChongDo } from '../services/chungNhan/chongDo.js';
 import { cuaNguoi, docTo } from '../services/chungNhan/dichVu.js';
 import { laNN, type NN, type ToGiay } from '../services/chungNhan/chu.js';
-import { veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
+import { DongQua, veChiaSe, veHoaVan, veTo } from '../services/chungNhan/anh.js';
 import { vePdf } from '../services/chungNhan/pdf.js';
 import { saveUserCode } from './savedCodes.routes.js';
 import type { ApiResponse } from '../types/index.js';
@@ -29,18 +29,33 @@ router.get('/my', authenticate, async (req: any, res: Response<ApiResponse>, nex
 });
 
 // Chống dò mã: chỉ đếm lượt tra KHÔNG ra tờ nào. Người tra đúng mã, hay cả lớp cùng mở một tờ, không bị chặn.
-const chongDoMa = rateLimit({
-  windowMs: 10 * 60_000, max: 30, skipSuccessfulRequests: true, standardHeaders: true, legacyHeaders: false, keyGenerator: ipKhach,
-  handler: (_req, res) => { res.status(429).json({ success: false, code: 'CERT_LOOKUP_LIMITED', message: 'Bạn tra sai mã quá nhiều lần, thử lại sau ít phút. / Too many wrong numbers. Try again in a few minutes.' }); },
-});
+const doMa = taoChongDo();
 const KHONG_CO = () => new AppError('Không có chứng nhận nào mang mã này. / No certificate has this number.', 404, 'CERT_NOT_FOUND');
+function chanNeuDo(req: Request, res: Response): void {
+  const giay = doMa.conChan(ipKhach(req)); if (!giay) return;
+  res.setHeader('Retry-After', String(giay));
+  throw new AppError('Bạn tra sai mã quá nhiều lần, thử lại sau ít phút. / Too many wrong numbers. Try again in a few minutes.', 429, 'CERT_LOOKUP_LIMITED');
+}
+async function traTo(req: Request, res: Response) {
+  chanNeuDo(req, res);
+  const c = await docTo(req.params.number);
+  // Hỏi lại sau khi tra: dội hàng loạt cùng lúc thì các lượt tra đã qua cửa đầu vẫn bị chặn ở đây.
+  chanNeuDo(req, res);
+  if (!c) { doMa.ghiSai(ipKhach(req)); throw KHONG_CO(); }
+  return c;
+}
+/** id trong đường dẫn: số nguyên dương vừa cột INT, không thì 400 (NaN đưa vào Prisma là 500). */
+function idDuong(s: string | undefined): number {
+  const n = /^\d{1,10}$/.test(s ?? '') ? Number(s) : 0;
+  if (n < 1 || n > 2_147_483_647) throw new AppError('Mã số không hợp lệ. / Invalid id.', 400, 'INVALID_ID');
+  return n;
+}
 
 // ─── GET /api/v1/certificates/verify/:number ──────────
 // Công khai: chỉ tên người học, tên khoá, ngày cấp, loại.
-router.get('/verify/:number', chongDoMa, async (req, res: Response<ApiResponse>, next) => {
+router.get('/verify/:number', async (req, res: Response<ApiResponse>, next) => {
   try {
-    const c = await docTo(req.params.number); if (!c) throw KHONG_CO();
-    res.json({ success: true, data: raNgoai(c.to) });
+    res.json({ success: true, data: raNgoai((await traTo(req, res)).to) });
   } catch (error) { next(error); }
 });
 
@@ -49,17 +64,25 @@ router.get('/verify/:number', chongDoMa, async (req, res: Response<ApiResponse>,
 const TEP = {
   'hoa-van.webp': ['image/webp', veHoaVan], 'chia-se.png': ['image/png', veChiaSe], 'to.png': ['image/png', veTo], 'to.pdf': ['application/pdf', vePdf],
 } as const;
-router.get('/tep/:number/:tep', chongDoMa, async (req: Request, res: Response, next) => {
+router.get('/tep/:number/:tep', async (req: Request, res: Response, next) => {
   try {
     const muc = Object.hasOwn(TEP, req.params.tep!) ? TEP[req.params.tep as keyof typeof TEP] : null; if (!muc) throw KHONG_CO();
-    const c = await docTo(req.params.number); if (!c) throw KHONG_CO();
+    const c = await traTo(req, res);
     const nn: NN = laNN(req.query.nn) ? req.query.nn : 'vi';
     const b = await muc[1](c.to, nn);
     res.setHeader('Content-Type', muc[0]);
     res.setHeader('Cache-Control', 'public, max-age=600');
     if (req.query.tai === '1') res.setHeader('Content-Disposition', `attachment; filename="CuongThai-${c.to.ma}.${req.params.tep!.split('.')[1]}"`);
     res.send(b);
-  } catch (error) { next(error); }
+  } catch (error) {
+    // Trả thẳng, không qua errorHandler: đông người là chuyện thường, không phải lỗi 500 để báo Sentry, và khách cần đọc được lời nhắn.
+    if (error instanceof DongQua) {
+      res.setHeader('Retry-After', '10'); res.setHeader('Cache-Control', 'no-store');
+      res.status(503).json({ success: false, code: 'CERT_RENDER_BUSY', message: 'Máy chủ đang dựng nhiều tờ cùng lúc, thử lại sau 10 giây. / Many certificates are being prepared. Try again in 10 seconds.' });
+      return;
+    }
+    next(error);
+  }
 });
 
 // ─── GET /api/v1/certificates/course/:courseId ─────────
@@ -67,8 +90,7 @@ router.get('/tep/:number/:tep', chongDoMa, async (req: Request, res: Response, n
 // Used by the learn page to show the completion banner + redeem CTA.
 router.get('/course/:courseId', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
-    const courseId = parseInt(req.params.courseId, 10);
-    if (isNaN(courseId)) throw new AppError('Invalid course ID', 400);
+    const courseId = idDuong(req.params.courseId);
     const cert = await prisma.certificate.findUnique({
       where: { userId_courseId: { userId: req.userId, courseId } },
       include: { course: { select: { id: true, title: true, thumbnailUrl: true } } },
@@ -85,9 +107,7 @@ router.get('/course/:courseId', authenticate, async (req: any, res: Response<Api
 // returns the same code instead of minting a second one.
 router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
-    const id = parseInt(req.params.id, 10);
-    if (isNaN(id)) throw new AppError('Invalid certificate ID', 400);
-
+    const id = idDuong(req.params.id);
     const cert = await prisma.certificate.findUnique({ where: { id } });
     if (!cert) throw new AppError('Certificate not found', 404);
     if (cert.userId !== req.userId) throw new AppError('Không có quyền với chứng nhận này', 403);
@@ -142,7 +162,7 @@ router.post('/:id/redeem', authenticate, async (req: any, res: Response<ApiRespo
 router.get('/enrollment/:id', authenticate, async (req: any, res: Response<ApiResponse>, next) => {
   try {
     const cert = await prisma.certificate.findUnique({
-      where: { enrollmentId: parseInt(req.params.id, 10) },
+      where: { enrollmentId: idDuong(req.params.id) },
       include: {
         course: { select: { id: true, title: true, thumbnailUrl: true } },
       },

@@ -65,5 +65,7 @@ export function KhoaHocHoc({ params }: { params?: Record<string, string> }) {
 
 /** `/courses/:slug/giao-trinh/:bai` — một bài kiểu giáo trình; trang máy chủ của web chỉ lấy sẵn bản công khai. */
 export function KhoaHocGiaoTrinh({ params }: { params?: Record<string, string> }) {
-  return <TrangGiaoTrinhClient slug={params?.slug ?? ''} bai={params?.bai ?? ''} banDau={null} />;
+  // Web đọc cookie ở máy chủ; app đọc cùng cookie ấy ngay tại đây (cùng mặc định 'en' với LocaleContext).
+  const ngon = /(?:^|; )locale=vi(?:;|$)/.test(document.cookie) ? 'vi' : 'en';
+  return <TrangGiaoTrinhClient slug={params?.slug ?? ''} bai={params?.bai ?? ''} banDau={null} ngonBanDau={ngon} />;
 }

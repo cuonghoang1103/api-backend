@@ -68,7 +68,8 @@ function mountYouTubeContainer() {
     container.id = 'youtube-player-container';
     // Chỗ đứng do KhungYouTube.tsx dời (ô đĩa than của trang nhạc, hoặc thẻ nhỏ ở góc). Luôn nằm TRONG màn hình: iOS
     // Safari dừng media trong iframe bị đẩy ra ngoài, và YouTube đòi trình phát nhìn thấy được, tối thiểu 200 × 200.
-    container.style.cssText = 'position:fixed;width:256px;height:200px;bottom:92px;right:12px;overflow:hidden;z-index:58;';
+    // Lúc mới tạo thì giấu: API nạp xong muộn, người nghe có thể đã sang bài khác và KhungYouTube không còn chạy để giấu hộ.
+    container.style.cssText = 'position:fixed;left:0;bottom:0;width:2px;height:2px;opacity:0;pointer-events:none;overflow:hidden;z-index:1;';
     container.innerHTML = '<div id="youtube-player"></div>';
     document.body.appendChild(container);
   }

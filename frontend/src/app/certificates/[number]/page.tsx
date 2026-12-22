@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import { docTo, nnTrang } from '@/components/chungNhan/docTo';
-import { mienTru, ngay, phan, tenLoai, tieuDeChiaSe } from '@/components/chungNhan/chu';
+import { giaiMa, mienTru, ngay, phan, tenLoai, tieuDeChiaSe } from '@/components/chungNhan/chu';
 import ChiTietTo from '@/components/chungNhan/ChiTietTo';
 import KhongCoTo from '@/components/chungNhan/KhongCoTo';
 
@@ -28,5 +28,5 @@ export async function generateMetadata({ params, searchParams }: P): Promise<Met
 
 export default async function Page({ params, searchParams }: P) {
   const nn = nnTrang(searchParams.nn); const k = await docTo(params.number);
-  return k.tt === 'co' ? <ChiTietTo to={k.to} nnDau={nn} /> : <KhongCoTo loi={k.tt === 'loi'} ma={decodeURIComponent(params.number).slice(0, 64)} nnDau={nn} />;
+  return k.tt === 'co' ? <ChiTietTo to={k.to} nnDau={nn} /> : <KhongCoTo loi={k.tt === 'loi'} ma={giaiMa(params.number)} nnDau={nn} />;
 }

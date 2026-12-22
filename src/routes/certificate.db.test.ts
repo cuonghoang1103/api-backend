@@ -63,6 +63,14 @@ describe('chứng nhận (HTTP + CSDL)', { skip: !RUN ? 'không có CSDL' : fals
     assert.equal((await goi(B, `/certificates/enrollment/${ghiDanhA}`)).status, 404);
     assert.equal((await goi(A, `/certificates/enrollment/${ghiDanhA}`)).status, 200);
   });
+  it('id rác ⇒ 400, không phải 500', async () => {
+    for (const p of ['/certificates/enrollment/abc', '/certificates/enrollment/99999999999', '/certificates/course/NaN']) assert.equal((await goi(A, p)).status, 400, p);
+    assert.equal((await goi(A, '/certificates/0/redeem', { method: 'POST' })).status, 400);
+  });
+  it('cả lớp chung một IP cùng mở một tờ: không ai bị chặn', async () => {
+    const r = await Promise.all(Array.from({ length: 80 }, () => goi(null, `/certificates/verify/${maA}`)));
+    assert.deepEqual([...new Set(r.map((x) => x.status))], [200]);
+  });
   it('ảnh và PDF: đúng loại, đúng cỡ; tên tệp lạ hay mã lạ ⇒ 404', async () => {
     const { default: sharp } = await import('sharp');
     const cs = await goi(null, `/certificates/tep/${maA}/chia-se.png?nn=en`); assert.equal(cs.h.get('content-type'), 'image/png'); const m = await sharp(cs.buf).metadata(); assert.deepEqual([m.width, m.height], [1200, 630]);

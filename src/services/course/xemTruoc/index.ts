@@ -237,7 +237,7 @@ export async function docRoadmapTuBang(slug: string, ngon: NgonNgu = 'vi') {
   const bai: Record<string, unknown> = {};
   const khoaKhac = new Set<string>();
   // Dòng 'en' đè dòng 'vi' của cùng bài; bài không có bản tiếng Anh thì giữ bản tiếng Việt kèm nhãn ngôn ngữ.
-  for (const h of hang.sort((a) => (a.ngonNgu === ngon ? 1 : -1))) {
+  for (const h of hang.sort((a, b) => Number(a.ngonNgu === ngon) - Number(b.ngonNgu === ngon))) {
     if (!h.lesson.slug) continue;
     const m = h.moTa as unknown as MoTaCu | null;
     if (m?.chuong) chuong[h.lesson.slug] = m.chuong;

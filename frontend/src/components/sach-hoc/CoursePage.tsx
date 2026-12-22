@@ -495,10 +495,10 @@ export default function CoursePage({ course, lessonExtra, tongQuan, tracNghiem =
                 </button>
               ))}
             </div>
-            <NutTiengNen lang="vi" className={s.iconBtn} coGiong={dangPhatTieng} coIcon={17} />
             <button type="button" className={s.iconBtn} onClick={() => setCongCuMo(true)} aria-label="Công cụ" title="Công cụ & tra cứu: theo kỹ năng, kho từ, sổ tay, AI…">
               <Wrench size={16} /><span className={s.btnLabel}>Công cụ</span>
             </button>
+            <NutTiengNen lang="vi" className={s.iconBtn} coGiong={dangPhatTieng} coIcon={17} />
             <button type="button" className={`${s.iconBtn} ${s.tocBtn} ${rongTrang ? s.tocBtnHien : ''}`} onClick={() => setTocOpen(true)} aria-label="Mục lục" title="Mục lục" aria-expanded={tocOpen}>
               <List size={17} /><span className={s.btnLabel}>Mục lục</span>
             </button>

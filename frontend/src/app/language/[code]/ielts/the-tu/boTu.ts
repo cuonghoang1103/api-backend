@@ -7,7 +7,7 @@ import type { Block, Lesson } from '@/components/sach-hoc/types';
 import type { VocabTopic } from '@/app/tech-trends/ielts/data/types';
 
 export type Tu = { k: string; w: string; pos: string; ipa: string; vi: string; ex?: string; exVi?: string; col?: string; bo: string; chuDe?: string };
-export type BoTu = { id: string; ten: string; mo: string; tai: () => Promise<Tu[]> };
+export type BoTu = { id: string; ten: string; tenEn: string; mo: string; tai: () => Promise<Tu[]> };
 
 const HOP_LE = /^[\p{L}\p{N}][\p{L}\p{N}\s'’\-./(),]*$/u;
 export const chuanKhoa = (w: string) => w.trim().toLowerCase().replace(/\s+/g, ' ').replace(/[.!?;:]+$/, '');
@@ -46,7 +46,7 @@ function tuTuDong(ds: { ten: string; ds: string }[], bo: string): Tu[] {
 export const BO_TU: BoTu[] = [
   {
     // id 'khoa' giữ nguyên (bộ đang chọn nhớ theo id). Tên không ghi dải ngày: ngày mới soạn tự vào bộ (docs 5.1 #7).
-    id: 'khoa', ten: 'Từ của khoá — Tập 1', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 1 (mất gốc → 4.0)',
+    id: 'khoa', ten: 'Từ của khoá — Tập 1', tenEn: 'Course words: Book 1', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 1 (mất gốc → 4.0)',
     tai: async () => {
       const [{ DAYS }, { loadNgay }, { MANIFEST }] = await Promise.all([import('../data'), import('../ngay'), import('../ngay/manifest')]);
       const ngay = Object.keys(MANIFEST).map(Number).sort((a, b) => a - b);
@@ -56,7 +56,7 @@ export const BO_TU: BoTu[] = [
   },
   {
     // IELTS Tập 2 (12/11/2026): mọi ngày tải chậm qua tap-2/ngay — chưa soạn ngày nào thì bộ rỗng (0 từ).
-    id: 'tap2', ten: 'Từ của khoá — Tập 2', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 2 (4.0 → 5.0)',
+    id: 'tap2', ten: 'Từ của khoá — Tập 2', tenEn: 'Course words: Book 2', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 2 (4.0 → 5.0)',
     tai: async () => {
       const [{ loadNgay }, { MANIFEST }] = await Promise.all([import('../tap-2/ngay'), import('../tap-2/ngay/manifest')]);
       const ngay = Object.keys(MANIFEST).map(Number).sort((a, b) => a - b);
@@ -66,7 +66,7 @@ export const BO_TU: BoTu[] = [
   },
   {
     // IELTS Tập 3 (18/11/2026): mọi ngày tải chậm qua tap-3/ngay — chưa soạn ngày nào thì bộ rỗng (0 từ).
-    id: 'tap3', ten: 'Từ của khoá — Tập 3', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 3 (5.0 → 6.0)',
+    id: 'tap3', ten: 'Từ của khoá — Tập 3', tenEn: 'Course words: Book 3', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 3 (5.0 → 6.0)',
     tai: async () => {
       const [{ loadNgay }, { MANIFEST }] = await Promise.all([import('../tap-3/ngay'), import('../tap-3/ngay/manifest')]);
       const ngay = Object.keys(MANIFEST).map(Number).sort((a, b) => a - b);
@@ -76,7 +76,7 @@ export const BO_TU: BoTu[] = [
   },
   {
     // IELTS Tập 4 (18/11/2026): mọi ngày tải chậm qua tap-4/ngay — chưa soạn ngày nào thì bộ rỗng (0 từ).
-    id: 'tap4', ten: 'Từ của khoá — Tập 4', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 4 (6.0 → 7.0)',
+    id: 'tap4', ten: 'Từ của khoá — Tập 4', tenEn: 'Course words: Book 4', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 4 (6.0 → 7.0)',
     tai: async () => {
       const [{ loadNgay }, { MANIFEST }] = await Promise.all([import('../tap-4/ngay'), import('../tap-4/ngay/manifest')]);
       const ngay = Object.keys(MANIFEST).map(Number).sort((a, b) => a - b);
@@ -86,7 +86,7 @@ export const BO_TU: BoTu[] = [
   },
   {
     // IELTS Tập 5 (24/11/2026): mọi ngày tải chậm qua tap-5/ngay — chưa soạn ngày nào thì bộ rỗng (0 từ).
-    id: 'tap5', ten: 'Từ của khoá — Tập 5', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 5 (7.0 → 8.0)',
+    id: 'tap5', ten: 'Từ của khoá — Tập 5', tenEn: 'Course words: Book 5', mo: 'Từ vựng mọi Ngày đã soạn của IELTS Tập 5 (7.0 → 8.0)',
     tai: async () => {
       const [{ loadNgay }, { MANIFEST }] = await Promise.all([import('../tap-5/ngay'), import('../tap-5/ngay/manifest')]);
       const ngay = Object.keys(MANIFEST).map(Number).sort((a, b) => a - b);
@@ -95,28 +95,28 @@ export const BO_TU: BoTu[] = [
     },
   },
   {
-    id: 'nen1', ten: 'Nền tảng — chặng 1 (band 0 → 3)', mo: '300 từ đời sống cơ bản theo chủ đề',
+    id: 'nen1', ten: 'Nền tảng — chặng 1 (band 0 → 3)', tenEn: 'Foundation: stage 1 (band 0 → 3)', mo: '300 từ đời sống cơ bản theo chủ đề',
     tai: async () => {
       const [a, b] = await Promise.all([import('@/app/tech-trends/ielts/data/stage1/vocab-a'), import('@/app/tech-trends/ielts/data/stage1/vocab-b')]);
       return [...tuTuChang(a.VOCAB_A, 'nen1'), ...tuTuChang(b.VOCAB_B, 'nen1')];
     },
   },
   {
-    id: 'nen2', ten: 'Nền tảng — chặng 2 (band 3 → 5)', mo: '300 từ cho Speaking/Writing chặng giữa',
+    id: 'nen2', ten: 'Nền tảng — chặng 2 (band 3 → 5)', tenEn: 'Foundation: stage 2 (band 3 → 5)', mo: '300 từ cho Speaking/Writing chặng giữa',
     tai: async () => {
       const [a, b] = await Promise.all([import('@/app/tech-trends/ielts/data/stage2/vocab-a'), import('@/app/tech-trends/ielts/data/stage2/vocab-b')]);
       return [...tuTuChang(a.VOCAB2_A, 'nen2'), ...tuTuChang(b.VOCAB2_B, 'nen2')];
     },
   },
   {
-    id: 'hoc-thuat', ten: 'Học thuật IELTS theo chủ đề (600 từ)', mo: '30 chủ đề hay ra · có collocation · từ khung cho Writing',
+    id: 'hoc-thuat', ten: 'Học thuật IELTS theo chủ đề (600 từ)', tenEn: 'Academic IELTS by topic (600 words)', mo: '30 chủ đề hay ra · có collocation · từ khung cho Writing',
     tai: async () => {
       const [a, b] = await Promise.all([import('./tuHocThuat1'), import('./tuHocThuat2')]);
       return [...tuTuDong(a.TU_HOC_THUAT_1, 'hoc-thuat'), ...tuTuDong(b.TU_HOC_THUAT_2, 'hoc-thuat')];
     },
   },
   {
-    id: 'nen3', ten: 'Chặng 3 (band 5 → 6.5)', mo: '80 từ học thuật nâng cao',
+    id: 'nen3', ten: 'Chặng 3 (band 5 → 6.5)', tenEn: 'Stage 3 (band 5 → 6.5)', mo: '80 từ học thuật nâng cao',
     tai: async () => { const m = await import('@/app/tech-trends/ielts/data/stage3/vocab'); return tuTuChang(m.VOCAB3, 'nen3'); },
   },
 ];

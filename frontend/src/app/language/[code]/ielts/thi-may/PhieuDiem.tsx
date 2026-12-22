@@ -24,8 +24,12 @@ import { demTuViet } from './PhongViet';
 import { ChuDam } from './Nhom';
 import { nhanTraLoi } from './soLoiTuDe';
 import { thiChamViet, thiCapNhatLuot, loiGhi, loiMang, type KetQuaViet, type GhiLoi } from '../chung/api';
-import type { KetQuaNoi, XepLopKq } from './hopDong';
+import type { KetQuaNoi, XepLopKq, XepLopVao } from './hopDong';
+import { xepLop } from './xepLop';
 import s from '../chung/cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
+import { nhanDe } from './nhanDe';
 
 /** id bài → tên bài (mục lục Tập 1, Tập 2 `t2dN-…` hoặc Tập 3 `t3dN-…`); không thấy thì trả lại id. */
 const tenBai = (id: string): string => {
@@ -57,6 +61,7 @@ const TEN_TIEU_CHI: Record<string, string> = { TA: 'Task Achievement', TR: 'Task
 
 /* ═════════ Đầu phiếu ═════════ */
 function DauPhieu({ duongDan, ten, phu }: { duongDan: { ten: string; onClick?: () => void }[]; ten: string; phu?: string }) {
+  const tx = CHU[useTranslation().locale];
   return (
     <>
       <div className={s.dauTrang}>
@@ -68,7 +73,7 @@ function DauPhieu({ duongDan, ten, phu }: { duongDan: { ten: string; onClick?: (
             </span>
           ))}
         </h1>
-        <span className={s.nhanTrf}>Test Report Form · ước tính</span>
+        <span className={s.nhanTrf}>{tx.phieuUoc}</span>
       </div>
       <div className={s.tenDe}>{ten}{phu ? <span className={s.mo} style={{ fontWeight: 400 }}> · {phu}</span> : null}</div>
     </>
@@ -89,6 +94,7 @@ function OBand({ nhan, band, phu, to }: { nhan: string; band: number | string | 
 export function PhieuDiemDocNghe({ de, luot, veTrungTam, lamLai, cacLuot, moXemLai }: {
   de: DeDoc | DeNghe; luot: KetLuot; veTrungTam: () => void; lamLai: () => void; cacLuot: () => void; moXemLai: (n?: number) => void;
 }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const kq = luot.kq ?? [];
   const dung = kq.filter((k) => k.dung).length;
   const du40 = luot.cheDo === 'full' && kq.length === 40;
@@ -120,20 +126,20 @@ export function PhieuDiemDocNghe({ de, luot, veTrungTam, lamLai, cacLuot, moXemL
 
   return (
     <div className={s.khung}>
-      <DauPhieu duongDan={[{ ten: 'Luyện thi', onClick: veTrungTam }, { ten: TEN_KY_NANG[de.kyNang] }, { ten: 'Result' }]} ten={de.ten} phu={luot.cheDo === 'full' ? 'Full test' : `Practice (${tenPhan} ${luot.phanChon.join(', ')})`} />
+      <DauPhieu duongDan={[{ ten: tx.luyenThi, onClick: veTrungTam }, { ten: TEN_KY_NANG[de.kyNang] }, { ten: 'Result' }]} ten={nhanDe(lg, de.ten)} phu={luot.cheDo === 'full' ? 'Full test' : `Practice (${tenPhan} ${luot.phanChon.join(', ')})`} />
       <div className={s.hangBand}>
-        <OBand nhan={`${TEN_KY_NANG[de.kyNang]} band`} band={band} to phu={du40 ? 'bảng quy đổi 40 câu (±0.5)' : 'chỉ quy đổi khi thi đủ 40 câu'} />
-        <OBand nhan="Raw score" band={`${dung}/${kq.length}`} phu={`${Math.round((dung / Math.max(1, kq.length)) * 100)}% đúng`} />
+        <OBand nhan={`${TEN_KY_NANG[de.kyNang]} band`} band={band} to phu={du40 ? tx.bangDoi : tx.chiDoi40} />
+        <OBand nhan="Raw score" band={`${dung}/${kq.length}`} phu={tx.pctDung(Math.round((dung / Math.max(1, kq.length)) * 100))} />
         <OBand nhan="Time" band={dinhDangGio(luot.giay)} />
-        <OBand nhan="Sổ lỗi" band={kq.length - dung} phu={luot.soLoi === 'khach' ? 'đăng nhập để tự ghi câu sai' : luot.soLoi === 'loi' ? 'chưa ghi được — thử lại sau' : luot.soLoi ? `${luot.soLoi.moi} mới · ${luot.soLoi.congDon} sai lại` : 'đang ghi…'} />
+        <OBand nhan={tx.soLoi} band={kq.length - dung} phu={luot.soLoi === 'khach' ? tx.slKhach : luot.soLoi === 'loi' ? tx.slLoi : luot.soLoi ? tx.slDem(luot.soLoi.moi, luot.soLoi.congDon) : tx.slDang} />
       </div>
-      <p className={s.ghiChuNho} style={{ margin: '0 0 18px' }}>⚠️ Band là ƯỚC TÍNH từ đề tự soạn theo bảng quy đổi phổ biến — không phải điểm thi thật; dùng để theo dõi tiến bộ giữa các lượt.</p>
+      <p className={s.ghiChuNho} style={{ margin: '0 0 18px' }}>{tx.bandUocLuong}{lg === 'en' && ` ${tx.giaiThichVi}`}</p>
 
       <div className={s.haiCot}>
         <section>
-          <h2 className={s.h2Phieu}>Theo dạng câu hỏi</h2>
+          <h2 className={s.h2Phieu}>{tx.theoDang}</h2>
           <table className={s.bangKq}>
-            <thead><tr><th>Dạng</th><th>Đúng</th><th style={{ width: 150 }} /></tr></thead>
+            <thead><tr><th>{tx.dang}</th><th>{tx.dung}</th><th style={{ width: 150 }} /></tr></thead>
             <tbody>
               {theoDang.map((x) => (
                 <tr key={x.dang}><td>{TEN_DANG[x.dang]}</td><td>{x.d}/{x.t}</td><td><div className={s.thanhTien} style={{ margin: 0 }}><i style={{ width: `${(x.d / x.t) * 100}%`, background: x.d / x.t < 0.6 ? 'var(--c-red)' : x.d / x.t < 0.8 ? 'var(--c-flag)' : undefined }} /></div></td></tr>
@@ -142,36 +148,34 @@ export function PhieuDiemDocNghe({ de, luot, veTrungTam, lamLai, cacLuot, moXemL
           </table>
         </section>
         <section>
-          <h2 className={s.h2Phieu}>Ôn lại bài nào trong khoá</h2>
-          {baiOn.length === 0 && <p className={s.mo}>{yeu.length ? 'Dạng yếu của lượt này chưa có bài riêng trong khoá — luyện bằng Sổ lỗi + đề tiếp theo.' : 'Không có dạng nào dưới 70% — làm đề kế tiếp để giữ nhịp.'}</p>}
+          <h2 className={s.h2Phieu}>{tx.onBaiNao}</h2>
+          {baiOn.length === 0 && <p className={s.mo}>{yeu.length ? tx.yeuKhongBai : tx.khongYeu}</p>}
           <ul className={s.dsOn}>
             {baiOn.map(([id, dangs]) => (
               <li key={id}>
-                <Link href={linkBai(id)} className={s.nutPhu}>📖 {tapCuaBai(id) > 1 ? `Tập ${tapCuaBai(id)} · ` : ''}Ngày {ngayCuaBai(id)} · {tenBai(id)}</Link>
-                <span className={s.mo}>vì {[...new Set(dangs)].join(', ')}</span>
+                <Link href={linkBai(id)} className={s.nutPhu}>📖 {tapCuaBai(id) > 1 ? tx.tapCham(tapCuaBai(id)) : ''}{tx.ngayBai(ngayCuaBai(id) ?? '', tenBai(id))}</Link>
+                <span className={s.mo}>{tx.vi([...new Set(dangs)].join(', '))}</span>
               </li>
             ))}
           </ul>
           <div className={s.hangNut} style={{ justifyContent: 'flex-start', marginTop: 10 }}>
-            <button type="button" className={s.batDau} onClick={() => moXemLai()}>Xem lại trong phòng thi</button>
-            <Link href="/language/en/ielts/so-loi" className={s.nutPhu}>Mở Sổ lỗi</Link>
-            <button type="button" className={s.nutPhu} onClick={lamLai}>Làm lại</button>
-            <button type="button" className={s.nutPhu} onClick={cacLuot}>Các lượt đã làm</button>
+            <button type="button" className={s.batDau} onClick={() => moXemLai()}>{tx.xemLaiPhong}</button>
+            <Link href="/language/en/ielts/so-loi" className={s.nutPhu}>{tx.moSoLoi}</Link>
+            <button type="button" className={s.nutPhu} onClick={lamLai}>{tx.lamLai}</button>
+            <button type="button" className={s.nutPhu} onClick={cacLuot}>{tx.cacLuot}</button>
           </div>
         </section>
       </div>
 
-      <h2 className={s.h2Phieu} style={{ marginTop: 22 }}>
-        Từng câu
-        <span className={s.locKy} style={{ display: 'inline-flex', marginLeft: 12, marginBottom: 0 }}>
-          <button type="button" className={`${s.tab} ${loc === 'sai' ? s.tabOn : ''}`} onClick={() => setLoc('sai')}>Câu sai ({kq.length - dung})</button>
-          <button type="button" className={`${s.tab} ${loc === 'tat' ? s.tabOn : ''}`} onClick={() => setLoc('tat')}>Tất cả ({kq.length})</button>
+      <h2 className={s.h2Phieu} style={{ marginTop: 22 }}>{tx.tungCau}<span className={s.locKy} style={{ display: 'inline-flex', marginLeft: 12, marginBottom: 0 }}>
+          <button type="button" className={`${s.tab} ${loc === 'sai' ? s.tabOn : ''}`} onClick={() => setLoc('sai')}>{tx.cauSai(kq.length - dung)}</button>
+          <button type="button" className={`${s.tab} ${loc === 'tat' ? s.tabOn : ''}`} onClick={() => setLoc('tat')}>{tx.tatCa(kq.length)}</button>
         </span>
       </h2>
-      {dsCau.length === 0 && <p className={s.mo}>Không có câu sai nào. 🎉</p>}
+      {dsCau.length === 0 && <p className={s.mo}>{tx.khongSai}</p>}
       <div className={s.cuonNgang}>
         <table className={s.bangKq}>
-          <thead><tr><th>#</th><th>Dạng</th><th>Bạn trả lời</th><th>Đáp án</th><th>Giải thích</th><th /></tr></thead>
+          <thead><tr><th>#</th><th>{tx.dang}</th><th>{tx.banTraLoi}</th><th>{tx.dapAn}</th><th>{tx.giaiThich}</th><th /></tr></thead>
           <tbody>
             {dsCau.map((k) => {
               const g = nhomTheoSo.get(k.n);
@@ -180,23 +184,24 @@ export function PhieuDiemDocNghe({ de, luot, veTrungTam, lamLai, cacLuot, moXemL
                 <tr key={k.n} className={k.dung ? s.hangDung : s.hangSai}>
                   <td><b>{k.n}</b><div className={s.ghiChuNho}>{tenPhan} {phanCuaCau.get(k.n)}</div></td>
                   <td className={s.ghiChuNho}>{TEN_DANG[k.dang]}</td>
-                  <td>{k.dung ? '✓ ' : '✗ '}{g ? nhanTraLoi(g, k.n, k.traLoi) : k.traLoi || '(bỏ trống)'}</td>
+                  <td>{k.dung ? '✓ ' : '✗ '}{g && k.traLoi ? nhanTraLoi(g, k.n, k.traLoi) : k.traLoi || tx.ngoacBoTrong}</td>
                   <td><b>{g && da ? (k.dang === 'mcq2' ? da.a.map((x) => nhanTraLoi(g, k.n, x)).join(' + ') : da.a.map((x) => nhanTraLoi(g, k.n, x)).join(' / ')) : k.dapAn}</b></td>
                   <td style={{ minWidth: 220, maxWidth: 460 }}>{da?.vi ? <ChuDam t={da.vi} /> : ''}</td>
-                  <td>{da?.ev && <button type="button" className={s.nutPhu} onClick={() => moXemLai(k.n)} title="Mở phòng thi, nhảy tới câu này và tô sáng đoạn bằng chứng">📍 Locate</button>}</td>
+                  <td>{da?.ev && <button type="button" className={s.nutPhu} onClick={() => moXemLai(k.n)} title={tx.locateMo}>📍 Locate</button>}</td>
                 </tr>
               );
             })}
           </tbody>
         </table>
       </div>
-      <p className={s.mo} style={{ marginTop: 14 }}>Mẹo: đừng làm lại đề ngay — sẽ nhớ đáp án. Sổ lỗi cho ôn lại từng câu sai sau ≥ 2 ngày, rồi 7 ngày.</p>
+      <p className={s.mo} style={{ marginTop: 14 }}>{tx.meoDungLamLai}</p>
     </div>
   );
 }
 
 /* ═════════ Writing ═════════ */
 export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }: { de: DeViet; luot: KetLuot; setLuot: (f: (l: KetLuot) => KetLuot) => void; veTrungTam: () => void; lamLai: () => void; buocBo?: boolean }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [dangCham, setDangCham] = useState<number | null>(null);
   const [choGiay, setChoGiay] = useState(0);
   const [loi, setLoi] = useState('');
@@ -211,10 +216,10 @@ export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }:
     try {
       const r = await thiChamViet({ bai: luot.bai?.[so] ?? '', de: t.de, task: so as 1 | 2, moTaHinh: t.moTaSo }, setChoGiay);
       if (!r.ketQua) {
-        setLoi(r.lyDo === 'ai_unavailable' ? 'AI chấm bài đang tạm tắt.'
-          : r.lyDo === 'khong_thay' ? 'Máy chủ vừa khởi động lại giữa lúc chấm — bấm chấm lại nhé.'
-            : r.lyDo === 'qua_lau' ? 'AI chấm quá lâu — thử lại sau ít phút.'
-              : r.lyDo === 'loi_ai' ? `Cổng AI báo lỗi: ${r.thongBao ?? ''}` : 'AI trả kết quả không đọc được — thử lại nhé.');
+        setLoi(r.lyDo === 'ai_unavailable' ? tx.aiTat
+          : r.lyDo === 'khong_thay' ? tx.khoiDong
+            : r.lyDo === 'qua_lau' ? tx.quaLau
+              : r.lyDo === 'loi_ai' ? tx.congLoi(r.thongBao ?? '') : tx.khongDocDuoc);
         return;
       }
       const moi = { ...ai, [so]: r.ketQua };
@@ -226,7 +231,7 @@ export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }:
       }
     } catch (e) {
       const m = loiMang(e);
-      setLoi(m.status === 401 ? 'Đăng nhập để AI chấm bài.' : m.status === 429 ? (m.message ?? 'Hết hạn mức AI hôm nay.') : m.message ?? 'Không kết nối được máy chấm.');
+      setLoi(m.status === 401 ? tx.dangNhapCham : m.status === 429 ? (m.message ?? tx.hetHanMuc) : m.message ?? tx.matKetNoi);
     } finally { setDangCham(null); }
   };
 
@@ -240,19 +245,19 @@ export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }:
         duLieu: { loai: 'viet', goc: l.goc },
       }));
       const r = await loiGhi(muc);
-      setDaGhi((d) => ({ ...d, [so]: `Đã thêm ${r.moi} lỗi mới${r.congDon ? `, ${r.congDon} lỗi lặp lại` : ''} vào Sổ lỗi.` }));
-    } catch (e) { setDaGhi((d) => ({ ...d, [so]: loiMang(e).message ?? 'Chưa ghi được.' })); }
+      setDaGhi((d) => ({ ...d, [so]: tx.daThemLoi(r.moi, r.congDon ? tx.lapLai(r.congDon) : '') }));
+    } catch (e) { setDaGhi((d) => ({ ...d, [so]: loiMang(e).message ?? tx.chuaGhi })); }
   };
 
   return (
     <div className={s.khung}>
-      <DauPhieu duongDan={[{ ten: 'Luyện thi', onClick: veTrungTam }, { ten: 'Writing' }, { ten: 'Result' }]} ten={de.ten} />
+      <DauPhieu duongDan={[{ ten: tx.luyenThi, onClick: veTrungTam }, { ten: 'Writing' }, { ten: 'Result' }]} ten={nhanDe(lg, de.ten)} />
       <div className={s.hangBand}>
-        <OBand nhan="Writing band" band={tong} to phu="Task 2 tính gấp đôi Task 1 · AI ước tính (±0.5–1)" />
-        {tasks.map((t) => <OBand key={t.so} nhan={`Task ${t.so}`} band={ai[t.so]?.band ?? null} phu={`${demTuViet(luot.bai?.[t.so] ?? '')} từ${demTuViet(luot.bai?.[t.so] ?? '') < t.minTu ? ` · thiếu (min ${t.minTu})` : ''}`} />)}
+        <OBand nhan="Writing band" band={tong} to phu={tx.gapDoi} />
+        {tasks.map((t) => <OBand key={t.so} nhan={`Task ${t.so}`} band={ai[t.so]?.band ?? null} phu={tx.tuThieu(demTuViet(luot.bai?.[t.so] ?? ''), demTuViet(luot.bai?.[t.so] ?? '') < t.minTu ? tx.thieuMin(t.minTu) : '')} />)}
         <OBand nhan="Time" band={dinhDangGio(luot.giay)} />
       </div>
-      <p className={s.ghiChuNho}>⚠️ Band do AI ước lượng theo band descriptors công khai — không phải điểm thi thật.</p>
+      <p className={s.ghiChuNho}>{tx.bandAi}</p>
       {loi && <p className={s.loi}>{loi}</p>}
       {tasks.map((t) => {
         const k = ai[t.so];
@@ -263,14 +268,14 @@ export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }:
               <h2 style={{ fontSize: 18, margin: 0 }}>Task {t.so}</h2>
               <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap' }}>
                 <button type="button" className={s.batDau} disabled={dangCham != null || demTuViet(bai) < 40} onClick={() => cham(t.so)}>
-                  {dangCham === t.so ? `AI đang chấm… ${choGiay}s (thường 1–2 phút)` : k ? 'Chấm lại' : `Nhờ AI chấm Task ${t.so} (4 tiêu chí)`}
+                  {dangCham === t.so ? tx.dangCham(choGiay) : k ? tx.chamLai : tx.nhoCham(t.so)}
                 </button>
-                {demTuViet(bai) < 40 && <span className={s.mo}>Bài dưới 40 từ, chưa chấm được.</span>}
+                {demTuViet(bai) < 40 && <span className={s.mo}>{tx.duoi40}</span>}
               </div>
             </div>
             <details open={!k}>
-              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Bài của bạn ({demTuViet(bai)} từ)</summary>
-              <div className={s.vanBan} style={{ marginTop: 8 }}>{bai || <span className={s.mo}>(bỏ trống)</span>}</div>
+              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{tx.baiCuaBan(demTuViet(bai))}</summary>
+              <div className={s.vanBan} style={{ marginTop: 8 }}>{bai || <span className={s.mo}>{tx.ngoacBoTrong}</span>}</div>
             </details>
             {k && (
               <>
@@ -284,32 +289,32 @@ export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }:
                     </div>
                   ))}
                 </div>
-                {k.nhanXet && <p className={s.uuTien}><b>Ưu tiên sửa:</b> {k.nhanXet}</p>}
+                {k.nhanXet && <p className={s.uuTien}><b>{tx.uuTien}</b> {k.nhanXet}</p>}
                 {k.loi.length > 0 && (
                   <>
-                    <h3 style={{ fontSize: 15, margin: '14px 0 6px' }}>Sửa lỗi cụ thể ({k.loi.length})</h3>
+                    <h3 style={{ fontSize: 15, margin: '14px 0 6px' }}>{tx.suaLoi(k.loi.length)}</h3>
                     <ol className={s.loiViet}>
                       {k.loi.map((l, i) => <li key={i}><span className={s.gach}>{l.goc}</span> → <span className={s.sua}>{l.sua}</span><br /><span className={s.mo}>{l.vi}</span></li>)}
                     </ol>
-                    <button type="button" className={s.nutPhu} onClick={() => ghiLoiViet(t.so)}>➕ Thêm các lỗi này vào Sổ lỗi</button>
+                    <button type="button" className={s.nutPhu} onClick={() => ghiLoiViet(t.so)}>{tx.themVaoSo}</button>
                     {daGhi[t.so] && <span className={s.mo} style={{ marginLeft: 8 }}>{daGhi[t.so]}</span>}
                   </>
                 )}
                 {k.banVietLai && (
                   <details style={{ marginTop: 12 }}>
-                    <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Bản viết lại band +1 (giữ ý của bạn)</summary>
+                    <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{tx.banVietLai}</summary>
                     <div className={s.vanBan} style={{ marginTop: 8 }}>{k.banVietLai}</div>
                   </details>
                 )}
               </>
             )}
             <details style={{ marginTop: 12 }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Bài mẫu {t.mau.band} + phân tích</summary>
+              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{tx.baiMau(lg === 'en' ? t.mau.band.replace(/ \(.*\)$/, '') : t.mau.band)}</summary>
               <div className={s.vanBan} style={{ marginTop: 8 }}>{t.mau.s}</div>
               <ul style={{ fontSize: 14.5, lineHeight: 1.6 }}>{t.mau.phanTich.map((x, i) => <li key={i}><ChuDam t={x} /></li>)}</ul>
             </details>
             <details style={{ marginTop: 8 }}>
-              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>Gợi ý cách làm Task {t.so}</summary>
+              <summary style={{ cursor: 'pointer', fontWeight: 600 }}>{tx.goiYLam(t.so)}</summary>
               <ul style={{ fontSize: 14.5, lineHeight: 1.6 }}>{t.goiY.map((x, i) => <li key={i}>{x}</li>)}</ul>
             </details>
           </section>
@@ -317,9 +322,9 @@ export function PhieuDiemViet({ de, luot, setLuot, veTrungTam, lamLai, buocBo }:
       })}
       {!buocBo && (
         <div className={s.hangNut} style={{ justifyContent: 'flex-start' }}>
-          <button type="button" className={s.nutPhu} onClick={lamLai}>Viết lại đề này</button>
-          <Link href="/language/en/ielts/so-loi" className={s.nutPhu}>Mở Sổ lỗi</Link>
-          <button type="button" className={s.nutPhu} onClick={veTrungTam}>Về trung tâm luyện thi</button>
+          <button type="button" className={s.nutPhu} onClick={lamLai}>{tx.vietLai}</button>
+          <Link href="/language/en/ielts/so-loi" className={s.nutPhu}>{tx.moSoLoi}</Link>
+          <button type="button" className={s.nutPhu} onClick={veTrungTam}>{tx.veTrungTam}</button>
         </div>
       )}
     </div>
@@ -339,15 +344,20 @@ export type KetQuaBo = {
   /** Kết quả từng kỹ năng để mở chi tiết. */
   chiTiet: Partial<Record<KyNang, { de: De; luot: KetLuot }>>;
   xepLop?: XepLopKq | null;
+  /** Số liệu đã đưa vào `xepLop()`, để giao diện tiếng Anh dựng lại lời giải thích. */
+  xepLopVao?: XepLopVao;
   luotId?: number;
 };
 
 export function PhieuDiemBo({ kq, tenBo, veTrungTam, moChiTiet, coNoi }: { kq: KetQuaBo; tenBo: string; veTrungTam: () => void; moChiTiet: (k: KyNang) => void; coNoi: boolean }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
+  // Lời giải thích xếp lớp lưu bằng tiếng Việt; bản tiếng Anh tính lại từ đúng số liệu đó.
+  const xl = lg === 'en' && kq.xepLop && kq.xepLopVao ? xepLop(kq.xepLopVao, 'en') : kq.xepLop;
   const tong = bandTong({ nghe: kq.bands.nghe, doc: kq.bands.doc, viet: kq.bands.viet, noi: kq.bands.noi });
   const thu: KyNang[] = ['nghe', 'doc', 'viet', 'noi'];
   return (
     <div className={s.khung}>
-      <DauPhieu duongDan={[{ ten: 'Luyện thi', onClick: veTrungTam }, { ten: tenBo }, { ten: 'Test Report Form' }]} ten={`${tenBo} — kết quả đủ đề`} />
+      <DauPhieu duongDan={[{ ten: tx.luyenThi, onClick: veTrungTam }, { ten: tenBo }, { ten: 'Test Report Form' }]} ten={tx.kqDuDe(tenBo)} />
       <div className={s.trf}>
         {thu.map((k) => {
           const b = kq.bands[k];
@@ -355,34 +365,34 @@ export function PhieuDiemBo({ kq, tenBo, veTrungTam, moChiTiet, coNoi }: { kq: K
           return (
             <button key={k} type="button" className={`${s.trfO} ${coChiTiet ? '' : s.trfOMo}`} onClick={() => coChiTiet && moChiTiet(k)} disabled={!coChiTiet}>
               <span>{TEN_KY_NANG[k]}</span>
-              <b>{b ?? (k === 'noi' && !coNoi ? 'sắp có' : '—')}</b>
-              <span className={s.ghiChuNho}>{coChiTiet ? 'xem chi tiết →' : k === 'noi' && !coNoi ? 'Speaking sẽ bổ sung' : 'chưa làm'}</span>
+              <b>{b ?? (k === 'noi' && !coNoi ? tx.sapCo : '—')}</b>
+              <span className={s.ghiChuNho}>{coChiTiet ? tx.xemChiTiet : k === 'noi' && !coNoi ? tx.noiSau : tx.chuaLam}</span>
             </button>
           );
         })}
         <div className={`${s.trfO} ${s.trfTong}`}>
           <span>Overall</span>
           <b>{tong?.band ?? '—'}</b>
-          <span className={s.ghiChuNho}>{tong ? `trung bình ${tong.soKy} kỹ năng, làm tròn .0/.5` : 'chưa có kỹ năng nào'}</span>
+          <span className={s.ghiChuNho}>{tong ? tx.trungBinh(tong.soKy) : tx.chuaCoKyNang}</span>
         </div>
       </div>
-      {kq.sangLoc && <p className={s.mo}>Sàng lọc 10′: <b>{kq.sangLoc.dung}/{kq.sangLoc.tong}</b>.</p>}
+      {kq.sangLoc && <p className={s.mo}>{tx.sangLoc10}{' '}<b>{kq.sangLoc.dung}/{kq.sangLoc.tong}</b>.</p>}
       {kq.noi?.nhanXet && <p style={{ fontSize: 14.5 }}><b>Speaking:</b> {kq.noi.nhanXet}</p>}
-      {kq.xepLop && (
+      {xl && (
         <section className={s.xepLop}>
-          <h2 className={s.h2Phieu}>Xếp lớp — bắt đầu từ đâu</h2>
-          <p style={{ fontSize: 17, margin: '0 0 6px' }}>👉 <b>Tập {kq.xepLop.tap} · Ngày {kq.xepLop.ngay}</b></p>
-          <ul style={{ margin: '0 0 8px', paddingLeft: 18, fontSize: 14.5 }}>{kq.xepLop.lyDo.map((x, i) => <li key={i}>{x}</li>)}</ul>
-          {kq.xepLop.duongOnKem.length > 0 && <p className={s.mo}>Đường ôn kèm: {kq.xepLop.duongOnKem.join(' · ')}</p>}
-          {kq.xepLopLuu?.giuCu && <p className={s.mo}>Đã lưu. Lần này thấp hơn vị trí đang học ⇒ giữ <b>Tập {kq.xepLopLuu.tap} · Ngày {kq.xepLopLuu.ngay}</b> (kết quả mới chỉ đẩy lên, không kéo xuống).</p>}
-          {kq.xepLopLuu && !kq.xepLopLuu.giuCu && <p className={s.mo}>Đã lưu vị trí vào lộ trình của bạn.{kq.xepLopLuu.ghiChu ? ` ${kq.xepLopLuu.ghiChu}` : ''}</p>}
-          <Link href={`/language/en/ielts?buoi=${kq.xepLopLuu?.ngay ?? kq.xepLop.ngay}`} className={s.batDau}>Mở Ngày {kq.xepLopLuu?.ngay ?? kq.xepLop.ngay}</Link>
+          <h2 className={s.h2Phieu}>{tx.xepLop}</h2>
+          <p style={{ fontSize: 17, margin: '0 0 6px' }}>👉 <b>{tx.tapNgay(xl.tap, xl.ngay)}</b></p>
+          <ul style={{ margin: '0 0 8px', paddingLeft: 18, fontSize: 14.5 }}>{xl.lyDo.map((x, i) => <li key={i}>{x}</li>)}</ul>
+          {xl.duongOnKem.length > 0 && <p className={s.mo}>{tx.onKem(xl.duongOnKem.join(' · '))}</p>}
+          {kq.xepLopLuu?.giuCu && <p className={s.mo}>{tx.giuCu}{' '}<b>{tx.tapNgay(kq.xepLopLuu.tap, kq.xepLopLuu.ngay)}</b>{' '}{tx.giuCuSau}</p>}
+          {kq.xepLopLuu && !kq.xepLopLuu.giuCu && <p className={s.mo}>{tx.daLuuViTri(lg === 'vi' && kq.xepLopLuu.ghiChu ? ` ${kq.xepLopLuu.ghiChu}` : '')}</p>}
+          <Link href={`/language/en/ielts?buoi=${kq.xepLopLuu?.ngay ?? xl.ngay}`} className={s.batDau}>{tx.moNgay(kq.xepLopLuu?.ngay ?? xl.ngay)}</Link>
         </section>
       )}
-      <p className={s.ghiChuNho} style={{ marginTop: 14 }}>L/R theo bảng quy đổi 40 câu (±0.5); W/S do AI chấm là ƯỚC TÍNH (±0.5–1). Overall làm tròn: .25 → .5, .75 → lên nguyên (docs mục 1.5).</p>
+      <p className={s.ghiChuNho} style={{ marginTop: 14 }}>{tx.chuThichTong}</p>
       <div className={s.hangNut} style={{ justifyContent: 'flex-start', marginTop: 16 }}>
-        <button type="button" className={s.nutPhu} onClick={veTrungTam}>Về trung tâm luyện thi</button>
-        <Link href="/language/en/ielts/so-loi" className={s.nutPhu}>Mở Sổ lỗi</Link>
+        <button type="button" className={s.nutPhu} onClick={veTrungTam}>{tx.veTrungTam}</button>
+        <Link href="/language/en/ielts/so-loi" className={s.nutPhu}>{tx.moSoLoi}</Link>
       </div>
     </div>
   );

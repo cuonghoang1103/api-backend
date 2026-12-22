@@ -15,6 +15,8 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Volume2, RotateCcw, Check, X, Shuffle, List, Layers, ClipboardCheck } from 'lucide-react';
 import type { StageBundle } from './data/bundles';
 import type { VocabWord } from './data/types';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 type Mode = 'list' | 'flash' | 'quiz';
 
@@ -35,6 +37,7 @@ export default function VocabView({
   current: string | null;
   supported: boolean;
 }) {
+  const tx = CHU[useTranslation().locale];
   const [mode, setMode] = useState<Mode>('list');
   const [topicId, setTopicId] = useState<string>('all');
   const [known, setKnown] = useState<Record<string, boolean>>({});
@@ -125,9 +128,9 @@ export default function VocabView({
   }, [mode, quiz.length, startQuiz]);
 
   const MODES: { id: Mode; label: string; icon: typeof List }[] = [
-    { id: 'list', label: 'Danh sách', icon: List },
-    { id: 'flash', label: 'Lật thẻ', icon: Layers },
-    { id: 'quiz', label: 'Kiểm tra', icon: ClipboardCheck },
+    { id: 'list', label: tx.danhSach, icon: List },
+    { id: 'flash', label: tx.latThe, icon: Layers },
+    { id: 'quiz', label: tx.kiemTra, icon: ClipboardCheck },
   ];
 
   const topic = VOCAB_TOPICS.find((t) => t.id === topicId);
@@ -144,9 +147,7 @@ export default function VocabView({
               ? 'bg-sky-500/20 border-sky-400/40 text-text-primary'
               : 'bg-[var(--bg-surface-hover)] border-[var(--border-light)] text-text-secondary hover:text-text-primary'
           }`}
-        >
-          Tất cả ({ALL_WORDS.length})
-        </button>
+        >{tx.tatCaSo(ALL_WORDS.length)}</button>
         {VOCAB_TOPICS.map((t) => (
           <button
             key={t.id}
@@ -166,7 +167,7 @@ export default function VocabView({
 
       {topic && (
         <p className="text-sm text-text-secondary mb-4 leading-relaxed rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
-          <b className="text-text-primary">Vì sao cần chủ đề này:</b> {topic.why}
+          <b className="text-text-primary">{tx.viSaoCan}</b> {topic.why}
         </p>
       )}
 
@@ -193,8 +194,7 @@ export default function VocabView({
           })}
         </div>
         {hydrated && (
-          <span className="text-xs text-text-secondary">
-            Đã thuộc <b className="text-tone-emerald">{knownCount}</b>/{words.length}
+          <span className="text-xs text-text-secondary">{tx.daThuocSo}{' '}<b className="text-tone-emerald">{knownCount}</b>/{words.length}
           </span>
         )}
       </div>
@@ -229,7 +229,7 @@ export default function VocabView({
                       <button
                         type="button"
                         onClick={() => speak(v.en)}
-                        aria-label={`Nghe: ${v.en}`}
+                        aria-label={tx.ngheTu(v.en)}
                         className={`p-1.5 rounded-lg transition-all active:scale-90 ${
                           current === v.en ? 'bg-violet-500/30 text-tone-violet' : 'text-text-muted hover:text-tone-violet'
                         }`}
@@ -240,7 +240,7 @@ export default function VocabView({
                     <button
                       type="button"
                       onClick={() => toggleKnown(v.en)}
-                      aria-label="Đánh dấu đã thuộc"
+                      aria-label={tx.danhDauThuoc}
                       className={`p-1.5 rounded-lg transition-all active:scale-90 ${
                         ok ? 'bg-emerald-500/25 text-tone-emerald' : 'text-text-muted hover:text-tone-emerald'
                       }`}
@@ -259,15 +259,13 @@ export default function VocabView({
       {mode === 'flash' && card && (
         <div className="max-w-xl mx-auto">
           <div className="flex items-center justify-between text-xs text-text-muted mb-3">
-            <span>Thẻ {pos + 1}/{order.length}</span>
+            <span>{tx.the(pos + 1, order.length)}</span>
             <button
               type="button"
               onClick={() => { setOrder(shuffle(words.map((_, i) => i))); setPos(0); setFlipped(false); }}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[var(--bg-surface-hover)] hover:text-text-primary transition-colors"
             >
-              <Shuffle className="w-3.5 h-3.5" />
-              Trộn lại
-            </button>
+              <Shuffle className="w-3.5 h-3.5" />{tx.tronLai}</button>
           </div>
 
           <button
@@ -277,9 +275,9 @@ export default function VocabView({
           >
             {!flipped ? (
               <>
-                <p className="text-xs text-text-muted mb-2">Nghĩa tiếng Việt — bạn nói tiếng Anh là gì?</p>
+                <p className="text-xs text-text-muted mb-2">{tx.nghiaViet}</p>
                 <p className="text-2xl font-bold text-text-primary leading-snug">{card.vi}</p>
-                <p className="text-xs text-text-muted mt-4">Bấm để lật</p>
+                <p className="text-xs text-text-muted mt-4">{tx.bamLat}</p>
               </>
             ) : (
               <>
@@ -301,26 +299,20 @@ export default function VocabView({
                 onClick={() => speak(card.en)}
                 className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-violet-500/15 text-tone-violet hover:bg-violet-500/25 transition-colors text-sm"
               >
-                <Volume2 className="w-4 h-4" />
-                Nghe
-              </button>
+                <Volume2 className="w-4 h-4" />{tx.nghe}</button>
             )}
             <button
               type="button"
               onClick={() => { toggleKnown(card.en); nextCard(); }}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-500/15 text-tone-emerald hover:bg-emerald-500/25 transition-colors text-sm"
             >
-              <Check className="w-4 h-4" />
-              Đã thuộc
-            </button>
+              <Check className="w-4 h-4" />{tx.daThuoc}</button>
             <button
               type="button"
               onClick={nextCard}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[var(--bg-surface-hover)] text-text-secondary hover:bg-[var(--bg-surface-active)] transition-colors text-sm"
             >
-              <RotateCcw className="w-4 h-4" />
-              Chưa thuộc
-            </button>
+              <RotateCcw className="w-4 h-4" />{tx.chuaThuoc}</button>
           </div>
         </div>
       )}
@@ -331,18 +323,18 @@ export default function VocabView({
           {qIdx < quiz.length ? (
             <>
               <div className="flex items-center justify-between text-xs text-text-muted mb-3">
-                <span>Câu {qIdx + 1}/{quiz.length}</span>
-                <span>Đúng: <b className="text-tone-emerald">{score}</b></span>
+                <span>{tx.cauTren(qIdx + 1, quiz.length)}</span>
+                <span>{tx.dungHai}{' '}<b className="text-tone-emerald">{score}</b></span>
               </div>
               <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-5">
-                <p className="text-xs text-text-muted mb-2">Từ này nghĩa là gì?</p>
+                <p className="text-xs text-text-muted mb-2">{tx.nghiaGi}</p>
                 <div className="flex items-center gap-2">
                   <p className="text-2xl font-bold text-text-primary">{quiz[qIdx].q.en}</p>
                   {supported && (
                     <button
                       type="button"
                       onClick={() => speak(quiz[qIdx].q.en)}
-                      aria-label="Nghe"
+                      aria-label={tx.nghe}
                       className="p-1.5 rounded-lg text-text-muted hover:text-tone-violet transition-colors"
                     >
                       <Volume2 className="w-4 h-4" />
@@ -392,7 +384,7 @@ export default function VocabView({
                       onClick={() => { setQIdx((i) => i + 1); setPicked(null); }}
                       className="mt-3 w-full px-4 py-3 rounded-xl bg-violet-500/20 border border-violet-400/40 text-text-primary text-sm hover:bg-violet-500/30 transition-colors"
                     >
-                      {qIdx + 1 === quiz.length ? 'Xem kết quả' : 'Câu tiếp theo →'}
+                      {qIdx + 1 === quiz.length ? tx.xemKq : tx.cauSau}
                     </button>
                   </>
                 )}
@@ -404,19 +396,17 @@ export default function VocabView({
               <p className="text-3xl font-bold text-text-primary">{score}/{quiz.length}</p>
               <p className="text-text-secondary text-sm mt-2">
                 {score >= 8
-                  ? 'Rất tốt! Chủ đề này bạn nắm chắc rồi.'
+                  ? tx.vTot
                   : score >= 5
-                    ? 'Khá ổn. Ôn lại vài từ còn sai rồi thử lại nhé.'
-                    : 'Cần ôn thêm. Thử chế độ Lật thẻ trước khi kiểm tra lại.'}
+                    ? tx.vKha
+                    : tx.vYeu}
               </p>
               <button
                 type="button"
                 onClick={startQuiz}
                 className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-violet-500/20 border border-violet-400/40 text-text-primary text-sm hover:bg-violet-500/30 transition-colors"
               >
-                <RotateCcw className="w-4 h-4" />
-                Làm lại 10 câu khác
-              </button>
+                <RotateCcw className="w-4 h-4" />{tx.lam10}</button>
             </div>
           )}
         </div>

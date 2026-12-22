@@ -21,14 +21,17 @@ import {
 } from '../khung';
 import type { ManProps } from '../TrangGame';
 import s from './taithinh.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from '../chu';
+import { chuLuc } from '../../../chuLuc';
 
 type Kieu = 'nghe-chu' | 'nghe' | 'anh-chu';
 type Cau = { so: number; muc: MucTroChoi; kieu: Kieu; luaChon: MucTroChoi[]; lanHai: boolean; hop: number };
 type Den = 'cho' | 'dung' | 'sua' | 'sai';
 
 const SO_TU_VAN = 12;
-const nhanKieu = (k: Kieu, nn: NnGame) => (k === 'nghe-chu' ? 'Nghe + nhìn chữ → chạm đúng ảnh' : k === 'nghe' ? 'Chỉ nghe → chạm đúng ảnh' : `Nhìn ảnh → chạm đúng ${TEN_CHU[nn]}`);
-const HOI_TEN: Record<NnGame, string> = { ja: 'Cái này tiếng Nhật gọi là gì?', zh: 'Cái này tiếng Trung gọi là gì?', en: 'What is this in English?' };
+const nhanKieu = (lg: Lg, k: Kieu, nn: NnGame) => (k === 'nghe-chu' ? CHU[lg].kNgheChu : k === 'nghe' ? CHU[lg].kNghe : CHU[lg].kAnh(TEN_CHU(lg)[nn]));
+const HOI_TEN = (lg: Lg): Record<NnGame, string> => ({ ja: CHU[lg].hoiNhat, zh: CHU[lg].hoiTrung, en: 'What is this in English?' });
 
 /** Dây đèn lồng — tiến độ của ván. */
 export function DayDen({ den, hienTai }: { den: Den[]; hienTai?: number }) {
@@ -58,6 +61,7 @@ export function CanhLeHoiXemThu() {
 }
 
 export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }: ManProps) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const de = deGoc as MucTroChoi[];
   const tinhGio = luaChon.cheDo === '60-giay';
   const R = useRef<{
@@ -87,7 +91,7 @@ export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }:
   const cauKe = useCallback(() => {
     const r = R.current; if (!r || r.xong) return;
     if (r.viTri >= r.hang.length) {
-      if (!tinhGio) { ket('Xong ván'); return; }
+      if (!tinhGio) { ket(chuLuc(CHU).xongVan); return; }
       r.hang = r.hang.concat(xepTheoSoNho(de, docSoNho(nn), r.rng).slice(0, SO_TU_VAN));
     }
     const muc = r.hang[r.viTri++]!;
@@ -117,7 +121,7 @@ export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }:
         const r = R.current; if (!r) return;
         const con = Math.max(0, 60 - (performance.now() - r.batDau) / 1000);
         setHud((h) => (h.giay === Math.ceil(con) ? h : { ...h, giay: Math.ceil(con) }));
-        if (con <= 0) ket('Hết giờ!');
+        if (con <= 0) ket(chuLuc(CHU).hetGio);
       }, 200);
     }
     return () => { window.clearTimeout(t); window.clearInterval(dongHo); if (R.current) { window.clearTimeout(R.current.hen); R.current.xong = true; } imTieng(); };
@@ -174,13 +178,13 @@ export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }:
   return (
     <div className={s.canh}>
       <div className={s.hud}>
-        <button type="button" className={s.hudNut} onClick={onThoat} aria-label="Thoát về sảnh">✕</button>
-        <div className={s.hudO}><small>Điểm</small><b>{hud.diem}</b></div>
+        <button type="button" className={s.hudNut} onClick={onThoat} aria-label={tx.thoatSanh}>✕</button>
+        <div className={s.hudO}><small>{tx.diem}</small><b>{hud.diem}</b></div>
         {hud.combo >= 2 && <div className={`${s.hudO} ${s.hudCombo}`} key={hud.combo}><small>Combo</small><b>×{hud.combo}</b></div>}
         <div className={s.hudGian} />
         {tinhGio
-          ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>Còn</small><b>{hud.giay}s</b></div>
-          : <div className={s.hudO}><small>Đã thắp</small><b>{den.filter((d) => d === 'dung' || d === 'sua').length}/{den.length || SO_TU_VAN}</b></div>}
+          ? <div className={`${s.hudO} ${hud.giay <= 10 ? s.hudGap : ''}`}><small>{tx.con}</small><b>{hud.giay}s</b></div>
+          : <div className={s.hudO}><small>{tx.daThap}</small><b>{den.filter((d) => d === 'dung' || d === 'sua').length}/{den.length || SO_TU_VAN}</b></div>}
       </div>
 
       {!tinhGio && <DayDen den={den} hienTai={hienTai} />}
@@ -191,8 +195,8 @@ export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }:
             <div className={s.gauDe}><Gau phuKien="tai-nghe" tamTrang={gau} size={96} /></div>
             <div className={s.deGiua}>
               <div className={s.kieu}>
-                {nhanKieu(cau.kieu, nn)}
-                <span className={s.hopNhan} data-h={cau.hop}>{cau.lanHai ? 'Gặp lại' : TEN_HOP[cau.hop]}</span>
+                {nhanKieu(lg, cau.kieu, nn)}
+                <span className={s.hopNhan} data-h={cau.hop}>{cau.lanHai ? tx.gapLai : TEN_HOP(lg)[cau.hop]}</span>
               </div>
               {cau.kieu === 'anh-chu' ? (
                 <div className={s.deAnhTo}>
@@ -200,15 +204,15 @@ export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }:
                   <img src={anhTu(cau.muc.anh)} alt="" draggable={false} />
                 </div>
               ) : (
-                <button type="button" className={s.loa} data-chay={dangDoc ? '1' : '0'} onClick={() => doc(cau.muc)} aria-label="Nghe lại (phím cách)">
+                <button type="button" className={s.loa} data-chay={dangDoc ? '1' : '0'} onClick={() => doc(cau.muc)} aria-label={tx.ngheLaiPhim}>
                   <span className={s.loaVong} /><span className={s.loaVong} />
                   <b>🔊</b>
                 </button>
               )}
               <div className={s.deChu}>
                 {(cau.kieu === 'nghe-chu' || (daDap && cau.kieu === 'nghe')) && <ChuNhat jp={cau.muc.jp} kana={luaChon.kana} className={s.deNhat} />}
-                {cau.kieu === 'nghe' && !daDap && <span className={s.deAn}>Nghe kỹ nhé — chưa hiện chữ</span>}
-                {cau.kieu === 'anh-chu' && !daDap && <span className={s.deAn}>{HOI_TEN[nn]}</span>}
+                {cau.kieu === 'nghe' && !daDap && <span className={s.deAn}>{tx.ngheKy}</span>}
+                {cau.kieu === 'anh-chu' && !daDap && <span className={s.deAn}>{HOI_TEN(lg)[nn]}</span>}
                 {daDap && (
                   <span className={s.deGiai}>
                     {cau.kieu === 'anh-chu' && <ChuNhat jp={cau.muc.jp} className={s.deNhat} />}
@@ -248,12 +252,12 @@ export default function ManTaiThinh({ nn, luaChon, de: deGoc, onXong, onThoat }:
             {daDap && !dapDung && !tinhGio
               ? (
                 <>
-                  <span className={s.chanChu}>Từ này sẽ quay lại sau 3 câu nữa. Nghe lại rồi <b>nói to theo</b> một lần nhé.</span>
-                  <button type="button" className={s.nutNghe} onClick={() => doc(cau.muc)}>🔊 Nghe lại</button>
-                  <button type="button" className={s.nutTiep} onClick={cauKe}>Tiếp tục →</button>
+                  <span className={s.chanChu}>{tx.quayLai3}{' '}<b>{tx.noiToDam}</b>{' '}{tx.motLan}</span>
+                  <button type="button" className={s.nutNghe} onClick={() => doc(cau.muc)}>{tx.ngheLaiLoa}</button>
+                  <button type="button" className={s.nutTiep} onClick={cauKe}>{tx.tiepTuc}</button>
                 </>
               )
-              : <span className={s.chanChu}>{daDap ? (dapDung ? 'Chính xác! Nói to theo một lần cho nhớ.' : 'Nghe lại đáp án…') : 'Phím 1–4 để chọn · phím cách để nghe lại'}</span>}
+              : <span className={s.chanChu}>{daDap ? (dapDung ? tx.noiTheoNho : tx.ngheDapAn) : tx.phim}</span>}
           </div>
         </div>
       )}

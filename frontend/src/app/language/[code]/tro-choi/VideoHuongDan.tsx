@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import type { NnGame } from './khung';
 import s from './trochoi.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 /**
  * ▶ Video hướng dẫn chơi ~30 giây (08/12/2026) — người mới "đọc cách chơi không hiểu và lười".
@@ -30,6 +32,7 @@ function ghiDaGoiY(ma: string) {
 
 /** Thẻ ở sảnh: "▶ Xem cách chơi (30 giây)". Lần đầu vào trò ⇒ lời mời nổi bật hơn (không tự bật tiếng). */
 export function NutVideoHuongDan({ ma, ten, nn }: { ma: string; ten: string; nn: NnGame }) {
+  const tx = CHU[useTranslation().locale];
   const url = urlVideoHuongDan(ma, nn);
   const [mo, setMo] = useState(false);
   const [lanDau, setLanDau] = useState(false);
@@ -41,8 +44,8 @@ export function NutVideoHuongDan({ ma, ten, nn }: { ma: string; ten: string; nn:
       <button type="button" className={`${s.theVideo} ${lanDau ? s.theVideoMoi : ''}`} onClick={bat} data-testid="xem-video-huong-dan">
         <span className={s.theVideoNut} aria-hidden>▶</span>
         <span className={s.theVideoChu}>
-          <b>{lanDau ? 'Lần đầu chơi? Xem cách chơi (30 giây)' : 'Xem cách chơi (30 giây)'}</b>
-          <small>Video chơi thật, có phụ đề và lời đọc — khỏi phải đọc luật.</small>
+          <b>{lanDau ? tx.lanDau : tx.xemCach}</b>
+          <small>{tx.videoMo}</small>
         </span>
       </button>
       {mo && <HopVideo url={url} ten={ten} onDong={() => setMo(false)} />}
@@ -51,6 +54,7 @@ export function NutVideoHuongDan({ ma, ten, nn }: { ma: string; ten: string; nn:
 }
 
 function HopVideo({ url, ten, onDong }: { url: string; ten: string; onDong: () => void }) {
+  const tx = CHU[useTranslation().locale];
   const ref = useRef<HTMLVideoElement>(null);
   const [loi, setLoi] = useState(false);
   useEffect(() => {
@@ -61,14 +65,14 @@ function HopVideo({ url, ten, onDong }: { url: string; ten: string; onDong: () =
     return () => { window.removeEventListener('keydown', phim); document.body.style.overflow = cuon; };
   }, [onDong]);
   return (
-    <div className={s.hopVideoNen} role="dialog" aria-modal="true" aria-label={`Cách chơi ${ten}`} onClick={onDong}>
+    <div className={s.hopVideoNen} role="dialog" aria-modal="true" aria-label={tx.cachChoiTen(ten)} onClick={onDong}>
       <div className={s.hopVideo} onClick={(e) => e.stopPropagation()}>
         <div className={s.hopVideoDau}>
-          <b>Cách chơi {ten}</b>
-          <button type="button" className={s.nutPhu} onClick={onDong}>Đóng</button>
+          <b>{tx.cachChoiTen(ten)}</b>
+          <button type="button" className={s.nutPhu} onClick={onDong}>{tx.dong}</button>
         </div>
         {loi ? (
-          <p className={s.canhBao}>Chưa tải được video — kiểm tra mạng rồi mở lại. Luật chơi bằng chữ vẫn ở cuối trang.</p>
+          <p className={s.canhBao}>{tx.loiVideo}</p>
         ) : (
           // Bấm nút mới mở hộp ⇒ có thao tác người dùng ⇒ trình duyệt cho tự phát cả tiếng.
           <video ref={ref} className={s.hopVideoPhim} src={url} controls autoPlay playsInline preload="auto" onError={() => setLoi(true)} />

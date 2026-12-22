@@ -32,8 +32,13 @@ import { docTruyVan, ghiTruyVan } from '@/components/sach-hoc/moiTruong';
 import { NutDoiNgonNgu } from '@/components/language/loi-ra/NutDoiNgonNgu';
 import sang from './sang.module.css';
 import cs from '@/components/sach-hoc/course.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
-const Dang = () => <div className="py-16 text-center text-sm text-slate-500">Đang tải…</div>;
+function Dang() {
+  const tx = CHU[useTranslation().locale];
+  return <div className="py-16 text-center text-sm text-slate-500">{tx.dangTai}</div>;
+}
 const LessonsView = dynamic(() => import('@/app/tech-trends/ielts/LessonsView'), { loading: Dang });
 const VocabView = dynamic(() => import('@/app/tech-trends/ielts/VocabView'), { loading: Dang });
 const ListeningView = dynamic(() => import('@/app/tech-trends/ielts/ListeningView'), { loading: Dang });
@@ -54,25 +59,26 @@ type TabId =
 /** Tab nào cần dữ liệu của chặng đang chọn (còn lại dùng chung cả khoá). */
 const THEO_CHANG: TabId[] = ['lessons', 'vocab', 'listening', 'reading', 'writing', 'speaking', 'qtypes', 'typing'];
 
-function tabsFor(d: StageBundle | null): { id: TabId; label: string; icon: typeof Target; badge?: string }[] {
+function tabsFor(lg: Lg, d: StageBundle | null): { id: TabId; label: string; icon: typeof Target; badge?: string }[] {
   const n = (x?: number) => (d && x != null ? String(x) : undefined);
   return [
-    { id: 'lessons', label: 'Bài học', icon: GraduationCap, badge: n(d?.stats.lessons) },
-    { id: 'vocab', label: 'Từ vựng', icon: BookOpen, badge: n(d?.stats.words) },
-    { id: 'listening', label: 'Nghe', icon: Headphones, badge: n(d?.stats.listenings) },
-    { id: 'reading', label: 'Đọc', icon: FileText, badge: n(d?.stats.readings) },
-    { id: 'writing', label: 'Viết', icon: PenLine, badge: n(d?.stats.writings) },
-    { id: 'speaking', label: 'Nói', icon: Mic, badge: n(d?.stats.speakingTopics) },
-    ...(d?.questionTypes ? [{ id: 'qtypes' as TabId, label: 'Dạng câu hỏi', icon: ListChecks, badge: String(d.questionTypes.length) }] : []),
-    { id: 'typing', label: 'Gõ đoạn văn', icon: Keyboard },
-    { id: 'daily', label: 'Luyện mỗi ngày', icon: Flame },
-    { id: 'roadmap', label: 'Lộ trình 4 chặng', icon: Target },
-    { id: 'life', label: 'Đời sống & Việc làm', icon: Briefcase },
-    { id: 'exam', label: 'Cẩm nang thi', icon: ClipboardList },
+    { id: 'lessons', label: CHU[lg].baiHoc, icon: GraduationCap, badge: n(d?.stats.lessons) },
+    { id: 'vocab', label: CHU[lg].tuVung, icon: BookOpen, badge: n(d?.stats.words) },
+    { id: 'listening', label: CHU[lg].nghe, icon: Headphones, badge: n(d?.stats.listenings) },
+    { id: 'reading', label: CHU[lg].doc, icon: FileText, badge: n(d?.stats.readings) },
+    { id: 'writing', label: CHU[lg].viet, icon: PenLine, badge: n(d?.stats.writings) },
+    { id: 'speaking', label: CHU[lg].noi, icon: Mic, badge: n(d?.stats.speakingTopics) },
+    ...(d?.questionTypes ? [{ id: 'qtypes' as TabId, label: CHU[lg].dangCau, icon: ListChecks, badge: String(d.questionTypes.length) }] : []),
+    { id: 'typing', label: CHU[lg].goDoan, icon: Keyboard },
+    { id: 'daily', label: CHU[lg].moiNgay, icon: Flame },
+    { id: 'roadmap', label: CHU[lg].loTrinh, icon: Target },
+    { id: 'life', label: CHU[lg].doiSong, icon: Briefcase },
+    { id: 'exam', label: CHU[lg].camNang, icon: ClipboardList },
   ];
 }
 
 export default function LuyenThem() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [stageIdx, setStageIdx] = useState(0);
   const [tab, setTab] = useState<TabId>('lessons');
   const [bundles, setBundles] = useState<(StageBundle | null)[]>([null, null, null, null]);
@@ -110,7 +116,8 @@ export default function LuyenThem() {
   }, [stageIdx, bundles]);
 
   const d = bundles[stageIdx];
-  const TABS = tabsFor(d);
+  const TABS = tabsFor(lg, d);
+  const tenChang = (t: string) => (lg === 'en' ? t.replace('Chặng', 'Stage') : t);
   const activeTab: TabId = d && !TABS.some((t) => t.id === tab) ? 'lessons' : tab;
   const info = STAGE_INFO[stageIdx];
   const canChang = THEO_CHANG.includes(activeTab);
@@ -123,27 +130,23 @@ export default function LuyenThem() {
         <div className="mb-6 flex flex-wrap items-center gap-4">
         <NutDoiNgonNgu lop={`${cs.iconBtn} ${cs.doiNgonNgu}`} />
         <Link href="/language/en/ielts" className="inline-flex min-h-[44px] items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors">
-          <ArrowLeft className="w-4 h-4" /> Khoá IELTS 15 ngày
-        </Link>
+          <ArrowLeft className="w-4 h-4" />{' '}{tx.veKhoa}</Link>
         </div>
 
         <header className="mb-6">
-          <p className="text-sky-400 text-sm font-medium tracking-wide uppercase mb-2">Kho luyện thêm · 4 chặng band ≈ Tập 1–4 của lộ trình 5 tập · đích 8.0</p>
-          <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight">Luyện thêm theo chặng</h1>
-          <p className="text-slate-400 mt-3 max-w-3xl leading-relaxed">
-            Học xong mỗi buổi của khoá 15 ngày, vào đây luyện thêm đúng chặng của mình: bài học ngữ pháp có bài tập chấm điểm,
-            từ vựng theo chủ đề, bài nghe và bài đọc theo dạng đề thật (mỗi câu có lời giải vì sao đúng, vì sao sai), đề viết có
-            bài mẫu, chủ đề nói. Mới bắt đầu thì ở <b className="text-slate-200">Chặng 1</b>.
+          <p className="text-sky-400 text-sm font-medium tracking-wide uppercase mb-2">{tx.dongDau}</p>
+          <h1 className="text-3xl sm:text-4xl font-bold text-white leading-tight">{tx.tieuDe}</h1>
+          <p className="text-slate-400 mt-3 max-w-3xl leading-relaxed">{tx.moTa}{' '}<b className="text-slate-200">{tx.chang1}</b>.{lg === 'en' && ` ${tx.giaiThichVi}`}
           </p>
           <p className="mt-3 text-sm flex flex-wrap gap-x-5 gap-y-1">
-            <Link href="/language/en/ielts/thi-may" className="text-sky-400 hover:underline">🖥️ Thi như máy thi thật, test đầu vào, đề đủ 4 kỹ năng: Trung tâm luyện thi →</Link>
-            <Link href="/language/en/ielts/phong-thi" className="text-sky-400 hover:underline">🎯 Phòng thi thử dựng tự động →</Link>
+            <Link href="/language/en/ielts/thi-may" className="text-sky-400 hover:underline">{tx.linkThiMay}</Link>
+            <Link href="/language/en/ielts/phong-thi" className="text-sky-400 hover:underline">{tx.linkPhongThi}</Link>
           </p>
         </header>
 
         <div className="mb-5 rounded-2xl border border-white/10 bg-white/[0.02] p-3">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs text-slate-500 mr-1">Đang luyện</span>
+            <span className="text-xs text-slate-500 mr-1">{tx.dangLuyen}</span>
             {STAGE_INFO.map((s, i) => (
               <button
                 key={s.id}
@@ -153,12 +156,12 @@ export default function LuyenThem() {
                   i === stageIdx ? 'bg-sky-500/20 border-sky-400/45 text-white' : 'bg-white/[0.03] border-white/10 text-slate-400 hover:text-white'
                 }`}
               >
-                <b>{s.label}</b>
+                <b>{tenChang(s.label)}</b>
                 <span className={`text-[11px] ${i === stageIdx ? 'text-sky-200' : 'text-slate-600'}`}>{s.band}</span>
               </button>
             ))}
           </div>
-          {d && <p className="text-xs text-slate-400 mt-2 leading-relaxed">{d.focus}</p>}
+          {d && <p className="text-xs text-slate-400 mt-2 leading-relaxed">{tx.trongTam[stageIdx] ?? d.focus}</p>}
         </div>
 
         <div className="flex gap-2 overflow-x-auto pb-2 mb-6 -mx-1 px-1 border-b border-white/10">
@@ -185,17 +188,12 @@ export default function LuyenThem() {
         </div>
 
         {canChang && (
-          <p className="mb-5 text-xs text-slate-500 leading-relaxed rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2">
-            Nội dung dưới đây thuộc <b className="text-slate-300">{info.label} — {info.band}</b>. Bài đọc, bài nghe và đề viết đều do
-            khoá tự soạn theo đúng dạng đề thật (không chép đề có bản quyền).
-          </p>
+          <p className="mb-5 text-xs text-slate-500 leading-relaxed rounded-xl border border-white/10 bg-white/[0.02] px-3 py-2">{tx.thuoc}{' '}<b className="text-slate-300">{tenChang(info.label)} — {info.band}</b>{tx.tuSoan}</p>
         )}
 
         {canChang && !d && (
           loadErr ? (
-            <div className="py-12 text-center text-sm text-slate-400">
-              Không tải được {info.label}.{' '}
-              <button type="button" className="text-sky-400 hover:underline" onClick={() => setBundles((x) => [...x])}>Thử lại</button>
+            <div className="py-12 text-center text-sm text-slate-400">{tx.loiTai(tenChang(info.label))}{' '}<button type="button" className="text-sky-400 hover:underline" onClick={() => setBundles((x) => [...x])}>{tx.thuLai}</button>
             </div>
           ) : <Dang />
         )}

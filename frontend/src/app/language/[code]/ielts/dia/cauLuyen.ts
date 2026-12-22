@@ -1,6 +1,7 @@
 /** Câu cho phần luyện của một ngày — lấy thẳng từ dữ liệu bài (câu ví dụ của từ vựng, khối luyện phát âm). Hàm THUẦN. */
 import type { Lesson } from '@/components/sach-hoc/types';
 import type { KieuLuyen } from '@/components/sach-hoc/vo/kieu';
+import { CHU, type Lg } from './chu';
 
 export type CauDien = {
   cau: string;
@@ -79,12 +80,12 @@ export function manhDangDoc(tu: readonly string[], f: number): number {
 }
 
 /** Ngày này luyện được những kiểu nào (thiếu dữ liệu thì không hiện nút). */
-export function cachLuyen(lessons: Lesson[]): KieuLuyen[] {
-  const ra: KieuLuyen[] = [];
+export function cachLuyen(lessons: Lesson[], lg: Lg = 'vi'): KieuLuyen[] {
+  const ra: KieuLuyen[] = [], tx = CHU[lg];
   if (dungCau(lessons).length >= 3) {
-    ra.push({ ma: 'dien', ten: 'Điền lời', mo: 'Nghe 6 câu của ngày hôm nay, kéo hoặc chạm dải chữ vào chỗ trống. Khoảng 5 phút.' });
-    ra.push({ ma: 'nghe', ten: 'Nghe cả bài', mo: 'Nghe 6 câu liền, chữ được tô theo tiếng. Chạm một từ để xem nghĩa.' });
+    ra.push({ ma: 'dien', ten: tx.dienLoi, mo: tx.dienLoiMo });
+    ra.push({ ma: 'nghe', ten: tx.ngheCaBai, mo: tx.ngheCaBaiMo });
   }
-  if (cauNhai(lessons).length) ra.push({ ma: 'nhai', ten: 'Nhại theo', mo: 'Nghe mẫu, đọc theo, máy chấm từng từ. Cần micro.' });
+  if (cauNhai(lessons).length) ra.push({ ma: 'nhai', ten: tx.nhai, mo: tx.nhaiMo });
   return ra;
 }

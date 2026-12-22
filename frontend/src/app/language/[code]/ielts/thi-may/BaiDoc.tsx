@@ -11,6 +11,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Doan } from './de/types';
 import s from '../chung/cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 export type ToSang = { id: string; p: number; s: number; e: number; note?: string };
 
@@ -61,6 +63,7 @@ export function BaiDoc({
   /** Xem lại: không tô/ghi chú nữa (chỉ xem bằng chứng). */
   chiDoc?: boolean;
 }) {
+  const tx = CHU[useTranslation().locale];
   const goc = useRef<HTMLDivElement>(null);
   const evRef = useRef<HTMLElement | null>(null);
   const [menu, setMenu] = useState<null | { x: number; y: number; chon?: { p: number; s: number; e: number }; hlId?: string }>(null);
@@ -165,18 +168,18 @@ export function BaiDoc({
               {hl.length > 1 && <button type="button" role="menuitem" onClick={() => { setHl(() => []); setMenu(null); }}>Clear all</button>}
             </>
           )}
-          <button type="button" role="menuitem" aria-label="Đóng" onClick={() => setMenu(null)}>×</button>
+          <button type="button" role="menuitem" aria-label={tx.dong} onClick={() => setMenu(null)}>×</button>
         </div>
       )}
 
       {soan && (
-        <div className={s.oNote} style={{ left: Math.min(soan.x, window.innerWidth - 340), top: Math.min(soan.y, window.innerHeight - 180) }} role="dialog" aria-label="Ghi chú">
-          <textarea autoFocus value={soan.text} placeholder="Note — ghi chú cho đoạn đã tô (ý chính, từ đồng nghĩa…)"
+        <div className={s.oNote} style={{ left: Math.min(soan.x, window.innerWidth - 340), top: Math.min(soan.y, window.innerHeight - 180) }} role="dialog" aria-label={tx.ghiChu}>
+          <textarea autoFocus value={soan.text} placeholder={tx.ghiChuGoiY}
             onChange={(e) => setSoan({ ...soan, text: e.target.value })}
             onKeyDown={(e) => { if (e.key === 'Escape') setSoan(null); if (e.key === 'Enter' && (e.metaKey || e.ctrlKey)) { setHl((cu) => cu.map((h) => (h.id === soan.id ? { ...h, note: soan.text.trim() || undefined } : h))); setSoan(null); } }} />
           <div style={{ display: 'flex', gap: 6, justifyContent: 'flex-end', marginTop: 6 }}>
-            <button type="button" className={s.nutPhu} onClick={() => setSoan(null)}>Huỷ</button>
-            <button type="button" className={s.nutPhu} style={{ fontWeight: 600 }} onClick={() => { setHl((cu) => cu.map((h) => (h.id === soan.id ? { ...h, note: soan.text.trim() || undefined } : h))); setSoan(null); }}>Lưu (⌘↵)</button>
+            <button type="button" className={s.nutPhu} onClick={() => setSoan(null)}>{tx.huy}</button>
+            <button type="button" className={s.nutPhu} style={{ fontWeight: 600 }} onClick={() => { setHl((cu) => cu.map((h) => (h.id === soan.id ? { ...h, note: soan.text.trim() || undefined } : h))); setSoan(null); }}>{tx.luuPhim}</button>
           </div>
         </div>
       )}
@@ -186,6 +189,7 @@ export function BaiDoc({
 
 /** Lời thoại bài nghe (xem lại): tô bằng chứng của câu đang xem; ▶ ở từng câu để nghe lại đúng đoạn (12/11/2026). */
 export function LoiThoai({ loi, ev, dangDong = -1, onPhat }: { loi: { ai: string; s: string }[]; ev?: string | null; dangDong?: number; onPhat?: (i: number) => void }) {
+  const tx = CHU[useTranslation().locale];
   const ref = useRef<HTMLSpanElement | null>(null);
   useEffect(() => { if (ev) requestAnimationFrame(() => ref.current?.scrollIntoView({ block: 'center', behavior: 'smooth' })); }, [ev]);
   return (
@@ -194,7 +198,7 @@ export function LoiThoai({ loi, ev, dangDong = -1, onPhat }: { loi: { ai: string
         const k = ev ? l.s.indexOf(ev) : -1;
         return (
           <p key={i} className={dangDong === i ? s.loiDang : undefined}>
-            {onPhat && <button type="button" className={s.nutPhatDong} onClick={() => onPhat(i)} aria-label={`Nghe lại câu thoại ${i + 1}`} title="Nghe lại câu này">▶</button>}
+            {onPhat && <button type="button" className={s.nutPhatDong} onClick={() => onPhat(i)} aria-label={tx.ngheLaiThoai(i + 1)} title={tx.ngheLaiCauNay}>▶</button>}
             <b>{l.ai}: </b>
             {k < 0 ? l.s : (<>{l.s.slice(0, k)}<span ref={ref} className={`${s.ev} ${s.evOn}`}>{ev}</span>{l.s.slice(k + ev!.length)}</>)}
           </p>

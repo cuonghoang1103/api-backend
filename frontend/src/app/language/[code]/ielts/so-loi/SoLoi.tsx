@@ -18,22 +18,27 @@ import { chamNhom } from '../thi-may/cham';
 import { NhomCau } from '../thi-may/Nhom';
 import { play } from '@/components/sach-hoc/audio';
 import { useLangUser } from '@/components/language/primitives';
+import { hienMuc } from './hienMuc';
+import { nhanDe } from '../thi-may/nhanDe';
 import s from '../chung/cdt.module.css';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
+import { chuLuc } from '../../../chuLuc';
 
-const ngayVN = (iso: string) => new Date(iso).toLocaleDateString('vi-VN', { day: '2-digit', month: '2-digit' });
+const ngayGon = (lg: Lg, iso: string) => new Date(iso).toLocaleDateString(lg === 'en' ? 'en-GB' : 'vi-VN', { day: '2-digit', month: lg === 'en' ? 'short' : '2-digit' });
 
-function trangThai(m: MucLoi): { nhan: string; lop: string } {
-  if (m.daXong) return { nhan: '✓ Đã vững', lop: s.nhanXanh };
-  if (new Date(m.hanOn).getTime() <= Date.now()) return { nhan: `Đến hạn ôn (lần ${m.buoc + 1})`, lop: s.nhanDo };
-  return { nhan: `Ôn lại từ ${ngayVN(m.hanOn)}`, lop: '' };
+function trangThai(lg: Lg, m: MucLoi): { nhan: string; lop: string } {
+  if (m.daXong) return { nhan: CHU[lg].daVungDau, lop: s.nhanXanh };
+  if (new Date(m.hanOn).getTime() <= Date.now()) return { nhan: CHU[lg].denHanLan(m.buoc + 1), lop: s.nhanDo };
+  return { nhan: CHU[lg].onTu(ngayGon(lg, m.hanOn)), lop: '' };
 }
 
-function xuatCsv(items: MucLoi[]) {
-  const cot = ['Ngày ghi', 'Kỹ năng', 'Dạng câu', 'Câu hỏi', 'Bạn chọn', 'Đáp án', 'Giải thích', 'Lý do sai', 'Công thức rút ra', 'Lần sai', 'Hạn ôn', 'Trạng thái'];
+function xuatCsv(lg: Lg, items: MucLoi[]) {
+  const cot = [CHU[lg].cNgayGhi, CHU[lg].cKyNang, CHU[lg].cDang, CHU[lg].cCauHoi, CHU[lg].cBanChon, CHU[lg].cDapAn, CHU[lg].giaiThich, CHU[lg].lyDoSai, CHU[lg].congThuc, CHU[lg].cLanSai, CHU[lg].cHanOn, CHU[lg].cTrangThai];
   const esc = (v: unknown) => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const dong = items.map((m) => [
-    new Date(m.createdAt).toLocaleDateString('vi-VN'), TEN_KY_NANG_LOI[m.kyNang] ?? m.kyNang, m.dang, m.cauHoi, m.daChon, m.dapAn, m.giaiThich ?? '',
-    m.lyDo ? LY_DO_NHAN[m.lyDo] ?? m.lyDo : '', m.congThuc ?? '', m.lanSai, new Date(m.hanOn).toLocaleDateString('vi-VN'), trangThai(m).nhan,
+    new Date(m.createdAt).toLocaleDateString(lg === 'en' ? 'en-GB' : 'vi-VN'), TEN_KY_NANG_LOI(lg)[m.kyNang] ?? m.kyNang, hienMuc(lg, m.dang), hienMuc(lg, m.cauHoi), hienMuc(lg, m.daChon), m.dapAn, m.giaiThich ?? '',
+    m.lyDo ? LY_DO_NHAN(lg)[m.lyDo] ?? m.lyDo : '', m.congThuc ?? '', m.lanSai, new Date(m.hanOn).toLocaleDateString(lg === 'en' ? 'en-GB' : 'vi-VN'), trangThai(lg, m).nhan,
   ].map(esc).join(','));
   const blob = new Blob([`\uFEFF${[cot.map(esc).join(','), ...dong].join('\r\n')}`], { type: 'text/csv;charset=utf-8' });
   const a = document.createElement('a');
@@ -45,6 +50,7 @@ function xuatCsv(items: MucLoi[]) {
 }
 
 export default function SoLoi() {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const { isAuthenticated } = useLangUser();
   const { thuocTinh } = useHienThi();
   const [ky, setKy] = useState<KyNangLoi | ''>('');
@@ -58,7 +64,7 @@ export default function SoLoi() {
   const tai = useCallback(async () => {
     if (!isAuthenticated) return;
     try { setDs(await loiDs({ kyNang: ky || undefined, dang: dang || undefined, lyDo: lyDo || undefined, trangThai: tt || undefined })); setLoi(''); }
-    catch (e) { setLoi(loiMang(e).message ?? 'Không tải được Sổ lỗi.'); }
+    catch (e) { setLoi(loiMang(e).message ?? chuLuc(CHU).loiTai); }
   }, [isAuthenticated, ky, dang, lyDo, tt]);
   useEffect(() => { void tai(); }, [tai]);
 
@@ -69,7 +75,7 @@ export default function SoLoi() {
     try {
       const r = await loiDs({ trangThai: 'den-han' });
       setOnTap(r.items.sort((a, b) => a.hanOn.localeCompare(b.hanOn)));
-    } catch (e) { setLoi(loiMang(e).message ?? 'Không tải được câu đến hạn.'); }
+    } catch (e) { setLoi(loiMang(e).message ?? tx.loiTaiHan); }
   };
 
   return (
@@ -77,51 +83,48 @@ export default function SoLoi() {
       <MenuTren dang="so-loi" />
       <div className={s.khung}>
         <div className={s.dauTrang}>
-          <h1 className={s.duongDan} style={{ margin: 0 }}>IELTS / Sổ lỗi</h1>
+          <h1 className={s.duongDan} style={{ margin: 0 }}>{tx.duong}</h1>
           {ds && !onTap && (
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
-              <button type="button" className={s.batDau} onClick={batDauOn} disabled={!ds.thongKe.denHan}>Ôn sổ lỗi ({ds.thongKe.denHan} câu đến hạn)</button>
-              <button type="button" className={s.nutPhu} onClick={() => xuatCsv(ds.items)} disabled={!ds.items.length}>⬇ Xuất CSV</button>
+              <button type="button" className={s.batDau} onClick={batDauOn} disabled={!ds.thongKe.denHan}>{tx.onSo(ds.thongKe.denHan)}</button>
+              <button type="button" className={s.nutPhu} onClick={() => xuatCsv(lg, ds.items)} disabled={!ds.items.length}>{tx.xuat}</button>
             </div>
           )}
         </div>
-        {!isAuthenticated && <p className={s.mo}>Đăng nhập để có Sổ lỗi — mỗi câu sai trong <Link href="/language/en/ielts/thi-may" style={{ textDecoration: 'underline' }}>phòng thi</Link> sẽ tự được ghi vào đây.</p>}
+        {!isAuthenticated && <p className={s.mo}>{tx.dangNhap1}{' '}<Link href="/language/en/ielts/thi-may" style={{ textDecoration: 'underline' }}>{tx.phongThi}</Link>{' '}{tx.dangNhap2}</p>}
         {loi && <p className={s.loi}>{loi}</p>}
 
         {onTap ? (
           <OnTap ds={onTap} xong={() => { setOnTap(null); void tai(); }} capNhat={capNhat} />
         ) : ds && (
           <>
-            <p className={s.mo} style={{ margin: '0 0 14px', maxWidth: 780 }}>
-              Câu sai tự vào sổ. Việc của bạn: chọn <b>lý do sai</b> và viết <b>công thức rút ra</b> (1 câu, để lần sau không sai nữa).
-              Ôn lại được sau <b>≥ 2 ngày</b>, đúng thì hẹn tiếp <b>7 ngày</b>, đúng nữa là "đã vững" — làm lại ngay chỉ là nhớ đáp án.
-            </p>
+            <p className={s.mo} style={{ margin: '0 0 14px', maxWidth: 780 }}>{tx.hd1}{' '}<b>{tx.hdLyDo}</b>{' '}{tx.hd2}{' '}<b>{tx.hdCongThuc}</b>{' '}{tx.hd3}{' '}<b>{tx.hd2Ngay}</b>{tx.hd4}{' '}<b>{tx.hd7Ngay}</b>{tx.hd5}{lg === 'en' && ` ${tx.giaiThichVi}`}</p>
             <ThongKeLoi ds={ds} />
             <div className={s.loc}>
               <div className={s.locKy} style={{ margin: 0 }} role="tablist">
-                <button type="button" className={`${s.tab} ${ky === '' ? s.tabOn : ''}`} onClick={() => setKy('')}>Tất cả ({ds.thongKe.tong})</button>
-                {(Object.keys(TEN_KY_NANG_LOI) as KyNangLoi[]).map((k) => {
+                <button type="button" className={`${s.tab} ${ky === '' ? s.tabOn : ''}`} onClick={() => setKy('')}>{tx.tatCa(ds.thongKe.tong)}</button>
+                {(Object.keys(TEN_KY_NANG_LOI(lg)) as KyNangLoi[]).map((k) => {
                   const n = ds.thongKe.theoKyNang.find((x) => x.kyNang === k)?.so ?? 0;
-                  return <button key={k} type="button" className={`${s.tab} ${ky === k ? s.tabOn : ''}`} onClick={() => setKy(k)}>{TEN_KY_NANG_LOI[k]} ({n})</button>;
+                  return <button key={k} type="button" className={`${s.tab} ${ky === k ? s.tabOn : ''}`} onClick={() => setKy(k)}>{TEN_KY_NANG_LOI(lg)[k]} ({n})</button>;
                 })}
               </div>
-              <select value={dang} onChange={(e) => setDang(e.target.value)} aria-label="Lọc theo dạng câu">
-                <option value="">Mọi dạng câu</option>
-                {cacDang.map((d) => <option key={d} value={d}>{d}</option>)}
+              <select value={dang} onChange={(e) => setDang(e.target.value)} aria-label={tx.locDang}>
+                <option value="">{tx.moiDang}</option>
+                {cacDang.map((d) => <option key={d} value={d}>{hienMuc(lg, d)}</option>)}
               </select>
-              <select value={lyDo} onChange={(e) => setLyDo(e.target.value)} aria-label="Lọc theo lý do">
-                <option value="">Mọi lý do</option>
-                <option value="chua">(chưa chọn lý do)</option>
-                {Object.entries(LY_DO_NHAN).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+              <select value={lyDo} onChange={(e) => setLyDo(e.target.value)} aria-label={tx.locLyDo}>
+                <option value="">{tx.moiLyDo}</option>
+                <option value="chua">{tx.chuaChonLyDo}</option>
+                {Object.entries(LY_DO_NHAN(lg)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
               </select>
-              <select value={tt} onChange={(e) => setTt(e.target.value)} aria-label="Lọc theo trạng thái">
-                <option value="">Mọi trạng thái</option>
-                <option value="den-han">Đến hạn ôn</option>
-                <option value="dang-on">Đang ôn</option>
-                <option value="vung">Đã vững</option>
+              <select value={tt} onChange={(e) => setTt(e.target.value)} aria-label={tx.locTrangThai}>
+                <option value="">{tx.moiTrangThai}</option>
+                <option value="den-han">{tx.denHan}</option>
+                <option value="dang-on">{tx.dangOn}</option>
+                <option value="vung">{tx.daVung}</option>
               </select>
             </div>
-            {ds.items.length === 0 && <p className={s.mo}>Chưa có câu nào{ky || dang || lyDo || tt ? ' khớp bộ lọc' : ''}. Làm một đề ở <Link href="/language/en/ielts/thi-may" style={{ textDecoration: 'underline' }}>Online Test</Link> — câu sai sẽ tự vào đây.</p>}
+            {ds.items.length === 0 && <p className={s.mo}>{tx.chuaCo}{ky || dang || lyDo || tt ? tx.khopLoc : ''}{tx.lamDe}{' '}<Link href="/language/en/ielts/thi-may" style={{ textDecoration: 'underline' }}>Online Test</Link>{' '}{tx.tuVao}</p>}
             {ds.items.map((m) => <TheLoi key={m.id} m={m} capNhat={capNhat} xoa={() => setDs((d) => (d ? { ...d, items: d.items.filter((x) => x.id !== m.id) } : d))} />)}
           </>
         )}
@@ -131,22 +134,22 @@ export default function SoLoi() {
 }
 
 function ThongKeLoi({ ds }: { ds: DsLoi }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const top = ds.thongKe.theoDang.slice(0, 6);
   const max = Math.max(1, ...top.map((d) => d.lanSai));
   if (!top.length) return null;
   return (
-    <section style={{ margin: '0 0 18px' }} aria-label="Dạng hay sai nhất">
-      <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 6 }}>Dạng hay sai nhất (tổng số lần sai)</div>
+    <section style={{ margin: '0 0 18px' }} aria-label={tx.dangHaySai}>
+      <div style={{ fontWeight: 600, fontSize: 14, marginBottom: 6 }}>{tx.dangHaySaiTong}</div>
       {top.map((d) => (
         <div key={d.dang} className={s.thanhNgang}>
-          <span>{d.dang}</span>
+          <span>{hienMuc(lg, d.dang)}</span>
           <i style={{ width: `${(d.lanSai / max) * 100}%` }} />
           <b>{d.lanSai}</b>
         </div>
       ))}
       {ds.thongKe.theoLyDo.length > 0 && (
-        <div className={s.mo} style={{ marginTop: 8 }}>
-          Lý do: {ds.thongKe.theoLyDo.map((x) => `${x.lyDo ? LY_DO_NHAN[x.lyDo] ?? x.lyDo : 'chưa chọn'} (${x.so})`).join(' · ')}
+        <div className={s.mo} style={{ marginTop: 8 }}>{tx.lyDoLa}{' '}{ds.thongKe.theoLyDo.map((x) => `${x.lyDo ? LY_DO_NHAN(lg)[x.lyDo] ?? x.lyDo : tx.chuaChon} (${x.so})`).join(' · ')}
         </div>
       )}
     </section>
@@ -154,50 +157,51 @@ function ThongKeLoi({ ds }: { ds: DsLoi }) {
 }
 
 function TheLoi({ m, capNhat, xoa }: { m: MucLoi; capNhat: (m: MucLoi) => void; xoa: () => void }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [ct, setCt] = useState(m.congThuc ?? '');
   const [ban, setBan] = useState('');
-  const t = trangThai(m);
+  const t = trangThai(lg, m);
   const luu = async (b: { lyDo?: string | null; congThuc?: string | null }) => {
-    setBan('Đang lưu…');
-    try { capNhat(await loiSua(m.id, b)); setBan('Đã lưu'); setTimeout(() => setBan(''), 1500); }
-    catch (e) { setBan(loiMang(e).message ?? 'Chưa lưu được'); }
+    setBan(tx.dangLuu);
+    try { capNhat(await loiSua(m.id, b)); setBan(tx.daLuu); setTimeout(() => setBan(''), 1500); }
+    catch (e) { setBan(loiMang(e).message ?? tx.loiLuu); }
   };
   const goiY = async () => {
-    setBan('AI đang nghĩ…');
+    setBan(tx.aiNghi);
     try {
       const r = await loiGoiY(m.id);
-      if (!r.goiY) { setBan(r.lyDo === 'ai_unavailable' ? 'AI đang tắt' : 'AI chưa trả lời được'); return; }
+      if (!r.goiY) { setBan(r.lyDo === 'ai_unavailable' ? tx.aiTat : tx.aiLoi); return; }
       if (r.goiY.congThuc && !ct.trim()) setCt(r.goiY.congThuc);
       await luu({ ...(r.goiY.lyDo && !m.lyDo ? { lyDo: r.goiY.lyDo } : {}), ...(r.goiY.congThuc && !ct.trim() ? { congThuc: r.goiY.congThuc } : {}) });
-      if (ct.trim() && r.goiY.congThuc) setBan(`AI gợi ý: ${r.goiY.congThuc}`);
-    } catch (e) { setBan(loiMang(e).message ?? 'AI chưa trả lời được'); }
+      if (ct.trim() && r.goiY.congThuc) setBan(tx.aiGoiY(r.goiY.congThuc));
+    } catch (e) { setBan(loiMang(e).message ?? tx.aiLoi); }
   };
   return (
     <article className={s.theLoi}>
       <div className={s.theLoiDau}>
-        <span className={s.nhan}>{TEN_KY_NANG_LOI[m.kyNang] ?? m.kyNang}</span>
-        <span className={s.nhan}>{m.dang}</span>
+        <span className={s.nhan}>{TEN_KY_NANG_LOI(lg)[m.kyNang] ?? m.kyNang}</span>
+        <span className={s.nhan}>{hienMuc(lg, m.dang)}</span>
         <span className={`${s.nhan} ${t.lop}`}>{t.nhan}</span>
-        {m.lanSai > 1 && <span className={`${s.nhan} ${s.nhanDo}`}>sai {m.lanSai} lần</span>}
-        <span>· ghi {ngayVN(m.createdAt)}</span>
-        <button type="button" className={s.nutNho} style={{ marginLeft: 'auto' }} onClick={async () => { if (window.confirm('Xoá câu này khỏi Sổ lỗi?')) { try { await loiXoa(m.id); xoa(); } catch { /* bỏ qua */ } } }}>Xoá</button>
+        {m.lanSai > 1 && <span className={`${s.nhan} ${s.nhanDo}`}>{tx.saiLan(m.lanSai)}</span>}
+        <span>{tx.ghiNgay(ngayGon(lg, m.createdAt))}</span>
+        <button type="button" className={s.nutNho} style={{ marginLeft: 'auto' }} onClick={async () => { if (window.confirm(tx.hoiXoa)) { try { await loiXoa(m.id); xoa(); } catch { /* bỏ qua */ } } }}>{tx.xoa}</button>
       </div>
-      <div style={{ whiteSpace: 'pre-wrap' }}>{m.cauHoi}</div>
+      <div style={{ whiteSpace: 'pre-wrap' }}>{hienMuc(lg, m.cauHoi)}</div>
       <div style={{ margin: '6px 0' }}>
-        <span style={{ color: 'var(--c-red)' }}>✗ Bạn: <s>{m.daChon}</s></span>{'  ·  '}
-        <span style={{ color: 'var(--c-ok)', fontWeight: 600 }}>✓ Đáp án: {m.dapAn}</span>
+        <span style={{ color: 'var(--c-red)' }}>{tx.ban}{' '}<s>{hienMuc(lg, m.daChon)}</s></span>{'  ·  '}
+        <span style={{ color: 'var(--c-ok)', fontWeight: 600 }}>{tx.dapAnLa(m.dapAn)}</span>
       </div>
-      {m.giaiThich && <details><summary style={{ cursor: 'pointer', fontSize: 13 }}>Giải thích</summary><div className={s.mo} style={{ fontSize: 14, marginTop: 4 }}>{m.giaiThich}</div></details>}
+      {m.giaiThich && <details><summary style={{ cursor: 'pointer', fontSize: 13 }}>{tx.giaiThich}</summary><div className={s.mo} style={{ fontSize: 14, marginTop: 4 }}>{m.giaiThich}</div></details>}
       <div style={{ display: 'grid', gridTemplateColumns: 'minmax(180px, 260px) 1fr', gap: 8, marginTop: 8, alignItems: 'start' }}>
-        <select value={m.lyDo ?? ''} onChange={(e) => void luu({ lyDo: e.target.value || null })} aria-label="Lý do sai" style={{ height: 32 }}>
-          <option value="">— Lý do sai —</option>
-          {Object.entries(LY_DO_NHAN).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+        <select value={m.lyDo ?? ''} onChange={(e) => void luu({ lyDo: e.target.value || null })} aria-label={tx.lyDoSai} style={{ height: 32 }}>
+          <option value="">{tx.chonLyDo}</option>
+          {Object.entries(LY_DO_NHAN(lg)).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
         </select>
         <textarea className={s.congThuc} value={ct} onChange={(e) => setCt(e.target.value)} onBlur={() => { if ((m.congThuc ?? '') !== ct) void luu({ congThuc: ct.trim() || null }); }}
-          placeholder="Công thức rút ra — vd. TFNG: bài nói NGƯỢC ⇒ FALSE; bài KHÔNG nhắc ⇒ NOT GIVEN" aria-label="Công thức rút ra" />
+          placeholder={tx.congThucGoiY} aria-label={tx.congThuc} />
       </div>
       <div style={{ display: 'flex', gap: 8, alignItems: 'center', marginTop: 6 }}>
-        <button type="button" className={s.nutNho} onClick={goiY}>✨ AI gợi ý lý do + công thức</button>
+        <button type="button" className={s.nutNho} onClick={goiY}>{tx.nutAi}</button>
         {ban && <span className={s.mo}>{ban}</span>}
       </div>
     </article>
@@ -206,22 +210,23 @@ function TheLoi({ m, capNhat, xoa }: { m: MucLoi; capNhat: (m: MucLoi) => void; 
 
 /* ── Ôn sổ lỗi: làm lại từng câu đến hạn ── */
 function OnTap({ ds, xong, capNhat }: { ds: MucLoi[]; xong: () => void; capNhat: (m: MucLoi) => void }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [i, setI] = useState(0);
   const m = ds[i];
   if (!m) {
     return (
       <div className={s.mat} style={{ position: 'relative', minHeight: 200 }}>
-        <div className={s.nghiaLon}>Xong lượt ôn ({ds.length} câu)</div>
-        <div className={s.viDu}>Câu đúng hẹn lại sau 7 ngày (hoặc "đã vững"); câu sai hẹn lại sau 2 ngày.</div>
-        <button type="button" className={s.nutXanh} onClick={xong}>Về Sổ lỗi</button>
+        <div className={s.nghiaLon}>{tx.xongOn(ds.length)}</div>
+        <div className={s.viDu}>{tx.xongOnMo}</div>
+        <button type="button" className={s.nutXanh} onClick={xong}>{tx.veSo}</button>
       </div>
     );
   }
   return (
     <section>
       <div style={{ display: 'flex', justifyContent: 'space-between', margin: '0 0 12px', gap: 8, flexWrap: 'wrap' }}>
-        <b>Ôn sổ lỗi · câu {i + 1}/{ds.length}</b>
-        <button type="button" className={s.nutPhu} onClick={xong}>Dừng ôn</button>
+        <b>{tx.onCau(i + 1, ds.length)}</b>
+        <button type="button" className={s.nutPhu} onClick={xong}>{tx.dungOn}</button>
       </div>
       <MotCauOn key={m.id} m={m} tiep={(mm) => { if (mm) capNhat(mm); setI((x) => x + 1); }} />
     </section>
@@ -229,6 +234,7 @@ function OnTap({ ds, xong, capNhat }: { ds: MucLoi[]; xong: () => void; capNhat:
 }
 
 function MotCauOn({ m, tiep }: { m: MucLoi; tiep: (m?: MucLoi) => void }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [de, setDe] = useState<DeDoc | DeNghe | null>(null);
   const [ans, setAns] = useState<Record<number, string>>({});
   const [go, setGo] = useState('');
@@ -251,7 +257,7 @@ function MotCauOn({ m, tiep }: { m: MucLoi; tiep: (m?: MucLoi) => void }) {
 
   const gui = async (dung: boolean, traLoi: string) => {
     setKq(dung);
-    try { tiepRef.current = await loiLamLai(m.id, dung, traLoi); } catch (e) { setLoi(loiMang(e).message ?? 'Chưa lưu được kết quả ôn.'); }
+    try { tiepRef.current = await loiLamLai(m.id, dung, traLoi); } catch (e) { setLoi(loiMang(e).message ?? tx.loiKetQua); }
   };
 
   const kiem = () => {
@@ -265,10 +271,10 @@ function MotCauOn({ m, tiep }: { m: MucLoi; tiep: (m?: MucLoi) => void }) {
 
   return (
     <div className={s.theLoi} style={{ fontSize: 15 }}>
-      <div className={s.theLoiDau}><span className={s.nhan}>{TEN_KY_NANG_LOI[m.kyNang]}</span><span className={s.nhan}>{m.dang}</span><span>sai {m.lanSai} lần · lần ôn {m.buoc + 1}</span></div>
+      <div className={s.theLoiDau}><span className={s.nhan}>{TEN_KY_NANG_LOI(lg)[m.kyNang]}</span><span className={s.nhan}>{hienMuc(lg, m.dang)}</span><span>{tx.saiOn(m.lanSai, m.buoc + 1)}</span></div>
       {nhom && de ? (
         <>
-          <p className={s.mo} style={{ margin: '0 0 6px' }}>{de.ten} · câu {chiCau.join('–')}</p>
+          <p className={s.mo} style={{ margin: '0 0 6px' }}>{tx.deCau(nhanDe(lg, de.ten), chiCau.join('–'))}</p>
           {de.kyNang === 'nghe' && (() => {
             // Bài nghe: phát lại đoạn thoại chứa đáp án (+ câu trước nó làm ngữ cảnh) — chỉ nghe, không hiện chữ trước khi trả lời.
             const ev = de.dapAn[chiCau[0]]?.ev;
@@ -278,7 +284,7 @@ function MotCauOn({ m, tiep }: { m: MucLoi; tiep: (m?: MucLoi) => void }) {
             const doan = loi.slice(Math.max(0, i - 1), i + 2);
             return (
               <div style={{ margin: '0 0 8px' }}>
-                <button type="button" className={s.nutPhu} onClick={() => void play(doan.map((l) => ({ text: l.s, voice: l.giong })))}>🔊 Nghe đoạn thoại của câu này</button>
+                <button type="button" className={s.nutPhu} onClick={() => void play(doan.map((l) => ({ text: l.s, voice: l.giong })))}>{tx.ngheDoan}</button>
                 {kq !== null && <div className={s.giai} style={{ marginLeft: 0, marginTop: 8 }}>{doan.map((l, j) => <div key={j}><b>{l.ai}:</b> {l.s}</div>)}</div>}
               </div>
             );
@@ -289,35 +295,35 @@ function MotCauOn({ m, tiep }: { m: MucLoi; tiep: (m?: MucLoi) => void }) {
         </>
       ) : dl.loai === 'tu' ? (
         <>
-          <p>{m.cauHoi}</p>
-          <button type="button" className={s.nutPhu} onClick={() => void play({ text: dl.tu ?? m.dapAn, voice: 'uk-nu', toc: 0.9 })}>🔊 Nghe lại</button>{' '}
-          <input className={s.goO} style={{ marginTop: 8 }} value={go} onChange={(e) => setGo(e.target.value)} readOnly={kq !== null} onKeyDown={(e) => { if (e.key === 'Enter' && kq === null) kiem(); }} autoComplete="off" spellCheck={false} aria-label="Gõ từ" />
+          <p>{hienMuc(lg, m.cauHoi)}</p>
+          <button type="button" className={s.nutPhu} onClick={() => void play({ text: dl.tu ?? m.dapAn, voice: 'uk-nu', toc: 0.9 })}>{tx.ngheLai}</button>{' '}
+          <input className={s.goO} style={{ marginTop: 8 }} value={go} onChange={(e) => setGo(e.target.value)} readOnly={kq !== null} onKeyDown={(e) => { if (e.key === 'Enter' && kq === null) kiem(); }} autoComplete="off" spellCheck={false} aria-label={tx.goTu} />
         </>
       ) : (
         <>
-          <p style={{ whiteSpace: 'pre-wrap' }}>{m.cauHoi}</p>
-          {m.kyNang === 'viet' && kq === null && <textarea className={s.congThuc} value={go} onChange={(e) => setGo(e.target.value)} placeholder="Viết lại câu cho đúng…" aria-label="Viết lại" />}
+          <p style={{ whiteSpace: 'pre-wrap' }}>{hienMuc(lg, m.cauHoi)}</p>
+          {m.kyNang === 'viet' && kq === null && <textarea className={s.congThuc} value={go} onChange={(e) => setGo(e.target.value)} placeholder={tx.vietLaiCau} aria-label={tx.vietLai} />}
         </>
       )}
       {kq === null ? (
         <div style={{ display: 'flex', gap: 8, marginTop: 10, flexWrap: 'wrap' }}>
           {(nhom || dl.loai === 'tu') ? (
-            <button type="button" className={s.batDau} onClick={kiem}>Kiểm tra</button>
+            <button type="button" className={s.batDau} onClick={kiem}>{tx.kiemTra}</button>
           ) : (
             <>
-              <button type="button" className={s.nutPhu} onClick={() => void gui(true, go)}>Mình làm đúng ✓</button>
-              <button type="button" className={s.nutPhu} onClick={() => void gui(false, go)}>Vẫn chưa đúng ✗</button>
-              <span className={s.mo}>Tự chấm: so với đáp án sau khi bấm.</span>
+              <button type="button" className={s.nutPhu} onClick={() => void gui(true, go)}>{tx.minhDung}</button>
+              <button type="button" className={s.nutPhu} onClick={() => void gui(false, go)}>{tx.minhSai}</button>
+              <span className={s.mo}>{tx.tuCham}</span>
             </>
           )}
         </div>
       ) : (
         <div style={{ marginTop: 10 }}>
-          <div style={{ fontWeight: 700, color: kq ? 'var(--c-ok)' : 'var(--c-red)' }}>{kq ? '✓ Đúng — hẹn ôn lần sau xa hơn' : '✗ Chưa đúng — hẹn lại sau 2 ngày'}</div>
-          {!nhom && <div style={{ margin: '6px 0' }}>Đáp án: <b style={{ color: 'var(--c-ok)' }}>{m.dapAn}</b></div>}
-          {m.congThuc && <div className={s.giai} style={{ marginLeft: 0 }}>📌 Công thức của bạn: {m.congThuc}</div>}
+          <div style={{ fontWeight: 700, color: kq ? 'var(--c-ok)' : 'var(--c-red)' }}>{kq ? tx.kqDung : tx.kqSai}</div>
+          {!nhom && <div style={{ margin: '6px 0' }}>{tx.dapAnNhan}{' '}<b style={{ color: 'var(--c-ok)' }}>{m.dapAn}</b></div>}
+          {m.congThuc && <div className={s.giai} style={{ marginLeft: 0 }}>{tx.congThucBan(m.congThuc)}</div>}
           {loi && <p className={s.loi}>{loi}</p>}
-          <button type="button" className={s.nutXanh} style={{ marginTop: 10 }} onClick={() => tiep(tiepRef.current)}>Câu tiếp →</button>
+          <button type="button" className={s.nutXanh} style={{ marginTop: 10 }} onClick={() => tiep(tiepRef.current)}>{tx.cauTiep}</button>
         </div>
       )}
     </div>

@@ -15,14 +15,16 @@ import { useCallback, useMemo, useState } from 'react';
 import { Check, X, RotateCcw, Lightbulb, PencilLine } from 'lucide-react';
 import type { Exercise } from './data/types';
 import { isCorrect } from './check';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU, type Lg } from './chu';
 
-const KIND_LABEL: Record<Exercise['kind'], string> = {
-  choice: 'Chọn đáp án',
-  gap: 'Điền từ',
-  fix: 'Sửa lỗi sai',
-  order: 'Sắp xếp thành câu',
-  translate: 'Dịch Việt → Anh',
-};
+const KIND_LABEL = (lg: Lg): Record<Exercise['kind'], string> => ({
+  choice: CHU[lg].kChon,
+  gap: CHU[lg].kDien,
+  fix: CHU[lg].kSua,
+  order: CHU[lg].kSap,
+  translate: CHU[lg].kDich,
+});
 
 const KIND_COLOR: Record<Exercise['kind'], string> = {
   choice: 'text-tone-sky bg-sky-500/15',
@@ -35,13 +37,14 @@ const KIND_COLOR: Record<Exercise['kind'], string> = {
 type State = { input: string; checked: boolean; firstTryOk: boolean | null };
 
 export default function ExercisePanel({
-  items, title = 'Bài tập', storageKeyHint,
+  items, title, storageKeyHint,
 }: {
   items: Exercise[];
   title?: string;
   /** Đổi giá trị này (id bài học / id tình huống) là reset toàn bộ trạng thái. */
   storageKeyHint: string;
 }) {
+  const lg = useTranslation().locale, tx = CHU[lg];
   const [state, setState] = useState<Record<number, State>>({});
   /** Đổi bài thì xoá sạch trạng thái cũ — nếu không câu 1 của bài mới hiện đáp án bài cũ. */
   const [ownerKey, setOwnerKey] = useState(storageKeyHint);
@@ -98,13 +101,12 @@ export default function ExercisePanel({
       <div className="flex items-center justify-between gap-3 flex-wrap mb-4">
         <p className="flex items-center gap-2 text-sm font-semibold text-tone-emerald">
           <PencilLine className="w-4 h-4" />
-          {title}
-          <span className="text-xs font-normal text-text-muted">({items.length} câu)</span>
+          {title ?? tx.baiTap}
+          <span className="text-xs font-normal text-text-muted">{tx.soCauNgoac(items.length)}</span>
         </p>
         <div className="flex items-center gap-2">
           {done > 0 && (
-            <span className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-surface-hover)] text-text-secondary">
-              Đúng ngay lần đầu: <b className="text-tone-emerald">{rightFirst}</b>/{done}
+            <span className="text-xs px-2.5 py-1 rounded-lg bg-[var(--bg-surface-hover)] text-text-secondary">{tx.dungLanDau}{' '}<b className="text-tone-emerald">{rightFirst}</b>/{done}
             </span>
           )}
           {done > 0 && (
@@ -113,9 +115,7 @@ export default function ExercisePanel({
               onClick={reset}
               className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs bg-[var(--bg-surface-hover)] border border-[var(--border-light)] text-text-secondary hover:text-text-primary transition-colors"
             >
-              <RotateCcw className="w-3.5 h-3.5" />
-              Làm lại
-            </button>
+              <RotateCcw className="w-3.5 h-3.5" />{tx.lamLai}</button>
           )}
         </div>
       </div>
@@ -141,7 +141,7 @@ export default function ExercisePanel({
                 </span>
                 <div className="flex-1 min-w-0">
                   <span className={`inline-block text-[10px] px-1.5 py-0.5 rounded mb-1.5 ${KIND_COLOR[ex.kind]}`}>
-                    {KIND_LABEL[ex.kind]}
+                    {KIND_LABEL(lg)[ex.kind]}
                   </span>
                   <p className="text-text-primary text-sm leading-relaxed">{ex.q}</p>
                   {ex.hint && (
@@ -199,9 +199,7 @@ export default function ExercisePanel({
                       type="button"
                       onClick={() => check(i, ex)}
                       className="shrink-0 px-3 py-2 rounded-lg text-sm bg-emerald-500/20 border border-emerald-400/40 text-tone-emerald hover:bg-emerald-500/30 transition-colors"
-                    >
-                      Kiểm
-                    </button>
+                    >{tx.kiem}</button>
                   </div>
                 )}
               </div>
@@ -210,10 +208,9 @@ export default function ExercisePanel({
               {st.checked && (
                 <div className="mt-2.5 pt-2.5 border-t border-[var(--border-light)]">
                   {!ok && (
-                    <p className="text-xs text-tone-emerald mb-1">
-                      Đáp án: <b>{ex.answer}</b>
+                    <p className="text-xs text-tone-emerald mb-1">{tx.dapAn}{' '}<b>{ex.answer}</b>
                       {ex.alt && ex.alt.length > 0 && (
-                        <span className="text-text-muted"> (chấp nhận: {ex.alt.join(' · ')})</span>
+                        <span className="text-text-muted">{' '}{tx.chapNhan(ex.alt.join(' · '))}</span>
                       )}
                     </p>
                   )}
@@ -231,10 +228,10 @@ export default function ExercisePanel({
       {done === items.length && items.length > 0 && (
         <p className="mt-4 text-sm text-center text-text-secondary">
           {rightFirst === items.length
-            ? '🏆 Đúng hết ngay lần đầu — chắc bài rồi, sang bài sau được.'
+            ? tx.exHet
             : rightFirst >= items.length * 0.6
-              ? '👍 Khá ổn. Đọc lại phần giải thích của những câu sai rồi làm lại một lượt.'
-              : '💪 Còn sai nhiều. Quay lên đọc lại phần giảng phía trên rồi làm lại — đừng sang bài mới vội.'}
+              ? tx.exKha
+              : tx.exYeu}
         </p>
       )}
     </div>

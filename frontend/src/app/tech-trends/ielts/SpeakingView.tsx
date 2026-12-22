@@ -13,6 +13,8 @@
 import { useState } from 'react';
 import { Volume2, Mic, Lightbulb, ThumbsDown, ThumbsUp } from 'lucide-react';
 import type { StageBundle } from './data/bundles';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 export default function SpeakingView({
   d, speak, current, supported,
@@ -22,6 +24,7 @@ export default function SpeakingView({
   current: string | null;
   supported: boolean;
 }) {
+  const tx = CHU[useTranslation().locale];
   const SPEAKINGS = d.speakings;
   const SPEAKING_RULES = d.speakingRules;
   const [id, setId] = useState(SPEAKINGS[0].id);
@@ -72,14 +75,14 @@ export default function SpeakingView({
       <div className="rounded-2xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-4 sm:p-5 mb-4">
         <div className="flex items-center gap-2 flex-wrap">
           <span className="text-xs font-bold px-2 py-0.5 rounded bg-sky-500/20 text-tone-sky">{topic.part}</span>
-          <span className="text-xs text-text-muted">{topic.questions.length} câu</span>
+          <span className="text-xs text-text-muted">{tx.soCau(topic.questions.length)}</span>
         </div>
         <h3 className="text-xl font-bold text-text-primary mt-2">{topic.title}</h3>
         <p className="text-text-secondary text-sm mt-0.5">{topic.titleVi}</p>
 
         {topic.phrases && topic.phrases.length > 0 && (
           <div className="mt-4">
-            <p className="text-xs text-text-muted mb-2">Cụm mở câu dùng cho cả chủ đề</p>
+            <p className="text-xs text-text-muted mb-2">{tx.cumMo}</p>
             <div className="flex flex-wrap gap-2">
               {topic.phrases.map((p, i) => (
                 <span
@@ -102,9 +105,7 @@ export default function SpeakingView({
             {/* Câu hỏi */}
             <div className="p-4 border-b border-[var(--border-light)] bg-[var(--bg-surface-hover)]">
               <div className="flex items-start gap-2">
-                <span className="shrink-0 mt-0.5 text-xs font-bold text-tone-sky bg-sky-500/15 px-2 py-0.5 rounded">
-                  HỎI
-                </span>
+                <span className="shrink-0 mt-0.5 text-xs font-bold text-tone-sky bg-sky-500/15 px-2 py-0.5 rounded">{tx.hoi}</span>
                 <div className="flex-1 min-w-0">
                   <p className="font-semibold text-text-primary leading-relaxed">{q.q}</p>
                   <p className="text-text-secondary text-sm mt-1">{q.qVi}</p>
@@ -113,7 +114,7 @@ export default function SpeakingView({
                   <button
                     type="button"
                     onClick={() => speak(q.q)}
-                    aria-label={`Nghe câu hỏi: ${q.q}`}
+                    aria-label={tx.ngheHoi(q.q)}
                     className={`shrink-0 p-1.5 rounded-lg transition-all active:scale-90 ${
                       current === q.q ? 'bg-violet-500/30 text-tone-violet' : 'text-text-muted hover:text-tone-violet'
                     }`}
@@ -127,9 +128,7 @@ export default function SpeakingView({
             {/* Câu cụt */}
             <div className="p-4 border-b border-[var(--border-light)] bg-rose-500/[0.05]">
               <p className="flex items-center gap-1.5 text-tone-rose text-xs font-semibold mb-1.5">
-                <ThumbsDown className="w-3.5 h-3.5" />
-                Trả lời kiểu này thì mất điểm
-              </p>
+                <ThumbsDown className="w-3.5 h-3.5" />{tx.matDiem}</p>
               <p className="text-text-secondary text-sm leading-relaxed italic whitespace-pre-line">{q.weak}</p>
             </div>
 
@@ -137,14 +136,12 @@ export default function SpeakingView({
             <div className="p-4 bg-emerald-500/[0.05]">
               <div className="flex items-start justify-between gap-2">
                 <p className="flex items-center gap-1.5 text-tone-emerald text-xs font-semibold mb-1.5">
-                  <ThumbsUp className="w-3.5 h-3.5" />
-                  Trả lời như thế này
-                </p>
+                  <ThumbsUp className="w-3.5 h-3.5" />{tx.nhuNay}</p>
                 {supported && (
                   <button
                     type="button"
                     onClick={() => speak(q.good)}
-                    aria-label="Nghe câu trả lời mẫu"
+                    aria-label={tx.ngheMau}
                     className={`shrink-0 p-1.5 rounded-lg transition-all active:scale-90 ${
                       current === q.good ? 'bg-violet-500/30 text-tone-violet' : 'text-text-muted hover:text-tone-violet'
                     }`}
@@ -156,7 +153,7 @@ export default function SpeakingView({
               <p className="text-text-primary text-sm leading-relaxed whitespace-pre-line">{q.good}</p>
               <p className="text-text-muted text-xs mt-2 leading-relaxed whitespace-pre-line">{q.goodVi}</p>
               <p className="mt-3 pt-3 border-t border-emerald-500/20 text-xs text-tone-emerald leading-relaxed">
-                <b>Vì sao câu sau ăn điểm hơn:</b> {q.why}
+                <b>{tx.viSaoHon}</b> {q.why}
               </p>
             </div>
           </div>
@@ -165,15 +162,13 @@ export default function SpeakingView({
 
       <div className="mt-6 rounded-2xl border border-amber-500/25 bg-amber-500/[0.06] p-4 sm:p-5">
         <p className="flex items-center gap-2 text-tone-amber text-sm font-semibold mb-2">
-          <Mic className="w-4 h-4" />
-          Cách luyện với những câu này
-        </p>
+          <Mic className="w-4 h-4" />{tx.cachLuyen}</p>
         <ol className="space-y-1.5">
           {[
-            'Đọc câu hỏi, TỰ trả lời trước khi nhìn câu mẫu. Bấm loa nghe câu hỏi để quen với ngữ điệu người hỏi.',
-            'So câu của bạn với câu mẫu: bạn thiếu lớp nào — lý do hay ví dụ?',
-            'Viết lại câu trả lời của RIÊNG bạn (thông tin thật của bạn), đừng học thuộc câu mẫu. Giám khảo nhận ra câu học thuộc rất nhanh.',
-            'Thu âm, nghe lại, đếm số lần dừng quá 3 giây. Lặp cho tới khi dừng dưới 3 lần.',
+            tx.cl1,
+            tx.cl2,
+            tx.cl3,
+            tx.cl4,
           ].map((s, i) => (
             <li key={i} className="text-text-primary text-sm leading-relaxed flex gap-2">
               <span className="text-tone-amber shrink-0">{i + 1}.</span>

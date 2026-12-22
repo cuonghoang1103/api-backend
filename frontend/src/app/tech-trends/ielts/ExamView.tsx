@@ -10,19 +10,17 @@
 import { useState } from 'react';
 import { AlertTriangle, ChevronDown } from 'lucide-react';
 import { EXAM } from './data/stage1';
+import { useTranslation } from '@/context/LocaleContext';
+import { CHU } from './chu';
 
 export default function ExamView() {
+  const tx = CHU[useTranslation().locale];
   // Mở sẵn mục đầu; các mục khác bấm mới mở, tránh trang dài lê thê.
   const [open, setOpen] = useState<Record<string, boolean>>({ [EXAM[0].id]: true });
 
   return (
     <div>
-      <p className="text-sm text-text-secondary leading-relaxed mb-4 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">
-        Rất nhiều người luyện cả năm mà không biết Writing được chấm theo bốn tiêu chí, nên dồn hết sức
-        vào từ vựng hoa mỹ trong khi mất điểm ở chỗ khác. Đọc mục{' '}
-        <b className="text-text-primary">&quot;Writing chấm theo 4 tiêu chí nào&quot;</b> trước — đó là phần
-        đáng giá nhất ở đây.
-      </p>
+      <p className="text-sm text-text-secondary leading-relaxed mb-4 rounded-xl border border-[var(--border-light)] bg-[var(--bg-surface-hover)] p-3">{tx.exam1}{' '}<b className="text-text-primary">{tx.exam2}</b>{' '}{tx.exam3}</p>
 
       <div className="space-y-3">
         {EXAM.map((b) => {
